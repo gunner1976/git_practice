@@ -20,7 +20,7 @@ cp .env.example .env        # then edit .env
 ### Usage
 
 ```bash
-# 1. Read-only: positions (asset, side, size, entry, mark, leverage, margin, uPnL, ROE %)
+# 1. Read-only: positions (asset, side, size, entry, mark, leverage, margin, uPnL, ROE %, liquidation price and distance)
 python hl_partial_tp.py --positions-only
 
 # 2. Dry run: show the orders it would place (default +100 % on margin, 1 % of size)

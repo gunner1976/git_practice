@@ -373,15 +373,19 @@ def fmt(d: Optional[Decimal], places: int = 2) -> str:
 
 
 def print_positions(positions: List[Position]) -> None:
-    hdr = f"{'ASSET':<14}{'SIDE':<6}{'SIZE':>14}{'ENTRY':>14}{'MARK':>14}{'LEV':>12}{'MARGIN $':>12}{'uPnL $':>12}{'ROE %':>9}"
+    hdr = f"{'ASSET':<14}{'SIDE':<6}{'SIZE':>14}{'ENTRY':>14}{'MARK':>14}{'LEV':>12}{'MARGIN $':>12}{'uPnL $':>12}{'ROE %':>9}{'LIQ PX':>14}{'TO LIQ %':>10}"
     print(hdr)
     print("-" * len(hdr))
     for p in positions:
         lev = f"{p.leverage.normalize():f}x {p.leverage_type[:5]}"
+        # Distance the mark must move against the position to reach liquidation.
+        liq = f"{p.liquidation_px.normalize():f}" if p.liquidation_px else "-"
+        dist = f"{abs(p.liquidation_px / p.mark_px - 1) * 100:.1f}" if p.liquidation_px else "-"
         print(
             f"{p.coin:<14}{'LONG' if p.is_long else 'SHORT':<6}{p.size.normalize():>14f}"
             f"{p.entry_px.normalize():>14f}{p.mark_px.normalize():>14f}{lev:>12}"
             f"{fmt(p.margin_used):>12}{fmt(p.unrealized_pnl):>12}{p.roe * 100:>+9.1f}"
+            f"{liq:>14}{dist:>10}"
         )
 
 
