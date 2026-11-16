@@ -379,13 +379,13 @@ def print_positions(positions: List[Position]) -> None:
     for p in positions:
         lev = f"{p.leverage.normalize():f}x {p.leverage_type[:5]}"
         # Distance the mark must move against the position to reach liquidation.
-        liq = f"{p.liquidation_px.normalize():f}" if p.liquidation_px else "-"
+        liq = f"{round_price(p.liquidation_px, p.sz_decimals).normalize():f}" if p.liquidation_px else "-"
         dist = f"{abs(p.liquidation_px / p.mark_px - 1) * 100:.1f}" if p.liquidation_px else "-"
         print(
             f"{p.coin:<14}{'LONG' if p.is_long else 'SHORT':<6}{p.size.normalize():>14f}"
             f"{p.entry_px.normalize():>14f}{p.mark_px.normalize():>14f}{lev:>12}"
             f"{fmt(p.margin_used):>12}{fmt(p.unrealized_pnl):>12}{p.roe * 100:>+9.1f}"
-            f"{liq:>14}{dist:>10}"
+            f"  {liq:>12}{dist:>10}"
         )
 
 
@@ -657,6 +657,8 @@ def main(argv=None) -> int:
         positions = []
         for dex in dexs:
             positions += parse_positions(info.user_state(address, dex), dex, fetch_ctx(info, dex))
+        if args.coins:
+            positions = [p for p in positions if p.coin.upper() in {c.upper() for c in args.coins}]
         print_positions(positions) if positions else print("No open positions.")
         return 0
 
