@@ -1,1 +1,164 @@
 # git_practice
+
+## hl_partial_tp.py — partial take-profits on Hyperliquid perp positions
+
+Reads your open perp positions (MetaMask Perps positions live on Hyperliquid),
+works out the price at which return on margin reaches a threshold, and places a
+reduce-only take-profit trigger order for a small fraction of each position.
+
+**It is a dry run unless you pass `--execute` and type a confirmation.** In dry
+run no private key is read and nothing is signed.
+
+### Setup
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env        # then edit .env
+```
+
+### Usage
+
+```bash
+# 1. Read-only: positions (asset, side, size, entry, mark, leverage, margin, uPnL, ROE %)
+python hl_partial_tp.py --positions-only
+
+# 2. Dry run: show the orders it would place (default +100 % on margin, 1 % of size)
+python hl_partial_tp.py
+
+# 3. Place them (asks you to type "yes" first)
+python hl_partial_tp.py --execute
+
+# 4. Re-arm mode: keep running, place the next level after each fill
+python hl_partial_tp.py --execute --watch
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--threshold PCT` | 100 | Return on margin per level, percent |
+| `--fraction PCT` | 1 | Percent of *current* position size per order |
+| `--fee-mode none\|exit\|roundtrip` | exit | Move the target so the return is net of fees |
+| `--taker-fee-bps BPS` | from API | Override the fee rate used for that |
+| `--limit-slippage PCT` | off | Use TP-limit with the limit this far through the trigger, instead of TP-market |
+| `--bump-to-min` | off | If the fraction is under the $10 minimum, use the minimum size instead of skipping |
+| `--coins BTC ETH` | all | Only these assets |
+| `--dex NAME` | main only | Also scan a HIP-3 builder-deployed perp dex (repeatable) |
+| `--watch`, `--interval SEC` | off, 30 | Re-arm loop |
+| `--testnet` | off | Use Hyperliquid testnet |
+
+### How the target is calculated
+
+Margin is taken as entry notional / leverage, the same basis Hyperliquid uses
+for its ROE figure. Level `n` (1, 2, 3 …) is `n × threshold`:
+
+- Long: `entry × (1 + n·threshold/leverage)`
+- Short: `entry × (1 − n·threshold/leverage)`
+
+With `--fee-mode exit` the price is moved slightly further so the return is
+still the threshold after the closing taker fee; `roundtrip` also charges the
+position an entry fee at the same rate. The rate is your own taker rate from
+the API (`userCrossRate`). It does not know about fees MetaMask added when you
+opened the position, or the higher fees on HIP-3 markets; use
+`--taker-fee-bps` to be more conservative.
+
+Prices are rounded to Hyperliquid's tick rules (5 significant figures, at most
+`6 − szDecimals` decimals) and sizes are rounded **down** to `szDecimals`.
+
+Things it will tell you instead of placing an order:
+
+- The fraction is below the **$10 minimum order value** or below one lot. It
+  prints the minimum size and what percent of the position that is.
+- The mark price is already past a level: it uses the next level that is still
+  ahead.
+- A short whose target would be at or below zero (for example 1x short, +100 %).
+- A take-profit is already resting at that trigger price (so re-running does
+  not stack duplicates).
+
+### How these orders fill (read this)
+
+- The trigger watches the **mark price**, not the last trade.
+- When it triggers, the order is sent to the book. A **TP-market** order (the
+  default here) is an aggressive limit order with a **10 % slippage
+  tolerance**: it normally fills immediately, at whatever the book offers
+  within that band. In a thin book you can fill worse than the trigger price.
+- A **TP-limit** order (`--limit-slippage`) will not fill worse than its limit
+  price. If the market moves through the limit before it fills, it **rests on
+  the book unfilled** and may never fill if price does not come back.
+- Either way, a trigger order is not a guaranteed fill at the trigger price.
+  On a fast spike and reversal the mark can touch the trigger and the fill can
+  happen at a different price, partially, or (limit) not at all.
+- Orders are `reduce-only` with a fixed size, so they can only shrink the
+  position. If you close the position yourself, leftover orders are cancelled
+  by the exchange or rejected when they trigger.
+
+### Re-arm mode (`--watch`)
+
+After level 1 fills, the tool places level 2 (+200 % on margin, for 1 % of the
+now-smaller position), and so on. You confirm once by typing `watch`; after
+that it places orders without asking, until you stop it with Ctrl-C.
+
+- Progress is kept in `.hl_tp_state.json` so a level that already filled is
+  not placed again when price retraces. Running without `--watch` uses the same
+  file, so running it from time to time by hand works too.
+- If the entry price, side or leverage of a position changes (you added to it,
+  flipped it, changed leverage), the ladder restarts from level 1 and the
+  tool's own stale order is cancelled.
+- If three orders in a row end without filling, it stops re-arming that asset
+  and says so.
+- It only runs while the process runs. Orders already placed stay on the
+  exchange when it stops.
+
+### Creating the API (agent) wallet
+
+An API wallet can place and cancel orders for your account but **cannot
+withdraw funds**. Use one instead of your MetaMask key.
+
+1. Open <https://app.hyperliquid.xyz> and connect the **same MetaMask account**
+   you use for MetaMask Perps. Check that your positions show up; if they do
+   not, that address is not the one holding them.
+2. Go to **More → API** (<https://app.hyperliquid.xyz/API>).
+3. Enter a name (for example `partial-tp`) and click **Generate**. This creates
+   a new address and private key in your browser.
+4. Choose how long it stays valid (the maximum is 180 days), click
+   **Authorize API Wallet**, and sign the request in MetaMask.
+5. Copy the private key that is shown — it is shown once — into `.env` as
+   `HL_AGENT_PRIVATE_KEY`. Put your MetaMask account address (not the API
+   wallet address) in `HL_ACCOUNT_ADDRESS`.
+
+Notes:
+
+- `.env` is git-ignored. Keep it readable only by you: `chmod 600 .env`.
+- The tool never prints the key. It prints only the API wallet's address.
+- To revoke the wallet, remove it on the same API page. Authorizing a new
+  wallet with the same name replaces the old one. Do not reuse an old key
+  after it expires or is removed.
+- Menu labels in the Hyperliquid app change from time to time; the page URL
+  above is the stable way in.
+
+### SDK calls used
+
+Checked against `hyperliquid-python-sdk` 0.24.0.
+
+| Purpose | Call |
+|---|---|
+| Positions | `Info.user_state(address, dex="")` → `assetPositions[].position` (`szi`, `entryPx`, `leverage.value`, `marginUsed`, `unrealizedPnl`, `returnOnEquity`) |
+| Mark price, `szDecimals` | `metaAndAssetCtxs` via `Info.post` |
+| Open orders | `Info.frontend_open_orders(address, dex="")` |
+| Fee rate | `Info.user_fees(address)` → `userCrossRate` |
+| Order status | `Info.query_order_by_oid(address, oid)` |
+| Place TP | `Exchange.order(coin, is_buy, sz, limit_px, {"trigger": {"triggerPx": px, "isMarket": True, "tpsl": "tp"}}, reduce_only=True, cloid=...)` |
+| Cancel | `Exchange.cancel(coin, oid)` |
+| Signing with an API wallet | `Exchange(wallet, base_url, account_address=<your account>)` |
+
+### Tests
+
+```bash
+pip install pytest && python -m pytest tests
+```
+
+### Not tested
+
+Reading positions and planning were run against live mainnet data. **Sending
+orders was not**: there was no funded account to sign with. Run it on a single
+small position first (`--coins X --execute`) and check the order in the
+Hyperliquid app before using it more widely.
