@@ -319,7 +319,11 @@ def fetch_ctx(info, dex: str) -> Dict[str, Dict[str, Any]]:
     """coin -> {szDecimals, markPx} for one perp dex."""
     meta, ctxs = info.post("/info", {"type": "metaAndAssetCtxs", "dex": dex})
     return {
-        asset["name"]: {"szDecimals": asset["szDecimals"], "markPx": ctx.get("markPx")}
+        asset["name"]: {
+            "szDecimals": asset["szDecimals"],
+            "markPx": ctx.get("markPx"),
+            "maxLeverage": asset.get("maxLeverage"),
+        }
         for asset, ctx in zip(meta["universe"], ctxs)
     }
 

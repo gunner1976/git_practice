@@ -61,6 +61,7 @@ class Candle:
     h: Decimal
     l: Decimal
     c: Decimal
+    v: Decimal = Decimal(0)  # volume in base units
 
     @property
     def body(self) -> Decimal:
@@ -72,10 +73,12 @@ class Rule:
     lookback: int
     multiple: Decimal
     min_move: Decimal  # fraction
+    vol_multiple: Decimal = Decimal(0)  # 0 disables the volume condition
 
 
 def parse_candles(raw: List[Dict[str, Any]]) -> List[Candle]:
-    return [Candle(int(r["t"]), Decimal(r["o"]), Decimal(r["h"]), Decimal(r["l"]), Decimal(r["c"])) for r in raw]
+    return [Candle(int(r["t"]), Decimal(r["o"]), Decimal(r["h"]), Decimal(r["l"]), Decimal(r["c"]),
+                   Decimal(r.get("v", "0"))) for r in raw]
 
 
 def detect(candles: List[Candle], i: int, rule: Rule) -> int:
@@ -86,6 +89,10 @@ def detect(candles: List[Candle], i: int, rule: Rule) -> int:
     baseline = sum(abs(p.body) for p in prev) / len(prev)
     threshold = max(rule.multiple * baseline, rule.min_move)
     body = candles[i].body
+    if rule.vol_multiple > 0:
+        avg_vol = sum(p.v for p in prev) / len(prev)
+        if candles[i].v < rule.vol_multiple * avg_vol:
+            return 0  # big move on ordinary volume: not a signal
     if body <= -threshold:
         return -1
     if body >= threshold:
@@ -166,6 +173,17 @@ def fetch_candles(info, coin: str, count: int) -> List[Candle]:
     return [c for c in parse_candles(raw) if c.t + MINUTE_MS <= now][-count:]
 
 
+def bid_share(book: Dict[str, Any], depth: Decimal) -> Optional[Decimal]:
+    """Bids as a fraction of resting notional within `depth` of mid (0.5 = balanced)."""
+    bids, asks = book["levels"]
+    if not bids or not asks:
+        return None
+    mid = (Decimal(bids[0]["px"]) + Decimal(asks[0]["px"])) / 2
+    b = sum((Decimal(x["px"]) * Decimal(x["sz"]) for x in bids if Decimal(x["px"]) >= mid * (1 - depth)), Decimal(0))
+    a = sum((Decimal(x["px"]) * Decimal(x["sz"]) for x in asks if Decimal(x["px"]) <= mid * (1 + depth)), Decimal(0))
+    return b / (a + b) if a + b > 0 else None
+
+
 def fills_for_oid(info, address: str, oid: int, since_ms: int):
     """(filled size, average price) of an order, from the account's fills."""
     fills = [f for f in info.user_fills_by_time(address, since_ms) if f.get("oid") == oid]
@@ -199,8 +217,8 @@ def send_limit(exchange, coin: str, is_buy: bool, sz: Decimal, px: Decimal) -> O
 
 
 def cmd_backtest(info, args, rule: Rule, fee: Decimal) -> None:
-    print(f"Rule: 1m body >= {rule.multiple}x the mean of the prior {rule.lookback} candles and >= "
-          f"{rule.min_move:.2%}; ${args.buy_usd} per buy, cap ${args.max_open_usd}, fee {fee * 10000:.2f} bps/side\n")
+    print(f"Rule: 1m body >= {rule.multiple}x and volume >= {rule.vol_multiple}x the mean of the prior "
+          f"{rule.lookback} candles, body >= {rule.min_move:.2%}; ${args.buy_usd} per buy, cap ${args.max_open_usd}, fee {fee * 10000:.2f} bps/side\n")
     for coin in args.coins:
         ctx = fetch_ctx(info, coin.split(":")[0] if ":" in coin else "")
         if coin not in ctx:
@@ -259,6 +277,14 @@ def cmd_run(info, exchange, address: str, args, rule: Rule, fee: Decimal, all_st
             st = state.setdefault(coin, {"lots": [], "realized": "0"})
             lots = st["lots"]
             body = candles[-1].body
+            try:
+                share = bid_share(info.l2_snapshot(coin), args.book_depth)
+            except Exception:  # pylint: disable=broad-except
+                share = None
+            book = f", book {share:.0%} bids" if share is not None else ""
+            if sig == -1 and args.min_bid_share is not None and share is not None and share < args.min_bid_share:
+                print(f"{stamp} {coin}: DOWN {body:+.2%}{book}; not buying, below --min-bid-share")
+                continue
             if sig == -1:
                 sz = round_size_down(args.buy_usd / level, szd)
                 if sz * level < MIN_ORDER_NOTIONAL:
@@ -268,7 +294,7 @@ def cmd_run(info, exchange, address: str, args, rule: Rule, fee: Decimal, all_st
                     print(f"{stamp} {coin}: DOWN {body:+.2%}; not buying, already holding "
                           f"${inventory_usd(lots):,.2f} (cap ${args.max_open_usd})")
                     continue
-                print(f"{stamp} {coin}: DOWN {body:+.2%} -> [{tag}] BUY {sz} @ {level}")
+                print(f"{stamp} {coin}: DOWN {body:+.2%}{book} -> [{tag}] BUY {sz} @ {level}")
                 pending.append(dict(coin=coin, is_buy=True, sz=sz, px=level, idx=[]))
             else:
                 idx = sellable(lots, level, fee, args.min_profit)
@@ -277,7 +303,7 @@ def cmd_run(info, exchange, address: str, args, rule: Rule, fee: Decimal, all_st
                         print(f"{stamp} {coin}: UP {body:+.2%}; not selling, all {len(lots)} lots are below cost at {level}")
                     continue
                 sz = sum((Decimal(lots[i]["sz"]) for i in idx), Decimal(0))
-                print(f"{stamp} {coin}: UP {body:+.2%} -> [{tag}] SELL {sz} @ {level} ({len(idx)} lots)")
+                print(f"{stamp} {coin}: UP {body:+.2%}{book} -> [{tag}] SELL {sz} @ {level} ({len(idx)} lots)")
                 pending.append(dict(coin=coin, is_buy=False, sz=sz, px=level, idx=idx))
 
         if not pending:
@@ -342,6 +368,12 @@ def parse_args(argv=None):
     ap.add_argument("--multiple", type=Decimal, default=Decimal(3), help="signal = this many times the baseline (default 3)")
     ap.add_argument("--min-move", type=pct, default=Decimal("0.003"), metavar="PCT",
                     help="smallest candle move that can be a signal, percent (default 0.3)")
+    ap.add_argument("--vol-multiple", type=Decimal, default=Decimal(3),
+                    help="candle volume must be this many times the baseline volume (default 3; 0 = ignore volume)")
+    ap.add_argument("--book-depth", type=pct, default=Decimal("0.005"), metavar="PCT",
+                    help="order-book band around mid used for the bid share, percent (default 0.5)")
+    ap.add_argument("--min-bid-share", type=pct, metavar="PCT",
+                    help="skip a buy when bids are less than this percent of resting size near mid (default: off)")
     ap.add_argument("--buy-usd", type=Decimal, default=Decimal(25), help="notional per buy (default 25)")
     ap.add_argument("--max-open-usd", type=Decimal, default=Decimal(100),
                     help="stop buying a coin once unsold lots reach this cost (default 100)")
@@ -373,7 +405,7 @@ def main(argv=None) -> int:
     base_url = constants.TESTNET_API_URL if args.testnet else constants.MAINNET_API_URL
     dexs = [""] + sorted({d for d in args.dex if d} | {c.split(":")[0] for c in args.coins if ":" in c})
     info = Info(base_url, skip_ws=True, perp_dexs=dexs)
-    rule = Rule(args.lookback, args.multiple, args.min_move)
+    rule = Rule(args.lookback, args.multiple, args.min_move, args.vol_multiple)
 
     address = (args.address or os.environ.get(ENV_ADDRESS, "")).strip()
     if args.fee_bps is not None:

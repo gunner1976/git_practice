@@ -39,3 +39,16 @@ def test_backtest_holds_when_underwater():
     r = backtest(cs, RULE, 2, D(50), D(60), D(0), D(0))  # cap blocks the second down candle
     assert (r["buys"], r["buys_capped"], r["sells"], r["sells_blocked"]) == (1, 1, 0, 1)
     assert (r["open_lots"], r["underwater_lots"]) == (1, 1)
+
+
+def test_volume_condition_and_bid_share():
+    from hl_wick_trader import bid_share
+    cs = series((100, 100, 98.9, 99))
+    for c in cs:
+        c.v = D(10)
+    rule = Rule(10, D(3), D("0.003"), vol_multiple=D(3))
+    assert detect(cs, 10, rule) == 0  # big move, ordinary volume
+    cs[-1].v = D(40)
+    assert detect(cs, 10, rule) == -1
+    book = {"levels": [[{"px": "99.9", "sz": "3"}, {"px": "90", "sz": "100"}], [{"px": "100.1", "sz": "1"}]]}
+    assert round(bid_share(book, D("0.005")), 2) == D("0.75")  # the far bid is outside the band

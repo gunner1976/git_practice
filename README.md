@@ -172,6 +172,17 @@ Ten seconds into the next minute (`--delay`) it places a limit order at the
 signal candle's closing price and cancels it after `--order-ttl` seconds
 (default 40) if it has not filled.
 
+The candle's volume must also be at least `--vol-multiple` (default 3) times
+the average volume of those previous candles; `--vol-multiple 0` ignores
+volume.
+
+At each signal it also reads the order book and prints the **bid share**: bids
+as a percent of all resting size within `--book-depth` (default 0.5 %) of the
+mid price. 50 % is balanced. `--min-bid-share 40` skips a buy when bids are
+below 40 %. This is a single snapshot of the top 20 levels per side; resting
+orders can be pulled at any moment, and there is no historical book data, so
+the backtest cannot tell you whether this filter helps.
+
 - **Down candle → buy** `--buy-usd` (default $25) worth.
 - **Up candle → sell**, but only lots this tool bought, and only lots whose
   purchase price plus fees (plus `--min-profit`) is below the sell price. It
@@ -209,3 +220,51 @@ Stock markets use the `dex:COIN` form, for example `xyz:NVDA`.
   setting.
 - The live order path (`--execute`) has not been run against a funded account.
   Paper-trade first, then start with one coin and the minimum size.
+
+
+## hl_margin_guard.py — move margin to a position that is close to liquidation
+
+For **isolated-margin** positions (most stock markets are isolated-only). When
+a position's mark price comes within `--trigger` (default 3 %) of its
+liquidation price, it adds enough margin to push the liquidation price back to
+`--restore-to` (default 6 %) away. When the position has recovered to
+`--release-at` (default 10 %) away, it takes the borrowed margin back out and
+returns it to where it came from.
+
+Margin is taken from, in order:
+
+1. The free balance on that venue. This weakens no other position.
+2. Other isolated positions on the same venue, furthest from liquidation
+   first, and never pulling a donor closer to its own liquidation than
+   `--donor-floor` (default 15 %).
+
+```bash
+python hl_margin_guard.py --dex xyz                    # dry run: distances and proposed moves
+python hl_margin_guard.py --dex xyz --execute          # asks "yes" before each round of moves
+python hl_margin_guard.py --dex xyz --execute --watch  # type "guard" once, then it acts on its own
+```
+
+### Limits you should know
+
+- **A donor can only give what it has above its initial margin.** Hyperliquid
+  refuses to remove margin below the larger of the initial requirement and
+  10 % of position value. In practice a donor can lend roughly its unrealised
+  profit; a position near its entry price can lend almost nothing. If there is
+  not enough, the tool says how many dollars short it is.
+- **3 % is close.** In watch mode it checks every `--interval` seconds
+  (default 10). A fast move can cover 3 % between checks, or while the tool is
+  not running, and the position is liquidated before any margin arrives. A
+  resting stop order on the exchange is the only protection that works when
+  the tool is off.
+- **Stocks fall together.** In a broad drop every position nears liquidation at
+  once and there are no healthy donors.
+- Each venue (main, `xyz`, …) has its own balance; margin is only moved within
+  a venue. Cross-margin positions are listed but not touched, because they
+  already share the account balance.
+- The amount to add is an estimate from Hyperliquid's liquidation formula; the
+  next check corrects any shortfall.
+- Loans are recorded in `.hl_guard_state.json`. If you delete it, borrowed
+  margin simply stays where it is.
+- Not run against a funded account. The planning logic is unit-tested and the
+  read-only path ran on live data, but only against an account with no
+  isolated positions. Start with the dry run on your own account.
