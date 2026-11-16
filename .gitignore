@@ -3,3 +3,4 @@
 __pycache__/
 .pytest_cache/
 .venv/
+.hl_wick_state.json*

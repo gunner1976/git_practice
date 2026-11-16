@@ -162,3 +162,50 @@ Reading positions and planning were run against live mainnet data. **Sending
 orders was not**: there was no funded account to sign with. Run it on a single
 small position first (`--coins X --execute`) and check the order in the
 Hyperliquid app before using it more widely.
+
+## hl_wick_trader.py — buy sharp drops, sell sharp spikes
+
+Watches 1-minute candles. A candle is a signal when its open-to-close move is
+at least `--multiple` (default 3) times the average move of the previous
+`--lookback` (default 10) candles, and at least `--min-move` (default 0.3 %).
+Ten seconds into the next minute (`--delay`) it places a limit order at the
+signal candle's closing price and cancels it after `--order-ttl` seconds
+(default 40) if it has not filled.
+
+- **Down candle → buy** `--buy-usd` (default $25) worth.
+- **Up candle → sell**, but only lots this tool bought, and only lots whose
+  purchase price plus fees (plus `--min-profit`) is below the sell price. It
+  never sells a lot at a loss and never sells your existing holdings.
+- It stops buying a coin once unsold lots reach `--max-open-usd` (default $100).
+
+```bash
+# Replay the rule over the last ~3 days of candles (read-only)
+python hl_wick_trader.py backtest --coins BTC xyz:NVDA
+
+# Paper trading: live signals, no orders sent, no key needed
+python hl_wick_trader.py run --coins xyz:NVDA xyz:TSLA
+
+# Real orders (asks you to type "trade" once, then acts on its own)
+python hl_wick_trader.py run --coins xyz:NVDA --execute
+```
+
+Stock markets use the `dex:COIN` form, for example `xyz:NVDA`.
+
+### Caveats
+
+- **Buys add leverage.** Each buy enlarges a leveraged position and moves its
+  liquidation price closer. This pulls against keeping positions away from
+  liquidation; keep `--max-open-usd` small relative to your margin.
+- **"Never sell below cost" means lots can be held indefinitely.** If price
+  keeps falling after a buy, the tool holds those lots and, once the cap is
+  reached, stops buying. The backtest reports how many lots ended below cost.
+- **The backtest is optimistic.** It counts an order as filled whenever the
+  next candle trades through its price. Real orders are placed 10 seconds late
+  and queue behind others, so fewer will fill. Three days is also a short
+  sample.
+- **Fees.** The default is your main-venue taker rate. Stock (HIP-3) markets
+  charge more; pass `--fee-bps` to match.
+- It only acts while it is running, and it uses the asset's current leverage
+  setting.
+- The live order path (`--execute`) has not been run against a funded account.
+  Paper-trade first, then start with one coin and the minimum size.
