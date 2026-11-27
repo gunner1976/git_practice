@@ -55,6 +55,14 @@ node scripts/rebalance-keys.mjs content/generated/<file>.json     # even out ans
 
 The generator targets whatever the bank covers least (CARS disciplines; science topics), writes with Claude Opus 5.5, then has the model answer every question blind and drops any whose answer disagrees with the key. It costs roughly US$0.20 per passage. Read a sample of each batch before committing it; generated content can still contain mistakes.
 
+## Hosted version (no setup)
+
+The app is published as a private claude.ai page: https://claude.ai/artifact/7YzSapQmbTizguqNu5E1S7
+
+Progress is saved automatically to each viewer's own Claude account (the page's private per-user store), so it follows them between phone and laptop wherever they're signed in to Claude, and no one else can read it. To give someone access, use the page's Share menu and invite them by email as an Editor (viewers at a lower level can practise but their progress won't save).
+
+To update the hosted page after changing the code: `npm run build:artifact`, then republish `dist-artifact/page.html` with `app.js` beside it.
+
 ## Run locally
 
 ```bash
@@ -65,7 +73,7 @@ npm test
 
 Without Supabase configured, progress saves on the device (with download/restore backup in Settings).
 
-## Deploy with phone ↔ laptop sync
+## Self-hosting instead (optional): Vercel + Supabase
 
 1. **Supabase** (free tier): create a project, open the SQL editor and run [`supabase/schema.sql`](supabase/schema.sql). Under Authentication → URL Configuration, set the Site URL to your Vercel URL.
 2. **Vercel**: import this repo (framework preset: Vite). Add environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from Supabase → Project Settings → API. Deploy.

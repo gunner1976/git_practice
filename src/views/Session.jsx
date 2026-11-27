@@ -15,6 +15,7 @@ export default function Session({ bank, spec, onDone, onQuit }) {
   const [elapsed, setElapsed] = useState(0);
   const [pane, setPane] = useState('question');
   const [showNav, setShowNav] = useState(false);
+  const [ask, setAsk] = useState(null); // 'quit' | 'finish': on-page confirmation
   const finished = useRef(false);
 
   const qid = spec.items[idx];
@@ -42,10 +43,10 @@ export default function Session({ bank, spec, onDone, onQuit }) {
     if (spec.timed && remaining <= 0 && !finished.current) finish(true);
   }); // eslint-disable-line react-hooks/exhaustive-deps
 
-  function finish(timeUp = false) {
+  const unanswered = spec.items.filter((id) => !chosen[id]).length;
+  function finish(timeUp = false, confirmed = false) {
     if (finished.current) return;
-    const unanswered = spec.items.filter((id) => !chosen[id]).length;
-    if (!timeUp && unanswered && !confirm(`${unanswered} question${unanswered > 1 ? 's' : ''} unanswered. They will be marked wrong. Finish anyway?`)) return;
+    if (!timeUp && unanswered && !confirmed) { setAsk('finish'); return; }
     finished.current = true;
     const evts = spec.items.map((id) => [
       'answer',
@@ -68,7 +69,7 @@ export default function Session({ bank, spec, onDone, onQuit }) {
   return (
     <div className={`session ${passage ? 'has-passage' : ''}`}>
       <div className="session-bar">
-        <button className="btn-text" onClick={() => confirm('Quit this session? Answers so far will not be saved.') && onQuit()}>Quit</button>
+        <button className="btn-text" onClick={() => setAsk('quit')}>Quit</button>
         <button className="session-count" onClick={() => setShowNav((v) => !v)} aria-expanded={showNav}>
           {idx + 1} / {spec.items.length} ▾
         </button>
@@ -76,6 +77,20 @@ export default function Session({ bank, spec, onDone, onQuit }) {
           {spec.timed ? mmss(remaining) : mmss(elapsed)}
         </span>
       </div>
+
+      {ask && (
+        <div className="confirm-bar" role="alertdialog" aria-live="assertive">
+          <span>
+            {ask === 'quit'
+              ? 'Quit this session? Answers so far will not be saved.'
+              : `${unanswered} question${unanswered > 1 ? 's are' : ' is'} unanswered and will be marked wrong.`}
+          </span>
+          <div className="row-actions">
+            <button className="btn small" onClick={() => setAsk(null)}>{ask === 'quit' ? 'Keep going' : 'Go back'}</button>
+            <button className="btn small primary" onClick={() => (ask === 'quit' ? onQuit() : finish(false, true))}>{ask === 'quit' ? 'Quit' : 'Finish anyway'}</button>
+          </div>
+        </div>
+      )}
 
       {showNav && (
         <div className="qnav">

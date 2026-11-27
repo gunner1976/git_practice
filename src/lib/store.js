@@ -85,14 +85,114 @@ export function importJSON(text) {
   return added;
 }
 
+// ---------------------------------------------------------------------------
+// Hosted on claude.ai: progress lives in the page's private per-user store
+// (data/users/<her id>/...), which only she can read, on any device where she
+// is signed in to Claude. Each device appends its own events to its own
+// "chunk" documents (one writer per document, so devices never overwrite each
+// other); every device subscribes to all chunks and merges them by event id.
+// ---------------------------------------------------------------------------
+const CHUNK_MAX = 400; // events per document (~80 KB, under the 256 KiB cap)
+let artifactCol = null;
+let deviceId = read('mcat.device.v1', null);
+if (!deviceId) { deviceId = Math.random().toString(36).slice(2, 10); write('mcat.device.v1', deviceId); }
+let myChunk = null; // { id, seq, events }
+let pushing = false;
+let cloudReady = false; // true once the store has answered in full (never push from a cached copy)
+
+function mergeIncoming(list) {
+  let changed = false;
+  for (const e of list ?? []) {
+    if (!e?.id || ids.has(e.id)) continue;
+    events.push(e); ids.add(e.id); changed = true;
+  }
+  return changed;
+}
+
+async function initArtifact() {
+  if (!window.claude?.use) return false;
+  const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+  const uid = user ? await user.id() : null;
+  if (!db || !uid) { setSync({ status: 'local', error: null }); return true; }
+  artifactCol = db.collection(`data/users/${uid}`);
+  setSync({ status: 'syncing', backend: 'claude' });
+  const prefix = `c-${deviceId}-`;
+  const timeout = setTimeout(() => setSync({ status: 'error', error: 'Saved progress can’t be reached right now. New answers are kept on this device and will upload when the connection returns.' }), 10_000);
+  artifactCol.onSnapshot(
+    (snap) => {
+      let changed = false;
+      let mine = null;
+      for (const d of snap.docs) {
+        const body = d.data();
+        if (mergeIncoming(body?.events)) changed = true;
+        if (d.id.startsWith(prefix)) {
+          const seq = Number(d.id.slice(prefix.length));
+          if (!mine || seq > mine.seq) mine = { id: d.id, seq, events: body?.events ?? [] };
+        }
+      }
+      if (!snap.metadata.fromCache && mine && (!myChunk || mine.seq > myChunk.seq || (mine.seq === myChunk.seq && mine.events.length >= myChunk.events.length))) myChunk = mine;
+      // Anything already stored in the cloud no longer needs pushing.
+      for (const d of snap.docs) for (const e of d.data()?.events ?? []) pending.delete(e.id);
+      if (changed) emit(); else write(PENDING, [...pending]);
+      if (!snap.metadata.fromCache) {
+        cloudReady = true;
+        clearTimeout(timeout);
+        setSync({ status: pending.size ? 'syncing' : 'synced', lastSync: Date.now(), error: null });
+        if (pending.size) scheduleSync();
+      }
+    },
+    (err) => { clearTimeout(timeout); setSync({ status: 'error', error: err.message ?? 'Sync stopped.' }); },
+  );
+  return true;
+}
+
+async function pushArtifact() {
+  if (!artifactCol || pushing || !cloudReady) return;
+  const toPush = events.filter((e) => pending.has(e.id));
+  if (!toPush.length) return;
+  pushing = true;
+  setSync({ status: 'syncing' });
+  try {
+    let chunk = myChunk ?? { id: `c-${deviceId}-1`, seq: 1, events: [] };
+    let queue = toPush;
+    while (queue.length) {
+      if (chunk.events.length >= CHUNK_MAX) chunk = { id: `c-${deviceId}-${chunk.seq + 1}`, seq: chunk.seq + 1, events: [] };
+      const room = CHUNK_MAX - chunk.events.length;
+      const next = { ...chunk, events: [...chunk.events, ...queue.slice(0, room)] };
+      await artifactCol.doc(next.id).set({ device: deviceId, events: next.events });
+      next.events.forEach((e) => pending.delete(e.id));
+      chunk = next;
+      queue = queue.slice(room);
+    }
+    myChunk = chunk;
+    write(PENDING, [...pending]);
+    setSync({ status: 'synced', lastSync: Date.now(), error: null });
+  } catch (err) {
+    const full = err?.code === 'quota_exceeded';
+    setSync({ status: 'error', error: full ? 'Your saved-progress space is full. Download a backup in Settings and ask for the store to be pruned.' : 'Couldn’t save to your account just now; will retry.' });
+    if (!full) setTimeout(() => scheduleSync(), 15_000);
+  } finally {
+    pushing = false;
+    if (events.some((e) => pending.has(e.id)) && syncState.status !== 'error') scheduleSync();
+  }
+}
+
+let artifactReady = null;
+export function startSync() {
+  artifactReady ??= initArtifact().catch(() => false);
+  return artifactReady;
+}
+startSync();
+
 let timer = null;
 function scheduleSync() {
-  if (!supabase) return;
+  if (!supabase && !artifactCol) return;
   clearTimeout(timer);
   timer = setTimeout(() => { sync().catch(() => {}); }, 1500);
 }
 
 export async function sync() {
+  if (artifactCol) return pushArtifact();
   if (!supabase) return;
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) { setSync({ status: 'signed-out' }); return; }

@@ -20,9 +20,13 @@ const TABS = [
   ['plan', 'Plan', 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4'],
 ];
 
+// Navigation lives in React state. Only plain tab names are mirrored into the URL
+// hash (the hosted page keeps a plain #name and nothing more).
+const LINKABLE = ['home', 'practice', 'topics', 'errors', 'plan', 'scores'];
 function parseHash() {
-  const [view = 'home', ...rest] = window.location.hash.replace(/^#\/?/, '').split('/');
-  return { view: view || 'home', arg: rest.join('/') };
+  let h = '';
+  try { h = window.location.hash.replace(/^#\/?/, '').split('/')[0]; } catch { /* no hash access */ }
+  return { view: LINKABLE.includes(h) ? h : 'home', arg: '' };
 }
 
 export default function App() {
@@ -32,6 +36,7 @@ export default function App() {
   const derived = useMemo(() => derive(events, bank), [events]);
   const [route, setRoute] = useState(parseHash);
   const [active, setActive] = useState(null);
+  const [notice, setNotice] = useState('');
 
   useEffect(() => {
     const on = () => setRoute(parseHash());
@@ -39,13 +44,17 @@ export default function App() {
     return () => window.removeEventListener('hashchange', on);
   }, []);
 
-  const go = (view, arg) => {
-    window.location.hash = `/${view}${arg ? `/${arg}` : ''}`;
+  const go = (view, arg = '') => {
+    setRoute({ view, arg });
+    try {
+      if (LINKABLE.includes(view) && !arg) history.replaceState(null, '', `#${view}`);
+    } catch { /* sandboxed history */ }
     window.scrollTo(0, 0);
   };
   const start = (spec) => {
     if (!spec.items.length) {
-      alert('No questions available for that yet.');
+      setNotice('No questions available for that yet.');
+      setTimeout(() => setNotice(''), 3000);
       return;
     }
     setActive({ ...spec, id: crypto.randomUUID(), startedAt: Date.now() });
@@ -74,22 +83,23 @@ export default function App() {
     <div className={`app ${inSession ? 'app-session' : ''}`}>
       {!inSession && (
         <header className="topbar">
-          <a className="brand" href="#/home">MCAT Prep</a>
+          <button className="brand" onClick={() => go('home')}>MCAT Prep</button>
           <span className={`sync-dot sync-${sync.status}`} title={`Sync: ${sync.status}`} />
-          <a className="icon-btn" href="#/settings" aria-label="Settings">
+          <button className="icon-btn" onClick={() => go('settings')} aria-label="Settings">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
-          </a>
+          </button>
         </header>
       )}
+      {notice && <div className="toast" role="status">{notice}</div>}
       <main className={inSession ? 'main-session' : 'main'}>{body}</main>
       {!inSession && (
         <nav className="tabbar">
           {TABS.map(([id, label, d]) => (
-            <a key={id} href={`#/${id}`} className={route.view === id || (id === 'home' && route.view === '') ? 'active' : ''}>
+            <button key={id} onClick={() => go(id)} className={route.view === id ? 'active' : ''} aria-current={route.view === id ? 'page' : undefined}>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
               <span>{label}</span>
               {id === 'errors' && derived.errorLog.length > 0 && <b className="badge">{derived.errorLog.length}</b>}
-            </a>
+            </button>
           ))}
         </nav>
       )}

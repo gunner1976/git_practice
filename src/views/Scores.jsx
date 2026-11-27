@@ -6,6 +6,7 @@ const TESTS = ['AAMC Sample Test', 'AAMC Practice Exam 1', 'AAMC Practice Exam 2
 const FIELDS = [['cars', 'CARS'], ['bb', 'Bio/Biochem'], ['cp', 'Chem/Phys'], ['ps', 'Psych/Soc']];
 
 export default function Scores({ derived }) {
+  const [del, setDel] = useState(null); // score id awaiting a second tap
   const [form, setForm] = useState({ test: TESTS[0], other: '', date: todayISO(), cars: '', bb: '', cp: '', ps: '' });
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const valid = (v) => v === '' || (Number(v) >= 118 && Number(v) <= 132);
@@ -45,8 +46,8 @@ export default function Scores({ derived }) {
       </Card>
       <Card title="History">
         {derived.scores.length === 0 ? <Empty>No official scores yet.</Empty> : (
-          <table className="table">
-            <thead><tr><th>Test</th><th>CARS</th><th>B/B</th><th>C/P</th><th>P/S</th><th>Total</th><th /></tr></thead>
+          <div className="scroll"><table className="table compact">
+            <thead><tr><th>Test</th><th>CARS</th><th>B/B</th><th>C/P</th><th>P/S</th><th>Total</th><th><span className="sr-only">Delete</span></th></tr></thead>
             <tbody>
               {derived.scores.map((s) => (
                 <tr key={s.id}>
@@ -54,11 +55,13 @@ export default function Scores({ derived }) {
                   <td className={s.cars >= 127 ? 'good' : ''}><b>{s.cars ?? '–'}</b></td>
                   {['bb', 'cp', 'ps'].map((k) => <td key={k} className={s[k] && s[k] < 124 ? 'over' : ''}>{s[k] ?? '–'}</td>)}
                   <td>{total(s) ?? '–'}</td>
-                  <td><button className="btn-text small" onClick={() => confirm('Delete this score?') && addEvent('score_del', { id: s.id })}>✕</button></td>
+                  <td>{del === s.id
+                    ? <button className="btn-text small danger" onClick={() => { addEvent('score_del', { id: s.id }); setDel(null); }}>Delete?</button>
+                    : <button className="btn-text small" aria-label={`Delete ${s.test} score`} onClick={() => setDel(s.id)}>✕</button>}</td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
     </div>
