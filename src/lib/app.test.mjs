@@ -33,11 +33,15 @@ test('question ids are unique across files', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('answer keys are not all the same letter in any section', () => {
+test('no answer letter is over-used in any section (guessing one letter must not pay)', () => {
   for (const s of ['CARS', 'BB', 'CP', 'PS']) {
-    const counts = {};
-    bank.list.filter((q) => q.section === s).forEach((q) => (counts[q.answer] = (counts[q.answer] ?? 0) + 1));
-    assert.ok(Object.keys(counts).length >= 3, `${s} answer spread ${JSON.stringify(counts)}`);
+    const qs = bank.list.filter((q) => q.section === s);
+    const counts = { A: 0, B: 0, C: 0, D: 0 };
+    qs.forEach((q) => counts[q.answer]++);
+    for (const [k, v] of Object.entries(counts)) {
+      assert.ok(v / qs.length <= 0.35, `${s}: ${k} is the answer ${v}/${qs.length} times ${JSON.stringify(counts)}`);
+      assert.ok(v / qs.length >= 0.15, `${s}: ${k} is the answer only ${v}/${qs.length} times ${JSON.stringify(counts)}`);
+    }
   }
 });
 
