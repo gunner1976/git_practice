@@ -14,11 +14,18 @@ export default function Settings({ derived, bank, flat, auth, sync: syncState })
     const { error } = await auth.signIn(email);
     setMsg(error ? error.message : 'Check your email for a sign-in link. Open it on this device.');
   };
-  const download = () => {
-    const blob = new Blob([exportJSON()], { type: 'application/json' });
+  const download = async () => {
+    const filename = `mcat-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    const data = exportJSON();
+    // Hosted on claude.ai, downloads go through the page's downloads capability.
+    const dl = window.claude?.use ? await window.claude.use('downloads').catch(() => null) : null;
+    if (dl) {
+      try { await dl.save({ filename, data }); setMsg('Backup saved.'); } catch { setMsg('Download was cancelled.'); }
+      return;
+    }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `mcat-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+    a.download = filename;
     a.click();
   };
   const upload = async (e) => {
@@ -32,7 +39,13 @@ export default function Settings({ derived, bank, flat, auth, sync: syncState })
       <h1 className="page-title">Settings</h1>
 
       <Card title="Sync between phone and laptop">
-        {!auth.configured ? (
+        {syncState.backend === 'claude' ? (
+          <>
+            <p className="small">Progress is saved to your Claude account automatically. Open this page on your phone or laptop while signed in to Claude and it picks up where you left off. Only you can see your progress.</p>
+            <p className="small">Status: {syncState.status === 'synced' ? 'saved' : syncState.status}{syncState.lastSync ? `, last saved ${new Date(syncState.lastSync).toLocaleTimeString()}` : ''}.</p>
+            {syncState.error && <p className="warn small">{syncState.error}</p>}
+          </>
+        ) : !auth.configured ? (
           <p className="small">Sync isn't set up on this deployment yet, so progress is saved on this device only. Use backup and restore below to move it. Setup steps are in the project README.</p>
         ) : auth.session ? (
           <>

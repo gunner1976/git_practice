@@ -38,7 +38,7 @@ export default function Topics({ derived, bank, flat, start, go, section: initia
     <div className="stack">
       <div className="seg" role="tablist">
         {SECTIONS.map((s) => (
-          <button key={s} role="tab" aria-selected={s === section} className={s === section ? 'active' : ''} onClick={() => { setSection(s); go('topics', s); }}>
+          <button key={s} role="tab" aria-selected={s === section} className={s === section ? 'active' : ''} onClick={() => setSection(s)}>
             {s === 'CARS' ? 'CARS' : s === 'BB' ? 'Bio' : s === 'CP' ? 'Chem/Phys' : 'Psych/Soc'}
           </button>
         ))}

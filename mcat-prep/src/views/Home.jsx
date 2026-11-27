@@ -73,7 +73,7 @@ export default function Home({ derived, bank, flat, go, start }) {
         </div>
       </Card>
 
-      <Card title="CARS score estimate" action={<a href="#/scores" className="small">Official scores →</a>}>
+      <Card title="CARS score estimate" action={<button className="linkbtn small" onClick={() => go('scores')}>Official scores →</button>}>
         <div className="tiles">
           <Tile
             label="estimated band"
@@ -128,7 +128,7 @@ export default function Home({ derived, bank, flat, go, start }) {
         )}
       </Card>
 
-      <Card title="Coverage" action={<a href="#/topics" className="small">Topic map →</a>}>
+      <Card title="Coverage" action={<button className="linkbtn small" onClick={() => go('topics')}>Topic map →</button>}>
         {coverage.map((c) => (
           <div key={c.s} className="cov-row">
             <div className="cov-label"><b>{SECTION_NAMES[c.s]}</b><span className="muted small">{c.attempted}/{c.total} topics practised · avg {pct(c.avg)}</span></div>

@@ -3,7 +3,7 @@ import { addEvent } from '../lib/store.js';
 import { Card, todayISO } from '../ui.jsx';
 import { buildPlan, TEST_DATES } from '../lib/plan.mjs';
 
-export default function Plan({ derived, flat }) {
+export default function Plan({ derived, flat, go }) {
   const testDate = derived.settings.testDate ?? TEST_DATES[0];
   const plan = useMemo(() => buildPlan({ test: testDate, categories: Object.values(flat.categories) }), [testDate, flat]);
   const today = todayISO();
@@ -54,7 +54,7 @@ export default function Plan({ derived, flat }) {
                         <input type="checkbox" checked={done(it.key)} onChange={(e) => addEvent('plan_done', { key: it.key, done: e.target.checked })} />
                         <span>{it.title}</span>
                       </label>
-                      {it.kind === 'full_length' && <a href="#/scores" className="small">log score</a>}
+                      {it.kind === 'full_length' && <button className="linkbtn small" onClick={() => go('scores')}>log score</button>}
                     </li>
                   ))}
                 </ul>
