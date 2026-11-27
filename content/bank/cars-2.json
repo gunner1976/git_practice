@@ -1,0 +1,651 @@
+{
+  "section": "CARS",
+  "source": "original",
+  "passages": [
+    {
+      "id": "cars-p005",
+      "area": "HUM",
+      "discipline": "Philosophy",
+      "title": "Hypocrisy and the Standing to Blame",
+      "body": "Few accusations end an argument as quickly as the charge of hypocrisy. A senator who campaigned against gambling is found at the card table; a parent who lectures about honesty is caught in a lie; and in each case the audience feels that something has been settled, though it is not always clear what. The senator's arguments about gambling are no weaker for his presence at the table. If they were sound before, they remain sound. Why, then, does the discovery feel like a refutation?\n\nThe logician's answer is that it should not. To reject a claim because of the character of the person making it is a textbook fallacy, and on this view our satisfaction at exposing hypocrites is a small vice of reasoning, a way of changing the subject from what is true to who is speaking. There is something bracing in this position, and I accept its core. Whatever we conclude about the hypocrite, we cannot conclude that he is wrong. A smoker who warns her children about cigarettes is, if anything, an unusually well-informed witness.\n\nBut the logician's view assumes that blame is a kind of assertion—a claim about the world that is either accurate or not. That assumption seems to me mistaken. When I blame you, I do more than report that you acted badly. I call on you to answer, and I implicitly present myself as someone entitled to issue that call, a member in good standing of the community whose norms you have violated. Blame is less a statement than a summons, and a summons can be defective even when every word of it is true. A clerk who serves papers on behalf of a court that has no jurisdiction may describe the case perfectly; the papers still have no force.\n\nWhat the hypocrite lacks, on this account, is not accuracy but standing. By exempting himself from the norm he invokes, he reveals that he does not regard it as binding on the two of you equally, and so his appeal to it reads less as an invitation to shared accountability than as an exercise of power. This is why the target of hypocritical blame so often responds not with a defense but with a counter-question—\"And what about you?\"—that the logician dismisses as evasion. It is not entirely evasion. It is a challenge to the summons itself.\n\nTwo qualifications keep this view from becoming an excuse for silence. First, standing is not lost wholesale. The gambling senator may have forfeited the right to scold card players, but not the right to blame a colleague for taking bribes; hypocrisy corrodes standing only with respect to the norm one has flouted. Second, standing can be recovered, and the means of recovery are revealing. The parent who says \"I lied to you last week, and I was wrong to; that is why I am asking you not to do the same\" has not become less guilty. What has changed is that the norm now visibly binds the speaker too. The admission does not erase the fault; it restores the symmetry on which the right to blame depends.\n\nIf this is correct, our instinctive reaction to hypocrisy is neither a fallacy nor a verdict. We are not entitled to think the hypocrite's claims false, but we are entitled to refuse his summons until he submits to the rule he is enforcing. The distinction matters because a culture that treats exposure as refutation will learn to ignore true warnings from flawed messengers, while a culture that ignores hypocrisy altogether will let blame become a privilege of those who exempt themselves.",
+      "questions": [
+        {
+          "id": "cars-p005-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "Which of the following best expresses the main point of the passage?",
+          "options": {
+            "A": "Hypocrisy shows that a speaker's moral claims are false, which is why exposing it ends an argument.",
+            "B": "Because judging claims by their speakers is a fallacy, hypocrisy has no bearing on the moral force of blame.",
+            "C": "Hypocrisy leaves the truth of a speaker's criticism intact but undermines, in a limited and recoverable way, the speaker's standing to blame.",
+            "D": "People who have violated a norm should refrain from blaming others until they have been punished for their own violation."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Reversed. The author explicitly accepts that \"we cannot conclude that he is wrong\"; the hypocrite's claims are not shown false.",
+            "B": "This is the logician's view, whose core the author accepts but whose assumption that blame is mere assertion the author rejects.",
+            "C": "Correct. The author distinguishes accuracy from standing (paragraph 4), then qualifies that standing is lost only for the flouted norm and can be recovered (paragraph 5).",
+            "D": "Too extreme and out of scope. The author says standing can be recovered by acknowledgment, not punishment, and warns against the view becoming \"an excuse for silence.\""
+          }
+        },
+        {
+          "id": "cars-p005-q2",
+          "skill": "C1",
+          "type": "meaning in context",
+          "difficulty": 3,
+          "stem": "In the third paragraph, the author's description of blame as \"a summons\" primarily conveys that blame:",
+          "options": {
+            "A": "calls on its target to answer and presupposes the blamer's authority to make that call.",
+            "B": "is a formal legal act that only institutions, not individuals, can properly perform.",
+            "C": "is an accurate report of wrongdoing that becomes forceful once it is stated publicly.",
+            "D": "is a threat of punishment directed by the powerful toward the weak."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author says blaming means \"I call on you to answer\" and \"present myself as someone entitled to issue that call.\"",
+            "B": "The court-and-clerk image is an analogy; the author applies the idea to everyday blame between individuals such as parents and children.",
+            "C": "This is close to the assertion model the author rejects; the point of \"summons\" is that blame is more than a report and can fail even when accurate.",
+            "D": "The author says hypocritical blame reads as \"an exercise of power,\" but that describes a defective summons, not what blame is in general."
+          }
+        },
+        {
+          "id": "cars-p005-q3",
+          "skill": "C2",
+          "type": "function of a claim",
+          "difficulty": 3,
+          "stem": "The example of a clerk serving papers for a court that lacks jurisdiction is used chiefly to:",
+          "options": {
+            "A": "suggest that moral blame ought to be governed by formal procedures like those of the courts.",
+            "B": "show that hypocrites are usually unaware that their criticisms lack force.",
+            "C": "illustrate the logician's view that the content of a claim matters more than who delivers it.",
+            "D": "illustrate how an act can be accurate in content yet lack force because of the authority behind it."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The analogy is illustrative; the author never proposes that blame be formalized or regulated.",
+            "B": "Nothing in the example concerns the clerk's awareness, and the passage makes no claim about what hypocrites typically know.",
+            "C": "Reversed. The example supports the author's view against the logician: the clerk describes the case \"perfectly,\" yet \"the papers still have no force.\"",
+            "D": "Correct. The analogy follows directly from \"a summons can be defective even when every word of it is true,\" modeling the gap between accuracy and standing."
+          }
+        },
+        {
+          "id": "cars-p005-q4",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 3,
+          "stem": "A city council member who frequently parks illegally publicly criticizes a fellow council member for accepting undisclosed gifts from developers. Based on the passage, the author would most likely say that the first council member:",
+          "options": {
+            "A": "has no standing to blame anyone until the parking violations are acknowledged.",
+            "B": "retains standing to make this criticism, because the norm being invoked is not the one the critic has violated.",
+            "C": "is making a false accusation, since a rule-breaker's judgments about rules are unreliable.",
+            "D": "is guilty of hypocrisy, which the colleague may rightly answer with \"And what about you?\""
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Too extreme. The author says \"standing is not lost wholesale\" and is lost \"only with respect to the norm one has flouted.\"",
+            "B": "Correct. This parallels the senator who may not scold card players but may still \"blame a colleague for taking bribes.\"",
+            "C": "The author denies that hypocrisy, let alone an unrelated violation, makes a speaker's claims false.",
+            "D": "Hypocrisy in the author's sense requires exempting oneself from the very norm invoked; parking rules are not the norm at issue here."
+          }
+        },
+        {
+          "id": "cars-p005-q5",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 4,
+          "stem": "Suppose a study found that people judge a warning about a health risk to be less likely to be true when they learn the person giving it engages in the risky behavior. How would this finding bear on the passage?",
+          "options": {
+            "A": "It would undermine the author's claim that hypocrisy affects standing rather than accuracy.",
+            "B": "It would support the logician's view that exposing hypocrisy is a legitimate way to evaluate claims.",
+            "C": "It would show that the author's distinction between accuracy and standing is not one people actually draw, refuting the argument.",
+            "D": "It would illustrate the tendency the author fears could lead people to disregard true warnings from flawed messengers."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The author's claim is normative (what we are entitled to conclude), not a prediction of how people judge; a study of people's reactions does not undermine it.",
+            "B": "The logician holds that hypocrisy is irrelevant to truth; the study shows people treating it as relevant, which the logician would call a fallacy.",
+            "C": "Too strong. The author grants that exposure \"feel[s] like a refutation\"; showing that people conflate the two does not refute an argument about what they ought to conclude.",
+            "D": "Correct. The last paragraph warns that \"a culture that treats exposure as refutation will learn to ignore true warnings from flawed messengers,\" and the smoker example makes the same point."
+          }
+        },
+        {
+          "id": "cars-p005-q6",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 2,
+          "stem": "A coach who was caught falsifying expense reports wants to discipline a player for lying about an injury. According to the passage, which approach would best restore the coach's standing to blame the player?",
+          "options": {
+            "A": "Openly acknowledging the falsified reports as wrong and making clear that the honesty rule applies to the coach as well.",
+            "B": "Pointing out that the player's lie is wrong regardless of what the coach has done.",
+            "C": "Delegating the discipline to an assistant coach who has no record of dishonesty.",
+            "D": "Apologizing privately to the team's owner while keeping the matter from the players."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Like the parent who says \"I lied to you last week, and I was wrong to,\" this makes \"the norm now visibly bind[] the speaker too,\" restoring symmetry.",
+            "B": "True, by the author's account, but it addresses accuracy, not standing; the author says accuracy alone does not give a summons force.",
+            "C": "This might avoid the problem, but it does not restore the coach's own standing, which is what the question asks about.",
+            "D": "Recovery depends on the norm \"visibly\" binding the speaker in relation to the person blamed; a private apology hidden from the players does not do this."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p006",
+      "area": "SS",
+      "discipline": "Economics",
+      "title": "The Queue and the Price",
+      "body": "Economists have long regarded the queue as a confession of failure. When people line up for bread, for concert tickets, or for a table at a popular restaurant, the textbook diagnosis is that the price is too low: demand exceeds supply at the posted price, and the shortfall is being settled not in money but in time. Since the hours spent waiting produce nothing—the bread is not fresher for having been waited for—the queue is pure waste, a loss that a higher price would eliminate. Raise the price until the line disappears, the argument runs, and the same goods reach the people who value them most, while everyone else gets the afternoon back.\n\nThe argument is elegant, and within its premises it is correct. My quarrel is with one of those premises: that willingness to pay is a reliable measure of how much someone values a thing. Willingness to pay depends on two quantities, desire and means, and a price system cannot tell them apart. A wealthy collector and a devoted student may want the same concert ticket with equal intensity; the price mechanism will award it to the collector every time and record the outcome as efficient. Time, by contrast, is distributed with a democratic stubbornness that money is not. Everyone has twenty-four hours. When goods are rationed by waiting, the student's devotion can register in a currency she holds in roughly the same quantity as the collector.\n\nThis is not a sentimental point. It helps explain why societies so often reach for queues precisely where they feel that allocation by wealth would be illegitimate: emergency rooms, waiting lists for public housing, free admission days at museums, first-come seating at a public hearing. In such cases the waste of the queue is not overlooked but accepted as the cost of keeping a certain kind of good beyond the reach of purchasing power. The economist who calls this inefficient is not wrong, but has answered a question no one in the line was asking.\n\nStill, the egalitarian case for waiting is weaker than its defenders often admit, and for a reason that mirrors my objection to prices. Time is equally distributed only in the trivial sense that every day has the same length. The hours a person can actually spare are anything but equal. The single parent on a fixed shift, the caregiver who cannot leave an elderly relative, the hourly worker who forfeits wages for every minute in line—these people are poor in time in exactly the way others are poor in money. Worse, the wealthy can often convert money into time, hiring others to stand in line or paying for services that bypass the queue altogether. A rationing system meant to neutralize wealth can thus quietly readmit it through the back door.\n\nWhat follows is not that queues are better than prices, or the reverse, but that each encodes a judgment about which inequality we are more willing to tolerate. A market price asks whose wallet is deepest; a queue asks whose day is emptiest. Neither question is neutral, and the choice between them is not a technical matter that efficiency calculations can resolve. It is a moral choice about what kind of scarcity a good should be subject to—and it ought to be argued about as one, rather than settled by whichever discipline happens to own the vocabulary.",
+      "questions": [
+        {
+          "id": "cars-p006-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "The author's primary purpose in the passage is to argue that:",
+          "options": {
+            "A": "queues are a fairer way to allocate scarce goods than prices, because everyone has the same amount of time.",
+            "B": "choosing between prices and queues is a moral decision about which inequality to accept, not a question efficiency can settle.",
+            "C": "economists are mistaken to regard the time spent waiting in line as wasted.",
+            "D": "the wealthy have learned to exploit queues, so prices should replace them wherever possible."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The author explicitly denies that \"queues are better than prices\" and argues that time is equal \"only in the trivial sense.\"",
+            "B": "Correct. The final paragraph states that each mechanism \"encodes a judgment about which inequality we are more willing to tolerate\" and that the choice \"is a moral choice.\"",
+            "C": "The author concedes the economist \"is not wrong\" that queues are inefficient; the objection is to the premise about willingness to pay.",
+            "D": "The author notes the wealthy can bypass queues but draws no conclusion favoring prices; the conclusion rejects ranking either mechanism."
+          }
+        },
+        {
+          "id": "cars-p006-q2",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 3,
+          "stem": "It can most reasonably be inferred that the author regards the economist's case for raising prices to eliminate queues as:",
+          "options": {
+            "A": "logically flawed and therefore irrelevant to policy.",
+            "B": "correct, since willingness to pay is the best available measure of value.",
+            "C": "valid given its assumptions, but resting on a questionable assumption about what willingness to pay measures.",
+            "D": "sentimental, because it ignores the hardships faced by people with little spare time."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The author calls the argument \"elegant\" and \"correct\" within its premises, so it is not logically flawed.",
+            "B": "Reversed. The author's \"quarrel\" is precisely with the premise that willingness to pay reliably measures value.",
+            "C": "Correct. \"Within its premises it is correct. My quarrel is with one of those premises: that willingness to pay is a reliable measure.\"",
+            "D": "The author uses \"sentimental\" of the author's own point (\"This is not a sentimental point\"), and the time-poor argument is aimed at queue defenders, not economists."
+          }
+        },
+        {
+          "id": "cars-p006-q3",
+          "skill": "C2",
+          "type": "evaluating evidence",
+          "difficulty": 2,
+          "stem": "The author's claim that societies tend to use queues where allocation by wealth would seem illegitimate is supported primarily by:",
+          "options": {
+            "A": "a list of institutions that ration access by waiting rather than by price.",
+            "B": "statistical evidence comparing the welfare effects of queues and prices.",
+            "C": "the testimony of people who have waited in lines for public services.",
+            "D": "an analogy between waiting in line and paying with money."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The claim is followed by \"emergency rooms, waiting lists for public housing, free admission days at museums, first-come seating at a public hearing.\"",
+            "B": "No statistics or welfare measurements appear anywhere in the passage.",
+            "C": "The passage reports no one's testimony; the people in line are discussed only in general terms.",
+            "D": "The comparison of time to a \"currency\" appears in the previous paragraph and supports a different point, the equal distribution of time."
+          }
+        },
+        {
+          "id": "cars-p006-q4",
+          "skill": "C1",
+          "type": "detail",
+          "difficulty": 2,
+          "stem": "According to the passage, one way that wealth can re-enter a system of allocation by waiting is that wealthy people can:",
+          "options": {
+            "A": "afford to give up wages for the time they spend in line.",
+            "B": "persuade institutions to raise prices until queues disappear.",
+            "C": "purchase goods before a queue forms by paying higher prices.",
+            "D": "pay others to wait for them or pay for services that avoid the queue."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The passage mentions forfeited wages as a burden on hourly workers, not as an advantage of the wealthy.",
+            "B": "The passage never describes the wealthy lobbying institutions.",
+            "C": "Buying ahead at a higher price describes a price system, not a way of gaming a queue; the passage does not mention it.",
+            "D": "Correct. \"The wealthy can often convert money into time, hiring others to stand in line or paying for services that bypass the queue altogether.\""
+          }
+        },
+        {
+          "id": "cars-p006-q5",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 3,
+          "stem": "A city distributes its limited community garden plots free of charge, to whoever is first in line on the morning applications open. Most plots go to retirees. Based on the passage, the author would most likely view this outcome as:",
+          "options": {
+            "A": "evidence that the city should auction the plots, since retirees may not value them most.",
+            "B": "an example of a queue replacing an inequality of money with an inequality of available time.",
+            "C": "proof that queues are an inherently unfair method of allocation.",
+            "D": "an efficient result, since those who waited longest revealed the greatest desire for the plots."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The author never recommends prices over queues, and notes that prices conflate desire with means.",
+            "B": "Correct. Retirees have more spare hours, illustrating the author's point that \"the hours a person can actually spare are anything but equal\" and that a queue \"asks whose day is emptiest.\"",
+            "C": "Too extreme. The author says neither mechanism is neutral but does not call queues inherently unfair; they may be accepted as a cost for certain goods.",
+            "D": "The author concedes queues are inefficient in the economist's sense and argues that waiting reflects spare time as well as desire."
+          }
+        },
+        {
+          "id": "cars-p006-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 5,
+          "stem": "Suppose research in a particular city showed that the residents with the highest incomes also had the most discretionary time each week. This finding would most likely:",
+          "options": {
+            "A": "refute the author's claim that time is distributed more equally than money.",
+            "B": "show that the economist's case for prices was correct all along.",
+            "C": "reinforce the author's caution that rationing by waiting may fail to neutralize the advantages of wealth.",
+            "D": "have no bearing on the passage, which concerns the ethics rather than the facts of allocation."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The author already says time is equal \"only in the trivial sense that every day has the same length\"; a finding about spare time is consistent with that concession rather than refuting it.",
+            "B": "The finding concerns queues; it does nothing to rescue the premise that willingness to pay measures value, which the author's critique of prices targets.",
+            "C": "Correct. If the rich are also time-rich, a queue would favor them too, extending the fourth paragraph's warning that wealth can be readmitted \"through the back door.\"",
+            "D": "The author's moral argument relies on factual claims about who has spare time, so evidence about discretionary time is directly relevant."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p007",
+      "area": "HUM",
+      "discipline": "Architecture",
+      "title": "The Unfinished Building",
+      "body": "Architectural criticism has a weakness for the photograph taken on opening day. The building stands empty and immaculate, its furniture placed as the architect intended, its walls not yet marked by a single nail. This is the image that wins prizes and fills monographs, and it quietly shapes what we take a building to be: a finished object, complete at the moment its designer stepped away. Everything that happens afterward—the partition added by a growing office, the porch enclosed to make a bedroom, the warehouse turned into apartments—appears in this light as a kind of damage, tolerable at best.\n\nI want to suggest that this picture has things backward. A building's life begins, rather than ends, on opening day, and most of that life will be spent serving purposes its architect did not foresee. Houses built for large families are occupied by single tenants; schools become offices; churches become concert halls, and occasionally bars. A design judged only by how well it fits its original program is being judged on its first decade out of perhaps a hundred and fifty. The more telling question is how gracefully it accepts revision.\n\nThe champions of the finished building have a serious reply. Architecture, they argue, is an art, and art requires the integrity of a completed vision. We do not ask a composer to leave gaps in a symphony for later performers to fill, and we would not praise a sculptor for leaving the marble half-carved so that future owners might finish it to taste. A building conceived as endlessly adaptable risks becoming a mere container—a warehouse with good intentions—whose very neutrality is a refusal to say anything. There is truth in this. Some of the most dispiriting buildings of the last century were designed around the promise of flexibility and achieved only blankness: open floors so featureless that no use could ever feel at home in them.\n\nBut the reply mistakes what adaptability requires. The buildings that have absorbed the most change are rarely the neutral ones. They are, more often, buildings with strong bones and loose flesh: a clear structural order, generous ceiling heights, robust materials, windows placed with conviction—and within that order, room for partitions, stairs, and uses to come and go. The old mill with its thick walls and regular bays has outlived a dozen industries not because it was characterless but because its character lay in the frame rather than the fittings. Such buildings make a strong statement; they simply make it at the level that endures.\n\nNone of this means every building should be designed for its own transformation. A memorial whose meaning depends on a precise sequence of spaces may rightly resist alteration, as a poem resists editing. But memorials are rare, and the logic appropriate to them has been extended, by a profession that prizes authorship, to buildings that will spend most of their existence housing ordinary and unpredictable lives. The architect who designs for that future surrenders some control over the work. What is gained is a building that can go on being used, which is, after all, the condition on which any building continues to be seen at all.",
+      "questions": [
+        {
+          "id": "cars-p007-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "Which of the following statements best captures the central claim of the passage?",
+          "options": {
+            "A": "Buildings should be designed to be as neutral and flexible as possible so that any future use can be accommodated.",
+            "B": "Architecture is not truly an art, because buildings are inevitably altered after they are completed.",
+            "C": "Architects should design memorials with the same adaptability as ordinary buildings.",
+            "D": "Most buildings should be judged by how well they accommodate unforeseen change, which is best achieved through a strong structural framework rather than neutrality."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The author criticizes buildings that pursued flexibility and \"achieved only blankness\"; neutrality is not the goal.",
+            "B": "The author never denies that architecture is an art; the argument concerns where a building's artistic character should lie.",
+            "C": "Reversed. The author says a memorial \"may rightly resist alteration.\"",
+            "D": "Correct. The author argues that \"the more telling question is how gracefully it accepts revision\" and that adaptable buildings have \"strong bones and loose flesh.\""
+          }
+        },
+        {
+          "id": "cars-p007-q2",
+          "skill": "C1",
+          "type": "tone",
+          "difficulty": 3,
+          "stem": "The author's attitude toward the \"champions of the finished building\" is best described as:",
+          "options": {
+            "A": "scornful, treating their concern for artistic integrity as vanity.",
+            "B": "respectful disagreement, granting part of their objection while rejecting its conclusion.",
+            "C": "wholehearted agreement, since the author also opposes designs built around flexibility.",
+            "D": "indifferent, presenting their view only to fill out the background of the debate."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The author calls their reply \"serious\" and concedes \"There is truth in this,\" which is not scorn.",
+            "B": "Correct. The author concedes that some flexible buildings \"achieved only blankness\" but then argues that \"the reply mistakes what adaptability requires.\"",
+            "C": "The author shares their dislike of blank flexibility but opposes their central position that a building is a finished object.",
+            "D": "The author engages the view at length and answers it directly in the following paragraph."
+          }
+        },
+        {
+          "id": "cars-p007-q3",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 3,
+          "stem": "The passage suggests that the dispiriting buildings designed \"around the promise of flexibility\" failed mainly because they:",
+          "options": {
+            "A": "were built of materials that could not withstand repeated renovation.",
+            "B": "were designed by architects who cared too much about their own authorship.",
+            "C": "lacked the strong structural character that allows a building to absorb change.",
+            "D": "were converted to uses too far from their original purpose."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Robust materials are listed among the traits of adaptable buildings, but the passage never says the flexible buildings failed for material reasons.",
+            "B": "The passage links concern for authorship to the opposite error: treating ordinary buildings as fixed works like memorials.",
+            "C": "Correct. They achieved \"only blankness,\" whereas the author says adaptable buildings \"are rarely the neutral ones\" and have their character \"in the frame.\"",
+            "D": "The passage praises buildings that took on very different uses, such as churches turned into concert halls, so distance from the original purpose is not the problem."
+          }
+        },
+        {
+          "id": "cars-p007-q4",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 3,
+          "stem": "Which of the following proposed designs would the author most likely consider the best model for an ordinary new building?",
+          "options": {
+            "A": "A library with an exposed, regular concrete frame, high ceilings, and interior walls that are not load-bearing.",
+            "B": "A single open hall with movable screens, uniform lighting, and no fixed interior features.",
+            "C": "A museum whose galleries are each custom-shaped around a specific work in the collection.",
+            "D": "A lightweight modular structure designed to be dismantled and replaced after twenty years."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. This matches \"strong bones and loose flesh\": a \"clear structural order, generous ceiling heights,\" with room for partitions to change.",
+            "B": "This resembles the \"open floors so featureless that no use could ever feel at home in them\" that the author criticizes.",
+            "C": "A design fitted tightly to its original program is what the author says is judged \"on its first decade\" only.",
+            "D": "The author values buildings that \"go on being used\" for a century or more; a disposable structure abandons that aim."
+          }
+        },
+        {
+          "id": "cars-p007-q5",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 4,
+          "stem": "Suppose a survey of old buildings found that those most often demolished rather than converted to new uses were ones with low ceilings and irregular load-bearing interior walls, regardless of how highly critics had praised them when new. This finding would:",
+          "options": {
+            "A": "weaken the author's argument, since it shows that critical acclaim has no bearing on a building's lifespan.",
+            "B": "weaken the author's argument, since it shows that strong structural features prevent conversion.",
+            "C": "neither strengthen nor weaken the argument, since the author is concerned with artistic value rather than survival.",
+            "D": "strengthen the author's claim that a building's capacity for change depends on generous structure rather than on how it was judged at completion."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The author argues that opening-day judgments are a poor guide, so evidence that acclaim did not predict survival supports rather than weakens the argument.",
+            "B": "Low ceilings and irregular walls are the opposite of the \"clear structural order\" and \"generous ceiling heights\" the author praises.",
+            "C": "The author explicitly ties value to survival: being used is \"the condition on which any building continues to be seen at all.\"",
+            "D": "Correct. The finding matches the \"strong bones\" thesis and the critique of the opening-day photograph that \"wins prizes.\""
+          }
+        },
+        {
+          "id": "cars-p007-q6",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 4,
+          "stem": "A preservation board proposes forbidding all interior alterations to an ordinary apartment building because it was designed by a famous architect. The author would most likely respond that the proposal:",
+          "options": {
+            "A": "wrongly applies to a building meant for everyday life a standard suited to rare works like memorials.",
+            "B": "is justified, because a famous architect's completed vision deserves the integrity owed to a work of art.",
+            "C": "is justified only if the building's interior is neutral enough to need no changes.",
+            "D": "reflects the author's own view that most buildings should resist alteration as a poem resists editing."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author complains that the logic suited to memorials \"has been extended, by a profession that prizes authorship, to buildings that will spend most of their existence housing ordinary and unpredictable lives.\"",
+            "B": "This is the position of the champions of the finished building, which the author rejects for ordinary buildings.",
+            "C": "The author ties a building's worth to its capacity for change, not to whether it can avoid change; the passage offers no such condition.",
+            "D": "Reversed. The poem comparison is reserved for memorials, which the author says are \"rare.\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p008",
+      "area": "SS",
+      "discipline": "Linguistics",
+      "title": "What the Archive Cannot Hold",
+      "body": "When the last fluent speaker of a language dies, the event is often reported as an extinction, and the linguists who recorded her in her final years are cast as rescuers who arrived just in time. The recordings, the dictionaries, the annotated grammars—these, we are told, preserve the language for posterity. I want to question the word preserve. What is kept in an archive is something real and valuable, but it is not the language in the sense that mattered to the people who spoke it.\n\nA language, for its speakers, is not primarily a code but a practice. It lives in the teasing between siblings, in the particular formula with which one declines food at a neighbor's house, in the way a grandmother's voice drops when she tells a certain kind of story. A grammar can describe the conditional mood; it cannot describe what it was like to be scolded in it. The documentary record captures form with extraordinary precision—sound systems, word order, inflection—while the social life that gave those forms their point slips through the net. This is not a failure of method. It is a consequence of what any record, however detailed, can be.\n\nDefenders of documentation respond, reasonably, that a record is better than nothing, and that history offers cases where records made a decisive difference. Communities have reawakened languages that had no living speakers, working from missionary word lists, field notebooks, and recordings made decades before. In these cases the archive did not merely memorialize the language; it supplied the seed from which new speakers grew. To dismiss documentation as mere taxidermy is to insult the communities who have used it to recover what was taken from them.\n\nI accept this, and it is precisely why the word preserve troubles me. In every successful case of revival, what restored the language was not the archive but people: families who decided to speak it at the dinner table, teachers who learned it as adults and taught it badly before teaching it well, children who grew up with it as one of their own. The archive was necessary but radically insufficient. And the revived languages are, by the testimony of their own speakers, not identical to what was lost; they are new growth from old roots, with fresh idioms, borrowed words, and pronunciations no ancestor would recognize. That is a triumph, not a defect. But it shows that what the archive held was potential, not the language itself.\n\nThe distinction has practical consequences. If we believe that documentation preserves languages, then funding a linguist to record the last speakers looks like a complete response to language loss, and the question of whether anyone will speak the language tomorrow can be quietly set aside. If instead we see the archive as a resource awaiting a community, then the more urgent investments are the unglamorous ones: support for parents raising children in an endangered language while they still can, for schools that teach in it, for the ordinary settings in which a language is used rather than studied. Recording the speakers who remain is worth doing. It is simply not the same as giving their language a future.",
+      "questions": [
+        {
+          "id": "cars-p008-q1",
+          "skill": "C1",
+          "type": "detail",
+          "difficulty": 2,
+          "stem": "According to the passage, languages revived from archival materials differ from the languages that were lost in that they:",
+          "options": {
+            "A": "have simpler grammars, because archives record only basic forms.",
+            "B": "include new idioms, borrowed words, and pronunciations that earlier speakers would not recognize.",
+            "C": "are spoken only in schools and not in ordinary family settings.",
+            "D": "lack the conditional mood and other forms that documentation failed to capture."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The passage says documentation captures form \"with extraordinary precision\"; it never says revived grammars are simpler.",
+            "B": "Correct. Revived languages are \"new growth from old roots, with fresh idioms, borrowed words, and pronunciations no ancestor would recognize.\"",
+            "C": "Contradicted by the passage, which credits \"families who decided to speak it at the dinner table.\"",
+            "D": "The conditional mood is used to show that a grammar can describe forms but not lived experience; the passage says forms are what records capture well."
+          }
+        },
+        {
+          "id": "cars-p008-q2",
+          "skill": "C2",
+          "type": "function of a claim",
+          "difficulty": 3,
+          "stem": "The author's remark that a grammar \"cannot describe what it was like to be scolded in\" the conditional mood serves mainly to:",
+          "options": {
+            "A": "criticize linguists for neglecting the emotional side of language in their fieldwork.",
+            "B": "suggest that the conditional mood is especially difficult to document accurately.",
+            "C": "illustrate the gap between the formal features a record captures and the social experience of using a language.",
+            "D": "argue that revived languages will never develop the emotional range of the originals."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The author says the gap \"is not a failure of method\" but a limit of \"what any record, however detailed, can be,\" so it is not a criticism of linguists.",
+            "B": "The conditional mood is just an example of a form a grammar can describe well; the point is not about difficulty.",
+            "C": "Correct. The remark leads directly to the claim that records capture \"form with extraordinary precision\" while \"the social life that gave those forms their point slips through the net.\"",
+            "D": "The remark concerns archives, not revived languages, which the author later calls \"a triumph.\""
+          }
+        },
+        {
+          "id": "cars-p008-q3",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 3,
+          "stem": "The author would most likely agree with which of the following statements about the work of documentary linguists?",
+          "options": {
+            "A": "It can be essential to reviving a language, but it cannot by itself keep a language alive.",
+            "B": "It is a form of taxidermy that preserves only the outward shape of a language.",
+            "C": "It is the most important response to language loss, provided recordings are detailed enough.",
+            "D": "It has done more harm than good by distracting communities from speaking their languages."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author says \"the archive was necessary but radically insufficient\" and that recording speakers \"is worth doing\" but \"not the same as giving their language a future.\"",
+            "B": "The author reports and accepts the defenders' rebuttal that dismissing documentation \"as mere taxidermy\" insults communities who used it.",
+            "C": "Reversed. The author warns against treating recording as \"a complete response to language loss\" and says no record \"however detailed\" captures the practice.",
+            "D": "Too extreme. The author worries about funding priorities but calls archives \"real and valuable\" and never says they harmed communities."
+          }
+        },
+        {
+          "id": "cars-p008-q4",
+          "skill": "C2",
+          "type": "evaluating evidence",
+          "difficulty": 3,
+          "stem": "The author's claim that revived languages are not identical to the languages that were lost is supported primarily by:",
+          "options": {
+            "A": "comparison of modern recordings with archival recordings made decades earlier.",
+            "B": "the reports of missionaries who compiled early word lists.",
+            "C": "the author's analysis of what grammars can and cannot describe.",
+            "D": "an appeal to the testimony of the revived languages' own speakers."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "No such comparison of recordings is described in the passage.",
+            "B": "Missionary word lists are mentioned as sources for revival, not as evidence about how revived languages differ.",
+            "C": "That analysis, in the second paragraph, concerns the limits of records, not differences between revived and original languages.",
+            "D": "Correct. The revived languages are not identical to what was lost \"by the testimony of their own speakers.\""
+          }
+        },
+        {
+          "id": "cars-p008-q5",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 2,
+          "stem": "A foundation has funds for one project concerning an endangered language with a few elderly speakers. Based on the passage, which project would the author most likely regard as the most urgent?",
+          "options": {
+            "A": "Digitizing and publishing the existing field recordings online.",
+            "B": "Hiring a linguist to complete a comprehensive reference grammar.",
+            "C": "Supporting an immersion preschool where children and parents use the language daily.",
+            "D": "Producing a documentary film about the last speakers' lives."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Making records accessible is useful, but the author calls archives \"potential\" and urges investment in settings where a language is \"used rather than studied.\"",
+            "B": "This is the documentation-as-preservation approach the author says should not be treated as \"a complete response.\"",
+            "C": "Correct. The author names \"support for parents raising children in an endangered language\" and \"schools that teach in it\" as the more urgent investments.",
+            "D": "A film about speakers is another record; it does nothing to create new speakers."
+          }
+        },
+        {
+          "id": "cars-p008-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 5,
+          "stem": "Suppose a community revived a language that had no living speakers, working from archival recordings alone, and linguists judged the new speakers' speech to be nearly indistinguishable from the recordings. How would this case affect the author's argument?",
+          "options": {
+            "A": "It would undermine the author's central claim that people, rather than archives, are what restore a language.",
+            "B": "It would weaken the claim that revived languages are new growth rather than restorations, but not the claim that people, not archives, accomplish revival.",
+            "C": "It would strengthen the author's argument, since it confirms that archives capture form with extraordinary precision.",
+            "D": "It would have no effect, since the author's argument concerns only languages that still have living speakers."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The revival still required a community of people to learn and speak the language, so the case is consistent with the claim that people restore languages.",
+            "B": "Correct. The case cuts against \"not identical to what was lost\" and \"pronunciations no ancestor would recognize,\" but the revival still depended on people choosing to speak the language.",
+            "C": "Precise archives are conceded in the passage, but the case challenges the author's claim that revived languages differ from the originals, so it does not simply strengthen the argument.",
+            "D": "The author discusses revival of languages \"that had no living speakers\" at length, so the case is squarely relevant."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p009",
+      "area": "SS",
+      "discipline": "Political Science",
+      "title": "The Composure of Losers",
+      "body": "Theories of democracy usually begin with the winners. They ask how a majority should be formed, what it may legitimately do, and how its will can be faithfully translated into law. These are real questions, but they share an odd blind spot: in any contested election, a large share of the citizens—sometimes nearly half—get nothing they voted for. A theory that explains why winners may rule says little about why losers should go along. And it is the losers, far more than the winners, whose conduct determines whether a democracy survives.\n\nI want to propose that democracy's distinctive achievement is not that it lets the majority govern, which many arrangements can claim, but that it makes losing tolerable. A defeated faction under a monarchy or a junta may face exile, prison, or worse; a defeated party in a functioning democracy faces a few years in opposition, with its members' property, liberty, and voices intact, and with a scheduled chance to try again. The cost of losing has been made low enough that accepting defeat is a better bet than resisting it. Elections, on this view, are less a method of discovering the popular will than a device for converting what would otherwise be open conflict into a temporary and survivable setback.\n\nThose who defend democracy on the grounds of its outcomes will find this account deflationary. Surely, they will say, the point is that democratic decisions are better—wiser, because they draw on the judgment of many, or more just, because they count each citizen's preferences equally. To reduce democracy to an arrangement for keeping the peace among rivals seems to abandon everything that makes it worth admiring. I do not deny that democracies sometimes decide well, nor that equal votes express a real form of respect. But the outcome view struggles with an awkward fact: majorities regularly decide badly, and citizens in the losing camp routinely believe they have. If democracy's authority depended on the quality of its decisions, every bad decision would weaken the losers' reason to comply, and the losers would rarely grant that a decision was good. The authority must rest on something the losers can accept even while believing the result mistaken.\n\nThat something, I suggest, is the reasonable expectation of winning later. This is also where my account must admit its limits. A loss is tolerable only if it is temporary, and for some groups it is not. A religious or ethnic minority that can be outvoted on every question, in every election, indefinitely, is not experiencing democratic loss in the sense I have described; it is experiencing subjection by arithmetic. For such a group the promise of \"next time\" is empty, and the argument for its acceptance of defeat collapses. This is why constitutional protections, federal arrangements, and guaranteed rights are not departures from democracy but conditions of it: they cap what a permanent minority can lose, restoring a bargain that elections alone cannot secure.\n\nIf this account is correct, the health of a democracy is measured less by the satisfaction of its winners than by the composure of its losers. A country where the defeated concede, organize, and return has something more valuable than any single good decision. A country where losing has come to feel like ruin—where each election is described as the last—has lost the very thing that made its elections worth holding, whatever their results.",
+      "questions": [
+        {
+          "id": "cars-p009-q1",
+          "skill": "C1",
+          "type": "meaning in context",
+          "difficulty": 3,
+          "stem": "In the fourth paragraph, the phrase \"subjection by arithmetic\" most nearly refers to:",
+          "options": {
+            "A": "domination of a group that is carried out through majority voting itself, because the group can never prevail.",
+            "B": "the use of manipulated vote counts to keep a minority out of power.",
+            "C": "the ordinary experience of losing an election by a narrow margin.",
+            "D": "a constitutional rule that gives smaller groups less voting weight."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The phrase describes a minority \"outvoted on every question, in every election, indefinitely\": the majority procedure works as designed, yet the result is subjection.",
+            "B": "The passage never mentions fraud; the point is that honest counting alone produces the minority's permanent defeat.",
+            "C": "Reversed. The author says such a minority \"is not experiencing democratic loss in the sense I have described,\" which is the ordinary, temporary kind.",
+            "D": "The author presents constitutional protections as the remedy for this condition, not its cause."
+          }
+        },
+        {
+          "id": "cars-p009-q2",
+          "skill": "C2",
+          "type": "function of a claim",
+          "difficulty": 2,
+          "stem": "The author's reference to defeated factions under \"a monarchy or a junta\" serves mainly to:",
+          "options": {
+            "A": "show that democracy is the only system in which a majority can govern.",
+            "B": "suggest that nondemocratic regimes are less stable than democracies.",
+            "C": "contrast the high cost of losing in other systems with the low, survivable cost of losing in a democracy.",
+            "D": "argue that losers in a democracy should be grateful for the outcomes of elections."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The author says majority rule is something \"many arrangements can claim,\" so the comparison does not concern who governs.",
+            "B": "Stability is not directly compared; the contrast concerns what happens to those who lose.",
+            "C": "Correct. Exile and prison are set against \"a few years in opposition\" with \"property, liberty, and voices intact,\" supporting the claim that democracy \"makes losing tolerable.\"",
+            "D": "The author argues that losers may accept results \"even while believing the result mistaken,\" not that they should be grateful for them."
+          }
+        },
+        {
+          "id": "cars-p009-q3",
+          "skill": "C1",
+          "type": "tone",
+          "difficulty": 3,
+          "stem": "The author's attitude toward those who defend democracy \"on the grounds of its outcomes\" is best described as:",
+          "options": {
+            "A": "dismissive, regarding their position as naive idealism.",
+            "B": "measured disagreement, granting some of their points while denying that outcomes can ground democracy's authority.",
+            "C": "full agreement, since the author also regards democratic decisions as wiser than the alternatives.",
+            "D": "neutral, presenting their position without evaluating it."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The author concedes that democracies \"sometimes decide well\" and that equal votes \"express a real form of respect,\" which is not dismissive.",
+            "B": "Correct. After those concessions, the author argues that the outcome view \"struggles with an awkward fact\" and that authority \"must rest on something\" else.",
+            "C": "The author never claims democratic decisions are wiser and notes that \"majorities regularly decide badly.\"",
+            "D": "The author openly argues against the outcome view, so the tone is not neutral."
+          }
+        },
+        {
+          "id": "cars-p009-q4",
+          "skill": "C2",
+          "type": "evaluating evidence",
+          "difficulty": 3,
+          "stem": "The author's claim that democratic authority cannot rest on the quality of democratic decisions is supported mainly by:",
+          "options": {
+            "A": "survey data showing that most citizens consider recent government decisions mistaken.",
+            "B": "a historical example of a democracy that collapsed after a series of poor decisions.",
+            "C": "an appeal to the authority of earlier democratic theorists.",
+            "D": "the observation that majorities often decide badly and losers seldom think otherwise, together with reasoning about what would follow for compliance."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "No surveys or numerical data appear in the passage.",
+            "B": "The passage offers no historical case studies of collapse.",
+            "C": "The author cites no theorists by name and argues directly from observation and reasoning.",
+            "D": "Correct. The author cites the \"awkward fact\" that majorities decide badly and losers believe they have, then reasons that every bad decision \"would weaken the losers' reason to comply.\""
+          }
+        },
+        {
+          "id": "cars-p009-q5",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 4,
+          "stem": "Suppose a cross-national study found that electoral losers more often refuse to concede in countries where former officeholders are routinely prosecuted after leaving power. This finding would most likely:",
+          "options": {
+            "A": "support the author's view that losers accept defeat when the cost of losing is kept low.",
+            "B": "weaken the author's view, since it shows that losers' behavior depends on legal institutions rather than elections.",
+            "C": "support the outcome view, since prosecutions signal that previous governments decided badly.",
+            "D": "be irrelevant, since the author's argument concerns the satisfaction of winners."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Prosecution raises the cost of losing, and the author argues that acceptance depends on that cost being \"low enough that accepting defeat is a better bet than resisting it.\"",
+            "B": "The author already holds that elections alone cannot secure the bargain and that other institutions, such as guaranteed rights, help cap losses; the finding fits this view.",
+            "C": "The finding concerns whether losers concede, not whether decisions were good; nothing in it bears on the quality of outcomes.",
+            "D": "Reversed. The author says democratic health is measured \"less by the satisfaction of its winners than by the composure of its losers.\""
+          }
+        },
+        {
+          "id": "cars-p009-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 5,
+          "stem": "Suppose an ethnic minority in a certain country has never won a national election and has no realistic prospect of doing so, yet for decades it has accepted electoral defeats peacefully. Its language, property, and regional self-government are firmly guaranteed by the constitution. How does this case bear on the passage?",
+          "options": {
+            "A": "It contradicts the author's position, since the minority accepts defeat without any expectation of winning later.",
+            "B": "It supports the outcome view, since the minority must judge the majority's decisions to be good.",
+            "C": "It is consistent with the author's view that guaranteed rights can limit what a permanent minority loses and so make its defeats bearable.",
+            "D": "It shows that the author overstates the danger of permanent minorities, since such groups rarely resist defeat."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The author anticipates such cases: where \"next time\" is empty, constitutional protections and federal arrangements \"cap what a permanent minority can lose, restoring a bargain that elections alone cannot secure.\"",
+            "B": "Nothing in the case indicates that the minority approves of the majority's decisions; the author argues that losers can comply \"even while believing the result mistaken.\"",
+            "C": "Correct. The minority's language, property, and self-government are protected, which matches the author's account of how protections restore the bargain for groups that cannot win.",
+            "D": "One case, in which the protections the author recommends are present, says nothing about how often unprotected minorities resist."
+          }
+        }
+      ]
+    }
+  ]
+}

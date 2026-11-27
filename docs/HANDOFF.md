@@ -27,7 +27,7 @@ Build the ultimate by-section MCAT practice question-and-answer tool so Rayne ca
 2. Review mode: explanations for every answer + an error log she can re-test. **Built.**
 3. Week-by-week study planner Feb 1 → test date, with scheduled full-length practice tests and a taper week. **Built.**
 4. Progress dashboard: CARS accuracy/pace over time, estimated score band, weak question types. **Built.**
-5. Science sections: passage-based and discrete questions for Bio/Biochem, Chem/Phys and Psych/Soc mapped to every topic in `content/outline.json`, with per-topic mastery and adaptive selection. **Built; the bank covers 41 of 150 topics so far. Use the generator to fill the rest.**
+5. Science sections: passage-based and discrete questions for Bio/Biochem, Chem/Phys and Psych/Soc mapped to every topic in `content/outline.json`, with per-topic mastery and adaptive selection. **Built. Every one of the 150 topics has at least one question (251 questions total).**
 6. Later: spaced-repetition flashcards for Bio/Biochem, Chem/Phys, Psych/Soc. *Not started.*
 7. Optional: daily streak + "read one long article a day" habit. **Built.**
 
@@ -40,11 +40,12 @@ Build the ultimate by-section MCAT practice question-and-answer tool so Rayne ca
 ## Decisions taken (owner said to proceed without the open questions)
 
 - Stack: Vite + React, Supabase (Postgres + magic-link auth), Vercel. Sync is an append-only event log.
-- Question bank: curated original questions first (72 written by hand), plus a generator (`scripts/generate.mjs`) using Claude Opus 5.5 with blind verification.
+- Question bank: 251 original questions written in-session (no API spend), covering all 150 topics plus a full 9-passage CARS section. A generator (`scripts/generate.mjs`, Claude Opus 5.5 with blind verification) is ready for growing it further.
 - Flashcards: not in the first version.
 
 ## Still open
 
-- Monthly API budget in CAD (sets how far to grow the bank). At roughly US$0.20 per passage, about 100 more CARS passages and enough science questions to cover all 150 topics would cost on the order of US$40–60 one-off.
+- Monthly API budget in CAD, if the bank should grow past the current 251 questions. The highest-value addition is more CARS passages (about US$0.20 each); 100 more would be roughly US$20–25.
+- A second human read of the content, especially the questions flagged as close calls in the commit history, before relying on the CARS score estimate.
 - Verify `content/outline.json` against the current AAMC outline document.
 - Hosting accounts (Supabase project, Vercel project) need to be created by the owner; steps are in the README.

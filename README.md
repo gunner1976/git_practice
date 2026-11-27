@@ -8,7 +8,7 @@ Background, goals and constraints: [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
 | Area | What's there |
 |---|---|
-| **Practice** | Timed CARS passages (1, 3 or all; ~10 min each, explanations at the end). Science "smart practice" with instant feedback, timed science passages, a mixed set across the sciences, and error-log re-tests. Cross out options, flag questions, jump between questions. |
+| **Practice** | Timed CARS passages (1, 3, or a full 9-passage 90-minute section; explanations at the end). Science "smart practice" with instant feedback, timed science passages, a mixed set across the sciences, and error-log re-tests. Cross out options, flag questions, jump between questions. |
 | **Review** | Every option explained, time per question and per passage, filter to wrong or flagged, a "why I missed it" note on each question, one-tap drill on the session's weakest topic. |
 | **Error log** | Every missed question stays until it is answered right twice in a row. |
 | **Topic map** | The full AAMC content outline (10 foundational concepts, 31 categories, 150 topics) plus CARS skills and question types, each with a mastery status and a drill button. |
@@ -32,7 +32,13 @@ The CARS score band maps accuracy on recent answers to a 118–132 estimate (`sr
 All passages and questions are original, written to the published MCAT format and the AAMC content outline. Nothing is copied from the AAMC or any prep company.
 
 - `content/outline.json`: the topic taxonomy. Written from the AAMC's public outline; check it against the current *What's on the MCAT Exam?* before relying on coverage numbers.
-- `content/bank/*.json`: the hand-written starter bank: 72 questions (4 CARS passages / 24 questions; 16 questions each for Bio/Biochem, Chem/Phys and Psych/Soc, each section with one experiment passage).
+- `content/bank/*.json`: the hand-written bank: **251 questions covering all 150 outline topics**:
+  - CARS: 9 passages / 54 questions (a full 90-minute section), across art, history, literature, population health, philosophy, economics, architecture, linguistics and political science.
+  - Bio/Biochem: 86 questions (5 passages), all 61 topics.
+  - Chem/Phys: 57 questions (3 passages), all 46 topics.
+  - Psych/Soc: 54 questions (3 passages), all 43 topics.
+
+  Correct answers are spread evenly across A–D (a test enforces it), and every option has an explanation.
 - `content/generated/*.json`: output of the generator (below). The app loads both folders automatically.
 
 ### Growing the bank
@@ -43,6 +49,8 @@ node scripts/generate.mjs --section CARS --passages 5 --dry-run   # shows target
 node scripts/generate.mjs --section CARS --passages 5
 node scripts/generate.mjs --section CP --passages 2 --discretes 10
 npm test                                                          # validates every question against the outline
+node scripts/validate-file.mjs content/generated/<file>.json      # check one file
+node scripts/rebalance-keys.mjs content/generated/<file>.json     # even out answer letters
 ```
 
 The generator targets whatever the bank covers least (CARS disciplines; science topics), writes with Claude Opus 5.5, then has the model answer every question blind and drops any whose answer disagrees with the key. It costs roughly US$0.20 per passage. Read a sample of each batch before committing it; generated content can still contain mistakes.

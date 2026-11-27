@@ -28,6 +28,16 @@ test('every bank question is well formed and mapped to the outline', () => {
   for (const s of ['CARS', 'BB', 'CP', 'PS']) assert.ok(bank.list.some((q) => q.section === s), s);
 });
 
+test('every outline topic has at least one question, and CARS can fill a full section', () => {
+  const have = new Set(bank.list.filter((q) => q.section !== 'CARS').map((q) => `${q.category}|${q.topic}`));
+  const missing = flat.topics.filter((t) => !have.has(t.key)).map((t) => t.key);
+  assert.deepEqual(missing, []);
+  const carsPassages = Object.values(bank.passages).filter((p) => p.section === 'CARS');
+  assert.ok(carsPassages.length >= 9, `CARS passages: ${carsPassages.length}`);
+  const types = new Set(bank.list.filter((q) => q.section === 'CARS').map((q) => q.type));
+  for (const t of flat.carsSkills.flatMap((s) => s.questionTypes)) assert.ok(types.has(t), `no CARS "${t}" questions`);
+});
+
 test('question ids are unique across files', () => {
   const ids = files.flatMap((f) => [...(f.passages ?? []).flatMap((p) => p.questions.map((q) => q.id)), ...(f.discretes ?? []).map((q) => q.id)]);
   assert.equal(new Set(ids).size, ids.length);

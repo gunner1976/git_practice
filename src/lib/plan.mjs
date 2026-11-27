@@ -35,7 +35,7 @@ export function buildPlan({ start = DEFAULT_START, test = TEST_DATES[0], categor
     if (i === 0) flLabel[day] = aamc[0];
     else {
       const fromEnd = flDays.length - i; // last four slots get FL1–4 in order
-      flLabel[day] = fromEnd <= 4 ? aamc[5 - fromEnd] : 'Full-length (third-party, or tool CARS set + science mix)';
+      flLabel[day] = fromEnd <= 4 ? aamc[5 - fromEnd] : 'Full-length (third-party, or this app\'s full CARS section + science sets)';
     }
   });
 

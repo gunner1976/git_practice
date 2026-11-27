@@ -10,7 +10,7 @@ export default function Practice({ derived, bank, start }) {
   return (
     <div className="stack">
       <Card title="CARS">
-        <p className="muted small">Timed, exam conditions: about 10 minutes per passage, explanations at the end. {carsPassages} passages in the bank; a full section needs 9.</p>
+        <p className="muted small">Timed, exam conditions: about 10 minutes per passage, explanations at the end. {carsPassages} passages in the bank.</p>
         <div className="choice-grid">
           <button className="choice" onClick={() => start(passageSet({ bank, derived, count: 1 }))}>
             <b>1 passage</b><span>10 min</span>
@@ -18,8 +18,8 @@ export default function Practice({ derived, bank, start }) {
           <button className="choice" onClick={() => start(passageSet({ bank, derived, count: Math.min(3, carsPassages) }))}>
             <b>3 passages</b><span>30 min</span>
           </button>
-          <button className="choice" onClick={() => start(passageSet({ bank, derived, count: carsPassages }))}>
-            <b>All {carsPassages} passages</b><span>{carsPassages * 10} min · section stamina</span>
+          <button className="choice" onClick={() => start(passageSet({ bank, derived, count: 9 }))}>
+            <b>Full CARS section</b><span>9 passages · 90 min, like test day</span>
           </button>
         </div>
         <p className="fine">Passages you haven't seen come first; after that, the ones heaviest in the question types you miss most.</p>

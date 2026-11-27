@@ -57,8 +57,11 @@ function rankPassages(section, bank, derived, now) {
 export function passageSet({ bank, derived, section = 'CARS', count = 1, now = Date.now() }) {
   const chosen = rankPassages(section, bank, derived, now).slice(0, count);
   const qids = chosen.flatMap((p) => p.questionIds);
-  const title = count === 1 ? chosen[0]?.title : `${chosen.length} timed passages`;
-  return spec('passage', section, qids, bank, { timed: true, title });
+  const full = section === 'CARS' && chosen.length >= 9;
+  const title = full ? 'Full CARS section' : count === 1 ? chosen[0]?.title : `${chosen.length} timed passages`;
+  const s = spec('passage', section, qids, bank, { timed: true, title });
+  // The real CARS section is 90 minutes for 9 passages; use exactly that for a full section.
+  return full ? { ...s, limitSeconds: 90 * 60 } : s;
 }
 
 // Adaptive mix. CARS draws whole passages; science draws individual questions by topic.
