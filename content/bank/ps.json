@@ -1,0 +1,243 @@
+{
+  "section": "PS",
+  "source": "original",
+  "passages": [
+    {
+      "id": "ps-p001",
+      "title": "An Audience and Anagram Performance",
+      "body": "Researchers investigated how the presence of an observer affects performance on tasks of differing difficulty. Eighty undergraduates were randomly assigned to one of two conditions. In the alone condition, participants worked in a private room. In the observed condition, a researcher sat behind the participant and watched silently, taking occasional notes.\n\nEvery participant completed two timed blocks of anagrams in counterbalanced order: an easy block of five-letter words with common letter patterns and a hard block of eight-letter words with unusual patterns. Each block contained 20 items and lasted 10 minutes. The number of anagrams solved in each block was recorded. Heart rate was measured continuously with a fingertip sensor.\n\nTable 1 Mean anagrams solved (out of 20)\n• Easy block: alone 14.1, observed 16.8\n• Hard block: alone 7.9, observed 5.2\n\nMean heart rate during the task was 9 beats per minute higher in the observed condition than in the alone condition. Both differences in Table 1 were statistically significant (p < .01).",
+      "questions": [
+        {
+          "id": "ps-p001-q1",
+          "category": "7B",
+          "topic": "How the Presence of Others Affects Individual Behavior",
+          "skill": "S1",
+          "difficulty": 1,
+          "stem": "The pattern of results in Table 1 is best explained by:",
+          "options": { "A": "social loafing", "B": "social facilitation", "C": "deindividuation", "D": "the bystander effect" },
+          "answer": "B",
+          "explanations": {
+            "A": "Social loafing is reduced individual effort when working collectively, where individual contributions are not identifiable; participants here worked alone on individual tasks.",
+            "B": "Correct. Social facilitation describes improved performance on simple or well-learned tasks and impaired performance on complex or novel tasks in the presence of others.",
+            "C": "Deindividuation is a loss of self-awareness in large or anonymous groups; a single observer makes people more self-aware, not less.",
+            "D": "The bystander effect concerns reduced helping when others are present."
+          }
+        },
+        {
+          "id": "ps-p001-q2",
+          "category": "7B",
+          "topic": "How the Presence of Others Affects Individual Behavior",
+          "skill": "S3",
+          "difficulty": 2,
+          "stem": "Which of the following correctly describes the study's design?",
+          "options": {
+            "A": "Observation was manipulated within subjects, and task difficulty between subjects.",
+            "B": "Observation was manipulated between subjects, and task difficulty within subjects.",
+            "C": "Both factors were manipulated between subjects.",
+            "D": "The study was correlational, because no variables were manipulated."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This reverses the two factors.",
+            "B": "Correct. Each participant was in only one observation condition (between subjects) but completed both easy and hard blocks (within subjects), a mixed design.",
+            "C": "Every participant completed both difficulty levels.",
+            "D": "Random assignment to observation conditions is a manipulation, making this an experiment."
+          }
+        },
+        {
+          "id": "ps-p001-q3",
+          "category": "7A",
+          "topic": "Motivation",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The heart-rate findings are most consistent with which explanation of the performance results?",
+          "options": {
+            "A": "Observers distracted participants, reducing arousal and impairing all performance.",
+            "B": "The presence of an observer increased arousal, which strengthens dominant responses: helpful on easy tasks, harmful on hard ones.",
+            "C": "Participants in the observed condition reduced effort because they felt anonymous.",
+            "D": "Arousal improved performance equally on both tasks."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Heart rate rose, indicating increased rather than decreased arousal, and easy-task performance improved.",
+            "B": "Correct. This is Zajonc's drive (arousal) account: arousal makes well-learned (dominant) responses more likely, which helps on easy items and hurts on hard ones. It also fits the Yerkes–Dodson pattern.",
+            "C": "Being watched is the opposite of anonymity, and easy-task performance rose.",
+            "D": "Hard-task performance fell, so effects were not equal."
+          }
+        },
+        {
+          "id": "ps-p001-q4",
+          "category": "7B",
+          "topic": "How the Presence of Others Affects Individual Behavior",
+          "skill": "S3",
+          "difficulty": 2,
+          "stem": "Why did the researchers counterbalance the order of the easy and hard blocks?",
+          "options": {
+            "A": "To ensure that participants could not guess the hypothesis",
+            "B": "To control for practice and fatigue effects that could depend on which block came first",
+            "C": "To increase the number of participants in each condition",
+            "D": "To ensure random assignment to observation conditions"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Counterbalancing addresses order effects, not demand characteristics.",
+            "B": "Correct. If every participant did the easy block first, practice or fatigue would be confounded with difficulty; counterbalancing spreads these effects across both blocks.",
+            "C": "Counterbalancing does not change sample size.",
+            "D": "Random assignment is a separate procedure, done before the task."
+          }
+        }
+      ]
+    }
+  ],
+  "discretes": [
+    {
+      "id": "ps-d001", "category": "6A", "topic": "Sensory Processing", "skill": "S2", "difficulty": 2,
+      "stem": "A person can just detect the difference between a 100 g weight and a 102 g weight. According to Weber's law, the just-noticeable difference for a 500 g weight would be approximately:",
+      "options": { "A": "2 g", "B": "5 g", "C": "10 g", "D": "50 g" },
+      "answer": "C",
+      "explanations": {
+        "A": "This assumes the JND is a constant amount rather than a constant proportion.",
+        "B": "This assumes a 1% Weber fraction.",
+        "C": "Correct. The Weber fraction is 2/100 = 0.02, so the JND for 500 g is 0.02 × 500 = 10 g.",
+        "D": "This assumes a 10% Weber fraction."
+      }
+    },
+    {
+      "id": "ps-d002", "category": "6A", "topic": "Vision", "skill": "S1", "difficulty": 1,
+      "stem": "The photoreceptors responsible for color vision and high visual acuity are concentrated in the:",
+      "options": { "A": "optic disc", "B": "peripheral retina", "C": "fovea", "D": "lens" },
+      "answer": "C",
+      "explanations": {
+        "A": "The optic disc has no photoreceptors, creating the blind spot.",
+        "B": "The peripheral retina is dominated by rods, which support low-light vision without color.",
+        "C": "Correct. The fovea is densely packed with cones.",
+        "D": "The lens focuses light; it contains no receptors."
+      }
+    },
+    {
+      "id": "ps-d003", "category": "6B", "topic": "Memory", "skill": "S1", "difficulty": 2,
+      "stem": "After learning a new phone number, a student finds it harder to recall her old one. This is an example of:",
+      "options": { "A": "proactive interference", "B": "retroactive interference", "C": "decay", "D": "the serial position effect" },
+      "answer": "B",
+      "explanations": {
+        "A": "Proactive interference is old learning disrupting recall of new information.",
+        "B": "Correct. Retroactive interference is new learning disrupting recall of older information.",
+        "C": "Decay is fading through disuse, not disruption by competing material.",
+        "D": "The serial position effect concerns better recall of items at the beginning and end of a list."
+      }
+    },
+    {
+      "id": "ps-d004", "category": "6B", "topic": "Cognition", "skill": "S1", "difficulty": 1,
+      "stem": "According to Piaget, children first reliably understand conservation, such as that pouring water into a taller glass does not change its amount, during which stage?",
+      "options": { "A": "Sensorimotor", "B": "Preoperational", "C": "Concrete operational", "D": "Formal operational" },
+      "answer": "C",
+      "explanations": {
+        "A": "The sensorimotor stage (birth to about 2 years) centers on object permanence.",
+        "B": "Preoperational children (about 2 to 7) typically fail conservation tasks because they focus on one dimension, such as height.",
+        "C": "Correct. Conservation emerges in the concrete operational stage (about 7 to 11).",
+        "D": "The formal operational stage adds abstract and hypothetical reasoning."
+      }
+    },
+    {
+      "id": "ps-d005", "category": "6C", "topic": "Emotion", "skill": "S1", "difficulty": 2,
+      "stem": "Which theory holds that emotion results from physiological arousal combined with a cognitive label based on the situation?",
+      "options": { "A": "James–Lange theory", "B": "Cannon–Bard theory", "C": "Schachter–Singer two-factor theory", "D": "Opponent-process theory" },
+      "answer": "C",
+      "explanations": {
+        "A": "James–Lange holds that emotion is the perception of bodily changes, without a separate cognitive appraisal step.",
+        "B": "Cannon–Bard holds that arousal and emotion occur simultaneously and independently.",
+        "C": "Correct. Schachter and Singer proposed that undifferentiated arousal is interpreted through situational cues to produce a specific emotion.",
+        "D": "Opponent-process theory explains color vision or, in motivation, the after-reactions that follow strong emotions."
+      }
+    },
+    {
+      "id": "ps-d006", "category": "7A", "topic": "Psychological Disorders", "skill": "S1", "difficulty": 2,
+      "stem": "Which of the following is a negative symptom of schizophrenia?",
+      "options": { "A": "Auditory hallucinations", "B": "Delusions of persecution", "C": "Avolition", "D": "Disorganized speech" },
+      "answer": "C",
+      "explanations": {
+        "A": "Hallucinations are positive symptoms, experiences added to normal function.",
+        "B": "Delusions are positive symptoms.",
+        "C": "Correct. Avolition, a lack of motivation to begin or sustain activities, is a negative symptom: a reduction of normal function.",
+        "D": "Disorganized speech is usually classed with positive (disorganized) symptoms."
+      }
+    },
+    {
+      "id": "ps-d007", "category": "7C", "topic": "Associative Learning", "skill": "S1", "difficulty": 2,
+      "stem": "Which reinforcement schedule typically produces a high, steady response rate that is most resistant to extinction?",
+      "options": { "A": "Fixed-ratio", "B": "Variable-ratio", "C": "Fixed-interval", "D": "Continuous reinforcement" },
+      "answer": "B",
+      "explanations": {
+        "A": "Fixed-ratio schedules produce high rates but with pauses after each reward, and extinguish faster.",
+        "B": "Correct. Under a variable-ratio schedule, as with a slot machine, the next response could always be the rewarded one, sustaining responding.",
+        "C": "Fixed-interval schedules produce a scalloped pattern with low responding just after each reward.",
+        "D": "Continuously reinforced behavior extinguishes fastest, because the absence of reward is noticed immediately."
+      }
+    },
+    {
+      "id": "ps-d008", "category": "7B", "topic": "How the Presence of Others Affects Individual Behavior", "skill": "S1", "difficulty": 2,
+      "stem": "Members of a large, masked crowd behave more impulsively and aggressively than any of them would alone. This is best explained by:",
+      "options": { "A": "deindividuation", "B": "groupthink", "C": "social facilitation", "D": "cognitive dissonance" },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Anonymity and group immersion reduce self-awareness and personal accountability, loosening normal restraints.",
+        "B": "Groupthink is faulty decision-making in cohesive groups seeking consensus.",
+        "C": "Social facilitation concerns performance on simple versus complex tasks when observed.",
+        "D": "Cognitive dissonance is discomfort from holding inconsistent beliefs or behaviors."
+      }
+    },
+    {
+      "id": "ps-d009", "category": "8B", "topic": "Attributing Behavior to Persons or Situations", "skill": "S1", "difficulty": 1,
+      "stem": "A driver assumes that a person who cut her off in traffic is reckless, without considering that the person might be rushing to a hospital. This illustrates:",
+      "options": { "A": "the actor–observer bias", "B": "the fundamental attribution error", "C": "the self-serving bias", "D": "the just-world hypothesis" },
+      "answer": "B",
+      "explanations": {
+        "A": "The actor–observer bias specifically contrasts explanations of one's own behavior (situational) with others' (dispositional); the scenario involves only judging another person.",
+        "B": "Correct. The fundamental attribution error is overestimating dispositional and underestimating situational causes of others' behavior.",
+        "C": "The self-serving bias concerns explanations of one's own successes and failures.",
+        "D": "The just-world hypothesis is the belief that people get what they deserve."
+      }
+    },
+    {
+      "id": "ps-d010", "category": "9A", "topic": "Theoretical Approaches", "skill": "S1", "difficulty": 2,
+      "stem": "A sociologist studies how hospital staff and patients negotiate the meaning of a white coat during everyday interactions. Which theoretical approach does this most reflect?",
+      "options": { "A": "Functionalism", "B": "Conflict theory", "C": "Symbolic interactionism", "D": "Rational choice theory" },
+      "answer": "C",
+      "explanations": {
+        "A": "Functionalism examines how institutions contribute to the stability of society as a whole (macro level).",
+        "B": "Conflict theory focuses on power struggles and inequality between groups.",
+        "C": "Correct. Symbolic interactionism is a micro-level approach to how people create and interpret shared symbols in interaction.",
+        "D": "Rational choice theory models behavior as cost–benefit decisions."
+      }
+    },
+    {
+      "id": "ps-d011", "category": "9B", "topic": "Demographic Shifts and Social Change", "skill": "S1", "difficulty": 2,
+      "stem": "In the second stage of the demographic transition model, a population typically experiences:",
+      "options": {
+        "A": "high birth and death rates, with slow growth",
+        "B": "falling death rates while birth rates stay high, producing rapid growth",
+        "C": "falling birth rates while death rates stay low",
+        "D": "low birth and death rates, with little growth"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This describes stage 1 (pre-industrial).",
+        "B": "Correct. Improvements in sanitation, food supply, and medicine reduce mortality before fertility declines, so population grows quickly.",
+        "C": "This describes stage 3.",
+        "D": "This describes stage 4."
+      }
+    },
+    {
+      "id": "ps-d012", "category": "10A", "topic": "Social Class", "skill": "S1", "difficulty": 1,
+      "stem": "The daughter of a factory worker becomes a surgeon. Sociologists would describe this as:",
+      "options": { "A": "intragenerational upward mobility", "B": "intergenerational upward mobility", "C": "horizontal mobility", "D": "structural downward mobility" },
+      "answer": "B",
+      "explanations": {
+        "A": "Intragenerational mobility is a change within one person's lifetime, not a comparison with parents.",
+        "B": "Correct. Intergenerational mobility compares a person's class position with that of their parents; moving to a higher-status occupation is upward.",
+        "C": "Horizontal mobility is a change of occupation without a change in class position.",
+        "D": "The movement is upward, not downward."
+      }
+    }
+  ]
+}

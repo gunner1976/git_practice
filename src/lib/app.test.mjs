@@ -1,0 +1,121 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { flattenOutline, buildBank, validateBank } from './bank-core.mjs';
+import { derive, carsScoreFromAccuracy, streak, dayKey } from './derive.mjs';
+import { adaptive, passageSet, errorRetest, topicDrill } from './select.mjs';
+import { buildPlan } from './plan.mjs';
+
+const root = new URL('../../content/', import.meta.url);
+const outline = JSON.parse(readFileSync(new URL('outline.json', root)));
+const flat = flattenOutline(outline);
+const files = [];
+for (const dir of ['bank', 'generated']) {
+  let names = [];
+  try { names = readdirSync(new URL(`${dir}/`, root)); } catch { continue; }
+  for (const n of names.filter((n) => n.endsWith('.json'))) files.push(JSON.parse(readFileSync(new URL(`${dir}/${n}`, root))));
+}
+const bank = buildBank(files);
+
+const T0 = Date.UTC(2027, 1, 3, 15);
+let n = 0;
+const ev = (kind, data, at) => ({ id: `e${n++}`, kind, data, at });
+const answer = (qid, correct, at, seconds = 80) => ev('answer', { qid, correct, chosen: correct ? bank.questions[qid].answer : 'X', seconds, sessionId: 's1' }, at);
+
+test('every bank question is well formed and mapped to the outline', () => {
+  assert.deepEqual(validateBank(bank, flat), []);
+  assert.ok(bank.list.length >= 60);
+  for (const s of ['CARS', 'BB', 'CP', 'PS']) assert.ok(bank.list.some((q) => q.section === s), s);
+});
+
+test('question ids are unique across files', () => {
+  const ids = files.flatMap((f) => [...(f.passages ?? []).flatMap((p) => p.questions.map((q) => q.id)), ...(f.discretes ?? []).map((q) => q.id)]);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('answer keys are not all the same letter in any section', () => {
+  for (const s of ['CARS', 'BB', 'CP', 'PS']) {
+    const counts = {};
+    bank.list.filter((q) => q.section === s).forEach((q) => (counts[q.answer] = (counts[q.answer] ?? 0) + 1));
+    assert.ok(Object.keys(counts).length >= 3, `${s} answer spread ${JSON.stringify(counts)}`);
+  }
+});
+
+test('error log keeps a missed question until it is right twice in a row', () => {
+  const q = 'bb-d001';
+  let d = derive([answer(q, false, T0)], bank, T0);
+  assert.equal(d.errorLog.length, 1);
+  d = derive([answer(q, false, T0), answer(q, true, T0 + 1000)], bank, T0);
+  assert.equal(d.errorLog.length, 1, 'one correct re-test is not enough');
+  d = derive([answer(q, false, T0), answer(q, true, T0 + 1000), answer(q, true, T0 + 2000)], bank, T0);
+  assert.equal(d.errorLog.length, 0);
+});
+
+test('CARS score band needs enough answers and rises with accuracy', () => {
+  const carsQs = bank.list.filter((q) => q.section === 'CARS').map((q) => q.id);
+  const few = derive(carsQs.slice(0, 10).map((id, i) => answer(id, true, T0 + i)), bank, T0);
+  assert.equal(few.cars.band, null);
+  const evs = [];
+  for (let i = 0; i < 40; i++) evs.push(answer(carsQs[i % carsQs.length], i % 5 !== 0, T0 + i * 1000));
+  const d = derive(evs, bank, T0);
+  assert.ok(d.cars.band.low <= d.cars.band.mid && d.cars.band.mid <= d.cars.band.high);
+  assert.equal(Math.round(carsScoreFromAccuracy(0.8)), 128);
+  assert.ok(carsScoreFromAccuracy(0.5) < carsScoreFromAccuracy(0.75));
+  assert.ok(d.cars.byType.length > 0);
+});
+
+test('streak counts consecutive practice days and tolerates an unfinished today', () => {
+  const days = new Set([dayKey(T0 - 86_400_000), dayKey(T0 - 2 * 86_400_000)]);
+  assert.equal(streak(days, T0), 2);
+  days.add(dayKey(T0));
+  assert.equal(streak(days, T0), 3);
+});
+
+test('adaptive picks lean toward weak topics', () => {
+  const weak = bank.list.filter((q) => q.section === 'BB' && q.category === '1A');
+  const strong = bank.list.filter((q) => q.section === 'BB' && q.category !== '1A');
+  const evs = [];
+  weak.forEach((q, i) => evs.push(answer(q.id, false, T0 + i), answer(q.id, false, T0 + 100 + i)));
+  strong.forEach((q, i) => { for (let k = 0; k < 4; k++) evs.push(answer(q.id, true, T0 + 1000 + i * 10 + k)); });
+  const d = derive(evs, bank, T0 + 5000);
+  let seed = 7;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  let weakHits = 0;
+  for (let r = 0; r < 50; r++) {
+    const s = adaptive({ bank, derived: d, section: 'BB', count: 4, rand, now: T0 + 5000 });
+    weakHits += s.items.filter((id) => bank.questions[id].category === '1A').length;
+  }
+  // 1A holds 4 of 16 BB questions (25%); weakness should push its share well above that.
+  assert.ok(weakHits / 200 > 0.4, `weak share ${weakHits / 200}`);
+});
+
+test('session builders keep passage questions together and in order', () => {
+  const d = derive([], bank, T0);
+  const p = passageSet({ bank, derived: d, count: 2 });
+  assert.equal(p.items.length, 12);
+  assert.ok(p.timed && p.limitSeconds > 0);
+  const passages = p.items.map((id) => bank.questions[id].passageId);
+  assert.deepEqual(passages, [...passages].sort((a, b) => passages.indexOf(a) - passages.indexOf(b)));
+  const drill = topicDrill({ bank, derived: d, key: '1A|Control of Enzyme Activity' });
+  assert.ok(drill.items.length >= 2);
+  const retest = errorRetest({ bank, derived: derive([answer('cp-d003', false, T0)], bank, T0) });
+  assert.deepEqual(retest.items, ['cp-d003']);
+});
+
+test('plan runs Feb 1 to test day with full-lengths, a taper week and every category', () => {
+  const categories = Object.values(flat.categories);
+  for (const testDay of ['2027-05-07', '2027-05-13']) {
+    const plan = buildPlan({ test: testDay, categories });
+    const days = plan.weeks.flatMap((w) => w.days);
+    assert.equal(days[0].day, '2027-02-01');
+    assert.equal(days.at(-1).day, testDay);
+    assert.equal(plan.weeks.at(-1).phase, 'Taper');
+    assert.ok(plan.fullLengths.length >= 6, `full-lengths: ${plan.fullLengths.length}`);
+    assert.ok(plan.fullLengths[0].title.includes('Sample'));
+    assert.ok(plan.fullLengths.at(-1).title.includes('Exam 4'));
+    const lastFL = plan.fullLengths.at(-1).day;
+    assert.ok((Date.parse(testDay) - Date.parse(lastFL)) / 86_400_000 >= 6, 'last FL at least 6 days out');
+    const covered = new Set(days.flatMap((d) => d.items.map((i) => i.category).filter(Boolean)));
+    assert.equal(covered.size, 31, `categories covered: ${covered.size}`);
+  }
+});

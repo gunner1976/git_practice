@@ -1,0 +1,522 @@
+{
+  "section": "CARS",
+  "source": "original",
+  "passages": [
+    {
+      "id": "cars-p001",
+      "area": "HUM",
+      "discipline": "Art",
+      "title": "Restoration and the Problem of the Original",
+      "body": "When the frescoes of a chapel are cleaned, the public is invited to rejoice: centuries of candle soot are lifted, and colors that no living person has seen return to the walls. Yet each such unveiling also provokes a smaller, more stubborn chorus of dissent. The dissenters are not, as is sometimes implied, simply nostalgic for grime. Their objection is philosophical: they doubt that there is any \"original\" to which a restorer could return.\n\nConsider what the original state of a painting would have to be. Is it the moment the artist laid down the final stroke? But many painters expected their varnishes to yellow and their pigments to settle, and some calibrated their colors to the dim, flickering light of the rooms for which the works were made. A painting meant to be seen by candlelight, once \"restored\" to its unweathered hues and lit by gallery lamps, may look less like what the artist intended than the darkened version did. The restorer who removes the patina may thus be removing part of the work.\n\nDefenders of vigorous cleaning answer that intention is unknowable, and that the only responsible standard is material: remove what was added later, preserve what the artist put there, and let viewers make of the result what they will. This position has the appeal of modesty. It refuses to speculate about long-dead minds and confines itself to chemistry. But the modesty is partly illusory. Deciding what counts as \"added later\" already requires a theory of the work. A layer of glaze applied by a studio assistant a week after completion—is it original? What of a retouching done by the artist's own pupil, at the artist's request, a decade on? Chemistry can date a layer; it cannot tell us whether that layer belongs to the painting.\n\nThere is a further difficulty, which neither camp likes to discuss. Restoration is irreversible in a way that interpretation is not. A critic who misreads a novel leaves the novel intact for the next reader; a restorer who misjudges a glaze leaves the next viewer with nothing to judge. For this reason some conservators have argued for a principle of minimal intervention: stabilize the object, prevent further decay, and otherwise leave it alone. The cost of this restraint is that generations may live and die without seeing colors that even the dissenters admit were once there.\n\nI do not think the dispute can be settled by finding the correct definition of \"original.\" What it reveals is that a painting is not a fixed thing but a history—of making, aging, viewing, and repair—and that every intervention takes a side in that history. The honest restorer is not the one who claims to recover the artist's vision, nor the one who claims merely to remove dirt, but the one who records what was done and why, so that the decision can be argued with later, even if it cannot be undone.",
+      "questions": [
+        {
+          "id": "cars-p001-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "The central thesis of the passage is that:",
+          "options": {
+            "A": "restorers should stop cleaning paintings, because any intervention destroys part of the original work.",
+            "B": "because no neutral \"original\" state exists, restoration decisions are interpretive and should be documented so that they can be debated.",
+            "C": "the material standard of removing later additions is the only defensible basis for restoration.",
+            "D": "paintings should be displayed in the lighting conditions for which their artists designed them."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Too extreme. The author describes minimal intervention as one position and notes its cost; the conclusion endorses documented intervention, not a ban.",
+            "B": "Correct. The final paragraph rejects the search for a correct definition of \"original,\" calls a painting a history, and says the honest restorer records what was done and why.",
+            "C": "The author attacks this view as only apparently modest, arguing that deciding what was \"added later\" already requires a theory of the work.",
+            "D": "The candlelight example is used to question whether cleaning recovers intention; the author never recommends a display policy."
+          }
+        },
+        {
+          "id": "cars-p001-q2",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 3,
+          "stem": "Based on the passage, the author would most likely describe the \"material\" standard of restoration as:",
+          "options": {
+            "A": "less theoretically neutral than its defenders claim.",
+            "B": "the most reliable route to recovering an artist's intentions.",
+            "C": "scientifically sound and sufficient on its own.",
+            "D": "irrelevant to practical decisions about cleaning."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author says the standard's modesty is \"partly illusory\" because identifying later additions \"already requires a theory of the work.\"",
+            "B": "The material standard explicitly sets intention aside as unknowable; it does not claim to recover it.",
+            "C": "The author's point is the opposite: chemistry can date a layer but cannot settle whether it belongs to the painting.",
+            "D": "The author criticizes the standard but treats it as a serious, influential position, not an irrelevant one."
+          }
+        },
+        {
+          "id": "cars-p001-q3",
+          "skill": "C2",
+          "type": "function of a claim",
+          "difficulty": 3,
+          "stem": "The author mentions a retouching \"done by the artist's own pupil, at the artist's request, a decade on\" primarily in order to:",
+          "options": {
+            "A": "show that studio practice made attribution of old paintings unreliable.",
+            "B": "argue that pupils' additions should always be removed during cleaning.",
+            "C": "illustrate that classifying a layer as original or later requires judgments that chemical analysis cannot make.",
+            "D": "suggest that artists rarely finished their own works."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Attribution is not the issue; the example concerns whether a known, datable layer belongs to the work.",
+            "B": "The author poses the case as an open question and draws no such rule.",
+            "C": "Correct. The example is a hard case for the material standard; the next sentence states the lesson: chemistry can date a layer but cannot say whether it belongs to the painting.",
+            "D": "Nothing in the passage suggests artists generally left works unfinished."
+          }
+        },
+        {
+          "id": "cars-p001-q4",
+          "skill": "C1",
+          "type": "meaning in context",
+          "difficulty": 2,
+          "stem": "In the third paragraph, the claim that \"the modesty is partly illusory\" means that the material standard:",
+          "options": {
+            "A": "is practiced only by inexperienced conservators.",
+            "B": "appears to avoid theoretical commitments but actually depends on them.",
+            "C": "is publicly modest but privately ambitious about restoring famous works.",
+            "D": "makes claims about chemistry that are scientifically false."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The passage says nothing about the experience of those who hold the view.",
+            "B": "Correct. The view seems modest because it refuses to speculate about intention, but deciding what counts as a later addition is itself a theoretical judgment.",
+            "C": "\"Modesty\" refers to intellectual restraint, not to conservators' personal motives.",
+            "D": "The author accepts that chemistry can date layers; the objection concerns what dating can and cannot settle."
+          }
+        },
+        {
+          "id": "cars-p001-q5",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 3,
+          "stem": "Which of the following restoration projects would the author most likely regard as the best practice?",
+          "options": {
+            "A": "A team cleans an altarpiece and announces that it now looks exactly as the painter intended.",
+            "B": "A museum declines to stabilize a flaking panel, on the grounds that any intervention alters the work.",
+            "C": "A conservator removes a later varnish and publishes a layer-by-layer record of what was removed and the reasoning behind each decision.",
+            "D": "A gallery digitally recolors photographs of a fresco to show visitors how it may once have looked."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The author explicitly rejects restorers who \"claim to recover the artist's vision.\"",
+            "B": "Even minimal intervention, as described, includes stabilizing the object and preventing decay; refusing that goes beyond any position the author endorses.",
+            "C": "Correct. This matches the conclusion: the honest restorer \"records what was done and why, so that the decision can be argued with later.\"",
+            "D": "Digital reconstruction leaves the object untouched and does not address the author's concern about documenting irreversible interventions."
+          }
+        },
+        {
+          "id": "cars-p001-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 4,
+          "stem": "Suppose a painter's letters were discovered stating that he wanted his works to be seen in their freshest colors under strong, even light. This discovery would most weaken which claim, as applied to that painter?",
+          "options": {
+            "A": "Restoration is irreversible in a way that interpretation is not.",
+            "B": "Removing the patina may remove part of what the artist intended.",
+            "C": "Chemistry can date a layer but cannot determine whether it belongs to the work.",
+            "D": "A painting is best understood as a history of making, aging, viewing, and repair."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Irreversibility is a fact about the physical process and is unaffected by the painter's wishes.",
+            "B": "Correct. The dissenters' argument rests on artists who expected darkening or designed for dim light. Explicit evidence of the opposite intention undercuts that argument for this painter.",
+            "C": "The letters concern intention, not the limits of chemical analysis.",
+            "D": "A painting's later history of aging and repair is still real whatever the artist wanted, so this view is not weakened."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p002",
+      "area": "SS",
+      "discipline": "History",
+      "title": "Whose Clocks Mattered",
+      "body": "Before the railway, time was local. Each town set its clocks by the sun, so that noon arrived in a coastal city several minutes before it reached a town a hundred miles inland. No one minded, because almost no one moved fast enough to notice. A traveler on horseback lost or gained a few minutes over a long journey and simply reset a pocket watch upon arrival.\n\nThe railway made these differences visible and then intolerable. A train that left one station at a scheduled local hour arrived at another station that kept a different hour, and timetables printed for a line crossing many towns became exercises in arithmetic. Railway companies responded by adopting their own times, usually that of the city where the company was headquartered. The result, in some junction towns, was not one time but several: the town's own solar time and the times of each railway that passed through it, displayed on separate clocks in the same station.\n\nIt is tempting to read the eventual adoption of standard time zones as the triumph of rationality over provincial habit. This reading is not wrong, but it is incomplete. Standard time was not imposed by scientists or governments acting in the public interest so much as negotiated among private companies whose interest lay in coordination among themselves. In several countries the railways adopted standard zones years before any law required them, and legislation, when it came, often ratified an arrangement that was already in daily use. The state, in this respect, followed the timetable.\n\nNor was the change universally welcomed. Opponents objected that time belonged to the sun, or to God, and that a schedule devised for the convenience of shareholders had no business telling a farmer when it was noon. Some towns refused for years to adjust their public clocks. These objections are easy to mock, but they registered something real: the new time was abstract. It no longer corresponded to anything a person could observe by looking at the sky. To accept it was to accept that the meaningful order of the day was set by a distant network rather than by local experience.\n\nHistorians of technology sometimes describe this as the moment when \"clock time\" displaced \"natural time.\" The phrase is too tidy. Solar time had itself been measured by clocks, and people had long organized their days by bells and schedules rather than by direct observation of the sun. What changed was not that clocks began to matter, but whose clocks mattered—and the answer increasingly was: the clocks of institutions that operated across distances no individual could perceive.",
+      "questions": [
+        {
+          "id": "cars-p002-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "Which of the following best expresses the main idea of the passage?",
+          "options": {
+            "A": "Standard time was a scientific reform that governments imposed over the objections of railway companies.",
+            "B": "Standard time arose largely from coordination among railways and shifted authority over time from local communities to distant institutions.",
+            "C": "Opposition to standard time was rooted mainly in religious belief.",
+            "D": "Before the railway, people organized their lives by direct observation of the sun rather than by clocks."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This reverses the passage: railways adopted zones first, and legislation often ratified their practice.",
+            "B": "Correct. Paragraph 3 credits private coordination, and the final paragraph says the change concerned \"whose clocks mattered.\"",
+            "C": "Religious objections are one example among several, and the author's interest is in what those objections \"registered,\" not in their source.",
+            "D": "The final paragraph explicitly denies this: people had long organized their days by bells and schedules."
+          }
+        },
+        {
+          "id": "cars-p002-q2",
+          "skill": "C1",
+          "type": "detail",
+          "difficulty": 1,
+          "stem": "According to the passage, before standard zones were adopted, some junction towns:",
+          "options": {
+            "A": "displayed several clocks showing different times in the same station.",
+            "B": "abandoned solar time in favor of a single railway's time.",
+            "C": "passed local laws requiring trains to follow the town's time.",
+            "D": "stopped printing timetables altogether."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Paragraph 2: the town's solar time and each railway's time were \"displayed on separate clocks in the same station.\"",
+            "B": "The passage describes these towns as keeping several times at once, not as adopting one railway's time.",
+            "C": "No such local laws are mentioned.",
+            "D": "Timetables became \"exercises in arithmetic,\" but they were not abandoned."
+          }
+        },
+        {
+          "id": "cars-p002-q3",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 2,
+          "stem": "The author's claim that \"the state, in this respect, followed the timetable\" suggests that legislation on standard time:",
+          "options": {
+            "A": "was drafted by railway executives.",
+            "B": "was opposed by most railway companies.",
+            "C": "often formalized a practice that railways had already put into use.",
+            "D": "was enacted before railways had agreed on common zones."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The passage does not say who drafted the laws.",
+            "B": "Railways were the ones who had adopted the zones, so they had no reason to oppose laws ratifying them.",
+            "C": "Correct. The preceding sentence says legislation \"often ratified an arrangement that was already in daily use.\"",
+            "D": "This contradicts the claim that railways adopted zones \"years before any law required them.\""
+          }
+        },
+        {
+          "id": "cars-p002-q4",
+          "skill": "C2",
+          "type": "function of a claim",
+          "difficulty": 3,
+          "stem": "The author notes that \"solar time had itself been measured by clocks\" in order to:",
+          "options": {
+            "A": "show that solar time was more accurate than railway time.",
+            "B": "challenge the description of standard time as the moment clock time displaced natural time.",
+            "C": "explain why towns resisted adjusting their public clocks.",
+            "D": "argue that the railways' choice of time zones was arbitrary."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Accuracy is never compared.",
+            "B": "Correct. The sentence follows the author's objection that the \"clock time displaced natural time\" phrase is \"too tidy\": clocks already governed daily life.",
+            "C": "Resistance is discussed in the previous paragraph and explained by the abstractness of the new time.",
+            "D": "The passage does not evaluate how the zones were drawn."
+          }
+        },
+        {
+          "id": "cars-p002-q5",
+          "skill": "C1",
+          "type": "tone",
+          "difficulty": 3,
+          "stem": "The author's attitude toward the opponents of standard time is best described as:",
+          "options": {
+            "A": "dismissive, regarding them as superstitious.",
+            "B": "wholly supportive, endorsing their view that time belongs to the sun.",
+            "C": "qualified sympathy, granting that their objections captured a real change.",
+            "D": "neutral, reporting their views without evaluation."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The author says the objections are \"easy to mock\" but declines to mock them.",
+            "B": "The author does not endorse the claim that time belongs to the sun; the author grants only that the objections \"registered something real.\"",
+            "C": "Correct. \"These objections are easy to mock, but they registered something real\" signals partial sympathy without full agreement.",
+            "D": "The author evaluates the objections explicitly, so the tone is not neutral."
+          }
+        },
+        {
+          "id": "cars-p002-q6",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 3,
+          "stem": "Which of the following modern developments most closely parallels the author's account of how standard time was adopted?",
+          "options": {
+            "A": "A national science academy designs a new calendar that the government then requires all citizens to use.",
+            "B": "Technology companies agree on a common data format for their own interoperability, and regulators later write that format into law.",
+            "C": "A town votes to hold its annual festival on a date chosen by local residents.",
+            "D": "Astronomers redefine the length of a second based on atomic measurements."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This is a top-down reform led by scientists and the state, which the author says is not how standard time arose.",
+            "B": "Correct. Private firms coordinate for their own benefit, and the state later ratifies the arrangement, matching paragraph 3.",
+            "C": "A local decision is the opposite of the passage's shift toward distant institutions.",
+            "D": "A scientific redefinition lacks the private-coordination-then-ratification pattern."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p003",
+      "area": "HUM",
+      "discipline": "Literature",
+      "title": "Translations as Readings",
+      "body": "Every translator of poetry learns early that something must be given up. A line that rhymes in its original language will rarely rhyme in another without distortion; a meter that feels natural in one tongue may sound mechanical in the next; a pun is almost never transferable intact. The question is not whether to sacrifice, but what. And on this question translators have divided, for as long as there have been translators, into two broad parties.\n\nThe first party holds that the translator's duty is to the words. A translation should say what the original says, as nearly as possible, even if the result is awkward, unmusical, or strange. Its partisans argue that the reader of a translation is owed access to the foreign text, not a pleasant poem loosely inspired by it, and that the strangeness of a literal version is itself informative: it reminds the reader that the work comes from elsewhere. The second party holds that the translator's duty is to the effect. A poem that delighted its first readers should delight its new ones; if this requires changing images, rearranging lines, or substituting a local allusion for a foreign one, so be it. A literal version of a great poem, they say, is not a lesser poem but no poem at all.\n\nEach position contains a hidden assumption. The literalists assume that meaning resides chiefly in what words denote—that a poem is a set of propositions, and that the sound is decoration. The advocates of effect assume that the translator can know what the original's effect was, and on whom. Both assumptions are doubtful. Much of what a poem means is carried by sound, rhythm, and the friction between expectation and surprise; strip those away and the propositions that remain may be banal. But the \"effect\" on the original audience is also largely inaccessible, especially for older works, and translators who claim to reproduce it often reproduce instead the effect the poem has on them.\n\nA more modest view would treat translations not as replacements but as readings. On this view, no single translation is expected to carry the whole of the original; each makes a set of choices that illuminates some aspects and obscures others, and the reader who wants to know the poem consults several. This is, in practice, how the most translated works are encountered: a reader of an ancient epic may know it through three or four versions, each correcting the distortions of the others. The view has the further advantage of honesty. It does not ask a translator to pretend to an impossible fidelity, only to make choices and to be candid about them.\n\nWhat this view surrenders is the dream of the definitive translation—the version that would make all others unnecessary. That dream has produced some magnificent books. But it has also, perhaps, encouraged a kind of overconfidence, in which each generation's preferred style is mistaken for the original's essence.",
+      "questions": [
+        {
+          "id": "cars-p003-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "The author's main purpose in the passage is to:",
+          "options": {
+            "A": "defend literal translation against the charge that it produces unmusical poems.",
+            "B": "argue that because both dominant approaches rest on doubtful assumptions, translations are better understood as partial readings that complement one another.",
+            "C": "show that poetry cannot be translated at all.",
+            "D": "recommend that translators reproduce the effect a poem had on its original audience."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The author criticizes literalism's hidden assumption rather than defending it.",
+            "B": "Correct. Paragraph 3 undermines both parties; paragraphs 4–5 propose and qualify the \"readings\" view.",
+            "C": "The author says something must be given up, not that translation is impossible; the proposed view assumes translations have value.",
+            "D": "The author calls the original effect \"largely inaccessible.\""
+          }
+        },
+        {
+          "id": "cars-p003-q2",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 2,
+          "stem": "The author implies that literal translators tend to underestimate:",
+          "options": {
+            "A": "how much a poem's meaning depends on its sound and rhythm.",
+            "B": "how strange a foreign poem may seem to new readers.",
+            "C": "the difficulty of knowing how original audiences responded.",
+            "D": "the value of consulting several translations."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Literalists are said to assume \"that the sound is decoration,\" whereas the author holds that much of a poem's meaning is carried by sound and rhythm.",
+            "B": "Literalists welcome strangeness as informative; they do not underestimate it.",
+            "C": "This is the blind spot the author attributes to the advocates of effect.",
+            "D": "The passage does not attribute any view about multiple translations to literalists."
+          }
+        },
+        {
+          "id": "cars-p003-q3",
+          "skill": "C2",
+          "type": "evaluating evidence",
+          "difficulty": 3,
+          "stem": "Which of the following, if true, would most strengthen the author's claim that translators who aim to reproduce a poem's original effect \"often reproduce instead the effect the poem has on them\"?",
+          "options": {
+            "A": "Readers generally prefer effect-oriented translations to literal ones.",
+            "B": "Effect-oriented translations of the same ancient poem made in different centuries closely resemble the poetic fashions of their own centuries.",
+            "C": "Literal translations of ancient poems are rarely reprinted.",
+            "D": "Most translators of ancient poetry are themselves poets."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Reader preference says nothing about whose response the translations reflect.",
+            "B": "Correct. If each version mirrors its own era's taste, the translators are projecting their own responses, which is exactly the author's charge and fits the closing point about generational style.",
+            "C": "Reprint frequency is unrelated to the claim.",
+            "D": "Being a poet does not show that translators substitute their own responses for the original audience's."
+          }
+        },
+        {
+          "id": "cars-p003-q4",
+          "skill": "C2",
+          "type": "function of a claim",
+          "difficulty": 2,
+          "stem": "The reference to a reader who knows an ancient epic \"through three or four versions\" serves mainly to:",
+          "options": {
+            "A": "show that the readings view describes how translated works are actually encountered.",
+            "B": "argue that ancient epics are translated more often than modern poems.",
+            "C": "illustrate the overconfidence of translators who seek a definitive version.",
+            "D": "show that readers find literal translations difficult."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The sentence opens \"This is, in practice, how the most translated works are encountered,\" grounding the proposed view in actual reading habits.",
+            "B": "No comparison between ancient and modern poems is made.",
+            "C": "Overconfidence is discussed in the last paragraph, about the dream of a definitive translation.",
+            "D": "The example is not about the difficulty of literal versions."
+          }
+        },
+        {
+          "id": "cars-p003-q5",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 2,
+          "stem": "A publisher who accepted the author's view would most likely produce a new edition of a classic poem that:",
+          "options": {
+            "A": "presents one translation advertised as the definitive version.",
+            "B": "prints only a word-for-word literal version.",
+            "C": "places several translations side by side, with notes on the choices each translator made.",
+            "D": "replaces the poem's foreign allusions with local ones throughout."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The author's view \"surrenders the dream of the definitive translation.\"",
+            "B": "A single literal version is one reading among many; the author advises consulting several.",
+            "C": "Correct. The author recommends consulting several versions and praises translators who are \"candid\" about their choices.",
+            "D": "This is the effect-oriented strategy, one reading at best."
+          }
+        },
+        {
+          "id": "cars-p003-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 4,
+          "stem": "Suppose a study found that readers of a single, carefully annotated translation understood an ancient poem as well as readers who compared four different translations. This finding would most challenge the author's claim that:",
+          "options": {
+            "A": "something must be given up in every translation of poetry.",
+            "B": "the original audience's response is largely inaccessible.",
+            "C": "a reader who wants to know a poem should consult several translations.",
+            "D": "much of a poem's meaning is carried by its sound."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The finding does not show that the translation lost nothing; annotation may compensate for losses.",
+            "B": "The study concerns modern readers' understanding, not access to the original audience's response.",
+            "C": "Correct. If one well-annotated version serves as well as several, the practical case for consulting multiple translations is weakened.",
+            "D": "The finding says nothing about the role of sound."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p004",
+      "area": "SS",
+      "discipline": "Population Health",
+      "title": "What Life Expectancy Measures",
+      "body": "When a nation's life expectancy at birth rises from forty to sixty years, it is natural to imagine that adults are living twenty years longer. Usually they are not, or not mainly. Life expectancy at birth is an average, and averages are sensitive to what happens at the extremes. In societies where many children die before the age of five, those early deaths pull the average down sharply; a person who survived childhood in such a society might well expect to live into their sixties. Much of the historical rise in life expectancy reflects not a lengthening of old age but a collapse in infant and child mortality.\n\nThis is not a pedantic point. Misreading the statistic has encouraged two opposite errors. The first is to romanticize or pity the past on the grounds that, because \"everyone died at forty,\" our ancestors must have lived compressed, frantic lives—when in fact elderly people were common enough in most periods to be the subject of proverbs and laws. The second is to misjudge the achievement of public health by imagining that the main gains came from expensive treatments for the diseases of old age. The largest gains came from cheaper and less glamorous measures: clean water, sewers, vaccination, and better nutrition for mothers and infants.\n\nThe point generalizes. Any single number used to summarize the health of a population will conceal as much as it reveals. Average income can rise while most households grow poorer, if gains are concentrated at the top. A falling death rate from one disease can reflect better treatment, or a change in how deaths are classified, or the fact that people now die earlier of something else. Statisticians know this, and they supplement averages with distributions, medians, and age-specific rates. But public conversation tends to seize on one headline figure, and policy is often argued in its terms.\n\nNone of this means that summary statistics should be abandoned. A single number makes a complicated reality discussable, and without such numbers comparison across places and decades would be nearly impossible. The difficulty is that a statistic, once it becomes familiar, begins to feel like a direct observation rather than a construction. People speak of life expectancy as though it were something one could see, like height. It is better understood as an answer to a specific question—how long would a newborn live if current death rates at every age held for a lifetime?—and like any answer, it is only as useful as our grasp of the question it addresses.",
+      "questions": [
+        {
+          "id": "cars-p004-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "Which of the following statements best captures the main point of the passage?",
+          "options": {
+            "A": "Life expectancy statistics are fundamentally misleading and should be replaced by age-specific rates.",
+            "B": "Summary health statistics are useful but easily misread, and they should be understood as answers to specific questions.",
+            "C": "Historical gains in life expectancy came mainly from medical treatments for diseases of old age.",
+            "D": "People in the past lived much shorter lives than people today."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The final paragraph says summary statistics should not be abandoned.",
+            "B": "Correct. The passage explains how life expectancy is misread, generalizes to other statistics, and closes by describing a statistic as \"an answer to a specific question.\"",
+            "C": "The passage says the opposite: the largest gains came from sanitation, vaccination, and nutrition.",
+            "D": "The passage argues that adults who survived childhood often lived into their sixties; the low averages mainly reflect child deaths."
+          }
+        },
+        {
+          "id": "cars-p004-q2",
+          "skill": "C1",
+          "type": "detail",
+          "difficulty": 1,
+          "stem": "According to the passage, the largest gains in life expectancy came primarily from:",
+          "options": {
+            "A": "expensive treatments for the diseases of old age.",
+            "B": "clean water, sewers, vaccination, and better maternal and infant nutrition.",
+            "C": "changes in how deaths were classified.",
+            "D": "the supplementing of averages with medians and distributions."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The passage identifies this as a misjudgment.",
+            "B": "Correct. Stated directly at the end of paragraph 2.",
+            "C": "Reclassification is mentioned as one way a death rate can fall, not as a source of real gains.",
+            "D": "This describes how statisticians analyze data, not a cause of longer lives."
+          }
+        },
+        {
+          "id": "cars-p004-q3",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 2,
+          "stem": "It can be inferred from the passage that a person who survived childhood in a society with a life expectancy at birth of forty years:",
+          "options": {
+            "A": "would most likely die at about age forty.",
+            "B": "could reasonably expect to live well beyond forty.",
+            "C": "would have had better health than people in modern societies.",
+            "D": "would probably not have reached adulthood."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This is the misreading the passage warns against.",
+            "B": "Correct. The passage says such a person \"might well expect to live into their sixties,\" because child deaths pull the average down.",
+            "C": "Nothing in the passage compares the health of survivors with modern populations.",
+            "D": "The question stipulates that the person survived childhood."
+          }
+        },
+        {
+          "id": "cars-p004-q4",
+          "skill": "C2",
+          "type": "evaluating evidence",
+          "difficulty": 2,
+          "stem": "The author mentions that elderly people were \"the subject of proverbs and laws\" as evidence that:",
+          "options": {
+            "A": "past societies valued the elderly more than modern societies do.",
+            "B": "older people were not rare in most historical periods.",
+            "C": "laws in the past were designed mainly to protect the elderly.",
+            "D": "proverbs are a reliable source of demographic data."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The point concerns how common elderly people were, not how much they were valued.",
+            "B": "Correct. The detail rebuts the idea that \"everyone died at forty\" by showing old age was familiar enough to be written about.",
+            "C": "The passage makes no claim about the main purpose of past laws.",
+            "D": "The author uses proverbs as suggestive evidence, not as a data source in general."
+          }
+        },
+        {
+          "id": "cars-p004-q5",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 3,
+          "stem": "Which of the following situations best illustrates the author's concern about headline figures?",
+          "options": {
+            "A": "A city's average commute time falls, entirely because a new highway shortened trips for suburban drivers, while transit riders' commutes grew longer.",
+            "B": "A hospital publishes median and average wait times side by side.",
+            "C": "A country's population grows because both birth rates and life expectancy rise.",
+            "D": "A survey finds that most residents correctly understand how life expectancy is calculated."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Like average income rising while most households grow poorer, an improved average here conceals that one group got worse off.",
+            "B": "Reporting several measures together is the remedy the author credits statisticians with, not the problem.",
+            "C": "Nothing is concealed; both underlying trends point the same way.",
+            "D": "This would be the opposite of the author's worry."
+          }
+        },
+        {
+          "id": "cars-p004-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 3,
+          "stem": "Suppose a country's recorded death rate from heart disease fell sharply in the year that physicians began listing many such deaths as \"cause unspecified.\" The author would most likely regard this as:",
+          "options": {
+            "A": "evidence that treatment for heart disease had improved.",
+            "B": "an example of how a falling death rate can reflect a change in classification rather than in health.",
+            "C": "proof that summary statistics should be abandoned.",
+            "D": "irrelevant to the reliability of population health statistics."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The timing points to reclassification, not better treatment.",
+            "B": "Correct. Paragraph 3 lists \"a change in how deaths are classified\" as one hidden cause of a falling rate.",
+            "C": "The author explicitly says summary statistics should not be abandoned.",
+            "D": "This is exactly the kind of distortion the author discusses."
+          }
+        }
+      ]
+    }
+  ]
+}

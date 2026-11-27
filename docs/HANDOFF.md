@@ -1,6 +1,6 @@
 # MCAT practice tool — handoff brief
 
-## Goal (updated)
+## Goal
 
 Build the ultimate by-section MCAT practice question-and-answer tool so Rayne can:
 
@@ -9,7 +9,7 @@ Build the ultimate by-section MCAT practice question-and-answer tool so Rayne ca
 3. Practise on questions that represent real MCAT questions and answers in format, skill mix and difficulty.
 4. Have the tool learn from her answers and guide her to where she is struggling.
 
-"Represent" means original questions written to the public exam format. It does not mean copies of AAMC questions (see Constraints).
+"Represent" means original questions written to the public exam format, not copies of AAMC questions (see Constraints).
 
 ## Who
 
@@ -23,32 +23,28 @@ Build the ultimate by-section MCAT practice question-and-answer tool so Rayne ca
 
 ## Features (priority order)
 
-1. Timed CARS practice: humanities/social-science passages, 5–7 questions each, ~10 min per passage (real section: 90 min, 53 questions, 9 passages). Track accuracy by question type (main idea, inference, application, reasoning beyond text, tone) and time per passage.
-2. Review mode: explanations for every answer + an error log she can re-test.
-3. Week-by-week study planner Feb 1 → test date, with scheduled full-length practice tests and a taper week.
-4. Progress dashboard: CARS accuracy/pace over time, estimated score band, weak question types.
-5. Science sections (promoted by the updated goal): passage-based and discrete questions for Bio/Biochem, Chem/Phys and Psych/Soc, covering every topic in `content/outline.json`, with per-topic mastery tracking and adaptive question selection.
-6. Later: spaced-repetition flashcards for Bio/Biochem, Chem/Phys, Psych/Soc.
-7. Optional: daily streak + "read one long article a day" habit.
+1. Timed CARS practice: humanities/social-science passages, 5–7 questions each, ~10 min per passage (real section: 90 min, 53 questions, 9 passages). Track accuracy by question type and time per passage. **Built.**
+2. Review mode: explanations for every answer + an error log she can re-test. **Built.**
+3. Week-by-week study planner Feb 1 → test date, with scheduled full-length practice tests and a taper week. **Built.**
+4. Progress dashboard: CARS accuracy/pace over time, estimated score band, weak question types. **Built.**
+5. Science sections: passage-based and discrete questions for Bio/Biochem, Chem/Phys and Psych/Soc mapped to every topic in `content/outline.json`, with per-topic mastery and adaptive selection. **Built; the bank covers 41 of 150 topics so far. Use the generator to fill the rest.**
+6. Later: spaced-repetition flashcards for Bio/Biochem, Chem/Phys, Psych/Soc. *Not started.*
+7. Optional: daily streak + "read one long article a day" habit. **Built.**
 
 ## Constraints
 
-- No copying AAMC/Kaplan/Blueprint/Jack Westin content. Use original passages generated with the Anthropic API, or public-domain texts (e.g. Project Gutenberg essays/history/philosophy), with original questions. Cache generated passages.
-- Rayne's Drive folder "AAMC Study Materials" holds screen recordings of official AAMC tests and question banks. Nothing from it goes into the app. The planner may link to it, and she logs her official scores manually.
+- No copying AAMC/Kaplan/Blueprint/Jack Westin content. Use original passages (hand-written or generated with the Anthropic API) or public-domain texts with original questions. Cache generated content in the repo.
+- Rayne's Drive folder "AAMC Study Materials" holds screen recordings of official AAMC tests and question banks. Nothing from it goes into the app; she logs official scores manually. (The recordings couldn't be read from the build session in any case: they're private 150–800 MB videos.)
 - Progress must sync between her phone and laptop (not localStorage only). Mobile-first.
 
-## Stack (suggested, not yet confirmed by the owner)
+## Decisions taken (owner said to proceed without the open questions)
 
-- Next.js + React on Vercel, Supabase (Postgres + auth), Anthropic API for passage/question generation and explanations.
+- Stack: Vite + React, Supabase (Postgres + magic-link auth), Vercel. Sync is an append-only event log.
+- Question bank: curated original questions first (72 written by hand), plus a generator (`scripts/generate.mjs`) using Claude Opus 5.5 with blind verification.
+- Flashcards: not in the first version.
 
-## Open decisions
+## Still open
 
-- Hosting choice (default assumed: Vercel + Supabase).
-- Monthly API budget in CAD (sets question-pool size and model choice).
-- Whether flashcards go in the first version (default assumed: no).
-
-## What exists so far
-
-- `content/outline.json` — the exam's topic taxonomy, written from memory of the AAMC's public content outline. Verify against the current "What's on the MCAT Exam?" document before relying on it for coverage claims.
-- `supabase/schema.sql` — draft database schema.
-- `src/lib/mastery.mjs` — the per-topic mastery model and adaptive question picker, with tests in `src/lib/mastery.test.mjs`.
+- Monthly API budget in CAD (sets how far to grow the bank). At roughly US$0.20 per passage, about 100 more CARS passages and enough science questions to cover all 150 topics would cost on the order of US$40–60 one-off.
+- Verify `content/outline.json` against the current AAMC outline document.
+- Hosting accounts (Supabase project, Vercel project) need to be created by the owner; steps are in the README.
