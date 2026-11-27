@@ -17,16 +17,16 @@
           "stem": "The central thesis of the passage is that:",
           "options": {
             "A": "restorers should stop cleaning paintings, because any intervention destroys part of the original work.",
-            "B": "because no neutral \"original\" state exists, restoration decisions are interpretive and should be documented so that they can be debated.",
+            "B": "paintings should be displayed in the lighting conditions for which their artists designed them.",
             "C": "the material standard of removing later additions is the only defensible basis for restoration.",
-            "D": "paintings should be displayed in the lighting conditions for which their artists designed them."
+            "D": "because no neutral \"original\" state exists, restoration decisions are interpretive and should be documented so that they can be debated."
           },
-          "answer": "B",
+          "answer": "D",
           "explanations": {
             "A": "Too extreme. The author describes minimal intervention as one position and notes its cost; the conclusion endorses documented intervention, not a ban.",
-            "B": "Correct. The final paragraph rejects the search for a correct definition of \"original,\" calls a painting a history, and says the honest restorer records what was done and why.",
+            "B": "The candlelight example is used to question whether cleaning recovers intention; the author never recommends a display policy.",
             "C": "The author attacks this view as only apparently modest, arguing that deciding what was \"added later\" already requires a theory of the work.",
-            "D": "The candlelight example is used to question whether cleaning recovers intention; the author never recommends a display policy."
+            "D": "Correct. The final paragraph rejects the search for a correct definition of \"original,\" calls a painting a history, and says the honest restorer records what was done and why."
           }
         },
         {
@@ -77,16 +77,16 @@
           "stem": "In the third paragraph, the claim that \"the modesty is partly illusory\" means that the material standard:",
           "options": {
             "A": "is practiced only by inexperienced conservators.",
-            "B": "appears to avoid theoretical commitments but actually depends on them.",
+            "B": "makes claims about chemistry that are scientifically false.",
             "C": "is publicly modest but privately ambitious about restoring famous works.",
-            "D": "makes claims about chemistry that are scientifically false."
+            "D": "appears to avoid theoretical commitments but actually depends on them."
           },
-          "answer": "B",
+          "answer": "D",
           "explanations": {
             "A": "The passage says nothing about the experience of those who hold the view.",
-            "B": "Correct. The view seems modest because it refuses to speculate about intention, but deciding what counts as a later addition is itself a theoretical judgment.",
+            "B": "The author accepts that chemistry can date layers; the objection concerns what dating can and cannot settle.",
             "C": "\"Modesty\" refers to intellectual restraint, not to conservators' personal motives.",
-            "D": "The author accepts that chemistry can date layers; the objection concerns what dating can and cannot settle."
+            "D": "Correct. The view seems modest because it refuses to speculate about intention, but deciding what counts as a later addition is itself a theoretical judgment."
           }
         },
         {
@@ -117,16 +117,16 @@
           "stem": "Suppose a painter's letters were discovered stating that he wanted his works to be seen in their freshest colors under strong, even light. This discovery would most weaken which claim, as applied to that painter?",
           "options": {
             "A": "Restoration is irreversible in a way that interpretation is not.",
-            "B": "Removing the patina may remove part of what the artist intended.",
+            "B": "A painting is best understood as a history of making, aging, viewing, and repair.",
             "C": "Chemistry can date a layer but cannot determine whether it belongs to the work.",
-            "D": "A painting is best understood as a history of making, aging, viewing, and repair."
+            "D": "Removing the patina may remove part of what the artist intended."
           },
-          "answer": "B",
+          "answer": "D",
           "explanations": {
             "A": "Irreversibility is a fact about the physical process and is unaffected by the painter's wishes.",
-            "B": "Correct. The dissenters' argument rests on artists who expected darkening or designed for dim light. Explicit evidence of the opposite intention undercuts that argument for this painter.",
+            "B": "A painting's later history of aging and repair is still real whatever the artist wanted, so this view is not weakened.",
             "C": "The letters concern intention, not the limits of chemical analysis.",
-            "D": "A painting's later history of aging and repair is still real whatever the artist wanted, so this view is not weakened."
+            "D": "Correct. The dissenters' argument rests on artists who expected darkening or designed for dim light. Explicit evidence of the opposite intention undercuts that argument for this painter."
           }
         }
       ]
@@ -146,16 +146,16 @@
           "stem": "Which of the following best expresses the main idea of the passage?",
           "options": {
             "A": "Standard time was a scientific reform that governments imposed over the objections of railway companies.",
-            "B": "Standard time arose largely from coordination among railways and shifted authority over time from local communities to distant institutions.",
+            "B": "Before the railway, people organized their lives by direct observation of the sun rather than by clocks.",
             "C": "Opposition to standard time was rooted mainly in religious belief.",
-            "D": "Before the railway, people organized their lives by direct observation of the sun rather than by clocks."
+            "D": "Standard time arose largely from coordination among railways and shifted authority over time from local communities to distant institutions."
           },
-          "answer": "B",
+          "answer": "D",
           "explanations": {
             "A": "This reverses the passage: railways adopted zones first, and legislation often ratified their practice.",
-            "B": "Correct. Paragraph 3 credits private coordination, and the final paragraph says the change concerned \"whose clocks mattered.\"",
+            "B": "The final paragraph explicitly denies this: people had long organized their days by bells and schedules.",
             "C": "Religious objections are one example among several, and the author's interest is in what those objections \"registered,\" not in their source.",
-            "D": "The final paragraph explicitly denies this: people had long organized their days by bells and schedules."
+            "D": "Correct. Paragraph 3 credits private coordination, and the final paragraph says the change concerned \"whose clocks mattered.\""
           }
         },
         {
@@ -206,16 +206,16 @@
           "stem": "The author notes that \"solar time had itself been measured by clocks\" in order to:",
           "options": {
             "A": "show that solar time was more accurate than railway time.",
-            "B": "challenge the description of standard time as the moment clock time displaced natural time.",
+            "B": "argue that the railways' choice of time zones was arbitrary.",
             "C": "explain why towns resisted adjusting their public clocks.",
-            "D": "argue that the railways' choice of time zones was arbitrary."
+            "D": "challenge the description of standard time as the moment clock time displaced natural time."
           },
-          "answer": "B",
+          "answer": "D",
           "explanations": {
             "A": "Accuracy is never compared.",
-            "B": "Correct. The sentence follows the author's objection that the \"clock time displaced natural time\" phrase is \"too tidy\": clocks already governed daily life.",
+            "B": "The passage does not evaluate how the zones were drawn.",
             "C": "Resistance is discussed in the previous paragraph and explained by the abstractness of the new time.",
-            "D": "The passage does not evaluate how the zones were drawn."
+            "D": "Correct. The sentence follows the author's objection that the \"clock time displaced natural time\" phrase is \"too tidy\": clocks already governed daily life."
           }
         },
         {
@@ -245,15 +245,15 @@
           "difficulty": 3,
           "stem": "Which of the following modern developments most closely parallels the author's account of how standard time was adopted?",
           "options": {
-            "A": "A national science academy designs a new calendar that the government then requires all citizens to use.",
-            "B": "Technology companies agree on a common data format for their own interoperability, and regulators later write that format into law.",
+            "A": "Technology companies agree on a common data format for their own interoperability, and regulators later write that format into law.",
+            "B": "A national science academy designs a new calendar that the government then requires all citizens to use.",
             "C": "A town votes to hold its annual festival on a date chosen by local residents.",
             "D": "Astronomers redefine the length of a second based on atomic measurements."
           },
-          "answer": "B",
+          "answer": "A",
           "explanations": {
-            "A": "This is a top-down reform led by scientists and the state, which the author says is not how standard time arose.",
-            "B": "Correct. Private firms coordinate for their own benefit, and the state later ratifies the arrangement, matching paragraph 3.",
+            "A": "Correct. Private firms coordinate for their own benefit, and the state later ratifies the arrangement, matching paragraph 3.",
+            "B": "This is a top-down reform led by scientists and the state, which the author says is not how standard time arose.",
             "C": "A local decision is the opposite of the passage's shift toward distant institutions.",
             "D": "A scientific redefinition lacks the private-coordination-then-ratification pattern."
           }
@@ -275,16 +275,16 @@
           "stem": "The author's main purpose in the passage is to:",
           "options": {
             "A": "defend literal translation against the charge that it produces unmusical poems.",
-            "B": "argue that because both dominant approaches rest on doubtful assumptions, translations are better understood as partial readings that complement one another.",
+            "B": "recommend that translators reproduce the effect a poem had on its original audience.",
             "C": "show that poetry cannot be translated at all.",
-            "D": "recommend that translators reproduce the effect a poem had on its original audience."
+            "D": "argue that because both dominant approaches rest on doubtful assumptions, translations are better understood as partial readings that complement one another."
           },
-          "answer": "B",
+          "answer": "D",
           "explanations": {
             "A": "The author criticizes literalism's hidden assumption rather than defending it.",
-            "B": "Correct. Paragraph 3 undermines both parties; paragraphs 4–5 propose and qualify the \"readings\" view.",
+            "B": "The author calls the original effect \"largely inaccessible.\"",
             "C": "The author says something must be given up, not that translation is impossible; the proposed view assumes translations have value.",
-            "D": "The author calls the original effect \"largely inaccessible.\""
+            "D": "Correct. Paragraph 3 undermines both parties; paragraphs 4–5 propose and qualify the \"readings\" view."
           }
         },
         {

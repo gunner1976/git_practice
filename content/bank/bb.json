@@ -16,16 +16,16 @@
           "stem": "Based on the data, compound Q is best classified as:",
           "options": {
             "A": "a competitive inhibitor.",
-            "B": "a noncompetitive inhibitor.",
+            "B": "an irreversible inhibitor.",
             "C": "an uncompetitive inhibitor.",
-            "D": "an irreversible inhibitor."
+            "D": "a noncompetitive inhibitor."
           },
-          "answer": "B",
+          "answer": "D",
           "explanations": {
             "A": "Competitive inhibition raises the apparent Km and leaves Vmax unchanged; here Km is unchanged.",
-            "B": "Correct. Vmax falls while Km is unchanged, the signature of (pure) noncompetitive inhibition: the inhibitor binds enzyme and enzyme–substrate complex equally.",
+            "B": "Dialysis fully restored activity, so binding is reversible.",
             "C": "Uncompetitive inhibition lowers both Km and Vmax by the same factor.",
-            "D": "Dialysis fully restored activity, so binding is reversible."
+            "D": "Correct. Vmax falls while Km is unchanged, the signature of (pure) noncompetitive inhibition: the inhibitor binds enzyme and enzyme–substrate complex equally."
           }
         },
         {
@@ -58,16 +58,16 @@
           "stem": "Compared with the uninhibited enzyme, a Lineweaver–Burk plot for kinase K with compound Q would show:",
           "options": {
             "A": "the same y-intercept and a larger x-intercept magnitude.",
-            "B": "the same x-intercept and a higher y-intercept.",
+            "B": "parallel lines with different intercepts.",
             "C": "a higher y-intercept and an x-intercept closer to the origin.",
-            "D": "parallel lines with different intercepts."
+            "D": "the same x-intercept and a higher y-intercept."
           },
-          "answer": "B",
+          "answer": "D",
           "explanations": {
             "A": "A shared y-intercept (same 1/Vmax) indicates competitive inhibition.",
-            "B": "Correct. The x-intercept is −1/Km (unchanged), and the y-intercept is 1/Vmax, which doubles when Vmax halves.",
+            "B": "Parallel lines are characteristic of uncompetitive inhibition.",
             "C": "An x-intercept moving toward the origin means a larger Km, which is not observed.",
-            "D": "Parallel lines are characteristic of uncompetitive inhibition."
+            "D": "Correct. The x-intercept is −1/Km (unchanged), and the y-intercept is 1/Vmax, which doubles when Vmax halves."
           }
         },
         {
@@ -96,9 +96,18 @@
   ],
   "discretes": [
     {
-      "id": "bb-d001", "category": "1A", "topic": "Amino Acids", "skill": "S1", "difficulty": 1,
+      "id": "bb-d001",
+      "category": "1A",
+      "topic": "Amino Acids",
+      "skill": "S1",
+      "difficulty": 1,
       "stem": "At physiological pH (7.4), which amino acid carries a side chain with a net positive charge?",
-      "options": { "A": "Lysine", "B": "Aspartate", "C": "Serine", "D": "Phenylalanine" },
+      "options": {
+        "A": "Lysine",
+        "B": "Aspartate",
+        "C": "Serine",
+        "D": "Phenylalanine"
+      },
       "answer": "A",
       "explanations": {
         "A": "Correct. Lysine's side-chain amino group (pKa ≈ 10.5) is protonated at pH 7.4.",
@@ -108,21 +117,39 @@
       }
     },
     {
-      "id": "bb-d002", "category": "1B", "topic": "Translation", "skill": "S2", "difficulty": 2,
+      "id": "bb-d002",
+      "category": "1B",
+      "topic": "Translation",
+      "skill": "S2",
+      "difficulty": 2,
       "stem": "A point mutation changes an mRNA codon from UGG (tryptophan) to UGA. This mutation is best described as:",
-      "options": { "A": "a missense mutation", "B": "a silent mutation", "C": "a nonsense mutation", "D": "a frameshift mutation" },
-      "answer": "C",
+      "options": {
+        "A": "a missense mutation",
+        "B": "a silent mutation",
+        "C": "a frameshift mutation",
+        "D": "a nonsense mutation"
+      },
+      "answer": "D",
       "explanations": {
         "A": "A missense mutation substitutes a different amino acid; UGA codes for no amino acid.",
         "B": "A silent mutation leaves the encoded amino acid unchanged.",
-        "C": "Correct. UGA is a stop codon, so translation terminates early, producing a truncated protein.",
-        "D": "A frameshift requires an insertion or deletion not divisible by three; this is a single-base substitution."
+        "C": "A frameshift requires an insertion or deletion not divisible by three; this is a single-base substitution.",
+        "D": "Correct. UGA is a stop codon, so translation terminates early, producing a truncated protein."
       }
     },
     {
-      "id": "bb-d003", "category": "1C", "topic": "Mendelian Concepts", "skill": "S2", "difficulty": 2,
+      "id": "bb-d003",
+      "category": "1C",
+      "topic": "Mendelian Concepts",
+      "skill": "S2",
+      "difficulty": 2,
       "stem": "Two individuals heterozygous at two unlinked loci (AaBb × AaBb) are crossed. What fraction of offspring is expected to display both recessive phenotypes?",
-      "options": { "A": "1/16", "B": "3/16", "C": "1/4", "D": "9/16" },
+      "options": {
+        "A": "1/16",
+        "B": "3/16",
+        "C": "1/4",
+        "D": "9/16"
+      },
       "answer": "A",
       "explanations": {
         "A": "Correct. P(aa) = 1/4 and P(bb) = 1/4; for independently assorting loci, P(aabb) = 1/4 × 1/4 = 1/16.",
@@ -132,7 +159,11 @@
       }
     },
     {
-      "id": "bb-d004", "category": "1D", "topic": "Oxidative Phosphorylation", "skill": "S2", "difficulty": 3,
+      "id": "bb-d004",
+      "category": "1D",
+      "topic": "Oxidative Phosphorylation",
+      "skill": "S2",
+      "difficulty": 3,
       "stem": "Adding a chemical uncoupler such as 2,4-dinitrophenol to respiring mitochondria would be expected to cause which changes?",
       "options": {
         "A": "Decreased O₂ consumption and decreased ATP synthesis",
@@ -149,21 +180,39 @@
       }
     },
     {
-      "id": "bb-d005", "category": "2A", "topic": "Plasma Membrane", "skill": "S1", "difficulty": 1,
+      "id": "bb-d005",
+      "category": "2A",
+      "topic": "Plasma Membrane",
+      "skill": "S1",
+      "difficulty": 1,
       "stem": "Which molecule crosses a pure phospholipid bilayer most readily by simple diffusion?",
-      "options": { "A": "Glucose", "B": "O₂", "C": "Na⁺", "D": "ATP" },
-      "answer": "B",
+      "options": {
+        "A": "O₂",
+        "B": "Glucose",
+        "C": "Na⁺",
+        "D": "ATP"
+      },
+      "answer": "A",
       "explanations": {
-        "A": "Glucose is polar and relatively large; it requires transporters such as GLUT proteins.",
-        "B": "Correct. Small, nonpolar gases such as O₂ dissolve in the hydrophobic core and diffuse freely.",
+        "A": "Correct. Small, nonpolar gases such as O₂ dissolve in the hydrophobic core and diffuse freely.",
+        "B": "Glucose is polar and relatively large; it requires transporters such as GLUT proteins.",
         "C": "Charged ions are excluded by the hydrophobic core and need channels or pumps.",
         "D": "ATP is large and highly charged."
       }
     },
     {
-      "id": "bb-d006", "category": "2B", "topic": "Genetics of Prokaryotic Cells", "skill": "S1", "difficulty": 1,
+      "id": "bb-d006",
+      "category": "2B",
+      "topic": "Genetics of Prokaryotic Cells",
+      "skill": "S1",
+      "difficulty": 1,
       "stem": "Transfer of bacterial DNA from one bacterium to another by a bacteriophage is called:",
-      "options": { "A": "transformation", "B": "conjugation", "C": "transduction", "D": "binary fission" },
+      "options": {
+        "A": "transformation",
+        "B": "conjugation",
+        "C": "transduction",
+        "D": "binary fission"
+      },
       "answer": "C",
       "explanations": {
         "A": "Transformation is uptake of free DNA from the environment.",
@@ -173,9 +222,18 @@
       }
     },
     {
-      "id": "bb-d007", "category": "2C", "topic": "Embryogenesis", "skill": "S1", "difficulty": 1,
+      "id": "bb-d007",
+      "category": "2C",
+      "topic": "Embryogenesis",
+      "skill": "S1",
+      "difficulty": 1,
       "stem": "The central nervous system develops from which germ layer?",
-      "options": { "A": "Endoderm", "B": "Mesoderm", "C": "Ectoderm", "D": "Trophoblast" },
+      "options": {
+        "A": "Endoderm",
+        "B": "Mesoderm",
+        "C": "Ectoderm",
+        "D": "Trophoblast"
+      },
       "answer": "C",
       "explanations": {
         "A": "Endoderm forms the lining of the gut, lungs, liver, and pancreas.",
@@ -185,24 +243,32 @@
       }
     },
     {
-      "id": "bb-d008", "category": "3A", "topic": "Nerve Cell", "skill": "S1", "difficulty": 2,
+      "id": "bb-d008",
+      "category": "3A",
+      "topic": "Nerve Cell",
+      "skill": "S1",
+      "difficulty": 2,
       "stem": "The repolarization phase of a neuronal action potential is driven mainly by:",
       "options": {
         "A": "opening of voltage-gated Na⁺ channels",
-        "B": "opening of voltage-gated K⁺ channels",
+        "B": "opening of ligand-gated Cl⁻ channels",
         "C": "activity of the Na⁺/K⁺-ATPase",
-        "D": "opening of ligand-gated Cl⁻ channels"
+        "D": "opening of voltage-gated K⁺ channels"
       },
-      "answer": "B",
+      "answer": "D",
       "explanations": {
         "A": "Na⁺ influx causes depolarization; these channels inactivate during repolarization.",
-        "B": "Correct. K⁺ flows out through voltage-gated K⁺ channels, returning the membrane toward a negative potential.",
+        "B": "Cl⁻ channels mediate inhibitory postsynaptic potentials, not action potential repolarization.",
         "C": "The pump maintains concentration gradients over the long term but is too slow to drive repolarization.",
-        "D": "Cl⁻ channels mediate inhibitory postsynaptic potentials, not action potential repolarization."
+        "D": "Correct. K⁺ flows out through voltage-gated K⁺ channels, returning the membrane toward a negative potential."
       }
     },
     {
-      "id": "bb-d009", "category": "3A", "topic": "Endocrine System: Mechanisms of Hormone Action", "skill": "S1", "difficulty": 2,
+      "id": "bb-d009",
+      "category": "3A",
+      "topic": "Endocrine System: Mechanisms of Hormone Action",
+      "skill": "S1",
+      "difficulty": 2,
       "stem": "Cortisol exerts most of its effects on target cells by:",
       "options": {
         "A": "binding a cell-surface G protein–coupled receptor and raising cAMP",
@@ -219,7 +285,11 @@
       }
     },
     {
-      "id": "bb-d010", "category": "3B", "topic": "Excretory System", "skill": "S1", "difficulty": 2,
+      "id": "bb-d010",
+      "category": "3B",
+      "topic": "Excretory System",
+      "skill": "S1",
+      "difficulty": 2,
       "stem": "Antidiuretic hormone (ADH) increases water reabsorption mainly by:",
       "options": {
         "A": "increasing Na⁺ reabsorption in the proximal tubule",
@@ -236,7 +306,11 @@
       }
     },
     {
-      "id": "bb-d011", "category": "3B", "topic": "Circulatory System", "skill": "S2", "difficulty": 2,
+      "id": "bb-d011",
+      "category": "3B",
+      "topic": "Circulatory System",
+      "skill": "S2",
+      "difficulty": 2,
       "stem": "Which change shifts the oxyhemoglobin dissociation curve to the right?",
       "options": {
         "A": "Decreased body temperature",
@@ -253,9 +327,18 @@
       }
     },
     {
-      "id": "bb-d012", "category": "3B", "topic": "Immune System", "skill": "S1", "difficulty": 2,
+      "id": "bb-d012",
+      "category": "3B",
+      "topic": "Immune System",
+      "skill": "S1",
+      "difficulty": 2,
       "stem": "Which cells are most effective at presenting antigen on MHC class II molecules to activate naive helper T cells?",
-      "options": { "A": "Erythrocytes", "B": "Dendritic cells", "C": "Cytotoxic T cells", "D": "Neutrophils" },
+      "options": {
+        "A": "Erythrocytes",
+        "B": "Dendritic cells",
+        "C": "Cytotoxic T cells",
+        "D": "Neutrophils"
+      },
       "answer": "B",
       "explanations": {
         "A": "Red blood cells lack nuclei and express no MHC class II.",
