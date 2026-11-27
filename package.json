@@ -1,0 +1,6 @@
+{
+  "name": "mcat-prep",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test src/lib/mastery.test.mjs" }
+}

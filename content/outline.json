@@ -1,0 +1,318 @@
+{
+  "note": "Topic taxonomy following the AAMC's public MCAT content outline. Structure and topic names only; verify against the current 'What's on the MCAT Exam?' document. Disciplines: BIO biology, BC biochemistry, OC organic chemistry, GC general chemistry, PHY physics, PSY psychology, SOC sociology.",
+  "scienceSkills": [
+    { "id": "S1", "name": "Knowledge of Scientific Concepts and Principles", "weight": 0.35 },
+    { "id": "S2", "name": "Scientific Reasoning and Problem-Solving", "weight": 0.45 },
+    { "id": "S3", "name": "Reasoning About the Design and Execution of Research", "weight": 0.10 },
+    { "id": "S4", "name": "Data-Based and Statistical Reasoning", "weight": 0.10 }
+  ],
+  "sections": [
+    {
+      "id": "CARS",
+      "name": "Critical Analysis and Reasoning Skills",
+      "format": { "questions": 53, "minutes": 90, "passages": 9, "discrete": 0 },
+      "skills": [
+        { "id": "C1", "name": "Foundations of Comprehension", "weight": 0.30, "questionTypes": ["main idea", "detail", "meaning in context", "tone"] },
+        { "id": "C2", "name": "Reasoning Within the Text", "weight": 0.30, "questionTypes": ["inference", "function of a claim", "evaluating evidence"] },
+        { "id": "C3", "name": "Reasoning Beyond the Text", "weight": 0.40, "questionTypes": ["application", "new information"] }
+      ],
+      "passageAreas": [
+        { "id": "HUM", "name": "Humanities", "weight": 0.50, "disciplines": ["Architecture", "Art", "Dance", "Ethics", "Literature", "Music", "Philosophy", "Popular Culture", "Religion", "Theater", "Studies of Diverse Cultures"] },
+        { "id": "SS", "name": "Social Sciences", "weight": 0.50, "disciplines": ["Anthropology", "Archaeology", "Economics", "Education", "Geography", "History", "Linguistics", "Political Science", "Population Health", "Psychology", "Sociology", "Studies of Diverse Cultures"] }
+      ]
+    },
+    {
+      "id": "BB",
+      "name": "Biological and Biochemical Foundations of Living Systems",
+      "format": { "questions": 59, "minutes": 95, "passages": 10, "discrete": 15 },
+      "foundationalConcepts": [
+        {
+          "id": "FC1",
+          "name": "Biomolecules have unique properties that determine how they contribute to the structure and function of cells and how they participate in the processes necessary to maintain life",
+          "categories": [
+            { "id": "1A", "name": "Structure and function of proteins and their constituent amino acids", "topics": [
+              { "name": "Amino Acids", "disc": ["BC", "OC"] },
+              { "name": "Protein Structure", "disc": ["BIO", "BC", "OC"] },
+              { "name": "Nonenzymatic Protein Function", "disc": ["BIO", "BC"] },
+              { "name": "Enzyme Structure and Function", "disc": ["BIO", "BC"] },
+              { "name": "Control of Enzyme Activity", "disc": ["BIO", "BC"] }
+            ] },
+            { "id": "1B", "name": "Transmission of genetic information from the gene to the protein", "topics": [
+              { "name": "Nucleic Acid Structure and Function", "disc": ["BIO", "BC"] },
+              { "name": "DNA Replication", "disc": ["BIO"] },
+              { "name": "Repair of DNA", "disc": ["BIO"] },
+              { "name": "Genetic Code", "disc": ["BIO"] },
+              { "name": "Transcription", "disc": ["BIO"] },
+              { "name": "Translation", "disc": ["BIO"] },
+              { "name": "Eukaryotic Chromosome Organization", "disc": ["BIO"] },
+              { "name": "Control of Gene Expression in Prokaryotes", "disc": ["BIO"] },
+              { "name": "Control of Gene Expression in Eukaryotes", "disc": ["BIO"] },
+              { "name": "Recombinant DNA and Biotechnology", "disc": ["BIO"] }
+            ] },
+            { "id": "1C", "name": "Transmission of heritable information from generation to generation and the processes that increase genetic diversity", "topics": [
+              { "name": "Evidence That DNA Is Genetic Material", "disc": ["BIO"] },
+              { "name": "Mendelian Concepts", "disc": ["BIO"] },
+              { "name": "Meiosis and Other Factors Affecting Genetic Variability", "disc": ["BIO"] },
+              { "name": "Analytic Methods", "disc": ["BIO"] },
+              { "name": "Evolution", "disc": ["BIO"] }
+            ] },
+            { "id": "1D", "name": "Principles of bioenergetics and fuel molecule metabolism", "topics": [
+              { "name": "Principles of Bioenergetics", "disc": ["BC", "GC"] },
+              { "name": "Carbohydrates", "disc": ["BC", "OC"] },
+              { "name": "Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway", "disc": ["BIO", "BC"] },
+              { "name": "Principles of Metabolic Regulation", "disc": ["BC"] },
+              { "name": "Citric Acid Cycle", "disc": ["BIO", "BC"] },
+              { "name": "Metabolism of Fatty Acids and Proteins", "disc": ["BIO", "BC"] },
+              { "name": "Oxidative Phosphorylation", "disc": ["BIO", "BC"] },
+              { "name": "Hormonal Regulation and Integration of Metabolism", "disc": ["BC"] }
+            ] }
+          ]
+        },
+        {
+          "id": "FC2",
+          "name": "Highly organized assemblies of molecules, cells, and organs interact to carry out the functions of living organisms",
+          "categories": [
+            { "id": "2A", "name": "Assemblies of molecules, cells, and groups of cells within single cellular and multicellular organisms", "topics": [
+              { "name": "Plasma Membrane", "disc": ["BIO", "BC"] },
+              { "name": "Membrane-Bound Organelles and Defining Characteristics of Eukaryotic Cells", "disc": ["BIO"] },
+              { "name": "Cytoskeleton", "disc": ["BIO"] },
+              { "name": "Tissues Formed From Eukaryotic Cells", "disc": ["BIO"] }
+            ] },
+            { "id": "2B", "name": "Structure, growth, physiology, and genetics of prokaryotes and viruses", "topics": [
+              { "name": "Cell Theory", "disc": ["BIO"] },
+              { "name": "Classification and Structure of Prokaryotic Cells", "disc": ["BIO"] },
+              { "name": "Growth and Physiology of Prokaryotic Cells", "disc": ["BIO"] },
+              { "name": "Genetics of Prokaryotic Cells", "disc": ["BIO"] },
+              { "name": "Virus Structure", "disc": ["BIO"] },
+              { "name": "Viral Life Cycle", "disc": ["BIO"] }
+            ] },
+            { "id": "2C", "name": "Processes of cell division, differentiation, and specialization", "topics": [
+              { "name": "Mitosis", "disc": ["BIO"] },
+              { "name": "Biosignalling", "disc": ["BC"] },
+              { "name": "Reproductive System", "disc": ["BIO"] },
+              { "name": "Embryogenesis", "disc": ["BIO"] },
+              { "name": "Mechanisms of Development", "disc": ["BIO"] }
+            ] }
+          ]
+        },
+        {
+          "id": "FC3",
+          "name": "Complex systems of tissues and organs sense the internal and external environments of multicellular organisms and, through integrated functioning, maintain a stable internal environment",
+          "categories": [
+            { "id": "3A", "name": "Structure and functions of the nervous and endocrine systems and ways these systems coordinate the organ systems", "topics": [
+              { "name": "Nervous System: Structure and Function", "disc": ["BIO"] },
+              { "name": "Nerve Cell", "disc": ["BIO"] },
+              { "name": "Electrochemistry", "disc": ["GC"] },
+              { "name": "Biosignalling", "disc": ["BC"] },
+              { "name": "Lipids", "disc": ["BC", "OC"] },
+              { "name": "Endocrine System: Hormones and Their Sources", "disc": ["BIO"] },
+              { "name": "Endocrine System: Mechanisms of Hormone Action", "disc": ["BIO"] }
+            ] },
+            { "id": "3B", "name": "Structure and integrative functions of the main organ systems", "topics": [
+              { "name": "Respiratory System", "disc": ["BIO"] },
+              { "name": "Circulatory System", "disc": ["BIO"] },
+              { "name": "Lymphatic System", "disc": ["BIO"] },
+              { "name": "Immune System", "disc": ["BIO"] },
+              { "name": "Digestive System", "disc": ["BIO"] },
+              { "name": "Excretory System", "disc": ["BIO"] },
+              { "name": "Reproductive System", "disc": ["BIO"] },
+              { "name": "Muscle System", "disc": ["BIO"] },
+              { "name": "Specialized Cell: Muscle Cell", "disc": ["BIO"] },
+              { "name": "Skeletal System", "disc": ["BIO"] },
+              { "name": "Skin System", "disc": ["BIO"] }
+            ] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CP",
+      "name": "Chemical and Physical Foundations of Biological Systems",
+      "format": { "questions": 59, "minutes": 95, "passages": 10, "discrete": 15 },
+      "foundationalConcepts": [
+        {
+          "id": "FC4",
+          "name": "Complex living organisms transport materials, sense their environment, process signals, and respond to changes using processes that can be understood in terms of physical principles",
+          "categories": [
+            { "id": "4A", "name": "Translational motion, forces, work, energy, and equilibrium in living systems", "topics": [
+              { "name": "Translational Motion", "disc": ["PHY"] },
+              { "name": "Force", "disc": ["PHY"] },
+              { "name": "Equilibrium", "disc": ["PHY"] },
+              { "name": "Work", "disc": ["PHY"] },
+              { "name": "Energy of Point Object Systems", "disc": ["PHY"] },
+              { "name": "Periodic Motion", "disc": ["PHY"] }
+            ] },
+            { "id": "4B", "name": "Importance of fluids for the circulation of blood, gas movement, and gas exchange", "topics": [
+              { "name": "Fluids", "disc": ["PHY"] },
+              { "name": "Circulatory System", "disc": ["BIO"] },
+              { "name": "Gas Phase", "disc": ["GC", "PHY"] }
+            ] },
+            { "id": "4C", "name": "Electrochemistry and electrical circuits and their elements", "topics": [
+              { "name": "Electrostatics", "disc": ["PHY"] },
+              { "name": "Circuit Elements", "disc": ["PHY"] },
+              { "name": "Magnetism", "disc": ["PHY"] },
+              { "name": "Electrochemistry", "disc": ["GC"] },
+              { "name": "Specialized Cell: Nerve Cell", "disc": ["BIO"] }
+            ] },
+            { "id": "4D", "name": "How light and sound interact with matter", "topics": [
+              { "name": "Sound", "disc": ["PHY"] },
+              { "name": "Light, Electromagnetic Radiation", "disc": ["PHY"] },
+              { "name": "Molecular Structure and Absorption Spectra", "disc": ["OC"] },
+              { "name": "Geometrical Optics", "disc": ["PHY"] }
+            ] },
+            { "id": "4E", "name": "Atoms, nuclear decay, electronic structure, and atomic chemical behavior", "topics": [
+              { "name": "Atomic Nucleus", "disc": ["PHY", "GC"] },
+              { "name": "Electronic Structure", "disc": ["PHY", "GC"] },
+              { "name": "The Periodic Table: Classification of Elements Into Groups by Electronic Structure", "disc": ["GC"] },
+              { "name": "The Periodic Table: Variations of Chemical Properties With Group and Row", "disc": ["GC"] },
+              { "name": "Stoichiometry", "disc": ["GC"] }
+            ] }
+          ]
+        },
+        {
+          "id": "FC5",
+          "name": "The principles that govern chemical interactions and reactions form the basis for a broader understanding of the molecular dynamics of living systems",
+          "categories": [
+            { "id": "5A", "name": "Unique nature of water and its solutions", "topics": [
+              { "name": "Acid-Base Equilibria", "disc": ["GC", "BC"] },
+              { "name": "Ions in Solutions", "disc": ["GC", "BC"] },
+              { "name": "Solubility", "disc": ["GC"] },
+              { "name": "Titration", "disc": ["GC"] }
+            ] },
+            { "id": "5B", "name": "Nature of molecules and intermolecular interactions", "topics": [
+              { "name": "Covalent Bond", "disc": ["GC", "OC"] },
+              { "name": "Liquid Phase: Intermolecular Forces", "disc": ["GC"] }
+            ] },
+            { "id": "5C", "name": "Separation and purification methods", "topics": [
+              { "name": "Separations and Purifications", "disc": ["OC", "BC"] }
+            ] },
+            { "id": "5D", "name": "Structure, function, and reactivity of biologically relevant molecules", "topics": [
+              { "name": "Nucleotides and Nucleic Acids", "disc": ["BC", "BIO"] },
+              { "name": "Amino Acids, Peptides, Proteins", "disc": ["OC", "BC"] },
+              { "name": "The Three-Dimensional Protein Structure", "disc": ["BC"] },
+              { "name": "Nonenzymatic Protein Function", "disc": ["BC"] },
+              { "name": "Lipids", "disc": ["BC", "OC"] },
+              { "name": "Carbohydrates", "disc": ["OC"] },
+              { "name": "Aldehydes and Ketones", "disc": ["OC"] },
+              { "name": "Alcohols", "disc": ["OC"] },
+              { "name": "Carboxylic Acids", "disc": ["OC"] },
+              { "name": "Acid Derivatives", "disc": ["OC"] },
+              { "name": "Phenols", "disc": ["OC", "BC"] },
+              { "name": "Polycyclic and Heterocyclic Aromatic Compounds", "disc": ["OC", "BC"] }
+            ] },
+            { "id": "5E", "name": "Principles of chemical thermodynamics and kinetics", "topics": [
+              { "name": "Enzymes", "disc": ["BC", "BIO"] },
+              { "name": "Principles of Bioenergetics", "disc": ["BC"] },
+              { "name": "Energy Changes in Chemical Reactions: Thermochemistry, Thermodynamics", "disc": ["GC"] },
+              { "name": "Rate Processes in Chemical Reactions: Kinetics and Equilibrium", "disc": ["GC"] }
+            ] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PS",
+      "name": "Psychological, Social, and Biological Foundations of Behavior",
+      "format": { "questions": 59, "minutes": 95, "passages": 10, "discrete": 15 },
+      "foundationalConcepts": [
+        {
+          "id": "FC6",
+          "name": "Biological, psychological, and sociocultural factors influence the ways that individuals perceive, think about, and react to the world",
+          "categories": [
+            { "id": "6A", "name": "Sensing the environment", "topics": [
+              { "name": "Sensory Processing", "disc": ["PSY", "BIO"] },
+              { "name": "Vision", "disc": ["PSY", "BIO"] },
+              { "name": "Hearing", "disc": ["PSY", "BIO"] },
+              { "name": "Other Senses", "disc": ["PSY", "BIO"] },
+              { "name": "Perception", "disc": ["PSY"] }
+            ] },
+            { "id": "6B", "name": "Making sense of the environment", "topics": [
+              { "name": "Attention", "disc": ["PSY"] },
+              { "name": "Cognition", "disc": ["PSY"] },
+              { "name": "Consciousness", "disc": ["PSY"] },
+              { "name": "Memory", "disc": ["PSY"] },
+              { "name": "Language", "disc": ["PSY"] }
+            ] },
+            { "id": "6C", "name": "Responding to the world", "topics": [
+              { "name": "Emotion", "disc": ["PSY"] },
+              { "name": "Stress", "disc": ["PSY"] }
+            ] }
+          ]
+        },
+        {
+          "id": "FC7",
+          "name": "Biological, psychological, and sociocultural factors influence behavior and behavior change",
+          "categories": [
+            { "id": "7A", "name": "Individual influences on behavior", "topics": [
+              { "name": "Biological Bases of Behavior", "disc": ["PSY", "BIO"] },
+              { "name": "Personality", "disc": ["PSY"] },
+              { "name": "Psychological Disorders", "disc": ["PSY"] },
+              { "name": "Motivation", "disc": ["PSY"] },
+              { "name": "Attitudes", "disc": ["PSY"] }
+            ] },
+            { "id": "7B", "name": "Social processes that influence human behavior", "topics": [
+              { "name": "How the Presence of Others Affects Individual Behavior", "disc": ["PSY"] },
+              { "name": "Group Decision-Making Processes", "disc": ["PSY", "SOC"] },
+              { "name": "Normative and Nonnormative Behavior", "disc": ["PSY", "SOC"] },
+              { "name": "Socialization", "disc": ["PSY", "SOC"] }
+            ] },
+            { "id": "7C", "name": "Attitude and behavior change", "topics": [
+              { "name": "Habituation and Dishabituation", "disc": ["PSY"] },
+              { "name": "Associative Learning", "disc": ["PSY"] },
+              { "name": "Observational Learning", "disc": ["PSY"] },
+              { "name": "Theories of Attitude and Behavior Change", "disc": ["PSY"] }
+            ] }
+          ]
+        },
+        {
+          "id": "FC8",
+          "name": "Psychological, sociocultural, and biological factors influence the way we think about ourselves and others, as well as how we interact with others",
+          "categories": [
+            { "id": "8A", "name": "Self-identity", "topics": [
+              { "name": "Self-Concept, Self-Identity, and Social Identity", "disc": ["PSY", "SOC"] },
+              { "name": "Formation of Identity", "disc": ["PSY", "SOC"] }
+            ] },
+            { "id": "8B", "name": "Social thinking", "topics": [
+              { "name": "Attributing Behavior to Persons or Situations", "disc": ["PSY"] },
+              { "name": "Prejudice and Bias", "disc": ["PSY", "SOC"] },
+              { "name": "Processes Related to Stereotypes", "disc": ["PSY"] }
+            ] },
+            { "id": "8C", "name": "Social interactions", "topics": [
+              { "name": "Elements of Social Interaction", "disc": ["PSY", "SOC"] },
+              { "name": "Self-Presentation and Interacting With Others", "disc": ["PSY", "SOC"] },
+              { "name": "Social Behavior", "disc": ["PSY"] },
+              { "name": "Discrimination", "disc": ["PSY", "SOC"] }
+            ] }
+          ]
+        },
+        {
+          "id": "FC9",
+          "name": "Cultural and social differences influence well-being",
+          "categories": [
+            { "id": "9A", "name": "Understanding social structure", "topics": [
+              { "name": "Theoretical Approaches", "disc": ["SOC"] },
+              { "name": "Social Institutions", "disc": ["SOC"] },
+              { "name": "Culture", "disc": ["PSY", "SOC"] }
+            ] },
+            { "id": "9B", "name": "Demographic characteristics and processes", "topics": [
+              { "name": "Demographic Structure of Society", "disc": ["PSY", "SOC"] },
+              { "name": "Demographic Shifts and Social Change", "disc": ["SOC"] }
+            ] }
+          ]
+        },
+        {
+          "id": "FC10",
+          "name": "Social stratification and access to resources influence well-being",
+          "categories": [
+            { "id": "10A", "name": "Social inequality", "topics": [
+              { "name": "Spatial Inequality", "disc": ["SOC"] },
+              { "name": "Social Class", "disc": ["SOC"] },
+              { "name": "Health Disparities", "disc": ["SOC"] },
+              { "name": "Healthcare Disparities", "disc": ["SOC"] }
+            ] }
+          ]
+        }
+      ]
+    }
+  ]
+}
