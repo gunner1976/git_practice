@@ -1,0 +1,532 @@
+{
+  "section": "BB",
+  "source": "original",
+  "passages": [
+    {
+      "id": "bb-p201",
+      "title": "Acclimatization to High Altitude",
+      "body": "When a person ascends to high altitude, the fall in barometric pressure lowers the partial pressure of inspired O₂. The body responds with changes that develop over hours to weeks.\n\nTo characterize this time course, researchers studied 12 healthy lowland residents. Measurements were made at sea level and again after 2 days and 21 days of continuous residence at 4,300 m (barometric pressure ≈ 460 mmHg). All measurements were taken at rest, and subjects did not take any medication during the study.\n\nTable 1 Mean resting values\n• Sea level: minute ventilation 6.0 L/min; PaO₂ 95 mmHg; SaO₂ 97%; PaCO₂ 40 mmHg; arterial pH 7.40; plasma [HCO₃⁻] 24 mM; serum erythropoietin (EPO) 10 mU/mL; hematocrit 44%\n• Day 2 at altitude: minute ventilation 9.5 L/min; PaO₂ 45 mmHg; SaO₂ 82%; PaCO₂ 30 mmHg; arterial pH 7.49; plasma [HCO₃⁻] 22 mM; serum EPO 30 mU/mL; hematocrit 46%\n• Day 21 at altitude: minute ventilation 10.5 L/min; PaO₂ 52 mmHg; SaO₂ 87%; PaCO₂ 27 mmHg; arterial pH 7.45; plasma [HCO₃⁻] 18 mM; serum EPO 15 mU/mL; hematocrit 51%\n\nThe researchers noted that the small rise in hematocrit by day 2 coincided with increased urine output and a measured fall in plasma volume. In contrast, the further rise in hematocrit by day 21 was accompanied by an elevated reticulocyte count, indicating increased red blood cell production. Serum EPO peaked within the first few days and then declined partway toward its sea-level value even though hematocrit continued to rise.\n\nThe increase in ventilation is thought to be initiated by sensory receptors in the carotid bodies, which respond to low arterial PO₂ and send signals to respiratory control centers in the brainstem. Because the resulting hyperventilation lowers PaCO₂, other regulatory systems must adjust over the following weeks to restore acid–base balance.",
+      "questions": [
+        {
+          "id": "bb-p201-q1",
+          "category": "3B",
+          "topic": "Respiratory System",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The change in plasma [HCO₃⁻] between day 2 and day 21 is best explained as:",
+          "options": {
+            "A": "renal compensation for a respiratory alkalosis, through increased excretion of HCO₃⁻.",
+            "B": "a primary metabolic acidosis caused by lactic acid from hypoxic tissues.",
+            "C": "respiratory compensation for a metabolic alkalosis, through retention of CO₂.",
+            "D": "reduced conversion of CO₂ to HCO₃⁻ due to inhibition of carbonic anhydrase."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Hyperventilation lowers PaCO₂, producing a respiratory alkalosis (pH 7.49 on day 2). Over days the kidneys excrete more HCO₃⁻ (and secrete less H⁺), lowering [HCO₃⁻] to 18 mM and bringing pH back toward 7.40.",
+            "B": "A primary metabolic acidosis would make pH fall below 7.40; arterial pH stays alkaline throughout, so the low HCO₃⁻ is compensatory, not primary.",
+            "C": "PaCO₂ fell rather than rose, and the primary disturbance is respiratory (low PaCO₂), not metabolic.",
+            "D": "Subjects took no medication, and nothing in the passage indicates enzyme inhibition; the slow fall in HCO₃⁻ fits renal compensation."
+          }
+        },
+        {
+          "id": "bb-p201-q2",
+          "category": "3B",
+          "topic": "Respiratory System",
+          "skill": "S4",
+          "difficulty": 4,
+          "stem": "Assume hemoglobin concentration is proportional to hematocrit and that dissolved O₂ is negligible. Arterial O₂ content on day 21, expressed as a percentage of the sea-level value, is closest to:",
+          "options": {
+            "A": "85%",
+            "B": "90%",
+            "C": "104%",
+            "D": "116%"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "This is the day-2 SaO₂ divided by the sea-level SaO₂ (82/97); it uses the wrong day and ignores the change in hemoglobin.",
+            "B": "This accounts only for the fall in saturation (87/97) and ignores the rise in hemoglobin concentration.",
+            "C": "Correct. O₂ content ∝ [Hb] × SaO₂ ∝ hematocrit × SaO₂. (51 × 0.87)/(44 × 0.97) = 44.4/42.7 ≈ 1.04, so content is about 104% of the sea-level value despite lower saturation.",
+            "D": "This accounts only for the rise in hematocrit (51/44) and ignores the lower SaO₂."
+          }
+        },
+        {
+          "id": "bb-p201-q3",
+          "category": "3A",
+          "topic": "Endocrine System: Hormones and Their Sources",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "In adults, the hormone measured in the study that stimulates red blood cell production is secreted mainly by:",
+          "options": {
+            "A": "juxtaglomerular cells of the afferent arteriole.",
+            "B": "interstitial cells surrounding the renal tubules.",
+            "C": "chromaffin cells of the adrenal medulla.",
+            "D": "parafollicular (C) cells of the thyroid gland."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Juxtaglomerular cells secrete renin in response to low renal perfusion, not EPO.",
+            "B": "Correct. EPO is produced mainly by peritubular interstitial (fibroblast-like) cells of the renal cortex in response to low tissue O₂; the liver is the main source in the fetus and a minor source in adults.",
+            "C": "Adrenal chromaffin cells secrete epinephrine and norepinephrine.",
+            "D": "Thyroid parafollicular cells secrete calcitonin."
+          }
+        },
+        {
+          "id": "bb-p201-q4",
+          "category": "3B",
+          "topic": "Skeletal System",
+          "skill": "S2",
+          "difficulty": 2,
+          "stem": "The rise in hematocrit between day 2 and day 21 most directly reflects increased activity in which adult tissue?",
+          "options": {
+            "A": "Yellow marrow in the medullary cavities of long-bone shafts",
+            "B": "Osteoblasts in the periosteum of long bones",
+            "C": "Hyaline cartilage of the epiphyseal growth plates",
+            "D": "Red marrow in the spongy bone of flat bones such as the sternum and pelvis"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "In adults the medullary cavities of long-bone shafts hold mostly fat-rich yellow marrow, which is not normally an active site of blood cell production.",
+            "B": "Osteoblasts build bone matrix; they do not produce red blood cells.",
+            "C": "Growth plates lengthen bones in children and have closed in adults; they do not make blood cells.",
+            "D": "Correct. The day-21 rise is accompanied by reticulocytosis, indicating new red cell production. In adults, hematopoiesis occurs in red marrow within the spongy (cancellous) bone of the axial skeleton, including the sternum, vertebrae and pelvis."
+          }
+        },
+        {
+          "id": "bb-p201-q5",
+          "category": "3A",
+          "topic": "Nervous System: Structure and Function",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "Which experiment would most directly test the hypothesis that the increased ventilation on day 2 depends on ongoing sensory signals from the carotid bodies to the brainstem?",
+          "options": {
+            "A": "At altitude on day 2, switch subjects to breathing 100% O₂ for one minute and measure whether ventilation falls within seconds.",
+            "B": "At sea level, have subjects breathe air containing 5% CO₂ and measure whether ventilation rises.",
+            "C": "At altitude on day 21, measure whether ventilation remains higher than it was on day 2.",
+            "D": "At altitude on day 2, give subjects a drug that blocks EPO receptors and measure the hematocrit."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Raising arterial PO₂ quickly removes the hypoxic stimulus to the carotid bodies. A rapid fall in ventilation would show that the hyperventilation depends on ongoing carotid-body signaling, while other factors (such as acid–base adjustments) change too slowly to explain an effect within seconds.",
+            "B": "Inhaled CO₂ at sea level mainly stimulates central chemoreceptors and does not test the hypoxic drive operating at altitude.",
+            "C": "Comparing two time points describes the time course but does not isolate the contribution of carotid-body input.",
+            "D": "EPO controls red cell production, not ventilation, so this does not address the hypothesis."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bb-p202",
+      "title": "Cholera Toxin and Intestinal Chloride Secretion",
+      "body": "Vibrio cholerae causes severe watery diarrhea by secreting cholera toxin (CT). CT consists of one catalytic A subunit and a ring of five B subunits that bind ganglioside GM1 on the apical surface of intestinal epithelial cells. After binding, CT is taken up by endocytosis. The A1 fragment is released into the cytosol, where it catalyzes ADP-ribosylation of the α subunit of the stimulatory G protein (Gsα). This modification blocks the protein's intrinsic GTPase activity.\n\nResearchers mounted sheets of mouse jejunum in Ussing chambers, which separate the mucosal (luminal) and serosal (blood) sides of the tissue. Under these conditions, the short-circuit current (Isc) is a measure of net electrogenic ion transport; in this tissue, an increase in Isc mainly reflects Cl⁻ secretion into the lumen. Treatments were applied for 90 min before Isc was recorded.\n\nTable 1 Isc (µA/cm², mean of n = 6 tissues)\n• Control (no additions): 12\n• CT, mucosal: 58\n• CT + a CFTR channel inhibitor, mucosal: 15\n• CT preincubated with excess soluble GM1: 13\n• Forskolin (direct activator of adenylyl cyclase), serosal: 61\n• CT after 1-h pretreatment with brefeldin A: 14\n• Forskolin after 1-h pretreatment with brefeldin A: 60\n\nThe Isc increase caused by CT began after a lag of about 30 min, whereas forskolin raised Isc within 2 min. Brefeldin A disrupts the Golgi apparatus and blocks vesicle transport between the endoplasmic reticulum (ER) and Golgi.\n\nIn a second experiment, the researchers used radioactive ²²Na⁺ to measure net Na⁺ absorption in CT-treated tissue with and without glucose added to the mucosal solution.\n\nTable 2 Net Na⁺ absorption in CT-treated tissue (µEq·cm⁻²·h⁻¹)\n• No glucose: 0.4\n• 10 mM mucosal glucose: 3.1",
+      "questions": [
+        {
+          "id": "bb-p202-q1",
+          "category": "2C",
+          "topic": "Biosignalling",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "Which mechanism best accounts for the similar Isc values produced by CT and by forskolin?",
+          "options": {
+            "A": "Both bind GM1 and are carried into the cell by endocytosis.",
+            "B": "Both activate phospholipase C, raising IP₃ and cytosolic Ca²⁺.",
+            "C": "Both raise cytosolic cAMP, activating protein kinase A, which opens CFTR.",
+            "D": "Both inhibit the Na⁺/K⁺-ATPase, depolarizing the epithelial cells."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Forskolin acts directly on adenylyl cyclase and does not need GM1; it works from the serosal side within 2 min, without the lag that toxin uptake requires.",
+            "B": "Phospholipase C is activated by Gq-coupled pathways; the passage links CT to Gs, and forskolin to adenylyl cyclase.",
+            "C": "Correct. CT locks Gsα in its GTP-bound active state, and forskolin activates adenylyl cyclase directly; either way cAMP rises, PKA phosphorylates CFTR, and Cl⁻ is secreted. The CFTR inhibitor result shows that the CT current depends on CFTR.",
+            "D": "Inhibiting the Na⁺/K⁺-ATPase would collapse the ion gradients that drive Cl⁻ secretion, reducing rather than increasing Isc."
+          }
+        },
+        {
+          "id": "bb-p202-q2",
+          "category": "3A",
+          "topic": "Lipids",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "The CT receptor GM1 belongs to which class of membrane lipids?",
+          "options": {
+            "A": "Glycerophospholipids, built on a glycerol backbone with a phosphate head group",
+            "B": "Glycosphingolipids, built on a ceramide backbone with an attached oligosaccharide",
+            "C": "Steroids, built from four fused hydrocarbon rings",
+            "D": "Triacylglycerols, built from glycerol esterified to three fatty acids"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Glycerophospholipids such as phosphatidylcholine have a glycerol backbone; gangliosides do not.",
+            "B": "Correct. Gangliosides such as GM1 are glycosphingolipids: ceramide (sphingosine plus a fatty acid) linked to an oligosaccharide that includes sialic acid.",
+            "C": "Steroids such as cholesterol have a fused four-ring structure and no sugar chain of this kind.",
+            "D": "Triacylglycerols are storage lipids found in lipid droplets, not receptor components of the plasma membrane."
+          }
+        },
+        {
+          "id": "bb-p202-q3",
+          "category": "3B",
+          "topic": "Digestive System",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The results in Table 2 best support treating cholera with an oral solution containing both glucose and Na⁺ because:",
+          "options": {
+            "A": "glucose binds the CT B subunits and prevents the toxin from reaching GM1.",
+            "B": "glucose closes CFTR channels, stopping Cl⁻ secretion into the lumen.",
+            "C": "glucose is absorbed by simple diffusion, carrying Na⁺ with it through tight junctions.",
+            "D": "Na⁺–glucose cotransport in enterocytes still works after CT exposure, and the absorbed solute draws water with it."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Table 2 used tissue already treated with CT, so glucose could not have prevented toxin binding.",
+            "B": "Table 2 measures Na⁺ absorption, not Cl⁻ secretion, and nothing in the passage suggests that glucose inhibits CFTR.",
+            "C": "Glucose is absorbed across the apical membrane by the carrier SGLT1, not by simple diffusion.",
+            "D": "Correct. Mucosal glucose raised Na⁺ absorption almost eightfold despite CT, showing that SGLT1-mediated Na⁺–glucose cotransport is intact. Water follows the absorbed solutes osmotically, offsetting fluid lost to secretion."
+          }
+        },
+        {
+          "id": "bb-p202-q4",
+          "category": "3B",
+          "topic": "Digestive System",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Approximately what percentage of the CT-induced increase in Isc above control was abolished by the CFTR inhibitor?",
+          "options": {
+            "A": "26%",
+            "B": "74%",
+            "C": "93%",
+            "D": "100%"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "This is the Isc with inhibitor divided by the Isc with CT alone (15/58), which is the fraction remaining, not the fraction abolished, and it ignores baseline.",
+            "B": "This is (58 − 15)/58; it fails to subtract the control baseline from the CT response.",
+            "C": "Correct. The CT-induced increase is 58 − 12 = 46 µA/cm². The inhibitor removed 58 − 15 = 43 µA/cm². 43/46 ≈ 0.93, or about 93%.",
+            "D": "Isc with the inhibitor (15) was still slightly above control (12), so the increase was not completely abolished."
+          }
+        },
+        {
+          "id": "bb-p202-q5",
+          "category": "2A",
+          "topic": "Membrane-Bound Organelles and Defining Characteristics of Eukaryotic Cells",
+          "skill": "S2",
+          "difficulty": 4,
+          "stem": "Taken together, the brefeldin A results best support which conclusion?",
+          "options": {
+            "A": "CT must travel through the Golgi apparatus toward the ER before its A1 fragment can act in the cytosol.",
+            "B": "Brefeldin A directly blocks CFTR channels in the apical membrane of the enterocytes.",
+            "C": "Brefeldin A prevents adenylyl cyclase from producing cAMP in response to Gsα.",
+            "D": "CT is synthesized on the rough ER of the host cell before it is secreted into the lumen."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Brefeldin A abolished the CT response but not the forskolin response. Because the downstream pathway (adenylyl cyclase, cAMP, CFTR) still works, brefeldin A must block a step that only CT requires: transport through the Golgi, which explains the 30-min lag. CT does travel backward from the Golgi to the ER, where A1 is moved into the cytosol.",
+            "B": "Forskolin still raised Isc to 60 µA/cm² after brefeldin A, so CFTR remained functional.",
+            "C": "The intact forskolin response shows that adenylyl cyclase and cAMP signaling are not blocked.",
+            "D": "CT is a bacterial protein made by V. cholerae ribosomes, not by host rough ER."
+          }
+        }
+      ]
+    }
+  ],
+  "discretes": [
+    {
+      "id": "bb-d201", "category": "2A", "topic": "Cytoskeleton", "skill": "S2", "difficulty": 3,
+      "stem": "Colchicine binds free tubulin dimers and prevents microtubule polymerization. In dividing cells treated with colchicine, which process would be most directly disrupted?",
+      "options": { "A": "Constriction of the contractile ring during cytokinesis", "B": "Movement of sister chromatids toward opposite spindle poles", "C": "Anchoring of adjacent epithelial cells at desmosomes", "D": "Structural support of the cores of intestinal microvilli" },
+      "answer": "B",
+      "explanations": {
+        "A": "The contractile ring is made of actin filaments and myosin II, not microtubules.",
+        "B": "Correct. The mitotic spindle is built from microtubules. Without polymerization, kinetochore microtubules cannot form, and cells arrest in mitosis without separating chromatids.",
+        "C": "Desmosomes anchor to intermediate filaments (keratins in epithelia), not microtubules.",
+        "D": "Microvilli are supported by bundles of actin filaments."
+      }
+    },
+    {
+      "id": "bb-d202", "category": "2A", "topic": "Tissues Formed From Eukaryotic Cells", "skill": "S1", "difficulty": 2,
+      "stem": "Which type of epithelium lines the urinary bladder and allows it to stretch as it fills?",
+      "options": { "A": "Simple columnar epithelium", "B": "Keratinized stratified squamous epithelium", "C": "Transitional epithelium", "D": "Pseudostratified ciliated columnar epithelium" },
+      "answer": "C",
+      "explanations": {
+        "A": "Simple columnar epithelium lines most of the digestive tract, where absorption and secretion occur.",
+        "B": "Keratinized stratified squamous epithelium forms the epidermis of the skin.",
+        "C": "Correct. Transitional epithelium (urothelium) has cells that change from rounded to flattened as the bladder stretches, allowing it to expand without tearing.",
+        "D": "Pseudostratified ciliated columnar epithelium lines most of the respiratory airways."
+      }
+    },
+    {
+      "id": "bb-d203", "category": "2B", "topic": "Cell Theory", "skill": "S1", "difficulty": 1,
+      "stem": "Which statement is a principle of modern cell theory?",
+      "options": { "A": "All living cells contain a membrane-bound nucleus.", "B": "Viruses are the smallest and simplest living cells.", "C": "Cells can arise from nonliving matter under suitable conditions.", "D": "All cells arise from the division of pre-existing cells." },
+      "answer": "D",
+      "explanations": {
+        "A": "Prokaryotic cells have no nucleus, yet they are living cells.",
+        "B": "Viruses are not cells; they lack cytoplasm, ribosomes and their own metabolism.",
+        "C": "This describes spontaneous generation, which cell theory rejects.",
+        "D": "Correct. Cell theory holds that all living things are made of one or more cells, that the cell is the basic unit of life, and that cells arise only from pre-existing cells."
+      }
+    },
+    {
+      "id": "bb-d204", "category": "2B", "topic": "Classification and Structure of Prokaryotic Cells", "skill": "S2", "difficulty": 3,
+      "stem": "A bacterium has a thin peptidoglycan layer surrounded by an outer membrane containing lipopolysaccharide. After a standard Gram stain, these cells would appear:",
+      "options": { "A": "pink, because alcohol washes out the crystal violet–iodine complex and the cells take up safranin.", "B": "purple, because the thin peptidoglycan traps the crystal violet–iodine complex.", "C": "purple, because lipopolysaccharide binds iodine and holds the primary stain.", "D": "unstained, because the outer membrane keeps out both the primary stain and the counterstain." },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. This is a Gram-negative envelope. The alcohol decolorizer disrupts the outer membrane, and the thin peptidoglycan cannot retain the crystal violet–iodine complex, so the cells take up the red safranin counterstain.",
+        "B": "Retaining the purple stain requires a thick peptidoglycan layer, which is characteristic of Gram-positive cells.",
+        "C": "Lipopolysaccharide does not hold the primary stain; Gram-negative cells lose it during decolorization.",
+        "D": "Gram-negative cells do take up stain; after decolorization they are visible with the safranin counterstain."
+      }
+    },
+    {
+      "id": "bb-d205", "category": "2B", "topic": "Growth and Physiology of Prokaryotic Cells", "skill": "S4", "difficulty": 3,
+      "stem": "A bacterial culture in exponential growth has a generation time of 20 min. If it contains 1.0 × 10³ cells/mL at time zero, about how many cells/mL will it contain after 2 h, assuming growth stays exponential?",
+      "options": { "A": "1.2 × 10⁴ cells/mL", "B": "6.4 × 10⁴ cells/mL", "C": "1.3 × 10⁵ cells/mL", "D": "4.1 × 10⁶ cells/mL" },
+      "answer": "B",
+      "explanations": {
+        "A": "This multiplies the starting count by 2 × 6 = 12 instead of by 2⁶ = 64.",
+        "B": "Correct. 120 min ÷ 20 min = 6 generations. N = 1.0 × 10³ × 2⁶ = 6.4 × 10⁴ cells/mL.",
+        "C": "This corresponds to 2⁷, one generation too many.",
+        "D": "This corresponds to 2¹² doublings, as if the generation time were 10 min."
+      }
+    },
+    {
+      "id": "bb-d206", "category": "2B", "topic": "Virus Structure", "skill": "S1", "difficulty": 2,
+      "stem": "Which statement about virus structure is correct?",
+      "options": { "A": "Every virion contains both a DNA and an RNA genome.", "B": "Viral capsids are built mainly from phospholipids.", "C": "Enveloped viruses obtain their envelope from a host cell membrane.", "D": "Virions carry their own ribosomes for making viral proteins." },
+      "answer": "C",
+      "explanations": {
+        "A": "A virion carries either DNA or RNA as its genome, not both.",
+        "B": "Capsids are made of protein subunits (capsomeres); phospholipids are found in the envelope of enveloped viruses.",
+        "C": "Correct. Enveloped viruses acquire a lipid bilayer from a host membrane (such as the plasma membrane or nuclear envelope) as they bud, with viral glycoproteins inserted into it.",
+        "D": "Viruses lack ribosomes and must use the host cell's ribosomes to translate their proteins."
+      }
+    },
+    {
+      "id": "bb-d207", "category": "2B", "topic": "Viral Life Cycle", "skill": "S2", "difficulty": 3,
+      "stem": "A culture of bacteria lysogenic for a temperate bacteriophage is briefly exposed to UV light, which damages DNA. A few hours later, the culture clears. The most likely explanation is that:",
+      "options": { "A": "UV light caused new phages in the medium to integrate into the bacterial chromosome.", "B": "the bacteria became resistant to the phage and stopped dividing.", "C": "UV light converted the phage DNA genome into an RNA genome.", "D": "the prophage was excised and entered the lytic cycle, lysing its host cells." },
+      "answer": "D",
+      "explanations": {
+        "A": "Integration establishes or maintains lysogeny, which does not kill host cells; clearing indicates lysis.",
+        "B": "Resistance would let the cells keep growing; a culture clearing indicates widespread cell lysis.",
+        "C": "UV damage does not convert DNA into RNA.",
+        "D": "Correct. DNA damage triggers the host SOS response, which inactivates the phage repressor. The prophage excises, replicates, assembles new virions and lyses the cells, so the culture clears."
+      }
+    },
+    {
+      "id": "bb-d208", "category": "2C", "topic": "Mitosis", "skill": "S2", "difficulty": 3,
+      "stem": "A somatic cell from a species with a diploid number of 2n = 8 is in metaphase of mitosis. How many chromosomes and chromatids does the cell contain?",
+      "options": { "A": "8 chromosomes and 16 chromatids", "B": "8 chromosomes and 8 chromatids", "C": "16 chromosomes and 16 chromatids", "D": "4 chromosomes and 8 chromatids" },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. DNA was replicated in S phase, so each of the 8 chromosomes consists of 2 sister chromatids joined at the centromere: 8 chromosomes, 16 chromatids.",
+        "B": "This describes a cell in G1, before DNA replication.",
+        "C": "This describes anaphase, after sister chromatids separate and each is counted as a chromosome.",
+        "D": "This describes a haploid cell after meiosis I, not a cell in mitosis."
+      }
+    },
+    {
+      "id": "bb-d209", "category": "2C", "topic": "Reproductive System", "skill": "S1", "difficulty": 2,
+      "stem": "In humans, an ovulated secondary oocyte remains arrested at which stage until fertilization occurs?",
+      "options": { "A": "Prophase I", "B": "Metaphase II", "C": "Anaphase II", "D": "Telophase I" },
+      "answer": "B",
+      "explanations": {
+        "A": "Primary oocytes are arrested in prophase I from fetal life until shortly before ovulation.",
+        "B": "Correct. After completing meiosis I just before ovulation, the secondary oocyte arrests in metaphase II. Meiosis II is completed only if a sperm fertilizes the oocyte.",
+        "C": "Anaphase II begins after fertilization releases the metaphase II arrest.",
+        "D": "Telophase I is completed before ovulation, when the first polar body is formed."
+      }
+    },
+    {
+      "id": "bb-d210", "category": "2C", "topic": "Mechanisms of Development", "skill": "S3", "difficulty": 3,
+      "stem": "A researcher hypothesizes that the optic vesicle induces the overlying head ectoderm to form a lens. Which result would most strongly support this hypothesis?",
+      "options": { "A": "Cells of the developing lens produce crystallin proteins.", "B": "Removing the lens after it has formed causes the optic cup to degenerate.", "C": "Head ectoderm cultured alone, without an optic vesicle, forms a normal lens.", "D": "An optic vesicle transplanted beneath trunk ectoderm causes that ectoderm to form a lens." },
+      "answer": "D",
+      "explanations": {
+        "A": "This describes lens differentiation but says nothing about what triggers it.",
+        "B": "This tests whether the lens influences the optic cup, the reverse of the proposed signal.",
+        "C": "If ectoderm forms a lens without the optic vesicle, the vesicle is not required, which argues against the hypothesis.",
+        "D": "Correct. If an optic vesicle placed in a new location causes ectoderm that would not normally do so to form a lens, the vesicle is sufficient to change neighboring cells' fate, which is what induction means."
+      }
+    },
+    {
+      "id": "bb-d211", "category": "3A", "topic": "Electrochemistry", "skill": "S4", "difficulty": 3,
+      "stem": "A neuron at 37 °C has [K⁺] = 140 mM inside and 5 mM outside. Using E = (61.5 mV/z) log([ion]out/[ion]in), the equilibrium potential for K⁺ is closest to:",
+      "options": { "A": "+89 mV", "B": "−61 mV", "C": "−89 mV", "D": "−140 mV" },
+      "answer": "C",
+      "explanations": {
+        "A": "The sign is wrong. K⁺ is more concentrated inside, so it tends to leave, making the inside negative at equilibrium.",
+        "B": "This is the value for a tenfold gradient; the gradient here is 28-fold.",
+        "C": "Correct. E = 61.5 × log(5/140) = 61.5 × log(0.0357) ≈ 61.5 × (−1.45) ≈ −89 mV.",
+        "D": "This simply restates the internal concentration as a voltage and does not apply the Nernst equation."
+      }
+    },
+    {
+      "id": "bb-d212", "category": "3A", "topic": "Electrochemistry", "skill": "S2", "difficulty": 3,
+      "stem": "If the extracellular K⁺ concentration around a resting neuron rises from 5 mM to 10 mM, the resting membrane potential will most likely:",
+      "options": { "A": "become less negative, because the K⁺ concentration gradient across the membrane is smaller.", "B": "become more negative, because more K⁺ will diffuse into the cell.", "C": "stay the same, because the Na⁺/K⁺-ATPase restores the original gradient.", "D": "become more negative, because the membrane's permeability to Na⁺ will fall." },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. The resting potential is dominated by K⁺ permeability. Raising [K⁺]out makes the K⁺ equilibrium potential less negative, so the membrane depolarizes.",
+        "B": "With a smaller outward gradient, less K⁺ leaves the cell, which makes the inside less negative, not more.",
+        "C": "The pump cannot change extracellular [K⁺], which is set by the surrounding fluid, so the gradient stays reduced.",
+        "D": "Nothing in the change affects Na⁺ permeability; the effect comes from the altered K⁺ gradient."
+      }
+    },
+    {
+      "id": "bb-d213", "category": "3A", "topic": "Nervous System: Structure and Function", "skill": "S1", "difficulty": 2,
+      "stem": "Which pair of effects is produced by activation of the parasympathetic nervous system?",
+      "options": { "A": "Bronchodilation and increased heart rate", "B": "Pupil constriction and increased digestive tract motility", "C": "Pupil dilation and release of glucose from the liver", "D": "Decreased salivation and relaxation of the digestive tract" },
+      "answer": "B",
+      "explanations": {
+        "A": "Both effects are produced by the sympathetic nervous system.",
+        "B": "Correct. Parasympathetic (\"rest and digest\") output constricts the pupils and increases digestive tract motility and secretion.",
+        "C": "Pupil dilation and hepatic glucose release are sympathetic effects.",
+        "D": "Parasympathetic activity increases salivation and digestive tract activity."
+      }
+    },
+    {
+      "id": "bb-d214", "category": "3A", "topic": "Nervous System: Structure and Function", "skill": "S2", "difficulty": 3,
+      "stem": "Cutting the dorsal roots of the spinal nerves that serve the patellar (knee-jerk) reflex, while leaving the ventral roots intact, would most likely:",
+      "options": { "A": "leave the reflex intact, because the reflex is processed in the brain.", "B": "abolish voluntary contraction of the quadriceps while leaving the reflex intact.", "C": "exaggerate the reflex by removing descending inhibition from the brain.", "D": "abolish the reflex, because muscle spindle afferents enter the cord through the dorsal roots." },
+      "answer": "D",
+      "explanations": {
+        "A": "The patellar reflex is a monosynaptic spinal reflex; it does not require the brain.",
+        "B": "Motor axons leave through the intact ventral roots, so voluntary contraction is preserved; it is the reflex that is lost.",
+        "C": "Exaggerated reflexes follow loss of descending (upper motor neuron) input, not cutting of sensory roots.",
+        "D": "Correct. The reflex arc runs from the muscle spindle through a sensory neuron that enters via the dorsal root and synapses on a motor neuron in the ventral horn. Cutting the dorsal root breaks the afferent limb."
+      }
+    },
+    {
+      "id": "bb-d215", "category": "3A", "topic": "Biosignalling", "skill": "S3", "difficulty": 3,
+      "stem": "A researcher hypothesizes that hormone H acts through a receptor on the cell surface rather than a receptor inside the cell. Which experiment best tests this hypothesis?",
+      "options": { "A": "Measure how long H remains in the plasma after injection.", "B": "Measure the cellular response at several H concentrations to find the EC₅₀.", "C": "Test whether H attached to a large polymer that cannot cross membranes still causes the response.", "D": "Test whether H dissolves more readily in ethanol than in water." },
+      "answer": "C",
+      "explanations": {
+        "A": "Plasma half-life reflects clearance and carrier binding, not where the receptor is located.",
+        "B": "A dose–response curve shows potency but does not distinguish a surface receptor from an intracellular one.",
+        "C": "Correct. If H still works when it is unable to enter the cell, its receptor must be on the cell surface; loss of activity would point to an intracellular receptor.",
+        "D": "Solubility suggests whether H could cross membranes, but it does not show where H actually binds its receptor."
+      }
+    },
+    {
+      "id": "bb-d216", "category": "3A", "topic": "Endocrine System: Hormones and Their Sources", "skill": "S1", "difficulty": 2,
+      "stem": "Which hormone is synthesized by neurons in the hypothalamus and released into the blood from the posterior pituitary?",
+      "options": { "A": "Antidiuretic hormone (vasopressin)", "B": "Prolactin", "C": "Adrenocorticotropic hormone (ACTH)", "D": "Growth hormone" },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. ADH and oxytocin are made in hypothalamic neurons, carried down their axons, and released from axon terminals in the posterior pituitary.",
+        "B": "Prolactin is made and secreted by cells of the anterior pituitary.",
+        "C": "ACTH is made and secreted by cells of the anterior pituitary.",
+        "D": "Growth hormone is made and secreted by cells of the anterior pituitary."
+      }
+    },
+    {
+      "id": "bb-d217", "category": "3A", "topic": "Endocrine System: Hormones and Their Sources", "skill": "S2", "difficulty": 3,
+      "stem": "A patient's adrenal cortices have been destroyed by an autoimmune disease, while the pituitary is normal. Compared with a healthy person, the patient's plasma levels would most likely be:",
+      "options": { "A": "low cortisol and low ACTH.", "B": "low cortisol and high ACTH.", "C": "high cortisol and low ACTH.", "D": "high cortisol and high ACTH." },
+      "answer": "B",
+      "explanations": {
+        "A": "Low levels of both would suggest a pituitary (secondary) problem, but the pituitary is normal here.",
+        "B": "Correct. The damaged adrenal cortex cannot make cortisol. Without cortisol's negative feedback on the hypothalamus and anterior pituitary, ACTH secretion rises.",
+        "C": "Destroyed adrenal cortices cannot produce excess cortisol.",
+        "D": "High levels of both describe an ACTH-secreting tumor, not adrenal destruction."
+      }
+    },
+    {
+      "id": "bb-d218", "category": "3B", "topic": "Respiratory System", "skill": "S2", "difficulty": 3,
+      "stem": "A premature infant's type II alveolar cells have not yet produced enough surfactant. Compared with a full-term infant, this infant's lungs would most likely show:",
+      "options": { "A": "greater compliance, because the alveolar walls are less elastic.", "B": "lower airway resistance, because the bronchioles are wider.", "C": "lower compliance, with small alveoli tending to collapse at the end of expiration.", "D": "a larger residual volume, because air is trapped behind narrowed airways." },
+      "answer": "C",
+      "explanations": {
+        "A": "Without surfactant, surface tension in the alveoli is higher, so the lungs are harder to inflate (less compliant).",
+        "B": "Surfactant acts on alveolar surface tension, not on bronchiole diameter.",
+        "C": "Correct. Surfactant lowers alveolar surface tension. Without it, more pressure is needed to inflate the lungs (lower compliance). By the law of Laplace, small alveoli have higher collapsing pressure and tend to collapse (atelectasis).",
+        "D": "Air trapping is typical of obstructive disease such as emphysema; surfactant deficiency causes alveolar collapse, which lowers lung volumes."
+      }
+    },
+    {
+      "id": "bb-d219", "category": "3B", "topic": "Lymphatic System", "skill": "S1", "difficulty": 2,
+      "stem": "Chylomicrons released from the basolateral side of intestinal enterocytes first enter:",
+      "options": { "A": "the hepatic portal vein.", "B": "the blood capillaries of the villi.", "C": "the common bile duct.", "D": "lacteals, the lymphatic capillaries of the villi." },
+      "answer": "D",
+      "explanations": {
+        "A": "Absorbed monosaccharides and amino acids reach the liver through the hepatic portal vein, but chylomicrons are too large to enter blood capillaries directly.",
+        "B": "Chylomicrons are too large to pass through the walls of villus blood capillaries.",
+        "C": "The bile duct carries bile from the liver to the duodenum; it does not absorb nutrients.",
+        "D": "Correct. Chylomicrons enter lacteals, travel through lymphatic vessels, and reach the blood when the thoracic duct empties into the left subclavian vein."
+      }
+    },
+    {
+      "id": "bb-d220", "category": "3B", "topic": "Lymphatic System", "skill": "S2", "difficulty": 3,
+      "stem": "After surgical removal of the lymph nodes and vessels in one armpit, a patient's arm on that side becomes chronically swollen. The best explanation is that:",
+      "options": { "A": "fluid and protein filtered out of the capillaries collect in the tissue because they are no longer returned to the blood.", "B": "capillary hydrostatic pressure in the arm falls, reducing filtration.", "C": "plasma oncotic pressure rises, drawing fluid out of the blood vessels.", "D": "reabsorption of fluid at the venous ends of the capillaries increases." },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Capillaries normally filter slightly more fluid than they reabsorb, and the lymphatics return the excess, with leaked protein, to the blood. Without lymphatic drainage, this fluid accumulates (lymphedema).",
+        "B": "Lower hydrostatic pressure would reduce filtration and so reduce swelling.",
+        "C": "Higher plasma oncotic pressure would pull fluid into the capillaries, not out of them.",
+        "D": "More reabsorption would remove fluid from the tissue and reduce swelling."
+      }
+    },
+    {
+      "id": "bb-d221", "category": "3B", "topic": "Reproductive System", "skill": "S1", "difficulty": 2,
+      "stem": "In early pregnancy, the main physiological role of human chorionic gonadotropin (hCG) is to:",
+      "options": { "A": "trigger the LH surge that causes ovulation.", "B": "maintain the corpus luteum so that it keeps secreting progesterone.", "C": "stimulate milk ejection from the mammary glands.", "D": "start the uterine contractions of labor." },
+      "answer": "B",
+      "explanations": {
+        "A": "The LH surge is triggered by positive feedback from rising estradiol before ovulation, before any embryo exists.",
+        "B": "Correct. hCG from the trophoblast acts like LH to keep the corpus luteum from degenerating, so progesterone continues to maintain the endometrium until the placenta takes over.",
+        "C": "Milk ejection is stimulated by oxytocin.",
+        "D": "Labor contractions are driven largely by oxytocin and prostaglandins."
+      }
+    },
+    {
+      "id": "bb-d222", "category": "3B", "topic": "Muscle System", "skill": "S2", "difficulty": 3,
+      "stem": "A muscle tissue sample has striated, branching cells joined by intercalated discs, each with one or two central nuclei. Which property would this tissue be expected to have?",
+      "options": { "A": "Contraction under voluntary control by somatic motor neurons", "B": "Contraction triggered by calmodulin and myosin light-chain kinase rather than troponin", "C": "Electrical coupling of cells through gap junctions, so they contract together", "D": "Rapid fatigue because it relies mainly on anaerobic glycolysis" },
+      "answer": "C",
+      "explanations": {
+        "A": "Voluntary control by somatic motor neurons is a property of skeletal muscle; this sample is cardiac muscle, which is involuntary.",
+        "B": "The calmodulin–MLCK pathway regulates smooth muscle; cardiac muscle, like skeletal muscle, uses troponin–tropomyosin.",
+        "C": "Correct. These features identify cardiac muscle. Gap junctions in the intercalated discs let action potentials spread directly between cells, so the myocardium contracts as a functional syncytium.",
+        "D": "Cardiac muscle is rich in mitochondria and relies mainly on aerobic metabolism, which makes it highly resistant to fatigue."
+      }
+    },
+    {
+      "id": "bb-d223", "category": "3B", "topic": "Specialized Cell: Muscle Cell", "skill": "S1", "difficulty": 2,
+      "stem": "In a skeletal muscle fiber, the immediate role of Ca²⁺ released from the sarcoplasmic reticulum is to:",
+      "options": { "A": "bind myosin heads and cause release of ADP.", "B": "activate myosin light-chain kinase to phosphorylate myosin.", "C": "spread the action potential along the T-tubules.", "D": "bind troponin, shifting tropomyosin to expose binding sites on actin." },
+      "answer": "D",
+      "explanations": {
+        "A": "Ca²⁺ does not act on myosin heads in skeletal muscle; ADP release is part of the cross-bridge cycle.",
+        "B": "Ca²⁺–calmodulin activation of myosin light-chain kinase regulates smooth muscle, not skeletal muscle.",
+        "C": "The T-tubule action potential comes before and triggers Ca²⁺ release; Ca²⁺ does not conduct it.",
+        "D": "Correct. Ca²⁺ binds troponin C, causing a shape change that moves tropomyosin off the myosin-binding sites on actin so that cross-bridges can form."
+      }
+    },
+    {
+      "id": "bb-d224", "category": "3B", "topic": "Specialized Cell: Muscle Cell", "skill": "S2", "difficulty": 3,
+      "stem": "After death, ATP in skeletal muscle is used up and the muscles become rigid (rigor mortis). This happens mainly because ATP is required for:",
+      "options": { "A": "detachment of myosin heads from actin.", "B": "binding of Ca²⁺ to troponin.", "C": "attachment of myosin heads to actin.", "D": "opening of voltage-gated Na⁺ channels in the sarcolemma." },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Binding of ATP to the myosin head releases it from actin. Without ATP, myosin stays locked to actin in rigor cross-bridges, so the muscle cannot relax.",
+        "B": "Ca²⁺ binds troponin without using ATP.",
+        "C": "Myosin binds actin tightly when no ATP is bound; that tight binding is the rigor state itself. ATP is needed to release the head, not to attach it.",
+        "D": "Voltage-gated Na⁺ channels open in response to depolarization, not ATP, and their opening would not explain persistent rigidity."
+      }
+    },
+    {
+      "id": "bb-d225", "category": "3B", "topic": "Skin System", "skill": "S1", "difficulty": 2,
+      "stem": "On exposure to cold, which skin response helps reduce heat loss from the body?",
+      "options": { "A": "Increased secretion from eccrine sweat glands", "B": "Sympathetically mediated constriction of dermal arterioles", "C": "Dilation of dermal blood vessels near the skin surface", "D": "Increased melanin production by keratinocytes" },
+      "answer": "B",
+      "explanations": {
+        "A": "Sweating cools the body by evaporation, so it would increase heat loss.",
+        "B": "Correct. Sympathetic vasoconstriction of dermal arterioles diverts warm blood away from the skin surface, reducing heat loss to the environment.",
+        "C": "Dilation of dermal vessels increases heat loss; it is a response to heat.",
+        "D": "Melanin is made by melanocytes (and transferred to keratinocytes), mainly in response to UV light, not cold."
+      }
+    }
+  ]
+}

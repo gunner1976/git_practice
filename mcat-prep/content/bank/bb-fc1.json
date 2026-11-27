@@ -1,0 +1,617 @@
+{
+  "section": "BB",
+  "source": "original",
+  "passages": [
+    {
+      "id": "bb-p101",
+      "title": "Fasting Hypoglycemia in a Young Child",
+      "body": "A 2-year-old child was brought to the emergency department with lethargy and vomiting after an overnight fast during a viral illness that had reduced food intake. Plasma glucose was low, and the child recovered rapidly after intravenous glucose. Because ketone bodies were nearly undetectable in the urine despite the hypoglycemia, physicians suspected an inherited defect in mitochondrial fatty acid oxidation.\n\nAfter recovery, a supervised diagnostic fast was performed in hospital. Blood was sampled at intervals, and the protocol called for the fast to end at 18 h, or earlier if plasma glucose fell below 2.6 mmol/L. The child's fast was ended at 14 h. Results were compared with reference values from 10 healthy children of similar age who had completed an 18 h fast in an earlier study at the same hospital. Acylcarnitines (fatty acyl groups esterified to carnitine) were measured by tandem mass spectrometry; C8-acylcarnitine (octanoylcarnitine) carries an eight-carbon acyl group.\n\nTable 1 Plasma values at the end of fasting\n• Patient (14 h): glucose 2.4 mmol/L; insulin undetectable; free fatty acids 2.6 mmol/L; β-hydroxybutyrate 0.2 mmol/L; C8-acylcarnitine 3.5 µmol/L\n• Reference children, mean (18 h): glucose 4.0 mmol/L; insulin undetectable; free fatty acids 1.5 mmol/L; β-hydroxybutyrate 1.9 mmol/L; C8-acylcarnitine 0.1 µmol/L\n\nLong-chain acylcarnitines (C16–C18) in the patient were within the reference range. During fasting, free fatty acids released from adipose triacylglycerol are taken up by the liver, where their β-oxidation supplies acetyl-CoA for ketogenesis as well as ATP and NADH. The family was advised to avoid prolonged fasting and to provide carbohydrate frequently during illness.",
+      "questions": [
+        {
+          "id": "bb-p101-q1",
+          "category": "1D",
+          "topic": "Metabolism of Fatty Acids and Proteins",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The data in Table 1 are most consistent with deficient activity of which enzyme?",
+          "options": {
+            "A": "Hormone-sensitive lipase",
+            "B": "Carnitine palmitoyltransferase I",
+            "C": "Medium-chain acyl-CoA dehydrogenase",
+            "D": "HMG-CoA synthase"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "A lipolysis defect would lower plasma free fatty acids; the patient's free fatty acids are higher than the reference mean.",
+            "B": "CPT I forms long-chain acylcarnitines for entry into mitochondria; its deficiency would not cause medium-chain (C8) acylcarnitines to accumulate.",
+            "C": "Correct. Long-chain acyl groups are shortened normally (long-chain acylcarnitines are normal) until they reach medium length, where oxidation stalls; C8 acyl groups accumulate and are exported as C8-acylcarnitine, and little acetyl-CoA is available for ketogenesis.",
+            "D": "A ketogenesis defect would lower ketones, but β-oxidation itself would proceed, so C8-acylcarnitine would not be markedly elevated."
+          }
+        },
+        {
+          "id": "bb-p101-q2",
+          "category": "1D",
+          "topic": "Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The patient's hypoglycemia most likely developed in part because impaired hepatic fatty acid oxidation reduced gluconeogenesis by lowering:",
+          "options": {
+            "A": "fructose 2,6-bisphosphate, which normally activates fructose-1,6-bisphosphatase.",
+            "B": "insulin secretion, which normally stimulates hepatic gluconeogenesis.",
+            "C": "AMP, which normally activates fructose-1,6-bisphosphatase.",
+            "D": "acetyl-CoA, which normally activates pyruvate carboxylase."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Fructose 2,6-bisphosphate inhibits fructose-1,6-bisphosphatase; a fall in its level would favor, not impair, gluconeogenesis.",
+            "B": "Insulin suppresses gluconeogenesis, and undetectable insulin is the appropriate response to fasting.",
+            "C": "AMP inhibits fructose-1,6-bisphosphatase (and activates PFK-1), so lower AMP would not reduce gluconeogenesis.",
+            "D": "Correct. Acetyl-CoA from β-oxidation is a required allosteric activator of pyruvate carboxylase, the first step converting pyruvate to oxaloacetate; β-oxidation also supplies the ATP and NADH that gluconeogenesis consumes."
+          }
+        },
+        {
+          "id": "bb-p101-q3",
+          "category": "1D",
+          "topic": "Metabolism of Fatty Acids and Proteins",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Based on Table 1, the ratio of free fatty acids to β-hydroxybutyrate in the patient is approximately how many times the same ratio in the reference children?",
+          "options": {
+            "A": "1.7",
+            "B": "9.5",
+            "C": "16",
+            "D": "35"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "This compares only free fatty acids (2.6/1.5) and ignores β-hydroxybutyrate.",
+            "B": "This compares only β-hydroxybutyrate (1.9/0.2) and ignores free fatty acids.",
+            "C": "Correct. Patient ratio = 2.6/0.2 = 13; reference ratio = 1.5/1.9 ≈ 0.79; 13/0.79 ≈ 16. Fatty acids are mobilized but poorly converted to ketone bodies, as expected with a β-oxidation defect.",
+            "D": "This is the ratio of the C8-acylcarnitine values (3.5/0.1), not the requested ratio."
+          }
+        },
+        {
+          "id": "bb-p101-q4",
+          "category": "1D",
+          "topic": "Hormonal Regulation and Integration of Metabolism",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "A reviewer argues that the patient's low β-hydroxybutyrate could partly reflect the shorter fast rather than a metabolic defect. Which change in study design would best address this concern?",
+          "options": {
+            "A": "Increasing the number of reference children who complete an 18 h fast",
+            "B": "Comparing the patient with reference children sampled after 14 h of fasting",
+            "C": "Repeating the patient's fast with intravenous glucose given throughout",
+            "D": "Measuring the patient's insulin with a more sensitive assay"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "A larger reference group improves precision but leaves the 14 h versus 18 h mismatch in place.",
+            "B": "Correct. Ketone concentrations rise progressively during a fast as insulin falls and glucagon rises, so matching fasting duration removes duration as a confounding variable.",
+            "C": "Glucose infusion stimulates insulin and suppresses ketogenesis, so it would not reveal whether ketone production is defective.",
+            "D": "Insulin was already appropriately suppressed; a better insulin assay does not address the difference in fasting duration."
+          }
+        },
+        {
+          "id": "bb-p101-q5",
+          "category": "1D",
+          "topic": "Principles of Bioenergetics",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "The first reaction of each β-oxidation cycle oxidizes an acyl-CoA to a trans-Δ²-enoyl-CoA. The electrons removed in this step are first accepted by:",
+          "options": {
+            "A": "NAD⁺",
+            "B": "FAD",
+            "C": "NADP⁺",
+            "D": "coenzyme A"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "NAD⁺ accepts electrons in the third step, catalyzed by 3-hydroxyacyl-CoA dehydrogenase.",
+            "B": "Correct. Acyl-CoA dehydrogenases are flavoproteins; their bound FAD is reduced to FADH₂, and the electrons pass via electron-transferring flavoprotein to coenzyme Q, bypassing Complex I.",
+            "C": "NADPH/NADP⁺ serves mainly in biosynthetic reactions such as fatty acid synthesis, not β-oxidation.",
+            "D": "Coenzyme A is not an electron carrier; it is consumed in the final thiolase step that releases acetyl-CoA."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bb-p102",
+      "title": "Mapping a Regulatory Element of a Liver Gene",
+      "body": "Gene H encodes a plasma protein secreted by hepatocytes. Its mRNA is abundant in liver but undetectable in skin fibroblasts. To identify DNA sequences that control gene H transcription, researchers cloned the 2.0 kb region immediately upstream of the gene H transcription start site (positions −2000 to −1) into a plasmid, upstream of the coding sequence for firefly luciferase, an enzyme whose light output can be measured in cell extracts. Variants of this construct were made by restriction digestion and ligation.\n\nEach construct was transfected into cultured human hepatocytes together with a second plasmid in which a constitutive viral promoter drives Renilla luciferase, whose light output is measured separately from that of firefly luciferase. Forty-eight hours later, firefly light output was divided by Renilla light output for each well, and values were expressed relative to Construct 1.\n\nTable 1 Relative reporter activity in hepatocytes (mean ± SD, n = 3)\n• Construct 1, full region −2000 to −1: 100 ± 8\n• Construct 2, region −2000 to −1500 deleted: 21 ± 3\n• Construct 3, region −2000 to −1500 inverted in place: 97 ± 10\n• Construct 4, full region with the TATA box at −30 mutated: 3 ± 1\n• Vector with no gene H sequence: 1 ± 0.5\n\nIn a second experiment, hepatocytes were treated with a small interfering RNA (siRNA) that depletes transcription factor F, a protein expressed in liver but not in fibroblasts, or with a control siRNA of scrambled sequence.\n\nTable 2 Relative reporter activity after siRNA treatment (mean ± SD, n = 3)\n• Construct 1 + control siRNA: 100 ± 9\n• Construct 1 + siRNA against F: 24 ± 4\n• Construct 2 + control siRNA: 20 ± 3\n• Construct 2 + siRNA against F: 19 ± 3\n\nWhen Construct 1 was transfected into fibroblasts, its relative activity was 4 ± 1.",
+      "questions": [
+        {
+          "id": "bb-p102-q1",
+          "category": "1B",
+          "topic": "Control of Gene Expression in Eukaryotes",
+          "skill": "S2",
+          "difficulty": 2,
+          "stem": "Based on Table 1, the region from −2000 to −1500 is best described as:",
+          "options": {
+            "A": "the core promoter.",
+            "B": "an enhancer.",
+            "C": "a silencer.",
+            "D": "an operator."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The core promoter lies near the start site (the TATA box at −30); deleting the distal region still leaves activity well above the empty vector.",
+            "B": "Correct. The region lies far upstream, raises transcription about fivefold, and works in either orientation (Construct 3), the defining properties of an enhancer.",
+            "C": "Deleting a silencer would increase activity; deleting this region decreased it.",
+            "D": "Operators are repressor-binding sites in prokaryotic operons, and their removal would not reduce expression."
+          }
+        },
+        {
+          "id": "bb-p102-q2",
+          "category": "1B",
+          "topic": "Recombinant DNA and Biotechnology",
+          "skill": "S3",
+          "difficulty": 2,
+          "stem": "The main reason the researchers divided firefly light output by Renilla light output in each well was to:",
+          "options": {
+            "A": "confirm that firefly luciferase mRNA is translated in hepatocytes.",
+            "B": "measure gene H promoter strength in the absence of the distal region.",
+            "C": "subtract the light emitted by cells that took up no plasmid.",
+            "D": "correct for well-to-well differences in transfection efficiency and cell number."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Translation of firefly luciferase is shown by its own signal; the Renilla plasmid does not test this.",
+            "B": "Renilla luciferase is driven by an unrelated viral promoter and contains no gene H sequence.",
+            "C": "Dividing by a second signal is normalization, not background subtraction, and untransfected cells produce neither luciferase.",
+            "D": "Correct. The constitutive Renilla reporter serves as an internal control: wells that received more DNA or contained more cells give more of both signals, so the ratio isolates the effect of the gene H sequence."
+          }
+        },
+        {
+          "id": "bb-p102-q3",
+          "category": "1B",
+          "topic": "Transcription",
+          "skill": "S2",
+          "difficulty": 2,
+          "stem": "The low activity of Construct 4 is best explained by the fact that the mutation:",
+          "options": {
+            "A": "prevents TATA-binding protein from binding, blocking assembly of the RNA polymerase II preinitiation complex.",
+            "B": "prevents the σ factor of RNA polymerase from recognizing the −10 promoter sequence.",
+            "C": "disrupts the sequence in luciferase mRNA that the small ribosomal subunit binds.",
+            "D": "introduces a premature stop codon into the luciferase coding sequence."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. TATA-binding protein, a subunit of TFIID, recognizes the TATA box and nucleates assembly of the general transcription factors and RNA polymerase II at the start site.",
+            "B": "σ factors and −10 elements belong to bacterial transcription, not to a human promoter in hepatocytes.",
+            "C": "A sequence at −30 lies upstream of the start site and is not transcribed into the mRNA.",
+            "D": "A promoter element upstream of the start site is not part of the coding sequence."
+          }
+        },
+        {
+          "id": "bb-p102-q4",
+          "category": "1B",
+          "topic": "Control of Gene Expression in Eukaryotes",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Which conclusion is best supported by the data in Table 2?",
+          "options": {
+            "A": "Factor F binds the TATA box to recruit RNA polymerase II.",
+            "B": "Factor F represses transcription from the gene H core promoter.",
+            "C": "Factor F activates gene H reporter expression mainly through the −2000 to −1500 region.",
+            "D": "Factor F is required for all transcription of the gene H reporter."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Construct 2 retains the TATA box, yet its activity is unchanged when F is depleted.",
+            "B": "Depleting a repressor would raise activity; depleting F lowered Construct 1 activity.",
+            "C": "Correct. Depleting F lowers Construct 1 to about the level of Construct 2 (24 vs. 20) but has no effect on Construct 2, which lacks the distal region; F therefore acts through that region, consistent with low activity in fibroblasts, which lack F.",
+            "D": "Construct 2 retains about 20% activity with or without F, so some transcription is F-independent."
+          }
+        },
+        {
+          "id": "bb-p102-q5",
+          "category": "1B",
+          "topic": "Eukaryotic Chromosome Organization",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "In fibroblasts, the endogenous gene H locus lies in heterochromatin. Compared with euchromatin, heterochromatin is characteristically:",
+          "options": {
+            "A": "enriched in histone acetylation that loosens nucleosome packing.",
+            "B": "free of histones, leaving the DNA accessible to nucleases.",
+            "C": "located in the nucleolus and transcribed by RNA polymerase I.",
+            "D": "more tightly condensed and generally transcriptionally inactive."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Histone acetylation neutralizes lysine charges and is associated with open, active euchromatin.",
+            "B": "Heterochromatin is densely packed with nucleosomes and is relatively inaccessible.",
+            "C": "The nucleolus is the site of rRNA gene transcription by RNA polymerase I, not the location of heterochromatin generally.",
+            "D": "Correct. Heterochromatin remains condensed in interphase, stains darkly, and its DNA is largely inaccessible to the transcription machinery."
+          }
+        }
+      ]
+    }
+  ],
+  "discretes": [
+    {
+      "id": "bb-d101", "category": "1A", "topic": "Protein Structure", "skill": "S2", "difficulty": 3,
+      "stem": "Replacing an alanine residue in the middle of an α-helix with proline would most likely disrupt the helix because proline:",
+      "options": {
+        "A": "lacks a hydrogen on its backbone nitrogen, and its ring restricts backbone rotation.",
+        "B": "carries a positively charged side chain at physiological pH.",
+        "C": "forms disulfide bonds with nearby residues in the chain.",
+        "D": "has a bulky aromatic side chain that clashes with the helix axis."
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Proline's side chain bonds back to its own amide nitrogen, so it cannot donate the backbone N–H hydrogen bond that stabilizes the helix, and the rigid ring constrains the φ angle.",
+        "B": "Proline's side chain is nonpolar and uncharged.",
+        "C": "Only cysteine forms disulfide bonds.",
+        "D": "Proline's side chain is a small aliphatic ring, not an aromatic group."
+      }
+    },
+    {
+      "id": "bb-d102", "category": "1A", "topic": "Nonenzymatic Protein Function", "skill": "S1", "difficulty": 2,
+      "stem": "Which pairing of a protein with its function is correct?",
+      "options": {
+        "A": "Myosin: walks along microtubules to transport vesicles",
+        "B": "Immunoglobulin G: binds antigen through its constant (Fc) region",
+        "C": "Cadherin: mediates calcium-independent adhesion between cells",
+        "D": "Collagen: forms triple helices that give connective tissue tensile strength"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Myosin is an actin-based motor; vesicle transport along microtubules is carried out by kinesins and dynein.",
+        "B": "Antigen binds the variable regions of the Fab arms; the Fc region interacts with Fc receptors and complement.",
+        "C": "Cadherins require Ca²⁺ for adhesion (the name derives from 'calcium-dependent adhesion').",
+        "D": "Correct. Collagen's three chains, rich in Gly-X-Y repeats, wind into a triple helix that resists stretching in tendons, skin, and bone."
+      }
+    },
+    {
+      "id": "bb-d103", "category": "1B", "topic": "Nucleic Acid Structure and Function", "skill": "S2", "difficulty": 2,
+      "stem": "Thymine makes up 22% of the bases in a sample of double-stranded DNA. What percentage of the bases are guanine?",
+      "options": { "A": "22%", "B": "28%", "C": "44%", "D": "56%" },
+      "answer": "B",
+      "explanations": {
+        "A": "22% is the adenine content, since A pairs with T.",
+        "B": "Correct. A = T = 22%, so A + T = 44% and G + C = 56%; because G pairs with C, G = 28%.",
+        "C": "44% is A + T combined.",
+        "D": "56% is G + C combined, not guanine alone."
+      }
+    },
+    {
+      "id": "bb-d104", "category": "1B", "topic": "DNA Replication", "skill": "S1", "difficulty": 2,
+      "stem": "In E. coli, which enzyme removes the RNA primers on the lagging strand and replaces them with DNA?",
+      "options": { "A": "DNA polymerase III", "B": "Primase", "C": "DNA polymerase I", "D": "DNA ligase" },
+      "answer": "C",
+      "explanations": {
+        "A": "DNA polymerase III is the main replicative polymerase that extends primers, but it lacks the 5′→3′ exonuclease activity needed to remove them.",
+        "B": "Primase synthesizes the RNA primers; it does not remove them.",
+        "C": "Correct. DNA polymerase I uses its 5′→3′ exonuclease activity to remove primer ribonucleotides while filling the gap with deoxyribonucleotides.",
+        "D": "DNA ligase seals the remaining nick between adjacent fragments after the primer has been replaced."
+      }
+    },
+    {
+      "id": "bb-d105", "category": "1B", "topic": "DNA Replication", "skill": "S2", "difficulty": 3,
+      "stem": "E. coli grown for many generations in medium containing only ¹⁵N are transferred to medium containing only ¹⁴N and allowed to replicate their DNA exactly twice. After density-gradient centrifugation, the DNA is expected to form:",
+      "options": {
+        "A": "one hybrid (¹⁵N/¹⁴N) band and one light band of equal amount.",
+        "B": "a single band of hybrid density only.",
+        "C": "one heavy band and one light band in a 1:3 ratio.",
+        "D": "a single band between hybrid and light density."
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Under semiconservative replication, the two original heavy strands each end up in one hybrid duplex after the second round, while the other duplexes contain only new ¹⁴N strands: half hybrid, half light.",
+        "B": "A single hybrid band is the result after one round, not two.",
+        "C": "A persisting fully heavy band is predicted by conservative replication.",
+        "D": "A single band of intermediate density would be predicted by dispersive replication."
+      }
+    },
+    {
+      "id": "bb-d106", "category": "1B", "topic": "Repair of DNA", "skill": "S1", "difficulty": 2,
+      "stem": "Thymine dimers produced in skin cells by ultraviolet light are removed mainly by which repair pathway?",
+      "options": {
+        "A": "Mismatch repair",
+        "B": "Base excision repair",
+        "C": "Nucleotide excision repair",
+        "D": "Nonhomologous end joining"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Mismatch repair corrects mispaired bases left by replication errors, not UV photoproducts.",
+        "B": "Base excision repair uses DNA glycosylases to remove single damaged or inappropriate bases (such as uracil), not bulky helix-distorting lesions.",
+        "C": "Correct. Nucleotide excision repair cuts out a short oligonucleotide containing the bulky dimer and fills the gap; inherited defects cause xeroderma pigmentosum.",
+        "D": "Nonhomologous end joining repairs double-strand breaks."
+      }
+    },
+    {
+      "id": "bb-d107", "category": "1B", "topic": "Genetic Code", "skill": "S2", "difficulty": 2,
+      "stem": "A single-base substitution at the third position of a codon is more likely to be silent than one at the first position. The best explanation is that:",
+      "options": {
+        "A": "the genetic code is overlapping, so third-position bases are shared with the next codon.",
+        "B": "the ribosome does not read the third base of a codon.",
+        "C": "each tRNA can pair with only one codon, so third-position changes are ignored.",
+        "D": "the code is degenerate, and synonymous codons often differ only at the third position."
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The genetic code is non-overlapping; each base belongs to only one codon.",
+        "B": "The third base is read, although wobble pairing allows flexibility at that position.",
+        "C": "Wobble pairing allows many tRNAs to recognize more than one codon; this option states the opposite.",
+        "D": "Correct. Most amino acids are encoded by several codons, which typically share the first two bases (e.g., GGU, GGC, GGA, and GGG all encode glycine), so third-position changes often leave the amino acid unchanged."
+      }
+    },
+    {
+      "id": "bb-d108", "category": "1B", "topic": "Control of Gene Expression in Prokaryotes", "skill": "S1", "difficulty": 2,
+      "stem": "In the E. coli trp operon, high intracellular tryptophan reduces transcription because tryptophan:",
+      "options": {
+        "A": "binds the repressor, enabling it to bind the operator.",
+        "B": "binds the operator directly and blocks RNA polymerase.",
+        "C": "causes the repressor to dissociate from the operator.",
+        "D": "lowers cAMP levels so CAP cannot bind the promoter."
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Tryptophan acts as a corepressor: binding converts the inactive trp repressor to a form that binds the operator, making the operon repressible.",
+        "B": "Tryptophan acts through the repressor protein, not by binding DNA itself.",
+        "C": "Release of a repressor from the operator describes induction, as with allolactose in the lac operon.",
+        "D": "cAMP–CAP regulation responds to glucose and controls catabolic operons such as lac, not trp."
+      }
+    },
+    {
+      "id": "bb-d109", "category": "1B", "topic": "Control of Gene Expression in Prokaryotes", "skill": "S2", "difficulty": 3,
+      "stem": "An E. coli strain carries a lacI mutation that prevents the lac repressor from binding the operator. When this strain is grown with glycerol as the carbon source and no glucose or lactose present, the lac structural genes will be:",
+      "options": {
+        "A": "not transcribed, because no inducer is present.",
+        "B": "transcribed at a high level.",
+        "C": "transcribed only after lactose is added.",
+        "D": "transcribed at a low level, because CAP is inactive."
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "An inducer is needed only to release a functional repressor; here the repressor cannot bind the operator at all.",
+        "B": "Correct. With no functional repressor the operon is constitutive, and in the absence of glucose cAMP is high, so cAMP–CAP stimulates strong transcription.",
+        "C": "Lactose is unnecessary because there is no repression to relieve.",
+        "D": "Without glucose, cAMP levels are high and CAP is active."
+      }
+    },
+    {
+      "id": "bb-d110", "category": "1B", "topic": "Recombinant DNA and Biotechnology", "skill": "S2", "difficulty": 3,
+      "stem": "To produce a human protein in E. coli, researchers clone a cDNA copy of the gene rather than the genomic DNA sequence. The main reason is that:",
+      "options": {
+        "A": "bacteria cannot splice introns out of the primary transcript.",
+        "B": "bacterial RNA polymerase cannot transcribe genomic DNA.",
+        "C": "cDNA contains the human promoter needed for expression.",
+        "D": "genomic DNA cannot be cut by restriction endonucleases."
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. cDNA is synthesized by reverse transcriptase from mature mRNA, so it lacks introns; bacteria have no spliceosome to remove introns from a genomic transcript.",
+        "B": "Bacterial RNA polymerase can transcribe any DNA placed downstream of a bacterial promoter.",
+        "C": "cDNA is copied from mRNA and lacks the promoter; a bacterial promoter on the vector drives expression.",
+        "D": "Restriction enzymes cut any DNA that contains their recognition sequences."
+      }
+    },
+    {
+      "id": "bb-d111", "category": "1C", "topic": "Evidence That DNA Is Genetic Material", "skill": "S3", "difficulty": 3,
+      "stem": "In an experiment testing whether phage DNA or phage protein enters bacteria during infection, one batch of phage is labeled with ³⁵S and another with ³²P. This choice of isotopes depends mainly on which fact?",
+      "options": {
+        "A": "³²P decays faster than ³⁵S, so DNA can be detected sooner.",
+        "B": "³⁵S is incorporated into nucleotide bases, while ³²P labels amino acids.",
+        "C": "Sulfur occurs in protein but not DNA, while phosphorus is abundant in DNA but scarce in protein.",
+        "D": "Both isotopes increase density so DNA and protein can be separated by centrifugation."
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Decay rate is irrelevant to the logic; what matters is which macromolecule each isotope labels.",
+        "B": "This reverses the labeling: sulfur is in cysteine and methionine, and phosphorus is in the DNA backbone.",
+        "C": "Correct. Each isotope selectively labels one macromolecule, so finding ³²P, but little ³⁵S, inside infected cells shows that DNA is the material injected.",
+        "D": "Density labeling with heavy isotopes describes the ¹⁵N experiment on replication; here the isotopes were tracked by radioactivity."
+      }
+    },
+    {
+      "id": "bb-d112", "category": "1C", "topic": "Meiosis and Other Factors Affecting Genetic Variability", "skill": "S1", "difficulty": 1,
+      "stem": "Crossing over between homologous chromosomes occurs during:",
+      "options": { "A": "metaphase I", "B": "prophase I", "C": "prophase II", "D": "anaphase II" },
+      "answer": "B",
+      "explanations": {
+        "A": "In metaphase I, paired homologs that have already recombined line up at the metaphase plate.",
+        "B": "Correct. Homologs synapse during prophase I, and crossing over exchanges segments between non-sister chromatids, forming chiasmata.",
+        "C": "Homologs have already separated by meiosis II, so they cannot pair.",
+        "D": "Sister chromatids separate in anaphase II; no recombination occurs."
+      }
+    },
+    {
+      "id": "bb-d113", "category": "1C", "topic": "Meiosis and Other Factors Affecting Genetic Variability", "skill": "S2", "difficulty": 4,
+      "stem": "In a spermatocyte, meiosis I proceeds normally, but in one of the two secondary spermatocytes the sister chromatids of one chromosome fail to separate in meiosis II. What fraction of the four resulting sperm will be aneuploid?",
+      "options": { "A": "0", "B": "1/4", "C": "1/2", "D": "All four" },
+      "answer": "C",
+      "explanations": {
+        "A": "The secondary spermatocyte with nondisjunction yields abnormal cells.",
+        "B": "Nondisjunction produces two abnormal cells at once, one with an extra chromatid and one missing it.",
+        "C": "Correct. The affected secondary spermatocyte gives one n + 1 and one n − 1 sperm; the other secondary spermatocyte divides normally, giving two euploid sperm.",
+        "D": "All four sperm are aneuploid when nondisjunction occurs in meiosis I."
+      }
+    },
+    {
+      "id": "bb-d114", "category": "1C", "topic": "Analytic Methods", "skill": "S2", "difficulty": 3,
+      "stem": "In a population in Hardy–Weinberg equilibrium, 16% of individuals show the phenotype of an autosomal recessive allele. What percentage of the population is heterozygous?",
+      "options": { "A": "24%", "B": "36%", "C": "48%", "D": "60%" },
+      "answer": "C",
+      "explanations": {
+        "A": "24% is pq (0.6 × 0.4); the heterozygote frequency is 2pq.",
+        "B": "36% is p², the homozygous dominant frequency.",
+        "C": "Correct. q² = 0.16, so q = 0.4 and p = 0.6; 2pq = 2(0.6)(0.4) = 0.48.",
+        "D": "60% is p, the frequency of the dominant allele, not of a genotype."
+      }
+    },
+    {
+      "id": "bb-d115", "category": "1C", "topic": "Analytic Methods", "skill": "S4", "difficulty": 3,
+      "stem": "F₁ plants from a cross of AABB × aabb are testcrossed to aabb plants. The progeny are:\n• A_B_ (AaBb): 420\n• aabb: 400\n• A_bb (Aabb): 90\n• aaB_ (aaBb): 90\nWhat is the map distance between genes A and B?",
+      "options": { "A": "9 cM", "B": "18 cM", "C": "36 cM", "D": "82 cM" },
+      "answer": "B",
+      "explanations": {
+        "A": "9 cM counts only one recombinant class.",
+        "B": "Correct. The F₁ received AB and ab from its parents, so Aabb and aaBb are recombinant: (90 + 90)/1000 = 18% recombination, or 18 cM.",
+        "C": "36 cM doubles the recombination frequency.",
+        "D": "82% is the frequency of parental-type offspring."
+      }
+    },
+    {
+      "id": "bb-d116", "category": "1C", "topic": "Evolution", "skill": "S2", "difficulty": 3,
+      "stem": "Fifteen birds from a large mainland population colonize a remote island, and no further migration occurs. An allele with no detectable effect on survival or reproduction, present at 2% frequency on the mainland, reaches 30% frequency in the island population within a few generations. This change is best explained by:",
+      "options": {
+        "A": "directional selection favoring the allele.",
+        "B": "gene flow from the mainland population.",
+        "C": "repeated new mutation producing the allele.",
+        "D": "genetic drift following a founder event."
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Selection requires a fitness difference, and the allele has no effect on survival or reproduction.",
+        "B": "There is no migration, and gene flow from a 2% source would not raise the frequency to 30%.",
+        "C": "Mutation rates are far too low to change allele frequency this much in a few generations.",
+        "D": "Correct. A small founding group samples mainland alleles unrepresentatively, and chance fluctuations are large in small populations."
+      }
+    },
+    {
+      "id": "bb-d117", "category": "1D", "topic": "Principles of Bioenergetics", "skill": "S2", "difficulty": 3,
+      "stem": "Glucose + Pᵢ → glucose 6-phosphate + H₂O has ΔG°′ = +13.8 kJ/mol, and ATP + H₂O → ADP + Pᵢ has ΔG°′ = −30.5 kJ/mol. What is ΔG°′ for glucose + ATP → glucose 6-phosphate + ADP?",
+      "options": { "A": "−44.3 kJ/mol", "B": "−16.7 kJ/mol", "C": "+16.7 kJ/mol", "D": "+44.3 kJ/mol" },
+      "answer": "B",
+      "explanations": {
+        "A": "This subtracts the +13.8 value instead of adding it.",
+        "B": "Correct. ΔG°′ values of coupled reactions add: +13.8 + (−30.5) = −16.7 kJ/mol, so the hexokinase reaction is favorable.",
+        "C": "This has the correct magnitude but the wrong sign; coupling to ATP hydrolysis makes the overall reaction exergonic.",
+        "D": "This treats ATP hydrolysis as endergonic."
+      }
+    },
+    {
+      "id": "bb-d118", "category": "1D", "topic": "Carbohydrates", "skill": "S1", "difficulty": 2,
+      "stem": "Lactose is a disaccharide composed of:",
+      "options": {
+        "A": "galactose and glucose joined by a β(1→4) glycosidic bond.",
+        "B": "glucose and fructose joined by an α(1→2)β glycosidic bond.",
+        "C": "two glucose units joined by an α(1→4) glycosidic bond.",
+        "D": "two glucose units joined by a β(1→4) glycosidic bond."
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Lactose is galactose β(1→4) glucose; it is hydrolyzed by lactase in the small intestine.",
+        "B": "This describes sucrose.",
+        "C": "This describes maltose.",
+        "D": "This describes cellobiose, the repeating disaccharide of cellulose."
+      }
+    },
+    {
+      "id": "bb-d119", "category": "1D", "topic": "Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway", "skill": "S1", "difficulty": 2,
+      "stem": "The oxidative phase of the pentose phosphate pathway converts glucose 6-phosphate into CO₂ and:",
+      "options": {
+        "A": "NADH and pyruvate",
+        "B": "ATP and ribose 5-phosphate",
+        "C": "FADH₂ and fructose 6-phosphate",
+        "D": "NADPH and ribulose 5-phosphate"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "NADH and pyruvate are products of glycolysis.",
+        "B": "The pentose phosphate pathway produces no ATP.",
+        "C": "No FADH₂ is produced; fructose 6-phosphate arises from the non-oxidative phase.",
+        "D": "Correct. Glucose-6-phosphate dehydrogenase and 6-phosphogluconate dehydrogenase each reduce NADP⁺ to NADPH, yielding ribulose 5-phosphate and CO₂."
+      }
+    },
+    {
+      "id": "bb-d120", "category": "1D", "topic": "Principles of Metabolic Regulation", "skill": "S2", "difficulty": 3,
+      "stem": "In hepatocytes, which change would most increase the activity of phosphofructokinase-1 (PFK-1)?",
+      "options": {
+        "A": "A rise in fructose 2,6-bisphosphate",
+        "B": "A rise in ATP concentration",
+        "C": "A rise in cytosolic citrate",
+        "D": "Increased glucagon signaling"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Fructose 2,6-bisphosphate is the most potent allosteric activator of PFK-1 in liver and also inhibits fructose-1,6-bisphosphatase.",
+        "B": "High ATP signals energy abundance and allosterically inhibits PFK-1.",
+        "C": "Citrate signals abundant biosynthetic precursors and inhibits PFK-1.",
+        "D": "Glucagon activates protein kinase A, which phosphorylates the bifunctional PFK-2/FBPase-2 enzyme, lowering fructose 2,6-bisphosphate and decreasing PFK-1 activity."
+      }
+    },
+    {
+      "id": "bb-d121", "category": "1D", "topic": "Principles of Metabolic Regulation", "skill": "S4", "difficulty": 3,
+      "stem": "Initial velocities (µmol/min) of a purified enzyme showing sigmoidal kinetics were measured with and without a regulatory molecule E:\n• [S] = 0.5 mM: 5 without E; 18 with E\n• [S] = 2 mM: 30 without E; 45 with E\n• [S] = 20 mM: 50 without E; 50 with E\nThese results indicate that E:",
+      "options": {
+        "A": "is an allosteric activator that increases Vmax.",
+        "B": "is a competitive inhibitor that raises the apparent K₀.₅.",
+        "C": "is a noncompetitive inhibitor that lowers Vmax.",
+        "D": "is an allosteric activator that lowers K₀.₅ without changing Vmax."
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "At saturating substrate (20 mM), velocity is 50 µmol/min with or without E, so Vmax is unchanged.",
+        "B": "E raises velocity at low substrate, so it is not an inhibitor.",
+        "C": "E does not lower velocity at any substrate concentration, and Vmax is unchanged.",
+        "D": "Correct. E increases velocity at subsaturating [S] but not at saturation, so the substrate concentration giving half-maximal velocity (25 µmol/min) falls, consistent with stabilization of the high-affinity (R) state."
+      }
+    },
+    {
+      "id": "bb-d122", "category": "1D", "topic": "Citric Acid Cycle", "skill": "S1", "difficulty": 2,
+      "stem": "One turn of the citric acid cycle, starting from one acetyl-CoA, produces:",
+      "options": {
+        "A": "2 NADH, 2 FADH₂, 1 GTP, and 2 CO₂",
+        "B": "3 NADH, 1 FADH₂, 1 GTP, and 2 CO₂",
+        "C": "3 NADH, 1 FADH₂, 1 GTP, and 3 CO₂",
+        "D": "4 NADH, 1 FADH₂, 1 GTP, and 3 CO₂"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Only one FADH₂ is formed, by succinate dehydrogenase; NADH is formed in three steps.",
+        "B": "Correct. Isocitrate dehydrogenase, α-ketoglutarate dehydrogenase, and malate dehydrogenase each yield NADH; succinate dehydrogenase yields FADH₂; succinyl-CoA synthetase yields GTP (or ATP); two CO₂ are released.",
+        "C": "The third CO₂ comes from the pyruvate dehydrogenase reaction, which is not part of the cycle.",
+        "D": "These totals count pyruvate dehydrogenase (one NADH and one CO₂) along with the cycle."
+      }
+    },
+    {
+      "id": "bb-d123", "category": "1D", "topic": "Citric Acid Cycle", "skill": "S2", "difficulty": 3,
+      "stem": "Malonate, a structural analog of succinate, is added to isolated mitochondria that are oxidizing pyruvate. Which citric acid cycle intermediate is expected to accumulate?",
+      "options": { "A": "Succinate", "B": "Citrate", "C": "Fumarate", "D": "Oxaloacetate" },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Malonate competitively inhibits succinate dehydrogenase (Complex II), so its substrate, succinate, builds up.",
+        "B": "Citrate lies upstream of the block; as oxaloacetate is depleted, citrate formation slows.",
+        "C": "Fumarate is the product of the inhibited reaction, so its formation decreases.",
+        "D": "Oxaloacetate lies downstream of the block and is depleted, not accumulated."
+      }
+    },
+    {
+      "id": "bb-d124", "category": "1D", "topic": "Metabolism of Fatty Acids and Proteins", "skill": "S1", "difficulty": 2,
+      "stem": "Catabolism of most amino acids begins with transfer of the α-amino group to α-ketoglutarate, forming glutamate. These aminotransferase reactions require which coenzyme?",
+      "options": {
+        "A": "Pyridoxal phosphate",
+        "B": "Thiamine pyrophosphate",
+        "C": "Biotin",
+        "D": "Tetrahydrofolate"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Pyridoxal phosphate, derived from vitamin B₆, forms a Schiff base with the amino acid and carries the amino group between substrates.",
+        "B": "Thiamine pyrophosphate serves in decarboxylations such as pyruvate dehydrogenase and α-ketoglutarate dehydrogenase, and in transketolase.",
+        "C": "Biotin is the CO₂ carrier for carboxylases such as pyruvate carboxylase and acetyl-CoA carboxylase.",
+        "D": "Tetrahydrofolate carries one-carbon units, for example in nucleotide synthesis."
+      }
+    },
+    {
+      "id": "bb-d125", "category": "1D", "topic": "Hormonal Regulation and Integration of Metabolism", "skill": "S1", "difficulty": 2,
+      "stem": "Insulin increases glucose uptake into skeletal muscle and adipose tissue mainly by:",
+      "options": {
+        "A": "inducing GLUT2 expression in the plasma membrane of muscle cells.",
+        "B": "activating Na⁺-glucose cotransporters in adipocytes.",
+        "C": "promoting translocation of GLUT4 from intracellular vesicles to the plasma membrane.",
+        "D": "stimulating glycogenolysis to lower intracellular glucose."
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "GLUT2 is found mainly in liver, pancreatic β cells, intestine, and kidney, and its activity is not controlled by insulin in this way.",
+        "B": "Na⁺-glucose cotransporters function mainly in intestinal and renal tubule epithelia, not as the insulin-responsive transporter in fat.",
+        "C": "Correct. Insulin receptor signaling moves GLUT4-containing vesicles to the cell surface, increasing facilitated diffusion of glucose into the cell.",
+        "D": "Insulin inhibits glycogenolysis and promotes glycogen synthesis."
+      }
+    }
+  ]
+}

@@ -1,0 +1,883 @@
+{
+  "section": "CP",
+  "source": "original",
+  "passages": [
+    {
+      "id": "cp-p101",
+      "title": "A Chromogenic Assay for Alkaline Phosphatase",
+      "body": "Alkaline phosphatase (ALP) catalyzes the hydrolysis of phosphate monoesters. In its mechanism, an active-site serine attacks the phosphorus atom of the substrate, forming a covalent phosphoserine intermediate that is then hydrolyzed by water. Two Zn²⁺ ions in the active site position the substrate and activate the attacking nucleophiles.\n\nALP activity is commonly measured with the synthetic substrate p-nitrophenyl phosphate (pNPP):\n\npNPP + H₂O → p-nitrophenol + HPO₄²⁻\n\npNPP is nearly colorless. The product p-nitrophenol (pKa = 7.2) absorbs mainly in the ultraviolet, near 320 nm, but its conjugate base, p-nitrophenolate, is intensely yellow, with an absorbance maximum near 400 nm and a molar absorptivity at that wavelength of 1.8 × 10⁴ M⁻¹ cm⁻¹. Assays are therefore run in a buffer at pH 10.0, and product formation is followed continuously as the increase in absorbance at 400 nm in a 1.0 cm cuvette.\n\nA student measured initial rates (v₀) at 25 °C using a fixed concentration of ALP and a range of pNPP concentrations. The experiment was then repeated with 1.0 mM inorganic phosphate (Pi), a product of the reaction, added to every mixture. The results are shown in Table 1.\n\nTable 1  Initial rates of pNPP hydrolysis by ALP\n[pNPP] (mM) | v₀, no Pi (µM/min) | v₀, 1.0 mM Pi (µM/min)\n0.10 | 17 | 9\n0.25 | 33 | 20\n0.50 | 50 | 33\n1.0 | 67 | 50\n2.0 | 80 | 67\n10 | 95 | 91\n\nBefore analyzing the data, the student converted each rate of absorbance change into a rate of product formation using the Beer–Lambert law, A = εbc.",
+      "questions": [
+        {
+          "id": "cp-p101-q1",
+          "category": "5E",
+          "topic": "Enzymes",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Based on Table 1, inorganic phosphate most likely acts as which type of inhibitor of ALP?",
+          "options": {
+            "A": "Noncompetitive, because it lowers Vmax without changing Km",
+            "B": "Competitive, because it raises the apparent Km without changing Vmax",
+            "C": "Uncompetitive, because it lowers both Vmax and the apparent Km",
+            "D": "Mixed, because it raises the apparent Km and lowers Vmax"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "A noncompetitive inhibitor would leave the half-maximal substrate concentration unchanged and lower the plateau. Here the half-maximal [pNPP] doubles and the rates converge at high [pNPP].",
+            "B": "Correct. Without Pi, v₀ is 50 µM/min (half of the ~100 µM/min maximum) at 0.50 mM pNPP; with Pi, v₀ reaches 50 µM/min only at 1.0 mM, so the apparent Km doubles. At 10 mM pNPP the rates (95 vs. 91) nearly converge, as expected when excess substrate outcompetes the inhibitor and Vmax is unchanged. This fits Pi, a product, occupying the phosphate-binding site.",
+            "C": "An uncompetitive inhibitor lowers the apparent Km, so half-maximal rate would be reached at a lower [pNPP]; the data show the opposite.",
+            "D": "A mixed inhibitor would lower the plateau, but the rates with and without Pi converge at high [pNPP], indicating Vmax is essentially unchanged."
+          }
+        },
+        {
+          "id": "cp-p101-q2",
+          "category": "4D",
+          "topic": "Molecular Structure and Absorption Spectra",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "Which statement best explains why p-nitrophenolate absorbs near 400 nm, whereas p-nitrophenol absorbs mainly near 320 nm?",
+          "options": {
+            "A": "Deprotonation increases the energy gap between the highest occupied and lowest unoccupied molecular orbitals, shifting absorption to longer wavelength.",
+            "B": "p-Nitrophenolate absorbs yellow light, which is why its solutions appear yellow.",
+            "C": "Removing the proton eliminates the O–H stretching vibration, which is responsible for absorption near 320 nm.",
+            "D": "The negatively charged oxygen donates electron density through the ring into the nitro group, extending conjugation and decreasing the HOMO–LUMO energy gap."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "A larger energy gap would require higher-energy photons, which have shorter wavelengths; this has the relationship backward.",
+            "B": "A solution appears as the complementary color of the light it absorbs. Absorbing violet light near 400 nm makes the solution look yellow.",
+            "C": "O–H stretching is a vibrational transition absorbed in the infrared (about 3200–3600 cm⁻¹), not an electronic transition in the UV–visible region.",
+            "D": "Correct. The phenolate oxygen is a stronger π-donor than the neutral OH group, and its lone pair delocalizes through the ring to the electron-withdrawing nitro group. Greater delocalization lowers the HOMO–LUMO gap, so lower-energy (longer-wavelength) light is absorbed."
+          }
+        },
+        {
+          "id": "cp-p101-q3",
+          "category": "5D",
+          "topic": "Phenols",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "At the assay pH, approximately what fraction of the p-nitrophenol formed exists as p-nitrophenolate, and why is this advantageous?",
+          "options": {
+            "A": "About 0.2%, which keeps the absorbance low enough to remain in the linear range of the spectrophotometer",
+            "B": "About 50%, which maximizes the buffering capacity of the product",
+            "C": "More than 99%, so the absorbance at 400 nm is proportional to the total amount of product formed",
+            "D": "More than 99%, because raising the pH increases the Ka of p-nitrophenol"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "This inverts the Henderson–Hasselbalch ratio. Because pH > pKa, the deprotonated form predominates.",
+            "B": "Equal amounts of the two forms exist only when pH = pKa (7.2), not at pH 10.0.",
+            "C": "Correct. log([A⁻]/[HA]) = pH − pKa = 10.0 − 7.2 = 2.8, so [A⁻]/[HA] ≈ 600 and more than 99.8% of the product is the colored phenolate. Nearly all product therefore contributes to A₄₀₀, and small pH fluctuations barely change the signal.",
+            "D": "The fraction is right, but Ka is a constant at a given temperature; raising the pH shifts the ratio of conjugate base to acid without changing Ka."
+          }
+        },
+        {
+          "id": "cp-p101-q4",
+          "category": "5E",
+          "topic": "Enzymes",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "pNPP slowly hydrolyzes at pH 10.0 even without enzyme. Which control would best allow the student to correct the measured rates for this effect?",
+          "options": {
+            "A": "Mixtures identical to each experimental mixture, at every pNPP concentration and with or without Pi, but lacking ALP, monitored at 400 nm over the same time interval",
+            "B": "A mixture containing ALP and buffer but no pNPP, monitored at 400 nm",
+            "C": "A repeat of the experiment at pH 7.2, where the enzyme is less active",
+            "D": "A single mixture containing heat-denatured ALP and 10 mM pNPP, whose rate is subtracted from every measurement"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The spontaneous hydrolysis rate depends on [pNPP] (and conditions), so an enzyme-free blank matched to each mixture gives the background rate to subtract from each measured v₀.",
+            "B": "Without substrate, no product forms by any route, so this blank cannot measure nonenzymatic hydrolysis of pNPP.",
+            "C": "Changing the pH changes both the enzymatic and nonenzymatic rates and leaves the product only about half in its colored form; it does not isolate the background reaction.",
+            "D": "Denatured enzyme is a reasonable blank, but the spontaneous rate is proportional to [pNPP], so a single 10 mM measurement overcorrects the low-concentration rates."
+          }
+        },
+        {
+          "id": "cp-p101-q5",
+          "category": "4D",
+          "topic": "Light, Electromagnetic Radiation",
+          "skill": "S2",
+          "difficulty": 2,
+          "stem": "What is the energy of one photon of the light used to monitor product formation? (Use hc = 1240 eV·nm.)",
+          "options": {
+            "A": "0.32 eV",
+            "B": "3.1 eV",
+            "C": "31 eV",
+            "D": "5.0 × 10⁵ eV"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This divides the wavelength by hc (400/1240) instead of hc by the wavelength.",
+            "B": "Correct. E = hc/λ = 1240 eV·nm / 400 nm = 3.1 eV.",
+            "C": "This is off by a factor of 10; 1240/400 is about 3, not 30.",
+            "D": "This multiplies hc by the wavelength; photon energy is inversely proportional to wavelength."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cp-p102",
+      "title": "The Neuronal Membrane as a Charged Barrier",
+      "body": "A neuron’s plasma membrane separates two ionic solutions of different composition. Because the lipid bilayer is nearly impermeable to ions, ions cross only through channel proteins, each selective for particular ions. If a membrane were permeable to a single ion species, net flux of that ion would stop when the membrane potential reached the ion’s equilibrium potential, given at 37 °C by the Nernst equation:\n\nE_ion = (61 mV / z) log([ion]out / [ion]in)\n\nwhere z is the charge number of the ion and the membrane potential is defined as V_inside − V_outside.\n\nAt rest, a thin layer of excess negative charge lines the inner surface of the membrane and an equal layer of excess positive charge lines the outer surface. The bilayer, about 7 nm thick, behaves like a parallel-plate capacitor: nearly all of the potential difference falls across its hydrophobic core, and the number of ions that must cross to establish the resting potential is a tiny fraction of the ions present in the cytoplasm.\n\nIn many vertebrate axons, glial cells wrap the axon in dozens of layers of membrane (myelin). Short unwrapped gaps, the nodes of Ranvier, contain a high density of voltage-gated Na⁺ channels.\n\nTo study the origin of the resting potential, researchers recorded the membrane potential of a model neuron with [K⁺]in = 150 mM, [Na⁺]in = 15 mM, and [Na⁺]out = 150 mM while varying the extracellular K⁺ concentration. The results are shown with the K⁺ equilibrium potential calculated from the Nernst equation in Table 1.\n\nTable 1  Resting membrane potential vs. extracellular K⁺\n[K⁺]out (mM) | Measured potential (mV) | Calculated E_K (mV)\n1.5 | −85 | −122\n5.0 | −72 | −90\n15 | −58 | −61\n50 | −28 | −29\n150 | 0 | 0",
+      "questions": [
+        {
+          "id": "cp-p102-q1",
+          "category": "4C",
+          "topic": "Electrochemistry",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "In the model neuron, [Ca²⁺]out = 1.0 mM and [Ca²⁺]in = 0.10 µM. What is the equilibrium potential for Ca²⁺ at 37 °C?",
+          "options": {
+            "A": "−122 mV",
+            "B": "+30.5 mV",
+            "C": "+122 mV",
+            "D": "+244 mV"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "This inverts the concentration ratio. Ca²⁺ is far more concentrated outside, so the inside must be positive to oppose its inward diffusion.",
+            "B": "This treats the ratio as 1.0/0.10 = 10 without converting mM and µM to the same units.",
+            "C": "Correct. The ratio is (1.0 × 10⁻³ M)/(1.0 × 10⁻⁷ M) = 10⁴, so E = (61 mV/2)(log 10⁴) = 30.5 mV × 4 = +122 mV.",
+            "D": "This uses z = 1. Calcium is divalent, so the 61 mV factor is halved."
+          }
+        },
+        {
+          "id": "cp-p102-q2",
+          "category": "4C",
+          "topic": "Electrostatics",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "If the resting potential is −70 mV, what are the approximate magnitude and direction of the electric field within the bilayer?",
+          "options": {
+            "A": "1.0 × 10⁷ V/m, directed into the cell",
+            "B": "1.0 × 10⁷ V/m, directed out of the cell",
+            "C": "1.0 × 10⁴ V/m, directed into the cell",
+            "D": "4.9 × 10⁻¹⁰ V/m, directed into the cell"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. For a parallel-plate geometry, E = V/d = (0.070 V)/(7 × 10⁻⁹ m) = 1.0 × 10⁷ V/m. The field points from the positively charged outer surface toward the negatively charged inner surface, that is, into the cell.",
+            "B": "The magnitude is right, but electric fields point from higher to lower potential; the inside is negative, so the field points inward.",
+            "C": "This converts 7 nm as if it were 7 µm (7 × 10⁻⁶ m), giving a field 1000 times too small.",
+            "D": "This multiplies V by d instead of dividing; the units of V·m are not those of a field."
+          }
+        },
+        {
+          "id": "cp-p102-q3",
+          "category": "4C",
+          "topic": "Specialized Cell: Nerve Cell",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "Myelin greatly increases the effective thickness of insulation between the cytoplasm and extracellular fluid along each internode. Treating the membrane as a parallel-plate capacitor, how does myelination speed the propagation of action potentials?",
+          "options": {
+            "A": "It increases membrane capacitance, so each internode stores more charge to boost the signal.",
+            "B": "It lowers membrane resistance, allowing ions to flow out more easily along the internode.",
+            "C": "It places a high density of voltage-gated Na⁺ channels along each internode, regenerating the signal continuously.",
+            "D": "It decreases membrane capacitance, so less charge must be moved to change the membrane potential, and depolarization spreads quickly to the next node."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Since C = εA/d, increasing the separation d decreases capacitance; greater capacitance would slow conduction by requiring more charge per millivolt of depolarization.",
+            "B": "Myelin increases membrane resistance, reducing leakage of current across the internode.",
+            "C": "The passage states that voltage-gated Na⁺ channels are concentrated at the nodes of Ranvier, not along the myelinated internodes.",
+            "D": "Correct. Increasing d decreases C = εA/d. With Q = CV, less charge must flow to depolarize an internode, and with less current lost across the high-resistance membrane, the signal jumps rapidly from node to node (saltatory conduction)."
+          }
+        },
+        {
+          "id": "cp-p102-q4",
+          "category": "5A",
+          "topic": "Ions in Solutions",
+          "skill": "S1",
+          "difficulty": 3,
+          "stem": "K⁺ channels conduct K⁺ (ionic radius 1.38 Å) roughly 1000 times better than Na⁺ (ionic radius 1.02 Å), even though Na⁺ is smaller. Which statement best explains this selectivity?",
+          "options": {
+            "A": "K⁺ carries a larger charge than Na⁺ and is attracted more strongly to the negative cell interior.",
+            "B": "Na⁺ has a higher charge density and binds its hydration shell more tightly; the filter’s carbonyl oxygens are positioned to replace the water around K⁺ but are too far apart to compensate for dehydrating the smaller Na⁺.",
+            "C": "Hydrated Na⁺ is too large to enter the pore, whereas K⁺ passes through with its full hydration shell intact.",
+            "D": "Na⁺ forms covalent bonds with the carbonyl oxygens of the selectivity filter and becomes trapped in the pore."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Both ions carry a +1 charge.",
+            "B": "Correct. The smaller Na⁺ ion has a higher charge density and a more negative hydration energy. A channel that strips waters off ions must replace those ion–dipole interactions; the filter geometry matches the dehydrated K⁺ but cannot coordinate Na⁺ closely enough, so dehydrating Na⁺ is energetically costly.",
+            "C": "K⁺ is largely dehydrated as it passes through the narrow selectivity filter; it does not keep its full hydration shell.",
+            "D": "Interactions of alkali metal ions with carbonyl oxygens are ion–dipole interactions, not covalent bonds."
+          }
+        },
+        {
+          "id": "cp-p102-q5",
+          "category": "4C",
+          "topic": "Specialized Cell: Nerve Cell",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Which conclusion is best supported by the data in Table 1?",
+          "options": {
+            "A": "The resting membrane is essentially impermeable to K⁺.",
+            "B": "The measured potential changes by about 61 mV for every tenfold change in [K⁺]out over the full range tested.",
+            "C": "At high [K⁺]out the resting potential is close to E_K, but at low [K⁺]out it is less negative than E_K, consistent with a small resting permeability to an ion with a positive equilibrium potential, such as Na⁺.",
+            "D": "At low [K⁺]out the potential deviates from E_K because of a resting permeability to an ion whose equilibrium potential is more negative than E_K."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "From 15 to 150 mM, the measured potential closely tracks E_K, which would not happen if the membrane were impermeable to K⁺.",
+            "B": "From 1.5 to 15 mM, the measured potential changes by only 27 mV (−85 to −58), not 61 mV.",
+            "C": "Correct. Between 15 and 150 mM the measured values are within 3 mV of E_K. At 1.5 and 5.0 mM the potential is 37 and 18 mV less negative than E_K. A small permeability to Na⁺ (E_Na = 61 log(150/15) = +61 mV) would pull the potential toward positive values, and its effect is most visible when K⁺ conductance is lowest.",
+            "D": "An ion with an equilibrium potential more negative than E_K would make the potential more negative than E_K, but the measured values are less negative."
+          }
+        }
+      ]
+    }
+  ],
+  "discretes": [
+    {
+      "id": "cp-d101",
+      "category": "4A",
+      "topic": "Force",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "A 60 kg person stands on a bathroom scale in an elevator that is accelerating upward at 2.0 m/s². What force does the scale read? (Use g = 10 m/s².)",
+      "options": {
+        "A": "120 N",
+        "B": "480 N",
+        "C": "600 N",
+        "D": "720 N"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "This is only the net force, ma = 60 × 2.0 N, not the normal force from the scale.",
+        "B": "This subtracts ma from mg, which is the reading for downward acceleration.",
+        "C": "This is the person’s weight, which the scale would read only with zero acceleration.",
+        "D": "Correct. N − mg = ma, so N = m(g + a) = 60 kg × 12 m/s² = 720 N."
+      }
+    },
+    {
+      "id": "cp-d102",
+      "category": "4A",
+      "topic": "Equilibrium",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A person holds a 50 N weight in the hand with the forearm horizontal. The weight is 30 cm from the elbow joint, and the biceps tendon attaches 3.0 cm from the joint and pulls vertically upward. Neglecting the weight of the forearm, what force must the biceps exert to hold the forearm in rotational equilibrium?",
+      "options": {
+        "A": "5.0 N",
+        "B": "50 N",
+        "C": "450 N",
+        "D": "500 N"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "This inverts the lever-arm ratio. The biceps has the shorter lever arm, so it must exert the larger force.",
+        "B": "Equal forces would balance only if the lever arms were equal.",
+        "C": "This is the magnitude of the downward force the joint exerts on the forearm (500 N − 50 N), found from translational equilibrium, not the biceps force.",
+        "D": "Correct. Taking torques about the elbow: F(0.030 m) = (50 N)(0.30 m), so F = 500 N."
+      }
+    },
+    {
+      "id": "cp-d103",
+      "category": "4A",
+      "topic": "Work",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "A worker lifts a 10 kg box vertically through 1.5 m at constant speed and then carries it 8.0 m horizontally at constant speed and constant height. How much work does the worker do on the box in total? (Use g = 10 m/s².)",
+      "options": {
+        "A": "0 J",
+        "B": "150 J",
+        "C": "800 J",
+        "D": "950 J"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Zero is the net work done by all forces on the box, since its kinetic energy does not change; gravity does −150 J while the worker does +150 J.",
+        "B": "Correct. While lifting, the worker exerts 100 N upward over 1.5 m: W = 150 J. While carrying, the worker’s force is vertical and the displacement is horizontal, so W = Fd cos 90° = 0.",
+        "C": "This multiplies the 100 N supporting force by the 8.0 m horizontal distance, ignoring that force and displacement are perpendicular.",
+        "D": "This adds the incorrect horizontal work to the correct lifting work."
+      }
+    },
+    {
+      "id": "cp-d104",
+      "category": "4A",
+      "topic": "Periodic Motion",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "A block attached to a horizontal spring oscillates on a frictionless surface with frequency f and amplitude A. The block is replaced by one with four times the mass, which is set oscillating with amplitude 2A. What is the new frequency?",
+      "options": {
+        "A": "f/4",
+        "B": "f/2",
+        "C": "f",
+        "D": "2f"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This assumes frequency is inversely proportional to mass rather than to its square root.",
+        "B": "Correct. f = (1/2π)√(k/m); quadrupling m divides f by √4 = 2. The frequency of simple harmonic motion does not depend on amplitude.",
+        "C": "Amplitude does not affect the frequency, but mass does.",
+        "D": "This has the mass dependence backward; a heavier block oscillates more slowly."
+      }
+    },
+    {
+      "id": "cp-d105",
+      "category": "4B",
+      "topic": "Circulatory System",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "Blood leaves the heart through the aorta (cross-sectional area 3.0 cm²) at an average speed of 30 cm/s. The combined cross-sectional area of all systemic capillaries is about 3000 cm². If the same volume flow rate passes through the capillary beds, what is the average speed of blood in the capillaries?",
+      "options": {
+        "A": "0.030 cm/s",
+        "B": "0.30 cm/s",
+        "C": "30 cm/s",
+        "D": "3.0 × 10⁴ cm/s"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Q = Av = (3.0 cm²)(30 cm/s) = 90 cm³/s. In the capillaries v = Q/A = 90/3000 = 0.030 cm/s. The slow flow gives time for exchange across capillary walls.",
+        "B": "This is a factor-of-10 arithmetic error; 90/3000 is 0.03, not 0.3.",
+        "C": "Speed changes because total cross-sectional area changes; continuity (A₁v₁ = A₂v₂) still applies.",
+        "D": "This multiplies by the area ratio instead of dividing; a larger total area means slower flow."
+      }
+    },
+    {
+      "id": "cp-d106",
+      "category": "4B",
+      "topic": "Gas Phase",
+      "skill": "S4",
+      "difficulty": 3,
+      "stem": "A student measures the pressure of a gas sealed in a rigid container at several temperatures:\n\nT (°C) | P (kPa)\n0 | 100\n50 | 118\n100 | 137\n150 | 155\n\nIf a straight line is fit to P versus T (°C) and extrapolated, at what temperature would P reach zero, and what does this indicate?",
+      "options": {
+        "A": "About −100 °C; the gas would liquefy at that temperature.",
+        "B": "About 0 °C; pressure is directly proportional to Celsius temperature.",
+        "C": "About −273 °C; pressure is directly proportional to absolute temperature.",
+        "D": "About −273 °C; pressure is inversely proportional to absolute temperature."
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The slope is about 55 kPa/150 °C ≈ 0.37 kPa/°C, so falling 100 kPa requires about 270 °C of cooling, not 100 °C. A linear fit also says nothing about condensation.",
+        "B": "At 0 °C the pressure is 100 kPa, not zero, so P is not proportional to Celsius temperature.",
+        "C": "Correct. 100 kPa ÷ 0.37 kPa/°C ≈ 270 °C below 0 °C, about −273 °C (absolute zero). Thus at constant volume P ∝ T in kelvins, as the ideal gas law predicts.",
+        "D": "The intercept is right, but P increases as T increases, so the relationship is direct, not inverse."
+      }
+    },
+    {
+      "id": "cp-d107",
+      "category": "4C",
+      "topic": "Electrostatics",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "Two point charges exert an electrostatic force of magnitude F on each other. If one charge is doubled and the distance between them is tripled, what is the new force magnitude?",
+      "options": {
+        "A": "F/9",
+        "B": "2F/9",
+        "C": "2F/3",
+        "D": "18F"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This accounts for the tripled distance but not for the doubled charge.",
+        "B": "Correct. F = kq₁q₂/r². Doubling one charge multiplies F by 2, and tripling r multiplies it by 1/9, giving 2F/9.",
+        "C": "This treats the force as inversely proportional to r rather than to r².",
+        "D": "This multiplies by 9 instead of dividing; force decreases with distance."
+      }
+    },
+    {
+      "id": "cp-d108",
+      "category": "4C",
+      "topic": "Magnetism",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "An electron moves horizontally toward the east through a region where a uniform magnetic field points vertically upward. In which direction is the magnetic force on the electron?",
+      "options": {
+        "A": "North",
+        "B": "South",
+        "C": "West",
+        "D": "Downward"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. With east = +x, north = +y, and up = +z, v × B = x̂ × ẑ = −ŷ (south). F = qv × B, and the electron’s charge is negative, so the force points north.",
+        "B": "South is the direction of v × B, which gives the force on a positive charge; the electron’s negative charge reverses it.",
+        "C": "The magnetic force is always perpendicular to the velocity, so it cannot point opposite to the motion.",
+        "D": "The magnetic force is perpendicular to the field, so it cannot point along the vertical field line."
+      }
+    },
+    {
+      "id": "cp-d109",
+      "category": "4C",
+      "topic": "Electrochemistry",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "A galvanic cell is built from a Zn electrode in 1 M Zn²⁺ and a Cu electrode in 1 M Cu²⁺, connected by a wire and a salt bridge. The standard reduction potentials are Zn²⁺/Zn = −0.76 V and Cu²⁺/Cu = +0.34 V. Which statement about the cell is correct?",
+      "options": {
+        "A": "Zinc is the cathode, and E°cell = +1.10 V.",
+        "B": "Cations in the salt bridge migrate toward the zinc half-cell, and E°cell = +1.10 V.",
+        "C": "Electrons flow through the wire from zinc to copper, and E°cell = +0.42 V.",
+        "D": "Electrons flow through the wire from zinc to copper, and E°cell = +1.10 V."
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Zinc has the lower reduction potential, so it is oxidized and is the anode.",
+        "B": "Cations in the salt bridge move toward the cathode (the copper half-cell), where Cu²⁺ is being removed from solution.",
+        "C": "This adds the two reduction potentials. E°cell = E°cathode − E°anode = 0.34 − (−0.76) = +1.10 V.",
+        "D": "Correct. Zn is oxidized at the anode and releases electrons that travel through the wire to the copper cathode, where Cu²⁺ is reduced. E°cell = 0.34 V − (−0.76 V) = +1.10 V."
+      }
+    },
+    {
+      "id": "cp-d110",
+      "category": "4D",
+      "topic": "Light, Electromagnetic Radiation",
+      "skill": "S1",
+      "difficulty": 1,
+      "stem": "Which statement about electromagnetic radiation traveling in a vacuum is correct?",
+      "options": {
+        "A": "X-rays travel faster than radio waves because they carry more energy per photon.",
+        "B": "Red light has a shorter wavelength than blue light.",
+        "C": "Doubling the wavelength of light doubles the energy of each photon.",
+        "D": "Ultraviolet photons have a higher frequency and energy than infrared photons, and both travel at the same speed."
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "All electromagnetic radiation travels at c = 3.0 × 10⁸ m/s in vacuum, regardless of photon energy.",
+        "B": "Red light (~700 nm) has a longer wavelength than blue light (~450 nm).",
+        "C": "E = hc/λ, so doubling the wavelength halves the photon energy.",
+        "D": "Correct. UV lies at higher frequency than IR, and photon energy E = hf increases with frequency, while all EM waves in vacuum travel at c."
+      }
+    },
+    {
+      "id": "cp-d111",
+      "category": "4E",
+      "topic": "Electronic Structure",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "What is the ground-state electron configuration of the Fe³⁺ ion? (Fe has atomic number 26.)",
+      "options": {
+        "A": "[Ar] 3d⁵",
+        "B": "[Ar] 4s² 3d³",
+        "C": "[Ar] 4s¹ 3d⁴",
+        "D": "[Ar] 3d⁶"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Neutral Fe is [Ar] 4s² 3d⁶. Transition metals lose their 4s electrons first, then 3d electrons, so Fe³⁺ is [Ar] 3d⁵.",
+        "B": "This removes electrons from the 3d subshell before the 4s; when transition metals ionize, the 4s electrons are lost first.",
+        "C": "This also removes 3d electrons before 4s electrons and yields no special stability.",
+        "D": "This is the configuration of Fe²⁺, which has lost only two electrons."
+      }
+    },
+    {
+      "id": "cp-d112",
+      "category": "4E",
+      "topic": "The Periodic Table: Classification of Elements Into Groups by Electronic Structure",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "The first four ionization energies of a period-3 element are 738, 1451, 7733, and 10540 kJ/mol. To which group does the element belong?",
+      "options": {
+        "A": "Group 1 (alkali metals)",
+        "B": "Group 2 (alkaline earth metals)",
+        "C": "Group 13",
+        "D": "Group 14"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "An alkali metal would show the large jump between the first and second ionization energies, after its single valence electron is removed.",
+        "B": "Correct. The large jump comes between the second (1451) and third (7733) ionization energies, so the element has two valence electrons; removing a third would break into a noble-gas core. Two valence electrons (ns²) place it in group 2 (this is magnesium).",
+        "C": "A group 13 element (ns² np¹) would show the large jump after the third ionization energy.",
+        "D": "A group 14 element (ns² np²) would show the large jump after the fourth ionization energy."
+      }
+    },
+    {
+      "id": "cp-d113",
+      "category": "4E",
+      "topic": "Stoichiometry",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "A mixture of 4.0 g of H₂ and 16 g of O₂ reacts completely according to 2 H₂ + O₂ → 2 H₂O. What mass of water forms? (Molar masses: H₂ = 2.0 g/mol, O₂ = 32 g/mol, H₂O = 18 g/mol.)",
+      "options": {
+        "A": "9.0 g",
+        "B": "18 g",
+        "C": "20 g",
+        "D": "36 g"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This uses a 1:1 ratio of O₂ to H₂O; each mole of O₂ produces two moles of water.",
+        "B": "Correct. There are 2.0 mol H₂ and 0.50 mol O₂. Reacting all the O₂ requires only 1.0 mol H₂, so O₂ is limiting and produces 2 × 0.50 = 1.0 mol H₂O = 18 g. The extra 2.0 g of H₂ is left over.",
+        "C": "This adds the reactant masses; mass is conserved, but 2.0 g of H₂ remains unreacted.",
+        "D": "This treats H₂ as limiting (2.0 mol H₂ → 2.0 mol H₂O), but there is not enough O₂ for that."
+      }
+    },
+    {
+      "id": "cp-d114",
+      "category": "5A",
+      "topic": "Solubility",
+      "skill": "S3",
+      "difficulty": 3,
+      "stem": "A student hypothesizes that dissolving the ionic solid MX in water is endothermic. Which experiment and result would best support this hypothesis?",
+      "options": {
+        "A": "Measuring the time required to dissolve 1.0 g of MX at several stirring rates, and finding that faster stirring shortens the time",
+        "B": "Measuring the concentration of MX in saturated solutions equilibrated with excess solid at several temperatures, and finding that solubility decreases as temperature increases",
+        "C": "Measuring the solubility of MX at 25 °C in pure water and in 0.10 M NaX, and finding that it is lower in NaX",
+        "D": "Measuring the concentration of MX in saturated solutions equilibrated with excess solid at several temperatures, and finding that solubility increases as temperature increases"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Stirring affects the rate of dissolution, not the position of the equilibrium, so it reveals nothing about the enthalpy of solution.",
+        "B": "The design is correct, but by Le Châtelier’s principle, decreasing solubility with rising temperature indicates exothermic dissolution.",
+        "C": "This demonstrates the common-ion effect, which occurs whether dissolution is endothermic or exothermic.",
+        "D": "Correct. If MX(s) + heat ⇌ M⁺(aq) + X⁻(aq), raising the temperature shifts the equilibrium toward the dissolved ions, increasing solubility (and Ksp). Equilibrating with excess solid ensures each solution is truly saturated."
+      }
+    },
+    {
+      "id": "cp-d115",
+      "category": "5A",
+      "topic": "Titration",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "What volume of 0.20 M NaOH is required to completely neutralize 30.0 mL of 0.10 M H₂SO₄?",
+      "options": {
+        "A": "7.5 mL",
+        "B": "15 mL",
+        "C": "30 mL",
+        "D": "60 mL"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This divides by the factor of 2 for the diprotic acid instead of multiplying by it.",
+        "B": "This treats H₂SO₄ as monoprotic: 3.0 mmol acid would need only 3.0 mmol OH⁻ (15 mL).",
+        "C": "Correct. H₂SO₄ provides 2 × (0.0300 L)(0.10 M) = 6.0 mmol H⁺. Volume of NaOH = 6.0 mmol / 0.20 M = 30 mL.",
+        "D": "This uses the acid’s 0.10 M concentration in place of the base’s 0.20 M concentration."
+      }
+    },
+    {
+      "id": "cp-d116",
+      "category": "5A",
+      "topic": "Titration",
+      "skill": "S4",
+      "difficulty": 3,
+      "stem": "20.0 mL of a 0.10 M solution of an unknown acid is titrated with 0.10 M NaOH:\n\nVolume NaOH (mL) | pH\n0 | 2.6\n5.0 | 3.7\n10.0 | 4.2\n15.0 | 4.7\n19.0 | 5.5\n20.0 | 8.4\n21.0 | 11.4\n25.0 | 12.0\n\nWhich conclusion is best supported by these data?",
+      "options": {
+        "A": "The acid is strong, because the equivalence point occurs at 20.0 mL.",
+        "B": "The acid is a weak monoprotic acid with pKa ≈ 8.4.",
+        "C": "The acid is a weak monoprotic acid with pKa ≈ 4.2, and methyl orange (color change at pH 3.1–4.4) would be a suitable indicator.",
+        "D": "The acid is a weak monoprotic acid with pKa ≈ 4.2, and phenolphthalein (color change at pH 8.2–10) would be a suitable indicator."
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The equivalence volume reflects only the moles of acid, not its strength. A strong acid would start near pH 1.0 and have an equivalence pH of 7.",
+        "B": "pH 8.4 is the equivalence-point pH, which is basic because the conjugate base A⁻ hydrolyzes. pKa equals the pH at half-equivalence (10.0 mL).",
+        "C": "The pKa is correct, but methyl orange changes color around pH 3–4, long before the equivalence point.",
+        "D": "Correct. There is a single steep jump at 20.0 mL (one equivalent), so the acid is monoprotic. At half-equivalence (10.0 mL), pH = pKa = 4.2. The equivalence pH (8.4) is basic, so phenolphthalein, which changes color within the steep jump, is appropriate."
+      }
+    },
+    {
+      "id": "cp-d117",
+      "category": "5B",
+      "topic": "Covalent Bond",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "How many σ bonds and π bonds are in acrylonitrile, H₂C=CH–C≡N?",
+      "options": {
+        "A": "3 σ and 3 π",
+        "B": "6 σ and 2 π",
+        "C": "6 σ and 3 π",
+        "D": "9 σ and 0 π"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This counts only the three C–H bonds as σ bonds; every single, double, and triple bond contains exactly one σ bond.",
+        "B": "This counts the triple bond as having one π bond; a triple bond has one σ and two π bonds.",
+        "C": "Correct. σ bonds: three C–H, plus one each in C=C, C–C, and C≡N, for 6. π bonds: one in C=C and two in C≡N, for 3.",
+        "D": "This counts every line in the structure as a σ bond; the second and third lines in multiple bonds are π bonds."
+      }
+    },
+    {
+      "id": "cp-d118",
+      "category": "5D",
+      "topic": "Nucleotides and Nucleic Acids",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "RNA is hydrolyzed far more rapidly than DNA in basic solution. Which structural feature of RNA is chiefly responsible?",
+      "options": {
+        "A": "Uracil lacks the methyl group of thymine, making the backbone more polar.",
+        "B": "RNA is usually single-stranded, so its phosphodiester bonds are exposed to hydroxide.",
+        "C": "The phosphodiester bonds of RNA link the 2′ and 5′ carbons rather than the 3′ and 5′ carbons.",
+        "D": "The 2′-hydroxyl group of ribose, once deprotonated, attacks the adjacent phosphorus atom and cleaves the backbone."
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The bases are attached to C1′ and are not part of the sugar–phosphate backbone; the methyl group of thymine does not affect phosphodiester stability.",
+        "B": "Single-stranded DNA is still resistant to base hydrolysis, so strandedness is not the chemical cause.",
+        "C": "Both DNA and RNA use 3′→5′ phosphodiester linkages.",
+        "D": "Correct. Under basic conditions the 2′-OH becomes a 2′-alkoxide that acts as an intramolecular nucleophile, attacking the neighboring phosphorus to form a 2′,3′-cyclic phosphate and breaking the chain. Deoxyribose lacks the 2′-OH."
+      }
+    },
+    {
+      "id": "cp-d119",
+      "category": "5D",
+      "topic": "Amino Acids, Peptides, Proteins",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "Aspartic acid has pKa values of 2.0 (α-carboxyl), 3.9 (side-chain carboxyl), and 9.9 (α-amino). What is its isoelectric point?",
+      "options": {
+        "A": "2.95",
+        "B": "5.27",
+        "C": "5.95",
+        "D": "6.90"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. The neutral (zwitterionic) form exists between the loss of the first and second carboxyl protons. Its charge goes from +1 to 0 at pKa 2.0 and from 0 to −1 at pKa 3.9, so pI = (2.0 + 3.9)/2 = 2.95.",
+        "B": "This averages all three pKa values; pI is the average of the two pKa values on either side of the neutral species.",
+        "C": "This averages the α-carboxyl and α-amino pKa values, which gives the pI only for amino acids without an ionizable side chain.",
+        "D": "This averages the side-chain carboxyl and α-amino pKa values; these bracket the −1 species, not the neutral one."
+      }
+    },
+    {
+      "id": "cp-d120",
+      "category": "5D",
+      "topic": "The Three-Dimensional Protein Structure",
+      "skill": "S3",
+      "difficulty": 3,
+      "stem": "A researcher hypothesizes that a disulfide bond between Cys-30 and Cys-115 increases the thermal stability of an extracellular protein. Which experiment most directly tests this hypothesis?",
+      "options": {
+        "A": "Comparing the melting temperatures (Tm) of the wild-type protein and a C30S/C115S double mutant, both in the same buffer without reducing agent",
+        "B": "Comparing the Tm of the wild-type protein in buffer with and without 8 M urea",
+        "C": "Comparing the Tm of the wild-type protein and a C30W/C115W double mutant, both in the same buffer without reducing agent",
+        "D": "Comparing the Tm of the wild-type protein and a C30S/C115S double mutant, both in buffer containing excess dithiothreitol (DTT)"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Serine is nearly isosteric with cysteine but cannot form a disulfide, so the double mutant isolates the effect of the disulfide bond. Keeping the buffer nonreducing lets the wild-type disulfide remain intact, and a lower Tm for the mutant would support the hypothesis.",
+        "B": "Urea disrupts hydrogen bonds and hydrophobic interactions throughout the protein; it does not specifically remove the disulfide bond.",
+        "C": "Bulky tryptophan side chains introduce steric and hydrophobic changes, so any difference in Tm could not be attributed solely to loss of the disulfide.",
+        "D": "DTT reduces the disulfide in the wild-type protein too, so neither sample has the bond and no difference would be expected even if the hypothesis were true."
+      }
+    },
+    {
+      "id": "cp-d121",
+      "category": "5D",
+      "topic": "Nonenzymatic Protein Function",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A monoclonal antibody binds its antigen with a dissociation constant Kd = 10 nM. Assuming simple 1:1 binding and that the free antigen concentration is held at 90 nM, approximately what fraction of the antibody binding sites is occupied?",
+      "options": {
+        "A": "10%",
+        "B": "50%",
+        "C": "90%",
+        "D": "99%"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This calculates Kd/([L] + Kd), the fraction of unoccupied sites.",
+        "B": "Half of the sites are occupied only when [L] = Kd = 10 nM.",
+        "C": "Correct. Fraction bound θ = [L]/(Kd + [L]) = 90/(10 + 90) = 0.90.",
+        "D": "Reaching 99% occupancy requires [L] = 99 × Kd, about 990 nM."
+      }
+    },
+    {
+      "id": "cp-d122",
+      "category": "5D",
+      "topic": "Lipids",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "A sample containing 0.10 mol of a triacylglycerol is completely saponified with aqueous NaOH. How much NaOH is consumed, and what are the organic products?",
+      "options": {
+        "A": "0.10 mol NaOH; glycerol and 0.10 mol of sodium carboxylate",
+        "B": "0.30 mol NaOH; 0.30 mol of long-chain alcohols and a sodium salt of glycerol",
+        "C": "0.30 mol NaOH; glycerol and 0.30 mol of protonated fatty acids",
+        "D": "0.30 mol NaOH; glycerol and 0.30 mol of sodium carboxylates (soaps)"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "A triacylglycerol has three ester linkages, each consuming one hydroxide.",
+        "B": "This reverses the cleavage. Hydroxide attacks the carbonyl carbons, so the acyl groups become carboxylates and the glycerol backbone becomes the alcohol.",
+        "C": "In basic solution the fatty acids are deprotonated; protonated acids form only after acidic workup.",
+        "D": "Correct. Each of the three ester bonds undergoes base-promoted hydrolysis, consuming 3 × 0.10 = 0.30 mol OH⁻ and releasing glycerol plus three fatty acid carboxylate salts per triacylglycerol."
+      }
+    },
+    {
+      "id": "cp-d123",
+      "category": "5D",
+      "topic": "Carbohydrates",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "Which disaccharide is a non-reducing sugar?",
+      "options": {
+        "A": "Sucrose, glucose-α(1→2)-β-fructose",
+        "B": "Maltose, glucose-α(1→4)-glucose",
+        "C": "Lactose, galactose-β(1→4)-glucose",
+        "D": "Cellobiose, glucose-β(1→4)-glucose"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. The glycosidic bond joins the anomeric carbons of both units (C1 of glucose and C2 of fructose), so neither ring has a free hemiacetal or hemiketal that can open to a carbonyl. Sucrose therefore cannot reduce Tollens’ or Benedict’s reagent.",
+        "B": "The second glucose of maltose has a free anomeric carbon (C1) whose hemiacetal can open to an aldehyde, so maltose is reducing.",
+        "C": "The glucose unit of lactose has a free anomeric carbon, so lactose is reducing.",
+        "D": "Like maltose, cellobiose has a free anomeric carbon on its second glucose and is reducing; the α or β configuration of the glycosidic bond does not matter."
+      }
+    },
+    {
+      "id": "cp-d124",
+      "category": "5D",
+      "topic": "Alcohols",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "Treating 1-butanol with pyridinium chlorochromate (PCC) in anhydrous dichloromethane produces mainly:",
+      "options": {
+        "A": "1-butene",
+        "B": "butanal",
+        "C": "butanoic acid",
+        "D": "2-butanone"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Alkene formation from an alcohol requires dehydration, typically with strong acid and heat; PCC is an oxidant.",
+        "B": "Correct. PCC is a mild oxidant that converts primary alcohols to aldehydes; in the absence of water, the aldehyde is not oxidized further.",
+        "C": "Oxidation to the carboxylic acid occurs with strong aqueous oxidants such as chromic acid (Jones reagent), not with PCC in anhydrous solvent.",
+        "D": "A ketone would form from a secondary alcohol such as 2-butanol; oxidation does not move the oxygen to a different carbon."
+      }
+    },
+    {
+      "id": "cp-d125",
+      "category": "5D",
+      "topic": "Carboxylic Acids",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "Which of the following acids has the lowest pKa?",
+      "options": {
+        "A": "Acetic acid, CH₃COOH",
+        "B": "Chloroacetic acid, ClCH₂COOH",
+        "C": "Trichloroacetic acid, Cl₃CCOOH",
+        "D": "3-Chloropropanoic acid, ClCH₂CH₂COOH"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Acetic acid has no electron-withdrawing substituents, so it is the weakest acid of the four (pKa ≈ 4.8).",
+        "B": "One chlorine stabilizes the carboxylate inductively, but less than three chlorines do.",
+        "C": "Correct. Three electronegative chlorine atoms on the α-carbon withdraw electron density inductively, dispersing the negative charge of the carboxylate and greatly stabilizing it, so trichloroacetic acid is the strongest acid (lowest pKa, about 0.7).",
+        "D": "Inductive effects weaken with distance; a chlorine on the β-carbon stabilizes the conjugate base less than one on the α-carbon."
+      }
+    },
+    {
+      "id": "cp-d126",
+      "category": "5D",
+      "topic": "Carboxylic Acids",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "Which reagent converts butanoic acid to 1-butanol?",
+      "options": {
+        "A": "LiAlH₄ in ether, followed by aqueous acid workup",
+        "B": "NaBH₄ in methanol",
+        "C": "Pyridinium chlorochromate (PCC)",
+        "D": "H₂ with a Pd catalyst at room temperature"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. LiAlH₄ is a strong hydride donor that reduces carboxylic acids (via an aldehyde intermediate) to primary alcohols; aqueous acid then protonates the alkoxide.",
+        "B": "NaBH₄ is too mild to reduce carboxylic acids; it reduces aldehydes and ketones.",
+        "C": "PCC is an oxidizing agent; it cannot reduce a carboxylic acid.",
+        "D": "Catalytic hydrogenation under mild conditions reduces C=C bonds, not the carboxyl group."
+      }
+    },
+    {
+      "id": "cp-d127",
+      "category": "5D",
+      "topic": "Acid Derivatives",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "Which ranking correctly orders these compounds from most to least reactive toward nucleophilic acyl substitution, with the correct reason?",
+      "options": {
+        "A": "Acetamide > ethyl acetate > acetic anhydride > acetyl chloride, because nitrogen is less electronegative than oxygen or chlorine",
+        "B": "Acetyl chloride > ethyl acetate > acetic anhydride > acetamide, because esters have the best leaving group",
+        "C": "Acetyl chloride > acetic anhydride > ethyl acetate > acetamide, because leaving-group ability decreases and resonance donation to the carbonyl increases along the series",
+        "D": "Acetic anhydride > acetyl chloride > acetamide > ethyl acetate, because anhydrides have two carbonyl groups"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This is the reverse order. Nitrogen’s lower electronegativity makes it a better π-donor, which decreases the electrophilicity of the amide carbonyl and makes amides least reactive.",
+        "B": "Carboxylate (from an anhydride) is a better leaving group than alkoxide (from an ester), so anhydrides are more reactive than esters.",
+        "C": "Correct. Cl⁻ is the weakest base and best leaving group, followed by carboxylate, alkoxide, and amide ion. Meanwhile, resonance donation into the carbonyl increases from Cl to O to N, making the carbonyl carbon progressively less electrophilic.",
+        "D": "Acyl chlorides are the most reactive acid derivatives, and amides are less reactive than esters."
+      }
+    },
+    {
+      "id": "cp-d128",
+      "category": "5D",
+      "topic": "Acid Derivatives",
+      "skill": "S3",
+      "difficulty": 4,
+      "stem": "Two mechanisms are proposed for the hydrolysis of ethyl propanoate in aqueous NaOH: (1) hydroxide attacks the carbonyl carbon, breaking the acyl–oxygen bond; or (2) hydroxide attacks the ethyl carbon by SN2, breaking the alkyl–oxygen bond. Which experiment would distinguish these mechanisms?",
+      "options": {
+        "A": "Hydrolyzing ester labeled with ¹⁸O in the ethoxy (C–O–CH₂CH₃) oxygen and determining by mass spectrometry whether the ethanol product contains ¹⁸O",
+        "B": "Determining whether the reaction rate is proportional to [OH⁻]",
+        "C": "Hydrolyzing ester labeled with ¹⁸O in the carbonyl oxygen and determining whether the ethanol product contains ¹⁸O",
+        "D": "Measuring the moles of ethanol produced per mole of ester consumed"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. In mechanism 1 the ethoxy oxygen stays bonded to the ethyl group and leaves as labeled ethanol. In mechanism 2 the bond between that oxygen and the ethyl carbon breaks, so the label stays in the propanoate and the ethanol (whose oxygen comes from hydroxide) is unlabeled.",
+        "B": "Both mechanisms are bimolecular steps involving hydroxide, so both predict a rate proportional to [OH⁻].",
+        "C": "The carbonyl oxygen remains in the propanoate under both mechanisms, so ethanol is unlabeled either way.",
+        "D": "Both mechanisms produce one mole of ethanol per mole of ester."
+      }
+    },
+    {
+      "id": "cp-d129",
+      "category": "5D",
+      "topic": "Polycyclic and Heterocyclic Aromatic Compounds",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "Pyridine is a moderately basic compound, whereas pyrrole is almost non-basic at nitrogen. Which statement best explains this difference?",
+      "options": {
+        "A": "Pyrrole is not aromatic, so its nitrogen lone pair is delocalized into the C=C double bonds.",
+        "B": "The nitrogen of pyridine is sp³ hybridized, so its lone pair has more p character and is more available.",
+        "C": "Pyrrole’s nitrogen is bonded to hydrogen, which makes the nitrogen positively charged.",
+        "D": "Pyrrole’s nitrogen lone pair is part of its aromatic 6π-electron system, so protonating it would destroy aromaticity; pyridine’s lone pair lies in an sp² orbital in the ring plane, outside the π system."
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Pyrrole is aromatic: it is planar, cyclic, fully conjugated, and has 6 π electrons, two of which come from the nitrogen lone pair.",
+        "B": "Pyridine’s nitrogen is sp² hybridized; its lone pair occupies an sp² orbital perpendicular to the π system.",
+        "C": "The N–H bond does not give pyrrole’s nitrogen a formal charge; it is neutral with three bonds and one lone pair.",
+        "D": "Correct. Using pyrrole’s lone pair to bond a proton would remove two electrons from the aromatic sextet, a large energetic penalty. Pyridine’s lone pair is not part of the aromatic system and is free to accept a proton."
+      }
+    },
+    {
+      "id": "cp-d130",
+      "category": "5E",
+      "topic": "Principles of Bioenergetics",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "Given: creatine phosphate + H₂O → creatine + Pᵢ, ΔG°′ = −43.0 kJ/mol; ATP + H₂O → ADP + Pᵢ, ΔG°′ = −30.5 kJ/mol. What is ΔG°′ for creatine phosphate + ADP → creatine + ATP?",
+      "options": {
+        "A": "−73.5 kJ/mol",
+        "B": "−12.5 kJ/mol",
+        "C": "+12.5 kJ/mol",
+        "D": "−43.0 kJ/mol"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This adds the two hydrolysis values without reversing ATP hydrolysis; ATP is being made here, not broken down.",
+        "B": "Correct. Reverse the ATP hydrolysis (ADP + Pᵢ → ATP + H₂O, ΔG°′ = +30.5 kJ/mol) and add it to creatine phosphate hydrolysis: −43.0 + 30.5 = −12.5 kJ/mol. Muscle uses this favorable transfer to regenerate ATP in the first seconds of intense exercise.",
+        "C": "The sign is reversed: creatine phosphate has the higher phosphoryl-transfer potential, so transfer to ADP is favorable.",
+        "D": "This is ΔG°′ for creatine phosphate hydrolysis alone and ignores the energy captured in forming ATP."
+      }
+    },
+    {
+      "id": "cp-d131",
+      "category": "5E",
+      "topic": "Principles of Bioenergetics",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "For the reaction A → B, ΔG°′ = +11.4 kJ/mol. In a cell at 25 °C, the ratio [B]/[A] is maintained at 1.0 × 10⁻³. What is ΔG under these conditions, and in which direction does the reaction proceed? (Use 2.303RT ≈ 5.7 kJ/mol at 25 °C.)",
+      "options": {
+        "A": "+28.5 kJ/mol; the reaction proceeds in reverse",
+        "B": "+11.4 kJ/mol; the reaction proceeds in reverse, because ΔG°′ is positive",
+        "C": "−5.7 kJ/mol; the reaction proceeds forward spontaneously",
+        "D": "−17.1 kJ/mol; the reaction proceeds forward spontaneously"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This uses log Q = +3 instead of −3, a sign error.",
+        "B": "ΔG°′ applies only at standard concentrations; the actual ΔG depends on Q.",
+        "C": "Correct. ΔG = ΔG°′ + 2.303RT log Q = 11.4 + (5.7)(−3) = 11.4 − 17.1 = −5.7 kJ/mol. Keeping product low relative to reactant makes the reaction favorable even though ΔG°′ is positive.",
+        "D": "This is only the 2.303RT log Q term; ΔG°′ must be added to it."
+      }
+    }
+  ]
+}

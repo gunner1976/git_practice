@@ -1,0 +1,95 @@
+import { useState } from 'react';
+import { addEvent, exportJSON, importJSON, sync } from '../lib/store.js';
+import { Card } from '../ui.jsx';
+import { SECTIONS, SECTION_NAMES } from '../lib/bank-core.mjs';
+
+export default function Settings({ derived, bank, flat, auth, sync: syncState }) {
+  const [email, setEmail] = useState('');
+  const [msg, setMsg] = useState('');
+  const [name, setName] = useState(derived.settings.name ?? '');
+  const [link, setLink] = useState(derived.settings.aamcLink ?? '');
+
+  const signIn = async (e) => {
+    e.preventDefault();
+    const { error } = await auth.signIn(email);
+    setMsg(error ? error.message : 'Check your email for a sign-in link. Open it on this device.');
+  };
+  const download = () => {
+    const blob = new Blob([exportJSON()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `mcat-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+  };
+  const upload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try { setMsg(`Imported ${importJSON(await file.text())} new events.`); } catch { setMsg('That file could not be read.'); }
+  };
+
+  return (
+    <div className="stack">
+      <h1 className="page-title">Settings</h1>
+
+      <Card title="Sync between phone and laptop">
+        {!auth.configured ? (
+          <p className="small">Sync isn't set up on this deployment yet, so progress is saved on this device only. Use backup and restore below to move it. Setup steps are in the project README.</p>
+        ) : auth.session ? (
+          <>
+            <p className="small">Signed in as <b>{auth.session.user.email}</b>. Status: {syncState.status}{syncState.lastSync ? `, last synced ${new Date(syncState.lastSync).toLocaleTimeString()}` : ''}.</p>
+            {syncState.error && <p className="warn small">{syncState.error}</p>}
+            <div className="row-actions">
+              <button className="btn" onClick={() => sync()}>Sync now</button>
+              <button className="btn" onClick={() => auth.signOut()}>Sign out</button>
+            </div>
+          </>
+        ) : (
+          <form onSubmit={signIn} className="form">
+            <p className="small">Sign in with the same email on each device. Progress made before signing in is uploaded automatically.</p>
+            <label className="field"><span>Email</span><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+            <button className="btn primary">Email me a sign-in link</button>
+          </form>
+        )}
+        {msg && <p className="small">{msg}</p>}
+      </Card>
+
+      <Card title="Profile">
+        <label className="field"><span>First name (optional)</span>
+          <input value={name} onChange={(e) => setName(e.target.value)} onBlur={() => name !== (derived.settings.name ?? '') && addEvent('setting', { key: 'name', value: name })} />
+        </label>
+        <label className="field"><span>Link to AAMC materials (optional)</span>
+          <input type="url" placeholder="https://…" value={link} onChange={(e) => setLink(e.target.value)} onBlur={() => link !== (derived.settings.aamcLink ?? '') && addEvent('setting', { key: 'aamcLink', value: link })} />
+        </label>
+      </Card>
+
+      <Card title="Backup">
+        <div className="row-actions">
+          <button className="btn" onClick={download}>Download progress</button>
+          <label className="btn">Restore from file<input type="file" accept="application/json" hidden onChange={upload} /></label>
+        </div>
+      </Card>
+
+      <Card title="Question bank">
+        <table className="table">
+          <thead><tr><th>Section</th><th>Questions</th><th>Passages</th><th>Topics covered</th></tr></thead>
+          <tbody>
+            {SECTIONS.map((s) => {
+              const qs = bank.list.filter((q) => q.section === s);
+              const topics = s === 'CARS' ? null : new Set(qs.map((q) => `${q.category}|${q.topic}`)).size;
+              const total = s === 'CARS' ? null : flat.topics.filter((t) => t.section === s).length;
+              return (
+                <tr key={s}>
+                  <td>{SECTION_NAMES[s]}</td>
+                  <td>{qs.length}</td>
+                  <td>{Object.values(bank.passages).filter((p) => p.section === s).length}</td>
+                  <td>{topics == null ? '–' : `${topics}/${total}`}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p className="fine">All passages and questions are original, written to the published MCAT format and content outline. They are not AAMC questions. Use the official AAMC practice exams to check real readiness.</p>
+      </Card>
+    </div>
+  );
+}

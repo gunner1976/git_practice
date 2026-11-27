@@ -1,0 +1,820 @@
+{
+  "section": "PS",
+  "source": "original",
+  "passages": [
+    {
+      "id": "ps-p101",
+      "title": "Framing a Math Test",
+      "body": "Researchers examined whether a brief writing exercise could protect test performance when a negative group stereotype is made salient. Participants were 120 female undergraduates enrolled in introductory calculus, recruited through course announcements and paid for their time. On arrival, each participant gave a saliva sample to establish baseline cortisol.\n\nParticipants were randomly assigned to one of four conditions formed by crossing two factors. Test framing: in the diagnostic condition, participants were told that the test measured mathematical ability and had previously revealed differences between men and women; in the non-diagnostic condition, the same test was described as a problem-solving exercise under development that did not reflect ability. Writing task: before the test, participants in the self-affirmation condition spent 10 minutes writing about the personal value they had rated as most important to them (for example, relationships with family), whereas participants in the control condition wrote about a value they had rated as least important. The researchers hypothesized that affirming a central value would buffer threat by bolstering participants' overall sense of personal worth, rather than their confidence in their mathematical ability.\n\nAll participants then completed the same 20-item set of difficult calculus problems in 20 minutes. A second saliva sample was collected immediately afterward. The same female experimenter, who was unaware of each participant's writing condition, ran all sessions. Every participant was fully debriefed at the end of the session.\n\nTable 1 Mean problems solved (out of 20) and mean change in salivary cortisol from baseline (nmol/L)\n• Diagnostic, control writing: 9.1 solved; +4.0 nmol/L\n• Diagnostic, self-affirmation: 12.4 solved; +1.7 nmol/L\n• Non-diagnostic, control writing: 12.8 solved; +1.3 nmol/L\n• Non-diagnostic, self-affirmation: 13.0 solved; +1.4 nmol/L\n\nThe framing × writing interaction was statistically significant for both measures (p < .01). Within the diagnostic condition, problems solved correlated negatively with cortisol change (r = −.48).",
+      "questions": [
+        {
+          "id": "ps-p101-q1",
+          "category": "8B",
+          "topic": "Processes Related to Stereotypes",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "The low performance in the diagnostic, control-writing condition is best described as an example of:",
+          "options": {
+            "A": "a self-fulfilling prophecy",
+            "B": "in-group favoritism",
+            "C": "stereotype threat",
+            "D": "confirmation bias"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "A self-fulfilling prophecy occurs when another person's expectations change how they treat someone, eliciting the expected behavior. Here no one treated participants differently; the decrement arose from participants' own concern about confirming a group stereotype.",
+            "B": "In-group favoritism is preferential evaluation or treatment of members of one's own group; it does not describe a performance decline.",
+            "C": "Correct. Stereotype threat is the impairment in performance that occurs when people fear confirming a negative stereotype about their group in a domain where that stereotype has been made salient, as the diagnostic framing did.",
+            "D": "Confirmation bias is the tendency to seek or favor information that supports one's existing beliefs; it concerns how information is processed, not a drop in test scores."
+          }
+        },
+        {
+          "id": "ps-p101-q2",
+          "category": "8B",
+          "topic": "Processes Related to Stereotypes",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "Which of the following best describes the design of this study?",
+          "options": {
+            "A": "A quasi-experiment, because every participant was female",
+            "B": "A correlational study, because the key finding is a correlation between cortisol and performance",
+            "C": "A 2 × 2 within-subjects factorial experiment",
+            "D": "A 2 × 2 between-subjects factorial experiment"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "A quasi-experiment compares preexisting groups that are not randomly assigned. Gender was held constant, not used as a grouping variable, and both factors were randomly assigned.",
+            "B": "The correlation (r = −.48) is a secondary analysis. The main comparisons come from two manipulated, randomly assigned variables, which makes the study an experiment.",
+            "C": "In a within-subjects design each participant would experience every condition. Here each participant received only one framing and one writing task.",
+            "D": "Correct. Two independent variables (test framing and writing task), each with two levels, were crossed to form four conditions, and each participant was randomly assigned to exactly one of them."
+          }
+        },
+        {
+          "id": "ps-p101-q3",
+          "category": "8B",
+          "topic": "Processes Related to Stereotypes",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Which conclusion is best supported by Table 1 and the reported statistics?",
+          "options": {
+            "A": "Self-affirmation improves math performance by a similar amount regardless of how the test is framed.",
+            "B": "The effect of the writing task depended on test framing: self-affirmation improved performance mainly when the test was framed as diagnostic.",
+            "C": "The rise in cortisol caused the poor performance in the diagnostic, control-writing condition.",
+            "D": "Women solve fewer calculus problems than men when a test is framed as diagnostic."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Affirmation raised scores by 3.3 problems under diagnostic framing but by only 0.2 under non-diagnostic framing; the significant interaction shows the effect was not uniform.",
+            "B": "Correct. A significant interaction means the effect of one factor differs across levels of the other. Affirmation nearly eliminated the performance gap under diagnostic framing and made little difference otherwise.",
+            "C": "The cortisol–performance link is a correlation within one condition. Cortisol was measured, not manipulated, so it cannot be identified as the cause; anxiety, for example, could drive both.",
+            "D": "No men were tested, so the study cannot compare men and women."
+          }
+        },
+        {
+          "id": "ps-p101-q4",
+          "category": "6C",
+          "topic": "Stress",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The cortisol increase in the diagnostic, control-writing condition most directly reflects activation of:",
+          "options": {
+            "A": "the hypothalamic–pituitary–adrenal axis, in which ACTH stimulates the adrenal cortex",
+            "B": "the sympathetic–adrenal medullary pathway, in which the adrenal medulla releases cortisol",
+            "C": "the parasympathetic nervous system, which promotes rest-and-digest functions",
+            "D": "the posterior pituitary, which releases cortisol directly into the bloodstream"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. In the stress response, the hypothalamus releases CRH, the anterior pituitary releases ACTH, and ACTH stimulates the adrenal cortex to secrete cortisol.",
+            "B": "The sympathetic–adrenal medullary pathway is also activated by stress, but the adrenal medulla releases epinephrine and norepinephrine, not cortisol.",
+            "C": "Parasympathetic activity opposes the stress response and does not raise cortisol.",
+            "D": "The posterior pituitary releases ADH and oxytocin. Cortisol comes from the adrenal cortex under the control of ACTH from the anterior pituitary."
+          }
+        },
+        {
+          "id": "ps-p101-q5",
+          "category": "8A",
+          "topic": "Self-Concept, Self-Identity, and Social Identity",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The researchers' hypothesis about how the writing task protects performance most directly concerns which aspect of the self?",
+          "options": {
+            "A": "Self-efficacy",
+            "B": "Locus of control",
+            "C": "Social identity",
+            "D": "Self-esteem"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Self-efficacy is belief in one's ability to succeed at a specific task. The passage says the affirmation targets overall worth rather than confidence in mathematical ability, and the value written about was unrelated to math.",
+            "B": "Locus of control is the belief about whether outcomes are determined by oneself or by outside forces; the writing task does not address this.",
+            "C": "Social identity is the part of the self-concept derived from group memberships. The affirmation concerned a personal value, not identification with a group, and gender identity was what the threat made salient.",
+            "D": "Correct. Self-esteem is one's overall evaluation of one's own worth. Bolstering a global sense of personal worth is exactly what the researchers proposed the affirmation does."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps-p102",
+      "title": "Neighborhood Resources and Health",
+      "body": "A team of sociologists studied how neighborhood resources relate to health in a mid-sized U.S. city. Using census data, they classified the city's 30 census tracts into three groups by median household income (low, middle, and high; 10 tracts each). For each tract, they calculated the average distance from residences to the nearest full-service grocery store and the number of primary care clinics per 10,000 residents. They combined these measures with tract-level estimates from a citywide health survey of 3,000 randomly selected adults. Because the survey data released to the team were aggregated, all analyses compared tract averages rather than individual respondents.\n\nTable 1 Averages by tract group\n• Low income: grocery distance 2.9 km; 1.2 clinics per 10,000; adult asthma 14%; usual source of care 62%; uninsured 18%\n• Middle income: grocery distance 1.5 km; 2.4 clinics per 10,000; adult asthma 9%; usual source of care 76%; uninsured 11%\n• High income: grocery distance 0.8 km; 3.8 clinics per 10,000; adult asthma 6%; usual source of care 87%; uninsured 5%\n\nAcross all 30 tracts, median household income correlated negatively with asthma prevalence (r = −.61, p < .001). The low-income tracts were also located disproportionately near a highway corridor and an industrial zone.\n\nIn a follow-up phase, the team interviewed 36 residents of low-income tracts, both insured and uninsured. Insured interviewees frequently reported that the nearest clinics were not accepting new patients, that reaching an appointment required several bus transfers, and that clinic hours conflicted with their shift work. Several described using emergency departments for routine problems.\n\nThe team also noted that, compared with the high-income tracts, the low-income tracts had a younger median age and a higher proportion of residents born outside the United States.",
+      "questions": [
+        {
+          "id": "ps-p102-q1",
+          "category": "10A",
+          "topic": "Spatial Inequality",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "The pattern of grocery store access across the tract groups best exemplifies:",
+          "options": {
+            "A": "gentrification",
+            "B": "suburbanization",
+            "C": "food deserts",
+            "D": "urban renewal"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Gentrification is the influx of higher-income residents into a lower-income area, often displacing existing residents; the passage describes no such population change.",
+            "B": "Suburbanization is the movement of population from central cities to surrounding suburbs; it does not describe unequal access to food within a city.",
+            "C": "Correct. Food deserts are areas, typically lower-income, where residents have limited access to affordable, nutritious food such as a full-service grocery store. Low-income tracts were more than three times as far from a grocery store as high-income tracts.",
+            "D": "Urban renewal refers to redevelopment programs that clear and rebuild urban areas; nothing in the passage describes redevelopment."
+          }
+        },
+        {
+          "id": "ps-p102-q2",
+          "category": "10A",
+          "topic": "Health Disparities",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Which conclusion is best supported by the data reported in the passage?",
+          "options": {
+            "A": "Tract income is associated with asthma prevalence, but the data cannot establish what causes the association.",
+            "B": "Living farther from a grocery store causes higher asthma rates.",
+            "C": "Raising a tract's median income would reduce its asthma prevalence.",
+            "D": "The relationship between tract income and asthma is not statistically significant."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The correlation is strong and significant, but the design is observational, and several variables (grocery distance, clinic supply, proximity to a highway and industry, age, nativity) vary together, so no causal conclusion is warranted.",
+            "B": "Grocery distance and asthma both vary with tract income, but co-variation in observational data does not show that one causes the other; air pollution near the highway is one alternative explanation.",
+            "C": "This is a causal prediction about an intervention. A correlation between income and asthma across tracts does not show that changing income would change asthma.",
+            "D": "The correlation has p < .001, well below conventional significance thresholds."
+          }
+        },
+        {
+          "id": "ps-p102-q3",
+          "category": "10A",
+          "topic": "Health Disparities",
+          "skill": "S3",
+          "difficulty": 4,
+          "stem": "After reading Table 1, a city council member concludes that, within every tract, lower-income individuals are more likely to have asthma than higher-income individuals. The main problem with this inference is that it:",
+          "options": {
+            "A": "reflects the Hawthorne effect, because residents knew they were being studied",
+            "B": "relies on a nonrandom sample of city residents",
+            "C": "confuses the reliability of a measure with its validity",
+            "D": "draws conclusions about individuals from data analyzed only at the group level"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The Hawthorne effect is a change in behavior because participants know they are being observed; it does not bear on the logic of moving from tract averages to individuals.",
+            "B": "The survey used 3,000 randomly selected adults, so nonrandom sampling is not the main flaw.",
+            "C": "Reliability (consistency) and validity (accuracy) of measurement are not at issue in this inference.",
+            "D": "Correct. This is the ecological fallacy. The analyses compared tract averages only, so they cannot show how individual income relates to individual asthma risk within a tract."
+          }
+        },
+        {
+          "id": "ps-p102-q4",
+          "category": "10A",
+          "topic": "Healthcare Disparities",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The interview reports from insured residents most strongly suggest that:",
+          "options": {
+            "A": "differences in having a usual source of care between tract groups are fully explained by differences in insurance coverage",
+            "B": "structural barriers such as provider availability, transportation, and clinic hours limit access to care even for people who have insurance",
+            "C": "residents of low-income tracts use emergency departments because they prefer urgent care to continuity with a single provider",
+            "D": "health differences between tract groups arise mainly from individual health behaviors"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The interviews show insured residents still had trouble obtaining care, which argues against insurance alone explaining the gap.",
+            "B": "Correct. Insured residents described clinics closed to new patients, long transit, and incompatible hours: barriers of supply and access that produce healthcare disparities independent of coverage.",
+            "C": "Interviewees described using emergency departments because routine care was hard to reach, not because they preferred it.",
+            "D": "The interviews focus on barriers to obtaining care, not on personal behaviors such as diet or smoking."
+          }
+        },
+        {
+          "id": "ps-p102-q5",
+          "category": "9B",
+          "topic": "Demographic Structure of Society",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "The information in the final paragraph about age and nativity is most relevant to interpreting the study because these characteristics:",
+          "options": {
+            "A": "are potential confounding variables that could contribute to differences in health outcomes between tract groups",
+            "B": "are the independent variables the researchers manipulated",
+            "C": "show that the study was an experiment rather than an observational study",
+            "D": "show that the health survey sample was too small to support any conclusions"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Age and nativity differ across tract groups and can independently affect asthma prevalence, insurance status, and use of care, so they offer alternative explanations for the group differences attributed to income or neighborhood resources.",
+            "B": "The researchers manipulated nothing; age and nativity are characteristics of the tracts' populations that were observed.",
+            "C": "Observed demographic differences between groups are a hallmark of observational research, not evidence of an experiment.",
+            "D": "The demographic differences say nothing about sample size, and 3,000 respondents is a substantial sample."
+          }
+        }
+      ]
+    }
+  ],
+  "discretes": [
+    {
+      "id": "ps-d101",
+      "category": "6A",
+      "topic": "Hearing",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "After years of exposure to loud industrial noise, a worker has damaged hair cells located near the base of the cochlea, close to the oval window. According to place theory, the worker should have the most difficulty detecting:",
+      "options": {
+        "A": "low-frequency sounds",
+        "B": "high-frequency sounds",
+        "C": "the direction from which a sound comes",
+        "D": "quiet sounds of all frequencies equally"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Low frequencies produce maximal displacement near the apex of the basilar membrane, far from the damaged region.",
+        "B": "Correct. Place theory holds that pitch is coded by where the basilar membrane vibrates most. The narrow, stiff base responds best to high frequencies, so damage there impairs high-frequency hearing, a typical pattern in noise-induced hearing loss.",
+        "C": "Sound localization depends on comparing timing and intensity differences between the two ears, processed centrally; localized damage at the cochlear base would not mainly affect it.",
+        "D": "Because frequencies are mapped to locations along the membrane, damage to one region produces frequency-specific loss rather than a uniform loss."
+      }
+    },
+    {
+      "id": "ps-d102",
+      "category": "6A",
+      "topic": "Other Senses",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "With her eyes closed, a person can accurately touch the tip of her nose with her index finger. The sense that most directly allows her to guide her arm is:",
+      "options": {
+        "A": "the vestibular sense",
+        "B": "nociception",
+        "C": "kinesthesia (proprioception)",
+        "D": "the vestibulo-ocular reflex"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The vestibular sense, from the semicircular canals and otolith organs, signals head rotation, linear acceleration, and balance, not the position of the limbs relative to the body.",
+        "B": "Nociception is the detection of potentially harmful stimuli (pain); it does not convey limb position.",
+        "C": "Correct. Kinesthesia, or proprioception, uses receptors in muscles, tendons, and joints to sense body and limb position and movement without vision.",
+        "D": "The vestibulo-ocular reflex stabilizes the eyes during head movement; with the eyes closed it plays no role in guiding the arm."
+      }
+    },
+    {
+      "id": "ps-d103",
+      "category": "6A",
+      "topic": "Perception",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "A writer rereads her own manuscript several times yet repeatedly fails to notice a duplicated word (\"the the\"), which a friend spots on first reading. Her error most likely reflects:",
+      "options": {
+        "A": "top-down processing",
+        "B": "bottom-up processing",
+        "C": "sensory adaptation",
+        "D": "a raised absolute threshold for visual stimuli"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Top-down processing uses knowledge and expectations to interpret input. Because the writer knows what she meant to write, her expectations override the actual text, so she perceives the intended sentence.",
+        "B": "Bottom-up processing builds perception from the raw sensory features; relying on it would make the duplicate word more, not less, likely to be noticed.",
+        "C": "Sensory adaptation is reduced receptor responsiveness to a constant stimulus; it does not explain missing one specific word while reading the rest normally.",
+        "D": "The duplicated word is as visible as every other word she reads, so detection of faint stimuli is not the issue."
+      }
+    },
+    {
+      "id": "ps-d104",
+      "category": "6B",
+      "topic": "Attention",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "While attending closely to one conversation at a party, a man can recall nothing from a nearby conversation except that someone in it mentioned his name. This observation is most difficult to reconcile with:",
+      "options": {
+        "A": "Treisman's attenuation theory",
+        "B": "late-selection theories of attention",
+        "C": "the concept of selective attention",
+        "D": "Broadbent's early-selection filter theory"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Treisman proposed that unattended input is weakened rather than blocked, so highly significant stimuli such as one's own name can still reach awareness; the observation supports her model.",
+        "B": "Late-selection theories hold that all input is processed for meaning before selection, which is consistent with detecting one's name in an unattended stream.",
+        "C": "The man focused on one conversation and ignored the other, which illustrates selective attention rather than contradicting it.",
+        "D": "Correct. Broadbent's filter model holds that unattended input is blocked on the basis of physical features before its meaning is analyzed. Recognizing one's name requires processing meaning, which the strict filter should prevent."
+      }
+    },
+    {
+      "id": "ps-d105",
+      "category": "6B",
+      "topic": "Consciousness",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "An EEG recorded from a sleeping adult shows sleep spindles and K-complexes against a background of theta activity. The person is most likely in:",
+      "options": {
+        "A": "stage N1 sleep",
+        "B": "stage N2 sleep",
+        "C": "stage N3 sleep",
+        "D": "REM sleep"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Stage N1 is light sleep with theta waves but without the spindles and K-complexes that define N2.",
+        "B": "Correct. Sleep spindles and K-complexes are the defining EEG features of stage N2.",
+        "C": "Stage N3 (slow-wave sleep) is dominated by high-amplitude delta waves.",
+        "D": "REM sleep shows low-amplitude, mixed-frequency, wake-like activity with rapid eye movements, not spindles and K-complexes."
+      }
+    },
+    {
+      "id": "ps-d106",
+      "category": "6B",
+      "topic": "Language",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "After a stroke, a patient speaks fluently with normal rhythm, but her sentences contain invented words and convey little meaning, and she has trouble following spoken instructions. She appears unaware of her errors. The damage most likely involves:",
+      "options": {
+        "A": "Broca's area in the left frontal lobe",
+        "B": "the arcuate fasciculus",
+        "C": "Wernicke's area in the left temporal lobe",
+        "D": "the primary motor cortex controlling the mouth and tongue"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Damage to Broca's area produces nonfluent, effortful speech with relatively preserved comprehension, the opposite of this pattern.",
+        "B": "Damage to the arcuate fasciculus causes conduction aphasia: speech is fluent and comprehension is largely intact, but repetition is impaired.",
+        "C": "Correct. Wernicke's aphasia is characterized by fluent but meaningless speech, impaired comprehension, and poor awareness of the deficit.",
+        "D": "Motor cortex damage causes difficulty articulating (dysarthria), not fluent speech that lacks meaning or impaired comprehension."
+      }
+    },
+    {
+      "id": "ps-d107",
+      "category": "6C",
+      "topic": "Stress",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "For a year, a woman has cared for a parent with advanced dementia. Early on she coped by staying vigilant and energized for months, but she now feels depleted and has had repeated infections. In Selye's general adaptation syndrome, she has most likely entered the stage of:",
+      "options": {
+        "A": "alarm",
+        "B": "resistance",
+        "C": "exhaustion",
+        "D": "primary appraisal"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Alarm is the initial reaction to a stressor, with a rapid surge of sympathetic and hormonal activity; it does not describe the outcome after a year.",
+        "B": "Resistance describes the months during which she sustained heightened coping; she has moved beyond it.",
+        "C": "Correct. In the exhaustion stage, prolonged stress depletes the body's resources, and susceptibility to illness, such as repeated infections, increases.",
+        "D": "Primary appraisal belongs to Lazarus's cognitive appraisal theory, not to Selye's general adaptation syndrome."
+      }
+    },
+    {
+      "id": "ps-d108",
+      "category": "7A",
+      "topic": "Biological Bases of Behavior",
+      "skill": "S4",
+      "difficulty": 3,
+      "stem": "In a twin study of a behavioral trait, concordance was 0.64 for monozygotic twins and 0.18 for dizygotic twins, all reared together. Which conclusion is best supported?",
+      "options": {
+        "A": "The trait is determined entirely by genes.",
+        "B": "Genetic factors contribute substantially to the trait, but non-genetic factors also play a role.",
+        "C": "Shared family environment is the main cause of the trait.",
+        "D": "The trait is not heritable, because monozygotic concordance is well below 1.0."
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "If genes alone determined the trait, monozygotic twins, who share essentially all their genes, would show concordance near 1.0 rather than 0.64.",
+        "B": "Correct. Monozygotic twins share about twice as much genetic material as dizygotic twins, and their much higher concordance indicates a substantial genetic contribution. Concordance below 1.0 in genetically identical twins shows that environment also matters.",
+        "C": "Both types of twins were reared together and share family environments to a similar degree, so a large concordance difference points to genes, not shared environment, as the major source.",
+        "D": "Concordance below 1.0 shows the trait is not fully genetic, not that it lacks heritability; the large MZ–DZ gap indicates substantial heritability."
+      }
+    },
+    {
+      "id": "ps-d109",
+      "category": "7A",
+      "topic": "Personality",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "After being sharply criticized by his supervisor, a man says nothing at work but comes home and yells at his teenage son over a minor issue. In psychoanalytic theory, this best exemplifies:",
+      "options": {
+        "A": "projection",
+        "B": "sublimation",
+        "C": "reaction formation",
+        "D": "displacement"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Projection is attributing one's own unacceptable feelings or impulses to someone else, for example claiming that the son is the angry one.",
+        "B": "Sublimation channels unacceptable impulses into socially valued activities, such as working off anger through athletic training.",
+        "C": "Reaction formation is expressing the opposite of one's true feelings, such as being exaggeratedly pleasant to the supervisor.",
+        "D": "Correct. Displacement redirects an impulse from a threatening target (the supervisor) to a safer one (the son)."
+      }
+    },
+    {
+      "id": "ps-d110",
+      "category": "7A",
+      "topic": "Attitudes",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A survey finds that people's general attitudes toward protecting the environment only weakly predict whether they recycle over the following month. Which change to the attitude measure would most likely improve its prediction of recycling?",
+      "options": {
+        "A": "Asking specifically about attitudes toward recycling household waste during the coming month",
+        "B": "Asking about attitudes toward a broad range of social and political issues",
+        "C": "Having respondents state their attitudes aloud in front of a group of peers",
+        "D": "Measuring attitudes one year before recycling behavior is recorded"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Attitudes best predict behavior when the attitude measure matches the behavior in specificity (target, action, and time frame). A specific attitude toward recycling in the coming month corresponds closely to the behavior being predicted.",
+        "B": "A broader measure makes the mismatch between attitude and the specific behavior larger, weakening prediction.",
+        "C": "Public responding invites social desirability bias, so reported attitudes may reflect what peers expect rather than what respondents believe.",
+        "D": "A longer gap allows attitudes and circumstances to change, which generally weakens the attitude–behavior link."
+      }
+    },
+    {
+      "id": "ps-d111",
+      "category": "7B",
+      "topic": "Group Decision-Making Processes",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "Mock jurors who individually lean slightly toward awarding large damages in a civil case recommend an even larger award after deliberating together. This shift is best described as:",
+      "options": {
+        "A": "groupthink",
+        "B": "group polarization",
+        "C": "social loafing",
+        "D": "deindividuation"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Groupthink is faulty decision-making driven by a desire for harmony, with dissent suppressed and alternatives poorly considered. The defining feature here is that discussion intensified an existing shared leaning.",
+        "B": "Correct. Group polarization is the tendency for group discussion to strengthen the initial inclination of the group's members, producing a more extreme position than the average of individual views.",
+        "C": "Social loafing is reduced individual effort in a group when contributions are not identifiable; it concerns effort, not the direction of a decision.",
+        "D": "Deindividuation is a loss of self-awareness and restraint in anonymous groups; it does not describe a deliberating jury's shift in judgment."
+      }
+    },
+    {
+      "id": "ps-d112",
+      "category": "7B",
+      "topic": "Normative and Nonnormative Behavior",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A business owner values financial success, a goal widely endorsed in her society, but lacks legitimate opportunities to achieve it. She begins falsifying invoices to increase her profits. In Merton's strain theory, she exemplifies:",
+      "options": {
+        "A": "conformity",
+        "B": "ritualism",
+        "C": "innovation",
+        "D": "rebellion"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Conformity means accepting both the culturally approved goals and the legitimate means of reaching them.",
+        "B": "Ritualism means abandoning the goal while rigidly following the legitimate means.",
+        "C": "Correct. Innovation means accepting cultural goals but pursuing them through illegitimate means, as she does with fraud.",
+        "D": "Rebellion means rejecting both the goals and the means and substituting new ones; she still pursues the conventional goal of wealth."
+      }
+    },
+    {
+      "id": "ps-d113",
+      "category": "7B",
+      "topic": "Socialization",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "New military recruits surrender their personal belongings, receive identical haircuts and uniforms, and follow a schedule set entirely by their superiors, with the goal of replacing civilian habits with military norms. This process is best described as:",
+      "options": {
+        "A": "primary socialization",
+        "B": "anticipatory socialization",
+        "C": "cultural diffusion",
+        "D": "resocialization within a total institution"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Primary socialization is the initial learning of norms and values in childhood, mainly within the family.",
+        "B": "Anticipatory socialization is adopting the norms of a group one expects to join before joining it; the recruits are already in the institution and are being deliberately remade.",
+        "C": "Cultural diffusion is the spread of cultural elements from one group or society to another.",
+        "D": "Correct. Resocialization is the deliberate replacement of old norms and behaviors with new ones. Goffman described total institutions such as military training as settings that strip away prior identity and control all aspects of daily life."
+      }
+    },
+    {
+      "id": "ps-d114",
+      "category": "7C",
+      "topic": "Habituation and Dishabituation",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A student studying in a library gradually stops noticing the steady hum of the ventilation system. A phone suddenly rings nearby, and immediately afterward she notices the hum again, although the hum itself has not changed. Her renewed response to the hum is an example of:",
+      "options": {
+        "A": "sensitization",
+        "B": "dishabituation",
+        "C": "spontaneous recovery",
+        "D": "sensory adaptation"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Sensitization is an increased response to a stimulus, typically after exposure to an intense or aversive stimulus. It does not specifically describe the restoration of a habituated response by a different, non-aversive stimulus.",
+        "B": "Correct. Dishabituation is the recovery of a habituated response to the original stimulus after a different stimulus is presented.",
+        "C": "Spontaneous recovery is the reappearance of an extinguished conditioned response after a rest period; no conditioning or extinction occurred here.",
+        "D": "Sensory adaptation is a decline in receptor responsiveness to a constant stimulus; it would explain no longer noticing the hum, not noticing it again."
+      }
+    },
+    {
+      "id": "ps-d115",
+      "category": "7C",
+      "topic": "Observational Learning",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "In a study modeled on Bandura's work, children watch an adult act aggressively toward an inflatable doll. For some children the adult is then punished. Those who saw the punishment imitate fewer aggressive acts. Later, when all children are offered a reward for reproducing the model's actions, the groups perform equally well. These results most directly support which idea?",
+      "options": {
+        "A": "Learning through observation can occur without being displayed; consequences to the model affect performance more than acquisition.",
+        "B": "Seeing a model punished prevents children from learning the modeled behavior.",
+        "C": "Aggressive behavior is acquired mainly through reinforcement of one's own actions.",
+        "D": "Children imitate a model only after their own imitation has been directly reinforced."
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Children who saw the model punished had learned the behaviors as well as the others, as the reward condition revealed. Vicarious punishment suppressed performance, not learning, illustrating the learning–performance distinction in social learning theory.",
+        "B": "When rewarded, these children reproduced the behaviors as well as the others, so they had learned them.",
+        "C": "The children acquired the behaviors by watching, without being reinforced for performing them, which is the core of observational learning.",
+        "D": "Children imitated spontaneously before any reward was offered; direct reinforcement was not required."
+      }
+    },
+    {
+      "id": "ps-d116",
+      "category": "7C",
+      "topic": "Theories of Attitude and Behavior Change",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "While half-listening to a podcast during a hectic commute, a man hears an advertisement for a supplement endorsed by a famous athlete. He later buys it, though he cannot recall any of the ad's claims. According to the elaboration likelihood model, he was most likely persuaded through:",
+      "options": {
+        "A": "the central route",
+        "B": "cognitive dissonance",
+        "C": "the peripheral route",
+        "D": "the foot-in-the-door technique"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The central route involves careful evaluation of argument quality and requires motivation and ability to process the message; he was distracted and recalls no arguments.",
+        "B": "Cognitive dissonance involves discomfort from inconsistency between cognitions or between attitudes and behavior; no such conflict is described.",
+        "C": "Correct. Under low motivation or ability to process a message, persuasion depends on superficial cues such as the attractiveness or fame of the source, which is the peripheral route.",
+        "D": "The foot-in-the-door technique gains compliance with a large request by first securing agreement to a small one; there was no prior request."
+      }
+    },
+    {
+      "id": "ps-d117",
+      "category": "7C",
+      "topic": "Theories of Attitude and Behavior Change",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "Volunteers paid a small sum to write an essay supporting a campus policy they initially oppose later report more favorable attitudes toward the policy than volunteers paid a large sum to write the same essay. Festinger's explanation for this result is that:",
+      "options": {
+        "A": "the larger payment reinforced the essay-writing more strongly, producing greater attitude change",
+        "B": "the small payment gave insufficient external justification, so participants reduced the discomfort of acting against their beliefs by changing their attitudes",
+        "C": "participants paid a small amount processed the essay's arguments through the peripheral route",
+        "D": "the large payment made participants feel their freedom was threatened, so they resisted the message"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "A reinforcement account predicts more change with the larger payment, the opposite of what was found.",
+        "B": "Correct. According to cognitive dissonance theory, a large payment explains the counter-attitudinal behavior. With a small payment, the behavior is hard to justify externally, so people reduce dissonance by bringing their attitudes into line with what they did.",
+        "C": "The elaboration likelihood model concerns how people process persuasive messages from others; it does not explain why less payment produced more change.",
+        "D": "This describes reactance, which was not Festinger's account and does not explain why the low-payment group shifted toward the essay's position."
+      }
+    },
+    {
+      "id": "ps-d118",
+      "category": "8A",
+      "topic": "Formation of Identity",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "A 26-year-old has a stable career and a clear sense of her values, but she avoids close relationships for fear of losing her independence and reports feeling lonely. According to Erikson, she is struggling most with:",
+      "options": {
+        "A": "identity vs. role confusion",
+        "B": "generativity vs. stagnation",
+        "C": "industry vs. inferiority",
+        "D": "intimacy vs. isolation"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Identity vs. role confusion is the adolescent crisis of establishing a coherent sense of self; she already has clear values and direction.",
+        "B": "Generativity vs. stagnation belongs to middle adulthood and concerns contributing to future generations through work, parenting, or mentoring.",
+        "C": "Industry vs. inferiority belongs to the school-age years and concerns developing competence.",
+        "D": "Correct. Intimacy vs. isolation is the young-adult crisis of forming close, committed relationships. Failure to resolve it leads to isolation and loneliness."
+      }
+    },
+    {
+      "id": "ps-d119",
+      "category": "8A",
+      "topic": "Formation of Identity",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "Asked whether a man should steal an unaffordable drug to save his dying wife, a participant answers: \"No. If everyone broke the law whenever they thought they had a good reason, society would fall apart.\" This reasoning is most characteristic of which of Kohlberg's stages?",
+      "options": {
+        "A": "Preconventional: obedience and punishment orientation",
+        "B": "Conventional: interpersonal accord (\"good boy/good girl\") orientation",
+        "C": "Conventional: law-and-order (social order maintaining) orientation",
+        "D": "Postconventional: social contract orientation"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "At this stage, reasoning centers on avoiding punishment to oneself (for example, \"he would go to jail\"), not on preserving social order.",
+        "B": "This stage emphasizes gaining approval and being seen as a good person by others, not the function of laws for society.",
+        "C": "Correct. Stage 4 reasoning holds that laws must be upheld to maintain social order, regardless of individual circumstances.",
+        "D": "Social contract reasoning treats laws as agreements that serve the welfare of the people and may be changed or set aside when they fail to protect rights such as life, which typically supports stealing the drug."
+      }
+    },
+    {
+      "id": "ps-d120",
+      "category": "8A",
+      "topic": "Self-Concept, Self-Identity, and Social Identity",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "A student believes that her grades depend mostly on luck and on which teachers she happens to be assigned, so she sees little point in studying harder. Her belief best reflects:",
+      "options": {
+        "A": "an external locus of control",
+        "B": "an internal locus of control",
+        "C": "high self-efficacy",
+        "D": "a strong social identity"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. People with an external locus of control believe outcomes are determined by forces outside themselves, such as luck, chance, or powerful others.",
+        "B": "An internal locus of control is the belief that one's own effort and choices determine outcomes, the opposite of her view.",
+        "C": "High self-efficacy is confidence in one's ability to succeed at a task; her sense that effort is pointless suggests the opposite.",
+        "D": "Social identity is the part of the self-concept based on group memberships; her belief concerns the causes of outcomes, not group identification."
+      }
+    },
+    {
+      "id": "ps-d121",
+      "category": "8B",
+      "topic": "Prejudice and Bias",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "A traveler describes the communal eating practices of his host country as \"primitive\" because they differ from the customs of his home country. His judgment best illustrates:",
+      "options": {
+        "A": "cultural relativism",
+        "B": "ethnocentrism",
+        "C": "xenocentrism",
+        "D": "cultural diffusion"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Cultural relativism is judging a culture's practices by that culture's own standards, the opposite of his stance.",
+        "B": "Correct. Ethnocentrism is evaluating other cultures by the standards of one's own and viewing one's own as superior.",
+        "C": "Xenocentrism is the belief that another culture's practices are superior to one's own.",
+        "D": "Cultural diffusion is the spread of cultural elements between societies; it is not an evaluative judgment."
+      }
+    },
+    {
+      "id": "ps-d122",
+      "category": "8C",
+      "topic": "Elements of Social Interaction",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "A surgeon is scheduled to perform an emergency operation at the same time as her daughter's school graduation, and she feels torn about which obligation to meet. This situation best illustrates:",
+      "options": {
+        "A": "role strain",
+        "B": "role exit",
+        "C": "master status",
+        "D": "role conflict"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Role strain is tension among demands within a single role, such as a surgeon balancing patient load against research duties.",
+        "B": "Role exit is the process of disengaging from a role that has been central to one's identity.",
+        "C": "A master status is the status that dominates how others see a person; it does not describe competing obligations.",
+        "D": "Correct. Role conflict arises when the demands of two or more different roles held by the same person (surgeon and parent) are incompatible."
+      }
+    },
+    {
+      "id": "ps-d123",
+      "category": "8C",
+      "topic": "Self-Presentation and Interacting With Others",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "Servers at a restaurant are courteous and cheerful with diners, but in the kitchen they joke about difficult customers and complain about their shifts. In Goffman's dramaturgical approach, the kitchen behavior represents:",
+      "options": {
+        "A": "back-stage behavior",
+        "B": "front-stage behavior",
+        "C": "a display rule",
+        "D": "deindividuation"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. The back stage is where people relax the performance they give to an audience and can drop the impression they maintain in public, as servers do in the kitchen.",
+        "B": "Front-stage behavior is the performance given before an audience, here the servers' courtesy toward diners.",
+        "C": "Display rules are cultural norms about when and how emotions should be expressed; they better describe the required cheerfulness in the dining room than the relaxed kitchen talk.",
+        "D": "Deindividuation is a loss of self-awareness in anonymous crowds; joking among coworkers is not anonymous."
+      }
+    },
+    {
+      "id": "ps-d124",
+      "category": "8C",
+      "topic": "Social Behavior",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "In Ainsworth's Strange Situation procedure, an infant shows little distress when the caregiver leaves the room and, when the caregiver returns, looks away and does not seek contact. This pattern is classified as:",
+      "options": {
+        "A": "secure attachment",
+        "B": "ambivalent (resistant) attachment",
+        "C": "avoidant attachment",
+        "D": "disorganized attachment"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Securely attached infants are typically distressed by separation and seek and are comforted by the caregiver on return.",
+        "B": "Ambivalent infants are very distressed by separation and both seek and resist contact when the caregiver returns.",
+        "C": "Correct. Avoidant infants show little distress at separation and avoid or ignore the caregiver at reunion.",
+        "D": "Disorganized infants show inconsistent, contradictory, or confused behavior, such as freezing or approaching while looking away; the pattern described is consistent avoidance."
+      }
+    },
+    {
+      "id": "ps-d125",
+      "category": "8C",
+      "topic": "Discrimination",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A fire department requires all applicants to be at least 5 feet 10 inches tall, although height has not been shown to predict job performance. Hiring managers apply the rule uniformly and hold no personal bias, yet far fewer women than men are hired. This is best described as:",
+      "options": {
+        "A": "individual discrimination",
+        "B": "institutional discrimination",
+        "C": "prejudice",
+        "D": "stereotype threat"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Individual discrimination is unequal treatment by a particular person acting on bias; the managers apply the rule uniformly and hold no bias.",
+        "B": "Correct. Institutional discrimination is unequal treatment built into the policies and practices of an organization, which can disadvantage a group even when no individual intends harm.",
+        "C": "Prejudice is a negative attitude or feeling toward a group; the scenario specifies the absence of personal bias.",
+        "D": "Stereotype threat is a performance decline from fear of confirming a stereotype; applicants are excluded by a rule, not by their performance."
+      }
+    },
+    {
+      "id": "ps-d126",
+      "category": "9A",
+      "topic": "Social Institutions",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "In addition to reading and arithmetic, elementary schools teach children to be punctual, to wait their turn, and to obey authority, even though these lessons are not part of the formal curriculum. Sociologists call this:",
+      "options": {
+        "A": "teacher expectancy",
+        "B": "credentialism",
+        "C": "educational segregation",
+        "D": "the hidden curriculum"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Teacher expectancy is the effect of teachers' expectations on students' performance, a form of self-fulfilling prophecy.",
+        "B": "Credentialism is the growing emphasis on formal degrees and certificates as requirements for jobs and status.",
+        "C": "Educational segregation is the separation of students into different schools or tracks by race, class, or other characteristics.",
+        "D": "Correct. The hidden curriculum consists of the unofficial norms, values, and behaviors that schools transmit alongside formal academic content."
+      }
+    },
+    {
+      "id": "ps-d127",
+      "category": "9A",
+      "topic": "Culture",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "Affordable at-home genetic testing became widely available years before laws and social norms about the privacy of genetic information developed. This gap best exemplifies:",
+      "options": {
+        "A": "cultural lag",
+        "B": "culture shock",
+        "C": "cultural diffusion",
+        "D": "assimilation"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Cultural lag, a concept introduced by William Ogburn, is the delay between change in material culture (such as technology) and the adjustment of nonmaterial culture (norms, values, and laws).",
+        "B": "Culture shock is the disorientation a person feels on encountering an unfamiliar culture.",
+        "C": "Cultural diffusion is the spread of cultural elements from one society to another; the scenario concerns a mismatch within one society.",
+        "D": "Assimilation is the process by which a minority group adopts the culture of the dominant group."
+      }
+    },
+    {
+      "id": "ps-d128",
+      "category": "9B",
+      "topic": "Demographic Structure of Society",
+      "skill": "S4",
+      "difficulty": 3,
+      "stem": "A country has 24 million residents aged 0–14, 60 million aged 15–64, and 12 million aged 65 and older. Its total dependency ratio (dependents per 100 working-age people) is closest to:",
+      "options": {
+        "A": "20",
+        "B": "40",
+        "C": "60",
+        "D": "167"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This counts only the older population (12/60 × 100), which is the old-age dependency ratio.",
+        "B": "This counts only children (24/60 × 100), which is the youth dependency ratio.",
+        "C": "Correct. The total dependency ratio is (people aged 0–14 + people aged 65+) / people aged 15–64 × 100 = (24 + 12) / 60 × 100 = 60.",
+        "D": "This inverts the ratio (60/36 × 100), dividing working-age people by dependents."
+      }
+    }
+  ]
+}

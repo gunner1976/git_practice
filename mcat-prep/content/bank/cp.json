@@ -1,0 +1,351 @@
+{
+  "section": "CP",
+  "source": "original",
+  "passages": [
+    {
+      "id": "cp-p001",
+      "title": "Blood Flow Through a Narrowed Artery",
+      "body": "Atherosclerotic plaque can narrow an artery, a condition called stenosis. Clinicians assess stenosis by measuring how blood velocity and pressure change across the narrowed segment.\n\nFor a simplified model, blood is treated as an incompressible fluid in steady flow. Conservation of mass requires that the volume flow rate Q = Av be the same at every cross-section, where A is the cross-sectional area and v is the average flow speed. If viscous losses across a short segment are neglected, Bernoulli's equation relates pressure and speed along the flow:\n\nP + ½ρv² + ρgh = constant\n\nOver longer segments, viscosity cannot be neglected. For laminar flow through a rigid tube of radius r and length L, Poiseuille's law gives Q = πr⁴ΔP / (8ηL), where ΔP is the pressure difference between the ends and η is the fluid's viscosity.\n\nFlow speed is measured with Doppler ultrasound. A probe emits sound of a known frequency, which reflects off moving red blood cells. The difference between the emitted and received frequencies is proportional to the speed of the cells along the direction of the beam.\n\nIn one patient, a horizontal artery segment narrows from a radius of 4.0 mm to a radius of 2.0 mm at the stenosis.",
+      "questions": [
+        {
+          "id": "cp-p001-q1",
+          "category": "4B",
+          "topic": "Fluids",
+          "skill": "S2",
+          "difficulty": 2,
+          "stem": "If blood flows at 0.30 m/s in the unobstructed part of the artery, what is its speed in the stenosis?",
+          "options": {
+            "A": "0.60 m/s",
+            "B": "0.90 m/s",
+            "C": "1.2 m/s",
+            "D": "4.8 m/s"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "This assumes speed scales with radius; it scales with area, which goes as r².",
+            "B": "No simple scaling of the radius gives a factor of 3.",
+            "C": "Correct. Halving the radius reduces the area to one quarter. From A₁v₁ = A₂v₂, v₂ = 4 × 0.30 = 1.2 m/s.",
+            "D": "This applies the r⁴ dependence from Poiseuille's law, which governs the flow rate–pressure relationship, not continuity."
+          }
+        },
+        {
+          "id": "cp-p001-q2",
+          "category": "4B",
+          "topic": "Fluids",
+          "skill": "S2",
+          "difficulty": 2,
+          "stem": "According to the Bernoulli model, how does the blood pressure in the stenosis compare with the pressure in the unobstructed segment?",
+          "options": {
+            "A": "It is lower, because the blood's kinetic energy per unit volume is greater.",
+            "B": "It is higher, because the same volume of blood is forced through a smaller opening.",
+            "C": "It is the same, because the segment is horizontal.",
+            "D": "It is lower, because the blood's gravitational potential energy is greater."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. With h constant, P + ½ρv² is constant; v increases in the stenosis, so P decreases.",
+            "B": "This is a common intuition, but in a horizontal tube Bernoulli's equation requires pressure to fall where speed rises.",
+            "C": "Horizontal orientation removes the ρgh term but not the speed term.",
+            "D": "The segment is horizontal, so gravitational potential energy does not change."
+          }
+        },
+        {
+          "id": "cp-p001-q3",
+          "category": "4B",
+          "topic": "Fluids",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "Suppose disease narrowed an entire artery uniformly to half its original radius, and the pressure difference across it stayed the same. By what factor would the volume flow rate change, according to Poiseuille's law?",
+          "options": {
+            "A": "1/2",
+            "B": "1/4",
+            "C": "1/8",
+            "D": "1/16"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "This assumes Q is proportional to r.",
+            "B": "This assumes Q is proportional to r², as cross-sectional area is.",
+            "C": "This assumes Q is proportional to r³.",
+            "D": "Correct. Q ∝ r⁴, so halving r multiplies Q by (1/2)⁴ = 1/16."
+          }
+        },
+        {
+          "id": "cp-p001-q4",
+          "category": "4D",
+          "topic": "Sound",
+          "skill": "S2",
+          "difficulty": 2,
+          "stem": "A Doppler probe is aimed so that blood in the vessel flows directly away from it. Compared with the emitted frequency, the frequency of the reflected sound received by the probe is:",
+          "options": {
+            "A": "higher, and the shift increases with flow speed.",
+            "B": "lower, and the shift increases with flow speed.",
+            "C": "lower, and the shift is independent of flow speed.",
+            "D": "unchanged, because the probe is stationary."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "A higher frequency occurs when the reflector moves toward the source.",
+            "B": "Correct. A reflector moving away lowers the received frequency, and the passage states that the shift is proportional to speed.",
+            "C": "The passage says the shift is proportional to speed.",
+            "D": "The moving red blood cells produce a Doppler shift even though the probe is stationary."
+          }
+        }
+      ]
+    }
+  ],
+  "discretes": [
+    {
+      "id": "cp-d001",
+      "category": "4A",
+      "topic": "Translational Motion",
+      "skill": "S2",
+      "difficulty": 1,
+      "stem": "A ball is dropped from rest from a height of 20 m. Ignoring air resistance and taking g = 10 m/s², how long does it take to reach the ground?",
+      "options": {
+        "A": "1.0 s",
+        "B": "2.0 s",
+        "C": "4.0 s",
+        "D": "20 s"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "In 1.0 s the ball falls only ½(10)(1)² = 5 m.",
+        "B": "Correct. h = ½gt², so t = √(2h/g) = √(40/10) = 2.0 s.",
+        "C": "This forgets the square root: 2h/g = 4, but t is its square root.",
+        "D": "This treats the 20 m height as if it were the time; the fall time comes from h = ½gt²."
+      }
+    },
+    {
+      "id": "cp-d002",
+      "category": "4A",
+      "topic": "Energy of Point Object Systems",
+      "skill": "S2",
+      "difficulty": 1,
+      "stem": "A 2.0 kg box is lifted at constant speed from the floor to a shelf 3.0 m high. How much gravitational potential energy does it gain? (g = 10 m/s²)",
+      "options": {
+        "A": "6.0 J",
+        "B": "15 J",
+        "C": "30 J",
+        "D": "60 J"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "This multiplies mass by height and omits g.",
+        "B": "This divides rather than multiplies.",
+        "C": "This uses half the correct value, as if applying ½mv².",
+        "D": "Correct. ΔU = mgh = 2.0 × 10 × 3.0 = 60 J."
+      }
+    },
+    {
+      "id": "cp-d003",
+      "category": "4C",
+      "topic": "Circuit Elements",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "Two 6.0 Ω resistors are connected in parallel across an ideal 12 V battery. What current does the battery supply?",
+      "options": {
+        "A": "1.0 A",
+        "B": "2.0 A",
+        "C": "4.0 A",
+        "D": "8.0 A"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This uses the series resistance of 12 Ω.",
+        "B": "This is the current through only one of the two resistors.",
+        "C": "Correct. Equal resistors in parallel give R = 6.0/2 = 3.0 Ω, so I = V/R = 12/3.0 = 4.0 A.",
+        "D": "This would require an equivalent resistance of 1.5 Ω."
+      }
+    },
+    {
+      "id": "cp-d004",
+      "category": "4D",
+      "topic": "Geometrical Optics",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "An object is placed 30 cm from a converging lens with a focal length of 10 cm. The image is:",
+      "options": {
+        "A": "real, inverted, 15 cm from the lens on the opposite side",
+        "B": "virtual, upright, 15 cm from the lens on the same side",
+        "C": "real, upright, 7.5 cm from the lens on the opposite side",
+        "D": "virtual, inverted, 30 cm from the lens on the same side"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. 1/dᵢ = 1/f − 1/dₒ = 1/10 − 1/30 = 2/30, so dᵢ = +15 cm. A positive image distance for a lens means a real, inverted image on the far side (magnification −0.5).",
+        "B": "A converging lens forms a virtual image only when the object is inside the focal length.",
+        "C": "Real images from a single lens are inverted, and 7.5 cm comes from adding the reciprocals instead of subtracting.",
+        "D": "Single-lens virtual images are upright, and the distance is wrong."
+      }
+    },
+    {
+      "id": "cp-d005",
+      "category": "4E",
+      "topic": "Atomic Nucleus",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "Uranium-238 (Z = 92) undergoes alpha decay. The daughter nucleus is:",
+      "options": {
+        "A": "thorium-234 (Z = 90)",
+        "B": "protactinium-234 (Z = 91)",
+        "C": "uranium-234 (Z = 92)",
+        "D": "plutonium-242 (Z = 94)"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. An alpha particle carries away 2 protons and 2 neutrons, so A falls by 4 and Z falls by 2: ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He.",
+        "B": "Z = 91 would follow from beta-minus decay of thorium-234, a later step in the chain.",
+        "C": "Alpha decay changes the element because Z decreases.",
+        "D": "This adds an alpha particle instead of removing one."
+      }
+    },
+    {
+      "id": "cp-d006",
+      "category": "4E",
+      "topic": "The Periodic Table: Variations of Chemical Properties With Group and Row",
+      "skill": "S1",
+      "difficulty": 1,
+      "stem": "Which of the following atoms has the highest first ionization energy?",
+      "options": {
+        "A": "Sodium",
+        "B": "Carbon",
+        "C": "Oxygen",
+        "D": "Fluorine"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Sodium loses its single 3s electron easily; it has the lowest value here.",
+        "B": "Ionization energy rises across period 2, and carbon is to the left of oxygen and fluorine.",
+        "C": "Oxygen is below fluorine (and slightly below nitrogen, because of electron pairing in a 2p orbital).",
+        "D": "Correct. Fluorine has the greatest effective nuclear charge of these period 2 atoms and holds its electrons most tightly."
+      }
+    },
+    {
+      "id": "cp-d007",
+      "category": "5A",
+      "topic": "Acid-Base Equilibria",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "A buffer contains 0.10 M acetic acid (pKa = 4.76) and 1.0 M sodium acetate. What is its pH?",
+      "options": {
+        "A": "3.76",
+        "B": "4.76",
+        "C": "5.76",
+        "D": "6.76"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This inverts the ratio, using [HA]/[A⁻].",
+        "B": "pH equals pKa only when [A⁻] = [HA].",
+        "C": "Correct. Henderson–Hasselbalch: pH = pKa + log([A⁻]/[HA]) = 4.76 + log(10) = 5.76.",
+        "D": "This corresponds to a 100:1 ratio."
+      }
+    },
+    {
+      "id": "cp-d008",
+      "category": "5B",
+      "topic": "Liquid Phase: Intermolecular Forces",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "Which compound has the highest boiling point?",
+      "options": {
+        "A": "Ethanol (CH₃CH₂OH, 46 g/mol)",
+        "B": "Dimethyl ether (CH₃OCH₃, 46 g/mol)",
+        "C": "Propane (C₃H₈, 44 g/mol)",
+        "D": "Chloromethane (CH₃Cl, 50 g/mol)"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Ethanol's O–H group allows intermolecular hydrogen bonding, by far the strongest attraction among these similar-mass molecules (bp ≈ 78 °C).",
+        "B": "Dimethyl ether is polar but has no O–H bond, so it cannot hydrogen bond with itself.",
+        "C": "Propane has only London dispersion forces.",
+        "D": "Chloromethane has dipole–dipole forces but no hydrogen bonding; its slightly greater mass does not compensate."
+      }
+    },
+    {
+      "id": "cp-d009",
+      "category": "5C",
+      "topic": "Separations and Purifications",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "A diethyl ether solution contains benzoic acid and naphthalene. It is shaken with aqueous sodium bicarbonate, and the layers are separated. Where does each compound end up?",
+      "options": {
+        "A": "Both remain in the ether layer.",
+        "B": "Benzoic acid moves to the aqueous layer as benzoate; naphthalene stays in the ether layer.",
+        "C": "Naphthalene moves to the aqueous layer; benzoic acid stays in the ether layer.",
+        "D": "Both move to the aqueous layer."
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Bicarbonate is basic enough to deprotonate a carboxylic acid (pKa ≈ 4.2).",
+        "B": "Correct. Deprotonation forms the water-soluble benzoate ion, while neutral, nonpolar naphthalene remains in the organic layer.",
+        "C": "Naphthalene has no acidic proton and is insoluble in water.",
+        "D": "Naphthalene cannot be converted to an ionic form by bicarbonate."
+      }
+    },
+    {
+      "id": "cp-d010",
+      "category": "5D",
+      "topic": "Aldehydes and Ketones",
+      "skill": "S1",
+      "difficulty": 2,
+      "stem": "Aldehydes are generally more reactive than ketones toward nucleophilic addition because aldehydes:",
+      "options": {
+        "A": "have a less electrophilic carbonyl carbon",
+        "B": "have less steric hindrance and less electron donation to the carbonyl carbon",
+        "C": "form stronger hydrogen bonds with the nucleophile",
+        "D": "contain an acidic O–H group"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The reverse is true: the aldehyde carbonyl carbon is more electrophilic.",
+        "B": "Correct. An aldehyde has one alkyl group and a small hydrogen; a ketone's two alkyl groups both crowd the carbonyl and donate electron density, reducing its partial positive charge.",
+        "C": "Hydrogen bonding is not the reason for the reactivity difference.",
+        "D": "Aldehydes do not contain an O–H group."
+      }
+    },
+    {
+      "id": "cp-d011",
+      "category": "5E",
+      "topic": "Energy Changes in Chemical Reactions: Thermochemistry, Thermodynamics",
+      "skill": "S2",
+      "difficulty": 2,
+      "stem": "A reaction has ΔH < 0 and ΔS < 0. Under which conditions is it spontaneous?",
+      "options": {
+        "A": "At all temperatures",
+        "B": "At no temperature",
+        "C": "Only at sufficiently high temperatures",
+        "D": "Only at sufficiently low temperatures"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "This requires ΔH < 0 and ΔS > 0.",
+        "B": "This requires ΔH > 0 and ΔS < 0.",
+        "C": "This applies when ΔH > 0 and ΔS > 0.",
+        "D": "Correct. ΔG = ΔH − TΔS. With ΔS negative, −TΔS is positive and grows with T, so ΔG is negative only while T is small enough for ΔH to dominate."
+      }
+    },
+    {
+      "id": "cp-d012",
+      "category": "5E",
+      "topic": "Rate Processes in Chemical Reactions: Kinetics and Equilibrium",
+      "skill": "S1",
+      "difficulty": 1,
+      "stem": "Adding a catalyst to a reversible reaction at equilibrium:",
+      "options": {
+        "A": "shifts the equilibrium toward products",
+        "B": "increases the equilibrium constant",
+        "C": "increases the rates of the forward and reverse reactions by the same factor",
+        "D": "makes ΔG more negative"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "A catalyst does not change equilibrium composition.",
+        "B": "K depends only on ΔG° and temperature, which a catalyst does not change.",
+        "C": "Correct. Lowering the activation energy speeds both directions equally, so equilibrium is reached faster but is not moved.",
+        "D": "ΔG is a state function, independent of the reaction pathway."
+      }
+    }
+  ]
+}
