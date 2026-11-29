@@ -16,7 +16,6 @@ export default function Plan({ derived, flat, go }) {
 
   return (
     <div className="stack">
-      <h1 className="page-title">Study plan</h1>
       <Card>
         {hasImported && (
           <div className="seg" role="tablist" aria-label="Which plan to follow">

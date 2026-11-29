@@ -12,7 +12,6 @@ export default function Errors({ derived, bank, start, go }) {
 
   return (
     <div className="stack">
-      <h1 className="page-title">Error log</h1>
       <p className="muted small">Every question you've missed stays here until you get it right twice in a row on re-tests.</p>
       <div className="seg">
         {['ALL', ...SECTIONS].map((s) => (

@@ -36,7 +36,12 @@ export function QuestionReview({ q, bank, chosen, seconds, note, showPassage = f
           </li>
         ))}
       </ul>
-      {go && <button className="btn small ask-tutor" onClick={() => go('tutor', q.id)}>Ask the tutor about this</button>}
+      {go && (
+        <div className="row-actions">
+          {q.category && <button className="btn small" onClick={() => go('lesson', `L-${q.category}:see`)}>See it visually</button>}
+          <button className="btn small" onClick={() => go('tutor', q.id)}>Ask the tutor about this</button>
+        </div>
+      )}
       <label className="note">
         <span>Why I missed it / what to remember</span>
         <textarea value={draft} rows={2} onChange={(e) => setDraft(e.target.value)} onBlur={() => draft !== (note ?? '') && addEvent('note', { qid: q.id, text: draft })} placeholder="e.g. picked an answer that was true but didn't answer the question" />

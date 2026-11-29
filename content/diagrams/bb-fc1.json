@@ -1,0 +1,332 @@
+{
+  "section": "BB",
+  "diagrams": [
+    {
+      "id": "D-1A-1",
+      "category": "1A",
+      "title": "Enzymes speed reactions by lowering the barrier, not by changing ΔG",
+      "cols": 3,
+      "rows": 4,
+      "nodes": [
+        { "id": "enz", "label": "Enzyme", "sub": "active site pocket", "col": 1, "row": 0, "kind": "structure", "detail": "A protein catalyst. Its active site is a pocket whose side chains are arranged to bind one substrate and stabilize its transition state." },
+        { "id": "cof", "label": "Cofactor / coenzyme", "sub": "metal ion or vitamin-derived", "col": 2, "row": 0, "kind": "input", "detail": "Cofactors are inorganic helpers such as Zn²⁺ or Mg²⁺; coenzymes are small organic helpers, many made from vitamins, like NAD⁺ from niacin. Enzyme without its helper = apoenzyme; with it = holoenzyme." },
+        { "id": "sub", "label": "Substrate", "sub": "the reactant", "col": 0, "row": 1, "kind": "input", "detail": "The molecule the enzyme acts on. When all active sites are filled with substrate, the enzyme is saturated and the rate is at Vmax." },
+        { "id": "es", "label": "ES complex", "sub": "induced fit", "col": 1, "row": 1, "kind": "step", "detail": "Substrate binds the active site, and the site shifts shape to hug it (induced fit). The older lock-and-key model pictured a rigid, perfect fit." },
+        { "id": "ea", "label": "Activation energy", "sub": "the hill gets lower", "col": 0, "row": 2, "kind": "decision", "detail": "The energy hill reactants must climb. A lower hill means more molecules get over it each second, so the rate rises. ΔG and Keq stay exactly the same." },
+        { "id": "ts", "label": "Transition state", "sub": "stabilized by the enzyme", "col": 1, "row": 2, "kind": "step", "detail": "The high-energy, unstable arrangement between reactant and product. By binding it tightly and stabilizing it, the enzyme lowers the energy needed to reach it." },
+        { "id": "free", "label": "Enzyme released", "sub": "unchanged, reusable", "col": 2, "row": 2, "kind": "structure", "detail": "The enzyme leaves the reaction exactly as it entered, ready for another substrate. kcat (turnover number) counts how many substrates one saturated enzyme converts per second." },
+        { "id": "prod", "label": "Products", "sub": "same as uncatalyzed", "col": 1, "row": 3, "kind": "output", "detail": "The products and the equilibrium mix are identical to the uncatalyzed reaction. The enzyme speeds forward and reverse reactions equally, so equilibrium is reached sooner." }
+      ],
+      "edges": [
+        { "from": "cof", "to": "enz", "label": "activates" },
+        { "from": "enz", "to": "es" },
+        { "from": "sub", "to": "es", "label": "binds" },
+        { "from": "es", "to": "ts" },
+        { "from": "ts", "to": "ea", "label": "lowers" },
+        { "from": "ts", "to": "free", "label": "lets go" },
+        { "from": "ts", "to": "prod", "label": "forms" }
+      ],
+      "steps": [
+        { "title": "Start here", "text": "Meet the catalyst. An enzyme is a protein with an active site, a pocket shaped for one substrate. Many enzymes only work once a helper is attached: a metal ion cofactor or a vitamin-derived coenzyme.", "show": ["enz", "cof"] },
+        { "title": "Binding by induced fit", "text": "The substrate enters the active site to form the enzyme–substrate complex. The site shifts shape as it binds, hugging the substrate. This is induced fit, the more accurate update of lock and key.", "show": ["sub", "enz", "es"] },
+        { "title": "Lowering the hill", "text": "Inside the complex, the enzyme stabilizes the transition state, the unstable peak between reactant and product. That lowers the activation energy, so far more molecules react each second.", "show": ["es", "ts", "ea"] },
+        { "title": "Release and reuse", "text": "Products leave and the enzyme comes out unchanged, ready for the next substrate. The products are the same ones the slow, uncatalyzed reaction would have made.", "show": ["ts", "prod", "free"] },
+        { "title": "Key takeaway", "text": "Enzymes change the speed, never the destination. They lower activation energy but do not change ΔG or the equilibrium constant, and they cannot make an unfavorable reaction favorable. Think tunnel through a mountain: same destination, faster arrival.", "show": ["ea", "ts", "prod", "free"] }
+      ]
+    },
+    {
+      "id": "D-1A-2",
+      "category": "1A",
+      "title": "Where an inhibitor binds decides what happens to Km and Vmax",
+      "cols": 3,
+      "rows": 4,
+      "nodes": [
+        { "id": "inh", "label": "Reversible inhibitor", "sub": "binds, then lets go", "col": 1, "row": 0, "kind": "input", "detail": "Binds by weak, non-covalent forces and can come off again. Sort it with two questions: where does it bind, and what happens to Km and Vmax?" },
+        { "id": "irr", "label": "Irreversible inhibitor", "sub": "often a covalent bond", "col": 2, "row": 0, "kind": "input", "detail": "Permanently disables the enzyme. Aspirin covalently modifies cyclooxygenase, so one dose affects platelets for days, until new platelets are made." },
+        { "id": "where", "label": "Where does it bind?", "sub": "E, ES, or both", "col": 1, "row": 1, "kind": "decision", "detail": "The binding target decides the kinetics: the active site of free enzyme (competitive), an allosteric site on E and ES alike (noncompetitive), or only the ES complex (uncompetitive)." },
+        { "id": "dead", "label": "Enzyme lost for good", "sub": "cell must make new enzyme", "col": 2, "row": 1, "kind": "output", "detail": "Adding substrate cannot rescue it. Activity returns only when the cell synthesizes fresh enzyme molecules." },
+        { "id": "comp", "label": "Competitive", "sub": "active site of free E", "col": 0, "row": 2, "kind": "step", "detail": "Looks like the substrate and competes for the active site. Like musical chairs: flood the room with your own players (substrate) and you win the seats back." },
+        { "id": "non", "label": "Noncompetitive", "sub": "allosteric site, E or ES", "col": 1, "row": 2, "kind": "step", "detail": "Binds away from the active site, to free enzyme and ES equally well. It effectively removes enzyme from service. Mixed inhibitors also bind either form but prefer one; Vmax drops and Km can rise or fall." },
+        { "id": "unc", "label": "Uncompetitive", "sub": "ES complex only", "col": 2, "row": 2, "kind": "step", "detail": "Binds only after substrate is in place, locking substrate in the complex. That makes the enzyme look like it holds substrate more tightly." },
+        { "id": "compR", "label": "Km ↑ · Vmax same", "sub": "beaten by more substrate", "col": 0, "row": 3, "kind": "output", "detail": "You need more substrate to reach half speed, so apparent Km rises. With enough substrate the substrate wins every site, so Vmax is unchanged." },
+        { "id": "nonR", "label": "Km same · Vmax ↓", "sub": "substrate can't push it off", "col": 1, "row": 3, "kind": "output", "detail": "Fewer working enzymes means a lower Vmax. The enzymes still working bind substrate normally, so Km is unchanged." },
+        { "id": "uncR", "label": "Km ↓ · Vmax ↓", "sub": "both drop", "col": 2, "row": 3, "kind": "output", "detail": "Pulling ES out of the reaction lowers Vmax, and trapping substrate in the complex lowers apparent Km (higher apparent affinity)." }
+      ],
+      "edges": [
+        { "from": "inh", "to": "where" },
+        { "from": "irr", "to": "dead", "label": "permanent" },
+        { "from": "where", "to": "comp", "label": "active site" },
+        { "from": "where", "to": "non", "label": "E or ES" },
+        { "from": "where", "to": "unc", "label": "ES only" },
+        { "from": "comp", "to": "compR" },
+        { "from": "non", "to": "nonR" },
+        { "from": "unc", "to": "uncR" }
+      ],
+      "steps": [
+        { "title": "Start here", "text": "A reversible inhibitor binds and lets go. To classify one, ask a single question first: where does it bind? The answer predicts what happens to Km, the affinity measure, and Vmax, the top speed.", "show": ["inh", "where"] },
+        { "title": "Competitive", "text": "It mimics the substrate and fights for the active site. More substrate wins the sites back, so Vmax is unchanged, but you need more substrate to reach half speed, so Km goes up.", "show": ["where", "comp", "compR"] },
+        { "title": "Noncompetitive", "text": "It binds an allosteric site on the free enzyme and the ES complex equally. Substrate can't push it off, so Vmax falls, but the enzymes still working have normal affinity, so Km stays the same. Mixed inhibitors prefer one form: Vmax falls, Km shifts.", "show": ["where", "non", "nonR"] },
+        { "title": "Uncompetitive", "text": "It binds only the ES complex, after substrate is already in. That traps substrate inside, lowering both Vmax and Km.", "show": ["where", "unc", "uncR"] },
+        { "title": "Key takeaway", "text": "Competitive raises Km and leaves Vmax alone; noncompetitive lowers Vmax and leaves Km alone; uncompetitive lowers both. Irreversible inhibitors, like aspirin on cyclooxygenase, are different: the enzyme is gone until the cell makes more.", "show": ["compR", "nonR", "uncR", "irr", "dead"] }
+      ]
+    },
+    {
+      "id": "D-1B-1",
+      "category": "1B",
+      "title": "DNA is copied, transcribed, edited in the nucleus, then translated",
+      "cols": 3,
+      "rows": 6,
+      "nodes": [
+        { "id": "dna", "label": "DNA", "sub": "antiparallel double helix", "col": 0, "row": 0, "kind": "structure", "detail": "Two antiparallel strands of nucleotides. A pairs with T by two hydrogen bonds, G with C by three, so GC-rich DNA melts at a higher temperature." },
+        { "id": "repl", "label": "Replication", "sub": "5′→3′ only; needs a primer", "col": 1, "row": 0, "kind": "step", "detail": "Helicase unwinds, primase lays an RNA primer, and DNA polymerase adds only to a 3′ end. The leading strand is continuous; the lagging strand is made in Okazaki fragments that ligase seals." },
+        { "id": "copies", "label": "Two DNA helices", "sub": "semiconservative", "col": 2, "row": 0, "kind": "output", "detail": "Each new helix keeps one old strand and gains one new strand. Polymerase proofreads 3′→5′, and mismatch repair catches what slips past." },
+        { "id": "txn", "label": "Transcription", "sub": "RNA pol II, no primer", "col": 0, "row": 1, "kind": "step", "detail": "RNA polymerase reads the template strand 3′→5′ and builds RNA 5′→3′. Transcription factors help it bind the promoter, often at the TATA box. The RNA matches the coding strand, with U for T." },
+        { "id": "pre", "label": "pre-mRNA", "sub": "introns + exons", "col": 0, "row": 2, "kind": "output", "detail": "The raw transcript. It still contains introns and is not yet protected, so it can't leave the nucleus." },
+        { "id": "proc", "label": "Processing", "sub": "cap, poly-A tail, splicing", "col": 1, "row": 2, "kind": "step", "detail": "A 5′ cap protects the RNA and helps ribosomes find it; a 3′ poly-A tail slows breakdown; the spliceosome (snRNA + proteins) cuts out introns and joins exons. Alternative splicing gives several proteins per gene." },
+        { "id": "mrna", "label": "Mature mRNA", "sub": "exons only", "col": 2, "row": 2, "kind": "output", "detail": "Capped, tailed, and spliced. Introns stay in the nucleus; exons exit. Bacteria skip all of this and can translate while still transcribing." },
+        { "id": "export", "label": "Export", "sub": "through a nuclear pore", "col": 2, "row": 3, "kind": "step", "detail": "The finished mRNA leaves the nucleus through a nuclear pore to reach ribosomes in the cytoplasm." },
+        { "id": "synth", "label": "aa-tRNA synthetase", "sub": "the real decoder", "col": 0, "row": 4, "kind": "structure", "detail": "Attaches the correct amino acid to each tRNA, using ATP. If it loads the wrong one, the ribosome cannot tell, so this enzyme is what truly matches codon to amino acid." },
+        { "id": "trna", "label": "Charged tRNA", "sub": "anticodon + amino acid", "col": 1, "row": 4, "kind": "input", "detail": "The adapter: its anticodon pairs with an mRNA codon, and it carries the matching amino acid. Wobble at the codon's third base lets one tRNA read several codons." },
+        { "id": "ribo", "label": "Ribosome (80S)", "sub": "A, P, E sites", "col": 2, "row": 4, "kind": "structure", "detail": "Eukaryotic 80S = 40S + 60S (bacteria: 70S = 30S + 50S). tRNAs arrive at A, hold the chain at P, exit from E. Starts at AUG (Met); stops when UAA, UAG or UGA reaches the A site and a release factor frees the chain." },
+        { "id": "mod", "label": "Modification", "sub": "fold, cut, add sugars or P", "col": 1, "row": 5, "kind": "step", "detail": "Many proteins are folded, cleaved, glycosylated or phosphorylated after translation before they work." },
+        { "id": "prot", "label": "Polypeptide", "sub": "N-terminus to C-terminus", "col": 2, "row": 5, "kind": "output", "detail": "The amino acid chain built codon by codon, read 5′→3′ along the mRNA." }
+      ],
+      "edges": [
+        { "from": "dna", "to": "repl", "label": "copied" },
+        { "from": "repl", "to": "copies" },
+        { "from": "dna", "to": "txn", "label": "template strand" },
+        { "from": "txn", "to": "pre" },
+        { "from": "pre", "to": "proc" },
+        { "from": "proc", "to": "mrna" },
+        { "from": "mrna", "to": "export" },
+        { "from": "export", "to": "ribo" },
+        { "from": "synth", "to": "trna", "label": "loads (ATP)" },
+        { "from": "trna", "to": "ribo", "label": "decodes" },
+        { "from": "ribo", "to": "prot" },
+        { "from": "prot", "to": "mod" }
+      ],
+      "groups": [
+        { "label": "Nucleus", "col": 0, "row": 0, "cols": 3, "rows": 4 },
+        { "label": "Cytoplasm", "col": 0, "row": 4, "cols": 3, "rows": 2 }
+      ],
+      "steps": [
+        { "title": "Start here: copy the DNA", "text": "The central dogma runs DNA to RNA to protein. Before a cell divides, it copies its DNA semiconservatively. Polymerase only builds 5′ to 3′ and needs a primer, which forces the lagging strand to be made in Okazaki fragments.", "show": ["dna", "repl", "copies"] },
+        { "title": "Transcription", "text": "RNA polymerase II copies a gene into pre-mRNA without a primer. It reads the template strand, so the RNA matches the coding strand except U replaces T. Quick trick: copy the coding strand and swap T for U.", "show": ["dna", "txn", "pre"] },
+        { "title": "Processing and export", "text": "Before leaving the nucleus, the pre-mRNA gets three edits: a 5′ cap, a poly-A tail, and splicing that removes introns. Introns stay in, exons exit through a nuclear pore.", "show": ["pre", "proc", "mrna", "export"] },
+        { "title": "Charging the tRNAs", "text": "In the cytoplasm, aminoacyl-tRNA synthetase attaches each amino acid to its matching tRNA, spending ATP. This enzyme, not the ribosome, decides which amino acid goes with which codon.", "show": ["synth", "trna"] },
+        { "title": "Translation", "text": "The ribosome reads the mRNA one codon at a time from AUG. Each charged tRNA arrives at the A site, the chain grows at the P site, and empty tRNAs leave from E. A stop codon ends it, and the polypeptide is then folded, cut or tagged.", "show": ["export", "trna", "ribo", "prot", "mod"] },
+        { "title": "Key takeaway", "text": "Replication copies, transcription rewrites in RNA, processing edits in the nucleus, and translation decodes in the cytoplasm. The mRNA matches the coding strand, and the synthetase is the true decoder.", "show": ["repl", "txn", "proc", "synth", "ribo"] }
+      ]
+    },
+    {
+      "id": "D-1B-2",
+      "category": "1B",
+      "title": "The lac operon turns on only with lactose present and glucose low",
+      "cols": 3,
+      "rows": 5,
+      "nodes": [
+        { "id": "lac", "label": "Lactose present", "sub": "as allolactose", "col": 0, "row": 0, "kind": "input", "detail": "A form of lactose, allolactose, is the inducer. It binds the repressor and changes its shape so it can no longer grip the operator." },
+        { "id": "glu", "label": "Glucose low", "sub": "preferred fuel is scarce", "col": 2, "row": 0, "kind": "input", "detail": "Bacteria burn glucose first. Only when glucose runs low is it worth making enzymes for lactose." },
+        { "id": "rep", "label": "Lac repressor", "sub": "pulled off by inducer", "col": 0, "row": 1, "kind": "structure", "detail": "With no lactose, the repressor sits on the operator and blocks RNA polymerase, so the operon is off by default. That is why lac is called inducible." },
+        { "id": "camp", "label": "cAMP", "sub": "rises when glucose falls", "col": 2, "row": 1, "kind": "signal", "detail": "A second messenger whose level climbs when glucose is scarce. It is the cell's 'need another fuel' signal." },
+        { "id": "op", "label": "Operator", "sub": "the on/off switch", "col": 0, "row": 2, "kind": "structure", "detail": "A DNA stretch between the promoter and the genes. Repressor bound here = road blocked; operator clear = polymerase can pass." },
+        { "id": "prom", "label": "Promoter", "sub": "RNA polymerase binds", "col": 1, "row": 2, "kind": "structure", "detail": "One promoter drives all the lac genes together. Polymerase binds it weakly on its own, so transcription is low without help from CAP." },
+        { "id": "cap", "label": "CAP–cAMP", "sub": "activator", "col": 2, "row": 2, "kind": "signal", "detail": "cAMP binds the catabolite activator protein (CAP). The pair binds near the promoter and recruits RNA polymerase, boosting transcription strongly." },
+        { "id": "genes", "label": "Transcription", "sub": "lacZ, lacY, lacA together", "col": 1, "row": 3, "kind": "step", "detail": "One mRNA carries all three genes, because bacterial operons put related genes under a single promoter." },
+        { "id": "enz", "label": "Lactose enzymes", "sub": "β-galactosidase, permease", "col": 1, "row": 4, "kind": "output", "detail": "β-galactosidase splits lactose into glucose and galactose; permease brings more lactose into the cell." }
+      ],
+      "edges": [
+        { "from": "lac", "to": "rep", "label": "inactivates" },
+        { "from": "rep", "to": "op", "label": "releases" },
+        { "from": "glu", "to": "camp", "label": "raises" },
+        { "from": "camp", "to": "cap", "label": "binds CAP" },
+        { "from": "op", "to": "prom", "label": "road clear" },
+        { "from": "cap", "to": "prom", "label": "recruits pol" },
+        { "from": "prom", "to": "genes" },
+        { "from": "genes", "to": "enz", "label": "translated" }
+      ],
+      "steps": [
+        { "title": "Start here: off by default", "text": "The lac operon is a set of lactose-digesting genes under one promoter. Normally the lac repressor sits on the operator and blocks RNA polymerase, so nothing is made.", "show": ["rep", "op", "prom"] },
+        { "title": "Condition 1: lactose", "text": "When lactose is around, a form of it called allolactose binds the repressor and pulls it off the operator. The road is now clear, but polymerase still binds the promoter only weakly.", "show": ["lac", "rep", "op", "prom"] },
+        { "title": "Condition 2: low glucose", "text": "When glucose is scarce, cAMP rises and binds the activator protein CAP. CAP–cAMP sits near the promoter and recruits RNA polymerase, turning a trickle into a flood.", "show": ["glu", "camp", "cap", "prom"] },
+        { "title": "Both met: full speed", "text": "With the operator clear and CAP helping, the three lac genes are transcribed together and translated into β-galactosidase and permease, so the cell can use lactose.", "show": ["op", "cap", "prom", "genes", "enz"] },
+        { "title": "Key takeaway", "text": "Lactose present AND glucose absent: lac is on. The trp operon is the mirror image, repressible: plenty of tryptophan helps its repressor bind and shut it off. Why make what you already have?", "show": ["lac", "glu", "genes", "enz"] }
+      ]
+    },
+    {
+      "id": "D-1C-1",
+      "category": "1C",
+      "title": "Meiosis I splits homologs and makes variety; meiosis II splits sisters",
+      "cols": 3,
+      "rows": 7,
+      "nodes": [
+        { "id": "start", "label": "Diploid cell (2n)", "sub": "DNA already replicated", "col": 1, "row": 0, "kind": "input", "detail": "A germ-line cell after S phase: each chromosome is two sister chromatids, and each has a homolog, one from mom and one from dad." },
+        { "id": "pro1", "label": "Prophase I", "sub": "homologs pair up", "col": 1, "row": 1, "kind": "step", "detail": "Homologous chromosomes pair tightly along their length (synapsis), forming a tetrad of four chromatids. This pairing never happens in mitosis." },
+        { "id": "xo", "label": "Crossing over", "sub": "new allele combos", "col": 2, "row": 1, "kind": "output", "detail": "Homologs swap matching segments, so a single chromosome now carries a mix of maternal and paternal alleles. Genes farther apart recombine more often, which is the basis of map units." },
+        { "id": "meta1", "label": "Metaphase I", "sub": "pairs line up at random", "col": 1, "row": 2, "kind": "step", "detail": "Homologous pairs line up at the middle, and each pair's orientation is random, independent of every other pair." },
+        { "id": "ia", "label": "Independent assortment", "sub": "2²³ ≈ 8 million combos", "col": 2, "row": 2, "kind": "output", "detail": "Which parent's chromosome goes to which pole is a coin flip for each of 23 pairs, giving over 8 million combinations before crossing over is even counted." },
+        { "id": "nd", "label": "Nondisjunction", "sub": "chromosomes fail to split", "col": 0, "row": 3, "kind": "decision", "detail": "If homologs (or, in meiosis II, sisters) fail to separate, one gamete gets an extra copy and another gets none. It is the most common meiotic error, and its risk rises with maternal age." },
+        { "id": "ana1", "label": "Anaphase I", "sub": "homologs separate", "col": 1, "row": 3, "kind": "step", "detail": "Homologs are pulled to opposite poles while sister chromatids stay joined. This is the reductional division: the chromosome number is halved." },
+        { "id": "aneu", "label": "Aneuploid gamete", "sub": "e.g. extra chromosome 21", "col": 0, "row": 4, "kind": "output", "detail": "A gamete with an extra chromosome 21 that is fertilized gives trisomy 21 (Down syndrome)." },
+        { "id": "m1out", "label": "Two haploid cells (n)", "sub": "sisters still joined", "col": 1, "row": 4, "kind": "output", "detail": "Each cell has one chromosome from every pair, but each chromosome still has two chromatids, which crossing over has made non-identical." },
+        { "id": "m2", "label": "Meiosis II", "sub": "sister chromatids separate", "col": 1, "row": 5, "kind": "step", "detail": "Works like mitosis: sister chromatids split to opposite poles. No DNA replication happens between meiosis I and II." },
+        { "id": "gam", "label": "Four haploid gametes", "sub": "each genetically unique", "col": 1, "row": 6, "kind": "output", "detail": "Four cells, each with 23 single chromosomes in a unique allele mix. In females, divisions are unequal, giving one egg and polar bodies." },
+        { "id": "fert", "label": "Random fertilization", "sub": "any egg × any sperm", "col": 2, "row": 6, "kind": "step", "detail": "Any one sperm can fuse with any one egg, multiplying the combinations again and restoring the diploid number." }
+      ],
+      "edges": [
+        { "from": "start", "to": "pro1" },
+        { "from": "pro1", "to": "xo", "label": "swap segments" },
+        { "from": "pro1", "to": "meta1" },
+        { "from": "meta1", "to": "ia", "label": "random sides" },
+        { "from": "meta1", "to": "ana1" },
+        { "from": "ana1", "to": "nd", "label": "if error" },
+        { "from": "nd", "to": "aneu" },
+        { "from": "ana1", "to": "m1out" },
+        { "from": "m1out", "to": "m2" },
+        { "from": "m2", "to": "gam" },
+        { "from": "gam", "to": "fert" }
+      ],
+      "groups": [
+        { "label": "Meiosis I · reductional", "col": 0, "row": 1, "cols": 3, "rows": 4 },
+        { "label": "Meiosis II · equational", "col": 0, "row": 5, "cols": 2, "rows": 2 }
+      ],
+      "steps": [
+        { "title": "Start here", "text": "Meiosis turns one diploid cell into four haploid gametes. It begins after DNA replication, so every chromosome is two sister chromatids, and every chromosome has a homolog from the other parent.", "show": ["start"] },
+        { "title": "Prophase I: crossing over", "text": "Homologs pair up tightly and swap matching segments. Crossing over puts maternal and paternal alleles together on the same chromosome, the first source of variety.", "show": ["start", "pro1", "xo"] },
+        { "title": "Metaphase and anaphase I", "text": "Pairs line up with random orientation, so which parent's copy goes where is a coin flip for each pair: independent assortment. Then homologs separate, halving the chromosome number. One splits the couple.", "show": ["meta1", "ia", "ana1", "m1out"] },
+        { "title": "Meiosis II and fertilization", "text": "In meiosis II, sister chromatids separate, much like mitosis. Two splits the twins. The result is four unique haploid gametes, and random fertilization multiplies the variety again.", "show": ["m1out", "m2", "gam", "fert"] },
+        { "title": "When splitting fails", "text": "If chromosomes fail to separate, called nondisjunction, one gamete gets an extra copy and another gets none. An egg with an extra chromosome 21 leads to trisomy 21; risk rises with maternal age.", "show": ["ana1", "nd", "aneu"] },
+        { "title": "Key takeaway", "text": "Meiosis I separates homologs and creates variety through crossing over and independent assortment; meiosis II separates sister chromatids. Only mutation makes truly new alleles; meiosis and fertilization reshuffle existing ones.", "show": ["xo", "ia", "ana1", "m2", "gam"] }
+      ]
+    },
+    {
+      "id": "D-1C-2",
+      "category": "1C",
+      "title": "If 1 in 100 show a recessive trait, Hardy–Weinberg predicts 18% carriers",
+      "cols": 3,
+      "rows": 4,
+      "nodes": [
+        { "id": "aff", "label": "Affected (aa)", "sub": "q² = 1/100 = 0.01", "col": 0, "row": 0, "kind": "input", "detail": "Always start from the group you can count directly: people showing the recessive trait are the homozygous recessive group, q²." },
+        { "id": "eq", "label": "Equilibrium", "sub": "p and q stay constant", "col": 1, "row": 0, "kind": "output", "detail": "When all five conditions hold, allele and genotype frequencies stay the same generation after generation. The population is not evolving, and the math on the left is valid." },
+        { "id": "cond", "label": "All 5 conditions met?", "sub": "the no-evolution checklist", "col": 2, "row": 0, "kind": "decision", "detail": "Large population (no drift), random mating, no mutation, no migration, and no natural selection. Break any one and frequencies can change." },
+        { "id": "q", "label": "Find q", "sub": "q = √0.01 = 0.1", "col": 0, "row": 1, "kind": "step", "detail": "q is the frequency of the recessive allele: the square root of the affected fraction." },
+        { "id": "forces", "label": "Evolutionary forces", "sub": "selection, drift, gene flow", "col": 2, "row": 1, "kind": "step", "detail": "Selection favors some alleles; drift randomly shifts small populations (bottleneck, founder effect); gene flow mixes populations; mutation adds new alleles; nonrandom mating changes genotype frequencies." },
+        { "id": "p", "label": "Find p", "sub": "p = 1 − 0.1 = 0.9", "col": 0, "row": 2, "kind": "step", "detail": "With only two alleles, p + q = 1, so the dominant allele frequency is whatever q leaves over." },
+        { "id": "evo", "label": "Evolution", "sub": "allele frequencies change", "col": 2, "row": 2, "kind": "output", "detail": "Evolution is a change in allele frequencies in a population over generations. Individuals don't evolve; populations do." },
+        { "id": "het", "label": "Carriers (Aa)", "sub": "2pq = 2(0.9)(0.1) = 0.18", "col": 0, "row": 3, "kind": "output", "detail": "About 18% are carriers, 18 times more than the 1% who are affected. Recessive alleles hide mostly in heterozygotes." },
+        { "id": "hom", "label": "Homozygous (AA)", "sub": "p² = 0.81", "col": 1, "row": 3, "kind": "output", "detail": "Check your work: p² + 2pq + q² = 0.81 + 0.18 + 0.01 = 1." }
+      ],
+      "edges": [
+        { "from": "aff", "to": "q", "label": "square root" },
+        { "from": "q", "to": "p", "label": "1 − q" },
+        { "from": "p", "to": "het", "label": "2pq" },
+        { "from": "het", "to": "hom", "label": "p² completes" },
+        { "from": "cond", "to": "eq", "label": "yes" },
+        { "from": "cond", "to": "forces", "label": "no" },
+        { "from": "forces", "to": "evo" }
+      ],
+      "steps": [
+        { "title": "Start here", "text": "Suppose 1 in 100 people show a recessive condition. Those affected people are the homozygous recessive group, so q² = 0.01. Always start from q², the group you can actually see.", "show": ["aff"] },
+        { "title": "Allele frequencies", "text": "Take the square root: q = 0.1, the recessive allele frequency. Since there are only two alleles, p + q = 1, so p = 0.9.", "show": ["aff", "q", "p"] },
+        { "title": "Genotype frequencies", "text": "Carriers are 2pq = 2 × 0.9 × 0.1 = 0.18, or 18%. Homozygous dominant are p² = 0.81. Check: 0.81 + 0.18 + 0.01 = 1. Far more people carry the allele than show it.", "show": ["p", "het", "hom"] },
+        { "title": "When does the math hold?", "text": "Only if all five conditions hold: large population, random mating, no mutation, no migration, no selection. Then frequencies stay at equilibrium. Break any one, through selection, drift, gene flow or mutation, and allele frequencies change. That change is evolution.", "show": ["cond", "eq", "forces", "evo"] },
+        { "title": "Key takeaway", "text": "Start from q², the affected recessive group, take the square root, then use p + q = 1 and p² + 2pq + q² = 1. Hardy–Weinberg describes a population that is not evolving; drift matters most in small populations.", "show": ["aff", "q", "p", "het", "cond"] }
+      ]
+    },
+    {
+      "id": "D-1D-1",
+      "category": "1D",
+      "title": "Most of glucose's energy is passed to NADH and FADH₂, then made into ATP",
+      "cols": 3,
+      "rows": 8,
+      "nodes": [
+        { "id": "glc", "label": "Glucose", "sub": "6 carbons", "col": 0, "row": 0, "kind": "input", "detail": "The fuel. Hexokinase traps it in the cell by adding a phosphate, the first of glycolysis's three irreversible steps." },
+        { "id": "gly", "label": "Glycolysis", "sub": "PFK-1 is rate limiting", "col": 0, "row": 1, "kind": "step", "detail": "Needs no oxygen. Control points are the irreversible steps: hexokinase, PFK-1 and pyruvate kinase. PFK-1 is inhibited by ATP and citrate, activated by AMP and fructose 2,6-bisphosphate." },
+        { "id": "glyY", "label": "2 ATP + 2 NADH", "sub": "net, per glucose", "col": 1, "row": 1, "kind": "output", "detail": "Glycolysis makes a small net gain of ATP directly. Its NADH can deliver electrons to the chain later if oxygen is available." },
+        { "id": "pyr", "label": "2 Pyruvate", "sub": "3 carbons each", "col": 0, "row": 2, "kind": "output", "detail": "The fork in the road. With oxygen, pyruvate enters the mitochondrial matrix. Without it, it becomes lactate." },
+        { "id": "lact", "label": "Lactate", "sub": "if no O₂: recycles NAD⁺", "col": 1, "row": 2, "kind": "output", "detail": "Lactate dehydrogenase turns pyruvate into lactate to regenerate NAD⁺ so glycolysis can keep running. Sprinting muscle and red blood cells (no mitochondria) do this." },
+        { "id": "pdh", "label": "Pyruvate dehydrogenase", "sub": "2 CO₂ + 2 NADH", "col": 0, "row": 3, "kind": "step", "detail": "In the matrix, this enzyme complex removes one carbon from each pyruvate as CO₂ and makes one NADH per pyruvate." },
+        { "id": "acoa", "label": "2 Acetyl-CoA", "sub": "the fuel hub", "col": 0, "row": 4, "kind": "output", "detail": "A two-carbon unit that sugars, fats (by beta oxidation) and many amino acids all feed into." },
+        { "id": "tca", "label": "Citric acid cycle", "sub": "control: isocitrate DH", "col": 0, "row": 5, "kind": "step", "detail": "Acetyl-CoA joins oxaloacetate to make citrate, and the cycle regenerates oxaloacetate. Per acetyl-CoA: 3 NADH, 1 FADH₂, 1 GTP, 2 CO₂. Isocitrate dehydrogenase is slowed by high ATP and NADH." },
+        { "id": "tcaY", "label": "6 NADH, 2 FADH₂, 2 GTP", "sub": "+ 4 CO₂ per glucose", "col": 1, "row": 5, "kind": "output", "detail": "Doubled because each glucose gives two acetyl-CoA. The cycle makes little ATP directly; its real job is loading electron carriers." },
+        { "id": "etc", "label": "Electron transport", "sub": "complexes I–IV pump H⁺", "col": 1, "row": 6, "kind": "structure", "detail": "In the inner membrane. NADH donates at complex I; FADH₂ enters at complex II, skipping complex I's pumping. Complexes I, III and IV pump H⁺ out of the matrix. Cyanide blocks complex IV." },
+        { "id": "o2", "label": "O₂", "sub": "final electron acceptor", "col": 2, "row": 6, "kind": "input", "detail": "Oxygen accepts electrons at the end of the chain and combines with H⁺ to form water. Without it, the chain backs up and stops. That is why you breathe." },
+        { "id": "atp", "label": "~30–32 ATP per glucose", "sub": "mostly from oxidative phos", "col": 0, "row": 7, "kind": "output", "detail": "About 2.5 ATP per NADH and 1.5 per FADH₂, plus the few made directly in glycolysis and the cycle." },
+        { "id": "atps", "label": "ATP synthase", "sub": "H⁺ flows back in", "col": 1, "row": 7, "kind": "structure", "detail": "Protons rush back into the matrix through this enzyme, spinning it like a water wheel to make ATP from ADP and phosphate: chemiosmosis. Uncouplers, like thermogenin in brown fat, let H⁺ leak back and release heat instead." },
+        { "id": "h2o", "label": "H₂O", "sub": "O₂ + e⁻ + H⁺", "col": 2, "row": 7, "kind": "output", "detail": "The product of oxygen accepting electrons and protons at complex IV." }
+      ],
+      "edges": [
+        { "from": "glc", "to": "gly" },
+        { "from": "gly", "to": "glyY", "label": "yields" },
+        { "from": "gly", "to": "pyr" },
+        { "from": "pyr", "to": "lact", "label": "no O₂" },
+        { "from": "pyr", "to": "pdh", "label": "O₂ present" },
+        { "from": "pdh", "to": "acoa" },
+        { "from": "acoa", "to": "tca", "label": "+ oxaloacetate" },
+        { "from": "tca", "to": "tcaY", "label": "yields" },
+        { "from": "tcaY", "to": "etc", "label": "e⁻ carriers" },
+        { "from": "etc", "to": "o2", "label": "e⁻ to O₂" },
+        { "from": "o2", "to": "h2o" },
+        { "from": "etc", "to": "atps", "label": "H⁺ gradient" },
+        { "from": "atps", "to": "atp" }
+      ],
+      "groups": [
+        { "label": "Cytoplasm", "col": 0, "row": 0, "cols": 2, "rows": 3 },
+        { "label": "Mitochondrion", "col": 0, "row": 3, "cols": 3, "rows": 5 }
+      ],
+      "steps": [
+        { "title": "Start here: glycolysis", "text": "In the cytoplasm, without needing oxygen, one glucose is split into two pyruvates. The net gain is 2 ATP and 2 NADH. PFK-1, the rate-limiting step, slows when ATP and citrate are high and speeds up when AMP is high.", "show": ["glc", "gly", "glyY", "pyr"] },
+        { "title": "The pyruvate fork", "text": "Without oxygen, pyruvate becomes lactate to regenerate the NAD⁺ glycolysis needs. With oxygen, pyruvate enters the mitochondrial matrix, where pyruvate dehydrogenase makes acetyl-CoA, releasing CO₂ and making NADH.", "show": ["pyr", "lact", "pdh", "acoa"] },
+        { "title": "Citric acid cycle", "text": "Acetyl-CoA joins oxaloacetate to form citrate and goes around the cycle. Per glucose: 6 NADH, 2 FADH₂, 2 GTP and 4 CO₂. The cycle's real job is loading electron carriers, not making ATP.", "show": ["acoa", "tca", "tcaY"] },
+        { "title": "Electron transport", "text": "NADH and FADH₂ hand electrons to the chain in the inner membrane. As electrons flow to oxygen, the final acceptor, complexes I, III and IV pump H⁺ out of the matrix. Oxygen picks up electrons and H⁺ to make water.", "show": ["tcaY", "etc", "o2", "h2o"] },
+        { "title": "Chemiosmosis", "text": "Protons flow back into the matrix through ATP synthase, spinning it to make ATP: about 2.5 per NADH and 1.5 per FADH₂. Cyanide blocks complex IV and stops it all; uncouplers let H⁺ leak back, so energy becomes heat.", "show": ["etc", "atps", "atp"] },
+        { "title": "Key takeaway", "text": "Glycolysis and the cycle mostly load carriers; oxygen is the final electron acceptor; the proton gradient drives ATP synthase. One glucose yields roughly 30 to 32 ATP, nearly all from oxidative phosphorylation.", "show": ["gly", "tca", "etc", "atps", "atp"] }
+      ]
+    },
+    {
+      "id": "D-1D-2",
+      "category": "1D",
+      "title": "Insulin stores fuel after a meal; glucagon releases it during a fast",
+      "cols": 3,
+      "rows": 5,
+      "nodes": [
+        { "id": "meal", "label": "After a meal", "sub": "blood glucose rises", "col": 0, "row": 0, "kind": "input", "detail": "Glucose and amino acids flood the blood after eating. This is the fed state." },
+        { "id": "fast", "label": "Fasting", "sub": "blood glucose falls", "col": 2, "row": 0, "kind": "input", "detail": "Hours after a meal, blood glucose drifts down. The body must keep it up, mainly for the brain." },
+        { "id": "ins", "label": "Insulin", "sub": "the storage hormone", "col": 0, "row": 1, "kind": "signal", "detail": "A peptide hormone from pancreatic beta cells. It is the only major hormone that lowers blood glucose." },
+        { "id": "pan", "label": "Pancreatic islets", "sub": "sense blood glucose", "col": 1, "row": 1, "kind": "structure", "detail": "Beta cells release insulin when glucose is high; alpha cells release glucagon when glucose is low." },
+        { "id": "glcg", "label": "Glucagon", "sub": "the release hormone", "col": 2, "row": 1, "kind": "signal", "detail": "A peptide hormone from pancreatic alpha cells that acts mainly on the liver to raise blood glucose." },
+        { "id": "uptake", "label": "Muscle & fat uptake", "sub": "GLUT4 moves to surface", "col": 0, "row": 2, "kind": "step", "detail": "Insulin sends GLUT4 transporters to the surface of muscle and fat cells, pulling glucose out of the blood. The brain does not need insulin to take up glucose." },
+        { "id": "stress", "label": "Epinephrine, cortisol", "sub": "stress hormones", "col": 1, "row": 2, "kind": "signal", "detail": "Epinephrine acts fast in fight or flight, mobilizing glucose and fat. Cortisol acts slowly, raising blood glucose partly by breaking down muscle protein for gluconeogenesis." },
+        { "id": "liver", "label": "Liver releases glucose", "sub": "glycogen breakdown + GNG", "col": 2, "row": 2, "kind": "step", "detail": "Glycogen breakdown and gluconeogenesis keep blood glucose up. Only the liver (not muscle) has glucose 6-phosphatase, so only it can release free glucose into the blood." },
+        { "id": "store", "label": "Fuel stored", "sub": "glycogen, fat, protein", "col": 0, "row": 3, "kind": "output", "detail": "Insulin promotes building glycogen, fat and protein. Fat synthesis makes malonyl-CoA, which blocks the carnitine shuttle, so fat isn't burned while it's being made." },
+        { "id": "lipo", "label": "Fat breakdown", "sub": "fatty acids to tissues", "col": 2, "row": 3, "kind": "step", "detail": "Lipases release fatty acids from stored fat. Muscle and liver burn them by beta oxidation, sparing glucose for the brain." },
+        { "id": "brain", "label": "Brain", "sub": "glucose first, ketones later", "col": 1, "row": 4, "kind": "structure", "detail": "The brain relies heavily on glucose and takes it up without insulin. After a few days of starvation it switches largely to ketone bodies." },
+        { "id": "ket", "label": "Ketone bodies", "sub": "made by the liver", "col": 2, "row": 4, "kind": "output", "detail": "In a long fast the liver has more acetyl-CoA than it can burn and turns the extra into ketones. Uncontrolled in type 1 diabetes, they cause diabetic ketoacidosis." }
+      ],
+      "edges": [
+        { "from": "meal", "to": "ins", "label": "triggers" },
+        { "from": "pan", "to": "ins", "label": "beta cells" },
+        { "from": "pan", "to": "glcg", "label": "alpha cells" },
+        { "from": "fast", "to": "glcg", "label": "triggers" },
+        { "from": "ins", "to": "uptake" },
+        { "from": "uptake", "to": "store" },
+        { "from": "glcg", "to": "liver", "label": "acts on liver" },
+        { "from": "stress", "to": "liver", "label": "also raise" },
+        { "from": "liver", "to": "lipo", "label": "fast goes on" },
+        { "from": "lipo", "to": "ket", "label": "excess acetyl-CoA" },
+        { "from": "ket", "to": "brain", "label": "fuel" }
+      ],
+      "groups": [
+        { "label": "Fed state", "col": 0, "row": 0, "cols": 1, "rows": 4 },
+        { "label": "Fasting state", "col": 2, "row": 0, "cols": 1, "rows": 5 }
+      ],
+      "steps": [
+        { "title": "Start here: two states", "text": "Your body switches between two modes. Fed state on the left, fasting state on the right. The pancreatic islets sense blood glucose and send the switching signal: insulin from beta cells or glucagon from alpha cells.", "show": ["meal", "fast", "pan", "ins", "glcg"] },
+        { "title": "Fed: insulin stores", "text": "After a meal, rising glucose triggers insulin. Insulin moves GLUT4 transporters to muscle and fat cell surfaces so they pull glucose in, and it promotes building glycogen, fat and protein.", "show": ["meal", "ins", "uptake", "store"] },
+        { "title": "Fasting: glucagon releases", "text": "As glucose falls, glucagon rises and acts mainly on the liver: glycogen breakdown and gluconeogenesis keep blood glucose up. Muscle can't help here, because it lacks glucose 6-phosphatase. Epinephrine and cortisol push the same direction.", "show": ["fast", "glcg", "liver", "stress"] },
+        { "title": "Long fast: fat and ketones", "text": "As the fast continues, fat breakdown supplies fatty acids to muscle and liver. The liver turns its extra acetyl-CoA into ketone bodies, which the brain uses after a few days of starvation.", "show": ["liver", "lipo", "ket", "brain"] },
+        { "title": "Key takeaway", "text": "Insulin stores, glucagon releases. Insulin works on muscle and fat; glucagon works mainly on the liver. And malonyl-CoA keeps fat building and fat burning from running at the same time.", "show": ["ins", "store", "glcg", "liver"] }
+      ]
+    }
+  ]
+}

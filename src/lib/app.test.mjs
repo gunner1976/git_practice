@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { flattenOutline, buildBank, validateBank } from './bank-core.mjs';
 import { derive, carsScoreFromAccuracy, streak, dayKey } from './derive.mjs';
 import { adaptive, passageSet, errorRetest, topicDrill } from './select.mjs';
@@ -172,4 +173,13 @@ test('an imported day-by-day plan becomes weeks with checkable items and full-le
   assert.deepEqual(p.fullLengths.map((f) => f.day), ['2027-01-03']);
   assert.equal(p.weeks[0].days[0].items[0].kind, 'full_length');
   assert.ok(p.weeks[0].days[0].items[0].key.startsWith('r:2027-01-03#'));
+});
+
+test('every diagram file passes the diagram validator', () => {
+  let names = [];
+  try { names = readdirSync(new URL('diagrams/', root)).filter((n) => n.endsWith('.json')); } catch { /* none yet */ }
+  for (const n of names) {
+    const out = spawnSync(process.execPath, [new URL('../../scripts/validate-diagrams.mjs', import.meta.url).pathname, new URL(`diagrams/${n}`, root).pathname], { encoding: 'utf8' });
+    assert.equal(out.status, 0, `${n}:\n${out.stdout}${out.stderr}`);
+  }
 });

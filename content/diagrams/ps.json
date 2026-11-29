@@ -1,0 +1,2337 @@
+{
+ "section": "PS",
+ "diagrams": [
+  {
+   "id": "D-6A-1",
+   "category": "6A",
+   "title": "Receptors transduce energy; perception blends raw detail with expectation",
+   "cols": 3,
+   "rows": 5,
+   "nodes": [
+    {
+     "id": "stim",
+     "label": "Physical stimulus",
+     "sub": "light, sound, pressure, odor",
+     "col": 1,
+     "row": 0,
+     "kind": "input",
+     "detail": "Light, sound waves, pressure and chemicals are energy the brain cannot read directly. Each sense organ is built to catch one kind."
+    },
+    {
+     "id": "thresh",
+     "label": "Detection thresholds",
+     "sub": "absolute and JND (Weber)",
+     "col": 0,
+     "row": 1,
+     "kind": "decision",
+     "detail": "Absolute threshold: the faintest stimulus detected half the time. Difference threshold (JND): by Weber's law, the noticeable change is a constant proportion of the starting stimulus."
+    },
+    {
+     "id": "receptor",
+     "label": "Sensory receptor",
+     "sub": "transduction happens here",
+     "col": 1,
+     "row": 1,
+     "kind": "step",
+     "detail": "Photoreceptors, hair cells, chemoreceptors and mechanoreceptors convert physical energy into neural signals. That conversion is transduction, and it is the moment sensation happens."
+    },
+    {
+     "id": "adapt",
+     "label": "Sensory adaptation",
+     "sub": "steady input fades",
+     "col": 2,
+     "row": 1,
+     "kind": "signal",
+     "detail": "When a stimulus stays constant, receptors fire less. A cool pool stops feeling cold within minutes even though the water has not warmed."
+    },
+    {
+     "id": "thal",
+     "label": "Thalamus relay",
+     "sub": "smell skips it",
+     "col": 1,
+     "row": 2,
+     "kind": "structure",
+     "detail": "Most sensory signals pass through the thalamus on their way to cortex (vision via the lateral geniculate, hearing via the medial geniculate). Smell is the exception: it goes to the olfactory bulb without a thalamic relay first."
+    },
+    {
+     "id": "feat",
+     "label": "Feature detectors",
+     "sub": "edges, lines, orientation",
+     "col": 0,
+     "row": 3,
+     "kind": "structure",
+     "detail": "Hubel and Wiesel found cortical neurons that fire for specific features such as edges, lines and orientations. Color, motion, form and depth are handled in parallel."
+    },
+    {
+     "id": "cortex",
+     "label": "Sensory cortex",
+     "sub": "occipital, temporal, etc.",
+     "col": 1,
+     "row": 3,
+     "kind": "structure",
+     "detail": "Signals arrive in the cortex for each sense: occipital lobe for vision, temporal lobe for hearing. Here raw signals start to be organized."
+    },
+    {
+     "id": "know",
+     "label": "Prior knowledge",
+     "sub": "context, expectations",
+     "col": 2,
+     "row": 3,
+     "kind": "input",
+     "detail": "Memories, context and expectations you bring to the moment. They shape how ambiguous input gets read."
+    },
+    {
+     "id": "bu",
+     "label": "Bottom-up",
+     "sub": "details build a whole",
+     "col": 0,
+     "row": 4,
+     "kind": "signal",
+     "detail": "Processing that starts with raw sensory details and builds them into a whole, piece by piece."
+    },
+    {
+     "id": "percept",
+     "label": "Perception",
+     "sub": "organized, meaningful",
+     "col": 1,
+     "row": 4,
+     "kind": "output",
+     "detail": "The brain's organized interpretation of sensation, grouped by Gestalt rules (proximity, similarity, continuity, closure, figure-ground) and given depth by binocular and monocular cues."
+    },
+    {
+     "id": "td",
+     "label": "Top-down",
+     "sub": "expectations interpret",
+     "col": 2,
+     "row": 4,
+     "kind": "signal",
+     "detail": "Processing that starts with knowledge and expectations and uses them to interpret what is sensed, like reading messy handwriting because you know the context."
+    }
+   ],
+   "edges": [
+    {
+     "from": "stim",
+     "to": "receptor",
+     "label": "energy"
+    },
+    {
+     "from": "receptor",
+     "to": "thal",
+     "label": "neural signal"
+    },
+    {
+     "from": "thal",
+     "to": "cortex"
+    },
+    {
+     "from": "cortex",
+     "to": "feat"
+    },
+    {
+     "from": "feat",
+     "to": "bu"
+    },
+    {
+     "from": "know",
+     "to": "td"
+    },
+    {
+     "from": "bu",
+     "to": "percept"
+    },
+    {
+     "from": "td",
+     "to": "percept"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Senses are translators",
+     "text": "Every sense starts the same way: a receptor converts physical energy into the electrical language of neurons. That conversion is transduction, and the raw detection it produces is sensation.",
+     "show": [
+      "stim",
+      "receptor"
+     ]
+    },
+    {
+     "title": "What gets detected",
+     "text": "Whether a signal counts depends on thresholds: the absolute threshold for detecting it at all, and the just noticeable difference, which by Weber's law scales with the starting stimulus. Steady input also fades as receptors adapt.",
+     "show": [
+      "thresh",
+      "receptor",
+      "adapt"
+     ]
+    },
+    {
+     "title": "The route to cortex",
+     "text": "Signals travel along nerves and usually relay through the thalamus before reaching the sensory cortex for that sense. Smell is the odd one out, reaching the olfactory bulb without a thalamic stop.",
+     "show": [
+      "receptor",
+      "thal",
+      "cortex"
+     ]
+    },
+    {
+     "title": "Building up from details",
+     "text": "In bottom-up processing, feature detectors pick out edges, lines and orientations, and these pieces are assembled into a whole percept.",
+     "show": [
+      "cortex",
+      "feat",
+      "bu",
+      "percept"
+     ]
+    },
+    {
+     "title": "Takeaway: both directions meet",
+     "text": "Top-down processing uses what you already know to interpret the same input. Perception is where the two meet: you read a scrawled sticky note because the strokes (bottom-up) and the context of your grocery list (top-down) agree.",
+     "show": [
+      "feat",
+      "bu",
+      "know",
+      "td",
+      "percept"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-6B-1",
+   "category": "6B",
+   "title": "Memories last when deeply encoded and fade when old and new interfere",
+   "cols": 3,
+   "rows": 6,
+   "nodes": [
+    {
+     "id": "sensory",
+     "label": "Sensory memory",
+     "sub": "iconic <1 s, echoic few s",
+     "col": 1,
+     "row": 0,
+     "kind": "structure",
+     "detail": "A brief, high-capacity snapshot of incoming input. Iconic (visual) memory lasts under a second; echoic (auditory) lasts a few seconds."
+    },
+    {
+     "id": "rehearse",
+     "label": "Rehearsal, chunking",
+     "sub": "keeps items alive",
+     "col": 0,
+     "row": 1,
+     "kind": "step",
+     "detail": "Repeating information keeps it in short-term memory. Chunking groups items into meaningful units, so a 10-digit phone number becomes three chunks."
+    },
+    {
+     "id": "stm",
+     "label": "Short-term memory",
+     "sub": "~7 items, 20–30 s",
+     "col": 1,
+     "row": 1,
+     "kind": "structure",
+     "detail": "Holds roughly seven items for about 20 to 30 seconds unless they are rehearsed."
+    },
+    {
+     "id": "working",
+     "label": "Working memory",
+     "sub": "manipulate: mental math",
+     "col": 2,
+     "row": 1,
+     "kind": "structure",
+     "detail": "The active workspace where you hold and manipulate information, such as doing mental math or comparing two answer choices."
+    },
+    {
+     "id": "encode",
+     "label": "Encoding",
+     "sub": "meaning sticks best",
+     "col": 1,
+     "row": 2,
+     "kind": "step",
+     "detail": "Getting information into long-term storage. Some encoding is automatic, some effortful. Semantic encoding (thinking about meaning) beats encoding by look or sound, and relating it to yourself (self-reference effect) is stronger still."
+    },
+    {
+     "id": "explicit",
+     "label": "Explicit memory",
+     "sub": "episodic and semantic",
+     "col": 0,
+     "row": 3,
+     "kind": "structure",
+     "detail": "Declarative memory you consciously recall: episodic (personal events, like your last birthday) and semantic (facts, like Paris being France's capital)."
+    },
+    {
+     "id": "ltm",
+     "label": "Long-term memory",
+     "sub": "huge capacity",
+     "col": 1,
+     "row": 3,
+     "kind": "structure",
+     "detail": "Very large capacity, lasting storage. It divides into explicit (declarative) and implicit (nondeclarative) memory."
+    },
+    {
+     "id": "implicit",
+     "label": "Implicit memory",
+     "sub": "procedural and priming",
+     "col": 2,
+     "row": 3,
+     "kind": "structure",
+     "detail": "Memory expressed without conscious recall: procedural skills like riding a bike, and priming, where earlier exposure quietly shapes later responses."
+    },
+    {
+     "id": "pro",
+     "label": "Proactive",
+     "sub": "interference: old blocks new",
+     "col": 0,
+     "row": 4,
+     "kind": "signal",
+     "detail": "Proactive interference: old learning blocks new learning, like typing your old password after changing it. Pro = forward, the old pushes into the new."
+    },
+    {
+     "id": "retrieval",
+     "label": "Retrieval",
+     "sub": "where forgetting shows",
+     "col": 1,
+     "row": 4,
+     "kind": "step",
+     "detail": "Getting stored information back out. Ebbinghaus's forgetting curve shows loss is fast at first then levels off; interference is a major cause, and memory is reconstructive (Loftus's misinformation effect)."
+    },
+    {
+     "id": "retro",
+     "label": "Retroactive",
+     "sub": "interference: new blocks old",
+     "col": 2,
+     "row": 4,
+     "kind": "signal",
+     "detail": "Retroactive interference: new learning disrupts old memories, so after learning Spanish, high-school French is harder to recall. Retro = backward, the new reaches back."
+    },
+    {
+     "id": "recall",
+     "label": "Recall or recognition",
+     "sub": "cues make it easier",
+     "col": 1,
+     "row": 5,
+     "kind": "output",
+     "detail": "Recall pulls information out with no cues (fill in the blank); recognition picks it from options (multiple choice) and is easier. Relearning is faster than first learning, and lists show primacy and recency effects."
+    }
+   ],
+   "edges": [
+    {
+     "from": "sensory",
+     "to": "stm",
+     "label": "attention"
+    },
+    {
+     "from": "rehearse",
+     "to": "stm"
+    },
+    {
+     "from": "stm",
+     "to": "encode"
+    },
+    {
+     "from": "encode",
+     "to": "ltm",
+     "label": "storage"
+    },
+    {
+     "from": "ltm",
+     "to": "explicit"
+    },
+    {
+     "from": "ltm",
+     "to": "implicit"
+    },
+    {
+     "from": "ltm",
+     "to": "retrieval"
+    },
+    {
+     "from": "pro",
+     "to": "retrieval"
+    },
+    {
+     "from": "retro",
+     "to": "retrieval"
+    },
+    {
+     "from": "retrieval",
+     "to": "recall"
+    }
+   ],
+   "groups": [
+    {
+     "label": "Short-term / working",
+     "col": 1,
+     "row": 1,
+     "cols": 2,
+     "rows": 1
+    }
+   ],
+   "steps": [
+    {
+     "title": "Attention is the gate",
+     "text": "Everything starts as a fleeting sensory trace. Only what you attend to passes into short-term memory; the rest is gone within a second or two.",
+     "show": [
+      "sensory",
+      "stm"
+     ]
+    },
+    {
+     "title": "A small, busy workspace",
+     "text": "Short-term memory holds about seven items for 20 to 30 seconds. Rehearsal keeps items alive, chunking packs more in, and working memory is where you actively manipulate them.",
+     "show": [
+      "stm",
+      "rehearse",
+      "working"
+     ]
+    },
+    {
+     "title": "Encoding decides what lasts",
+     "text": "Moving information into long-term memory is encoding, and depth matters: thinking about meaning (semantic encoding) and linking it to yourself beats noticing how a word looks or sounds.",
+     "show": [
+      "stm",
+      "encode",
+      "ltm"
+     ]
+    },
+    {
+     "title": "Two kinds of long-term memory",
+     "text": "Explicit memories are consciously recalled: episodic events and semantic facts. Implicit memories show up in performance without recall: procedural skills and priming.",
+     "show": [
+      "ltm",
+      "explicit",
+      "implicit"
+     ]
+    },
+    {
+     "title": "Takeaway: retrieval and interference",
+     "text": "Forgetting often happens at retrieval, when other memories interfere. Proactive is old blocking new (typing your old password); retroactive is new blocking old (Spanish crowding out French). Recognition, with cues, is easier than recall.",
+     "show": [
+      "retrieval",
+      "pro",
+      "retro",
+      "recall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-6C-1",
+   "category": "6C",
+   "title": "Three emotion theories put body, feeling and thought in different orders",
+   "cols": 3,
+   "rows": 4,
+   "nodes": [
+    {
+     "id": "jl_stim",
+     "label": "See a bear",
+     "sub": "stimulus",
+     "col": 0,
+     "row": 0,
+     "kind": "input",
+     "detail": "The same triggering event for every theory, so the only difference is what happens next."
+    },
+    {
+     "id": "cb_stim",
+     "label": "See a bear",
+     "sub": "stimulus",
+     "col": 1,
+     "row": 0,
+     "kind": "input",
+     "detail": "Same stimulus. Cannon–Bard asks whether body and feeling really come one after the other."
+    },
+    {
+     "id": "ss_stim",
+     "label": "See a bear",
+     "sub": "stimulus",
+     "col": 2,
+     "row": 0,
+     "kind": "input",
+     "detail": "Same stimulus. Schachter–Singer adds a thinking step: what does this situation mean?"
+    },
+    {
+     "id": "jl_body",
+     "label": "Body arousal",
+     "sub": "heart pounds, trembling",
+     "col": 0,
+     "row": 1,
+     "kind": "signal",
+     "detail": "Heart pounds and you tremble first, driven by the sympathetic nervous system, before any feeling is named."
+    },
+    {
+     "id": "cb_thal",
+     "label": "Thalamus",
+     "sub": "signals body and cortex",
+     "col": 1,
+     "row": 1,
+     "kind": "structure",
+     "detail": "Cannon and Bard proposed that the thalamus sends signals to the body and to the cortex at the same moment, so neither causes the other."
+    },
+    {
+     "id": "ss_body",
+     "label": "General arousal",
+     "sub": "nonspecific",
+     "col": 2,
+     "row": 1,
+     "kind": "signal",
+     "detail": "Arousal is the same undifferentiated revving-up for many emotions; by itself it does not say which emotion you feel."
+    },
+    {
+     "id": "jl_read",
+     "label": "Brain reads the body",
+     "sub": "notices the changes",
+     "col": 0,
+     "row": 2,
+     "kind": "step",
+     "detail": "You become aware of your bodily changes, and that awareness is the emotion."
+    },
+    {
+     "id": "cb_both",
+     "label": "Arousal + fear",
+     "sub": "same time, independent",
+     "col": 1,
+     "row": 2,
+     "kind": "output",
+     "detail": "Bodily arousal and the felt emotion occur simultaneously and independently. Their evidence: very different emotions produce similar arousal, so arousal cannot be the source of the feeling."
+    },
+    {
+     "id": "ss_label",
+     "label": "Cognitive label",
+     "sub": "read the situation",
+     "col": 2,
+     "row": 2,
+     "kind": "decision",
+     "detail": "You look to the situation to explain the arousal. Racing heart plus a charging bear is labeled fear; the same racing heart at a surprise party is labeled excitement."
+    },
+    {
+     "id": "jl_fear",
+     "label": "Fear",
+     "sub": "because I tremble",
+     "col": 0,
+     "row": 3,
+     "kind": "output",
+     "detail": "James–Lange: you are afraid because you tremble. Body first, emotion second."
+    },
+    {
+     "id": "ss_fear",
+     "label": "Fear",
+     "sub": "arousal + label",
+     "col": 2,
+     "row": 3,
+     "kind": "output",
+     "detail": "Schachter–Singer (two-factor): emotion = physiological arousal + a cognitive label."
+    }
+   ],
+   "edges": [
+    {
+     "from": "jl_stim",
+     "to": "jl_body"
+    },
+    {
+     "from": "jl_body",
+     "to": "jl_read"
+    },
+    {
+     "from": "jl_read",
+     "to": "jl_fear"
+    },
+    {
+     "from": "cb_stim",
+     "to": "cb_thal"
+    },
+    {
+     "from": "cb_thal",
+     "to": "cb_both",
+     "label": "at once"
+    },
+    {
+     "from": "ss_stim",
+     "to": "ss_body"
+    },
+    {
+     "from": "ss_body",
+     "to": "ss_label"
+    },
+    {
+     "from": "ss_label",
+     "to": "ss_fear"
+    }
+   ],
+   "groups": [
+    {
+     "label": "James–Lange",
+     "col": 0,
+     "row": 0,
+     "cols": 1,
+     "rows": 4
+    },
+    {
+     "label": "Cannon–Bard",
+     "col": 1,
+     "row": 0,
+     "cols": 1,
+     "rows": 4
+    },
+    {
+     "label": "Schachter–Singer",
+     "col": 2,
+     "row": 0,
+     "cols": 1,
+     "rows": 4
+    }
+   ],
+   "steps": [
+    {
+     "title": "Same bear, three orders",
+     "text": "Each column is one classic theory facing the same stimulus. They agree on the parts of emotion (body, feeling, interpretation) and disagree on the order.",
+     "show": [
+      "jl_stim",
+      "cb_stim",
+      "ss_stim"
+     ]
+    },
+    {
+     "title": "James–Lange: body first",
+     "text": "William James and Carl Lange said the body reacts first: heart pounds, you tremble, and perceiving those changes is the emotion. You feel afraid because you are trembling.",
+     "show": [
+      "jl_stim",
+      "jl_body",
+      "jl_read",
+      "jl_fear"
+     ]
+    },
+    {
+     "title": "Cannon–Bard: at the same time",
+     "text": "Walter Cannon and Philip Bard argued the thalamus signals body and cortex at once, so arousal and fear arise together and independently. Their point: very different emotions share similar arousal, so arousal alone cannot tell you which one you feel.",
+     "show": [
+      "cb_stim",
+      "cb_thal",
+      "cb_both"
+     ]
+    },
+    {
+     "title": "Schachter–Singer: arousal + label",
+     "text": "Stanley Schachter and Jerome Singer's two-factor theory says general arousal needs a cognitive label drawn from the situation. The label, not the body, decides which emotion it becomes.",
+     "show": [
+      "ss_stim",
+      "ss_body",
+      "ss_label",
+      "ss_fear"
+     ]
+    },
+    {
+     "title": "Takeaway: spot the order",
+     "text": "James–Lange: body then emotion. Cannon–Bard: body and emotion together. Schachter–Singer: body plus a label. Example: after three coffees, someone cuts in line and your racing heart becomes anger; the same jitters at a surprise party become excitement. That is Schachter–Singer.",
+     "show": [
+      "jl_fear",
+      "cb_both",
+      "ss_fear"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-7A-1",
+   "category": "7A",
+   "title": "Freud's ego referees id, superego and reality, then defends against anxiety",
+   "cols": 3,
+   "rows": 5,
+   "nodes": [
+    {
+     "id": "reality",
+     "label": "Reality",
+     "sub": "what is possible",
+     "col": 1,
+     "row": 0,
+     "kind": "input",
+     "detail": "The real-world limits the ego must respect: rules, consequences, what is actually possible right now."
+    },
+    {
+     "id": "id",
+     "label": "Id",
+     "sub": "pleasure principle",
+     "col": 0,
+     "row": 1,
+     "kind": "structure",
+     "detail": "The primitive, pleasure-seeking part of the mind, present from birth. It wants immediate gratification (the pleasure principle)."
+    },
+    {
+     "id": "ego",
+     "label": "Ego",
+     "sub": "reality principle",
+     "col": 1,
+     "row": 1,
+     "kind": "decision",
+     "detail": "The referee. It balances the id's demands, the superego's rules and reality (the reality principle), mostly outside awareness."
+    },
+    {
+     "id": "superego",
+     "label": "Superego",
+     "sub": "moral conscience",
+     "col": 2,
+     "row": 1,
+     "kind": "structure",
+     "detail": "The internalized moral conscience, absorbed from parents and society. It judges, and it produces guilt."
+    },
+    {
+     "id": "anxiety",
+     "label": "Anxiety",
+     "sub": "pressures collide",
+     "col": 1,
+     "row": 2,
+     "kind": "signal",
+     "detail": "When the pressures cannot all be satisfied, the conflict shows up as anxiety, which the ego tries to reduce."
+    },
+    {
+     "id": "defense",
+     "label": "Defense mechanisms",
+     "sub": "unconscious, distort reality",
+     "col": 1,
+     "row": 3,
+     "kind": "output",
+     "detail": "Mostly unconscious strategies that reduce anxiety by distorting or redirecting the conflict rather than solving it."
+    },
+    {
+     "id": "repress",
+     "label": "Repression",
+     "sub": "push out of awareness",
+     "col": 0,
+     "row": 4,
+     "kind": "step",
+     "detail": "Pushing painful thoughts or memories out of conscious awareness."
+    },
+    {
+     "id": "project",
+     "label": "Projection",
+     "sub": "my feeling is yours",
+     "col": 1,
+     "row": 4,
+     "kind": "step",
+     "detail": "Attributing your own unacceptable feelings to someone else: 'he's the one who's angry.'"
+    },
+    {
+     "id": "displace",
+     "label": "Displacement",
+     "sub": "safer target",
+     "col": 2,
+     "row": 4,
+     "kind": "step",
+     "detail": "Redirecting feelings onto a safer target, like yelling at your dog after a bad day at work. Related: sublimation channels impulses into acceptable outlets, rationalization invents a good-sounding excuse."
+    }
+   ],
+   "edges": [
+    {
+     "from": "reality",
+     "to": "ego",
+     "label": "limits"
+    },
+    {
+     "from": "id",
+     "to": "ego",
+     "label": "urges"
+    },
+    {
+     "from": "superego",
+     "to": "ego",
+     "label": "shoulds"
+    },
+    {
+     "from": "ego",
+     "to": "anxiety",
+     "label": "conflict"
+    },
+    {
+     "from": "anxiety",
+     "to": "defense",
+     "label": "to relieve"
+    }
+   ],
+   "groups": [
+    {
+     "label": "Common defenses",
+     "col": 0,
+     "row": 4,
+     "cols": 3,
+     "rows": 1
+    }
+   ],
+   "steps": [
+    {
+     "title": "Three parts, one referee",
+     "text": "Sigmund Freud's psychoanalytic perspective splits the mind into the id, the ego and the superego. The ego sits in the middle, negotiating between them.",
+     "show": [
+      "id",
+      "ego",
+      "superego"
+     ]
+    },
+    {
+     "title": "Pressure from three sides",
+     "text": "The id pushes urges, the superego pushes moral shoulds, and reality sets limits. The ego's job is to find a response all three can live with.",
+     "show": [
+      "reality",
+      "id",
+      "ego",
+      "superego"
+     ]
+    },
+    {
+     "title": "When the ego is squeezed",
+     "text": "If the demands cannot be reconciled, the conflict surfaces as anxiety. The ego then reaches for defense mechanisms, which work mostly unconsciously.",
+     "show": [
+      "ego",
+      "anxiety",
+      "defense"
+     ]
+    },
+    {
+     "title": "Takeaway: name the defense",
+     "text": "Repression hides the memory, projection pins your feeling on someone else, displacement aims it at a safer target. Example: snapping at your roommate after your boss criticized you is displacement.",
+     "show": [
+      "defense",
+      "repress",
+      "project",
+      "displace"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-7B-1",
+   "category": "7B",
+   "title": "Being watched amplifies habits; blending in dilutes effort and responsibility",
+   "cols": 3,
+   "rows": 5,
+   "nodes": [
+    {
+     "id": "others",
+     "label": "Others are present",
+     "sub": "audience, group, crowd",
+     "col": 1,
+     "row": 0,
+     "kind": "input",
+     "detail": "An audience, coworkers, a crowd. What happens next depends largely on whether your own contribution stands out."
+    },
+    {
+     "id": "watched",
+     "label": "Watched individually",
+     "sub": "you stand out",
+     "col": 0,
+     "row": 1,
+     "kind": "step",
+     "detail": "Your own performance is visible to others, like a solo at a recital."
+    },
+    {
+     "id": "visible",
+     "label": "Individually visible?",
+     "sub": "can they see my part?",
+     "col": 1,
+     "row": 1,
+     "kind": "decision",
+     "detail": "The key question: can others see what you, specifically, are doing?"
+    },
+    {
+     "id": "lost",
+     "label": "Lost in the group",
+     "sub": "effort is pooled",
+     "col": 2,
+     "row": 1,
+     "kind": "step",
+     "detail": "Your effort is pooled with others and cannot be singled out, like one voice in a choir or one rope-puller."
+    },
+    {
+     "id": "arousal",
+     "label": "Arousal rises",
+     "sub": "Zajonc",
+     "col": 0,
+     "row": 2,
+     "kind": "signal",
+     "detail": "Robert Zajonc explained that the presence of others raises physiological arousal."
+    },
+    {
+     "id": "loafing",
+     "label": "Social loafing",
+     "sub": "less effort",
+     "col": 2,
+     "row": 2,
+     "kind": "output",
+     "detail": "People put in less effort on a group task when individual effort is not tracked, like one member carrying a group project."
+    },
+    {
+     "id": "dominant",
+     "label": "Dominant response",
+     "sub": "practiced habit wins",
+     "col": 0,
+     "row": 3,
+     "kind": "step",
+     "detail": "Arousal strengthens your most practiced, habitual response, whether that response is right or wrong."
+    },
+    {
+     "id": "deindiv",
+     "label": "Deindividuation",
+     "sub": "anonymous + aroused",
+     "col": 2,
+     "row": 3,
+     "kind": "output",
+     "detail": "With anonymity and high arousal, people lose their sense of self and personal responsibility, which helps explain crowd vandalism or rioting."
+    },
+    {
+     "id": "facil",
+     "label": "Easy up, hard down",
+     "sub": "social facilitation",
+     "col": 0,
+     "row": 4,
+     "kind": "output",
+     "detail": "Social facilitation: performance improves on simple or well-learned tasks and gets worse on complex or new ones."
+    },
+    {
+     "id": "bystander",
+     "label": "Bystander effect",
+     "sub": "diffused responsibility",
+     "col": 2,
+     "row": 4,
+     "kind": "output",
+     "detail": "The more witnesses to an emergency, the less likely any one helps (Darley and Latané), largely through diffusion of responsibility."
+    }
+   ],
+   "edges": [
+    {
+     "from": "others",
+     "to": "visible"
+    },
+    {
+     "from": "visible",
+     "to": "watched",
+     "label": "yes"
+    },
+    {
+     "from": "visible",
+     "to": "lost",
+     "label": "no"
+    },
+    {
+     "from": "watched",
+     "to": "arousal"
+    },
+    {
+     "from": "arousal",
+     "to": "dominant"
+    },
+    {
+     "from": "dominant",
+     "to": "facil"
+    },
+    {
+     "from": "lost",
+     "to": "loafing"
+    }
+   ],
+   "groups": [
+    {
+     "label": "Blending in",
+     "col": 2,
+     "row": 2,
+     "cols": 1,
+     "rows": 3
+    }
+   ],
+   "steps": [
+    {
+     "title": "One question splits the paths",
+     "text": "Other people change behavior in opposite ways depending on whether your own part is visible. Standing out and blending in lead down different columns.",
+     "show": [
+      "others",
+      "visible",
+      "watched",
+      "lost"
+     ]
+    },
+    {
+     "title": "Standing out raises arousal",
+     "text": "When you are individually watched, Robert Zajonc's account says arousal rises, and arousal strengthens your dominant, most practiced response.",
+     "show": [
+      "watched",
+      "arousal",
+      "dominant"
+     ]
+    },
+    {
+     "title": "Social facilitation",
+     "text": "So an audience helps on easy, well-learned tasks and hurts on hard, new ones. The same crowd that lifts a seasoned runner makes a beginner juggler drop everything.",
+     "show": [
+      "dominant",
+      "facil"
+     ]
+    },
+    {
+     "title": "Blending in lowers effort",
+     "text": "When effort is pooled, people slack off (social loafing). Add anonymity and arousal and they can lose self-awareness (deindividuation). Among many witnesses, responsibility diffuses and no one helps (bystander effect).",
+     "show": [
+      "lost",
+      "loafing",
+      "deindiv",
+      "bystander"
+     ]
+    },
+    {
+     "title": "Takeaway: visible or pooled?",
+     "text": "Ask whether the person's own contribution can be seen. Visible: arousal and social facilitation. Pooled or anonymous: loafing, deindividuation, bystander effect. Example: a tug-of-war team pulls less per person as it grows.",
+     "show": [
+      "visible",
+      "facil",
+      "loafing",
+      "deindiv",
+      "bystander"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-7C-1",
+   "category": "7C",
+   "title": "Reinforcement raises a behavior, punishment lowers it; + adds and − removes",
+   "cols": 3,
+   "rows": 3,
+   "nodes": [
+    {
+     "id": "conseq",
+     "label": "Consequence",
+     "sub": "follows a behavior",
+     "col": 0,
+     "row": 0,
+     "kind": "input",
+     "detail": "In operant conditioning (B. F. Skinner), a behavior is followed by a consequence that changes how often the behavior happens. Classical conditioning, by contrast, pairs two stimuli."
+    },
+    {
+     "id": "add",
+     "label": "Add something",
+     "sub": "positive (+)",
+     "col": 1,
+     "row": 0,
+     "kind": "decision",
+     "detail": "Positive means a stimulus is added. It says nothing about whether the stimulus is pleasant."
+    },
+    {
+     "id": "remove",
+     "label": "Remove something",
+     "sub": "negative (−)",
+     "col": 2,
+     "row": 0,
+     "kind": "decision",
+     "detail": "Negative means a stimulus is taken away. It does not mean bad."
+    },
+    {
+     "id": "inc",
+     "label": "Behavior increases",
+     "sub": "= reinforcement",
+     "col": 0,
+     "row": 1,
+     "kind": "output",
+     "detail": "Any consequence that makes the behavior more likely is reinforcement."
+    },
+    {
+     "id": "posR",
+     "label": "Positive reinforcement",
+     "sub": "add pleasant: treat",
+     "col": 1,
+     "row": 1,
+     "kind": "step",
+     "detail": "Add something pleasant to increase a behavior: a treat after finishing a workout, praise for studying."
+    },
+    {
+     "id": "negR",
+     "label": "Negative reinforcement",
+     "sub": "remove unpleasant: beeping",
+     "col": 2,
+     "row": 1,
+     "kind": "step",
+     "detail": "Remove something unpleasant to increase a behavior: aspirin ends a headache, buckling up stops the car's beeping. Includes escape and avoidance learning."
+    },
+    {
+     "id": "dec",
+     "label": "Behavior decreases",
+     "sub": "= punishment",
+     "col": 0,
+     "row": 2,
+     "kind": "output",
+     "detail": "Any consequence that makes the behavior less likely is punishment."
+    },
+    {
+     "id": "posP",
+     "label": "Positive punishment",
+     "sub": "add unpleasant: ticket",
+     "col": 1,
+     "row": 2,
+     "kind": "step",
+     "detail": "Add something unpleasant to decrease a behavior: a speeding ticket."
+    },
+    {
+     "id": "negP",
+     "label": "Negative punishment",
+     "sub": "remove pleasant: phone",
+     "col": 2,
+     "row": 2,
+     "kind": "step",
+     "detail": "Remove something pleasant to decrease a behavior: losing phone privileges for breaking curfew."
+    }
+   ],
+   "edges": [],
+   "groups": [
+    {
+     "label": "Reinforcement",
+     "col": 1,
+     "row": 1,
+     "cols": 2,
+     "rows": 1
+    },
+    {
+     "label": "Punishment",
+     "col": 1,
+     "row": 2,
+     "cols": 2,
+     "rows": 1
+    }
+   ],
+   "steps": [
+    {
+     "title": "Two questions, four boxes",
+     "text": "Skinner's operant conditioning links a behavior to its consequence. Ask: was something added or removed (columns)? Did the behavior go up or down (rows)?",
+     "show": [
+      "conseq",
+      "add",
+      "remove",
+      "inc",
+      "dec"
+     ]
+    },
+    {
+     "title": "Positive reinforcement",
+     "text": "Adding something pleasant makes a behavior more likely. Getting a treat after a workout makes the next workout more likely.",
+     "show": [
+      "add",
+      "inc",
+      "posR"
+     ]
+    },
+    {
+     "title": "Negative reinforcement",
+     "text": "Removing something unpleasant also makes a behavior more likely. Your car beeps until you buckle up, so you buckle faster next time. It is still reinforcement, not punishment.",
+     "show": [
+      "remove",
+      "inc",
+      "negR"
+     ]
+    },
+    {
+     "title": "The two punishments",
+     "text": "Punishment always lowers a behavior. Positive punishment adds something unpleasant (a speeding ticket); negative punishment removes something pleasant (losing your phone for breaking curfew).",
+     "show": [
+      "dec",
+      "posP",
+      "negP"
+     ]
+    },
+    {
+     "title": "Takeaway: read the words literally",
+     "text": "Reinforcement increases, punishment decreases; positive adds, negative removes. Example: a parent stops nagging once the teen does the dishes. Nagging is removed and dish-washing rises, so that is negative reinforcement.",
+     "show": [
+      "posR",
+      "negR",
+      "posP",
+      "negP"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-8A-1",
+   "category": "8A",
+   "title": "Erikson: each life stage poses one conflict, from trust to integrity",
+   "cols": 2,
+   "rows": 8,
+   "nodes": [
+    {
+     "id": "s1",
+     "label": "1. Trust",
+     "sub": "vs mistrust · infancy",
+     "col": 0,
+     "row": 0,
+     "kind": "step",
+     "detail": "Infancy. Will caregivers reliably meet my needs? Consistent care builds trust; neglect builds mistrust."
+    },
+    {
+     "id": "s2",
+     "label": "2. Autonomy",
+     "sub": "vs shame & doubt · toddler",
+     "col": 0,
+     "row": 1,
+     "kind": "step",
+     "detail": "Toddlerhood. Can I do things myself? Room to try builds autonomy; harsh control breeds shame and doubt."
+    },
+    {
+     "id": "s3",
+     "label": "3. Initiative",
+     "sub": "vs guilt · preschool",
+     "col": 0,
+     "row": 2,
+     "kind": "step",
+     "detail": "Preschool. Can I start plans and act on them? Encouragement builds initiative; being shut down breeds guilt."
+    },
+    {
+     "id": "s4",
+     "label": "4. Industry",
+     "sub": "vs inferiority · school age",
+     "col": 0,
+     "row": 3,
+     "kind": "step",
+     "detail": "School age. Am I competent? Mastering skills and schoolwork builds industry; repeated failure breeds inferiority."
+    },
+    {
+     "id": "s5",
+     "label": "5. Identity",
+     "sub": "vs role confusion · teens",
+     "col": 0,
+     "row": 4,
+     "kind": "step",
+     "detail": "Adolescence. Who am I, really? Exploring roles and values leads to a stable identity; failing to leads to role confusion."
+    },
+    {
+     "id": "ex5",
+     "label": "Trying on groups",
+     "sub": "15-year-old explores",
+     "col": 1,
+     "row": 4,
+     "kind": "input",
+     "detail": "A 15-year-old experimenting with different friend groups and styles is working through identity versus role confusion."
+    },
+    {
+     "id": "s6",
+     "label": "6. Intimacy",
+     "sub": "vs isolation · young adult",
+     "col": 0,
+     "row": 5,
+     "kind": "step",
+     "detail": "Young adulthood. Can I form deep, committed relationships? Success brings intimacy; failure brings isolation."
+    },
+    {
+     "id": "s7",
+     "label": "7. Generativity",
+     "sub": "vs stagnation · midlife",
+     "col": 0,
+     "row": 6,
+     "kind": "step",
+     "detail": "Middle adulthood. Am I giving something to the next generation through children, work or mentoring? If not, stagnation."
+    },
+    {
+     "id": "ex7",
+     "label": "Mentoring new nurses",
+     "sub": "50-year-old gives back",
+     "col": 1,
+     "row": 6,
+     "kind": "input",
+     "detail": "A 50-year-old who starts mentoring new nurses is working on generativity."
+    },
+    {
+     "id": "s8",
+     "label": "8. Integrity",
+     "sub": "vs despair · late adulthood",
+     "col": 0,
+     "row": 7,
+     "kind": "output",
+     "detail": "Late adulthood. Was my life meaningful? Looking back with acceptance brings integrity; regret brings despair."
+    },
+    {
+     "id": "ex8",
+     "label": "Hospice life review",
+     "sub": "'I'd do it all again'",
+     "col": 1,
+     "row": 7,
+     "kind": "input",
+     "detail": "An 80-year-old hospice patient tells stories for hours and says, 'I'd do it all again.' That is integrity."
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s2"
+    },
+    {
+     "from": "s2",
+     "to": "s3"
+    },
+    {
+     "from": "s3",
+     "to": "s4"
+    },
+    {
+     "from": "s4",
+     "to": "s5"
+    },
+    {
+     "from": "s5",
+     "to": "s6"
+    },
+    {
+     "from": "s6",
+     "to": "s7"
+    },
+    {
+     "from": "s7",
+     "to": "s8"
+    },
+    {
+     "from": "s5",
+     "to": "ex5"
+    },
+    {
+     "from": "s7",
+     "to": "ex7"
+    },
+    {
+     "from": "s8",
+     "to": "ex8"
+    }
+   ],
+   "steps": [
+    {
+     "title": "A conflict at every stage",
+     "text": "Erik Erikson described eight psychosocial stages spanning the whole life. Each one is a conflict between two outcomes; the label shows the healthy side. It begins in infancy with trust versus mistrust, then autonomy versus shame and doubt.",
+     "show": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "title": "Early childhood",
+     "text": "Preschoolers face initiative versus guilt: can I start my own plans? School-age children face industry versus inferiority: am I competent?",
+     "show": [
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "title": "Adolescence: who am I?",
+     "text": "Identity versus role confusion is the teen stage. A 15-year-old trying on friend groups and styles is doing exactly this work.",
+     "show": [
+      "s4",
+      "s5",
+      "ex5"
+     ]
+    },
+    {
+     "title": "Adult relationships and legacy",
+     "text": "Young adults face intimacy versus isolation. In midlife, generativity versus stagnation asks whether you are giving to the next generation, as in mentoring new nurses.",
+     "show": [
+      "s5",
+      "s6",
+      "s7",
+      "ex7"
+     ]
+    },
+    {
+     "title": "Takeaway: match age to conflict",
+     "text": "Late adulthood brings integrity versus despair: a hospice patient who says 'I'd do it all again' shows integrity. On the exam, find the person's life stage, then pick the conflict that fits it.",
+     "show": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "ex8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-8B-1",
+   "category": "8B",
+   "title": "We judge others by their traits but excuse ourselves by the situation",
+   "cols": 3,
+   "rows": 5,
+   "nodes": [
+    {
+     "id": "behavior",
+     "label": "Observed behavior",
+     "sub": "'why did they do that?'",
+     "col": 1,
+     "row": 0,
+     "kind": "input",
+     "detail": "Someone acts and you ask why. For example, a driver cuts you off in traffic."
+    },
+    {
+     "id": "disp",
+     "label": "Dispositional",
+     "sub": "about the person",
+     "col": 0,
+     "row": 1,
+     "kind": "output",
+     "detail": "Internal attribution: the cause is the person's personality, character or choices. 'That driver is a jerk.'"
+    },
+    {
+     "id": "kelley",
+     "label": "Kelley's three cues",
+     "sub": "consensus, distinct., consist.",
+     "col": 1,
+     "row": 1,
+     "kind": "decision",
+     "detail": "Harold Kelley's covariation model weighs consistency, distinctiveness and consensus. High consistency with low distinctiveness and low consensus points to the person; high consensus and high distinctiveness point to the situation."
+    },
+    {
+     "id": "sit",
+     "label": "Situational",
+     "sub": "about the circumstances",
+     "col": 2,
+     "row": 1,
+     "kind": "output",
+     "detail": "External attribution: the cause is the circumstances, pressure or luck. 'Maybe they're rushing a sick child to the ER.'"
+    },
+    {
+     "id": "fae",
+     "label": "Fundamental error",
+     "sub": "others: blame their traits",
+     "col": 0,
+     "row": 2,
+     "kind": "signal",
+     "detail": "The fundamental attribution error: overweighting personality and underweighting the situation when judging others. A patient who misses appointments 'doesn't care,' ignoring two jobs and no car."
+    },
+    {
+     "id": "culture",
+     "label": "Collectivist culture",
+     "sub": "weighs context more",
+     "col": 2,
+     "row": 2,
+     "kind": "signal",
+     "detail": "People raised in more collectivist cultures attend more to context and roles, so they make more situational attributions and show a weaker fundamental attribution error."
+    },
+    {
+     "id": "ao_you",
+     "label": "You were late",
+     "sub": "observer: 'you're sloppy'",
+     "col": 0,
+     "row": 3,
+     "kind": "signal",
+     "detail": "Actor–observer bias, observer side: when watching someone else, you explain their behavior by disposition. 'You're disorganized.'"
+    },
+    {
+     "id": "ao_me",
+     "label": "I was late",
+     "sub": "actor: 'traffic'",
+     "col": 2,
+     "row": 3,
+     "kind": "signal",
+     "detail": "Actor–observer bias, actor side: when you are the one acting, you explain your behavior by the situation. 'Traffic was terrible.'"
+    },
+    {
+     "id": "ss_win",
+     "label": "My success",
+     "sub": "'because I'm smart'",
+     "col": 0,
+     "row": 4,
+     "kind": "signal",
+     "detail": "Self-serving bias: credit wins to yourself. 'I aced it because I'm smart.'"
+    },
+    {
+     "id": "ss_loss",
+     "label": "My failure",
+     "sub": "'the test was unfair'",
+     "col": 2,
+     "row": 4,
+     "kind": "signal",
+     "detail": "Self-serving bias: blame losses on outside forces. 'I failed because the questions were unfair.'"
+    }
+   ],
+   "edges": [
+    {
+     "from": "behavior",
+     "to": "kelley"
+    },
+    {
+     "from": "kelley",
+     "to": "disp",
+     "label": "person cues"
+    },
+    {
+     "from": "kelley",
+     "to": "sit",
+     "label": "situation cues"
+    }
+   ],
+   "groups": [
+    {
+     "label": "Actor–observer bias",
+     "col": 0,
+     "row": 3,
+     "cols": 3,
+     "rows": 1
+    },
+    {
+     "label": "Self-serving bias",
+     "col": 0,
+     "row": 4,
+     "cols": 3,
+     "rows": 1
+    }
+   ],
+   "steps": [
+    {
+     "title": "Person or situation?",
+     "text": "Every explanation of behavior lands on one side. Dispositional (left) blames the person; situational (right) blames the circumstances. The driver who cut you off could be a jerk, or rushing to the ER.",
+     "show": [
+      "behavior",
+      "disp",
+      "sit"
+     ]
+    },
+    {
+     "title": "Kelley's three cues",
+     "text": "Harold Kelley said we weigh consensus, distinctiveness and consistency. A coworker who snaps at everyone, every day, when nobody else does: person. Everyone snapping at the broken printer: situation.",
+     "show": [
+      "behavior",
+      "kelley",
+      "disp",
+      "sit"
+     ]
+    },
+    {
+     "title": "The default tilt",
+     "text": "With others, we tilt left: the fundamental attribution error overweights character and ignores context. People from collectivist cultures tilt less, attending more to the situation.",
+     "show": [
+      "disp",
+      "fae",
+      "sit",
+      "culture"
+     ]
+    },
+    {
+     "title": "Actor–observer bias",
+     "text": "The tilt flips with perspective. When you are late, it is the traffic (situation). When someone else is late, they are disorganized (disposition).",
+     "show": [
+      "ao_you",
+      "ao_me"
+     ]
+    },
+    {
+     "title": "Takeaway: self-serving bias",
+     "text": "For our own outcomes, we take credit for success (disposition) and blame failure on circumstances (situation). Example: 'I aced the exam because I'm smart; I failed the last one because the questions were unfair.'",
+     "show": [
+      "ss_win",
+      "ss_loss",
+      "disp",
+      "sit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-8C-1",
+   "category": "8C",
+   "title": "A status is a position; its role can clash with another or strain itself",
+   "cols": 3,
+   "rows": 3,
+   "nodes": [
+    {
+     "id": "ascribed",
+     "label": "Ascribed status",
+     "sub": "given: age, race",
+     "col": 0,
+     "row": 0,
+     "kind": "input",
+     "detail": "A status given without choice, such as age, race or being someone's daughter."
+    },
+    {
+     "id": "status",
+     "label": "Status",
+     "sub": "a social position",
+     "col": 1,
+     "row": 0,
+     "kind": "structure",
+     "detail": "A position a person holds in society: doctor, patient, mother, teenager. A master status is the one that dominates how others see you, like a visible disability that strangers notice first."
+    },
+    {
+     "id": "achieved",
+     "label": "Achieved status",
+     "sub": "earned: nurse",
+     "col": 2,
+     "row": 0,
+     "kind": "input",
+     "detail": "A status earned or chosen, such as becoming a nurse or a marathoner."
+    },
+    {
+     "id": "conflict",
+     "label": "Role conflict",
+     "sub": "two roles collide",
+     "col": 0,
+     "row": 1,
+     "kind": "decision",
+     "detail": "A clash between the demands of two different roles, each tied to a different status."
+    },
+    {
+     "id": "role",
+     "label": "Role",
+     "sub": "expected behavior",
+     "col": 1,
+     "row": 1,
+     "kind": "structure",
+     "detail": "The set of behaviors expected of whoever holds a status. A physician is expected to be knowledgeable, calm and caring."
+    },
+    {
+     "id": "strain",
+     "label": "Role strain",
+     "sub": "one role pulls two ways",
+     "col": 2,
+     "row": 1,
+     "kind": "decision",
+     "detail": "Tension between competing demands inside one single role."
+    },
+    {
+     "id": "ex_conflict",
+     "label": "Shift vs son's play",
+     "sub": "nurse vs parent",
+     "col": 0,
+     "row": 2,
+     "kind": "output",
+     "detail": "A nurse who is also a parent is called in for an extra shift on the night of her son's school play: nurse role versus parent role."
+    },
+    {
+     "id": "exit",
+     "label": "Role exit",
+     "sub": "e.g., retiring",
+     "col": 1,
+     "row": 2,
+     "kind": "output",
+     "detail": "Leaving a role, such as retiring, and building a new identity afterward."
+    },
+    {
+     "id": "ex_strain",
+     "label": "Comfort vs speed",
+     "sub": "within the nurse role",
+     "col": 2,
+     "row": 2,
+     "kind": "output",
+     "detail": "The same nurse must comfort each patient at length and also discharge them quickly: one role, two incompatible expectations."
+    }
+   ],
+   "edges": [
+    {
+     "from": "ascribed",
+     "to": "status"
+    },
+    {
+     "from": "achieved",
+     "to": "status"
+    },
+    {
+     "from": "status",
+     "to": "role",
+     "label": "comes with"
+    },
+    {
+     "from": "role",
+     "to": "conflict"
+    },
+    {
+     "from": "role",
+     "to": "strain"
+    },
+    {
+     "from": "role",
+     "to": "exit",
+     "label": "leaving it"
+    },
+    {
+     "from": "conflict",
+     "to": "ex_conflict"
+    },
+    {
+     "from": "strain",
+     "to": "ex_strain"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Positions come first",
+     "text": "A status is a position in society. Some are ascribed (given, like age); others are achieved (earned, like becoming a nurse). A master status overshadows the rest in how others see you.",
+     "show": [
+      "ascribed",
+      "status",
+      "achieved"
+     ]
+    },
+    {
+     "title": "Each status carries a role",
+     "text": "A role is the set of behaviors expected of whoever holds a status. Status is the position; role is the script.",
+     "show": [
+      "status",
+      "role"
+     ]
+    },
+    {
+     "title": "Role conflict: two roles",
+     "text": "Role conflict is a clash between different roles. The nurse called in for a shift on the night of her son's school play is torn between nurse and parent.",
+     "show": [
+      "role",
+      "conflict",
+      "ex_conflict"
+     ]
+    },
+    {
+     "title": "Role strain: one role",
+     "text": "Role strain is tension inside a single role. The same nurse must comfort each patient at length and discharge them quickly.",
+     "show": [
+      "role",
+      "strain",
+      "ex_strain"
+     ]
+    },
+    {
+     "title": "Takeaway: count the roles",
+     "text": "Two roles pulling apart is conflict; one role pulling two ways is strain; leaving a role, like retiring, is role exit. Example: a resident who is also a new parent missing bedtime for a late shift is facing role conflict.",
+     "show": [
+      "conflict",
+      "strain",
+      "exit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-9A-1",
+   "category": "9A",
+   "title": "Three sociological lenses ask different questions about the same hospital",
+   "cols": 3,
+   "rows": 4,
+   "nodes": [
+    {
+     "id": "func",
+     "label": "Functionalism",
+     "sub": "parts keep society stable",
+     "col": 0,
+     "row": 0,
+     "kind": "structure",
+     "detail": "Society is a system of interconnected parts, like organs in a body, each contributing to stability."
+    },
+    {
+     "id": "conf",
+     "label": "Conflict theory",
+     "sub": "groups compete for power",
+     "col": 1,
+     "row": 0,
+     "kind": "structure",
+     "detail": "Society is an arena of inequality where groups compete for scarce resources and the powerful work to keep their advantage."
+    },
+    {
+     "id": "si",
+     "label": "Symbolic interaction",
+     "sub": "micro: shared meaning",
+     "col": 2,
+     "row": 0,
+     "kind": "structure",
+     "detail": "Symbolic interactionism zooms in on face-to-face interaction and the shared meanings people give symbols."
+    },
+    {
+     "id": "func_who",
+     "label": "Durkheim, Parsons",
+     "sub": "also Merton",
+     "col": 0,
+     "row": 1,
+     "kind": "input",
+     "detail": "Émile Durkheim founded it; Talcott Parsons (the sick role) and Robert Merton built on it."
+    },
+    {
+     "id": "conf_who",
+     "label": "Karl Marx",
+     "sub": "feminist theory too",
+     "col": 1,
+     "row": 1,
+     "kind": "input",
+     "detail": "Rooted in Karl Marx's work on class conflict; feminist theory is often grouped here, focused on gender inequality."
+    },
+    {
+     "id": "si_who",
+     "label": "Mead, Blumer",
+     "sub": "Blumer named it",
+     "col": 2,
+     "row": 1,
+     "kind": "input",
+     "detail": "George Herbert Mead laid the groundwork; Herbert Blumer named the approach."
+    },
+    {
+     "id": "func_q",
+     "label": "Manifest vs latent",
+     "sub": "what does this part do?",
+     "col": 0,
+     "row": 2,
+     "kind": "decision",
+     "detail": "Merton: manifest functions are intended results, latent functions unintended ones, and dysfunctions disrupt stability."
+    },
+    {
+     "id": "conf_q",
+     "label": "Who benefits?",
+     "sub": "and who loses?",
+     "col": 1,
+     "row": 2,
+     "kind": "decision",
+     "detail": "The conflict question: who gains from this arrangement, and who loses out?"
+    },
+    {
+     "id": "si_q",
+     "label": "What does it mean?",
+     "sub": "to the people involved",
+     "col": 2,
+     "row": 2,
+     "kind": "decision",
+     "detail": "How do people interpret symbols and situations, and build meaning together through interaction?"
+    },
+    {
+     "id": "func_ed",
+     "label": "ED as safety net",
+     "sub": "latent function",
+     "col": 0,
+     "row": 3,
+     "kind": "output",
+     "detail": "Manifest function of an emergency department: emergency care. Latent function: a safety net for people with no regular doctor. Dysfunction: overcrowding delays care for all."
+    },
+    {
+     "id": "conf_ed",
+     "label": "Uninsured rely on ED",
+     "sub": "unequal access",
+     "col": 1,
+     "row": 3,
+     "kind": "output",
+     "detail": "Uninsured and low-income patients depend on the ED most, while wealthier patients get scheduled care from their own physicians."
+    },
+    {
+     "id": "si_ed",
+     "label": "'Not sick enough?'",
+     "sub": "meaning of the wait",
+     "col": 2,
+     "row": 3,
+     "kind": "output",
+     "detail": "A patient sent back to the waiting room may read it as 'I'm not sick enough' or 'they don't care about me.'"
+    }
+   ],
+   "edges": [
+    {
+     "from": "func",
+     "to": "func_who"
+    },
+    {
+     "from": "func_who",
+     "to": "func_q"
+    },
+    {
+     "from": "func_q",
+     "to": "func_ed"
+    },
+    {
+     "from": "conf",
+     "to": "conf_who"
+    },
+    {
+     "from": "conf_who",
+     "to": "conf_q"
+    },
+    {
+     "from": "conf_q",
+     "to": "conf_ed"
+    },
+    {
+     "from": "si",
+     "to": "si_who"
+    },
+    {
+     "from": "si_who",
+     "to": "si_q"
+    },
+    {
+     "from": "si_q",
+     "to": "si_ed"
+    }
+   ],
+   "groups": [
+    {
+     "label": "Macro level",
+     "col": 0,
+     "row": 0,
+     "cols": 2,
+     "rows": 4
+    },
+    {
+     "label": "Micro level",
+     "col": 2,
+     "row": 0,
+     "cols": 1,
+     "rows": 4
+    }
+   ],
+   "steps": [
+    {
+     "title": "One hospital, three lenses",
+     "text": "Sociology's three main paradigms look at the same thing, an emergency department, and ask different questions. Functionalism and conflict theory look at society as a whole (macro); symbolic interactionism looks at everyday interaction (micro).",
+     "show": [
+      "func",
+      "conf",
+      "si"
+     ]
+    },
+    {
+     "title": "Functionalism: what does it do?",
+     "text": "From Émile Durkheim, with Talcott Parsons and Robert Merton: each part keeps society stable. Merton's manifest function of the ED is emergency care; its latent function is serving as a safety net.",
+     "show": [
+      "func",
+      "func_who",
+      "func_q",
+      "func_ed"
+     ]
+    },
+    {
+     "title": "Conflict: who benefits?",
+     "text": "From Karl Marx: society is a contest for scarce resources. The ED reveals inequality, since uninsured and low-income patients rely on it while wealthier patients get scheduled care.",
+     "show": [
+      "conf",
+      "conf_who",
+      "conf_q",
+      "conf_ed"
+     ]
+    },
+    {
+     "title": "Symbolic interactionism: meaning",
+     "text": "From George Herbert Mead, named by Herbert Blumer: people build meaning through interaction. Being sent back to the waiting room can mean 'I'm not sick enough' or 'they don't care.'",
+     "show": [
+      "si",
+      "si_who",
+      "si_q",
+      "si_ed"
+     ]
+    },
+    {
+     "title": "Takeaway: match the question",
+     "text": "Stability and functions: functionalism. Power and who loses: conflict theory. Meanings and symbols: symbolic interactionism. Example: noticing that a long wait makes a patient feel dismissed is a symbolic interactionist observation.",
+     "show": [
+      "func_q",
+      "conf_q",
+      "si_q"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-9B-1",
+   "category": "9B",
+   "title": "In the demographic transition, death rates fall first and birth rates follow",
+   "cols": 4,
+   "rows": 4,
+   "nodes": [
+    {
+     "id": "st1",
+     "label": "Stage 1",
+     "sub": "pre-industrial",
+     "col": 0,
+     "row": 0,
+     "kind": "step",
+     "detail": "Pre-industrial society: high birth and death rates roughly cancel out."
+    },
+    {
+     "id": "st2",
+     "label": "Stage 2",
+     "sub": "early industrial",
+     "col": 1,
+     "row": 0,
+     "kind": "step",
+     "detail": "Early industrialization: better food, sanitation and medicine cut deaths, but families still have many children."
+    },
+    {
+     "id": "st3",
+     "label": "Stage 3",
+     "sub": "urbanizing",
+     "col": 2,
+     "row": 0,
+     "kind": "step",
+     "detail": "Urbanization, the rising cost of raising children, women's education and contraception bring birth rates down."
+    },
+    {
+     "id": "st4",
+     "label": "Stage 4",
+     "sub": "industrialized",
+     "col": 3,
+     "row": 0,
+     "kind": "step",
+     "detail": "Industrial or post-industrial society. Some describe a further stage in which births fall below deaths and the population shrinks."
+    },
+    {
+     "id": "b1",
+     "label": "Births high",
+     "col": 0,
+     "row": 1,
+     "kind": "signal",
+     "detail": "Many children per family."
+    },
+    {
+     "id": "b2",
+     "label": "Births still high",
+     "sub": "lag behind",
+     "col": 1,
+     "row": 1,
+     "kind": "signal",
+     "detail": "Birth rates lag behind; customs and family size change slowly."
+    },
+    {
+     "id": "b3",
+     "label": "Births falling",
+     "sub": "cities, education",
+     "col": 2,
+     "row": 1,
+     "kind": "signal",
+     "detail": "Children become costlier in cities, women gain education, contraception spreads."
+    },
+    {
+     "id": "b4",
+     "label": "Births low",
+     "col": 3,
+     "row": 1,
+     "kind": "signal",
+     "detail": "Small families are the norm."
+    },
+    {
+     "id": "d1",
+     "label": "Deaths high",
+     "col": 0,
+     "row": 2,
+     "kind": "signal",
+     "detail": "Disease, famine and poor sanitation keep mortality high."
+    },
+    {
+     "id": "d2",
+     "label": "Deaths falling",
+     "sub": "sanitation, medicine",
+     "col": 1,
+     "row": 2,
+     "kind": "signal",
+     "detail": "Death rates drop first, thanks to food supply, sanitation and medicine."
+    },
+    {
+     "id": "d3",
+     "label": "Deaths low",
+     "col": 2,
+     "row": 2,
+     "kind": "signal",
+     "detail": "Mortality is already low."
+    },
+    {
+     "id": "d4",
+     "label": "Deaths low",
+     "col": 3,
+     "row": 2,
+     "kind": "signal",
+     "detail": "Mortality stays low; an aging population shifts health care toward chronic disease."
+    },
+    {
+     "id": "p1",
+     "label": "Small, stable",
+     "sub": "balanced",
+     "col": 0,
+     "row": 3,
+     "kind": "output",
+     "detail": "High births and high deaths balance, so the population stays small."
+    },
+    {
+     "id": "p2",
+     "label": "Rapid growth",
+     "sub": "population boom",
+     "col": 1,
+     "row": 3,
+     "kind": "output",
+     "detail": "Births far exceed deaths, so the population grows fast."
+    },
+    {
+     "id": "p3",
+     "label": "Growth slows",
+     "sub": "gap narrows",
+     "col": 2,
+     "row": 3,
+     "kind": "output",
+     "detail": "The gap between births and deaths narrows."
+    },
+    {
+     "id": "p4",
+     "label": "Levels off",
+     "sub": "larger and stable",
+     "col": 3,
+     "row": 3,
+     "kind": "output",
+     "detail": "Low births and low deaths balance again at a larger size."
+    }
+   ],
+   "edges": [
+    {
+     "from": "st1",
+     "to": "st2",
+     "label": "deaths fall"
+    },
+    {
+     "from": "st2",
+     "to": "st3",
+     "label": "births fall"
+    },
+    {
+     "from": "st3",
+     "to": "st4",
+     "label": "both low"
+    }
+   ],
+   "groups": [
+    {
+     "label": "Birth rate",
+     "col": 0,
+     "row": 1,
+     "cols": 4,
+     "rows": 1
+    },
+    {
+     "label": "Death rate",
+     "col": 0,
+     "row": 2,
+     "cols": 4,
+     "rows": 1
+    },
+    {
+     "label": "Population",
+     "col": 0,
+     "row": 3,
+     "cols": 4,
+     "rows": 1
+    }
+   ],
+   "steps": [
+    {
+     "title": "Read columns as stages",
+     "text": "Each column is a stage of the demographic transition as a society industrializes; rows show birth rate, death rate and the result for population. Stage 1: both rates high, so the population stays small and stable.",
+     "show": [
+      "st1",
+      "b1",
+      "d1",
+      "p1"
+     ]
+    },
+    {
+     "title": "Stage 2: deaths fall first",
+     "text": "Better food, sanitation and medicine cut death rates, but birth rates stay high. The gap produces rapid population growth.",
+     "show": [
+      "st2",
+      "b2",
+      "d2",
+      "p2"
+     ]
+    },
+    {
+     "title": "Stage 3: births follow",
+     "text": "As people move to cities, children become costlier to raise, women gain education and contraception spreads, so birth rates fall and growth slows.",
+     "show": [
+      "st3",
+      "b3",
+      "d3",
+      "p3"
+     ]
+    },
+    {
+     "title": "Stage 4: a new balance",
+     "text": "Both rates are low and the population levels off at a larger size. Some describe a later stage where births drop below deaths and the population shrinks.",
+     "show": [
+      "st4",
+      "b4",
+      "d4",
+      "p4"
+     ]
+    },
+    {
+     "title": "Takeaway: deaths drop, births lag",
+     "text": "The order is the key: death rates fall first, birth rates follow, and the lag between them is the population boom. Example: a country that just gained clean water and vaccines but still has large families is in stage 2.",
+     "show": [
+      "st1",
+      "st2",
+      "st3",
+      "st4",
+      "d2",
+      "b3",
+      "p2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-10A-1",
+   "category": "10A",
+   "title": "Health gaps flow from living conditions, not only from unequal care",
+   "cols": 3,
+   "rows": 3,
+   "nodes": [
+    {
+     "id": "redline",
+     "label": "Redlining",
+     "sub": "past housing policy",
+     "col": 0,
+     "row": 0,
+     "kind": "input",
+     "detail": "Lenders and government agencies labeled certain neighborhoods, often Black neighborhoods, too risky for home loans. The effects lasted for generations."
+    },
+    {
+     "id": "ses",
+     "label": "Low SES",
+     "sub": "income, education, job",
+     "col": 1,
+     "row": 0,
+     "kind": "input",
+     "detail": "Socioeconomic status combines income, education and occupation. Lower SES means fewer resources for insurance, housing, food and time off."
+    },
+    {
+     "id": "seg",
+     "label": "Segregation",
+     "sub": "where you can live",
+     "col": 0,
+     "row": 1,
+     "kind": "structure",
+     "detail": "Residential segregation separates groups into different neighborhoods by race, ethnicity or income, concentrating underfunded schools and fewer clinics, grocers and pharmacies."
+    },
+    {
+     "id": "hcd",
+     "label": "Healthcare disparity",
+     "sub": "gap in access or quality",
+     "col": 1,
+     "row": 1,
+     "kind": "step",
+     "detail": "A gap in access to care or in its quality: no insurance, no clinic nearby, no interpreter, or less adequate pain treatment for the same condition."
+    },
+    {
+     "id": "disc",
+     "label": "Discrimination",
+     "sub": "individual and institutional",
+     "col": 2,
+     "row": 1,
+     "kind": "input",
+     "detail": "Unequal treatment by group, both individual (one person's act) and institutional (built into policies). Implicit bias in clinicians is one suspected contributor to unequal care."
+    },
+    {
+     "id": "env",
+     "label": "Unhealthy places",
+     "sub": "food deserts, pollution",
+     "col": 0,
+     "row": 2,
+     "kind": "signal",
+     "detail": "Food deserts and environmental burdens like highways and polluting plants cluster in disadvantaged neighborhoods, raising risks like asthma."
+    },
+    {
+     "id": "hd",
+     "label": "Health disparity",
+     "sub": "gap in disease and death",
+     "col": 1,
+     "row": 2,
+     "kind": "output",
+     "detail": "A gap in health outcomes between groups: rates of disease, disability and death. Many trace back to the social determinants of health, the conditions where people are born, live, work and age."
+    },
+    {
+     "id": "stress",
+     "label": "Chronic stress",
+     "sub": "weathering",
+     "col": 2,
+     "row": 2,
+     "kind": "signal",
+     "detail": "Weathering: the built-up stress of disadvantage and discrimination wears the body down earlier."
+    }
+   ],
+   "edges": [
+    {
+     "from": "redline",
+     "to": "seg"
+    },
+    {
+     "from": "ses",
+     "to": "hcd",
+     "label": "barriers to care"
+    },
+    {
+     "from": "seg",
+     "to": "hcd",
+     "label": "few clinics"
+    },
+    {
+     "from": "disc",
+     "to": "hcd",
+     "label": "implicit bias"
+    },
+    {
+     "from": "seg",
+     "to": "env"
+    },
+    {
+     "from": "disc",
+     "to": "stress"
+    },
+    {
+     "from": "hcd",
+     "to": "hd",
+     "label": "late diagnosis"
+    },
+    {
+     "from": "env",
+     "to": "hd",
+     "label": "exposure"
+    },
+    {
+     "from": "stress",
+     "to": "hd",
+     "label": "wear and tear"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Outcome versus care",
+     "text": "Two terms that sound alike: a health disparity is a gap in outcomes (disease, death); a healthcare disparity is a gap in access to care or its quality. Health is the outcome; healthcare is the care.",
+     "show": [
+      "hcd",
+      "hd"
+     ]
+    },
+    {
+     "title": "Through the clinic door",
+     "text": "Low SES and segregated neighborhoods create barriers to care, and implicit bias can lower its quality. Less screening means cancers caught later, which shows up as a health disparity in survival.",
+     "show": [
+      "ses",
+      "seg",
+      "disc",
+      "hcd",
+      "hd"
+     ]
+    },
+    {
+     "title": "Through the neighborhood",
+     "text": "Redlining's legacy of segregation concentrates food deserts and pollution in some neighborhoods. That exposure harms health directly, which is one reason a zip code can predict life expectancy.",
+     "show": [
+      "redline",
+      "seg",
+      "env",
+      "hd"
+     ]
+    },
+    {
+     "title": "Through the body",
+     "text": "Facing discrimination and disadvantage creates chronic stress. Weathering is the idea that this built-up stress wears bodies down earlier.",
+     "show": [
+      "disc",
+      "stress",
+      "hd"
+     ]
+    },
+    {
+     "title": "Takeaway: fix care and conditions",
+     "text": "Unequal care is only one path. Even with equal access to excellent care, differences in housing, income and stress would still produce health gaps. Example: a patient told to eat more vegetables who lives two bus rides from a supermarket.",
+     "show": [
+      "hcd",
+      "env",
+      "stress",
+      "hd"
+     ]
+    }
+   ]
+  }
+ ]
+}

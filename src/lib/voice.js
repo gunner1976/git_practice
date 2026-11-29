@@ -18,6 +18,46 @@ const getDictation = () => (dictP ??= claudeUse('dictation'));
 let ttsRefused = false; // viewer turned reading aloud off: stay quiet
 let preferredVoice = null;
 
+// The viewer's chosen voice and pace (from Make it yours).
+const prefs = { claudeVoice: 'airy', deviceVoice: null, rate: 1 };
+export function setVoicePrefs({ claudeVoice, deviceVoice, rate } = {}) {
+  if (claudeVoice) prefs.claudeVoice = claudeVoice;
+  if (deviceVoice !== undefined && deviceVoice !== prefs.deviceVoice) { prefs.deviceVoice = deviceVoice; preferredVoice = null; }
+  if (rate) prefs.rate = rate;
+}
+
+export const CLAUDE_VOICES = [
+  { id: 'airy', name: 'Airy', note: 'light and clear' },
+  { id: 'buttery', name: 'Buttery', note: 'warm and smooth' },
+  { id: 'glassy', name: 'Glassy', note: 'crisp and bright' },
+  { id: 'rounded', name: 'Rounded', note: 'calm and full' },
+];
+
+// Voices this view can use: Claude's (when offered) and the device's English voices.
+export async function listVoices() {
+  const tts = await getTTS();
+  const synth = browserSynth();
+  let device = synth ? synth.getVoices() : [];
+  if (synth && !device.length) {
+    await new Promise((res) => { const t = setTimeout(res, 800); synth.onvoiceschanged = () => { clearTimeout(t); res(); }; });
+    device = synth.getVoices();
+  }
+  const en = device.filter((v) => v.lang?.toLowerCase().startsWith('en'));
+  const score = (v) => (/(enhanced|premium|natural|neural)/i.test(v.name) ? 0 : 1) + (v.lang === 'en-CA' || v.lang === 'en-US' ? 0 : 0.5);
+  const seen = new Set();
+  const picks = en.sort((a, b) => score(a) - score(b)).filter((v) => (seen.has(v.name) ? false : seen.add(v.name))).slice(0, 8);
+  return { claude: tts && !ttsRefused ? CLAUDE_VOICES : [], device: picks.map((v) => ({ id: v.name, name: v.name.replace(/\s*\(.*\)$/, ''), note: v.lang })) };
+}
+
+// Play a short sample in one voice. Call from a tap.
+export async function sampleVoice(kind, id, rate = prefs.rate, name = '') {
+  const line = `Hi${name ? ` ${name}` : ''}. The Michaelis constant is the substrate concentration at half of V max. Ready for your first question?`;
+  const saved = { ...prefs };
+  if (kind === 'claude') prefs.claudeVoice = id; else { prefs.deviceVoice = id; preferredVoice = null; }
+  prefs.rate = rate;
+  try { return await speak([line], { forceDevice: kind === 'device' }); } finally { Object.assign(prefs, saved); preferredVoice = null; }
+}
+
 function browserSynth() {
   return typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
 }
@@ -46,17 +86,17 @@ let current = null; // { stop() }
 
 // Speak a list of texts in order. Resolves when finished (or stopped); never rejects.
 // onLine(i) fires as each text starts, so the page can highlight it.
-export async function speak(texts, { onLine, rate = 1 } = {}) {
+export async function speak(texts, { onLine, rate = prefs.rate, forceDevice = false } = {}) {
   await stopSpeaking();
   const lines = texts.flatMap((t, i) => chunk(t).map((c) => ({ text: c, src: i })));
   if (!lines.length || ttsRefused) return 'skipped';
-  const tts = await getTTS();
+  const tts = forceDevice || prefs.deviceVoice ? null : await getTTS();
   if (tts) {
     let unsub = null;
     try {
       unsub = tts.onLine(({ line }) => onLine?.(lines[line]?.src ?? 0));
       current = { stop: () => tts.stop().catch(() => {}) };
-      await tts.speak(lines.slice(0, 100).map((l) => ({ text: l.text, rate })), { voice: 'airy' });
+      await tts.speak(lines.slice(0, 100).map((l) => ({ text: l.text, rate })), { voice: prefs.claudeVoice });
       return 'done';
     } catch (e) {
       if (e?.code === 'not_granted') { ttsRefused = true; return 'off'; }
@@ -82,8 +122,10 @@ export async function speak(texts, { onLine, rate = 1 } = {}) {
       release: () => { clearTimeout(guard); guard = setTimeout(() => done('timeout'), armMs); },
     };
     if (!preferredVoice) {
-      const vs = synth.getVoices().filter((v) => v.lang?.startsWith('en'));
-      preferredVoice = vs.find((v) => /Samantha|Google US English|Natural|Enhanced|Premium/i.test(v.name)) ?? vs[0] ?? null;
+      const all = synth.getVoices();
+      const vs = all.filter((v) => v.lang?.startsWith('en'));
+      preferredVoice = (prefs.deviceVoice && all.find((v) => v.name === prefs.deviceVoice))
+        ?? vs.find((v) => /Samantha|Google US English|Natural|Enhanced|Premium/i.test(v.name)) ?? vs[0] ?? null;
     }
     lines.forEach((l, i) => {
       const u = new SpeechSynthesisUtterance(l.text);
