@@ -72,7 +72,7 @@
   <section id="sec-chart">
     <h2 class="lsb-h">Net leverage, beta adjusted, % of fund equity</h2>
     <div class="lsb-chart dash-skeleton" id="chart-net" data-draw="chart-net" data-source="combined summary estimate"></div>
-    <p class="lsb-note">The line through November 2026 was traced from the chart image you supplied, so each value is approximate to about one point. Dots are readings entered below. The dashed line is the lowest reading before the latest one. The thin grey line is a daily estimate from two ETF prices; it follows the trend but understated the latest drop.</p>
+    <p class="lsb-note">The line through November 2026 was traced from the chart image you supplied, so each value is approximate to about one point. Dots are readings entered below. The dashed line is the lowest reading from more than 90 days before the latest one. The thin grey line is a daily estimate from two ETF prices; it follows the trend but understated the latest drop.</p>
   </section>
 
   <section id="sec-add">
@@ -143,7 +143,8 @@
       const cutoff = d3.utcFormat('%Y-%m-%d')(d3.utcDay.offset(d3.utcParse('%Y-%m-%d')(last.date), -28));
       const before = combined.filter((r) => r.date <= cutoff);
       const prev = before.length ? before[before.length - 1] : combined[0];
-      const earlier = combined.slice(0, -1);
+      const lowCutoff = d3.utcFormat('%Y-%m-%d')(d3.utcDay.offset(d3.utcParse('%Y-%m-%d')(last.date), -90));
+      const earlier = combined.filter((r) => r.date <= lowCutoff);
       const peak = combined.reduce((a, b) => (b.net_leverage > a.net_leverage ? b : a));
       const low = earlier.length ? earlier.reduce((a, b) => (b.net_leverage < a.net_leverage ? b : a)) : last;
       return [{
