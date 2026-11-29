@@ -296,3 +296,13 @@ fund-beta script above is kept but no longer shown on the dashboard.
 pip install pandas openpyxl requests
 python naaim_exposure.py
 ```
+
+## net_leverage_estimate.py — public-market estimate of net leverage
+
+Fits the traced net-leverage series on the BOTZ and HYG prices (coefficients
+from data before July 2024 only) and writes `net_leverage_estimate.json` for
+the dashboard's grey estimate line. Needs `net_leverage_traced.json`.
+
+```bash
+python net_leverage_estimate.py
+```

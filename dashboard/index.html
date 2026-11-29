@@ -62,12 +62,17 @@
       <div class="lsb-big dash-skeleton"><span data-draw="t-fall" data-source="summary" data-field="fall" data-row="0">—</span> pts</div>
       <p class="lsb-sub">high of <span data-draw="t-peak" data-source="summary" data-field="peak" data-row="0">—</span>% on <span data-draw="t-peakdate" data-source="summary" data-field="peak_date" data-row="0">—</span></p>
     </div>
+    <div class="lsb-card" id="tile-est">
+      <p class="lsb-label">Public-market estimate, latest</p>
+      <div class="lsb-big dash-skeleton"><span data-draw="t-est" data-source="est_summary" data-field="estimate" data-row="0">—</span>%</div>
+      <p class="lsb-sub"><span data-draw="t-est-date" data-source="est_summary" data-field="date" data-row="0">—</span>, typically within 3.6 points</p>
+    </div>
   </section>
 
   <section id="sec-chart">
     <h2 class="lsb-h">Net leverage, beta adjusted, % of fund equity</h2>
-    <div class="lsb-chart dash-skeleton" id="chart-net" data-draw="chart-net" data-source="combined summary"></div>
-    <p class="lsb-note">The line through November 2026 was traced from the chart image you supplied, so each value is approximate to about one point. Dots are readings entered below. The dashed line is the lowest reading before the latest one.</p>
+    <div class="lsb-chart dash-skeleton" id="chart-net" data-draw="chart-net" data-source="combined summary estimate"></div>
+    <p class="lsb-note">The line through November 2026 was traced from the chart image you supplied, so each value is approximate to about one point. Dots are readings entered below. The dashed line is the lowest reading before the latest one. The thin grey line is a daily estimate from two ETF prices; it follows the trend but understated the latest drop.</p>
   </section>
 
   <section id="sec-add">
@@ -106,6 +111,7 @@
     <summary>What this measures and where the numbers come from</summary>
     <p>Net leverage is the value of a fund's long positions minus its short positions, as a percent of its equity. "Beta adjusted" weights each position by how strongly it moves with the market. It is a difference, not a ratio: the same publisher reports a separate long/short ratio, which is longs divided by shorts.</p>
     <p>The series comes from a prime broker's record of its hedge-fund clients' positions and is not available from any public source. The history here was read off a chart image by pixel, not taken from the publisher's data. Public stand-ins tested against it (the price beta of public long/short funds, the NAAIM manager survey, and CFTC futures positioning) did not track it closely enough to use.</p>
+    <p>The grey estimate is 1.636 × the BOTZ price − 0.526 × the HYG price + 50.6, using adjusted daily closes. BOTZ is a robotics and AI stock fund and HYG is a high-yield bond fund. The formula was fitted on data before July 2024 and then left alone: after that date its correlation with the traced line is 0.86 and its typical error 3.6 points. It was the best of about 1,500 market series searched, so some of that fit is luck, and nothing ties a fund's price level to leverage permanently. It missed the May 2026 high by about 8 points and the November 2026 low by about 7.</p>
   </details>
 </div>
 
@@ -156,6 +162,17 @@
     },
   });
 
+  dash.calc('est_summary', {
+    inputs: ['estimate'],
+    title: 'Latest public-market estimate',
+    description: 'The most recent value of the ETF-price estimate of net leverage.',
+    fn: (estimate) => {
+      if (!estimate.length) return [];
+      const last = estimate[estimate.length - 1];
+      return [{ date: last.date, estimate: Math.round(+last.estimate * 10) / 10 }];
+    },
+  });
+
   const parseDay = d3.utcParse('%Y-%m-%d');
   const longDay = d3.utcFormat('%B %-d, %Y');
   const shortDay = d3.utcFormat('%b %-d, %Y');
@@ -182,6 +199,18 @@
   summaryText('t-peak', (r) => r.peak.toFixed(1));
   summaryText('t-peakdate', (r) => shortDay(parseDay(r.peak_date)));
 
+  function estimateText(name, format) {
+    dash.draw(name, (el) => {
+      const s = dash.data('est_summary');
+      const row = s.status === 'ok' && s.data && s.data[0];
+      el.textContent = row ? format(row) : '\u2014';
+      const box = el.closest('.dash-skeleton');
+      if (box && s.status !== 'loading') box.classList.remove('dash-skeleton');
+    });
+  }
+  estimateText('t-est', (r) => r.estimate.toFixed(1));
+  estimateText('t-est-date', (r) => shortDay(parseDay(r.date)));
+
   dash.draw('chart-net', (el) => {
     const src = dash.data('combined');
     const sum = dash.data('summary');
@@ -191,12 +220,14 @@
       return;
     }
     const rows = src.data.map((r) => ({ t: parseDay(r.date), v: +r.net_leverage, origin: r.origin })).filter((r) => r.t && isFinite(r.v));
+    const estSrc = dash.data('estimate');
+    const est = estSrc.status === 'ok' ? estSrc.data.map((r) => ({ t: parseDay(r.date), v: +r.estimate })).filter((r) => r.t && isFinite(r.v)) : [];
     const low = sum.status === 'ok' && sum.data && sum.data[0] ? sum.data[0].prior_low : null;
     const width = Math.max(el.clientWidth, 260);
     const height = 320;
     const m = { top: 14, right: 50, bottom: 26, left: 44 };
-    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.t)).range([m.left, width - m.right]);
-    const y = d3.scaleLinear().domain(d3.extent(rows, (r) => r.v)).nice().range([height - m.bottom, m.top]);
+    const x = d3.scaleUtc().domain(d3.extent(rows.concat(est), (r) => r.t)).range([m.left, width - m.right]);
+    const y = d3.scaleLinear().domain(d3.extent(rows.concat(est), (r) => r.v)).nice().range([height - m.bottom, m.top]);
 
     el.replaceChildren();
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${width} ${height}`).attr('height', height)
@@ -215,6 +246,11 @@
         .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3').attr('fill', 'none');
       svg.append('text').attr('class', 'lsb-ref-label').attr('x', m.left + 4).attr('y', y(low) - 5).text('prior low ' + low.toFixed(1) + '%');
     }
+    if (est.length) {
+      svg.append('path').datum(est).attr('fill', 'none').style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 1)
+        .attr('stroke-linejoin', 'round').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v)));
+    }
+    const estBisect = d3.bisector((r) => r.t).center;
     svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 1.6)
       .attr('stroke-linejoin', 'round').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v)));
     svg.append('g').selectAll('circle').data(rows.filter((r) => r.origin === 'entered')).join('circle')
@@ -236,9 +272,10 @@
         tip.append('span').text(shortDay(r.t));
         tip.append('b').text(r.v.toFixed(1) + '%');
         tip.append('span').text(r.origin);
+        if (est.length) tip.append('span').text('estimate ' + est[estBisect(est, r.t)].v.toFixed(1) + '%');
         const tw = tip.node().offsetWidth;
         tip.style('left', Math.min(Math.max(x(r.t) - tw / 2, 0), el.clientWidth - tw) + 'px')
-          .style('top', Math.max(y(r.v) - 70, 0) + 'px');
+          .style('top', Math.max(y(r.v) - 88, 0) + 'px');
       })
       .on('pointerleave', () => { dot.attr('opacity', 0); tip.property('hidden', true); });
   });
