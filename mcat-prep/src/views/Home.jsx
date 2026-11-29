@@ -1,22 +1,20 @@
-import { useMemo } from 'react';
 import { addEvent } from '../lib/store.js';
 import { Card, Bar, Status, Tile, pct, mmss, daysBetween, todayISO, Empty } from '../ui.jsx';
 import { SECTIONS, SECTION_NAMES } from '../lib/bank-core.mjs';
 import { estimate, status } from '../lib/mastery.mjs';
 import { MIN_CARS_FOR_BAND } from '../lib/derive.mjs';
-import { buildPlan, TEST_DATES, DEFAULT_START } from '../lib/plan.mjs';
+import { useActivePlan } from '../lib/usePlan.js';
 import { passageSet, topicDrill } from '../lib/select.mjs';
 
 const TARGET = 127;
 
 export default function Home({ derived, bank, flat, go, start }) {
   const today = todayISO();
-  const testDate = derived.settings.testDate ?? TEST_DATES[0];
+  const { plan, testDate } = useActivePlan(derived, flat);
   const name = derived.settings.name;
-  const plan = useMemo(() => buildPlan({ test: testDate, categories: Object.values(flat.categories) }), [testDate, flat]);
   const todayPlan = plan.weeks.flatMap((w) => w.days).find((d) => d.day === today);
   const daysToTest = daysBetween(today, testDate);
-  const daysToStart = daysBetween(today, DEFAULT_START);
+  const daysToStart = daysBetween(today, plan.start);
   const { cars } = derived;
   const officialCars = derived.scores.filter((s) => s.cars).map((s) => s.cars);
   const bestOfficial = officialCars.length ? Math.max(...officialCars) : null;
@@ -49,7 +47,7 @@ export default function Home({ derived, bank, flat, go, start }) {
         ) : (
           <h1>Test day has passed. Update it in Settings.</h1>
         )}
-        {daysToStart > 0 && <p className="muted">Full-time study starts Feb 1 ({daysToStart} days).</p>}
+        {daysToStart > 0 && <p className="muted">Your plan starts {new Date(`${plan.start}T12:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} ({daysToStart} days).</p>}
       </div>
 
       <Card title="Today">
@@ -65,7 +63,7 @@ export default function Home({ derived, bank, flat, go, start }) {
             ))}
           </ul>
         ) : (
-          <p className="muted">No plan for today yet. Your plan runs {DEFAULT_START} to {testDate}.</p>
+          <p className="muted">No plan for today. Your plan runs {plan.start} to {testDate}.</p>
         )}
         <div className="row-actions">
           <button className="btn primary" onClick={() => start(passageSet({ bank, derived, count: 1 }))}>Timed CARS passage</button>

@@ -247,3 +247,31 @@ export function useAuth() {
     signOut: () => supabase.auth.signOut(),
   };
 }
+
+// Read one shared document from the hosted page's private store (visible only to
+// people the page is shared with). Used for content that shouldn't live in the
+// public source code, such as an imported personal study plan.
+// Returns { data, status: 'loading' | 'ready' | 'missing' | 'unavailable' }.
+export function useSharedDoc(path) {
+  const [state, setState] = useState({ data: null, status: window.claude?.use ? 'loading' : 'unavailable' });
+  useEffect(() => {
+    if (!window.claude?.use) return undefined;
+    let unsub = null;
+    let cancelled = false;
+    const timer = setTimeout(() => setState((s) => (s.status === 'loading' ? { data: null, status: 'unavailable' } : s)), 10_000);
+    window.claude.use('db').then((db) => {
+      if (cancelled) return;
+      if (!db) { clearTimeout(timer); setState({ data: null, status: 'unavailable' }); return; }
+      unsub = db.doc(path).onSnapshot(
+        (snap) => {
+          if (snap.metadata.fromCache && !snap.exists) return;
+          clearTimeout(timer);
+          setState({ data: snap.exists ? snap.data() : null, status: snap.exists ? 'ready' : 'missing' });
+        },
+        () => { clearTimeout(timer); setState({ data: null, status: 'unavailable' }); },
+      );
+    }).catch(() => setState({ data: null, status: 'unavailable' }));
+    return () => { cancelled = true; clearTimeout(timer); unsub?.(); };
+  }, [path]);
+  return state;
+}

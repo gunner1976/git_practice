@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Card } from '../ui.jsx';
 import { speak, stopSpeaking, listenOnce, voiceInfo, warmUp } from '../lib/voice.js';
 
-const GUIDE = `You are a patient, encouraging MCAT tutor talking with Rayne, a pre-med student in Calgary preparing for the MCAT in May 2027 (her target school weighs CARS most). Your replies are read aloud to her, often while she exercises, so:
+const guide = (name) => `You are a patient, encouraging MCAT tutor talking with ${name || 'a pre-med student'}, who is preparing for the MCAT (their first-choice medical school weighs the CARS section most). Your replies are read aloud, often while they exercise, so:
 - Answer in plain spoken English, usually 60 to 140 words. No lists, headings, tables, symbols, or formulas; say things in words ("delta G", "p H", "K M").
-- Teach the reasoning, not just the fact. End with one short check question when it helps her remember.
+- Teach the reasoning, not just the fact. End with one short check question when it helps them remember.
 - Be accurate. If something is uncertain or outside the MCAT, say so briefly.
 - Do not reproduce AAMC, Kaplan or other copyrighted prep material.`;
 
 // Voice tutor: ask anything about MCAT content by voice or text; answers are read aloud.
-export default function Tutor({ bank, context, go }) {
+export default function Tutor({ bank, context, derived }) {
   const [sample, setSample] = useState(undefined); // undefined = loading, null = unavailable
   const [voice, setVoice] = useState({ speak: 'none', listen: 'none' });
   const [turns, setTurns] = useState([]);
@@ -28,7 +28,7 @@ export default function Tutor({ bank, context, go }) {
   }, []);
 
   const contextText = q
-    ? `\n\nShe is asking about this practice question.\nQuestion: ${q.stem}\n${['A', 'B', 'C', 'D'].map((k) => `${k}. ${q.options[k]}`).join('\n')}\nCorrect answer: ${q.answer}. Explanation: ${q.explanations[q.answer]}`
+    ? `\n\nThey are asking about this practice question.\nQuestion: ${q.stem}\n${['A', 'B', 'C', 'D'].map((k) => `${k}. ${q.options[k]}`).join('\n')}\nCorrect answer: ${q.answer}. Explanation: ${q.explanations[q.answer]}`
     : '';
 
   async function ask(text) {
@@ -41,7 +41,7 @@ export default function Tutor({ bank, context, go }) {
     setBusy(true);
     abort.current = new AbortController();
     try {
-      const msgs = history.map((t, i) => (i === 0 ? { ...t, content: `${GUIDE}${contextText}\n\nHer question: ${t.content}` } : t));
+      const msgs = history.map((t, i) => (i === 0 ? { ...t, content: `${guide(derived.settings.name)}${contextText}\n\nTheir question: ${t.content}` } : t));
       const res = await sample(msgs, {
         signal: abort.current.signal,
         cache: false,
