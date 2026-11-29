@@ -281,6 +281,18 @@ python ls_beta_dashboard.py          # writes ls_beta.json and ls_beta_funds.jso
 python ls_beta_dashboard.py --plot   # also shows the chart
 ```
 
-`dashboard/index.html` is the page of the published dashboard that reads those
-two files. This is the realised beta of public funds, not reported hedge-fund
+This is the realised beta of public funds, not reported hedge-fund
 net leverage.
+
+
+## naaim_exposure.py — NAAIM Exposure Index
+
+Downloads the weekly NAAIM Exposure Index (a survey of active managers' US
+equity exposure) from NAAIM's published spreadsheet and table, and writes
+`naaim.json` for the dashboard. `dashboard/index.html` now reads this file; the
+fund-beta script above is kept but no longer shown on the dashboard.
+
+```bash
+pip install pandas openpyxl requests
+python naaim_exposure.py
+```
