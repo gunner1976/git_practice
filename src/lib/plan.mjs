@@ -10,7 +10,7 @@ const addDays = (d, n) => new Date(d.getTime() + n * DAY);
 const parse = (s) => new Date(`${s}T12:00:00Z`);
 const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-export const TEST_DATES = ['2027-05-07', '2027-05-13'];
+export const TEST_DATES = ['2027-06-11', '2027-05-07', '2027-05-13'];
 
 // Which of the Kaplan review books covers a category, from the disciplines of its
 // topics. Only the book names are referenced; none of their content is in the app.
@@ -21,7 +21,7 @@ export function bookFor(cat) {
   const ranked = Object.entries(tally).sort((x, y) => y[1] - x[1]).map(([b]) => b);
   return ranked.slice(0, ranked[1] && tally[ranked[1]] >= tally[ranked[0]] * 0.6 ? 2 : 1);
 }
-export const DEFAULT_START = '2027-02-01';
+export const DEFAULT_START = '2027-01-03';
 
 export function buildPlan({ start = DEFAULT_START, test = TEST_DATES[0], categories }) {
   const s = parse(start);
@@ -99,4 +99,24 @@ function pickFullLengthDays(sats) {
   tail.forEach((d) => chosen.add(d));
   for (let i = 4; i < sats.length - 5; i += 4) chosen.add(sats[i]);
   return sats.filter((d) => chosen.has(d));
+}
+
+// Turns an imported day-by-day plan ({ start, test, days: [{day, weekday, title, kind, items: [text]}] })
+// into the same shape buildPlan returns, so the Plan and Home screens can show either.
+export function importedPlan(data) {
+  const days = [...(data.days ?? [])].sort((a, b) => (a.day < b.day ? -1 : 1));
+  const weeks = [];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  days.forEach((d, i) => {
+    const w = Math.floor(i / 7);
+    weeks[w] ??= { week: w + 1, phase: MONTHS[Number(d.day.slice(5, 7)) - 1], start: d.day, focus: [], days: [] };
+    weeks[w].days.push({
+      day: d.day,
+      weekday: d.weekday,
+      title: d.title,
+      items: d.items.map((t, j) => ({ key: `r:${d.day}#${j}`, title: t, kind: j === 0 && (d.kind === 'full_length' || d.kind === 'test') ? d.kind : 'task' })),
+    });
+  });
+  const fullLengths = days.filter((d) => d.kind === 'full_length').map((d) => ({ day: d.day, title: d.title }));
+  return { weeks, fullLengths, start: days[0]?.day, test: data.test ?? days.at(-1)?.day, goal: data.goal, name: data.name };
 }

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { flattenOutline, buildBank, validateBank } from './bank-core.mjs';
 import { derive, carsScoreFromAccuracy, streak, dayKey } from './derive.mjs';
 import { adaptive, passageSet, errorRetest, topicDrill } from './select.mjs';
-import { buildPlan } from './plan.mjs';
+import { buildPlan, importedPlan } from './plan.mjs';
 import { lessonsToBankFile, indexLessons } from './lessons-core.mjs';
 import { quizFor, questionScript, feedbackScript, rankLessons } from './run.mjs';
 
@@ -124,12 +124,12 @@ test('session builders keep passage questions together and in order', () => {
   assert.deepEqual(retest.items, ['cp-d003']);
 });
 
-test('plan runs Feb 1 to test day with full-lengths, a taper week and every category', () => {
+test('plan runs from the start date to test day with full-lengths, a taper week and every category', () => {
   const categories = Object.values(flat.categories);
-  for (const testDay of ['2027-05-07', '2027-05-13']) {
+  for (const testDay of ['2027-05-07', '2027-05-13', '2027-06-11']) {
     const plan = buildPlan({ test: testDay, categories });
     const days = plan.weeks.flatMap((w) => w.days);
-    assert.equal(days[0].day, '2027-02-01');
+    assert.equal(days[0].day, '2027-01-03');
     assert.equal(days.at(-1).day, testDay);
     assert.equal(plan.weeks.at(-1).phase, 'Taper');
     assert.ok(plan.fullLengths.length >= 6, `full-lengths: ${plan.fullLengths.length}`);
@@ -158,4 +158,18 @@ test('every content category has a spoken lesson, and Run mode quizzes on what w
   assert.equal(questionScript(q, 1).length, 5);
   assert.ok(feedbackScript(q, q.answer)[0] === 'Correct.');
   assert.ok(feedbackScript(q, q.answer === 'A' ? 'B' : 'A')[0].startsWith('Not quite.'));
+});
+
+test('an imported day-by-day plan becomes weeks with checkable items and full-length dates', () => {
+  const data = { name: 'My plan', test: '2027-06-11', days: [
+    { day: '2027-01-03', weekday: 'Sun', title: 'Baseline full-length', kind: 'full_length', items: ['Take the full test', 'Record results'] },
+    ...Array.from({ length: 8 }, (_, i) => ({ day: `2027-01-${String(4 + i).padStart(2, '0')}`, weekday: 'x', title: 'Topic', kind: 'content', items: ['Flashcards', '2 CARS passages'] })),
+  ] };
+  const p = importedPlan(data);
+  assert.equal(p.weeks.length, 2);
+  assert.equal(p.start, '2027-01-03');
+  assert.equal(p.test, '2027-06-11');
+  assert.deepEqual(p.fullLengths.map((f) => f.day), ['2027-01-03']);
+  assert.equal(p.weeks[0].days[0].items[0].kind, 'full_length');
+  assert.ok(p.weeks[0].days[0].items[0].key.startsWith('r:2027-01-03#'));
 });
