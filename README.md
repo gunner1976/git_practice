@@ -268,3 +268,19 @@ python hl_margin_guard.py --dex xyz --execute --watch  # type "guard" once, then
 - Not run against a funded account. The planning logic is unit-tested and the
   read-only path ran on live data, but only against an account with no
   isolated positions. Start with the dry run on your own account.
+
+## ls_beta_dashboard.py — long/short fund beta
+
+Estimates how exposed a basket of six public long/short equity funds is to the
+market: the EWMA beta (half-life 12 trading days) of the basket's daily return
+to the S&P 500 and to an equal-weight AI stock basket.
+
+```bash
+pip install yfinance pandas numpy matplotlib
+python ls_beta_dashboard.py          # writes ls_beta.json and ls_beta_funds.json
+python ls_beta_dashboard.py --plot   # also shows the chart
+```
+
+`dashboard/index.html` is the page of the published dashboard that reads those
+two files. This is the realised beta of public funds, not reported hedge-fund
+net leverage.

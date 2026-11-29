@@ -1,0 +1,239 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .lsb { display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .lsb-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .lsb-take { margin: 0; max-width: 68ch; font-size: var(--cds-font-size-body); }
+  .lsb-take b, .lsb-note b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .lsb-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+  .lsb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .lsb-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+  .lsb-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .lsb-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; font-variant-numeric: tabular-nums; }
+  .lsb-h { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+  .lsb-chart { position: relative; min-height: 280px; color: var(--color-fg-muted); }
+  .lsb-chart svg { display: block; width: 100%; overflow: visible; }
+  .lsb-chart .tick text, .lsb-chart .lsb-ref-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+  .lsb-chart .lsb-end { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .lsb-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lsb-tip span { color: var(--cds-text-secondary); display: block; }
+  .lsb-note { margin: 0; max-width: 72ch; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .lsb-scroll { overflow-x: auto; }
+  .lsb-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+  .lsb-table th { text-align: right; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .lsb-table td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+  .lsb-table th:first-child, .lsb-table td:first-child { text-align: left; }
+  .lsb-details summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .lsb-details p { max-width: 72ch; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+</style>
+
+<div class="lsb">
+  <header id="top">
+    <h1 class="lsb-title">Long/short fund beta</h1>
+  </header>
+
+  <p class="lsb-take" id="takeaway">
+    On <b data-draw="s-date" data-source="summary" data-field="date" data-row="0">—</b>, a basket of six public long/short funds moved
+    <b data-draw="s-spx" data-source="summary" data-field="spx" data-row="0">—</b>% as much as the S&amp;P 500.
+    That is lower than on <b data-draw="s-above" data-source="summary" data-field="pct_above" data-row="0">—</b>% of trading days since January 2022.
+  </p>
+
+  <section class="lsb-tiles" id="tiles">
+    <div class="lsb-card" id="tile-spx">
+      <p class="lsb-label">Beta to S&amp;P 500, latest</p>
+      <div class="lsb-big dash-skeleton"><span data-draw="t-spx" data-source="summary" data-field="spx" data-row="0">—</span>%</div>
+      <p class="lsb-sub"><span data-draw="t-spx-chg" data-source="summary" data-field="spx_chg" data-row="0">—</span> points over 5 trading days</p>
+    </div>
+    <div class="lsb-card" id="tile-ai">
+      <p class="lsb-label">Beta to AI basket, latest</p>
+      <div class="lsb-big dash-skeleton"><span data-draw="t-ai" data-source="summary" data-field="ai" data-row="0">—</span>%</div>
+      <p class="lsb-sub"><span data-draw="t-ai-chg" data-source="summary" data-field="ai_chg" data-row="0">—</span> points over 5 trading days</p>
+    </div>
+    <div class="lsb-card" id="tile-low">
+      <p class="lsb-label">Lowest 10% of days starts below</p>
+      <div class="lsb-big dash-skeleton"><span data-draw="t-p10" data-source="summary" data-field="p10_spx" data-row="0">—</span>%</div>
+      <p class="lsb-sub">beta to S&amp;P 500, since January 2022</p>
+    </div>
+  </section>
+
+  <section id="sec-spx">
+    <h2 class="lsb-h">Beta to the S&amp;P 500</h2>
+    <div class="lsb-chart dash-skeleton" id="chart-spx" data-draw="chart-spx" data-source="series summary"></div>
+  </section>
+
+  <p class="lsb-note" id="note-threshold">
+    For this basket the 50% line is close to the middle of the range, not a washout level: beta to the S&amp;P 500 was below 50% on
+    <b data-draw="s-below50" data-source="summary" data-field="share_below_50" data-row="0">—</b>% of trading days since January 2022.
+    The dashed "low 10%" line marks the level that only the lowest tenth of days fell under.
+  </p>
+
+  <section id="sec-ai">
+    <h2 class="lsb-h">Beta to an equal-weight AI basket</h2>
+    <div class="lsb-chart dash-skeleton" id="chart-ai" data-draw="chart-ai" data-source="series summary"></div>
+  </section>
+
+  <section id="sec-funds">
+    <h2 class="lsb-h">Each fund's beta to the S&amp;P 500</h2>
+    <div class="lsb-scroll">
+      <table class="lsb-table" id="fund-table" data-source="funds" data-row-key="fund">
+        <thead>
+          <tr>
+            <th data-field="fund">Fund</th>
+            <th data-field="beta_sp500">Latest (%)</th>
+            <th data-field="beta_5d_ago">5 trading days ago (%)</th>
+            <th data-field="low_since_2022">Low since 2022 (%)</th>
+            <th data-field="high_since_2022">High since 2022 (%)</th>
+          </tr>
+        </thead>
+        <tbody data-draw="fund-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="lsb-details" id="method">
+    <summary>What this measures and what it does not</summary>
+    <p>Beta is how much the fund basket moves for each 1% move in the benchmark, shown as a percent. It is estimated from daily returns with an exponentially weighted window (half-life 12 trading days), so recent days count most. The basket is the equal-weight average of BPLSX, GOGFX, JHEQX, QAI, BPIRX and CPLSX. The AI basket is the equal-weight average of NVDA, MSFT, GOOGL, AMZN, META, AVGO, TSM and AMD.</p>
+    <p>This is the realised beta of six public funds. It is not reported hedge-fund net leverage, and its level is not comparable with a prime broker's chart. JHEQX hedges with index options and QAI is a multi-strategy tracker, so neither is a stock-picking long/short fund. Prices are daily closes from Yahoo Finance; the numbers change only when the data file is regenerated.</p>
+  </details>
+</div>
+
+<script>
+  const REFERENCE = 50; // the 50% line requested for the charts
+
+  dash.calc('summary', {
+    inputs: ['series'],
+    title: 'Latest reading and where it sits since 2022',
+    description: 'Latest beta, its change over 5 trading days, and its position in the range since January 2022.',
+    fn: (series) => {
+      if (!series.length) return [];
+      const last = series[series.length - 1];
+      const prev = series[Math.max(series.length - 6, 0)];
+      const spx = series.map((r) => +r.beta_sp500);
+      const ai = series.map((r) => +r.beta_ai);
+      const round1 = (x) => Math.round(x * 10) / 10;
+      return [{
+        date: last.date,
+        spx: Math.round(+last.beta_sp500),
+        spx_chg: round1(+last.beta_sp500 - +prev.beta_sp500),
+        ai: Math.round(+last.beta_ai),
+        ai_chg: round1(+last.beta_ai - +prev.beta_ai),
+        pct_above: Math.round((spx.filter((v) => v > +last.beta_sp500).length / spx.length) * 100),
+        share_below_50: Math.round((spx.filter((v) => v < 50).length / spx.length) * 100),
+        p10_spx: Math.round(d3.quantile(spx.slice().sort(d3.ascending), 0.1)),
+        p10_ai: Math.round(d3.quantile(ai.slice().sort(d3.ascending), 0.1)),
+      }];
+    },
+  });
+
+  const parseDay = d3.utcParse('%Y-%m-%d');
+  const longDay = d3.utcFormat('%B %-d, %Y');
+  const shortDay = d3.utcFormat('%b %-d, %Y');
+  const signed = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1);
+
+  function summaryText(name, format) {
+    dash.draw(name, (el) => {
+      const s = dash.data('summary');
+      const row = s.status === 'ok' && s.data && s.data[0];
+      el.textContent = row ? format(row) : '—';
+      const box = el.closest('.dash-skeleton');
+      if (box && s.status !== 'loading') box.classList.remove('dash-skeleton');
+    });
+  }
+  summaryText('s-date', (r) => longDay(parseDay(r.date)));
+  summaryText('s-spx', (r) => r.spx);
+  summaryText('s-above', (r) => r.pct_above);
+  summaryText('s-below50', (r) => r.share_below_50);
+  summaryText('t-spx', (r) => r.spx);
+  summaryText('t-spx-chg', (r) => signed(r.spx_chg));
+  summaryText('t-ai', (r) => r.ai);
+  summaryText('t-ai-chg', (r) => signed(r.ai_chg));
+  summaryText('t-p10', (r) => r.p10_spx);
+
+  function lineChart(el, field, p10Field, label) {
+    const src = dash.data('series');
+    const sum = dash.data('summary');
+    if (src.status !== 'loading') el.classList.remove('dash-skeleton');
+    if (src.status !== 'ok' || !src.data.length) {
+      el.textContent = src.status === 'error' ? 'This chart could not load its data.' : src.status === 'ok' ? 'No data yet.' : '';
+      return;
+    }
+    const rows = src.data.map((r) => ({ t: parseDay(r.date), v: +r[field] })).filter((r) => r.t && isFinite(r.v));
+    const p10 = sum.status === 'ok' && sum.data && sum.data[0] ? sum.data[0][p10Field] : null;
+    const width = Math.max(el.clientWidth, 260);
+    const height = 280;
+    const m = { top: 14, right: 46, bottom: 26, left: 40 };
+    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.t)).range([m.left, width - m.right]);
+    const lo = Math.min(d3.min(rows, (r) => r.v), REFERENCE);
+    const hi = Math.max(d3.max(rows, (r) => r.v), REFERENCE);
+    const y = d3.scaleLinear().domain([lo, hi]).nice().range([height - m.bottom, m.top]);
+
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${width} ${height}`).attr('height', height)
+      .attr('role', 'img').attr('aria-label', `${label}, daily since January 2022, in percent`);
+    svg.append('g').attr('transform', `translate(0,${height - m.bottom})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(width / 110))).tickSizeOuter(0))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'))
+      .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.left},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickFormat((d) => d + '%').tickSize(-(width - m.left - m.right)))
+      .call((g) => g.select('.domain').remove())
+      .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)'));
+
+    const refs = [{ v: REFERENCE, text: '50%', dash: null }];
+    if (p10 != null) refs.push({ v: p10, text: 'low 10%', dash: '4 3' });
+    refs.forEach((ref) => {
+      svg.append('line').attr('x1', m.left).attr('x2', width - m.right).attr('y1', y(ref.v)).attr('y2', y(ref.v))
+        .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', ref.dash).attr('fill', 'none');
+      svg.append('text').attr('class', 'lsb-ref-label').attr('x', m.left + 4).attr('y', y(ref.v) - 4).text(ref.text);
+    });
+
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 1.6)
+      .attr('stroke-linejoin', 'round').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v)));
+    const last = rows[rows.length - 1];
+    svg.append('circle').attr('cx', x(last.t)).attr('cy', y(last.v)).attr('r', 3.5).style('fill', dash.colors[0]);
+    svg.append('text').attr('class', 'lsb-end').attr('x', x(last.t) + 7).attr('y', y(last.v) + 4).text(Math.round(last.v) + '%');
+
+    const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[0]).style('stroke', 'var(--color-bg)').attr('stroke-width', 1.5).attr('opacity', 0);
+    const tip = d3.select(el).append('div').attr('class', 'lsb-tip').property('hidden', true);
+    const bisect = d3.bisector((r) => r.t).center;
+    svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', width - m.left - m.right).attr('height', height - m.top - m.bottom)
+      .attr('fill', 'transparent')
+      .on('pointermove', (event) => {
+        const [px] = d3.pointer(event);
+        const r = rows[bisect(rows, x.invert(px))];
+        dot.attr('cx', x(r.t)).attr('cy', y(r.v)).attr('opacity', 1);
+        tip.property('hidden', false).text('');
+        tip.append('span').text(shortDay(r.t));
+        tip.append('b').text(r.v.toFixed(1) + '%');
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(Math.max(x(r.t) - tw / 2, 0), el.clientWidth - tw) + 'px')
+          .style('top', Math.max(y(r.v) - 52, 0) + 'px');
+      })
+      .on('pointerleave', () => { dot.attr('opacity', 0); tip.property('hidden', true); });
+  }
+  dash.draw('chart-spx', (el) => lineChart(el, 'beta_sp500', 'p10_spx', 'Beta of the fund basket to the S&P 500'));
+  dash.draw('chart-ai', (el) => lineChart(el, 'beta_ai', 'p10_ai', 'Beta of the fund basket to the AI stock basket'));
+
+  dash.draw('fund-rows', (tbody) => {
+    const f = dash.data('funds');
+    const cols = ['fund', 'beta_sp500', 'beta_5d_ago', 'low_since_2022', 'high_since_2022'];
+    const rows = f.status === 'ok' ? f.data : [];
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      cols.forEach((c) => {
+        const td = document.createElement('td');
+        td.textContent = c === 'fund' ? r[c] : (+r[c]).toFixed(1);
+        tr.appendChild(td);
+      });
+      return tr;
+    }));
+    if (f.status === 'error') {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = cols.length;
+      td.textContent = 'This table could not load its data.';
+      tr.appendChild(td);
+      tbody.replaceChildren(tr);
+    }
+  });
+</script>

@@ -5,3 +5,5 @@ __pycache__/
 .venv/
 .hl_wick_state.json*
 .hl_guard_state.json*
+ls_beta.json
+ls_beta_funds.json
