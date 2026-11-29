@@ -43,7 +43,6 @@ export default function Topics({ derived, bank, flat, start, go, section: initia
           </button>
         ))}
       </div>
-      <h1 className="page-title">{SECTION_NAMES[section]}</h1>
 
       {section === 'CARS' ? (
         <>

@@ -3,7 +3,7 @@ import { addEvent, exportJSON, importJSON, sync } from '../lib/store.js';
 import { Card } from '../ui.jsx';
 import { SECTIONS, SECTION_NAMES } from '../lib/bank-core.mjs';
 
-export default function Settings({ derived, bank, flat, auth, sync: syncState }) {
+export default function Settings({ derived, bank, flat, auth, sync: syncState, go }) {
   const [email, setEmail] = useState('');
   const [msg, setMsg] = useState('');
   const [name, setName] = useState(derived.settings.name ?? '');
@@ -36,7 +36,6 @@ export default function Settings({ derived, bank, flat, auth, sync: syncState })
 
   return (
     <div className="stack">
-      <h1 className="page-title">Settings</h1>
 
       <Card title="Sync between phone and laptop">
         {syncState.backend === 'claude' ? (
@@ -65,6 +64,10 @@ export default function Settings({ derived, bank, flat, auth, sync: syncState })
         )}
         {msg && <p className="small">{msg}</p>}
       </Card>
+
+      <button className="cta" onClick={() => go('personalize')}>
+        <span className="cta-text"><b>Make it yours</b><span>Colours, voice, reading speed and text size</span></span>
+      </button>
 
       <Card title="Put it on your home screen">
         <p className="small"><b>iPhone:</b> open this page in Safari, tap the Share button, then <b>Add to Home Screen</b>.</p>

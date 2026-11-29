@@ -24,7 +24,6 @@ export default function Scores({ derived }) {
 
   return (
     <div className="stack">
-      <h1 className="page-title">Official scores</h1>
       <Card title="Log a score">
         <form onSubmit={save} className="form">
           <label className="field"><span>Test</span>

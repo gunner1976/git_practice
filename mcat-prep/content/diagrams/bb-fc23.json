@@ -1,0 +1,313 @@
+{
+  "section": "BB",
+  "diagrams": [
+    {
+      "id": "D-2A-1",
+      "category": "2A",
+      "title": "Secreted proteins go rough ER → Golgi → vesicle → out the membrane",
+      "cols": 3,
+      "rows": 3,
+      "nodes": [
+        { "id": "nuc", "label": "Nucleus", "sub": "mRNA exits via pores", "col": 0, "row": 0, "kind": "input", "detail": "The gene is transcribed into mRNA inside the nucleus. The processed mRNA leaves through nuclear pores into the cytoplasm." },
+        { "id": "ribo", "label": "Ribosome", "sub": "reads a signal sequence", "col": 1, "row": 0, "kind": "step", "detail": "Translation starts on a free ribosome. If the new chain begins with a signal sequence, the ribosome is steered to the ER. Proteins without one finish in the cytosol." },
+        { "id": "rer", "label": "Rough ER", "sub": "protein threads inside", "col": 2, "row": 0, "kind": "structure", "detail": "Ribosomes stud its surface, which is why it looks rough. The growing protein is fed into the ER interior, where it folds and gets its first sugar groups." },
+        { "id": "tves", "label": "Transport vesicle", "sub": "buds off the ER", "col": 2, "row": 1, "kind": "step", "detail": "A small membrane bubble pinches off the ER carrying the new proteins and fuses with the near face of the Golgi." },
+        { "id": "golgi", "label": "Golgi apparatus", "sub": "modify, sort, label", "col": 1, "row": 1, "kind": "structure", "detail": "The cell's post office. It trims and adds sugars, then tags each protein with an address, such as a mannose-6-phosphate tag that sends enzymes to lysosomes." },
+        { "id": "sves", "label": "Secretory vesicle", "sub": "carries the cargo", "col": 0, "row": 1, "kind": "step", "detail": "Proteins addressed for export are packed into vesicles that travel along cytoskeleton tracks toward the cell surface." },
+        { "id": "lyso", "label": "Lysosome", "sub": "other address: pH ~5", "col": 1, "row": 2, "kind": "output", "detail": "Not every Golgi product leaves the cell. Digestive enzymes tagged for lysosomes are sent to these acidic sacs instead." },
+        { "id": "pm", "label": "Plasma membrane", "sub": "exocytosis", "col": 0, "row": 2, "kind": "output", "detail": "The vesicle fuses with the membrane and spills its contents outside, as with hormones like insulin. Membrane proteins in the vesicle wall stay embedded in the plasma membrane." }
+      ],
+      "edges": [
+        { "from": "nuc", "to": "ribo", "label": "mRNA" },
+        { "from": "ribo", "to": "rer", "label": "docks" },
+        { "from": "rer", "to": "tves" },
+        { "from": "tves", "to": "golgi", "label": "fuses" },
+        { "from": "golgi", "to": "sves", "label": "export tag" },
+        { "from": "golgi", "to": "lyso", "label": "lysosome tag" },
+        { "from": "sves", "to": "pm", "label": "fuses" }
+      ],
+      "steps": [
+        { "title": "Start: a message leaves the nucleus", "text": "A protein meant for export starts like any other: mRNA leaves the nucleus and a ribosome begins translating it. The first few amino acids form a signal sequence that tells the ribosome to dock on the ER.", "show": ["nuc", "ribo"] },
+        { "title": "Into the rough ER", "text": "The ribosome sits on the ER surface and threads the growing protein into the ER interior. There it folds and receives its first sugar groups.", "show": ["ribo", "rer"] },
+        { "title": "On to the Golgi", "text": "A transport vesicle buds off the ER and fuses with the Golgi. The Golgi modifies the sugars, then sorts each protein by its tag, like a post office reading addresses.", "show": ["rer", "tves", "golgi"] },
+        { "title": "Two possible addresses", "text": "Enzymes tagged for digestion are routed to lysosomes. Proteins tagged for export are packed into secretory vesicles headed for the cell surface.", "show": ["golgi", "lyso", "sves"] },
+        { "title": "Out by exocytosis", "text": "The secretory vesicle fuses with the plasma membrane and releases its cargo outside the cell. Any proteins built into the vesicle's own membrane become part of the plasma membrane.", "show": ["sves", "pm"] },
+        { "title": "Takeaway: rough, Golgi, vesicle, out", "text": "Secreted and membrane proteins are made on the rough ER, finished and sorted in the Golgi, and shipped in vesicles. Proteins made on free ribosomes skip this route and stay in the cytosol.", "show": ["nuc", "ribo", "rer", "tves", "golgi", "sves", "lyso", "pm"] }
+      ]
+    },
+    {
+      "id": "D-2B-1",
+      "category": "2B",
+      "title": "A phage either bursts its host now or hides in its DNA until stress hits",
+      "cols": 3,
+      "rows": 5,
+      "nodes": [
+        { "id": "attach", "label": "Attachment", "sub": "tail fibers grip receptor", "col": 1, "row": 0, "kind": "input", "detail": "A bacteriophage lands on a bacterium and its tail fibers bind specific receptors on the cell surface. That match decides which hosts it can infect." },
+        { "id": "inject", "label": "Inject DNA", "sub": "capsid stays outside", "col": 1, "row": 1, "kind": "step", "detail": "The phage pushes its genome through the cell wall and membrane. The empty protein coat (capsid) stays on the outside." },
+        { "id": "choice", "label": "Lytic or lysogenic?", "sub": "two possible paths", "col": 1, "row": 2, "kind": "decision", "detail": "Inside the host, the viral DNA can start copying right away (lytic) or join the host chromosome and wait (lysogenic)." },
+        { "id": "copy", "label": "Copy and build", "sub": "uses host machinery", "col": 0, "row": 2, "kind": "step", "detail": "The virus hijacks the host's ribosomes, enzymes, ATP and nucleotides to copy its genome many times and make capsid proteins." },
+        { "id": "assemble", "label": "Assemble", "sub": "genomes packed in capsids", "col": 0, "row": 3, "kind": "step", "detail": "New genomes are packaged into newly made capsids, producing many complete virus particles inside one cell." },
+        { "id": "lyse", "label": "Lysis", "sub": "cell bursts, phages spread", "col": 0, "row": 4, "kind": "output", "detail": "Viral enzymes break the cell open, killing it and releasing dozens to hundreds of new phages to infect neighbouring cells." },
+        { "id": "integrate", "label": "Integrate", "sub": "becomes a prophage", "col": 2, "row": 2, "kind": "step", "detail": "The viral DNA is spliced into the bacterial chromosome. Now called a prophage, it keeps most of its genes switched off." },
+        { "id": "divide", "label": "Copied with host", "sub": "every cell division", "col": 2, "row": 3, "kind": "output", "detail": "Each time the bacterium divides, it copies the prophage along with its own DNA, so every descendant carries the hidden virus." },
+        { "id": "induce", "label": "Induction", "sub": "stress, e.g. DNA damage", "col": 1, "row": 3, "kind": "signal", "detail": "Stress such as UV light or DNA damage makes the prophage cut itself out of the chromosome and switch into the lytic cycle." }
+      ],
+      "edges": [
+        { "from": "attach", "to": "inject" },
+        { "from": "inject", "to": "choice" },
+        { "from": "choice", "to": "copy", "label": "lytic" },
+        { "from": "copy", "to": "assemble" },
+        { "from": "assemble", "to": "lyse" },
+        { "from": "choice", "to": "integrate", "label": "lysogenic" },
+        { "from": "integrate", "to": "divide" },
+        { "from": "divide", "to": "induce", "label": "stress" },
+        { "from": "induce", "to": "choice", "label": "flip to lytic" }
+      ],
+      "steps": [
+        { "title": "Getting in", "text": "Every infection begins the same way: the phage attaches to a matching receptor and injects its DNA, leaving its coat outside. Then the viral DNA faces a choice.", "show": ["attach", "inject", "choice"] },
+        { "title": "Lytic path: copy and build", "text": "In the lytic cycle the virus takes over at once, using the host's ribosomes, enzymes and energy to copy its genome and make coat proteins.", "show": ["choice", "copy"] },
+        { "title": "Lytic path: assemble and burst", "text": "The parts are assembled into new phages, then the cell is broken open. The host dies, and the released phages go on to infect other cells.", "show": ["copy", "assemble", "lyse"] },
+        { "title": "Lysogenic path: hide", "text": "In the lysogenic cycle the viral DNA integrates into the bacterial chromosome as a prophage. The cell survives and copies the prophage every time it divides.", "show": ["choice", "integrate", "divide"] },
+        { "title": "Induction flips the switch", "text": "Stress like DNA damage makes the prophage cut itself out and enter the lytic cycle, so the hidden virus finally bursts the cell.", "show": ["divide", "induce", "choice", "copy"] },
+        { "title": "Takeaway", "text": "Lytic means copy now and kill the host. Lysogenic means integrate, ride along through host divisions, and wait. Stress can turn a lysogenic infection lytic.", "show": ["attach", "inject", "choice", "copy", "assemble", "lyse", "integrate", "divide", "induce"] }
+      ]
+    },
+    {
+      "id": "D-2C-1",
+      "category": "2C",
+      "title": "Checkpoints stop the cell cycle before damaged DNA can be copied or split",
+      "cols": 3,
+      "rows": 3,
+      "nodes": [
+        { "id": "g1", "label": "G1 phase", "sub": "grow, do normal work", "col": 0, "row": 0, "kind": "step", "detail": "The cell grows and does its job. Cells that stop dividing, like mature neurons, leave here for a resting state called G0." },
+        { "id": "chk1", "label": "G1/S checkpoint", "sub": "p53 checks for DNA damage", "col": 1, "row": 0, "kind": "decision", "detail": "The key gate. Cyclins switch on cyclin-dependent kinases (CDKs) to push the cell forward, but if DNA is damaged, p53 halts the cycle." },
+        { "id": "fix", "label": "Repair or apoptosis", "sub": "p53's two responses", "col": 1, "row": 1, "kind": "output", "detail": "p53 pauses the cycle so the DNA can be repaired. If repair fails, it triggers programmed cell death. Losing p53 removes this brake, a common step toward cancer." },
+        { "id": "s", "label": "S phase", "sub": "DNA is copied", "col": 2, "row": 0, "kind": "step", "detail": "Every chromosome is replicated. A human cell still has 46 chromosomes, but each now has two sister chromatids, so 92 chromatids." },
+        { "id": "g2", "label": "G2 phase", "sub": "grow, prepare to divide", "col": 2, "row": 1, "kind": "step", "detail": "The cell grows a bit more and makes the proteins needed for division. G1, S and G2 together are interphase." },
+        { "id": "chk2", "label": "G2/M checkpoint", "sub": "is DNA fully copied?", "col": 2, "row": 2, "kind": "decision", "detail": "Before mitosis starts, the cell checks that replication is complete and the DNA is undamaged." },
+        { "id": "mit", "label": "Mitosis", "sub": "prophase → telophase", "col": 1, "row": 2, "kind": "step", "detail": "Prophase, metaphase, anaphase, telophase. A spindle checkpoint holds anaphase until every chromosome's kinetochore is attached to the spindle." },
+        { "id": "cyto", "label": "Cytokinesis", "sub": "actin ring pinches", "col": 0, "row": 2, "kind": "step", "detail": "A ring of actin filaments tightens around the middle of the cell and splits it in two." },
+        { "id": "daughters", "label": "Two daughter cells", "sub": "46 chromosomes each", "col": 0, "row": 1, "kind": "output", "detail": "Each daughter is genetically identical to the parent. Each can re-enter G1 and start the cycle again." }
+      ],
+      "edges": [
+        { "from": "g1", "to": "chk1" },
+        { "from": "chk1", "to": "s", "label": "DNA OK" },
+        { "from": "chk1", "to": "fix", "label": "damage" },
+        { "from": "s", "to": "g2" },
+        { "from": "g2", "to": "chk2" },
+        { "from": "chk2", "to": "mit", "label": "ready" },
+        { "from": "mit", "to": "cyto" },
+        { "from": "cyto", "to": "daughters" },
+        { "from": "daughters", "to": "g1", "label": "cycle again" }
+      ],
+      "steps": [
+        { "title": "The cycle as a loop", "text": "A dividing cell goes G1, S, G2, then mitosis and cytokinesis, and its daughters start again at G1. Follow the loop clockwise around the edge of the grid.", "show": ["g1", "s", "g2", "mit", "cyto", "daughters"] },
+        { "title": "The G1/S gate", "text": "Cyclins activate CDKs to push the cell toward S phase. But first p53 checks the DNA. If it finds damage, the cell pauses to repair it, or dies by apoptosis if repair fails.", "show": ["g1", "chk1", "fix"] },
+        { "title": "Copy, then check again", "text": "Cleared cells copy all their DNA in S phase, so each chromosome now has two sister chromatids. After G2, a second checkpoint confirms copying is complete before mitosis.", "show": ["chk1", "s", "g2", "chk2"] },
+        { "title": "Divide", "text": "Mitosis separates the sister chromatids, with a spindle checkpoint making sure all are attached first. Cytokinesis then splits the cell into two identical daughters with 46 chromosomes each.", "show": ["chk2", "mit", "cyto", "daughters"] },
+        { "title": "Takeaway: brakes and accelerators", "text": "Checkpoints are the brakes; cyclin–CDK activity is the accelerator. Cancer arises when an oncogene jams the accelerator or a tumor suppressor like p53 loses the brakes.", "show": ["chk1", "fix", "chk2"] }
+      ]
+    },
+    {
+      "id": "D-2C-2",
+      "category": "2C",
+      "title": "Rising estrogen triggers the LH surge; progesterone holds the lining",
+      "cols": 3,
+      "rows": 4,
+      "nodes": [
+        { "id": "hyp", "label": "Hypothalamus", "sub": "releases GnRH", "col": 0, "row": 0, "kind": "signal", "detail": "The hypothalamus sends gonadotropin-releasing hormone (GnRH) to the anterior pituitary through a small private blood supply." },
+        { "id": "pit", "label": "Anterior pituitary", "sub": "releases FSH and LH", "col": 0, "row": 1, "kind": "signal", "detail": "In response to GnRH, the anterior pituitary releases FSH (follicle-stimulating hormone) and LH (luteinizing hormone) into the blood." },
+        { "id": "foll", "label": "Follicle grows", "sub": "follicular phase", "col": 0, "row": 2, "kind": "step", "detail": "FSH helps a follicle in the ovary mature around its oocyte. The growing follicle releases more and more estrogen." },
+        { "id": "est", "label": "Estrogen rises", "sub": "thickens the lining", "col": 1, "row": 2, "kind": "signal", "detail": "Estrogen rebuilds the uterine lining. Once it stays high enough, it switches from damping to boosting the pituitary's LH output." },
+        { "id": "surge", "label": "LH surge", "sub": "positive feedback", "col": 1, "row": 1, "kind": "signal", "detail": "High estrogen triggers a sharp spike of LH mid-cycle. This is one of the few positive-feedback loops in the body." },
+        { "id": "ovul", "label": "Ovulation", "sub": "secondary oocyte released", "col": 2, "row": 1, "kind": "step", "detail": "The LH surge makes the follicle rupture and release a secondary oocyte, paused in metaphase II until a sperm fertilizes it." },
+        { "id": "cl", "label": "Corpus luteum", "sub": "luteal phase", "col": 2, "row": 2, "kind": "structure", "detail": "The empty follicle left in the ovary becomes the corpus luteum, a temporary gland." },
+        { "id": "prog", "label": "Progesterone", "sub": "keeps lining thick", "col": 2, "row": 3, "kind": "signal", "detail": "The corpus luteum secretes progesterone (plus estrogen), which keeps the uterine lining ready for an embryo and suppresses GnRH, FSH and LH." },
+        { "id": "preg", "label": "Embryo implants?", "sub": "hCG decides", "col": 1, "row": 3, "kind": "decision", "detail": "An implanted embryo makes hCG, which keeps the corpus luteum alive so progesterone stays high. hCG is what pregnancy tests detect." },
+        { "id": "mens", "label": "Menstruation", "sub": "lining sheds", "col": 0, "row": 3, "kind": "output", "detail": "Without hCG the corpus luteum breaks down, progesterone falls, and the lining sheds. Low hormones release the brake on GnRH and a new cycle begins." }
+      ],
+      "edges": [
+        { "from": "hyp", "to": "pit", "label": "GnRH" },
+        { "from": "pit", "to": "foll", "label": "FSH" },
+        { "from": "foll", "to": "est" },
+        { "from": "est", "to": "surge", "label": "high level" },
+        { "from": "surge", "to": "ovul" },
+        { "from": "ovul", "to": "cl" },
+        { "from": "cl", "to": "prog" },
+        { "from": "prog", "to": "preg" },
+        { "from": "preg", "to": "mens", "label": "no hCG" }
+      ],
+      "steps": [
+        { "title": "The control chain", "text": "The cycle is run from the brain. The hypothalamus releases GnRH, which tells the anterior pituitary to release FSH and LH.", "show": ["hyp", "pit"] },
+        { "title": "Follicular phase", "text": "FSH grows a follicle in the ovary, and the follicle pours out rising estrogen, which rebuilds the uterine lining.", "show": ["pit", "foll", "est"] },
+        { "title": "The surge and ovulation", "text": "When estrogen stays high, it flips to positive feedback and triggers an LH surge. The surge makes the follicle release its oocyte: ovulation.", "show": ["est", "surge", "ovul"] },
+        { "title": "Luteal phase", "text": "The leftover follicle becomes the corpus luteum, which makes progesterone. Progesterone keeps the lining thick and holds GnRH, FSH and LH down.", "show": ["ovul", "cl", "prog"] },
+        { "title": "Pregnancy or a new cycle", "text": "If an embryo implants, its hCG keeps the corpus luteum, and progesterone, going. If not, the corpus luteum breaks down, progesterone falls, and the lining sheds as menstruation.", "show": ["prog", "preg", "mens"] },
+        { "title": "Takeaway", "text": "FSH grows the follicle, estrogen's peak sparks the LH surge that causes ovulation, and the corpus luteum's progesterone keeps the lining. hCG from an embryo is what rescues the corpus luteum.", "show": ["hyp", "pit", "foll", "est", "surge", "ovul", "cl", "prog", "preg", "mens"] }
+      ]
+    },
+    {
+      "id": "D-3A-1",
+      "category": "3A",
+      "title": "Na⁺ in fires the axon, K⁺ out resets it, Ca²⁺ in releases transmitter",
+      "cols": 3,
+      "rows": 3,
+      "nodes": [
+        { "id": "dend", "label": "Dendrites", "sub": "inputs add up; rest −70 mV", "col": 0, "row": 0, "kind": "input", "detail": "Incoming signals cause small graded changes in voltage that sum together. At rest the inside is about −70 mV, set mostly by K⁺ leaking out." },
+        { "id": "hill", "label": "Axon hillock", "sub": "threshold ≈ −55 mV?", "col": 1, "row": 0, "kind": "decision", "detail": "The trigger zone. If the summed input brings it to threshold, an action potential fires. It is all or none: a stronger stimulus gives more frequent spikes, not bigger ones." },
+        { "id": "na", "label": "Na⁺ channels open", "sub": "depolarization", "col": 2, "row": 0, "kind": "step", "detail": "Voltage-gated Na⁺ channels snap open and Na⁺ rushes in, driving the inside positive. Lidocaine blocks these channels, so pain signals can't fire." },
+        { "id": "k", "label": "K⁺ channels open", "sub": "repolarization", "col": 2, "row": 1, "kind": "step", "detail": "Na⁺ channels inactivate and K⁺ flows out, returning the inside to negative and briefly overshooting (hyperpolarization). Inactivated Na⁺ channels create the refractory period." },
+        { "id": "cond", "label": "Saltatory conduction", "sub": "jumps node to node", "col": 1, "row": 1, "kind": "step", "detail": "Myelin (Schwann cells in the PNS, oligodendrocytes in the CNS) insulates the axon, so the signal jumps between nodes of Ranvier much faster. MS strips CNS myelin." },
+        { "id": "term", "label": "Axon terminal", "sub": "voltage-gated Ca²⁺ opens", "col": 0, "row": 1, "kind": "structure", "detail": "When the action potential arrives at the end of the axon, voltage-gated Ca²⁺ channels open and Ca²⁺ flows into the terminal." },
+        { "id": "ves", "label": "Vesicles fuse", "sub": "transmitter released", "col": 0, "row": 2, "kind": "step", "detail": "Ca²⁺ triggers vesicles full of neurotransmitter to fuse with the membrane and empty into the synaptic cleft." },
+        { "id": "rec", "label": "Receptors bind", "sub": "next cell excited/inhibited", "col": 1, "row": 2, "kind": "signal", "detail": "Transmitter crosses the cleft and binds receptors on the next cell, nudging its voltage toward threshold (excitatory) or away from it (inhibitory)." },
+        { "id": "clear", "label": "Signal cleared", "sub": "enzyme, reuptake, diffusion", "col": 2, "row": 2, "kind": "output", "detail": "The transmitter is removed so the message stays brief: an enzyme breaks it down (as acetylcholinesterase does), it is pumped back in, or it diffuses away." }
+      ],
+      "edges": [
+        { "from": "dend", "to": "hill", "label": "summed input" },
+        { "from": "hill", "to": "na", "label": "threshold" },
+        { "from": "na", "to": "k", "label": "~1 ms later" },
+        { "from": "k", "to": "cond" },
+        { "from": "cond", "to": "term" },
+        { "from": "term", "to": "ves", "label": "Ca²⁺ in" },
+        { "from": "ves", "to": "rec", "label": "crosses cleft" },
+        { "from": "rec", "to": "clear" }
+      ],
+      "groups": [
+        { "label": "Along the neuron (electrical)", "col": 0, "row": 0, "cols": 3, "rows": 2 },
+        { "label": "At the synapse (chemical)", "col": 0, "row": 2, "cols": 3, "rows": 1 }
+      ],
+      "steps": [
+        { "title": "Inputs reach the trigger zone", "text": "At rest the neuron's inside sits near −70 mV. Signals arriving at the dendrites add up, and if the axon hillock reaches threshold (about −55 mV), an all-or-none action potential fires.", "show": ["dend", "hill"] },
+        { "title": "Na⁺ in, then K⁺ out", "text": "Voltage-gated Na⁺ channels open and Na⁺ rushes in: depolarization. Then the Na⁺ channels inactivate and K⁺ channels open, so K⁺ flows out and the cell repolarizes, briefly overshooting.", "show": ["hill", "na", "k"] },
+        { "title": "Racing down the axon", "text": "Each patch of axon fires the next. Inactivated Na⁺ channels behind the spike keep it moving one way, and myelin lets it jump node to node for speed.", "show": ["k", "cond", "term"] },
+        { "title": "Electrical becomes chemical", "text": "At the terminal, voltage-gated Ca²⁺ channels open. Ca²⁺ entry makes vesicles fuse and release neurotransmitter, which binds receptors on the next cell.", "show": ["term", "ves", "rec"] },
+        { "title": "Ending the message", "text": "The transmitter is cleared by an enzyme, reuptake or diffusion, so each signal is brief and the synapse is ready for the next one.", "show": ["rec", "clear"] },
+        { "title": "Takeaway", "text": "Na⁺ in depolarizes, K⁺ out repolarizes, and Ca²⁺ in at the terminal releases transmitter. Upper rows are the electrical signal; the bottom row is the chemical handoff.", "show": ["dend", "hill", "na", "k", "cond", "term", "ves", "rec", "clear"] }
+      ]
+    },
+    {
+      "id": "D-3A-2",
+      "category": "3A",
+      "title": "Peptide hormones signal at the surface; steroids go inside to change genes",
+      "cols": 2,
+      "rows": 5,
+      "nodes": [
+        { "id": "pep", "label": "Peptide hormone", "sub": "e.g. insulin, glucagon", "col": 0, "row": 0, "kind": "input", "detail": "A chain of amino acids. It is water-soluble, so it travels freely dissolved in blood plasma." },
+        { "id": "surf", "label": "Surface receptor", "sub": "can't cross the membrane", "col": 0, "row": 1, "kind": "structure", "detail": "Being polar, the hormone can't pass the oily membrane, so it binds a receptor on the outside of the cell." },
+        { "id": "second", "label": "Second messenger", "sub": "e.g. cAMP", "col": 0, "row": 2, "kind": "signal", "detail": "The bound receptor switches on an inside relay, often via a G protein that makes cAMP. One hormone can trigger many messenger molecules, amplifying the signal." },
+        { "id": "kin", "label": "Enzymes switched", "sub": "kinases modify proteins", "col": 0, "row": 3, "kind": "step", "detail": "cAMP activates kinases that add phosphate groups to existing proteins, turning them on or off within seconds to minutes." },
+        { "id": "fast", "label": "Fast, brief effect", "col": 0, "row": 4, "kind": "output", "detail": "Because it changes proteins already in the cell, the response is quick, and it fades quickly once the hormone is gone. Epinephrine, an amine, works this way too." },
+        { "id": "ster", "label": "Steroid hormone", "sub": "e.g. cortisol, estrogen", "col": 1, "row": 0, "kind": "input", "detail": "A lipid built from cholesterol. Being fat-soluble, it rides through the blood on carrier proteins." },
+        { "id": "cross", "label": "Crosses membrane", "sub": "binds receptor inside", "col": 1, "row": 1, "kind": "structure", "detail": "It slips straight through the lipid bilayer and binds a receptor in the cytoplasm or nucleus." },
+        { "id": "complex", "label": "Hormone–receptor pair", "sub": "acts in the nucleus", "col": 1, "row": 2, "kind": "signal", "detail": "The hormone–receptor complex binds specific DNA sequences. Thyroid hormone, though an amine, works this way too." },
+        { "id": "genes", "label": "Genes switched", "sub": "new mRNA, new protein", "col": 1, "row": 3, "kind": "step", "detail": "Transcription of target genes goes up or down, so the cell builds a different set of proteins." },
+        { "id": "slow", "label": "Slow, lasting effect", "col": 1, "row": 4, "kind": "output", "detail": "Making new proteins takes hours, but the effect persists long after, as long as those proteins remain." }
+      ],
+      "edges": [
+        { "from": "pep", "to": "surf", "label": "binds outside" },
+        { "from": "surf", "to": "second" },
+        { "from": "second", "to": "kin" },
+        { "from": "kin", "to": "fast" },
+        { "from": "ster", "to": "cross", "label": "diffuses in" },
+        { "from": "cross", "to": "complex" },
+        { "from": "complex", "to": "genes", "label": "binds DNA" },
+        { "from": "genes", "to": "slow" }
+      ],
+      "groups": [
+        { "label": "Peptide (water-soluble)", "col": 0, "row": 0, "cols": 1, "rows": 5 },
+        { "label": "Steroid (fat-soluble)", "col": 1, "row": 0, "cols": 1, "rows": 5 }
+      ],
+      "steps": [
+        { "title": "Chemistry predicts the mechanism", "text": "Whether a hormone dissolves in water or in fat decides where its receptor is and how fast it acts. Compare the two columns side by side.", "show": ["pep", "ster"] },
+        { "title": "Peptides knock at the door", "text": "Peptide hormones are polar, so they can't cross the membrane. They bind a surface receptor, which relays the message inside through a second messenger such as cAMP.", "show": ["pep", "surf", "second"] },
+        { "title": "Peptides: fast and brief", "text": "The second messenger activates kinases that switch existing enzymes on or off. The response comes within seconds to minutes and fades quickly.", "show": ["second", "kin", "fast"] },
+        { "title": "Steroids walk right in", "text": "Steroids are lipids from cholesterol, carried in blood by proteins. They cross the membrane, bind a receptor inside, and the pair acts on DNA to change which genes are transcribed.", "show": ["ster", "cross", "complex", "genes"] },
+        { "title": "Takeaway", "text": "Peptides: surface receptor, second messenger, fast and short. Steroids: inside receptor, gene expression, slow and long-lasting. Epinephrine acts like a peptide; thyroid hormone acts like a steroid.", "show": ["fast", "slow", "surf", "complex"] }
+      ]
+    },
+    {
+      "id": "D-3B-1",
+      "category": "3B",
+      "title": "Blood loops twice: right heart to lungs, left heart to the body",
+      "cols": 4,
+      "rows": 3,
+      "nodes": [
+        { "id": "vc", "label": "Venae cavae", "sub": "O₂-poor blood returns", "col": 0, "row": 0, "kind": "input", "detail": "The superior and inferior venae cavae bring oxygen-poor blood from the body back to the heart. Veins carry blood toward the heart." },
+        { "id": "ra", "label": "Right atrium", "sub": "receiving chamber", "col": 1, "row": 0, "kind": "structure", "detail": "Collects returning blood from the body and passes it down to the right ventricle." },
+        { "id": "rv", "label": "Right ventricle", "sub": "low-pressure pump", "col": 2, "row": 0, "kind": "structure", "detail": "Pumps blood only to the nearby lungs, so its wall is thinner than the left ventricle's." },
+        { "id": "pa", "label": "Pulmonary artery", "sub": "O₂-poor, leaving heart", "col": 3, "row": 0, "kind": "step", "detail": "An artery that carries oxygen-poor blood. It still counts as an artery because it carries blood away from the heart." },
+        { "id": "lung", "label": "Lung capillaries", "sub": "around the alveoli", "col": 3, "row": 1, "kind": "step", "detail": "Across thin alveolar walls, O₂ diffuses into the blood and CO₂ diffuses out to be exhaled." },
+        { "id": "pv", "label": "Pulmonary veins", "sub": "O₂-rich, returning", "col": 3, "row": 2, "kind": "step", "detail": "Veins that carry oxygen-rich blood, from the lungs back to the heart." },
+        { "id": "la", "label": "Left atrium", "sub": "receiving chamber", "col": 2, "row": 2, "kind": "structure", "detail": "Collects oxygen-rich blood from the lungs and passes it to the left ventricle." },
+        { "id": "lv", "label": "Left ventricle", "sub": "thickest wall", "col": 1, "row": 2, "kind": "structure", "detail": "The strongest chamber. It must generate high pressure to push blood through the entire body." },
+        { "id": "ao", "label": "Aorta", "sub": "to the whole body", "col": 0, "row": 2, "kind": "step", "detail": "The body's largest artery, carrying oxygen-rich blood out from the left ventricle to every organ." },
+        { "id": "tis", "label": "Body capillaries", "sub": "O₂ out, CO₂ in", "col": 0, "row": 1, "kind": "step", "detail": "In the tissues, O₂ is released to cells and CO₂ is picked up, mostly carried back as bicarbonate. Warm, acidic, CO₂-rich tissue helps hemoglobin let go of O₂." }
+      ],
+      "edges": [
+        { "from": "vc", "to": "ra" },
+        { "from": "ra", "to": "rv", "label": "tricuspid valve" },
+        { "from": "rv", "to": "pa", "label": "pulmonary valve" },
+        { "from": "pa", "to": "lung" },
+        { "from": "lung", "to": "pv" },
+        { "from": "pv", "to": "la" },
+        { "from": "la", "to": "lv", "label": "mitral valve" },
+        { "from": "lv", "to": "ao", "label": "aortic valve" },
+        { "from": "ao", "to": "tis" },
+        { "from": "tis", "to": "vc" }
+      ],
+      "groups": [
+        { "label": "Right heart", "col": 1, "row": 0, "cols": 2, "rows": 1 },
+        { "label": "Left heart", "col": 1, "row": 2, "cols": 2, "rows": 1 }
+      ],
+      "steps": [
+        { "title": "One loop, two circuits", "text": "Follow the blood clockwise around the grid's edge. The top row is the right heart sending blood to the lungs; the bottom row is the left heart sending it to the body.", "show": ["vc", "ra", "rv", "pa", "lung", "pv", "la", "lv", "ao", "tis"] },
+        { "title": "Right heart", "text": "Oxygen-poor blood from the venae cavae enters the right atrium, passes the tricuspid valve into the right ventricle, and is pumped into the pulmonary artery.", "show": ["vc", "ra", "rv", "pa"] },
+        { "title": "Lungs", "text": "In capillaries wrapped around the alveoli, blood picks up O₂ and drops off CO₂. The pulmonary veins carry the now oxygen-rich blood back to the heart.", "show": ["pa", "lung", "pv"] },
+        { "title": "Left heart", "text": "Blood enters the left atrium, passes the mitral valve into the left ventricle, the thickest-walled chamber, and is pumped out through the aorta.", "show": ["pv", "la", "lv", "ao"] },
+        { "title": "Body and back", "text": "In tissue capillaries O₂ is unloaded and CO₂ is picked up. Oxygen-poor blood then returns through the venae cavae to start the loop again.", "show": ["ao", "tis", "vc"] },
+        { "title": "Takeaway", "text": "Arteries leave the heart and veins return to it, whatever their O₂ content, which is why the pulmonary artery is oxygen-poor and the pulmonary veins are oxygen-rich.", "show": ["pa", "pv", "ao", "vc"] }
+      ]
+    },
+    {
+      "id": "D-3B-2",
+      "category": "3B",
+      "title": "The nephron filters everything, then takes back what the body needs",
+      "cols": 4,
+      "rows": 3,
+      "nodes": [
+        { "id": "glom", "label": "Glomerulus", "sub": "filtration", "col": 0, "row": 0, "kind": "input", "detail": "Blood pressure pushes water and small solutes out of this capillary ball into Bowman's capsule. Blood cells and large proteins stay in the blood." },
+        { "id": "pct", "label": "Proximal tubule", "sub": "takes back the most", "col": 1, "row": 0, "kind": "step", "detail": "Reabsorbs nearly all glucose and amino acids (glucose rides in with Na⁺) and about two-thirds of the salt and water." },
+        { "id": "desc", "label": "Descending limb", "sub": "water out, not salt", "col": 1, "row": 1, "kind": "step", "detail": "Permeable to water but not salt. As it dips into the salty medulla, water leaves by osmosis and the filtrate becomes concentrated." },
+        { "id": "asc", "label": "Ascending limb", "sub": "salt out, not water", "col": 2, "row": 1, "kind": "step", "detail": "Impermeable to water, it pumps NaCl out into the medulla. The filtrate becomes dilute while the surrounding tissue gets saltier." },
+        { "id": "med", "label": "Salty medulla", "sub": "built by the loop", "col": 2, "row": 2, "kind": "structure", "detail": "The high salt concentration deep in the kidney is what lets water be drawn out of the collecting duct to make concentrated urine." },
+        { "id": "dct", "label": "Distal tubule", "sub": "aldosterone: Na⁺ in", "col": 2, "row": 0, "kind": "step", "detail": "Fine-tunes salt. Aldosterone increases Na⁺ reabsorption (and K⁺ secretion) in the distal nephron, and water follows the salt, raising blood volume." },
+        { "id": "cd", "label": "Collecting duct", "sub": "runs down into medulla", "col": 3, "row": 0, "kind": "step", "detail": "Carries the filtrate back down through the salty medulla, giving one last chance to reclaim water." },
+        { "id": "adh", "label": "ADH present?", "sub": "inserts aquaporins", "col": 3, "row": 1, "kind": "decision", "detail": "ADH from the posterior pituitary puts water channels in the duct, so water flows out into the salty medulla. Alcohol suppresses ADH, so more water is lost." },
+        { "id": "urine", "label": "Urine", "sub": "concentrated or dilute", "col": 3, "row": 2, "kind": "output", "detail": "With ADH, little concentrated urine; without it, lots of dilute urine. Urine then flows to the ureter and bladder." }
+      ],
+      "edges": [
+        { "from": "glom", "to": "pct", "label": "filtrate" },
+        { "from": "pct", "to": "desc" },
+        { "from": "desc", "to": "asc", "label": "hairpin turn" },
+        { "from": "asc", "to": "med", "label": "pumps NaCl out" },
+        { "from": "asc", "to": "dct" },
+        { "from": "dct", "to": "cd" },
+        { "from": "cd", "to": "adh" },
+        { "from": "adh", "to": "urine" }
+      ],
+      "groups": [
+        { "label": "Cortex", "col": 0, "row": 0, "cols": 4, "rows": 1 },
+        { "label": "Medulla", "col": 1, "row": 1, "cols": 3, "rows": 2 }
+      ],
+      "steps": [
+        { "title": "Filter first", "text": "At the glomerulus, blood pressure pushes water and small solutes into the nephron. Cells and big proteins stay behind. Everything after this is about taking back what the body needs.", "show": ["glom"] },
+        { "title": "Bulk reabsorption", "text": "The proximal tubule reclaims nearly all the glucose and amino acids and about two-thirds of the salt and water. If glucose shows up in urine, these carriers were overwhelmed.", "show": ["glom", "pct"] },
+        { "title": "The loop builds a salty medulla", "text": "The descending limb lets water out but not salt. The ascending limb pumps salt out but holds water in. Together they make the deep kidney tissue very salty.", "show": ["desc", "asc", "med"] },
+        { "title": "Aldosterone tunes salt", "text": "In the distal tubule, aldosterone boosts Na⁺ reabsorption. Water follows the salt, so blood volume and pressure rise.", "show": ["asc", "dct"] },
+        { "title": "ADH tunes water", "text": "The collecting duct passes back through the salty medulla. With ADH, aquaporins let water flow out, giving concentrated urine. Without ADH, the water stays in and urine is dilute.", "show": ["dct", "cd", "adh", "med", "urine"] },
+        { "title": "Takeaway", "text": "Filter at the glomerulus, take back most of it in the proximal tubule, use the loop to salt the medulla, then let aldosterone set salt and ADH set water at the end.", "show": ["glom", "pct", "desc", "asc", "med", "dct", "cd", "adh", "urine"] }
+      ]
+    }
+  ]
+}

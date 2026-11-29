@@ -74,7 +74,6 @@ export default function Tutor({ bank, context, derived }) {
   if (sample === null) {
     return (
       <div className="stack">
-        <h1 className="page-title">Voice tutor</h1>
         <Card><p>The tutor needs this page open on claude.ai, with Claude allowed for it. If you were asked whether this page may use Claude and said no, you can change that in the page’s Permissions menu.</p></Card>
       </div>
     );
@@ -82,7 +81,6 @@ export default function Tutor({ bank, context, derived }) {
 
   return (
     <div className="stack tutor">
-      <h1 className="page-title">Voice tutor</h1>
       {q && (
         <Card>
           <p className="small muted">Asking about</p>

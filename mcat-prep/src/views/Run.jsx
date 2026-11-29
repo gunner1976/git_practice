@@ -10,9 +10,9 @@ const VOICE_LABEL = { claude: 'Claude voice', device: "your phone's built-in voi
 
 // Run mode: listen to a lesson while running, then walk and answer spoken
 // questions on it, and repeat until the workout time is up.
-export default function Run({ derived, bank, lessons, go }) {
+export default function Run({ derived, bank, lessons, go, initialLesson }) {
   const ranked = useMemo(() => rankLessons(lessons, bank, derived), [lessons, bank, derived]);
-  const [cfg, setCfg] = useState({ minutes: 30, segs: 1, qs: 3, lesson: 'smart' });
+  const [cfg, setCfg] = useState({ minutes: 30, segs: 1, qs: 3, lesson: lessons[initialLesson] ? initialLesson : 'smart' });
   const [voice, setVoice] = useState({ speak: 'none', listen: 'none' });
   const [phase, setPhase] = useState('setup'); // setup | run | walk | done
   const [view, setView] = useState({});
@@ -156,7 +156,6 @@ export default function Run({ derived, bank, lessons, go }) {
     const segMin = pick ? Math.round(segmentMinutes(pick.segments[0])) || 3 : 3;
     return (
       <div className="stack">
-        <h1 className="page-title">Run mode</h1>
         <p className="muted">Listen to a lesson while you run. When it pauses, slow to a walk and answer a few spoken questions on what you just heard. Then back to running for the next part, until your time is up.</p>
         {Object.keys(lessons).length === 0 ? (
           <Card><p>Lessons are still being added. Check back soon.</p></Card>
@@ -206,7 +205,7 @@ export default function Run({ derived, bank, lessons, go }) {
     const right = s.answers.filter((a) => a.correct).length;
     return (
       <div className="stack">
-        <h1 className="page-title">Run complete</h1>
+        <h2 className="section-title">Run complete</h2>
         <Card>
           <div className="tiles">
             <div className="tile"><div className="tile-value">{mmss(elapsed)}</div><div className="tile-label">workout</div></div>

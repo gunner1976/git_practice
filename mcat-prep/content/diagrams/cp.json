@@ -1,0 +1,3283 @@
+{
+  "section": "CP",
+  "diagrams": [
+    {
+      "id": "D-4A-1",
+      "category": "4A",
+      "title": "Balanced forces, energy, or F = ma: three questions pick the equation",
+      "cols": 3,
+      "rows": 5,
+      "nodes": [
+        {
+          "id": "read",
+          "label": "Read the problem",
+          "sub": "list givens and the unknown",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "Before writing an equation, sketch the forces on the object and note what you are given (forces, speeds, heights, time) and what is asked."
+        },
+        {
+          "id": "bal",
+          "label": "Forces balanced?",
+          "sub": "at rest or constant velocity",
+          "col": 0,
+          "row": 1,
+          "kind": "decision",
+          "detail": "Constant velocity, including rest, means zero net force. A skydiver at terminal velocity is still falling, but drag exactly matches weight."
+        },
+        {
+          "id": "eq",
+          "label": "Equilibrium",
+          "sub": "ΣF = 0: up = down, L = R",
+          "col": 1,
+          "row": 1,
+          "kind": "output",
+          "detail": "Set opposing forces equal and solve. Zero net force allows steady motion in a straight line, not just rest."
+        },
+        {
+          "id": "tq",
+          "label": "Torque balance",
+          "sub": "τ = force × lever arm",
+          "col": 2,
+          "row": 1,
+          "kind": "step",
+          "detail": "If the object could rotate, also set clockwise torques equal to counterclockwise torques. The biceps attaches close to the elbow, so it must pull several times the weight held in the hand."
+        },
+        {
+          "id": "enq",
+          "label": "Speeds & heights only?",
+          "sub": "no time asked",
+          "col": 0,
+          "row": 2,
+          "kind": "decision",
+          "detail": "If the question links speed to height or distance and never asks how long, energy is usually the shortest route."
+        },
+        {
+          "id": "en",
+          "label": "Energy conservation",
+          "sub": "mgh ↔ ½mv²; W_net = ΔKE",
+          "col": 1,
+          "row": 2,
+          "kind": "output",
+          "detail": "Without friction, potential energy converts to kinetic energy and the total stays constant, so a falling object's final speed does not depend on its mass. Net work equals the change in kinetic energy."
+        },
+        {
+          "id": "fr",
+          "label": "Friction → heat",
+          "sub": "mechanical energy is lost",
+          "col": 2,
+          "row": 2,
+          "kind": "step",
+          "detail": "With friction or drag, some mechanical energy becomes thermal energy. Count it as negative work done by friction (friction force × distance slid)."
+        },
+        {
+          "id": "accq",
+          "label": "Acceleration or time?",
+          "sub": "speed changing or time asked",
+          "col": 0,
+          "row": 3,
+          "kind": "decision",
+          "detail": "If forces are unbalanced and the question asks for acceleration, time, or how far in a given time, use Newton's second law and kinematics."
+        },
+        {
+          "id": "nl",
+          "label": "Newton's 2nd law",
+          "sub": "F_net = ma",
+          "col": 1,
+          "row": 3,
+          "kind": "output",
+          "detail": "Add the forces from your sketch to get the net force, then divide by mass to get acceleration. Weight is mg; the normal force equals mg only on a level surface with nothing else pushing."
+        },
+        {
+          "id": "kin",
+          "label": "Kinematics",
+          "sub": "v = v₀ + at; d = v₀t + ½at²",
+          "col": 2,
+          "row": 3,
+          "kind": "output",
+          "detail": "For constant acceleration. In free fall a ≈ 10 m/s² downward. For a projectile, horizontal speed stays constant while vertical motion is free fall."
+        },
+        {
+          "id": "perq",
+          "label": "Motion repeats?",
+          "sub": "springs, pendulums",
+          "col": 0,
+          "row": 4,
+          "kind": "decision",
+          "detail": "Back-and-forth motion around a resting position, with a restoring force pointing toward it, is periodic motion."
+        },
+        {
+          "id": "per",
+          "label": "Periodic motion",
+          "sub": "f = 1/T",
+          "col": 1,
+          "row": 4,
+          "kind": "output",
+          "detail": "A pendulum's period depends on length and g, not mass: four times the length doubles the period. On a spring, a heavier mass oscillates more slowly and a stiffer spring faster."
+        }
+      ],
+      "edges": [
+        {
+          "from": "read",
+          "to": "bal"
+        },
+        {
+          "from": "bal",
+          "to": "eq",
+          "label": "yes"
+        },
+        {
+          "from": "eq",
+          "to": "tq",
+          "label": "can it rotate?"
+        },
+        {
+          "from": "bal",
+          "to": "enq",
+          "label": "no"
+        },
+        {
+          "from": "enq",
+          "to": "en",
+          "label": "yes"
+        },
+        {
+          "from": "en",
+          "to": "fr",
+          "label": "if friction"
+        },
+        {
+          "from": "enq",
+          "to": "accq",
+          "label": "no"
+        },
+        {
+          "from": "accq",
+          "to": "nl",
+          "label": "yes"
+        },
+        {
+          "from": "nl",
+          "to": "kin",
+          "label": "then"
+        },
+        {
+          "from": "accq",
+          "to": "perq",
+          "label": "no"
+        },
+        {
+          "from": "perq",
+          "to": "per",
+          "label": "yes"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Start with what you are given",
+          "text": "Most force and energy questions yield to a short series of questions. List the givens and the unknown, then work down the left column until one question answers yes.",
+          "show": [
+            "read"
+          ]
+        },
+        {
+          "title": "Balanced? Use equilibrium",
+          "text": "If the object is at rest or moving at constant velocity, net force is zero, so opposing forces are equal. If it could also turn, balance torques: force times lever arm clockwise equals counterclockwise.",
+          "show": [
+            "bal",
+            "eq",
+            "tq"
+          ]
+        },
+        {
+          "title": "No time? Use energy",
+          "text": "When the question connects speed and height without asking how long, trade potential for kinetic energy. Friction turns some mechanical energy into heat, so subtract that work.",
+          "show": [
+            "enq",
+            "en",
+            "fr"
+          ]
+        },
+        {
+          "title": "Time or acceleration? Use F = ma",
+          "text": "Find the net force, divide by mass for acceleration, then use the constant-acceleration equations for time, speed, or distance.",
+          "show": [
+            "accq",
+            "nl",
+            "kin"
+          ]
+        },
+        {
+          "title": "Takeaway",
+          "text": "Repeating motion has its own rules: a pendulum's period depends on length, not mass. Overall: balanced means equilibrium, speed-and-height means energy, time-and-acceleration means F = ma plus kinematics.",
+          "show": [
+            "perq",
+            "per",
+            "bal",
+            "enq",
+            "accq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-4B-1",
+      "category": "4B",
+      "title": "At a narrowing, blood speeds up and its pressure on the wall drops",
+      "cols": 3,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "q",
+          "label": "Steady flow in",
+          "sub": "flow rate Q = A × v",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "For a liquid in a closed tube, the volume passing any point each second is the same along the whole length. Flow rate equals cross-sectional area times speed."
+        },
+        {
+          "id": "wide",
+          "label": "Wide artery",
+          "sub": "large A, slow v",
+          "col": 1,
+          "row": 0,
+          "kind": "structure",
+          "detail": "In the wide stretch, the flow is spread over a big cross-section, so the blood moves relatively slowly and wall pressure is relatively high."
+        },
+        {
+          "id": "nar",
+          "label": "Narrowed segment",
+          "sub": "A shrinks (stenosis)",
+          "col": 2,
+          "row": 0,
+          "kind": "structure",
+          "detail": "A plaque narrows the channel. The same volume per second must squeeze through a smaller area."
+        },
+        {
+          "id": "fast",
+          "label": "Blood speeds up",
+          "sub": "A₁v₁ = A₂v₂",
+          "col": 2,
+          "row": 1,
+          "kind": "step",
+          "detail": "Continuity: halve the area and the speed doubles. Like a thumb over a garden hose."
+        },
+        {
+          "id": "lowp",
+          "label": "Wall pressure falls",
+          "sub": "faster flow → lower pressure",
+          "col": 1,
+          "row": 1,
+          "kind": "signal",
+          "detail": "Where the blood moves faster, more of its energy is kinetic, so less is left as pressure. The pressure on the vessel wall is lowest in the narrowest part."
+        },
+        {
+          "id": "bern",
+          "label": "Bernoulli's sum",
+          "sub": "P + ½ρv² + ρgh = constant",
+          "col": 0,
+          "row": 1,
+          "kind": "structure",
+          "detail": "For an ideal fluid along a streamline, pressure, kinetic energy per volume, and potential energy per volume add to a constant. At the same height, a rise in ½ρv² must be paid for by a drop in P."
+        },
+        {
+          "id": "turb",
+          "label": "Turbulence",
+          "sub": "heard as a bruit or murmur",
+          "col": 2,
+          "row": 2,
+          "kind": "output",
+          "detail": "At high enough speed, smooth layered (laminar) flow breaks into swirls. Turbulent flow is noisy, which is what a stethoscope picks up over a narrowed artery."
+        }
+      ],
+      "edges": [
+        {
+          "from": "q",
+          "to": "wide"
+        },
+        {
+          "from": "wide",
+          "to": "nar"
+        },
+        {
+          "from": "nar",
+          "to": "fast",
+          "label": "same Q"
+        },
+        {
+          "from": "fast",
+          "to": "lowp",
+          "label": "Bernoulli"
+        },
+        {
+          "from": "bern",
+          "to": "lowp",
+          "label": "explains"
+        },
+        {
+          "from": "fast",
+          "to": "turb",
+          "label": "if fast enough"
+        }
+      ],
+      "groups": [
+        {
+          "label": "One artery, left to right",
+          "col": 0,
+          "row": 0,
+          "cols": 3,
+          "rows": 1
+        }
+      ],
+      "steps": [
+        {
+          "title": "One artery with a narrowing",
+          "text": "Follow blood along a single artery. The flow rate Q, area times speed, is the same at every cross-section because liquid does not pile up or vanish.",
+          "show": [
+            "q",
+            "wide"
+          ]
+        },
+        {
+          "title": "Continuity: smaller area, faster flow",
+          "text": "At the stenosis the area shrinks, so the speed must rise to keep Q constant: A₁v₁ = A₂v₂. Halve the area and the blood moves twice as fast.",
+          "show": [
+            "nar",
+            "fast"
+          ]
+        },
+        {
+          "title": "Bernoulli: faster means lower pressure",
+          "text": "Pressure, kinetic energy, and height energy add to a constant. At the same height, the faster blood in the narrowing has more kinetic energy, so it presses less on the wall.",
+          "show": [
+            "fast",
+            "bern",
+            "lowp"
+          ]
+        },
+        {
+          "title": "Fast flow can turn turbulent",
+          "text": "If the jet is fast enough, laminar flow breaks up into turbulence, which makes the whooshing sound of a bruit or murmur.",
+          "show": [
+            "fast",
+            "turb"
+          ]
+        },
+        {
+          "title": "Takeaway",
+          "text": "In a single tube: area down, speed up, pressure down. Careful: across the whole circulation, count all parallel vessels together, which is why blood is slowest in the capillaries.",
+          "show": [
+            "nar",
+            "fast",
+            "lowp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-4B-2",
+      "category": "4B",
+      "title": "Blood races through the aorta, arterioles set resistance, capillaries crawl",
+      "cols": 2,
+      "rows": 5,
+      "nodes": [
+        {
+          "id": "lv",
+          "label": "Left ventricle",
+          "sub": "pumps out cardiac output",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "Each minute the left ventricle pushes about 5 liters of blood into the aorta. Every vessel level downstream carries that same total flow."
+        },
+        {
+          "id": "ana",
+          "label": "Circuit analogy",
+          "sub": "ΔP = Q × R, like V = IR",
+          "col": 1,
+          "row": 0,
+          "kind": "structure",
+          "detail": "Pressure difference acts like voltage, flow like current, resistance like resistance. For the body: mean arterial pressure ≈ cardiac output × total peripheral resistance."
+        },
+        {
+          "id": "ao",
+          "label": "Aorta",
+          "sub": "one wide vessel, fastest flow",
+          "col": 0,
+          "row": 1,
+          "kind": "structure",
+          "detail": "All the output passes through a single vessel with a total area of only a few square centimeters, so average speed is highest here."
+        },
+        {
+          "id": "art",
+          "label": "Arterioles",
+          "sub": "most of the resistance",
+          "col": 0,
+          "row": 2,
+          "kind": "structure",
+          "detail": "Small muscular vessels that can constrict or dilate. The biggest pressure drop in the circulation happens across them."
+        },
+        {
+          "id": "rad",
+          "label": "Radius rules flow",
+          "sub": "Q ∝ r⁴ΔP / (ηL)",
+          "col": 1,
+          "row": 2,
+          "kind": "signal",
+          "detail": "Poiseuille: flow scales with radius to the fourth power. Halve the radius at the same pressure and flow falls to 1/16, which is why small changes in arteriole diameter control blood pressure so strongly."
+        },
+        {
+          "id": "cap",
+          "label": "Capillaries",
+          "sub": "largest total area, slowest",
+          "col": 0,
+          "row": 3,
+          "kind": "structure",
+          "detail": "Each capillary is tiny, but there are billions in parallel, so their combined cross-section is hundreds of times the aorta's. Bigger total area means slower flow (Q = A × v)."
+        },
+        {
+          "id": "exch",
+          "label": "Gas exchange",
+          "sub": "slow flow allows diffusion",
+          "col": 1,
+          "row": 3,
+          "kind": "output",
+          "detail": "Slow transit through thin-walled capillaries gives oxygen, carbon dioxide, and nutrients time to diffuse between blood and tissue."
+        },
+        {
+          "id": "vein",
+          "label": "Veins",
+          "sub": "low-pressure return",
+          "col": 0,
+          "row": 4,
+          "kind": "output",
+          "detail": "Blood collects into fewer, larger veins, so total area shrinks and speed rises again on the way back to the heart, at low pressure."
+        }
+      ],
+      "edges": [
+        {
+          "from": "lv",
+          "to": "ana",
+          "label": "think circuit"
+        },
+        {
+          "from": "lv",
+          "to": "ao"
+        },
+        {
+          "from": "ao",
+          "to": "art"
+        },
+        {
+          "from": "art",
+          "to": "rad",
+          "label": "why"
+        },
+        {
+          "from": "art",
+          "to": "cap"
+        },
+        {
+          "from": "cap",
+          "to": "exch",
+          "label": "allows"
+        },
+        {
+          "from": "cap",
+          "to": "vein"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Same total flow at every level",
+          "text": "The heart sends the same volume per minute through each level of vessels. Treat it like a circuit: pressure drop equals flow times resistance.",
+          "show": [
+            "lv",
+            "ana"
+          ]
+        },
+        {
+          "title": "Aorta: fastest",
+          "text": "All the flow funnels through one vessel with a small total area, so blood moves fastest here.",
+          "show": [
+            "ao"
+          ]
+        },
+        {
+          "title": "Arterioles: the resistance valves",
+          "text": "Most of the resistance, and the biggest pressure drop, sits in the arterioles. Because flow scales with radius to the fourth power, halving a radius cuts flow to one sixteenth.",
+          "show": [
+            "art",
+            "rad"
+          ]
+        },
+        {
+          "title": "Capillaries: slowest, by design",
+          "text": "Billions of capillaries in parallel add up to the largest total area, so blood crawls through them. That slow pace gives gases and nutrients time to diffuse.",
+          "show": [
+            "cap",
+            "exch"
+          ]
+        },
+        {
+          "title": "Takeaway",
+          "text": "Speed follows total area, not the size of one vessel: fast in the aorta, slowest in the capillaries, faster again in the veins. Resistance is controlled at the arterioles through radius.",
+          "show": [
+            "ao",
+            "art",
+            "cap",
+            "vein"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-4C-1",
+      "category": "4C",
+      "title": "In a galvanic cell, electrons run anode to cathode and the salt bridge balances",
+      "cols": 3,
+      "rows": 4,
+      "nodes": [
+        {
+          "id": "an",
+          "label": "Anode (zinc)",
+          "sub": "oxidation; − terminal",
+          "col": 0,
+          "row": 0,
+          "kind": "structure",
+          "detail": "Oxidation always happens at the anode (\"an ox\"). In a galvanic cell the anode is the negative terminal because it releases electrons into the wire."
+        },
+        {
+          "id": "wire",
+          "label": "Wire",
+          "sub": "electrons: anode → cathode",
+          "col": 1,
+          "row": 0,
+          "kind": "signal",
+          "detail": "Electrons flow through the external wire from anode to cathode. Conventional current points the opposite way, cathode to anode."
+        },
+        {
+          "id": "cat",
+          "label": "Cathode (copper)",
+          "sub": "reduction; + terminal",
+          "col": 2,
+          "row": 0,
+          "kind": "structure",
+          "detail": "Reduction always happens at the cathode (\"red cat\"). It is positive in a galvanic cell."
+        },
+        {
+          "id": "ox",
+          "label": "Zn → Zn²⁺ + 2e⁻",
+          "sub": "zinc electrode loses mass",
+          "col": 0,
+          "row": 1,
+          "kind": "step",
+          "detail": "Zinc atoms give up two electrons each and dissolve as Zn²⁺, so positive charge builds up in the anode solution unless something balances it."
+        },
+        {
+          "id": "salt",
+          "label": "Salt bridge",
+          "sub": "keeps both sides neutral",
+          "col": 1,
+          "row": 1,
+          "kind": "structure",
+          "detail": "A tube of inert electrolyte such as KNO₃. Anions drift toward the anode compartment and cations toward the cathode compartment, completing the circuit."
+        },
+        {
+          "id": "red",
+          "label": "Cu²⁺ + 2e⁻ → Cu",
+          "sub": "copper plates onto cathode",
+          "col": 2,
+          "row": 1,
+          "kind": "step",
+          "detail": "Cu²⁺ ions take the arriving electrons and deposit as copper metal, leaving the cathode solution short of positive charge."
+        },
+        {
+          "id": "emf",
+          "label": "E°cell > 0",
+          "sub": "E°cathode − E°anode = +1.10 V",
+          "col": 1,
+          "row": 2,
+          "kind": "output",
+          "detail": "Standard reduction potentials: Cu²⁺/Cu ≈ +0.34 V, Zn²⁺/Zn ≈ −0.76 V. The difference, +1.10 V, is positive, so the reaction runs on its own."
+        },
+        {
+          "id": "dg",
+          "label": "ΔG < 0",
+          "sub": "ΔG = −nFE: spontaneous",
+          "col": 1,
+          "row": 3,
+          "kind": "output",
+          "detail": "A positive cell voltage means negative free energy change. An electrolytic cell is the reverse: an outside source forces a reaction with E < 0 and ΔG > 0, and there the anode is positive."
+        }
+      ],
+      "edges": [
+        {
+          "from": "an",
+          "to": "wire",
+          "label": "e⁻"
+        },
+        {
+          "from": "wire",
+          "to": "cat",
+          "label": "e⁻"
+        },
+        {
+          "from": "an",
+          "to": "ox"
+        },
+        {
+          "from": "cat",
+          "to": "red"
+        },
+        {
+          "from": "salt",
+          "to": "ox",
+          "label": "anions"
+        },
+        {
+          "from": "salt",
+          "to": "red",
+          "label": "cations"
+        },
+        {
+          "from": "salt",
+          "to": "emf",
+          "label": "completes circuit"
+        },
+        {
+          "from": "emf",
+          "to": "dg"
+        }
+      ],
+      "groups": [
+        {
+          "label": "Anode half-cell",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 2
+        },
+        {
+          "label": "Cathode half-cell",
+          "col": 2,
+          "row": 0,
+          "cols": 1,
+          "rows": 2
+        }
+      ],
+      "steps": [
+        {
+          "title": "Two half-cells",
+          "text": "A zinc strip sits in Zn²⁺ solution and a copper strip in Cu²⁺ solution, joined by a wire and a salt bridge. Remember: an ox, red cat. Oxidation at the anode, reduction at the cathode.",
+          "show": [
+            "an",
+            "cat"
+          ]
+        },
+        {
+          "title": "Oxidation sends electrons into the wire",
+          "text": "Zinc atoms lose electrons and dissolve as Zn²⁺. The electrons travel through the wire from anode to cathode.",
+          "show": [
+            "an",
+            "ox",
+            "wire"
+          ]
+        },
+        {
+          "title": "Reduction at the cathode",
+          "text": "At the copper electrode, Cu²⁺ ions pick up those electrons and plate out as copper metal.",
+          "show": [
+            "cat",
+            "red"
+          ]
+        },
+        {
+          "title": "Salt bridge keeps charge balanced",
+          "text": "Without the bridge, charge would pile up and the current would stop. Anions migrate toward the anode side and cations toward the cathode side.",
+          "show": [
+            "salt",
+            "ox",
+            "red"
+          ]
+        },
+        {
+          "title": "Takeaway: positive E, negative ΔG",
+          "text": "E°cell = E°cathode − E°anode = +1.10 V, and ΔG = −nFE is negative, so the cell is spontaneous. In an electrolytic cell the signs flip, but oxidation is still at the anode.",
+          "show": [
+            "emf",
+            "dg",
+            "wire"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-4C-2",
+      "category": "4C",
+      "title": "Series resistors add; parallel branches lower the total resistance",
+      "cols": 2,
+      "rows": 4,
+      "nodes": [
+        {
+          "id": "ser",
+          "label": "Series",
+          "sub": "one path, end to end",
+          "col": 0,
+          "row": 0,
+          "kind": "structure",
+          "detail": "Resistors connected one after another, so all charge must pass through each in turn."
+        },
+        {
+          "id": "si",
+          "label": "Same current",
+          "sub": "voltage splits among them",
+          "col": 0,
+          "row": 1,
+          "kind": "step",
+          "detail": "The same current flows through every series resistor. The battery voltage is shared, with the biggest drop across the biggest resistor (V = IR)."
+        },
+        {
+          "id": "sr",
+          "label": "Resistances add",
+          "sub": "R = R₁ + R₂ + …",
+          "col": 0,
+          "row": 2,
+          "kind": "output",
+          "detail": "Each extra resistor in series is another obstacle on the single path, so total resistance goes up and current goes down."
+        },
+        {
+          "id": "sx",
+          "label": "Two 10 Ω → 20 Ω",
+          "sub": "more R, less current",
+          "col": 0,
+          "row": 3,
+          "kind": "output",
+          "detail": "Two identical 10-ohm resistors in series give 20 ohms. On a 10 V source, current falls from 1 A (one resistor) to 0.5 A."
+        },
+        {
+          "id": "par",
+          "label": "Parallel",
+          "sub": "side-by-side branches",
+          "col": 1,
+          "row": 0,
+          "kind": "structure",
+          "detail": "Resistors connected across the same two points, so current has several paths to choose from."
+        },
+        {
+          "id": "pv",
+          "label": "Same voltage",
+          "sub": "current splits among branches",
+          "col": 1,
+          "row": 1,
+          "kind": "step",
+          "detail": "Every parallel branch has the full voltage across it. More current takes the lower-resistance branch, and branch currents add to the total."
+        },
+        {
+          "id": "pr",
+          "label": "Reciprocals add",
+          "sub": "1/R = 1/R₁ + 1/R₂ + …",
+          "col": 1,
+          "row": 2,
+          "kind": "output",
+          "detail": "Each new branch is an extra path, so total resistance drops below that of the smallest single branch."
+        },
+        {
+          "id": "px",
+          "label": "Two 10 Ω → 5 Ω",
+          "sub": "less R, more current",
+          "col": 1,
+          "row": 3,
+          "kind": "output",
+          "detail": "Two identical 10-ohm resistors in parallel give 5 ohms, half of one. Organs branch in parallel off the aorta, so each gets the full arterial pressure."
+        }
+      ],
+      "edges": [
+        {
+          "from": "ser",
+          "to": "si"
+        },
+        {
+          "from": "si",
+          "to": "sr"
+        },
+        {
+          "from": "sr",
+          "to": "sx",
+          "label": "example"
+        },
+        {
+          "from": "par",
+          "to": "pv"
+        },
+        {
+          "from": "pv",
+          "to": "pr"
+        },
+        {
+          "from": "pr",
+          "to": "px",
+          "label": "example"
+        }
+      ],
+      "groups": [
+        {
+          "label": "Series",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 4
+        },
+        {
+          "label": "Parallel",
+          "col": 1,
+          "row": 0,
+          "cols": 1,
+          "rows": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Two ways to connect",
+          "text": "Resistors can sit end to end on one path (series) or side by side across the same two points (parallel). What stays the same differs between them.",
+          "show": [
+            "ser",
+            "par"
+          ]
+        },
+        {
+          "title": "Series: same current",
+          "text": "In series the same current passes through each resistor, and the voltage divides among them. Resistances simply add.",
+          "show": [
+            "ser",
+            "si",
+            "sr"
+          ]
+        },
+        {
+          "title": "Parallel: same voltage",
+          "text": "In parallel each branch sees the full voltage, and the current divides. Reciprocals add, so the total is smaller than any single branch.",
+          "show": [
+            "par",
+            "pv",
+            "pr"
+          ]
+        },
+        {
+          "title": "Takeaway with numbers",
+          "text": "Two 10 Ω resistors: 20 Ω in series, 5 Ω in parallel. Adding a parallel branch always lowers total resistance, like opening another checkout lane.",
+          "show": [
+            "sx",
+            "px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-4D-1",
+      "category": "4D",
+      "title": "The cornea and lens focus a real, inverted image; glasses fix where it lands",
+      "cols": 3,
+      "rows": 5,
+      "nodes": [
+        {
+          "id": "light",
+          "label": "Light from object",
+          "sub": "rays spreading from each point",
+          "col": 1,
+          "row": 0,
+          "kind": "input",
+          "detail": "Rays leave every point of the object. To see it sharply, the eye must bring each point's rays back together on the retina."
+        },
+        {
+          "id": "cor",
+          "label": "Cornea",
+          "sub": "does most of the bending",
+          "col": 1,
+          "row": 1,
+          "kind": "structure",
+          "detail": "The curved cornea gives about two thirds of the eye's focusing power, because light slows sharply going from air into tissue and bends toward the normal."
+        },
+        {
+          "id": "pow",
+          "label": "Lens power",
+          "sub": "P = 1/f, f in meters",
+          "col": 0,
+          "row": 2,
+          "kind": "structure",
+          "detail": "Power in diopters is one over the focal length in meters: f = 0.5 m gives 2 D. Converging lenses have positive power, diverging lenses negative."
+        },
+        {
+          "id": "lens",
+          "label": "Lens",
+          "sub": "fine-tunes focus",
+          "col": 1,
+          "row": 2,
+          "kind": "structure",
+          "detail": "The flexible crystalline lens adds the adjustable part of the eye's converging power."
+        },
+        {
+          "id": "acc",
+          "label": "Accommodation",
+          "sub": "rounder lens for near objects",
+          "col": 2,
+          "row": 2,
+          "kind": "step",
+          "detail": "For near objects, the ciliary muscle contracts, the lens rounds up, and its power increases. With age the lens stiffens (presbyopia), so reading glasses help."
+        },
+        {
+          "id": "myo",
+          "label": "Nearsighted (myopia)",
+          "sub": "image falls in front of retina",
+          "col": 0,
+          "row": 3,
+          "kind": "step",
+          "detail": "The eye converges too strongly (often a long eyeball), so distant objects focus before reaching the retina and look blurry."
+        },
+        {
+          "id": "ret",
+          "label": "Retina",
+          "sub": "real, inverted image",
+          "col": 1,
+          "row": 3,
+          "kind": "output",
+          "detail": "Light truly converges here, so the image is real, and like any real image from a converging system it is upside down."
+        },
+        {
+          "id": "hyp",
+          "label": "Farsighted (hyperopia)",
+          "sub": "image falls behind retina",
+          "col": 2,
+          "row": 3,
+          "kind": "step",
+          "detail": "The eye converges too weakly (often a short eyeball), so near objects would focus behind the retina."
+        },
+        {
+          "id": "div",
+          "label": "Diverging lens",
+          "sub": "negative diopters",
+          "col": 0,
+          "row": 4,
+          "kind": "output",
+          "detail": "A diverging lens spreads the rays slightly before they enter the eye, pushing the focus back onto the retina."
+        },
+        {
+          "id": "brain",
+          "label": "Optic nerve → brain",
+          "sub": "brain reads it upright",
+          "col": 1,
+          "row": 4,
+          "kind": "signal",
+          "detail": "Photoreceptors convert the image into nerve signals; the brain interprets the inverted image as upright."
+        },
+        {
+          "id": "conv",
+          "label": "Converging lens",
+          "sub": "positive diopters",
+          "col": 2,
+          "row": 4,
+          "kind": "output",
+          "detail": "A converging lens adds focusing power so the image moves forward onto the retina."
+        }
+      ],
+      "edges": [
+        {
+          "from": "light",
+          "to": "cor"
+        },
+        {
+          "from": "cor",
+          "to": "lens"
+        },
+        {
+          "from": "lens",
+          "to": "pow",
+          "label": "measured as"
+        },
+        {
+          "from": "lens",
+          "to": "acc",
+          "label": "adjusts by"
+        },
+        {
+          "from": "lens",
+          "to": "ret"
+        },
+        {
+          "from": "ret",
+          "to": "myo",
+          "label": "too strong"
+        },
+        {
+          "from": "ret",
+          "to": "hyp",
+          "label": "too weak"
+        },
+        {
+          "from": "myo",
+          "to": "div",
+          "label": "fix"
+        },
+        {
+          "from": "hyp",
+          "to": "conv",
+          "label": "fix"
+        },
+        {
+          "from": "ret",
+          "to": "brain"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Light enters the eye",
+          "text": "Rays from each point of an object spread out. The eye is a converging system whose job is to bring them back together on the retina. The cornea does most of the bending.",
+          "show": [
+            "light",
+            "cor"
+          ]
+        },
+        {
+          "title": "The lens fine-tunes",
+          "text": "The lens adds adjustable power. For near objects it rounds up (accommodation) to increase its power. Power in diopters is 1/f with f in meters.",
+          "show": [
+            "lens",
+            "acc",
+            "pow"
+          ]
+        },
+        {
+          "title": "A real, inverted image",
+          "text": "Rays truly meet on the retina, so the image is real and upside down. The optic nerve carries it to the brain, which reads it as upright.",
+          "show": [
+            "ret",
+            "brain"
+          ]
+        },
+        {
+          "title": "Nearsighted: too strong",
+          "text": "In myopia the image lands in front of the retina. A diverging lens, with negative diopters, spreads the rays so they focus farther back.",
+          "show": [
+            "myo",
+            "div"
+          ]
+        },
+        {
+          "title": "Takeaway: farsighted is the mirror case",
+          "text": "In hyperopia the image lands behind the retina, so a converging lens with positive diopters adds power. Remember: too strong needs negative, too weak needs positive.",
+          "show": [
+            "hyp",
+            "conv",
+            "myo",
+            "div"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-4D-2",
+      "category": "4D",
+      "title": "Two questions predict any lens or mirror image: converging? object past f?",
+      "cols": 3,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "conv",
+          "label": "Converging?",
+          "sub": "convex lens or concave mirror",
+          "col": 0,
+          "row": 0,
+          "kind": "decision",
+          "detail": "A lens thicker in the middle and a concave mirror both bring parallel rays to a real focal point. A lens thinner in the middle and a convex mirror spread them."
+        },
+        {
+          "id": "dv",
+          "label": "Smaller virtual image",
+          "sub": "upright; e.g. car side mirror",
+          "col": 1,
+          "row": 0,
+          "kind": "output",
+          "detail": "A diverging lens or convex mirror always gives an upright, reduced, virtual image, wherever the object is. That is why side mirrors show a wide view."
+        },
+        {
+          "id": "past",
+          "label": "Object beyond f?",
+          "sub": "dₒ > f",
+          "col": 0,
+          "row": 1,
+          "kind": "decision",
+          "detail": "Compare object distance with focal length. If the object sits exactly at f, the rays leave parallel and no image forms."
+        },
+        {
+          "id": "real",
+          "label": "Real, inverted image",
+          "sub": "dᵢ > 0; can land on a screen",
+          "col": 1,
+          "row": 1,
+          "kind": "output",
+          "detail": "Light actually converges, so the image can be projected. Beyond 2f it is smaller than the object; between f and 2f it is larger; at 2f it is the same size."
+        },
+        {
+          "id": "tle",
+          "label": "Thin lens equation",
+          "sub": "1/f = 1/dₒ + 1/dᵢ",
+          "col": 2,
+          "row": 1,
+          "kind": "structure",
+          "detail": "Use it to locate any image; magnification m = −dᵢ/dₒ. Positive dᵢ means real, negative means virtual; negative m means inverted."
+        },
+        {
+          "id": "mag",
+          "label": "Enlarged virtual image",
+          "sub": "upright; magnifying glass",
+          "col": 0,
+          "row": 2,
+          "kind": "output",
+          "detail": "With the object inside the focal length, the rays still diverge after the lens. They seem to come from a larger, upright image on the object's side."
+        }
+      ],
+      "edges": [
+        {
+          "from": "conv",
+          "to": "dv",
+          "label": "no"
+        },
+        {
+          "from": "conv",
+          "to": "past",
+          "label": "yes"
+        },
+        {
+          "from": "past",
+          "to": "real",
+          "label": "yes"
+        },
+        {
+          "from": "real",
+          "to": "tle",
+          "label": "locate it"
+        },
+        {
+          "from": "past",
+          "to": "mag",
+          "label": "no"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Start: what kind of optic?",
+          "text": "Lenses and mirrors pair up. A converging lens behaves like a concave mirror, and a diverging lens like a convex mirror. Ask first whether it converges.",
+          "show": [
+            "conv"
+          ]
+        },
+        {
+          "title": "Diverging: always the same answer",
+          "text": "A diverging lens or convex mirror always makes a smaller, upright, virtual image. No calculation needed to know its type.",
+          "show": [
+            "conv",
+            "dv"
+          ]
+        },
+        {
+          "title": "Converging, object beyond f",
+          "text": "Then the rays really meet: a real, inverted image that could be caught on a screen. The retina and a camera sensor work this way.",
+          "show": [
+            "past",
+            "real"
+          ]
+        },
+        {
+          "title": "Converging, object inside f",
+          "text": "Then the rays never meet on the far side. You see an enlarged, upright, virtual image, which is how a magnifying glass works.",
+          "show": [
+            "past",
+            "mag"
+          ]
+        },
+        {
+          "title": "Takeaway",
+          "text": "Real images are inverted; virtual images are upright. To get numbers, use 1/f = 1/dₒ + 1/dᵢ and m = −dᵢ/dₒ.",
+          "show": [
+            "real",
+            "tle",
+            "mag",
+            "dv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-4E-1",
+      "category": "4E",
+      "title": "Each decay type changes mass number A and atomic number Z in its own way",
+      "cols": 3,
+      "rows": 6,
+      "nodes": [
+        {
+          "id": "a",
+          "label": "Alpha (α)",
+          "sub": "heavy, slow, low penetration",
+          "col": 0,
+          "row": 0,
+          "kind": "step",
+          "detail": "Common in very heavy nuclei such as uranium. Paper or skin stops alpha particles, but they are dangerous if inhaled or swallowed."
+        },
+        {
+          "id": "a2",
+          "label": "Ejects a ⁴He nucleus",
+          "sub": "2 protons + 2 neutrons",
+          "col": 1,
+          "row": 0,
+          "kind": "structure",
+          "detail": "The nucleus throws out a helium-4 nucleus, losing two protons and two neutrons at once."
+        },
+        {
+          "id": "a3",
+          "label": "A − 4, Z − 2",
+          "sub": "new element, two places left",
+          "col": 2,
+          "row": 0,
+          "kind": "output",
+          "detail": "Example: uranium-238 (Z = 92) becomes thorium-234 (Z = 90)."
+        },
+        {
+          "id": "b",
+          "label": "Beta minus (β⁻)",
+          "sub": "too many neutrons",
+          "col": 0,
+          "row": 1,
+          "kind": "step",
+          "detail": "Happens in nuclei with too many neutrons for stability, such as carbon-14."
+        },
+        {
+          "id": "b2",
+          "label": "n → p + e⁻",
+          "sub": "electron and antineutrino out",
+          "col": 1,
+          "row": 1,
+          "kind": "structure",
+          "detail": "A neutron turns into a proton inside the nucleus, and a fast electron (beta particle) plus an antineutrino are emitted."
+        },
+        {
+          "id": "b3",
+          "label": "A same, Z + 1",
+          "sub": "new element, one place right",
+          "col": 2,
+          "row": 1,
+          "kind": "output",
+          "detail": "Example: carbon-14 (Z = 6) becomes nitrogen-14 (Z = 7). Mass number is unchanged."
+        },
+        {
+          "id": "p",
+          "label": "Positron (β⁺)",
+          "sub": "too many protons",
+          "col": 0,
+          "row": 2,
+          "kind": "step",
+          "detail": "Happens in proton-rich nuclei, such as fluorine-18 used in PET scans."
+        },
+        {
+          "id": "p2",
+          "label": "p → n + e⁺",
+          "sub": "e⁺ + e⁻ → two gamma rays",
+          "col": 1,
+          "row": 2,
+          "kind": "structure",
+          "detail": "A proton becomes a neutron and a positron is emitted. The positron meets an electron and both annihilate into two gamma photons flying in opposite directions, which PET detectors catch."
+        },
+        {
+          "id": "p3",
+          "label": "A same, Z − 1",
+          "sub": "new element, one place left",
+          "col": 2,
+          "row": 2,
+          "kind": "output",
+          "detail": "Example: fluorine-18 (Z = 9) becomes oxygen-18 (Z = 8)."
+        },
+        {
+          "id": "ec",
+          "label": "Electron capture",
+          "sub": "also proton-rich nuclei",
+          "col": 0,
+          "row": 3,
+          "kind": "step",
+          "detail": "An alternative to positron emission for proton-rich nuclei."
+        },
+        {
+          "id": "ec2",
+          "label": "p + e⁻ → n",
+          "sub": "inner-shell electron absorbed",
+          "col": 1,
+          "row": 3,
+          "kind": "structure",
+          "detail": "The nucleus pulls in one of its own inner electrons, which combines with a proton to make a neutron (and a neutrino)."
+        },
+        {
+          "id": "ec3",
+          "label": "A same, Z − 1",
+          "sub": "same change as positron",
+          "col": 2,
+          "row": 3,
+          "kind": "output",
+          "detail": "Same bookkeeping as positron emission: one fewer proton, one more neutron."
+        },
+        {
+          "id": "g",
+          "label": "Gamma (γ)",
+          "sub": "excited nucleus",
+          "col": 0,
+          "row": 4,
+          "kind": "step",
+          "detail": "Often follows another decay that leaves the nucleus in an excited state. Technetium-99m, used in imaging, is a gamma emitter."
+        },
+        {
+          "id": "g2",
+          "label": "Emits a photon",
+          "sub": "nucleus sheds energy only",
+          "col": 1,
+          "row": 4,
+          "kind": "structure",
+          "detail": "A high-energy photon leaves; no particles are lost or converted."
+        },
+        {
+          "id": "g3",
+          "label": "A same, Z same",
+          "sub": "most penetrating; use lead",
+          "col": 2,
+          "row": 4,
+          "kind": "output",
+          "detail": "Same element, same isotope, just lower energy. Gamma rays penetrate the most, so shielding uses lead or thick concrete."
+        },
+        {
+          "id": "hl",
+          "label": "Half-life",
+          "sub": "constant for each isotope",
+          "col": 0,
+          "row": 5,
+          "kind": "step",
+          "detail": "The time for half of the remaining nuclei to decay. It does not depend on how much you start with. Technetium-99m: about 6 hours."
+        },
+        {
+          "id": "hl2",
+          "label": "Halves each t½",
+          "sub": "½ → ¼ → ⅛ after 3 half-lives",
+          "col": 1,
+          "row": 5,
+          "kind": "output",
+          "detail": "After n half-lives, (½)ⁿ of the sample remains: one eighth after three, about one thousandth after ten."
+        }
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "to": "a2"
+        },
+        {
+          "from": "a2",
+          "to": "a3"
+        },
+        {
+          "from": "b",
+          "to": "b2"
+        },
+        {
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "from": "p",
+          "to": "p2"
+        },
+        {
+          "from": "p2",
+          "to": "p3"
+        },
+        {
+          "from": "ec",
+          "to": "ec2"
+        },
+        {
+          "from": "ec2",
+          "to": "ec3"
+        },
+        {
+          "from": "g",
+          "to": "g2"
+        },
+        {
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "from": "hl",
+          "to": "hl2"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Track A and Z; start with alpha",
+          "text": "Each row is a decay type: what leaves, then how A (protons + neutrons) and Z (protons) change. Z defines the element. Alpha decay ejects a helium nucleus, so A drops by 4 and Z by 2.",
+          "show": [
+            "a",
+            "a2",
+            "a3"
+          ]
+        },
+        {
+          "title": "Beta minus: neutron becomes proton",
+          "text": "A neutron converts into a proton and an electron shoots out. A stays the same and Z rises by 1, so the element moves one place right on the table.",
+          "show": [
+            "b",
+            "b2",
+            "b3"
+          ]
+        },
+        {
+          "title": "Positron emission and electron capture",
+          "text": "Both turn a proton into a neutron, so A stays the same and Z drops by 1. The positron annihilates with an electron into two gamma rays, the signal PET scans detect.",
+          "show": [
+            "p",
+            "p2",
+            "p3",
+            "ec",
+            "ec2",
+            "ec3"
+          ]
+        },
+        {
+          "title": "Gamma: energy only",
+          "text": "Gamma decay releases a photon from an excited nucleus. Neither A nor Z changes, but gamma rays penetrate the most.",
+          "show": [
+            "g",
+            "g2",
+            "g3"
+          ]
+        },
+        {
+          "title": "Takeaway: half-life",
+          "text": "Alpha: Z − 2. Beta minus: Z + 1. Positron or capture: Z − 1. Gamma: no change. Whatever the type, half of what remains decays each half-life: ½, ¼, ⅛.",
+          "show": [
+            "a3",
+            "b3",
+            "p3",
+            "g3",
+            "hl",
+            "hl2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-5A-1",
+      "category": "5A",
+      "title": "Compare pH with pKa to know which form of a weak acid dominates",
+      "cols": 3,
+      "rows": 4,
+      "nodes": [
+        {
+          "id": "hh",
+          "label": "Know pH and pKa",
+          "sub": "pH = pKa + log([A⁻]/[HA])",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "Henderson–Hasselbalch links the pH of a solution to the ratio of conjugate base (A⁻) to weak acid (HA). Lower pKa means stronger acid."
+        },
+        {
+          "id": "eq",
+          "label": "pH = pKa?",
+          "sub": "log(1) = 0",
+          "col": 0,
+          "row": 1,
+          "kind": "decision",
+          "detail": "If the ratio of base to acid is 1, the log term is zero and pH equals pKa."
+        },
+        {
+          "id": "half",
+          "label": "[A⁻] = [HA]",
+          "sub": "best buffering here",
+          "col": 1,
+          "row": 1,
+          "kind": "output",
+          "detail": "Equal amounts of acid and base resist pH change best in both directions. On a titration this is the half-equivalence point."
+        },
+        {
+          "id": "gt",
+          "label": "pH > pKa?",
+          "sub": "solution more basic than pKa",
+          "col": 0,
+          "row": 2,
+          "kind": "decision",
+          "detail": "If the pH is above the pKa, the log term must be positive, so base outnumbers acid."
+        },
+        {
+          "id": "base",
+          "label": "Base form wins",
+          "sub": "deprotonated A⁻ dominates",
+          "col": 1,
+          "row": 2,
+          "kind": "output",
+          "detail": "Each pH unit above the pKa multiplies the base-to-acid ratio by 10: one unit gives 10 : 1, two units 100 : 1."
+        },
+        {
+          "id": "blood",
+          "label": "Blood: 7.4 vs 6.1",
+          "sub": "HCO₃⁻ : H₂CO₃ ≈ 20 : 1",
+          "col": 2,
+          "row": 2,
+          "kind": "output",
+          "detail": "The carbonic acid–bicarbonate buffer has pKa about 6.1. Blood pH 7.4 is 1.3 units higher, and 10^1.3 ≈ 20, so bicarbonate outnumbers carbonic acid about twenty to one."
+        },
+        {
+          "id": "acid",
+          "label": "Acid form wins",
+          "sub": "protonated HA dominates",
+          "col": 0,
+          "row": 3,
+          "kind": "output",
+          "detail": "Below the pKa, the protonated form outnumbers the base, again by a factor of 10 per pH unit."
+        },
+        {
+          "id": "drug",
+          "label": "Acid drug in stomach",
+          "sub": "mostly HA: neutral, absorbed",
+          "col": 1,
+          "row": 3,
+          "kind": "output",
+          "detail": "In very acidic stomach fluid (pH 1–2), a weak-acid drug with pKa around 3–4 stays mostly protonated and uncharged, so it crosses membranes more easily."
+        }
+      ],
+      "edges": [
+        {
+          "from": "hh",
+          "to": "eq"
+        },
+        {
+          "from": "eq",
+          "to": "half",
+          "label": "yes"
+        },
+        {
+          "from": "eq",
+          "to": "gt",
+          "label": "no"
+        },
+        {
+          "from": "gt",
+          "to": "base",
+          "label": "yes"
+        },
+        {
+          "from": "base",
+          "to": "blood",
+          "label": "example"
+        },
+        {
+          "from": "gt",
+          "to": "acid",
+          "label": "no"
+        },
+        {
+          "from": "acid",
+          "to": "drug",
+          "label": "example"
+        }
+      ],
+      "steps": [
+        {
+          "title": "One equation, two numbers",
+          "text": "Henderson–Hasselbalch says pH = pKa + log([A⁻]/[HA]). So comparing pH to pKa tells you which form wins, without a calculator.",
+          "show": [
+            "hh"
+          ]
+        },
+        {
+          "title": "Equal: pH = pKa",
+          "text": "When acid and conjugate base are equal, the log term is zero and pH equals pKa. This is where a buffer works best.",
+          "show": [
+            "eq",
+            "half"
+          ]
+        },
+        {
+          "title": "Above pKa: base wins",
+          "text": "If pH is above pKa, the deprotonated form dominates, by 10 times per unit. Blood at 7.4 sits 1.3 units above carbonic acid's 6.1, so bicarbonate outnumbers it about 20 to 1.",
+          "show": [
+            "gt",
+            "base",
+            "blood"
+          ]
+        },
+        {
+          "title": "Below pKa: acid wins",
+          "text": "If pH is below pKa, the protonated form dominates. A weak-acid drug in the stomach stays mostly neutral, which helps it cross membranes.",
+          "show": [
+            "acid",
+            "drug"
+          ]
+        },
+        {
+          "title": "Takeaway",
+          "text": "pH equals pKa at a 1 : 1 ratio. Above the pKa the deprotonated form wins; below it the protonated form wins, by a factor of 10 for every pH unit.",
+          "show": [
+            "eq",
+            "base",
+            "acid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-5A-2",
+      "category": "5A",
+      "title": "Compare Q with Ksp to predict whether a salt dissolves or precipitates",
+      "cols": 3,
+      "rows": 4,
+      "nodes": [
+        {
+          "id": "mix",
+          "label": "Ions in solution",
+          "sub": "Q from actual concentrations",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "Q is built like Ksp, but from the concentrations present right now. For CaC₂O₄: Q = [Ca²⁺][C₂O₄²⁻]; Ksp is the same product at saturation."
+        },
+        {
+          "id": "ci",
+          "label": "Common ion added",
+          "sub": "e.g. NaCl added to AgCl",
+          "col": 1,
+          "row": 0,
+          "kind": "signal",
+          "detail": "Adding an ion already in the equilibrium raises Q. Le Chatelier pushes the balance back toward the solid, so the salt becomes less soluble."
+        },
+        {
+          "id": "gt",
+          "label": "Q > Ksp?",
+          "sub": "more ions than can stay",
+          "col": 0,
+          "row": 1,
+          "kind": "decision",
+          "detail": "If the ion product exceeds the solubility product, the solution is supersaturated."
+        },
+        {
+          "id": "ppt",
+          "label": "Precipitate forms",
+          "sub": "until Q falls to Ksp",
+          "col": 1,
+          "row": 1,
+          "kind": "output",
+          "detail": "Solid crystallizes out, removing ions until the ion product drops back to Ksp."
+        },
+        {
+          "id": "stone",
+          "label": "Kidney stones",
+          "sub": "Ca²⁺ × oxalate passes Ksp",
+          "col": 2,
+          "row": 1,
+          "kind": "output",
+          "detail": "When calcium and oxalate in urine rise until their ion product passes the solubility limit, calcium oxalate crystals start to grow."
+        },
+        {
+          "id": "eq",
+          "label": "Q = Ksp?",
+          "sub": "dissolving = precipitating",
+          "col": 0,
+          "row": 2,
+          "kind": "decision",
+          "detail": "If the two are equal, solid and dissolved ions are at equilibrium."
+        },
+        {
+          "id": "sat",
+          "label": "Saturated",
+          "sub": "no net change",
+          "col": 1,
+          "row": 2,
+          "kind": "output",
+          "detail": "Ions still dissolve and crystallize, but at equal rates, so concentrations hold steady."
+        },
+        {
+          "id": "lt",
+          "label": "More can dissolve",
+          "sub": "Q < Ksp: unsaturated",
+          "col": 0,
+          "row": 3,
+          "kind": "output",
+          "detail": "Below the limit, any solid present keeps dissolving until Q reaches Ksp or the solid runs out."
+        }
+      ],
+      "edges": [
+        {
+          "from": "mix",
+          "to": "ci",
+          "label": "if you add"
+        },
+        {
+          "from": "mix",
+          "to": "gt"
+        },
+        {
+          "from": "ci",
+          "to": "ppt",
+          "label": "raises Q"
+        },
+        {
+          "from": "gt",
+          "to": "ppt",
+          "label": "yes"
+        },
+        {
+          "from": "ppt",
+          "to": "stone",
+          "label": "example"
+        },
+        {
+          "from": "gt",
+          "to": "eq",
+          "label": "no"
+        },
+        {
+          "from": "eq",
+          "to": "sat",
+          "label": "yes"
+        },
+        {
+          "from": "eq",
+          "to": "lt",
+          "label": "no"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Compute Q first",
+          "text": "Ksp is the ion product at saturation. Q is the same expression using the concentrations you actually have. Comparing them tells you which way things go.",
+          "show": [
+            "mix"
+          ]
+        },
+        {
+          "title": "Q above Ksp: solid forms",
+          "text": "Too many ions for the solution to hold, so precipitate forms until Q falls back to Ksp. Kidney stones grow this way when calcium and oxalate climb too high.",
+          "show": [
+            "gt",
+            "ppt",
+            "stone"
+          ]
+        },
+        {
+          "title": "Q equal or below",
+          "text": "At Q = Ksp the solution is saturated and at equilibrium. Below Ksp, more solid can still dissolve.",
+          "show": [
+            "eq",
+            "sat",
+            "lt"
+          ]
+        },
+        {
+          "title": "Takeaway: the common ion effect",
+          "text": "Adding an ion already in the equilibrium, like extra chloride to silver chloride, raises Q and drives precipitation, so the salt dissolves less.",
+          "show": [
+            "ci",
+            "ppt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-5B-1",
+      "category": "5B",
+      "title": "Rank boiling points by asking: ionic? H-bonding? polar? then size",
+      "cols": 3,
+      "rows": 5,
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Similar-size molecules",
+          "sub": "rank their boiling points",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "This order works best when the molecules have similar molar mass. A very large nonpolar molecule can still outboil a tiny hydrogen-bonder."
+        },
+        {
+          "id": "ion",
+          "label": "Ionic compound?",
+          "sub": "full + and − charges",
+          "col": 0,
+          "row": 1,
+          "kind": "decision",
+          "detail": "Salts are held by full ionic attractions, far stronger than forces between neutral molecules."
+        },
+        {
+          "id": "ionr",
+          "label": "Highest boiling",
+          "sub": "ionic attractions",
+          "col": 1,
+          "row": 1,
+          "kind": "output",
+          "detail": "Sodium chloride melts above 800 °C. In water, ions are held by ion–dipole hydration shells instead."
+        },
+        {
+          "id": "hb",
+          "label": "H bonded to N, O, F?",
+          "sub": "can donate an H-bond",
+          "col": 0,
+          "row": 2,
+          "kind": "decision",
+          "detail": "A hydrogen bond needs a hydrogen attached directly to N, O, or F, drawn to a lone pair on another N, O, or F. A C–H hydrogen does not count."
+        },
+        {
+          "id": "hbr",
+          "label": "Hydrogen bonding",
+          "sub": "ethanol ≫ dimethyl ether",
+          "col": 1,
+          "row": 2,
+          "kind": "output",
+          "detail": "Same formula, C₂H₆O, but ethanol's O–H lets it hydrogen bond to itself, so it boils about 100 °C higher than dimethyl ether, which can only accept H-bonds."
+        },
+        {
+          "id": "water",
+          "label": "Water's network",
+          "sub": "2 donated + 2 accepted",
+          "col": 2,
+          "row": 2,
+          "kind": "output",
+          "detail": "Each water molecule can donate two and accept two hydrogen bonds, giving an unusually high boiling point, heat capacity, and heat of vaporization."
+        },
+        {
+          "id": "pol",
+          "label": "Polar molecule?",
+          "sub": "net dipole",
+          "col": 0,
+          "row": 3,
+          "kind": "decision",
+          "detail": "Polar bonds arranged so their dipoles do not cancel give a permanent dipole."
+        },
+        {
+          "id": "dd",
+          "label": "Dipole–dipole",
+          "sub": "partial charges line up",
+          "col": 1,
+          "row": 3,
+          "kind": "output",
+          "detail": "The positive end of one molecule attracts the negative end of the next. Stronger than dispersion for molecules of similar size."
+        },
+        {
+          "id": "ld",
+          "label": "Dispersion only",
+          "sub": "bigger → higher bp",
+          "col": 0,
+          "row": 4,
+          "kind": "output",
+          "detail": "Every molecule has London dispersion forces from flickering electron clouds. More electrons and more surface area mean stronger attraction."
+        },
+        {
+          "id": "br",
+          "label": "Branching lowers bp",
+          "sub": "less surface contact",
+          "col": 1,
+          "row": 4,
+          "kind": "output",
+          "detail": "A straight-chain alkane boils higher than a branched isomer of the same formula, because the compact branched shape touches its neighbors less."
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "ion"
+        },
+        {
+          "from": "ion",
+          "to": "ionr",
+          "label": "yes"
+        },
+        {
+          "from": "ion",
+          "to": "hb",
+          "label": "no"
+        },
+        {
+          "from": "hb",
+          "to": "hbr",
+          "label": "yes"
+        },
+        {
+          "from": "hbr",
+          "to": "water",
+          "label": "champion"
+        },
+        {
+          "from": "hb",
+          "to": "pol",
+          "label": "no"
+        },
+        {
+          "from": "pol",
+          "to": "dd",
+          "label": "yes"
+        },
+        {
+          "from": "pol",
+          "to": "ld",
+          "label": "no"
+        },
+        {
+          "from": "ld",
+          "to": "br",
+          "label": "tiebreak"
+        }
+      ],
+      "steps": [
+        {
+          "title": "A checklist for boiling points",
+          "text": "Stronger forces between molecules mean a higher boiling point and lower vapor pressure. For molecules of similar size, walk down the left column from strongest to weakest force.",
+          "show": [
+            "start"
+          ]
+        },
+        {
+          "title": "Ions first",
+          "text": "Ionic compounds are held by full charges and boil far higher than molecular substances.",
+          "show": [
+            "ion",
+            "ionr"
+          ]
+        },
+        {
+          "title": "Then hydrogen bonding",
+          "text": "Look for H directly on N, O, or F. Ethanol has an O–H and boils much higher than dimethyl ether, its isomer with no O–H. Water, with two donors and two acceptors, is the champion.",
+          "show": [
+            "hb",
+            "hbr",
+            "water"
+          ]
+        },
+        {
+          "title": "Then polarity, then size",
+          "text": "Polar molecules add dipole–dipole attraction. If only dispersion forces act, bigger and straighter molecules boil higher than smaller or branched ones.",
+          "show": [
+            "pol",
+            "dd",
+            "ld",
+            "br"
+          ]
+        },
+        {
+          "title": "Takeaway",
+          "text": "Check ionic, then hydrogen bonding, then polarity, then size and shape. The strongest force present decides the ranking.",
+          "show": [
+            "ion",
+            "hb",
+            "pol",
+            "ld"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-5B-2",
+      "category": "5B",
+      "title": "Two questions sort any pair of isomers: same connections? mirror images?",
+      "cols": 3,
+      "rows": 4,
+      "nodes": [
+        {
+          "id": "same",
+          "label": "Same formula",
+          "sub": "two different molecules",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "Isomers share a molecular formula, the same atoms, but arrange them differently."
+        },
+        {
+          "id": "conn",
+          "label": "Same connectivity?",
+          "sub": "same bonding order",
+          "col": 0,
+          "row": 1,
+          "kind": "decision",
+          "detail": "Check whether every atom is bonded to the same neighbors in both molecules."
+        },
+        {
+          "id": "cons",
+          "label": "Constitutional",
+          "sub": "ethanol vs dimethyl ether",
+          "col": 1,
+          "row": 1,
+          "kind": "output",
+          "detail": "Atoms connected in a different order. These are different compounds with different boiling points and chemistry."
+        },
+        {
+          "id": "mir",
+          "label": "Mirror images?",
+          "sub": "and not superimposable",
+          "col": 0,
+          "row": 2,
+          "kind": "decision",
+          "detail": "If one is the nonsuperimposable mirror image of the other, they are enantiomers. If the mirror image can be laid on top, as in a meso compound, it is the same molecule."
+        },
+        {
+          "id": "en",
+          "label": "Enantiomers",
+          "sub": "same bp, opposite rotation",
+          "col": 1,
+          "row": 2,
+          "kind": "output",
+          "detail": "Identical melting point, boiling point, and solubility. They differ only in rotating plane-polarized light in opposite directions and in how they interact with chiral partners like enzymes."
+        },
+        {
+          "id": "rac",
+          "label": "Racemic mixture",
+          "sub": "50 : 50, no net rotation",
+          "col": 2,
+          "row": 2,
+          "kind": "output",
+          "detail": "Equal amounts of two enantiomers cancel each other's optical rotation. R and S labels do not predict the sign of rotation; that is measured."
+        },
+        {
+          "id": "dia",
+          "label": "Diastereomers",
+          "sub": "different physical properties",
+          "col": 0,
+          "row": 3,
+          "kind": "output",
+          "detail": "Stereoisomers that are not mirror images, usually from two or more chiral centers. They can be separated by ordinary methods like crystallization."
+        },
+        {
+          "id": "ct",
+          "label": "Cis/trans isomers",
+          "sub": "around a C=C double bond",
+          "col": 1,
+          "row": 3,
+          "kind": "output",
+          "detail": "Groups on the same side (cis) or opposite sides (trans) of a double bond, which cannot rotate. A cis bond kinks a fatty acid tail. These count as diastereomers."
+        }
+      ],
+      "edges": [
+        {
+          "from": "same",
+          "to": "conn"
+        },
+        {
+          "from": "conn",
+          "to": "cons",
+          "label": "no"
+        },
+        {
+          "from": "conn",
+          "to": "mir",
+          "label": "yes: stereo"
+        },
+        {
+          "from": "mir",
+          "to": "en",
+          "label": "yes"
+        },
+        {
+          "from": "en",
+          "to": "rac",
+          "label": "50 : 50 mix"
+        },
+        {
+          "from": "mir",
+          "to": "dia",
+          "label": "no"
+        },
+        {
+          "from": "dia",
+          "to": "ct",
+          "label": "includes"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Same atoms, different arrangement",
+          "text": "Start with two molecules that share a formula. Two questions classify them.",
+          "show": [
+            "same"
+          ]
+        },
+        {
+          "title": "Different connections: constitutional",
+          "text": "If atoms are bonded in a different order, they are constitutional isomers, like ethanol and dimethyl ether, with different properties.",
+          "show": [
+            "conn",
+            "cons"
+          ]
+        },
+        {
+          "title": "Mirror images: enantiomers",
+          "text": "Same connections and nonsuperimposable mirror images make enantiomers. Their physical properties match except for the direction they rotate light and how chiral molecules like enzymes treat them. A 50 : 50 mix is racemic.",
+          "show": [
+            "mir",
+            "en",
+            "rac"
+          ]
+        },
+        {
+          "title": "Not mirror images: diastereomers",
+          "text": "Stereoisomers that are not mirror images are diastereomers, including cis/trans isomers. They differ in physical properties and can be separated.",
+          "show": [
+            "dia",
+            "ct"
+          ]
+        },
+        {
+          "title": "Takeaway",
+          "text": "Different connectivity: constitutional. Same connectivity: stereoisomers, either enantiomers (mirror images, near-identical properties) or diastereomers (different properties).",
+          "show": [
+            "cons",
+            "en",
+            "dia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-5C-1",
+      "category": "5C",
+      "title": "Choose a separation by asking which property differs between compounds",
+      "cols": 3,
+      "rows": 6,
+      "nodes": [
+        {
+          "id": "q",
+          "label": "What property differs?",
+          "sub": "charge, bp, polarity, size",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "Every separation exploits one difference: solubility or charge, boiling point, polarity, size, or specific binding. Name the difference and the method follows."
+        },
+        {
+          "id": "ab",
+          "label": "Acid or base present?",
+          "sub": "can one be charged?",
+          "col": 0,
+          "row": 1,
+          "kind": "decision",
+          "detail": "A carboxylic acid can be deprotonated, or an amine protonated, to give an ion while neutral compounds stay neutral."
+        },
+        {
+          "id": "ext",
+          "label": "Extraction",
+          "sub": "charged → water layer",
+          "col": 1,
+          "row": 1,
+          "kind": "output",
+          "detail": "In a separatory funnel with water and an organic solvent, polar and charged compounds go to the water and nonpolar ones stay organic."
+        },
+        {
+          "id": "bp",
+          "label": "Boiling points differ?",
+          "sub": "liquids",
+          "col": 0,
+          "row": 2,
+          "kind": "decision",
+          "detail": "Use when the components are liquids that vaporize without decomposing."
+        },
+        {
+          "id": "dist",
+          "label": "Simple distillation",
+          "sub": "bp gap ≥ about 25 °C",
+          "col": 1,
+          "row": 2,
+          "kind": "output",
+          "detail": "The lower-boiling, more volatile liquid vaporizes first and is condensed and collected."
+        },
+        {
+          "id": "frac",
+          "label": "Fractional or vacuum",
+          "sub": "close bp / heat-sensitive",
+          "col": 2,
+          "row": 2,
+          "kind": "output",
+          "detail": "Fractional distillation adds a packed column for many condense–revaporize cycles when boiling points are close. Vacuum distillation lowers the boiling point for high-boiling or heat-sensitive compounds."
+        },
+        {
+          "id": "sol",
+          "label": "Purifying a solid?",
+          "sub": "impure crystals",
+          "col": 0,
+          "row": 3,
+          "kind": "decision",
+          "detail": "Use when you have one main solid product with small amounts of impurity."
+        },
+        {
+          "id": "rec",
+          "label": "Recrystallization",
+          "sub": "dissolve hot, cool slowly",
+          "col": 1,
+          "row": 3,
+          "kind": "output",
+          "detail": "Choose a solvent that dissolves the compound well when hot and poorly when cold. Pure crystals form on cooling; impurities stay in solution."
+        },
+        {
+          "id": "pol",
+          "label": "Polarity differs?",
+          "sub": "small organic molecules",
+          "col": 0,
+          "row": 4,
+          "kind": "decision",
+          "detail": "Use chromatography when the compounds differ in how strongly they stick to a stationary phase."
+        },
+        {
+          "id": "chr",
+          "label": "Chromatography",
+          "sub": "TLC, column, HPLC, GC",
+          "col": 1,
+          "row": 4,
+          "kind": "output",
+          "detail": "A stationary phase stays put while a mobile phase flows past. Compounds most like the stationary phase move slowest."
+        },
+        {
+          "id": "rf",
+          "label": "Polar silica",
+          "sub": "polar spots: low Rf",
+          "col": 2,
+          "row": 4,
+          "kind": "output",
+          "detail": "On normal-phase silica, polar compounds cling and travel least (low Rf); nonpolar compounds travel far. Reverse phase flips this: polar compounds elute first."
+        },
+        {
+          "id": "bio",
+          "label": "Proteins or DNA",
+          "sub": "size, charge, binding",
+          "col": 0,
+          "row": 5,
+          "kind": "decision",
+          "detail": "For large biomolecules, separate by size (size exclusion, gels), charge (ion exchange, isoelectric focusing), or specific binding (affinity)."
+        },
+        {
+          "id": "big",
+          "label": "Size exclusion first",
+          "sub": "large molecules elute first",
+          "col": 1,
+          "row": 5,
+          "kind": "output",
+          "detail": "Big molecules skip the bead pores and come out first. In gels the opposite holds: small molecules travel farthest. SDS-PAGE separates proteins by size alone."
+        }
+      ],
+      "edges": [
+        {
+          "from": "q",
+          "to": "ab"
+        },
+        {
+          "from": "ab",
+          "to": "ext",
+          "label": "yes"
+        },
+        {
+          "from": "ab",
+          "to": "bp",
+          "label": "no"
+        },
+        {
+          "from": "bp",
+          "to": "dist",
+          "label": "yes, by a lot"
+        },
+        {
+          "from": "dist",
+          "to": "frac",
+          "label": "if close"
+        },
+        {
+          "from": "bp",
+          "to": "sol",
+          "label": "no"
+        },
+        {
+          "from": "sol",
+          "to": "rec",
+          "label": "yes"
+        },
+        {
+          "from": "sol",
+          "to": "pol",
+          "label": "no"
+        },
+        {
+          "from": "pol",
+          "to": "chr",
+          "label": "yes"
+        },
+        {
+          "from": "chr",
+          "to": "rf",
+          "label": "on silica"
+        },
+        {
+          "from": "pol",
+          "to": "bio",
+          "label": "no"
+        },
+        {
+          "from": "bio",
+          "to": "big",
+          "label": "e.g."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Name the difference",
+          "text": "Every lab separation exploits one property that differs between compounds. Work down the left column and stop at the first difference you can exploit.",
+          "show": [
+            "q"
+          ]
+        },
+        {
+          "title": "Charge it: extraction",
+          "text": "If one compound is an acid or base, give it a charge and it moves into the water layer, leaving neutral compounds in the organic layer.",
+          "show": [
+            "ab",
+            "ext"
+          ]
+        },
+        {
+          "title": "Boiling point: distillation",
+          "text": "Liquids with very different boiling points separate by simple distillation. Close boiling points need fractional distillation; heat-sensitive compounds need vacuum.",
+          "show": [
+            "bp",
+            "dist",
+            "frac"
+          ]
+        },
+        {
+          "title": "Solids and polarity",
+          "text": "Recrystallization purifies a solid. Compounds that differ in polarity separate by chromatography; on polar silica, polar compounds move least and have low Rf.",
+          "show": [
+            "sol",
+            "rec",
+            "pol",
+            "chr",
+            "rf"
+          ]
+        },
+        {
+          "title": "Takeaway: big molecules",
+          "text": "For proteins and DNA, use size, charge, or binding. Remember the size exclusion twist: large molecules come out first. Ask which property differs, and the method picks itself.",
+          "show": [
+            "bio",
+            "big",
+            "q"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-5C-2",
+      "category": "5C",
+      "title": "Acid–base extraction: charge the acid to move it into water, then take it back",
+      "cols": 2,
+      "rows": 4,
+      "nodes": [
+        {
+          "id": "mix",
+          "label": "Mixture in ether",
+          "sub": "RCOOH + neutral compound",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "Both a carboxylic acid and a neutral organic compound start dissolved in ether, an organic solvent that does not mix with water."
+        },
+        {
+          "id": "naoh",
+          "label": "Add aqueous base",
+          "sub": "NaOH or NaHCO₃; shake",
+          "col": 1,
+          "row": 0,
+          "kind": "step",
+          "detail": "Base removes the acid's proton. Bicarbonate is enough for carboxylic acids (pKa about 4–5) but too weak for most phenols (pKa about 10), which lets you separate those two."
+        },
+        {
+          "id": "neu",
+          "label": "Neutral compound",
+          "sub": "stays in the ether layer",
+          "col": 0,
+          "row": 1,
+          "kind": "structure",
+          "detail": "Nothing in the neutral compound reacts with the base, so it stays where nonpolar things are comfortable."
+        },
+        {
+          "id": "carb",
+          "label": "RCOO⁻ Na⁺",
+          "sub": "charged → moves into water",
+          "col": 1,
+          "row": 1,
+          "kind": "structure",
+          "detail": "The carboxylate ion is charged, so it is far more soluble in water than in ether and moves to the aqueous layer."
+        },
+        {
+          "id": "evap",
+          "label": "Evaporate the ether",
+          "sub": "neutral compound isolated",
+          "col": 0,
+          "row": 2,
+          "kind": "output",
+          "detail": "Drain off the layers separately; removing the volatile ether leaves the neutral compound."
+        },
+        {
+          "id": "hcl",
+          "label": "Add aqueous acid",
+          "sub": "HCl reprotonates RCOO⁻",
+          "col": 1,
+          "row": 2,
+          "kind": "step",
+          "detail": "Acidifying the water layer puts the proton back, turning the carboxylate into neutral RCOOH again."
+        },
+        {
+          "id": "back",
+          "label": "RCOOH recovered",
+          "sub": "neutral, leaves the water",
+          "col": 1,
+          "row": 3,
+          "kind": "output",
+          "detail": "Now uncharged and poorly water-soluble, the acid precipitates or can be extracted back into fresh organic solvent."
+        }
+      ],
+      "edges": [
+        {
+          "from": "mix",
+          "to": "naoh",
+          "label": "then"
+        },
+        {
+          "from": "mix",
+          "to": "neu",
+          "label": "stays"
+        },
+        {
+          "from": "naoh",
+          "to": "carb",
+          "label": "deprotonates"
+        },
+        {
+          "from": "neu",
+          "to": "evap"
+        },
+        {
+          "from": "carb",
+          "to": "hcl",
+          "label": "water layer"
+        },
+        {
+          "from": "hcl",
+          "to": "back"
+        }
+      ],
+      "groups": [
+        {
+          "label": "Organic (ether) layer",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 4
+        },
+        {
+          "label": "Aqueous layer",
+          "col": 1,
+          "row": 0,
+          "cols": 1,
+          "rows": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Two compounds, one layer",
+          "text": "A carboxylic acid and a neutral compound are both dissolved in ether. On their own, both stay in the organic layer.",
+          "show": [
+            "mix"
+          ]
+        },
+        {
+          "title": "Add base to charge the acid",
+          "text": "Shaking with aqueous NaOH or NaHCO₃ removes the acid's proton. The carboxylate ion is charged, so it moves into the water layer.",
+          "show": [
+            "naoh",
+            "carb"
+          ]
+        },
+        {
+          "title": "Separate the layers",
+          "text": "The neutral compound did not react and stays in the ether. Drain the layers apart and evaporate the ether to isolate it.",
+          "show": [
+            "neu",
+            "evap"
+          ]
+        },
+        {
+          "title": "Add acid to get the acid back",
+          "text": "Acidifying the water layer reprotonates the carboxylate. Neutral RCOOH no longer prefers water and can be collected.",
+          "show": [
+            "hcl",
+            "back"
+          ]
+        },
+        {
+          "title": "Takeaway",
+          "text": "Charge it to move it into water; neutralize it to bring it back. The same trick works in reverse for amines: aqueous acid protonates them into water-soluble ammonium ions.",
+          "show": [
+            "carb",
+            "back",
+            "neu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-5D-1",
+      "category": "5D",
+      "title": "Acid derivatives get less reactive as their leaving group gets worse",
+      "cols": 3,
+      "rows": 5,
+      "nodes": [
+        {
+          "id": "nu",
+          "label": "Nucleophile attacks",
+          "sub": "at the δ+ carbonyl carbon",
+          "col": 2,
+          "row": 0,
+          "kind": "input",
+          "detail": "Every acid derivative reacts the same basic way: a nucleophile adds to the carbonyl carbon, then a leaving group departs (nucleophilic acyl substitution)."
+        },
+        {
+          "id": "lg1",
+          "label": "Cl⁻ leaves",
+          "sub": "very weak base, leaves best",
+          "col": 0,
+          "row": 0,
+          "kind": "structure",
+          "detail": "Chloride is a very weak base, stable on its own, so it departs easily."
+        },
+        {
+          "id": "acl",
+          "label": "Acid chloride",
+          "sub": "RCOCl: most reactive",
+          "col": 1,
+          "row": 0,
+          "kind": "step",
+          "detail": "Reacts quickly even with water. Can be converted into any derivative below it."
+        },
+        {
+          "id": "lg2",
+          "label": "Carboxylate leaves",
+          "sub": "RCOO⁻, resonance-stabilized",
+          "col": 0,
+          "row": 1,
+          "kind": "structure",
+          "detail": "The carboxylate spreads its negative charge over two oxygens, making it a fairly good leaving group."
+        },
+        {
+          "id": "anh",
+          "label": "Anhydride",
+          "sub": "RCO–O–COR",
+          "col": 1,
+          "row": 1,
+          "kind": "step",
+          "detail": "Two acyl groups sharing one oxygen. Less reactive than acid chlorides, more than esters."
+        },
+        {
+          "id": "lg3",
+          "label": "Alkoxide leaves",
+          "sub": "RO⁻, poorer leaving group",
+          "col": 0,
+          "row": 2,
+          "kind": "structure",
+          "detail": "Alkoxide is a stronger base than carboxylate, so it leaves less readily."
+        },
+        {
+          "id": "est",
+          "label": "Ester",
+          "sub": "RCOOR'",
+          "col": 1,
+          "row": 2,
+          "kind": "step",
+          "detail": "Found in triglycerides. Hydrolyzed by strong base in saponification, which makes soap."
+        },
+        {
+          "id": "lg4",
+          "label": "Amide ion leaves",
+          "sub": "R₂N⁻, worst leaving group",
+          "col": 0,
+          "row": 3,
+          "kind": "structure",
+          "detail": "The amide anion is a very strong base, so it is a terrible leaving group."
+        },
+        {
+          "id": "ami",
+          "label": "Amide",
+          "sub": "RCONR₂: least reactive",
+          "col": 1,
+          "row": 3,
+          "kind": "step",
+          "detail": "The most stable acid derivative, and the bond that links amino acids in proteins."
+        },
+        {
+          "id": "res",
+          "label": "N lone-pair resonance",
+          "sub": "C–N partial double bond",
+          "col": 2,
+          "row": 3,
+          "kind": "signal",
+          "detail": "Nitrogen shares its lone pair with the carbonyl, which makes the carbonyl carbon less electrophilic and the C–N bond flat and rigid."
+        },
+        {
+          "id": "pep",
+          "label": "Peptide bonds last",
+          "sub": "hydrolysis needs enzymes",
+          "col": 1,
+          "row": 4,
+          "kind": "output",
+          "detail": "Without catalysis, peptide bonds hydrolyze extremely slowly in water, which is why proteases are needed to digest protein."
+        }
+      ],
+      "edges": [
+        {
+          "from": "nu",
+          "to": "acl",
+          "label": "attacks"
+        },
+        {
+          "from": "acl",
+          "to": "lg1",
+          "label": "loses"
+        },
+        {
+          "from": "anh",
+          "to": "lg2",
+          "label": "loses"
+        },
+        {
+          "from": "est",
+          "to": "lg3",
+          "label": "loses"
+        },
+        {
+          "from": "ami",
+          "to": "lg4",
+          "label": "loses"
+        },
+        {
+          "from": "acl",
+          "to": "anh",
+          "label": "can make"
+        },
+        {
+          "from": "anh",
+          "to": "est",
+          "label": "can make"
+        },
+        {
+          "from": "est",
+          "to": "ami",
+          "label": "can make"
+        },
+        {
+          "from": "res",
+          "to": "ami",
+          "label": "stabilizes"
+        },
+        {
+          "from": "ami",
+          "to": "pep"
+        }
+      ],
+      "groups": [
+        {
+          "label": "Leaving group",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Same reaction, different speeds",
+          "text": "A nucleophile attacks the partly positive carbonyl carbon, then a group leaves. How fast depends mostly on how easily that group leaves.",
+          "show": [
+            "nu",
+            "acl"
+          ]
+        },
+        {
+          "title": "Leaving groups decide the order",
+          "text": "Weak bases are good leaving groups. From best to worst: chloride, carboxylate, alkoxide, amide ion. That gives the ladder from acid chloride down to amide.",
+          "show": [
+            "lg1",
+            "lg2",
+            "lg3",
+            "lg4",
+            "acl",
+            "anh",
+            "est",
+            "ami"
+          ]
+        },
+        {
+          "title": "Downhill conversions are easy",
+          "text": "A more reactive derivative can be turned into a less reactive one, like an acid chloride into an ester, but going back up the ladder is hard.",
+          "show": [
+            "acl",
+            "anh",
+            "est",
+            "ami"
+          ]
+        },
+        {
+          "title": "Why amides sit at the bottom",
+          "text": "Nitrogen's lone pair is shared with the carbonyl by resonance, so the carbon is less electrophilic and the C–N bond has partial double bond character.",
+          "show": [
+            "ami",
+            "res",
+            "lg4"
+          ]
+        },
+        {
+          "title": "Takeaway",
+          "text": "Acid chloride > anhydride > ester > amide. Better leaving group, more reactive. Peptide bonds are amides, stable enough that your body needs enzymes to break them.",
+          "show": [
+            "acl",
+            "ami",
+            "pep"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-5D-2",
+      "category": "5D",
+      "title": "What an alcohol oxidizes to depends on the carbons around its C–OH carbon",
+      "cols": 3,
+      "rows": 4,
+      "nodes": [
+        {
+          "id": "alc",
+          "label": "Alcohol + oxidant",
+          "sub": "count C's on the C–OH carbon",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "Oxidation removes a hydrogen from the carbon holding the OH (plus the OH hydrogen) to make C=O. The number of carbons on that carbon decides how many hydrogens it has to give."
+        },
+        {
+          "id": "pri",
+          "label": "Primary?",
+          "sub": "one carbon attached",
+          "col": 0,
+          "row": 1,
+          "kind": "decision",
+          "detail": "A primary alcohol's C–OH carbon has two hydrogens, so it can be oxidized twice."
+        },
+        {
+          "id": "ald",
+          "label": "Aldehyde",
+          "sub": "mild oxidant (PCC) stops here",
+          "col": 1,
+          "row": 1,
+          "kind": "output",
+          "detail": "A mild, anhydrous oxidant like PCC stops at the aldehyde."
+        },
+        {
+          "id": "acid",
+          "label": "Carboxylic acid",
+          "sub": "strong oxidant (chromic acid)",
+          "col": 2,
+          "row": 1,
+          "kind": "output",
+          "detail": "Strong oxidants such as chromic acid (Jones) or KMnO₄ carry on to the acid. The liver does this to ethanol: ethanol → acetaldehyde → acetic acid."
+        },
+        {
+          "id": "sec",
+          "label": "Secondary?",
+          "sub": "two carbons attached",
+          "col": 0,
+          "row": 2,
+          "kind": "decision",
+          "detail": "A secondary alcohol's C–OH carbon has only one hydrogen."
+        },
+        {
+          "id": "ket",
+          "label": "Ketone",
+          "sub": "stops: no H left on that C",
+          "col": 1,
+          "row": 2,
+          "kind": "output",
+          "detail": "After one oxidation the carbonyl carbon has no hydrogen, and breaking a C–C bond is not on the menu, so the ketone is the end point."
+        },
+        {
+          "id": "ter",
+          "label": "Tertiary: no reaction",
+          "sub": "no H on the C–OH carbon",
+          "col": 0,
+          "row": 3,
+          "kind": "output",
+          "detail": "With three carbons attached, there is no hydrogen to remove, so tertiary alcohols resist oxidation under normal conditions."
+        }
+      ],
+      "edges": [
+        {
+          "from": "alc",
+          "to": "pri"
+        },
+        {
+          "from": "pri",
+          "to": "ald",
+          "label": "yes"
+        },
+        {
+          "from": "ald",
+          "to": "acid",
+          "label": "strong oxidant"
+        },
+        {
+          "from": "pri",
+          "to": "sec",
+          "label": "no"
+        },
+        {
+          "from": "sec",
+          "to": "ket",
+          "label": "yes"
+        },
+        {
+          "from": "sec",
+          "to": "ter",
+          "label": "no: tertiary"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Look at the carbon holding the OH",
+          "text": "Oxidation turns C–OH into C=O by removing a hydrogen from that carbon. Count how many carbons are attached to it.",
+          "show": [
+            "alc"
+          ]
+        },
+        {
+          "title": "Primary: aldehyde, then acid",
+          "text": "A primary alcohol becomes an aldehyde. A mild oxidant like PCC stops there; a strong one continues to the carboxylic acid, as your liver does with ethanol.",
+          "show": [
+            "pri",
+            "ald",
+            "acid"
+          ]
+        },
+        {
+          "title": "Secondary: ketone",
+          "text": "A secondary alcohol becomes a ketone and stops, because no hydrogen remains on the carbonyl carbon.",
+          "show": [
+            "sec",
+            "ket"
+          ]
+        },
+        {
+          "title": "Takeaway: tertiary resists",
+          "text": "A tertiary alcohol has no hydrogen on that carbon, so it does not oxidize. Primary → aldehyde → acid; secondary → ketone; tertiary → no reaction.",
+          "show": [
+            "ter",
+            "ald",
+            "acid",
+            "ket"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-5E-1",
+      "category": "5E",
+      "title": "The signs of ΔH and ΔS decide spontaneity, unless temperature has to",
+      "cols": 3,
+      "rows": 5,
+      "nodes": [
+        {
+          "id": "gibbs",
+          "label": "ΔG = ΔH − TΔS",
+          "sub": "T in K; ΔG < 0 spontaneous",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "Negative ΔG means spontaneous (exergonic); positive means nonspontaneous (endergonic). Because T in kelvin is always positive, the sign of −TΔS is opposite to ΔS."
+        },
+        {
+          "id": "fast",
+          "label": "Spontaneous ≠ fast",
+          "sub": "ΔG gives direction, not rate",
+          "col": 1,
+          "row": 0,
+          "kind": "signal",
+          "detail": "Diamond turning to graphite has negative ΔG but is immeasurably slow. Speed depends on activation energy, which ΔG says nothing about."
+        },
+        {
+          "id": "q1",
+          "label": "ΔH < 0 and ΔS > 0?",
+          "sub": "releases heat, more disorder",
+          "col": 0,
+          "row": 1,
+          "kind": "decision",
+          "detail": "Both terms push ΔG negative: ΔH is negative and −TΔS is negative."
+        },
+        {
+          "id": "always",
+          "label": "Always spontaneous",
+          "sub": "ΔG < 0 at every T",
+          "col": 1,
+          "row": 1,
+          "kind": "output",
+          "detail": "Example: burning glucose releases heat and breaks one large molecule into twelve small ones."
+        },
+        {
+          "id": "q2",
+          "label": "ΔH > 0 and ΔS < 0?",
+          "sub": "absorbs heat, less disorder",
+          "col": 0,
+          "row": 2,
+          "kind": "decision",
+          "detail": "Both terms push ΔG positive."
+        },
+        {
+          "id": "never",
+          "label": "Never spontaneous",
+          "sub": "ΔG > 0 at every T",
+          "col": 1,
+          "row": 2,
+          "kind": "output",
+          "detail": "Such a reaction can only run if coupled to a more favorable one, as cells do with ATP hydrolysis."
+        },
+        {
+          "id": "t",
+          "label": "Temperature decides",
+          "sub": "ΔH and ΔS have the same sign",
+          "col": 0,
+          "row": 3,
+          "kind": "decision",
+          "detail": "The two terms fight, so the size of T sets which one wins."
+        },
+        {
+          "id": "hi",
+          "label": "Spontaneous at high T",
+          "sub": "ΔH > 0, ΔS > 0: ice melts",
+          "col": 1,
+          "row": 3,
+          "kind": "output",
+          "detail": "At high T the favorable −TΔS term outweighs the unfavorable ΔH. Ice melting above 0 °C is the classic case."
+        },
+        {
+          "id": "cross",
+          "label": "Crossover T",
+          "sub": "T = ΔH/ΔS, where ΔG = 0",
+          "col": 2,
+          "row": 3,
+          "kind": "structure",
+          "detail": "Setting ΔG = 0 gives the temperature where the reaction switches. For ice and water at 1 atm that is 273 K."
+        },
+        {
+          "id": "lo",
+          "label": "Spontaneous at low T",
+          "sub": "ΔH < 0, ΔS < 0: water freezes",
+          "col": 0,
+          "row": 4,
+          "kind": "output",
+          "detail": "At low T the favorable ΔH outweighs the unfavorable −TΔS term. Water freezing below 0 °C is the case."
+        }
+      ],
+      "edges": [
+        {
+          "from": "gibbs",
+          "to": "fast",
+          "label": "caution"
+        },
+        {
+          "from": "gibbs",
+          "to": "q1"
+        },
+        {
+          "from": "q1",
+          "to": "always",
+          "label": "yes"
+        },
+        {
+          "from": "q1",
+          "to": "q2",
+          "label": "no"
+        },
+        {
+          "from": "q2",
+          "to": "never",
+          "label": "yes"
+        },
+        {
+          "from": "q2",
+          "to": "t",
+          "label": "no"
+        },
+        {
+          "from": "t",
+          "to": "hi",
+          "label": "both +"
+        },
+        {
+          "from": "hi",
+          "to": "cross",
+          "label": "switches at"
+        },
+        {
+          "from": "t",
+          "to": "lo",
+          "label": "both −"
+        }
+      ],
+      "steps": [
+        {
+          "title": "One equation decides",
+          "text": "ΔG = ΔH − TΔS, with T in kelvin. Negative ΔG means spontaneous. Check the signs of ΔH and ΔS before doing any arithmetic.",
+          "show": [
+            "gibbs"
+          ]
+        },
+        {
+          "title": "Both favorable: always",
+          "text": "If the reaction releases heat and increases entropy, both terms make ΔG negative at every temperature.",
+          "show": [
+            "q1",
+            "always"
+          ]
+        },
+        {
+          "title": "Both unfavorable: never",
+          "text": "If it absorbs heat and decreases entropy, ΔG is positive at every temperature. Cells run such steps only by coupling them to ATP hydrolysis.",
+          "show": [
+            "q2",
+            "never"
+          ]
+        },
+        {
+          "title": "Same signs: temperature decides",
+          "text": "If both are positive, high T makes it spontaneous, like ice melting. If both are negative, low T does, like water freezing. The switch happens at T = ΔH/ΔS.",
+          "show": [
+            "t",
+            "hi",
+            "lo",
+            "cross"
+          ]
+        },
+        {
+          "title": "Takeaway",
+          "text": "Opposite signs settle it outright; matching signs leave it to temperature. And spontaneous says nothing about speed: ΔG gives direction, activation energy sets the rate.",
+          "show": [
+            "always",
+            "never",
+            "hi",
+            "lo",
+            "fast"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-5E-2",
+      "category": "5E",
+      "title": "A catalyst opens a lower pass but leaves ΔG and K exactly as they were",
+      "cols": 3,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "r",
+          "label": "Reactants",
+          "sub": "starting valley",
+          "col": 0,
+          "row": 0,
+          "kind": "input",
+          "detail": "Reactants must collide with enough energy and the right orientation to react."
+        },
+        {
+          "id": "ts",
+          "label": "Uncatalyzed pass",
+          "sub": "high Ea: slow",
+          "col": 1,
+          "row": 0,
+          "kind": "structure",
+          "detail": "The transition state is the top of the energy hill. Its height above the reactants is the activation energy; a higher pass means fewer molecules make it over each second."
+        },
+        {
+          "id": "p",
+          "label": "Products",
+          "sub": "ending valley",
+          "col": 2,
+          "row": 0,
+          "kind": "output",
+          "detail": "The height of the product valley relative to the reactant valley sets ΔG, and it is the same whichever path is taken."
+        },
+        {
+          "id": "bind",
+          "label": "Catalyst binds",
+          "sub": "e.g. enzyme active site",
+          "col": 0,
+          "row": 1,
+          "kind": "step",
+          "detail": "The catalyst, such as an enzyme, binds the reactants and offers a different mechanism."
+        },
+        {
+          "id": "tsc",
+          "label": "Catalyzed pass",
+          "sub": "lower Ea: faster",
+          "col": 1,
+          "row": 1,
+          "kind": "structure",
+          "detail": "The new route has a lower transition state. Enzymes do this by stabilizing the transition state in the active site."
+        },
+        {
+          "id": "rel",
+          "label": "Catalyst released",
+          "sub": "unchanged, reused",
+          "col": 2,
+          "row": 1,
+          "kind": "step",
+          "detail": "The catalyst comes out unchanged and is not consumed, so a small amount can turn over many reactions."
+        },
+        {
+          "id": "dg",
+          "label": "ΔG unchanged",
+          "sub": "same start and end valleys",
+          "col": 0,
+          "row": 2,
+          "kind": "output",
+          "detail": "ΔG and ΔH are state functions: they depend only on start and end, not on the path."
+        },
+        {
+          "id": "k",
+          "label": "K unchanged",
+          "sub": "ΔG° = −RT ln K",
+          "col": 1,
+          "row": 2,
+          "kind": "output",
+          "detail": "Because ΔG° is unchanged, the equilibrium constant is unchanged. The equilibrium mixture has the same composition."
+        },
+        {
+          "id": "soon",
+          "label": "Equilibrium sooner",
+          "sub": "both directions sped equally",
+          "col": 2,
+          "row": 2,
+          "kind": "output",
+          "detail": "Lowering the pass helps both directions by the same amount, so equilibrium is reached faster but sits at the same place."
+        }
+      ],
+      "edges": [
+        {
+          "from": "r",
+          "to": "ts"
+        },
+        {
+          "from": "ts",
+          "to": "p"
+        },
+        {
+          "from": "r",
+          "to": "bind",
+          "label": "with catalyst"
+        },
+        {
+          "from": "bind",
+          "to": "tsc"
+        },
+        {
+          "from": "tsc",
+          "to": "rel"
+        },
+        {
+          "from": "rel",
+          "to": "p",
+          "label": "same products"
+        },
+        {
+          "from": "dg",
+          "to": "k",
+          "label": "so"
+        },
+        {
+          "from": "k",
+          "to": "soon",
+          "label": "only rate changes"
+        }
+      ],
+      "groups": [
+        {
+          "label": "Without catalyst",
+          "col": 0,
+          "row": 0,
+          "cols": 3,
+          "rows": 1
+        },
+        {
+          "label": "With catalyst",
+          "col": 0,
+          "row": 1,
+          "cols": 3,
+          "rows": 1
+        },
+        {
+          "label": "What stays the same",
+          "col": 0,
+          "row": 2,
+          "cols": 3,
+          "rows": 1
+        }
+      ],
+      "steps": [
+        {
+          "title": "The uncatalyzed route",
+          "text": "Reactants climb over a high pass, the transition state, to reach products. The pass height is the activation energy, and a high pass means a slow reaction.",
+          "show": [
+            "r",
+            "ts",
+            "p"
+          ]
+        },
+        {
+          "title": "A catalyst offers a lower pass",
+          "text": "The catalyst binds the reactants and provides a different mechanism with a lower transition state, then comes out unchanged. Enzymes do this by stabilizing the transition state.",
+          "show": [
+            "bind",
+            "tsc",
+            "rel"
+          ]
+        },
+        {
+          "title": "The valleys do not move",
+          "text": "Both routes start and end in the same places, so ΔG and ΔH are unchanged. A catalyst cannot make an unfavorable reaction favorable.",
+          "show": [
+            "r",
+            "p",
+            "dg"
+          ]
+        },
+        {
+          "title": "Same K, reached sooner",
+          "text": "With ΔG° unchanged, K is unchanged too. Forward and reverse reactions speed up equally, so equilibrium arrives faster at the same position.",
+          "show": [
+            "k",
+            "soon"
+          ]
+        },
+        {
+          "title": "Takeaway",
+          "text": "Catalysts and enzymes change the path and the rate, never the destination: lower activation energy, same ΔG, same K.",
+          "show": [
+            "tsc",
+            "dg",
+            "k",
+            "soon"
+          ]
+        }
+      ]
+    }
+  ]
+}
