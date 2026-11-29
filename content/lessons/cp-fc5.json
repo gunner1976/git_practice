@@ -1,0 +1,933 @@
+{
+  "section": "CP",
+  "lessons": [
+    {
+      "id": "L-5A",
+      "category": "5A",
+      "title": "Water, Acids, and Buffers",
+      "segments": [
+        {
+          "title": "Why water dissolves things",
+          "paragraphs": [
+            "Welcome in. Let's start with the most important molecule in your body: water. A water molecule is bent, with oxygen in the middle and two hydrogens hanging off at an angle. Oxygen pulls electrons toward itself much harder than hydrogen does, so the oxygen end carries a partial negative charge and the hydrogen ends carry partial positive charges. That lopsided charge makes water polar, and polarity is the key to everything in this segment.",
+            "Picture dropping table salt into a glass of water. Salt is a lattice of sodium ions, which are positive, and chloride ions, which are negative. Water molecules swarm each ion. Around a sodium ion, the waters point their negative oxygen ends inward. Around a chloride ion, they point their positive hydrogen ends inward. This cozy cage of water is called a hydration shell, and the attraction holding it together is an ion dipole interaction. When those attractions are strong enough to pay for breaking the crystal apart, the salt dissolves. That's the root of the rule you'll hear over and over: like dissolves like. Polar and charged things dissolve in polar water. Greasy, nonpolar things don't.",
+            "Now, not every salt dissolves well. A few solubility rules are worth memorizing. Salts of sodium, potassium, and ammonium dissolve. So do nitrates and acetates. Many silver, lead, and mercury salts do not dissolve well, which is why silver chloride crashes out as a white solid. For a slightly soluble salt, chemists describe the balance between the solid and its dissolved ions with an equilibrium constant called the solubility product, K s p. A bigger K s p means more dissolves, as long as you're comparing salts that split into the same number of ions.",
+            "Two moves the MCAT loves. First, compare the reaction quotient, Q, to K s p. Q is built the same way, but from the concentrations you actually have right now. If Q is bigger than K s p, the solution holds more ions than it can sustain, so solid precipitates. If Q is smaller, more solid can still dissolve. Second, the common ion effect. If you add an ion that's already part of the equilibrium, say extra chloride from sodium chloride, Le Chatelier's principle pushes the balance back toward the solid. The salt becomes less soluble. A medical hook: kidney stones often form when calcium and oxalate ions in urine climb high enough that their ion product passes the solubility limit, and crystals start to grow.",
+            "So, the one thing to keep: water is polar, it dissolves ions by wrapping them in hydration shells, and a slightly soluble salt precipitates whenever the ion product, Q, climbs above K s p, which adding a common ion makes easier."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5a-s1-q1",
+              "category": "5A",
+              "topic": "Solubility",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "You add sodium chloride to a saturated solution of silver chloride. What happens to silver chloride solubility?",
+              "options": {
+                "A": "It decreases, because chloride is a common ion.",
+                "B": "It increases, because more ions help dissolve the solid.",
+                "C": "It stays the same, because K s p is unchanged.",
+                "D": "It increases, because sodium pairs with silver."
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Right. Extra chloride pushes the equilibrium back toward solid silver chloride, so less of it can dissolve.",
+                "B": "Adding a shared ion does the opposite. It shifts the balance toward the solid.",
+                "C": "K s p does stay the same at constant temperature, but the amount of silver chloride that dissolves still drops.",
+                "D": "Sodium is a spectator ion here and does not pair with silver."
+              }
+            },
+            {
+              "id": "lsn-5a-s1-q2",
+              "category": "5A",
+              "topic": "Ions in Solutions",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "When salt dissolves, how do water molecules orient around a sodium ion?",
+              "options": {
+                "A": "Hydrogen ends point toward the sodium ion.",
+                "B": "Oxygen ends point toward the sodium ion.",
+                "C": "Water molecules orient randomly around ions.",
+                "D": "Water forms covalent bonds with the sodium ion."
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Hydrogens are partially positive, so they face negative ions like chloride, not sodium.",
+                "B": "Correct. Oxygen carries the partial negative charge, so it faces the positive sodium ion.",
+                "C": "They do not. The hydration shell is organized by charge attraction.",
+                "D": "The attraction is an ion dipole interaction, not a covalent bond."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Acids, p H, and your blood buffer",
+          "paragraphs": [
+            "Next up: acids and bases. An acid is a proton donor, meaning it hands off an H plus. A base is a proton acceptor. When an acid gives up its proton, what's left behind is its conjugate base. When a base picks up a proton, it becomes its conjugate acid. Keep those pairs in mind, because buffers are built from them.",
+            "Water itself splits very slightly into H plus and O H minus. At twenty five degrees Celsius, the product of those two concentrations is one times ten to the minus fourteen. That's K w. It's why p H plus p O H always adds to fourteen at that temperature. And p H is simply the negative log of the H plus concentration. Because it's a log scale, each step of one p H unit is a tenfold change. A drop from p H seven to p H five means one hundred times more H plus. Lower p H means more acidic.",
+            "Strong acids, like hydrochloric acid, dissociate essentially completely. Weak acids, like acetic acid or carbonic acid, only partly dissociate. We describe how readily a weak acid lets go of its proton with K a, or more conveniently p K a, the negative log of K a. Here's the rule to burn in: lower p K a means stronger acid. A p K a of three beats a p K a of nine.",
+            "Now the most useful equation in this category, the Henderson Hasselbalch equation. In words: p H equals p K a plus the log of the ratio of conjugate base to acid. Two quick consequences. When base and acid are present in equal amounts, the ratio is one, the log of one is zero, and p H equals p K a. And when p H is above the p K a, the base form dominates. When p H is below the p K a, the protonated acid form dominates.",
+            "Your blood runs on exactly this. The main buffer is carbonic acid paired with bicarbonate, with a p K a of about six point one. Blood p H sits near seven point four, about one point three units above that p K a, which means bicarbonate outnumbers carbonic acid by roughly twenty to one. Carbonic acid is linked to dissolved carbon dioxide, which your lungs can blow off. Breathe too slowly, carbon dioxide builds up, and p H falls. That's respiratory acidosis.",
+            "Drugs follow the same logic. A weak acid drug in the very acidic stomach stays mostly protonated, so it's uncharged and crosses membranes more easily. So, the one thing to keep: p H equals p K a when acid and base are equal, and above the p K a, the deprotonated form wins."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5a-s2-q1",
+              "category": "5A",
+              "topic": "Acid-Base Equilibria",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A buffer holds equal amounts of a weak acid and its conjugate base. What is the p H?",
+              "options": {
+                "A": "Exactly seven.",
+                "B": "Equal to fourteen minus the p K a.",
+                "C": "Equal to the p K a of the acid.",
+                "D": "One unit below the p K a."
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Seven is neutral water, not a rule for buffers. It depends on the p K a.",
+                "B": "That mixes up p H and p O H style relationships. With equal amounts, p H simply equals p K a.",
+                "C": "Yes. The ratio is one, the log of one is zero, so p H equals p K a.",
+                "D": "That would require ten times more acid than base, not equal amounts."
+              }
+            },
+            {
+              "id": "lsn-5a-s2-q2",
+              "category": "5A",
+              "topic": "Acid-Base Equilibria",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A weak acid drug has a p K a of four. In blood at p H seven point four, which form dominates?",
+              "options": {
+                "A": "The protonated, neutral form.",
+                "B": "Equal amounts of both forms.",
+                "C": "The protonated, positively charged form.",
+                "D": "The deprotonated, negatively charged form."
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "That form dominates when p H is below the p K a, as in the stomach.",
+                "B": "Equal amounts happen only when p H equals the p K a.",
+                "C": "A weak acid in its protonated form is neutral, and it is not dominant here anyway.",
+                "D": "Correct. The p H is well above the p K a, so the acid has mostly given up its proton."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Reading a titration",
+          "paragraphs": [
+            "Now let's walk through a titration, and since you can't see a curve right now, I'll describe it as a story. In a titration, you slowly add a solution of known concentration, the titrant, to a sample you want to measure, and you track p H as you go.",
+            "Start with the simplest case: a strong acid being titrated with a strong base, like hydrochloric acid with sodium hydroxide. At first, p H barely moves, because there's plenty of acid to soak up the added base. Then, as you approach the point where moles of base exactly match moles of acid, p H shoots up in a near vertical jump. That moment is the equivalence point. For strong acid with strong base, the equivalence point lands right at p H seven, because the products are just water and a neutral salt.",
+            "Now swap in a weak acid, like acetic acid, titrated with sodium hydroxide. Two things change. First, there's a gentle, flat stretch early on. That's the buffer region, where you have a meaningful mix of acetic acid and its conjugate base, acetate. Right in the middle of that stretch is a special spot called the half equivalence point, where exactly half the acid has been converted. There, acid and conjugate base are equal, so by Henderson Hasselbalch, p H equals p K a. That's how you read a p K a off a titration. Second, the equivalence point is now above seven. Why? At equivalence, all the acetic acid has become acetate, and acetate is a weak base that nudges the solution basic.",
+            "Flip it around for a weak base titrated with a strong acid, and the equivalence point lands below seven, because the conjugate acid left behind is weakly acidic. A simple way to remember: at equivalence, the weak partner's conjugate decides the side of seven.",
+            "Indicators are weak acids whose two forms have different colors. You pick one whose color change happens near the expected equivalence p H. And if an acid can donate more than one proton, like phosphoric acid, or an amino acid with its carboxyl and amino groups, you'll see more than one equivalence point and more than one buffer region, one for each proton.",
+            "Here's a quick bit of math to try. If ten milliliters of one molar sodium hydroxide neutralizes twenty milliliters of an acid that gives one proton, the acid concentration is half molar. Moles of base equal moles of acid at equivalence.",
+            "So, the one thing to keep: at the half equivalence point, p H equals p K a, and at the equivalence point, a weak acid titration lands above seven while a weak base titration lands below seven."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5a-s3-q1",
+              "category": "5A",
+              "topic": "Titration",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Acetic acid is titrated with sodium hydroxide. Where is the p H at the equivalence point?",
+              "options": {
+                "A": "Exactly seven, because acid and base are equal.",
+                "B": "Above seven, because acetate is a weak base.",
+                "C": "Below seven, because acetic acid is an acid.",
+                "D": "Equal to the p K a of acetic acid."
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Seven applies to strong acid with strong base. Here the conjugate base tips it basic.",
+                "B": "Right. At equivalence the solution holds acetate, which makes it slightly basic.",
+                "C": "At equivalence the acid has been used up. What remains is its conjugate base.",
+                "D": "p H equals p K a at the half equivalence point, not the equivalence point."
+              }
+            },
+            {
+              "id": "lsn-5a-s3-q2",
+              "category": "5A",
+              "topic": "Titration",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "During a weak acid titration, where can you read the acid p K a directly?",
+              "options": {
+                "A": "At the equivalence point.",
+                "B": "At the very start, before any base is added.",
+                "C": "At the half equivalence point.",
+                "D": "Where the indicator first appears."
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "At equivalence, nearly all the acid has been converted, so the ratio is far from one.",
+                "B": "The starting p H depends on concentration and K a, but it is not equal to the p K a.",
+                "C": "Correct. There, acid and conjugate base are equal, so p H equals p K a.",
+                "D": "Indicators signal the equivalence region, not the p K a of the analyte."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-5B",
+      "category": "5B",
+      "title": "Bonds, Shapes, and Sticky Forces",
+      "segments": [
+        {
+          "title": "What a covalent bond really is",
+          "paragraphs": [
+            "Let's talk about covalent bonds, the glue inside molecules. A covalent bond is a pair of electrons shared between two atoms. When the two atoms pull equally, like two carbons, the sharing is even and the bond is nonpolar. When one atom is more electronegative, meaning it pulls electrons harder, the sharing is lopsided and the bond is polar. On the MCAT, the big electron hogs are fluorine, oxygen, nitrogen, and chlorine.",
+            "Bonds come in two flavors of overlap. The first bond between any two atoms is a sigma bond, formed by head on overlap along the line between the nuclei. Any second or third bond is a pi bond, formed by side by side overlap of p orbitals above and below that line. So a single bond is one sigma. A double bond is one sigma plus one pi. A triple bond is one sigma plus two pi. Because pi bonds sit above and below the axis, they lock the atoms in place. That's why you can't freely rotate around a double bond, and why cis and trans versions of a molecule exist.",
+            "Here's a trend to own. As bond order rises from single to double to triple, the bond gets shorter and stronger. A carbon carbon triple bond is the shortest and takes the most energy to break. And remember: breaking any bond always costs energy. Forming a bond always releases energy.",
+            "Next, hybridization, which predicts shape. Count the groups around a central atom, where a group means a bonded atom or a lone pair. Four groups means s p three hybridization and a tetrahedral arrangement with angles near one hundred nine and a half degrees, like the carbons in a fat's tail. Three groups means s p two, flat, with angles near one hundred twenty degrees, like the carbon in a carbonyl, a carbon double bonded to an oxygen. Two groups means s p, a straight line at one hundred eighty degrees, like carbon dioxide. Lone pairs take up extra room and squeeze bond angles a bit. That's why water, with two lone pairs, is bent at about one hundred four and a half degrees.",
+            "Last piece: resonance. Sometimes one drawing can't capture where electrons are, so the real molecule is a blend of several drawings. The peptide bond in proteins is a great example. Electrons from the nitrogen spread into the carbonyl, giving the carbon nitrogen bond partial double bond character. That's why the peptide bond is flat and doesn't rotate, which shapes how proteins fold.",
+            "So, the one thing to keep: count groups to get hybridization and shape, and remember that more bonds between two atoms means shorter and stronger."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5b-s1-q1",
+              "category": "5B",
+              "topic": "Covalent Bond",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "How many sigma and pi bonds are in a carbon carbon triple bond?",
+              "options": {
+                "A": "Three sigma and no pi.",
+                "B": "Two sigma and one pi.",
+                "C": "No sigma and three pi.",
+                "D": "One sigma and two pi."
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Only one sigma bond can form between two atoms. The others must be pi.",
+                "B": "Two atoms share only one sigma bond, so this split is impossible.",
+                "C": "Every bond between two atoms starts with a sigma bond.",
+                "D": "Correct. The first bond is always sigma, and each extra bond is pi."
+              }
+            },
+            {
+              "id": "lsn-5b-s1-q2",
+              "category": "5B",
+              "topic": "Covalent Bond",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "The carbonyl carbon of a ketone has what hybridization and bond angle?",
+              "options": {
+                "A": "s p two, about one hundred twenty degrees.",
+                "B": "s p three, about one hundred nine degrees.",
+                "C": "s p, about one hundred eighty degrees.",
+                "D": "s p three, about one hundred twenty degrees."
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Right. It has three groups around it, so it is flat and trigonal.",
+                "B": "That fits four groups. The double bond counts as just one group.",
+                "C": "That fits two groups, like carbon dioxide, not a ketone carbon.",
+                "D": "This mismatches the hybridization and the angle. Three groups means s p two."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Isomers and handedness",
+          "paragraphs": [
+            "Now a topic that hides inside covalent bonding: isomers. Isomers are molecules with the same formula, the same atoms, arranged differently. There are two big families.",
+            "Structural isomers, also called constitutional isomers, have their atoms connected in a different order. Think of ethanol and dimethyl ether. Same formula, but one has an O H group and one has an oxygen bridging two carbons. They're different compounds with different boiling points and different chemistry.",
+            "Stereoisomers are subtler. The atoms are connected in the same order, but they're arranged differently in space. One kind you just met: cis and trans isomers around a double bond. Cis means the matching groups are on the same side. Trans means opposite sides. In fats, a cis double bond puts a kink in the tail, which matters a lot for membranes, as you'll hear later.",
+            "The other key idea is chirality. A carbon bonded to four different groups is a chiral center. A molecule with one chiral center can't be laid on top of its mirror image, just like your left and right hands. Those two mirror image forms are called enantiomers. Here's what's strange about enantiomers. They have the same boiling point, the same melting point, the same solubility. They differ in just two ways: they rotate plane polarized light in opposite directions by the same amount, and they interact differently with other chiral things. Your enzymes and receptors are chiral, so the body can tell enantiomers apart. That's why one enantiomer of a drug can be the active medicine while its mirror image does little, or causes harm. A fifty fifty mix of two enantiomers is called a racemic mixture, and it doesn't rotate light at all, because the rotations cancel.",
+            "We label each chiral center R or S using priority rules based on atomic number. A quick caution: R and S tell you the arrangement, but they don't predict which direction the molecule rotates light. That has to be measured.",
+            "When a molecule has two or more chiral centers, you can get stereoisomers that are not mirror images. These are diastereomers. Unlike enantiomers, diastereomers have different physical properties, so you can separate them by ordinary methods like crystallization. One special case: a meso compound has chiral centers but also an internal mirror plane, so it's achiral overall.",
+            "So, the one thing to keep: enantiomers are nonsuperimposable mirror images with identical physical properties except how they rotate light and how they interact with chiral partners, while diastereomers differ in physical properties."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5b-s2-q1",
+              "category": "5B",
+              "topic": "Covalent Bond",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Two enantiomers of a drug differ in which property?",
+              "options": {
+                "A": "Their boiling points.",
+                "B": "Their solubility in water.",
+                "C": "The direction they rotate plane polarized light.",
+                "D": "Their molecular formulas."
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Enantiomers share the same boiling point. Diastereomers can differ.",
+                "B": "In a non chiral solvent like water, enantiomers have identical solubility.",
+                "C": "Correct. Enantiomers rotate light by equal amounts in opposite directions.",
+                "D": "All isomers share the same molecular formula by definition."
+              }
+            },
+            {
+              "id": "lsn-5b-s2-q2",
+              "category": "5B",
+              "topic": "Covalent Bond",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Stereoisomers that are not mirror images and have different melting points are called what?",
+              "options": {
+                "A": "Enantiomers.",
+                "B": "Structural isomers.",
+                "C": "A racemic mixture.",
+                "D": "Diastereomers."
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Enantiomers are mirror images, and they share the same melting point.",
+                "B": "Structural isomers differ in how atoms connect, so they are not stereoisomers at all.",
+                "C": "A racemic mixture is a fifty fifty blend of enantiomers, not a type of isomer.",
+                "D": "Right. Diastereomers are non mirror image stereoisomers with different physical properties."
+              }
+            }
+          ]
+        },
+        {
+          "title": "The forces between molecules",
+          "paragraphs": [
+            "So far we've been inside molecules. Now let's look between them, at intermolecular forces. These are much weaker than covalent bonds, but they decide whether something is a gas, a liquid, or a solid at body temperature, and how high it boils.",
+            "Let's rank them from weakest to strongest. First, London dispersion forces. Every molecule has them, even totally nonpolar ones. Electrons slosh around, and for an instant one side of a molecule becomes slightly negative. That flicker induces a matching flicker in a neighbor, and they briefly attract. Dispersion forces grow with size and surface area. Bigger molecules with more electrons stick together more. A long, straight chain also sticks better than a compact, branched one, because it has more contact. That's why a straight chain alkane boils higher than a branched isomer with the same formula.",
+            "Second, dipole dipole interactions. Polar molecules have permanent partial charges, so the positive end of one lines up with the negative end of the next.",
+            "Third, hydrogen bonds, the strongest of the three between neutral molecules. A hydrogen bond forms when a hydrogen attached to nitrogen, oxygen, or fluorine is drawn to a lone pair on another nitrogen, oxygen, or fluorine nearby. Listen for that phrasing: the hydrogen has to be bonded directly to N, O, or F. A hydrogen on carbon does not count. So ethanol, with its O H group, can hydrogen bond with itself. Dimethyl ether has an oxygen, so it can accept hydrogen bonds from water, but it has no O H, so it can't donate. That's why ethanol boils far higher than dimethyl ether even though they share a formula.",
+            "Water is the champion. Each molecule can donate two hydrogen bonds and accept two, forming a huge network. That explains water's unusually high boiling point, its high heat capacity, which helps you buffer body temperature, and its high heat of vaporization, which is why sweating cools you so well.",
+            "Above all of these sit ion dipole interactions, like the hydration shells from the very first segment, and full ionic attractions in a salt crystal.",
+            "One payoff tip for boiling point questions: check for hydrogen bonding first, then polarity, then size. Stronger intermolecular forces mean a higher boiling point and a lower vapor pressure.",
+            "So, the one thing to keep: hydrogen bonds need a hydrogen bonded to N, O, or F, and stronger forces between molecules mean higher boiling points."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5b-s3-q1",
+              "category": "5B",
+              "topic": "Liquid Phase: Intermolecular Forces",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Why does ethanol boil much higher than dimethyl ether, which has the same formula?",
+              "options": {
+                "A": "Ethanol can donate hydrogen bonds through its O H group.",
+                "B": "Ethanol has a much larger molecular mass.",
+                "C": "Dimethyl ether has no dipole at all.",
+                "D": "Ethanol has stronger covalent bonds."
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Its hydrogen on oxygen lets ethanol hydrogen bond to itself.",
+                "B": "They share a formula, so their masses are identical.",
+                "C": "Dimethyl ether is somewhat polar. It just cannot donate hydrogen bonds.",
+                "D": "Boiling separates molecules. It does not break covalent bonds."
+              }
+            },
+            {
+              "id": "lsn-5b-s3-q2",
+              "category": "5B",
+              "topic": "Liquid Phase: Intermolecular Forces",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Which intermolecular force is present in every molecule, even nonpolar ones?",
+              "options": {
+                "A": "Hydrogen bonding.",
+                "B": "London dispersion forces.",
+                "C": "Dipole dipole interactions.",
+                "D": "Ion dipole interactions."
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Hydrogen bonding requires a hydrogen bonded to nitrogen, oxygen, or fluorine.",
+                "B": "Right. Temporary electron shifts happen in all molecules.",
+                "C": "These need a permanent dipole, which nonpolar molecules lack.",
+                "D": "These require an ion, which most molecules are not."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-5C",
+      "category": "5C",
+      "title": "Separating Mixtures in the Lab",
+      "segments": [
+        {
+          "title": "Extraction, distillation, and crystals",
+          "paragraphs": [
+            "Welcome to the lab bench. Every separation method on the MCAT exploits one difference between compounds: solubility, boiling point, polarity, size, or charge. Learn to ask, which property differs? and the right technique usually picks itself.",
+            "Let's begin with extraction. You pour two liquids that don't mix into a separatory funnel, typically water and a nonpolar organic solvent like ether. They form two layers. Shake, let them settle, and each compound goes where it's most comfortable. Polar and charged compounds go to the water layer. Nonpolar compounds go to the organic layer. Like dissolves like, again.",
+            "The clever version is acid base extraction. Suppose your mixture holds a carboxylic acid and a neutral compound, both stuck in the organic layer. Add a basic aqueous solution, like sodium hydroxide or sodium bicarbonate. The base pulls the proton off the carboxylic acid, turning it into a charged carboxylate ion. Charged things love water, so it jumps into the aqueous layer, and the neutral compound stays behind. To get your acid back, add acid to the water layer, reprotonate it, and it becomes neutral again. Same trick in reverse: add aqueous acid to protonate an amine, which then moves into water as a positively charged ammonium ion. In short, charge it to move it to water.",
+            "Next, distillation, which separates liquids by boiling point. Heat the mixture, and the more volatile liquid, the one with the lower boiling point, vaporizes first. You cool that vapor and collect it. Simple distillation works when boiling points differ by a lot, roughly twenty five degrees Celsius or more. When they're close, use fractional distillation, which adds a column packed with surfaces where the vapor condenses and re evaporates many times, sharpening the separation. And for compounds that boil very high or would decompose with heat, use vacuum distillation. Lowering the pressure lowers the boiling point, so you can distill gently.",
+            "Finally, recrystallization for purifying a solid. Dissolve the impure solid in a minimum of hot solvent, then let it cool slowly. The ideal solvent dissolves your compound well when hot but poorly when cold. As it cools, pure crystals form, and impurities mostly stay dissolved in the liquid.",
+            "So, the one thing to keep: extraction sorts by solubility and charge, distillation sorts by boiling point, and you can move an acid or base into water simply by giving it a charge."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5c-s1-q1",
+              "category": "5C",
+              "topic": "Separations and Purifications",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A carboxylic acid sits in ether. You shake it with aqueous sodium bicarbonate. Where does the acid end up?",
+              "options": {
+                "A": "In the ether layer, unchanged.",
+                "B": "In the ether layer, as a charged carboxylate.",
+                "C": "It precipitates between the layers as a solid.",
+                "D": "In the water layer, as a charged carboxylate."
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Bicarbonate is basic enough to deprotonate a carboxylic acid, so it does not stay put.",
+                "B": "Charged ions are poorly soluble in nonpolar ether. They move to water.",
+                "C": "The carboxylate salt dissolves readily in water rather than precipitating.",
+                "D": "Correct. The base deprotonates the acid, and the charged ion moves into water."
+              }
+            },
+            {
+              "id": "lsn-5c-s1-q2",
+              "category": "5C",
+              "topic": "Separations and Purifications",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Two liquids boil only five degrees Celsius apart. Which technique separates them best?",
+              "options": {
+                "A": "Fractional distillation.",
+                "B": "Simple distillation.",
+                "C": "Recrystallization.",
+                "D": "Vacuum distillation."
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Right. The packed column provides many vaporization cycles for close boiling points.",
+                "B": "Simple distillation needs a large gap, roughly twenty five degrees or more.",
+                "C": "Recrystallization purifies solids, not mixtures of liquids.",
+                "D": "Vacuum distillation lowers boiling points for heat sensitive compounds but does not fix a small gap."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Chromatography by polarity",
+          "paragraphs": [
+            "Now chromatography, which sounds intimidating but rests on one simple picture. Every chromatography method has two phases. A stationary phase that stays put, and a mobile phase that flows past it. Compounds that stick tightly to the stationary phase move slowly. Compounds that prefer the mobile phase move quickly. That's it. Everything else is detail.",
+            "Let's start with thin layer chromatography, or T L C. Picture a small plate coated with silica, which is very polar. You dab a spot of your mixture near the bottom and stand the plate in a shallow pool of a fairly nonpolar solvent. The solvent creeps up the plate, carrying compounds with it. Polar compounds cling to the polar silica and barely move. Nonpolar compounds ride the solvent and travel far. We measure this with the R f value, the distance the compound traveled divided by the distance the solvent traveled. It's always between zero and one. On standard silica, a higher R f means a less polar compound. So a carboxylic acid or an alcohol stays low, while a hydrocarbon zips toward the top.",
+            "Column chromatography is the same idea, just in a vertical tube packed with silica, and used to collect real amounts of each compound. Solvent flows down by gravity or gentle pressure. The nonpolar compounds come out the bottom first. The polar ones come out later.",
+            "Then there's reverse phase chromatography, common in high performance liquid chromatography, or H P L C. Here the logic flips. The stationary phase is nonpolar, often long carbon chains, and the mobile phase is polar, like water mixed with an alcohol. Now polar compounds rush out first, and nonpolar ones linger. When you hear reverse phase, flip your polarity reasoning.",
+            "Gas chromatography uses a gas as the mobile phase and separates compounds mostly by how volatile they are. It's for compounds that can vaporize without breaking down. Lower boiling, more volatile compounds generally come out first. Labs often pair it with a mass spectrometer to identify each piece, which is how drug screening and toxicology tests can pick out tiny amounts of a substance in blood or urine.",
+            "A quick test day reflex: identify which phase is polar, then ask which compound is more similar to it. The compound most like the stationary phase moves slowest.",
+            "So, the one thing to keep: in chromatography, like sticks to like. On polar silica, polar compounds move least and have the lowest R f, and in reverse phase that reasoning flips."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5c-s2-q1",
+              "category": "5C",
+              "topic": "Separations and Purifications",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "On a silica T L C plate, which compound likely has the highest R f?",
+              "options": {
+                "A": "A carboxylic acid.",
+                "B": "A nonpolar hydrocarbon.",
+                "C": "An alcohol.",
+                "D": "An amino acid."
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Carboxylic acids are quite polar and cling to silica, giving a low R f.",
+                "B": "Correct. Nonpolar compounds stick least to polar silica and travel farthest.",
+                "C": "Alcohols hydrogen bond to silica and move less than hydrocarbons.",
+                "D": "Amino acids are charged and very polar, so they barely move on silica."
+              }
+            },
+            {
+              "id": "lsn-5c-s2-q2",
+              "category": "5C",
+              "topic": "Separations and Purifications",
+              "skill": "S1",
+              "difficulty": 3,
+              "stem": "In reverse phase H P L C, which compounds elute first?",
+              "options": {
+                "A": "The most nonpolar compounds.",
+                "B": "The largest compounds, regardless of polarity.",
+                "C": "The most polar compounds.",
+                "D": "The most volatile compounds."
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Nonpolar compounds stick to the nonpolar stationary phase in reverse phase, so they come out last.",
+                "B": "Separating mainly by size is size exclusion chromatography, not reverse phase.",
+                "C": "Right. The stationary phase is nonpolar, so polar compounds stay in the polar mobile phase and exit first.",
+                "D": "Volatility drives gas chromatography, not liquid reverse phase separation."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Sorting proteins and DNA",
+          "paragraphs": [
+            "Now let's move to separations you'll meet in biochemistry passages, where the molecules are big: proteins and nucleic acids. Here the key properties are size, charge, and specific binding.",
+            "First, size exclusion chromatography, also called gel filtration. The column is packed with porous beads. Small molecules wander into the pores and take a long, winding path. Large molecules can't fit, so they slip around the beads and race straight through. That means the big ones come out first. It's backwards from what most people guess, so lock it in: in size exclusion, large elutes first.",
+            "Second, ion exchange chromatography, which sorts by charge. A cation exchange column carries negative charges, so it grabs positively charged proteins. An anion exchange column carries positive charges, so it grabs negatively charged proteins. You then release bound proteins by raising the salt concentration or changing p H. To predict a protein's charge, compare the buffer p H to the protein's isoelectric point, the p H where its net charge is zero. If the buffer p H is below the isoelectric point, the protein is positive. Above it, the protein is negative.",
+            "Third, affinity chromatography, the most specific. The beads carry something your target protein binds tightly, like an antibody, a substrate, or a metal that grabs a tag of histidines engineered onto the protein. Everything else washes away. Then you release your protein with a competing molecule.",
+            "Now electrophoresis, where an electric field pulls molecules through a gel. Molecules move toward the electrode of opposite charge, and the gel acts like a mesh, so small molecules move farther. DNA is negatively charged thanks to its phosphate backbone, so it runs toward the positive electrode, with shorter fragments traveling farthest. For proteins, the classic method is S D S PAGE. The detergent S D S unfolds proteins and coats them with negative charge roughly in proportion to their length. That cancels out their natural charges, so they separate by size alone. Smaller proteins move farther. In native PAGE, without detergent, proteins keep their shape and their own charge.",
+            "Finally, isoelectric focusing runs proteins through a gel with a p H gradient. Each protein migrates until it reaches the p H that equals its isoelectric point. There it has no net charge, so it stops.",
+            "So, the one thing to keep: in size exclusion, big molecules come out first, while in gels, small molecules travel farthest, and S D S PAGE separates proteins by size alone."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5c-s3-q1",
+              "category": "5C",
+              "topic": "Separations and Purifications",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "In size exclusion chromatography, which protein comes off the column first?",
+              "options": {
+                "A": "The largest protein.",
+                "B": "The smallest protein.",
+                "C": "The most negatively charged protein.",
+                "D": "The protein with the lowest isoelectric point."
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Large proteins cannot enter the bead pores, so they take the shortest path.",
+                "B": "Small proteins enter the pores and take a longer path, so they elute last.",
+                "C": "Size exclusion sorts by size, not charge. That is ion exchange.",
+                "D": "Isoelectric point matters for ion exchange and focusing, not size exclusion."
+              }
+            },
+            {
+              "id": "lsn-5c-s3-q2",
+              "category": "5C",
+              "topic": "Separations and Purifications",
+              "skill": "S2",
+              "difficulty": 3,
+              "stem": "A protein has an isoelectric point of nine. At p H seven, which column binds it?",
+              "options": {
+                "A": "An anion exchange column, which is positively charged.",
+                "B": "A cation exchange column, which is negatively charged.",
+                "C": "Neither, because the protein is neutral at p H seven.",
+                "D": "A size exclusion column, which binds by charge."
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "That binds negative proteins. At p H seven this protein is positive.",
+                "B": "Right. Below its isoelectric point, the protein is positive and binds the negative column.",
+                "C": "It is neutral only at p H nine, its isoelectric point.",
+                "D": "Size exclusion columns do not bind proteins. They sort by size."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-5D",
+      "category": "5D",
+      "title": "The Molecules of Life",
+      "segments": [
+        {
+          "title": "Amino acids and protein structure",
+          "paragraphs": [
+            "Let's build proteins from the ground up. Every amino acid has the same core: a central carbon, called the alpha carbon, holding an amino group, a carboxyl group, a hydrogen, and a side chain, often called the R group. The side chain is what makes each of the twenty amino acids unique. Except for glycine, whose side chain is just a hydrogen, the alpha carbon is a chiral center, and the amino acids in your proteins are the L form.",
+            "Side chains fall into groups. Nonpolar ones, like leucine, valine, and phenylalanine, tend to hide inside a folded protein, away from water. Polar uncharged ones, like serine and glutamine, sit happily on the surface. Acidic ones, aspartate and glutamate, carry a negative charge at body p H. Basic ones, lysine, arginine, and histidine, can carry a positive charge. Cysteine has a sulfur that can link to another cysteine, forming a disulfide bridge.",
+            "At body p H, the amino group is protonated and positive, while the carboxyl group is deprotonated and negative. A molecule with both charges like this is called a zwitterion. The p H at which an amino acid has no net charge is its isoelectric point.",
+            "Amino acids link through peptide bonds, which are amide bonds formed when the carboxyl of one joins the amino group of the next, releasing a water. That's a condensation, or dehydration, reaction. Breaking a peptide bond back apart with water is hydrolysis.",
+            "Now the four levels of structure. Primary structure is the sequence, held by peptide bonds. Secondary structure is local folding into alpha helices and beta sheets, held by hydrogen bonds between backbone groups. Tertiary structure is the full three dimensional fold of one chain, driven largely by the hydrophobic effect, nonpolar side chains burying themselves, plus hydrogen bonds, salt bridges, and disulfide bridges. Quaternary structure is how multiple chains fit together, like the four chains of hemoglobin. Heat, extreme p H, or detergents can denature a protein, unraveling secondary, tertiary, and quaternary structure while leaving the primary sequence intact.",
+            "Not all proteins are enzymes. Hemoglobin binds oxygen cooperatively, meaning once one site binds, the others grab oxygen more easily. Antibodies bind specific targets for the immune system. Motor proteins like myosin, kinesin, and dynein walk along filaments using A T P. Collagen gives tissues strength.",
+            "So, the one thing to keep: the side chain defines the amino acid, peptide bonds are amides built by condensation, and denaturing destroys the fold but not the primary sequence."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5d-s1-q1",
+              "category": "5D",
+              "topic": "The Three-Dimensional Protein Structure",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "A protein is heated until it denatures. Which level of structure survives?",
+              "options": {
+                "A": "Secondary structure.",
+                "B": "Tertiary structure.",
+                "C": "Primary structure.",
+                "D": "Quaternary structure."
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Helices and sheets rely on hydrogen bonds, which heat disrupts.",
+                "B": "The overall fold is exactly what denaturation destroys.",
+                "C": "Correct. Denaturation leaves the peptide bonds, and so the sequence, intact.",
+                "D": "Multiple chains held by weak interactions usually come apart when denatured."
+              }
+            },
+            {
+              "id": "lsn-5d-s1-q2",
+              "category": "5D",
+              "topic": "Amino Acids, Peptides, Proteins",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "What type of reaction forms a peptide bond?",
+              "options": {
+                "A": "A hydrolysis reaction that consumes water.",
+                "B": "An oxidation that forms a disulfide bond.",
+                "C": "An ionic attraction between charged ends.",
+                "D": "A condensation reaction that releases water."
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Hydrolysis breaks peptide bonds. It does not form them.",
+                "B": "Disulfide bonds link cysteine side chains, not the backbone.",
+                "C": "A peptide bond is a covalent amide bond, not an ionic attraction.",
+                "D": "Right. Joining amino acids releases a water molecule."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Sugars and nucleic acids",
+          "paragraphs": [
+            "Next, sugars and the genetic code. Simple sugars, or monosaccharides, are chains of carbons decorated with O H groups and one carbonyl. If the carbonyl is at the end of the chain, it's an aldehyde, and the sugar is an aldose. Glucose is an aldose. If the carbonyl is in the middle, it's a ketone, and the sugar is a ketose. Fructose is a ketose.",
+            "In water, these sugars mostly curl into rings. An O H group near the far end of the chain attacks the carbonyl carbon, and the ring closes. For glucose, that makes a six membered ring, and the reaction forms a hemiacetal. The old carbonyl carbon is now a new chiral center called the anomeric carbon, and its O H can point down, the alpha anomer, or up, the beta anomer. In solution the ring can open and close, letting the two forms interconvert. That's mutarotation.",
+            "Sugars link through glycosidic bonds, made when the anomeric carbon of one sugar joins an O H on another, releasing water. Whether that link is alpha or beta matters enormously. Starch and glycogen use alpha links, which your enzymes digest easily. Cellulose uses beta links, which humans can't break down, so it passes through as fiber. A sugar with a free anomeric carbon can open into its aldehyde form and act as a reducing sugar. Sucrose ties up both anomeric carbons, so it's not reducing.",
+            "Now nucleic acids. A nucleotide has three parts: a five carbon sugar, a phosphate group, and a nitrogenous base. Without the phosphate, it's called a nucleoside. In R N A the sugar is ribose. In D N A it's deoxyribose, missing the O H on the second carbon, which makes D N A more chemically stable.",
+            "The bases come in two families. Purines have two fused rings: adenine and guanine. A memory hook: the symbol for silver is A G, and the purines A and G are the bigger, double ring pair. Pyrimidines have one ring: cytosine, thymine in D N A, and uracil in R N A.",
+            "Nucleotides join through phosphodiester bonds, connecting the five prime carbon of one sugar, through a phosphate, to the three prime carbon of the next. The two D N A strands run antiparallel, and the bases pair: adenine with thymine using two hydrogen bonds, and guanine with cytosine using three. More G C pairs means more hydrogen bonds and more stacking, so the double helix needs more heat to separate.",
+            "So, the one thing to keep: alpha versus beta linkages decide whether you can digest a sugar, and G C pairs, with three hydrogen bonds, hold D N A together more tightly than A T pairs."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5d-s2-q1",
+              "category": "5D",
+              "topic": "Nucleotides and Nucleic Acids",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Which D N A sample needs the highest temperature to separate its strands?",
+              "options": {
+                "A": "One with the highest adenine and thymine content.",
+                "B": "One with the highest guanine and cytosine content.",
+                "C": "One with the most uracil.",
+                "D": "One with the most purines on one strand."
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "A T pairs have only two hydrogen bonds, so A T rich D N A melts more easily.",
+                "B": "Correct. G C pairs have three hydrogen bonds and stack strongly, so they resist melting.",
+                "C": "Uracil belongs in R N A. D N A uses thymine instead.",
+                "D": "Purine count on one strand alone does not set melting temperature. G C content does."
+              }
+            },
+            {
+              "id": "lsn-5d-s2-q2",
+              "category": "5D",
+              "topic": "Carbohydrates",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Why can humans digest starch but not cellulose?",
+              "options": {
+                "A": "Starch is made of glucose, while cellulose is made of fructose.",
+                "B": "Cellulose uses peptide bonds instead of glycosidic bonds.",
+                "C": "Starch uses alpha glycosidic links, while cellulose uses beta links.",
+                "D": "Starch is a reducing sugar, while cellulose is not."
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Both starch and cellulose are polymers of glucose.",
+                "B": "Cellulose is a carbohydrate joined by glycosidic bonds, not peptide bonds.",
+                "C": "Right. Our enzymes hydrolyze alpha links but not beta links.",
+                "D": "Reducing ability does not determine whether our enzymes can digest it."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Lipids and membranes",
+          "paragraphs": [
+            "Now lipids, the molecules defined not by one structure but by one behavior: they don't dissolve well in water. They're mostly nonpolar, built largely of carbon and hydrogen.",
+            "Start with fatty acids: a long hydrocarbon tail with a carboxylic acid at one end. Saturated fatty acids have only single bonds in the tail. They're straight, so they pack tightly, and they tend to be solid at room temperature, like butter. Unsaturated fatty acids have one or more double bonds, usually in the cis arrangement, which puts a kink in the tail. Kinked tails can't pack tightly, so these fats melt at lower temperatures and are liquid oils. In membranes, more unsaturated tails mean a more fluid membrane.",
+            "Three fatty acids attached to a glycerol backbone make a triglyceride, your main energy storage molecule. Each fatty acid connects through an ester bond. If you heat a triglyceride with a strong base like sodium hydroxide, those esters break apart into glycerol and fatty acid salts. That's saponification, the reaction that makes soap. Soap works because each salt has a charged, water loving head and a greasy tail, so it can surround oils and carry them into water. Molecules with both a water loving part and a water fearing part are called amphipathic.",
+            "Phospholipids are the amphipathic stars of biology. Take glycerol, attach two fatty acid tails, and attach a phosphate group with a polar head on the third position. In water, they spontaneously form a bilayer: heads facing the watery outside and inside of the cell, tails tucked together in the middle. That bilayer is the barrier that lets small nonpolar molecules like oxygen slip through while blocking ions.",
+            "Steroids look completely different. They're built on four fused rings, three with six carbons and one with five. Cholesterol is the key example. It helps keep membranes at the right fluidity, and it's the starting material for steroid hormones like cortisol, estrogen, and testosterone, and for bile acids. Because steroid hormones are nonpolar, they can cross the cell membrane and bind receptors inside the cell.",
+            "Terpenes are built from five carbon units called isoprene. They give rise to many natural products, and they're precursors to cholesterol and to vitamin A. Speaking of which, the fat soluble vitamins are A, D, E, and K. Because they dissolve in fat, they're stored in the body and can build up to toxic levels.",
+            "So, the one thing to keep: cis double bonds kink fatty acid tails and make fats and membranes more fluid, and saponification breaks ester bonds in triglycerides to make soap."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5d-s3-q1",
+              "category": "5D",
+              "topic": "Lipids",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Adding more cis unsaturated fatty acids to a membrane has what effect?",
+              "options": {
+                "A": "It decreases membrane fluidity.",
+                "B": "It raises the melting point of the lipids.",
+                "C": "It makes the membrane permeable to ions.",
+                "D": "It increases membrane fluidity."
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "That would come from more saturated, straight tails that pack tightly.",
+                "B": "Kinks lower the melting point, because the tails pack poorly.",
+                "C": "The bilayer core stays nonpolar, so ions still cannot cross freely.",
+                "D": "Correct. Kinked tails pack loosely, making the membrane more fluid."
+              }
+            },
+            {
+              "id": "lsn-5d-s3-q2",
+              "category": "5D",
+              "topic": "Lipids",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Saponification of a triglyceride with sodium hydroxide produces what?",
+              "options": {
+                "A": "Glycerol and fatty acid salts.",
+                "B": "Glycerol and cholesterol.",
+                "C": "Phospholipids and water.",
+                "D": "Fatty acid esters and sodium chloride."
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Right. The base hydrolyzes the three ester bonds, giving glycerol and soap.",
+                "B": "Cholesterol is a steroid, not a product of triglyceride hydrolysis.",
+                "C": "Saponification breaks a triglyceride down. It does not build phospholipids.",
+                "D": "The ester bonds are broken, not formed, in saponification."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Functional groups and their reactivity",
+          "paragraphs": [
+            "Last part of this lesson: the functional groups that make biological molecules react. Let's take them as a family tour.",
+            "Alcohols carry an O H group. They can hydrogen bond, which raises boiling points and water solubility. Alcohols can be oxidized, and the outcome depends on how many carbons are attached to the carbon holding the O H. A primary alcohol oxidizes to an aldehyde, and with a strong oxidant, all the way to a carboxylic acid. A secondary alcohol oxidizes to a ketone and stops. A tertiary alcohol has no hydrogen on that carbon, so it resists oxidation. Your liver does the primary version with ethanol, turning it into acetaldehyde and then acetic acid.",
+            "Aldehydes and ketones both contain a carbonyl, a carbon double bonded to an oxygen. Oxygen pulls electron density away, leaving the carbonyl carbon partially positive, an electrophile. Nucleophiles, electron rich species, attack that carbon. That's nucleophilic addition, the same move behind sugars closing into rings. Aldehydes are generally more reactive than ketones, because they have less crowding and fewer electron donating carbon groups around the carbonyl.",
+            "Carboxylic acids pair a carbonyl with an O H on the same carbon. They're acidic, with p K a values around four or five, because once the proton leaves, the negative charge is shared across both oxygens by resonance. That stability is what makes them acids.",
+            "Acid derivatives are carboxylic acid relatives where the O H is swapped for something else. From most reactive to least: acid chlorides, then anhydrides, then esters, then amides. The better the leaving group, the more reactive the derivative. Amides sit at the bottom because the nitrogen shares its electrons with the carbonyl by resonance. That's exactly why peptide bonds, which are amides, are so stable that your body needs enzymes to break them. A useful rule: a more reactive derivative can be converted into a less reactive one, but not easily the other way.",
+            "Phenols are O H groups attached directly to a benzene ring. They're far more acidic than ordinary alcohols, with a p K a near ten compared to about sixteen, because the ring spreads out the negative charge by resonance. The amino acid tyrosine carries a phenol.",
+            "And aromatic rings, including heterocycles that contain nitrogen like pyridine and the purine and pyrimidine bases, are unusually stable. To be aromatic, a ring must be cyclic, planar, fully conjugated, and hold four n plus two pi electrons, such as six.",
+            "So, the one thing to keep: primary alcohols oxidize to aldehydes then acids, secondary to ketones, tertiary not at all, and among acid derivatives, amides are the least reactive."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5d-s4-q1",
+              "category": "5D",
+              "topic": "Alcohols",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "What does a secondary alcohol become when oxidized?",
+              "options": {
+                "A": "A carboxylic acid.",
+                "B": "An aldehyde.",
+                "C": "A ketone.",
+                "D": "Nothing, because it resists oxidation."
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Oxidation to a carboxylic acid happens with primary alcohols, through an aldehyde.",
+                "B": "Aldehydes come from oxidizing primary alcohols.",
+                "C": "Correct. A secondary alcohol oxidizes to a ketone and stops there.",
+                "D": "That describes tertiary alcohols, which lack a hydrogen on the key carbon."
+              }
+            },
+            {
+              "id": "lsn-5d-s4-q2",
+              "category": "5D",
+              "topic": "Acid Derivatives",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Which carboxylic acid derivative is least reactive toward nucleophiles?",
+              "options": {
+                "A": "An acid chloride.",
+                "B": "An anhydride.",
+                "C": "An ester.",
+                "D": "An amide."
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Acid chlorides are the most reactive, because chloride leaves easily.",
+                "B": "Anhydrides are quite reactive, second only to acid chlorides.",
+                "C": "Esters are less reactive than anhydrides but still more reactive than amides.",
+                "D": "Right. Nitrogen donates electrons by resonance, stabilizing the amide."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-5E",
+      "category": "5E",
+      "title": "Energy, Speed, and Enzymes",
+      "segments": [
+        {
+          "title": "Will it happen? Thermodynamics",
+          "paragraphs": [
+            "This lesson answers two separate questions about any reaction. Will it happen on its own? And how fast? Thermodynamics answers the first. Kinetics answers the second. Keep them apart, because the MCAT loves to blur them.",
+            "Start with enthalpy, written delta H, the heat change at constant pressure. If a reaction releases heat, delta H is negative, and we call it exothermic. If it absorbs heat, delta H is positive, and it's endothermic. A useful way to estimate delta H is to compare bonds: breaking bonds costs energy, forming bonds releases energy. If the bonds formed are stronger overall than the bonds broken, the reaction releases heat. Hess's law adds that enthalpy is a state function. It depends only on where you start and end, so you can add up steps along any path and get the same total.",
+            "Next, entropy, written delta S, a measure of how spread out energy and matter are, often described as disorder. Entropy rises when a solid melts, when a liquid evaporates, when one molecule breaks into several, or when gas molecules are produced.",
+            "Now combine them in the Gibbs free energy equation. In words: delta G equals delta H minus temperature times delta S, with temperature in Kelvin. The sign of delta G decides spontaneity. Negative delta G means spontaneous, also called exergonic. Positive delta G means nonspontaneous, or endergonic. Here's how the signs play out. If delta H is negative and delta S is positive, delta G is always negative, spontaneous at every temperature. If delta H is positive and delta S is negative, it's never spontaneous. When both have the same sign, temperature decides. A reaction that absorbs heat but increases entropy, like ice melting, becomes spontaneous at high temperatures, where the T delta S term wins.",
+            "Free energy also connects to equilibrium. The standard free energy change, delta G naught, equals negative R T times the natural log of K. So if K is greater than one, products are favored and delta G naught is negative. If K is less than one, delta G naught is positive.",
+            "And the trap: spontaneous does not mean fast. Diamond turning into graphite is spontaneous, yet your ring won't change in your lifetime. Delta G tells you direction, not speed.",
+            "So, the one thing to keep: negative delta G means spontaneous, delta G equals delta H minus T delta S, and spontaneity says nothing about how fast a reaction goes."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5e-s1-q1",
+              "category": "5E",
+              "topic": "Energy Changes in Chemical Reactions: Thermochemistry, Thermodynamics",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A reaction has positive delta H and positive delta S. When is it spontaneous?",
+              "options": {
+                "A": "Only at high temperatures.",
+                "B": "Only at low temperatures.",
+                "C": "At all temperatures.",
+                "D": "At no temperature."
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. At high temperature, the T delta S term outweighs the positive delta H.",
+                "B": "At low temperature, the positive delta H dominates, so delta G is positive.",
+                "C": "That requires negative delta H and positive delta S.",
+                "D": "That requires positive delta H and negative delta S."
+              }
+            },
+            {
+              "id": "lsn-5e-s1-q2",
+              "category": "5E",
+              "topic": "Energy Changes in Chemical Reactions: Thermochemistry, Thermodynamics",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A reaction has an equilibrium constant much greater than one. What is the sign of delta G naught?",
+              "options": {
+                "A": "Positive.",
+                "B": "Negative.",
+                "C": "Zero.",
+                "D": "It cannot be determined from K."
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Positive delta G naught goes with K less than one.",
+                "B": "Right. A large K means products are favored, so delta G naught is negative.",
+                "C": "Delta G naught is zero only when K equals exactly one.",
+                "D": "It can. Delta G naught equals negative R T times the natural log of K."
+              }
+            }
+          ]
+        },
+        {
+          "title": "How fast? Kinetics and equilibrium",
+          "paragraphs": [
+            "Now the second question: how fast? For molecules to react, they must collide with enough energy and the right orientation. The energy hill they have to climb is the activation energy. Picture a hiking trail: reactants start in one valley, products end in another, and between them sits a mountain pass, the transition state. The height of that pass, measured from the reactants, is the activation energy. A higher pass means a slower reaction.",
+            "Notice something important. The height of the pass is completely separate from whether the destination valley is lower or higher. That's why thermodynamics and kinetics are independent.",
+            "Rates are described by a rate law: rate equals a rate constant, k, times reactant concentrations raised to powers called orders. Here's the catch. Those orders must be found by experiment. You can't just read them from the balanced equation's coefficients, unless you're told the reaction happens in a single elementary step. If doubling a reactant doubles the rate, it's first order in that reactant. If doubling it quadruples the rate, it's second order. If doubling it does nothing, it's zero order. In a multistep mechanism, the slowest step, the rate determining step, controls the overall rate.",
+            "What speeds a reaction up? Raising temperature, because more molecules have enough energy to clear the pass, and the rate constant grows. Raising concentration, for reactants with a nonzero order. And adding a catalyst. A catalyst opens an easier route with a lower pass. It speeds up the forward and reverse reactions equally. It is not consumed. And critically, it doesn't change delta G, delta H, or the equilibrium constant. It just helps the system reach equilibrium sooner.",
+            "Now equilibrium itself. At equilibrium, the forward and reverse rates are equal. Concentrations stop changing, but the reactions keep going. The equilibrium constant, K, is products over reactants, each raised to its coefficient, leaving out pure solids and liquids. Le Chatelier's principle predicts what happens when you disturb it: the system shifts to partly undo the change. Add reactant, it shifts toward products. Remove product, same direction. Only a temperature change actually changes K itself. For an exothermic reaction, think of heat as a product. Raise the temperature, and the equilibrium shifts back toward reactants, so K gets smaller.",
+            "A body example: as you exercise, muscles make carbon dioxide, pushing the equilibrium toward carbonic acid and H plus, and that extra acid helps hemoglobin unload oxygen right where you need it.",
+            "So, the one thing to keep: a catalyst lowers activation energy and speeds both directions but never changes K or delta G, and only temperature changes K."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5e-s2-q1",
+              "category": "5E",
+              "topic": "Rate Processes in Chemical Reactions: Kinetics and Equilibrium",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Adding a catalyst to a reaction at equilibrium does what?",
+              "options": {
+                "A": "Increases K, favoring products.",
+                "B": "Makes delta G more negative.",
+                "C": "Shifts the equilibrium toward reactants.",
+                "D": "Nothing to K, but equilibrium is reached faster."
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Catalysts do not change the equilibrium constant.",
+                "B": "Catalysts change the path, not the free energy difference between start and end.",
+                "C": "A catalyst does not shift the equilibrium in either direction.",
+                "D": "Correct. A catalyst speeds both directions equally, leaving K unchanged."
+              }
+            },
+            {
+              "id": "lsn-5e-s2-q2",
+              "category": "5E",
+              "topic": "Rate Processes in Chemical Reactions: Kinetics and Equilibrium",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Doubling a reactant concentration quadruples the rate. What is the order in that reactant?",
+              "options": {
+                "A": "Second order.",
+                "B": "First order.",
+                "C": "Fourth order.",
+                "D": "Zero order."
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Right. Two squared is four, so the rate depends on concentration squared.",
+                "B": "First order would double the rate, not quadruple it.",
+                "C": "Fourth order would raise the rate sixteen times when concentration doubles.",
+                "D": "Zero order means the rate does not change with concentration."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Enzymes and cellular energy",
+          "paragraphs": [
+            "Enzymes put everything from this lesson to work. An enzyme is a biological catalyst, usually a protein. It binds its substrate in an active site, stabilizes the transition state, and lowers the activation energy. Just like any catalyst, it doesn't change delta G or the equilibrium constant. It only speeds things up.",
+            "Enzyme speed follows a saturation pattern. At low substrate levels, adding substrate speeds the reaction almost proportionally. At high substrate levels, every enzyme is busy, and the rate levels off at a maximum, called V max. The substrate concentration that gives half of V max is K m. Think of K m as an inverse measure of affinity: a low K m means the enzyme reaches half speed at a low substrate concentration, so it binds substrate tightly.",
+            "Inhibitors are favorite test material. A competitive inhibitor looks like the substrate and competes for the active site. You can overcome it by flooding the system with substrate, so V max stays the same, but you need more substrate to reach half speed, so the apparent K m goes up. A noncompetitive inhibitor binds somewhere else, at an allosteric site, and binds equally well whether or not substrate is present. It effectively removes working enzyme, so V max goes down, while K m stays the same. An uncompetitive inhibitor binds only to the enzyme substrate complex, and it lowers both V max and K m. Many drugs are competitive inhibitors. Statins, for example, compete with the natural substrate of a key enzyme in cholesterol synthesis.",
+            "Enzymes also have preferred conditions. Most human enzymes work best near thirty seven degrees and near p H seven, though pepsin in the stomach prefers a very acidic p H. Too much heat denatures them.",
+            "Now bioenergetics, how cells pay for things. Many reactions a cell needs have a positive delta G and won't go alone. Cells solve this by coupling them to a reaction with a large negative delta G, most often A T P hydrolysis, breaking A T P into A D P and phosphate. Its standard free energy change is roughly negative thirty kilojoules per mole. Because delta G values add, coupling an unfavorable step to A T P hydrolysis can make the overall process favorable.",
+            "One more nuance. The actual delta G in a cell depends on concentrations, not just the standard value. In words: delta G equals delta G naught plus R T times the natural log of Q. Cells keep A T P high and A D P low, which makes A T P hydrolysis even more favorable inside you than under standard conditions.",
+            "So, the one thing to keep: competitive inhibitors raise K m and leave V max alone, noncompetitive inhibitors lower V max and leave K m alone, and cells drive uphill reactions by coupling them to A T P hydrolysis."
+          ],
+          "checks": [
+            {
+              "id": "lsn-5e-s3-q1",
+              "category": "5E",
+              "topic": "Enzymes",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A competitive inhibitor is added to an enzyme. What happens to K m and V max?",
+              "options": {
+                "A": "K m stays the same, and V max decreases.",
+                "B": "K m increases, and V max stays the same.",
+                "C": "Both K m and V max decrease.",
+                "D": "K m decreases, and V max increases."
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "That pattern fits a noncompetitive inhibitor.",
+                "B": "Correct. Extra substrate can outcompete the inhibitor, so V max is unchanged.",
+                "C": "That pattern fits an uncompetitive inhibitor.",
+                "D": "Inhibitors never raise V max, and a competitive one raises apparent K m."
+              }
+            },
+            {
+              "id": "lsn-5e-s3-q2",
+              "category": "5E",
+              "topic": "Principles of Bioenergetics",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "How do cells drive a reaction with a positive delta G?",
+              "options": {
+                "A": "By adding an enzyme to make delta G negative.",
+                "B": "By lowering the temperature of the cell.",
+                "C": "By coupling it to A T P hydrolysis.",
+                "D": "By raising the activation energy."
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Enzymes speed reactions but do not change delta G.",
+                "B": "Cells keep a steady temperature, and cooling would not reliably flip delta G.",
+                "C": "Right. Delta G values add, so a large negative step can make the total favorable.",
+                "D": "Raising activation energy would slow the reaction, not make it favorable."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

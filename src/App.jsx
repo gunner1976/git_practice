@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useEvents, useAuth, useSyncState } from './lib/store.js';
-import { bank, flat } from './lib/bank.js';
+import { bank, flat, lessons } from './lib/bank.js';
 import { derive } from './lib/derive.mjs';
 import Home from './views/Home.jsx';
 import Practice from './views/Practice.jsx';
@@ -11,6 +11,8 @@ import Errors from './views/Errors.jsx';
 import Plan from './views/Plan.jsx';
 import Scores from './views/Scores.jsx';
 import Settings from './views/Settings.jsx';
+import Run from './views/Run.jsx';
+import Tutor from './views/Tutor.jsx';
 
 const TABS = [
   ['home', 'Home', 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z'],
@@ -22,7 +24,7 @@ const TABS = [
 
 // Navigation lives in React state. Only plain tab names are mirrored into the URL
 // hash (the hosted page keeps a plain #name and nothing more).
-const LINKABLE = ['home', 'practice', 'topics', 'errors', 'plan', 'scores'];
+const LINKABLE = ['home', 'practice', 'topics', 'errors', 'plan', 'scores', 'run', 'tutor'];
 function parseHash() {
   let h = '';
   try { h = window.location.hash.replace(/^#\/?/, '').split('/')[0]; } catch { /* no hash access */ }
@@ -61,7 +63,7 @@ export default function App() {
     go('session');
   };
 
-  const ctx = { derived, bank, flat, go, start, auth, sync };
+  const ctx = { derived, bank, flat, lessons, go, start, auth, sync };
   const inSession = route.view === 'session' && active;
 
   let body;
@@ -76,6 +78,8 @@ export default function App() {
     case 'plan': body = <Plan {...ctx} />; break;
     case 'scores': body = <Scores {...ctx} />; break;
     case 'settings': body = <Settings {...ctx} />; break;
+    case 'run': body = <Run {...ctx} />; break;
+    case 'tutor': body = <Tutor {...ctx} context={route.arg} key={route.arg} />; break;
     default: body = <Home {...ctx} />;
   }
 

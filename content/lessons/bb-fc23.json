@@ -1,0 +1,922 @@
+{
+  "section": "BB",
+  "lessons": [
+    {
+      "id": "L-2A",
+      "category": "2A",
+      "title": "Membranes, Organelles, and the Cell's Skeleton",
+      "segments": [
+        {
+          "title": "The plasma membrane: a fluid, picky border",
+          "paragraphs": [
+            "Let's start at the edge of every cell you own: the plasma membrane. Picture a sandwich made of two layers of phospholipids. Each phospholipid has a head that loves water and two tails that hate it. So the heads face outward, toward the watery fluid outside the cell and the watery cytosol inside, while the tails hide together in the middle. That oily middle is the whole secret of the membrane. It is why some things slip through easily and others are stopped cold.",
+            "The model we use is called the fluid mosaic model. Fluid, because the lipids and many proteins drift sideways like people milling around at a party. Mosaic, because proteins are studded all through it. Two things tune how fluid it is. Unsaturated fatty acid tails have kinks, so they pack loosely and make the membrane more fluid. And cholesterol acts as a buffer. When it is warm, cholesterol holds the lipids back from getting too runny. When it is cold, it keeps them from packing into a stiff solid. Think of cholesterol as the thermostat of the membrane.",
+            "Now, who gets through? Here's the rule of thumb. Small, nonpolar things cross on their own: oxygen, C O two, and steroid hormones. Water crosses slowly by itself, and much faster through channel proteins called aquaporins. But ions and large polar molecules, like glucose, need a protein to help them. Moving down a concentration gradient without spending energy is passive transport. If a channel or carrier protein helps, we call it facilitated diffusion. Moving something uphill, against its gradient, costs energy, and that is active transport. The classic example is the sodium potassium pump. For every A T P it spends, it pushes three sodium ions out and brings two potassium ions in.",
+            "There's a clever second level. Secondary active transport does not use A T P directly. Instead, it lets sodium rush back into the cell down the gradient the pump created, and it uses that energy to drag something else along. In your small intestine and kidney, glucose rides into cells this way, coupled to sodium. If both move the same direction, it's a symport. Opposite directions, an antiport. And remember osmosis: water moves toward the side with more dissolved solute. Drop a red blood cell into pure water, and water floods in until the cell swells and can burst. Put it in very salty water, and it shrivels.",
+            "So, the one thing to keep: the membrane is a fluid, oily barrier. Small nonpolar molecules slip through, charged and large polar ones need a protein, and anything moving uphill needs energy, either directly from A T P or borrowed from a sodium gradient."
+          ],
+          "checks": [
+            {
+              "id": "lsn-2a-s1-q1",
+              "category": "2A",
+              "topic": "Plasma Membrane",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "A red blood cell is placed in pure distilled water. What happens to it?",
+              "options": {
+                "A": "It shrinks as water leaves the cell.",
+                "B": "It swells as water enters, and may burst.",
+                "C": "Nothing, because water cannot cross the membrane.",
+                "D": "It pumps salt in to balance the water."
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Shrinking happens in a salty, hypertonic solution, not in pure water.",
+                "B": "Correct. Pure water has less solute than the cell, so water moves in by osmosis, and the cell swells and can burst.",
+                "C": "Water does cross the membrane, slowly on its own and quickly through aquaporins.",
+                "D": "A red blood cell has no way to rescue itself by pumping in salt fast enough; osmosis wins."
+              }
+            },
+            {
+              "id": "lsn-2a-s1-q2",
+              "category": "2A",
+              "topic": "Plasma Membrane",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Intestinal cells take up glucose together with sodium, using the sodium gradient. What kind of transport is that?",
+              "options": {
+                "A": "Simple diffusion",
+                "B": "Primary active transport",
+                "C": "Facilitated diffusion",
+                "D": "Secondary active transport"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Glucose is large and polar, so it cannot simply diffuse through the lipid bilayer.",
+                "B": "Primary active transport spends A T P directly, like the sodium potassium pump itself.",
+                "C": "Facilitated diffusion only moves a molecule down its own gradient, with no coupling.",
+                "D": "Correct. The cotransporter borrows energy from sodium flowing down its gradient, which the pump built, so it is secondary active transport."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Organelles: the departments of a eukaryotic cell",
+          "paragraphs": [
+            "Eukaryotic cells are defined by having a true nucleus and other compartments wrapped in membranes. Let's walk through the building like a tour, department by department.",
+            "First stop, the nucleus. It's wrapped in a double membrane called the nuclear envelope, which is punched through with nuclear pores that let R N A and proteins move in and out. Inside sits the nucleolus, a dense spot where ribosomal R N A is made and ribosomes begin to be assembled. Your chromosomes live here as long, linear strands of D N A wound around proteins.",
+            "Next, the endoplasmic reticulum, a maze of membranes continuous with the nuclear envelope. The rough E R is rough because it's covered in ribosomes. It makes proteins that will be secreted out of the cell, embedded in membranes, or sent to lysosomes. Those proteins are threaded into the E R as they are being made. The smooth E R has no ribosomes. It makes lipids, including steroid hormones, it detoxifies drugs, especially in liver cells, and it stores calcium. In muscle, a specialized smooth E R called the sarcoplasmic reticulum releases the calcium that triggers contraction.",
+            "From the E R, proteins travel in little vesicles to the Golgi apparatus. Think of the Golgi as the post office. It modifies proteins, often adding sugar groups, then sorts them, labels them, and ships them to the right destination. So the secretory route is: rough E R, then Golgi, then a vesicle, then out at the plasma membrane. Rough, Golgi, vesicle, out.",
+            "Then come the clean up crews. Lysosomes are acidic sacs, around pH five, full of digestive enzymes that break down worn out parts and things the cell has swallowed. Peroxisomes break down very long fatty acids and make hydrogen peroxide as a byproduct, which they then destroy with an enzyme called catalase.",
+            "Finally, the mitochondria, the power plants. They have two membranes, their own small circular D N A, and their own ribosomes that resemble bacterial ones. That's strong evidence for the endosymbiotic theory: long ago, an ancestral cell swallowed a bacterium and kept it. And because sperm contribute essentially no mitochondria to the embryo, you inherited your mitochondria from your mother.",
+            "So, the one thing to keep: follow the flow. Instructions come from the nucleus, secreted proteins are built on the rough E R, finished and shipped by the Golgi, cleaned up by lysosomes, and powered by mitochondria, which still carry their own bacterial-style D N A."
+          ],
+          "checks": [
+            {
+              "id": "lsn-2a-s2-q1",
+              "category": "2A",
+              "topic": "Membrane-Bound Organelles and Defining Characteristics of Eukaryotic Cells",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A pancreatic cell makes a digestive enzyme that will be secreted. Where is that enzyme built?",
+              "options": {
+                "A": "On ribosomes of the rough E R",
+                "B": "Inside the Golgi apparatus",
+                "C": "Inside lysosomes",
+                "D": "On the smooth E R"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Secreted proteins are made on ribosomes attached to the rough E R and threaded inside as they are built.",
+                "B": "The Golgi modifies and ships proteins, but it does not build them.",
+                "C": "Lysosomes digest material; they do not synthesize secreted proteins.",
+                "D": "The smooth E R lacks ribosomes and mainly makes lipids."
+              }
+            },
+            {
+              "id": "lsn-2a-s2-q2",
+              "category": "2A",
+              "topic": "Membrane-Bound Organelles and Defining Characteristics of Eukaryotic Cells",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Liver cells of a person taking many drugs would most likely expand which organelle?",
+              "options": {
+                "A": "Nucleolus",
+                "B": "Rough E R",
+                "C": "Smooth E R",
+                "D": "Peroxisome"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "The nucleolus makes ribosomal R N A; it is not the main detox site.",
+                "B": "The rough E R makes secreted and membrane proteins, not detox reactions.",
+                "C": "Correct. The smooth E R is where liver cells detoxify drugs, so heavy drug exposure expands it.",
+                "D": "Peroxisomes handle fatty acids and hydrogen peroxide, but drug detox is mainly smooth E R work."
+              }
+            }
+          ]
+        },
+        {
+          "title": "The cytoskeleton and the four tissue types",
+          "paragraphs": [
+            "Cells aren't bags of soup. They have an internal scaffold called the cytoskeleton, made of three kinds of fibers. Let's go from thinnest to thickest.",
+            "First, microfilaments, made of the protein actin. They're the thinnest. Actin works with myosin to contract muscle. Actin also forms the ring that pinches a dividing cell in two, called the cleavage furrow, and it supports the tiny finger-like microvilli on gut cells. When a white blood cell crawls toward an infection, actin is growing at its leading edge.",
+            "Second, intermediate filaments. These are the ropes of the cell. They resist pulling and stretching. Keratin in your skin and hair is one kind. Lamins, which line the inside of the nucleus, are another. Their job is strength and anchoring, not movement.",
+            "Third, microtubules, the thickest. They're hollow tubes built from tubulin. They act as railroad tracks inside the cell. Two motor proteins walk along them. Kinesin usually carries cargo outward, toward the cell's edge, and dynein usually carries cargo inward, toward the center. Here's a way to remember it: kinesin kicks out, dynein drags in. Microtubules also form the mitotic spindle that pulls chromosomes apart, and they form the core of cilia and flagella, arranged as nine pairs around a central two. Clinical hook: in primary ciliary dyskinesia, the dynein arms in cilia don't work, so mucus isn't swept out of the airways. Patients get repeated sinus and lung infections, and often infertility.",
+            "Now zoom out from single cells to tissues. There are four types: epithelial, connective, muscle, and nervous. Epithelium covers surfaces and lines cavities. It has polarity, meaning a top side facing the open space, called apical, and a bottom side, called basal, sitting on a basement membrane. Epithelium has no blood vessels of its own, so it gets nutrients by diffusion from below. You name it by shape, squamous for flat, cuboidal, or columnar, and by layers, simple for one layer or stratified for many. Connective tissue is mostly cells scattered in an extracellular matrix. Bone, cartilage, blood, and fat are all connective tissue, and fibroblasts make the collagen that holds things together.",
+            "So, the one thing to keep: actin is for movement and pinching, intermediate filaments are for strength, and microtubules are tracks, spindles, and cilia. And of the four tissues, epithelium is the polar, avascular lining sitting on a basement membrane."
+          ],
+          "checks": [
+            {
+              "id": "lsn-2a-s3-q1",
+              "category": "2A",
+              "topic": "Cytoskeleton",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A drug blocks tubulin from assembling. Which process fails most directly?",
+              "options": {
+                "A": "Muscle contraction",
+                "B": "Formation of the cleavage furrow",
+                "C": "Formation of the mitotic spindle",
+                "D": "Keratin production in skin"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Muscle contraction depends on actin and myosin, not tubulin.",
+                "B": "The cleavage furrow is an actin ring.",
+                "C": "Correct. The mitotic spindle is built from microtubules, which are made of tubulin, so dividing cells stall.",
+                "D": "Keratin is an intermediate filament, unrelated to tubulin."
+              }
+            },
+            {
+              "id": "lsn-2a-s3-q2",
+              "category": "2A",
+              "topic": "Tissues Formed From Eukaryotic Cells",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Which tissue type sits on a basement membrane, has polarity, and lacks its own blood vessels?",
+              "options": {
+                "A": "Epithelial tissue",
+                "B": "Connective tissue",
+                "C": "Skeletal muscle",
+                "D": "Nervous tissue"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Epithelium has apical and basal sides, rests on a basement membrane, and is avascular.",
+                "B": "Connective tissue is cells scattered in matrix, and much of it, like bone, is well supplied with blood.",
+                "C": "Skeletal muscle is richly supplied with blood vessels.",
+                "D": "Nervous tissue is not described by apical and basal surfaces on a basement membrane."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-2B",
+      "category": "2B",
+      "title": "Bacteria and Viruses",
+      "segments": [
+        {
+          "title": "Cell theory and how prokaryotes are built",
+          "paragraphs": [
+            "Let's begin with a big idea that ties all of biology together: cell theory. There are a few core statements. First, all living things are made of one or more cells. Second, the cell is the basic unit of life. Third, cells only come from cells that already exist. The modern version adds a fourth point: cells carry their genetic information as D N A and pass it to their offspring. Notice what that leaves out. Viruses aren't made of cells, can't reproduce on their own, and have no metabolism. That's why most biologists don't count them as living.",
+            "Now, prokaryotes. The word means before the nucleus, and that's the defining feature: no nucleus and no membrane-bound organelles. Their D N A is usually one circular chromosome floating in a region called the nucleoid. Their ribosomes are smaller than ours, called seventy S, made of a fifty S and a thirty S piece. Ours are eighty S. That size difference matters clinically, because some antibiotics target bacterial ribosomes and largely spare ours.",
+            "Prokaryotes come in two domains, bacteria and archaea. Archaea look like bacteria but are chemically different. Their membrane lipids are linked by ether bonds rather than ester bonds, many live in extreme heat or salt, and in some ways, like how they read their genes, they're more similar to us than to bacteria.",
+            "Bacteria are often described by shape. Round ones are cocci. Rod shaped ones are bacilli. Spiral ones are spirilla. Almost all have a cell wall made of peptidoglycan, a mesh of sugars and short peptides. The Gram stain sorts them into two big groups. Gram positive bacteria have a thick peptidoglycan wall that traps the purple dye, so they look purple. Gram negative bacteria have only a thin layer of peptidoglycan, plus an outer membrane outside it. They lose the purple dye and pick up the pink counterstain. That outer membrane contains lipopolysaccharide, also called endotoxin, which can trigger fever and shock if it floods the bloodstream. Penicillin works by blocking the building of peptidoglycan, so the wall weakens and the bacterium bursts.",
+            "Many bacteria also have a slimy capsule that helps them dodge immune cells, hair-like pili for sticking to surfaces, and flagella. A bacterial flagellum is built from a protein called flagellin and spins like a propeller, powered by a proton gradient. That's totally different from our whip-like, microtubule-based flagella.",
+            "So, the one thing to keep: prokaryotes have no nucleus, a circular chromosome, and seventy S ribosomes. Gram positive means thick wall and purple. Gram negative means thin wall, an outer membrane with endotoxin, and pink."
+          ],
+          "checks": [
+            {
+              "id": "lsn-2b-s1-q1",
+              "category": "2B",
+              "topic": "Classification and Structure of Prokaryotic Cells",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A bacterium stays purple after Gram staining. What does that tell you about it?",
+              "options": {
+                "A": "It has no cell wall.",
+                "B": "It has an outer membrane with endotoxin.",
+                "C": "It is actually an archaeon.",
+                "D": "It has a thick peptidoglycan wall."
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Without a wall, it could not hold the purple dye at all.",
+                "B": "An outer membrane with endotoxin describes Gram negative bacteria, which stain pink.",
+                "C": "The Gram stain separates bacteria by wall thickness; purple does not mean archaeon.",
+                "D": "Correct. Gram positive bacteria have a thick peptidoglycan wall that traps the purple dye."
+              }
+            },
+            {
+              "id": "lsn-2b-s1-q2",
+              "category": "2B",
+              "topic": "Cell Theory",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Why are viruses usually not considered living cells under cell theory?",
+              "options": {
+                "A": "They contain no nucleic acid.",
+                "B": "They cannot reproduce or metabolize on their own.",
+                "C": "They are too small to see with any microscope.",
+                "D": "They lack proteins."
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Viruses do contain nucleic acid, either D N A or R N A.",
+                "B": "Correct. Viruses are not made of cells and need a host cell to reproduce and run any metabolism.",
+                "C": "Viruses can be seen with an electron microscope, and size is not the criterion.",
+                "D": "Viruses have protein coats, so they do contain proteins."
+              }
+            }
+          ]
+        },
+        {
+          "title": "How bacteria grow and share genes",
+          "paragraphs": [
+            "Bacteria reproduce by binary fission. It's simple and fast. The circular chromosome is copied starting from a single origin of replication, the cell grows longer, the two copies move apart, and the cell splits into two identical daughters. Under ideal lab conditions, some bacteria can double in about twenty minutes. That's why an infection can explode overnight.",
+            "If you grow bacteria in a closed flask and track their numbers, you see four phases. First, the lag phase: they're adjusting to the new environment, making enzymes, not dividing much yet. Second, the exponential or log phase: they double over and over at top speed. Third, the stationary phase: nutrients run low and waste builds up, so new cells are being made about as fast as old ones die, and the population levels off. Fourth, the death phase: deaths outnumber births. Lag, log, stationary, death.",
+            "Bacteria also differ in how they handle oxygen. Obligate aerobes need oxygen. Obligate anaerobes are actually harmed by oxygen. Facultative anaerobes are flexible: they prefer oxygen, because they get more A T P from it, but they can switch to fermentation without it. Aerotolerant anaerobes don't use oxygen, but it doesn't hurt them either.",
+            "Now for the clever part: gene sharing. Bacteria don't have sex the way we do, but they can pass genes sideways between cells. This is called horizontal gene transfer, and there are three main ways. First, transformation: a bacterium picks up loose, naked D N A from its surroundings, often from a cell that burst, and folds it into its own genome. Second, transduction: a virus that infects bacteria, called a bacteriophage, accidentally packages some bacterial D N A and carries it to the next cell it infects. Third, conjugation: one bacterium builds a bridge called a sex pilus to another and passes over a copy of a plasmid, a small circle of extra D N A. A cell with the fertility plasmid, called F plus, can transfer it to an F minus cell.",
+            "Here's a memory hook. Transformation is taking D N A off the street. Transduction is a taxi, with the virus as the driver. Conjugation is connecting, cell to cell, through a bridge. Clinically, this matters a lot. Plasmids often carry antibiotic resistance genes, and conjugation can spread resistance through bacteria in a hospital. Transposons, or jumping genes, can also move resistance genes between plasmids and chromosomes.",
+            "So, the one thing to keep: bacteria grow by binary fission through lag, log, stationary, and death phases. And they swap genes three ways: transformation from the environment, transduction by a virus, and conjugation through a pilus bridge."
+          ],
+          "checks": [
+            {
+              "id": "lsn-2b-s2-q1",
+              "category": "2B",
+              "topic": "Growth and Physiology of Prokaryotic Cells",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "In a closed culture, the population levels off as nutrients run low. Which phase is this?",
+              "options": {
+                "A": "Stationary phase",
+                "B": "Lag phase",
+                "C": "Exponential phase",
+                "D": "Death phase"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. In stationary phase, new cells are made about as fast as old ones die, so numbers level off.",
+                "B": "Lag phase is the early adjustment period before rapid division begins.",
+                "C": "Exponential phase is rapid doubling, not leveling off.",
+                "D": "In death phase the population is falling, not holding steady."
+              }
+            },
+            {
+              "id": "lsn-2b-s2-q2",
+              "category": "2B",
+              "topic": "Genetics of Prokaryotic Cells",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A bacterium gains a resistance plasmid through a pilus from a neighbor. What is this called?",
+              "options": {
+                "A": "Transformation",
+                "B": "Transduction",
+                "C": "Binary fission",
+                "D": "Conjugation"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Transformation is taking up loose D N A from the environment, with no pilus.",
+                "B": "Transduction uses a virus to carry the D N A.",
+                "C": "Binary fission is cell division, not gene transfer between cells.",
+                "D": "Correct. Conjugation passes a plasmid directly from one cell to another through a sex pilus."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Viruses: structure and life cycle",
+          "paragraphs": [
+            "A virus is basically a set of genetic instructions in a protective package. Let's look at the package first, then at how it hijacks a cell.",
+            "Every virus has a genome and a protein coat called a capsid. The genome can be D N A or R N A, and it can be single stranded or double stranded. That's more variety than any cell has, since every cell uses double stranded D N A as its genome. Some viruses also wear an envelope, a layer of lipid membrane stolen from the host cell as the virus leaves. That envelope matters in real life. Because it's made of lipid, soap, alcohol, and drying can destroy it. So enveloped viruses, like influenza, tend to be fragile outside the body. Naked viruses, with just a capsid, are tougher and survive longer on surfaces. Viruses have no ribosomes and no metabolism of their own. They're obligate intracellular parasites.",
+            "Viruses that infect bacteria are called bacteriophages. They look like tiny lunar landers, with a head holding the genome, a tail, and tail fibers. They inject only their genome into the bacterium, leaving the coat outside.",
+            "Now the life cycle, in five steps. One, attach: the virus binds a specific receptor on the host cell. That's why each virus infects only certain cells. H I V, for example, binds C D four on helper T cells. Two, enter: the virus or its genome gets inside. Three, replicate: the virus uses the host's ribosomes, energy, and building blocks to copy its genome and make its proteins. Four, assemble: new virus particles are put together. Five, release: either the cell bursts open, or the virus buds out through the membrane, picking up its envelope on the way.",
+            "Phages can follow two paths. In the lytic cycle, the virus replicates right away and bursts the cell. In the lysogenic cycle, the viral D N A slips into the bacterial chromosome and sits quietly as a prophage, copied every time the host divides. Stress, like D N A damage, can flip it back into the lytic cycle.",
+            "R N A viruses add a twist. Positive sense R N A can be read directly by ribosomes, like messenger R N A. Negative sense R N A can't be read directly, so the virus must bring its own enzyme, an R N A dependent R N A polymerase, to make a readable copy. Retroviruses, like H I V, carry reverse transcriptase, which makes D N A from their R N A, and then insert that D N A into the host genome.",
+            "So, the one thing to keep: a virus is a genome in a capsid, sometimes in a fragile lipid envelope. It attaches, enters, replicates, assembles, and is released. And negative sense R N A viruses must carry their own polymerase."
+          ],
+          "checks": [
+            {
+              "id": "lsn-2b-s3-q1",
+              "category": "2B",
+              "topic": "Virus Structure",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Which virus is most likely destroyed quickly by alcohol hand sanitizer?",
+              "options": {
+                "A": "A naked virus with a thick capsid",
+                "B": "A bacteriophage that infects gut bacteria",
+                "C": "An enveloped virus with a lipid membrane",
+                "D": "Any virus with a D N A genome"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Naked viruses lack a lipid envelope, so they resist alcohol and drying better.",
+                "B": "Typical phages are not enveloped, and nothing here suggests special alcohol sensitivity.",
+                "C": "Correct. Alcohol disrupts lipid, so viruses wrapped in a lipid envelope are especially vulnerable.",
+                "D": "Genome type does not decide alcohol sensitivity; the envelope does."
+              }
+            },
+            {
+              "id": "lsn-2b-s3-q2",
+              "category": "2B",
+              "topic": "Viral Life Cycle",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "A negative sense R N A virus must carry which enzyme inside its particle?",
+              "options": {
+                "A": "Reverse transcriptase",
+                "B": "R N A dependent R N A polymerase",
+                "C": "D N A polymerase",
+                "D": "Its own ribosomes"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Reverse transcriptase is the retrovirus enzyme that makes D N A from R N A.",
+                "B": "Correct. Host cells can't copy R N A from R N A, so the virus brings this polymerase to make a readable positive strand.",
+                "C": "The virus never needs D N A polymerase, since its genome stays R N A.",
+                "D": "Viruses never carry ribosomes; they use the host's."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-2C",
+      "category": "2C",
+      "title": "Dividing, Reproducing, and Developing",
+      "segments": [
+        {
+          "title": "The cell cycle and mitosis",
+          "paragraphs": [
+            "Every time a cut on your skin heals, cells are dividing. Let's walk through how that happens and how the cell keeps it under control.",
+            "The cell cycle has four phases: G one, S, G two, and M. The first three together are called interphase, which is where a cell spends most of its life. In G one, the cell grows and does its normal job. In S phase, short for synthesis, it copies all of its D N A. In G two, it grows a little more and gets ready to divide. Then M phase is mitosis, followed by cytokinesis, the physical splitting of the cell. Some cells exit the cycle into a resting state called G zero. Mature neurons and many muscle cells live there for good.",
+            "The cycle has checkpoints, like security gates. The most important is at the end of G one. A protein called p fifty three checks for D N A damage there. If the damage is bad, p fifty three halts the cycle for repairs or, if repair fails, triggers cell death. Progress through the gates is driven by proteins called cyclins, which switch on enzymes called cyclin dependent kinases. Cancer is what happens when the controls fail. Think of a car. An oncogene is an accelerator stuck down. A broken tumor suppressor, like p fifty three, is brakes that don't work.",
+            "Now mitosis itself, in four stages. Remember the order with P, M, A, T. Prophase: the chromosomes condense into visible X shapes, the spindle starts to form, and the nuclear envelope breaks apart. Spindle fibers attach to each chromosome at a protein patch called the kinetochore. Metaphase: the chromosomes line up single file across the middle of the cell. M for middle. Anaphase: the sister chromatids are pulled apart toward opposite ends of the cell. A for apart. Telophase: new nuclear envelopes form around each set, and the chromosomes relax. Meanwhile, during cytokinesis, an actin ring pinches the cell in two.",
+            "One counting trick the MCAT loves. A human cell has forty six chromosomes. After S phase, it still has forty six chromosomes, but each one now has two identical sister chromatids, so there are ninety two chromatids. Count chromosomes by counting centromeres. Only when the sisters separate in anaphase does each one become its own chromosome. Each daughter cell ends up with forty six, genetically identical to the parent.",
+            "So, the one thing to keep: G one, S, G two, then mitosis, with checkpoints guarded by proteins like p fifty three. Prophase, metaphase in the middle, anaphase pulls apart, telophase rebuilds, and two identical daughter cells are the result."
+          ],
+          "checks": [
+            {
+              "id": "lsn-2c-s1-q1",
+              "category": "2C",
+              "topic": "Mitosis",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "During which stage of mitosis are sister chromatids pulled to opposite poles?",
+              "options": {
+                "A": "Prophase",
+                "B": "Anaphase",
+                "C": "Metaphase",
+                "D": "Telophase"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "In prophase, chromosomes condense and the spindle forms, but sisters stay together.",
+                "B": "Correct. In anaphase the sister chromatids separate and move apart toward the poles.",
+                "C": "In metaphase, chromosomes line up in the middle but haven't separated yet.",
+                "D": "In telophase, separation is already done and nuclear envelopes are reforming."
+              }
+            },
+            {
+              "id": "lsn-2c-s1-q2",
+              "category": "2C",
+              "topic": "Mitosis",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A mutation disables p fifty three in a cell. What is the most likely result?",
+              "options": {
+                "A": "The cell can no longer copy its D N A.",
+                "B": "The cell stays permanently in G zero.",
+                "C": "Cells with damaged D N A keep dividing.",
+                "D": "Sister chromatids fail to separate in anaphase."
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "D N A copying in S phase doesn't depend on p fifty three.",
+                "B": "Losing p fifty three removes a brake; it doesn't lock the cell in rest.",
+                "C": "Correct. Without p fifty three, the damage checkpoint fails, so damaged cells divide, which pushes toward cancer.",
+                "D": "Chromatid separation is controlled by different machinery, not p fifty three."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Making gametes and the menstrual cycle",
+          "paragraphs": [
+            "To make a baby, you need gametes: sperm and eggs. Their production looks very different in males and females, and the MCAT loves those contrasts.",
+            "Start with the male side. Sperm are made in the testes, inside coiled tubes called seminiferous tubules. The testes sit in the scrotum, a little cooler than body temperature, which sperm production needs. Two cell types matter. Sertoli cells line the tubules and nurse the developing sperm. They respond to F S H, follicle stimulating hormone. Leydig cells sit between the tubules and make testosterone. They respond to L H, luteinizing hormone. Here's a hook: L H for Leydig, and Sertoli for sperm support.",
+            "After they're made, sperm travel a route you can remember with the phrase seven up. Seminiferous tubules, epididymis where they mature, vas deferens, ejaculatory duct, nothing, urethra, penis. Along the way, glands add fluid. The seminal vesicles add fructose for energy, and the prostate adds an alkaline fluid that helps protect sperm from the acidic vagina. Sperm production runs continuously from puberty on, and each precursor cell yields four sperm.",
+            "Now the female side, which is far more stop and go. Egg production begins before birth. A baby girl is born with primary oocytes already paused partway through the first meiotic division. They wait there, sometimes for decades. After puberty, each month one completes the first division, producing a secondary oocyte plus a tiny polar body. That secondary oocyte pauses again, at metaphase of the second division, and only finishes if a sperm fertilizes it. So one precursor gives one egg, not four.",
+            "The monthly menstrual cycle ties this to hormones. In the first half, the follicular phase, F S H helps a follicle grow, and the follicle makes rising estrogen. When estrogen gets high enough, it triggers a surge of L H, and that L H surge triggers ovulation. In the second half, the luteal phase, the empty follicle becomes the corpus luteum, which pumps out progesterone to keep the uterine lining thick and ready. If no pregnancy occurs, the corpus luteum breaks down, progesterone falls, and the lining sheds as menstruation. If an embryo does implant, it makes h C G, human chorionic gonadotropin, which keeps the corpus luteum alive. h C G is exactly what a home pregnancy test detects.",
+            "So, the one thing to keep: L H drives Leydig cells to make testosterone and triggers ovulation with its surge. Males make four sperm per precursor continuously, females one egg per precursor in a paused, monthly rhythm, and h C G rescues the corpus luteum in pregnancy."
+          ],
+          "checks": [
+            {
+              "id": "lsn-2c-s2-q1",
+              "category": "2C",
+              "topic": "Reproductive System",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Which cells in the testes produce testosterone in response to L H?",
+              "options": {
+                "A": "Sertoli cells",
+                "B": "Spermatogonia",
+                "C": "Cells of the epididymis",
+                "D": "Leydig cells"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Sertoli cells nurse developing sperm and respond mainly to F S H.",
+                "B": "Spermatogonia are the stem cells that become sperm; they don't make testosterone.",
+                "C": "The epididymis is where sperm mature, not where testosterone is made.",
+                "D": "Correct. Leydig cells sit between the tubules and make testosterone when stimulated by L H."
+              }
+            },
+            {
+              "id": "lsn-2c-s2-q2",
+              "category": "2C",
+              "topic": "Reproductive System",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "In early pregnancy, what is the main job of h C G?",
+              "options": {
+                "A": "Keeping the corpus luteum alive",
+                "B": "Triggering ovulation",
+                "C": "Stimulating milk production",
+                "D": "Causing the uterine lining to shed"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. h C G keeps the corpus luteum making progesterone, so the uterine lining is maintained.",
+                "B": "Ovulation is triggered by the L H surge, not h C G.",
+                "C": "Milk production is driven mainly by prolactin, not h C G.",
+                "D": "h C G does the opposite; it prevents the drop in progesterone that causes shedding."
+              }
+            }
+          ]
+        },
+        {
+          "title": "From one cell to a body plan",
+          "paragraphs": [
+            "You started as a single cell. Let's trace how that one cell becomes an organized body, and the rules that guide it.",
+            "After fertilization, usually in the fallopian tube, the zygote begins cleavage. These are rapid divisions with no overall growth, so the cells get smaller each time. Soon there's a solid ball of cells called a morula, named after the Latin word for mulberry. Then fluid fills the center, and it becomes a blastocyst. The blastocyst has two parts. The inner cell mass will become the embryo itself. The outer layer, the trophoblast, will help form the placenta. About a week after fertilization, the blastocyst implants in the wall of the uterus.",
+            "Next comes gastrulation, which builds three germ layers. Each layer gives rise to specific tissues, and this is high yield. The ectoderm, on the outside, makes the nervous system and the epidermis of the skin, plus hair, nails, and the lens of the eye. Hook: ectoderm is the attractoderm, the things people notice, like your skin, hair, and brain. The mesoderm, in the middle, makes muscle, bone, blood, the heart, the kidneys, the gonads, and connective tissue. Hook: mesoderm is the means of moving, your muscles and bones. The endoderm, on the inside, makes the inner lining of the gut and airways, plus organs that bud off the gut, like the liver and pancreas.",
+            "Then neurulation. A rod of mesoderm called the notochord signals the ectoderm above it to fold into a neural tube, which becomes the brain and spinal cord. Clinical hook: taking folic acid before and during early pregnancy lowers the risk of neural tube defects like spina bifida. As the tube closes, some cells at its edges break away and migrate. These neural crest cells become peripheral neurons, pigment cells called melanocytes, and the adrenal medulla, among others.",
+            "What guides all this? A few key mechanisms. Induction: one group of cells sends signals that change the fate of a neighboring group, like the notochord inducing the neural tube. Determination comes first, when a cell's fate is locked in. Differentiation follows, when the cell actually takes on its specialized form. Stem cells are ranked by potency. The zygote is totipotent, able to make everything, including placenta. The inner cell mass is pluripotent, able to make any body tissue. Adult stem cells, like those in bone marrow, are multipotent, limited to a family of cell types. And apoptosis, programmed cell death, sculpts the body. It removes the webbing between your fingers. Master genes called Hox genes set up the body plan from head to tail.",
+            "So, the one thing to keep: ectoderm makes skin and nerves, mesoderm makes muscle, bone, and blood, and endoderm makes the gut lining. Neural crest cells wander off to become melanocytes and the adrenal medulla, and potency shrinks from totipotent to pluripotent to multipotent."
+          ],
+          "checks": [
+            {
+              "id": "lsn-2c-s3-q1",
+              "category": "2C",
+              "topic": "Embryogenesis",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Melanocytes and cells of the adrenal medulla both come from which embryonic source?",
+              "options": {
+                "A": "Neural crest cells",
+                "B": "Endoderm",
+                "C": "The notochord",
+                "D": "The trophoblast"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Neural crest cells migrate from the closing neural tube and form melanocytes and the adrenal medulla.",
+                "B": "Endoderm forms the inner lining of the gut and airways.",
+                "C": "The notochord is mesoderm that signals neural tube formation; it doesn't become these cells.",
+                "D": "The trophoblast helps form the placenta, not body tissues."
+              }
+            },
+            {
+              "id": "lsn-2c-s3-q2",
+              "category": "2C",
+              "topic": "Mechanisms of Development",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Cells of the inner cell mass can form any body tissue but not placenta. They are:",
+              "options": {
+                "A": "Totipotent",
+                "B": "Multipotent",
+                "C": "Unipotent",
+                "D": "Pluripotent"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Totipotent cells, like the zygote, can also make the placenta.",
+                "B": "Multipotent cells, like bone marrow stem cells, make only one family of cell types.",
+                "C": "Unipotent cells can make only a single cell type.",
+                "D": "Correct. Pluripotent cells can make any tissue of the body, but not the placenta."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-3A",
+      "category": "3A",
+      "title": "Nerves and Hormones",
+      "segments": [
+        {
+          "title": "How the nervous system is organized",
+          "paragraphs": [
+            "Your nervous system is like a company with a headquarters and a field staff. Let's map out the org chart.",
+            "The headquarters is the central nervous system: the brain and spinal cord. The field staff is the peripheral nervous system: all the nerves that run out to your body. The peripheral system splits in two. The somatic division controls voluntary skeletal muscle, like the legs carrying you on this treadmill. The autonomic division runs things you don't consciously control: heart rate, digestion, pupil size, and sweating.",
+            "The autonomic division has two branches that usually pull in opposite directions. The sympathetic branch is fight or flight. Picture a bear on the trail. Your heart speeds up, your pupils widen, your airways open up, blood shifts toward your muscles, and digestion slows down, because lunch can wait. The parasympathetic branch is rest and digest. It slows the heart, shrinks the pupils, and turns digestion back on. Its biggest nerve is the vagus nerve, which wanders down to the heart, lungs, and gut.",
+            "There are a few structural details the MCAT likes. Sympathetic nerves leave the spinal cord from the chest and lower back regions. Parasympathetic nerves leave from the brainstem and the bottom of the spinal cord. In both branches, the first neuron releases acetylcholine onto the second. But at the target organ, sympathetic neurons mostly release norepinephrine, while parasympathetic neurons release acetylcholine. And the adrenal medulla acts like a sympathetic relay station. When stimulated, it pours epinephrine, also called adrenaline, straight into the blood.",
+            "Now the spinal cord. Signals come in and go out through roots on each side. Sensory information comes in through the dorsal root, toward the back. Motor commands go out through the ventral root, toward the front. A handy mnemonic is SAME DAVE. Sensory is afferent, motor is efferent. Dorsal is afferent, ventral is efferent. Afferent means arriving at the spinal cord, and efferent means exiting it.",
+            "Reflexes show this beautifully. When a doctor taps below your kneecap, a stretch sensor sends a signal in through the dorsal root. Inside the cord, it connects directly to a motor neuron that leaves through the ventral root, and your thigh muscle kicks. The brain isn't even consulted. That's a reflex arc.",
+            "So, the one thing to keep: central versus peripheral, somatic versus autonomic, and within autonomic, sympathetic fight or flight versus parasympathetic rest and digest. And at the spinal cord, sensory signals arrive dorsally and motor signals exit ventrally."
+          ],
+          "checks": [
+            {
+              "id": "lsn-3a-s1-q1",
+              "category": "3A",
+              "topic": "Nervous System: Structure and Function",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A drug blocks parasympathetic signals to the heart. What happens to heart rate?",
+              "options": {
+                "A": "It decreases.",
+                "B": "It stops entirely.",
+                "C": "It increases.",
+                "D": "It stays exactly the same."
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Parasympathetic input slows the heart, so blocking it would not slow it further.",
+                "B": "The heart has its own pacemaker; removing parasympathetic input doesn't stop it.",
+                "C": "Correct. The parasympathetic brake is removed, so the heart speeds up.",
+                "D": "At rest, the parasympathetic system is actively slowing the heart, so blocking it changes the rate."
+              }
+            },
+            {
+              "id": "lsn-3a-s1-q2",
+              "category": "3A",
+              "topic": "Nervous System: Structure and Function",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Damage to the dorsal roots of a spinal segment would most likely cause:",
+              "options": {
+                "A": "Paralysis of the muscles of that segment",
+                "B": "Loss of sensation from that segment",
+                "C": "Loss of sympathetic tone only",
+                "D": "Exaggerated reflexes in that segment"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Motor output leaves through the ventral root, so paralysis points to ventral damage.",
+                "B": "Correct. Dorsal roots carry sensory, afferent signals into the cord, so sensation is lost.",
+                "C": "Autonomic motor fibers leave through the ventral root, not the dorsal root.",
+                "D": "Without the sensory arm of the reflex arc, reflexes are reduced, not exaggerated."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Neurons and the action potential",
+          "paragraphs": [
+            "Now let's zoom in on a single neuron and watch it fire. A neuron has dendrites, which receive signals, a cell body, and a long axon that carries the signal away. Where the axon leaves the cell body is the axon hillock, the trigger zone where the decision to fire is made. Many axons are wrapped in myelin, a fatty insulation made by Schwann cells in the peripheral nervous system and by oligodendrocytes in the central nervous system. Between myelin segments are small gaps called nodes of Ranvier, and the signal jumps from node to node. That's saltatory conduction, and it's much faster.",
+            "At rest, the inside of the neuron is negative, about minus seventy millivolts. Two things set this up. The sodium potassium pump keeps sodium high outside and potassium high inside. And the membrane at rest has open leak channels mostly for potassium. Potassium drifts out, down its concentration gradient, leaving the inside negative. But as the inside gets more negative, that negative charge pulls potassium back. The voltage where the push of concentration and the pull of charge exactly balance is called potassium's equilibrium potential. It's close to minus ninety. The resting potential sits near it, a bit less negative, because a little sodium leaks in too. Sodium's equilibrium potential, by contrast, is strongly positive.",
+            "Here's the action potential, step by step. If enough input pushes the hillock to threshold, around minus fifty five, voltage gated sodium channels snap open. Sodium rushes in, and the inside shoots positive. That's depolarization. Within a millisecond, those sodium channels inactivate, and voltage gated potassium channels open. Potassium rushes out, and the inside swings back negative. That's repolarization. The potassium channels are slow to close, so the cell briefly overshoots, becoming even more negative than rest. That's hyperpolarization. During the absolute refractory period, the sodium channels are inactivated, so no new action potential is possible no matter what. That keeps the signal moving in one direction. The action potential is all or none. A stronger stimulus doesn't make a bigger spike. It makes more frequent spikes.",
+            "At the end of the axon, the electrical signal becomes chemical. The depolarization opens voltage gated calcium channels. Calcium flows in and triggers vesicles to fuse with the membrane and release neurotransmitter into the synapse. The transmitter binds receptors on the next cell, and then it's cleared away by an enzyme, by reuptake, or by diffusing off. Clinical hooks: multiple sclerosis destroys myelin in the central nervous system and slows conduction. And local anesthetics like lidocaine block voltage gated sodium channels, so pain signals can't fire.",
+            "So, the one thing to keep: rest is near minus seventy, set mostly by potassium leaking out. Sodium in depolarizes, potassium out repolarizes, and calcium entering the terminal triggers neurotransmitter release."
+          ],
+          "checks": [
+            {
+              "id": "lsn-3a-s2-q1",
+              "category": "3A",
+              "topic": "Nerve Cell",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "At the axon terminal, which ion's entry directly triggers neurotransmitter release?",
+              "options": {
+                "A": "Sodium",
+                "B": "Potassium",
+                "C": "Chloride",
+                "D": "Calcium"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Sodium entry drives the action potential along the axon, but it doesn't directly trigger vesicle fusion.",
+                "B": "Potassium leaving the cell repolarizes it; it doesn't trigger release.",
+                "C": "Chloride is mostly involved in inhibitory signals, not vesicle release.",
+                "D": "Correct. Voltage gated calcium channels open at the terminal, and calcium entry causes vesicles to release transmitter."
+              }
+            },
+            {
+              "id": "lsn-3a-s2-q2",
+              "category": "3A",
+              "topic": "Electrochemistry",
+              "skill": "S2",
+              "difficulty": 3,
+              "stem": "Potassium outside a neuron rises sharply. What happens to the resting potential?",
+              "options": {
+                "A": "It becomes less negative.",
+                "B": "It becomes more negative.",
+                "C": "It stays the same.",
+                "D": "It flips to strongly positive."
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. A smaller potassium gradient means less potassium leaks out, so the inside becomes less negative, or depolarized.",
+                "B": "More negative would need a steeper potassium gradient, which is the opposite of this change.",
+                "C": "The resting potential depends mostly on the potassium gradient, so changing it shifts the potential.",
+                "D": "The shift is toward less negative, not a flip to strongly positive."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Hormones: who makes them and how they work",
+          "paragraphs": [
+            "Nerves send fast, targeted messages. Hormones are the slower broadcast system: they travel in the blood and act on any cell with the right receptor. The key to predicting how a hormone works is knowing what it's made of.",
+            "There are two main chemical families. Peptide hormones, like insulin and glucagon, are chains of amino acids. They dissolve in water, travel freely in blood, but can't cross the oily cell membrane. So they bind receptors on the cell surface, which switch on second messengers inside the cell, like cyclic A M P. Their effects come on fast and fade fast. Steroid hormones, like cortisol, estrogen, and testosterone, are lipids built from cholesterol. Because they're fat soluble, they need carrier proteins to travel in blood, but they slide right through the cell membrane. They bind receptors inside the cell, and the hormone receptor pair acts directly on D N A to change which genes are turned on. Their effects are slower but last longer. A third group, the amine hormones, are made from the amino acid tyrosine. Epinephrine behaves like a peptide, with a surface receptor. Thyroid hormone behaves like a steroid, with a receptor inside.",
+            "Now, the glands. The hypothalamus is the master controller. It sends releasing hormones down a tiny private blood supply to the anterior pituitary, which then releases its own hormones. A mnemonic for those is FLAT PEG. F S H, L H, A C T H, T S H, prolactin, endorphins, and growth hormone. The posterior pituitary is different. It doesn't make anything. It stores and releases two hormones made in the hypothalamus: A D H, which tells the kidneys to keep water, and oxytocin, for labor contractions and milk letdown.",
+            "Some other key players. The thyroid makes thyroid hormone, which raises metabolic rate, and calcitonin, which lowers blood calcium. The parathyroid glands make parathyroid hormone, which raises blood calcium. The adrenal cortex makes cortisol, a stress hormone, and aldosterone, which saves sodium. The adrenal medulla makes epinephrine. And the pancreas makes insulin to lower blood sugar and glucagon to raise it.",
+            "Most of this runs on negative feedback, like a thermostat. When cortisol rises, it signals back to the hypothalamus and pituitary to cut their output, so less cortisol is made. Clinical hook: a patient on long term steroid medication can have their own adrenal glands go quiet, because the high hormone levels keep suppressing the signals from above. That's why those drugs are tapered, not stopped suddenly.",
+            "So, the one thing to keep: peptides bind surface receptors and use second messengers, fast and brief. Steroids come from cholesterol, enter the cell, and change gene expression, slow and lasting. The posterior pituitary releases A D H and oxytocin, and negative feedback keeps it all in balance."
+          ],
+          "checks": [
+            {
+              "id": "lsn-3a-s3-q1",
+              "category": "3A",
+              "topic": "Endocrine System: Mechanisms of Hormone Action",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Which hormone acts mainly by binding a receptor inside the cell?",
+              "options": {
+                "A": "Insulin",
+                "B": "Cortisol",
+                "C": "Glucagon",
+                "D": "Epinephrine"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Insulin is a peptide, so it binds a receptor on the cell surface.",
+                "B": "Correct. Cortisol is a steroid made from cholesterol, so it crosses the membrane and binds an internal receptor.",
+                "C": "Glucagon is a peptide that works through a surface receptor and cyclic A M P.",
+                "D": "Epinephrine is an amine that binds surface receptors, behaving like a peptide."
+              }
+            },
+            {
+              "id": "lsn-3a-s3-q2",
+              "category": "3A",
+              "topic": "Endocrine System: Hormones and Their Sources",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Which hormone is released from the posterior pituitary?",
+              "options": {
+                "A": "Growth hormone",
+                "B": "Thyroid stimulating hormone",
+                "C": "Antidiuretic hormone, or A D H",
+                "D": "Prolactin"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Growth hormone comes from the anterior pituitary.",
+                "B": "T S H comes from the anterior pituitary.",
+                "C": "Correct. A D H is made in the hypothalamus and stored and released by the posterior pituitary.",
+                "D": "Prolactin comes from the anterior pituitary."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-3B",
+      "category": "3B",
+      "title": "The Body's Organ Systems",
+      "segments": [
+        {
+          "title": "Breathing and circulation",
+          "paragraphs": [
+            "You're breathing harder right now, and your heart is pumping faster. Let's follow the oxygen.",
+            "Air flows in through the nose, down the throat, past the voice box, into the trachea, which splits into two bronchi, then smaller and smaller bronchioles, ending in tiny air sacs called alveoli. Alveoli have walls only one cell thick, wrapped in capillaries, so oxygen and C O two can diffuse across easily. Their inner surface is coated with surfactant, which lowers surface tension and keeps the little sacs from collapsing. Very premature babies often haven't made enough surfactant yet, which is why they can struggle to breathe.",
+            "How do you pull air in? Your diaphragm contracts and flattens, and the rib muscles lift the chest. The chest cavity gets bigger, so the pressure inside drops below the air pressure outside, and air flows in. That's Boyle's law in action: more volume, less pressure. At rest, breathing out is passive; the muscles relax and the lungs recoil. Your drive to breathe comes mostly from the brainstem sensing C O two, through its effect on acidity, rather than sensing oxygen directly.",
+            "Oxygen rides on hemoglobin in red blood cells. Here's a high yield idea. Certain conditions make hemoglobin let go of oxygen more easily. We call that a right shift of the oxygen curve. The triggers are more C O two, more acid, higher temperature, and more of a molecule called two three B P G. Think about your working leg muscles right now. They're hot, acidic, and full of C O two, which is exactly where you want hemoglobin to drop its oxygen. C O two, in turn, travels back to the lungs mostly as bicarbonate, thanks to an enzyme in red cells called carbonic anhydrase.",
+            "Now the heart, a pump with four chambers. Follow the blood. Oxygen-poor blood returns to the right atrium, passes through the tricuspid valve to the right ventricle, and is pumped through the pulmonary artery to the lungs. Oxygen-rich blood comes back through the pulmonary veins to the left atrium, through the mitral valve to the left ventricle, the strongest chamber, and out the aorta to the body. Remember: arteries carry blood away from the heart, veins carry it toward the heart. That's why the pulmonary artery carries oxygen-poor blood. It's leaving the heart.",
+            "In the capillaries, pressure from the heart pushes fluid out at the arterial end, and proteins in the blood pull fluid back in at the venous end. A little extra fluid is left behind in the tissues, and that leads us to the lymphatic system.",
+            "So, the one thing to keep: a right shift means hemoglobin releases oxygen, driven by C O two, acid, and heat. And the right heart pumps to the lungs, the left heart pumps to the body."
+          ],
+          "checks": [
+            {
+              "id": "lsn-3b-s1-q1",
+              "category": "3B",
+              "topic": "Respiratory System",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Which change makes hemoglobin release oxygen more readily in working muscle?",
+              "options": {
+                "A": "Rising C O two and falling pH",
+                "B": "Lower temperature",
+                "C": "Less two three B P G",
+                "D": "Higher pH in the tissue"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. More C O two and more acid shift the curve right, so hemoglobin unloads oxygen.",
+                "B": "Cooling shifts the curve left, so hemoglobin holds oxygen more tightly.",
+                "C": "Less two three B P G shifts the curve left, not right.",
+                "D": "Higher pH, meaning less acid, shifts the curve left."
+              }
+            },
+            {
+              "id": "lsn-3b-s1-q2",
+              "category": "3B",
+              "topic": "Circulatory System",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Blood pumped out of the right ventricle goes first into which vessel?",
+              "options": {
+                "A": "The aorta",
+                "B": "The pulmonary veins",
+                "C": "The vena cava",
+                "D": "The pulmonary artery"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "The aorta receives blood from the left ventricle.",
+                "B": "Pulmonary veins bring oxygen-rich blood from the lungs back to the left atrium.",
+                "C": "The vena cava returns blood to the right atrium, not away from the ventricle.",
+                "D": "Correct. The right ventricle pumps oxygen-poor blood into the pulmonary artery, heading to the lungs."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Lymph and the immune system",
+          "paragraphs": [
+            "Remember that extra fluid left in the tissues? The lymphatic system collects it. Thin vessels gather that fluid, now called lymph, and carry it through lymph nodes, which filter it and house immune cells. The lymph eventually drains back into the bloodstream through large veins near the base of the neck. If lymph vessels are blocked or removed, fluid builds up and the limb swells. That swelling is called lymphedema. The lymphatic system has one more job. In the small intestine, special lymph vessels called lacteals absorb dietary fat, packaged into particles called chylomicrons.",
+            "Now the immune system, which has two big arms. The innate arm is fast and nonspecific. It's your first line of defense and responds the same way every time. It includes barriers like skin and mucus, plus cells like neutrophils, the first responders that make up much of pus, and macrophages, which swallow invaders and debris. It also includes natural killer cells, which destroy cells that have stopped displaying normal identity markers, and complement proteins, which punch holes in bacteria. Inflammation and fever are innate responses too.",
+            "The adaptive arm is slower the first time, but highly specific, and it remembers. It has two kinds of lymphocytes. B cells mature in the bone marrow. When activated, they become plasma cells that make antibodies. Antibodies are Y shaped proteins, with two heavy chains and two light chains. The tips of the Y bind one specific target. They neutralize toxins, coat microbes so they're easier to eat, and activate complement. T cells mature in the thymus. Remember: B for bone marrow, T for thymus.",
+            "T cells recognize pieces of protein displayed on molecules called M H C. Here's the key pairing. Every cell with a nucleus displays M H C class one, showing samples of what's being made inside it. If a cell is infected by a virus, viral pieces show up on M H C class one, and cytotoxic T cells, marked by C D eight, kill that cell. Specialized antigen presenting cells, like macrophages and dendritic cells, also display M H C class two, showing pieces of things they've swallowed. Helper T cells, marked by C D four, read class two and then rally B cells and other immune cells. A trick to remember: four times two is eight, and eight times one is eight. C D four goes with class two, C D eight goes with class one.",
+            "Memory cells are the reason vaccines work. The second time you meet a germ, the response is faster and stronger. And H I V is so devastating because it destroys C D four helper T cells, the coordinators of the whole adaptive response.",
+            "So, the one thing to keep: lymph returns fluid and absorbs fat through lacteals. Innate is fast and general, adaptive is specific with memory. C D eight cells kill cells showing class one, and C D four helpers read class two."
+          ],
+          "checks": [
+            {
+              "id": "lsn-3b-s2-q1",
+              "category": "3B",
+              "topic": "Immune System",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A virus-infected cell displays viral peptides on M H C class one. Which cell kills it?",
+              "options": {
+                "A": "A helper T cell",
+                "B": "A plasma cell",
+                "C": "A cytotoxic T cell",
+                "D": "A neutrophil"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Helper T cells, C D four, read M H C class two and coordinate rather than kill.",
+                "B": "Plasma cells make antibodies; they don't kill cells directly.",
+                "C": "Correct. Cytotoxic T cells, C D eight, recognize peptides on M H C class one and kill infected cells.",
+                "D": "Neutrophils mainly attack bacteria and don't read M H C class one."
+              }
+            },
+            {
+              "id": "lsn-3b-s2-q2",
+              "category": "3B",
+              "topic": "Lymphatic System",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Where do most absorbed dietary fats first enter after leaving intestinal cells?",
+              "options": {
+                "A": "The hepatic portal vein",
+                "B": "Lacteals of the lymphatic system",
+                "C": "The bile duct",
+                "D": "The pulmonary circulation"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Sugars and amino acids go to the portal vein; fat packaged in chylomicrons does not.",
+                "B": "Correct. Chylomicrons are too large for capillaries, so they enter the lacteals, the gut's lymph vessels.",
+                "C": "The bile duct carries bile into the gut, not absorbed fat out of it.",
+                "D": "Fats don't go directly into the lung circulation from the gut."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Digestion and the kidney",
+          "paragraphs": [
+            "Let's follow a meal, then follow the blood into the kidney. Two processing plants, one after the other.",
+            "Digestion starts in the mouth, where salivary amylase begins breaking down starch. In the stomach, parietal cells release hydrochloric acid, and chief cells release an inactive enzyme called pepsinogen. The acid converts it into pepsin, which starts digesting protein. Parietal cells also release intrinsic factor, needed later to absorb vitamin B twelve.",
+            "Then the small intestine, where most of the real work happens. Its first part, the duodenum, gets two deliveries. From the pancreas comes juice rich in bicarbonate to neutralize stomach acid, plus enzymes that digest starch, fat, and protein. One of these, trypsinogen, is activated into trypsin by an enzyme on the gut lining, and trypsin then activates the others. From the liver, by way of the gallbladder, comes bile. Bile isn't an enzyme. It's a detergent that breaks big fat globules into tiny droplets so lipase can reach them. Two hormones control these deliveries. Secretin responds to acid entering the duodenum and triggers bicarbonate release. Hook: secretin, for the sour, acidic stuff. Cholecystokinin, or C C K, responds to fat and protein and triggers the gallbladder to squeeze out bile and the pancreas to release enzymes. The rest of the small intestine, lined with villi and microvilli for huge surface area, absorbs nutrients. The large intestine mostly absorbs water.",
+            "Now the kidney. Its working unit is the nephron, and it handles blood in steps. First, filtration. At the glomerulus, a ball of capillaries, blood pressure pushes water and small solutes into Bowman's capsule. Cells and big proteins stay behind. Second, the proximal tubule reabsorbs most of the useful stuff: nearly all the glucose and amino acids, and much of the salt and water. Third, the loop of Henle builds a salty environment deep in the kidney. The descending limb lets water out. The ascending limb doesn't let water through, but it pumps salt out. That salty zone is what lets you make concentrated urine. Fourth, the distal tubule and collecting duct do the fine tuning.",
+            "Two hormones work here. A D H inserts water channels into the collecting duct, so water is pulled back into the body and urine becomes concentrated. Alcohol suppresses A D H, which is why drinking makes you urinate a lot. Aldosterone increases sodium reabsorption in the distal nephron, and water follows the sodium, which raises blood volume and blood pressure. Clinical hook: in uncontrolled diabetes, blood glucose gets so high that the proximal tubule's transporters are overwhelmed, and glucose spills into the urine.",
+            "So, the one thing to keep: secretin answers acid with bicarbonate, C C K answers fat with bile and enzymes. In the kidney: filter at the glomerulus, reabsorb most in the proximal tubule, build a salt gradient in the loop, and let A D H and aldosterone fine tune water and salt."
+          ],
+          "checks": [
+            {
+              "id": "lsn-3b-s3-q1",
+              "category": "3B",
+              "topic": "Digestive System",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Acid entering the duodenum triggers which hormone to release pancreatic bicarbonate?",
+              "options": {
+                "A": "Gastrin",
+                "B": "Insulin",
+                "C": "Cholecystokinin",
+                "D": "Secretin"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Gastrin acts on the stomach to boost acid secretion, not pancreatic bicarbonate.",
+                "B": "Insulin regulates blood sugar, not digestive secretions.",
+                "C": "C C K responds mainly to fat and protein, triggering bile and enzyme release.",
+                "D": "Correct. Secretin responds to acid and tells the pancreas to release bicarbonate to neutralize it."
+              }
+            },
+            {
+              "id": "lsn-3b-s3-q2",
+              "category": "3B",
+              "topic": "Excretory System",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A person cannot make A D H. What kind of urine would you expect?",
+              "options": {
+                "A": "Large volumes of dilute urine",
+                "B": "Small volumes of concentrated urine",
+                "C": "Urine full of glucose",
+                "D": "Urine containing red blood cells"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Without A D H, the collecting duct can't reabsorb water, so lots of dilute urine is produced.",
+                "B": "Concentrated urine requires A D H to pull water back.",
+                "C": "Glucose in urine points to very high blood sugar, not missing A D H.",
+                "D": "Blood in urine suggests damage to the filter or urinary tract, not A D H loss."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Muscle, bone, and skin",
+          "paragraphs": [
+            "Your legs are doing a lot of work right now. Let's finish with muscle, bone, and skin.",
+            "There are three types of muscle. Skeletal muscle is striped, or striated, under voluntary control, and each long cell has many nuclei. Cardiac muscle is also striated, but involuntary, and its cells are linked by intercalated discs containing gap junctions, so the electrical signal spreads quickly and the heart beats as a unit. Smooth muscle has no stripes, is involuntary, and lines the gut, blood vessels, and airways.",
+            "Here's how skeletal muscle contracts. A muscle cell is packed with repeating units called sarcomeres. Inside each one, thin filaments of actin overlap thick filaments of myosin. When a motor neuron releases acetylcholine onto the muscle, the muscle membrane depolarizes, and the signal dives deep into the cell through T tubules. That causes the sarcoplasmic reticulum to release calcium. Calcium binds a protein called troponin. Troponin then shifts another protein, tropomyosin, off the binding sites on actin. Now myosin heads can grab actin and pull, which is the power stroke. Then A T P binds to the myosin head, which makes it let go, and splitting that A T P re-cocks the head for the next pull. This is the sliding filament model. The filaments don't shorten; they slide past each other. Clinical hook: after death, A T P runs out, myosin heads can't release, and the muscles lock. That's rigor mortis.",
+            "Now bone. Bone is living tissue, constantly being remodeled. Osteoblasts build new bone. Osteoclasts break it down, releasing calcium into the blood. Hook: blasts build, clasts carve. Parathyroid hormone raises blood calcium partly by ramping up bone breakdown. Calcitonin does the reverse, lowering blood calcium. A few connections to know: ligaments connect bone to bone, tendons connect muscle to bone, and cartilage, which cushions joints, has no blood supply, so it heals slowly.",
+            "Finally, the skin, your largest organ. The outer layer is the epidermis, made mostly of keratin-producing cells, with melanocytes that make pigment. It has no blood vessels. Beneath it is the dermis, with blood vessels, sweat glands, hair follicles, and touch receptors. Below that, the hypodermis stores fat and insulates. Skin is also a thermostat. Right now, as you heat up, you're sweating and the blood vessels in your skin are widening to shed heat. In the cold, those vessels narrow to save heat, and you shiver.",
+            "So, the one thing to keep: calcium binds troponin, tropomyosin moves aside, myosin pulls actin, and A T P is needed to let go. Osteoblasts build, osteoclasts carve. And skin cools you by sweating and widening its blood vessels."
+          ],
+          "checks": [
+            {
+              "id": "lsn-3b-s4-q1",
+              "category": "3B",
+              "topic": "Specialized Cell: Muscle Cell",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "In skeletal muscle, calcium starts contraction by binding to which protein?",
+              "options": {
+                "A": "Myosin",
+                "B": "Actin",
+                "C": "Troponin",
+                "D": "Tropomyosin"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Myosin binds actin and A T P, but calcium doesn't bind it to start skeletal contraction.",
+                "B": "Actin is the track myosin pulls on; calcium doesn't bind it directly.",
+                "C": "Correct. Calcium binds troponin, which shifts tropomyosin and exposes binding sites on actin.",
+                "D": "Tropomyosin is moved aside as a result; calcium binds troponin, not tropomyosin."
+              }
+            },
+            {
+              "id": "lsn-3b-s4-q2",
+              "category": "3B",
+              "topic": "Skeletal System",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Which cell breaks down bone and releases calcium into the blood?",
+              "options": {
+                "A": "Osteoblast",
+                "B": "Osteoclast",
+                "C": "Chondrocyte",
+                "D": "Fibroblast"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Osteoblasts build bone; blasts build.",
+                "B": "Correct. Osteoclasts carve away bone matrix, releasing calcium into the blood.",
+                "C": "Chondrocytes maintain cartilage, not bone.",
+                "D": "Fibroblasts make collagen in connective tissue; they don't break down bone."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -30,6 +30,9 @@ Build the ultimate by-section MCAT practice question-and-answer tool so Rayne ca
 5. Science sections: passage-based and discrete questions for Bio/Biochem, Chem/Phys and Psych/Soc mapped to every topic in `content/outline.json`, with per-topic mastery and adaptive selection. **Built. Every one of the 150 topics has at least one question (251 questions total).**
 6. Later: spaced-repetition flashcards for Bio/Biochem, Chem/Phys, Psych/Soc. *Not started.*
 7. Optional: daily streak + "read one long article a day" habit. **Built.**
+8. Voice interaction (requested by Rayne): **Built.** Run mode (spoken lessons while running, spoken quiz while walking, repeating for a chosen time) and a voice tutor. Usable from her phone's home screen via the claude.ai link.
+
+Rayne also shared a Drive folder of Kaplan review books (Biology, Gen Chem, Orgo, Physics and Math, Behavioral Sciences). The plan names the matching book for each content category; no Kaplan content is in the app.
 
 ## Constraints
 

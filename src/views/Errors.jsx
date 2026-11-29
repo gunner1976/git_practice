@@ -4,7 +4,7 @@ import { SECTIONS, SECTION_NAMES } from '../lib/bank-core.mjs';
 import { errorRetest } from '../lib/select.mjs';
 import { QuestionReview } from './Review.jsx';
 
-export default function Errors({ derived, bank, start }) {
+export default function Errors({ derived, bank, start, go }) {
   const [section, setSection] = useState('ALL');
   const [open, setOpen] = useState(null);
   const items = derived.errorLog.filter((e) => bank.questions[e.qid] && (section === 'ALL' || bank.questions[e.qid].section === section));
@@ -35,7 +35,7 @@ export default function Errors({ derived, bank, start }) {
               <span className="err-stem">{q.stem}</span>
               {derived.notes[q.id] && <span className="small note-preview">📝 {derived.notes[q.id]}</span>}
             </button>
-            {isOpen && <QuestionReview q={q} bank={bank} chosen={lastAnswer(q.id)?.chosen} note={derived.notes[q.id]} />}
+            {isOpen && <QuestionReview q={q} bank={bank} chosen={lastAnswer(q.id)?.chosen} note={derived.notes[q.id]} go={go} />}
           </Card>
         );
       })}

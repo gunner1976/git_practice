@@ -5,7 +5,7 @@ import { masteryKeys } from '../lib/bank-core.mjs';
 import { topicDrill } from '../lib/select.mjs';
 
 // One question with her answer, the key, and every explanation.
-export function QuestionReview({ q, bank, chosen, seconds, note, showPassage = false, index }) {
+export function QuestionReview({ q, bank, chosen, seconds, note, showPassage = false, index, go }) {
   const [openPassage, setOpenPassage] = useState(showPassage);
   const [draft, setDraft] = useState(note ?? '');
   const passage = q.passageId ? bank.passages[q.passageId] : null;
@@ -36,6 +36,7 @@ export function QuestionReview({ q, bank, chosen, seconds, note, showPassage = f
           </li>
         ))}
       </ul>
+      {go && <button className="btn small ask-tutor" onClick={() => go('tutor', q.id)}>Ask the tutor about this</button>}
       <label className="note">
         <span>Why I missed it / what to remember</span>
         <textarea value={draft} rows={2} onChange={(e) => setDraft(e.target.value)} onBlur={() => draft !== (note ?? '') && addEvent('note', { qid: q.id, text: draft })} placeholder="e.g. picked an answer that was true but didn't answer the question" />
@@ -98,7 +99,7 @@ export default function Review({ derived, bank, sessionId, go, start }) {
       </div>
       {shown.length === 0 && <Empty>Nothing here.</Empty>}
       {shown.map((id) => (
-        <QuestionReview key={id} q={bank.questions[id]} bank={bank} chosen={byQ[id]?.chosen} seconds={byQ[id]?.seconds} note={derived.notes[id]} index={session.qids.indexOf(id) + 1} />
+        <QuestionReview key={id} q={bank.questions[id]} bank={bank} chosen={byQ[id]?.chosen} seconds={byQ[id]?.seconds} note={derived.notes[id]} index={session.qids.indexOf(id) + 1} go={go} />
       ))}
     </div>
   );

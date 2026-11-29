@@ -1,0 +1,886 @@
+{
+  "section": "BB",
+  "lessons": [
+    {
+      "id": "L-1A",
+      "category": "1A",
+      "title": "Amino acids, proteins, and enzymes",
+      "segments": [
+        {
+          "title": "The twenty building blocks",
+          "paragraphs": [
+            "Let's start with the bricks. Every protein in your body, from the keratin in your hair to the hemoglobin carrying oxygen to your legs right now, is a chain of amino acids. And every amino acid is built around the same core. Picture a central carbon, called the alpha carbon, holding four things. One, an amino group. Two, a carboxylic acid group. Three, a single hydrogen. And four, a side chain, often called the R group. The first three are the same in every amino acid. The side chain is the personality. It is the only part that changes, and it decides how that amino acid behaves.",
+            "Because the alpha carbon usually holds four different groups, it is a chiral center. There is one famous exception: glycine. Its side chain is just another hydrogen, so it has two identical groups and is not chiral. The amino acids in human proteins are all the L form. Most of them are S in the R and S naming system, with cysteine as the classic oddball that comes out R, because its sulfur changes the priority ranking.",
+            "Now, the side chains sort into three families. First, the nonpolar, hydrophobic ones, like alanine, valine, leucine, isoleucine, methionine, phenylalanine, and tryptophan. They avoid water and tend to hide in the core of a folded protein. Second, the polar but uncharged ones, like serine, threonine, asparagine, and glutamine. They are happy on the surface, forming hydrogen bonds with water. Third, the charged ones. The acidic pair, aspartate and glutamate, carry a negative charge at body pH. Notice they both end in the sound \"ate,\" like the names of negative ions. The basic trio, lysine, arginine, and histidine, carry positive charge. Histidine is special: its side chain has a p K a near six, close to body pH, so it can grab or release a proton easily. That makes it a favorite in enzyme active sites.",
+            "Here is the acid and base rule that unlocks most charge questions. If the pH is below a group's p K a, that group keeps its proton. If the pH is above the p K a, the proton is gone. So in strong acid, an amino acid is fully protonated and carries a net positive charge. In strong base, it carries a net negative charge. In between, it exists as a zwitterion, with a positive amino group and a negative carboxylate at the same time. The pH where the net charge is exactly zero is the isoelectric point. For a simple amino acid, it is the average of the two p K a values, roughly two for the carboxyl group and nine or ten for the amino group, giving about six. Finally, amino acids link through peptide bonds, formed by a condensation reaction that releases water, and broken by hydrolysis, which adds water back. So, the one thing to keep: the side chain sets the personality, and pH relative to p K a sets the charge."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1a-s1-q1",
+              "category": "1A",
+              "topic": "Amino Acids",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Which amino acid lacks a chiral alpha carbon?",
+              "options": {
+                "A": "Glycine",
+                "B": "Alanine",
+                "C": "Cysteine",
+                "D": "Histidine"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Glycine's side chain is a hydrogen, so its alpha carbon holds two identical groups and is not chiral.",
+                "B": "Alanine has a methyl side chain, so its alpha carbon holds four different groups and is chiral.",
+                "C": "Cysteine is chiral. It is notable for being R instead of S, not for lacking chirality.",
+                "D": "Histidine is chiral. It is notable for its side chain p K a near six."
+              }
+            },
+            {
+              "id": "lsn-1a-s1-q2",
+              "category": "1A",
+              "topic": "Amino Acids",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "An amino acid sits in a solution whose pH is below all of its p K a values. What is its net charge?",
+              "options": {
+                "A": "Negative",
+                "B": "Zero, as a zwitterion",
+                "C": "Positive",
+                "D": "It depends only on the side chain"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "A net negative charge happens at high pH, above the p K a values, when protons have been removed.",
+                "B": "The zwitterion dominates between the two p K a values, not below all of them.",
+                "C": "Correct. Below every p K a, every group keeps its proton, so the amino group is positive and the carboxyl is neutral, giving a net positive charge.",
+                "D": "The backbone groups matter too. Below all p K a values, the protonated amino group alone makes the molecule positive."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Folding: from chain to shape",
+          "paragraphs": [
+            "A chain of amino acids is not useful until it folds. Biologists describe folding in four levels, and here is a way to remember them in order: Sequence, Spirals, Shape, Squad. Let's walk through each one.",
+            "Level one, primary structure, is the sequence: the order of amino acids, held together by covalent peptide bonds. Everything else follows from it. Level two, secondary structure, is the spirals and sheets. The alpha helix is a coil, and the beta pleated sheet is strands lying side by side. The key fact for the exam: secondary structure is held by hydrogen bonds between backbone atoms, the carbonyl oxygen of one residue and the amide hydrogen of another. Side chains are not involved. One amino acid disrupts helices: proline. Its side chain loops back and bonds to its own backbone nitrogen, making it rigid and kinked, so it often shows up at turns.",
+            "Level three, tertiary structure, is the overall three dimensional shape of one chain. Here the side chains finally take the stage. Four interactions to know. First, the hydrophobic effect, which is the biggest driver. Nonpolar side chains cluster inside, away from water, and this is actually favored by entropy, because water molecules are freed from ordered cages around them. Second, hydrogen bonds between polar side chains. Third, salt bridges between positive and negative side chains. And fourth, disulfide bonds, which are covalent links between two cysteines. They are common in proteins secreted outside the cell, like antibodies and insulin. Level four, quaternary structure, is the squad: several separate chains working together, like hemoglobin's four subunits.",
+            "When heat, extreme pH, or chemicals like urea disrupt these interactions, a protein denatures. It loses its shape and its function. But notice what survives: the peptide bonds. Denaturation leaves primary structure intact.",
+            "Not every protein is an enzyme. Many have nonenzymatic jobs, and the exam likes these categories. Structural proteins give shape and strength: collagen in connective tissue, keratin in hair and skin, and the cytoskeleton's actin and tubulin. Motor proteins make movement: myosin pulls on actin in muscle, while kinesin and dynein walk along microtubules carrying cargo. Binding proteins hold onto things: hemoglobin binds oxygen, and antibodies bind specific antigens. Cell adhesion molecules stick cells together. Cadherins hold similar cells to each other and depend on calcium. Integrins anchor cells to the surrounding matrix. Selectins help white blood cells roll along blood vessel walls. Finally, receptors and channels in membranes pass signals and ions across. So, the one thing to keep: secondary structure is backbone hydrogen bonding, tertiary structure is side chain interactions led by the hydrophobic effect, and denaturing never breaks the sequence."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1a-s2-q1",
+              "category": "1A",
+              "topic": "Protein Structure",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Alpha helices and beta sheets are held together mainly by what?",
+              "options": {
+                "A": "Hydrogen bonds between backbone atoms",
+                "B": "Disulfide bonds between cysteines",
+                "C": "Salt bridges between side chains",
+                "D": "Peptide bonds alone"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Correct. Secondary structure comes from hydrogen bonds between backbone carbonyl oxygens and amide hydrogens.",
+                "B": "Disulfide bonds stabilize tertiary or quaternary structure, not the basic helix or sheet.",
+                "C": "Salt bridges involve charged side chains and help tertiary structure.",
+                "D": "Peptide bonds define primary structure, the sequence, not the folded helix or sheet."
+              }
+            },
+            {
+              "id": "lsn-1a-s2-q2",
+              "category": "1A",
+              "topic": "Nonenzymatic Protein Function",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Which protein holds similar cells together in a calcium dependent way?",
+              "options": {
+                "A": "Kinesin",
+                "B": "Collagen",
+                "C": "Cadherin",
+                "D": "Integrin"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Kinesin is a motor protein that carries cargo along microtubules.",
+                "B": "Collagen is a structural protein of connective tissue, not a cell to cell adhesion molecule.",
+                "C": "Correct. Cadherins link similar cells to one another, and they need calcium to work.",
+                "D": "Integrins mainly anchor cells to the extracellular matrix, not to similar neighboring cells."
+              }
+            }
+          ]
+        },
+        {
+          "title": "How enzymes speed things up",
+          "paragraphs": [
+            "Enzymes are biological catalysts, and the exam tests a few core ideas over and over. Here is the most important one. An enzyme lowers the activation energy of a reaction. That is the energy hill that molecules must climb to react. A lower hill means more molecules make it over each second, so the reaction goes faster. But an enzyme does not change delta G, the overall energy difference between reactants and products. It does not change the equilibrium constant, and it does not make an unfavorable reaction favorable. It speeds up the forward and reverse reactions equally, so equilibrium is reached sooner, but it is the same equilibrium. Think of it as a tunnel through a mountain: you arrive faster, but you end up at the same destination.",
+            "Enzymes work at an active site, a pocket shaped to fit the substrate. The older lock and key model imagined a perfect rigid fit. The more accurate induced fit model says the active site shifts shape as the substrate binds, hugging it and stabilizing the transition state. Many enzymes need helpers. Cofactors are inorganic helpers, usually metal ions like zinc or magnesium. Coenzymes are small organic helpers, many made from vitamins, like N A D plus from niacin. An enzyme without its helper is an apoenzyme, and with it, a holoenzyme.",
+            "Now kinetics. Imagine adding more and more substrate. At first the rate climbs steeply, because enzymes are sitting idle. Eventually every enzyme is busy, and the rate levels off at its maximum, called V max. The enzyme is saturated. The substrate concentration that gives half of V max is the Michaelis constant, K M. Here is the trick for remembering what K M means: it is an inverse measure of affinity. A low K M means the enzyme reaches half speed at a low substrate concentration, so it grabs its substrate tightly. A high K M means weak affinity. There is also k cat, the turnover number: how many substrate molecules one enzyme converts per second when it is saturated. And V max depends on how much enzyme you have. Double the enzyme, and you double V max, but K M stays the same, because affinity is a property of each enzyme molecule.",
+            "A clinical hook: enzymes also have an optimal temperature and pH. Most human enzymes work best near body temperature and near neutral pH, but pepsin in the stomach prefers a very acidic pH, around two. Too far from the optimum, and the enzyme denatures. So, the one thing to keep: enzymes change the speed, never the destination, and low K M means high affinity."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1a-s3-q1",
+              "category": "1A",
+              "topic": "Enzyme Structure and Function",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "What does an enzyme change about the reaction it catalyzes?",
+              "options": {
+                "A": "The equilibrium constant",
+                "B": "The activation energy",
+                "C": "The overall delta G",
+                "D": "Whether the reaction is spontaneous"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "The equilibrium constant is unchanged. Enzymes only help the system reach equilibrium faster.",
+                "B": "Correct. Enzymes lower the activation energy, which speeds up both directions of the reaction.",
+                "C": "Enzymes do not change delta G. The energy difference between reactants and products stays the same.",
+                "D": "Spontaneity depends on delta G, which an enzyme cannot alter."
+              }
+            },
+            {
+              "id": "lsn-1a-s3-q2",
+              "category": "1A",
+              "topic": "Enzyme Structure and Function",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Enzyme X has a lower K M than enzyme Y for the same substrate. What follows?",
+              "options": {
+                "A": "X has higher affinity for the substrate",
+                "B": "X has a higher V max",
+                "C": "X needs more substrate to reach half V max",
+                "D": "X must be present at higher concentration"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. A lower K M means half of V max is reached at less substrate, which means tighter binding.",
+                "B": "K M and V max are separate measures. A lower K M says nothing directly about maximum rate.",
+                "C": "This describes a higher K M, the opposite of what was given.",
+                "D": "Enzyme concentration affects V max, not K M, which reflects affinity."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Turning enzymes up and down",
+          "paragraphs": [
+            "Cells constantly adjust their enzymes, and so do drugs. Let's start with reversible inhibitors, because the exam loves comparing them. There are four types, and the key is to ask two questions: where does the inhibitor bind, and what happens to K M and V max?",
+            "First, competitive inhibitors. They look like the substrate and compete for the active site. If you flood the system with substrate, the substrate wins, so V max is unchanged. But you need more substrate to reach half speed, so the apparent K M goes up. Think of a game of musical chairs: add enough players of your own, and you'll win the seats. Second, noncompetitive inhibitors. They bind somewhere other than the active site, an allosteric site, and they bind the free enzyme and the enzyme substrate complex equally well. Adding substrate can't push them off, so V max goes down. But the enzymes that remain active have normal affinity, so K M is unchanged. Third, uncompetitive inhibitors. They bind only to the enzyme substrate complex, after the substrate is already in place. That locks substrate in, which lowers both V max and K M. Fourth, mixed inhibitors. They bind either form but prefer one. V max always drops, and K M can go up or down depending on which form they prefer.",
+            "Irreversible inhibitors are different: they permanently disable the enzyme, often with a covalent bond. Aspirin is the classic example. It permanently modifies cyclooxygenase, which is why one dose affects platelets for days, until new platelets are made.",
+            "Now the cell's own controls. Allosteric regulation means a molecule binds away from the active site and changes the enzyme's shape, turning it up or down. Many allosteric enzymes show cooperativity, where binding at one site makes binding at other sites easier, producing an S shaped rate curve instead of a smooth one. Feedback inhibition is a pathway's own end product shutting down an early enzyme, like a thermostat turning off the furnace. Covalent modification is another switch. Kinases add phosphate groups, and phosphatases take them off, flipping enzymes on or off within seconds. And finally, zymogens. Some enzymes are made as inactive precursors and activated by cutting. Digestive enzymes are the textbook case. Trypsinogen is made in the pancreas and only becomes active trypsin in the small intestine. That protects the pancreas from digesting itself.",
+            "So, the one thing to keep: competitive inhibition raises K M and leaves V max alone, noncompetitive inhibition lowers V max and leaves K M alone, and uncompetitive lowers both."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1a-s4-q1",
+              "category": "1A",
+              "topic": "Control of Enzyme Activity",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Adding a large excess of substrate overcomes which type of inhibition?",
+              "options": {
+                "A": "Uncompetitive",
+                "B": "Irreversible",
+                "C": "Competitive",
+                "D": "Noncompetitive"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Uncompetitive inhibitors bind the enzyme substrate complex, so more substrate does not remove them.",
+                "B": "Irreversible inhibitors permanently disable the enzyme, so substrate cannot rescue it.",
+                "C": "Correct. Competitive inhibitors fight for the active site, so enough substrate wins, and V max is restored.",
+                "D": "Noncompetitive inhibitors bind away from the active site, so extra substrate cannot displace them. V max stays lowered."
+              }
+            },
+            {
+              "id": "lsn-1a-s4-q2",
+              "category": "1A",
+              "topic": "Control of Enzyme Activity",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "An inhibitor lowers V max but leaves K M unchanged. Which type is it?",
+              "options": {
+                "A": "Noncompetitive",
+                "B": "Competitive",
+                "C": "Uncompetitive",
+                "D": "Mixed, with a preference for free enzyme"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Correct. A noncompetitive inhibitor binds free enzyme and complex equally, lowering V max without changing affinity.",
+                "B": "Competitive inhibition raises the apparent K M and leaves V max unchanged, the reverse pattern.",
+                "C": "Uncompetitive inhibition lowers both V max and K M.",
+                "D": "A mixed inhibitor that prefers free enzyme would raise K M as well as lower V max."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-1B",
+      "category": "1B",
+      "title": "From gene to protein",
+      "segments": [
+        {
+          "title": "DNA structure and copying it",
+          "paragraphs": [
+            "DNA and RNA are chains of nucleotides. Each nucleotide has three parts: a five carbon sugar, a phosphate group, and a nitrogen containing base. In DNA the sugar is deoxyribose, which is missing an oxygen at the two prime carbon. In RNA the sugar is ribose, which keeps that oxygen. The bases come in two shapes. Purines are the big ones with two rings: adenine and guanine. A handy memory line: pure as gold, for purines, A and G. Pyrimidines are the small single ring ones: cytosine, thymine, and in RNA, uracil. Think: you cut the pie, for cytosine, uracil, thymine, and pyrimidine.",
+            "In the double helix, a purine always pairs with a pyrimidine. A pairs with T using two hydrogen bonds, and G pairs with C using three. That third hydrogen bond matters: DNA rich in G and C holds together more tightly and needs a higher temperature to separate, or melt. The two strands run antiparallel, meaning one runs five prime to three prime and its partner runs the other way. The backbone is linked by phosphodiester bonds and carries a negative charge from its phosphates.",
+            "Now replication. DNA copies itself semiconservatively: each new double helix keeps one old strand and gains one new strand. Here is the crew, in order of action. Helicase unwinds the helix at the origin, creating a replication fork. Single strand binding proteins keep the separated strands from snapping back together. Topoisomerases, ahead of the fork, relieve the twisting strain, like untangling a phone cord. Then primase lays down a short R N A primer, because DNA polymerase cannot start from scratch. It can only add to an existing three prime end.",
+            "That leads to the most tested rule in replication. DNA polymerase builds new DNA only in the five prime to three prime direction, reading the template three prime to five prime. On one strand, called the leading strand, that direction follows the fork, so synthesis is smooth and continuous. On the other strand, the lagging strand, the polymerase must work backward in short pieces, called Okazaki fragments, each starting from its own primer. Later the primers are removed and replaced with DNA, and DNA ligase seals the gaps. Bacteria have a single origin on a circular chromosome, while eukaryotes use many origins on each linear chromosome. Linear chromosomes have one more problem: their ends shorten a little with every round. Repetitive caps called telomeres protect the important genes, and the enzyme telomerase can rebuild them. Telomerase is active in stem cells and, notably, in many cancer cells. So, the one thing to keep: polymerase only builds five prime to three prime, which forces one strand to be made in fragments."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1b-s1-q1",
+              "category": "1B",
+              "topic": "Nucleic Acid Structure and Function",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Which DNA molecule would need the highest temperature to separate its strands?",
+              "options": {
+                "A": "One rich in G and C pairs",
+                "B": "One rich in A and T pairs",
+                "C": "One with uracil in place of thymine",
+                "D": "One with equal amounts of all four bases"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Correct. G C pairs share three hydrogen bonds, so G C rich DNA holds together more tightly.",
+                "B": "A T pairs have only two hydrogen bonds, so A T rich DNA melts more easily.",
+                "C": "Uracil belongs in RNA and still pairs with adenine using two hydrogen bonds, so it adds no stability.",
+                "D": "An even mix has fewer G C pairs than a G C rich molecule, so it melts at a lower temperature."
+              }
+            },
+            {
+              "id": "lsn-1b-s1-q2",
+              "category": "1B",
+              "topic": "DNA Replication",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Why is the lagging strand made in short fragments?",
+              "options": {
+                "A": "Primase cannot work on the leading strand",
+                "B": "Ligase cuts the new strand into pieces",
+                "C": "Polymerase only builds five prime to three prime",
+                "D": "Helicase only unwinds short stretches"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Primase does prime the leading strand, just once at the start.",
+                "B": "Ligase joins fragments together. It does not cut DNA.",
+                "C": "Correct. Since polymerase adds only to a three prime end, the lagging strand must be built backward in pieces.",
+                "D": "Helicase unwinds continuously. The fragments come from the direction limit of polymerase."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Fixing errors and reading the code",
+          "paragraphs": [
+            "Copying billions of bases leaves room for mistakes, so cells have layers of repair. Let's go through four. First, proofreading. DNA polymerase itself checks each base it adds. If it makes a mismatch, it backs up and snips it out, using an activity that works three prime to five prime. Second, mismatch repair catches errors that slip past proofreading, right after replication. Inherited defects in mismatch repair genes cause Lynch syndrome, a condition with a high risk of colon cancer. Third, nucleotide excision repair handles bulky damage that distorts the helix, like thymine dimers caused by ultraviolet light. A whole stretch of the strand is cut out and rebuilt. People who lack this system have xeroderma pigmentosum, with extreme sun sensitivity and very high skin cancer risk. Fourth, base excision repair fixes a single damaged base, like a cytosine that has lost its amino group and turned into uracil. An enzyme pops out the faulty base, and the gap is filled. Remember: bulky lesion, cut out a stretch; single bad base, cut out a base.",
+            "Now the genetic code, the dictionary that converts R N A into protein. It is read in triplets called codons, three bases at a time. With four bases, that gives sixty four possible codons. Sixty one of them code for amino acids, and three are stop codons: U A A, U A G, and U G A. One way to remember them: you are away, you are gone, you go away. The start codon is A U G, which also codes for methionine.",
+            "The code has a few key features. It is degenerate, or redundant: most amino acids have more than one codon. The extra codons usually differ only in the third base, a flexibility called wobble. So a change in the third base is often harmless. The code is unambiguous: each codon means only one thing. And it is nearly universal across life, which is why bacteria can read a human gene.",
+            "That sets up mutations. A point mutation that changes a codon but not the amino acid is silent. One that swaps one amino acid for another is missense. Sickle cell disease is the classic case: a single base change puts valine where glutamate belongs in hemoglobin. One that creates an early stop codon is nonsense, usually producing a short, broken protein. And inserting or deleting bases in a number that is not a multiple of three causes a frameshift, scrambling every codon downstream. So, the one thing to keep: repair matches the damage, and wobble in the third base makes many point mutations silent."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1b-s2-q1",
+              "category": "1B",
+              "topic": "Repair of DNA",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Thymine dimers from ultraviolet light are mainly fixed by which system?",
+              "options": {
+                "A": "Nucleotide excision repair",
+                "B": "Base excision repair",
+                "C": "Mismatch repair",
+                "D": "Telomerase"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Nucleotide excision repair removes bulky, helix distorting lesions like thymine dimers.",
+                "B": "Base excision repair handles single damaged bases, such as uracil from deaminated cytosine.",
+                "C": "Mismatch repair fixes replication errors, not ultraviolet damage.",
+                "D": "Telomerase extends chromosome ends. It does not repair damage."
+              }
+            },
+            {
+              "id": "lsn-1b-s2-q2",
+              "category": "1B",
+              "topic": "Genetic Code",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A mutation swaps the third base of a codon, yet the protein is unchanged. Why?",
+              "options": {
+                "A": "It created a stop codon",
+                "B": "Wobble makes the code degenerate",
+                "C": "The code is unambiguous",
+                "D": "It caused a frameshift"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "A new stop codon would shorten the protein, which is a nonsense mutation.",
+                "B": "Correct. Many amino acids have several codons differing in the third base, so the change is silent.",
+                "C": "Unambiguous means each codon has one meaning. That does not explain why two codons share a meaning.",
+                "D": "A single base swap does not shift the frame, and a frameshift would change the protein."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Transcription and translation",
+          "paragraphs": [
+            "The central dogma is DNA to R N A to protein. Step one, transcription, copies a gene into R N A. R N A polymerase does this, and unlike DNA polymerase, it does not need a primer. It reads the template strand three prime to five prime and builds R N A five prime to three prime. The other DNA strand, the coding strand, matches the new R N A in sequence, except R N A uses uracil where DNA uses thymine. That gives you a quick trick: to predict an m R N A, just copy the coding strand and swap T for U.",
+            "In eukaryotes, R N A polymerase two makes messenger R N A, and it needs transcription factors to bind the promoter, often at a sequence called the TATA box. The first product is pre m R N A, and it gets three edits before it leaves the nucleus. First, a five prime cap, a modified guanine that protects the R N A and helps ribosomes find it. Second, a poly A tail at the three prime end, which slows breakdown. Third, splicing. Introns are cut out and exons are joined together by the spliceosome, built from small nuclear R N A and proteins. Remember: introns stay in the nucleus, exons exit. Alternative splicing lets one gene make several proteins by keeping different exons. Bacteria skip all of this; they can even translate R N A while it is still being made.",
+            "Step two, translation, happens on ribosomes. Bacterial ribosomes are called seventy S, with thirty S and fifty S subunits. Eukaryotic ribosomes are eighty S, with forty S and sixty S subunits. The numbers don't simply add, because they reflect how fast the particles settle in a centrifuge. Transfer R N A is the adapter. Each t R N A has an anticodon that pairs with a codon, and carries the matching amino acid. Here is a subtle point the exam likes: the real decoder is the enzyme that loads each t R N A, called aminoacyl t R N A synthetase. It attaches the correct amino acid using energy from A T P. If it loads the wrong one, the ribosome cannot tell.",
+            "The ribosome has three sites, in the order a t R N A passes through: A, P, and E. Think arrive, peptide, exit. A new t R N A arrives at the A site, the growing chain is held at the P site, and empty t R N A leaves from the E site. Translation starts at A U G with methionine, elongates one codon at a time, and ends when a stop codon reaches the A site and a release factor frees the chain. After that, many proteins are modified: folded, cut, or tagged with sugars or phosphates. So, the one thing to keep: the m R N A matches the coding strand, and the synthetase, not the ribosome, decides which amino acid matches which codon."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1b-s3-q1",
+              "category": "1B",
+              "topic": "Transcription",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A coding strand reads A T G C. What does the m R N A read?",
+              "options": {
+                "A": "T A C G",
+                "B": "A T G C",
+                "C": "A U G C",
+                "D": "U A C G"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "This is the template strand sequence, and R N A would not contain thymine.",
+                "B": "This keeps thymine, but R N A uses uracil instead.",
+                "C": "Correct. The m R N A matches the coding strand, with uracil replacing thymine.",
+                "D": "This is the complement of the coding strand, which would be the template sequence written with uracil."
+              }
+            },
+            {
+              "id": "lsn-1b-s3-q2",
+              "category": "1B",
+              "topic": "Translation",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Which molecule ensures each t R N A carries the correct amino acid?",
+              "options": {
+                "A": "Aminoacyl t R N A synthetase",
+                "B": "The ribosome's large subunit",
+                "C": "Release factor",
+                "D": "The spliceosome"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Correct. This enzyme matches each amino acid to its t R N A, using A T P. It is the true decoder.",
+                "B": "The large subunit forms peptide bonds but cannot check which amino acid a t R N A carries.",
+                "C": "Release factors end translation at stop codons.",
+                "D": "The spliceosome removes introns from pre m R N A in the nucleus."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Controlling genes and using DNA as a tool",
+          "paragraphs": [
+            "Every cell in your body has nearly the same DNA, yet a neuron and a liver cell look nothing alike. The difference is gene expression. Let's start with how eukaryotes package DNA. DNA wraps around groups of histone proteins, forming nucleosomes, like thread around spools. Tightly packed regions, called heterochromatin, are mostly silent. Loosely packed regions, called euchromatin, are open for transcription. Two chemical tags shift the balance. Histone acetylation loosens the packing and turns genes on. Here's a memory line: acetylation activates. DNA methylation, usually on cytosines, tends to silence genes. These are epigenetic changes: they alter expression without changing the sequence. Eukaryotes also use transcription factors, which bind promoters, and enhancers, which are DNA sequences that can boost transcription from far away, even thousands of bases off.",
+            "Bacteria use operons: groups of genes under one promoter, controlled by an on and off switch called an operator. The lac operon is the model. It makes enzymes to digest lactose, and it is inducible. Normally a repressor sits on the operator and blocks transcription. When lactose is present, a form of it binds the repressor and pulls it off. But there is a second condition. The operon is strongly transcribed only when glucose is low. Low glucose raises a signal molecule, cyclic A M P, which binds an activator protein called CAP and boosts transcription. So the logic is: lactose present and glucose absent, turn it on. The trp operon is the opposite type, repressible. It makes tryptophan, and when tryptophan is plentiful, it helps the repressor bind and shut the operon off. Why make something you already have?",
+            "Now biotechnology. Restriction enzymes cut DNA at specific short sequences, often leaving sticky ends that can pair with matching ends from another DNA. Ligase seals them, letting scientists insert a gene into a plasmid and grow it in bacteria. If you want bacteria to make a human protein, like insulin, you start with complementary DNA, made from mature m R N A by reverse transcriptase. Why? Because bacteria cannot splice, and complementary DNA has no introns. The polymerase chain reaction, P C R, copies a target sequence millions of times by cycling through heating to separate strands, cooling to let primers attach, and warming to let a heat stable polymerase extend them. To sort DNA by size, gel electrophoresis pulls the negatively charged DNA toward the positive end, and smaller pieces travel farther.",
+            "So, the one thing to keep: acetylation activates, the lac operon runs when lactose is present and glucose is absent, and complementary DNA has no introns."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1b-s4-q1",
+              "category": "1B",
+              "topic": "Control of Gene Expression in Prokaryotes",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Under which condition is the lac operon most strongly transcribed?",
+              "options": {
+                "A": "Glucose present, lactose absent",
+                "B": "Glucose absent, lactose present",
+                "C": "Glucose present, lactose present",
+                "D": "Glucose absent, lactose absent"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Without lactose the repressor stays bound, and glucose keeps the activator off too.",
+                "B": "Correct. Lactose removes the repressor, and low glucose raises cyclic A M P, activating CAP.",
+                "C": "With glucose present, cyclic A M P is low and CAP gives little boost, so transcription stays weak.",
+                "D": "Without lactose the repressor still blocks the operator, even though CAP is active."
+              }
+            },
+            {
+              "id": "lsn-1b-s4-q2",
+              "category": "1B",
+              "topic": "Recombinant DNA and Biotechnology",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Why use complementary DNA to make a human protein in bacteria?",
+              "options": {
+                "A": "It lacks introns, which bacteria cannot remove",
+                "B": "It contains the gene's natural promoter",
+                "C": "Bacteria cannot read human codons",
+                "D": "It has no sticky ends"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Complementary DNA comes from mature m R N A, so it has no introns, and bacteria cannot splice.",
+                "B": "Complementary DNA is copied from m R N A, so it does not include the promoter.",
+                "C": "The genetic code is nearly universal, so bacteria can read human codons.",
+                "D": "Sticky ends are added on purpose for cloning. That is not the reason for using complementary DNA."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-1C",
+      "category": "1C",
+      "title": "Heredity and evolution",
+      "segments": [
+        {
+          "title": "Proving DNA is the gene, and Mendel's laws",
+          "paragraphs": [
+            "How do we know genes are made of DNA? Three classic experiments built the case, and the exam likes to ask what each one showed. First, Griffith worked with two strains of pneumonia bacteria in mice. A smooth, coated strain was deadly, and a rough strain was harmless. Heat killed smooth bacteria were harmless too. But when he mixed heat killed smooth bacteria with live rough ones, the mice died, and living smooth bacteria were recovered. Something had transferred. He called it transformation. Second, Avery, MacLeod, and McCarty asked what that something was. They destroyed different molecules in the extract. Destroying protein or R N A did nothing, but destroying DNA blocked transformation. Third, Hershey and Chase used viruses that infect bacteria. They tagged protein coats with radioactive sulfur and DNA with radioactive phosphorus. Only the phosphorus entered the bacteria. So DNA, not protein, carries the instructions. A memory line: phosphorus pierces, sulfur stays outside.",
+            "Now Mendel, working with pea plants long before anyone knew about DNA. Some vocabulary first. A gene is a unit of heredity, and alleles are its different versions. If you carry two identical alleles, you are homozygous. If you carry two different ones, you are heterozygous. Your genotype is your allele combination, and your phenotype is the trait you show. A dominant allele shows up in the phenotype even with just one copy. A recessive allele only shows when you have two copies.",
+            "Mendel gave us two laws. The law of segregation says the two alleles of a gene separate when gametes form, so each egg or sperm gets just one. The law of independent assortment says alleles of different genes sort into gametes independently of each other, as long as the genes are on different chromosomes or far apart on the same one.",
+            "Let's do a cross by ear. Cross two heterozygotes, big A little a, with each other. Each parent sends big A half the time and little a half the time. One quarter of offspring will be big A big A, one half will be big A little a, and one quarter will be little a little a. That gives a genotype ratio of one to two to one. If big A is dominant, three quarters show the dominant trait, a three to one phenotype ratio. What if you have a plant with the dominant trait and you don't know whether it's big A big A or big A little a? Do a test cross: breed it with a homozygous recessive plant. If any offspring show the recessive trait, the mystery parent must be heterozygous. So, the one thing to keep: phosphorus entered, so DNA is the gene, and a cross between two heterozygotes gives three to one."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1c-s1-q1",
+              "category": "1C",
+              "topic": "Evidence That DNA Is Genetic Material",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "In the Hershey and Chase experiment, what entered the bacteria?",
+              "options": {
+                "A": "Both labels equally",
+                "B": "Phosphorus labeled DNA",
+                "C": "Sulfur labeled protein",
+                "D": "Neither label"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "The labels separated: one entered, one stayed outside. That was the whole point.",
+                "B": "Correct. Radioactive phosphorus, which tags DNA, entered the bacteria, showing DNA carries the instructions.",
+                "C": "The sulfur labeled protein coats stayed outside the bacteria.",
+                "D": "One label did enter, which is what identified the genetic material."
+              }
+            },
+            {
+              "id": "lsn-1c-s1-q2",
+              "category": "1C",
+              "topic": "Mendelian Concepts",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A dominant phenotype plant crossed with a homozygous recessive plant gives some recessive offspring. What is its genotype?",
+              "options": {
+                "A": "Heterozygous",
+                "B": "Homozygous dominant",
+                "C": "Homozygous recessive",
+                "D": "It cannot be determined"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Recessive offspring need a recessive allele from each parent, so the mystery parent must carry one.",
+                "B": "A homozygous dominant parent would pass a dominant allele to every offspring, so none would look recessive.",
+                "C": "A homozygous recessive plant would show the recessive phenotype, not the dominant one.",
+                "D": "A test cross is designed to determine this. Any recessive offspring prove heterozygosity."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Beyond Mendel: meiosis and variation",
+          "paragraphs": [
+            "Mendel's peas were tidy. Real genetics is messier, and the exam tests the mess. Start with dominance patterns. In incomplete dominance, a heterozygote shows a blend: cross red and white snapdragons, and you can get pink. In codominance, both alleles show fully and side by side. Human A B blood type is the model: both A and B markers appear on the red cell surface. Two more terms. Penetrance is the fraction of people with a genotype who show the trait at all. Expressivity is how strongly the trait shows in those who have it. A gene with incomplete penetrance can skip someone who carries it.",
+            "Now meiosis, the cell division that makes gametes and turns one diploid cell into four haploid cells. The key is to know what separates when. In meiosis one, homologous chromosomes, the matching pair from mom and dad, separate. This is the reductional division, since the chromosome number is cut in half. In meiosis two, sister chromatids separate, much like in mitosis. A memory line: one splits the couple, two splits the twins.",
+            "Meiosis generates variety in two main ways, both in meiosis one. First, crossing over. In prophase one, homologous chromosomes pair up tightly and swap segments, creating new combinations of alleles on the same chromosome. Second, independent assortment. In metaphase one, each homologous pair lines up with a random orientation, so which parent's chromosome goes to which cell is a coin flip for every pair. With twenty three pairs, that alone gives over eight million combinations, before crossing over even starts. Add random fertilization, and every child is unique.",
+            "When meiosis goes wrong, the most common error is nondisjunction: chromosomes fail to separate, so one gamete gets an extra copy and another gets none. Fertilizing a gamete with an extra chromosome twenty one gives trisomy twenty one, or Down syndrome. Its risk rises with maternal age. Other changes can rearrange chromosomes: deletions, duplications, inversions, and translocations, where a piece moves to a different chromosome.",
+            "Finally, mutation is the ultimate source of new alleles. Most new variety in a population comes from shuffling existing alleles through meiosis and sex, but only mutation creates truly new versions. Some mutations happen in body cells and are not inherited. Only those in the germ line, the cells that make eggs and sperm, are passed on. So, the one thing to keep: meiosis one splits homologs and generates variety through crossing over and independent assortment, while meiosis two splits sister chromatids."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1c-s2-q1",
+              "category": "1C",
+              "topic": "Meiosis and Other Factors Affecting Genetic Variability",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "When do homologous chromosomes separate?",
+              "options": {
+                "A": "Mitosis",
+                "B": "Fertilization",
+                "C": "Meiosis one",
+                "D": "Meiosis two"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Mitosis separates sister chromatids and never pairs homologs.",
+                "B": "Fertilization combines chromosomes from two gametes. It does not separate anything.",
+                "C": "Correct. Meiosis one is the reductional division that pulls homologs apart.",
+                "D": "Meiosis two separates sister chromatids, not homologous chromosomes."
+              }
+            },
+            {
+              "id": "lsn-1c-s2-q2",
+              "category": "1C",
+              "topic": "Mendelian Concepts",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A person with type A B blood shows both markers fully. What pattern is this?",
+              "options": {
+                "A": "Codominance",
+                "B": "Incomplete dominance",
+                "C": "Incomplete penetrance",
+                "D": "Simple recessive inheritance"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Correct. In codominance both alleles are fully expressed, like A and B markers together.",
+                "B": "Incomplete dominance gives a blended, intermediate phenotype, not both traits at full strength.",
+                "C": "Penetrance is about whether a genotype shows the trait at all, not about two alleles both showing.",
+                "D": "In recessive inheritance one allele hides the other, so both would not appear."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Reading pedigrees, maps, and populations",
+          "paragraphs": [
+            "This segment is about the tools geneticists use to analyze inheritance. Let's start with pedigrees, family trees that track a trait. You can't see one right now, so let's learn the patterns as rules. Autosomal recessive traits tend to skip generations: two unaffected carrier parents can have an affected child, and males and females are affected equally. Autosomal dominant traits appear in every generation, and an affected person usually has an affected parent. X linked recessive traits mostly affect males, because males have only one X. A key clue: there is no father to son transmission, since fathers pass a Y to their sons. Hemophilia and red green color blindness are classic examples.",
+            "Next, gene mapping. Genes close together on the same chromosome tend to be inherited together. We say they are linked, and they break Mendel's law of independent assortment. But crossing over can separate them. The farther apart two genes are, the more likely a crossover lands between them. So the recombination frequency, the percent of offspring with new combinations, works as a distance. One percent recombination equals one map unit, also called a centimorgan. And the maximum is fifty percent, which looks the same as genes on different chromosomes.",
+            "Now population genetics and the Hardy Weinberg principle. Imagine one gene with two alleles. Let p be the frequency of the dominant allele, and q the frequency of the recessive allele. Since there are only two, p plus q equals one. The genotype frequencies follow: p squared for homozygous dominant, two p q for heterozygotes, and q squared for homozygous recessive. And those three add up to one. Let's try one by ear. Suppose one in a hundred people show a recessive condition. That is q squared, so q is the square root of one hundredth, which is one tenth. Then p is nine tenths. Carriers are two times nine tenths times one tenth, which is eighteen hundredths, so eighteen percent. Notice how many more carriers there are than affected people.",
+            "Hardy Weinberg describes a population that is not evolving, and it holds only under five conditions. A large population, so there is no drift. Random mating. No mutation. No migration in or out. And no natural selection. Break any of these, and allele frequencies can change. That change is evolution. So, the one thing to keep: X linked recessive means mostly males and no father to son, one percent recombination is one map unit, and in Hardy Weinberg, start from q squared, the affected recessive group."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1c-s3-q1",
+              "category": "1C",
+              "topic": "Analytic Methods",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A trait affects mostly males and never passes from father to son. What is the likely pattern?",
+              "options": {
+                "A": "X linked recessive",
+                "B": "Autosomal dominant",
+                "C": "Autosomal recessive",
+                "D": "Y linked"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Males have one X, so they show X linked recessive traits more, and fathers pass a Y to sons.",
+                "B": "Autosomal dominant traits affect both sexes equally and can pass from father to son.",
+                "C": "Autosomal recessive traits affect males and females equally.",
+                "D": "Y linked traits pass only from father to son, the opposite of this pattern."
+              }
+            },
+            {
+              "id": "lsn-1c-s3-q2",
+              "category": "1C",
+              "topic": "Analytic Methods",
+              "skill": "S2",
+              "difficulty": 3,
+              "stem": "One in a hundred people has a recessive disorder. What is the frequency of the recessive allele?",
+              "options": {
+                "A": "Eighteen hundredths",
+                "B": "Nine tenths",
+                "C": "One tenth",
+                "D": "One hundredth"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Eighteen hundredths is two p q, the carrier frequency.",
+                "B": "Nine tenths is p, the dominant allele frequency.",
+                "C": "Correct. Q squared is one hundredth, so q is its square root, one tenth.",
+                "D": "One hundredth is q squared, the frequency of affected people, not the allele frequency."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Evolution: how populations change",
+          "paragraphs": [
+            "Evolution is a change in allele frequencies in a population over generations. Individuals don't evolve; populations do. The best known driver is natural selection. Its logic has three parts. One, individuals vary. Two, some of that variation is heritable. Three, some variants survive and reproduce better than others in their environment. Over time, the favorable alleles become more common. Here is the subtle part: fitness in biology means reproductive success, not strength or speed. A creature that lives a long time but has no offspring has a fitness of zero. A related idea, inclusive fitness, counts the success of relatives who share your genes, which helps explain why animals sometimes help their kin at a cost to themselves.",
+            "Selection comes in three shapes. Stabilizing selection favors the middle and trims both extremes. Human birth weight is the classic case: very small and very large babies historically had lower survival. Directional selection favors one extreme, shifting the whole population, like bacteria becoming resistant to an antibiotic. Disruptive selection favors both extremes over the middle, which can split a population in two.",
+            "Selection isn't the only force. Genetic drift is random change in allele frequencies, and it is strongest in small populations. Two special cases. A bottleneck happens when a disaster kills most of a population and the survivors carry only a random slice of the original variety. A founder effect happens when a small group starts a new population, so rare alleles they happened to carry can become common. That's why some isolated communities have high rates of particular inherited diseases. Gene flow, the movement of alleles between populations through migration, tends to make populations more similar.",
+            "How do new species arise? A species, in the biological sense, is a group that can interbreed and produce fertile offspring. Speciation needs reproductive isolation. Prezygotic barriers stop mating or fertilization in the first place: different habitats, different breeding seasons, different courtship behaviors, or parts that don't fit. Postzygotic barriers act after fertilization: the hybrid dies, or it survives but is sterile, like a mule from a horse and a donkey. Related species can diverge as they adapt to different environments, which is divergent evolution. Unrelated species can evolve similar features because they face similar challenges, like the wings of bats and insects, which is convergent evolution. Finally, the molecular clock idea uses the number of differences in DNA or protein sequences to estimate how long ago two species shared an ancestor. So, the one thing to keep: fitness means offspring, drift rules small populations, and a mule is sterile, which makes it a postzygotic barrier."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1c-s4-q1",
+              "category": "1C",
+              "topic": "Evolution",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "In evolutionary biology, what does fitness measure?",
+              "options": {
+                "A": "Reproductive success",
+                "B": "Physical strength",
+                "C": "Length of life",
+                "D": "Resistance to disease"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Correct. Fitness is the ability to pass genes to the next generation through surviving offspring.",
+                "B": "Strength only matters if it leads to more offspring. Fitness is about reproduction.",
+                "C": "A long life with no offspring gives zero fitness.",
+                "D": "Disease resistance can raise fitness, but fitness itself is measured in offspring."
+              }
+            },
+            {
+              "id": "lsn-1c-s4-q2",
+              "category": "1C",
+              "topic": "Evolution",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A few people settle an island, and a rare allele becomes common there. What explains this?",
+              "options": {
+                "A": "Stabilizing selection",
+                "B": "Founder effect",
+                "C": "Gene flow",
+                "D": "Postzygotic isolation"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Stabilizing selection favors average traits. It does not explain a random rare allele spreading.",
+                "B": "Correct. A small founding group carries a random sample of alleles, so a rare one can become common.",
+                "C": "Gene flow moves alleles between populations and tends to make them more alike.",
+                "D": "Postzygotic isolation is a barrier between species, such as sterile hybrids."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-1D",
+      "category": "1D",
+      "title": "Energy and metabolism",
+      "segments": [
+        {
+          "title": "Energy rules and the sugars",
+          "paragraphs": [
+            "Metabolism runs on a few energy rules, so let's set them up. The key quantity is delta G, the change in Gibbs free energy. A negative delta G means a reaction is spontaneous, or exergonic: it can proceed on its own and releases free energy. A positive delta G means it is nonspontaneous, or endergonic: it needs an energy input. Delta G equals delta H minus temperature times delta S, combining heat change and disorder change. One caution: spontaneous does not mean fast. Speed is about activation energy, which enzymes handle. Delta G only tells you direction.",
+            "How do cells drive uphill reactions? By coupling them to a strongly downhill one, usually A T P hydrolysis. Breaking A T P into A D P and phosphate releases roughly thirty kilojoules per mole under standard conditions. As long as the combined delta G is negative, the coupled pair goes. The other energy currency is electrons. Remember oil rig: oxidation is loss of electrons, reduction is gain. Fuel molecules get oxidized, and carriers like N A D plus and F A D pick up the electrons, becoming N A D H and F A D H two. Those reduced carriers deliver electrons later to make most of your A T P.",
+            "Now the fuel itself: carbohydrates. The simplest are monosaccharides. An aldose has an aldehyde group, and a ketose has a ketone group. Glucose is a six carbon aldose, and fructose is a six carbon ketose. Most natural sugars are the D form. In water, these sugars mostly curl into rings. When the ring closes, the carbon that used to be the carbonyl becomes a new chiral center, called the anomeric carbon, and it can point two ways, alpha or beta. That small difference turns out to matter a lot.",
+            "Sugars link through glycosidic bonds. Three disaccharides to know. Sucrose, table sugar, is glucose plus fructose. Lactose, milk sugar, is glucose plus galactose. People with lactose intolerance lack enough lactase to split it, so gut bacteria ferment it instead. Maltose is two glucoses. Then the big polymers. Starch in plants and glycogen in animals both store glucose using alpha linkages, with branches. Glycogen is more highly branched, which gives it many ends for quick release. Cellulose, the main structural polymer in plant cell walls, is also made of glucose, but with beta linkages. Humans lack an enzyme to break those beta bonds, which is why cellulose passes through as fiber. So, the one thing to keep: negative delta G means spontaneous but not necessarily fast, and the alpha versus beta linkage decides whether you can digest a glucose polymer."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1d-s1-q1",
+              "category": "1D",
+              "topic": "Principles of Bioenergetics",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A reaction has a negative delta G. What must be true?",
+              "options": {
+                "A": "It absorbs free energy",
+                "B": "It needs an enzyme to occur",
+                "C": "It is spontaneous",
+                "D": "It happens quickly"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Absorbing free energy describes an endergonic reaction, with positive delta G.",
+                "B": "Enzymes change rate, not whether a reaction is favorable.",
+                "C": "Correct. A negative delta G means the reaction is spontaneous, or exergonic, though it may still be slow.",
+                "D": "Delta G says nothing about speed. Rate depends on activation energy."
+              }
+            },
+            {
+              "id": "lsn-1d-s1-q2",
+              "category": "1D",
+              "topic": "Carbohydrates",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Starch and cellulose are both glucose polymers. Why can humans digest only starch?",
+              "options": {
+                "A": "Humans lack enzymes for beta glycosidic bonds",
+                "B": "Cellulose contains fructose",
+                "C": "Starch is unbranched",
+                "D": "Cellulose is a protein"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Correct. Cellulose uses beta linkages, and humans lack an enzyme to break them.",
+                "B": "Cellulose is made only of glucose. The difference is the linkage.",
+                "C": "Starch has both branched and unbranched forms. Branching is not why cellulose is indigestible.",
+                "D": "Cellulose is a carbohydrate, a polymer of glucose."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Glycolysis, making glucose, and the side road",
+          "paragraphs": [
+            "Glycolysis is the universal first step in burning glucose, and it happens in the cytoplasm, without needing oxygen. One glucose, with six carbons, is split into two pyruvates, each with three carbons. The net yield is two A T P and two N A D H. Three steps are essentially irreversible, and those are the control points. First, hexokinase, which traps glucose in the cell by adding a phosphate. Second, phosphofructokinase one, P F K one, the rate limiting step and the main control knob. Third, pyruvate kinase at the end.",
+            "P F K one listens to the cell's energy status. High A T P and high citrate say, we have plenty, so they inhibit it. High A M P says, energy is low, so it activates it. Fructose two six bisphosphate is a powerful activator too, especially in the liver after a meal. This is a general principle of metabolic regulation: pathways are controlled at their irreversible, committed steps, and they respond to signals of energy charge.",
+            "What happens to pyruvate without oxygen? Glycolysis needs a steady supply of N A D plus. Without oxygen, the cell regenerates it by converting pyruvate to lactate, using lactate dehydrogenase. That's what happens in sprinting muscles and in red blood cells, which have no mitochondria at all.",
+            "Gluconeogenesis builds new glucose, mainly in the liver, during fasting. It reuses the reversible steps of glycolysis but needs detours around the three irreversible ones. Instead of pyruvate kinase, pyruvate carboxylase in the mitochondria turns pyruvate into oxaloacetate, and P E P carboxykinase then makes P E P. Instead of P F K one, fructose one six bisphosphatase removes a phosphate. That is the rate limiting step of gluconeogenesis. Instead of hexokinase, glucose six phosphatase frees glucose so it can leave the cell. Here is a classic exam point: muscle lacks glucose six phosphatase. So muscle glycogen fuels only the muscle itself, while the liver can release glucose into the blood for the whole body.",
+            "Finally, the pentose phosphate pathway, a side road off glycolysis in the cytoplasm. It has two products. One is N A D P H, the reducing power for building fatty acids and for keeping glutathione active, which protects cells from oxidative damage. The other is ribose five phosphate, the sugar for nucleotides. The rate limiting enzyme is glucose six phosphate dehydrogenase. A clinical hook: people with a deficiency in this enzyme have red blood cells that can't make enough N A D P H, so oxidant stress, such as certain drugs or fava beans, can burst those cells, causing hemolytic anemia. So, the one thing to keep: P F K one controls glycolysis, muscle can't release glucose because it lacks glucose six phosphatase, and the pentose pathway makes N A D P H."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1d-s2-q1",
+              "category": "1D",
+              "topic": "Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Why can muscle glycogen not raise blood glucose?",
+              "options": {
+                "A": "Muscle glycogen has no branches",
+                "B": "Muscle lacks glucose six phosphatase",
+                "C": "Muscle lacks hexokinase",
+                "D": "Muscle lacks P F K one"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Muscle glycogen is branched. Structure is not the issue.",
+                "B": "Correct. Without this enzyme, muscle cannot remove the phosphate, so glucose stays trapped inside.",
+                "C": "Muscle has hexokinase. It traps glucose inside cells rather than releasing it.",
+                "D": "Muscle has P F K one and runs glycolysis actively."
+              }
+            },
+            {
+              "id": "lsn-1d-s2-q2",
+              "category": "1D",
+              "topic": "Principles of Metabolic Regulation",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A cell has high A M P and low A T P. What happens to P F K one?",
+              "options": {
+                "A": "It is activated",
+                "B": "It is inhibited",
+                "C": "It is unaffected",
+                "D": "It switches to gluconeogenesis"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. High A M P signals low energy and activates P F K one, speeding glycolysis.",
+                "B": "Inhibition comes from high A T P and citrate, signs of plenty.",
+                "C": "P F K one is a main control point and responds strongly to energy signals.",
+                "D": "P F K one is a glycolysis enzyme. The opposing step uses a different enzyme."
+              }
+            }
+          ]
+        },
+        {
+          "title": "The citric acid cycle and the power plant",
+          "paragraphs": [
+            "If there is oxygen, pyruvate enters the mitochondrial matrix. There, the pyruvate dehydrogenase complex removes one carbon as carbon dioxide, makes one N A D H, and turns what's left into acetyl co A, a two carbon unit. Acetyl co A is the hub of fuel metabolism, because sugars, fats, and many amino acids all feed into it.",
+            "Acetyl co A joins oxaloacetate to form citrate, and the citric acid cycle begins. Here is an original memory line for the intermediates, in order: Cats In Kitchens Steal Sausages From My Oven. Citrate, isocitrate, alpha ketoglutarate, succinyl co A, succinate, fumarate, malate, and oxaloacetate, which is ready to accept the next acetyl co A. Now, the yield per acetyl co A, which is worth memorizing: three N A D H, one F A D H two, one G T P, and two carbon dioxide. Since each glucose makes two acetyl co A, double those numbers per glucose. The cycle itself makes very little A T P directly. Its real job is loading electron carriers. The main control point is isocitrate dehydrogenase, inhibited when A T P and N A D H are high.",
+            "Now oxidative phosphorylation, where most of the A T P is made. The electron transport chain sits in the inner mitochondrial membrane. N A D H hands its electrons to complex one, and F A D H two enters at complex two, which skips complex one's proton pumping. Electrons flow down the chain, through complexes three and four, to the final acceptor, oxygen, which combines with protons to form water. That's why you breathe. As electrons flow, complexes one, three, and four pump protons out of the matrix into the space between the membranes. That builds a proton gradient, both a concentration difference and a charge difference.",
+            "Then comes chemiosmosis. Protons flow back into the matrix through A T P synthase, and that flow spins the enzyme like a water wheel, making A T P from A D P and phosphate. Each N A D H yields about two and a half A T P, and each F A D H two about one and a half. All told, one glucose yields roughly thirty to thirty two A T P. Two clinical hooks. Cyanide blocks complex four, so electrons can't reach oxygen, and A T P production stops. Uncouplers let protons leak back without passing through A T P synthase, so the energy becomes heat instead. Brown fat in newborns does this on purpose, with a protein called thermogenin, to stay warm. So, the one thing to keep: the cycle loads carriers, oxygen is the final electron acceptor, and the proton gradient drives A T P synthase."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1d-s3-q1",
+              "category": "1D",
+              "topic": "Citric Acid Cycle",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "How many N A D H does one turn of the citric acid cycle make?",
+              "options": {
+                "A": "Three",
+                "B": "One",
+                "C": "Two",
+                "D": "Ten"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Correct. Each acetyl co A yields three N A D H, plus one F A D H two, one G T P, and two carbon dioxide.",
+                "B": "One N A D H comes from the pyruvate dehydrogenase step, which happens before the cycle, not within it.",
+                "C": "Two is too few. The cycle has three steps that make N A D H.",
+                "D": "Ten is roughly the N A D H from a whole glucose, counting glycolysis, both pyruvates, and two turns."
+              }
+            },
+            {
+              "id": "lsn-1d-s3-q2",
+              "category": "1D",
+              "topic": "Oxidative Phosphorylation",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A drug lets protons leak across the inner membrane, bypassing A T P synthase. What happens?",
+              "options": {
+                "A": "A T P production rises",
+                "B": "N A D H builds up",
+                "C": "Energy is released as heat",
+                "D": "Oxygen use stops"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Protons bypass the synthase, so less A T P is made.",
+                "B": "The chain keeps oxidizing N A D H, often faster, so it does not pile up.",
+                "C": "Correct. An uncoupler dissipates the gradient, so energy becomes heat instead of A T P.",
+                "D": "Electron transport keeps running, and oxygen use typically rises, since the gradient never builds up."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Fats, proteins, and the hormones in charge",
+          "paragraphs": [
+            "Fat is your densest fuel, so let's see how it's burned. When you need energy, stored triglycerides are broken down by lipases in fat tissue, releasing fatty acids into the blood. Inside a cell, a fatty acid is activated by attaching coenzyme A. To get into the mitochondria, it rides the carnitine shuttle. Then beta oxidation chops it two carbons at a time. Each round makes one acetyl co A, one N A D H, and one F A D H two. That's why fats yield so much A T P.",
+            "During long fasting, the liver makes more acetyl co A than it can burn, and it turns the extra into ketone bodies. Muscle and, after a few days of starvation, the brain can use them as fuel. In untreated type one diabetes, ketone production can run out of control, making the blood dangerously acidic. That's diabetic ketoacidosis.",
+            "Fatty acid synthesis is the mirror image, and it's kept separate. It happens in the cytoplasm, not the mitochondria. It uses N A D P H from the pentose pathway. And its rate limiting enzyme, acetyl co A carboxylase, makes malonyl co A. Here's the elegant part: malonyl co A also blocks the carnitine shuttle, so a cell building fat doesn't burn it at the same time.",
+            "Proteins can be fuel too. First, the amino group comes off, usually by transamination, handing it to another molecule. The nitrogen ends up in the urea cycle, in the liver, and leaves in urine as urea. The leftover carbon skeletons are sorted two ways. Glucogenic amino acids can become glucose. Ketogenic ones can only become acetyl co A or ketone bodies. Leucine and lysine are the two purely ketogenic ones. Memory line: the L's are ketogenic.",
+            "Now the hormones in charge. Think of two states, fed and fasting. After a meal, insulin from the pancreas rules. It tells muscle and fat to take up glucose by moving GLUT four transporters to their surface. It promotes glycogen, fat, and protein building. Insulin is the storage hormone. During fasting, glucagon rises, acting mainly on the liver. It triggers glycogen breakdown and gluconeogenesis to keep blood glucose up, and promotes fat breakdown. Epinephrine, in fight or flight, acts fast, mobilizing glucose and fat. Cortisol, a stress hormone, acts more slowly, raising blood glucose partly by breaking down muscle protein for gluconeogenesis. One more distinction: the brain relies heavily on glucose and does not need insulin to take it up. So, the one thing to keep: insulin stores, glucagon releases, and malonyl co A keeps fat building and fat burning from running at the same time."
+          ],
+          "checks": [
+            {
+              "id": "lsn-1d-s4-q1",
+              "category": "1D",
+              "topic": "Metabolism of Fatty Acids and Proteins",
+              "skill": "S2",
+              "difficulty": 3,
+              "stem": "High malonyl co A in a liver cell has what effect?",
+              "options": {
+                "A": "It blocks fatty acids from entering mitochondria",
+                "B": "It speeds up beta oxidation",
+                "C": "It triggers ketone body formation",
+                "D": "It stops glycolysis"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Malonyl co A inhibits the carnitine shuttle, so fat being built isn't burned.",
+                "B": "Malonyl co A slows beta oxidation by blocking fatty acid entry into mitochondria.",
+                "C": "Ketone bodies form when fat burning is high, which malonyl co A opposes.",
+                "D": "Malonyl co A regulates fatty acid metabolism, not glycolysis."
+              }
+            },
+            {
+              "id": "lsn-1d-s4-q2",
+              "category": "1D",
+              "topic": "Hormonal Regulation and Integration of Metabolism",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Which hormone mainly raises blood glucose by acting on the liver during fasting?",
+              "options": {
+                "A": "Thyroid hormone",
+                "B": "Glucagon",
+                "C": "Insulin",
+                "D": "Aldosterone"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Thyroid hormone raises overall metabolic rate but is not the main fasting glucose hormone.",
+                "B": "Correct. Glucagon triggers liver glycogen breakdown and gluconeogenesis during fasting.",
+                "C": "Insulin lowers blood glucose by promoting uptake and storage after a meal.",
+                "D": "Aldosterone regulates sodium and water balance, not blood glucose."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

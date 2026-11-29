@@ -1,0 +1,808 @@
+{
+  "section": "PS",
+  "lessons": [
+    {
+      "id": "L-8A",
+      "category": "8A",
+      "title": "Who Am I? Self and Identity",
+      "segments": [
+        {
+          "title": "Self-concept, self-esteem, and social identity",
+          "paragraphs": [
+            "Let's start with a simple question. Who are you? If you answered out loud right now, you might say: I'm a runner. I'm a future doctor. I'm someone's sister. I'm kind of stubborn. That whole collection of beliefs about yourself is your self-concept. Self-concept is the answer to the question, who am I? It includes your traits, your roles, and the way you think you come across. Psychologists break it into smaller mental files called self-schemas. A self-schema is an organized belief about yourself in one area, like, I'm good at science, or, I'm not a morning person. Those files shape what you notice. If being athletic is one of your self-schemas, you'll notice the gym ad that someone else walks right past.",
+            "Inside that big self-concept are identities. An identity is one piece of who you are, tied to a role or a group. You might have a student identity, a religious identity, an ethnic identity, a gender identity. We all carry many identities at once, and different ones come forward in different settings. On a hospital volunteer shift, your future-clinician identity is front and center. At a family dinner, your identity as a son or daughter takes over. When an identity is rooted in a group you belong to, we call it a social identity. Social identity theory, from Henri Tajfel and John Turner, says part of our self-worth comes from our groups. That's why people feel personally proud when their team wins, or personally stung when their profession gets criticized.",
+            "Now, three terms students mix up constantly. Self-concept is description: who am I? Self-esteem is evaluation: how do I feel about who I am? It's your overall sense of worth. Self-efficacy is belief in your ability in a specific situation: can I do this particular task? Albert Bandura made self-efficacy famous. Picture a patient with diabetes. She might have high self-esteem, liking herself overall, but low self-efficacy for checking her blood sugar, because the meter confuses her. Teach her the meter, and her self-efficacy rises. Her self-esteem didn't need to change at all.",
+            "One more related idea: locus of control, from Julian Rotter. People with an internal locus of control believe their own actions shape their outcomes. People with an external locus believe luck, fate, or other people are in charge. A patient who says, if I walk every day, my blood pressure will come down, shows an internal locus. One who says, it's all genetics, nothing I do matters, shows an external locus.",
+            "So, the one thing to keep: self-concept is who you think you are. Self-esteem is how you feel about it. Self-efficacy is whether you believe you can do a specific task. And social identity is the part of you that comes from your groups."
+          ],
+          "checks": [
+            {
+              "id": "lsn-8a-s1-q1",
+              "category": "8A",
+              "topic": "Self-Concept, Self-Identity, and Social Identity",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A medical student likes herself overall, but doubts she can place an IV on her first try. What is low?",
+              "options": {
+                "A": "Her self-esteem",
+                "B": "Her self-efficacy",
+                "C": "Her self-concept",
+                "D": "Her social identity"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Not quite. Self-esteem is her overall sense of worth, and she likes herself overall, so it isn't low.",
+                "B": "Right. Self-efficacy is belief in your ability to do a specific task, here placing an IV.",
+                "C": "Self-concept is her whole set of beliefs about who she is. The doubt here is about one specific skill.",
+                "D": "Social identity comes from group membership. Nothing here is about her groups."
+              }
+            },
+            {
+              "id": "lsn-8a-s1-q2",
+              "category": "8A",
+              "topic": "Self-Concept, Self-Identity, and Social Identity",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "After his hospital's nurses win a national award, an orderly feels personal pride, though he played no part. What explains this?",
+              "options": {
+                "A": "Internal locus of control",
+                "B": "A self-schema about skill",
+                "C": "Self-efficacy",
+                "D": "Social identity"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Internal locus of control is believing your own actions shape outcomes. He didn't act at all here.",
+                "B": "A self-schema is a belief about your own traits. His pride comes from his group, not his own skill.",
+                "C": "Self-efficacy is confidence in doing a specific task. He isn't judging his own ability.",
+                "D": "Correct. Social identity theory says part of our self-worth comes from the groups we belong to, so a group win feels personal."
+              }
+            }
+          ]
+        },
+        {
+          "title": "How identity forms: Erikson, Kohlberg, Mead, and Cooley",
+          "paragraphs": [
+            "Identity isn't handed to us. It's built over time, through stages and through other people. Let's walk through four big names: Erikson, Kohlberg, Mead, and Cooley. Erik Erikson described eight psychosocial stages across the whole life span. Each stage is a conflict with two sides. Here they are in order. Infancy is trust versus mistrust: will my caregivers meet my needs? Toddlerhood is autonomy versus shame and doubt: can I do things myself? Preschool is initiative versus guilt: can I start plans and act on them? The school years bring industry versus inferiority: am I competent? Adolescence is identity versus role confusion: who am I, really? Young adulthood is intimacy versus isolation: can I form deep relationships? Middle adulthood is generativity versus stagnation: am I giving something to the next generation? And late adulthood is integrity versus despair: was my life meaningful?",
+            "A quick clinical picture. An eighty-year-old hospice patient tells stories for hours and says, I'd do it all again. That's integrity. A fifty-year-old who starts mentoring new nurses is working on generativity. A fifteen-year-old trying on different friend groups and styles is in identity versus role confusion.",
+            "Next, Lawrence Kohlberg, who studied moral reasoning. He described three levels. At the preconventional level, right and wrong are about consequences to me: avoid punishment, get rewards. At the conventional level, it's about approval and rules: be good in others' eyes, follow the law, keep order. At the postconventional level, it's about principles that can rise above the law, like social contracts and universal ethics. Kohlberg scored the reasoning, not the decision. Two people can make the same choice for very different reasons.",
+            "Now the sociologists. George Herbert Mead said the self develops through social interaction. He split the self into the I, the spontaneous, impulsive part, and the me, the part that has absorbed society's expectations. Children move from simple imitation, to the play stage, where they act out one role at a time, like pretending to be a doctor, to the game stage, where they juggle many roles at once, like knowing every position on a soccer team. Eventually they take in the generalized other: a sense of what society in general expects. Charles Horton Cooley gave us the looking-glass self. We imagine how we appear to others, imagine how they judge us, and then feel something about ourselves as a result. A teen whose coaches keep calling her a natural leader starts to see herself as one.",
+            "So, the one thing to keep: Erikson is about life-span conflicts. Kohlberg is about moral reasoning. Mead is about the I, the me, and the generalized other. And Cooley is about seeing yourself through other people's eyes."
+          ],
+          "checks": [
+            {
+              "id": "lsn-8a-s2-q1",
+              "category": "8A",
+              "topic": "Formation of Identity",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A fifty-year-old surgeon starts teaching residents because he wants to leave something behind. Which Erikson stage is this?",
+              "options": {
+                "A": "Generativity versus stagnation",
+                "B": "Integrity versus despair",
+                "C": "Intimacy versus isolation",
+                "D": "Industry versus inferiority"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Yes. Middle adulthood's task is generativity, contributing to the next generation, and mentoring is a classic example.",
+                "B": "Integrity versus despair is late adulthood, looking back on whether life was meaningful. He is actively giving, not reviewing.",
+                "C": "Intimacy versus isolation is young adulthood, forming close relationships. This is about guiding others.",
+                "D": "Industry versus inferiority is the school-age stage, about feeling competent. It doesn't fit a midlife mentor."
+              }
+            },
+            {
+              "id": "lsn-8a-s2-q2",
+              "category": "8A",
+              "topic": "Formation of Identity",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A boy says he won't cheat because the teacher might catch him and punish him. Which Kohlberg level fits?",
+              "options": {
+                "A": "Conventional",
+                "B": "Postconventional",
+                "C": "Preconventional",
+                "D": "Piaget's concrete operational stage"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Conventional reasoning is about approval and following rules for their own sake. His focus is just not getting punished.",
+                "B": "Postconventional reasoning appeals to principles above the law. Fear of punishment is the opposite.",
+                "C": "Correct. Preconventional reasoning is about consequences to yourself, like avoiding punishment.",
+                "D": "That's Piaget's theory of cognitive development, not Kohlberg's levels of moral reasoning."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-8B",
+      "category": "8B",
+      "title": "Social Thinking: Blame, Bias, and Stereotypes",
+      "segments": [
+        {
+          "title": "Person or situation? How we explain behavior",
+          "paragraphs": [
+            "Every day, you play detective. Someone cuts you off in traffic, and your brain instantly asks, why did they do that? Attribution theory is about how we answer that question. There are two broad kinds of answers. A dispositional attribution, also called internal, points to the person: their personality, character, or choices. A situational attribution, also called external, points to the circumstances: the environment, pressure, or luck. The driver who cut you off might be a jerk. That's dispositional. Or they might be rushing a sick child to the emergency room. That's situational.",
+            "Harold Kelley suggested we weigh three kinds of information, in what's called the covariation model. Consistency: does this person act this way every time in this situation? Distinctiveness: do they act this way only in this situation, or everywhere? Consensus: do other people act this way in the same situation? Here's the pattern. When consensus is low, distinctiveness is low, and consistency is high, we blame the person. If a coworker snaps at everyone, all the time, and nobody else does, it's probably him. When consensus and distinctiveness are both high, we lean toward the situation. If everyone snaps at the broken printer, it's the printer.",
+            "Now the biases, which are favorite test targets. The fundamental attribution error is our tendency to over-credit the person and underweight the situation when we judge others. A resident sees a patient miss three appointments and thinks, he just doesn't care about his health, without considering that the patient works two jobs and has no car. The actor-observer bias builds on that. When I'm the actor, I explain my own behavior by the situation. When I'm observing you, I explain yours by your disposition. I was late because of traffic. You were late because you're disorganized. The self-serving bias is about success and failure. We credit our wins to ourselves, and blame our losses on outside forces. I aced the exam because I'm smart. I failed because the questions were unfair.",
+            "Culture matters here too. People raised in more individualist cultures, like the United States, tend to show a stronger fundamental attribution error. People in more collectivist cultures pay more attention to context and social roles, so they make more situational attributions.",
+            "So, the one thing to keep: dispositional means it's about the person, situational means it's about the circumstances. The fundamental attribution error over-blames other people's character. Actor-observer bias flips depending on whether it's me or you. And self-serving bias protects my ego by owning success and disowning failure."
+          ],
+          "checks": [
+            {
+              "id": "lsn-8b-s1-q1",
+              "category": "8B",
+              "topic": "Attributing Behavior to Persons or Situations",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A nurse decides a patient skipped his medications because he's lazy, ignoring that he can't afford them. Which bias is this?",
+              "options": {
+                "A": "Self-serving bias",
+                "B": "Actor-observer bias",
+                "C": "Fundamental attribution error",
+                "D": "Halo effect"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Self-serving bias is about explaining your own successes and failures. She's judging someone else.",
+                "B": "Close, but actor-observer bias specifically contrasts how you explain yourself with how you explain others. Nothing here compares her own behavior.",
+                "C": "Right. She over-blames his character and ignores the situation, which is cost.",
+                "D": "The halo effect is letting one positive trait color your whole impression. This is about blaming disposition over situation."
+              }
+            },
+            {
+              "id": "lsn-8b-s1-q2",
+              "category": "8B",
+              "topic": "Attributing Behavior to Persons or Situations",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A student says she aced chemistry because she's gifted, but failed physics because the professor was terrible. Which bias?",
+              "options": {
+                "A": "Self-serving bias",
+                "B": "Actor-observer bias",
+                "C": "Fundamental attribution error",
+                "D": "Confirmation bias"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. She takes internal credit for success and blames failure on something external.",
+                "B": "Actor-observer bias compares explanations for yourself versus others. She's only explaining her own results.",
+                "C": "The fundamental attribution error is about judging other people. She's explaining herself.",
+                "D": "Confirmation bias is seeking evidence that supports what you already believe. That's not the pattern here."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Prejudice, stereotypes, and stereotype threat",
+          "paragraphs": [
+            "Let's untangle three words that sound alike but aren't. Think head, heart, and hands. A stereotype lives in the head. It's a belief, an oversimplified generalization about a group. Older adults are bad with technology. That's a stereotype. Prejudice lives in the heart. It's an attitude, usually a negative feeling about a group and its members, formed before you know the individual. Feeling irritated when an older patient walks in, before they've said a word, is prejudice. Discrimination lives in the hands. It's behavior: actually treating people differently because of their group. Rushing through the older patient's visit and skipping the explanation of the patient portal is discrimination. Head is stereotype, heart is prejudice, hands is discrimination.",
+            "Where does prejudice come from? Several forces feed it. Power, prestige, and class shape who gets labeled and who does the labeling, and groups with more power can turn their prejudices into rules. Competition for scarce resources, like jobs or housing, can sharpen hostility. And simple group membership matters. We tend to favor our in-group, the people we see as us, and see the out-group, them, as all alike. Another key term is ethnocentrism: judging other cultures by your own culture's standards and seeing yours as superior. Its opposite is cultural relativism: trying to understand a culture on its own terms. A clinician who dismisses a patient's traditional remedy as silly is being ethnocentric. One who asks what the remedy means to the patient, and checks it for safety, is practicing cultural relativism.",
+            "Now, the processes stereotypes set in motion. First, the self-fulfilling prophecy. An expectation leads to behavior that makes the expectation come true. If a teacher expects a student to struggle, gives her less attention, and she then does struggle, the prophecy fulfilled itself. Second, stereotype threat, studied by Claude Steele and Joshua Aronson. When people worry about confirming a negative stereotype about their group, that worry itself can drag down their performance. Remind test-takers of a stereotype about their group right before an exam, and scores can drop. Not because of ability, but because of the added anxiety. Third, stigma: a mark of social disgrace attached to a trait, like mental illness or a substance use disorder. Stigma can keep people from seeking care at all.",
+            "So, the one thing to keep: a stereotype is a belief in the head, prejudice is a feeling in the heart, and discrimination is an action of the hands. And stereotypes can change real outcomes through self-fulfilling prophecies and stereotype threat."
+          ],
+          "checks": [
+            {
+              "id": "lsn-8b-s2-q1",
+              "category": "8B",
+              "topic": "Prejudice and Bias",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A receptionist feels annoyed whenever patients with face tattoos arrive, but treats them exactly like everyone else. What is this?",
+              "options": {
+                "A": "Discrimination",
+                "B": "Ethnocentrism",
+                "C": "Stereotype threat",
+                "D": "Prejudice"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Discrimination is unequal behavior. She treats these patients exactly like everyone else.",
+                "B": "Ethnocentrism is judging other cultures by your own culture's standards. This is a personal negative feeling toward one group.",
+                "C": "Stereotype threat is the worry a member of a group feels about confirming a stereotype. It affects the target, not the receptionist.",
+                "D": "Yes. Prejudice is a negative feeling toward a group. Since she treats them the same, there's no discriminatory action."
+              }
+            },
+            {
+              "id": "lsn-8b-s2-q2",
+              "category": "8B",
+              "topic": "Processes Related to Stereotypes",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Women reminded of a gender stereotype about math score lower on a math test than women not reminded. What explains this?",
+              "options": {
+                "A": "Self-fulfilling prophecy",
+                "B": "Stereotype threat",
+                "C": "Stigma",
+                "D": "Actor-observer bias"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Close, but a self-fulfilling prophecy works through someone's expectations changing behavior over time. Here the reminder triggers the test-takers' own worry.",
+                "B": "Correct. The fear of confirming a negative group stereotype raises anxiety and lowers performance.",
+                "C": "Stigma is a mark of social disgrace attached to a trait. It doesn't describe this test effect.",
+                "D": "Actor-observer bias is about explaining your own behavior versus others'. It's unrelated to test performance."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-8C",
+      "category": "8C",
+      "title": "Social Interactions: Roles, Groups, and Performances",
+      "segments": [
+        {
+          "title": "The building blocks: status, roles, groups, and organizations",
+          "paragraphs": [
+            "Sociologists see social life as built from a few basic pieces. Let's start with status. A status is a position someone holds in society: doctor, patient, mother, teenager. Some statuses are ascribed, meaning you're given them without choosing, like your age or race. Others are achieved, meaning you earned or chose them, like becoming a nurse. A master status is the one that dominates how others see you, often drowning out everything else. For someone who uses a wheelchair, strangers may see the disability first and the person second. That's a master status at work.",
+            "Each status comes with a role: the behaviors expected of whoever holds that status. A physician is expected to be knowledgeable, calm, and caring. Now a pair the test loves. Role conflict is a clash between two different roles. A nurse who is also a parent gets called in for an extra shift on the night of her son's school play. Two statuses, competing demands. Role strain is tension within one role. That same nurse is expected to comfort each patient at length and also discharge them quickly. One role, pulling two ways. And role exit is the process of leaving a role, like retiring, and building a new identity afterward.",
+            "Next, groups. A group is two or more people who share an identity and interact. Cooley distinguished primary groups, small, intimate, lasting bonds like family and close friends, from secondary groups, which are larger, more impersonal, and focused on a goal, like coworkers on a project. A reference group is any group you use to measure yourself, even one you don't belong to, like a premed who compares her habits with medical students. Groups link into networks, the web of ties between people. Even weak ties, mere acquaintances, can be surprisingly useful for things like job leads.",
+            "Finally, organizations. Formal organizations are large groups built to reach specific goals efficiently, like hospitals and universities. Max Weber described the ideal bureaucracy: a clear hierarchy, written rules, a division of labor, impersonal treatment, and hiring based on qualifications. Bureaucracies are efficient but can become rigid. Robert Michels proposed the iron law of oligarchy: even democratic organizations tend to end up run by a small elite. And George Ritzer's idea of McDonaldization describes society adopting fast-food principles: efficiency, calculability, predictability, and control. Think of a clinic that squeezes every visit into a rigid ten-minute slot.",
+            "So, the one thing to keep: status is the position, and role is the expected behavior. Role conflict is two roles clashing. Role strain is one role pulling you two ways."
+          ],
+          "checks": [
+            {
+              "id": "lsn-8c-s1-q1",
+              "category": "8C",
+              "topic": "Elements of Social Interaction",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A resident is expected to see patients quickly and also to spend time teaching students. Which concept is this?",
+              "options": {
+                "A": "Role conflict",
+                "B": "Role strain",
+                "C": "Role exit",
+                "D": "Master status"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Role conflict is a clash between two different roles, like resident and parent. Here both pulls come from one role.",
+                "B": "Right. Both demands come from a single role, being a resident, so this is role strain.",
+                "C": "Role exit is leaving a role behind. The resident is still in the role.",
+                "D": "A master status dominates how others see someone. This is about competing demands within a role."
+              }
+            },
+            {
+              "id": "lsn-8c-s1-q2",
+              "category": "8C",
+              "topic": "Elements of Social Interaction",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Coworkers on a hospital committee meet monthly with one goal, cutting infection rates. What kind of group is this?",
+              "options": {
+                "A": "A primary group",
+                "B": "A reference group",
+                "C": "A secondary group",
+                "D": "An ascribed status"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Primary groups are small, intimate, and lasting, like family and close friends. A task committee isn't that.",
+                "B": "A reference group is one you compare yourself with. This group exists to do a job together.",
+                "C": "Correct. Secondary groups are larger, more impersonal, and organized around a goal.",
+                "D": "An ascribed status is a position you're born into, like age. It isn't a group at all."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Presenting yourself: emotions, impressions, and Goffman's stage",
+          "paragraphs": [
+            "Every social interaction involves a little performance. Let's start with emotion. Paul Ekman's research suggests a handful of basic emotions show up with similar facial expressions across cultures, such as happiness, sadness, fear, anger, surprise, and disgust. So a smile reads as happiness almost everywhere. But cultures differ in display rules: the unwritten norms about which emotions you may show, when, and how strongly. In some cultures, loud grief at a funeral is expected. In others, quiet restraint is the respectful norm. A clinician who reads a patient's calm as indifference may be missing a display rule.",
+            "Now, impression management. That's our effort to shape how others see us. Erving Goffman described it with a theater metaphor called the dramaturgical approach. Social life is a stage, and we are actors playing parts for an audience. Front stage is where the audience watches and we perform the expected role. Back stage is where we drop the act and relax. Picture a physician in the exam room: composed, reassuring, professional. That's front stage. In the staff break room, she rolls her eyes and complains about the coffee. That's back stage. Goffman also pointed to props, costumes, and settings. The white coat, the stethoscope, and the diplomas on the wall all support the performance of competence.",
+            "Impression management includes specific strategies. Self-disclosure is sharing personal information to build closeness. Ingratiation is using flattery or favors to win approval. Self-promotion is highlighting your strengths. Managing appearances, like dressing up for an interview, is another. People also differ in self-monitoring. High self-monitors adjust their behavior to fit each situation. Low self-monitors act about the same everywhere. Psychologists also contrast the authentic self, who you actually are, the ideal self, who you'd like to be, and the presented self, who you show to others.",
+            "Finally, communication itself. Verbal communication is words, spoken or written. Nonverbal communication includes tone of voice, facial expression, posture, gestures, eye contact, and personal space. Nonverbal cues often carry more emotional weight than words. A doctor who says, take your time, while glancing at the clock, sends a mixed message, and patients usually believe the glance.",
+            "So, the one thing to keep: basic facial expressions are largely universal, but display rules are cultural. And Goffman says we're all actors, performing on the front stage and relaxing back stage."
+          ],
+          "checks": [
+            {
+              "id": "lsn-8c-s2-q1",
+              "category": "8C",
+              "topic": "Self-Presentation and Interacting With Others",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "A pharmacist is cheerful with customers, then vents loudly to a coworker in the stockroom. In Goffman's terms, what is the stockroom?",
+              "options": {
+                "A": "Back stage",
+                "B": "Front stage",
+                "C": "A display rule",
+                "D": "A prop"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Yes. Back stage is where people drop their public performance and relax.",
+                "B": "Front stage is where the audience watches, like the counter with customers. The stockroom is the opposite.",
+                "C": "A display rule is a cultural norm about showing emotion. The stockroom is a setting, not a norm.",
+                "D": "Props are objects that support a performance, like a white coat. The stockroom is the place where the performance stops."
+              }
+            },
+            {
+              "id": "lsn-8c-s2-q2",
+              "category": "8C",
+              "topic": "Self-Presentation and Interacting With Others",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "In one culture, mourners wail openly. In another, mourners stay silent and composed. What best explains the difference?",
+              "options": {
+                "A": "Universal basic emotions",
+                "B": "Self-disclosure",
+                "C": "Ingratiation",
+                "D": "Display rules"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Universal basic emotions explain why grief looks similar across cultures. They don't explain differences in how openly it's shown.",
+                "B": "Self-disclosure is sharing personal information to build closeness. It doesn't explain cultural mourning norms.",
+                "C": "Ingratiation is using flattery or favors to win approval. It has nothing to do with mourning customs.",
+                "D": "Correct. Display rules are cultural norms about when and how strongly emotions are shown."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Social behavior and discrimination",
+          "paragraphs": [
+            "Now let's look at how we behave toward one another, and then at discrimination. Start with attraction. Why do we like the people we like? Three big factors. Proximity: we bond with people who are physically close, like the person in the next dorm room. Similarity: we're drawn to people who share our attitudes and interests. And the mere exposure effect: simply encountering someone or something repeatedly tends to make us like it more. Physical attractiveness matters too, and features like facial symmetry tend to be rated as attractive.",
+            "Aggression is behavior intended to cause harm. The amygdala helps detect threats and drive fear and anger, while the prefrontal cortex helps put the brakes on impulses. Higher testosterone is linked with more aggression. Environment matters too. Frustration, heat, crowding, and pain can all raise it.",
+            "Attachment is the deep emotional bond between an infant and a caregiver. Mary Ainsworth's Strange Situation, where a parent briefly leaves and returns, revealed several patterns. Securely attached infants are upset when the caregiver leaves and are comforted on return. Avoidant infants show little distress and ignore the caregiver on return. Ambivalent infants are very distressed and hard to soothe, both seeking and resisting comfort. Disorganized infants show confused, inconsistent behavior, a pattern often linked to abuse or a frightening caregiver. Altruism is helping others at a cost to yourself, without expecting a reward. And social support, the emotional and practical help we get from others, is strongly linked to better health and recovery.",
+            "Now, discrimination. Remember, discrimination is behavior: treating people unequally because of their group. Here's the key distinction. Individual discrimination is one person acting unfairly toward another. A landlord who refuses to rent to a family because of their ethnicity is committing individual discrimination. Institutional discrimination is built into the policies and practices of organizations and systems, and it can happen even when no one involved means any harm. Suppose a clinic offers appointments only during weekday business hours and requires a credit card on file. No one at the desk is hostile. But hourly workers and people without credit cards are systematically shut out. That's institutional discrimination.",
+            "Prejudice and discrimination don't always travel together. A person can hold prejudice but not act on it. And a person with no prejudice at all can still discriminate by following a biased policy.",
+            "So, the one thing to keep: proximity, similarity, and mere exposure drive attraction. And individual discrimination is one person's act, while institutional discrimination lives in the rules and systems."
+          ],
+          "checks": [
+            {
+              "id": "lsn-8c-s3-q1",
+              "category": "8C",
+              "topic": "Social Behavior",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A toddler cries when her father leaves the room, then calms quickly when he returns. Which attachment style is this?",
+              "options": {
+                "A": "Avoidant",
+                "B": "Ambivalent",
+                "C": "Disorganized",
+                "D": "Secure"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Avoidant infants show little distress at separation and ignore the caregiver on return.",
+                "B": "Ambivalent infants are very distressed and hard to soothe, even when the caregiver returns.",
+                "C": "Disorganized infants show confused, inconsistent behavior. This toddler's response is clear and organized.",
+                "D": "Right. Secure infants are upset at separation and easily comforted on reunion."
+              }
+            },
+            {
+              "id": "lsn-8c-s3-q2",
+              "category": "8C",
+              "topic": "Discrimination",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A hospital program requires a permanent home address to enroll, which shuts out unhoused patients. What is this?",
+              "options": {
+                "A": "Institutional discrimination",
+                "B": "Individual discrimination",
+                "C": "Prejudice",
+                "D": "Stereotype threat"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. The unequal treatment is built into a policy, even if no one intends harm.",
+                "B": "Individual discrimination is one person treating another unfairly. Here the barrier is a rule, not a person's act.",
+                "C": "Prejudice is a negative attitude. This describes a policy that produces unequal treatment.",
+                "D": "Stereotype threat is the worry about confirming a stereotype. It doesn't describe an enrollment rule."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-9A",
+      "category": "9A",
+      "title": "Social Structure: Theories, Institutions, and Culture",
+      "segments": [
+        {
+          "title": "Three lenses: functionalism, conflict theory, and symbolic interactionism",
+          "paragraphs": [
+            "Sociologists look at the same society through different lenses, and each lens asks a different question. Let's take one example, a hospital emergency department, and look at it through each lens in turn.",
+            "First, functionalism. Functionalism sees society as a system of connected parts, like organs in a body, each working to keep the whole stable. Émile Durkheim is the founding figure, and Talcott Parsons and Robert Merton built on his work. The functionalist asks: what does this part do to keep society running? Merton added a useful distinction. Manifest functions are the intended, obvious results. Latent functions are the unintended ones. The manifest function of an emergency department is emergency care. A latent function is that it becomes a safety net for people with no regular doctor. Merton also described dysfunctions, when a part disrupts stability, like overcrowding that delays care for everyone. Parsons contributed the sick role: illness as a social role with rights, like being excused from work, and duties, like seeking help and trying to get well.",
+            "Second, conflict theory. Rooted in the work of Karl Marx, conflict theory sees society as an arena of inequality, where groups compete for scarce resources and those with power work to keep it. The conflict theorist asks: who benefits, and who loses? Looking at the emergency department, a conflict theorist notices that uninsured and low-income patients depend on it most, while wealthier patients get scheduled care from their own physicians. Feminist theory is often grouped with conflict approaches, with a focus on gender inequality.",
+            "Third, symbolic interactionism. This lens zooms down to face-to-face interactions and the meanings people give to symbols. George Herbert Mead laid the groundwork, and Herbert Blumer named the approach. The symbolic interactionist asks: what do things mean to the people involved, and how do they build that meaning together? In the emergency department, it might be how a patient interprets being sent back to the waiting room. Does that mean, I'm not sick enough? Or, they don't care about me?",
+            "A few other approaches are worth knowing. Social constructionism says many things we treat as natural, like money, race, or even what counts as a disease, are created and maintained by shared agreement. Rational choice theory says people weigh costs and benefits to maximize their rewards. Exchange theory applies that to relationships: we stay in relationships that give us more than they cost.",
+            "So, the one thing to keep: functionalism asks how the parts keep society stable. Conflict theory asks who holds power and who loses out. And symbolic interactionism asks what things mean to people in everyday interactions."
+          ],
+          "checks": [
+            {
+              "id": "lsn-9a-s1-q1",
+              "category": "9A",
+              "topic": "Theoretical Approaches",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "A researcher studies how patients interpret a doctor's long silence after a test result. Which perspective is this?",
+              "options": {
+                "A": "Functionalism",
+                "B": "Conflict theory",
+                "C": "Symbolic interactionism",
+                "D": "Rational choice theory"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Functionalism looks at how large parts of society keep the whole stable, not at personal interpretations.",
+                "B": "Conflict theory focuses on power and inequality between groups. This study is about meaning in one interaction.",
+                "C": "Yes. Symbolic interactionism focuses on small-scale interactions and the meanings people assign to them.",
+                "D": "Rational choice theory is about weighing costs and benefits. This is about how people interpret a symbol."
+              }
+            },
+            {
+              "id": "lsn-9a-s1-q2",
+              "category": "9A",
+              "topic": "Theoretical Approaches",
+              "skill": "S2",
+              "difficulty": 3,
+              "stem": "A hospital cafeteria, built to feed staff, becomes a place where patients' families comfort each other. What does this illustrate?",
+              "options": {
+                "A": "A manifest function",
+                "B": "A latent function",
+                "C": "A dysfunction",
+                "D": "The sick role"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "The manifest function is the intended purpose, feeding staff. Family comfort was unplanned.",
+                "B": "Correct. A latent function is an unintended consequence, and family support wasn't the cafeteria's purpose.",
+                "C": "A dysfunction disrupts stability. This unintended result is helpful, not harmful.",
+                "D": "The sick role is Parsons's idea about the rights and duties of ill people. It doesn't describe the cafeteria."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Social institutions and culture",
+          "paragraphs": [
+            "Social institutions are the stable, organized systems a society uses to meet its basic needs. The big ones are family, education, religion, government and the economy, and health and medicine. Let's touch each one briefly.",
+            "Family organizes kinship, child rearing, and support, and its forms vary widely, from nuclear families to multigenerational households. In education, two ideas stand out. The hidden curriculum is the set of unspoken lessons schools teach, like punctuality, obedience, and competition. And teacher expectancy is the self-fulfilling prophecy in the classroom: students tend to rise or fall to meet their teachers' expectations. In religion, sociologists study secularization, the decline of religion's influence in public life, and fundamentalism, a push to return to strict, traditional beliefs. In government, Max Weber described three types of authority. Traditional authority rests on custom, like a hereditary monarch. Charismatic authority rests on extraordinary personal appeal, like a revolutionary leader. Rational-legal authority rests on rules and offices, like an elected official whose power comes from the position. In health and medicine, a key term is medicalization: redefining ordinary life experiences as medical problems, like treating normal grief after a loss as a disorder.",
+            "Now, culture. Culture is a group's shared way of life, and sociologists split it in two. Material culture is the physical stuff: objects, tools, buildings, clothing. Think stethoscopes, smartphones, a temple. Nonmaterial culture, also called symbolic culture, is the ideas: values, beliefs, norms, symbols, and language. A value is a broad ideal about what's good, like independence or family loyalty. A norm is a specific rule for behavior, like covering your mouth when you cough.",
+            "A few more terms. Cultural lag happens when nonmaterial culture falls behind material change. Genetic testing raced ahead, and laws and ethics about genetic privacy took years to catch up. Culture shock is the disorientation you feel in an unfamiliar culture. Assimilation is when a minority group gradually adopts the dominant culture and becomes less distinct. Multiculturalism is when many cultures coexist and are valued. A subculture is a group with distinct practices inside a larger culture, like surgeons or skateboarders. A counterculture actively rejects the mainstream culture's values.",
+            "So, the one thing to keep: institutions are society's systems for meeting basic needs, and culture has two parts, material things and nonmaterial ideas. When the ideas lag behind the things, that's cultural lag."
+          ],
+          "checks": [
+            {
+              "id": "lsn-9a-s2-q1",
+              "category": "9A",
+              "topic": "Social Institutions",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A leader gains a devoted following purely through magnetic personal appeal. Which type of authority did Weber call this?",
+              "options": {
+                "A": "Charismatic authority",
+                "B": "Traditional authority",
+                "C": "Rational-legal authority",
+                "D": "Bureaucratic authority"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Right. Charismatic authority rests on a leader's extraordinary personal qualities.",
+                "B": "Traditional authority rests on custom and inheritance, like a monarch. Here it's personal appeal.",
+                "C": "Rational-legal authority comes from rules and offices. This leader's power comes from personality.",
+                "D": "Bureaucracy runs on rules and offices, which is rational-legal. Weber's three types are traditional, charismatic, and rational-legal."
+              }
+            },
+            {
+              "id": "lsn-9a-s2-q2",
+              "category": "9A",
+              "topic": "Culture",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Smartphone health apps spread quickly, but privacy laws took years to catch up. Which concept is this?",
+              "options": {
+                "A": "Culture shock",
+                "B": "Cultural lag",
+                "C": "Assimilation",
+                "D": "Counterculture"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Culture shock is a person's disorientation in an unfamiliar culture. This is about society's rules trailing technology.",
+                "B": "Correct. Cultural lag is when norms, laws, and values trail behind new material technology.",
+                "C": "Assimilation is a minority group adopting the dominant culture. It doesn't describe laws catching up to technology.",
+                "D": "A counterculture rejects mainstream values. Nothing here involves rejecting the mainstream."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-9B",
+      "category": "9B",
+      "title": "Demographics: Who We Are and How Populations Change",
+      "segments": [
+        {
+          "title": "The structure of a population",
+          "paragraphs": [
+            "Demographics is the study of populations: their size, their makeup, and how they change. Let's look at the main characteristics sociologists use to describe a population: age, gender, race and ethnicity, immigration status, and sexual orientation.",
+            "First, age. Many societies are aging, meaning a growing share of people are older adults, because people live longer and have fewer children. That puts pressure on health care for chronic disease. Sociologists also talk about cohorts: groups of people who share a time-based experience, especially being born in the same period. A cohort that came of age during a pandemic may share attitudes about health shaped by that experience. Ageism is prejudice or discrimination based on age.",
+            "Second, sex and gender, which are not the same thing. Sex refers to biological characteristics, like chromosomes, hormones, and anatomy. Gender refers to the socially constructed roles, behaviors, and identities a culture links with being a man, a woman, or another gender. Gender identity is a person's internal sense of their own gender. Gender roles are a society's expectations, like the old assumption that women should be the family's caregivers. Gender segregation is the separation of men and women into different jobs or spaces. Nursing, for example, has long been mostly women, while surgery has long been mostly men.",
+            "Third, race and ethnicity, another key contrast. Race is a socially constructed category usually based on perceived physical traits, like skin color. It is not a clean biological division. There's more genetic variation within so-called racial groups than between them. Ethnicity is based on shared culture: language, ancestry, religion, and traditions. Two people of the same race can have very different ethnicities. Racialization is the process by which a group comes to be seen and treated as a race. And racial formation theory, from Michael Omi and Howard Winant, describes how racial categories are created, changed, and sometimes dropped through social, economic, and political forces.",
+            "Fourth, immigration status. Immigrants' experiences vary with documentation, country of origin, language, and how long they've lived in their new country, and immigration patterns reshape a nation's population and culture over time. Fifth, sexual orientation, a person's pattern of romantic and sexual attraction. Sexual orientation is distinct from gender identity. One is about whom you're attracted to. The other is about who you are.",
+            "So, the one thing to keep: sex is biological, while gender is social. Race is based on perceived physical traits, while ethnicity is based on shared culture. And both race and gender are social constructions that still have very real effects on people's lives and health."
+          ],
+          "checks": [
+            {
+              "id": "lsn-9b-s1-q1",
+              "category": "9B",
+              "topic": "Demographic Structure of Society",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "Two patients have the same skin color but different languages, religions, and traditions. In what do they differ?",
+              "options": {
+                "A": "Race",
+                "B": "Cohort",
+                "C": "Gender identity",
+                "D": "Ethnicity"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Race is usually based on perceived physical traits like skin color, which they share.",
+                "B": "A cohort is a group sharing a time-based experience, like birth period. Nothing here is about timing.",
+                "C": "Gender identity is a person's internal sense of their gender. The differences described are cultural.",
+                "D": "Yes. Ethnicity is based on shared culture, like language, religion, and traditions."
+              }
+            },
+            {
+              "id": "lsn-9b-s1-q2",
+              "category": "9B",
+              "topic": "Demographic Structure of Society",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "People born in the early two-thousands share attitudes shaped by growing up with smartphones. What do they form?",
+              "options": {
+                "A": "An ethnic group",
+                "B": "A counterculture",
+                "C": "A cohort",
+                "D": "A reference group"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "An ethnic group shares culture, ancestry, or language. Here the link is the era they were born in.",
+                "B": "A counterculture actively rejects mainstream values. Sharing a birth period doesn't make a counterculture.",
+                "C": "Correct. A cohort is a group that shares a time-based experience, such as being born in the same period.",
+                "D": "A reference group is one you compare yourself with. This group is defined by birth period."
+              }
+            }
+          ]
+        },
+        {
+          "title": "How populations change",
+          "paragraphs": [
+            "Populations change through three basic forces: fertility, mortality, and migration. Fertility is the rate of births. Mortality is the rate of deaths. Migration is people moving from one place to another. To explain migration, sociologists use push factors and pull factors. Push factors drive people away from where they are: war, poverty, persecution, disaster. Pull factors draw people toward a new place: jobs, safety, family, better schools or health care. A doctor fleeing a country at war is pushed. A nurse moving abroad for a higher salary is pulled.",
+            "The demographic transition model describes how a population changes as a society industrializes. Stage one: birth rates and death rates are both high, so the population stays small and fairly stable. Stage two: death rates fall, thanks to better food, sanitation, and medicine, but birth rates stay high, so the population grows fast. Stage three: birth rates start falling too, as people move to cities, children become more expensive to raise, women gain education, and contraception spreads. Growth slows. Stage four: both rates are low, and the population levels off. Some describe a later stage where births fall below deaths and the population shrinks. Remember the order: death rates drop first, and birth rates follow.",
+            "Long before that model, Thomas Malthus warned that population grows geometrically, multiplying again and again, while food supply grows only arithmetically, adding a fixed amount each time. He predicted population would outrun food, leading to famine and disease. He underestimated advances in farming technology, but the worry about resources still echoes today.",
+            "Now, broader social change. Urbanization is the movement of people from rural areas into cities, driven largely by industrialization and jobs. Globalization is the growing interconnection of the world's economies, cultures, and populations, sped up by trade and communication technology. It can spread medical knowledge quickly, and it can spread disease quickly too, as global travel has shown.",
+            "Social movements are organized efforts to promote or resist change. Relative deprivation theory says movements tend to arise when people feel deprived compared with what they expect or what others have, not necessarily when they're worst off in absolute terms. Movements can be proactive, pushing for something new, or reactive, resisting a change. The activism that won faster access to HIV treatment is a classic proactive health movement.",
+            "So, the one thing to keep: populations change through births, deaths, and migration. In the demographic transition, death rates fall first, then birth rates follow. And push factors drive people out, while pull factors draw them in."
+          ],
+          "checks": [
+            {
+              "id": "lsn-9b-s2-q1",
+              "category": "9B",
+              "topic": "Demographic Shifts and Social Change",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A country's death rate has dropped sharply, but its birth rate stays high, and its population is booming. Which demographic transition stage?",
+              "options": {
+                "A": "Stage one",
+                "B": "Stage two",
+                "C": "Stage three",
+                "D": "Stage four"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "In stage one, both birth and death rates are high, so growth is slow.",
+                "B": "Correct. In stage two, death rates fall while birth rates stay high, so the population grows rapidly.",
+                "C": "In stage three, birth rates begin to fall as well, and growth slows down.",
+                "D": "In stage four, both rates are low and the population levels off."
+              }
+            },
+            {
+              "id": "lsn-9b-s2-q2",
+              "category": "9B",
+              "topic": "Demographic Shifts and Social Change",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A family leaves its homeland after years of drought and crop failure. In migration terms, what is the drought?",
+              "options": {
+                "A": "A pull factor",
+                "B": "Relative deprivation",
+                "C": "Urbanization",
+                "D": "A push factor"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "A pull factor attracts people to a new place, like jobs or safety. The drought pushes them out.",
+                "B": "Relative deprivation is feeling deprived compared with expectations or others, and it explains social movements, not this migration.",
+                "C": "Urbanization is the shift from rural areas to cities. The drought itself is a reason for leaving, not a population trend.",
+                "D": "Right. A push factor drives people away from where they live, and drought is a classic example."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-10A",
+      "category": "10A",
+      "title": "Social Inequality: Place, Class, and Health",
+      "segments": [
+        {
+          "title": "Spatial inequality: where you live shapes your life",
+          "paragraphs": [
+            "Inequality isn't only about how much you have. It's also about where you are. Spatial inequality means resources and opportunities are spread unequally across places. It shows up at three scales: neighborhoods, environments, and the whole globe.",
+            "Start with residential segregation: the physical separation of groups into different neighborhoods by race, ethnicity, or income. In the United States, segregation was reinforced by policies like redlining, where lenders and government agencies labeled certain neighborhoods, often Black neighborhoods, as too risky for home loans. The effects lasted for generations. Segregated low-income neighborhoods often have underfunded schools and fewer grocery stores, pharmacies, and clinics. That's one reason a person's zip code can predict their life expectancy surprisingly well. Food deserts are areas with little access to affordable, nutritious food. Picture a patient told to eat more vegetables who lives two bus rides from the nearest supermarket. The advice is good, but the geography fights it.",
+            "Neighborhoods also change. Gentrification is when wealthier residents move into a lower-income area, raising property values and rents. It can bring investment and new businesses, but it often displaces longtime residents who can no longer afford to stay. Suburbanization is the movement of people from cities out to the suburbs, which in many places drained tax money and services from city centers.",
+            "Next, environmental justice. This is the principle that environmental burdens, like pollution, toxic waste sites, highways, and factories, should not fall unfairly on poor communities and communities of color. Historically, they often have. Children living beside a busy highway or a polluting plant may have higher rates of asthma. The environmental justice movement names and fights that unequal exposure.",
+            "Finally, global inequality. Immanuel Wallerstein's world systems theory divides the world economy into three tiers. Core nations are wealthy, industrialized, and powerful. Periphery nations are poorer and often supply raw materials and cheap labor to the core. Semi-periphery nations fall in between. Wealth tends to flow toward the core. One health example is the migration of nurses and physicians from poorer countries to wealthier ones, often called brain drain, which can leave the home countries short of clinicians.",
+            "So, the one thing to keep: place is a resource. Segregation, food deserts, and environmental hazards cluster in disadvantaged neighborhoods. And on a global scale, world systems theory sorts nations into core, semi-periphery, and periphery."
+          ],
+          "checks": [
+            {
+              "id": "lsn-10a-s1-q1",
+              "category": "10A",
+              "topic": "Spatial Inequality",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A low-income neighborhood sits beside a waste incinerator, and its children have high asthma rates. Which concept addresses this?",
+              "options": {
+                "A": "Gentrification",
+                "B": "Suburbanization",
+                "C": "Environmental justice",
+                "D": "Brain drain"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Gentrification is wealthier residents moving into a lower-income area. Nothing here involves newcomers.",
+                "B": "Suburbanization is people moving from cities to suburbs. It doesn't describe pollution exposure.",
+                "C": "Correct. Environmental justice concerns the unfair concentration of pollution and hazards in disadvantaged communities.",
+                "D": "Brain drain is the migration of skilled workers to wealthier places. It's unrelated to local pollution."
+              }
+            },
+            {
+              "id": "lsn-10a-s1-q2",
+              "category": "10A",
+              "topic": "Spatial Inequality",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Wealthy professionals move into a working-class neighborhood, rents soar, and longtime residents move out. What is this?",
+              "options": {
+                "A": "Gentrification",
+                "B": "Residential segregation",
+                "C": "Suburbanization",
+                "D": "Urbanization"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Yes. Gentrification is wealthier people moving into a lower-income area, raising costs and displacing residents.",
+                "B": "Residential segregation is the separation of groups into different neighborhoods. This describes a neighborhood changing hands.",
+                "C": "Suburbanization is movement out of cities into suburbs, not into a city neighborhood.",
+                "D": "Urbanization is the broad shift from rural areas to cities. This is change within one neighborhood."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Social class and mobility",
+          "paragraphs": [
+            "Social class is a group's shared position in the social hierarchy. Socioeconomic status, often shortened to SES, is the usual measure, combining income, education, and occupation. Income and wealth differ. Income is what you earn, like a salary. Wealth is what you own minus what you owe: homes, savings, investments. Two families can earn the same income but have very different wealth, and wealth gaps are often far larger than income gaps.",
+            "Social stratification is the ranking of people into layers. In a caste system, your position is ascribed at birth and rarely changes. In a class system, position depends more on achievement, so movement is possible. A meritocracy is the ideal where rewards are based purely on talent and effort, though in practice background still matters a lot. Max Weber added that stratification isn't only about money. He pointed to class, meaning economic position; status, meaning prestige or social honor; and power, meaning the ability to get your way. A small-town pastor might have high prestige but a modest income.",
+            "Pierre Bourdieu described forms of capital beyond money. Cultural capital is the non-financial assets that help you move up, like education, knowledge, ways of speaking, and knowing how institutions work. A first-generation premed may be just as bright as her classmates, but lack the cultural capital of knowing how to ask a professor for a research spot. Social capital is the value of your social networks: who you know, and who will vouch for you. A classmate whose aunt is a surgeon has social capital when it's time to find shadowing. Passing these down helps explain social reproduction, the way inequality repeats across generations. Karl Marx, for his part, described class consciousness, when workers recognize their shared interests, and false consciousness, when people hold beliefs that work against their own class interests.",
+            "Now mobility, which is movement between social positions. Intergenerational mobility is change across generations: a child of farmworkers becoming a physician. Intragenerational mobility is change within one person's lifetime: a medical assistant who later becomes a nurse practitioner. Vertical mobility is moving up or down. Horizontal mobility is changing jobs at about the same level.",
+            "And poverty. Absolute poverty means lacking the basics needed to survive, like food and shelter. Relative poverty means being poor compared with others in your society. Social exclusion is being pushed to the margins, cut off from jobs, services, and community life.",
+            "So, the one thing to keep: cultural capital is what you know and how you carry it. Social capital is who you know. Intergenerational mobility spans generations, while intragenerational mobility happens within one lifetime."
+          ],
+          "checks": [
+            {
+              "id": "lsn-10a-s2-q1",
+              "category": "10A",
+              "topic": "Social Class",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A woman's parents both cleaned offices. She grows up to become a cardiologist. What kind of mobility is this?",
+              "options": {
+                "A": "Intergenerational mobility",
+                "B": "Intragenerational mobility",
+                "C": "Horizontal mobility",
+                "D": "Downward mobility"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Comparing her position with her parents' is mobility across generations.",
+                "B": "Intragenerational mobility is change within one person's own lifetime. This compares her to her parents.",
+                "C": "Horizontal mobility is moving to a job at about the same level. This is a big move up.",
+                "D": "Downward mobility means moving to a lower position. She moved up."
+              }
+            },
+            {
+              "id": "lsn-10a-s2-q2",
+              "category": "10A",
+              "topic": "Social Class",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A premed gets a coveted shadowing spot because her neighbor is a hospital administrator. Which concept is this?",
+              "options": {
+                "A": "Cultural capital",
+                "B": "False consciousness",
+                "C": "Social capital",
+                "D": "Meritocracy"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Cultural capital is knowledge, skills, and know-how. Her advantage here is a personal connection.",
+                "B": "False consciousness, from Marx, is holding beliefs that work against your own class interests. It doesn't fit.",
+                "C": "Yes. Social capital is the advantage that comes from your network, who you know.",
+                "D": "Meritocracy means rewards based purely on talent and effort. This spot came through a connection."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Health disparities versus healthcare disparities",
+          "paragraphs": [
+            "We end with two terms that sound almost identical but mean different things. Get them straight and you'll pick up easy points. A health disparity is a difference in health outcomes between groups. It's about bodies and lives: rates of disease, disability, and death. A healthcare disparity is a difference in access to care, or in the quality of care, that groups receive. It's about the system: who gets seen, how quickly, and how well. One way to hold it: health disparities are about the outcome. Healthcare disparities are about the care.",
+            "First, health disparities. In the United States, there are well-documented gaps in outcomes by race, ethnicity, income, gender, sexual orientation, and geography. Black women die from pregnancy-related causes at roughly three times the rate of white women. People with lower incomes have, on average, shorter lives than people with higher incomes. Rural residents face higher death rates from several chronic diseases than city residents. These gaps don't come mainly from biology. They come largely from the social determinants of health: the conditions in which people are born, grow, live, work, and age. That includes income, education, housing, neighborhood safety, food access, pollution, and the chronic stress of discrimination. Researchers have proposed the idea of weathering: that the built-up stress of facing disadvantage and discrimination wears the body down earlier.",
+            "Now healthcare disparities. These include problems of access: no insurance, no clinic nearby, no way to take time off work, or a language barrier with no interpreter. They also include problems of quality once you're in the door. Studies have found, for example, that Black and Hispanic patients have been less likely than white patients to receive adequate pain medication for the same conditions. That's a healthcare disparity: same need, different treatment. Implicit bias, meaning unconscious associations that can shape a clinician's decisions, is one suspected contributor.",
+            "Here's how they connect. Healthcare disparities can feed health disparities. If a group gets less cancer screening, its cancers are caught later, and that shows up as a health disparity in survival. But care isn't the whole story. Even with equal access to excellent care, differences in housing, income, and stress would still produce gaps in health. That's why public health efforts aim at both the clinic and the conditions of everyday life.",
+            "So, the one thing to keep: a health disparity is a gap in outcomes, like rates of disease or death. A healthcare disparity is a gap in access to care or in its quality. And many health disparities trace back to the social determinants of health."
+          ],
+          "checks": [
+            {
+              "id": "lsn-10a-s3-q1",
+              "category": "10A",
+              "topic": "Health Disparities",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Rural residents die from heart disease at higher rates than city residents. What does this gap in outcomes describe?",
+              "options": {
+                "A": "A healthcare disparity",
+                "B": "Medicalization",
+                "C": "Social exclusion",
+                "D": "A health disparity"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "A healthcare disparity is a gap in access to care or quality of care. This statement describes outcomes.",
+                "B": "Medicalization is redefining ordinary experiences as medical problems. It doesn't describe a gap in death rates.",
+                "C": "Social exclusion is being cut off from jobs, services, and community life. The statement here is about disease outcomes.",
+                "D": "Correct. A difference in health outcomes, like death rates, between groups is a health disparity."
+              }
+            },
+            {
+              "id": "lsn-10a-s3-q2",
+              "category": "10A",
+              "topic": "Healthcare Disparities",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Two patients with identical broken arms get different amounts of pain medication based on their ethnicity. What is this?",
+              "options": {
+                "A": "A health disparity",
+                "B": "A healthcare disparity",
+                "C": "Absolute poverty",
+                "D": "Residential segregation"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "A health disparity is a gap in outcomes like disease or death rates. This is a gap in the care itself.",
+                "B": "Yes. Same need, different treatment is a gap in the quality of care, a healthcare disparity.",
+                "C": "Absolute poverty is lacking basic necessities. Nothing here concerns income.",
+                "D": "Residential segregation is separation into different neighborhoods. These patients are in the same clinic setting."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

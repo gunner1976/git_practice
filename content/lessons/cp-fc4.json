@@ -1,0 +1,845 @@
+{
+  "section": "CP",
+  "lessons": [
+    {
+      "id": "L-4A",
+      "category": "4A",
+      "title": "Motion, Forces, and Energy in the Body",
+      "segments": [
+        {
+          "title": "Motion and Newton's laws",
+          "paragraphs": [
+            "Let's start where MCAT physics starts: things moving. Picture yourself right now on the treadmill. Your legs are working hard, but relative to the room, you're going nowhere. That's a perfect way to separate two ideas. Distance is the total ground covered, and it only adds up. Displacement is the straight-line change in position, and it has a direction. Run one full lap of a track, and your distance is four hundred meters, but your displacement is zero, because you ended where you started. Speed goes with distance. Velocity goes with displacement, so velocity has a direction too. Acceleration is how quickly velocity changes. And here's the trap: you accelerate whenever your speed changes or your direction changes. A runner rounding a curve at a steady pace is still accelerating.",
+            "Now gravity. Near Earth's surface, anything in free fall speeds up by about ten meters per second, every second, if we ignore air resistance. Mass doesn't matter. Here's the pattern to hear: starting from rest, speed grows in step with time, but distance fallen grows with time squared. Fall for twice as long, and you're moving twice as fast, but you've covered four times the distance. For anything thrown, keep one rule: horizontal and vertical motion are independent. Sideways, nothing pushes, so horizontal speed stays constant. Up and down, gravity acts just as it would on a dropped object. At the very top of a throw, vertical speed is zero for an instant, but the acceleration is still ten meters per second squared, pointing down. Students miss that one all the time.",
+            "Newton's three laws explain why motion changes. The first law: an object keeps doing what it's doing, resting or cruising straight at constant speed, unless a net force acts. That resistance to change is inertia, and mass measures it. Whiplash is the first law at work: the seat shoves your torso forward, and your head lags behind. The second law: net force equals mass times acceleration. Push twice as hard on the same mass, and you get twice the acceleration. Weight is just this law with gravity: weight equals mass times g. On the Moon, your mass is the same, but your weight is about a sixth. The third law: forces come in pairs. When your foot pushes backward on the ground, the ground pushes forward on your foot, equally hard. Those two forces act on different objects, so they never cancel. That forward push is what moves you.",
+            "So, the one thing to keep: acceleration means velocity changing in size or in direction, and a net force causes it, with force equal to mass times acceleration. And in free fall from rest, double the time means double the speed and four times the distance."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4a-s1-q1",
+              "category": "4A",
+              "topic": "Translational Motion",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A stone is dropped from rest. Compared with after one second, how far has it fallen after two seconds?",
+              "options": {
+                "A": "Twice as far",
+                "B": "The same distance",
+                "C": "Four times as far",
+                "D": "Eight times as far"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Twice as far is what the speed does, not the distance. Distance grows with time squared.",
+                "B": "The stone keeps falling and speeding up, so it covers more ground, not the same.",
+                "C": "Correct. From rest, distance grows with time squared, so twice the time gives four times the distance.",
+                "D": "Eight times would be time cubed. Free-fall distance goes with time squared."
+              }
+            },
+            {
+              "id": "lsn-4a-s1-q2",
+              "category": "4A",
+              "topic": "Force",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Your foot pushes backward on the ground while you run. What does the ground do?",
+              "options": {
+                "A": "Pushes forward on your foot with an equal force",
+                "B": "Pushes forward with a smaller force than your foot exerts",
+                "C": "Exerts no force, because the ground does not move",
+                "D": "Pushes backward on your foot with an equal force"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Newton's third law: equal force, opposite direction, acting on your foot. That forward push moves you.",
+                "B": "Action and reaction pairs are always equal in size, never smaller.",
+                "C": "The ground does push back; it just has so much mass that it barely accelerates.",
+                "D": "The reaction force points opposite to your push, so forward, not backward."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Balance, torque, and the levers in your body",
+          "paragraphs": [
+            "Next, equilibrium. An object is in translational equilibrium when the net force on it is zero. Now listen carefully, because this is the big misconception: zero net force does not mean at rest. It means constant velocity. That could be sitting still, or it could be moving in a straight line at a steady speed. Think of a skydiver who has reached terminal velocity. Air drag pushing up has grown until it exactly matches weight pulling down. The net force is zero, and the skydiver keeps falling, but at a constant speed. On the test, when you hear constant velocity, think balanced forces: up equals down, and left equals right.",
+            "Now rotation. A force can also twist things, and that twisting effect is called torque. Torque equals force times lever arm, where the lever arm is the perpendicular distance from the pivot to where the force acts. Push a door near the hinges and it barely moves; push at the handle and it swings easily. Same force, longer lever arm, more torque. For rotational equilibrium, the clockwise torques must balance the counterclockwise torques. Picture a seesaw. If your partner is twice as heavy as you, they sit half as far from the middle. Double the lever arm, and you need only half the force.",
+            "Your body is full of levers, and many of them look like a bad deal at first. Take your forearm. The pivot is the elbow. The biceps attaches just a few centimeters from the elbow, while a dumbbell in your hand sits much farther out. Suppose the hand is about seven times farther from the elbow than the biceps attachment. To balance the torques, the biceps has to pull with roughly seven times the dumbbell's weight. That's a mechanical disadvantage. So why build an arm this way? Because a small shortening of the muscle swings the hand through a big arc, quickly. The body trades force for speed and range of motion.",
+            "One more force that shows up everywhere: friction. Static friction holds things still, up to a maximum. Once sliding starts, kinetic friction takes over, and it's usually a bit smaller, which is why it's harder to start pushing a heavy box than to keep it going. Both kinds of friction grow with the normal force, the push of the surface back on the object. And the normal force equals weight only on a flat surface with nothing else pushing up or down.",
+            "So, the one thing to keep: equilibrium means zero net force and zero net torque, which allows constant velocity, not just rest. And torque is force times lever arm, so double the lever arm and half the force does the same job."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4a-s2-q1",
+              "category": "4A",
+              "topic": "Equilibrium",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "On a balanced seesaw, a child sits two meters from the pivot. Where should a partner twice as heavy sit?",
+              "options": {
+                "A": "Four meters from the pivot",
+                "B": "Two meters, the same distance",
+                "C": "Half a meter from the pivot",
+                "D": "One meter from the pivot"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Sitting farther out would make the heavier partner's torque even bigger, tipping the seesaw.",
+                "B": "At the same distance, twice the weight gives twice the torque, so it won't balance.",
+                "C": "That cuts the lever arm by a factor of four, which overcorrects.",
+                "D": "Correct. Twice the force needs half the lever arm for equal torque, so one meter."
+              }
+            },
+            {
+              "id": "lsn-4a-s2-q2",
+              "category": "4A",
+              "topic": "Equilibrium",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A skydiver falls at a constant terminal velocity. What is the net force on the skydiver?",
+              "options": {
+                "A": "Equal to the skydiver's weight, pointing down",
+                "B": "Zero",
+                "C": "Equal to the air drag, pointing up",
+                "D": "Slightly downward, since the skydiver keeps falling"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Weight is still there, but drag balances it, so it isn't the net force.",
+                "B": "Correct. Constant velocity means no acceleration, so drag and weight cancel exactly.",
+                "C": "Drag is one of the forces, but it is canceled by weight.",
+                "D": "Moving does not require a net force. Constant velocity means the net force is zero."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Work, energy, and things that swing",
+          "paragraphs": [
+            "Let's talk energy. In physics, work is done when a force moves something along the direction of the force. Work equals force times displacement, counting only the part of the force that points along the motion. So if you carry a tray across a room at a steady height, the upward force from your hands does no work on the tray, because the tray moves sideways, not up. And holding a heavy dumbbell perfectly still does no work on the dumbbell, even though your muscles tire. That fatigue is your muscle fibers burning A T P internally. Work is measured in joules. And the work-energy theorem ties it together: the net work done on an object equals its change in kinetic energy.",
+            "Kinetic energy is one half times mass times speed squared. That squared matters. Double your speed, and your kinetic energy goes up four times. That's why a crash at sixty is so much worse than a crash at thirty, and why braking distance roughly quadruples. Gravitational potential energy is mass times g times height, so double the height, double the potential energy. Without friction, total mechanical energy is conserved: a falling object trades potential energy for kinetic energy, and its speed at the bottom doesn't depend on its mass. With friction, some mechanical energy turns into heat. Finally, power is work per time, measured in watts. Run up the stairs or walk up them, and the work is the same. Running just delivers it faster, so the power is higher.",
+            "Now motion that repeats. A spring pulls back with a force proportional to how far you stretch it, always pointing toward its resting position. That gives simple harmonic motion. The period is the time for one full cycle, and frequency is cycles per second, in hertz. Period and frequency are reciprocals. For a mass on a spring, a heavier mass oscillates more slowly, and a stiffer spring oscillates faster. For a pendulum, the period depends on the length and on gravity, but not on the mass. Swap in a heavier bob and the timing doesn't change. Make the pendulum four times longer, though, and the period doubles. Your legs swing a bit like pendulums, which is part of why taller people tend to take slower natural strides. Through each swing, kinetic energy peaks at the middle, and potential energy peaks at the ends.",
+            "So, the one thing to keep: kinetic energy grows with speed squared, so double the speed means four times the energy. And a pendulum's period depends on its length, not its mass."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4a-s3-q1",
+              "category": "4A",
+              "topic": "Energy of Point Object Systems",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "A runner doubles her speed. What happens to her kinetic energy?",
+              "options": {
+                "A": "It doubles",
+                "B": "It becomes four times larger",
+                "C": "It stays the same",
+                "D": "It increases by half"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Doubling would be true if energy grew with speed itself, but it grows with speed squared.",
+                "B": "Correct. Kinetic energy goes with speed squared, and two squared is four.",
+                "C": "Her mass is the same, but her speed changed, so her kinetic energy must change.",
+                "D": "That underestimates it badly. Squaring the speed factor gives four times."
+              }
+            },
+            {
+              "id": "lsn-4a-s3-q2",
+              "category": "4A",
+              "topic": "Periodic Motion",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A pendulum's bob is replaced with one twice as heavy. What happens to its period?",
+              "options": {
+                "A": "It doubles",
+                "B": "It halves",
+                "C": "It stays the same",
+                "D": "It increases by a factor of four"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Mass does not appear in a pendulum's period. Length and gravity set it.",
+                "B": "A heavier bob doesn't speed up the swing; gravity accelerates all masses equally.",
+                "C": "Correct. A simple pendulum's period depends on length and gravity, not mass.",
+                "D": "Four times would come from changing length by sixteen, not from changing mass."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-4B",
+      "category": "4B",
+      "title": "Fluids, Blood Flow, and Breathing",
+      "segments": [
+        {
+          "title": "Pressure, depth, and floating",
+          "paragraphs": [
+            "Welcome to fluids, which on the MCAT really means blood, air, and water. Start with density: mass per volume. Water's density is about one gram per cubic centimeter, or a thousand kilograms per cubic meter. Specific gravity compares a substance's density to water's. Something with a specific gravity of two is twice as dense as water. Next, pressure, which is force per area. Same force, smaller area, more pressure. That's why a sharp needle slides through skin easily: all the force is concentrated on a tiny point. And in a fluid, pressure pushes in every direction at once.",
+            "Here's the big idea for fluids at rest: pressure increases with depth. The extra pressure equals the fluid's density times g times the depth. Go twice as deep, and you add twice as much pressure. In seawater, every ten meters adds roughly one more atmosphere. Notice that this depends on depth, not on the shape of the container. A quick vocabulary point: absolute pressure is the total, while gauge pressure is the amount above atmospheric pressure. Blood pressure readings are gauge pressures. Now apply depth to your own body. When you stand, the column of blood makes pressure in your feet higher than at your heart, and pressure in your head lower. That's why a blood pressure cuff goes on the upper arm, at heart level. Raise that arm above the heart, and the reading drops. Lower it, and the reading rises.",
+            "Pascal's principle says a pressure applied to an enclosed fluid is transmitted undiminished to every part of that fluid. That's how a hydraulic lift works: a small force on a small piston creates the same pressure under a big piston, and since force equals pressure times area, the big piston pushes with a big force.",
+            "Now buoyancy, Archimedes' principle. The buoyant force equals the weight of the fluid displaced. A floating object sinks just until it has displaced its own weight in fluid. That gives a lovely shortcut: the fraction of a floating object that's underwater equals its specific gravity, compared with the fluid. Ice, with a specific gravity around nine tenths, floats about ninety percent submerged. For a fully submerged object, the buoyant force depends only on its volume, not on what it's made of. That's the trick behind underwater weighing to estimate body fat.",
+            "So, the one thing to keep: fluid pressure grows with depth, which is why a cuff above the heart reads low. And a floating object sits submerged by a fraction equal to its specific gravity."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4b-s1-q1",
+              "category": "4B",
+              "topic": "Fluids",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A blood pressure cuff is placed on an arm raised above the heart. Compared with heart level, the reading will be?",
+              "options": {
+                "A": "Lower than at heart level",
+                "B": "Higher than at heart level",
+                "C": "Unchanged, because pressure is transmitted equally",
+                "D": "Zero, because blood cannot flow upward"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. The raised arm sits higher in the blood column, so the pressure there is lower.",
+                "B": "Higher readings happen below the heart, not above it.",
+                "C": "Pascal's principle doesn't erase the effect of height in a fluid column.",
+                "D": "Blood still flows uphill because the heart supplies pressure; the reading just drops."
+              }
+            },
+            {
+              "id": "lsn-4b-s1-q2",
+              "category": "4B",
+              "topic": "Fluids",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A block with specific gravity one half floats in water. How much of it is submerged?",
+              "options": {
+                "A": "None; it rests on top",
+                "B": "One quarter",
+                "C": "All of it",
+                "D": "One half"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "A floating object must displace some water to be held up.",
+                "B": "One quarter would fit a specific gravity of one quarter.",
+                "C": "Fully submerged objects are at least as dense as water; this block is half as dense.",
+                "D": "Correct. The submerged fraction equals the specific gravity, so one half."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Blood in motion",
+          "paragraphs": [
+            "Now let's get the fluid moving. First, the continuity principle. For a liquid flowing through a closed tube, the volume passing any point per second stays the same. That flow rate equals cross-sectional area times speed. So where the tube narrows, the fluid speeds up. Put your thumb over a garden hose and the water shoots out faster. Blood speeds up the same way through a narrowed, stenotic artery. But here's a twist the MCAT loves. In the circulation, you have to count all the parallel vessels together. Each capillary is tiny, but there are billions of them, so their combined cross-sectional area is far bigger than the aorta's. Bigger total area means slower flow. That's why blood creeps through the capillaries, which is exactly what you want for exchanging oxygen and nutrients.",
+            "Next, Bernoulli's principle. Along a flowing stream, pressure, kinetic energy, and height trade off, and the total stays constant. The practical punchline: where fluid moves faster, its pressure is lower. So at a narrowing, the blood speeds up and the pressure on the vessel wall drops. Airplane wings and atomizers use the same effect.",
+            "Real fluids also have viscosity, a kind of internal friction. Blood gets more viscous as the fraction of red cells rises. For smooth flow through a tube, the flow rate is proportional to the pressure difference times the radius to the fourth power, and inversely proportional to viscosity and length. That fourth power is the headline. Halve the radius and, at the same pressure, flow drops to one sixteenth. That's why arterioles control blood pressure so powerfully: small changes in their diameter create huge changes in resistance. Most of the resistance in the circulation sits right there, in the arterioles. A helpful analogy is a circuit: pressure difference is like voltage, flow is like current, and the pressure drop equals flow times resistance. In the body, that becomes mean arterial pressure roughly equals cardiac output times total peripheral resistance.",
+            "Finally, turbulence. Smooth, layered flow is called laminar. At high speeds, in wide vessels, or with low viscosity, flow can break into swirling turbulence, which makes noise. That's what you hear as a heart murmur or a bruit over a narrowed artery, and it's the source of the tapping sounds you listen for when taking blood pressure.",
+            "So, the one thing to keep: flow depends on radius to the fourth power, so halving the radius cuts flow to one sixteenth. And blood is slowest in the capillaries because their total area is largest."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4b-s2-q1",
+              "category": "4B",
+              "topic": "Fluids",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "An arteriole's radius is cut in half, with the pressure difference unchanged. Flow becomes?",
+              "options": {
+                "A": "Half as much",
+                "B": "One quarter as much",
+                "C": "One sixteenth as much",
+                "D": "Twice as much"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Half would be true if flow tracked radius directly, but it tracks radius to the fourth.",
+                "B": "One quarter is radius squared, the area. Flow goes with radius to the fourth.",
+                "C": "Correct. One half to the fourth power is one sixteenth.",
+                "D": "Narrowing raises resistance, so flow falls rather than rises at fixed pressure."
+              }
+            },
+            {
+              "id": "lsn-4b-s2-q2",
+              "category": "4B",
+              "topic": "Circulatory System",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Why does blood move most slowly through the capillaries?",
+              "options": {
+                "A": "Their combined cross-sectional area is the largest",
+                "B": "Each capillary is narrow, which always slows fluid",
+                "C": "Blood is most viscous only in capillaries",
+                "D": "They are the farthest point from the heart"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Flow rate equals total area times speed, so the largest total area gives the slowest speed.",
+                "B": "In a single tube, narrowing speeds fluid up. The slowing comes from total area.",
+                "C": "Viscosity isn't what sets the average speed here; total cross-sectional area is.",
+                "D": "Distance from the heart isn't the reason; veins are farther, yet blood speeds up again there."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Gases and breathing",
+          "paragraphs": [
+            "Now gases, starting with the ideal gas law. Say it in words: pressure times volume equals moles times the gas constant times temperature. Temperature must be in kelvin. Out of that one law come the classic relationships. Boyle's law: at constant temperature, pressure and volume are inversely related. Halve the volume, and the pressure doubles. That's how you breathe. Your diaphragm contracts and moves down, the chest volume grows, the pressure in your lungs drops below the outside air, and air flows in. Relax the diaphragm, volume shrinks, pressure rises, and air flows out. Charles's law: at constant pressure, volume is proportional to kelvin temperature. And at standard temperature and pressure, zero degrees Celsius and one atmosphere, a mole of ideal gas fills about twenty-two point four liters.",
+            "Next, Dalton's law. In a gas mixture, the total pressure is the sum of each gas's partial pressure. Each gas's partial pressure equals its mole fraction times the total. Air is about twenty-one percent oxygen, so at sea level, where total pressure is about seven hundred sixty millimeters of mercury, oxygen's partial pressure is around one hundred sixty. Climb a high mountain and the air is still about twenty-one percent oxygen, but the total pressure is lower, so oxygen's partial pressure falls. That's why you feel breathless at altitude. Gases always diffuse down their own partial pressure gradient. In the lungs, alveolar oxygen is near one hundred, and blood returning from the body is near forty, so oxygen moves into the blood. Carbon dioxide moves the opposite way.",
+            "Henry's law connects gas to liquid: the amount of a gas dissolved in a liquid is proportional to that gas's partial pressure above it. Think of a sealed soda; open it, the pressure drops, and carbon dioxide bubbles out. For a deep diver, high pressure pushes extra nitrogen into the blood. Surface too fast, and that nitrogen comes out of solution as bubbles. That's decompression sickness, the bends. Hyperbaric oxygen therapy uses the same law in reverse, raising oxygen pressure to dissolve more oxygen into the blood.",
+            "Two quick extras. Average molecular kinetic energy is proportional to kelvin temperature. And real gases stray from ideal behavior at high pressure and low temperature, when molecular size and attractions start to matter.",
+            "So, the one thing to keep: at constant temperature, halve the volume and the pressure doubles, which drives every breath. And at altitude, oxygen's percentage stays the same, but its partial pressure falls."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4b-s3-q1",
+              "category": "4B",
+              "topic": "Gas Phase",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "At constant temperature, a gas's volume is cut in half. What happens to its pressure?",
+              "options": {
+                "A": "It halves",
+                "B": "It stays the same",
+                "C": "It quadruples",
+                "D": "It doubles"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Pressure and volume move in opposite directions under Boyle's law, so pressure rises.",
+                "B": "Squeezing a gas into less space raises its pressure.",
+                "C": "Quadrupling would require cutting the volume to a quarter.",
+                "D": "Correct. Boyle's law: pressure is inversely proportional to volume, so half the volume, double the pressure."
+              }
+            },
+            {
+              "id": "lsn-4b-s3-q2",
+              "category": "4B",
+              "topic": "Gas Phase",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "On a high mountain, what is true of the oxygen you inhale?",
+              "options": {
+                "A": "Its share of the air drops well below twenty-one percent",
+                "B": "Its share stays near twenty-one percent, but its partial pressure falls",
+                "C": "Its partial pressure rises as total pressure falls",
+                "D": "Nothing changes, since air composition is constant"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "The air's composition barely changes with altitude; total pressure is what drops.",
+                "B": "Correct. Partial pressure is mole fraction times total pressure, and total pressure is lower.",
+                "C": "Partial pressure falls along with total pressure, not the reverse.",
+                "D": "Composition is constant, but lower total pressure means less oxygen partial pressure."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-4C",
+      "category": "4C",
+      "title": "Charges, Circuits, and Nerve Signals",
+      "segments": [
+        {
+          "title": "Charges, fields, and voltage",
+          "paragraphs": [
+            "Let's charge up. Electric charge comes in two kinds, positive and negative. Like charges repel, opposite charges attract, and charge is conserved. It's measured in coulombs, and a single electron or proton carries about one point six times ten to the minus nineteen coulombs. The force between two charges follows Coulomb's law: the force is proportional to the product of the two charges, divided by the distance between them squared. That inverse square is the key. Double the distance, and the force drops to a quarter. Triple it, and the force drops to a ninth. Double one of the charges, and the force doubles. If that sounds like gravity, it should; the shape is the same, but the electric force is vastly stronger.",
+            "An electric field describes what a charge would feel at a given spot: it's force per unit charge. Field lines point away from positive charges and toward negative charges. A positive charge placed in a field gets pushed along the field direction, and a negative charge gets pushed the opposite way. The field around a single point charge also falls off with distance squared. Conductors, like metals and salty body fluids, let charge move freely. Insulators, like the fatty cell membrane, don't.",
+            "Now the idea that trips people up: electric potential, also called voltage. Potential is potential energy per unit charge, measured in volts, which are joules per coulomb. Think of it as height on a hill. The field always points downhill, from high potential to low potential. Positive charges naturally roll downhill, toward lower potential. Negative charges, like electrons, do the opposite and move toward higher potential. Either way, a charge that is released freely loses potential energy and gains kinetic energy. Lines of equal potential, called equipotentials, run perpendicular to the field, and moving a charge along one costs no work.",
+            "The body runs on these ideas. An electrocardiogram records tiny potential differences on the skin produced by the heart's electrical activity. And across a nerve cell membrane, there's a potential difference of about seventy millivolts, spread across a membrane only a few nanometers thick. That makes a remarkably strong electric field inside the membrane, strong enough to flip ion channels open and closed.",
+            "So, the one thing to keep: electric force follows an inverse square, so double the distance means a quarter of the force. And positive charges move toward lower potential, while electrons move toward higher potential."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4c-s1-q1",
+              "category": "4C",
+              "topic": "Electrostatics",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "Two charges are moved twice as far apart. What happens to the force between them?",
+              "options": {
+                "A": "It doubles",
+                "B": "It drops to one quarter",
+                "C": "It drops to one half",
+                "D": "It stays the same"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Moving charges apart weakens the force rather than strengthening it.",
+                "B": "Correct. Coulomb force goes with one over distance squared, so twice the distance gives a quarter.",
+                "C": "One half would be an inverse relationship, not inverse square.",
+                "D": "Electric force depends strongly on distance, so it must change."
+              }
+            },
+            {
+              "id": "lsn-4c-s1-q2",
+              "category": "4C",
+              "topic": "Electrostatics",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "An electron is released from rest in an electric field. Which way does it move?",
+              "options": {
+                "A": "Toward lower potential, along the field direction",
+                "B": "Toward wherever the field is weakest",
+                "C": "Toward higher potential, opposite the field direction",
+                "D": "Nowhere, since fields push only positive charges"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "That describes a positive charge. An electron goes the other way.",
+                "B": "Charges are pushed along or against field lines, not toward weak spots.",
+                "C": "Correct. Negative charges feel force opposite the field, which points toward higher potential.",
+                "D": "Fields push negative charges too, just in the opposite direction."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Circuits, capacitors, and magnets",
+          "paragraphs": [
+            "Now circuits. Current is the flow of charge per second, measured in amperes. By convention, current points the way positive charge would flow, which is opposite to the way electrons actually drift in a wire. Voltage drives current, and resistance opposes it. Ohm's law says voltage equals current times resistance. A wire's resistance grows with its length and shrinks as its cross-sectional area grows; long, thin wires resist more. Sound familiar? It's the same logic as narrow blood vessels. Power, the rate of energy use, equals current times voltage.",
+            "Resistors can be combined two ways. In series, one after another, the same current runs through each, and the resistances simply add. In parallel, side by side, each branch has the same voltage across it, and the total resistance is less than the smallest single branch. Two identical resistors in parallel give exactly half the resistance of one. Every new parallel branch gives current another path, so total resistance drops. Your organs are mostly arranged in parallel off the aorta, for much the same reason.",
+            "A capacitor is two conducting plates separated by a gap, and it stores charge. Capacitance is the charge stored per volt. Bigger plates or a smaller gap mean more capacitance, and slipping an insulating material called a dielectric between the plates increases it further. A defibrillator charges a capacitor, then dumps that stored energy through the chest in a single burst. And your cell membrane, a thin insulating layer between two salty, conducting fluids, behaves like a capacitor too.",
+            "Finally, magnetism. Magnetic fields are created by moving charges, so a current-carrying wire is circled by a magnetic field. A charge moving through a magnetic field feels a force that depends on its charge, its speed, the field strength, and the angle between its motion and the field. That force is always perpendicular to both the motion and the field. A charge at rest feels no magnetic force, and neither does a charge moving parallel to the field. Because the force is always sideways to the motion, it does no work. It changes a charge's direction, not its speed, which bends moving charges into circles. Field strength is measured in tesla, and a typical M R I scanner runs at around one and a half to three tesla.",
+            "So, the one thing to keep: resistors in series add, while resistors in parallel lower the total, so two equal ones give half. And magnetic force acts only on moving charges, sideways, and never does work."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4c-s2-q1",
+              "category": "4C",
+              "topic": "Circuit Elements",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "Two identical ten-ohm resistors are wired in parallel. What is the total resistance?",
+              "options": {
+                "A": "Five ohms",
+                "B": "Twenty ohms",
+                "C": "Ten ohms",
+                "D": "Forty ohms"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Two equal resistors in parallel give half the resistance of one.",
+                "B": "Twenty ohms is what you would get in series, where resistances add.",
+                "C": "A second parallel path lowers resistance, so it can't stay at ten.",
+                "D": "Forty ohms doesn't follow from either series or parallel rules here."
+              }
+            },
+            {
+              "id": "lsn-4c-s2-q2",
+              "category": "4C",
+              "topic": "Magnetism",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A proton moves straight along a magnetic field line. What magnetic force does it feel?",
+              "options": {
+                "A": "A maximum force, pointing along the field",
+                "B": "A force that speeds it up",
+                "C": "A maximum force perpendicular to its motion",
+                "D": "No magnetic force at all"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Magnetic force is never along the field, and it is largest at right angles, not parallel.",
+                "B": "Magnetic forces do no work, so they never change a charge's speed.",
+                "C": "The force is perpendicular when it exists, but moving parallel to the field gives zero.",
+                "D": "Correct. A charge moving parallel to a magnetic field feels no magnetic force."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Batteries and nerve signals",
+          "paragraphs": [
+            "Now electrochemistry, where chemistry meets circuits. It's all about redox. Oxidation is losing electrons, and reduction is gaining them. A classic memory hook is oil rig: oxidation is loss, reduction is gain. In every electrochemical cell, oxidation happens at the anode and reduction happens at the cathode. Remember it as an ox and a red cat. Electrons travel through the wire from the anode to the cathode, while a salt bridge lets ions move to keep both sides electrically balanced.",
+            "There are two main kinds of cell. A galvanic cell, also called a voltaic cell, runs on its own. Its reaction is spontaneous, its cell voltage is positive, and its Gibbs free energy change is negative. Batteries are galvanic cells. In a galvanic cell, the anode is the negative terminal and the cathode is positive. An electrolytic cell is the reverse: it needs an outside power source to force a nonspontaneous reaction, so its cell voltage is negative and its free energy change is positive. There, the anode is the positive one. But whatever the signs, oxidation is still at the anode. A third type, the concentration cell, uses the same material on both sides, at different concentrations. The concentration difference alone produces the voltage.",
+            "Your neurons are living concentration cells. The sodium-potassium pump uses A T P to push three sodium ions out for every two potassium ions it brings in. That leaves potassium concentrated inside and sodium concentrated outside. At rest, the membrane is mostly leaky to potassium, so potassium seeps out and leaves the inside about seventy millivolts negative. When a stimulus nudges the membrane up to threshold, voltage-gated sodium channels snap open. Sodium rushes in, and the inside swings positive. That's depolarization. Then the sodium channels inactivate, voltage-gated potassium channels open, potassium flows out, and the membrane repolarizes, briefly overshooting into hyperpolarization. The action potential is all or none.",
+            "How do signals travel fast? Myelin. It wraps the axon in an insulating layer, which raises the membrane's resistance and lowers its capacitance, so less charge leaks away and less is needed to change the voltage. The signal then jumps from one gap in the myelin, a node of Ranvier, to the next. That's saltatory conduction. A wider axon also conducts faster. In multiple sclerosis, myelin is damaged, and signals slow down or fail.",
+            "So, the one thing to keep: oxidation at the anode, reduction at the cathode, in every cell. And myelin insulates the axon, so the signal leaps from node to node."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4c-s3-q1",
+              "category": "4C",
+              "topic": "Electrochemistry",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "In any electrochemical cell, where does reduction take place?",
+              "options": {
+                "A": "At the anode",
+                "B": "In the salt bridge",
+                "C": "At the cathode",
+                "D": "At whichever electrode is negative"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "The anode is where oxidation happens, in every type of cell.",
+                "B": "The salt bridge only carries ions to balance charge; no redox happens there.",
+                "C": "Correct. Reduction at the cathode, in galvanic and electrolytic cells alike.",
+                "D": "Electrode signs flip between cell types, but reduction is always at the cathode."
+              }
+            },
+            {
+              "id": "lsn-4c-s3-q2",
+              "category": "4C",
+              "topic": "Specialized Cell: Nerve Cell",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "How does myelin speed up an action potential?",
+              "options": {
+                "A": "By insulating the axon so the signal jumps between nodes",
+                "B": "By adding extra sodium channels beneath the myelin",
+                "C": "By increasing the membrane's capacitance",
+                "D": "By pumping potassium into the axon faster"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Insulation raises resistance and lowers capacitance, allowing saltatory conduction between nodes.",
+                "B": "Sodium channels cluster at the nodes, the gaps, not under the myelin.",
+                "C": "Myelin decreases capacitance; higher capacitance would slow the signal.",
+                "D": "The pump maintains gradients over time, but myelin does not speed it up."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-4D",
+      "category": "4D",
+      "title": "Sound, Light, and Seeing",
+      "segments": [
+        {
+          "title": "Sound and ultrasound",
+          "paragraphs": [
+            "Let's listen to some physics about listening. Sound is a mechanical, longitudinal wave. The particles of the medium shove back and forth along the direction the wave travels, making regions squeezed together, called compressions, and regions spread apart, called rarefactions. Because sound needs a medium, there's no sound in a vacuum. Its speed is set by the medium, not by how loud or how high-pitched the sound is. Sound travels about three hundred forty meters per second in air, about fifteen hundred in water and soft tissue, and faster still in bone and other solids. Wave speed equals frequency times wavelength. When sound crosses from one medium into another, the frequency stays the same, because the source sets it. The speed changes, so the wavelength changes to match.",
+            "Pitch is how we hear frequency. Young human ears pick up roughly twenty to twenty thousand hertz. Below that range is infrasound; above it is ultrasound. Loudness tracks intensity, which is power per area. Spread out from a source, intensity falls with the square of distance: twice as far, a quarter of the intensity. The decibel scale is logarithmic. Every ten decibels means ten times the intensity. So twenty decibels louder is a hundred times the intensity, and thirty decibels louder is a thousand times. That's why noise damage sneaks up on people. Your ear canal, closed at one end by the eardrum, resonates at a few thousand hertz, which helps make our hearing most sensitive in that range.",
+            "Now the Doppler effect. When a sound source and a listener move toward each other, the waves bunch up and the pitch you hear rises. When they move apart, the pitch drops. Think of an ambulance siren sliding from high to low as it passes. The source's actual frequency never changed; only the frequency you perceive did.",
+            "Medicine uses all of this in ultrasound imaging. A probe sends pulses at millions of hertz into the body. Wherever two tissues differ in how they carry sound, part of the pulse reflects back, and the echo's delay tells the machine how deep the boundary is. Higher frequency means shorter wavelength and finer detail, but it fades faster, so it can't see as deep. The gel removes air between probe and skin, because an air boundary would reflect nearly everything. And Doppler ultrasound uses frequency shifts in echoes from moving blood cells to measure flow speed and direction.",
+            "So, the one thing to keep: every ten decibels is ten times the intensity. And when sound changes medium, frequency stays fixed while speed and wavelength change."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4d-s1-q1",
+              "category": "4D",
+              "topic": "Sound",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A sound becomes twenty decibels louder. By what factor has its intensity increased?",
+              "options": {
+                "A": "A factor of two",
+                "B": "A factor of twenty",
+                "C": "A factor of two hundred",
+                "D": "A factor of one hundred"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Decibels are logarithmic; doubling intensity adds only about three decibels.",
+                "B": "That treats decibels as a straight multiplier, but the scale is logarithmic.",
+                "C": "Two hundred doesn't fit; each ten decibels multiplies intensity by exactly ten.",
+                "D": "Correct. Ten decibels is ten times, so twenty decibels is ten times ten, a hundred."
+              }
+            },
+            {
+              "id": "lsn-4d-s1-q2",
+              "category": "4D",
+              "topic": "Sound",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Ultrasound passes from soft tissue into bone, where it travels faster. What stays the same?",
+              "options": {
+                "A": "Its wavelength",
+                "B": "Its frequency",
+                "C": "Its speed",
+                "D": "Nothing; all three change"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Wavelength changes to match the new speed, since speed equals frequency times wavelength.",
+                "B": "Correct. The source sets the frequency, so it stays fixed across the boundary.",
+                "C": "The question says the speed increases in bone.",
+                "D": "Frequency is the one quantity that does not change at a boundary."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Light, photons, and molecular color",
+          "paragraphs": [
+            "Now light. Light is an electromagnetic wave: an electric field and a magnetic field oscillating at right angles to each other and to the direction of travel. That makes it a transverse wave, and unlike sound, it needs no medium. In a vacuum, every electromagnetic wave travels at the same speed, about three times ten to the eighth meters per second. From lowest frequency to highest, the spectrum runs radio, microwave, infrared, visible, ultraviolet, X ray, and gamma ray. Visible light spans roughly four hundred nanometers, at the violet end, to seven hundred nanometers, at the red end. Since speed equals frequency times wavelength, higher frequency always means shorter wavelength.",
+            "Light also comes in packets called photons, and each photon's energy equals Planck's constant times its frequency. Double the frequency, double the energy per photon. That's why ultraviolet light can burn skin and damage D N A, while infrared mostly just warms you. X rays and gamma rays carry enough energy to knock electrons right off atoms. That's ionizing radiation, and it's why imaging departments keep doses as low as they can. The photoelectric effect shows the same idea: only photons above a threshold frequency can eject electrons from a metal. Brighter light means more photons, not more energetic ones. And because light is transverse, it can be polarized, which is how polarized sunglasses cut glare.",
+            "Molecules absorb only particular energies, and that gives us spectroscopy. In infrared spectroscopy, infrared light makes bonds stretch and bend, and each kind of bond absorbs at its own frequency. Two signals to memorize: a strong, sharp peak near seventeen hundred wavenumbers means a carbonyl, a carbon double bonded to oxygen; and a broad, rounded peak near thirty-three hundred means an alcohol's O H group. In ultraviolet-visible spectroscopy, light bumps electrons up to higher energy levels. Conjugated systems, alternating single and double bonds, shrink that energy gap. The more conjugation, the smaller the gap, and the longer the wavelength absorbed. With enough conjugation, absorption moves into the visible range and the compound looks colored. We see the complementary color: beta carotene absorbs blue light and looks orange. Even vision starts here. Retinal, a conjugated molecule in your eye, absorbs a photon and switches shape, from cis to trans.",
+            "So, the one thing to keep: photon energy is proportional to frequency, so double the frequency, double the energy. And more conjugation means absorption at longer wavelengths."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4d-s2-q1",
+              "category": "4D",
+              "topic": "Light, Electromagnetic Radiation",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "The frequency of a beam of light doubles. What happens to each photon's energy?",
+              "options": {
+                "A": "It halves",
+                "B": "It doubles",
+                "C": "It quadruples",
+                "D": "It stays the same"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Energy rises with frequency, so it can't fall.",
+                "B": "Correct. Photon energy equals Planck's constant times frequency, so it doubles.",
+                "C": "Quadrupling would need a squared relationship, but photon energy is directly proportional.",
+                "D": "Energy per photon depends on frequency, so it must change."
+              }
+            },
+            {
+              "id": "lsn-4d-s2-q2",
+              "category": "4D",
+              "topic": "Molecular Structure and Absorption Spectra",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Adding more conjugated double bonds to a molecule shifts its absorption toward?",
+              "options": {
+                "A": "Shorter wavelengths",
+                "B": "Higher-energy ultraviolet light",
+                "C": "Longer wavelengths",
+                "D": "No change in wavelength"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "More conjugation shrinks the energy gap, which means longer, not shorter, wavelengths.",
+                "B": "A smaller gap means lower-energy light, not higher.",
+                "C": "Correct. Extra conjugation narrows the gap, so the molecule absorbs longer wavelengths.",
+                "D": "Conjugation strongly affects the energy gap, so absorption does shift."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Mirrors, lenses, and the eye",
+          "paragraphs": [
+            "Now let's bend some light. When light reflects off a smooth surface, the angle going in matches the angle coming out, both measured from a line perpendicular to the surface, called the normal. When light passes into a new material, it changes speed and usually changes direction. That's refraction. The index of refraction is the speed of light in a vacuum divided by its speed in the material, so it's always at least one. Water is about one point three three, and glass is about one point five. Entering a slower material, with a higher index, light bends toward the normal. Entering a faster one, it bends away. Snell's law, in words: index times the sine of the angle is the same on both sides. Frequency stays fixed; wavelength shrinks in the slower material. The index also varies slightly with color, which is why a prism spreads white light into a rainbow, with violet bending the most.",
+            "Going from a slow material into a faster one, there's a critical angle. Hit the boundary at a steeper slant than that, and no light escapes. It all reflects back inside. That's total internal reflection, and it's how optical fibers carry light around bends, including the fibers in an endoscope.",
+            "Now lenses. A converging lens, thicker in the middle, brings parallel rays together at a focal point. A diverging lens, thinner in the middle, spreads them apart. Lens power, measured in diopters, equals one divided by the focal length in meters. A focal length of half a meter gives two diopters. Converging lenses have positive power; diverging lenses, negative. A real image forms where light truly converges, can be projected on a screen, and is upside down. A virtual image is where light only seems to come from, and it's upright. A converging lens makes a real, inverted image of an object beyond its focal point, and a magnified, upright, virtual image of an object inside it. That's a magnifying glass. A diverging lens always makes a smaller, upright, virtual image. Mirrors match up neatly: a concave mirror acts like a converging lens, and a convex mirror, like a car's side mirror, acts like a diverging lens.",
+            "Your eye is a converging system. The cornea does most of the bending, and the lens fine-tunes focus. The image on your retina is real and upside down; your brain flips it. In nearsightedness, the eye focuses too strongly, so images land in front of the retina. A diverging lens, with negative diopters, fixes that. In farsightedness, images fall behind the retina, so a converging lens helps. With age, the lens stiffens, and reading glasses add converging power.",
+            "So, the one thing to keep: power in diopters is one over focal length in meters. And nearsighted eyes need diverging lenses, farsighted eyes need converging ones."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4d-s3-q1",
+              "category": "4D",
+              "topic": "Geometrical Optics",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "A lens has a focal length of half a meter. What is its power?",
+              "options": {
+                "A": "Two diopters",
+                "B": "Half a diopter",
+                "C": "Five diopters",
+                "D": "Twenty diopters"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Power is one divided by focal length in meters, and one divided by one half is two.",
+                "B": "That just repeats the focal length instead of taking its reciprocal.",
+                "C": "Five would fit a focal length of twenty centimeters, not fifty.",
+                "D": "Twenty would fit a focal length of five centimeters."
+              }
+            },
+            {
+              "id": "lsn-4d-s3-q2",
+              "category": "4D",
+              "topic": "Geometrical Optics",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "In a nearsighted eye, images form in front of the retina. Which correction helps?",
+              "options": {
+                "A": "A converging lens with positive power",
+                "B": "A thicker, stronger natural lens",
+                "C": "A prism that bends light upward",
+                "D": "A diverging lens with negative power"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Adding converging power would focus light even earlier, making it worse.",
+                "B": "A stronger lens adds focusing power, which is the problem, not the fix.",
+                "C": "A prism shifts an image sideways but doesn't move the focus back.",
+                "D": "Correct. A diverging lens spreads light slightly, pushing the focus back onto the retina."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-4E",
+      "category": "4E",
+      "title": "Atoms, Decay, and the Periodic Table",
+      "segments": [
+        {
+          "title": "Inside the nucleus",
+          "paragraphs": [
+            "Let's zoom into the atom. At the center is the nucleus, packed with protons and neutrons, and around it are electrons. The number of protons is the atomic number, and it defines the element. Change the proton count, and you have a different element. The mass number is protons plus neutrons. Isotopes are atoms of the same element with different numbers of neutrons, like carbon twelve and carbon fourteen. Isotopes behave the same chemically, but they can differ in nuclear stability. The atomic mass on the periodic table is a weighted average of an element's natural isotopes.",
+            "What holds a nucleus together, when all those protons repel each other? The strong nuclear force, which is very powerful but acts only over tiny distances. Here's a surprising fact: a nucleus weighs a little less than its separate protons and neutrons would. That missing mass, called the mass defect, was released as binding energy when the nucleus formed. Energy equals mass times the speed of light squared, so even a tiny bit of mass is a huge amount of energy.",
+            "Unstable nuclei decay, and the MCAT expects you to track the numbers. In alpha decay, the nucleus throws out a helium nucleus: two protons and two neutrons. The mass number drops by four, and the atomic number drops by two. Alpha particles are heavy and barely penetrate; skin or paper stops them, but they're dangerous if inhaled or swallowed. In beta minus decay, a neutron turns into a proton and an electron shoots out. The atomic number goes up by one, and the mass number stays the same. In positron emission, a proton turns into a neutron and releases a positron, the electron's positive twin. The atomic number goes down by one. That's the basis of P E T scans: the positron meets an electron, they annihilate, and two gamma photons fly off in opposite directions for detectors to catch. Electron capture also lowers the atomic number by one. And gamma decay releases a high-energy photon with no change in either number. Gamma rays penetrate the most, which is why we use lead shielding.",
+            "Half-life is the time for half of a radioactive sample to decay, and it stays constant no matter how much you start with. After one half-life, half remains. After two, a quarter. After three, an eighth. Technetium ninety-nine m, a workhorse of nuclear medicine, has a half-life of about six hours: long enough to image, short enough to fade quickly.",
+            "So, the one thing to keep: alpha drops the atomic number by two, beta minus raises it by one, positron emission lowers it by one. And every half-life cuts what's left in half again."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4e-s1-q1",
+              "category": "4E",
+              "topic": "Atomic Nucleus",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "A medical tracer has a six-hour half-life. After eighteen hours, what fraction remains?",
+              "options": {
+                "A": "One eighth",
+                "B": "One third",
+                "C": "One sixth",
+                "D": "One quarter"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Eighteen hours is three half-lives, and one half times one half times one half is one eighth.",
+                "B": "Decay halves the amount each half-life; it doesn't divide by the number of half-lives.",
+                "C": "One sixth seems to come from the six hours, but that number is the half-life, not a fraction.",
+                "D": "One quarter is after two half-lives, or twelve hours."
+              }
+            },
+            {
+              "id": "lsn-4e-s1-q2",
+              "category": "4E",
+              "topic": "Atomic Nucleus",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A nucleus undergoes beta minus decay. What happens to its atomic number?",
+              "options": {
+                "A": "It drops by two",
+                "B": "It drops by one",
+                "C": "It rises by one",
+                "D": "It stays the same, since only an electron leaves"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Dropping by two is alpha decay.",
+                "B": "Dropping by one is positron emission or electron capture.",
+                "C": "Correct. A neutron becomes a proton, so the atomic number rises by one.",
+                "D": "The emitted electron comes from a neutron turning into a proton, which raises the count."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Where the electrons live",
+          "paragraphs": [
+            "Now the electrons. In the Bohr picture of the atom, electrons can only sit in certain energy levels, like rungs on a ladder. To jump up a rung, an electron absorbs a photon whose energy exactly matches the gap. When it falls back down, it emits a photon with energy equal to that gap. A bigger drop means a more energetic photon, which means higher frequency and shorter wavelength. Because each element has its own set of gaps, each one gives off its own line spectrum, like a fingerprint. That's why different metals glow different colors in a flame. Fluorescence follows the same logic: a molecule absorbs high-energy ultraviolet light, loses a little energy as heat, and emits lower-energy visible light. The lowest energy arrangement is the ground state; anything higher is an excited state.",
+            "The modern picture uses four quantum numbers. The principal quantum number, n, sets the shell, its size and energy. The second, called the azimuthal or angular momentum number, sets the subshell shape, from zero up to n minus one. Zero is s, one is p, two is d, three is f. The magnetic quantum number sets orientation: s has one orbital, p has three, d has five, and f has seven. The spin quantum number is either plus one half or minus one half. The Pauli exclusion principle says no two electrons in an atom share all four numbers. So each orbital holds at most two electrons, with opposite spins. That's why s holds two, p holds six, d holds ten, and f holds fourteen.",
+            "Electrons fill orbitals from lowest energy upward. That's the Aufbau principle, and it's why four s fills before three d. Within a subshell, Hund's rule applies: electrons spread out, one per orbital with matching spins, before any of them pair up. Think of passengers on a bus taking empty rows before sharing a seat. So nitrogen's three two p electrons sit in three separate orbitals. Watch for two famous exceptions, chromium and copper, which shift an electron from four s into three d to reach a half-filled or completely filled d subshell. When transition metals form ions, they lose their four s electrons first. Atoms with unpaired electrons are paramagnetic, drawn into a magnetic field. Atoms with every electron paired are diamagnetic, and weakly pushed away.",
+            "So, the one thing to keep: a bigger energy drop gives a shorter wavelength photon. And electrons spread out one per orbital before pairing, with at most two per orbital."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4e-s2-q1",
+              "category": "4E",
+              "topic": "Electronic Structure",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "An electron falls across a larger energy gap than before. The emitted light has?",
+              "options": {
+                "A": "A longer wavelength",
+                "B": "A lower frequency",
+                "C": "The same wavelength",
+                "D": "A shorter wavelength"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "More energy per photon means shorter wavelength, not longer.",
+                "B": "Higher photon energy means higher frequency, not lower.",
+                "C": "A different energy gap gives a different photon, so the wavelength changes.",
+                "D": "Correct. A bigger gap means a more energetic photon, with higher frequency and shorter wavelength."
+              }
+            },
+            {
+              "id": "lsn-4e-s2-q2",
+              "category": "4E",
+              "topic": "Electronic Structure",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Three electrons go into the three two p orbitals. According to Hund's rule, they?",
+              "options": {
+                "A": "All crowd into the first orbital",
+                "B": "Occupy separate orbitals with matching spins",
+                "C": "Pair two in one orbital, one in another",
+                "D": "Occupy separate orbitals with alternating spins"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Pauli exclusion allows at most two electrons per orbital, so three can't share one.",
+                "B": "Correct. Hund's rule: one per orbital, all with parallel spins, before pairing.",
+                "C": "Pairing early raises the energy; electrons fill empty orbitals first.",
+                "D": "They do spread out, but with parallel, matching spins, not alternating ones."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Periodic trends and counting moles",
+          "paragraphs": [
+            "Last segment: the periodic table and counting atoms. Rows are called periods, and each one corresponds to a new electron shell. Columns are called groups, and elements in a group share the same number of valence electrons, so they behave alike. Group one, the alkali metals, have one valence electron that they give up easily, forming plus one ions like sodium and potassium. Group two, the alkaline earth metals, form plus two ions, like calcium and magnesium. Group seventeen, the halogens, are one electron short of a full shell, so they grab one and form minus one ions, like chloride. Group eighteen, the noble gases, have full shells and are largely unreactive. In the middle sit the transition metals, which can take several charges. Iron in hemoglobin, for example, switches between plus two and plus three. Metals are on the left, nonmetals on the upper right, and metalloids along the staircase between them.",
+            "Now the trends. Moving left to right across a period, protons are added while electrons go into the same shell, so the nucleus pulls harder and atoms get smaller. Moving down a group, new shells are added, so atoms get bigger. Ionization energy, the energy needed to pull off an electron, does the opposite of size. It rises toward the upper right. Fluorine holds its electrons tightly; cesium gives its outer electron up easily. Electronegativity, an atom's pull on shared electrons, follows the same pattern, and fluorine tops the chart. Here's an easy hook: size grows toward the bottom left, and the grabbing trends grow toward the top right. One more: positive ions are smaller than their neutral atoms, and negative ions are larger.",
+            "Finally, stoichiometry, the bookkeeping of reactions. A mole is Avogadro's number of particles, about six point zero two times ten to the twenty-third. Molar mass, in grams per mole, comes from the periodic table; water is about eighteen. The coefficients in a balanced equation are mole ratios. When your cells burn glucose, one glucose reacts with six oxygen molecules to make six carbon dioxide and six water. So two moles of glucose would need twelve moles of oxygen. The limiting reagent is whichever reactant runs out first, and it sets how much product you can make. Percent yield is the actual amount divided by the theoretical amount, times one hundred.",
+            "So, the one thing to keep: atoms grow toward the bottom left of the table, while ionization energy and electronegativity grow toward the top right. And balanced equations give you mole ratios, so scale every coefficient together."
+          ],
+          "checks": [
+            {
+              "id": "lsn-4e-s3-q1",
+              "category": "4E",
+              "topic": "The Periodic Table: Variations of Chemical Properties With Group and Row",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "Which has the higher first ionization energy, fluorine or cesium?",
+              "options": {
+                "A": "Cesium, because it has more protons",
+                "B": "Fluorine, because its valence electrons are close and tightly held",
+                "C": "Cesium, because its outer electron is far from the nucleus",
+                "D": "Neither; they are equal because both form single-charge ions"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "More protons are shielded by many inner shells, so cesium's outer electron is held loosely.",
+                "B": "Correct. Fluorine sits at the top right, where electrons are small, close, and tightly held.",
+                "C": "Distance from the nucleus is real, but it makes cesium's electron easier to remove, not harder.",
+                "D": "Ion charge doesn't set ionization energy; the two values differ enormously."
+              }
+            },
+            {
+              "id": "lsn-4e-s3-q2",
+              "category": "4E",
+              "topic": "Stoichiometry",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "One glucose reacts with six oxygen molecules. How much oxygen do two moles of glucose need?",
+              "options": {
+                "A": "Six moles",
+                "B": "Three moles",
+                "C": "Twelve moles",
+                "D": "Two moles"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Six moles is enough for only one mole of glucose.",
+                "B": "Three moles divides instead of multiplying the ratio.",
+                "C": "Correct. The ratio is six to one, so two moles of glucose need twelve moles of oxygen.",
+                "D": "Two moles ignores the six-to-one ratio from the balanced equation."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

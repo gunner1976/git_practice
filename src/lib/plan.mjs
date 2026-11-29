@@ -11,6 +11,16 @@ const parse = (s) => new Date(`${s}T12:00:00Z`);
 const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export const TEST_DATES = ['2027-05-07', '2027-05-13'];
+
+// Which of the Kaplan review books covers a category, from the disciplines of its
+// topics. Only the book names are referenced; none of their content is in the app.
+const BOOKS = { BIO: 'Biology', BC: 'Biochemistry', GC: 'General Chemistry', OC: 'Organic Chemistry', PHY: 'Physics and Math', PSY: 'Behavioral Sciences', SOC: 'Behavioral Sciences' };
+export function bookFor(cat) {
+  const tally = {};
+  for (const t of cat.topics ?? []) for (const d of t.disc ?? []) tally[BOOKS[d]] = (tally[BOOKS[d]] ?? 0) + 1;
+  const ranked = Object.entries(tally).sort((x, y) => y[1] - x[1]).map(([b]) => b);
+  return ranked.slice(0, ranked[1] && tally[ranked[1]] >= tally[ranked[0]] * 0.6 ? 2 : 1);
+}
 export const DEFAULT_START = '2027-02-01';
 
 export function buildPlan({ start = DEFAULT_START, test = TEST_DATES[0], categories }) {
@@ -67,7 +77,7 @@ export function buildPlan({ start = DEFAULT_START, test = TEST_DATES[0], categor
         if (w < contentWeeks) {
           const c = weekCats[w];
           const cat = c[(wd - 1) % c.length];
-          if (cat) items.push({ kind: 'content', title: `Content: ${cat.id} ${cat.name}`, category: cat.id });
+          if (cat) items.push({ kind: 'content', title: `Content: ${cat.id} ${cat.name}`, category: cat.id, books: bookFor(cat) });
         } else {
           items.push({ kind: 'content', title: 'Smart practice on weakest topics (30–40 questions)' });
         }
