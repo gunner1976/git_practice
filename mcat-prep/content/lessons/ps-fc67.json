@@ -1,0 +1,965 @@
+{
+  "section": "PS",
+  "lessons": [
+    {
+      "id": "L-6A",
+      "category": "6A",
+      "title": "How Your Senses Take In the World",
+      "segments": [
+        {
+          "title": "From Stimulus to Signal",
+          "paragraphs": [
+            "Welcome in. Let's start with a simple idea that ties this whole lesson together. Your senses are translators. Light, sound waves, pressure, and chemicals are not the language your brain speaks. Your brain speaks in electrical signals. The job of every sense organ is to convert physical energy into those signals. That conversion has a name: transduction. The cells that do it are called sensory receptors. Photoreceptors in the eye respond to light. Hair cells in the ear respond to vibration. Chemoreceptors respond to molecules, and mechanoreceptors respond to pressure and stretch. Once a receptor fires, the signal travels along nerves, usually passing through the thalamus, which acts like a relay station, before reaching the cortex.",
+            "So here is a key distinction. Sensation is the raw detection, the receptor picking something up. Perception is the brain organizing and interpreting it. We'll come back to perception later. For now, let's talk about thresholds. The absolute threshold is the faintest stimulus you can detect half of the time. Think of the quietest hum you can just barely hear in a silent room. Below that level, a stimulus is called subliminal. Then there's the difference threshold, also called the just noticeable difference. That is the smallest change you can notice. Here's the twist, captured by Weber's law. The just noticeable difference is a constant proportion of the original stimulus, not a fixed amount. Add one pound to a backpack holding two pounds, and you feel it right away. Add one pound to a backpack holding forty pounds, and you probably won't notice. The bigger the starting stimulus, the bigger the change has to be.",
+            "Next, signal detection theory. Real life is noisy, and detecting a stimulus depends partly on your mindset, not just your receptors. Picture a nurse listening for a faint alarm during a busy shift. There are four possible outcomes. A hit means the alarm sounded and she heard it. A miss means it sounded and she didn't notice. A false alarm means she thought she heard it, but nothing sounded. And a correct rejection means no alarm and she correctly said nothing. Expectations, fatigue, and the stakes all shift how willing she is to say yes. That willingness is called response bias.",
+            "Finally, sensory adaptation. When a stimulus stays constant, your receptors gradually decrease their response. You jump into a cool pool and it feels freezing, then after a few minutes it feels fine. The water didn't warm up. Your receptors adapted. So, the one thing to keep from this segment: senses transduce physical energy into neural signals, and how much change you notice depends on proportion, as Weber's law says, and on your mindset, as signal detection theory says."
+          ],
+          "checks": [
+            {
+              "id": "lsn-6a-s1-q1",
+              "category": "6A",
+              "topic": "Sensory Processing",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "A hiker barely notices one more pound added to a heavy pack. Which principle explains this?",
+              "options": {
+                "A": "Absolute threshold",
+                "B": "Sensory adaptation",
+                "C": "Weber's law",
+                "D": "Signal detection theory"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "The absolute threshold is about detecting a stimulus at all, half the time. Here the issue is noticing a change.",
+                "B": "Adaptation is reduced receptor response to a constant stimulus, not difficulty noticing a small added change.",
+                "C": "Correct. The just noticeable difference is proportional to the starting stimulus, so a heavy pack needs a bigger change.",
+                "D": "Signal detection theory focuses on decisions under uncertainty and response bias, not proportional change."
+              }
+            },
+            {
+              "id": "lsn-6a-s1-q2",
+              "category": "6A",
+              "topic": "Sensory Processing",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "An anxious security guard reports an intruder on camera, but no one was there. What outcome is this?",
+              "options": {
+                "A": "A false alarm",
+                "B": "A miss",
+                "C": "A hit",
+                "D": "A correct rejection"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. The guard said a signal was present when it was not. That is a false alarm.",
+                "B": "A miss would mean an intruder was really there and the guard failed to report it.",
+                "C": "A hit requires that a real signal be present and detected. Here there was no intruder.",
+                "D": "A correct rejection means correctly saying nothing is there. The guard said something was there."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Seeing and Hearing",
+          "paragraphs": [
+            "Now let's follow light and sound from the outside world into your brain, starting with vision. Light enters through the cornea, passes through the pupil, gets focused by the lens, and lands on the retina at the back of the eye. The retina holds two kinds of photoreceptors. Rods are extremely sensitive to dim light but don't see color, and they're concentrated toward the edges of the retina. That's why, on a dark night run, you can sometimes spot a faint star better out of the corner of your eye. Cones handle color and fine detail, and they're packed into a central spot called the fovea. A quick memory hook: cones for color, rods for really dim light.",
+            "From the photoreceptors, signals pass to bipolar cells, then to ganglion cells, whose long fibers bundle together to form the optic nerve. At the optic chiasm, fibers from the inner, nasal half of each retina cross to the opposite side of the brain. The signal relays through the lateral geniculate nucleus of the thalamus and ends up in the visual cortex in the occipital lobe, at the back of your head. Researchers Hubel and Wiesel discovered feature detectors there, neurons that fire for specific features like edges, lines, and orientations. Your brain also uses parallel processing, handling color, motion, form, and depth all at the same time.",
+            "How do we see color? Two theories work together. The trichromatic theory says we have three types of cones, tuned roughly to short, medium, and long wavelengths, often called blue, green, and red. The opponent process theory says later in the pathway, colors are coded in opposing pairs, red versus green and blue versus yellow. That explains afterimages. Stare at a red dot, look at a white wall, and you'll see a greenish ghost.",
+            "Now hearing. Sound waves are funneled by the outer ear to the eardrum, which vibrates. Three tiny bones in the middle ear, the malleus, incus, and stapes, amplify that vibration and pass it to the oval window of the cochlea in the inner ear. Inside the fluid filled cochlea sits the basilar membrane, lined with hair cells. When those hair cells bend, transduction happens. Pitch is coded partly by place. High pitched sounds peak near the base of the cochlea, close to the oval window, and low pitched sounds peak near the far end, the apex. Signals travel along the auditory nerve, relay through the medial geniculate nucleus of the thalamus, and reach the auditory cortex in the temporal lobe. Lateral for light, medial for music.",
+            "So, the one thing to keep: rods for dim light, cones for color at the fovea, vision ends in the occipital lobe, and in hearing, hair cells on the basilar membrane do the transduction, with high pitches near the base of the cochlea."
+          ],
+          "checks": [
+            {
+              "id": "lsn-6a-s2-q1",
+              "category": "6A",
+              "topic": "Vision",
+              "skill": "S1",
+              "difficulty": 1,
+              "stem": "Walking at dusk, you see a faint shape best in your peripheral vision. Which cells are responsible?",
+              "options": {
+                "A": "Cones",
+                "B": "Rods",
+                "C": "Bipolar cells",
+                "D": "Hair cells"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Cones need brighter light and are concentrated at the fovea, the center of vision.",
+                "B": "Correct. Rods are highly sensitive to dim light and are concentrated in the periphery of the retina.",
+                "C": "Bipolar cells relay signals from photoreceptors but do not transduce light themselves.",
+                "D": "Hair cells are the receptors for hearing and balance, not vision."
+              }
+            },
+            {
+              "id": "lsn-6a-s2-q2",
+              "category": "6A",
+              "topic": "Hearing",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A patient cannot hear high pitched sounds. Where along the cochlea is damage most likely?",
+              "options": {
+                "A": "Near the apex, at the far end",
+                "B": "In the semicircular canals",
+                "C": "In the medial geniculate nucleus",
+                "D": "Near the base, by the oval window"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "The apex responds best to low pitched sounds, so damage there would affect low pitches.",
+                "B": "The semicircular canals detect head rotation for balance, not pitch.",
+                "C": "That thalamic relay handles all auditory signals, not specifically high pitches.",
+                "D": "Correct. By place theory, high frequencies cause peak vibration near the base of the basilar membrane."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Other Senses and Building Perception",
+          "paragraphs": [
+            "Let's round out the senses, then talk about how your brain builds a picture of the world. Smell is special. Odor molecules bind to olfactory receptors in the nose, and the signal goes to the olfactory bulb. Unlike the other senses, smell doesn't relay through the thalamus first. It has close links to the amygdala and hippocampus, which helps explain why a whiff of sunscreen can instantly bring back a vivid summer memory. Taste receptors on your tongue detect five basic tastes: sweet, sour, salty, bitter, and umami, the savory taste. Much of what we call flavor is actually smell working together with taste.",
+            "Your body senses matter too. Somatosensation covers touch, pressure, temperature, and pain. One idea about pain is gate control theory, which proposes that a neural gate in the spinal cord can dampen pain signals. That's why rubbing a bumped elbow helps. Then there's your sense of body position. Proprioception is knowing where your limbs are without looking, and kinesthesia is the sense of your body's movement. The vestibular sense handles balance. In the inner ear, the semicircular canals detect rotation of the head, and the otolith organs, the utricle and saccule, detect linear acceleration and head tilt. Right now, on the treadmill, all three are keeping you upright.",
+            "Now perception. Two directions of processing combine. Bottom up processing starts with the raw sensory details and builds upward to a whole. Top down processing starts with your knowledge and expectations and uses them to interpret what you sense. If you read a sloppy handwritten note and still get the message because you know the context, that's top down. The Gestalt psychologists described rules your brain uses to group things. Proximity: items close together seem to belong together. Similarity: items that look alike are grouped. Continuity: we see smooth, continuous lines instead of jagged breaks. Closure: we fill in gaps, so a circle with a missing piece still looks like a circle. And figure ground: we separate an object from its background.",
+            "Depth perception uses two kinds of cues. Binocular cues need both eyes. Retinal disparity is the slight difference between each eye's image, and convergence is your eyes turning inward for close objects. Monocular cues work with one eye. Relative size, where smaller things seem farther away. Interposition, where an object blocking another looks closer. Linear perspective, where parallel lines seem to meet in the distance. And motion parallax, where, from a moving car, nearby fence posts whip past while distant mountains barely move. Finally, perceptual constancy means you see a friend as the same size whether she's across the room or right beside you.",
+            "So, the one thing to keep: smell skips the thalamus, the vestibular system handles balance, and perception blends bottom up details with top down expectations, organized by Gestalt grouping rules and depth cues."
+          ],
+          "checks": [
+            {
+              "id": "lsn-6a-s3-q1",
+              "category": "6A",
+              "topic": "Perception",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "You see a circle with a small gap but still perceive a complete circle. Which Gestalt principle?",
+              "options": {
+                "A": "Closure",
+                "B": "Proximity",
+                "C": "Similarity",
+                "D": "Figure ground"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Closure is the tendency to fill in gaps and perceive complete, whole figures.",
+                "B": "Proximity groups items that are close together. It doesn't involve filling in a gap.",
+                "C": "Similarity groups items that look alike, such as the same color or shape.",
+                "D": "Figure ground separates an object from its background, not filling missing parts."
+              }
+            },
+            {
+              "id": "lsn-6a-s3-q2",
+              "category": "6A",
+              "topic": "Other Senses",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Spinning in an office chair makes you dizzy. Which structures detect that rotation?",
+              "options": {
+                "A": "The cochlea",
+                "B": "The olfactory bulb",
+                "C": "The semicircular canals",
+                "D": "The utricle and saccule"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "The cochlea transduces sound vibrations, not head rotation.",
+                "B": "The olfactory bulb processes smell signals.",
+                "C": "Correct. The fluid filled semicircular canals detect rotational movement of the head.",
+                "D": "These otolith organs detect linear acceleration and head tilt rather than rotation."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-6B",
+      "category": "6B",
+      "title": "Attention, Memory, and Thinking",
+      "segments": [
+        {
+          "title": "Attention and States of Consciousness",
+          "paragraphs": [
+            "In this lesson we move from sensing the world to making sense of it. First stop, attention. Your brain gets far more input than it can handle, so it filters. Selective attention means focusing on one thing while tuning out the rest. The classic example is the cocktail party effect. You're at a loud party, deep in one conversation, ignoring the chatter around you. Then someone across the room says your name, and you snap toward it. That tells us unattended information isn't totally blocked. It's still being processed at some level, and meaningful stuff can break through.",
+            "Divided attention is trying to do two things at once. It works for automatic, well practiced tasks, like walking while talking. It falls apart for effortful tasks. Texting while driving is the dangerous textbook case. A related idea is inattentional blindness, failing to notice something obvious in plain sight because your focus is elsewhere. In famous studies, people counting basketball passes in a video completely missed a person in a gorilla suit strolling through the scene. Don't confuse that with change blindness, which is failing to notice that something in a scene has changed.",
+            "Now consciousness, your awareness of yourself and your surroundings. It varies across states, from alert wakefulness to deep sleep. Brain waves track these states. When you're awake and alert, you show fast beta waves. When awake but relaxed, eyes closed, you show alpha waves. Sleep moves through stages. Stage one, called N1, is light sleep with theta waves. You might feel that sudden falling jerk here. Stage two, N2, has bursts called sleep spindles and sharp waves called K complexes. Stage three, N3, is deep slow wave sleep, dominated by slow delta waves. It's hardest to wake someone from N3, and it's when sleepwalking tends to happen. Then comes REM, rapid eye movement sleep. Brain activity looks almost awake, vivid dreaming happens, but your voluntary muscles are basically paralyzed. That mismatch is why REM is called paradoxical sleep. Across the night, you cycle through these stages roughly every ninety minutes, with more REM toward morning.",
+            "Your sleep wake cycle follows a circadian rhythm of about twenty four hours, guided by light. When it gets dark, the pineal gland releases melatonin, which promotes sleep. Consciousness can also be altered by drugs. Depressants, like alcohol and benzodiazepines, slow nervous system activity. Stimulants, like caffeine, nicotine, and cocaine, ramp it up. Opioids relieve pain and depress breathing. Hallucinogens, like LSD, distort perception. Many drugs of abuse increase dopamine in the brain's reward pathway, which helps explain addiction.",
+            "So, the one thing to keep: attention is a filter that can still let meaningful information through, and sleep cycles from light N1 through deep N3 delta sleep to dreaming REM sleep, where the brain is active but the body is still."
+          ],
+          "checks": [
+            {
+              "id": "lsn-6b-s1-q1",
+              "category": "6B",
+              "topic": "Consciousness",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "An EEG shows mostly slow delta waves, and the sleeper is very hard to wake. Which stage?",
+              "options": {
+                "A": "REM sleep",
+                "B": "Stage N1",
+                "C": "Stage N2",
+                "D": "Stage N3"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "REM shows fast, awake looking brain activity, not slow delta waves.",
+                "B": "N1 is light sleep with theta waves, and people wake easily from it.",
+                "C": "N2 is marked by sleep spindles and K complexes, not mostly delta waves.",
+                "D": "Correct. N3 is deep slow wave sleep dominated by delta waves, and waking someone is hardest here."
+              }
+            },
+            {
+              "id": "lsn-6b-s1-q2",
+              "category": "6B",
+              "topic": "Attention",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "Absorbed in a phone call, you miss a friend waving right in front of you. What is this?",
+              "options": {
+                "A": "Change blindness",
+                "B": "Inattentional blindness",
+                "C": "The cocktail party effect",
+                "D": "Sensory adaptation"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Change blindness is failing to notice a change in a scene. Here, nothing changed, you missed something present.",
+                "B": "Correct. Focusing elsewhere caused you to miss something obvious in plain view.",
+                "C": "That's when meaningful unattended information, like your name, breaks through. Here nothing broke through.",
+                "D": "Adaptation is reduced response to a constant stimulus, not missing an unexpected one."
+              }
+            }
+          ]
+        },
+        {
+          "title": "How Memory Works and Fails",
+          "paragraphs": [
+            "Memory has three basic steps. Encoding gets information in, storage keeps it, and retrieval gets it back out. Let's start with encoding. Some things are encoded automatically, like remembering where you parked this morning. Other things take effortful processing, like memorizing amino acids. How deeply you process matters. Thinking about what a word means, called semantic encoding, sticks better than noticing how it looks or sounds. So when you study, connect new facts to things you already know. Making it personal works even better, which is called the self reference effect.",
+            "Now storage. Information first hits sensory memory, which lasts only a moment. Visual sensory memory is called iconic memory, and lasts under a second. Auditory sensory memory is echoic memory, and lasts a few seconds. What you pay attention to moves into short term memory, which holds roughly seven items for about twenty to thirty seconds unless you rehearse it. You can stretch that capacity by chunking, grouping items into meaningful units, like reading a phone number as three chunks instead of ten digits. Working memory is the active workspace where you hold and manipulate information, like doing mental math. Long term memory has huge capacity. It splits into explicit memory, also called declarative, which you consciously recall, and implicit memory, which you don't. Explicit memory includes episodic memories, your personal experiences, like your last birthday, and semantic memories, general facts, like Paris being the capital of France. Implicit memory includes procedural memory, like riding a bike, and priming, where earlier exposure quietly shapes later responses.",
+            "Retrieval comes in a few forms. Recall is pulling information out with no hints, like a fill in the blank question. Recognition is identifying the right answer from options, which is easier, like multiple choice. Relearning shows that even forgotten material comes back faster the second time. Remember a list and you'll show the serial position effect: you remember the first items best, called the primacy effect, and the last items best, called the recency effect.",
+            "And forgetting. Hermann Ebbinghaus showed that forgetting is fast at first, then levels off. That's the forgetting curve, and spaced review fights it. Interference is a big cause of forgetting, and there are two kinds students mix up. Proactive interference is when old information gets in the way of new. You keep typing your old password after changing it. Retroactive interference is when new information disrupts old. After learning Spanish, your high school French gets harder to recall. A memory trick: pro means forward, the old pushes forward into the new. Retro means backward, the new reaches back to disrupt the old. Memory is also reconstructive. Elizabeth Loftus showed that how a question is worded can alter eyewitness memories, which is called the misinformation effect.",
+            "So, the one thing to keep: deep, meaningful encoding works best, and with interference, proactive is old disrupting new, retroactive is new disrupting old."
+          ],
+          "checks": [
+            {
+              "id": "lsn-6b-s2-q1",
+              "category": "6B",
+              "topic": "Memory",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "After moving, you keep giving your old address when asked for your new one. Which concept?",
+              "options": {
+                "A": "Retroactive interference",
+                "B": "The misinformation effect",
+                "C": "Proactive interference",
+                "D": "Decay"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Retroactive interference is new learning disrupting old memories. Here the old is disrupting the new.",
+                "B": "That involves memories distorted by misleading information after an event.",
+                "C": "Correct. Previously learned information, the old address, interferes with recalling the new address.",
+                "D": "Decay is fading from disuse. Here the old memory is strong and intrudes, which is interference."
+              }
+            },
+            {
+              "id": "lsn-6b-s2-q2",
+              "category": "6B",
+              "topic": "Memory",
+              "skill": "S2",
+              "difficulty": 1,
+              "stem": "You easily ride a bike after years off, without thinking about how. What memory type?",
+              "options": {
+                "A": "Procedural memory",
+                "B": "Episodic memory",
+                "C": "Semantic memory",
+                "D": "Iconic memory"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Procedural memory is implicit memory for skills and how to do things.",
+                "B": "Episodic memory is explicit memory of specific personal events, like your first bike ride.",
+                "C": "Semantic memory is explicit knowledge of facts and concepts.",
+                "D": "Iconic memory is a brief visual sensory memory lasting under a second."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Thinking, Problem Solving, and Language",
+          "paragraphs": [
+            "Now cognition, the mental work of thinking, knowing, and problem solving. Let's start with how it develops. Jean Piaget proposed that children move through four stages. In the sensorimotor stage, from birth to about age two, babies learn through senses and actions, and they develop object permanence, the understanding that things still exist when hidden. That's why peekaboo is thrilling. In the preoperational stage, about two to seven, kids use symbols and pretend play but are egocentric, struggling to see others' perspectives. They also lack conservation. Pour juice from a short wide glass into a tall thin one, and they'll insist there's more juice now. In the concrete operational stage, about seven to eleven, kids master conservation and logic about concrete things. Finally, in the formal operational stage, from about twelve on, they can reason abstractly and hypothetically.",
+            "Adults solve problems in a few ways. An algorithm is a step by step procedure that guarantees an answer, like trying every combination on a lock. It's reliable but slow. A heuristic is a mental shortcut. It's fast but can mislead. The availability heuristic judges likelihood by how easily examples come to mind. After seeing news about a plane crash, you might overestimate the danger of flying. The representativeness heuristic judges by how well something matches a prototype. You meet a quiet person who loves poetry and assume she's a librarian rather than a salesperson, ignoring that salespeople are far more common.",
+            "Several biases trip us up. Confirmation bias is seeking information that supports what you already believe. Belief perseverance is clinging to a belief even after the evidence is discredited. Functional fixedness is seeing objects only by their usual use, like not realizing a coin could work as a screwdriver. A mental set is sticking with a strategy that worked before, even when a better one exists.",
+            "Last, language. It has building blocks. Phonemes are the basic sounds. Morphemes are the smallest units of meaning, like the s that makes a word plural. Semantics is meaning, syntax is word order and grammar, and pragmatics is how context shapes meaning. How do we acquire language? Noam Chomsky's nativist view says we're born with a language acquisition device. B. F. Skinner's learning view says we learn through reinforcement and imitation. The interactionist view says biology and social interaction work together. The Sapir Whorf hypothesis, or linguistic relativity, says language shapes how we think. In the brain, Broca's area in the frontal lobe supports speech production, so damage there causes halting, effortful speech, while comprehension stays mostly intact. Wernicke's area in the temporal lobe supports comprehension, so damage there causes fluent but meaningless speech.",
+            "So, the one thing to keep: heuristics are fast shortcuts that can mislead, Piaget's kids gain conservation in the concrete operational stage, and Broca's is for producing speech while Wernicke's is for understanding it."
+          ],
+          "checks": [
+            {
+              "id": "lsn-6b-s3-q1",
+              "category": "6B",
+              "topic": "Cognition",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "After seeing shark attack news, a swimmer thinks sharks are a major beach danger. Which heuristic?",
+              "options": {
+                "A": "Representativeness heuristic",
+                "B": "Availability heuristic",
+                "C": "Confirmation bias",
+                "D": "Functional fixedness"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "That judges by similarity to a prototype, not by how easily examples come to mind.",
+                "B": "Correct. Vivid, recent examples are easy to recall, so the risk feels more likely than it is.",
+                "C": "Confirmation bias is seeking evidence for an existing belief, not judging likelihood by memorable examples.",
+                "D": "Functional fixedness is seeing objects only by their usual use."
+              }
+            },
+            {
+              "id": "lsn-6b-s3-q2",
+              "category": "6B",
+              "topic": "Language",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "After a stroke, a man speaks fluently but his sentences make no sense. Which area is likely damaged?",
+              "options": {
+                "A": "Broca's area",
+                "B": "The occipital lobe",
+                "C": "The cerebellum",
+                "D": "Wernicke's area"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Broca's damage causes halting, effortful speech with fairly intact comprehension.",
+                "B": "The occipital lobe processes vision, not language comprehension.",
+                "C": "The cerebellum coordinates movement and balance, not language meaning.",
+                "D": "Correct. Wernicke's area supports comprehension, so damage causes fluent but meaningless speech."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-6C",
+      "category": "6C",
+      "title": "Emotion and Stress",
+      "segments": [
+        {
+          "title": "What Emotions Are and Where They Come From",
+          "paragraphs": [
+            "Here's a question worth asking on a run. When your heart pounds, are you scared because your heart is pounding? Or is your heart pounding because you're scared? Psychologists have argued about this for over a century. First, let's define emotion. An emotion has three components. There's a physiological component, like a racing heart or sweaty palms. There's a behavioral component, like a smile, a frown, or running away. And there's a cognitive component, your subjective interpretation of what you're feeling. Paul Ekman's research found that certain emotions, including happiness, sadness, fear, anger, surprise, and disgust, show recognizable facial expressions across cultures. That suggests these basic emotions are universal, with roots in evolution.",
+            "Now the three classic theories. The James Lange theory says the body comes first. You see a bear, your heart races and you start to tremble, and then you interpret that bodily arousal as fear. In other words, you feel afraid because you're trembling. The Cannon Bard theory pushed back. Walter Cannon and Philip Bard argued that the physiological arousal and the emotional experience happen at the same time, independently, with the thalamus sending signals to both the body and the cortex at once. You see the bear, and your heart races and you feel fear simultaneously. One clue they pointed to: very different emotions can produce very similar bodily arousal, so arousal alone can't tell you which emotion you're feeling.",
+            "That leads to the third theory, the Schachter Singer theory, also called the two factor theory. Stanley Schachter and Jerome Singer said emotion needs two things: physiological arousal plus a cognitive label for it. The arousal is general, and you look to the situation to decide what it means. Imagine your heart is racing after three cups of coffee, and someone cuts in front of you in line. You might label that arousal as anger. Same arousal at a surprise party, and you might call it excitement. A quick way to keep these straight: James Lange, body then emotion. Cannon Bard, body and emotion together. Schachter Singer, body plus a label equals emotion.",
+            "In the brain, the limbic system is central to emotion. The amygdala is especially important for fear and for detecting threats, and it helps attach emotional weight to memories. The hippocampus helps form those memories. The prefrontal cortex helps regulate emotions, letting you calm down instead of acting on every impulse. The autonomic nervous system drives the bodily side, with the sympathetic branch revving you up and the parasympathetic branch calming you down.",
+            "So, the one thing to keep: James Lange says arousal comes first, Cannon Bard says arousal and feeling happen together, and Schachter Singer says arousal plus a cognitive label creates the emotion."
+          ],
+          "checks": [
+            {
+              "id": "lsn-6c-s1-q1",
+              "category": "6C",
+              "topic": "Emotion",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "A theory says you feel sad because you notice yourself crying. Which theory is this?",
+              "options": {
+                "A": "James Lange theory",
+                "B": "Cannon Bard theory",
+                "C": "Schachter Singer theory",
+                "D": "Drive reduction theory"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. James Lange holds that the bodily response comes first and the emotion follows from it.",
+                "B": "Cannon Bard says arousal and emotion happen simultaneously and independently.",
+                "C": "Schachter Singer requires arousal plus a cognitive label from the situation.",
+                "D": "Drive reduction is a theory of motivation about restoring homeostasis, not about how emotions arise."
+              }
+            },
+            {
+              "id": "lsn-6c-s1-q2",
+              "category": "6C",
+              "topic": "Emotion",
+              "skill": "S2",
+              "difficulty": 3,
+              "stem": "Aroused after a workout, a man meets someone and decides he feels attraction. Which theory fits best?",
+              "options": {
+                "A": "James Lange theory",
+                "B": "Cannon Bard theory",
+                "C": "Schachter Singer theory",
+                "D": "Drive reduction theory"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "James Lange doesn't emphasize interpreting arousal using situational cues.",
+                "B": "Cannon Bard says the feeling arises alongside arousal, not from labeling it afterward.",
+                "C": "Correct. General arousal from exercise gets a cognitive label based on the situation, here attraction.",
+                "D": "Drive reduction is a theory of motivation, not of how emotions are experienced."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Stress and How We Cope",
+          "paragraphs": [
+            "Now stress. Here's the key idea: stress isn't just about what happens to you. It's about how you interpret what happens. Richard Lazarus described this through appraisal. In primary appraisal, you ask, is this a threat? A pop quiz might seem threatening, or it might seem irrelevant. In secondary appraisal, you ask, can I handle it? Do I have the resources to cope? If you see the quiz as a threat and you feel unprepared, stress goes up. Two students can face the same exam and feel very different levels of stress because they appraise it differently.",
+            "The things that cause stress are called stressors, and they come in different sizes. Cataclysmic events are sudden, large scale disasters that affect many people, like an earthquake or a hurricane. Personal stressors are major life events, like a divorce, a death in the family, or even a happy change, like a wedding or a new job. And then there are daily hassles, the small annoyances, like traffic, a lost phone charger, or a noisy roommate. Don't underestimate daily hassles. They add up, and can predict health problems surprisingly well.",
+            "How does the body respond to stress? Hans Selye described the general adaptation syndrome, which has three stages. First is alarm. Your body detects the stressor and launches a fight or flight response. The sympathetic nervous system kicks in, and the adrenal glands release adrenaline and cortisol. Second is resistance. Your body stays revved up, trying to cope with a stressor that won't go away. Third is exhaustion. If the stress keeps going, your resources run low, and you become more vulnerable to illness. That's why long term stress is linked to a weaker immune system, high blood pressure, and heart disease. The hormone side of this is the HPA axis, short for the hypothalamic pituitary adrenal axis, which ends with cortisol release.",
+            "Now coping. There are two broad styles. Problem focused coping tackles the stressor directly. Stressed about an exam? You build a study schedule. Emotion focused coping manages your emotional reaction instead. You go for a run, talk to a friend, or practice deep breathing. Neither is always better. Problem focused coping works well when you can change the situation. Emotion focused coping helps when you can't, like waiting on test results. Healthy stress management includes exercise, which, yes, you're doing right now, plus good sleep, social support, relaxation, and a sense of control.",
+            "So, the one thing to keep: stress depends on your appraisal, Selye's general adaptation syndrome runs alarm, resistance, and exhaustion, and coping can target the problem itself or your emotional response to it."
+          ],
+          "checks": [
+            {
+              "id": "lsn-6c-s2-q1",
+              "category": "6C",
+              "topic": "Stress",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Months into a stressful job, a worker gets sick often and feels drained. Which stage of Selye's model?",
+              "options": {
+                "A": "Alarm",
+                "B": "Resistance",
+                "C": "Secondary appraisal",
+                "D": "Exhaustion"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Alarm is the initial fight or flight reaction when a stressor first appears.",
+                "B": "In resistance, the body is still coping with sustained arousal and hasn't yet run down.",
+                "C": "Secondary appraisal is Lazarus's step of judging whether you can cope, not a Selye stage.",
+                "D": "Correct. With prolonged stress, resources are depleted and vulnerability to illness rises."
+              }
+            },
+            {
+              "id": "lsn-6c-s2-q2",
+              "category": "6C",
+              "topic": "Stress",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Facing a deadline, a student breaks the project into daily tasks. Which coping style is this?",
+              "options": {
+                "A": "Emotion focused coping",
+                "B": "Problem focused coping",
+                "C": "Primary appraisal",
+                "D": "Avoidance"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Emotion focused coping manages feelings, like venting or relaxing, rather than fixing the stressor.",
+                "B": "Correct. Breaking the work into tasks directly addresses the source of the stress.",
+                "C": "Primary appraisal is judging whether something is a threat, not a coping strategy.",
+                "D": "Avoidance means steering clear of the stressor. This student is tackling it head on."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-7A",
+      "category": "7A",
+      "title": "What Drives Us and Who We Are",
+      "segments": [
+        {
+          "title": "Genes, Environment, and Motivation",
+          "paragraphs": [
+            "This lesson is about individual influences on behavior, starting with biology. Behavior comes from an interplay of genes and environment, often called nature and nurture. How do researchers tease them apart? Two main tools. Twin studies compare identical twins, who share essentially all their genes, with fraternal twins, who share about half, like regular siblings. If identical twins are much more alike on a trait than fraternal twins, genes likely play a big role. Adoption studies compare adopted children to their biological parents and to their adoptive parents. Resembling the biological parents points to genes. Resembling the adoptive parents points to environment. The term heritability describes how much of the variation in a trait, across a population, can be explained by genetic differences. Careful: it's about differences in a group, not about how much of one person's trait comes from genes.",
+            "Now motivation, the forces that get us moving toward goals. Several theories each capture a piece. Instinct theory says behavior is driven by innate, unlearned patterns, like a baby's rooting reflex. Drive reduction theory, associated with Clark Hull, says that a physiological need creates an uncomfortable state of tension, a drive, that pushes us to restore balance, or homeostasis. You're dehydrated, you feel thirsty, you drink, and the drive goes away. But drive reduction can't explain why people ride roller coasters or skydive. That's where arousal theory comes in. It says we seek an optimal level of arousal. The Yerkes Dodson law adds that performance is best at a moderate level of arousal. Too little and you're sluggish. Too much and you choke. For hard tasks, the sweet spot is a bit lower. Incentive theory says we're pulled by external rewards, like money or praise.",
+            "Abraham Maslow arranged needs in a hierarchy. At the bottom are physiological needs, like food and sleep. Then safety. Then love and belonging. Then esteem. At the top is self actualization, reaching your full potential. Generally, lower needs must be met before higher ones take priority. Self determination theory, from Edward Deci and Richard Ryan, says we have three core psychological needs: autonomy, competence, and relatedness.",
+            "Finally, intrinsic versus extrinsic motivation. Intrinsic motivation comes from within, doing something because it's enjoyable or meaningful. Extrinsic motivation comes from outside, like grades, pay, or trophies. Here's a twist called the overjustification effect. If you start rewarding someone for something they already love doing, their intrinsic motivation can drop. Pay a child to draw, and when the payments stop, they may draw less than before.",
+            "So, the one thing to keep: twin and adoption studies separate genes from environment, drive reduction is about restoring homeostasis, and the Yerkes Dodson law says performance peaks at moderate arousal."
+          ],
+          "checks": [
+            {
+              "id": "lsn-7a-s1-q1",
+              "category": "7A",
+              "topic": "Motivation",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "A test taker performs best when mildly nervous, worse when calm or panicked. Which principle?",
+              "options": {
+                "A": "Drive reduction theory",
+                "B": "The Yerkes Dodson law",
+                "C": "Incentive theory",
+                "D": "The overjustification effect"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Drive reduction is about relieving tension from physiological needs, not an optimal arousal level.",
+                "B": "Correct. Performance peaks at a moderate level of arousal and drops at the extremes.",
+                "C": "Incentive theory says external rewards pull behavior. It doesn't describe the arousal curve.",
+                "D": "That's when external rewards undermine intrinsic motivation."
+              }
+            },
+            {
+              "id": "lsn-7a-s1-q2",
+              "category": "7A",
+              "topic": "Biological Bases of Behavior",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Identical twins are far more similar on a trait than fraternal twins. What does this suggest?",
+              "options": {
+                "A": "The trait is mostly environmental",
+                "B": "The trait is learned through modeling",
+                "C": "Genes contribute substantially to the trait",
+                "D": "The trait has zero heritability"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "If environment drove it, identical and fraternal twins raised together would look similarly alike.",
+                "B": "Modeling is environmental, and both twin types share similar models at home.",
+                "C": "Correct. Identical twins share more genes, so greater similarity points to a genetic influence.",
+                "D": "Zero heritability would mean genes explain none of the variation, the opposite of this finding."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Personality and Attitudes",
+          "paragraphs": [
+            "Personality is your characteristic pattern of thinking, feeling, and behaving that stays fairly stable over time. There are several major perspectives, and the MCAT loves to ask which one a statement fits. First, the psychoanalytic perspective of Sigmund Freud. He described three parts of the mind. The id is the primitive, pleasure seeking part. The superego is your internalized moral conscience. And the ego is the referee, balancing the id's demands, the superego's rules, and reality. To manage anxiety, the ego uses defense mechanisms, mostly unconsciously. Repression pushes painful memories out of awareness. Projection attributes your own unacceptable feelings to someone else. Displacement redirects feelings onto a safer target, like yelling at your dog after a bad day at work. Rationalization makes up a reasonable sounding excuse. Sublimation channels unacceptable impulses into acceptable ones, like turning aggression into competitive sports.",
+            "Second, the humanistic perspective, with Carl Rogers and Abraham Maslow. It focuses on growth, free will, and reaching your potential. Rogers emphasized the self concept and unconditional positive regard, accepting someone fully, flaws and all. Third, the trait perspective. It describes personality with measurable traits. The best known model is the Big Five, which you can remember as OCEAN: openness, conscientiousness, extraversion, agreeableness, and neuroticism. Hans Eysenck also proposed broad trait dimensions, such as extraversion and neuroticism. Fourth, the behaviorist perspective, from B. F. Skinner, says personality is just a collection of learned behaviors shaped by reinforcement. Fifth, the social cognitive perspective, linked to Albert Bandura, says personality comes from the interaction of behavior, thoughts, and environment, a concept called reciprocal determinism. Julian Rotter's idea of locus of control fits here too. People with an internal locus of control believe they shape their outcomes. People with an external locus believe luck or others control them. And finally, the biological perspective ties personality to genes and brain chemistry.",
+            "Now attitudes. An attitude is your evaluation of a person, object, or idea. A handy framework is the ABC model. A is affective, how you feel about it. B is behavioral, how you act toward it. C is cognitive, what you believe about it. Take someone's attitude toward exercise. Affective: I love how running feels. Behavioral: I run four times a week. Cognitive: I believe running protects my heart. Attitudes and behavior influence each other, and we'll explore how attitudes change in the lesson on attitude and behavior change.",
+            "So, the one thing to keep: know your perspectives by their key ideas. Freud has id, ego, superego, and defense mechanisms. Humanists focus on growth. Trait theorists use the Big Five. Social cognitive theorists use reciprocal determinism. And attitudes have affective, behavioral, and cognitive parts."
+          ],
+          "checks": [
+            {
+              "id": "lsn-7a-s2-q1",
+              "category": "7A",
+              "topic": "Personality",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "After a fight with her boss, a woman comes home and snaps at her roommate. Which defense mechanism?",
+              "options": {
+                "A": "Displacement",
+                "B": "Projection",
+                "C": "Sublimation",
+                "D": "Repression"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. She redirects her anger from a threatening target, the boss, to a safer one, the roommate.",
+                "B": "Projection attributes your own unacceptable feelings to someone else, not redirecting them.",
+                "C": "Sublimation channels impulses into socially acceptable outlets, not snapping at someone.",
+                "D": "Repression pushes painful thoughts out of awareness. Her anger is clearly expressed."
+              }
+            },
+            {
+              "id": "lsn-7a-s2-q2",
+              "category": "7A",
+              "topic": "Personality",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A theorist says behavior, thoughts, and environment all influence one another. Which perspective is this?",
+              "options": {
+                "A": "Psychoanalytic perspective",
+                "B": "Trait perspective",
+                "C": "Behaviorist perspective",
+                "D": "Social cognitive perspective"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Psychoanalytic theory emphasizes unconscious conflicts among id, ego, and superego.",
+                "B": "Trait theory describes stable characteristics, like the Big Five, rather than mutual influences.",
+                "C": "Behaviorism focuses on reinforcement of behavior and downplays internal thoughts.",
+                "D": "Correct. This is Bandura's reciprocal determinism, the hallmark of the social cognitive view."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Psychological Disorders",
+          "paragraphs": [
+            "Let's talk about psychological disorders. First, two ways of understanding them. The biomedical approach treats disorders mainly as physical illnesses, focusing on genes, brain chemistry, and medication. The biopsychosocial approach looks at biological, psychological, and social factors together. For example, depression might involve a genetic vulnerability, a habit of negative thinking, and a recent job loss. The MCAT generally favors the biopsychosocial view. In the United States, clinicians diagnose disorders using the DSM, the Diagnostic and Statistical Manual of Mental Disorders, now in its fifth edition.",
+            "Let's tour the major categories. Anxiety disorders involve excessive fear or worry. Generalized anxiety disorder is persistent worry about many things. Panic disorder involves sudden, intense panic attacks with a pounding heart and a sense of doom. Specific phobias are intense fears of particular things, like heights or spiders. Obsessive compulsive disorder is its own category in the current DSM. Obsessions are intrusive, unwanted thoughts, like fear of germs. Compulsions are repetitive behaviors done to relieve that anxiety, like handwashing over and over. Post traumatic stress disorder, which follows a traumatic event, involves flashbacks, avoidance, and heightened arousal.",
+            "Mood disorders, next. Major depressive disorder involves at least two weeks of depressed mood or loss of interest in things, plus symptoms like changes in sleep and appetite, fatigue, and feelings of worthlessness. Depression has been linked to lower activity of serotonin and norepinephrine, though the full picture is more complex. Bipolar disorder involves episodes of mania, a period of elevated or irritable mood, high energy, little need for sleep, racing thoughts, and risky behavior. Bipolar one requires at least one full manic episode. Bipolar two involves milder hypomanic episodes along with major depressive episodes.",
+            "Schizophrenia is a serious disorder involving a break from reality. Its symptoms come in two groups, and the names can be confusing. Positive symptoms are things added to normal experience: hallucinations, like hearing voices, delusions, which are firmly held false beliefs, and disorganized speech. Negative symptoms are things taken away: flat emotional expression, lack of motivation, and reduced speech. Positive doesn't mean good. It means added. The dopamine hypothesis proposes that excess dopamine activity contributes to positive symptoms, which is why many antipsychotic medications block dopamine receptors.",
+            "A few more. Dissociative disorders involve disruptions in memory or identity, such as dissociative amnesia. Somatic symptom disorder involves distressing focus on physical symptoms. Personality disorders are rigid, long lasting patterns that cause problems, such as antisocial personality disorder, marked by disregard for others' rights.",
+            "So, the one thing to keep: the biopsychosocial model explains disorders through biology, psychology, and social context, and in schizophrenia, positive symptoms are added experiences like hallucinations, while negative symptoms are losses like flat affect."
+          ],
+          "checks": [
+            {
+              "id": "lsn-7a-s3-q1",
+              "category": "7A",
+              "topic": "Psychological Disorders",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "A patient with schizophrenia shows little emotion and rarely speaks. What are these?",
+              "options": {
+                "A": "Positive symptoms",
+                "B": "Manic symptoms",
+                "C": "Negative symptoms",
+                "D": "Compulsions"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Positive symptoms are additions to experience, like hallucinations and delusions.",
+                "B": "Mania involves elevated mood and high energy, the opposite of this presentation.",
+                "C": "Correct. Flat affect and reduced speech are losses of normal function, which are negative symptoms.",
+                "D": "Compulsions are repetitive behaviors done to reduce anxiety, as in obsessive compulsive disorder."
+              }
+            },
+            {
+              "id": "lsn-7a-s3-q2",
+              "category": "7A",
+              "topic": "Psychological Disorders",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A man sleeps two hours a night for a week, feels invincible, and spends recklessly. What is this?",
+              "options": {
+                "A": "A panic attack",
+                "B": "A manic episode",
+                "C": "Generalized anxiety",
+                "D": "A negative symptom of schizophrenia"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "A panic attack is a brief surge of intense fear, not a week of elevated mood.",
+                "B": "Correct. Decreased need for sleep, grandiosity, and risky spending are hallmarks of mania.",
+                "C": "Generalized anxiety involves persistent worry, not euphoria and recklessness.",
+                "D": "Negative symptoms are losses like flat affect, not elevated energy."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-7B",
+      "category": "7B",
+      "title": "How Other People Shape What We Do",
+      "segments": [
+        {
+          "title": "The Power of Being Watched",
+          "paragraphs": [
+            "This lesson is about how other people change what we do, sometimes in surprising ways. Let's start with what happens when people simply watch you. Robert Zajonc explained a pattern called social facilitation. Having an audience raises your arousal. That arousal boosts your dominant, most practiced response. So on simple or well learned tasks, you do better with people watching. On complex or new tasks, you do worse. A seasoned runner might set a personal best with a crowd cheering. Someone learning to juggle will probably drop everything the moment friends start watching.",
+            "Now flip it. When you're working in a group and your individual effort isn't being tracked, a different thing happens. Social loafing is the tendency to put in less effort on a group task than you would alone. Think of a group project where one person does all the work, or a tug of war where each person pulls a bit less as the team grows. Here's how to keep these straight: social facilitation is about being individually watched. Social loafing is about blending into a group where no one can tell who did what.",
+            "Blending in can go further. Deindividuation is losing your sense of self and personal responsibility in a group, especially when you're anonymous and highly aroused. It helps explain why people in a crowd, maybe wearing masks or uniforms, sometimes do things they'd never do alone, like rioting or vandalism. Then there's the bystander effect. The more people who witness an emergency, the less likely any one of them is to help. John Darley and Bibb Latané studied this, and one key cause is diffusion of responsibility. Everyone assumes someone else will step in.",
+            "Other people also pressure us to go along. Conformity is changing your behavior or beliefs to match a group. Solomon Asch showed participants simple lines and asked which matched a reference line. When a group of actors all gave an obviously wrong answer, many participants went along at least some of the time. There are two motives. Normative social influence is conforming to fit in and be liked. Informational social influence is conforming because you think the group knows better. Obedience is different. It's following direct orders from an authority figure. Stanley Milgram found that a majority of participants, told by an experimenter to deliver what they believed were increasingly strong electric shocks, went all the way to the highest level. No real shocks were given, but the results were sobering.",
+            "So, the one thing to keep: an audience helps easy tasks and hurts hard ones, crowds can bring social loafing, deindividuation, and the bystander effect, and conformity follows a group while obedience follows an authority."
+          ],
+          "checks": [
+            {
+              "id": "lsn-7b-s1-q1",
+              "category": "7B",
+              "topic": "How the Presence of Others Affects Individual Behavior",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Dozens of people pass a collapsed man on a busy street, each assuming someone else will help. What concept?",
+              "options": {
+                "A": "Social loafing",
+                "B": "Deindividuation",
+                "C": "Group polarization",
+                "D": "The bystander effect"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Social loafing is reduced effort on a shared group task, not failing to help in an emergency.",
+                "B": "Deindividuation is losing self awareness in a crowd, often leading to uninhibited behavior.",
+                "C": "Group polarization is a group discussion making views more extreme.",
+                "D": "Correct. With many witnesses, diffusion of responsibility makes each person less likely to help."
+              }
+            },
+            {
+              "id": "lsn-7b-s1-q2",
+              "category": "7B",
+              "topic": "How the Presence of Others Affects Individual Behavior",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "An expert pianist plays better in front of an audience than alone. Which concept explains this?",
+              "options": {
+                "A": "Social facilitation",
+                "B": "Social loafing",
+                "C": "Normative social influence",
+                "D": "Obedience"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. An audience boosts performance on well practiced tasks, as Zajonc described.",
+                "B": "Social loafing is reduced effort when individual contributions aren't tracked.",
+                "C": "That is conforming to fit in with a group, not performing better in front of others.",
+                "D": "Obedience is following an authority's commands, which doesn't apply here."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Group Decisions and Social Norms",
+          "paragraphs": [
+            "Next, how groups make decisions, and the unwritten rules that guide us. You might expect a group to reach more moderate decisions than individuals. Often, the opposite happens. Group polarization is the tendency for group discussion to push members toward a more extreme version of the view they already leaned toward. A group of friends who are mildly annoyed about a new campus policy talk it over and come out furious. A group of cautious investors talks and becomes even more cautious. The direction depends on where the group started. Discussion just amplifies it.",
+            "Another danger is groupthink, described by Irving Janis. Groupthink happens when the desire for harmony and agreement overrides careful, realistic thinking. Members hold back doubts, feel an illusion that the group can't be wrong, and pressure dissenters to fall in line. Some members even act as mind guards, shielding the group from contrary information. The result can be disastrous decisions. Cohesive groups with a strong, directive leader and isolation from outside opinions are especially at risk. To prevent it, leaders can invite criticism, bring in outside experts, or assign someone to play devil's advocate. Here's the contrast: group polarization is about views becoming more extreme. Groupthink is about the drive for consensus shutting down critical thinking.",
+            "Now social norms, the shared expectations about how people should behave. Sociologists sort them by how seriously a violation is taken. Folkways are everyday customs, like not standing too close to strangers in an elevator, or saying thank you. Breaking them just seems a bit rude or odd. Mores are norms with moral weight, like not stealing or not lying under oath. Breaking them brings serious disapproval. Taboos are the strongest. They're so offensive that even talking about them is upsetting, like cannibalism or incest. Some mores and taboos also become formal laws.",
+            "Norms are enforced through sanctions, which are rewards or penalties. Sanctions can be positive, like praise or a promotion, or negative, like a fine or a cold shoulder. They can also be formal, coming from official institutions, like a diploma or a jail sentence, or informal, coming from everyday social interaction, like a smile or an eye roll. Together, norms and sanctions are part of social control, the ways a society encourages conformity to its rules.",
+            "So, the one thing to keep: group polarization makes views more extreme, groupthink sacrifices good judgment for harmony, and norms range from mild folkways, to moral mores, to unthinkable taboos."
+          ],
+          "checks": [
+            {
+              "id": "lsn-7b-s2-q1",
+              "category": "7B",
+              "topic": "Group Decision-Making Processes",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "A tight knit committee approves a bad plan because no one wants to disrupt the harmony. What is this?",
+              "options": {
+                "A": "Group polarization",
+                "B": "Groupthink",
+                "C": "Social loafing",
+                "D": "Deindividuation"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Polarization is views becoming more extreme, not suppressing doubts to keep the peace.",
+                "B": "Correct. The desire for consensus overrides critical evaluation, which is groupthink.",
+                "C": "Social loafing is reduced individual effort, not flawed group consensus.",
+                "D": "Deindividuation is losing self awareness in an anonymous crowd."
+              }
+            },
+            {
+              "id": "lsn-7b-s2-q2",
+              "category": "7B",
+              "topic": "Normative and Nonnormative Behavior",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "Someone wears pajamas to a formal wedding and gets odd looks. Which norm was broken?",
+              "options": {
+                "A": "A taboo",
+                "B": "A more",
+                "C": "A folkway",
+                "D": "A formal sanction"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "Taboos are deeply offensive acts, far more serious than unusual clothing.",
+                "B": "Mores carry moral weight, like prohibitions on stealing. Clothing choice is not a moral issue.",
+                "C": "Correct. Dress customs are folkways, and breaking them brings mild, informal disapproval.",
+                "D": "A sanction is a response to a norm, not the norm itself, and odd looks are informal."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Deviance, Collective Behavior, and Socialization",
+          "paragraphs": [
+            "Let's look at what happens when people break norms, and how we learn norms in the first place. Deviance is any violation of social norms, from a minor faux pas to a serious crime. Importantly, deviance is relative. What's deviant in one culture or era can be normal in another. Sociologists have several theories about why deviance happens.",
+            "Émile Durkheim introduced anomie, a state where social norms break down or become unclear, so people lose their sense of guidance. Robert Merton built on this with strain theory. He argued that deviance happens when society pushes everyone toward the same goals, like wealth, but doesn't give everyone legitimate means to reach them. That gap creates strain, and some people respond by turning to illegitimate means, like theft. Edwin Sutherland's differential association theory says deviance is learned through the people you spend time with. If your close friends shoplift and treat it as normal, you're more likely to as well. Labeling theory says deviance is partly about the labels society attaches. Primary deviance is a minor, early act that doesn't change how you see yourself. Secondary deviance happens after you've been labeled deviant, when you start to accept that label and act on it. A teen caught once and branded a troublemaker might come to see himself that way, and act the part.",
+            "Groups of people sometimes act together in ways that break from everyday norms. This is collective behavior, and it's usually short lived. Fads are brief, intense enthusiasms, like a viral dance or a must have toy. Mass hysteria is a shared, often irrational fear or set of symptoms that spreads through a group. Riots are crowds turning to destruction or violence, often fueled by deindividuation, which you heard about earlier.",
+            "Now socialization, the lifelong process of learning the norms, values, and behaviors of your society. Primary socialization happens in childhood, mostly through family, and teaches basic values and behaviors. Secondary socialization happens later, as you learn the norms of smaller groups within society, like at school or a new job. Anticipatory socialization is preparing for a future role, like a premed shadowing doctors to learn how they act. And resocialization is replacing old norms with new ones, often in total institutions, like military boot camp or prison. Major agents of socialization include family, schools, peers, the media, religion, and the workplace.",
+            "So, the one thing to keep: strain theory blames a gap between goals and means, differential association says deviance is learned from others, labeling theory says labels can create secondary deviance, and socialization runs from family in childhood through resocialization later in life."
+          ],
+          "checks": [
+            {
+              "id": "lsn-7b-s3-q1",
+              "category": "7B",
+              "topic": "Normative and Nonnormative Behavior",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "A teen starts vandalizing after joining friends who vandalize and praise it. Which theory fits best?",
+              "options": {
+                "A": "Differential association theory",
+                "B": "Strain theory",
+                "C": "Labeling theory",
+                "D": "Anomie"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Sutherland's theory says deviance is learned through close associates who model and approve it.",
+                "B": "Strain theory focuses on a gap between cultural goals and legitimate means, not learning from friends.",
+                "C": "Labeling theory focuses on how being branded deviant shapes later behavior.",
+                "D": "Anomie is a breakdown of norms in society, not learning deviance from a peer group."
+              }
+            },
+            {
+              "id": "lsn-7b-s3-q2",
+              "category": "7B",
+              "topic": "Socialization",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A new army recruit has old habits stripped away and new norms imposed in boot camp. What is this?",
+              "options": {
+                "A": "Primary socialization",
+                "B": "Anticipatory socialization",
+                "C": "Secondary deviance",
+                "D": "Resocialization"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Primary socialization happens in childhood, mainly through family.",
+                "B": "That is preparing for a future role before entering it, not having norms replaced.",
+                "C": "Secondary deviance is accepting a deviant label, unrelated to boot camp training.",
+                "D": "Correct. Replacing old norms with new ones, often in a total institution, is resocialization."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-7C",
+      "category": "7C",
+      "title": "Learning and Changing Minds",
+      "segments": [
+        {
+          "title": "Habituation and Classical Conditioning",
+          "paragraphs": [
+            "This lesson is about how behavior and attitudes change, starting with the simplest form of learning. Habituation is a decrease in response to a stimulus that's repeated over and over. Move next to a train line, and at first every passing train jolts you awake. A few weeks later, you sleep right through it. Dishabituation is the return of the response when something changes. If one night a train blasts its horn unusually loud, you're suddenly alert again, and you might notice the regular rumble again too. Quick contrast with sensory adaptation: adaptation happens at the receptors, like your nose no longer smelling your own perfume. Habituation happens in the brain, as a learned decision that a stimulus doesn't matter.",
+            "Now classical conditioning, discovered by Ivan Pavlov while studying digestion in dogs. He noticed dogs started salivating before food even arrived. Here are the parts. The unconditioned stimulus naturally triggers a response without learning. For Pavlov's dogs, that was food. The unconditioned response is that natural reaction, salivating to food. A neutral stimulus, like a bell, starts out triggering nothing special. Pair the bell with food again and again, and the bell becomes a conditioned stimulus. Now the bell alone causes salivation, which is the conditioned response. Notice that salivation is both the unconditioned and the conditioned response. What changes is what triggers it.",
+            "Let's make it personal. Your phone plays a certain chime whenever your favorite friend texts. Over time, just hearing that chime, even from someone else's phone, makes you smile. The chime started as neutral and became a conditioned stimulus.",
+            "A few more terms. Acquisition is the learning phase when the pairing forms. Extinction happens when the conditioned stimulus keeps appearing without the unconditioned stimulus, so the response fades. Ring the bell with no food enough times, and the drooling stops. But after a rest, the response can briefly reappear. That's spontaneous recovery. Generalization is responding to stimuli similar to the conditioned one, like a dog salivating to a doorbell that sounds like the original bell. Discrimination is learning to respond only to the specific conditioned stimulus and not to similar ones.",
+            "Biology shapes conditioning too. John Garcia showed that rats made sick after tasting a flavor learned to avoid it after just one pairing, even when the sickness came hours later. That's conditioned taste aversion, and it shows we're primed to learn some associations more easily than others.",
+            "So, the one thing to keep: habituation is learning to tune out a repeated stimulus, and in classical conditioning, a neutral stimulus paired with an unconditioned stimulus becomes a conditioned stimulus that triggers a conditioned response on its own."
+          ],
+          "checks": [
+            {
+              "id": "lsn-7c-s1-q1",
+              "category": "7C",
+              "topic": "Associative Learning",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "A dentist's drill always precedes pain. Now the drill's sound alone makes you tense. What is the drill sound?",
+              "options": {
+                "A": "Unconditioned stimulus",
+                "B": "Unconditioned response",
+                "C": "Conditioned stimulus",
+                "D": "Conditioned response"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "The unconditioned stimulus is the pain, which naturally causes tension without learning.",
+                "B": "The unconditioned response is the natural tension caused by pain itself.",
+                "C": "Correct. The once neutral sound, paired with pain, now triggers tension on its own.",
+                "D": "The conditioned response is the tension you feel to the sound, not the sound itself."
+              }
+            },
+            {
+              "id": "lsn-7c-s1-q2",
+              "category": "7C",
+              "topic": "Habituation and Dishabituation",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "You stop noticing a ticking clock, but when it suddenly chimes, you notice the ticking again. What is this?",
+              "options": {
+                "A": "Spontaneous recovery",
+                "B": "Dishabituation",
+                "C": "Generalization",
+                "D": "Extinction"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "Spontaneous recovery is a conditioned response returning after extinction and a rest period.",
+                "B": "Correct. A new or changed stimulus restores the response to a habituated stimulus.",
+                "C": "Generalization is responding to stimuli similar to a conditioned stimulus.",
+                "D": "Extinction is the fading of a conditioned response, not the return of attention."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Operant Conditioning and Learning by Watching",
+          "paragraphs": [
+            "Classical conditioning links two stimuli. Operant conditioning, championed by B. F. Skinner, links a behavior to its consequences. If the consequence is good, the behavior happens more. If it's bad, the behavior happens less. Here's the key vocabulary. Reinforcement always increases a behavior. Punishment always decreases a behavior. Positive means something is added. Negative means something is taken away. Positive and negative are about adding or removing, not about good or bad.",
+            "So there are four combinations. Positive reinforcement: adding something pleasant to increase a behavior, like getting a treat for finishing a workout. Negative reinforcement: removing something unpleasant to increase a behavior. You take an aspirin and your headache goes away, so you're more likely to take aspirin next time. Your car beeps until you buckle your seatbelt, so you buckle up faster. Positive punishment: adding something unpleasant to decrease a behavior, like a speeding ticket. Negative punishment: taking away something pleasant to decrease a behavior, like losing phone privileges for breaking curfew. Students often mix up negative reinforcement and punishment. Remember, negative reinforcement still makes a behavior more likely. Punishment always makes it less likely. Negative reinforcement includes escape learning, where you end an unpleasant thing already happening, and avoidance learning, where you act to prevent it, like leaving early to avoid traffic.",
+            "Timing matters too. Reinforcement schedules can be fixed or variable, and based on ratio, meaning number of responses, or interval, meaning time. A fixed ratio schedule rewards after a set number of responses, like a free coffee after every ten. A variable ratio schedule rewards after an unpredictable number, like a slot machine. Variable ratio produces the highest response rate and is the most resistant to extinction. A fixed interval schedule rewards the first response after a set time, like a weekly paycheck. A variable interval schedule rewards after unpredictable time, like checking for an email that could arrive any time. Shaping teaches complex behaviors by reinforcing closer and closer approximations, the way trainers teach a dog to roll over step by step.",
+            "Now observational learning, learning by watching others. Albert Bandura's famous Bobo doll studies showed that children who watched an adult hit an inflatable doll were more likely to hit it themselves. This is also called modeling. Children were even more likely to copy when the model was rewarded, called vicarious reinforcement, and less likely when the model was punished. Researchers think mirror neurons, which fire both when you act and when you watch someone else act, may help support this kind of learning.",
+            "So, the one thing to keep: reinforcement increases behavior, punishment decreases it, positive adds, negative removes, variable ratio schedules are the most resistant to extinction, and Bandura showed we learn by watching."
+          ],
+          "checks": [
+            {
+              "id": "lsn-7c-s2-q1",
+              "category": "7C",
+              "topic": "Associative Learning",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "Your roommate stops nagging once you wash the dishes, so you wash them sooner. What is this?",
+              "options": {
+                "A": "Positive reinforcement",
+                "B": "Positive punishment",
+                "C": "Negative punishment",
+                "D": "Negative reinforcement"
+              },
+              "answer": "D",
+              "explanations": {
+                "A": "Positive reinforcement adds something pleasant. Here something unpleasant is removed.",
+                "B": "Punishment decreases behavior. Dishwashing is increasing.",
+                "C": "Negative punishment removes something pleasant to decrease behavior, the opposite of this case.",
+                "D": "Correct. Removing an unpleasant stimulus, the nagging, increases the behavior."
+              }
+            },
+            {
+              "id": "lsn-7c-s2-q2",
+              "category": "7C",
+              "topic": "Observational Learning",
+              "skill": "S2",
+              "difficulty": 2,
+              "stem": "A child copies a sibling who got praised for cleaning up. Which concept best explains this?",
+              "options": {
+                "A": "Vicarious reinforcement",
+                "B": "Shaping",
+                "C": "Classical conditioning",
+                "D": "Negative reinforcement"
+              },
+              "answer": "A",
+              "explanations": {
+                "A": "Correct. Seeing a model rewarded makes the observer more likely to imitate the behavior.",
+                "B": "Shaping reinforces successive approximations of a behavior in the learner directly.",
+                "C": "Classical conditioning pairs stimuli. It doesn't involve imitating a rewarded model.",
+                "D": "Negative reinforcement removes something unpleasant. The child learned by watching instead."
+              }
+            }
+          ]
+        },
+        {
+          "title": "How Attitudes Change",
+          "paragraphs": [
+            "In this last segment, let's look at how attitudes and behavior change each other. First, persuasion. Richard Petty and John Cacioppo's elaboration likelihood model says there are two routes to persuasion. The central route involves careful thinking about the quality of the arguments. People take this route when they're motivated and able to pay attention, like a patient comparing data on two medications. Attitude change through the central route tends to be lasting and resistant to challenge. The peripheral route relies on surface cues instead of content, like how attractive or famous the speaker is, how many arguments there are, or a catchy jingle. People take this route when they're distracted, rushed, or don't care much. A celebrity endorsing a sports drink in a quick ad is aiming for the peripheral route. Changes from the peripheral route tend to be weaker and shorter lived.",
+            "Next, a big idea from Leon Festinger: cognitive dissonance. When your beliefs and your actions conflict, you feel uncomfortable tension. To relieve it, you often change your attitude to match your behavior. Imagine someone who believes smoking is harmful but smokes anyway. To reduce dissonance, they might quit, or they might tell themselves the risks are exaggerated. In Festinger's classic study with James Carlsmith, people paid only a dollar to tell others a boring task was fun later rated it as more enjoyable than people paid twenty dollars. Why? The twenty dollar group had a good reason for lying. The one dollar group didn't, so they changed their attitude to justify their behavior.",
+            "Behavior can shape attitudes in other ways too. In the foot in the door technique, agreeing to a small request makes you more likely to agree to a bigger one later. Sign a petition today, and you're more likely to volunteer next month. The opposite tactic is door in the face: start with a huge request that gets refused, then ask for the smaller one you really wanted. Role playing also matters. Taking on a role, like a new job, can gradually shift your attitudes to fit it.",
+            "Finally, social cognitive theory, from Albert Bandura, says attitudes and behaviors change through observing others, our own beliefs, and our environment. A key piece is self efficacy, your belief in your ability to succeed at a task. Health campaigns often try to boost self efficacy, because people who believe they can quit smoking or start exercising are more likely to follow through.",
+            "So, the one thing to keep: the central route uses careful thinking and creates lasting change, the peripheral route uses surface cues, and cognitive dissonance pushes us to change our attitudes to match what we've already done."
+          ],
+          "checks": [
+            {
+              "id": "lsn-7c-s3-q1",
+              "category": "7C",
+              "topic": "Theories of Attitude and Behavior Change",
+              "skill": "S1",
+              "difficulty": 2,
+              "stem": "A distracted viewer buys a snack because a popular athlete endorsed it. Which route of persuasion?",
+              "options": {
+                "A": "The central route",
+                "B": "The peripheral route",
+                "C": "Cognitive dissonance",
+                "D": "Foot in the door"
+              },
+              "answer": "B",
+              "explanations": {
+                "A": "The central route involves careful evaluation of arguments, not a celebrity's appeal.",
+                "B": "Correct. Surface cues like a famous endorser drive persuasion when attention is low.",
+                "C": "Dissonance is tension from conflicting beliefs and actions, not a persuasion route.",
+                "D": "Foot in the door uses a small request to set up a larger one."
+              }
+            },
+            {
+              "id": "lsn-7c-s3-q2",
+              "category": "7C",
+              "topic": "Theories of Attitude and Behavior Change",
+              "skill": "S2",
+              "difficulty": 3,
+              "stem": "After buying an expensive car he can't afford, a man insists it was a smart investment. What explains this?",
+              "options": {
+                "A": "The elaboration likelihood model",
+                "B": "Self efficacy",
+                "C": "Cognitive dissonance",
+                "D": "Door in the face"
+              },
+              "answer": "C",
+              "explanations": {
+                "A": "That model describes routes of persuasion, not justifying a past choice.",
+                "B": "Self efficacy is belief in your ability to succeed, not reducing tension after a decision.",
+                "C": "Correct. He changes his attitude about the purchase to reduce tension between belief and behavior.",
+                "D": "Door in the face is a large refused request followed by a smaller one."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

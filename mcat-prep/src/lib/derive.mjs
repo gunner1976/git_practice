@@ -29,6 +29,7 @@ export function derive(events, bank, now = Date.now()) {
   const planDone = {};
   const habits = {};
   const notes = {};
+  const lessonsHeard = {}; // lessonId -> segments heard
 
   for (const e of sorted) {
     const d = e.data;
@@ -54,6 +55,7 @@ export function derive(events, bank, now = Date.now()) {
       case 'plan_done': planDone[d.key] = d.done; break;
       case 'habit': habits[d.day] = { ...(habits[d.day] ?? {}), ...d }; break;
       case 'note': notes[d.qid] = d.text; break;
+      case 'lesson_heard': if (!d.skipped) lessonsHeard[d.lessonId] = (lessonsHeard[d.lessonId] ?? 0) + 1; break;
     }
   }
 
@@ -67,7 +69,7 @@ export function derive(events, bank, now = Date.now()) {
   for (const [day, h] of Object.entries(habits)) if (h.article) practiceDays.add(day);
 
   return {
-    answers, sessions, mastery, perQ, errorLog, settings, planDone, habits, notes,
+    answers, sessions, mastery, perQ, errorLog, settings, planDone, habits, notes, lessonsHeard,
     scores: scores.filter((s) => !deletedScores.has(s.id)).sort((a, b) => (a.date < b.date ? -1 : 1)),
     streak: streak(practiceDays, now),
     cars: carsStats(answers, bank, mastery, now),

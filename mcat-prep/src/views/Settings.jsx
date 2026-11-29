@@ -66,6 +66,12 @@ export default function Settings({ derived, bank, flat, auth, sync: syncState })
         {msg && <p className="small">{msg}</p>}
       </Card>
 
+      <Card title="Put it on your home screen">
+        <p className="small"><b>iPhone:</b> open this page in Safari, tap the Share button, then <b>Add to Home Screen</b>.</p>
+        <p className="small"><b>Android:</b> open this page in Chrome, tap the ⋮ menu, then <b>Add to Home screen</b>.</p>
+        <p className="fine">For Run mode and the voice tutor, Chrome (Android or a laptop) and the Claude desktop app give the best voice: Claude reads aloud and you can answer by speaking. In iPhone Safari the phone's own voice reads aloud and you answer by tapping.</p>
+      </Card>
+
       <Card title="Profile">
         <label className="field"><span>First name (optional)</span>
           <input value={name} onChange={(e) => setName(e.target.value)} onBlur={() => name !== (derived.settings.name ?? '') && addEvent('setting', { key: 'name', value: name })} />

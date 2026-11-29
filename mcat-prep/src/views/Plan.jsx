@@ -52,7 +52,7 @@ export default function Plan({ derived, flat, go }) {
                     <li key={it.key} className={`kind-${it.kind}`}>
                       <label>
                         <input type="checkbox" checked={done(it.key)} onChange={(e) => addEvent('plan_done', { key: it.key, done: e.target.checked })} />
-                        <span>{it.title}</span>
+                        <span>{it.title}{it.books && <span className="muted small book"> · Kaplan {it.books.join(' / ')} Review{it.category ? ', or Run mode lesson' : ''}</span>}</span>
                       </label>
                       {it.kind === 'full_length' && <button className="linkbtn small" onClick={() => go('scores')}>log score</button>}
                     </li>

@@ -2,13 +2,25 @@ import { Card } from '../ui.jsx';
 import { SECTION_NAMES } from '../lib/bank-core.mjs';
 import { adaptive, passageSet, errorRetest } from '../lib/select.mjs';
 
-export default function Practice({ derived, bank, start }) {
+export default function Practice({ derived, bank, lessons, start, go }) {
   const carsPassages = Object.values(bank.passages).filter((p) => p.section === 'CARS').length;
   const count = (s) => bank.list.filter((q) => q.section === s).length;
   const errs = derived.errorLog.length;
 
+  const nLessons = Object.keys(lessons).length;
   return (
     <div className="stack">
+      <Card title="Learn by voice">
+        <div className="choice-grid">
+          <button className="choice feature" onClick={() => go('run')}>
+            <b>Run mode</b><span>Listen to a lesson while you run, then walk and answer spoken questions. {nLessons ? `${nLessons} lessons.` : ''}</span>
+          </button>
+          <button className="choice feature" onClick={() => go('tutor')}>
+            <b>Voice tutor</b><span>Ask anything out loud and hear the answer.</span>
+          </button>
+        </div>
+      </Card>
+
       <Card title="CARS">
         <p className="muted small">Timed, exam conditions: about 10 minutes per passage, explanations at the end. {carsPassages} passages in the bank.</p>
         <div className="choice-grid">

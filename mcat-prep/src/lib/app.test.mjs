@@ -5,6 +5,8 @@ import { flattenOutline, buildBank, validateBank } from './bank-core.mjs';
 import { derive, carsScoreFromAccuracy, streak, dayKey } from './derive.mjs';
 import { adaptive, passageSet, errorRetest, topicDrill } from './select.mjs';
 import { buildPlan } from './plan.mjs';
+import { lessonsToBankFile, indexLessons } from './lessons-core.mjs';
+import { quizFor, questionScript, feedbackScript, rankLessons } from './run.mjs';
 
 const root = new URL('../../content/', import.meta.url);
 const outline = JSON.parse(readFileSync(new URL('outline.json', root)));
@@ -15,6 +17,12 @@ for (const dir of ['bank', 'generated']) {
   try { names = readdirSync(new URL(`${dir}/`, root)); } catch { continue; }
   for (const n of names.filter((n) => n.endsWith('.json'))) files.push(JSON.parse(readFileSync(new URL(`${dir}/${n}`, root))));
 }
+const lessonFiles = [];
+try {
+  for (const n of readdirSync(new URL('lessons/', root)).filter((n) => n.endsWith('.json'))) lessonFiles.push(JSON.parse(readFileSync(new URL(`lessons/${n}`, root))));
+} catch { /* no lessons yet */ }
+files.push(...lessonFiles.map(lessonsToBankFile));
+const lessons = indexLessons(lessonFiles);
 const bank = buildBank(files);
 
 const T0 = Date.UTC(2027, 1, 3, 15);
@@ -132,4 +140,22 @@ test('plan runs Feb 1 to test day with full-lengths, a taper week and every cate
     const covered = new Set(days.flatMap((d) => d.items.map((i) => i.category).filter(Boolean)));
     assert.equal(covered.size, 31, `categories covered: ${covered.size}`);
   }
+});
+
+test('every content category has a spoken lesson, and Run mode quizzes on what was just heard', { skip: Object.keys(lessons).length === 0 && 'no lessons yet' }, () => {
+  const covered = new Set(Object.values(lessons).map((l) => l.category));
+  const missing = Object.keys(flat.categories).filter((c) => !covered.has(c));
+  assert.deepEqual(missing, [], 'categories without a lesson');
+  const d = derive([], bank, T0);
+  const ranked = rankLessons(lessons, bank, d, T0);
+  assert.equal(ranked.length, Object.keys(lessons).length);
+  const l = ranked[0];
+  const ids = quizFor({ lesson: l, segmentIndexes: [0], bank, derived: d, count: 4 });
+  const own = l.segments[0].checks.map((q) => q.id);
+  assert.deepEqual(ids.slice(0, own.length), own, 'segment checks come first');
+  assert.ok(ids.every((id) => bank.questions[id] && !bank.questions[id].passageId), 'no passage questions by ear');
+  const q = bank.questions[ids[0]];
+  assert.equal(questionScript(q, 1).length, 5);
+  assert.ok(feedbackScript(q, q.answer)[0] === 'Correct.');
+  assert.ok(feedbackScript(q, q.answer === 'A' ? 'B' : 'A')[0].startsWith('Not quite.'));
 });

@@ -10,6 +10,8 @@ Background, goals and constraints: [`docs/HANDOFF.md`](docs/HANDOFF.md).
 |---|---|
 | **Practice** | Timed CARS passages (1, 3, or a full 9-passage 90-minute section; explanations at the end). Science "smart practice" with instant feedback, timed science passages, a mixed set across the sciences, and error-log re-tests. Cross out options, flag questions, jump between questions. |
 | **Review** | Every option explained, time per question and per passage, filter to wrong or flagged, a "why I missed it" note on each question, one-tap drill on the session's weakest topic. |
+| **Run mode** | Treadmill/jogging workouts: a spoken lesson plays while she runs (about 3 minutes per part), then a chime tells her to walk while she answers 2–5 spoken questions on what she just heard (tap a big letter, or tap the mic and say it), then back to running. Repeats until the chosen time (10–60 min). 31 original spoken lessons, one per content category, 94 parts, about 4.5 hours of listening. Answers feed the mastery model and error log. |
+| **Voice tutor** | Ask any MCAT question by voice or text; Claude answers in a few spoken sentences, read aloud. Open it from any reviewed question with "Ask the tutor about this". Uses the viewer's own Claude account (claude.ai only). |
 | **Error log** | Every missed question stays until it is answered right twice in a row. |
 | **Topic map** | The full AAMC content outline (10 foundational concepts, 31 categories, 150 topics) plus CARS skills and question types, each with a mastery status and a drill button. |
 | **Dashboard** | Days to test, today's plan, estimated CARS score band, best official CARS against the 127 target, minutes per passage, CARS accuracy by question type, topics she's struggling with, coverage per section, streak and daily-reading habit. |
@@ -32,13 +34,14 @@ The CARS score band maps accuracy on recent answers to a 118–132 estimate (`sr
 All passages and questions are original, written to the published MCAT format and the AAMC content outline. Nothing is copied from the AAMC or any prep company.
 
 - `content/outline.json`: the topic taxonomy. Written from the AAMC's public outline; check it against the current *What's on the MCAT Exam?* before relying on coverage numbers.
-- `content/bank/*.json`: the hand-written bank: **251 questions covering all 150 outline topics**:
+- `content/bank/*.json`: the hand-written bank: **251 practice questions covering all 150 outline topics** (plus 188 check questions inside the spoken lessons, 439 in all):
   - CARS: 9 passages / 54 questions (a full 90-minute section), across art, history, literature, population health, philosophy, economics, architecture, linguistics and political science.
   - Bio/Biochem: 86 questions (5 passages), all 61 topics.
   - Chem/Phys: 57 questions (3 passages), all 46 topics.
   - Psych/Soc: 54 questions (3 passages), all 43 topics.
 
   Correct answers are spread evenly across A–D (a test enforces it), and every option has an explanation.
+- `content/lessons/*.json`: the spoken lessons for Run mode, written for the ear (no symbols; validated by `node scripts/validate-lessons.mjs`).
 - `content/generated/*.json`: output of the generator (below). The app loads both folders automatically.
 
 ### Growing the bank
@@ -90,3 +93,13 @@ src/lib/            mastery model, derivations, session builders, planner, sync 
 src/views/          screens
 supabase/schema.sql database setup
 ```
+
+## Voice: what works where
+
+| | Read aloud | Answer by speaking | Voice tutor |
+|---|---|---|---|
+| Chrome (Android, laptop), Claude desktop app | Claude voice | Yes (tap mic) | Yes |
+| iPhone Safari | Phone's built-in voice | No, tap answers | Yes, typed questions |
+| Claude phone apps | Phone's built-in voice where available | No | Yes, typed questions |
+
+Listening always starts from a tap: the hosted page can't listen and speak at the same time, so Run mode is hands-light rather than hands-free.
