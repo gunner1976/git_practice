@@ -306,3 +306,13 @@ the dashboard's grey estimate line. Needs `net_leverage_traced.json`.
 ```bash
 python net_leverage_estimate.py
 ```
+
+## soxl_compare.py — SOXL against net leverage
+
+Downloads the SOXL price and measures how often it moved the same way as the
+traced net-leverage line over 1, 4 and 13-week periods. Writes `soxl.json` and
+`soxl_agreement.json` for the dashboard. Needs `net_leverage_traced.json`.
+
+```bash
+python soxl_compare.py
+```
