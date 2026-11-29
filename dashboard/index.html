@@ -25,90 +25,133 @@
   .lsb-table th:first-child, .lsb-table td:first-child { text-align: left; }
   .lsb-details summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .lsb-details p { max-width: 72ch; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .lsb-form { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: end; }
+  .lsb-field { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .lsb-input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); min-width: 0; width: 11rem; max-width: 100%; }
+  .lsb-btn { font: inherit; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); color: var(--color-bg); background: var(--color-fg); border: 1px solid var(--color-fg); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-lg); cursor: pointer; }
+  .lsb-btn:focus-visible, .lsb-input:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .lsb-msg { margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-caption); }
+  .lsb-msg-bad { color: var(--color-bad); }
+  .lsb-msg-ok { color: var(--color-ok); }
 </style>
 
 <div class="lsb">
   <header id="top">
-    <h1 class="lsb-title">NAAIM Exposure Index</h1>
+    <h1 class="lsb-title">Long/short net leverage</h1>
   </header>
 
   <p class="lsb-take" id="takeaway">
-    In the week of <b data-draw="s-date" data-source="summary" data-field="date" data-row="0">—</b>, active managers surveyed by NAAIM held an average
-    <b data-draw="s-naaim" data-source="summary" data-field="naaim" data-row="0">—</b>% exposure to US stocks,
-    higher than in <b data-draw="s-below" data-source="summary" data-field="pct_below" data-row="0">—</b>% of weeks since January 2022.
-    That is the latest week in NAAIM's published data.
+    The latest reading, for <b data-draw="s-date" data-source="summary" data-field="date" data-row="0">—</b>, is
+    <b data-draw="s-latest" data-source="summary" data-field="latest" data-row="0">—</b>% of fund equity.
+    Only <b data-draw="s-below" data-source="summary" data-field="pct_below" data-row="0">—</b>% of readings since January 2022 were lower.
   </p>
 
   <section class="lsb-tiles" id="tiles">
     <div class="lsb-card" id="tile-latest">
-      <p class="lsb-label">Average exposure, latest week</p>
-      <div class="lsb-big dash-skeleton"><span data-draw="t-naaim" data-source="summary" data-field="naaim" data-row="0">—</span>%</div>
-      <p class="lsb-sub">week of <span data-draw="t-date" data-source="summary" data-field="date" data-row="0">—</span></p>
+      <p class="lsb-label">Net leverage, latest</p>
+      <div class="lsb-big dash-skeleton"><span data-draw="t-latest" data-source="summary" data-field="latest" data-row="0">—</span>%</div>
+      <p class="lsb-sub"><span data-draw="t-date" data-source="summary" data-field="date" data-row="0">—</span>, <span data-draw="t-origin" data-source="summary" data-field="origin" data-row="0">—</span></p>
     </div>
-    <div class="lsb-card" id="tile-avg4">
-      <p class="lsb-label">4-week average</p>
-      <div class="lsb-big dash-skeleton"><span data-draw="t-avg4" data-source="summary" data-field="avg4" data-row="0">—</span>%</div>
-      <p class="lsb-sub"><span data-draw="t-avg4-chg" data-source="summary" data-field="avg4_chg" data-row="0">—</span> points from 4 weeks earlier</p>
+    <div class="lsb-card" id="tile-chg">
+      <p class="lsb-label">Change over 4 weeks</p>
+      <div class="lsb-big dash-skeleton"><span data-draw="t-chg" data-source="summary" data-field="chg_4w" data-row="0">—</span> pts</div>
+      <p class="lsb-sub">from <span data-draw="t-prev" data-source="summary" data-field="prev_4w" data-row="0">—</span>%</p>
     </div>
-    <div class="lsb-card" id="tile-low">
-      <p class="lsb-label">Lowest 10% of weeks starts below</p>
-      <div class="lsb-big dash-skeleton"><span data-draw="t-p10" data-source="summary" data-field="p10" data-row="0">—</span>%</div>
-      <p class="lsb-sub">last there in the week of <span data-draw="t-lastlow" data-source="summary" data-field="last_low" data-row="0">—</span></p>
+    <div class="lsb-card" id="tile-peak">
+      <p class="lsb-label">Fall from the highest reading</p>
+      <div class="lsb-big dash-skeleton"><span data-draw="t-fall" data-source="summary" data-field="fall" data-row="0">—</span> pts</div>
+      <p class="lsb-sub">high of <span data-draw="t-peak" data-source="summary" data-field="peak" data-row="0">—</span>% on <span data-draw="t-peakdate" data-source="summary" data-field="peak_date" data-row="0">—</span></p>
     </div>
   </section>
 
   <section id="sec-chart">
-    <h2 class="lsb-h">Average equity exposure of surveyed managers, weekly</h2>
-    <div class="lsb-chart dash-skeleton" id="chart-naaim" data-draw="chart-naaim" data-source="naaim summary"></div>
-    <p class="lsb-note">Thin line: each week's reading. Thick line: 4-week average. The dashed "low 10%" line marks the level only the lowest tenth of weeks fell under.</p>
+    <h2 class="lsb-h">Net leverage, beta adjusted, % of fund equity</h2>
+    <div class="lsb-chart dash-skeleton" id="chart-net" data-draw="chart-net" data-source="combined summary"></div>
+    <p class="lsb-note">The line through November 2026 was traced from the chart image you supplied, so each value is approximate to about one point. Dots are readings entered below. The dashed line is the lowest reading before the latest one.</p>
   </section>
 
-  <section id="sec-weeks">
-    <h2 class="lsb-h">Last 12 weeks</h2>
+  <section id="sec-add">
+    <h2 class="lsb-h">Add a reading</h2>
+    <form class="lsb-form" id="add-form">
+      <label class="lsb-field" for="add-date">Date
+        <input class="lsb-input" id="add-date" name="reading-date" type="date" min="2022-01-01" max="2035-12-31" required>
+      </label>
+      <label class="lsb-field" for="add-value">Net leverage (%)
+        <input class="lsb-input" id="add-value" name="reading-value" type="number" step="0.1" min="-100" max="300" inputmode="decimal" required>
+      </label>
+      <button class="lsb-btn" id="add-submit" type="submit">Save reading</button>
+    </form>
+    <p class="lsb-msg lsb-msg-ok" id="add-saved" hidden>Saved.</p>
+    <p class="lsb-msg lsb-msg-bad" id="add-failed" hidden>That wasn’t saved. Only editors of this dashboard can add readings.</p>
+    <p class="lsb-note">Saving a reading for a date that already has one replaces it.</p>
+  </section>
+
+  <section id="sec-entered">
+    <h2 class="lsb-h">Readings you entered</h2>
     <div class="lsb-scroll">
-      <table class="lsb-table" id="week-table" data-source="naaim" data-row-key="date">
+      <table class="lsb-table" id="entered-table" data-source="readings" data-row-key="date">
         <thead>
           <tr>
-            <th data-field="date">Week of</th>
-            <th data-field="naaim">Average (%)</th>
-            <th data-field="q1">Lower quartile (%)</th>
-            <th data-field="median">Median (%)</th>
-            <th data-field="q3">Upper quartile (%)</th>
+            <th data-field="date">Date</th>
+            <th data-field="net_leverage">Net leverage (%)</th>
           </tr>
         </thead>
-        <tbody data-draw="week-rows"></tbody>
+        <tbody data-draw="entered-rows"></tbody>
       </table>
     </div>
+    <p class="lsb-note" id="entered-empty" hidden>None yet. Enter the figure from each new prime-brokerage note above and it joins the chart.</p>
   </section>
 
   <details class="lsb-details" id="method">
-    <summary>What this measures and what it does not</summary>
-    <p>Each Wednesday, member firms of the National Association of Active Investment Managers report their overall exposure to US equity markets. A response can run from −200% (leveraged short) through 0% (cash or fully hedged) to +200% (leveraged long). The index is the average of the responses. A quarter of managers reported at or below the lower quartile, and a quarter at or above the upper quartile.</p>
-    <p>This is a survey of active money managers. It is not hedge-fund net leverage from a prime broker, it covers a different group of investors, and it swings much more from week to week. Use it for direction and extremes, not for its level. The numbers change only when the data file is regenerated from NAAIM's published spreadsheet.</p>
+    <summary>What this measures and where the numbers come from</summary>
+    <p>Net leverage is the value of a fund's long positions minus its short positions, as a percent of its equity. "Beta adjusted" weights each position by how strongly it moves with the market. It is a difference, not a ratio: the same publisher reports a separate long/short ratio, which is longs divided by shorts.</p>
+    <p>The series comes from a prime broker's record of its hedge-fund clients' positions and is not available from any public source. The history here was read off a chart image by pixel, not taken from the publisher's data. Public stand-ins tested against it (the price beta of public long/short funds, the NAAIM manager survey, and CFTC futures positioning) did not track it closely enough to use.</p>
   </details>
 </div>
 
 <script>
+  dash.calc('combined', {
+    inputs: ['traced', 'readings'],
+    title: 'Traced history plus entered readings',
+    description: 'One row per date: the value traced from the chart image, replaced by an entered reading where one exists.',
+    fn: (traced, readings) => {
+      const byDate = new Map();
+      traced.forEach((r) => byDate.set(r.date, { date: r.date, net_leverage: +r.net_leverage, origin: 'traced from chart' }));
+      readings.forEach((r) => {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(String(r.date)) && isFinite(+r.net_leverage)) {
+          byDate.set(r.date, { date: r.date, net_leverage: +r.net_leverage, origin: 'entered' });
+        }
+      });
+      return Array.from(byDate.values()).sort((a, b) => d3.ascending(a.date, b.date));
+    },
+  });
+
   dash.calc('summary', {
-    inputs: ['naaim'],
-    title: 'Latest week and where it sits since 2022',
-    description: 'Latest reading, its 4-week average and change, and its position among all weeks since January 2022.',
-    fn: (naaim) => {
-      if (!naaim.length) return [];
+    inputs: ['combined'],
+    title: 'Latest reading in context',
+    description: 'Latest reading, its change over 4 weeks, the share of readings below it, the prior low and the high.',
+    fn: (combined) => {
+      if (!combined.length) return [];
       const round1 = (x) => Math.round(x * 10) / 10;
-      const last = naaim[naaim.length - 1];
-      const earlier = naaim[Math.max(naaim.length - 5, 0)];
-      const values = naaim.map((r) => +r.naaim);
-      const p10 = d3.quantile(values.slice().sort(d3.ascending), 0.1);
-      const lows = naaim.filter((r) => +r.naaim < p10);
+      const last = combined[combined.length - 1];
+      const cutoff = d3.utcFormat('%Y-%m-%d')(d3.utcDay.offset(d3.utcParse('%Y-%m-%d')(last.date), -28));
+      const before = combined.filter((r) => r.date <= cutoff);
+      const prev = before.length ? before[before.length - 1] : combined[0];
+      const earlier = combined.slice(0, -1);
+      const peak = combined.reduce((a, b) => (b.net_leverage > a.net_leverage ? b : a));
+      const low = earlier.length ? earlier.reduce((a, b) => (b.net_leverage < a.net_leverage ? b : a)) : last;
       return [{
         date: last.date,
-        naaim: round1(+last.naaim),
-        avg4: round1(+last.avg4),
-        avg4_chg: round1(+last.avg4 - +earlier.avg4),
-        pct_below: Math.round((values.filter((v) => v < +last.naaim).length / values.length) * 100),
-        p10: Math.round(p10),
-        last_low: lows.length ? lows[lows.length - 1].date : null,
+        latest: round1(last.net_leverage),
+        origin: last.origin,
+        prev_4w: round1(prev.net_leverage),
+        chg_4w: round1(last.net_leverage - prev.net_leverage),
+        pct_below: round1((combined.filter((r) => r.net_leverage < last.net_leverage).length / combined.length) * 100),
+        prior_low: round1(low.net_leverage),
+        prior_low_date: low.date,
+        peak: round1(peak.net_leverage),
+        peak_date: peak.date,
+        fall: round1(last.net_leverage - peak.net_leverage),
       }];
     },
   });
@@ -128,55 +171,57 @@
     });
   }
   summaryText('s-date', (r) => longDay(parseDay(r.date)));
-  summaryText('s-naaim', (r) => r.naaim.toFixed(1));
-  summaryText('s-below', (r) => r.pct_below);
-  summaryText('t-naaim', (r) => r.naaim.toFixed(1));
+  summaryText('s-latest', (r) => r.latest.toFixed(1));
+  summaryText('s-below', (r) => r.pct_below.toFixed(1));
+  summaryText('t-latest', (r) => r.latest.toFixed(1));
   summaryText('t-date', (r) => shortDay(parseDay(r.date)));
-  summaryText('t-avg4', (r) => r.avg4.toFixed(1));
-  summaryText('t-avg4-chg', (r) => signed(r.avg4_chg));
-  summaryText('t-p10', (r) => r.p10);
-  summaryText('t-lastlow', (r) => (r.last_low ? shortDay(parseDay(r.last_low)) : '\u2014'));
+  summaryText('t-origin', (r) => r.origin);
+  summaryText('t-chg', (r) => signed(r.chg_4w));
+  summaryText('t-prev', (r) => r.prev_4w.toFixed(1));
+  summaryText('t-fall', (r) => signed(r.fall));
+  summaryText('t-peak', (r) => r.peak.toFixed(1));
+  summaryText('t-peakdate', (r) => shortDay(parseDay(r.peak_date)));
 
-  dash.draw('chart-naaim', (el) => {
-    const src = dash.data('naaim');
+  dash.draw('chart-net', (el) => {
+    const src = dash.data('combined');
     const sum = dash.data('summary');
     if (src.status !== 'loading') el.classList.remove('dash-skeleton');
-    if (src.status !== 'ok' || !src.data.length) {
-      el.textContent = src.status === 'error' ? 'This chart could not load its data.' : src.status === 'ok' ? 'No data yet.' : '';
+    if (src.status !== 'ok' || !src.data || !src.data.length) {
+      el.textContent = src.status === 'error' ? 'This chart could not load its data.' : src.status === 'ok' ? 'No readings yet.' : '';
       return;
     }
-    const rows = src.data.map((r) => ({ t: parseDay(r.date), v: +r.naaim, a: +r.avg4 })).filter((r) => r.t && isFinite(r.v));
-    const p10 = sum.status === 'ok' && sum.data && sum.data[0] ? sum.data[0].p10 : null;
+    const rows = src.data.map((r) => ({ t: parseDay(r.date), v: +r.net_leverage, origin: r.origin })).filter((r) => r.t && isFinite(r.v));
+    const low = sum.status === 'ok' && sum.data && sum.data[0] ? sum.data[0].prior_low : null;
     const width = Math.max(el.clientWidth, 260);
-    const height = 300;
+    const height = 320;
     const m = { top: 14, right: 50, bottom: 26, left: 44 };
     const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.t)).range([m.left, width - m.right]);
-    const y = d3.scaleLinear().domain([Math.min(0, d3.min(rows, (r) => r.v)), d3.max(rows, (r) => r.v)]).nice().range([height - m.bottom, m.top]);
+    const y = d3.scaleLinear().domain(d3.extent(rows, (r) => r.v)).nice().range([height - m.bottom, m.top]);
 
     el.replaceChildren();
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${width} ${height}`).attr('height', height)
-      .attr('role', 'img').attr('aria-label', 'NAAIM Exposure Index, weekly since January 2022, with its 4-week average, in percent');
+      .attr('role', 'img').attr('aria-label', 'Long/short net leverage, beta adjusted, percent of fund equity, since January 2022');
     svg.append('g').attr('transform', `translate(0,${height - m.bottom})`)
       .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(width / 110))).tickSizeOuter(0))
       .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'))
       .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-axis)'));
     svg.append('g').attr('transform', `translate(${m.left},0)`)
-      .call(d3.axisLeft(y).ticks(5).tickFormat((d) => d + '%').tickSize(-(width - m.left - m.right)))
+      .call(d3.axisLeft(y).ticks(6).tickFormat((d) => d + '%').tickSize(-(width - m.left - m.right)))
       .call((g) => g.select('.domain').remove())
       .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)'));
 
-    if (p10 != null) {
-      svg.append('line').attr('x1', m.left).attr('x2', width - m.right).attr('y1', y(p10)).attr('y2', y(p10))
+    if (low != null) {
+      svg.append('line').attr('x1', m.left).attr('x2', width - m.right).attr('y1', y(low)).attr('y2', y(low))
         .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3').attr('fill', 'none');
-      svg.append('text').attr('class', 'lsb-ref-label').attr('x', m.left + 4).attr('y', y(p10) + 14).text('low 10%');
+      svg.append('text').attr('class', 'lsb-ref-label').attr('x', m.left + 4).attr('y', y(low) - 5).text('prior low ' + low.toFixed(1) + '%');
     }
-    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 1)
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 1.6)
       .attr('stroke-linejoin', 'round').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v)));
-    svg.append('path').datum(rows.filter((r) => isFinite(r.a))).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2)
-      .attr('stroke-linejoin', 'round').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.a)));
+    svg.append('g').selectAll('circle').data(rows.filter((r) => r.origin === 'entered')).join('circle')
+      .attr('cx', (r) => x(r.t)).attr('cy', (r) => y(r.v)).attr('r', 3).style('fill', dash.colors[0]);
     const last = rows[rows.length - 1];
-    svg.append('circle').attr('cx', x(last.t)).attr('cy', y(last.v)).attr('r', 3.5).style('fill', dash.colors[0]);
-    svg.append('text').attr('class', 'lsb-end').attr('x', x(last.t) + 7).attr('y', y(last.v) + 4).text(Math.round(last.v) + '%');
+    svg.append('circle').attr('cx', x(last.t)).attr('cy', y(last.v)).attr('r', 4).style('fill', 'var(--cds-chart-status-critical)');
+    svg.append('text').attr('class', 'lsb-end').attr('x', x(last.t) + 8).attr('y', y(last.v) + 4).text(last.v.toFixed(0) + '%');
 
     const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[0]).style('stroke', 'var(--color-bg)').attr('stroke-width', 1.5).attr('opacity', 0);
     const tip = d3.select(el).append('div').attr('class', 'lsb-tip').property('hidden', true);
@@ -188,9 +233,9 @@
         const r = rows[bisect(rows, x.invert(px))];
         dot.attr('cx', x(r.t)).attr('cy', y(r.v)).attr('opacity', 1);
         tip.property('hidden', false).text('');
-        tip.append('span').text('Week of ' + shortDay(r.t));
+        tip.append('span').text(shortDay(r.t));
         tip.append('b').text(r.v.toFixed(1) + '%');
-        tip.append('span').text('4-week average ' + (isFinite(r.a) ? r.a.toFixed(1) + '%' : 'n/a'));
+        tip.append('span').text(r.origin);
         const tw = tip.node().offsetWidth;
         tip.style('left', Math.min(Math.max(x(r.t) - tw / 2, 0), el.clientWidth - tw) + 'px')
           .style('top', Math.max(y(r.v) - 70, 0) + 'px');
@@ -198,16 +243,22 @@
       .on('pointerleave', () => { dot.attr('opacity', 0); tip.property('hidden', true); });
   });
 
-  dash.draw('week-rows', (tbody) => {
-    const f = dash.data('naaim');
-    const cols = ['date', 'naaim', 'q1', 'median', 'q3'];
-    const rows = f.status === 'ok' ? f.data.slice(-12).reverse() : [];
+  dash.onData(() => {
+    const f = dash.data('readings');
+    const none = f.status === 'ok' && !f.data.length;
+    document.querySelectorAll('#entered-empty').forEach((p) => { p.hidden = !none; });
+  });
+
+  dash.draw('entered-rows', (tbody) => {
+    const f = dash.data('readings');
+    const rows = f.status === 'ok' ? f.data.slice().sort((a, b) => d3.descending(a.date, b.date)) : [];
     tbody.replaceChildren(...rows.map((r) => {
       const tr = document.createElement('tr');
       tr.setAttribute('data-key', encodeURIComponent(r.date));
-      cols.forEach((c) => {
+      const day = parseDay(String(r.date));
+      [day ? shortDay(day) : String(r.date), isFinite(+r.net_leverage) ? (+r.net_leverage).toFixed(1) : '\u2014'].forEach((text) => {
         const td = document.createElement('td');
-        td.textContent = c === 'date' ? shortDay(parseDay(r.date)) : (+r[c]).toFixed(2);
+        td.textContent = text;
         tr.appendChild(td);
       });
       return tr;
@@ -215,10 +266,27 @@
     if (f.status === 'error') {
       const tr = document.createElement('tr');
       const td = document.createElement('td');
-      td.colSpan = cols.length;
+      td.colSpan = 2;
       td.textContent = 'This table could not load its data.';
       tr.appendChild(td);
       tbody.replaceChildren(tr);
     }
+  });
+
+  document.querySelectorAll('#add-form').forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const dateEl = form.querySelector('#add-date');
+      const valueEl = form.querySelector('#add-value');
+      if (!dateEl || !valueEl || !dateEl.value || !dateEl.validity.valid || valueEl.value === '' || !valueEl.validity.valid) return;
+      let saved = true;
+      try {
+        const db = await claude.use('db');
+        await db.doc('data/tracker/readings/' + dateEl.value).set({ date: dateEl.value, net_leverage: Number(valueEl.value) });
+      } catch (e) { saved = false; }
+      document.querySelectorAll('#add-saved').forEach((p) => { p.hidden = !saved; });
+      document.querySelectorAll('#add-failed').forEach((p) => { p.hidden = saved; });
+      if (saved) valueEl.value = '';
+    });
   });
 </script>
