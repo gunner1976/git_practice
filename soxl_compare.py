@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Compare the SOXL price with the traced net-leverage series.
 
-Writes soxl.json (daily adjusted close) and soxl_agreement.json (how often the
-two moved the same way) for the dashboard. Needs net_leverage_traced.json.
+Writes soxl.json (daily adjusted close), soxl_agreement.json (how often the two
+moved the same way) and soxl_leadlag.json (which moves first) for the dashboard. Needs net_leverage_traced.json.
 
     pip install yfinance pandas numpy
     python soxl_compare.py
@@ -36,6 +36,28 @@ def main() -> None:
             "same_direction_big_pct": round(float((np.sign(big["s"]) == np.sign(big["l"])).mean() * 100), 0),
             "change_correlation": round(float(np.corrcoef(d["s"], d["l"])[0, 1]), 2),
         })
+    # Lead/lag: correlate SOXL's weekly log return with the weekly change in net
+    # leverage k weeks later (k > 0: SOXL moved first; k < 0: leverage moved first).
+    weekly = both.resample("W-FRI").last().dropna()
+    ws, wl = np.log(weekly["soxl"]).diff(), weekly["lev"].diff()
+    lag_rows = []
+    for k in range(-6, 7):
+        pair = pd.DataFrame({"s": ws, "l": wl.shift(-k)}).dropna()
+        lag_rows.append({
+            "lag_weeks": k,
+            "order": "same week" if k == 0 else (f"SOXL {k} wk earlier" if k > 0 else f"leverage {-k} wk earlier"),
+            "correlation": round(float(np.corrcoef(pair["s"], pair["l"])[0, 1]), 2),
+            "weeks": int(len(pair)),
+        })
+    lag_meta = [{"label": "soxl_compare.py", "value": Path(__file__).read_text(), "type": "code", "lang": "python"}]
+    Path("soxl_leadlag.json").write_text(json.dumps({"rows": lag_rows, "meta": lag_meta}, allow_nan=False))
+    print(pd.DataFrame(lag_rows).to_string(index=False))
+    # Does last week's SOXL move add anything once this week's is known?
+    reg = pd.DataFrame({"l": wl, "s0": ws, "s1": ws.shift(1), "l1": wl.shift(1)}).dropna()
+    for cols in (["s0"], ["s0", "s1"], ["l1"], ["l1", "s1"]):
+        design = np.column_stack([reg[cols].values, np.ones(len(reg))])
+        resid = reg["l"].values - design @ np.linalg.lstsq(design, reg["l"].values, rcond=None)[0]
+        print(cols, "R2", round(1 - resid.var() / reg["l"].var(), 3))
     level_corr = float(np.corrcoef(np.log(both["soxl"]), both["lev"])[0, 1])
     code = {"label": "soxl_compare.py", "value": Path(__file__).read_text(), "type": "code", "lang": "python"}
     src = {"label": "Input", "value": "Yahoo Finance adjusted closes for SOXL; net_leverage_traced.json (traced from a chart image)"}

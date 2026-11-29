@@ -33,6 +33,9 @@
   .lsb-msg { margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-caption); }
   .lsb-msg-bad { color: var(--color-bad); }
   .lsb-msg-ok { color: var(--color-ok); }
+  .lsb-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-lg); margin: 0 0 var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .lsb-key { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); }
+  .lsb-swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: var(--color-fg-muted); }
 </style>
 
 <div class="lsb">
@@ -71,14 +74,13 @@
 
   <section id="sec-chart">
     <h2 class="lsb-h">Net leverage, beta adjusted, % of fund equity</h2>
-    <div class="lsb-chart dash-skeleton" id="chart-net" data-draw="chart-net" data-source="combined summary estimate"></div>
-    <p class="lsb-note">The line through November 2026 was traced from the chart image you supplied, so each value is approximate to about one point. Dots are readings entered below. The dashed line is the lowest reading from more than 90 days before the latest one. The thin grey line is a daily estimate from two ETF prices; it follows the trend but understated the latest drop.</p>
-  </section>
-
-  <section id="sec-soxl">
-    <h2 class="lsb-h">SOXL price, log scale</h2>
-    <div class="lsb-chart dash-skeleton" id="chart-soxl" data-draw="chart-soxl" data-source="soxl"></div>
-    <p class="lsb-note">SOXL is a fund that aims for three times the daily move of a semiconductor stock index. The scale is logarithmic, so equal distances are equal percentage moves.</p>
+    <p class="lsb-legend" id="legend-net">
+      <span class="lsb-key"><span class="lsb-swatch" data-series="0"></span>Net leverage (left axis)</span>
+      <span class="lsb-key"><span class="lsb-swatch" data-series="1"></span>SOXL price (right axis, log scale)</span>
+      <span class="lsb-key"><span class="lsb-swatch" data-series="muted"></span>ETF-price estimate (left axis)</span>
+    </p>
+    <div class="lsb-chart dash-skeleton" id="chart-net" data-draw="chart-net" data-source="combined summary estimate soxl"></div>
+    <p class="lsb-note">The line through November 2026 was traced from the chart image you supplied, so each value is approximate to about one point. Dots are readings entered below. The dashed line is the lowest reading from more than 90 days before the latest one. The thin grey line is a daily estimate from two ETF prices; it follows the trend but understated the latest drop. SOXL, a fund that aims for three times the daily move of a semiconductor index, is drawn against the right axis on a logarithmic scale, so compare its direction with leverage, not its height.</p>
   </section>
 
   <section id="sec-agree">
@@ -99,6 +101,23 @@
       </table>
     </div>
     <p class="lsb-note">Back-to-back periods from January 2022 to the end of the traced line. 50% would be no better than chance. SOXL loses value over time in choppy markets because of its daily leverage, so compare directions, not levels.</p>
+  </section>
+
+  <section id="sec-leadlag">
+    <h2 class="lsb-h">Which moves first</h2>
+    <div class="lsb-scroll">
+      <table class="lsb-table" id="leadlag-table" data-source="soxl_leadlag" data-row-key="lag_weeks">
+        <thead>
+          <tr>
+            <th data-field="order">Timing</th>
+            <th data-field="correlation">Correlation of weekly moves</th>
+            <th data-field="weeks">Weeks compared</th>
+          </tr>
+        </thead>
+        <tbody data-draw="leadlag-rows"></tbody>
+      </table>
+    </div>
+    <p class="lsb-note">Each row pairs SOXL's weekly move with the weekly change in net leverage, shifted by up to three weeks either way. The same-week row is by far the strongest, so the two move together. SOXL moving a week earlier shows a small edge, but it held in 2022 to mid-2024 and not since, and the leverage dates were read off an image to within a few days, so it is not a usable early signal.</p>
   </section>
 
   <section id="sec-add">
@@ -253,7 +272,10 @@
     const width = Math.max(el.clientWidth, 260);
     const height = 320;
     const m = { top: 14, right: 50, bottom: 26, left: 44 };
-    const x = d3.scaleUtc().domain(d3.extent(rows.concat(est), (r) => r.t)).range([m.left, width - m.right]);
+    const soxlSrc = dash.data('soxl');
+    const soxl = soxlSrc.status === 'ok' ? soxlSrc.data.map((r) => ({ t: parseDay(r.date), v: +r.soxl })).filter((r) => r.t && r.v > 0) : [];
+    const money = (v) => '$' + (v >= 100 ? v.toFixed(0) : v.toFixed(2));
+    const x = d3.scaleUtc().domain(d3.extent(rows.concat(est, soxl), (r) => r.t)).range([m.left, width - m.right]);
     const y = d3.scaleLinear().domain(d3.extent(rows.concat(est), (r) => r.v)).nice().range([height - m.bottom, m.top]);
 
     el.replaceChildren();
@@ -273,6 +295,15 @@
         .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3').attr('fill', 'none');
       svg.append('text').attr('class', 'lsb-ref-label').attr('x', m.left + 4).attr('y', y(low) - 5).text('prior low ' + low.toFixed(1) + '%');
     }
+    const y2 = soxl.length ? d3.scaleLog().domain(d3.extent(soxl, (r) => r.v)).nice().range([height - m.bottom, m.top]) : null;
+    if (y2) {
+      svg.append('g').attr('transform', `translate(${width - m.right},0)`)
+        .call(d3.axisRight(y2).tickValues([5, 10, 20, 50, 100, 200].filter((v) => v >= y2.domain()[0] && v <= y2.domain()[1])).tickFormat((d) => '$' + d).tickSize(3))
+        .call((g) => g.select('.domain').remove())
+        .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-axis)'));
+      svg.append('path').datum(soxl).attr('fill', 'none').style('stroke', dash.colors[1]).attr('stroke-width', 1.2)
+        .attr('stroke-linejoin', 'round').attr('d', d3.line().x((r) => x(r.t)).y((r) => y2(r.v)));
+    }
     if (est.length) {
       svg.append('path').datum(est).attr('fill', 'none').style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 1)
         .attr('stroke-linejoin', 'round').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v)));
@@ -284,7 +315,7 @@
       .attr('cx', (r) => x(r.t)).attr('cy', (r) => y(r.v)).attr('r', 3).style('fill', dash.colors[0]);
     const last = rows[rows.length - 1];
     svg.append('circle').attr('cx', x(last.t)).attr('cy', y(last.v)).attr('r', 4).style('fill', 'var(--cds-chart-status-critical)');
-    svg.append('text').attr('class', 'lsb-end').attr('x', x(last.t) + 8).attr('y', y(last.v) + 4).text(last.v.toFixed(0) + '%');
+    svg.append('text').attr('class', 'lsb-end').attr('text-anchor', 'end').attr('x', x(last.t) - 8).attr('y', y(last.v) + 4).text(last.v.toFixed(0) + '%');
 
     const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[0]).style('stroke', 'var(--color-bg)').attr('stroke-width', 1.5).attr('opacity', 0);
     const tip = d3.select(el).append('div').attr('class', 'lsb-tip').property('hidden', true);
@@ -300,60 +331,10 @@
         tip.append('b').text(r.v.toFixed(1) + '%');
         tip.append('span').text(r.origin);
         if (est.length) tip.append('span').text('estimate ' + est[estBisect(est, r.t)].v.toFixed(1) + '%');
+        if (soxl.length) tip.append('span').text('SOXL ' + money(soxl[estBisect(soxl, r.t)].v));
         const tw = tip.node().offsetWidth;
         tip.style('left', Math.min(Math.max(x(r.t) - tw / 2, 0), el.clientWidth - tw) + 'px')
-          .style('top', Math.max(y(r.v) - 88, 0) + 'px');
-      })
-      .on('pointerleave', () => { dot.attr('opacity', 0); tip.property('hidden', true); });
-  });
-
-  dash.draw('chart-soxl', (el) => {
-    const src = dash.data('soxl');
-    if (src.status !== 'loading') el.classList.remove('dash-skeleton');
-    if (src.status !== 'ok' || !src.data.length) {
-      el.textContent = src.status === 'error' ? 'This chart could not load its data.' : src.status === 'ok' ? 'No data yet.' : '';
-      return;
-    }
-    const rows = src.data.map((r) => ({ t: parseDay(r.date), v: +r.soxl })).filter((r) => r.t && r.v > 0);
-    const width = Math.max(el.clientWidth, 260);
-    const height = 260;
-    const m = { top: 14, right: 50, bottom: 26, left: 44 };
-    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.t)).range([m.left, width - m.right]);
-    const y = d3.scaleLog().domain(d3.extent(rows, (r) => r.v)).nice().range([height - m.bottom, m.top]);
-    const money = (v) => '$' + (v >= 100 ? v.toFixed(0) : v.toFixed(2));
-
-    el.replaceChildren();
-    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${width} ${height}`).attr('height', height)
-      .attr('role', 'img').attr('aria-label', 'SOXL adjusted closing price, daily since January 2022, logarithmic scale');
-    svg.append('g').attr('transform', `translate(0,${height - m.bottom})`)
-      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(width / 110))).tickSizeOuter(0))
-      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'))
-      .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-axis)'));
-    svg.append('g').attr('transform', `translate(${m.left},0)`)
-      .call(d3.axisLeft(y).tickValues([5, 10, 20, 50, 100, 200].filter((v) => v >= y.domain()[0] && v <= y.domain()[1])).tickFormat((d) => '$' + d).tickSize(-(width - m.left - m.right)))
-      .call((g) => g.select('.domain').remove())
-      .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)'));
-    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[1] || dash.colors[0]).attr('stroke-width', 1.6)
-      .attr('stroke-linejoin', 'round').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v)));
-    const last = rows[rows.length - 1];
-    svg.append('circle').attr('cx', x(last.t)).attr('cy', y(last.v)).attr('r', 3.5).style('fill', dash.colors[1] || dash.colors[0]);
-    svg.append('text').attr('class', 'lsb-end').attr('x', x(last.t) + 7).attr('y', y(last.v) + 4).text(money(last.v));
-
-    const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[1] || dash.colors[0]).style('stroke', 'var(--color-bg)').attr('stroke-width', 1.5).attr('opacity', 0);
-    const tip = d3.select(el).append('div').attr('class', 'lsb-tip').property('hidden', true);
-    const bisect = d3.bisector((r) => r.t).center;
-    svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', width - m.left - m.right).attr('height', height - m.top - m.bottom)
-      .attr('fill', 'transparent')
-      .on('pointermove', (event) => {
-        const [px] = d3.pointer(event);
-        const r = rows[bisect(rows, x.invert(px))];
-        dot.attr('cx', x(r.t)).attr('cy', y(r.v)).attr('opacity', 1);
-        tip.property('hidden', false).text('');
-        tip.append('span').text(shortDay(r.t));
-        tip.append('b').text(money(r.v));
-        const tw = tip.node().offsetWidth;
-        tip.style('left', Math.min(Math.max(x(r.t) - tw / 2, 0), el.clientWidth - tw) + 'px')
-          .style('top', Math.max(y(r.v) - 52, 0) + 'px');
+          .style('top', Math.max(y(r.v) - 106, 0) + 'px');
       })
       .on('pointerleave', () => { dot.attr('opacity', 0); tip.property('hidden', true); });
   });
@@ -381,7 +362,34 @@
     }
   });
 
+  dash.draw('leadlag-rows', (tbody) => {
+    const f = dash.data('soxl_leadlag');
+    const rows = f.status === 'ok' ? f.data.filter((r) => Math.abs(+r.lag_weeks) <= 3) : [];
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(String(r.lag_weeks)));
+      [r.order, (+r.correlation).toFixed(2), (+r.weeks).toFixed(0)].forEach((text) => {
+        const td = document.createElement('td');
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      return tr;
+    }));
+    if (f.status === 'error') {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 3;
+      td.textContent = 'This table could not load its data.';
+      tr.appendChild(td);
+      tbody.replaceChildren(tr);
+    }
+  });
+
   dash.onData(() => {
+    document.querySelectorAll('.lsb-swatch').forEach((sw) => {
+      const k = sw.getAttribute('data-series');
+      sw.style.background = k === 'muted' ? 'var(--cds-chart-muted)' : dash.colors[+k];
+    });
     const f = dash.data('readings');
     const none = f.status === 'ok' && !f.data.length;
     document.querySelectorAll('#entered-empty').forEach((p) => { p.hidden = !none; });
