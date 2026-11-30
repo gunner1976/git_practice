@@ -10,7 +10,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { SSSPass } from './sss';
 import { loadManifest, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
-import { allTissueMaterials, setClipPlane, sssUniforms } from './materials';
+import { allTissueMaterials, setClipPlane, setWholeClasses, sectionRemoves, patchSectionClip, sssUniforms, section } from './materials';
+import { SectionCapPass } from './section';
 import type { Manifest } from './types';
 
 const ASSETS = './assets/';
@@ -24,7 +25,9 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NoToneMapping;          // OutputPass applies ACES at the end of the chain
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0e1013);
+const BG = new THREE.Color(0x050506);                 // dark studio
+scene.background = BG;
+renderer.localClippingEnabled = true;
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 20);
 camera.position.set(0.0, 1.05, 2.6);
 const controls = new OrbitControls(camera, canvas);
@@ -38,8 +41,8 @@ controls.maxDistance = 6;
 const pmrem = new THREE.PMREMGenerator(renderer);
 pmrem.compileEquirectangularShader();
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;   // until the HDRI arrives
-scene.environmentIntensity = 0.55;
-const key = new THREE.DirectionalLight(0xfff2e6, 1.5);
+scene.environmentIntensity = 0.75;
+const key = new THREE.DirectionalLight(0xfff2e6, 1.25);
 key.position.set(1.6, 2.8, 2.2);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
@@ -47,12 +50,25 @@ key.shadow.bias = -0.00015;
 key.shadow.normalBias = 0.004;
 key.shadow.radius = 4;
 const cam = key.shadow.camera as THREE.OrthographicCamera;
-cam.left = -1.2; cam.right = 1.2; cam.top = 1.4; cam.bottom = -1.4; cam.near = 0.5; cam.far = 8;
+cam.left = -1.3; cam.right = 1.3; cam.top = 1.3; cam.bottom = -1.3; cam.near = 0.5; cam.far = 8;
 scene.add(key, key.target);
 key.target.position.set(0, 0.9, 0);
 const rim = new THREE.DirectionalLight(0xbcd4ff, 0.35);
 rim.position.set(-2.2, 1.8, -2.0);
 scene.add(rim);
+
+// studio floor: catches the key light's shadow and fades into the backdrop
+const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.MeshStandardMaterial({ color: 0x1b1c20, roughness: 0.62, metalness: 0.0 }));
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -0.003;
+floor.receiveShadow = true;
+(floor.material as THREE.MeshStandardMaterial).onBeforeCompile = (shader) => {
+  shader.uniforms.uBg = { value: BG };
+  shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFloorPos;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFloorPos = (modelMatrix * vec4(position, 1.0)).xyz;');
+  shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFloorPos; uniform vec3 uBg;')
+    .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.rgb = mix(gl_FragColor.rgb, uBg, smoothstep(0.5, 2.6, length(vFloorPos.xz)));');
+};
+scene.add(floor);
 
 // HDRIs: CC0 Poly Haven sets repackaged by @pmndrs/assets (see LICENSES.md)
 const HDRIS: Record<string, () => Promise<{ default: string }>> = {
@@ -85,6 +101,16 @@ const gtao = new GTAOPass(scene, camera, size.x, size.y);
 gtao.output = GTAOPass.OUTPUT.Default;
 gtao.updateGtaoMaterial({ radius: 0.05, distanceExponent: 1, thickness: 0.6, scale: 1.2, samples: 12, distanceFallOff: 1 });
 gtao.blendIntensity = 0.85;
+// solid cut surfaces, drawn after ambient occlusion (which cannot see them)
+const capPass = new SectionCapPass(scene, camera, size.x, size.y);
+capPass.enabled = false;
+capPass.lightDir.copy(key.position).sub(key.target.position).normalize();
+capPass.lightColor.copy(key.color);
+capPass.lightIntensity = 0.75;
+capPass.ambient = 0.34;
+capPass.focus = controls.target;
+patchSectionClip((gtao as any).normalMaterial);
+capPass.sceneDepth = sssPass.depthTexture;
 const outline = new OutlinePass(size, scene, camera);
 outline.edgeStrength = 4; outline.edgeGlow = 0.25; outline.edgeThickness = 1.5; outline.pulsePeriod = 0;
 outline.visibleEdgeColor.set(0x7fc4ff); outline.hiddenEdgeColor.set(0x1e4a6f);
@@ -95,6 +121,7 @@ renderer.toneMappingExposure = 0.72;
 const smaa = new SMAAPass();
 composer.addPass(sssPass);
 composer.addPass(gtao);
+composer.addPass(capPass);
 composer.addPass(outline);
 composer.addPass(bloom);
 composer.addPass(output);
@@ -107,6 +134,7 @@ function resize() {
   camera.updateProjectionMatrix();
   composer.setSize(w, h);
   sssPass.setSize(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
+  capPass.setSize(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
 }
 addEventListener('resize', resize);
 resize();
@@ -185,15 +213,24 @@ const clipAxis = $<HTMLSelectElement>('clip-axis');
 const clipPos = $<HTMLInputElement>('clip-pos');
 let clipFlip = 1;
 $('clip-flip').onclick = () => { clipFlip *= -1; updateClip(); };
+/** Cut the body: everything with dot(p, normal) > distance is removed and the cut is capped. null clears it. */
+function setSection(normal: THREE.Vector3 | null, distance = 0) {
+  setClipPlane(normal, distance);
+  capPass.enabled = section.on;
+}
+/** What the plane cuts. 'slice' cuts everything; 'dissect' cuts skin, fat, fascia and bone and leaves the rest whole. */
+const WHOLE_IN_DISSECTION = ['muscle', 'tendon', 'ligament', 'artery', 'vein', 'nerve', 'heart'];
+function setSectionMode(mode: 'slice' | 'dissect') { setWholeClasses(mode === 'dissect' ? WHOLE_IN_DISSECTION : null); }
+$<HTMLSelectElement>('clip-mode').onchange = (e) => setSectionMode((e.target as HTMLSelectElement).value as 'slice' | 'dissect');
 function updateClip() {
   const n = { sagittal: new THREE.Vector3(1, 0, 0), coronal: new THREE.Vector3(0, 0, 1), transverse: new THREE.Vector3(0, 1, 0) }[clipAxis.value];
-  if (!n) { setClipPlane(null); return; }
+  if (!n) { setSection(null); return; }
   const box = sceneBounds();
   const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
   const half = Math.max(s.x, s.y, s.z) * 0.5;
   const d = c.dot(n) + (+clipPos.value) * half;
   const nn = n.clone().multiplyScalar(clipFlip);
-  setClipPlane(nn, nn.dot(n) > 0 ? d : -d);
+  setSection(nn, nn.dot(n) > 0 ? d : -d);
 }
 clipAxis.onchange = updateClip;
 clipPos.oninput = updateClip;
@@ -221,7 +258,9 @@ canvas.addEventListener('pointerup', (e) => {
   raycaster.setFromCamera(pointer, camera);
   const meshes: OrganMesh[] = [];
   for (const s of systems.values()) if (s.group.visible) for (const m of s.meshes) if (m.visible) meshes.push(m);
-  const hits = raycaster.intersectObjects(meshes, false);
+  (raycaster as any).firstHitOnly = !section.on;           // with a section, the first hit may be in the removed half
+  const all = raycaster.intersectObjects(meshes, false);
+  const hits = section.on ? all.filter((h) => !sectionRemoves((h.object as OrganMesh).material.userData.tissue, h.point, (h.object as OrganMesh).userData.centre)) : all;
   const hit = hits[0]?.object as OrganMesh | undefined;
   if (hit && e.shiftKey) { for (const x of systems.get(hit.userData.system)!.meshes) if (x.userData.zid === hit.userData.zid) { x.userData.hidden = true; x.visible = false; } if (selected === hit) select(null); return; }
   select(hit ?? null, hits[0]?.point);
@@ -282,11 +321,24 @@ function frameAll() {
 }
 boot().catch((e) => { console.error(e); status.textContent = `error: ${e.message ?? e}`; });
 
+// The key light rides with the viewer (upper left, on the camera's side), so whatever faces the camera,
+// including a cut surface, is lit; the shadow falls away from the viewer.
+const _r = new THREE.Vector3(), _u = new THREE.Vector3(), _f = new THREE.Vector3();
+function placeKeyLight() {
+  camera.matrixWorld.extractBasis(_r, _u, _f);                       // right, up, towards the viewer
+  const dir = _f.clone().multiplyScalar(0.8).addScaledVector(_r, -0.5).addScaledVector(_u, 0.25).add(new THREE.Vector3(0, 0.55, 0)).normalize();
+  key.target.position.copy(controls.target);
+  key.position.copy(controls.target).addScaledVector(dir, 3.2);
+  capPass.lightDir.copy(dir);
+  rim.position.copy(controls.target).addScaledVector(_f, -2.4).addScaledVector(_r, 1.6).add(new THREE.Vector3(0, 1.2, 0));
+}
+
 renderer.setAnimationLoop(() => {
   controls.update();
+  placeKeyLight();
   composer.render();
   updateCallout();
 });
 
 // debugging hooks
-(window as any).anatomy = { scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, frameAll, select, ensureLoaded, applyVisibility };
+(window as any).anatomy = { THREE, scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode };

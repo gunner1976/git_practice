@@ -312,9 +312,9 @@
     },
     "ligament": {
       "color": [
-        0.83,
-        0.8,
-        0.72
+        0.7,
+        0.65,
+        0.54
       ],
       "roughness": 0.45,
       "sss": 0.35,
@@ -354,21 +354,21 @@
     },
     "muscle": {
       "color": [
-        0.46,
-        0.12,
-        0.11
+        0.42,
+        0.07,
+        0.055
       ],
-      "roughness": 0.3,
+      "roughness": 0.36,
       "sss": 0.5,
       "sss_color": [
-        0.75,
-        0.18,
-        0.12
+        0.8,
+        0.15,
+        0.1
       ],
       "specular": 0.5,
-      "sheen": 0.25,
-      "clearcoat": 0.5,
-      "coat_rough": 0.22,
+      "sheen": 0.15,
+      "clearcoat": 0.4,
+      "coat_rough": 0.28,
       "bump": 0.6,
       "cavity": 0.55,
       "fibrous": 1.2
@@ -617,9 +617,9 @@
     },
     "tendon": {
       "color": [
-        0.86,
-        0.83,
-        0.74
+        0.7,
+        0.64,
+        0.51
       ],
       "roughness": 0.3,
       "sss": 0.3,
@@ -629,8 +629,8 @@
         0.7
       ],
       "specular": 0.5,
-      "sheen": 0.5,
-      "clearcoat": 0.25,
+      "sheen": 0.4,
+      "clearcoat": 0.3,
       "coat_rough": 0.3,
       "bump": 0.35,
       "cavity": 0.25,

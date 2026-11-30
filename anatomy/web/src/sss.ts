@@ -122,12 +122,16 @@ export class SSSPass extends Pass {
     }
     // 2. subsurface mask: flat tissue transmission colour per organ
     const prevOverride = this.scene.overrideMaterial, prevBg = this.scene.background;
+    const prevShadow = renderer.shadowMap.autoUpdate, prevClear = renderer.getClearColor(new THREE.Color()), prevAlpha = renderer.getClearAlpha();
     this.scene.overrideMaterial = sssMaskMaterial;
     this.scene.background = null;
+    renderer.shadowMap.autoUpdate = false;                 // the shadow map from the lit pass is still valid
     renderer.setRenderTarget(this.maskRT);
     renderer.setClearColor(0x000000, 0);
     renderer.clear();
     renderer.render(this.scene, this.camera);
+    renderer.shadowMap.autoUpdate = prevShadow;
+    renderer.setClearColor(prevClear, prevAlpha);
     this.scene.overrideMaterial = prevOverride;
     this.scene.background = prevBg;
     const h = this.colorRT.height;

@@ -2,16 +2,27 @@ import * as THREE from 'three';
 import type { TissueParams } from './types';
 
 /**
- * One MeshPhysicalMaterial per tissue class, shared by every organ of that class.
- * The glTF carries baked albedo / roughness / normal tiles per class; here we add
- * what glTF cannot express: the subsurface term, specular occlusion from the
- * per-organ AO (COLOR_0), and the tint the manifest asks for.
+ * Tissue materials.
  *
- * Subsurface: the screen-space pass (sss.ts) blurs the lit colour where a mask
- * pass (one flat colour per organ, see `sssMaskMaterial`) says the tissue
- * scatters; this material adds a cheap wrapped, back-scattered diffuse term so
- * thin tissue (ears, membranes, vessels) transmits light even without the blur.
+ * Per-vertex data written by the loader (constant per organ part, so it survives shared and override materials):
+ *   color (vec4, u8 norm):  rgb = fibre direction * 0.5 + 0.5 (world space), a = baked ambient occlusion
+ *   organ (vec2, u8 norm):  x = tissue class id / 255, y = per-organ hash (never 0)
+ *
+ * One MeshPhysicalMaterial per (system, tissue class). Fibrous tissue (muscle, tendon, ligament, ...) is
+ * shaded procedurally along the organ's fibre field instead of with a tiled texture, so striations run
+ * from origin to insertion. Other tissue keeps the baked albedo / roughness / normal tiles.
  */
+
+/** Tissue class ids, shared by every shader. id = index + 1; 0 = no tissue. */
+export const TISSUE_CLASSES = ['bone', 'cartilage', 'tooth', 'ligament', 'tendon', 'fascia', 'muscle', 'artery', 'vein', 'heart', 'nerve', 'brain', 'eye', 'lung', 'mucosa', 'liver', 'gland', 'organ', 'skin', 'skin_in'] as const;   // skin_in: the inner wall of the skin shell (see loader)
+export const N_CLASS = TISSUE_CLASSES.length + 1;
+export function classId(cls: string): number {
+  const i = (TISSUE_CLASSES as readonly string[]).indexOf(cls);
+  return i < 0 ? classId('organ') : i + 1;
+}
+/** How strongly a class shows fibre structure on its surface (0 = none). */
+export const FIBROUS: Record<string, number> = { muscle: 1.0, tendon: 0.7, ligament: 0.65, heart: 0.6, nerve: 0.5, fascia: 0.4 };
+
 export interface TissueMaterial extends THREE.MeshPhysicalMaterial {
   userData: { tissue: string; sss: number; sssColor: THREE.Color; uniforms?: Record<string, THREE.IUniform> };
 }
@@ -22,20 +33,104 @@ export const sssUniforms = {
   uSSS: { value: 1.0 },                 // global subsurface strength (0 disables the wrap term)
 };
 
+/** The section plane, shared by every shader: keep the half-space dot(p, n) - w <= 0. */
+export const section = {
+  on: false,
+  plane: new THREE.Vector4(1, 0, 0, 0),          // xyz = n, w
+  three: new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0),   // the same plane for three's own clipping (keeps its positive side)
+  uPlane: { value: new THREE.Vector4(1, 0, 0, 0) },
+  uOn: { value: 0 },
+  /** per class id: 1 = the plane cuts this tissue, 0 = it is left whole (a dissection rather than a slice) */
+  cut: new Float32Array(N_CLASS).fill(1),
+  uCut: { value: null as unknown as Float32Array },
+  /** 1 while some tissue is left whole: the cut then shows skin, fat and bone, and opens onto what lies behind */
+  uDissect: { value: 0 },
+};
+section.uCut.value = section.cut;
+
+/** Choose which tissue classes the section plane leaves whole (null or [] = cut everything). */
+export function setWholeClasses(whole: readonly string[] | null) {
+  section.cut.fill(1);
+  for (const c of whole ?? []) section.cut[classId(c)] = 0;
+  section.cut[classId('skin_in')] = section.cut[classId('skin')];
+  section.uDissect.value = whole && whole.length ? 1 : 0;
+}
+/** Is this point of an organ removed by the section? Tissue left whole goes or stays as one piece, by where the organ's centre lies. */
+export function sectionRemoves(cls: string, p: THREE.Vector3, centre?: THREE.Vector3): boolean {
+  if (!section.on) return false;
+  const q = section.cut[classId(cls)] < 0.5 ? (centre ?? p) : p;
+  return q.x * section.plane.x + q.y * section.plane.y + q.z * section.plane.z - section.plane.w > 0;
+}
+
+/** Organ centres travel as a normalized uint16 vertex attribute (`ocentre`) over this box, in metres. */
+export const CENTRE_LO = new THREE.Vector3(-1.2, -0.2, -1.2), CENTRE_SPAN = 2.4;
+
+/** GLSL shared by every material that honours the section: the vertex stage looks the class up once. */
+// vCut: 0 = untouched, 1 = cut at the plane, 2 = removed as a whole (a whole-kept organ whose centre is in the removed half)
+export const SECTION_VS_PARS = `attribute vec3 ocentre; uniform float uCut[${N_CLASS}]; uniform vec4 uClipPlane; uniform float uClipOn; varying float vCut;`;
+export const SECTION_VS = `{ int cid = int(floor(organ.x * 255.0 + 0.5)); vCut = 0.0;
+    if (cid > 0) {
+      for (int i = 0; i < ${N_CLASS}; i++) if (i == cid) vCut = uCut[i];
+      if (vCut < 0.5 && uClipOn > 0.5) { vec3 oc = ocentre * ${CENTRE_SPAN.toFixed(1)} + vec3(${CENTRE_LO.x.toFixed(1)}, ${CENTRE_LO.y.toFixed(1)}, ${CENTRE_LO.z.toFixed(1)}); if (dot(oc, uClipPlane.xyz) - uClipPlane.w > 0.0) vCut = 2.0; }
+    } }`;
+export const SECTION_FS_PARS = `uniform vec4 uClipPlane; uniform float uClipOn; varying float vCut;`;
+export const sectionDiscard = (world: string) => `if (uClipOn > 0.5 && (vCut > 1.5 || (vCut > 0.5 && dot(${world}, uClipPlane.xyz) - uClipPlane.w > 0.0))) discard;`;
+
+/** Make a stock three material (the ambient-occlusion normal pass) honour the section, per tissue class. */
+export function patchSectionClip(m: THREE.Material) {
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uCut = section.uCut; shader.uniforms.uClipPlane = section.uPlane; shader.uniforms.uClipOn = section.uOn;
+    shader.vertexShader = `attribute vec2 organ; varying vec3 vSecWorld; ${SECTION_VS_PARS}\n` + shader.vertexShader
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvSecWorld = (modelMatrix * vec4(transformed, 1.0)).xyz; ${SECTION_VS}`);
+    shader.fragmentShader = `varying vec3 vSecWorld; ${SECTION_FS_PARS}\n` + shader.fragmentShader
+      .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n${sectionDiscard('vSecWorld')}`);
+  };
+  m.customProgramCacheKey = () => 'section-clip';
+  m.needsUpdate = true;
+}
+/** Shadow-casting depth material that honours the section (the removed half must not shade the kept half). */
+export const sectionDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+patchSectionClip(sectionDepthMaterial);
+
+/** Per-class subsurface colour * strength, indexed by class id; filled from the manifest. */
+const sssTable = Array.from({ length: N_CLASS }, () => new THREE.Vector3());
+export function initClassTables(classes: Record<string, TissueParams>) {
+  for (const [name, p] of Object.entries(classes)) {
+    const id = classId(name);
+    if ((TISSUE_CLASSES as readonly string[])[id - 1] !== name) continue;
+    sssTable[id].set(p.sss_color[0] * p.sss, p.sss_color[1] * p.sss, p.sss_color[2] * p.sss);
+  }
+  sssTable[classId('skin_in')].copy(sssTable[classId('skin')]);
+}
+
+const NOISE3 = /* glsl */`
+  float tHash(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+  float tNoise(vec3 p){
+    vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(tHash(i), tHash(i + vec3(1,0,0)), f.x), mix(tHash(i + vec3(0,1,0)), tHash(i + vec3(1,1,0)), f.x), f.y),
+               mix(mix(tHash(i + vec3(0,0,1)), tHash(i + vec3(1,0,1)), f.x), mix(tHash(i + vec3(0,1,1)), tHash(i + vec3(1,1,1)), f.x), f.y), f.z);
+  }`;
+
 export function tissueMaterial(system: string, cls: string, p: TissueParams, base?: THREE.MeshStandardMaterial): TissueMaterial {
   const key = system + ':' + cls;
   const hit = cache.get(key);
   if (hit) return hit;
+  const fibrous = FIBROUS[cls] ?? 0;
+  const procedural = fibrous >= 0.5;
   const m = new THREE.MeshPhysicalMaterial() as TissueMaterial;
   m.name = 'tissue_' + system + '_' + cls;
-  if (base) {
+  if (base && !procedural) {
     m.map = base.map;
     m.roughnessMap = base.roughnessMap;
     m.normalMap = base.normalMap;
     m.normalScale.copy(base.normalScale);
     m.color.copy(base.color);
+    if (cls === 'bone') m.color.multiply(new THREE.Color(0.86, 0.80, 0.70));   // dry ivory, not chalk
+    m.roughness = 1.0;                                  // the roughness tile carries the actual value
+  } else {
+    m.color.setRGB(p.color[0], p.color[1], p.color[2]);  // manifest colours are linear
+    m.roughness = p.roughness;
   }
-  m.roughness = 1.0;                                    // the roughness tile carries the actual value
   m.metalness = 0.0;
   m.specularIntensity = p.specular;
   m.sheen = p.sheen;
@@ -43,7 +138,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
   m.sheenColor = new THREE.Color(p.sss_color[0], p.sss_color[1], p.sss_color[2]).multiplyScalar(0.6);
   m.clearcoat = p.clearcoat;
   m.clearcoatRoughness = p.coat_rough;
-  m.vertexColors = true;                                // COLOR_0 = baked ambient occlusion
+  m.vertexColors = true;                                // see the header: fibre direction + AO, not a colour
   m.side = THREE.FrontSide;
   m.userData = { tissue: cls, sss: p.sss, sssColor: new THREE.Color(...p.sss_color) };
 
@@ -51,30 +146,68 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
     uSSSColor: { value: m.userData.sssColor },
     uSSSAmount: { value: p.sss },
     uSSS: sssUniforms.uSSS,
-    uClipPlane: { value: new THREE.Vector4(0, 0, 0, 0) },   // xyz normal, w distance; zero = off
-    uClipOn: { value: 0 },
-    uCutColor: { value: new THREE.Color(p.color[0], p.color[1], p.color[2]).multiplyScalar(0.55) },   // flat interior colour for section caps
-    uTint: { value: new THREE.Vector3(1, 1, 1) },                                                      // per-organ variation, set in onBeforeRender
+    uClipPlane: section.uPlane,
+    uClipOn: section.uOn,
+    uCut: section.uCut,
+    uFibrous: { value: fibrous },
   };
   m.userData.uniforms = uniforms;
 
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vWorldPos;')
-      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      .replace('#include <common>', `#include <common>\nattribute vec2 organ;\nvarying vec3 vWorldPos;\nvarying vec2 vOrgan;\n${SECTION_VS_PARS}`)
+      .replace('#include <worldpos_vertex>', `#include <worldpos_vertex>\nvWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvOrgan = organ;\n${SECTION_VS}`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
-        varying vec3 vWorldPos;
-        uniform vec3 uSSSColor; uniform float uSSSAmount; uniform float uSSS; uniform vec4 uClipPlane; uniform float uClipOn; uniform vec3 uCutColor; uniform vec3 uTint;`)
-      // COLOR_0 is occlusion, not albedo: do not tint the base colour with it; apply the per-organ tint instead
-      .replace('#include <color_fragment>', 'diffuseColor.rgb *= uTint;')
-      // section planes: discard in front of the plane, and draw the cut faces flat so caps read as solid
+        varying vec3 vWorldPos; varying vec2 vOrgan;
+        uniform vec3 uSSSColor; uniform float uSSSAmount; uniform float uSSS; uniform float uFibrous;
+        ${SECTION_FS_PARS}
+        float gFibH = 0.5; float gFibAmp = 0.0;
+        ${NOISE3}`)
+      // the colour attribute is not an albedo: apply the per-organ tint and the fibre structure instead
+      .replace('#include <color_fragment>', `
+        {
+          float oh = vOrgan.y;
+          float tv = 0.9 + 0.18 * oh, tw = (fract(oh * 7.31) - 0.5) * 0.08;
+          diffuseColor.rgb *= vec3(tv * (1.0 + tw), tv, tv * (1.0 - tw));
+          if (uFibrous > 0.0) {
+            vec3 f = normalize(vColor.rgb * 2.0 - 1.0);
+            vec3 t1 = normalize(cross(f, abs(f.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))), t2 = cross(f, t1);
+            vec3 q = vec3(dot(vWorldPos, t1), dot(vWorldPos, t2), dot(vWorldPos, f));
+            float px = length(fwidth(vWorldPos));                               // metres per pixel
+            float fine = smoothstep(0.5, 2.0, 0.0007 / px), coarse = smoothstep(0.5, 2.0, 0.0026 / px);
+            float h1 = tNoise(vec3(q.xy * 1400.0, q.z * 38.0)), h2 = tNoise(vec3(q.xy * 380.0, q.z * 11.0));
+            float mott = tNoise(vWorldPos * 55.0);
+            /* fascicles: bundles a few millimetres across with a groove between neighbours */
+            float groove = 1.0 - smoothstep(0.0, 0.16, abs(h2 - 0.5));
+            gFibH = mix(0.5, h2 * 0.55 + 0.45 * (1.0 - groove), coarse) * 0.62 + mix(0.5, h1, fine) * 0.38;
+            gFibAmp = uFibrous * max(fine * 0.4, coarse * 0.6);
+            diffuseColor.rgb *= mix(1.0 - 0.46 * uFibrous, 1.0 + 0.16 * uFibrous, gFibH) * (0.88 + 0.24 * mott);
+            if (uFibrous > 0.95) {
+              /* muscle only: pale connective tissue in the grooves and the odd tendinous streak */
+              float apo = smoothstep(0.70, 0.92, tNoise(vec3(q.xy * 95.0, q.z * 3.5)));
+              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.36, 0.30), max(groove * coarse * 0.22, apo * 0.30));
+            }
+          }
+        }`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        if (uFibrous > 0.0) roughnessFactor = clamp(roughnessFactor * mix(1.18, 0.86, gFibH), 0.05, 1.0);`)
+      // fibres as relief: bump from the screen-space derivatives of the fibre height
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        if (gFibAmp > 0.0) {
+          vec3 dpdx = dFdx(-vViewPosition), dpdy = dFdy(-vViewPosition);
+          float hs = 0.00050 * gFibAmp;
+          float dhx = dFdx(gFibH) * hs, dhy = dFdy(gFibH) * hs;
+          vec3 r1 = cross(dpdy, normal), r2 = cross(normal, dpdx); float det = dot(dpdx, r1);
+          vec3 grad = sign(det) * (dhx * r1 + dhy * r2);
+          normal = normalize(abs(det) * normal - grad);
+        }`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-        if (uClipOn > 0.5 && dot(vWorldPos, uClipPlane.xyz) - uClipPlane.w > 0.0) discard;`)
-      // use the baked AO for indirect light and specular occlusion
+        ${sectionDiscard('vWorldPos')}`)
+      // baked AO (colour alpha) for indirect light and specular occlusion
       .replace('#include <aomap_fragment>', `
-        float ambientOcclusion = mix(1.0, vColor.r, 1.0);
+        float ambientOcclusion = vColor.a;
         reflectedLight.indirectDiffuse *= ambientOcclusion;
         #if defined( USE_CLEARCOAT )
           clearcoatSpecularIndirect *= ambientOcclusion;
@@ -85,9 +218,6 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
         float dotNV = saturate( dot( geometryNormal, geometryViewDir ) );
         reflectedLight.indirectSpecular *= computeSpecularOcclusion( dotNV, ambientOcclusion, material.roughness );`)
       // wrapped + back-scattered diffuse so light bleeds through thin tissue; strength scaled by the class
-      // capped sections: with the front faces discarded, the back faces seen through the cut are drawn as the flat interior
-      .replace('#include <dithering_fragment>', `#include <dithering_fragment>
-        if (uClipOn > 0.5 && !gl_FrontFacing) gl_FragColor = vec4(uCutColor * (0.85 + 0.15 * vColor.r), diffuseColor.a);`)
       .replace('#include <lights_fragment_begin>', `#include <lights_fragment_begin>
         {
           float wrap = 0.35 * uSSSAmount * uSSS;
@@ -101,11 +231,10 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
             reflectedLight.directDiffuse += directionalLights[i].color * diffuseColor.rgb * uSSSColor * (w * 0.8 + back);
           }
           #endif
-          reflectedLight.indirectDiffuse += diffuseColor.rgb * uSSSColor * 0.06 * uSSSAmount * uSSS * vColor.r;   // vColor.r = baked AO (aomap chunk comes later)
-        }`)
-      ;
+          reflectedLight.indirectDiffuse += diffuseColor.rgb * uSSSColor * 0.06 * uSSSAmount * uSSS * vColor.a;
+        }`);
   };
-  m.customProgramCacheKey = () => 'tissue-v7';
+  m.customProgramCacheKey = () => 'tissue-v10';
   cache.set(key, m);
   return m;
 }
@@ -114,45 +243,38 @@ export function allTissueMaterials(): TissueMaterial[] {
   return [...cache.values()];
 }
 
-/** Section plane shared by every tissue material. normal points to the kept side. */
+/** Set or clear the section plane for every shader. `normal` points to the removed side: dot(p, n) - distance <= 0 is kept. */
 export function setClipPlane(normal: THREE.Vector3 | null, distance = 0) {
-  for (const m of cache.values()) {
-    const u = m.userData.uniforms!;
-    m.side = normal ? THREE.DoubleSide : THREE.FrontSide;   // back faces stand in for the cap surface
-    m.needsUpdate = false;
-    if (!normal) {
-      u.uClipOn.value = 0;
-    } else {
-      // keep the half-space where dot(p, n) - d <= 0
-      u.uClipPlane.value.set(normal.x, normal.y, normal.z, distance);
-      u.uClipOn.value = 1;
-    }
+  section.on = !!normal;
+  section.uOn.value = normal ? 1 : 0;
+  if (normal) {
+    const n = normal.clone().normalize();
+    section.plane.set(n.x, n.y, n.z, distance);
+    section.uPlane.value.copy(section.plane);
+    section.three.normal.set(-n.x, -n.y, -n.z);
+    section.three.constant = distance;
   }
 }
 
-/** Flat per-organ subsurface colour/strength, rendered by the SSS pass with scene.overrideMaterial.
- *  Each organ mesh sets `uSSSColor` in onBeforeRender from its tissue material. Honors the section plane. */
+/** Flat subsurface colour * strength per tissue class, rendered by the SSS pass with scene.overrideMaterial.
+ *  The class comes from the `organ` vertex attribute, so one shared material serves every organ. */
 export const sssMaskMaterial = new THREE.ShaderMaterial({
-  uniforms: { uSSSColor: { value: new THREE.Vector3() }, uClipPlane: { value: new THREE.Vector4() }, uClipOn: { value: 0 } },
-  vertexShader: `varying vec3 vWorldPos; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWorldPos = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
-  fragmentShader: `uniform vec3 uSSSColor; uniform vec4 uClipPlane; uniform float uClipOn; varying vec3 vWorldPos;
-    void main(){ if (uClipOn > 0.5 && dot(vWorldPos, uClipPlane.xyz) - uClipPlane.w > 0.0) discard; gl_FragColor = vec4(uSSSColor, 1.0); }`,
+  uniforms: { uTable: { value: sssTable }, uSSS: sssUniforms.uSSS, uClipPlane: section.uPlane, uClipOn: section.uOn, uCut: section.uCut },
+  vertexShader: `attribute vec2 organ; varying vec3 vWorldPos; varying vec2 vOrgan; ${SECTION_VS_PARS}
+    void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWorldPos = wp.xyz; vOrgan = organ; ${SECTION_VS} gl_Position = projectionMatrix * viewMatrix * wp; }`,
+  fragmentShader: `uniform vec3 uTable[${N_CLASS}]; uniform float uSSS; varying vec3 vWorldPos; varying vec2 vOrgan; ${SECTION_FS_PARS}
+    void main(){
+      ${sectionDiscard('vWorldPos')}
+      int id = int(floor(vOrgan.x * 255.0 + 0.5));
+      vec3 c = vec3(0.0);
+      for (int i = 0; i < ${N_CLASS}; i++) if (i == id) c = uTable[i];
+      gl_FragColor = vec4(c * uSSS, 1.0);
+    }`,
 });
-export function applyMaskUniforms(mat: TissueMaterial) {
-  const u = sssMaskMaterial.uniforms;
-  const strength = mat.userData.sss * sssUniforms.uSSS.value * (mat.opacity ?? 1);
-  u.uSSSColor.value.set(mat.userData.sssColor.r * strength, mat.userData.sssColor.g * strength, mat.userData.sssColor.b * strength);
-  const mu = mat.userData.uniforms!;
-  u.uClipPlane.value.copy(mu.uClipPlane.value);
-  u.uClipOn.value = mu.uClipOn.value;
-}
 
-/** Deterministic, subtle per-organ colour variation (value and warmth) from the organ id, like real specimens. */
-export function organTint(id: string): THREE.Vector3 {
+/** Stable 8-bit hash of an organ id, 1..255. */
+export function organHash(id: string): number {
   let h = 2166136261;
   for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); }
-  const a = ((h >>> 0) % 1000) / 1000, b = ((h >>> 10) % 1000) / 1000;
-  const v = 0.9 + 0.18 * a;                 // 0.90 .. 1.08 brightness
-  const w = (b - 0.5) * 0.08;               // slight warm/cool shift
-  return new THREE.Vector3(v * (1 + w), v, v * (1 - w));
+  return ((h >>> 0) % 255) + 1;
 }

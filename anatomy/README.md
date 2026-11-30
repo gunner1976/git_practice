@@ -89,3 +89,17 @@ plan is a joint database (type, axes, physiological range of motion per
 degree of freedom, coupled motions) driving a skeleton rig, with ligaments and
 muscles following their attachments, so that every actuation respects its
 anatomical limits. Not started yet.
+
+## Section and dissection
+
+The section plane has two modes (the "cut" selector under Section):
+
+- **everything (slice)**: every tissue is cut at the plane and the cut is capped with a solid, tissue-specific surface
+  (cortical and spongy bone, fascicled muscle, tendon, skin / fat lobules / connective tissue, vessel wall and lumen).
+- **skin, fat and bone (dissection)**: skin, fat, fascia, bone and cartilage are cut; muscles, tendons, ligaments,
+  vessels and nerves are left whole. A whole-kept organ whose centre lies in the removed half is taken away in one piece.
+
+The caps are drawn in screen space by `web/src/section.ts` (inside/outside counts per tissue group, a cap-id pass, a
+windowed distance transform and a procedural composite). Per-vertex attributes written by `web/src/loader.ts` carry
+what every shader needs: fibre direction and baked AO (`color`), tissue class and organ hash (`organ`), organ centre
+(`ocentre`). Fibrous tissue is shaded procedurally along origin-to-insertion fibre fields.
