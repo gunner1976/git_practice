@@ -34,11 +34,11 @@ The CARS score band maps accuracy on recent answers to a 118–132 estimate (`sr
 All passages and questions are original, written to the published MCAT format and the AAMC content outline. Nothing is copied from the AAMC or any prep company.
 
 - `content/outline.json`: the topic taxonomy. Written from the AAMC's public outline; check it against the current *What's on the MCAT Exam?* before relying on coverage numbers.
-- `content/bank/*.json`: the hand-written bank: **251 practice questions covering all 150 outline topics** (plus 188 check questions inside the spoken lessons, 439 in all):
-  - CARS: 9 passages / 54 questions (a full 90-minute section), across art, history, literature, population health, philosophy, economics, architecture, linguistics and political science.
-  - Bio/Biochem: 86 questions (5 passages), all 61 topics.
-  - Chem/Phys: 57 questions (3 passages), all 46 topics.
-  - Psych/Soc: 54 questions (3 passages), all 43 topics.
+- `content/bank/*.json`: the hand-written bank: **425 practice questions covering all 150 outline topics** (plus 188 check questions inside the lessons, 613 in all):
+  - CARS: 18 passages / 108 questions (two different full 90-minute sections) across humanities and social-science disciplines.
+  - Bio/Biochem: 126 questions (10 passages), all 61 topics.
+  - Chem/Phys: 97 questions (8 passages), all 46 topics.
+  - Psych/Soc: 94 questions (8 passages), all 43 topics.
 
   Correct answers are spread evenly across A–D (a test enforces it), and every option has an explanation.
 - `content/lessons/*.json`: the spoken lessons for Run mode, written for the ear (no symbols; validated by `node scripts/validate-lessons.mjs`).

@@ -510,3 +510,6 @@ body { overflow-x: clip; }
 .check-opt:disabled { cursor: default; }
 .check-explain { margin: 4px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: .9rem; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .dg-node, .dg-edge path { transition: none; } }
+
+/* Keep single line breaks in passages so data tables show one row per line. */
+.passage p, .passage.inline p, .read-seg p { white-space: pre-line; }

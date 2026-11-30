@@ -1,0 +1,883 @@
+{
+  "section": "CP",
+  "source": "original",
+  "passages": [
+    {
+      "id": "cp-p201",
+      "title": "Lactate Dehydrogenase Isozymes Followed by NADH Absorbance",
+      "body": "Lactate dehydrogenase (LDH) catalyzes the last step of anaerobic glycolysis, the reduction of pyruvate to lactate by NADH:\n\npyruvate + NADH + H⁺ ⇌ lactate + NAD⁺\n\nThe reaction regenerates NAD⁺ so that glyceraldehyde-3-phosphate dehydrogenase can keep operating when oxygen is scarce. LDH is a tetramer assembled from two kinds of subunits: A, which predominates in skeletal muscle, and B, which predominates in heart muscle. The A₄ and B₄ isozymes differ in how they respond to pyruvate.\n\nNADH absorbs strongly at 340 nm, with a molar absorptivity of 6.2 × 10³ M⁻¹ cm⁻¹, whereas NAD⁺ does not absorb at that wavelength. The reaction can therefore be followed continuously as a decrease in absorbance at 340 nm (A₃₄₀). By the Beer–Lambert law, A = εbc, where ε is the molar absorptivity, b is the path length, and c is the molar concentration of the absorbing species.\n\nTo compare the isozymes, a student prepared reaction mixtures in 1.0 cm cuvettes containing phosphate buffer (pH 7.4), NADH, and pyruvate at 25 °C. The A₃₄₀ of every mixture, read before any enzyme was added, was 0.93. Each reaction was started by adding a fixed amount of purified A₄ or B₄ isozyme, and the rate of decrease in A₃₄₀ was recorded over the first 60 seconds, during which absorbance fell linearly with time. The results are summarized in Table 1.\n\nTable 1  Initial rate of decrease in A₃₄₀ (absorbance units per minute)\n\n• 0.05 mM pyruvate: A₄ 0.011; B₄ 0.031\n\n• 0.10 mM pyruvate: A₄ 0.021; B₄ 0.045\n\n• 0.50 mM pyruvate: A₄ 0.062; B₄ 0.064\n\n• 1.0 mM pyruvate: A₄ 0.083; B₄ 0.058\n\n• 2.0 mM pyruvate: A₄ 0.099; B₄ 0.045\n\n• 10 mM pyruvate: A₄ 0.118; B₄ 0.015\n\nIn a follow-up experiment, the student measured LDH activity in a crude heart-tissue homogenate instead of purified enzyme, using the same assay conditions.",
+      "questions": [
+        {
+          "id": "cp-p201-q1",
+          "category": "4D",
+          "topic": "Light, Electromagnetic Radiation",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "For the A₄ isozyme at 0.50 mM pyruvate, what is the initial rate of NADH consumption?",
+          "options": {
+            "A": "1.0 µM/min",
+            "B": "10 µM/min",
+            "C": "62 µM/min",
+            "D": "380 µM/min"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This result comes from entering the path length as 10 (millimeters) instead of 1.0 cm, which makes the answer ten times too small.",
+            "B": "Correct. Rate of change in concentration = (ΔA/Δt)/(εb) = (0.062 min⁻¹)/(6.2 × 10³ M⁻¹ cm⁻¹ × 1.0 cm) = 1.0 × 10⁻⁵ M/min = 10 µM/min.",
+            "C": "This treats the absorbance change itself as a concentration change (0.062 mM/min) without dividing by the molar absorptivity.",
+            "D": "This multiplies by ε instead of dividing (0.062 × 6.2 × 10³ ≈ 380), which gives the wrong units as well as the wrong magnitude."
+          }
+        },
+        {
+          "id": "cp-p201-q2",
+          "category": "5E",
+          "topic": "Enzymes",
+          "skill": "S4",
+          "difficulty": 4,
+          "stem": "Which conclusion is best supported by the data in Table 1?",
+          "options": {
+            "A": "The B₄ isozyme has a lower apparent Km for pyruvate than A₄ and is inhibited by high pyruvate concentrations.",
+            "B": "The A₄ isozyme has a lower apparent Km for pyruvate than B₄, so it reaches half-maximal rate at a lower pyruvate concentration.",
+            "C": "The B₄ isozyme has the higher Vmax, because its rate exceeds that of A₄ at every pyruvate concentration up to 0.50 mM.",
+            "D": "Both isozymes follow simple Michaelis–Menten kinetics across the whole range and differ only in Vmax."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. B₄ already reaches a large fraction of its peak rate at 0.05–0.10 mM pyruvate, whereas A₄ reaches about half of its plateau (~0.12–0.13 min⁻¹) only near 0.50 mM, so B₄ has the lower apparent Km. The B₄ rate then falls from 0.064 to 0.015 min⁻¹ as pyruvate rises to 10 mM, which is substrate inhibition.",
+            "B": "A₄ needs about 0.50 mM pyruvate to reach half of its plateau, while B₄ is near its maximum at 0.10 mM, so A₄ has the higher apparent Km, not the lower.",
+            "C": "Rate at low substrate reflects affinity (Km), not Vmax. The highest B₄ rate (0.064 min⁻¹) is about half of the A₄ rate at 10 mM (0.118 min⁻¹), so A₄ has the higher maximal rate.",
+            "D": "Under Michaelis–Menten kinetics the rate can only rise toward a plateau as substrate increases. The B₄ rate decreases above 0.50 mM, which the simple model cannot produce."
+          }
+        },
+        {
+          "id": "cp-p201-q3",
+          "category": "5E",
+          "topic": "Enzymes",
+          "skill": "S3",
+          "difficulty": 4,
+          "stem": "In the heart-homogenate experiment, A₃₄₀ decreased slowly even in a cuvette to which no pyruvate had been added. Which change to the procedure would best allow the student to determine the activity due to LDH alone?",
+          "options": {
+            "A": "Monitor absorbance at 260 nm instead of 340 nm, because NAD⁺ absorbs there.",
+            "B": "Zero the spectrophotometer with the complete reaction mixture immediately after adding the homogenate.",
+            "C": "Add more homogenate so that the LDH-catalyzed rate becomes much larger.",
+            "D": "Run an identical cuvette that lacks only pyruvate and subtract its rate of A₃₄₀ decrease from the rate measured with pyruvate."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Both NAD⁺ and NADH absorb near 260 nm because of their adenine rings, so the absorbance there barely changes as NADH is oxidized; this would not isolate LDH activity.",
+            "B": "Zeroing sets a starting absorbance but does not remove an ongoing rate; the pyruvate-independent oxidation of NADH would still contribute to the measured slope.",
+            "C": "More homogenate increases the contaminating NADH-oxidizing activity in proportion to LDH, so the background still contaminates the measurement.",
+            "D": "Correct. Other enzymes in the homogenate oxidize NADH without pyruvate. A matched control lacking only pyruvate measures that background rate, and subtracting it leaves the pyruvate-dependent (LDH) rate."
+          }
+        },
+        {
+          "id": "cp-p201-q4",
+          "category": "4D",
+          "topic": "Molecular Structure and Absorption Spectra",
+          "skill": "S1",
+          "difficulty": 3,
+          "stem": "Which statement best explains why NADH absorbs at 340 nm whereas NAD⁺ does not?",
+          "options": {
+            "A": "The extra hydride in NADH absorbs 340 nm light by exciting a C–H bond vibration.",
+            "B": "Reduction protonates the adenine ring of NADH, shifting its absorbance from 260 nm to 340 nm.",
+            "C": "Reduction converts the aromatic pyridinium ring of nicotinamide into a dihydropyridine whose conjugated π system has a lower-energy π→π* transition, so it absorbs a longer wavelength.",
+            "D": "Reduction adds conjugated double bonds to the nicotinamide ring, raising the energy of its π→π* transition."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Bond vibrations are excited by infrared radiation; absorption of 340 nm (UV) light reflects an electronic transition.",
+            "B": "The adenine portion is unchanged by the redox reaction and absorbs near 260 nm in both forms; the redox change occurs at the nicotinamide ring.",
+            "C": "Correct. Adding a hydride to C-4 of the nicotinamide ring gives a 1,4-dihydropyridine with a conjugated system that includes the ring nitrogen's lone pair and the carboxamide; its smaller HOMO–LUMO gap produces an absorption band at the longer wavelength of 340 nm.",
+            "D": "A higher-energy transition would shift absorption to a shorter wavelength, not to 340 nm; moreover, reduction removes a double bond from the ring rather than adding one."
+          }
+        },
+        {
+          "id": "cp-p201-q5",
+          "category": "5E",
+          "topic": "Enzymes",
+          "skill": "S2",
+          "difficulty": 4,
+          "stem": "What was the NADH concentration in each mixture before enzyme was added, and approximately how long could the A₄ reaction at 10 mM pyruvate continue at its initial rate before all of the NADH was consumed?",
+          "options": {
+            "A": "15 µM; about 0.8 min",
+            "B": "150 µM; about 8 min",
+            "C": "150 µM; about 80 min",
+            "D": "1.5 mM; about 80 min"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This misplaces the decimal in the concentration: 0.93/(6.2 × 10³ M⁻¹) is 1.5 × 10⁻⁴ M, not 1.5 × 10⁻⁵ M.",
+            "B": "Correct. [NADH] = A/(εb) = 0.93/(6.2 × 10³ M⁻¹ cm⁻¹ × 1.0 cm) = 1.5 × 10⁻⁴ M = 150 µM. At 10 mM pyruvate the rate is 0.118/(6.2 × 10³) ≈ 1.9 × 10⁻⁵ M/min ≈ 19 µM/min, so NADH would last about 150/19 ≈ 8 min.",
+            "C": "The concentration is right, but the time uses a rate ten times too small (about 1.9 µM/min instead of 19 µM/min).",
+            "D": "This misplaces the decimal in the concentration by a factor of 10 (1.5 mM instead of 0.15 mM), which also inflates the time."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cp-p202",
+      "title": "Measuring Mitochondrial Respiration with an Oxygen Electrode",
+      "body": "The rate at which isolated mitochondria consume O₂ is commonly measured with a Clark-type oxygen electrode. The device contains a platinum electrode and a silver electrode bathed in saturated KCl and separated from the sample by a thin Teflon membrane that is permeable to O₂ but not to ions or other water-soluble molecules. An external power supply holds the platinum electrode at −0.6 V relative to the silver electrode. At this voltage, essentially every O₂ molecule that diffuses through the membrane to the platinum surface is reduced:\n\nO₂ + 4 H⁺ + 4 e⁻ → 2 H₂O\n\nwhile silver is oxidized at the other electrode:\n\nAg + Cl⁻ → AgCl + e⁻\n\nThe resulting current is directly proportional to the O₂ concentration in the sample. The electrode is calibrated at two points: air-saturated buffer at 37 °C, taken to contain 200 µM O₂, and the same buffer after a few crystals of sodium dithionite, a strong reducing agent, have removed all of the O₂. The Faraday constant is 96,500 C/mol.\n\nResearchers suspended rat liver mitochondria in 2.0 mL of air-saturated buffer in a sealed, stirred chamber at 37 °C. Substrates and inhibitors were injected in sequence, and the rate of O₂ consumption after each addition was calculated from the slope of the O₂ trace.\n\nTable 1  Rate of O₂ consumption after successive additions\n\n• Mitochondria + succinate: 10 nmol O₂/min\n\n• + ADP: 50 nmol O₂/min\n\n• + oligomycin (inhibitor of ATP synthase): 8 nmol O₂/min\n\n• + 2,4-dinitrophenol (DNP): 80 nmol O₂/min\n\n• + cyanide: 1 nmol O₂/min\n\nIn a separate run with succinate as the substrate, the researchers added 300 nmol of ADP. Respiration accelerated and then returned to its slower rate once all of the ADP had been phosphorylated. During the accelerated period, the O₂ content of the chamber fell by 100 nmol.",
+      "questions": [
+        {
+          "id": "cp-p202-q1",
+          "category": "4C",
+          "topic": "Electrochemistry",
+          "skill": "S1",
+          "difficulty": 3,
+          "stem": "Which statement correctly describes the platinum electrode during a measurement?",
+          "options": {
+            "A": "It is the anode, where oxidation occurs, and it is negative.",
+            "B": "It is the anode, where O₂ is oxidized to water.",
+            "C": "It is the cathode, where reduction occurs, and it is positive, as in a galvanic cell.",
+            "D": "It is the cathode, where reduction occurs, and it is negative because the external supply drives electrons onto it."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Oxidation occurs at the silver electrode (Ag → AgCl). The anode is defined by oxidation, not by sign.",
+            "B": "Conversion of O₂ to H₂O is a reduction (oxygen goes from 0 to −2), so it cannot occur at the anode.",
+            "C": "The cathode is positive in a galvanic cell, but here the polarity is set by the power supply, which holds platinum 0.6 V negative of silver.",
+            "D": "Correct. O₂ gains electrons at platinum, so platinum is the cathode. The power supply holds it at −0.6 V relative to silver and pushes electrons onto it, as at the negative cathode of an electrolytic cell."
+          }
+        },
+        {
+          "id": "cp-p202-q2",
+          "category": "4C",
+          "topic": "Electrochemistry",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "With the electrode in air-saturated buffer, the O₂-dependent current is 386 nA. At what rate are O₂ molecules being reduced at the platinum surface?",
+          "options": {
+            "A": "1.0 × 10⁻¹² mol/s",
+            "B": "2.0 × 10⁻¹² mol/s",
+            "C": "4.0 × 10⁻¹² mol/s",
+            "D": "1.6 × 10⁻¹¹ mol/s"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Electrons per second: I/F = (3.86 × 10⁻⁷ C/s)/(96,500 C/mol) = 4.0 × 10⁻¹² mol e⁻/s. Each O₂ takes 4 e⁻, so O₂ is reduced at 1.0 × 10⁻¹² mol/s.",
+            "B": "This assumes 2 electrons per O₂, as in reduction to H₂O₂; the passage's half-reaction uses 4.",
+            "C": "This is the rate of electron transfer; it must be divided by 4 electrons per O₂.",
+            "D": "This multiplies the electron rate by 4 instead of dividing by 4."
+          }
+        },
+        {
+          "id": "cp-p202-q3",
+          "category": "5E",
+          "topic": "Principles of Bioenergetics",
+          "skill": "S4",
+          "difficulty": 4,
+          "stem": "Which explanation best accounts for the rate of O₂ consumption after DNP being higher than the rate after ADP?",
+          "options": {
+            "A": "DNP carries protons across the inner membrane and dissipates the gradient, so electron transport is no longer held back by the proton-motive force or by the capacity of ATP synthase.",
+            "B": "DNP reverses the oligomycin block, allowing ATP synthase to phosphorylate ADP faster than before.",
+            "C": "DNP donates electrons directly to cytochrome c oxidase, adding a second source of electrons for O₂ reduction.",
+            "D": "DNP increases the efficiency of oxidative phosphorylation, raising the number of ATP made per O₂ consumed."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. With ADP, protons re-enter only through ATP synthase, so the gradient opposes pumping and limits the rate. DNP is a protonophore that lets protons leak back freely, so the electron transport chain runs at its maximal rate even with ATP synthase blocked by oligomycin.",
+            "B": "Oligomycin remained present; DNP bypasses ATP synthase rather than reactivating it. Uncoupled respiration produces little or no ATP.",
+            "C": "DNP is a weak lipophilic acid that shuttles protons, not an electron donor; the extra O₂ use still depends on electrons from succinate, as shown by cyanide inhibition.",
+            "D": "Uncoupling lowers efficiency: O₂ is consumed while the energy of the gradient is lost as heat instead of driving ATP synthesis."
+          }
+        },
+        {
+          "id": "cp-p202-q4",
+          "category": "4C",
+          "topic": "Electrochemistry",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "What is the main purpose of recording the electrode current after adding sodium dithionite during calibration?",
+          "options": {
+            "A": "To regenerate the silver electrode by reducing AgCl back to silver metal",
+            "B": "To establish the current that corresponds to zero O₂, so that currents between the two calibration points can be converted to O₂ concentrations",
+            "C": "To show that the mitochondria consume O₂ only when a substrate is present",
+            "D": "To confirm that the Teflon membrane prevents dithionite from reaching the platinum electrode"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Dithionite is added to the sample on the far side of the Teflon membrane and cannot reach the electrodes; its role is to remove O₂.",
+            "B": "Correct. A two-point calibration needs a known zero. The small residual current in O₂-free buffer and the current in buffer with 200 µM O₂ define the linear relationship used to convert any current to [O₂].",
+            "C": "Calibration is done in buffer without mitochondria, so it cannot test whether respiration requires substrate.",
+            "D": "Membrane selectivity is a property of the electrode design, not the purpose of the zero point; a calibration step is meant to relate signal to O₂ concentration."
+          }
+        },
+        {
+          "id": "cp-p202-q5",
+          "category": "5E",
+          "topic": "Principles of Bioenergetics",
+          "skill": "S2",
+          "difficulty": 4,
+          "stem": "Based on the separate ADP run, what is the P/O ratio (molecules of ADP phosphorylated per oxygen atom reduced) for succinate oxidation, and why is it lower than the ratio typically measured for NADH-linked substrates?",
+          "options": {
+            "A": "3.0, because succinate donates electrons to complex I",
+            "B": "1.5, because oxidizing succinate pumps more protons per electron pair than oxidizing NADH",
+            "C": "0.67, because FADH₂ yields fewer ATP than NADH",
+            "D": "1.5, because electrons from succinate enter at complex II and bypass proton pumping by complex I"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "This divides by moles of O₂ (300/100) instead of oxygen atoms; succinate's electrons also do not pass through complex I.",
+            "B": "The value is right, but the reasoning is reversed: fewer protons are pumped per electron pair from succinate, which is why fewer ATP are made.",
+            "C": "This inverts the ratio (oxygen atoms per ADP, 200/300).",
+            "D": "Correct. 100 nmol O₂ is 200 nmol O atoms, so P/O = 300/200 = 1.5. Succinate dehydrogenase (complex II) passes electrons via FADH₂ to ubiquinone, skipping complex I, so fewer protons are pumped and less ATP is made than with NADH (P/O ≈ 2.5)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cp-p203",
+      "title": "Purifying and Resolving a Chiral Anti-Inflammatory Drug",
+      "body": "Many nonsteroidal anti-inflammatory drugs are 2-arylpropanoic acids. In these compounds, the carbon adjacent to the carboxyl group (the α-carbon) bears a hydrogen, a methyl group, an aryl ring, and the carboxyl group, so it is a stereocenter. Usually only the (S)-enantiomer inhibits cyclooxygenase effectively.\n\nA medicinal chemistry group prepared compound K, a racemic 2-arylpropanoic acid, by hydrolyzing its methyl ester with aqueous base and then acidifying the mixture. To purify and resolve the product, the chemists carried out three procedures.\n\nProcedure 1 (purification). The crude product, which contained K, unreacted methyl ester, and a neutral aromatic byproduct, was dissolved in diethyl ether and extracted with aqueous sodium bicarbonate. The aqueous layer was acidified with HCl, and the precipitated K was collected by filtration. Fractions were monitored by thin-layer chromatography (TLC) on silica gel, eluting with 3:1 hexanes/ethyl acetate.\n\nProcedure 2 (resolution). Racemic K was dissolved in hot ethanol with one equivalent of enantiomerically pure (R)-1-phenylethylamine, a chiral base. On cooling, a crystalline salt formed and was collected by filtration; the remaining solution (the mother liquor) was saved. The crystals were recrystallized once from ethanol. Each salt sample was treated with dilute HCl, and the liberated K was extracted into ether.\n\nProcedure 3 (analysis). The specific rotation of each sample of K was measured in ethanol. Under these conditions, enantiomerically pure (S)-K has a specific rotation of +50°.\n\nTable 1  Analytical data\n\n• Methyl ester of K: TLC Rf = 0.70\n\n• K after Procedure 1: TLC Rf = 0.25; specific rotation 0°\n\n• K from the first crystals: specific rotation +30°\n\n• K after one recrystallization: specific rotation +45°\n\n• K from the mother liquor: specific rotation −20°",
+      "questions": [
+        {
+          "id": "cp-p203-q1",
+          "category": "5C",
+          "topic": "Separations and Purifications",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "Which statement best explains the TLC results for K and its methyl ester?",
+          "options": {
+            "A": "K has the lower Rf because its carboxyl O–H group hydrogen-bonds strongly to the polar silica stationary phase.",
+            "B": "K has the lower Rf because it has the higher molecular weight and moves more slowly.",
+            "C": "The ester has the higher Rf because it is more polar and therefore more soluble in the eluent.",
+            "D": "K has the lower Rf because it exists as a carboxylate anion in the hexanes/ethyl acetate eluent."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. On normal-phase silica, more polar compounds adsorb more strongly and travel less far. The carboxylic acid is an H-bond donor and acceptor, whereas the ester lacks an O–H, so K has the lower Rf (0.25 vs. 0.70).",
+            "B": "The methyl ester is actually 14 g/mol heavier than K, and TLC separation depends mainly on polarity, not molecular weight.",
+            "C": "The eluent is relatively nonpolar, so a more polar compound would dissolve in it less well; in any case, the ester is the less polar compound.",
+            "D": "No base is present in the eluent, so K remains largely un-ionized; an anion would not be soluble in hexanes/ethyl acetate."
+          }
+        },
+        {
+          "id": "cp-p203-q2",
+          "category": "5C",
+          "topic": "Separations and Purifications",
+          "skill": "S1",
+          "difficulty": 3,
+          "stem": "In Procedure 2, what is the stereochemical relationship between the two salts that can form, and why does this relationship permit their separation?",
+          "options": {
+            "A": "They are enantiomers, which rotate plane-polarized light in opposite directions and so crystallize separately.",
+            "B": "They are enantiomers, which become different in solubility once a chiral amine is present.",
+            "C": "They are constitutional isomers, which differ in the connectivity at the α-carbon.",
+            "D": "They are diastereomers, which have different physical properties, such as solubility in ethanol."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The salts (R-acid·R-amine and S-acid·R-amine) are not mirror images, and optical rotation does not by itself cause separate crystallization.",
+            "B": "Enantiomers have identical solubilities in an achiral solvent; the salts differ in solubility precisely because they are not enantiomers.",
+            "C": "Salt formation is a proton transfer that does not change the connectivity at the α-carbon; the salts differ only in configuration.",
+            "D": "Correct. The salts share one stereocenter of the same configuration (the amine's R) and differ at the other (R- or S-acid), so they are diastereomers. Diastereomers have different solubilities, allowing the less soluble salt to crystallize."
+          }
+        },
+        {
+          "id": "cp-p203-q3",
+          "category": "5B",
+          "topic": "Covalent Bond",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Assuming the measured rotations reflect only the enantiomers of K, what is the enantiomeric composition of K after one recrystallization?",
+          "options": {
+            "A": "45% S : 55% R",
+            "B": "90% S : 10% R",
+            "C": "95% S : 5% R",
+            "D": "100% S : 0% R"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "This misreads the 45° rotation as a percentage. A positive rotation means (S)-K is in excess, so S must be more than 50%.",
+            "B": "90% is the enantiomeric excess (45°/50°), not the percentage of the S enantiomer.",
+            "C": "Correct. ee = 45°/50° = 90%. Then %S − %R = 90 and %S + %R = 100, so S = 95% and R = 5%.",
+            "D": "Pure (S)-K would rotate +50°; the sample's +45° shows some (R)-K remains."
+          }
+        },
+        {
+          "id": "cp-p203-q4",
+          "category": "5C",
+          "topic": "Separations and Purifications",
+          "skill": "S3",
+          "difficulty": 4,
+          "stem": "A reviewer notes that traces of (R)-1-phenylethylamine carried through the workup could contribute to the measured rotations. Which additional analysis would best determine the true ratio of enantiomers of K in the recrystallized sample?",
+          "options": {
+            "A": "TLC on silica gel, comparing the Rf of the sample with that of racemic K",
+            "B": "HPLC on a chiral stationary phase, comparing the peak areas for the two enantiomers of K with those of a racemic standard",
+            "C": "IR spectroscopy, comparing the C=O stretching frequency of the sample with that of racemic K",
+            "D": "Repeating the polarimetry at twice the sample concentration"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Enantiomers interact identically with achiral silica and give the same Rf, so TLC cannot measure their ratio.",
+            "B": "Correct. A chiral stationary phase forms transient diastereomeric interactions that separate the enantiomers of K; their peak areas give the ratio directly, independent of any optically active impurity, which would elute separately.",
+            "C": "Enantiomers have identical IR spectra, so the C=O stretch cannot distinguish them.",
+            "D": "The rotation contributed by the amine impurity would double along with that of K, so the ambiguity remains."
+          }
+        },
+        {
+          "id": "cp-p203-q5",
+          "category": "5D",
+          "topic": "Acid Derivatives",
+          "skill": "S2",
+          "difficulty": 4,
+          "stem": "When enantiomerically pure (S)-K methyl ester was heated with sodium methoxide in methanol, its optical rotation gradually fell to zero, although no new compound formed. What is the most likely explanation?",
+          "options": {
+            "A": "Methoxide removed the α-hydrogen to form a planar enolate, which was reprotonated on either face.",
+            "B": "Methoxide attacked the α-carbon in an SN2 reaction, inverting its configuration.",
+            "C": "The ester was hydrolyzed to K, which is optically inactive.",
+            "D": "Transesterification exchanged the methoxy group, destroying the stereocenter."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The α-hydrogen is acidic because the resulting enolate is resonance-stabilized by the carbonyl (and, here, by the aryl ring). The enolate's α-carbon is sp² and planar, so reprotonation occurs equally from either face and the ester racemizes.",
+            "B": "Each inversion would form the other enantiomer, but the α-carbon has no leaving group, so an SN2 reaction there is not possible.",
+            "C": "Methoxide in methanol cannot hydrolyze the ester (no water), the passage says no new compound formed, and K is chiral; individual enantiomers of K are optically active.",
+            "D": "Methoxide replacing a methoxy group regenerates the same methyl ester, and the reaction occurs at the carbonyl carbon without breaking any bond to the stereocenter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cp-p204",
+      "title": "Measuring Lung Volume by Body Plethysmography",
+      "body": "Functional residual capacity (FRC), the volume of gas in the lungs at the end of a normal, passive expiration, cannot be measured by simple spirometry because this gas is never exhaled. Two indirect methods are used clinically.\n\nIn helium dilution, the patient rebreathes from a spirometer containing a known volume and concentration of helium, an inert gas that is poorly absorbed into blood. Helium mixes with the gas in all lung regions that communicate with the airways, and FRC is calculated from the final, diluted helium concentration.\n\nIn body plethysmography, the patient sits inside a sealed, rigid box and breathes through a mouthpiece. At the end of a normal expiration, a shutter closes the mouthpiece, and the patient makes a gentle inspiratory effort against it. Because no air flows, the pressure at the mouth equals alveolar pressure. As the chest expands, the gas in the lungs is decompressed and its pressure falls, while the air in the box is slightly compressed. The change in box pressure is calibrated to give the increase in lung volume, ΔV. Treating lung gas as an ideal gas at constant temperature, Boyle’s law gives\n\nP₁V_FRC = P₂(V_FRC + ΔV)\n\nwhere P₁ is the alveolar pressure before the effort, equal to atmospheric pressure (100 kPa), and P₂ is the alveolar pressure during the effort. After the patient is sealed inside, the technician waits about one minute before testing.\n\nGas in the lungs is at 37 °C and saturated with water vapor, whose partial pressure at that temperature is 6 kPa. Dry air is 21% O₂.\n\nThree adult volunteers were tested by both methods. The results are shown in Table 1.\n\nTable 1  Lung volume measurements\n\n• Subject 1: change in mouth pressure −1.0 kPa; ΔV = 30 mL; FRC by helium dilution 2.9 L\n\n• Subject 2: change in mouth pressure −1.0 kPa; ΔV = 45 mL; FRC by helium dilution 3.0 L\n\n• Subject 3: change in mouth pressure −2.0 kPa; ΔV = 30 mL; FRC by helium dilution 1.5 L",
+      "questions": [
+        {
+          "id": "cp-p204-q1",
+          "category": "4B",
+          "topic": "Gas Phase",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "What is Subject 1’s FRC as measured by plethysmography?",
+          "options": {
+            "A": "0.30 mL",
+            "B": "0.30 L",
+            "C": "3.0 L",
+            "D": "30 L"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "This inverts the pressure ratio, multiplying ΔV by ΔP/P (30 mL × 1/100) instead of by P₂/ΔP.",
+            "B": "This is off by a factor of 10, as from dividing ΔV × P₂ by 10 kPa instead of 1.0 kPa.",
+            "C": "Correct. 100 × V = 99 × (V + 30 mL), so V = (99 × 30 mL)/1.0 = 2970 mL ≈ 3.0 L, consistent with the helium value of 2.9 L.",
+            "D": "This is a units slip (treating 2970 mL as about 30 L); an adult FRC of 30 L is impossible."
+          }
+        },
+        {
+          "id": "cp-p204-q2",
+          "category": "4B",
+          "topic": "Gas Phase",
+          "skill": "S4",
+          "difficulty": 4,
+          "stem": "Which interpretation of Subject 2’s results is best supported by the passage?",
+          "options": {
+            "A": "Subject 2 has a restrictive disease, because plethysmography gives a smaller FRC than helium dilution.",
+            "B": "Helium is absorbed into Subject 2’s blood, causing helium dilution to overestimate FRC.",
+            "C": "Subject 2’s lungs are normal; the discrepancy arises because plethysmography also counts the gas in the mouthpiece.",
+            "D": "Subject 2 has about 1.5 L of gas trapped in lung regions that do not communicate freely with the airways, as in emphysema."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Plethysmography gives the larger value for Subject 2 (about 4.5 L vs. 3.0 L), and a large FRC suggests hyperinflation, not restriction.",
+            "B": "Helium loss to blood would lower its final concentration and inflate the calculated volume, but Subject 2’s helium value is the smaller one.",
+            "C": "Mouthpiece dead space is a few milliliters, far too small to explain a 1.5 L difference; Subject 1 shows no such discrepancy.",
+            "D": "Correct. Plethysmography gives 99 × 45 mL/1.0 ≈ 4.5 L, because Boyle’s law counts all compressible gas in the thorax. Helium reaches only regions open to the airways (3.0 L). The difference (~1.5 L) suggests trapped gas, such as in emphysematous bullae."
+          }
+        },
+        {
+          "id": "cp-p204-q3",
+          "category": "4B",
+          "topic": "Gas Phase",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "What is the most likely purpose of the one-minute wait after the patient is sealed inside the box?",
+          "options": {
+            "A": "To let the box air reach a steady temperature, because heat from the patient’s body raises box pressure independently of changes in chest volume",
+            "B": "To allow helium in the box to equilibrate with the gas in the lungs",
+            "C": "To allow the lung gas to become saturated with water vapor before the measurement",
+            "D": "To let the patient’s FRC fall to the volume set by the closed shutter"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The method assumes box pressure changes only because the chest changes volume. A warm body heats the sealed air; at constant volume P ∝ T, so the box pressure drifts until the temperature stabilizes, which would confound the ΔV measurement.",
+            "B": "Helium is used only in the separate dilution method; plethysmography does not use helium.",
+            "C": "The passage states that lung gas is already saturated with water vapor at 37 °C.",
+            "D": "The shutter is closed only during the brief maneuver, after the wait; FRC is set by the balance of lung and chest-wall recoil, not by the shutter."
+          }
+        },
+        {
+          "id": "cp-p204-q4",
+          "category": "4B",
+          "topic": "Gas Phase",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "Inspired air is warmed to 37 °C and fully humidified in the trachea before it mixes with alveolar gas. What is the partial pressure of O₂ in this tracheal air?",
+          "options": {
+            "A": "22.3 kPa",
+            "B": "21.0 kPa",
+            "C": "19.7 kPa",
+            "D": "1.3 kPa"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "This adds the water vapor pressure to atmospheric pressure (0.21 × 106 kPa) instead of subtracting it.",
+            "B": "This ignores water vapor; once air is humidified, the other gases share only the remaining 94 kPa.",
+            "C": "Correct. By Dalton’s law, dry gases account for 100 − 6 = 94 kPa, and O₂ is 21% of the dry gas: 0.21 × 94 ≈ 19.7 kPa.",
+            "D": "This multiplies the O₂ fraction by the water vapor pressure (0.21 × 6 kPa), which has no physical meaning."
+          }
+        },
+        {
+          "id": "cp-p204-q5",
+          "category": "4B",
+          "topic": "Fluids",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "Suppose Subject 1’s mouth pressure change were measured with a water-filled U-tube manometer instead of an electronic gauge. What height difference between the two water columns corresponds to this pressure change? (Density of water = 1000 kg/m³; g = 10 m/s².)",
+          "options": {
+            "A": "1.0 cm",
+            "B": "10 cm",
+            "C": "1.0 m",
+            "D": "10 m"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This is off by a factor of 10, as from using 100 Pa instead of 1000 Pa for 1.0 kPa.",
+            "B": "Correct. ΔP = ρgh, so h = (1.0 × 10³ Pa)/(1000 kg/m³ × 10 m/s²) = 0.10 m = 10 cm of water.",
+            "C": "This would correspond to 10 kPa; it slips a factor of 10 in the kilopascal conversion.",
+            "D": "A 10 m water column corresponds to about 100 kPa, roughly one atmosphere, not 1.0 kPa."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cp-p205",
+      "title": "Carbonic Anhydrase and the Bicarbonate Buffer",
+      "body": "Carbon dioxide produced by tissues is carried in blood mainly as bicarbonate. The conversion occurs in two steps:\n\nCO₂(aq) + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻\n\nThe hydration step is slow without a catalyst, whereas the ionization of carbonic acid is nearly instantaneous. In red blood cells, the zinc-containing enzyme carbonic anhydrase (CA) accelerates hydration enormously. The equilibrium constant for the hydration step alone is about 2 × 10⁻³ at 25 °C.\n\nBecause H₂CO₃ is present at a small, fixed fraction of dissolved CO₂, the overall equilibrium in plasma at 37 °C is described by an apparent pKa of 6.1. The concentration of dissolved CO₂ in millimolar equals 0.03 × PCO₂ in mmHg, so\n\npH = 6.1 + log([HCO₃⁻] / (0.03 × PCO₂))\n\nTo study the hydration step, researchers used a stopped-flow spectrophotometer, which mixes two solutions within a few milliseconds. Water containing dissolved CO₂ was mixed with a solution of a weak buffer at pH 7.5 that also contained the pH indicator phenol red. Each H⁺ produced protonated buffer and indicator in a fixed ratio, so the initial rate of H⁺ production could be calculated from the initial rate of change in indicator absorbance. The buffer concentration was the same in every trial. Final concentrations and results are given in Table 1.\n\nTable 1  Initial rate of CO₂ hydration\n\n• Trial 1: 8.0 mM CO₂, no CA, 25 °C: 0.30 mM/s\n\n• Trial 2: 16 mM CO₂, no CA, 25 °C: 0.60 mM/s\n\n• Trial 3: 8.0 mM CO₂, no CA, 15 °C: 0.15 mM/s\n\n• Trial 4: 8.0 mM CO₂, 30 nM CA, 25 °C: 30 mM/s\n\n• Trial 5: 8.0 mM CO₂, 30 nM CA + 10 µM acetazolamide (a CA inhibitor), 25 °C: 0.32 mM/s",
+      "questions": [
+        {
+          "id": "cp-p205-q1",
+          "category": "5E",
+          "topic": "Rate Processes in Chemical Reactions: Kinetics and Equilibrium",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Which rate law and rate constant for uncatalyzed CO₂ hydration at 25 °C are consistent with Trials 1 and 2?",
+          "options": {
+            "A": "rate = k[CO₂]², with k ≈ 4.7 M⁻¹ s⁻¹",
+            "B": "rate = k[CO₂], with k ≈ 0.038 s⁻¹",
+            "C": "rate = k, with k = 0.30 mM/s",
+            "D": "rate = k[CO₂], with k ≈ 27 s"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Doubling [CO₂] would quadruple a second-order rate; the data show the rate only doubles (0.30 to 0.60 mM/s).",
+            "B": "Correct. Doubling [CO₂] doubles the rate, so the reaction is first order in CO₂ (water is the solvent and effectively constant). k = rate/[CO₂] = (0.30 mM/s)/(8.0 mM) = 0.0375 s⁻¹ ≈ 0.038 s⁻¹.",
+            "C": "A zero-order rate would not change with [CO₂], but the rate doubles when [CO₂] doubles.",
+            "D": "The order is right, but this inverts the ratio ([CO₂]/rate = 8.0/0.30 ≈ 27 s); a first-order rate constant has units of s⁻¹."
+          }
+        },
+        {
+          "id": "cp-p205-q2",
+          "category": "5E",
+          "topic": "Rate Processes in Chemical Reactions: Kinetics and Equilibrium",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "Assume the uncatalyzed rate changes by the same factor for every 10 °C rise as it does between Trials 3 and 1. What initial rate is expected under the conditions of Trial 1 but at 35 °C, and what best explains the effect of temperature?",
+          "options": {
+            "A": "0.45 mM/s, because rate increases by a fixed amount for each 10 °C",
+            "B": "0.30 mM/s, because rate constants do not depend on temperature in the absence of a catalyst",
+            "C": "0.60 mM/s, because a higher temperature lowers the activation energy",
+            "D": "0.60 mM/s, because a larger fraction of molecular collisions have energy exceeding the activation energy"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Temperature affects rate multiplicatively (exponentially, per the Arrhenius equation), not additively; adding 0.15 mM/s per 10 °C is incorrect.",
+            "B": "Trials 1 and 3 show that the uncatalyzed rate does depend on temperature, doubling between 15 °C and 25 °C.",
+            "C": "The predicted rate is right, but temperature does not change the activation energy; it changes how many molecules can surmount it.",
+            "D": "Correct. The rate doubles from 15 °C to 25 °C, so it should double again to 0.60 mM/s at 35 °C. By the Arrhenius relationship, raising T increases the fraction of collisions with energy ≥ Ea, so k increases."
+          }
+        },
+        {
+          "id": "cp-p205-q3",
+          "category": "5A",
+          "topic": "Acid-Base Equilibria",
+          "skill": "S3",
+          "difficulty": 4,
+          "stem": "Why was it important to use the same buffer concentration in every trial?",
+          "options": {
+            "A": "The amount of H⁺ needed to cause a given change in indicator absorbance depends on the buffer capacity, so changing the buffer concentration would change the conversion from absorbance rate to H⁺ production rate.",
+            "B": "The buffer is a reactant in the hydration step, so its concentration appears in the rate law.",
+            "C": "The buffer concentration determines the pKa of phenol red, and therefore the wavelength at which absorbance must be measured.",
+            "D": "A higher buffer concentration would shift the equilibrium constant for CO₂ hydration."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Most of the H⁺ produced is absorbed by the buffer, and only a fixed fraction protonates the indicator. A more concentrated buffer would take up a larger share, so the same H⁺ production would give a smaller absorbance change; holding buffer constant keeps the conversion factor the same across trials.",
+            "B": "The hydration step involves only CO₂ and water; the buffer reacts with the H⁺ released afterward and does not appear in the rate law for hydration.",
+            "C": "An indicator’s pKa is an intrinsic property, set by its structure and temperature; it does not depend on the buffer concentration.",
+            "D": "Equilibrium constants depend on temperature, not on the concentration of other species; the buffer removes H⁺ but does not alter K."
+          }
+        },
+        {
+          "id": "cp-p205-q4",
+          "category": "5A",
+          "topic": "Acid-Base Equilibria",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "A patient’s arterial blood has PCO₂ = 80 mmHg and [HCO₃⁻] = 24 mM. What is the blood pH, and which condition does it indicate?",
+          "options": {
+            "A": "7.4; respiratory acidosis with full renal compensation",
+            "B": "7.1; metabolic acidosis",
+            "C": "7.1; respiratory acidosis without metabolic compensation",
+            "D": "7.7; respiratory alkalosis"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "A normal [HCO₃⁻] of 24 mM shows that the kidneys have not compensated, and the pH is not 7.4.",
+            "B": "The pH is right, but metabolic acidosis would show a low [HCO₃⁻]; here bicarbonate is normal and PCO₂ is high.",
+            "C": "Correct. Dissolved CO₂ = 0.03 × 80 = 2.4 mM, so pH = 6.1 + log(24/2.4) = 6.1 + 1 = 7.1. Low pH with high PCO₂ and normal bicarbonate is acute respiratory acidosis without renal compensation (for example, from hypoventilation).",
+            "D": "Elevated PCO₂ shifts the equilibrium toward H⁺ and lowers pH. A pH of 7.7 would require a low PCO₂ or a high bicarbonate, and neither is present here."
+          }
+        },
+        {
+          "id": "cp-p205-q5",
+          "category": "5E",
+          "topic": "Energy Changes in Chemical Reactions: Thermochemistry, Thermodynamics",
+          "skill": "S2",
+          "difficulty": 4,
+          "stem": "Using the equilibrium constant for the hydration step, which statement about ΔG° for CO₂(aq) + H₂O → H₂CO₃ at 25 °C is correct? (RT ≈ 2.5 kJ/mol; ln(2 × 10⁻³) ≈ −6.2)",
+          "options": {
+            "A": "ΔG° ≈ −15 kJ/mol, and CA makes it more negative.",
+            "B": "ΔG° ≈ +15 kJ/mol, and CA lowers it, which is why Trial 4 is faster than Trial 1.",
+            "C": "ΔG° ≈ +15 kJ/mol, so hydration cannot occur in red blood cells.",
+            "D": "ΔG° ≈ +15 kJ/mol, and CA does not change it."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "This drops the negative sign in ΔG° = −RT ln K. Because K < 1, ΔG° must be positive; enzymes also do not alter ΔG°.",
+            "B": "A catalyst lowers the activation energy, not ΔG°; Trial 4 is faster because the CA pathway has a lower Ea.",
+            "C": "ΔG° describes standard conditions. In red blood cells, rapid ionization of H₂CO₃ and transport of HCO₃⁻ keep the product concentration low, so actual ΔG can be negative and hydration proceeds.",
+            "D": "Correct. ΔG° = −RT ln K = −(2.5 kJ/mol)(−6.2) ≈ +15 kJ/mol. CA speeds forward and reverse reactions equally by lowering Ea, so ΔG° and K are unchanged."
+          }
+        }
+      ]
+    }
+  ],
+  "discretes": [
+    {
+      "id": "cp-d201",
+      "category": "5A",
+      "topic": "Acid-Base Equilibria",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A 0.10 M solution of a weak monoprotic acid HA has Ka = 1.0 × 10⁻⁵. What is the pH of the solution?",
+      "options": {
+        "A": "1.0",
+        "B": "3.0",
+        "C": "5.0",
+        "D": "6.0"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This treats HA as a strong acid that ionizes completely ([H⁺] = 0.10 M).",
+        "B": "Correct. [H⁺] ≈ √(Ka × C) = √(1.0 × 10⁻⁵ × 0.10) = √(1.0 × 10⁻⁶) = 1.0 × 10⁻³ M, so pH = 3.0. Ionization is 1%, so the approximation holds.",
+        "C": "pH = pKa holds only for a buffer with equal amounts of HA and A⁻, not for a solution of the acid alone.",
+        "D": "This omits the square root, taking [H⁺] = Ka × C = 1.0 × 10⁻⁶ M."
+      }
+    },
+    {
+      "id": "cp-d202",
+      "category": "5A",
+      "topic": "Acid-Base Equilibria",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "A biochemist needs a buffer to hold a cell-culture medium near pH 7.4. Which conjugate acid–base pair is the best choice?",
+      "options": {
+        "A": "Acetic acid / acetate (pKa 4.8)",
+        "B": "H₂PO₄⁻ / HPO₄²⁻ (pKa 7.2)",
+        "C": "NH₄⁺ / NH₃ (pKa 9.3)",
+        "D": "H₃PO₄ / H₂PO₄⁻ (pKa 2.1)"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "At pH 7.4 acetic acid is almost entirely deprotonated, more than two pH units above its pKa, so it has little capacity to neutralize added base.",
+        "B": "Correct. A buffer works best within about ±1 pH unit of its pKa. With pKa 7.2, the dihydrogen phosphate/hydrogen phosphate pair has substantial amounts of both forms at pH 7.4.",
+        "C": "pH 7.4 is nearly two units below this pKa, so almost all of the pair is NH₄⁺ and capacity against added acid is poor.",
+        "D": "This pKa is more than five units below 7.4, so essentially none of the pair is present as H₃PO₄ at that pH."
+      }
+    },
+    {
+      "id": "cp-d203",
+      "category": "4C",
+      "topic": "Electrochemistry",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A galvanic cell is built from Ag⁺/Ag (E° = +0.80 V) and Cu²⁺/Cu (E° = +0.34 V) half-cells under standard conditions. What is ΔG° for the cell reaction 2 Ag⁺ + Cu → 2 Ag + Cu²⁺? (F = 96,500 C/mol)",
+      "options": {
+        "A": "+89 kJ",
+        "B": "−44 kJ",
+        "C": "−89 kJ",
+        "D": "−243 kJ"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "A galvanic cell runs spontaneously, so ΔG° must be negative; this drops the minus sign in ΔG° = −nFE°.",
+        "B": "This uses n = 1. Two electrons are transferred per Cu atom oxidized (or per 2 Ag⁺ reduced).",
+        "C": "Correct. E°cell = 0.80 − 0.34 = 0.46 V; ΔG° = −nFE° = −(2)(96,500 C/mol)(0.46 V) ≈ −89,000 J ≈ −89 kJ.",
+        "D": "This doubles the Ag⁺ reduction potential because of the coefficient 2 (E = 1.60 − 0.34 = 1.26 V). Reduction potentials are intensive and are not multiplied by stoichiometric coefficients."
+      }
+    },
+    {
+      "id": "cp-d204",
+      "category": "4C",
+      "topic": "Electrochemistry",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A current of 9.65 A is passed through an electrolytic cell containing aqueous AgNO₃ for 100 s. What mass of silver is deposited at the cathode? (F = 96,500 C/mol; molar mass of Ag = 108 g/mol)",
+      "options": {
+        "A": "0.54 g",
+        "B": "1.08 g",
+        "C": "2.16 g",
+        "D": "10.8 g"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This assumes two electrons per silver atom; Ag⁺ + e⁻ → Ag requires only one.",
+        "B": "Correct. Charge = 9.65 A × 100 s = 965 C, which is 965/96,500 = 0.0100 mol e⁻. One electron deposits one Ag atom, so 0.0100 mol × 108 g/mol = 1.08 g.",
+        "C": "This doubles the moles of silver, as if each electron deposited two atoms.",
+        "D": "This is off by a factor of 10, as from treating 965 C as 0.10 mol of electrons."
+      }
+    },
+    {
+      "id": "cp-d205",
+      "category": "5E",
+      "topic": "Energy Changes in Chemical Reactions: Thermochemistry, Thermodynamics",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "For the unfolding of a small protein, ΔH° = +200 kJ/mol and ΔS° = +0.625 kJ/(mol·K). Assuming both values are independent of temperature, above what temperature is unfolding spontaneous under standard conditions?",
+      "options": {
+        "A": "0.32 K",
+        "B": "125 K",
+        "C": "320 K",
+        "D": "320 °C"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This mixes units, dividing 200 kJ by 625 J/K without converting both to the same energy unit.",
+        "B": "This multiplies ΔH by ΔS instead of dividing; the units would not give kelvins.",
+        "C": "Correct. ΔG° = ΔH° − TΔS° becomes negative when T > ΔH°/ΔS° = 200/0.625 = 320 K (about 47 °C). Above this temperature the favorable entropy term outweighs the unfavorable enthalpy.",
+        "D": "The ratio ΔH°/ΔS° gives a temperature in kelvins, not degrees Celsius; 320 K is about 47 °C."
+      }
+    },
+    {
+      "id": "cp-d206",
+      "category": "5E",
+      "topic": "Rate Processes in Chemical Reactions: Kinetics and Equilibrium",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A drug is eliminated from plasma by first-order kinetics with a half-life of 4.0 h. How long does it take for its plasma concentration to fall from 80 mg/L to 10 mg/L?",
+      "options": {
+        "A": "8.0 h",
+        "B": "12 h",
+        "C": "16 h",
+        "D": "32 h"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This counts only two half-lives (80 → 40 → 20 mg/L), stopping at 20 mg/L.",
+        "B": "Correct. 80 → 40 → 20 → 10 mg/L is three half-lives, and 3 × 4.0 h = 12 h.",
+        "C": "This counts four half-lives, which would reach 5 mg/L.",
+        "D": "This treats the 8-fold decrease as 8 half-lives; each half-life only halves the concentration, so an 8-fold drop takes log₂8 = 3 half-lives."
+      }
+    },
+    {
+      "id": "cp-d207",
+      "category": "5D",
+      "topic": "Amino Acids, Peptides, Proteins",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "Four peptides are subjected to electrophoresis at pH 7.0. Which one migrates toward the cathode (the negative electrode)?",
+      "options": {
+        "A": "Asp-Gly",
+        "B": "Gly-Ala",
+        "C": "Asp-Lys",
+        "D": "Lys-Arg-Gly"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The terminal charges cancel, and the Asp side chain (pKa ≈ 3.9) is deprotonated, giving a net charge of −1; this peptide migrates toward the anode.",
+        "B": "Neither side chain is ionizable, and the N-terminal +1 and C-terminal −1 cancel, so the net charge is 0 and the peptide does not migrate.",
+        "C": "The Asp (−1) and Lys (+1) side chains cancel, as do the terminal charges, so the net charge is about 0.",
+        "D": "Correct. The terminal charges cancel, and both basic side chains, Lys (pKa ≈ 10.5) and Arg (pKa ≈ 12.5), are protonated at pH 7.0, giving a net charge of +2. A positive species moves toward the negative electrode."
+      }
+    },
+    {
+      "id": "cp-d208",
+      "category": "4D",
+      "topic": "Geometrical Optics",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A nearsighted patient cannot focus on objects farther than 50 cm from the eye. What is the power of a corrective lens, worn very close to the eye, that allows the patient to see distant objects clearly?",
+      "options": {
+        "A": "−2.0 diopters",
+        "B": "−0.02 diopters",
+        "C": "+2.0 diopters",
+        "D": "−50 diopters"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. The lens must form a virtual image of a distant object (o = ∞) at the far point, i = −0.50 m. 1/f = 1/∞ + 1/(−0.50 m) = −2.0 m⁻¹, so P = −2.0 D, a diverging lens.",
+        "B": "This uses the distance in centimeters (1/50 cm⁻¹); lens power in diopters requires the focal length in meters.",
+        "C": "A converging lens corrects farsightedness. Myopia needs a diverging lens, which has negative power.",
+        "D": "This uses the far-point distance (50 cm) as the power instead of taking its reciprocal in meters."
+      }
+    },
+    {
+      "id": "cp-d209",
+      "category": "4D",
+      "topic": "Geometrical Optics",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "Endoscopes carry images through glass fibers in which light is confined by total internal reflection at the boundary between the fiber’s core and its outer cladding. Which conditions are required for total internal reflection at that boundary?",
+      "options": {
+        "A": "The core has a lower refractive index than the cladding, and the angle of incidence exceeds the critical angle.",
+        "B": "The core and cladding have equal refractive indices, so light does not refract at the boundary.",
+        "C": "The core has a higher refractive index than the cladding, and the angle of incidence exceeds the critical angle.",
+        "D": "The core has a higher refractive index than the cladding, and the angle of incidence is less than the critical angle."
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Light passing into a medium of higher index bends toward the normal and always has a refracted ray, so no critical angle exists in that direction.",
+        "B": "With equal indices, light would pass straight into the cladding and leak out; there would be no reflection to confine it.",
+        "C": "Correct. A critical angle exists only when light travels from higher to lower index (sin θc = n_cladding/n_core). Rays striking the boundary at angles greater than θc are totally reflected and stay in the core.",
+        "D": "At angles smaller than the critical angle, part of the light refracts out into the cladding, so reflection is only partial."
+      }
+    },
+    {
+      "id": "cp-d210",
+      "category": "4C",
+      "topic": "Circuit Elements",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A 2.0 Ω resistor is connected in series with a parallel combination of a 6.0 Ω resistor and a 3.0 Ω resistor, and the whole network is connected across an ideal 12 V battery. What is the current through the 6.0 Ω resistor?",
+      "options": {
+        "A": "1.0 A",
+        "B": "1.5 A",
+        "C": "2.0 A",
+        "D": "3.0 A"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. The parallel pair is (6 × 3)/(6 + 3) = 2.0 Ω, so the total resistance is 4.0 Ω and the battery supplies 12/4.0 = 3.0 A. The 2.0 Ω resistor drops 6.0 V, leaving 6.0 V across the parallel pair, so I = 6.0 V/6.0 Ω = 1.0 A.",
+        "B": "This splits the 3.0 A total equally between the parallel branches; current divides inversely with resistance.",
+        "C": "This is the current in the 3.0 Ω branch (6.0 V/3.0 Ω).",
+        "D": "This is the total current from the battery, which divides between the two parallel branches."
+      }
+    },
+    {
+      "id": "cp-d211",
+      "category": "4C",
+      "topic": "Circuit Elements",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "A parallel-plate capacitor remains connected to a battery while a dielectric slab with dielectric constant κ = 3 is inserted to fill the space between the plates. Which describes the result?",
+      "options": {
+        "A": "The capacitance triples, the charge on the plates triples, and the voltage is unchanged.",
+        "B": "The capacitance triples, the charge is unchanged, and the voltage falls to one-third.",
+        "C": "The capacitance falls to one-third, and the charge falls to one-third.",
+        "D": "The capacitance, charge, and voltage are all unchanged, because the battery fixes the circuit."
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. C = κε₀A/d, so C triples. The battery holds V constant, so Q = CV triples as the battery supplies extra charge.",
+        "B": "This describes a capacitor that has been disconnected from the battery, in which Q is fixed and V = Q/C falls.",
+        "C": "A dielectric increases capacitance by reducing the field for a given charge; it does not decrease it.",
+        "D": "The battery fixes only the voltage; capacitance depends on the material between the plates, and the charge changes with it."
+      }
+    },
+    {
+      "id": "cp-d212",
+      "category": "4A",
+      "topic": "Work",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A 70 kg sprinter accelerates from rest to 6.0 m/s in 3.0 s on level ground. What average power is delivered to increase her kinetic energy?",
+      "options": {
+        "A": "70 W",
+        "B": "140 W",
+        "C": "420 W",
+        "D": "840 W"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This uses ½mv instead of ½mv² (½ × 70 × 6.0 = 210, divided by 3.0 s).",
+        "B": "This is mv/t = 140 N, the average net force, not the power.",
+        "C": "Correct. ΔKE = ½mv² = ½(70 kg)(6.0 m/s)² = 1260 J, and P = W/t = 1260 J/3.0 s = 420 W.",
+        "D": "This omits the ½ in kinetic energy (mv² = 2520 J, divided by 3.0 s)."
+      }
+    },
+    {
+      "id": "cp-d213",
+      "category": "4B",
+      "topic": "Fluids",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A kidney stone removed during surgery weighs 6.0 N in air and has an apparent weight of 3.6 N when fully submerged in water. What is the density of the stone? (Density of water = 1000 kg/m³; g = 10 m/s².)",
+      "options": {
+        "A": "400 kg/m³",
+        "B": "1500 kg/m³",
+        "C": "1700 kg/m³",
+        "D": "2500 kg/m³"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "This inverts the ratio (buoyant force/weight = 2.4/6.0); a solid that sinks must be denser than water.",
+        "B": "This divides the apparent weight by the buoyant force (3.6/2.4), rather than the true weight.",
+        "C": "This divides the weight in air by the apparent weight (6.0/3.6); the denominator should be the buoyant force.",
+        "D": "Correct. Buoyant force = 6.0 − 3.6 = 2.4 N = ρ_water V g, so V = 2.4/(1000 × 10) = 2.4 × 10⁻⁴ m³. Mass = 0.60 kg, so ρ = 0.60/2.4 × 10⁻⁴ = 2500 kg/m³ (equivalently, ρ/ρ_water = 6.0/2.4)."
+      }
+    },
+    {
+      "id": "cp-d214",
+      "category": "5B",
+      "topic": "Covalent Bond",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "How many stereoisomers exist for tartaric acid (2,3-dihydroxybutanedioic acid), HOOC–CH(OH)–CH(OH)–COOH?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Tartaric acid has two stereocenters, and at least the (R,R) and (S,S) forms are distinct, nonsuperimposable mirror images.",
+        "B": "This counts only the enantiomeric pair and misses the achiral meso form.",
+        "C": "Correct. Two stereocenters allow up to 2² = 4 combinations, but because both stereocenters carry identical substituents, (R,S) and (S,R) are the same achiral meso compound, which has an internal mirror plane. The isomers are (R,R), (S,S), and meso: 3 in total.",
+        "D": "This applies the 2ⁿ maximum without recognizing that (R,S) and (S,R) are identical (meso)."
+      }
+    },
+    {
+      "id": "cp-d215",
+      "category": "5D",
+      "topic": "Aldehydes and Ketones",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "Which compound can undergo a base-catalyzed aldol self-condensation?",
+      "options": {
+        "A": "Benzaldehyde",
+        "B": "Formaldehyde",
+        "C": "2,2-Dimethylpropanal",
+        "D": "Propanal"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The carbonyl carbon of benzaldehyde is attached directly to the ring, so it has no α-hydrogen and cannot form an enolate.",
+        "B": "Formaldehyde has no α-carbon at all, so it cannot form an enolate; it can act only as an electrophile.",
+        "C": "The α-carbon of 2,2-dimethylpropanal is quaternary and bears no hydrogen, so no enolate can form.",
+        "D": "Correct. Propanal has acidic α-hydrogens on C-2. Base removes one to form an enolate, which attacks the carbonyl carbon of a second propanal molecule to give 3-hydroxy-2-methylpentanal."
+      }
+    }
+  ]
+}

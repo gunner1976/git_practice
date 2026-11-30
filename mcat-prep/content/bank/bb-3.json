@@ -1,0 +1,883 @@
+{
+  "section": "BB",
+  "source": "original",
+  "passages": [
+    {
+      "id": "bb-p301",
+      "title": "Pyruvate Kinase Deficiency in Erythrocytes",
+      "body": "Mature human erythrocytes lack mitochondria and generate ATP only through glycolysis. Most of this ATP is used by the Na⁺/K⁺-ATPase and other pumps that maintain cell volume and membrane flexibility. Erythrocytes also divert part of the glycolytic flux through a side reaction catalyzed by bisphosphoglycerate mutase, which converts 1,3-bisphosphoglycerate to 2,3-bisphosphoglycerate (2,3-BPG). This branch bypasses the ATP-generating phosphoglycerate kinase step. 2,3-BPG binds deoxyhemoglobin and stabilizes its T (tense) state.\n\nInvestigators studied eight patients with lifelong hemolytic anemia caused by inherited mutations in the erythrocyte isoform of pyruvate kinase (PK). Hemolysis causes the bone marrow to release many young erythrocytes (reticulocytes), which have higher activities of most glycolytic enzymes than older cells. The investigators therefore also studied eight patients with hereditary spherocytosis, a hemolytic anemia caused by a defect in a membrane skeleton protein, whose reticulocyte counts were similar to those of the PK-deficient patients. Eight healthy adults served as a second comparison group.\n\nErythrocytes were washed and incubated at 37 °C in buffered medium containing 10 mM glucose. Enzyme activities were measured in cell lysates and expressed relative to the healthy-adult mean. Metabolites were measured in cell extracts, and lactate released into the medium was measured over 2 h. P50, the PO₂ at which hemoglobin is 50% saturated, was measured in whole blood at pH 7.4 and 37 °C.\n\nTable 1 Erythrocyte measurements (group means)\n• Healthy adults: reticulocytes 1%; PK activity 100%; hexokinase activity 100%; ATP 1.5 mmol/L cells; 2,3-BPG 5.0 mmol/L cells; phosphoenolpyruvate (PEP) 0.012 mmol/L cells; lactate release 2.0 µmol·mL cells⁻¹·h⁻¹; P50 27 mm Hg\n• Hereditary spherocytosis: reticulocytes 9%; PK activity 180%; hexokinase activity 210%; ATP 1.7 mmol/L cells; 2,3-BPG 5.6 mmol/L cells; PEP 0.011 mmol/L cells; lactate release 3.1 µmol·mL cells⁻¹·h⁻¹; P50 28 mm Hg\n• PK deficiency: reticulocytes 10%; PK activity 25%; hexokinase activity 220%; ATP 1.0 mmol/L cells; 2,3-BPG 10.2 mmol/L cells; PEP 0.090 mmol/L cells; lactate release 1.2 µmol·mL cells⁻¹·h⁻¹; P50 34 mm Hg\n\nAlthough their hemoglobin concentrations were as low as 70 g/L, several PK-deficient patients reported less exercise intolerance than expected for their degree of anemia.",
+      "questions": [
+        {
+          "id": "bb-p301-q1",
+          "category": "1D",
+          "topic": "Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "Which explanation best accounts for the 2,3-BPG concentration in the PK-deficient group?",
+          "options": {
+            "A": "Higher hexokinase activity increased glycolytic flux into the bisphosphoglycerate mutase branch.",
+            "B": "Reduced flux through the last step of glycolysis caused upstream intermediates to accumulate, giving bisphosphoglycerate mutase more substrate.",
+            "C": "Accumulated PEP was converted back to 2,3-BPG by pyruvate kinase running in reverse.",
+            "D": "Elevated ATP inhibited phosphoglycerate kinase, diverting 1,3-bisphosphoglycerate into the side branch."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The spherocytosis group has nearly the same hexokinase activity (210% vs 220%) with only a small rise in 2,3-BPG, and the PK-deficient cells release less lactate, so overall glycolytic flux is not increased.",
+            "B": "Correct. With PK activity low, PEP accumulates (0.090 vs about 0.01 mmol/L) and so do the intermediates above it, including 1,3-bisphosphoglycerate. More of it is diverted by bisphosphoglycerate mutase, raising 2,3-BPG about twofold.",
+            "C": "Pyruvate kinase converts PEP to pyruvate. Its reaction is effectively irreversible in cells, and it does not form 2,3-BPG, which is made from 1,3-bisphosphoglycerate.",
+            "D": "ATP is lower in the PK-deficient cells (1.0 vs 1.5 and 1.7 mmol/L), not higher, so this explanation contradicts the data."
+          }
+        },
+        {
+          "id": "bb-p301-q2",
+          "category": "3B",
+          "topic": "Circulatory System",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The P50 data best explain the PK-deficient patients' relatively good exercise tolerance because, compared with normal, their hemoglobin:",
+          "options": {
+            "A": "binds O₂ more tightly in the lungs, increasing arterial O₂ content.",
+            "B": "has a left-shifted dissociation curve, increasing O₂ delivery to tissues.",
+            "C": "contains fetal γ chains, which bind 2,3-BPG more strongly than adult β chains.",
+            "D": "releases a larger fraction of its bound O₂ at the PO₂ found in exercising muscle."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "A higher P50 means lower, not higher, O₂ affinity. Arterial saturation changes little because alveolar PO₂ lies on the flat upper part of the curve.",
+            "B": "A higher P50 (34 vs 27 mm Hg) is a right shift, not a left shift.",
+            "C": "Nothing in the passage indicates fetal hemoglobin, and γ chains bind 2,3-BPG less strongly than β chains, which is why fetal hemoglobin has a higher O₂ affinity.",
+            "D": "Correct. High 2,3-BPG stabilizes the T state, raising P50 and shifting the curve right. At the low PO₂ of working muscle, more O₂ is unloaded per gram of hemoglobin, which partly offsets the low hemoglobin concentration."
+          }
+        },
+        {
+          "id": "bb-p301-q3",
+          "category": "1D",
+          "topic": "Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "The ATP concentration in PK-deficient erythrocytes is approximately what percentage lower than in erythrocytes from the spherocytosis group?",
+          "options": {
+            "A": "33%",
+            "B": "41%",
+            "C": "59%",
+            "D": "70%"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This is the decrease relative to healthy adults: (1.5 − 1.0)/1.5 ≈ 33%. The question asks for the comparison with the spherocytosis group.",
+            "B": "Correct. (1.7 − 1.0)/1.7 = 0.7/1.7 ≈ 0.41, so ATP is about 41% lower than in the reticulocyte-matched spherocytosis group.",
+            "C": "1.0/1.7 ≈ 59% is the PK-deficient value as a percentage of the spherocytosis value, not the percentage decrease.",
+            "D": "This treats the 0.7 mmol/L difference as a percentage without dividing by the reference value of 1.7 mmol/L."
+          }
+        },
+        {
+          "id": "bb-p301-q4",
+          "category": "1D",
+          "topic": "Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "The main reason the investigators included patients with hereditary spherocytosis was to:",
+          "options": {
+            "A": "separate effects of the PK mutations from effects of a young erythrocyte population and ongoing hemolysis.",
+            "B": "provide a group with normal glycolytic enzyme activities for normalizing the enzyme measurements.",
+            "C": "increase the number of anemic patients studied and so improve statistical power for the PK comparisons.",
+            "D": "show that a membrane skeleton defect alone is sufficient to lower erythrocyte ATP."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Both hemolytic groups have about 10% reticulocytes. Against this reticulocyte-matched control (PK 180%), the PK-deficient value of 25% shows a deficiency even more severe than the comparison with healthy adults suggests, and differences in ATP, PEP and 2,3-BPG cannot be attributed to young cells alone.",
+            "B": "Enzyme activities were normalized to the healthy-adult mean, and spherocytosis cells do not have normal activities (PK 180%, hexokinase 210%).",
+            "C": "Spherocytosis is a different disease, so these patients cannot be pooled with the PK-deficient patients to increase power for that group.",
+            "D": "ATP in spherocytosis cells (1.7 mmol/L) was not lower than in healthy cells, and testing this was not the stated purpose of the group."
+          }
+        },
+        {
+          "id": "bb-p301-q5",
+          "category": "1D",
+          "topic": "Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "In erythrocytes, the NAD⁺ consumed by glyceraldehyde-3-phosphate dehydrogenase is regenerated mainly by:",
+          "options": {
+            "A": "Complex I of the electron transport chain.",
+            "B": "the glycerol 3-phosphate shuttle.",
+            "C": "lactate dehydrogenase, which reduces pyruvate to lactate.",
+            "D": "the oxidative phase of the pentose phosphate pathway."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Complex I is in the inner mitochondrial membrane, and mature erythrocytes have no mitochondria.",
+            "B": "This shuttle passes electrons to a mitochondrial FAD-linked dehydrogenase, so it cannot operate without mitochondria.",
+            "C": "Correct. Without mitochondria, erythrocytes reoxidize NADH by reducing pyruvate to lactate, which is why lactate release tracks glycolytic flux in Table 1.",
+            "D": "The oxidative pentose phosphate pathway reduces NADP⁺ to NADPH; it does not regenerate NAD⁺."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bb-p302",
+      "title": "A Splice-Site Mutation in a Muscle Gene",
+      "body": "Gene TMR1 encodes a 470-amino-acid protein expressed in muscle and fibroblasts. A child with progressive muscle weakness was found by DNA sequencing to be homozygous for a G→A substitution at the first nucleotide of intron 4, which changes the GU dinucleotide at the 5′ end of the intron to AU in the pre-mRNA. Both parents are unaffected and heterozygous for the substitution. Exon 4 is 89 nucleotides long.\n\nResearchers cultured skin fibroblasts from the child, both parents, and an unrelated healthy donor. Some cultures were treated for 6 h with cycloheximide, an inhibitor of translation elongation. Total RNA was isolated and reverse transcribed into cDNA. For RT-PCR, a forward primer in exon 3 and a reverse primer in exon 6 were used, and products were sized by agarose gel electrophoresis. TMR1 mRNA was also quantified by real-time quantitative PCR (qPCR) with both primers in exon 8, normalized to GAPDH mRNA in the same sample, and expressed relative to untreated donor cells. Protein lysates from untreated cells were analyzed by Western blot with an antibody against an epitope encoded by exon 2; band intensities were normalized to β-actin and expressed relative to the donor.\n\nTable 1 Results (means of three independent cultures)\n• Donor: RT-PCR product 412 bp; relative TMR1 mRNA 1.00 untreated, 1.04 with cycloheximide; TMR1 protein 53 kDa band, 100%\n• Father: RT-PCR products 412 bp and 323 bp; relative mRNA 0.61 untreated, 0.97 with cycloheximide; 53 kDa band, 49%\n• Mother: RT-PCR products 412 bp and 323 bp; relative mRNA 0.57 untreated, 1.02 with cycloheximide; 53 kDa band, 52%\n• Child: RT-PCR product 323 bp only; relative mRNA 0.18 untreated, 0.86 with cycloheximide; no band detected between 15 and 60 kDa\n\nGenomic PCR of the region from exon 3 to exon 6 gave products of identical size in all four individuals.",
+      "questions": [
+        {
+          "id": "bb-p302-q1",
+          "category": "1B",
+          "topic": "Transcription",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The 323-bp RT-PCR product is most likely the result of:",
+          "options": {
+            "A": "skipping of exon 4 during splicing, because the mutation destroys the 5′ splice site of intron 4.",
+            "B": "retention of intron 4 in the mature mRNA, because the spliceosome cannot remove that intron.",
+            "C": "deletion of exon 4 from the genomic DNA of individuals who carry the mutation.",
+            "D": "premature termination of transcription within exon 4 of the mutant allele."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The mutant product is 412 − 323 = 89 bp shorter, exactly the length of exon 4. Without a functional 5′ splice site after exon 4, the spliceosome joins exon 3 directly to exon 5.",
+            "B": "Intron retention would add intron sequence and give a product longer than 412 bp, not shorter.",
+            "C": "The mutation is a single-base substitution, and genomic PCR gave products of identical size in all individuals, so no exon is deleted from the DNA.",
+            "D": "A transcript ending in exon 4 would lack the exon 6 primer site and could not produce an exon 3–exon 6 RT-PCR product."
+          }
+        },
+        {
+          "id": "bb-p302-q2",
+          "category": "1B",
+          "topic": "Genetic Code",
+          "skill": "S2",
+          "difficulty": 4,
+          "stem": "Which feature of the mutant mRNA best explains why the child has no detectable TMR1 protein, rather than a protein about 30 amino acids shorter than normal?",
+          "options": {
+            "A": "Exon 4 contains the AUG start codon, so the mutant mRNA cannot initiate translation.",
+            "B": "Exon 4 contains the polyadenylation signal, so the mutant mRNA lacks a poly(A) tail.",
+            "C": "Because 89 is not a multiple of 3, joining exon 3 to exon 5 shifts the reading frame, which typically creates a premature stop codon.",
+            "D": "The deletion removes an in-frame block of codons, so the shortened protein lacks the epitope recognized by the antibody."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The antibody epitope is encoded by exon 2, so translation of the normal protein must begin at or before exon 2, not in exon 4.",
+            "B": "The polyadenylation signal lies in the 3′ untranslated region of the last exon, not in an internal exon such as exon 4.",
+            "C": "Correct. Deleting 89 nucleotides (29 codons plus 2 nucleotides) shifts the reading frame downstream of exon 3. Out-of-frame sequence soon encounters a stop codon, and the mRNA is degraded by nonsense-mediated decay, consistent with the low mRNA level.",
+            "D": "89 nucleotides cannot be an in-frame deletion, and the epitope is encoded by exon 2, which is retained in the mutant mRNA."
+          }
+        },
+        {
+          "id": "bb-p302-q3",
+          "category": "1B",
+          "topic": "Control of Gene Expression in Eukaryotes",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Which conclusion about the mutant TMR1 mRNA is best supported by the qPCR data?",
+          "options": {
+            "A": "It is transcribed at about one-fifth the rate of normal TMR1 mRNA.",
+            "B": "It is degraded by a pathway that does not require translation.",
+            "C": "It is more stable than normal TMR1 mRNA once exported to the cytoplasm.",
+            "D": "It is degraded mainly by a process that depends on ongoing translation."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "If transcription were reduced, blocking translation would not raise the level. Instead, cycloheximide raised the child's mRNA from 0.18 to 0.86, near normal.",
+            "B": "The opposite is shown: blocking translation largely prevented the loss of the mutant mRNA.",
+            "C": "Untreated, the child's mRNA level is only 0.18 of the donor's, which indicates reduced, not increased, stability.",
+            "D": "Correct. Cycloheximide increased the child's mRNA about fivefold (0.18 to 0.86) and the carriers' to near 1.0, but did not change the donor's (1.00 to 1.04). Loss of the mutant mRNA therefore requires translation, as expected for nonsense-mediated decay triggered by a premature stop codon."
+          }
+        },
+        {
+          "id": "bb-p302-q4",
+          "category": "1B",
+          "topic": "Control of Gene Expression in Eukaryotes",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "Measuring TMR1 mRNA in cycloheximide-treated donor cells was necessary mainly to rule out the possibility that:",
+          "options": {
+            "A": "the qPCR primers were amplifying contaminating genomic DNA.",
+            "B": "cycloheximide raises TMR1 mRNA levels in cells regardless of genotype.",
+            "C": "the donor also carried the intron 4 substitution.",
+            "D": "GAPDH mRNA levels differed among the four individuals."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Genomic DNA contamination is tested with a control reaction lacking reverse transcriptase, not by cycloheximide treatment.",
+            "B": "Correct. The treated donor cells show that cycloheximide itself does not raise TMR1 mRNA (1.00 vs 1.04), so the rise in the child's and parents' cells reflects stabilization of the mutant transcript specifically.",
+            "C": "The donor's genotype is established by sequencing, and the single 412-bp RT-PCR product already shows normal splicing.",
+            "D": "Differences in GAPDH between samples are handled by normalizing each sample to its own GAPDH mRNA, not by a cycloheximide-treated control."
+          }
+        },
+        {
+          "id": "bb-p302-q5",
+          "category": "1B",
+          "topic": "Transcription",
+          "skill": "S1",
+          "difficulty": 3,
+          "stem": "In the normal pre-mRNA, the 5′ splice site of intron 4 is first recognized by base pairing with the RNA component of which particle?",
+          "options": {
+            "A": "U1 snRNP",
+            "B": "U2 snRNP",
+            "C": "Signal recognition particle",
+            "D": "Small (40S) ribosomal subunit"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Early in spliceosome assembly, U1 snRNA base-pairs with the 5′ splice site, including the GU at the start of the intron. The G→A change weakens this pairing, so the site is not used.",
+            "B": "U2 snRNP base-pairs with the branch-point sequence near the 3′ end of the intron, not with the 5′ splice site.",
+            "C": "The signal recognition particle binds signal sequences of nascent polypeptides and directs ribosomes to the ER; it has no role in splicing.",
+            "D": "The 40S subunit scans the 5′ untranslated region of mature mRNA for the start codon in the cytoplasm; it does not act on pre-mRNA in the nucleus."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bb-p303",
+      "title": "An SGLT2 Inhibitor in Diabetic Rats",
+      "body": "Sodium–glucose cotransporter 2 (SGLT2), in the apical membrane of cells in the early proximal tubule, normally reabsorbs most filtered glucose; SGLT1, located farther along the proximal tubule, reabsorbs most of the remainder. Researchers tested compound D, a selective SGLT2 inhibitor, in rats.\n\nDiabetes was induced in one set of rats with streptozotocin, a toxin that destroys pancreatic β cells; untreated littermates served as nondiabetic rats. Within each set, rats were randomly assigned to receive compound D or vehicle by daily oral gavage for 7 days (n = 8 per group). Food intake was measured daily. On day 7, rats were anesthetized, inulin was infused intravenously to a steady plasma concentration, and urine was collected through a bladder catheter for 60 min, with plasma sampled at the midpoint. GFR was calculated as inulin clearance. The filtered load of glucose equals GFR × plasma glucose concentration (1 mmol/L = 1 µmol/mL).\n\nTable 1 Day-7 measurements (group means)\n• Nondiabetic, vehicle: plasma glucose 6.0 mmol/L; GFR 1.2 mL/min; urinary glucose excretion <0.1 µmol/min; urine flow 0.010 mL/min\n• Nondiabetic, compound D: plasma glucose 5.5 mmol/L; GFR 1.2 mL/min; urinary glucose excretion 2.6 µmol/min; urine flow 0.030 mL/min\n• Diabetic, vehicle: plasma glucose 25.0 mmol/L; GFR 1.5 mL/min; urinary glucose excretion 20.0 µmol/min; urine flow 0.080 mL/min\n• Diabetic, compound D: plasma glucose 16.0 mmol/L; GFR 1.3 mL/min; urinary glucose excretion 15.6 µmol/min; urine flow 0.110 mL/min\n\nOver days 1–6, mean daily food intake was 12% lower in diabetic rats receiving compound D than in diabetic rats receiving vehicle; food intake did not differ between the two nondiabetic groups. The researchers concluded that compound D lowers plasma glucose in diabetic rats mainly by increasing urinary glucose loss.",
+      "questions": [
+        {
+          "id": "bb-p303-q1",
+          "category": "3B",
+          "topic": "Excretory System",
+          "skill": "S4",
+          "difficulty": 4,
+          "stem": "In diabetic rats given compound D, approximately what percentage of the filtered glucose was excreted in the urine?",
+          "options": {
+            "A": "25%",
+            "B": "53%",
+            "C": "65%",
+            "D": "75%"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "About 25% of the filtered load was reabsorbed (5.2 of 20.8 µmol/min); this is the fraction reabsorbed, not excreted.",
+            "B": "This is the value for diabetic rats given vehicle: 20.0/(25.0 × 1.5) = 20.0/37.5 ≈ 53%.",
+            "C": "This uses the vehicle group's GFR: 15.6/(16.0 × 1.5) = 15.6/24 = 65%. The treated group's GFR was 1.3 mL/min.",
+            "D": "Correct. Filtered load = 1.3 mL/min × 16.0 µmol/mL = 20.8 µmol/min; 15.6/20.8 = 0.75, so about 75% of the filtered glucose was excreted."
+          }
+        },
+        {
+          "id": "bb-p303-q2",
+          "category": "3B",
+          "topic": "Excretory System",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The higher urine flow in rats given compound D is best explained by:",
+          "options": {
+            "A": "an increase in GFR caused by the drug.",
+            "B": "glucose remaining in the tubular fluid, which osmotically holds water in the lumen.",
+            "C": "inhibition of antidiuretic hormone release from the posterior pituitary.",
+            "D": "increased Na⁺ reabsorption through SGLT2, which draws water into the lumen."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "GFR was unchanged in nondiabetic rats (1.2 mL/min) and lower in diabetic rats given compound D (1.3 vs 1.5 mL/min), yet urine flow rose in both.",
+            "B": "Correct. Glucose that is filtered but not reabsorbed stays in the tubule as an osmotically active solute, reducing water reabsorption (osmotic diuresis).",
+            "C": "Nothing in the passage indicates an effect on ADH; the drug acts on a renal transporter, and the extra luminal glucose accounts for the rise in urine flow.",
+            "D": "SGLT2 cotransports Na⁺ with glucose, so inhibiting it reduces Na⁺ reabsorption. In addition, reabsorbed solute draws water out of the lumen, not into it."
+          }
+        },
+        {
+          "id": "bb-p303-q3",
+          "category": "2A",
+          "topic": "Plasma Membrane",
+          "skill": "S1",
+          "difficulty": 3,
+          "stem": "Glucose that enters proximal tubule cells through SGLT2 leaves the cells across the basolateral membrane mainly by:",
+          "options": {
+            "A": "cotransport with Na⁺ through SGLT1.",
+            "B": "primary active transport by an ATP-driven glucose pump.",
+            "C": "facilitated diffusion through GLUT transporters, down its concentration gradient.",
+            "D": "simple diffusion through the phospholipid bilayer."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "SGLT1 is an apical transporter that moves glucose into the cell, using the inward Na⁺ gradient; it cannot move glucose out across the basolateral membrane.",
+            "B": "No ATP-driven glucose pump is involved. The energy for uptake comes indirectly from the Na⁺ gradient that the Na⁺/K⁺-ATPase creates.",
+            "C": "Correct. Na⁺-coupled uptake concentrates glucose inside the cell, and it then exits by facilitated diffusion through basolateral GLUT2 transporters into the interstitial fluid.",
+            "D": "Glucose is too large and polar to diffuse through the lipid bilayer at a useful rate; it requires a carrier protein."
+          }
+        },
+        {
+          "id": "bb-p303-q4",
+          "category": "3B",
+          "topic": "Excretory System",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "A reviewer argues that the lower plasma glucose in diabetic rats given compound D may result partly from reduced food intake rather than from urinary glucose loss. Which change in design would best address this concern?",
+          "options": {
+            "A": "Limiting the food given to vehicle-treated diabetic rats to the amount eaten by compound D–treated diabetic rats",
+            "B": "Increasing the number of rats in each diabetic group from 8 to 16",
+            "C": "Measuring GFR by creatinine clearance instead of inulin clearance",
+            "D": "Giving a higher dose of compound D to the nondiabetic rats"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Pair feeding equalizes food intake between the diabetic groups, removing it as a confounding variable; any remaining difference in plasma glucose can then be attributed to the drug.",
+            "B": "A larger sample improves statistical precision but leaves the difference in food intake, the confounder, in place.",
+            "C": "Changing the GFR marker does not affect food intake. Inulin is in fact the more accurate marker, because creatinine is partly secreted.",
+            "D": "Data from nondiabetic rats at another dose do not address the food-intake difference between the two diabetic groups."
+          }
+        },
+        {
+          "id": "bb-p303-q5",
+          "category": "3B",
+          "topic": "Excretory System",
+          "skill": "S2",
+          "difficulty": 4,
+          "stem": "Diabetic rats given compound D excreted less glucose per minute than diabetic rats given vehicle, even though the drug inhibits glucose reabsorption. Which explanation is best supported by the data?",
+          "options": {
+            "A": "Compound D induced enough SGLT1 to reabsorb more glucose than in vehicle-treated rats.",
+            "B": "Compound D increased GFR, diluting glucose in the tubular fluid.",
+            "C": "Compound D raised the plasma glucose concentration at which glucose first appears in urine.",
+            "D": "Lower plasma glucose and GFR reduced the filtered load by more than the drug reduced reabsorption."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Reabsorption fell with the drug: 37.5 − 20.0 = 17.5 µmol/min with vehicle versus 20.8 − 15.6 = 5.2 µmol/min with compound D.",
+            "B": "GFR was lower, not higher, in the treated diabetic rats (1.3 vs 1.5 mL/min), and dilution would not change the amount of glucose excreted per minute.",
+            "C": "Blocking SGLT2 lowers the renal threshold for glucose, which is why nondiabetic rats given compound D excreted glucose at normal plasma levels.",
+            "D": "Correct. The filtered load fell from 37.5 to 20.8 µmol/min (a drop of 16.7), while reabsorption fell by only 12.3 µmol/min (17.5 to 5.2), so excretion fell by 4.4 µmol/min (20.0 to 15.6)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bb-p304",
+      "title": "Immune Control of a Persistent Mouse Virus",
+      "body": "Virus R is an enveloped mouse virus with a single-stranded, negative-sense RNA genome. It is noncytopathic: infected cells are not killed by the virus itself and continue to release new virions. To determine which parts of the adaptive immune response control virus R, researchers infected adult mice intravenously with the same dose of virus.\n\nFour groups were studied. Wild-type mice received either a CD8-depleting antibody (anti-CD8) or a nondepleting antibody of the same isotype (isotype control). μMT mice lack mature B cells because of a disrupted immunoglobulin heavy-chain gene. MHC class II–deficient mice lack MHC class II molecules and develop very few CD4⁺ T cells. Antibodies were injected 2 days before infection and weekly thereafter; flow cytometry of blood confirmed that more than 98% of CD8⁺ T cells were absent in the anti-CD8 group throughout the study.\n\nOn day 8, serum virus-specific IgM and IgG were measured by ELISA and reported as titers (the highest serum dilution giving a positive signal), and infectious virus in the spleen was quantified by plaque assay on cultured cells (n = 10 per group). A second cohort of each group (n = 10) was followed for 30 days to determine whether infectious virus was still detectable in the blood.\n\nTable 1 Results\n• Isotype control: IgM 1:800; IgG 1:12,800; spleen virus 2 × 10³ PFU/g; virus undetectable on day 30 in 10/10 mice\n• Anti-CD8: IgM 1:1600; IgG 1:12,800; spleen virus 5 × 10⁶ PFU/g; virus undetectable on day 30 in 0/10 mice\n• μMT: IgM <1:50; IgG <1:50; spleen virus 3 × 10³ PFU/g; virus undetectable on day 30 in 10/10 mice\n• MHC class II–deficient: IgM 1:800; IgG 1:100; spleen virus 4 × 10⁴ PFU/g; virus undetectable on day 30 in 6/10 mice\n\nThe detection limit of the plaque assay was 10² PFU/g, and a titer of <1:50 indicates no detectable antibody.",
+      "questions": [
+        {
+          "id": "bb-p304-q1",
+          "category": "3B",
+          "topic": "Immune System",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The antibody results in MHC class II–deficient mice best indicate that:",
+          "options": {
+            "A": "B cells require MHC class II molecules to secrete any antibody.",
+            "B": "CD8⁺ T cells are required for switching from IgM to IgG.",
+            "C": "switching from IgM to IgG production depends on help from CD4⁺ T cells.",
+            "D": "IgM production depends on help from CD4⁺ T cells."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "These mice made a normal IgM titer (1:800), so B cells lacking MHC class II can still secrete antibody.",
+            "B": "CD8-depleted mice made a normal IgG titer (1:12,800), so CD8⁺ T cells are not required for class switching.",
+            "C": "Correct. Without MHC class II, few CD4⁺ T cells develop and B cells cannot present antigen to them. IgM is normal, but IgG is about 128-fold lower (1:100 vs 1:12,800), consistent with the need for helper T cell signals (such as CD40 ligand and cytokines) for class switching.",
+            "D": "IgM titers were the same as in isotype-control mice (1:800), so IgM production did not depend on CD4⁺ T cells here."
+          }
+        },
+        {
+          "id": "bb-p304-q2",
+          "category": "3B",
+          "topic": "Immune System",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Which conclusion is best supported by Table 1?",
+          "options": {
+            "A": "CD8⁺ T cells are necessary to clear virus R, whereas antibodies are not.",
+            "B": "Antibodies are necessary to clear virus R, whereas CD8⁺ T cells are not.",
+            "C": "CD4⁺ T cells are necessary for any control of virus R in the spleen by day 8.",
+            "D": "High IgG titers are sufficient to control virus R in the spleen by day 8."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. No CD8-depleted mouse cleared the virus by day 30 (0/10), despite high antibody titers, whereas μMT mice, which make no antibody, all cleared it (10/10) and had spleen titers similar to controls on day 8.",
+            "B": "μMT mice lacked detectable antibody yet all cleared the virus, while CD8-depleted mice with high antibody titers did not.",
+            "C": "MHC class II–deficient mice had a spleen titer of 4 × 10⁴ PFU/g, about 100-fold lower than CD8-depleted mice (5 × 10⁶), and 6/10 cleared the virus, so substantial control occurred without most CD4⁺ T cells.",
+            "D": "CD8-depleted mice had a normal IgG titer (1:12,800) but the highest spleen virus (5 × 10⁶ PFU/g), so IgG alone was not sufficient."
+          }
+        },
+        {
+          "id": "bb-p304-q3",
+          "category": "3B",
+          "topic": "Immune System",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "Giving the comparison wild-type mice an isotype control antibody, rather than no injection, was intended mainly to:",
+          "options": {
+            "A": "confirm by flow cytometry that CD8⁺ T cells had been depleted.",
+            "B": "ensure that differences seen in the anti-CD8 group result from loss of CD8⁺ T cells rather than from receiving injections of antibody protein.",
+            "C": "provide baseline antibody titers for mice that had not been infected with virus R.",
+            "D": "neutralize circulating virus R so that spleen titers in the treated groups could be compared."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Depletion was confirmed by flow cytometry of the anti-CD8 group itself; the isotype control antibody does not deplete cells.",
+            "B": "Correct. The isotype control matches the depleting antibody in everything except its target, so injections, foreign protein, and Fc-mediated effects are the same in both groups. The only difference left is the loss of CD8⁺ T cells.",
+            "C": "The isotype-control mice were infected; uninfected baseline titers would need an uninfected group.",
+            "D": "The isotype control antibody does not bind virus R; if it neutralized virus, it would be an inappropriate control."
+          }
+        },
+        {
+          "id": "bb-p304-q4",
+          "category": "3B",
+          "topic": "Immune System",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "CD8⁺ T cells recognize virus R–infected cells by binding to:",
+          "options": {
+            "A": "intact viral envelope glycoproteins on the surface of free virions.",
+            "B": "viral peptides presented on MHC class II molecules by the infected cells.",
+            "C": "antibodies bound to viral proteins on the infected-cell surface.",
+            "D": "viral peptides bound to MHC class I molecules on the infected-cell surface."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "T-cell receptors do not recognize intact antigens; recognizing native proteins is a property of B-cell receptors and antibodies.",
+            "B": "MHC class II presents peptides to CD4⁺ T cells, mainly on professional antigen-presenting cells; CD8 binds MHC class I.",
+            "C": "Recognizing antibody-coated cells through Fc receptors (antibody-dependent cellular cytotoxicity) is done mainly by natural killer cells, not CD8⁺ T cells.",
+            "D": "Correct. Viral proteins made in the cytosol of infected cells are degraded by proteasomes, and the peptides are loaded onto MHC class I in the ER and displayed on the cell surface, where the T-cell receptor and CD8 recognize them."
+          }
+        },
+        {
+          "id": "bb-p304-q5",
+          "category": "2B",
+          "topic": "Viral Life Cycle",
+          "skill": "S1",
+          "difficulty": 3,
+          "stem": "Because virus R has a negative-sense RNA genome, which enzyme must be packaged in its virions for infection to begin?",
+          "options": {
+            "A": "Reverse transcriptase",
+            "B": "Host RNA polymerase II",
+            "C": "RNA-dependent RNA polymerase",
+            "D": "Integrase"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Reverse transcriptase copies RNA into DNA; it is carried by retroviruses, which have positive-sense RNA genomes that replicate through a DNA intermediate.",
+            "B": "RNA polymerase II is a host nuclear enzyme that uses a DNA template; it is not packaged in virions and cannot transcribe an RNA genome.",
+            "C": "Correct. A negative-sense genome cannot be translated directly; it must first be copied into complementary positive-sense mRNA. Host cells have no enzyme that copies RNA from an RNA template, so the virion must bring its own RNA-dependent RNA polymerase.",
+            "D": "Integrase inserts retroviral DNA into the host genome; virus R has no DNA stage."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bb-p305",
+      "title": "A CRH Receptor Antagonist and the Stress Response",
+      "body": "Corticotropin-releasing hormone (CRH) is released by hypothalamic neurons into the hypophyseal portal vessels and binds CRH type 1 receptors (CRH-R1) on corticotroph cells of the anterior pituitary, stimulating ACTH secretion. ACTH in turn stimulates the adrenal cortex to secrete corticosterone, the main glucocorticoid in rats. Researchers tested whether compound X, an orally active CRH-R1 antagonist, blunts the hormonal response to stress.\n\nAdult male rats underwent either bilateral adrenalectomy (ADX) or a sham operation in which the adrenal glands were exposed but not removed. All ADX rats were given 0.9% NaCl solution instead of water to drink. Ten days after surgery, rats in each surgical group were randomly assigned to receive compound X or vehicle by gavage (n = 8 per group). Two hours later, a baseline blood sample was taken, and each rat was then placed in a restraint tube for 30 min, after which a second sample was taken. All sampling was performed between 08:00 and 10:00.\n\nTable 1 Plasma hormone concentrations (means; baseline → after 30 min of restraint)\n• Sham, vehicle: ACTH 40 → 220 pg/mL; corticosterone 30 → 350 ng/mL\n• Sham, compound X: ACTH 35 → 90 pg/mL; corticosterone 25 → 140 ng/mL\n• ADX, vehicle: ACTH 310 → 780 pg/mL; corticosterone <5 → <5 ng/mL\n• ADX, compound X: ACTH 120 → 260 pg/mL; corticosterone <5 → <5 ng/mL\n\nCorticosterone values of <5 ng/mL were below the detection limit of the assay. In a separate experiment, compound X did not change ACTH secretion by cultured rat anterior pituitary cells stimulated with arginine vasopressin, which acts on corticotrophs through its own receptor, but it reduced CRH-stimulated ACTH secretion by 80%.",
+      "questions": [
+        {
+          "id": "bb-p305-q1",
+          "category": "3A",
+          "topic": "Endocrine System: Hormones and Their Sources",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The baseline ACTH concentration in ADX rats given vehicle is best explained by:",
+          "options": {
+            "A": "loss of glucocorticoid negative feedback on the hypothalamus and anterior pituitary.",
+            "B": "increased ACTH release from the posterior pituitary after adrenalectomy.",
+            "C": "stimulation of corticotrophs by aldosterone, whose levels rise after adrenalectomy.",
+            "D": "positive feedback by corticosterone on CRH-secreting neurons."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Corticosterone normally inhibits CRH release and ACTH secretion. With the adrenals removed it is undetectable, so baseline ACTH rises about eightfold (310 vs 40 pg/mL).",
+            "B": "ACTH is made by corticotrophs of the anterior pituitary; the posterior pituitary releases ADH and oxytocin.",
+            "C": "Aldosterone is made by the adrenal cortex, so it is absent, not elevated, after adrenalectomy, and it does not drive ACTH secretion.",
+            "D": "Corticosterone is undetectable in ADX rats, and glucocorticoids exert negative, not positive, feedback on the axis."
+          }
+        },
+        {
+          "id": "bb-p305-q2",
+          "category": "3A",
+          "topic": "Endocrine System: Hormones and Their Sources",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "In sham-operated rats, compound X prevented approximately what percentage of the stress-induced increase in plasma ACTH?",
+          "options": {
+            "A": "31%",
+            "B": "41%",
+            "C": "59%",
+            "D": "69%"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "This is the increase that remained with compound X as a fraction of the vehicle increase: 55/180 ≈ 31%. The question asks what fraction was prevented.",
+            "B": "This compares only the post-stress values (90/220 ≈ 41%) and ignores the baseline.",
+            "C": "This is 1 − 90/220 ≈ 59%, which compares the post-stress values without subtracting baseline.",
+            "D": "Correct. The vehicle increase is 220 − 40 = 180 pg/mL, and the compound X increase is 90 − 35 = 55 pg/mL. The fraction prevented = (180 − 55)/180 = 125/180 ≈ 69%."
+          }
+        },
+        {
+          "id": "bb-p305-q3",
+          "category": "3A",
+          "topic": "Endocrine System: Hormones and Their Sources",
+          "skill": "S3",
+          "difficulty": 4,
+          "stem": "The ADX rats were given 0.9% NaCl to drink mainly to:",
+          "options": {
+            "A": "give them the same solution used as the vehicle for compound X.",
+            "B": "lower their baseline ACTH to the levels in sham-operated rats.",
+            "C": "offset the renal Na⁺ and water loss caused by the absence of aldosterone.",
+            "D": "replace the glucocorticoids that were lost when the adrenal glands were removed."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The vehicle was given by gavage to every group, sham included. Drinking saline was given only to ADX rats, so it is not a vehicle control.",
+            "B": "Saline does not correct the loss of glucocorticoid feedback, and ACTH in ADX rats remained far above sham levels (310 vs 40 pg/mL).",
+            "C": "Correct. Adrenalectomy removes the zona glomerulosa, the source of aldosterone. Without aldosterone the kidneys waste Na⁺ and water, and the resulting volume depletion can be fatal and would itself activate the stress axis, confounding the comparison.",
+            "D": "Isotonic NaCl contains no glucocorticoid, and corticosterone remained undetectable in ADX rats."
+          }
+        },
+        {
+          "id": "bb-p305-q4",
+          "category": "3A",
+          "topic": "Endocrine System: Mechanisms of Hormone Action",
+          "skill": "S1",
+          "difficulty": 3,
+          "stem": "ACTH stimulates corticosterone synthesis in adrenal cortical cells by:",
+          "options": {
+            "A": "diffusing across the plasma membrane and binding a nuclear receptor.",
+            "B": "binding a G protein–coupled receptor in the plasma membrane, raising intracellular cAMP.",
+            "C": "activating a receptor tyrosine kinase that phosphorylates insulin receptor substrate proteins.",
+            "D": "opening a ligand-gated Na⁺ channel that depolarizes the cell."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "ACTH is a hydrophilic peptide hormone that cannot cross the lipid bilayer; nuclear receptors bind steroid and thyroid hormones.",
+            "B": "Correct. ACTH binds the melanocortin 2 receptor, a Gs-coupled receptor. The rise in cAMP activates protein kinase A, which increases cholesterol delivery to mitochondria and steroidogenic enzyme expression.",
+            "C": "Receptor tyrosine kinases that use insulin receptor substrates mediate the actions of insulin and IGF-1, not ACTH.",
+            "D": "Ligand-gated ion channels mediate fast synaptic signaling, such as by acetylcholine at nicotinic receptors; they do not mediate ACTH action."
+          }
+        },
+        {
+          "id": "bb-p305-q5",
+          "category": "3A",
+          "topic": "Biosignalling",
+          "skill": "S2",
+          "difficulty": 4,
+          "stem": "Which conclusion about compound X is best supported by the ADX results together with the cultured-cell experiment?",
+          "options": {
+            "A": "Compound X lowers ACTH secretion even without glucocorticoid feedback, consistent with blocking CRH action at the pituitary.",
+            "B": "Compound X lowers ACTH secretion mainly by strengthening corticosterone negative feedback.",
+            "C": "Compound X lowers ACTH secretion mainly by blocking vasopressin receptors on corticotrophs.",
+            "D": "Compound X completely abolishes the ACTH response to stress when glucocorticoids are absent."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. In ADX rats, which have no corticosterone, compound X still lowered baseline (120 vs 310) and stressed (260 vs 780 pg/mL) ACTH. In culture it blocked CRH-stimulated, but not vasopressin-stimulated, ACTH secretion, consistent with selective CRH-R1 antagonism.",
+            "B": "Compound X lowered ACTH in ADX rats, which have no detectable corticosterone, so its effect cannot depend on corticosterone feedback.",
+            "C": "In culture, compound X did not change vasopressin-stimulated ACTH secretion.",
+            "D": "In ADX rats given compound X, ACTH still rose with stress (120 to 260 pg/mL), so the response was blunted, not abolished."
+          }
+        }
+      ]
+    }
+  ],
+  "discretes": [
+    {
+      "id": "bb-d301",
+      "category": "1A",
+      "topic": "Control of Enzyme Activity",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "An inhibitor binds only to the enzyme–substrate complex of an enzyme that follows Michaelis–Menten kinetics. Compared with the uninhibited reaction, the inhibited reaction has:",
+      "options": {
+        "A": "unchanged Km and decreased Vmax.",
+        "B": "increased Km and unchanged Vmax.",
+        "C": "increased Km and decreased Vmax.",
+        "D": "decreased Km and decreased Vmax."
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "This describes pure noncompetitive inhibition, in which the inhibitor binds free enzyme and the ES complex equally well.",
+        "B": "This describes competitive inhibition, in which the inhibitor binds only free enzyme at the active site and can be overcome by high [S].",
+        "C": "This describes mixed inhibition in which the inhibitor binds free enzyme more tightly than the ES complex.",
+        "D": "Correct. An uncompetitive inhibitor binds only ES, removing it from the productive pathway. This lowers Vmax, and by pulling E + S → ES toward the complex it lowers the apparent Km by the same factor, giving parallel lines on a Lineweaver–Burk plot."
+      }
+    },
+    {
+      "id": "bb-d302",
+      "category": "1A",
+      "topic": "Enzyme Structure and Function",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "An enzyme that follows Michaelis–Menten kinetics has Km = 2.0 mM. At a substrate concentration of 6.0 mM, the initial velocity is 45 µmol/min. What is Vmax?",
+      "options": {
+        "A": "34 µmol/min",
+        "B": "45 µmol/min",
+        "C": "60 µmol/min",
+        "D": "180 µmol/min"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This multiplies 45 by 0.75 instead of dividing by it.",
+        "B": "At [S] = 3 Km the enzyme is not saturated, so the observed velocity is below Vmax.",
+        "C": "Correct. v = Vmax[S]/(Km + [S]) gives 45 = Vmax(6.0/8.0) = 0.75 Vmax, so Vmax = 45/0.75 = 60 µmol/min.",
+        "D": "This uses Km instead of [S] in the numerator: 45 × 8.0/2.0 = 180."
+      }
+    },
+    {
+      "id": "bb-d303",
+      "category": "1A",
+      "topic": "Amino Acids",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "Free histidine has pKa values of 1.8 (α-carboxyl group), 6.0 (side chain) and 9.2 (α-amino group). What is its isoelectric point?",
+      "options": {
+        "A": "3.9",
+        "B": "5.7",
+        "C": "7.6",
+        "D": "9.2"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This averages the carboxyl and side-chain pKa values. Between those pKa values histidine carries a net charge of +1, not 0.",
+        "B": "Averaging all three pKa values is not valid; the pI is the mean of the two pKa values on either side of the neutral form.",
+        "C": "Correct. Fully protonated histidine is +2. Losing the carboxyl proton gives +1, losing the imidazole proton gives the neutral form, and losing the amino proton gives −1. The neutral form predominates between pKa 6.0 and 9.2, so pI = (6.0 + 9.2)/2 = 7.6.",
+        "D": "9.2 is the pKa of the α-amino group; at that pH half of the molecules carry a net charge of −1, so the average net charge is −0.5, not 0."
+      }
+    },
+    {
+      "id": "bb-d304",
+      "category": "1B",
+      "topic": "DNA Replication",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "In germ-line cells, telomerase prevents progressive shortening of chromosome ends by:",
+      "options": {
+        "A": "extending the 3′ end of the parental strand, using an RNA template that is part of the enzyme.",
+        "B": "synthesizing an RNA primer at the extreme end of the lagging strand that is never removed.",
+        "C": "joining the two ends of each chromosome to form a circular molecule.",
+        "D": "acting as a DNA-dependent DNA polymerase that copies the template to its very end."
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Telomerase is a reverse transcriptase. Its bound RNA serves as the template for adding telomeric repeats to the 3′ overhang. The lengthened overhang then provides template for primase and DNA polymerase to fill in the complementary strand.",
+        "B": "RNA primers are always removed; the end-replication problem arises because the gap left by the terminal primer cannot be filled.",
+        "C": "Circular chromosomes avoid the end-replication problem in bacteria, but telomerase does not circularize linear eukaryotic chromosomes.",
+        "D": "Telomerase copies its own RNA, not a DNA template. Conventional DNA polymerases cannot replace the terminal primer because they need a 3′-OH to extend."
+      }
+    },
+    {
+      "id": "bb-d305",
+      "category": "1B",
+      "topic": "Repair of DNA",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "In E. coli, Dam methylase methylates adenine in GATC sequences shortly after replication. A dam mutant that cannot methylate its DNA shows an increased rate of spontaneous mutation mainly because:",
+      "options": {
+        "A": "unmethylated DNA cannot be copied by DNA polymerase III.",
+        "B": "thymine dimers can no longer be removed by nucleotide excision repair.",
+        "C": "DNA polymerase III loses its 3′→5′ exonuclease (proofreading) activity.",
+        "D": "mismatch repair can no longer distinguish the newly synthesized strand from the template strand."
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The dam mutant is viable and replicates its DNA; methylation is not required for polymerase III activity.",
+        "B": "Nucleotide excision repair recognizes helix distortions and does not depend on GATC methylation.",
+        "C": "Proofreading is an intrinsic activity of the polymerase complex and is unaffected by methylation of the template.",
+        "D": "Correct. Just after replication, DNA is hemimethylated: the parental strand is methylated and the new strand is not, which directs mismatch repair to excise the error on the new strand. Without methylation, the repair system cannot tell the strands apart, so replication errors are not reliably corrected."
+      }
+    },
+    {
+      "id": "bb-d306",
+      "category": "1C",
+      "topic": "Mendelian Concepts",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "Hemophilia A is X-linked recessive. A phenotypically normal woman has a brother with hemophilia A, and both of their parents are unaffected. She has a child with an unaffected man. What is the probability that this child is a son with hemophilia A?",
+      "options": {
+        "A": "1/2",
+        "B": "1/4",
+        "C": "1/8",
+        "D": "1/16"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This is the probability that a son of a known carrier is affected; it ignores both the uncertainty that the woman is a carrier and the chance that the child is a daughter.",
+        "B": "This is the probability for a carrier mother that a child is an affected son (1/2 × 1/2); it omits the 1/2 chance that the woman is a carrier at all.",
+        "C": "Correct. The affected brother and unaffected father show that their mother is a carrier, so the woman has a 1/2 chance of being a carrier. P(child is a son) = 1/2, and P(a carrier's son is affected) = 1/2: 1/2 × 1/2 × 1/2 = 1/8.",
+        "D": "This adds an extra factor of 1/2, as if the woman's mother were only possibly a carrier. Because the brother is affected and the father is not, the mother must be a carrier."
+      }
+    },
+    {
+      "id": "bb-d307",
+      "category": "1C",
+      "topic": "Mendelian Concepts",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "In a large pedigree, a rare trait appears in every generation. Affected fathers pass it to all of their daughters and none of their sons, and affected mothers with one affected parent pass it to about half of their sons and half of their daughters. The trait is most likely inherited as:",
+      "options": {
+        "A": "autosomal dominant.",
+        "B": "X-linked dominant.",
+        "C": "X-linked recessive.",
+        "D": "mitochondrial."
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Autosomal dominant traits pass from affected fathers to about half of their sons and half of their daughters, not to all daughters and no sons.",
+        "B": "Correct. A father passes his single X to every daughter and to no son, so a dominant X-linked allele affects all of his daughters. A heterozygous mother passes the allele to half of her children of either sex.",
+        "C": "With a rare X-linked recessive trait, an affected father's daughters are usually unaffected carriers, and the trait often skips generations.",
+        "D": "Mitochondrial traits are passed only by mothers; affected fathers do not transmit them to any of their children."
+      }
+    },
+    {
+      "id": "bb-d308",
+      "category": "2A",
+      "topic": "Plasma Membrane",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "Digoxin inhibits the Na⁺/K⁺-ATPase of cardiac muscle cells. This increases the force of contraction mainly because:",
+      "options": {
+        "A": "the smaller Na⁺ gradient slows Ca²⁺ removal by the Na⁺/Ca²⁺ exchanger, so more Ca²⁺ remains in the cell.",
+        "B": "digoxin directly opens voltage-gated Ca²⁺ channels in the plasma membrane.",
+        "C": "Na⁺ accumulating outside the cell hyperpolarizes the membrane and lengthens diastole.",
+        "D": "ATP not used by the pump becomes available to myosin heads."
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. With the pump inhibited, intracellular Na⁺ rises and the inward Na⁺ gradient shrinks. The Na⁺/Ca²⁺ exchanger, a secondary active transporter driven by that gradient, extrudes less Ca²⁺, so the sarcoplasmic reticulum stores and releases more Ca²⁺ with each beat.",
+        "B": "Digoxin binds the Na⁺/K⁺-ATPase, not Ca²⁺ channels.",
+        "C": "Inhibiting the pump makes intracellular Na⁺ rise, not extracellular Na⁺, and the resting membrane becomes slightly less negative rather than hyperpolarized.",
+        "D": "ATP is not limiting for contraction in healthy myocytes; contractile force is set mainly by the amount of Ca²⁺ available to troponin."
+      }
+    },
+    {
+      "id": "bb-d309",
+      "category": "3A",
+      "topic": "Nerve Cell",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "Action potentials travel faster along a myelinated axon than along an unmyelinated axon of the same diameter mainly because myelin:",
+      "options": {
+        "A": "places voltage-gated Na⁺ channels at high density along the entire length of the axon membrane.",
+        "B": "raises the peak membrane potential reached during each action potential.",
+        "C": "reduces current leak across the internodes, so depolarization spreads quickly to the next node, where the action potential is regenerated.",
+        "D": "allows neurotransmitter release at each node of Ranvier to excite the next segment."
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Voltage-gated Na⁺ channels are concentrated at the nodes of Ranvier; the membrane beneath the myelin has very few.",
+        "B": "The peak of the action potential approaches the Na⁺ equilibrium potential and is not raised by myelin.",
+        "C": "Correct. Myelin insulates the internodes, so less current leaks out and less charge is needed to depolarize the membrane. Current flows quickly to the next node, and the action potential jumps from node to node (saltatory conduction).",
+        "D": "Neurotransmitter is released at synapses, not at nodes of Ranvier; conduction along the axon is electrical."
+      }
+    },
+    {
+      "id": "bb-d310",
+      "category": "3A",
+      "topic": "Nervous System: Structure and Function",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "A drug that blocks muscarinic acetylcholine receptors throughout the body would most likely reduce which response?",
+      "options": {
+        "A": "Pupil dilation in dim light",
+        "B": "The rise in heart rate during exercise",
+        "C": "Bronchodilation during exercise",
+        "D": "Sweating during heat exposure"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Pupil dilation is produced by sympathetic norepinephrine acting on α1 receptors of the dilator muscle; blocking muscarinic receptors removes parasympathetic constriction and dilates the pupil further.",
+        "B": "The exercise rise in heart rate comes from sympathetic β1 stimulation and withdrawal of vagal tone; muscarinic blockade raises heart rate.",
+        "C": "Bronchodilation is mediated by β2 receptors; muscarinic blockade also relaxes airway smooth muscle by removing vagal constriction.",
+        "D": "Correct. Eccrine sweat glands are innervated by sympathetic postganglionic neurons that release acetylcholine onto muscarinic receptors, so a muscarinic antagonist reduces sweating and impairs heat loss."
+      }
+    },
+    {
+      "id": "bb-d311",
+      "category": "3A",
+      "topic": "Endocrine System: Hormones and Their Sources",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "During thyroid surgery, a patient's parathyroid glands are accidentally removed. Without treatment, which set of changes is expected?",
+      "options": {
+        "A": "Plasma Ca²⁺ rises; plasma phosphate falls; renal calcitriol production rises",
+        "B": "Plasma Ca²⁺ falls; plasma phosphate rises; renal calcitriol production falls",
+        "C": "Plasma Ca²⁺ falls; plasma phosphate falls; renal calcitriol production rises",
+        "D": "Plasma Ca²⁺ is unchanged, because calcitonin secretion falls to compensate"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "These changes are expected with excess PTH, as in primary hyperparathyroidism, not with its absence.",
+        "B": "Correct. Without PTH, bone resorption and renal Ca²⁺ reabsorption fall, renal phosphate excretion falls (PTH normally inhibits phosphate reabsorption), and the kidney makes less 1α-hydroxylase, lowering calcitriol and intestinal Ca²⁺ absorption.",
+        "C": "Phosphate rises, not falls, without PTH, and calcitriol synthesis falls because PTH is its main stimulus.",
+        "D": "Calcitonin plays a minor role in human calcium balance and cannot replace PTH; hypocalcemia develops after parathyroid removal."
+      }
+    },
+    {
+      "id": "bb-d312",
+      "category": "3B",
+      "topic": "Respiratory System",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "A pulmonary embolus blocks all blood flow to one region of a lung, which continues to be ventilated normally. In that region, compared with before the embolus:",
+      "options": {
+        "A": "the ventilation/perfusion ratio rises toward infinity, and alveolar PCO₂ falls toward that of inspired air.",
+        "B": "the ventilation/perfusion ratio falls toward zero, and alveolar PO₂ approaches that of mixed venous blood.",
+        "C": "the ventilation/perfusion ratio is unchanged, but the diffusion distance for O₂ increases.",
+        "D": "the ventilation/perfusion ratio rises, and alveolar PCO₂ rises because CO₂ cannot leave the alveoli."
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. With ventilation but no perfusion, the region becomes alveolar dead space (V/Q → ∞). No CO₂ is delivered by blood, so alveolar gas comes to resemble inspired air: PCO₂ near 0 and PO₂ near that of humidified inspired air.",
+        "B": "A V/Q near zero describes a shunt, a perfused region that is not ventilated, as when an airway is obstructed.",
+        "C": "With perfusion lost and ventilation preserved, V/Q cannot be unchanged; an embolus does not thicken the alveolar–capillary membrane.",
+        "D": "CO₂ enters alveoli from capillary blood; with no perfusion, little CO₂ arrives, so alveolar PCO₂ falls rather than rises."
+      }
+    },
+    {
+      "id": "bb-d313",
+      "category": "3B",
+      "topic": "Circulatory System",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "A resting subject consumes 300 mL of O₂ per minute. Arterial blood contains 200 mL O₂/L, mixed venous blood contains 140 mL O₂/L, and heart rate is 75 beats/min. What is the stroke volume?",
+      "options": {
+        "A": "4.0 mL",
+        "B": "20 mL",
+        "C": "29 mL",
+        "D": "67 mL"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "This divides O₂ consumption by heart rate (300/75) and omits the arteriovenous O₂ difference.",
+        "B": "This uses the arterial O₂ content alone: 300/200 = 1.5 L/min, and 1500/75 = 20 mL.",
+        "C": "This uses the venous O₂ content alone: 300/140 ≈ 2.14 L/min, and 2140/75 ≈ 29 mL.",
+        "D": "Correct. By the Fick principle, cardiac output = O₂ consumption/(arterial − venous O₂ content) = 300/(200 − 140) = 5.0 L/min. Stroke volume = 5000 mL/min ÷ 75 beats/min ≈ 67 mL."
+      }
+    },
+    {
+      "id": "bb-d314",
+      "category": "3B",
+      "topic": "Excretory System",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "Loop diuretics such as furosemide impair the kidney's ability to produce concentrated urine mainly because they inhibit:",
+      "options": {
+        "A": "insertion of aquaporin-2 channels into collecting duct cell membranes.",
+        "B": "the Na⁺–K⁺–2Cl⁻ cotransporter of the thick ascending limb.",
+        "C": "the Na⁺–Cl⁻ cotransporter of the distal convoluted tubule.",
+        "D": "Na⁺/H⁺ exchange in the proximal convoluted tubule."
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Aquaporin-2 insertion is controlled by ADH acting on V2 receptors; loop diuretics do not block it directly.",
+        "B": "Correct. NKCC2 in the water-impermeable thick ascending limb pumps NaCl into the medullary interstitium, building the osmotic gradient through countercurrent multiplication. Blocking it dissipates the gradient, so even with ADH the collecting duct cannot reabsorb as much water.",
+        "C": "This is the target of thiazide diuretics. The distal convoluted tubule lies in the cortex and does not generate the medullary gradient.",
+        "D": "Proximal Na⁺/H⁺ exchange is inhibited indirectly by carbonic anhydrase inhibitors and is not the main determinant of concentrating ability."
+      }
+    },
+    {
+      "id": "bb-d315",
+      "category": "3B",
+      "topic": "Digestive System",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "An inherited deficiency of enteropeptidase (enterokinase) on the duodenal brush border most directly impairs:",
+      "options": {
+        "A": "emulsification of dietary fat by bile salts.",
+        "B": "activation of pancreatic proteases, and therefore protein digestion.",
+        "C": "hydrolysis of starch by pancreatic α-amylase.",
+        "D": "secretion of HCO₃⁻ by pancreatic duct cells."
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Bile salts are made by the liver and emulsify fat without any enzymatic activation.",
+        "B": "Correct. Enteropeptidase cleaves trypsinogen to trypsin, which then activates chymotrypsinogen, procarboxypeptidases, proelastase and more trypsinogen. Without it, little active protease forms and protein digestion fails.",
+        "C": "Pancreatic α-amylase is secreted in active form and does not require proteolytic activation.",
+        "D": "Duct cell HCO₃⁻ secretion is stimulated by secretin and does not depend on enteropeptidase."
+      }
+    }
+  ]
+}
