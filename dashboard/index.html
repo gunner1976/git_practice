@@ -80,7 +80,7 @@
       <span class="lsb-key"><span class="lsb-swatch" data-series="muted"></span>ETF-price estimate (left axis)</span>
     </p>
     <div class="lsb-chart dash-skeleton" id="chart-net" data-draw="chart-net" data-source="combined summary estimate soxl"></div>
-    <p class="lsb-note">The line through November 2026 was traced from the chart image you supplied, so each value is approximate to about one point. Dots are readings entered below. The dashed line is the lowest reading from more than 90 days before the latest one. The thin grey line is a daily estimate from two ETF prices; it follows the trend but understated the latest drop. SOXL, a fund that aims for three times the daily move of a semiconductor index, is drawn against the right axis on a logarithmic scale, so compare its direction with leverage, not its height.</p>
+    <p class="lsb-note">The line through November 2026 was traced from the chart image you supplied, so each value is approximate to about one point. Dots are readings entered below. The dashed line is the lowest reading from more than 90 days before the latest one. The thin grey line is a daily estimate from two ETF prices; it follows the trend but understated the latest drop. SOXL, a fund that aims for three times the daily move of a semiconductor index, is drawn against the right axis on a logarithmic scale, so compare its direction with leverage, not its height. The shaded bands are the zones chosen for the SOXL rule, read against the left axis: buy below 60%, sell from 65%, fully out at 75%.</p>
   </section>
 
   <section id="sec-agree">
@@ -219,6 +219,9 @@
     },
   });
 
+  // Zones chosen for the SOXL rule: buy below 60, sell from 65, fully out at 75.
+  const ZONES = { buyBelow: 60, sellFrom: 65, outAt: 75 };
+
   const parseDay = d3.utcParse('%Y-%m-%d');
   const longDay = d3.utcFormat('%B %-d, %Y');
   const shortDay = d3.utcFormat('%b %-d, %Y');
@@ -290,6 +293,20 @@
       .call((g) => g.select('.domain').remove())
       .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)'));
 
+    const [yLo, yHi] = y.domain();
+    const clamp = (v) => Math.min(Math.max(v, yLo), yHi);
+    [
+      { from: yLo, to: ZONES.buyBelow, color: 'var(--color-ok)', text: 'buy below ' + ZONES.buyBelow + '%' },
+      { from: ZONES.sellFrom, to: ZONES.outAt, color: 'var(--color-warn)', text: 'sell ' + ZONES.sellFrom + '\u2013' + ZONES.outAt + '%' },
+      { from: ZONES.outAt, to: yHi, color: 'var(--color-bad)', text: 'out above ' + ZONES.outAt + '%' },
+    ].forEach((z) => {
+      const top = y(clamp(z.to));
+      const bottom = y(clamp(z.from));
+      if (bottom - top < 1) return;
+      svg.append('rect').attr('x', m.left).attr('y', top).attr('width', width - m.left - m.right).attr('height', bottom - top)
+        .style('fill', z.color).attr('opacity', 0.12);
+      svg.append('text').attr('class', 'lsb-ref-label').attr('text-anchor', 'end').attr('x', width - m.right - 6).attr('y', top + 13).text(z.text);
+    });
     if (low != null) {
       svg.append('line').attr('x1', m.left).attr('x2', width - m.right).attr('y1', y(low)).attr('y2', y(low))
         .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3').attr('fill', 'none');
