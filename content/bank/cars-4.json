@@ -1,0 +1,522 @@
+{
+  "section": "CARS",
+  "source": "original",
+  "passages": [
+    {
+      "id": "cars-p015",
+      "area": "SS",
+      "discipline": "Education",
+      "title": "Two Audiences for a Grade",
+      "body": "A grade is asked to do two jobs at once, and it does neither well because it does both. To the student, a grade is supposed to say where the work stands and what to do next. To everyone else (admissions officers, employers, scholarship committees) it is supposed to certify what the student can do. These are different messages addressed to different readers, and the habit of compressing them into a single letter has consequences that go largely unnoticed because the letter looks so simple.\n\nConsider what each audience needs. A student revising an essay needs information that is specific, provisional, and early: this paragraph assumes what it should prove; this source is doing less work than you think. Such feedback is most useful precisely when the work is still bad, because that is when it can change something. An outside reader needs nearly the opposite. A certification is valuable only if it is final, comparable across students, and resistant to negotiation; it should describe what someone could do at the end, not how they stumbled on the way. Feedback wants to be about the draft; certification wants to be about the finished person.\n\nWhen one mark serves both readers, the certifying function quietly devours the formative one. Students are not foolish. If every early attempt is recorded in a number that strangers will later read, then early attempts become performances rather than experiments, and the rational strategy is to take no risk that might show. Teachers notice that students skip the written comments and hunt for the letter, and they conclude that students do not care about learning. A likelier explanation is that the students have correctly identified which of the two messages carries consequences.\n\nThe standard objection is that without grades on every assignment, students will not work. There is something to this. Many people, not only adolescents, do what is counted and neglect what is not, and a course in which nothing counts until the final exam may simply postpone effort to the last week. I do not think the objection can be dismissed by appeal to intrinsic motivation, as if every student would become a scholar once the gradebook vanished. But notice what the objection actually establishes. It shows that students need stakes; it does not show that the stakes must take the form of a permanent record of unfinished work. Stakes can come from deadlines, from an audience of peers, from a requirement that a draft be revised before it is accepted. What the objection defends is accountability, and accountability can be separated from certification.\n\nThe separation I have in mind is modest. Let early work receive comments and a simple judgment of whether it is ready to move forward or must be revised, and let certification attach to work produced after feedback has had a chance to operate. This does not abolish grades; it moves them to the point in the process where they can say something true to the outside reader without poisoning the conversation with the inside one. The arrangement has a cost worth naming: a certifying grade given only at the end places heavy weight on late performance, and students who falter under pressure may be disadvantaged. Basing that grade on a portfolio of revised work, rather than on a single examination, would soften the problem without dissolving it.\n\nWhat the arrangement cannot do is make grades honest by itself. A school that inflates its final marks will mislead outside readers whatever it does with drafts. My claim is narrower: current practice asks students to learn in public, under the eyes of future strangers, and then interprets the resulting caution as indifference. Before concluding that students do not want to learn, we might stop recording their attempts to do so.",
+      "questions": [
+        {
+          "id": "cars-p015-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "Which of the following best expresses the central thesis of the passage?",
+          "options": {
+            "A": "Grades should be abolished because they suppress the intrinsic motivation that would otherwise lead students to learn.",
+            "B": "Making one mark serve as both feedback and certification undermines feedback, so the two functions should be assigned to different stages of a course.",
+            "C": "Outside readers such as employers are misled when transcripts reflect students' early, unfinished work rather than their final abilities.",
+            "D": "Teachers should replace letter grades with written comments and peer review so that students remain accountable for their work."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The author says the proposal \"does not abolish grades\" and explicitly declines to dismiss the objection \"by appeal to intrinsic motivation.\"",
+            "B": "Correct. Paragraphs 1-3 argue that the certifying function \"devours the formative one,\" and paragraph 5 proposes giving comments on early work and attaching certification to later work.",
+            "C": "Too narrow. The author notes certification should describe \"what someone could do at the end,\" but the passage's concern is mainly the harm done to feedback and to students' willingness to take risks.",
+            "D": "The author keeps grades for later work and mentions peers only as one possible source of stakes; replacing grades altogether is not proposed."
+          }
+        },
+        {
+          "id": "cars-p015-q2",
+          "skill": "C2",
+          "type": "function of a claim",
+          "difficulty": 3,
+          "stem": "The author's statement that \"Students are not foolish\" (paragraph 3) primarily serves to:",
+          "options": {
+            "A": "concede that the standard objection about student motivation is at least partly correct.",
+            "B": "suggest that students can judge the quality of their own work without written feedback.",
+            "C": "criticize teachers for underestimating what their students are academically capable of.",
+            "D": "introduce the claim that students' caution is a rational response to incentives created by the dual-purpose grade."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The concession to the standard objection comes in paragraph 4 (\"There is something to this\"), not in paragraph 3.",
+            "B": "The passage never claims students can do without feedback; it argues that feedback is valuable but crowded out by consequential grades.",
+            "C": "Teachers are said to misread students' motives (\"they conclude that students do not care\"), not to underestimate their abilities.",
+            "D": "Correct. The sentence leads into the point that \"the rational strategy is to take no risk that might show\" and that students \"have correctly identified which of the two messages carries consequences.\""
+          }
+        },
+        {
+          "id": "cars-p015-q3",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 4,
+          "stem": "Based on the passage, the author would most likely say that a student who takes few intellectual risks on early graded assignments:",
+          "options": {
+            "A": "may be responding sensibly to the knowledge that those assignments will become part of a record read by future evaluators.",
+            "B": "lacks the intrinsic motivation that would make the grading of early assignments unnecessary.",
+            "C": "would take more risks if teachers wrote longer and more detailed comments on those assignments.",
+            "D": "is likely to perform poorly on whatever certifying assessment is given at the end of the course."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author argues that when early work is recorded \"in a number that strangers will later read,\" taking no visible risk is \"the rational strategy.\"",
+            "B": "The author rejects reading caution as indifference (\"interprets the resulting caution as indifference\") and also doubts that intrinsic motivation alone would suffice.",
+            "C": "The author says students skip comments because the grade carries the consequences; more comments would not change which message matters.",
+            "D": "Nothing in the passage links cautious early work to poor final performance."
+          }
+        },
+        {
+          "id": "cars-p015-q4",
+          "skill": "C1",
+          "type": "meaning in context",
+          "difficulty": 3,
+          "stem": "In the third paragraph, the claim that the certifying function \"quietly devours the formative one\" most nearly means that:",
+          "options": {
+            "A": "certification gradually leads teachers to replace written comments with numerical scores.",
+            "B": "outside readers increasingly demand access to the early drafts that students produce.",
+            "C": "the consequences attached to a recorded mark lead students to treat early work as a performance rather than an occasion for learning.",
+            "D": "teachers' feedback becomes less candid once teachers know that it will be permanently recorded."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The passage says students ignore comments, not that teachers stop writing them.",
+            "B": "The passage never says outside readers ask to see drafts; the problem is that early grades are recorded at all.",
+            "C": "Correct. The sentences that follow explain that recorded early attempts \"become performances rather than experiments.\"",
+            "D": "The passage does not discuss any change in the candor of teachers' feedback; the effect described is on students' behavior."
+          }
+        },
+        {
+          "id": "cars-p015-q5",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 3,
+          "stem": "Which of the following course policies best matches the arrangement the author proposes?",
+          "options": {
+            "A": "Drafts receive comments and a judgment of \"ready\" or \"revise,\" and the transcript grade is based on a portfolio of revised final work.",
+            "B": "Every assignment receives a letter grade, but each student's lowest grade is dropped before the final average is computed.",
+            "C": "There are no assignments other than a single final examination, whose grade alone appears on the transcript.",
+            "D": "Students grade one another's drafts, and those peer grades count for part of the transcript grade."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. This mirrors paragraph 5: early work gets comments and a revise-or-proceed judgment, and certification attaches to work produced after feedback, ideally a \"portfolio of revised work.\"",
+            "B": "Early work is still graded and recorded, which is exactly the practice the author criticizes.",
+            "C": "The author warns that such a course \"may simply postpone effort to the last week\" and that a single examination places heavy weight on one performance.",
+            "D": "Peer grades on drafts still turn early attempts into a recorded certification; the author mentions peers only as an audience that can supply stakes."
+          }
+        },
+        {
+          "id": "cars-p015-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 4,
+          "stem": "Suppose a study found that students whose drafts were ungraded put less effort into those drafts than students whose drafts were graded, but only when no revision was required; when ungraded drafts had to be revised before acceptance, effort was equal. How would this finding bear on the author's argument?",
+          "options": {
+            "A": "It would weaken the argument, because it confirms that students neglect work that is not counted.",
+            "B": "It would strengthen the argument, because it shows that intrinsic motivation is sufficient to sustain effort.",
+            "C": "It would be irrelevant, because the author is concerned with students' learning rather than their effort.",
+            "D": "It would strengthen the argument, because it suggests that stakes other than recorded grades can supply accountability."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The author already concedes that people \"do what is counted\"; the finding shows that a non-grade stake (required revision) restores effort, which supports rather than weakens the author's position.",
+            "B": "Effort was restored by a revision requirement, an external stake, not by intrinsic motivation, which the author says cannot answer the objection.",
+            "C": "The standard objection the author answers is precisely about effort (\"students will not work\"), so evidence about effort bears directly on the argument.",
+            "D": "Correct. The author claims stakes \"can come from... a requirement that a draft be revised before it is accepted\" and that \"accountability can be separated from certification\"; the finding supports exactly this."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p016",
+      "area": "SS",
+      "discipline": "Sociology",
+      "title": "Chosen Ties and Given Ones",
+      "body": "For several decades a familiar lament has held that community is dying. Membership in fraternal lodges, civic auxiliaries, and neighborhood associations has fallen; fewer people know the names of the families on their street; the front porch has given way to the fenced backyard. The lament usually arrives with numbers, and the numbers are mostly accurate. What is less clear is what they measure.\n\nThe inventories behind the lament tend to count a particular kind of tie: the one that comes with a place or a station. You did not choose your neighbors, your cousins, or the associations your parents belonged to, and for most of history you could not easily leave them. Call these given ties. Against them stand chosen ties: the friend from a hobby forum, the running partner, the former colleague who became a confidant. Chosen ties have plainly multiplied. People who report knowing fewer neighbors often report wider and more varied friendships than their grandparents had, sustained across distances that would once have ended them. A sociologist counting lodge memberships will see collapse; one counting confidants may see something closer to abundance.\n\nIt would be tempting to conclude that the lament is mere nostalgia, a mistaking of change for loss. Some of it is. The given communities of the past were also instruments of surveillance and exclusion, and much of what is now mourned as belonging was experienced by those who did not fit as confinement. Anyone who regrets the passing of the town where everyone knew everyone's business should ask who that knowledge served.\n\nYet I think the optimists move too quickly, because the two kinds of tie do not do the same work. A chosen tie rests on mutual preference, and what preference creates it can withdraw. This is its virtue in ordinary times: no one is trapped. It is also its weakness in hard ones. The demands that communities have historically met (care through a long illness, support for a family in bankruptcy, the tedious tending of an aging relative) are precisely the demands that make a relationship less pleasant to maintain. A given tie survives such strain partly because exit is costly; a chosen tie must survive it on affection alone, and affection is not always equal to years of obligation. The network that looks abundant on a questionnaire about whom one could call for advice may look much thinner on a questionnaire about who would arrive with groceries every week for six months.\n\nIf this is right, the debate between mourners and optimists has been conducted with the wrong instrument. Both sides count ties, as though ties were interchangeable units of connection. What needs measuring instead is the capacity of a network to bear costs it did not choose. That capacity may have declined even as the number of meaningful relationships has grown, and it may have declined unevenly, falling hardest on those whose chosen networks consist of people as financially stretched as themselves.\n\nNone of this argues for reviving the coercive arrangements of the past, which were costly in their own way and cannot in any case be restored by wishing. The more promising question is whether chosen ties can be lent some of the durability of given ones without their compulsion, through institutions, formal or informal, that make commitments visible and their abandonment noticeable. Whether that is possible remains unclear. But it is a question that the lament, by looking backward, and the optimism, by counting forward, have both managed to avoid.",
+      "questions": [
+        {
+          "id": "cars-p016-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "The author's main point is that:",
+          "options": {
+            "A": "community has declined because people have abandoned the given ties of place in favor of ties they choose for themselves.",
+            "B": "the lament about declining community is largely nostalgia, since chosen ties have multiplied as given ties have faded.",
+            "C": "debates over community's decline count ties without asking whether networks can bear unchosen burdens, a capacity that may have fallen even as friendships multiplied.",
+            "D": "societies should restore traditional given communities, because only such communities can sustain people through long periods of hardship."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The author does not accept that community has simply declined; the passage argues that the lament measures only one kind of tie.",
+            "B": "The author grants that \"some of it is\" nostalgia but says \"the optimists move too quickly,\" so this states a view the author qualifies.",
+            "C": "Correct. Paragraph 5 says both sides use \"the wrong instrument\" and that \"what needs measuring instead is the capacity of a network to bear costs it did not choose,\" which \"may have declined.\"",
+            "D": "The final paragraph says the argument does not favor \"reviving the coercive arrangements of the past.\""
+          }
+        },
+        {
+          "id": "cars-p016-q2",
+          "skill": "C2",
+          "type": "function of a claim",
+          "difficulty": 3,
+          "stem": "The author's suggestion that someone nostalgic for the close-knit town \"should ask who that knowledge served\" functions primarily to:",
+          "options": {
+            "A": "concede that part of the lament overlooks the coercive and exclusionary side of given communities.",
+            "B": "show that given communities were never able to support their members through hardship.",
+            "C": "argue that chosen ties are more durable under strain than given ties are.",
+            "D": "suggest that surveillance is the main reason given ties have declined in recent decades."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The remark follows the admission that the lament is partly nostalgia and that given communities were \"instruments of surveillance and exclusion.\"",
+            "B": "The author later argues that given ties did survive strain \"partly because exit is costly,\" so the remark cannot be denying their supportive capacity.",
+            "C": "The author argues the reverse in paragraph 4: chosen ties are the more fragile under prolonged strain.",
+            "D": "The passage offers no causal account of why given ties declined; the remark concerns what was lost, not why it was lost."
+          }
+        },
+        {
+          "id": "cars-p016-q3",
+          "skill": "C1",
+          "type": "detail",
+          "difficulty": 2,
+          "stem": "According to the passage, a chosen tie differs from a given tie in that a chosen tie:",
+          "options": {
+            "A": "usually connects people who live in the same neighborhood.",
+            "B": "is more likely to expose its members to surveillance by others.",
+            "C": "is the kind of tie most often counted in the surveys behind the lament.",
+            "D": "depends on continuing mutual preference rather than on the cost of leaving."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Chosen ties are described as sustained \"across distances\"; neighbors are an example of given ties.",
+            "B": "Surveillance is associated with given communities in paragraph 3.",
+            "C": "The passage says the lament's inventories count given ties (\"lodge memberships\"), not chosen ones.",
+            "D": "Correct. \"A chosen tie rests on mutual preference,\" whereas \"a given tie survives such strain partly because exit is costly.\""
+          }
+        },
+        {
+          "id": "cars-p016-q4",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 4,
+          "stem": "The passage implies that a person who has many close friends:",
+          "options": {
+            "A": "is unlikely to need the kind of support that given communities once provided.",
+            "B": "may nonetheless lack a network able to sustain them through a prolonged crisis.",
+            "C": "probably knows fewer of their neighbors than a person with few close friends does.",
+            "D": "can bear more unchosen costs than their grandparents could have borne."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The passage says the demands communities met, such as long illness, remain; it does not suggest having friends removes the need for such support.",
+            "B": "Correct. The author contrasts a network that \"looks abundant\" on an advice questionnaire with one that \"may look much thinner\" when sustained help is required.",
+            "C": "The passage notes a broad generational pattern; it does not support an individual-level prediction linking one person's friendships to their knowledge of neighbors.",
+            "D": "The author suggests the opposite: capacity to bear unchosen costs \"may have declined even as the number of meaningful relationships has grown.\""
+          }
+        },
+        {
+          "id": "cars-p016-q5",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 4,
+          "stem": "Which of the following would the author most likely regard as an example of the kind of institution called for in the final paragraph?",
+          "options": {
+            "A": "A town ordinance requiring every household to send a member to monthly neighborhood meetings.",
+            "B": "A voluntary mutual-aid circle whose members publicly pledge specific duties to one another and review lapses at regular gatherings.",
+            "C": "A smartphone application that helps users find and befriend people who share their interests.",
+            "D": "A national survey that asks citizens how many confidants they could call for advice."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Mandatory attendance reintroduces the compulsion the author wants to avoid (\"without their compulsion\").",
+            "B": "Correct. Membership is chosen, but the pledges make \"commitments visible\" and the reviews make \"their abandonment noticeable,\" exactly as the final paragraph describes.",
+            "C": "This multiplies chosen ties, which the author says are already abundant, without adding any durability.",
+            "D": "Counting confidants is the kind of measurement the author calls \"the wrong instrument,\" and a survey is not an institution that sustains commitments."
+          }
+        },
+        {
+          "id": "cars-p016-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 5,
+          "stem": "Suppose researchers found that people facing a year-long illness received as much sustained practical help from networks made up mainly of friends as from networks made up mainly of relatives, but only when the friends were themselves financially secure. This finding would most likely:",
+          "options": {
+            "A": "undermine the author's central claim, since it shows that chosen ties can bear long-term costs as well as given ties can.",
+            "B": "vindicate the optimists, since it shows that the number of chosen ties is what determines the support people receive.",
+            "C": "be consistent with the author's suggestion that the capacity to bear unchosen costs may be unevenly distributed by economic circumstance.",
+            "D": "confirm the author's claim that given ties survive strain only because leaving them is costly."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Overstated. The friends matched relatives only under a condition, and the author's claim is hedged (capacity \"may have declined\"); a conditional result does not overturn it.",
+            "B": "The finding concerns the financial resources of friends, not the number of ties, and the author argues that counting ties is the wrong measure.",
+            "C": "Correct. The author says the capacity to bear such costs \"may have declined unevenly, falling hardest on those whose chosen networks consist of people as financially stretched as themselves,\" which the finding echoes.",
+            "D": "The finding is about friends, not relatives, and the author says given ties survive strain \"partly,\" not \"only,\" because exit is costly."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p017",
+      "area": "SS",
+      "discipline": "Geography",
+      "title": "The River as Boundary",
+      "body": "Drawn on a map, a river looks like a line, and lines invite use as borders. Treaty-makers have long found rivers convenient for exactly this reason: a river is visible from the ground, already named, hard to dispute in its general course, and, in the military imagination at least, an obstacle an enemy must cross under fire. The phrase \"natural frontier\" has attached itself to rivers more readily than to almost any other feature, and it carries a quiet argument: that some divisions of territory are not invented by politics but discovered in the landscape.\n\nI want to suggest that the river is in many ways the least natural boundary there is. Consider first what a river does to the people who live beside it. Before roads and rail, water was the easiest route for moving goods and people, and so river valleys tended to be bound together by their rivers rather than divided by them. Communities on opposite banks traded, intermarried, spoke related dialects, and gathered at shared markets and festivals, precisely because the water connected them. The genuine divide in such a landscape was often the ridge between one basin and the next, the high, poor, thinly settled country across which movement was hard. To run a border down the middle of the channel is to cut a region at its seam of greatest contact and to join it at its seam of least.\n\nConsider next what a river does to the border itself. Rivers move. A channel meandering across a floodplain erodes one bank and builds the other, shifting by meters in a season and, in a sudden flood, abandoning a bend altogether. A boundary fixed to \"the river\" must then decide whether it follows the water or stays where the water used to be, and either answer produces strange results: farms that wake up in another country, or a border marooned in a dry field, visible to no one. Engineers can straighten and armor the channel to hold it in place, but at that point the frontier is natural only in the sense that a canal is.\n\nDefenders of river borders have a reasonable reply. Their claim is not that rivers mirror some deep cultural divide but that they are legible: a farmer, a customs officer, and a soldier can all see where the border is without consulting a surveyor. Legibility matters. Many disputes have arisen from boundaries ruled as straight lines across terrain no negotiator had walked, and a line people can see is a line they are less likely to cross by accident. I grant this fully. But legibility is a virtue of the marker, not of the division. One could achieve it with posts and cleared strips along any line at all; what the river adds is the appearance that the line was always there.\n\nThat appearance is the real cost. A boundary that seems natural is harder to question, because questioning it feels like arguing with geography. The populations it separates are invited to see one another as having been sorted by the land, when they were sorted by negotiators who found the river convenient. None of this means that every river border is unjust, or that redrawing them would be wise; many have stood long enough to create the very differences they once only asserted. It means only that we should describe them accurately, as decisions, and not mistake the legibility of a line for the wisdom of where it falls.",
+      "questions": [
+        {
+          "id": "cars-p017-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "Which of the following best states the main idea of the passage?",
+          "options": {
+            "A": "River borders should be moved to ridge lines so that political boundaries match the places where cultural divides actually lie.",
+            "B": "Rivers make poor borders chiefly because their shifting channels create confusion about which country owns riverside land.",
+            "C": "Legibility is the most important quality of a political boundary, and rivers supply it better than any other feature.",
+            "D": "Rivers are widely treated as natural borders, yet they tend to connect rather than divide, and their apparent naturalness hides that such borders are political choices."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The author says it does not follow \"that redrawing them would be wise.\"",
+            "B": "Too narrow. Shifting channels are only the second of several points; the passage culminates in the cost of a border's seeming naturalness.",
+            "C": "The author grants that legibility matters but calls it \"a virtue of the marker, not of the division,\" achievable \"along any line at all.\"",
+            "D": "Correct. The author argues rivers bind valleys together (paragraph 2) and that the \"real cost\" is that river borders look natural rather than like \"decisions\" (paragraph 5)."
+          }
+        },
+        {
+          "id": "cars-p017-q2",
+          "skill": "C1",
+          "type": "meaning in context",
+          "difficulty": 3,
+          "stem": "When the author says that an engineered river frontier is natural \"only in the sense that a canal is,\" the author means that:",
+          "options": {
+            "A": "canals are frequently used as international boundaries in their own right.",
+            "B": "an engineered channel is easier to see from the ground than a meandering one.",
+            "C": "once human construction fixes the channel, the border follows something people made rather than a feature found in the landscape.",
+            "D": "straightening a river is the most effective way to settle disputes caused by shifting channels."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The passage says nothing about canals serving as borders; the canal is a comparison, not an example.",
+            "B": "Visibility is discussed later under legibility; the canal remark concerns whether the boundary is natural, not how visible it is.",
+            "C": "Correct. A canal is a human-made waterway, so the comparison implies that an armored channel is no longer the \"natural frontier\" its defenders claim.",
+            "D": "The author presents engineering as a way to hold the border in place but uses the remark to deny its naturalness, not to recommend the practice."
+          }
+        },
+        {
+          "id": "cars-p017-q3",
+          "skill": "C2",
+          "type": "evaluating evidence",
+          "difficulty": 3,
+          "stem": "The author's claim that river valleys were historically \"bound together by their rivers\" is supported in the passage mainly by:",
+          "options": {
+            "A": "quantitative data comparing trade across rivers with trade across ridges.",
+            "B": "a general description of trade, intermarriage, related dialects, and shared gatherings across rivers, explained by water's role as a transport route.",
+            "C": "an account of particular treaties that divided communities living on both banks of a river.",
+            "D": "the observation that river channels shift their course over time."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "No data of any kind are offered; the support is descriptive and general.",
+            "B": "Correct. Paragraph 2 explains that water was \"the easiest route for moving goods and people\" and lists trade, intermarriage, dialects, and gatherings as the result, without citing specific cases.",
+            "C": "No specific treaty is described; treaty-makers appear only in general terms in paragraph 1.",
+            "D": "Shifting channels support a separate point about the instability of the border itself, introduced with \"Consider next.\""
+          }
+        },
+        {
+          "id": "cars-p017-q4",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 4,
+          "stem": "A commission proposes moving a centuries-old river border to the watershed ridge, arguing that the ridge marks the region's historic cultural divide. Based on the passage, the author would most likely respond that the proposal:",
+          "options": {
+            "A": "rests on a plausible reading of the region's historical geography but may overlook differences the existing border has since created.",
+            "B": "is mistaken, because a ridge is less legible than a river and would lead to more accidental crossings.",
+            "C": "is correct and should be adopted, since ridges, unlike rivers, are truly natural boundaries.",
+            "D": "is beside the point, because a border's location has little effect on the populations it separates."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author says the \"genuine divide\" was often the ridge, but cautions that redrawing may not be wise because many river borders \"have stood long enough to create the very differences they once only asserted.\"",
+            "B": "The author says legibility can be achieved \"with posts and cleared strips along any line at all,\" so a ridge's lesser visibility would not be decisive.",
+            "C": "The author insists that borders be described \"as decisions,\" and explicitly doubts that redrawing would be wise; nothing calls a ridge border truly natural.",
+            "D": "The author argues that borders shape how populations see one another and can create differences, so location clearly matters."
+          }
+        },
+        {
+          "id": "cars-p017-q5",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 4,
+          "stem": "Suppose a historian showed that, in one region, communities on opposite sides of a large river spoke unrelated languages and rarely traded, because the river was too wide and violent to cross safely before modern bridges. How would this most affect the author's argument?",
+          "options": {
+            "A": "It would refute the argument, since it shows that rivers are natural boundaries after all.",
+            "B": "It would have no bearing, since the author's argument concerns only meandering rivers.",
+            "C": "It would qualify the claim that rivers connect the communities beside them, without touching the points about shifting channels or the concealing effect of apparent naturalness.",
+            "D": "It would strengthen the argument, since it shows that negotiators chose rivers for convenience."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "One counterexample limits a generalization the author already hedged (\"tended to,\" \"in many ways\"); it does not overturn the separate arguments about moving channels and the cost of apparent naturalness.",
+            "B": "The connective claim in paragraph 2 concerns river valleys generally, not only meandering rivers, so the finding is relevant.",
+            "C": "Correct. The finding cuts against paragraph 2's claim that valleys were \"bound together by their rivers,\" but paragraphs 3 and 5 rest on different grounds.",
+            "D": "The finding says nothing about negotiators' motives; it concerns patterns of contact, and it cuts against rather than supports the author's connective claim."
+          }
+        },
+        {
+          "id": "cars-p017-q6",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 3,
+          "stem": "The author's distinction between the legibility of a marker and the wisdom of a division applies most directly to which of the following?",
+          "options": {
+            "A": "A brightly painted line on a playground that shows clearly where one class's space ends, though the space was divided between classes arbitrarily.",
+            "B": "A road sign whose faded lettering makes it difficult for drivers to read the speed limit.",
+            "C": "A property line surveyed with great precision that remains disputed because of an error in the original deed.",
+            "D": "A shared garden in which neighbors have agreed to tend plots without marking any boundaries."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The line is perfectly legible, yet its clarity says nothing about whether the division behind it is sensible, which is the author's point about rivers.",
+            "B": "This concerns only poor legibility; there is no division whose wisdom could be separated from the marker.",
+            "C": "This concerns the accuracy of a record, not the contrast between a clear marker and a questionable division.",
+            "D": "There is no marker at all, so the distinction between a marker's legibility and the division's wisdom has nothing to apply to."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p018",
+      "area": "HUM",
+      "discipline": "Ethics",
+      "title": "Promises Made to Oneself",
+      "body": "People say they have promised themselves things (to finish the novel, to stop answering work email after dinner, never again to lend money to a particular brother) and they speak of breaking such promises with something that sounds like guilt. Philosophers have tended to treat this way of talking as a confusion. A promise, on the standard account, creates an obligation owed to someone else, and that person acquires a power over it: they can hold you to it or release you from it. But if I am both the one who owes and the one who is owed, then I can release myself whenever I like, and an obligation I can dissolve at will is no obligation at all. On this view, the promise to oneself is a resolution dressed in borrowed clothing, and the guilt that attends breaking one is either misplaced or really about something else.\n\nThe argument is tidy, and its central premise is sound: whatever binds must not be dissolvable on the whim of the one bound. Where it goes wrong, I think, is in assuming that the self who would do the releasing stands where the self who made the promise stood. Consider the moment of release. It rarely comes in a calm hour of reflection. It comes at eleven at night with the email open, or with the brother on the phone. The self that wants out is precisely the self the promise was made to constrain. The promise was an attempt by a person who could, for a moment, see their situation whole to place a weight on the scale that their later, narrower self would have to lift.\n\nThe objector will say this is merely a metaphor: there is one person with changing desires, and talk of selves addressing selves cannot ground a real obligation. I accept that I have not shown there are two persons here, and I do not believe there are. But the objection proves less than it seems to. What gives an ordinary promisee the power to release is not that they occupy a different body; it is that their release is an exercise of the very interest the promise was meant to protect. When a friend lets me off a promise to help them move, they are judging that their interest in help is outweighed by something else. A release by my eleven-o'clock self is not like that. It does not weigh the interest the promise protects; it simply is the pressure the promise was meant to resist. A release given from inside the temptation is not a release but a defection, and the distinction requires not two people, only two standpoints.\n\nThis suggests a test. A self-promise may legitimately be released when the release could be endorsed from the kind of standpoint that made it, when, considering the matter whole, one would now judge the commitment mistaken, as when the novel proves to be a bad idea or the brother has genuinely changed. It may not be released merely because keeping it has become uncomfortable, since discomfort is what it anticipated. Admittedly, the test is easier to state than to apply. People are adept at dressing defection as reconsideration, and no outside party is present to call the bluff.\n\nThat difficulty, though, is a reason for humility, not for dismissal. The guilt that follows a broken self-promise is not misplaced. It is the recognition that one has let a narrower standpoint overrule a wider one, a failure of a recognizably moral kind, even if the only person wronged is oneself.",
+      "questions": [
+        {
+          "id": "cars-p018-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 3,
+          "stem": "Which of the following best captures the author's central argument?",
+          "options": {
+            "A": "Promises to oneself can genuinely bind, because a release given from within the temptation the promise anticipated is not a legitimate release.",
+            "B": "Promises to oneself are only resolutions, because the person bound by them can always release themselves.",
+            "C": "Each person is made up of several selves, and promises among these selves create obligations just like those between different people.",
+            "D": "The guilt people feel about broken self-promises is misplaced, because no one is actually wronged when such a promise is broken."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author argues that a release \"given from inside the temptation is not a release but a defection,\" so self-promises can bind, and the guilt at breaking them \"is not misplaced.\"",
+            "B": "This is the standard view the author sets out in paragraph 1 in order to dispute it.",
+            "C": "The author explicitly says \"I do not believe there are\" two persons; the distinction needs \"only two standpoints.\"",
+            "D": "The author concludes the opposite: the guilt \"is not misplaced,\" even if \"the only person wronged is oneself.\""
+          }
+        },
+        {
+          "id": "cars-p018-q2",
+          "skill": "C2",
+          "type": "function of a claim",
+          "difficulty": 3,
+          "stem": "The example of a friend who releases the author from a promise to help them move serves mainly to:",
+          "options": {
+            "A": "show that promises to other people are less binding than promises to oneself.",
+            "B": "illustrate that a legitimate release expresses a judgment about the interest the promise protects, which a tempted self's release does not.",
+            "C": "concede the objector's point that only a separate person can release someone from a promise.",
+            "D": "suggest that the author's promises to friends are often released rather than kept."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The passage never ranks the bindingness of the two kinds of promise; the friend's case is a model of proper release.",
+            "B": "Correct. The friend is \"judging that their interest in help is outweighed by something else,\" whereas the eleven-o'clock self's release \"does not weigh the interest the promise protects.\"",
+            "C": "The example is used against the objector: what matters is \"not that they occupy a different body\" but what the release expresses.",
+            "D": "The example is hypothetical and illustrative; it makes no claim about how often the author's promises are released."
+          }
+        },
+        {
+          "id": "cars-p018-q3",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 3,
+          "stem": "The passage suggests that the author agrees with the standard account of promising that:",
+          "options": {
+            "A": "no obligation can be owed by a person to themselves.",
+            "B": "the person to whom a promise is owed must be a different person from the one who makes it.",
+            "C": "the guilt that follows a broken self-promise is really about something else.",
+            "D": "a genuine obligation cannot be one that the bound party may dissolve simply on a whim."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "This is the standard account's conclusion, which the author rejects.",
+            "B": "The author argues that the power of release does not depend on occupying \"a different body.\"",
+            "C": "The author holds that such guilt \"is not misplaced\" and reflects \"a failure of a recognizably moral kind.\"",
+            "D": "Correct. The author calls the account's \"central premise\" sound: \"whatever binds must not be dissolvable on the whim of the one bound.\""
+          }
+        },
+        {
+          "id": "cars-p018-q4",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 4,
+          "stem": "According to the author's test, which of the following would be a legitimate release of a self-promise?",
+          "options": {
+            "A": "A runner who promised to train every morning stays in bed because the morning is cold and the bed is warm.",
+            "B": "A writer who promised to finish a novel abandons it after a friend's teasing about the subject makes them embarrassed.",
+            "C": "A saver who promised never to touch an emergency fund withdraws from it after careful reflection shows that paying off a high-interest debt is the wiser plan.",
+            "D": "A person who promised not to check email after dinner checks it because they feel anxious about missing something."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Discomfort is \"what it anticipated\"; the release comes from inside the temptation the promise was meant to resist.",
+            "B": "Embarrassment is a form of the discomfort the test excludes; nothing indicates the writer now judges the novel itself \"a bad idea\" from a whole view.",
+            "C": "Correct. The release is endorsed \"considering the matter whole,\" with a judgment that the original commitment is mistaken, which the test permits.",
+            "D": "Anxiety at the moment of temptation is exactly the \"pressure the promise was meant to resist.\""
+          }
+        },
+        {
+          "id": "cars-p018-q5",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 4,
+          "stem": "Suppose psychological research showed that judgments people make in calm reflection are as strongly driven by passing moods as judgments made in moments of temptation. This finding would most directly challenge:",
+          "options": {
+            "A": "the author's acceptance of the standard account's premise that obligations cannot be dissolved at whim.",
+            "B": "the author's claim that only one person, not two, is involved in a self-promise.",
+            "C": "the author's concession that people are skilled at presenting defection as reconsideration.",
+            "D": "the author's assumption that the standpoint from which a self-promise is made is wider and more reliable than the one from which it is abandoned."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The finding concerns the quality of reflective judgment, not whether binding obligations must resist whim.",
+            "B": "The finding says nothing about how many persons are involved; the author already holds there is one.",
+            "C": "The finding is consistent with this concession, which already admits that reflective-seeming judgments can be disguised impulses; it does not challenge it.",
+            "D": "Correct. The argument depends on the promise coming from a moment when one could \"see their situation whole,\" overruled by a \"narrower\" self; if reflection is equally mood-driven, that asymmetry collapses."
+          }
+        },
+        {
+          "id": "cars-p018-q6",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 5,
+          "stem": "A legislature adopts a rule, difficult to repeal, forbidding new public borrowing in election years. Applying the author's reasoning, which view of the rule is most justified?",
+          "options": {
+            "A": "The rule cannot bind future sessions of the legislature, since a body cannot owe an obligation to itself.",
+            "B": "A later session may set the rule aside if, reasoning about the long-term public interest, it judges the rule mistaken, but not merely because the rule is unpopular before an election.",
+            "C": "The rule is binding only if some separate body, such as a court, holds the power to release the legislature from it.",
+            "D": "The rule should never be set aside, since any wish to override it reflects the very pressure it was designed to resist."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This transfers the standard account the author rejects; the author holds that self-binding can create real obligations.",
+            "B": "Correct. This mirrors the author's test: release is legitimate when endorsed from a whole view that judges the commitment mistaken, not when keeping it has merely become uncomfortable under the anticipated pressure.",
+            "C": "The author argues that legitimate release requires \"not two people, only two standpoints,\" so no separate releasing party is needed.",
+            "D": "Too absolute. The author allows release when a commitment proves mistaken, as when \"the brother has genuinely changed.\""
+          }
+        }
+      ]
+    }
+  ]
+}

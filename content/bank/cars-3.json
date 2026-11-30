@@ -1,0 +1,651 @@
+{
+  "section": "CARS",
+  "source": "original",
+  "passages": [
+    {
+      "id": "cars-p010",
+      "area": "HUM",
+      "discipline": "Religion",
+      "title": "Observance Before Assent",
+      "body": "For much of its modern history, the comparative study of religion has asked one question of every tradition it encountered: what do its adherents believe? The question seems innocent, even respectful, since it treats the believer as a thinking subject rather than a creature of habit. But it carries a hidden template. It assumes that a religion is, at bottom, a set of propositions about the world—claims about gods, souls, and the afterlife—and that rituals, dietary laws, pilgrimages, and festivals are the outward expression of those inner commitments. On this template, practice stands to belief as speech stands to thought: secondary, derivative, and interpretable only by reference to what lies behind it.\n\nThe template has a history, and it is a parochial one. It descends from a particular moment in Protestant Christianity, when reformers attacked the \"empty ceremony\" of their rivals and insisted that what saves is inward faith rather than outward works. Scholars who inherited this suspicion of ritual carried it, often unknowingly, into the field. When they encountered communities in which people performed elaborate rites while offering only vague or contradictory accounts of their meaning, they concluded either that the rites were survivals whose purpose had been forgotten or that the participants were insufficiently reflective. Neither conclusion entertained the possibility that the scholars had asked the wrong question.\n\nConsider a household that observes a weekly day of rest, lights particular lamps at particular hours, and abstains from certain foods. Ask its members why, and one may cite a scriptural command, another family custom, a third simply that \"this is what we do.\" The creedal template treats this diversity as a deficit, a sign that belief has thinned. Yet the observance itself is remarkably stable across all three. What binds the household is not a shared proposition but a shared discipline, and it is the discipline—repeated, embodied, transmitted from parent to child—that keeps a tradition recognizable over centuries while its official explanations shift.\n\nDefenders of the creedal approach have a serious reply. Without attention to belief, they argue, the study of religion collapses into the study of habit, and we lose the ability to distinguish a sacred rite from a merely customary one—a prayer from a handshake. Practices become religious, on this view, precisely because participants understand them as directed toward something beyond themselves. Strip away that understanding and nothing distinctively religious remains.\n\nThe objection deserves more than dismissal, and I do not propose to replace one exaggeration with its mirror image. Belief matters; people have died for propositions, and traditions do articulate doctrines. But the objection presumes that understanding must take the form of an articulable creed, held prior to and independently of practice. A more plausible picture is that understanding is often produced by practice: the novice who keeps the fast before grasping its theology may come to grasp the theology through the fast. Orientation toward the sacred can be lodged in posture, timing, and restraint as surely as in assent to a statement. What distinguishes the prayer from the handshake need not be a proposition in the head of the one who prays; it may be the whole web of obligations, prohibitions, and occasions in which the gesture is embedded.\n\nThe practical consequence for scholarship is modest but real. Surveys that measure religiosity by asking respondents to endorse doctrinal statements will systematically misdescribe traditions in which observance is primary, registering as \"secularization\" what may be a stable form of devotion indifferent to doctrinal articulation. To ask first what people do, and only then what they say about it, is not to demote belief. It is to stop assuming that we already know where to find it.",
+      "questions": [
+        {
+          "id": "cars-p010-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "Which of the following best expresses the central thesis of the passage?",
+          "options": {
+            "A": "Belief is largely irrelevant to religious life, which consists primarily of inherited habits and customs.",
+            "B": "Treating religion as fundamentally a set of beliefs distorts traditions in which practice may shape understanding rather than merely express it.",
+            "C": "Protestant reformers deliberately distorted the scholarly study of non-Christian religions in order to discredit them.",
+            "D": "Surveys of religious belief should be abandoned in favor of direct observation of ritual behavior."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Too extreme. The author explicitly refuses to \"replace one exaggeration with its mirror image\" and affirms that \"belief matters.\"",
+            "B": "Correct. The author argues that the creedal template is parochial, that discipline rather than shared propositions binds the household, and that \"understanding is often produced by practice.\"",
+            "C": "Distorts the passage. The template descends from Protestant polemics, but scholars carried it \"often unknowingly\"; no deliberate distortion is alleged.",
+            "D": "Too extreme. The author says doctrine-based surveys \"misdescribe\" some traditions and recommends asking what people do first and what they say \"only then\"—not abandoning inquiry into belief."
+          }
+        },
+        {
+          "id": "cars-p010-q2",
+          "skill": "C1",
+          "type": "meaning in context",
+          "difficulty": 3,
+          "stem": "In the second paragraph, the author's description of the creedal template as \"parochial\" most nearly means that the template:",
+          "options": {
+            "A": "is rooted in the organization of local church parishes.",
+            "B": "was deliberately designed to favor one religion over others.",
+            "C": "is outdated and no longer influences scholarly practice.",
+            "D": "originated in one particular tradition yet has been applied as though it were universal."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "A literal sense of the word that the passage does not use; nothing concerns parish structure.",
+            "B": "The passage traces the template to a Protestant polemic but says later scholars adopted it \"often unknowingly,\" not by design.",
+            "C": "The final paragraph shows the template still shaping surveys of religiosity, so it remains influential.",
+            "D": "Correct. The author says the template \"descends from a particular moment in Protestant Christianity\" and was carried into the study of every tradition—narrow in origin, universal in application."
+          }
+        },
+        {
+          "id": "cars-p010-q3",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 3,
+          "stem": "The author would most likely regard the household member who explains the observances by saying \"this is what we do\" as:",
+          "options": {
+            "A": "potentially as committed to the tradition as the member who cites a scriptural command.",
+            "B": "less genuinely religious than the member who cites a scriptural command.",
+            "C": "evidence that the household's religious tradition is gradually declining.",
+            "D": "an example of a rite surviving after its original purpose has been forgotten."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author says the observance is \"remarkably stable across all three\" members and that \"a shared discipline,\" not a shared proposition, binds them.",
+            "B": "This is the judgment the creedal template would make; the author rejects treating diverse explanations as \"a deficit.\"",
+            "C": "The creedal template reads such answers as a sign that \"belief has thinned\"; the author counters that the observance itself is stable.",
+            "D": "This is one of the conclusions the author attributes to earlier scholars who \"asked the wrong question.\""
+          }
+        },
+        {
+          "id": "cars-p010-q4",
+          "skill": "C2",
+          "type": "function of a claim",
+          "difficulty": 3,
+          "stem": "The author's reference to the novice who \"keeps the fast before grasping its theology\" primarily serves to:",
+          "options": {
+            "A": "concede that practices lack meaning until participants understand their doctrinal basis.",
+            "B": "suggest that theological explanations are invented after the fact to justify custom.",
+            "C": "illustrate how religious understanding can arise from practice rather than precede it.",
+            "D": "establish that fasting is the most important practice in most religious traditions."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Reverses the point. The example is offered against the presumption that understanding must be \"held prior to and independently of practice.\"",
+            "B": "Too strong. The novice \"may come to grasp the theology through the fast\"; the author does not claim theology is fabricated.",
+            "C": "Correct. The example directly follows the claim that \"understanding is often produced by practice.\"",
+            "D": "Fasting is one illustration; the author makes no ranking of practices."
+          }
+        },
+        {
+          "id": "cars-p010-q5",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 4,
+          "stem": "Which of the following research designs would the author most likely endorse for studying a tradition unfamiliar to the researcher?",
+          "options": {
+            "A": "Recording over several generations which observances a community maintains, and only afterward interviewing members about what those observances mean.",
+            "B": "Administering a questionnaire that asks members to rate their agreement with the tradition's core doctrinal statements.",
+            "C": "Analyzing the tradition's official theological writings to determine what its adherents are taught to believe.",
+            "D": "Documenting observable ritual behavior while disregarding participants' own explanations as unreliable."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author recommends asking \"first what people do, and only then what they say about it,\" and stresses discipline transmitted over time.",
+            "B": "The author warns that doctrine-endorsement surveys \"will systematically misdescribe traditions in which observance is primary.\"",
+            "C": "This locates religion in articulated doctrine, the very creedal template the author criticizes.",
+            "D": "Too extreme. Asking what people do first \"is not to demote belief\"; the author still wants to hear what participants say."
+          }
+        },
+        {
+          "id": "cars-p010-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 4,
+          "stem": "Suppose a study found that in one region, the share of residents who endorse their tradition's doctrinal statements fell sharply over forty years, while participation in seasonal festivals and observance of dietary rules remained unchanged. How would the author most likely interpret this finding?",
+          "options": {
+            "A": "As evidence that the region has secularized, since declining belief indicates declining religiosity.",
+            "B": "As evidence that the region's observances have become merely customary rather than religious.",
+            "C": "As evidence that maintaining practices eventually causes doctrinal belief to erode.",
+            "D": "As a possible case in which doctrine-based measures register as secularization a stable form of devotion."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "This equates religiosity with doctrinal assent, the assumption the author argues against.",
+            "B": "This is the creedal defenders' reasoning (practice without belief is mere habit), which the author answers by locating the sacred in \"the whole web of obligations, prohibitions, and occasions.\"",
+            "C": "Out of scope. The author claims practice can produce understanding; nothing suggests practice erodes belief.",
+            "D": "Correct. The final paragraph predicts exactly this: surveys of doctrinal endorsement may register as \"secularization\" what is \"a stable form of devotion indifferent to doctrinal articulation.\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p011",
+      "area": "HUM",
+      "discipline": "Theater",
+      "title": "What the Broadcast Cannot Risk",
+      "body": "The arrival of high-quality broadcasts of stage productions—filmed in performance, distributed to cinemas, and later streamed—has revived an old question in a newly urgent form. If a spectator in a distant town can watch the same actors speak the same lines, often from a better vantage than the cheapest seats afford, what exactly is lost? Champions of the broadcast answer: very little that matters. The play's text, its design, its interpretation, the actors' craft—all are captured, and captured for audiences who could never have afforded the journey or the ticket. To insist on attendance, they suggest, is to mistake an economic privilege for an aesthetic principle.\n\nThis argument should not be waved away, least of all by those who love the theater. The democratizing effect of broadcasts is real, and the customary rejoinder—that theater's essence lies in \"liveness\"—is weaker than its partisans assume. Liveness, understood simply as the co-presence of performers and spectators in time, is a thin property. A live radio program has it; a recording watched by someone unaware that it is a recording is experienced as having it. If liveness meant only simultaneity, the champions of the broadcast would be right to call attachment to it sentimental.\n\nWhat the defenders of attendance should claim instead is something narrower and harder to dismiss: that a theatrical performance is an event whose outcome is not yet settled, and that the spectators in the room are among the conditions on which it depends. An actor who senses a restless house shortens a pause; a laugh arriving earlier than rehearsed changes the timing of the next line; a forgotten cue is either rescued or not. None of this is guaranteed to improve the performance, and much of it makes things worse. But the possibility of things going otherwise is not an accident attached to the art form; it is the medium in which the art form operates. The audience is not merely watching a risk. It is partly constituting one.\n\nThe broadcast alters this in a way its champions underestimate. Once a performance is selected for filming, the production is typically adjusted for the camera—blocking tightened, volume moderated, the evening captured chosen or assembled for its polish. The result is not a window onto an event but a document of one: a fixed object that every viewer receives identically and that no viewer can affect. That document may be excellent. It may be, by many measures, a finer artistic object than any single night's performance. But it belongs to a different genre, closer to film than to theater, and it should be judged as such.\n\nNone of this licenses romanticizing the mishap. Those who praise theater for its \"danger\" sometimes speak as though a missed entrance were a precious gift, a view no actor who has suffered one is likely to share. The value lies not in failure but in exposure to it—in a form of attention, on both sides of the footlights, sharpened by the knowledge that this particular evening has not happened before and will not happen again in quite the same way.\n\nThe question, then, is not whether broadcasts should exist. They should, and their reach is a genuine good. The question is whether their convenience should persuade us that they are the same thing as what they record. To accept that equivalence would be to lose not a privilege but a concept: the idea that an artwork might be something we take part in rather than something we receive.",
+      "questions": [
+        {
+          "id": "cars-p011-q1",
+          "skill": "C1",
+          "type": "tone",
+          "difficulty": 3,
+          "stem": "The author's attitude toward the champions of stage broadcasts is best described as:",
+          "options": {
+            "A": "grudging acceptance of their conclusion, tempered by suspicion of their economic motives.",
+            "B": "scornful rejection of their claim that attendance reflects economic privilege.",
+            "C": "respectful disagreement: their point about access is granted, but their claim of equivalence is rejected.",
+            "D": "sympathetic agreement that liveness is sentimental, combined with doubt about the quality of broadcasts."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The author does not accept their conclusion that little is lost, and attributes no suspect motives to them.",
+            "B": "The author says their argument \"should not be waved away\" and calls the democratizing effect \"real\"—hardly scorn.",
+            "C": "Correct. The author grants that broadcasts' \"reach is a genuine good\" but denies \"that they are the same thing as what they record.\"",
+            "D": "Half right: the author agrees that liveness-as-simultaneity is thin, but explicitly allows that a broadcast \"may be excellent,\" even \"a finer artistic object.\""
+          }
+        },
+        {
+          "id": "cars-p011-q2",
+          "skill": "C1",
+          "type": "detail",
+          "difficulty": 2,
+          "stem": "According to the passage, which of the following typically happens when a stage performance is selected for filming?",
+          "options": {
+            "A": "The blocking is tightened and the actors' volume is moderated for the camera.",
+            "B": "The actors are encouraged to improvise so that the film captures spontaneity.",
+            "C": "The text of the play is shortened to suit cinema schedules.",
+            "D": "The live audience is excluded so that its reactions do not disturb the recording."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The fourth paragraph lists \"blocking tightened, volume moderated\" as typical adjustments.",
+            "B": "The passage suggests the opposite: the captured evening is chosen \"for its polish.\"",
+            "C": "No textual cuts are mentioned; the adjustments concern blocking, volume, and selection of the evening.",
+            "D": "The passage says broadcasts are \"filmed in performance\"; nothing indicates the audience is removed."
+          }
+        },
+        {
+          "id": "cars-p011-q3",
+          "skill": "C2",
+          "type": "evaluating evidence",
+          "difficulty": 4,
+          "stem": "The author's claim that the audience is \"partly constituting\" the risk of a theatrical performance is supported primarily by:",
+          "options": {
+            "A": "testimony from actors about the experience of missing an entrance.",
+            "B": "a comparison of how broadcast audiences and in-person audiences respond to the same production.",
+            "C": "an account of how filming leads productions to adjust their blocking.",
+            "D": "examples of performers altering the timing of a performance in response to the audience."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Actors are mentioned only to deny that they treasure mishaps; no testimony is offered, and it is not tied to the audience's role.",
+            "B": "No such comparison or data appears in the passage.",
+            "C": "This supports a different claim—that a broadcast becomes \"a document\" rather than an event—not the audience's role in live risk.",
+            "D": "Correct. The claim follows the examples of an actor who \"senses a restless house\" and shortens a pause, and an early laugh that \"changes the timing of the next line.\""
+          }
+        },
+        {
+          "id": "cars-p011-q4",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 3,
+          "stem": "The author's discussion of \"liveness\" in the second paragraph implies that:",
+          "options": {
+            "A": "live radio broadcasts are artistically equivalent to live theatrical performances.",
+            "B": "a defense of theater resting on simultaneity alone could not set theater apart from some recorded media.",
+            "C": "audiences who do not realize they are watching a recording have been deceived by producers.",
+            "D": "co-presence in time has no bearing whatsoever on the value of any art form."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The radio example shows only that radio shares the thin property of simultaneity; no claim of artistic equivalence is made.",
+            "B": "Correct. Because radio and even unrecognized recordings have or seem to have simultaneity, the author concludes it is \"a thin property\" that cannot ground theater's distinctiveness.",
+            "C": "The example concerns how such a recording is experienced, not any deception.",
+            "D": "Too extreme. Simultaneity is called \"thin,\" not worthless, and the author's preferred account still involves spectators being present \"in the room.\""
+          }
+        },
+        {
+          "id": "cars-p011-q5",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 3,
+          "stem": "Which of the following would the author most likely regard as closest to theater in the sense the passage values?",
+          "options": {
+            "A": "A filmed stage production screened to a full, responsive cinema audience.",
+            "B": "An improvised comedy show streamed in real time, in which viewers' messages shape the scenes as they unfold.",
+            "C": "A meticulously rehearsed museum installation that repeats identically every hour.",
+            "D": "A recording of a famous performance that preserves a celebrated onstage mishap."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The cinema audience is present and responsive, but it watches \"a fixed object\" that \"no viewer can affect.\"",
+            "B": "Correct. The outcome is unsettled and the spectators are \"among the conditions on which it depends,\" which is the feature the author identifies as essential.",
+            "C": "Identical repetition removes the possibility of \"things going otherwise.\"",
+            "D": "Preserving a mishap makes it part of a fixed document; the author also warns against \"romanticizing the mishap.\""
+          }
+        },
+        {
+          "id": "cars-p011-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 5,
+          "stem": "Suppose surveys found that viewers of stage broadcasts report stronger emotional engagement and better recall of a play than spectators who attended in person. What effect would this finding have on the author's argument?",
+          "options": {
+            "A": "It would refute the argument, since it shows that nothing of value is lost in a broadcast.",
+            "B": "It would strengthen the argument, since it confirms that broadcasts belong to a different genre from theater.",
+            "C": "It would challenge at most a secondary claim about sharpened attention, leaving the distinction between event and document intact.",
+            "D": "It would force the author to abandon the distinction between event and document, since that distinction depends entirely on audience engagement."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Too strong. The author already allows that a broadcast may be \"a finer artistic object\"; the central claim is that it is a different kind of thing, which engagement data do not address.",
+            "B": "Greater engagement says nothing about genre; the finding does not support the event-versus-document distinction.",
+            "C": "Correct. The data bear on the remark about attention \"sharpened\" in the room, but the main thesis—that a broadcast is a document no viewer can affect—rests on whether the outcome is open, not on reported engagement.",
+            "D": "The distinction rests on whether spectators can affect an unsettled outcome, not \"entirely on audience engagement\"; the finding cannot force its abandonment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p012",
+      "area": "HUM",
+      "discipline": "Popular Culture",
+      "title": "The Trouble with Spoilers",
+      "body": "Few conventions of contemporary popular culture are enforced as zealously as the prohibition on \"spoilers.\" Reviewers bury plot developments beneath warnings, friends negotiate elaborate protocols before discussing a series, and the premature revelation of an ending is treated less as a breach of manners than as a kind of theft. The intensity of the convention is itself revealing. It suggests that many audiences have come to regard a story as, above all, a sequence of withheld facts, and its value as the pleasure of receiving those facts in the intended order.\n\nThat conception is not wrong so much as impoverished. If the worth of a narrative lay chiefly in the uncertainty of its outcome, the most beloved stories would be the ones least often revisited, since a second encounter would offer only diminished returns. Yet the opposite is conspicuously true. Children demand the same bedtime story night after night and protest the smallest deviation; adults return to favorite novels and films for decades; entire traditions of performance—the retelling of myths whose endings every listener knew—flourished on the premise that the audience already knew what would happen. Whatever these audiences sought, it was not the resolution of uncertainty about events.\n\nWhat they sought, plausibly, was a different kind of engagement: attention to how an outcome is reached rather than whether it is reached. Knowing that a character will fall, one watches the fall assemble itself—the small misjudgments, the ignored warnings, the moments where things might have turned. Such knowledge does not abolish tension; it relocates it. The viewer who knows the ending experiences something closer to dread than to curiosity, and dread, as tragedians have long understood, is among narrative's most powerful effects.\n\nThe defender of the spoiler convention will object that this argument proves too much. Some works are built around a revelation—a hidden identity, an unreliable narrator unmasked—and the first encounter with such a work is genuinely unrepeatable. To spoil it is to deprive someone of an experience its maker deliberately engineered and that no later viewing can restore. This is fair, and I grant it. But two qualifications follow. First, works of this kind are a small subset of narrative, and a convention calibrated to them has been extended to cases where the stakes are trivial: the result of a sporting rivalry in a drama, or the eventual couple in a romantic comedy whose genre makes the answer nearly certain. Second, even the finest revelation-driven works tend to be prized precisely because they reward a second viewing, when the audience can watch the trick being performed and notice the clues it missed. The twist that survives knowledge of itself is the one we remember as art; the twist that does not is closer to a prank.\n\nNone of this is an argument for rudeness. Conventions of courtesy need not rest on sound aesthetic theories, and there is no reason to ruin a friend's evening to make a philosophical point. My concern is with what the convention teaches. An audience trained to experience stories as puzzles to be solved once, in the correct order, is being trained to consume them—to treat each work as exhausted the moment its secrets are out. The cost is not borne by the person who hears an ending too early. It is borne by a culture that comes to believe there was nothing else to hear.",
+      "questions": [
+        {
+          "id": "cars-p012-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "The primary purpose of the passage is to argue that:",
+          "options": {
+            "A": "the spoiler convention reflects a narrow view of narrative value that overlooks pleasures surviving knowledge of an ending.",
+            "B": "spoiler warnings are a form of rudeness that reviewers and audiences should abandon.",
+            "C": "works built around a surprise revelation are artistically inferior to works that contain none.",
+            "D": "suspense about how events will turn out is the most powerful effect narrative can produce."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author calls the outcome-centered conception \"impoverished\" and argues that attention to \"how an outcome is reached\" survives, and relocates, tension.",
+            "B": "The author says \"none of this is an argument for rudeness\" and accepts courtesy conventions; the concern is \"what the convention teaches.\"",
+            "C": "Distortion. The author grants that the best revelation-driven works are \"remember[ed] as art\"; only twists that fail on re-viewing resemble pranks.",
+            "D": "Reversed. The author singles out dread, not suspense about outcomes, as \"among narrative's most powerful effects.\""
+          }
+        },
+        {
+          "id": "cars-p012-q2",
+          "skill": "C2",
+          "type": "function of a claim",
+          "difficulty": 3,
+          "stem": "The author's reference to children who \"demand the same bedtime story night after night\" serves mainly to:",
+          "options": {
+            "A": "suggest that children's narrative tastes are more sophisticated than adults'.",
+            "B": "illustrate why the premature revelation of an ending feels like theft.",
+            "C": "provide evidence against the view that a story's value lies chiefly in the uncertainty of its outcome.",
+            "D": "show that only audiences unfamiliar with the spoiler convention enjoy repetition."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "No comparison of children's and adults' sophistication is made; adults are cited alongside children as re-readers.",
+            "B": "The example works against the spoiler convention rather than explaining the feeling of theft.",
+            "C": "Correct. It is one of several examples showing that beloved stories are often revisited, which would make no sense \"if the worth of a narrative lay chiefly in the uncertainty of its outcome.\"",
+            "D": "Out of scope. The passage says nothing about whether familiarity with the convention affects enjoyment of repetition."
+          }
+        },
+        {
+          "id": "cars-p012-q3",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 4,
+          "stem": "The author's contrast between \"the twist that survives knowledge of itself\" and a \"prank\" implies that:",
+          "options": {
+            "A": "works built around revelations should not be protected from spoilers.",
+            "B": "the artistic merit of a revelation depends partly on what the work offers once the revelation is known.",
+            "C": "pranks produce more intense pleasure on a first encounter than artistic twists do.",
+            "D": "every revelation-driven work rewards a second viewing as much as the first."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The author concedes that spoiling such a work deprives someone of an experience \"no later viewing can restore\"—a reason to protect them.",
+            "B": "Correct. A twist counts as art when it rewards re-viewing, when the audience can \"watch the trick being performed\"; one that does not is \"closer to a prank.\"",
+            "C": "The passage compares the two only in terms of what survives knowledge, not the intensity of first-encounter pleasure.",
+            "D": "Too extreme. The author says the finest such works \"tend to\" reward re-viewing, and implies some twists do not."
+          }
+        },
+        {
+          "id": "cars-p012-q4",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 3,
+          "stem": "Which of the following audience experiences best illustrates what the author means by tension being \"relocated\"?",
+          "options": {
+            "A": "A viewer skips to a series' final episode, learns the ending, and loses interest in the rest.",
+            "B": "Fans speculate online about which character will die in the next installment.",
+            "C": "A critic declines to describe any part of a film's plot in a published review.",
+            "D": "An audience at a play about a famous assassination grows uneasy as the victim ignores warnings."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "This illustrates the consumption the author laments—treating a work \"as exhausted the moment its secrets are out\"—not relocated tension.",
+            "B": "Speculation reflects curiosity about uncertain events, the kind of tension the author contrasts with dread.",
+            "C": "This concerns the spoiler convention itself, not the experience of a knowing audience.",
+            "D": "Correct. The audience knows the outcome yet feels \"something closer to dread than to curiosity\" while watching \"the ignored warnings\" assemble the fall."
+          }
+        },
+        {
+          "id": "cars-p012-q5",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 4,
+          "stem": "Suppose an experiment found that readers told a short story's ending in advance rated the story as enjoyable as, or more enjoyable than, readers who were not told. How would this finding relate to the passage?",
+          "options": {
+            "A": "It would be consistent with the author's view that knowing an outcome need not diminish engagement with a narrative.",
+            "B": "It would demonstrate, as the author argues, that revelation-driven works lose nothing when spoiled.",
+            "C": "It would show that the spoiler convention is merely a matter of courtesy rather than aesthetics.",
+            "D": "It would undermine the author's claim that dread is among narrative's most powerful effects."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author argues that knowledge of an ending \"does not abolish tension; it relocates it,\" so equal or greater enjoyment fits the argument.",
+            "B": "Misstates the author, who concedes that the first encounter with a revelation-driven work is \"genuinely unrepeatable\" and can be spoiled.",
+            "C": "The finding concerns enjoyment; it says nothing about whether the convention rests on courtesy or on an aesthetic theory.",
+            "D": "Enjoyment despite knowing the ending is compatible with dread as a source of engagement; nothing here weakens that claim."
+          }
+        },
+        {
+          "id": "cars-p012-q6",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 4,
+          "stem": "A reviewer wants to follow the author's reasoning. Which practice would the author most likely consider most appropriate?",
+          "options": {
+            "A": "Revealing the endings of all works reviewed, so as to retrain audiences away from treating stories as puzzles.",
+            "B": "Protecting the twist of a mystery built on a concealed identity, while freely revealing how a formulaic romantic comedy ends.",
+            "C": "Placing a spoiler warning before any mention of plot at all, whatever the genre or stakes of the work.",
+            "D": "Declining to review revelation-driven works at all, since any discussion of them risks spoiling them."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The author says \"there is no reason to ruin a friend's evening to make a philosophical point\"; the argument is not one \"for rudeness.\"",
+            "B": "Correct. The author grants protection to works whose first encounter is \"genuinely unrepeatable\" but objects to extending the convention to \"a romantic comedy whose genre makes the answer nearly certain.\"",
+            "C": "This is the over-extended convention the author criticizes as applied \"to cases where the stakes are trivial.\"",
+            "D": "Too extreme. The author values discussing how even revelation-driven works reward re-viewing; nothing suggests they should go unreviewed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p013",
+      "area": "SS",
+      "discipline": "Archaeology",
+      "title": "The Afterlife of Collapse",
+      "body": "Archaeology has a fondness for endings. The abandonment of a great city, the cessation of monumental building, the disappearance of an inscribed script—these are dramatic markers, easily dated and readily narrated as the \"collapse\" of a civilization. Popular accounts have embraced such narratives with enthusiasm, often recruiting them as warnings for the present: societies that exhaust their soils, overextend their armies, or ignore a changing climate are said to vanish as surely as their predecessors did.\n\nA growing number of researchers have challenged this framing, and their challenge begins with a question about evidence. The markers of collapse are, overwhelmingly, the markers of elites. Monumental architecture records the capacity of rulers to command labor; inscriptions record the concerns of a literate few; palace archives record the administration of tribute. When such things cease, what has demonstrably ended is a particular political order—a way of concentrating resources and recording authority. Whether the people who built the monuments, farmed the fields, and paid the tribute also ended is a separate question, and one the traditional markers are poorly suited to answer.\n\nWhen archaeologists have sought the evidence that could answer it—household refuse, field systems, small rural settlements, shifts in pottery made for everyday use—they have repeatedly found continuity where older narratives saw rupture. Populations dispersed from centers into the countryside; trade networks contracted and reorganized; building in stone gave way to building in perishable materials that leave fainter traces. To an excavator trained to look for temples, such a landscape appears empty. To one looking for farmsteads, it may appear busy. The \"dark age\" that follows a collapse is, in some cases, dark chiefly in the sense that it is harder to see.\n\nCritics of this revisionism raise an objection that should be taken seriously. Some transformations involved real catastrophe: skeletal remains testify to famine and violence, settlement counts fall precipitously, and specialized skills—literacy, certain metallurgical techniques—were lost for generations. To redescribe such episodes as \"reorganization\" risks a euphemism that sanitizes suffering in the name of methodological sophistication. If the old narratives flattered the present by casting it as wiser than vanished societies, the new ones may flatter the past by refusing to admit that people in it ever faced disaster.\n\nThe objection is right about the danger, but it mistakes what the revisionist argument requires. The claim is not that collapse never happened but that it cannot be inferred from the end of elite institutions alone. Where demographic decline is shown by evidence capable of showing it, the revisionist has no quarrel with calling it catastrophe. What the revisionist resists is the inference from vanished palaces to vanished peoples—and, equally, the assumption that the disappearance of a centralized order was necessarily a loss to those who lived beneath it. For a farmer relieved of tribute obligations, the end of a monumental age might have been experienced as anything but a fall.\n\nThe lesson for those who would read the past as a warning is not that societies are invulnerable. It is that \"society\" and \"state\" are not synonyms, and that a civilization measured by its monuments will always appear more fragile than the people who outlasted them. Archaeology's fondness for endings is, in the end, a fondness for one kind of evidence; correcting it requires not optimism about the past but a wider definition of what counts as having survived.",
+      "questions": [
+        {
+          "id": "cars-p013-q1",
+          "skill": "C1",
+          "type": "detail",
+          "difficulty": 2,
+          "stem": "According to the passage, which of the following kinds of evidence have archaeologists used to detect continuity after a supposed collapse?",
+          "options": {
+            "A": "Palace archives recording the administration of tribute",
+            "B": "Inscriptions reflecting the concerns of a literate few",
+            "C": "Skeletal remains showing signs of famine and violence",
+            "D": "Household refuse and pottery made for everyday use"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Palace archives are listed among the elite \"markers of collapse,\" not evidence of continuity.",
+            "B": "Inscriptions are likewise elite markers whose cessation signals the end of a political order.",
+            "C": "Skeletal evidence of famine is cited by the critics of revisionism as evidence of catastrophe.",
+            "D": "Correct. The third paragraph lists \"household refuse, field systems, small rural settlements, shifts in pottery made for everyday use\" as the evidence that revealed continuity."
+          }
+        },
+        {
+          "id": "cars-p013-q2",
+          "skill": "C1",
+          "type": "meaning in context",
+          "difficulty": 3,
+          "stem": "When the author says that a \"dark age\" may be \"dark chiefly in the sense that it is harder to see,\" the author most likely means that:",
+          "options": {
+            "A": "the period following a collapse was marked chiefly by violence and suffering.",
+            "B": "the apparent absence of activity may reflect the limits of the evidence sought rather than real decline.",
+            "C": "records from the period were deliberately destroyed by the rulers who came afterward.",
+            "D": "people of the period deliberately chose to abandon literacy and monumental building."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This is the critics' emphasis; the author's phrase points to a problem of visibility, not suffering.",
+            "B": "Correct. The sentence follows the observation that a landscape \"appears empty\" to an excavator looking for temples but \"may appear busy\" to one looking for farmsteads.",
+            "C": "No deliberate destruction is mentioned; the fainter traces come from \"perishable materials.\"",
+            "D": "The passage does not attribute the shift to deliberate choice; and the phrase concerns how visible the period is, not why changes occurred."
+          }
+        },
+        {
+          "id": "cars-p013-q3",
+          "skill": "C2",
+          "type": "evaluating evidence",
+          "difficulty": 4,
+          "stem": "Which of the following would the author most likely accept as adequate evidence that a particular collapse was a catastrophe for the general population?",
+          "options": {
+            "A": "The cessation of monumental building projects at the region's capital city",
+            "B": "The disappearance of the region's script from official inscriptions and monuments",
+            "C": "A sharp drop in rural settlement numbers alongside widespread skeletal signs of malnutrition",
+            "D": "A widespread shift from building in stone to building in perishable materials"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "This is an elite marker; the author denies that collapse can be \"inferred from the end of elite institutions alone.\"",
+            "B": "Also an elite marker, recording only \"the concerns of a literate few.\"",
+            "C": "Correct. This is evidence about ordinary people—\"evidence capable of showing\" demographic decline—and the author says that in such cases \"the revisionist has no quarrel with calling it catastrophe.\"",
+            "D": "The author treats this shift as part of reorganization and continuity that leaves \"fainter traces,\" not as proof of catastrophe."
+          }
+        },
+        {
+          "id": "cars-p013-q4",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 5,
+          "stem": "Suppose excavations near a city where palace construction ceased show that small rural settlements multiplied over the following century, but that average adult stature in rural burials declined markedly. How would the author most likely interpret these findings?",
+          "options": {
+            "A": "As grounds for describing the period as both a population dispersal and a time of real hardship",
+            "B": "As evidence that the end of the palace was experienced as relief, so that the decline in stature should be discounted",
+            "C": "As proof that the traditional collapse narrative was correct about this city all along",
+            "D": "As irrelevant to the question, since only elite markers can establish the timing of a collapse"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author accepts dispersal into the countryside as continuity and also accepts catastrophe \"where demographic decline is shown by evidence capable of showing it\"; skeletal evidence of hardship is such evidence, and the author warns against euphemisms that sanitize suffering.",
+            "B": "The author only speculates that a farmer \"might\" have experienced relief and agrees that critics are \"right about the danger\" of sanitizing suffering; discounting skeletal evidence would commit that error.",
+            "C": "Too strong. Multiplying rural settlements contradicts the inference of \"vanished peoples\" central to the traditional narrative.",
+            "D": "Reverses the author's view, which favors non-elite evidence such as settlements and burials precisely because elite markers are \"poorly suited\" to the question."
+          }
+        },
+        {
+          "id": "cars-p013-q5",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 3,
+          "stem": "Which of the following reasoning errors is most analogous to the one the author attributes to traditional collapse narratives?",
+          "options": {
+            "A": "Assuming that a drought caused a famine merely because the two occurred in the same decade",
+            "B": "Judging the conduct of a past society by the moral standards of the present day",
+            "C": "Treating one unusually well-preserved site as representative of an entire region",
+            "D": "Inferring that a region's people vanished because its central government dissolved, though its villages kept farming"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "This is a confusion of correlation and causation, not the inference from institutions to people.",
+            "B": "The passage mentions old narratives \"flatter[ing] the present,\" but its core criticism is the equation of state with society, not anachronistic moral judgment.",
+            "C": "A sampling error, but not the specific error of inferring the fate of a population from the fate of its rulers' institutions.",
+            "D": "Correct. This mirrors \"the inference from vanished palaces to vanished peoples\" and the author's point that \"'society' and 'state' are not synonyms.\""
+          }
+        },
+        {
+          "id": "cars-p013-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 4,
+          "stem": "A historian objects that because revisionist conclusions rely on faint evidence such as traces of perishable buildings, they are less reliable than the traditional narratives built on monuments and inscriptions. The author would most likely respond that:",
+          "options": {
+            "A": "the traditional evidence, however visible, cannot answer whether the general population persisted.",
+            "B": "faint evidence is more reliable than monumental evidence in every case.",
+            "C": "the traditional narrative should be preferred wherever monumental evidence is abundant.",
+            "D": "the reliability of evidence matters less than the lessons that collapse narratives offer the present."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The author argues that elite markers show only that \"a particular political order\" ended and are \"poorly suited to answer\" whether the people also ended.",
+            "B": "Too extreme. The author makes no general ranking; the point is that each kind of evidence answers different questions.",
+            "C": "Contradicts the author, for whom abundant monumental evidence still cannot establish the fate of non-elites.",
+            "D": "The author cares about what evidence can show and criticizes reading the past as a warning without it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cars-p014",
+      "area": "SS",
+      "discipline": "Studies of Diverse Cultures",
+      "title": "Staged for Visitors",
+      "body": "Among the reflexes of the conscientious traveler, few are as well established as suspicion of performances staged for tourists. The dance presented at a resort, the craft demonstration timed to the arrival of buses, the \"traditional\" ceremony shortened to fit an itinerary—all are routinely dismissed as inauthentic, commodified versions of a culture whose real life is presumed to go on elsewhere, out of sight. The suspicion has a respectable intellectual pedigree. Critics of mass tourism have long argued that when cultural practices are packaged for sale, their meaning drains away: what was once performed for the gods, the ancestors, or the community is now performed for whoever has paid, and the performers become employees reenacting a past they no longer inhabit.\n\nThere is truth in this account, but it rests on an assumption that deserves scrutiny: that a practice is authentic only when performed for its \"original\" audience and purpose, and that any alteration for outsiders is a corruption. Applied consistently, this standard would condemn nearly every living tradition, since traditions have always been adjusted for new audiences—for visiting dignitaries, rival villages, colonial administrators, missionaries, and a community's own children, each of whom required that something be explained, abbreviated, or emphasized. The idea of a pristine original, performed by people untouched by any gaze but their own, is less a historical fact than a projection of the visitor's longing.\n\nThe critique also tends to overlook what performers themselves do with the occasions tourism provides. In a number of communities studied by ethnographers, performances for visitors have become settings in which younger members learn songs and steps that their elders had ceased to teach, in which disputes about how a dance \"should\" be done are aired and settled, and in which a community articulates, for itself as much as for outsiders, what it takes its distinctiveness to be. A performance can be at once a commercial transaction and an act of self-definition; the presence of money does not by itself determine which aspect predominates. Performers, moreover, often keep a clear sense of which elements may be shown to visitors and which are reserved, so that the \"backstage\" the tourist suspects of hiding the real culture may be exactly where the community has chosen to keep it.\n\nNone of this means the critics are simply mistaken. Their argument is strongest where control over the performance lies outside the community—where tour operators dictate content, where performers are hired from elsewhere to impersonate a group, or where sacred practices are exhibited without the consent of those who hold them sacred. In such cases the language of commodification describes something real: a practice detached from the people whose practice it is and reshaped to the expectations of a market. The relevant question, however, is not whether a practice has been adapted for outsiders but who decides how it is adapted, and to what ends.\n\nFraming the matter this way shifts the burden of judgment. The tourist who withholds attention from a performance because it is \"staged\" imagines that refusal to be a form of respect. It may instead be a refusal to take seriously the decisions of people who have chosen to present themselves in a particular way—a respect directed toward an imagined culture at the expense of an actual one.",
+      "questions": [
+        {
+          "id": "cars-p014-q1",
+          "skill": "C1",
+          "type": "main idea",
+          "difficulty": 2,
+          "stem": "Which of the following best states the main point of the passage?",
+          "options": {
+            "A": "Performances staged for tourists are always authentic, because every tradition has been adapted for outsiders.",
+            "B": "Whether a performance for visitors is problematic depends less on its adaptation for outsiders than on who controls that adaptation.",
+            "C": "Mass tourism has drained the meaning from traditional practices by turning performers into employees.",
+            "D": "Tourists should seek out reserved ceremonies rather than performances staged for visitors."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Too extreme. The author says the critics' argument is \"strongest where control over the performance lies outside the community.\"",
+            "B": "Correct. The fourth paragraph states that \"the relevant question\" is \"not whether a practice has been adapted for outsiders but who decides how it is adapted, and to what ends.\"",
+            "C": "This is the critics' view, which the author says rests on an assumption that \"deserves scrutiny.\"",
+            "D": "Reversed. The author suggests reserved elements are kept back by the community's choice, which tourists should respect."
+          }
+        },
+        {
+          "id": "cars-p014-q2",
+          "skill": "C1",
+          "type": "detail",
+          "difficulty": 2,
+          "stem": "According to the passage, ethnographers have found that performances for visitors have served in some communities as occasions for:",
+          "options": {
+            "A": "elders to reveal sacred practices that were previously reserved.",
+            "B": "tour operators to resolve disputes about the correct form of a dance.",
+            "C": "younger members to learn songs and steps that elders had stopped teaching.",
+            "D": "communities to hire performers from elsewhere to supplement their numbers."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The passage says performers distinguish what may be shown from what \"are reserved\"; nothing suggests reserved practices are revealed.",
+            "B": "Disputes are \"aired and settled\" within the community, not by tour operators.",
+            "C": "Correct. The third paragraph says such performances are settings \"in which younger members learn songs and steps that their elders had ceased to teach.\"",
+            "D": "Hiring outside performers is one of the cases in which the author says the critics' argument is strongest, not an ethnographic finding about benefits."
+          }
+        },
+        {
+          "id": "cars-p014-q3",
+          "skill": "C2",
+          "type": "inference",
+          "difficulty": 3,
+          "stem": "The author suggests that the \"backstage\" a tourist suspects of hiding the real culture:",
+          "options": {
+            "A": "contains the only authentic version of the community's practices and beliefs.",
+            "B": "has largely disappeared as cultural practices are increasingly packaged for sale.",
+            "C": "is a fiction invented by tour operators to make their performances seem exclusive.",
+            "D": "may reflect the community's own choice about what to share, not a sign that the public performance is false."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "This is the tourist's presumption, which the author questions.",
+            "B": "The passage says performers \"keep a clear sense\" of what is reserved, so the backstage persists.",
+            "C": "Nothing in the passage attributes the backstage to tour operators.",
+            "D": "Correct. The backstage \"may be exactly where the community has chosen to keep it,\" so withholding elements is a decision, not a sign of fakery."
+          }
+        },
+        {
+          "id": "cars-p014-q4",
+          "skill": "C2",
+          "type": "evaluating evidence",
+          "difficulty": 3,
+          "stem": "The author's claim that the standard of a pristine original \"would condemn nearly every living tradition\" is supported mainly by:",
+          "options": {
+            "A": "the observation that traditions have long been adjusted for many kinds of audiences.",
+            "B": "data on how much revenue communities earn from tourist performances.",
+            "C": "testimony from tourists describing their longing for untouched cultures.",
+            "D": "examples of sacred practices exhibited without the consent of those who hold them sacred."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The claim is supported by the list of audiences—\"visiting dignitaries, rival villages, colonial administrators, missionaries, and a community's own children\"—for whom traditions were adapted.",
+            "B": "The passage presents no revenue data.",
+            "C": "\"The visitor's longing\" is the author's interpretation, not tourist testimony, and it explains the standard rather than supporting the claim about its consequences.",
+            "D": "These examples appear in the passage but support the critics' position where control lies outside the community."
+          }
+        },
+        {
+          "id": "cars-p014-q5",
+          "skill": "C3",
+          "type": "application",
+          "difficulty": 4,
+          "stem": "Which of the following would the author most likely regard as the clearest case of the kind of commodification the critics rightly condemn?",
+          "options": {
+            "A": "A village council shortens a dance for visitors and uses the proceeds to fund classes in the local language.",
+            "B": "Young performers change the colors of their costumes after a debate among elders about tradition.",
+            "C": "A hotel chain hires actors from another region to perform a community's harvest ceremony, scripting it from guidebook descriptions.",
+            "D": "A community performs a ceremony for visiting officials and explains its meaning in the officials' language."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The community controls the adaptation and directs it to its own ends—what the author treats as legitimate.",
+            "B": "This resembles the internal disputes about form that the author presents as self-definition.",
+            "C": "Correct. Control lies outside the community, and \"performers are hired from elsewhere to impersonate a group\"—the cases in which \"the language of commodification describes something real.\"",
+            "D": "Adapting a performance for visiting dignitaries is offered as an ordinary, long-standing feature of living traditions."
+          }
+        },
+        {
+          "id": "cars-p014-q6",
+          "skill": "C3",
+          "type": "new information",
+          "difficulty": 5,
+          "stem": "Suppose a study of one community finds that, after years of performing for tourists, its members came to regard the shortened tourist version of a dance as the correct form and now teach it to children as such—a change made by community members themselves. How does this finding bear on the author's argument?",
+          "options": {
+            "A": "It confirms the critics' claim that commodification drains meaning, a claim the author rejects in every case.",
+            "B": "It is compatible with the author's argument, whose test is who decides on an adaptation rather than whether a practice departs from an earlier form.",
+            "C": "It undermines the author's argument by showing that tourism can permanently change a tradition.",
+            "D": "It shows that the community has lost the distinction between what is shown and what is reserved, so the author would judge the dance inauthentic."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "The author does not reject the critics' claim in every case, granting that it is right where control lies outside the community; and here the change was the community's own.",
+            "B": "Correct. The author holds that traditions \"have always been adjusted\" and that the question is \"who decides how it is adapted\"; a change chosen by members themselves meets that test.",
+            "C": "The author already grants that traditions change for new audiences, so permanent change is no counterevidence.",
+            "D": "The finding concerns one dance's form, not whether members still reserve some elements; and the author does not tie authenticity to keeping an earlier form."
+          }
+        }
+      ]
+    }
+  ]
+}

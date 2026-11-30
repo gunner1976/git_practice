@@ -1,0 +1,883 @@
+{
+  "section": "PS",
+  "source": "original",
+  "passages": [
+    {
+      "id": "ps-p201",
+      "title": "Sleep and Overnight Memory Retention",
+      "body": "Researchers examined whether sleep after learning improves retention of two types of memory. Sixty-four healthy undergraduates aged 18–24 were recruited from a campus participant pool. Students who reported a sleep disorder, shift work, or use of sleep-affecting medication were excluded. Participants were randomly assigned to a sleep group or a wake group (n = 32 each).\n\nAll participants learned two tasks in a training session. In the word-pair task, they studied 40 pairs of unrelated nouns (e.g., candle–river), were then shown the first word of each pair, and tried to recall the second; training continued until each participant reached at least 60% correct. In the motor-sequence task, they repeatedly typed a five-digit sequence (4-1-3-2-4) on a keypad with the nondominant hand during 30-second trials, and typing speed was recorded.\n\nThe sleep group trained at 9:00 p.m., slept overnight in the laboratory while polysomnography (recordings of EEG, eye movements, and muscle activity) tracked sleep stages, and was retested at 9:00 a.m. The wake group trained at 9:00 a.m., went about normal daytime activities without napping (confirmed with wrist-worn activity monitors), and was retested at 9:00 p.m. Thus both groups had a 12-hour retention interval.\n\nTable 1 Mean performance at retest relative to training\n• Word pairs recalled (% of training score): sleep 96%, wake 81%\n• Motor-sequence speed (% change from end of training): sleep +18%, wake +3%\n\nBoth group differences were statistically significant (p < .01). Within the sleep group, minutes of slow-wave sleep correlated with word-pair retention (r = .52, p < .01), and the density of sleep spindles during stage N2 correlated with motor-sequence improvement (r = .47, p < .01). Minutes of REM sleep did not correlate significantly with either measure.",
+      "questions": [
+        {
+          "id": "ps-p201-q1",
+          "category": "6B",
+          "topic": "Memory",
+          "skill": "S1",
+          "difficulty": 3,
+          "stem": "The correlation between slow-wave sleep and word-pair retention is most consistent with the view that slow-wave sleep supports:",
+          "options": {
+            "A": "encoding of the word pairs into short-term memory",
+            "B": "consolidation of procedural memories, such as motor skills",
+            "C": "consolidation of declarative memories, as hippocampus-dependent traces are stabilized for long-term storage",
+            "D": "the formation of implicit memories through priming"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Encoding took place during the training session, before sleep began; slow-wave sleep occurred afterward, during the retention interval.",
+            "B": "The word-pair task tests declarative (explicit) memory, not procedural memory. In this study, motor-sequence gains were linked to N2 spindles, not slow-wave sleep.",
+            "C": "Correct. Recalling a paired associate is explicit, declarative memory, which depends on the hippocampus. Slow-wave sleep is thought to support consolidation, in which recently encoded hippocampal traces are replayed and stabilized in cortical long-term storage.",
+            "D": "Cued recall of word pairs requires conscious retrieval, so it is explicit memory. Priming is a form of implicit memory that does not require conscious recollection."
+          }
+        },
+        {
+          "id": "ps-p201-q2",
+          "category": "6B",
+          "topic": "Consciousness",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "The researchers wish to conclude that sleep after learning benefits memory retention in adults generally. Which feature of the study most limits this generalization?",
+          "options": {
+            "A": "All participants were young adults, and the amount of slow-wave sleep declines substantially with age.",
+            "B": "Participants were randomly assigned to groups rather than matched on memory ability.",
+            "C": "Both groups had the same 12-hour retention interval.",
+            "D": "Polysomnography was recorded only in the sleep group."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The sample was restricted to 18- to 24-year-olds. Because slow-wave sleep, the stage linked here to declarative retention, decreases markedly across adulthood, the size of the sleep benefit in older adults may differ. This limits external validity.",
+            "B": "Random assignment strengthens internal validity by distributing differences in memory ability across groups; it does not limit generalization to other populations.",
+            "C": "Equating the retention interval is a design strength that makes the groups comparable; it does not restrict the population to which results apply.",
+            "D": "Recording sleep only in the group that slept is necessary for the within-group correlations and does not bear on whether results generalize beyond the sample."
+          }
+        },
+        {
+          "id": "ps-p201-q3",
+          "category": "6B",
+          "topic": "Memory",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Which conclusion about the correlation between slow-wave sleep and word-pair retention (r = .52) is best supported?",
+          "options": {
+            "A": "Increasing a person's slow-wave sleep would produce a 52% improvement in word-pair retention.",
+            "B": "Minutes of slow-wave sleep explain about 52% of the variability in word-pair retention.",
+            "C": "Because the correlation is significant, slow-wave sleep caused the sleep group's advantage over the wake group.",
+            "D": "Minutes of slow-wave sleep account for roughly a quarter of the variability in retention among sleep-group participants."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "A correlation coefficient is not a percentage change, and a correlation alone cannot show that manipulating slow-wave sleep would change retention.",
+            "B": "The proportion of variance explained is r squared, not r. With r = .52, r squared is about .27.",
+            "C": "Statistical significance indicates that the association is unlikely to be due to chance, not that it is causal. Slow-wave sleep was measured, not manipulated, and a third variable could affect both.",
+            "D": "Correct. The coefficient of determination is r squared = .52 x .52, or about .27, so slow-wave sleep minutes account for roughly 27% of the variance in retention within the sleep group. This describes an association, not a demonstrated cause."
+          }
+        },
+        {
+          "id": "ps-p201-q4",
+          "category": "6B",
+          "topic": "Consciousness",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "If the sleep group's recordings were divided into the first and second halves of the night, the sleep most closely tied to word-pair retention would most likely appear:",
+          "options": {
+            "A": "mostly in the second half, accompanied by rapid eye movements and loss of muscle tone",
+            "B": "mostly in the first half, as high-amplitude, low-frequency delta waves",
+            "C": "mostly in the second half, as high-amplitude, low-frequency delta waves",
+            "D": "evenly across the night, as low-amplitude, high-frequency beta waves"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "This describes REM sleep, which does lengthen across the night, but REM minutes did not correlate with retention.",
+            "B": "Correct. Word-pair retention correlated with slow-wave (N3) sleep, which is marked by delta waves and is concentrated in the early sleep cycles, during the first half of the night.",
+            "C": "Delta waves do characterize slow-wave sleep, but slow-wave sleep is concentrated early in the night and declines in later cycles.",
+            "D": "Low-amplitude, high-frequency beta activity characterizes alert wakefulness and resembles REM sleep, not slow-wave sleep; it is also not evenly spread across sleep."
+          }
+        },
+        {
+          "id": "ps-p201-q5",
+          "category": "6B",
+          "topic": "Memory",
+          "skill": "S3",
+          "difficulty": 4,
+          "stem": "A critic suggests that the wake group performed worse because people are more fatigued at 9:00 p.m. than at 9:00 a.m., regardless of how long ago they learned. Which addition to the study would best test this concern?",
+          "options": {
+            "A": "Additional participants who train and are then tested after only 20 minutes, at either 9:00 a.m. or 9:00 p.m.",
+            "B": "A larger sample in the wake group, to increase statistical power",
+            "C": "A short nap for the wake group just before the evening retest",
+            "D": "More detailed activity monitoring of the wake group during the day"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. With a 20-minute interval, almost no forgetting or consolidation can occur, so any difference between morning and evening performance would reveal an effect of time of day alone. If evening and morning scores are similar, the fatigue explanation is weakened.",
+            "B": "More participants increase power to detect a difference but do nothing to separate the effect of sleep from the effect of testing time; the confound would remain.",
+            "C": "A nap would introduce sleep into the wake condition, adding a new confound rather than isolating time of day.",
+            "D": "Better activity monitoring confirms that participants did not nap but does not address whether evening testing itself lowers performance."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps-p202",
+      "title": "Cues and Nicotine Seeking",
+      "body": "Former smokers often report that cues associated with smoking, such as the sight of a lighter, trigger intense cravings. To study the neural basis of this effect, researchers trained 40 adult male rats to self-administer nicotine. Each rat had an intravenous catheter and was placed daily in a chamber containing two levers. A press on the active lever delivered a small intravenous dose of nicotine accompanied by a 5-second light-and-tone cue; presses on the inactive lever had no programmed consequences.\n\nThe study had three phases. In the training phase (14 daily 1-hour sessions), all rats acquired reliable pressing on the active lever. In the extinction phase (10 sessions), presses on either lever produced neither nicotine nor the cue. On the test day, presses on the active lever produced the light-and-tone cue but no nicotine. Ten minutes before the test session, rats were randomly assigned to receive a microinjection into the nucleus accumbens of either saline (n = 20) or a drug that blocks dopamine D1 receptors (n = 20). Lever presses were recorded automatically by computer. All procedures were approved by the university's animal care and use committee.\n\nTable 1 Mean lever presses per session (groups labeled by the treatment received on the test day)\n• Final training session, active lever: saline 44, antagonist 43\n• Final extinction session, active lever: saline 7, antagonist 8\n• Test session, active lever: saline 29, antagonist 11\n• Test session, inactive lever: saline 4, antagonist 4\n\nOn the test day, the group difference in active-lever pressing was statistically significant (p < .001), whereas the difference in inactive-lever pressing was not. In a separate session after the test, the two groups did not differ in general movement around the chamber after receiving the same injections.",
+      "questions": [
+        {
+          "id": "ps-p202-q1",
+          "category": "7C",
+          "topic": "Associative Learning",
+          "skill": "S1",
+          "difficulty": 3,
+          "stem": "On the test day, the light-and-tone cue most likely functioned as:",
+          "options": {
+            "A": "a primary reinforcer",
+            "B": "a conditioned (secondary) reinforcer",
+            "C": "an unconditioned stimulus",
+            "D": "a negative reinforcer"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Primary reinforcers, such as food, water, or drugs like nicotine, are reinforcing without prior learning. The light and tone had no such innate value.",
+            "B": "Correct. Through repeated pairing with nicotine during training, the neutral light and tone acquired reinforcing value of their own, so rats pressed to obtain the cue even when no nicotine followed. That is the definition of a conditioned, or secondary, reinforcer.",
+            "C": "An unconditioned stimulus elicits a response without learning. The cue's influence depended entirely on its earlier pairing with nicotine.",
+            "D": "Negative reinforcement strengthens behavior by removing an aversive stimulus. Pressing added the cue rather than removing anything unpleasant."
+          }
+        },
+        {
+          "id": "ps-p202-q2",
+          "category": "7A",
+          "topic": "Biological Bases of Behavior",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "The nucleus accumbens receives most of its dopaminergic input from neurons whose cell bodies lie in the:",
+          "options": {
+            "A": "ventral tegmental area",
+            "B": "substantia nigra",
+            "C": "raphe nuclei",
+            "D": "locus coeruleus"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. The mesolimbic pathway, central to reward and addiction, runs from dopamine neurons in the ventral tegmental area of the midbrain to the nucleus accumbens.",
+            "B": "Substantia nigra dopamine neurons project mainly to the dorsal striatum (the nigrostriatal pathway), which is involved in movement and degenerates in Parkinson's disease.",
+            "C": "The raphe nuclei are the main source of serotonin, not dopamine.",
+            "D": "The locus coeruleus is the main source of norepinephrine in the brain."
+          }
+        },
+        {
+          "id": "ps-p202-q3",
+          "category": "7C",
+          "topic": "Associative Learning",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "The inactive-lever data and the separate movement session primarily allow the researchers to rule out which alternative explanation?",
+          "options": {
+            "A": "The cue lost its association with nicotine during extinction.",
+            "B": "The two groups self-administered different amounts of nicotine during training.",
+            "C": "The saline injection itself increased lever pressing.",
+            "D": "The antagonist reduced active-lever pressing simply by impairing movement or general activity."
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Neither measure addresses whether the cue retained its association. The rise in saline rats' pressing from extinction to test actually suggests that it did.",
+            "B": "Comparable training was established by the final training session data, not by inactive-lever pressing or movement.",
+            "C": "Saline is the control condition; neither measure was designed to test whether saline raised pressing, and the saline group's inactive-lever pressing stayed low.",
+            "D": "Correct. If the antagonist simply suppressed motor activity, pressing on both levers and overall movement should have fallen. Because inactive-lever presses and general movement did not differ between groups, the antagonist's effect appears specific to cue-driven seeking."
+          }
+        },
+        {
+          "id": "ps-p202-q4",
+          "category": "7A",
+          "topic": "Biological Bases of Behavior",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Which conclusion is best supported by the results?",
+          "options": {
+            "A": "Dopamine D1 receptors in the nucleus accumbens are necessary for rats to learn to self-administer nicotine.",
+            "B": "The antagonist made extinction training more effective.",
+            "C": "D1 receptor signaling in the nucleus accumbens contributes to cue-triggered nicotine seeking after extinction.",
+            "D": "Nicotine-associated cues would trigger relapse in human former smokers to the same degree as in rats."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "The antagonist was given only on the test day, after learning was complete, so the study cannot address what is needed for acquisition.",
+            "B": "The antagonist was given after extinction ended, and the two groups pressed at similar rates in the final extinction session.",
+            "C": "Correct. Saline rats more than tripled their pressing when the cue was restored, whereas antagonist rats showed little increase, and the effect was not due to a general motor deficit. This supports a role for D1 signaling in the accumbens in cue-triggered seeking.",
+            "D": "Animal findings can inform hypotheses about humans, but the study provides no basis for claiming an equal effect size in people."
+          }
+        },
+        {
+          "id": "ps-p202-q5",
+          "category": "7C",
+          "topic": "Associative Learning",
+          "skill": "S2",
+          "difficulty": 4,
+          "stem": "During the extinction phase, the light-and-tone cue was never presented. Based on this feature of the design and the test-day results, which approach would most likely reduce cue-triggered craving in a person trying to quit smoking?",
+          "options": {
+            "A": "Smoking only in the presence of a few specific cues, to narrow the range of triggers",
+            "B": "Repeated exposure to smoking-related cues, such as lighters, without smoking",
+            "C": "Avoiding all smoking-related cues for the first several weeks of abstinence",
+            "D": "Gradually reducing the nicotine content of cigarettes while continuing to smoke"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Continuing to pair particular cues with nicotine would maintain or strengthen those cue–drug associations.",
+            "B": "Correct. Because the cue was absent during extinction, its association with nicotine was never weakened, and it later reinstated seeking. Presenting the cues repeatedly without the drug (cue exposure) allows that specific association to be extinguished.",
+            "C": "Avoidance parallels the extinction phase in which the cue was withheld: the cue's association remains intact and can trigger craving when the cue is eventually encountered.",
+            "D": "Each cigarette still pairs smoking cues with some nicotine, so the cue–drug association continues to be reinforced."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps-p203",
+      "title": "A Request for Help in a Chat Room",
+      "body": "Researchers examined helping behavior in an online setting. Participants were 240 adults recruited through an online research platform for a study described as \"group problem-solving by chat.\" Each participant joined a chat room that appeared to include other participants; in fact, every other member was scripted by the researchers. Participants were randomly assigned to one of six conditions formed by crossing two factors. Bystanders: apart from the participant and one scripted member (the \"target\"), the room appeared to contain 0, 2, or 6 other members. Message type: the target's request for help was either addressed to the room in general or began with the participant's username.\n\nAbout 10 minutes into the task, the target posted: \"[Anyone / participant's username], I'm feeling really dizzy and my chest hurts, and I'm home alone. Can someone help?\" Participants could respond by typing in the chat or by clicking a button labeled \"Alert the research team,\" which only they could see. Participants could not see whether others had clicked the button, and no other member posted after the target's message. The main measure was whether the participant responded in either way within 3 minutes.\n\nTable 1 Percentage of participants responding within 3 minutes (n = 40 per condition)\n• 0 other bystanders: general message 85%, named message 88%\n• 2 other bystanders: general message 58%, named message 84%\n• 6 other bystanders: general message 35%, named message 81%\n\nThe bystanders × message type interaction was statistically significant (p < .01). On a post-session questionnaire, ratings of how serious the situation had seemed did not differ across conditions (overall mean 6.0 on a 1–7 scale). At the end of the session, participants were told that the other members had been scripted, given the reason for the deception, and offered the chance to withdraw their data. The study was approved by an institutional review board.",
+      "questions": [
+        {
+          "id": "ps-p203-q1",
+          "category": "7B",
+          "topic": "How the Presence of Others Affects Individual Behavior",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "The results in the general-message condition illustrate:",
+          "options": {
+            "A": "social loafing",
+            "B": "group polarization",
+            "C": "deindividuation",
+            "D": "the bystander effect"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Social loafing is reduced effort on a collective task when individual contributions cannot be identified. Responding to the target was an individual decision, not a pooled group effort.",
+            "B": "Group polarization is the strengthening of members' initial leanings after group discussion; no discussion of the emergency took place.",
+            "C": "Deindividuation is a loss of self-awareness and restraint in anonymous groups, typically producing impulsive or antinormative behavior rather than a failure to help.",
+            "D": "Correct. When the request was general, the likelihood of helping fell as the number of other apparent bystanders rose, from 85% with none to 35% with six. This is the bystander effect."
+          }
+        },
+        {
+          "id": "ps-p203-q2",
+          "category": "7B",
+          "topic": "How the Presence of Others Affects Individual Behavior",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "Which statement best evaluates the ethics of this study?",
+          "options": {
+            "A": "Because the study involved deception, no institutional review board could properly have approved it.",
+            "B": "Informed consent was unnecessary because the study was conducted online.",
+            "C": "Deception can be acceptable when risk is minimal, the question cannot feasibly be studied without it, and participants are debriefed afterward.",
+            "D": "Debriefing was unnecessary because no participant was physically harmed."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Ethical guidelines permit deception under specific conditions; it is not automatically prohibited, and review boards routinely approve such studies.",
+            "B": "Informed consent is required regardless of whether a study is conducted online or in person.",
+            "C": "Correct. Revealing the scripted emergency in advance would have made the study impossible. Deception is ethically permissible when it is justified by the research question, poses minimal risk, and is followed by debriefing, as occurred here along with the option to withdraw data.",
+            "D": "Debriefing is required after deception to correct false beliefs and address possible distress, such as worry about the target, even without physical harm."
+          }
+        },
+        {
+          "id": "ps-p203-q3",
+          "category": "7B",
+          "topic": "How the Presence of Others Affects Individual Behavior",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Which statement best describes the significant interaction?",
+          "options": {
+            "A": "The decline in helping as the number of bystanders increased was much larger for general messages than for named messages.",
+            "B": "Naming the participant increased helping by about the same amount at every number of bystanders.",
+            "C": "The number of bystanders affected helping, but message type had no effect.",
+            "D": "Message type and number of bystanders were correlated with each other rather than manipulated."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. With general messages, helping fell 50 percentage points (85% to 35%) across bystander conditions; with named messages, it fell only 7 points (88% to 81%). The effect of one variable depended on the level of the other, which defines an interaction.",
+            "B": "The benefit of naming was 3 points with no bystanders but 46 points with six bystanders. Equal effects would indicate no interaction.",
+            "C": "Message type made a large difference whenever other bystanders were present.",
+            "D": "Both variables were experimentally manipulated through random assignment; an interaction describes how manipulated variables combine, not a correlation between them."
+          }
+        },
+        {
+          "id": "ps-p203-q4",
+          "category": "7B",
+          "topic": "How the Presence of Others Affects Individual Behavior",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "Using scripted chat members rather than real participants primarily strengthened the study's:",
+          "options": {
+            "A": "external validity, because the chat closely resembled real online interactions",
+            "B": "internal validity, because every participant in a given condition encountered identical events",
+            "C": "test–retest reliability, because each participant was measured twice",
+            "D": "sampling, because it produced a random sample of internet users"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Scripting, if anything, makes the situation less natural; it does not mainly serve to increase similarity to real-world settings.",
+            "B": "Correct. Scripting held constant the target's words, timing, and the other members' silence, so differences between conditions can be attributed to the manipulated variables rather than to unplanned variation in what other people did.",
+            "C": "Each participant encountered the emergency once; no repeated measurement occurred.",
+            "D": "Participants were volunteers from one research platform, a convenience sample; scripting has no bearing on how participants were sampled."
+          }
+        },
+        {
+          "id": "ps-p203-q5",
+          "category": "8C",
+          "topic": "Social Behavior",
+          "skill": "S2",
+          "difficulty": 4,
+          "stem": "According to Latané and Darley's decision model of bystander intervention, the effect of naming the participant, considered together with the seriousness ratings, suggests that additional bystanders reduced helping mainly at which step?",
+          "options": {
+            "A": "Noticing the event",
+            "B": "Interpreting the event as an emergency",
+            "C": "Knowing how to help",
+            "D": "Assuming personal responsibility"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Every participant received the same message in the same chat window, and naming restored helping almost completely, which points to a step beyond simply noticing.",
+            "B": "Seriousness ratings did not differ across conditions, so participants with more bystanders did not interpret the situation as less of an emergency.",
+            "C": "All participants had the same simple options, typing a reply or clicking the alert button, so knowledge of how to help did not vary across conditions.",
+            "D": "Correct. Being addressed by name singles a person out as responsible. Naming eliminated most of the bystander effect while perceived seriousness stayed constant, consistent with diffusion of responsibility at the step of assuming personal responsibility."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps-p204",
+      "title": "Job Grade and Heart Disease",
+      "body": "Sociologists studying the link between social class and health followed employees of a large city government for 10 years. At baseline, 5,800 employees aged 35–55 with no diagnosed heart disease completed questionnaires and a health examination; 73% of those invited took part. Employees were classified into four job grades by salary and responsibility, from grade 1 (senior administrators) to grade 4 (clerical and maintenance staff). All employees were enrolled in the same employer-sponsored health plan, with identical coverage and copayments and access to the same clinics.\n\nBaseline measures included smoking status, body mass index (BMI), blood pressure, and a questionnaire measure of job control, defined as the degree to which workers could make decisions about how and when to do their work. Job control declined steadily from grade 1 to grade 4. Over the follow-up period, new diagnoses of coronary heart disease (CHD) were identified from medical records. By the end of the study, 9% of participants had been lost to follow-up, mostly because they left city employment; losses were highest in grade 4 (14%) and lowest in grade 1 (5%).\n\nTable 1 New CHD diagnoses per 1,000 employees over 10 years\n• Grade 1: 28\n• Grade 2: 39\n• Grade 3: 52\n• Grade 4: 71\n\nThe researchers then compared grade 4 with grade 1 using relative risk (RR), the ratio of CHD incidence in grade 4 to that in grade 1, in three statistical models:\n• Model 1 (unadjusted): RR = 2.5\n• Model 2 (adjusted for smoking, BMI, and blood pressure): RR = 1.9\n• Model 3 (Model 2 plus job control): RR = 1.4\n\nAll three relative risks were statistically significant (p < .05).",
+      "questions": [
+        {
+          "id": "ps-p204-q1",
+          "category": "10A",
+          "topic": "Health Disparities",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "The pattern in Table 1 is best described as:",
+          "options": {
+            "A": "a socioeconomic gradient in health, with risk rising at each step down the occupational hierarchy",
+            "B": "a threshold effect, in which only employees in the lowest grade have elevated risk",
+            "C": "intragenerational mobility",
+            "D": "social reproduction"
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. CHD incidence rises steadily from grade 1 to grade 4, so even grade 2 employees, who are well off by most standards, have higher risk than grade 1. A graded relationship across the whole hierarchy is the social gradient in health.",
+            "B": "Grades 2 and 3 also have higher incidence than grade 1, so the elevation is not confined to the lowest grade.",
+            "C": "Intragenerational mobility is a change in an individual's social position within his or her own lifetime; the table compares health across positions, not movement between them.",
+            "D": "Social reproduction is the transmission of class position from one generation to the next; the study did not examine parents or children."
+          }
+        },
+        {
+          "id": "ps-p204-q2",
+          "category": "10A",
+          "topic": "Healthcare Disparities",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "The fact that all employees had identical health plans is most important because it:",
+          "options": {
+            "A": "shows that the grade differences in CHD are genetic in origin",
+            "B": "guarantees that employees in every grade used medical care equally",
+            "C": "makes it unlikely that differences in insurance coverage explain the grade differences in CHD",
+            "D": "removes the need to adjust for smoking, BMI, and blood pressure"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Ruling out one explanation does not establish a genetic cause, and the study did not measure genetic factors.",
+            "B": "Identical coverage equalizes formal access, but employees may still differ in use of care because of time, knowledge, or other barriers.",
+            "C": "Correct. Because coverage, costs, and clinics were the same for everyone, unequal insurance access, a common source of healthcare disparities, cannot easily account for the gradient. This points toward other social determinants of health.",
+            "D": "Behavioral and physiological risk factors vary by grade regardless of insurance, as the drop in RR from Model 1 to Model 2 shows, so adjustment remains necessary."
+          }
+        },
+        {
+          "id": "ps-p204-q3",
+          "category": "10A",
+          "topic": "Social Class",
+          "skill": "S4",
+          "difficulty": 4,
+          "stem": "Which conclusion is best supported by the three relative-risk models?",
+          "options": {
+            "A": "Job control explains all of the excess CHD risk in grade 4.",
+            "B": "Smoking, BMI, blood pressure, and job control together account for much, but not all, of grade 4's excess risk.",
+            "C": "Smoking, BMI, and blood pressure are unrelated to job grade.",
+            "D": "Model 3 demonstrates that raising grade 4 employees' job control would lower their CHD risk to that of grade 1 employees."
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Even after adjustment for job control, grade 4 had a significant RR of 1.4, so some excess risk remains unexplained.",
+            "B": "Correct. The excess risk falls from 1.5 (RR 2.5) to 0.9 after adjusting for risk factors and to 0.4 after adding job control, roughly a three-quarter reduction. Because RR remains significantly above 1, other factors also contribute.",
+            "C": "Adjusting for these factors reduced the RR from 2.5 to 1.9, which could occur only if they differ by job grade and relate to CHD.",
+            "D": "Statistical adjustment in observational data cannot show what would happen if job control were changed, and even Model 3 leaves a significant residual difference."
+          }
+        },
+        {
+          "id": "ps-p204-q4",
+          "category": "10A",
+          "topic": "Health Disparities",
+          "skill": "S3",
+          "difficulty": 4,
+          "stem": "Suppose that employees who left city employment were disproportionately in poor health. Given the pattern of loss to follow-up, the study would most likely:",
+          "options": {
+            "A": "overestimate the difference in CHD incidence between grade 4 and grade 1",
+            "B": "have reduced reliability in classifying job grade",
+            "C": "be unaffected, because overall loss to follow-up was below 10%",
+            "D": "underestimate the difference in CHD incidence between grade 4 and grade 1"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Losing sicker people removes cases that would have been counted. Because more were lost from grade 4, grade 4's incidence would be biased downward, shrinking rather than inflating the gap.",
+            "B": "Job grade was assigned at baseline from salary and responsibility; attrition affects who is observed later, not how consistently grade was measured.",
+            "C": "Attrition can bias results even when overall loss is small if it differs between groups and is related to the outcome, as assumed here.",
+            "D": "Correct. This is attrition bias. If those who left were more likely to develop CHD, their diagnoses would be missed. Because losses were nearly three times as high in grade 4 as in grade 1, more cases would be missed in grade 4, making the observed gradient smaller than the true one."
+          }
+        },
+        {
+          "id": "ps-p204-q5",
+          "category": "9A",
+          "topic": "Theoretical Approaches",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "A sociologist argues that low job control in the lower grades reflects managers' power to dictate the conditions of subordinates' work, and that this unequal distribution of power produces unequal health. This argument most closely reflects:",
+          "options": {
+            "A": "functionalism",
+            "B": "symbolic interactionism",
+            "C": "conflict theory",
+            "D": "social exchange theory"
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Functionalism would emphasize how a stratified job structure contributes to the stability of the organization or society, not how power differences harm subordinates.",
+            "B": "Symbolic interactionism focuses on the meanings people construct in face-to-face interaction, not on structural inequalities in power.",
+            "C": "Correct. Conflict theory views society as shaped by competition over scarce resources and power, with dominant groups imposing conditions that disadvantage others. Linking managerial power to workers' poorer health fits this approach.",
+            "D": "Social exchange theory explains interaction as an exchange of rewards and costs between individuals; it does not center on structural power producing group-level inequality."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps-p205",
+      "title": "Parenting Style and Adolescent Identity",
+      "body": "Developmental researchers examined whether parenting style in early adolescence predicts later identity development. They recruited 612 fourteen-year-olds from eight public middle schools in one metropolitan area; parents gave written consent and adolescents gave assent. At age 14, adolescents completed a questionnaire rating two dimensions of their parents' behavior: responsiveness (warmth and support) and demandingness (rules and supervision). Using median splits on the two dimensions, each family was classified as authoritative (high responsiveness, high demandingness), authoritarian (low responsiveness, high demandingness), permissive (high responsiveness, low demandingness), or uninvolved (low on both).\n\nAt age 16, participants reported whether they had spent time job shadowing or volunteering in a field they hoped to enter as adults.\n\nAt age 18, 540 of the original participants (88%) completed a structured interview about their occupational, religious, and political commitments. Trained interviewers who were unaware of the parenting classifications assigned each participant to one of Marcia's four identity statuses, based on whether the participant had explored alternatives and whether he or she had made firm commitments.\n\nTable 1 Identity status at age 18 by parenting style at age 14 (% of each parenting group)\n• Authoritative (n = 190): achievement 41%, moratorium 30%, foreclosure 16%, diffusion 13%\n• Authoritarian (n = 128): achievement 22%, moratorium 14%, foreclosure 45%, diffusion 19%\n• Permissive (n = 112): achievement 25%, moratorium 33%, foreclosure 12%, diffusion 30%\n• Uninvolved (n = 110): achievement 15%, moratorium 20%, foreclosure 10%, diffusion 55%\n\nThe association between parenting style and identity status was statistically significant (chi-square test, p < .001). Participants who had job shadowed or volunteered at age 16 were more likely than others to be classified as identity achieved at 18 (38% vs. 24%, p < .01).",
+      "questions": [
+        {
+          "id": "ps-p205-q1",
+          "category": "8A",
+          "topic": "Formation of Identity",
+          "skill": "S1",
+          "difficulty": 2,
+          "stem": "An 18-year-old participant plans to take over the family accounting firm, as her parents have always expected, and says she has never seriously considered any other career. In Marcia's framework, she would be classified in:",
+          "options": {
+            "A": "identity achievement",
+            "B": "identity foreclosure",
+            "C": "identity moratorium",
+            "D": "identity diffusion"
+          },
+          "answer": "B",
+          "explanations": {
+            "A": "Identity achievement requires both a period of exploring alternatives and a commitment; she has committed without exploring.",
+            "B": "Correct. Foreclosure is commitment without exploration, often to goals and values adopted from parents or other authorities. She has a firm plan but never considered alternatives.",
+            "C": "Moratorium is active exploration without a firm commitment yet; she is committed and has not explored.",
+            "D": "Diffusion involves neither exploration nor commitment; she has a firm commitment."
+          }
+        },
+        {
+          "id": "ps-p205-q2",
+          "category": "8A",
+          "topic": "Formation of Identity",
+          "skill": "S3",
+          "difficulty": 3,
+          "stem": "Which choice best describes the design of this study?",
+          "options": {
+            "A": "A cross-sectional study, because adolescents of different ages were compared at a single time",
+            "B": "An experiment, because adolescents were placed in parenting-style groups",
+            "C": "A retrospective study, because 18-year-olds recalled their parents' behavior at age 14",
+            "D": "A prospective longitudinal study that is correlational"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "The same individuals were followed from age 14 to age 18; a cross-sectional study would compare different people of different ages at one time.",
+            "B": "Families were classified according to existing parenting behavior, not randomly assigned to parenting styles, so no variable was manipulated.",
+            "C": "Parenting was rated at age 14, before identity was assessed, not recalled later.",
+            "D": "Correct. One cohort was measured repeatedly over four years, with the predictor assessed before the outcome (prospective, longitudinal), and parenting style was measured rather than manipulated (correlational)."
+          }
+        },
+        {
+          "id": "ps-p205-q3",
+          "category": "8A",
+          "topic": "Formation of Identity",
+          "skill": "S4",
+          "difficulty": 3,
+          "stem": "Which statement is best supported by Table 1?",
+          "options": {
+            "A": "Authoritative parenting causes adolescents to reach identity achievement.",
+            "B": "Most adolescents with authoritative parents were identity achieved at age 18.",
+            "C": "Foreclosure was more than twice as common among adolescents with authoritarian parents as in any other parenting group.",
+            "D": "Diffusion was more common among adolescents with permissive parents than among those with uninvolved parents."
+          },
+          "answer": "C",
+          "explanations": {
+            "A": "Parenting style was not manipulated, so a significant association cannot establish causation.",
+            "B": "Only 41% of the authoritative group was identity achieved, which is a plurality but not a majority.",
+            "C": "Correct. Foreclosure was 45% in the authoritarian group versus 16%, 12%, and 10% in the other groups; 45% is more than twice the next-highest value of 16%.",
+            "D": "Diffusion was 30% in the permissive group and 55% in the uninvolved group, the reverse of the statement."
+          }
+        },
+        {
+          "id": "ps-p205-q4",
+          "category": "8A",
+          "topic": "Formation of Identity",
+          "skill": "S3",
+          "difficulty": 4,
+          "stem": "Which alternative explanation poses the greatest challenge to the claim that parenting style shapes identity development?",
+          "options": {
+            "A": "Adolescents' temperaments may both elicit particular parenting behaviors and independently affect how much they explore identity options.",
+            "B": "Interviewers may have known the parenting classifications when they assigned identity statuses.",
+            "C": "Parenting style was measured before identity status was assessed.",
+            "D": "The sample may have been too small for the chi-square test to detect an association."
+          },
+          "answer": "A",
+          "explanations": {
+            "A": "Correct. Because parenting was not manipulated, a characteristic of the child, such as temperament, could act as a third variable that influences both how parents behave and how the adolescent approaches identity, producing the association without parenting causing identity status.",
+            "B": "The passage states that interviewers were unaware of the parenting classifications, which guards against this form of experimenter bias.",
+            "C": "Measuring the predictor first establishes temporal precedence, which strengthens rather than weakens a causal interpretation.",
+            "D": "The association was statistically significant, so the sample was large enough to detect it."
+          }
+        },
+        {
+          "id": "ps-p205-q5",
+          "category": "7B",
+          "topic": "Socialization",
+          "skill": "S2",
+          "difficulty": 3,
+          "stem": "Job shadowing or volunteering at age 16 in a field one hopes to enter is best described as:",
+          "options": {
+            "A": "primary socialization",
+            "B": "resocialization",
+            "C": "role exit",
+            "D": "anticipatory socialization"
+          },
+          "answer": "D",
+          "explanations": {
+            "A": "Primary socialization is the early learning of basic norms and values, mainly within the family during childhood.",
+            "B": "Resocialization involves discarding old norms and behaviors and adopting new ones, often in intensive settings such as the military or prison.",
+            "C": "Role exit is the process of disengaging from a role that has been central to one's identity, such as leaving a career; these adolescents were preparing to enter roles.",
+            "D": "Correct. Anticipatory socialization is learning the norms, values, and behaviors of a role or group one expects to join in the future, such as by observing professionals in a desired field."
+          }
+        }
+      ]
+    }
+  ],
+  "discretes": [
+    {
+      "id": "ps-d201",
+      "category": "6A",
+      "topic": "Sensory Processing",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "After a colleague misses a small tumor, a radiologist decides to report a possible tumor whenever a scan shows even a faint irregularity. Her ability to distinguish true irregularities from noise is unchanged. According to signal detection theory, this change will most likely:",
+      "options": {
+        "A": "increase hits and decrease false alarms",
+        "B": "decrease both hits and false alarms",
+        "C": "increase both hits and false alarms",
+        "D": "increase her sensitivity (d′)"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Improving hits while reducing false alarms requires greater sensitivity, which the stem states is unchanged.",
+        "B": "Fewer hits and fewer false alarms result from a more conservative criterion, the opposite of her new strategy.",
+        "C": "Correct. She has adopted a more liberal response criterion (bias). Saying \"yes\" more often catches more true tumors (hits) but also labels more normal scans as abnormal (false alarms).",
+        "D": "Sensitivity reflects how well signal can be discriminated from noise; the stem says this did not change. Only her decision criterion shifted."
+      }
+    },
+    {
+      "id": "ps-d202",
+      "category": "6A",
+      "topic": "Perception",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "After losing sight in one eye, a man has more difficulty judging the distance of a ball thrown toward him. Which depth cue is no longer available to him?",
+      "options": {
+        "A": "Retinal disparity",
+        "B": "Relative size",
+        "C": "Linear perspective",
+        "D": "Motion parallax"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Retinal (binocular) disparity is the slight difference between the images on the two retinas, which the brain uses to judge depth. It requires two functioning eyes.",
+        "B": "Relative size is a monocular cue; the man can still judge that a smaller-appearing object of known size is farther away.",
+        "C": "Linear perspective, the apparent convergence of parallel lines with distance, is a monocular cue available with one eye.",
+        "D": "Motion parallax, in which nearer objects appear to move faster across the visual field than distant ones as the observer moves, is a monocular cue."
+      }
+    },
+    {
+      "id": "ps-d203",
+      "category": "6B",
+      "topic": "Memory",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "Participants hear a list of 15 unrelated words and then count backward by threes for 30 seconds before attempting free recall. Compared with recall immediately after the list, this procedure would most likely:",
+      "options": {
+        "A": "eliminate both the primacy and recency effects",
+        "B": "eliminate the primacy effect but preserve the recency effect",
+        "C": "strengthen the recency effect, because the final items were rehearsed least",
+        "D": "eliminate the recency effect but leave the primacy effect largely intact"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Early items benefit from extra rehearsal that transfers them to long-term memory, so a 30-second distraction does not erase the primacy effect.",
+        "B": "This reverses the pattern. The recency effect, not the primacy effect, depends on items still being held in short-term memory.",
+        "C": "Final items are recalled well immediately because they remain in short-term memory, not because of rehearsal; the distractor task displaces them, weakening recency.",
+        "D": "Correct. The last items are recalled well at once because they are still in short-term memory. Counting backward prevents rehearsal and displaces them, abolishing recency, whereas early items, rehearsed into long-term memory, remain well recalled."
+      }
+    },
+    {
+      "id": "ps-d204",
+      "category": "6B",
+      "topic": "Cognition",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "Told only that a randomly chosen man from a town is quiet, wears glasses, and enjoys poetry, most people judge him more likely to be a classics professor than a truck driver, even though truck drivers in the town vastly outnumber classics professors. This judgment best reflects:",
+      "options": {
+        "A": "the availability heuristic",
+        "B": "the representativeness heuristic",
+        "C": "confirmation bias",
+        "D": "functional fixedness"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The availability heuristic judges likelihood by how easily examples come to mind, such as overestimating rare events that receive heavy media coverage. Here the judgment rests on resemblance to a prototype.",
+        "B": "Correct. People judge category membership by how closely the description matches their prototype of a classics professor, neglecting the base rates that make truck driver far more probable.",
+        "C": "Confirmation bias is the tendency to seek or favor information that supports an existing belief; no prior belief is being tested here.",
+        "D": "Functional fixedness is the inability to see uses for an object beyond its usual function, a barrier to problem solving."
+      }
+    },
+    {
+      "id": "ps-d205",
+      "category": "6C",
+      "topic": "Emotion",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "People with high spinal cord injuries, who receive greatly reduced sensory feedback from much of the body, nonetheless report experiencing intense emotions. This finding most directly challenges which theory?",
+      "options": {
+        "A": "The James–Lange theory",
+        "B": "The Cannon–Bard theory",
+        "C": "Lazarus's cognitive appraisal theory",
+        "D": "The facial feedback hypothesis"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. The James–Lange theory holds that emotion is the perception of one's bodily responses, so greatly reduced bodily feedback should greatly weaken emotional experience.",
+        "B": "The Cannon–Bard theory proposes that emotional experience and physiological arousal occur simultaneously and independently, so intact emotion with reduced bodily feedback is consistent with it.",
+        "C": "Lazarus emphasized that cognitive appraisal of a situation generates emotion, which does not require feedback from the body below the neck.",
+        "D": "Facial feedback travels through cranial nerves, which a spinal cord injury does not interrupt, so the finding does not directly test this hypothesis."
+      }
+    },
+    {
+      "id": "ps-d206",
+      "category": "7A",
+      "topic": "Psychological Disorders",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "High doses of amphetamine, which increase synaptic dopamine, can produce hallucinations and paranoid delusions in people with no psychiatric history, and drugs that block D2 dopamine receptors reduce such symptoms. These observations best support:",
+      "options": {
+        "A": "the monoamine hypothesis of depression",
+        "B": "a role for reduced GABA activity in anxiety disorders",
+        "C": "the dopamine hypothesis of schizophrenia",
+        "D": "a role for loss of acetylcholine neurons in Alzheimer's disease"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The monoamine hypothesis attributes depression to deficient serotonin and norepinephrine activity; the symptoms described are psychotic, not depressive.",
+        "B": "Reduced GABA inhibition is linked to anxiety, and benzodiazepines enhance GABA; neither hallucinations nor dopamine blockade is involved.",
+        "C": "Correct. The hypothesis proposes that excess dopamine activity, particularly at D2 receptors, underlies positive symptoms of schizophrenia such as hallucinations and delusions. Psychosis produced by dopamine-increasing drugs and relieved by D2 antagonists (antipsychotics) supports it.",
+        "D": "Alzheimer's disease involves memory loss associated with degeneration of cholinergic neurons, not dopamine-driven hallucinations."
+      }
+    },
+    {
+      "id": "ps-d207",
+      "category": "7A",
+      "topic": "Motivation",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "After finishing a large dinner and feeling full, a man orders dessert because the dessert cart looks so appealing. His behavior is best explained by:",
+      "options": {
+        "A": "drive-reduction theory",
+        "B": "incentive theory",
+        "C": "arousal theory",
+        "D": "Maslow's hierarchy of needs"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Drive-reduction theory explains behavior as reducing an internal state of tension caused by a physiological need; he is already full, so no hunger drive is being reduced.",
+        "B": "Correct. Incentive theory holds that behavior is pulled by external rewards. The attractive dessert motivates eating in the absence of a physiological need.",
+        "C": "Arousal theory proposes that people seek an optimal level of arousal, which does not account for eating an appealing food when full.",
+        "D": "Maslow's hierarchy ranks needs from physiological to self-actualization; ordering dessert when full does not serve an unmet need in the hierarchy."
+      }
+    },
+    {
+      "id": "ps-d208",
+      "category": "7C",
+      "topic": "Associative Learning",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "Several hours after eating shrimp for the first time, a woman develops a stomach virus and vomits. Afterward, the smell of shrimp makes her nauseated, even though she knows the virus caused her illness. This case is notable for learning theory mainly because:",
+      "options": {
+        "A": "the shrimp acted as an unconditioned stimulus",
+        "B": "the nausea was acquired through operant reinforcement",
+        "C": "the nausea generalized to all foods she had eaten that day",
+        "D": "a strong association formed after a single pairing despite a delay of hours, consistent with biological preparedness"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The shrimp was originally neutral and became a conditioned stimulus; the illness was the unconditioned stimulus that naturally produced nausea.",
+        "B": "No behavior was reinforced or punished; an involuntary response became linked to a stimulus, which is classical conditioning.",
+        "C": "The stem describes nausea at the smell of shrimp only; stimulus generalization is not described.",
+        "D": "Correct. Conditioned taste aversion typically develops after one pairing and with long delays between food and illness, unlike most classical conditioning, which requires closely timed, repeated pairings. Garcia's work explained this as an evolved readiness to link tastes with illness."
+      }
+    },
+    {
+      "id": "ps-d209",
+      "category": "7C",
+      "topic": "Theories of Attitude and Behavior Change",
+      "skill": "S1",
+      "difficulty": 3,
+      "stem": "A woman begins jogging, and her success makes her more confident that she can exercise regularly. Her confidence leads her to join a running club, whose members and weekly schedule in turn lead her to run more often, further raising her confidence. In Bandura's social cognitive theory, the way her beliefs, behavior, and surroundings each influence the others is called:",
+      "options": {
+        "A": "reciprocal determinism",
+        "B": "self-efficacy",
+        "C": "vicarious reinforcement",
+        "D": "the central route to persuasion"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Reciprocal determinism is Bandura's principle that personal factors, behavior, and the environment continuously influence one another.",
+        "B": "Self-efficacy, a person's belief in her ability to succeed, describes her growing confidence, which is only one element of the mutual influence described.",
+        "C": "Vicarious reinforcement is learning from observing the consequences of others' behavior; she is responding to her own experience.",
+        "D": "The central route to persuasion belongs to the elaboration likelihood model and describes attitude change through careful evaluation of a message's arguments; no persuasive message is involved."
+      }
+    },
+    {
+      "id": "ps-d210",
+      "category": "8A",
+      "topic": "Formation of Identity",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A 5-year-old cannot finish a jigsaw puzzle on her own but succeeds when her older brother suggests finding the edge pieces first and points out matching colors. As her skill improves, he offers fewer hints. The range of tasks she can complete only with such guidance is best described as:",
+      "options": {
+        "A": "Piaget's preoperational stage",
+        "B": "Erikson's stage of initiative versus guilt",
+        "C": "Vygotsky's zone of proximal development",
+        "D": "Kohlberg's preconventional level"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Piaget's preoperational stage describes the general cognitive abilities of children aged about 2 to 7, not the gap between what a child can do alone and with help.",
+        "B": "Erikson's initiative versus guilt stage concerns preschoolers' sense of purpose in planning activities, not guided problem solving.",
+        "C": "Correct. Vygotsky defined the zone of proximal development as the difference between what a child can do independently and what she can do with help from a more skilled partner. The brother's gradually withdrawn hints illustrate scaffolding.",
+        "D": "Kohlberg's preconventional level describes moral reasoning based on punishment and reward, not cognitive skill acquisition."
+      }
+    },
+    {
+      "id": "ps-d211",
+      "category": "8B",
+      "topic": "Attributing Behavior to Persons or Situations",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "Nearly everyone in an audience laughs at a particular comedian. Maya rarely laughs at other comedians, but she laughs at this comedian every time she sees him perform. According to Kelley's covariation model, observers will most likely attribute Maya's laughter to:",
+      "options": {
+        "A": "Maya's disposition, because consistency is high",
+        "B": "the comedian, because consensus, distinctiveness, and consistency are all high",
+        "C": "Maya's disposition, because distinctiveness is low",
+        "D": "chance circumstances, because consistency is low"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "High consistency alone does not indicate a dispositional cause; combined with high consensus and high distinctiveness, it points to the stimulus.",
+        "B": "Correct. Others also laugh (high consensus), Maya laughs at this comedian but not others (high distinctiveness), and she laughs every time (high consistency). This combination leads to an external attribution to the comedian.",
+        "C": "Distinctiveness is high, not low, because Maya's laughter is specific to this comedian.",
+        "D": "Consistency is high, because she laughs at every performance."
+      }
+    },
+    {
+      "id": "ps-d212",
+      "category": "8B",
+      "topic": "Processes Related to Stereotypes",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "A coach is told, incorrectly, that several new players were rated as exceptionally talented at tryouts. He gives them more playing time and more feedback, and by the end of the season they outperform teammates of similar initial skill. This outcome best illustrates:",
+      "options": {
+        "A": "stereotype threat",
+        "B": "the halo effect",
+        "C": "the just-world hypothesis",
+        "D": "a self-fulfilling prophecy"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Stereotype threat is impaired performance caused by anxiety about confirming a negative stereotype about one's group; the players were not under such threat.",
+        "B": "The halo effect is the tendency to infer other positive traits from one favorable impression. It describes the perceiver's judgments, whereas the key feature here is that the expectation changed the players' actual performance.",
+        "C": "The just-world hypothesis is the belief that people get what they deserve, which can lead to blaming victims; it does not involve expectations changing others' behavior.",
+        "D": "Correct. A false expectation led the coach to treat the players differently, and that treatment produced the expected outcome. This is a self-fulfilling prophecy, similar to the Pygmalion effect in classrooms."
+      }
+    },
+    {
+      "id": "ps-d213",
+      "category": "9A",
+      "topic": "Theoretical Approaches",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "Universities are established to provide higher education and conduct research. Sociologists observe that universities also bring young adults together in ways that lead to romantic partnerships and professional networks that shape their later lives. From a functionalist perspective, partner selection and network formation are best described as:",
+      "options": {
+        "A": "latent functions",
+        "B": "manifest functions",
+        "C": "dysfunctions",
+        "D": "the hidden curriculum"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct. Latent functions are unintended, often unrecognized, consequences of a social institution. Forming partnerships and networks is a byproduct, not the stated purpose, of universities.",
+        "B": "Manifest functions are the intended and openly recognized purposes of an institution, such as education and research here.",
+        "C": "Dysfunctions are consequences that disrupt social stability or harm members; forming partnerships and networks is not portrayed as harmful.",
+        "D": "The hidden curriculum refers to the norms and values, such as punctuality and obedience, that schools teach implicitly. Meeting partners and building networks is not a lesson being transmitted."
+      }
+    },
+    {
+      "id": "ps-d214",
+      "category": "9B",
+      "topic": "Demographic Shifts and Social Change",
+      "skill": "S2",
+      "difficulty": 4,
+      "stem": "A country's total fertility rate falls to replacement level (about 2.1 births per woman) and stays there, while mortality and migration remain stable. Nevertheless, its population continues to grow for several decades. The most likely explanation is that:",
+      "options": {
+        "A": "the country is in the first stage of the demographic transition",
+        "B": "a large share of the population is young and entering childbearing ages",
+        "C": "replacement-level fertility produces exponential growth",
+        "D": "net emigration exceeds immigration"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Stage 1 is characterized by high birth and death rates and little population growth, not replacement-level fertility.",
+        "B": "Correct. This is population momentum. When past high fertility has produced large younger cohorts, the number of births stays high as those cohorts reach childbearing age, even though each woman averages only about two children. Growth continues until the age structure evens out.",
+        "C": "Replacement-level fertility leads, in the long run, to a stable population, not exponential growth.",
+        "D": "Net emigration would reduce population, and the stem states that migration is stable."
+      }
+    },
+    {
+      "id": "ps-d215",
+      "category": "10A",
+      "topic": "Social Class",
+      "skill": "S2",
+      "difficulty": 3,
+      "stem": "Children of professional parents often arrive at school already familiar with the vocabulary, books, and conversational styles that teachers expect and reward. Bourdieu would describe this advantage as:",
+      "options": {
+        "A": "social capital",
+        "B": "economic capital",
+        "C": "cultural capital",
+        "D": "meritocracy"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Social capital consists of the resources available through social networks and relationships, such as a family friend who provides a job referral.",
+        "B": "Economic capital is money and material wealth; the advantage described is knowledge and style, not financial resources.",
+        "C": "Correct. Cultural capital refers to the knowledge, tastes, language, and dispositions, often acquired at home, that are valued by dominant institutions such as schools. It helps reproduce class advantage across generations.",
+        "D": "Meritocracy is a system in which rewards are based on individual ability and effort. Inherited cultural advantages are often cited as a challenge to the idea that schooling is purely meritocratic."
+      }
+    }
+  ]
+}
