@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { section, N_CLASS, classId, TISSUE_CLASSES } from './materials';
+import { section, N_CLASS, classId, TISSUE_CLASSES, SECTION_VS, SECTION_VS_PARS } from './materials';
 
 /**
  * Solid cut surfaces for the section plane.
@@ -8,33 +8,44 @@ import { section, N_CLASS, classId, TISSUE_CLASSES } from './materials';
  * The organ meshes are hollow shells. Along a view ray, a closed shell is cut by the plane exactly when the
  * ray leaves it more often than it enters it behind the plane, so:
  *
- *  1. Count pass: draw every face behind the plane with additive blending, +1 for back faces and -1 for front
- *     faces, into one channel per tissue group (skin / membranes / soft tissue / bone and vessels). A positive
- *     count means the ray is inside that group at the plane. Structures that merely lie behind the cut cancel.
- *  2. Cap pass: draw only back faces of groups whose count is positive, moved onto the plane (gl_FragDepth),
- *     writing the organ's tissue class, hash and in-plane fibre direction. Higher groups win, so the skin
- *     (which encloses everything) only shows where no organ claims the pixel: that remainder is the
- *     subcutaneous fat and loose connective tissue the source model does not have.
- *  3. Distance passes: an exact two-pass Euclidean distance (within a window) from each cap pixel to the
+ *  1. Count pass: draw every organ face behind the plane with additive blending, +1 for back faces and -1 for
+ *     front faces, into one channel per tissue group (soft tissue / bone, vessels and nerves). A positive count
+ *     means the ray is inside that group at the plane. Structures that merely lie behind the cut cancel.
+ *     Skin pass: the body interior is decided from the nearest outer-skin faces behind the plane instead (see
+ *     the constructor), which is robust against the skin's many patches and the odd mis-sorted triangle.
+ *  2. Cap pass: draw only back faces of groups the ray is inside, moved onto the plane (gl_FragDepth), writing
+ *     the organ's tissue class, hash and in-plane fibre direction. Higher groups win, so the skin (which
+ *     encloses everything) only shows where no organ claims the pixel: that remainder is the subcutaneous fat
+ *     and loose connective tissue the source model does not have.
+ *  3. Clean-up: small enclosed holes and hairlines in the cap ids are filled, then stray slivers are dropped.
+ *  4. Distance passes: an exact two-pass Euclidean distance (within a window) from each cap pixel to the
  *     nearest pixel of a different organ, and to the nearest pixel outside the body.
- *  4. Composite: shade the plane procedurally per tissue from the plane coordinates and those distances
+ *  5. Composite: shade the plane procedurally per tissue from the plane coordinates and those distances
  *     (cortical shell / spongy bone / marrow, fascicles along or across the fibre, skin / fat lobules /
- *     connective tissue, vessel wall and lumen, grey and white matter, ...), lit by the scene's key light.
+ *     connective tissue, vessel wall and lumen, grey and white matter, kidney cortex and pyramids, ...), lit by
+ *     the scene's key light. Tissue left whole in a dissection hides the cap wherever it stands proud of it.
+ *
+ * Organs flagged as open sheets, fascia and hair are clipped by the plane but never counted or capped.
  *
  * It runs after ambient occlusion, which cannot see the caps.
  */
 
-/** Tissue groups for the inside/outside count; a higher group wins the pixel. */
+/** Tissue groups (0 = skin / body interior, 2 = soft tissue, 3 = bone, vessels, nerves); a higher group wins the pixel.
+ *  Fascia (membranes, sacs, envelopes) is clipped but never counted or capped: its meshes are thin sheets or leaky
+ *  sacs for which "inside" has no reliable meaning, and a cut membrane is a hairline anyway. */
 const GROUP: Record<string, number> = {
   skin: 0, fascia: 1,
-  muscle: 2, tendon: 2, ligament: 2, heart: 2, organ: 2, lung: 2, mucosa: 2, liver: 2, gland: 2, brain: 2, eye: 2,
+  muscle: 2, tendon: 2, ligament: 2, heart: 2, organ: 2, lung: 2, mucosa: 2, liver: 2, gland: 2, brain: 2, eye: 2, kidney: 2,
   bone: 3, cartilage: 3, tooth: 3, artery: 3, vein: 3, nerve: 3,
 };
 /** Classes whose adjacent pieces merge into one cut region (no boundary between two lobes of the same tissue). */
 const MERGE = new Set(['skin', 'fascia', 'brain', 'lung', 'liver']);
 
 const prioTable = new Float32Array(N_CLASS), mergeTable = new Float32Array(N_CLASS);
-TISSUE_CLASSES.forEach((c, i) => { prioTable[i + 1] = c === 'skin_in' ? 9 : (GROUP[c] ?? 2); mergeTable[i + 1] = MERGE.has(c) ? 1 : 0; });   // 9 = never counted, never capped
+TISSUE_CLASSES.forEach((c, i) => { prioTable[i + 1] = c === 'skin_in' || c === 'hair' || c === 'fascia' ? 9 : (GROUP[c] ?? 2); mergeTable[i + 1] = MERGE.has(c) ? 1 : 0; });   // 9 = never counted, never capped
+
+/** "No face here" in the skin pass, and the thickness of the skin layer (outer to inner wall) it tolerates, in metres. */
+const FAR = new THREE.Color(1000, 1000, 1000), SKIN_LAYER = '0.010';
 
 const FSQ_VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 const TAPS = 24;
@@ -45,8 +56,11 @@ export class SectionCapPass extends Pass {
   private camera: THREE.PerspectiveCamera;
   private countRT: THREE.WebGLRenderTarget;
   private countMaterial: THREE.ShaderMaterial;
+  private skinRT: THREE.WebGLRenderTarget;
+  private skinMaterial: THREE.ShaderMaterial;
   private capRT: THREE.WebGLRenderTarget;
   private capClosedRT: THREE.WebGLRenderTarget;
+  private capCleanRT: THREE.WebGLRenderTarget;
   private closeMaterial: THREE.ShaderMaterial;
   private hRT: THREE.WebGLRenderTarget;
   private vRT: THREE.WebGLRenderTarget;
@@ -63,7 +77,7 @@ export class SectionCapPass extends Pass {
   focus = new THREE.Vector3();
   /** depth of the lit scene, so tissue left whole in front of the plane hides the cut behind it */
   sceneDepth: THREE.DepthTexture | null = null;
-  /** 0 normal, 1 tissue class colours, 2 inside/outside counts */
+  /** 0 normal, 1 tissue class colours, 2 inside/outside counts (skin, soft, hard), 3 unlit, 4 distances, 5 fascia count */
   debug = 0;
 
   constructor(scene: THREE.Scene, camera: THREE.PerspectiveCamera, width: number, height: number) {
@@ -75,48 +89,101 @@ export class SectionCapPass extends Pass {
     this.capRT = new THREE.WebGLRenderTarget(width, height, { ...opts, depthBuffer: true });
 
     // +1 leaving a shell, -1 entering it, per tissue group; no depth test
+    // The body interior (the skin group) is decided differently: by the NEAREST outer-skin faces behind the plane.
+    // The pass keeps, per pixel, the distance to the nearest face seen from the front (r) and from behind (g),
+    // with MIN blending. If the nearest face is seen from behind, the ray leaves the body there, so the plane
+    // point is inside. A front face just before it (within the thickness of the skin layer) is ignored: that is
+    // an inner-wall triangle mis-sorted as outer. Counting every skin face along the ray instead would let one
+    // mis-sorted triangle in an arm punch a hole in the torso.
+    this.skinRT = new THREE.WebGLRenderTarget(width, height, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, type: THREE.HalfFloatType, depthBuffer: false });
+    this.skinMaterial = new THREE.ShaderMaterial({
+      side: THREE.DoubleSide, depthTest: false, depthWrite: false,
+      blending: THREE.CustomBlending, blendEquation: THREE.MinEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+      blendEquationAlpha: THREE.MinEquation, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor,
+      uniforms: { uPlane: section.uPlane, uCut: section.uCut, uClipPlane: section.uPlane, uClipOn: section.uOn },
+      vertexShader: `attribute vec2 organ; varying vec3 vWorld; varying vec2 vOrgan; ${SECTION_VS_PARS}
+        void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWorld = wp.xyz; vOrgan = organ; ${SECTION_VS} gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `uniform vec4 uPlane; varying vec3 vWorld; varying vec2 vOrgan; varying float vCut; varying float vOpen;
+        void main(){
+          float raw = vOrgan.x * 255.0;
+          if (abs(raw - ${id('skin')}) > 0.02 || abs(vCut - 1.0) > 0.5 || vOpen > 0.5) discard;   // the outer wall of the skin only
+          float behind = uPlane.w - dot(vWorld, uPlane.xyz);                 // metres behind the plane
+          if (behind < 0.0) discard;
+          gl_FragColor = gl_FrontFacing ? vec4(behind, 1000.0, 1000.0, 1000.0) : vec4(1000.0, behind, 1000.0, 1000.0);
+        }`,
+    });
     this.countMaterial = new THREE.ShaderMaterial({
       side: THREE.DoubleSide, depthTest: false, depthWrite: false,
       blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
       blendEquationAlpha: THREE.AddEquation, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor,
-      uniforms: { uPlane: section.uPlane, uGroup: { value: prioTable }, uCut: section.uCut },
-      vertexShader: `attribute vec2 organ; varying vec3 vWorld; varying vec2 vOrgan;
-        void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWorld = wp.xyz; vOrgan = organ; gl_Position = projectionMatrix * viewMatrix * wp; }`,
-      fragmentShader: `uniform vec4 uPlane; uniform float uGroup[${N_CLASS}], uCut[${N_CLASS}]; varying vec3 vWorld; varying vec2 vOrgan;
+      uniforms: { uPlane: section.uPlane, uGroup: { value: prioTable }, uCut: section.uCut, uClipPlane: section.uPlane, uClipOn: section.uOn },
+      vertexShader: `attribute vec2 organ; varying vec3 vWorld; varying vec2 vOrgan; ${SECTION_VS_PARS}
+        void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWorld = wp.xyz; vOrgan = organ; ${SECTION_VS} gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `uniform vec4 uPlane; uniform float uGroup[${N_CLASS}]; varying vec3 vWorld; varying vec2 vOrgan; varying float vCut; varying float vOpen;
         void main(){
           float raw = vOrgan.x * 255.0, cls = floor(raw + 0.5);
           if (cls < 0.5 || abs(raw - cls) > 0.02) discard;                    // not tissue, or a rim triangle between two classes
           if (dot(vWorld, uPlane.xyz) - uPlane.w > 0.0) discard;
-          float g = 2.0, cut = 1.0;
-          for (int i = 0; i < ${N_CLASS}; i++) if (float(i) == cls) { g = uGroup[i]; cut = uCut[i]; }
-          if (cut < 0.5) discard;                                            // left whole: not part of the cut
+          if (abs(vCut - 1.0) > 0.5 || vOpen > 0.5) discard;                 // left whole, removed whole, or an open sheet: not part of the cut
+          float g = 2.0;
+          for (int i = 0; i < ${N_CLASS}; i++) if (float(i) == cls) g = uGroup[i];
+          if (g > 3.5) discard;
           float s = gl_FrontFacing ? -1.0 : 1.0;
-          gl_FragColor = vec4(g == 0.0 ? s : 0.0, g == 1.0 ? s : 0.0, g == 2.0 ? s : 0.0, g == 3.0 ? s : 0.0);
+          if (g < 0.5) discard;                                              // the skin group has its own pass
+          gl_FragColor = vec4(0.0, g == 1.0 ? s : 0.0, g == 2.0 ? s : 0.0, g == 3.0 ? s : 0.0);
         }`,
     });
     this.capClosedRT = new THREE.WebGLRenderTarget(width, height, { ...opts, depthBuffer: false });
+    this.capCleanRT = new THREE.WebGLRenderTarget(width, height, { ...opts, depthBuffer: false });
     this.hRT = new THREE.WebGLRenderTarget(width, height, { ...opts, depthBuffer: false });
-    // hairline cracks between adjacent skin patches and single-pixel misses would read as "outside the body":
-    // a hole with cut tissue on both sides within a few pixels takes its neighbour's tissue
+    // clean-up of the cap ids in two steps (uMode 0, then 1): small enclosed holes and hairlines are filled, then
+    // stray slivers of body fill are dropped. One step would undo the other: a sliver test sees the unfilled holes.
     this.closeMaterial = new THREE.ShaderMaterial({
-      uniforms: { tCap: { value: null }, uTexel: { value: new THREE.Vector2() } },
+      uniforms: { tCap: { value: null }, uTexel: { value: new THREE.Vector2() }, uMode: { value: 0 } },
       vertexShader: FSQ_VS,
-      fragmentShader: `uniform sampler2D tCap; uniform vec2 uTexel; varying vec2 vUv;
+      fragmentShader: `uniform sampler2D tCap; uniform vec2 uTexel; uniform int uMode; varying vec2 vUv;
+        vec2 axis(int a){ return a == 0 ? vec2(1.0, 0.0) : a == 1 ? vec2(0.0, 1.0) : a == 2 ? vec2(0.7071, 0.7071) : vec2(0.7071, -0.7071); }
         void main(){
           vec4 c0 = texture2D(tCap, vUv);
-          if (c0.r > 0.0) { gl_FragColor = c0; return; }
-          vec4 fill = vec4(0.0);
+          if (c0.r > 0.0) {
+            // body fill thinner than a few pixels is a stray sliver from a mis-sorted skin triangle: drop it
+            if (uMode == 1 && abs(c0.r * 255.0 - ${id('skin')}) < 0.5) {
+              for (int a = 0; a < 4; a++) {
+                vec2 d = axis(a); bool p = false, n = false;
+                for (int i = 1; i <= 4; i++) {
+                  if (texture2D(tCap, vUv + d * uTexel * float(i)).r == 0.0) p = true;
+                  if (texture2D(tCap, vUv - d * uTexel * float(i)).r == 0.0) n = true;
+                }
+                if (p && n) { gl_FragColor = vec4(0.0); return; }
+              }
+            }
+            gl_FragColor = c0; return;
+          }
+          if (uMode == 1) { gl_FragColor = vec4(0.0); return; }
+          // a hole enclosed by cut tissue on every side takes its neighbour's tissue (a gap between two limbs is
+          // open along its length and stays open)
+          vec4 fill = vec4(0.0); int enclosed = 0;
           for (int a = 0; a < 4; a++) {
-            vec2 d = a == 0 ? vec2(1.0, 0.0) : a == 1 ? vec2(0.0, 1.0) : a == 2 ? vec2(0.7071, 0.7071) : vec2(0.7071, -0.7071);
-            vec4 p = vec4(0.0), n = vec4(0.0);
-            for (int i = 1; i <= 4; i++) {
+            vec2 d = axis(a); vec4 p = vec4(0.0), n = vec4(0.0);
+            for (int i = 1; i <= 10; i++) {
               vec4 cp = texture2D(tCap, vUv + d * uTexel * float(i)), cn = texture2D(tCap, vUv - d * uTexel * float(i));
               if (p.r == 0.0 && cp.r > 0.0) p = cp;
               if (n.r == 0.0 && cn.r > 0.0) n = cn;
             }
-            if (p.r > 0.0 && n.r > 0.0) fill = p;
+            if (p.r > 0.0 && n.r > 0.0) { enclosed++; fill = p; }
           }
-          gl_FragColor = fill;
+          // ... and so does a hairline (the seam where the left and right skin patches meet on the midline)
+          int tight = 0; vec4 tfill = vec4(0.0);
+          for (int a = 0; a < 4; a++) {
+            vec2 d = axis(a); vec4 p = vec4(0.0), n = vec4(0.0);
+            for (int i = 1; i <= 2; i++) {
+              vec4 cp = texture2D(tCap, vUv + d * uTexel * float(i)), cn = texture2D(tCap, vUv - d * uTexel * float(i));
+              if (p.r == 0.0 && cp.r > 0.0) p = cp;
+              if (n.r == 0.0 && cn.r > 0.0) n = cn;
+            }
+            if (p.r > 0.0 && n.r > 0.0) { tight++; tfill = p; }
+          }
+          gl_FragColor = enclosed == 4 ? fill : (tight >= 3 ? tfill : vec4(0.0));
         }`,
     });
     this.vRT = new THREE.WebGLRenderTarget(width, height, { ...opts, depthBuffer: false });
@@ -126,18 +193,18 @@ export class SectionCapPass extends Pass {
       uniforms: {
         uPlane: section.uPlane, uNear: { value: 0.02 }, uFar: { value: 20 },
         uB1: { value: new THREE.Vector3() }, uB2: { value: new THREE.Vector3() },
-        uPrio: { value: prioTable }, uMerge: { value: mergeTable }, uCut: section.uCut,
-        tCount: { value: null }, uRes: { value: new THREE.Vector2(width, height) },
+        uPrio: { value: prioTable }, uMerge: { value: mergeTable }, uCut: section.uCut, uClipPlane: section.uPlane, uClipOn: section.uOn,
+        tCount: { value: null }, tSkin: { value: null }, uRes: { value: new THREE.Vector2(width, height) },
       },
-      vertexShader: `attribute vec2 organ; varying vec3 vWorld; varying vec3 vFiber; varying vec2 vOrgan;
-        void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWorld = wp.xyz; vOrgan = organ;
+      vertexShader: `attribute vec2 organ; varying vec3 vWorld; varying vec3 vFiber; varying vec2 vOrgan; ${SECTION_VS_PARS}
+        void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWorld = wp.xyz; vOrgan = organ; ${SECTION_VS}
           #ifdef USE_COLOR_ALPHA
             vFiber = color.rgb * 2.0 - 1.0;
           #else
             vFiber = vec3(0.0, 1.0, 0.0);
           #endif
           gl_Position = projectionMatrix * viewMatrix * wp; }`,
-      fragmentShader: `uniform vec4 uPlane; uniform float uNear, uFar; uniform vec3 uB1, uB2; uniform float uPrio[${N_CLASS}], uMerge[${N_CLASS}], uCut[${N_CLASS}]; uniform sampler2D tCount; uniform vec2 uRes;
+      fragmentShader: `uniform vec4 uPlane; uniform float uNear, uFar; uniform vec3 uB1, uB2; uniform float uPrio[${N_CLASS}], uMerge[${N_CLASS}]; uniform sampler2D tCount, tSkin; varying float vCut; varying float vOpen; uniform vec2 uRes;
         varying vec3 vWorld; varying vec3 vFiber; varying vec2 vOrgan;
         void main(){
           float raw = vOrgan.x * 255.0, cls = floor(raw + 0.5);
@@ -150,12 +217,14 @@ export class SectionCapPass extends Pass {
           if (denom > -1e-5) discard;
           vec3 P = cameraPosition - rd * (camSide / denom);
           float eyeP = -(viewMatrix * vec4(P, 1.0)).z, eyeF = -(viewMatrix * vec4(vWorld, 1.0)).z;
-          float prio = 2.0, merge = 0.0, cut = 1.0;
-          for (int i = 0; i < ${N_CLASS}; i++) if (float(i) == cls) { prio = uPrio[i]; merge = uMerge[i]; cut = uCut[i]; }
-          if (cut < 0.5) discard;
+          if (abs(vCut - 1.0) > 0.5 || vOpen > 0.5) discard;
+          float prio = 2.0, merge = 0.0;
+          for (int i = 0; i < ${N_CLASS}; i++) if (float(i) == cls) { prio = uPrio[i]; merge = uMerge[i]; }
           // only groups the ray is actually inside at the plane
           vec4 cnt = texture2D(tCount, gl_FragCoord.xy / uRes);
-          float inside = prio == 0.0 ? cnt.r : prio == 1.0 ? cnt.g : prio == 2.0 ? cnt.b : cnt.a;
+          vec2 sk = texture2D(tSkin, gl_FragCoord.xy / uRes).rg;             // nearest outer skin face: seen from the front, from behind
+          float body = (sk.g < 500.0 && sk.g < sk.r + ${SKIN_LAYER}) ? 1.0 : 0.0;
+          float inside = prio == 0.0 ? body : prio == 1.0 ? cnt.g : prio == 2.0 ? cnt.b : cnt.a;
           if (prio > 3.5 || inside < 0.5) discard;
           // on the plane, ordered by group, then by which organ's far wall is nearer
           float soft = (cls == ${id('tendon')} || cls == ${id('ligament')}) ? 0.00004 : 0.0;          // where a tendon sheet lies on a belly, the belly wins
@@ -212,7 +281,7 @@ export class SectionCapPass extends Pass {
         uInvProj: { value: new THREE.Matrix4() }, uCamWorld: { value: new THREE.Matrix4() }, uCamPos: { value: new THREE.Vector3() },
         uRpx: { value: 24 }, uFocalPx: { value: 1000 },
         uLightDir: { value: this.lightDir }, uLightCol: { value: new THREE.Vector3() }, uAmbient: { value: 0.3 },
-        uDebug: { value: 0 }, tCount: { value: null },
+        uDebug: { value: 0 }, tCount: { value: null }, tSkin: { value: null },
         tDepth: { value: null }, uNear: { value: 0.02 }, uFar: { value: 20 }, uDissect: section.uDissect,
       },
       vertexShader: FSQ_VS,
@@ -223,7 +292,7 @@ export class SectionCapPass extends Pass {
   }
 
   setSize(w: number, h: number) {
-    this.countRT.setSize(w, h); this.capRT.setSize(w, h); this.capClosedRT.setSize(w, h); this.hRT.setSize(w, h); this.vRT.setSize(w, h);
+    this.countRT.setSize(w, h); this.skinRT.setSize(w, h); this.capRT.setSize(w, h); this.capClosedRT.setSize(w, h); this.capCleanRT.setSize(w, h); this.hRT.setSize(w, h); this.vRT.setSize(w, h);
     this.closeMaterial.uniforms.uTexel.value.set(1 / w, 1 / h);
     this.capMaterial.uniforms.uRes.value.set(w, h);
     this.distMaterial.uniforms.uTexel.value.set(1 / w, 1 / h);
@@ -243,6 +312,13 @@ export class SectionCapPass extends Pass {
     this.scene.background = null;
     renderer.shadowMap.autoUpdate = false;
     renderer.setClearColor(0x000000, 0);
+    this.scene.overrideMaterial = this.skinMaterial;
+    renderer.setRenderTarget(this.skinRT);
+    renderer.setClearColor(FAR, 1000);                 // "no face": farther than anything
+    renderer.clear();
+    renderer.setClearColor(0x000000, 0);
+    renderer.render(this.scene, cam);
+    cu.tSkin.value = this.skinRT.texture;
     this.scene.overrideMaterial = this.countMaterial;
     renderer.setRenderTarget(this.countRT);
     renderer.clear();
@@ -263,10 +339,13 @@ export class SectionCapPass extends Pass {
     const dist = Math.max(0.05, cam.position.distanceTo(this.focus));
     const rpx = THREE.MathUtils.clamp(0.011 * focalPx / dist, TAPS, 400);
     const du = this.distMaterial.uniforms;
-    this.closeMaterial.uniforms.tCap.value = this.capRT.texture;
+    const cl = this.closeMaterial.uniforms;
     this.quad.material = this.closeMaterial;
+    cl.tCap.value = this.capRT.texture; cl.uMode.value = 0;
     renderer.setRenderTarget(this.capClosedRT); this.quad.render(renderer);
-    du.tCap.value = this.capClosedRT.texture; du.uStep.value = rpx / TAPS;
+    cl.tCap.value = this.capClosedRT.texture; cl.uMode.value = 1;
+    renderer.setRenderTarget(this.capCleanRT); this.quad.render(renderer);
+    du.tCap.value = this.capCleanRT.texture; du.uStep.value = rpx / TAPS;
     this.quad.material = this.distMaterial;
     du.uPass.value = 0; du.tH.value = null;               // never sample the target being written
     renderer.setRenderTarget(this.hRT); this.quad.render(renderer);
@@ -274,9 +353,9 @@ export class SectionCapPass extends Pass {
 
     // 4. composite
     const u = this.composite.uniforms;
-    u.tColor.value = readBuffer.texture; u.tCap.value = this.capClosedRT.texture; u.tDist.value = this.vRT.texture;
+    u.tColor.value = readBuffer.texture; u.tCap.value = this.capCleanRT.texture; u.tDist.value = this.vRT.texture;
     u.uInvProj.value.copy(cam.projectionMatrixInverse); u.uCamWorld.value.copy(cam.matrixWorld); u.uCamPos.value.setFromMatrixPosition(cam.matrixWorld);
-    u.uRpx.value = rpx; u.uFocalPx.value = focalPx; u.uDebug.value = this.debug; u.tCount.value = this.countRT.texture;
+    u.uRpx.value = rpx; u.uFocalPx.value = focalPx; u.uDebug.value = this.debug; u.tCount.value = this.countRT.texture; u.tSkin.value = this.skinRT.texture;
     u.uLightCol.value.set(this.lightColor.r, this.lightColor.g, this.lightColor.b).multiplyScalar(this.lightIntensity);
     u.uAmbient.value = this.ambient;
     u.tDepth.value = this.sceneDepth; u.uNear.value = cam.near; u.uFar.value = cam.far;
@@ -286,7 +365,7 @@ export class SectionCapPass extends Pass {
   }
 
   dispose() {
-    this.countRT.dispose(); this.capRT.dispose(); this.capClosedRT.dispose(); this.closeMaterial.dispose(); this.hRT.dispose(); this.vRT.dispose();
+    this.countRT.dispose(); this.skinRT.dispose(); this.skinMaterial.dispose(); this.capRT.dispose(); this.capClosedRT.dispose(); this.capCleanRT.dispose(); this.closeMaterial.dispose(); this.hRT.dispose(); this.vRT.dispose();
     this.countMaterial.dispose(); this.capMaterial.dispose(); this.distMaterial.dispose(); this.composite.dispose(); this.quad.dispose();
   }
 }
@@ -296,7 +375,7 @@ export class SectionCapPass extends Pass {
 const COMPOSITE_FS = /* glsl */`
   uniform sampler2D tColor, tCap, tDist;
   uniform vec4 uPlane; uniform vec3 uB1, uB2; uniform mat4 uInvProj, uCamWorld; uniform vec3 uCamPos;
-  uniform float uRpx, uFocalPx; uniform vec3 uLightDir, uLightCol; uniform float uAmbient; uniform int uDebug; uniform sampler2D tCount;
+  uniform float uRpx, uFocalPx; uniform vec3 uLightDir, uLightCol; uniform float uAmbient; uniform int uDebug; uniform sampler2D tCount, tSkin;
   uniform sampler2D tDepth; uniform float uNear, uFar, uDissect;
   varying vec2 vUv;
   float gFat = 0.0;                                       // 1 inside the subcutaneous fat layer, 0 beyond it
@@ -385,6 +464,17 @@ const COMPOSITE_FS = /* glsl */`
     return s;
   }
 
+  // kidney: a granular cortex under the capsule, paler striated pyramids inside, cortical columns between them
+  Surf sKidney(vec2 q, float dAny){
+    Surf s; vec3 cortex = srgb(0.62, 0.27, 0.20), medulla = srgb(0.78, 0.44, 0.37);
+    vec3 w = worley(q / 0.0105);
+    float pyr = smoothstep(0.0058, 0.0078, dAny) * smoothstep(0.08, 0.24, w.y - w.x);
+    float gran = mix(0.5, fbm(q * 420.0), vis(0.0012)), stri = mix(0.5, vn(vec2(q.x * 1100.0, q.y * 140.0) + w.z * 40.0), vis(0.0009));
+    s.col = mix(cortex * (0.86 + 0.3 * gran), medulla * (0.88 + 0.22 * stri), pyr);
+    s.h = -0.00012 * pyr; s.gloss = 0.42; s.shin = 70.0;
+    return s;
+  }
+
   Surf sVessel(vec2 q, float dAny, vec3 wall, vec3 lumen, float tw){
     Surf s; float inside = smoothstep(tw, tw + 0.0003, dAny);
     s.col = mix(wall, lumen, inside); s.h = -0.0003 * inside; s.gloss = mix(0.3, 0.6, inside); s.shin = 90.0;
@@ -403,7 +493,8 @@ const COMPOSITE_FS = /* glsl */`
   void main(){
     vec4 scene = texture2D(tColor, vUv);
     vec4 cap = texture2D(tCap, vUv);
-    if (uDebug == 2) { vec4 c = texture2D(tCount, vUv); gl_FragColor = vec4(abs(c.r) * 0.5 + (c.r < 0.0 ? 0.5 : 0.0), c.b * 0.5, c.a * 0.5, 1.0); return; }
+    if (uDebug == 5) { vec4 c = texture2D(tCount, vUv); gl_FragColor = vec4(max(c.g, 0.0) * 0.5, max(-c.g, 0.0) * 0.5, 0.0, 1.0); return; }
+    if (uDebug == 2) { vec4 c = texture2D(tCount, vUv); vec2 sk = texture2D(tSkin, vUv).rg; gl_FragColor = vec4((sk.g < 500.0 && sk.g < sk.r + ${SKIN_LAYER}) ? 0.7 : 0.0, c.b * 0.5, c.a * 0.5, 1.0); return; }
     if (cap.r == 0.0) { gl_FragColor = scene; return; }
     float cls = floor(cap.r * 255.0 + 0.5);
     if (uDebug == 1) { gl_FragColor = vec4(0.5 + 0.5 * cos(cls * 1.7 + vec3(0.0, 2.1, 4.2)), 1.0); return; }
@@ -442,6 +533,7 @@ const COMPOSITE_FS = /* glsl */`
     else if (cls == ${id('liver')}) s = sPlain(q, srgb(0.47, 0.17, 0.12), 0.0016, 0.22, 0.5);
     else if (cls == ${id('mucosa')}) s = sVessel(q, dAny, srgb(0.86, 0.52, 0.47) * (0.9 + 0.2 * fbm(q * 150.0)), srgb(0.17, 0.05, 0.05), 0.0035);
     else if (cls == ${id('gland')}) s = sPlain(q, srgb(0.82, 0.58, 0.44), 0.002, 0.3, 0.35);
+    else if (cls == ${id('kidney')}) s = sKidney(q, dAny);
     else if (cls == ${id('eye')}) s = sPlain(q, srgb(0.78, 0.83, 0.88), 0.002, 0.03, 0.8);
     else s = sPlain(q, srgb(0.76, 0.44, 0.41), 0.0018, 0.2, 0.4);
 
@@ -454,7 +546,8 @@ const COMPOSITE_FS = /* glsl */`
     vec3 dPx = dFdx(P), dPy = dFdy(P);
     float dhx = dFdx(s.h), dhy = dFdy(s.h);
     vec3 r1 = cross(dPy, n), r2 = cross(n, dPx); float det = dot(dPx, r1);
-    vec3 N = normalize(abs(det) * n - sign(det) * (dhx * r1 + dhy * r2) * 1.6);
+    vec3 Nb = abs(det) * n - sign(det) * (dhx * r1 + dhy * r2) * 1.6;
+    vec3 N = dot(Nb, Nb) > 0.0 ? normalize(Nb) : n;
     vec3 L = normalize(uLightDir), V = -rd;
     float nl = dot(N, L), wrap = clamp((nl + 0.35) / 1.35, 0.0, 1.0);
     vec3 col = s.col * (vec3(uAmbient) + uLightCol * wrap);
@@ -467,5 +560,6 @@ const COMPOSITE_FS = /* glsl */`
       if (cls == ${id('skin')}) alpha = gFat;
       else if (cls == ${id('fascia')}) alpha = 1.0 - smoothstep(0.0006, 0.0011, dAny);
     }
+    if (any(isnan(col)) || any(isinf(col))) col = s.col;
     gl_FragColor = vec4(mix(scene.rgb, col, alpha), scene.a);
   }`;

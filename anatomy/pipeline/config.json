@@ -114,7 +114,7 @@
   ],
   "exclude_licensed": {
     "CC-BY-NC 4.0 (Kidney by lissiecowley)": [
-      "^Kidney\\.[lr]$"
+      "^Kidney$"
     ],
     "CC-BY-NC-SA 4.0 (Anatomy of the Inner Ear, University of Dundee)": [
       "^Cochlea",
@@ -127,7 +127,7 @@
       "^Utricle",
       "^Saccule",
       "^Endolymphatic",
-      "^Ampulla of",
+      "^Ampulla of (?!lacrimal)",
       "^Osseous spiral",
       "^Modiolus",
       "^Scala ",

@@ -2,5 +2,6 @@ web/node_modules/
 web/dist/
 web/public/assets/*.glb
 !web/public/assets/*.opt.glb
+!web/public/assets/inhouse.glb
 pipeline/__pycache__/
 web/public/assets/tiles/

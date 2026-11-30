@@ -28,6 +28,8 @@ export interface OrganEntry {
   tris: number;
   description: string | null;
   bbox: { min: [number, number, number]; max: [number, number, number] };
+  /** a procedural in-house model (pipeline/build_inhouse.py), stored in the shared in-house file */
+  inhouse?: boolean;
 }
 
 export interface SystemEntry {
@@ -50,4 +52,6 @@ export interface Manifest {
   license: string;
   systems: Record<string, SystemEntry>;
   organs: Record<string, OrganEntry>;
+  /** in-house organs: one small shared file, loaded with whichever system they belong to */
+  inhouse?: { file: string; license: string; organs: number; bytes: number; note: string };
 }

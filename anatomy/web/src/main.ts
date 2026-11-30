@@ -30,6 +30,11 @@ scene.background = BG;
 renderer.localClippingEnabled = true;
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 20);
 camera.position.set(0.0, 1.05, 2.6);
+// Render on demand. The picture only changes when the camera moves, a control is used or something finishes
+// loading, so frames are drawn while such a change is in flight (plus a slow heartbeat as a safety net) instead
+// of sixty times a second for a still image. `view.always` restores continuous rendering (tests, debugging).
+const view = { always: false, owed: 12 };
+function invalidate(frames = 4) { view.owed = Math.max(view.owed, frames); }
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 0.95, 0);
 controls.enableDamping = true;
@@ -58,11 +63,11 @@ rim.position.set(-2.2, 1.8, -2.0);
 scene.add(rim);
 
 // studio floor: catches the key light's shadow and fades into the backdrop
-const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.MeshStandardMaterial({ color: 0x1b1c20, roughness: 0.62, metalness: 0.0 }));
+const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.MeshLambertMaterial({ color: 0x30323a })   /* matte: a glossy floor glares at grazing angles */);
 floor.rotation.x = -Math.PI / 2;
 floor.position.y = -0.003;
 floor.receiveShadow = true;
-(floor.material as THREE.MeshStandardMaterial).onBeforeCompile = (shader) => {
+(floor.material as THREE.MeshLambertMaterial).onBeforeCompile = (shader) => {
   shader.uniforms.uBg = { value: BG };
   shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFloorPos;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFloorPos = (modelMatrix * vec4(position, 1.0)).xyz;');
   shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFloorPos; uniform vec3 uBg;')
@@ -84,6 +89,7 @@ async function useHdri(name: string) {
   tex.mapping = THREE.EquirectangularReflectionMapping;
   const env = pmrem.fromEquirectangular(tex).texture;
   scene.environment = env;
+  invalidate(8);
   tex.dispose();
 }
 const hdriSel = $<HTMLSelectElement>('hdri');
@@ -114,7 +120,7 @@ capPass.sceneDepth = sssPass.depthTexture;
 const outline = new OutlinePass(size, scene, camera);
 outline.edgeStrength = 4; outline.edgeGlow = 0.25; outline.edgeThickness = 1.5; outline.pulsePeriod = 0;
 outline.visibleEdgeColor.set(0x7fc4ff); outline.hiddenEdgeColor.set(0x1e4a6f);
-const bloom = new UnrealBloomPass(size, 0.12, 0.45, 1.25);   // only true highlights bloom: threshold above white
+const bloom = new UnrealBloomPass(size, 0.07, 0.4, 1.3);   // only true highlights bloom: threshold above white
 const output = new OutputPass();
 renderer.toneMapping = THREE.ACESFilmicToneMapping;   // OutputPass reads the renderer's tone mapping
 renderer.toneMappingExposure = 0.72;
@@ -150,6 +156,7 @@ let selected: OrganMesh | null = null;
 const status = $('status');
 
 function applyVisibility() {
+  invalidate();
   const order = manifest.peel_order;
   for (const [name, sys] of systems) {
     const i = order.indexOf(name);
@@ -198,6 +205,7 @@ function ensureLoaded(name: string) {
       scene.add(sys.group);
       row?.classList.remove('loading');
       applyVisibility();
+      invalidate(30);                                    // new geometry, new shaders: give them a few frames
       status.textContent = `${[...systems.values()].reduce((a, s) => a + s.tris, 0).toLocaleString()} triangles in ${systems.size} systems`;
     })
     .catch((e) => { console.error(e); status.textContent = `failed to load ${name}: ${e.message ?? e}`; row?.classList.add('failed'); })
@@ -215,12 +223,13 @@ let clipFlip = 1;
 $('clip-flip').onclick = () => { clipFlip *= -1; updateClip(); };
 /** Cut the body: everything with dot(p, normal) > distance is removed and the cut is capped. null clears it. */
 function setSection(normal: THREE.Vector3 | null, distance = 0) {
+  invalidate();
   setClipPlane(normal, distance);
   capPass.enabled = section.on;
 }
 /** What the plane cuts. 'slice' cuts everything; 'dissect' cuts skin, fat, fascia and bone and leaves the rest whole. */
 const WHOLE_IN_DISSECTION = ['muscle', 'tendon', 'ligament', 'artery', 'vein', 'nerve', 'heart'];
-function setSectionMode(mode: 'slice' | 'dissect') { setWholeClasses(mode === 'dissect' ? WHOLE_IN_DISSECTION : null); }
+function setSectionMode(mode: 'slice' | 'dissect') { setWholeClasses(mode === 'dissect' ? WHOLE_IN_DISSECTION : null); invalidate(); }
 $<HTMLSelectElement>('clip-mode').onchange = (e) => setSectionMode((e.target as HTMLSelectElement).value as 'slice' | 'dissect');
 function updateClip() {
   const n = { sagittal: new THREE.Vector3(1, 0, 0), coronal: new THREE.Vector3(0, 0, 1), transverse: new THREE.Vector3(0, 1, 0) }[clipAxis.value];
@@ -260,7 +269,7 @@ canvas.addEventListener('pointerup', (e) => {
   for (const s of systems.values()) if (s.group.visible) for (const m of s.meshes) if (m.visible) meshes.push(m);
   (raycaster as any).firstHitOnly = !section.on;           // with a section, the first hit may be in the removed half
   const all = raycaster.intersectObjects(meshes, false);
-  const hits = section.on ? all.filter((h) => !sectionRemoves((h.object as OrganMesh).material.userData.tissue, h.point, (h.object as OrganMesh).userData.centre)) : all;
+  const hits = section.on ? all.filter((h) => !sectionRemoves((h.object as OrganMesh).material.userData.tissue, h.point, (h.object as OrganMesh).userData.centre, (h.object as OrganMesh).userData.half)) : all;
   const hit = hits[0]?.object as OrganMesh | undefined;
   if (hit && e.shiftKey) { for (const x of systems.get(hit.userData.system)!.meshes) if (x.userData.zid === hit.userData.zid) { x.userData.hidden = true; x.visible = false; } if (selected === hit) select(null); return; }
   select(hit ?? null, hits[0]?.point);
@@ -270,6 +279,7 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') select(null); if (e
 const callout = $('callout');
 let calloutAnchor: THREE.Vector3 | null = null;
 function select(m: OrganMesh | null, point?: THREE.Vector3) {
+  invalidate();
   selected = m;
   outline.selectedObjects = m ? (systems.get(m.userData.system)?.meshes.filter((x) => x.userData.zid === m.userData.zid) ?? [m]) : [];   // every part of the organ
   const sel = $('selection');
@@ -299,7 +309,7 @@ async function boot() {
   const names = Object.keys(manifest.systems).sort((a, b) => manifest.systems[a].order - manifest.systems[b].order);
   const list = $('systems');
   for (const n of names) list.appendChild(systemRow(n));
-  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}<br>Derived assets ${manifest.license}. Code MIT.`;
+  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Kidneys and inner ear · in-house models · CC0' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
   // skeleton first, the others on demand or when the peel/visibility asks for them
   const first = names.includes('skeletal') ? 'skeletal' : names[0];
   for (const n of names) if (n !== first) sysVisible.set(n, false);
@@ -333,12 +343,37 @@ function placeKeyLight() {
   rim.position.copy(controls.target).addScaledVector(_f, -2.4).addScaledVector(_r, 1.6).add(new THREE.Vector3(0, 1.2, 0));
 }
 
-renderer.setAnimationLoop(() => {
-  controls.update();
+controls.addEventListener('change', () => invalidate());
+for (const ev of ['pointerdown', 'pointerup', 'wheel', 'keydown', 'input', 'change', 'click', 'touchstart', 'touchmove', 'touchend'])
+  addEventListener(ev, () => invalidate(), { passive: true, capture: true });
+addEventListener('pointermove', (e) => { if (e.buttons) invalidate(); }, { passive: true, capture: true });
+addEventListener('resize', () => invalidate());
+document.addEventListener('visibilitychange', () => invalidate(8));
+
+// Resolution governor for high-density screens (phones, retina laptops): if frames take too long while the view
+// is moving, step the pixel ratio down towards 1; step it back up if there is clear headroom.
+const prMax = renderer.getPixelRatio();
+let pr = prMax, frameMs = 16, cooldown = 60, lastFrame = 0, lastBeat = 0;
+function setPixelRatio(next: number) {
+  pr = next; renderer.setPixelRatio(pr); resize(); cooldown = 45; invalidate(6);
+}
+renderer.setAnimationLoop((t: number) => {
+  controls.update();                                   // damping keeps firing 'change' while the camera coasts
+  if (!view.always && view.owed <= 0 && t - lastBeat < 500) return;
+  if (view.owed > 0) view.owed--;
+  lastBeat = t;
   placeKeyLight();
   composer.render();
   updateCallout();
+  const dt = t - lastFrame; lastFrame = t;
+  if (dt < 250 && prMax > 1) {                         // consecutive frames only: a heartbeat says nothing about speed
+    frameMs += (dt - frameMs) * 0.12;
+    if (--cooldown < 0) {
+      if (frameMs > 40 && pr > 1) setPixelRatio(Math.max(1, pr - 0.25));
+      else if (frameMs < 13 && pr < prMax) setPixelRatio(Math.min(prMax, pr + 0.25));
+    }
+  }
 });
 
 // debugging hooks
-(window as any).anatomy = { THREE, scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode };
+(window as any).anatomy = { THREE, scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate };

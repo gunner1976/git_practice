@@ -569,7 +569,9 @@ def build_system(sysname, spec, cfg, args, descriptions, manifest, out_dir, tile
         if any(p.search(o.name) for p in excl_pat):
             excluded.append({'name': o.name, 'reason': 'helper object'})
             continue
-        why = next((w for w, pats in excl_lic if any(p.search(bare) for p in pats)), None)
+        # licensed patterns are tried on the bare name and on the full object name (with its .l/.r suffix), so a
+        # pattern written either way excludes the object: a miss here ships a mesh that must not ship
+        why = next((w for w, pats in excl_lic if any(p.search(bare) or p.search(o.name) for p in pats)), None)
         if why:
             excluded.append({'name': o.name, 'reason': why})
             continue
