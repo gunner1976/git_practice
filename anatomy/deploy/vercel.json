@@ -5,7 +5,7 @@
   "outputDirectory": "anatomy/web/dist",
   "framework": null,
   "headers": [
-    { "source": "/assets/(.*)\\.opt\\.glb", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, immutable" }] },
+    { "source": "/assets/(.*)\\.opt\\.glb", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] },
     { "source": "/(.*)\\.glb", "headers": [{ "key": "Content-Type", "value": "model/gltf-binary" }] }
   ]
 }
