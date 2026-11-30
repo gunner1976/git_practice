@@ -25,7 +25,7 @@ df -h / /var 2>/dev/null | awk '!seen[$0]++'
 
 h "ports 80 / 443"
 ss -ltnpH 2>/dev/null | awk '$4 ~ /:(80|443)$/ {print $4, $NF}' | sort -u
-for s in nginx caddy apache2 docker; do printf '%-8s %s\n' "$s" "$(systemctl is-active "$s" 2>/dev/null || echo absent)"; done
+for s in nginx caddy apache2 docker; do st=$(systemctl is-active "$s" 2>/dev/null); printf '%-8s %s\n' "$s" "${st:-absent}"; done
 if command -v docker >/dev/null; then
   echo "containers publishing 80/443:"
   docker ps --format '   {{.Names}}  ({{.Image}})  {{.Ports}}' 2>/dev/null | grep -E ':(80|443)->' || echo "   none"
