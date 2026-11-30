@@ -316,3 +316,23 @@ traced net-leverage line over 1, 4 and 13-week periods. Writes `soxl.json` and
 ```bash
 python soxl_compare.py
 ```
+
+## hl_tech_leverage.py — leverage and forced selling in tech stock perps
+
+Reads Hyperliquid's public data for nine tech stock perps (SOXL, NVDA, MU,
+TSM, AMD, AVGO, SMH, the Nasdaq-100 market and TSLA). No key or wallet needed.
+
+- **Cost of leverage:** the 7-day average funding rate as a yearly percent.
+  High means leveraged longs are crowded.
+- **Forced-selling day:** a market fell at least two of its usual daily moves
+  on at least twice its usual volume.
+- **Open positions:** Hyperliquid publishes no history, so each run appends the
+  current reading to `hl_tech_oi_log.csv`. Run it daily to build the trend.
+
+```bash
+python hl_tech_leverage.py
+```
+
+The first run takes several minutes because the funding history is
+rate-limited; it is cached in `hl_cache/`, so later runs are quick. Output goes
+to `hl_tech_leverage.json` and `hl_tech_markets.json` for the dashboard.

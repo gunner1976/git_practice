@@ -83,6 +83,64 @@
     <p class="lsb-note">The line through November 2026 was traced from the chart image you supplied, so each value is approximate to about one point. Dots are readings entered below. The dashed line is the lowest reading from more than 90 days before the latest one. The thin grey line is a daily estimate from two ETF prices; it follows the trend but understated the latest drop. SOXL, a fund that aims for three times the daily move of a semiconductor index, is drawn against the right axis on a logarithmic scale, so compare its direction with leverage, not its height. The shaded bands are the zones chosen for the SOXL rule, read against the left axis: buy below 60%, sell from 65%, fully out at 75%.</p>
   </section>
 
+  <section id="sec-hl">
+    <h2 class="lsb-h">Leverage in tech stock perps on Hyperliquid</h2>
+    <p class="lsb-take" id="hl-take">
+      On <b data-draw="h-date" data-source="hl_summary" data-field="date" data-row="0">—</b>, leveraged longs in tech stock perps were paying an average
+      <b data-draw="h-apr" data-source="hl_summary" data-field="funding_apr" data-row="0">—</b>% a year to hold their positions,
+      higher than on <b data-draw="h-pct" data-source="hl_summary" data-field="pct_below" data-row="0">—</b>% of days since these markets opened.
+    </p>
+    <div class="lsb-tiles" id="hl-tiles">
+      <div class="lsb-card" id="tile-hl-apr">
+        <p class="lsb-label">Cost of leverage, 7-day average</p>
+        <div class="lsb-big dash-skeleton"><span data-draw="ht-apr" data-source="hl_summary" data-field="funding_apr" data-row="0">—</span>%</div>
+        <p class="lsb-sub">a year, averaged over <span data-draw="ht-n" data-source="hl_summary" data-field="markets" data-row="0">—</span> markets</p>
+      </div>
+      <div class="lsb-card" id="tile-hl-flush">
+        <p class="lsb-label">Forced-selling days, last 30 days</p>
+        <div class="lsb-big dash-skeleton"><span data-draw="ht-flush" data-source="hl_summary" data-field="flush_30d" data-row="0">—</span></div>
+        <p class="lsb-sub">market-days with a hard fall on heavy volume</p>
+      </div>
+      <div class="lsb-card" id="tile-hl-oi">
+        <p class="lsb-label">Open leveraged positions</p>
+        <div class="lsb-big dash-skeleton">$<span data-draw="ht-oi" data-source="hl_oi_total" data-field="open_interest_usd_m" data-row="0">—</span>M</div>
+        <p class="lsb-sub">across the markets in the table below</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-hl-chart">
+    <h2 class="lsb-h">Cost of leverage against the SOXL perp price</h2>
+    <p class="lsb-legend" id="legend-hl">
+      <span class="lsb-key"><span class="lsb-swatch" data-series="0"></span>Funding rate, 7-day average, % a year (left axis)</span>
+      <span class="lsb-key"><span class="lsb-swatch" data-series="1"></span>SOXL perp price (right axis, log scale)</span>
+      <span class="lsb-key"><span class="lsb-swatch" data-series="bad"></span>Day with 2 or more markets in forced selling</span>
+    </p>
+    <div class="lsb-chart dash-skeleton" id="chart-hl" data-draw="chart-hl" data-source="hl_lev"></div>
+    <p class="lsb-note">The funding rate is what holders of leveraged long positions pay holders of shorts each hour, shown as a yearly rate. A high rate means longs are crowded. A forced-selling day is one where a market fell at least two of its usual daily moves on at least twice its usual volume. Hyperliquid's stock perps are a small, mostly retail part of tech leverage, and their history starts in late 2025.</p>
+  </section>
+
+  <section id="sec-hl-markets">
+    <h2 class="lsb-h">By market</h2>
+    <div class="lsb-scroll">
+      <table class="lsb-table" id="hl-table" data-source="hl_markets" data-row-key="market">
+        <thead>
+          <tr>
+            <th data-field="market">Market</th>
+            <th data-field="price">Price ($)</th>
+            <th data-field="open_interest_usd_m">Open positions ($M)</th>
+            <th data-field="funding_apr">Funding, 7-day (% a year)</th>
+            <th data-field="funding_pct">Higher than this % of its own days</th>
+            <th data-field="flush_days_30d">Forced-selling days, 30d</th>
+            <th data-field="last_flush">Last forced-selling day</th>
+          </tr>
+        </thead>
+        <tbody data-draw="hl-rows"></tbody>
+      </table>
+    </div>
+    <p class="lsb-note">Open positions are a single reading taken when the data was generated. Hyperliquid publishes no history for it, so the trend in open positions, which is the clearest sign of liquidations, only builds up from repeated runs of the script.</p>
+  </section>
+
   <section id="sec-agree">
     <h2 class="lsb-h">How often SOXL and net leverage moved the same way</h2>
     <div class="lsb-scroll">
@@ -379,6 +437,138 @@
     }
   });
 
+  dash.calc('hl_summary', {
+    inputs: ['hl_lev'],
+    title: 'Latest tech-perp leverage reading',
+    description: 'Latest 7-day funding rate averaged across markets, the share of days it was lower, and forced-selling market-days in the last 30 days.',
+    fn: (hl_lev) => {
+      if (!hl_lev.length) return [];
+      const last = hl_lev[hl_lev.length - 1];
+      const values = hl_lev.map((r) => +r.funding_apr);
+      return [{
+        date: last.date,
+        funding_apr: Math.round(+last.funding_apr),
+        markets: +last.markets,
+        pct_below: Math.round((values.filter((v) => v < +last.funding_apr).length / values.length) * 100),
+        flush_30d: d3.sum(hl_lev.slice(-30), (r) => +r.flush_markets),
+      }];
+    },
+  });
+
+  dash.calc('hl_oi_total', {
+    inputs: ['hl_markets'],
+    title: 'Total open positions across the listed markets',
+    description: 'Sum of open interest in dollars across the tech markets in the table.',
+    fn: (hl_markets) => (hl_markets.length ? [{ open_interest_usd_m: Math.round(d3.sum(hl_markets, (r) => +r.open_interest_usd_m)) }] : []),
+  });
+
+  function calcText(name, source, format) {
+    dash.draw(name, (el) => {
+      const s = dash.data(source);
+      const row = s.status === 'ok' && s.data && s.data[0];
+      el.textContent = row ? format(row) : '\u2014';
+      const box = el.closest('.dash-skeleton');
+      if (box && s.status !== 'loading') box.classList.remove('dash-skeleton');
+    });
+  }
+  calcText('h-date', 'hl_summary', (r) => longDay(parseDay(r.date)));
+  calcText('h-apr', 'hl_summary', (r) => r.funding_apr);
+  calcText('h-pct', 'hl_summary', (r) => r.pct_below);
+  calcText('ht-apr', 'hl_summary', (r) => r.funding_apr);
+  calcText('ht-n', 'hl_summary', (r) => r.markets);
+  calcText('ht-flush', 'hl_summary', (r) => r.flush_30d);
+  calcText('ht-oi', 'hl_oi_total', (r) => r.open_interest_usd_m);
+
+  dash.draw('chart-hl', (el) => {
+    const src = dash.data('hl_lev');
+    if (src.status !== 'loading') el.classList.remove('dash-skeleton');
+    if (src.status !== 'ok' || !src.data.length) {
+      el.textContent = src.status === 'error' ? 'This chart could not load its data.' : src.status === 'ok' ? 'No data yet.' : '';
+      return;
+    }
+    const rows = src.data.map((r) => ({ t: parseDay(r.date), v: +r.funding_apr, p: r.soxl == null ? NaN : +r.soxl, f: +r.flush_markets })).filter((r) => r.t && isFinite(r.v));
+    const priced = rows.filter((r) => r.p > 0);
+    const width = Math.max(el.clientWidth, 260);
+    const height = 300;
+    const m = { top: 14, right: 50, bottom: 26, left: 48 };
+    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.t)).range([m.left, width - m.right]);
+    const y = d3.scaleLinear().domain([Math.min(0, d3.min(rows, (r) => r.v)), d3.max(rows, (r) => r.v)]).nice().range([height - m.bottom, m.top]);
+    const y2 = priced.length ? d3.scaleLog().domain(d3.extent(priced, (r) => r.p)).nice().range([height - m.bottom, m.top]) : null;
+    const money = (v) => '$' + (v >= 100 ? v.toFixed(0) : v.toFixed(2));
+
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${width} ${height}`).attr('height', height)
+      .attr('role', 'img').attr('aria-label', 'Average funding rate of tech stock perps on Hyperliquid, percent a year, with the SOXL perp price and forced-selling days');
+    svg.append('g').attr('transform', `translate(0,${height - m.bottom})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(width / 110))).tickSizeOuter(0))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'))
+      .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.left},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickFormat((d) => d + '%').tickSize(-(width - m.left - m.right)))
+      .call((g) => g.select('.domain').remove())
+      .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)'));
+    svg.append('g').selectAll('line').data(rows.filter((r) => r.f >= 2)).join('line')
+      .attr('x1', (r) => x(r.t)).attr('x2', (r) => x(r.t)).attr('y1', m.top).attr('y2', height - m.bottom)
+      .style('stroke', 'var(--cds-chart-status-critical)').attr('stroke-width', 1.5).attr('opacity', 0.55).attr('fill', 'none');
+    if (y2) {
+      svg.append('g').attr('transform', `translate(${width - m.right},0)`)
+        .call(d3.axisRight(y2).ticks(4, (d) => '$' + d).tickSize(3))
+        .call((g) => g.select('.domain').remove())
+        .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-axis)'));
+      svg.append('path').datum(priced).attr('fill', 'none').style('stroke', dash.colors[1]).attr('stroke-width', 1.2)
+        .attr('stroke-linejoin', 'round').attr('d', d3.line().x((r) => x(r.t)).y((r) => y2(r.p)));
+    }
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 1.8)
+      .attr('stroke-linejoin', 'round').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v)));
+    const last = rows[rows.length - 1];
+    svg.append('circle').attr('cx', x(last.t)).attr('cy', y(last.v)).attr('r', 3.5).style('fill', dash.colors[0]);
+    svg.append('text').attr('class', 'lsb-end').attr('text-anchor', 'end').attr('x', x(last.t) - 8).attr('y', y(last.v) - 6).text(Math.round(last.v) + '%');
+
+    const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[0]).style('stroke', 'var(--color-bg)').attr('stroke-width', 1.5).attr('opacity', 0);
+    const tip = d3.select(el).append('div').attr('class', 'lsb-tip').property('hidden', true);
+    const bisect = d3.bisector((r) => r.t).center;
+    svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', width - m.left - m.right).attr('height', height - m.top - m.bottom)
+      .attr('fill', 'transparent')
+      .on('pointermove', (event) => {
+        const [px] = d3.pointer(event);
+        const r = rows[bisect(rows, x.invert(px))];
+        dot.attr('cx', x(r.t)).attr('cy', y(r.v)).attr('opacity', 1);
+        tip.property('hidden', false).text('');
+        tip.append('span').text(shortDay(r.t));
+        tip.append('b').text('funding ' + r.v.toFixed(0) + '% a year');
+        if (r.p > 0) tip.append('span').text('SOXL perp ' + money(r.p));
+        tip.append('span').text(r.f + (r.f === 1 ? ' market' : ' markets') + ' in forced selling');
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(Math.max(x(r.t) - tw / 2, 0), el.clientWidth - tw) + 'px')
+          .style('top', Math.max(y(r.v) - 92, 0) + 'px');
+      })
+      .on('pointerleave', () => { dot.attr('opacity', 0); tip.property('hidden', true); });
+  });
+
+  dash.draw('hl-rows', (tbody) => {
+    const f = dash.data('hl_markets');
+    const rows = f.status === 'ok' ? f.data.slice().sort((a, b) => d3.descending(+a.open_interest_usd_m, +b.open_interest_usd_m)) : [];
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      const day = r.last_flush ? parseDay(String(r.last_flush)) : null;
+      [r.market, (+r.price).toFixed(2), (+r.open_interest_usd_m).toFixed(1), (+r.funding_apr).toFixed(0), (+r.funding_pct).toFixed(0),
+        (+r.flush_days_30d).toFixed(0), day ? shortDay(day) : 'none'].forEach((text) => {
+        const td = document.createElement('td');
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      return tr;
+    }));
+    if (f.status === 'error') {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 7;
+      td.textContent = 'This table could not load its data.';
+      tr.appendChild(td);
+      tbody.replaceChildren(tr);
+    }
+  });
+
   dash.draw('leadlag-rows', (tbody) => {
     const f = dash.data('soxl_leadlag');
     const rows = f.status === 'ok' ? f.data.filter((r) => Math.abs(+r.lag_weeks) <= 3) : [];
@@ -405,7 +595,7 @@
   dash.onData(() => {
     document.querySelectorAll('.lsb-swatch').forEach((sw) => {
       const k = sw.getAttribute('data-series');
-      sw.style.background = k === 'muted' ? 'var(--cds-chart-muted)' : dash.colors[+k];
+      sw.style.background = k === 'muted' ? 'var(--cds-chart-muted)' : k === 'bad' ? 'var(--cds-chart-status-critical)' : dash.colors[+k];
     });
     const f = dash.data('readings');
     const none = f.status === 'ok' && !f.data.length;

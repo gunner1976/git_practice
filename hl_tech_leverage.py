@@ -89,6 +89,8 @@ def main() -> None:
     for coin in markets:
         f = funding_history(info, coin)
         px = daily_candles(info, coin)
+        today = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+        f, px = f[f.index < today], px[px.index < today]  # drop the unfinished day
         apr = (f.resample("1D").mean() * HOURS_PER_YEAR * 100).rolling(7, min_periods=3).mean()
         ret = px["close"].pct_change()
         sigma = ret.rolling(60, min_periods=20).std().shift(1)
