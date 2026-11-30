@@ -336,3 +336,20 @@ python hl_tech_leverage.py
 The first run takes several minutes because the funding history is
 rate-limited; it is cached in `hl_cache/`, so later runs are quick. Output goes
 to `hl_tech_leverage.json` and `hl_tech_markets.json` for the dashboard.
+
+## leverage_cost_research.py — futures financing and margin debt
+
+Tests two longer-history leverage measures against later Nasdaq returns:
+
+- **Futures financing spread:** the yearly rate implied by Nasdaq-100 and
+  S&P 500 futures over the cash index, minus the 3-month Treasury bill yield.
+- **Margin debt:** FINRA's monthly total of margin loans, as 12-month growth
+  and relative to the level of the market.
+
+```bash
+pip install yfinance pandas numpy openpyxl requests
+python leverage_cost_research.py
+```
+
+Prints the result tables and writes `leverage_cost_futures.json` and
+`leverage_cost_margin.json`; the dashboard charts the margin-debt file.

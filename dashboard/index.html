@@ -83,6 +83,19 @@
     <p class="lsb-note">The line through November 2026 was traced from the chart image you supplied, so each value is approximate to about one point. Dots are readings entered below. The dashed line is the lowest reading from more than 90 days before the latest one. The thin grey line is a daily estimate from two ETF prices; it follows the trend but understated the latest drop. SOXL, a fund that aims for three times the daily move of a semiconductor index, is drawn against the right axis on a logarithmic scale, so compare its direction with leverage, not its height. The shaded bands are the zones chosen for the SOXL rule, read against the left axis: buy below 60%, sell from 65%, fully out at 75%.</p>
   </section>
 
+  <section id="sec-margin">
+    <h2 class="lsb-h">Margin debt: money borrowed against US stocks</h2>
+    <p class="lsb-take" id="margin-take">
+      At the end of <b data-draw="m-month" data-source="margin_summary" data-field="month" data-row="0">—</b>, investors owed
+      $<b data-draw="m-debt" data-source="margin_summary" data-field="debit_bn" data-row="0">—</b> billion in margin loans,
+      <b data-draw="m-yoy" data-source="margin_summary" data-field="yoy" data-row="0">—</b>% more than a year earlier.
+      Growth peaked at <b data-draw="m-peak" data-source="margin_summary" data-field="peak_yoy" data-row="0">—</b>% in
+      <b data-draw="m-peakmonth" data-source="margin_summary" data-field="peak_month" data-row="0">—</b>.
+    </p>
+    <div class="lsb-chart dash-skeleton" id="chart-margin" data-draw="chart-margin" data-source="margin"></div>
+    <p class="lsb-note">Yearly growth in FINRA's monthly total of margin loans. The dashed line at 29% marks the fastest fifth of months since 1998. Stretches of a year or so above it came before the 2000, 2008 and 2022 declines; shorter spikes did not. Since 2022 this growth rate has a 0.80 correlation with the traced net-leverage line, the closest of any public measure tested. FINRA publishes each month about three weeks after it ends.</p>
+  </section>
+
   <section id="sec-hl">
     <h2 class="lsb-h">Leverage in tech stock perps on Hyperliquid</h2>
     <p class="lsb-take" id="hl-take">
@@ -437,6 +450,22 @@
     }
   });
 
+  // Fastest fifth of months since 1998 for 12-month margin-debt growth.
+  const MARGIN_HOT = 29;
+
+  dash.calc('margin_summary', {
+    inputs: ['margin'],
+    title: 'Latest margin debt reading',
+    description: 'Latest month of margin debt, its 12-month growth, and the highest growth in the last 24 months.',
+    fn: (margin) => {
+      const rows = margin.filter((r) => r.yoy != null);
+      if (!rows.length) return [];
+      const last = rows[rows.length - 1];
+      const peak = rows.slice(-24).reduce((a, b) => (+b.yoy > +a.yoy ? b : a));
+      return [{ month: last.month, debit_bn: Math.round(+last.debit_bn), yoy: Math.round(+last.yoy), peak_yoy: Math.round(+peak.yoy), peak_month: peak.month }];
+    },
+  });
+
   dash.calc('hl_summary', {
     inputs: ['hl_lev'],
     title: 'Latest tech-perp leverage reading',
@@ -471,7 +500,65 @@
       if (box && s.status !== 'loading') box.classList.remove('dash-skeleton');
     });
   }
+  const monthName = d3.utcFormat('%B %Y');
+  calcText('m-month', 'margin_summary', (r) => monthName(parseDay(r.month)));
+  calcText('m-debt', 'margin_summary', (r) => d3.format(',')(r.debit_bn));
+  calcText('m-yoy', 'margin_summary', (r) => r.yoy);
+  calcText('m-peak', 'margin_summary', (r) => r.peak_yoy);
+  calcText('m-peakmonth', 'margin_summary', (r) => monthName(parseDay(r.peak_month)));
   calcText('h-date', 'hl_summary', (r) => longDay(parseDay(r.date)));
+
+  dash.draw('chart-margin', (el) => {
+    const src = dash.data('margin');
+    if (src.status !== 'loading') el.classList.remove('dash-skeleton');
+    if (src.status !== 'ok' || !src.data.length) {
+      el.textContent = src.status === 'error' ? 'This chart could not load its data.' : src.status === 'ok' ? 'No data yet.' : '';
+      return;
+    }
+    const rows = src.data.filter((r) => r.yoy != null).map((r) => ({ t: parseDay(r.month), v: +r.yoy, d: +r.debit_bn })).filter((r) => r.t && isFinite(r.v));
+    const width = Math.max(el.clientWidth, 260);
+    const height = 260;
+    const m = { top: 14, right: 50, bottom: 26, left: 44 };
+    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.t)).range([m.left, width - m.right]);
+    const y = d3.scaleLinear().domain(d3.extent(rows.map((r) => r.v).concat([0, MARGIN_HOT]))).nice().range([height - m.bottom, m.top]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${width} ${height}`).attr('height', height)
+      .attr('role', 'img').attr('aria-label', 'Margin debt growth over 12 months, percent, monthly since 2015');
+    svg.append('g').attr('transform', `translate(0,${height - m.bottom})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(width / 110))).tickSizeOuter(0))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'))
+      .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.left},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickFormat((d) => d + '%').tickSize(-(width - m.left - m.right)))
+      .call((g) => g.select('.domain').remove())
+      .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)'));
+    svg.append('line').attr('x1', m.left).attr('x2', width - m.right).attr('y1', y(MARGIN_HOT)).attr('y2', y(MARGIN_HOT))
+      .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3').attr('fill', 'none');
+    svg.append('text').attr('class', 'lsb-ref-label').attr('x', m.left + 4).attr('y', y(MARGIN_HOT) - 5).text('fastest fifth, ' + MARGIN_HOT + '%');
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 1.8)
+      .attr('stroke-linejoin', 'round').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v)));
+    const last = rows[rows.length - 1];
+    svg.append('circle').attr('cx', x(last.t)).attr('cy', y(last.v)).attr('r', 3.5).style('fill', dash.colors[0]);
+    svg.append('text').attr('class', 'lsb-end').attr('x', x(last.t) + 7).attr('y', y(last.v) + 4).text(Math.round(last.v) + '%');
+    const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[0]).style('stroke', 'var(--color-bg)').attr('stroke-width', 1.5).attr('opacity', 0);
+    const tip = d3.select(el).append('div').attr('class', 'lsb-tip').property('hidden', true);
+    const bisect = d3.bisector((r) => r.t).center;
+    svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', width - m.left - m.right).attr('height', height - m.top - m.bottom)
+      .attr('fill', 'transparent')
+      .on('pointermove', (event) => {
+        const [px] = d3.pointer(event);
+        const r = rows[bisect(rows, x.invert(px))];
+        dot.attr('cx', x(r.t)).attr('cy', y(r.v)).attr('opacity', 1);
+        tip.property('hidden', false).text('');
+        tip.append('span').text(monthName(r.t));
+        tip.append('b').text(signed(r.v) + '% over 12 months');
+        tip.append('span').text('$' + d3.format(',.0f')(r.d) + ' billion owed');
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(Math.max(x(r.t) - tw / 2, 0), el.clientWidth - tw) + 'px')
+          .style('top', Math.max(y(r.v) - 70, 0) + 'px');
+      })
+      .on('pointerleave', () => { dot.attr('opacity', 0); tip.property('hidden', true); });
+  });
   calcText('h-apr', 'hl_summary', (r) => r.funding_apr);
   calcText('h-pct', 'hl_summary', (r) => r.pct_below);
   calcText('ht-apr', 'hl_summary', (r) => r.funding_apr);
