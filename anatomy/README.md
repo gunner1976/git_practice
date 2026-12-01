@@ -183,16 +183,23 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
   stops at 85° with a straight knee and reaches 120° with a bent one; knee flexion stops near 130° with the hip
   extended; dorsiflexion is 10° with a straight knee and 20° with a bent one. The slider says which muscle held it.
 
-Limits of this rig: it is a kinematic warp, not a simulation of soft tissue. The shoulder blade follows one fixed
-axis, not the curved surface of the ribs, so under a fully raised arm the side of the chest stands out more than a
-real one. Up to about 120° of raising the arm the armpit is clean; beyond that, seen close up, the skin there shows
-dark creases, and the muscles round the armpit (pectoralis major, latissimus dorsi, teres major, the deltoid), each
-intact on its own, pass through one another: nothing in the rig makes one muscle slide over the next. The raised armpit is a fold of skin, not a hollow. As the blade swings out, the gap
-between it, the trapezius and the latissimus (the triangle of auscultation) opens onto the deeper back muscles; it
-does widen in life, but less. Flat muscles do not change girth. In a deep crease (a closed fist, a fully bent knee,
-a toe bent far up) the warp folds or stretches tissue, which is hidden by drawing what lies under the skin slightly
-farther back while posed. Occlusion baked for the rest pose is mostly let go while posed, so that tissue a pose
-uncovers is not left dark.
+Limits of this rig: it is a kinematic warp, not a simulation of soft tissue, and the armpit is where that shows.
+
+- **Armpit.** From the front and the back, raising the arm is clean up to about 120°. Seen from below it is not, from
+  about 90°: the skin between the chest and the arm is a stretched, creased web, not a hollow between two folds,
+  and a little muscle can show at its top. Beyond 120° the muscles round the armpit (pectoralis major, latissimus
+  dorsi, teres major, the deltoid), each intact on its own, pass through one another: nothing in the rig makes one
+  muscle slide over the next. Three ways of settling skin and muscle on what lies under them were tried (rays along
+  the skin's normals, tying each skin vertex to the muscle beneath it, pushing every vertex out of the nearest
+  deeper surface) and all made it worse: these meshes are thin sheets and open shells with no dependable inside.
+- **Shoulder blade.** It follows one fixed axis, not the curved surface of the ribs, so under a fully raised arm the
+  side of the chest stands out more than a real one, and the gap between the blade, the trapezius and the latissimus
+  (the triangle of auscultation) opens wider than in life.
+- **Muscle girth.** Flat muscles keep their thickness: a sheet a few millimetres thick would change by well under a
+  millimetre.
+- **Deep creases.** In a closed fist, a fully bent knee or a toe bent far up, tissue folds over itself; this is
+  hidden by drawing what lies under the skin slightly farther back while posed. Occlusion baked for the rest pose is
+  mostly let go while posed, so that tissue a pose uncovers is not left dark.
 
 ## In-house organs
 
