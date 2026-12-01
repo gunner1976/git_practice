@@ -112,6 +112,58 @@ const HAIR = /^(Hairs? of|Pubic hairs|Eyelashes)/i;
 const HAIR_PARAMS = { color: [0.035, 0.024, 0.018], roughness: 0.55, sss: 0.0, sss_color: [0.2, 0.12, 0.08], specular: 0.5, sheen: 0.6, clearcoat: 0.0, coat_rough: 0.5, bump: 0.2, cavity: 0.2 } as unknown as TissueParams;
 
 /** Write the per-vertex data every shader relies on (see materials.ts): fibre direction + AO, class id + organ hash. */
+/**
+ * The skin comes as coarse patches (edges of several centimetres on the trunk and the limbs), which is enough for a
+ * body at rest but makes every crease of a pose a few flat facets. Each triangle is split in four, up to twice, until
+ * the edges are under two centimetres. The new vertices on the rim of a patch are recorded (`userData.hang`: vertex,
+ * end, end): in a pose they are kept on the straight line between the ends of their edge, so that a patch and its
+ * neighbour, refined or not, still meet without a gap.
+ */
+/** skin that is finely modelled already */
+const FINE_SKIN = /nail|perionyx|auricle|helix|concha|tragus|scapha|lobule|fossa antihelica|antihelix|eyelid|lip|nostril|umbilicus/i;
+function refineSkin(geom: THREE.BufferGeometry, world: THREE.Matrix4): THREE.BufferGeometry {
+  if (!geom.index) return geom;
+  const names = Object.keys(geom.attributes), src = names.map((k) => geom.attributes[k] as THREE.BufferAttribute);
+  const size = src.map((a) => a.itemSize), data: number[][] = src.map((a) => { const out: number[] = []; for (let i = 0; i < a.count; i++) for (let c = 0; c < a.itemSize; c++) out.push(a.getComponent(i, c)); return out; });
+  let index = Array.from(geom.index.array as ArrayLike<number>);
+  const pi = names.indexOf('position'), ni = names.indexOf('normal'), P = data[pi], hang: number[] = [];
+  const scale = new THREE.Vector3().setFromMatrixScale(world);
+  const edge = (a: number, b: number) => Math.hypot((P[a * 3] - P[b * 3]) * scale.x, (P[a * 3 + 1] - P[b * 3 + 1]) * scale.y, (P[a * 3 + 2] - P[b * 3 + 2]) * scale.z);
+  let levels = 0;
+  for (; levels < 2; levels++) {
+    let sum = 0;
+    for (let t = 0; t < index.length; t += 3) sum += edge(index[t], index[t + 1]) + edge(index[t + 1], index[t + 2]) + edge(index[t + 2], index[t]);
+    if (sum / index.length < 0.02) break;
+    const mid = new Map<number, { v: number; uses: number; a: number; b: number }>(), next: number[] = [];
+    const m = (a: number, b: number) => {
+      const key = a < b ? a * 1048576 + b : b * 1048576 + a;
+      let e = mid.get(key);
+      if (!e) {
+        const v = P.length / 3;
+        for (let k = 0; k < data.length; k++) for (let c = 0; c < size[k]; c++) data[k].push((data[k][a * size[k] + c] + data[k][b * size[k] + c]) / 2);
+        mid.set(key, e = { v, uses: 0, a, b });
+      }
+      e.uses++;
+      return e.v;
+    };
+    for (let t = 0; t < index.length; t += 3) {
+      const a = index[t], b = index[t + 1], c = index[t + 2], ab = m(a, b), bc = m(b, c), ca = m(c, a);
+      next.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca);
+    }
+    for (const e of mid.values()) if (e.uses === 1) hang.push(e.v, e.a, e.b);     // on the rim of the patch
+    index = next;
+  }
+  if (!levels) return geom;
+  const out = new THREE.BufferGeometry();
+  names.forEach((k, i) => {
+    if (i === ni) { const N = data[i]; for (let v = 0; v < N.length; v += 3) { const l = Math.hypot(N[v], N[v + 1], N[v + 2]) || 1; N[v] /= l; N[v + 1] /= l; N[v + 2] /= l; } }
+    out.setAttribute(k, new THREE.BufferAttribute(Float32Array.from(data[i]), size[i]));
+  });
+  out.setIndex(new THREE.BufferAttribute(P.length / 3 > 65535 ? Uint32Array.from(index) : Uint16Array.from(index), 1));
+  out.userData.hang = Uint32Array.from(hang);
+  return out;
+}
+
 function prepareGeometry(geom: THREE.BufferGeometry, world: THREE.Matrix4, cls: string, organ: OrganEntry) {
   const pos = geom.attributes.position, n = pos.count;
   const old = geom.attributes.color as THREE.BufferAttribute | undefined;
@@ -341,6 +393,7 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
     const hair = HAIR.test(organ.name);
     if (hair) cls = 'hair';
     const params = hair ? HAIR_PARAMS : (manifest.tissue_classes[cls] ?? manifest.tissue_classes['organ']);
+    if ((cls === 'skin' || cls === 'skin_in') && !FINE_SKIN.test(organ.name)) geom = refineSkin(geom, src.matrixWorld);
     prepareGeometry(geom, src.matrixWorld, cls, organ);
     const mat = tissueMaterial(name, cls, params, hair || organ.inhouse || eyePart ? undefined : srcMat);   // no texture tiles for hair and in-house models
     const mesh = new THREE.Mesh(geom, mat) as unknown as OrganMesh;

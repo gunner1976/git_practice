@@ -141,6 +141,7 @@ const ON_SCAPULA = /supraspinatus|infraspinatus|teres (major|minor)|subscapulari
 const SCAPULAR_LIGAMENTS = /acromi|scapular ligament|glenohumeral|glenoid|coracohumeral|transverse humeral|trapezoid ligament|conoid/i, NOTHING = /^$/;
 /** The regions of the skin that belong to the arm (the nails are told from those of the foot by where they are). */
 const ARM_SKIN = /region of arm|bicipital groove|deltoid region|cubital fossa|region of elbow|forearm|region of wrist|radial foveola|^palm$|dorsum of hand|digits of hand/i, NAIL = /nail|perionyx|eponychium|hyponychium|lunule/i;
+const LEG_SKIN = /thigh|femoral triangle|popliteal|region of knee|region of leg|ankle|malleol|foot|heel region|^sole$|metatarsal|hallucial/i;
 /** Muscles that run from the trunk (or the shoulder blade) to the upper end of the humerus and form the folds of the armpit. */
 const TO_HUMERUS = /pectoralis major|latissimus dorsi|teres major/i;
 /** Muscles that tie the shoulder girdle to the trunk: they stretch between the two. */
@@ -165,7 +166,7 @@ export interface HeelRaise {
 
 /** How a vertex of the armpit follows the shoulder joint: `t` of the way with its anchor on the humerus (`at` metres down it), `depth` in front of (+) or behind the arm. */
 interface Fold { t: Float32Array; at: Float32Array; depth: Float32Array }
-interface Prepared { /** a spindle-shaped muscle: its axis from origin to insertion at rest (null: not one) */ belly?: { from: THREE.Vector3; axis: THREE.Vector3; len: number; radius: number } | null; seam?: Float32Array; rest: Float32Array; restN: Float32Array | null; box: THREE.Box3; w: (Float32Array | number | null)[]; fold: (Fold | undefined)[]; deformed: boolean; sig: string }
+interface Prepared { /** a spindle-shaped muscle: its axis from origin to insertion at rest (null: not one) */ belly?: { from: THREE.Vector3; axis: THREE.Vector3; len: number; radius: number } | null; seam?: Float32Array; legSeam?: Float32Array; rest: Float32Array; restN: Float32Array | null; box: THREE.Box3; w: (Float32Array | number | null)[]; fold: (Fold | undefined)[]; deformed: boolean; sig: string }
 
 export class Rig {
   readonly joints: Joint[] = [];
@@ -176,6 +177,10 @@ export class Rig {
   /** every mesh the rig was last asked to pose, and where the skin of the arm has vertices (to find the seam it shares with the trunk) */
   private all: OrganMesh[] = [];
   private armSkin: Map<number, number[]> | null = null;
+  private legSkin: Map<number, number[]> | null = null;
+  /** while skin is being weighed for a joint of the leg: how far the vertex in hand belongs to the leg whatever its distance from the midline (1 for the leg's own skin, 0..1 on its seam with the trunk's); otherwise null */
+  private legShare: number | null = null;
+  private static ofLegSkin(mesh: OrganMesh) { const o: OrganEntry = mesh.userData.organ; return o.system === 'integumentary' && LEG_SKIN.test(o.name); }
   private static cell(x: number, y: number, z: number) { return (Math.floor(x * 100) + 500) * 1048576 + (Math.floor(y * 100) + 500) * 1024 + Math.floor(z * 100) + 500; }
   private static ofArmSkin(mesh: OrganMesh) { const o: OrganEntry = mesh.userData.organ; return o.system === 'integumentary' && (ARM_SKIN.test(o.name) || (NAIL.test(o.name) && mesh.userData.centre.y > 0.4)); }
   /**
@@ -183,9 +188,18 @@ export class Rig {
    * (round the armpit and over the shoulder), 0 from 8 mm away. Seam vertices must move as the arm's do, or the
    * seam opens; the regions are separate meshes whose edges meet but do not share exact positions.
    */
-  private seamOf(mesh: OrganMesh, d: Prepared) {
-    if (d.seam) return d.seam;
-    if (!this.armSkin) {
+  private seamOf(mesh: OrganMesh, d: Prepared, leg = false) {
+    if (leg ? d.legSeam : d.seam) return (leg ? d.legSeam : d.seam)!;
+    const of = leg ? Rig.ofLegSkin : Rig.ofArmSkin;
+    if (leg && !this.legSkin) {
+      const g = (this.legSkin = new Map<number, number[]>());
+      for (const m of this.all) {
+        if (!of(m)) continue;
+        const r = this.prepare(m).rest;
+        for (let i = 0; i < r.length; i += 3) { const k = Rig.cell(r[i], r[i + 1], r[i + 2]), l = g.get(k); if (l) l.push(r[i], r[i + 1], r[i + 2]); else g.set(k, [r[i], r[i + 1], r[i + 2]]); }
+      }
+    }
+    if (!leg && !this.armSkin) {
       this.armSkin = new Map();
       for (const m of this.all) {
         if (!Rig.ofArmSkin(m)) continue;
@@ -193,7 +207,7 @@ export class Rig {
         for (let i = 0; i < r.length; i += 3) { const k = Rig.cell(r[i], r[i + 1], r[i + 2]), l = this.armSkin.get(k); if (l) l.push(r[i], r[i + 1], r[i + 2]); else this.armSkin.set(k, [r[i], r[i + 1], r[i + 2]]); }
       }
     }
-    const n = d.rest.length / 3, seam = new Float32Array(n), grid = this.armSkin;
+    const n = d.rest.length / 3, seam = new Float32Array(n), grid = (leg ? this.legSkin : this.armSkin)!;
     for (let i = 0; i < n; i++) {
       const x = d.rest[i * 3], y = d.rest[i * 3 + 1], z = d.rest[i * 3 + 2];
       let best = Infinity;
@@ -203,7 +217,7 @@ export class Rig {
       }
       seam[i] = 1 - smooth(0.002, 0.008, Math.sqrt(best));
     }
-    return (d.seam = seam);
+    return leg ? (d.legSeam = seam) : (d.seam = seam);
   }
   /** while something that is no part of the arm is being weighed for a joint of the leg or the spine: the arm that hangs beside it is ignored */
   private armless = false;
@@ -340,8 +354,11 @@ export class Rig {
       // the leg begins below an oblique plane through the hip joint (the line of the groin), on its own side of the midline
       const groin = new THREE.Vector3(s * 0.45, -1, 0).normalize(), down = new THREE.Vector3(0, -1, 0);
       const hipW = (p: THREE.Vector3) => {
-        if (p.x * s < -0.005 || p.y > hip.y + 0.12) return 0;
-        const w = along(p, hip, groin, -0.035, 0.045) * smooth(-0.005, 0.025, p.x * s);
+        // The skin of the thigh belongs to the leg right up to the midline, where the two thighs meet; everything
+        // else there (the perineum, and all that lies under the skin) is shared out across the midline.
+        const own = this.legShare ?? 0;
+        if (p.x * s < (own > 0 ? -0.03 : -0.005) || p.y > hip.y + 0.12) return 0;
+        const w = along(p, hip, groin, -0.035, 0.045) * Math.max(own, smooth(-0.005, 0.025, p.x * s));
         return w > 0 ? w * (1 - shoulderW(p)) : 0;
       };
       const kneeW = (p: THREE.Vector3) => { if (p.y > knee.y + 0.05) return 0; const h = hipW(p); return h > 0 ? h * along(p, knee, down, -0.045, 0.045) : 0; };
@@ -796,13 +813,18 @@ export class Rig {
     const w = new Float32Array(n);
     let any = false;
     this.armless = !ofArm && (legJoint || j.key === 'trunk' || j.key === 'neck');
+    // what belongs to a leg (its skin, by region; anything else, by where its centre lies) goes with it right up to the midline
+    const skinOfLeg = !legJoint ? null : organ.system === 'integumentary' ? (Rig.ofLegSkin(mesh) ? (organ.side === j.side ? 1 : 0) : this.seamOf(mesh, d, true))
+      : organ.side === j.side && this.zoneOf(mesh) === 'leg' ? 1 : null;
     for (let i = 0; i < n; i++) {
       p.set(d.rest[i * 3], d.rest[i * 3 + 1], d.rest[i * 3 + 2]);
       this.facing = facing ? facing(i) : null;
+      // (trunk skin on the seam with a thigh's goes with that thigh: the one on its own side of the midline)
+      this.legShare = skinOfLeg === null ? null : typeof skinOfLeg === 'number' ? skinOfLeg : skinOfLeg[i] * smooth(-0.004, 0.004, p.x * (j.side === 'l' ? 1 : -1));
       const x = weigh(p, i);
       if (x > 1e-4) { w[i] = x; any = true; }
     }
-    this.facing = null; this.armless = false;
+    this.facing = null; this.armless = false; this.legShare = null;
     return (d.w[ji] = any || folds ? w : null);
   }
 
@@ -819,7 +841,7 @@ export class Rig {
 
   /** Put meshes into the current pose. Meshes no joint touches are left alone (and cost one check). */
   apply(meshes: OrganMesh[]) {
-    if (meshes.length !== this.all.length) { this.all = meshes; this.armSkin = null; }
+    if (meshes.length !== this.all.length) { this.all = meshes; this.armSkin = null; this.legSkin = null; }
     const active = this.joints.map((j, i) => (j.active ? i : -1)).filter((i) => i >= 0);
     const p = new THREE.Vector3(), nv = new THREE.Vector3(), q = new THREE.Quaternion(), ident = new THREE.Quaternion();
     const anchor = [new THREE.Vector3(), new THREE.Vector3()], anchored = [false, false], nv2 = new THREE.Vector3();
@@ -924,6 +946,9 @@ export class Rig {
         pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z;
         if (nor) { nor[i * 3] = nv.x; nor[i * 3 + 1] = nv.y; nor[i * 3 + 2] = nv.z; }
       }
+      // refined skin: a vertex added on the rim of a patch stays on the line between the ends of its edge (see the loader)
+      const hang = g.userData.hang as Uint32Array | undefined;
+      if (hang) for (let k = 0; k < hang.length; k += 3) { const v = hang[k] * 3, a = hang[k + 1] * 3, b = hang[k + 2] * 3; pos[v] = (pos[a] + pos[b]) / 2; pos[v + 1] = (pos[a + 1] + pos[b + 1]) / 2; pos[v + 2] = (pos[a + 2] + pos[b + 2]) / 2; }
       g.attributes.position.needsUpdate = true;
       if (nor) g.attributes.normal.needsUpdate = true;
       g.userData.bvhStale = true;
