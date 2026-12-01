@@ -179,12 +179,16 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
   stops at 85° with a straight knee and reaches 120° with a bent one; knee flexion stops near 130° with the hip
   extended; dorsiflexion is 10° with a straight knee and 20° with a bent one. The slider says which muscle held it.
 
-Limits of this rig: the shoulder blade follows one fixed axis, not the curved surface of the ribs, so under a fully
-raised arm the side of the chest still stands out more than a real one, and from about 150° a few slivers of muscle
-and dark creases can show round the armpit and along the lower edge of the blade. The raised armpit is a fold of skin, not
-a hollow. Flat muscles do not change girth. In a
-deep crease (a closed fist, a fully bent knee, a toe bent far up) the warp folds or stretches tissue, which is hidden
-by drawing what lies under the skin slightly farther back while posed.
+Limits of this rig: it is a kinematic warp, not a simulation of soft tissue. The shoulder blade follows one fixed
+axis, not the curved surface of the ribs, so under a fully raised arm the side of the chest stands out more than a
+real one. Up to about 120° of raising the arm the armpit is clean; beyond that, seen close up, the skin there shows
+dark creases and the chest and back muscles that run to the arm (pectoralis major, latissimus dorsi, teres major)
+break up near their insertion. The raised armpit is a fold of skin, not a hollow. As the blade swings out, the gap
+between it, the trapezius and the latissimus (the triangle of auscultation) opens onto the deeper back muscles; it
+does widen in life, but less. Flat muscles do not change girth. In a deep crease (a closed fist, a fully bent knee,
+a toe bent far up) the warp folds or stretches tissue, which is hidden by drawing what lies under the skin slightly
+farther back while posed. Occlusion baked for the rest pose is mostly let go while posed, so that tissue a pose
+uncovers is not left dark.
 
 ## In-house organs
 

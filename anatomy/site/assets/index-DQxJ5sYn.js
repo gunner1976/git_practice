@@ -5283,7 +5283,8 @@ if (uSink > 0.0) gl_Position = projectionMatrix * vec4(mvPosition.xyz + normaliz
         ${U_(`vWorldPos`)}`).replace(`#include <opaque_fragment>`,`if (any(isnan(outgoingLight)) || any(isinf(outgoingLight))) outgoingLight = vec3(0.0);
         outgoingLight = min(outgoingLight, vec3(32.0));
         #include <opaque_fragment>`).replace(`#include <aomap_fragment>`,`
-        float ambientOcclusion = vColor.a;
+        /* the occlusion was baked for the rest pose: in a pose what was covered may lie open, so most of it is let go */
+        float ambientOcclusion = mix(vColor.a, 1.0, 0.7 * uPosed);
         reflectedLight.indirectDiffuse *= ambientOcclusion;
         #if defined( USE_CLEARCOAT )
           clearcoatSpecularIndirect *= ambientOcclusion;
@@ -5306,7 +5307,7 @@ if (uSink > 0.0) gl_Position = projectionMatrix * vec4(mvPosition.xyz + normaliz
           }
           #endif
           reflectedLight.indirectDiffuse += diffuseColor.rgb * uSSSColor * 0.06 * uSSSAmount * uSSS * vColor.a;
-        }`)},c.customProgramCacheKey=()=>`tissue-v21`,A_.set(i,c),c}function Z_(){return[...A_.values()]}function Q_(e,t=0){if($.on=!!e,$.uOn.value=+!!e,e){let n=e.clone().normalize();$.plane.set(n.x,n.y,n.z,t),$.uPlane.value.copy($.plane),$.three.normal.set(-n.x,-n.y,-n.z),$.three.constant=t}}var $_=new Qc({uniforms:{uTable:{value:K_},uSSS:N_.uSSS,uClipPlane:$.uPlane,uClipOn:$.uOn,uCut:$.uCut},vertexShader:`attribute vec2 organ; varying vec3 vWorldPos; varying vec2 vOrgan; ${B_}
+        }`)},c.customProgramCacheKey=()=>`tissue-v22`,A_.set(i,c),c}function Z_(){return[...A_.values()]}function Q_(e,t=0){if($.on=!!e,$.uOn.value=+!!e,e){let n=e.clone().normalize();$.plane.set(n.x,n.y,n.z,t),$.uPlane.value.copy($.plane),$.three.normal.set(-n.x,-n.y,-n.z),$.three.constant=t}}var $_=new Qc({uniforms:{uTable:{value:K_},uSSS:N_.uSSS,uClipPlane:$.uPlane,uClipOn:$.uOn,uCut:$.uCut},vertexShader:`attribute vec2 organ; varying vec3 vWorldPos; varying vec2 vOrgan; ${B_}
     void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWorldPos = wp.xyz; vOrgan = organ; ${V_} gl_Position = projectionMatrix * viewMatrix * wp; }`,fragmentShader:`uniform vec3 uTable[${D_}]; uniform float uSSS; varying vec3 vWorldPos; varying vec2 vOrgan; ${H_}
     void main(){
       ${U_(`vWorldPos`)}

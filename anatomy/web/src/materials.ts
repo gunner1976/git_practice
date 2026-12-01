@@ -257,7 +257,8 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
         #include <opaque_fragment>`)
       // baked AO (colour alpha) for indirect light and specular occlusion
       .replace('#include <aomap_fragment>', `
-        float ambientOcclusion = vColor.a;
+        /* the occlusion was baked for the rest pose: in a pose what was covered may lie open, so most of it is let go */
+        float ambientOcclusion = mix(vColor.a, 1.0, 0.7 * uPosed);
         reflectedLight.indirectDiffuse *= ambientOcclusion;
         #if defined( USE_CLEARCOAT )
           clearcoatSpecularIndirect *= ambientOcclusion;
@@ -284,7 +285,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           reflectedLight.indirectDiffuse += diffuseColor.rgb * uSSSColor * 0.06 * uSSSAmount * uSSS * vColor.a;
         }`);
   };
-  m.customProgramCacheKey = () => 'tissue-v21';
+  m.customProgramCacheKey = () => 'tissue-v22';
   cache.set(key, m);
   return m;
 }
