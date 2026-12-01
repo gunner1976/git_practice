@@ -150,11 +150,39 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
   the blade whole, so that neither the blade nor its muscles come through when it swings out under a raised arm; on
   the front of the chest only the skin above the armpit does. What lies under the skin is drawn further back the
   higher the arm is raised.
+- **Skin.** The skin comes as coarse patches; at load each triangle is split in four, up to twice, until its edges
+  are under two centimetres, so a crease is a curve and not a few flat facets. New vertices on the rim of a patch
+  stay on the straight line between the ends of their edge in every pose, so neighbouring patches still meet without
+  a gap. The skin of the thigh, and everything else that belongs to a leg, goes with that leg right up to the
+  midline, where the thighs meet; the perineum between them is shared out across the midline.
+- **Joint centres** are measured from the skeleton in the manifest (bone bounding boxes, the acetabulum landmark),
+  not typed in: the centre of the humeral head, the axis through the femoral condyles, the dome of the talus, the
+  metatarsal heads, and so on. Pronation turns the radius about the line from its head to the head of the ulna.
+- **Tissue.** Every vertex follows a joint by a weight that depends only on where it lies in the rest pose; the
+  joint's rotation is applied scaled by that weight, so tissue crossing a joint bends, and the spine's rotation is
+  spread over its vertebrae. Bones are rigid (one weight per bone; the kneecap rides with the shank). All soft
+  tissue uses the same weights, so the pose is one continuous warp of space.
+- **Heel raise.** Ankle plantarflexion with equal toe extension; the body is moved so the forefoot stays planted, so
+  the foot turns about the ball and the body rises. The panel reports the angle, how far the heel and the body rise,
+  the lever arms of the ground force and of the calcaneal tendon about the ankle, the tension the tendon needs to
+  hold the pose (ground force x its arm / the tendon's arm) and the compression at the ankle, for a 70 kg person on
+  both feet.
+
+- **Muscle lengths.** For a muscle with recorded attachments, the origin-to-insertion distance is followed through
+  the pose, each footprint carried by the bone it sits on (a head that inserts through a common tendon uses that
+  tendon's insertion; the quadriceps is measured over the kneecap with the arc it wraps round the femur). Select a
+  muscle to see its length at rest and now: bending the knee to 90° shortens semimembranosus by about 60 mm and
+  stretches rectus femoris by about 45 mm.
+- **Interactions.** Muscles that cross two joints limit one by the other: no pose may stretch the hamstrings, the
+  rectus femoris or the gastrocnemius beyond the length they reach in a clinical reference posture (straight-leg
+  raise to 85°, full knee flexion at a neutral hip, 10° of dorsiflexion with the knee straight). So hip flexion
+  stops at 85° with a straight knee and reaches 120° with a bent one; knee flexion stops near 130° with the hip
+  extended; dorsiflexion is 10° with a straight knee and 20° with a bent one. The slider says which muscle held it.
 
 Limits of this rig: the shoulder blade follows one fixed axis, not the curved surface of the ribs, so under a fully
 raised arm the side of the chest still stands out more than a real one, and from about 150° a few slivers of muscle
-and dark creases can show round the armpit and along the lower edge of the blade. The skin there is coarse (a few
-dozen vertices per region), so the raised armpit is a flat fold, not a hollow. Flat muscles do not change girth. In a
+and dark creases can show round the armpit and along the lower edge of the blade. The raised armpit is a fold of skin, not
+a hollow. Flat muscles do not change girth. In a
 deep crease (a closed fist, a fully bent knee, a toe bent far up) the warp folds or stretches tissue, which is hidden
 by drawing what lies under the skin slightly farther back while posed.
 
