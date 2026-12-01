@@ -155,6 +155,10 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
   stay on the straight line between the ends of their edge in every pose, so neighbouring patches still meet without
   a gap. The skin of the thigh, and everything else that belongs to a leg, goes with that leg right up to the
   midline, where the thighs meet; the perineum between them is shared out across the midline.
+- **Seam test.** `anatomy.seamTest()` in the browser console reports, for the pose on screen, every pair of skin
+  patches whose shared rim has come apart (vertices that coincide at rest and no longer do). Over sixteen poses
+  covering every joint it finds none in fourteen; what it does find is under 2 mm (behind a knee bent to 135 degrees,
+  in the perineum with a hip flexed or abducted, at the left forearm with the elbow fully bent).
 - **Joint centres** are measured from the skeleton in the manifest (bone bounding boxes, the acetabulum landmark),
   not typed in: the centre of the humeral head, the axis through the femoral condyles, the dome of the talus, the
   metatarsal heads, and so on. Pronation turns the radius about the line from its head to the head of the ulna.

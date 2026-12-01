@@ -542,6 +542,11 @@ export class Rig {
     return Math.max(0, this.get(`shoulder-${side}`, 'flex') - rest('flex')) + Math.max(0, this.get(`shoulder-${side}`, 'abd') - rest('abd')) + 2 * Math.abs(this.get(`girdle-${side}`, 'elev'));
   }
 
+  /** A mesh's vertices in the rest pose, in the body frame (for checks such as the seam test). */
+  restOf(mesh: OrganMesh): Float32Array { return this.prepare(mesh).rest; }
+  /** Does the mesh hold posed positions in the body frame (true once any pose has touched it)? */
+  isPosed(mesh: OrganMesh) { return !!this.prepared.get(mesh)?.deformed; }
+
   /** Is any joint away from its rest angle? */
   get posed() { return this.joints.some((j) => j.active); }
 
@@ -851,7 +856,9 @@ export class Rig {
       const o: OrganEntry = m.userData.organ;
       if (o.system !== 'muscular' || (o.role ?? 'organ') !== 'organ' || !o.side) continue;
       const md = this.prepare(m), b = this.bellyOf(m, md), k = b ? this.swellOf(m) : 0;
-      if (b && k) swells.push({ ...b, k, box: md.box.clone().expandByScalar(0.03) });
+      // (the box bounds everything the muscle can move: every patch of skin that holds such a point then takes it into
+      // account, and two patches never disagree about a point they share)
+      if (b && k) swells.push({ ...b, k, box: new THREE.Box3().setFromPoints([b.from, b.from.clone().addScaledVector(b.axis, b.len)]).expandByScalar(b.radius + 0.03) });
     }
     for (const mesh of meshes) {
       let d = this.prepared.get(mesh);
