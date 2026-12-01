@@ -194,7 +194,10 @@ Limits of this rig: it is a kinematic warp, not a simulation of soft tissue, and
   deeper surface) and all made it worse: these meshes are thin sheets and open shells with no dependable inside.
 - **Shoulder blade.** It follows one fixed axis, not the curved surface of the ribs, so under a fully raised arm the
   side of the chest stands out more than a real one, and the gap between the blade, the trapezius and the latissimus
-  (the triangle of auscultation) opens wider than in life.
+  (the triangle of auscultation) opens wider than in life. A blade that glides on an ellipsoid fitted to the ribs (its lower
+  angle held to the surface by a tilt solved at every angle) was built and is right for the bones alone, but the skin
+  and the muscles round it cannot follow that tilt as one stiff piece without being pushed into the chest wall, and
+  left on the simpler path they part from the blade at the shoulder; it was taken out again.
 - **Muscle girth.** Flat muscles keep their thickness: a sheet a few millimetres thick would change by well under a
   millimetre.
 - **Deep creases.** In a closed fist, a fully bent knee or a toe bent far up, tissue folds over itself; this is
