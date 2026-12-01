@@ -21,6 +21,28 @@ import type { OrganMesh } from './loader';
  */
 
 export type Side = 'l' | 'r';
+
+/**
+ * Passive limits from muscles that cross two joints. Such a muscle cannot be stretched over both at once: with the
+ * knee straight the hamstrings stop hip flexion well short of its range, with the hip extended the rectus femoris
+ * stops knee flexion, with the knee straight the gastrocnemius stops dorsiflexion. Each limit is the length the
+ * muscle reaches, in this model, in the reference posture given by clinical ranges; no pose may stretch it further.
+ */
+const STRETCH_LIMITS: { muscle: string; label: string; at: [string, string, number][] }[] = [
+  { muscle: 'Semimembranosus muscle', label: 'hamstrings', at: [['hip', 'flex', 85], ['knee', 'flex', 0]] },                 // straight-leg raise
+  { muscle: 'Rectus femoris muscle', label: 'rectus femoris', at: [['hip', 'flex', 0], ['knee', 'flex', 140]] },             // full knee flexion at a neutral hip
+  { muscle: 'Medial head of gastrocnemius', label: 'gastrocnemius', at: [['knee', 'flex', 0], ['ankle', 'flex', -10]] },     // dorsiflexion with the knee straight
+];
+
+/** Muscles whose heads insert through a common tendon: the head, and the muscle that carries the insertion. */
+const COMMON: [RegExp, string][] = [
+  [/^(Soleus muscle|(Medial|Lateral) head of gastrocnemius|Gastrocnemius muscle)$/, 'Triceps surae muscle'],
+  [/^(Rectus femoris muscle|Vastus (lateralis|medialis|intermedius) muscle)$/, 'Quadriceps femoris muscle'],
+  [/^(Long|Short) head of biceps femoris$/, 'Biceps femoris muscle'],
+  [/^(Long|Short) head of biceps brachii$/, 'Biceps brachii muscle'],
+  [/^(Long|Lateral|Medial) head of triceps brachii$/, 'Triceps brachii muscle'],
+  [/part of deltoid muscle$/, 'Deltoid muscle'],
+];
 export interface Dof { key: string; label: string; min: number; max: number; rest: number; neg: string; pos: string }
 export interface JointDef {
   key: string;
@@ -105,6 +127,12 @@ export class Rig {
   readonly rootOffset = new THREE.Vector3();
   private heel = 0;
   private P: Record<string, THREE.Vector3> = {};
+  /** attachment footprints per muscle ('name|side'): where they are, and the centre of the bone each sits on */
+  private attach = new Map<string, { origin: { p: THREE.Vector3; bone: THREE.Vector3; name: string; side: Side | null }[]; insertion: { p: THREE.Vector3; bone: THREE.Vector3; name: string; side: Side | null }[] }>();
+  private kneecap: Partial<Record<Side, { p: THREE.Vector3; thigh: THREE.Vector3; radius: number }>> = {};
+  private limits: { muscle: string; label: string; max: number }[] = [];
+  /** why the last set() stopped short of what was asked, if a muscle did it */
+  lastLimit = '';
   onChange: () => void = () => {};
 
   constructor(manifest: Manifest) {
@@ -122,6 +150,16 @@ export class Rig {
     };
     const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
     const P = this.P;
+    // muscle attachments: each footprint is carried by the bone it sits on (its first parent in the hierarchy)
+    for (const o of organs) {
+      if (o.role !== 'origin' && o.role !== 'insertion') continue;
+      const bone = organs.find((b) => b.name === o.parents[0] && b.system === 'skeletal' && (b.role ?? 'organ') === 'organ' && (b.side === o.side || b.side === null));
+      if (!bone) continue;
+      const key = `${o.name.replace(/ \((origin|insertion) \d+\)$/, '')}|${o.side ?? ''}`;
+      let e = this.attach.get(key);
+      if (!e) this.attach.set(key, e = { origin: [], insertion: [] });
+      e[o.role].push({ p: toGl(o.bbox.min).add(toGl(o.bbox.max)).multiplyScalar(0.5), bone: toGl(bone.bbox.min).add(toGl(bone.bbox.max)).multiplyScalar(0.5), name: bone.name, side: bone.side });
+    }
 
     // ---- midline: neck and trunk
     const c4 = box('Vertebra C4', null), c7 = box('Vertebra C7', null), occ = box('Occipital bone', null);
@@ -158,6 +196,7 @@ export class Rig {
       const knee = new THREE.Vector3(tibia.c.x, tibia.hi.y + 0.022, tibia.c.z);                 // through the femoral condyles
       const ankle = new THREE.Vector3(talus.c.x, talus.lo.y + 0.6 * (talus.hi.y - talus.lo.y), talus.c.z);
       const ball = new THREE.Vector3((mt1.c.x + mt5.c.x) / 2, 0.02, (mt1.hi.z + mt5.hi.z) / 2 - 0.008);   // metatarsal heads
+      { const pat = box('Patella', side); this.kneecap[side] = { p: pat.c, thigh: femur.c, radius: Math.hypot(pat.c.y - knee.y, pat.c.z - knee.z) }; }
       P[`hip-${side}`] = hip; P[`knee-${side}`] = knee; P[`ankle-${side}`] = ankle; P[`ball-${side}`] = ball;
       P[`heel-${side}`] = new THREE.Vector3(calc.c.x, calc.lo.y, calc.lo.z + 0.01);             // lowest point of the heel
       P[`tendon-${side}`] = new THREE.Vector3(calc.c.x, calc.lo.y + 0.03, calc.lo.z + 0.003);   // insertion of the calcaneal tendon
@@ -242,6 +281,13 @@ export class Rig {
     this.joints.push(neck, trunk);
     for (const j of this.joints) this.byId.set(j.id, j);
     for (const def of JOINTS) for (const id of def.sided ? [`${def.key}-l`, `${def.key}-r`] : [def.key]) for (const d of def.dofs) this.angles.set(`${id}.${d.key}`, d.rest);
+    // how long each limiting muscle is in its reference posture (measured on the right side; the model is symmetric)
+    for (const l of STRETCH_LIMITS) {
+      for (const [j, d, v] of l.at) this.setRaw(`${j}-r`, d, v);
+      const len = this.muscleLength({ name: l.muscle, side: 'r' });
+      if (len) this.limits.push({ muscle: l.muscle, label: l.label, max: len.now });
+      this.reset();
+    }
   }
 
   /** Is any joint away from its rest angle? */
@@ -254,10 +300,25 @@ export class Rig {
   set(id: string, dof: string, degrees: number) {
     const def = JOINTS.find((d) => d.key === id.replace(/-[lr]$/, ''))?.dofs.find((d) => d.key === dof);
     if (!def || !this.byId.has(id)) return 0;
-    const v = Math.min(def.max, Math.max(def.min, degrees));
-    this.angles.set(`${id}.${dof}`, v);
+    const from = this.get(id, dof), want = Math.min(def.max, Math.max(def.min, degrees));
+    this.lastLimit = '';
+    this.setRaw(id, dof, want);
+    // a muscle crossing two joints may stop the movement before the joint's own range does
+    const side = /-l$/.test(id) ? 'l' : /-r$/.test(id) ? 'r' : null;
+    const over = () => (side ? this.limits.find((l) => { const len = this.muscleLength({ name: l.muscle, side }); return !!len && len.now > l.max + 1e-5; }) : undefined);
+    const stop = over();
+    if (!stop) return want;
+    this.setRaw(id, dof, from);
+    if (over()) { this.setRaw(id, dof, want); return want; }       // already past it (set directly elsewhere): do not trap the joint
+    let lo = from, hi = want;                                       // lo is allowed, hi is not
+    for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; this.setRaw(id, dof, mid); if (over()) hi = mid; else lo = mid; }
+    this.setRaw(id, dof, lo);
+    this.lastLimit = stop.label;
+    return lo;
+  }
+  private setRaw(id: string, dof: string, degrees: number) {
+    this.angles.set(`${id}.${dof}`, degrees);
     this.updateJoint(this.byId.get(id)!);
-    return v;
   }
 
   private updateJoint(j: Joint) {
@@ -322,6 +383,55 @@ export class Rig {
     return d;
   }
 
+  /** How strongly a bone (as one rigid piece) follows a joint. */
+  private boneWeight(j: Joint, name: string, side: Side | null, centre: THREE.Vector3) {
+    let w = j.weight(centre);
+    if (name === 'Patella' && j.key === 'knee' && j.side === side) w = 1;       // the kneecap rides with the shank
+    // pronation: the radius turns about the ulna, which stays with the humerus
+    if (j.key === 'forearm' && j.side === side) { if (name === 'Ulna') w = 0; else if (name === 'Radius') w = 1; }
+    if (j.key !== 'neck' && j.key !== 'trunk') w = w > 0.5 ? 1 : 0;              // limb bones belong to one segment
+    return w;
+  }
+
+  /** Where a point fixed to a bone is in the current pose (body frame, without the root offset). */
+  private carried(p: THREE.Vector3, name: string, side: Side | null, boneCentre: THREE.Vector3) {
+    const out = p.clone(), q = new THREE.Quaternion(), ident = new THREE.Quaternion();
+    for (const j of this.joints) {
+      if (!j.active) continue;
+      const w = this.boneWeight(j, name, side, boneCentre);
+      if (w <= 1e-4) continue;
+      if (w >= 0.9999) q.copy(j.q); else q.copy(ident).slerp(j.q, w);
+      out.sub(j.centre).applyQuaternion(q).add(j.centre);
+    }
+    return out;
+  }
+
+  /** Distance from a muscle's origin to its insertion (centroids of its footprints), at rest and in the current pose, metres. */
+  muscleLength(organ: Pick<OrganEntry, 'name' | 'side'> & { parents?: string[] }): { rest: number; now: number } | null {
+    const side = organ.side ?? '';
+    const own = this.attach.get(`${organ.name}|${side}`);
+    // A head of a muscle has its own origin but shares the insertion (the calcaneal tendon, the quadriceps tendon, ...):
+    // that end is recorded on the muscle the head belongs to.
+    const shared = [COMMON.find(([re]) => re.test(organ.name))?.[1], ...(organ.parents ?? []).map((p) => p.replace(/\.g$/, ''))]
+      .filter((n): n is string => !!n && n !== organ.name).map((n) => this.attach.get(`${n}|${side}`)).filter((x) => !!x);
+    const end = (k: 'origin' | 'insertion') => (own && own[k].length ? own[k] : shared.find((x) => x![k].length)?.[k] ?? []);
+    const origin = end('origin');
+    let insertion = end('insertion'), wrap = 0;
+    // The quadriceps pulls on the kneecap, which glides round the end of the femur. Measured to its tibial insertion
+    // in a straight line the muscle would cut through the bent knee; instead it is measured to where the kneecap
+    // sits on the thigh, plus the arc the tendon wraps round the femur as the knee bends.
+    const knee = this.kneecap[side as Side];
+    if (knee && (COMMON[1][0].test(organ.name) || organ.name === COMMON[1][1])) {
+      insertion = [{ p: knee.p, bone: knee.thigh, name: 'Femur', side: side as Side }];
+      wrap = knee.radius * THREE.MathUtils.degToRad(Math.max(0, this.get(`knee-${side}`, 'flex')));
+    }
+    if (!origin.length || !insertion.length) return null;
+    const mean = (l: typeof origin, posed: boolean) => { const c = new THREE.Vector3(); for (const f of l) c.add(posed ? this.carried(f.p, f.name, f.side, f.bone) : f.p); return c.multiplyScalar(1 / l.length); };
+    const rest = mean(origin, false).distanceTo(mean(insertion, false));
+    if (rest < 0.004) return null;
+    return { rest, now: mean(origin, true).distanceTo(mean(insertion, true)) + wrap };
+  }
+
   /** A joint's weights for a mesh: null if it does not touch it, one number for a rigid organ, else one per vertex. */
   private weights(mesh: OrganMesh, d: { rest: Float32Array; box: THREE.Box3; w: (Float32Array | number | null)[] }, ji: number) {
     if (d.w[ji] !== undefined) return d.w[ji];
@@ -329,12 +439,7 @@ export class Rig {
     if (!j.reach(d.box)) return (d.w[ji] = null);
     const rigid = organ.system === 'skeletal' && (organ.role ?? 'organ') === 'organ';
     if (rigid) {
-      // a bone moves as one piece, with the weight of its centre; the kneecap rides with the shank
-      let w = j.weight(mesh.userData.centre);
-      if (organ.name === 'Patella' && j.key === 'knee' && j.side === organ.side) w = 1;
-      // pronation: the radius turns about the ulna, which stays with the humerus
-      if (j.key === 'forearm' && j.side === organ.side) { if (organ.name === 'Ulna') w = 0; else if (organ.name === 'Radius') w = 1; }
-      if (j.key !== 'neck' && j.key !== 'trunk') w = w > 0.5 ? 1 : 0;          // limb bones belong to one segment
+      const w = this.boneWeight(j, organ.name, organ.side, mesh.userData.centre);   // a bone moves as one piece
       return (d.w[ji] = w > 1e-4 ? w : null);
     }
     // Organs other than the skin and the fascial sheets belong to a region of their own (by where their centre

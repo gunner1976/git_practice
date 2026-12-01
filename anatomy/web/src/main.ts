@@ -284,6 +284,14 @@ canvas.addEventListener('pointerup', (e) => {
 });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') select(null); if (e.key === 'u') { for (const s of systems.values()) for (const m of s.meshes) m.userData.hidden = false; applyVisibility(); } });
 
+/** For a muscle with known attachments: how far apart its origin and insertion are, at rest and in the current pose. */
+function muscleLine(o: OrganMesh['userData']['organ']) {
+  const len = rig?.muscleLength(o);
+  if (!len) return '';
+  const d = len.now - len.rest, pct = d / len.rest * 100;
+  const now = Math.abs(d) < 0.0005 ? '' : `, now <b>${(len.now * 1000).toFixed(0)} mm</b> (${d > 0 ? 'stretched' : 'shortened'} ${Math.abs(d * 1000).toFixed(0)} mm, ${Math.abs(pct).toFixed(1)} %)`;
+  return `<div class="meta">origin to insertion: ${(len.rest * 1000).toFixed(0)} mm at rest${now}</div>`;
+}
 const callout = $('callout');
 let calloutAnchor: THREE.Vector3 | null = null;
 function select(m: OrganMesh | null, point?: THREE.Vector3) {
@@ -297,7 +305,7 @@ function select(m: OrganMesh | null, point?: THREE.Vector3) {
   sel.innerHTML = `<h2>${o.name}${side ? ` <small class="muted">(${side})</small>` : ''}</h2>
     <div class="meta">${o.system} · ${o.tissue}${o.role !== 'organ' ? ` · muscle ${o.role}` : ''}${o.optional ? ' · variant structure' : ''} · ${o.tris.toLocaleString()} tris</div>
     <div class="path">${[...o.parents].reverse().join(' › ')}</div>
-    ${o.description ? `<div class="desc">${o.description}</div>` : ''}`;
+    ${muscleLine(o)}${o.description ? `<div class="desc">${o.description}</div>` : ''}`;
   $('callout-name').textContent = o.name + (side ? ` (${side})` : '');
   $('callout-meta').textContent = `${o.system} · ${o.tissue}`;
   calloutAnchor = point ? point.clone() : new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());
@@ -319,6 +327,7 @@ function poseChanged() {
   // creased skin can fold over itself: while posed it is drawn from both sides
   const posed = rig.posed;
   poseUniforms.uPosed.value = posed ? 1 : 0;
+  if (selected) select(selected, calloutAnchor ?? undefined);          // refresh the selected muscle's length
   for (const m of allTissueMaterials()) if (m.userData.tissue === 'skin' || m.userData.tissue === 'skin_in') { const side = posed ? THREE.DoubleSide : THREE.FrontSide; if (m.side !== side) { m.side = side; m.needsUpdate = true; } }
   invalidate(6);
 }
@@ -340,7 +349,13 @@ function initMovementUi() {
       const input = row.querySelector('input')!, val = row.querySelector('.val')!;
       const show = (v: number) => { val.textContent = `${Math.abs(Math.round(v))}° ${Math.round(v) === 0 ? '' : v < 0 ? d.neg : d.pos}`; };
       input.value = String(r.get(ids()[0], d.key)); show(+input.value);
-      input.oninput = () => { let v = +input.value; for (const id of ids()) v = r.set(id, d.key, +input.value); show(v); heel.value = '0'; heelShow(null); poseChanged(); };
+      input.oninput = () => {
+        let v = +input.value, why = '';
+        for (const id of ids()) { v = r.set(id, d.key, +input.value); if (r.lastLimit) why = r.lastLimit; }
+        show(v);
+        if (why) { input.value = String(v); val.textContent += ` · held by the ${why}`; }
+        heel.value = '0'; heelShow(null); poseChanged();
+      };
       dofs.appendChild(row);
     }
   }
@@ -350,6 +365,7 @@ function initMovementUi() {
     if (!h || h.angle < 0.05) { readout.hidden = true; heelLabel.textContent = ''; return; }
     heelLabel.textContent = `${h.angle.toFixed(0)}°`;
     readout.hidden = false;
+    const calf = ['Soleus muscle', 'Medial head of gastrocnemius'].map((name) => { const l = r.muscleLength({ name, side: 'r' }); return l ? `<tr><td>${name.replace(' muscle', '').toLowerCase()}, origin to insertion</td><td>${(l.rest * 1000).toFixed(0)} → ${(l.now * 1000).toFixed(0)} mm</td></tr>` : ''; }).join('');
     const mm = (x: number) => `${(x * 1000).toFixed(0)} mm`, bw = (f: number) => `${f.toFixed(0)} N · ${(f / (2 * h.weightPerLeg)).toFixed(2)} × body weight`;
     readout.innerHTML = `<table>
       <tr><td>ankle plantarflexion, toe extension</td><td><b>${h.angle.toFixed(0)}°</b></td></tr>
@@ -358,7 +374,7 @@ function initMovementUi() {
       <tr><td>its lever arm about the ankle</td><td>${mm(h.loadArm)}</td></tr>
       <tr><td>calcaneal tendon's lever arm</td><td>${mm(h.tendonArm)}</td></tr>
       <tr><td>tension in each calcaneal tendon</td><td><b>${bw(h.tendonForce)}</b></td></tr>
-      <tr><td>compression at each ankle</td><td>${bw(h.jointForce)}</td></tr>
+      <tr><td>compression at each ankle</td><td>${bw(h.jointForce)}</td></tr>${calf}
     </table><span class="muted">70 kg standing on both feet, held still. The tendon must balance the ground force about the ankle: tension = ground force × its arm ÷ the tendon's arm.</span>`;
   };
   heel.oninput = () => { heelShow(r.setHeelRaise(+heel.value)); build(); poseChanged(); };

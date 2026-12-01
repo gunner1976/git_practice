@@ -138,6 +138,17 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
   hold the pose (ground force x its arm / the tendon's arm) and the compression at the ankle, for a 70 kg person on
   both feet.
 
+- **Muscle lengths.** For a muscle with recorded attachments, the origin-to-insertion distance is followed through
+  the pose, each footprint carried by the bone it sits on (a head that inserts through a common tendon uses that
+  tendon's insertion; the quadriceps is measured over the kneecap with the arc it wraps round the femur). Select a
+  muscle to see its length at rest and now: bending the knee to 90° shortens semimembranosus by about 60 mm and
+  stretches rectus femoris by about 45 mm.
+- **Interactions.** Muscles that cross two joints limit one by the other: no pose may stretch the hamstrings, the
+  rectus femoris or the gastrocnemius beyond the length they reach in a clinical reference posture (straight-leg
+  raise to 85°, full knee flexion at a neutral hip, 10° of dorsiflexion with the knee straight). So hip flexion
+  stops at 85° with a straight knee and reaches 120° with a bent one; knee flexion stops near 130° with the hip
+  extended; dorsiflexion is 10° with a straight knee and 20° with a bent one. The slider says which muscle held it.
+
 Limits of this rig: the shoulder is the glenohumeral joint alone (the shoulder blade does not turn), so raising the
 arm high stretches the armpit skin into a flat web; fingers and individual toes are not articulated; muscles follow
 their attachments but do not bulge or change length realistically; in a deep crease the warp folds tissue over
