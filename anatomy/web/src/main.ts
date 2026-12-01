@@ -390,7 +390,7 @@ async function boot() {
   const names = Object.keys(manifest.systems).sort((a, b) => manifest.systems[a].order - manifest.systems[b].order);
   const list = $('systems');
   for (const n of names) list.appendChild(systemRow(n));
-  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Kidneys, inner ear and white matter · in-house models' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
+  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>Kidneys and white matter · in-house models' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
   // skeleton first, the others on demand or when the peel/visibility asks for them
   const first = names.includes('skeletal') ? 'skeletal' : names[0];
   for (const n of names) if (n !== first) sysVisible.set(n, false);

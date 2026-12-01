@@ -193,10 +193,18 @@ uncovers is not left dark.
 ## In-house organs
 
 The kidneys and the inner ear in Z-Anatomy come from third-party models under non-commercial licences and are not
-shipped (see `LICENSES.md`). `pipeline/build_inhouse.py` (standard-library Python, no Blender) builds replacements:
-bean-shaped kidneys fitted around the renal pelvis and calyces, and a schematic vestibule, cochlea and three
-semicircular canals placed medial to the stapes. They are written to `web/public/assets/inhouse.glb` and added to the
-manifest with `inhouse: true`. The inner ear is schematic: correct in size, position and arrangement, not a scan.
+shipped (see `LICENSES.md`). `pipeline/build_inhouse.py` (standard-library Python, no Blender) builds replacements,
+written to `web/public/assets/inhouse.glb` and added to the manifest with `inhouse: true`:
+
+- **Kidneys:** bean-shaped, fitted around the renal pelvis and calyces, from published dimensions.
+- **Inner ear:** the bony labyrinth (cochlea, vestibule, three semicircular canals) from a micro-CT scan of a human
+  specimen (Wimmer et al. 2019, Zenodo doi:10.5281/zenodo.3355272, CC BY 4.0). `pipeline/import_labyrinth.py` (numpy)
+  simplifies the scan, divides it into its parts and finds its anatomical frame from the planes of its canals (the
+  anterior and posterior canals share a limb, which tells the lateral one apart; the frame is then checked against
+  where the cochlea, the windows and the canals lie, and nothing is written if a check fails). The result,
+  `pipeline/data/bony_labyrinth.json`, is in the repository, so the build does not need the 21 MB download. It is hung
+  on the footplate of the stapes, which sits in the oval window; the left ear is the mirror image of the right. It is
+  one person's ear in another person's head: true in shape and size, placed by one landmark.
 
 The bundled "White matter" model has no stated licence and is not shipped either. In its place, each cerebral
 hemisphere and the cerebellum get a white-matter body: the outer envelope of the shipped cortex

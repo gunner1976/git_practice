@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""In-house organs: procedural replacements for meshes that cannot ship for licence reasons.
+"""In-house organs: replacements for meshes that cannot ship for licence reasons.
 
 Z-Anatomy bundles a few third-party models whose licences are not open-source compatible (see LICENSES.md):
 the kidneys (CC-BY-NC) and the inner ear (CC-BY-NC-SA). They are excluded from the build, which would leave the
-body without them. This script builds simple replacements from nothing but published anatomical dimensions and
-the positions of neighbouring structures that ARE in the build (the renal pelvis and calyces, the stapes):
+body without them. This script builds replacements, placed by neighbouring structures that ARE in the build (the
+renal pelvis and calyces, the stapes):
 
-  kidney            a bean fitted around the renal pelvis and calyces of each side
-  vestibule         an ellipsoid just medial to the footplate of the stapes
-  cochlea           a tapering spiral of 2.6 turns, anterior to the vestibule, apex pointing forwards and outwards
-  semicircular      three arcs (anterior, posterior, lateral) in three roughly perpendicular planes
-  canals
+  kidney            a bean fitted around the renal pelvis and calyces of each side, from published dimensions
+  inner ear         the bony labyrinth (cochlea, vestibule, the three semicircular canals) from a micro-CT scan of a
+                    human specimen: Wimmer et al. 2019, doi:10.5281/zenodo.3355272, CC BY 4.0. import_labyrinth.py
+                    simplifies it, divides it into its parts and puts it in an anatomical frame
+                    (pipeline/data/bony_labyrinth.json); here it is hung on the footplate of the stapes.
   white matter      the body of each cerebral hemisphere and of the cerebellum: the outer envelope of the cortex,
                     drawn in by the thickness of the cortex. The third-party "White matter" model bundled with
                     Z-Anatomy has no stated licence. The envelope is measured from the shipped cortical meshes by
                     web/scripts/brain-envelope.mjs (pipeline/brain_envelope.json).
 
-The kidneys and the inner ear read no third-party geometry and are dedicated to the public domain (CC0-1.0).
-The white matter is derived from the shipped cortex (Brain for Blender, CC BY-SA 3.0) and is CC BY-SA 4.0 like the
-other derived assets.
+The kidneys read no third-party geometry and are dedicated to the public domain (CC0-1.0). The inner ear is adapted
+from the scan named above (CC BY 4.0, attribution required). The white matter is derived from the shipped cortex
+(Brain for Blender, CC BY-SA 3.0) and is CC BY-SA 4.0 like the other derived assets.
 
     python3 pipeline/build_inhouse.py
 
@@ -163,48 +163,53 @@ def kidney(pelvis_bbox, side):
     return m
 
 
+def close_holes(m):
+    """Close every open rim of a mesh with a fan of triangles from the rim's centre (the parts of the labyrinth are
+    cut from one surface: each is open where it joined its neighbour)."""
+    half = {}
+    for a, b, c in m.t:
+        for e in ((a, b), (b, c), (c, a)):
+            half[e] = half.get(e, 0) + 1
+    nxt = {a: b for (a, b) in half if (b, a) not in half}           # rim edges, in the direction their triangle runs
+    seen = set()
+    for start in list(nxt):
+        if start in seen:
+            continue
+        loop, v = [], start
+        while v not in seen and v in nxt:
+            seen.add(v); loop.append(v); v = nxt[v]
+        if len(loop) < 3 or v != start:
+            continue
+        centre = len(m.v)
+        m.v.append(mul(comb(*[(m.v[i], 1.0) for i in loop]), 1.0 / len(loop)))
+        for i, a in enumerate(loop):
+            m.t.append((loop[(i + 1) % len(loop)], a, centre))        # against the rim's direction: the same side as its neighbours
+    return m
+
+
 def inner_ear_right(stapes_bbox):
-    """Vestibule, cochlea and the three semicircular canals of the RIGHT ear (the left is its mirror image)."""
+    """
+    The bony labyrinth of the RIGHT ear (the left is its mirror image): cochlea, vestibule and the three semicircular
+    canals, from a micro-CT scan (Wimmer et al. 2019, CC BY 4.0; prepared by import_labyrinth.py, which gives it in
+    millimetres lateral, anterior and superior of the oval window). The oval window is the opening the footplate of
+    the stapes sits in, so the scan is hung on the stapes of this body.
+    """
     lo, hi = stapes_bbox['min'], stapes_bbox['max']
     L, A, S = (-1.0, 0.0, 0.0), (0.0, -1.0, 0.0), (0.0, 0.0, 1.0)   # lateral, anterior, superior on the right side
     foot = (hi[0], (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2)        # footplate of the stapes: its medial end
-    V = add(foot, mul(L, -0.0026))                                  # vestibule centre, 2.6 mm medial to the oval window
-    P = mul(A, -1.0)
-
-    ax = (0.0019, 0.0030, 0.0024)                                   # 3.8 x 6 x 4.8 mm
-    vestibule = lat_long(lambda u, v: add(V, (ax[0] * math.cos(u) * math.cos(v), ax[1] * math.cos(u) * math.sin(v), ax[2] * math.sin(u))), 12, 18)
-
-    # cochlea: base next to the vestibule, apex pointing anterolaterally and slightly down
-    axis = norm(comb((A, 0.80), (L, 0.55), (S, -0.20)))
-    e1 = norm(cross(axis, S))
-    e2 = cross(axis, e1)
-    base = comb((V, 1.0), (A, 0.0046), (L, -0.0010), (S, -0.0012))
-    path, rad = [], []
-    turns, steps = 2.6, 96
-    for i in range(steps + 1):
-        f = i / steps
-        ang = 2 * math.pi * turns * f + math.pi * 0.9
-        r = 0.0036 * (1 - f) ** 0.8 + 0.0008
-        path.append(comb((base, 1.0), (axis, 0.0042 * f), (e1, r * math.cos(ang)), (e2, r * math.sin(ang))))
-        rad.append(0.00105 * (1 - f) + 0.00045 * f)
-    cochlea = tube(path, rad, 10)
-
-    def canal(centre, a, b, R=0.0032, r=0.00055, gap=110):
-        """An arc in the plane (a, b) around `centre`, open over `gap` degrees on the -a side (towards the vestibule)."""
-        pts = []
-        half = math.radians(180 - gap / 2)
-        for i in range(41):
-            t = -half + 2 * half * i / 40
-            pts.append(comb((centre, 1.0), (a, R * math.cos(t)), (b, R * math.sin(t))))
-        return tube(pts, [r * (1.5 if i < 4 else 1.0) for i in range(41)], 8)     # the first few rings: the ampulla
-
-    d_ant = norm(comb((A, 0.7), (L, 0.7)))                          # the anterior canal's plane runs anterolaterally
-    d_post = norm(comb((P, 0.7), (L, 0.7)))                         # the posterior canal's plane runs posterolaterally
-    anterior = canal(comb((V, 1.0), (S, 0.0031), (P, 0.0006)), S, d_ant)
-    posterior = canal(comb((V, 1.0), (d_post, 0.0027), (S, -0.0004), (P, 0.0012)), d_post, S)
-    lateral = canal(comb((V, 1.0), (norm(comb((L, 0.8), (P, 0.6))), 0.0030), (S, 0.0004)), norm(comb((L, 0.8), (P, 0.6))), norm(comb((P, 0.8), (L, -0.6))))
-    return {'vestibule': vestibule, 'cochlea': cochlea, 'anterior-semicircular-canal': anterior,
-            'posterior-semicircular-canal': posterior, 'lateral-semicircular-canal': lateral}
+    data = json.load(open(os.path.join(HERE, 'data', 'bony_labyrinth.json')))
+    assert data['side'] == 'right'
+    out, volume = {}, 0.0
+    for key, part in data['parts'].items():
+        m = Mesh()
+        m.v = [comb((foot, 1.0), (L, l * 0.001), (A, a * 0.001), (S, s_ * 0.001)) for l, a, s_ in part['v']]
+        m.t = [tuple(t) for t in part['t']]
+        out[key] = close_holes(m)
+        volume += sum(dot(m.v[a], cross(m.v[b], m.v[c])) for a, b, c in m.t)
+    if volume < 0:                                                  # the scan's triangles ran the other way: turn them outwards
+        for m in out.values():
+            m.t = [(a, c, b) for a, b, c in m.t]
+    return out
 
 
 DESCRIPTIONS = {
@@ -212,15 +217,15 @@ DESCRIPTIONS = {
               '11 cm long. They filter the blood, remove waste as urine and regulate water, salts and blood pressure. '
               'This mesh is an in-house model fitted around the renal pelvis and calyces.',
     'Vestibule': 'The vestibule is the central chamber of the bony labyrinth of the inner ear, medial to the oval window. '
-                 'It houses the utricle and saccule, which sense linear acceleration and head tilt. In-house schematic model.',
+                 'It houses the utricle and saccule, which sense linear acceleration and head tilt. From a micro-CT scan of a human bony labyrinth (Wimmer et al. 2019, CC BY 4.0).',
     'Cochlea': 'The cochlea is the spiral cavity of the inner ear, about two and a half turns around the modiolus. '
-               'It converts the vibrations delivered by the stapes into nerve impulses. In-house schematic model.',
+               'It converts the vibrations delivered by the stapes into nerve impulses. From a micro-CT scan of a human bony labyrinth (Wimmer et al. 2019, CC BY 4.0).',
     'Anterior semicircular canal': 'One of the three semicircular canals of the inner ear, each sensing rotation of the '
-                                   'head in its own plane. The anterior canal lies in a vertical plane. In-house schematic model.',
+                                   'head in its own plane. The anterior canal lies in a vertical plane. From a micro-CT scan of a human bony labyrinth (Wimmer et al. 2019, CC BY 4.0).',
     'Posterior semicircular canal': 'One of the three semicircular canals of the inner ear. The posterior canal lies in a '
-                                    'vertical plane roughly perpendicular to the anterior canal. In-house schematic model.',
+                                    'vertical plane roughly perpendicular to the anterior canal. From a micro-CT scan of a human bony labyrinth (Wimmer et al. 2019, CC BY 4.0).',
     'Lateral semicircular canal': 'One of the three semicircular canals of the inner ear. The lateral canal is nearly '
-                                  'horizontal and senses turning of the head from side to side. In-house schematic model.',
+                                  'horizontal and senses turning of the head from side to side. From a micro-CT scan of a human bony labyrinth (Wimmer et al. 2019, CC BY 4.0).',
     'White matter of telencephalon': 'The white matter of a cerebral hemisphere: the bundles of myelinated nerve fibres beneath '
                                      'the cortex that connect its regions with each other and with the rest of the nervous system. '
                                      'In-house body: the envelope of the cortex drawn in by the thickness of the cortex.',
@@ -323,10 +328,10 @@ def main():
     names = {'vestibule': 'Vestibule', 'cochlea': 'Cochlea', 'anterior-semicircular-canal': 'Anterior semicircular canal',
              'posterior-semicircular-canal': 'Posterior semicircular canal', 'lateral-semicircular-canal': 'Lateral semicircular canal'}
     for key, m in right.items():
-        built.append((f'{key}-r', names[key], 'r', 'nervous', 'cartilage', ['Inner ear (in-house).g'], m))
+        built.append((f'{key}-r', names[key], 'r', 'nervous', 'cartilage', ['Bony labyrinth.g', 'Inner ear.g'], m))
         left = m.mirrored_x()
         left.v = [(x + 2 * mid, y, z) for x, y, z in left.v]
-        built.append((f'{key}-l', names[key], 'l', 'nervous', 'cartilage', ['Inner ear (in-house).g'], left))
+        built.append((f'{key}-l', names[key], 'l', 'nervous', 'cartilage', ['Bony labyrinth.g', 'Inner ear.g'], left))
 
     env_path = os.path.join(HERE, 'brain_envelope.json')
     if os.path.exists(env_path):
@@ -359,7 +364,7 @@ def main():
             o['tissue'] = EYE_PARTS[o['name']]
             o['tissues'] = [o['tissue']]
     write_glb(OUT, [(zid, tissue, m) for zid, _, _, _, tissue, _, m in built])
-    man['inhouse'] = {'file': os.path.basename(OUT), 'license': 'CC0-1.0 (kidneys, inner ear); CC BY-SA 4.0 (white matter, derived from the cortex)',
+    man['inhouse'] = {'file': os.path.basename(OUT), 'license': 'CC0-1.0 (kidneys); CC BY 4.0 (inner ear, adapted from Wimmer et al. 2019, doi:10.5281/zenodo.3355272); CC BY-SA 4.0 (white matter, derived from the cortex)',
                       'organs': len(built), 'bytes': os.path.getsize(OUT),
                       'note': 'in-house replacements for meshes excluded for licence reasons (pipeline/build_inhouse.py)'}
     with open(MANIFEST, 'w') as f:
