@@ -109,9 +109,11 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
 - Open sheets (retinacula, joint capsules, aponeuroses modelled as a single surface) are listed in
   `web/public/assets/sheets.json` by `web/scripts/annotate-open.mjs`. They are clipped by the section but never capped.
 - Fascia (membranes, sacs, envelopes) is clipped but not capped: "inside a membrane" has no reliable meaning.
-- The skin arrives as regional double-walled patches. The loader sorts its triangles into outer and inner wall
-  (`classifySkinWalls`) so that the whole body interior fills when cut, and rebuilds the outer normals across patches.
-  The interior is then decided per pixel from the nearest outer-skin faces behind the plane, not by counting every
+- The skin arrives as regional double-walled patches (outer wall, inner wall, a rim between them). The loader splits
+  each patch into smooth sheets at its creases and lets every sheet vote on which wall it is, by counting the walls a
+  ray crosses on its way out (`classifySkinWalls`); the source's own "Skin-in" marking, carried through the build as
+  class `skin_in`, is one more weak vote. It then rebuilds the outer normals across patches, so borders do not show.
+  The body interior is decided per pixel from the nearest outer-skin faces behind the plane, not by counting every
   skin face along the ray, so a mistake in one body part cannot leak into another.
 - In a dissection, an organ that is left whole is still cut when the plane passes through its middle (the diaphragm,
   the heart and the aorta in a mid-sagittal cut), and removed in one piece when it lies mostly in the removed half.

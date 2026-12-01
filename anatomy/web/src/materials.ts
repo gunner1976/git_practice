@@ -142,7 +142,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
     m.normalScale.copy(base.normalScale);
     m.color.copy(base.color);
     if (cls === 'bone') m.color.multiply(new THREE.Color(0.86, 0.80, 0.70));   // dry ivory, not chalk
-    if (cls === 'skin') m.color.multiply(new THREE.Color(0.74, 0.68, 0.65));   // the tile is near-white once subsurface light is added
+    if (cls === 'skin' || cls === 'skin_in') m.color.multiply(new THREE.Color(0.74, 0.68, 0.65));   // the tile is near-white once subsurface light is added
     m.roughness = 1.0;                                  // the roughness tile carries the actual value
   } else {
     m.color.setRGB(p.color[0], p.color[1], p.color[2]);  // manifest colours are linear
@@ -167,7 +167,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
     uClipOn: section.uOn,
     uCut: section.uCut,
     uFibrous: { value: fibrous },
-    uTintAmt: { value: cls === 'skin' || cls === 'hair' ? 0 : 1 },   // skin is one surface made of many regional patches: no per-patch tone
+    uTintAmt: { value: cls === 'skin' || cls === 'skin_in' || cls === 'hair' ? 0 : 1 },   // skin is one surface made of many regional patches: no per-patch tone
   };
   m.userData.uniforms = uniforms;
 

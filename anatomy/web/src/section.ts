@@ -314,10 +314,10 @@ export class SectionCapPass extends Pass {
     renderer.setClearColor(0x000000, 0);
     this.scene.overrideMaterial = this.skinMaterial;
     renderer.setRenderTarget(this.skinRT);
-    renderer.setClearColor(FAR, 1000);                 // "no face": farther than anything
+    renderer.setClearColor(FAR, 1);                    // "no face": farther than anything (render() clears with this)
     renderer.clear();
-    renderer.setClearColor(0x000000, 0);
     renderer.render(this.scene, cam);
+    renderer.setClearColor(0x000000, 0);
     cu.tSkin.value = this.skinRT.texture;
     this.scene.overrideMaterial = this.countMaterial;
     renderer.setRenderTarget(this.countRT);
@@ -493,6 +493,7 @@ const COMPOSITE_FS = /* glsl */`
   void main(){
     vec4 scene = texture2D(tColor, vUv);
     vec4 cap = texture2D(tCap, vUv);
+    if (uDebug == 6) { vec2 sk = texture2D(tSkin, vUv).rg; gl_FragColor = vec4(sk.r > 500.0 ? 0.0 : 0.2 + sk.r * 2.0, sk.g > 500.0 ? 0.0 : 0.2 + sk.g * 2.0, 0.0, 1.0); return; }
     if (uDebug == 5) { vec4 c = texture2D(tCount, vUv); gl_FragColor = vec4(max(c.g, 0.0) * 0.5, max(-c.g, 0.0) * 0.5, 0.0, 1.0); return; }
     if (uDebug == 2) { vec4 c = texture2D(tCount, vUv); vec2 sk = texture2D(tSkin, vUv).rg; gl_FragColor = vec4((sk.g < 500.0 && sk.g < sk.r + ${SKIN_LAYER}) ? 0.7 : 0.0, c.b * 0.5, c.a * 0.5, 1.0); return; }
     if (cap.r == 0.0) { gl_FragColor = scene; return; }

@@ -533,6 +533,8 @@ def classify(obj, rules, default):
     else:
         counts[0] = len(obj.data.polygons)
     dominant = classes[max(range(len(slots)), key=lambda i: counts[i])] if slots else by_name
+    if dominant == 'skin_in':                         # the inner wall of a skin patch (Skin-in slot) is still skin
+        dominant = 'skin'
     return dominant, slots, classes
 
 

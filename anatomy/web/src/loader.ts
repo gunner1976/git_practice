@@ -119,7 +119,7 @@ function prepareGeometry(geom: THREE.BufferGeometry, world: THREE.Matrix4, cls: 
   const cq = [0, 1, 2].map((a) => Math.round(THREE.MathUtils.clamp((c.getComponent(a) - CENTRE_LO.getComponent(a)) / CENTRE_SPAN, 0, 1) * 65535));
   const id = classId(cls), hash = organHash(organ.id);
   const fib = (FIBROUS[cls] ?? 0) > 0;
-  const flatAO = cls === 'skin' || cls === 'hair';     // skin patches were baked one by one: their rims would show as dark seams
+  const flatAO = cls === 'skin' || cls === 'skin_in' || cls === 'hair';     // skin patches were baked one by one: their rims would show as dark seams
   const model = fib ? fibreModels?.get(`${organ.name}|${organ.side ?? ''}`) : undefined;
   let axis = new THREE.Vector3(0, 1, 0);
   if (fib && !model) axis = principalAxis(pos, world);
@@ -150,25 +150,38 @@ function prepareGeometry(geom: THREE.BufferGeometry, world: THREE.Matrix4, cls: 
 }
 
 /**
- * The skin is modelled as a thin closed shell (an outer and an inner wall a few millimetres apart), so "inside
- * the skin mesh" is only the skin itself. To fill the body interior when it is cut, the count pass needs the
- * OUTER wall alone. Outer-wall vertices face open air, inner-wall vertices face the enclosed body cavity; the
- * two are told apart by how many walls a ray leaving the vertex crosses (see below).
- * Inner-wall vertices get the class `skin_in`.
+ * The skin is modelled as regional patches, each a thin closed shell: an outer wall, an inner wall a few
+ * millimetres below it, and a rim joining the two along the patch border. "Inside the skin mesh" is therefore
+ * only the skin itself; to fill the whole body interior when it is cut, the section needs the OUTER wall alone.
+ *
+ * Sorting it out, robustly:
+ *  1. Each patch is split into smooth sheets: triangles joined across an edge belong together unless the edge
+ *     is a crease. The walls meet the rim at right angles, so outer wall, rim and inner wall come apart.
+ *  2. Each sheet votes as a whole. From a sample of its triangles a ray is sent off along the normal: open air
+ *     is a multiple of four wall crossings away (outer, inner, inner, outer for every body part in the way), the
+ *     body cavity two more. The same question is asked from the triangle's other face (three or one, mod 4).
+ *     The source's own marking of the inner wall (a "Skin-in" material, carried through as class skin_in) counts
+ *     as one more, weak, vote: it is right for most faces but wrong for whole chunks of some patches.
+ *  3. Vertices of outer sheets get the class skin, all others skin_in; a triangle spanning both (the rim) belongs
+ *     to neither surface.
+ *  4. Outer normals are rebuilt from outer triangles only and shared across patches, so patch borders (where the
+ *     stored normal leans into the rim) do not show as seams.
  */
 function classifySkinWalls(meshes: OrganMesh[]) {
   const t0 = performance.now();
   const skinId = classId('skin'), innerId = classId('skin_in');
-  const skins = meshes.filter((m) => Math.round((m.geometry.attributes.organ as THREE.BufferAttribute).getX(0) * 255) === skinId);
+  const classOf = (m: OrganMesh) => Math.round((m.geometry.attributes.organ as THREE.BufferAttribute).getX(0) * 255);
+  const skins = meshes.filter((m) => { const c = classOf(m); return c === skinId || c === innerId; });
   if (!skins.length) return;
-  // one world-space soup of all skin triangles
+  const v = new THREE.Vector3(), nrm = new THREE.Vector3(), d = new THREE.Vector3(), cen = new THREE.Vector3();
+  const pa = new THREE.Vector3(), pb = new THREE.Vector3(), pc = new THREE.Vector3();
+
+  // one world-space soup of all skin triangles, for the crossing counts
   let nTri = 0;
-  for (const m of skins) nTri += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
+  for (const m of skins) { m.updateMatrixWorld(true); nTri += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3; }
   const soup = new Float32Array(nTri * 9);
-  const v = new THREE.Vector3();
   let o = 0;
   for (const m of skins) {
-    m.updateMatrixWorld(true);
     const pos = m.geometry.attributes.position, idx = m.geometry.index;
     const n = idx ? idx.count : pos.count;
     for (let i = 0; i < n; i++) { v.fromBufferAttribute(pos, idx ? idx.getX(i) : i).applyMatrix4(m.matrixWorld); soup[o++] = v.x; soup[o++] = v.y; soup[o++] = v.z; }
@@ -176,116 +189,117 @@ function classifySkinWalls(meshes: OrganMesh[]) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(soup, 3));
   const bvh = new MeshBVH(g);
-  // Walls are told apart by counting: the skin layer is a closed thin solid, so a ray leaving a point in open
-  // air crosses its walls a multiple of four times (outer, inner, inner, outer for each body part it traverses),
-  // while a ray leaving a point in the body cavity crosses two more (inner, outer) on its way out. Several rays
-  // vote, because a ray that runs through the seam between two patches picks up two extra crossings.
-  const dirs: THREE.Vector3[] = [new THREE.Vector3(0, 0, 0)];
-  for (const a of [[1, 1, 1], [-1, -1, 1], [1, -1, -1], [-1, 1, -1], [1, 0, 0], [0, 1, 0], [0, 0, 1], [-1, 0, 0], [0, -1, 0], [0, 0, -1]]) dirs.push(new THREE.Vector3(a[0], a[1], a[2]).normalize());
-  const ray = new THREE.Ray(), nrm = new THREE.Vector3(), d = new THREE.Vector3();
-  const pa = new THREE.Vector3(), pb = new THREE.Vector3(), pc = new THREE.Vector3(), cen = new THREE.Vector3();
-  let inner = 0, total = 0, flipped = 0;
-  // Triangles vote, not vertices: a vertex on a patch border belongs to the outer wall and to the rim at once,
-  // and its averaged normal points nowhere useful. A vertex is on the outer wall if any outer triangle uses it.
-  for (const m of skins) {
-    const pos = m.geometry.attributes.position, idx = m.geometry.index, org = m.geometry.attributes.organ as THREE.BufferAttribute;
-    const n = idx ? idx.count : pos.count;
-    const flip = m.matrixWorld.determinant() < 0 ? -1 : 1;
-    const outer = new Uint8Array(pos.count), lab = new Uint8Array(n / 3);
-    for (let t = 0; t < n; t += 3) {
-      const i0 = idx ? idx.getX(t) : t, i1 = idx ? idx.getX(t + 1) : t + 1, i2 = idx ? idx.getX(t + 2) : t + 2;
-      pa.fromBufferAttribute(pos, i0).applyMatrix4(m.matrixWorld); pb.fromBufferAttribute(pos, i1).applyMatrix4(m.matrixWorld); pc.fromBufferAttribute(pos, i2).applyMatrix4(m.matrixWorld);
-      nrm.subVectors(pb, pa).cross(v.subVectors(pc, pa)).multiplyScalar(flip);
-      if (nrm.lengthSq() < 1e-18) continue;
-      nrm.normalize();
-      cen.copy(pa).add(pb).add(pc).multiplyScalar(1 / 3);
-      let air = 0, cavity = 0;
-      for (let k = 0; k < dirs.length; k++) {
-        d.copy(nrm).addScaledVector(dirs[k], 0.6);
-        if (d.dot(nrm) <= 0.3) continue;                   // stay on the triangle's own side
-        d.normalize();
-        ray.origin.copy(cen).addScaledVector(nrm, 0.0005); ray.direction.copy(d);
-        const c = bvh.raycast(ray, THREE.DoubleSide).length & 3;
-        if (c === 0) air++; else if (c === 2) cavity++;
-        // the same question asked from the other face: starting inside the skin layer and going back through it,
-        // an outer triangle sees three more walls (mod 4), an inner triangle one. This probe does not care if a
-        // neighbouring patch overlaps the triangle on its outer side.
-        ray.origin.copy(cen).addScaledVector(nrm, -0.0005); ray.direction.copy(d).negate();
-        const c2 = bvh.raycast(ray, THREE.DoubleSide).length & 3;
-        if (c2 === 3) air++; else if (c2 === 1) cavity++;
-        if (Math.abs(air - cavity) >= 2) break;            // both probes agree: decided (the cut tolerates the odd mistake)
-      }
-      // a false "outer" punches a hole in the cut, a false "inner" is healed by its neighbours: ask for a clear majority
-      if (air - cavity >= 2) lab[t / 3] = 1;
-    }
-    // triangle adjacency, by welded position
-    const weld = new Map<string, number>(), vid = new Int32Array(pos.count);
-    // quantized positions (integers, normalized or not) weld exactly; float positions at 0.05 mm
-    const qs = (pos as THREE.BufferAttribute).array instanceof Float32Array ? 2e4 : (pos as THREE.BufferAttribute).normalized ? 32767 : 1;
-    for (let i = 0; i < pos.count; i++) {
-      const k = `${Math.round(pos.getX(i) * qs)},${Math.round(pos.getY(i) * qs)},${Math.round(pos.getZ(i) * qs)}`;
-      let id = weld.get(k); if (id === undefined) weld.set(k, id = weld.size); vid[i] = id;
-    }
-    const edges = new Map<number, number[]>();
-    const corner = (t: number, j: number) => vid[idx ? idx.getX(t + j) : t + j];
-    for (let t = 0; t < n; t += 3) for (let j = 0; j < 3; j++) {
-      const a = corner(t, j), b = corner(t, (j + 1) % 3), e = a < b ? a * 4194304 + b : b * 4194304 + a;
-      const l = edges.get(e); if (l) l.push(t / 3); else edges.set(e, [t / 3]);
-    }
-    // Mark by welded position, so a triangle that was split off from its neighbours (its own vertices, typically
-    // because it is wound the wrong way round and so has a different normal) joins the wall it lies in.
-    const outerAt = new Uint8Array(weld.size);
-    for (let t = 0; t < n; t += 3) if (lab[t / 3]) for (let j = 0; j < 3; j++) outerAt[corner(t, j)] = 1;
-    for (let i = 0; i < pos.count; i++) outer[i] = outerAt[vid[i]];
-    // Such a triangle lies in the outer wall but faces the wrong way: it would be counted as an entry instead of an
-    // exit and leave a triangular hole in the cut. Turn it round when it opposes its outer neighbours.
-    if (idx) {
-      const faceN = (t: number, out: THREE.Vector3) => {
-        pa.fromBufferAttribute(pos, idx.getX(t)); pb.fromBufferAttribute(pos, idx.getX(t + 1)); pc.fromBufferAttribute(pos, idx.getX(t + 2));
-        return out.subVectors(pb, pa).cross(v.subVectors(pc, pa));
-      };
-      const mine = new THREE.Vector3(), theirs = new THREE.Vector3(), sum = new THREE.Vector3();
-      let turned = 0;
+  const ray = new THREE.Ray();
+  const tilt = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(1, 1, 1).normalize(), new THREE.Vector3(-1, 1, -1).normalize()];
+
+  // patches: every mesh of one organ (the outer and inner primitives of current assets, or the single one of older ones)
+  const patches = new Map<string, OrganMesh[]>();
+  for (const m of skins) { const l = patches.get(m.userData.zid); if (l) l.push(m); else patches.set(m.userData.zid, [m]); }
+  const outerOf = new Map<OrganMesh, Uint8Array>();
+  let sheets = 0, flipped = 0;
+  for (const parts of patches.values()) {
+    // triangles of the patch, welded by position
+    const weld = new Map<string, number>();
+    const tri: { m: OrganMesh; t: number; a: number; b: number; c: number; n: THREE.Vector3; area: number; cen: THREE.Vector3; file: number }[] = [];
+    for (const m of parts) {
+      const pos = m.geometry.attributes.position, idx = m.geometry.index, n = idx ? idx.count : pos.count;
+      const flip = m.matrixWorld.determinant() < 0 ? -1 : 1, file = classOf(m) === skinId ? 1 : -1;
+      const id = (i: number) => { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); const k = `${Math.round(v.x * 1e5)},${Math.round(v.y * 1e5)},${Math.round(v.z * 1e5)}`; let w = weld.get(k); if (w === undefined) weld.set(k, w = weld.size); return w; };
       for (let t = 0; t < n; t += 3) {
-        if (lab[t / 3] || !outerAt[corner(t, 0)] || !outerAt[corner(t, 1)] || !outerAt[corner(t, 2)]) continue;
-        sum.set(0, 0, 0);
-        for (let j = 0; j < 3; j++) { const a = corner(t, j), b = corner(t, (j + 1) % 3); for (const o of edges.get(a < b ? a * 4194304 + b : b * 4194304 + a)!) if (o !== t / 3 && lab[o]) sum.add(faceN(o * 3, theirs).normalize()); }
-        if (sum.lengthSq() > 0 && faceN(t, mine).dot(sum) < 0) { const i1 = idx.getX(t + 1); idx.setX(t + 1, idx.getX(t + 2)); idx.setX(t + 2, i1); turned++; }
+        const i0 = idx ? idx.getX(t) : t, i1 = idx ? idx.getX(t + 1) : t + 1, i2 = idx ? idx.getX(t + 2) : t + 2;
+        pa.fromBufferAttribute(pos, i0).applyMatrix4(m.matrixWorld); pb.fromBufferAttribute(pos, i1).applyMatrix4(m.matrixWorld); pc.fromBufferAttribute(pos, i2).applyMatrix4(m.matrixWorld);
+        const fn = new THREE.Vector3().subVectors(pb, pa).cross(v.subVectors(pc, pa)).multiplyScalar(flip);
+        const area = fn.length() * 0.5;
+        if (area < 1e-12) continue;
+        tri.push({ m, t, a: id(i0), b: id(i1), c: id(i2), n: fn.normalize(), area, cen: new THREE.Vector3().copy(pa).add(pb).add(pc).multiplyScalar(1 / 3), file });
       }
-      if (turned) { idx.needsUpdate = true; flipped += turned; }
     }
-    for (let i = 0; i < pos.count; i++) { total++; if (!outer[i]) { org.setX(i, innerId / 255); inner++; } }
-    org.needsUpdate = true;
+    // smooth sheets: union triangles across every edge that is not a crease
+    const parent = new Int32Array(tri.length).map((_, i) => i);
+    const find = (i: number): number => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+    const edges = new Map<number, number[]>(), W = weld.size + 1;
+    tri.forEach((q, i) => { for (const [x, y] of [[q.a, q.b], [q.b, q.c], [q.c, q.a]]) { const e = x < y ? x * W + y : y * W + x; const l = edges.get(e); if (l) l.push(i); else edges.set(e, [i]); } });
+    for (const l of edges.values()) if (l.length === 2 && tri[l[0]].n.dot(tri[l[1]].n) > 0.5) parent[find(l[0])] = find(l[1]);
+    const members = new Map<number, number[]>();
+    tri.forEach((_, i) => { const r = find(i); const l = members.get(r); if (l) l.push(i); else members.set(r, [i]); });
+    // each sheet votes
+    const outerTri = new Uint8Array(tri.length);
+    for (const list of members.values()) {
+      sheets++;
+      let score = 0, areaAll = 0, areaFile = 0;
+      for (const i of list) { areaAll += tri[i].area; areaFile += tri[i].area * tri[i].file; }
+      const step = Math.max(1, Math.floor(list.length / 16));
+      let asked = 0;
+      for (let k = 0; k < list.length; k += step) {
+        const q = tri[list[k]];
+        for (const tl of tilt) {
+          d.copy(q.n).addScaledVector(tl, 0.6);
+          if (d.dot(q.n) <= 0.3) continue;
+          d.normalize();
+          ray.origin.copy(q.cen).addScaledVector(q.n, 0.0005); ray.direction.copy(d);
+          const c1 = bvh.raycast(ray, THREE.DoubleSide).length & 3;
+          if (c1 === 0) score++; else if (c1 === 2) score--;
+          ray.origin.copy(q.cen).addScaledVector(q.n, -0.0005); ray.direction.copy(d).negate();
+          const c2 = bvh.raycast(ray, THREE.DoubleSide).length & 3;
+          if (c2 === 3) score++; else if (c2 === 1) score--;
+          asked += 2;
+        }
+      }
+      score += 0.2 * asked * (areaFile / areaAll);              // the source's marking: a fifth of the say
+      if (score > 0) for (const i of list) outerTri[i] = 1;
+    }
+    // vertices of outer sheets, by welded position (so a split-off vertex joins the wall it lies in)
+    const outerAt = new Uint8Array(weld.size);
+    tri.forEach((q, i) => { if (outerTri[i]) { outerAt[q.a] = 1; outerAt[q.b] = 1; outerAt[q.c] = 1; } });
+    for (const m of parts) outerOf.set(m, new Uint8Array(m.geometry.attributes.position.count));
+    tri.forEach((q) => {
+      const idx = q.m.geometry.index, out = outerOf.get(q.m)!;
+      const i0 = idx ? idx.getX(q.t) : q.t, i1 = idx ? idx.getX(q.t + 1) : q.t + 1, i2 = idx ? idx.getX(q.t + 2) : q.t + 2;
+      out[i0] = outerAt[q.a]; out[i1] = outerAt[q.b]; out[i2] = outerAt[q.c];
+    });
+    // a triangle that lies in the outer wall but is wound the wrong way round would count as an entry instead of
+    // an exit: turn it round when it opposes its outer neighbours
+    tri.forEach((q, i) => {
+      const idx = q.m.geometry.index;
+      if (!idx || outerTri[i] || !outerAt[q.a] || !outerAt[q.b] || !outerAt[q.c]) return;
+      cen.set(0, 0, 0);
+      for (const [x, y] of [[q.a, q.b], [q.b, q.c], [q.c, q.a]]) for (const j of edges.get(x < y ? x * W + y : y * W + x)!) if (j !== i && outerTri[j]) cen.add(tri[j].n);
+      if (cen.lengthSq() > 0 && q.n.dot(cen) < 0) { const i1 = idx.getX(q.t + 1); idx.setX(q.t + 1, idx.getX(q.t + 2)); idx.setX(q.t + 2, i1); idx.needsUpdate = true; flipped++; }
+    });
   }
   g.dispose();
-  console.info(`skin walls: ${inner} of ${total} vertices on the inner wall, ${flipped} triangles turned round, ${Math.round(performance.now() - t0)} ms`);
+  let inner = 0, total = 0;
+  for (const m of skins) {
+    const org = m.geometry.attributes.organ as THREE.BufferAttribute, out = outerOf.get(m)!;
+    for (let i = 0; i < org.count; i++) { total++; if (out[i]) org.setX(i, skinId / 255); else { org.setX(i, innerId / 255); inner++; } }
+    org.needsUpdate = true;
+  }
+  console.info(`skin walls: ${inner} of ${total} vertices on the inner wall, ${sheets} sheets in ${patches.size} patches, ${flipped} triangles turned round, ${Math.round(performance.now() - t0)} ms`);
 
-  // The skin arrives as regional patches, each a closed shell: at a patch border the stored normal leans towards
-  // the rim that joins the two walls, which shows as a seam. Rebuild the outer wall's normals from outer-wall
-  // triangles only, shared between patches wherever their border vertices coincide.
+  // Outer normals: at a patch border the stored normal leans towards the rim, which shows as a seam. Rebuild them
+  // from outer-wall triangles only, shared between patches wherever their border vertices coincide.
   const acc = new Map<string, THREE.Vector3>();
   const keyOf = (p: THREE.Vector3) => `${Math.round(p.x / 0.0003)},${Math.round(p.y / 0.0003)},${Math.round(p.z / 0.0003)}`;
-  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), fn = new THREE.Vector3();
-  const isOuter = (org: THREE.BufferAttribute, i: number) => Math.round(org.getX(i) * 255) === skinId;
+  const fn = new THREE.Vector3();
   for (const m of skins) {
-    const pos = m.geometry.attributes.position, idx = m.geometry.index, org = m.geometry.attributes.organ as THREE.BufferAttribute;
+    const pos = m.geometry.attributes.position, idx = m.geometry.index, out = outerOf.get(m)!;
     const n = idx ? idx.count : pos.count;
     const flip = m.matrixWorld.determinant() < 0 ? -1 : 1;
     for (let t = 0; t < n; t += 3) {
       const i0 = idx ? idx.getX(t) : t, i1 = idx ? idx.getX(t + 1) : t + 1, i2 = idx ? idx.getX(t + 2) : t + 2;
-      if (!isOuter(org, i0) || !isOuter(org, i1) || !isOuter(org, i2)) continue;
-      a.fromBufferAttribute(pos, i0).applyMatrix4(m.matrixWorld); b.fromBufferAttribute(pos, i1).applyMatrix4(m.matrixWorld); c.fromBufferAttribute(pos, i2).applyMatrix4(m.matrixWorld);
-      fn.subVectors(b, a).cross(v.subVectors(c, a)).multiplyScalar(flip);          // area-weighted face normal
-      for (const p of [a, b, c]) { const k = keyOf(p); const s = acc.get(k); if (s) s.add(fn); else acc.set(k, fn.clone()); }
+      if (!out[i0] || !out[i1] || !out[i2]) continue;
+      pa.fromBufferAttribute(pos, i0).applyMatrix4(m.matrixWorld); pb.fromBufferAttribute(pos, i1).applyMatrix4(m.matrixWorld); pc.fromBufferAttribute(pos, i2).applyMatrix4(m.matrixWorld);
+      fn.subVectors(pb, pa).cross(v.subVectors(pc, pa)).multiplyScalar(flip);          // area-weighted face normal
+      for (const p of [pa, pb, pc]) { const k = keyOf(p); const s = acc.get(k); if (s) s.add(fn); else acc.set(k, fn.clone()); }
     }
   }
   const m3 = new THREE.Matrix3();
   for (const m of skins) {
-    const pos = m.geometry.attributes.position, nor = m.geometry.attributes.normal as THREE.BufferAttribute | undefined, org = m.geometry.attributes.organ as THREE.BufferAttribute;
+    const pos = m.geometry.attributes.position, nor = m.geometry.attributes.normal as THREE.BufferAttribute | undefined, out = outerOf.get(m)!;
     if (!nor) continue;
     m3.setFromMatrix4(m.matrixWorld).transpose();                                   // world normal -> local
     for (let i = 0; i < pos.count; i++) {
-      if (!isOuter(org, i)) continue;
+      if (!out[i]) continue;
       const s = acc.get(keyOf(v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld)));
       if (!s || s.lengthSq() < 1e-20) continue;
       nrm.copy(s).applyMatrix3(m3).normalize();

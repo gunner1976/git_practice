@@ -121,7 +121,7 @@
       "^Cochlear (cupula|duct|aqueduct)",
       "^Semicircular",
       "^Vestibule",
-      "^Vestibular (aqueduct|labyrinth)",
+      "^Vestibular (aqueduct|labyrinth|nerve)",
       "^Membranous labyrinth",
       "^Bony labyrinth",
       "^Utricle",
@@ -241,6 +241,10 @@
       "class": "organ",
       "material": "^(Organ|Uterus|Genital)",
       "name": "(uterus|vagina|penis|scrotum|fallopian|uterine|seminal|epididymis|vas deferens|ductus deferens|clitoris|labia)"
+    },
+    {
+      "class": "skin_in",
+      "material": "^Skin-in"
     },
     {
       "class": "skin",
@@ -635,6 +639,26 @@
       "bump": 0.35,
       "cavity": 0.25,
       "fibrous": 1.2
+    },
+    "skin_in": {
+      "color": [
+        0.8,
+        0.6,
+        0.5
+      ],
+      "roughness": 0.48,
+      "sss": 0.7,
+      "sss_color": [
+        0.9,
+        0.5,
+        0.4
+      ],
+      "specular": 0.4,
+      "sheen": 0.2,
+      "clearcoat": 0.0,
+      "coat_rough": 0.5,
+      "bump": 0.3,
+      "cavity": 0.3
     }
   },
   "tile_resolution": 1024,
