@@ -137,8 +137,6 @@ const SCAPULAR_LIGAMENTS = /acromi|scapular ligament|glenohumeral|glenoid|coraco
 const ARM_SKIN = /region of arm|bicipital groove|deltoid region|cubital fossa|region of elbow|forearm|region of wrist|radial foveola|^palm$|dorsum of hand|digits of hand/i, NAIL = /nail|perionyx|eponychium|hyponychium|lunule/i;
 /** Muscles that run from the trunk (or the shoulder blade) to the upper end of the humerus and form the folds of the armpit. */
 const TO_HUMERUS = /pectoralis major|latissimus dorsi|teres major/i;
-/** What the skin of the shoulder is laid over once the pose is set: the shoulder blade and the muscles on and around it. */
-const UNDER_SHOULDER_SKIN = /supraspinatus|infraspinatus|teres (major|minor)|subscapularis|latissimus dorsi|pectoralis major|trapezius|rhomboid/i;
 /** Muscles that tie the shoulder girdle to the trunk: they stretch between the two. */
 const TO_GIRDLE = /trapezius|pectoralis|latissimus|rhomboid|levator scapulae|subclavius|omohyoid/i;
 /** Share of raising the arm that comes from the shoulder girdle: nothing over the first 30 degrees, then 2 in 5, up to 60 degrees. */
@@ -161,7 +159,7 @@ export interface HeelRaise {
 
 /** How a vertex of the armpit follows the shoulder joint: `t` of the way with its anchor on the humerus (`at` metres down it), `depth` in front of (+) or behind the arm. */
 interface Fold { t: Float32Array; at: Float32Array; depth: Float32Array }
-interface Prepared { /** a spindle-shaped muscle: its axis from origin to insertion at rest (null: not one) */ belly?: { from: THREE.Vector3; axis: THREE.Vector3; len: number } | null; wrap?: Partial<Record<Side, { idx: Uint32Array }>>; seam?: Float32Array; rest: Float32Array; restN: Float32Array | null; box: THREE.Box3; w: (Float32Array | number | null)[]; fold: (Fold | undefined)[]; deformed: boolean; sig: string }
+interface Prepared { /** a spindle-shaped muscle: its axis from origin to insertion at rest (null: not one) */ belly?: { from: THREE.Vector3; axis: THREE.Vector3; len: number } | null; seam?: Float32Array; rest: Float32Array; restN: Float32Array | null; box: THREE.Box3; w: (Float32Array | number | null)[]; fold: (Fold | undefined)[]; deformed: boolean; sig: string }
 
 export class Rig {
   readonly joints: Joint[] = [];
@@ -173,7 +171,6 @@ export class Rig {
   private all: OrganMesh[] = [];
   private armSkin: Map<number, number[]> | null = null;
   private static cell(x: number, y: number, z: number) { return (Math.floor(x * 100) + 500) * 1048576 + (Math.floor(y * 100) + 500) * 1024 + Math.floor(z * 100) + 500; }
-  private static fine(x: number, y: number, z: number) { return (Math.round(x * 1000) + 2000) * 16777216 + (Math.round(y * 1000) + 2000) * 4096 + Math.round(z * 1000) + 2000; }
   private static ofArmSkin(mesh: OrganMesh) { const o: OrganEntry = mesh.userData.organ; return o.system === 'integumentary' && (ARM_SKIN.test(o.name) || (NAIL.test(o.name) && mesh.userData.centre.y > 0.4)); }
   /**
    * For a region of trunk skin: how close each vertex lies to the skin of the arm, 1 on the seam between the two
@@ -418,13 +415,15 @@ export class Rig {
       const sternoclavicular = new THREE.Vector3(medial(clav) + s * 0.009, clav.c.y, clav.hi.z - 0.012);
       const acromioclavicular = lm('Acromial facet', new THREE.Vector3(lateral(clav), clav.hi.y - 0.008, clav.lo.z + 0.015));
       const girdleTop = lm('Acromion', acromioclavicular).y, girdleBottom = scap.lo.y;
-      P[`girdleTop-${side}`] = new THREE.Vector3(0, girdleTop, 0); P[`girdleBottom-${side}`] = new THREE.Vector3(0, girdleBottom, 0);
       const girdleBox = new THREE.Box3(new THREE.Vector3(Math.min(0, s * 0.26), girdleBottom - 0.09, -0.2), new THREE.Vector3(Math.max(0, s * 0.26), girdleTop + 0.1, 0.2)).union(armBox[side]);
       // What goes with the girdle: the arm, and the region of the shoulder blade and collar bone, fading out towards
       // the midline, down the back below the shoulder blade, down the chest below the armpit, and up the neck.
       const girdleRegion = (p: THREE.Vector3) => {
         if (p.x * s <= 0 || p.y > girdleTop + 0.09) return 0;
-        const low = girdleBottom - 0.075 + 0.11 * smooth(-0.04, 0.04, p.z);
+        // Down the back and round the side as far as the shoulder blade swings (the skin over it has to go with it
+        // whole, or the blade and its muscles come through: this is the flare under a raised arm); on the front of
+        // the chest only down to the armpit.
+        const low = girdleBottom - 0.13 + 0.11 * smooth(0.03, 0.10, p.z);
         const neck = 0.09 * smooth(girdleTop - 0.03, girdleTop + 0.05, p.y);       // above the collar bone the neck is left out
         return smooth(neck, neck + 0.065, p.x * s) * smooth(low, low + 0.10, p.y) * (1 - smooth(girdleTop + 0.03, girdleTop + 0.09, p.y));
       };
@@ -885,7 +884,6 @@ export class Rig {
       if (nor) g.attributes.normal.needsUpdate = true;
       g.userData.bvhStale = true;
     }
-    this.wrapShoulders(meshes);
     this.onChange();
   }
 
@@ -907,80 +905,6 @@ export class Rig {
     }
     if (widest > 0.3 * l.rest || inside < 0.9 * n) return null;
     return (d.belly = { from: l.from, axis, len: l.rest });
-  }
-
-  /**
-   * Lay the skin of a raised shoulder over what is under it. The warp moves the shoulder blade and its muscles
-   * rigidly and the skin by position, so with the arm raised high they can end up outside the skin; here every
-   * vertex of trunk skin round the shoulder is pushed outwards, along its normal, until it clears them.
-   */
-  private wrapShoulders(meshes: OrganMesh[]) {
-    const ray = new THREE.Ray(), reach = 0.075, inner = TISSUE_CLASSES.indexOf('skin_in') + 1;
-    for (const side of ['l', 'r'] as Side[]) {
-      const much = smooth(125, 145, this.raised(side));   // with the arm lower nothing comes through, and the fold is clean without this
-      if (much <= 0) continue;
-      const s = side === 'l' ? 1 : -1, top = this.P[`girdleTop-${side}`].y + 0.05, bottom = this.P[`girdleBottom-${side}`].y - 0.10;
-      const under = meshes.filter((m) => {
-        const o: OrganEntry = m.userData.organ;
-        return o.side === side && this.prepared.get(m)?.deformed && ((o.system === 'skeletal' && o.name === 'Scapula') || (o.system === 'muscular' && (o.role ?? 'organ') === 'organ' && UNDER_SHOULDER_SKIN.test(o.name)));
-      });
-      if (!under.length) continue;
-      Rig.refit(under);
-      const trees = under.map((m) => (m.geometry as THREE.BufferGeometry & { boundsTree?: { raycastFirst: (r: THREE.Ray, side: THREE.Side, near?: number, far?: number) => { distance: number } | null } }).boundsTree).filter((t) => !!t);
-      // 1. how far each vertex has to be lifted to clear what is under it
-      const jobs: { mesh: OrganMesh; d: Prepared; idx: Uint32Array; lift: Float32Array }[] = [];
-      for (const mesh of meshes) {
-        const o: OrganEntry = mesh.userData.organ, d = this.prepared.get(mesh);
-        if (o.system !== 'integumentary' || !d || !d.deformed || !d.restN || Rig.ofArmSkin(mesh) || NAIL.test(o.name)) continue;
-        d.wrap ??= {};
-        let w = d.wrap[side];
-        if (!w) {
-          const l: number[] = [];
-          for (let i = 0; i < d.rest.length / 3; i++) { const x = d.rest[i * 3] * s, y = d.rest[i * 3 + 1]; if (x > 0.03 && y > bottom && y < top) l.push(i); }
-          w = d.wrap[side] = { idx: Uint32Array.from(l) };
-        }
-        if (!w.idx.length) continue;
-        const g = mesh.geometry, pos = g.attributes.position.array as Float32Array, nor = g.attributes.normal.array as Float32Array, cls = g.getAttribute('organ');
-        const lift = new Float32Array(w.idx.length);
-        for (let k = 0; k < w.idx.length; k++) {
-          const i = w.idx[k], out = cls && Math.round(cls.getX(i) * 255) === inner ? -1 : 1;
-          const nx = nor[i * 3] * out, ny = nor[i * 3 + 1] * out, nz = nor[i * 3 + 2] * out, n = Math.hypot(nx, ny, nz);
-          if (n < 0.5) continue;
-          // only where the normal really points out of the body, away from its axis: along the rims of the skin's
-          // regions it does not, and a lift along it would be a spike
-          const rx = pos[i * 3], rz = pos[i * 3 + 2], r = Math.hypot(rx, rz) || 1;
-          if ((nx * rx + nz * rz) / (n * r) < 0.4) continue;
-          // look back from outside: the first thing met is the outermost of what lies under the skin here
-          ray.origin.set(pos[i * 3] + nx / n * reach, pos[i * 3 + 1] + ny / n * reach, pos[i * 3 + 2] + nz / n * reach);
-          ray.direction.set(-nx / n, -ny / n, -nz / n);
-          let nearest = Infinity;
-          for (const t of trees) { const hit = t!.raycastFirst(ray, THREE.DoubleSide, 0, reach + 0.004); if (hit && hit.distance < nearest) nearest = hit.distance; }
-          const need = reach - nearest + (out > 0 ? 0.004 : 0.002);
-          if (need > 0 && need < reach + 0.01) lift[k] = need * much;
-        }
-        jobs.push({ mesh, d, idx: w.idx, lift });
-      }
-      // 2. the regions of the skin are separate meshes that meet edge to edge: vertices at the same place take the
-      //    same lift, so that no gap opens between them
-      const same = () => {
-        const most = new Map<number, number>(), key = (j: typeof jobs[0], k: number) => { const i = j.idx[k] * 3; return Rig.fine(j.d.rest[i], j.d.rest[i + 1], j.d.rest[i + 2]); };
-        // (the outer wall of the skin decides; the inner wall, a millimetre inside it, goes along)
-        for (const j of jobs) { const cls = j.mesh.geometry.getAttribute('organ'); for (let k = 0; k < j.idx.length; k++) { if (cls && Math.round(cls.getX(j.idx[k]) * 255) === inner) continue; const c = key(j, k); if (j.lift[k] >= (most.get(c) ?? 0)) most.set(c, j.lift[k]); } }
-        for (const j of jobs) for (let k = 0; k < j.idx.length; k++) j.lift[k] = most.get(key(j, k)) ?? j.lift[k];
-      };
-      same();
-      // 3. lift
-      for (const j of jobs) {
-        const g = j.mesh.geometry, pos = g.attributes.position.array as Float32Array, nor = g.attributes.normal.array as Float32Array, cls = g.getAttribute('organ');
-        let moved = false;
-        for (let k = 0; k < j.idx.length; k++) {
-          if (j.lift[k] <= 0) continue;
-          const i = j.idx[k], out = cls && Math.round(cls.getX(i) * 255) === inner ? -1 : 1, n = Math.hypot(nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2]) || 1, f = j.lift[k] * out / n;
-          pos[i * 3] += nor[i * 3] * f; pos[i * 3 + 1] += nor[i * 3 + 1] * f; pos[i * 3 + 2] += nor[i * 3 + 2] * f; moved = true;
-        }
-        if (moved) { g.attributes.position.needsUpdate = true; g.userData.bvhStale = true; }
-      }
-    }
   }
 
   static refit(meshes: OrganMesh[]) {

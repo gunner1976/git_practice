@@ -210,7 +210,7 @@ function ensureLoaded(name: string) {
     .then((sys) => {
       systems.set(name, sys);
       body.add(sys.group);
-      rig?.apply(sys.meshes);                            // a system that arrives later joins the current pose
+      rig?.apply(allMeshes());                           // a system that arrives later joins the current pose (the rig looks at all of them together)
       row?.classList.remove('loading');
       applyVisibility();
       invalidate(30);                                    // new geometry, new shaders: give them a few frames

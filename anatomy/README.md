@@ -143,39 +143,17 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
   rest it is thicker by the square root of the shortening, most at the middle of its belly, and thinner when it is
   stretched (elbow bent to 130°: the long head of biceps 12 % thicker, the triceps 6 to 9 % thinner). Flat sheets
   and fans are left as they are.
-- **Raised shoulder.** Above about 130° of raising the arm the shoulder blade and its muscles would come through the
-  skin; there every vertex of trunk skin round the shoulder is pushed out along its normal until it clears them, and
-  what lies under the skin is drawn further back.
-- **Joint centres** are measured from the skeleton in the manifest (bone bounding boxes, the acetabulum landmark),
-  not typed in: the centre of the humeral head, the axis through the femoral condyles, the dome of the talus, the
-  metatarsal heads, and so on. Pronation turns the radius about the line from its head to the head of the ulna.
-- **Tissue.** Every vertex follows a joint by a weight that depends only on where it lies in the rest pose; the
-  joint's rotation is applied scaled by that weight, so tissue crossing a joint bends, and the spine's rotation is
-  spread over its vertebrae. Bones are rigid (one weight per bone; the kneecap rides with the shank). All soft
-  tissue uses the same weights, so the pose is one continuous warp of space.
-- **Heel raise.** Ankle plantarflexion with equal toe extension; the body is moved so the forefoot stays planted, so
-  the foot turns about the ball and the body rises. The panel reports the angle, how far the heel and the body rise,
-  the lever arms of the ground force and of the calcaneal tendon about the ankle, the tension the tendon needs to
-  hold the pose (ground force x its arm / the tendon's arm) and the compression at the ankle, for a 70 kg person on
-  both feet.
+- **Raised shoulder.** The skin over the shoulder blade, down the back and round the side of the chest, goes with
+  the blade whole, so that neither the blade nor its muscles come through when it swings out under a raised arm; on
+  the front of the chest only the skin above the armpit does. What lies under the skin is drawn further back the
+  higher the arm is raised.
 
-- **Muscle lengths.** For a muscle with recorded attachments, the origin-to-insertion distance is followed through
-  the pose, each footprint carried by the bone it sits on (a head that inserts through a common tendon uses that
-  tendon's insertion; the quadriceps is measured over the kneecap with the arc it wraps round the femur). Select a
-  muscle to see its length at rest and now: bending the knee to 90° shortens semimembranosus by about 60 mm and
-  stretches rectus femoris by about 45 mm.
-- **Interactions.** Muscles that cross two joints limit one by the other: no pose may stretch the hamstrings, the
-  rectus femoris or the gastrocnemius beyond the length they reach in a clinical reference posture (straight-leg
-  raise to 85°, full knee flexion at a neutral hip, 10° of dorsiflexion with the knee straight). So hip flexion
-  stops at 85° with a straight knee and reaches 120° with a bent one; knee flexion stops near 130° with the hip
-  extended; dorsiflexion is 10° with a straight knee and 20° with a bent one. The slider says which muscle held it.
-
-Limits of this rig: raising the arm is clean up to about 120°; from there to 180° the skin stays closed over the
-shoulder but is crumpled round the armpit, with a few spikes, and a little muscle can show at its edge. The shoulder
-blade turns in one plane instead of gliding round the ribs, and the skin there is coarse (a few dozen vertices per
-region), so the raised armpit is a flat fold, not a hollow. Only spindle-shaped muscles change girth, and the skin
-over them does not follow. In a deep crease (a closed fist, a fully bent knee, a toe bent far up) the warp folds or
-stretches tissue, which is hidden by drawing what lies under the skin slightly farther back while posed.
+Limits of this rig: the shoulder blade turns in one plane instead of gliding round the ribs, so under a fully raised
+arm (and in a full shrug) the side of the chest flares out more broadly than a real one, and from about 150° a few
+slivers of muscle can show in the armpit. The skin there is coarse (a few dozen vertices per region), so the raised
+armpit is a flat fold, not a hollow. Only spindle-shaped muscles change girth, and the skin over them does not
+follow. In a deep crease (a closed fist, a fully bent knee, a toe bent far up) the warp folds or stretches tissue,
+which is hidden by drawing what lies under the skin slightly farther back while posed.
 
 ## In-house organs
 
