@@ -7,6 +7,8 @@ export interface TissueParams {
   sheen: number;
   clearcoat: number;
   coat_rough: number;
+  /** below 1: a clear medium (the cornea and lens of the eye), drawn see-through */
+  opacity?: number;
   bump: number;
   cavity: number;
   fibrous?: number;

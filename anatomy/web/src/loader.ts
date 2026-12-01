@@ -335,12 +335,14 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
     const srcMat = src.material as THREE.MeshStandardMaterial;
     const matCls = (srcMat?.name || '').replace(/^tissue_/, '').replace(/\.\d+$/, '');
     let cls = matCls in manifest.tissue_classes ? matCls : organ.tissue;
+    const eyePart = organ.tissue === 'iris' || organ.tissue === 'cornea' || organ.tissue === 'retina';   // set apart from the eye's one source material by the pipeline
+    if (eyePart) cls = organ.tissue;
     if (MEMBRANE.test(organ.name)) cls = 'fascia';
     const hair = HAIR.test(organ.name);
     if (hair) cls = 'hair';
     const params = hair ? HAIR_PARAMS : (manifest.tissue_classes[cls] ?? manifest.tissue_classes['organ']);
     prepareGeometry(geom, src.matrixWorld, cls, organ);
-    const mat = tissueMaterial(name, cls, params, hair || organ.inhouse ? undefined : srcMat);   // no texture tiles for hair and in-house models
+    const mat = tissueMaterial(name, cls, params, hair || organ.inhouse || eyePart ? undefined : srcMat);   // no texture tiles for hair and in-house models
     const mesh = new THREE.Mesh(geom, mat) as unknown as OrganMesh;
     // keep the node transform on the object: quantized (normalized int16) positions cannot hold metres if baked into the attribute
     mesh.applyMatrix4(src.matrixWorld);

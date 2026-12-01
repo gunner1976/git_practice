@@ -173,9 +173,10 @@ function applyVisibility() {
     for (const m of sys.meshes) {
       m.visible = vis && !m.userData.hidden && (showAttachments || (m.userData.organ.role ?? 'organ') === 'organ');
       const mat = m.material;
-      mat.transparent = op < 0.999;
-      mat.opacity = op;
-      mat.depthWrite = op > 0.5;
+      const clear = mat.userData.clear ?? 1;                   // the cornea and lens stay see-through
+      mat.transparent = op * clear < 0.999;
+      mat.opacity = op * clear;
+      mat.depthWrite = op * clear > 0.5;
     }
   }
 }
@@ -447,7 +448,8 @@ renderer.setAnimationLoop((t: number) => {
   placeKeyLight();
   const skin = systems.get('integumentary');
   capPass.bodyGate = !!skin && skin.group.visible && (sysOpacity.get('integumentary') ?? 1) > 0.5;
-  poseUniforms.uSink.value = poseUniforms.uPosed.value > 0.5 && capPass.bodyGate && !section.on ? 0.012 : 0;
+  // (further back the higher an arm is raised: the armpit is where the warp is hardest on the skin)
+  poseUniforms.uSink.value = poseUniforms.uPosed.value > 0.5 && capPass.bodyGate && !section.on ? 0.012 + 0.033 * (rig?.armsRaised ?? 0) : 0;
   composer.render();
   updateCallout();
   // Two frames in a row drawn for a change give a real frame time, however long it is (a slow device may need

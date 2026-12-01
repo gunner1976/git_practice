@@ -14,7 +14,7 @@ import type { TissueParams } from './types';
  */
 
 /** Tissue class ids, shared by every shader. id = index + 1; 0 = no tissue. */
-export const TISSUE_CLASSES = ['bone', 'cartilage', 'tooth', 'ligament', 'tendon', 'fascia', 'muscle', 'artery', 'vein', 'heart', 'nerve', 'brain', 'eye', 'lung', 'mucosa', 'liver', 'gland', 'organ', 'skin', 'skin_in', 'hair', 'kidney', 'white_matter'] as const;   // skin_in: the inner wall of the skin shell (see loader); hair: clipped but never capped
+export const TISSUE_CLASSES = ['bone', 'cartilage', 'tooth', 'ligament', 'tendon', 'fascia', 'muscle', 'artery', 'vein', 'heart', 'nerve', 'brain', 'eye', 'lung', 'mucosa', 'liver', 'gland', 'organ', 'skin', 'skin_in', 'hair', 'kidney', 'white_matter', 'iris', 'cornea', 'retina'] as const;   // skin_in: the inner wall of the skin shell (see loader); hair: clipped but never capped
 export const N_CLASS = TISSUE_CLASSES.length + 1;
 export function classId(cls: string): number {
   const i = (TISSUE_CLASSES as readonly string[]).indexOf(cls);
@@ -24,7 +24,7 @@ export function classId(cls: string): number {
 export const FIBROUS: Record<string, number> = { muscle: 1.0, tendon: 0.7, ligament: 0.65, heart: 0.6, nerve: 0.5, fascia: 0.4 };
 
 export interface TissueMaterial extends THREE.MeshPhysicalMaterial {
-  userData: { tissue: string; sss: number; sssColor: THREE.Color; uniforms?: Record<string, THREE.IUniform> };
+  userData: { tissue: string; sss: number; sssColor: THREE.Color; /** opacity of a clear medium (1: opaque tissue) */ clear: number; uniforms?: Record<string, THREE.IUniform> };
 }
 
 const cache = new Map<string, TissueMaterial>();
@@ -135,6 +135,9 @@ const NOISE3 = /* glsl */`
                mix(mix(tHash(i + vec3(0,0,1)), tHash(i + vec3(1,0,1)), f.x), mix(tHash(i + vec3(0,1,1)), tHash(i + vec3(1,1,1)), f.x), f.y), f.z);
   }`;
 
+/** the parts of the eye (visible through the lids, so never drawn farther back in a pose) */
+const EYE = new Set(['eye', 'iris', 'cornea', 'retina']);
+
 export function tissueMaterial(system: string, cls: string, p: TissueParams, base?: THREE.MeshStandardMaterial): TissueMaterial {
   const key = system + ':' + cls;
   const hit = cache.get(key);
@@ -165,7 +168,8 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
   m.clearcoatRoughness = p.coat_rough;
   m.vertexColors = true;                                // see the header: fibre direction + AO, not a colour
   m.side = THREE.FrontSide;
-  m.userData = { tissue: cls, sss: p.sss, sssColor: new THREE.Color(...p.sss_color) };
+  m.userData = { tissue: cls, sss: p.sss, sssColor: new THREE.Color(...p.sss_color), clear: p.opacity ?? 1 };
+  if ((p.opacity ?? 1) < 1) { m.transparent = true; m.opacity = p.opacity!; m.depthWrite = false; }   // the clear media of the eye
 
   const uniforms: Record<string, THREE.IUniform> = {
     uSSSColor: { value: m.userData.sssColor },
@@ -175,7 +179,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
     uClipOn: section.uOn,
     uCut: section.uCut,
     uPosed: poseUniforms.uPosed,
-    uSink: cls === 'skin' || cls === 'skin_in' || cls === 'hair' ? noSink : poseUniforms.uSink,
+    uSink: cls === 'skin' || cls === 'skin_in' || cls === 'hair' || EYE.has(cls) ? noSink : poseUniforms.uSink,
     uFibrous: { value: fibrous },
     uTintAmt: { value: cls === 'skin' || cls === 'skin_in' || cls === 'hair' ? 0 : 1 },   // skin is one surface made of many regional patches: no per-patch tone
   };
@@ -241,7 +245,9 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           vec3 grad = sign(det) * (dhx * r1 + dhy * r2);
           vec3 nb = abs(det) * normal - grad;
           if (dot(nb, nb) > 0.0) normal = normalize(nb);                     /* det and grad both vanish on sub-pixel slivers */
-        }`)
+        }
+        /* Posed skin can be turned inside out where it is folded hard (a raised armpit): light it from the side it is seen from. */
+        if (uPosed > 0.5 && uTintAmt == 0.0 && dot(normal, vViewPosition) < 0.0) normal = -normal;`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         ${sectionDiscard('vWorldPos')}`)
       // A mirror-sharp highlight on very smooth tissue can exceed what a half-float buffer holds; the blur passes
@@ -278,7 +284,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           reflectedLight.indirectDiffuse += diffuseColor.rgb * uSSSColor * 0.06 * uSSSAmount * uSSS * vColor.a;
         }`);
   };
-  m.customProgramCacheKey = () => 'tissue-v19';
+  m.customProgramCacheKey = () => 'tissue-v21';
   cache.set(key, m);
   return m;
 }

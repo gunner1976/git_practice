@@ -248,6 +248,16 @@ def white_matter(env, shrink=0.004):
 
 WHITE_MATTER_CLASS = {'color': [0.80, 0.76, 0.68], 'roughness': 0.5, 'sss': 0.5, 'sss_color': [0.9, 0.82, 0.7], 'specular': 0.4,
                       'sheen': 0.1, 'clearcoat': 0.15, 'coat_rough': 0.4, 'bump': 0.1, 'cavity': 0.2}
+EYE_CLASSES = {
+    'iris': {'color': [0.30, 0.14, 0.05], 'roughness': 0.45, 'sss': 0.1, 'sss_color': [0.5, 0.3, 0.15], 'specular': 0.5,
+             'sheen': 0.0, 'clearcoat': 0.0, 'coat_rough': 0.3, 'bump': 0.3, 'cavity': 0.3},
+    'cornea': {'color': [1.0, 1.0, 1.0], 'roughness': 0.03, 'sss': 0.0, 'sss_color': [1.0, 1.0, 1.0], 'specular': 1.0,
+               'sheen': 0.0, 'clearcoat': 1.0, 'coat_rough': 0.03, 'bump': 0.0, 'cavity': 0.0, 'opacity': 0.03},
+    'retina': {'color': [0.035, 0.008, 0.006], 'roughness': 0.6, 'sss': 0.1, 'sss_color': [0.4, 0.08, 0.05], 'specular': 0.2,
+               'sheen': 0.0, 'clearcoat': 0.0, 'coat_rough': 0.5, 'bump': 0.1, 'cavity': 0.2},
+}
+EYE_PARTS = {'Iris': 'iris', 'Retina': 'retina', 'Cornea': 'cornea', 'Lens': 'cornea', 'Anterior chamber of eyeball': 'cornea',
+             'Vitreous body': 'cornea', 'Posterior segment of eyeball': 'cornea', 'Anterior segment of eyeball': 'cornea'}
 KIDNEY_CLASS = {'color': [0.21, 0.050, 0.038], 'roughness': 0.34, 'sss': 0.30, 'sss_color': [0.6, 0.14, 0.10], 'specular': 0.5,
                 'sheen': 0.1, 'clearcoat': 0.45, 'coat_rough': 0.22, 'bump': 0.2, 'cavity': 0.4}
 
@@ -341,6 +351,13 @@ def main():
         man['systems'][system]['tris'] += len(m.t)
     man['tissue_classes']['kidney'] = KIDNEY_CLASS
     man['tissue_classes']['white_matter'] = WHITE_MATTER_CLASS
+    # The source gives every part of the eye one material, which would draw the clear parts in front (cornea, lens)
+    # as white shells over the iris. They get classes of their own: clear media, the iris, the dark back of the eye.
+    man['tissue_classes'].update(EYE_CLASSES)
+    for o in org.values():
+        if o.get('tissue') in ('eye', *EYE_CLASSES) and o['name'] in EYE_PARTS:
+            o['tissue'] = EYE_PARTS[o['name']]
+            o['tissues'] = [o['tissue']]
     write_glb(OUT, [(zid, tissue, m) for zid, _, _, _, tissue, _, m in built])
     man['inhouse'] = {'file': os.path.basename(OUT), 'license': 'CC0-1.0 (kidneys, inner ear); CC BY-SA 4.0 (white matter, derived from the cortex)',
                       'organs': len(built), 'bytes': os.path.getsize(OUT),

@@ -35,14 +35,14 @@ import { section, N_CLASS, classId, TISSUE_CLASSES, SECTION_VS, SECTION_VS_PARS 
  *  sacs for which "inside" has no reliable meaning, and a cut membrane is a hairline anyway. */
 const GROUP: Record<string, number> = {
   skin: 0, fascia: 1, white_matter: 1,           // the white-matter body fills a hemisphere wherever no brain structure claims the pixel
-  muscle: 2, tendon: 2, ligament: 2, heart: 2, organ: 2, lung: 2, mucosa: 2, liver: 2, gland: 2, brain: 2, eye: 2, kidney: 2,
+  muscle: 2, tendon: 2, ligament: 2, heart: 2, organ: 2, lung: 2, mucosa: 2, liver: 2, gland: 2, brain: 2, eye: 2, kidney: 2, iris: 2, retina: 2,
   bone: 3, cartilage: 3, tooth: 3, artery: 3, vein: 3, nerve: 3,
 };
 /** Classes whose adjacent pieces merge into one cut region (no boundary between two lobes of the same tissue). */
 const MERGE = new Set(['skin', 'fascia', 'brain', 'lung', 'liver']);
 
 const prioTable = new Float32Array(N_CLASS), mergeTable = new Float32Array(N_CLASS);
-TISSUE_CLASSES.forEach((c, i) => { prioTable[i + 1] = c === 'skin_in' || c === 'hair' || c === 'fascia' ? 9 : (GROUP[c] ?? 2); mergeTable[i + 1] = MERGE.has(c) ? 1 : 0; });   // 9 = never counted, never capped
+TISSUE_CLASSES.forEach((c, i) => { prioTable[i + 1] = c === 'skin_in' || c === 'hair' || c === 'fascia' || c === 'cornea' ? 9 : (GROUP[c] ?? 2); mergeTable[i + 1] = MERGE.has(c) ? 1 : 0; });   // 9 = never counted, never capped
 
 /** "No face here" in the skin pass, and the thickness of the skin layer (outer to inner wall) it tolerates, in metres. */
 const FAR = new THREE.Color(1000, 1000, 1000), SKIN_LAYER = '0.010';

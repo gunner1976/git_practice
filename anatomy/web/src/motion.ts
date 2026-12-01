@@ -52,7 +52,16 @@ export interface JointDef {
   dofs: Dof[];
   /** note shown with the sliders */
   note?: string;
+  /** a set of joints moved together (all four fingers, all five toes): its angles are those of its members */
+  group?: string[];
 }
+
+const FINGER_DOFS: Dof[] = [
+  { key: 'mcp', label: 'knuckle (metacarpophalangeal)', min: -20, max: 90, rest: 0, neg: 'extension', pos: 'flexion' },
+  { key: 'pip', label: 'middle joint (proximal interphalangeal)', min: 0, max: 110, rest: 0, neg: 'extension', pos: 'flexion' },
+  { key: 'dip', label: 'end joint (distal interphalangeal)', min: 0, max: 80, rest: 0, neg: 'extension', pos: 'flexion' } ];
+const TOE_DOFS: Dof[] = [{ key: 'flex', label: 'extension / flexion (metatarsophalangeal joint)', min: -40, max: 70, rest: 0, neg: 'flexion', pos: 'extension' }];
+const TOES: [string, string, string][] = [['toe1', 'Great toe', 'First'], ['toe2', 'Second toe', 'Second'], ['toe3', 'Third toe', 'Third'], ['toe4', 'Fourth toe', 'Fourth'], ['toe5', 'Little toe', 'Fifth']];
 
 /** Ranges of motion: typical healthy adult values (AAOS / Kapandji), in degrees. `rest` is the anatomical angle of the rest pose. */
 export const JOINTS: JointDef[] = [
@@ -77,12 +86,14 @@ export const JOINTS: JointDef[] = [
   { key: 'wrist', label: 'Wrist', sided: true, dofs: [
     { key: 'flex', label: 'flexion / extension', min: -70, max: 80, rest: 0, neg: 'extension', pos: 'flexion' },
     { key: 'dev', label: 'radial / ulnar deviation', min: -30, max: 20, rest: 0, neg: 'ulnar', pos: 'radial' } ] },
-  { key: 'fingers', label: 'Fingers (index to little)', sided: true, note: 'the four fingers together', dofs: [
-    { key: 'mcp', label: 'knuckles (metacarpophalangeal)', min: -20, max: 90, rest: 0, neg: 'extension', pos: 'flexion' },
-    { key: 'pip', label: 'middle joints (proximal interphalangeal)', min: 0, max: 110, rest: 0, neg: 'extension', pos: 'flexion' },
-    { key: 'dip', label: 'end joints (distal interphalangeal)', min: 0, max: 80, rest: 0, neg: 'extension', pos: 'flexion' } ] },
+  { key: 'fingers', label: 'Fingers (all four together)', sided: true, group: ['index', 'middle', 'ring', 'little'], dofs: FINGER_DOFS },
+  { key: 'index', label: 'Index finger', sided: true, dofs: FINGER_DOFS },
+  { key: 'middle', label: 'Middle finger', sided: true, dofs: FINGER_DOFS },
+  { key: 'ring', label: 'Ring finger', sided: true, dofs: FINGER_DOFS },
+  { key: 'little', label: 'Little finger', sided: true, dofs: FINGER_DOFS },
   { key: 'thumb', label: 'Thumb', sided: true, dofs: [
     { key: 'cmc', label: 'base (carpometacarpal): palmar abduction', min: 0, max: 60, rest: 0, neg: 'adduction', pos: 'abduction' },
+    { key: 'opp', label: 'base: opposition (turning the pad towards the fingers)', min: 0, max: 45, rest: 0, neg: 'reposition', pos: 'opposition' },
     { key: 'mcp', label: 'knuckle (metacarpophalangeal)', min: 0, max: 50, rest: 0, neg: 'extension', pos: 'flexion' },
     { key: 'ip', label: 'end joint (interphalangeal)', min: 0, max: 80, rest: 0, neg: 'extension', pos: 'flexion' } ] },
   { key: 'hip', label: 'Hip', sided: true, dofs: [
@@ -93,8 +104,8 @@ export const JOINTS: JointDef[] = [
     { key: 'flex', label: 'flexion', min: -5, max: 140, rest: 0, neg: 'hyperextension', pos: 'flexion' } ] },
   { key: 'ankle', label: 'Ankle', sided: true, dofs: [
     { key: 'flex', label: 'plantarflexion / dorsiflexion', min: -20, max: 50, rest: 0, neg: 'dorsiflexion', pos: 'plantarflexion' } ] },
-  { key: 'toes', label: 'Toes (metatarsophalangeal joints)', sided: true, dofs: [
-    { key: 'flex', label: 'extension / flexion', min: -40, max: 70, rest: 0, neg: 'flexion', pos: 'extension' } ] },
+  { key: 'toes', label: 'Toes (all five together)', sided: true, group: TOES.map((t) => t[0]), dofs: TOE_DOFS },
+  ...TOES.map(([key, label]) => ({ key, label, sided: true, dofs: TOE_DOFS })),
 ];
 
 /** A joint instance: its centre, its axes (unit vectors, rest pose) and how strongly a rest-pose point follows it. */
@@ -126,6 +137,8 @@ const SCAPULAR_LIGAMENTS = /acromi|scapular ligament|glenohumeral|glenoid|coraco
 const ARM_SKIN = /region of arm|bicipital groove|deltoid region|cubital fossa|region of elbow|forearm|region of wrist|radial foveola|^palm$|dorsum of hand|digits of hand/i, NAIL = /nail|perionyx|eponychium|hyponychium|lunule/i;
 /** Muscles that run from the trunk (or the shoulder blade) to the upper end of the humerus and form the folds of the armpit. */
 const TO_HUMERUS = /pectoralis major|latissimus dorsi|teres major/i;
+/** What the skin of the shoulder is laid over once the pose is set: the shoulder blade and the muscles on and around it. */
+const UNDER_SHOULDER_SKIN = /supraspinatus|infraspinatus|teres (major|minor)|subscapularis|latissimus dorsi|pectoralis major|trapezius|rhomboid/i;
 /** Muscles that tie the shoulder girdle to the trunk: they stretch between the two. */
 const TO_GIRDLE = /trapezius|pectoralis|latissimus|rhomboid|levator scapulae|subclavius|omohyoid/i;
 /** Share of raising the arm that comes from the shoulder girdle: nothing over the first 30 degrees, then 2 in 5, up to 60 degrees. */
@@ -148,7 +161,7 @@ export interface HeelRaise {
 
 /** How a vertex of the armpit follows the shoulder joint: `t` of the way with its anchor on the humerus (`at` metres down it), `depth` in front of (+) or behind the arm. */
 interface Fold { t: Float32Array; at: Float32Array; depth: Float32Array }
-interface Prepared { seam?: Float32Array; rest: Float32Array; restN: Float32Array | null; box: THREE.Box3; w: (Float32Array | number | null)[]; fold: (Fold | undefined)[]; deformed: boolean; sig: string }
+interface Prepared { /** a spindle-shaped muscle: its axis from origin to insertion at rest (null: not one) */ belly?: { from: THREE.Vector3; axis: THREE.Vector3; len: number } | null; wrap?: Partial<Record<Side, { idx: Uint32Array }>>; seam?: Float32Array; rest: Float32Array; restN: Float32Array | null; box: THREE.Box3; w: (Float32Array | number | null)[]; fold: (Fold | undefined)[]; deformed: boolean; sig: string }
 
 export class Rig {
   readonly joints: Joint[] = [];
@@ -160,6 +173,7 @@ export class Rig {
   private all: OrganMesh[] = [];
   private armSkin: Map<number, number[]> | null = null;
   private static cell(x: number, y: number, z: number) { return (Math.floor(x * 100) + 500) * 1048576 + (Math.floor(y * 100) + 500) * 1024 + Math.floor(z * 100) + 500; }
+  private static fine(x: number, y: number, z: number) { return (Math.round(x * 1000) + 2000) * 16777216 + (Math.round(y * 1000) + 2000) * 4096 + Math.round(z * 1000) + 2000; }
   private static ofArmSkin(mesh: OrganMesh) { const o: OrganEntry = mesh.userData.organ; return o.system === 'integumentary' && (ARM_SKIN.test(o.name) || (NAIL.test(o.name) && mesh.userData.centre.y > 0.4)); }
   /**
    * For a region of trunk skin: how close each vertex lies to the skin of the arm, 1 on the seam between the two
@@ -330,6 +344,11 @@ export class Rig {
       const kneeW = (p: THREE.Vector3) => { if (p.y > knee.y + 0.05) return 0; const h = hipW(p); return h > 0 ? h * along(p, knee, down, -0.045, 0.045) : 0; };
       const ankleW = (p: THREE.Vector3) => { if (p.y > ankle.y + 0.025) return 0; const h = hipW(p); return h > 0 ? h * along(p, ankle, down, -0.02, 0.02) : 0; };
       const toesW = (p: THREE.Vector3) => { if (p.y > ankle.y + 0.02 || p.z < ball.z - 0.013) return 0; const h = hipW(p); return h > 0 ? h * along(p, ball, Z, -0.012, 0.012) : 0; };
+      // the borders between the toes: lines halfway between neighbouring toes, from their first to their last
+      // phalanx (the toes do not run straight on from their metatarsals); the great toe is nearest the midline
+      const toeLine = TOES.map(([, , n]) => { const a = box(`Proximal phalanx of ${n.toLowerCase()} finger of foot`, side).c, b = box(`Distal phalanx of ${n.toLowerCase()} finger of foot`, side).c; return { ax: a.x * s, az: a.z, bx: b.x * s, bz: b.z }; });
+      const toeEdges = toeLine.slice(0, -1).map((t, k) => { const u = toeLine[k + 1]; return { ax: (t.ax + u.ax) / 2, az: (t.az + u.az) / 2, bx: (t.bx + u.bx) / 2, bz: (t.bz + u.bz) / 2 }; });
+      const toeEdge = (k: number, z: number) => { const e = toeEdges[k]; return e.ax + (e.bx - e.ax) * (z - e.az) / (e.bz - e.az); };
       const legReach = (top: number) => (b: THREE.Box3) => b.min.y < top && (s > 0 ? b.max.x > -0.005 : b.min.x < 0.005);
       const armReach = (from: THREE.Vector3, pad: number) => { const r = new THREE.Box3().setFromPoints([from, wrist, tip]).expandByScalar(pad); return (b: THREE.Box3) => b.intersectsBox(r); };
 
@@ -348,7 +367,7 @@ export class Rig {
       const lineDist = (p: THREE.Vector3, l: THREE.Vector3[]) => { let d = Infinity; for (let i = 0; i < l.length - 1; i++) d = Math.min(d, segDist(p, l[i], l[i + 1])); return d; };
       const lines: THREE.Vector3[][] = [];
       const between = (a: ReturnType<typeof box>, b: ReturnType<typeof box>) => { const la = a.hi.distanceTo(a.lo), lb = b.hi.distanceTo(b.lo); return a.c.clone().lerp(b.c, la / (la + lb)); };
-      const digit = (bones: string[], owner: string, dofs: string[], radius: number, spread: number, towards: (d: THREE.Vector3) => THREE.Vector3[]) => {
+      const digit = (bones: string[], owner: string, kind: string, dofs: string[], radius: number, spread: number, towards: (d: THREE.Vector3) => THREE.Vector3[]) => {
         const bx = bones.map((n) => box(n, side));
         const pts = bx.slice(0, -1).map((b, i) => between(b, bx[i + 1]));
         const last = bx[bx.length - 1], lastDir = last.c.clone().sub(pts[pts.length - 1]).normalize();
@@ -368,8 +387,15 @@ export class Rig {
         const out: Joint[] = [];
         for (let i = pts.length - 2; i >= 0; i--) {                              // the end joint first
           const dir = pts[i + 1].clone().sub(pts[i]).normalize(), centre = pts[i], key = dofs[i];
-          out.push({ id: `${owner}-${i}-${bones[1]}`, owner, key: owner.replace(/-[lr]$/, ''), side, centre, axes: { [key]: towards(dir)[i] }, order: [key],
+          out.push({ id: `${owner}-${i}-${bones[1]}`, owner, key: kind, side, centre, axes: { [key]: towards(dir)[i] }, order: [key],
             weight: (p) => { if (!region.containsPoint(p)) return 0; const m = member(p, i === 0); return m > 0 ? m * along(p, centre, dir, i ? -0.005 : -0.009, i ? 0.006 : 0.011) : 0; },
+            reach: (b) => b.intersectsBox(region), q: new THREE.Quaternion(), active: false });
+        }
+        if (kind === 'thumb') {
+          // opposition: the whole thumb turns about the line of its metacarpal, at the saddle joint at its base
+          const dir = pts[1].clone().sub(pts[0]).normalize(), centre = pts[0];
+          out.push({ id: `${owner}-opp`, owner, key: kind, side, centre, axes: { opp: dir.clone().multiplyScalar(-flip) }, order: ['opp'],
+            weight: (p) => { if (!region.containsPoint(p)) return 0; const m = member(p, true); return m > 0 ? m * along(p, centre, dir, -0.009, 0.011) : 0; },
             reach: (b) => b.intersectsBox(region), q: new THREE.Quaternion(), active: false });
         }
         return out;
@@ -377,13 +403,13 @@ export class Rig {
       const palm = (d: THREE.Vector3) => d.clone().cross(Z).normalize();                                     // bends d forwards, towards the palm side
       const across = (d: THREE.Vector3) => d.clone().cross(new THREE.Vector3(-s, 0, 0)).normalize();         // bends d towards the midline, across the palm
       const digits: Joint[] = [];
-      for (const n of ['second', 'third', 'fourth', 'fifth']) {
+      for (const [n, name] of [['second', 'index'], ['third', 'middle'], ['fourth', 'ring'], ['fifth', 'little']]) {
         const N = n[0].toUpperCase() + n.slice(1);
         digits.push(...digit([`${N} metacarpal bone`, `Proximal phalanx of ${n} finger of hand`, `Middle phalanx of ${n} finger of hand`, `Distal phalanx of ${n} finger of hand`],
-          `fingers-${side}`, ['mcp', 'pip', 'dip'], 0.011, 1.45, (d) => [palm(d), palm(d), palm(d)]));
+          `${name}-${side}`, 'fingers', ['mcp', 'pip', 'dip'], 0.011, 1.45, (d) => [palm(d), palm(d), palm(d)]));
       }
       digits.push(...digit(['Trapezium bone', 'First metacarpal bone', 'Proximal phalanx of first finger of hand', 'Distal phalanx of first finger of hand'],
-        `thumb-${side}`, ['cmc', 'mcp', 'ip'], 0.014, 2.6, (d) => [palm(d), across(d), across(d)]));
+        `thumb-${side}`, 'thumb', ['cmc', 'mcp', 'ip'], 0.014, 2.6, (d) => [palm(d), across(d), across(d)]));
       fingerJoints.push(...digits);
       // Shoulder girdle. The collar bone turns at the breastbone and carries the shoulder blade, which turns on the
       // end of the collar bone; the arm hangs from the shoulder blade. Both turn about a front-to-back axis.
@@ -392,6 +418,7 @@ export class Rig {
       const sternoclavicular = new THREE.Vector3(medial(clav) + s * 0.009, clav.c.y, clav.hi.z - 0.012);
       const acromioclavicular = lm('Acromial facet', new THREE.Vector3(lateral(clav), clav.hi.y - 0.008, clav.lo.z + 0.015));
       const girdleTop = lm('Acromion', acromioclavicular).y, girdleBottom = scap.lo.y;
+      P[`girdleTop-${side}`] = new THREE.Vector3(0, girdleTop, 0); P[`girdleBottom-${side}`] = new THREE.Vector3(0, girdleBottom, 0);
       const girdleBox = new THREE.Box3(new THREE.Vector3(Math.min(0, s * 0.26), girdleBottom - 0.09, -0.2), new THREE.Vector3(Math.max(0, s * 0.26), girdleTop + 0.1, 0.2)).union(armBox[side]);
       // What goes with the girdle: the arm, and the region of the shoulder blade and collar bone, fading out towards
       // the midline, down the back below the shoulder blade, down the chest below the armpit, and up the neck.
@@ -421,7 +448,18 @@ export class Rig {
       this.armW[side] = shoulderW;
       sideJoints[side] = {
         scapula: girdle('scapula', acromioclavicular), clavicle: girdle('clavicle', sternoclavicular),
-        toes: J('toes', ball, { flex: new THREE.Vector3(-1, 0, 0) }, ['flex'], toesW, legReach(ankle.y + 0.02)),
+        ...Object.fromEntries(TOES.map(([key], k) => {
+          // Each toe owns the strip of the forefoot in front of its own metatarsal; the strips share out the whole
+          // forefoot, so all five toes moved together move it exactly as one.
+          const j = J(key, ball, { flex: new THREE.Vector3(-1, 0, 0) }, ['flex'], (p) => {
+            const w = toesW(p);
+            if (w <= 0) return 0;
+            const x = p.x * s, lo = k ? toeEdge(k - 1, p.z) : -10, hi = k < 4 ? toeEdge(k, p.z) : 10;
+            return w * smooth(lo - 0.002, lo + 0.002, x) * (1 - smooth(hi - 0.002, hi + 0.002, x));
+          }, legReach(ankle.y + 0.02));
+          j.key = 'toes';
+          return [key, j];
+        })),
         ankle: J('ankle', ankle, { flex: new THREE.Vector3(1, 0, 0) }, ['flex'], ankleW, legReach(ankle.y + 0.025)),
         knee: J('knee', knee, { flex: new THREE.Vector3(1, 0, 0) }, ['flex'], kneeW, legReach(knee.y + 0.05)),
         hip: J('hip', hip, { flex: new THREE.Vector3(-1, 0, 0), abd: mirror(new THREE.Vector3(0, 0, -1)), rot: mirror(new THREE.Vector3(0, 1, 0)) }, ['abd', 'flex', 'rot'], hipW, legReach(hip.y + 0.12)),
@@ -443,7 +481,7 @@ export class Rig {
     const trunk: Joint = { id: 'trunk', owner: 'trunk', key: 'trunk', side: null, centre: trunkC, axes: midAxes, order: ['rot', 'side', 'flex'], weight: trunkW,
       reach: (b) => b.max.y > trunkLo || b.intersectsBox(armBox.l) || b.intersectsBox(armBox.r), q: new THREE.Quaternion(), active: false };
     // periphery first, then inwards
-    for (const k of ['toes', 'ankle', 'knee', 'hip']) for (const side of ['r', 'l'] as Side[]) this.joints.push(sideJoints[side][k]);
+    for (const k of [...TOES.map((t) => t[0]), 'ankle', 'knee', 'hip']) for (const side of ['r', 'l'] as Side[]) this.joints.push(sideJoints[side][k]);
     this.joints.push(...fingerJoints);
     for (const k of ['wrist', 'forearm', 'elbow', 'shoulder', 'scapula', 'clavicle']) for (const side of ['r', 'l'] as Side[]) this.joints.push(sideJoints[side][k]);
     this.joints.push(neck, trunk);
@@ -459,14 +497,27 @@ export class Rig {
     }
   }
 
+  /** How far the higher arm is raised beyond what the armpit takes cleanly: 0 up to 95 degrees, 1 from 150 (a shrug counts double). */
+  get armsRaised() { return smooth(95, 150, Math.max(this.raised('l'), this.raised('r'))); }
+  /** degrees one arm is raised (forwards plus sideways, a shrug counting double) */
+  private raised(side: Side) {
+    const def = JOINTS.find((d) => d.key === 'shoulder')!, rest = (k: string) => def.dofs.find((d) => d.key === k)!.rest;
+    return Math.max(0, this.get(`shoulder-${side}`, 'flex') - rest('flex')) + Math.max(0, this.get(`shoulder-${side}`, 'abd') - rest('abd')) + 2 * Math.abs(this.get(`girdle-${side}`, 'elev'));
+  }
+
   /** Is any joint away from its rest angle? */
   get posed() { return this.joints.some((j) => j.active); }
 
   /** Anatomical angle of one degree of freedom, degrees. */
-  get(id: string, dof: string) { return this.angles.get(`${id}.${dof}`) ?? 0; }
+  get(id: string, dof: string): number {
+    const group = JOINTS.find((d) => d.key === id.replace(/-[lr]$/, ''))?.group;
+    return group ? this.get(id.replace(/^[a-z0-9]+/, group[0]), dof) : this.angles.get(`${id}.${dof}`) ?? 0;
+  }
 
   /** Set an anatomical angle; it is clamped to the joint's range of motion. Returns the value that was applied. */
-  set(id: string, dof: string, degrees: number) {
+  set(id: string, dof: string, degrees: number): number {
+    const group = JOINTS.find((d) => d.key === id.replace(/-[lr]$/, ''))?.group;
+    if (group) { let v = 0; for (const member of group) v = this.set(id.replace(/^[a-z0-9]+/, member), dof, degrees); return v; }
     const def = JOINTS.find((d) => d.key === id.replace(/-[lr]$/, ''))?.dofs.find((d) => d.key === dof);
     if (!def || !this.owned.has(id)) return 0;
     const from = this.get(id, dof), want = Math.min(def.max, Math.max(def.min, degrees));
@@ -497,7 +548,7 @@ export class Rig {
   }
 
   private updateJoint(j: Joint) {
-    const def = JOINTS.find((d) => d.key === j.key)!;
+    const def = JOINTS.find((d) => d.key === j.owner.replace(/-[lr]$/, ''))!;
     j.q.identity();
     const q = new THREE.Quaternion();
     let any = false;
@@ -596,7 +647,7 @@ export class Rig {
   }
 
   /** Distance from a muscle's origin to its insertion (centroids of its footprints), at rest and in the current pose, metres. */
-  muscleLength(organ: Pick<OrganEntry, 'name' | 'side'> & { parents?: string[] }): { rest: number; now: number } | null {
+  muscleLength(organ: Pick<OrganEntry, 'name' | 'side'> & { parents?: string[] }): { rest: number; now: number; from: THREE.Vector3; to: THREE.Vector3 } | null {
     const side = organ.side ?? '';
     const own = this.attach.get(`${organ.name}|${side}`);
     // A head of a muscle has its own origin but shares the insertion (the calcaneal tendon, the quadriceps tendon, ...):
@@ -616,9 +667,9 @@ export class Rig {
     }
     if (!origin.length || !insertion.length) return null;
     const mean = (l: typeof origin, posed: boolean) => { const c = new THREE.Vector3(); for (const f of l) c.add(posed ? this.carried(f.p, f.name, f.side, f.bone) : f.p); return c.multiplyScalar(1 / l.length); };
-    const rest = mean(origin, false).distanceTo(mean(insertion, false));
+    const from = mean(origin, false), to = mean(insertion, false), rest = from.distanceTo(to);
     if (rest < 0.004) return null;
-    return { rest, now: mean(origin, true).distanceTo(mean(insertion, true)) + wrap };
+    return { rest, now: mean(origin, true).distanceTo(mean(insertion, true)) + wrap, from, to };
   }
 
   /** A joint's weights for a mesh: null if it does not touch it, one number for a rigid organ, else one per vertex. */
@@ -761,7 +812,12 @@ export class Rig {
         used.push({ j, w, fold, pull: fold && j.fold ? j.fold.dir.clone().applyQuaternion(j.q).sub(j.fold.dir) : new THREE.Vector3() });
       }
       if (!used.length && !d.deformed) continue;
-      const sig = used.map((u) => `${u.j.id}:${u.j.q.x.toFixed(5)},${u.j.q.y.toFixed(5)},${u.j.q.z.toFixed(5)},${u.j.q.w.toFixed(5)}`).join('|');
+      // A muscle that is shorter than at rest is thicker: its volume stays the same, so its girth grows with the
+      // square root of the shortening (and shrinks when it is stretched), most at the middle of the belly.
+      let swell = 0;
+      const belly = used.length ? this.bellyOf(mesh, d) : null;
+      if (belly) { const l = this.muscleLength(mesh.userData.organ); if (l) { swell = Math.min(1.3, Math.max(0.88, Math.sqrt(l.rest / l.now))) - 1; if (Math.abs(swell) < 0.01) swell = 0; } }
+      const sig = used.map((u) => `${u.j.id}:${u.j.q.x.toFixed(5)},${u.j.q.y.toFixed(5)},${u.j.q.z.toFixed(5)},${u.j.q.w.toFixed(5)}`).join('|') + (swell ? `|swell${swell.toFixed(3)}` : '');
       if (d.deformed && sig === d.sig) continue;                               // nothing that moves this mesh has changed
       d.sig = sig;
       const g = mesh.geometry, n = d.rest.length / 3;
@@ -776,6 +832,11 @@ export class Rig {
       const pos = g.attributes.position.array as Float32Array, nor = d.restN ? (g.attributes.normal.array as Float32Array) : null;
       for (let i = 0; i < n; i++) {
         p.set(d.rest[i * 3], d.rest[i * 3 + 1], d.rest[i * 3 + 2]);
+        if (swell && belly) {
+          const t = Math.min(1, Math.max(0, ((p.x - belly.from.x) * belly.axis.x + (p.y - belly.from.y) * belly.axis.y + (p.z - belly.from.z) * belly.axis.z) / belly.len));
+          const k = swell * 4 * t * (1 - t), ax = belly.from.x + belly.axis.x * t * belly.len, ay = belly.from.y + belly.axis.y * t * belly.len, az = belly.from.z + belly.axis.z * t * belly.len;
+          p.x += (p.x - ax) * k; p.y += (p.y - ay) * k; p.z += (p.z - az) * k;
+        }
         if (nor && d.restN) nv.set(d.restN[i * 3], d.restN[i * 3 + 1], d.restN[i * 3 + 2]);
         anchored[0] = anchored[1] = false;
         for (const u of used) {
@@ -824,10 +885,104 @@ export class Rig {
       if (nor) g.attributes.normal.needsUpdate = true;
       g.userData.bvhStale = true;
     }
+    this.wrapShoulders(meshes);
     this.onChange();
   }
 
-  /** Bring the picking structures of moved meshes up to date (call before a ray cast). */
+  /** The long axis of a spindle-shaped muscle (flat sheets and fans, which do not thicken evenly round one axis, are left out). */
+  private bellyOf(mesh: OrganMesh, d: Prepared) {
+    if (d.belly !== undefined) return d.belly;
+    const o: OrganEntry = mesh.userData.organ;
+    d.belly = null;
+    if (o.system !== 'muscular' || (o.role ?? 'organ') !== 'organ' || !o.side) return null;
+    const l = this.muscleLength(o);
+    if (!l || l.rest < 0.05) return null;
+    const axis = l.to.clone().sub(l.from).normalize();
+    let widest = 0, inside = 0;
+    const n = d.rest.length / 3;
+    for (let i = 0; i < n; i++) {
+      const x = d.rest[i * 3] - l.from.x, y = d.rest[i * 3 + 1] - l.from.y, z = d.rest[i * 3 + 2] - l.from.z, t = x * axis.x + y * axis.y + z * axis.z;
+      widest = Math.max(widest, Math.hypot(x - axis.x * t, y - axis.y * t, z - axis.z * t));
+      if (t > -0.15 * l.rest && t < 1.15 * l.rest) inside++;
+    }
+    if (widest > 0.3 * l.rest || inside < 0.9 * n) return null;
+    return (d.belly = { from: l.from, axis, len: l.rest });
+  }
+
+  /**
+   * Lay the skin of a raised shoulder over what is under it. The warp moves the shoulder blade and its muscles
+   * rigidly and the skin by position, so with the arm raised high they can end up outside the skin; here every
+   * vertex of trunk skin round the shoulder is pushed outwards, along its normal, until it clears them.
+   */
+  private wrapShoulders(meshes: OrganMesh[]) {
+    const ray = new THREE.Ray(), reach = 0.075, inner = TISSUE_CLASSES.indexOf('skin_in') + 1;
+    for (const side of ['l', 'r'] as Side[]) {
+      const much = smooth(125, 145, this.raised(side));   // with the arm lower nothing comes through, and the fold is clean without this
+      if (much <= 0) continue;
+      const s = side === 'l' ? 1 : -1, top = this.P[`girdleTop-${side}`].y + 0.05, bottom = this.P[`girdleBottom-${side}`].y - 0.10;
+      const under = meshes.filter((m) => {
+        const o: OrganEntry = m.userData.organ;
+        return o.side === side && this.prepared.get(m)?.deformed && ((o.system === 'skeletal' && o.name === 'Scapula') || (o.system === 'muscular' && (o.role ?? 'organ') === 'organ' && UNDER_SHOULDER_SKIN.test(o.name)));
+      });
+      if (!under.length) continue;
+      Rig.refit(under);
+      const trees = under.map((m) => (m.geometry as THREE.BufferGeometry & { boundsTree?: { raycastFirst: (r: THREE.Ray, side: THREE.Side, near?: number, far?: number) => { distance: number } | null } }).boundsTree).filter((t) => !!t);
+      // 1. how far each vertex has to be lifted to clear what is under it
+      const jobs: { mesh: OrganMesh; d: Prepared; idx: Uint32Array; lift: Float32Array }[] = [];
+      for (const mesh of meshes) {
+        const o: OrganEntry = mesh.userData.organ, d = this.prepared.get(mesh);
+        if (o.system !== 'integumentary' || !d || !d.deformed || !d.restN || Rig.ofArmSkin(mesh) || NAIL.test(o.name)) continue;
+        d.wrap ??= {};
+        let w = d.wrap[side];
+        if (!w) {
+          const l: number[] = [];
+          for (let i = 0; i < d.rest.length / 3; i++) { const x = d.rest[i * 3] * s, y = d.rest[i * 3 + 1]; if (x > 0.03 && y > bottom && y < top) l.push(i); }
+          w = d.wrap[side] = { idx: Uint32Array.from(l) };
+        }
+        if (!w.idx.length) continue;
+        const g = mesh.geometry, pos = g.attributes.position.array as Float32Array, nor = g.attributes.normal.array as Float32Array, cls = g.getAttribute('organ');
+        const lift = new Float32Array(w.idx.length);
+        for (let k = 0; k < w.idx.length; k++) {
+          const i = w.idx[k], out = cls && Math.round(cls.getX(i) * 255) === inner ? -1 : 1;
+          const nx = nor[i * 3] * out, ny = nor[i * 3 + 1] * out, nz = nor[i * 3 + 2] * out, n = Math.hypot(nx, ny, nz);
+          if (n < 0.5) continue;
+          // only where the normal really points out of the body, away from its axis: along the rims of the skin's
+          // regions it does not, and a lift along it would be a spike
+          const rx = pos[i * 3], rz = pos[i * 3 + 2], r = Math.hypot(rx, rz) || 1;
+          if ((nx * rx + nz * rz) / (n * r) < 0.4) continue;
+          // look back from outside: the first thing met is the outermost of what lies under the skin here
+          ray.origin.set(pos[i * 3] + nx / n * reach, pos[i * 3 + 1] + ny / n * reach, pos[i * 3 + 2] + nz / n * reach);
+          ray.direction.set(-nx / n, -ny / n, -nz / n);
+          let nearest = Infinity;
+          for (const t of trees) { const hit = t!.raycastFirst(ray, THREE.DoubleSide, 0, reach + 0.004); if (hit && hit.distance < nearest) nearest = hit.distance; }
+          const need = reach - nearest + (out > 0 ? 0.004 : 0.002);
+          if (need > 0 && need < reach + 0.01) lift[k] = need * much;
+        }
+        jobs.push({ mesh, d, idx: w.idx, lift });
+      }
+      // 2. the regions of the skin are separate meshes that meet edge to edge: vertices at the same place take the
+      //    same lift, so that no gap opens between them
+      const same = () => {
+        const most = new Map<number, number>(), key = (j: typeof jobs[0], k: number) => { const i = j.idx[k] * 3; return Rig.fine(j.d.rest[i], j.d.rest[i + 1], j.d.rest[i + 2]); };
+        // (the outer wall of the skin decides; the inner wall, a millimetre inside it, goes along)
+        for (const j of jobs) { const cls = j.mesh.geometry.getAttribute('organ'); for (let k = 0; k < j.idx.length; k++) { if (cls && Math.round(cls.getX(j.idx[k]) * 255) === inner) continue; const c = key(j, k); if (j.lift[k] >= (most.get(c) ?? 0)) most.set(c, j.lift[k]); } }
+        for (const j of jobs) for (let k = 0; k < j.idx.length; k++) j.lift[k] = most.get(key(j, k)) ?? j.lift[k];
+      };
+      same();
+      // 3. lift
+      for (const j of jobs) {
+        const g = j.mesh.geometry, pos = g.attributes.position.array as Float32Array, nor = g.attributes.normal.array as Float32Array, cls = g.getAttribute('organ');
+        let moved = false;
+        for (let k = 0; k < j.idx.length; k++) {
+          if (j.lift[k] <= 0) continue;
+          const i = j.idx[k], out = cls && Math.round(cls.getX(i) * 255) === inner ? -1 : 1, n = Math.hypot(nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2]) || 1, f = j.lift[k] * out / n;
+          pos[i * 3] += nor[i * 3] * f; pos[i * 3 + 1] += nor[i * 3 + 1] * f; pos[i * 3 + 2] += nor[i * 3 + 2] * f; moved = true;
+        }
+        if (moved) { g.attributes.position.needsUpdate = true; g.userData.bvhStale = true; }
+      }
+    }
+  }
+
   static refit(meshes: OrganMesh[]) {
     for (const m of meshes) {
       const g = m.geometry as THREE.BufferGeometry & { boundsTree?: { refit: () => void }; computeBoundsTree?: (o?: object) => void };

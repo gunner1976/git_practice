@@ -124832,9 +124832,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "retina",
    "tissues": [
-    "eye"
+    "retina"
    ],
    "source_material": "Iris",
    "optional": false,
@@ -124866,9 +124866,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "retina",
    "tissues": [
-    "eye"
+    "retina"
    ],
    "source_material": "Iris",
    "optional": false,
@@ -124969,9 +124969,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Cornea",
    "optional": false,
@@ -125003,9 +125003,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Eye",
    "optional": false,
@@ -125038,9 +125038,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Cornea",
    "optional": false,
@@ -125072,9 +125072,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Eye",
    "optional": false,
@@ -125106,9 +125106,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Cornea",
    "optional": false,
@@ -125140,9 +125140,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Cornea",
    "optional": false,
@@ -125174,9 +125174,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "iris",
    "tissues": [
-    "eye"
+    "iris"
    ],
    "source_material": "Iris",
    "optional": false,
@@ -125208,9 +125208,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "iris",
    "tissues": [
-    "eye"
+    "iris"
    ],
    "source_material": "Iris",
    "optional": false,
@@ -125242,9 +125242,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Cornea",
    "optional": false,
@@ -125276,9 +125276,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Cornea",
    "optional": false,
@@ -125346,9 +125346,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Cornea",
    "optional": false,
@@ -125380,9 +125380,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Eye",
    "optional": false,
@@ -125450,9 +125450,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Cornea",
    "optional": false,
@@ -125484,9 +125484,9 @@
     "Eye.g",
     "Sense organs.g"
    ],
-   "tissue": "eye",
+   "tissue": "cornea",
    "tissues": [
-    "eye"
+    "cornea"
    ],
    "source_material": "Eye",
    "optional": false,
@@ -158013,11 +158013,11 @@
   },
   "muscle": {
    "color": [
-    0.42,
-    0.07,
-    0.055
+    0.5,
+    0.105,
+    0.085
    ],
-   "roughness": 0.36,
+   "roughness": 0.42,
    "sss": 0.5,
    "sss_color": [
     0.8,
@@ -158027,10 +158027,10 @@
    "specular": 0.5,
    "sheen": 0.15,
    "clearcoat": 0.4,
-   "coat_rough": 0.28,
-   "bump": 0.6,
+   "coat_rough": 0.36,
+   "bump": 0.75,
    "cavity": 0.55,
-   "fibrous": 1.2
+   "fibrous": 1.5
   },
   "artery": {
    "color": [
@@ -158352,6 +158352,67 @@
    "sheen": 0.1,
    "clearcoat": 0.15,
    "coat_rough": 0.4,
+   "bump": 0.1,
+   "cavity": 0.2
+  },
+  "iris": {
+   "color": [
+    0.3,
+    0.14,
+    0.05
+   ],
+   "roughness": 0.45,
+   "sss": 0.1,
+   "sss_color": [
+    0.5,
+    0.3,
+    0.15
+   ],
+   "specular": 0.5,
+   "sheen": 0.0,
+   "clearcoat": 0.0,
+   "coat_rough": 0.3,
+   "bump": 0.3,
+   "cavity": 0.3
+  },
+  "cornea": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 0.03,
+   "sss": 0.0,
+   "sss_color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "specular": 1.0,
+   "sheen": 0.0,
+   "clearcoat": 1.0,
+   "coat_rough": 0.03,
+   "bump": 0.0,
+   "cavity": 0.0,
+   "opacity": 0.03
+  },
+  "retina": {
+   "color": [
+    0.035,
+    0.008,
+    0.006
+   ],
+   "roughness": 0.6,
+   "sss": 0.1,
+   "sss_color": [
+    0.4,
+    0.08,
+    0.05
+   ],
+   "specular": 0.2,
+   "sheen": 0.0,
+   "clearcoat": 0.0,
+   "coat_rough": 0.5,
    "bump": 0.1,
    "cavity": 0.2
   }

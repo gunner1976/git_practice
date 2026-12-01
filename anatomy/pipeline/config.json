@@ -358,11 +358,11 @@
     },
     "muscle": {
       "color": [
-        0.42,
-        0.07,
-        0.055
+        0.5,
+        0.105,
+        0.085
       ],
-      "roughness": 0.36,
+      "roughness": 0.42,
       "sss": 0.5,
       "sss_color": [
         0.8,
@@ -372,10 +372,10 @@
       "specular": 0.5,
       "sheen": 0.15,
       "clearcoat": 0.4,
-      "coat_rough": 0.28,
-      "bump": 0.6,
+      "coat_rough": 0.36,
+      "bump": 0.75,
       "cavity": 0.55,
-      "fibrous": 1.2
+      "fibrous": 1.5
     },
     "artery": {
       "color": [
