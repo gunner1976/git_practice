@@ -118,6 +118,31 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
 - In a dissection, an organ that is left whole is still cut when the plane passes through its middle (the diaphragm,
   the heart and the aorta in a mid-sagittal cut), and removed in one piece when it lies mostly in the removed half.
 
+## Movement
+
+`web/src/motion.ts` is a joint rig over the rest pose (the Movement panel).
+
+- **Joints and ranges.** Neck, trunk, and on each side shoulder, elbow, forearm, wrist, hip, knee, ankle and toes,
+  each with its anatomical degrees of freedom and range of motion in degrees (typical healthy adult values, AAOS /
+  Kapandji). A pose can only hold values inside the range: asking the knee for 400° gives 140°.
+- **Joint centres** are measured from the skeleton in the manifest (bone bounding boxes, the acetabulum landmark),
+  not typed in: the centre of the humeral head, the axis through the femoral condyles, the dome of the talus, the
+  metatarsal heads, and so on. Pronation turns the radius about the line from its head to the head of the ulna.
+- **Tissue.** Every vertex follows a joint by a weight that depends only on where it lies in the rest pose; the
+  joint's rotation is applied scaled by that weight, so tissue crossing a joint bends, and the spine's rotation is
+  spread over its vertebrae. Bones are rigid (one weight per bone; the kneecap rides with the shank). All soft
+  tissue uses the same weights, so the pose is one continuous warp of space.
+- **Heel raise.** Ankle plantarflexion with equal toe extension; the body is moved so the forefoot stays planted, so
+  the foot turns about the ball and the body rises. The panel reports the angle, how far the heel and the body rise,
+  the lever arms of the ground force and of the calcaneal tendon about the ankle, the tension the tendon needs to
+  hold the pose (ground force x its arm / the tendon's arm) and the compression at the ankle, for a 70 kg person on
+  both feet.
+
+Limits of this rig: the shoulder is the glenohumeral joint alone (the shoulder blade does not turn), so raising the
+arm high stretches the armpit skin into a flat web; fingers and individual toes are not articulated; muscles follow
+their attachments but do not bulge or change length realistically; in a deep crease the warp folds tissue over
+itself, which is hidden by drawing what lies under the skin slightly farther back while posed.
+
 ## In-house organs
 
 The kidneys and the inner ear in Z-Anatomy come from third-party models under non-commercial licences and are not

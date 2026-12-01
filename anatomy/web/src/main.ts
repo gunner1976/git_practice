@@ -10,9 +10,10 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { SSSPass } from './sss';
 import { loadManifest, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
-import { allTissueMaterials, setClipPlane, setWholeClasses, sectionRemoves, patchSectionClip, sssUniforms, section } from './materials';
+import { allTissueMaterials, poseUniforms, setClipPlane, setWholeClasses, sectionRemoves, patchSectionClip, sssUniforms, section } from './materials';
 import { SectionCapPass } from './section';
 import type { Manifest } from './types';
+import { Rig, JOINTS } from './motion';
 
 const ASSETS = './assets/';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -148,6 +149,11 @@ resize();
 // ---------------------------------------------------------------- state
 let manifest: Manifest;
 const systems = new Map<string, LoadedSystem>();
+/** every system hangs under this group: the movement rig lifts the whole body through it (heel raise) */
+const body = new THREE.Group();
+scene.add(body);
+let rig: Rig | null = null;
+const allMeshes = () => { const out: OrganMesh[] = []; for (const s of systems.values()) out.push(...s.meshes); return out; };
 const sysOpacity = new Map<string, number>();
 const sysVisible = new Map<string, boolean>();
 let peel = 0;
@@ -202,7 +208,8 @@ function ensureLoaded(name: string) {
   const p = loadSystem(ASSETS, manifest, name, (f) => { status.textContent = `loading ${name} ${(f * 100).toFixed(0)}%`; })
     .then((sys) => {
       systems.set(name, sys);
-      scene.add(sys.group);
+      body.add(sys.group);
+      rig?.apply(sys.meshes);                            // a system that arrives later joins the current pose
       row?.classList.remove('loading');
       applyVisibility();
       invalidate(30);                                    // new geometry, new shaders: give them a few frames
@@ -267,6 +274,7 @@ canvas.addEventListener('pointerup', (e) => {
   raycaster.setFromCamera(pointer, camera);
   const meshes: OrganMesh[] = [];
   for (const s of systems.values()) if (s.group.visible) for (const m of s.meshes) if (m.visible) meshes.push(m);
+  Rig.refit(meshes);                                     // moved meshes: bring their picking structure up to date
   (raycaster as any).firstHitOnly = !section.on;           // with a section, the first hit may be in the removed half
   const all = raycaster.intersectObjects(meshes, false);
   const hits = section.on ? all.filter((h) => !sectionRemoves((h.object as OrganMesh).material.userData.tissue, h.point, (h.object as OrganMesh).userData.centre, (h.object as OrganMesh).userData.half)) : all;
@@ -303,9 +311,65 @@ function updateCallout() {
   callout.style.opacity = p.z < 1 ? '1' : '0';
 }
 
+// ---------------------------------------------------------------- UI: movement
+function poseChanged() {
+  if (!rig) return;
+  rig.apply(allMeshes());
+  body.position.copy(rig.rootOffset);
+  // creased skin can fold over itself: while posed it is drawn from both sides
+  const posed = rig.posed;
+  poseUniforms.uPosed.value = posed ? 1 : 0;
+  for (const m of allTissueMaterials()) if (m.userData.tissue === 'skin' || m.userData.tissue === 'skin_in') { const side = posed ? THREE.DoubleSide : THREE.FrontSide; if (m.side !== side) { m.side = side; m.needsUpdate = true; } }
+  invalidate(6);
+}
+function initMovementUi() {
+  const r = rig!;
+  const jointSel = $<HTMLSelectElement>('joint'), sideSel = $<HTMLSelectElement>('joint-side'), dofs = $('dofs'), note = $('joint-note');
+  for (const j of JOINTS) jointSel.add(new Option(j.label, j.key));
+  jointSel.value = 'knee';
+  const ids = () => { const def = JOINTS.find((j) => j.key === jointSel.value)!; return !def.sided ? [def.key] : sideSel.value === 'both' ? [`${def.key}-r`, `${def.key}-l`] : [`${def.key}-${sideSel.value}`]; };
+  function build() {
+    const def = JOINTS.find((j) => j.key === jointSel.value)!;
+    sideSel.disabled = !def.sided;
+    note.textContent = def.note ?? '';
+    dofs.innerHTML = '';
+    for (const d of def.dofs) {
+      const row = document.createElement('div');
+      row.className = 'dof';
+      row.innerHTML = `<span>${d.label}</span><span class="val"></span><input type="range" min="${d.min}" max="${d.max}" step="1" /><div class="ends"><span>${d.neg} ${Math.abs(d.min)}°</span><span>${d.pos} ${Math.abs(d.max)}°</span></div>`;
+      const input = row.querySelector('input')!, val = row.querySelector('.val')!;
+      const show = (v: number) => { val.textContent = `${Math.abs(Math.round(v))}° ${Math.round(v) === 0 ? '' : v < 0 ? d.neg : d.pos}`; };
+      input.value = String(r.get(ids()[0], d.key)); show(+input.value);
+      input.oninput = () => { let v = +input.value; for (const id of ids()) v = r.set(id, d.key, +input.value); show(v); heel.value = '0'; heelShow(null); poseChanged(); };
+      dofs.appendChild(row);
+    }
+  }
+  jointSel.onchange = build; sideSel.onchange = build;
+  const heel = $<HTMLInputElement>('heel'), heelLabel = $('heel-label'), readout = $('heel-readout');
+  const heelShow = (h: ReturnType<Rig['setHeelRaise']> | null) => {
+    if (!h || h.angle < 0.05) { readout.hidden = true; heelLabel.textContent = ''; return; }
+    heelLabel.textContent = `${h.angle.toFixed(0)}°`;
+    readout.hidden = false;
+    const mm = (x: number) => `${(x * 1000).toFixed(0)} mm`, bw = (f: number) => `${f.toFixed(0)} N · ${(f / (2 * h.weightPerLeg)).toFixed(2)} × body weight`;
+    readout.innerHTML = `<table>
+      <tr><td>ankle plantarflexion, toe extension</td><td><b>${h.angle.toFixed(0)}°</b></td></tr>
+      <tr><td>heel rises / body rises</td><td>${mm(h.heelRise)} / ${mm(h.bodyRise)}</td></tr>
+      <tr><td>ground force on the ball of each foot</td><td>${h.weightPerLeg.toFixed(0)} N</td></tr>
+      <tr><td>its lever arm about the ankle</td><td>${mm(h.loadArm)}</td></tr>
+      <tr><td>calcaneal tendon's lever arm</td><td>${mm(h.tendonArm)}</td></tr>
+      <tr><td>tension in each calcaneal tendon</td><td><b>${bw(h.tendonForce)}</b></td></tr>
+      <tr><td>compression at each ankle</td><td>${bw(h.jointForce)}</td></tr>
+    </table><span class="muted">70 kg standing on both feet, held still. The tendon must balance the ground force about the ankle: tension = ground force × its arm ÷ the tendon's arm.</span>`;
+  };
+  heel.oninput = () => { heelShow(r.setHeelRaise(+heel.value)); build(); poseChanged(); };
+  $('pose-reset').onclick = () => { r.reset(); heel.value = '0'; heelShow(null); build(); poseChanged(); };
+  build();
+}
+
 // ---------------------------------------------------------------- boot
 async function boot() {
   manifest = await loadManifest(ASSETS);
+  try { rig = new Rig(manifest); initMovementUi(); } catch (e) { console.warn(e); $('move-section').hidden = true; }
   const names = Object.keys(manifest.systems).sort((a, b) => manifest.systems[a].order - manifest.systems[b].order);
   const list = $('systems');
   for (const n of names) list.appendChild(systemRow(n));
@@ -367,6 +431,7 @@ renderer.setAnimationLoop((t: number) => {
   placeKeyLight();
   const skin = systems.get('integumentary');
   capPass.bodyGate = !!skin && skin.group.visible && (sysOpacity.get('integumentary') ?? 1) > 0.5;
+  poseUniforms.uSink.value = poseUniforms.uPosed.value > 0.5 && capPass.bodyGate && !section.on ? 0.012 : 0;
   composer.render();
   updateCallout();
   // Two frames in a row drawn for a change give a real frame time, however long it is (a slow device may need
@@ -383,4 +448,4 @@ renderer.setAnimationLoop((t: number) => {
 });
 
 // debugging hooks
-(window as any).anatomy = { THREE, scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate };
+(window as any).anatomy = { THREE, scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate, body, get rig() { return rig; }, poseChanged };

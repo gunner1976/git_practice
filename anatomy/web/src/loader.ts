@@ -87,6 +87,9 @@ function principalAxis(pos: THREE.BufferAttribute | THREE.InterleavedBufferAttri
   return a.lengthSq() > 0.5 ? a : new THREE.Vector3(0, 1, 0);
 }
 
+/** Origin and insertion footprints of a muscle (centre and radius each), if the manifest has both. */
+export function attachmentsOf(organ: OrganEntry) { return fibreModels?.get(`${organ.name}|${organ.side ?? ''}`); }
+
 /** Viewer-side class corrections: enclosing membranes must not be treated as solid organs when cut. */
 const MEMBRANE = /^(Pleura|Peritoneum|Pericardium|Greater omentum|Lesser omentum|Mesocolon|Mesentery|Spinal dura|Dura mater|Arachnoid)|capsule|bursa|synovial|tendon sheath|retinaculum/i;
 

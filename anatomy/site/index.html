@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Anatomy Explorer</title>
-  <script type="module" crossorigin src="./assets/index-BWUMBhGb.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CrAgDfLa.css">
+  <script type="module" crossorigin src="./assets/index-DM34EzfH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BzsElHdh.css">
 </head>
 <body>
   <canvas id="view"></canvas>
@@ -27,6 +27,18 @@
         <button id="clip-flip" title="flip side">⇄</button>
       </div>
       <div class="row"><label for="clip-mode">cut</label><select id="clip-mode"><option value="slice">everything (slice)</option><option value="dissect">skin, fat and bone (dissection)</option></select></div>
+    </section>
+    <section id="move-section">
+      <label>Movement</label>
+      <div class="row"><label for="heel">heel raise</label><input id="heel" type="range" min="0" max="1" step="0.005" value="0" /><span id="heel-label" class="val"></span></div>
+      <div id="heel-readout" class="readout" hidden></div>
+      <div class="row">
+        <select id="joint"></select>
+        <select id="joint-side"><option value="both">both sides</option><option value="r">right</option><option value="l">left</option></select>
+        <button id="pose-reset" title="back to the rest pose">reset</button>
+      </div>
+      <div id="dofs"></div>
+      <p id="joint-note" class="muted"></p>
     </section>
     <section id="render-section">
       <label>Look</label>

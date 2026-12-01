@@ -30,3 +30,12 @@ html, body { margin:0; height:100%; background:var(--bg); color:var(--text); fon
 #callout span { color:var(--muted); font-size:11px; }
 #callout::before { content:''; position:absolute; left:-9px; top:50%; width:8px; height:1px; background:var(--sel); }
 @media (max-width: 720px) { #panel { top:auto; height:46vh; width:100vw; border-left:none; border-top:1px solid var(--line); } }
+
+#move-section .val { min-width:44px; text-align:right; font-variant-numeric:tabular-nums; color:var(--muted, #9aa3ad); font-size:11px; }
+#move-section .dof { display:grid; grid-template-columns:1fr auto; gap:2px 8px; align-items:center; margin:6px 0; font-size:11px; }
+#move-section .dof input { grid-column:1 / 3; width:100%; }
+#move-section .dof .ends { grid-column:1 / 3; display:flex; justify-content:space-between; opacity:.6; font-size:10px; }
+#move-section .readout { font-size:11px; line-height:1.5; margin:4px 0 8px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font-variant-numeric:tabular-nums; }
+#move-section .readout b { font-weight:600; }
+#move-section .readout table { width:100%; border-collapse:collapse; }
+#move-section .readout td:last-child { text-align:right; }

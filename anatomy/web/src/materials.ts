@@ -29,6 +29,14 @@ export interface TissueMaterial extends THREE.MeshPhysicalMaterial {
 
 const cache = new Map<string, TissueMaterial>();
 
+/** 1 while the body is in a pose other than the rest pose (see motion.ts). */
+export const poseUniforms = {
+  uPosed: { value: 0 },
+  /** metres by which tissue under the skin is drawn farther from the viewer while posed with the skin shown (see tissueMaterial) */
+  uSink: { value: 0 },
+};
+const noSink = { value: 0 };
+
 export const sssUniforms = {
   uSSS: { value: 1.0 },                 // global subsurface strength (0 disables the wrap term)
 };
@@ -166,6 +174,8 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
     uClipPlane: section.uPlane,
     uClipOn: section.uOn,
     uCut: section.uCut,
+    uPosed: poseUniforms.uPosed,
+    uSink: cls === 'skin' || cls === 'skin_in' || cls === 'hair' ? noSink : poseUniforms.uSink,
     uFibrous: { value: fibrous },
     uTintAmt: { value: cls === 'skin' || cls === 'skin_in' || cls === 'hair' ? 0 : 1 },   // skin is one surface made of many regional patches: no per-patch tone
   };
@@ -174,12 +184,15 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nattribute vec2 organ;\nvarying vec3 vWorldPos;\nvarying vec2 vOrgan;\n${SECTION_VS_PARS}`)
+      .replace('#include <common>', `#include <common>\nattribute vec2 organ;\nvarying vec3 vWorldPos;\nvarying vec2 vOrgan;\nuniform float uSink;\n${SECTION_VS_PARS}`)
+      // In a crease the pose folds tissue over itself and muscle would show through the skin. With the skin shown,
+      // what lies under it is drawn a centimetre farther along the line of sight, so the skin stays on top.
+      .replace('#include <project_vertex>', `#include <project_vertex>\nif (uSink > 0.0) gl_Position = projectionMatrix * vec4(mvPosition.xyz + normalize(mvPosition.xyz) * uSink, 1.0);`)
       .replace('#include <worldpos_vertex>', `#include <worldpos_vertex>\nvWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvOrgan = organ;\n${SECTION_VS}`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec3 vWorldPos; varying vec2 vOrgan;
-        uniform vec3 uSSSColor; uniform float uSSSAmount; uniform float uSSS; uniform float uFibrous; uniform float uTintAmt;
+        uniform vec3 uSSSColor; uniform float uSSSAmount; uniform float uSSS; uniform float uFibrous; uniform float uTintAmt; uniform float uPosed;
         ${SECTION_FS_PARS}
         float gFibH = 0.5; float gFibAmp = 0.0;
         ${NOISE3}`)
@@ -265,7 +278,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           reflectedLight.indirectDiffuse += diffuseColor.rgb * uSSSColor * 0.06 * uSSSAmount * uSSS * vColor.a;
         }`);
   };
-  m.customProgramCacheKey = () => 'tissue-v15';
+  m.customProgramCacheKey = () => 'tissue-v19';
   cache.set(key, m);
   return m;
 }
