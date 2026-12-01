@@ -17084,8 +17084,8 @@
    "order": 4,
    "budget": 360000,
    "source": "NervousSystem100.fbx",
-   "meshes": 579,
-   "tris": 386137,
+   "meshes": 582,
+   "tris": 394489,
    "bytes": 65184892,
    "excluded": [
     {
@@ -157786,6 +157786,110 @@
    },
    "tris": 656,
    "inhouse": true
+  },
+  "white-matter-of-cerebellum": {
+   "id": "white-matter-of-cerebellum",
+   "name": "White matter of cerebellum",
+   "source_name": "White matter of cerebellum (in-house)",
+   "side": null,
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Cerebellum.g",
+    "Brain.g"
+   ],
+   "tissue": "white_matter",
+   "tissues": [
+    "white_matter"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 2784,
+   "description": "The white matter core of the cerebellum (the arbor vitae), beneath its finely folded cortex. In-house body: the envelope of the cerebellar cortex drawn in by a few millimetres.",
+   "bbox": {
+    "min": [
+     -0.0452,
+     0.0142,
+     1.5638
+    ],
+    "max": [
+     0.0452,
+     0.0773,
+     1.6095
+    ]
+   },
+   "tris": 2784,
+   "inhouse": true
+  },
+  "white-matter-of-telencephalon-l": {
+   "id": "white-matter-of-telencephalon-l",
+   "name": "White matter of telencephalon",
+   "source_name": "White matter of telencephalon.l (in-house)",
+   "side": "l",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Telencephalon.g",
+    "Cerebrum.g",
+    "Brain.g"
+   ],
+   "tissue": "white_matter",
+   "tissues": [
+    "white_matter"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 2784,
+   "description": "The white matter of a cerebral hemisphere: the bundles of myelinated nerve fibres beneath the cortex that connect its regions with each other and with the rest of the nervous system. In-house body: the envelope of the cortex drawn in by the thickness of the cortex.",
+   "bbox": {
+    "min": [
+     -0.0163,
+     -0.076,
+     1.5915
+    ],
+    "max": [
+     0.061,
+     0.0925,
+     1.6908
+    ]
+   },
+   "tris": 2784,
+   "inhouse": true
+  },
+  "white-matter-of-telencephalon-r": {
+   "id": "white-matter-of-telencephalon-r",
+   "name": "White matter of telencephalon",
+   "source_name": "White matter of telencephalon.r (in-house)",
+   "side": "r",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Telencephalon.g",
+    "Cerebrum.g",
+    "Brain.g"
+   ],
+   "tissue": "white_matter",
+   "tissues": [
+    "white_matter"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 2784,
+   "description": "The white matter of a cerebral hemisphere: the bundles of myelinated nerve fibres beneath the cortex that connect its regions with each other and with the rest of the nervous system. In-house body: the envelope of the cortex drawn in by the thickness of the cortex.",
+   "bbox": {
+    "min": [
+     -0.0611,
+     -0.0762,
+     1.5919
+    ],
+    "max": [
+     0.0162,
+     0.0925,
+     1.6903
+    ]
+   },
+   "tris": 2784,
+   "inhouse": true
   }
  },
  "generated": "2026-11-30T23:51:25Z",
@@ -158230,19 +158334,40 @@
    "coat_rough": 0.22,
    "bump": 0.2,
    "cavity": 0.4
+  },
+  "white_matter": {
+   "color": [
+    0.8,
+    0.76,
+    0.68
+   ],
+   "roughness": 0.5,
+   "sss": 0.5,
+   "sss_color": [
+    0.9,
+    0.82,
+    0.7
+   ],
+   "specular": 0.4,
+   "sheen": 0.1,
+   "clearcoat": 0.15,
+   "coat_rough": 0.4,
+   "bump": 0.1,
+   "cavity": 0.2
   }
  },
  "attribution": [
   "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan",
   "Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0",
-  "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0"
+  "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0",
+  "Brain for Blender - by Anderson Winkler, brainder.org - CC-BY-SA 3.0"
  ],
  "license": "CC-BY-SA 4.0 (derived assets: meshes, baked textures, this manifest)",
  "inhouse": {
   "file": "inhouse.glb",
-  "license": "CC0-1.0",
-  "organs": 12,
-  "bytes": 330192,
-  "note": "procedural replacements for meshes excluded for licence reasons (pipeline/build_inhouse.py)"
+  "license": "CC0-1.0 (kidneys, inner ear); CC BY-SA 4.0 (white matter, derived from the cortex)",
+  "organs": 15,
+  "bytes": 533208,
+  "note": "in-house replacements for meshes excluded for licence reasons (pipeline/build_inhouse.py)"
  }
 }

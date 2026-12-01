@@ -14,7 +14,7 @@ import type { TissueParams } from './types';
  */
 
 /** Tissue class ids, shared by every shader. id = index + 1; 0 = no tissue. */
-export const TISSUE_CLASSES = ['bone', 'cartilage', 'tooth', 'ligament', 'tendon', 'fascia', 'muscle', 'artery', 'vein', 'heart', 'nerve', 'brain', 'eye', 'lung', 'mucosa', 'liver', 'gland', 'organ', 'skin', 'skin_in', 'hair', 'kidney'] as const;   // skin_in: the inner wall of the skin shell (see loader); hair: clipped but never capped
+export const TISSUE_CLASSES = ['bone', 'cartilage', 'tooth', 'ligament', 'tendon', 'fascia', 'muscle', 'artery', 'vein', 'heart', 'nerve', 'brain', 'eye', 'lung', 'mucosa', 'liver', 'gland', 'organ', 'skin', 'skin_in', 'hair', 'kidney', 'white_matter'] as const;   // skin_in: the inner wall of the skin shell (see loader); hair: clipped but never capped
 export const N_CLASS = TISSUE_CLASSES.length + 1;
 export function classId(cls: string): number {
   const i = (TISSUE_CLASSES as readonly string[]).indexOf(cls);

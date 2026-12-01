@@ -727,6 +727,7 @@ def main():
             'BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan',
             'Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0',
             'Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0',
+            'Brain for Blender - by Anderson Winkler, brainder.org - CC-BY-SA 3.0',
         ]
         manifest['license'] = 'CC-BY-SA 4.0 (derived assets: meshes, baked textures, this manifest)'
         with open(manifest_path, 'w') as f:

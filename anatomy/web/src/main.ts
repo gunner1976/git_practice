@@ -309,7 +309,7 @@ async function boot() {
   const names = Object.keys(manifest.systems).sort((a, b) => manifest.systems[a].order - manifest.systems[b].order);
   const list = $('systems');
   for (const n of names) list.appendChild(systemRow(n));
-  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Kidneys and inner ear · in-house models · CC0' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
+  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Kidneys, inner ear and white matter · in-house models' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
   // skeleton first, the others on demand or when the peel/visibility asks for them
   const first = names.includes('skeletal') ? 'skeletal' : names[0];
   for (const n of names) if (n !== first) sysVisible.set(n, false);
@@ -353,26 +353,33 @@ document.addEventListener('visibilitychange', () => invalidate(8));
 // Resolution governor for high-density screens (phones, retina laptops): if frames take too long while the view
 // is moving, step the pixel ratio down towards 1; step it back up if there is clear headroom.
 const prMax = renderer.getPixelRatio();
-let pr = prMax, frameMs = 16, cooldown = 60, lastFrame = 0, lastBeat = 0;
-function setPixelRatio(next: number) {
-  pr = next; renderer.setPixelRatio(pr); resize(); cooldown = 45; invalidate(6);
+let pr = prMax, frameMs = 25, samples = 0, lastChange = 0, lastFrame = 0, lastBeat = 0, lastActive = false;
+function setPixelRatio(next: number, now: number) {
+  pr = next; renderer.setPixelRatio(pr); resize();
+  frameMs = 25; samples = 0; lastChange = now; invalidate(6);
 }
 renderer.setAnimationLoop((t: number) => {
   controls.update();                                   // damping keeps firing 'change' while the camera coasts
-  if (!view.always && view.owed <= 0 && t - lastBeat < 500) return;
+  const active = view.always || view.owed > 0;         // drawn because something is changing, not as a heartbeat
+  if (!active && t - lastBeat < 500) return;
   if (view.owed > 0) view.owed--;
   lastBeat = t;
   placeKeyLight();
+  const skin = systems.get('integumentary');
+  capPass.bodyGate = !!skin && skin.group.visible && (sysOpacity.get('integumentary') ?? 1) > 0.5;
   composer.render();
   updateCallout();
-  const dt = t - lastFrame; lastFrame = t;
-  if (dt < 250 && prMax > 1) {                         // consecutive frames only: a heartbeat says nothing about speed
-    frameMs += (dt - frameMs) * 0.12;
-    if (--cooldown < 0) {
-      if (frameMs > 40 && pr > 1) setPixelRatio(Math.max(1, pr - 0.25));
-      else if (frameMs < 13 && pr < prMax) setPixelRatio(Math.min(prMax, pr + 0.25));
+  // Two frames in a row drawn for a change give a real frame time, however long it is (a slow device may need
+  // a second per frame: that is the case this exists for). A heartbeat frame says nothing about speed.
+  if (active && lastActive && prMax > 1) {
+    frameMs += (Math.min(t - lastFrame, 1000) - frameMs) * 0.25;
+    samples++;
+    if (samples >= 5 && t - lastChange > 1200) {
+      if (frameMs > 40 && pr > 1) setPixelRatio(Math.max(1, pr - 0.5), t);
+      else if (frameMs < 13 && pr < prMax) setPixelRatio(Math.min(prMax, pr + 0.25), t);
     }
   }
+  lastActive = active; lastFrame = t;
 });
 
 // debugging hooks

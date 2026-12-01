@@ -11,8 +11,14 @@ the positions of neighbouring structures that ARE in the build (the renal pelvis
   cochlea           a tapering spiral of 2.6 turns, anterior to the vestibule, apex pointing forwards and outwards
   semicircular      three arcs (anterior, posterior, lateral) in three roughly perpendicular planes
   canals
+  white matter      the body of each cerebral hemisphere and of the cerebellum: the outer envelope of the cortex,
+                    drawn in by the thickness of the cortex. The third-party "White matter" model bundled with
+                    Z-Anatomy has no stated licence. The envelope is measured from the shipped cortical meshes by
+                    web/scripts/brain-envelope.mjs (pipeline/brain_envelope.json).
 
-No third-party geometry is read. The output is dedicated to the public domain (CC0-1.0).
+The kidneys and the inner ear read no third-party geometry and are dedicated to the public domain (CC0-1.0).
+The white matter is derived from the shipped cortex (Brain for Blender, CC BY-SA 3.0) and is CC BY-SA 4.0 like the
+other derived assets.
 
     python3 pipeline/build_inhouse.py
 
@@ -215,7 +221,33 @@ DESCRIPTIONS = {
                                     'vertical plane roughly perpendicular to the anterior canal. In-house schematic model.',
     'Lateral semicircular canal': 'One of the three semicircular canals of the inner ear. The lateral canal is nearly '
                                   'horizontal and senses turning of the head from side to side. In-house schematic model.',
+    'White matter of telencephalon': 'The white matter of a cerebral hemisphere: the bundles of myelinated nerve fibres beneath '
+                                     'the cortex that connect its regions with each other and with the rest of the nervous system. '
+                                     'In-house body: the envelope of the cortex drawn in by the thickness of the cortex.',
+    'White matter of cerebellum': 'The white matter core of the cerebellum (the arbor vitae), beneath its finely folded cortex. '
+                                  'In-house body: the envelope of the cerebellar cortex drawn in by a few millimetres.',
 }
+def white_matter(env, shrink=0.004):
+    """A closed body from a radial envelope (distance per latitude/longitude cell around a centre), drawn in by `shrink`."""
+    c, nu, nv, r = env['centre'], env['nu'], env['nv'], env['radius']
+
+    def radius(u, lon):
+        fu = (u / math.pi + 0.5) * nu - 0.5                       # cell centres
+        fv = (lon / (2 * math.pi) + 0.5) * nv - 0.5
+        u0, v0 = math.floor(fu), math.floor(fv)
+        tu, tv = fu - u0, fv - v0
+        at = lambda i, j: r[max(0, min(nu - 1, i)) * nv + (j % nv)]
+        return ((at(u0, v0) * (1 - tv) + at(u0, v0 + 1) * tv) * (1 - tu) + (at(u0 + 1, v0) * (1 - tv) + at(u0 + 1, v0 + 1) * tv) * tu)
+
+    def fn(u, v):
+        lon = v - math.pi
+        d = max(0.003, radius(u, lon) - shrink)
+        return (c[0] + d * math.cos(u) * math.cos(lon), c[1] + d * math.cos(u) * math.sin(lon), c[2] + d * math.sin(u))
+    return lat_long(fn, 30, 48)
+
+
+WHITE_MATTER_CLASS = {'color': [0.80, 0.76, 0.68], 'roughness': 0.5, 'sss': 0.5, 'sss_color': [0.9, 0.82, 0.7], 'specular': 0.4,
+                      'sheen': 0.1, 'clearcoat': 0.15, 'coat_rough': 0.4, 'bump': 0.1, 'cavity': 0.2}
 KIDNEY_CLASS = {'color': [0.21, 0.050, 0.038], 'roughness': 0.34, 'sss': 0.30, 'sss_color': [0.6, 0.14, 0.10], 'specular': 0.5,
                 'sheen': 0.1, 'clearcoat': 0.45, 'coat_rough': 0.22, 'bump': 0.2, 'cavity': 0.4}
 
@@ -249,7 +281,7 @@ def write_glb(path, organs):
     while len(blob) % 4:
         blob.append(0)
     gltf = {
-        'asset': {'version': '2.0', 'generator': 'anatomy/pipeline/build_inhouse.py', 'copyright': 'CC0-1.0, in-house procedural models'},
+        'asset': {'version': '2.0', 'generator': 'anatomy/pipeline/build_inhouse.py', 'copyright': 'in-house models: CC0-1.0, except white matter (CC BY-SA 4.0, derived from the cortex)'},
         'scene': 0, 'scenes': [{'nodes': list(range(len(nodes)))}], 'nodes': nodes, 'meshes': meshes,
         'materials': [{'name': 'tissue_' + t, 'pbrMetallicRoughness': {'metallicFactor': 0.0}} for t in materials],
         'accessors': accessors, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}],
@@ -286,12 +318,21 @@ def main():
         left.v = [(x + 2 * mid, y, z) for x, y, z in left.v]
         built.append((f'{key}-l', names[key], 'l', 'nervous', 'cartilage', ['Inner ear (in-house).g'], left))
 
+    env_path = os.path.join(HERE, 'brain_envelope.json')
+    if os.path.exists(env_path):
+        for env in json.load(open(env_path))['groups']:
+            if env['id'].startswith('telencephalon-'):
+                side = env['id'][-1]
+                built.append((f'white-matter-of-telencephalon-{side}', 'White matter of telencephalon', side, 'nervous', 'white_matter', ['Telencephalon.g', 'Cerebrum.g', 'Brain.g'], white_matter(env)))
+            elif env['id'] == 'cerebellum':
+                built.append(('white-matter-of-cerebellum', 'White matter of cerebellum', None, 'nervous', 'white_matter', ['Cerebellum.g', 'Brain.g'], white_matter(env, 0.003)))
+
     for zid, name, side, system, tissue, parents, m in built:
         if zid in org:
             raise SystemExit(f'{zid} already exists in the manifest and is not an in-house organ: refusing to overwrite')
         lo, hi = m.bbox()
         org[zid] = {
-            'id': zid, 'name': name, 'source_name': f'{name}.{side} (in-house)', 'side': side, 'role': 'organ', 'system': system,
+            'id': zid, 'name': name, 'source_name': f'{name}.{side} (in-house)' if side else f'{name} (in-house)', 'side': side, 'role': 'organ', 'system': system,
             'parents': parents, 'tissue': tissue, 'tissues': [tissue], 'source_material': 'in-house', 'optional': False,
             'tris_source': len(m.t), 'description': DESCRIPTIONS[name],
             'bbox': {'min': [round(x, 4) for x in lo], 'max': [round(x, 4) for x in hi]}, 'tris': len(m.t), 'inhouse': True,
@@ -299,9 +340,11 @@ def main():
         man['systems'][system]['meshes'] += 1
         man['systems'][system]['tris'] += len(m.t)
     man['tissue_classes']['kidney'] = KIDNEY_CLASS
+    man['tissue_classes']['white_matter'] = WHITE_MATTER_CLASS
     write_glb(OUT, [(zid, tissue, m) for zid, _, _, _, tissue, _, m in built])
-    man['inhouse'] = {'file': os.path.basename(OUT), 'license': 'CC0-1.0', 'organs': len(built), 'bytes': os.path.getsize(OUT),
-                      'note': 'procedural replacements for meshes excluded for licence reasons (pipeline/build_inhouse.py)'}
+    man['inhouse'] = {'file': os.path.basename(OUT), 'license': 'CC0-1.0 (kidneys, inner ear); CC BY-SA 4.0 (white matter, derived from the cortex)',
+                      'organs': len(built), 'bytes': os.path.getsize(OUT),
+                      'note': 'in-house replacements for meshes excluded for licence reasons (pipeline/build_inhouse.py)'}
     with open(MANIFEST, 'w') as f:
         f.write(json.dumps(man, indent=1) + ('\n' if raw.endswith('\n') else ''))
     print(f'{len(built)} in-house organs, {sum(len(b[6].t) for b in built)} triangles, {os.path.getsize(OUT)} bytes -> {OUT}')

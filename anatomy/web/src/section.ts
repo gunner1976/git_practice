@@ -30,11 +30,11 @@ import { section, N_CLASS, classId, TISSUE_CLASSES, SECTION_VS, SECTION_VS_PARS 
  * It runs after ambient occlusion, which cannot see the caps.
  */
 
-/** Tissue groups (0 = skin / body interior, 2 = soft tissue, 3 = bone, vessels, nerves); a higher group wins the pixel.
+/** Tissue groups (0 = skin / body interior, 1 = white matter, 2 = soft tissue, 3 = bone, vessels, nerves); a higher group wins the pixel.
  *  Fascia (membranes, sacs, envelopes) is clipped but never counted or capped: its meshes are thin sheets or leaky
  *  sacs for which "inside" has no reliable meaning, and a cut membrane is a hairline anyway. */
 const GROUP: Record<string, number> = {
-  skin: 0, fascia: 1,
+  skin: 0, fascia: 1, white_matter: 1,           // the white-matter body fills a hemisphere wherever no brain structure claims the pixel
   muscle: 2, tendon: 2, ligament: 2, heart: 2, organ: 2, lung: 2, mucosa: 2, liver: 2, gland: 2, brain: 2, eye: 2, kidney: 2,
   bone: 3, cartilage: 3, tooth: 3, artery: 3, vein: 3, nerve: 3,
 };
@@ -75,6 +75,8 @@ export class SectionCapPass extends Pass {
   ambient = 0.3;
   /** where the camera is looking, for the distance window */
   focus = new THREE.Vector3();
+  /** true while the skin is shown: organ caps are then confined to the body's own cross-section */
+  bodyGate = false;
   /** depth of the lit scene, so tissue left whole in front of the plane hides the cut behind it */
   sceneDepth: THREE.DepthTexture | null = null;
   /** 0 normal, 1 tissue class colours, 2 inside/outside counts (skin, soft, hard), 3 unlit, 4 distances, 5 fascia count */
@@ -194,7 +196,7 @@ export class SectionCapPass extends Pass {
         uPlane: section.uPlane, uNear: { value: 0.02 }, uFar: { value: 20 },
         uB1: { value: new THREE.Vector3() }, uB2: { value: new THREE.Vector3() },
         uPrio: { value: prioTable }, uMerge: { value: mergeTable }, uCut: section.uCut, uClipPlane: section.uPlane, uClipOn: section.uOn,
-        tCount: { value: null }, tSkin: { value: null }, uRes: { value: new THREE.Vector2(width, height) },
+        tCount: { value: null }, tSkin: { value: null }, uBodyGate: { value: 0 }, uRes: { value: new THREE.Vector2(width, height) },
       },
       vertexShader: `attribute vec2 organ; varying vec3 vWorld; varying vec3 vFiber; varying vec2 vOrgan; ${SECTION_VS_PARS}
         void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWorld = wp.xyz; vOrgan = organ; ${SECTION_VS}
@@ -204,7 +206,7 @@ export class SectionCapPass extends Pass {
             vFiber = vec3(0.0, 1.0, 0.0);
           #endif
           gl_Position = projectionMatrix * viewMatrix * wp; }`,
-      fragmentShader: `uniform vec4 uPlane; uniform float uNear, uFar; uniform vec3 uB1, uB2; uniform float uPrio[${N_CLASS}], uMerge[${N_CLASS}]; uniform sampler2D tCount, tSkin; varying float vCut; varying float vOpen; uniform vec2 uRes;
+      fragmentShader: `uniform vec4 uPlane; uniform float uNear, uFar; uniform vec3 uB1, uB2; uniform float uPrio[${N_CLASS}], uMerge[${N_CLASS}]; uniform sampler2D tCount, tSkin; uniform float uBodyGate; varying float vCut; varying float vOpen; uniform vec2 uRes;
         varying vec3 vWorld; varying vec3 vFiber; varying vec2 vOrgan;
         void main(){
           float raw = vOrgan.x * 255.0, cls = floor(raw + 0.5);
@@ -225,6 +227,9 @@ export class SectionCapPass extends Pass {
           vec2 sk = texture2D(tSkin, gl_FragCoord.xy / uRes).rg;             // nearest outer skin face: seen from the front, from behind
           float body = (sk.g < 500.0 && sk.g < sk.r + ${SKIN_LAYER}) ? 1.0 : 0.0;
           float inside = prio == 0.0 ? body : prio == 1.0 ? cnt.g : prio == 2.0 ? cnt.b : cnt.a;
+          // no organ is cut outside the body: with the skin shown, a stray count behind the plane (an open-ended
+          // vessel, a leaky mesh) cannot paint a cut surface onto the air in front of a limb
+          if (uBodyGate > 0.5 && body < 0.5) inside = 0.0;
           if (prio > 3.5 || inside < 0.5) discard;
           // on the plane, ordered by group, then by which organ's far wall is nearer
           float soft = (cls == ${id('tendon')} || cls == ${id('ligament')}) ? 0.00004 : 0.0;          // where a tendon sheet lies on a belly, the belly wins
@@ -305,6 +310,7 @@ export class SectionCapPass extends Pass {
     const b1 = new THREE.Vector3().crossVectors(ref, n).normalize(), b2 = new THREE.Vector3().crossVectors(n, b1);
     const cu = this.capMaterial.uniforms;
     cu.uB1.value.copy(b1); cu.uB2.value.copy(b2); cu.uNear.value = cam.near; cu.uFar.value = cam.far;
+    cu.uBodyGate.value = this.bodyGate ? 1 : 0;
 
     // 1. inside/outside counts, 2. cap ids
     const prevOverride = this.scene.overrideMaterial, prevBg = this.scene.background;
@@ -535,6 +541,7 @@ const COMPOSITE_FS = /* glsl */`
     else if (cls == ${id('mucosa')}) s = sVessel(q, dAny, srgb(0.86, 0.52, 0.47) * (0.9 + 0.2 * fbm(q * 150.0)), srgb(0.17, 0.05, 0.05), 0.0035);
     else if (cls == ${id('gland')}) s = sPlain(q, srgb(0.82, 0.58, 0.44), 0.002, 0.3, 0.35);
     else if (cls == ${id('kidney')}) s = sKidney(q, dAny);
+    else if (cls == ${id('white_matter')}) { s = sPlain(q, srgb(0.95, 0.92, 0.85), 0.0011, 0.05, 0.4); s.col *= 0.96 + 0.08 * fbm(q * 40.0); }
     else if (cls == ${id('eye')}) s = sPlain(q, srgb(0.78, 0.83, 0.88), 0.002, 0.03, 0.8);
     else s = sPlain(q, srgb(0.76, 0.44, 0.41), 0.0018, 0.2, 0.4);
 

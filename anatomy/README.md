@@ -126,9 +126,14 @@ bean-shaped kidneys fitted around the renal pelvis and calyces, and a schematic 
 semicircular canals placed medial to the stapes. They are written to `web/public/assets/inhouse.glb` and added to the
 manifest with `inhouse: true`. The inner ear is schematic: correct in size, position and arrangement, not a scan.
 
+The bundled "White matter" model has no stated licence and is not shipped either. In its place, each cerebral
+hemisphere and the cerebellum get a white-matter body: the outer envelope of the shipped cortex
+(`web/scripts/brain-envelope.mjs`), drawn in by the thickness of the cortex. When cut it fills the brain under the
+grey ribbon wherever no deeper structure (basal ganglia, thalamus) claims the pixel.
+
 ## Rebuilding derived data
 
 | After | Run |
 |---|---|
-| the Blender pipeline or `optimize.mjs` rewrote the system files | `python3 pipeline/build_inhouse.py`, then `node web/scripts/annotate-open.mjs` |
+| the Blender pipeline or `optimize.mjs` rewrote the system files | `node web/scripts/brain-envelope.mjs`, `python3 pipeline/build_inhouse.py`, then `node web/scripts/annotate-open.mjs` |
 | any change under `web/src` | `npm run build:site` in `web/` and commit `anatomy/site` |
