@@ -124,10 +124,13 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
   (typical healthy adult values, AAOS / Kapandji). The four fingers and the five toes can also be moved as a set. A pose can only hold values inside the range: asking the knee
   for 400° gives 140°.
 - **Shoulder girdle.** The shoulder's angles are those of the arm against the trunk. Past the first 30° of raising
-  the arm, the girdle supplies two fifths of the movement, up to 60° of the full 180° (the classic 2:1 rhythm): half
-  of it as the collar bone rising at the breastbone, half as the shoulder blade turning on the end of the collar
-  bone, both about a front-to-back axis; the shoulder joint itself supplies the rest (120°). The muscles on the
-  shoulder blade and the ligaments of the joint travel with it; the girdle can also be raised on its own (a shrug).
+  the arm, the shoulder blade supplies two fifths of the movement, up to 60° of the full 180° (the classic 2:1
+  rhythm), and the shoulder joint itself the rest (120°). The blade turns upwards about a point on its spine, on an
+  axis set 50° forward of the frontal plane (the chord of its curved path round the ribs), so its lower angle travels
+  outwards and forwards to the side of the chest; the collar bone turns at the breastbone to keep its outer end on
+  the acromion. The muscles on the blade and the ligaments of the joint travel with it. A shrug raises the collar
+  bone at the breastbone while the blade, hanging from its end, stays upright: the shoulder and the arm are lifted,
+  not tipped outwards.
 - **Armpit.** The chest and back muscles that insert on the upper humerus (pectoralis major, latissimus dorsi, teres
   major) and the skin over them do not turn with the arm: they are drawn after their insertion, the more the nearer
   they lie to it, and never into the chest wall. The skin is told apart as arm or trunk by its named regions (the
@@ -141,19 +144,19 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
   heel raise is unchanged).
 - **Muscle girth.** A spindle-shaped muscle with recorded attachments keeps its volume: when it is shorter than at
   rest it is thicker by the square root of the shortening, most at the middle of its belly, and thinner when it is
-  stretched (elbow bent to 130°: the long head of biceps 12 % thicker, the triceps 6 to 9 % thinner). Flat sheets
-  and fans are left as they are.
+  stretched (elbow bent to 130°: the long head of biceps 12 % thicker, the triceps 6 to 9 % thinner). The skin over
+  it is carried out, or let in, with its surface. Flat sheets and fans are left as they are.
 - **Raised shoulder.** The skin over the shoulder blade, down the back and round the side of the chest, goes with
   the blade whole, so that neither the blade nor its muscles come through when it swings out under a raised arm; on
   the front of the chest only the skin above the armpit does. What lies under the skin is drawn further back the
   higher the arm is raised.
 
-Limits of this rig: the shoulder blade turns in one plane instead of gliding round the ribs, so under a fully raised
-arm (and in a full shrug) the side of the chest flares out more broadly than a real one, and from about 150° a few
-slivers of muscle can show in the armpit. The skin there is coarse (a few dozen vertices per region), so the raised
-armpit is a flat fold, not a hollow. Only spindle-shaped muscles change girth, and the skin over them does not
-follow. In a deep crease (a closed fist, a fully bent knee, a toe bent far up) the warp folds or stretches tissue,
-which is hidden by drawing what lies under the skin slightly farther back while posed.
+Limits of this rig: the shoulder blade follows one fixed axis, not the curved surface of the ribs, so under a fully
+raised arm the side of the chest still stands out more than a real one, and from about 150° a few slivers of muscle
+and dark creases can show round the armpit and along the lower edge of the blade. The skin there is coarse (a few
+dozen vertices per region), so the raised armpit is a flat fold, not a hollow. Flat muscles do not change girth. In a
+deep crease (a closed fist, a fully bent knee, a toe bent far up) the warp folds or stretches tissue, which is hidden
+by drawing what lies under the skin slightly farther back while posed.
 
 ## In-house organs
 

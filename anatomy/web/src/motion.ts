@@ -122,8 +122,14 @@ interface Joint {
   weight: (p: THREE.Vector3) => number;
   /** shoulder joint only: how the tissue of the armpit follows the arm (see Rig.weights) */
   fold?: { dir: THREE.Vector3; reach: number; along: (p: THREE.Vector3) => number; down: (p: THREE.Vector3) => number; depth: (p: THREE.Vector3) => number; dist: (p: THREE.Vector3) => number };
-  /** shoulder girdle only: which of its two joints this is (the collar bone at the breastbone, the shoulder blade at the acromion) */
-  girdle?: 'clavicle' | 'scapula';
+  /**
+   * shoulder girdle only, which of its movements this is: 'scapula' the shoulder blade turning upwards on the chest
+   * wall with the raised arm; 'follow' the collar bone following the blade's acromion; 'clavicle' the collar bone
+   * rising at the breastbone in a shrug, carrying everything; 'level' the blade keeping upright as it is lifted
+   */
+  girdle?: 'clavicle' | 'scapula' | 'follow' | 'level';
+  /** 'follow' only: the collar bone's angle (radians) for a given upward rotation of the shoulder blade (radians) */
+  followAngle?: (blade: number) => number;
   /** can any point of this box follow the joint? (conservative: saves weighing meshes far from it) */
   reach: (b: THREE.Box3) => boolean;
   q: THREE.Quaternion;              // current rotation
@@ -159,7 +165,7 @@ export interface HeelRaise {
 
 /** How a vertex of the armpit follows the shoulder joint: `t` of the way with its anchor on the humerus (`at` metres down it), `depth` in front of (+) or behind the arm. */
 interface Fold { t: Float32Array; at: Float32Array; depth: Float32Array }
-interface Prepared { /** a spindle-shaped muscle: its axis from origin to insertion at rest (null: not one) */ belly?: { from: THREE.Vector3; axis: THREE.Vector3; len: number } | null; seam?: Float32Array; rest: Float32Array; restN: Float32Array | null; box: THREE.Box3; w: (Float32Array | number | null)[]; fold: (Fold | undefined)[]; deformed: boolean; sig: string }
+interface Prepared { /** a spindle-shaped muscle: its axis from origin to insertion at rest (null: not one) */ belly?: { from: THREE.Vector3; axis: THREE.Vector3; len: number; radius: number } | null; seam?: Float32Array; rest: Float32Array; restN: Float32Array | null; box: THREE.Box3; w: (Float32Array | number | null)[]; fold: (Fold | undefined)[]; deformed: boolean; sig: string }
 
 export class Rig {
   readonly joints: Joint[] = [];
@@ -441,12 +447,27 @@ export class Rig {
       const girdleW = (p: THREE.Vector3) => { const a = shoulderW(p); return a >= 1 ? 1 : Math.max(a, girdleRegion(p)); };
       this.girdleRegion[side] = girdleRegion;
       const abdAxis = mirror(new THREE.Vector3(0, 0, -1));
-      const girdle = (part: 'clavicle' | 'scapula', centre: THREE.Vector3): Joint =>
-        ({ id: `${part}-${side}`, owner: `shoulder-${side}`, key: 'shoulder', side, centre, axes: { abd: abdAxis }, order: ['abd'], weight: girdleW, girdle: part,
+      // The shoulder blade lies on the back of the rib cage in a plane some 35 degrees forward of the frontal plane
+      // and turns upwards along the curve of the ribs, its lower angle travelling outwards and forwards to the side
+      // of the chest. One fixed axis has to stand for that curved path: it is set 50 degrees forward, the chord of
+      // the path, through a point on the spine of the blade between its root and the acromion.
+      const scapAxis = abdAxis.clone().applyAxisAngle(Y, THREE.MathUtils.degToRad(50) * (side === 'r' ? 1 : -1)).normalize();
+      const bladeCentre = acromioclavicular.clone().lerp(lm('Spine of scapula', acromioclavicular), 0.5);
+      const girdle = (part: NonNullable<Joint['girdle']>, centre: THREE.Vector3, axis: THREE.Vector3): Joint =>
+        ({ id: `${part}-${side}`, owner: `shoulder-${side}`, key: 'shoulder', side, centre, axes: { abd: axis }, order: ['abd'], weight: girdleW, girdle: part,
           reach: (b) => b.intersectsBox(girdleBox), q: new THREE.Quaternion(), active: false });
+      const follow = girdle('follow', sternoclavicular, abdAxis);
+      {
+        // the collar bone keeps its outer end on the acromion: it turns at the breastbone by the angle that end is carried through
+        const u = acromioclavicular.clone().sub(sternoclavicular), flat = (v: THREE.Vector3) => v.clone().addScaledVector(abdAxis, -v.dot(abdAxis));
+        follow.followAngle = (blade) => {
+          const v = acromioclavicular.clone().sub(bladeCentre).applyAxisAngle(scapAxis, blade).add(bladeCentre).sub(sternoclavicular), a = flat(u), b = flat(v);
+          return Math.atan2(abdAxis.dot(a.clone().cross(b)), a.dot(b));
+        };
+      }
       this.armW[side] = shoulderW;
       sideJoints[side] = {
-        scapula: girdle('scapula', acromioclavicular), clavicle: girdle('clavicle', sternoclavicular),
+        scapula: girdle('scapula', bladeCentre, scapAxis), follow, level: girdle('level', acromioclavicular, abdAxis), clavicle: girdle('clavicle', sternoclavicular, abdAxis),
         ...Object.fromEntries(TOES.map(([key], k) => {
           // Each toe owns the strip of the forefoot in front of its own metatarsal; the strips share out the whole
           // forefoot, so all five toes moved together move it exactly as one.
@@ -482,10 +503,10 @@ export class Rig {
     // periphery first, then inwards
     for (const k of [...TOES.map((t) => t[0]), 'ankle', 'knee', 'hip']) for (const side of ['r', 'l'] as Side[]) this.joints.push(sideJoints[side][k]);
     this.joints.push(...fingerJoints);
-    for (const k of ['wrist', 'forearm', 'elbow', 'shoulder', 'scapula', 'clavicle']) for (const side of ['r', 'l'] as Side[]) this.joints.push(sideJoints[side][k]);
+    for (const k of ['wrist', 'forearm', 'elbow', 'shoulder', 'scapula', 'follow', 'level', 'clavicle']) for (const side of ['r', 'l'] as Side[]) this.joints.push(sideJoints[side][k]);
     this.joints.push(neck, trunk);
     for (const j of this.joints) { this.byId.set(j.id, j); const l = this.owned.get(j.owner); if (l) l.push(j); else this.owned.set(j.owner, [j]); }
-    for (const side of ['l', 'r'] as Side[]) this.owned.set(`girdle-${side}`, [sideJoints[side].clavicle]);        // a shrug moves the collar bone too
+    for (const side of ['l', 'r'] as Side[]) this.owned.set(`girdle-${side}`, [sideJoints[side].clavicle, sideJoints[side].level]);
     for (const def of JOINTS) for (const id of def.sided ? [`${def.key}-l`, `${def.key}-r`] : [def.key]) for (const d of def.dofs) this.angles.set(`${id}.${d.key}`, d.rest);
     // how long each limiting muscle is in its reference posture (measured on the right side; the model is symmetric)
     for (const l of STRETCH_LIMITS) {
@@ -540,7 +561,7 @@ export class Rig {
     for (const j of this.owned.get(id)!) this.updateJoint(j);
   }
 
-  /** How far the shoulder girdle turns with the arm (degrees, shared equally by its two joints), and the shrug on top. */
+  /** How far the shoulder blade turns upwards with the arm (degrees), and the shrug on top. */
   private girdleAngles(side: Side | null) {
     const def = JOINTS.find((d) => d.key === 'shoulder')!, at = (k: string) => this.get(`shoulder-${side}`, k) - def.dofs.find((d) => d.key === k)!.rest;
     return { rhythm: girdleShare(Math.max(0, at('flex')) + Math.max(0, at('abd'))), shrug: this.get(`girdle-${side}`, 'elev') };
@@ -552,8 +573,11 @@ export class Rig {
     const q = new THREE.Quaternion();
     let any = false;
     if (j.girdle) {
-      const g = this.girdleAngles(j.side), angle = g.rhythm / 2 + (j.girdle === 'clavicle' ? g.shrug : 0);
-      j.q.setFromAxisAngle(j.axes.abd, THREE.MathUtils.degToRad(angle));
+      // (in a shrug the collar bone rises and the shoulder blade, hanging from its end, keeps upright: it turns back
+      // on the collar bone by as much as that rose, so the blade and the arm are lifted, not tipped outwards)
+      const g = this.girdleAngles(j.side), rad = THREE.MathUtils.degToRad;
+      const angle = j.girdle === 'scapula' ? g.rhythm : j.girdle === 'follow' ? THREE.MathUtils.radToDeg(j.followAngle!(rad(g.rhythm))) : j.girdle === 'clavicle' ? g.shrug : -g.shrug;
+      j.q.setFromAxisAngle(j.axes.abd, rad(angle));
       j.active = Math.abs(angle) > 1e-4;
       return;
     }
@@ -565,9 +589,7 @@ export class Rig {
     }
     // the angles of the shoulder are those of the arm against the trunk: the joint itself supplies what the girdle does not
     if (j.key === 'shoulder' && any) {
-      const half = THREE.MathUtils.degToRad(this.girdleAngles(j.side).rhythm / 2);
-      const girdle = new THREE.Quaternion().setFromAxisAngle(this.byId.get(`clavicle-${j.side}`)!.axes.abd, half).multiply(q.setFromAxisAngle(this.byId.get(`scapula-${j.side}`)!.axes.abd, half));
-      j.q.premultiply(girdle.invert());
+      j.q.premultiply(q.setFromAxisAngle(this.byId.get(`scapula-${j.side}`)!.axes.abd, -THREE.MathUtils.degToRad(this.girdleAngles(j.side).rhythm)));
     }
     j.active = any;
   }
@@ -622,7 +644,8 @@ export class Rig {
 
   /** How strongly a bone (as one rigid piece) follows a joint. */
   private boneWeight(j: Joint, name: string, side: Side | null, centre: THREE.Vector3) {
-    if (j.key === 'shoulder' && j.side === side && (name === 'Scapula' || name === 'Clavicle')) return j.girdle === 'clavicle' || (j.girdle === 'scapula' && name === 'Scapula') ? 1 : 0;
+    if (j.girdle === 'follow') return name === 'Clavicle' && j.side === side ? 1 : 0;         // only the collar bone itself
+    if (j.key === 'shoulder' && j.side === side && (name === 'Scapula' || name === 'Clavicle')) return j.girdle === 'clavicle' || (j.girdle && name === 'Scapula') ? 1 : 0;
     if (j.girdle) return this.armW[j.side!](centre) > 0.5 ? 1 : 0;                  // of the other bones only those of the arm follow the girdle
     let w = j.weight(centre);
     if (name === 'Patella' && j.key === 'knee' && j.side === side) w = 1;       // the kneecap rides with the shank
@@ -681,6 +704,7 @@ export class Rig {
       const w = this.boneWeight(j, organ.name, organ.side, mesh.userData.centre);   // a bone moves as one piece
       return (d.w[ji] = w > 1e-4 ? w : null);
     }
+    if (j.girdle === 'follow') return (d.w[ji] = null);
     // Organs other than the skin and the fascial sheets belong to a region of their own (by where their centre
     // lies): a thigh muscle does not follow the hand that hangs next to it, a trunk organ follows no joint beyond
     // the shoulder. The skin is one continuous surface and is weighed by position alone, so it cannot tear.
@@ -701,7 +725,9 @@ export class Rig {
       // A muscle of the trunk follows the shoulder only if it is attached to the humerus or the shoulder blade
       // (the serratus under the armpit stays on the ribs, however close the arm hangs).
       trunkMuscle = zone === 'trunk' && organ.system === 'muscular' && !toHumerus && !ON_SCAPULA.test(organ.name);
-      if (trunkMuscle && j.key === 'shoulder' && (!j.girdle || !TO_GIRDLE.test(organ.name) || organ.side !== j.side)) return (d.w[ji] = null);
+      // (the serratus, between the blade and the ribs, is lifted with the girdle in a shrug but is not swung out with the blade)
+      const tied = TO_GIRDLE.test(organ.name) || (/serratus anterior/i.test(organ.name) && (j.girdle === 'clavicle' || j.girdle === 'level'));
+      if (trunkMuscle && j.key === 'shoulder' && (!j.girdle || !tied || organ.side !== j.side)) return (d.w[ji] = null);
     }
     // The shoulder girdle slides over the chest wall: the skin and the muscles that tie it to the trunk go with it
     // by position, the muscles on the shoulder blade go with it whole, and what lies beneath (ribs, intercostal
@@ -797,6 +823,14 @@ export class Rig {
     const active = this.joints.map((j, i) => (j.active ? i : -1)).filter((i) => i >= 0);
     const p = new THREE.Vector3(), nv = new THREE.Vector3(), q = new THREE.Quaternion(), ident = new THREE.Quaternion();
     const anchor = [new THREE.Vector3(), new THREE.Vector3()], anchored = [false, false], nv2 = new THREE.Vector3();
+    // the spindle-shaped muscles whose girth has changed in this pose (see below)
+    const swells: { from: THREE.Vector3; axis: THREE.Vector3; len: number; radius: number; k: number; box: THREE.Box3 }[] = [];
+    if (active.length) for (const m of this.all) {
+      const o: OrganEntry = m.userData.organ;
+      if (o.system !== 'muscular' || (o.role ?? 'organ') !== 'organ' || !o.side) continue;
+      const md = this.prepare(m), b = this.bellyOf(m, md), k = b ? this.swellOf(m) : 0;
+      if (b && k) swells.push({ ...b, k, box: md.box.clone().expandByScalar(0.03) });
+    }
     for (const mesh of meshes) {
       let d = this.prepared.get(mesh);
       if (!d && !active.length) continue;
@@ -815,8 +849,10 @@ export class Rig {
       // square root of the shortening (and shrinks when it is stretched), most at the middle of the belly.
       let swell = 0;
       const belly = used.length ? this.bellyOf(mesh, d) : null;
-      if (belly) { const l = this.muscleLength(mesh.userData.organ); if (l) { swell = Math.min(1.3, Math.max(0.88, Math.sqrt(l.rest / l.now))) - 1; if (Math.abs(swell) < 0.01) swell = 0; } }
-      const sig = used.map((u) => `${u.j.id}:${u.j.q.x.toFixed(5)},${u.j.q.y.toFixed(5)},${u.j.q.z.toFixed(5)},${u.j.q.w.toFixed(5)}`).join('|') + (swell ? `|swell${swell.toFixed(3)}` : '');
+      if (belly) swell = this.swellOf(mesh);
+      // the skin over such a muscle is carried out (or let in) with its surface
+      const over = used.length && mesh.userData.organ.system === 'integumentary' ? swells.filter((w) => w.box.intersectsBox(d!.box)) : [];
+      const sig = used.map((u) => `${u.j.id}:${u.j.q.x.toFixed(5)},${u.j.q.y.toFixed(5)},${u.j.q.z.toFixed(5)},${u.j.q.w.toFixed(5)}`).join('|') + (swell ? `|swell${swell.toFixed(3)}` : '') + over.map((w) => `|over${w.k.toFixed(3)}@${w.from.x.toFixed(3)},${w.from.y.toFixed(3)}`).join('');
       if (d.deformed && sig === d.sig) continue;                               // nothing that moves this mesh has changed
       d.sig = sig;
       const g = mesh.geometry, n = d.rest.length / 3;
@@ -831,6 +867,14 @@ export class Rig {
       const pos = g.attributes.position.array as Float32Array, nor = d.restN ? (g.attributes.normal.array as Float32Array) : null;
       for (let i = 0; i < n; i++) {
         p.set(d.rest[i * 3], d.rest[i * 3 + 1], d.rest[i * 3 + 2]);
+        for (const w of over) {
+          const t = ((p.x - w.from.x) * w.axis.x + (p.y - w.from.y) * w.axis.y + (p.z - w.from.z) * w.axis.z) / w.len;
+          if (t <= 0 || t >= 1) continue;
+          const rx = p.x - w.from.x - w.axis.x * t * w.len, ry = p.y - w.from.y - w.axis.y * t * w.len, rz = p.z - w.from.z - w.axis.z * t * w.len, dist = Math.hypot(rx, ry, rz);
+          if (dist >= w.radius + 0.03 || dist < 1e-5) continue;
+          const gain = w.k * 4 * t * (1 - t) * Math.min(dist, w.radius) * (1 - smooth(w.radius + 0.012, w.radius + 0.03, dist)) / dist;
+          p.x += rx * gain; p.y += ry * gain; p.z += rz * gain;
+        }
         if (swell && belly) {
           const t = Math.min(1, Math.max(0, ((p.x - belly.from.x) * belly.axis.x + (p.y - belly.from.y) * belly.axis.y + (p.z - belly.from.z) * belly.axis.z) / belly.len));
           const k = swell * 4 * t * (1 - t), ax = belly.from.x + belly.axis.x * t * belly.len, ay = belly.from.y + belly.axis.y * t * belly.len, az = belly.from.z + belly.axis.z * t * belly.len;
@@ -887,6 +931,14 @@ export class Rig {
     this.onChange();
   }
 
+  /** How much thicker (+) or thinner (-) a muscle is than at rest, as a fraction of its girth: volume is kept, so girth goes with the square root of the shortening. */
+  private swellOf(mesh: OrganMesh) {
+    const l = this.muscleLength(mesh.userData.organ);
+    if (!l) return 0;
+    const k = Math.min(1.3, Math.max(0.88, Math.sqrt(l.rest / l.now))) - 1;
+    return Math.abs(k) < 0.01 ? 0 : k;
+  }
+
   /** The long axis of a spindle-shaped muscle (flat sheets and fans, which do not thicken evenly round one axis, are left out). */
   private bellyOf(mesh: OrganMesh, d: Prepared) {
     if (d.belly !== undefined) return d.belly;
@@ -904,7 +956,7 @@ export class Rig {
       if (t > -0.15 * l.rest && t < 1.15 * l.rest) inside++;
     }
     if (widest > 0.3 * l.rest || inside < 0.9 * n) return null;
-    return (d.belly = { from: l.from, axis, len: l.rest });
+    return (d.belly = { from: l.from, axis, len: l.rest, radius: widest });
   }
 
   static refit(meshes: OrganMesh[]) {
