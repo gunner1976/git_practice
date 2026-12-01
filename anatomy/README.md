@@ -82,13 +82,10 @@ Raycast selection (three-mesh-bvh) with outline + callout, per-system
 visibility/opacity, "peel" slider in anatomical order, sagittal / coronal /
 transverse section planes, skeleton loads first and the rest lazily.
 
-## Next: articulation (joints, ligaments, ranges of motion)
+## Articulation
 
-Z-Anatomy ships a joints file (capsules, ligaments, cartilage, menisci). The
-plan is a joint database (type, axes, physiological range of motion per
-degree of freedom, coupled motions) driving a skeleton rig, with ligaments and
-muscles following their attachments, so that every actuation respects its
-anatomical limits. Not started yet.
+Z-Anatomy ships a joints file (capsules, ligaments, cartilage, menisci). The joint rig that moves the skeleton
+within its anatomical ranges, with the soft tissue following, is described under Movement below.
 
 ## Section and dissection
 
@@ -122,9 +119,23 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
 
 `web/src/motion.ts` is a joint rig over the rest pose (the Movement panel).
 
-- **Joints and ranges.** Neck, trunk, and on each side shoulder, elbow, forearm, wrist, hip, knee, ankle and toes,
-  each with its anatomical degrees of freedom and range of motion in degrees (typical healthy adult values, AAOS /
-  Kapandji). A pose can only hold values inside the range: asking the knee for 400° gives 140°.
+- **Joints and ranges.** Neck, trunk, and on each side shoulder, shoulder girdle, elbow, forearm, wrist, fingers,
+  thumb, hip, knee, ankle and toes, each with its anatomical degrees of freedom and range of motion in degrees
+  (typical healthy adult values, AAOS / Kapandji). A pose can only hold values inside the range: asking the knee
+  for 400° gives 140°.
+- **Shoulder girdle.** The shoulder's angles are those of the arm against the trunk. Past the first 30° of raising
+  the arm, the girdle supplies two fifths of the movement, up to 60° of the full 180° (the classic 2:1 rhythm): half
+  of it as the collar bone rising at the breastbone, half as the shoulder blade turning on the end of the collar
+  bone, both about a front-to-back axis; the shoulder joint itself supplies the rest (120°). The muscles on the
+  shoulder blade and the ligaments of the joint travel with it; the girdle can also be raised on its own (a shrug).
+- **Armpit.** The chest and back muscles that insert on the upper humerus (pectoralis major, latissimus dorsi, teres
+  major) and the skin over them do not turn with the arm: they are drawn after their insertion, the more the nearer
+  they lie to it, and never into the chest wall. The skin is told apart as arm or trunk by its named regions (the
+  two meet at a seam round the armpit, whose vertices move as the arm's); a muscle of the trunk that is attached to
+  neither the humerus nor the shoulder blade (the serratus under the armpit) stays on the ribs.
+- **Hand.** The four fingers flex together at the knuckles, the middle and the end joints; the thumb abducts at its
+  base and flexes at its two joints. Joint centres lie between consecutive bones in proportion to their lengths, and
+  each finger is a sleeve round its own line of bones (a point belongs to the finger whose bones are nearest).
 - **Joint centres** are measured from the skeleton in the manifest (bone bounding boxes, the acetabulum landmark),
   not typed in: the centre of the humeral head, the axis through the femoral condyles, the dome of the talus, the
   metatarsal heads, and so on. Pronation turns the radius about the line from its head to the head of the ulna.
@@ -149,10 +160,13 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
   stops at 85° with a straight knee and reaches 120° with a bent one; knee flexion stops near 130° with the hip
   extended; dorsiflexion is 10° with a straight knee and 20° with a bent one. The slider says which muscle held it.
 
-Limits of this rig: the shoulder is the glenohumeral joint alone (the shoulder blade does not turn), so raising the
-arm high stretches the armpit skin into a flat web; fingers and individual toes are not articulated; muscles follow
-their attachments but do not bulge or change length realistically; in a deep crease the warp folds tissue over
-itself, which is hidden by drawing what lies under the skin slightly farther back while posed.
+Limits of this rig: the armpit holds up to about 120° of raising the arm; beyond that (and when a full shrug is
+added to a raised arm) its skin tears and the muscles and the lower angle of the shoulder blade come through, because
+the shoulder blade turns in one plane instead of gliding round the ribs. The skin there is coarse (a few dozen
+vertices per region), so the raised armpit is a flat fold, not a hollow. The four fingers move together, not one by
+one, and the toes likewise; the thumb has no opposition (rotation at its base). Muscles follow their attachments but
+do not bulge; in a deep crease (a closed fist, a fully bent knee) the warp folds tissue over itself, which is hidden
+by drawing what lies under the skin slightly farther back while posed.
 
 ## In-house organs
 
