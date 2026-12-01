@@ -866,14 +866,15 @@ export class Rig {
         // how far a point one metre down the humerus is carried by the shoulder joint
         used.push({ j, w, fold, pull: fold && j.fold ? j.fold.dir.clone().applyQuaternion(j.q).sub(j.fold.dir) : new THREE.Vector3() });
       }
-      if (!used.length && !d.deformed) continue;
       // A muscle that is shorter than at rest is thicker: its volume stays the same, so its girth grows with the
       // square root of the shortening (and shrinks when it is stretched), most at the middle of the belly.
       let swell = 0;
-      const belly = used.length ? this.bellyOf(mesh, d) : null;
+      const belly = active.length ? this.bellyOf(mesh, d) : null;
       if (belly) swell = this.swellOf(mesh);
-      // the skin over such a muscle is carried out (or let in) with its surface
-      const over = used.length && mesh.userData.organ.system === 'integumentary' ? swells.filter((w) => w.box.intersectsBox(d!.box)) : [];
+      // the skin over such a muscle is carried out (or let in) with its surface: every patch of skin near it, moved
+      // by a joint or not, or neighbouring patches would part along their border
+      const over = mesh.userData.organ.system === 'integumentary' ? swells.filter((w) => w.box.intersectsBox(d!.box)) : [];
+      if (!used.length && !over.length && !swell && !d.deformed) continue;
       const sig = used.map((u) => `${u.j.id}:${u.j.q.x.toFixed(5)},${u.j.q.y.toFixed(5)},${u.j.q.z.toFixed(5)},${u.j.q.w.toFixed(5)}`).join('|') + (swell ? `|swell${swell.toFixed(3)}` : '') + over.map((w) => `|over${w.k.toFixed(3)}@${w.from.x.toFixed(3)},${w.from.y.toFixed(3)}`).join('');
       if (d.deformed && sig === d.sig) continue;                               // nothing that moves this mesh has changed
       d.sig = sig;

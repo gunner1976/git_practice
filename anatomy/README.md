@@ -182,8 +182,8 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
 Limits of this rig: it is a kinematic warp, not a simulation of soft tissue. The shoulder blade follows one fixed
 axis, not the curved surface of the ribs, so under a fully raised arm the side of the chest stands out more than a
 real one. Up to about 120° of raising the arm the armpit is clean; beyond that, seen close up, the skin there shows
-dark creases and the chest and back muscles that run to the arm (pectoralis major, latissimus dorsi, teres major)
-break up near their insertion. The raised armpit is a fold of skin, not a hollow. As the blade swings out, the gap
+dark creases, and the muscles round the armpit (pectoralis major, latissimus dorsi, teres major, the deltoid), each
+intact on its own, pass through one another: nothing in the rig makes one muscle slide over the next. The raised armpit is a fold of skin, not a hollow. As the blade swings out, the gap
 between it, the trapezius and the latissimus (the triangle of auscultation) opens onto the deeper back muscles; it
 does widen in life, but less. Flat muscles do not change girth. In a deep crease (a closed fist, a fully bent knee,
 a toe bent far up) the warp folds or stretches tissue, which is hidden by drawing what lies under the skin slightly
