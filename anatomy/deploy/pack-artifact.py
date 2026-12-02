@@ -44,6 +44,8 @@ def main(out):
     if man.get('female'):                                   # the female skin and the grid that carries the rest of the body
         man['female']['skin'] = man['female']['skin'].replace('.glb', '.opt.glb')
         names += [man['female']['skin'], man['female']['warp']]
+        if man['female'].get('parts'):
+            man['female']['parts'] = man['female']['parts'].replace('.glb', '.opt.glb'); names.append(man['female']['parts'])
     for name in names:
         data = open(os.path.join(ASSETS, name), 'rb').read()
         n = -(-len(data) // PIECE)

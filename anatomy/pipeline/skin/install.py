@@ -30,5 +30,15 @@ sysm['bytes'] = os.path.getsize(os.path.join(ASSETS, 'integumentary.glb'))
 if os.path.exists(os.path.join(S, 'female.warp.bin')):
     shutil.copy(os.path.join(S, 'female.warp.bin'), os.path.join(ASSETS, 'female.warp.bin'))
     man['female'] = dict(json.load(open(os.path.join(S, 'female.warp.json'))), warp='female.warp.bin', skin='integumentary.f.glb')
+# the female body's own parts (pipeline/skin/female_parts.py), and the atlas's that they stand in for
+fo = os.path.join(S, 'female_organs.json')
+if os.path.exists(fo):
+    for zid in [z for z, o in man['organs'].items() if o.get('source_material') == 'female']:
+        o = man['organs'].pop(zid); man['systems'][o['system']]['meshes'] -= 1; man['systems'][o['system']]['tris'] -= o['tris']
+    for zid, o in json.load(open(fo)).items():
+        man['organs'][zid] = o; man['systems'][o['system']]['meshes'] += 1; man['systems'][o['system']]['tris'] += o['tris']
+    for zid in ('hip-bone-l', 'hip-bone-r', 'sacrum', 'coccyx', 'urinary-bladder'): man['organs'][zid]['sex'] = 'm'
+    shutil.copy(os.path.join(S, 'female.glb'), os.path.join(ASSETS, 'female.glb'))
+    man['female']['parts'] = 'female.glb'
 open(path, 'w').write(json.dumps(man, indent=1))
 print(f'{len(skin)} skin entries; removed {len(gone)}: {sorted(set(gone))}')

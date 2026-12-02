@@ -20,11 +20,18 @@ class FemaleFrame:
 
     def __init__(self, atlas):
         self.a = atlas; s = STATURE
-        self.root, self.root2 = {}, {}
+        self.root, self.root2, self.scale = {}, {}, {}
         for side in 'lr':
             for limb, joint, width in (('arm', f'shoulder-{side}', SHOULDERS), ('leg', f'hip-{side}', HIPS)):
                 p = atlas.j[joint]; self.root[(limb, side)] = p; self.root2[(limb, side)] = np.array([p[0] * width, p[1] * s, p[2] * s])
         self.j = {k: self.move(v, self.limb_of(k)) for k, v in atlas.j.items()}
+
+    def set_leg_roots(self, hips):
+        """hang the legs from these hip joint centres (those of the real female pelvis) instead"""
+        for side in 'lr':
+            self.root2[('leg', side)] = np.asarray(hips[side])
+            self.scale[('leg', side)] = float(hips[side][1] / self.root[('leg', side)][1])   # as long as it takes to stand on the floor
+        self.j = {k: self.move(v, self.limb_of(k)) for k, v in self.a.j.items()}
 
     @staticmethod
     def limb_of(joint):
@@ -35,7 +42,7 @@ class FemaleFrame:
     def move(self, p, limb):
         """a limb hangs from its root joint and is scaled about it; the midline is scaled about the floor"""
         if limb is None: return np.asarray(p) * STATURE
-        return self.root2[limb] + (np.asarray(p) - self.root[limb]) * STATURE
+        return self.root2[limb] + (np.asarray(p) - self.root[limb]) * self.scale.get(limb, STATURE)
 
     def centre(self, name, side): return self.move(self.a.centre(name, side), ('leg' if 'foot' in name else 'arm', side))
 

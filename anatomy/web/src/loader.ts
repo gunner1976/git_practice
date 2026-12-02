@@ -392,13 +392,17 @@ function classifySkinWalls(meshes: OrganMesh[]) {
   }
 }
 
-/** `file`: another model file for the same system (the female skin). */
-export async function loadSystem(base: string, manifest: Manifest, name: string, onProgress?: (f: number) => void, file?: string): Promise<LoadedSystem> {
+/** `file`: another model file for the same system (the female skin). `partsOnly`: a file shared by all systems (the
+ *  female body's own structures): what it holds of this system, and nothing else. */
+const shared = new Map<string, Promise<Awaited<ReturnType<typeof loadGlb>>>>();
+export async function loadSystem(base: string, manifest: Manifest, name: string, onProgress?: (f: number) => void, file?: string, partsOnly = false): Promise<LoadedSystem> {
   const sys = manifest.systems[name];
   if (!fibreModels) { fibreModels = buildFibreModels(manifest); initClassTables(manifest.tissue_classes); }
   const url = await pickUrl(base, file ?? sys.file);
   await loadSheets(base);
-  const gltf = await loadGlb(base, url.slice(base.length), manifest, onProgress);
+  let pending = partsOnly ? shared.get(url) : undefined;
+  if (!pending) { pending = loadGlb(base, url.slice(base.length), manifest, onProgress); if (partsOnly) shared.set(url, pending); }
+  const gltf = await pending;
   const group = new THREE.Group();
   group.name = name;
   const meshes: OrganMesh[] = [];
@@ -426,7 +430,9 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
     prepareGeometry(geom, src.matrixWorld, cls, organ);
     // no texture tiles for in-house models, nor for hair, unless it is hair drawn on cards (a texture with see-through gaps)
     const cards = !!srcMat?.map && srcMat.alphaTest > 0;
-    const mat = tissueMaterial(name, cls, hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : params, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
+    // (a scanned bone comes without the atlas's bone texture: it is given the same ivory)
+    const plain = organ.frame === 'f' && cls === 'bone' ? { ...params, color: [0.40, 0.34, 0.25] as [number, number, number], roughness: 0.66, sss: 0.15 } : params;
+    const mat = tissueMaterial(name, cls, hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : plain, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
     const mesh = new THREE.Mesh(geom, mat) as unknown as OrganMesh;
     // keep the node transform on the object: quantized (normalized int16) positions cannot hold metres if baked into the attribute
     mesh.applyMatrix4(src.matrixWorld);
@@ -443,7 +449,7 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
   };
   gltf.scene.traverse(addNode);
   // in-house organs (procedural replacements for meshes excluded for licence reasons) live in one small shared file
-  if (manifest.inhouse && Object.values(manifest.organs).some((o) => o.inhouse && o.system === name)) {
+  if (!partsOnly && manifest.inhouse && Object.values(manifest.organs).some((o) => o.inhouse && o.system === name)) {
     const extra = await (inhouse ??= loadGlb(base, manifest.inhouse.file, manifest));
     extra.scene.updateMatrixWorld(true);
     extra.scene.traverse(addNode);

@@ -153,15 +153,21 @@ the skin; where she is fuller (breasts, hips, thighs) they stay, and the differe
 The switch is the first control in the row of layers.
 
 What the female body is not:
-- Its **reproductive organs are in-house models** (`female_organs` in `pipeline/build_inhouse.py`): uterus with its
-  lining, cervix, vagina, an ovary, uterine tube, fimbriae and ovarian ligament on each side, a short female urethra,
-  and a mammary gland under each breast. They are drawn by hand from the textbook arrangement at adult sizes and set
-  in the atlas's pelvis (the uterus resting on the bladder's dome), then carried to the female frame with everything
-  else. Shapes and places are approximate, and every description says so. There are no broad or round ligaments,
-  no vessels or nerves to them, and no external genitalia beyond the skin's own form. An organ entry with
-  `sex: 'f'` is drawn only on the female body; the atlas's own reproductive organs only on the male.
-- Its skeleton is the male skeleton reshaped. The pelvis is narrower relative to the hips but does not have a
-  female pelvis's wider inlet and subpubic angle.
+- Its **pelvis is a real female pelvis**, and so is what is in it: the Visible Human Female, as published by the
+  HuBMAP Human Reference Atlas (CC BY 4.0). `pipeline/skin/vhf.py` scales her to this body's stature, sets her sacrum
+  on its spine, and hangs the legs from her hip sockets (197 mm apart, against 170 on the male), at the length that
+  reaches the floor. The atlas's own pelvic bones are fitted onto hers vertex by vertex (median 1 mm), and those
+  pairs go into the map of space with the skin, so the muscles, ligaments, vessels and nerves of the atlas's pelvis
+  are carried to the real bone. From the scan: hip bones, sacrum, coccyx, bladder, rectum, uterus, cervix, vagina,
+  ovaries, tubes and fimbriae, the broad, round, cardinal, uterosacral, ovarian and suspensory ligaments, the
+  uterine arteries and veins, and the gland, ducts and ligaments of the breast.
+- **Modelled on that pelvis** (`female_parts.py`), because no open scan-derived model of them was found: the
+  clitoris with its crura, the bulbs of the vestibule, labia minora and vestibular glands, the urethra, the ovarian
+  arteries and veins (down the scanned suspensory ligament), and the nerves to the organs (pelvic splanchnic and
+  hypogastric nerves, the pelvic and uterovaginal plexuses, the dorsal nerves of the clitoris). Every description
+  says whether a structure is scanned or modelled. The pudendal nerve, the internal iliac and pudendal vessels and
+  the pelvic floor are the atlas's, carried.
+- Above the pelvis the skeleton is still the male one reshaped.
 - The head keeps the form it has on the male, at the female's size.
 - Movement is on the male body only (the joint rig is built on the atlas's own joint centres).
 

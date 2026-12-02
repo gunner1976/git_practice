@@ -457,9 +457,9 @@ def main():
         left.v = [(x + 2 * mid, y, z) for x, y, z in left.v]
         built.append((f'{key}-l', names[key], 'l', 'nervous', 'cartilage', ['Bony labyrinth.g', 'Inner ear.g'], left))
 
-    female = female_organs(org['urinary-bladder']['bbox'])
-    glands = mammary(os.path.join(HERE, 'data', 'mammary.json')) if os.path.exists(os.path.join(HERE, 'data', 'mammary.json')) else []
-    built += female + glands
+    # (the female organs are no longer drawn here: the female body takes them from the Visible Human Female, pipeline/skin/vhf.py.
+    #  female_organs() and mammary() are kept as the fallback for a build without that data.)
+    female, glands = [], []
     female_ids, female_frame = {b[0] for b in female + glands}, {b[0] for b in glands}
 
     env_path = os.path.join(HERE, 'brain_envelope.json')

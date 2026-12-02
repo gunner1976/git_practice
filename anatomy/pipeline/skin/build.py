@@ -101,7 +101,16 @@ print('male: gap to the atlas skin, mm (outside +): 5%% %.1f, median %.1f, 95%% 
 
 # ---- the female: MakeHuman's female flesh on the atlas's frame carried to female proportions (see female.py)
 from female import FemaleFrame, STATURE, warp_field, sample
+src = lambda p: [p[0], -p[2], p[1]]                     # the app's frame -> the manifest's
 frame = FemaleFrame(atlas)
+# her pelvis is a real one: the Visible Human Female's (vhf.py), set where the frame's pelvis is, and the legs hung from its sockets
+from vhf import VHF
+vh = VHF(S)
+atlas_bones = {k: (np.array(b['v']).reshape(-1, 3), np.array(b['t']).reshape(-1, 3)) for k, b in json.load(open(os.path.join(S, 'hra', 'atlas_pelvis.json'))).items()}
+hips = vh.register(atlas_bones, {s_: frame.j[f'hip-{s_}'] for s_ in 'lr'}, lambda p: frame.move(p, None), crown * STATURE)
+frame.set_leg_roots(hips)
+print('  hip joints: %.0f mm apart (the frame had guessed %.0f), %.0f mm above the floor; legs %.3f of the male\'s length' % ((hips['l'][0] - hips['r'][0]) * 1000, 2 * atlas.j['hip-l'][0] * 0.98 * 1000, hips['l'][1] * 1000, frame.scale[('leg', 'l')]))
+bone_src, bone_dst = vh.fit_bones(atlas_bones, STATURE)
 detail = (fitted_m - posed_m) * STATURE                 # what the atlas's skin adds to MakeHuman's male, kept on the female
 male_on_frame = pose(mh, male_rest, frame, crown * STATURE)[0] + detail
 fitted_f = pose(mh, mh.shape('female'), frame, crown * STATURE)[0] + detail
@@ -115,7 +124,7 @@ inward = np.minimum(np.einsum('ij,ij->i', soft, n_f), 0)
 under = male_on_frame + inward[:, None] * n_f           # where the tissues under each point of the male skin go
 print('female: %.0f%% of the skin is drawn in from the male frame (median %.1f mm, most %.1f mm); fuller by up to %.0f mm' % (
     (inward[body] < -0.0005).mean() * 100, -np.median(inward[body][inward[body] < -0.0005]) * 1000, -inward[body].min() * 1000, np.einsum('ij,ij->i', soft, n_f)[body].max() * 1000))
-field = warp_field(fitted_m[body], under[body])
+field = warp_field(np.concatenate([fitted_m[body], bone_src]), np.concatenate([under[body], bone_dst]))   # the skin, and the pelvic bones
 err = np.linalg.norm(fitted_m[body] + sample(field, fitted_m[body]) - under[body], axis=1)
 print('  the warp carries the male skin to its place under the female skin within %.1f mm (median), %.1f mm (99%%)' % (np.median(err) * 1000, np.percentile(err, 99) * 1000))
 # The field is smooth, so it does not follow the skin into every hollow: where what it carries (the male skin, and
@@ -150,6 +159,63 @@ for side, sign in (('l', 1), ('r', -1)):
                     'ru': round(float(np.percentile(np.abs(flat @ vt[0]), 90)), 5), 'rv': round(float(np.percentile(np.abs(flat @ vt[1]), 90)), 5), 'h': round(float(along.max() - np.percentile(along, 10)), 5)}
     print('  mammary gland %s: %.0f x %.0f mm across, %.0f mm deep' % (side, glands[side]['ru'] * 2000, glands[side]['rv'] * 2000, glands[side]['h'] * 1000))
 json.dump(glands, open(os.path.join(HERE, '..', 'data', 'mammary.json'), 'w'), separators=(',', ':'))
+# ---- the female body's own parts (female_parts.py): the scan, registered, and what is modelled on it
+import female_parts as FP
+from vhf import simplify
+skin_f = trimesh.Trimesh(fitted_f, tris, process=False)
+entries = []                                              # (id, name, side, system, tissue, parents, (v, f), description)
+for name, (system, tissue, parents, sides, budget, text) in FP.SCANNED.items():
+    for side, names in sides.items():
+        zid = name.lower().replace(' ', '-') + (f'-{side}' if side else '') + '-f'
+        entries.append((zid, name, side, system, tissue, parents, vh.get(names, budget), text + FP.VH))
+# the lining of the uterus: the scan does not separate it, so it is the scanned uterus drawn in towards its middle
+uv, uf = vh.get(['VH_F_body_of_uterus', 'VH_F_fundus_of_uterus', 'VH_F_lower_uterine_segment'], 5000)
+entries.append(('endometrium-f', 'Endometrium', None, 'reproductive', 'mucosa', ['Uterus.g'] + FP.INT, (uv.mean(0) + (uv - uv.mean(0)) * 0.55, uf), FP.OWN_TEXT['Endometrium'][0]))
+man_before = json.load(open(MANIFEST))['organs']
+def carried(zid, at):                                     # a point of an atlas organ's box (0..1 along each axis, app frame), where the female body has it
+    b = man_before[zid]['bbox']; lo_, hi_ = np.array([b['min'][0], b['min'][2], -b['max'][1]]), np.array([b['max'][0], b['max'][2], -b['min'][1]])
+    p = lo_ + (hi_ - lo_) * np.array(at); return p + sample(field, p[None])[0]
+aorta = (carried('abdominal-aorta', (0.5, 0.72, 0.9)), carried('inferior-vena-cava-abdominal-part', (0.5, 0.6, 0.8)), carried('left-renal-vein', (0.6, 0.5, 0.5)))
+for zid, name, side, system, tissue, parents, mesh in FP.modelled(vh, aorta, skin_f):
+    text, note = FP.OWN_TEXT[name]; entries.append((zid, name, side, system, tissue, parents, mesh, text + (note or '')))
+# the breast: the scanned gland, set under our own breast (its nipple at the summit of ours, its axis along ours, its size to fit)
+for side, S_ in (('l', 'L'), ('r', 'R')):
+    g = glands[side]; base, axis = np.array(g['base']), np.array(g['axis'])
+    lobes = vh.raw([f'VH_F_mammary_lobes_{S_}'])[0]; nipple = vh.raw([f'VH_F_nipple_{S_}'])[0].mean(0)
+    ax = nipple - lobes.mean(0); depth = np.linalg.norm(ax) * 2; ax /= np.linalg.norm(ax)
+    flat = (lobes - nipple) - np.outer((lobes - nipple) @ ax, ax); width = np.percentile(np.linalg.norm(flat, axis=1), 90)
+    k = 0.92 * min(g['ru'] / width, g['rv'] / width, g['h'] / depth * 1.6)
+    v_ = np.cross(ax, axis); c_ = float(ax @ axis); K = np.array([[0, -v_[2], v_[1]], [v_[2], 0, -v_[0]], [-v_[1], v_[0], 0]]); Rb = np.eye(3) + K + K @ K / (1 + c_)
+    summit = base + axis * (g['h'] - 0.006)
+    for name, (tissue, part, budget, text) in FP.BREAST_PARTS.items():
+        v0_, f0_ = simplify(*vh.raw([f'VH_F_{q}_{S_}' for q in part.split('+')]), budget)
+        entries.append((name.lower().replace(' ', '-') + f'-{side}-f', name, side, 'reproductive', tissue, FP.BREAST, (((v0_ - nipple) * k) @ Rb.T + summit, f0_), text + FP.VH))
+    print('  breast %s: the scanned gland at %.2f of its size' % (side, k))
+# nothing of hers may stand outside her skin: where the real pelvis is wider than the body it is in, the skin goes out to cover it
+bones_f = trimesh.Trimesh(*merge([e[6] for e in entries if e[1] in ('Hip bone', 'Sacrum', 'Coccyx')]), process=False)
+near = np.nonzero(is_body & (fitted_f[:, 1] > bones_f.vertices[:, 1].min() - 0.03) & (fitted_f[:, 1] < bones_f.vertices[:, 1].max() + 0.03))[0]
+cp, dist_, tri_ = trimesh.proximity.closest_point(bones_f, fitted_f[near])
+nS = vertex_normals(fitted_f, tris)
+clear = np.einsum('ij,ij->i', fitted_f[near] - cp, nS[near])                       # how far the skin stands off the bone, along the skin's own normal
+need = np.where(dist_ < 0.03, np.maximum(0.007 - clear, 0), 0)
+push2 = np.zeros(len(fitted_f)); push2[near] = need
+for _ in range(4):
+    total = np.zeros(len(push2)); count = np.zeros(len(push2))
+    np.add.at(total, edges[:, 0], push2[edges[:, 1]]); np.add.at(total, edges[:, 1], push2[edges[:, 0]]); np.add.at(count, edges[:, 0], 1); np.add.at(count, edges[:, 1], 1)
+    push2 = np.maximum(push2, 0.85 * total / np.maximum(count, 1))
+fitted_f = fitted_f + push2[:, None] * nS
+print('  skin over the real pelvis: %d vertices moved out, by up to %.0f mm' % ((push2 > 0.001).sum(), push2.max() * 1000))
+w_f = Writer(); female_organs = {}
+for zid, name, side, system, tissue, parents, (v_, f_), text in entries:
+    v_, f_ = np.asarray(v_, float), np.asarray(f_)
+    w_f.node(zid, [(w_f.material('tissue_' + tissue), v_, vertex_normals(v_, f_), None, f_)])
+    a_, c_ = src(v_.min(0)), src(v_.max(0))
+    female_organs[zid] = {'id': zid, 'name': name, 'source_name': f'{name} (female)', 'side': side, 'role': 'organ', 'system': system, 'parents': parents, 'tissue': tissue, 'tissues': [tissue],
+                          'source_material': 'female', 'optional': False, 'tris_source': int(len(f_)), 'tris': int(len(f_)), 'description': text, 'sex': 'f', 'frame': 'f',
+                          'bbox': {'min': [round(min(a_[k], c_[k]), 4) for k in range(3)], 'max': [round(max(a_[k], c_[k]), 4) for k in range(3)]}}
+w_f.save(os.path.join(S, 'female.glb'))
+json.dump(female_organs, open(os.path.join(S, 'female_organs.json'), 'w'))
+print('female parts: %d structures (%d scanned, %d modelled), %s triangles, %.1f MB' % (len(entries), sum(1 for e in entries if e[7].endswith(FP.VH)), sum(1 for e in entries if not e[7].endswith(FP.VH)), f'{sum(len(e[6][1]) for e in entries):,}', os.path.getsize(os.path.join(S, 'female.glb')) / 1e6))
 lo, step, grid = field
 q = np.round(grid / 5e-5).astype(np.int16)              # twentieths of a millimetre
 open(os.path.join(S, 'female.warp.bin'), 'wb').write(q.transpose(2, 1, 0, 3).tobytes())   # x fastest, then y, then z

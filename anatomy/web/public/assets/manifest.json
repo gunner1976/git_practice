@@ -917,8 +917,8 @@
    "order": 0,
    "budget": 420000,
    "source": "SkeletalSystem100.fbx",
-   "meshes": 982,
-   "tris": 432196,
+   "meshes": 986,
+   "tris": 473586,
    "bytes": 55152028,
    "excluded": [
     {
@@ -16465,8 +16465,8 @@
    "order": 3,
    "budget": 360000,
    "source": "CardioVascular41.fbx",
-   "meshes": 673,
-   "tris": 364687,
+   "meshes": 681,
+   "tris": 376427,
    "bytes": 50285396,
    "excluded": [
     {
@@ -17084,8 +17084,8 @@
    "order": 4,
    "budget": 360000,
    "source": "NervousSystem100.fbx",
-   "meshes": 582,
-   "tris": 413705,
+   "meshes": 592,
+   "tris": 424421,
    "bytes": 65184892,
    "excluded": [
     {
@@ -19917,8 +19917,8 @@
    "order": 6,
    "budget": 130000,
    "source": "VisceralSystem100.fbx",
-   "meshes": 49,
-   "tris": 130067,
+   "meshes": 50,
+   "tris": 131947,
    "bytes": 21432172,
    "excluded": [
     {
@@ -21305,8 +21305,8 @@
    "order": 7,
    "budget": 40000,
    "source": "VisceralSystem100.fbx",
-   "meshes": 9,
-   "tris": 19688,
+   "meshes": 11,
+   "tris": 28028,
    "bytes": 6990944,
    "excluded": [
     {
@@ -21772,8 +21772,8 @@
    "order": 9,
    "budget": 40000,
    "source": "VisceralSystem100.fbx",
-   "meshes": 28,
-   "tris": 36963,
+   "meshes": 53,
+   "tris": 305026,
    "bytes": 7161476,
    "excluded": [],
    "landmarks": [
@@ -21960,8 +21960,8 @@
    "budget": 60000,
    "source": "MakeHuman base mesh (CC0), fitted to the atlas skin",
    "meshes": 242,
-   "tris": 71975,
-   "bytes": 8202676,
+   "tris": 71967,
+   "bytes": 8202028,
    "excluded": [
     {
      "name": "Cross Section X.004",
@@ -28253,7 +28253,8 @@
      0.8611
     ]
    },
-   "tris": 298
+   "tris": 298,
+   "sex": "m"
   },
   "piriformis-muscle-origin-l": {
    "id": "piriformis-muscle-origin-l",
@@ -28352,7 +28353,8 @@
      0.9808
     ]
    },
-   "tris": 2999
+   "tris": 2999,
+   "sex": "m"
   },
   "rectus-posterior-minor-capitis-muscle-insertion-l": {
    "id": "rectus-posterior-minor-capitis-muscle-insertion-l",
@@ -47281,7 +47283,8 @@
      1.0123
     ]
    },
-   "tris": 972
+   "tris": 972,
+   "sex": "m"
   },
   "external-abdominal-oblique-muscle-origin-5-origin-l": {
    "id": "external-abdominal-oblique-muscle-origin-5-origin-l",
@@ -48199,7 +48202,8 @@
      1.0123
     ]
    },
-   "tris": 972
+   "tris": 972,
+   "sex": "m"
   },
   "patellar-ligament-origin-r": {
    "id": "patellar-ligament-origin-r",
@@ -147692,7 +147696,8 @@
      0.8806
     ]
    },
-   "tris": 3036
+   "tris": 3036,
+   "sex": "m"
   },
   "urethra": {
    "id": "urethra",
@@ -152851,7 +152856,7 @@
      0.7799
     ]
    },
-   "tris": 756
+   "tris": 752
   },
   "dorsal-surfaces-of-digits-of-hand-l": {
    "id": "dorsal-surfaces-of-digits-of-hand-l",
@@ -152882,7 +152887,7 @@
      0.8195
     ]
    },
-   "tris": 3520
+   "tris": 3516
   },
   "cubital-fossa-r": {
    "id": "cubital-fossa-r",
@@ -155742,224 +155747,6 @@
    },
    "tris": 28
   },
-  "hairs-of-head": {
-   "id": "hairs-of-head",
-   "name": "Hairs of head",
-   "source_name": "Hairs of head",
-   "side": null,
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Hairs.g"
-   ],
-   "tissue": "hair",
-   "tissues": [
-    "hair"
-   ],
-   "source_material": "Black",
-   "optional": false,
-   "tris_source": 16563,
-   "description": null,
-   "bbox": {
-    "min": [
-     -0.0965,
-     -0.1068,
-     1.5235
-    ],
-    "max": [
-     0.0901,
-     0.1113,
-     1.7229
-    ]
-   },
-   "tris": 3344
-  },
-  "hairs-of-eyebrow-r": {
-   "id": "hairs-of-eyebrow-r",
-   "name": "Hairs of eyebrow",
-   "source_name": "Hairs of eyebrow.r",
-   "side": "r",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Hairs.g"
-   ],
-   "tissue": "hair",
-   "tissues": [
-    "hair"
-   ],
-   "source_material": "Black",
-   "optional": false,
-   "tris_source": 794,
-   "description": null,
-   "bbox": {
-    "min": [
-     -0.0597,
-     -0.0934,
-     1.6052
-    ],
-    "max": [
-     -0.0093,
-     -0.0698,
-     1.6158
-    ]
-   },
-   "tris": 96
-  },
-  "hairs-of-eyebrow-l": {
-   "id": "hairs-of-eyebrow-l",
-   "name": "Hairs of eyebrow",
-   "source_name": "Hairs of eyebrow.l",
-   "side": "l",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Hairs.g"
-   ],
-   "tissue": "hair",
-   "tissues": [
-    "hair"
-   ],
-   "source_material": "Black",
-   "optional": false,
-   "tris_source": 794,
-   "description": null,
-   "bbox": {
-    "min": [
-     0.0088,
-     -0.0938,
-     1.6068
-    ],
-    "max": [
-     0.0567,
-     -0.0684,
-     1.616
-    ]
-   },
-   "tris": 96
-  },
-  "eyelashes-r": {
-   "id": "eyelashes-r",
-   "name": "Eyelashes",
-   "source_name": "Eyelashes.r",
-   "side": "r",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Hairs.g"
-   ],
-   "tissue": "hair",
-   "tissues": [
-    "hair"
-   ],
-   "source_material": "Black",
-   "optional": false,
-   "tris_source": 600,
-   "description": "An eyelash (also called lash) (Latin: Cilia) is one of the hairs that grows at the edge of the eyelids. It grows in one layer on the edge of the upper and lower eyelids. Eyelashes protect the eye from debris, dust and small particles and perform some of the same functions as whiskers do on a cat or a mouse in the sense that they are sensitive to being touched, thus providing a warning that an object (such as an insect) is near the eye (which then closes reflexively). The Ancient Greek word for eyelash is \u03b2\u03bb\u03ad\u03c6\u03b1\u03c1\u03bf\u03bd (transliterated as blepharon), which is seen as a root in biological terms like Blephara. == Structure == === Development === The eyelashes of the human embryo develop from the ectoderm between the 22nd and 26th week of pregnancy. Natural eyelashes do not grow beyond a certain length, and fall off by themselves without any need for trimming. Eyelashes take about seven to eight weeks to grow back if pulled out, but constant pulling may lead to permanent damage. Their color may differ from that of the hair, although they tend to be dark on someone with dark hair and lighter on someone with light hair. Eyelash hair is not androgenic and is therefore not affected by puberty. === Glands === The follicles of eyelashes are associated with a number of glands known as the glands of Zeis and the glands of Moll. == Clinical significance == There are a number of diseases or disorders involving the eyelashes: Madarosis is the loss of eyelashes. Blepharitis is the irritation of the lid margin, where eyelashes join the eyelid. The eyelids are red and itching, the skin often becomes flaky, and the eyelashes may fall out. Distichiasis is the abnormal growth of lashes from certain areas of the eyelid. Trichiasis refers to ingrown eyelashes. Eyelashes may become infested with parasitic crab louse. An external hordeolum, or stye, is a purulent inflammation of infected eyelash follicles and surrounding sebaceous (Gland of Zeis) and apocrine (Moll's gland) glands of the lid margin. Trichotillomania is a disorder that urges the sufferer to pull out scalp hair, eyelashes, etc. Demodex folliculorum (or the demodicid) is a small mite that lives harmlessly in eyelash and other hair follicles, and about 20% of people have these mites living on them. Occasionally they may cause blepharitis.Eyelash and eyebrow transplant surgeries may help to reconstruct or thicken lashes or eyebrow hair. == Society and culture == === Cosmetics === Long eyelashes are considered a sign of beauty in many cultures. Accordingly, some women seek to enhance their eyelash length artificially, using eyelash extensions. On the other hand, Hadza women are known to trim their own eyelashes.Kohl, a black putty (usually antimony sulfide or lead sulfide), has been worn as far back as the Bronze Age to darken the edge of the eyelid (just at the bottom of the eyelashes). In Ancient Egypt, it was used as well by the wealthy and the royal to beautify their eyes. Modern eye makeup includes mascara, eyeliner, eye putty, and eye shadow to emphasize the eyes. The twentieth century saw the beginning of convincing false eyelashes, popular in the 1960s. There are also different tools that can be used on the lashes such as eyelash curler or mascara shield (also named mascara guard or eye makeup helper). Permanent eyelash tints and eyelash extensions have also become popular procedures, even in fairly basic salons. It is also possible to get eyelash transplants, which are similar in nature to hair transplantation often done on the head. Since the hair is transplanted from the hair on the head, the new eyelashes will continue to grow like head hair and will need to be trimmed regularly. Latisse was introduced in the first quarter of 2009 by Allergan as the first drug to receive FDA approval for eyelash growth. Latisse is a solution of bimatoprost, the active component of the glaucoma medication Lumigan. According to Allergan, noticeable eyelash growth occurs within 16 weeks. Growth is reported to occur primarily on the upper eyelashes. In addition, the past decade has seen the rapid increase in the development of eyelash conditioners. These conditioners are designed to increase the health and length of lashes. Many utilize seed extract, minerals, and other chemicals to achieve these results. Cosmetic companies have recently relied on scientific research of prostaglandins and the Wnt/b-catenin signaling pathways to develop eyelash products. Although bimatoprost is effective in promoting increased growth of healthy eyelashes and adnexal hairs, its effectiveness in patients with eyelash alopecia areata is debatable. Some cosmetic brands have begun using Peptides in their formulation rather than prostaglandins because of regulatory rules in places like Canada and California. == In other animals == Lashes, being hair, are found in mammals. Camels' lashes are remarkably long and thick. Horses and cows feature eyelashes as well. Inherited eyelash problems are common in some breeds of dogs as well as horses. Eyelashes are an uncommon but not unknown feature in birds. Hornbills have prominent eyelashes (vestigial feathers with no barbs), as do ostriches. Amongst the reptiles, only Eyelash vipers show a set of modified scales over the eyes which look much like eyelashes. https://en.wikipedia.org/wiki/Eyelash",
-   "bbox": {
-    "min": [
-     -0.05,
-     -0.0919,
-     1.5935
-    ],
-    "max": [
-     -0.0171,
-     -0.0842,
-     1.6075
-    ]
-   },
-   "tris": 184
-  },
-  "eyelashes-l": {
-   "id": "eyelashes-l",
-   "name": "Eyelashes",
-   "source_name": "Eyelashes.l",
-   "side": "l",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Hairs.g"
-   ],
-   "tissue": "hair",
-   "tissues": [
-    "hair"
-   ],
-   "source_material": "Black",
-   "optional": false,
-   "tris_source": 600,
-   "description": "An eyelash (also called lash) (Latin: Cilia) is one of the hairs that grows at the edge of the eyelids. It grows in one layer on the edge of the upper and lower eyelids. Eyelashes protect the eye from debris, dust and small particles and perform some of the same functions as whiskers do on a cat or a mouse in the sense that they are sensitive to being touched, thus providing a warning that an object (such as an insect) is near the eye (which then closes reflexively). The Ancient Greek word for eyelash is \u03b2\u03bb\u03ad\u03c6\u03b1\u03c1\u03bf\u03bd (transliterated as blepharon), which is seen as a root in biological terms like Blephara. == Structure == === Development === The eyelashes of the human embryo develop from the ectoderm between the 22nd and 26th week of pregnancy. Natural eyelashes do not grow beyond a certain length, and fall off by themselves without any need for trimming. Eyelashes take about seven to eight weeks to grow back if pulled out, but constant pulling may lead to permanent damage. Their color may differ from that of the hair, although they tend to be dark on someone with dark hair and lighter on someone with light hair. Eyelash hair is not androgenic and is therefore not affected by puberty. === Glands === The follicles of eyelashes are associated with a number of glands known as the glands of Zeis and the glands of Moll. == Clinical significance == There are a number of diseases or disorders involving the eyelashes: Madarosis is the loss of eyelashes. Blepharitis is the irritation of the lid margin, where eyelashes join the eyelid. The eyelids are red and itching, the skin often becomes flaky, and the eyelashes may fall out. Distichiasis is the abnormal growth of lashes from certain areas of the eyelid. Trichiasis refers to ingrown eyelashes. Eyelashes may become infested with parasitic crab louse. An external hordeolum, or stye, is a purulent inflammation of infected eyelash follicles and surrounding sebaceous (Gland of Zeis) and apocrine (Moll's gland) glands of the lid margin. Trichotillomania is a disorder that urges the sufferer to pull out scalp hair, eyelashes, etc. Demodex folliculorum (or the demodicid) is a small mite that lives harmlessly in eyelash and other hair follicles, and about 20% of people have these mites living on them. Occasionally they may cause blepharitis.Eyelash and eyebrow transplant surgeries may help to reconstruct or thicken lashes or eyebrow hair. == Society and culture == === Cosmetics === Long eyelashes are considered a sign of beauty in many cultures. Accordingly, some women seek to enhance their eyelash length artificially, using eyelash extensions. On the other hand, Hadza women are known to trim their own eyelashes.Kohl, a black putty (usually antimony sulfide or lead sulfide), has been worn as far back as the Bronze Age to darken the edge of the eyelid (just at the bottom of the eyelashes). In Ancient Egypt, it was used as well by the wealthy and the royal to beautify their eyes. Modern eye makeup includes mascara, eyeliner, eye putty, and eye shadow to emphasize the eyes. The twentieth century saw the beginning of convincing false eyelashes, popular in the 1960s. There are also different tools that can be used on the lashes such as eyelash curler or mascara shield (also named mascara guard or eye makeup helper). Permanent eyelash tints and eyelash extensions have also become popular procedures, even in fairly basic salons. It is also possible to get eyelash transplants, which are similar in nature to hair transplantation often done on the head. Since the hair is transplanted from the hair on the head, the new eyelashes will continue to grow like head hair and will need to be trimmed regularly. Latisse was introduced in the first quarter of 2009 by Allergan as the first drug to receive FDA approval for eyelash growth. Latisse is a solution of bimatoprost, the active component of the glaucoma medication Lumigan. According to Allergan, noticeable eyelash growth occurs within 16 weeks. Growth is reported to occur primarily on the upper eyelashes. In addition, the past decade has seen the rapid increase in the development of eyelash conditioners. These conditioners are designed to increase the health and length of lashes. Many utilize seed extract, minerals, and other chemicals to achieve these results. Cosmetic companies have recently relied on scientific research of prostaglandins and the Wnt/b-catenin signaling pathways to develop eyelash products. Although bimatoprost is effective in promoting increased growth of healthy eyelashes and adnexal hairs, its effectiveness in patients with eyelash alopecia areata is debatable. Some cosmetic brands have begun using Peptides in their formulation rather than prostaglandins because of regulatory rules in places like Canada and California. == In other animals == Lashes, being hair, are found in mammals. Camels' lashes are remarkably long and thick. Horses and cows feature eyelashes as well. Inherited eyelash problems are common in some breeds of dogs as well as horses. Eyelashes are an uncommon but not unknown feature in birds. Hornbills have prominent eyelashes (vestigial feathers with no barbs), as do ostriches. Amongst the reptiles, only Eyelash vipers show a set of modified scales over the eyes which look much like eyelashes. https://en.wikipedia.org/wiki/Eyelash",
-   "bbox": {
-    "min": [
-     0.0164,
-     -0.0927,
-     1.5945
-    ],
-    "max": [
-     0.0452,
-     -0.0867,
-     1.6078
-    ]
-   },
-   "tris": 184
-  },
-  "eye-surface-r": {
-   "id": "eye-surface-r",
-   "name": "Eye",
-   "source_name": "MakeHuman eyes",
-   "side": "r",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Regions of head.g"
-   ],
-   "tissue": "eye",
-   "source_material": "eye",
-   "optional": false,
-   "tris_source": 1020,
-   "description": "The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.",
-   "bbox": {
-    "min": [
-     -0.0489,
-     -0.0903,
-     1.5859
-    ],
-    "max": [
-     -0.015,
-     -0.0736,
-     1.6159
-    ]
-   },
-   "tris": 1020
-  },
-  "eye-surface-l": {
-   "id": "eye-surface-l",
-   "name": "Eye",
-   "source_name": "MakeHuman eyes",
-   "side": "l",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Regions of head.g"
-   ],
-   "tissue": "eye",
-   "source_material": "eye",
-   "optional": false,
-   "tris_source": 1020,
-   "description": "The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.",
-   "bbox": {
-    "min": [
-     0.0111,
-     -0.0925,
-     1.5875
-    ],
-    "max": [
-     0.0417,
-     -0.0761,
-     1.6167
-    ]
-   },
-   "tris": 1020
-  },
   "kidney-l": {
    "id": "kidney-l",
    "name": "Kidney",
@@ -156366,549 +156153,6 @@
    "tris": 1767,
    "inhouse": true
   },
-  "vagina": {
-   "id": "vagina",
-   "name": "Vagina",
-   "source_name": "Vagina (in-house)",
-   "side": null,
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "mucosa",
-   "tissues": [
-    "mucosa"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 1968,
-   "description": "The muscular canal from the cervix to the outside: it receives sperm and is the birth canal. Its acidity is the reason semen is alkaline. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     -0.0153,
-     0.0106,
-     0.7973
-    ],
-    "max": [
-     0.0153,
-     0.0573,
-     0.8738
-    ]
-   },
-   "tris": 1968,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "cervix-of-uterus": {
-   "id": "cervix-of-uterus",
-   "name": "Cervix of uterus",
-   "source_name": "Cervix of uterus (in-house)",
-   "side": null,
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Uterus.g",
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "organ",
-   "tissues": [
-    "organ"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 1584,
-   "description": "The narrow lower neck of the uterus, opening into the vagina. Its mucus changes through the cycle, and it widens (dilates) in labour. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     -0.0125,
-     0.0298,
-     0.8594
-    ],
-    "max": [
-     0.0125,
-     0.0567,
-     0.8946
-    ]
-   },
-   "tris": 1584,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "uterus": {
-   "id": "uterus",
-   "name": "Uterus",
-   "source_name": "Uterus (in-house)",
-   "side": null,
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Uterus.g",
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "organ",
-   "tissues": [
-    "organ"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 2352,
-   "description": "The womb: a hollow, pear-shaped organ of smooth muscle (the myometrium) in the pelvis, between the bladder and the rectum. A fertilized egg implants in its lining and the fetus develops here; in labour, oxytocin makes its muscle contract. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     -0.0264,
-     -0.0126,
-     0.8852
-    ],
-    "max": [
-     0.0264,
-     0.0437,
-     0.9333
-    ]
-   },
-   "tris": 2352,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "endometrium": {
-   "id": "endometrium",
-   "name": "Endometrium",
-   "source_name": "Endometrium (in-house)",
-   "side": null,
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Uterus.g",
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "mucosa",
-   "tissues": [
-    "mucosa"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 1584,
-   "description": "The lining of the uterus. Oestrogen makes it thicken in the first half of the menstrual cycle and progesterone from the corpus luteum maintains it; if no embryo implants, progesterone falls and the lining is shed as menstruation. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     -0.0164,
-     -0.007,
-     0.8936
-    ],
-    "max": [
-     0.0164,
-     0.0351,
-     0.9253
-    ]
-   },
-   "tris": 1584,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "ovary-l": {
-   "id": "ovary-l",
-   "name": "Ovary",
-   "source_name": "Ovary.l (in-house)",
-   "side": "l",
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "gland",
-   "tissues": [
-    "gland"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 952,
-   "description": "The female gonad. It holds the follicles in which eggs mature, and releases one at ovulation after the surge of LH; it makes oestrogen (the follicle, under FSH) and progesterone (the corpus luteum). Eggs are arrested in prophase I from before birth and in metaphase II from ovulation until fertilization. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     0.0378,
-     0.0244,
-     0.8936
-    ],
-    "max": [
-     0.0551,
-     0.0376,
-     0.9269
-    ]
-   },
-   "tris": 952,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "uterine-tube-l": {
-   "id": "uterine-tube-l",
-   "name": "Uterine tube",
-   "source_name": "Uterine tube.l (in-house)",
-   "side": "l",
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "organ",
-   "tissues": [
-    "organ"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 1176,
-   "description": "The fallopian tube (oviduct): carries the egg from the ovary to the uterus, moved by cilia and smooth muscle. Fertilization normally happens in its wide outer part, the ampulla. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     0.0201,
-     0.0024,
-     0.8994
-    ],
-    "max": [
-     0.064,
-     0.0527,
-     0.9315
-    ]
-   },
-   "tris": 1176,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "fimbriae-of-uterine-tube-l": {
-   "id": "fimbriae-of-uterine-tube-l",
-   "name": "Fimbriae of uterine tube",
-   "source_name": "Fimbriae of uterine tube.l (in-house)",
-   "side": "l",
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "mucosa",
-   "tissues": [
-    "mucosa"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 432,
-   "description": "The fringe of finger-like processes at the open end of the uterine tube. They sweep over the ovary at ovulation and draw the released egg into the tube: the tube is not joined to the ovary. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     0.0385,
-     0.0364,
-     0.8873
-    ],
-    "max": [
-     0.0574,
-     0.0592,
-     0.9061
-    ]
-   },
-   "tris": 432,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "ligament-of-ovary-l": {
-   "id": "ligament-of-ovary-l",
-   "name": "Ligament of ovary",
-   "source_name": "Ligament of ovary.l (in-house)",
-   "side": "l",
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "ligament",
-   "tissues": [
-    "ligament"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 208,
-   "description": "A cord of fibrous tissue that ties the ovary to the side of the uterus, just below the uterine tube. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     0.021,
-     0.0087,
-     0.912
-    ],
-    "max": [
-     0.0421,
-     0.0281,
-     0.9182
-    ]
-   },
-   "tris": 208,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "ovary-r": {
-   "id": "ovary-r",
-   "name": "Ovary",
-   "source_name": "Ovary.r (in-house)",
-   "side": "r",
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "gland",
-   "tissues": [
-    "gland"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 952,
-   "description": "The female gonad. It holds the follicles in which eggs mature, and releases one at ovulation after the surge of LH; it makes oestrogen (the follicle, under FSH) and progesterone (the corpus luteum). Eggs are arrested in prophase I from before birth and in metaphase II from ovulation until fertilization. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     -0.0542,
-     0.0244,
-     0.8936
-    ],
-    "max": [
-     -0.0369,
-     0.0376,
-     0.9269
-    ]
-   },
-   "tris": 952,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "uterine-tube-r": {
-   "id": "uterine-tube-r",
-   "name": "Uterine tube",
-   "source_name": "Uterine tube.r (in-house)",
-   "side": "r",
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "organ",
-   "tissues": [
-    "organ"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 1176,
-   "description": "The fallopian tube (oviduct): carries the egg from the ovary to the uterus, moved by cilia and smooth muscle. Fertilization normally happens in its wide outer part, the ampulla. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     -0.064,
-     0.0024,
-     0.8994
-    ],
-    "max": [
-     -0.0201,
-     0.0527,
-     0.9315
-    ]
-   },
-   "tris": 1176,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "fimbriae-of-uterine-tube-r": {
-   "id": "fimbriae-of-uterine-tube-r",
-   "name": "Fimbriae of uterine tube",
-   "source_name": "Fimbriae of uterine tube.r (in-house)",
-   "side": "r",
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "mucosa",
-   "tissues": [
-    "mucosa"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 432,
-   "description": "The fringe of finger-like processes at the open end of the uterine tube. They sweep over the ovary at ovulation and draw the released egg into the tube: the tube is not joined to the ovary. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     -0.0568,
-     0.0374,
-     0.8873
-    ],
-    "max": [
-     -0.0378,
-     0.0607,
-     0.9061
-    ]
-   },
-   "tris": 432,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "ligament-of-ovary-r": {
-   "id": "ligament-of-ovary-r",
-   "name": "Ligament of ovary",
-   "source_name": "Ligament of ovary.r (in-house)",
-   "side": "r",
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Female internal genitalia.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "ligament",
-   "tissues": [
-    "ligament"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 208,
-   "description": "A cord of fibrous tissue that ties the ovary to the side of the uterus, just below the uterine tube. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     -0.0421,
-     0.0087,
-     0.912
-    ],
-    "max": [
-     -0.021,
-     0.0281,
-     0.9182
-    ]
-   },
-   "tris": 208,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "female-urethra": {
-   "id": "female-urethra",
-   "name": "Female urethra",
-   "source_name": "Female urethra (in-house)",
-   "side": null,
-   "role": "organ",
-   "system": "urinary",
-   "parents": [
-    "Urinary system.g"
-   ],
-   "tissue": "mucosa",
-   "tissues": [
-    "mucosa"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 260,
-   "description": "The tube from the bladder to the outside. In the female it is short (about 4 cm) and carries urine only, opening in front of the vagina; its shortness is why urinary infections are commoner in women. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     -0.003,
-     0.0002,
-     0.8021
-    ],
-    "max": [
-     0.003,
-     0.0072,
-     0.8323
-    ]
-   },
-   "tris": 260,
-   "inhouse": true,
-   "sex": "f"
-  },
-  "mammary-gland-l": {
-   "id": "mammary-gland-l",
-   "name": "Mammary gland",
-   "source_name": "Mammary gland.l (in-house)",
-   "side": "l",
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Breast.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "gland",
-   "tissues": [
-    "gland"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 2208,
-   "description": "The milk-producing gland of the breast: lobes of glandular tissue drained by ducts that open at the nipple, set in fat. Prolactin drives milk production and oxytocin its ejection; both rise with suckling. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     0.0664,
-     -0.1402,
-     1.1433
-    ],
-    "max": [
-     0.1314,
-     -0.0869,
-     1.2242
-    ]
-   },
-   "tris": 2208,
-   "inhouse": true,
-   "sex": "f",
-   "frame": "f"
-  },
-  "mammary-gland-r": {
-   "id": "mammary-gland-r",
-   "name": "Mammary gland",
-   "source_name": "Mammary gland.r (in-house)",
-   "side": "r",
-   "role": "organ",
-   "system": "reproductive",
-   "parents": [
-    "Breast.g",
-    "Female genital system.g",
-    "Genital systems.g"
-   ],
-   "tissue": "gland",
-   "tissues": [
-    "gland"
-   ],
-   "source_material": "in-house",
-   "optional": false,
-   "tris_source": 2208,
-   "description": "The milk-producing gland of the breast: lobes of glandular tissue drained by ducts that open at the nipple, set in fat. Prolactin drives milk production and oxytocin its ejection; both rise with suckling. Modelled in-house: its shape and place are approximate.",
-   "bbox": {
-    "min": [
-     -0.1317,
-     -0.1402,
-     1.1432
-    ],
-    "max": [
-     -0.0666,
-     -0.087,
-     1.2244
-    ]
-   },
-   "tris": 2208,
-   "inhouse": true,
-   "sex": "f",
-   "frame": "f"
-  },
   "white-matter-of-cerebellum": {
    "id": "white-matter-of-cerebellum",
    "name": "White matter of cerebellum",
@@ -157012,6 +156256,2526 @@
    },
    "tris": 2784,
    "inhouse": true
+  },
+  "hairs-of-head": {
+   "id": "hairs-of-head",
+   "name": "Hairs of head",
+   "source_name": "Hairs of head",
+   "side": null,
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Hairs.g"
+   ],
+   "tissue": "hair",
+   "tissues": [
+    "hair"
+   ],
+   "source_material": "Black",
+   "optional": false,
+   "tris_source": 16563,
+   "description": null,
+   "bbox": {
+    "min": [
+     -0.0965,
+     -0.1068,
+     1.5235
+    ],
+    "max": [
+     0.0901,
+     0.1113,
+     1.7229
+    ]
+   },
+   "tris": 3344
+  },
+  "hairs-of-eyebrow-r": {
+   "id": "hairs-of-eyebrow-r",
+   "name": "Hairs of eyebrow",
+   "source_name": "Hairs of eyebrow.r",
+   "side": "r",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Hairs.g"
+   ],
+   "tissue": "hair",
+   "tissues": [
+    "hair"
+   ],
+   "source_material": "Black",
+   "optional": false,
+   "tris_source": 794,
+   "description": null,
+   "bbox": {
+    "min": [
+     -0.0597,
+     -0.0934,
+     1.6052
+    ],
+    "max": [
+     -0.0093,
+     -0.0698,
+     1.6158
+    ]
+   },
+   "tris": 96
+  },
+  "hairs-of-eyebrow-l": {
+   "id": "hairs-of-eyebrow-l",
+   "name": "Hairs of eyebrow",
+   "source_name": "Hairs of eyebrow.l",
+   "side": "l",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Hairs.g"
+   ],
+   "tissue": "hair",
+   "tissues": [
+    "hair"
+   ],
+   "source_material": "Black",
+   "optional": false,
+   "tris_source": 794,
+   "description": null,
+   "bbox": {
+    "min": [
+     0.0088,
+     -0.0938,
+     1.6068
+    ],
+    "max": [
+     0.0567,
+     -0.0684,
+     1.616
+    ]
+   },
+   "tris": 96
+  },
+  "eyelashes-r": {
+   "id": "eyelashes-r",
+   "name": "Eyelashes",
+   "source_name": "Eyelashes.r",
+   "side": "r",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Hairs.g"
+   ],
+   "tissue": "hair",
+   "tissues": [
+    "hair"
+   ],
+   "source_material": "Black",
+   "optional": false,
+   "tris_source": 600,
+   "description": "An eyelash (also called lash) (Latin: Cilia) is one of the hairs that grows at the edge of the eyelids. It grows in one layer on the edge of the upper and lower eyelids. Eyelashes protect the eye from debris, dust and small particles and perform some of the same functions as whiskers do on a cat or a mouse in the sense that they are sensitive to being touched, thus providing a warning that an object (such as an insect) is near the eye (which then closes reflexively). The Ancient Greek word for eyelash is \u03b2\u03bb\u03ad\u03c6\u03b1\u03c1\u03bf\u03bd (transliterated as blepharon), which is seen as a root in biological terms like Blephara. == Structure == === Development === The eyelashes of the human embryo develop from the ectoderm between the 22nd and 26th week of pregnancy. Natural eyelashes do not grow beyond a certain length, and fall off by themselves without any need for trimming. Eyelashes take about seven to eight weeks to grow back if pulled out, but constant pulling may lead to permanent damage. Their color may differ from that of the hair, although they tend to be dark on someone with dark hair and lighter on someone with light hair. Eyelash hair is not androgenic and is therefore not affected by puberty. === Glands === The follicles of eyelashes are associated with a number of glands known as the glands of Zeis and the glands of Moll. == Clinical significance == There are a number of diseases or disorders involving the eyelashes: Madarosis is the loss of eyelashes. Blepharitis is the irritation of the lid margin, where eyelashes join the eyelid. The eyelids are red and itching, the skin often becomes flaky, and the eyelashes may fall out. Distichiasis is the abnormal growth of lashes from certain areas of the eyelid. Trichiasis refers to ingrown eyelashes. Eyelashes may become infested with parasitic crab louse. An external hordeolum, or stye, is a purulent inflammation of infected eyelash follicles and surrounding sebaceous (Gland of Zeis) and apocrine (Moll's gland) glands of the lid margin. Trichotillomania is a disorder that urges the sufferer to pull out scalp hair, eyelashes, etc. Demodex folliculorum (or the demodicid) is a small mite that lives harmlessly in eyelash and other hair follicles, and about 20% of people have these mites living on them. Occasionally they may cause blepharitis.Eyelash and eyebrow transplant surgeries may help to reconstruct or thicken lashes or eyebrow hair. == Society and culture == === Cosmetics === Long eyelashes are considered a sign of beauty in many cultures. Accordingly, some women seek to enhance their eyelash length artificially, using eyelash extensions. On the other hand, Hadza women are known to trim their own eyelashes.Kohl, a black putty (usually antimony sulfide or lead sulfide), has been worn as far back as the Bronze Age to darken the edge of the eyelid (just at the bottom of the eyelashes). In Ancient Egypt, it was used as well by the wealthy and the royal to beautify their eyes. Modern eye makeup includes mascara, eyeliner, eye putty, and eye shadow to emphasize the eyes. The twentieth century saw the beginning of convincing false eyelashes, popular in the 1960s. There are also different tools that can be used on the lashes such as eyelash curler or mascara shield (also named mascara guard or eye makeup helper). Permanent eyelash tints and eyelash extensions have also become popular procedures, even in fairly basic salons. It is also possible to get eyelash transplants, which are similar in nature to hair transplantation often done on the head. Since the hair is transplanted from the hair on the head, the new eyelashes will continue to grow like head hair and will need to be trimmed regularly. Latisse was introduced in the first quarter of 2009 by Allergan as the first drug to receive FDA approval for eyelash growth. Latisse is a solution of bimatoprost, the active component of the glaucoma medication Lumigan. According to Allergan, noticeable eyelash growth occurs within 16 weeks. Growth is reported to occur primarily on the upper eyelashes. In addition, the past decade has seen the rapid increase in the development of eyelash conditioners. These conditioners are designed to increase the health and length of lashes. Many utilize seed extract, minerals, and other chemicals to achieve these results. Cosmetic companies have recently relied on scientific research of prostaglandins and the Wnt/b-catenin signaling pathways to develop eyelash products. Although bimatoprost is effective in promoting increased growth of healthy eyelashes and adnexal hairs, its effectiveness in patients with eyelash alopecia areata is debatable. Some cosmetic brands have begun using Peptides in their formulation rather than prostaglandins because of regulatory rules in places like Canada and California. == In other animals == Lashes, being hair, are found in mammals. Camels' lashes are remarkably long and thick. Horses and cows feature eyelashes as well. Inherited eyelash problems are common in some breeds of dogs as well as horses. Eyelashes are an uncommon but not unknown feature in birds. Hornbills have prominent eyelashes (vestigial feathers with no barbs), as do ostriches. Amongst the reptiles, only Eyelash vipers show a set of modified scales over the eyes which look much like eyelashes. https://en.wikipedia.org/wiki/Eyelash",
+   "bbox": {
+    "min": [
+     -0.05,
+     -0.0919,
+     1.5935
+    ],
+    "max": [
+     -0.0171,
+     -0.0842,
+     1.6075
+    ]
+   },
+   "tris": 184
+  },
+  "eyelashes-l": {
+   "id": "eyelashes-l",
+   "name": "Eyelashes",
+   "source_name": "Eyelashes.l",
+   "side": "l",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Hairs.g"
+   ],
+   "tissue": "hair",
+   "tissues": [
+    "hair"
+   ],
+   "source_material": "Black",
+   "optional": false,
+   "tris_source": 600,
+   "description": "An eyelash (also called lash) (Latin: Cilia) is one of the hairs that grows at the edge of the eyelids. It grows in one layer on the edge of the upper and lower eyelids. Eyelashes protect the eye from debris, dust and small particles and perform some of the same functions as whiskers do on a cat or a mouse in the sense that they are sensitive to being touched, thus providing a warning that an object (such as an insect) is near the eye (which then closes reflexively). The Ancient Greek word for eyelash is \u03b2\u03bb\u03ad\u03c6\u03b1\u03c1\u03bf\u03bd (transliterated as blepharon), which is seen as a root in biological terms like Blephara. == Structure == === Development === The eyelashes of the human embryo develop from the ectoderm between the 22nd and 26th week of pregnancy. Natural eyelashes do not grow beyond a certain length, and fall off by themselves without any need for trimming. Eyelashes take about seven to eight weeks to grow back if pulled out, but constant pulling may lead to permanent damage. Their color may differ from that of the hair, although they tend to be dark on someone with dark hair and lighter on someone with light hair. Eyelash hair is not androgenic and is therefore not affected by puberty. === Glands === The follicles of eyelashes are associated with a number of glands known as the glands of Zeis and the glands of Moll. == Clinical significance == There are a number of diseases or disorders involving the eyelashes: Madarosis is the loss of eyelashes. Blepharitis is the irritation of the lid margin, where eyelashes join the eyelid. The eyelids are red and itching, the skin often becomes flaky, and the eyelashes may fall out. Distichiasis is the abnormal growth of lashes from certain areas of the eyelid. Trichiasis refers to ingrown eyelashes. Eyelashes may become infested with parasitic crab louse. An external hordeolum, or stye, is a purulent inflammation of infected eyelash follicles and surrounding sebaceous (Gland of Zeis) and apocrine (Moll's gland) glands of the lid margin. Trichotillomania is a disorder that urges the sufferer to pull out scalp hair, eyelashes, etc. Demodex folliculorum (or the demodicid) is a small mite that lives harmlessly in eyelash and other hair follicles, and about 20% of people have these mites living on them. Occasionally they may cause blepharitis.Eyelash and eyebrow transplant surgeries may help to reconstruct or thicken lashes or eyebrow hair. == Society and culture == === Cosmetics === Long eyelashes are considered a sign of beauty in many cultures. Accordingly, some women seek to enhance their eyelash length artificially, using eyelash extensions. On the other hand, Hadza women are known to trim their own eyelashes.Kohl, a black putty (usually antimony sulfide or lead sulfide), has been worn as far back as the Bronze Age to darken the edge of the eyelid (just at the bottom of the eyelashes). In Ancient Egypt, it was used as well by the wealthy and the royal to beautify their eyes. Modern eye makeup includes mascara, eyeliner, eye putty, and eye shadow to emphasize the eyes. The twentieth century saw the beginning of convincing false eyelashes, popular in the 1960s. There are also different tools that can be used on the lashes such as eyelash curler or mascara shield (also named mascara guard or eye makeup helper). Permanent eyelash tints and eyelash extensions have also become popular procedures, even in fairly basic salons. It is also possible to get eyelash transplants, which are similar in nature to hair transplantation often done on the head. Since the hair is transplanted from the hair on the head, the new eyelashes will continue to grow like head hair and will need to be trimmed regularly. Latisse was introduced in the first quarter of 2009 by Allergan as the first drug to receive FDA approval for eyelash growth. Latisse is a solution of bimatoprost, the active component of the glaucoma medication Lumigan. According to Allergan, noticeable eyelash growth occurs within 16 weeks. Growth is reported to occur primarily on the upper eyelashes. In addition, the past decade has seen the rapid increase in the development of eyelash conditioners. These conditioners are designed to increase the health and length of lashes. Many utilize seed extract, minerals, and other chemicals to achieve these results. Cosmetic companies have recently relied on scientific research of prostaglandins and the Wnt/b-catenin signaling pathways to develop eyelash products. Although bimatoprost is effective in promoting increased growth of healthy eyelashes and adnexal hairs, its effectiveness in patients with eyelash alopecia areata is debatable. Some cosmetic brands have begun using Peptides in their formulation rather than prostaglandins because of regulatory rules in places like Canada and California. == In other animals == Lashes, being hair, are found in mammals. Camels' lashes are remarkably long and thick. Horses and cows feature eyelashes as well. Inherited eyelash problems are common in some breeds of dogs as well as horses. Eyelashes are an uncommon but not unknown feature in birds. Hornbills have prominent eyelashes (vestigial feathers with no barbs), as do ostriches. Amongst the reptiles, only Eyelash vipers show a set of modified scales over the eyes which look much like eyelashes. https://en.wikipedia.org/wiki/Eyelash",
+   "bbox": {
+    "min": [
+     0.0164,
+     -0.0927,
+     1.5945
+    ],
+    "max": [
+     0.0452,
+     -0.0867,
+     1.6078
+    ]
+   },
+   "tris": 184
+  },
+  "eye-surface-r": {
+   "id": "eye-surface-r",
+   "name": "Eye",
+   "source_name": "MakeHuman eyes",
+   "side": "r",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Regions of head.g"
+   ],
+   "tissue": "eye",
+   "source_material": "eye",
+   "optional": false,
+   "tris_source": 1020,
+   "description": "The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.",
+   "bbox": {
+    "min": [
+     -0.0489,
+     -0.0903,
+     1.5859
+    ],
+    "max": [
+     -0.015,
+     -0.0736,
+     1.6159
+    ]
+   },
+   "tris": 1020
+  },
+  "eye-surface-l": {
+   "id": "eye-surface-l",
+   "name": "Eye",
+   "source_name": "MakeHuman eyes",
+   "side": "l",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Regions of head.g"
+   ],
+   "tissue": "eye",
+   "source_material": "eye",
+   "optional": false,
+   "tris_source": 1020,
+   "description": "The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.",
+   "bbox": {
+    "min": [
+     0.0111,
+     -0.0925,
+     1.5875
+    ],
+    "max": [
+     0.0417,
+     -0.0761,
+     1.6167
+    ]
+   },
+   "tris": 1020
+  },
+  "hip-bone-l-f": {
+   "id": "hip-bone-l-f",
+   "name": "Hip bone",
+   "source_name": "Hip bone (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "skeletal",
+   "parents": [
+    "Bones of pelvic girdle.g",
+    "Bones of lower limb.g"
+   ],
+   "tissue": "bone",
+   "tissues": [
+    "bone"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 14000,
+   "tris": 14000,
+   "description": "The hip bone (ilium, ischium and pubis fused). In the female the pelvis is wider and shallower than in the male: a rounder, larger inlet, a subpubic angle of more than 80 degrees, and ilia that flare less steeply. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0029,
+     -0.0727,
+     0.7336
+    ],
+    "max": [
+     0.1547,
+     0.0877,
+     0.9326
+    ]
+   }
+  },
+  "hip-bone-r-f": {
+   "id": "hip-bone-r-f",
+   "name": "Hip bone",
+   "source_name": "Hip bone (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "skeletal",
+   "parents": [
+    "Bones of pelvic girdle.g",
+    "Bones of lower limb.g"
+   ],
+   "tissue": "bone",
+   "tissues": [
+    "bone"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 14000,
+   "tris": 14000,
+   "description": "The hip bone (ilium, ischium and pubis fused). In the female the pelvis is wider and shallower than in the male: a rounder, larger inlet, a subpubic angle of more than 80 degrees, and ilia that flare less steeply. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.1496,
+     -0.0625,
+     0.7355
+    ],
+    "max": [
+     -0.0008,
+     0.0904,
+     0.94
+    ]
+   }
+  },
+  "sacrum-f": {
+   "id": "sacrum-f",
+   "name": "Sacrum",
+   "source_name": "Sacrum (female)",
+   "side": null,
+   "role": "organ",
+   "system": "skeletal",
+   "parents": [
+    "Vertebral column.g"
+   ],
+   "tissue": "bone",
+   "tissues": [
+    "bone"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 12000,
+   "tris": 12000,
+   "description": "Five fused vertebrae at the base of the spine, wedged between the hip bones. In the female it is shorter, wider and less curved than in the male. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0573,
+     0.0049,
+     0.8222
+    ],
+    "max": [
+     0.0651,
+     0.1062,
+     0.9169
+    ]
+   }
+  },
+  "coccyx-f": {
+   "id": "coccyx-f",
+   "name": "Coccyx",
+   "source_name": "Coccyx (female)",
+   "side": null,
+   "role": "organ",
+   "system": "skeletal",
+   "parents": [
+    "Vertebral column.g"
+   ],
+   "tissue": "bone",
+   "tissues": [
+    "bone"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1390,
+   "tris": 1390,
+   "description": "The tailbone: a few small fused vertebrae below the sacrum. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0113,
+     0.0663,
+     0.7971
+    ],
+    "max": [
+     0.0193,
+     0.1021,
+     0.8232
+    ]
+   }
+  },
+  "urinary-bladder-f": {
+   "id": "urinary-bladder-f",
+   "name": "Urinary bladder",
+   "source_name": "Urinary bladder (female)",
+   "side": null,
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Urinary system.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 8000,
+   "tris": 8000,
+   "description": "Stores urine; its wall is the detrusor muscle. In the female pelvis it lies in front of the vagina and below the uterus, which rests on it. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0313,
+     -0.0704,
+     0.761
+    ],
+    "max": [
+     0.0184,
+     -0.0109,
+     0.8029
+    ]
+   }
+  },
+  "rectum-f": {
+   "id": "rectum-f",
+   "name": "Rectum",
+   "source_name": "Rectum (female)",
+   "side": null,
+   "role": "organ",
+   "system": "digestive",
+   "parents": [
+    "Large intestine.g",
+    "Digestive canal.g",
+    "Digestive system.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1880,
+   "tris": 1880,
+   "description": "The last part of the large intestine, in front of the sacrum. In the female the vagina and uterus lie in front of it; the recto-uterine pouch between them is the lowest point of the abdominal cavity. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.012,
+     0.0107,
+     0.7664
+    ],
+    "max": [
+     0.0383,
+     0.0716,
+     0.8674
+    ]
+   }
+  },
+  "uterus-f": {
+   "id": "uterus-f",
+   "name": "Uterus",
+   "source_name": "Uterus (female)",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Uterus.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 8999,
+   "tris": 8999,
+   "description": "The womb: a hollow, pear-shaped organ of smooth muscle (the myometrium) between the bladder and the rectum. A fertilized egg implants in its lining and the fetus develops here; in labour, oxytocin makes its muscle contract. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0297,
+     -0.0421,
+     0.7953
+    ],
+    "max": [
+     0.0206,
+     0.0001,
+     0.8291
+    ]
+   }
+  },
+  "cervix-of-uterus-f": {
+   "id": "cervix-of-uterus-f",
+   "name": "Cervix of uterus",
+   "source_name": "Cervix of uterus (female)",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Uterus.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 5000,
+   "tris": 5000,
+   "description": "The narrow lower neck of the uterus, opening into the vagina. Its mucus changes through the cycle, and it widens (dilates) in labour. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0219,
+     -0.0088,
+     0.7808
+    ],
+    "max": [
+     0.0147,
+     0.0184,
+     0.8122
+    ]
+   }
+  },
+  "vagina-f": {
+   "id": "vagina-f",
+   "name": "Vagina",
+   "source_name": "Vagina (female)",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 5999,
+   "tris": 5999,
+   "description": "The muscular canal from the cervix to the outside: it receives sperm and is the birth canal. Its acidity is the reason semen is alkaline. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0254,
+     -0.0105,
+     0.7284
+    ],
+    "max": [
+     0.0173,
+     0.0119,
+     0.7854
+    ]
+   }
+  },
+  "ovary-l-f": {
+   "id": "ovary-l-f",
+   "name": "Ovary",
+   "source_name": "Ovary (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "gland",
+   "tissues": [
+    "gland"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 424,
+   "tris": 424,
+   "description": "The female gonad. It holds the follicles in which eggs mature, and releases one at ovulation after the surge of LH; it makes oestrogen (the follicle, under FSH) and progesterone (the corpus luteum). Eggs are arrested in prophase I from before birth and in metaphase II from ovulation until fertilization. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0454,
+     -0.0315,
+     0.8234
+    ],
+    "max": [
+     0.0575,
+     -0.0217,
+     0.8463
+    ]
+   }
+  },
+  "ovary-r-f": {
+   "id": "ovary-r-f",
+   "name": "Ovary",
+   "source_name": "Ovary (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "gland",
+   "tissues": [
+    "gland"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 410,
+   "tris": 410,
+   "description": "The female gonad. It holds the follicles in which eggs mature, and releases one at ovulation after the surge of LH; it makes oestrogen (the follicle, under FSH) and progesterone (the corpus luteum). Eggs are arrested in prophase I from before birth and in metaphase II from ovulation until fertilization. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0644,
+     -0.0289,
+     0.8266
+    ],
+    "max": [
+     -0.053,
+     -0.0189,
+     0.8498
+    ]
+   }
+  },
+  "uterine-tube-l-f": {
+   "id": "uterine-tube-l-f",
+   "name": "Uterine tube",
+   "source_name": "Uterine tube (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 4999,
+   "tris": 4999,
+   "description": "The fallopian tube (oviduct): carries the egg from the ovary to the uterus, moved by cilia and smooth muscle. Fertilization normally happens in its wide outer part, the ampulla. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0199,
+     -0.0379,
+     0.8166
+    ],
+    "max": [
+     0.0578,
+     -0.0208,
+     0.8583
+    ]
+   }
+  },
+  "uterine-tube-r-f": {
+   "id": "uterine-tube-r-f",
+   "name": "Uterine tube",
+   "source_name": "Uterine tube (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 4999,
+   "tris": 4999,
+   "description": "The fallopian tube (oviduct): carries the egg from the ovary to the uterus, moved by cilia and smooth muscle. Fertilization normally happens in its wide outer part, the ampulla. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0611,
+     -0.032,
+     0.8171
+    ],
+    "max": [
+     -0.0293,
+     -0.0122,
+     0.8609
+    ]
+   }
+  },
+  "fimbriae-of-uterine-tube-l-f": {
+   "id": "fimbriae-of-uterine-tube-l-f",
+   "name": "Fimbriae of uterine tube",
+   "source_name": "Fimbriae of uterine tube (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 2871,
+   "tris": 2871,
+   "description": "The fringe of finger-like processes at the open end of the uterine tube. They sweep over the ovary at ovulation and draw the released egg into the tube: the tube is not joined to the ovary. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0434,
+     -0.0283,
+     0.8447
+    ],
+    "max": [
+     0.0506,
+     -0.0204,
+     0.8497
+    ]
+   }
+  },
+  "fimbriae-of-uterine-tube-r-f": {
+   "id": "fimbriae-of-uterine-tube-r-f",
+   "name": "Fimbriae of uterine tube",
+   "source_name": "Fimbriae of uterine tube (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 3000,
+   "tris": 3000,
+   "description": "The fringe of finger-like processes at the open end of the uterine tube. They sweep over the ovary at ovulation and draw the released egg into the tube: the tube is not joined to the ovary. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0591,
+     -0.0182,
+     0.8479
+    ],
+    "max": [
+     -0.0524,
+     -0.0127,
+     0.852
+    ]
+   }
+  },
+  "broad-ligament-of-uterus-f": {
+   "id": "broad-ligament-of-uterus-f",
+   "name": "Broad ligament of uterus",
+   "source_name": "Broad ligament of uterus (female)",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "fascia",
+   "tissues": [
+    "fascia"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 9000,
+   "tris": 9000,
+   "description": "A double sheet of peritoneum from the sides of the uterus to the walls of the pelvis. The uterine tubes run in its upper edge and the vessels and nerves of the uterus between its layers. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0723,
+     -0.0618,
+     0.7947
+    ],
+    "max": [
+     0.0625,
+     0.0609,
+     0.8528
+    ]
+   }
+  },
+  "round-ligament-of-uterus-l-f": {
+   "id": "round-ligament-of-uterus-l-f",
+   "name": "Round ligament of uterus",
+   "source_name": "Round ligament of uterus (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1024,
+   "tris": 1024,
+   "description": "A cord from the uterus, just below the tube, through the inguinal canal to the labium majus. It holds the uterus tipped forward; it is the remnant of the gubernaculum. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0801,
+     -0.0709,
+     0.7625
+    ],
+    "max": [
+     -0.021,
+     -0.029,
+     0.8281
+    ]
+   }
+  },
+  "round-ligament-of-uterus-r-f": {
+   "id": "round-ligament-of-uterus-r-f",
+   "name": "Round ligament of uterus",
+   "source_name": "Round ligament of uterus (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 902,
+   "tris": 902,
+   "description": "A cord from the uterus, just below the tube, through the inguinal canal to the labium majus. It holds the uterus tipped forward; it is the remnant of the gubernaculum. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0079,
+     -0.0787,
+     0.7626
+    ],
+    "max": [
+     0.0543,
+     -0.0318,
+     0.8211
+    ]
+   }
+  },
+  "cardinal-ligament-l-f": {
+   "id": "cardinal-ligament-l-f",
+   "name": "Cardinal ligament",
+   "source_name": "Cardinal ligament (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 2500,
+   "tris": 2500,
+   "description": "The transverse cervical ligament: thick connective tissue from the cervix to the side wall of the pelvis, the main support of the uterus. The uterine artery crosses over the ureter within it. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0015,
+     -0.0116,
+     0.7971
+    ],
+    "max": [
+     0.0622,
+     0.0357,
+     0.8139
+    ]
+   }
+  },
+  "cardinal-ligament-r-f": {
+   "id": "cardinal-ligament-r-f",
+   "name": "Cardinal ligament",
+   "source_name": "Cardinal ligament (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 2500,
+   "tris": 2500,
+   "description": "The transverse cervical ligament: thick connective tissue from the cervix to the side wall of the pelvis, the main support of the uterus. The uterine artery crosses over the ureter within it. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0708,
+     -0.0086,
+     0.7977
+    ],
+    "max": [
+     -0.0081,
+     0.0437,
+     0.8226
+    ]
+   }
+  },
+  "uterosacral-ligament-l-f": {
+   "id": "uterosacral-ligament-l-f",
+   "name": "Uterosacral ligament",
+   "source_name": "Uterosacral ligament (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1948,
+   "tris": 1948,
+   "description": "A band from the cervix back to the sacrum, on each side of the rectum: it holds the cervix back and up. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0092,
+     0.0067,
+     0.7992
+    ],
+    "max": [
+     0.0181,
+     0.0846,
+     0.85
+    ]
+   }
+  },
+  "uterosacral-ligament-r-f": {
+   "id": "uterosacral-ligament-r-f",
+   "name": "Uterosacral ligament",
+   "source_name": "Uterosacral ligament (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1990,
+   "tris": 1990,
+   "description": "A band from the cervix back to the sacrum, on each side of the rectum: it holds the cervix back and up. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.022,
+     0.0088,
+     0.7986
+    ],
+    "max": [
+     -0.0119,
+     0.0847,
+     0.8531
+    ]
+   }
+  },
+  "ligament-of-ovary-l-f": {
+   "id": "ligament-of-ovary-l-f",
+   "name": "Ligament of ovary",
+   "source_name": "Ligament of ovary (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 208,
+   "tris": 208,
+   "description": "A cord of fibrous tissue that ties the ovary to the side of the uterus, just below the uterine tube. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0154,
+     -0.0295,
+     0.8141
+    ],
+    "max": [
+     0.0469,
+     -0.0263,
+     0.8243
+    ]
+   }
+  },
+  "ligament-of-ovary-r-f": {
+   "id": "ligament-of-ovary-r-f",
+   "name": "Ligament of ovary",
+   "source_name": "Ligament of ovary (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 198,
+   "tris": 198,
+   "description": "A cord of fibrous tissue that ties the ovary to the side of the uterus, just below the uterine tube. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0546,
+     -0.0268,
+     0.8149
+    ],
+    "max": [
+     -0.023,
+     -0.0233,
+     0.8286
+    ]
+   }
+  },
+  "suspensory-ligament-of-ovary-l-f": {
+   "id": "suspensory-ligament-of-ovary-l-f",
+   "name": "Suspensory ligament of ovary",
+   "source_name": "Suspensory ligament of ovary (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1270,
+   "tris": 1270,
+   "description": "A fold of peritoneum from the ovary up to the wall of the pelvis. It carries the ovarian artery, vein and nerves to the ovary. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0465,
+     -0.0244,
+     0.8445
+    ],
+    "max": [
+     0.0555,
+     -0.0047,
+     0.8795
+    ]
+   }
+  },
+  "suspensory-ligament-of-ovary-r-f": {
+   "id": "suspensory-ligament-of-ovary-r-f",
+   "name": "Suspensory ligament of ovary",
+   "source_name": "Suspensory ligament of ovary (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 880,
+   "tris": 880,
+   "description": "A fold of peritoneum from the ovary up to the wall of the pelvis. It carries the ovarian artery, vein and nerves to the ovary. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0653,
+     -0.0223,
+     0.8482
+    ],
+    "max": [
+     -0.0587,
+     -0.0096,
+     0.8779
+    ]
+   }
+  },
+  "mesovarium-l-f": {
+   "id": "mesovarium-l-f",
+   "name": "Mesovarium",
+   "source_name": "Mesovarium (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "fascia",
+   "tissues": [
+    "fascia"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 644,
+   "tris": 644,
+   "description": "The short fold of the broad ligament that holds the ovary and brings its vessels to the hilum. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0432,
+     -0.0326,
+     0.8225
+    ],
+    "max": [
+     0.0605,
+     -0.0236,
+     0.8465
+    ]
+   }
+  },
+  "mesovarium-r-f": {
+   "id": "mesovarium-r-f",
+   "name": "Mesovarium",
+   "source_name": "Mesovarium (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Ligaments of uterus and ovaries.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "fascia",
+   "tissues": [
+    "fascia"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 183,
+   "tris": 183,
+   "description": "The short fold of the broad ligament that holds the ovary and brings its vessels to the hilum. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0664,
+     -0.0289,
+     0.8263
+    ],
+    "max": [
+     -0.0551,
+     -0.0239,
+     0.8468
+    ]
+   }
+  },
+  "uterine-artery-l-f": {
+   "id": "uterine-artery-l-f",
+   "name": "Uterine artery",
+   "source_name": "Uterine artery (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Branches of internal iliac artery.g",
+    "Systemic arteries.g",
+    "Arterial system.g"
+   ],
+   "tissue": "artery",
+   "tissues": [
+    "artery"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1382,
+   "tris": 1382,
+   "description": "A branch of the internal iliac artery. It runs in the base of the broad ligament, crosses over the ureter beside the cervix (\"water under the bridge\"), and climbs the side of the uterus to join the ovarian artery. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0075,
+     -0.0218,
+     0.7983
+    ],
+    "max": [
+     0.0549,
+     0.0117,
+     0.813
+    ]
+   }
+  },
+  "uterine-artery-r-f": {
+   "id": "uterine-artery-r-f",
+   "name": "Uterine artery",
+   "source_name": "Uterine artery (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Branches of internal iliac artery.g",
+    "Systemic arteries.g",
+    "Arterial system.g"
+   ],
+   "tissue": "artery",
+   "tissues": [
+    "artery"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1392,
+   "tris": 1392,
+   "description": "A branch of the internal iliac artery. It runs in the base of the broad ligament, crosses over the ureter beside the cervix (\"water under the bridge\"), and climbs the side of the uterus to join the ovarian artery. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0593,
+     -0.0232,
+     0.7987
+    ],
+    "max": [
+     -0.0165,
+     0.0102,
+     0.8154
+    ]
+   }
+  },
+  "uterine-vein-l-f": {
+   "id": "uterine-vein-l-f",
+   "name": "Uterine vein",
+   "source_name": "Uterine vein (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Tributaries of internal iliac vein.g",
+    "Systemic veins.g",
+    "Venous system.g"
+   ],
+   "tissue": "vein",
+   "tissues": [
+    "vein"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 2474,
+   "tris": 2474,
+   "description": "Drains the plexus of veins beside the uterus into the internal iliac vein. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0081,
+     -0.0233,
+     0.8003
+    ],
+    "max": [
+     0.053,
+     0.0307,
+     0.8307
+    ]
+   }
+  },
+  "uterine-vein-r-f": {
+   "id": "uterine-vein-r-f",
+   "name": "Uterine vein",
+   "source_name": "Uterine vein (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Tributaries of internal iliac vein.g",
+    "Systemic veins.g",
+    "Venous system.g"
+   ],
+   "tissue": "vein",
+   "tissues": [
+    "vein"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 2332,
+   "tris": 2332,
+   "description": "Drains the plexus of veins beside the uterus into the internal iliac vein. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0621,
+     -0.0239,
+     0.8013
+    ],
+    "max": [
+     -0.0179,
+     0.0191,
+     0.8292
+    ]
+   }
+  },
+  "endometrium-f": {
+   "id": "endometrium-f",
+   "name": "Endometrium",
+   "source_name": "Endometrium (female)",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Uterus.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 5000,
+   "tris": 5000,
+   "description": "The lining of the uterus. Oestrogen makes it thicken in the first half of the menstrual cycle and progesterone from the corpus luteum maintains it; if no embryo implants, progesterone falls and the lining is shed as menstruation. Drawn here as the inside of the scanned uterus: the scan does not separate it.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0145,
+     -0.0331,
+     0.8034
+    ],
+    "max": [
+     0.0082,
+     -0.0099,
+     0.8219
+    ]
+   }
+  },
+  "female-urethra": {
+   "id": "female-urethra",
+   "name": "Female urethra",
+   "source_name": "Female urethra (female)",
+   "side": null,
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Urinary system.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 340,
+   "tris": 340,
+   "description": "The tube from the bladder to the outside. In the female it is short (about 4 cm) and carries urine only, opening in front of the vagina; its shortness is why urinary infections are commoner in women. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0082,
+     -0.0223,
+     0.732
+    ],
+    "max": [
+     0.0028,
+     -0.0134,
+     0.7619
+    ]
+   }
+  },
+  "glans-of-clitoris": {
+   "id": "glans-of-clitoris",
+   "name": "Glans of clitoris",
+   "source_name": "Glans of clitoris (female)",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Clitoris.g",
+    "Female external genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 320,
+   "tris": 320,
+   "description": "The visible tip of the clitoris, under its hood where the labia minora meet in front. It is densely supplied by the dorsal nerves of the clitoris; it develops from the same tissue as the glans of the penis. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0034,
+     -0.0444,
+     0.7328
+    ],
+    "max": [
+     0.0034,
+     -0.036,
+     0.74
+    ]
+   }
+  },
+  "body-of-clitoris": {
+   "id": "body-of-clitoris",
+   "name": "Body of clitoris",
+   "source_name": "Body of clitoris (female)",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Clitoris.g",
+    "Female external genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 500,
+   "tris": 500,
+   "description": "Two fused columns of erectile tissue (corpora cavernosa), about 2 to 3 cm long, hanging from the pubic symphysis by a suspensory ligament and bent back on itself to end in the glans. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.004,
+     -0.0464,
+     0.7375
+    ],
+    "max": [
+     0.004,
+     -0.0234,
+     0.7556
+    ]
+   }
+  },
+  "crus-of-clitoris-l": {
+   "id": "crus-of-clitoris-l",
+   "name": "Crus of clitoris",
+   "source_name": "Crus of clitoris (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Clitoris.g",
+    "Female external genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 660,
+   "tris": 660,
+   "description": "The root of each corpus cavernosum, fixed along the ischiopubic ramus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0053,
+     -0.0287,
+     0.7385
+    ],
+    "max": [
+     0.0237,
+     -0.0063,
+     0.7484
+    ]
+   }
+  },
+  "bulb-of-vestibule-l": {
+   "id": "bulb-of-vestibule-l",
+   "name": "Bulb of vestibule",
+   "source_name": "Bulb of vestibule (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female external genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 600,
+   "tris": 600,
+   "description": "A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0026,
+     -0.0323,
+     0.7319
+    ],
+    "max": [
+     0.0182,
+     0.0047,
+     0.7444
+    ]
+   }
+  },
+  "greater-vestibular-gland-l": {
+   "id": "greater-vestibular-gland-l",
+   "name": "Greater vestibular gland",
+   "source_name": "Greater vestibular gland (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female external genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "gland",
+   "tissues": [
+    "gland"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 320,
+   "tris": 320,
+   "description": "Bartholin's gland: a pea-sized gland behind each bulb that secretes mucus into the vestibule; it corresponds to the bulbo-urethral gland of the male. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.01,
+     0.0008,
+     0.7347
+    ],
+    "max": [
+     0.018,
+     0.0098,
+     0.7407
+    ]
+   }
+  },
+  "labium-minus-l": {
+   "id": "labium-minus-l",
+   "name": "Labium minus",
+   "source_name": "Labium minus (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female external genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 500,
+   "tris": 500,
+   "description": "One of the two thin, hairless folds of skin that border the vestibule, into which the urethra and vagina open. In front they split to form the hood and the frenulum of the clitoris. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0018,
+     -0.0409,
+     0.7227
+    ],
+    "max": [
+     0.0113,
+     0.0072,
+     0.7373
+    ]
+   }
+  },
+  "dorsal-nerve-of-clitoris-l": {
+   "id": "dorsal-nerve-of-clitoris-l",
+   "name": "Dorsal nerve of clitoris",
+   "source_name": "Dorsal nerve of clitoris (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Pudendal nerve",
+    "Sacral plexus.g",
+    "Peripheral nervous system.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 396,
+   "tris": 396,
+   "description": "The end branch of the pudendal nerve (S2 to S4): it runs forward along the ischiopubic ramus and supplies sensation to the clitoris. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0012,
+     -0.042,
+     0.7403
+    ],
+    "max": [
+     0.0461,
+     0.0223,
+     0.7609
+    ]
+   }
+  },
+  "crus-of-clitoris-r": {
+   "id": "crus-of-clitoris-r",
+   "name": "Crus of clitoris",
+   "source_name": "Crus of clitoris (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Clitoris.g",
+    "Female external genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 660,
+   "tris": 660,
+   "description": "The root of each corpus cavernosum, fixed along the ischiopubic ramus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0241,
+     -0.0286,
+     0.7392
+    ],
+    "max": [
+     0.0054,
+     -0.0051,
+     0.7484
+    ]
+   }
+  },
+  "bulb-of-vestibule-r": {
+   "id": "bulb-of-vestibule-r",
+   "name": "Bulb of vestibule",
+   "source_name": "Bulb of vestibule (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female external genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 600,
+   "tris": 600,
+   "description": "A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0182,
+     -0.0323,
+     0.7319
+    ],
+    "max": [
+     -0.0026,
+     0.0047,
+     0.7444
+    ]
+   }
+  },
+  "greater-vestibular-gland-r": {
+   "id": "greater-vestibular-gland-r",
+   "name": "Greater vestibular gland",
+   "source_name": "Greater vestibular gland (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female external genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "gland",
+   "tissues": [
+    "gland"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 320,
+   "tris": 320,
+   "description": "Bartholin's gland: a pea-sized gland behind each bulb that secretes mucus into the vestibule; it corresponds to the bulbo-urethral gland of the male. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.018,
+     0.0008,
+     0.7347
+    ],
+    "max": [
+     -0.01,
+     0.0098,
+     0.7407
+    ]
+   }
+  },
+  "labium-minus-r": {
+   "id": "labium-minus-r",
+   "name": "Labium minus",
+   "source_name": "Labium minus (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female external genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 500,
+   "tris": 500,
+   "description": "One of the two thin, hairless folds of skin that border the vestibule, into which the urethra and vagina open. In front they split to form the hood and the frenulum of the clitoris. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0113,
+     -0.0409,
+     0.7227
+    ],
+    "max": [
+     -0.0018,
+     0.0072,
+     0.7373
+    ]
+   }
+  },
+  "dorsal-nerve-of-clitoris-r": {
+   "id": "dorsal-nerve-of-clitoris-r",
+   "name": "Dorsal nerve of clitoris",
+   "source_name": "Dorsal nerve of clitoris (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Pudendal nerve",
+    "Sacral plexus.g",
+    "Peripheral nervous system.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 396,
+   "tris": 396,
+   "description": "The end branch of the pudendal nerve (S2 to S4): it runs forward along the ischiopubic ramus and supplies sensation to the clitoris. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0468,
+     -0.0421,
+     0.7403
+    ],
+    "max": [
+     -0.0012,
+     0.0247,
+     0.7624
+    ]
+   }
+  },
+  "ovarian-artery-l": {
+   "id": "ovarian-artery-l",
+   "name": "Ovarian artery",
+   "source_name": "Ovarian artery (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Systemic arteries.g",
+    "Arterial system.g"
+   ],
+   "tissue": "artery",
+   "tissues": [
+    "artery"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1040,
+   "tris": 1040,
+   "description": "Arises from the aorta below the renal artery, crosses the ureter, and reaches the ovary through the suspensory ligament; it joins the uterine artery along the tube. The ovary descended from here, taking its blood supply with it. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0136,
+     -0.0487,
+     0.8402
+    ],
+    "max": [
+     0.0547,
+     -0.0047,
+     1.0708
+    ]
+   }
+  },
+  "ovarian-vein-l": {
+   "id": "ovarian-vein-l",
+   "name": "Ovarian vein",
+   "source_name": "Ovarian vein (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Systemic veins.g",
+    "Venous system.g"
+   ],
+   "tissue": "vein",
+   "tissues": [
+    "vein"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1040,
+   "tris": 1040,
+   "description": "Leaves the ovary through the suspensory ligament. The right one drains into the inferior vena cava, the left one into the left renal vein. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0106,
+     -0.0406,
+     0.84
+    ],
+    "max": [
+     0.0582,
+     -0.0042,
+     1.0209
+    ]
+   }
+  },
+  "pelvic-splanchnic-nerves-l": {
+   "id": "pelvic-splanchnic-nerves-l",
+   "name": "Pelvic splanchnic nerves",
+   "source_name": "Pelvic splanchnic nerves (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Pelvic autonomic nerves.g",
+    "Peripheral nervous system.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 612,
+   "tris": 612,
+   "description": "Parasympathetic fibres from the sacral cord (S2 to S4) to the pelvic organs through the inferior hypogastric plexus: they contract the bladder wall, and bring about engorgement of the erectile tissue. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0142,
+     0.0039,
+     0.8078
+    ],
+    "max": [
+     0.04,
+     0.0492,
+     0.8868
+    ]
+   }
+  },
+  "hypogastric-nerve-l": {
+   "id": "hypogastric-nerve-l",
+   "name": "Hypogastric nerve",
+   "source_name": "Hypogastric nerve (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Pelvic autonomic nerves.g",
+    "Peripheral nervous system.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 300,
+   "tris": 300,
+   "description": "Carries sympathetic fibres from the superior hypogastric plexus, in front of the sacral promontory, down to the inferior hypogastric plexus on each side. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0262,
+     0.013,
+     0.8079
+    ],
+    "max": [
+     0.0403,
+     0.0303,
+     0.9082
+    ]
+   }
+  },
+  "inferior-hypogastric-plexus-l": {
+   "id": "inferior-hypogastric-plexus-l",
+   "name": "Inferior hypogastric plexus",
+   "source_name": "Inferior hypogastric plexus (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Pelvic autonomic nerves.g",
+    "Peripheral nervous system.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 3300,
+   "tris": 3300,
+   "description": "The pelvic plexus: a flat network of autonomic nerves on each side of the rectum, cervix and bladder, where sympathetic (hypogastric) and parasympathetic (pelvic splanchnic) fibres meet. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0342,
+     -0.0027,
+     0.7842
+    ],
+    "max": [
+     0.0471,
+     0.0324,
+     0.8143
+    ]
+   }
+  },
+  "uterovaginal-plexus-l": {
+   "id": "uterovaginal-plexus-l",
+   "name": "Uterovaginal plexus",
+   "source_name": "Uterovaginal plexus (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Pelvic autonomic nerves.g",
+    "Peripheral nervous system.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 850,
+   "tris": 850,
+   "description": "The part of the pelvic plexus that runs in the base of the broad ligament to the cervix, uterus and upper vagina. Pain from the body of the uterus travels with sympathetic fibres to T10 to L1; from the cervix, with the pelvic splanchnic nerves to S2 to S4. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0122,
+     -0.0284,
+     0.7676
+    ],
+    "max": [
+     0.04,
+     0.0201,
+     0.8159
+    ]
+   }
+  },
+  "ovarian-artery-r": {
+   "id": "ovarian-artery-r",
+   "name": "Ovarian artery",
+   "source_name": "Ovarian artery (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Systemic arteries.g",
+    "Arterial system.g"
+   ],
+   "tissue": "artery",
+   "tissues": [
+    "artery"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1040,
+   "tris": 1040,
+   "description": "Arises from the aorta below the renal artery, crosses the ureter, and reaches the ovary through the suspensory ligament; it joins the uterine artery along the tube. The ovary descended from here, taking its blood supply with it. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0661,
+     -0.0487,
+     0.8437
+    ],
+    "max": [
+     0.0016,
+     -0.0104,
+     1.071
+    ]
+   }
+  },
+  "ovarian-vein-r": {
+   "id": "ovarian-vein-r",
+   "name": "Ovarian vein",
+   "source_name": "Ovarian vein (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Systemic veins.g",
+    "Venous system.g"
+   ],
+   "tissue": "vein",
+   "tissues": [
+    "vein"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1040,
+   "tris": 1040,
+   "description": "Leaves the ovary through the suspensory ligament. The right one drains into the inferior vena cava, the left one into the left renal vein. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0632,
+     -0.0532,
+     0.8435
+    ],
+    "max": [
+     -0.0083,
+     -0.0099,
+     1.0208
+    ]
+   }
+  },
+  "pelvic-splanchnic-nerves-r": {
+   "id": "pelvic-splanchnic-nerves-r",
+   "name": "Pelvic splanchnic nerves",
+   "source_name": "Pelvic splanchnic nerves (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Pelvic autonomic nerves.g",
+    "Peripheral nervous system.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 612,
+   "tris": 612,
+   "description": "Parasympathetic fibres from the sacral cord (S2 to S4) to the pelvic organs through the inferior hypogastric plexus: they contract the bladder wall, and bring about engorgement of the erectile tissue. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0445,
+     0.004,
+     0.8099
+    ],
+    "max": [
+     -0.0157,
+     0.0519,
+     0.8884
+    ]
+   }
+  },
+  "hypogastric-nerve-r": {
+   "id": "hypogastric-nerve-r",
+   "name": "Hypogastric nerve",
+   "source_name": "Hypogastric nerve (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Pelvic autonomic nerves.g",
+    "Peripheral nervous system.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 300,
+   "tris": 300,
+   "description": "Carries sympathetic fibres from the superior hypogastric plexus, in front of the sacral promontory, down to the inferior hypogastric plexus on each side. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0574,
+     0.013,
+     0.8099
+    ],
+    "max": [
+     -0.0323,
+     0.0332,
+     0.9082
+    ]
+   }
+  },
+  "inferior-hypogastric-plexus-r": {
+   "id": "inferior-hypogastric-plexus-r",
+   "name": "Inferior hypogastric plexus",
+   "source_name": "Inferior hypogastric plexus (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Pelvic autonomic nerves.g",
+    "Peripheral nervous system.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 3100,
+   "tris": 3100,
+   "description": "The pelvic plexus: a flat network of autonomic nerves on each side of the rectum, cervix and bladder, where sympathetic (hypogastric) and parasympathetic (pelvic splanchnic) fibres meet. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0462,
+     0.0068,
+     0.792
+    ],
+    "max": [
+     -0.0381,
+     0.045,
+     0.816
+    ]
+   }
+  },
+  "uterovaginal-plexus-r": {
+   "id": "uterovaginal-plexus-r",
+   "name": "Uterovaginal plexus",
+   "source_name": "Uterovaginal plexus (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "nervous",
+   "parents": [
+    "Pelvic autonomic nerves.g",
+    "Peripheral nervous system.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 850,
+   "tris": 850,
+   "description": "The part of the pelvic plexus that runs in the base of the broad ligament to the cervix, uterus and upper vagina. Pain from the body of the uterus travels with sympathetic fibres to T10 to L1; from the cervix, with the pelvic splanchnic nerves to S2 to S4. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0444,
+     -0.026,
+     0.7673
+    ],
+    "max": [
+     -0.0158,
+     0.0267,
+     0.8158
+    ]
+   }
+  },
+  "mammary-gland-l-f": {
+   "id": "mammary-gland-l-f",
+   "name": "Mammary gland",
+   "source_name": "Mammary gland (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Breast.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "gland",
+   "tissues": [
+    "gland"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 75788,
+   "tris": 75788,
+   "description": "The milk-producing gland of the breast: fifteen to twenty lobes of glandular tissue, each drained by its own duct to the nipple, set in fat. Prolactin drives milk production and oxytocin its ejection; both rise with suckling. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0724,
+     -0.1397,
+     1.1474
+    ],
+    "max": [
+     0.125,
+     -0.0905,
+     1.2247
+    ]
+   }
+  },
+  "lactiferous-ducts-l-f": {
+   "id": "lactiferous-ducts-l-f",
+   "name": "Lactiferous ducts",
+   "source_name": "Lactiferous ducts (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Breast.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 24000,
+   "tris": 24000,
+   "description": "The ducts that carry milk from the lobes to the nipple; each widens into a sinus just under the areola. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0794,
+     -0.145,
+     1.1514
+    ],
+    "max": [
+     0.123,
+     -0.0969,
+     1.2198
+    ]
+   }
+  },
+  "suspensory-ligaments-of-breast-l-f": {
+   "id": "suspensory-ligaments-of-breast-l-f",
+   "name": "Suspensory ligaments of breast",
+   "source_name": "Suspensory ligaments of breast (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Breast.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 7999,
+   "tris": 7999,
+   "description": "Cooper's ligaments: strands of connective tissue from the skin through the breast to the fascia over the chest muscle. They give the breast its shape. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0773,
+     -0.14,
+     1.1466
+    ],
+    "max": [
+     0.1249,
+     -0.1022,
+     1.2018
+    ]
+   }
+  },
+  "mammary-gland-r-f": {
+   "id": "mammary-gland-r-f",
+   "name": "Mammary gland",
+   "source_name": "Mammary gland (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Breast.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "gland",
+   "tissues": [
+    "gland"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 75788,
+   "tris": 75788,
+   "description": "The milk-producing gland of the breast: fifteen to twenty lobes of glandular tissue, each drained by its own duct to the nipple, set in fat. Prolactin drives milk production and oxytocin its ejection; both rise with suckling. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.1251,
+     -0.1395,
+     1.1479
+    ],
+    "max": [
+     -0.0726,
+     -0.0906,
+     1.2231
+    ]
+   }
+  },
+  "lactiferous-ducts-r-f": {
+   "id": "lactiferous-ducts-r-f",
+   "name": "Lactiferous ducts",
+   "source_name": "Lactiferous ducts (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Breast.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 24000,
+   "tris": 24000,
+   "description": "The ducts that carry milk from the lobes to the nipple; each widens into a sinus just under the areola. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.1228,
+     -0.1446,
+     1.1523
+    ],
+    "max": [
+     -0.0795,
+     -0.0968,
+     1.2182
+    ]
+   }
+  },
+  "suspensory-ligaments-of-breast-r-f": {
+   "id": "suspensory-ligaments-of-breast-r-f",
+   "name": "Suspensory ligaments of breast",
+   "source_name": "Suspensory ligaments of breast (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Breast.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 8000,
+   "tris": 8000,
+   "description": "Cooper's ligaments: strands of connective tissue from the skin through the breast to the fascia over the chest muscle. They give the breast its shape. From the Visible Human Female (HuBMAP Human Reference Atlas).",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.1247,
+     -0.1395,
+     1.1476
+    ],
+    "max": [
+     -0.0778,
+     -0.1029,
+     1.2013
+    ]
+   }
   }
  },
  "generated": "2026-11-30T23:51:25Z",
@@ -157549,8 +159313,8 @@
  "inhouse": {
   "file": "inhouse.glb",
   "license": "CC0-1.0 (kidneys, female reproductive organs and mammary glands); CC BY 4.0 (inner ear, adapted from Wimmer et al. 2019, doi:10.5281/zenodo.3355272); CC BY-SA 4.0 (white matter, derived from the cortex)",
-  "organs": 30,
-  "bytes": 1434624,
+  "organs": 15,
+  "bytes": 997264,
   "note": "in-house replacements for meshes excluded for licence reasons (pipeline/build_inhouse.py)"
  },
  "female": {
@@ -157567,6 +159331,7 @@
   ],
   "unit": 5e-05,
   "warp": "female.warp.bin",
-  "skin": "integumentary.f.glb"
+  "skin": "integumentary.f.glb",
+  "parts": "female.glb"
  }
 }

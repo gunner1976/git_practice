@@ -61,7 +61,7 @@ export interface Manifest {
   /** in-house organs: one small shared file, loaded with whichever system they belong to */
   inhouse?: { file: string; license: string; organs: number; bytes: number; note: string };
   /** the female body: its skin file, and the grid of displacements (int16, `unit` metres each, x fastest) that carries what is under the skin */
-  female?: { skin: string; warp: string; origin: [number, number, number]; step: number; dims: [number, number, number]; unit: number };
+  female?: { /** the model file of the female body's own structures (pelvis, organs, vessels, nerves) */ parts?: string; skin: string; warp: string; origin: [number, number, number]; step: number; dims: [number, number, number]; unit: number };
   /** model files stored in pieces (`<file>.<n>.bin`, n = 0..count-1) where a host limits the size of one file */
   split?: Record<string, number>;
   /** 'base64': the pieces are text (`<file>.<n>.txt`, base64), for a host that serves data files but not model files */

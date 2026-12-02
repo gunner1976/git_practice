@@ -68,7 +68,7 @@ export const STUDY: StudySystem[] = [
     only: { nervous: ['Hypothalamus'], digestive: ['Pancreas+'], reproductive: ['Testis', 'Ovary'], lymphatic: ['Thymus.g'] },
     topics: ['endocrine'],
     gap: 'The ovaries are on the female body: switch to Female to see them.',
-    gapFemale: 'The ovaries are modelled in-house: their shape and place are approximate. The testes are on the male body.',
+    gapFemale: 'The testes are on the male body: switch to Male to see them.',
   },
   {
     key: 'respiratory', label: 'Respiratory system', aamc: '3B',
@@ -111,7 +111,7 @@ export const STUDY: StudySystem[] = [
     blurb: 'Gonads, ducts and glands. Know the path of sperm and what each gland adds to semen; the path of the egg from ovary to uterus; and the hormonal control of both (GnRH, FSH, LH, and the menstrual cycle).',
     layers: { reproductive: 1, integumentary: GHOST }, only: { urinary: ['Urinary bladder', 'Urethra', 'Female urethra'] }, topics: ['reproductive', 'reproductivef'],
     gap: 'This is the male body. Switch to Female for the ovaries, uterine tubes, uterus and vagina.',
-    gapFemale: 'The female organs are in-house models, drawn from the textbook arrangement: their shapes and places are approximate. Switch to Male for the male organs.',
+    gapFemale: 'The pelvis, uterus, ovaries, tubes, ligaments, uterine vessels and breast are from the Visible Human Female. The external genitalia, the urethra, the ovarian vessels and the nerves to the organs are modelled on that pelvis: each description says which. Switch to Male for the male organs.',
   },
   {
     key: 'muscular', label: 'Muscular system', aamc: '3B',
@@ -134,6 +134,9 @@ export const STUDY: StudySystem[] = [
 /** organs worth opening on their own, for the Explore page */
 export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | 'f' }[] = [
   { label: 'Uterus and ovaries', refs: ['Female internal genitalia.g'], view: FRONT, sex: 'f' },
+  { label: 'Female pelvis', refs: ['Hip bone', 'Sacrum', 'Coccyx', 'Female internal genitalia.g', 'Female external genitalia.g', 'Urinary bladder', 'Rectum', 'Female urethra', 'Pelvic autonomic nerves.g', 'Uterine artery', 'Uterine vein', 'Ovarian artery', 'Ovarian vein'], view: [0.25, 0.3, 1], sex: 'f' },
+  { label: 'Vulva and clitoris', refs: ['Female external genitalia.g', 'Female urethra', 'Dorsal nerve of clitoris'], view: [0.3, -0.6, 1], sex: 'f' },
+  { label: 'Breast', refs: ['Breast.g'], view: [0.5, 0.1, 1], sex: 'f' },
   { label: 'Heart', refs: ['Heart.g', 'Arteries of heart.g', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Coronary sinus'], view: FRONT },
   { label: 'Brain', refs: ['Brain.g'], view: LEFT },
   { label: 'Lungs and airway', refs: ['Respiratory system.g'], view: FRONT },
@@ -372,7 +375,7 @@ export const TOPICS: QuizTopic[] = [
   },
   {
     key: 'reproductivef', label: 'Reproductive system (female)', sex: 'f', view: [0.35, 0.15, 1], ghost: ['integumentary'],
-    scene: ['Female genital system.g', 'Urinary bladder', 'Female urethra'],
+    scene: ['Female internal genitalia.g', 'Female external genitalia.g', 'Mammary gland', 'Urinary bladder', 'Female urethra', 'Uterine artery', 'Hip bone', 'Sacrum'],
     items: [
       { label: 'Ovary', refs: ['Ovary'], sex: 'f', fact: 'The female gonad. Follicles mature here under FSH and one releases its egg after the LH surge; it makes oestrogen, and after ovulation the corpus luteum makes progesterone.' },
       { label: 'Uterine (fallopian) tube', refs: ['Uterine tube'], sex: 'f', fact: 'Carries the egg towards the womb by cilia and smooth muscle. Fertilization normally happens here, in its wide outer part.' },
@@ -384,6 +387,11 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Mammary gland', refs: ['Mammary gland'], sex: 'f', fact: 'Makes milk under prolactin and ejects it under oxytocin; suckling raises both.', view: FRONT },
       { label: 'Female urethra', refs: ['Female urethra'], sex: 'f', fact: 'A short tube that carries urine only, opening in front of the birth canal. In the male the corresponding tube is long and also carries semen.', hide: ['Vagina'], view: [0.9, 0, 0.45], inside: true },
       { label: 'Urinary bladder', refs: ['Urinary bladder'], fact: 'Stores urine. In the female pelvis it lies in front of and below the womb, which rests on its dome.' },
+      { label: 'Broad ligament', refs: ['Broad ligament of uterus'], sex: 'f', fact: 'A double sheet of peritoneum from the sides of the womb to the pelvic walls. The tubes run in its upper edge, and the vessels and nerves of the womb between its two layers.' },
+      { label: 'Round ligament', refs: ['Round ligament of uterus'], sex: 'f', fact: 'A cord from the womb through the inguinal canal to the labium majus: it holds the womb tipped forward. It is the remnant of the gubernaculum, which in the male drew the testis down.', inside: true },
+      { label: 'Suspensory ligament of the ovary', refs: ['Suspensory ligament of ovary'], sex: 'f', fact: 'The fold of peritoneum that brings the gonadal artery and vein down from the abdomen to the female gonad.', inside: true },
+      { label: 'Uterine artery', refs: ['Uterine artery'], sex: 'f', fact: 'A branch of the internal iliac artery that crosses over the ureter beside the cervix ("water under the bridge") and climbs the side of the womb.', inside: true },
+      { label: 'Clitoris', refs: ['Clitoris.g'], sex: 'f', fact: 'Erectile tissue homologous to the penis: a small visible glans, a body, and two long roots fixed along the pubic arch. It is supplied by the end branch of the pudendal nerve.', hide: ['Hip bone'], view: [0.3, -0.5, 1], inside: true },
     ],
   },
   {

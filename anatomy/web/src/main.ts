@@ -507,6 +507,19 @@ function uninstall(sys: LoadedSystem) {
   for (let i = cards.length - 1; i >= 0; i--) if (mine.has(cards[i] as OrganMesh)) cards.splice(i, 1);
   for (let i = removed.length - 1; i >= 0; i--) if (removed[i].meshes.some((m) => mine.has(m))) removed.splice(i, 1);
 }
+/** The female body's own structures of a system (the scanned pelvis, organs, vessels; the modelled nerves): added
+ *  to the system the first time it is shown on the female body. */
+const femaleParts = new Map<string, Promise<void>>();
+function addFemaleParts(name: string): Promise<void> {
+  const file = manifest.female?.parts, sys = systems.get(name);
+  if (!file || !sys || name === 'integumentary' || !(bySystem.get(name) ?? []).some((o) => o.sex === 'f')) return Promise.resolve();
+  let p = femaleParts.get(name);
+  if (!p) femaleParts.set(name, p = loadSystem(ASSETS, manifest, name, undefined, file, true).then((extra) => {
+    for (const m of extra.meshes) { sys.group.add(m); sys.meshes.push(m); const l = byId.get(m.userData.zid); if (l) l.push(m); else byId.set(m.userData.zid, [m]); }
+    sys.tris += extra.tris;
+  }).catch((e) => { console.error(e); femaleParts.delete(name); say(`failed to load the female ${layerLabel(name).toLowerCase()}: ${e.message ?? e}`); }));
+  return p;
+}
 /** Male or female: another skin, and everything under it carried to the other frame (see sex.ts). */
 let sexBusy = false;
 async function setSex(next: Sex) {
@@ -523,6 +536,7 @@ async function setSex(next: Sex) {
     if (old) { uninstall(old); otherSkin.set(sex, old); }
     sex = next;
     for (const [name, sys] of systems) if (name !== 'integumentary') for (const m of sys.meshes) shape(m, sex === 'f' ? warp : null);
+    if (sex === 'f') await Promise.all([...systems.keys()].map((n) => addFemaleParts(n)));
     const skin = otherSkin.get(sex);
     if (skin) { otherSkin.delete(sex); install(skin); }
     else if (old || (sysVisible.get('integumentary') ?? false)) await ensureLoaded('integumentary').catch(() => {});
@@ -541,6 +555,7 @@ function ensureLoaded(name: string): Promise<void> {
       if (name === 'integumentary' && asked !== sex) { otherSkin.set(asked, sys); loading.delete(name); return ensureLoaded(name); }   // the other sex was chosen meanwhile
       install(sys);
       if (sex === 'f' && warp && name !== 'integumentary') for (const m of sys.meshes) shape(m, warp);
+      if (sex === 'f') addFemaleParts(name).then(() => applyVisibility());
       rig?.apply(allMeshes());                           // a system that arrives later joins the current pose (the rig looks at all of them together)
       loading.delete(name);
       applyVisibility();
@@ -920,7 +935,7 @@ async function boot() {
   $('study').innerHTML = STUDY.map((s) => `<button data-key="${s.key}">${esc(s.label)}<small>MCAT ${s.aamc}</small></button>`).join('');
   for (const b of $('study').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => applyStudy(STUDY.find((s) => s.key === b.dataset.key)!);
   renderOrgans();
-  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>Kidneys and white matter · in-house models' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
+  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>Kidneys and white matter · in-house models' : ''}${manifest.female?.parts ? '<br>Female pelvis, pelvic organs and breast · Visible Human Female, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body<br>Skin · MakeHuman · CC0' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
   renderRemoved(); renderSelection(); layout();
   const s = studyFromHash();
   if (s) await applyStudy(s, 0);
