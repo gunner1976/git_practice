@@ -513,3 +513,11 @@ body { overflow-x: clip; }
 
 /* Keep single line breaks in passages so data tables show one row per line. */
 .passage p, .passage.inline p, .read-seg p { white-space: pre-line; }
+
+/* 3D anatomy links */
+.feature-wide { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 16px 18px; border-radius: 20px; background: #6b4bb8; color: #fff; text-decoration: none; }
+.feature-wide b { display: block; font-size: 1.05rem; }
+.feature-wide span span { font-size: .85rem; opacity: .85; }
+.anatomy-links { margin: 4px 0 14px; }
+.anatomy-links .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.anatomy-links .chip { padding: 8px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: .9rem; text-decoration: none; }

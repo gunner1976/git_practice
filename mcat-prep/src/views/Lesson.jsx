@@ -4,11 +4,13 @@ import { Icon } from '../ui.jsx';
 import Diagram from '../components/Diagram.jsx';
 import { GRAPHS_BY_CATEGORY } from '../components/Graphs.jsx';
 import { speak, stopSpeaking } from '../lib/voice.js';
+import { anatomyFor } from '../lib/anatomy.js';
 
 // One topic, three ways in: see it, read it, hear it.
 export default function Lesson({ lessons, diagrams, bank, derived, go, lessonId, initialMode }) {
   const lesson = lessons[lessonId];
   const visuals = lesson ? [...(GRAPHS_BY_CATEGORY[lesson.category] ?? []), ...(diagrams[lesson.category] ?? [])] : [];
+  const anatomy = lesson ? anatomyFor(lesson.category) : [];
   const [mode, setMode] = useState(initialMode || (visuals.length ? 'see' : 'read'));
   const [playing, setPlaying] = useState(null); // segment index being read aloud
   const [revealed, setRevealed] = useState({});
@@ -44,6 +46,14 @@ export default function Lesson({ lessons, diagrams, bank, derived, go, lessonId,
         ))}
       </div>
 
+      {mode === 'see' && anatomy.length > 0 && (
+        <div className="anatomy-links">
+          <span className="checks-title">Explore in 3D</span>
+          <div className="chips">
+            {anatomy.map((a) => <a key={a.id} className="chip" href={a.href} target="_blank" rel="noopener noreferrer">{a.label}</a>)}
+          </div>
+        </div>
+      )}
       {mode === 'see' && (
         visuals.length ? visuals.map((V, i) => (typeof V === 'function' ? <V key={`g${i}`} /> : <Diagram key={V.id} d={V} />))
           : <p className="empty">Visuals for this topic are on the way. Try Read or Listen.</p>
