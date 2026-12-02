@@ -41,6 +41,9 @@ def main(out):
         system['file'] = opt
         names.append(opt)
     names.append(man['inhouse']['file'])
+    if man.get('female'):                                   # the female skin and the grid that carries the rest of the body
+        man['female']['skin'] = man['female']['skin'].replace('.glb', '.opt.glb')
+        names += [man['female']['skin'], man['female']['warp']]
     for name in names:
         data = open(os.path.join(ASSETS, name), 'rb').read()
         n = -(-len(data) // PIECE)

@@ -28,6 +28,9 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
 #chips { display:flex; gap:7px; margin:8px calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut-l)); padding:0 var(--gut-r) 2px var(--gut-l); overflow-x:auto; scrollbar-width:none; }
 #chips::-webkit-scrollbar { display:none; }
 .chip { flex:none; height:34px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 84%, transparent); color:var(--muted); font-size:13px; backdrop-filter:blur(8px); }
+#sex { flex:none; display:flex; height:34px; border-radius:999px; border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 84%, transparent); backdrop-filter:blur(8px); overflow:hidden; }
+#sex button { background:none; border:0; padding:0 12px; color:var(--muted); font-size:13px; }
+#sex button.on { background:var(--sel); color:#0b1622; font-weight:600; }
 .chip.on { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; }
 .chip.part { background:color-mix(in srgb, var(--accent) 30%, var(--panel)); border-color:var(--accent); color:var(--text); }
 .chip.loading { animation:pulse 1s ease-in-out infinite alternate; }

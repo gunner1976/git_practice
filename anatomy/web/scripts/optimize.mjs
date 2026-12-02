@@ -38,7 +38,8 @@ for (const f of files) {
     quantize({ quantizePosition: 14, quantizeNormal: 10, quantizeTexcoord: 12, quantizeColor: 8 }),
     reorder({ encoder: MeshoptEncoder }),
     // tissue tiles: WebP keeps the 1024 px detail at a fraction of the PNG size (sharp, Apache-2.0)
-    textureCompress({ encoder: sharp, targetFormat: 'webp', quality: 88, resize: [1024, 1024] }),
+    // (the skin's one texture is a photograph of the whole body: the face is a small part of it and needs the full size)
+    textureCompress({ encoder: sharp, targetFormat: 'webp', quality: 88, resize: f.startsWith('integumentary') ? [2048, 2048] : [1024, 1024] }),
   );
   if (useDraco) {
     doc.createExtension((await import('@gltf-transform/extensions')).KHRDracoMeshCompression).setRequired(true).setEncoderOptions({ method: 'edgebreaker' });

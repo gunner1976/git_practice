@@ -139,22 +139,23 @@ const NOISE3 = /* glsl */`
 const EYE = new Set(['eye', 'iris', 'cornea', 'retina']);
 
 export function tissueMaterial(system: string, cls: string, p: TissueParams, base?: THREE.MeshStandardMaterial): TissueMaterial {
-  const key = system + ':' + cls;
+  const key = system + ':' + cls + (base?.map ? ':' + base.map.uuid : '');   // (two kinds of hair in one system have a texture each)
   const hit = cache.get(key);
   if (hit) return hit;
   const fibrous = FIBROUS[cls] ?? 0;
   const procedural = fibrous >= 0.5;
   const m = new THREE.MeshPhysicalMaterial() as TissueMaterial;
   m.name = 'tissue_' + system + '_' + cls;
-  if (base && !procedural) {
+  if (base && !procedural && base.map) {
     m.map = base.map;
     m.roughnessMap = base.roughnessMap;
     m.normalMap = base.normalMap;
     m.normalScale.copy(base.normalScale);
     m.color.copy(base.color);
     if (cls === 'bone') m.color.multiply(new THREE.Color(0.86, 0.80, 0.70));   // dry ivory, not chalk
-    if (cls === 'skin' || cls === 'skin_in') m.color.multiply(new THREE.Color(0.74, 0.68, 0.65));   // the tile is near-white once subsurface light is added
-    m.roughness = 1.0;                                  // the roughness tile carries the actual value
+    // the skin's map is a photograph of skin: subsurface light is added on top of it, so it is taken down a little
+    if (cls === 'skin') m.color.multiply(new THREE.Color(0.80, 0.76, 0.74));
+    m.roughness = base.roughnessMap ? 1.0 : p.roughness;   // a roughness tile, where there is one, carries the actual value
   } else {
     m.color.setRGB(p.color[0], p.color[1], p.color[2]);  // manifest colours are linear
     m.roughness = p.roughness;
@@ -168,6 +169,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
   m.clearcoatRoughness = p.coat_rough;
   m.vertexColors = true;                                // see the header: fibre direction + AO, not a colour
   m.side = THREE.FrontSide;
+  if (base?.map && base.alphaTest > 0) { m.alphaTest = base.alphaTest; m.side = THREE.DoubleSide; }   // hair on cards
   m.userData = { tissue: cls, sss: p.sss, sssColor: new THREE.Color(...p.sss_color), clear: p.opacity ?? 1 };
   if ((p.opacity ?? 1) < 1) { m.transparent = true; m.opacity = p.opacity!; m.depthWrite = false; }   // the clear media of the eye
 
@@ -206,13 +208,6 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           float oh = vOrgan.y;
           float tv = 0.9 + 0.18 * oh, tw = (fract(oh * 7.31) - 0.5) * 0.08;
           diffuseColor.rgb *= mix(vec3(1.0), vec3(tv * (1.0 + tw), tv, tv * (1.0 - tw)), uTintAmt);
-          #ifdef USE_MAP
-          if (uTintAmt < 0.5) {
-            /* skin: the tile's blotches repeat visibly over a whole body; keep a third of their contrast */
-            vec3 mean = textureLod(map, vMapUv, 7.0).rgb, tex = texture2D(map, vMapUv).rgb;
-            diffuseColor.rgb *= mix(mean, tex, 0.35) / max(tex, vec3(0.02));
-          }
-          #endif
           if (uFibrous > 0.0) {
             vec3 f = normalize(vColor.rgb * 2.0 - 1.0);
             vec3 t1 = normalize(cross(f, abs(f.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))), t2 = cross(f, t1);
@@ -285,7 +280,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           reflectedLight.indirectDiffuse += diffuseColor.rgb * uSSSColor * 0.06 * uSSSAmount * uSSS * vColor.a;
         }`);
   };
-  m.customProgramCacheKey = () => 'tissue-v22';
+  m.customProgramCacheKey = () => 'tissue-v23';
   cache.set(key, m);
   return m;
 }

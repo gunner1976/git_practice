@@ -15,6 +15,7 @@ anatomy/
     config.json        systems, polygon budgets, exclusions, tissue rules, tissue material params
     build_assets.py    Blender (bpy) pipeline: source -> per-system .glb + manifest.json
     (see web/scripts/optimize.mjs for the glTF optimiser)
+    skin/              the skin: MakeHuman's body posed, fitted to the atlas and cut into its regions; the female
   web/                 Vite + TypeScript + three.js app
     src/main.ts        scene, lights, post chain, UI, selection, peel, section planes
     src/materials.ts   per-tissue MeshPhysicalMaterial (+ AO from COLOR_0, wrap SSS, clipping)
@@ -22,6 +23,7 @@ anatomy/
     src/loader.ts      manifest + glTF loading, BVH raycasting
     src/study.ts       study content: layer names, MCAT system views, organs to open, the quiz bank
     src/quiz.ts        the quiz: name it, match a function, find it and tap it
+    src/sex.ts         male or female: the grid that carries the body to the female frame
     public/assets/     pipeline output (CC-BY-SA 4.0): manifest.json, tiles/, <system>.glb
 ```
 
@@ -118,7 +120,53 @@ A see-through layer takes no part in the passes that read solid surfaces (ambien
 section caps) and casts no shadow, so the organs inside it are lit as if it were not there.
 
 What the study content cannot show, because the model does not have it: the nephron and the alveoli (microscopic),
-the layers of the skin, bone marrow, and female reproductive anatomy (the atlas body is male).
+the layers of the skin, bone marrow, and female reproductive organs (see Skin, and male or female).
+
+## Skin, and male or female
+
+The atlas's own skin is a set of regional patches with one flat tile for a texture: it reads as a mannequin. The
+skin shown now is MakeHuman's body (CC0): one continuous surface with a photographic texture, eyes, eyebrows,
+eyelashes and hair. `pipeline/skin/` builds it in three stages.
+
+1. **Pose** (`pose.py`). MakeHuman stands with the arms out and the palms down. Each limb segment of its skeleton is
+   carried onto the atlas's joint centres (`rig_joints.json`, written out from the app's movement rig); the trunk
+   and head by a smooth map through the hip, shoulder and crown levels. The mesh follows through MakeHuman's own
+   vertex weights.
+2. **Fit** (`wrap.py`). Thirty-six rounds: every vertex looks for the nearest point of the atlas's outer skin that
+   faces the same way, and the mesh moves towards those points as a smooth field, stiff at first and then looser.
+   The body ends within a tenth of a millimetre of the atlas's skin; the head is held stiffer and keeps MakeHuman's
+   features at the atlas's size. Eyes, mouth and ears are not fitted but carried by the skin around them.
+3. **Cut** (`build.py`). Each polygon takes the name of the atlas region under it, so the 236 named regions, their
+   descriptions, dissection and the movement rig's handling of skin all work as before. Each patch gets an inner
+   wall 2.8 mm down (none around the eyes, nose, mouth and ears, where the form is thinner than that).
+
+`python3 build.py <work dir>` then `install.py <work dir>` then `npm run optimize integumentary integumentary.f`.
+The work dir holds what is not in the repository: `atlas_skin.glb` and `manifest.before.json` (the skin and manifest
+as `build_assets.py` writes them) and `assets/` (the texture and hair files named in LICENSES.md).
+
+**Female** (`female.py`, `web/src/sex.ts`). The atlas is one male body, so the female is that body carried to a
+female frame: stature 0.93 of the male's, shoulder joints 0.90 as far apart, hip joints 0.98 (common adult
+proportions, not a measurement of anyone). MakeHuman's female flesh is put on that frame, and everything under the
+skin follows by a smooth map of space, stored as a grid of displacements (`female.warp.bin`, 12 mm cells, 2 MB)
+that the app applies to each mesh when Female is chosen. Where the female is slimmer the tissues are drawn in with
+the skin; where she is fuller (breasts, hips, thighs) they stay, and the difference is the fat under the skin.
+The switch is the first control in the row of layers.
+
+What the female body is not:
+- It has **no female reproductive organs**: no ovaries, uterus, uterine tubes or vagina, and no breast tissue under
+  the skin. The atlas has none to carry over. The male ones are hidden when Female is chosen.
+- Its skeleton is the male skeleton reshaped. The pelvis is narrower relative to the hips but does not have a
+  female pelvis's wider inlet and subpubic angle.
+- The head keeps the form it has on the male, at the female's size.
+- Movement is on the male body only (the joint rig is built on the atlas's own joint centres).
+
+Known faults of the new skin:
+- With the skin and the skeleton both shown, the alar cartilages show at the nostrils.
+- The seam test finds gaps again in some poses (up to 9 mm at the gluteal fold with the hip flexed, 6 mm between
+  the shoulder blades): the patch borders are not where the atlas's were. At rest there are none.
+- Three small regions of the ear and lip have no patch of their own (`Apex of auricle`, `Auricular tubercle`,
+  `Tubercle of upper lip`).
+- As a see-through layer in the study views the female skin shows a few darker patches on the thigh and arm.
 
 ## Articulation
 

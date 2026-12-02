@@ -12,7 +12,7 @@ import { tissueMaterial, classId, organHash, initClassTables, FIBROUS, CENTRE_LO
 
 export interface OrganMesh extends THREE.Mesh {
   material: TissueMaterial;
-  userData: { zid: string; organ: OrganEntry; system: string; centre: THREE.Vector3; half: THREE.Vector3; hidden?: boolean };
+  userData: { zid: string; organ: OrganEntry; system: string; centre: THREE.Vector3; half: THREE.Vector3; hidden?: boolean; /** hair drawn on cards: see-through where its texture is */ cards?: boolean };
 }
 
 export interface LoadedSystem {
@@ -122,9 +122,10 @@ const HAIR_PARAMS = { color: [0.035, 0.024, 0.018], roughness: 0.55, sss: 0.0, s
 /** skin that is finely modelled already */
 const FINE_SKIN = /nail|perionyx|auricle|helix|concha|tragus|scapha|lobule|fossa antihelica|antihelix|eyelid|lip|nostril|umbilicus/i;
 /** Load one model file: in one piece, or, where the manifest says it is stored in pieces, piece by piece. */
-async function loadGlb(base: string, file: string, manifest: Manifest, onProgress?: (f: number) => void) {
+/** The bytes of one asset file: in one piece, or, where the manifest says it is stored in pieces, piece by piece. */
+export async function loadBytes(base: string, file: string, manifest: Manifest, onProgress?: (f: number) => void): Promise<ArrayBuffer> {
   const pieces = manifest.split?.[file];
-  if (!pieces) return loader.loadAsync(`${base}${file}`, (e) => { if (onProgress && e.total) onProgress(e.loaded / e.total); });
+  if (!pieces) { const r = await fetch(`${base}${file}`); if (!r.ok) throw new Error(`${file}: ${r.status}`); return r.arrayBuffer(); }
   const parts: Uint8Array[] = [];
   for (let i = 0; i < pieces; i++) {
     const text = manifest.split_encoding === 'base64';
@@ -140,7 +141,12 @@ async function loadGlb(base: string, file: string, manifest: Manifest, onProgres
   const whole = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
   let at = 0;
   for (const p of parts) { whole.set(p, at); at += p.length; }
-  return loader.parseAsync(whole.buffer, base);
+  return whole.buffer;
+}
+/** Load one model file. */
+async function loadGlb(base: string, file: string, manifest: Manifest, onProgress?: (f: number) => void) {
+  if (!manifest.split?.[file]) return loader.loadAsync(`${base}${file}`, (e) => { if (onProgress && e.total) onProgress(e.loaded / e.total); });
+  return loader.parseAsync(await loadBytes(base, file, manifest, onProgress), base);
 }
 
 function refineSkin(geom: THREE.BufferGeometry, world: THREE.Matrix4): THREE.BufferGeometry {
@@ -386,10 +392,11 @@ function classifySkinWalls(meshes: OrganMesh[]) {
   }
 }
 
-export async function loadSystem(base: string, manifest: Manifest, name: string, onProgress?: (f: number) => void): Promise<LoadedSystem> {
+/** `file`: another model file for the same system (the female skin). */
+export async function loadSystem(base: string, manifest: Manifest, name: string, onProgress?: (f: number) => void, file?: string): Promise<LoadedSystem> {
   const sys = manifest.systems[name];
   if (!fibreModels) { fibreModels = buildFibreModels(manifest); initClassTables(manifest.tissue_classes); }
-  const url = await pickUrl(base, sys.file);
+  const url = await pickUrl(base, file ?? sys.file);
   await loadSheets(base);
   const gltf = await loadGlb(base, url.slice(base.length), manifest, onProgress);
   const group = new THREE.Group();
@@ -417,14 +424,16 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
     const params = hair ? HAIR_PARAMS : (manifest.tissue_classes[cls] ?? manifest.tissue_classes['organ']);
     if ((cls === 'skin' || cls === 'skin_in') && !FINE_SKIN.test(organ.name)) geom = refineSkin(geom, src.matrixWorld);
     prepareGeometry(geom, src.matrixWorld, cls, organ);
-    const mat = tissueMaterial(name, cls, params, hair || organ.inhouse || eyePart ? undefined : srcMat);   // no texture tiles for hair and in-house models
+    // no texture tiles for in-house models, nor for hair, unless it is hair drawn on cards (a texture with see-through gaps)
+    const cards = !!srcMat?.map && srcMat.alphaTest > 0;
+    const mat = tissueMaterial(name, cls, hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : params, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
     const mesh = new THREE.Mesh(geom, mat) as unknown as OrganMesh;
     // keep the node transform on the object: quantized (normalized int16) positions cannot hold metres if baked into the attribute
     mesh.applyMatrix4(src.matrixWorld);
     mesh.name = zid!;
-    mesh.userData = { zid: zid!, organ, system: name, centre: organCentre(organ), half: organHalf(organ) };
+    mesh.userData = { zid: zid!, organ, system: name, centre: organCentre(organ), half: organHalf(organ), cards };
     mesh.customDepthMaterial = sectionDepthMaterial;
-    mesh.castShadow = true;
+    mesh.castShadow = !cards;                                  // a card would cast the shadow of its whole rectangle
     mesh.receiveShadow = true;
     mesh.frustumCulled = true;
     (geom as any).computeBoundsTree({ targetLeafSize: 8 });

@@ -10,7 +10,8 @@ import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { SSSPass } from './sss';
-import { loadManifest, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
+import { loadBytes, loadManifest, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
+import { MALE_ONLY, loadWarp, shape, type Sex, type Warp } from './sex';
 import { allTissueMaterials, poseUniforms, setClipPlane, setWholeClasses, sectionRemoves, patchSectionClip, sssUniforms, section } from './materials';
 import { SectionCapPass } from './section';
 import type { Manifest } from './types';
@@ -146,11 +147,36 @@ renderer.toneMappingExposure = 0.72;
 const smaa = new SMAAPass();
 // Systems drawn see-through (for bearings behind the organs being studied) are left out of the passes that read
 // solid surfaces: ambient occlusion, the subsurface mask and the section caps would otherwise treat them as walls.
-const ghosts: THREE.Object3D[] = [];
-const hideGhosts = { begin() { for (const g of ghosts) g.visible = false; }, end() { for (const g of ghosts) g.visible = true; } };
+// So is hair drawn on cards: those passes would see each card as a solid rectangle.
+const ghosts: THREE.Object3D[] = [], cards: THREE.Object3D[] = [];
+let shownCards: THREE.Object3D[] = [];
+const hideGhosts = {
+  begin() { for (const g of ghosts) g.visible = false; shownCards = cards.filter((c) => c.visible); for (const c of shownCards) c.visible = false; },
+  end() { for (const g of ghosts) g.visible = true; for (const c of shownCards) c.visible = true; },
+};
 function solidOnly(pass: { render: (...a: any[]) => void }) { const render = pass.render.bind(pass); pass.render = (...a: any[]) => { hideGhosts.begin(); try { render(...a); } finally { hideGhosts.end(); } }; }
 solidOnly(gtao); solidOnly(capPass); solidOnly(outline);   // (the outline: a see-through layer does not make what is inside it "hidden")
-sssPass.aux = hideGhosts;
+// Hair on cards must still stop the skin behind it from glowing through: after the subsurface mask is drawn without
+// the cards, the cards alone are drawn into it in black, cut out by their own textures.
+const cardMask = new Map<THREE.Texture | null, THREE.MeshBasicMaterial>();
+sssPass.aux = {
+  begin: hideGhosts.begin,
+  end() {
+    hideGhosts.end();
+    if (!shownCards.length) return;
+    const over = scene.overrideMaterial, auto = renderer.autoClear, mask = camera.layers.mask, kept: THREE.Material[] = [];
+    for (const c of shownCards as THREE.Mesh[]) {
+      const src = c.material as THREE.MeshPhysicalMaterial;
+      let m = cardMask.get(src.map);
+      if (!m) cardMask.set(src.map, m = new THREE.MeshBasicMaterial({ color: 0x000000, map: src.map, alphaTest: src.alphaTest, side: THREE.DoubleSide }));
+      kept.push(c.material as THREE.Material); c.material = m; c.layers.enable(1);
+    }
+    scene.overrideMaterial = null; renderer.autoClear = false; camera.layers.set(1);
+    renderer.render(scene, camera);
+    camera.layers.mask = mask; renderer.autoClear = auto; scene.overrideMaterial = over;
+    (shownCards as THREE.Mesh[]).forEach((c, i) => { c.material = kept[i]; });
+  },
+};
 composer.addPass(sssPass);
 composer.addPass(gtao);
 composer.addPass(capPass);
@@ -193,6 +219,10 @@ let focus: { meshes: Set<OrganMesh>; ghost: Map<string, number>; title: string; 
 /** structures taken away one at a time, most recent last */
 const removed: { name: string; meshes: OrganMesh[] }[] = [];
 let study: StudySystem | null = null;
+let sex: Sex = 'm';
+let warp: Warp | null = null;
+/** the skin of the sex that is not shown, once it has been loaded */
+const otherSkin = new Map<Sex, LoadedSystem>();
 let peel = 0;
 let showAttachments = false;   // muscle origin/insertion footprints (Z-Anatomy .ol/.or/.el/.er) are hidden until asked for
 let selected: OrganMesh | null = null;
@@ -211,6 +241,7 @@ function applyVisibility() {
   invalidate();
   ghosts.length = 0;
   const order = manifest.peel_order;
+  const eyeballsShown = !focus && (sysVisible.get('nervous') ?? false) && systems.has('nervous') && !sysOnly.has('nervous');
   for (const [name, sys] of systems) {
     const ghost = focus?.ghost.get(name);
     let op: number, vis: boolean;
@@ -221,19 +252,22 @@ function applyVisibility() {
       op = (sysOpacity.get(name) ?? 1) * peelFade;
       vis = (sysVisible.get(name) ?? false) && op > 0.002;
     }
+    if (sex === 'f' && name === 'reproductive') vis = false;   // the atlas has the male organs only
     sys.group.visible = vis;
     if (vis && op < 0.5) ghosts.push(sys.group);
     const only = focus ? undefined : sysOnly.get(name);
     for (const m of sys.meshes) {
       const organ = (m.userData.organ.role ?? 'organ') === 'organ';
       const wanted = focus ? organ && (ghost !== undefined || focus.meshes.has(m)) : only ? only.has(m.userData.zid) : showAttachments || organ;
-      m.visible = vis && !m.userData.hidden && wanted;
+      m.visible = vis && !m.userData.hidden && wanted && !(sex === 'f' && MALE_ONLY.test(m.userData.organ.name));
       const mat = m.material;
       const clear = mat.userData.clear ?? 1;                   // the cornea and lens stay see-through
       mat.transparent = op * clear < 0.999;
       mat.opacity = op * clear;
       mat.depthWrite = op * clear > 0.5;
-      m.castShadow = op > 0.5;                                // a see-through layer casts no shadow on what it surrounds
+      m.castShadow = op > 0.5 && !m.userData.cards;           // a see-through layer casts no shadow on what it surrounds
+      // the eyes that come with the skin give way to the anatomical eyeballs when the nerves are shown
+      if (m.userData.zid.startsWith('eye-surface') && eyeballsShown) m.visible = false;
     }
   }
   syncLayers();
@@ -422,8 +456,16 @@ function syncLayers() {
     r.classList.toggle('loading', !systems.has(name));
   }
   chips.hidden = !!focus;
+  for (const c of chips.querySelectorAll<HTMLButtonElement>('.chip')) c.hidden = sex === 'f' && c.dataset.name === 'reproductive';
 }
 function buildLayers(names: string[]) {
+  if (manifest.female) {
+    const seg = document.createElement('div');
+    seg.id = 'sex'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Body');
+    seg.innerHTML = '<button data-sex="m" class="on" aria-pressed="true">Male</button><button data-sex="f" aria-pressed="false">Female</button>';
+    for (const b of seg.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => setSex(b.dataset.sex as Sex);
+    chips.appendChild(seg);
+  }
   for (const l of LAYERS) {
     if (!names.includes(l.system)) continue;
     const c = document.createElement('button');
@@ -451,13 +493,53 @@ function buildLayers(names: string[]) {
 }
 
 const loading = new Map<string, Promise<void>>();
-function ensureLoaded(name: string) {
+function install(sys: LoadedSystem) {
+  systems.set(sys.name, sys);
+  for (const m of sys.meshes) { const l = byId.get(m.userData.zid); if (l) l.push(m); else byId.set(m.userData.zid, [m]); }
+  for (const m of sys.meshes) if (m.userData.cards) cards.push(m);
+  body.add(sys.group);
+}
+function uninstall(sys: LoadedSystem) {
+  systems.delete(sys.name); body.remove(sys.group);
+  const mine = new Set(sys.meshes);
+  for (const m of sys.meshes) { const l = byId.get(m.userData.zid); if (l) byId.set(m.userData.zid, l.filter((x) => !mine.has(x))); }
+  for (let i = cards.length - 1; i >= 0; i--) if (mine.has(cards[i] as OrganMesh)) cards.splice(i, 1);
+  for (let i = removed.length - 1; i >= 0; i--) if (removed[i].meshes.some((m) => mine.has(m))) removed.splice(i, 1);
+}
+/** Male or female: another skin, and everything under it carried to the other frame (see sex.ts). */
+let sexBusy = false;
+async function setSex(next: Sex) {
+  if (next === sex || sexBusy || !manifest.female) return;
+  sexBusy = true;
+  try {
+    if (next === 'f' && !warp) { say('loading the female body…'); warp = await loadWarp(manifest, (file) => loadBytes(ASSETS, file, manifest)); }
+    await Promise.all([...loading.values()].map((p) => p.catch(() => {})));
+    if (rig?.posed) { rig.reset(); $<HTMLInputElement>('heel').value = '0'; poseChanged(); }
+    if (tab === 'move' || tab === 'quiz') setTab('explore');
+    if (focus) { focus = null; }
+    select(null);
+    const old = systems.get('integumentary');
+    if (old) { uninstall(old); otherSkin.set(sex, old); }
+    sex = next;
+    for (const [name, sys] of systems) if (name !== 'integumentary') for (const m of sys.meshes) shape(m, sex === 'f' ? warp : null);
+    const skin = otherSkin.get(sex);
+    if (skin) { otherSkin.delete(sex); install(skin); }
+    else if (old || (sysVisible.get('integumentary') ?? false)) await ensureLoaded('integumentary').catch(() => {});
+    document.querySelector<HTMLElement>('#tabs [data-tab=move]')!.hidden = sex === 'f' || !rig;
+    for (const b of document.querySelectorAll<HTMLButtonElement>('#sex button')) { b.classList.toggle('on', b.dataset.sex === sex); b.setAttribute('aria-pressed', String(b.dataset.sex === sex)); }
+    renderRemoved(); applyVisibility(); renderSelection();
+    frameAll(FRONT, 400);
+    say(sex === 'f' ? 'female' : 'male');
+  } finally { sexBusy = false; }
+}
+function ensureLoaded(name: string): Promise<void> {
   if (systems.has(name) || loading.has(name)) return loading.get(name) ?? Promise.resolve();
-  const p = loadSystem(ASSETS, manifest, name, (f) => { say(`loading ${layerLabel(name).toLowerCase()} ${(f * 100).toFixed(0)}%`); })
-    .then((sys) => {
-      systems.set(name, sys);
-      for (const m of sys.meshes) { const l = byId.get(m.userData.zid); if (l) l.push(m); else byId.set(m.userData.zid, [m]); }
-      body.add(sys.group);
+  const asked = sex, femaleSkin = name === 'integumentary' && sex === 'f' && manifest.female;
+  const p: Promise<void> = loadSystem(ASSETS, manifest, name, (f) => { say(`loading ${layerLabel(name).toLowerCase()} ${(f * 100).toFixed(0)}%`); }, femaleSkin ? manifest.female!.skin : undefined)
+    .then((sys): Promise<void> | void => {
+      if (name === 'integumentary' && asked !== sex) { otherSkin.set(asked, sys); loading.delete(name); return ensureLoaded(name); }   // the other sex was chosen meanwhile
+      install(sys);
+      if (sex === 'f' && warp && name !== 'integumentary') for (const m of sys.meshes) shape(m, warp);
       rig?.apply(allMeshes());                           // a system that arrives later joins the current pose (the rig looks at all of them together)
       loading.delete(name);
       applyVisibility();
@@ -637,7 +719,7 @@ function renderSelection() {
     sel.innerHTML = `<h2>${esc(o.name)}${side ? ` <small class="muted">(${side})</small>` : ''}</h2>
       <div class="meta">${layerLabel(o.system)} · ${o.tissue}${o.optional ? ' · variant structure' : ''}</div>
       <div class="acts"><button data-act="isolate">Show alone</button><button data-act="hide">Take away</button><button data-act="zoom">Zoom to</button></div>
-      ${muscleLine(o)}${o.description ? `<div class="desc">${prose(o.description)}</div>` : ''}
+      ${sex === 'm' ? muscleLine(o) : ''}${o.description ? `<div class="desc">${prose(o.description)}</div>` : ''}
       ${[...own, ...groups].length ? `<label>Part of</label><div class="chips-wrap">${[...own, ...groups].map((g) => `<button data-ref="${esc(g.ref)}" data-label="${esc(g.label)}">${esc(g.label)} <i>${entries(g.ref).length}</i></button>`).join('')}</div>` : ''}`;
     const m = selected;
     const act = (name: string) => sel.querySelector<HTMLButtonElement>(`[data-act=${name}]`)!;
@@ -649,7 +731,8 @@ function renderSelection() {
   else if (study) {
     const s = study;
     const topics = TOPICS.filter((t) => s.topics.includes(t.key));
-    sel.innerHTML = `<div class="study"><h2>${esc(s.label)}<small>MCAT content category ${s.aamc}</small></h2><div class="desc">${esc(s.blurb)}</div>${s.gap ? `<div class="gap">${esc(s.gap)}</div>` : ''}
+    const gap = sex === 'f' && (s.key === 'reproductive' || s.key === 'endocrine') ? 'The female body here is the male atlas carried to a female frame: it has no ovaries, uterus or other female reproductive organs yet. Switch to Male to see the male ones.' : s.gap;
+    sel.innerHTML = `<div class="study"><h2>${esc(s.label)}<small>MCAT content category ${s.aamc}</small></h2><div class="desc">${esc(s.blurb)}</div>${gap ? `<div class="gap">${esc(gap)}</div>` : ''}
       <div class="acts">${topics.length ? '<button class="pri" data-act="quiz">Quiz me</button>' : ''}<button data-act="all">Whole body</button></div>
       ${topics.map((t) => `<label>${esc(t.label)}</label><div class="list">${t.items.map((it, i) => `<button data-topic="${t.key}" data-i="${i}">${esc(it.label)}</button>`).join('')}</div>`).join('')}</div>`;
     const quizBtn = sel.querySelector<HTMLButtonElement>('[data-act=quiz]'); if (quizBtn) quizBtn.onclick = () => setTab('quiz');
@@ -669,6 +752,7 @@ async function goTo(refs: string[], view?: View) {
   let meshes: OrganMesh[];
   try { meshes = await need(refs); } catch { return; }
   if (!meshes.length) return;
+  if (sex === 'f' && meshes.every((m) => m.userData.system === 'reproductive' || MALE_ONLY.test(m.userData.organ.name))) { tell('That is on the male body: switch to Male to see it'); return; }
   if (focus && !meshes.every((m) => focus!.meshes.has(m))) { focus = null; }
   if (tab !== 'explore') setTab('explore');
   for (const m of meshes) {
@@ -892,7 +976,8 @@ renderer.setAnimationLoop((t: number) => {
   const skin = systems.get('integumentary');
   capPass.bodyGate = !!skin && skin.group.visible && (sysOpacity.get('integumentary') ?? 1) > 0.5;
   // (further back the higher an arm is raised: the armpit is where the warp is hardest on the skin)
-  poseUniforms.uSink.value = poseUniforms.uPosed.value > 0.5 && capPass.bodyGate && !section.on ? 0.012 + 0.033 * (rig?.armsRaised ?? 0) : 0;
+  // At rest too, a little: the skin is a fitted surface, and a tooth or the tip of a cartilage may stand a few millimetres proud of it.
+  poseUniforms.uSink.value = !capPass.bodyGate || section.on ? 0 : poseUniforms.uPosed.value > 0.5 ? 0.012 + 0.033 * (rig?.armsRaised ?? 0) : 0.012;
   composer.render();
   updateCallout();
   // Two frames in a row drawn for a change give a real frame time, however long it is (a slow device may need
@@ -911,4 +996,4 @@ renderer.setAnimationLoop((t: number) => {
 // debugging hooks
 (window as any).anatomy = { THREE, scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate, body, get rig() { return rig; }, poseChanged, seamTest: (limit?: number) => (rig && systems.get('integumentary') ? seamTest(rig, systems.get('integumentary')!.meshes, limit) : null),
   // the study tool
-  need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, get idle() { return !loading.size && !flight; } };
+  setSex, get sex() { return sex; }, need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, get idle() { return !loading.size && !flight; } };
