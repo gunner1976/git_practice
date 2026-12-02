@@ -11,7 +11,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { SSSPass } from './sss';
 import { loadBytes, loadManifest, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
-import { MALE_ONLY, loadWarp, shape, type Sex, type Warp } from './sex';
+import { loadWarp, otherSex, shape, type Sex, type Warp } from './sex';
 import { allTissueMaterials, poseUniforms, setClipPlane, setWholeClasses, sectionRemoves, patchSectionClip, sssUniforms, section } from './materials';
 import { SectionCapPass } from './section';
 import type { Manifest } from './types';
@@ -252,14 +252,15 @@ function applyVisibility() {
       op = (sysOpacity.get(name) ?? 1) * peelFade;
       vis = (sysVisible.get(name) ?? false) && op > 0.002;
     }
-    if (sex === 'f' && name === 'reproductive') vis = false;   // the atlas has the male organs only
     sys.group.visible = vis;
     if (vis && op < 0.5) ghosts.push(sys.group);
     const only = focus ? undefined : sysOnly.get(name);
     for (const m of sys.meshes) {
       const organ = (m.userData.organ.role ?? 'organ') === 'organ';
       const wanted = focus ? organ && (ghost !== undefined || focus.meshes.has(m)) : only ? only.has(m.userData.zid) : showAttachments || organ;
-      m.visible = vis && !m.userData.hidden && wanted && !(sex === 'f' && MALE_ONLY.test(m.userData.organ.name));
+      m.visible = vis && !m.userData.hidden && wanted && !otherSex(m.userData.organ, sex);
+      // a see-through skin is its outer wall alone: with the inner one too, each patch would be blended twice, and unevenly
+      if (op < 0.5 && m.material.userData.tissue === 'skin_in') m.visible = false;
       const mat = m.material;
       const clear = mat.userData.clear ?? 1;                   // the cornea and lens stay see-through
       mat.transparent = op * clear < 0.999;
@@ -414,6 +415,7 @@ const quiz = new Quiz($('quiz'), {
   frame: (meshes, view, pad) => frameMeshes(meshes, view, pad),
   leave: () => leaveFocus(),
   onTap: (fn) => { tapAnswer = fn; },
+  sex: () => sex,
   open: () => { if (tab === 'quiz') setSheet('open'); },
 });
 let tapAnswer: ((m: OrganMesh | null) => void) | null = null;
@@ -456,7 +458,6 @@ function syncLayers() {
     r.classList.toggle('loading', !systems.has(name));
   }
   chips.hidden = !!focus;
-  for (const c of chips.querySelectorAll<HTMLButtonElement>('.chip')) c.hidden = sex === 'f' && c.dataset.name === 'reproductive';
 }
 function buildLayers(names: string[]) {
   if (manifest.female) {
@@ -527,8 +528,8 @@ async function setSex(next: Sex) {
     else if (old || (sysVisible.get('integumentary') ?? false)) await ensureLoaded('integumentary').catch(() => {});
     document.querySelector<HTMLElement>('#tabs [data-tab=move]')!.hidden = sex === 'f' || !rig;
     for (const b of document.querySelectorAll<HTMLButtonElement>('#sex button')) { b.classList.toggle('on', b.dataset.sex === sex); b.setAttribute('aria-pressed', String(b.dataset.sex === sex)); }
-    renderRemoved(); applyVisibility(); renderSelection();
-    frameAll(FRONT, 400);
+    renderRemoved(); renderOrgans(); applyVisibility(); renderSelection();
+    if (study) applyStudy(study, 400); else frameAll(FRONT, 400);
     say(sex === 'f' ? 'female' : 'male');
   } finally { sexBusy = false; }
 }
@@ -730,11 +731,11 @@ function renderSelection() {
   } else if (inOrgan) sel.innerHTML = '<p class="hint">Tap a part on the model or in the list.</p>';
   else if (study) {
     const s = study;
-    const topics = TOPICS.filter((t) => s.topics.includes(t.key));
-    const gap = sex === 'f' && (s.key === 'reproductive' || s.key === 'endocrine') ? 'The female body here is the male atlas carried to a female frame: it has no ovaries, uterus or other female reproductive organs yet. Switch to Male to see the male ones.' : s.gap;
+    const topics = TOPICS.filter((t) => s.topics.includes(t.key) && (!t.sex || t.sex === sex));
+    const gap = sex === 'f' ? s.gapFemale ?? s.gap : s.gap;
     sel.innerHTML = `<div class="study"><h2>${esc(s.label)}<small>MCAT content category ${s.aamc}</small></h2><div class="desc">${esc(s.blurb)}</div>${gap ? `<div class="gap">${esc(gap)}</div>` : ''}
       <div class="acts">${topics.length ? '<button class="pri" data-act="quiz">Quiz me</button>' : ''}<button data-act="all">Whole body</button></div>
-      ${topics.map((t) => `<label>${esc(t.label)}</label><div class="list">${t.items.map((it, i) => `<button data-topic="${t.key}" data-i="${i}">${esc(it.label)}</button>`).join('')}</div>`).join('')}</div>`;
+      ${topics.map((t) => `<label>${esc(t.label)}</label><div class="list">${t.items.map((it, i) => (!it.sex || it.sex === sex ? `<button data-topic="${t.key}" data-i="${i}">${esc(it.label)}</button>` : '')).join('')}</div>`).join('')}</div>`;
     const quizBtn = sel.querySelector<HTMLButtonElement>('[data-act=quiz]'); if (quizBtn) quizBtn.onclick = () => setTab('quiz');
     sel.querySelector<HTMLButtonElement>('[data-act=all]')!.onclick = () => { wholeBody(); };
     for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-topic]')) b.onclick = () => { const it = TOPICS.find((t) => t.key === b.dataset.topic)!.items[+b.dataset.i!]; goTo(it.refs, it.view); };
@@ -752,7 +753,7 @@ async function goTo(refs: string[], view?: View) {
   let meshes: OrganMesh[];
   try { meshes = await need(refs); } catch { return; }
   if (!meshes.length) return;
-  if (sex === 'f' && meshes.every((m) => m.userData.system === 'reproductive' || MALE_ONLY.test(m.userData.organ.name))) { tell('That is on the male body: switch to Male to see it'); return; }
+  if (meshes.every((m) => otherSex(m.userData.organ, sex))) { tell(`That is on the ${sex === 'f' ? 'male' : 'female'} body: switch to ${sex === 'f' ? 'Male' : 'Female'} to see it`); return; }
   if (focus && !meshes.every((m) => focus!.meshes.has(m))) { focus = null; }
   if (tab !== 'explore') setTab('explore');
   for (const m of meshes) {
@@ -765,6 +766,10 @@ async function goTo(refs: string[], view?: View) {
   select(meshes[0], undefined, meshes);
   setSheet('peek');
   frameMeshes(meshes, view, -1);
+}
+function renderOrgans() {
+  $('organs').innerHTML = ORGANS.map((o, i) => (!o.sex || o.sex === sex ? `<button data-i="${i}">${esc(o.label)}</button>` : '')).join('');
+  for (const b of $('organs').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => { const o = ORGANS[+b.dataset.i!]; openGroup(o.label, o.refs, o.view); };
 }
 function wholeBody() {
   study = null; sysOnly.clear(); if (focus) { focus = null; }
@@ -803,7 +808,7 @@ interface Found { label: string; sub: string; key: string; go: () => void; rank:
 const searchIndex: Found[] = [];
 function buildSearch() {
   for (const s of STUDY) searchIndex.push({ label: s.label, sub: 'MCAT system', key: s.label.toLowerCase(), rank: 0, go: () => applyStudy(s) });
-  for (const o of ORGANS) searchIndex.push({ label: o.label, sub: 'organ', key: o.label.toLowerCase(), rank: 0, go: () => openGroup(o.label, o.refs, o.view) });
+  for (const o of ORGANS) searchIndex.push({ label: o.label, sub: 'organ', key: o.label.toLowerCase(), rank: 0, go: () => (o.sex && o.sex !== sex ? setSex(o.sex).then(() => openGroup(o.label, o.refs, o.view)) : openGroup(o.label, o.refs, o.view)) });
   for (const [alias, names] of Object.entries(ALIASES)) searchIndex.push({ label: alias, sub: names.length === 1 ? names[0] : `${names.length} structures`, key: alias.toLowerCase(), rank: 1, go: () => goTo(names) });
   for (const [name, list] of byName) searchIndex.push({ label: name, sub: layerLabel(list[0].system), key: name.toLowerCase(), rank: 2, go: () => goTo([name]) });
   for (const [parent, list] of byParent) {
@@ -914,8 +919,7 @@ async function boot() {
   buildSearch();
   $('study').innerHTML = STUDY.map((s) => `<button data-key="${s.key}">${esc(s.label)}<small>MCAT ${s.aamc}</small></button>`).join('');
   for (const b of $('study').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => applyStudy(STUDY.find((s) => s.key === b.dataset.key)!);
-  $('organs').innerHTML = ORGANS.map((o, i) => `<button data-i="${i}">${esc(o.label)}</button>`).join('');
-  for (const b of $('organs').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => { const o = ORGANS[+b.dataset.i!]; openGroup(o.label, o.refs, o.view); };
+  renderOrgans();
   $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>Kidneys and white matter · in-house models' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
   renderRemoved(); renderSelection(); layout();
   const s = studyFromHash();

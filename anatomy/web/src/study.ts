@@ -51,6 +51,8 @@ export interface StudySystem {
   topics: string[];
   /** said once, plainly, where the model cannot show what the MCAT asks */
   gap?: string;
+  /** the same, for the female body, where it differs */
+  gapFemale?: string;
 }
 
 export const STUDY: StudySystem[] = [
@@ -63,9 +65,10 @@ export const STUDY: StudySystem[] = [
     key: 'endocrine', label: 'Endocrine system', aamc: '3A',
     blurb: 'Glands that signal through the blood. Know each gland, its hormones, what they act on, and the feedback loops through the hypothalamus and pituitary.',
     layers: { endocrine: 1, integumentary: GHOST },
-    only: { nervous: ['Hypothalamus'], digestive: ['Pancreas+'], reproductive: ['Testis'], lymphatic: ['Thymus.g'] },
+    only: { nervous: ['Hypothalamus'], digestive: ['Pancreas+'], reproductive: ['Testis', 'Ovary'], lymphatic: ['Thymus.g'] },
     topics: ['endocrine'],
-    gap: 'The model is male: there are no ovaries.',
+    gap: 'The ovaries are on the female body: switch to Female to see them.',
+    gapFemale: 'The ovaries are modelled in-house: their shape and place are approximate. The testes are on the male body.',
   },
   {
     key: 'respiratory', label: 'Respiratory system', aamc: '3B',
@@ -105,9 +108,10 @@ export const STUDY: StudySystem[] = [
   },
   {
     key: 'reproductive', label: 'Reproductive system', aamc: '3B',
-    blurb: 'Gonads, ducts and glands. Know the path of sperm, what each gland adds to semen, and the hormonal control of gamete production.',
-    layers: { reproductive: 1, integumentary: GHOST }, only: { urinary: ['Urinary bladder', 'Urethra'] }, topics: ['reproductive'],
-    gap: 'The model is male only: female anatomy is not in it.',
+    blurb: 'Gonads, ducts and glands. Know the path of sperm and what each gland adds to semen; the path of the egg from ovary to uterus; and the hormonal control of both (GnRH, FSH, LH, and the menstrual cycle).',
+    layers: { reproductive: 1, integumentary: GHOST }, only: { urinary: ['Urinary bladder', 'Urethra', 'Female urethra'] }, topics: ['reproductive', 'reproductivef'],
+    gap: 'This is the male body. Switch to Female for the ovaries, uterine tubes, uterus and vagina.',
+    gapFemale: 'The female organs are in-house models, drawn from the textbook arrangement: their shapes and places are approximate. Switch to Male for the male organs.',
   },
   {
     key: 'muscular', label: 'Muscular system', aamc: '3B',
@@ -128,7 +132,8 @@ export const STUDY: StudySystem[] = [
 ];
 
 /** organs worth opening on their own, for the Explore page */
-export const ORGANS: { label: string; refs: string[]; view?: View }[] = [
+export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | 'f' }[] = [
+  { label: 'Uterus and ovaries', refs: ['Female internal genitalia.g'], view: FRONT, sex: 'f' },
   { label: 'Heart', refs: ['Heart.g', 'Arteries of heart.g', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Coronary sinus'], view: FRONT },
   { label: 'Brain', refs: ['Brain.g'], view: LEFT },
   { label: 'Lungs and airway', refs: ['Respiratory system.g'], view: FRONT },
@@ -152,10 +157,14 @@ export interface QuizItem {
   view?: View;
   /** cannot be reached by a tap in the whole scene: never asked as "tap it" */
   inside?: boolean;
+  /** on one body only */
+  sex?: 'm' | 'f';
 }
 export interface QuizTopic {
   key: string;
   label: string;
+  /** a topic of one body only */
+  sex?: 'm' | 'f';
   /** what is on screen for the whole topic, besides the items themselves */
   scene: string[];
   /** systems drawn see-through for bearings */
@@ -301,7 +310,7 @@ export const TOPICS: QuizTopic[] = [
   },
   {
     key: 'endocrine', label: 'Endocrine glands', view: FRONT, ghost: ['integumentary'],
-    scene: ['Endocrine glands.g', 'Hypothalamus', 'Pancreas+', 'Testis', 'Thymus.g'],
+    scene: ['Endocrine glands.g', 'Hypothalamus', 'Pancreas+', 'Testis', 'Ovary', 'Thymus.g'],
     items: [
       { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'Part of the brain that controls the pituitary. It sends releasing hormones to the front lobe through portal vessels, and makes the ADH and oxytocin that the back lobe releases.', view: [0.8, 0.1, 0.6] },
       { label: 'Anterior pituitary', refs: ['Adenohypophysis'], fact: 'Makes and releases FSH, LH, ACTH, TSH, prolactin, endorphins and growth hormone when told to by releasing hormones from above.', view: [0.8, 0.1, 0.6], inside: true },
@@ -311,7 +320,8 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Parathyroid glands', refs: ['Superior parathyroid gland', 'Inferior parathyroid gland'], fact: 'Four small glands that release PTH, which raises blood calcium: bone is broken down, the kidney keeps calcium and activates vitamin D.', view: BACK, inside: true },
       { label: 'Adrenal glands', refs: ['Suprarenal gland'], fact: 'One on top of each kidney. The cortex makes cortisol, aldosterone and sex hormones (steroids); the medulla makes epinephrine and norepinephrine.' },
       { label: 'Pancreas', refs: ['Pancreas+'], fact: 'Its islets release insulin (beta cells) to lower blood glucose, glucagon (alpha cells) to raise it, and somatostatin (delta cells). The rest of the organ makes digestive enzymes.' },
-      { label: 'Testes', refs: ['Testis'], fact: 'Make testosterone (Leydig cells, under LH) and sperm (seminiferous tubules, supported by Sertoli cells under FSH).' },
+      { label: 'Ovaries', refs: ['Ovary'], sex: 'f', fact: 'Make oestrogen (the follicle, under FSH) and progesterone (the corpus luteum, after the LH surge), and release an egg each cycle.' },
+      { label: 'Testes', refs: ['Testis'], sex: 'm', fact: 'Make testosterone (Leydig cells, under LH) and sperm (seminiferous tubules, supported by Sertoli cells under FSH).' },
       { label: 'Thymus', refs: ['Thymus.g'], fact: 'Where T cells mature and are selected. It is largest in childhood and shrinks after puberty.' },
     ],
   },
@@ -347,7 +357,7 @@ export const TOPICS: QuizTopic[] = [
     ],
   },
   {
-    key: 'reproductive', label: 'Reproductive system (male)', view: [0.85, 0.05, 0.55], ghost: ['integumentary'],
+    key: 'reproductive', label: 'Reproductive system (male)', sex: 'm', view: [0.85, 0.05, 0.55], ghost: ['integumentary'],
     scene: ['Genital systems.g', 'Urinary bladder', 'Urethra'],
     items: [
       { label: 'Testis', refs: ['Testis'], fact: 'Where sperm are made, in the seminiferous tubules, and where testosterone is made. It hangs outside the body because sperm form best a few degrees below body temperature.' },
@@ -358,6 +368,22 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Ejaculatory duct', refs: ['Ejaculatory duct'], fact: 'The short duct through the prostate where the vas deferens and the seminal vesicle join before the urethra.', hide: ['Prostate'], view: [0.4, 0.2, -0.9], inside: true },
       { label: 'Urethra', refs: ['Urethra'], fact: 'In the male, the shared final passage for urine and semen.', hide: ['Prostate', 'Corpus spongiosum of penis', 'Glans penis'], inside: true },
       { label: 'Erectile tissue (corpora cavernosa)', refs: ['Corpus cavernosum of penis'], fact: 'Spongy tissue that fills with blood under parasympathetic control to produce an erection.' },
+    ],
+  },
+  {
+    key: 'reproductivef', label: 'Reproductive system (female)', sex: 'f', view: [0.35, 0.15, 1], ghost: ['integumentary'],
+    scene: ['Female genital system.g', 'Urinary bladder', 'Female urethra'],
+    items: [
+      { label: 'Ovary', refs: ['Ovary'], sex: 'f', fact: 'The female gonad. Follicles mature here under FSH and one releases its egg after the LH surge; it makes oestrogen, and after ovulation the corpus luteum makes progesterone.' },
+      { label: 'Uterine (fallopian) tube', refs: ['Uterine tube'], sex: 'f', fact: 'Carries the egg towards the womb by cilia and smooth muscle. Fertilization normally happens here, in its wide outer part.' },
+      { label: 'Fimbriae', refs: ['Fimbriae of uterine tube'], sex: 'f', fact: 'Finger-like fringes that sweep the released egg into the tube. They are not attached to the gonad: the egg crosses a small gap of the abdominal cavity.', inside: true },
+      { label: 'Uterus', refs: ['Uterus'], sex: 'f', fact: 'A muscular, pear-shaped organ in which the embryo implants and the fetus grows. Its smooth muscle contracts in labour under oxytocin, in a positive feedback loop.' },
+      { label: 'Endometrium', refs: ['Endometrium'], sex: 'f', fact: 'The inner lining of the womb. It thickens under oestrogen, is maintained by progesterone, and is shed as menstruation when progesterone falls.', hide: ['Uterus'], inside: true },
+      { label: 'Cervix', refs: ['Cervix of uterus'], sex: 'f', fact: 'The narrow neck at the lower end of the womb, opening into the birth canal. It dilates in labour.', hide: ['Vagina'], view: [0.9, 0.1, -0.5], inside: true },
+      { label: 'Vagina', refs: ['Vagina'], sex: 'f', fact: 'The muscular canal that receives sperm and through which the baby is born. Its acidity is why semen is alkaline.', view: [0.9, 0.05, -0.5] },
+      { label: 'Mammary gland', refs: ['Mammary gland'], sex: 'f', fact: 'Makes milk under prolactin and ejects it under oxytocin; suckling raises both.', view: FRONT },
+      { label: 'Female urethra', refs: ['Female urethra'], sex: 'f', fact: 'A short tube that carries urine only, opening in front of the birth canal. In the male the corresponding tube is long and also carries semen.', hide: ['Vagina'], view: [0.9, 0, 0.45], inside: true },
+      { label: 'Urinary bladder', refs: ['Urinary bladder'], fact: 'Stores urine. In the female pelvis it lies in front of and below the womb, which rests on its dome.' },
     ],
   },
   {
@@ -420,6 +446,11 @@ export const TOPICS: QuizTopic[] = [
 
 /** other names people search by: what they type → what the model calls it */
 export const ALIASES: Record<string, string[]> = {
+  'Fallopian tube': ['Uterine tube'],
+  'Oviduct': ['Uterine tube'],
+  'Womb': ['Uterus'],
+  'Breast': ['Mammary gland'],
+  'Cervix': ['Cervix of uterus'],
   'Mitral valve': ['Posterior leaflet of left atrioventricular valve'],
   'Bicuspid valve': ['Posterior leaflet of left atrioventricular valve'],
   'Tricuspid valve': ['Septal leaflet of right atrioventricular valve', 'Inferior leaflet of right atrioventricular valve'],

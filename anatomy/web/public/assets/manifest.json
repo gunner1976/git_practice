@@ -21305,8 +21305,8 @@
    "order": 7,
    "budget": 40000,
    "source": "VisceralSystem100.fbx",
-   "meshes": 8,
-   "tris": 19428,
+   "meshes": 9,
+   "tris": 19688,
    "bytes": 6990944,
    "excluded": [
     {
@@ -21772,8 +21772,8 @@
    "order": 9,
    "budget": 40000,
    "source": "VisceralSystem100.fbx",
-   "meshes": 14,
-   "tris": 19523,
+   "meshes": 28,
+   "tris": 36963,
    "bytes": 7161476,
    "excluded": [],
    "landmarks": [
@@ -155742,6 +155742,224 @@
    },
    "tris": 28
   },
+  "hairs-of-head": {
+   "id": "hairs-of-head",
+   "name": "Hairs of head",
+   "source_name": "Hairs of head",
+   "side": null,
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Hairs.g"
+   ],
+   "tissue": "hair",
+   "tissues": [
+    "hair"
+   ],
+   "source_material": "Black",
+   "optional": false,
+   "tris_source": 16563,
+   "description": null,
+   "bbox": {
+    "min": [
+     -0.0965,
+     -0.1068,
+     1.5235
+    ],
+    "max": [
+     0.0901,
+     0.1113,
+     1.7229
+    ]
+   },
+   "tris": 3344
+  },
+  "hairs-of-eyebrow-r": {
+   "id": "hairs-of-eyebrow-r",
+   "name": "Hairs of eyebrow",
+   "source_name": "Hairs of eyebrow.r",
+   "side": "r",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Hairs.g"
+   ],
+   "tissue": "hair",
+   "tissues": [
+    "hair"
+   ],
+   "source_material": "Black",
+   "optional": false,
+   "tris_source": 794,
+   "description": null,
+   "bbox": {
+    "min": [
+     -0.0597,
+     -0.0934,
+     1.6052
+    ],
+    "max": [
+     -0.0093,
+     -0.0698,
+     1.6158
+    ]
+   },
+   "tris": 96
+  },
+  "hairs-of-eyebrow-l": {
+   "id": "hairs-of-eyebrow-l",
+   "name": "Hairs of eyebrow",
+   "source_name": "Hairs of eyebrow.l",
+   "side": "l",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Hairs.g"
+   ],
+   "tissue": "hair",
+   "tissues": [
+    "hair"
+   ],
+   "source_material": "Black",
+   "optional": false,
+   "tris_source": 794,
+   "description": null,
+   "bbox": {
+    "min": [
+     0.0088,
+     -0.0938,
+     1.6068
+    ],
+    "max": [
+     0.0567,
+     -0.0684,
+     1.616
+    ]
+   },
+   "tris": 96
+  },
+  "eyelashes-r": {
+   "id": "eyelashes-r",
+   "name": "Eyelashes",
+   "source_name": "Eyelashes.r",
+   "side": "r",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Hairs.g"
+   ],
+   "tissue": "hair",
+   "tissues": [
+    "hair"
+   ],
+   "source_material": "Black",
+   "optional": false,
+   "tris_source": 600,
+   "description": "An eyelash (also called lash) (Latin: Cilia) is one of the hairs that grows at the edge of the eyelids. It grows in one layer on the edge of the upper and lower eyelids. Eyelashes protect the eye from debris, dust and small particles and perform some of the same functions as whiskers do on a cat or a mouse in the sense that they are sensitive to being touched, thus providing a warning that an object (such as an insect) is near the eye (which then closes reflexively). The Ancient Greek word for eyelash is \u03b2\u03bb\u03ad\u03c6\u03b1\u03c1\u03bf\u03bd (transliterated as blepharon), which is seen as a root in biological terms like Blephara. == Structure == === Development === The eyelashes of the human embryo develop from the ectoderm between the 22nd and 26th week of pregnancy. Natural eyelashes do not grow beyond a certain length, and fall off by themselves without any need for trimming. Eyelashes take about seven to eight weeks to grow back if pulled out, but constant pulling may lead to permanent damage. Their color may differ from that of the hair, although they tend to be dark on someone with dark hair and lighter on someone with light hair. Eyelash hair is not androgenic and is therefore not affected by puberty. === Glands === The follicles of eyelashes are associated with a number of glands known as the glands of Zeis and the glands of Moll. == Clinical significance == There are a number of diseases or disorders involving the eyelashes: Madarosis is the loss of eyelashes. Blepharitis is the irritation of the lid margin, where eyelashes join the eyelid. The eyelids are red and itching, the skin often becomes flaky, and the eyelashes may fall out. Distichiasis is the abnormal growth of lashes from certain areas of the eyelid. Trichiasis refers to ingrown eyelashes. Eyelashes may become infested with parasitic crab louse. An external hordeolum, or stye, is a purulent inflammation of infected eyelash follicles and surrounding sebaceous (Gland of Zeis) and apocrine (Moll's gland) glands of the lid margin. Trichotillomania is a disorder that urges the sufferer to pull out scalp hair, eyelashes, etc. Demodex folliculorum (or the demodicid) is a small mite that lives harmlessly in eyelash and other hair follicles, and about 20% of people have these mites living on them. Occasionally they may cause blepharitis.Eyelash and eyebrow transplant surgeries may help to reconstruct or thicken lashes or eyebrow hair. == Society and culture == === Cosmetics === Long eyelashes are considered a sign of beauty in many cultures. Accordingly, some women seek to enhance their eyelash length artificially, using eyelash extensions. On the other hand, Hadza women are known to trim their own eyelashes.Kohl, a black putty (usually antimony sulfide or lead sulfide), has been worn as far back as the Bronze Age to darken the edge of the eyelid (just at the bottom of the eyelashes). In Ancient Egypt, it was used as well by the wealthy and the royal to beautify their eyes. Modern eye makeup includes mascara, eyeliner, eye putty, and eye shadow to emphasize the eyes. The twentieth century saw the beginning of convincing false eyelashes, popular in the 1960s. There are also different tools that can be used on the lashes such as eyelash curler or mascara shield (also named mascara guard or eye makeup helper). Permanent eyelash tints and eyelash extensions have also become popular procedures, even in fairly basic salons. It is also possible to get eyelash transplants, which are similar in nature to hair transplantation often done on the head. Since the hair is transplanted from the hair on the head, the new eyelashes will continue to grow like head hair and will need to be trimmed regularly. Latisse was introduced in the first quarter of 2009 by Allergan as the first drug to receive FDA approval for eyelash growth. Latisse is a solution of bimatoprost, the active component of the glaucoma medication Lumigan. According to Allergan, noticeable eyelash growth occurs within 16 weeks. Growth is reported to occur primarily on the upper eyelashes. In addition, the past decade has seen the rapid increase in the development of eyelash conditioners. These conditioners are designed to increase the health and length of lashes. Many utilize seed extract, minerals, and other chemicals to achieve these results. Cosmetic companies have recently relied on scientific research of prostaglandins and the Wnt/b-catenin signaling pathways to develop eyelash products. Although bimatoprost is effective in promoting increased growth of healthy eyelashes and adnexal hairs, its effectiveness in patients with eyelash alopecia areata is debatable. Some cosmetic brands have begun using Peptides in their formulation rather than prostaglandins because of regulatory rules in places like Canada and California. == In other animals == Lashes, being hair, are found in mammals. Camels' lashes are remarkably long and thick. Horses and cows feature eyelashes as well. Inherited eyelash problems are common in some breeds of dogs as well as horses. Eyelashes are an uncommon but not unknown feature in birds. Hornbills have prominent eyelashes (vestigial feathers with no barbs), as do ostriches. Amongst the reptiles, only Eyelash vipers show a set of modified scales over the eyes which look much like eyelashes. https://en.wikipedia.org/wiki/Eyelash",
+   "bbox": {
+    "min": [
+     -0.05,
+     -0.0919,
+     1.5935
+    ],
+    "max": [
+     -0.0171,
+     -0.0842,
+     1.6075
+    ]
+   },
+   "tris": 184
+  },
+  "eyelashes-l": {
+   "id": "eyelashes-l",
+   "name": "Eyelashes",
+   "source_name": "Eyelashes.l",
+   "side": "l",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Hairs.g"
+   ],
+   "tissue": "hair",
+   "tissues": [
+    "hair"
+   ],
+   "source_material": "Black",
+   "optional": false,
+   "tris_source": 600,
+   "description": "An eyelash (also called lash) (Latin: Cilia) is one of the hairs that grows at the edge of the eyelids. It grows in one layer on the edge of the upper and lower eyelids. Eyelashes protect the eye from debris, dust and small particles and perform some of the same functions as whiskers do on a cat or a mouse in the sense that they are sensitive to being touched, thus providing a warning that an object (such as an insect) is near the eye (which then closes reflexively). The Ancient Greek word for eyelash is \u03b2\u03bb\u03ad\u03c6\u03b1\u03c1\u03bf\u03bd (transliterated as blepharon), which is seen as a root in biological terms like Blephara. == Structure == === Development === The eyelashes of the human embryo develop from the ectoderm between the 22nd and 26th week of pregnancy. Natural eyelashes do not grow beyond a certain length, and fall off by themselves without any need for trimming. Eyelashes take about seven to eight weeks to grow back if pulled out, but constant pulling may lead to permanent damage. Their color may differ from that of the hair, although they tend to be dark on someone with dark hair and lighter on someone with light hair. Eyelash hair is not androgenic and is therefore not affected by puberty. === Glands === The follicles of eyelashes are associated with a number of glands known as the glands of Zeis and the glands of Moll. == Clinical significance == There are a number of diseases or disorders involving the eyelashes: Madarosis is the loss of eyelashes. Blepharitis is the irritation of the lid margin, where eyelashes join the eyelid. The eyelids are red and itching, the skin often becomes flaky, and the eyelashes may fall out. Distichiasis is the abnormal growth of lashes from certain areas of the eyelid. Trichiasis refers to ingrown eyelashes. Eyelashes may become infested with parasitic crab louse. An external hordeolum, or stye, is a purulent inflammation of infected eyelash follicles and surrounding sebaceous (Gland of Zeis) and apocrine (Moll's gland) glands of the lid margin. Trichotillomania is a disorder that urges the sufferer to pull out scalp hair, eyelashes, etc. Demodex folliculorum (or the demodicid) is a small mite that lives harmlessly in eyelash and other hair follicles, and about 20% of people have these mites living on them. Occasionally they may cause blepharitis.Eyelash and eyebrow transplant surgeries may help to reconstruct or thicken lashes or eyebrow hair. == Society and culture == === Cosmetics === Long eyelashes are considered a sign of beauty in many cultures. Accordingly, some women seek to enhance their eyelash length artificially, using eyelash extensions. On the other hand, Hadza women are known to trim their own eyelashes.Kohl, a black putty (usually antimony sulfide or lead sulfide), has been worn as far back as the Bronze Age to darken the edge of the eyelid (just at the bottom of the eyelashes). In Ancient Egypt, it was used as well by the wealthy and the royal to beautify their eyes. Modern eye makeup includes mascara, eyeliner, eye putty, and eye shadow to emphasize the eyes. The twentieth century saw the beginning of convincing false eyelashes, popular in the 1960s. There are also different tools that can be used on the lashes such as eyelash curler or mascara shield (also named mascara guard or eye makeup helper). Permanent eyelash tints and eyelash extensions have also become popular procedures, even in fairly basic salons. It is also possible to get eyelash transplants, which are similar in nature to hair transplantation often done on the head. Since the hair is transplanted from the hair on the head, the new eyelashes will continue to grow like head hair and will need to be trimmed regularly. Latisse was introduced in the first quarter of 2009 by Allergan as the first drug to receive FDA approval for eyelash growth. Latisse is a solution of bimatoprost, the active component of the glaucoma medication Lumigan. According to Allergan, noticeable eyelash growth occurs within 16 weeks. Growth is reported to occur primarily on the upper eyelashes. In addition, the past decade has seen the rapid increase in the development of eyelash conditioners. These conditioners are designed to increase the health and length of lashes. Many utilize seed extract, minerals, and other chemicals to achieve these results. Cosmetic companies have recently relied on scientific research of prostaglandins and the Wnt/b-catenin signaling pathways to develop eyelash products. Although bimatoprost is effective in promoting increased growth of healthy eyelashes and adnexal hairs, its effectiveness in patients with eyelash alopecia areata is debatable. Some cosmetic brands have begun using Peptides in their formulation rather than prostaglandins because of regulatory rules in places like Canada and California. == In other animals == Lashes, being hair, are found in mammals. Camels' lashes are remarkably long and thick. Horses and cows feature eyelashes as well. Inherited eyelash problems are common in some breeds of dogs as well as horses. Eyelashes are an uncommon but not unknown feature in birds. Hornbills have prominent eyelashes (vestigial feathers with no barbs), as do ostriches. Amongst the reptiles, only Eyelash vipers show a set of modified scales over the eyes which look much like eyelashes. https://en.wikipedia.org/wiki/Eyelash",
+   "bbox": {
+    "min": [
+     0.0164,
+     -0.0927,
+     1.5945
+    ],
+    "max": [
+     0.0452,
+     -0.0867,
+     1.6078
+    ]
+   },
+   "tris": 184
+  },
+  "eye-surface-r": {
+   "id": "eye-surface-r",
+   "name": "Eye",
+   "source_name": "MakeHuman eyes",
+   "side": "r",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Regions of head.g"
+   ],
+   "tissue": "eye",
+   "source_material": "eye",
+   "optional": false,
+   "tris_source": 1020,
+   "description": "The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.",
+   "bbox": {
+    "min": [
+     -0.0489,
+     -0.0903,
+     1.5859
+    ],
+    "max": [
+     -0.015,
+     -0.0736,
+     1.6159
+    ]
+   },
+   "tris": 1020
+  },
+  "eye-surface-l": {
+   "id": "eye-surface-l",
+   "name": "Eye",
+   "source_name": "MakeHuman eyes",
+   "side": "l",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Regions of head.g"
+   ],
+   "tissue": "eye",
+   "source_material": "eye",
+   "optional": false,
+   "tris_source": 1020,
+   "description": "The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.",
+   "bbox": {
+    "min": [
+     0.0111,
+     -0.0925,
+     1.5875
+    ],
+    "max": [
+     0.0417,
+     -0.0761,
+     1.6167
+    ]
+   },
+   "tris": 1020
+  },
   "kidney-l": {
    "id": "kidney-l",
    "name": "Kidney",
@@ -156148,6 +156366,549 @@
    "tris": 1767,
    "inhouse": true
   },
+  "vagina": {
+   "id": "vagina",
+   "name": "Vagina",
+   "source_name": "Vagina (in-house)",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 1968,
+   "description": "The muscular canal from the cervix to the outside: it receives sperm and is the birth canal. Its acidity is the reason semen is alkaline. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     -0.0153,
+     0.0106,
+     0.7973
+    ],
+    "max": [
+     0.0153,
+     0.0573,
+     0.8738
+    ]
+   },
+   "tris": 1968,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "cervix-of-uterus": {
+   "id": "cervix-of-uterus",
+   "name": "Cervix of uterus",
+   "source_name": "Cervix of uterus (in-house)",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Uterus.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 1584,
+   "description": "The narrow lower neck of the uterus, opening into the vagina. Its mucus changes through the cycle, and it widens (dilates) in labour. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     -0.0125,
+     0.0298,
+     0.8594
+    ],
+    "max": [
+     0.0125,
+     0.0567,
+     0.8946
+    ]
+   },
+   "tris": 1584,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "uterus": {
+   "id": "uterus",
+   "name": "Uterus",
+   "source_name": "Uterus (in-house)",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Uterus.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 2352,
+   "description": "The womb: a hollow, pear-shaped organ of smooth muscle (the myometrium) in the pelvis, between the bladder and the rectum. A fertilized egg implants in its lining and the fetus develops here; in labour, oxytocin makes its muscle contract. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     -0.0264,
+     -0.0126,
+     0.8852
+    ],
+    "max": [
+     0.0264,
+     0.0437,
+     0.9333
+    ]
+   },
+   "tris": 2352,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "endometrium": {
+   "id": "endometrium",
+   "name": "Endometrium",
+   "source_name": "Endometrium (in-house)",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Uterus.g",
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 1584,
+   "description": "The lining of the uterus. Oestrogen makes it thicken in the first half of the menstrual cycle and progesterone from the corpus luteum maintains it; if no embryo implants, progesterone falls and the lining is shed as menstruation. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     -0.0164,
+     -0.007,
+     0.8936
+    ],
+    "max": [
+     0.0164,
+     0.0351,
+     0.9253
+    ]
+   },
+   "tris": 1584,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "ovary-l": {
+   "id": "ovary-l",
+   "name": "Ovary",
+   "source_name": "Ovary.l (in-house)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "gland",
+   "tissues": [
+    "gland"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 952,
+   "description": "The female gonad. It holds the follicles in which eggs mature, and releases one at ovulation after the surge of LH; it makes oestrogen (the follicle, under FSH) and progesterone (the corpus luteum). Eggs are arrested in prophase I from before birth and in metaphase II from ovulation until fertilization. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     0.0378,
+     0.0244,
+     0.8936
+    ],
+    "max": [
+     0.0551,
+     0.0376,
+     0.9269
+    ]
+   },
+   "tris": 952,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "uterine-tube-l": {
+   "id": "uterine-tube-l",
+   "name": "Uterine tube",
+   "source_name": "Uterine tube.l (in-house)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 1176,
+   "description": "The fallopian tube (oviduct): carries the egg from the ovary to the uterus, moved by cilia and smooth muscle. Fertilization normally happens in its wide outer part, the ampulla. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     0.0201,
+     0.0024,
+     0.8994
+    ],
+    "max": [
+     0.064,
+     0.0527,
+     0.9315
+    ]
+   },
+   "tris": 1176,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "fimbriae-of-uterine-tube-l": {
+   "id": "fimbriae-of-uterine-tube-l",
+   "name": "Fimbriae of uterine tube",
+   "source_name": "Fimbriae of uterine tube.l (in-house)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 432,
+   "description": "The fringe of finger-like processes at the open end of the uterine tube. They sweep over the ovary at ovulation and draw the released egg into the tube: the tube is not joined to the ovary. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     0.0385,
+     0.0364,
+     0.8873
+    ],
+    "max": [
+     0.0574,
+     0.0592,
+     0.9061
+    ]
+   },
+   "tris": 432,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "ligament-of-ovary-l": {
+   "id": "ligament-of-ovary-l",
+   "name": "Ligament of ovary",
+   "source_name": "Ligament of ovary.l (in-house)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 208,
+   "description": "A cord of fibrous tissue that ties the ovary to the side of the uterus, just below the uterine tube. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     0.021,
+     0.0087,
+     0.912
+    ],
+    "max": [
+     0.0421,
+     0.0281,
+     0.9182
+    ]
+   },
+   "tris": 208,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "ovary-r": {
+   "id": "ovary-r",
+   "name": "Ovary",
+   "source_name": "Ovary.r (in-house)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "gland",
+   "tissues": [
+    "gland"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 952,
+   "description": "The female gonad. It holds the follicles in which eggs mature, and releases one at ovulation after the surge of LH; it makes oestrogen (the follicle, under FSH) and progesterone (the corpus luteum). Eggs are arrested in prophase I from before birth and in metaphase II from ovulation until fertilization. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     -0.0542,
+     0.0244,
+     0.8936
+    ],
+    "max": [
+     -0.0369,
+     0.0376,
+     0.9269
+    ]
+   },
+   "tris": 952,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "uterine-tube-r": {
+   "id": "uterine-tube-r",
+   "name": "Uterine tube",
+   "source_name": "Uterine tube.r (in-house)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "organ",
+   "tissues": [
+    "organ"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 1176,
+   "description": "The fallopian tube (oviduct): carries the egg from the ovary to the uterus, moved by cilia and smooth muscle. Fertilization normally happens in its wide outer part, the ampulla. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     -0.064,
+     0.0024,
+     0.8994
+    ],
+    "max": [
+     -0.0201,
+     0.0527,
+     0.9315
+    ]
+   },
+   "tris": 1176,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "fimbriae-of-uterine-tube-r": {
+   "id": "fimbriae-of-uterine-tube-r",
+   "name": "Fimbriae of uterine tube",
+   "source_name": "Fimbriae of uterine tube.r (in-house)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 432,
+   "description": "The fringe of finger-like processes at the open end of the uterine tube. They sweep over the ovary at ovulation and draw the released egg into the tube: the tube is not joined to the ovary. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     -0.0568,
+     0.0374,
+     0.8873
+    ],
+    "max": [
+     -0.0378,
+     0.0607,
+     0.9061
+    ]
+   },
+   "tris": 432,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "ligament-of-ovary-r": {
+   "id": "ligament-of-ovary-r",
+   "name": "Ligament of ovary",
+   "source_name": "Ligament of ovary.r (in-house)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Female internal genitalia.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 208,
+   "description": "A cord of fibrous tissue that ties the ovary to the side of the uterus, just below the uterine tube. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     -0.0421,
+     0.0087,
+     0.912
+    ],
+    "max": [
+     -0.021,
+     0.0281,
+     0.9182
+    ]
+   },
+   "tris": 208,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "female-urethra": {
+   "id": "female-urethra",
+   "name": "Female urethra",
+   "source_name": "Female urethra (in-house)",
+   "side": null,
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Urinary system.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 260,
+   "description": "The tube from the bladder to the outside. In the female it is short (about 4 cm) and carries urine only, opening in front of the vagina; its shortness is why urinary infections are commoner in women. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     -0.003,
+     0.0002,
+     0.8021
+    ],
+    "max": [
+     0.003,
+     0.0072,
+     0.8323
+    ]
+   },
+   "tris": 260,
+   "inhouse": true,
+   "sex": "f"
+  },
+  "mammary-gland-l": {
+   "id": "mammary-gland-l",
+   "name": "Mammary gland",
+   "source_name": "Mammary gland.l (in-house)",
+   "side": "l",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Breast.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "gland",
+   "tissues": [
+    "gland"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 2208,
+   "description": "The milk-producing gland of the breast: lobes of glandular tissue drained by ducts that open at the nipple, set in fat. Prolactin drives milk production and oxytocin its ejection; both rise with suckling. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     0.0664,
+     -0.1402,
+     1.1433
+    ],
+    "max": [
+     0.1314,
+     -0.0869,
+     1.2242
+    ]
+   },
+   "tris": 2208,
+   "inhouse": true,
+   "sex": "f",
+   "frame": "f"
+  },
+  "mammary-gland-r": {
+   "id": "mammary-gland-r",
+   "name": "Mammary gland",
+   "source_name": "Mammary gland.r (in-house)",
+   "side": "r",
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Breast.g",
+    "Female genital system.g",
+    "Genital systems.g"
+   ],
+   "tissue": "gland",
+   "tissues": [
+    "gland"
+   ],
+   "source_material": "in-house",
+   "optional": false,
+   "tris_source": 2208,
+   "description": "The milk-producing gland of the breast: lobes of glandular tissue drained by ducts that open at the nipple, set in fat. Prolactin drives milk production and oxytocin its ejection; both rise with suckling. Modelled in-house: its shape and place are approximate.",
+   "bbox": {
+    "min": [
+     -0.1317,
+     -0.1402,
+     1.1432
+    ],
+    "max": [
+     -0.0666,
+     -0.087,
+     1.2244
+    ]
+   },
+   "tris": 2208,
+   "inhouse": true,
+   "sex": "f",
+   "frame": "f"
+  },
   "white-matter-of-cerebellum": {
    "id": "white-matter-of-cerebellum",
    "name": "White matter of cerebellum",
@@ -156251,224 +157012,6 @@
    },
    "tris": 2784,
    "inhouse": true
-  },
-  "hairs-of-head": {
-   "id": "hairs-of-head",
-   "name": "Hairs of head",
-   "source_name": "Hairs of head",
-   "side": null,
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Hairs.g"
-   ],
-   "tissue": "hair",
-   "tissues": [
-    "hair"
-   ],
-   "source_material": "Black",
-   "optional": false,
-   "tris_source": 16563,
-   "description": null,
-   "bbox": {
-    "min": [
-     -0.0965,
-     -0.1068,
-     1.5235
-    ],
-    "max": [
-     0.0901,
-     0.1113,
-     1.7229
-    ]
-   },
-   "tris": 3344
-  },
-  "hairs-of-eyebrow-r": {
-   "id": "hairs-of-eyebrow-r",
-   "name": "Hairs of eyebrow",
-   "source_name": "Hairs of eyebrow.r",
-   "side": "r",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Hairs.g"
-   ],
-   "tissue": "hair",
-   "tissues": [
-    "hair"
-   ],
-   "source_material": "Black",
-   "optional": false,
-   "tris_source": 794,
-   "description": null,
-   "bbox": {
-    "min": [
-     -0.0597,
-     -0.0934,
-     1.6052
-    ],
-    "max": [
-     -0.0093,
-     -0.0698,
-     1.6158
-    ]
-   },
-   "tris": 96
-  },
-  "hairs-of-eyebrow-l": {
-   "id": "hairs-of-eyebrow-l",
-   "name": "Hairs of eyebrow",
-   "source_name": "Hairs of eyebrow.l",
-   "side": "l",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Hairs.g"
-   ],
-   "tissue": "hair",
-   "tissues": [
-    "hair"
-   ],
-   "source_material": "Black",
-   "optional": false,
-   "tris_source": 794,
-   "description": null,
-   "bbox": {
-    "min": [
-     0.0088,
-     -0.0938,
-     1.6068
-    ],
-    "max": [
-     0.0567,
-     -0.0684,
-     1.616
-    ]
-   },
-   "tris": 96
-  },
-  "eyelashes-r": {
-   "id": "eyelashes-r",
-   "name": "Eyelashes",
-   "source_name": "Eyelashes.r",
-   "side": "r",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Hairs.g"
-   ],
-   "tissue": "hair",
-   "tissues": [
-    "hair"
-   ],
-   "source_material": "Black",
-   "optional": false,
-   "tris_source": 600,
-   "description": "An eyelash (also called lash) (Latin: Cilia) is one of the hairs that grows at the edge of the eyelids. It grows in one layer on the edge of the upper and lower eyelids. Eyelashes protect the eye from debris, dust and small particles and perform some of the same functions as whiskers do on a cat or a mouse in the sense that they are sensitive to being touched, thus providing a warning that an object (such as an insect) is near the eye (which then closes reflexively). The Ancient Greek word for eyelash is \u03b2\u03bb\u03ad\u03c6\u03b1\u03c1\u03bf\u03bd (transliterated as blepharon), which is seen as a root in biological terms like Blephara. == Structure == === Development === The eyelashes of the human embryo develop from the ectoderm between the 22nd and 26th week of pregnancy. Natural eyelashes do not grow beyond a certain length, and fall off by themselves without any need for trimming. Eyelashes take about seven to eight weeks to grow back if pulled out, but constant pulling may lead to permanent damage. Their color may differ from that of the hair, although they tend to be dark on someone with dark hair and lighter on someone with light hair. Eyelash hair is not androgenic and is therefore not affected by puberty. === Glands === The follicles of eyelashes are associated with a number of glands known as the glands of Zeis and the glands of Moll. == Clinical significance == There are a number of diseases or disorders involving the eyelashes: Madarosis is the loss of eyelashes. Blepharitis is the irritation of the lid margin, where eyelashes join the eyelid. The eyelids are red and itching, the skin often becomes flaky, and the eyelashes may fall out. Distichiasis is the abnormal growth of lashes from certain areas of the eyelid. Trichiasis refers to ingrown eyelashes. Eyelashes may become infested with parasitic crab louse. An external hordeolum, or stye, is a purulent inflammation of infected eyelash follicles and surrounding sebaceous (Gland of Zeis) and apocrine (Moll's gland) glands of the lid margin. Trichotillomania is a disorder that urges the sufferer to pull out scalp hair, eyelashes, etc. Demodex folliculorum (or the demodicid) is a small mite that lives harmlessly in eyelash and other hair follicles, and about 20% of people have these mites living on them. Occasionally they may cause blepharitis.Eyelash and eyebrow transplant surgeries may help to reconstruct or thicken lashes or eyebrow hair. == Society and culture == === Cosmetics === Long eyelashes are considered a sign of beauty in many cultures. Accordingly, some women seek to enhance their eyelash length artificially, using eyelash extensions. On the other hand, Hadza women are known to trim their own eyelashes.Kohl, a black putty (usually antimony sulfide or lead sulfide), has been worn as far back as the Bronze Age to darken the edge of the eyelid (just at the bottom of the eyelashes). In Ancient Egypt, it was used as well by the wealthy and the royal to beautify their eyes. Modern eye makeup includes mascara, eyeliner, eye putty, and eye shadow to emphasize the eyes. The twentieth century saw the beginning of convincing false eyelashes, popular in the 1960s. There are also different tools that can be used on the lashes such as eyelash curler or mascara shield (also named mascara guard or eye makeup helper). Permanent eyelash tints and eyelash extensions have also become popular procedures, even in fairly basic salons. It is also possible to get eyelash transplants, which are similar in nature to hair transplantation often done on the head. Since the hair is transplanted from the hair on the head, the new eyelashes will continue to grow like head hair and will need to be trimmed regularly. Latisse was introduced in the first quarter of 2009 by Allergan as the first drug to receive FDA approval for eyelash growth. Latisse is a solution of bimatoprost, the active component of the glaucoma medication Lumigan. According to Allergan, noticeable eyelash growth occurs within 16 weeks. Growth is reported to occur primarily on the upper eyelashes. In addition, the past decade has seen the rapid increase in the development of eyelash conditioners. These conditioners are designed to increase the health and length of lashes. Many utilize seed extract, minerals, and other chemicals to achieve these results. Cosmetic companies have recently relied on scientific research of prostaglandins and the Wnt/b-catenin signaling pathways to develop eyelash products. Although bimatoprost is effective in promoting increased growth of healthy eyelashes and adnexal hairs, its effectiveness in patients with eyelash alopecia areata is debatable. Some cosmetic brands have begun using Peptides in their formulation rather than prostaglandins because of regulatory rules in places like Canada and California. == In other animals == Lashes, being hair, are found in mammals. Camels' lashes are remarkably long and thick. Horses and cows feature eyelashes as well. Inherited eyelash problems are common in some breeds of dogs as well as horses. Eyelashes are an uncommon but not unknown feature in birds. Hornbills have prominent eyelashes (vestigial feathers with no barbs), as do ostriches. Amongst the reptiles, only Eyelash vipers show a set of modified scales over the eyes which look much like eyelashes. https://en.wikipedia.org/wiki/Eyelash",
-   "bbox": {
-    "min": [
-     -0.05,
-     -0.0919,
-     1.5935
-    ],
-    "max": [
-     -0.0171,
-     -0.0842,
-     1.6075
-    ]
-   },
-   "tris": 184
-  },
-  "eyelashes-l": {
-   "id": "eyelashes-l",
-   "name": "Eyelashes",
-   "source_name": "Eyelashes.l",
-   "side": "l",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Hairs.g"
-   ],
-   "tissue": "hair",
-   "tissues": [
-    "hair"
-   ],
-   "source_material": "Black",
-   "optional": false,
-   "tris_source": 600,
-   "description": "An eyelash (also called lash) (Latin: Cilia) is one of the hairs that grows at the edge of the eyelids. It grows in one layer on the edge of the upper and lower eyelids. Eyelashes protect the eye from debris, dust and small particles and perform some of the same functions as whiskers do on a cat or a mouse in the sense that they are sensitive to being touched, thus providing a warning that an object (such as an insect) is near the eye (which then closes reflexively). The Ancient Greek word for eyelash is \u03b2\u03bb\u03ad\u03c6\u03b1\u03c1\u03bf\u03bd (transliterated as blepharon), which is seen as a root in biological terms like Blephara. == Structure == === Development === The eyelashes of the human embryo develop from the ectoderm between the 22nd and 26th week of pregnancy. Natural eyelashes do not grow beyond a certain length, and fall off by themselves without any need for trimming. Eyelashes take about seven to eight weeks to grow back if pulled out, but constant pulling may lead to permanent damage. Their color may differ from that of the hair, although they tend to be dark on someone with dark hair and lighter on someone with light hair. Eyelash hair is not androgenic and is therefore not affected by puberty. === Glands === The follicles of eyelashes are associated with a number of glands known as the glands of Zeis and the glands of Moll. == Clinical significance == There are a number of diseases or disorders involving the eyelashes: Madarosis is the loss of eyelashes. Blepharitis is the irritation of the lid margin, where eyelashes join the eyelid. The eyelids are red and itching, the skin often becomes flaky, and the eyelashes may fall out. Distichiasis is the abnormal growth of lashes from certain areas of the eyelid. Trichiasis refers to ingrown eyelashes. Eyelashes may become infested with parasitic crab louse. An external hordeolum, or stye, is a purulent inflammation of infected eyelash follicles and surrounding sebaceous (Gland of Zeis) and apocrine (Moll's gland) glands of the lid margin. Trichotillomania is a disorder that urges the sufferer to pull out scalp hair, eyelashes, etc. Demodex folliculorum (or the demodicid) is a small mite that lives harmlessly in eyelash and other hair follicles, and about 20% of people have these mites living on them. Occasionally they may cause blepharitis.Eyelash and eyebrow transplant surgeries may help to reconstruct or thicken lashes or eyebrow hair. == Society and culture == === Cosmetics === Long eyelashes are considered a sign of beauty in many cultures. Accordingly, some women seek to enhance their eyelash length artificially, using eyelash extensions. On the other hand, Hadza women are known to trim their own eyelashes.Kohl, a black putty (usually antimony sulfide or lead sulfide), has been worn as far back as the Bronze Age to darken the edge of the eyelid (just at the bottom of the eyelashes). In Ancient Egypt, it was used as well by the wealthy and the royal to beautify their eyes. Modern eye makeup includes mascara, eyeliner, eye putty, and eye shadow to emphasize the eyes. The twentieth century saw the beginning of convincing false eyelashes, popular in the 1960s. There are also different tools that can be used on the lashes such as eyelash curler or mascara shield (also named mascara guard or eye makeup helper). Permanent eyelash tints and eyelash extensions have also become popular procedures, even in fairly basic salons. It is also possible to get eyelash transplants, which are similar in nature to hair transplantation often done on the head. Since the hair is transplanted from the hair on the head, the new eyelashes will continue to grow like head hair and will need to be trimmed regularly. Latisse was introduced in the first quarter of 2009 by Allergan as the first drug to receive FDA approval for eyelash growth. Latisse is a solution of bimatoprost, the active component of the glaucoma medication Lumigan. According to Allergan, noticeable eyelash growth occurs within 16 weeks. Growth is reported to occur primarily on the upper eyelashes. In addition, the past decade has seen the rapid increase in the development of eyelash conditioners. These conditioners are designed to increase the health and length of lashes. Many utilize seed extract, minerals, and other chemicals to achieve these results. Cosmetic companies have recently relied on scientific research of prostaglandins and the Wnt/b-catenin signaling pathways to develop eyelash products. Although bimatoprost is effective in promoting increased growth of healthy eyelashes and adnexal hairs, its effectiveness in patients with eyelash alopecia areata is debatable. Some cosmetic brands have begun using Peptides in their formulation rather than prostaglandins because of regulatory rules in places like Canada and California. == In other animals == Lashes, being hair, are found in mammals. Camels' lashes are remarkably long and thick. Horses and cows feature eyelashes as well. Inherited eyelash problems are common in some breeds of dogs as well as horses. Eyelashes are an uncommon but not unknown feature in birds. Hornbills have prominent eyelashes (vestigial feathers with no barbs), as do ostriches. Amongst the reptiles, only Eyelash vipers show a set of modified scales over the eyes which look much like eyelashes. https://en.wikipedia.org/wiki/Eyelash",
-   "bbox": {
-    "min": [
-     0.0164,
-     -0.0927,
-     1.5945
-    ],
-    "max": [
-     0.0452,
-     -0.0867,
-     1.6078
-    ]
-   },
-   "tris": 184
-  },
-  "eye-surface-r": {
-   "id": "eye-surface-r",
-   "name": "Eye",
-   "source_name": "MakeHuman eyes",
-   "side": "r",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Regions of head.g"
-   ],
-   "tissue": "eye",
-   "source_material": "eye",
-   "optional": false,
-   "tris_source": 1020,
-   "description": "The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.",
-   "bbox": {
-    "min": [
-     -0.0489,
-     -0.0903,
-     1.5859
-    ],
-    "max": [
-     -0.015,
-     -0.0736,
-     1.6159
-    ]
-   },
-   "tris": 1020
-  },
-  "eye-surface-l": {
-   "id": "eye-surface-l",
-   "name": "Eye",
-   "source_name": "MakeHuman eyes",
-   "side": "l",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Regions of head.g"
-   ],
-   "tissue": "eye",
-   "source_material": "eye",
-   "optional": false,
-   "tris_source": 1020,
-   "description": "The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.",
-   "bbox": {
-    "min": [
-     0.0111,
-     -0.0925,
-     1.5875
-    ],
-    "max": [
-     0.0417,
-     -0.0761,
-     1.6167
-    ]
-   },
-   "tris": 1020
   }
  },
  "generated": "2026-11-30T23:51:25Z",
@@ -157005,9 +157548,9 @@
  "license": "CC-BY-SA 4.0 (derived assets: meshes, baked textures, this manifest)",
  "inhouse": {
   "file": "inhouse.glb",
-  "license": "CC0-1.0 (kidneys); CC BY 4.0 (inner ear, adapted from Wimmer et al. 2019, doi:10.5281/zenodo.3355272); CC BY-SA 4.0 (white matter, derived from the cortex)",
-  "organs": 15,
-  "bytes": 997264,
+  "license": "CC0-1.0 (kidneys, female reproductive organs and mammary glands); CC BY 4.0 (inner ear, adapted from Wimmer et al. 2019, doi:10.5281/zenodo.3355272); CC BY-SA 4.0 (white matter, derived from the cortex)",
+  "organs": 30,
+  "bytes": 1434624,
   "note": "in-house replacements for meshes excluded for licence reasons (pipeline/build_inhouse.py)"
  },
  "female": {

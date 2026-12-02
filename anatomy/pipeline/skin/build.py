@@ -133,6 +133,23 @@ ww = 1 / (dd ** 2 + 1e-8); ww /= ww.sum(1, keepdims=True)
 corr[~is_body] = (corr[body][ii] * ww[:, :, None]).sum(1)   # the eyes, lashes and hair go with the skin they sit on
 fitted_f = fitted_f + corr
 print('  to keep what is under it covered, %.0f%% of the female skin is moved out by more than 1 mm (median %.1f mm, most %.1f mm)' % ((push[body] > 0.001).mean() * 100, np.median(push[body][push[body] > 0.001]) * 1000, push[body].max() * 1000))
+# The mammary glands, for pipeline/build_inhouse.py: the mound of each breast (where the female skin stands a centimetre
+# or more off the male frame, on the front of the chest), taken 5 mm under the skin.
+on_breast = mh.W[:, mh.bone_names.index('breast.L')] + mh.W[:, mh.bone_names.index('breast.R')]
+mound = (on_breast > 0.25) & is_body & (np.einsum('ij,ij->i', fitted_f - male_on_frame, n_f) > 0.006)
+glands = {}
+for side, sign in (('l', 1), ('r', -1)):
+    pick = mound & (fitted_f[:, 0] * sign > 0.01)
+    pts, axis = fitted_f[pick], nF[pick].mean(0); axis /= np.linalg.norm(axis)
+    along = (pts - pts.mean(0)) @ axis
+    base = pts.mean(0) + axis * (np.percentile(along, 10) - 0.004)           # the back of the gland, on the chest wall
+    flat = (pts - base) - np.outer((pts - base) @ axis, axis)
+    _, _, vt = np.linalg.svd(flat - flat.mean(0), full_matrices=False)
+    base = base + flat.mean(0)
+    glands[side] = {'base': base.round(5).tolist(), 'axis': axis.round(5).tolist(), 'u': vt[0].round(5).tolist(), 'v': vt[1].round(5).tolist(),
+                    'ru': round(float(np.percentile(np.abs(flat @ vt[0]), 90)), 5), 'rv': round(float(np.percentile(np.abs(flat @ vt[1]), 90)), 5), 'h': round(float(along.max() - np.percentile(along, 10)), 5)}
+    print('  mammary gland %s: %.0f x %.0f mm across, %.0f mm deep' % (side, glands[side]['ru'] * 2000, glands[side]['rv'] * 2000, glands[side]['h'] * 1000))
+json.dump(glands, open(os.path.join(HERE, '..', 'data', 'mammary.json'), 'w'), separators=(',', ':'))
 lo, step, grid = field
 q = np.round(grid / 5e-5).astype(np.int16)              # twentieths of a millimetre
 open(os.path.join(S, 'female.warp.bin'), 'wb').write(q.transpose(2, 1, 0, 3).tobytes())   # x fastest, then y, then z

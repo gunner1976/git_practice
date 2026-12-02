@@ -9,6 +9,12 @@ import type { Manifest } from './types';
 
 export type Sex = 'm' | 'f';
 /** structures of the male body that the female does not have: not drawn when female is chosen */
+/** Is this structure on the body that is not shown? The atlas's own reproductive organs are male; the in-house
+ *  female ones say so themselves. */
+export function otherSex(o: { name: string; system: string; sex?: 'f' | 'm' }, sex: Sex) {
+  if (o.sex) return o.sex !== sex;
+  return sex === 'f' && (o.system === 'reproductive' || MALE_ONLY.test(o.name));
+}
 export const MALE_ONLY = /penis|testi|scrot|sperm|cremaster|prostat|seminal|deferens|epididym|ejaculat|bulbospongios|ischiocavernos|^Urethra$/i;
 
 export class Warp {
@@ -37,6 +43,7 @@ const male = new WeakMap<OrganMesh, { pos: Float32Array; nor: Float32Array | nul
 
 /** Give a mesh the form of one sex. Call only while the body is in its rest pose. */
 export function shape(mesh: OrganMesh, warp: Warp | null) {
+  if (mesh.userData.organ.frame === 'f') return;           // modelled on the female body: it is where it belongs
   const g = mesh.geometry;
   let rest = male.get(mesh);
   if (!rest) {

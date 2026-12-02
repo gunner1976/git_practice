@@ -17,6 +17,8 @@ export interface QuizHost {
   /** while set, a tap on the model is an answer and goes here */
   onTap(fn: ((m: OrganMesh | null) => void) | null): void;
   open(): void;
+  /** the body shown: some topics and structures are on one only */
+  sex(): 'm' | 'f';
 }
 
 type Kind = 'name' | 'clue' | 'tap';
@@ -48,7 +50,8 @@ export class Quiz {
     if (this.topic) { this.topic = null; this.host.leave(); }
     this.filter = only;
     const best = this.best();
-    const topics = only ? TOPICS.filter((t) => only.includes(t.key)) : TOPICS;
+    const here = TOPICS.filter((t) => !t.sex || t.sex === this.host.sex());
+    const topics = only ? here.filter((t) => only.includes(t.key)) : here;
     this.el.innerHTML = `<h2>Quiz</h2><p class="lead">Ten questions on the model: name what is outlined, match a function to its structure, or find a structure and tap it.</p>
       <div class="list">${topics.map((t) => `<button data-topic="${t.key}">${esc(t.label)}<small>${best[t.key] !== undefined ? `best ${Math.round(best[t.key] * 100)}%` : `${t.items.length} structures`}</small></button>`).join('')}</div>
       ${only ? '<div class="acts"><button data-all>All topics</button></div>' : ''}`;
@@ -63,11 +66,12 @@ export class Quiz {
     this.topic = topic; this.at = 0; this.right = 0;
     this.el.innerHTML = `<h2>${esc(topic.label)}</h2><p class="lead">Loading the model…</p>`;
     this.host.open();
-    const items = shuffle(topic.items).slice(0, LENGTH);
+    const pool = topic.items.filter((i) => !i.sex || i.sex === this.host.sex());
+    const items = shuffle(pool).slice(0, LENGTH);
     this.questions = items.map((item, i) => {
       const kinds: Kind[] = item.inside ? ['name', 'clue'] : ['name', 'clue', 'tap'];
       const kind = kinds[(i + Math.floor(Math.random() * kinds.length)) % kinds.length];
-      const options = shuffle([item.label, ...shuffle(topic.items.filter((x) => x !== item).map((x) => x.label)).slice(0, 3)]);
+      const options = shuffle([item.label, ...shuffle(pool.filter((x) => x !== item).map((x) => x.label)).slice(0, 3)]);
       return { item, kind, options };
     });
     try { this.scene = await this.load(topic); }

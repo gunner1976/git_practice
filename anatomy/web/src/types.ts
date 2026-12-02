@@ -32,6 +32,10 @@ export interface OrganEntry {
   bbox: { min: [number, number, number]; max: [number, number, number] };
   /** a procedural in-house model (pipeline/build_inhouse.py), stored in the shared in-house file */
   inhouse?: boolean;
+  /** drawn only when this body is chosen (the in-house female organs) */
+  sex?: 'f' | 'm';
+  /** modelled on the female body itself: not carried there by the warp */
+  frame?: 'f';
 }
 
 export interface SystemEntry {

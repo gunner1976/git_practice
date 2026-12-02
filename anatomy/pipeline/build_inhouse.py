@@ -163,6 +163,120 @@ def kidney(pelvis_bbox, side):
     return m
 
 
+def etube(path, r_up, r_side, sides=24):
+    """Like tube, with two radii per point: across (`up`, which for a path in the midline plane is left to right) and
+    in the plane of the path."""
+    m = Mesh(); n = len(path); up = None
+    for i, p in enumerate(path):
+        tan = norm(sub(path[min(i + 1, n - 1)], path[max(i - 1, 0)]))
+        if up is None:
+            x = (1.0, 0.0, 0.0)                                  # left to right, whichever way the path sets off
+            up = norm(sub(x, mul(tan, dot(x, tan)))) if abs(tan[0]) < 0.9 else norm(cross(tan, (0.0, 0.0, 1.0)))
+        else:
+            up = norm(sub(up, mul(tan, dot(up, tan))))
+        side = cross(tan, up)
+        for k in range(sides):
+            a = 2 * math.pi * k / sides
+            m.v.append(add(p, comb((up, math.cos(a) * r_up[i]), (side, math.sin(a) * r_side[i]))))
+    for i in range(n - 1):
+        for k in range(sides):
+            a, b = i * sides + k, i * sides + (k + 1) % sides
+            c, d = a + sides, b + sides
+            m.t += [(a, b, d), (a, d, c)]
+    s, e = len(m.v), len(m.v) + 1
+    m.v += [path[0], path[-1]]
+    for k in range(sides):
+        m.t.append((s, (k + 1) % sides, k))
+        m.t.append((e, (n - 1) * sides + k, (n - 1) * sides + (k + 1) % sides))
+    return m
+
+
+def spline(points, per=8):
+    """Catmull-Rom through the points (tuples of any length): a smooth path, and smooth radii along it."""
+    out = []
+    P = [points[0]] + list(points) + [points[-1]]
+    for i in range(1, len(P) - 2):
+        for k in range(per):
+            t = k / per; t2, t3 = t * t, t * t * t
+            out.append(tuple(0.5 * ((2 * P[i][c]) + (-P[i - 1][c] + P[i + 1][c]) * t + (2 * P[i - 1][c] - 5 * P[i][c] + 4 * P[i + 1][c] - P[i + 2][c]) * t2 + (-P[i - 1][c] + 3 * P[i][c] - 3 * P[i + 1][c] + P[i + 2][c]) * t3) for c in range(len(P[i]))))
+    out.append(tuple(points[-1]))
+    return out
+
+
+def female_organs(bladder):
+    """The female internal genitalia, which the atlas (a male body) does not have. Modelled by hand in the atlas's own
+    pelvis, from the standard textbook arrangement: the vagina running up and back behind the bladder, the uterus
+    tipped forward over the bladder's dome, a tube and an ovary on each side wall. Sizes are those of an adult who has
+    not been pregnant (uterus 7.5 cm, ovary 3 cm, tube 10 cm). Shapes and places are approximate: artistic licence.
+    Each entry: (id, name, side, system, tissue, parents, mesh). Rows are (x, y, z, across, in-plane)."""
+    top = bladder['max'][2]                                   # the dome of the bladder: the uterus rests on it
+    z0 = bladder['min'][2]
+    INT, EXT = ['Female internal genitalia.g', 'Female genital system.g', 'Genital systems.g'], ['Female genital system.g', 'Genital systems.g']
+    out = []
+    def sweep(rows, per=8, sides=24):
+        pts = spline(rows, per)
+        return etube([p[:3] for p in pts], [max(p[3], 1e-4) for p in pts], [max(p[4], 1e-4) for p in pts], sides)
+    # vagina: a flattened tube from the vestibule up and back to the cervix
+    out.append(('vagina', 'Vagina', None, 'reproductive', 'mucosa', INT, sweep([
+        (0, 0.014, z0 - 0.031, 0.004, 0.003), (0, 0.016, z0 - 0.026, 0.011, 0.005), (0, 0.026, z0 - 0.006, 0.013, 0.0055), (0, 0.040, z0 + 0.018, 0.014, 0.006),
+        (0, 0.050, z0 + 0.036, 0.015, 0.007), (0, 0.053, z0 + 0.043, 0.008, 0.004)])))
+    # cervix: the neck of the uterus, set into the top of the vagina
+    out.append(('cervix-of-uterus', 'Cervix of uterus', None, 'reproductive', 'organ', ['Uterus.g'] + INT, sweep([
+        (0, 0.049, z0 + 0.033, 0.006, 0.006), (0, 0.047, z0 + 0.037, 0.0115, 0.0105), (0, 0.043, z0 + 0.048, 0.0125, 0.0115), (0, 0.039, z0 + 0.058, 0.011, 0.010), (0, 0.037, z0 + 0.062, 0.007, 0.007)])))
+    # body and fundus: a flattened pear, bent forward over the bladder
+    body = [(0, 0.038, z0 + 0.060, 0.008, 0.007), (0, 0.034, top + 0.014, 0.013, 0.010), (0, 0.024, top + 0.024, 0.021, 0.0125), (0, 0.011, top + 0.033, 0.026, 0.0135),
+            (0, 0.001, top + 0.039, 0.0255, 0.013), (0, -0.006, top + 0.043, 0.020, 0.011), (0, -0.010, top + 0.045, 0.010, 0.006)]
+    out.append(('uterus', 'Uterus', None, 'reproductive', 'organ', ['Uterus.g'] + INT, sweep(body)))
+    # its lining, inside: the same form at a little over half the size across
+    lining = [(x, y, z, a * 0.6, b * 0.34) for x, y, z, a, b in body[1:-1]]
+    lining[0] = lining[0][:3] + (0.002, 0.0015); lining[-1] = lining[-1][:3] + (0.004, 0.002)     # (a slit: closed at the neck, rounded under the fundus)
+    out.append(('endometrium', 'Endometrium', None, 'reproductive', 'mucosa', ['Uterus.g'] + INT, sweep(lining)))
+    horn_z, horn_y = top + 0.037, 0.004
+    for sign, tag in ((1, 'l'), (-1, 'r')):
+        ov = (sign * 0.046, 0.031, top + 0.030)               # the ovary, against the side wall of the pelvis
+        def ovary(u, v):
+            bump = 1 + 0.07 * math.sin(3 * v + 1.3) * math.cos(2 * u) + 0.05 * math.sin(5 * v) * math.sin(4 * u + 0.7)   # follicles under the surface
+            return (ov[0] + 0.0085 * bump * math.cos(u) * math.cos(v), ov[1] + 0.0065 * bump * math.cos(u) * math.sin(v), ov[2] + 0.0155 * bump * math.sin(u))
+        out.append((f'ovary-{tag}', 'Ovary', tag, 'reproductive', 'gland', INT, lat_long(ovary, 18, 28)))
+        tube_rows = [(sign * 0.021, horn_y, horn_z, 0.0016), (sign * 0.031, 0.006, horn_z + 0.006, 0.0017), (sign * 0.044, 0.012, horn_z + 0.011, 0.0022),
+                     (sign * 0.056, 0.024, horn_z + 0.010, 0.0032), (sign * 0.060, 0.036, horn_z + 0.003, 0.0040), (sign * 0.057, 0.045, top + 0.030, 0.0048), (sign * 0.052, 0.047, top + 0.022, 0.0058)]
+        pts = spline(tube_rows, 8)
+        out.append((f'uterine-tube-{tag}', 'Uterine tube', tag, 'reproductive', 'organ', INT, tube([p[:3] for p in pts], [p[3] for p in pts], 12)))
+        # fimbriae: the fringe at the open end of the tube, reaching for the ovary
+        end, before = pts[-1][:3], pts[-4][:3]
+        axis = norm(sub(end, before)); a1 = norm(cross(axis, (0.0, 0.0, 1.0))); a2 = cross(axis, a1)
+        fringe = Mesh()
+        for k in range(9):
+            ang = 2 * math.pi * k / 9
+            d = norm(comb((axis, 0.75), (a1, 0.66 * math.cos(ang)), (a2, 0.66 * math.sin(ang))))
+            base = add(end, comb((a1, 0.0042 * math.cos(ang)), (a2, 0.0042 * math.sin(ang))))
+            path = [add(base, mul(d, t)) for t in (0, 0.003, 0.006, 0.009 + 0.002 * (k % 3))]
+            fringe.extend(tube(path, [0.0014, 0.0013, 0.0010, 0.0004], 6))
+        out.append((f'fimbriae-of-uterine-tube-{tag}', 'Fimbriae of uterine tube', tag, 'reproductive', 'mucosa', INT, fringe))
+        lig = spline([(sign * 0.022, horn_y + 0.006, horn_z - 0.004, 0.0016), (sign * 0.032, 0.018, top + 0.035, 0.0015), (sign * 0.041, 0.027, top + 0.036, 0.0016)], 6)
+        out.append((f'ligament-of-ovary-{tag}', 'Ligament of ovary', tag, 'reproductive', 'ligament', INT, tube([p[:3] for p in lig], [p[3] for p in lig], 8)))
+    # the female urethra: short and straight, from the neck of the bladder to the vestibule in front of the vagina
+    ur = spline([(0, 0.004, z0 + 0.003, 0.0032), (0, 0.004, z0 - 0.012, 0.0030), (0, 0.003, z0 - 0.027, 0.0028)], 6)
+    out.append(('female-urethra', 'Female urethra', None, 'urinary', 'mucosa', ['Urinary system.g'], tube([p[:3] for p in ur], [p[3] for p in ur], 10)))
+    return out
+
+
+def mammary(path):
+    """The mammary glands: a lobed dome under each breast, flat against the chest wall. Its place, width and depth are
+    measured on the female skin (pipeline/skin/build.py writes them, in the app's frame and on the female body)."""
+    out = []
+    frame = lambda p: (p[0], -p[2], p[1])                       # the app's frame -> the manifest's
+    for tag, g in json.load(open(path)).items():
+        base, axis, u, v = frame(g['base']), frame(g['axis']), frame(g['u']), frame(g['v'])
+        if dot(cross(u, v), axis) < 0: v = mul(v, -1.0)          # right-handed, so that the dome's faces look outwards
+        def dome(lat, lon, g=g, base=base, axis=axis, u=u, v=v):
+            lobes = 1 + 0.045 * math.cos(16 * lon) * max(math.sin(lat), 0) ** 0.5       # sixteen or so lobes, each with its duct to the nipple
+            r, h = math.cos(lat) * lobes, max(math.sin(lat), 0.0) ** 0.8
+            return add(base, comb((u, g['ru'] * 0.92 * r * math.cos(lon)), (v, g['rv'] * 0.92 * r * math.sin(lon)), (axis, (g['h'] - 0.004) * h)))
+        out.append((f'mammary-gland-{tag}', 'Mammary gland', tag, 'reproductive', 'gland', ['Breast.g', 'Female genital system.g', 'Genital systems.g'], lat_long(dome, 24, 48)))
+    return out
+
+
 def close_holes(m):
     """Close every open rim of a mesh with a fan of triangles from the rim's centre (the parts of the labyrinth are
     cut from one surface: each is open where it joined its neighbour)."""
@@ -213,6 +327,16 @@ def inner_ear_right(stapes_bbox):
 
 
 DESCRIPTIONS = {
+    'Uterus': 'The womb: a hollow, pear-shaped organ of smooth muscle (the myometrium) in the pelvis, between the bladder and the rectum. A fertilized egg implants in its lining and the fetus develops here; in labour, oxytocin makes its muscle contract. Modelled in-house: its shape and place are approximate.',
+    'Endometrium': 'The lining of the uterus. Oestrogen makes it thicken in the first half of the menstrual cycle and progesterone from the corpus luteum maintains it; if no embryo implants, progesterone falls and the lining is shed as menstruation. Modelled in-house: its shape and place are approximate.',
+    'Cervix of uterus': 'The narrow lower neck of the uterus, opening into the vagina. Its mucus changes through the cycle, and it widens (dilates) in labour. Modelled in-house: its shape and place are approximate.',
+    'Vagina': 'The muscular canal from the cervix to the outside: it receives sperm and is the birth canal. Its acidity is the reason semen is alkaline. Modelled in-house: its shape and place are approximate.',
+    'Ovary': 'The female gonad. It holds the follicles in which eggs mature, and releases one at ovulation after the surge of LH; it makes oestrogen (the follicle, under FSH) and progesterone (the corpus luteum). Eggs are arrested in prophase I from before birth and in metaphase II from ovulation until fertilization. Modelled in-house: its shape and place are approximate.',
+    'Uterine tube': 'The fallopian tube (oviduct): carries the egg from the ovary to the uterus, moved by cilia and smooth muscle. Fertilization normally happens in its wide outer part, the ampulla. Modelled in-house: its shape and place are approximate.',
+    'Fimbriae of uterine tube': 'The fringe of finger-like processes at the open end of the uterine tube. They sweep over the ovary at ovulation and draw the released egg into the tube: the tube is not joined to the ovary. Modelled in-house: its shape and place are approximate.',
+    'Ligament of ovary': 'A cord of fibrous tissue that ties the ovary to the side of the uterus, just below the uterine tube. Modelled in-house: its shape and place are approximate.',
+    'Female urethra': 'The tube from the bladder to the outside. In the female it is short (about 4 cm) and carries urine only, opening in front of the vagina; its shortness is why urinary infections are commoner in women. Modelled in-house: its shape and place are approximate.',
+    'Mammary gland': 'The milk-producing gland of the breast: lobes of glandular tissue drained by ducts that open at the nipple, set in fat. Prolactin drives milk production and oxytocin its ejection; both rise with suckling. Modelled in-house: its shape and place are approximate.',
     'Kidney': 'The kidneys are two bean-shaped organs on either side of the spine, behind the peritoneum. Each is about '
               '11 cm long. They filter the blood, remove waste as urine and regulate water, salts and blood pressure. '
               'This mesh is an in-house model fitted around the renal pelvis and calyces.',
@@ -333,6 +457,11 @@ def main():
         left.v = [(x + 2 * mid, y, z) for x, y, z in left.v]
         built.append((f'{key}-l', names[key], 'l', 'nervous', 'cartilage', ['Bony labyrinth.g', 'Inner ear.g'], left))
 
+    female = female_organs(org['urinary-bladder']['bbox'])
+    glands = mammary(os.path.join(HERE, 'data', 'mammary.json')) if os.path.exists(os.path.join(HERE, 'data', 'mammary.json')) else []
+    built += female + glands
+    female_ids, female_frame = {b[0] for b in female + glands}, {b[0] for b in glands}
+
     env_path = os.path.join(HERE, 'brain_envelope.json')
     if os.path.exists(env_path):
         for env in json.load(open(env_path))['groups']:
@@ -352,6 +481,8 @@ def main():
             'tris_source': len(m.t), 'description': DESCRIPTIONS[name],
             'bbox': {'min': [round(x, 4) for x in lo], 'max': [round(x, 4) for x in hi]}, 'tris': len(m.t), 'inhouse': True,
         }
+        if zid in female_ids: org[zid]['sex'] = 'f'                 # drawn only when the female body is chosen
+        if zid in female_frame: org[zid]['frame'] = 'f'            # already in the female body's own space: not carried there again
         man['systems'][system]['meshes'] += 1
         man['systems'][system]['tris'] += len(m.t)
     man['tissue_classes']['kidney'] = KIDNEY_CLASS
@@ -364,7 +495,7 @@ def main():
             o['tissue'] = EYE_PARTS[o['name']]
             o['tissues'] = [o['tissue']]
     write_glb(OUT, [(zid, tissue, m) for zid, _, _, _, tissue, _, m in built])
-    man['inhouse'] = {'file': os.path.basename(OUT), 'license': 'CC0-1.0 (kidneys); CC BY 4.0 (inner ear, adapted from Wimmer et al. 2019, doi:10.5281/zenodo.3355272); CC BY-SA 4.0 (white matter, derived from the cortex)',
+    man['inhouse'] = {'file': os.path.basename(OUT), 'license': 'CC0-1.0 (kidneys, female reproductive organs and mammary glands); CC BY 4.0 (inner ear, adapted from Wimmer et al. 2019, doi:10.5281/zenodo.3355272); CC BY-SA 4.0 (white matter, derived from the cortex)',
                       'organs': len(built), 'bytes': os.path.getsize(OUT),
                       'note': 'in-house replacements for meshes excluded for licence reasons (pipeline/build_inhouse.py)'}
     with open(MANIFEST, 'w') as f:

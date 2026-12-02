@@ -153,8 +153,13 @@ the skin; where she is fuller (breasts, hips, thighs) they stay, and the differe
 The switch is the first control in the row of layers.
 
 What the female body is not:
-- It has **no female reproductive organs**: no ovaries, uterus, uterine tubes or vagina, and no breast tissue under
-  the skin. The atlas has none to carry over. The male ones are hidden when Female is chosen.
+- Its **reproductive organs are in-house models** (`female_organs` in `pipeline/build_inhouse.py`): uterus with its
+  lining, cervix, vagina, an ovary, uterine tube, fimbriae and ovarian ligament on each side, a short female urethra,
+  and a mammary gland under each breast. They are drawn by hand from the textbook arrangement at adult sizes and set
+  in the atlas's pelvis (the uterus resting on the bladder's dome), then carried to the female frame with everything
+  else. Shapes and places are approximate, and every description says so. There are no broad or round ligaments,
+  no vessels or nerves to them, and no external genitalia beyond the skin's own form. An organ entry with
+  `sex: 'f'` is drawn only on the female body; the atlas's own reproductive organs only on the male.
 - Its skeleton is the male skeleton reshaped. The pelvis is narrower relative to the hips but does not have a
   female pelvis's wider inlet and subpubic angle.
 - The head keeps the form it has on the male, at the female's size.
@@ -166,7 +171,6 @@ Known faults of the new skin:
   the shoulder blades): the patch borders are not where the atlas's were. At rest there are none.
 - Three small regions of the ear and lip have no patch of their own (`Apex of auricle`, `Auricular tubercle`,
   `Tubercle of upper lip`).
-- As a see-through layer in the study views the female skin shows a few darker patches on the thigh and arm.
 
 ## Articulation
 
