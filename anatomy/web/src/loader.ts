@@ -121,6 +121,28 @@ const HAIR_PARAMS = { color: [0.035, 0.024, 0.018], roughness: 0.55, sss: 0.0, s
  */
 /** skin that is finely modelled already */
 const FINE_SKIN = /nail|perionyx|auricle|helix|concha|tragus|scapha|lobule|fossa antihelica|antihelix|eyelid|lip|nostril|umbilicus/i;
+/** Load one model file: in one piece, or, where the manifest says it is stored in pieces, piece by piece. */
+async function loadGlb(base: string, file: string, manifest: Manifest, onProgress?: (f: number) => void) {
+  const pieces = manifest.split?.[file];
+  if (!pieces) return loader.loadAsync(`${base}${file}`, (e) => { if (onProgress && e.total) onProgress(e.loaded / e.total); });
+  const parts: Uint8Array[] = [];
+  for (let i = 0; i < pieces; i++) {
+    const text = manifest.split_encoding === 'base64';
+    const r = await fetch(`${base}${file}.${i}.${text ? 'txt' : 'bin'}`);
+    if (!r.ok) throw new Error(`${file}, piece ${i + 1} of ${pieces}: ${r.status}`);
+    if (text) {
+      const raw = atob((await r.text()).trim()), bytes = new Uint8Array(raw.length);
+      for (let k = 0; k < raw.length; k++) bytes[k] = raw.charCodeAt(k);
+      parts.push(bytes);
+    } else parts.push(new Uint8Array(await r.arrayBuffer()));
+    onProgress?.((i + 1) / pieces);
+  }
+  const whole = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let at = 0;
+  for (const p of parts) { whole.set(p, at); at += p.length; }
+  return loader.parseAsync(whole.buffer, base);
+}
+
 function refineSkin(geom: THREE.BufferGeometry, world: THREE.Matrix4): THREE.BufferGeometry {
   if (!geom.index) return geom;
   const names = Object.keys(geom.attributes), src = names.map((k) => geom.attributes[k] as THREE.BufferAttribute);
@@ -369,7 +391,7 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
   if (!fibreModels) { fibreModels = buildFibreModels(manifest); initClassTables(manifest.tissue_classes); }
   const url = await pickUrl(base, sys.file);
   await loadSheets(base);
-  const gltf = await loader.loadAsync(url, (e) => { if (onProgress && e.total) onProgress(e.loaded / e.total); });
+  const gltf = await loadGlb(base, url.slice(base.length), manifest, onProgress);
   const group = new THREE.Group();
   group.name = name;
   const meshes: OrganMesh[] = [];
@@ -413,7 +435,7 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
   gltf.scene.traverse(addNode);
   // in-house organs (procedural replacements for meshes excluded for licence reasons) live in one small shared file
   if (manifest.inhouse && Object.values(manifest.organs).some((o) => o.inhouse && o.system === name)) {
-    const extra = await (inhouse ??= loader.loadAsync(`${base}${manifest.inhouse.file}`));
+    const extra = await (inhouse ??= loadGlb(base, manifest.inhouse.file, manifest));
     extra.scene.updateMatrixWorld(true);
     extra.scene.traverse(addNode);
   }

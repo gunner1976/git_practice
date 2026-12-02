@@ -229,6 +229,13 @@ The same script also sets the parts of the eye apart. The source gives the whole
 clear parts in front as white shells over the iris; the cornea, the lens and the chambers are now a clear medium, the
 iris has its own colour, and the retina is the dark back of the eye that shows through the pupil.
 
+## As a claude.ai artifact
+
+The app also runs as an artifact, with no server. An artifact serves pages, scripts and data files but not model
+files, so `deploy/pack-artifact.py <out>` writes the page and, beside it, every model as base64 text in pieces of at
+most 9 MB; the manifest's `split` and `split_encoding` tell the loader to fetch the pieces and put them together.
+About 127 MB in 26 files, published in three batches of at most 64 MB.
+
 ## Rebuilding derived data
 
 | After | Run |
