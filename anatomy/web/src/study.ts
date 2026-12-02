@@ -1,0 +1,467 @@
+/**
+ * Study content: the layer names shown on the chips, the MCAT system views (opened by a `#name` in the address),
+ * the organs that can be opened into their parts, and the quiz bank.
+ *
+ * A structure is named by a reference:
+ *   `Left ventricle`      every mesh with exactly that name
+ *   `Liver+`              that name and everything filed under it
+ *   `Heart.g`             everything filed under that group of the source hierarchy
+ *   `sys:skeletal`        a whole system
+ *   any of them with `@r` or `@l` keeps one side only (`@m` keeps what has no side: the midline)
+ * `npm run check:study` resolves every reference against the manifest.
+ */
+
+/** from the structure towards the camera; x is the body's left, y up, z forwards */
+export type View = [number, number, number];
+export const FRONT: View = [0, 0.08, 1], BACK: View = [0, 0.08, -1], LEFT: View = [1, 0.08, 0.1], RIGHT: View = [-1, 0.08, 0.1], TOP: View = [0, 1, 0.12];
+
+export const LAYERS: { system: string; label: string }[] = [
+  { system: 'integumentary', label: 'Skin' },
+  { system: 'muscular', label: 'Muscles' },
+  { system: 'skeletal', label: 'Skeleton' },
+  { system: 'cardiovascular', label: 'Vessels' },
+  { system: 'nervous', label: 'Nerves' },
+  { system: 'respiratory', label: 'Lungs' },
+  { system: 'digestive', label: 'Digestive' },
+  { system: 'urinary', label: 'Urinary' },
+  { system: 'endocrine', label: 'Glands' },
+  { system: 'reproductive', label: 'Reproductive' },
+  { system: 'lymphatic', label: 'Lymph' },
+  { system: 'joints', label: 'Ligaments' },
+  { system: 'fascia', label: 'Fascia' },
+];
+export const layerLabel = (system: string) => LAYERS.find((l) => l.system === system)?.label ?? system;
+
+/** opacity of the see-through skin that shows where the organs of a system sit in the body */
+export const GHOST = 0.14;
+
+export interface StudySystem {
+  /** the name after `#` in the address: letters only */
+  key: string;
+  label: string;
+  /** AAMC content category */
+  aamc: string;
+  blurb: string;
+  /** systems shown, with their opacity */
+  layers: Record<string, number>;
+  /** systems of which only these structures are shown */
+  only?: Record<string, string[]>;
+  /** what the camera frames (default: everything shown at full opacity) */
+  frame?: string[];
+  topics: string[];
+  /** said once, plainly, where the model cannot show what the MCAT asks */
+  gap?: string;
+}
+
+export const STUDY: StudySystem[] = [
+  {
+    key: 'nervous', label: 'Nervous system', aamc: '3A',
+    blurb: 'Central nervous system (brain, spinal cord) and peripheral nerves. Know what each brain region does, the sympathetic and parasympathetic divisions, and how the eye and ear turn a stimulus into a signal.',
+    layers: { nervous: 1, integumentary: GHOST }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear'],
+  },
+  {
+    key: 'endocrine', label: 'Endocrine system', aamc: '3A',
+    blurb: 'Glands that signal through the blood. Know each gland, its hormones, what they act on, and the feedback loops through the hypothalamus and pituitary.',
+    layers: { endocrine: 1, integumentary: GHOST },
+    only: { nervous: ['Hypothalamus'], digestive: ['Pancreas+'], reproductive: ['Testis'], lymphatic: ['Thymus.g'] },
+    topics: ['endocrine'],
+    gap: 'The model is male: there are no ovaries.',
+  },
+  {
+    key: 'respiratory', label: 'Respiratory system', aamc: '3B',
+    blurb: 'Airway, lungs and the muscles of breathing. Know the path of air, negative-pressure breathing, gas exchange by diffusion at the alveoli, and how breathing controls blood pH.',
+    layers: { respiratory: 1, integumentary: GHOST }, only: { muscular: ['Diaphragm'] }, topics: ['airway'],
+    gap: 'Alveoli are too small to model: the lungs are shown as lobes.',
+  },
+  {
+    key: 'circulatory', label: 'Circulatory system', aamc: '3B',
+    blurb: 'Heart, arteries, veins. Know the path of blood through the four chambers and valves, the pulmonary and systemic circuits, and how pressure and resistance change along the vessels.',
+    layers: { cardiovascular: 1, integumentary: GHOST }, topics: ['heart', 'vessels'],
+  },
+  {
+    key: 'lymphatic', label: 'Lymphatic system', aamc: '3B',
+    blurb: 'Lymph vessels, nodes, spleen and thymus. Know that lymph returns leaked fluid to the blood, carries absorbed fats from the gut, and passes through nodes where immune cells meet antigen.',
+    layers: { lymphatic: 1, integumentary: GHOST }, topics: ['immune'],
+  },
+  {
+    key: 'immune', label: 'Immune system', aamc: '3B',
+    blurb: 'Innate and adaptive immunity. Know where B and T cells are made and mature (bone marrow, thymus) and where they are activated (lymph nodes, spleen).',
+    layers: { lymphatic: 1, integumentary: GHOST }, topics: ['immune'],
+    gap: 'Bone marrow is inside the bones and is not modelled separately.',
+  },
+  {
+    key: 'digestive', label: 'Digestive system', aamc: '3B',
+    blurb: 'The canal from mouth to anus and the organs that empty into it. Know what is digested and absorbed where, the enzymes and hormones involved, and the roles of the liver, gallbladder and pancreas.',
+    // (without the peritoneal sheets, which hang in front of the intestines like a curtain)
+    layers: { integumentary: GHOST }, only: { digestive: ['Digestive canal.g', 'Liver+', 'Gallbladder', 'Pancreas+', 'Extrahepatic bile ducts.g', 'Mouth.g', 'Pharynx.g'] }, topics: ['digestive'],
+  },
+  {
+    key: 'excretory', label: 'Excretory system', aamc: '3B',
+    blurb: 'Kidneys, ureters, bladder, urethra. Know filtration, reabsorption and secretion along the nephron, and how the kidney controls blood pressure, osmolarity and pH.',
+    layers: { urinary: 1, integumentary: GHOST },
+    only: { cardiovascular: ['Left renal artery', 'Right renal artery', 'Left renal vein', 'Right renal vein', 'Abdominal aorta', 'Inferior vena cava (abdominal part)'], endocrine: ['Suprarenal gland'] },
+    topics: ['excretory'],
+    gap: 'The nephron is microscopic: the kidney is shown whole, without its segments.',
+  },
+  {
+    key: 'reproductive', label: 'Reproductive system', aamc: '3B',
+    blurb: 'Gonads, ducts and glands. Know the path of sperm, what each gland adds to semen, and the hormonal control of gamete production.',
+    layers: { reproductive: 1, integumentary: GHOST }, only: { urinary: ['Urinary bladder', 'Urethra'] }, topics: ['reproductive'],
+    gap: 'The model is male only: female anatomy is not in it.',
+  },
+  {
+    key: 'muscular', label: 'Muscular system', aamc: '3B',
+    blurb: 'Skeletal muscle on the skeleton. Know the three muscle types, the sarcomere and sliding filaments, and that muscles work in antagonistic pairs because they can only pull.',
+    layers: { muscular: 1, skeletal: 1 }, topics: ['muscles'],
+  },
+  {
+    key: 'skeletal', label: 'Skeletal system', aamc: '3B',
+    blurb: 'Bone and cartilage. Know the axial and appendicular skeleton, bone as a calcium store, red and yellow marrow, and the difference between ligaments and tendons.',
+    layers: { skeletal: 1 }, topics: ['skeleton'],
+  },
+  {
+    key: 'skin', label: 'Skin', aamc: '3B',
+    blurb: 'The largest organ. Know its layers (epidermis, dermis, hypodermis), and its part in temperature control, water balance and defence.',
+    layers: { integumentary: 1 }, topics: [],
+    gap: 'The skin is modelled as a surface: its layers are not shown.',
+  },
+];
+
+/** organs worth opening on their own, for the Explore page */
+export const ORGANS: { label: string; refs: string[]; view?: View }[] = [
+  { label: 'Heart', refs: ['Heart.g', 'Arteries of heart.g', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Coronary sinus'], view: FRONT },
+  { label: 'Brain', refs: ['Brain.g'], view: LEFT },
+  { label: 'Lungs and airway', refs: ['Respiratory system.g'], view: FRONT },
+  { label: 'Liver', refs: ['Liver+', 'Gallbladder', 'Bile duct'], view: FRONT },
+  { label: 'Digestive canal', refs: ['Digestive canal.g', 'Liver+', 'Gallbladder', 'Pancreas+'], view: FRONT },
+  { label: 'Kidneys and bladder', refs: ['Urinary system.g'], view: FRONT },
+  { label: 'Eye', refs: ['Eye.g@r', 'Optic nerve (II)@r'], view: [-0.6, 0.2, 1] },
+  { label: 'Ear', refs: ['Auditory ossicles.g@r', 'Ear.g@r', 'Inner ear.g@r', 'Vestibulocochlear nerve (VIII)@r'], view: [-1, 0.15, 0.6] },
+  { label: 'Spine', refs: ['Vertebral column.g', 'Intervertebral symphysis.g'], view: [-1, 0.05, 0.25] },
+  { label: 'Knee joint', refs: ['Femur@r', 'Tibia@r', 'Fibula@r', 'Patella@r', 'Anterior cruciate ligament@r', 'Posterior cruciate ligament@r', 'Medial meniscus@r', 'Lateral meniscus@r', 'Fibular collateral ligament@r', 'Superficial part of tibial collateral ligament@r'], view: FRONT },
+];
+
+export interface QuizItem {
+  /** the name she is expected to know (the MCAT's, where it differs from the model's) */
+  label: string;
+  refs: string[];
+  /** what it does, written without naming it: used as the clue and as the explanation */
+  fact: string;
+  /** structures taken away so that this one can be seen */
+  hide?: string[];
+  view?: View;
+  /** cannot be reached by a tap in the whole scene: never asked as "tap it" */
+  inside?: boolean;
+}
+export interface QuizTopic {
+  key: string;
+  label: string;
+  /** what is on screen for the whole topic, besides the items themselves */
+  scene: string[];
+  /** systems drawn see-through for bearings */
+  ghost?: string[];
+  view: View;
+  items: QuizItem[];
+}
+
+const ATRIA_OFF = ['Left atrium', 'Right atrium', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Arteries of heart.g', 'Left pulmonary artery', 'Right pulmonary artery', 'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Coronary sinus', 'Inferior vena cava (thoracic part)'];
+const VALVES: View = [0.15, 1, -0.45];
+const HALF_OFF = ['Brain.g@l'];
+
+export const TOPICS: QuizTopic[] = [
+  {
+    key: 'heart', label: 'Heart: chambers and valves', view: FRONT,
+    scene: ['Heart.g', 'Arteries of heart.g', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Inferior vena cava (thoracic part)', 'Left pulmonary artery', 'Right pulmonary artery', 'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein'],
+    items: [
+      { label: 'Right atrium', refs: ['Right atrium'], fact: 'Receives oxygen-poor blood returning from the body through the two venae cavae. The SA node, the pacemaker, sits in its wall.', view: [-0.8, 0.1, 0.7] },
+      { label: 'Right ventricle', refs: ['Right ventricle'], fact: 'Pumps oxygen-poor blood through the pulmonary valve to the lungs. Its wall is thin because the pulmonary circuit is low pressure.' },
+      { label: 'Left atrium', refs: ['Left atrium'], fact: 'Receives oxygen-rich blood returning from the lungs through the pulmonary veins.', view: [0.3, 0.2, -1] },
+      { label: 'Left ventricle', refs: ['Left ventricle'], fact: 'Pumps oxygen-rich blood through the aortic valve to the whole body. It has the thickest wall of the four chambers because it works against systemic pressure.', view: [0.9, 0, 0.5] },
+      { label: 'Tricuspid valve', refs: ['Septal leaflet of right atrioventricular valve', 'Inferior leaflet of right atrioventricular valve'], fact: 'The atrioventricular valve on the right side, with three cusps. It shuts when the ventricle contracts, so blood cannot go back into the atrium.', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Mitral (bicuspid) valve', refs: ['Posterior leaflet of left atrioventricular valve'], fact: 'The atrioventricular valve on the left side, with two cusps. Its closing, together with its partner on the right, is the first heart sound ("lub").', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Aortic valve', refs: ['Left coronary leaflet', 'Right coronary leaflet', 'Non-coronary leaflet'], fact: 'The semilunar valve at the exit of the left ventricle. It shuts when the ventricle relaxes; that closing, with its partner on the right, is the second heart sound ("dub").', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Pulmonary valve', refs: ['Anterior semilunar leaflet of pulmonary valve', 'Left semilunar leaflet of pulmonary valve', 'Right semilunar leaflet of pulmonary valve'], fact: 'The semilunar valve at the exit of the right ventricle, on the way to the lungs.', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Aorta', refs: ['Ascending aorta', 'Aortic arch'], fact: 'The largest artery. It carries oxygen-rich blood out of the left ventricle; the coronary arteries are its first branches.' },
+      { label: 'Pulmonary trunk', refs: ['Pulmonary trunk'], fact: 'Carries oxygen-poor blood away from the right ventricle towards the lungs. It is an artery because it leaves the heart, whatever the oxygen content of its blood.' },
+      { label: 'Superior vena cava', refs: ['Superior vena cava'], fact: 'Returns oxygen-poor blood from the head, arms and upper body to the right atrium.', view: [-0.7, 0.2, 0.7] },
+      { label: 'Inferior vena cava', refs: ['Inferior vena cava (thoracic part)'], fact: 'Returns oxygen-poor blood from the abdomen and legs to the right atrium.', view: [-0.5, -0.5, -0.8] },
+      { label: 'Pulmonary veins', refs: ['Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein'], fact: 'Carry oxygen-rich blood from the lungs to the left atrium: in the adult, the only veins whose blood is rich in oxygen.', view: [0.2, 0.25, -1] },
+      { label: 'Coronary arteries', refs: ['Left coronary artery', 'Right coronary artery', 'Anterior interventricular artery', 'Circumflex artery of heart'], fact: 'Supply the heart muscle itself. They branch from the root of the aorta and fill mostly while the heart relaxes (diastole).' },
+      { label: 'Papillary muscles', refs: ['Anterior papillary muscle of right ventricle', 'Inferior papillary muscle of right ventricle', 'Septal papillary muscle of right ventricle', 'Inferior papillary muscle of left ventricle'], fact: 'Pull on the chordae tendineae when the ventricles contract, so the cusps of the atrioventricular valves are not pushed back into the atria.', hide: [...ATRIA_OFF, 'Left ventricle', 'Right ventricle'], view: [0.2, 0.3, 1], inside: true },
+    ],
+  },
+  {
+    key: 'vessels', label: 'Great vessels', view: FRONT, ghost: ['integumentary'],
+    scene: ['Heart.g', 'Aorta.g', 'Ascending aorta', 'Aortic arch', 'Thoracic aorta', 'Abdominal aorta', 'Superior vena cava', 'Inferior vena cava (thoracic part)', 'Inferior vena cava (abdominal part)', 'Pulmonary trunk', 'Left pulmonary artery', 'Right pulmonary artery', 'Hepatic portal vein', 'Tributaries of hepatic portal vein.g', 'Internal jugular vein', 'Left common carotid artery', 'Right common carotid artery', 'Left renal artery', 'Right renal artery', 'Left renal vein', 'Right renal vein', 'Femoral artery', 'Femoral vein', 'Common iliac artery', 'Common iliac vein', 'Left subclavian artery', 'Right subclavian artery', 'Brachiocephalic trunk'],
+    items: [
+      { label: 'Abdominal aorta', refs: ['Abdominal aorta'], fact: 'The main artery below the diaphragm. Its branches feed the gut, kidneys and legs; pressure here is high and pulsing.' },
+      { label: 'Inferior vena cava', refs: ['Inferior vena cava (abdominal part)', 'Inferior vena cava (thoracic part)'], fact: 'The largest vein. Blood here is at the lowest pressure of the systemic circuit, and is moved along by breathing and by valves and muscle in the limbs below it.' },
+      { label: 'Hepatic portal vein', refs: ['Hepatic portal vein'], fact: 'Carries nutrient-rich blood from the capillaries of the gut to the capillaries of the liver: two capillary beds in a row, before the blood returns to the heart.', inside: true },
+      { label: 'Common carotid arteries', refs: ['Left common carotid artery', 'Right common carotid artery'], fact: 'Carry blood up the neck to the head and brain. Pressure sensors (baroreceptors) at their fork report blood pressure to the brainstem.' },
+      { label: 'Internal jugular veins', refs: ['Internal jugular vein'], fact: 'Drain blood from the brain and face down the neck towards the superior vena cava.' },
+      { label: 'Renal arteries', refs: ['Left renal artery', 'Right renal artery'], fact: 'Branch straight off the aorta to the kidneys, which take about a fifth of the cardiac output for filtering.', inside: true },
+      { label: 'Pulmonary arteries', refs: ['Left pulmonary artery', 'Right pulmonary artery', 'Pulmonary trunk'], fact: 'Carry oxygen-poor blood to the lungs. They belong to the low-pressure pulmonary circuit.', inside: true },
+      { label: 'Femoral artery', refs: ['Femoral artery'], fact: 'The main artery of the thigh, continuing from the external iliac artery; its pulse can be felt at the groin.' },
+      { label: 'Subclavian arteries', refs: ['Left subclavian artery', 'Right subclavian artery'], fact: 'Run under the collarbones to supply the arms.' },
+    ],
+  },
+  {
+    key: 'airway', label: 'Lungs and airway', view: FRONT,
+    scene: ['Respiratory system.g', 'Diaphragm', 'Thyroid cartilage', 'Cricoid cartilage'],
+    items: [
+      { label: 'Trachea', refs: ['Trachea'], fact: 'The windpipe. C-shaped rings of cartilage hold it open, and its ciliated lining sweeps mucus and trapped particles up and out.' },
+      { label: 'Right main bronchus', refs: ['Right main bronchus'], fact: 'One of the two branches of the trachea. It is wider and more vertical than its partner, so inhaled objects lodge here more often.', hide: ['Lungs.g'], inside: true },
+      { label: 'Left main bronchus', refs: ['Left main bronchus'], fact: 'One of the two branches of the trachea. It is longer and more horizontal than its partner because it passes under the aortic arch.', hide: ['Lungs.g'], inside: true },
+      { label: 'Segmental bronchi', refs: ['Bronchi.g'], fact: 'The branching airways inside the lungs. They keep dividing into bronchioles, which have smooth muscle but no cartilage, and end in alveoli.', hide: ['Lungs.g'], inside: true },
+      { label: 'Right lung, superior lobe', refs: ['Superior lobe of right lung'], fact: 'The top one of the three lobes of the right lung.' },
+      { label: 'Right lung, middle lobe', refs: ['Middle lobe of right lung'], fact: 'A lobe that only the right lung has: the left lung has two lobes, which leaves room for the heart.' },
+      { label: 'Right lung, inferior lobe', refs: ['Inferior lobe of right lung'], fact: 'The lowest lobe of the right lung, resting on the diaphragm.', view: [-0.8, 0.05, -0.6] },
+      { label: 'Left lung, superior lobe', refs: ['Superior lobe of left lung'], fact: 'The upper one of the two lobes of the left lung, with a notch where the heart sits.' },
+      { label: 'Left lung, inferior lobe', refs: ['Inferior lobe of left lung'], fact: 'The lower one of the two lobes of the left lung.', view: [0.8, 0.05, -0.6] },
+      { label: 'Diaphragm', refs: ['Diaphragm'], fact: 'The main muscle of breathing in. It contracts and flattens, the chest cavity grows, pressure inside falls below atmospheric, and air flows in.', view: [0, -0.5, 1] },
+      { label: 'Epiglottis', refs: ['Epiglottis'], fact: 'A flap of cartilage that folds over the opening of the larynx during swallowing, so food goes down the oesophagus and not the airway.', view: [0.6, 0.3, -0.8] },
+      { label: 'Larynx (thyroid cartilage)', refs: ['Thyroid cartilage'], fact: 'The largest cartilage of the voice box, which holds the vocal cords.' },
+    ],
+  },
+  {
+    key: 'lobes', label: 'Brain: lobes and surface', view: LEFT,
+    scene: ['Brain.g'],
+    items: [
+      { label: 'Frontal lobe', refs: ['Frontal lobe.g'], fact: 'Planning, judgement, impulse control and voluntary movement. The prefrontal cortex and, usually on the left, Broca\'s area for producing speech are here.' },
+      { label: 'Parietal lobe', refs: ['Parietal lobe.g'], fact: 'Processes touch, pressure, temperature and pain from the body, and spatial awareness.' },
+      { label: 'Temporal lobe', refs: ['Temporal lobe.g'], fact: 'Hearing, understanding language (Wernicke\'s area, usually on the left), and, deeper in, memory and emotion.' },
+      { label: 'Occipital lobe', refs: ['Occipital lobe.g'], fact: 'Vision: the primary visual cortex is at the back of the brain.', view: [0.8, 0.1, -0.7] },
+      { label: 'Cerebellum', refs: ['Cerebellum.g'], fact: 'Coordinates movement, posture and balance. Alcohol impairs it, giving clumsiness and slurred speech.', view: [0.8, -0.1, -0.7] },
+      { label: 'Precentral gyrus (primary motor cortex)', refs: ['Precentral gyrus'], fact: 'The strip of frontal cortex just in front of the central sulcus. It sends the commands for voluntary movement, laid out as a map of the body.' },
+      { label: 'Postcentral gyrus (primary somatosensory cortex)', refs: ['Postcentral gyrus'], fact: 'The strip of parietal cortex just behind the central sulcus. It receives touch from the body, laid out as a map in which the hands and lips take the most room.' },
+      { label: 'Pons', refs: ['Pons'], fact: 'The bulge of the brainstem between the midbrain and the medulla. It relays between the cortex and the cerebellum and takes part in sleep and breathing.', view: [0.5, -0.5, 0.7] },
+      { label: 'Medulla oblongata', refs: ['Medulla oblongata+'], fact: 'The lowest part of the brainstem, continuous with the spinal cord. It runs breathing, heart rate and blood pressure: damage here is fatal.', view: [0.5, -0.5, 0.7] },
+    ],
+  },
+  {
+    key: 'midline', label: 'Brain: cut down the middle', view: LEFT,
+    scene: ['Brain.g@r', 'Brain.g@m', 'Hypophysis.g', 'Pineal gland'],
+    items: [
+      { label: 'Corpus callosum', refs: ['Corpus callosum'], fact: 'The thick band of nerve fibres that joins the two hemispheres. When it is cut ("split brain"), each half works without knowing what the other sees.', hide: HALF_OFF },
+      { label: 'Thalamus', refs: ['Thalamus@r'], fact: 'The relay station for the senses: every sense except smell passes through here on its way to the cortex.', hide: HALF_OFF },
+      { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'Keeps the body in balance: hunger, thirst, temperature, sex drive. It controls the pituitary, and so links the nervous system to the endocrine system.', hide: HALF_OFF },
+      { label: 'Pituitary gland', refs: ['Hypophysis.g'], fact: 'The "master gland" hanging under the hypothalamus. Its front part releases FSH, LH, ACTH, TSH, prolactin and growth hormone; its back part releases ADH and oxytocin.', hide: HALF_OFF },
+      { label: 'Pineal gland', refs: ['Pineal gland'], fact: 'Releases melatonin in the dark, setting the daily (circadian) rhythm.', hide: HALF_OFF, inside: true },
+      { label: 'Midbrain', refs: ['Midbrain@r', 'Midbrain.g@r'], fact: 'The top of the brainstem. Its colliculi drive reflexes to sights and sounds, and the substantia nigra, which makes dopamine, is here.', hide: HALF_OFF },
+      { label: 'Superior colliculus', refs: ['Superior colliculus@r'], fact: 'The upper pair of bumps on the back of the midbrain: reflexes to things seen, such as turning the eyes towards a flash.', hide: HALF_OFF, view: [0.7, 0.3, -0.7] },
+      { label: 'Inferior colliculus', refs: ['Inferior colliculus@r'], fact: 'The lower pair of bumps on the back of the midbrain: reflexes to sounds, such as startling at a bang.', hide: HALF_OFF, view: [0.7, 0.3, -0.7] },
+      { label: 'Pons', refs: ['Pons@r'], fact: 'The bulge of the brainstem below the midbrain. It relays between the cortex and the cerebellum.', hide: HALF_OFF },
+      { label: 'Medulla oblongata', refs: ['Medulla oblongata+@r'], fact: 'The lowest part of the brainstem: the centres for breathing, heart rate and blood pressure, and reflexes such as swallowing and vomiting.', hide: HALF_OFF },
+      { label: 'Cerebellum', refs: ['Cerebellum.g@r'], fact: 'The "little brain" behind the brainstem: balance and the fine timing of movement.', hide: HALF_OFF },
+      { label: 'Optic chiasm', refs: ['Optic chiasm'], fact: 'Where the nerves from the two eyes meet. Fibres from the nasal half of each retina cross here, so each side of the brain sees the opposite half of the visual field.', hide: HALF_OFF, view: [0.8, -0.3, 0.6] },
+    ],
+  },
+  {
+    key: 'deep', label: 'Brain: limbic system and basal ganglia', view: [0.8, 0.45, 0.6],
+    scene: ['Diencephalon.g', 'Brainstem.g', 'Corpus striatum.g', 'Hippocampus', 'Amygdaloid body', 'Fornix', 'Mamillary body', 'Cerebellum.g'],
+    items: [
+      { label: 'Hippocampus', refs: ['Hippocampus'], fact: 'Turns short-term memories into long-term ones. Damage leaves old memories intact but stops new ones forming (anterograde amnesia).' },
+      { label: 'Amygdala', refs: ['Amygdaloid body'], fact: 'Fear, aggression and the emotional weight of memories. It sits at the tip of the hippocampus.' },
+      { label: 'Thalamus', refs: ['Thalamus'], fact: 'The paired relay station at the centre of the brain: sensory signals, except smell, are sorted here and sent on to the cortex.' },
+      { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'Below the thalamus. It drives feeding, fighting, fleeing and sexual behaviour, and releases the hormones that control the pituitary.', view: [0.6, -0.4, 0.8] },
+      { label: 'Basal ganglia', refs: ['Corpus striatum.g'], fact: 'A group of nuclei that make movement smooth and help start it. The loss of dopamine input to them causes Parkinson\'s disease.' },
+      { label: 'Fornix', refs: ['Fornix'], fact: 'The arch of fibres that carries output from the hippocampus to the mamillary bodies: part of the limbic circuit for memory.' },
+      { label: 'Lateral geniculate nucleus', refs: ['Lateral geniculate body'], fact: 'The part of the thalamus that relays vision: fibres from the optic tract end here, and the next neurons run to the visual cortex.', view: [0.6, -0.3, -0.8] },
+      { label: 'Medial geniculate nucleus', refs: ['Medial geniculate body'], fact: 'The part of the thalamus that relays hearing on its way to the auditory cortex.', view: [0.6, -0.3, -0.8] },
+    ],
+  },
+  {
+    key: 'eye', label: 'Eye', view: [-0.55, 0.2, 1],
+    scene: ['Eyeball.g@r', 'Optic nerve (II)@r', 'Optic chiasm', 'Optic tract@r'],
+    items: [
+      { label: 'Cornea', refs: ['Cornea@r'], fact: 'The clear window at the front. It does most of the bending of light: more than the lens does.' },
+      { label: 'Sclera', refs: ['Sclera@r'], fact: 'The tough white coat that gives the eyeball its shape and protects it.', view: [-1, 0.3, 0.2] },
+      { label: 'Iris', refs: ['Iris@r'], fact: 'The coloured ring of muscle that sets the size of the pupil: parasympathetic input narrows it, sympathetic input widens it.', hide: ['Cornea@r', 'Anterior chamber of eyeball@r', 'Anterior segment of eyeball@r'], inside: true },
+      { label: 'Lens', refs: ['Lens@r'], fact: 'Fine-tunes the focus. The ciliary muscle changes its shape so that near or far objects are sharp on the retina (accommodation).', hide: ['Sclera@r', 'Cornea@r', 'Iris@r', 'Anterior chamber of eyeball@r', 'Anterior segment of eyeball@r'], view: [-0.9, 0.2, 0.6], inside: true },
+      { label: 'Retina', refs: ['Retina@r'], fact: 'The layer of photoreceptors at the back. Rods work in dim light without colour; cones give colour and detail and are packed into the fovea.', hide: ['Sclera@r', 'Posterior segment of eyeball@r'], view: [-0.7, 0.3, -0.8], inside: true },
+      { label: 'Vitreous body', refs: ['Vitreous body@r'], fact: 'The clear gel that fills the eyeball behind the lens and keeps the retina pressed in place.', hide: ['Sclera@r', 'Retina@r', 'Posterior segment of eyeball@r'], view: [-0.7, 0.3, -0.8], inside: true },
+      { label: 'Optic nerve', refs: ['Optic nerve (II)@r'], fact: 'The axons of the retinal ganglion cells, leaving the eye for the brain. Where it leaves there are no photoreceptors: the blind spot.', view: [-0.6, 0.6, -0.6] },
+      { label: 'Optic chiasm', refs: ['Optic chiasm'], fact: 'The crossing in front of the pituitary where fibres from the nasal half of each retina change sides.', view: [-0.3, 0.9, -0.3] },
+    ],
+  },
+  {
+    key: 'ear', label: 'Ear', view: [-1, 0.15, 0.55],
+    scene: ['Auditory ossicles.g@r', 'Tympanic membrane@r', 'Auditory tube@r', 'Inner ear.g@r', 'Vestibulocochlear nerve (VIII)@r'],
+    items: [
+      { label: 'Tympanic membrane (eardrum)', refs: ['Tympanic membrane@r'], fact: 'Vibrates when sound waves reach the end of the ear canal, and passes the vibration to the first of the three little bones.' },
+      { label: 'Malleus', refs: ['Malleus@r'], fact: 'The first of the three ossicles (the "hammer"), attached to the eardrum.' },
+      { label: 'Incus', refs: ['Incus@r'], fact: 'The middle one of the three ossicles (the "anvil").' },
+      { label: 'Stapes', refs: ['Stapes@r'], fact: 'The last and smallest ossicle (the "stirrup"). Its footplate pushes on the oval window, passing the amplified vibration to the fluid of the inner ear.' },
+      { label: 'Cochlea', refs: ['Cochlea@r'], fact: 'The coiled organ of hearing. Hair cells on its basilar membrane turn vibration into nerve signals: high pitches near the base, low pitches near the tip.' },
+      { label: 'Semicircular canals', refs: ['Anterior semicircular canal@r', 'Posterior semicircular canal@r', 'Lateral semicircular canal@r'], fact: 'Three loops at right angles. Fluid moving in them when the head turns signals rotation: part of the sense of balance.' },
+      { label: 'Vestibule', refs: ['Vestibule@r'], fact: 'The chamber between the cochlea and the canals. Its utricle and saccule sense straight-line acceleration and the pull of gravity.' },
+      { label: 'Auditory (Eustachian) tube', refs: ['Auditory tube@r'], fact: 'Joins the middle ear to the throat and evens out the air pressure on the two sides of the eardrum.' },
+      { label: 'Vestibulocochlear nerve', refs: ['Vestibulocochlear nerve (VIII)@r'], fact: 'Cranial nerve VIII: carries hearing and balance signals from the inner ear to the brainstem.' },
+    ],
+  },
+  {
+    key: 'endocrine', label: 'Endocrine glands', view: FRONT, ghost: ['integumentary'],
+    scene: ['Endocrine glands.g', 'Hypothalamus', 'Pancreas+', 'Testis', 'Thymus.g'],
+    items: [
+      { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'Part of the brain that controls the pituitary. It sends releasing hormones to the front lobe through portal vessels, and makes the ADH and oxytocin that the back lobe releases.', view: [0.8, 0.1, 0.6] },
+      { label: 'Anterior pituitary', refs: ['Adenohypophysis'], fact: 'Makes and releases FSH, LH, ACTH, TSH, prolactin, endorphins and growth hormone when told to by releasing hormones from above.', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Posterior pituitary', refs: ['Neurohypophysis'], fact: 'Makes no hormones of its own: it stores and releases ADH (vasopressin) and oxytocin, which are made by neurons whose axons end here.', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Pineal gland', refs: ['Pineal gland'], fact: 'Releases melatonin, which follows the light and dark of the day.', view: [0.8, 0.1, -0.6], inside: true },
+      { label: 'Thyroid gland', refs: ['Thyroid gland'], fact: 'Makes T3 and T4, which raise the metabolic rate and need iodine, and calcitonin, which lowers blood calcium.' },
+      { label: 'Parathyroid glands', refs: ['Superior parathyroid gland', 'Inferior parathyroid gland'], fact: 'Four small glands that release PTH, which raises blood calcium: bone is broken down, the kidney keeps calcium and activates vitamin D.', view: BACK, inside: true },
+      { label: 'Adrenal glands', refs: ['Suprarenal gland'], fact: 'One on top of each kidney. The cortex makes cortisol, aldosterone and sex hormones (steroids); the medulla makes epinephrine and norepinephrine.' },
+      { label: 'Pancreas', refs: ['Pancreas+'], fact: 'Its islets release insulin (beta cells) to lower blood glucose, glucagon (alpha cells) to raise it, and somatostatin (delta cells). The rest of the organ makes digestive enzymes.' },
+      { label: 'Testes', refs: ['Testis'], fact: 'Make testosterone (Leydig cells, under LH) and sperm (seminiferous tubules, supported by Sertoli cells under FSH).' },
+      { label: 'Thymus', refs: ['Thymus.g'], fact: 'Where T cells mature and are selected. It is largest in childhood and shrinks after puberty.' },
+    ],
+  },
+  {
+    key: 'digestive', label: 'Digestive organs', view: FRONT, ghost: ['integumentary'],
+    scene: ['Digestive canal.g', 'Liver+', 'Gallbladder', 'Pancreas+', 'Bile duct', 'Major salivary glands.g', 'Tongue', 'Pharynx.g'],
+    items: [
+      { label: 'Oesophagus', refs: ['Oesophagus'], fact: 'Carries food from the pharynx to the stomach by waves of muscle contraction (peristalsis). Nothing is digested here.', view: [0.5, 0.1, 0.9] },
+      { label: 'Stomach', refs: ['Stomach'], fact: 'Parietal cells release HCl and chief cells release pepsinogen, so protein digestion begins here. Food is churned into chyme.' },
+      { label: 'Duodenum', refs: ['Duodenum'], fact: 'The first part of the small intestine, where most chemical digestion takes place. Bile and pancreatic juice enter here, and it releases secretin and CCK.', hide: ['Liver+', 'Gallbladder', 'Colon.g', 'Stomach'], inside: true },
+      { label: 'Jejunum and ileum', refs: ['Jejunum'], fact: 'The long, coiled part of the small intestine, where most nutrients are absorbed across villi and microvilli.', hide: ['Colon.g'] },
+      { label: 'Liver', refs: ['Liver+'], fact: 'Makes bile, receives the blood from the gut through the portal vein, stores glycogen, makes urea, albumin and clotting factors, and detoxifies drugs.' },
+      { label: 'Gallbladder', refs: ['Gallbladder'], fact: 'Stores and concentrates bile, and squeezes it out when CCK arrives. Bile emulsifies fat: it is not an enzyme.', hide: ['Liver+'], view: [-0.3, -0.3, 1], inside: true },
+      { label: 'Pancreas', refs: ['Pancreas+'], fact: 'Releases bicarbonate, which neutralises stomach acid, and amylase, lipase, trypsinogen and chymotrypsinogen into the duodenum.', hide: ['Stomach', 'Liver+', 'Colon.g', 'Jejunum', 'Gallbladder'], inside: true },
+      { label: 'Large intestine (colon)', refs: ['Colon.g'], fact: 'Absorbs water and salts and compacts the waste. Its bacteria make vitamin K and biotin.' },
+      { label: 'Appendix', refs: ['Vermiform appendix'], fact: 'A small blind pouch off the start of the large intestine, with lymphoid tissue in its wall.', hide: ['Jejunum'], view: [-0.4, -0.2, 1], inside: true },
+      { label: 'Salivary glands', refs: ['Major salivary glands.g'], fact: 'Release saliva with amylase, which starts the digestion of starch in the mouth, and lipase.', view: [-0.9, 0.1, 0.5] },
+      { label: 'Pharynx', refs: ['Pharynx.g'], fact: 'The throat: the shared passage for air and food, behind the nose and mouth.', view: [-0.9, 0.1, -0.4] },
+    ],
+  },
+  {
+    key: 'excretory', label: 'Kidneys and urinary tract', view: FRONT, ghost: ['integumentary'],
+    scene: ['Urinary system.g', 'Left renal artery', 'Right renal artery', 'Left renal vein', 'Right renal vein', 'Abdominal aorta', 'Inferior vena cava (abdominal part)', 'Suprarenal gland'],
+    items: [
+      { label: 'Kidney', refs: ['Kidney'], fact: 'Filters the blood and makes urine. Each one holds about a million nephrons, and it also sets blood pressure, osmolarity and pH and releases erythropoietin.' },
+      { label: 'Renal pelvis', refs: ['Renal pelvis'], fact: 'The funnel inside the kidney that gathers urine from the collecting ducts and passes it to the ureter.', hide: ['Kidney'], inside: true },
+      { label: 'Ureter', refs: ['Ureter'], fact: 'The tube that carries urine from the kidney to the bladder, moved along by peristalsis.' },
+      { label: 'Urinary bladder', refs: ['Urinary bladder'], fact: 'Stores urine. Its wall is the detrusor muscle, which contracts under parasympathetic control to empty it.' },
+      { label: 'Urethra', refs: ['Urethra'], fact: 'The tube from the bladder to the outside. Its internal sphincter is smooth muscle (involuntary) and its external sphincter is skeletal muscle (voluntary).', view: [0.9, 0, 0.4] },
+      { label: 'Renal arteries', refs: ['Left renal artery', 'Right renal artery'], fact: 'Bring blood from the aorta to be filtered. Inside the kidney they branch down to the afferent arterioles that feed each glomerulus.' },
+      { label: 'Renal veins', refs: ['Left renal vein', 'Right renal vein'], fact: 'Return filtered blood to the inferior vena cava.' },
+      { label: 'Adrenal glands', refs: ['Suprarenal gland'], fact: 'Sit on top of the kidneys. Their aldosterone makes the kidney keep sodium and water, which raises blood pressure.' },
+    ],
+  },
+  {
+    key: 'reproductive', label: 'Reproductive system (male)', view: [0.85, 0.05, 0.55], ghost: ['integumentary'],
+    scene: ['Genital systems.g', 'Urinary bladder', 'Urethra'],
+    items: [
+      { label: 'Testis', refs: ['Testis'], fact: 'Where sperm are made, in the seminiferous tubules, and where testosterone is made. It hangs outside the body because sperm form best a few degrees below body temperature.' },
+      { label: 'Epididymis', refs: ['Epididymis'], fact: 'The coiled tube on the back of the testis where sperm are stored and gain the ability to swim.' },
+      { label: 'Vas (ductus) deferens', refs: ['Ductus deferens'], fact: 'The muscular tube that carries sperm up from the epididymis, over the bladder, to the ejaculatory duct.' },
+      { label: 'Seminal vesicle', refs: ['Seminal gland'], fact: 'Adds a fructose-rich fluid that feeds the sperm: most of the volume of semen.', view: [0.4, 0.2, -0.9] },
+      { label: 'Prostate', refs: ['Prostate'], fact: 'Adds a milky, alkaline fluid that helps sperm survive the acidity of the female tract. The urethra runs through it.' },
+      { label: 'Ejaculatory duct', refs: ['Ejaculatory duct'], fact: 'The short duct through the prostate where the vas deferens and the seminal vesicle join before the urethra.', hide: ['Prostate'], view: [0.4, 0.2, -0.9], inside: true },
+      { label: 'Urethra', refs: ['Urethra'], fact: 'In the male, the shared final passage for urine and semen.', hide: ['Prostate', 'Corpus spongiosum of penis', 'Glans penis'], inside: true },
+      { label: 'Erectile tissue (corpora cavernosa)', refs: ['Corpus cavernosum of penis'], fact: 'Spongy tissue that fills with blood under parasympathetic control to produce an erection.' },
+    ],
+  },
+  {
+    key: 'skeleton', label: 'Skeleton', view: FRONT,
+    scene: ['sys:skeletal'],
+    items: [
+      { label: 'Skull (cranium)', refs: ['Cranium.g'], fact: 'Flat bones joined by sutures, which are immovable joints. Part of the axial skeleton; it protects the brain.' },
+      { label: 'Mandible', refs: ['Mandible'], fact: 'The lower jaw: the only bone of the skull that moves freely.' },
+      { label: 'Cervical vertebrae', refs: ['Cervical vertebrae.g'], fact: 'The seven vertebrae of the neck. The first two, the atlas and the axis, let the head nod and turn.', view: [-0.9, 0.1, 0.4] },
+      { label: 'Thoracic vertebrae', refs: ['Thoracic vertebrae.g'], fact: 'The twelve vertebrae that carry the ribs.', view: BACK },
+      { label: 'Lumbar vertebrae', refs: ['Lumbar vertebrae.g'], fact: 'The five large vertebrae of the lower back, which carry the most weight.', view: BACK },
+      { label: 'Ribs', refs: ['Ribs.g'], fact: 'Twelve pairs of curved bones that protect the heart and lungs and move with every breath. Axial skeleton.' },
+      { label: 'Sternum', refs: ['Sternum.g'], fact: 'The breastbone: a flat bone at the front of the chest, with red marrow that makes blood cells.' },
+      { label: 'Clavicle', refs: ['Clavicle'], fact: 'The collarbone. With the scapula it forms the pectoral girdle, which joins the arm to the axial skeleton.' },
+      { label: 'Scapula', refs: ['Scapula'], fact: 'The shoulder blade: a flat bone on the back of the ribcage that carries the socket of the shoulder joint.', view: BACK },
+      { label: 'Humerus', refs: ['Humerus'], fact: 'The single long bone of the upper arm.' },
+      { label: 'Radius', refs: ['Radius'], fact: 'The forearm bone on the thumb side. It turns around its neighbour when the palm is turned over.' },
+      { label: 'Ulna', refs: ['Ulna'], fact: 'The forearm bone on the little-finger side. Its upper end is the point of the elbow.', view: BACK },
+      { label: 'Hip bone', refs: ['Hip bone'], fact: 'Forms the pelvic girdle, which joins the leg to the axial skeleton. The socket of the hip joint is in it.' },
+      { label: 'Sacrum', refs: ['Sacrum'], fact: 'Five vertebrae fused into one bone at the base of the spine, wedged between the hip bones.', view: BACK },
+      { label: 'Femur', refs: ['Femur'], fact: 'The thigh bone: the longest and strongest bone. A long bone, with red marrow in its ends and yellow, fatty marrow in its shaft in the adult.' },
+      { label: 'Patella', refs: ['Patella'], fact: 'The kneecap: a sesamoid bone, which forms inside a tendon.' },
+      { label: 'Tibia', refs: ['Tibia'], fact: 'The shin bone: the larger, weight-bearing bone of the lower leg.' },
+      { label: 'Fibula', refs: ['Fibula'], fact: 'The thin bone on the outer side of the lower leg. It bears little weight and anchors muscles.', view: [-0.8, 0, 0.6] },
+    ],
+  },
+  {
+    key: 'muscles', label: 'Muscles', view: FRONT,
+    scene: ['sys:muscular', 'sys:skeletal'],
+    items: [
+      { label: 'Biceps brachii', refs: ['Biceps brachii muscle.g'], fact: 'Bends (flexes) the elbow. It and the muscle on the back of the upper arm are the textbook antagonistic pair.' },
+      { label: 'Triceps brachii', refs: ['Triceps brachii muscle.g'], fact: 'Straightens (extends) the elbow, opposing the muscle on the front of the upper arm.', view: BACK },
+      { label: 'Deltoid', refs: ['Deltoid muscle.g'], fact: 'The cap of the shoulder: lifts the arm away from the side (abduction).' },
+      { label: 'Pectoralis major', refs: ['Pectoralis major muscle.g'], fact: 'The large chest muscle: pulls the arm forwards and across the body.' },
+      { label: 'Rectus abdominis', refs: ['Rectus abdominis muscle'], fact: 'The strap of muscle down the front of the abdomen: bends the trunk forwards and helps forced breathing out.' },
+      { label: 'Trapezius', refs: ['Trapezius muscle.g'], fact: 'The kite-shaped muscle of the upper back and neck: moves and steadies the shoulder blade.', view: BACK },
+      { label: 'Latissimus dorsi', refs: ['Latissimus dorsi muscle'], fact: 'The broadest muscle of the back: pulls the arm down and back, as in a pull-up.', view: BACK },
+      { label: 'Gluteus maximus', refs: ['Gluteus maximus muscle'], fact: 'The largest muscle of the body: extends the hip, as in standing up or climbing.', view: BACK },
+      { label: 'Quadriceps', refs: ['Rectus femoris muscle', 'Vastus lateralis muscle', 'Vastus medialis muscle', 'Vastus intermedius muscle'], fact: 'Four muscles on the front of the thigh that straighten the knee. The knee-jerk reflex contracts them.' },
+      { label: 'Hamstrings', refs: ['Long head of biceps femoris', 'Short head of biceps femoris', 'Semitendinosus muscle', 'Semimembranosus muscle'], fact: 'Three muscles on the back of the thigh that bend the knee, opposing the muscles on the front.', view: BACK },
+      { label: 'Gastrocnemius', refs: ['Medial head of gastrocnemius', 'Lateral head of gastrocnemius'], fact: 'The calf muscle: points the foot down (plantarflexion), as in standing on tiptoe.', view: BACK },
+      { label: 'Achilles (calcaneal) tendon', refs: ['Calcaneal tendon'], fact: 'Joins the calf muscles to the heel bone. A tendon joins muscle to bone; a ligament joins bone to bone.', view: BACK },
+      { label: 'Sternocleidomastoid', refs: ['Sternocleidomastoid muscle'], fact: 'Runs from behind the ear to the breastbone and collarbone: turns and tilts the head.', view: [-0.7, 0.1, 0.8] },
+    ],
+  },
+  {
+    key: 'immune', label: 'Lymphatic and immune organs', view: FRONT, ghost: ['integumentary'],
+    scene: ['sys:lymphatic'],
+    items: [
+      { label: 'Spleen', refs: ['Spleen'], fact: 'Filters the blood, removes old red blood cells, stores blood, and is a place where B cells are activated.', view: [0.8, 0.1, -0.5] },
+      { label: 'Thymus', refs: ['Thymus.g'], fact: 'Where T cells mature. Cells that react against the body\'s own molecules are removed here.' },
+      { label: 'Tonsils', refs: ['Palatine tonsil'], fact: 'Lymphoid tissue at the back of the throat that samples what is breathed in and swallowed.', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Axillary lymph nodes', refs: ['Axillary nodes.g'], fact: 'The nodes of the armpit, which filter lymph from the arm and chest wall. In a node, B and T cells meet antigen and multiply: that is why nodes swell during infection.', inside: true },
+      { label: 'Inguinal lymph nodes', refs: ['Inguinal nodes.g'], fact: 'The nodes of the groin, which filter lymph from the leg.', inside: true },
+      { label: 'Cervical lymph nodes', refs: ['Lymph nodes of neck.g'], fact: 'The nodes of the neck, which filter lymph from the head: the "swollen glands" of a sore throat.', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Abdominal lymph nodes', refs: ['Abdominal lymph nodes.g'], fact: 'Nodes around the gut and aorta. Lymph from the small intestine carries absorbed fat, as chylomicrons, on its way to the blood.', inside: true },
+    ],
+  },
+];
+
+/** other names people search by: what they type → what the model calls it */
+export const ALIASES: Record<string, string[]> = {
+  'Mitral valve': ['Posterior leaflet of left atrioventricular valve'],
+  'Bicuspid valve': ['Posterior leaflet of left atrioventricular valve'],
+  'Tricuspid valve': ['Septal leaflet of right atrioventricular valve', 'Inferior leaflet of right atrioventricular valve'],
+  'Aortic valve': ['Left coronary leaflet', 'Right coronary leaflet', 'Non-coronary leaflet'],
+  'Pulmonary valve': ['Anterior semilunar leaflet of pulmonary valve', 'Left semilunar leaflet of pulmonary valve', 'Right semilunar leaflet of pulmonary valve'],
+  'Aorta': ['Ascending aorta', 'Aortic arch', 'Thoracic aorta', 'Abdominal aorta'],
+  'Inferior vena cava': ['Inferior vena cava (abdominal part)', 'Inferior vena cava (thoracic part)'],
+  'Pituitary gland': ['Adenohypophysis', 'Neurohypophysis'],
+  'Anterior pituitary': ['Adenohypophysis'],
+  'Posterior pituitary': ['Neurohypophysis'],
+  'Adrenal gland': ['Suprarenal gland'],
+  'Amygdala': ['Amygdaloid body'],
+  'Esophagus': ['Oesophagus'],
+  'Small intestine': ['Duodenum', 'Jejunum'],
+  'Ileum': ['Jejunum'],
+  'Windpipe': ['Trachea'],
+  'Voice box (larynx)': ['Thyroid cartilage', 'Cricoid cartilage', 'Arytenoid cartilage', 'Epiglottis'],
+  'Larynx': ['Thyroid cartilage', 'Cricoid cartilage', 'Arytenoid cartilage', 'Epiglottis'],
+  'Vas deferens': ['Ductus deferens'],
+  'Seminal vesicle': ['Seminal gland'],
+  'Collarbone': ['Clavicle'],
+  'Shoulder blade': ['Scapula'],
+  'Breastbone': ['Body of sternum', 'Manubrium of sternum', 'Xiphoid process'],
+  'Sternum': ['Body of sternum', 'Manubrium of sternum', 'Xiphoid process'],
+  'Kneecap': ['Patella'],
+  'Thigh bone': ['Femur'],
+  'Shin bone': ['Tibia'],
+  'Heel bone': ['Calcaneus'],
+  'Pelvis': ['Hip bone', 'Sacrum', 'Coccyx'],
+  'Eardrum': ['Tympanic membrane'],
+  'Eustachian tube': ['Auditory tube'],
+  'Achilles tendon': ['Calcaneal tendon'],
+  'Hamstrings': ['Long head of biceps femoris', 'Short head of biceps femoris', 'Semitendinosus muscle', 'Semimembranosus muscle'],
+  'Quadriceps': ['Rectus femoris muscle', 'Vastus lateralis muscle', 'Vastus medialis muscle', 'Vastus intermedius muscle'],
+  'Calf muscle': ['Medial head of gastrocnemius', 'Lateral head of gastrocnemius', 'Soleus muscle'],
+  'Abs': ['Rectus abdominis muscle'],
+  'Vagus nerve': ['Vagus nerve (X)'],
+  'Optic nerve': ['Optic nerve (II)'],
+  'Basal ganglia': ['Caudate nucleus', 'Putamen', 'Globus pallidus'],
+  'Motor cortex': ['Precentral gyrus'],
+  'Somatosensory cortex': ['Postcentral gyrus'],
+  'Portal vein': ['Hepatic portal vein'],
+  'Carotid artery': ['Left common carotid artery', 'Right common carotid artery'],
+  'Jugular vein': ['Internal jugular vein', 'External jugular vein'],
+};

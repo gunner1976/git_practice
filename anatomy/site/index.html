@@ -3,51 +3,100 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0e1013" />
   <title>Anatomy Explorer</title>
-  <script type="module" crossorigin src="./assets/index-CJCYZjSw.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BzsElHdh.css">
+  <script type="module" crossorigin src="./assets/index-CoVj0Z3E.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D3oss4mI.css">
 </head>
 <body>
   <canvas id="view"></canvas>
-  <aside id="panel">
-    <header>
-      <h1>Anatomy Explorer</h1>
-      <p class="sub" id="status">loading manifest…</p>
-    </header>
-    <section id="systems"></section>
-    <section id="peel-section">
-      <label for="peel">Peel <span id="peel-label"></span></label>
-      <input id="peel" type="range" min="0" max="1" step="0.001" value="0" />
-    </section>
-    <section id="clip-section">
-      <label>Section</label>
-      <div class="row">
-        <select id="clip-axis"><option value="none">none</option><option value="sagittal">sagittal</option><option value="coronal">coronal</option><option value="transverse">transverse</option></select>
-        <input id="clip-pos" type="range" min="-1" max="1" step="0.001" value="0" />
-        <button id="clip-flip" title="flip side">⇄</button>
+
+  <div id="top">
+    <div id="searchbox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5" /></svg>
+      <input id="search" type="search" placeholder="Search structures" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search structures" />
+      <button id="search-clear" hidden aria-label="Clear search">×</button>
+    </div>
+    <div id="results" hidden></div>
+    <div id="chips" role="group" aria-label="Layers"></div>
+    <p id="status">loading…</p>
+  </div>
+
+  <aside id="panel" class="peek">
+    <button id="grab" aria-label="Open or close the panel"><i></i></button>
+    <div id="sheet">
+      <div class="pane" data-tab="explore">
+        <div id="crumb" hidden><button id="back">‹ Back</button><b id="crumb-title"></b><span id="crumb-count" class="muted"></span></div>
+        <section id="selection"></section>
+        <section id="parts" hidden></section>
+        <section id="home">
+          <label>Study a system</label>
+          <div id="study" class="grid"></div>
+          <label>Open an organ</label>
+          <div id="organs" class="grid"></div>
+        </section>
+        <details id="more">
+          <summary>Layer opacity, look and credits</summary>
+          <section id="systems"></section>
+          <section id="render-section">
+            <label>Look</label>
+            <div class="row"><label class="chk"><input id="opt-sss" type="checkbox" checked /> subsurface</label><label class="chk"><input id="opt-ao" type="checkbox" checked /> ambient occlusion</label><label class="chk"><input id="opt-bloom" type="checkbox" checked /> bloom</label><label class="chk"><input id="opt-attach" type="checkbox" /> muscle attachments</label></div>
+            <div class="row"><label for="hdri">environment</label><select id="hdri"></select></div>
+          </section>
+          <footer id="about"></footer>
+        </details>
       </div>
-      <div class="row"><label for="clip-mode">cut</label><select id="clip-mode"><option value="slice">everything (slice)</option><option value="dissect">skin, fat and bone (dissection)</option></select></div>
-    </section>
-    <section id="move-section">
-      <label>Movement</label>
-      <div class="row"><label for="heel">heel raise</label><input id="heel" type="range" min="0" max="1" step="0.005" value="0" /><span id="heel-label" class="val"></span></div>
-      <div id="heel-readout" class="readout" hidden></div>
-      <div class="row">
-        <select id="joint"></select>
-        <select id="joint-side"><option value="both">both sides</option><option value="r">right</option><option value="l">left</option></select>
-        <button id="pose-reset" title="back to the rest pose">reset</button>
+
+      <div class="pane" data-tab="dissect" hidden>
+        <p class="lead">Tap a structure to take it away and see what lies under it.</p>
+        <div id="removed" class="chips-wrap"></div>
+        <div class="acts"><button id="undo" disabled>Undo</button><button id="restore" disabled>Put all back</button></div>
+        <section id="peel-section">
+          <label for="peel">Peel by layer <span id="peel-label"></span></label>
+          <div class="ends"><span>skin</span><span>bone</span></div>
+          <input id="peel" type="range" min="0" max="1" step="0.001" value="0" />
+        </section>
       </div>
-      <div id="dofs"></div>
-      <p id="joint-note" class="muted"></p>
-    </section>
-    <section id="render-section">
-      <label>Look</label>
-      <div class="row"><label class="chk"><input id="opt-sss" type="checkbox" checked /> subsurface</label><label class="chk"><input id="opt-ao" type="checkbox" checked /> ambient occlusion</label><label class="chk"><input id="opt-bloom" type="checkbox" checked /> bloom</label><label class="chk"><input id="opt-attach" type="checkbox" /> muscle attachments</label></div>
-      <div class="row"><label for="hdri">environment</label><select id="hdri"></select></div>
-    </section>
-    <section id="selection"><p class="muted">Click an organ to identify it. Shift-click hides it.</p></section>
-    <footer id="about"></footer>
+
+      <div class="pane" data-tab="cut" hidden>
+        <section id="clip-section">
+          <label>Cut the body along a plane</label>
+          <div class="row">
+            <select id="clip-axis"><option value="none">no cut</option><option value="sagittal">sagittal (left / right)</option><option value="coronal">coronal (front / back)</option><option value="transverse">transverse (top / bottom)</option></select>
+            <button id="clip-flip" title="keep the other side">⇄ flip</button>
+          </div>
+          <input id="clip-pos" type="range" min="-1" max="1" step="0.001" value="0" aria-label="Position of the cut" />
+          <div class="row"><label for="clip-mode">cut through</label><select id="clip-mode"><option value="slice">everything (slice)</option><option value="dissect">skin, fat and bone (dissection)</option></select></div>
+        </section>
+      </div>
+
+      <div class="pane" data-tab="move" hidden>
+        <section id="move-section">
+          <div class="row"><label for="heel">heel raise</label><input id="heel" type="range" min="0" max="1" step="0.005" value="0" /><span id="heel-label" class="val"></span></div>
+          <div id="heel-readout" class="readout" hidden></div>
+          <div class="row">
+            <select id="joint"></select>
+            <select id="joint-side"><option value="both">both sides</option><option value="r">right</option><option value="l">left</option></select>
+            <button id="pose-reset" title="back to the rest pose">reset</button>
+          </div>
+          <div id="dofs"></div>
+          <p id="joint-note" class="muted"></p>
+        </section>
+      </div>
+
+      <div class="pane" data-tab="quiz" hidden><div id="quiz"></div></div>
+    </div>
+    <nav id="tabs">
+      <button data-tab="explore" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5" /><path d="M5 9.5h14M12 9.5V15M12 15l-3.5 6.5M12 15l3.5 6.5" /></svg>Explore</button>
+      <button data-tab="dissect"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z" /><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5" /></svg>Dissect</button>
+      <button data-tab="cut"><svg viewBox="0 0 24 24"><path d="M3 12h18" stroke-dasharray="3 2.5" /><rect x="6.5" y="3.5" width="11" height="17" rx="5.5" /></svg>Cut</button>
+      <button data-tab="move"><svg viewBox="0 0 24 24"><path d="M6 3.5v7l8 5v5" /><circle cx="6" cy="11" r="2.2" /><path d="M17.5 6.5a7 7 0 0 1 1.5 6" /></svg>Move</button>
+      <button data-tab="quiz"><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5.2 3c-1 .6-1.7 1.3-1.7 2.5" /><circle cx="12" cy="18.3" r=".6" /><circle cx="12" cy="12" r="9.5" /></svg>Quiz</button>
+    </nav>
   </aside>
+
   <div id="callout" hidden><b id="callout-name"></b><span id="callout-meta"></span></div>
+  <div id="toast" hidden></div>
 </body>
 </html>

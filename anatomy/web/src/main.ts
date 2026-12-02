@@ -15,6 +15,9 @@ import { allTissueMaterials, poseUniforms, setClipPlane, setWholeClasses, sectio
 import { SectionCapPass } from './section';
 import type { Manifest } from './types';
 import { Rig, JOINTS } from './motion';
+import { ALIASES, FRONT, GHOST, LAYERS, ORGANS, STUDY, TOPICS, layerLabel, type StudySystem, type View } from './study';
+import { Quiz } from './quiz';
+import type { OrganEntry } from './types';
 
 const ASSETS = './assets/';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -41,7 +44,7 @@ const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 0.95, 0);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
-controls.minDistance = 0.08;
+controls.minDistance = 0.035;                          // close enough for the bones of the middle ear
 controls.maxDistance = 6;
 
 // image-based lighting plus one key light for shadows
@@ -122,11 +125,32 @@ capPass.sceneDepth = sssPass.depthTexture;
 const outline = new OutlinePass(size, scene, camera);
 outline.edgeStrength = 4; outline.edgeGlow = 0.25; outline.edgeThickness = 1.5; outline.pulsePeriod = 0;
 outline.visibleEdgeColor.set(0x7fc4ff); outline.hiddenEdgeColor.set(0x1e4a6f);
+// The selected structure is also washed with the selection colour (half as strong where something stands in front
+// of it): an outline alone is hard to see on a phone, and says nothing about a region inside a surface. The pass's
+// own overlay only adds light, which does not show on pale tissue, so its last line is replaced by one that lays
+// the colour over the picture.
+outline.edgeStrength = 5; outline.edgeThickness = 2;
+{
+  const fill = 'finalColor += + visibilityFactor * (1.0 - maskColor.r) * (1.0 - patternColor.r);', last = 'gl_FragColor = finalColor;';
+  const overlay = (outline as any).overlayMaterial as THREE.ShaderMaterial;
+  if (overlay.fragmentShader.includes(fill) && overlay.fragmentShader.includes(last)) {
+    overlay.fragmentShader = overlay.fragmentShader.replace(fill, 'finalColor += vec4(0.0);')
+      .replace(last, 'float wash = visibilityFactor * (1.0 - maskColor.r) * 0.3; gl_FragColor = vec4(finalColor.rgb + vec3(0.22, 0.58, 1.0) * wash, wash);');
+    overlay.blending = THREE.NormalBlending; overlay.premultipliedAlpha = true;   // colour + picture × (1 − wash)
+  }                                                                               // (another three.js with another overlay shader: the outline alone)
+}
 const bloom = new UnrealBloomPass(size, 0.07, 0.4, 1.3);   // only true highlights bloom: threshold above white
 const output = new OutputPass();
 renderer.toneMapping = THREE.ACESFilmicToneMapping;   // OutputPass reads the renderer's tone mapping
 renderer.toneMappingExposure = 0.72;
 const smaa = new SMAAPass();
+// Systems drawn see-through (for bearings behind the organs being studied) are left out of the passes that read
+// solid surfaces: ambient occlusion, the subsurface mask and the section caps would otherwise treat them as walls.
+const ghosts: THREE.Object3D[] = [];
+const hideGhosts = { begin() { for (const g of ghosts) g.visible = false; }, end() { for (const g of ghosts) g.visible = true; } };
+function solidOnly(pass: { render: (...a: any[]) => void }) { const render = pass.render.bind(pass); pass.render = (...a: any[]) => { hideGhosts.begin(); try { render(...a); } finally { hideGhosts.end(); } }; }
+solidOnly(gtao); solidOnly(capPass); solidOnly(outline);   // (the outline: a see-through layer does not make what is inside it "hidden")
+sssPass.aux = hideGhosts;
 composer.addPass(sssPass);
 composer.addPass(gtao);
 composer.addPass(capPass);
@@ -135,10 +159,15 @@ composer.addPass(bloom);
 composer.addPass(output);
 composer.addPass(smaa);
 
+
+/** How much of the picture the controls cover on each side, in CSS pixels: the body is centred in what is left. */
+const inset = { top: 0, right: 0, bottom: 0, left: 0 };
 function resize() {
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
+  const dx = (inset.left - inset.right) / 2, dy = (inset.top - inset.bottom) / 2;
+  if (dx || dy) camera.setViewOffset(w, h, -dx, -dy, w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
   composer.setSize(w, h);
   sssPass.setSize(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
@@ -157,69 +186,287 @@ let rig: Rig | null = null;
 const allMeshes = () => { const out: OrganMesh[] = []; for (const s of systems.values()) out.push(...s.meshes); return out; };
 const sysOpacity = new Map<string, number>();
 const sysVisible = new Map<string, boolean>();
+/** systems of which only some structures are drawn (a study view shows the pancreas without the rest of the gut) */
+const sysOnly = new Map<string, Set<string>>();
+/** an organ opened on its own, or a quiz scene: only these meshes are drawn, with `ghost` systems see-through behind */
+let focus: { meshes: Set<OrganMesh>; ghost: Map<string, number>; title: string; quiz: boolean } | null = null;
+/** structures taken away one at a time, most recent last */
+const removed: { name: string; meshes: OrganMesh[] }[] = [];
+let study: StudySystem | null = null;
 let peel = 0;
 let showAttachments = false;   // muscle origin/insertion footprints (Z-Anatomy .ol/.or/.el/.er) are hidden until asked for
 let selected: OrganMesh | null = null;
+type Tab = 'explore' | 'dissect' | 'cut' | 'move' | 'quiz';
+let tab: Tab = 'explore';
+const phone = matchMedia('(max-width: 720px)');
 const status = $('status');
+let statusTimer = 0;
+function say(text: string) { status.textContent = text; status.classList.remove('idle'); clearTimeout(statusTimer); statusTimer = window.setTimeout(() => status.classList.add('idle'), 2600); }
+const toast = $('toast');
+let toastTimer = 0;
+function tell(text: string) { toast.textContent = text; toast.hidden = false; clearTimeout(toastTimer); toastTimer = window.setTimeout(() => { toast.hidden = true; }, 1900); }
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
 function applyVisibility() {
   invalidate();
+  ghosts.length = 0;
   const order = manifest.peel_order;
   for (const [name, sys] of systems) {
-    const i = order.indexOf(name);
-    const peelFade = i < 0 ? 1 : THREE.MathUtils.clamp(1 - (peel * order.length - i), 0, 1);
-    const op = (sysOpacity.get(name) ?? 1) * peelFade;
-    const vis = (sysVisible.get(name) ?? true) && op > 0.002;
+    const ghost = focus?.ghost.get(name);
+    let op: number, vis: boolean;
+    if (focus) { op = ghost ?? 1; vis = ghost !== undefined || sys.meshes.some((m) => focus!.meshes.has(m)); }
+    else {
+      const i = order.indexOf(name);
+      const peelFade = i < 0 ? 1 : THREE.MathUtils.clamp(1 - (peel * order.length - i), 0, 1);
+      op = (sysOpacity.get(name) ?? 1) * peelFade;
+      vis = (sysVisible.get(name) ?? false) && op > 0.002;
+    }
     sys.group.visible = vis;
+    if (vis && op < 0.5) ghosts.push(sys.group);
+    const only = focus ? undefined : sysOnly.get(name);
     for (const m of sys.meshes) {
-      m.visible = vis && !m.userData.hidden && (showAttachments || (m.userData.organ.role ?? 'organ') === 'organ');
+      const organ = (m.userData.organ.role ?? 'organ') === 'organ';
+      const wanted = focus ? organ && (ghost !== undefined || focus.meshes.has(m)) : only ? only.has(m.userData.zid) : showAttachments || organ;
+      m.visible = vis && !m.userData.hidden && wanted;
       const mat = m.material;
       const clear = mat.userData.clear ?? 1;                   // the cornea and lens stay see-through
       mat.transparent = op * clear < 0.999;
       mat.opacity = op * clear;
       mat.depthWrite = op * clear > 0.5;
+      m.castShadow = op > 0.5;                                // a see-through layer casts no shadow on what it surrounds
     }
   }
+  syncLayers();
+}
+/** what a tap can land on: what is drawn solid (a see-through system is there for bearings, not for picking) */
+function tappable() {
+  const out: OrganMesh[] = [];
+  for (const [name, s] of systems) {
+    if (!s.group.visible) continue;
+    if (focus ? focus.ghost.has(name) && !s.meshes.some((m) => focus!.meshes.has(m)) : (sysOpacity.get(name) ?? 1) < 0.5) continue;
+    for (const m of s.meshes) if (m.visible && (!focus || focus.meshes.has(m))) out.push(m);
+  }
+  return out;
 }
 
-// ---------------------------------------------------------------- UI: systems
-function systemRow(name: string) {
-  const sys = manifest.systems[name];
-  const row = document.createElement('div');
-  row.className = 'sys loading';
-  row.dataset.name = name;
-  row.innerHTML = `<input type="checkbox" checked title="visible" /><div class="name">${name}<small>${sys.meshes} parts · ${(sys.tris / 1000).toFixed(0)}k tris</small></div><input type="range" min="0" max="1" step="0.01" value="1" title="opacity" /><button class="solo" title="show only this system">solo</button>`;
-  const [chk, rng] = [...row.querySelectorAll('input')] as HTMLInputElement[];
-  chk.onchange = () => { sysVisible.set(name, chk.checked); ensureLoaded(name); applyVisibility(); };
-  rng.oninput = () => { sysOpacity.set(name, +rng.value); ensureLoaded(name); applyVisibility(); };
-  (row.querySelector('.solo') as HTMLButtonElement).onclick = () => {
-    for (const r of document.querySelectorAll<HTMLDivElement>('.sys')) {
-      const on = r.dataset.name === name;
-      (r.querySelector('input[type=checkbox]') as HTMLInputElement).checked = on;
-      sysVisible.set(r.dataset.name!, on);
-    }
-    ensureLoaded(name); applyVisibility();
-  };
-  return row;
+// ---------------------------------------------------------------- structures by name
+let organs: OrganEntry[] = [];
+const byName = new Map<string, OrganEntry[]>(), byParent = new Map<string, OrganEntry[]>(), bySystem = new Map<string, OrganEntry[]>();
+const byId = new Map<string, OrganMesh[]>();
+function indexManifest() {
+  organs = Object.values(manifest.organs).filter((o) => (o.role ?? 'organ') === 'organ');
+  const push = (map: Map<string, OrganEntry[]>, k: string, o: OrganEntry) => { const l = map.get(k); if (l) l.push(o); else map.set(k, [o]); };
+  for (const o of organs) { push(byName, o.name, o); push(bySystem, o.system, o); for (const p of o.parents) push(byParent, p, o); }
+}
+/** The structures a reference names: see study.ts for the forms a reference takes. */
+function entries(ref: string): OrganEntry[] {
+  let r = ref, side: string | null = null;
+  const m = /@([lrm])$/.exec(r);
+  if (m) { side = m[1]; r = r.slice(0, -2); }
+  let hit: OrganEntry[];
+  if (r.startsWith('sys:')) hit = bySystem.get(r.slice(4)) ?? [];
+  else if (r.endsWith('.g')) hit = byParent.get(r) ?? [];
+  else if (r.endsWith('+')) hit = [...(byName.get(r.slice(0, -1)) ?? []), ...(byParent.get(r.slice(0, -1)) ?? [])];
+  else hit = byName.get(r) ?? [];
+  return side ? hit.filter((o) => (side === 'm' ? o.side === null : o.side === side)) : hit;
+}
+const meshesOf = (list: OrganEntry[]) => { const out: OrganMesh[] = []; for (const o of list) { const l = byId.get(o.id); if (l) out.push(...l); } return out; };
+/** The meshes of these references, loading the systems they are in. */
+async function need(refs: string[]): Promise<OrganMesh[]> {
+  const list = [...new Set(refs.flatMap(entries))];
+  await Promise.all([...new Set(list.map((o) => o.system))].map((s) => ensureLoaded(s)));
+  return meshesOf(list);
+}
+function boxOf(meshes: Iterable<OrganMesh>) {
+  const box = new THREE.Box3(), one = new THREE.Box3();
+  for (const m of meshes) { if (m.userData.hidden) continue; one.setFromObject(m); box.union(one); }
+  return box;
+}
+
+// ---------------------------------------------------------------- camera: framing and flight
+let flight: { from: THREE.Vector3; to: THREE.Vector3; t0: THREE.Vector3; t1: THREE.Vector3; d0: number; d1: number; start: number; ms: number } | null = null;
+/** the last view the app chose, kept until she moves the camera herself: it is fitted again when the sheet opens or closes */
+let auto: { box: THREE.Box3; view: View; pad: number } | null = null;
+controls.addEventListener('start', () => { flight = null; auto = null; });
+function flyTo(position: THREE.Vector3, target: THREE.Vector3, ms = 520) {
+  const o0 = camera.position.clone().sub(controls.target), o1 = position.clone().sub(target);
+  flight = { from: o0.clone().normalize(), to: o1.clone().normalize(), t0: controls.target.clone(), t1: target.clone(), d0: o0.length(), d1: o1.length(), start: performance.now(), ms };
+  if (ms <= 0) stepFlight(performance.now() + 1);
+  invalidate(8);
+}
+const _q = new THREE.Quaternion(), _qi = new THREE.Quaternion();
+function stepFlight(now: number) {
+  if (!flight) return;
+  const k = flight.ms <= 0 ? 1 : Math.min(1, (now - flight.start) / flight.ms), e = k * k * (3 - 2 * k);
+  _q.setFromUnitVectors(flight.from, flight.to);
+  const dir = flight.from.clone().applyQuaternion(_qi.identity().slerp(_q, e));
+  controls.target.lerpVectors(flight.t0, flight.t1, e);
+  camera.position.copy(controls.target).addScaledVector(dir, THREE.MathUtils.lerp(flight.d0, flight.d1, e));
+  if (k >= 1) flight = null;
+  invalidate(3);
+}
+/** Put a box in the middle of the part of the screen the controls leave free, seen from `view`. */
+function frame(box: THREE.Box3, view: View = FRONT, pad = 1.15, ms = 520) {
+  if (box.isEmpty()) return;
+  auto = { box: box.clone(), view, pad };
+  const c = box.getCenter(new THREE.Vector3()), dir = new THREE.Vector3(...view).normalize();
+  const right = new THREE.Vector3(0, 1, 0).cross(dir);
+  if (right.lengthSq() < 1e-6) right.set(1, 0, 0);
+  right.normalize();
+  const up = dir.clone().cross(right);
+  let ex = 0, ey = 0, ez = 0;
+  const d = new THREE.Vector3();
+  for (let i = 0; i < 8; i++) {
+    d.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(c);
+    ex = Math.max(ex, Math.abs(d.dot(right))); ey = Math.max(ey, Math.abs(d.dot(up))); ez = Math.max(ez, Math.abs(d.dot(dir)));
+  }
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const fw = Math.max(120, w - inset.left - inset.right), fh = Math.max(120, h - inset.top - inset.bottom);
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  const dist = Math.max(ey / t * (h / fh), ex / (t * camera.aspect) * (w / fw)) * pad + ez;
+  flyTo(c.clone().addScaledVector(dir, THREE.MathUtils.clamp(dist, controls.minDistance * 1.2, controls.maxDistance)), c, ms);
+}
+/** Frame some meshes. `pad` below zero means "these are the subject": move in on them, but not so far that what
+ *  surrounds them is lost. */
+function frameMeshes(meshes: OrganMesh[], view: View = FRONT, pad = 1.15, ms = 520) {
+  const box = boxOf(meshes);
+  if (box.isEmpty()) return;
+  if (pad < 0) {
+    const around = focus ? boxOf(focus.meshes) : shownBox();
+    const size = box.getSize(new THREE.Vector3()).length(), all = around.isEmpty() ? size : around.getSize(new THREE.Vector3()).length();
+    box.expandByScalar(Math.max(size * 0.35, all * 0.1));
+    if (!around.isEmpty()) box.intersect(around.clone().expandByScalar(size * 0.05)).union(boxOf(meshes));   // never wider than the scene itself
+    return frame(box, view, 1.05, ms);
+  }
+  frame(box, view, pad, ms);
+}
+function shownBox() { const list: OrganMesh[] = []; for (const [name, s] of systems) if (s.group.visible && (sysOpacity.get(name) ?? 1) >= 0.5) for (const m of s.meshes) if (m.visible) list.push(m); return boxOf(list); }
+function frameAll(view: View = FRONT, ms = 0) {
+  const box = shownBox();
+  frame(box.isEmpty() ? new THREE.Box3(new THREE.Vector3(-0.5, 0, -0.3), new THREE.Vector3(0.5, 1.8, 0.3)) : box, view, 1.08, ms);
+}
+
+// ---------------------------------------------------------------- UI: layout, tabs, sheet
+const panel = $('panel'), sheet = $('sheet'), topBar = $('top'), chips = $('chips');
+type SheetState = 'open' | 'peek' | 'shut';
+let sheetState: SheetState = 'peek';
+function layout() {
+  const w = innerWidth, h = innerHeight;
+  const p = panel.getBoundingClientRect();
+  if (phone.matches) { inset.right = 0; inset.bottom = Math.max(0, h - p.top); inset.top = (chips.hidden ? $('searchbox') : chips).getBoundingClientRect().bottom + 4; }
+  else { inset.right = Math.max(0, w - p.left); inset.bottom = 0; inset.top = 0; }
+  inset.left = 0;
+  document.documentElement.style.setProperty('--toast-b', `${inset.bottom}px`);
+  resize();
+  const key = `${inset.top}|${inset.right}|${inset.bottom}|${w}|${h}`;
+  if (key !== insetKey) { insetKey = key; if (auto) frame(auto.box, auto.view, auto.pad, 0); }
+  invalidate();
+}
+let insetKey = '';
+function setSheet(state: SheetState) { sheetState = state; panel.classList.toggle('peek', state === 'peek'); panel.classList.toggle('shut', state === 'shut'); if (state !== 'open') sheet.scrollTop = 0; layout(); }
+new ResizeObserver(() => layout()).observe(panel);
+phone.addEventListener('change', () => layout());
+{
+  const grab = $('grab');
+  let y0 = 0, moved = false;
+  grab.addEventListener('pointerdown', (e) => { y0 = e.clientY; moved = false; grab.setPointerCapture(e.pointerId); });
+  grab.addEventListener('pointermove', (e) => { if (!e.buttons || moved) return; const dy = e.clientY - y0; if (Math.abs(dy) > 28) { moved = true; setSheet(dy < 0 ? (sheetState === 'shut' ? 'peek' : 'open') : sheetState === 'open' ? 'peek' : 'shut'); } });
+  grab.addEventListener('pointerup', () => { if (!moved) setSheet(sheetState === 'open' ? 'peek' : 'open'); });
+}
+const quiz = new Quiz($('quiz'), {
+  need,
+  show: (meshes, ghost) => { enterFocus(meshes, 'Quiz', ghost, true); },
+  outline: (meshes) => { outline.selectedObjects = meshes; invalidate(); },
+  frame: (meshes, view, pad) => frameMeshes(meshes, view, pad),
+  leave: () => leaveFocus(),
+  onTap: (fn) => { tapAnswer = fn; },
+  open: () => { if (tab === 'quiz') setSheet('open'); },
+});
+let tapAnswer: ((m: OrganMesh | null) => void) | null = null;
+function setTab(next: Tab, state?: SheetState) {
+  if (tab === 'quiz' && next !== 'quiz') quiz.stop();
+  if (next !== tab && next === 'quiz') { select(null); if (focus) leaveFocus(); quiz.home(study ? study.topics : null); }
+  if (next === 'dissect' || next === 'cut' || next === 'move') select(null);
+  tab = next;
+  for (const b of document.querySelectorAll<HTMLButtonElement>('#tabs button')) b.classList.toggle('on', b.dataset.tab === tab);
+  for (const p of document.querySelectorAll<HTMLElement>('.pane')) p.hidden = p.dataset.tab !== tab;
+  setSheet(state ?? (tab === 'explore' ? 'peek' : 'open'));
+}
+for (const b of document.querySelectorAll<HTMLButtonElement>('#tabs button')) b.onclick = () => { const t = b.dataset.tab as Tab; if (t === tab) setSheet(sheetState === 'open' ? 'peek' : 'open'); else setTab(t); };
+
+// ---------------------------------------------------------------- UI: layers
+function layerState(name: string): 'on' | 'part' | 'off' {
+  if (!(sysVisible.get(name) ?? false)) return 'off';
+  return sysOnly.has(name) || (sysOpacity.get(name) ?? 1) < 0.5 ? 'part' : 'on';
+}
+/** A tap on a layer: off → on; shown in part or see-through → on in full; on → off. */
+function toggleLayer(name: string) {
+  const state = layerState(name);
+  study = null;
+  sysOnly.delete(name);
+  if (state === 'on') sysVisible.set(name, false);
+  else { sysVisible.set(name, true); sysOpacity.set(name, 1); ensureLoaded(name); }
+  applyVisibility(); renderSelection();
+}
+function syncLayers() {
+  for (const c of chips.querySelectorAll<HTMLButtonElement>('.chip')) {
+    const name = c.dataset.name!, state = layerState(name);
+    c.classList.toggle('on', state === 'on'); c.classList.toggle('part', state === 'part');
+    c.classList.toggle('loading', loading.has(name) && state !== 'off');
+    c.setAttribute('aria-pressed', String(state !== 'off'));
+  }
+  for (const r of document.querySelectorAll<HTMLDivElement>('.sys')) {
+    const name = r.dataset.name!;
+    (r.querySelector('input[type=checkbox]') as HTMLInputElement).checked = sysVisible.get(name) ?? false;
+    (r.querySelector('input[type=range]') as HTMLInputElement).value = String(sysOpacity.get(name) ?? 1);
+    r.classList.toggle('loading', !systems.has(name));
+  }
+  chips.hidden = !!focus;
+}
+function buildLayers(names: string[]) {
+  for (const l of LAYERS) {
+    if (!names.includes(l.system)) continue;
+    const c = document.createElement('button');
+    c.className = 'chip'; c.dataset.name = l.system; c.textContent = l.label;
+    c.onclick = () => toggleLayer(l.system);
+    chips.appendChild(c);
+  }
+  const list = $('systems');
+  for (const name of names) {
+    const sys = manifest.systems[name];
+    const row = document.createElement('div');
+    row.className = 'sys loading';
+    row.dataset.name = name;
+    row.innerHTML = `<input type="checkbox" title="visible" aria-label="${layerLabel(name)} visible" /><div class="name">${layerLabel(name)}<small>${sys.meshes} parts · ${(sys.tris / 1000).toFixed(0)}k triangles</small></div><input type="range" min="0.05" max="1" step="0.01" value="1" title="opacity" aria-label="${layerLabel(name)} opacity" /><button class="solo" title="show only this layer">only</button>`;
+    const [chk, rng] = [...row.querySelectorAll('input')] as HTMLInputElement[];
+    chk.onchange = () => { study = null; sysOnly.delete(name); sysVisible.set(name, chk.checked); if (chk.checked) ensureLoaded(name); applyVisibility(); };
+    rng.oninput = () => { sysOpacity.set(name, +rng.value); applyVisibility(); };
+    (row.querySelector('.solo') as HTMLButtonElement).onclick = () => {
+      study = null; sysOnly.clear();
+      for (const n of names) sysVisible.set(n, n === name);
+      sysOpacity.set(name, 1); ensureLoaded(name); applyVisibility();
+    };
+    list.appendChild(row);
+  }
 }
 
 const loading = new Map<string, Promise<void>>();
 function ensureLoaded(name: string) {
   if (systems.has(name) || loading.has(name)) return loading.get(name) ?? Promise.resolve();
-  const row = document.querySelector<HTMLDivElement>(`.sys[data-name="${name}"]`);
-  const p = loadSystem(ASSETS, manifest, name, (f) => { status.textContent = `loading ${name} ${(f * 100).toFixed(0)}%`; })
+  const p = loadSystem(ASSETS, manifest, name, (f) => { say(`loading ${layerLabel(name).toLowerCase()} ${(f * 100).toFixed(0)}%`); })
     .then((sys) => {
       systems.set(name, sys);
+      for (const m of sys.meshes) { const l = byId.get(m.userData.zid); if (l) l.push(m); else byId.set(m.userData.zid, [m]); }
       body.add(sys.group);
       rig?.apply(allMeshes());                           // a system that arrives later joins the current pose (the rig looks at all of them together)
-      row?.classList.remove('loading');
+      loading.delete(name);
       applyVisibility();
       invalidate(30);                                    // new geometry, new shaders: give them a few frames
-      status.textContent = `${[...systems.values()].reduce((a, s) => a + s.tris, 0).toLocaleString()} triangles in ${systems.size} systems`;
+      say(`${[...systems.values()].reduce((a, s) => a + s.tris, 0).toLocaleString()} triangles in ${systems.size} layers`);
     })
-    .catch((e) => { console.error(e); status.textContent = `failed to load ${name}: ${e.message ?? e}`; row?.classList.add('failed'); })
-    .finally(() => loading.delete(name));
+    .catch((e) => { console.error(e); loading.delete(name); say(`failed to load ${layerLabel(name).toLowerCase()}: ${e.message ?? e}`); syncLayers(); throw e; });
   loading.set(name, p);
+  syncLayers();
   return p;
 }
 
@@ -264,28 +511,84 @@ function sceneBounds() {
   return box;
 }
 
-// ---------------------------------------------------------------- selection
+// ---------------------------------------------------------------- taps: name, take away, or answer
 const raycaster = new THREE.Raycaster();
 (raycaster as any).firstHitOnly = true;
 const pointer = new THREE.Vector2();
 let downAt = 0, downPos = [0, 0];
-canvas.addEventListener('pointerdown', (e) => { downAt = performance.now(); downPos = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerdown', (e) => { downAt = performance.now(); downPos = [e.clientX, e.clientY]; if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur(); closeResults(); });
 canvas.addEventListener('pointerup', (e) => {
   if (performance.now() - downAt > 350 || Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 6) return;
   pointer.set((e.clientX / canvas.clientWidth) * 2 - 1, -(e.clientY / canvas.clientHeight) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
-  const meshes: OrganMesh[] = [];
-  for (const s of systems.values()) if (s.group.visible) for (const m of s.meshes) if (m.visible) meshes.push(m);
+  const meshes = tappable();
   Rig.refit(meshes);                                     // moved meshes: bring their picking structure up to date
   (raycaster as any).firstHitOnly = !section.on;           // with a section, the first hit may be in the removed half
   const all = raycaster.intersectObjects(meshes, false);
   const hits = section.on ? all.filter((h) => !sectionRemoves((h.object as OrganMesh).material.userData.tissue, h.point, (h.object as OrganMesh).userData.centre, (h.object as OrganMesh).userData.half)) : all;
   const hit = hits[0]?.object as OrganMesh | undefined;
-  if (hit && e.shiftKey) { for (const x of systems.get(hit.userData.system)!.meshes) if (x.userData.zid === hit.userData.zid) { x.userData.hidden = true; x.visible = false; } if (selected === hit) select(null); return; }
+  if (tapAnswer) { tapAnswer(hit ?? null); return; }
+  if (focus?.quiz) return;                                // a quiz question that is not answered by a tap: a tap must not name the structure
+  if (hit && (e.shiftKey || tab === 'dissect')) { takeAway(hit); return; }
+  if (tab !== 'explore' && hit) setTab('explore');
   select(hit ?? null, hits[0]?.point);
 });
-addEventListener('keydown', (e) => { if (e.key === 'Escape') select(null); if (e.key === 'u') { for (const s of systems.values()) for (const m of s.meshes) m.userData.hidden = false; applyVisibility(); } });
+addEventListener('keydown', (e) => {
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+  if (e.key === 'Escape') select(null);
+  if (e.key === 'u') putAllBack();
+  if (e.key === '/') { e.preventDefault(); $<HTMLInputElement>('search').focus(); }
+});
 
+// ---------------------------------------------------------------- dissection: take structures away one at a time
+function takeAway(m: OrganMesh) {
+  const meshes = byId.get(m.userData.zid) ?? [m];
+  for (const x of meshes) x.userData.hidden = true;
+  const o = m.userData.organ;
+  removed.push({ name: o.name + (o.side === 'l' ? ' (left)' : o.side === 'r' ? ' (right)' : ''), meshes });
+  if (selected && meshes.includes(selected)) select(null);
+  applyVisibility(); renderRemoved();
+  tell(`Removed: ${removed[removed.length - 1].name}`);
+}
+function putBack(i: number) { const r = removed.splice(i, 1)[0]; if (!r) return; for (const m of r.meshes) m.userData.hidden = false; applyVisibility(); renderRemoved(); }
+function putAllBack() { for (const r of removed) for (const m of r.meshes) m.userData.hidden = false; removed.length = 0; applyVisibility(); renderRemoved(); }
+function renderRemoved() {
+  const el = $('removed');
+  el.innerHTML = removed.map((r, i) => `<button data-i="${i}" title="put back">${esc(r.name)}<i>×</i></button>`).join('');
+  for (const b of el.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => putBack(+b.dataset.i!);
+  $<HTMLButtonElement>('undo').disabled = $<HTMLButtonElement>('restore').disabled = !removed.length;
+}
+$('undo').onclick = () => putBack(removed.length - 1);
+$('restore').onclick = putAllBack;
+
+// ---------------------------------------------------------------- an organ on its own
+function enterFocus(meshes: OrganMesh[], title: string, ghost: string[] = [], isQuiz = false) {
+  focus = { meshes: new Set(meshes), ghost: new Map(ghost.map((g) => [g, GHOST] as [string, number])), title, quiz: isQuiz };
+  if (selected && !focus.meshes.has(selected)) select(null);
+  applyVisibility();
+  if (!isQuiz) renderSelection();
+}
+function leaveFocus() {
+  if (!focus) return;
+  focus = null; outline.selectedObjects = selected ? [selected] : [];
+  applyVisibility(); renderSelection();
+  frameAll(FRONT, 520);
+}
+/** Show the structures of these references alone, listed by name. */
+async function openGroup(title: string, refs: string[], view?: View) {
+  say(`opening ${title.toLowerCase()}…`);
+  let meshes: OrganMesh[];
+  try { meshes = await need(refs); } catch { return; }
+  if (!meshes.length) return;
+  if (tab !== 'explore') setTab('explore');
+  select(null);
+  enterFocus(meshes, title);
+  setSheet('open');
+  frameMeshes(meshes, view ?? FRONT, 1.12);
+}
+$('back').onclick = () => { select(null); leaveFocus(); setSheet('peek'); searchInput.value = ''; searchClear.hidden = true; };
+
+// ---------------------------------------------------------------- selection
 /** For a muscle with known attachments: how far apart its origin and insertion are, at rest and in the current pose. */
 function muscleLine(o: OrganMesh['userData']['organ']) {
   const len = rig?.muscleLength(o);
@@ -296,22 +599,63 @@ function muscleLine(o: OrganMesh['userData']['organ']) {
 }
 const callout = $('callout');
 let calloutAnchor: THREE.Vector3 | null = null;
-function select(m: OrganMesh | null, point?: THREE.Vector3) {
+function select(m: OrganMesh | null, point?: THREE.Vector3, also: OrganMesh[] = []) {
   invalidate();
   selected = m;
-  outline.selectedObjects = m ? (systems.get(m.userData.system)?.meshes.filter((x) => x.userData.zid === m.userData.zid) ?? [m]) : [];   // every part of the organ
-  const sel = $('selection');
-  if (!m) { sel.innerHTML = '<p class="muted">Click an organ to identify it. Shift-click hides it, U unhides all.</p>'; callout.hidden = true; calloutAnchor = null; return; }
+  outline.selectedObjects = m ? [...(byId.get(m.userData.zid) ?? [m]), ...also] : [];   // every part of the organ
+  if (!m) { callout.hidden = true; calloutAnchor = null; renderSelection(); return; }
   const o = m.userData.organ;
   const side = o.side === 'l' ? 'left' : o.side === 'r' ? 'right' : '';
-  sel.innerHTML = `<h2>${o.name}${side ? ` <small class="muted">(${side})</small>` : ''}</h2>
-    <div class="meta">${o.system} · ${o.tissue}${o.role !== 'organ' ? ` · muscle ${o.role}` : ''}${o.optional ? ' · variant structure' : ''} · ${o.tris.toLocaleString()} tris</div>
-    <div class="path">${[...o.parents].reverse().join(' › ')}</div>
-    ${muscleLine(o)}${o.description ? `<div class="desc">${o.description}</div>` : ''}`;
   $('callout-name').textContent = o.name + (side ? ` (${side})` : '');
-  $('callout-meta').textContent = `${o.system} · ${o.tissue}`;
+  $('callout-meta').textContent = `${layerLabel(o.system)} · ${o.tissue}`;
   calloutAnchor = point ? point.clone() : new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());
   callout.hidden = false;
+  renderSelection();
+}
+/** The atlas's descriptions are encyclopedia text with `== Section ==` marks: the marks become headings. */
+const prose = (text: string) => text.replace(/\s*={2,}\s*([^=]+?)\s*={2,}\s*/g, '<br><br><b>$1</b><br>');
+/** The Explore page: what is selected, or the system being studied, or where to start. */
+function renderSelection() {
+  const sel = $('selection'), parts = $('parts'), crumb = $('crumb'), home = $('home');
+  const inOrgan = !!focus && !focus.quiz;
+  crumb.hidden = !inOrgan;
+  if (inOrgan) {
+    const names = new Map<string, OrganMesh[]>();
+    for (const m of focus!.meshes) { const l = names.get(m.userData.organ.name); if (l) l.push(m); else names.set(m.userData.organ.name, [m]); }
+    $('crumb-title').textContent = focus!.title;
+    $('crumb-count').textContent = names.size > 1 ? `${names.size} parts` : '';
+    parts.hidden = names.size < 2;
+    parts.innerHTML = [...names.keys()].sort((a, b) => a.localeCompare(b)).map((n) => `<button data-name="${esc(n)}" class="${selected?.userData.organ.name === n ? 'on' : ''}">${esc(n)}<small>${esc(names.get(n)![0].userData.organ.tissue)}</small></button>`).join('');
+    for (const b of parts.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => { const l = names.get(b.dataset.name!)!; select(l[0], undefined, l); frameMeshes(l, undefined, -1); sheet.scrollTop = 0; };
+  } else parts.hidden = true;
+  home.hidden = !!selected || inOrgan || !!study;
+  if (selected) {
+    const o = selected.userData.organ;
+    const side = o.side === 'l' ? 'left' : o.side === 'r' ? 'right' : '';
+    const groups = o.parents.slice(0, 3).map((p) => ({ label: p.replace(/\.g$/, '').replace(/\.$/, ''), ref: p.endsWith('.g') ? p : `${p}+` })).filter((g) => entries(g.ref).length > 1 && g.label !== focus?.title);
+    const own = byParent.get(o.name)?.length ? [{ label: o.name, ref: `${o.name}+` }] : [];
+    sel.innerHTML = `<h2>${esc(o.name)}${side ? ` <small class="muted">(${side})</small>` : ''}</h2>
+      <div class="meta">${layerLabel(o.system)} · ${o.tissue}${o.optional ? ' · variant structure' : ''}</div>
+      <div class="acts"><button data-act="isolate">Show alone</button><button data-act="hide">Take away</button><button data-act="zoom">Zoom to</button></div>
+      ${muscleLine(o)}${o.description ? `<div class="desc">${prose(o.description)}</div>` : ''}
+      ${[...own, ...groups].length ? `<label>Part of</label><div class="chips-wrap">${[...own, ...groups].map((g) => `<button data-ref="${esc(g.ref)}" data-label="${esc(g.label)}">${esc(g.label)} <i>${entries(g.ref).length}</i></button>`).join('')}</div>` : ''}`;
+    const m = selected;
+    const act = (name: string) => sel.querySelector<HTMLButtonElement>(`[data-act=${name}]`)!;
+    act('isolate').onclick = () => { const l = meshesOf(byName.get(o.name) ?? []); enterFocus(l.length ? l : [m], o.name); frameMeshes(l.length ? l : [m], undefined, 1.3); };
+    act('hide').onclick = () => takeAway(m);
+    act('zoom').onclick = () => frameMeshes(byId.get(m.userData.zid) ?? [m], undefined, -1);
+    for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-ref]')) b.onclick = () => openGroup(b.dataset.label!, [b.dataset.ref!]);
+  } else if (inOrgan) sel.innerHTML = '<p class="hint">Tap a part on the model or in the list.</p>';
+  else if (study) {
+    const s = study;
+    const topics = TOPICS.filter((t) => s.topics.includes(t.key));
+    sel.innerHTML = `<div class="study"><h2>${esc(s.label)}<small>MCAT content category ${s.aamc}</small></h2><div class="desc">${esc(s.blurb)}</div>${s.gap ? `<div class="gap">${esc(s.gap)}</div>` : ''}
+      <div class="acts">${topics.length ? '<button class="pri" data-act="quiz">Quiz me</button>' : ''}<button data-act="all">Whole body</button></div>
+      ${topics.map((t) => `<label>${esc(t.label)}</label><div class="list">${t.items.map((it, i) => `<button data-topic="${t.key}" data-i="${i}">${esc(it.label)}</button>`).join('')}</div>`).join('')}</div>`;
+    const quizBtn = sel.querySelector<HTMLButtonElement>('[data-act=quiz]'); if (quizBtn) quizBtn.onclick = () => setTab('quiz');
+    sel.querySelector<HTMLButtonElement>('[data-act=all]')!.onclick = () => { wholeBody(); };
+    for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-topic]')) b.onclick = () => { const it = TOPICS.find((t) => t.key === b.dataset.topic)!.items[+b.dataset.i!]; goTo(it.refs, it.view); };
+  } else sel.innerHTML = '<p class="hint">Tap a structure on the model to name it, or search for one.</p>';
 }
 function updateCallout() {
   if (!calloutAnchor || callout.hidden) return;
@@ -320,6 +664,97 @@ function updateCallout() {
   callout.style.left = `${x}px`; callout.style.top = `${y}px`;
   callout.style.opacity = p.z < 1 ? '1' : '0';
 }
+/** Find structures by reference on the whole body: turn their layers on, outline them and fly to them. */
+async function goTo(refs: string[], view?: View) {
+  let meshes: OrganMesh[];
+  try { meshes = await need(refs); } catch { return; }
+  if (!meshes.length) return;
+  if (focus && !meshes.every((m) => focus!.meshes.has(m))) { focus = null; }
+  if (tab !== 'explore') setTab('explore');
+  for (const m of meshes) {
+    const name = m.userData.system;
+    if (!focus) { sysVisible.set(name, true); if ((sysOpacity.get(name) ?? 1) < 0.5) sysOpacity.set(name, 1); const only = sysOnly.get(name); if (only && !only.has(m.userData.zid)) only.add(m.userData.zid); }
+    m.userData.hidden = false;
+  }
+  for (let i = removed.length - 1; i >= 0; i--) if (removed[i].meshes.some((m) => meshes.includes(m))) removed.splice(i, 1);
+  renderRemoved(); applyVisibility();
+  select(meshes[0], undefined, meshes);
+  setSheet('peek');
+  frameMeshes(meshes, view, -1);
+}
+function wholeBody() {
+  study = null; sysOnly.clear(); if (focus) { focus = null; }
+  select(null);
+  const names = Object.keys(manifest.systems);
+  for (const n of names) { sysVisible.set(n, n === 'skeletal' || n === 'muscular'); sysOpacity.set(n, 1); }
+  ensureLoaded('skeletal'); ensureLoaded('muscular');
+  applyVisibility(); renderSelection(); setHash('');
+  frameAll(FRONT, 520);
+}
+
+// ---------------------------------------------------------------- study views: one MCAT system, opened by #name
+/** The address follows the view, so a copied link opens the same system. (On claude.ai only a plain `#name` is carried between the page and its link.) */
+function setHash(key: string) { try { if (decodeURIComponent(location.hash.slice(1)) !== key) location.hash = key; } catch { /* a sandboxed frame may refuse: the view still changes */ } }
+async function applyStudy(s: StudySystem, ms = 520) {
+  if (tab !== 'explore') setTab('explore');
+  if (focus) focus = null;
+  select(null);
+  study = s;
+  sysOnly.clear();
+  const shown = new Set([...Object.keys(s.layers), ...Object.keys(s.only ?? {})]);
+  for (const n of Object.keys(manifest.systems)) { sysVisible.set(n, shown.has(n)); sysOpacity.set(n, s.layers[n] ?? 1); }
+  for (const [sys, refs] of Object.entries(s.only ?? {})) sysOnly.set(sys, new Set(refs.flatMap(entries).map((o) => o.id)));
+  peel = 0; peelInput.value = '0'; $('peel-label').textContent = '';
+  applyVisibility(); renderSelection(); setSheet('peek'); setHash(s.key);
+  // the subject first, the see-through skeleton after it
+  const order = [...shown].sort((a, b) => (s.layers[b] ?? 1) - (s.layers[a] ?? 1));
+  for (const n of order) { try { await ensureLoaded(n); } catch { /* said in the status line */ } if (study !== s) return; if ((s.layers[n] ?? 1) >= 0.5) frameAll(FRONT, ms); }
+  frameAll(FRONT, ms);
+}
+function studyFromHash() { const key = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/[^a-z]/g, ''); return STUDY.find((s) => s.key === key) ?? null; }
+addEventListener('hashchange', () => { const s = studyFromHash(); if (s && s !== study) applyStudy(s); });
+
+// ---------------------------------------------------------------- search
+interface Found { label: string; sub: string; key: string; go: () => void; rank: number }
+const searchIndex: Found[] = [];
+function buildSearch() {
+  for (const s of STUDY) searchIndex.push({ label: s.label, sub: 'MCAT system', key: s.label.toLowerCase(), rank: 0, go: () => applyStudy(s) });
+  for (const o of ORGANS) searchIndex.push({ label: o.label, sub: 'organ', key: o.label.toLowerCase(), rank: 0, go: () => openGroup(o.label, o.refs, o.view) });
+  for (const [alias, names] of Object.entries(ALIASES)) searchIndex.push({ label: alias, sub: names.length === 1 ? names[0] : `${names.length} structures`, key: alias.toLowerCase(), rank: 1, go: () => goTo(names) });
+  for (const [name, list] of byName) searchIndex.push({ label: name, sub: layerLabel(list[0].system), key: name.toLowerCase(), rank: 2, go: () => goTo([name]) });
+  for (const [parent, list] of byParent) {
+    if (!parent.endsWith('.g') || list.length < 2) continue;
+    const label = parent.replace(/\.g$/, '');
+    searchIndex.push({ label, sub: `group · ${new Set(list.map((o) => o.name)).size} parts`, key: label.toLowerCase(), rank: 3, go: () => openGroup(label, [parent]) });
+  }
+  $<HTMLInputElement>('search').placeholder = `Search ${byName.size.toLocaleString()} structures`;
+}
+const searchInput = $<HTMLInputElement>('search'), results = $('results'), searchClear = $('search-clear');
+let found: Found[] = [];
+function closeResults() { results.hidden = true; }
+function runSearch() {
+  const q = searchInput.value.trim().toLowerCase();
+  searchClear.hidden = !searchInput.value;
+  if (q.length < 2) { closeResults(); return; }
+  const words = q.split(/\s+/);
+  const scored: [number, Found][] = [];
+  for (const f of searchIndex) {
+    if (!words.every((w) => f.key.includes(w))) continue;
+    const at = f.key.indexOf(words[0]);
+    const place = f.key === q ? 0 : at === 0 ? 1 : /[\s(-]/.test(f.key[at - 1] ?? ' ') ? 2 : 3;
+    scored.push([place * 10 + f.rank + f.key.length / 1000, f]);
+  }
+  scored.sort((a, b) => a[0] - b[0]);
+  found = scored.slice(0, 40).map((s) => s[1]);
+  results.innerHTML = found.length ? found.map((f, i) => `<button data-i="${i}">${esc(f.label)}<small>${esc(f.sub)}</small></button>`).join('') : '<div class="none">Nothing by that name. Try another spelling or a shorter word.</div>';
+  results.hidden = false; results.scrollTop = 0;
+  for (const b of results.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => pick(found[+b.dataset.i!]);
+}
+function pick(f: Found | undefined) { if (!f) return; closeResults(); searchInput.blur(); searchInput.value = f.label; searchClear.hidden = false; f.go(); }
+searchInput.addEventListener('input', runSearch);
+searchInput.addEventListener('focus', runSearch);
+searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') pick(found[0]); if (e.key === 'Escape') { closeResults(); searchInput.blur(); } });
+searchClear.onclick = () => { searchInput.value = ''; searchClear.hidden = true; closeResults(); searchInput.focus(); };
 
 // ---------------------------------------------------------------- UI: movement
 function poseChanged() {
@@ -387,31 +822,37 @@ function initMovementUi() {
 // ---------------------------------------------------------------- boot
 async function boot() {
   manifest = await loadManifest(ASSETS);
-  try { rig = new Rig(manifest); initMovementUi(); } catch (e) { console.warn(e); $('move-section').hidden = true; }
+  indexManifest();
+  try { rig = new Rig(manifest); initMovementUi(); } catch (e) { console.warn(e); document.querySelector<HTMLElement>('#tabs [data-tab=move]')!.hidden = true; }
   const names = Object.keys(manifest.systems).sort((a, b) => manifest.systems[a].order - manifest.systems[b].order);
-  const list = $('systems');
-  for (const n of names) list.appendChild(systemRow(n));
+  for (const n of names) { sysVisible.set(n, false); sysOpacity.set(n, 1); }
+  buildLayers(names);
+  buildSearch();
+  $('study').innerHTML = STUDY.map((s) => `<button data-key="${s.key}">${esc(s.label)}<small>MCAT ${s.aamc}</small></button>`).join('');
+  for (const b of $('study').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => applyStudy(STUDY.find((s) => s.key === b.dataset.key)!);
+  $('organs').innerHTML = ORGANS.map((o, i) => `<button data-i="${i}">${esc(o.label)}</button>`).join('');
+  for (const b of $('organs').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => { const o = ORGANS[+b.dataset.i!]; openGroup(o.label, o.refs, o.view); };
   $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>Kidneys and white matter · in-house models' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
-  // skeleton first, the others on demand or when the peel/visibility asks for them
-  const first = names.includes('skeletal') ? 'skeletal' : names[0];
-  for (const n of names) if (n !== first) sysVisible.set(n, false);
-  for (const r of document.querySelectorAll<HTMLDivElement>('.sys')) (r.querySelector('input[type=checkbox]') as HTMLInputElement).checked = r.dataset.name === first;
-  await ensureLoaded(first);
-  frameAll();
-  // prefetch the rest in anatomical order, idle
-  const rest = manifest.peel_order.filter((n) => n !== first && names.includes(n));
-  const next = () => { const n = rest.shift(); if (n) ensureLoaded(n).then(() => setTimeout(next, 50)); };
-  setTimeout(next, 800);
+  renderRemoved(); renderSelection(); layout();
+  const s = studyFromHash();
+  if (s) await applyStudy(s, 0);
+  else {
+    // the skeleton first (it is the quickest to arrive), then the muscles over it
+    sysVisible.set('skeletal', true); sysVisible.set('muscular', true);
+    applyVisibility();
+    await ensureLoaded(names.includes('skeletal') ? 'skeletal' : names[0]);
+    frameAll();
+    ensureLoaded('muscular').catch(() => {});
+  }
+  // On a desk, fetch the rest while idle so that a layer appears the moment it is asked for. A phone has neither
+  // the memory nor, often, the connection for all of it: there a layer is fetched when it is first shown.
+  if (!phone.matches && !matchMedia('(pointer: coarse)').matches) {
+    const rest = manifest.peel_order.filter((n) => names.includes(n));
+    const next = () => { const n = rest.shift(); if (n) ensureLoaded(n).catch(() => {}).then(() => setTimeout(next, 50)); };
+    setTimeout(next, 1500);
+  }
 }
-function frameAll() {
-  const box = sceneBounds();
-  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
-  controls.target.copy(c);
-  const dist = Math.max(s.y, s.x) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)) * 1.15;
-  camera.position.set(c.x, c.y, c.z + dist);
-  controls.update();
-}
-boot().catch((e) => { console.error(e); status.textContent = `error: ${e.message ?? e}`; });
+boot().catch((e) => { console.error(e); say(`error: ${e.message ?? e}`); });
 
 // The key light rides with the viewer (upper left, on the camera's side), so whatever faces the camera,
 // including a cut surface, is lit; the shadow falls away from the viewer.
@@ -441,6 +882,7 @@ function setPixelRatio(next: number, now: number) {
   frameMs = 25; samples = 0; lastChange = now; invalidate(6);
 }
 renderer.setAnimationLoop((t: number) => {
+  stepFlight(performance.now());
   controls.update();                                   // damping keeps firing 'change' while the camera coasts
   const active = view.always || view.owed > 0;         // drawn because something is changing, not as a heartbeat
   if (!active && t - lastBeat < 500) return;
@@ -467,4 +909,6 @@ renderer.setAnimationLoop((t: number) => {
 });
 
 // debugging hooks
-(window as any).anatomy = { THREE, scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate, body, get rig() { return rig; }, poseChanged, seamTest: (limit?: number) => (rig && systems.get('integumentary') ? seamTest(rig, systems.get('integumentary')!.meshes, limit) : null) };
+(window as any).anatomy = { THREE, scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate, body, get rig() { return rig; }, poseChanged, seamTest: (limit?: number) => (rig && systems.get('integumentary') ? seamTest(rig, systems.get('integumentary')!.meshes, limit) : null),
+  // the study tool
+  need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, get idle() { return !loading.size && !flight; } };

@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "build:site": "npm run build && node scripts/sync-site.mjs",
     "preview": "vite preview",
-    "optimize": "node scripts/optimize.mjs"
+    "optimize": "node scripts/optimize.mjs",
+    "check:study": "node scripts/check-study.mjs"
   },
   "dependencies": {
     "@pmndrs/assets": "^1.7.0",

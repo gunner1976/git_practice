@@ -30,7 +30,7 @@ def main(out):
     body = re.search(r'<body>(.*)</body>', html, re.S).group(1)
     body = re.sub(r'\s*<script type="module"[^>]*></script>', '', body)
     with open(os.path.join(out, 'anatomy-explorer.html'), 'w') as f:
-        f.write(f'<title>Anatomy Explorer</title>\n<style>\n{open(os.path.join(DIST, "assets", css)).read()}\n:root {{ color-scheme: dark; }}\n</style>\n'
+        f.write(f'<title>Anatomy Explorer</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<style>\n{open(os.path.join(DIST, "assets", css)).read()}\n:root {{ color-scheme: dark; }}\n</style>\n'
                 f'{body.strip()}\n<script type="module" src="assets/{js}"></script>\n')
     man = json.load(open(os.path.join(ASSETS, 'manifest.json')))
     names, split = [], {}

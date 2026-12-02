@@ -20,6 +20,8 @@ anatomy/
     src/materials.ts   per-tissue MeshPhysicalMaterial (+ AO from COLOR_0, wrap SSS, clipping)
     src/sss.ts         screen-space separable subsurface scattering pass
     src/loader.ts      manifest + glTF loading, BVH raycasting
+    src/study.ts       study content: layer names, MCAT system views, organs to open, the quiz bank
+    src/quiz.ts        the quiz: name it, match a function, find it and tap it
     public/assets/     pipeline output (CC-BY-SA 4.0): manifest.json, tiles/, <system>.glb
 ```
 
@@ -81,6 +83,42 @@ when the muscular system is shown alone.
 Raycast selection (three-mesh-bvh) with outline + callout, per-system
 visibility/opacity, "peel" slider in anatomical order, sagittal / coronal /
 transverse section planes, skeleton loads first and the rest lazily.
+The controls are described under Study tool.
+
+## Study tool
+
+The controls are built for a phone first (a bottom sheet under the model, five tabs along the bottom edge) and
+become a side panel on a wide screen. The same page does both.
+
+- **Search.** Every named structure (1,814 names), the groups of the source hierarchy ("Frontal lobe", "Heart"),
+  and the everyday or exam names the atlas does not use ("mitral valve", "pituitary gland", "collarbone":
+  `ALIASES` in `study.ts`). Picking a result turns its layer on, outlines the structure and flies to it.
+- **Layers.** One chip per system. A chip is on, off, or part-on (a see-through layer, or one of which only some
+  structures are shown); a tap on a part-on chip shows the layer in full. On a phone a layer is fetched when it is
+  first shown, not in advance: the whole model is about 85 MB of meshes.
+- **Study views.** One view per system of the MCAT content outline, opened by a plain `#name` in the address:
+  `#nervous #endocrine #respiratory #circulatory #lymphatic #immune #digestive #excretory #reproductive #muscular
+  #skeletal #skin`. A view shows the system inside a see-through skin, with the few structures of other systems
+  that belong to it (the endocrine view has the hypothalamus, pancreas, testes and thymus), a short statement of
+  what the exam expects, a list of the key structures, and what the model cannot show (`gap`). The address follows
+  the view, so a copied link opens the same one. Letters only: a claude.ai page keeps only a plain `#name`.
+- **Open an organ.** A structure's page lists the groups it belongs to; opening one shows that group alone with
+  its parts listed by name. `ORGANS` in `study.ts` is the short list offered on the first page.
+- **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
+  put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
+- **Quiz.** Fifteen topics, 157 structures, each with the function the exam asks about. Ten questions a round, of
+  three kinds: name the highlighted structure, pick the structure a function belongs to, or find a structure on
+  the model and tap it. A structure inside another (a heart valve, the lens) is shown with what covers it taken
+  away and is never asked as a tap. The best score per topic is kept in the browser.
+
+`npm run check:study` resolves every structure reference in `study.ts` against the manifest and fails on one that
+names nothing; it also notes any clue that contains its own answer.
+
+A see-through layer takes no part in the passes that read solid surfaces (ambient occlusion, the subsurface mask,
+section caps) and casts no shadow, so the organs inside it are lit as if it were not there.
+
+What the study content cannot show, because the model does not have it: the nephron and the alveoli (microscopic),
+the layers of the skin, bone marrow, and female reproductive anatomy (the atlas body is male).
 
 ## Articulation
 
@@ -235,6 +273,8 @@ The app also runs as an artifact, with no server. An artifact serves pages, scri
 files, so `deploy/pack-artifact.py <out>` writes the page and, beside it, every model as base64 text in pieces of at
 most 9 MB; the manifest's `split` and `split_encoding` tell the loader to fetch the pieces and put them together.
 About 127 MB in 26 files, published in three batches of at most 64 MB.
+On claude.ai only a plain `#name` passes between a link and the page, which is why the study views are named
+that way: `…/artifact/<id>#circulatory` opens the circulatory view.
 
 ## Rebuilding derived data
 

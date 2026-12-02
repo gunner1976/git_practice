@@ -96,6 +96,9 @@ export class SSSPass extends Pass {
     this.needsSwap = true;
   }
 
+  /** called around the mask pass: the host hides what is drawn see-through, which has no surface to scatter under */
+  aux: { begin(): void; end(): void } | null = null;
+
   setSize(w: number, h: number) {
     this.colorRT.setSize(w, h);
     this.maskRT.setSize(w, h);
@@ -121,6 +124,7 @@ export class SSSPass extends Pass {
       return;
     }
     // 2. subsurface mask: flat tissue transmission colour per organ
+    this.aux?.begin();
     const prevOverride = this.scene.overrideMaterial, prevBg = this.scene.background;
     const prevShadow = renderer.shadowMap.autoUpdate, prevClear = renderer.getClearColor(new THREE.Color()), prevAlpha = renderer.getClearAlpha();
     this.scene.overrideMaterial = sssMaskMaterial;
@@ -130,6 +134,7 @@ export class SSSPass extends Pass {
     renderer.setClearColor(0x000000, 0);
     renderer.clear();
     renderer.render(this.scene, this.camera);
+    this.aux?.end();
     renderer.shadowMap.autoUpdate = prevShadow;
     renderer.setClearColor(prevClear, prevAlpha);
     this.scene.overrideMaterial = prevOverride;
