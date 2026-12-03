@@ -432,13 +432,17 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
     const cards = !!srcMat?.map && srcMat.alphaTest > 0;
     // (a scanned bone comes without the atlas's bone texture: it is given the same ivory)
     const plain = organ.frame === 'f' && cls === 'bone' ? { ...params, color: [0.40, 0.34, 0.25] as [number, number, number], roughness: 0.66, sss: 0.15 } : params;
-    const mat = tissueMaterial(name, cls, hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : plain, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
+    // the eyes that come with the skin: moist, but not the mirror that the eye class (made for the cornea) is
+    const eyeShell = zid!.startsWith('eye-surface') ? { ...params, roughness: 0.3, clearcoat: 0.35, coat_rough: 0.15, specular: 0.5 } : null;
+    const mat = tissueMaterial(name, cls, eyeShell ? eyeShell : hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : plain, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
     const mesh = new THREE.Mesh(geom, mat) as unknown as OrganMesh;
     // keep the node transform on the object: quantized (normalized int16) positions cannot hold metres if baked into the attribute
     mesh.applyMatrix4(src.matrixWorld);
     mesh.name = zid!;
     mesh.userData = { zid: zid!, organ, system: name, centre: organCentre(organ), half: organHalf(organ), cards };
     mesh.customDepthMaterial = sectionDepthMaterial;
+    // eyebrows and eyelashes are fine hairs painted with soft edges: blended, not cut out (a cut-out edge reads as ink)
+    if (cards && /eyebrow|eyelash/i.test(organ.name)) { mat.userData.soft = true; mat.alphaTest = 0.03; }
     mesh.castShadow = !cards;                                  // a card would cast the shadow of its whole rectangle
     mesh.receiveShadow = true;
     mesh.frustumCulled = true;

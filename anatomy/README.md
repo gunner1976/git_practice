@@ -171,8 +171,16 @@ What the female body is not:
 - The head keeps the form it has on the male, at the female's size.
 - Movement is on the male body only (the joint rig is built on the atlas's own joint centres).
 
+The skin's photograph is 2048 pixels for the whole body, too coarse for the surface itself, so the shader adds what
+it cannot carry (`uSkin` in `materials.ts`): pores as pits a few tenths of a millimetre across, a coarser grain,
+and patches a centimetre or two wide that are oilier or drier, redder or paler; each scale fades out as it falls
+below a pixel. Reflectance is skin's (index 1.4, a thin oily coat, a warm sheen for the down on it). Eyebrows and
+eyelashes are blended at their soft edges, not cut out. The head keeps MakeHuman's own face, moved almost as one
+piece; only the nose is fitted to the atlas, over its cartilages.
+
 Known faults of the new skin:
-- With the skin and the skeleton both shown, the alar cartilages show at the nostrils.
+- With the skin and the skeleton both shown, the tip of the nasal cartilages shows at the nose: the two noses are
+  not the same shape.
 - The seam test finds gaps again in some poses (up to 9 mm at the gluteal fold with the hip flexed, 6 mm between
   the shoulder blades): the patch borders are not where the atlas's were. At rest there are none.
 - Three small regions of the ear and lip have no patch of their own (`Apex of auricle`, `Auricular tubercle`,

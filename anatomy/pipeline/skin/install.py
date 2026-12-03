@@ -12,6 +12,11 @@ path = os.path.join(ASSETS, 'manifest.json')
 man = json.load(open(path))
 src = lambda p: [p[0], -p[2], p[1]]                                   # app space (y up) -> the manifest's (z up)
 gone = []
+# a region that had no patch in an earlier build, and so lost its entry, gets it back from the atlas's manifest
+before = json.load(open(os.path.join(S, 'manifest.before.json')))['organs']
+back = [z for z in built['male'] if z not in man['organs'] and z in before and z not in built.get('extra', {})]
+for z in back: man['organs'][z] = dict(before[z])
+if back: print('restored', sorted(before[z]['name'] for z in back))
 for zid, o in list(man['organs'].items()):
     if o['system'] != 'integumentary': continue
     if zid not in built['male'] or zid in built.get('extra', {}): gone.append(o['name']); del man['organs'][zid]; continue

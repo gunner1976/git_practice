@@ -21960,8 +21960,8 @@
    "budget": 60000,
    "source": "MakeHuman base mesh (CC0), fitted to the atlas skin",
    "meshes": 242,
-   "tris": 71967,
-   "bytes": 8202028,
+   "tris": 69832,
+   "bytes": 8171760,
    "excluded": [
     {
      "name": "Cross Section X.004",
@@ -148682,17 +148682,17 @@
    "description": "See: Forehead",
    "bbox": {
     "min": [
-     -0.0663,
+     -0.065,
      -0.0942,
-     1.5837
+     1.5851
     ],
     "max": [
      -0.0,
-     -0.0197,
-     1.7042
+     -0.0202,
+     1.7036
     ]
    },
-   "tris": 368
+   "tris": 364
   },
   "frontal-region-l": {
    "id": "frontal-region-l",
@@ -148712,17 +148712,17 @@
    "description": "See: Forehead",
    "bbox": {
     "min": [
-     -0.0003,
-     -0.0942,
-     1.5849
+     -0.0001,
+     -0.0943,
+     1.586
     ],
     "max": [
-     0.066,
-     -0.0198,
-     1.7042
+     0.0649,
+     -0.0202,
+     1.7036
     ]
    },
-   "tris": 360
+   "tris": 374
   },
   "mastoid-region-r": {
    "id": "mastoid-region-r",
@@ -148742,17 +148742,17 @@
    "description": "Behind the ear. See: Mastoid process",
    "bbox": {
     "min": [
-     -0.0759,
-     0.0194,
-     1.5535
+     -0.075,
+     0.0189,
+     1.5529
     ],
     "max": [
-     -0.0568,
-     0.0584,
-     1.6199
+     -0.0594,
+     0.0572,
+     1.6196
     ]
    },
-   "tris": 68
+   "tris": 66
   },
   "occipital-region-r": {
    "id": "occipital-region-r",
@@ -148772,17 +148772,17 @@
    "description": "Back of the head. See: Occipital bone, occiput",
    "bbox": {
     "min": [
-     -0.0699,
-     0.0396,
-     1.5545
+     -0.0692,
+     0.0391,
+     1.5555
     ],
     "max": [
-     0.0001,
-     0.1074,
-     1.6414
+     -0.0,
+     0.1081,
+     1.6419
     ]
    },
-   "tris": 134
+   "tris": 132
   },
   "parietal-region-r": {
    "id": "parietal-region-r",
@@ -148802,17 +148802,17 @@
    "description": "Postero-superior part of the head, between the frontal region, the occipital region, and the two temporal regions.",
    "bbox": {
     "min": [
-     -0.0758,
-     -0.0382,
-     1.6091
+     -0.074,
+     -0.0387,
+     1.6087
     ],
     "max": [
-     -0.0001,
-     0.1069,
-     1.7082
+     -0.0,
+     0.1081,
+     1.7071
     ]
    },
-   "tris": 168
+   "tris": 178
   },
   "temporal-region-r": {
    "id": "temporal-region-r",
@@ -148832,17 +148832,17 @@
    "description": "Above and around the ear. See: Temple",
    "bbox": {
     "min": [
-     -0.0832,
-     -0.053,
-     1.5853
+     -0.0849,
+     -0.0533,
+     1.5833
     ],
     "max": [
-     -0.0623,
-     0.0549,
-     1.6506
+     -0.0616,
+     0.0543,
+     1.651
     ]
    },
-   "tris": 250
+   "tris": 272
   },
   "mastoid-region-l": {
    "id": "mastoid-region-l",
@@ -148863,16 +148863,16 @@
    "bbox": {
     "min": [
      0.0567,
-     0.0194,
-     1.5535
+     0.0216,
+     1.5582
     ],
     "max": [
-     0.0759,
-     0.0583,
-     1.6198
+     0.0749,
+     0.0573,
+     1.6196
     ]
    },
-   "tris": 68
+   "tris": 62
   },
   "occipital-region-l": {
    "id": "occipital-region-l",
@@ -148893,16 +148893,16 @@
    "bbox": {
     "min": [
      -0.0001,
-     0.0396,
-     1.5545
+     0.0392,
+     1.5556
     ],
     "max": [
-     0.0699,
-     0.1074,
-     1.6413
+     0.0691,
+     0.1081,
+     1.6419
     ]
    },
-   "tris": 134
+   "tris": 132
   },
   "parietal-region-l": {
    "id": "parietal-region-l",
@@ -148922,17 +148922,17 @@
    "description": "Postero-superior part of the head, between the frontal region, the occipital region, and the two temporal regions.",
    "bbox": {
     "min": [
-     -0.0002,
-     -0.0383,
-     1.6089
+     -0.0001,
+     -0.0387,
+     1.6086
     ],
     "max": [
-     0.0758,
-     0.1068,
-     1.7082
+     0.074,
+     0.1081,
+     1.7071
     ]
    },
-   "tris": 168
+   "tris": 178
   },
   "temporal-region-l": {
    "id": "temporal-region-l",
@@ -148953,16 +148953,16 @@
    "bbox": {
     "min": [
      0.0612,
-     -0.0521,
-     1.5825
+     -0.0517,
+     1.5822
     ],
     "max": [
-     0.0832,
-     0.0548,
-     1.6505
+     0.0849,
+     0.0544,
+     1.6509
     ]
    },
-   "tris": 246
+   "tris": 260
   },
   "cavity-of-concha-l": {
    "id": "cavity-of-concha-l",
@@ -148982,17 +148982,17 @@
    "description": "Concha is the hollow next to the ear canal.",
    "bbox": {
     "min": [
-     0.0664,
-     -0.0048,
-     1.5718
+     0.0658,
+     -0.0042,
+     1.5723
     ],
     "max": [
-     0.078,
-     0.0148,
-     1.5811
+     0.0775,
+     0.0145,
+     1.5801
     ]
    },
-   "tris": 90
+   "tris": 86
   },
   "cavity-of-concha-r": {
    "id": "cavity-of-concha-r",
@@ -149012,17 +149012,17 @@
    "description": "Concha is the hollow next to the ear canal.",
    "bbox": {
     "min": [
-     -0.0782,
-     -0.0048,
-     1.5717
+     -0.0776,
+     -0.0045,
+     1.5723
     ],
     "max": [
-     -0.0673,
-     0.0148,
-     1.5795
+     -0.0665,
+     0.0145,
+     1.5797
     ]
    },
-   "tris": 84
+   "tris": 86
   },
   "concha-of-auricle-l": {
    "id": "concha-of-auricle-l",
@@ -149042,17 +149042,17 @@
    "description": "Concha is the hollow next to the ear canal.",
    "bbox": {
     "min": [
-     0.0671,
-     0.002,
-     1.57
+     0.067,
+     0.0024,
+     1.5697
     ],
     "max": [
-     0.0794,
-     0.0162,
-     1.5842
+     0.0814,
+     0.0161,
+     1.5844
     ]
    },
-   "tris": 90
+   "tris": 94
   },
   "concha-of-auricle-r": {
    "id": "concha-of-auricle-r",
@@ -149072,17 +149072,17 @@
    "description": "Concha is the hollow next to the ear canal.",
    "bbox": {
     "min": [
-     -0.0795,
-     0.0007,
-     1.57
+     -0.0815,
+     0.0008,
+     1.5697
     ],
     "max": [
-     -0.0675,
-     0.0163,
-     1.5861
+     -0.0673,
+     0.0161,
+     1.5863
     ]
    },
-   "tris": 100
+   "tris": 104
   },
   "cymba-conchae-l": {
    "id": "cymba-conchae-l",
@@ -149103,16 +149103,16 @@
    "bbox": {
     "min": [
      0.069,
-     0.0011,
-     1.576
+     0.0015,
+     1.5777
     ],
     "max": [
-     0.0811,
-     0.0163,
-     1.59
+     0.0794,
+     0.0161,
+     1.5895
     ]
    },
-   "tris": 120
+   "tris": 106
   },
   "cymba-conchae-r": {
    "id": "cymba-conchae-r",
@@ -149132,17 +149132,17 @@
    "description": "Cymba conchae is the narrowest end of the concha.",
    "bbox": {
     "min": [
-     -0.0812,
+     -0.0795,
      0.0026,
-     1.5761
+     1.5776
     ],
     "max": [
-     -0.0696,
-     0.0164,
-     1.59
+     -0.0695,
+     0.016,
+     1.5894
     ]
    },
-   "tris": 116
+   "tris": 100
   },
   "anterior-notch-of-auricle-r": {
    "id": "anterior-notch-of-auricle-r",
@@ -149162,17 +149162,17 @@
    "description": "Incisure between the tragus and the crura of antihelix.",
    "bbox": {
     "min": [
-     -0.0755,
-     -0.0089,
+     -0.0744,
+     -0.0081,
      1.5774
     ],
     "max": [
-     -0.0674,
-     0.0081,
-     1.5917
+     -0.0665,
+     0.008,
+     1.5919
     ]
    },
-   "tris": 110
+   "tris": 114
   },
   "antihelix-r": {
    "id": "antihelix-r",
@@ -149192,17 +149192,17 @@
    "description": "Arciform relief of the auricle located in front the posterior part of the helix",
    "bbox": {
     "min": [
-     -0.0822,
-     0.004,
-     1.5615
+     -0.0803,
+     0.0039,
+     1.5618
     ],
     "max": [
      -0.0776,
-     0.0158,
-     1.5933
+     0.0155,
+     1.5716
     ]
    },
-   "tris": 30
+   "tris": 20
   },
   "antitragus-r": {
    "id": "antitragus-r",
@@ -149223,16 +149223,16 @@
    "bbox": {
     "min": [
      -0.0799,
-     -0.0092,
-     1.559
+     -0.0089,
+     1.558
     ],
     "max": [
      -0.0729,
-     0.0112,
-     1.5732
+     0.0109,
+     1.5728
     ]
    },
-   "tris": 92
+   "tris": 80
   },
   "auricular-region-r": {
    "id": "auricular-region-r",
@@ -149252,17 +149252,17 @@
    "description": "The ears are referred to as the auricular region, or otic region. See: ear, external ear",
    "bbox": {
     "min": [
-     -0.0823,
-     -0.0397,
-     1.536
+     -0.0832,
+     -0.0396,
+     1.5364
     ],
     "max": [
-     0.0015,
-     0.0282,
-     1.6166
+     0.0014,
+     0.0278,
+     1.617
     ]
    },
-   "tris": 360
+   "tris": 316
   },
   "crura-of-antihelix-r": {
    "id": "crura-of-antihelix-r",
@@ -149282,17 +149282,17 @@
    "description": "Each of the two upper divisions of the antihelix, surrounding the triangular fossa.",
    "bbox": {
     "min": [
-     -0.085,
-     -0.0016,
-     1.5864
+     -0.0817,
+     -0.0009,
+     1.5862
     ],
     "max": [
-     -0.0713,
-     0.0145,
-     1.6048
+     -0.0709,
+     0.0143,
+     1.6011
     ]
    },
-   "tris": 100
+   "tris": 80
   },
   "eminentia-conchae-r": {
    "id": "eminentia-conchae-r",
@@ -149312,17 +149312,17 @@
    "description": null,
    "bbox": {
     "min": [
-     -0.0792,
+     -0.0796,
      -0.0004,
      1.5589
     ],
     "max": [
-     -0.063,
-     0.0259,
-     1.5855
+     -0.0631,
+     0.0256,
+     1.5843
     ]
    },
-   "tris": 82
+   "tris": 80
   },
   "eminentia-fossae-triangularis-r": {
    "id": "eminentia-fossae-triangularis-r",
@@ -149342,17 +149342,17 @@
    "description": null,
    "bbox": {
     "min": [
-     -0.0851,
-     0.0008,
-     1.6046
+     -0.0849,
+     -0.0028,
+     1.5958
     ],
     "max": [
-     -0.0771,
-     0.0103,
+     -0.0734,
+     0.0102,
      1.6113
     ]
    },
-   "tris": 10
+   "tris": 40
   },
   "eminentia-scaphae-r": {
    "id": "eminentia-scaphae-r",
@@ -149372,17 +149372,17 @@
    "description": null,
    "bbox": {
     "min": [
-     -0.0874,
-     0.0088,
-     1.5728
+     -0.0883,
+     0.0087,
+     1.5674
     ],
     "max": [
-     -0.0764,
-     0.0282,
-     1.6113
+     -0.0767,
+     0.0278,
+     1.6104
     ]
    },
-   "tris": 162
+   "tris": 174
   },
   "fossa-antihelica-r": {
    "id": "fossa-antihelica-r",
@@ -149402,17 +149402,17 @@
    "description": "Depression at the posterior surface of the auricular cartilage, corresponding to the root of the helix on the anterior surface.",
    "bbox": {
     "min": [
-     -0.0839,
-     0.0093,
-     1.5647
+     -0.0834,
+     0.0091,
+     1.5643
     ],
     "max": [
-     -0.0743,
-     0.0207,
-     1.5948
+     -0.0746,
+     0.0204,
+     1.5942
     ]
    },
-   "tris": 110
+   "tris": 108
   },
   "helix-r": {
    "id": "helix-r",
@@ -149432,17 +149432,17 @@
    "description": "External curvy border of the auricle",
    "bbox": {
     "min": [
-     -0.0899,
-     -0.009,
-     1.5859
+     -0.0887,
+     -0.0079,
+     1.5862
     ],
     "max": [
-     -0.0714,
-     0.0282,
+     -0.0707,
+     0.0278,
      1.6113
     ]
    },
-   "tris": 160
+   "tris": 136
   },
   "intertragic-incisure-r": {
    "id": "intertragic-incisure-r",
@@ -149462,17 +149462,17 @@
    "description": "Notch between the tragus and the antitragus.",
    "bbox": {
     "min": [
-     -0.0751,
-     -0.0122,
-     1.5576
+     -0.0739,
+     -0.0119,
+     1.5585
     ],
     "max": [
-     -0.0697,
-     -0.0073,
-     1.568
+     -0.0691,
+     -0.0077,
+     1.5611
     ]
    },
-   "tris": 20
+   "tris": 10
   },
   "lobule-of-auricle-r": {
    "id": "lobule-of-auricle-r",
@@ -149492,47 +149492,17 @@
    "description": "Inferior extremity of the auricle, without cartilage.",
    "bbox": {
     "min": [
-     -0.0779,
-     -0.0111,
-     1.5493
+     -0.0778,
+     -0.0108,
+     1.5498
     ],
     "max": [
-     -0.0604,
-     0.0109,
-     1.5653
+     -0.0606,
+     0.0105,
+     1.5652
     ]
    },
-   "tris": 60
-  },
-  "scapha-r": {
-   "id": "scapha-r",
-   "name": "Scapha",
-   "source_name": "Scapha.r",
-   "side": "r",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Auricular region.g",
-    "Regions of head.g"
-   ],
-   "tissue": "skin",
-   "source_material": "Skin-in, Skin-2",
-   "optional": false,
-   "tris_source": 69,
-   "description": "The depression or groove between the helix and the antihelix.",
-   "bbox": {
-    "min": [
-     -0.0839,
-     0.0122,
-     1.5918
-    ],
-    "max": [
-     -0.0811,
-     0.0166,
-     1.5972
-    ]
-   },
-   "tris": 10
+   "tris": 58
   },
   "tragus-r": {
    "id": "tragus-r",
@@ -149552,17 +149522,17 @@
    "description": "The tragus is a small pointed eminence of the external ear, situated in front of the concha, and projecting backward over the meatus. It also is the name of hair growing at the entrance of the ear. Its name comes the Ancient Greek tragos (\u03c4\u03c1\u03ac\u03b3\u03bf\u03c2), meaning 'goat', and is descriptive of its general covering on its under surface with a tuft of hair, resembling a goat's beard. The nearby antitragus projects forwards and upwards. Because the tragus faces rearwards, it aids in collecting sounds from behind. These sounds are delayed more than sounds arriving from the front, assisting the brain to sense front vs. rear sound sources. In a positive fistula test (for the presence of a fistula from cholesteatoma to the labyrinth), pressure on the tragus causes vertigo or eye deviation by inducing movement of perilymph. https://en.wikipedia.org/wiki/Tragus_(ear)",
    "bbox": {
     "min": [
-     -0.0782,
-     -0.0104,
-     1.5634
+     -0.0776,
+     -0.0125,
+     1.5625
     ],
     "max": [
-     -0.0673,
-     0.0065,
-     1.5874
+     -0.0665,
+     0.0063,
+     1.5865
     ]
    },
-   "tris": 148
+   "tris": 146
   },
   "triangular-fossa-r": {
    "id": "triangular-fossa-r",
@@ -149582,17 +149552,17 @@
    "description": "Antero-superior depression between the two branches of the antihelix (crura of antihelix).",
    "bbox": {
     "min": [
-     -0.0807,
-     -0.0029,
-     1.5901
+     -0.0797,
+     -0.0021,
+     1.5899
     ],
     "max": [
-     -0.0743,
-     0.0099,
-     1.6004
+     -0.073,
+     0.0098,
+     1.6024
     ]
    },
-   "tris": 44
+   "tris": 40
   },
   "anterior-notch-of-auricle-l": {
    "id": "anterior-notch-of-auricle-l",
@@ -149612,14 +149582,14 @@
    "description": "Incisure between the tragus and the crura of antihelix.",
    "bbox": {
     "min": [
-     0.0667,
-     -0.0078,
+     0.0658,
+     -0.007,
      1.5777
     ],
     "max": [
-     0.074,
+     0.0738,
      0.0079,
-     1.5926
+     1.5918
     ]
    },
    "tris": 118
@@ -149643,16 +149613,16 @@
    "bbox": {
     "min": [
      0.0775,
-     0.0037,
-     1.5616
+     0.0039,
+     1.5618
     ],
     "max": [
-     0.082,
-     0.0158,
-     1.5933
+     0.0802,
+     0.0156,
+     1.5717
     ]
    },
-   "tris": 30
+   "tris": 20
   },
   "antitragus-l": {
    "id": "antitragus-l",
@@ -149673,16 +149643,16 @@
    "bbox": {
     "min": [
      0.0728,
-     -0.0097,
-     1.5591
+     -0.0089,
+     1.558
     ],
     "max": [
      0.0798,
-     0.0111,
-     1.5731
+     0.011,
+     1.5729
     ]
    },
-   "tris": 78
+   "tris": 80
   },
   "auricular-region-l": {
    "id": "auricular-region-l",
@@ -149702,17 +149672,17 @@
    "description": "The ears are referred to as the auricular region, or otic region. See: ear, external ear",
    "bbox": {
     "min": [
-     0.0,
-     -0.0343,
-     1.5361
+     -0.0,
+     -0.0338,
+     1.5364
     ],
     "max": [
-     0.0832,
-     0.0281,
-     1.6167
+     0.084,
+     0.0278,
+     1.6171
     ]
    },
-   "tris": 380
+   "tris": 330
   },
   "crura-of-antihelix-l": {
    "id": "crura-of-antihelix-l",
@@ -149732,17 +149702,17 @@
    "description": "Each of the two upper divisions of the antihelix, surrounding the triangular fossa.",
    "bbox": {
     "min": [
-     0.0715,
-     -0.003,
-     1.5877
+     0.0713,
+     -0.0025,
+     1.5878
     ],
     "max": [
-     0.0849,
-     0.0145,
-     1.6048
+     0.0816,
+     0.0144,
+     1.6011
     ]
    },
-   "tris": 92
+   "tris": 82
   },
   "eminentia-conchae-l": {
    "id": "eminentia-conchae-l",
@@ -149762,17 +149732,17 @@
    "description": null,
    "bbox": {
     "min": [
-     0.0629,
-     -0.0007,
-     1.559
+     0.063,
+     -0.0004,
+     1.5589
     ],
     "max": [
-     0.0791,
-     0.0259,
-     1.5854
+     0.0795,
+     0.0256,
+     1.5844
     ]
    },
-   "tris": 82
+   "tris": 80
   },
   "eminentia-fossae-triangularis-l": {
    "id": "eminentia-fossae-triangularis-l",
@@ -149792,17 +149762,17 @@
    "description": null,
    "bbox": {
     "min": [
-     0.0767,
-     0.0006,
-     1.6048
+     0.0726,
+     -0.0075,
+     1.5924
     ],
     "max": [
-     0.085,
+     0.0849,
      0.0102,
      1.6112
     ]
    },
-   "tris": 10
+   "tris": 58
   },
   "eminentia-scaphae-l": {
    "id": "eminentia-scaphae-l",
@@ -149822,17 +149792,17 @@
    "description": null,
    "bbox": {
     "min": [
-     0.0763,
-     0.0087,
-     1.5727
+     0.0766,
+     0.0088,
+     1.5717
     ],
     "max": [
-     0.0874,
-     0.0282,
-     1.6112
+     0.0883,
+     0.0279,
+     1.6103
     ]
    },
-   "tris": 160
+   "tris": 166
   },
   "fossa-antihelica-l": {
    "id": "fossa-antihelica-l",
@@ -149852,17 +149822,17 @@
    "description": "Depression at the posterior surface of the auricular cartilage, corresponding to the root of the helix on the anterior surface.",
    "bbox": {
     "min": [
-     0.0741,
+     0.0744,
      0.0091,
-     1.5647
+     1.5643
     ],
     "max": [
-     0.0838,
-     0.0207,
-     1.5947
+     0.0833,
+     0.0204,
+     1.5942
     ]
    },
-   "tris": 112
+   "tris": 114
   },
   "helix-l": {
    "id": "helix-l",
@@ -149882,17 +149852,17 @@
    "description": "External curvy border of the auricle",
    "bbox": {
     "min": [
-     0.0703,
-     -0.0073,
-     1.5863
+     0.0701,
+     -0.0065,
+     1.5866
     ],
     "max": [
-     0.0899,
-     0.0282,
+     0.0887,
+     0.0279,
      1.6112
     ]
    },
-   "tris": 150
+   "tris": 114
   },
   "intertragic-incisure-l": {
    "id": "intertragic-incisure-l",
@@ -149912,17 +149882,17 @@
    "description": "Notch between the tragus and the antitragus.",
    "bbox": {
     "min": [
-     0.0695,
-     -0.0127,
-     1.5577
+     0.069,
+     -0.012,
+     1.5585
     ],
     "max": [
-     0.0748,
-     -0.0078,
-     1.5682
+     0.0738,
+     -0.0077,
+     1.5611
     ]
    },
-   "tris": 20
+   "tris": 10
   },
   "lobule-of-auricle-l": {
    "id": "lobule-of-auricle-l",
@@ -149942,47 +149912,17 @@
    "description": "Inferior extremity of the auricle, without cartilage.",
    "bbox": {
     "min": [
-     0.0603,
-     -0.0116,
-     1.5494
+     0.0605,
+     -0.0108,
+     1.5498
     ],
     "max": [
-     0.0778,
-     0.0109,
-     1.5654
+     0.0777,
+     0.0106,
+     1.5652
     ]
    },
-   "tris": 60
-  },
-  "scapha-l": {
-   "id": "scapha-l",
-   "name": "Scapha",
-   "source_name": "Scapha.l",
-   "side": "l",
-   "role": "organ",
-   "system": "integumentary",
-   "parents": [
-    "Auricular region.g",
-    "Regions of head.g"
-   ],
-   "tissue": "skin",
-   "source_material": "Skin-in, Skin-2",
-   "optional": false,
-   "tris_source": 69,
-   "description": "The depression or groove between the helix and the antihelix.",
-   "bbox": {
-    "min": [
-     0.0809,
-     0.0122,
-     1.5918
-    ],
-    "max": [
-     0.0838,
-     0.0166,
-     1.5971
-    ]
-   },
-   "tris": 10
+   "tris": 58
   },
   "tragus-l": {
    "id": "tragus-l",
@@ -150002,17 +149942,17 @@
    "description": "The tragus is a small pointed eminence of the external ear, situated in front of the concha, and projecting backward over the meatus. It also is the name of hair growing at the entrance of the ear. Its name comes the Ancient Greek tragos (\u03c4\u03c1\u03ac\u03b3\u03bf\u03c2), meaning 'goat', and is descriptive of its general covering on its under surface with a tuft of hair, resembling a goat's beard. The nearby antitragus projects forwards and upwards. Because the tragus faces rearwards, it aids in collecting sounds from behind. These sounds are delayed more than sounds arriving from the front, assisting the brain to sense front vs. rear sound sources. In a positive fistula test (for the presence of a fistula from cholesteatoma to the labyrinth), pressure on the tragus causes vertigo or eye deviation by inducing movement of perilymph. https://en.wikipedia.org/wiki/Tragus_(ear)",
    "bbox": {
     "min": [
-     0.0664,
-     -0.0105,
-     1.5635
+     0.0658,
+     -0.0122,
+     1.5625
     ],
     "max": [
-     0.078,
-     0.0062,
-     1.5859
+     0.0775,
+     0.0063,
+     1.5871
     ]
    },
-   "tris": 140
+   "tris": 146
   },
   "triangular-fossa-l": {
    "id": "triangular-fossa-l",
@@ -150032,17 +149972,17 @@
    "description": "Antero-superior depression between the two branches of the antihelix (crura of antihelix).",
    "bbox": {
     "min": [
-     0.073,
-     -0.0025,
-     1.593
+     0.0725,
+     -0.001,
+     1.5901
     ],
     "max": [
-     0.0812,
-     0.0094,
+     0.0797,
+     0.01,
      1.6024
     ]
    },
-   "tris": 36
+   "tris": 40
   },
   "orbital-region-r": {
    "id": "orbital-region-r",
@@ -150062,17 +150002,17 @@
    "description": "The eyes are referred to as the orbital region (or ocular region) See: Orbit",
    "bbox": {
     "min": [
-     -0.0615,
-     -0.0932,
-     1.5616
+     -0.0597,
+     -0.0924,
+     1.5633
     ],
     "max": [
-     0.0018,
-     -0.0102,
-     1.619
+     0.0009,
+     -0.0104,
+     1.62
     ]
    },
-   "tris": 2122
+   "tris": 1434
   },
   "orbital-region-l": {
    "id": "orbital-region-l",
@@ -150092,17 +150032,17 @@
    "description": "The eyes are referred to as the orbital region (or ocular region) See: Orbit",
    "bbox": {
     "min": [
-     -0.001,
-     -0.0934,
-     1.562
+     -0.0009,
+     -0.0927,
+     1.5634
     ],
     "max": [
-     0.0573,
-     -0.0278,
-     1.6191
+     0.0583,
+     -0.0105,
+     1.62
     ]
    },
-   "tris": 2068
+   "tris": 1430
   },
   "nasal-region-r": {
    "id": "nasal-region-r",
@@ -150122,17 +150062,17 @@
    "description": "The nose is referred to as the nasal region.",
    "bbox": {
     "min": [
-     -0.0206,
-     -0.1133,
-     1.542
+     -0.0205,
+     -0.1127,
+     1.5428
     ],
     "max": [
      0.0018,
-     -0.0696,
-     1.6098
+     -0.0692,
+     1.6107
     ]
    },
-   "tris": 648
+   "tris": 602
   },
   "nasal-region-l": {
    "id": "nasal-region-l",
@@ -150152,17 +150092,17 @@
    "description": "The nose is referred to as the nasal region.",
    "bbox": {
     "min": [
-     -0.0002,
-     -0.1133,
-     1.544
+     -0.0,
+     -0.1127,
+     1.5428
     ],
     "max": [
-     0.0208,
-     -0.0696,
-     1.6097
+     0.0207,
+     -0.0692,
+     1.6107
     ]
    },
-   "tris": 638
+   "tris": 594
   },
   "angle-of-mouth-r": {
    "id": "angle-of-mouth-r",
@@ -150183,17 +150123,17 @@
    "description": "See: Mouth, Labial commissure",
    "bbox": {
     "min": [
-     -0.0324,
-     -0.0897,
-     1.5243
+     -0.0327,
+     -0.089,
+     1.5223
     ],
     "max": [
-     -0.0245,
-     -0.0763,
-     1.5392
+     -0.0248,
+     -0.0765,
+     1.5377
     ]
    },
-   "tris": 68
+   "tris": 42
   },
   "labial-commissure-r": {
    "id": "labial-commissure-r",
@@ -150214,17 +150154,17 @@
    "description": "The commissure is the corner of the mouth, where the vermillion border of the superior labium (upper lip) meets that of the inferior labium (lower lip). The commissure is important in facial appearance, particularly during some functions, including smiling. As such it is of interest to dental surgeons. Diseases that involve the commissure include angular chelitis.",
    "bbox": {
     "min": [
-     -0.0219,
-     -0.0957,
-     1.5247
+     -0.0222,
+     -0.0968,
+     1.5256
     ],
     "max": [
      0.0001,
-     -0.0848,
-     1.533
+     -0.0858,
+     1.5338
     ]
    },
-   "tris": 36
+   "tris": 28
   },
   "philtrum-r": {
    "id": "philtrum-r",
@@ -150246,16 +150186,16 @@
    "bbox": {
     "min": [
      -0.0048,
-     -0.1039,
-     1.5377
+     -0.1035,
+     1.5371
     ],
     "max": [
      0.0002,
-     -0.0937,
-     1.5469
+     -0.0933,
+     1.5477
     ]
    },
-   "tris": 62
+   "tris": 64
   },
   "oral-region-r": {
    "id": "oral-region-r",
@@ -150275,17 +150215,17 @@
    "description": "The mouth is referred to as the oral region; it is one of the regions of the face. Several structures are parts of the oral region: -Philtrum -Tubercle of upper lip -Labial commissure -Angle of mouth",
    "bbox": {
     "min": [
-     -0.0354,
-     -0.1044,
-     1.5083
+     -0.0379,
+     -0.104,
+     1.5055
     ],
     "max": [
-     0.0001,
-     -0.063,
-     1.5538
+     0.0002,
+     -0.0637,
+     1.5531
     ]
    },
-   "tris": 816
+   "tris": 650
   },
   "angle-of-mouth-l": {
    "id": "angle-of-mouth-l",
@@ -150306,17 +150246,17 @@
    "description": "See: Mouth, Labial commissure",
    "bbox": {
     "min": [
-     0.0244,
-     -0.0885,
-     1.5243
+     0.0247,
+     -0.0891,
+     1.5219
     ],
     "max": [
-     0.0323,
-     -0.0766,
-     1.5393
+     0.0328,
+     -0.0731,
+     1.5376
     ]
    },
-   "tris": 58
+   "tris": 48
   },
   "labial-commissure-l": {
    "id": "labial-commissure-l",
@@ -150338,16 +150278,16 @@
    "bbox": {
     "min": [
      -0.0,
-     -0.1014,
-     1.5247
+     -0.0968,
+     1.5256
     ],
     "max": [
-     0.0218,
-     -0.0849,
-     1.533
+     0.0221,
+     -0.0858,
+     1.5338
     ]
    },
-   "tris": 46
+   "tris": 28
   },
   "philtrum-l": {
    "id": "philtrum-l",
@@ -150369,16 +150309,16 @@
    "bbox": {
     "min": [
      0.0001,
-     -0.1046,
-     1.5377
+     -0.1035,
+     1.5371
     ],
     "max": [
      0.0051,
-     -0.0937,
-     1.5469
+     -0.0933,
+     1.5477
     ]
    },
-   "tris": 60
+   "tris": 62
   },
   "oral-region-l": {
    "id": "oral-region-l",
@@ -150398,17 +150338,17 @@
    "description": "The mouth is referred to as the oral region; it is one of the regions of the face. Several structures are parts of the oral region: -Philtrum -Tubercle of upper lip -Labial commissure -Angle of mouth",
    "bbox": {
     "min": [
-     -0.0,
-     -0.1044,
-     1.5084
+     -0.0001,
+     -0.104,
+     1.5054
     ],
     "max": [
-     0.0353,
-     -0.0631,
-     1.5538
+     0.0356,
+     -0.0637,
+     1.553
     ]
    },
-   "tris": 804
+   "tris": 642
   },
   "buccal-region-r": {
    "id": "buccal-region-r",
@@ -150428,17 +150368,17 @@
    "description": "The cheeks are referred to as the buccal region.",
    "bbox": {
     "min": [
-     -0.0618,
-     -0.0891,
-     1.4923
+     -0.0609,
+     -0.0906,
+     1.493
     ],
     "max": [
-     -0.0162,
-     -0.0389,
-     1.5637
+     -0.0164,
+     -0.0356,
+     1.5654
     ]
    },
-   "tris": 322
+   "tris": 284
   },
   "infra-orbital-region-r": {
    "id": "infra-orbital-region-r",
@@ -150458,17 +150398,17 @@
    "description": null,
    "bbox": {
     "min": [
-     -0.0534,
-     -0.091,
-     1.5528
+     -0.0528,
+     -0.0906,
+     1.5536
     ],
     "max": [
-     -0.0029,
-     -0.0644,
-     1.584
+     -0.0002,
+     -0.0641,
+     1.5824
     ]
    },
-   "tris": 182
+   "tris": 158
   },
   "mental-region-r": {
    "id": "mental-region-r",
@@ -150488,17 +150428,17 @@
    "description": "The chin is referred to as the mental region. See: Mental protuberance, Mandible, Gnathion",
    "bbox": {
     "min": [
-     -0.0276,
-     -0.096,
-     1.4885
+     -0.0281,
+     -0.0973,
+     1.4894
     ],
     "max": [
-     -0.0,
-     -0.0641,
-     1.518
+     -0.0001,
+     -0.0648,
+     1.5167
     ]
    },
-   "tris": 126
+   "tris": 110
   },
   "mentolabial-sulcus-r": {
    "id": "mentolabial-sulcus-r",
@@ -150518,17 +150458,17 @@
    "description": "Depression between the lower lip and the chin.",
    "bbox": {
     "min": [
-     -0.0126,
-     -0.096,
-     1.5101
+     -0.0142,
+     -0.0973,
+     1.5063
     ],
     "max": [
-     -0.0,
-     -0.0874,
-     1.5208
+     -0.0001,
+     -0.0785,
+     1.519
     ]
    },
-   "tris": 28
+   "tris": 30
   },
   "parotideomasseteric-region-r": {
    "id": "parotideomasseteric-region-r",
@@ -150548,17 +150488,17 @@
    "description": null,
    "bbox": {
     "min": [
-     -0.0716,
+     -0.0706,
      -0.0524,
-     1.5087
+     1.5099
     ],
     "max": [
-     -0.0295,
-     -0.0052,
-     1.578
+     -0.0303,
+     -0.0055,
+     1.5796
     ]
    },
-   "tris": 166
+   "tris": 150
   },
   "zygomatic-region-r": {
    "id": "zygomatic-region-r",
@@ -150578,17 +150518,17 @@
    "description": "Above the buccal region and the parotid region. It corresponds to the zygomatic bone and the zygomatic arch.",
    "bbox": {
     "min": [
-     -0.0725,
+     -0.0713,
      -0.0799,
-     1.5569
+     1.5532
     ],
     "max": [
-     -0.0307,
-     -0.0115,
-     1.5947
+     -0.048,
+     -0.0114,
+     1.5921
     ]
    },
-   "tris": 158
+   "tris": 142
   },
   "nasolabial-sulcus-r": {
    "id": "nasolabial-sulcus-r",
@@ -150608,17 +150548,17 @@
    "description": "Groove from the ala of nose to the angle of mouth. See: Oral region",
    "bbox": {
     "min": [
-     -0.038,
-     -0.091,
-     1.53
+     -0.0383,
+     -0.093,
+     1.5311
     ],
     "max": [
-     -0.0193,
-     -0.0794,
-     1.5563
+     -0.0159,
+     -0.0765,
+     1.5544
     ]
    },
-   "tris": 60
+   "tris": 68
   },
   "buccal-region-l": {
    "id": "buccal-region-l",
@@ -150638,17 +150578,17 @@
    "description": "The cheeks are referred to as the buccal region.",
    "bbox": {
     "min": [
-     0.0161,
-     -0.0885,
-     1.4923
+     0.0163,
+     -0.0905,
+     1.4929
     ],
     "max": [
-     0.0614,
-     -0.0354,
-     1.5644
+     0.0607,
+     -0.0356,
+     1.5658
     ]
    },
-   "tris": 308
+   "tris": 284
   },
   "infra-orbital-region-l": {
    "id": "infra-orbital-region-l",
@@ -150668,17 +150608,17 @@
    "description": null,
    "bbox": {
     "min": [
-     0.0026,
-     -0.091,
-     1.553
+     0.0028,
+     -0.0912,
+     1.5536
     ],
     "max": [
-     0.0528,
-     -0.0648,
-     1.5815
+     0.0526,
+     -0.0641,
+     1.5823
     ]
    },
-   "tris": 172
+   "tris": 162
   },
   "mental-region-l": {
    "id": "mental-region-l",
@@ -150698,17 +150638,17 @@
    "description": "The chin is referred to as the mental region. See: Mental protuberance, Mandible, Gnathion",
    "bbox": {
     "min": [
-     -0.0,
-     -0.096,
-     1.4885
+     -0.0002,
+     -0.0973,
+     1.4894
     ],
     "max": [
-     0.0276,
-     -0.0642,
-     1.518
+     0.028,
+     -0.0648,
+     1.5167
     ]
    },
-   "tris": 126
+   "tris": 110
   },
   "mentolabial-sulcus-l": {
    "id": "mentolabial-sulcus-l",
@@ -150728,17 +150668,17 @@
    "description": "Depression between the lower lip and the chin.",
    "bbox": {
     "min": [
-     -0.0,
-     -0.096,
-     1.5101
+     -0.0001,
+     -0.0973,
+     1.5062
     ],
     "max": [
-     0.0125,
-     -0.0874,
-     1.5208
+     0.014,
+     -0.0785,
+     1.519
     ]
    },
-   "tris": 28
+   "tris": 32
   },
   "parotideomasseteric-region-l": {
    "id": "parotideomasseteric-region-l",
@@ -150758,17 +150698,17 @@
    "description": null,
    "bbox": {
     "min": [
-     0.0249,
-     -0.0543,
-     1.5088
+     0.0254,
+     -0.0536,
+     1.5098
     ],
     "max": [
-     0.0709,
-     -0.0054,
-     1.5785
+     0.0692,
+     -0.0055,
+     1.58
     ]
    },
-   "tris": 168
+   "tris": 150
   },
   "zygomatic-region-l": {
    "id": "zygomatic-region-l",
@@ -150788,17 +150728,17 @@
    "description": "Above the buccal region and the parotid region. It corresponds to the zygomatic bone and the zygomatic arch.",
    "bbox": {
     "min": [
-     0.0473,
-     -0.0801,
-     1.5572
+     0.0474,
+     -0.0795,
+     1.5532
     ],
     "max": [
-     0.0714,
-     -0.0127,
-     1.5928
+     0.0701,
+     -0.0121,
+     1.5924
     ]
    },
-   "tris": 136
+   "tris": 130
   },
   "nasolabial-sulcus-l": {
    "id": "nasolabial-sulcus-l",
@@ -150818,17 +150758,17 @@
    "description": "Groove from the ala of nose to the angle of mouth. See: Oral region",
    "bbox": {
     "min": [
-     0.0161,
-     -0.091,
-     1.53
+     0.0162,
+     -0.0929,
+     1.5245
     ],
     "max": [
-     0.0379,
-     -0.0797,
-     1.5584
+     0.0382,
+     -0.0793,
+     1.5543
     ]
    },
-   "tris": 76
+   "tris": 70
   },
   "posterior-region-of-neck-r": {
    "id": "posterior-region-of-neck-r",
@@ -150847,13 +150787,13 @@
    "description": "Covers the ascending part of trapezius muscle.",
    "bbox": {
     "min": [
-     -0.1586,
-     0.0116,
-     1.4287
+     -0.1592,
+     0.0131,
+     1.428
     ],
     "max": [
-     0.0014,
-     0.1061,
+     -0.0001,
+     0.1066,
      1.5639
     ]
    },
@@ -150876,17 +150816,17 @@
    "description": "Covers the ascending part of trapezius muscle.",
    "bbox": {
     "min": [
-     -0.0013,
-     0.0115,
-     1.4288
+     -0.0007,
+     0.0132,
+     1.428
     ],
     "max": [
-     0.1585,
-     0.1062,
-     1.5638
+     0.159,
+     0.1067,
+     1.5639
     ]
    },
-   "tris": 272
+   "tris": 270
   },
   "lateral-region-of-neck-r": {
    "id": "lateral-region-of-neck-r",
@@ -150906,17 +150846,17 @@
    "description": "By opposition to the anterior region of neck, the posterior region of neck, and the sternocleidomastoid region. The lateral region of neck includes: -the greater supraclavicular fossa -the omoclavicular triangle -the occipital triangle",
    "bbox": {
     "min": [
-     -0.1234,
-     -0.035,
-     1.4132
+     -0.1246,
+     -0.0452,
+     1.4129
     ],
     "max": [
-     -0.0325,
-     0.0698,
-     1.5627
+     -0.0321,
+     0.0692,
+     1.5615
     ]
    },
-   "tris": 192
+   "tris": 200
   },
   "greater-supraclavicular-fossa-r": {
    "id": "greater-supraclavicular-fossa-r",
@@ -150936,17 +150876,17 @@
    "description": null,
    "bbox": {
     "min": [
-     -0.0967,
-     -0.0293,
-     1.4282
+     -0.098,
+     -0.0272,
+     1.4301
     ],
     "max": [
-     -0.0516,
-     0.0264,
-     1.4809
+     -0.0506,
+     0.0274,
+     1.4772
     ]
    },
-   "tris": 78
+   "tris": 76
   },
   "lateral-region-of-neck-l": {
    "id": "lateral-region-of-neck-l",
@@ -150966,17 +150906,17 @@
    "description": "By opposition to the anterior region of neck, the posterior region of neck, and the sternocleidomastoid region. The lateral region of neck includes: -the greater supraclavicular fossa -the omoclavicular triangle -the occipital triangle",
    "bbox": {
     "min": [
-     0.0347,
-     -0.0347,
-     1.414
+     0.032,
+     -0.0342,
+     1.4145
     ],
     "max": [
-     0.1239,
-     0.0602,
+     0.1245,
+     0.0693,
      1.5616
     ]
    },
-   "tris": 186
+   "tris": 194
   },
   "greater-supraclavicular-fossa-l": {
    "id": "greater-supraclavicular-fossa-l",
@@ -150996,17 +150936,17 @@
    "description": null,
    "bbox": {
     "min": [
-     0.0514,
-     -0.0282,
-     1.4293
+     0.0506,
+     -0.0272,
+     1.4298
     ],
     "max": [
-     0.097,
-     0.0264,
-     1.4811
+     0.0978,
+     0.0274,
+     1.4773
     ]
    },
-   "tris": 78
+   "tris": 76
   },
   "submandibular-triangle-r": {
    "id": "submandibular-triangle-r",
@@ -151027,17 +150967,17 @@
    "description": "The submandibular triangle (or submaxillary or digastric triangle) corresponds to the region of the neck immediately beneath the body of the mandible. == Boundaries and coverings == It is bounded: above, by the lower border of the body of the mandible, and a line drawn from its angle to the mastoid process; below, by the posterior belly of the Digastricus; in front, by the anterior belly of the Digastricus.It is covered by the integument, superficial fascia, Platysma, and deep fascia, ramifying in which are branches of the facial nerve and ascending filaments of the cutaneous cervical nerve. Its floor is formed by the Mylohyoideus anteriorly, and by the hyoglossus posteriorly. == Triangles == Beclard Triangle Lesser Triangle Pirogoff Triangle == Divisions == It is divided into an anterior and a posterior part by the stylomandibular ligament. === Anterior part === The anterior part contains the submandibular gland, superficial to which is the anterior facial vein, while imbedded in the gland is the facial artery and its glandular branches. Beneath the gland, on the surface of the Mylohyoideus, are the submental artery and the mylohyoid artery and nerve. === Posterior part === The posterior part of this triangle contains the external carotid artery, ascending deeply in the substance of the parotid gland This vessel lies here in front of, and superficial to, the external carotid, being crossed by the facial nerve, and gives off in its course the posterior auricular, superficial temporal, and internal maxillary branches: more deeply are the internal carotid, the internal jugular vein, and the vagus nerve, separated from the external carotid by the Styloglossus and Stylopharyngeus, and the hypoglossal nerve == Summary of contents == The following summarizes the important structures found in the submandibular triangle: 1. The external and internal carotid artery 2. The internal jugular vein 3. The deep cervical lymph nodes 4. The 10th cranial nerve ( Vagus Nerve ) 5. The submandibular gland 6. The submandibular lymph nodes 7. The Facial artery and vein 8. The 12th cranial nerve ( Hypoglossal Nerve ) https://en.wikipedia.org/wiki/Submandibular_triangle",
    "bbox": {
     "min": [
-     -0.0535,
-     -0.0722,
-     1.4874
+     -0.0545,
+     -0.0673,
+     1.4895
     ],
     "max": [
-     0.0,
-     -0.0028,
-     1.5369
+     -0.0,
+     -0.0033,
+     1.5374
     ]
    },
-   "tris": 138
+   "tris": 128
   },
   "submental-triangle-r": {
    "id": "submental-triangle-r",
@@ -151058,17 +150998,17 @@
    "description": "The submental triangle (or suprahyoid triangle) is a division of the anterior triangle of the neck. == Boundaries == It is limited to: Lateral (away from the midline), formed by the anterior belly of the digastricus Medial (towards the midline), formed by the midline of the neck between the mandible and the hyoid bone Inferior (below), formed by the body of the hyoid bone Floor is formed by the mylohyoideus Roof is formed by Investing layer of deep cervical fascia == Contents == It contains one or two lymph glands, the submental lymph nodes (three or four in number) and Submental veins and commencement of anterior jugular veins. (The contents of the triangle actually lie in the superficial fascia over the roof of submental triangle) https://en.wikipedia.org/wiki/Submental_triangle",
    "bbox": {
     "min": [
-     -0.0236,
-     -0.0803,
-     1.4842
+     -0.0234,
+     -0.0811,
+     1.4864
     ],
     "max": [
-     -0.0,
-     -0.0466,
-     1.5106
+     -0.0001,
+     -0.0471,
+     1.5081
     ]
    },
-   "tris": 72
+   "tris": 62
   },
   "submandibular-triangle-l": {
    "id": "submandibular-triangle-l",
@@ -151089,17 +151029,17 @@
    "description": "The submandibular triangle (or submaxillary or digastric triangle) corresponds to the region of the neck immediately beneath the body of the mandible. == Boundaries and coverings == It is bounded: above, by the lower border of the body of the mandible, and a line drawn from its angle to the mastoid process; below, by the posterior belly of the Digastricus; in front, by the anterior belly of the Digastricus.It is covered by the integument, superficial fascia, Platysma, and deep fascia, ramifying in which are branches of the facial nerve and ascending filaments of the cutaneous cervical nerve. Its floor is formed by the Mylohyoideus anteriorly, and by the hyoglossus posteriorly. == Triangles == Beclard Triangle Lesser Triangle Pirogoff Triangle == Divisions == It is divided into an anterior and a posterior part by the stylomandibular ligament. === Anterior part === The anterior part contains the submandibular gland, superficial to which is the anterior facial vein, while imbedded in the gland is the facial artery and its glandular branches. Beneath the gland, on the surface of the Mylohyoideus, are the submental artery and the mylohyoid artery and nerve. === Posterior part === The posterior part of this triangle contains the external carotid artery, ascending deeply in the substance of the parotid gland This vessel lies here in front of, and superficial to, the external carotid, being crossed by the facial nerve, and gives off in its course the posterior auricular, superficial temporal, and internal maxillary branches: more deeply are the internal carotid, the internal jugular vein, and the vagus nerve, separated from the external carotid by the Styloglossus and Stylopharyngeus, and the hypoglossal nerve == Summary of contents == The following summarizes the important structures found in the submandibular triangle: 1. The external and internal carotid artery 2. The internal jugular vein 3. The deep cervical lymph nodes 4. The 10th cranial nerve ( Vagus Nerve ) 5. The submandibular gland 6. The submandibular lymph nodes 7. The Facial artery and vein 8. The 12th cranial nerve ( Hypoglossal Nerve ) https://en.wikipedia.org/wiki/Submandibular_triangle",
    "bbox": {
     "min": [
-     0.0,
-     -0.0723,
-     1.4873
+     -0.0001,
+     -0.0674,
+     1.4894
     ],
     "max": [
-     0.0536,
-     -0.0029,
-     1.5371
+     0.0544,
+     -0.0033,
+     1.5373
     ]
    },
-   "tris": 140
+   "tris": 128
   },
   "submental-triangle-l": {
    "id": "submental-triangle-l",
@@ -151120,17 +151060,17 @@
    "description": "The submental triangle (or suprahyoid triangle) is a division of the anterior triangle of the neck. == Boundaries == It is limited to: Lateral (away from the midline), formed by the anterior belly of the digastricus Medial (towards the midline), formed by the midline of the neck between the mandible and the hyoid bone Inferior (below), formed by the body of the hyoid bone Floor is formed by the mylohyoideus Roof is formed by Investing layer of deep cervical fascia == Contents == It contains one or two lymph glands, the submental lymph nodes (three or four in number) and Submental veins and commencement of anterior jugular veins. (The contents of the triangle actually lie in the superficial fascia over the roof of submental triangle) https://en.wikipedia.org/wiki/Submental_triangle",
    "bbox": {
     "min": [
-     -0.0,
-     -0.0803,
-     1.4842
+     -0.0003,
+     -0.0811,
+     1.4864
     ],
     "max": [
-     0.0235,
-     -0.0466,
-     1.5106
+     0.0232,
+     -0.0472,
+     1.5081
     ]
    },
-   "tris": 72
+   "tris": 62
   },
   "carotid-triangle-r": {
    "id": "carotid-triangle-r",
@@ -151151,17 +151091,17 @@
    "description": "The carotid triangle (or superior carotid triangle) is a portion of the anterior triangle of the neck. == Coverings and boundaries == It is bounded: Posteriorly by the anterior border of the Sternocleidomastoid; Anteroinferiorly, by the superior belly of the Omohyoid muscle. Superiorly by the posterior belly of the digastric muscle.It is (covered) by the integument, superficial fascia, Platysma and deep fascia; ramifying in which are branches of the facial and cutaneous cervical nerves. Its floor is formed by parts of the Thyrohyoid membrane,Hyoglossus, and theConstrictores pharyngis medius and inferior. == Arteries == The external and internal carotids lie side by side, the external being the more anterior of the two. The following branches of the external carotid are also met with in this space: the superior thyroid artery, running forward and downward; the lingual artery, directly forward; the facial artery, forward and upward; the occipital artery, backward and upward; the ascending pharyngeal artery, directly upward on the medial side of the internal carotid. == Veins == The veins met with are: the internal jugular vein, which lies on the lateral side of the common and internal carotid arteries; and veins corresponding to the above-mentioned branches of the external carotid\u2014viz., the superior thyroid vein, the lingual veins, common facial vein draining into the internal jugular vein, ascending pharyngeal usually ending in the internal jugular vein, and sometimes the occipital vein...all of which end in the internal jugular vein. == Nerves == Superficial to the carotid sheath lies the hypoglossal nerve and ansa cervicalis of the cervical plexus. The hypoglossal nerve crosses both the internal and external carotids, curving around the origin of the occipital artery. Within the sheath, between the artery and vein, and behind both, is the vagus nerve; behind the sheath, the sympathetic trunk. On the lateral side of the vessels, the accessory nerve runs for a short distance before it pierces the Sternocleidomastoideus; and on the medial side of the external carotid, just below the hyoid bone, the internal branch of the superior laryngeal nerve may be seen; and, still more inferiorly, the external branch of the same nerve. == Other contents == The upper portion of the larynx and lower portion of the pharynx are also found in the front part of this space. https://en.wikipedia.org/wiki/Carotid_triangle",
    "bbox": {
     "min": [
-     -0.0444,
-     -0.042,
-     1.4726
+     -0.041,
+     -0.0433,
+     1.4746
     ],
     "max": [
-     0.0,
-     -0.0064,
-     1.5222
+     -0.0001,
+     -0.007,
+     1.5227
     ]
    },
-   "tris": 66
+   "tris": 48
   },
   "muscular-triangle-r": {
    "id": "muscular-triangle-r",
@@ -151182,17 +151122,17 @@
    "description": "The inferior carotid triangle (or muscular triangle), is bounded, in front, by the median line of the neck from the hyoid bone to the sternum; behind, by the anterior margin of the sternocleidomastoid; above, by the superior belly of the omohyoid. It is covered by the integument, superficial fascia, platysma, and deep fascia, ramifying in which are some of the branches of the supraclavicular nerves. Beneath these superficial structures are the sternohyoid and sternothyroid, which, together with the anterior margin of the sternocleidomastoid, conceal the lower part of the common carotid artery. This vessel is enclosed within its sheath, together with the internal jugular vein and vagus nerve; the vein lies lateral to the artery on the right side of the neck, but overlaps it below on the left side; the nerve lies between the artery and vein, on a plane posterior to both. In front of the sheath are a few descending filaments from the ansa cervicalis; behind the sheath are the inferior thyroid artery, the recurrent nerve, and the sympathetic trunk; and on its medial side, the esophagus, the trachea, the thyroid gland, and the lower part of the larynx. By cutting into the upper part of this space, and slightly displacing the sternocleidomastoid, the common carotid artery may be tied below the omohyoid. == Gallery == https://en.wikipedia.org/wiki/Muscular_triangle",
    "bbox": {
     "min": [
-     -0.0283,
-     -0.0563,
-     1.4046
+     -0.0289,
+     -0.056,
+     1.4057
     ],
     "max": [
-     0.0003,
-     -0.0209,
-     1.506
+     -0.0002,
+     -0.0216,
+     1.5078
     ]
    },
-   "tris": 119
+   "tris": 117
   },
   "carotid-triangle-l": {
    "id": "carotid-triangle-l",
@@ -151213,17 +151153,17 @@
    "description": "The carotid triangle (or superior carotid triangle) is a portion of the anterior triangle of the neck. == Coverings and boundaries == It is bounded: Posteriorly by the anterior border of the Sternocleidomastoid; Anteroinferiorly, by the superior belly of the Omohyoid muscle. Superiorly by the posterior belly of the digastric muscle.It is (covered) by the integument, superficial fascia, Platysma and deep fascia; ramifying in which are branches of the facial and cutaneous cervical nerves. Its floor is formed by parts of the Thyrohyoid membrane,Hyoglossus, and theConstrictores pharyngis medius and inferior. == Arteries == The external and internal carotids lie side by side, the external being the more anterior of the two. The following branches of the external carotid are also met with in this space: the superior thyroid artery, running forward and downward; the lingual artery, directly forward; the facial artery, forward and upward; the occipital artery, backward and upward; the ascending pharyngeal artery, directly upward on the medial side of the internal carotid. == Veins == The veins met with are: the internal jugular vein, which lies on the lateral side of the common and internal carotid arteries; and veins corresponding to the above-mentioned branches of the external carotid\u2014viz., the superior thyroid vein, the lingual veins, common facial vein draining into the internal jugular vein, ascending pharyngeal usually ending in the internal jugular vein, and sometimes the occipital vein...all of which end in the internal jugular vein. == Nerves == Superficial to the carotid sheath lies the hypoglossal nerve and ansa cervicalis of the cervical plexus. The hypoglossal nerve crosses both the internal and external carotids, curving around the origin of the occipital artery. Within the sheath, between the artery and vein, and behind both, is the vagus nerve; behind the sheath, the sympathetic trunk. On the lateral side of the vessels, the accessory nerve runs for a short distance before it pierces the Sternocleidomastoideus; and on the medial side of the external carotid, just below the hyoid bone, the internal branch of the superior laryngeal nerve may be seen; and, still more inferiorly, the external branch of the same nerve. == Other contents == The upper portion of the larynx and lower portion of the pharynx are also found in the front part of this space. https://en.wikipedia.org/wiki/Carotid_triangle",
    "bbox": {
     "min": [
-     0.0,
-     -0.0419,
-     1.4725
+     -0.0002,
+     -0.0434,
+     1.4746
     ],
     "max": [
-     0.0392,
-     -0.0065,
-     1.5189
+     0.0409,
+     -0.008,
+     1.5181
     ]
    },
-   "tris": 48
+   "tris": 38
   },
   "muscular-triangle-l": {
    "id": "muscular-triangle-l",
@@ -151244,17 +151184,17 @@
    "description": "The inferior carotid triangle (or muscular triangle), is bounded, in front, by the median line of the neck from the hyoid bone to the sternum; behind, by the anterior margin of the sternocleidomastoid; above, by the superior belly of the omohyoid. It is covered by the integument, superficial fascia, platysma, and deep fascia, ramifying in which are some of the branches of the supraclavicular nerves. Beneath these superficial structures are the sternohyoid and sternothyroid, which, together with the anterior margin of the sternocleidomastoid, conceal the lower part of the common carotid artery. This vessel is enclosed within its sheath, together with the internal jugular vein and vagus nerve; the vein lies lateral to the artery on the right side of the neck, but overlaps it below on the left side; the nerve lies between the artery and vein, on a plane posterior to both. In front of the sheath are a few descending filaments from the ansa cervicalis; behind the sheath are the inferior thyroid artery, the recurrent nerve, and the sympathetic trunk; and on its medial side, the esophagus, the trachea, the thyroid gland, and the lower part of the larynx. By cutting into the upper part of this space, and slightly displacing the sternocleidomastoid, the common carotid artery may be tied below the omohyoid. == Gallery == https://en.wikipedia.org/wiki/Muscular_triangle",
    "bbox": {
     "min": [
-     -0.0005,
-     -0.0562,
-     1.4046
+     -0.0019,
+     -0.0555,
+     1.4057
     ],
     "max": [
      0.0286,
-     -0.0209,
-     1.506
+     -0.0216,
+     1.5078
     ]
    },
-   "tris": 118
+   "tris": 121
   },
   "lesser-supraclavicular-fossa-r": {
    "id": "lesser-supraclavicular-fossa-r",
@@ -151275,14 +151215,14 @@
    "description": "The lesser supraclavicular fossa is a palpable just next to the jugular notch; it is located between the sternal and the clavicular head of sternocleidomastoid muscle. It is The Supraclavicular fossa is an indentation (fossa) immediately above the clavicle. It is divided into the greater supraclavicular fossa and the lesser supraclavicular fossa. --- Fullness in the supraclavicular fossa can be a sign of upper extremity deep venous thrombosis.",
    "bbox": {
     "min": [
-     -0.0692,
-     -0.0453,
-     1.4249
+     -0.0679,
+     -0.0442,
+     1.426
     ],
     "max": [
-     -0.0325,
-     -0.0259,
-     1.4378
+     -0.0328,
+     -0.0243,
+     1.4406
     ]
    },
    "tris": 20
@@ -151305,17 +151245,17 @@
    "description": "It corresponds to the sternocleidomastoid muscle.",
    "bbox": {
     "min": [
-     -0.0843,
-     -0.0563,
-     1.4075
+     -0.0676,
+     -0.056,
+     1.4086
     ],
     "max": [
-     -0.0097,
-     0.0398,
-     1.5609
+     -0.0103,
+     0.0422,
+     1.5666
     ]
    },
-   "tris": 288
+   "tris": 270
   },
   "lesser-supraclavicular-fossa-l": {
    "id": "lesser-supraclavicular-fossa-l",
@@ -151336,14 +151276,14 @@
    "description": "The lesser supraclavicular fossa is a palpable just next to the jugular notch; it is located between the sternal and the clavicular head of sternocleidomastoid muscle. It is The Supraclavicular fossa is an indentation (fossa) immediately above the clavicle. It is divided into the greater supraclavicular fossa and the lesser supraclavicular fossa. --- Fullness in the supraclavicular fossa can be a sign of upper extremity deep venous thrombosis.",
    "bbox": {
     "min": [
-     0.0325,
-     -0.0454,
-     1.4249
+     0.032,
+     -0.0445,
+     1.426
     ],
     "max": [
-     0.0678,
-     -0.0254,
-     1.4388
+     0.0676,
+     -0.0245,
+     1.4406
     ]
    },
    "tris": 20
@@ -151366,17 +151306,17 @@
    "description": "It corresponds to the sternocleidomastoid muscle.",
    "bbox": {
     "min": [
-     0.0098,
-     -0.0562,
-     1.4072
+     0.0096,
+     -0.0555,
+     1.4082
     ],
     "max": [
-     0.0835,
-     0.0398,
-     1.5608
+     0.0836,
+     0.0393,
+     1.5635
     ]
    },
-   "tris": 290
+   "tris": 274
   },
   "epigastric-region-r": {
    "id": "epigastric-region-r",
@@ -151402,7 +151342,7 @@
     "max": [
      0.0001,
      -0.1058,
-     1.2176
+     1.2177
     ]
    },
    "tris": 93
@@ -151454,7 +151394,7 @@
    "description": "The umbilicus is a prominent scar on the abdomen, with its position being relatively consistent among humans. The skin around the waist at the level of the umbilicus is supplied by the tenth thoracic spinal nerve (T10 dermatome). The umbilicus itself typically lies at a vertical level corresponding to the junction between the L3 and L4 vertebrae, with a normal variation among people between the L3 and L5 vertebrae. Parts of the adult navel include the \"umbilical cord remnant\" or \"umbilical tip\", which is the often protruding scar left by the detachment of the umbilical cord. This is located in the center of the navel, sometimes described as the belly button. Around the cord remnant, is the \"umbilical collar\", formed by the dense fibrous umbilical ring. Surrounding the umbilical collar is the periumbilical skin. Directly behind the navel is a thick fibrous cord formed from the umbilical cord, called the urachus, which originates from the bladder. https://en.wikipedia.org/wiki/Navel",
    "bbox": {
     "min": [
-     -0.0107,
+     -0.0106,
      -0.1209,
      1.0008
     ],
@@ -151689,7 +151629,7 @@
     "min": [
      0.0729,
      -0.1203,
-     1.0791
+     1.0792
     ],
     "max": [
      0.1516,
@@ -151781,7 +151721,7 @@
     "max": [
      0.1524,
      0.0445,
-     1.1025
+     1.1026
     ]
    },
    "tris": 240
@@ -151839,7 +151779,7 @@
     "max": [
      0.1405,
      0.1061,
-     1.1379
+     1.138
     ]
    },
    "tris": 268
@@ -151868,7 +151808,7 @@
     "max": [
      0.0001,
      0.1261,
-     0.9679
+     0.968
     ]
    },
    "tris": 44
@@ -151897,7 +151837,7 @@
     "max": [
      0.0592,
      0.1256,
-     0.9679
+     0.968
     ]
    },
    "tris": 44
@@ -151949,13 +151889,13 @@
    "bbox": {
     "min": [
      -0.0789,
-     0.1018,
+     0.1023,
      1.2542
     ],
     "max": [
-     -0.019,
+     -0.0194,
      0.1347,
-     1.4333
+     1.4327
     ]
    },
    "tris": 144
@@ -151978,13 +151918,13 @@
    "bbox": {
     "min": [
      -0.1973,
-     0.0858,
-     1.2408
+     0.0862,
+     1.2409
     ],
     "max": [
      -0.0604,
      0.1347,
-     1.4367
+     1.4363
     ]
    },
    "tris": 258
@@ -152013,10 +151953,10 @@
     "max": [
      0.0011,
      0.1305,
-     1.4298
+     1.44
     ]
    },
-   "tris": 232
+   "tris": 240
   },
   "infrascapular-region-l": {
    "id": "infrascapular-region-l",
@@ -152064,14 +152004,14 @@
    "description": null,
    "bbox": {
     "min": [
-     0.0176,
-     0.1019,
+     0.0174,
+     0.1023,
      1.2543
     ],
     "max": [
      0.0775,
      0.1347,
-     1.4331
+     1.4324
     ]
    },
    "tris": 140
@@ -152094,13 +152034,13 @@
    "bbox": {
     "min": [
      0.0591,
-     0.0863,
+     0.0867,
      1.2408
     ],
     "max": [
      0.1973,
      0.1347,
-     1.4364
+     1.436
     ]
    },
    "tris": 254
@@ -152124,7 +152064,7 @@
     "min": [
      0.058,
      0.1294,
-     1.276
+     1.2761
     ],
     "max": [
      0.0799,
@@ -152153,12 +152093,12 @@
     "min": [
      -0.0049,
      0.0846,
-     0.9635
+     0.9636
     ],
     "max": [
      0.0415,
      0.1336,
-     1.4298
+     1.44
     ]
    },
    "tris": 252
@@ -152297,13 +152237,13 @@
    "bbox": {
     "min": [
      -0.2419,
-     -0.0333,
+     -0.0331,
      1.2725
     ],
     "max": [
-     -0.1221,
+     -0.1223,
      0.1037,
-     1.4423
+     1.442
     ]
    },
    "tris": 352
@@ -152325,14 +152265,14 @@
    "description": "Covering the deltoid muscle.",
    "bbox": {
     "min": [
-     0.1217,
-     -0.0338,
-     1.2722
+     0.1221,
+     -0.0337,
+     1.2723
     ],
     "max": [
      0.2411,
      0.1039,
-     1.442
+     1.4419
     ]
    },
    "tris": 356
@@ -152418,13 +152358,13 @@
    "bbox": {
     "min": [
      -0.254,
-     -0.0251,
+     -0.025,
      1.1247
     ],
     "max": [
      -0.1565,
      0.0511,
-     1.308
+     1.3079
     ]
    },
    "tris": 332
@@ -152450,7 +152390,7 @@
     "min": [
      0.2315,
      0.0013,
-     1.1471
+     1.1472
     ],
     "max": [
      0.2497,
@@ -152481,12 +152421,12 @@
     "min": [
      0.1717,
      0.0052,
-     1.1406
+     1.1407
     ],
     "max": [
      0.1902,
      0.0251,
-     1.1902
+     1.1903
     ]
    },
    "tris": 20
@@ -152511,12 +152451,12 @@
     "min": [
      0.1565,
      -0.0247,
-     1.1247
+     1.1248
     ],
     "max": [
-     0.2542,
+     0.2541,
      0.0515,
-     1.3073
+     1.3074
     ]
    },
    "tris": 332
@@ -152540,11 +152480,11 @@
    "bbox": {
     "min": [
      -0.2581,
-     0.01,
+     0.0103,
      1.1268
     ],
     "max": [
-     -0.1559,
+     -0.156,
      0.1122,
      1.3516
     ]
@@ -152571,7 +152511,7 @@
     "min": [
      0.1555,
      0.0108,
-     1.1266
+     1.1267
     ],
     "max": [
      0.2581,
@@ -152579,7 +152519,7 @@
      1.3515
     ]
    },
-   "tris": 520
+   "tris": 524
   },
   "palm-r": {
    "id": "palm-r",
@@ -152762,7 +152702,7 @@
      0.7813
     ]
    },
-   "tris": 804
+   "tris": 836
   },
   "dorsal-surfaces-of-digits-of-hand-r": {
    "id": "dorsal-surfaces-of-digits-of-hand-r",
@@ -152793,7 +152733,7 @@
      0.8195
     ]
    },
-   "tris": 3524
+   "tris": 3504
   },
   "palmar-surfaces-of-digits-of-hand-l": {
    "id": "palmar-surfaces-of-digits-of-hand-l",
@@ -152856,7 +152796,7 @@
      0.7799
     ]
    },
-   "tris": 752
+   "tris": 756
   },
   "dorsal-surfaces-of-digits-of-hand-l": {
    "id": "dorsal-surfaces-of-digits-of-hand-l",
@@ -152879,7 +152819,7 @@
     "min": [
      0.2237,
      -0.0997,
-     0.6988
+     0.6998
     ],
     "max": [
      0.3396,
@@ -152887,7 +152827,7 @@
      0.8195
     ]
    },
-   "tris": 3516
+   "tris": 3524
   },
   "cubital-fossa-r": {
    "id": "cubital-fossa-r",
@@ -152976,7 +152916,7 @@
     "max": [
      0.2458,
      0.0131,
-     1.148
+     1.1481
     ]
    },
    "tris": 36
@@ -153000,7 +152940,7 @@
    "bbox": {
     "min": [
      0.1784,
-     -0.0044,
+     -0.0043,
      1.0675
     ],
     "max": [
@@ -153066,7 +153006,7 @@
     "max": [
      0.272,
      0.0817,
-     1.1509
+     1.151
     ]
    },
    "tris": 244
@@ -153180,7 +153120,7 @@
    "bbox": {
     "min": [
      -0.2977,
-     -0.039,
+     -0.0391,
      0.8482
     ],
     "max": [
@@ -153275,7 +153215,7 @@
     ],
     "max": [
      0.2352,
-     0.035,
+     0.0351,
      1.0529
     ]
    },
@@ -153665,7 +153605,7 @@
     ],
     "max": [
      0.1665,
-     0.146,
+     0.1461,
      1.024
     ]
    },
@@ -154407,7 +154347,7 @@
      0.0348
     ]
    },
-   "tris": 84
+   "tris": 88
   },
   "proximal-transverse-arch-of-foot-r": {
    "id": "proximal-transverse-arch-of-foot-r",
@@ -155015,7 +154955,7 @@
      0.0753
     ]
    },
-   "tris": 152
+   "tris": 148
   },
   "nail-plate-foot-l": {
    "id": "nail-plate-foot-l",
@@ -155349,7 +155289,7 @@
     "max": [
      -0.084,
      0.1274,
-     1.3788
+     1.3792
     ]
    },
    "tris": 492
@@ -155373,15 +155313,15 @@
     "min": [
      0.0839,
      -0.1203,
-     1.1278
+     1.1279
     ],
     "max": [
      0.1834,
      0.1277,
-     1.3786
+     1.3789
     ]
    },
-   "tris": 472
+   "tris": 468
   },
   "inframammary-region-r": {
    "id": "inframammary-region-r",
@@ -155409,7 +155349,7 @@
     "max": [
      -0.0158,
      -0.1147,
-     1.2448
+     1.2449
     ]
    },
    "tris": 48
@@ -155435,12 +155375,12 @@
     "min": [
      -0.151,
      -0.1291,
-     1.2422
+     1.2423
     ],
     "max": [
-     -0.0601,
-     -0.0673,
-     1.325
+     -0.0602,
+     -0.0672,
+     1.3252
     ]
    },
    "tris": 336
@@ -155463,14 +155403,14 @@
    "description": "The pectoral region includes the mammary region and the inframammary region.",
    "bbox": {
     "min": [
-     -0.1579,
+     -0.158,
      -0.1302,
      1.2238
     ],
     "max": [
      -0.0127,
-     -0.0198,
-     1.4037
+     -0.019,
+     1.4044
     ]
    },
    "tris": 452
@@ -155532,7 +155472,7 @@
     "max": [
      0.151,
      -0.0673,
-     1.3249
+     1.325
     ]
    },
    "tris": 336
@@ -155561,8 +155501,8 @@
     ],
     "max": [
      0.1582,
-     -0.0199,
-     1.4041
+     -0.0195,
+     1.4043
     ]
    },
    "tris": 456
@@ -155585,17 +155525,17 @@
    "description": "The Infraclavicular fossa is an indentation, or fossa, immediately below the clavicle, above the third rib and between the deltoid muscle laterally and medioclavicular line medially. https://en.wikipedia.org/wiki/Infraclavicular_fossa",
    "bbox": {
     "min": [
-     -0.1548,
-     -0.0765,
-     1.3772
+     -0.1555,
+     -0.0761,
+     1.3776
     ],
     "max": [
-     -0.0137,
-     0.0149,
-     1.4309
+     -0.0145,
+     0.0158,
+     1.4312
     ]
    },
-   "tris": 80
+   "tris": 84
   },
   "presternal-region-r": {
    "id": "presternal-region-r",
@@ -155615,17 +155555,17 @@
    "description": "The presternal region corresponds to the sternum.",
    "bbox": {
     "min": [
-     -0.0363,
+     -0.0364,
      -0.127,
      1.217
     ],
     "max": [
      -0.0001,
-     -0.0519,
-     1.4088
+     -0.0515,
+     1.4099
     ]
    },
-   "tris": 128
+   "tris": 124
   },
   "deltopectoral-triangle-r": {
    "id": "deltopectoral-triangle-r",
@@ -155645,14 +155585,14 @@
    "description": "Triangle between the clavicle, the deltoid muscle and the pectoralis major muscle.",
    "bbox": {
     "min": [
-     -0.159,
-     -0.0376,
-     1.3732
+     -0.1593,
+     -0.0372,
+     1.3735
     ],
     "max": [
-     -0.1107,
-     0.0013,
-     1.4123
+     -0.1105,
+     0.0019,
+     1.4129
     ]
    },
    "tris": 36
@@ -155675,14 +155615,14 @@
    "description": "The Infraclavicular fossa is an indentation, or fossa, immediately below the clavicle, above the third rib and between the deltoid muscle laterally and medioclavicular line medially. https://en.wikipedia.org/wiki/Infraclavicular_fossa",
    "bbox": {
     "min": [
-     0.0129,
-     -0.0767,
-     1.3771
+     0.0121,
+     -0.0764,
+     1.3774
     ],
     "max": [
-     0.155,
-     0.0155,
-     1.4308
+     0.1553,
+     0.0162,
+     1.4315
     ]
    },
    "tris": 80
@@ -155707,12 +155647,12 @@
     "min": [
      -0.0035,
      -0.1267,
-     1.2169
+     1.217
     ],
     "max": [
      0.0349,
-     -0.0519,
-     1.4085
+     -0.0515,
+     1.4096
     ]
    },
    "tris": 128
@@ -155735,14 +155675,14 @@
    "description": "Triangle between the clavicle, the deltoid muscle and the pectoralis major muscle.",
    "bbox": {
     "min": [
-     0.11,
-     -0.0283,
-     1.3771
+     0.1102,
+     -0.0281,
+     1.3773
     ],
     "max": [
      0.1589,
-     0.0014,
-     1.4124
+     0.0017,
+     1.4128
     ]
    },
    "tris": 28
@@ -156257,6 +156197,68 @@
    "tris": 2784,
    "inhouse": true
   },
+  "tubercle-of-upper-lip-l": {
+   "id": "tubercle-of-upper-lip-l",
+   "name": "Tubercle of upper lip",
+   "source_name": "Tubercle of upper lip.l",
+   "side": "l",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Oral region",
+    "Regions of face.g",
+    "Regions of head.g"
+   ],
+   "tissue": "skin",
+   "source_material": "Skin-5', Skin-in",
+   "optional": false,
+   "tris_source": 20,
+   "description": "Small elevation on the upper lip, at the extremity of the philtrum.",
+   "bbox": {
+    "min": [
+     0.0,
+     -0.1022,
+     1.5269
+    ],
+    "max": [
+     0.0058,
+     -0.1,
+     1.5343
+    ]
+   },
+   "tris": 16
+  },
+  "tubercle-of-upper-lip-r": {
+   "id": "tubercle-of-upper-lip-r",
+   "name": "Tubercle of upper lip",
+   "source_name": "Tubercle of upper lip.r",
+   "side": "r",
+   "role": "organ",
+   "system": "integumentary",
+   "parents": [
+    "Oral region",
+    "Regions of face.g",
+    "Regions of head.g"
+   ],
+   "tissue": "skin",
+   "source_material": "Skin-5', Skin-in",
+   "optional": false,
+   "tris_source": 20,
+   "description": "Small elevation on the upper lip, at the extremity of the philtrum.",
+   "bbox": {
+    "min": [
+     -0.0058,
+     -0.1022,
+     1.5269
+    ],
+    "max": [
+     0.0001,
+     -0.1,
+     1.5343
+    ]
+   },
+   "tris": 16
+  },
   "hairs-of-head": {
    "id": "hairs-of-head",
    "name": "Hairs of head",
@@ -156277,14 +156279,14 @@
    "description": null,
    "bbox": {
     "min": [
-     -0.0965,
-     -0.1068,
-     1.5235
+     -0.0941,
+     -0.1061,
+     1.5229
     ],
     "max": [
-     0.0901,
-     0.1113,
-     1.7229
+     0.0878,
+     0.111,
+     1.7215
     ]
    },
    "tris": 3344
@@ -156309,14 +156311,14 @@
    "description": null,
    "bbox": {
     "min": [
-     -0.0597,
+     -0.0585,
      -0.0934,
-     1.6052
+     1.6065
     ],
     "max": [
-     -0.0093,
-     -0.0698,
-     1.6158
+     -0.0091,
+     -0.0703,
+     1.6168
     ]
    },
    "tris": 96
@@ -156341,14 +156343,14 @@
    "description": null,
    "bbox": {
     "min": [
-     0.0088,
+     0.009,
      -0.0938,
-     1.6068
+     1.6077
     ],
     "max": [
-     0.0567,
-     -0.0684,
-     1.616
+     0.0575,
+     -0.068,
+     1.6168
     ]
    },
    "tris": 96
@@ -156373,14 +156375,14 @@
    "description": "An eyelash (also called lash) (Latin: Cilia) is one of the hairs that grows at the edge of the eyelids. It grows in one layer on the edge of the upper and lower eyelids. Eyelashes protect the eye from debris, dust and small particles and perform some of the same functions as whiskers do on a cat or a mouse in the sense that they are sensitive to being touched, thus providing a warning that an object (such as an insect) is near the eye (which then closes reflexively). The Ancient Greek word for eyelash is \u03b2\u03bb\u03ad\u03c6\u03b1\u03c1\u03bf\u03bd (transliterated as blepharon), which is seen as a root in biological terms like Blephara. == Structure == === Development === The eyelashes of the human embryo develop from the ectoderm between the 22nd and 26th week of pregnancy. Natural eyelashes do not grow beyond a certain length, and fall off by themselves without any need for trimming. Eyelashes take about seven to eight weeks to grow back if pulled out, but constant pulling may lead to permanent damage. Their color may differ from that of the hair, although they tend to be dark on someone with dark hair and lighter on someone with light hair. Eyelash hair is not androgenic and is therefore not affected by puberty. === Glands === The follicles of eyelashes are associated with a number of glands known as the glands of Zeis and the glands of Moll. == Clinical significance == There are a number of diseases or disorders involving the eyelashes: Madarosis is the loss of eyelashes. Blepharitis is the irritation of the lid margin, where eyelashes join the eyelid. The eyelids are red and itching, the skin often becomes flaky, and the eyelashes may fall out. Distichiasis is the abnormal growth of lashes from certain areas of the eyelid. Trichiasis refers to ingrown eyelashes. Eyelashes may become infested with parasitic crab louse. An external hordeolum, or stye, is a purulent inflammation of infected eyelash follicles and surrounding sebaceous (Gland of Zeis) and apocrine (Moll's gland) glands of the lid margin. Trichotillomania is a disorder that urges the sufferer to pull out scalp hair, eyelashes, etc. Demodex folliculorum (or the demodicid) is a small mite that lives harmlessly in eyelash and other hair follicles, and about 20% of people have these mites living on them. Occasionally they may cause blepharitis.Eyelash and eyebrow transplant surgeries may help to reconstruct or thicken lashes or eyebrow hair. == Society and culture == === Cosmetics === Long eyelashes are considered a sign of beauty in many cultures. Accordingly, some women seek to enhance their eyelash length artificially, using eyelash extensions. On the other hand, Hadza women are known to trim their own eyelashes.Kohl, a black putty (usually antimony sulfide or lead sulfide), has been worn as far back as the Bronze Age to darken the edge of the eyelid (just at the bottom of the eyelashes). In Ancient Egypt, it was used as well by the wealthy and the royal to beautify their eyes. Modern eye makeup includes mascara, eyeliner, eye putty, and eye shadow to emphasize the eyes. The twentieth century saw the beginning of convincing false eyelashes, popular in the 1960s. There are also different tools that can be used on the lashes such as eyelash curler or mascara shield (also named mascara guard or eye makeup helper). Permanent eyelash tints and eyelash extensions have also become popular procedures, even in fairly basic salons. It is also possible to get eyelash transplants, which are similar in nature to hair transplantation often done on the head. Since the hair is transplanted from the hair on the head, the new eyelashes will continue to grow like head hair and will need to be trimmed regularly. Latisse was introduced in the first quarter of 2009 by Allergan as the first drug to receive FDA approval for eyelash growth. Latisse is a solution of bimatoprost, the active component of the glaucoma medication Lumigan. According to Allergan, noticeable eyelash growth occurs within 16 weeks. Growth is reported to occur primarily on the upper eyelashes. In addition, the past decade has seen the rapid increase in the development of eyelash conditioners. These conditioners are designed to increase the health and length of lashes. Many utilize seed extract, minerals, and other chemicals to achieve these results. Cosmetic companies have recently relied on scientific research of prostaglandins and the Wnt/b-catenin signaling pathways to develop eyelash products. Although bimatoprost is effective in promoting increased growth of healthy eyelashes and adnexal hairs, its effectiveness in patients with eyelash alopecia areata is debatable. Some cosmetic brands have begun using Peptides in their formulation rather than prostaglandins because of regulatory rules in places like Canada and California. == In other animals == Lashes, being hair, are found in mammals. Camels' lashes are remarkably long and thick. Horses and cows feature eyelashes as well. Inherited eyelash problems are common in some breeds of dogs as well as horses. Eyelashes are an uncommon but not unknown feature in birds. Hornbills have prominent eyelashes (vestigial feathers with no barbs), as do ostriches. Amongst the reptiles, only Eyelash vipers show a set of modified scales over the eyes which look much like eyelashes. https://en.wikipedia.org/wiki/Eyelash",
    "bbox": {
     "min": [
-     -0.05,
-     -0.0919,
-     1.5935
+     -0.0481,
+     -0.0921,
+     1.5949
     ],
     "max": [
-     -0.0171,
-     -0.0842,
-     1.6075
+     -0.0168,
+     -0.0841,
+     1.6085
     ]
    },
    "tris": 184
@@ -156405,14 +156407,14 @@
    "description": "An eyelash (also called lash) (Latin: Cilia) is one of the hairs that grows at the edge of the eyelids. It grows in one layer on the edge of the upper and lower eyelids. Eyelashes protect the eye from debris, dust and small particles and perform some of the same functions as whiskers do on a cat or a mouse in the sense that they are sensitive to being touched, thus providing a warning that an object (such as an insect) is near the eye (which then closes reflexively). The Ancient Greek word for eyelash is \u03b2\u03bb\u03ad\u03c6\u03b1\u03c1\u03bf\u03bd (transliterated as blepharon), which is seen as a root in biological terms like Blephara. == Structure == === Development === The eyelashes of the human embryo develop from the ectoderm between the 22nd and 26th week of pregnancy. Natural eyelashes do not grow beyond a certain length, and fall off by themselves without any need for trimming. Eyelashes take about seven to eight weeks to grow back if pulled out, but constant pulling may lead to permanent damage. Their color may differ from that of the hair, although they tend to be dark on someone with dark hair and lighter on someone with light hair. Eyelash hair is not androgenic and is therefore not affected by puberty. === Glands === The follicles of eyelashes are associated with a number of glands known as the glands of Zeis and the glands of Moll. == Clinical significance == There are a number of diseases or disorders involving the eyelashes: Madarosis is the loss of eyelashes. Blepharitis is the irritation of the lid margin, where eyelashes join the eyelid. The eyelids are red and itching, the skin often becomes flaky, and the eyelashes may fall out. Distichiasis is the abnormal growth of lashes from certain areas of the eyelid. Trichiasis refers to ingrown eyelashes. Eyelashes may become infested with parasitic crab louse. An external hordeolum, or stye, is a purulent inflammation of infected eyelash follicles and surrounding sebaceous (Gland of Zeis) and apocrine (Moll's gland) glands of the lid margin. Trichotillomania is a disorder that urges the sufferer to pull out scalp hair, eyelashes, etc. Demodex folliculorum (or the demodicid) is a small mite that lives harmlessly in eyelash and other hair follicles, and about 20% of people have these mites living on them. Occasionally they may cause blepharitis.Eyelash and eyebrow transplant surgeries may help to reconstruct or thicken lashes or eyebrow hair. == Society and culture == === Cosmetics === Long eyelashes are considered a sign of beauty in many cultures. Accordingly, some women seek to enhance their eyelash length artificially, using eyelash extensions. On the other hand, Hadza women are known to trim their own eyelashes.Kohl, a black putty (usually antimony sulfide or lead sulfide), has been worn as far back as the Bronze Age to darken the edge of the eyelid (just at the bottom of the eyelashes). In Ancient Egypt, it was used as well by the wealthy and the royal to beautify their eyes. Modern eye makeup includes mascara, eyeliner, eye putty, and eye shadow to emphasize the eyes. The twentieth century saw the beginning of convincing false eyelashes, popular in the 1960s. There are also different tools that can be used on the lashes such as eyelash curler or mascara shield (also named mascara guard or eye makeup helper). Permanent eyelash tints and eyelash extensions have also become popular procedures, even in fairly basic salons. It is also possible to get eyelash transplants, which are similar in nature to hair transplantation often done on the head. Since the hair is transplanted from the hair on the head, the new eyelashes will continue to grow like head hair and will need to be trimmed regularly. Latisse was introduced in the first quarter of 2009 by Allergan as the first drug to receive FDA approval for eyelash growth. Latisse is a solution of bimatoprost, the active component of the glaucoma medication Lumigan. According to Allergan, noticeable eyelash growth occurs within 16 weeks. Growth is reported to occur primarily on the upper eyelashes. In addition, the past decade has seen the rapid increase in the development of eyelash conditioners. These conditioners are designed to increase the health and length of lashes. Many utilize seed extract, minerals, and other chemicals to achieve these results. Cosmetic companies have recently relied on scientific research of prostaglandins and the Wnt/b-catenin signaling pathways to develop eyelash products. Although bimatoprost is effective in promoting increased growth of healthy eyelashes and adnexal hairs, its effectiveness in patients with eyelash alopecia areata is debatable. Some cosmetic brands have begun using Peptides in their formulation rather than prostaglandins because of regulatory rules in places like Canada and California. == In other animals == Lashes, being hair, are found in mammals. Camels' lashes are remarkably long and thick. Horses and cows feature eyelashes as well. Inherited eyelash problems are common in some breeds of dogs as well as horses. Eyelashes are an uncommon but not unknown feature in birds. Hornbills have prominent eyelashes (vestigial feathers with no barbs), as do ostriches. Amongst the reptiles, only Eyelash vipers show a set of modified scales over the eyes which look much like eyelashes. https://en.wikipedia.org/wiki/Eyelash",
    "bbox": {
     "min": [
-     0.0164,
-     -0.0927,
-     1.5945
+     0.0167,
+     -0.0924,
+     1.5953
     ],
     "max": [
-     0.0452,
-     -0.0867,
-     1.6078
+     0.0462,
+     -0.0862,
+     1.6087
     ]
    },
    "tris": 184
@@ -156434,14 +156436,14 @@
    "description": "The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.",
    "bbox": {
     "min": [
-     -0.0489,
-     -0.0903,
-     1.5859
+     -0.0459,
+     -0.0905,
+     1.5876
     ],
     "max": [
-     -0.015,
-     -0.0736,
-     1.6159
+     -0.0137,
+     -0.0738,
+     1.6171
     ]
    },
    "tris": 1020
@@ -156463,14 +156465,14 @@
    "description": "The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.",
    "bbox": {
     "min": [
-     0.0111,
-     -0.0925,
-     1.5875
+     0.0123,
+     -0.0918,
+     1.5882
     ],
     "max": [
-     0.0417,
-     -0.0761,
-     1.6167
+     0.0429,
+     -0.0748,
+     1.6174
     ]
    },
    "tris": 1020
@@ -158591,9 +158593,9 @@
      1.1474
     ],
     "max": [
-     0.125,
+     0.1251,
      -0.0905,
-     1.2247
+     1.2248
     ]
    }
   },
@@ -158658,13 +158660,13 @@
    "frame": "f",
    "bbox": {
     "min": [
-     0.0773,
+     0.0772,
      -0.14,
      1.1466
     ],
     "max": [
      0.1249,
-     -0.1022,
+     -0.1021,
      1.2018
     ]
    }
@@ -158700,8 +158702,8 @@
     ],
     "max": [
      -0.0726,
-     -0.0906,
-     1.2231
+     -0.0905,
+     1.2232
     ]
    }
   },
@@ -158737,7 +158739,7 @@
     "max": [
      -0.0795,
      -0.0968,
-     1.2182
+     1.2183
     ]
    }
   },
@@ -158772,8 +158774,8 @@
     ],
     "max": [
      -0.0778,
-     -0.1029,
-     1.2013
+     -0.1028,
+     1.2014
     ]
    }
   }
@@ -159146,17 +159148,17 @@
     0.6,
     0.5
    ],
-   "roughness": 0.48,
-   "sss": 0.7,
+   "roughness": 0.56,
+   "sss": 0.55,
    "sss_color": [
     0.9,
     0.5,
     0.4
    ],
-   "specular": 0.4,
-   "sheen": 0.2,
-   "clearcoat": 0.0,
-   "coat_rough": 0.5,
+   "specular": 0.55,
+   "sheen": 0.3,
+   "clearcoat": 0.08,
+   "coat_rough": 0.35,
    "bump": 0.3,
    "cavity": 0.3
   },
@@ -159319,9 +159321,9 @@
  },
  "female": {
   "origin": [
-   -0.38943084902821296,
-   -0.049823937071113,
-   -0.19615379885029888
+   -0.38943027787977247,
+   -0.04982525539701179,
+   -0.19615411064365945
   ],
   "step": 0.012,
   "dims": [

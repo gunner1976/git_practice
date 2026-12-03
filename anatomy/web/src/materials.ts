@@ -24,7 +24,7 @@ export function classId(cls: string): number {
 export const FIBROUS: Record<string, number> = { muscle: 1.0, tendon: 0.7, ligament: 0.65, heart: 0.6, nerve: 0.5, fascia: 0.4 };
 
 export interface TissueMaterial extends THREE.MeshPhysicalMaterial {
-  userData: { tissue: string; sss: number; sssColor: THREE.Color; /** opacity of a clear medium (1: opaque tissue) */ clear: number; uniforms?: Record<string, THREE.IUniform> };
+  userData: { tissue: string; sss: number; sssColor: THREE.Color; /** opacity of a clear medium (1: opaque tissue) */ clear: number; /** blended at its texture's soft edges */ soft?: boolean; uniforms?: Record<string, THREE.IUniform> };
 }
 
 const cache = new Map<string, TissueMaterial>();
@@ -168,6 +168,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
   m.clearcoat = p.clearcoat;
   m.clearcoatRoughness = p.coat_rough;
   m.vertexColors = true;                                // see the header: fibre direction + AO, not a colour
+  if (cls === 'skin' || cls === 'skin_in') m.ior = 1.4;   // skin reflects less than the default (glass-like) surface: about 2.8 % head-on
   m.side = THREE.FrontSide;
   if (base?.map && base.alphaTest > 0) { m.alphaTest = base.alphaTest; m.side = THREE.DoubleSide; }   // hair on cards
   m.userData = { tissue: cls, sss: p.sss, sssColor: new THREE.Color(...p.sss_color), clear: p.opacity ?? 1 };
@@ -183,6 +184,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
     uPosed: poseUniforms.uPosed,
     uSink: cls === 'skin' || cls === 'skin_in' || cls === 'hair' || EYE.has(cls) ? noSink : poseUniforms.uSink,
     uFibrous: { value: fibrous },
+    uSkin: { value: cls === 'skin' && base?.map ? 1 : 0 },      // the outer skin: fine relief and uneven oiliness, which its photograph is too coarse to carry
     uTintAmt: { value: cls === 'skin' || cls === 'skin_in' || cls === 'hair' ? 0 : 1 },   // skin is one surface made of many regional patches: no per-patch tone
   };
   m.userData.uniforms = uniforms;
@@ -198,9 +200,9 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec3 vWorldPos; varying vec2 vOrgan;
-        uniform vec3 uSSSColor; uniform float uSSSAmount; uniform float uSSS; uniform float uFibrous; uniform float uTintAmt; uniform float uPosed;
+        uniform vec3 uSSSColor; uniform float uSSSAmount; uniform float uSSS; uniform float uFibrous; uniform float uTintAmt; uniform float uPosed; uniform float uSkin;
         ${SECTION_FS_PARS}
-        float gFibH = 0.5; float gFibAmp = 0.0;
+        float gFibH = 0.5; float gFibAmp = 0.0; float gSkinOil = 0.5;
         ${NOISE3}`)
       // the colour attribute is not an albedo: apply the per-organ tint and the fibre structure instead
       .replace('#include <color_fragment>', `
@@ -208,6 +210,20 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           float oh = vOrgan.y;
           float tv = 0.9 + 0.18 * oh, tw = (fract(oh * 7.31) - 0.5) * 0.08;
           diffuseColor.rgb *= mix(vec3(1.0), vec3(tv * (1.0 + tw), tv, tv * (1.0 - tw)), uTintAmt);
+          if (uSkin > 0.5) {
+            /* Skin is not smooth: pores and fine lines a few tenths of a millimetre across, a coarser grain over them,
+               and patches a centimetre or two wide that are oilier or drier, redder or paler. Each scale fades out
+               as it falls below a pixel, so the surface does not shimmer from a distance. */
+            float px = length(fwidth(vWorldPos));
+            float pore = smoothstep(0.6, 2.2, 0.00042 / px), grain = smoothstep(0.6, 2.2, 0.0014 / px);
+            float n1 = tNoise(vWorldPos * 2400.0), n2 = tNoise(vWorldPos * 720.0 + 7.3), n3 = tNoise(vWorldPos * 95.0 + 3.1), n4 = tNoise(vWorldPos * 34.0 + 11.7);
+            float pit = 1.0 - smoothstep(0.0, 0.35, n1);                              /* pores are pits, not bumps */
+            gFibH = mix(0.5, n2, grain) * 0.6 + mix(0.5, 1.0 - pit, pore) * 0.4;
+            gFibAmp = 0.34 * max(pore * 0.7, grain);
+            gSkinOil = n3;
+            diffuseColor.rgb *= vec3(1.0 + 0.07 * (n4 - 0.5), 1.0 - 0.02 * (n4 - 0.5) - 0.035 * (n3 - 0.5), 1.0 - 0.06 * (n4 - 0.5) - 0.03 * (n3 - 0.5));
+            diffuseColor.rgb *= 1.0 - 0.10 * pit * pore;
+          }
           if (uFibrous > 0.0) {
             vec3 f = normalize(vColor.rgb * 2.0 - 1.0);
             vec3 t1 = normalize(cross(f, abs(f.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))), t2 = cross(f, t1);
@@ -229,7 +245,8 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           }
         }`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-        if (uFibrous > 0.0) roughnessFactor = clamp(roughnessFactor * mix(1.18, 0.86, gFibH), 0.05, 1.0);`)
+        if (uFibrous > 0.0) roughnessFactor = clamp(roughnessFactor * mix(1.18, 0.86, gFibH), 0.05, 1.0);
+        if (uSkin > 0.5) roughnessFactor = clamp(roughnessFactor + (0.5 - gSkinOil) * 0.20 + (0.5 - gFibH) * 0.18, 0.32, 0.9);`)
       // fibres as relief: bump from the screen-space derivatives of the fibre height
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         if (gFibAmp > 0.0) {
@@ -280,7 +297,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           reflectedLight.indirectDiffuse += diffuseColor.rgb * uSSSColor * 0.06 * uSSSAmount * uSSS * vColor.a;
         }`);
   };
-  m.customProgramCacheKey = () => 'tissue-v23';
+  m.customProgramCacheKey = () => 'tissue-v24';
   cache.set(key, m);
   return m;
 }

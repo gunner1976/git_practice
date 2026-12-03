@@ -266,6 +266,7 @@ function applyVisibility() {
       mat.transparent = op * clear < 0.999;
       mat.opacity = op * clear;
       mat.depthWrite = op * clear > 0.5;
+      if (mat.userData.soft) { mat.transparent = true; mat.depthWrite = false; }
       m.castShadow = op > 0.5 && !m.userData.cards;           // a see-through layer casts no shadow on what it surrounds
       // the eyes that come with the skin give way to the anatomical eyeballs when the nerves are shown
       if (m.userData.zid.startsWith('eye-surface') && eyeballsShown) m.visible = false;

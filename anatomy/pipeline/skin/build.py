@@ -76,7 +76,9 @@ else:
 # eyeballs behind them were not would no longer close over them.
 features = ears | inside | touched('mouth/*.target') | touched('eyes/*.target')
 # (the nose is fitted like the rest: the atlas's nasal cartilages have to stay inside it)
-stiff = np.where(touched('nose/*.target') & ~features, 1.0, 1 + 30 * on_head + 1e4 * features)
+# The head moves almost as one piece: it takes the atlas's size and place and keeps MakeHuman's own face. (Fitted
+# closely to the atlas's face, which is a coarser model, it sagged at the jaw and lost its symmetry.)
+stiff = np.where(touched('nose/*.target') & ~features, 3.0, 1 + 600 * on_head + 1e4 * features)   # (the nose is fitted: the atlas's nasal cartilages have to stay inside it)
 
 # ---- fit the male; the female is the fitted male plus what makes MakeHuman's female differ from its male
 cache = os.path.join(S, 'fitted_male.npy')
@@ -268,6 +270,9 @@ def extras(w, v, sex):
     return out
 
 
+by_eye = touched('eyes/*.target')                       # (the lining of the eye sockets stays one-sided: seen from both sides it shows through the eyeball it cups)
+
+
 def assemble(v, sex, path):
     """cut the fitted surface into the atlas's regions, give each patch its inner wall and rim, write the file"""
     n = vertex_normals(v, tris)
@@ -292,8 +297,6 @@ def assemble(v, sex, path):
         for pi in mine:
             p = polys[pi]; ids = [corner(c) for c in p]
             for a, b, c in triangulate(v, p): of.append([ids[a], ids[b], ids[c]])
-            if all(inside[c[0]] for c in p):                       # inside the mouth and nostrils: seen from either side, so that a gap between the lips shows the mouth and not what is behind the head
-                for a, b, c in triangulate(v, p): of.append([ids[c], ids[b], ids[a]])
             for k in range(len(p)):
                 a, b = p[k][0], p[(k + 1) % len(p)][0]
                 others = [q for q in edge_owner[tuple(sorted((a, b)))] if q != pi]
