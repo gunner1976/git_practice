@@ -6,3 +6,4 @@ web/public/assets/*.glb
 pipeline/__pycache__/
 pipeline/skin/__pycache__/
 web/public/assets/tiles/
+pipeline/heart/__pycache__/
