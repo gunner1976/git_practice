@@ -39,5 +39,34 @@ for (const t of study.TOPICS) {
   }
   if (t.items.length < 4) { bad++; console.log(`  ${t.key}: fewer than four items, no multiple choice`); }
 }
+// the microscopic scenes: each is built here as the app builds it, so a scene that throws, or whose list of names has
+// fallen behind what it builds, fails the check. `--fix` rewrites the lists.
+const { MICRO } = await import('../src/micro.ts');
+const fix = process.argv.includes('--fix');
+let parts = 0, tris = 0;
+for (const s of MICRO) {
+  const t0 = performance.now(), built = s.build(), ms = performance.now() - t0;
+  const names = built.parts.map((p) => p.name);
+  parts += names.length; tris += built.parts.reduce((a, p) => a + (p.geometry.index ? p.geometry.index.count : p.geometry.attributes.position.count) / 3, 0);
+  if (names.join('|') !== s.names.join('|')) {
+    if (fix) {
+      const file = new URL(`../src/micro/${s.key}.ts`, import.meta.url), text = readFileSync(file, 'utf8');
+      const next = text.replace(/  names: \[[^\n]*\],\n/, `  names: [${names.map((n) => JSON.stringify(n)).join(', ')}],\n`);
+      if (next === text) { bad++; console.log(`  scene ${s.key}: no names line to rewrite`); } else { (await import('node:fs')).writeFileSync(file, next); console.log(`  scene ${s.key}: names rewritten`); }
+    } else { bad++; console.log(`  scene ${s.key}: its names list is out of date (run with --fix)`); }
+  }
+  if (new Set(names).size !== names.length) { bad++; console.log(`  scene ${s.key}: a name twice`); }
+  if (names.length < 4) { bad++; console.log(`  scene ${s.key}: fewer than four parts, no multiple choice`); }
+  for (const p of built.parts) {
+    const bb = p.geometry.boundingBox ?? (p.geometry.computeBoundingBox(), p.geometry.boundingBox);
+    if (![bb.min.x, bb.max.y, p.label.x, p.label.y, p.label.z].every(Number.isFinite)) { bad++; console.log(`  scene ${s.key}: ${p.name} has a position that is not a number`); }
+    if (p.clue) for (const w of p.name.toLowerCase().replace(/\(.*?\)/g, '').split(/[^a-z]+/).filter((w) => w.length > 4)) if (new RegExp(`\\b${w}`, 'i').test(p.clue)) console.log(`  note: the clue for ${p.name} (${s.key}) contains "${w}"`);
+  }
+  for (const k of s.study ?? []) if (!study.STUDY.some((x) => x.key === k)) { bad++; console.log(`  scene ${s.key}: no study view ${k}`); }
+  for (const o of [].concat(s.organ ?? [])) if (!study.ORGANS.some((x) => x.label === o)) { bad++; console.log(`  scene ${s.key}: no organ ${o}`); }
+  if (s.first && !names.includes(s.first)) { bad++; console.log(`  scene ${s.key}: opens on ${s.first}, which it does not have`); }
+  if (ms > 400) console.log(`  note: scene ${s.key} takes ${ms.toFixed(0)} ms to build`);
+}
+console.log(`${MICRO.length} microscopic scenes, ${parts} parts, ${Math.round(tris).toLocaleString()} triangles`);
 console.log(`${study.STUDY.length} systems, ${study.TOPICS.length} topics, ${items} quiz items, ${refs} references, ${bad} problems`);
 process.exit(bad ? 1 : 0);

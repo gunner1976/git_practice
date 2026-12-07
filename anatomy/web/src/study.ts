@@ -159,6 +159,8 @@ export interface QuizItem {
   /** structures taken away so that this one can be seen */
   hide?: string[];
   view?: View;
+  /** its `fact` names it, or is not a clue: never asked as "which structure does this" */
+  noClue?: boolean;
   /** cannot be reached by a tap in the whole scene: never asked as "tap it" */
   inside?: boolean;
   /** on one body only */

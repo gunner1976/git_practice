@@ -11,13 +11,13 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { SSSPass } from './sss';
 import { customMesh, loadBytes, loadManifest, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
-import { MICRO, type MicroPart, type MicroScene } from './micro';
+import { MICRO, type MicroScene } from './micro';
 import { loadWarp, otherSex, shape, type Sex, type Warp } from './sex';
 import { allTissueMaterials, poseUniforms, setClipPlane, setWholeClasses, sectionRemoves, patchSectionClip, sssUniforms, section } from './materials';
 import { SectionCapPass } from './section';
 import type { Manifest } from './types';
 import { Rig, JOINTS } from './motion';
-import { ALIASES, FRONT, GHOST, LAYERS, ORGANS, STUDY, TOPICS, layerLabel, type StudySystem, type View } from './study';
+import { ALIASES, FRONT, GHOST, LAYERS, ORGANS, STUDY, TOPICS, layerLabel, type QuizTopic, type StudySystem, type View } from './study';
 import { Quiz } from './quiz';
 import type { OrganEntry } from './types';
 
@@ -275,7 +275,7 @@ function applyVisibility() {
       if (m.userData.zid.startsWith('eye-surface') && eyeballsShown) m.visible = false;
     }
   }
-  floor.visible = !microNow();                           // cells are not standing on anything
+  floor.visible = !(focus && microOf(focus.meshes.values().next().value));                           // cells are not standing on anything
   syncLayers();
 }
 /** what a tap can land on: what is drawn solid (a see-through system is there for bearings, not for picking) */
@@ -313,9 +313,16 @@ function entries(ref: string): OrganEntry[] {
 const meshesOf = (list: OrganEntry[]) => { const out: OrganMesh[] = []; for (const o of list) { const l = byId.get(o.id); if (l) out.push(...l); } return out; };
 /** The meshes of these references, loading the systems they are in. */
 async function need(refs: string[]): Promise<OrganMesh[]> {
-  const list = [...new Set(refs.flatMap(entries))];
+  const cells: OrganMesh[] = [];                                    // `µ:scene` or `µ:scene:part`: of a microscopic scene, made on the spot
+  for (const r of refs) {
+    if (!r.startsWith('µ:')) continue;
+    const at = r.indexOf(':', 2), s = MICRO.find((x) => x.key === (at < 0 ? r.slice(2) : r.slice(2, at)));
+    if (s) { const all = buildMicro(s); cells.push(...(at < 0 ? all : all.filter((m) => m.userData.organ.name === r.slice(at + 1)))); }
+  }
+  if (cells.length) applyVisibility();
+  const list = [...new Set(refs.filter((r) => !r.startsWith('µ:')).flatMap(entries))];
   await Promise.all([...new Set(list.map((o) => o.system))].map((s) => ensureLoaded(s)));
-  return meshesOf(list);
+  return [...cells, ...meshesOf(list)];
 }
 function boxOf(meshes: Iterable<OrganMesh>) {
   const box = new THREE.Box3(), one = new THREE.Box3();
@@ -421,12 +428,13 @@ const quiz = new Quiz($('quiz'), {
   leave: () => leaveFocus(),
   onTap: (fn) => { tapAnswer = fn; },
   sex: () => sex,
+  extra: () => microTopics,
   open: () => { if (tab === 'quiz') setSheet('open'); },
 });
 let tapAnswer: ((m: OrganMesh | null) => void) | null = null;
 function setTab(next: Tab, state?: SheetState) {
   if (tab === 'quiz' && next !== 'quiz') quiz.stop();
-  if (next !== tab && next === 'quiz') { select(null); if (focus) leaveFocus(); quiz.home(study ? study.topics : null); }
+  if (next !== tab && next === 'quiz') { select(null); if (focus) leaveFocus(); quiz.home(study ? topicsOf(study) : null); }
   if (next === 'dissect' || next === 'cut' || next === 'move') select(null);
   tab = next;
   for (const b of document.querySelectorAll<HTMLButtonElement>('#tabs button')) b.classList.toggle('on', b.dataset.tab === tab);
@@ -500,45 +508,52 @@ function buildLayers(names: string[]) {
 
 // ---------------------------------------------------------------- under the microscope
 const microRef = (s: MicroScene) => `${s.title}.g`;
-const microParts = new Map<string, MicroPart>(), microFacts = new Map<string, string[]>();
-/** The parts of the microscopic scenes join the index of structures, so they are named, listed, labelled and found
- *  like any other. Their meshes are made when a scene is first opened. */
-function indexMicro() {
-  const push = (map: Map<string, OrganEntry[]>, k: string, o: OrganEntry) => { const l = map.get(k); if (l) l.push(o); else map.set(k, [o]); };
-  for (const s of MICRO) { const built = s.build(); microFacts.set(s.key, built.facts); for (const p of built.parts) {
-    p.geometry.computeBoundingBox();
-    const b = p.geometry.boundingBox!, g = p.geometry;
-    const o: OrganEntry = { id: p.id, name: p.name, source_name: p.name, side: null, role: 'organ', system: 'micro', parents: [microRef(s)], tissue: p.cls, kind: p.kind,
-      source_material: 'in-house', optional: false, tris_source: 0, tris: (g.index ? g.index.count : g.attributes.position.count) / 3, description: p.description,
-      bbox: { min: [b.min.x, -b.max.z, b.min.y], max: [b.max.x, -b.min.z, b.max.y] }, frame: 'f' };   // (the manifest's frame has z up); 'f': never carried by the female warp
-    microParts.set(p.id, p); organs.push(o);
-    push(byName, o.name, o); push(bySystem, 'micro', o); push(byParent, microRef(s), o);
-  } }
-}
-function buildMicro() {
-  if (systems.has('micro')) return;
-  const group = new THREE.Group(); group.name = 'micro';
-  const meshes: OrganMesh[] = []; let tris = 0;
-  for (const o of bySystem.get('micro') ?? []) {
-    const p = microParts.get(o.id)!;
-    const m = customMesh(manifest, 'micro', o, p.geometry, p.color, p.id, p.open);
-    if (p.open) { m.material.side = THREE.DoubleSide; m.material.needsUpdate = true; }
-    m.userData.label = p.label;
-    group.add(m); meshes.push(m); tris += o.tris;
+const microFacts = new Map<string, string[]>(), microMade = new Set<string>();
+/** A scene's quiz: its parts by name, asked by pointing; by what they do as well, where a part says that without naming itself (filled in when the scene is built). */
+const microTopics: QuizTopic[] = MICRO.map((s) => ({ key: `micro-${s.key}`, label: `${s.title} (under the microscope)`, scene: [`µ:${s.key}`], view: s.view as View,
+  items: s.names.map((name) => ({ label: name, refs: [`µ:${s.key}:${name}`], fact: '', noClue: true })) }));
+/** the quiz topics of a study view: its own, and those of the microscopic scenes that belong to it */
+const topicsOf = (st: StudySystem) => [...st.topics, ...MICRO.filter((m) => m.study?.includes(st.key)).map((m) => `micro-${m.key}`)];
+/** Make a scene (once): its parts join the index of structures, so they are named, listed, labelled and found like any
+ *  other, and its meshes join the 'micro' system. Returns its meshes. */
+function buildMicro(s: MicroScene): OrganMesh[] {
+  if (!microMade.has(s.key)) {
+    microMade.add(s.key);
+    const push = (map: Map<string, OrganEntry[]>, k: string, o: OrganEntry) => { const l = map.get(k); if (l) l.push(o); else map.set(k, [o]); };
+    let sys = systems.get('micro');
+    if (!sys) { sys = { name: 'micro', group: new THREE.Group(), meshes: [], tris: 0 }; sys.group.name = 'micro'; install(sys); }
+    const built = s.build(), topic = microTopics.find((t) => t.key === `micro-${s.key}`)!;
+    microFacts.set(s.key, built.facts);
+    for (const p of built.parts) {
+      p.geometry.computeBoundingBox();
+      const b = p.geometry.boundingBox!, g = p.geometry;
+      const o: OrganEntry = { id: p.id, name: p.name, source_name: p.name, side: null, role: 'organ', system: 'micro', parents: [microRef(s)], tissue: p.cls, kind: p.kind,
+        source_material: 'in-house', optional: false, tris_source: 0, tris: (g.index ? g.index.count : g.attributes.position.count) / 3, description: p.description,
+        bbox: { min: [b.min.x, -b.max.z, b.min.y], max: [b.max.x, -b.min.z, b.max.y] }, frame: 'f' };   // (the manifest's frame has z up); 'f': never carried by the female warp
+      organs.push(o); push(byName, o.name, o); push(bySystem, 'micro', o); push(byParent, microRef(s), o);
+      const m = customMesh(manifest, 'micro', o, p.geometry, p.color, p.id, p.open);
+      if (p.open) { m.material.side = THREE.DoubleSide; m.material.needsUpdate = true; }
+      m.userData.label = p.label;
+      sys.group.add(m); sys.meshes.push(m); sys.tris += o.tris; byId.set(o.id, [m]);
+      const item = topic.items.find((i) => i.label === p.name);
+      if (item) { item.fact = p.clue ?? p.description; item.noClue = !p.clue; }
+    }
+    const made = built.parts.map((p) => p.name);
+    if (made.join('|') !== s.names.join('|')) console.warn(`micro scene ${s.key}: names out of date`, made);
   }
-  install({ name: 'micro', group, meshes, tris });
+  return meshesOf(byParent.get(microRef(s)) ?? []);
 }
 const microOf = (m: OrganMesh | undefined) => (m?.userData.system === 'micro' ? MICRO.find((s) => m.userData.organ.parents.includes(microRef(s))) : undefined);
 /** the scene on screen, if one is */
 const microNow = () => (focus && !focus.quiz ? microOf(focus.meshes.values().next().value) : undefined);
+const organsOf = (s: MicroScene) => (s.organ === undefined ? [] : typeof s.organ === 'string' ? [s.organ] : s.organ);
 /** where she was when she went down to the cells: Back returns there */
 let microFrom: { meshes: OrganMesh[]; title: string } | null = null;
 /** Go down to the scale of cells. `part`: a part of the scene to pick out. */
 function openMicro(key: string, part?: string) {
   const s = MICRO.find((x) => x.key === key);
   if (!s) return;
-  buildMicro();
-  const meshes = meshesOf(byParent.get(microRef(s)) ?? []);
+  const meshes = buildMicro(s);
   if (tab !== 'explore') setTab('explore');
   if (!microNow()) microFrom = focus && !focus.quiz ? { meshes: [...focus.meshes], title: focus.title } : null;
   select(null);
@@ -605,7 +620,7 @@ async function setSex(next: Sex) {
   } finally { sexBusy = false; }
 }
 function ensureLoaded(name: string): Promise<void> {
-  if (name === 'micro') { buildMicro(); return Promise.resolve(); }
+  if (name === 'micro') return Promise.resolve();                 // (its scenes are made when they are opened)
   if (systems.has(name) || loading.has(name)) return loading.get(name) ?? Promise.resolve();
   const asked = sex, femaleSkin = name === 'integumentary' && sex === 'f' && manifest.female;
   const p: Promise<void> = loadSystem(ASSETS, manifest, name, (f) => { say(`loading ${layerLabel(name).toLowerCase()} ${(f * 100).toFixed(0)}%`); }, femaleSkin ? manifest.female!.skin : undefined)
@@ -812,20 +827,22 @@ function renderSelection() {
     if (scope) act('micro').onclick = () => openMicro(scope.key);
     for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-ref]')) b.onclick = () => openGroup(b.dataset.label!, [b.dataset.ref!]);
   } else if (inOrgan) {
-    const here = microNow(), down = here ? undefined : MICRO.find((x) => x.organ === focus!.title);
+    const here = microNow(), down = here ? undefined : MICRO.find((x) => organsOf(x).includes(focus!.title));
     sel.innerHTML = `${here ? `<div class="desc">${esc(here.blurb)}</div>${(microFacts.get(here.key) ?? []).map((f) => `<div class="gap">${esc(f)}</div>`).join('')}` : ''}<p class="hint">Tap a part on the model or in the list${labelsOn ? '' : ', or turn on Labels to see them all named'}.</p>
       ${down ? `<div class="acts"><button data-act="micro">Under the microscope: ${esc(down.title.toLowerCase())}</button></div>` : ''}`;
     if (down) sel.querySelector<HTMLButtonElement>('[data-act=micro]')!.onclick = () => openMicro(down.key);
   }
   else if (study) {
     const s = study;
-    const topics = TOPICS.filter((t) => s.topics.includes(t.key) && (!t.sex || t.sex === sex));
+    const topics = TOPICS.filter((t) => s.topics.includes(t.key) && (!t.sex || t.sex === sex)), scenes = MICRO.filter((m) => m.study?.includes(s.key));
     const gap = sex === 'f' ? s.gapFemale ?? s.gap : s.gap;
     sel.innerHTML = `<div class="study"><h2>${esc(s.label)}<small>MCAT content category ${s.aamc}</small></h2><div class="desc">${esc(s.blurb)}</div>${gap ? `<div class="gap">${esc(gap)}</div>` : ''}
       <div class="acts">${topics.length ? '<button class="pri" data-act="quiz">Quiz me</button>' : ''}<button data-act="all">Whole body</button></div>
+      ${scenes.length ? `<label>Under the microscope</label><div class="chips-wrap">${scenes.map((m) => `<button data-micro="${m.key}">${esc(m.title)}</button>`).join('')}</div>` : ''}
       ${topics.map((t) => `<label>${esc(t.label)}</label><div class="list">${t.items.map((it, i) => (!it.sex || it.sex === sex ? `<button data-topic="${t.key}" data-i="${i}">${esc(it.label)}</button>` : '')).join('')}</div>`).join('')}</div>`;
     const quizBtn = sel.querySelector<HTMLButtonElement>('[data-act=quiz]'); if (quizBtn) quizBtn.onclick = () => setTab('quiz');
     sel.querySelector<HTMLButtonElement>('[data-act=all]')!.onclick = () => { wholeBody(); };
+    for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-micro]')) b.onclick = () => openMicro(b.dataset.micro!);
     for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-topic]')) b.onclick = () => { const it = TOPICS.find((t) => t.key === b.dataset.topic)!.items[+b.dataset.i!]; goTo(it.refs, it.view); };
   } else sel.innerHTML = '<p class="hint">Tap a structure on the model to name it, or search for one.</p>';
 }
@@ -1082,7 +1099,7 @@ function buildSearch() {
   for (const [alias, names] of Object.entries(ALIASES)) searchIndex.push({ label: alias, sub: names.length === 1 ? names[0] : `${names.length} structures`, key: alias.toLowerCase(), rank: 1, go: () => goTo(names) });
   for (const s of MICRO) {
     searchIndex.push({ label: s.title, sub: 'under the microscope', key: s.title.toLowerCase(), rank: 0, go: () => openMicro(s.key) });
-    for (const o of byParent.get(microRef(s)) ?? []) searchIndex.push({ label: o.name, sub: `${s.title.toLowerCase()} · under the microscope`, key: o.name.toLowerCase(), rank: 2, go: () => openMicro(s.key, o.name) });
+    for (const name of s.names) searchIndex.push({ label: name, sub: `${s.title.toLowerCase()} · under the microscope`, key: name.toLowerCase(), rank: 2, go: () => openMicro(s.key, name) });
   }
   for (const [name, list] of byName) if (list[0].system !== 'micro') searchIndex.push({ label: name, sub: layerLabel(list[0].system), key: name.toLowerCase(), rank: 2, go: () => goTo([name]) });
   for (const [parent, list] of byParent) {
@@ -1187,7 +1204,6 @@ function initMovementUi() {
 async function boot() {
   manifest = await loadManifest(ASSETS);
   indexManifest();
-  indexMicro();
   try { rig = new Rig(manifest); initMovementUi(); } catch (e) { console.warn(e); document.querySelector<HTMLElement>('#tabs [data-tab=move]')!.hidden = true; }
   const names = Object.keys(manifest.systems).sort((a, b) => manifest.systems[a].order - manifest.systems[b].order);
   for (const n of names) { sysVisible.set(n, false); sysOpacity.set(n, 1); }

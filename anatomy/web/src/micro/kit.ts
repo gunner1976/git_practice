@@ -1,0 +1,78 @@
+/**
+ * Under the microscope: tissue at the scale of cells, built from simple shapes to published measurements.
+ * A scene is a file here: its sizes are named constants at the top, each with where it comes from (the tables are
+ * repeated in the README); `facts` says what the scene's proportions come out as and what is simplified. No model,
+ * image or micrograph is read. Each scene is a list of named parts; main.ts turns them into meshes like any other
+ * structure, so they can be tapped, labelled, taken away, listed and asked in the quiz. A scene is built when it is
+ * first opened; `names` lets its parts be found before that (scripts/check-study.mjs checks it against what is built).
+ */
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+export interface MicroPart {
+  id: string; name: string;
+  /** what it is and how large, for the line under its name */
+  kind: string;
+  /** the tissue class it is drawn with, and its colour */
+  cls: string; color: [number, number, number];
+  geometry: THREE.BufferGeometry;
+  description: string;
+  /** for the quiz: what it does, said without naming it. Without one it is asked by pointing only */
+  clue?: string;
+  /** where its label points */
+  label: THREE.Vector3;
+  /** an opened shell: seen from inside too */
+  open?: boolean;
+}
+export interface MicroScene {
+  key: string; title: string; blurb: string; view: [number, number, number];
+  /** the names of its parts, as `build` makes them */
+  names: string[];
+  /** the structures of the body that are made of this: the scene is offered from them */
+  of(o: { name: string; system: string; tissue: string; parents: string[] }): boolean;
+  /** the part the view opens on (the whole scene is around it) */
+  first?: string;
+  /** how many times wider than that part the opening view is (default: just the part) */
+  wide?: number;
+  /** the opened organs (their labels in study.ts) it is offered from */
+  organ?: string | string[];
+  /** the study views (their keys in study.ts) it belongs to: offered there, and its quiz listed with theirs */
+  study?: string[];
+  build(): { parts: MicroPart[]; /** its scale and proportions, and what is simplified: shown with the scene */ facts: string[] };
+}
+
+/** a shape made along y, laid along x */
+export const along = (g: THREE.BufferGeometry, x: number, y: number, z: number) => g.rotateZ(-Math.PI / 2).translate(x, y, z);
+export const rod = (r: number, len: number, x: number, y: number, z: number, seg = 8, open = false) => along(new THREE.CylinderGeometry(r, r, len, seg, 1, open), x, y, z);
+export const blob = (rx: number, ry: number, rz: number, x: number, y: number, z: number, seg = 16) => new THREE.SphereGeometry(1, seg, Math.max(6, Math.round(seg * 0.62))).scale(rx, ry, rz).translate(x, y, z);
+export function rng(seed: number) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+export const merge = (l: THREE.BufferGeometry[]) => mergeGeometries(l.map((g) => g.deleteAttribute('uv')))!;
+export const V = (x: number, y: number, z = 0) => new THREE.Vector3(x, y, z);
+/** a tube through points */
+export const tube = (pts: THREE.Vector3[], r: number, radial = 8, per = 3) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), Math.max(4, pts.length * per), r, radial, false);
+/** the length of a path */
+export const run = (pts: THREE.Vector3[]) => pts.reduce((a, q, k) => (k ? a + q.distanceTo(pts[k - 1]) : 0), 0);
+/** a straight tube from a to b (open-ended unless `caps`) */
+export function stick(a: THREE.Vector3, b: THREE.Vector3, r: number, seg = 8, caps = false, r2 = r) {
+  const g = new THREE.CylinderGeometry(r2, r, a.distanceTo(b), seg, 1, !caps);
+  return g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize())).translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
+}
+/** A convoluted stretch: a path of a given length wandering inside a ball, keeping `sep` clear of itself and out of the
+ *  balls it is told to avoid, and leaving at `exit`. */
+export function coil(rand: () => number, start: THREE.Vector3, dir: THREE.Vector3, centre: THREE.Vector3, radius: number, length: number, exit: THREE.Vector3, sep: number, avoid: [THREE.Vector3, number][] = [], step = 60) {
+  const pts = [start.clone()], n = Math.round(length / step), f = V(0, 0, 0), v = V(0, 0, 0);
+  let p = start.clone(), d = dir.clone().normalize();
+  for (let k = 0; k < n; k++) {
+    const t = k / n;
+    f.copy(d).add(v.set(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(0.85));
+    v.copy(p).sub(centre); const over = v.length() / radius;
+    if (over > 0.8) f.addScaledVector(v.normalize(), -(over - 0.8) * 5);
+    for (const [c, r] of avoid) { v.copy(p).sub(c); const q = v.length(); if (q < r) f.addScaledVector(v.normalize(), ((r - q) / r) * 4); }
+    for (let j = 0; j < pts.length - 5; j += 2) { v.copy(p).sub(pts[j]); const q = v.length(); if (q < sep && q > 1e-3) f.addScaledVector(v.normalize(), ((sep - q) / sep) * 1.6); }
+    if (t > 0.85) f.addScaledVector(v.copy(exit).sub(p).normalize(), ((t - 0.85) / 0.15) * 4);
+    d = f.clone().normalize(); p = p.clone().addScaledVector(d, step); pts.push(p);
+  }
+  while (p.distanceTo(exit) > step * 1.5) { p = p.clone().addScaledVector(v.copy(exit).sub(p).normalize(), step); pts.push(p); }
+  pts.push(exit.clone());
+  return pts;
+}

@@ -19,6 +19,8 @@ export interface QuizHost {
   open(): void;
   /** the body shown: some topics and structures are on one only */
   sex(): 'm' | 'f';
+  /** topics besides those of study.ts (the microscopic scenes) */
+  extra?(): QuizTopic[];
 }
 
 type Kind = 'name' | 'clue' | 'tap';
@@ -40,6 +42,7 @@ export class Quiz {
   get running() { return !!this.topic; }
 
   constructor(private el: HTMLElement, private host: QuizHost) {}
+  private all() { return [...TOPICS, ...(this.host.extra?.() ?? [])]; }
 
   private best(): Record<string, number> { try { return JSON.parse(localStorage.getItem(STORE) ?? '{}'); } catch { return {}; } }
   private save(key: string, score: number) { try { const b = this.best(); if (!(score <= (b[key] ?? -1))) { b[key] = score; localStorage.setItem(STORE, JSON.stringify(b)); } } catch { /* private window: scores are not kept */ } }
@@ -50,7 +53,7 @@ export class Quiz {
     if (this.topic) { this.topic = null; this.host.leave(); }
     this.filter = only;
     const best = this.best();
-    const here = TOPICS.filter((t) => !t.sex || t.sex === this.host.sex());
+    const here = this.all().filter((t) => !t.sex || t.sex === this.host.sex());
     const topics = only ? here.filter((t) => only.includes(t.key)) : here;
     this.el.innerHTML = `<h2>Quiz</h2><p class="lead">Ten questions on the model: name what is outlined, match a function to its structure, or find a structure and tap it.</p>
       <div class="list">${topics.map((t) => `<button data-topic="${t.key}">${esc(t.label)}<small>${best[t.key] !== undefined ? `best ${Math.round(best[t.key] * 100)}%` : `${t.items.length} structures`}</small></button>`).join('')}</div>
@@ -60,23 +63,24 @@ export class Quiz {
   }
 
   async start(key: string) {
-    const topic = TOPICS.find((t) => t.key === key);
+    const topic = this.all().find((t) => t.key === key);
     if (!topic) return;
     const turn = ++this.turn;
     this.topic = topic; this.at = 0; this.right = 0;
     this.el.innerHTML = `<h2>${esc(topic.label)}</h2><p class="lead">Loading the model…</p>`;
     this.host.open();
+    // the model first: a microscopic scene learns what can be asked about its parts when it is built
+    try { this.scene = await this.load(topic); }
+    catch (e) { if (turn === this.turn) { this.topic = null; this.el.innerHTML = `<h2>${esc(topic.label)}</h2><p class="lead">The model for this topic did not load (${esc(String((e as Error).message ?? e))}).</p><div class="acts"><button data-back>Back</button></div>`; this.el.querySelector<HTMLButtonElement>('[data-back]')!.onclick = () => this.home(); } return; }
+    if (turn !== this.turn) return;
     const pool = topic.items.filter((i) => !i.sex || i.sex === this.host.sex());
     const items = shuffle(pool).slice(0, LENGTH);
     this.questions = items.map((item, i) => {
-      const kinds: Kind[] = item.inside ? ['name', 'clue'] : ['name', 'clue', 'tap'];
+      const kinds = ((item.inside ? ['name', 'clue'] : ['name', 'clue', 'tap']) as Kind[]).filter((k) => k !== 'clue' || !item.noClue);
       const kind = kinds[(i + Math.floor(Math.random() * kinds.length)) % kinds.length];
       const options = shuffle([item.label, ...shuffle(pool.filter((x) => x !== item).map((x) => x.label)).slice(0, 3)]);
       return { item, kind, options };
     });
-    try { this.scene = await this.load(topic); }
-    catch (e) { if (turn === this.turn) { this.topic = null; this.el.innerHTML = `<h2>${esc(topic.label)}</h2><p class="lead">The model for this topic did not load (${esc(String((e as Error).message ?? e))}).</p><div class="acts"><button data-back>Back</button></div>`; this.el.querySelector<HTMLButtonElement>('[data-back]')!.onclick = () => this.home(); } return; }
-    if (turn !== this.turn) return;
     this.ask();
   }
 
@@ -154,7 +158,7 @@ export class Quiz {
 
   /** For checking the bank (scripts, the console): put one item on screen the way its answer is revealed. */
   async preview(key: string, i: number) {
-    const topic = TOPICS.find((t) => t.key === key)!;
+    const topic = this.all().find((t) => t.key === key)!;
     this.turn++; this.topic = topic;
     this.scene = await this.load(topic);
     await this.stage(topic.items[i], true);
