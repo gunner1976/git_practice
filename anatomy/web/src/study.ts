@@ -30,7 +30,7 @@ export const LAYERS: { system: string; label: string }[] = [
   { system: 'joints', label: 'Ligaments' },
   { system: 'fascia', label: 'Fascia' },
 ];
-export const layerLabel = (system: string) => LAYERS.find((l) => l.system === system)?.label ?? system;
+export const layerLabel = (system: string) => (system === 'micro' ? 'Under the microscope' : LAYERS.find((l) => l.system === system)?.label ?? system);
 
 /** opacity of the see-through skin that shows where the organs of a system sit in the body */
 export const GHOST = 0.14;

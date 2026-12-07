@@ -16,6 +16,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5" /></svg>
       <input id="search" type="search" placeholder="Search structures" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search structures" />
       <button id="search-clear" hidden aria-label="Clear search">×</button>
+      <button id="labels-btn" aria-pressed="false" title="Show or hide labels">Labels</button>
     </div>
     <div id="results" hidden></div>
     <div id="chips" role="group" aria-label="Layers"></div>
@@ -34,6 +35,8 @@
           <div id="study" class="grid"></div>
           <label>Open an organ</label>
           <div id="organs" class="grid"></div>
+          <label>Under the microscope</label>
+          <div id="micro" class="grid"></div>
         </section>
         <details id="more">
           <summary>Layer opacity, look and credits</summary>
@@ -95,6 +98,7 @@
     </nav>
   </aside>
 
+  <div id="labels" hidden><svg id="label-lines" aria-hidden="true"></svg></div>
   <div id="callout" hidden><b id="callout-name"></b><span id="callout-meta"></span></div>
   <div id="toast" hidden></div>
   <script type="module" src="/src/main.ts"></script>

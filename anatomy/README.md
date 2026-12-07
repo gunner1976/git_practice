@@ -106,6 +106,23 @@ become a side panel on a wide screen. The same page does both.
   the view, so a copied link opens the same one. Letters only: a claude.ai page keeps only a plain `#name`.
 - **Open an organ.** A structure's page lists the groups it belongs to; opening one shows that group alone with
   its parts listed by name. `ORGANS` in `study.ts` is the short list offered on the first page.
+- **Labels.** The Labels switch beside the search box pins names to the model with leader lines, for when a set
+  of names seen together is what makes them stick. The set is targeted, not everything: in a study view, the
+  structures that system's quiz asks for, by the exam's names; on an opened organ, the same (a valve, not its
+  three leaflets) and then its other parts, the large ones first; in a microscopic scene, every part. At most
+  twelve at a time on a phone and twenty on a wide screen: moving in names the smaller parts. A label points at a
+  point of its structure that is in sight (a ray is cast to several points on it and the first one seen is used);
+  when none is, the structure lies behind what is drawn, and its label and line are dashed, so a label never
+  appears to name the thing in front. A tap on a label selects the structure. No labels during a quiz.
+- **Under the microscope.** Tissue at the scale of cells (`micro.ts`), built in the app from simple shapes: one
+  millimetre of the scene stands for about one micrometre. The first scene is cardiac muscle: branched, striated
+  cells joined end to end, with one cell opened to show its myofibrils and Z lines, the sarcoplasmic reticulum, T
+  tubules, mitochondria and nucleus, and an intercalated disc seen face on with its gap junctions and desmosomes.
+  Each part has a description written for the exam. A scene is offered from the first page, from search (the
+  scene or any part of it), from the opened organ it belongs to (Heart) and from any structure made of it (the
+  walls of the chambers, the papillary muscles); Back returns to the organ. Its parts are structures like any
+  other: tapped, labelled, listed, shown alone, taken away. These are drawn to textbook proportions, not taken
+  from a scan or a micrograph, and the page says so.
 - **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
 - **Quiz.** Fifteen topics, 157 structures, each with the function the exam asks about. Ten questions a round, of
@@ -119,8 +136,10 @@ names nothing; it also notes any clue that contains its own answer.
 A see-through layer takes no part in the passes that read solid surfaces (ambient occlusion, the subsurface mask,
 section caps) and casts no shadow, so the organs inside it are lit as if it were not there.
 
-What the study content cannot show, because the model does not have it: the nephron and the alveoli (microscopic),
-the layers of the skin, bone marrow, and female reproductive organs (see Skin, and male or female).
+What the study content cannot show, because the model does not have it: the nephron and the alveoli (microscopic:
+scenes for them are the natural next ones under the microscope), the layers of the skin, and bone marrow. The heart
+is the atlas's: four chambers, the valve leaflets, three papillary muscles and the coronary arteries, at about two
+thousand triangles a chamber, with no chordae tendineae, trabeculae or conducting system.
 
 ## Skin, and male or female
 

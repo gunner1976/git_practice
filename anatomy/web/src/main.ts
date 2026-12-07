@@ -10,7 +10,8 @@ import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { SSSPass } from './sss';
-import { loadBytes, loadManifest, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
+import { customMesh, loadBytes, loadManifest, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
+import { MICRO, type MicroPart, type MicroScene } from './micro';
 import { loadWarp, otherSex, shape, type Sex, type Warp } from './sex';
 import { allTissueMaterials, poseUniforms, setClipPlane, setWholeClasses, sectionRemoves, patchSectionClip, sssUniforms, section } from './materials';
 import { SectionCapPass } from './section';
@@ -209,7 +210,8 @@ const systems = new Map<string, LoadedSystem>();
 const body = new THREE.Group();
 scene.add(body);
 let rig: Rig | null = null;
-const allMeshes = () => { const out: OrganMesh[] = []; for (const s of systems.values()) out.push(...s.meshes); return out; };
+/** every mesh of the body (the microscopic scenes are not part of it: the movement rig must not carry them) */
+const allMeshes = () => { const out: OrganMesh[] = []; for (const s of systems.values()) if (s.name !== 'micro') out.push(...s.meshes); return out; };
 const sysOpacity = new Map<string, number>();
 const sysVisible = new Map<string, boolean>();
 /** systems of which only some structures are drawn (a study view shows the pancreas without the rest of the gut) */
@@ -239,6 +241,7 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 function applyVisibility() {
   invalidate();
+  labelsDirty = true;
   ghosts.length = 0;
   const order = manifest.peel_order;
   const eyeballsShown = !focus && (sysVisible.get('nervous') ?? false) && systems.has('nervous') && !sysOnly.has('nervous');
@@ -494,6 +497,57 @@ function buildLayers(names: string[]) {
   }
 }
 
+// ---------------------------------------------------------------- under the microscope
+const microRef = (s: MicroScene) => `${s.title}.g`;
+const microParts = new Map<string, MicroPart>();
+/** The parts of the microscopic scenes join the index of structures, so they are named, listed, labelled and found
+ *  like any other. Their meshes are made when a scene is first opened. */
+function indexMicro() {
+  const push = (map: Map<string, OrganEntry[]>, k: string, o: OrganEntry) => { const l = map.get(k); if (l) l.push(o); else map.set(k, [o]); };
+  for (const s of MICRO) for (const p of s.build()) {
+    p.geometry.computeBoundingBox();
+    const b = p.geometry.boundingBox!, g = p.geometry;
+    const o: OrganEntry = { id: p.id, name: p.name, source_name: p.name, side: null, role: 'organ', system: 'micro', parents: [microRef(s)], tissue: p.cls, kind: p.kind,
+      source_material: 'in-house', optional: false, tris_source: 0, tris: (g.index ? g.index.count : g.attributes.position.count) / 3, description: p.description,
+      bbox: { min: [b.min.x, -b.max.z, b.min.y], max: [b.max.x, -b.min.z, b.max.y] }, frame: 'f' };   // (the manifest's frame has z up); 'f': never carried by the female warp
+    microParts.set(p.id, p); organs.push(o);
+    push(byName, o.name, o); push(bySystem, 'micro', o); push(byParent, microRef(s), o);
+  }
+}
+function buildMicro() {
+  if (systems.has('micro')) return;
+  const group = new THREE.Group(); group.name = 'micro';
+  const meshes: OrganMesh[] = []; let tris = 0;
+  for (const o of bySystem.get('micro') ?? []) {
+    const p = microParts.get(o.id)!;
+    const m = customMesh(manifest, 'micro', o, p.geometry, p.color, p.id, p.open);
+    if (p.open) { m.material.side = THREE.DoubleSide; m.material.needsUpdate = true; }
+    m.userData.label = p.label;
+    group.add(m); meshes.push(m); tris += o.tris;
+  }
+  install({ name: 'micro', group, meshes, tris });
+}
+const microOf = (m: OrganMesh | undefined) => (m?.userData.system === 'micro' ? MICRO.find((s) => m.userData.organ.parents.includes(microRef(s))) : undefined);
+/** the scene on screen, if one is */
+const microNow = () => (focus && !focus.quiz ? microOf(focus.meshes.values().next().value) : undefined);
+/** where she was when she went down to the cells: Back returns there */
+let microFrom: { meshes: OrganMesh[]; title: string } | null = null;
+/** Go down to the scale of cells. `part`: a part of the scene to pick out. */
+function openMicro(key: string, part?: string) {
+  const s = MICRO.find((x) => x.key === key);
+  if (!s) return;
+  buildMicro();
+  const meshes = meshesOf(byParent.get(microRef(s)) ?? []);
+  if (tab !== 'explore') setTab('explore');
+  if (!microNow()) microFrom = focus && !focus.quiz ? { meshes: [...focus.meshes], title: focus.title } : null;
+  select(null);
+  enterFocus(meshes, s.title);
+  const l = part ? meshes.filter((m) => m.userData.organ.name === part) : [];
+  setSheet(l.length || labelsOn ? 'peek' : 'open');
+  frameMeshes(meshes, s.view, 1.02);
+  if (l.length) { select(l[0], l[0].userData.label, l); frameMeshes(l, s.view, -1); }
+}
+
 const loading = new Map<string, Promise<void>>();
 function install(sys: LoadedSystem) {
   systems.set(sys.name, sys);
@@ -549,6 +603,7 @@ async function setSex(next: Sex) {
   } finally { sexBusy = false; }
 }
 function ensureLoaded(name: string): Promise<void> {
+  if (name === 'micro') { buildMicro(); return Promise.resolve(); }
   if (systems.has(name) || loading.has(name)) return loading.get(name) ?? Promise.resolve();
   const asked = sex, femaleSkin = name === 'integumentary' && sex === 'f' && manifest.female;
   const p: Promise<void> = loadSystem(ASSETS, manifest, name, (f) => { say(`loading ${layerLabel(name).toLowerCase()} ${(f * 100).toFixed(0)}%`); }, femaleSkin ? manifest.female!.skin : undefined)
@@ -685,7 +740,14 @@ async function openGroup(title: string, refs: string[], view?: View) {
   setSheet('open');
   frameMeshes(meshes, view ?? FRONT, 1.12);
 }
-$('back').onclick = () => { select(null); leaveFocus(); setSheet('peek'); searchInput.value = ''; searchClear.hidden = true; };
+$('back').onclick = () => {
+  searchInput.value = ''; searchClear.hidden = true;
+  const from = microNow() ? microFrom : null;
+  microFrom = null;
+  select(null);
+  if (from) { enterFocus(from.meshes, from.title); setSheet('open'); frameMeshes(from.meshes, FRONT, 1.12); return; }   // up from the cells, back to the organ
+  leaveFocus(); setSheet('peek');
+};
 
 // ---------------------------------------------------------------- selection
 /** For a muscle with known attachments: how far apart its origin and insertion are, at rest and in the current pose. */
@@ -706,7 +768,7 @@ function select(m: OrganMesh | null, point?: THREE.Vector3, also: OrganMesh[] = 
   const o = m.userData.organ;
   const side = o.side === 'l' ? 'left' : o.side === 'r' ? 'right' : '';
   $('callout-name').textContent = o.name + (side ? ` (${side})` : '');
-  $('callout-meta').textContent = `${layerLabel(o.system)} · ${o.tissue}`;
+  $('callout-meta').textContent = `${layerLabel(o.system)} · ${o.kind ?? o.tissue}`;
   calloutAnchor = point ? point.clone() : new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());
   callout.hidden = false;
   renderSelection();
@@ -724,7 +786,7 @@ function renderSelection() {
     $('crumb-title').textContent = focus!.title;
     $('crumb-count').textContent = names.size > 1 ? `${names.size} parts` : '';
     parts.hidden = names.size < 2;
-    parts.innerHTML = [...names.keys()].sort((a, b) => a.localeCompare(b)).map((n) => `<button data-name="${esc(n)}" class="${selected?.userData.organ.name === n ? 'on' : ''}">${esc(n)}<small>${esc(names.get(n)![0].userData.organ.tissue)}</small></button>`).join('');
+    parts.innerHTML = [...names.keys()].sort((a, b) => a.localeCompare(b)).map((n) => `<button data-name="${esc(n)}" class="${selected?.userData.organ.name === n ? 'on' : ''}">${esc(n)}<small>${esc(names.get(n)![0].userData.organ.kind ?? names.get(n)![0].userData.organ.tissue)}</small></button>`).join('');
     for (const b of parts.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => { const l = names.get(b.dataset.name!)!; select(l[0], undefined, l); frameMeshes(l, undefined, -1); sheet.scrollTop = 0; };
   } else parts.hidden = true;
   home.hidden = !!selected || inOrgan || !!study;
@@ -733,18 +795,26 @@ function renderSelection() {
     const side = o.side === 'l' ? 'left' : o.side === 'r' ? 'right' : '';
     const groups = o.parents.slice(0, 3).map((p) => ({ label: p.replace(/\.g$/, '').replace(/\.$/, ''), ref: p.endsWith('.g') ? p : `${p}+` })).filter((g) => entries(g.ref).length > 1 && g.label !== focus?.title);
     const own = byParent.get(o.name)?.length ? [{ label: o.name, ref: `${o.name}+` }] : [];
+    const scope = o.system === 'micro' ? undefined : MICRO.find((x) => x.of(o));          // what it is made of, at the scale of cells
     sel.innerHTML = `<h2>${esc(o.name)}${side ? ` <small class="muted">(${side})</small>` : ''}</h2>
-      <div class="meta">${layerLabel(o.system)} · ${o.tissue}${o.optional ? ' · variant structure' : ''}</div>
+      <div class="meta">${layerLabel(o.system)} · ${o.kind ?? o.tissue}${o.optional ? ' · variant structure' : ''}</div>
       <div class="acts"><button data-act="isolate">Show alone</button><button data-act="hide">Take away</button><button data-act="zoom">Zoom to</button></div>
+      ${scope ? `<div class="acts"><button data-act="micro">Under the microscope: ${esc(scope.title.toLowerCase())}</button></div>` : ''}
       ${sex === 'm' ? muscleLine(o) : ''}${o.description ? `<div class="desc">${prose(o.description)}</div>` : ''}
       ${[...own, ...groups].length ? `<label>Part of</label><div class="chips-wrap">${[...own, ...groups].map((g) => `<button data-ref="${esc(g.ref)}" data-label="${esc(g.label)}">${esc(g.label)} <i>${entries(g.ref).length}</i></button>`).join('')}</div>` : ''}`;
     const m = selected;
     const act = (name: string) => sel.querySelector<HTMLButtonElement>(`[data-act=${name}]`)!;
-    act('isolate').onclick = () => { const l = meshesOf(byName.get(o.name) ?? []); enterFocus(l.length ? l : [m], o.name); frameMeshes(l.length ? l : [m], undefined, 1.3); };
+    act('isolate').onclick = () => { const l = o.system === 'micro' ? byId.get(o.id) ?? [] : meshesOf(byName.get(o.name) ?? []); enterFocus(l.length ? l : [m], o.name); frameMeshes(l.length ? l : [m], undefined, 1.3); };
     act('hide').onclick = () => takeAway(m);
     act('zoom').onclick = () => frameMeshes(byId.get(m.userData.zid) ?? [m], undefined, -1);
+    if (scope) act('micro').onclick = () => openMicro(scope.key);
     for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-ref]')) b.onclick = () => openGroup(b.dataset.label!, [b.dataset.ref!]);
-  } else if (inOrgan) sel.innerHTML = '<p class="hint">Tap a part on the model or in the list.</p>';
+  } else if (inOrgan) {
+    const here = microNow(), down = here ? undefined : MICRO.find((x) => x.organ === focus!.title);
+    sel.innerHTML = `${here ? `<div class="desc">${esc(here.blurb)}</div>` : ''}<p class="hint">Tap a part on the model or in the list${labelsOn ? '' : ', or turn on Labels to see them all named'}.</p>
+      ${down ? `<div class="acts"><button data-act="micro">Under the microscope: ${esc(down.title.toLowerCase())}</button></div>` : ''}`;
+    if (down) sel.querySelector<HTMLButtonElement>('[data-act=micro]')!.onclick = () => openMicro(down.key);
+  }
   else if (study) {
     const s = study;
     const topics = TOPICS.filter((t) => s.topics.includes(t.key) && (!t.sex || t.sex === sex));
@@ -764,11 +834,177 @@ function updateCallout() {
   callout.style.left = `${x}px`; callout.style.top = `${y}px`;
   callout.style.opacity = p.z < 1 ? '1' : '0';
 }
+// ---------------------------------------------------------------- labels: a targeted set, pinned to the model
+interface Lab { name: string; meshes: OrganMesh[]; own: Set<THREE.Object3D>; /** points on it, the best first */ cands: THREE.Vector3[]; anchor: THREE.Vector3; /** nothing of it is in sight: it lies behind what is drawn */ hid: boolean; el: HTMLButtonElement; line: SVGPathElement; dot: SVGCircleElement; w: number; h: number }
+const labelLayer = $('labels'), labelLines = document.getElementById('label-lines')!, labelsBtn = $<HTMLButtonElement>('labels-btn');
+let labelsOn = false, labelsDirty = true, labs: Lab[] = [];
+try { labelsOn = localStorage.getItem('anatomy.labels') === '1'; } catch { /* a sandboxed frame may refuse storage: the switch still works */ }
+labelsBtn.setAttribute('aria-pressed', String(labelsOn));
+/** What is labelled: in a study view, the structures that system's quiz asks for, by the names the MCAT uses; with an
+ *  organ or a microscopic scene opened, its parts. On the whole body nothing: there would be thousands. */
+function labelTargets(): { name: string; meshes: OrganMesh[] }[] {
+  if (tab === 'quiz' || focus?.quiz) return [];
+  const shown = (m: OrganMesh) => m.visible && (systems.get(m.userData.system)?.group.visible ?? false);
+  const out = new Map<string, OrganMesh[]>();
+  if (focus) {
+    // first what the quizzes ask for, by the names they use (a valve, not its three leaflets); then the other parts, the large ones first
+    const used = new Set<OrganMesh>(), first: { name: string; meshes: OrganMesh[] }[] = [];
+    if (!microNow()) for (const t of TOPICS) {
+      if (t.sex && t.sex !== sex) continue;
+      for (const it of t.items) {
+        if (it.sex && it.sex !== sex) continue;
+        const l = meshesOf(it.refs.flatMap(entries));
+        if (!l.length || l.length === focus.meshes.size || !l.every((m) => focus!.meshes.has(m) && shown(m)) || l.every((m) => used.has(m))) continue;
+        for (const m of l) used.add(m);
+        first.push({ name: it.label, meshes: l });
+      }
+    }
+    for (const m of focus.meshes) {
+      if (!shown(m) || used.has(m)) continue;
+      const o = m.userData.organ, name = o.name + (o.side === 'l' ? ' (left)' : o.side === 'r' ? ' (right)' : '');
+      const l = out.get(name); if (l) l.push(m); else out.set(name, [m]);
+    }
+    const size = new Map([...out].map(([name, l]) => [name, boxOf(l).getSize(new THREE.Vector3()).length()] as [string, number]));
+    return [...first, ...[...out].sort((a, b) => size.get(b[0])! - size.get(a[0])!).map(([name, meshes]) => ({ name, meshes }))];   // (the small ones are named as she moves in)
+  }
+  if (study) {
+    for (const t of TOPICS) {
+      if (!study.topics.includes(t.key) || (t.sex && t.sex !== sex)) continue;
+      for (const it of t.items) {
+        if ((it.sex && it.sex !== sex) || out.has(it.label)) continue;
+        const l = meshesOf(it.refs.flatMap(entries)).filter((m) => shown(m) && (sysOpacity.get(m.userData.system) ?? 1) >= 0.5);
+        if (l.length) out.set(it.label, l);
+      }
+    }
+  }
+  return [...out].map(([name, meshes]) => ({ name, meshes }));
+}
+/** Where a label points: on the largest piece, the point of its surface nearest the middle of its box (the middle
+ *  itself may be in mid-air, as in a rib or a loop of bowel). */
+function anchorOf(meshes: OrganMesh[]) {
+  const one = new THREE.Box3(), v = new THREE.Vector3();
+  let best = meshes[0], size = -1;
+  for (const m of meshes) { one.setFromObject(m); const s = one.getSize(v).lengthSq(); if (s > size) { size = s; best = m; } }
+  if (best.userData.label) return best.localToWorld(best.userData.label.clone());
+  const c = one.setFromObject(best).getCenter(new THREE.Vector3()), out = c.clone();
+  const pos = best.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 3000));
+  let d = Infinity;
+  for (let i = 0; i < pos.count; i += step) { v.fromBufferAttribute(pos, i).applyMatrix4(best.matrixWorld); const q = v.distanceToSquared(c); if (q < d) { d = q; out.copy(v); } }
+  return out;
+}
+/** More points on the same structure, for when the first is out of sight: spread over its largest pieces. */
+function anchorsOf(meshes: OrganMesh[]) {
+  const out = [anchorOf(meshes)], one = new THREE.Box3(), v = new THREE.Vector3();
+  const size = new Map(meshes.map((m) => [m, one.setFromObject(m).getSize(v).lengthSq()] as [OrganMesh, number]));
+  [...meshes].sort((a, b) => size.get(b)! - size.get(a)!).slice(0, 3).forEach((m, k) => {
+    const pos = m.geometry.attributes.position, n = k ? 3 : 9;
+    for (let j = 0; j < n; j++) out.push(new THREE.Vector3().fromBufferAttribute(pos, Math.floor(((j + 0.5) / n) * pos.count)).applyMatrix4(m.matrixWorld));
+  });
+  return out;
+}
+const labelRay = new THREE.Raycaster();
+(labelRay as any).firstHitOnly = true;
+/** A label must point at what it names, not at whatever lies in front of it. For each label in view: the first of its
+ *  points that the eye can see becomes its anchor; if none can be seen, it is marked as lying behind (a dashed line). */
+function sightLabels(list: Lab[]) {
+  const solid = tappable(), eye = camera.getWorldPosition(new THREE.Vector3()), dir = new THREE.Vector3();
+  Rig.refit(solid);                                    // moved meshes: bring their picking structure up to date
+  for (const lab of list) {
+    lab.hid = !section.on; lab.anchor = lab.cands[0];
+    if (section.on) continue;                              // with the body cut open, what is in sight is not asked
+    for (const c of lab.cands) {
+      labelRay.set(eye, dir.subVectors(c, eye).normalize());
+      const hit = labelRay.intersectObjects(solid, false)[0];
+      if (!hit) { lab.anchor = c; lab.hid = false; break; }
+      if (lab.own.has(hit.object)) { lab.anchor = hit.point.clone(); lab.hid = false; break; }
+    }
+  }
+}
+const SVG = 'http://www.w3.org/2000/svg';
+function rebuildLabels() {
+  labelsDirty = false;
+  for (const l of labs) { l.el.remove(); l.line.remove(); l.dot.remove(); }
+  labs = labelTargets().slice(0, 80).map((t) => {
+    const el = document.createElement('button');
+    el.textContent = t.name;
+    el.onclick = () => { select(t.meshes[0], undefined, t.meshes); sheet.scrollTop = 0; };
+    labelLayer.appendChild(el);
+    const line = document.createElementNS(SVG, 'path'), dot = document.createElementNS(SVG, 'circle');
+    dot.setAttribute('r', '2.5');
+    labelLines.append(line, dot);
+    const cands = anchorsOf(t.meshes);
+    return { name: t.name, meshes: t.meshes, own: new Set<THREE.Object3D>(t.meshes), cands, anchor: cands[0], hid: false, el, line, dot, w: 0, h: 0 };
+  });
+  sighted = 0;
+  for (const l of labs) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }
+}
+const _lp = new THREE.Vector3(), _seenP = new THREE.Vector3(), _seenQ = new THREE.Quaternion();
+let sighted = 0, sightDue = 0;
+/** Each frame: the labels of what is in view go to the two edges of the free part of the screen, nearest side first,
+ *  spread so that none covers another, each with a line to its structure. */
+function updateLabels() {
+  const want = labelsOn && tab !== 'quiz' && !focus?.quiz;
+  if (labelLayer.hidden === want) labelLayer.hidden = !want;
+  if (!want) return;
+  if (labelsDirty) rebuildLabels();
+  const w = canvas.clientWidth, h = canvas.clientHeight, gap = 4;
+  const x0 = inset.left + 6, x1 = w - inset.right - 6, y0 = inset.top + 4, y1 = h - inset.bottom - 6;
+  const max = Math.max(4, Math.min(phone.matches ? 12 : 20, 2 * Math.floor((y1 - y0) / 42)));
+  const on: { lab: Lab; x: number; y: number; right: boolean; top: number }[] = [];
+  for (const lab of labs) {
+    _lp.copy(lab.anchor).project(camera);
+    const x = (_lp.x + 1) / 2 * w, y = (1 - _lp.y) / 2 * h;
+    const ok = on.length < max && _lp.z < 1 && x > x0 && x < x1 && y > y0 && y < y1;
+    const show = ok ? '' : 'none';
+    if (lab.el.style.display !== show) { lab.el.style.display = show; lab.line.style.display = show; lab.dot.style.display = show; }
+    if (ok) on.push({ lab, x, y, right: false, top: y });
+  }
+  // what is in sight changes with the view: asked again when the camera has moved, a few times a second at most
+  const now = performance.now(), moved = !sighted || !_seenP.equals(camera.position) || !_seenQ.equals(camera.quaternion);
+  if (moved && now - sighted > 140) {
+    sighted = now; _seenP.copy(camera.position); _seenQ.copy(camera.quaternion);
+    sightLabels(on.map((o) => o.lab));
+    for (const o of on) {
+      _lp.copy(o.lab.anchor).project(camera); o.x = (_lp.x + 1) / 2 * w; o.y = (1 - _lp.y) / 2 * h;
+      o.lab.el.classList.toggle('hid', o.lab.hid); o.lab.line.classList.toggle('hid', o.lab.hid); o.lab.dot.classList.toggle('hid', o.lab.hid);
+    }
+  } else if (moved && !sightDue) sightDue = window.setTimeout(() => { sightDue = 0; invalidate(); }, 160);
+  // the half of them further right go to the right edge: the two columns stay even, and few lines cross
+  const byX = [...on].sort((a, b) => a.x - b.x);
+  byX.forEach((o, i) => { o.right = i >= Math.ceil(byX.length / 2); });
+  for (const right of [false, true]) {
+    const col = on.filter((o) => o.right === right).sort((a, b) => a.y - b.y);
+    // spread about where their structures are, wider than the structures themselves: the labels stand clear of what they name
+    const pitch = Math.min((y1 - y0) / Math.max(1, col.length), 52), mid = col.reduce((a, o) => a + o.y, 0) / Math.max(1, col.length);
+    let prev = y0;
+    col.forEach((o, i) => { o.top = Math.max(mid + (i - (col.length - 1) / 2) * pitch - o.lab.h / 2, prev); prev = o.top + o.lab.h + gap; });
+    let lim = y1;
+    for (let i = col.length - 1; i >= 0; i--) { const o = col[i]; if (o.top + o.lab.h > lim) o.top = lim - o.lab.h; lim = o.top - gap; }
+    for (const o of col) {
+      const left = right ? x1 - o.lab.w : x0, ex = right ? left : left + o.lab.w, ey = o.top + o.lab.h / 2;
+      o.lab.el.style.transform = `translate(${left.toFixed(1)}px,${o.top.toFixed(1)}px)`;
+      o.lab.el.classList.toggle('on', !!selected && o.lab.meshes.includes(selected));
+      o.lab.line.setAttribute('d', `M${ex.toFixed(1)} ${ey.toFixed(1)}L${o.x.toFixed(1)} ${o.y.toFixed(1)}`);
+      o.lab.dot.setAttribute('cx', o.x.toFixed(1)); o.lab.dot.setAttribute('cy', o.y.toFixed(1));
+    }
+  }
+}
+function setLabels(on: boolean) {
+  labelsOn = on; labelsDirty = true;
+  labelsBtn.setAttribute('aria-pressed', String(on));
+  try { localStorage.setItem('anatomy.labels', on ? '1' : '0'); } catch { /* as above */ }
+  if (on) tell(labelTargets().length ? 'Labels on. A dashed line: that part lies behind what you see' : 'Labels name the parts of a system, an organ or a microscope view: open one');
+  renderSelection(); invalidate();
+}
+labelsBtn.onclick = () => setLabels(!labelsOn);
+
 /** Find structures by reference on the whole body: turn their layers on, outline them and fly to them. */
 async function goTo(refs: string[], view?: View) {
   let meshes: OrganMesh[];
   try { meshes = await need(refs); } catch { return; }
   if (!meshes.length) return;
+  const cells = microOf(meshes[0]);
+  if (cells) { openMicro(cells.key, meshes[0].userData.organ.name); return; }
   if (meshes.every((m) => otherSex(m.userData.organ, sex))) { tell(`That is on the ${sex === 'f' ? 'male' : 'female'} body: switch to ${sex === 'f' ? 'Male' : 'Female'} to see it`); return; }
   if (focus && !meshes.every((m) => focus!.meshes.has(m))) { focus = null; }
   if (tab !== 'explore') setTab('explore');
@@ -826,9 +1062,13 @@ function buildSearch() {
   for (const s of STUDY) searchIndex.push({ label: s.label, sub: 'MCAT system', key: s.label.toLowerCase(), rank: 0, go: () => applyStudy(s) });
   for (const o of ORGANS) searchIndex.push({ label: o.label, sub: 'organ', key: o.label.toLowerCase(), rank: 0, go: () => (o.sex && o.sex !== sex ? setSex(o.sex).then(() => openGroup(o.label, o.refs, o.view)) : openGroup(o.label, o.refs, o.view)) });
   for (const [alias, names] of Object.entries(ALIASES)) searchIndex.push({ label: alias, sub: names.length === 1 ? names[0] : `${names.length} structures`, key: alias.toLowerCase(), rank: 1, go: () => goTo(names) });
-  for (const [name, list] of byName) searchIndex.push({ label: name, sub: layerLabel(list[0].system), key: name.toLowerCase(), rank: 2, go: () => goTo([name]) });
+  for (const s of MICRO) {
+    searchIndex.push({ label: s.title, sub: 'under the microscope', key: s.title.toLowerCase(), rank: 0, go: () => openMicro(s.key) });
+    for (const o of byParent.get(microRef(s)) ?? []) searchIndex.push({ label: o.name, sub: `${s.title.toLowerCase()} · under the microscope`, key: o.name.toLowerCase(), rank: 2, go: () => openMicro(s.key, o.name) });
+  }
+  for (const [name, list] of byName) if (list[0].system !== 'micro') searchIndex.push({ label: name, sub: layerLabel(list[0].system), key: name.toLowerCase(), rank: 2, go: () => goTo([name]) });
   for (const [parent, list] of byParent) {
-    if (!parent.endsWith('.g') || list.length < 2) continue;
+    if (!parent.endsWith('.g') || list.length < 2 || list[0].system === 'micro') continue;
     const label = parent.replace(/\.g$/, '');
     searchIndex.push({ label, sub: `group · ${new Set(list.map((o) => o.name)).size} parts`, key: label.toLowerCase(), rank: 3, go: () => openGroup(label, [parent]) });
   }
@@ -866,6 +1106,7 @@ function poseChanged() {
   if (!rig) return;
   rig.apply(allMeshes());
   body.position.copy(rig.rootOffset);
+  labelsDirty = true;
   // creased skin can fold over itself: while posed it is drawn from both sides
   const posed = rig.posed;
   poseUniforms.uPosed.value = posed ? 1 : 0;
@@ -928,6 +1169,7 @@ function initMovementUi() {
 async function boot() {
   manifest = await loadManifest(ASSETS);
   indexManifest();
+  indexMicro();
   try { rig = new Rig(manifest); initMovementUi(); } catch (e) { console.warn(e); document.querySelector<HTMLElement>('#tabs [data-tab=move]')!.hidden = true; }
   const names = Object.keys(manifest.systems).sort((a, b) => manifest.systems[a].order - manifest.systems[b].order);
   for (const n of names) { sysVisible.set(n, false); sysOpacity.set(n, 1); }
@@ -936,7 +1178,9 @@ async function boot() {
   $('study').innerHTML = STUDY.map((s) => `<button data-key="${s.key}">${esc(s.label)}<small>MCAT ${s.aamc}</small></button>`).join('');
   for (const b of $('study').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => applyStudy(STUDY.find((s) => s.key === b.dataset.key)!);
   renderOrgans();
-  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>Kidneys and white matter · in-house models' : ''}${manifest.female?.parts ? '<br>Female pelvis, pelvic organs and breast · Visible Human Female, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body<br>Skin · MakeHuman · CC0' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
+  $('micro').innerHTML = MICRO.map((m) => `<button data-key="${m.key}">${esc(m.title)}<small>cells</small></button>`).join('');
+  for (const b of $('micro').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => openMicro(b.dataset.key!);
+  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>Kidneys and white matter · in-house models' : ''}${manifest.female?.parts ? '<br>Female pelvis, pelvic organs and breast · Visible Human Female, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body<br>Skin · MakeHuman · CC0' : ''}<br>Under the microscope · in-house models, drawn to textbook proportions, not from a scan<br>Derived assets ${manifest.license}. Code MIT.`;
   renderRemoved(); renderSelection(); layout();
   const s = studyFromHash();
   if (s) await applyStudy(s, 0);
@@ -1000,6 +1244,7 @@ renderer.setAnimationLoop((t: number) => {
   poseUniforms.uSink.value = !capPass.bodyGate || section.on ? 0 : poseUniforms.uPosed.value > 0.5 ? 0.012 + 0.033 * (rig?.armsRaised ?? 0) : 0.012;
   composer.render();
   updateCallout();
+  updateLabels();
   // Two frames in a row drawn for a change give a real frame time, however long it is (a slow device may need
   // a second per frame: that is the case this exists for). A heartbeat frame says nothing about speed.
   if (active && lastActive && prMax > 1) {
@@ -1016,4 +1261,4 @@ renderer.setAnimationLoop((t: number) => {
 // debugging hooks
 (window as any).anatomy = { THREE, scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate, body, get rig() { return rig; }, poseChanged, seamTest: (limit?: number) => (rig && systems.get('integumentary') ? seamTest(rig, systems.get('integumentary')!.meshes, limit) : null),
   // the study tool
-  setSex, get sex() { return sex; }, need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, get idle() { return !loading.size && !flight; } };
+  setSex, get sex() { return sex; }, need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, openMicro, setLabels, get labels() { return labs; }, get idle() { return !loading.size && !flight; } };

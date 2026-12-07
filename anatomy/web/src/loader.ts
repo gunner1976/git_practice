@@ -12,7 +12,7 @@ import { tissueMaterial, classId, organHash, initClassTables, FIBROUS, CENTRE_LO
 
 export interface OrganMesh extends THREE.Mesh {
   material: TissueMaterial;
-  userData: { zid: string; organ: OrganEntry; system: string; centre: THREE.Vector3; half: THREE.Vector3; hidden?: boolean; /** hair drawn on cards: see-through where its texture is */ cards?: boolean };
+  userData: { zid: string; organ: OrganEntry; system: string; centre: THREE.Vector3; half: THREE.Vector3; hidden?: boolean; /** hair drawn on cards: see-through where its texture is */ cards?: boolean; /** where its label points, if not at its middle */ label?: THREE.Vector3 };
 }
 
 export interface LoadedSystem {
@@ -390,6 +390,21 @@ function classifySkinWalls(meshes: OrganMesh[]) {
     }
     nor.needsUpdate = true;
   }
+}
+
+/** A mesh made in the app itself (a part of a microscopic scene), set up like one read from a model file. */
+export function customMesh(manifest: Manifest, system: string, organ: OrganEntry, geom: THREE.BufferGeometry, color: [number, number, number], variant: string, open = false): OrganMesh {
+  if (!fibreModels) { fibreModels = buildFibreModels(manifest); initClassTables(manifest.tissue_classes); }
+  const cls = organ.tissue, params = { ...(manifest.tissue_classes[cls] ?? manifest.tissue_classes['organ']), color };
+  if (open) openSheets.add(organ.id);                      // a shell with an open side: cut, never capped
+  prepareGeometry(geom, new THREE.Matrix4(), cls, organ);
+  const mesh = new THREE.Mesh(geom, tissueMaterial(`${system}.${variant}`, cls, params)) as unknown as OrganMesh;
+  mesh.name = organ.id;
+  mesh.userData = { zid: organ.id, organ, system, centre: organCentre(organ), half: organHalf(organ) };
+  mesh.customDepthMaterial = sectionDepthMaterial;
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  (geom as any).computeBoundsTree({ targetLeafSize: 8 });
+  return mesh;
 }
 
 /** `file`: another model file for the same system (the female skin). `partsOnly`: a file shared by all systems (the
