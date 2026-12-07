@@ -470,14 +470,24 @@ const COMPOSITE_FS = /* glsl */`
     return s;
   }
 
-  // kidney: a granular cortex under the capsule, paler striated pyramids inside, cortical columns between them
+  // kidney: the granular cortex (its corpuscles and convoluted tubules), a thin pale capsule at its edge
   Surf sKidney(vec2 q, float dAny){
-    Surf s; vec3 cortex = srgb(0.62, 0.27, 0.20), medulla = srgb(0.78, 0.44, 0.37);
-    vec3 w = worley(q / 0.0105);
-    float pyr = smoothstep(0.0058, 0.0078, dAny) * smoothstep(0.08, 0.24, w.y - w.x);
-    float gran = mix(0.5, fbm(q * 420.0), vis(0.0012)), stri = mix(0.5, vn(vec2(q.x * 1100.0, q.y * 140.0) + w.z * 40.0), vis(0.0009));
-    s.col = mix(cortex * (0.86 + 0.3 * gran), medulla * (0.88 + 0.22 * stri), pyr);
-    s.h = -0.00012 * pyr; s.gloss = 0.42; s.shin = 70.0;
+    Surf s; vec3 cortex = srgb(0.74, 0.44, 0.31);
+    float gran = mix(0.5, fbm(q * 420.0), vis(0.0012));
+    vec3 w = worley(q / 0.0011);                                             // the corpuscles: dark dots a fifth of a millimetre across
+    float dots = smoothstep(0.32, 0.12, w.x) * vis(0.0011) * step(0.62, w.z);
+    s.col = mix(cortex * (0.86 + 0.3 * gran), srgb(0.5, 0.14, 0.12), 0.55 * dots);
+    s.h = 0.0; s.gloss = 0.36; s.shin = 70.0;
+    return s;
+  }
+  // the medulla of the kidney: darker, and striped along the pyramid by the loops of Henle and collecting ducts
+  Surf sMedulla(vec2 q, vec2 fd, float mag){
+    Surf s; float a = dot(q, fd), c = dot(q, vec2(-fd.y, fd.x));
+    float along = smoothstep(0.25, 0.7, mag);
+    float stri = mix(vn(q / 0.0005), vn(vec2(c / 0.00045, a / 0.02)) * 0.6 + vn(vec2(c / 0.0016, a / 0.05)) * 0.4, along);
+    stri = mix(0.5, stri, vis(0.0005));
+    s.col = mix(srgb(0.42, 0.10, 0.11), srgb(0.70, 0.30, 0.27), stri);
+    s.h = -0.0001 * (1.0 - stri); s.gloss = 0.4; s.shin = 70.0;
     return s;
   }
 
@@ -541,6 +551,7 @@ const COMPOSITE_FS = /* glsl */`
     else if (cls == ${id('mucosa')}) s = sVessel(q, dAny, srgb(0.86, 0.52, 0.47) * (0.9 + 0.2 * fbm(q * 150.0)), srgb(0.17, 0.05, 0.05), 0.0035);
     else if (cls == ${id('gland')}) s = sPlain(q, srgb(0.82, 0.58, 0.44), 0.002, 0.3, 0.35);
     else if (cls == ${id('kidney')}) s = sKidney(q, dAny);
+    else if (cls == ${id('medulla')}) s = sMedulla(q, fd, mag);
     else if (cls == ${id('white_matter')}) { s = sPlain(q, srgb(0.95, 0.92, 0.85), 0.0011, 0.05, 0.4); s.col *= 0.96 + 0.08 * fbm(q * 40.0); }
     else if (cls == ${id('eye')}) s = sPlain(q, srgb(0.78, 0.83, 0.88), 0.002, 0.03, 0.8);
     else s = sPlain(q, srgb(0.76, 0.44, 0.41), 0.0018, 0.2, 0.4);

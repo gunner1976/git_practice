@@ -659,6 +659,27 @@
    "coat_rough": 0.5,
    "bump": 0.3,
    "cavity": 0.3
+  },
+  "medulla": {
+   "color": [
+    0.45,
+    0.14,
+    0.13
+   ],
+   "roughness": 0.5,
+   "sss": 0.5,
+   "sss_color": [
+    0.8,
+    0.2,
+    0.15
+   ],
+   "specular": 0.45,
+   "sheen": 0.1,
+   "clearcoat": 0.2,
+   "coat_rough": 0.4,
+   "bump": 0.5,
+   "cavity": 0.4,
+   "fibrous": 1.0
   }
  },
  "tile_resolution": 1024,

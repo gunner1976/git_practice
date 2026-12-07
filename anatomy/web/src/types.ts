@@ -32,6 +32,8 @@ export interface OrganEntry {
   bbox: { min: [number, number, number]; max: [number, number, number] };
   /** a procedural in-house model (pipeline/build_inhouse.py), stored in the shared in-house file */
   inhouse?: boolean;
+  /** the direction its fibres or tubules run, in the viewer's frame, where the mesh's own long axis is not it (a pyramid of the kidney: from its base to its papilla) */
+  axis?: [number, number, number];
   /** its own colour, where its tissue class's would mislead (the conducting system of the heart: muscle, drawn yellow by convention) */
   color?: [number, number, number];
   /** the model file it is in, where that is not its system's own (the scanned heart) */

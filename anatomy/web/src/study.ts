@@ -104,7 +104,7 @@ export const STUDY: StudySystem[] = [
     layers: { urinary: 1, integumentary: GHOST },
     only: { cardiovascular: ['Left renal artery', 'Right renal artery', 'Left renal vein', 'Right renal vein', 'Abdominal aorta', 'Inferior vena cava (abdominal part)'], endocrine: ['Suprarenal gland'] },
     topics: ['excretory'],
-    gap: 'The nephron is microscopic: the kidney is shown whole, without its segments.',
+    gap: 'The kidney can be cut or taken apart: cortex, pyramids, calyces, pelvis. The nephron is microscopic: open Nephron under the microscope.',
   },
   {
     key: 'reproductive', label: 'Reproductive system', aamc: '3B',
@@ -143,6 +143,7 @@ export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | '
   { label: 'Liver', refs: ['Liver+', 'Gallbladder', 'Bile duct'], view: FRONT },
   { label: 'Digestive canal', refs: ['Digestive canal.g', 'Liver+', 'Gallbladder', 'Pancreas+'], view: FRONT },
   { label: 'Kidneys and bladder', refs: ['Urinary system.g'], view: FRONT },
+  { label: 'Kidney', refs: ['Kidney+@l', 'Ureter@l', 'Left renal artery', 'Left renal vein', 'Intrarenal arteries of left kidney', 'Intrarenal veins of left kidney'], view: FRONT },
   { label: 'Eye', refs: ['Eye.g@r', 'Optic nerve (II)@r'], view: [-0.6, 0.2, 1] },
   { label: 'Ear', refs: ['Auditory ossicles.g@r', 'Ear.g@r', 'Inner ear.g@r', 'Vestibulocochlear nerve (VIII)@r'], view: [-1, 0.15, 0.6] },
   { label: 'Spine', refs: ['Vertebral column.g', 'Intervertebral symphysis.g'], view: [-1, 0.05, 0.25] },
@@ -180,6 +181,8 @@ const ATRIA_OFF = ['Left atrium', 'Right atrium', 'Ascending aorta', 'Aortic arc
 const VALVES: View = [0.15, 1, -0.45];
 const HALF_OFF = ['Brain.g@l'];
 
+/** the solid parts of the kidney, taken away to show its collecting system */
+const KIDNEY_OFF = ['Kidney', 'Renal cortex', 'Renal columns', 'Renal pyramid', 'Renal papillae', 'Renal sinus'];
 export const TOPICS: QuizTopic[] = [
   {
     key: 'heart', label: 'Heart: chambers and valves', view: FRONT,
@@ -363,7 +366,10 @@ export const TOPICS: QuizTopic[] = [
     scene: ['Urinary system.g', 'Left renal artery', 'Right renal artery', 'Left renal vein', 'Right renal vein', 'Abdominal aorta', 'Inferior vena cava (abdominal part)', 'Suprarenal gland'],
     items: [
       { label: 'Kidney', refs: ['Kidney'], fact: 'Filters the blood and makes urine. Each one holds about a million nephrons, and it also sets blood pressure, osmolarity and pH and releases erythropoietin.' },
-      { label: 'Renal pelvis', refs: ['Renal pelvis'], fact: 'The funnel inside the kidney that gathers urine from the collecting ducts and passes it to the ureter.', hide: ['Kidney'], inside: true },
+      { label: 'Renal pelvis', refs: ['Renal pelvis'], fact: 'The funnel inside the kidney that gathers the urine from the calyces and passes it to the ureter.', hide: KIDNEY_OFF, inside: true },
+      { label: 'Renal cortex', refs: ['Renal cortex', 'Renal columns'], fact: 'The outer zone of the kidney. Every glomerulus is here, with the proximal and distal convoluted tubules: it is where the blood is filtered.', hide: ['Kidney'], inside: true },
+      { label: 'Renal medulla (pyramids)', refs: ['Renal pyramid'], fact: 'The inner zone, in cones. It holds the loops of Henle and the collecting ducts, in fluid that is saltier towards the tips: the gradient that concentrates the urine.', hide: ['Kidney', 'Renal cortex'], inside: true },
+      { label: 'Calyces', refs: ['Minor calyces', 'Major calyces'], fact: 'Cups that catch the urine as it drips from the tips of the cones, and the wider tubes they join into on the way to the funnel that leads out.', hide: KIDNEY_OFF, inside: true },
       { label: 'Ureter', refs: ['Ureter'], fact: 'The tube that carries urine from the kidney to the bladder, moved along by peristalsis.' },
       { label: 'Urinary bladder', refs: ['Urinary bladder'], fact: 'Stores urine. Its wall is the detrusor muscle, which contracts under parasympathetic control to empty it.' },
       { label: 'Urethra', refs: ['Urethra'], fact: 'The tube from the bladder to the outside. Its internal sphincter is smooth muscle (involuntary) and its external sphincter is skeletal muscle (voluntary).', view: [0.9, 0, 0.4] },

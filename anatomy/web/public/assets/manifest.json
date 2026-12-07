@@ -21349,8 +21349,8 @@
    "order": 7,
    "budget": 40000,
    "source": "VisceralSystem100.fbx",
-   "meshes": 11,
-   "tris": 28028,
+   "meshes": 41,
+   "tris": 223790,
    "bytes": 6990944,
    "excluded": [
     {
@@ -147392,66 +147392,70 @@
   "renal-pelvis-l": {
    "id": "renal-pelvis-l",
    "name": "Renal pelvis",
-   "source_name": "Renal pelvis.l",
+   "source_name": "Renal pelvis",
    "side": "l",
    "role": "organ",
    "system": "urinary",
    "parents": [
+    "Kidney",
     "Urinary system.g"
    ],
    "tissue": "mucosa",
    "tissues": [
     "mucosa"
    ],
-   "source_material": "Ductus",
+   "source_material": "kidney",
    "optional": false,
-   "tris_source": 1450,
-   "description": "The renal pelvis or pelvis of the kidney is the funnel-like dilated part of the ureter in the kidney. In humans, the renal pelvis is the point where the two or three major calyces join. It has a mucous membrane and is covered with transitional epithelium and an underlying lamina propria of loose-to-dense connective tissue. The renal pelvis functions as a funnel for urine flowing to the ureter. The renal pelvis is the location of several kinds of kidney cancer and is affected by infection in pyelonephritis. == Clinical significance == The renal pelvis is the location of several kinds of kidney cancer and is affected by infection in pyelonephritis. A large \"staghorn\" kidney stone may block all or part of the renal pelvis. The size of the renal pelvis plays a major role in the grading of hydronephrosis. Normally, the anteroposterior diameter of the renal pelvis is less than 4 mm in fetuses up to 32 weeks of gestational age and 7 mm afterwards. In adults, 13% of the normal population have a transverse pelvic diameter of over 10 mm. == Etymology and pronunciation == Like the bony pelvis, the renal pelvis () gets its English name via New Latin from the older Latin word pelvis, \"basin\", as in \"wash basin\". In both cases the name reflects the shape of the structure, and in the case of the renal pelvis, it also reflects the function. The name reflects that each renal pelvis collects urine from the calyces and funnels it into the ureter like a wash basin collects water and funnels it into a drain pipe. The renal pelvis is occasionally called the pyelum (from Greek \u03c0\u03cd\u03b5\u03bb\u03bf\u03c2 p\u00fdelos, \"trough\", \u2018anything hollow\u2019), and the combining form pyelo- denotes the renal pelvis (pyelo- is not to be confused with pyo-). The words infundibulum and choana are other words for funnel-shaped cavities (which medical English got from the Latin and Greek words for \"funnel\", respectively), and the renal pelvis is sometimes called the renal infundibulum. The form *renal choana is logical but is not used. https://en.wikipedia.org/wiki/Renal_pelvis",
+   "tris_source": 3616,
+   "tris": 3616,
+   "description": "The renal pelvis or pelvis of the kidney is the funnel-like dilated part of the ureter in the kidney. In humans, the renal pelvis is the point where the two or three major calyces join. It has a mucous membrane and is covered with transitional epithelium and an underlying lamina propria of loose-to-dense connective tissue. The renal pelvis functions as a funnel for urine flowing to the ureter. The renal pelvis is the location of several kinds of kidney cancer and is affected by infection in pyelonephritis. == Clinical significance == The renal pelvis is the location of several kinds of kidney cancer and is affected by infection in pyelonephritis. A large \"staghorn\" kidney stone may block all or part of the renal pelvis. The size of the renal pelvis plays a major role in the grading of hydronephrosis. Normally, the anteroposterior diameter of the renal pelvis is less than 4 mm in fetuses up to 32 weeks of gestational age and 7 mm afterwards. In adults, 13% of the normal population have a transverse pelvic diameter of over 10 mm. == Etymology and pronunciation == Like the bony pelvis, the renal pelvis () gets its English name via New Latin from the older Latin word pelvis, \"basin\", as in \"wash basin\". In both cases the name reflects the shape of the structure, and in the case of the renal pelvis, it also reflects the function. The name reflects that each renal pelvis collects urine from the calyces and funnels it into the ureter like a wash basin collects water and funnels it into a drain pipe. The renal pelvis is occasionally called the pyelum (from Greek \u03c0\u03cd\u03b5\u03bb\u03bf\u03c2 p\u00fdelos, \"trough\", \u2018anything hollow\u2019), and the combining form pyelo- denotes the renal pelvis (pyelo- is not to be confused with pyo-). The words infundibulum and choana are other words for funnel-shaped cavities (which medical English got from the Latin and Greek words for \"funnel\", respectively), and the renal pelvis is sometimes called the renal infundibulum. The form *renal choana is logical but is not used. https://en.wikipedia.org/wiki/Renal_pelvis From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
    "bbox": {
     "min": [
-     0.0362,
-     0.0073,
-     1.0729
+     0.0357,
+     0.0145,
+     1.0915
     ],
     "max": [
-     0.0794,
-     0.0298,
-     1.1473
+     0.0566,
+     0.0197,
+     1.1109
     ]
-   },
-   "tris": 1450
+   }
   },
   "renal-pelvis-r": {
    "id": "renal-pelvis-r",
    "name": "Renal pelvis",
-   "source_name": "Renal pelvis.r",
+   "source_name": "Renal pelvis",
    "side": "r",
    "role": "organ",
    "system": "urinary",
    "parents": [
+    "Kidney",
     "Urinary system.g"
    ],
    "tissue": "mucosa",
    "tissues": [
     "mucosa"
    ],
-   "source_material": "Ductus",
+   "source_material": "kidney",
    "optional": false,
-   "tris_source": 1262,
-   "description": "The renal pelvis or pelvis of the kidney is the funnel-like dilated part of the ureter in the kidney. In humans, the renal pelvis is the point where the two or three major calyces join. It has a mucous membrane and is covered with transitional epithelium and an underlying lamina propria of loose-to-dense connective tissue. The renal pelvis functions as a funnel for urine flowing to the ureter. The renal pelvis is the location of several kinds of kidney cancer and is affected by infection in pyelonephritis. == Clinical significance == The renal pelvis is the location of several kinds of kidney cancer and is affected by infection in pyelonephritis. A large \"staghorn\" kidney stone may block all or part of the renal pelvis. The size of the renal pelvis plays a major role in the grading of hydronephrosis. Normally, the anteroposterior diameter of the renal pelvis is less than 4 mm in fetuses up to 32 weeks of gestational age and 7 mm afterwards. In adults, 13% of the normal population have a transverse pelvic diameter of over 10 mm. == Etymology and pronunciation == Like the bony pelvis, the renal pelvis () gets its English name via New Latin from the older Latin word pelvis, \"basin\", as in \"wash basin\". In both cases the name reflects the shape of the structure, and in the case of the renal pelvis, it also reflects the function. The name reflects that each renal pelvis collects urine from the calyces and funnels it into the ureter like a wash basin collects water and funnels it into a drain pipe. The renal pelvis is occasionally called the pyelum (from Greek \u03c0\u03cd\u03b5\u03bb\u03bf\u03c2 p\u00fdelos, \"trough\", \u2018anything hollow\u2019), and the combining form pyelo- denotes the renal pelvis (pyelo- is not to be confused with pyo-). The words infundibulum and choana are other words for funnel-shaped cavities (which medical English got from the Latin and Greek words for \"funnel\", respectively), and the renal pelvis is sometimes called the renal infundibulum. The form *renal choana is logical but is not used. https://en.wikipedia.org/wiki/Renal_pelvis",
+   "tris_source": 2860,
+   "tris": 2860,
+   "description": "The renal pelvis or pelvis of the kidney is the funnel-like dilated part of the ureter in the kidney. In humans, the renal pelvis is the point where the two or three major calyces join. It has a mucous membrane and is covered with transitional epithelium and an underlying lamina propria of loose-to-dense connective tissue. The renal pelvis functions as a funnel for urine flowing to the ureter. The renal pelvis is the location of several kinds of kidney cancer and is affected by infection in pyelonephritis. == Clinical significance == The renal pelvis is the location of several kinds of kidney cancer and is affected by infection in pyelonephritis. A large \"staghorn\" kidney stone may block all or part of the renal pelvis. The size of the renal pelvis plays a major role in the grading of hydronephrosis. Normally, the anteroposterior diameter of the renal pelvis is less than 4 mm in fetuses up to 32 weeks of gestational age and 7 mm afterwards. In adults, 13% of the normal population have a transverse pelvic diameter of over 10 mm. == Etymology and pronunciation == Like the bony pelvis, the renal pelvis () gets its English name via New Latin from the older Latin word pelvis, \"basin\", as in \"wash basin\". In both cases the name reflects the shape of the structure, and in the case of the renal pelvis, it also reflects the function. The name reflects that each renal pelvis collects urine from the calyces and funnels it into the ureter like a wash basin collects water and funnels it into a drain pipe. The renal pelvis is occasionally called the pyelum (from Greek \u03c0\u03cd\u03b5\u03bb\u03bf\u03c2 p\u00fdelos, \"trough\", \u2018anything hollow\u2019), and the combining form pyelo- denotes the renal pelvis (pyelo- is not to be confused with pyo-). The words infundibulum and choana are other words for funnel-shaped cavities (which medical English got from the Latin and Greek words for \"funnel\", respectively), and the renal pelvis is sometimes called the renal infundibulum. The form *renal choana is logical but is not used. https://en.wikipedia.org/wiki/Renal_pelvis From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
    "bbox": {
     "min": [
-     -0.0728,
-     -0.0025,
-     1.0573
+     -0.0512,
+     0.0143,
+     1.0729
     ],
     "max": [
-     -0.0295,
-     0.0189,
-     1.1318
+     -0.0437,
+     0.0305,
+     1.0868
     ]
-   },
-   "tris": 1262
+   }
   },
   "ureter-l": {
    "id": "ureter-l",
@@ -147478,12 +147482,13 @@
      0.8732
     ],
     "max": [
-     0.0456,
+     0.0476,
      0.0356,
-     1.1105
+     1.0947
     ]
    },
-   "tris": 2880
+   "tris": 2880,
+   "file": "kidney.glb"
   },
   "ureter-r": {
    "id": "ureter-r",
@@ -147505,17 +147510,18 @@
    "description": "The ureters are tubes made of smooth muscle that propel urine from the kidneys to the urinary bladder. In a human adult, the ureters are usually 20\u201330 cm (8\u201312 in) long and around 3\u20134 mm (0.12\u20130.16 in) in diameter. The ureter is lined by urothelial cells, a type of transitional epithelium, and has an additional smooth muscle layer that assists with peristalsis in its lowest third. The ureters can be affected by a number of diseases, including urinary tract infections and kidney stone. Stenosis is when a ureter is narrowed, due to for example chronic inflammation. Congenital abnormalities that affect the ureters can include the development of two ureters on the same side or abnormally placed ureters. Additionally, reflux of urine from the bladder back up the ureters is a condition commonly seen in children. The ureters have been identified for at least two thousand years, with the word \"ureter\" stemming from the stem uro- relating to urinating and seen in written records since at least the time of Hippocrates. It is, however, only since the 1500s that the term \"ureter\" has been consistently used to refer to the modern structure, and only since the development of medical imaging in the 1900s that techniques such as X-ray, CT, and ultrasound have been able to view the ureters. The ureters are also seen from the inside using a flexible camera, called ureteroscopy, which was first described in 1964. == Structure == The ureters are tubular structures, approximately 20\u201330 cm (7.9\u201311.8 in) in adults, that pass from the pelvis of each kidney into the bladder. From the renal pelvis, they descend on top of the psoas major muscle to reach the brim of the pelvis. Here, they cross in front of the common iliac arteries. They then pass down along the sides of the pelvis and finally curve forward and enter the bladder from its left and right sides at the back of the bladder. The ureters are 1.5\u20136 mm (0.059\u20130.236 in) in diameter and surrounded by a layer of smooth muscle for 1\u20132 cm (0.39\u20130.79 in) near their ends just before they enter the bladder.The ureters enter the bladder from its back surface, traveling 1.5\u20132 cm (0.59\u20130.79 in) before opening into the bladder at an angle on its outer back surface at the slit-like ureteric orifices. This location is also called the vesicoureteric junction. In the contracted bladder, they are about 25 mm (1 in) apart and about the same distance from the internal urethral orifice; in the distended bladder, these measurements may be increased to about 50 mm (2 in).A number of structures pass by, above, and around the ureters on their path down from the kidneys to the bladder. In its upper part, the ureter travels on the psoas major muscle and sits just behind the peritoneum. As it passes down the muscle, it travels over the genitofemoral nerve. The inferior vena cava and the abdominal aorta sit to the midline of the right and left ureters, respectively. In the lower part of the abdomen, the right ureter sits behind the lower mesentery and the terminal ileum, and the left ureter sits behind the jejunum and the sigmoid colon. As the ureters enter the pelvis, they are surrounded by connective tissue, and travel backward and outward, passing in front of the internal iliac arteries and internal iliac veins. They then travel inward and forward, crossing the umbilical, inferior vesical, and middle rectal arteries. From here, in males, they cross under the vas deferens and in front of the seminal vesicles to enter the bladder near the trigone. In females, the ureters pass behind the ovaries and then travel in the lower midline section of the broad ligament of the uterus. For a short part, the uterine arteries travel on top for a short (2.5 cm (0.98 in)) period. They then pass by the cervix, traveling inward towards the bladder. === Blood and lymphatic supply === The arteries which supply the ureter vary along its course. The upper third of the ureter, closest to the kidney, is supplied by the renal arteries. The middle part of the ureter is supplied by the common iliac arteries, direct branches from the abdominal aorta, and gonadal arteries; the gonadal arteries being the testicular artery in men and the ovarian artery in women. The lower third of the ureter, closest to the bladder, is supplied by branches from the internal iliac arteries, mainly the superior and inferior vesical arteries. The arterial supply can be variable, with arteries that contribute include the middle rectal artery, branches directly from the aorta, and, in women, the uterine and vaginal arteries.The arteries that supply the ureters end in a network of vessels within the adventitia of the ureters. There are many connections (anastamoses) between the arteries of the ureter, particularly in the adventitia, which means damage to a single vessel does not compromise the blood supply of the ureter. Venous drainage mostly parallels that of the arterial supply; that is, it begins as a network of smaller veins in the adventitia; with the renal veins draining the upper ureters, and the vesicular and gonadal veins draining the lower ureters.Lymphatic drainage depends on the position of lymphatic vessels in the ureter. Lymph collects in submucosal, intramuscular and adventitial lymphatic vessels. Those vessels closer to the kidney drain into renal collecting vessels, and from here into the lateral aortic nodes near the gonadal vessels. The middle part of the ureter drains into the right paracaval and interaortocaval nodes on the right, and the left paraaortic nodes on the left. In the lower ureter, lymph may drain into the common iliac lymph nodes, or lower down in the pelvis to the common, external, or internal iliac lymph nodes. === Nerve supply === The ureters are richly supplied by nerves that form a network (plexus) of nerves, the ureteric plexus that lies in the adventitia of the ureters. This plexus is formed from a number of nerve roots directly (T9-12, L1, and S2-4), as well as branches from other nerve plexuses and nerves; specifically, the upper third of the ureter receives nerve branches from the renal plexus and aortic plexus, the middle part receives branches from the upper hypogastric plexus and nerve, and the lower ureter receives branches from the lower hypogastric plexus and nerve. The plexus is in the adventitia. These nerves travel in individual bundles and along small blood vessels to form the ureteric plexus. Sensation supplied is sparse close to the kidneys and increases closer to the bladder.Sensation to the ureters is provided by nerves that come from T11 - L2 segments of the spinal cord. When pain is caused, for example by spasm of the ureters or by a stone, the pain may be referred to the dermatomes of T11 - L2, namely the back and sides of the abdomen, the scrotum (males) or labia majora (females) and upper part of the front of the thigh. === Microanatomy === The ureter is lined by urothelium, a type of transitional epithelium that is capable of responding to stretches in the ureters. The transitional epithelium may appear as a layer of column-shaped cells when relaxed, and of flatter cells when distended. Below the epithelium sits the lamina propria. The lamina propria is made up of loose connective tissue with many elastic fibers interspersed with blood vessels, veins and lymphatics. The ureter is surrounded by two muscular layers, an inner longitudinal layer of muscle, and an outer circular or spiral layer of muscle. The lower third of the ureter has a third muscular layer. Beyond these layers sits an adventitia containing blood vessels, lymphatic vessels, and veins. === Development === The ureters develop from the ureteric buds, which are outpouchings from the mesonephric duct. This is a duct, derived from mesoderm, found in the early embryo. Over time, the buds elongate, moving into surrounding mesodermal tissue, dilate, and divide into left and right ureters. Eventually, successive divisions from these buds form not only the ureters, but also the pelvis, major and minor calyces, and collecting ducts of the kidneys.The mesonephric duct is connected with the cloaca, which over the course of development splits into a urogenital sinus and the anorectal canal. The urinary bladder forms from the urogenital sinus. Over time, as the bladder enlarges, it absorbs the surrounding parts of the primitive ureters. Finally, the entry points of the ureters into the bladder move upwards, owing to the upward migration of the kidneys in the developing embryo. == Function == The ureters are a component of the urinary system. Urine, produced by the kidneys, travels along the ureters to the bladder. It does this through regular contractions called peristalsis. == Clinical significance == === Ureteral stones === A kidney stone can move from the kidney and become lodged inside the ureter, which can block the flow of urine, as well as cause a sharp cramp in the back, side, or lower abdomen. Pain often comes in waves lasting up to two hours, then subsides, called renal colic. The affected kidney could then develop hydronephrosis, should a part of the kidney become swollen due to blocked flow of urine. It is classically described that there are three sites in the ureter where a kidney stone will commonly become stuck: where the ureter meets the renal pelvis; where the iliac blood vessels cross the ureters; and where the ureters enter the urinary bladder, however a retrospective case study, which is a primary source, of where stones lodged based on medical imaging did not show many stones at the place where the iliac blood vessels cross.Most stones are compounds containing calcium such as calcium oxalate and calcium phosphate. The first recommended investigation is a CT scan of the abdomen because it can detect almost all stones. Management includes analgesia, often with nonsteroidal antiinflammatories. Small stones (< 4mm) may pass themselves; larger stones may require lithotripsy, and those with complications such as hydronephrosis or infection may require surgery to remove. === Reflux === Vesicoureteral reflux refers to the reflux of fluid from the bladder into the ureters. This condition can be associated with urinary tract infections, particularly in children, and is present in up to 28\u201336% of children to some degree. A number of forms of medical imaging are available for diagnosis of the condition, with modalities including doppler urinary tract ultrasound, MAG 3 nuclear medicine scaning, and a micturition urethrocystogram. Factors that affect which of these are selected depends if a child is able to receive a urinary catheter, and whether a child is toilet trained. Whether these investigations are performed at the first time a child has an illness, or later and depending on other factors (such as if the causal bacteria is E. coli) differ between US, EU and UK guidelines.Management is also variable, with differences between international guidelines on issues such as whether prophylactic antibiotics should be used, and whether surgery is recommended. One reason is most instances of vesicoureteral reflux improve by themselves. If surgery is considered, it generally involves reattaching the ureters to a different spot on the bladder, and extending the part of the ureter that it is within the wall of the bladder, with the most common surgical option being Cohen's cross-trigonal reimplantation. === Anatomical and surgical abnormalities === Blockage, or obstruction of the ureter can occur, as a result of narrowing within the ureter, or compression or fibrosis of structures around the ureter. Narrowing can result of ureteric stones, masses associated with cancer, and other lesions such as endometriosis tuberculosis and schistosomiasis. Things outside the ureters such as constipation and retroperitoneal fibrosis can also compress them. Some congenital abnormalities can also result in narrowing or the ureters. Congenital disorders of the ureter and urinary tract affect 10% of infants. These include partial or total duplication of the ureter (a duplex ureter), or the formation of a second irregularly placed (ectopic) ureter; or where the junction with the bladder is malformed or a ureterocoele develops (usually in that location). If the ureters have been resited as a result of surgery, for example due to a kidney transplant or due to past surgery for vesicoureteric reflux, that site may also become narrowed.A narrowed ureter may lead to ureteric enlargement (dilation) and cause swelling of the kidneys (hydronephrosis). Associated symptoms may include recurrent infections, pain or blood in the urine; and when tested, kidney function might be seen to decrease. These are considered situations when surgery is needed. Medical imaging, including urinary tract ultrasound, CT or nuclear medicine imaging is conducted to investigate many causes. This may involve reinserting the ureters into a new place on the bladder (reimplantion), or widening of the ureter. A ureteric stent may be inserted to relieve an obstruction. If the cause cannot be removed, a nephrostomy may be required, which is the insertion of a tube connected to the renal pelvis which directly drains urine into a stoma bag. === Cancer === Cancer of the ureters is known as ureteral cancer. It is usually due to cancer of the urothelium, the cells that line the surface of the ureters. Urothelial cancer is more common after the age of 40, and more common in men than women; other risk factors include smoking and exposure to dyes such as aromatic amines and aldehydes. When cancer is present, the most common symptom in an affected person is blood in the urine; it may not cause symptoms, and a physical medical examination may be otherwise normal, except in late disease. Ureteral cancer is most often due to cancer of the cells lining the ureter, called transitional cell carcinoma, although it can more rarely occur as a squamous cell carcinoma if the type of cells lining the urethra have changed due to chronic inflammation, such as due to stones or schistosomiasis.Investigations performed usually include collecting a sample of urine for an inspection for malignant cells under a microscope, called cytology, as well as medical imaging by a CT urogram or ultrasound. If a concerning lesion is seen, a flexible camera may be inserted into the ureters, called ureteroscopy, in order to view the lesion and take a biopsy, and a CT scan will be performed of other body parts (a CT scan of the chest, abdomen and pelvis) to look for additional metastatic lesions. After the cancer is staged, treatment may involve open surgery to remove the affected ureter and kidney if it is involved; or, if the lesion is small, it may be removed via ureteroscopy. Prognosis can vary markedly depending on the tumour grade, with a worse prognosis associated with an ulcerating lesion. === Injury === Injuries to the ureter can occur after penetrating abdominal injuries, and injuries at high speeds followed by an abrupt stop (such as a high speed car accident). The ureter can be injured during surgery to nearby structures. It is injured in 2 per 10,000 cases of vaginal hysterectomies and 13 per 10,000 cases of abdominal hysterectomies, usually near the suspensory ligament of the ovary or near the cardinal ligament, where the ureter runs close to the blood vessels of the uterus. === Imaging === Several forms of medical imaging exist that are used to view the ureters and urinary tract. Ultrasound may be able to show evidence of blockage because of hydronephrosis of the kidneys and renal pelvis. CT scans, including ones where contrast media is injected intravenously to better show the ureters, and with contrast to better show lesions, and to differentiate benign from malignant lesions. Dye may also be injected directly into the ureters or renal tract; an antegrade pyelogram is when contrast is injected directly into the renal pelvis, and a retrograde pyelogram is where dye is injected into the urinary tract via a catheter, and flows backwards into the ureters. More invasive forms of imaging include ureteroscopy, which is the insertion of a flexible endoscope into the urinary tract to view the ureters. Ureteroscopy is most commonly used for medium to large-sized stones when less invasive methods of removal are not able to be used. == Other animals == All vertebrates have two kidneys located behind the abdomen that produce urine, and have a way of excreting it, so that waste products within the urine can be removed from the body. The structure specifically called the ureter is present in amniotes, meaning mammals, birds and reptiles. These animals possess an adult kidney derived from the metanephros. The duct that connects the kidney to excrete urine in these animals is the ureter. It connects to the urinary bladder, from whence urine leaves via the urethra. == History == The word \"ureter\" comes from the Ancient Greek stem \"uro\" relating to urination, and the first use of the word is seen during the era of Hippocrates to refer to the urethra. The anatomical structure of the ureter was noted by 40 AD. However, the terms \"ureter\" and \"urethra\" were variably used to refer to each other thereafter for more than a millennium. It was only in the 1550s that anatomists such as Bartolomeo Eustacchio and Jacques Dubois began to use the terms to specifically and consistently refer to what is in modern English called the ureter and the urethra. Following this, in the 19th and 20th centuries multiple terms relating to the structures such as ureteritis and ureterography, were coined.Kidney stones have been identified and recorded about as long as written historical records exist. The urinary tract including the ureters, as well as their function to drain urine from the kidneys, has been described by Galen in the second century AD.The first to examine the ureter through an internal approach, called ureteroscopy, rather than surgery was Hampton Young in 1929. This was improved on by VF Marshall who is the first published use of a flexible endoscope based on fiber optics, which occurred in 1964. The insertion of a drainage tube into the renal pelvis, bypassing the ureters and urinary tract, called nephrostomy, was first described in 1941. Such an approach differed greatly from the open surgical approaches within the urinary system employed during the preceding two millennia.The first radiological imaging of the ureters first occurred via X-rays, although this was made more difficult by the thick abdomen, which the low power of the original X-rays was not able to penetrate enough to produce clear images. More useful images were able to be produced when Edwin Hurry Fenwick in 1908 pioneered the use of tubes covered in radioopaque material visible to X-rays inserted into the ureters, and in the early 20th century when contrasts were injected externally into the urinary tract (retrograde pyelograms). Unfortunately, much of the earlier retrograde pyelograms were complicated by significant damage to the kidneys as a result of contrast based on silver or sodium iodide. Hryntshalk in 1929 pioneered the development of the intravenous urogram, in which contrast is injected into a vein and highlights the kidney and, when excreted, the urinary tract. Things improved with the development by Moses Swick and Leopold Lichtwitz in the late 1920s of relatively nontoxic contrast media, with controversy surrounding publication as to who was the primary discoverer. Side-effects associated with imaging improved even more when Tosten Almen published a ground-breaking thesis in 1969 based on the less toxic low-osmolar contrast media, developed based on swimming experiences in lakes with different salinity. == References == https://en.wikipedia.org/wiki/Ureter",
    "bbox": {
     "min": [
-     -0.0408,
+     -0.0536,
      -0.0205,
-     0.8701
+     0.87
     ],
     "max": [
      -0.01,
-     0.0298,
-     1.0923
+     0.035,
+     1.0757
     ]
    },
-   "tris": 3168
+   "tris": 3168,
+   "file": "kidney.glb"
   },
   "thyroid-gland": {
    "id": "thyroid-gland",
@@ -155348,7 +155354,7 @@
   "kidney-l": {
    "id": "kidney-l",
    "name": "Kidney",
-   "source_name": "Kidney.l (in-house)",
+   "source_name": "Kidney",
    "side": "l",
    "role": "organ",
    "system": "urinary",
@@ -155359,29 +155365,29 @@
    "tissues": [
     "kidney"
    ],
-   "source_material": "in-house",
+   "source_material": "kidney",
    "optional": false,
-   "tris_source": 2376,
-   "description": "The kidneys are two bean-shaped organs on either side of the spine, behind the peritoneum. Each is about 11 cm long. They filter the blood, remove waste as urine and regulate water, salts and blood pressure. This mesh is an in-house model fitted around the renal pelvis and calyces.",
+   "tris_source": 11222,
+   "tris": 11222,
+   "description": "The kidneys are two bean-shaped organs on either side of the spine, behind the peritoneum. Each is about 11 cm long. They filter the blood, remove waste as urine and regulate water, salts and blood pressure. This mesh is an in-house model fitted around the renal pelvis and calyces. What is seen from outside is its fibrous capsule; take it away, or cut the kidney, to see the cortex, the pyramids of the medulla and the calyces. What is seen from outside is its fibrous capsule; take it away, or cut the kidney, to see the cortex, the pyramids of the medulla and the calyces. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
    "bbox": {
     "min": [
-     0.0402,
-     -0.0017,
-     1.0599
+     0.0318,
+     -0.0045,
+     1.0557
     ],
     "max": [
-     0.0904,
-     0.0388,
-     1.1623
+     0.0976,
+     0.0397,
+     1.1663
     ]
-   },
-   "tris": 2376,
-   "inhouse": true
+   }
   },
   "kidney-r": {
    "id": "kidney-r",
    "name": "Kidney",
-   "source_name": "Kidney.r (in-house)",
+   "source_name": "Kidney",
    "side": "r",
    "role": "organ",
    "system": "urinary",
@@ -155392,24 +155398,24 @@
    "tissues": [
     "kidney"
    ],
-   "source_material": "in-house",
+   "source_material": "kidney",
    "optional": false,
-   "tris_source": 2376,
-   "description": "The kidneys are two bean-shaped organs on either side of the spine, behind the peritoneum. Each is about 11 cm long. They filter the blood, remove waste as urine and regulate water, salts and blood pressure. This mesh is an in-house model fitted around the renal pelvis and calyces.",
+   "tris_source": 9500,
+   "tris": 9500,
+   "description": "The kidneys are two bean-shaped organs on either side of the spine, behind the peritoneum. Each is about 11 cm long. They filter the blood, remove waste as urine and regulate water, salts and blood pressure. This mesh is an in-house model fitted around the renal pelvis and calyces. What is seen from outside is its fibrous capsule; take it away, or cut the kidney, to see the cortex, the pyramids of the medulla and the calyces. What is seen from outside is its fibrous capsule; take it away, or cut the kidney, to see the cortex, the pyramids of the medulla and the calyces. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
    "bbox": {
     "min": [
-     -0.0838,
-     -0.0115,
-     1.0443
+     -0.0827,
+     -0.0223,
+     1.0434
     ],
     "max": [
-     -0.0335,
-     0.0279,
-     1.1468
+     -0.0395,
+     0.0308,
+     1.1563
     ]
-   },
-   "tris": 2376,
-   "inhouse": true
+   }
   },
   "cochlea-r": {
    "id": "cochlea-r",
@@ -159019,6 +159025,1195 @@
      1.2973
     ]
    }
+  },
+  "renal-cortex-l": {
+   "id": "renal-cortex-l",
+   "name": "Renal cortex",
+   "source_name": "Renal cortex",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "kidney",
+   "tissues": [
+    "kidney"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 16088,
+   "tris": 16088,
+   "description": "The outer zone of the kidney, about a centimetre thick. It holds every renal corpuscle (the glomerulus and its capsule, where the blood is filtered) and the proximal and distal convoluted tubules, which is why it looks granular. It receives about nine tenths of the blood that flows through the kidney. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "color": [
+    0.56,
+    0.27,
+    0.2
+   ],
+   "bbox": {
+    "min": [
+     0.0325,
+     -0.0044,
+     1.0563
+    ],
+    "max": [
+     0.0974,
+     0.0395,
+     1.1657
+    ]
+   }
+  },
+  "renal-columns-l": {
+   "id": "renal-columns-l",
+   "name": "Renal columns",
+   "source_name": "Renal columns",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "kidney",
+   "tissues": [
+    "kidney"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 26909,
+   "tris": 26909,
+   "description": "Cortex that runs inward between the pyramids. The interlobar arteries and veins travel in the columns on their way between the hilum and the cortex. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "color": [
+    0.6,
+    0.31,
+    0.23
+   ],
+   "bbox": {
+    "min": [
+     0.0418,
+     0.0045,
+     1.0647
+    ],
+    "max": [
+     0.0885,
+     0.031,
+     1.1557
+    ]
+   }
+  },
+  "renal-papillae-l": {
+   "id": "renal-papillae-l",
+   "name": "Renal papillae",
+   "source_name": "Renal papillae",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 1206,
+   "tris": 1206,
+   "description": "The tip of each pyramid, where the collecting ducts open and the finished urine drips into a minor calyx. Nothing is added to or taken from the urine after this point. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "color": [
+    0.78,
+    0.52,
+    0.44
+   ],
+   "bbox": {
+    "min": [
+     0.0551,
+     0.0104,
+     1.0811
+    ],
+    "max": [
+     0.0731,
+     0.0224,
+     1.1367
+    ]
+   }
+  },
+  "renal-sinus-l": {
+   "id": "renal-sinus-l",
+   "name": "Renal sinus",
+   "source_name": "Renal sinus",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "fascia",
+   "tissues": [
+    "fascia"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 4421,
+   "tris": 4421,
+   "description": "The hollow in the medial side of the kidney, entered at the hilum. It holds the renal pelvis and calyces, the branches of the renal artery and vein, nerves and lymph vessels, packed in fat. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "color": [
+    0.86,
+    0.72,
+    0.36
+   ],
+   "bbox": {
+    "min": [
+     0.0416,
+     0.0052,
+     1.086
+    ],
+    "max": [
+     0.062,
+     0.0279,
+     1.1269
+    ]
+   }
+  },
+  "minor-calyces-l": {
+   "id": "minor-calyces-l",
+   "name": "Minor calyces",
+   "source_name": "Minor calyces",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 8885,
+   "tris": 8885,
+   "description": "Cups that each fit over one or two papillae and catch the urine as it leaves the collecting ducts. Their walls have smooth muscle and squeeze the urine onward. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "bbox": {
+    "min": [
+     0.0557,
+     0.0115,
+     1.084
+    ],
+    "max": [
+     0.0721,
+     0.0233,
+     1.1368
+    ]
+   }
+  },
+  "major-calyces-l": {
+   "id": "major-calyces-l",
+   "name": "Major calyces",
+   "source_name": "Major calyces",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 5257,
+   "tris": 5257,
+   "description": "Two or three wider tubes, each formed where several minor calyces join. They empty into the renal pelvis. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "bbox": {
+    "min": [
+     0.0506,
+     0.0132,
+     1.0889
+    ],
+    "max": [
+     0.0662,
+     0.0204,
+     1.1297
+    ]
+   }
+  },
+  "renal-cortex-r": {
+   "id": "renal-cortex-r",
+   "name": "Renal cortex",
+   "source_name": "Renal cortex",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "kidney",
+   "tissues": [
+    "kidney"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 15770,
+   "tris": 15770,
+   "description": "The outer zone of the kidney, about a centimetre thick. It holds every renal corpuscle (the glomerulus and its capsule, where the blood is filtered) and the proximal and distal convoluted tubules, which is why it looks granular. It receives about nine tenths of the blood that flows through the kidney. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "color": [
+    0.56,
+    0.27,
+    0.2
+   ],
+   "bbox": {
+    "min": [
+     -0.0826,
+     -0.0222,
+     1.0435
+    ],
+    "max": [
+     -0.0396,
+     0.0307,
+     1.1562
+    ]
+   }
+  },
+  "renal-columns-r": {
+   "id": "renal-columns-r",
+   "name": "Renal columns",
+   "source_name": "Renal columns",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "kidney",
+   "tissues": [
+    "kidney"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 25727,
+   "tris": 25727,
+   "description": "Cortex that runs inward between the pyramids. The interlobar arteries and veins travel in the columns on their way between the hilum and the cortex. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "color": [
+    0.6,
+    0.31,
+    0.23
+   ],
+   "bbox": {
+    "min": [
+     -0.0743,
+     -0.0134,
+     1.0522
+    ],
+    "max": [
+     -0.0462,
+     0.0248,
+     1.145
+    ]
+   }
+  },
+  "renal-papillae-r": {
+   "id": "renal-papillae-r",
+   "name": "Renal papillae",
+   "source_name": "Renal papillae",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 1798,
+   "tris": 1798,
+   "description": "The tip of each pyramid, where the collecting ducts open and the finished urine drips into a minor calyx. Nothing is added to or taken from the urine after this point. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "color": [
+    0.78,
+    0.52,
+    0.44
+   ],
+   "bbox": {
+    "min": [
+     -0.0616,
+     -0.0005,
+     1.0691
+    ],
+    "max": [
+     -0.0479,
+     0.018,
+     1.1273
+    ]
+   }
+  },
+  "renal-sinus-r": {
+   "id": "renal-sinus-r",
+   "name": "Renal sinus",
+   "source_name": "Renal sinus",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "fascia",
+   "tissues": [
+    "fascia"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 5897,
+   "tris": 5897,
+   "description": "The hollow in the medial side of the kidney, entered at the hilum. It holds the renal pelvis and calyces, the branches of the renal artery and vein, nerves and lymph vessels, packed in fat. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "color": [
+    0.86,
+    0.72,
+    0.36
+   ],
+   "bbox": {
+    "min": [
+     -0.0575,
+     0.0021,
+     1.0678
+    ],
+    "max": [
+     -0.041,
+     0.0291,
+     1.1239
+    ]
+   }
+  },
+  "minor-calyces-r": {
+   "id": "minor-calyces-r",
+   "name": "Minor calyces",
+   "source_name": "Minor calyces",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 8868,
+   "tris": 8868,
+   "description": "Cups that each fit over one or two papillae and catch the urine as it leaves the collecting ducts. Their walls have smooth muscle and squeeze the urine onward. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "bbox": {
+    "min": [
+     -0.0615,
+     -0.0002,
+     1.0688
+    ],
+    "max": [
+     -0.0474,
+     0.0193,
+     1.1264
+    ]
+   }
+  },
+  "major-calyces-r": {
+   "id": "major-calyces-r",
+   "name": "Major calyces",
+   "source_name": "Major calyces",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "mucosa",
+   "tissues": [
+    "mucosa"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 6220,
+   "tris": 6220,
+   "description": "Two or three wider tubes, each formed where several minor calyces join. They empty into the renal pelvis. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "bbox": {
+    "min": [
+     -0.0545,
+     0.0039,
+     1.0715
+    ],
+    "max": [
+     -0.0438,
+     0.0234,
+     1.117
+    ]
+   }
+  },
+  "renal-pyramid-l-1": {
+   "id": "renal-pyramid-l-1",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 4658,
+   "tris": 4658,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    0.589,
+    -0.781,
+    0.206
+   ],
+   "bbox": {
+    "min": [
+     0.0394,
+     0.0091,
+     1.1251
+    ],
+    "max": [
+     0.0723,
+     0.0315,
+     1.159
+    ]
+   }
+  },
+  "renal-pyramid-l-2": {
+   "id": "renal-pyramid-l-2",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 2390,
+   "tris": 2390,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    -0.517,
+    -0.821,
+    -0.242
+   ],
+   "bbox": {
+    "min": [
+     0.0579,
+     0.0049,
+     1.1262
+    ],
+    "max": [
+     0.0819,
+     0.0271,
+     1.1549
+    ]
+   }
+  },
+  "renal-pyramid-l-3": {
+   "id": "renal-pyramid-l-3",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 1388,
+   "tris": 1388,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    -0.963,
+    -0.23,
+    -0.137
+   ],
+   "bbox": {
+    "min": [
+     0.0705,
+     0.0098,
+     1.128
+    ],
+    "max": [
+     0.0895,
+     0.0195,
+     1.1405
+    ]
+   }
+  },
+  "renal-pyramid-l-4": {
+   "id": "renal-pyramid-l-4",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 1934,
+   "tris": 1934,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    -0.449,
+    0.246,
+    0.859
+   ],
+   "bbox": {
+    "min": [
+     0.0599,
+     0.0183,
+     1.1195
+    ],
+    "max": [
+     0.0854,
+     0.033,
+     1.1349
+    ]
+   }
+  },
+  "renal-pyramid-l-5": {
+   "id": "renal-pyramid-l-5",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 3154,
+   "tris": 3154,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    -0.782,
+    -0.467,
+    -0.413
+   ],
+   "bbox": {
+    "min": [
+     0.0606,
+     0.003,
+     1.1045
+    ],
+    "max": [
+     0.0894,
+     0.0174,
+     1.1245
+    ]
+   }
+  },
+  "renal-pyramid-l-6": {
+   "id": "renal-pyramid-l-6",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 3290,
+   "tris": 3290,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    -0.89,
+    0.127,
+    0.438
+   ],
+   "bbox": {
+    "min": [
+     0.058,
+     0.0075,
+     1.0973
+    ],
+    "max": [
+     0.0841,
+     0.0325,
+     1.1132
+    ]
+   }
+  },
+  "renal-pyramid-l-7": {
+   "id": "renal-pyramid-l-7",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 2344,
+   "tris": 2344,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    -0.886,
+    0.146,
+    -0.441
+   ],
+   "bbox": {
+    "min": [
+     0.0574,
+     0.0064,
+     1.0756
+    ],
+    "max": [
+     0.082,
+     0.0189,
+     1.0988
+    ]
+   }
+  },
+  "renal-pyramid-l-8": {
+   "id": "renal-pyramid-l-8",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 2306,
+   "tris": 2306,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    -0.68,
+    0.315,
+    0.663
+   ],
+   "bbox": {
+    "min": [
+     0.0551,
+     0.0187,
+     1.0747
+    ],
+    "max": [
+     0.0783,
+     0.0296,
+     1.0959
+    ]
+   }
+  },
+  "renal-pyramid-l-9": {
+   "id": "renal-pyramid-l-9",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "l",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 2382,
+   "tris": 2382,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    0.596,
+    0.8,
+    0.066
+   ],
+   "bbox": {
+    "min": [
+     0.0412,
+     0.0095,
+     1.0633
+    ],
+    "max": [
+     0.0643,
+     0.027,
+     1.0892
+    ]
+   }
+  },
+  "renal-pyramid-r-1": {
+   "id": "renal-pyramid-r-1",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 5098,
+   "tris": 5098,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    0.066,
+    -0.786,
+    0.614
+   ],
+   "bbox": {
+    "min": [
+     -0.0711,
+     0.0028,
+     1.1138
+    ],
+    "max": [
+     -0.0459,
+     0.0229,
+     1.1498
+    ]
+   }
+  },
+  "renal-pyramid-r-2": {
+   "id": "renal-pyramid-r-2",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 1320,
+   "tris": 1320,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    -0.14,
+    -0.841,
+    -0.523
+   ],
+   "bbox": {
+    "min": [
+     -0.0692,
+     -0.0064,
+     1.1256
+    ],
+    "max": [
+     -0.0489,
+     0.006,
+     1.1392
+    ]
+   }
+  },
+  "renal-pyramid-r-3": {
+   "id": "renal-pyramid-r-3",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 1536,
+   "tris": 1536,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    -0.092,
+    -0.396,
+    -0.914
+   ],
+   "bbox": {
+    "min": [
+     -0.0636,
+     -0.0124,
+     1.1137
+    ],
+    "max": [
+     -0.0457,
+     0.004,
+     1.1274
+    ]
+   }
+  },
+  "renal-pyramid-r-4": {
+   "id": "renal-pyramid-r-4",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 2754,
+   "tris": 2754,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    0.841,
+    0.137,
+    -0.524
+   ],
+   "bbox": {
+    "min": [
+     -0.0763,
+     -0.0136,
+     1.1065
+    ],
+    "max": [
+     -0.0578,
+     0.0072,
+     1.1263
+    ]
+   }
+  },
+  "renal-pyramid-r-5": {
+   "id": "renal-pyramid-r-5",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 1284,
+   "tris": 1284,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    0.522,
+    0.218,
+    -0.825
+   ],
+   "bbox": {
+    "min": [
+     -0.0657,
+     -0.0154,
+     1.1002
+    ],
+    "max": [
+     -0.0477,
+     0.0031,
+     1.1091
+    ]
+   }
+  },
+  "renal-pyramid-r-6": {
+   "id": "renal-pyramid-r-6",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 4254,
+   "tris": 4254,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    0.909,
+    0.034,
+    -0.416
+   ],
+   "bbox": {
+    "min": [
+     -0.0725,
+     -0.0088,
+     1.091
+    ],
+    "max": [
+     -0.0503,
+     0.0237,
+     1.1109
+    ]
+   }
+  },
+  "renal-pyramid-r-7": {
+   "id": "renal-pyramid-r-7",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 3186,
+   "tris": 3186,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    0.448,
+    -0.424,
+    -0.787
+   ],
+   "bbox": {
+    "min": [
+     -0.0691,
+     -0.0141,
+     1.0787
+    ],
+    "max": [
+     -0.0527,
+     0.0072,
+     1.0947
+    ]
+   }
+  },
+  "renal-pyramid-r-8": {
+   "id": "renal-pyramid-r-8",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 2660,
+   "tris": 2660,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    0.745,
+    0.032,
+    0.666
+   ],
+   "bbox": {
+    "min": [
+     -0.0688,
+     0.0029,
+     1.0709
+    ],
+    "max": [
+     -0.0518,
+     0.025,
+     1.087
+    ]
+   }
+  },
+  "renal-pyramid-r-9": {
+   "id": "renal-pyramid-r-9",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 1680,
+   "tris": 1680,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    0.594,
+    0.308,
+    -0.743
+   ],
+   "bbox": {
+    "min": [
+     -0.0702,
+     -0.0069,
+     1.0579
+    ],
+    "max": [
+     -0.0554,
+     0.0092,
+     1.0765
+    ]
+   }
+  },
+  "renal-pyramid-r-10": {
+   "id": "renal-pyramid-r-10",
+   "name": "Renal pyramid",
+   "source_name": "Renal pyramid",
+   "side": "r",
+   "role": "organ",
+   "system": "urinary",
+   "parents": [
+    "Kidney",
+    "Urinary system.g"
+   ],
+   "tissue": "medulla",
+   "tissues": [
+    "medulla"
+   ],
+   "source_material": "kidney",
+   "optional": false,
+   "tris_source": 1624,
+   "tris": 1624,
+   "description": "One of the cones of the medulla of the kidney (there are eight to eighteen), its base on the cortex and its tip, the papilla, in a calyx. It is striped because it is made of straight tubes: the loops of Henle, the collecting ducts and the vasa recta. The fluid between those tubes is salty, more so towards the tip (up to about 1200 mOsm/L): that gradient, built by the loops of Henle, is what lets the collecting ducts draw water out and concentrate the urine. From a scan: the kidney of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "file": "kidney.glb",
+   "axis": [
+    0.414,
+    0.907,
+    -0.076
+   ],
+   "bbox": {
+    "min": [
+     -0.0674,
+     0.0059,
+     1.049
+    ],
+    "max": [
+     -0.0522,
+     0.0227,
+     1.0709
+    ]
+   }
   }
  },
  "generated": "2026-11-30T23:51:25Z",
@@ -159544,6 +160739,27 @@
    "coat_rough": 0.5,
    "bump": 0.1,
    "cavity": 0.2
+  },
+  "medulla": {
+   "color": [
+    0.45,
+    0.14,
+    0.13
+   ],
+   "roughness": 0.5,
+   "sss": 0.5,
+   "sss_color": [
+    0.8,
+    0.2,
+    0.15
+   ],
+   "specular": 0.45,
+   "sheen": 0.1,
+   "clearcoat": 0.2,
+   "coat_rough": 0.4,
+   "bump": 0.5,
+   "cavity": 0.4,
+   "fibrous": 1.0
   }
  },
  "attribution": [
@@ -159556,7 +160772,7 @@
  "inhouse": {
   "file": "inhouse.glb",
   "license": "CC0-1.0 (kidneys, female reproductive organs and mammary glands); CC BY 4.0 (inner ear, adapted from Wimmer et al. 2019, doi:10.5281/zenodo.3355272); CC BY-SA 4.0 (white matter, derived from the cortex)",
-  "organs": 15,
+  "organs": 13,
   "bytes": 997264,
   "note": "in-house replacements for meshes excluded for licence reasons (pipeline/build_inhouse.py)"
  },
@@ -159578,6 +160794,7 @@
   "parts": "female.glb"
  },
  "files": [
-  "heart.glb"
+  "heart.glb",
+  "kidney.glb"
  ]
 }

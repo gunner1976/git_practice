@@ -205,7 +205,7 @@ function prepareGeometry(geom: THREE.BufferGeometry, world: THREE.Matrix4, cls: 
   const flatAO = cls === 'skin' || cls === 'skin_in' || cls === 'hair';     // skin patches were baked one by one: their rims would show as dark seams
   const model = fib ? fibreModels?.get(`${organ.name}|${organ.side ?? ''}`) : undefined;
   let axis = new THREE.Vector3(0, 1, 0);
-  if (fib && !model) axis = principalAxis(pos, world);
+  if (fib && !model) axis = organ.axis ? new THREE.Vector3(...organ.axis).normalize() : principalAxis(pos, world);
   const p = new THREE.Vector3(), f = new THREE.Vector3(), line = new THREE.Vector3();
   let conv: THREE.Vector3 | null = null, k = 0, sign = 1;
   if (model) {

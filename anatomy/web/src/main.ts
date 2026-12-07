@@ -546,7 +546,7 @@ function openMicro(key: string, part?: string) {
   const l = part ? meshes.filter((m) => m.userData.organ.name === part) : [];
   setSheet(l.length || labelsOn ? 'peek' : 'open');
   const opening = s.first ? meshes.filter((m) => m.userData.organ.name === s.first) : [];
-  frameMeshes(opening.length ? opening : meshes, s.view, opening.length ? 0.9 : 1.02);
+  frameMeshes(opening.length ? opening : meshes, s.view, opening.length ? 0.9 * (s.wide ?? 1) : 1.02);
   if (l.length) { select(l[0], l[0].userData.label, l); frameMeshes(l, s.view, -1); }
 }
 
@@ -1198,7 +1198,7 @@ async function boot() {
   renderOrgans();
   $('micro').innerHTML = MICRO.map((m) => `<button data-key="${m.key}">${esc(m.title)}<small>cells</small></button>`).join('');
   for (const b of $('micro').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => openMicro(b.dataset.key!);
-  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>Kidneys and white matter · in-house models' : ''}${manifest.female?.parts ? '<br>Female pelvis, pelvic organs and breast · Visible Human Female, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body<br>Skin · MakeHuman · CC0' : ''}${manifest.files?.some((f) => f.startsWith('heart')) ? '<br>Heart (chambers, septum, valves, papillary muscles) · Visible Human Male, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body. Its chordae tendineae and conducting system are modelled on it to published sizes' : ''}<br>Under the microscope · in-house models built to published measurements, not taken from a scan (sizes and sources in the README)<br>Derived assets ${manifest.license}. Code MIT.`;
+  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>White matter · in-house model' : ''}${manifest.female?.parts ? '<br>Female pelvis, pelvic organs and breast · Visible Human Female, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body<br>Skin · MakeHuman · CC0' : ''}${manifest.files?.some((f) => f.startsWith('heart')) ? '<br>Heart (chambers, septum, valves, papillary muscles) · Visible Human Male, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body. Its chordae tendineae and conducting system are modelled on it to published sizes' : ''}${manifest.files?.some((f) => f.startsWith('kidney')) ? '<br>Kidneys (capsule, cortex, columns, pyramids, papillae, calyces, renal pelvis) · Visible Human Male, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · placed in this body at nine tenths of their scanned size' : ''}<br>Under the microscope · in-house models built to published measurements, not taken from a scan (sizes and sources in the README)<br>Derived assets ${manifest.license}. Code MIT.`;
   renderRemoved(); renderSelection(); layout();
   const s = studyFromHash();
   if (s) await applyStudy(s, 0);

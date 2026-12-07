@@ -398,13 +398,60 @@ Individual valve leaflets are no longer separate structures: each scanned valve 
 what the scan's surface shows. The fit moved the scanned heart into another body: it is a real heart, not this
 body's.
 
+## The kidneys
+
+The atlas's kidney mesh could not be used (CC-BY-NC), and an in-house bean stood in for it. Both kidneys are now the
+Visible Human Male's, from the HuBMAP Human Reference Atlas (CC BY 4.0): fibrous capsule, outer cortex, renal
+columns, nine and ten pyramids with their papillae, the fat of the renal sinus, and the collecting system that
+drains them (minor calyces, major calyces, renal pelvis); 203,000 triangles. `pipeline/kidney/build.py` places each
+one rigidly, by its long axis and hilum and then surface to surface on the kidney it replaces, with its collecting
+system held to the atlas's renal pelvis; `install.py` writes `kidney.glb` and the manifest.
+
+- **Size.** They are placed at nine tenths of their scanned size. The Visible Human's kidneys are 12.4 cm long, at
+  the top of the normal range; at full size they press up to 5 mm into this body's spleen, adrenal glands, colon and
+  duodenum, at nine tenths (11.1 cm, an average kidney) less: the overlap with the left adrenal falls by two thirds.
+  Some overlap of a few millimetres remains, as it did with the in-house kidneys. A first version let the fit choose
+  the size and shrank them by a quarter to match the in-house beans, which were only an estimate; it was thrown away.
+- **Ureters.** The atlas's ureters are kept, their top six centimetres bent to leave the scanned renal pelvis
+  (17 mm on the left, 33 mm on the right). The atlas's renal pelvis is replaced.
+- **Vessels.** The atlas's renal arteries and veins and their branches inside the kidney are kept where they were.
+  They enter at the hilum, but inside they follow the atlas's kidney, not this one: in a cut they do not keep to the
+  columns between the pyramids as real interlobar vessels do.
+- **The cut.** The pyramids are a tissue class of their own (`medulla`), so a section shows the scanned cortex and
+  medulla, not a pattern: cortex granular and dotted with corpuscles, each pyramid striped along its own axis
+  (manifest `axis`, from its middle to its papilla). The striping and the dots are drawn, at about the right
+  scale; the outlines are the scan's.
+- The retired in-house kidneys are still in `inhouse.glb` (5,000 triangles), unused.
+
+### The nephron, under the microscope
+
+One juxtamedullary nephron with its vessels, at 80 times life size in every direction, so its proportions are the
+real ones: a tubule about 52 mm long and at most 0.06 mm thick, from the corpuscle in the cortex down to near the
+papilla and back.
+
+| Nephron | In the model | Published | Status |
+|---|---|---|---|
+| Afferent and efferent arterioles | 22 µm and 16 µm | 21.5 ± 1.2 µm and 15.9 ± 1.2 µm in human kidney | measured ([PMC6293306](https://pmc.ncbi.nlm.nih.gov/articles/PMC6293306)) |
+| Renal corpuscle | 200 µm | about 200 µm | reference ([Lumen Learning, Gross Anatomy of the Kidney](https://courses.lumenlearning.com/atd-herkimer-biologyofaging/?p=3555)) |
+| Proximal convoluted tubule | 14 mm long, 55 µm across | about 14 mm; 50-60 µm outer diameter. Model papers give 6 mm and lumens of 21-37 µm | reference; the sources found disagree ([PMC6405173](https://pmc.ncbi.nlm.nih.gov/articles/PMC6405173/table/pcbi.1006108.t001), [PMC3553339](https://pmc.ncbi.nlm.nih.gov/articles/PMC3553339/table/T3)) |
+| Thin limbs, thick ascending limb | 18 µm, 30 µm | 12-20 µm, about 30 µm | reference |
+| Distal convoluted tubule | 5 mm long, 40 µm across | about 5 mm; 30-50 µm | reference |
+| Collecting duct | 40 µm widening to 200 µm at the papilla | 40 µm to 200 µm | reference |
+| Capillaries | 8 µm | 8-10 µm | reference |
+| Depth of the medulla | 16 mm | 15-20 mm | reference |
+
+Simplified, and said so in the app: the convolutions are generated (a tube of the stated length wandering in a
+ball, keeping clear of itself), not traced from a real tubule; the wall cells, the podocytes and the filtration
+slits are too small for this scale and are not drawn (a scene of the filtration barrier would be the place for
+them); one nephron and one set of vessels stand for a million packed side by side.
+
 ## In-house organs
 
 The kidneys and the inner ear in Z-Anatomy come from third-party models under non-commercial licences and are not
 shipped (see `LICENSES.md`). `pipeline/build_inhouse.py` (standard-library Python, no Blender) builds replacements,
 written to `web/public/assets/inhouse.glb` and added to the manifest with `inhouse: true`:
 
-- **Kidneys:** bean-shaped, fitted around the renal pelvis and calyces, from published dimensions.
+- **Kidneys:** retired. Scanned kidneys have replaced them (see The kidneys).
 - **Inner ear:** the bony labyrinth (cochlea, vestibule, three semicircular canals) from a micro-CT scan of a human
   specimen (Wimmer et al. 2019, Zenodo doi:10.5281/zenodo.3355272, CC BY 4.0). `pipeline/import_labyrinth.py` (numpy)
   simplifies the scan, divides it into its parts and finds its anatomical frame from the planes of its canals (the

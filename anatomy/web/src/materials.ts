@@ -14,14 +14,14 @@ import type { TissueParams } from './types';
  */
 
 /** Tissue class ids, shared by every shader. id = index + 1; 0 = no tissue. */
-export const TISSUE_CLASSES = ['bone', 'cartilage', 'tooth', 'ligament', 'tendon', 'fascia', 'muscle', 'artery', 'vein', 'heart', 'nerve', 'brain', 'eye', 'lung', 'mucosa', 'liver', 'gland', 'organ', 'skin', 'skin_in', 'hair', 'kidney', 'white_matter', 'iris', 'cornea', 'retina'] as const;   // skin_in: the inner wall of the skin shell (see loader); hair: clipped but never capped
+export const TISSUE_CLASSES = ['bone', 'cartilage', 'tooth', 'ligament', 'tendon', 'fascia', 'muscle', 'artery', 'vein', 'heart', 'nerve', 'brain', 'eye', 'lung', 'mucosa', 'liver', 'gland', 'organ', 'skin', 'skin_in', 'hair', 'kidney', 'white_matter', 'iris', 'cornea', 'retina', 'medulla'] as const;   // skin_in: the inner wall of the skin shell (see loader); hair: clipped but never capped
 export const N_CLASS = TISSUE_CLASSES.length + 1;
 export function classId(cls: string): number {
   const i = (TISSUE_CLASSES as readonly string[]).indexOf(cls);
   return i < 0 ? classId('organ') : i + 1;
 }
 /** How strongly a class shows fibre structure on its surface (0 = none). */
-export const FIBROUS: Record<string, number> = { muscle: 1.0, tendon: 0.7, ligament: 0.65, heart: 0.6, nerve: 0.5, fascia: 0.4 };
+export const FIBROUS: Record<string, number> = { muscle: 1.0, tendon: 0.7, ligament: 0.65, heart: 0.6, nerve: 0.5, fascia: 0.4, medulla: 0.55 };   // (medulla: the pyramids of the kidney, striped by their straight tubules)
 
 export interface TissueMaterial extends THREE.MeshPhysicalMaterial {
   userData: { tissue: string; sss: number; sssColor: THREE.Color; /** opacity of a clear medium (1: opaque tissue) */ clear: number; /** blended at its texture's soft edges */ soft?: boolean; uniforms?: Record<string, THREE.IUniform> };
