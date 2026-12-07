@@ -46,6 +46,10 @@ def main(out):
         names += [man['female']['skin'], man['female']['warp']]
         if man['female'].get('parts'):
             man['female']['parts'] = man['female']['parts'].replace('.glb', '.opt.glb'); names.append(man['female']['parts'])
+    for o in man['organs'].values():                        # structures kept in a file of their own (the scanned heart)
+        if o.get('file'):
+            o['file'] = o['file'] if o['file'].endswith('.opt.glb') else o['file'].replace('.glb', '.opt.glb')
+            if o['file'] not in names: names.append(o['file'])
     for name in names:
         data = open(os.path.join(ASSETS, name), 'rb').read()
         n = -(-len(data) // PIECE)

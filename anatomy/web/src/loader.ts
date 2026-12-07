@@ -449,7 +449,7 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
     const plain = organ.frame === 'f' && cls === 'bone' ? { ...params, color: [0.40, 0.34, 0.25] as [number, number, number], roughness: 0.66, sss: 0.15 } : params;
     // the eyes that come with the skin: moist, but not the mirror that the eye class (made for the cornea) is
     const eyeShell = zid!.startsWith('eye-surface') ? { ...params, roughness: 0.3, clearcoat: 0.35, coat_rough: 0.15, specular: 0.5 } : null;
-    const mat = tissueMaterial(name, cls, eyeShell ? eyeShell : hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : plain, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
+    const mat = tissueMaterial(organ.color ? `${name}.${zid}` : name, cls, organ.color ? { ...params, color: organ.color } : eyeShell ? eyeShell : hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : plain, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
     const mesh = new THREE.Mesh(geom, mat) as unknown as OrganMesh;
     // keep the node transform on the object: quantized (normalized int16) positions cannot hold metres if baked into the attribute
     mesh.applyMatrix4(src.matrixWorld);
@@ -470,6 +470,15 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
   // in-house organs (procedural replacements for meshes excluded for licence reasons) live in one small shared file
   if (!partsOnly && manifest.inhouse && Object.values(manifest.organs).some((o) => o.inhouse && o.system === name)) {
     const extra = await (inhouse ??= loadGlb(base, manifest.inhouse.file, manifest));
+    extra.scene.updateMatrixWorld(true);
+    extra.scene.traverse(addNode);
+  }
+  // structures of this system kept in a file of their own (the scanned heart, with the vessels laid on it)
+  if (!partsOnly) for (const f of new Set(Object.values(manifest.organs).filter((o) => o.system === name && o.file).map((o) => o.file!))) {
+    const at = await pickUrl(base, f);
+    let more = shared.get(at);
+    if (!more) shared.set(at, more = loadGlb(base, at.slice(base.length), manifest));
+    const extra = await more;
     extra.scene.updateMatrixWorld(true);
     extra.scene.traverse(addNode);
   }

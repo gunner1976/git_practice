@@ -128,7 +128,7 @@ become a side panel on a wide screen. The same page does both.
   Measurements under the microscope, below, for the sizes, their sources and what is simplified.
 - **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
-- **Quiz.** Fifteen topics, 157 structures, each with the function the exam asks about. Ten questions a round, of
+- **Quiz.** Seventeen topics, 180 structures, each with the function the exam asks about. Ten questions a round, of
   three kinds: name the highlighted structure, pick the structure a function belongs to, or find a structure on
   the model and tap it. A structure inside another (a heart valve, the lens) is shown with what covers it taken
   away and is never asked as a tap. The best score per topic is kept in the browser.
@@ -172,9 +172,7 @@ A see-through layer takes no part in the passes that read solid surfaces (ambien
 section caps) and casts no shadow, so the organs inside it are lit as if it were not there.
 
 What the study content cannot show, because the model does not have it: the nephron and the alveoli (microscopic:
-scenes for them are the natural next ones under the microscope), the layers of the skin, and bone marrow. The heart
-is the atlas's: four chambers, the valve leaflets, three papillary muscles and the coronary arteries, at about two
-thousand triangles a chamber, with no chordae tendineae, trabeculae or conducting system.
+scenes for them are the natural next ones under the microscope), the layers of the skin, and bone marrow.
 
 ## Skin, and male or female
 
@@ -361,6 +359,44 @@ Limits of this rig: it is a kinematic warp, not a simulation of soft tissue, and
 - **Deep creases.** In a closed fist, a fully bent knee or a toe bent far up, tissue folds over itself; this is
   hidden by drawing what lies under the skin slightly farther back while posed. Occlusion baked for the rest pose is
   mostly let go while posed, so that tissue a pose uncovers is not left dark.
+
+## The heart
+
+The atlas's heart was four chambers of about two thousand triangles each, with atria little more than boxes. It is
+replaced by the heart of the Visible Human Male as published in the HuBMAP Human Reference Atlas (3D reference
+organs, CC BY 4.0): left and right ventricle and the septum between them as walls with their cavities, both atria
+with their auricles and the stubs of the veins, the four valves, and five papillary muscles; 164,000 triangles.
+`pipeline/heart/` does it in three steps.
+
+- **`fit.py`** places the scanned heart where the atlas's is: one scale (1.004), a rotation and a shift from the
+  middles of the four chambers and three valves, then a gentle flow of the ventricles towards the atlas's
+  ventricles, never finer than 18 mm, so the scan keeps its own shape (walls change volume by under 10 %). A first
+  version fitted the surface in detail; it forced the real atria into the atlas's boxes and roughened the surface,
+  and was thrown away.
+- **`build.py`** lays the atlas's coronary arteries and cardiac veins on the scanned surface (each point keeps its
+  height over the heart; they end 0.9 mm from it on average, as on the atlas heart), and builds what no open scan
+  has, to published sizes: the chordae tendineae and the conducting system.
+- **`install.py`** writes `heart.glb` and the manifest, and names what `scripts/remove-organs.mjs` then takes out of
+  the atlas's vessel file. The atlas meshes the fit needs are kept in `pipeline/data/atlas_heart.json`.
+
+Structures in a file of their own carry `file` in the manifest; the loader fetches such a file with the system.
+
+| Modelled on the heart | In the model | Published | Status |
+|---|---|---|---|
+| Chordae tendineae, length | 17 mm (mitral) and 19 mm (tricuspid) on average, 5-25 mm | 13-19 mm by cusp; 15-20 mm | measured ([J Cardiothorac Surg 2023](https://cardiothoracicsurgery.biomedcentral.com/articles/10.1186/s13019-023-02232-2), [PMC7077931](https://pmc.ncbi.nlm.nih.gov/articles/PMC7077931)) |
+| Chordae, thickness | 0.5 mm, 0.36 mm after splitting | about 0.45 mm | measured, from a secondary citation ([PMC7077931](https://pmc.ncbi.nlm.nih.gov/articles/PMC7077931)) |
+| Chordae, number | 11 from each large papillary muscle, each splitting in three | 9 on average from one papillary muscle head (3-18) | measured ([PMC4379635](https://pmc.ncbi.nlm.nih.gov/articles/PMC4379635)) |
+| SA node | 15 x 3 x 1 mm, where the superior vena cava meets the right atrium | about 15 x 3 x 1 mm (10-30 mm long) | reference ([Wikipedia: Sinoatrial node](https://en.wikipedia.org/wiki/Sinoatrial_node)) |
+| AV node | 6 x 3 mm, in the floor of the right atrium by the tricuspid ring | about 5 x 3 x 1 mm | reference; the sources found disagree |
+| Bundle of His | 4 mm long, 2 mm thick | 1-2 mm for the part that pierces the fibrous ring; texts that count more of it give up to 20 mm | reference; the sources found disagree |
+| Bundle branches, Purkinje fibres | 1 mm and 0.5 mm cords along the lining of the ventricles, routed by shortest path over the scanned wall | no sizes found | not measured: the routes follow the textbook description, and the real Purkinje net is far denser |
+
+Where exactly the nodes and bundles lie is computed from landmarks of the scanned heart (the end of the superior
+vena cava, the tricuspid ring, the mouth of the coronary sinus, the crest of the septum, the papillary muscles),
+not taken from an image of this heart: their course is approximate, and each description in the app says so.
+Individual valve leaflets are no longer separate structures: each scanned valve is one mesh. Trabeculae are only
+what the scan's surface shows. The fit moved the scanned heart into another body: it is a real heart, not this
+body's.
 
 ## In-house organs
 

@@ -251,6 +251,6 @@ function cardiac() {
 
 export const MICRO: MicroScene[] = [
   { key: 'cardiac', title: 'Cardiac muscle', view: [0.7, 0.55, 1], organ: 'Heart', first: 'Sarcolemma', build: cardiac,
-    of: (o) => o.system === 'cardiovascular' && o.tissue === 'muscle' && (o.parents.includes('Heart.g') || /ventricle|atrium/i.test(o.name)),
+    of: (o) => o.system === 'cardiovascular' && o.tissue === 'heart',
     blurb: 'The muscle of the heart wall, built to measured sizes. One cell is opened, and around its nucleus the near half of its contents is taken out as well.' },
 ];

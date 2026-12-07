@@ -16465,8 +16465,8 @@
    "order": 3,
    "budget": 360000,
    "source": "CardioVascular41.fbx",
-   "meshes": 681,
-   "tris": 376427,
+   "meshes": 686,
+   "tris": 562999,
    "bytes": 50285396,
    "excluded": [
     {
@@ -16492,6 +16492,50 @@
     {
      "name": "Cross Section Y.002",
      "reason": "helper object"
+    },
+    {
+     "name": "Inferior papillary muscle of right ventricle",
+     "reason": "replaced by the scanned heart (pipeline/heart)"
+    },
+    {
+     "name": "Inferior papillary muscle of left ventricle",
+     "reason": "replaced by the scanned heart (pipeline/heart)"
+    },
+    {
+     "name": "Left coronary leaflet",
+     "reason": "replaced by the scanned heart (pipeline/heart)"
+    },
+    {
+     "name": "Non-coronary leaflet",
+     "reason": "replaced by the scanned heart (pipeline/heart)"
+    },
+    {
+     "name": "Right coronary leaflet",
+     "reason": "replaced by the scanned heart (pipeline/heart)"
+    },
+    {
+     "name": "Anterior semilunar leaflet of pulmonary valve",
+     "reason": "replaced by the scanned heart (pipeline/heart)"
+    },
+    {
+     "name": "Left semilunar leaflet of pulmonary valve",
+     "reason": "replaced by the scanned heart (pipeline/heart)"
+    },
+    {
+     "name": "Right semilunar leaflet of pulmonary valve",
+     "reason": "replaced by the scanned heart (pipeline/heart)"
+    },
+    {
+     "name": "Inferior leaflet of right atrioventricular valve",
+     "reason": "replaced by the scanned heart (pipeline/heart)"
+    },
+    {
+     "name": "Septal leaflet of right atrioventricular valve",
+     "reason": "replaced by the scanned heart (pipeline/heart)"
+    },
+    {
+     "name": "Posterior leaflet of left atrioventricular valve",
+     "reason": "replaced by the scanned heart (pipeline/heart)"
     }
    ],
    "landmarks": [
@@ -114582,61 +114626,28 @@
     "Heart.g",
     "Arterial system.g"
    ],
-   "tissue": "muscle",
+   "tissue": "heart",
    "tissues": [
-    "muscle"
+    "heart"
    ],
-   "source_material": "Trapezius",
+   "source_material": "heart",
    "optional": false,
-   "tris_source": 9298,
-   "description": "ATRIUM (HEART) The atrium (Latin: \u0101trium, lit.\u2009'entry hall') or auricle is the upper chamber through which blood enters the ventricles of the heart. There are two atria in the human heart \u2013 the left atrium receives blood from the pulmonary (lung) circulation, and the right atrium receives blood from the venae cavae (venous circulation). The atria receive blood while relaxed (diastole), then contract (systole) to move blood to the ventricles. All animals with a closed circulatory system have at least one atrium. Humans have two atria. Formerly, the atrium was called the \u2018auricle\u2019. That term is still used to describe this chamber in some other animals, such as the Mollusca. They have thicker muscular walls than the atria do. Each atrium is roughly cube-shaped except for an ear-shaped projection called an auricle. == Structure == Humans have a four-chambered heart consisting of the right atrium, left atrium, right ventricle, and left ventricle. The atria are the two upper chambers. The right atrium receives and holds deoxygenated blood from the superior vena cava, inferior vena cava, anterior cardiac veins, smallest cardiac veins and the coronary sinus, which it then sends down to the right ventricle (through the tricuspid valve), which in turn sends it to the pulmonary artery for pulmonary circulation. The left atrium receives the oxygenated blood from the left and right pulmonary veins, which it pumps to the left ventricle (through the mitral valve) for pumping out through the aorta for systemic circulation. The right atrium and right ventricle are often referred to as the right heart; similarly, the left atrium and left ventricle are often referred to as the left heart. The atria do not have valves at their inlets, and as a result, a venous pulsation is normal and can be detected in the jugular vein as the jugular venous pressure. Internally, there are the rough pectinate muscles and crista terminalis of His, which act as a boundary inside the atrium and the smooth-walled part of the right atrium, the sinus venarum, which are derived from the sinus venosus. The sinus venarum is the adult remnant of the sinus venous and it surrounds the openings of the venae cavae and the coronary sinus. Attached to the right atrium is the right atrial appendage \u2013 a pouch-like extension of the pectinate muscles. The interatrial septum separates the right atrium from the left atrium; this is marked by a depression in the right atrium \u2013 the fossa ovalis. The atria are depolarised by calcium. High in the upper part of the left atrium is a muscular ear-shaped pouch \u2013 the left atrial appendage. This appears to \"function as a decompression chamber during left ventricular systole and during other periods when left atrial pressure is high\". With certain conditions, it may be associated with risks of stroke from blood clot formation, because of which surgeons may choose to close it during open-heart surgery. === Conduction system === The sinoatrial (SA) node is located in the posterior aspect of the right atrium, next to the superior vena cava. This is a group of pacemaker cells which spontaneously depolarize to create an action potential. The cardiac action potential then spreads across both atria causing them to contract, forcing the blood they hold into their corresponding ventricles. The atrioventricular node (AV node) is another node in the cardiac electrical conduction system. This is located between the atria and the ventricles. === Blood supply === The left atrium is supplied mainly by the left circumflex coronary artery, and its small branches. The oblique vein of the left atrium is partly responsible for venous drainage; it derives from the embryonic left superior vena cava. === Development === During embryogenesis at about two weeks, a primitive atrium begins to be formed. It begins as one chamber, which over the following two weeks becomes divided by the septum primum into the left atrium and the right atrium. The interatrial septum has an opening in the right atrium, the foramen ovale, which provides access to the left atrium; this connects the two chambers, which is essential for fetal blood circulation. At birth, when the first breath is taken fetal blood flow is reversed to travel through the lungs. The foramen ovale is no longer needed and it closes to leave a depression (the fossa ovalis) in the atrial wall. In some cases, the foramen ovale fails to close. This abnormality is present in approximately 25% of the general population. This is known as a patent foramen ovale, an atrial septal defect. It is mostly unproblematic, although it can be associated with paradoxical embolization and stroke. Within the fetal right atrium, blood from the inferior vena cava and the superior vena cava flow in separate streams to different locations in the heart; this has been reported to occur through the Coand\u0103 effect. == Function == In human physiology, the atria facilitate circulation primarily by allowing uninterrupted venous flow to the heart during ventricular systole. By being partially empty and distensible, atria prevent the interruption of venous flow to the heart that would occur during ventricular systole if the veins ended at the inlet valves of the heart. In normal physiologic states, the output of the heart is pulsatile, and the venous inflow to the heart is continuous and non-pulsatile. But without functioning atria, venous flow becomes pulsatile, and the overall circulation rate decreases significantly. Atria have four essential characteristics that cause them to promote continuous venous flow. (1) There are no atrial inlet valves to interrupt blood flow during atrial systole. (2) The atrial systole contractions are incomplete and thus do not contract to the extent that would block flow from the veins through the atria into the ventricles. During atrial systole, blood not only empties from the atria to the ventricles, but blood continues to flow uninterrupted from the veins right through the atria into the ventricles. (3) The atrial contractions must be gentle enough so that the force of contraction does not exert significant back pressure that would impede venous flow. (4) The \"let go\" of the atria must be timed so that they relax before the start of ventricular contraction, to be able to accept venous flow without interruption. By preventing the inertia of interrupted venous flow that would otherwise occur at each ventricular systole, atria allow approximately 75% more cardiac output than would otherwise occur. The fact that atrial contraction is 15% of the amount of the succeeding ventricular ejection has led to a misplaced emphasis on their role in pumping up the ventricles (the so-called \"atrial kick\"), whereas the key benefit of atria is in preventing circulatory inertia and allowing uninterrupted venous flow to the heart. Also of importance in maintaining the blood flow are the presence of atrial volume receptors. These are low-pressure baroreceptors in the atria, which send signals to the hypothalamus when a drop in atrial pressure (which indicates a drop in blood volume) is detected. This triggers a release of vasopressin. == Left atrial appendage == The left atrial appendage can be seen on a standard posteroanterior x-ray, where the lower level of the left hilum becomes concave. The left atrial appendage can serve as an approach for mitral valve surgery. == Disorders == === Atrial septal defect === In an adult, an atrial septal defect results in the flow of blood in the reverse direction \u2013 from the left atrium to the right \u2013 which reduces cardiac output, potentially causing cardiac failure, and in severe or untreated cases cardiac arrest and sudden death. === Left atrial appendage thrombosis === In patients with atrial fibrillation, mitral valve disease, and other conditions, blood clots have a tendency to form in the left atrial appendage. The clots may dislodge (forming emboli), which may lead to ischemic damage to the brain, kidneys, or other organs supplied by the systemic circulation. In those with uncontrollable atrial fibrillation, left atrial appendage excision may be performed at the time of any open heart surgery to prevent future clot formation within the appendage. === Functional abnormalities === Wolff-Parkinson-White syndrome Atrial flutter Atrial tachycardia Sinus tachycardia Multifocal atrial tachycardia \u2013 several types Premature atrial contraction == Other animals == Many other animals, including mammals, also have four-chambered hearts, which have a similar function. Some animals (amphibians and reptiles) have a three-chambered heart, in which the blood from each atrium is mixed in the single ventricle before being pumped to the aorta. In these animals, the left atrium still serves the purpose of collecting blood from the pulmonary veins. In some fish, the circulatory system is very simple: a two-chambered heart including one atrium and one ventricle. Among sharks, the heart consists of four chambers arranged serially (and therefore called a serial heart): blood flows into the most posterior chamber, the sinus venosus, and then to the atrium which moves it to the third chamber, the ventricle, before it reaches the conus anteriosus, which itself is connected to the ventral aorta. This is considered a primitive arrangement, and many vertebrates have condensed the atrium with the sinus venosus and the ventricle with the conus anteriosus. With the advent of lungs came a partitioning of the atrium into two parts divided by a septum. Among frogs, the oxygenated and deoxygenated blood is mixed in the ventricle before being pumped out to the body's organs; in turtles, the ventricle is almost entirely divided by a septum, but retains an opening through which some mixing of blood occurs. In birds, mammals, and some other reptiles (alligators in particular) the partitioning of both chambers is complete. https://en.wikipedia.org/wiki/Atrium_(heart)",
+   "tris_source": 48186,
+   "tris": 48186,
+   "description": "ATRIUM (HEART) The atrium (Latin: \u0101trium, lit.\u2009'entry hall') or auricle is the upper chamber through which blood enters the ventricles of the heart. There are two atria in the human heart \u2013 the left atrium receives blood from the pulmonary (lung) circulation, and the right atrium receives blood from the venae cavae (venous circulation). The atria receive blood while relaxed (diastole), then contract (systole) to move blood to the ventricles. All animals with a closed circulatory system have at least one atrium. Humans have two atria. Formerly, the atrium was called the \u2018auricle\u2019. That term is still used to describe this chamber in some other animals, such as the Mollusca. They have thicker muscular walls than the atria do. Each atrium is roughly cube-shaped except for an ear-shaped projection called an auricle. == Structure == Humans have a four-chambered heart consisting of the right atrium, left atrium, right ventricle, and left ventricle. The atria are the two upper chambers. The right atrium receives and holds deoxygenated blood from the superior vena cava, inferior vena cava, anterior cardiac veins, smallest cardiac veins and the coronary sinus, which it then sends down to the right ventricle (through the tricuspid valve), which in turn sends it to the pulmonary artery for pulmonary circulation. The left atrium receives the oxygenated blood from the left and right pulmonary veins, which it pumps to the left ventricle (through the mitral valve) for pumping out through the aorta for systemic circulation. The right atrium and right ventricle are often referred to as the right heart; similarly, the left atrium and left ventricle are often referred to as the left heart. The atria do not have valves at their inlets, and as a result, a venous pulsation is normal and can be detected in the jugular vein as the jugular venous pressure. Internally, there are the rough pectinate muscles and crista terminalis of His, which act as a boundary inside the atrium and the smooth-walled part of the right atrium, the sinus venarum, which are derived from the sinus venosus. The sinus venarum is the adult remnant of the sinus venous and it surrounds the openings of the venae cavae and the coronary sinus. Attached to the right atrium is the right atrial appendage \u2013 a pouch-like extension of the pectinate muscles. The interatrial septum separates the right atrium from the left atrium; this is marked by a depression in the right atrium \u2013 the fossa ovalis. The atria are depolarised by calcium. High in the upper part of the left atrium is a muscular ear-shaped pouch \u2013 the left atrial appendage. This appears to \"function as a decompression chamber during left ventricular systole and during other periods when left atrial pressure is high\". With certain conditions, it may be associated with risks of stroke from blood clot formation, because of which surgeons may choose to close it during open-heart surgery. === Conduction system === The sinoatrial (SA) node is located in the posterior aspect of the right atrium, next to the superior vena cava. This is a group of pacemaker cells which spontaneously depolarize to create an action potential. The cardiac action potential then spreads across both atria causing them to contract, forcing the blood they hold into their corresponding ventricles. The atrioventricular node (AV node) is another node in the cardiac electrical conduction system. This is located between the atria and the ventricles. === Blood supply === The left atrium is supplied mainly by the left circumflex coronary artery, and its small branches. The oblique vein of the left atrium is partly responsible for venous drainage; it derives from the embryonic left superior vena cava. === Development === During embryogenesis at about two weeks, a primitive atrium begins to be formed. It begins as one chamber, which over the following two weeks becomes divided by the septum primum into the left atrium and the right atrium. The interatrial septum has an opening in the right atrium, the foramen ovale, which provides access to the left atrium; this connects the two chambers, which is essential for fetal blood circulation. At birth, when the first breath is taken fetal blood flow is reversed to travel through the lungs. The foramen ovale is no longer needed and it closes to leave a depression (the fossa ovalis) in the atrial wall. In some cases, the foramen ovale fails to close. This abnormality is present in approximately 25% of the general population. This is known as a patent foramen ovale, an atrial septal defect. It is mostly unproblematic, although it can be associated with paradoxical embolization and stroke. Within the fetal right atrium, blood from the inferior vena cava and the superior vena cava flow in separate streams to different locations in the heart; this has been reported to occur through the Coand\u0103 effect. == Function == In human physiology, the atria facilitate circulation primarily by allowing uninterrupted venous flow to the heart during ventricular systole. By being partially empty and distensible, atria prevent the interruption of venous flow to the heart that would occur during ventricular systole if the veins ended at the inlet valves of the heart. In normal physiologic states, the output of the heart is pulsatile, and the venous inflow to the heart is continuous and non-pulsatile. But without functioning atria, venous flow becomes pulsatile, and the overall circulation rate decreases significantly. Atria have four essential characteristics that cause them to promote continuous venous flow. (1) There are no atrial inlet valves to interrupt blood flow during atrial systole. (2) The atrial systole contractions are incomplete and thus do not contract to the extent that would block flow from the veins through the atria into the ventricles. During atrial systole, blood not only empties from the atria to the ventricles, but blood continues to flow uninterrupted from the veins right through the atria into the ventricles. (3) The atrial contractions must be gentle enough so that the force of contraction does not exert significant back pressure that would impede venous flow. (4) The \"let go\" of the atria must be timed so that they relax before the start of ventricular contraction, to be able to accept venous flow without interruption. By preventing the inertia of interrupted venous flow that would otherwise occur at each ventricular systole, atria allow approximately 75% more cardiac output than would otherwise occur. The fact that atrial contraction is 15% of the amount of the succeeding ventricular ejection has led to a misplaced emphasis on their role in pumping up the ventricles (the so-called \"atrial kick\"), whereas the key benefit of atria is in preventing circulatory inertia and allowing uninterrupted venous flow to the heart. Also of importance in maintaining the blood flow are the presence of atrial volume receptors. These are low-pressure baroreceptors in the atria, which send signals to the hypothalamus when a drop in atrial pressure (which indicates a drop in blood volume) is detected. This triggers a release of vasopressin. == Left atrial appendage == The left atrial appendage can be seen on a standard posteroanterior x-ray, where the lower level of the left hilum becomes concave. The left atrial appendage can serve as an approach for mitral valve surgery. == Disorders == === Atrial septal defect === In an adult, an atrial septal defect results in the flow of blood in the reverse direction \u2013 from the left atrium to the right \u2013 which reduces cardiac output, potentially causing cardiac failure, and in severe or untreated cases cardiac arrest and sudden death. === Left atrial appendage thrombosis === In patients with atrial fibrillation, mitral valve disease, and other conditions, blood clots have a tendency to form in the left atrial appendage. The clots may dislodge (forming emboli), which may lead to ischemic damage to the brain, kidneys, or other organs supplied by the systemic circulation. In those with uncontrollable atrial fibrillation, left atrial appendage excision may be performed at the time of any open heart surgery to prevent future clot formation within the appendage. === Functional abnormalities === Wolff-Parkinson-White syndrome Atrial flutter Atrial tachycardia Sinus tachycardia Multifocal atrial tachycardia \u2013 several types Premature atrial contraction == Other animals == Many other animals, including mammals, also have four-chambered hearts, which have a similar function. Some animals (amphibians and reptiles) have a three-chambered heart, in which the blood from each atrium is mixed in the single ventricle before being pumped to the aorta. In these animals, the left atrium still serves the purpose of collecting blood from the pulmonary veins. In some fish, the circulatory system is very simple: a two-chambered heart including one atrium and one ventricle. Among sharks, the heart consists of four chambers arranged serially (and therefore called a serial heart): blood flows into the most posterior chamber, the sinus venosus, and then to the atrium which moves it to the third chamber, the ventricle, before it reaches the conus anteriosus, which itself is connected to the ventral aorta. This is considered a primitive arrangement, and many vertebrates have condensed the atrium with the sinus venosus and the ventricle with the conus anteriosus. With the advent of lungs came a partitioning of the atrium into two parts divided by a septum. Among frogs, the oxygenated and deoxygenated blood is mixed in the ventricle before being pumped out to the body's organs; in turtles, the ventricle is almost entirely divided by a septum, but retains an opening through which some mixing of blood occurs. In birds, mammals, and some other reptiles (alligators in particular) the partitioning of both chambers is complete. https://en.wikipedia.org/wiki/Atrium_(heart) From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
    "bbox": {
     "min": [
-     -0.0367,
-     -0.066,
-     1.2462
+     -0.0391,
+     -0.0577,
+     1.2533
     ],
     "max": [
-     0.0079,
-     0.0077,
-     1.3448
+     0.0097,
+     0.0123,
+     1.3489
     ]
-   },
-   "tris": 2130
-  },
-  "inferior-papillary-muscle-of-right-ventricle": {
-   "id": "inferior-papillary-muscle-of-right-ventricle",
-   "name": "Inferior papillary muscle of right ventricle",
-   "source_name": "Inferior papillary muscle of right ventricle",
-   "side": null,
-   "role": "organ",
-   "system": "cardiovascular",
-   "parents": [
-    "Right ventricle",
-    "Heart.g",
-    "Arterial system.g"
-   ],
-   "tissue": "muscle",
-   "tissues": [
-    "muscle"
-   ],
-   "source_material": "Trapezius",
-   "optional": false,
-   "tris_source": 446,
-   "description": null,
-   "bbox": {
-    "min": [
-     0.0079,
-     -0.0645,
-     1.2412
-    ],
-    "max": [
-     0.0384,
-     -0.035,
-     1.2562
-    ]
-   },
-   "tris": 118
+   }
   },
   "anterior-papillary-muscle-of-right-ventricle": {
    "id": "anterior-papillary-muscle-of-right-ventricle",
@@ -114647,30 +114658,31 @@
    "system": "cardiovascular",
    "parents": [
     "Right ventricle",
-    "Heart.g",
-    "Arterial system.g"
+    "Papillary muscles.g",
+    "Heart.g"
    ],
-   "tissue": "muscle",
+   "tissue": "heart",
    "tissues": [
-    "muscle"
+    "heart"
    ],
-   "source_material": "Trapezius",
+   "source_material": "heart",
    "optional": false,
-   "tris_source": 632,
-   "description": null,
+   "tris_source": 638,
+   "tris": 638,
+   "description": "The largest papillary muscle of the right ventricle. The right bundle branch reaches it across the cavity in the moderator band. From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
    "bbox": {
     "min": [
-     0.013,
-     -0.0773,
-     1.2419
+     0.0102,
+     -0.0718,
+     1.2571
     ],
     "max": [
-     0.0492,
-     -0.055,
-     1.2728
+     0.0345,
+     -0.0551,
+     1.2714
     ]
-   },
-   "tris": 144
+   }
   },
   "septal-papillary-muscle-of-right-ventricle": {
    "id": "septal-papillary-muscle-of-right-ventricle",
@@ -114681,30 +114693,31 @@
    "system": "cardiovascular",
    "parents": [
     "Right ventricle",
-    "Heart.g",
-    "Arterial system.g"
+    "Papillary muscles.g",
+    "Heart.g"
    ],
-   "tissue": "muscle",
+   "tissue": "heart",
    "tissues": [
-    "muscle"
+    "heart"
    ],
-   "source_material": "Trapezius",
+   "source_material": "heart",
    "optional": false,
-   "tris_source": 346,
-   "description": null,
+   "tris_source": 152,
+   "tris": 152,
+   "description": "A small papillary muscle on the septal wall of the right ventricle, to the anterior and septal cusps of the tricuspid valve. From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
    "bbox": {
     "min": [
-     0.0137,
-     -0.0473,
-     1.277
+     0.0234,
+     -0.0429,
+     1.2531
     ],
     "max": [
-     0.034,
-     -0.0315,
-     1.3049
+     0.0302,
+     -0.034,
+     1.2583
     ]
-   },
-   "tris": 120
+   }
   },
   "right-ventricle": {
    "id": "right-ventricle",
@@ -114717,27 +114730,28 @@
     "Heart.g",
     "Arterial system.g"
    ],
-   "tissue": "muscle",
+   "tissue": "heart",
    "tissues": [
-    "muscle"
+    "heart"
    ],
-   "source_material": "Trapezius",
+   "source_material": "heart",
    "optional": false,
-   "tris_source": 9152,
-   "description": "VENTRICLE (HEART) A ventricle is one of two large chambers toward the bottom of the heart that collect and expel blood received from an atrium towards the peripheral beds within the body and lungs. The atrium (an adjacent/upper heart chamber that is smaller than a ventricle) primes the pump. In a four-chambered heart, such as that in humans, there are two ventricles that operate in a double circulatory system: the right ventricle pumps blood into the pulmonary circulation to the lungs, and the left ventricle pumps blood into the systemic circulation through the aorta. The term \"interventricular\" means between the ventricles (for example the interventricular septum), while \"intraventricular\" means within one ventricle (for example an intraventricular block). == Structure == Ventricles have thicker walls than atria and generate higher blood pressures. The physiological load on the ventricles requiring pumping of blood throughout the body and lungs is much greater than the pressure generated by the atria to fill the ventricles. Further, the left ventricle has thicker walls than the right because it needs to pump blood to most of the body while the right ventricle fills only the lungs.On the inner walls of the ventricles are irregular muscular columns called trabeculae carneae which cover all of the inner ventricular surfaces except that of the conus arteriosus, in the right ventricle. There are three types of these muscles. The third type, the papillary muscles, give origin at their apices to the chordae tendinae which attach to the cusps of the tricuspid valve and to the mitral valve. The mass of the left ventricle, as estimated by magnetic resonance imaging, averages 143 g \u00b1 38.4 g, with a range of 87\u0096\u2013224 g. The right ventricle is equal in size to the left ventricle and contains roughly 85 millilitres (3 imp fl oz; 3 US fl oz) in the adult. Its upper front surface is circled and convex, and forms much of the sternocostal surface of the heart. Its under surface is flattened, forming part of the diaphragmatic surface of the heart that rests upon the diaphragm. Its posterior wall is formed by the ventricular septum, which bulges into the right ventricle, so that a transverse section of the cavity presents a semilunar outline. Its upper and left angle forms a conical pouch, the conus arteriosus, from which the pulmonary artery arises. A tendinous band, called the tendon of the conus arteriosus, extends upward from the right atrioventricular fibrous ring and connects the posterior surface of the conus arteriosus to the aorta. === Shape === The left ventricle is longer and more conical in shape than the right, and on transverse section its concavity presents an oval or nearly circular outline. It forms a small part of the sternocostal surface and a considerable part of the diaphragmatic surface of the heart; it also forms the apex of the heart. The left ventricle is thicker and more muscular than the right ventricle because it pumps blood at a higher pressure. The right ventricle is triangular in shape and extends from the tricuspid valve in the right atrium to near the apex of the heart. Its wall is thickest at the apex and thins towards its base at the atrium. When viewed via cross section however, the right ventricle seems to be crescent shaped. The right ventricle is made of two components: the sinus and the conus. The Sinus is the inflow which flows away from the tricuspid valve. Three bands made from muscle, separate the right ventricle: the parietal, the septal, and the moderator band. The moderator band connects from the base of the anterior papillary muscle to the ventricular septum. === Development === By early maturity, the walls of the left ventricle have thickened from three to six times greater than that of the right ventricle. This reflects the typical five times greater pressure workload this chamber performs while accepting blood returning from the pulmonary veins at ~80mmHg pressure (equivalent to around 11 kPa) and pushing it forward to the typical ~120mmHg pressure (around 16.3 kPa) in the aorta during each heartbeat. (The pressures stated are resting values and stated as relative to surrounding atmospheric which is the typical \"0\" reference pressure used in medicine.) == Function == During systole, the ventricles contract, pumping blood through the body. During diastole, the ventricles relax and fill with blood again. The left ventricle receives oxygenated blood from the left atrium via the mitral valve and pumps it through the aorta via the aortic valve, into the systemic circulation. The left ventricular muscle must relax and contract quickly and be able to increase or lower its pumping capacity under the control of the nervous system. In the diastolic phase, it has to relax very quickly after each contraction so as to quickly fill with the oxygenated blood flowing from the pulmonary veins. Likewise in the systolic phase, the left ventricle must contract rapidly and forcibly to pump this blood into the aorta, overcoming the much higher aortic pressure. The extra pressure exerted is also needed to stretch the aorta and other arteries to accommodate the increase in blood volume. The right ventricle receives deoxygenated blood from the right atrium via the tricuspid valve and pumps it into the pulmonary artery via the pulmonary valve, into the pulmonary circulation. === Pumping volume === The typical healthy adult heart pumping volume is ~5 liters/min, resting. Maximum capacity pumping volume extends from ~25 liters/min for non-athletes to as high as ~45 liters/min for Olympic level athletes. === Volumes === In cardiology, the performance of the ventricles are measured with several volumetric parameters, including end-diastolic volume (EDV), end-systolic volume (ESV), stroke volume (SV) and ejection fraction (Ef). === Pressures === Ventricular pressure is a measure of blood pressure within the ventricles of the heart. ==== Left ==== During most of the cardiac cycle, ventricular pressure is less than the pressure in the aorta, but during systole, the ventricular pressure rapidly increases, and the two pressures become equal to each other (represented by the junction of the blue and red lines on the diagram on this page), the aortic valve opens, and blood is pumped to the body. Elevated left ventricular end-diastolic pressure has been described as a risk factor in cardiac surgery.Noninvasive approximations have been described. An elevated pressure difference between the aortic pressure and the left ventricular pressure may be indicative of aortic stenosis. ==== Right ==== Right ventricular pressure demonstrates a different pressure-volume loop than left ventricular pressure. === Dimensions === The heart and its performance are also commonly measured in terms of dimensions, which in this case means one-dimensional distances, usually measured in millimeters. This is not as informative as volumes but may be much easier to estimate with (e.g., M-Mode echocardiography or with sonomicrometry, which is mostly used for animal model research). Optimally, it is specified with which plane the distance is measured in, e.g. the dimension of the longitudinal plane. Fractional shortening (FS) is the fraction of any diastolic dimension that is lost in systole. When referring to endocardial luminal distances, it is EDD minus ESD divided by EDD (times 100 when measured in percentage). Normal values may differ somewhat dependent on which anatomical plane is used to measure the distances. Normal range is 25\u201345%, Mild is 20\u201325%, Moderate is 15\u201320%, and Severe is <15%. Cardiology Diagnostic Tests Midwall fractional shortening may also be used to measure diastolic/systolic changes for inter-ventricular septal dimensions and posterior wall dimensions. However, both endocardial and midwall fractional shortening are dependent on myocardial wall thickness, and thereby dependent on long-axis function. By comparison, a measure of short-axis function termed epicardial volume change (EVC) is independent of myocardial wall thickness and represents isolated short-axis function. == Clinical significance == Cardiac dysrhythmia is an irregular heartbeat that can occur in the ventricles or atria. Normally the heartbeat is initiated in the SA node of the atrium but initiation can also occur in the Purkinje fibres of the ventricles, giving rise to premature ventricular contractions, also called ventricular extra beats. When these beats become grouped the condition is known as ventricular tachycardia.Another form of arrhythmia is that of the ventricular escape beat. This can happen as a compensatory mechanism when there is a problem in the conduction system from the SA node.((cn}} The most severe form of arrhythmia is ventricular fibrillation which is the most common cause of cardiac arrest and subsequent sudden death. Ventricular septal defect Atrioventricular septal defect https://en.wikipedia.org/wiki/Ventricle_(heart)",
+   "tris_source": 27622,
+   "tris": 27622,
+   "description": "VENTRICLE (HEART) A ventricle is one of two large chambers toward the bottom of the heart that collect and expel blood received from an atrium towards the peripheral beds within the body and lungs. The atrium (an adjacent/upper heart chamber that is smaller than a ventricle) primes the pump. In a four-chambered heart, such as that in humans, there are two ventricles that operate in a double circulatory system: the right ventricle pumps blood into the pulmonary circulation to the lungs, and the left ventricle pumps blood into the systemic circulation through the aorta. The term \"interventricular\" means between the ventricles (for example the interventricular septum), while \"intraventricular\" means within one ventricle (for example an intraventricular block). == Structure == Ventricles have thicker walls than atria and generate higher blood pressures. The physiological load on the ventricles requiring pumping of blood throughout the body and lungs is much greater than the pressure generated by the atria to fill the ventricles. Further, the left ventricle has thicker walls than the right because it needs to pump blood to most of the body while the right ventricle fills only the lungs.On the inner walls of the ventricles are irregular muscular columns called trabeculae carneae which cover all of the inner ventricular surfaces except that of the conus arteriosus, in the right ventricle. There are three types of these muscles. The third type, the papillary muscles, give origin at their apices to the chordae tendinae which attach to the cusps of the tricuspid valve and to the mitral valve. The mass of the left ventricle, as estimated by magnetic resonance imaging, averages 143 g \u00b1 38.4 g, with a range of 87\u0096\u2013224 g. The right ventricle is equal in size to the left ventricle and contains roughly 85 millilitres (3 imp fl oz; 3 US fl oz) in the adult. Its upper front surface is circled and convex, and forms much of the sternocostal surface of the heart. Its under surface is flattened, forming part of the diaphragmatic surface of the heart that rests upon the diaphragm. Its posterior wall is formed by the ventricular septum, which bulges into the right ventricle, so that a transverse section of the cavity presents a semilunar outline. Its upper and left angle forms a conical pouch, the conus arteriosus, from which the pulmonary artery arises. A tendinous band, called the tendon of the conus arteriosus, extends upward from the right atrioventricular fibrous ring and connects the posterior surface of the conus arteriosus to the aorta. === Shape === The left ventricle is longer and more conical in shape than the right, and on transverse section its concavity presents an oval or nearly circular outline. It forms a small part of the sternocostal surface and a considerable part of the diaphragmatic surface of the heart; it also forms the apex of the heart. The left ventricle is thicker and more muscular than the right ventricle because it pumps blood at a higher pressure. The right ventricle is triangular in shape and extends from the tricuspid valve in the right atrium to near the apex of the heart. Its wall is thickest at the apex and thins towards its base at the atrium. When viewed via cross section however, the right ventricle seems to be crescent shaped. The right ventricle is made of two components: the sinus and the conus. The Sinus is the inflow which flows away from the tricuspid valve. Three bands made from muscle, separate the right ventricle: the parietal, the septal, and the moderator band. The moderator band connects from the base of the anterior papillary muscle to the ventricular septum. === Development === By early maturity, the walls of the left ventricle have thickened from three to six times greater than that of the right ventricle. This reflects the typical five times greater pressure workload this chamber performs while accepting blood returning from the pulmonary veins at ~80mmHg pressure (equivalent to around 11 kPa) and pushing it forward to the typical ~120mmHg pressure (around 16.3 kPa) in the aorta during each heartbeat. (The pressures stated are resting values and stated as relative to surrounding atmospheric which is the typical \"0\" reference pressure used in medicine.) == Function == During systole, the ventricles contract, pumping blood through the body. During diastole, the ventricles relax and fill with blood again. The left ventricle receives oxygenated blood from the left atrium via the mitral valve and pumps it through the aorta via the aortic valve, into the systemic circulation. The left ventricular muscle must relax and contract quickly and be able to increase or lower its pumping capacity under the control of the nervous system. In the diastolic phase, it has to relax very quickly after each contraction so as to quickly fill with the oxygenated blood flowing from the pulmonary veins. Likewise in the systolic phase, the left ventricle must contract rapidly and forcibly to pump this blood into the aorta, overcoming the much higher aortic pressure. The extra pressure exerted is also needed to stretch the aorta and other arteries to accommodate the increase in blood volume. The right ventricle receives deoxygenated blood from the right atrium via the tricuspid valve and pumps it into the pulmonary artery via the pulmonary valve, into the pulmonary circulation. === Pumping volume === The typical healthy adult heart pumping volume is ~5 liters/min, resting. Maximum capacity pumping volume extends from ~25 liters/min for non-athletes to as high as ~45 liters/min for Olympic level athletes. === Volumes === In cardiology, the performance of the ventricles are measured with several volumetric parameters, including end-diastolic volume (EDV), end-systolic volume (ESV), stroke volume (SV) and ejection fraction (Ef). === Pressures === Ventricular pressure is a measure of blood pressure within the ventricles of the heart. ==== Left ==== During most of the cardiac cycle, ventricular pressure is less than the pressure in the aorta, but during systole, the ventricular pressure rapidly increases, and the two pressures become equal to each other (represented by the junction of the blue and red lines on the diagram on this page), the aortic valve opens, and blood is pumped to the body. Elevated left ventricular end-diastolic pressure has been described as a risk factor in cardiac surgery.Noninvasive approximations have been described. An elevated pressure difference between the aortic pressure and the left ventricular pressure may be indicative of aortic stenosis. ==== Right ==== Right ventricular pressure demonstrates a different pressure-volume loop than left ventricular pressure. === Dimensions === The heart and its performance are also commonly measured in terms of dimensions, which in this case means one-dimensional distances, usually measured in millimeters. This is not as informative as volumes but may be much easier to estimate with (e.g., M-Mode echocardiography or with sonomicrometry, which is mostly used for animal model research). Optimally, it is specified with which plane the distance is measured in, e.g. the dimension of the longitudinal plane. Fractional shortening (FS) is the fraction of any diastolic dimension that is lost in systole. When referring to endocardial luminal distances, it is EDD minus ESD divided by EDD (times 100 when measured in percentage). Normal values may differ somewhat dependent on which anatomical plane is used to measure the distances. Normal range is 25\u201345%, Mild is 20\u201325%, Moderate is 15\u201320%, and Severe is <15%. Cardiology Diagnostic Tests Midwall fractional shortening may also be used to measure diastolic/systolic changes for inter-ventricular septal dimensions and posterior wall dimensions. However, both endocardial and midwall fractional shortening are dependent on myocardial wall thickness, and thereby dependent on long-axis function. By comparison, a measure of short-axis function termed epicardial volume change (EVC) is independent of myocardial wall thickness and represents isolated short-axis function. == Clinical significance == Cardiac dysrhythmia is an irregular heartbeat that can occur in the ventricles or atria. Normally the heartbeat is initiated in the SA node of the atrium but initiation can also occur in the Purkinje fibres of the ventricles, giving rise to premature ventricular contractions, also called ventricular extra beats. When these beats become grouped the condition is known as ventricular tachycardia.Another form of arrhythmia is that of the ventricular escape beat. This can happen as a compensatory mechanism when there is a problem in the conduction system from the SA node.((cn}} The most severe form of arrhythmia is ventricular fibrillation which is the most common cause of cardiac arrest and subsequent sudden death. Ventricular septal defect Atrioventricular septal defect https://en.wikipedia.org/wiki/Ventricle_(heart) From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
    "bbox": {
     "min": [
-     -0.0216,
-     -0.0813,
-     1.2389
+     -0.0199,
+     -0.0808,
+     1.2376
     ],
     "max": [
-     0.061,
-     -0.0143,
-     1.3313
+     0.057,
+     -0.0091,
+     1.3344
     ]
-   },
-   "tris": 2096
+   }
   },
   "left-atrium": {
    "id": "left-atrium",
@@ -114750,61 +114764,28 @@
     "Heart.g",
     "Arterial system.g"
    ],
-   "tissue": "muscle",
+   "tissue": "heart",
    "tissues": [
-    "muscle"
+    "heart"
    ],
-   "source_material": "Trapezius",
+   "source_material": "heart",
    "optional": false,
-   "tris_source": 2092,
-   "description": "ATRIUM (HEART) The atrium (Latin: \u0101trium, lit.\u2009'entry hall') or auricle is the upper chamber through which blood enters the ventricles of the heart. There are two atria in the human heart \u2013 the left atrium receives blood from the pulmonary (lung) circulation, and the right atrium receives blood from the venae cavae (venous circulation). The atria receive blood while relaxed (diastole), then contract (systole) to move blood to the ventricles. All animals with a closed circulatory system have at least one atrium. Humans have two atria. Formerly, the atrium was called the \u2018auricle\u2019. That term is still used to describe this chamber in some other animals, such as the Mollusca. They have thicker muscular walls than the atria do. Each atrium is roughly cube-shaped except for an ear-shaped projection called an auricle. == Structure == Humans have a four-chambered heart consisting of the right atrium, left atrium, right ventricle, and left ventricle. The atria are the two upper chambers. The right atrium receives and holds deoxygenated blood from the superior vena cava, inferior vena cava, anterior cardiac veins, smallest cardiac veins and the coronary sinus, which it then sends down to the right ventricle (through the tricuspid valve), which in turn sends it to the pulmonary artery for pulmonary circulation. The left atrium receives the oxygenated blood from the left and right pulmonary veins, which it pumps to the left ventricle (through the mitral valve) for pumping out through the aorta for systemic circulation. The right atrium and right ventricle are often referred to as the right heart; similarly, the left atrium and left ventricle are often referred to as the left heart. The atria do not have valves at their inlets, and as a result, a venous pulsation is normal and can be detected in the jugular vein as the jugular venous pressure. Internally, there are the rough pectinate muscles and crista terminalis of His, which act as a boundary inside the atrium and the smooth-walled part of the right atrium, the sinus venarum, which are derived from the sinus venosus. The sinus venarum is the adult remnant of the sinus venous and it surrounds the openings of the venae cavae and the coronary sinus. Attached to the right atrium is the right atrial appendage \u2013 a pouch-like extension of the pectinate muscles. The interatrial septum separates the right atrium from the left atrium; this is marked by a depression in the right atrium \u2013 the fossa ovalis. The atria are depolarised by calcium. High in the upper part of the left atrium is a muscular ear-shaped pouch \u2013 the left atrial appendage. This appears to \"function as a decompression chamber during left ventricular systole and during other periods when left atrial pressure is high\". With certain conditions, it may be associated with risks of stroke from blood clot formation, because of which surgeons may choose to close it during open-heart surgery. === Conduction system === The sinoatrial (SA) node is located in the posterior aspect of the right atrium, next to the superior vena cava. This is a group of pacemaker cells which spontaneously depolarize to create an action potential. The cardiac action potential then spreads across both atria causing them to contract, forcing the blood they hold into their corresponding ventricles. The atrioventricular node (AV node) is another node in the cardiac electrical conduction system. This is located between the atria and the ventricles. === Blood supply === The left atrium is supplied mainly by the left circumflex coronary artery, and its small branches. The oblique vein of the left atrium is partly responsible for venous drainage; it derives from the embryonic left superior vena cava. === Development === During embryogenesis at about two weeks, a primitive atrium begins to be formed. It begins as one chamber, which over the following two weeks becomes divided by the septum primum into the left atrium and the right atrium. The interatrial septum has an opening in the right atrium, the foramen ovale, which provides access to the left atrium; this connects the two chambers, which is essential for fetal blood circulation. At birth, when the first breath is taken fetal blood flow is reversed to travel through the lungs. The foramen ovale is no longer needed and it closes to leave a depression (the fossa ovalis) in the atrial wall. In some cases, the foramen ovale fails to close. This abnormality is present in approximately 25% of the general population. This is known as a patent foramen ovale, an atrial septal defect. It is mostly unproblematic, although it can be associated with paradoxical embolization and stroke. Within the fetal right atrium, blood from the inferior vena cava and the superior vena cava flow in separate streams to different locations in the heart; this has been reported to occur through the Coand\u0103 effect. == Function == In human physiology, the atria facilitate circulation primarily by allowing uninterrupted venous flow to the heart during ventricular systole. By being partially empty and distensible, atria prevent the interruption of venous flow to the heart that would occur during ventricular systole if the veins ended at the inlet valves of the heart. In normal physiologic states, the output of the heart is pulsatile, and the venous inflow to the heart is continuous and non-pulsatile. But without functioning atria, venous flow becomes pulsatile, and the overall circulation rate decreases significantly. Atria have four essential characteristics that cause them to promote continuous venous flow. (1) There are no atrial inlet valves to interrupt blood flow during atrial systole. (2) The atrial systole contractions are incomplete and thus do not contract to the extent that would block flow from the veins through the atria into the ventricles. During atrial systole, blood not only empties from the atria to the ventricles, but blood continues to flow uninterrupted from the veins right through the atria into the ventricles. (3) The atrial contractions must be gentle enough so that the force of contraction does not exert significant back pressure that would impede venous flow. (4) The \"let go\" of the atria must be timed so that they relax before the start of ventricular contraction, to be able to accept venous flow without interruption. By preventing the inertia of interrupted venous flow that would otherwise occur at each ventricular systole, atria allow approximately 75% more cardiac output than would otherwise occur. The fact that atrial contraction is 15% of the amount of the succeeding ventricular ejection has led to a misplaced emphasis on their role in pumping up the ventricles (the so-called \"atrial kick\"), whereas the key benefit of atria is in preventing circulatory inertia and allowing uninterrupted venous flow to the heart. Also of importance in maintaining the blood flow are the presence of atrial volume receptors. These are low-pressure baroreceptors in the atria, which send signals to the hypothalamus when a drop in atrial pressure (which indicates a drop in blood volume) is detected. This triggers a release of vasopressin. == Left atrial appendage == The left atrial appendage can be seen on a standard posteroanterior x-ray, where the lower level of the left hilum becomes concave. The left atrial appendage can serve as an approach for mitral valve surgery. == Disorders == === Atrial septal defect === In an adult, an atrial septal defect results in the flow of blood in the reverse direction \u2013 from the left atrium to the right \u2013 which reduces cardiac output, potentially causing cardiac failure, and in severe or untreated cases cardiac arrest and sudden death. === Left atrial appendage thrombosis === In patients with atrial fibrillation, mitral valve disease, and other conditions, blood clots have a tendency to form in the left atrial appendage. The clots may dislodge (forming emboli), which may lead to ischemic damage to the brain, kidneys, or other organs supplied by the systemic circulation. In those with uncontrollable atrial fibrillation, left atrial appendage excision may be performed at the time of any open heart surgery to prevent future clot formation within the appendage. === Functional abnormalities === Wolff-Parkinson-White syndrome Atrial flutter Atrial tachycardia Sinus tachycardia Multifocal atrial tachycardia \u2013 several types Premature atrial contraction == Other animals == Many other animals, including mammals, also have four-chambered hearts, which have a similar function. Some animals (amphibians and reptiles) have a three-chambered heart, in which the blood from each atrium is mixed in the single ventricle before being pumped to the aorta. In these animals, the left atrium still serves the purpose of collecting blood from the pulmonary veins. In some fish, the circulatory system is very simple: a two-chambered heart including one atrium and one ventricle. Among sharks, the heart consists of four chambers arranged serially (and therefore called a serial heart): blood flows into the most posterior chamber, the sinus venosus, and then to the atrium which moves it to the third chamber, the ventricle, before it reaches the conus anteriosus, which itself is connected to the ventral aorta. This is considered a primitive arrangement, and many vertebrates have condensed the atrium with the sinus venosus and the ventricle with the conus anteriosus. With the advent of lungs came a partitioning of the atrium into two parts divided by a septum. Among frogs, the oxygenated and deoxygenated blood is mixed in the ventricle before being pumped out to the body's organs; in turtles, the ventricle is almost entirely divided by a septum, but retains an opening through which some mixing of blood occurs. In birds, mammals, and some other reptiles (alligators in particular) the partitioning of both chambers is complete. https://en.wikipedia.org/wiki/Atrium_(heart)",
+   "tris_source": 33946,
+   "tris": 33946,
+   "description": "ATRIUM (HEART) The atrium (Latin: \u0101trium, lit.\u2009'entry hall') or auricle is the upper chamber through which blood enters the ventricles of the heart. There are two atria in the human heart \u2013 the left atrium receives blood from the pulmonary (lung) circulation, and the right atrium receives blood from the venae cavae (venous circulation). The atria receive blood while relaxed (diastole), then contract (systole) to move blood to the ventricles. All animals with a closed circulatory system have at least one atrium. Humans have two atria. Formerly, the atrium was called the \u2018auricle\u2019. That term is still used to describe this chamber in some other animals, such as the Mollusca. They have thicker muscular walls than the atria do. Each atrium is roughly cube-shaped except for an ear-shaped projection called an auricle. == Structure == Humans have a four-chambered heart consisting of the right atrium, left atrium, right ventricle, and left ventricle. The atria are the two upper chambers. The right atrium receives and holds deoxygenated blood from the superior vena cava, inferior vena cava, anterior cardiac veins, smallest cardiac veins and the coronary sinus, which it then sends down to the right ventricle (through the tricuspid valve), which in turn sends it to the pulmonary artery for pulmonary circulation. The left atrium receives the oxygenated blood from the left and right pulmonary veins, which it pumps to the left ventricle (through the mitral valve) for pumping out through the aorta for systemic circulation. The right atrium and right ventricle are often referred to as the right heart; similarly, the left atrium and left ventricle are often referred to as the left heart. The atria do not have valves at their inlets, and as a result, a venous pulsation is normal and can be detected in the jugular vein as the jugular venous pressure. Internally, there are the rough pectinate muscles and crista terminalis of His, which act as a boundary inside the atrium and the smooth-walled part of the right atrium, the sinus venarum, which are derived from the sinus venosus. The sinus venarum is the adult remnant of the sinus venous and it surrounds the openings of the venae cavae and the coronary sinus. Attached to the right atrium is the right atrial appendage \u2013 a pouch-like extension of the pectinate muscles. The interatrial septum separates the right atrium from the left atrium; this is marked by a depression in the right atrium \u2013 the fossa ovalis. The atria are depolarised by calcium. High in the upper part of the left atrium is a muscular ear-shaped pouch \u2013 the left atrial appendage. This appears to \"function as a decompression chamber during left ventricular systole and during other periods when left atrial pressure is high\". With certain conditions, it may be associated with risks of stroke from blood clot formation, because of which surgeons may choose to close it during open-heart surgery. === Conduction system === The sinoatrial (SA) node is located in the posterior aspect of the right atrium, next to the superior vena cava. This is a group of pacemaker cells which spontaneously depolarize to create an action potential. The cardiac action potential then spreads across both atria causing them to contract, forcing the blood they hold into their corresponding ventricles. The atrioventricular node (AV node) is another node in the cardiac electrical conduction system. This is located between the atria and the ventricles. === Blood supply === The left atrium is supplied mainly by the left circumflex coronary artery, and its small branches. The oblique vein of the left atrium is partly responsible for venous drainage; it derives from the embryonic left superior vena cava. === Development === During embryogenesis at about two weeks, a primitive atrium begins to be formed. It begins as one chamber, which over the following two weeks becomes divided by the septum primum into the left atrium and the right atrium. The interatrial septum has an opening in the right atrium, the foramen ovale, which provides access to the left atrium; this connects the two chambers, which is essential for fetal blood circulation. At birth, when the first breath is taken fetal blood flow is reversed to travel through the lungs. The foramen ovale is no longer needed and it closes to leave a depression (the fossa ovalis) in the atrial wall. In some cases, the foramen ovale fails to close. This abnormality is present in approximately 25% of the general population. This is known as a patent foramen ovale, an atrial septal defect. It is mostly unproblematic, although it can be associated with paradoxical embolization and stroke. Within the fetal right atrium, blood from the inferior vena cava and the superior vena cava flow in separate streams to different locations in the heart; this has been reported to occur through the Coand\u0103 effect. == Function == In human physiology, the atria facilitate circulation primarily by allowing uninterrupted venous flow to the heart during ventricular systole. By being partially empty and distensible, atria prevent the interruption of venous flow to the heart that would occur during ventricular systole if the veins ended at the inlet valves of the heart. In normal physiologic states, the output of the heart is pulsatile, and the venous inflow to the heart is continuous and non-pulsatile. But without functioning atria, venous flow becomes pulsatile, and the overall circulation rate decreases significantly. Atria have four essential characteristics that cause them to promote continuous venous flow. (1) There are no atrial inlet valves to interrupt blood flow during atrial systole. (2) The atrial systole contractions are incomplete and thus do not contract to the extent that would block flow from the veins through the atria into the ventricles. During atrial systole, blood not only empties from the atria to the ventricles, but blood continues to flow uninterrupted from the veins right through the atria into the ventricles. (3) The atrial contractions must be gentle enough so that the force of contraction does not exert significant back pressure that would impede venous flow. (4) The \"let go\" of the atria must be timed so that they relax before the start of ventricular contraction, to be able to accept venous flow without interruption. By preventing the inertia of interrupted venous flow that would otherwise occur at each ventricular systole, atria allow approximately 75% more cardiac output than would otherwise occur. The fact that atrial contraction is 15% of the amount of the succeeding ventricular ejection has led to a misplaced emphasis on their role in pumping up the ventricles (the so-called \"atrial kick\"), whereas the key benefit of atria is in preventing circulatory inertia and allowing uninterrupted venous flow to the heart. Also of importance in maintaining the blood flow are the presence of atrial volume receptors. These are low-pressure baroreceptors in the atria, which send signals to the hypothalamus when a drop in atrial pressure (which indicates a drop in blood volume) is detected. This triggers a release of vasopressin. == Left atrial appendage == The left atrial appendage can be seen on a standard posteroanterior x-ray, where the lower level of the left hilum becomes concave. The left atrial appendage can serve as an approach for mitral valve surgery. == Disorders == === Atrial septal defect === In an adult, an atrial septal defect results in the flow of blood in the reverse direction \u2013 from the left atrium to the right \u2013 which reduces cardiac output, potentially causing cardiac failure, and in severe or untreated cases cardiac arrest and sudden death. === Left atrial appendage thrombosis === In patients with atrial fibrillation, mitral valve disease, and other conditions, blood clots have a tendency to form in the left atrial appendage. The clots may dislodge (forming emboli), which may lead to ischemic damage to the brain, kidneys, or other organs supplied by the systemic circulation. In those with uncontrollable atrial fibrillation, left atrial appendage excision may be performed at the time of any open heart surgery to prevent future clot formation within the appendage. === Functional abnormalities === Wolff-Parkinson-White syndrome Atrial flutter Atrial tachycardia Sinus tachycardia Multifocal atrial tachycardia \u2013 several types Premature atrial contraction == Other animals == Many other animals, including mammals, also have four-chambered hearts, which have a similar function. Some animals (amphibians and reptiles) have a three-chambered heart, in which the blood from each atrium is mixed in the single ventricle before being pumped to the aorta. In these animals, the left atrium still serves the purpose of collecting blood from the pulmonary veins. In some fish, the circulatory system is very simple: a two-chambered heart including one atrium and one ventricle. Among sharks, the heart consists of four chambers arranged serially (and therefore called a serial heart): blood flows into the most posterior chamber, the sinus venosus, and then to the atrium which moves it to the third chamber, the ventricle, before it reaches the conus anteriosus, which itself is connected to the ventral aorta. This is considered a primitive arrangement, and many vertebrates have condensed the atrium with the sinus venosus and the ventricle with the conus anteriosus. With the advent of lungs came a partitioning of the atrium into two parts divided by a septum. Among frogs, the oxygenated and deoxygenated blood is mixed in the ventricle before being pumped out to the body's organs; in turtles, the ventricle is almost entirely divided by a septum, but retains an opening through which some mixing of blood occurs. In birds, mammals, and some other reptiles (alligators in particular) the partitioning of both chambers is complete. https://en.wikipedia.org/wiki/Atrium_(heart) From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
    "bbox": {
     "min": [
-     -0.0234,
-     -0.0551,
-     1.2632
+     -0.0276,
+     -0.0355,
+     1.2747
     ],
     "max": [
-     0.0657,
-     0.0317,
-     1.3378
+     0.0499,
+     0.0238,
+     1.3468
     ]
-   },
-   "tris": 479
-  },
-  "inferior-papillary-muscle-of-left-ventricle": {
-   "id": "inferior-papillary-muscle-of-left-ventricle",
-   "name": "Inferior papillary muscle of left ventricle",
-   "source_name": "Inferior papillary muscle of left ventricle",
-   "side": null,
-   "role": "organ",
-   "system": "cardiovascular",
-   "parents": [
-    "Left ventricle",
-    "Heart.g",
-    "Arterial system.g"
-   ],
-   "tissue": "muscle",
-   "tissues": [
-    "muscle"
-   ],
-   "source_material": "Trapezius",
-   "optional": false,
-   "tris_source": 638,
-   "description": null,
-   "bbox": {
-    "min": [
-     0.0484,
-     -0.0504,
-     1.2507
-    ],
-    "max": [
-     0.078,
-     -0.0073,
-     1.2825
-    ]
-   },
-   "tris": 146
+   }
   },
   "left-ventricle": {
    "id": "left-ventricle",
@@ -114817,348 +114798,28 @@
     "Heart.g",
     "Arterial system.g"
    ],
-   "tissue": "muscle",
+   "tissue": "heart",
    "tissues": [
-    "muscle"
+    "heart"
    ],
-   "source_material": "Trapezius",
+   "source_material": "heart",
    "optional": false,
-   "tris_source": 9122,
-   "description": "VENTRICLE (HEART) A ventricle is one of two large chambers toward the bottom of the heart that collect and expel blood received from an atrium towards the peripheral beds within the body and lungs. The atrium (an adjacent/upper heart chamber that is smaller than a ventricle) primes the pump. In a four-chambered heart, such as that in humans, there are two ventricles that operate in a double circulatory system: the right ventricle pumps blood into the pulmonary circulation to the lungs, and the left ventricle pumps blood into the systemic circulation through the aorta. The term \"interventricular\" means between the ventricles (for example the interventricular septum), while \"intraventricular\" means within one ventricle (for example an intraventricular block). == Structure == Ventricles have thicker walls than atria and generate higher blood pressures. The physiological load on the ventricles requiring pumping of blood throughout the body and lungs is much greater than the pressure generated by the atria to fill the ventricles. Further, the left ventricle has thicker walls than the right because it needs to pump blood to most of the body while the right ventricle fills only the lungs.On the inner walls of the ventricles are irregular muscular columns called trabeculae carneae which cover all of the inner ventricular surfaces except that of the conus arteriosus, in the right ventricle. There are three types of these muscles. The third type, the papillary muscles, give origin at their apices to the chordae tendinae which attach to the cusps of the tricuspid valve and to the mitral valve. The mass of the left ventricle, as estimated by magnetic resonance imaging, averages 143 g \u00b1 38.4 g, with a range of 87\u0096\u2013224 g. The right ventricle is equal in size to the left ventricle and contains roughly 85 millilitres (3 imp fl oz; 3 US fl oz) in the adult. Its upper front surface is circled and convex, and forms much of the sternocostal surface of the heart. Its under surface is flattened, forming part of the diaphragmatic surface of the heart that rests upon the diaphragm. Its posterior wall is formed by the ventricular septum, which bulges into the right ventricle, so that a transverse section of the cavity presents a semilunar outline. Its upper and left angle forms a conical pouch, the conus arteriosus, from which the pulmonary artery arises. A tendinous band, called the tendon of the conus arteriosus, extends upward from the right atrioventricular fibrous ring and connects the posterior surface of the conus arteriosus to the aorta. === Shape === The left ventricle is longer and more conical in shape than the right, and on transverse section its concavity presents an oval or nearly circular outline. It forms a small part of the sternocostal surface and a considerable part of the diaphragmatic surface of the heart; it also forms the apex of the heart. The left ventricle is thicker and more muscular than the right ventricle because it pumps blood at a higher pressure. The right ventricle is triangular in shape and extends from the tricuspid valve in the right atrium to near the apex of the heart. Its wall is thickest at the apex and thins towards its base at the atrium. When viewed via cross section however, the right ventricle seems to be crescent shaped. The right ventricle is made of two components: the sinus and the conus. The Sinus is the inflow which flows away from the tricuspid valve. Three bands made from muscle, separate the right ventricle: the parietal, the septal, and the moderator band. The moderator band connects from the base of the anterior papillary muscle to the ventricular septum. === Development === By early maturity, the walls of the left ventricle have thickened from three to six times greater than that of the right ventricle. This reflects the typical five times greater pressure workload this chamber performs while accepting blood returning from the pulmonary veins at ~80mmHg pressure (equivalent to around 11 kPa) and pushing it forward to the typical ~120mmHg pressure (around 16.3 kPa) in the aorta during each heartbeat. (The pressures stated are resting values and stated as relative to surrounding atmospheric which is the typical \"0\" reference pressure used in medicine.) == Function == During systole, the ventricles contract, pumping blood through the body. During diastole, the ventricles relax and fill with blood again. The left ventricle receives oxygenated blood from the left atrium via the mitral valve and pumps it through the aorta via the aortic valve, into the systemic circulation. The left ventricular muscle must relax and contract quickly and be able to increase or lower its pumping capacity under the control of the nervous system. In the diastolic phase, it has to relax very quickly after each contraction so as to quickly fill with the oxygenated blood flowing from the pulmonary veins. Likewise in the systolic phase, the left ventricle must contract rapidly and forcibly to pump this blood into the aorta, overcoming the much higher aortic pressure. The extra pressure exerted is also needed to stretch the aorta and other arteries to accommodate the increase in blood volume. The right ventricle receives deoxygenated blood from the right atrium via the tricuspid valve and pumps it into the pulmonary artery via the pulmonary valve, into the pulmonary circulation. === Pumping volume === The typical healthy adult heart pumping volume is ~5 liters/min, resting. Maximum capacity pumping volume extends from ~25 liters/min for non-athletes to as high as ~45 liters/min for Olympic level athletes. === Volumes === In cardiology, the performance of the ventricles are measured with several volumetric parameters, including end-diastolic volume (EDV), end-systolic volume (ESV), stroke volume (SV) and ejection fraction (Ef). === Pressures === Ventricular pressure is a measure of blood pressure within the ventricles of the heart. ==== Left ==== During most of the cardiac cycle, ventricular pressure is less than the pressure in the aorta, but during systole, the ventricular pressure rapidly increases, and the two pressures become equal to each other (represented by the junction of the blue and red lines on the diagram on this page), the aortic valve opens, and blood is pumped to the body. Elevated left ventricular end-diastolic pressure has been described as a risk factor in cardiac surgery.Noninvasive approximations have been described. An elevated pressure difference between the aortic pressure and the left ventricular pressure may be indicative of aortic stenosis. ==== Right ==== Right ventricular pressure demonstrates a different pressure-volume loop than left ventricular pressure. === Dimensions === The heart and its performance are also commonly measured in terms of dimensions, which in this case means one-dimensional distances, usually measured in millimeters. This is not as informative as volumes but may be much easier to estimate with (e.g., M-Mode echocardiography or with sonomicrometry, which is mostly used for animal model research). Optimally, it is specified with which plane the distance is measured in, e.g. the dimension of the longitudinal plane. Fractional shortening (FS) is the fraction of any diastolic dimension that is lost in systole. When referring to endocardial luminal distances, it is EDD minus ESD divided by EDD (times 100 when measured in percentage). Normal values may differ somewhat dependent on which anatomical plane is used to measure the distances. Normal range is 25\u201345%, Mild is 20\u201325%, Moderate is 15\u201320%, and Severe is <15%. Cardiology Diagnostic Tests Midwall fractional shortening may also be used to measure diastolic/systolic changes for inter-ventricular septal dimensions and posterior wall dimensions. However, both endocardial and midwall fractional shortening are dependent on myocardial wall thickness, and thereby dependent on long-axis function. By comparison, a measure of short-axis function termed epicardial volume change (EVC) is independent of myocardial wall thickness and represents isolated short-axis function. == Clinical significance == Cardiac dysrhythmia is an irregular heartbeat that can occur in the ventricles or atria. Normally the heartbeat is initiated in the SA node of the atrium but initiation can also occur in the Purkinje fibres of the ventricles, giving rise to premature ventricular contractions, also called ventricular extra beats. When these beats become grouped the condition is known as ventricular tachycardia.Another form of arrhythmia is that of the ventricular escape beat. This can happen as a compensatory mechanism when there is a problem in the conduction system from the SA node.((cn}} The most severe form of arrhythmia is ventricular fibrillation which is the most common cause of cardiac arrest and subsequent sudden death. Ventricular septal defect Atrioventricular septal defect https://en.wikipedia.org/wiki/Ventricle_(heart)",
+   "tris_source": 9350,
+   "tris": 9350,
+   "description": "VENTRICLE (HEART) A ventricle is one of two large chambers toward the bottom of the heart that collect and expel blood received from an atrium towards the peripheral beds within the body and lungs. The atrium (an adjacent/upper heart chamber that is smaller than a ventricle) primes the pump. In a four-chambered heart, such as that in humans, there are two ventricles that operate in a double circulatory system: the right ventricle pumps blood into the pulmonary circulation to the lungs, and the left ventricle pumps blood into the systemic circulation through the aorta. The term \"interventricular\" means between the ventricles (for example the interventricular septum), while \"intraventricular\" means within one ventricle (for example an intraventricular block). == Structure == Ventricles have thicker walls than atria and generate higher blood pressures. The physiological load on the ventricles requiring pumping of blood throughout the body and lungs is much greater than the pressure generated by the atria to fill the ventricles. Further, the left ventricle has thicker walls than the right because it needs to pump blood to most of the body while the right ventricle fills only the lungs.On the inner walls of the ventricles are irregular muscular columns called trabeculae carneae which cover all of the inner ventricular surfaces except that of the conus arteriosus, in the right ventricle. There are three types of these muscles. The third type, the papillary muscles, give origin at their apices to the chordae tendinae which attach to the cusps of the tricuspid valve and to the mitral valve. The mass of the left ventricle, as estimated by magnetic resonance imaging, averages 143 g \u00b1 38.4 g, with a range of 87\u0096\u2013224 g. The right ventricle is equal in size to the left ventricle and contains roughly 85 millilitres (3 imp fl oz; 3 US fl oz) in the adult. Its upper front surface is circled and convex, and forms much of the sternocostal surface of the heart. Its under surface is flattened, forming part of the diaphragmatic surface of the heart that rests upon the diaphragm. Its posterior wall is formed by the ventricular septum, which bulges into the right ventricle, so that a transverse section of the cavity presents a semilunar outline. Its upper and left angle forms a conical pouch, the conus arteriosus, from which the pulmonary artery arises. A tendinous band, called the tendon of the conus arteriosus, extends upward from the right atrioventricular fibrous ring and connects the posterior surface of the conus arteriosus to the aorta. === Shape === The left ventricle is longer and more conical in shape than the right, and on transverse section its concavity presents an oval or nearly circular outline. It forms a small part of the sternocostal surface and a considerable part of the diaphragmatic surface of the heart; it also forms the apex of the heart. The left ventricle is thicker and more muscular than the right ventricle because it pumps blood at a higher pressure. The right ventricle is triangular in shape and extends from the tricuspid valve in the right atrium to near the apex of the heart. Its wall is thickest at the apex and thins towards its base at the atrium. When viewed via cross section however, the right ventricle seems to be crescent shaped. The right ventricle is made of two components: the sinus and the conus. The Sinus is the inflow which flows away from the tricuspid valve. Three bands made from muscle, separate the right ventricle: the parietal, the septal, and the moderator band. The moderator band connects from the base of the anterior papillary muscle to the ventricular septum. === Development === By early maturity, the walls of the left ventricle have thickened from three to six times greater than that of the right ventricle. This reflects the typical five times greater pressure workload this chamber performs while accepting blood returning from the pulmonary veins at ~80mmHg pressure (equivalent to around 11 kPa) and pushing it forward to the typical ~120mmHg pressure (around 16.3 kPa) in the aorta during each heartbeat. (The pressures stated are resting values and stated as relative to surrounding atmospheric which is the typical \"0\" reference pressure used in medicine.) == Function == During systole, the ventricles contract, pumping blood through the body. During diastole, the ventricles relax and fill with blood again. The left ventricle receives oxygenated blood from the left atrium via the mitral valve and pumps it through the aorta via the aortic valve, into the systemic circulation. The left ventricular muscle must relax and contract quickly and be able to increase or lower its pumping capacity under the control of the nervous system. In the diastolic phase, it has to relax very quickly after each contraction so as to quickly fill with the oxygenated blood flowing from the pulmonary veins. Likewise in the systolic phase, the left ventricle must contract rapidly and forcibly to pump this blood into the aorta, overcoming the much higher aortic pressure. The extra pressure exerted is also needed to stretch the aorta and other arteries to accommodate the increase in blood volume. The right ventricle receives deoxygenated blood from the right atrium via the tricuspid valve and pumps it into the pulmonary artery via the pulmonary valve, into the pulmonary circulation. === Pumping volume === The typical healthy adult heart pumping volume is ~5 liters/min, resting. Maximum capacity pumping volume extends from ~25 liters/min for non-athletes to as high as ~45 liters/min for Olympic level athletes. === Volumes === In cardiology, the performance of the ventricles are measured with several volumetric parameters, including end-diastolic volume (EDV), end-systolic volume (ESV), stroke volume (SV) and ejection fraction (Ef). === Pressures === Ventricular pressure is a measure of blood pressure within the ventricles of the heart. ==== Left ==== During most of the cardiac cycle, ventricular pressure is less than the pressure in the aorta, but during systole, the ventricular pressure rapidly increases, and the two pressures become equal to each other (represented by the junction of the blue and red lines on the diagram on this page), the aortic valve opens, and blood is pumped to the body. Elevated left ventricular end-diastolic pressure has been described as a risk factor in cardiac surgery.Noninvasive approximations have been described. An elevated pressure difference between the aortic pressure and the left ventricular pressure may be indicative of aortic stenosis. ==== Right ==== Right ventricular pressure demonstrates a different pressure-volume loop than left ventricular pressure. === Dimensions === The heart and its performance are also commonly measured in terms of dimensions, which in this case means one-dimensional distances, usually measured in millimeters. This is not as informative as volumes but may be much easier to estimate with (e.g., M-Mode echocardiography or with sonomicrometry, which is mostly used for animal model research). Optimally, it is specified with which plane the distance is measured in, e.g. the dimension of the longitudinal plane. Fractional shortening (FS) is the fraction of any diastolic dimension that is lost in systole. When referring to endocardial luminal distances, it is EDD minus ESD divided by EDD (times 100 when measured in percentage). Normal values may differ somewhat dependent on which anatomical plane is used to measure the distances. Normal range is 25\u201345%, Mild is 20\u201325%, Moderate is 15\u201320%, and Severe is <15%. Cardiology Diagnostic Tests Midwall fractional shortening may also be used to measure diastolic/systolic changes for inter-ventricular septal dimensions and posterior wall dimensions. However, both endocardial and midwall fractional shortening are dependent on myocardial wall thickness, and thereby dependent on long-axis function. By comparison, a measure of short-axis function termed epicardial volume change (EVC) is independent of myocardial wall thickness and represents isolated short-axis function. == Clinical significance == Cardiac dysrhythmia is an irregular heartbeat that can occur in the ventricles or atria. Normally the heartbeat is initiated in the SA node of the atrium but initiation can also occur in the Purkinje fibres of the ventricles, giving rise to premature ventricular contractions, also called ventricular extra beats. When these beats become grouped the condition is known as ventricular tachycardia.Another form of arrhythmia is that of the ventricular escape beat. This can happen as a compensatory mechanism when there is a problem in the conduction system from the SA node.((cn}} The most severe form of arrhythmia is ventricular fibrillation which is the most common cause of cardiac arrest and subsequent sudden death. Ventricular septal defect Atrioventricular septal defect https://en.wikipedia.org/wiki/Ventricle_(heart) From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
    "bbox": {
     "min": [
-     0.0025,
-     -0.0718,
-     1.2368
+     0.0068,
+     -0.0733,
+     1.2369
     ],
     "max": [
-     0.0823,
-     0.0156,
-     1.3263
+     0.0828,
+     0.0155,
+     1.3186
     ]
-   },
-   "tris": 2088
-  },
-  "left-coronary-leaflet": {
-   "id": "left-coronary-leaflet",
-   "name": "Left coronary leaflet",
-   "source_name": "Left coronary leaflet",
-   "side": null,
-   "role": "organ",
-   "system": "cardiovascular",
-   "parents": [
-    "Aortic valve.g",
-    "Root of aorta.g",
-    "Valvular complex of heart.g",
-    "Heart.g",
-    "Arterial system.g"
-   ],
-   "tissue": "cartilage",
-   "tissues": [
-    "cartilage"
-   ],
-   "source_material": "Cartilage",
-   "optional": false,
-   "tris_source": 374,
-   "description": "The two leaflets of the aortic valve that are attached to the (interventricular?) septum are named the left and right leaflets, and correspond to the right and left leaflets of the aortic valve, which they face. The third leaflet is called the anterior leaflet or the non-coronary leaflet (to maintain the nomenclature of the aortic valve).",
-   "bbox": {
-    "min": [
-     0.0131,
-     -0.0323,
-     1.3105
-    ],
-    "max": [
-     0.0281,
-     -0.0116,
-     1.3245
-    ]
-   },
-   "tris": 120
-  },
-  "non-coronary-leaflet": {
-   "id": "non-coronary-leaflet",
-   "name": "Non-coronary leaflet",
-   "source_name": "Non-coronary leaflet",
-   "side": null,
-   "role": "organ",
-   "system": "cardiovascular",
-   "parents": [
-    "Aortic valve.g",
-    "Root of aorta.g",
-    "Valvular complex of heart.g",
-    "Heart.g",
-    "Arterial system.g"
-   ],
-   "tissue": "cartilage",
-   "tissues": [
-    "cartilage"
-   ],
-   "source_material": "Cartilage",
-   "optional": false,
-   "tris_source": 128,
-   "description": null,
-   "bbox": {
-    "min": [
-     0.0012,
-     -0.0292,
-     1.3061
-    ],
-    "max": [
-     0.0185,
-     -0.01,
-     1.3225
-    ]
-   },
-   "tris": 120
-  },
-  "right-coronary-leaflet": {
-   "id": "right-coronary-leaflet",
-   "name": "Right coronary leaflet",
-   "source_name": "Right coronary leaflet",
-   "side": null,
-   "role": "organ",
-   "system": "cardiovascular",
-   "parents": [
-    "Aortic valve.g",
-    "Root of aorta.g",
-    "Valvular complex of heart.g",
-    "Heart.g",
-    "Arterial system.g"
-   ],
-   "tissue": "cartilage",
-   "tissues": [
-    "cartilage"
-   ],
-   "source_material": "Cartilage",
-   "optional": false,
-   "tris_source": 376,
-   "description": null,
-   "bbox": {
-    "min": [
-     0.0023,
-     -0.0384,
-     1.3067
-    ],
-    "max": [
-     0.0219,
-     -0.0243,
-     1.3233
-    ]
-   },
-   "tris": 120
-  },
-  "anterior-semilunar-leaflet-of-pulmonary-valve": {
-   "id": "anterior-semilunar-leaflet-of-pulmonary-valve",
-   "name": "Anterior semilunar leaflet of pulmonary valve",
-   "source_name": "Anterior semilunar leaflet of pulmonary valve",
-   "side": null,
-   "role": "organ",
-   "system": "cardiovascular",
-   "parents": [
-    "Pulmonary valve.g",
-    "Root of pulmonary trunk.g",
-    "Valvular complex of heart.g",
-    "Heart.g",
-    "Arterial system.g"
-   ],
-   "tissue": "cartilage",
-   "tissues": [
-    "cartilage"
-   ],
-   "source_material": "Cartilage",
-   "optional": false,
-   "tris_source": 1042,
-   "description": null,
-   "bbox": {
-    "min": [
-     0.0245,
-     -0.0636,
-     1.3095
-    ],
-    "max": [
-     0.043,
-     -0.0428,
-     1.3268
-    ]
-   },
-   "tris": 238
-  },
-  "left-semilunar-leaflet-of-pulmonary-valve": {
-   "id": "left-semilunar-leaflet-of-pulmonary-valve",
-   "name": "Left semilunar leaflet of pulmonary valve",
-   "source_name": "Left semilunar leaflet of pulmonary valve",
-   "side": null,
-   "role": "organ",
-   "system": "cardiovascular",
-   "parents": [
-    "Pulmonary valve.g",
-    "Root of pulmonary trunk.g",
-    "Valvular complex of heart.g",
-    "Heart.g",
-    "Arterial system.g"
-   ],
-   "tissue": "cartilage",
-   "tissues": [
-    "cartilage"
-   ],
-   "source_material": "Cartilage",
-   "optional": false,
-   "tris_source": 816,
-   "description": null,
-   "bbox": {
-    "min": [
-     0.0248,
-     -0.0458,
-     1.3102
-    ],
-    "max": [
-     0.0426,
-     -0.0307,
-     1.3271
-    ]
-   },
-   "tris": 186
-  },
-  "right-semilunar-leaflet-of-pulmonary-valve": {
-   "id": "right-semilunar-leaflet-of-pulmonary-valve",
-   "name": "Right semilunar leaflet of pulmonary valve",
-   "source_name": "Right semilunar leaflet of pulmonary valve",
-   "side": null,
-   "role": "organ",
-   "system": "cardiovascular",
-   "parents": [
-    "Pulmonary valve.g",
-    "Root of pulmonary trunk.g",
-    "Valvular complex of heart.g",
-    "Heart.g",
-    "Arterial system.g"
-   ],
-   "tissue": "cartilage",
-   "tissues": [
-    "cartilage"
-   ],
-   "source_material": "Cartilage",
-   "optional": false,
-   "tris_source": 1121,
-   "description": null,
-   "bbox": {
-    "min": [
-     0.0097,
-     -0.061,
-     1.313
-    ],
-    "max": [
-     0.0293,
-     -0.0362,
-     1.3307
-    ]
-   },
-   "tris": 256
-  },
-  "inferior-leaflet-of-right-atrioventricular-valve": {
-   "id": "inferior-leaflet-of-right-atrioventricular-valve",
-   "name": "Inferior leaflet of right atrioventricular valve",
-   "source_name": "Inferior leaflet of right atrioventricular valve",
-   "side": null,
-   "role": "organ",
-   "system": "cardiovascular",
-   "parents": [
-    "Right atrioventricular valve.g",
-    "Valvular complex of heart.g",
-    "Heart.g",
-    "Arterial system.g"
-   ],
-   "tissue": "ligament",
-   "tissues": [
-    "ligament"
-   ],
-   "source_material": "Ligament",
-   "optional": false,
-   "tris_source": 4038,
-   "description": null,
-   "bbox": {
-    "min": [
-     -0.019,
-     -0.049,
-     1.2517
-    ],
-    "max": [
-     0.0176,
-     -0.0163,
-     1.2802
-    ]
-   },
-   "tris": 924
-  },
-  "septal-leaflet-of-right-atrioventricular-valve": {
-   "id": "septal-leaflet-of-right-atrioventricular-valve",
-   "name": "Septal leaflet of right atrioventricular valve",
-   "source_name": "Septal leaflet of right atrioventricular valve",
-   "side": null,
-   "role": "organ",
-   "system": "cardiovascular",
-   "parents": [
-    "Right atrioventricular valve.g",
-    "Valvular complex of heart.g",
-    "Heart.g",
-    "Arterial system.g"
-   ],
-   "tissue": "ligament",
-   "tissues": [
-    "ligament"
-   ],
-   "source_material": "Ligament",
-   "optional": false,
-   "tris_source": 3706,
-   "description": null,
-   "bbox": {
-    "min": [
-     -0.0062,
-     -0.0412,
-     1.2769
-    ],
-    "max": [
-     0.0312,
-     -0.0162,
-     1.3011
-    ]
-   },
-   "tris": 848
-  },
-  "posterior-leaflet-of-left-atrioventricular-valve": {
-   "id": "posterior-leaflet-of-left-atrioventricular-valve",
-   "name": "Posterior leaflet of left atrioventricular valve",
-   "source_name": "Posterior leaflet of left atrioventricular valve",
-   "side": null,
-   "role": "organ",
-   "system": "cardiovascular",
-   "parents": [
-    "Right atrioventricular valve.g",
-    "Valvular complex of heart.g",
-    "Heart.g",
-    "Arterial system.g"
-   ],
-   "tissue": "ligament",
-   "tissues": [
-    "ligament"
-   ],
-   "source_material": "Ligament",
-   "optional": false,
-   "tris_source": 3132,
-   "description": null,
-   "bbox": {
-    "min": [
-     0.0145,
-     -0.0261,
-     1.2629
-    ],
-    "max": [
-     0.0656,
-     0.0129,
-     1.2962
-    ]
-   },
-   "tris": 716
+   }
   },
   "bifurcation-of-pulmonary-trunk": {
    "id": "bifurcation-of-pulmonary-trunk",
@@ -116122,12 +115783,13 @@
      1.238
     ],
     "max": [
-     0.0768,
+     0.0775,
      0.0097,
-     1.2581
+     1.2582
     ]
    },
-   "tris": 1730
+   "tris": 1730,
+   "file": "heart.glb"
   },
   "right-coronary-artery": {
    "id": "right-coronary-artery",
@@ -116150,17 +115812,18 @@
    "description": "In the blood supply of the heart, the right coronary artery (RCA) is an artery originating above the right cusp of the aortic valve, at the right aortic sinus in the heart. It travels down the right coronary sulcus, towards the crux of the heart. It supplies the right side of the heart, and the interventricular septum. == Structure == The right coronary artery originates above the right aortic sinus above the aortic valve. It passes through the right coronary sulcus (right atrioventricular groove), towards the crux of the heart. It gives off many branches, including the posterior interventricular artery, the right marginal artery, the conus artery, and the sinoatrial nodal artery. === Segments === Proximal: starting at RCA origin, spanning half the distance to the acute margin Middle: from proximal segment to the acute margin Distal: from middle segment to origination point of the posterior interventricular artery, where the posterior interventricular sulcus meets the atrioventricular groove on the base of the heart. === Variations === In approximately 80% of patients (Right Dominant), the RCA gives off the posterior descending artery (PDA). In the other 20%, of cases (Left Dominant or Codominant), the PDA is given off by the left circumflex artery or is supplied by both the right coronary artery and the left circumflex. The PDA supplies the inferior wall, ventricular septum, and the posteromedial papillary muscle. The RCA also supplies the SA nodal artery in 60% of people. The other 40% of the time, the SA nodal artery is supplied by the left circumflex artery. Although rare, several anomalous courses of the right coronary artery have been described including origin from the left aortic sinus. == Function == The right coronary artery supplies oxygenated blood to the right atrium, the right ventricle, and the posterior third and inferior end of the interventricular septum. It may also supply 25% to 35% of the left ventricle (LV).There is significant overlap of supply of the coronary arteries. The right coronary artery is dominant over the left coronary artery 50% of the time, equal to it 20% of the time, and less significant than it 30% of the time. https://en.wikipedia.org/wiki/Right_coronary_artery",
    "bbox": {
     "min": [
-     -0.0226,
-     -0.0813,
-     1.2404
+     -0.022,
+     -0.0812,
+     1.2384
     ],
     "max": [
-     0.058,
-     0.0045,
-     1.3337
+     0.0585,
+     0.0048,
+     1.3322
     ]
    },
-   "tris": 2542
+   "tris": 2542,
+   "file": "heart.glb"
   },
   "circumflex-artery-of-heart": {
    "id": "circumflex-artery-of-heart",
@@ -116184,17 +115847,18 @@
    "description": "/CIRCUMFLEX BRANCH OF LEFT CORONARY ARTERY The \"LCX\", or left circumflex artery (or circumflex artery, or circumflex branch of the left coronary artery) is an artery of the heart. == Description == The LCX follows the left part of the coronary sulcus, running first to the left and then to the right, reaching nearly as far as the posterior longitudinal sulcus. There have been multiple anomalies described, for example the left circumflex having an aberrant course from the right coronary artery. == Branches == The circumflex artery curves to the left around the heart within the coronary sulcus, giving rise to one or more left marginal arteries (also called obtuse marginal branches (OM)) as it curves toward the posterior surface of the heart. It helps form the posterior left ventricular branch or posterolateral artery. The circumflex artery ends at the point where it joins to form to the posterior interventricular artery in 15% of all cases, which lies in the posterior interventricular sulcus. In the other 85% of all cases the posterior interventricular artery comes out of the right coronary artery. When the left circumflex supplies the posterior descending artery in those 15% of cases, it is known as a left dominant circulation. == Structures supplied == The LCX supplies the posterolateral left ventricle and the anterolateral papillary muscle. It also supplies the sinoatrial nodal artery in 38% of people. It supplies 15-25% of the left ventricle in right-dominant systems. If the coronary anatomy is left-dominant, the LCX supplies 40-50% of the left ventricle. (See Coronary circulation for description of dominance.) https://en.wikipedia.org/wiki/Circumflex_branch_of_left_coronary_artery",
    "bbox": {
     "min": [
-     0.0351,
-     -0.0462,
-     1.2505
+     0.0347,
+     -0.0464,
+     1.2504
     ],
     "max": [
-     0.0802,
-     0.0113,
-     1.3254
+     0.0803,
+     0.0117,
+     1.3242
     ]
    },
-   "tris": 1541
+   "tris": 1541,
+   "file": "heart.glb"
   },
   "septal-branches-of-anterior-interventricular-artery": {
    "id": "septal-branches-of-anterior-interventricular-artery",
@@ -116219,17 +115883,18 @@
    "description": null,
    "bbox": {
     "min": [
-     0.0439,
-     -0.0738,
-     1.2688
+     0.0342,
+     -0.0755,
+     1.2686
     ],
     "max": [
-     0.0562,
-     -0.0417,
-     1.3079
+     0.0635,
+     -0.0459,
+     1.3115
     ]
    },
-   "tris": 648
+   "tris": 648,
+   "file": "heart.glb"
   },
   "anterior-interventricular-artery": {
    "id": "anterior-interventricular-artery",
@@ -116253,17 +115918,18 @@
    "description": null,
    "bbox": {
     "min": [
-     0.0351,
-     -0.0792,
-     1.2435
+     0.0349,
+     -0.0793,
+     1.2437
     ],
     "max": [
-     0.0743,
-     -0.0228,
-     1.3254
+     0.0754,
+     -0.0255,
+     1.3244
     ]
    },
-   "tris": 1080
+   "tris": 1080,
+   "file": "heart.glb"
   },
   "left-coronary-artery": {
    "id": "left-coronary-artery",
@@ -116286,17 +115952,18 @@
    "description": "The left coronary artery (abbreviated LCA) is a coronary artery that arises from the aorta above the left cusp of the aortic valve, and feeds blood to the left side of the heart muscle. It is also known as the left main coronary artery (abbreviated LMCA) and the left main stem coronary artery (abbreviated LMS). == Branching == The left coronary artery typically runs for 10 to 25 mm, and then bifurcates into the anterior interventricular artery (also called the left anterior descending (LAD) and the Widow maker) and the left circumflex artery (LCx). Sometimes, an additional artery arises at the bifurcation of the left main artery, forming a trifurcation; this extra artery is called the ramus or intermediate artery. The part that is between the aorta and the bifurcation only is known as the left main artery (LM), while the term \"LCA\" might refer to just the left main, or to the left main and all its eventual branches. A \"first septal branch\" is sometimes described. https://en.wikipedia.org/wiki/Left_coronary_artery",
    "bbox": {
     "min": [
-     0.021,
-     -0.0262,
-     1.322
+     0.0235,
+     -0.0282,
+     1.321
     ],
     "max": [
-     0.0363,
-     -0.0191,
-     1.3328
+     0.0371,
+     -0.016,
+     1.3333
     ]
    },
-   "tris": 120
+   "tris": 120,
+   "file": "heart.glb"
   },
   "accessory-hemi-azygos-vein": {
    "id": "accessory-hemi-azygos-vein",
@@ -124331,15 +123998,16 @@
     "min": [
      0.0401,
      -0.0774,
-     1.2424
+     1.2414
     ],
     "max": [
-     0.0776,
-     0.016,
-     1.3191
+     0.0779,
+     0.0157,
+     1.319
     ]
    },
-   "tris": 1379
+   "tris": 1379,
+   "file": "heart.glb"
   },
   "middle-cardiac-vein": {
    "id": "middle-cardiac-vein",
@@ -124363,17 +124031,18 @@
    "description": "The middle cardiac vein commences at the apex of the heart; ascends in the posterior longitudinal sulcus, and ends in the coronary sinus near its right extremity. == Structure == === Variation === The middle cardiac vein has a constant location on the surface of the ventricles. == Clinical significance == The middle cardiac vein is useful for epicardial access to the inferior side of the ventricles. https://en.wikipedia.org/wiki/Middle_cardiac_vein",
    "bbox": {
     "min": [
-     0.0021,
-     -0.0605,
+     0.0015,
+     -0.0613,
      1.237
     ],
     "max": [
-     0.0735,
-     -0.0104,
-     1.27
+     0.0746,
+     -0.0102,
+     1.2713
     ]
    },
-   "tris": 3001
+   "tris": 3001,
+   "file": "heart.glb"
   },
   "inferior-vein-of-left-ventricle-posterior": {
    "id": "inferior-vein-of-left-ventricle-posterior",
@@ -124464,17 +124133,18 @@
    "description": "The coronary sinus is a collection of veins joined together to form a large vessel that collects blood from the heart muscle (myocardium). It delivers less-oxygenated blood to the right atrium, as do the superior and inferior venae cavae. It is present in all mammals, including humans. The name comes from the Latin corona, meaning crown, since this vessel forms a partial circle around the heart. The coronary sinus drains into the right atrium, at the coronary sinus orifice, an opening between the inferior vena cava and the right atrioventricular orifice or tricuspid valve. It returns blood from the heart muscle, and is protected by a semicircular fold of the lining membrane of the auricle, the valve of coronary sinus (or valve of Thebesius). The sinus, before entering the atrium, is considerably dilated - nearly to the size of the end of the little finger. Its wall is partly muscular, and at its junction with the great cardiac vein is somewhat constricted and furnished with a valve, known as the valve of Vieussens consisting of two unequal segments. == Structure == The coronary sinus starts at the junction of the great cardiac vein and the oblique vein of the left atrium. The end of the great cardiac vein and the coronary sinus is marked by the Vieussens valve.The coronary sinus runs transversely in the left atrioventricular groove on the posterior side of the heart. It is the distal portion of the great cardiac vein feeding into the right atrium. The valve of the coronary sinus is on the posterior, inferior surface of the heart, medial to the inferior vena cava opening, just superior to the septal leaflet of the tricuspid valve. The coronary sinus valve is also known as the Thebesian valve. Tributaries : Great cardiac vein; Middle cardiac vein; Small cardiac vein; Posterior vein of left ventricle; Oblique vein of left atrium == Function == The coronary sinus receives blood mainly from the small, middle, great and oblique cardiac veins. It also receives blood from the left marginal vein and the left posterior ventricular vein. It drains into the right atrium. The anterior cardiac veins do not drain into the coronary sinus but drain directly into the right atrium. Some small veins known as Thebesian veins drain directly into any of the four chambers of the heart. == Clinical significance == Electrodes can be inserted into and through the coronary sinus to study the electrophysiology of the heart. This includes for a coronary sinus electrogram. https://en.wikipedia.org/wiki/Coronary_sinus",
    "bbox": {
     "min": [
-     -0.0047,
-     -0.0181,
-     1.2608
+     0.0018,
+     -0.0161,
+     1.2597
     ],
     "max": [
-     0.0482,
-     0.0177,
+     0.0485,
+     0.0181,
      1.2842
     ]
    },
-   "tris": 134
+   "tris": 134,
+   "file": "heart.glb"
   },
   "suspensory-ligament-of-eyeball-r": {
    "id": "suspensory-ligament-of-eyeball-r",
@@ -126127,10 +125797,7 @@
     "Brain.g",
     "Central nervous system.g"
    ],
-   "tissue": "heart",
-   "tissues": [
-    "heart"
-   ],
+   "tissue": "brain",
    "source_material": "LCR",
    "optional": false,
    "tris_source": 2898,
@@ -126162,10 +125829,7 @@
     "Brain.g",
     "Central nervous system.g"
    ],
-   "tissue": "heart",
-   "tissues": [
-    "heart"
-   ],
+   "tissue": "brain",
    "source_material": "LCR",
    "optional": false,
    "tris_source": 2898,
@@ -131452,10 +131116,7 @@
     "Brain.g",
     "Central nervous system.g"
    ],
-   "tissue": "heart",
-   "tissues": [
-    "heart"
-   ],
+   "tissue": "brain",
    "source_material": "LCR",
    "optional": false,
    "tris_source": 4315,
@@ -133292,10 +132953,7 @@
     "Brain.g",
     "Central nervous system.g"
    ],
-   "tissue": "heart",
-   "tissues": [
-    "heart"
-   ],
+   "tissue": "brain",
    "source_material": "LCR",
    "optional": false,
    "tris_source": 5798,
@@ -158778,6 +158436,589 @@
      1.2014
     ]
    }
+  },
+  "interventricular-septum": {
+   "id": "interventricular-septum",
+   "name": "Interventricular septum",
+   "source_name": "Interventricular septum",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Heart.g",
+    "Arterial system.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 8074,
+   "tris": 8074,
+   "description": "The wall between the two ventricles: thick and muscular for most of its height, thin and membranous just under the valves. The bundle of His reaches the ventricles through it and its two branches run down its faces. A hole in it (a ventricular septal defect) lets blood pass from the left ventricle to the right. From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
+   "bbox": {
+    "min": [
+     0.0094,
+     -0.0697,
+     1.2406
+    ],
+    "max": [
+     0.0587,
+     -0.0044,
+     1.3141
+    ]
+   }
+  },
+  "mitral-valve": {
+   "id": "mitral-valve",
+   "name": "Mitral valve",
+   "source_name": "Mitral valve",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Left atrioventricular valve.g",
+    "Valvular complex of heart.g",
+    "Heart.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 6468,
+   "tris": 6468,
+   "description": "The left atrioventricular valve, between the left atrium and the left ventricle, with two cusps (bicuspid). It is open while the ventricle fills and shuts when the ventricle contracts; the chordae tendineae hold its cusps from being pushed back into the atrium. Its closing, with that of the tricuspid valve, is the first heart sound. From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
+   "bbox": {
+    "min": [
+     0.0072,
+     -0.0165,
+     1.2746
+    ],
+    "max": [
+     0.0472,
+     0.0123,
+     1.3155
+    ]
+   }
+  },
+  "tricuspid-valve": {
+   "id": "tricuspid-valve",
+   "name": "Tricuspid valve",
+   "source_name": "Tricuspid valve",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Right atrioventricular valve.g",
+    "Valvular complex of heart.g",
+    "Heart.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 12490,
+   "tris": 12490,
+   "description": "The right atrioventricular valve, between the right atrium and the right ventricle, with three cusps. It shuts when the ventricle contracts, so that blood goes out through the pulmonary valve and not back into the atrium. From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
+   "bbox": {
+    "min": [
+     -0.0201,
+     -0.0549,
+     1.2564
+    ],
+    "max": [
+     0.0134,
+     -0.0113,
+     1.2989
+    ]
+   }
+  },
+  "aortic-valve": {
+   "id": "aortic-valve",
+   "name": "Aortic valve",
+   "source_name": "Aortic valve",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Aortic valve.g",
+    "Root of aorta.g",
+    "Valvular complex of heart.g",
+    "Heart.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 2680,
+   "tris": 2680,
+   "description": "The semilunar valve at the exit of the left ventricle, with three pocket-shaped cusps and no chordae. It opens when the pressure in the ventricle rises above that in the aorta and shuts when the ventricle relaxes; that closing, with the pulmonary valve, is the second heart sound. The coronary arteries leave the aorta just above two of its cusps. From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
+   "bbox": {
+    "min": [
+     0.0012,
+     -0.0393,
+     1.3044
+    ],
+    "max": [
+     0.0256,
+     -0.0094,
+     1.3296
+    ]
+   }
+  },
+  "pulmonary-valve": {
+   "id": "pulmonary-valve",
+   "name": "Pulmonary valve",
+   "source_name": "Pulmonary valve",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Pulmonary valve.g",
+    "Root of pulmonary trunk.g",
+    "Valvular complex of heart.g",
+    "Heart.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 13288,
+   "tris": 13288,
+   "description": "The semilunar valve at the exit of the right ventricle, on the way to the lungs: three pocket-shaped cusps, no chordae. From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
+   "bbox": {
+    "min": [
+     0.0139,
+     -0.0596,
+     1.3103
+    ],
+    "max": [
+     0.0426,
+     -0.0278,
+     1.3343
+    ]
+   }
+  },
+  "anterolateral-papillary-muscle": {
+   "id": "anterolateral-papillary-muscle",
+   "name": "Anterolateral papillary muscle of left ventricle",
+   "source_name": "Anterolateral papillary muscle of left ventricle",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Left ventricle",
+    "Papillary muscles.g",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 518,
+   "tris": 518,
+   "description": "One of the two papillary muscles of the left ventricle. Its chordae tendineae go to both cusps of the mitral valve. From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
+   "bbox": {
+    "min": [
+     0.0352,
+     -0.049,
+     1.2636
+    ],
+    "max": [
+     0.064,
+     -0.0138,
+     1.3011
+    ]
+   }
+  },
+  "posteromedial-papillary-muscle": {
+   "id": "posteromedial-papillary-muscle",
+   "name": "Posteromedial papillary muscle of left ventricle",
+   "source_name": "Posteromedial papillary muscle of left ventricle",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Left ventricle",
+    "Papillary muscles.g",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 576,
+   "tris": 576,
+   "description": "One of the two papillary muscles of the left ventricle. It usually has a single blood supply, so it is the one more often damaged by a heart attack, which lets the mitral valve leak. From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
+   "bbox": {
+    "min": [
+     0.0336,
+     -0.0461,
+     1.2571
+    ],
+    "max": [
+     0.0627,
+     -0.0071,
+     1.2795
+    ]
+   }
+  },
+  "posterior-papillary-muscle-of-right-ventricle": {
+   "id": "posterior-papillary-muscle-of-right-ventricle",
+   "name": "Posterior papillary muscle of right ventricle",
+   "source_name": "Posterior papillary muscle of right ventricle",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Right ventricle",
+    "Papillary muscles.g",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 131,
+   "tris": 131,
+   "description": "A small papillary muscle of the right ventricle, to the posterior and septal cusps of the tricuspid valve. From a scan: the heart of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), fitted to this body.",
+   "file": "heart.glb",
+   "bbox": {
+    "min": [
+     0.0112,
+     -0.0437,
+     1.247
+    ],
+    "max": [
+     0.0187,
+     -0.037,
+     1.2524
+    ]
+   }
+  },
+  "chordae-tendineae-mitral": {
+   "id": "chordae-tendineae-mitral",
+   "name": "Chordae tendineae of mitral valve",
+   "source_name": "Chordae tendineae of mitral valve",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Chordae tendineae.g",
+    "Heart.g"
+   ],
+   "tissue": "tendon",
+   "tissues": [
+    "tendon"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 8844,
+   "tris": 8844,
+   "description": "Thin cords of collagen from the tips of the papillary muscles to the edges and undersides of the cusps: the \"heart strings\". When the ventricle contracts the papillary muscles contract with it and keep the cords taut, so the cusps meet and are not turned inside out into the atrium. A torn cord lets the valve leak. Each is about half a millimetre thick and one to two and a half centimetres long, and splits before it reaches the cusp. Modelled on the scanned heart to published sizes; not itself from a scan, so its exact course is approximate.",
+   "file": "heart.glb",
+   "bbox": {
+    "min": [
+     0.0217,
+     -0.0197,
+     1.263
+    ],
+    "max": [
+     0.0455,
+     0.0004,
+     1.3009
+    ]
+   }
+  },
+  "chordae-tendineae-tricuspid": {
+   "id": "chordae-tendineae-tricuspid",
+   "name": "Chordae tendineae of tricuspid valve",
+   "source_name": "Chordae tendineae of tricuspid valve",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Chordae tendineae.g",
+    "Heart.g"
+   ],
+   "tissue": "tendon",
+   "tissues": [
+    "tendon"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 8442,
+   "tris": 8442,
+   "description": "The cords of the right atrioventricular valve, from the three papillary muscles of the right ventricle to its three cusps. They do the same work as those of the mitral valve. Modelled on the scanned heart to published sizes; not itself from a scan, so its exact course is approximate.",
+   "file": "heart.glb",
+   "bbox": {
+    "min": [
+     -0.0064,
+     -0.0604,
+     1.2511
+    ],
+    "max": [
+     0.0254,
+     -0.0222,
+     1.2767
+    ]
+   }
+  },
+  "sinoatrial-node": {
+   "id": "sinoatrial-node",
+   "name": "Sinoatrial (SA) node",
+   "source_name": "Sinoatrial (SA) node",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Conducting system of heart.g",
+    "Heart.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 440,
+   "tris": 440,
+   "description": "The pacemaker of the heart: a spindle of modified cardiac muscle cells, about 15 by 3 by 1 mm, under the outer lining of the right atrium where the superior vena cava enters. Its cells depolarize on their own, 60 to 100 times a minute at rest, faster than any other part of the heart, so they set the rate; sympathetic nerves speed it up and the vagus nerve slows it. It is muscle, not nerve: the heart beats without any nerve supply. Modelled on the scanned heart to published sizes; not itself from a scan, so its exact course is approximate.",
+   "file": "heart.glb",
+   "color": [
+    0.92,
+    0.7,
+    0.08
+   ],
+   "bbox": {
+    "min": [
+     -0.0249,
+     -0.0302,
+     1.3214
+    ],
+    "max": [
+     -0.0185,
+     -0.0256,
+     1.334
+    ]
+   }
+  },
+  "atrioventricular-node": {
+   "id": "atrioventricular-node",
+   "name": "Atrioventricular (AV) node",
+   "source_name": "Atrioventricular (AV) node",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Conducting system of heart.g",
+    "Heart.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 180,
+   "tris": 180,
+   "description": "A small knot of conducting cells, about 6 by 3 mm, in the floor of the right atrium beside the septal cusp of the tricuspid valve. The impulse from the atria reaches the ventricles only through it, and it conducts slowly: a delay of about a tenth of a second, which lets the ventricles finish filling before they contract. If the SA node fails it can take over as pacemaker, at 40 to 60 a minute. Modelled on the scanned heart to published sizes; not itself from a scan, so its exact course is approximate.",
+   "file": "heart.glb",
+   "color": [
+    0.92,
+    0.7,
+    0.08
+   ],
+   "bbox": {
+    "min": [
+     0.0038,
+     -0.0172,
+     1.2851
+    ],
+    "max": [
+     0.0088,
+     -0.0142,
+     1.29
+    ]
+   }
+  },
+  "bundle-of-his": {
+   "id": "bundle-of-his",
+   "name": "Bundle of His (atrioventricular bundle)",
+   "source_name": "Bundle of His (atrioventricular bundle)",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Conducting system of heart.g",
+    "Heart.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 208,
+   "tris": 208,
+   "description": "The continuation of the AV node through the fibrous skeleton of the heart, which otherwise insulates the atria from the ventricles, to the top of the muscular septum, where it divides into the right and left bundle branches. Modelled on the scanned heart to published sizes; not itself from a scan, so its exact course is approximate.",
+   "file": "heart.glb",
+   "color": [
+    0.92,
+    0.7,
+    0.08
+   ],
+   "bbox": {
+    "min": [
+     0.0065,
+     -0.0173,
+     1.2853
+    ],
+    "max": [
+     0.0108,
+     -0.0148,
+     1.2892
+    ]
+   }
+  },
+  "left-bundle-branch": {
+   "id": "left-bundle-branch",
+   "name": "Left bundle branch",
+   "source_name": "Left bundle branch",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Conducting system of heart.g",
+    "Heart.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 2246,
+   "tris": 2246,
+   "description": "Runs down the left face of the septum under the lining and fans out into fascicles towards the two papillary muscles and the apex of the left ventricle. Modelled on the scanned heart to published sizes; not itself from a scan, so its exact course is approximate.",
+   "file": "heart.glb",
+   "color": [
+    0.92,
+    0.7,
+    0.08
+   ],
+   "bbox": {
+    "min": [
+     0.0099,
+     -0.0529,
+     1.2535
+    ],
+    "max": [
+     0.0626,
+     -0.0153,
+     1.2885
+    ]
+   }
+  },
+  "right-bundle-branch": {
+   "id": "right-bundle-branch",
+   "name": "Right bundle branch",
+   "source_name": "Right bundle branch",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Conducting system of heart.g",
+    "Heart.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 852,
+   "tris": 852,
+   "description": "A single cord down the right face of the septum to the anterior papillary muscle of the right ventricle. Modelled on the scanned heart to published sizes; not itself from a scan, so its exact course is approximate.",
+   "file": "heart.glb",
+   "color": [
+    0.92,
+    0.7,
+    0.08
+   ],
+   "bbox": {
+    "min": [
+     0.0092,
+     -0.0698,
+     1.2578
+    ],
+    "max": [
+     0.0454,
+     -0.0144,
+     1.2874
+    ]
+   }
+  },
+  "purkinje-fibres": {
+   "id": "purkinje-fibres",
+   "name": "Purkinje fibres",
+   "source_name": "Purkinje fibres",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Conducting system of heart.g",
+    "Heart.g"
+   ],
+   "tissue": "nerve",
+   "tissues": [
+    "nerve"
+   ],
+   "source_material": "heart",
+   "optional": false,
+   "tris_source": 12090,
+   "tris": 12090,
+   "description": "The last part of the conducting system: large, fast-conducting cardiac muscle cells in a net under the inner lining of both ventricles. They carry the impulse from the bundle branches to the working muscle, apex first, so the ventricles contract from the bottom upward and push the blood towards the valves at the top. The real net is far denser than the one drawn. Modelled on the scanned heart to published sizes; not itself from a scan, so its exact course is approximate.",
+   "file": "heart.glb",
+   "color": [
+    0.92,
+    0.7,
+    0.08
+   ],
+   "bbox": {
+    "min": [
+     0.0149,
+     -0.0692,
+     1.2403
+    ],
+    "max": [
+     0.0706,
+     -0.0205,
+     1.2973
+    ]
+   }
   }
  },
  "generated": "2026-11-30T23:51:25Z",
@@ -158962,24 +159203,24 @@
   },
   "heart": {
    "color": [
-    0.52,
-    0.16,
-    0.14
+    0.44,
+    0.1,
+    0.09
    ],
-   "roughness": 0.3,
-   "sss": 0.6,
+   "roughness": 0.4,
+   "sss": 0.5,
    "sss_color": [
-    0.85,
-    0.25,
-    0.15
+    0.8,
+    0.15,
+    0.1
    ],
    "specular": 0.5,
-   "sheen": 0.2,
-   "clearcoat": 0.5,
-   "coat_rough": 0.25,
-   "bump": 0.35,
-   "cavity": 0.45,
-   "fibrous": 0.7
+   "sheen": 0.15,
+   "clearcoat": 0.3,
+   "coat_rough": 0.3,
+   "bump": 0.6,
+   "cavity": 0.5,
+   "fibrous": 1.0
   },
   "nerve": {
    "color": [
@@ -159335,5 +159576,8 @@
   "warp": "female.warp.bin",
   "skin": "integumentary.f.glb",
   "parts": "female.glb"
- }
+ },
+ "files": [
+  "heart.glb"
+ ]
 }

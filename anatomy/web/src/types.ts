@@ -32,6 +32,10 @@ export interface OrganEntry {
   bbox: { min: [number, number, number]; max: [number, number, number] };
   /** a procedural in-house model (pipeline/build_inhouse.py), stored in the shared in-house file */
   inhouse?: boolean;
+  /** its own colour, where its tissue class's would mislead (the conducting system of the heart: muscle, drawn yellow by convention) */
+  color?: [number, number, number];
+  /** the model file it is in, where that is not its system's own (the scanned heart) */
+  file?: string;
   /** what a structure is, where its tissue class does not say (the parts of a microscopic scene) */
   kind?: string;
   /** drawn only when this body is chosen (the in-house female organs) */
@@ -60,6 +64,8 @@ export interface Manifest {
   license: string;
   systems: Record<string, SystemEntry>;
   organs: Record<string, OrganEntry>;
+  /** model files besides the systems' own, named by the structures kept in them (`file`) */
+  files?: string[];
   /** in-house organs: one small shared file, loaded with whichever system they belong to */
   inhouse?: { file: string; license: string; organs: number; bytes: number; note: string };
   /** the female body: its skin file, and the grid of displacements (int16, `unit` metres each, x fastest) that carries what is under the skin */
