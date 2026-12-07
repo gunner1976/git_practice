@@ -113,22 +113,57 @@ become a side panel on a wide screen. The same page does both.
   twelve at a time on a phone and twenty on a wide screen: moving in names the smaller parts. A label points at a
   point of its structure that is in sight (a ray is cast to several points on it and the first one seen is used);
   when none is, the structure lies behind what is drawn, and its label and line are dashed, so a label never
-  appears to name the thing in front. A tap on a label selects the structure. No labels during a quiz.
-- **Under the microscope.** Tissue at the scale of cells (`micro.ts`), built in the app from simple shapes: one
-  millimetre of the scene stands for about one micrometre. The first scene is cardiac muscle: branched, striated
-  cells joined end to end, with one cell opened to show its myofibrils and Z lines, the sarcoplasmic reticulum, T
-  tubules, mitochondria and nucleus, and an intercalated disc seen face on with its gap junctions and desmosomes.
-  Each part has a description written for the exam. A scene is offered from the first page, from search (the
-  scene or any part of it), from the opened organ it belongs to (Heart) and from any structure made of it (the
-  walls of the chambers, the papillary muscles); Back returns to the organ. Its parts are structures like any
-  other: tapped, labelled, listed, shown alone, taken away. These are drawn to textbook proportions, not taken
-  from a scan or a micrograph, and the page says so.
+  appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
+  of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
+  label selects the structure. No labels during a quiz.
+- **Under the microscope.** Tissue at the scale of cells (`micro.ts`), built in the app from simple shapes to
+  published measurements and enlarged by one factor, so every part is in true proportion to the others. The first
+  scene is cardiac muscle at 4,000 times life size: nine fibres of branched, striated cells with capillaries
+  between them; one cell opened to show its myofibrils and Z lines, rows of mitochondria, T tubules and nucleus,
+  the sarcoplasmic reticulum, and an intercalated disc face on with its gap junctions and desmosomes. Moving in
+  goes from the fibres to tubes a twentieth of a micrometre across. Each part's page gives its size and a
+  description written for the exam. A scene is offered from the first page, from search (the scene or any part
+  of it), from the opened organ it belongs to (Heart) and from any structure made of it; Back returns to the
+  organ. Its parts are structures like any other: tapped, labelled, listed, shown alone, taken away. See
+  Measurements under the microscope, below, for the sizes, their sources and what is simplified.
 - **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
 - **Quiz.** Fifteen topics, 157 structures, each with the function the exam asks about. Ten questions a round, of
   three kinds: name the highlighted structure, pick the structure a function belongs to, or find a structure on
   the model and tap it. A structure inside another (a heart valve, the lens) is shown with what covers it taken
   away and is never asked as a tap. The best score per topic is kept in the browser.
+
+### Measurements under the microscope
+
+The dimensions of cells and their parts are published facts, free to use; what is not always available under an
+open licence is a ready-made 3D model. So the scenes are built from the numbers. Every size is a named constant
+at the top of the scene in `micro.ts`. "Measured" was checked against the source named when the scene was built;
+"reference" is the usual value of histology texts and was not checked against a paper.
+
+| Cardiac muscle | In the model | Published | Status |
+|---|---|---|---|
+| Cell length | 100-150 µm | 141-148 µm in healthy human ventricle; "120 x 20 x 10 µm" | measured ([PMC2833295](https://pmc.ncbi.nlm.nih.gov/articles/PMC2833295), [PMC4295200](https://pmc.ncbi.nlm.nih.gov/articles/PMC4295200)) |
+| Cell width and thickness | 20 x 13 µm | 21 ± 2 µm wide | measured (same) |
+| Sarcomere | 2.0 µm | 2.0-2.3 µm | measured ([PMC2833295](https://pmc.ncbi.nlm.nih.gov/articles/PMC2833295)) |
+| Mitochondrion | 1.0 x 1.9 µm, in rows between the myofibrils, under the membrane and at the poles of the nucleus | 0.5-1 µm x 1-2 µm, in longitudinal rows | measured ([PMC4295200](https://pmc.ncbi.nlm.nih.gov/articles/PMC4295200)) |
+| Mitochondria, share of cell volume | 23 % (computed from the model) | 22-37 % across species; 27.9 % in a human ventricular cell | measured ([PMC4295200](https://pmc.ncbi.nlm.nih.gov/articles/PMC4295200), Barth et al. 1992) |
+| Myofibrils, share of cell volume | 48 % (computed from the model) | 48-60 % | measured ([PMC389218](https://pmc.ncbi.nlm.nih.gov/articles/PMC389218), Barth et al. 1992) |
+| T tubule diameter | 0.32 µm, one set at every Z line | 317 ± 24 nm in human ventricle | measured ([PMC6251183](https://pmc.ncbi.nlm.nih.gov/articles/PMC6251183)) |
+| Myofibril diameter | 1.2 µm | 1-2 µm | reference |
+| Sarcoplasmic reticulum tubule | 0.05 µm | 0.02-0.06 µm | reference |
+| Z line thickness | 0.12 µm | about 0.1 µm | reference |
+| Nucleus | 14 x 5 µm | about 10-15 x 5 µm | reference |
+| Capillary | 6 µm, eight for nine fibres | 5-8 µm, about one per muscle cell | reference |
+| Gap junction plaque, desmosome | 0.6 µm, 0.36 µm | up to about 1 µm; 0.2-0.5 µm | reference |
+
+Simplified, and said so in the app: the T tubules run straight; the membrane has no thickness; the sarcoplasmic
+reticulum is drawn on one row of myofibrils (every myofibril has it); myofibrils are round rods and mitochondria
+pills in regular rows, where the real ones are irregular; where the gap junctions and desmosomes sit on the
+disc is not from data. Filaments, channels and anything else under about 0.02 µm are not drawn.
+
+A drawn cell can be replaced by a real one: segmented electron-microscope volumes of heart muscle cells are
+published (for one, Hussain et al., serial block-face SEM with myofibrils, mitochondria and nuclei segmented,
+"free to use" on the authors' repository). Its licence has not been read yet, so nothing of it is used.
 
 `npm run check:study` resolves every structure reference in `study.ts` against the manifest and fails on one that
 names nothing; it also notes any clue that contains its own answer.

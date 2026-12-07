@@ -275,6 +275,7 @@ function applyVisibility() {
       if (m.userData.zid.startsWith('eye-surface') && eyeballsShown) m.visible = false;
     }
   }
+  floor.visible = !microNow();                           // cells are not standing on anything
   syncLayers();
 }
 /** what a tap can land on: what is drawn solid (a see-through system is there for bearings, not for picking) */
@@ -499,12 +500,12 @@ function buildLayers(names: string[]) {
 
 // ---------------------------------------------------------------- under the microscope
 const microRef = (s: MicroScene) => `${s.title}.g`;
-const microParts = new Map<string, MicroPart>();
+const microParts = new Map<string, MicroPart>(), microFacts = new Map<string, string[]>();
 /** The parts of the microscopic scenes join the index of structures, so they are named, listed, labelled and found
  *  like any other. Their meshes are made when a scene is first opened. */
 function indexMicro() {
   const push = (map: Map<string, OrganEntry[]>, k: string, o: OrganEntry) => { const l = map.get(k); if (l) l.push(o); else map.set(k, [o]); };
-  for (const s of MICRO) for (const p of s.build()) {
+  for (const s of MICRO) { const built = s.build(); microFacts.set(s.key, built.facts); for (const p of built.parts) {
     p.geometry.computeBoundingBox();
     const b = p.geometry.boundingBox!, g = p.geometry;
     const o: OrganEntry = { id: p.id, name: p.name, source_name: p.name, side: null, role: 'organ', system: 'micro', parents: [microRef(s)], tissue: p.cls, kind: p.kind,
@@ -512,7 +513,7 @@ function indexMicro() {
       bbox: { min: [b.min.x, -b.max.z, b.min.y], max: [b.max.x, -b.min.z, b.max.y] }, frame: 'f' };   // (the manifest's frame has z up); 'f': never carried by the female warp
     microParts.set(p.id, p); organs.push(o);
     push(byName, o.name, o); push(bySystem, 'micro', o); push(byParent, microRef(s), o);
-  }
+  } }
 }
 function buildMicro() {
   if (systems.has('micro')) return;
@@ -544,7 +545,8 @@ function openMicro(key: string, part?: string) {
   enterFocus(meshes, s.title);
   const l = part ? meshes.filter((m) => m.userData.organ.name === part) : [];
   setSheet(l.length || labelsOn ? 'peek' : 'open');
-  frameMeshes(meshes, s.view, 1.02);
+  const opening = s.first ? meshes.filter((m) => m.userData.organ.name === s.first) : [];
+  frameMeshes(opening.length ? opening : meshes, s.view, opening.length ? 0.9 : 1.02);
   if (l.length) { select(l[0], l[0].userData.label, l); frameMeshes(l, s.view, -1); }
 }
 
@@ -811,7 +813,7 @@ function renderSelection() {
     for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-ref]')) b.onclick = () => openGroup(b.dataset.label!, [b.dataset.ref!]);
   } else if (inOrgan) {
     const here = microNow(), down = here ? undefined : MICRO.find((x) => x.organ === focus!.title);
-    sel.innerHTML = `${here ? `<div class="desc">${esc(here.blurb)}</div>` : ''}<p class="hint">Tap a part on the model or in the list${labelsOn ? '' : ', or turn on Labels to see them all named'}.</p>
+    sel.innerHTML = `${here ? `<div class="desc">${esc(here.blurb)}</div>${(microFacts.get(here.key) ?? []).map((f) => `<div class="gap">${esc(f)}</div>`).join('')}` : ''}<p class="hint">Tap a part on the model or in the list${labelsOn ? '' : ', or turn on Labels to see them all named'}.</p>
       ${down ? `<div class="acts"><button data-act="micro">Under the microscope: ${esc(down.title.toLowerCase())}</button></div>` : ''}`;
     if (down) sel.querySelector<HTMLButtonElement>('[data-act=micro]')!.onclick = () => openMicro(down.key);
   }
@@ -904,20 +906,38 @@ function anchorsOf(meshes: OrganMesh[]) {
 }
 const labelRay = new THREE.Raycaster();
 (labelRay as any).firstHitOnly = true;
-/** A label must point at what it names, not at whatever lies in front of it. For each label in view: the first of its
- *  points that the eye can see becomes its anchor; if none can be seen, it is marked as lying behind (a dashed line). */
-function sightLabels(list: Lab[]) {
+/** A label must point at what it names, not at whatever lies in front of it, and at a part of it that is on screen.
+ *  For each label: the first of its points that is in the picture and that the eye can see becomes its anchor (the one
+ *  it has is asked first, so a label stays put while it can). Failing that, a point of the structure found by looking
+ *  through the screen itself, on a grid: moved in close, the piece of it in view is the one named. If nothing of it
+ *  can be seen but a point of it is in the picture, it lies behind what is drawn (a dashed line). */
+function sightLabels(inView: (p: THREE.Vector3) => boolean, x0: number, x1: number, y0: number, y1: number, w: number, h: number) {
+  if (section.on) { for (const lab of labs) { lab.hid = false; lab.anchor = lab.cands[0]; } return; }   // with the body cut open, what is in sight is not asked
   const solid = tappable(), eye = camera.getWorldPosition(new THREE.Vector3()), dir = new THREE.Vector3();
   Rig.refit(solid);                                    // moved meshes: bring their picking structure up to date
-  for (const lab of list) {
-    lab.hid = !section.on; lab.anchor = lab.cands[0];
-    if (section.on) continue;                              // with the body cut open, what is in sight is not asked
-    for (const c of lab.cands) {
+  const owner = new Map<THREE.Object3D, Lab>();
+  for (const lab of labs) for (const m of lab.meshes) if (!owner.has(m)) owner.set(m, lab);
+  const seen = new Map<Lab, THREE.Vector3>(), ndc = new THREE.Vector2();
+  for (let gy = 0; gy < 7; gy++) for (let gx = 0; gx < 5; gx++) {
+    ndc.set(((x0 + (gx + 0.5) / 5 * (x1 - x0)) / w) * 2 - 1, -((y0 + (gy + 0.5) / 7 * (y1 - y0)) / h) * 2 + 1);
+    labelRay.setFromCamera(ndc, camera);
+    const hit = labelRay.intersectObjects(solid, false)[0], lab = hit && owner.get(hit.object);
+    if (lab && !seen.has(lab)) seen.set(lab, hit.point.clone());
+  }
+  for (const lab of labs) {
+    let found = false, tries = 0, behind = false;
+    for (const c of [lab.anchor, ...lab.cands]) {
+      if (!inView(c)) continue;
+      if (++tries > 5) break;
       labelRay.set(eye, dir.subVectors(c, eye).normalize());
       const hit = labelRay.intersectObjects(solid, false)[0];
-      if (!hit) { lab.anchor = c; lab.hid = false; break; }
-      if (lab.own.has(hit.object)) { lab.anchor = hit.point.clone(); lab.hid = false; break; }
+      if (!hit) { lab.anchor = c; found = true; break; }
+      if (lab.own.has(hit.object)) { lab.anchor = hit.point.clone(); found = true; break; }
+      behind = true;
     }
+    if (!found) { const p = seen.get(lab); if (p) { lab.anchor = p; found = true; } }
+    if (!found && !behind) lab.anchor = lab.cands[0];
+    lab.hid = !found;
   }
 }
 const SVG = 'http://www.w3.org/2000/svg';
@@ -950,25 +970,23 @@ function updateLabels() {
   const w = canvas.clientWidth, h = canvas.clientHeight, gap = 4;
   const x0 = inset.left + 6, x1 = w - inset.right - 6, y0 = inset.top + 4, y1 = h - inset.bottom - 6;
   const max = Math.max(4, Math.min(phone.matches ? 12 : 20, 2 * Math.floor((y1 - y0) / 42)));
-  const on: { lab: Lab; x: number; y: number; right: boolean; top: number }[] = [];
-  for (const lab of labs) {
-    _lp.copy(lab.anchor).project(camera);
-    const x = (_lp.x + 1) / 2 * w, y = (1 - _lp.y) / 2 * h;
-    const ok = on.length < max && _lp.z < 1 && x > x0 && x < x1 && y > y0 && y < y1;
-    const show = ok ? '' : 'none';
-    if (lab.el.style.display !== show) { lab.el.style.display = show; lab.line.style.display = show; lab.dot.style.display = show; }
-    if (ok) on.push({ lab, x, y, right: false, top: y });
-  }
   // what is in sight changes with the view: asked again when the camera has moved, a few times a second at most
   const now = performance.now(), moved = !sighted || !_seenP.equals(camera.position) || !_seenQ.equals(camera.quaternion);
+  const place = (p: THREE.Vector3) => { _lp.copy(p).project(camera); return { x: (_lp.x + 1) / 2 * w, y: (1 - _lp.y) / 2 * h, ok: _lp.z < 1 }; };
+  const inView = (p: THREE.Vector3) => { const q = place(p); return q.ok && q.x > x0 && q.x < x1 && q.y > y0 && q.y < y1; };
   if (moved && now - sighted > 140) {
     sighted = now; _seenP.copy(camera.position); _seenQ.copy(camera.quaternion);
-    sightLabels(on.map((o) => o.lab));
-    for (const o of on) {
-      _lp.copy(o.lab.anchor).project(camera); o.x = (_lp.x + 1) / 2 * w; o.y = (1 - _lp.y) / 2 * h;
-      o.lab.el.classList.toggle('hid', o.lab.hid); o.lab.line.classList.toggle('hid', o.lab.hid); o.lab.dot.classList.toggle('hid', o.lab.hid);
-    }
+    sightLabels(inView, x0, x1, y0, y1, w, h);
+    for (const lab of labs) { lab.el.classList.toggle('hid', lab.hid); lab.line.classList.toggle('hid', lab.hid); lab.dot.classList.toggle('hid', lab.hid); }
   } else if (moved && !sightDue) sightDue = window.setTimeout(() => { sightDue = 0; invalidate(); }, 160);
+  const on: { lab: Lab; x: number; y: number; right: boolean; top: number }[] = [];
+  for (const lab of labs) {
+    const q = place(lab.anchor);
+    const ok = on.length < max && q.ok && q.x > x0 && q.x < x1 && q.y > y0 && q.y < y1;
+    const show = ok ? '' : 'none';
+    if (lab.el.style.display !== show) { lab.el.style.display = show; lab.line.style.display = show; lab.dot.style.display = show; }
+    if (ok) on.push({ lab, x: q.x, y: q.y, right: false, top: q.y });
+  }
   // the half of them further right go to the right edge: the two columns stay even, and few lines cross
   const byX = [...on].sort((a, b) => a.x - b.x);
   byX.forEach((o, i) => { o.right = i >= Math.ceil(byX.length / 2); });
@@ -1180,7 +1198,7 @@ async function boot() {
   renderOrgans();
   $('micro').innerHTML = MICRO.map((m) => `<button data-key="${m.key}">${esc(m.title)}<small>cells</small></button>`).join('');
   for (const b of $('micro').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => openMicro(b.dataset.key!);
-  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>Kidneys and white matter · in-house models' : ''}${manifest.female?.parts ? '<br>Female pelvis, pelvic organs and breast · Visible Human Female, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body<br>Skin · MakeHuman · CC0' : ''}<br>Under the microscope · in-house models, drawn to textbook proportions, not from a scan<br>Derived assets ${manifest.license}. Code MIT.`;
+  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>Kidneys and white matter · in-house models' : ''}${manifest.female?.parts ? '<br>Female pelvis, pelvic organs and breast · Visible Human Female, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body<br>Skin · MakeHuman · CC0' : ''}<br>Under the microscope · in-house models built to published measurements, not taken from a scan (sizes and sources in the README)<br>Derived assets ${manifest.license}. Code MIT.`;
   renderRemoved(); renderSelection(); layout();
   const s = studyFromHash();
   if (s) await applyStudy(s, 0);
