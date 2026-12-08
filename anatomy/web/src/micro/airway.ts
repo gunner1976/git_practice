@@ -16,8 +16,10 @@ const W = {
   CILIA_DRAWN: 2,
   /** one goblet cell among this many cells. measured: goblet cells 9% of surface epithelium in human trachea (0-2% in distal airways); adult airways up to 25% goblet cells, 50-70% ciliated (Meyerholz and Reznikov 2022, Vet Pathol (PMC11441722), Table 1; Schamberger et al. 2015, Sci Rep (PMC4313097); https://pmc.ncbi.nlm.nih.gov/articles/PMC11441722/) */
   GOBLET_IN: 6,
-  /** layers under the lining: loose tissue, cartilage plate. reference: no human measurement found */
-  LAMINA: 60, CART: 260,
+  /** the loose tissue under the lining. reference: no human measurement found */
+  LAMINA: 60,
+  /** how much of the cartilage plate is drawn: only its top. In the main bronchi of living people a plate is 0.9-1.25 mm thick by optical coherence tomography (Front Cell Infect Microbiol 2023, PMC10720589, Table 2) */
+  CART_DRAWN: 260,
   /** the smooth muscle layer. measured: median 36 um (24-42) in 69 people without asthma, airways of all sizes together (James et al. 2009, Eur Respir J; https://pubmed.ncbi.nlm.nih.gov/19282340/) */
   MUSCLE: 40,
   /** capillary, and an acinus of the gland. measured: capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
@@ -44,10 +46,10 @@ function airway() {
   for (let z = -40; z <= 40; z += 20) muscle.push(new THREE.CylinderGeometry(10, 10, 2 * X, 8).rotateZ(Math.PI / 2).translate(0, ym - 18, z), new THREE.CylinderGeometry(10, 10, 2 * X, 8).rotateZ(Math.PI / 2).translate(0, ym - 40, z + 10 > Z - 10 ? z - 10 : z + 10));
   const gland: THREE.BufferGeometry[] = [tube([V(86, yg - 40, 20), V(92, ym - 30, 14), V(96, yb - 10, 12), V(duct.x, 0, duct.z)], 6, 8, 5)];
   for (const [x, y, z] of [[60, -55, 28], [96, -62, 34], [130, -50, 26], [76, -90, 30], [114, -92, 32], [50, -24, 18], [128, -18, 16], [92, -28, 30]]) gland.push(blob(W.ACINUS / 2, W.ACINUS / 2, W.ACINUS / 2, x, yg + y + 10, z, 10));
-  const cart = new THREE.BoxGeometry(2 * X, W.CART, 2 * Z).translate(0, yc - W.CART / 2, 0), chon: THREE.BufferGeometry[] = [];
+  const cart = new THREE.BoxGeometry(2 * X, W.CART_DRAWN, 2 * Z).translate(0, yc - W.CART_DRAWN / 2, 0), chon: THREE.BufferGeometry[] = [];
   for (let k = 0; k < 16; k++) { const x = -130 + (k % 8) * 37 + rand() * 12, y = yc - 40 - Math.floor(k / 8) * 110 - rand() * 60; chon.push(blob(9, 7, 3, x, y, Z, 10), blob(8, 7, 3, x + 15, y + 5, Z, 10)); }
 
-  const mid = (yc - W.CART) / 2, lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(0, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (x: number, y: number, z: number) => new THREE.Vector3(x * U, (y - mid) * U + lift, z * U);
+  const mid = (yc - W.CART_DRAWN) / 2, lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(0, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (x: number, y: number, z: number) => new THREE.Vector3(x * U, (y - mid) * U + lift, z * U);
   const um = (v: number) => `${v} µm`;
   const parts: MicroPart[] = [
     { id: 'micro-aw-cilia', name: 'Cilia', kind: `${um(W.CILIA[0])} long · drawn ${W.CILIA_DRAWN}× too thick`, cls: 'organ', color: [0.8, 0.7, 0.3], geometry: fin(merge(cil)), label: at(-70, W.CILIA[0], Z - 4),
@@ -74,7 +76,7 @@ function airway() {
     { id: 'micro-aw-gland', name: 'Mucous gland', kind: `acini ${um(W.ACINUS)}`, cls: 'organ', color: [0.4, 0.5, 0.75], geometry: fin(merge(gland)), label: at(96, yg - 52 + 10, 34 + W.ACINUS / 2),
       clue: 'A cluster of secreting sacs under the muscle, with a duct that opens on the surface: the main source of the airway\'s mucus and watery fluid.',
       description: 'Glands in the submucosa, each with a duct to the surface. They make most of the mucus and the watery fluid under it, and are driven by parasympathetic nerves. They are found where there is cartilage, and not in the bronchioles.' },
-    { id: 'micro-aw-cart', name: 'Cartilage', kind: `plate ${um(W.CART)} thick`, cls: 'organ', color: [0.4, 0.5, 0.6], geometry: fin(cart), label: at(-110, yc - 150, Z),
+    { id: 'micro-aw-cart', name: 'Cartilage', kind: 'only the top of a plate about 1 mm thick', cls: 'organ', color: [0.4, 0.5, 0.6], geometry: fin(cart), label: at(-110, yc - 150, Z),
       clue: 'Plates of firm, glassy tissue with no blood vessels of its own, which hold the larger airways open when the pressure outside them rises.',
       description: 'Hyaline cartilage: C-shaped rings in the trachea, irregular plates in the bronchi, none in the bronchioles. It keeps the airway from collapsing when the pressure around it rises (as in breathing out hard). Its matrix is type II collagen and proteoglycans holding water; it has no blood vessels and is fed by diffusion, so it heals poorly.' },
     { id: 'micro-aw-chon', name: 'Chondrocytes', kind: 'cells of cartilage, in lacunae', cls: 'organ', color: [0.75, 0.55, 0.3], geometry: fin(merge(chon)), label: at(-130 + 37, yc - 60, Z + 3),
@@ -83,7 +85,7 @@ function airway() {
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction, except the width of the cilia. The lining is ${W.EPI} µm tall; a cilium is ${W.CILIA[0]} µm long.`,
-    `Not to scale: the cilia are drawn ${W.CILIA_DRAWN} times too thick (they are ${W.CILIA[1]} µm), and nine on each cell where there are 200 to 300.`,
+    `Not to scale: the cilia are drawn ${W.CILIA_DRAWN} times too thick (they are ${W.CILIA[1]} µm), and nine on each cell where there are 200 to 300. Only the top of the cartilage plate is drawn: in a main bronchus a plate is about 1 mm thick.`,
     'From the air inwards: mucus, cilia, the lining, loose tissue with capillaries, smooth muscle, glands, cartilage. Simplified: the cells are plain columns, and the loose tissue between the layers is not drawn.',
   ];
   return { parts, facts };

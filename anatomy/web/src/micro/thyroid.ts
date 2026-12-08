@@ -11,8 +11,10 @@ const H = {
   U: 7e-4,
   /** follicles, across: smallest and largest drawn. measured: 0.05 to 0.5 mm in diameter (Anatomy Atlases, Atlas of Microscopic Anatomy, Plate 15.285 Thyroid Gland (human, H and E); https://www.anatomyatlases.org/MicroscopicAnatomy/Section15/Plate15285.shtml). Pathology Outlines gives the same 50-500 microns (snippet); a Charles University text gives a narrower 50-200 um */
   FOLLICLE: [140, 250] as [number, number],
-  /** a follicular cell, and a parafollicular (C) cell. reference: 10-15 um; C cells are larger and paler */
-  CELL: 13, C_CELL: 18,
+  /** a follicular cell. measured: height 6.4 um (sd 1.1) in normal human thyroid, 9.6 um in the overactive gland of Graves' disease; one textbook overview gives about 15 um (Takamatsu et al. 1992, J Clin Endocrinol Metab 75:1145, abstract; https://pubmed.ncbi.nlm.nih.gov/1400885/) */
+  CELL: 7,
+  /** a parafollicular (C) cell. reference: two or three times the size of a follicular cell; no mean was found */
+  C_CELL: 18,
   /** capillary. measured: capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 8,
 };

@@ -16,7 +16,7 @@ const G = {
   CELL: 7,
   /** a basal cell. reference */
   BASAL: 8,
-  /** thickness of the epithelium the bud is set in. reference */
+  /** thickness of the epithelium the bud is set in. measured: 73-90 um on the vallate papilla of the cat; 108-141 um on fungiform papillae of cattle; no human figure found (Vet Res Commun 2025 49:198; https://pmc.ncbi.nlm.nih.gov/articles/PMC12081509/) */
   EPI: 90,
 };
 

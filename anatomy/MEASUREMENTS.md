@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (259 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks; no source was found for it in up to three searches (13 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (87)
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (266 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **reference**: the usual value of textbooks; no source was found for it in up to three searches (9 sizes)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (88)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, pathway and electron transport chain scenes are in nanometres; the lymph node, spinal cord, uterus lining and the embryo at four to eight weeks in millimetres).
 
@@ -58,7 +58,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | metres of the scene per nanometre: 6 million times life size | `U: 0.006` |  | choice |
 | thickness of the membrane | `MEMBRANE: 6` | typical mitochondrial membrane ~6-8 nm thick (EM); lipid bilayer of the inner membrane 3.6 +/- 0.07 nm head group to head group (cryo-ET, mouse cells), 3.4 nm in yeast; protein 60-70% by mass (other texts ~75-80%) (Iovine et al. 2021 Trends Biochem Sci, "Mitochondrial Compartmentalization: Emerging Themes in Structure and Function" (PMC11008732); Medina et al. 2026 J Cell Biol, Surface Morphometrics (PMC12755900); https://pmc.ncbi.nlm.nih.gov/articles/PMC11008732/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC12755900/). Protein share: the JCB paper quotes 60-70% by mass (Krebs 1979); "about 75%" (Cooper, The Cell) and "80:20" (Wikipedia) were seen in search snippets only | measured |
 | complex I: length of its arm in the membrane, and height of its arm in the matrix | `CI: [18, 14]` | membrane arm 180 A long (Yarrowia mitochondrial complex I); ~220 A by electron microscopy; peripheral arm extends ~145 A above the membrane (140 A for the Thermus fragment); matrix arm "extends 15 nm out of the membrane" (bovine) (Drose et al. 2011 PLoS Biol (PMC3160329); Zickermann et al. 2009 review, Biochim Biophys Acta (PMC2699368); Althoff et al. 2011 EMBO J (PMC3243592); https://pmc.ncbi.nlm.nih.gov/articles/PMC3160329/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC2699368/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3243592/) | measured |
-| complex II: height | `CII: 11` | about 11 nm; no published height was found for the mitochondrial enzyme (bacterial ones are given as 10.5 and 12.5 nm) | reference |
+| complex II: height | `CII: 12.5` | a head 8.0 nm high on a membrane anchor about 4.5 nm high, pig heart; the sum is ours, and the figures were seen in a search result, not on the paper's own page (Sun et al. 2005, Cell 121:1043; https://pubmed.ncbi.nlm.nih.gov/15989954/) | measured |
 | complex III (a pair): height | `CIII: 15` | 15.1 nm, of which 4.1 in the intermembrane space, 3.5 in the membrane and 7.5 in the matrix (Crofts, bc1 complex summary, University of Illinois Biophysics 354; https://www-archiv.fdm.uni-hamburg.de/b-online/library/crofts/bioph354/bc-complex_summary.html) | measured |
 | complex IV: height | `CIV: 11` | 11 nm, 11-12 nm by two-dimensional crystals, bovine (Tihova et al. 1993, Biochem J; https://pmc.ncbi.nlm.nih.gov/articles/PMC1134204/) | measured |
 | cytochrome c | `CYTC: 3` | 2.5 by 2.5 by 3.7 nm; "diameter of 3.4 nm" (BioNumbers BNID 108067 (Beveridge & Graham 1991 Microbiol Rev); Althoff et al. 2011 EMBO J (PMC3243592); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108067 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3243592/) | measured |
@@ -85,7 +85,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | beta sheet: rise for each residue, and distance between neighbouring strands | `SHEET: [0.34, 0.48]` | 3.5 A between adjacent residues along a strand (7 A for the two-residue repeat); neighbouring hydrogen-bonded strands about 4.8 A apart ("roughly 5 A" in Wikipedia) (SWISS-MODEL course chapter 1; Gonzaga CHEM 440 "beta strands and beta sheets"; PMC13614187 (typical interstrand distance ~4.8 A); Wikipedia "Beta sheet" (fallback); https://swissmodel.expasy.org/course/text/chapter1.htm ; https://web02.gonzaga.edu/faculty/cronk/CHEM440pub/beta.html ; https://pmc.ncbi.nlm.nih.gov/articles/PMC13614187/ ; https://en.wikipedia.org/wiki/Beta_sheet). A Pearson tutorial giving 3.5 A antiparallel and about 3.2 A parallel was seen in a search snippet only | measured |
 | one globin chain, folded | `GLOBIN: [4.5, 3.5, 2.5]` | 45 x 35 x 25 A (sperm whale myoglobin); 4.5 x 3.5 x 2.5 nm (Urnes 1965 J Gen Physiol, "The Crystal-Solution Problem of Sperm Whale Myoglobin" (PMC2195474, citing Kendrew); PMC8831746; Berg, Biochemistry 8e section 2.4 (search snippet); https://pmc.ncbi.nlm.nih.gov/articles/PMC2195474/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC8831746/). The Berg textbook sentence ("overall dimensions are 45 x 35 x 25 A") was seen in a search snippet only; the publisher site and NCBI Bookshelf could not be fetched | measured |
 | haemoglobin, four chains | `HB: [6.5, 5.5, 5]` | 64 x 55 x 50 A ("Open junctions in the endothelium of the postcapillary venules of the diaphragm", J Cell Biol 1978 (PMC2110216), quoting the X-ray dimensions; https://pmc.ncbi.nlm.nih.gov/articles/PMC2110216/) | measured |
-| a haem group, across | `HAEM: 1` | about 1 nm | reference |
+| a haem group, across | `HAEM: 1` | a bare porphyrin ring holding a metal atom is about 1.1 nm across by scanning tunnelling microscopy; that is the ring haem is built on, not haem itself, and was seen in a search result only (self-assembly of Ni(II) porphine on Ag/Si(111), STM study; https://www.researchgate.net/publication/231082849) | measured |
 
 ## Mitosis
 
@@ -203,7 +203,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | taste pore | `PORE: 5` | taste pore 4-6 um in diameter (rat) (rat taste bud study, Univ. of Michigan Deep Blue PDF (search snippet); https://deepblue.lib.umich.edu/bitstream/handle/2027.42/29449/0000531.pdf;sequence=1). A second snippet from a histology text gave a 6 um pore, but that page could not be opened | measured |
 | a taste cell, across at its widest | `CELL: 7` | taste cell nuclear profile width 6.32 +/- 0.99 um (human fungiform, n=15); 5.52 +/- 0.87 um (mouse) (High et al. 2024, preprint (PMC11275760), Table 3; https://pmc.ncbi.nlm.nih.gov/articles/PMC11275760/) | measured |
 | a basal cell | `BASAL: 8` |  | reference |
-| thickness of the epithelium the bud is set in | `EPI: 90` |  | reference |
+| thickness of the epithelium the bud is set in | `EPI: 90` | 73-90 um on the vallate papilla of the cat; 108-141 um on fungiform papillae of cattle; no human figure found (Vet Res Commun 2025 49:198; https://pmc.ncbi.nlm.nih.gov/articles/PMC12081509/) | measured |
 
 ## Smell: nose lining and olfactory bulb
 
@@ -281,7 +281,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | cilia: length and width | `CILIA: [6, 0.25]` | ~200 to 300 cilia per cell, each 0.2 to 0.3 um in diameter, 6 to 7 um long in the upper airways (about 4 um in smaller airways) (Tilley et al. 2015, Annu Rev Physiol (PMC4465242); https://pmc.ncbi.nlm.nih.gov/articles/PMC4465242) | measured |
 | how many times too thick the cilia are drawn | `CILIA_DRAWN: 2` |  | choice |
 | one goblet cell among this many cells | `GOBLET_IN: 6` | goblet cells 9% of surface epithelium in human trachea (0-2% in distal airways); adult airways up to 25% goblet cells, 50-70% ciliated (Meyerholz and Reznikov 2022, Vet Pathol (PMC11441722), Table 1; Schamberger et al. 2015, Sci Rep (PMC4313097); https://pmc.ncbi.nlm.nih.gov/articles/PMC11441722/) | measured |
-| layers under the lining: loose tissue, cartilage plate | `LAMINA: 60, CART: 260` | no human measurement found | reference |
+| the loose tissue under the lining | `LAMINA: 60` | no human measurement found | reference |
+| how much of the cartilage plate is drawn: only its top. In the main bronchi of living people a plate is 0.9-1.25 mm thick by optical coherence tomography (Front Cell Infect Microbiol 2023, PMC10720589, Table 2) | `CART_DRAWN: 260` |  | choice |
 | the smooth muscle layer | `MUSCLE: 40` | median 36 um (24-42) in 69 people without asthma, airways of all sizes together (James et al. 2009, Eur Respir J; https://pubmed.ncbi.nlm.nih.gov/19282340/) | measured |
 | capillary, and an acinus of the gland | `CAP: 8, ACINUS: 40` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
@@ -344,7 +345,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | follicle and its germinal centre, across | `FOLLICLE: 220, GERMINAL: 115` | mean follicle diameter 214-224 +/- 45 um (Milicevic et al. 2010, Pathol Oncol Res); the germinal centre is drawn in proportion | measured |
 | the sheath of T cells round the central arteriole, across | `SHEATH: 280` | 100-300 um; no measurement found in any species (and one study reports that in humans the sheath is not continuous) | reference |
 | the central arteriole | `ARTERIOLE: 50` | 54 um in the golden hamster; 80-100 um in the rat; no human figure found (Hasan et al. 2023, Open Vet J; https://pmc.ncbi.nlm.nih.gov/articles/PMC10072836/) | measured |
-| marginal zone, thickness | `MARGINAL: 80` | about 100 um | reference |
+| marginal zone, thickness | `MARGINAL: 50` | 10-50 um in humans by scanning electron microscopy of dried tissue (so if anything an underestimate); 55 um in the rat; 132 um in the macaque (Yamamoto et al. 1979, Scan Electron Microsc; https://pubmed.ncbi.nlm.nih.gov/524043/) | measured |
 | venous sinusoid, across | `SINUS: 20` | 12-20 um in humans, from scanning electron microscopy of dried tissue, so if anything an underestimate (Dao, MacDonald and Asaro 2021, Biomech Model Mechanobiol, from Fujita 1974; https://pmc.ncbi.nlm.nih.gov/articles/PMC8609975/) | measured |
 | macrophage | `MACROPHAGE: 20` | human alveolar macrophages 21.2 +/- 0.3 um in diameter (n=10) (BioNumbers 103565, from Krombach et al. 1997; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103565) | measured |
 | capsule | `CAPSULE: 110` | mean capsular thickness 107.71 +/- 8.70, 125.71 +/- 31.29 and 136.39 +/- 6.49 um in three age groups (cadaver study of the human splenic capsule indexed at BVS (sea-167456); https://pesquisa.bvsalud.org/gim/resource/en/sea-167456). Human cadavers; a second study in the same snippet gave 84.6, 117.9 and 132.2 um | measured |
@@ -454,7 +455,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 |---|---|---|---|
 | metres of the scene per micrometre: 260 times life size | `U: 2.6e-4` |  | choice |
 | thickness of each layer | `CAPSULE: 100, GLOM: 150, FASC: 800, RETIC: 200, MEDULLA: 600` | cortex 1 mm (0.7-1.3 mm); zones about 15% glomerulosa, 75% fasciculata, 10% reticularis (monkey) (WebPathology adrenal histology (cortex, human, search snippet); UNSW Embryology: Adrenal histology 002 (zones, monkey); https://embryology.med.unsw.edu.au/embryology/index.php/File:Adrenal_histology_002.jpg). Cortex thickness figure is human but seen only in a search snippet of https://webpathology.com/images/endocrine/adrenal/adrenal-histology/41608 (page returned 403); another snippet (Springer atlas) gave about 2 mm. Zone percentages on the page I opened are for monkey; a human autopsy study (Bangladesh, IMSEAR, snippet only, host unreachable) gave 14% / 78% / 7.5%, while another snippet put the reticularis at 27-37% of cortical width in men. CAPSULE 100 and MEDULLA 600 were not covered by any source | measured |
-| a cord of the fasciculata (one or two cells), and a sinusoid between cords | `CORD: 34, SINUS: 10` |  | reference |
+| a cord of the fasciculata, one or two cells wide | `CORD: 34` | no width of a cord was found; a fasciculata cell is 18 um across in the rat, so two side by side would be 36 | reference |
+| a sinusoid between cords | `SINUS: 6` | 5.5 um (sd 1.8) in the fasciculata of the rat, from casts of the vessels; no human figure found (Nakamura and Masuda 1981, Tohoku J Exp Med 134:203; https://www.jstage.jst.go.jp/article/tjem1920/134/2/134_2_203/_pdf) | measured |
 | a vein of the medulla, on its way to the central vein | `VEIN: 90` | no measurement found; the central vein itself is 1.7 mm across where it leaves the gland (Matsuura et al., CT; https://www.ctisus.com/learning/journalclub/233137), too wide for this view | reference |
 
 ## Thyroid follicles
@@ -463,7 +465,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 |---|---|---|---|
 | metres of the scene per micrometre: 700 times life size | `U: 7e-4` |  | choice |
 | follicles, across: smallest and largest drawn | `FOLLICLE: [140, 250]` | 0.05 to 0.5 mm in diameter (Anatomy Atlases, Atlas of Microscopic Anatomy, Plate 15.285 Thyroid Gland (human, H and E); https://www.anatomyatlases.org/MicroscopicAnatomy/Section15/Plate15285.shtml). Pathology Outlines gives the same 50-500 microns (snippet); a Charles University text gives a narrower 50-200 um | measured |
-| a follicular cell, and a parafollicular (C) cell | `CELL: 13, C_CELL: 18` | 10-15 um; C cells are larger and paler | reference |
+| a follicular cell | `CELL: 7` | height 6.4 um (sd 1.1) in normal human thyroid, 9.6 um in the overactive gland of Graves' disease; one textbook overview gives about 15 um (Takamatsu et al. 1992, J Clin Endocrinol Metab 75:1145, abstract; https://pubmed.ncbi.nlm.nih.gov/1400885/) | measured |
+| a parafollicular (C) cell | `C_CELL: 18` | two or three times the size of a follicular cell; no mean was found | reference |
 | capillary | `CAP: 8` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
 ## Nephron
@@ -485,7 +488,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 900 times life size | `U: 9e-4` |  | choice |
-| thickness of the lining when the bladder is empty, and when it is full | `LINING: [100, 32]` | 5-7 layers of cells, about 100 um; 2-3 layers, about 30 um. Empty: about 85 um measured on textbook pictures of human bladder (PLoS One, PMC12180641); full: no measurement found | reference |
+| thickness of the lining when the bladder is empty | `LINING_EMPTY: 85` | 82 um (sd 10) by histology of human bladder (Wang, Xu and Boppart 2017, J Biomed Opt; https://pmc.ncbi.nlm.nih.gov/articles/PMC5741100/); 85 um on textbook pictures (PLoS One, PMC12180641) | measured |
+| thickness of the lining when the bladder is full | `LINING_FULL: 32` | 2-3 layers of cells, about 30 um, the textbook account; pig and mouse linings of 31-43 um have been measured without the filling being stated, and the one measurement in living people (by optical coherence tomography, the bladder filled for cystoscopy) gave 89 um, no thinner than empty (Wang, Xu and Boppart 2017, J Biomed Opt, PMC5741100) | reference |
 | an umbrella cell: across and tall, relaxed | `UMBRELLA: [42, 22]` | Umbrella cells between 25 and 250 um in diameter; up to about 150 um diameter in distended bladders (Khandelwal, Abraham & Apodaca 2009, Am J Physiol Renal 297:F1477 (PMC2801337); Dalghi et al. 2020, Physiol Rev (PMC7717127); https://pmc.ncbi.nlm.nih.gov/articles/PMC2801337/) | measured |
 | intermediate and basal cells | `MIDDLE: 15, BASAL: 10` | Intermediate cells about 10-15 um diameter (Khandelwal) or about 20 um (Dalghi); basal cells about 10 um diameter; up to five intermediate strata in humans (Khandelwal, Abraham & Apodaca 2009, Am J Physiol Renal (PMC2801337); Dalghi et al. 2020, Physiol Rev (PMC7717127); https://pmc.ncbi.nlm.nih.gov/articles/PMC2801337/) | measured |
 | connective tissue under the lining | `LAMINA: 400` | typically about 400 um, with a lining of 50 um and a muscle coat of 1.6 mm (Lurie et al. 2014, J Biomed Opt, typical values; https://pmc.ncbi.nlm.nih.gov/articles/PMC3951584/) | measured |

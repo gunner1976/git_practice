@@ -14,8 +14,8 @@ const S = {
   SHEATH: 280,
   /** the central arteriole. measured: 54 um in the golden hamster; 80-100 um in the rat; no human figure found (Hasan et al. 2023, Open Vet J; https://pmc.ncbi.nlm.nih.gov/articles/PMC10072836/) */
   ARTERIOLE: 50,
-  /** marginal zone, thickness. reference: about 100 um */
-  MARGINAL: 80,
+  /** marginal zone, thickness. measured: 10-50 um in humans by scanning electron microscopy of dried tissue (so if anything an underestimate); 55 um in the rat; 132 um in the macaque (Yamamoto et al. 1979, Scan Electron Microsc; https://pubmed.ncbi.nlm.nih.gov/524043/) */
+  MARGINAL: 50,
   /** venous sinusoid, across. measured: 12-20 um in humans, from scanning electron microscopy of dried tissue, so if anything an underestimate (Dao, MacDonald and Asaro 2021, Biomech Model Mechanobiol, from Fujita 1974; https://pmc.ncbi.nlm.nih.gov/articles/PMC8609975/) */
   SINUS: 20,
   /** macrophage. measured: human alveolar macrophages 21.2 +/- 0.3 um in diameter (n=10) (BioNumbers 103565, from Krombach et al. 1997; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103565) */

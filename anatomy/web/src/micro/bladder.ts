@@ -8,8 +8,10 @@ import { blob, rng, merge, V, tube, box, type MicroPart, type MicroScene } from 
 const B = {
   /** metres of the scene per micrometre: 900 times life size */
   U: 9e-4,
-  /** thickness of the lining when the bladder is empty, and when it is full. reference: 5-7 layers of cells, about 100 um; 2-3 layers, about 30 um. Empty: about 85 um measured on textbook pictures of human bladder (PLoS One, PMC12180641); full: no measurement found */
-  LINING: [100, 32] as [number, number],
+  /** thickness of the lining when the bladder is empty. measured: 82 um (sd 10) by histology of human bladder (Wang, Xu and Boppart 2017, J Biomed Opt; https://pmc.ncbi.nlm.nih.gov/articles/PMC5741100/); 85 um on textbook pictures (PLoS One, PMC12180641) */
+  LINING_EMPTY: 85,
+  /** thickness of the lining when the bladder is full. reference: 2-3 layers of cells, about 30 um, the textbook account; pig and mouse linings of 31-43 um have been measured without the filling being stated, and the one measurement in living people (by optical coherence tomography, the bladder filled for cystoscopy) gave 89 um, no thinner than empty (Wang, Xu and Boppart 2017, J Biomed Opt, PMC5741100) */
+  LINING_FULL: 32,
   /** an umbrella cell: across and tall, relaxed. measured: Umbrella cells between 25 and 250 um in diameter; up to about 150 um diameter in distended bladders (Khandelwal, Abraham & Apodaca 2009, Am J Physiol Renal 297:F1477 (PMC2801337); Dalghi et al. 2020, Physiol Rev (PMC7717127); https://pmc.ncbi.nlm.nih.gov/articles/PMC2801337/) */
   UMBRELLA: [42, 22] as [number, number],
   /** intermediate and basal cells. measured: Intermediate cells about 10-15 um diameter (Khandelwal) or about 20 um (Dalghi); basal cells about 10 um diameter; up to five intermediate strata in humans (Khandelwal, Abraham & Apodaca 2009, Am J Physiol Renal (PMC2801337); Dalghi et al. 2020, Physiol Rev (PMC7717127); https://pmc.ncbi.nlm.nih.gov/articles/PMC2801337/) */
@@ -39,7 +41,7 @@ function bladder() {
     for (let i = 0; i < Math.round(width / (mt * 1.1)); i++) mus.push(new THREE.CylinderGeometry(mt / 2, mt / 2, 2 * D, 12).rotateX(Math.PI / 2).translate(x0 + (i + 0.5) * mt * 1.1, -lt - mt * 1.65, 0));
     pts['lam' + tag] = V(x0 + width * 0.2, -lt * 0.5, D); pts['mus' + tag] = V(x0 + width * 0.5, -lt - mt * 0.55, D); pts['cap' + tag] = V(x0 + width * 0.7, -lt * 0.35, D + 1 + B.CAP / 2);
   };
-  block(-330, 160, B.LINING[0], 'A'); block(-90, 420, B.LINING[1], 'B');
+  block(-330, 160, B.LINING_EMPTY, 'A'); block(-90, 420, B.LINING_FULL, 'B');
 
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(0, 30, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, (v.y + 30) * U + lift, v.z * U);
   const um = (v: number) => `${v} µm`;
@@ -62,8 +64,8 @@ function bladder() {
       description: 'The muscle coat: bundles of smooth muscle running in several directions. Stretch receptors signal fullness (a first urge at about 150 mL, pressing by 300 to 400 mL); the micturition reflex, through the sacral cord, makes the detrusor contract (parasympathetic, acetylcholine) and the internal sphincter of smooth muscle relax. The external sphincter is skeletal muscle and voluntary (pudendal nerve): control is learned. While filling, sympathetic fibres relax the detrusor and tighten the internal sphincter.' },
   ];
   const facts = [
-    `Scale: ${Math.round(U * 1e6)} times life size in every direction. Left, the wall of an empty bladder: lining ${B.LINING[0]} µm thick. Right, the same piece when the bladder is full: stretched ${(420 / 160).toFixed(1)} times as wide, lining ${B.LINING[1]} µm.`,
-    'The same cells are drawn in both: on the right the middle layers have slid into fewer layers and every cell is flattened. The bladder holds 400 to 600 mL.',
+    `Scale: ${Math.round(U * 1e6)} times life size in every direction. Left, the wall of an empty bladder: lining ${B.LINING_EMPTY} µm thick. Right, the same piece when the bladder is full: stretched ${(420 / 160).toFixed(1)} times as wide, lining ${B.LINING_FULL} µm.`,
+    'The same cells are drawn in both: on the right the middle layers have slid into fewer layers and every cell is flattened. The bladder holds 400 to 600 mL. The thinning of the lining is the textbook account; the one measurement found in living people, with the bladder filled for an examination, did not show it.',
     'Simplified: cells are rounded blobs; the muscle coat is drawn as two layers of bundles and is in life several millimetres thick. Not to scale: its bundles are drawn far too thin (real ones are 0.3 mm across and more).',
   ];
   return { parts, facts };

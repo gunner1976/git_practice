@@ -18,7 +18,7 @@ const Q = {
   GLOBIN: [4.5, 3.5, 2.5] as [number, number, number],
   /** haemoglobin, four chains. measured: 64 x 55 x 50 A ("Open junctions in the endothelium of the postcapillary venules of the diaphragm", J Cell Biol 1978 (PMC2110216), quoting the X-ray dimensions; https://pmc.ncbi.nlm.nih.gov/articles/PMC2110216/) */
   HB: [6.5, 5.5, 5] as [number, number, number],
-  /** a haem group, across. reference: about 1 nm */
+  /** a haem group, across. measured: a bare porphyrin ring holding a metal atom is about 1.1 nm across by scanning tunnelling microscopy; that is the ring haem is built on, not haem itself, and was seen in a search result only (self-assembly of Ni(II) porphine on Ag/Si(111), STM study; https://www.researchgate.net/publication/231082849) */
   HAEM: 1,
 };
 

@@ -10,8 +10,10 @@ const D = {
   U: 2.6e-4,
   /** thickness of each layer. measured: cortex 1 mm (0.7-1.3 mm); zones about 15% glomerulosa, 75% fasciculata, 10% reticularis (monkey) (WebPathology adrenal histology (cortex, human, search snippet); UNSW Embryology: Adrenal histology 002 (zones, monkey); https://embryology.med.unsw.edu.au/embryology/index.php/File:Adrenal_histology_002.jpg). Cortex thickness figure is human but seen only in a search snippet of https://webpathology.com/images/endocrine/adrenal/adrenal-histology/41608 (page returned 403); another snippet (Springer atlas) gave about 2 mm. Zone percentages on the page I opened are for monkey; a human autopsy study (Bangladesh, IMSEAR, snippet only, host unreachable) gave 14% / 78% / 7.5%, while another snippet put the reticularis at 27-37% of cortical width in men. CAPSULE 100 and MEDULLA 600 were not covered by any source */
   CAPSULE: 100, GLOM: 150, FASC: 800, RETIC: 200, MEDULLA: 600,
-  /** a cord of the fasciculata (one or two cells), and a sinusoid between cords. reference */
-  CORD: 34, SINUS: 10,
+  /** a cord of the fasciculata, one or two cells wide. reference: no width of a cord was found; a fasciculata cell is 18 um across in the rat, so two side by side would be 36 */
+  CORD: 34,
+  /** a sinusoid between cords. measured: 5.5 um (sd 1.8) in the fasciculata of the rat, from casts of the vessels; no human figure found (Nakamura and Masuda 1981, Tohoku J Exp Med 134:203; https://www.jstage.jst.go.jp/article/tjem1920/134/2/134_2_203/_pdf) */
+  SINUS: 6,
   /** a vein of the medulla, on its way to the central vein. reference: no measurement found; the central vein itself is 1.7 mm across where it leaves the gland (Matsuura et al., CT; https://www.ctisus.com/learning/journalclub/233137), too wide for this view */
   VEIN: 90,
 };
