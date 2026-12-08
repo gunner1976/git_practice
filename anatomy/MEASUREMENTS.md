@@ -5,10 +5,10 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
 - **measured**: a source was found that gives this value, or a range it lies in; the row names it (256 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks; no source was found for it in up to three searches (13 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (82)
+- **reference**: the usual value of textbooks; no source was found for it in up to three searches (16 sizes)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (87)
 
-Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein and electron transport chain are in nanometres; the lymph node, spinal cord, uterus lining and the embryo at four to eight weeks in millimetres).
+Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, pathway and electron transport chain scenes are in nanometres; the lymph node, spinal cord, uterus lining and the embryo at four to eight weeks in millimetres).
 
 ## Cell
 
@@ -37,6 +37,19 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | how many times too large the ions are drawn | `ION_DRAWN: 2.5` |  | choice |
 | an actin filament, across | `ACTIN: 7` | actin microfilaments 5-7 nm (SynapseWeb (Harris lab, Univ. Texas): Relative sizes of cellular ultrastructural elements; https://synapseweb.clm.utexas.edu/8-how-small-it) | measured |
 | depth of fluid drawn on each side | `FLUID: 6` |  | choice |
+
+## Glycolysis and the citric acid cycle
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per nanometre: 60 million times life size | `U: 0.06` |  | choice |
+| a carbon-carbon single bond | `BOND: 0.154` | 0.154 nm | reference |
+| the angle between bonds at a carbon with four single bonds | `ANGLE: 109.5` | 109.5 degrees | reference |
+| carbon to oxygen in carbon dioxide | `CO: 0.116` | 0.116 nm | reference |
+| the ball each carbon atom is drawn as (smaller than the atom, so that the bonds can be seen) | `ATOM_DRAWN: 0.06` |  | choice |
+| the ball each phosphate group (one phosphorus and four oxygens) is drawn as | `PHOSPHATE_DRAWN: 0.11` |  | choice |
+| the lump coenzyme A is drawn as: a marker, not its shape | `COA_DRAWN: 0.2` |  | choice |
+| the radius of the ring the cycle is laid out on: a diagram, not a distance in the cell | `RING_DRAWN: 1.0` |  | choice |
 
 ## Making ATP: the electron transport chain
 
