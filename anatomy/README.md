@@ -116,7 +116,7 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Forty-six scenes, from tissue at the scale of cells down to molecules at the synapse,
+- **Under the microscope.** Forty-seven scenes, from tissue at the scale of cells down to molecules at the synapse,
   in the sarcomere and at the cell membrane (`web/src/micro/`, one file each), built in the app from simple shapes to published sizes and enlarged by one
   factor, so every part is in true proportion to the others. Where a part had to be drawn too large to be seen (the
   ions at the membrane, the cilia of the airway, the three neurons of the reflex arc) its page and the scene's
@@ -130,7 +130,7 @@ become a side panel on a wide screen. The same page does both.
 - **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
 - **Quiz.** Seventeen topics on the body (190 structures, each with the function the exam asks about) and one for
-  each microscopic scene (428 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
+  each microscopic scene (434 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
   the structure a function belongs to, or find a structure on the model and tap it. A structure inside another (a
   heart valve, the lens) is shown with what covers it taken away and is never asked as a tap. A study view lists
   the quizzes of its system, scenes included. The best score per topic is kept in the browser.
@@ -192,10 +192,9 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene is
 | Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere; smooth muscle; cardiac muscle (with the heart) |
 | Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); red bone marrow; synovial joint (cartilage, capsule, ligament, tendon) |
 | Skin | the surface | | skin (layers, hair, glands, receptors) |
-| Every cell | | | cell and its organelles; cell membrane; mitosis |
+| Every cell | | | cell and its organelles; cell membrane; mitosis; meiosis |
 
-Still not there, and not claimed: meiosis as stages (described with the testis, the ovary and mitosis); DNA,
-proteins and metabolism; tendon and cartilage at the scale of their cells (they appear in the joint and airway
+Still not there, and not claimed: DNA, proteins and metabolism; tendon and cartilage at the scale of their cells (they appear in the joint and airway
 scenes); the embryo after the fourth week; the fetal circulation. Individual molecules are drawn only at the
 synapse, in the sarcomere and at the cell membrane.
 
