@@ -149,6 +149,25 @@ async function loadGlb(base: string, file: string, manifest: Manifest, onProgres
   return loader.parseAsync(await loadBytes(base, file, manifest, onProgress), base);
 }
 
+/** The meshes of a file of real data for a microscopic scene, by name: plain geometry in the file's own units. */
+export async function loadScan(base: string, file: string, manifest: Manifest): Promise<Map<string, THREE.BufferGeometry>> {
+  const gltf = manifest.split?.[file] ? await loadGlb(base, file, manifest) : await loader.loadAsync(await pickUrl(base, file));
+  const out = new Map<string, THREE.BufferGeometry>(), v = new THREE.Vector3();
+  gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    const src = m.geometry.attributes.position, pos = new Float32Array(src.count * 3);
+    for (let i = 0; i < src.count; i++) { v.fromBufferAttribute(src, i).applyMatrix4(m.matrixWorld); pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z; }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    if (m.geometry.index) g.setIndex(new THREE.BufferAttribute(Uint32Array.from(m.geometry.index.array as ArrayLike<number>), 1));
+    g.computeVertexNormals();
+    out.set(m.name, g);
+  });
+  return out;
+}
+
 function refineSkin(geom: THREE.BufferGeometry, world: THREE.Matrix4): THREE.BufferGeometry {
   if (!geom.index) return geom;
   const names = Object.keys(geom.attributes), src = names.map((k) => geom.attributes[k] as THREE.BufferAttribute);

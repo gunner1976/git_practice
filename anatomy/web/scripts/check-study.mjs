@@ -43,9 +43,26 @@ for (const t of study.TOPICS) {
 // fallen behind what it builds, fails the check. `--fix` rewrites the lists.
 const { MICRO } = await import('../src/micro.ts');
 const fix = process.argv.includes('--fix');
+// scenes made from real data: their meshes are read from the file the manifest names, as the app does
+const scanFiles = JSON.parse(readFileSync(new URL('../public/assets/manifest.json', import.meta.url), 'utf8')).scans ?? {};
+async function readScan(file) {
+  const { NodeIO } = await import('@gltf-transform/core'), THREE = await import('three');
+  const doc = await new NodeIO().read(new URL(`../public/assets/${file}`, import.meta.url).pathname), out = new Map();
+  for (const node of doc.getRoot().listNodes()) {
+    const prim = node.getMesh()?.listPrimitives()[0];
+    if (!prim) continue;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(prim.getAttribute('POSITION').getArray()), 3));
+    g.setIndex(new THREE.BufferAttribute(Uint32Array.from(prim.getIndices().getArray()), 1));
+    g.computeVertexNormals();
+    out.set(node.getName(), g);
+  }
+  return out;
+}
 let parts = 0, tris = 0;
 for (const s of MICRO) {
-  const t0 = performance.now(), built = s.build(), ms = performance.now() - t0;
+  const scan = scanFiles[s.key] ? await readScan(scanFiles[s.key]) : undefined;
+  const t0 = performance.now(), built = s.build(scan), ms = performance.now() - t0;
   const names = built.parts.map((p) => p.name);
   parts += names.length; tris += built.parts.reduce((a, p) => a + (p.geometry.index ? p.geometry.index.count : p.geometry.attributes.position.count) / 3, 0);
   if (names.join('|') !== s.names.join('|')) {

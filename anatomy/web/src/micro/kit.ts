@@ -38,7 +38,8 @@ export interface MicroScene {
   organ?: string | string[];
   /** the study views (their keys in study.ts) it belongs to: offered there, and its quiz listed with theirs */
   study?: string[];
-  build(): { parts: MicroPart[]; /** its scale and proportions, and what is simplified: shown with the scene */ facts: string[] };
+  /** `scan`: the meshes of the scene's file of real data (the manifest's `scans`), by name, in the file's own units */
+  build(scan?: Map<string, THREE.BufferGeometry>): { parts: MicroPart[]; /** its scale and proportions, and what is simplified: shown with the scene */ facts: string[] };
 }
 
 /** a shape made along y, laid along x */

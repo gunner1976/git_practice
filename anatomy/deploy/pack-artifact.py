@@ -50,6 +50,12 @@ def main(out):
         if o.get('file'):
             o['file'] = o['file'] if o['file'].endswith('.opt.glb') else o['file'].replace('.glb', '.opt.glb')
             if o['file'] not in names: names.append(o['file'])
+    for key, file in (man.get('scans') or {}).items():      # microscopic scenes made from real data
+        opt = file if file.endswith('.opt.glb') else file.replace('.glb', '.opt.glb')
+        if not os.path.exists(os.path.join(ASSETS, opt)):
+            raise SystemExit(f'{opt} is missing: run npm run optimize first')
+        man['scans'][key] = opt
+        names.append(opt)
     for name in names:
         data = open(os.path.join(ASSETS, name), 'rb').read()
         n = -(-len(data) // PIECE)

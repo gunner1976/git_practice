@@ -68,6 +68,8 @@ export interface Manifest {
   organs: Record<string, OrganEntry>;
   /** model files besides the systems' own, named by the structures kept in them (`file`) */
   files?: string[];
+  /** microscopic scenes made from real data: the file of meshes each is built from, by scene key */
+  scans?: Record<string, string>;
   /** in-house organs: one small shared file, loaded with whichever system they belong to */
   inhouse?: { file: string; license: string; organs: number; bytes: number; note: string };
   /** the female body: its skin file, and the grid of displacements (int16, `unit` metres each, x fastest) that carries what is under the skin */

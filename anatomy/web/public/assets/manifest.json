@@ -161263,5 +161263,8 @@
   "eye.glb",
   "heart.glb",
   "kidney.glb"
- ]
+ ],
+ "scans": {
+  "protein": "micro-protein.glb"
+ }
 }

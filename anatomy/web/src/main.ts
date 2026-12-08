@@ -10,7 +10,7 @@ import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { SSSPass } from './sss';
-import { customMesh, loadBytes, loadManifest, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
+import { customMesh, loadBytes, loadManifest, loadScan, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
 import { MICRO, type MicroScene } from './micro';
 import { loadWarp, otherSex, shape, type Sex, type Warp } from './sex';
 import { allTissueMaterials, poseUniforms, setClipPlane, setWholeClasses, sectionRemoves, patchSectionClip, sssUniforms, section } from './materials';
@@ -317,7 +317,7 @@ async function need(refs: string[]): Promise<OrganMesh[]> {
   for (const r of refs) {
     if (!r.startsWith('µ:')) continue;
     const at = r.indexOf(':', 2), s = MICRO.find((x) => x.key === (at < 0 ? r.slice(2) : r.slice(2, at)));
-    if (s) { const all = buildMicro(s); cells.push(...(at < 0 ? all : all.filter((m) => m.userData.organ.name === r.slice(at + 1)))); }
+    if (s) { await readyMicro(s); const all = buildMicro(s); cells.push(...(at < 0 ? all : all.filter((m) => m.userData.organ.name === r.slice(at + 1)))); }
   }
   if (cells.length) applyVisibility();
   const list = [...new Set(refs.filter((r) => !r.startsWith('µ:')).flatMap(entries))];
@@ -516,13 +516,20 @@ const microTopics: QuizTopic[] = MICRO.map((s) => ({ key: `micro-${s.key}`, labe
 const topicsOf = (st: StudySystem) => [...st.topics, ...MICRO.filter((m) => m.study?.includes(st.key)).map((m) => `micro-${m.key}`)];
 /** Make a scene (once): its parts join the index of structures, so they are named, listed, labelled and found like any
  *  other, and its meshes join the 'micro' system. Returns its meshes. */
+/** the files of real data that scenes are built from, once loaded */
+const scans = new Map<string, Map<string, THREE.BufferGeometry>>();
+/** Fetch the real data a scene is built from, if it has any: before it is built. */
+async function readyMicro(s: MicroScene) {
+  const file = manifest.scans?.[s.key];
+  if (file && !scans.has(s.key)) scans.set(s.key, await loadScan(ASSETS, file, manifest));
+}
 function buildMicro(s: MicroScene): OrganMesh[] {
   if (!microMade.has(s.key)) {
     microMade.add(s.key);
     const push = (map: Map<string, OrganEntry[]>, k: string, o: OrganEntry) => { const l = map.get(k); if (l) l.push(o); else map.set(k, [o]); };
     let sys = systems.get('micro');
     if (!sys) { sys = { name: 'micro', group: new THREE.Group(), meshes: [], tris: 0 }; sys.group.name = 'micro'; install(sys); }
-    const built = s.build(), topic = microTopics.find((t) => t.key === `micro-${s.key}`)!;
+    const built = s.build(scans.get(s.key)), topic = microTopics.find((t) => t.key === `micro-${s.key}`)!;
     microFacts.set(s.key, built.facts);
     for (const p of built.parts) {
       p.geometry.computeBoundingBox();
@@ -550,9 +557,10 @@ const organsOf = (s: MicroScene) => (s.organ === undefined ? [] : typeof s.organ
 /** where she was when she went down to the cells: Back returns there */
 let microFrom: { meshes: OrganMesh[]; title: string } | null = null;
 /** Go down to the scale of cells. `part`: a part of the scene to pick out. */
-function openMicro(key: string, part?: string) {
+async function openMicro(key: string, part?: string) {
   const s = MICRO.find((x) => x.key === key);
   if (!s) return;
+  try { await readyMicro(s); } catch { tell('That scene could not be loaded. Check the connection and try again.'); return; }
   const meshes = buildMicro(s);
   if (tab !== 'explore') setTab('explore');
   if (!microNow()) microFrom = focus && !focus.quiz ? { meshes: [...focus.meshes], title: focus.title } : null;
