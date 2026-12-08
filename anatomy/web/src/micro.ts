@@ -35,5 +35,17 @@ import { scene as tooth } from './micro/tooth.ts';
 import { scene as tastebud } from './micro/tastebud.ts';
 import { scene as olfactory } from './micro/olfactory.ts';
 import { scene as pituitary } from './micro/pituitary.ts';
+import { scene as pineal } from './micro/pineal.ts';
+import { scene as spleen } from './micro/spleen.ts';
+import { scene as thymus } from './micro/thymus.ts';
+import { scene as colon } from './micro/colon.ts';
+import { scene as placenta } from './micro/placenta.ts';
+import { scene as embryo } from './micro/embryo.ts';
+import { scene as joint } from './micro/joint.ts';
+import { scene as smooth } from './micro/smooth.ts';
+import { scene as bladder } from './micro/bladder.ts';
+import { scene as endometrium } from './micro/endometrium.ts';
+import { scene as germlayers } from './micro/germlayers.ts';
+import { scene as mitosis } from './micro/mitosis.ts';
 
-export const MICRO: MicroScene[] = [cell, membrane, neuron, synapse, cortex, cerebellum, cord, retina, corti, tastebud, olfactory, muscle, sarcomere, cardiac, airway, alveolus, blood, vessels, lymphnode, tooth, gastric, villus, liver, islet, pituitary, adrenal, thyroid, nephron, testis, sperm, follicle, skin, bone, marrow];
+export const MICRO: MicroScene[] = [cell, membrane, mitosis, neuron, synapse, cortex, cerebellum, cord, retina, corti, tastebud, olfactory, muscle, sarcomere, cardiac, smooth, airway, alveolus, blood, vessels, lymphnode, spleen, thymus, tooth, gastric, villus, colon, liver, islet, pituitary, pineal, adrenal, thyroid, nephron, bladder, testis, sperm, follicle, endometrium, embryo, germlayers, placenta, skin, bone, marrow, joint];

@@ -1,0 +1,92 @@
+import * as THREE from 'three';
+import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene } from './kit.ts';
+
+/**
+ * Villi of the placenta, at term. In micrometres, then enlarged by one factor. "reference": the usual value of
+ * embryology and histology texts (see MEASUREMENTS.md for which were checked against a source).
+ */
+const L = {
+  /** metres of the scene per micrometre: 900 times life size */
+  U: 9e-4,
+  /** terminal villus and the stem it branches from, across. reference: 30-80 um; stems 100 um to over 1 mm */
+  VILLUS: 64, STEM: 110,
+  /** syncytiotrophoblast, thickness. reference: 2-10 um, thinnest over the capillaries */
+  SYN: 5,
+  /** cytotrophoblast cell. reference: about 12 um, few at term */
+  CYTO: 12,
+  /** fetal capillary. reference: 10-15 um, wider at term */
+  CAP: 13,
+  /** red blood cell. reference: 7.5-8 um */
+  RBC: 7.8,
+  /** spiral artery where it opens. reference: about 200 um, widened in pregnancy */
+  SPIRAL: 120,
+};
+
+function placenta() {
+  const { U } = L, rand = rng(73), R = L.VILLUS / 2, top = 300, bot = -230;
+  const plateG = box(-260, top, -90, 260, top + 50, 90), decidua = box(-260, bot - 60, -90, 260, bot, 90);
+  const fork = V(0, 130, 0), ends = [V(-150, -40, 20), V(0, -90, 30), V(150, -20, -10)];
+  const syn: THREE.BufferGeometry[] = [tube([V(0, top, 0), V(4, 220, 0), fork], L.STEM / 2, 16, 4)], art: THREE.BufferGeometry[] = [], vein: THREE.BufferGeometry[] = [], cyto: THREE.BufferGeometry[] = [];
+  art.push(tube([V(-14, top + 50, 0), V(-12, 220, 0), fork.clone().add(V(-10, 0, 0))], 9, 6, 4)); vein.push(tube([V(16, top + 50, 0), V(16, 220, 0), fork.clone().add(V(10, 0, 0))], 11, 6, 4));
+  const quat = (d: THREE.Vector3) => new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d);
+  ends.forEach((e, i) => {
+    const d = e.clone().sub(fork), len = d.length(), u = d.clone().normalize(), m = fork.clone().lerp(e, 0.5), open = i === 1;
+    // the middle villus has its near side left off
+    syn.push(new THREE.CylinderGeometry(R, R, len, 24, 1, true, open ? Math.PI * 0.75 : 0, open ? Math.PI * 1.5 : Math.PI * 2).applyQuaternion(quat(u)).translate(m.x, m.y, m.z), open ? new THREE.SphereGeometry(R, 24, 12, Math.PI * 1.25, Math.PI * 1.5, 0, Math.PI / 2).rotateX(Math.PI).applyQuaternion(quat(u)).translate(e.x, e.y, e.z) : blob(R, R, R, e.x, e.y, e.z, 16));
+    const side = V(u.y, -u.x, 0).normalize(), a0 = fork.clone().addScaledVector(side, -10), v0 = fork.clone().addScaledVector(side, 10), tip = e.clone().addScaledVector(u, R * 0.45);
+    art.push(tube([a0, m.clone().addScaledVector(side, -R * 0.55), e.clone().addScaledVector(side, -R * 0.5), tip], L.CAP / 2, 6, 5));
+    vein.push(tube([tip, e.clone().addScaledVector(side, R * 0.5), m.clone().addScaledVector(side, R * 0.55), v0], L.CAP / 2, 6, 5), tube([m.clone().addScaledVector(side, -R * 0.55), m.clone().add(V(0, 0, -R * 0.55)), m.clone().addScaledVector(side, R * 0.55)], L.CAP / 2 - 1, 6, 4));
+    for (let k = 0; k < 5; k++) { const t = 0.2 + rand() * 0.75, an = rand() * 2 * Math.PI; if (open && Math.sin(an) > -0.2) continue; const p = fork.clone().lerp(e, t).add(V(Math.cos(an), 0, Math.sin(an)).applyQuaternion(quat(u)).multiplyScalar(R - L.SYN - L.CYTO / 2 + 1)); cyto.push(blob(L.CYTO / 2, L.CYTO / 2, L.CYTO / 2 - 1, p.x, p.y, p.z, 8)); }
+  });
+  const rbcs: THREE.BufferGeometry[] = [], seg = (p: THREE.Vector3, a: THREE.Vector3, b: THREE.Vector3) => { const ab = b.clone().sub(a), t = Math.max(0, Math.min(1, p.clone().sub(a).dot(ab) / ab.lengthSq())); return p.distanceTo(a.clone().addScaledVector(ab, t)); };
+  let rAt = V(0, 0, -99);
+  for (let k = 0, n = 0; k < 4000 && n < 150; k++) { const p = V(-250 + rand() * 500, bot + 10 + rand() * (top - bot - 20), -80 + rand() * 160); if (ends.some((e) => seg(p, fork, e) < R + 8) || seg(p, fork, V(0, top, 0)) < L.STEM / 2 + 8) continue; n++; rbcs.push(blob(L.RBC / 2, 1.1, L.RBC / 2, 0, 0, 0, 8).applyQuaternion(quat(V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize())).translate(p.x, p.y, p.z)); if (p.z > rAt.z) rAt = p; }
+  const spiral: THREE.Vector3[] = []; for (let k = 0; k <= 24; k++) { const t = k / 24; spiral.push(V(-150 + Math.cos(t * 9) * 26 * (1 - t * 0.6), bot - 60 + t * 62, 30 + Math.sin(t * 9) * 26 * (1 - t * 0.6))); }
+  const spiralG = merge([tube(spiral, 16 + 0, 8, 2), stick(V(-150, bot + 2, 30), V(-150, bot + 26, 30), 16, 12, false, L.SPIRAL / 2)]);
+  const uvein = stick(V(120, bot - 60, -30), V(120, bot + 4, -30), 14, 10);
+
+  const mid = (top + 50 + bot - 60) / 2, lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(0, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3, dz = 0) => new THREE.Vector3(v.x * U, (v.y - mid) * U + lift, (v.z + dz) * U);
+  const um = (v: number) => `${v} µm`, e1 = ends[1], m1 = fork.clone().lerp(e1, 0.5);
+  const parts: MicroPart[] = [
+    { id: 'micro-pl-syn', name: 'Syncytiotrophoblast', kind: `${um(L.SYN)} thick · villus ${um(L.VILLUS)}`, cls: 'organ', color: [0.65, 0.4, 0.6], geometry: fin(merge(syn)), open: true, label: at(ends[0].clone().add(V(-R * 0.6, R * 0.5, R * 0.5))),
+      clue: 'The outer covering of every villus: one continuous sheet of cytoplasm with many nuclei and no cell boundaries, bathed in the mother\'s blood. It is the barrier, and it makes hCG.',
+      description: 'The outer layer of the villus: a single giant cell with many nuclei, made by the fusion of cytotrophoblast cells. It lies directly in the mother\'s blood. Everything exchanged crosses it; having no gaps between cells, it lets nothing slip between. It is also an endocrine organ: it makes hCG (which keeps the corpus luteum alive in early pregnancy, and is what a pregnancy test detects) and later the progesterone and estrogens that maintain the pregnancy.' },
+    { id: 'micro-pl-cyto', name: 'Cytotrophoblast', kind: `${um(L.CYTO)} · few at term`, cls: 'organ', color: [0.8, 0.6, 0.25], geometry: fin(merge(cyto)), label: at(m1.clone().add(V(-R + L.SYN + 4, 0, -4))),
+      clue: 'Separate cells lying under the outer sheet. They divide and fuse into it to keep it growing; by the end of pregnancy few are left.',
+      description: 'Individual cells under the syncytium: its stem cells, which divide and fuse into it. They form a full layer early in pregnancy and become sparse by term, thinning the barrier as the fetus needs more.' },
+    { id: 'micro-pl-art', name: 'Fetal vessels from the umbilical arteries', kind: `oxygen-poor · capillary ${um(L.CAP)}`, cls: 'vein', color: [0.3, 0.35, 0.7], geometry: fin(merge(art)), label: at(m1.clone().add(V(-R * 0.55, 20, 6))),
+      clue: 'They bring the fetus\'s blood to the villi to be refreshed. Though they are arteries, the blood in them is low in oxygen.',
+      description: 'Two umbilical arteries carry blood from the fetus to the placenta: oxygen-poor and loaded with CO2 and wastes. They branch into the capillaries of the villi. (An artery is named for carrying blood away from the heart, not for the oxygen in it.)' },
+    { id: 'micro-pl-vein', name: 'Fetal vessels to the umbilical vein', kind: 'oxygen-rich', cls: 'artery', color: [0.8, 0.15, 0.12], geometry: fin(merge(vein)), label: at(m1.clone().add(V(R * 0.55, -10, 6))),
+      clue: 'They carry the refreshed blood back to the fetus. Though it runs in a vein, it is the most oxygen-rich blood the fetus has.',
+      description: 'The capillaries drain to the single umbilical vein, which carries oxygen-rich blood to the fetus; most of it bypasses the liver through the ductus venosus. Fetal haemoglobin binds oxygen more tightly than the mother\'s (its curve lies to the left), so oxygen passes from her blood to the fetus\'s.' },
+    { id: 'micro-pl-rbc', name: 'Maternal blood', kind: `red cells ${um(L.RBC)}`, cls: 'artery', color: [0.7, 0.1, 0.08], geometry: fin(merge(rbcs)), label: at(rAt, 2),
+      clue: 'It fills the space round the villi, outside any vessel. It never mixes with the fetus\'s blood: the two are always separated by the covering of the villus and the wall of the capillary.',
+      description: 'The mother\'s blood fills the space between the villi, outside her vessels, and bathes them. The two circulations do not mix. Across the barrier pass oxygen, CO2, glucose, amino acids, water, wastes, and IgG antibodies (the newborn\'s first, passive, immunity); and also alcohol, many drugs and some viruses.' },
+    { id: 'micro-pl-spiral', name: 'Spiral artery', kind: `opens ${um(L.SPIRAL)} wide`, cls: 'artery', color: [0.75, 0.3, 0.25], geometry: fin(spiralG), label: at(V(-150, bot + 14, 30 + L.SPIRAL / 4)),
+      clue: 'A coiled artery of the uterus whose end has been remodelled into a wide open funnel, pouring the mother\'s blood over the villi.',
+      description: 'The arteries of the uterine lining. In pregnancy invading trophoblast cells replace their muscular walls, turning them into wide, low-resistance funnels that pour blood into the space round the villi. When this remodelling fails, the result can be pre-eclampsia.' },
+    { id: 'micro-pl-uvein', name: 'Uterine vein', kind: 'drains the space', cls: 'vein', color: [0.3, 0.32, 0.6], geometry: fin(uvein), label: at(V(120, bot + 4, -16)),
+      clue: 'The mother\'s blood, having given up oxygen and taken on wastes, drains back into her circulation by these.',
+      description: 'Veins of the uterine wall that drain the space between the villi back to the mother.' },
+    { id: 'micro-pl-plate', name: 'Chorionic plate', kind: 'the fetal side', cls: 'organ', color: [0.55, 0.45, 0.5], geometry: fin(plateG), label: at(V(-180, top + 50, 90)),
+      clue: 'The fetal face of the placenta, from which the villi hang like trees and on which the umbilical cord is attached.',
+      description: 'The fetal surface of the placenta, covered by the amnion. The umbilical cord (two arteries and one vein) attaches here, and the villous trees hang from it. The chorion, with its villi, comes from the trophoblast.' },
+    { id: 'micro-pl-decidua', name: 'Decidua', kind: 'the maternal side', cls: 'organ', color: [0.65, 0.4, 0.4], geometry: fin(decidua), label: at(V(180, bot, 90)),
+      clue: 'The lining of the uterus, transformed for pregnancy: the mother\'s share of the placenta, and the layer that is shed after birth.',
+      description: 'The lining of the uterus (endometrium) as transformed in pregnancy: the maternal part of the placenta. It is shed after delivery with the rest of the placenta (the afterbirth).' },
+  ];
+  const facts = [
+    `Scale: ${Math.round(U * 1e6)} times life size in every direction. A terminal villus is ${L.VILLUS} µm across and its covering ${L.SYN} µm; the whole placenta at term is about 20 cm across and 2 to 3 cm thick.`,
+    'Not in proportion: the space from the chorionic plate to the decidua is drawn half a millimetre deep, where it is some two centimetres, filled with thousands of branching villi; three are drawn, one with its near side left off.',
+    'Simplified: the villi are plain tubes; the connective tissue inside them and the fetal red cells are not drawn.',
+  ];
+  return { parts, facts };
+}
+
+export const scene: MicroScene = {
+  key: 'placenta', title: 'Placenta: the villi', view: [0.25, 0.15, 1], study: ['reproductive'], build: placenta,
+  names: ["Syncytiotrophoblast", "Cytotrophoblast", "Fetal vessels from the umbilical arteries", "Fetal vessels to the umbilical vein", "Maternal blood", "Spiral artery", "Uterine vein", "Chorionic plate", "Decidua"],
+  of: () => false,
+  blurb: 'Where mother and fetus exchange: villi carrying the fetus\'s capillaries, covered by the syncytiotrophoblast and bathed in the mother\'s blood.',
+};

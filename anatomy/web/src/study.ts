@@ -90,7 +90,7 @@ export const STUDY: StudySystem[] = [
     key: 'immune', label: 'Immune system', aamc: '3B',
     blurb: 'Innate and adaptive immunity. Know where B and T cells are made and mature (bone marrow, thymus) and where they are activated (lymph nodes, spleen).',
     layers: { lymphatic: 1, integumentary: GHOST }, topics: ['immune'],
-    gap: 'Bone marrow is inside the bones and is not modelled separately.',
+    gap: 'Bone marrow is inside the bones: open Red bone marrow under the microscope, below.',
   },
   {
     key: 'digestive', label: 'Digestive system', aamc: '3B',

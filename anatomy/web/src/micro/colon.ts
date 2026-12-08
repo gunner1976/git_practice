@@ -1,0 +1,90 @@
+import * as THREE from 'three';
+import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+
+/**
+ * The lining of the large intestine. In micrometres, then enlarged by one factor. "reference": the usual value of
+ * histology texts (see MEASUREMENTS.md for which were checked against a source).
+ */
+const K = {
+  /** metres of the scene per micrometre: 800 times life size */
+  U: 8e-4,
+  /** a crypt: depth, and one every. reference: 400-600 um deep, about 100 um apart; no villi */
+  CRYPT: [460, 95] as [number, number],
+  /** cells, across: absorptive cell, goblet cell, stem cell. reference: about 10, 12 and 9 um */
+  CELL: 10, GOBLET: 13, STEM: 9,
+  /** capillary; muscle layer under the crypts. reference: 5-10 um; about 40 um */
+  CAP: 8, MUSCLE: 40,
+  /** the inner layer of mucus, which bacteria do not enter. reference: about 50-100 um */
+  MUCUS: 60,
+  /** a bacterium: length. reference: 1-3 um */
+  BACTERIUM: 2,
+  /** how many times too large the bacteria are drawn */
+  BACTERIA_DRAWN: 2,
+  /** lymphoid nodule. reference */
+  NODULE: 150,
+};
+
+function colon() {
+  const { U } = K, rand = rng(43), depth = K.CRYPT[0], xs = [-K.CRYPT[1], 0, K.CRYPT[1]];
+  const abs: THREE.BufferGeometry[] = [], gob: THREE.BufferGeometry[] = [], stem: THREE.BufferGeometry[] = [], caps: THREE.BufferGeometry[] = [], muscle: THREE.BufferGeometry[] = [], bact: THREE.BufferGeometry[] = [];
+  const best: Record<string, THREE.Vector3 & { s?: number }> = {}, note = (k: string, p: THREE.Vector3, gi: number) => { const s = p.z + (gi === 1 ? 30 - Math.abs(p.z) * 3 : 0); if (!best[k] || s > best[k].s!) best[k] = Object.assign(p.clone(), { s }); };
+  xs.forEach((gx, gi) => {
+    let row = 0;
+    for (let y = -6; y > -depth + 6; y -= 10.5, row++) {
+      const rc = 17 + 9 * Math.max(0, 1 + y / 60), n = Math.round((2 * Math.PI * rc) / 10.5);
+      for (let k = 0; k < n; k++) {
+        const a = ((k + (row % 2) / 2) / n) * 2 * Math.PI; if (gi === 1 && Math.sin(a) > 0.25) continue;
+        const p = V(gx + rc * Math.cos(a), y, rc * Math.sin(a)), t = -y / depth, h = rand();
+        if (t > 0.9) { stem.push(blob(K.STEM / 2, K.STEM / 2, K.STEM / 2, p.x, p.y, p.z, 6)); note('stem', p, gi); }
+        else if (h < 0.18 + 0.3 * t) { const q = V(gx + (rc + 2) * Math.cos(a), y, (rc + 2) * Math.sin(a)); gob.push(blob(K.GOBLET / 2, K.GOBLET / 2, K.GOBLET / 2, q.x, q.y, q.z, 8)); if (t > 0.3 && t < 0.7) note('gob', q, gi); }
+        else { abs.push(blob(K.CELL / 2, K.CELL / 2, K.CELL / 2, p.x, p.y, p.z, 6)); if (t < 0.4 && t > 0.15) note('abs', p, gi); }
+      }
+    }
+  });
+  for (let x = -138; x <= 138; x += 10.5) for (let z = -42; z <= 42; z += 10.5) { if (xs.some((gx) => Math.hypot(x - gx, z) < 28)) continue; abs.push(blob(4.8, 11, 4.8, x, 2, z, 6)); }
+  for (const x of [-142, -47, 47, 142]) for (const z of [26, -26]) caps.push(tube([V(x, -depth - 4, z), V(x + 4, -330, z - 3), V(x - 4, -180, z + 3), V(x, -20, z)], K.CAP / 2, 6, 5));
+  for (const y of [-150, -340]) caps.push(tube([V(-142, y, 26), V(-47, y + 10, 28), V(47, y - 8, 26), V(142, y, 26)], K.CAP / 2, 6, 4));
+  for (let r = 0; r < Math.round(K.MUSCLE / 11); r++) for (let z = -44 + (r % 2) * 5.5; z <= 44; z += 11) muscle.push(new THREE.CylinderGeometry(5.2, 5.2, 300, 6).rotateZ(Math.PI / 2).translate(0, -depth - 14 - r * 11, z));
+  const bl = K.BACTERIUM * K.BACTERIA_DRAWN; let bAt = V(0, 0, -99);
+  for (let k = 0; k < 420; k++) { const p = V(-140 + rand() * 280, 14 + K.MUCUS + rand() * 70, -42 + rand() * 84), d = V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize().multiplyScalar(bl / 2); bact.push(stick(p.clone().sub(d), p.clone().add(d), bl * 0.22, 4, true)); if (p.z > bAt.z && p.y < 14 + K.MUCUS + 20) bAt = p; }
+  const nc = V(-47, -depth + 80, -30), nodule = blob(K.NODULE / 2 * 0.55, K.NODULE / 2, K.NODULE / 2 * 0.45, nc.x, nc.y, nc.z, 14);
+
+  const mid = (-depth - K.MUSCLE + 14 + K.MUCUS + 70) / 2, lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(0, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3, dz = 0) => new THREE.Vector3(v.x * U, (v.y - mid) * U + lift, (v.z + dz) * U);
+  const um = (v: number) => `${v} µm`;
+  const parts: MicroPart[] = [
+    { id: 'micro-cn-abs', name: 'Absorptive cells (colonocytes)', kind: `crypts ${um(depth)} deep`, cls: 'organ', color: [0.72, 0.45, 0.42], geometry: fin(merge(abs)), label: at(best.abs, K.CELL / 2),
+      clue: 'The cells covering the flat surface and the upper walls of the crypts. They take back salt, and water follows: by the end of this organ the liquid contents have become solid.',
+      description: 'Columnar cells of the surface and crypts. They absorb sodium and chloride, and water follows by osmosis: of about nine litres of fluid that enter the gut each day, the small intestine takes back most and the colon most of the rest, leaving about a tenth of a litre in the stool. They also absorb the short-chain fatty acids and vitamin K that the bacteria make. There are no villi here and no digestive enzymes are secreted.' },
+    { id: 'micro-cn-goblet', name: 'Goblet cells', kind: `${um(K.GOBLET)} · mucus`, cls: 'organ', color: [0.35, 0.55, 0.7], geometry: fin(merge(gob)), label: at(best.gob, K.GOBLET / 2),
+      clue: 'Far more numerous here than in the small intestine. Their mucus eases the passage of the hardening contents and keeps the bacteria off the wall.',
+      description: 'Mucus-secreting cells, much more numerous than in the small intestine and more so towards the rectum. The mucus lubricates the drying stool and forms the layer that keeps bacteria away from the lining.' },
+    { id: 'micro-cn-stem', name: 'Stem cells', kind: 'at the base of each crypt', cls: 'organ', color: [0.8, 0.65, 0.2], geometry: fin(merge(stem)), label: at(best.stem, K.STEM / 2),
+      clue: 'Dividing cells at the bottom of each crypt. Their daughters ride up the wall and are shed at the top within a week: one of the fastest turnovers in the body.',
+      description: 'The stem cells at the base of each crypt renew the whole lining about every five days: cells move up the wall and are shed at the surface. Rapid division makes this lining a common site of cancer, and makes it sensitive to radiation and chemotherapy.' },
+    { id: 'micro-cn-bact', name: 'Gut bacteria', kind: `${um(K.BACTERIUM)} long · drawn ${K.BACTERIA_DRAWN}× too large`, cls: 'organ', color: [0.4, 0.6, 0.3], geometry: fin(merge(bact)), label: at(bAt, 2),
+      clue: 'Trillions of them live here, held away from the wall by mucus. They ferment what could not be digested, and make vitamin K and some B vitamins.',
+      description: 'The gut flora: on the order of ten trillion bacteria, most of them in the colon and most unable to live in oxygen. They ferment fibre to short-chain fatty acids (which feed the colonocytes) and gas, make vitamin K and biotin, and crowd out harmful species. They live in the outer mucus; the inner layer, against the cells, is normally free of them. A symbiosis: mutualism.' },
+    { id: 'micro-cn-cap', name: 'Capillaries', kind: `${um(K.CAP)} across`, cls: 'artery', color: [0.75, 0.14, 0.12], geometry: fin(merge(caps)), label: at(V(47, -190, 28), K.CAP / 2),
+      clue: 'They carry off the water and salts that the lining takes back, to the portal vein and the liver.',
+      description: 'The capillaries of the lamina propria, between the crypts. Blood from the colon drains, like the rest of the gut, to the portal vein and so first to the liver.' },
+    { id: 'micro-cn-nodule', name: 'Lymphoid nodule', kind: `${um(K.NODULE)} tall`, cls: 'organ', color: [0.4, 0.4, 0.7], geometry: fin(nodule), label: at(nc.clone().add(V(0, 20, K.NODULE * 0.2))),
+      clue: 'A cluster of lymphocytes in the wall, keeping watch on what lives in the gut. The appendix is packed with them.',
+      description: 'Gut-associated lymphoid tissue: clusters of B and T cells in the lining that sample the gut contents and make IgA, the antibody secreted onto mucous surfaces. They are numerous in the colon and fill the wall of the appendix.' },
+    { id: 'micro-cn-muscle', name: 'Muscularis mucosae', kind: `${um(K.MUSCLE)} thick`, cls: 'muscle', color: [0.6, 0.22, 0.2], geometry: fin(merge(muscle)), label: at(V(-100, -depth - 14, 44), 5),
+      clue: 'The thin sheet of smooth muscle at the base of the crypts: the bottom of the lining.',
+      description: 'The thin muscle layer at the base of the mucosa. Outside it are the submucosa and the main muscle coat, whose outer layer in the colon is gathered into three bands (the taeniae coli) that pucker the wall into pouches (haustra).' },
+  ];
+  const facts = [
+    `Scale: ${Math.round(U * 1e6)} times life size in every direction, except the bacteria. Three crypts ${depth} µm deep, ${K.CRYPT[1]} µm apart; the middle one is cut in half.`,
+    `Not to scale: the bacteria are drawn ${K.BACTERIA_DRAWN} times too large, and far fewer than there are. The gap between them and the cells is the inner layer of mucus (about ${K.MUCUS} µm), which is not drawn.`,
+    'Compare the small intestine: there, villi and digestion; here, a flat surface with deep crypts, many goblet cells, and absorption of water.',
+  ];
+  return { parts, facts };
+}
+
+export const scene: MicroScene = {
+  key: 'colon', title: 'Large intestine lining', view: [0.25, 0.15, 1], study: ['digestive'], organ: ['Digestive canal'], build: colon,
+  names: ["Absorptive cells (colonocytes)", "Goblet cells", "Stem cells", "Gut bacteria", "Capillaries", "Lymphoid nodule", "Muscularis mucosae"],
+  of: (o) => /colon|caecum|rectum/i.test(o.name),
+  blurb: 'The lining of the colon: straight crypts with no villi, absorptive and goblet cells, stem cells at the base, and the bacteria held off by mucus.',
+};

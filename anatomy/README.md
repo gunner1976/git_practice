@@ -116,7 +116,7 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Twenty-seven scenes, from tissue at the scale of cells down to molecules at the synapse,
+- **Under the microscope.** Forty-six scenes, from tissue at the scale of cells down to molecules at the synapse,
   in the sarcomere and at the cell membrane (`web/src/micro/`, one file each), built in the app from simple shapes to published sizes and enlarged by one
   factor, so every part is in true proportion to the others. Where a part had to be drawn too large to be seen (the
   ions at the membrane, the cilia of the airway, the three neurons of the reflex arc) its page and the scene's
@@ -129,8 +129,8 @@ become a side panel on a wide screen. The same page does both.
   is in [MEASUREMENTS.md](MEASUREMENTS.md).
 - **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
-- **Quiz.** Seventeen topics on the body (183 structures, each with the function the exam asks about) and one for
-  each microscopic scene (275 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
+- **Quiz.** Seventeen topics on the body (190 structures, each with the function the exam asks about) and one for
+  each microscopic scene (428 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
   the structure a function belongs to, or find a structure on the model and tap it. A structure inside another (a
   heart valve, the lens) is shown with what covers it taken away and is never asked as a tap. A study view lists
   the quizzes of its system, scenes included. The best score per topic is kept in the browser.
@@ -181,23 +181,23 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene is
 
 | System | The body | Opened or cut | Under the microscope |
 |---|---|---|---|
-| Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; synapse; spinal cord and a reflex; retina; organ of Corti |
-| Endocrine | all the glands | by gland | pancreatic islet; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid) |
+| Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; synapse; cerebral cortex and glia; cerebellar cortex; spinal cord and a reflex; retina; organ of Corti; taste bud; smell (nose lining and olfactory bulb) |
+| Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
 | Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli |
-| Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; artery, capillaries and vein |
-| Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node; blood (the white cells) |
-| Digestive | canal, liver, gallbladder, pancreas, glands | by organ | stomach pits and glands; intestinal villi; liver lobule; pancreatic islet and acini |
-| Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron |
-| Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); sperm cell; ovarian follicle and egg |
-| Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere |
-| Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells) |
+| Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; artery, capillaries and vein; red bone marrow |
+| Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node; spleen; thymus; red bone marrow; blood (the white cells) |
+| Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; large intestine lining; liver lobule; pancreatic islet and acini |
+| Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; bladder wall, empty and full |
+| Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; placental villi |
+| Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere; smooth muscle; cardiac muscle (with the heart) |
+| Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); red bone marrow; synovial joint (cartilage, capsule, ligament, tendon) |
 | Skin | the surface | | skin (layers, hair, glands, receptors) |
-| Every cell | | | cell and its organelles; cell membrane |
+| Every cell | | | cell and its organelles; cell membrane; mitosis |
 
-Not there, and not claimed: bone marrow; teeth, taste buds and the lining of the nose; the layers of the cerebral
-cortex and the cerebellum; the pituitary, pineal, spleen and thymus under the microscope; cartilage, tendon and
-joint lining as scenes of their own; the large intestine's lining; the placenta and the embryo. Individual
-molecules are drawn only at the synapse, in the sarcomere and at the cell membrane.
+Still not there, and not claimed: meiosis as stages (described with the testis, the ovary and mitosis); DNA,
+proteins and metabolism; tendon and cartilage at the scale of their cells (they appear in the joint and airway
+scenes); the embryo after the fourth week; the fetal circulation. Individual molecules are drawn only at the
+synapse, in the sarcomere and at the cell membrane.
 
 What the scenes are: drawings in three dimensions built from sizes, not scans of tissue. Shapes are simple (cells
 are mostly balls, columns and tubes), and each scene's notes list what was simplified.

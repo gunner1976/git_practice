@@ -5,8 +5,8 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
 - **measured**: a source was found that gives this value, or a range it lies in; the row names it (133 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done in one pass by automated searches; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks, not checked against a source (17 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (33)
+- **reference**: the usual value of textbooks, not checked against a source (104 sizes)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (68)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere and cell membrane are in nanometres; the lymph node and spinal cord in millimetres).
 
@@ -38,6 +38,18 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | an actin filament, across | `ACTIN: 7` | actin microfilaments 5-7 nm (SynapseWeb (Harris lab, Univ. Texas): Relative sizes of cellular ultrastructural elements; https://synapseweb.clm.utexas.edu/8-how-small-it) | measured |
 | depth of fluid drawn on each side | `FLUID: 6` |  | choice |
 
+## Mitosis
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 5000 times life size | `U: 5e-3` |  | choice |
+| the cell, across | `CELL: 20` | 15-25 um for a rounded dividing cell in culture | reference |
+| the nucleus in interphase | `NUCLEUS: 9` | 6-10 um | reference |
+| a metaphase chromosome: length, and width of one chromatid | `CHROMOSOME: [4, 0.7]` | 2-10 um long, about 0.7 um per chromatid | reference |
+| chromosomes drawn; a human cell has 46 | `DRAWN: 8` |  | choice |
+| how many times too thick the spindle fibres are drawn (a microtubule is 25 nm) | `FIBRE_DRAWN: 5` |  | choice |
+| centrosome | `CENTROSOME: 1` | about 1 um | reference |
+
 ## Neuron
 
 | Size | In the model | Published | Status |
@@ -63,6 +75,29 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | the terminal (bouton) and the dendritic spine it meets | `BOUTON: 1000, SPINE: 600` | bouton average major diameter 1.1 um; spine head width mean 0.46 um, median 0.40 um, range 0.84 um; spine length mean 1.50 um (Swanger et al. 2011 Mol Brain Table 2, pooled EM studies (PMC3213078); Bunce et al. 2011 Neuroimage (PMC3500621); https://pmc.ncbi.nlm.nih.gov/articles/PMC3213078/). Animals: rat hippocampus (spines), rhesus monkey cortex (boutons, snippet only) | measured |
 | channels, receptors and transporters, across | `PROTEIN: 10` | nicotinic acetylcholine receptor: whole pentamer about 160 A long and up to about 80 A in diameter (Unwin group, MRC Laboratory of Molecular Biology: acetylcholine receptor page; https://www2.mrc-lmb.cam.ac.uk/groups/nu/ach-receptor2.php). Animal: Torpedo (electric ray), 55-80% identical to the human muscle receptor | measured |
 | mitochondrion: width and length | `MITO: [250, 500]` | mitochondria 100-500 nm across; presynaptic mitochondria volume 0.043-0.056 um3 (mean), small and short (SynapseWeb size table; Delgado et al. 2019 Biol Open (PMC6737966); https://pmc.ncbi.nlm.nih.gov/articles/PMC6737966). Animal: mouse (hippocampus CA1, accumbens, cortex) | measured |
+
+## Cerebral cortex and glia
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 200 times life size | `U: 2e-4` |  | choice |
+| thickness of the six layers, I to VI | `LAYERS: [250, 200, 600, 300, 500, 650] as number[]` | 2-4 mm in all; proportions as in association cortex | reference |
+| pyramidal cell bodies: layer III and layer V | `PYR: [20, 40]` | 15-25 um, and 30-50 um (the giant cells of the motor cortex reach 100) | reference |
+| stellate (granule) cell | `STELLATE: 9` | under 10 um | reference |
+| astrocyte body and the reach of its processes; oligodendrocyte; microglial cell | `ASTRO: [10, 50], OLIGO: 8, MICRO: 6` | 10 um and 50 um; 8 um; 6 um | reference |
+| capillary | `CAP: 7` | 5-8 um | reference |
+| how many times too thick the dendrites and axons are drawn | `FIBRE_DRAWN: 5` |  | choice |
+
+## Cerebellar cortex
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 500 times life size | `U: 5e-4` |  | choice |
+| the layers: molecular and granular | `MOLECULAR: 340, GRANULAR: 300` | 300-400 um and 100-500 um | reference |
+| Purkinje cell body: across and tall | `PURKINJE: [35, 55]` | 30-40 um by 50-70 um | reference |
+| granule cell | `GRANULE: 6` | 5-8 um, among the smallest neurons | reference |
+| basket or stellate cell | `BASKET: 10` | about 10 um | reference |
+| how many times too thick the fibres are drawn | `FIBRE_DRAWN: 3` |  | choice |
 
 ## Spinal cord and a reflex
 
@@ -99,6 +134,29 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | outer hair cell | `OHC: [30, 7]` | human outer hair cells 25 um at the base (20 kHz place) to 70 um at the apex; diameter constant at 7 um (Pujol et al., Journey into the World of Hearing (cochlea.eu): Outer hair cells; https://www.cochlea.eu/en/hair-cells/outer-hair-cells-ohcs) | measured |
 | tallest stereocilia | `CILIA: 5` | about 3-5 um, taller towards the apex of the cochlea | reference |
 | hair cells along the cochlea: one every | `EVERY: 10` | 3000-3500 inner hair cells in a human cochlea; basilar membrane about 34-35 mm long (about one inner hair cell per 10 um) (Pujol et al., Journey into the World of Hearing (cochlea.eu): Inner hair cells; https://www.cochlea.eu/en/hair-cells/inner-hair-cells-ihcs). Cell count read on the page; membrane length from Britannica and Springer snippets | measured |
+
+## Taste bud
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 2000 times life size | `U: 2e-3` |  | choice |
+| the bud: across and tall | `BUD: [56, 76]` | 50-60 um by 70-80 um, 50-100 cells | reference |
+| taste pore | `PORE: 5` | about 5 um | reference |
+| a taste cell, across at its widest | `CELL: 9` | about 10 um | reference |
+| a basal cell | `BASAL: 8` |  | reference |
+| thickness of the epithelium the bud is set in | `EPI: 90` |  | reference |
+
+## Smell: nose lining and olfactory bulb
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 600 times life size | `U: 6e-4` |  | choice |
+| thickness of the olfactory epithelium | `EPI: 70` | about 60-70 um | reference |
+| receptor neuron: cell body, and the length of its cilia | `NEURON: 7, CILIA: 40` | 5-8 um; cilia 30-200 um, lying in the mucus | reference |
+| layers above: connective tissue, and the bone (cribriform plate) | `LAMINA: 110, BONE: 150` | the plate is thin, 0.1-1 mm | reference |
+| glomerulus, across | `GLOM: 110` | 50-200 um | reference |
+| mitral cell body | `MITRAL: 26` | 20-30 um | reference |
+| how many times too thick the axons and cilia are drawn | `FIBRE_DRAWN: 3` |  | choice |
 
 ## Skeletal muscle fibre
 
@@ -142,6 +200,18 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | nucleus, length and width | `NUCLEUS: [14, 5]` | nuclei of human cardiac myocytes: average length 15-16 um, width approximately 4-5 um (Zach et al. 2016, PLoS One (PMC4978441); https://pmc.ncbi.nlm.nih.gov/articles/PMC4978441/) | measured |
 | capillary, outer diameter | `CAP: 6` | blood capillary diameter 6.2 +/- 1.9 (newborn), 6.2 +/- 1.6 (children), 6.5 +/- 1.5 um (adults), human atrial myocardium (Popescu et al. 2015, J Cell Mol Med (PMC4288347), Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC4288347/). The usual-value remark about one capillary per myocyte was not checked | measured |
 | gap junction plaque and desmosome, across | `GAP: 0.6, DESMO: 0.36` | gap junction length by TEM 0.51 +/- 0.034 um (IQR 0.26-0.63) in interplicate region, 0.21 +/- 0.022 um in plicate region; desmosomes typically 0.2-0.5 um in diameter (Moise et al. 2021, J Gen Physiol (PMC8287520), Table 1; Yeruva and Waschke 2023, J Anat (PMC9773171); https://pmc.ncbi.nlm.nih.gov/articles/PMC8287520/) | measured |
+
+## Smooth muscle
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 3000 times life size | `U: 3e-3` |  | choice |
+| a cell: length, and width at the middle | `CELL: [130, 7]` | 20-200 um (500 in the pregnant uterus) by 3-10 um | reference |
+| nucleus: length and width | `NUCLEUS: [15, 3]` | about 15 by 3 um, single and central | reference |
+| dense body | `DENSE: 0.7` | about 0.3-1 um long | reference |
+| gap junction plaque | `GAP: 0.8` | under 1 um | reference |
+| a swelling (varicosity) of the nerve fibre | `VARICOSITY: 1.6` | 1-2 um | reference |
+| how many times too thick the filaments are drawn | `FILAMENT_DRAWN: 6` |  | choice |
 
 ## Airway wall: cilia and mucus
 
@@ -195,6 +265,40 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | a follicle, and the germinal centre in it | `FOLLICLE: 0.8, GERMINAL: 0.46` | primary lymphoid follicles average 1 mm in diameter; measured section areas: follicle median 0.045 mm2 (range up to 6.4 mm2), germinal centre median 0.020 mm2 (range up to 2.7 mm2) (Basicmedicalkey: The Normal Lymph Node (textbook chapter excerpt); Seidl et al. 2018, Sci Rep (PMC5871837); https://basicmedicalkey.com/the-normal-lymph-node/). Weak sourcing - textbook excerpt site plus derived diameters | measured |
 | thickness of the slice drawn | `SLICE: 0.5` |  | choice |
 
+## Spleen: white and red pulp
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 250 times life size | `U: 2.5e-4` |  | choice |
+| follicle and its germinal centre, across | `FOLLICLE: 460, GERMINAL: 240` | 0.25-1 mm | reference |
+| the sheath of T cells round the central arteriole, across; the arteriole | `SHEATH: 280, ARTERIOLE: 50` | 100-300 um; 30-60 um | reference |
+| marginal zone, thickness | `MARGINAL: 80` | about 100 um | reference |
+| venous sinusoid, across | `SINUS: 40` | 20-40 um (to 100) | reference |
+| macrophage | `MACROPHAGE: 20` | 15-25 um | reference |
+| capsule | `CAPSULE: 110` | about 0.1 mm in man, with few muscle cells | reference |
+
+## Thymus
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 280 times life size | `U: 2.8e-4` |  | choice |
+| the lobule: across and tall | `LOBULE: [1700, 1400]` | 0.5-2 mm | reference |
+| depth of the cortex | `CORTEX: 330` |  | reference |
+| thymic (Hassall's) corpuscle | `HASSALL: 90` | 20-100 um, to 200 | reference |
+| thymocyte; epithelial reticular cell; macrophage | `THYMOCYTE: 8, EPITHELIAL: 18, MACROPHAGE: 18` | 6-9 um; 15-20 um; 15-20 um | reference |
+| how many times too large the cells are drawn | `CELL_DRAWN: 2` |  | choice |
+| thickness of the slice drawn | `SLICE: 200` |  | choice |
+
+## Tooth in its socket
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per millimetre: 20 times life size | `U: 0.02` |  | choice |
+| a lower premolar: crown height, root length, crown width | `CROWN: 8, ROOT: 14, WIDTH: 7.2` | about 8, 14 and 7 mm | reference |
+| enamel at the cusp | `ENAMEL: 2` | up to 2-2.5 mm, thinning to nothing at the neck | reference |
+| cementum near the tip of the root; periodontal ligament | `CEMENTUM: 0.15, PDL: 0.25` | 0.05-0.2 mm; 0.15-0.4 mm | reference |
+| bone crest below the neck of the tooth | `CREST: 1.6` | 1.5-2 mm | reference |
+
 ## Stomach lining: pits and glands
 
 | Size | In the model | Published | Status |
@@ -215,6 +319,19 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | the cells of the lining: tall columnar cells, and goblet cells across | `ENTEROCYTE: 33, GOBLET: 10` | surface epithelium 35 +/- 1.9 um high in normal duodenal biopsies (Das et al. 2019, Intest Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC6667359/). The goblet cell, about 10 um, was not found in a source | measured |
 | lacteal, capillaries | `LACTEAL: 30, CAP: 8` | lacteals: lymphatic capillaries may reach 100 um in diameter; blood capillary lumen 5-10 um (Histology Guide (Sorenson and Brelje), EM 357 Lacteals; OpenStax A&P 2e section 20.1; https://histologyguide.com/EM-view/EM-357-lacteals/14-photo-1.html) | measured |
 | microvilli (not drawn: a hundredth of the width of a line at this scale) | `MICROVILLUS: 1` | microvilli are much smaller (1 um) than villi; ~100 nm diameter by ~1-3 um length depending on region; up to 3000 per cell (OpenStax Anatomy and Physiology 2e, section 23.5; BioNumbers BNID 111734 citing Wheater's Functional Histology (snippet only); https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines). The 0.1 um width and 3000-per-cell figures were seen only in search snippets (BioNumbers page timed out) | measured |
+
+## Large intestine lining
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 800 times life size | `U: 8e-4` |  | choice |
+| a crypt: depth, and one every | `CRYPT: [460, 95]` | 400-600 um deep, about 100 um apart; no villi | reference |
+| cells, across: absorptive cell, goblet cell, stem cell | `CELL: 10, GOBLET: 13, STEM: 9` | about 10, 12 and 9 um | reference |
+| capillary; muscle layer under the crypts | `CAP: 8, MUSCLE: 40` | 5-10 um; about 40 um | reference |
+| the inner layer of mucus, which bacteria do not enter | `MUCUS: 60` | about 50-100 um | reference |
+| a bacterium: length | `BACTERIUM: 2` | 1-3 um | reference |
+| how many times too large the bacteria are drawn | `BACTERIA_DRAWN: 2` |  | choice |
+| lymphoid nodule | `NODULE: 150` |  | reference |
 
 ## Liver lobule
 
@@ -237,6 +354,26 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | shares of the islet's cells | `SHARE: [0.6, 0.3, 0.1]` | human islets: ~60% beta cells, ~30% alpha cells, remainder delta cells (<10%), PP cells (<5%) and epsilon cells (Ionescu-Tirgoviste et al. 2015, Sci Rep (PMC4586491), summarising detailed human studies; https://pmc.ncbi.nlm.nih.gov/articles/PMC4586491/) | measured |
 | acinus, across, and its cells | `ACINUS: 40` | about 40 um; cells about 15 um | reference |
 | capillary | `CAP: 8` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
+
+## Pituitary and hypothalamus
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per millimetre: 26 times life size | `U: 0.026` |  | choice |
+| the gland: front to back, and tall | `GLAND: [11.8, 6.5]` | about 12 mm side to side, 8-10 mm front to back, 5-8 mm tall | reference |
+| the stalk: length and width | `STALK: [5.5, 2]` | about 6 mm by 2-3 mm | reference |
+| thickness of the slice drawn | `SLICE: 1` |  | choice |
+| how wide the neurons' cell bodies and axons are drawn: far larger than life | `NEURON_DRAWN: [0.5, 0.07]` |  | choice |
+
+## Pineal gland
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 1500 times life size | `U: 1.5e-3` |  | choice |
+| pinealocyte, and a glial cell | `CELL: 11, GLIA: 7` | about 10-12 um; smaller, darker | reference |
+| capillary | `CAP: 8` | 5-10 um | reference |
+| a grain of "brain sand" | `SAND: 70` | from a few um to more than 1 mm, larger with age | reference |
+| how many times too thick the cell processes and nerve fibres are drawn | `FIBRE_DRAWN: 2` |  | choice |
 
 ## Adrenal gland: cortex and medulla
 
@@ -269,6 +406,17 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | distal convoluted tubule: length and diameter | `DCT: [5000, 40]` | diameter approximately 30-50 um; length approximately 5 mm (Elsevier Complete Anatomy: Distal Convoluted Tubule (citing Kerr 2007) for diameter; SAJAA refresher course article for length (search snippet); https://www.elsevier.com/resources/anatomy/kidney-lobe/nephron/distal-convoluted-tubule/15791). Length (The DCT is approximately 5 mm long) was seen only in a search snippet of https://www.sajaa.co.za/index.php/sajaa/article/view/2559/2856 ; the page itself did not open to the article | measured |
 | collecting duct: where it starts in the cortex, and at the papilla | `DUCT: [40, 200]` | ducts in the papillary collecting system vary from 40 to 200 um in diameter (Histology lecture slides hosted on Scribd (K2 HISTO), search snippet only: weak source; https://www.scribd.com/presentation/376556616/K2-HISTO). Weak, last-resort source: lecture slides, seen only in a search snippet, not opened | measured |
 | from this corpuscle (of a nephron beside the medulla) down to the medulla, and the depth of the medulla to the papilla | `TO_MEDULLA: 1000, MEDULLA: 16000` | the pyramids of the scanned kidneys in this model (Visible Human Male) are 13-36 mm along their axes, median 23 mm; an ultrasound review gives a parenchyma of 15-20 mm with a cortex of 7-10 mm, which would leave 8-10 mm (Hansen et al. 2015; https://pmc.ncbi.nlm.nih.gov/articles/PMC4808817). The two do not agree; 16 mm lies between | measured |
+
+## Bladder wall, empty and full
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 900 times life size | `U: 9e-4` |  | choice |
+| thickness of the lining when the bladder is empty, and when it is full | `LINING: [100, 32]` | 5-7 layers of cells, about 100 um; 2-3 layers, about 30 um | reference |
+| an umbrella cell: across and tall, relaxed | `UMBRELLA: [42, 22]` | 25-70 um across; one covers several cells beneath | reference |
+| intermediate and basal cells | `MIDDLE: 15, BASAL: 10` | 10-20 um; about 10 um | reference |
+| connective tissue under the lining; a bundle of the muscle coat | `LAMINA: 70, BUNDLE: 44` |  | reference |
+| capillary | `CAP: 8` | 5-10 um | reference |
 
 ## Testis: where sperm are made
 
@@ -303,6 +451,51 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | primordial follicle: oocyte, and whole | `PRIMORDIAL: [28, 40]` | primordial follicle about 40-44 um, oocyte about 29-35 um (NICHD Ovarian Nomenclature Workshop 2021 table; https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021) | measured |
 | primary follicle: oocyte, and whole | `PRIMARY: [38, 86]` | oocyte about 29-40 um, follicle about 41-100 um (NICHD Ovarian Nomenclature Workshop 2021; https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021) | measured |
 
+## Uterus lining through the cycle
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per millimetre: 45 times life size | `U: 0.045` |  | choice |
+| the functional layer: late in the first half of the cycle, and late in the second | `FUNCTIONAL: [3, 5.5]` | the whole lining is 4-8 mm in the proliferative phase and 7-14 mm in the secretory phase, counting both walls on ultrasound | reference |
+| the basal layer, which is not shed | `BASAL: 1` | about 1 mm | reference |
+| a gland, across: straight and narrow, then wide and coiled | `GLAND: [0.06, 0.16]` | about 0.05 mm, then 0.1-0.2 mm | reference |
+| a spiral artery | `ARTERY: 0.07` | about 0.05-0.1 mm | reference |
+| depth of muscle drawn; the muscle coat is 12-15 mm thick in all | `MUSCLE: 2.2` |  | choice |
+
+## The first week: egg to blastocyst
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 900 times life size | `U: 9e-4` |  | choice |
+| the fertilized egg, across; its zona pellucida | `ZYGOTE: 112, ZONA: 16` | 110-120 um; 15-20 um thick | reference |
+| a pronucleus; a polar body | `PRONUCLEUS: 22, POLAR: 12` | about 20-25 um; 10-15 um | reference |
+| the blastocyst, across, once expanded; its zona, stretched thin | `BLASTOCYST: 190, THIN: 5` | 150-250 um; a few um | reference |
+| cells in the blastocyst drawn: trophoblast and inner cell mass | `CELLS: [80, 20]` | about 60-120 cells at day 5, a quarter of them in the inner mass | reference |
+
+## Germ layers and the neural tube
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 500 times life size | `U: 5e-4` |  | choice |
+| width of the embryonic disc drawn | `WIDTH: 760` | about 0.5-1 mm across in the third week | reference |
+| the neural tube, across | `TUBE: 130` | about 100-150 um when it closes | reference |
+| the notochord | `NOTOCHORD: 46` | about 40-60 um | reference |
+| a somite | `SOMITE: 130` | about 100-200 um | reference |
+| thickness of each layer of cells as drawn | `LAYER: 26` | one cell to a few cells thick, 15-40 um | reference |
+| thickness of each slice drawn | `SLICE: 70` |  | choice |
+
+## Placenta: the villi
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 900 times life size | `U: 9e-4` |  | choice |
+| terminal villus and the stem it branches from, across | `VILLUS: 64, STEM: 110` | 30-80 um; stems 100 um to over 1 mm | reference |
+| syncytiotrophoblast, thickness | `SYN: 5` | 2-10 um, thinnest over the capillaries | reference |
+| cytotrophoblast cell | `CYTO: 12` | about 12 um, few at term | reference |
+| fetal capillary | `CAP: 13` | 10-15 um, wider at term | reference |
+| red blood cell | `RBC: 7.8` | 7.5-8 um | reference |
+| spiral artery where it opens | `SPIRAL: 120` | about 200 um, widened in pregnancy | reference |
+
 ## Skin
 
 | Size | In the model | Published | Status |
@@ -327,3 +520,27 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | canaliculus | `CANALICULUS: 0.3` | canaliculi of about 300 nm in diameter (reported values 100-500 nm); 100-400 nm (Repp et al. 2017, Bone Reports (PMC5369863); Shah et al. 2018, J Dent Res (PMC6055115); https://pmc.ncbi.nlm.nih.gov/articles/PMC5369863) | measured |
 | a trabecula of spongy bone | `TRABECULA: 150` | normal reference trabecular thickness 144.5 +/- 17.1 um (iliac crest) (Hatano et al. 2020, Arch Osteoporos (PMC7661412), reference value in a bone biopsy case report; https://pmc.ncbi.nlm.nih.gov/articles/PMC7661412/). Other human iliac crest series seen in search snippets: 131.3 +/- 28.1 um and 105 +/- 15 um (range 71-162 um) | measured |
 | osteoclast | `OSTEOCLAST: 80` | very large (up to 100 um), multinucleated: about 5-10 nuclei visible in a section, up to 50 in the cell (UNSW Embryology: Osteoclast histology image page; https://embryology.med.unsw.edu.au/embryology/index.php/File:Osteoclast.jpg). Wikipedia (snippet) gives a larger 150-200 um for human osteoclasts on bone | measured |
+
+## Red bone marrow
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 1500 times life size | `U: 1.5e-3` |  | choice |
+| megakaryocyte, across | `MEGA: 55` | 50-100 um, the largest cell of the marrow | reference |
+| fat cell | `FAT: 60` | 50-100 um | reference |
+| late red cell precursor (normoblast), and the macrophage it clusters round | `ERYTHRO: 9, MACROPHAGE: 20` | 8-12 um; 20 um | reference |
+| a granulocyte precursor (myelocyte) | `MYELO: 14` | 12-18 um | reference |
+| blood stem cell | `STEM: 8` | about 8-10 um, looking like a small lymphocyte | reference |
+| sinusoid and arteriole, across | `SINUS: 38, ARTERIOLE: 14` | sinusoids 30-60 um; arteriole about 15 um | reference |
+| platelet | `PLATELET: 2.5` | 2-3 um | reference |
+
+## Synovial joint
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per millimetre: 8 times life size | `U: 0.008` |  | choice |
+| width of the bone ends: a joint the size of a knee | `WIDTH: 50` | 70-90 mm at the knee; drawn smaller, as a generic joint | reference |
+| articular cartilage | `CARTILAGE: 2.5` | 2-4 mm in the knee, 1-2 mm in smaller joints | reference |
+| fibrous capsule; ligament; tendon | `CAPSULE: 2, LIGAMENT: 2.4, TENDON: 3.6` | 1-3 mm; 2-3 mm; 3-5 mm | reference |
+| how thick the synovial membrane is drawn: about ten times thicker than life (it is under 0.1 mm) | `MEMBRANE_DRAWN: 0.8` |  | choice |
+| thickness of the slice drawn | `SLICE: 6` |  | choice |
