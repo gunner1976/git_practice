@@ -1,0 +1,103 @@
+import * as THREE from 'three';
+import { blob, merge, V, tube, loop, plate, type MicroPart, type MicroScene } from './kit.ts';
+
+/**
+ * A segment of the spinal cord with its roots, and a reflex arc. In millimetres, then enlarged by one factor.
+ * "reference": the usual value of anatomy texts (see the README for which were checked against a source).
+ */
+const S = {
+  /** metres of the scene per millimetre: 15 times life size */
+  U: 0.015,
+  /** the cord, side to side and front to back. reference: about 13 by 9 mm at the cervical enlargement, 10 by 8 in the chest */
+  CORD: [13, 9] as [number, number],
+  /** dorsal root ganglion: long and across. reference: about 5 by 3 mm */
+  DRG: [4.5, 3] as [number, number],
+  /** roots, and the spinal nerve they form. reference: 1-2 mm and 2-3 mm */
+  ROOT: 1.1, NERVE: 2,
+  /** length of cord drawn */
+  LEN: 8,
+};
+
+function cord() {
+  const { U } = S, a = S.CORD[0] / 2, b = S.CORD[1] / 2, z0 = -S.LEN / 2, z1 = S.LEN / 2, zr = z1 - 0.75;
+  const mirror = (p: [number, number][]) => p.map(([x, y]) => [-x, y] as [number, number]).reverse();
+  const white = Array.from({ length: 96 }, (_, i) => { const t = (i / 96) * 2 * Math.PI, d = t - 1.5 * Math.PI, f = 1 - 0.55 * Math.exp(-((d / 0.07) ** 2)); return new THREE.Vector2(a * Math.cos(t), b * Math.sin(t) * f); });
+  const dh: [number, number][] = [[0.9, 0.7], [1.9, 2.6], [2.5, 3.7], [3.1, 3.4], [2.6, 1.6], [2.3, 0.4]];
+  const vh: [number, number][] = [[2.3, 0.4], [3.5, -1.2], [3.3, -2.8], [2.0, -3.2], [1.0, -2.4], [0.8, -0.9]];
+  const im: [number, number][] = [[-0.9, 0.7], [0, 0.45], [0.9, 0.7], [2.3, 0.4], [0.8, -0.9], [0, -0.45], [-0.8, -0.9], [-2.3, 0.4]];
+  const horn = (p: [number, number][], z: number) => merge([plate(loop(p, 40), z0, z, []), plate(loop(mirror(p), 40), z0, z, [])]);
+  const whiteG = plate(white, z0, z1 - 0.3), dorsal = horn(dh, z1), ventral = horn(vh, z1), inter = plate(im.map(([x, y]) => new THREE.Vector2(x, y)), z0, z1 - 0.04);
+  const canal = new THREE.CylinderGeometry(0.16, 0.16, S.LEN + 0.1, 12).rotateX(Math.PI / 2).translate(0, 0, 0.06);
+  const dr: THREE.BufferGeometry[] = [], vr: THREE.BufferGeometry[] = [], drg: THREE.BufferGeometry[] = [], nerve: THREE.BufferGeometry[] = [];
+  const G = V(10.3, 2.3, zr), J = V(13.6, 0.6, zr);
+  for (const s of [1, -1]) {
+    const m = (v: THREE.Vector3) => V(v.x * s, v.y, v.z);
+    dr.push(tube([V(2.7, 3.9, zr), V(5.5, 4.3, zr), V(8.2, 3.3, zr), G].map(m), S.ROOT / 2, 10, 5), tube([G, V(12.4, 1.4, zr), J].map(m), S.ROOT / 2, 10, 5));
+    drg.push(blob(S.DRG[0] / 2, S.DRG[1] / 2, S.DRG[1] / 2, 0, 0, 0, 16).rotateZ(-0.5 * s).translate(G.x * s, G.y, G.z));
+    vr.push(tube([V(3.0, -3.6, zr), V(6, -3.4, zr), V(10, -1.4, zr), J].map(m), S.ROOT / 2, 10, 5));
+    nerve.push(tube([J, V(15.5, 0.4, zr), V(17.5, 0.2, zr)].map(m), S.NERVE / 2, 12, 5), tube([V(15.5, 0.4, zr), V(17, 2.2, zr - 0.8), V(17.6, 4, zr - 2)].map(m), 0.5, 8, 5));
+  }
+  const dura = new THREE.CylinderGeometry(1, 1, 3, 48, 1, true).scale(a + 2.2, 1, b + 2).rotateX(Math.PI / 2).translate(0, 0, z0 + 1.5);
+  // one reflex arc, on the right, drawn on the cut face: far thicker than life
+  const zf = z1 + 0.12, zo = zr + S.ROOT / 2 + 0.12, r = 0.09;
+  const sens = [tube([V(17.5, 0.5, zr + S.NERVE / 2 + 0.1), V(15, 0.7, zr + S.NERVE / 2 + 0.1), V(13.4, 0.9, zo), V(11.6, 2.0, zo + 0.6), V(8.2, 3.5, zo), V(5.5, 4.4, zo), V(3.2, 4.0, zf), V(2.6, 3.2, zf), V(2.2, 1.6, zf), V(2.3, -0.6, zf), V(2.45, -1.55, zf)], r, 6, 6), blob(0.38, 0.38, 0.3, 11.2, 2.9, zo + 1.2, 10), tube([V(11.5, 2.05, zo + 0.65), V(11.3, 2.5, zo + 1.0), V(11.2, 2.9, zo + 1.2)], r, 6, 3), tube([V(2.2, 1.6, zf), V(1.7, 0.9, zf), V(1.45, 0.45, zf)], r * 0.8, 6, 3)];
+  const mot = [blob(0.42, 0.42, 0.3, 2.5, -1.95, zf, 10), tube([V(2.5, -1.95, zf), V(2.8, -3.0, zf), V(3.3, -3.75, zo), V(6, -3.5, zo), V(10, -1.5, zo), V(13.6, 0.35, zo), V(15.5, 0.1, zr + S.NERVE / 2 + 0.1), V(17.5, -0.1, zr + S.NERVE / 2 + 0.1)], r, 6, 6), tube([V(2.5, -1.95, zf), V(2.9, -1.6, zf), V(3.1, -1.2, zf)], r * 0.7, 5, 3), tube([V(2.5, -1.95, zf), V(2.0, -2.3, zf), V(1.7, -2.7, zf)], r * 0.7, 5, 3)];
+  const intn = [blob(0.3, 0.3, 0.25, 1.4, 0.2, zf, 10), tube([V(1.4, 0.2, zf), V(1.3, -0.8, zf), V(1.5, -1.9, zf), V(1.75, -2.35, zf)], r * 0.8, 6, 4), blob(0.36, 0.36, 0.28, 1.85, -2.55, zf, 10)];
+
+  const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
+  const mm = (v: number) => `${v} mm`;
+  const parts: MicroPart[] = [
+    { id: 'micro-sc-dorsal', name: 'Dorsal horn', kind: 'grey matter · sensory', cls: 'organ', color: [0.42, 0.3, 0.5], geometry: fin(dorsal), label: at(V(-2.3, 2.6, z1)),
+      clue: 'The back arm of the grey butterfly on each side. Incoming sensory fibres end here.',
+      description: 'The posterior part of the grey matter on each side: where the sensory (afferent) fibres of the dorsal root end, on interneurons and on the cells whose axons carry pain, temperature and touch up to the brain. Grey matter is cell bodies, dendrites and synapses; in the cord it is on the inside, the reverse of the brain\'s cortex.' },
+    { id: 'micro-sc-ventral', name: 'Ventral horn', kind: 'grey matter · motor', cls: 'organ', color: [0.6, 0.3, 0.25], geometry: fin(ventral), label: at(V(-2.6, -1.8, z1)),
+      clue: 'The broad front arm of the grey butterfly on each side. It holds the cell bodies of the neurons that drive the skeletal muscles.',
+      description: 'The anterior part of the grey matter: the cell bodies of the lower motor neurons, whose axons leave by the ventral root to the skeletal muscles. It is larger at the levels that serve the limbs. Damage to these cells gives a limp (flaccid) paralysis.' },
+    { id: 'micro-sc-inter', name: 'Intermediate grey matter', kind: 'interneurons · autonomic cells', cls: 'organ', color: [0.5, 0.4, 0.3], geometry: fin(inter), label: at(V(-1.2, 0.1, z1 - 0.04)),
+      clue: 'The middle of the grey butterfly, joining its two sides round the central canal. In the chest levels it holds the first neurons of the sympathetic system.',
+      description: 'The grey matter between the horns, with the commissure that joins the two sides. It is mostly interneurons. From T1 to L2 it bulges into a small lateral horn holding the preganglionic neurons of the sympathetic system (thoracolumbar outflow); at S2 to S4, those of the parasympathetic.' },
+    { id: 'micro-sc-white', name: 'White matter', kind: `cord ${mm(S.CORD[0])} × ${mm(S.CORD[1])}`, cls: 'organ', color: [0.45, 0.42, 0.33], geometry: fin(whiteG), label: at(V(-5.2, -1.5, z1 - 0.3)),
+      clue: 'The outer part of the cord: bundles of myelinated axons running up to the brain and down from it. The myelin gives it its colour.',
+      description: 'Myelinated axons in tracts running the length of the cord: ascending (sensory) tracts to the brain, such as the dorsal columns (fine touch, vibration, position) and the spinothalamic tract (pain, temperature), and descending (motor) tracts from it, such as the corticospinal tract. In the cord the myelin is made by oligodendrocytes; in the roots and nerves, by Schwann cells.' },
+    { id: 'micro-sc-canal', name: 'Central canal', kind: 'cerebrospinal fluid', cls: 'vein', color: [0.2, 0.3, 0.5], geometry: fin(canal), label: at(V(0, 0, z1 + 0.11)),
+      clue: 'A fine channel down the very middle of the cord, continuous with the ventricles of the brain and lined by ependymal cells.',
+      description: 'The remnant of the hollow of the embryo\'s neural tube: a fine channel of cerebrospinal fluid, lined by ependymal cells and continuous with the fourth ventricle.' },
+    { id: 'micro-sc-droot', name: 'Dorsal root', kind: 'sensory fibres in', cls: 'organ', color: [0.6, 0.52, 0.25], geometry: fin(merge(dr)), label: at(V(-6.5, 4.1, zr + S.ROOT / 2)),
+      clue: 'The back root of each spinal nerve. Every fibre in it carries information into the cord.',
+      description: 'The posterior root: only sensory (afferent) fibres, entering the cord. Cutting it removes feeling from that segment\'s strip of skin (its dermatome) and leaves movement. (Afferents arrive; efferents exit.)' },
+    { id: 'micro-sc-drg', name: 'Dorsal root ganglion', kind: `${mm(S.DRG[0])} × ${mm(S.DRG[1])}`, cls: 'organ', color: [0.65, 0.4, 0.15], geometry: fin(merge(drg)), label: at(V(-G.x, G.y + 0.4, G.z + S.DRG[1] / 2)),
+      clue: 'A swelling on the back root, outside the cord. It holds the cell bodies of all the sensory neurons of that nerve, and there are no synapses in it.',
+      description: 'A swelling on the dorsal root that holds the cell bodies of the sensory neurons. Each is pseudounipolar: one process that splits, one branch to the skin, muscle or organ and the other into the cord. There are no synapses here. The ganglion is part of the peripheral nervous system; its cells come from the neural crest.' },
+    { id: 'micro-sc-vroot', name: 'Ventral root', kind: 'motor fibres out', cls: 'organ', color: [0.45, 0.5, 0.25], geometry: fin(merge(vr)), label: at(V(-7, -3.1, zr + S.ROOT / 2)),
+      clue: 'The front root of each spinal nerve. Every fibre in it carries commands out of the cord, to muscles and (through ganglia) to glands and organs.',
+      description: 'The anterior root: motor (efferent) fibres leaving the cord, the axons of the ventral horn cells and, at some levels, autonomic preganglionic fibres. It has no ganglion.' },
+    { id: 'micro-sc-nerve', name: 'Spinal nerve', kind: `${mm(S.NERVE)} · mixed`, cls: 'organ', color: [0.62, 0.55, 0.2], geometry: fin(merge(nerve)), label: at(V(-16.4, 0.3, zr + S.NERVE / 2)),
+      clue: 'Formed where the two roots join, so it carries fibres going both ways. There are 31 pairs.',
+      description: 'The two roots join into a mixed nerve, sensory and motor, which leaves between two vertebrae and at once divides into a small dorsal ramus (to the back) and a large ventral ramus (to the limbs and the front of the trunk). 31 pairs: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral, 1 coccygeal.' },
+    { id: 'micro-sc-dura', name: 'Dura mater', kind: 'outer covering, cut back', cls: 'organ', color: [0.36, 0.34, 0.4], geometry: fin(dura), open: true, label: at(V(-(a + 2.2) * 0.7, (b + 2) * 0.72, z0 + 3)),
+      clue: 'The tough outermost of the three coverings of the cord and brain.',
+      description: 'The outermost and toughest of the three meninges: dura mater, arachnoid mater, pia mater. The cerebrospinal fluid is in the subarachnoid space, between the arachnoid and the pia, which clings to the cord. Outside the dura, in the spinal canal, is the epidural space. Only the dura is drawn, cut back.' },
+    { id: 'micro-sc-sensory', name: 'Sensory neuron', kind: 'drawn far thicker than life', cls: 'organ', color: [0.1, 0.3, 0.8], geometry: fin(merge(sens)), label: at(V(8.2, 3.5, zo + r)),
+      clue: 'The first cell of a reflex: it runs from a stretch receptor in the muscle, past its own cell body in the ganglion, into the back of the cord, and straight on to the front horn.',
+      description: 'The afferent limb of the knee-jerk reflex. A stretch receptor (muscle spindle) in the quadriceps fires; the impulse passes the cell body in the dorsal root ganglion, enters by the dorsal root, and the axon synapses directly on a motor neuron of the same muscle. One synapse: a monosynaptic reflex. A branch also excites an interneuron, and others carry the news up to the brain. The fibre is drawn about a hundred times too thick to be seen.' },
+    { id: 'micro-sc-motor', name: 'Motor neuron', kind: 'drawn far thicker than life', cls: 'organ', color: [0.8, 0.1, 0.08], geometry: fin(merge(mot)), label: at(V(6, -3.5, zo + r)),
+      clue: 'The last cell of a reflex: its body is in the front horn, and its axon leaves by the front root to end on muscle fibres, where it releases acetylcholine.',
+      description: 'The efferent limb: an alpha motor neuron with its cell body in the ventral horn. Its axon leaves by the ventral root and ends on muscle fibres at neuromuscular junctions (acetylcholine). The muscle that was stretched contracts: the knee jerks, without the brain. Drawn about a hundred times too thick.' },
+    { id: 'micro-sc-interneuron', name: 'Interneuron', kind: 'drawn far thicker than life', cls: 'organ', color: [0.1, 0.55, 0.2], geometry: fin(merge(intn)), label: at(V(1.4, 0.2, zf + 0.25)),
+      clue: 'A cell that lies wholly inside the grey matter. In the knee jerk it is inhibitory: it quiets the motor neurons of the opposing muscle so that the leg can move.',
+      description: 'A neuron that lies wholly within the grey matter. In this reflex an inhibitory interneuron, excited by the sensory fibre, silences the motor neuron of the antagonist muscle (the hamstrings) so that it relaxes as the quadriceps contracts: reciprocal inhibition. Withdrawal reflexes (from pain) always pass through interneurons: they are polysynaptic.' },
+  ];
+  const facts = [
+    `Scale: ${Math.round(U * 1000)} times life size in every direction. ${S.LEN} mm of a cord ${S.CORD[0]} mm wide, as in the neck; back (dorsal) is up.`,
+    'The three neurons of the reflex are not to scale: their fibres are drawn about a hundred times too thick, and one of each stands for thousands. Everything else is to scale.',
+    'Simplified: the grey matter is divided into horns by straight lines; the many rootlets by which each root joins the cord, the arachnoid and pia, and the vessels are not drawn.',
+  ];
+  return { parts, facts };
+}
+
+export const scene: MicroScene = {
+  key: 'cord', title: 'Spinal cord and a reflex', view: [0.2, 0.3, 1], study: ['nervous'], organ: ['Spine'], build: cord,
+  names: ["Dorsal horn", "Ventral horn", "Intermediate grey matter", "White matter", "Central canal", "Dorsal root", "Dorsal root ganglion", "Ventral root", "Spinal nerve", "Dura mater", "Sensory neuron", "Motor neuron", "Interneuron"],
+  of: (o) => /^spinal cord/i.test(o.name),
+  blurb: 'A segment of spinal cord cut across: grey and white matter, the two roots and the ganglion of each spinal nerve, and the three neurons of the knee-jerk reflex.',
+};

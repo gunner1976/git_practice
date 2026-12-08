@@ -7,7 +7,7 @@
  * first opened; `names` lets its parts be found before that (scripts/check-study.mjs checks it against what is built).
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export interface MicroPart {
   id: string; name: string;
@@ -75,4 +75,11 @@ export function coil(rand: () => number, start: THREE.Vector3, dir: THREE.Vector
   while (p.distanceTo(exit) > step * 1.5) { p = p.clone().addScaledVector(v.copy(exit).sub(p).normalize(), step); pts.push(p); }
   pts.push(exit.clone());
   return pts;
+}
+/** a closed smooth outline through points, as `n` points */
+export const loop = (pts: [number, number][], n = 64) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, 'centripetal').getPoints(n).slice(0, n).map((p) => new THREE.Vector2(p.x, p.y));
+/** a flat shape (in x and y) given thickness from z0 to z1 */
+export function plate(pts: THREE.Vector2[], z0: number, z1: number, holes: THREE.Vector2[][] = []): THREE.BufferGeometry {
+  const s = new THREE.Shape(pts); for (const h of holes) s.holes.push(new THREE.Path(h));
+  return mergeVertices(new THREE.ExtrudeGeometry(s, { depth: z1 - z0, bevelEnabled: false }).translate(0, 0, z0));
 }
