@@ -161268,6 +161268,7 @@
   "protein": "micro-protein.glb",
   "dna": "micro-dna.glb",
   "atp": "micro-atp.glb",
-  "membrane": "micro-membrane.glb"
+  "membrane": "micro-membrane.glb",
+  "filaments": "micro-filaments.glb"
  }
 }

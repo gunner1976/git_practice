@@ -61,6 +61,21 @@
    "what": "filament of human cytoplasmic beta-actin, five subunits",
    "method": "cryo-EM, 2.18 A",
    "used_in": "membrane"
+  },
+  "8G4L": {
+   "what": "human cardiac thick filament, C-zone: myosin, light chains, titin, myosin-binding protein C",
+   "method": "cryo-EM, 6.4 A",
+   "used_in": "filaments"
+  },
+  "6KN8": {
+   "what": "cardiac thin filament with calcium: rabbit actin, human cardiac tropomyosin and troponin C, I, T",
+   "method": "cryo-EM, 4.8 A",
+   "used_in": "filaments"
+  },
+  "7JH7": {
+   "what": "cardiac myosin heads bound to cardiac actin with tropomyosin (rigor)",
+   "method": "cryo-EM, 3.8 A",
+   "used_in": "filaments"
   }
  }
 }
