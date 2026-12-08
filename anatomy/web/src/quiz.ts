@@ -56,7 +56,7 @@ export class Quiz {
     const here = this.all().filter((t) => !t.sex || t.sex === this.host.sex());
     const topics = only ? here.filter((t) => only.includes(t.key)) : here;
     this.el.innerHTML = `<h2>Quiz</h2><p class="lead">Ten questions on the model: name what is outlined, match a function to its structure, or find a structure and tap it.</p>
-      <div class="list">${topics.map((t) => `<button data-topic="${t.key}">${esc(t.label)}<small>${best[t.key] !== undefined ? `best ${Math.round(best[t.key] * 100)}%` : `${t.items.length} structures`}</small></button>`).join('')}</div>
+      <div class="list">${topics.map((t, i) => `${t.group && t.group !== topics[i - 1]?.group ? `<label>${esc(t.group)}</label>` : ''}<button data-topic="${t.key}">${esc(t.label)}<small>${best[t.key] !== undefined ? `best ${Math.round(best[t.key] * 100)}%` : `${t.items.length} ${t.group ? 'parts' : 'structures'}`}</small></button>`).join('')}</div>
       ${only ? '<div class="acts"><button data-all>All topics</button></div>' : ''}`;
     for (const b of this.el.querySelectorAll<HTMLButtonElement>('[data-topic]')) b.onclick = () => this.start(b.dataset.topic!);
     const all = this.el.querySelector<HTMLButtonElement>('[data-all]'); if (all) all.onclick = () => this.home(null);

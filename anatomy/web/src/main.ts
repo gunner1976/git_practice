@@ -510,7 +510,7 @@ function buildLayers(names: string[]) {
 const microRef = (s: MicroScene) => `${s.title}.g`;
 const microFacts = new Map<string, string[]>(), microMade = new Set<string>();
 /** A scene's quiz: its parts by name, asked by pointing; by what they do as well, where a part says that without naming itself (filled in when the scene is built). */
-const microTopics: QuizTopic[] = MICRO.map((s) => ({ key: `micro-${s.key}`, label: `${s.title} (under the microscope)`, scene: [`µ:${s.key}`], view: s.view as View,
+const microTopics: QuizTopic[] = MICRO.map((s) => ({ key: `micro-${s.key}`, label: s.title, group: 'Under the microscope', scene: [`µ:${s.key}`], view: s.view as View,
   items: s.names.map((name) => ({ label: name, refs: [`µ:${s.key}:${name}`], fact: '', noClue: true })) }));
 /** the quiz topics of a study view: its own, and those of the microscopic scenes that belong to it */
 const topicsOf = (st: StudySystem) => [...st.topics, ...MICRO.filter((m) => m.study?.includes(st.key)).map((m) => `micro-${m.key}`)];
@@ -1212,7 +1212,7 @@ async function boot() {
   $('study').innerHTML = STUDY.map((s) => `<button data-key="${s.key}">${esc(s.label)}<small>MCAT ${s.aamc}</small></button>`).join('');
   for (const b of $('study').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => applyStudy(STUDY.find((s) => s.key === b.dataset.key)!);
   renderOrgans();
-  $('micro').innerHTML = MICRO.map((m) => `<button data-key="${m.key}">${esc(m.title)}<small>cells</small></button>`).join('');
+  $('micro').innerHTML = MICRO.map((m) => `<button data-key="${m.key}">${esc(m.title)}<small>${esc(STUDY.find((st) => st.key === m.study?.[0])?.label.replace(/ system$/, '').toLowerCase() ?? 'every cell')}</small></button>`).join('');
   for (const b of $('micro').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => openMicro(b.dataset.key!);
   $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>White matter · in-house model' : ''}${manifest.female?.parts ? '<br>Female pelvis, pelvic organs and breast · Visible Human Female, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body<br>Skin · MakeHuman · CC0' : ''}${manifest.files?.some((f) => f.startsWith('heart')) ? '<br>Heart (chambers, septum, valves, papillary muscles) · Visible Human Male, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body. Its chordae tendineae and conducting system are modelled on it to published sizes' : ''}${manifest.files?.some((f) => f.startsWith('kidney')) ? '<br>Kidneys (capsule, cortex, columns, pyramids, papillae, calyces, renal pelvis) · Visible Human Male, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · placed in this body at nine tenths of their scanned size' : ''}<br>Under the microscope · in-house models built to published measurements, not taken from a scan (sizes and sources in the README)<br>Derived assets ${manifest.license}. Code MIT.`;
   renderRemoved(); renderSelection(); layout();

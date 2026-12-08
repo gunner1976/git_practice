@@ -116,28 +116,31 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Tissue at the scale of cells (`micro.ts`), built in the app from simple shapes to
-  published measurements and enlarged by one factor, so every part is in true proportion to the others. The first
-  scene is cardiac muscle at 4,000 times life size: nine fibres of branched, striated cells with capillaries
-  between them; one cell opened to show its myofibrils and Z lines, rows of mitochondria, T tubules and nucleus,
-  the sarcoplasmic reticulum, and an intercalated disc face on with its gap junctions and desmosomes. Moving in
-  goes from the fibres to tubes a twentieth of a micrometre across. Each part's page gives its size and a
-  description written for the exam. A scene is offered from the first page, from search (the scene or any part
-  of it), from the opened organ it belongs to (Heart) and from any structure made of it; Back returns to the
-  organ. Its parts are structures like any other: tapped, labelled, listed, shown alone, taken away. See
-  Measurements under the microscope, below, for the sizes, their sources and what is simplified.
+- **Under the microscope.** Twenty-seven scenes of tissue at the scale of cells, and two at the scale of molecules
+  (`web/src/micro/`, one file each), built in the app from simple shapes to published sizes and enlarged by one
+  factor, so every part is in true proportion to the others. Where a part had to be drawn too large to be seen (the
+  ions at the membrane, the cilia of the airway, the three neurons of the reflex arc) its page and the scene's
+  notes say so and by how much. Each part's page gives its size and a description written for the exam; the
+  scene's notes give its scale and what is simplified. A scene is offered from the first page, from search (the
+  scene or any part of it), from the opened organ it belongs to, from any structure made of it, and from the
+  study view of its system; Back returns to where it was opened. Its parts are structures like any other: tapped,
+  labelled, listed, shown alone, taken away, and asked in the quiz. A scene is built when it is first opened
+  (a few tenths of a second). The list is under The whole body, system by system; every size, with its status,
+  is in [MEASUREMENTS.md](MEASUREMENTS.md).
 - **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
-- **Quiz.** Seventeen topics, 180 structures, each with the function the exam asks about. Ten questions a round, of
-  three kinds: name the highlighted structure, pick the structure a function belongs to, or find a structure on
-  the model and tap it. A structure inside another (a heart valve, the lens) is shown with what covers it taken
-  away and is never asked as a tap. The best score per topic is kept in the browser.
+- **Quiz.** Seventeen topics on the body (183 structures, each with the function the exam asks about) and one for
+  each microscopic scene (275 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
+  the structure a function belongs to, or find a structure on the model and tap it. A structure inside another (a
+  heart valve, the lens) is shown with what covers it taken away and is never asked as a tap. A study view lists
+  the quizzes of its system, scenes included. The best score per topic is kept in the browser.
 
 ### Measurements under the microscope
 
 The dimensions of cells and their parts are published facts, free to use; what is not always available under an
 open licence is a ready-made 3D model. So the scenes are built from the numbers. Every size is a named constant
-at the top of the scene in `micro.ts`. "Measured" was checked against the source named when the scene was built;
+at the top of the scene's file in `web/src/micro/`, and `web/scripts/sizes.mjs` writes them all, with their
+status, to [MEASUREMENTS.md](MEASUREMENTS.md). The cardiac scene is shown here as the example. "Measured" was checked against the source named when the scene was built;
 "reference" is the usual value of histology texts and was not checked against a paper.
 
 | Cardiac muscle | In the model | Published | Status |
@@ -171,8 +174,33 @@ names nothing; it also notes any clue that contains its own answer.
 A see-through layer takes no part in the passes that read solid surfaces (ambient occlusion, the subsurface mask,
 section caps) and casts no shadow, so the organs inside it are lit as if it were not there.
 
-What the study content cannot show, because the model does not have it: the nephron and the alveoli (microscopic:
-scenes for them are the natural next ones under the microscope), the layers of the skin, and bone marrow.
+## The whole body, system by system
+
+What there is for each system of the MCAT outline. "Scanned" is a surface from the Visible Human (HuBMAP reference
+organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene is in-house and has its own quiz.
+
+| System | The body | Opened or cut | Under the microscope |
+|---|---|---|---|
+| Nervous | brain, spinal cord, nerves, eye, ear | brain by lobe, down the middle, deep nuclei; eye; ear with the inner ear from a micro-CT scan | neuron; synapse; spinal cord and a reflex; retina; organ of Corti |
+| Endocrine | all the glands | by gland | pancreatic islet; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid) |
+| Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli |
+| Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; artery, capillaries and vein |
+| Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node; blood (the white cells) |
+| Digestive | canal, liver, gallbladder, pancreas, glands | by organ | stomach pits and glands; intestinal villi; liver lobule; pancreatic islet and acini |
+| Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron |
+| Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); sperm cell; ovarian follicle and egg |
+| Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere |
+| Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells) |
+| Skin | the surface | | skin (layers, hair, glands, receptors) |
+| Every cell | | | cell and its organelles; cell membrane |
+
+Not there, and not claimed: bone marrow; teeth, taste buds and the lining of the nose; the layers of the cerebral
+cortex and the cerebellum; the pituitary, pineal, spleen and thymus under the microscope; cartilage, tendon and
+joint lining as scenes of their own; the large intestine's lining; the placenta and the embryo. Individual
+molecules are drawn only at the synapse, in the sarcomere and at the cell membrane.
+
+What the scenes are: drawings in three dimensions built from sizes, not scans of tissue. Shapes are simple (cells
+are mostly balls, columns and tubes), and each scene's notes list what was simplified.
 
 ## Skin, and male or female
 
@@ -485,3 +513,5 @@ that way: `…/artifact/<id>#circulatory` opens the circulatory view.
 |---|---|
 | the Blender pipeline or `optimize.mjs` rewrote the system files | `node web/scripts/brain-envelope.mjs`, `python3 pipeline/build_inhouse.py`, then `node web/scripts/annotate-open.mjs` |
 | any change under `web/src` | `npm run build:site` in `web/` and commit `anatomy/site` |
+| a size or its comment changed in `web/src/micro/` | `npm run sizes` in `web/` (rewrites `MEASUREMENTS.md`) |
+| a scene's parts were added or renamed | `node scripts/check-study.mjs --fix` in `web/` (rewrites the scene's `names`) |

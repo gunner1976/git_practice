@@ -74,7 +74,7 @@ export const STUDY: StudySystem[] = [
     key: 'respiratory', label: 'Respiratory system', aamc: '3B',
     blurb: 'Airway, lungs and the muscles of breathing. Know the path of air, negative-pressure breathing, gas exchange by diffusion at the alveoli, and how breathing controls blood pH.',
     layers: { respiratory: 1, integumentary: GHOST }, only: { muscular: ['Diaphragm'] }, topics: ['airway'],
-    gap: 'Alveoli are too small to model: the lungs are shown as lobes.',
+    gap: 'The lungs are shown as lobes. The alveoli and the lining of the airways are microscopic: open them under the microscope, below.',
   },
   {
     key: 'circulatory', label: 'Circulatory system', aamc: '3B',
@@ -127,7 +127,7 @@ export const STUDY: StudySystem[] = [
     key: 'skin', label: 'Skin', aamc: '3B',
     blurb: 'The largest organ. Know its layers (epidermis, dermis, hypodermis), and its part in temperature control, water balance and defence.',
     layers: { integumentary: 1 }, topics: [],
-    gap: 'The skin is modelled as a surface: its layers are not shown.',
+    gap: 'On the body the skin is a surface. Its layers, glands and receptors are under the microscope, below.',
   },
 ];
 
@@ -169,6 +169,8 @@ export interface QuizItem {
 export interface QuizTopic {
   key: string;
   label: string;
+  /** a heading it is listed under, after the topics that have none */
+  group?: string;
   /** a topic of one body only */
   sex?: 'm' | 'f';
   /** what is on screen for the whole topic, besides the items themselves */
