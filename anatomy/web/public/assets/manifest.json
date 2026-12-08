@@ -161265,6 +161265,7 @@
   "kidney.glb"
  ],
  "scans": {
-  "protein": "micro-protein.glb"
+  "protein": "micro-protein.glb",
+  "dna": "micro-dna.glb"
  }
 }

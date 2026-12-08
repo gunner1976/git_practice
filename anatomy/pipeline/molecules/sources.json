@@ -2,7 +2,20 @@
  "licence": "CC0 1.0 (the wwPDB policy: data files in the PDB archive are available under CC0; https://www.rcsb.org/pages/usage-policy)",
  "download": "https://files.rcsb.org/download/<ID>.cif",
  "entries": {
-  "2HHB": {"what": "human deoxyhaemoglobin", "method": "X-ray, 1.74 A", "used_in": "protein"},
-  "1F41": {"what": "human transthyretin", "method": "X-ray, 1.3 A", "used_in": "protein (beta sheet)"}
+  "2HHB": {
+   "what": "human deoxyhaemoglobin",
+   "method": "X-ray, 1.74 A",
+   "used_in": "protein"
+  },
+  "1F41": {
+   "what": "human transthyretin",
+   "method": "X-ray, 1.3 A",
+   "used_in": "protein (beta sheet)"
+  },
+  "7K5X": {
+   "what": "human chromatosome: histone octamer, 197 bp DNA, linker histone H1.0 (antibody fragments M, N left out)",
+   "method": "cryo-EM, 2.93 A",
+   "used_in": "dna"
+  }
  }
 }

@@ -19,7 +19,7 @@ def read_cif(path):
     cols, rows, in_loop, in_atoms = [], [], False, False
     for line in open(path):
         s = line.strip()
-        if s == 'loop_': in_loop, cols, in_atoms = True, [], False; continue
+        if s == 'loop_': in_loop, in_atoms = True, False; continue
         if in_loop and s.startswith('_atom_site.'): cols.append(s.split('.')[1]); in_atoms = True; continue
         if in_loop and s.startswith('_'): in_atoms = False; continue
         if in_atoms and cols:
