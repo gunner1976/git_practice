@@ -203,7 +203,7 @@ protein and pathway scenes.
 
 How the teaching text was checked: every description, quiz clue and note of the scenes, and the quiz facts of
 `study.ts`, were read once by independent automated readers told to look for errors and to check doubtful
-statements against OpenStax Anatomy & Physiology 2e and Biology 2e. They reported 36 problems in about 650
+statements against OpenStax Anatomy & Physiology 2e and Biology 2e. They reported 37 problems in about 720
 passages, all since corrected (for example: the respiratory bronchiole had been called the last conducting
 airway; the hepatic artery had been said to bring most of the liver's oxygen; the ductus venosus had been said
 to carry most of the umbilical blood). That is a second reading by software, not a review by an anatomist or

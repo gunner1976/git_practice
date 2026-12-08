@@ -9,11 +9,11 @@ import { blob, merge, V, tube, stick, box, type MicroPart, type MicroScene } fro
 const G = {
   /** metres of the scene per nanometre: 60 million times life size */
   U: 0.06,
-  /** a carbon-carbon single bond. reference: 0.154 nm */
+  /** a carbon-carbon single bond. measured: 154 pm (0.154 nm); ethane 153.5 pm (Wikipedia, Bond length; Wikipedia, Carbon–carbon bond; https://en.wikipedia.org/wiki/Bond_length) */
   BOND: 0.154,
-  /** the angle between bonds at a carbon with four single bonds. reference: 109.5 degrees */
+  /** the angle between bonds at a carbon with four single bonds. measured: arccos(-1/3) = 109.4712...° ≈ 109.5° (Wikipedia, Tetrahedral molecular geometry; https://en.wikipedia.org/wiki/Tetrahedral_molecular_geometry) */
   ANGLE: 109.5,
-  /** carbon to oxygen in carbon dioxide. reference: 0.116 nm */
+  /** carbon to oxygen in carbon dioxide. measured: 116.3 pm (0.1163 nm) (Wikipedia, Carbon dioxide; https://en.wikipedia.org/wiki/Carbon_dioxide) */
   CO: 0.116,
   /** the ball each carbon atom is drawn as (smaller than the atom, so that the bonds can be seen) */
   ATOM_DRAWN: 0.06,
@@ -117,7 +117,7 @@ function metabolism() {
   ];
   const facts = [
     `Scale: ${(U * 1e9 / 1e6).toFixed(0)} million times life size for each molecule: a carbon-carbon bond is ${G.BOND} nm. Where the molecules are set, and the arrows, are a diagram: glycolysis runs down from the top (in the cytosol), the link step leads into the cycle below (in the mitochondrial matrix), which runs clockwise.`,
-    'Simplified: only carbon atoms and phosphate groups are drawn, not the oxygens and hydrogens; glucose is drawn as an open chain; only the main intermediates are shown; coenzyme A, the electron carriers and ATP are plain tokens.',
+    'Simplified: only carbon atoms and phosphate groups are drawn, not the oxygens and hydrogens (except the oxygens of CO2); glucose is drawn as an open chain; only the main intermediates are shown; coenzyme A, the electron carriers and ATP are plain tokens.',
     'Count the carbons: 6 → 6 → 3 + 3 → 3 + 3 → 2 + 2 (and 2 CO2); then in each turn 4 + 2 = 6 → 5 → 4 → 4 → 4. For one glucose in all: 6 CO2, 10 NADH, 2 FADH2, 4 ATP made directly.',
   ];
   return { parts, facts };

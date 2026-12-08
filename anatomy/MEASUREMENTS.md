@@ -4,8 +4,8 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (256 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks; no source was found for it in up to three searches (16 sizes)
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (259 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **reference**: the usual value of textbooks; no source was found for it in up to three searches (13 sizes)
 - **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (87)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, pathway and electron transport chain scenes are in nanometres; the lymph node, spinal cord, uterus lining and the embryo at four to eight weeks in millimetres).
@@ -43,9 +43,9 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per nanometre: 60 million times life size | `U: 0.06` |  | choice |
-| a carbon-carbon single bond | `BOND: 0.154` | 0.154 nm | reference |
-| the angle between bonds at a carbon with four single bonds | `ANGLE: 109.5` | 109.5 degrees | reference |
-| carbon to oxygen in carbon dioxide | `CO: 0.116` | 0.116 nm | reference |
+| a carbon-carbon single bond | `BOND: 0.154` | 154 pm (0.154 nm); ethane 153.5 pm (Wikipedia, Bond length; Wikipedia, Carbon–carbon bond; https://en.wikipedia.org/wiki/Bond_length) | measured |
+| the angle between bonds at a carbon with four single bonds | `ANGLE: 109.5` | arccos(-1/3) = 109.4712...° ≈ 109.5° (Wikipedia, Tetrahedral molecular geometry; https://en.wikipedia.org/wiki/Tetrahedral_molecular_geometry) | measured |
+| carbon to oxygen in carbon dioxide | `CO: 0.116` | 116.3 pm (0.1163 nm) (Wikipedia, Carbon dioxide; https://en.wikipedia.org/wiki/Carbon_dioxide) | measured |
 | the ball each carbon atom is drawn as (smaller than the atom, so that the bonds can be seen) | `ATOM_DRAWN: 0.06` |  | choice |
 | the ball each phosphate group (one phosphorus and four oxygens) is drawn as | `PHOSPHATE_DRAWN: 0.11` |  | choice |
 | the lump coenzyme A is drawn as: a marker, not its shape | `COA_DRAWN: 0.2` |  | choice |
