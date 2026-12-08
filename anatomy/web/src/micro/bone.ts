@@ -8,17 +8,17 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const B = {
   /** metres of the scene per micrometre: 300 times life size */
   U: 3e-4,
-  /** osteon, across; its central canal. reference: about 0.2 mm; 50 um */
-  OSTEON: 220, CANAL: 50,
-  /** a lamella. reference: 3-7 um thick; four to twenty to an osteon (fewer, thicker ones are drawn) */
+  /** osteon, across; its central canal. measured: osteons 170-250 um in diameter; Haversian canal 60-90 um in diameter; human femur: osteon radius 116 +/- 36 um, canal radius 40 +/- 22 um (Shah, Thomsen and Palmquist 2018, J Dent Res (PMC6055115); Repp et al. 2017, Bone Reports (PMC5369863); https://pmc.ncbi.nlm.nih.gov/articles/PMC6055115/) */
+  OSTEON: 220, CANAL: 70,
+  /** a lamella. measured: 4 to 20 lamellae, each 3 to 7 um thick (Elsevier Complete Anatomy: Osteon (citing Dorland 2011; Gray 2016 gives 5-20 rings); https://www.elsevier.com/resources/anatomy/skeletal-system/bone/osteon/15958). 2012, Anat Rec, snippet) measured a thicker mean of 9.0 +/- 2.13 um in human cortical bone */
   LAMELLAE: 6,
-  /** lacuna with its osteocyte. reference: about 20 by 10 um */
+  /** lacuna with its osteocyte. measured: lacunae about 15 um in their largest dimension; human lacunae about 14-25 um long and 5-10 um wide (Repp et al. 2017, Bone Reports (PMC5369863); Sci Rep 2020, doi 10.1038/s41598-020-61269-8 (search snippet); https://pmc.ncbi.nlm.nih.gov/articles/PMC5369863). The 15 um figure was read in the full text; the length and width ranges come from a search snippet of the Scientific Reports paper (publisher page redirected to a login) */
   LACUNA: [20, 9] as [number, number],
-  /** canaliculus. reference: 0.2-0.5 um (drawn 1.5 um: see the part) */
+  /** canaliculus. measured: canaliculi of about 300 nm in diameter (reported values 100-500 nm); 100-400 nm (Repp et al. 2017, Bone Reports (PMC5369863); Shah et al. 2018, J Dent Res (PMC6055115); https://pmc.ncbi.nlm.nih.gov/articles/PMC5369863) */
   CANALICULUS: 0.3,
-  /** a trabecula of spongy bone. reference: 0.1-0.2 mm thick */
+  /** a trabecula of spongy bone. measured: normal reference trabecular thickness 144.5 +/- 17.1 um (iliac crest) (Hatano et al. 2020, Arch Osteoporos (PMC7661412), reference value in a bone biopsy case report; https://pmc.ncbi.nlm.nih.gov/articles/PMC7661412/). Other human iliac crest series seen in search snippets: 131.3 +/- 28.1 um and 105 +/- 15 um (range 71-162 um) */
   TRABECULA: 150,
-  /** osteoclast. reference: 50-100 um, with many nuclei */
+  /** osteoclast. measured: very large (up to 100 um), multinucleated: about 5-10 nuclei visible in a section, up to 50 in the cell (UNSW Embryology: Osteoclast histology image page; https://embryology.med.unsw.edu.au/embryology/index.php/File:Osteoclast.jpg). Wikipedia (snippet) gives a larger 150-200 um for human osteoclasts on bone */
   OSTEOCLAST: 80,
 };
 

@@ -8,11 +8,11 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const D = {
   /** metres of the scene per micrometre: 260 times life size */
   U: 2.6e-4,
-  /** thickness of each layer. reference: the cortex is 1-2 mm, of which the glomerulosa is about 15%, the fasciculata 75-80%, the reticularis 5-10% */
+  /** thickness of each layer. measured: cortex 1 mm (0.7-1.3 mm); zones about 15% glomerulosa, 75% fasciculata, 10% reticularis (monkey) (WebPathology adrenal histology (cortex, human, search snippet); UNSW Embryology: Adrenal histology 002 (zones, monkey); https://embryology.med.unsw.edu.au/embryology/index.php/File:Adrenal_histology_002.jpg). Cortex thickness figure is human but seen only in a search snippet of https://webpathology.com/images/endocrine/adrenal/adrenal-histology/41608 (page returned 403); another snippet (Springer atlas) gave about 2 mm. Zone percentages on the page I opened are for monkey; a human autopsy study (Bangladesh, IMSEAR, snippet only, host unreachable) gave 14% / 78% / 7.5%, while another snippet put the reticularis at 27-37% of cortical width in men. CAPSULE 100 and MEDULLA 600 were not covered by any source */
   CAPSULE: 100, GLOM: 150, FASC: 800, RETIC: 200, MEDULLA: 600,
   /** a cord of the fasciculata (one or two cells), and a sinusoid between cords. reference */
   CORD: 34, SINUS: 10,
-  /** the central vein. reference */
+  /** a vein of the medulla, on its way to the central vein. reference: no measurement found; the central vein itself is 1.7 mm across where it leaves the gland (Matsuura et al., CT; https://www.ctisus.com/learning/journalclub/233137), too wide for this view */
   VEIN: 90,
 };
 
@@ -55,9 +55,9 @@ function adrenal() {
     { id: 'micro-ad-sinus', name: 'Sinusoids', kind: 'capillaries, cortex to medulla', cls: 'artery', color: [0.7, 0.14, 0.12], geometry: fin(merge(sinus)), label: at(-X + 44, y2 - 250, zf[2] + 6),
       clue: 'They run straight inward between the cords, so the blood that reaches the core has already passed all the outer layers and is rich in cortisol.',
       description: 'Wide capillaries that run inward between the cords. The blood reaching the medulla has passed through the cortex and is rich in cortisol, which the chromaffin cells need to turn norepinephrine into epinephrine (it induces the enzyme, PNMT).' },
-    { id: 'micro-ad-vein', name: 'Central vein', kind: `${um(D.VEIN)} across`, cls: 'vein', color: [0.28, 0.32, 0.65], geometry: fin(merge(vein)), label: at(X + 40, vy, 90 + D.VEIN / 2),
-      clue: 'The single outlet of the gland: all the hormones of both parts leave by it.',
-      description: 'All the blood of the gland drains to one central vein in the medulla, carrying the hormones of both cortex and medulla. The right adrenal vein enters the inferior vena cava, the left the renal vein.' },
+    { id: 'micro-ad-vein', name: 'Medullary veins', kind: `${um(D.VEIN)} across · to the central vein`, cls: 'vein', color: [0.28, 0.32, 0.65], geometry: fin(merge(vein)), label: at(X + 40, vy, 90 + D.VEIN / 2),
+      clue: 'They gather the blood that has run inward through every layer and join into the single vein by which the gland drains: all its hormones leave this way.',
+      description: 'The sinusoids empty into veins in the medulla, which join into one central vein, about 1.7 mm across where it leaves the gland and too large to draw at this scale. It carries the hormones of both cortex and medulla. The right adrenal vein enters the inferior vena cava, the left the renal vein.' },
     { id: 'micro-ad-nerve', name: 'Sympathetic nerve fibres', kind: 'preganglionic, to the medulla', cls: 'organ', color: [0.75, 0.65, 0.1], geometry: fin(merge(nerve)), label: at(-242, y2 - 300, zf[2] + 8),
       clue: 'They pass straight through the outer layers without stopping and end on the cells of the core, releasing acetylcholine.',
       description: 'Preganglionic sympathetic fibres from the spinal cord (by the splanchnic nerves). They pass through the cortex without synapsing and end directly on the chromaffin cells, releasing acetylcholine (nicotinic receptors): the only organ supplied by preganglionic fibres directly.' },
@@ -72,7 +72,7 @@ function adrenal() {
 
 export const scene: MicroScene = {
   key: 'adrenal', title: 'Adrenal gland: cortex and medulla', view: [0.3, 0.25, 1], study: ['endocrine'], build: adrenal,
-  names: ["Capsule", "Zona glomerulosa", "Zona fasciculata", "Zona reticularis", "Medulla (chromaffin cells)", "Sinusoids", "Central vein", "Sympathetic nerve fibres"],
+  names: ["Capsule", "Zona glomerulosa", "Zona fasciculata", "Zona reticularis", "Medulla (chromaffin cells)", "Sinusoids", "Medullary veins", "Sympathetic nerve fibres"],
   of: (o) => /suprarenal|adrenal/i.test(o.name),
   blurb: 'A block of adrenal gland from capsule to core: the three zones of the cortex, the medulla, and the blood that flows from one to the other.',
 };

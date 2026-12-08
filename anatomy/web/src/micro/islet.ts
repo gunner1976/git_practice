@@ -16,7 +16,7 @@ const P = {
   SHARE: [0.6, 0.3, 0.1] as [number, number, number],
   /** acinus, across, and its cells. reference: about 40 um; cells about 15 um */
   ACINUS: 40,
-  /** capillary. reference: 8 um */
+  /** capillary. measured: capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 8,
 };
 

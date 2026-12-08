@@ -8,15 +8,15 @@ import { blob, merge, V, tube, stick, run, type MicroPart, type MicroScene } fro
 const Z = {
   /** metres of the scene per micrometre: 10,000 times life size */
   U: 1e-2,
-  /** head: length, width, thickness. reference: 4-5 um by 2.5-3.5 um, flattened */
+  /** head: length, width, thickness. measured: head flattened, about 5 um long and 3 um wide; normal heads 4.0-4.5 um long, mean width 2.98 um; thickness 1.5 um (UNSW Embryology BGDA Practical; Asian J Androl sperm morphology review (PMC3739393); thickness from a Taylor and Francis book chapter abstract (search snippet); https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_-_Male_Reproductive_Tract_Histology). Thickness 1.5 um was seen only in a search snippet (4.5 x 2.5 x 1.5 um, https://www.taylorfrancis.com/books/9780429257094/chapters/10.4324/9781482274103-20) and not corroborated elsewhere */
   HEAD: [5, 3, 1.5] as [number, number, number],
-  /** share of the head under the acrosome. reference: 40-70% */
+  /** share of the head under the acrosome. measured: acrosome comprising about 40-70% of the sperm head (Asian J Androl sperm morphology review (PMC3739393), quoting Menkveld 1990 strict criteria; https://pmc.ncbi.nlm.nih.gov/articles/PMC3739393) */
   ACROSOME: 0.6,
-  /** midpiece: length and width. reference: about as long as the head, under 1 um wide */
+  /** midpiece: length and width. measured: middle piece about the same length as the head (head about 4.6 um), diameter about 0.8 um; middle piece about 5 um long (Williams 1950, Cytology of the human spermatozoon, Fertil Steril 1:199 (UNSW Embryology reprint); UNSW BGDA Practical; https://embryology.med.unsw.edu.au/embryology/index.php/Paper_-_Cytology_of_the_human_spermatozoon) */
   MID: [4.5, 0.8] as [number, number],
-  /** turns of the mitochondrial sheath. reference: 10-15 */
+  /** turns of the mitochondrial sheath. measured: an estimated 10-12 gyres in humans (Gu, Zhao, Wang and Sun 2019, Reprod Biol Endocrinol 17:66 (PMC6696699); https://pmc.ncbi.nlm.nih.gov/articles/PMC6696699) */
   GYRES: 12,
-  /** the rest of the tail: length, and width where it starts and ends. reference: about 45-50 um, 0.5 um tapering */
+  /** the rest of the tail: length, and width where it starts and ends. measured: principal piece about 45 um long plus end piece 5 um; tail about 45 um (UNSW Embryology BGDA Practical, Male Reproductive Tract Histology; Asian J Androl sperm morphology review (PMC3739393); https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_-_Male_Reproductive_Tract_Histology) */
   TAIL: [48, 0.5, 0.2] as [number, number, number],
 };
 

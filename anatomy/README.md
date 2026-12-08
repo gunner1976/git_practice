@@ -462,11 +462,11 @@ papilla and back.
 | Afferent and efferent arterioles | 22 µm and 16 µm | 21.5 ± 1.2 µm and 15.9 ± 1.2 µm in human kidney | measured ([PMC6293306](https://pmc.ncbi.nlm.nih.gov/articles/PMC6293306)) |
 | Renal corpuscle | 200 µm | about 200 µm | reference ([Lumen Learning, Gross Anatomy of the Kidney](https://courses.lumenlearning.com/atd-herkimer-biologyofaging/?p=3555)) |
 | Proximal convoluted tubule | 14 mm long, 55 µm across | about 14 mm; 50-60 µm outer diameter. Model papers give 6 mm and lumens of 21-37 µm | reference; the sources found disagree ([PMC6405173](https://pmc.ncbi.nlm.nih.gov/articles/PMC6405173/table/pcbi.1006108.t001), [PMC3553339](https://pmc.ncbi.nlm.nih.gov/articles/PMC3553339/table/T3)) |
-| Thin limbs, thick ascending limb | 18 µm, 30 µm | 12-20 µm, about 30 µm | reference |
+| Thin limbs, thick ascending limb | 15 µm, 30 µm | about 15 µm, about 30 µm | measured (Elsevier Complete Anatomy, after Kerr 2007) |
 | Distal convoluted tubule | 5 mm long, 40 µm across | about 5 mm; 30-50 µm | reference |
 | Collecting duct | 40 µm widening to 200 µm at the papilla | 40 µm to 200 µm | reference |
 | Capillaries | 8 µm | 8-10 µm | reference |
-| Depth of the medulla | 16 mm | 15-20 mm | reference |
+| Depth of the medulla | 16 mm | the pyramids of the scanned kidneys here are 13-36 mm along their axes (median 23); an ultrasound review implies 8-10 mm ([PMC4808817](https://pmc.ncbi.nlm.nih.gov/articles/PMC4808817)). The two do not agree | measured, with that disagreement |
 
 Simplified, and said so in the app: the convolutions are generated (a tube of the stated length wandering in a
 ball, keeping clear of itself), not traced from a real tubule; the wall cells, the podocytes and the filtration

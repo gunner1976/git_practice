@@ -8,17 +8,19 @@ import { blob, rng, merge, V, tube, stick, coil as coilIn, type MicroPart, type 
 const K = {
   /** metres of the scene per micrometre: 80 times life size */
   U: 8e-5,
-  /** epidermis of thin skin, and its layers from the surface down: corneum, granulosum, spinosum, basale. reference: about 0.1 mm in all */
+  /** epidermis of thin skin, and its layers from the surface down: corneum, granulosum, spinosum, basale. measured: stratum corneum 18.3 um (forearm), 11.0 um (shoulder), 14.9 um (buttock); cellular epidermis 56.6, 70.3 and 81.5 um; basal layer 15 um in an epidermis of 72 um (Sandby-Moller et al. 2003, Acta Derm Venereol, PubMed 14690333 (search snippet); Burgher et al. 2011, human skin explants (PMC3116716); https://pmc.ncbi.nlm.nih.gov/articles/PMC3116716/). Burgher table read in full text; Sandby-Moller figures seen in a search snippet of https://pubmed.ncbi.nlm.nih.gov/14690333/  */
   STRATA: [20, 10, 55, 15] as [number, number, number, number],
-  /** dermis; the fat under it (as much of it as is drawn). reference: 1-2 mm; from a millimetre to centimetres */
+  /** dermis; the fat under it (as much of it as is drawn). measured: dermis 1.68-2.09 mm in adults (thigh, abdomen); subcutis 9.3-22.0 mm (Derraik et al. 2014, PLoS One (PMC3897752), ultrasound in adults with diabetes; https://pmc.ncbi.nlm.nih.gov/articles/PMC3897752). A SEER training page (snippet) gives dermis 1.5-4 mm */
   DERMIS: 1500, FAT: 1300,
-  /** hair shaft and follicle. reference: hair about 70 um; follicle 0.2 mm wide, its bulb 3-4 mm down */
+  /** hair shaft and follicle. measured: scalp hair diameter 72.02 um (men) and 71.15 um (women) (Kalmoni et al. 2019, Int J Trichology (PMC6385518), Ghanaian subjects; https://pmc.ncbi.nlm.nih.gov/articles/PMC6385518). Only HAIR was properly checked; BioNumbers 114258 gives 60-80 um (snippet). FOLLICLE 200 is not confirmed: the one figure found is 294 +/- 33 um for normal scalp follicles in a small multiphoton study (4 subjects; PMC6428213 table 1, search snippet only), which would make 200 about 30% low. Bulb depth of 3-4 mm was not found */
   HAIR: 70, FOLLICLE: 200,
-  /** eccrine sweat gland: coil across, and its duct. reference: coil 0.4 mm, duct 40 um */
-  SWEAT: [400, 40] as [number, number],
-  /** Meissner corpuscle; Pacinian corpuscle. reference: about 100 by 50 um; about 1 mm long */
+  /** eccrine sweat gland: its coil, the secretory tubule the coil is wound from, and the length of that tubule. measured: tubule about 40 um across and 3.5 mm long (Taylor and Machado-Moreira 2013, Extrem Physiol Med; https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/); the coil 500-700 um across is from Wikipedia only (an uncited table) */
+  SWEAT: [550, 40, 3500] as [number, number, number],
+  /** the duct from the coil to the pore. reference: narrower than the secretory tubule; no measurement found */
+  SWEAT_DUCT: 25,
+  /** Meissner corpuscle; Pacinian corpuscle. measured: Meissner 80-150 um long and 20-40 um in diameter; finger corpuscles 108 +/- 24 by 64 +/- 9 um, toes 87 by 34 um; Pacinian about 1 mm, reaching up to 3-4 mm in adult hands (StatPearls: Meissner corpuscle (NBK518980, search snippet); Transl Res Anat 2023 finger and toe study (snippet); BioNumbers 112606 citing Zimmerman et al. 2014, Science; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112606). Only the BioNumbers page was opened; NCBI Bookshelf, DOAJ and Radiopaedia were blocked, so the Meissner figures and the 1 mm Pacinian length (Radiopaedia) come from search snippets. Pacinian length 1000 is supported; its width of 600 was not found for humans (macaque hand: 88-1240 um wide, PMC1259863 snippet) */
   MEISSNER: [100, 50] as [number, number], PACINIAN: [1000, 600] as [number, number],
-  /** a fat cell. reference: 50-150 um */
+  /** a fat cell. measured: adipocyte diameter from 20 um to several hundred um; mean 75-80 um in lean people, about 120 um in severe obesity (Li, Spalding et al. 2022, The regulation of adipocyte growth in white adipose tissue, Front Cell Dev Biol (PMC9723158); https://pmc.ncbi.nlm.nih.gov/articles/PMC9723158) */
   ADIPOCYTE: 100,
 };
 
@@ -38,9 +40,9 @@ function skin() {
   for (let k = 0; k < 7; k++) seb.push(blob(85, 95, 80, at40.x + 150 + (rand() - 0.5) * 150, at40.y - 60 + (rand() - 0.5) * 160, at40.z + (rand() - 0.5) * 120, 9));
   const arrector = stick(base.clone().lerp(mouth, 0.42).add(V(-70, 0, 0)), V(fx - 1050, yD - 120, 420), 22, 8, true, 55);
   // an eccrine sweat gland: a coil at the bottom of the dermis and a duct winding up to a pore
-  const sx = 520, coilC = V(sx, yF + 120, 380), cpts = coil(coilC.clone().add(V(0, 150, 0)), coilC, 190, 5200, coilC.clone().add(V(0, 195, 0)), 60, 30);
-  const duct: THREE.Vector3[] = []; for (let k = 0; k <= 40; k++) { const t = k / 40, y = coilC.y + 195 + t * (0 - coilC.y - 195), wig = y > yD ? 16 : 26; duct.push(V(sx + Math.sin(t * 34) * wig, y, 380 + Math.cos(t * 34) * wig)); }
-  const sweat = merge([tube(cpts, 24, 6, 1), tube(duct, K.SWEAT[1] / 2, 6, 2)]);
+  const sx = 520, coilC = V(sx, yF + 120, 380), cr = K.SWEAT[0] / 2 - K.SWEAT[1] / 2, cpts = coil(coilC.clone().add(V(0, cr * 0.8, 0)), coilC, cr, K.SWEAT[2], coilC.clone().add(V(0, cr + 5, 0)), 60, 30);
+  const duct: THREE.Vector3[] = []; for (let k = 0; k <= 40; k++) { const t = k / 40, y = coilC.y + cr + 5 + t * (0 - coilC.y - cr - 5), wig = y > yD ? 16 : 26; duct.push(V(sx + Math.sin(t * 34) * wig, y, 380 + Math.cos(t * 34) * wig)); }
+  const sweat = merge([tube(cpts, K.SWEAT[1] / 2, 6, 1), tube(duct, K.SWEAT_DUCT / 2, 6, 2)]);
   // blood: a deep and a superficial plexus, joined, with loops up into the top of the dermis
   const ves: THREE.BufferGeometry[] = [];
   for (const [y, r, z] of [[yF + 40, 26, 250], [yD - 230, 14, 300]] as [number, number, number][]) { ves.push(tube([V(-Wd / 2, y, z), V(-600, y + 20, z + 40), V(300, y - 20, z - 30), V(Wd / 2, y, z)], r, 8, 6), tube([V(-Wd / 2, y - 40, z + 420), V(-200, y - 30, z + 380), V(700, y - 50, z + 440), V(Wd / 2, y - 40, z + 400)], r * 1.2, 8, 6)); }
@@ -99,7 +101,7 @@ function skin() {
     { id: 'micro-sk-arrector', name: 'Arrector pili muscle', kind: 'smooth muscle', cls: 'muscle', color: [0.55, 0.18, 0.18], geometry: fin(arrector), label: at(base.clone().lerp(mouth, 0.42).add(V(-400, 300, 30))),
       clue: 'A small band from the root of the hair up to the underside of the surface layer. Sympathetic nerves make it contract: the hair stands up and the skin dimples.',
       description: 'A bundle of smooth muscle from the follicle to the top of the dermis. When sympathetic nerves fire (cold, fear) it pulls the hair upright and dimples the skin: goose bumps.' },
-    { id: 'micro-sk-sweat', name: 'Sweat gland', kind: `coil ${K.SWEAT[0] / 1000} mm, duct ${um(K.SWEAT[1])}`, cls: 'gland', color: [0.4, 0.6, 0.75], geometry: fin(sweat), label: at(coilC.clone().add(V(0, 0, 200))),
+    { id: 'micro-sk-sweat', name: 'Sweat gland', kind: `coil ${K.SWEAT[0] / 1000} mm, tubule ${um(K.SWEAT[1])}`, cls: 'gland', color: [0.4, 0.6, 0.75], geometry: fin(sweat), label: at(coilC.clone().add(V(0, 0, 200))),
       clue: 'A coiled tube deep in the skin with a duct to a pore at the surface. What it secretes cools the body as it evaporates.',
       description: 'An eccrine gland: a coiled tube in the deep dermis whose duct opens at a pore. Sweat is water with salt; its evaporation takes heat from the skin, the body\'s main way of losing heat when it is hot or working. Sympathetic nerves drive it, unusually with acetylcholine. (Apocrine glands, in the armpit and groin, open into hair follicles instead.)' },
     { id: 'micro-sk-vessels', name: 'Blood vessels', kind: 'two plexuses and capillary loops', cls: 'artery', color: [0.75, 0.12, 0.1], geometry: fin(merge([...ves, ...loops])), label: at(V(300, yD - 250, 270 + 14)),

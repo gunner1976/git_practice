@@ -9,21 +9,21 @@ import { along, rod, blob, rng, merge, V, tube, run, coil as coilIn, type MicroP
 const N = {
   /** metres of the scene per micrometre: 80 times life size */
   U: 8e-5,
-  /** renal corpuscle, across. reference: about 200 um */
+  /** renal corpuscle, across. measured: average diameter of 200 um; glomeruli 110-276 um, mean 201 +/- 28 um (Histology Guide, slide MH-141b kidney; President et al. 2026, Phys Med Biol (PMC13794312) citing Samuel et al. 2007; https://www.histologyguide.com/slideview/MH-141b-kidney/16-slide-1.html?page=4). 2021, snippet) reported a lower mean of about 131 um in sections */
   CORPUSCLE: 200,
   /** arterioles. measured: afferent 21.5 um, efferent 15.9 um in human kidney (PMC6293306) */
   AFFERENT: 22, EFFERENT: 16,
-  /** glomerular and peritubular capillaries. reference: 8-10 um */
+  /** glomerular and peritubular capillaries. measured: capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels). No measurement specific to human glomerular or peritubular capillaries was found; a human glomerulus study (PMC6293306, snippet) gives first-order efferent vessels of 9.9 +/- 0.4 um */
   CAPILLARY: 8,
-  /** proximal tubule: length of its convoluted part, and diameter. reference: about 14 mm and 50-60 um */
+  /** proximal tubule: length of its convoluted part, and diameter. measured: approximately 14 mm in length and 60 um in diameter (Elsevier Complete Anatomy: Proximal Convoluted Tubule (citing Martini, Nath and Bartholomew 2017); https://www.elsevier.com/resources/anatomy/kidney-lobe/nephron/proximal-convoluted-tubule/15329) */
   PCT: [14000, 55] as [number, number],
-  /** thin limbs of the loop, and the thick ascending limb. reference: 12-20 um and about 30 um */
-  THIN: 18, THICK: 30,
-  /** distal convoluted tubule: length and diameter. reference: about 5 mm and 30-50 um */
+  /** thin limbs of the loop, and the thick ascending limb. measured: thin limb approximately 15 um in diameter; thick ascending limb approximately 30 um (Elsevier Complete Anatomy: Ascending Limb of Nephron Loop (citing Kerr 2007, Atlas of Functional Histology); https://www.elsevier.com/resources/anatomy/kidney-lobe/nephron/ascending-limb-of-nephron-loop/15817) */
+  THIN: 15, THICK: 30,
+  /** distal convoluted tubule: length and diameter. measured: diameter approximately 30-50 um; length approximately 5 mm (Elsevier Complete Anatomy: Distal Convoluted Tubule (citing Kerr 2007) for diameter; SAJAA refresher course article for length (search snippet); https://www.elsevier.com/resources/anatomy/kidney-lobe/nephron/distal-convoluted-tubule/15791). Length (The DCT is approximately 5 mm long) was seen only in a search snippet of https://www.sajaa.co.za/index.php/sajaa/article/view/2559/2856 ; the page itself did not open to the article */
   DCT: [5000, 40] as [number, number],
-  /** collecting duct: where it starts in the cortex, and at the papilla. reference: 40 um widening to 200 um */
+  /** collecting duct: where it starts in the cortex, and at the papilla. measured: ducts in the papillary collecting system vary from 40 to 200 um in diameter (Histology lecture slides hosted on Scribd (K2 HISTO), search snippet only: weak source; https://www.scribd.com/presentation/376556616/K2-HISTO). Weak, last-resort source: lecture slides, seen only in a search snippet, not opened */
   DUCT: [40, 200] as [number, number],
-  /** from this corpuscle (of a nephron beside the medulla) down to the medulla, and the depth of the medulla to the papilla. reference: a medulla 15-20 mm deep */
+  /** from this corpuscle (of a nephron beside the medulla) down to the medulla, and the depth of the medulla to the papilla. measured: the pyramids of the scanned kidneys in this model (Visible Human Male) are 13-36 mm along their axes, median 23 mm; an ultrasound review gives a parenchyma of 15-20 mm with a cortex of 7-10 mm, which would leave 8-10 mm (Hansen et al. 2015; https://pmc.ncbi.nlm.nih.gov/articles/PMC4808817). The two do not agree; 16 mm lies between */
   TO_MEDULLA: 1000, MEDULLA: 16000,
 };
 

@@ -8,13 +8,13 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const T = {
   /** metres of the scene per micrometre: 1600 times life size */
   U: 1.6e-3,
-  /** the tubule, across. reference: 150-250 um */
+  /** the tubule, across. measured: mean diameter of a seminiferous tubule about 180 um (Holstein, Schulze and Davidoff 2003, Reprod Biol Endocrinol 1:107 (PMC293421); https://pmc.ncbi.nlm.nih.gov/articles/PMC293421/) */
   TUBULE: 200,
-  /** cells, across: spermatogonium, primary spermatocyte, round spermatid, Leydig cell. reference: 12, 16, 8, 15-20 um */
-  GONIUM: 12, CYTE: 16, TID: 8, LEYDIG: 16,
-  /** sperm: head and tail. reference: head about 5 um, whole cell 55-60 um */
+  /** cells, across: spermatogonium, primary spermatocyte, round spermatid, Leydig cell. reference: about 12, 16 and 15-20 um, for which no measurement was found; round spermatids are about 10 um (UNSW Embryology; https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_-_Male_Reproductive_Tract_Histology) */
+  GONIUM: 12, CYTE: 16, TID: 10, LEYDIG: 16,
+  /** sperm: head and tail. measured: head 4-5 um; spermatozoon 60 um long; tail = middle piece about 5 + principal piece about 45 + end piece 5 um (Holstein et al. 2003 (PMC293421); UNSW Embryology BGDA Practical, Male Reproductive Tract Histology; https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_-_Male_Reproductive_Tract_Histology) */
   SPERM: [5, 50] as [number, number],
-  /** capillary. reference */
+  /** capillary. measured: capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 9,
 };
 

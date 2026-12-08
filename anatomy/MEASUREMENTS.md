@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: checked against the source named (52 sizes)
-- **reference**: the usual value of textbooks, not checked against a source (94 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (32)
+- **measured**: checked against the source named (94 sizes)
+- **reference**: the usual value of textbooks, not checked against a source (56 sizes)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (33)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere and cell membrane are in nanometres; the lymph node and spinal cord in millimetres).
 
@@ -29,9 +29,9 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per nanometre: 12 million times life size | `U: 0.012` |  | choice |
-| thickness of the bilayer, head to head | `THICK: 4.6` | phosphate-to-phosphate 42.5 A apical plasma membrane, 35.6 A basolateral, 37.5 A ER; pure POPC head-to-head 3.70 nm; textbook about 4 nm with 3 nm hydrophobic (Mitra et al. 2004 PNAS 101:4083 (PMC384699); Grote and Lyubartsev 2020 J Phys Chem B Table 4 (PMC7584372); Cell Biology by the Numbers; https://pmc.ncbi.nlm.nih.gov/articles/PMC384699). Borderline, at the top of the range. Animal: rat hepatocyte membranes (Mitra, snippet only) | measured |
+| thickness of the bilayer, head to head | `THICK: 4.2` | phosphate-to-phosphate 42.5 A apical plasma membrane, 35.6 A basolateral, 37.5 A ER; pure POPC head-to-head 3.70 nm; textbook about 4 nm with 3 nm hydrophobic (Mitra et al. 2004 PNAS 101:4083 (PMC384699); Grote and Lyubartsev 2020 J Phys Chem B Table 4 (PMC7584372); Cell Biology by the Numbers; https://pmc.ncbi.nlm.nih.gov/articles/PMC384699). Borderline, at the top of the range. Animal: rat hepatocyte membranes (Mitra, snippet only) | measured |
 | area of membrane taken by one lipid | `AREA: 0.65` | area per lipid POPC 0.643 nm2 at 303 K, DPPC 0.631 nm2 at 323 K, DMPC 0.599 nm2 (experiment) (Grote and Lyubartsev 2020 J Phys Chem B (PMC7584372), experimental column after Kucerka et al; https://pmc.ncbi.nlm.nih.gov/articles/PMC7584372/) | measured |
-| share of the lipid molecules that are cholesterol | `CHOLESTEROL: 0.25` | 20-50% in a plasma membrane | reference |
+| share of the lipid molecules that are cholesterol | `CHOLESTEROL: 0.33` | about 30-40% of the lipids of a plasma membrane (BioNumbers 113404, after Lange et al. 1989, cultured human fibroblasts; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=113404) | measured |
 | concentrations in mmol per litre: outside and inside | `NA: [145, 12], K: [4, 140]` | Na+ 145 mM outside, 12 mM inside; K+ 4 mM outside, 155 mM inside (OpenStax Biology 2e, Table 35.1 Ion Concentration Inside and Outside Neurons; https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate). K inside is 155 in OpenStax against 140 in the model (10% apart; 140 is the figure in other texts, seen as snippets) | measured |
 | ionic radii | `ION: [0.1, 0.14]` | K+ 1.33 A, Na+ 0.95 A (Pauling-type radii); alternatively K+ 138 pm, Na+ 102 pm (Stony Brook Neurotext: Ion Channel Permeation and Selectivity; MIT OCW 5.111 lecture notes; https://neurotext.library.stonybrook.edu/C4/C4_3/C4_3.html). Seen in search-result snippets, pages not opened | measured |
 | how many times too large the ions are drawn | `ION_DRAWN: 2.5` |  | choice |
@@ -48,7 +48,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | axon, and the outside of its myelin | `AXON: 6, FIBRE: 10` | optimal g-ratio (axon/fibre) 0.6, matches some peripheral fibres; large human ventral-root motor axons are over 7 um (Chomiak and Hu 2009 PLoS One (PMC2771903), after Rushton 1951; https://pmc.ncbi.nlm.nih.gov/articles/PMC2771903/). Absolute sizes only loosely checked: a human post-mortem study classes ventral-root fibres over 7 um as motor (snippet); the human alpha-fibre peak diameter (Kawamura 1977 part I) could not be read | measured |
 | internode: the stretch of myelin made by one Schwann cell | `INTERNODE: 1000` | about 100 times the outer diameter of the fibre (Nat Commun 2015, 10.1038/ncomms9073) | measured |
 | node of Ranvier, the bare gap | `NODE: 1.2` | 1-1.5 um (eLife 2017;6:e23329, in rat) | measured |
-| a dendrite where it leaves the cell body, and how far the dendrites reach | `DENDRITE: 5, REACH: 380` | about 5 um; a few hundred um | reference |
+| a dendrite where it leaves the cell body | `DENDRITE: 8` | 8 um in a spinal alpha-motoneuron (SynapseWeb table after Fiala and Harris 1999; https://synapseweb.clm.utexas.edu/tutorials/morphology-dendrites/some-typical-dimensions-dendrites-few-types-neurons). Animal: cat; no human figure found | measured |
+| how far the dendrites are drawn. They are cut short: in the same cell they extend about 1,100 um | `REACH: 380` |  | choice |
 | axon terminal (bouton) | `BOUTON: 2` | cortical boutons average major diameter 1.1 um; C-boutons on alpha-motoneurons 3-6 um in human (3-8 um cat) (Bunce et al. 2011 Neuroimage (PMC3500621, snippet); Deardorff et al. 2014 Front Neural Circuits (PMC4167003); https://pmc.ncbi.nlm.nih.gov/articles/PMC4167003/). 2 um lies between ordinary boutons (about 1 um, rhesus monkey cortex, snippet only) and the large C-boutons on human motoneurons (3-6 um, full text read, citing Pullen 1992) | measured |
 
 ## Synapse
@@ -67,21 +68,23 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
-| metres of the scene per millimetre: 15 times life size | `U: 0.015` |  | choice |
-| the cord, side to side and front to back | `CORD: [13, 9]` | C5: transverse 13.3 +/- 2.2 mm, anteroposterior 7.4 +/- 1.6 mm; T8: 8.3 by 6.3 mm; MRI at C4 14 by 8.7 mm (Frostell et al. 2016 Front Neurol (PMC5179522); Sherman et al. 1990 AJNR; https://pmc.ncbi.nlm.nih.gov/articles/PMC5179522/). Front to back 9 is at the upper edge: pooled estimate 7.4 mm (+/- 2 SD 1.6), single MRI series 8.7 mm (snippet) | measured |
-| dorsal root ganglion: long and across | `DRG: [4.5, 3]` | L1 ganglion 4.35 +/- 0.89 mm long, 3.38 +/- 0.77 mm wide; L5 11.58 by 6.40 mm (AJNR Am J Neuroradiol 2006;27:2098, Table 2 Dimensions of DRGs (PMC7977207); https://pmc.ncbi.nlm.nih.gov/articles/PMC7977207/table/T2/) | measured |
-| roots, and the spinal nerve they form | `ROOT: 1.1, NERVE: 2` | 1-2 mm and 2-3 mm | reference |
+| metres of the scene per millimetre: 12 times life size | `U: 0.012` |  | choice |
+| the cord, side to side and front to back | `CORD: [13, 8]` | C5: transverse 13.3 +/- 2.2 mm, anteroposterior 7.4 +/- 1.6 mm; T8: 8.3 by 6.3 mm; MRI at C4 14 by 8.7 mm (Frostell et al. 2016 Front Neurol (PMC5179522); Sherman et al. 1990 AJNR; https://pmc.ncbi.nlm.nih.gov/articles/PMC5179522/). Front to back 9 is at the upper edge: pooled estimate 7.4 mm (+/- 2 SD 1.6), single MRI series 8.7 mm (snippet) | measured |
+| dorsal root ganglion: long and across | `DRG: [7, 5.5]` | no measurement in the neck was found; in the lower back they grow from 4.4 by 3.4 mm (L1) to 11.6 by 6.4 mm (L5) (AJNR Am J Neuroradiol 2006;27:2098; https://pmc.ncbi.nlm.nih.gov/articles/PMC7977208/) | reference |
+| the roots, across: dorsal and ventral | `DROOT: 4.6, VROOT: 2.5` | dorsal root 4.61 +/- 0.87 mm at C7, ventral root 2.50 +/- 0.55 mm at C5 (Liu et al. 2015 J Spinal Cord Med 38:532; https://pmc.ncbi.nlm.nih.gov/articles/PMC4612209/) | measured |
+| the spinal nerve they form | `NERVE: 3.5` | cervical nerve roots 2.4-3.5 mm across by ultrasound in 100 healthy adults (Kido et al. 2019 Data Brief; https://pmc.ncbi.nlm.nih.gov/articles/PMC6864130/) | measured |
 | length of cord drawn | `LEN: 8` |  | choice |
 
 ## Retina
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
-| metres of the scene per micrometre: 2000 times life size | `U: 2e-3` |  | choice |
+| metres of the scene per micrometre: 1600 times life size | `U: 1.6e-3` |  | choice |
 | pigment epithelium: height and width of a cell | `RPE: [12, 14]` | RPE cell row-to-row spacing 13.8 +/- 1.1 um at 3 deg and 13.7 +/- 0.7 um at 7 deg; histologic RPE thickness in macula 10.3 +/- 2.8 um (Liu, Kocaoglu et al. 2016 Invest Ophthalmol Vis Sci (PMC4970801); https://pmc.ncbi.nlm.nih.gov/articles/PMC4970801/) | measured |
 | rod outer segment: length and width | `ROD_OS: [25, 2]` | human rod outer segment diameter 2 um, length 25 um (BioNumbers 109779 (Rodieck 1998, The First Steps in Seeing, p.545); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109779) | measured |
 | cone outer segment (shorter and tapered) and the width of its inner segment | `CONE: [13, 6]` | primate cone outer segment length 13 um, diameter 3 um at base tapering to 1 um at tip (Pflugers Arch 2007;454:805, Table 2 Physical dimensions of the outer segment (PMC2877390); https://pmc.ncbi.nlm.nih.gov/articles/PMC2877390/table/T2/). The inner-segment width of 6 um was NOT found directly: the nearest figure is a minimum cone-to-cone spacing of 6-8 um in peripheral human retina (snippet) | measured |
-| inner segments; then the layers above: outer nuclear, outer plexiform, inner nuclear, inner plexiform,  ganglion cells, nerve fibres | `IS: 30, ONL: 45, OPL: 20, INL: 40, IPL: 40, GCL: 25, NFL: 15` | about 250 um in all near the macula, thinner at the edge | reference |
+| inner segments | `IS: 30` | about 30 um | reference |
+| the layers above: outer nuclear, outer plexiform, inner nuclear, inner plexiform, ganglion cells, nerve fibres | `ONL: 71, OPL: 30, INL: 40, IPL: 40, GCL: 49, NFL: 23` | beside the fovea 71, 30, 40, 40, 49 and 23 um, the whole retina 335 um; further out 294 um (Beijing Eye Study, BMC Ophthalmol 2020;20:49, Table 2, 384 eyes by OCT; https://pmc.ncbi.nlm.nih.gov/articles/PMC7017623/) | measured |
 | a ganglion cell body | `GANGLION: 16` | parasol retinal ganglion cell soma 16.5 um (BioNumbers 112285 (Dacey and Petersen 1992); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112285). One cell type only; midget cell soma size not found | measured |
 | rods to each cone, over the whole retina | `RODS_PER_CONE: 20` | mean 92 million rods (77.9-107.3) and 4.6 million cones (4.08-5.29), ratio 20 to 1 (Curcio et al. 1990 J Comp Neurol 292:497 (PubMed 2324310); https://pubmed.ncbi.nlm.nih.gov/2324310/). Seen in search-result snippets of the abstract | measured |
 
@@ -90,11 +93,11 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 1000 times life size | `U: 1e-3` |  | choice |
-| basilar membrane: width and thickness | `BM: [300, 5]` | about 100 um wide at the base of the cochlea to 500 um at the apex | reference |
-| height of the organ, basilar membrane to the tops of the hair cells | `HEIGHT: 55` |  | reference |
+| basilar membrane: width and thickness | `BM: [300, 12]` | 126 um wide at the base of the cochlea to 418 um at the apex; its fibrous layer is about 1 um thick, and with the layer of cells that covers it underneath 12-25 um, drawn here as one (Liu et al. 2015 Cell Tissue Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC4412841/) | measured |
+| height of the organ, basilar membrane to the tops of the hair cells | `HEIGHT: 55` | no human figure found; in the guinea pig the pillar cells that span it are 55-75 um | reference |
 | inner hair cell: length and width | `IHC: [34, 10]` | average inner hair cell length 34.0 um (SD 4.4, n = 31), no systematic change along the cochlea (PLoS One 2012;7:e49338, Structure and Mechanics of Supporting Cells in the Guinea Pig Organ of Corti (PMC3492263); https://pmc.ncbi.nlm.nih.gov/articles/PMC3492263/). Animal: guinea pig. Width 10 not found in any source. A physics review gives about 30 um for inner hair cells (snippet) | measured |
 | outer hair cell | `OHC: [30, 7]` | human outer hair cells 25 um at the base (20 kHz place) to 70 um at the apex; diameter constant at 7 um (Pujol et al., Journey into the World of Hearing (cochlea.eu): Outer hair cells; https://www.cochlea.eu/en/hair-cells/outer-hair-cells-ohcs) | measured |
-| tallest stereocilia | `CILIA: 6` | 2-6 um | reference |
+| tallest stereocilia | `CILIA: 5` | about 3-5 um, taller towards the apex of the cochlea | reference |
 | hair cells along the cochlea: one every | `EVERY: 10` | 3000-3500 inner hair cells in a human cochlea; basilar membrane about 34-35 mm long (about one inner hair cell per 10 um) (Pujol et al., Journey into the World of Hearing (cochlea.eu): Inner hair cells; https://www.cochlea.eu/en/hair-cells/inner-hair-cells-ihcs). Cell count read on the page; membrane length from Britannica and Springer snippets | measured |
 
 ## Skeletal muscle fibre
@@ -105,7 +108,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | fibre diameter | `FIBRE: 24` | skeletal muscle fibres up to 100 um in diameter and up to 30 cm long (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle) | measured |
 | myofibril diameter | `FIBRIL: 1.2` | myofibrils approximately 1.2 um in diameter (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle) | measured |
 | sarcomere at rest, and its A band (the length of the thick filaments) | `SL: 2.5, A: 1.65` | thick filaments 1.65 um (PMC5034364); sarcomere 2.0-2.5 um is the usual range | measured |
-| T tubule and the tubes of the sarcoplasmic reticulum | `TT: 0.12, SR: 0.06` | about 0.1 um and 0.05 um; in skeletal muscle the T tubules lie where A and I bands meet, two to a sarcomere | reference |
+| T tubule, across; in skeletal muscle they lie where A and I bands meet, two to a sarcomere | `TT: 0.09` | mean 86 nm (rat), 91 nm (toad), 96 nm (zebrafish) (Hall et al. 2020 Nat Commun; https://pmc.ncbi.nlm.nih.gov/articles/PMC7381618/). Animals: no human figure found | measured |
+| tubes of the sarcoplasmic reticulum | `SR: 0.06` | about 0.05 um | reference |
 | nucleus: length and width | `NUCLEUS: [10, 3]` | myonuclear length 11-25 um, elongated, lying just under the sarcolemma; over 100 myonuclei per mm of human fibre (Van der Meer et al., review Is the myonuclear domain size fixed (MMU e-space); https://e-space.mmu.ac.uk/595925/2/nucleardomainreview.pdf). Weak: seen in a search-result snippet; species of the 11-25 um range not stated (the review's own measurements are rat). Width 3 was not found | measured |
 | mitochondrion | `MITO: [1.0, 0.5]` | intermyofibrillar mitochondria cross-sectional size 0.27 +/- 0.20 um2; mainly in the I band on each side of the Z line (J Appl Physiol 2013, Mitochondrial morphology, topology and membrane interactions in skeletal muscle (PMC3544498); https://pmc.ncbi.nlm.nih.gov/articles/PMC3544498/). Animal: mouse soleus. Paired position beside the Z line is confirmed by human and mouse EM figure legends (snippets) | measured |
 | capillary | `CAP: 6` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, 20.1 Structure and Function of Blood Vessels; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
@@ -232,93 +236,94 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | an islet cell | `CELL: 10` | about 10 um | reference |
 | shares of the islet's cells | `SHARE: [0.6, 0.3, 0.1]` | beta about 60 %, alpha about 30 %, delta under 10 % (in man they are intermingled) | reference |
 | acinus, across, and its cells | `ACINUS: 40` | about 40 um; cells about 15 um | reference |
-| capillary | `CAP: 8` | 8 um | reference |
+| capillary | `CAP: 8` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
 ## Adrenal gland: cortex and medulla
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 260 times life size | `U: 2.6e-4` |  | choice |
-| thickness of each layer | `CAPSULE: 100, GLOM: 150, FASC: 800, RETIC: 200, MEDULLA: 600` | the cortex is 1-2 mm, of which the glomerulosa is about 15%, the fasciculata 75-80%, the reticularis 5-10% | reference |
+| thickness of each layer | `CAPSULE: 100, GLOM: 150, FASC: 800, RETIC: 200, MEDULLA: 600` | cortex 1 mm (0.7-1.3 mm); zones about 15% glomerulosa, 75% fasciculata, 10% reticularis (monkey) (WebPathology adrenal histology (cortex, human, search snippet); UNSW Embryology: Adrenal histology 002 (zones, monkey); https://embryology.med.unsw.edu.au/embryology/index.php/File:Adrenal_histology_002.jpg). Cortex thickness figure is human but seen only in a search snippet of https://webpathology.com/images/endocrine/adrenal/adrenal-histology/41608 (page returned 403); another snippet (Springer atlas) gave about 2 mm. Zone percentages on the page I opened are for monkey; a human autopsy study (Bangladesh, IMSEAR, snippet only, host unreachable) gave 14% / 78% / 7.5%, while another snippet put the reticularis at 27-37% of cortical width in men. CAPSULE 100 and MEDULLA 600 were not covered by any source | measured |
 | a cord of the fasciculata (one or two cells), and a sinusoid between cords | `CORD: 34, SINUS: 10` |  | reference |
-| the central vein | `VEIN: 90` |  | reference |
+| a vein of the medulla, on its way to the central vein | `VEIN: 90` | no measurement found; the central vein itself is 1.7 mm across where it leaves the gland (Matsuura et al., CT; https://www.ctisus.com/learning/journalclub/233137), too wide for this view | reference |
 
 ## Thyroid follicles
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 700 times life size | `U: 7e-4` |  | choice |
-| follicles, across: smallest and largest drawn | `FOLLICLE: [140, 250]` | 50-500 um | reference |
+| follicles, across: smallest and largest drawn | `FOLLICLE: [140, 250]` | 0.05 to 0.5 mm in diameter (Anatomy Atlases, Atlas of Microscopic Anatomy, Plate 15.285 Thyroid Gland (human, H and E); https://www.anatomyatlases.org/MicroscopicAnatomy/Section15/Plate15285.shtml). Pathology Outlines gives the same 50-500 microns (snippet); a Charles University text gives a narrower 50-200 um | measured |
 | a follicular cell, and a parafollicular (C) cell | `CELL: 13, C_CELL: 18` | 10-15 um; C cells are larger and paler | reference |
-| capillary | `CAP: 8` |  | reference |
+| capillary | `CAP: 8` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
 ## Nephron
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 80 times life size | `U: 8e-5` |  | choice |
-| renal corpuscle, across | `CORPUSCLE: 200` | about 200 um | reference |
+| renal corpuscle, across | `CORPUSCLE: 200` | average diameter of 200 um; glomeruli 110-276 um, mean 201 +/- 28 um (Histology Guide, slide MH-141b kidney; President et al. 2026, Phys Med Biol (PMC13794312) citing Samuel et al. 2007; https://www.histologyguide.com/slideview/MH-141b-kidney/16-slide-1.html?page=4). 2021, snippet) reported a lower mean of about 131 um in sections | measured |
 | arterioles | `AFFERENT: 22, EFFERENT: 16` | afferent 21.5 um, efferent 15.9 um in human kidney (PMC6293306) | measured |
-| glomerular and peritubular capillaries | `CAPILLARY: 8` | 8-10 um | reference |
-| proximal tubule: length of its convoluted part, and diameter | `PCT: [14000, 55]` | about 14 mm and 50-60 um | reference |
-| thin limbs of the loop, and the thick ascending limb | `THIN: 18, THICK: 30` | 12-20 um and about 30 um | reference |
-| distal convoluted tubule: length and diameter | `DCT: [5000, 40]` | about 5 mm and 30-50 um | reference |
-| collecting duct: where it starts in the cortex, and at the papilla | `DUCT: [40, 200]` | 40 um widening to 200 um | reference |
-| from this corpuscle (of a nephron beside the medulla) down to the medulla, and the depth of the medulla to the papilla | `TO_MEDULLA: 1000, MEDULLA: 16000` | a medulla 15-20 mm deep | reference |
+| glomerular and peritubular capillaries | `CAPILLARY: 8` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels). No measurement specific to human glomerular or peritubular capillaries was found; a human glomerulus study (PMC6293306, snippet) gives first-order efferent vessels of 9.9 +/- 0.4 um | measured |
+| proximal tubule: length of its convoluted part, and diameter | `PCT: [14000, 55]` | approximately 14 mm in length and 60 um in diameter (Elsevier Complete Anatomy: Proximal Convoluted Tubule (citing Martini, Nath and Bartholomew 2017); https://www.elsevier.com/resources/anatomy/kidney-lobe/nephron/proximal-convoluted-tubule/15329) | measured |
+| thin limbs of the loop, and the thick ascending limb | `THIN: 15, THICK: 30` | thin limb approximately 15 um in diameter; thick ascending limb approximately 30 um (Elsevier Complete Anatomy: Ascending Limb of Nephron Loop (citing Kerr 2007, Atlas of Functional Histology); https://www.elsevier.com/resources/anatomy/kidney-lobe/nephron/ascending-limb-of-nephron-loop/15817) | measured |
+| distal convoluted tubule: length and diameter | `DCT: [5000, 40]` | diameter approximately 30-50 um; length approximately 5 mm (Elsevier Complete Anatomy: Distal Convoluted Tubule (citing Kerr 2007) for diameter; SAJAA refresher course article for length (search snippet); https://www.elsevier.com/resources/anatomy/kidney-lobe/nephron/distal-convoluted-tubule/15791). Length (The DCT is approximately 5 mm long) was seen only in a search snippet of https://www.sajaa.co.za/index.php/sajaa/article/view/2559/2856 ; the page itself did not open to the article | measured |
+| collecting duct: where it starts in the cortex, and at the papilla | `DUCT: [40, 200]` | ducts in the papillary collecting system vary from 40 to 200 um in diameter (Histology lecture slides hosted on Scribd (K2 HISTO), search snippet only: weak source; https://www.scribd.com/presentation/376556616/K2-HISTO). Weak, last-resort source: lecture slides, seen only in a search snippet, not opened | measured |
+| from this corpuscle (of a nephron beside the medulla) down to the medulla, and the depth of the medulla to the papilla | `TO_MEDULLA: 1000, MEDULLA: 16000` | the pyramids of the scanned kidneys in this model (Visible Human Male) are 13-36 mm along their axes, median 23 mm; an ultrasound review gives a parenchyma of 15-20 mm with a cortex of 7-10 mm, which would leave 8-10 mm (Hansen et al. 2015; https://pmc.ncbi.nlm.nih.gov/articles/PMC4808817). The two do not agree; 16 mm lies between | measured |
 
 ## Testis: where sperm are made
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 1600 times life size | `U: 1.6e-3` |  | choice |
-| the tubule, across | `TUBULE: 200` | 150-250 um | reference |
-| cells, across: spermatogonium, primary spermatocyte, round spermatid, Leydig cell | `GONIUM: 12, CYTE: 16, TID: 8, LEYDIG: 16` | 12, 16, 8, 15-20 um | reference |
-| sperm: head and tail | `SPERM: [5, 50]` | head about 5 um, whole cell 55-60 um | reference |
-| capillary | `CAP: 9` |  | reference |
+| the tubule, across | `TUBULE: 200` | mean diameter of a seminiferous tubule about 180 um (Holstein, Schulze and Davidoff 2003, Reprod Biol Endocrinol 1:107 (PMC293421); https://pmc.ncbi.nlm.nih.gov/articles/PMC293421/) | measured |
+| cells, across: spermatogonium, primary spermatocyte, round spermatid, Leydig cell | `GONIUM: 12, CYTE: 16, TID: 10, LEYDIG: 16` | about 12, 16 and 15-20 um, for which no measurement was found; round spermatids are about 10 um (UNSW Embryology; https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_-_Male_Reproductive_Tract_Histology) | reference |
+| sperm: head and tail | `SPERM: [5, 50]` | head 4-5 um; spermatozoon 60 um long; tail = middle piece about 5 + principal piece about 45 + end piece 5 um (Holstein et al. 2003 (PMC293421); UNSW Embryology BGDA Practical, Male Reproductive Tract Histology; https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_-_Male_Reproductive_Tract_Histology) | measured |
+| capillary | `CAP: 9` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
 ## Sperm cell
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 10,000 times life size | `U: 1e-2` |  | choice |
-| head: length, width, thickness | `HEAD: [5, 3, 1.5]` | 4-5 um by 2.5-3.5 um, flattened | reference |
-| share of the head under the acrosome | `ACROSOME: 0.6` | 40-70% | reference |
-| midpiece: length and width | `MID: [4.5, 0.8]` | about as long as the head, under 1 um wide | reference |
-| turns of the mitochondrial sheath | `GYRES: 12` | 10-15 | reference |
-| the rest of the tail: length, and width where it starts and ends | `TAIL: [48, 0.5, 0.2]` | about 45-50 um, 0.5 um tapering | reference |
+| head: length, width, thickness | `HEAD: [5, 3, 1.5]` | head flattened, about 5 um long and 3 um wide; normal heads 4.0-4.5 um long, mean width 2.98 um; thickness 1.5 um (UNSW Embryology BGDA Practical; Asian J Androl sperm morphology review (PMC3739393); thickness from a Taylor and Francis book chapter abstract (search snippet); https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_-_Male_Reproductive_Tract_Histology). Thickness 1.5 um was seen only in a search snippet (4.5 x 2.5 x 1.5 um, https://www.taylorfrancis.com/books/9780429257094/chapters/10.4324/9781482274103-20) and not corroborated elsewhere | measured |
+| share of the head under the acrosome | `ACROSOME: 0.6` | acrosome comprising about 40-70% of the sperm head (Asian J Androl sperm morphology review (PMC3739393), quoting Menkveld 1990 strict criteria; https://pmc.ncbi.nlm.nih.gov/articles/PMC3739393) | measured |
+| midpiece: length and width | `MID: [4.5, 0.8]` | middle piece about the same length as the head (head about 4.6 um), diameter about 0.8 um; middle piece about 5 um long (Williams 1950, Cytology of the human spermatozoon, Fertil Steril 1:199 (UNSW Embryology reprint); UNSW BGDA Practical; https://embryology.med.unsw.edu.au/embryology/index.php/Paper_-_Cytology_of_the_human_spermatozoon) | measured |
+| turns of the mitochondrial sheath | `GYRES: 12` | an estimated 10-12 gyres in humans (Gu, Zhao, Wang and Sun 2019, Reprod Biol Endocrinol 17:66 (PMC6696699); https://pmc.ncbi.nlm.nih.gov/articles/PMC6696699) | measured |
+| the rest of the tail: length, and width where it starts and ends | `TAIL: [48, 0.5, 0.2]` | principal piece about 45 um long plus end piece 5 um; tail about 45 um (UNSW Embryology BGDA Practical, Male Reproductive Tract Histology; Asian J Androl sperm morphology review (PMC3739393); https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_-_Male_Reproductive_Tract_Histology) | measured |
 
 ## Ovary: follicle and egg
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 700 times life size | `U: 7e-4` |  | choice |
-| the antral follicle drawn, across its granulosa | `FOLLICLE: 400` | the antrum appears at 200-400 um; a follicle ready to ovulate is about 20 mm | reference |
-| fully grown oocyte, its nucleus, and the zona pellucida round it | `OOCYTE: 110, NUCLEUS: 40, ZONA: 15` | 110-120 um, about 40 um, 15 um | reference |
-| a granulosa cell | `GRANULOSA: 11` | about 10 um | reference |
+| the antral follicle drawn, across its granulosa | `FOLLICLE: 400` | early antral follicle about 250-400 um; antrum begins at about 0.4 mm; dominant follicle at ovulation about 25 mm (NICHD Ovarian Nomenclature Workshop 2021 table; GLOWM: Follicle Growth and Development (Erickson); https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021) | measured |
+| fully grown oocyte, its nucleus, and the zona pellucida round it | `OOCYTE: 110, NUCLEUS: 40, ZONA: 15` | oocyte 100-120 um in multilayer and early antral follicles; zona pellucida mean 17.5 um (range 10-31 um) (NICHD Ovarian Nomenclature Workshop 2021 table (oocyte); Bertrand et al. 1995, Hum Reprod, PubMed 7657763 (zona, search snippet); https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021). ZONA 15 is 14% below the published mean and inside the range, but that figure was seen only in a search snippet of https://pubmed.ncbi.nlm.nih.gov/7657763/ . NUCLEUS 40 (germinal vesicle) was not found in any source | measured |
+| a granulosa cell | `GRANULOSA: 11` | human granulosa cell volume 1140 um3 (equivalent sphere about 13 um across) (Dhar et al. 1996 as cited in arXiv 1311.3248 (search snippet only); https://arxiv.org/pdf/1311.3248). Weak and borderline. The figure was seen only in a search snippet | measured |
 | theca interna and externa, each | `THECA: 22` |  | reference |
-| primordial follicle: oocyte, and whole | `PRIMORDIAL: [28, 40]` | about 30 um and 40 um | reference |
-| primary follicle: oocyte, and whole | `PRIMARY: [60, 86]` | 60 um and 85 um | reference |
+| primordial follicle: oocyte, and whole | `PRIMORDIAL: [28, 40]` | primordial follicle about 40-44 um, oocyte about 29-35 um (NICHD Ovarian Nomenclature Workshop 2021 table; https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021) | measured |
+| primary follicle: oocyte, and whole | `PRIMARY: [38, 86]` | oocyte about 29-40 um, follicle about 41-100 um (NICHD Ovarian Nomenclature Workshop 2021; https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021) | measured |
 
 ## Skin
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 80 times life size | `U: 8e-5` |  | choice |
-| epidermis of thin skin, and its layers from the surface down: corneum, granulosum, spinosum, basale | `STRATA: [20, 10, 55, 15]` | about 0.1 mm in all | reference |
-| dermis; the fat under it (as much of it as is drawn) | `DERMIS: 1500, FAT: 1300` | 1-2 mm; from a millimetre to centimetres | reference |
-| hair shaft and follicle | `HAIR: 70, FOLLICLE: 200` | hair about 70 um; follicle 0.2 mm wide, its bulb 3-4 mm down | reference |
-| eccrine sweat gland: coil across, and its duct | `SWEAT: [400, 40]` | coil 0.4 mm, duct 40 um | reference |
-| Meissner corpuscle; Pacinian corpuscle | `MEISSNER: [100, 50], PACINIAN: [1000, 600]` | about 100 by 50 um; about 1 mm long | reference |
-| a fat cell | `ADIPOCYTE: 100` | 50-150 um | reference |
+| epidermis of thin skin, and its layers from the surface down: corneum, granulosum, spinosum, basale | `STRATA: [20, 10, 55, 15]` | stratum corneum 18.3 um (forearm), 11.0 um (shoulder), 14.9 um (buttock); cellular epidermis 56.6, 70.3 and 81.5 um; basal layer 15 um in an epidermis of 72 um (Sandby-Moller et al. 2003, Acta Derm Venereol, PubMed 14690333 (search snippet); Burgher et al. 2011, human skin explants (PMC3116716); https://pmc.ncbi.nlm.nih.gov/articles/PMC3116716/). Burgher table read in full text; Sandby-Moller figures seen in a search snippet of https://pubmed.ncbi.nlm.nih.gov/14690333/ | measured |
+| dermis; the fat under it (as much of it as is drawn) | `DERMIS: 1500, FAT: 1300` | dermis 1.68-2.09 mm in adults (thigh, abdomen); subcutis 9.3-22.0 mm (Derraik et al. 2014, PLoS One (PMC3897752), ultrasound in adults with diabetes; https://pmc.ncbi.nlm.nih.gov/articles/PMC3897752). A SEER training page (snippet) gives dermis 1.5-4 mm | measured |
+| hair shaft and follicle | `HAIR: 70, FOLLICLE: 200` | scalp hair diameter 72.02 um (men) and 71.15 um (women) (Kalmoni et al. 2019, Int J Trichology (PMC6385518), Ghanaian subjects; https://pmc.ncbi.nlm.nih.gov/articles/PMC6385518). Only HAIR was properly checked; BioNumbers 114258 gives 60-80 um (snippet). FOLLICLE 200 is not confirmed: the one figure found is 294 +/- 33 um for normal scalp follicles in a small multiphoton study (4 subjects; PMC6428213 table 1, search snippet only), which would make 200 about 30% low. Bulb depth of 3-4 mm was not found | measured |
+| eccrine sweat gland: its coil, the secretory tubule the coil is wound from, and the length of that tubule | `SWEAT: [550, 40, 3500]` | tubule about 40 um across and 3.5 mm long (Taylor and Machado-Moreira 2013, Extrem Physiol Med; https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/); the coil 500-700 um across is from Wikipedia only (an uncited table) | measured |
+| the duct from the coil to the pore | `SWEAT_DUCT: 25` | narrower than the secretory tubule; no measurement found | reference |
+| Meissner corpuscle; Pacinian corpuscle | `MEISSNER: [100, 50], PACINIAN: [1000, 600]` | Meissner 80-150 um long and 20-40 um in diameter; finger corpuscles 108 +/- 24 by 64 +/- 9 um, toes 87 by 34 um; Pacinian about 1 mm, reaching up to 3-4 mm in adult hands (StatPearls: Meissner corpuscle (NBK518980, search snippet); Transl Res Anat 2023 finger and toe study (snippet); BioNumbers 112606 citing Zimmerman et al. 2014, Science; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112606). Only the BioNumbers page was opened; NCBI Bookshelf, DOAJ and Radiopaedia were blocked, so the Meissner figures and the 1 mm Pacinian length (Radiopaedia) come from search snippets. Pacinian length 1000 is supported; its width of 600 was not found for humans (macaque hand: 88-1240 um wide, PMC1259863 snippet) | measured |
+| a fat cell | `ADIPOCYTE: 100` | adipocyte diameter from 20 um to several hundred um; mean 75-80 um in lean people, about 120 um in severe obesity (Li, Spalding et al. 2022, The regulation of adipocyte growth in white adipose tissue, Front Cell Dev Biol (PMC9723158); https://pmc.ncbi.nlm.nih.gov/articles/PMC9723158) | measured |
 
 ## Bone
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 300 times life size | `U: 3e-4` |  | choice |
-| osteon, across; its central canal | `OSTEON: 220, CANAL: 50` | about 0.2 mm; 50 um | reference |
-| a lamella | `LAMELLAE: 6` | 3-7 um thick; four to twenty to an osteon (fewer, thicker ones are drawn) | reference |
-| lacuna with its osteocyte | `LACUNA: [20, 9]` | about 20 by 10 um | reference |
-| canaliculus | `CANALICULUS: 0.3` | 0.2-0.5 um (drawn 1.5 um: see the part) | reference |
-| a trabecula of spongy bone | `TRABECULA: 150` | 0.1-0.2 mm thick | reference |
-| osteoclast | `OSTEOCLAST: 80` | 50-100 um, with many nuclei | reference |
+| osteon, across; its central canal | `OSTEON: 220, CANAL: 70` | osteons 170-250 um in diameter; Haversian canal 60-90 um in diameter; human femur: osteon radius 116 +/- 36 um, canal radius 40 +/- 22 um (Shah, Thomsen and Palmquist 2018, J Dent Res (PMC6055115); Repp et al. 2017, Bone Reports (PMC5369863); https://pmc.ncbi.nlm.nih.gov/articles/PMC6055115/) | measured |
+| a lamella | `LAMELLAE: 6` | 4 to 20 lamellae, each 3 to 7 um thick (Elsevier Complete Anatomy: Osteon (citing Dorland 2011; Gray 2016 gives 5-20 rings); https://www.elsevier.com/resources/anatomy/skeletal-system/bone/osteon/15958). 2012, Anat Rec, snippet) measured a thicker mean of 9.0 +/- 2.13 um in human cortical bone | measured |
+| lacuna with its osteocyte | `LACUNA: [20, 9]` | lacunae about 15 um in their largest dimension; human lacunae about 14-25 um long and 5-10 um wide (Repp et al. 2017, Bone Reports (PMC5369863); Sci Rep 2020, doi 10.1038/s41598-020-61269-8 (search snippet); https://pmc.ncbi.nlm.nih.gov/articles/PMC5369863). The 15 um figure was read in the full text; the length and width ranges come from a search snippet of the Scientific Reports paper (publisher page redirected to a login) | measured |
+| canaliculus | `CANALICULUS: 0.3` | canaliculi of about 300 nm in diameter (reported values 100-500 nm); 100-400 nm (Repp et al. 2017, Bone Reports (PMC5369863); Shah et al. 2018, J Dent Res (PMC6055115); https://pmc.ncbi.nlm.nih.gov/articles/PMC5369863) | measured |
+| a trabecula of spongy bone | `TRABECULA: 150` | normal reference trabecular thickness 144.5 +/- 17.1 um (iliac crest) (Hatano et al. 2020, Arch Osteoporos (PMC7661412), reference value in a bone biopsy case report; https://pmc.ncbi.nlm.nih.gov/articles/PMC7661412/). Other human iliac crest series seen in search snippets: 131.3 +/- 28.1 um and 105 +/- 15 um (range 71-162 um) | measured |
+| osteoclast | `OSTEOCLAST: 80` | very large (up to 100 um), multinucleated: about 5-10 nuclei visible in a section, up to 50 in the cell (UNSW Embryology: Osteoclast histology image page; https://embryology.med.unsw.edu.au/embryology/index.php/File:Osteoclast.jpg). Wikipedia (snippet) gives a larger 150-200 um for human osteoclasts on bone | measured |

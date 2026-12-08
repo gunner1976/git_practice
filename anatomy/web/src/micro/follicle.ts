@@ -9,18 +9,18 @@ import { blob, rng, merge, V, tube, type MicroPart, type MicroScene } from './ki
 const G = {
   /** metres of the scene per micrometre: 700 times life size */
   U: 7e-4,
-  /** the antral follicle drawn, across its granulosa. reference: the antrum appears at 200-400 um; a follicle ready to ovulate is about 20 mm */
+  /** the antral follicle drawn, across its granulosa. measured: early antral follicle about 250-400 um; antrum begins at about 0.4 mm; dominant follicle at ovulation about 25 mm (NICHD Ovarian Nomenclature Workshop 2021 table; GLOWM: Follicle Growth and Development (Erickson); https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021) */
   FOLLICLE: 400,
-  /** fully grown oocyte, its nucleus, and the zona pellucida round it. reference: 110-120 um, about 40 um, 15 um */
+  /** fully grown oocyte, its nucleus, and the zona pellucida round it. measured: oocyte 100-120 um in multilayer and early antral follicles; zona pellucida mean 17.5 um (range 10-31 um) (NICHD Ovarian Nomenclature Workshop 2021 table (oocyte); Bertrand et al. 1995, Hum Reprod, PubMed 7657763 (zona, search snippet); https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021). ZONA 15 is 14% below the published mean and inside the range, but that figure was seen only in a search snippet of https://pubmed.ncbi.nlm.nih.gov/7657763/ . NUCLEUS 40 (germinal vesicle) was not found in any source */
   OOCYTE: 110, NUCLEUS: 40, ZONA: 15,
-  /** a granulosa cell. reference: about 10 um */
+  /** a granulosa cell. measured: human granulosa cell volume 1140 um3 (equivalent sphere about 13 um across) (Dhar et al. 1996 as cited in arXiv 1311.3248 (search snippet only); https://arxiv.org/pdf/1311.3248). Weak and borderline. The figure was seen only in a search snippet */
   GRANULOSA: 11,
   /** theca interna and externa, each. reference */
   THECA: 22,
-  /** primordial follicle: oocyte, and whole. reference: about 30 um and 40 um */
+  /** primordial follicle: oocyte, and whole. measured: primordial follicle about 40-44 um, oocyte about 29-35 um (NICHD Ovarian Nomenclature Workshop 2021 table; https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021) */
   PRIMORDIAL: [28, 40] as [number, number],
-  /** primary follicle: oocyte, and whole. reference: 60 um and 85 um */
-  PRIMARY: [60, 86] as [number, number],
+  /** primary follicle: oocyte, and whole. measured: oocyte about 29-40 um, follicle about 41-100 um (NICHD Ovarian Nomenclature Workshop 2021; https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021) */
+  PRIMARY: [38, 86] as [number, number],
 };
 
 function follicle() {
@@ -49,7 +49,7 @@ function follicle() {
     prim.push(blob(G.PRIMORDIAL[0] / 2, G.PRIMORDIAL[0] / 2, G.PRIMORDIAL[0] / 2, c.x, c.y, c.z, 12));
     for (let j = 0; j < 14; j++) { const d = fib(14, j), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d), r = G.PRIMORDIAL[0] / 2 + 2.2; prim.push(blob(6.5, 2.4, 6.5, 0, 0, 0, 6).applyQuaternion(q).translate(c.x + d.x * r, c.y + d.y * r, c.z + d.z * r)); }
   }
-  const pc = V(-285, 120, 40), primary: THREE.BufferGeometry[] = [shell(G.PRIMARY[0] / 2, 0.25, 0.75, pc), blob(11, 11, 11, pc.x + 3, pc.y + 2, pc.z, 10)];
+  const pc = V(-285, 120, 40), primary: THREE.BufferGeometry[] = [shell(G.PRIMARY[0] / 2, 0.25, 0.75, pc), blob(8, 8, 8, pc.x + 2, pc.y + 1, pc.z, 10)];
   for (let j = 0; j < 60; j++) { const d = fib(60, j); if (d.dot(eye) > 0.45) continue; const r = (G.PRIMARY[0] + G.PRIMARY[1]) / 4 + 1; primary.push(blob(6, 6, 6, pc.x + d.x * r, pc.y + d.y * r, pc.z + d.z * r, 6)); }
   const surface: THREE.BufferGeometry[] = [];
   for (let i = -17; i <= 17; i++) for (let j = -5; j <= 5; j++) surface.push(new THREE.BoxGeometry(19, 10, 19).translate(i * 20, 318, j * 20));
