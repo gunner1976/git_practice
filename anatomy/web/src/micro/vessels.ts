@@ -12,8 +12,8 @@ const W = {
   ARTERY: [500, 130] as [number, number],
   /** the vein that runs with it: its lumen. measured: small veins are 0.1-1 mm across; seen in a search result only (StatPearls, Histology, Blood Vascular System) */
   VEIN: 700,
-  /** the wall of that vein. reference: much thinner than the artery's; no measurement of a vein this size was found */
-  VEIN_WALL: 55,
+  /** the wall of that vein. measured: a tenth of the lumen in the standard table of vessels (a vein of 5 mm has a wall of 0.5 mm; a venule of 20 um, 2 um); no measurement of a vein of this size itself was found (table derived from Ganong's Review of Medical Physiology, in Bevelacqua 2015, PeerJ 3:e1143, Table 3; https://pmc.ncbi.nlm.nih.gov/articles/PMC4540027/) */
+  VEIN_WALL: 70,
   /** arteriole, capillary, venule. measured: arteriole lumen averaging 30 um or less; capillary lumen 5-10 um; venule 8-100 um (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   ARTERIOLE: 30, CAP: 8, VENULE: 40,
 };

@@ -4,8 +4,8 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (274 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks; no source was found for it in up to three searches (6 sizes)
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (277 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **reference**: the usual value of textbooks; no source was found for it in up to three searches (3 sizes)
 - **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (92)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, pathway and electron transport chain scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
@@ -201,8 +201,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | metres of the scene per micrometre: 2000 times life size | `U: 2e-3` |  | choice |
 | the bud: across and tall | `BUD: [34, 68]` | human buds of the fungiform papillae are 32 +/- 9 um wide and 68 +/- 17 um tall (High et al. 2024, preprint; https://pmc.ncbi.nlm.nih.gov/articles/PMC11275760/) | measured |
 | taste pore | `PORE: 5` | taste pore 4-6 um in diameter (rat) (rat taste bud study, Univ. of Michigan Deep Blue PDF (search snippet); https://deepblue.lib.umich.edu/bitstream/handle/2027.42/29449/0000531.pdf;sequence=1). A second snippet from a histology text gave a 6 um pore, but that page could not be opened | measured |
-| a taste cell, across at its widest | `CELL: 7` | taste cell nuclear profile width 6.32 +/- 0.99 um (human fungiform, n=15); 5.52 +/- 0.87 um (mouse) (High et al. 2024, preprint (PMC11275760), Table 3; https://pmc.ncbi.nlm.nih.gov/articles/PMC11275760/) | measured |
-| a basal cell | `BASAL: 8` |  | reference |
+| a taste cell, across at its widest | `CELL: 7` | taste cell nuclear profile width 6.32 +/- 0.99 um (human fungiform, n=15); 5.52 +/- 0.87 um (mouse) (High et al. 2024, preprint (PMC11275760), Table 3; https://pmc.ncbi.nlm.nih.gov/articles/PMC11275760/). The basal cells are drawn at this width too: no measurement of their own was found | measured |
 | thickness of the epithelium the bud is set in | `EPI: 90` | 73-90 um on the vallate papilla of the cat; 108-141 um on fungiform papillae of cattle; no human figure found (Vet Res Commun 2025 49:198; https://pmc.ncbi.nlm.nih.gov/articles/PMC12081509/) | measured |
 
 ## Smell: nose lining and olfactory bulb
@@ -316,7 +315,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | metres of the scene per micrometre: 200 times life size | `U: 2e-4` |  | choice |
 | a small muscular artery: lumen, and its wall | `ARTERY: [500, 130]` | muscular arteries typically range from 0.1 mm to 10 mm in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 | the vein that runs with it: its lumen | `VEIN: 700` | small veins are 0.1-1 mm across; seen in a search result only (StatPearls, Histology, Blood Vascular System) | measured |
-| the wall of that vein | `VEIN_WALL: 55` | much thinner than the artery's; no measurement of a vein this size was found | reference |
+| the wall of that vein | `VEIN_WALL: 70` | a tenth of the lumen in the standard table of vessels (a vein of 5 mm has a wall of 0.5 mm; a venule of 20 um, 2 um); no measurement of a vein of this size itself was found (table derived from Ganong's Review of Medical Physiology, in Bevelacqua 2015, PeerJ 3:e1143, Table 3; https://pmc.ncbi.nlm.nih.gov/articles/PMC4540027/) | measured |
 | arteriole, capillary, venule | `ARTERIOLE: 30, CAP: 8, VENULE: 40` | arteriole lumen averaging 30 um or less; capillary lumen 5-10 um; venule 8-100 um (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
 ## Fetal circulation
@@ -400,8 +399,9 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 800 times life size | `U: 8e-4` |  | choice |
-| a crypt: depth, and one every | `CRYPT: [460, 95]` | colon: crypt depth 433 um, crypt diameter 74 um (Dutton et al. 2018, Trends Biotechnol, Table 1 Characteristics of the normal human intestinal epithelium (PMC6571163); https://pmc.ncbi.nlm.nih.gov/articles/PMC6571163/) | measured |
-| cells, across: absorptive cell, stem cell | `CELL: 10, STEM: 9` | about 10 and 9 um | reference |
+| a crypt: depth, how far apart they stand, and width | `CRYPT: [460, 95, 74]` | colon: crypt depth 433 um, crypt diameter 74 um (Dutton et al. 2018, Trends Biotechnol, Table 1 Characteristics of the normal human intestinal epithelium (PMC6571163); https://pmc.ncbi.nlm.nih.gov/articles/PMC6571163/) | measured |
+| cells of a crypt: in a column from mouth to base, and round its circumference; the width of a cell follows from these | `COUNT: [82, 41]` | 82 cells in height and 41 in circumference, about 2000 cells in all (Potten et al. 1992, Gut 33:71, abstract; https://pubmed.ncbi.nlm.nih.gov/1740282/) | measured |
+| how far a cell reaches from the outside of the crypt towards its lumen | `TALL: 15` | 15.1 um (arXiv 1405.1386, quoting Halm and Halm) | measured |
 | goblet cell, across | `GOBLET: 13` | 13 um wide (and 25 long), in cells grown from human colon stem cells (Villegas-Novoa et al. 2026, ACS Biomater Sci Eng; https://pmc.ncbi.nlm.nih.gov/articles/PMC13169368/) | measured |
 | capillary; muscle layer under the crypts | `CAP: 8, MUSCLE: 40` | mean vessel diameter in normal colorectal mucosa 8.5 +/- 0.9 um (confocal endomicroscopy); 7.6 +/- 1.5 um by CD34 immunohistochemistry (cited) (Cartana et al. 2012, PLoS One (PMC3532115); https://pmc.ncbi.nlm.nih.gov/articles/PMC3532115/). MUSCLE (40): no human muscularis mucosae thickness found; a search snippet gave rabbit values only (about 7.5 um in caecum to 115 um in rectum, PMC6656812) | measured |
 | the inner layer of mucus, which bacteria do not enter | `MUCUS: 200` | 200-300 um thick in the human colon; about 50 um in the mouse (Pelaseyed et al. 2014, Immunol Rev; https://pmc.ncbi.nlm.nih.gov/articles/PMC4281373/) | measured |

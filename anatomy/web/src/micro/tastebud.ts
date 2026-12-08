@@ -12,10 +12,8 @@ const G = {
   BUD: [34, 68] as [number, number],
   /** taste pore. measured: taste pore 4-6 um in diameter (rat) (rat taste bud study, Univ. of Michigan Deep Blue PDF (search snippet); https://deepblue.lib.umich.edu/bitstream/handle/2027.42/29449/0000531.pdf;sequence=1). A second snippet from a histology text gave a 6 um pore, but that page could not be opened */
   PORE: 5,
-  /** a taste cell, across at its widest. measured: taste cell nuclear profile width 6.32 +/- 0.99 um (human fungiform, n=15); 5.52 +/- 0.87 um (mouse) (High et al. 2024, preprint (PMC11275760), Table 3; https://pmc.ncbi.nlm.nih.gov/articles/PMC11275760/) */
+  /** a taste cell, across at its widest. measured: taste cell nuclear profile width 6.32 +/- 0.99 um (human fungiform, n=15); 5.52 +/- 0.87 um (mouse) (High et al. 2024, preprint (PMC11275760), Table 3; https://pmc.ncbi.nlm.nih.gov/articles/PMC11275760/). The basal cells are drawn at this width too: no measurement of their own was found */
   CELL: 7,
-  /** a basal cell. reference */
-  BASAL: 8,
   /** thickness of the epithelium the bud is set in. measured: 73-90 um on the vallate papilla of the cat; 108-141 um on fungiform papillae of cattle; no human figure found (Vet Res Commun 2025 49:198; https://pmc.ncbi.nlm.nih.gov/articles/PMC12081509/) */
   EPI: 90,
 };
@@ -36,7 +34,7 @@ function tastebud() {
     else { sup.push(cc.g); if (cc.m.z > supAt.z) supAt = cc.m; }
   }
   for (let k = 0; k < 4; k++) { const a = (k / 4) * 2 * Math.PI, cc = cellAt(a, 4.2); (k % 2 ? rec : sup).push(cc.g); if (k % 2) for (let j = 0; j < 3; j++) hair.push(stick(cc.tip.clone().add(V((j - 1) * 0.5, 0, 0)), cc.tip.clone().add(V((j - 1) * 0.6, 4.5, 0)), 0.25, 4)); }
-  for (let k = 0; k < 5; k++) { const a = (k / 5) * 2 * Math.PI + 0.3; basal.push(blob(G.BASAL / 2, G.BASAL / 2 - 1, G.BASAL / 2, Math.cos(a) * (R - 5), bot + 3, Math.sin(a) * (R - 5), 8)); }
+  for (let k = 0; k < 5; k++) { const a = (k / 5) * 2 * Math.PI + 0.3; basal.push(blob(G.CELL / 2, G.CELL / 2 - 1, G.CELL / 2, Math.cos(a) * (R - 5), bot + 3, Math.sin(a) * (R - 5), 8)); }
   nerve.push(tube([V(-40, bot - 62, 6), V(-10, bot - 52, 4), V(0, bot - 40, 2)], 1.6, 6, 4));
   const pore = new THREE.TorusGeometry(G.PORE / 2 + 1.2, 1.1, 6, 20).rotateX(Math.PI / 2).translate(0, -1, 0);
   const W = 130, D = 45, epi = [box(-W, -G.EPI, -D, -R - 2, 0, 10), box(R + 2, -G.EPI, -D, W, 0, 10), box(-R - 2, -G.EPI, -D, R + 2, 0, -R - 2)];
@@ -57,7 +55,7 @@ function tastebud() {
     { id: 'micro-tb-pore', name: 'Taste pore', kind: `${um(G.PORE)} opening`, cls: 'organ', color: [0.35, 0.3, 0.3], geometry: fin(pore), label: at(V(G.PORE / 2 + 1.2, -1, 0)),
       clue: 'The small opening at the surface through which dissolved substances reach the tips of the cells below.',
       description: 'The opening of the bud at the surface of the epithelium. Saliva carries dissolved substances into it.' },
-    { id: 'micro-tb-basal', name: 'Basal cells', kind: 'stem cells', cls: 'organ', color: [0.35, 0.55, 0.45], geometry: fin(merge(basal)), label: at(V(Math.cos(0.3 + Math.PI * 0.86) * (R - 5), bot + 3, 4)),
+    { id: 'micro-tb-basal', name: 'Basal cells', kind: 'stem cells · drawn at the width of the other cells', cls: 'organ', color: [0.35, 0.55, 0.45], geometry: fin(merge(basal)), label: at(V(Math.cos(0.3 + Math.PI * 0.86) * (R - 5), bot + 3, 4)),
       clue: 'Small cells at the bottom of the bud that divide to replace the others, which last only about ten days.',
       description: 'Stem cells at the base of the bud. They replace the taste cells, which are worn out in about ten days: that is why a burnt tongue recovers its taste.' },
     { id: 'micro-tb-nerve', name: 'Sensory nerve fibres', kind: 'cranial nerves VII, IX, X', cls: 'organ', color: [0.8, 0.7, 0.15], geometry: fin(merge(nerve)), label: at(V(-10, bot - 52, 4), 2),
