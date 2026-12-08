@@ -56,5 +56,8 @@ import { scene as protein } from './micro/protein.ts';
 import { scene as atp } from './micro/atp.ts';
 import { scene as metabolism } from './micro/metabolism.ts';
 import { scene as fetus } from './micro/fetus.ts';
+import { scene as fat } from './micro/fat.ts';
+import { scene as nitrogen } from './micro/nitrogen.ts';
+import { scene as nucleotide } from './micro/nucleotide.ts';
 
-export const MICRO: MicroScene[] = [cell, membrane, metabolism, atp, dna, protein, mitosis, meiosis, neuron, synapse, cortex, cerebellum, cord, retina, corti, tastebud, olfactory, muscle, sarcomere, cardiac, smooth, airway, alveolus, blood, vessels, fetal, lymphnode, spleen, thymus, tooth, gastric, villus, colon, liver, islet, pituitary, pineal, adrenal, thyroid, nephron, bladder, testis, sperm, follicle, endometrium, embryo, germlayers, embryo8, fetus, placenta, skin, bone, marrow, joint, cartilage];
+export const MICRO: MicroScene[] = [cell, membrane, metabolism, atp, fat, nitrogen, nucleotide, dna, protein, mitosis, meiosis, neuron, synapse, cortex, cerebellum, cord, retina, corti, tastebud, olfactory, muscle, sarcomere, cardiac, smooth, airway, alveolus, blood, vessels, fetal, lymphnode, spleen, thymus, tooth, gastric, villus, colon, liver, islet, pituitary, pineal, adrenal, thyroid, nephron, bladder, testis, sperm, follicle, endometrium, embryo, germlayers, embryo8, fetus, placenta, skin, bone, marrow, joint, cartilage];

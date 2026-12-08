@@ -90,3 +90,19 @@ export const weld = (l: THREE.BufferGeometry[]): THREE.BufferGeometry => { const
 export const fib = (n: number, k: number) => { const y = 1 - (2 * (k + 0.5)) / n, r = Math.sqrt(1 - y * y), a = k * 2.399963; return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r); };
 /** a box from corner to corner */
 export const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): THREE.BufferGeometry => new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+/**
+ * A molecule's skeleton: a zigzag chain of atoms, one letter each ('C' carbon, 'N' nitrogen, 'O' oxygen), with single
+ * atoms branching off it (index on the chain, element, direction). (x, y) is the middle of the chain, or its first atom
+ * with `start`; `rot` turns it about that point. Returns the balls by element, the bonds, and where the atoms are.
+ */
+export function skeleton(seq: string, x: number, y: number, o: { bond: number; angle: number; r: number; rot?: number; start?: boolean; branch?: [number, string, number, number][] }) {
+  const half = (o.angle / 2) * Math.PI / 180, dx = o.bond * Math.sin(half), dy = o.bond * Math.cos(half), n = seq.length, x0 = o.start ? 0 : -((n - 1) * dx) / 2, c = Math.cos(o.rot ?? 0), s = Math.sin(o.rot ?? 0);
+  const place = (px: number, py: number) => new THREE.Vector3(x + px * c - py * s, y + px * s + py * c, 0);
+  const at: THREE.Vector3[] = [], ends: THREE.Vector3[] = [], by: Record<string, THREE.BufferGeometry[]> = { C: [], N: [], O: [] }, bonds: THREE.BufferGeometry[] = [];
+  const ball = (p: THREE.Vector3, e: string) => { const r = o.r * (e === 'C' ? 1 : 1.15); by[e].push(blob(r, r, r, p.x, p.y, p.z, 10)); };
+  for (let k = 0; k < n; k++) { const p = place(x0 + k * dx, k % 2 ? dy / 2 : -dy / 2); at.push(p); ball(p, seq[k]); if (k) bonds.push(stick(at[k - 1], p, 0.02, 6)); }
+  for (const [i, e, ux, uy] of o.branch ?? []) { const l = Math.hypot(ux, uy), q = place(x0 + i * dx + (ux / l) * o.bond, (i % 2 ? dy / 2 : -dy / 2) + (uy / l) * o.bond); bonds.push(stick(at[i], q, 0.02, 6)); ball(q, e); ends.push(q); }
+  return { at, ends, C: by.C, N: by.N, O: by.O, bonds };
+}
+/** an arrow along a path */
+export const arrow = (pts: THREE.Vector3[], r = 0.016, head = 0.14): THREE.BufferGeometry => { const a = pts[pts.length - 2], b = pts[pts.length - 1], d = b.clone().sub(a).normalize(); return mergeGeometries([tube(pts, r, 6, 6), stick(b, b.clone().add(d.multiplyScalar(head)), r * 3.2, 8, true, 0.001)].map((g) => g.deleteAttribute('uv')))!; };
