@@ -37,18 +37,20 @@ function protein() {
   for (let j = 0; j < 3; j++) { const pts: THREE.Vector3[] = []; for (let k = 0; k < 13; k++) pts.push(V(sx + j * Q.SHEET[1], 2.2 - k * Q.SHEET[0], (k % 2 ? 0.09 : -0.09))); sheet.push(tube(pts, 0.06, 5, 1)); for (const p of pts) sheet.push(bead(p, 0.1)); if (j) for (let k = 1; k < 13; k += 2) hb.push(stick(V(sx + (j - 1) * Q.SHEET[1], 2.2 - k * Q.SHEET[0], 0.09), V(sx + j * Q.SHEET[1], 2.2 - k * Q.SHEET[0], 0.09), 0.022, 4)); }
   // 3 tertiary: one globin chain, eight helices folded round a haem
   const [gx, gy, gz] = Q.GLOBIN, gc = V(-1.4, 0.2, 0), globin: THREE.BufferGeometry[] = [], haem: THREE.BufferGeometry[] = [], ends: THREE.Vector3[] = [];
-  const rods: [number, number, number, number, number, number][] = [[-1.6, 1.0, 0.5, -0.3, 1.5, 0.7], [-0.3, 1.5, -0.5, 1.5, 0.9, -0.6], [1.6, 0.8, 0.2, 1.7, -0.6, 0.7], [1.5, -0.9, 0.5, 0.2, -1.5, 0.8], [-0.1, -1.5, 0.1, -1.6, -1.0, -0.4], [-1.8, -0.7, -0.6, -1.2, 0.7, -0.9], [-1.0, 0.8, -0.9, 0.7, 0.3, -1.0], [0.9, 0.0, -0.9, 0.9, -1.2, -0.3]];
-  for (const [x0, y0, z0, x1, y1, z1] of rods) { const a = V(gc.x + x0 * gx / 4.2, gc.y + y0 * gy / 3.6, gc.z + z0 * gz / 2.4), b = V(gc.x + x1 * gx / 4.2, gc.y + y1 * gy / 3.6, gc.z + z1 * gz / 2.4); globin.push(stick(a, b, 0.42, 10, true)); ends.push(a, b); }
-  for (let k = 1; k + 1 < ends.length; k += 2) globin.push(tube([ends[k], ends[k].clone().lerp(ends[k + 1], 0.5).multiplyScalar(1.04), ends[k + 1]], 0.06, 5, 3));
+  // the globin fold: two layers of helices crossing each other (A, E, F in front; B, G, H behind), C and D short, joined in order A to H
+  const rods: [number, number, number, number, number, number][] = [[-1.8, 1.0, 0.65, 0.2, 1.4, 0.65], [-0.4, 1.2, -0.65, -1.5, -1.2, -0.65], [-1.7, -1.4, -0.3, -1.9, -0.9, 0.3], [-1.95, -0.6, 0.45, -1.75, -0.2, 0.65], [-1.5, -0.1, 0.65, 1.2, 0.5, 0.65], [1.6, -0.7, 0.65, -0.6, -1.2, 0.65], [-0.2, -1.4, -0.65, 0.8, 1.3, -0.65], [1.9, 1.0, -0.65, 0.9, -1.3, -0.65]];
+  void gx; void gy; void gz;
+  for (const [x0, y0, z0, x1, y1, z1] of rods) { const a = V(gc.x + x0, gc.y + y0, gc.z + z0), b = V(gc.x + x1, gc.y + y1, gc.z + z1); globin.push(stick(a, b, 0.36, 10, true)); ends.push(a, b); }
+  for (let k = 1; k + 1 < ends.length; k += 2) globin.push(tube([ends[k], ends[k].clone().lerp(ends[k + 1], 0.5).add(V(0, 0, 0.1)), ends[k + 1]], 0.07, 5, 3));
   const disc = (p: THREE.Vector3, tilt: number) => new THREE.CylinderGeometry(Q.HAEM / 2, Q.HAEM / 2, 0.12, 14).rotateX(Math.PI / 2 + tilt).translate(p.x, p.y, p.z);
-  haem.push(disc(gc.clone().add(V(0.25, -0.1, 0.55)), 0.2));
+  haem.push(disc(gc.clone().add(V(0.5, -0.3, 1.0)), 0));
   // 4 quaternary: haemoglobin, two alpha and two beta chains, a haem in each
   const hc = V(6.6, 0, 0), [qx, qy, qz] = Q.HB, alpha: THREE.BufferGeometry[] = [], beta: THREE.BufferGeometry[] = [], iron: THREE.BufferGeometry[] = [];
   for (const [sxx, syy, isA] of [[-1, 1, 1], [1, -1, 1], [1, 1, 0], [-1, -1, 0]] as [number, number, number][]) {
     const p = hc.clone().add(V(sxx * qx * 0.235, syy * qy * 0.235, sxx * syy * qz * 0.1)); (isA ? alpha : beta).push(blob(qx * 0.27, qy * 0.27, qz * 0.3, p.x, p.y, p.z, 16));
     const h = p.clone().add(V(sxx * 0.5, syy * 0.3, qz * 0.3 - 0.02)); haem.push(disc(h, 0)); iron.push(blob(0.12, 0.12, 0.12, h.x, h.y, h.z + 0.08, 8));
   }
-  iron.push(blob(0.12, 0.12, 0.12, gc.x + 0.25, gc.y - 0.1, gc.z + 0.64, 8));
+  iron.push(blob(0.12, 0.12, 0.12, gc.x + 0.5, gc.y - 0.3, gc.z + 1.09, 8));
   void rand;
 
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(2.2, 0, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3, dz = 0) => new THREE.Vector3((v.x + 2.2) * U, v.y * U + lift, (v.z + dz) * U);
@@ -66,7 +68,7 @@ function protein() {
     { id: 'micro-pr-hbond', name: 'Hydrogen bonds', kind: 'between backbone groups', cls: 'organ', color: [0.6, 0.55, 0.15], geometry: fin(merge(hb)), label: at(hp[14].clone().lerp(hp[18], 0.5), 0.05),
       clue: 'Weak attractions between the C=O of one backbone group and the N–H of another. Individually feeble, together they hold the coils and sheets in shape; heat or extreme pH breaks them.',
       description: 'Secondary structure is held by hydrogen bonds between backbone groups only, not side chains. They are weak, so heat, acid, base or urea can break them and unfold the protein (denaturation) without cutting the chain: the primary structure survives, and some proteins refold when conditions return.' },
-    { id: 'micro-pr-globin', name: 'Tertiary structure (one globin chain)', kind: `${Q.GLOBIN.join(' × ')} nm`, cls: 'organ', color: [0.42, 0.26, 0.45], geometry: fin(merge(globin)), label: at(gc.clone().add(V(-1.7, 1.1, 0.6))),
+    { id: 'micro-pr-globin', name: 'Tertiary structure (one globin chain)', kind: `${Q.GLOBIN.join(' × ')} nm`, cls: 'organ', color: [0.42, 0.26, 0.45], geometry: fin(merge(globin)), label: at(gc.clone().add(V(-0.8, 1.2, 1.03))),
       clue: 'The whole three-dimensional fold of one chain, held mostly by interactions between side chains: oily ones buried inside away from water, charged ones outside, and a few sulphur–sulphur bridges.',
       description: 'The three-dimensional shape of one whole chain: here eight helices folded round a haem, as in myoglobin. It is held by interactions between side chains: above all the burying of hydrophobic side chains away from water (the hydrophobic effect), with hydrogen bonds, ionic bonds (salt bridges) and, in proteins outside the cell, covalent disulphide bridges between cysteines. Chaperone proteins help chains fold.' },
     { id: 'micro-pr-alpha', name: 'Quaternary structure: alpha chains', kind: `haemoglobin ${Q.HB.join(' × ')} nm`, cls: 'organ', color: [0.5, 0.16, 0.16], geometry: fin(merge(alpha)), label: at(hc.clone().add(V(-qx * 0.3, qy * 0.42, qz * 0.2))),
@@ -75,10 +77,10 @@ function protein() {
     { id: 'micro-pr-beta', name: 'Quaternary structure: beta chains', kind: 'the other pair', cls: 'organ', color: [0.18, 0.26, 0.5], geometry: fin(merge(beta)), label: at(hc.clone().add(V(qx * 0.3, qy * 0.42, qz * 0.2))),
       clue: 'The second pair of subunits of the oxygen carrier. The fetus uses a different version of this pair, which holds oxygen more tightly; a single wrong amino acid in it causes sickle cell disease.',
       description: 'The beta chains bind 2,3-BPG between them, which lowers the affinity for oxygen. Fetal haemoglobin has gamma chains in their place, which bind 2,3-BPG poorly, so it takes oxygen from the mother\'s blood. Sickle cell disease is a single amino acid change in the beta chain.' },
-    { id: 'micro-pr-haem', name: 'Haem groups', kind: `${nm(Q.HAEM)} across · one in each chain`, cls: 'organ', color: [0.6, 0.35, 0.1], geometry: fin(merge(haem)), label: at(gc.clone().add(V(0.25, -0.1, 0.62))),
+    { id: 'micro-pr-haem', name: 'Haem groups', kind: `${nm(Q.HAEM)} across · one in each chain`, cls: 'organ', color: [0.6, 0.35, 0.1], geometry: fin(merge(haem)), label: at(gc.clone().add(V(0.82, -0.3, 1.07))),
       clue: 'A flat ring that is not made of amino acids, tucked into a pocket of each chain. It holds the metal atom that binds oxygen, and gives blood its colour.',
       description: 'A flat porphyrin ring, not made of amino acids: a prosthetic group. One sits in a pocket of each chain and holds an iron atom. It is what makes blood red; when red cells are broken down it is converted to bilirubin.' },
-    { id: 'micro-pr-iron', name: 'Iron atoms', kind: 'one oxygen molecule each', cls: 'organ', color: [0.6, 0.6, 0.2], geometry: fin(merge(iron)), label: at(gc.clone().add(V(0.25, -0.1, 0.72))),
+    { id: 'micro-pr-iron', name: 'Iron atoms', kind: 'one oxygen molecule each', cls: 'organ', color: [0.6, 0.6, 0.2], geometry: fin(merge(iron)), label: at(gc.clone().add(V(0.5, -0.3, 1.22))),
       clue: 'One at the centre of each ring, in the 2+ state, binding one oxygen molecule reversibly. Carbon monoxide binds the same site about two hundred times more strongly.',
       description: 'An iron ion (Fe2+) at the centre of each haem binds one O2 reversibly: four per haemoglobin. Carbon monoxide competes for the same site and binds far more tightly. If the iron is oxidized to Fe3+ (methaemoglobin) it cannot carry oxygen.' },
   ];

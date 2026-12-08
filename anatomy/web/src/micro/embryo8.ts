@@ -19,6 +19,9 @@ const W = {
 function embryo8() {
   const { U } = W, C = [V(-24, 4, 0), V(-8, 2, 0), V(16, 0, 0)];
   const body: THREE.BufferGeometry[] = [], head: THREE.BufferGeometry[] = [], heart: THREE.BufferGeometry[] = [], som: THREE.BufferGeometry[] = [], limb: THREE.BufferGeometry[] = [], arch: THREE.BufferGeometry[] = [], eye: THREE.BufferGeometry[] = [], tail: THREE.BufferGeometry[] = [], cord: THREE.BufferGeometry[] = [];
+  const somAt = V(0, 0, 0);
+  /** a point on the body's axis moved outward, away from the middle of the embryo: on to the back */
+  const out = (p: THREE.Vector3, c: THREE.Vector3, d: number) => { const n = V(p.x - c.x, p.y - c.y, 0).normalize(); return V(p.x + n.x * d, p.y + n.y * d, 0); };
   const P = (c: THREE.Vector3, s: number, x: number, y: number, z = 0) => V(c.x + x * s, c.y + y * s, c.z + z * s);
   // four weeks: curled in a C, the heart the largest thing in it
   { const c = C[0], s = W.CRL[0], back = [[0.05, 0.48], [-0.2, 0.3], [-0.31, 0], [-0.24, -0.3], [-0.02, -0.5]] as [number, number][];
@@ -26,8 +29,8 @@ function embryo8() {
     head.push(blob(0.19 * s, 0.17 * s, 0.15 * s, c.x + 0.14 * s, c.y + 0.33 * s, 0, 14));
     heart.push(blob(0.17 * s, 0.16 * s, 0.14 * s, c.x + 0.06 * s, c.y + 0.02 * s, 0, 14));
     for (let k = 0; k < 4; k++) arch.push(blob(0.035 * s, 0.07 * s, 0.13 * s, c.x + (0.21 - k * 0.035) * s, c.y + (0.2 - k * 0.035) * s, 0, 8).rotateZ(0));
-    const curve = new THREE.CatmullRomCurve3(back.map(([x, y]) => P(c, s, x * 0.98, y * 0.96)));
-    for (let k = 0; k < W.SOMITES / 2; k++) { const p = curve.getPoint(0.12 + (k / (W.SOMITES / 2)) * 0.84); for (const z of [-1, 1]) som.push(blob(0.028 * s, 0.028 * s, 0.03 * s, p.x, p.y, z * 0.085 * s, 6)); }
+    const curve = new THREE.CatmullRomCurve3(back.map(([x, y]) => P(c, s, x * 0.75, y * 0.82)));
+    for (let k = 0; k < W.SOMITES / 2; k++) { const p = out(curve.getPoint(0.12 + (k / (W.SOMITES / 2)) * 0.84), c, 0.09 * s); for (const z of [-1, 1]) som.push(blob(0.028 * s, 0.028 * s, 0.03 * s, p.x, p.y, z * 0.095 * s, 6)); }
     for (const z of [-1, 1]) limb.push(blob(0.045 * s, 0.05 * s, 0.04 * s, c.x - 0.08 * s, c.y + 0.03 * s, z * 0.15 * s, 8), blob(0.045 * s, 0.05 * s, 0.04 * s, c.x - 0.02 * s, c.y - 0.33 * s, z * 0.14 * s, 8));
     tail.push(tube([P(c, s, -0.02, -0.46), P(c, s, 0.12, -0.5), P(c, s, 0.2, -0.4)], 0.05 * s, 8, 4));
     cord.push(tube([P(c, s, 0.1, -0.18), P(c, s, 0.36, -0.3), P(c, s, 0.62, -0.42)], 0.05 * s, 8, 4)); }
@@ -38,8 +41,8 @@ function embryo8() {
     head.push(blob(0.25 * s, 0.24 * s, 0.2 * s, c.x + 0.1 * s, c.y + 0.27 * s, 0, 16));
     heart.push(blob(0.17 * s, 0.17 * s, 0.15 * s, c.x + 0.12 * s, c.y - 0.06 * s, 0, 14));
     for (const z of [-1, 1]) { eye.push(blob(0.035 * s, 0.035 * s, 0.02 * s, c.x + 0.2 * s, c.y + 0.24 * s, z * 0.19 * s, 8)); limb.push(blob(0.1 * s, 0.05 * s, 0.035 * s, c.x + 0.16 * s, c.y + 0.02 * s, z * 0.19 * s, 10), blob(0.1 * s, 0.05 * s, 0.035 * s, c.x + 0.14 * s, c.y - 0.34 * s, z * 0.17 * s, 10)); }
-    const curve = new THREE.CatmullRomCurve3(back.map(([x, y]) => P(c, s, x * 0.98, y * 0.98)));
-    for (let k = 0; k < 16; k++) { const p = curve.getPoint(0.2 + (k / 16) * 0.76); for (const z of [-1, 1]) som.push(blob(0.02 * s, 0.02 * s, 0.022 * s, p.x, p.y, z * 0.09 * s, 6)); }
+    const curve = new THREE.CatmullRomCurve3(back.map(([x, y]) => P(c, s, x * 0.7, y * 0.85)));
+    for (let k = 0; k < 16; k++) { const p = out(curve.getPoint(0.2 + (k / 16) * 0.76), c, 0.11 * s); if (k === 7) somAt.set(p.x, p.y, 0.142 * s); for (const z of [-1, 1]) som.push(blob(0.024 * s, 0.024 * s, 0.026 * s, p.x, p.y, z * 0.115 * s, 6)); }
     tail.push(tube([P(c, s, 0.0, -0.44), P(c, s, 0.1, -0.5), P(c, s, 0.16, -0.45)], 0.035 * s, 8, 4));
     cord.push(tube([P(c, s, 0.18, -0.2), P(c, s, 0.42, -0.26), P(c, s, 0.6, -0.2), P(c, s, 0.72, -0.3)], 0.045 * s, 8, 5)); }
   // eight weeks: every organ is laid down; it looks human
@@ -62,7 +65,7 @@ function embryo8() {
     { id: 'micro-e8-heart', name: 'Heart bulge', kind: 'beating from day 22', cls: 'organ', color: [0.5, 0.1, 0.12], geometry: fin(merge(heart)), label: at(P(C[0], s0, 0.06, 0.02, 0.14)),
       clue: 'The first organ to work: a tube that begins to beat about three weeks after fertilization and then folds and divides into four chambers. In the early embryo it is the biggest swelling on the front.',
       description: 'The heart begins as a single tube and starts to beat about day 22: the first organ to function, because the embryo is by then too large to be fed by diffusion. It loops and is divided by septa into four chambers by about week eight. Beside it at six weeks is the bulge of the liver, which makes the first blood cells after the yolk sac.' },
-    { id: 'micro-e8-somite', name: 'Somites', kind: `about ${W.SOMITES} pairs at four weeks`, cls: 'organ', color: [0.6, 0.45, 0.18], geometry: fin(merge(som)), label: at(P(C[0], s0, -0.3, 0, 0.085)),
+    { id: 'micro-e8-somite', name: 'Somites', kind: `about ${W.SOMITES} pairs at four weeks`, cls: 'organ', color: [0.6, 0.45, 0.18], geometry: fin(merge(som)), label: at(somAt),
       clue: 'Paired blocks of mesoderm in a row down the back, added one pair after another from head to tail. Each becomes a vertebra and rib, the muscle beside them, and the skin over them.',
       description: 'Paired blocks of paraxial mesoderm beside the neural tube, forming in order from head to tail (their number dates an embryo). Each divides into a part that becomes vertebra and rib (sclerotome), a part that becomes skeletal muscle (myotome) and a part that becomes the dermis (dermatome): the origin of the body\'s segments and of the strip of skin each spinal nerve serves.' },
     { id: 'micro-e8-arch', name: 'Pharyngeal arches', kind: 'at four weeks', cls: 'organ', color: [0.42, 0.28, 0.55], geometry: fin(merge(arch)), label: at(P(C[0], s0, 0.2, 0.2, 0.13)),
