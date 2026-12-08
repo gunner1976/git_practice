@@ -16,8 +16,10 @@ const W = {
   CILIA_DRAWN: 2,
   /** one goblet cell among this many cells. measured: goblet cells 9% of surface epithelium in human trachea (0-2% in distal airways); adult airways up to 25% goblet cells, 50-70% ciliated (Meyerholz and Reznikov 2022, Vet Pathol (PMC11441722), Table 1; Schamberger et al. 2015, Sci Rep (PMC4313097); https://pmc.ncbi.nlm.nih.gov/articles/PMC11441722/) */
   GOBLET_IN: 6,
-  /** the loose tissue under the lining. reference: no human measurement found */
-  LAMINA: 60,
+  /** from the surface of the lining down to the cartilage. measured: 364-454 um in the main bronchi of living people, by optical coherence tomography (Front Cell Infect Microbiol 2023, Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC10720589/) */
+  TO_CART: 400,
+  /** how much of that depth the glands are given in the drawing; the loose tissue takes what the lining, muscle and glands leave */
+  GLANDS_DRAWN: 110,
   /** how much of the cartilage plate is drawn: only its top. In the main bronchi of living people a plate is 0.9-1.25 mm thick by optical coherence tomography (Front Cell Infect Microbiol 2023, PMC10720589, Table 2) */
   CART_DRAWN: 260,
   /** the smooth muscle layer. measured: median 36 um (24-42) in 69 people without asthma, airways of all sizes together (James et al. 2009, Eur Respir J; https://pubmed.ncbi.nlm.nih.gov/19282340/) */
@@ -27,7 +29,7 @@ const W = {
 };
 
 function airway() {
-  const { U } = W, rand = rng(37), X = 150, Z = 50, yb = -W.EPI, ym = yb - W.LAMINA, yg = ym - W.MUSCLE, yc = yg - 110;
+  const { U } = W, rand = rng(37), X = 150, Z = 50, yb = -W.EPI, ym = yb - (W.TO_CART - W.EPI - W.MUSCLE - W.GLANDS_DRAWN), yg = ym - W.MUSCLE, yc = yg - W.GLANDS_DRAWN;
   const cil: THREE.BufferGeometry[] = [], cells: THREE.BufferGeometry[] = [], gob: THREE.BufferGeometry[] = [], basal: THREE.BufferGeometry[] = [];
   let gAt = V(0, 0, -99), bAt = V(0, 0, -99);
   const duct = V(96, 0, 12);

@@ -10,14 +10,16 @@ const W = {
   U: 2e-4,
   /** a small muscular artery: lumen, and its wall. measured: muscular arteries typically range from 0.1 mm to 10 mm in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   ARTERY: [500, 130] as [number, number],
-  /** the vein that runs with it: wider, with a thin wall. reference */
-  VEIN: [700, 55] as [number, number],
+  /** the vein that runs with it: its lumen. measured: small veins are 0.1-1 mm across; seen in a search result only (StatPearls, Histology, Blood Vascular System) */
+  VEIN: 700,
+  /** the wall of that vein. reference: much thinner than the artery's; no measurement of a vein this size was found */
+  VEIN_WALL: 55,
   /** arteriole, capillary, venule. measured: arteriole lumen averaging 30 um or less; capillary lumen 5-10 um; venule 8-100 um (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   ARTERIOLE: 30, CAP: 8, VENULE: 40,
 };
 
 function vessels() {
-  const { U } = W, rand = rng(7), AR = W.ARTERY[0] / 2, AW = W.ARTERY[1], VR = W.VEIN[0] / 2, VW = W.VEIN[1], L = 2200, X0 = -L / 2;
+  const { U } = W, rand = rng(7), AR = W.ARTERY[0] / 2, AW = W.ARTERY[1], VR = W.VEIN / 2, VW = W.VEIN_WALL, L = 2200, X0 = -L / 2;
   const pipe = (r: number, x0: number, x1: number, z: number, y = 0, seg = 32) => new THREE.CylinderGeometry(r, r, x1 - x0, seg, 1, true).rotateZ(Math.PI / 2).translate((x0 + x1) / 2, y, z);
   // the artery, each coat cut back further than the one outside it
   const az = 420;
@@ -77,7 +79,7 @@ function vessels() {
     { id: 'micro-ve-venule', name: 'Venule', kind: `${um(W.VENULE)} across`, cls: 'vein', color: [0.35, 0.3, 0.65], geometry: fin(merge(venule)), label: at(V(X0 + 1420, 200, -260 + W.VENULE / 2)),
       clue: 'The smallest vein, collecting from the capillaries. White cells leave the blood through the wall of these.',
       description: 'The smallest veins, collecting the blood from the capillary bed. White cells leave the blood here on their way to an infection.' },
-    { id: 'micro-ve-vein', name: 'Vein', kind: `lumen ${um(W.VEIN[0])}, wall ${um(VW)}`, cls: 'vein', color: [0.3, 0.32, 0.62], geometry: fin(merge([vein, veinIn])), open: true, label: at(V(X0 + 500, VR * 0.75, vz - VR * 0.66)),
+    { id: 'micro-ve-vein', name: 'Vein', kind: `lumen ${um(W.VEIN)}, wall ${um(VW)}`, cls: 'vein', color: [0.3, 0.32, 0.62], geometry: fin(merge([vein, veinIn])), open: true, label: at(V(X0 + 500, VR * 0.75, vz - VR * 0.66)),
       clue: 'It has the same three coats but a thin wall and a wide, easily flattened lumen. The pressure in it is low, and at any moment it holds most of the blood.',
       description: 'A vein has the same three coats as an artery but a much thinner muscle coat and a wider lumen, and collapses when empty. The pressure in it is low (a few mm Hg). Veins hold about two thirds of the blood at any moment: they are the reservoir (capacitance vessels). Half of it is drawn, to show the valve.' },
     { id: 'micro-ve-valve', name: 'Venous valve', kind: 'two cusps', cls: 'ligament', color: [0.8, 0.72, 0.75], geometry: fin(merge(cusps)), open: true, label: at(V(40, VR * 0.3, vz)),
@@ -85,7 +87,7 @@ function vessels() {
       description: 'Two pocket-shaped flaps of the lining that let blood flow only towards the heart (here to the left). With pressure so low, blood in the limbs is moved by the squeeze of the surrounding muscles (the skeletal muscle pump) and by breathing; the valves keep it from falling back. Failed valves give varicose veins. Arteries need no valves: the pressure drives the flow.' },
   ];
   const facts = [
-    `Scale: ${Math.round(U * 1e6)} times life size in every direction. The artery's lumen is ${W.ARTERY[0]} µm and its wall ${AW} µm; the vein's lumen is ${W.VEIN[0]} µm and its wall ${VW} µm; a capillary is ${W.CAP} µm.`,
+    `Scale: ${Math.round(U * 1e6)} times life size in every direction. The artery's lumen is ${W.ARTERY[0]} µm and its wall ${AW} µm; the vein's lumen is ${W.VEIN} µm and its wall ${VW} µm; a capillary is ${W.CAP} µm.`,
     'Simplified: the coats are plain tubes, cut back one after another to show them; a real capillary bed between vessels this size is millimetres away and vastly denser.',
   ];
   return { parts, facts };

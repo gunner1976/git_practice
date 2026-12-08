@@ -10,8 +10,8 @@ const D = {
   U: 2.6e-4,
   /** thickness of each layer. measured: cortex 1 mm (0.7-1.3 mm); zones about 15% glomerulosa, 75% fasciculata, 10% reticularis (monkey) (WebPathology adrenal histology (cortex, human, search snippet); UNSW Embryology: Adrenal histology 002 (zones, monkey); https://embryology.med.unsw.edu.au/embryology/index.php/File:Adrenal_histology_002.jpg). Cortex thickness figure is human but seen only in a search snippet of https://webpathology.com/images/endocrine/adrenal/adrenal-histology/41608 (page returned 403); another snippet (Springer atlas) gave about 2 mm. Zone percentages on the page I opened are for monkey; a human autopsy study (Bangladesh, IMSEAR, snippet only, host unreachable) gave 14% / 78% / 7.5%, while another snippet put the reticularis at 27-37% of cortical width in men. CAPSULE 100 and MEDULLA 600 were not covered by any source */
   CAPSULE: 100, GLOM: 150, FASC: 800, RETIC: 200, MEDULLA: 600,
-  /** a cord of the fasciculata, one or two cells wide. reference: no width of a cord was found; a fasciculata cell is 18 um across in the rat, so two side by side would be 36 */
-  CORD: 34,
+  /** a cell of the fasciculata; a cord is drawn two cells wide. measured: 18 um across in the rat (isolated cells) and 17 um in the dolphin; no human figure found (Roskelley and Auersperg 1990, In Vitro Cell Dev Biol 26:493; https://pubmed.ncbi.nlm.nih.gov/2161828/) */
+  FASC_CELL: 18,
   /** a sinusoid between cords. measured: 5.5 um (sd 1.8) in the fasciculata of the rat, from casts of the vessels; no human figure found (Nakamura and Masuda 1981, Tohoku J Exp Med 134:203; https://www.jstage.jst.go.jp/article/tjem1920/134/2/134_2_203/_pdf) */
   SINUS: 6,
   /** a vein of the medulla, on its way to the central vein. reference: no measurement found; the central vein itself is 1.7 mm across where it leaves the gland (Matsuura et al., CT; https://www.ctisus.com/learning/journalclub/233137), too wide for this view */
@@ -26,7 +26,7 @@ function adrenal() {
   const glom: THREE.BufferGeometry[] = [], fasc: THREE.BufferGeometry[] = [], sinus: THREE.BufferGeometry[] = [], retic: THREE.BufferGeometry[] = [], med: THREE.BufferGeometry[] = [], nerve: THREE.BufferGeometry[] = [];
   for (let x = -X + 30; x < X; x += 60) for (let z = zb + 30; z < zf[1]; z += 58) glom.push(blob(27, D.GLOM / 2 - 4, 27, x + (rand() - 0.5) * 8, (y1 + y2) / 2, z, 10));
   for (let x = -X + 22; x < X; x += 44) for (let z = zb + 20; z < zf[2]; z += 44) {
-    fasc.push(new THREE.CylinderGeometry(D.CORD / 2, D.CORD / 2, D.FASC, 8).translate(x, (y2 + y3) / 2, z));
+    fasc.push(new THREE.CylinderGeometry((2 * D.FASC_CELL) / 2, (2 * D.FASC_CELL) / 2, D.FASC, 8).translate(x, (y2 + y3) / 2, z));
     if (x + 22 < X) sinus.push(new THREE.CylinderGeometry(D.SINUS / 2, D.SINUS / 2, y1 - y4, 5, 1, true).translate(x + 22, (y1 + y4) / 2, z + 22));
   }
   const nodes: THREE.Vector3[][][] = [];
@@ -45,7 +45,7 @@ function adrenal() {
     { id: 'micro-ad-glom', name: 'Zona glomerulosa', kind: `${um(D.GLOM)} · aldosterone`, cls: 'organ', color: [0.75, 0.5, 0.2], geometry: fin(merge(glom)), label: at(-210, (y1 + y2) / 2, zf[1] + 6),
       clue: 'The thin outermost layer of the cortex, its cells in rounded clusters. It makes the hormone that makes the kidney keep sodium, and it answers to angiotensin II and to potassium.',
       description: 'The outer zone of the cortex: cells in rounded clusters. It makes aldosterone, the main mineralocorticoid, which acts on the distal tubule and collecting duct to reabsorb sodium (and water with it) and secrete potassium and H+: it raises blood volume and pressure. It is driven by angiotensin II (the renin–angiotensin system) and by high plasma potassium, and little by ACTH. "Salt."' },
-    { id: 'micro-ad-fasc', name: 'Zona fasciculata', kind: `${um(D.FASC)} · cortisol`, cls: 'organ', color: [0.8, 0.68, 0.25], geometry: fin(merge(fasc)), label: at(-200, (y2 + y3) / 2, zf[2] + D.CORD / 2),
+    { id: 'micro-ad-fasc', name: 'Zona fasciculata', kind: `${um(D.FASC)} · cortisol`, cls: 'organ', color: [0.8, 0.68, 0.25], geometry: fin(merge(fasc)), label: at(-200, (y2 + y3) / 2, zf[2] + (2 * D.FASC_CELL) / 2),
       clue: 'The thick middle layer of the cortex: long straight cords of pale, fat-filled cells. It makes the stress hormone that raises blood glucose and damps the immune system, under ACTH.',
       description: 'The wide middle zone: straight cords of cells, pale with droplets of cholesterol. It makes cortisol, the main glucocorticoid: it raises blood glucose (gluconeogenesis, protein breakdown), and suppresses inflammation and immunity. Driven by ACTH from the anterior pituitary (which is driven by CRH from the hypothalamus); cortisol feeds back on both. "Sugar."' },
     { id: 'micro-ad-retic', name: 'Zona reticularis', kind: `${um(D.RETIC)} · androgens`, cls: 'organ', color: [0.6, 0.3, 0.25], geometry: fin(merge(retic)), label: at(-190, (y3 + y4) / 2, zf[3] + 6),
