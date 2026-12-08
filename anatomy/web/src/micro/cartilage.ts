@@ -14,7 +14,7 @@ const H = {
   PERICHONDRIUM: 100,
   /** a collagen fibre of tendon, across. measured: type I collagen fibers: length about mm and diameter about 10 um (Salvatore); fiber diameters consistently between 10 and 50 um in rat tendons, said to be conserved in larger species (Lee); fascicles 50-300 um (Wikipedia) (Salvatore L et al., Front Bioeng Biotechnol 2021 (PMC8112590); Lee AH, Elliott DM, J Anat 2019 (PMC6326909, abstract); Wikipedia, Tendon (last resort, for fascicles only); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8112590&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6326909&rettype=xml ; https://en.wikipedia.org/wiki/Tendon) */
   FIBRE: 12,
-  /** a tendon cell: length and width. reference: long and flat, tens of um by a few um */
+  /** a tendon cell: length and width. measured: length: 20-70 um (tenoblasts), 80-300 um (mature tenocytes); mouse cell body 60 um (embryo) falling to 27 um (6 weeks); rat 15-25 um. Width: 4-7 um (rat), 8-20 um (tenoblasts) (Franchi et al. 2007, ScientificWorldJournal 7:404-20; Kalson et al. 2015, eLife 4:e05958 (mouse tail tendon, serial block-face EM); J Vet Med Sci 2017;79(12), PMC5745172 (quoting rat tail tendon data); https://cris.unibo.it/retrieve/handle/11585/47275/e1dcb334-d8c5-7715-e053-1705fe0a6cc9/132725.pdf ; https://pmc.ncbi.nlm.nih.gov/articles/PMC4438642/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC5745172/) */
   TENOCYTE: [60, 6] as [number, number],
   /** capillary. measured: diameter of a capillary lumen ranges from 5-10 micrometers (OpenStax Anatomy and Physiology 2e sec. 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 8,

@@ -22,8 +22,8 @@ const K = {
   BACTERIUM: 2,
   /** how many times too large the bacteria are drawn */
   BACTERIA_DRAWN: 2,
-  /** lymphoid nodule. reference */
-  NODULE: 150,
+  /** the lymphoid nodule as drawn: far too small. Real ones in the human colon average 0.7-0.8 mm across, range 0.5-2 mm (Nascimbeni et al. 2005, Mod Pathol 18:681), wider than this whole block */
+  NODULE_DRAWN: 150,
 };
 
 function colon() {
@@ -49,7 +49,7 @@ function colon() {
   for (let r = 0; r < Math.round(K.MUSCLE / 11); r++) for (let z = -44 + (r % 2) * 5.5; z <= 44; z += 11) muscle.push(new THREE.CylinderGeometry(5.2, 5.2, 300, 6).rotateZ(Math.PI / 2).translate(0, -depth - 14 - r * 11, z));
   const bl = K.BACTERIUM * K.BACTERIA_DRAWN; let bAt = V(0, 0, -99);
   for (let k = 0; k < 420; k++) { const p = V(-140 + rand() * 280, 14 + K.MUCUS + rand() * 70, -42 + rand() * 84), d = V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize().multiplyScalar(bl / 2); bact.push(stick(p.clone().sub(d), p.clone().add(d), bl * 0.22, 4, true)); if (p.z > bAt.z && p.y < 14 + K.MUCUS + 20) bAt = p; }
-  const nc = V(-47, -depth + 80, -30), nodule = blob(K.NODULE / 2 * 0.55, K.NODULE / 2, K.NODULE / 2 * 0.45, nc.x, nc.y, nc.z, 14);
+  const nc = V(-47, -depth + 80, -30), nodule = blob(K.NODULE_DRAWN / 2 * 0.55, K.NODULE_DRAWN / 2, K.NODULE_DRAWN / 2 * 0.45, nc.x, nc.y, nc.z, 14);
 
   const mid = (-depth - K.MUSCLE + 14 + K.MUCUS + 70) / 2, lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(0, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3, dz = 0) => new THREE.Vector3(v.x * U, (v.y - mid) * U + lift, (v.z + dz) * U);
   const um = (v: number) => `${v} µm`;
@@ -69,7 +69,7 @@ function colon() {
     { id: 'micro-cn-cap', name: 'Capillaries', kind: `${um(K.CAP)} across`, cls: 'artery', color: [0.75, 0.14, 0.12], geometry: fin(merge(caps)), label: at(V(47, -190, 28), K.CAP / 2),
       clue: 'They carry off the water and salts that the lining takes back, to the portal vein and the liver.',
       description: 'The capillaries of the lamina propria, between the crypts. Blood from the colon drains, like the rest of the gut, to the portal vein and so first to the liver.' },
-    { id: 'micro-cn-nodule', name: 'Lymphoid nodule', kind: `${um(K.NODULE)} tall`, cls: 'organ', color: [0.4, 0.4, 0.7], geometry: fin(nodule), label: at(nc.clone().add(V(0, 20, K.NODULE * 0.2))),
+    { id: 'micro-cn-nodule', name: 'Lymphoid nodule', kind: 'drawn far too small: really 0.5–2 mm', cls: 'organ', color: [0.4, 0.4, 0.7], geometry: fin(nodule), label: at(nc.clone().add(V(0, 20, K.NODULE_DRAWN * 0.2))),
       clue: 'A cluster of lymphocytes in the wall, keeping watch on what lives in the gut. The appendix is packed with them.',
       description: 'Gut-associated lymphoid tissue: clusters of B and T cells in the lining that sample the gut contents and make IgA, the antibody secreted onto mucous surfaces. They are numerous in the colon and fill the wall of the appendix.' },
     { id: 'micro-cn-muscle', name: 'Muscularis mucosae', kind: `${um(K.MUSCLE)} thick`, cls: 'muscle', color: [0.6, 0.22, 0.2], geometry: fin(merge(muscle)), label: at(V(-100, -depth - 14, 44), 5),
@@ -78,7 +78,7 @@ function colon() {
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction, except the bacteria. Three crypts ${depth} µm deep, ${K.CRYPT[1]} µm apart; the middle one is cut in half.`,
-    `Not to scale: the bacteria are drawn ${K.BACTERIA_DRAWN} times too large, and far fewer than there are. The gap between them and the cells is the inner layer of mucus (about ${K.MUCUS} µm), which is not drawn.`,
+    `Not to scale: the bacteria are drawn ${K.BACTERIA_DRAWN} times too large, and far fewer than there are. The gap between them and the cells is the inner layer of mucus (about ${K.MUCUS} µm), which is not drawn. The lymphoid nodule is drawn far too small: real ones are 0.5 to 2 mm across, wider than this whole block.`,
     'Compare the small intestine: there, villi and digestion; here, a flat surface with deep crypts, many goblet cells, and absorption of water.',
   ];
   return { parts, facts };

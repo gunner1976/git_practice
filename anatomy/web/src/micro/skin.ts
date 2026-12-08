@@ -16,8 +16,8 @@ const K = {
   HAIR: 70, FOLLICLE: 200,
   /** eccrine sweat gland: its coil, the secretory tubule the coil is wound from, and the length of that tubule. measured: tubule about 40 um across and 3.5 mm long (Taylor and Machado-Moreira 2013, Extrem Physiol Med; https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/); the coil 500-700 um across is from Wikipedia only (an uncited table) */
   SWEAT: [550, 40, 3500] as [number, number, number],
-  /** the duct from the coil to the pore. reference: narrower than the secretory tubule; no measurement found */
-  SWEAT_DUCT: 25,
+  /** the duct from the coil to the pore. measured: 50-80 um outside, lumen 10-20 um; the same table gives the secretory tubule as 60-120 um outside, wider than the 40 um used above from another source (Sonner et al. 2015, Biomicrofluidics 9:031301, Table I; https://pmc.ncbi.nlm.nih.gov/articles/PMC4433483/) */
+  SWEAT_DUCT: 50,
   /** Meissner corpuscle; Pacinian corpuscle. measured: Meissner 80-150 um long and 20-40 um in diameter; finger corpuscles 108 +/- 24 by 64 +/- 9 um, toes 87 by 34 um; Pacinian about 1 mm, reaching up to 3-4 mm in adult hands (StatPearls: Meissner corpuscle (NBK518980, search snippet); Transl Res Anat 2023 finger and toe study (snippet); BioNumbers 112606 citing Zimmerman et al. 2014, Science; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112606). Only the BioNumbers page was opened; NCBI Bookshelf, DOAJ and Radiopaedia were blocked, so the Meissner figures and the 1 mm Pacinian length (Radiopaedia) come from search snippets. Pacinian length 1000 is supported; its width of 600 was not found for humans (macaque hand: 88-1240 um wide, PMC1259863 snippet) */
   MEISSNER: [100, 50] as [number, number], PACINIAN: [1000, 600] as [number, number],
   /** a fat cell. measured: adipocyte diameter from 20 um to several hundred um; mean 75-80 um in lean people, about 120 um in severe obesity (Li, Spalding et al. 2022, The regulation of adipocyte growth in white adipose tissue, Front Cell Dev Biol (PMC9723158); https://pmc.ncbi.nlm.nih.gov/articles/PMC9723158) */

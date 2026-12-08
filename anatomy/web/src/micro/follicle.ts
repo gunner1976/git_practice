@@ -15,7 +15,7 @@ const G = {
   OOCYTE: 110, NUCLEUS: 40, ZONA: 15,
   /** a granulosa cell. measured: human granulosa cell volume 1140 um3 (equivalent sphere about 13 um across) (Dhar et al. 1996 as cited in arXiv 1311.3248 (search snippet only); https://arxiv.org/pdf/1311.3248). Weak and borderline. The figure was seen only in a search snippet */
   GRANULOSA: 11,
-  /** theca interna and externa, each. reference */
+  /** theca interna and externa, each. measured: rat antral follicle: whole theca 42.6 +/- 4.9 um (so about 21 um per layer if equal); rat theca interna 28.2 +/- 9.8 um; koala interna 41.9, externa 42.6 um; cow dominant follicle interna about 75 um (PMC13542292 (rat polycystic-ovary study, control group); meeting abstract PMC12047099 (rat); Pagliarani et al. 2023, Biology (koala); Iber & De Geyter 2013, BMC Syst Biol (cow, citing earlier work); https://pmc.ncbi.nlm.nih.gov/articles/PMC13542292/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC12047099/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC10669549/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3726369/). Animal data only; no human measurement found */
   THECA: 22,
   /** primordial follicle: oocyte, and whole. measured: primordial follicle about 40-44 um, oocyte about 29-35 um (NICHD Ovarian Nomenclature Workshop 2021 table; https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021) */
   PRIMORDIAL: [28, 40] as [number, number],

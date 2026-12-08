@@ -10,12 +10,12 @@ const D = {
   U: 0.045,
   /** the functional layer: late in the first half of the cycle, and late in the second. measured: Functional layer occupies the upper two thirds of the entire thickness; ultrasound (both walls) 9.2 mm late follicular, 10.4 +/- 0.3 mm at ovulation; 7 to 14 mm favourable range later (GLOWM, The Endometrial Cycle; Baerwald & Pierson 2004, Ultrasound Obstet Gynecol 24:453 (PMC2891966); https://www.glowm.com/section-view/heading/The-Endometrial-Cycle/item/292). Secretory 7-14 mm (Wikipedia Endometrium, last-resort source; Radiopaedia snippet 7-16 mm) gives 2.3-5.3 mm (model 5.5, at the top end) */
   FUNCTIONAL: [3, 5.5] as [number, number],
-  /** the basal layer, which is not shed. reference: about 1 mm */
+  /** the basal layer, which is not shed. measured: 0.5 mm; 0.5-1 mm; 1 mm; 1-2 mm (different authors) (Cousins et al. 2021, Front Cell Dev Biol (0.5 mm, citing McLennan & Rydell 1965); Vet Med Sci, PMC9297784 (0.5-1 mm); J Clin Med 2022, PMC9316454 (1 mm, Setoguchi 1979); review PMC7364758 (1-2 mm); https://pmc.ncbi.nlm.nih.gov/articles/PMC8063057/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC9297784/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC9316454/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC7364758/) */
   BASAL: 1,
   /** a gland, across: straight and narrow, then wide and coiled. measured: Diameter of glands 126.5 +/- 17.6 um in control cycles, biopsy on day 6 after ovulation (Sirayapiwat et al. 2007, J Assist Reprod Genet 24:579 (PMC3455003); https://pmc.ncbi.nlm.nih.gov/articles/PMC3455003/) */
   GLAND: [0.06, 0.13] as [number, number],
-  /** a spiral artery. reference: about 0.05-0.1 mm */
-  ARTERY: 0.07,
+  /** a spiral artery. measured: mean 0.023 mm in the late secretory phase, in three women, the only direct measurement found; the 0.2 mm often quoted is for pregnancy (Huang, Chen and Chen 1996, Zhonghua Fu Chan Ke Za Zhi 31:523, abstract; https://pubmed.ncbi.nlm.nih.gov/9275437/) */
+  ARTERY: 0.025,
   /** depth of muscle drawn; the muscle coat is 12-15 mm thick in all */
   MUSCLE: 2.2,
 };

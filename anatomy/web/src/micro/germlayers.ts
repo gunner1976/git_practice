@@ -10,13 +10,13 @@ const G = {
   U: 5e-4,
   /** width of the embryonic disc drawn. measured: Carnegie stage 8 (week 3, days 17-19) embryonic discs: 0.58 x 0.78 mm, 1.13 x 0.77 mm, 0.98 x 0.7 mm, 0.67 x 0.5 mm, 1.25 x 0.68 mm; widths about 0.4-1.4 mm (UNSW Embryology, Carnegie stage 8 (specimen list after O'Rahilly & Muller 1987); https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_8) */
   WIDTH: 760,
-  /** the neural tube, across. reference: about 100-150 um when it closes */
+  /** the neural tube, across. measured: mouse: about 100 um dorsoventrally at E8.5, 250-350 um at E9.5 (Cohen et al. 2015, Nat Commun 6:6709; PLoS Comput Biol, PMC11501038; Development, PMC7929933; https://pmc.ncbi.nlm.nih.gov/articles/PMC4396374/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC11501038/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC7929933/) */
   TUBE: 130,
-  /** the notochord. reference: about 40-60 um */
+  /** the notochord. measured: 40-60 um wide (mouse embryo) (Koyama et al. 2022, Front Cell Dev Biol 10:864135; https://pmc.ncbi.nlm.nih.gov/articles/PMC9001851/) */
   NOTOCHORD: 46,
   /** a somite. measured: 80 um long on average when the first somites form (O'Rahilly and Muller 1987, Developmental Stages in Human Embryos, stage 10; https://embryology.med.unsw.edu.au/embryology/index.php/1987_Developmental_Stages_In_Human_Embryos_-_Stage_10) */
   SOMITE: 80,
-  /** thickness of each layer of cells as drawn. reference: one cell to a few cells thick, 15-40 um */
+  /** thickness of each layer of cells as drawn. measured: 16-30 um (epiblast / embryonic ectoderm, 1-2 cells thick; cattle) (van Leeuwen et al. 2015, PLoS One (cattle embryos, hatched blastocyst to early gastrulation); https://pmc.ncbi.nlm.nih.gov/articles/PMC4468082/) */
   LAYER: 26,
   /** thickness of each slice drawn */
   SLICE: 70,
