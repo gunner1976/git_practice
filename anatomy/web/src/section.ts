@@ -554,6 +554,9 @@ const COMPOSITE_FS = /* glsl */`
     else if (cls == ${id('medulla')}) s = sMedulla(q, fd, mag);
     else if (cls == ${id('white_matter')}) { s = sPlain(q, srgb(0.95, 0.92, 0.85), 0.0011, 0.05, 0.4); s.col *= 0.96 + 0.08 * fbm(q * 40.0); }
     else if (cls == ${id('eye')}) s = sPlain(q, srgb(0.78, 0.83, 0.88), 0.002, 0.03, 0.8);
+    else if (cls == ${id('cornea')}) s = sPlain(q, srgb(0.74, 0.82, 0.88), 0.0004, 0.02, 0.9);          // the clear media: cornea, lens, aqueous and vitreous
+    else if (cls == ${id('retina')}) s = sPlain(q, srgb(0.40, 0.12, 0.10), 0.0005, 0.1, 0.4);           // retina and choroid
+    else if (cls == ${id('iris')}) s = sPlain(q, srgb(0.46, 0.25, 0.19), 0.0006, 0.15, 0.4);            // iris and ciliary body
     else s = sPlain(q, srgb(0.76, 0.44, 0.41), 0.0018, 0.2, 0.4);
 
     if (uDebug == 3) { gl_FragColor = vec4(s.col, 1.0); return; }

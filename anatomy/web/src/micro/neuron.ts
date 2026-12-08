@@ -8,19 +8,21 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const S = {
   /** metres of the scene per micrometre: 400 times life size */
   U: 4e-4,
-  /** cell body, across. reference: 50-80 um for a motor neuron of the spinal cord */
+  /** cell body, across. measured: large (alpha) motoneuron cell bodies 33-59 um, intermediate 24-33 um, human L5 (Kawamura, O'Brien, Okazaki and Dyck 1977 J Neuropathol Exp Neurol 36:861; https://mayoclinic.elsevierpure.com/en/publications/lumbar-motoneurons-of-man-ii-the-number-and-diameter-distribution) */
   SOMA: 55,
-  /** nucleus. reference: about 15 um, pale, with one dark nucleolus */
+  /** nucleus. measured: motor cell bodies 67-135 um with a nucleus of 11-18 um (classic description) (Ferrucci et al. 2018 Histol Histopathol 33:1021 (review, quoting an older description); https://air.unimi.it/retrieve/ac8ba2d2-f917-47af-9b47-46b2ac2127af/Ferrucci-33-1021-1046-2018_compressed.pdf). Weak support: figure seen only in a search-result snippet, the PDF could not be read as text, and the species of the quoted description was not confirmed. Pale nucleus with a single prominent nucleolus is confirmed by several university histology pages (snippets) */
   NUCLEUS: 15,
-  /** axon, and the outside of its myelin. reference: axon 6 um, myelin taking the fibre to 10 um (the axon about 0.6 of the whole) */
+  /** axon, and the outside of its myelin. measured: optimal g-ratio (axon/fibre) 0.6, matches some peripheral fibres; large human ventral-root motor axons are over 7 um (Chomiak and Hu 2009 PLoS One (PMC2771903), after Rushton 1951; https://pmc.ncbi.nlm.nih.gov/articles/PMC2771903/). Absolute sizes only loosely checked: a human post-mortem study classes ventral-root fibres over 7 um as motor (snippet); the human alpha-fibre peak diameter (Kawamura 1977 part I) could not be read */
   AXON: 6, FIBRE: 10,
   /** internode: the stretch of myelin made by one Schwann cell. measured: about 100 times the outer diameter of the fibre (Nat Commun 2015, 10.1038/ncomms9073) */
   INTERNODE: 1000,
   /** node of Ranvier, the bare gap. measured: 1-1.5 um (eLife 2017;6:e23329, in rat) */
   NODE: 1.2,
-  /** a dendrite where it leaves the cell body, and how far the dendrites reach. reference: about 5 um; a few hundred um */
-  DENDRITE: 5, REACH: 380,
-  /** axon terminal (bouton). reference: 1-2 um */
+  /** a dendrite where it leaves the cell body. measured: 8 um in a spinal alpha-motoneuron (SynapseWeb table after Fiala and Harris 1999; https://synapseweb.clm.utexas.edu/tutorials/morphology-dendrites/some-typical-dimensions-dendrites-few-types-neurons). Animal: cat; no human figure found */
+  DENDRITE: 8,
+  /** how far the dendrites are drawn. They are cut short: in the same cell they extend about 1,100 um */
+  REACH: 380,
+  /** axon terminal (bouton). measured: cortical boutons average major diameter 1.1 um; C-boutons on alpha-motoneurons 3-6 um in human (3-8 um cat) (Bunce et al. 2011 Neuroimage (PMC3500621, snippet); Deardorff et al. 2014 Front Neural Circuits (PMC4167003); https://pmc.ncbi.nlm.nih.gov/articles/PMC4167003/). 2 um lies between ordinary boutons (about 1 um, rhesus monkey cortex, snippet only) and the large C-boutons on human motoneurons (3-6 um, full text read, citing Pullen 1992) */
   BOUTON: 2,
 };
 
@@ -112,7 +114,7 @@ function neuron() {
       description: 'A short piece of the skeletal muscle fibre this motor neuron drives. Acetylcholine opens the nicotinic receptors of its motor end plate; the fibre depolarizes, fires its own action potential and contracts. One motor neuron and all the fibres it drives are a motor unit.' },
   ];
   const facts = [
-    `Scale: ${Math.round(U * 1e6)} times life size in every direction. The cell body is ${S.SOMA} µm across and the dendrites reach about ${S.REACH} µm; the axon is ${S.AXON} µm thick, and what is drawn of it is ${((y0 - endY) / 1000).toFixed(1)} mm long: three stretches of myelin of ${S.INTERNODE / 1000} mm each, a hundred times the fibre's thickness, which is the measured proportion.`,
+    `Scale: ${Math.round(U * 1e6)} times life size in every direction. The cell body is ${S.SOMA} µm across and the dendrites are drawn out to about ${S.REACH} µm and cut short there (in life they reach about a millimetre); the axon is ${S.AXON} µm thick, and what is drawn of it is ${((y0 - endY) / 1000).toFixed(1)} mm long: three stretches of myelin of ${S.INTERNODE / 1000} mm each, a hundred times the fibre's thickness, which is the measured proportion.`,
     'Simplified: the branching of the dendrites is generated, not traced from a real cell; a real motor neuron has thousands of incoming synapses and its dendrites reach further; the axon is cut short.',
   ];
   return { parts, facts };

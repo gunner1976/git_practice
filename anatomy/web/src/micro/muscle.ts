@@ -8,19 +8,21 @@ import { along, rod, blob, rng, merge, V, tube, stick, type MicroPart, type Micr
 const M = {
   /** metres of the scene per micrometre: 3000 times life size */
   U: 3e-3,
-  /** fibre diameter. reference: 10-100 um; a slender one is drawn so that every myofibril in it can be */
+  /** fibre diameter. measured: skeletal muscle fibres up to 100 um in diameter and up to 30 cm long (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle) */
   FIBRE: 24,
-  /** myofibril diameter. reference: 1-2 um */
+  /** myofibril diameter. measured: myofibrils approximately 1.2 um in diameter (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle) */
   FIBRIL: 1.2,
   /** sarcomere at rest, and its A band (the length of the thick filaments). measured: thick filaments 1.65 um (PMC5034364); sarcomere 2.0-2.5 um is the usual range */
   SL: 2.5, A: 1.65,
-  /** T tubule and the tubes of the sarcoplasmic reticulum. reference: about 0.1 um and 0.05 um; in skeletal muscle the T tubules lie where A and I bands meet, two to a sarcomere */
-  TT: 0.12, SR: 0.06,
-  /** nucleus: length and width. reference: about 10 by 3 um, many to a fibre, under the membrane */
+  /** T tubule, across; in skeletal muscle they lie where A and I bands meet, two to a sarcomere. measured: mean 86 nm (rat), 91 nm (toad), 96 nm (zebrafish) (Hall et al. 2020 Nat Commun; https://pmc.ncbi.nlm.nih.gov/articles/PMC7381618/). Animals: no human figure found */
+  TT: 0.09,
+  /** tubes of the sarcoplasmic reticulum. reference: about 0.05 um */
+  SR: 0.06,
+  /** nucleus: length and width. measured: myonuclear length 11-25 um, elongated, lying just under the sarcolemma; over 100 myonuclei per mm of human fibre (Van der Meer et al., review Is the myonuclear domain size fixed (MMU e-space); https://e-space.mmu.ac.uk/595925/2/nucleardomainreview.pdf). Weak: seen in a search-result snippet; species of the 11-25 um range not stated (the review's own measurements are rat). Width 3 was not found */
   NUCLEUS: [10, 3] as [number, number],
-  /** mitochondrion. reference: about 1 by 0.5 um, in pairs beside the Z lines */
+  /** mitochondrion. measured: intermyofibrillar mitochondria cross-sectional size 0.27 +/- 0.20 um2; mainly in the I band on each side of the Z line (J Appl Physiol 2013, Mitochondrial morphology, topology and membrane interactions in skeletal muscle (PMC3544498); https://pmc.ncbi.nlm.nih.gov/articles/PMC3544498/). Animal: mouse soleus. Paired position beside the Z line is confirmed by human and mouse EM figure legends (snippets) */
   MITO: [1.0, 0.5] as [number, number],
-  /** capillary. reference: 5-8 um */
+  /** capillary. measured: capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, 20.1 Structure and Function of Blood Vessels; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 6,
 };
 

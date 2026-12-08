@@ -8,7 +8,7 @@ import { rod, blob, merge, V, stick, type MicroPart, type MicroScene } from './k
 const F = {
   /** metres of the scene per nanometre: 200,000 times life size */
   U: 2e-4,
-  /** sarcomere at rest. reference: 2.0-2.5 um */
+  /** sarcomere at rest. measured: each sarcomere approximately 2 um; human vastus lateralis in vivo 2.84 +/- 0.16 um at rest (knee 50 deg); human optimal length about 2.64 um (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; Chen et al. 2016 J Biomech (snippet); https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle). 2400 nm lies between the textbook 2 um (20% lower, page read) and direct in-vivo human measurements of 2.6-2.85 um (snippets) */
   SL: 2400,
   /** thick filament: length, diameter. measured: 1.65 um long, the same in every vertebrate muscle (PMC5034364); reference: 15 nm thick */
   THICK: [1650, 15] as [number, number],
@@ -16,7 +16,7 @@ const F = {
   THIN: [1100, 8] as [number, number],
   /** thick filaments stand in a hexagonal array. measured: the arrangement (NBK28204); reference: about 42 nm apart */
   LATTICE: 42,
-  /** myosin heads: one crown of three pairs every 14.3 nm, none in the middle 160 nm. reference */
+  /** myosin heads: one crown of three pairs every 14.3 nm, none in the middle 160 nm. measured: crowns of heads separated by 14.3 nm, repeat 42.9 nm, three myosin molecules per crown; bare zone about 160 nm wide (Luther and Squire 2014 Biology (PMC4280514); Taylor et al. 2015 PNAS 112:E3806 (PMC4517226); https://pmc.ncbi.nlm.nih.gov/articles/PMC4280514/) */
   CROWN: 14.3, BARE: 160,
   /** tropomyosin spans seven actins, with one troponin: every 38.5 nm along the thin filament. reference */
   TROPONIN: 38.5,

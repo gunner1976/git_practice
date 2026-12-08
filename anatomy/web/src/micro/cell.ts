@@ -8,21 +8,21 @@ import { blob, rng, merge, V, tube, stick, coil as coilIn, type MicroPart, type 
 const E = {
   /** metres of the scene per micrometre: 6000 times life size */
   U: 6e-3,
-  /** the cell, across. reference: 10-30 um for most animal cells */
+  /** the cell, across. measured: HeLa about 20 um diameter when confluent (about 40 um when spread thin); volume 500-4000 um3 (Milo and Phillips, Cell Biology by the Numbers: How big is a human cell; https://book.bionumbers.org/how-big-is-a-human-cell/) */
   CELL: 20,
-  /** nucleus, nucleolus, a nuclear pore. reference: about 6 um, 1.5 um, 0.12 um */
+  /** nucleus, nucleolus, a nuclear pore. measured: nucleus 7.5 um, range 5-10 um; nucleoli 0.5-5.0 um; nuclear pore complex outer diameter about 120 nm (BioNumbers 100440 (nucleus, Roskams and Rodgers LabRef); BioNumbers 107498 (nucleoli); Hoelz, Glavy and Beck 2016 Nat Struct Mol Biol (PMC5156573); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100440). Nucleolus range seen only in a search-result snippet of BioNumbers 107498 (generic eukaryote, wide range) */
   NUCLEUS: 6, NUCLEOLUS: 1.5, PORE: 0.12,
-  /** mitochondrion: width and length. reference: 0.5-1 by 1-4 um */
+  /** mitochondrion: width and length. measured: length roughly 2 um, diameter roughly 1 um (textbook depiction); other texts 0.5-1 um wide, 1-5 um long (Milo and Phillips, Cell Biology by the Numbers: How big are mitochondria; https://book.bionumbers.org/how-big-are-mitochondria/). Width 0.6 is below the 1 um in this source but inside the 0.5-1 um width given by Open University OpenLearn and a PMC review (those two seen as search snippets only) */
   MITO: [0.6, 2.0] as [number, number],
-  /** lysosome and peroxisome. reference: 0.2-0.8 um and 0.2-0.5 um */
+  /** lysosome and peroxisome. measured: lysosome about 0.5 um; peroxisome 0.5 um (histology text), most peroxisomes 0.1-0.2 um (review) (Jennings and Premanandan, Veterinary Histology 1.7 Degradation Organelles (LibreTexts); BioNumbers 113108 (Michels et al.); https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Veterinary_Histology_(Jennings_and_Premanandan)/01%3A_The_Cell/1.07%3A_Degradation_Organelles). NIGMS gives lysosomes 50-3000 nm (snippet) */
   LYSOSOME: 0.5, PEROXISOME: 0.3,
-  /** Golgi: a stack of about five cisternae about 1 um across. reference */
+  /** Golgi: a stack of about five cisternae about 1 um across. measured: 4-8 cisternae per stack in mammalian cells; tomogram of about 1 x 1 x 4 um holds two stacks of seven cisternae (Ladinsky et al. 1999 J Cell Biol (PMC2150572); cisternae count from NCBI Bookshelf NBK6268 (snippet); https://pmc.ncbi.nlm.nih.gov/articles/PMC2150572/). Animal: rat (NRK kidney cell line) */
   GOLGI: 1.2,
-  /** ribosome. reference: 25-30 nm */
+  /** ribosome. measured: eukaryotic ribosomes 25-30 nm in diameter (prokaryotic 20 nm) (Martin-Villanueva et al. 2024 Biomolecules (PMC11274626); https://pmc.ncbi.nlm.nih.gov/articles/PMC11274626/). StatPearls NBK563126 gives the same 25-30 nm (snippet) */
   RIBOSOME: 0.03,
-  /** centriole: width and length. reference: 0.2 by 0.5 um */
+  /** centriole: width and length. measured: diameter about 200-220 nm; length 150 nm (fly embryo) to 500 nm (human somatic cells) (J Cell Biol 2018;217:823, Building the right centriole for each cell type; https://rupress.org/jcb/article/217/3/823/39074/Building-the-right-centriole-for-each-cell-type). Figures seen in the search-result snippet of this page, page itself not opened */
   CENTRIOLE: [0.2, 0.5] as [number, number],
-  /** microtubule and actin filament, across. reference: 25 nm and 7 nm */
+  /** microtubule and actin filament, across. measured: microtubules 20-25 nm; actin microfilaments 5-7 nm (SynapseWeb (Harris lab, Univ. Texas): Relative sizes of cellular ultrastructural elements; https://synapseweb.clm.utexas.edu/8-how-small-it) */
   MT: 0.025, ACTIN: 0.007,
 };
 

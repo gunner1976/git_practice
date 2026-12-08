@@ -8,17 +8,17 @@ import { blob, merge, V, tube, stick, type MicroPart, type MicroScene } from './
 const O = {
   /** metres of the scene per micrometre: 1000 times life size */
   U: 1e-3,
-  /** basilar membrane: width and thickness. reference: about 100 um wide at the base of the cochlea to 500 um at the apex */
-  BM: [300, 5] as [number, number],
-  /** height of the organ, basilar membrane to the tops of the hair cells. reference */
+  /** basilar membrane: width and thickness. measured: 126 um wide at the base of the cochlea to 418 um at the apex; its fibrous layer is about 1 um thick, and with the layer of cells that covers it underneath 12-25 um, drawn here as one (Liu et al. 2015 Cell Tissue Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC4412841/) */
+  BM: [300, 12] as [number, number],
+  /** height of the organ, basilar membrane to the tops of the hair cells. reference: no human figure found; in the guinea pig the pillar cells that span it are 55-75 um */
   HEIGHT: 55,
-  /** inner hair cell: length and width. reference: about 35 um by 10 um */
+  /** inner hair cell: length and width. measured: average inner hair cell length 34.0 um (SD 4.4, n = 31), no systematic change along the cochlea (PLoS One 2012;7:e49338, Structure and Mechanics of Supporting Cells in the Guinea Pig Organ of Corti (PMC3492263); https://pmc.ncbi.nlm.nih.gov/articles/PMC3492263/). Animal: guinea pig. Width 10 not found in any source. A physics review gives about 30 um for inner hair cells (snippet) */
   IHC: [34, 10] as [number, number],
-  /** outer hair cell. reference: 25-45 um (longer towards the apex) by 7 um */
+  /** outer hair cell. measured: human outer hair cells 25 um at the base (20 kHz place) to 70 um at the apex; diameter constant at 7 um (Pujol et al., Journey into the World of Hearing (cochlea.eu): Outer hair cells; https://www.cochlea.eu/en/hair-cells/outer-hair-cells-ohcs) */
   OHC: [30, 7] as [number, number],
-  /** tallest stereocilia. reference: 2-6 um */
-  CILIA: 6,
-  /** hair cells along the cochlea: one every. reference: about 10 um */
+  /** tallest stereocilia. reference: about 3-5 um, taller towards the apex of the cochlea */
+  CILIA: 5,
+  /** hair cells along the cochlea: one every. measured: 3000-3500 inner hair cells in a human cochlea; basilar membrane about 34-35 mm long (about one inner hair cell per 10 um) (Pujol et al., Journey into the World of Hearing (cochlea.eu): Inner hair cells; https://www.cochlea.eu/en/hair-cells/inner-hair-cells-ihcs). Cell count read on the page; membrane length from Britannica and Springer snippets */
   EVERY: 10,
 };
 

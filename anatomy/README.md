@@ -181,7 +181,7 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene is
 
 | System | The body | Opened or cut | Under the microscope |
 |---|---|---|---|
-| Nervous | brain, spinal cord, nerves, eye, ear | brain by lobe, down the middle, deep nuclei; eye; ear with the inner ear from a micro-CT scan | neuron; synapse; spinal cord and a reflex; retina; organ of Corti |
+| Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; synapse; spinal cord and a reflex; retina; organ of Corti |
 | Endocrine | all the glands | by gland | pancreatic islet; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid) |
 | Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli |
 | Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; artery, capillaries and vein |
@@ -472,6 +472,29 @@ Simplified, and said so in the app: the convolutions are generated (a tube of th
 ball, keeping clear of itself), not traced from a real tubule; the wall cells, the podocytes and the filtration
 slits are too small for this scale and are not drawn (a scene of the filtration barrier would be the place for
 them); one nephron and one set of vessels stand for a million packed side by side.
+
+## The eyes
+
+The atlas's eyeball was a coarse shell (a sclera of 782 triangles) with no choroid, ciliary body, macula, fovea or
+optic disc. Both eyes are now the Visible Human Male's left eye, from the HuBMAP Human Reference Atlas (CC BY 4.0),
+mirrored for the right: sclera, cornea, choroid, retina, macula lutea, fovea, optic disc, vitreous body, lens, iris,
+ciliary body, ciliary muscle, ciliary processes, zonular fibres and aqueous humour; 161,000 triangles for the two
+(of 488,000 as published).
+
+- **`pipeline/eye/build.py`** places each eye rigidly at its scanned size (a globe of 23.5 mm; the atlas's was
+  26.3 mm, large for an adult eye): turned so that its axis and the side of its optic disc match the atlas's eye,
+  and shifted so that the front of the cornea is where the atlas's was, since the lids were shaped round that.
+  Nothing is reshaped. The scan's vertices are welded before it is thinned (thinning it as published tears it).
+- **Optic nerve.** The smaller globe leaves the atlas's optic nerve short of it, so the last 22 mm of the nerve
+  are bent to meet the scanned optic disc (its end moves 6.8 mm).
+- **What does not fit.** The six muscles that move the eye still end where the atlas's larger globe was: up to
+  about 3 mm off the scanned sclera at the back, less at the front.
+- **`install.py`** writes `eye.glb` and the manifest. Three atlas meshes that only marked out regions of the old
+  globe (the anterior chamber and the anterior and posterior segments) are dropped.
+- **The cut.** The shells are closed, so a section through the eye shows the three coats, the lens and the
+  ciliary body; the clear media, the retina with the choroid, and the iris with the ciliary body each have their
+  own cut surface.
+- **Quiz.** The eye topic went from eight structures to fifteen.
 
 ## In-house organs
 

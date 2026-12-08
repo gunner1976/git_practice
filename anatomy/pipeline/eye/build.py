@@ -1,0 +1,123 @@
+"""The eye of the Visible Human Male (HuBMAP Human Reference Atlas, 3D reference organs, CC BY 4.0), put where this
+body's eyes are. It brings what the atlas's eye does not have: the choroid, the ciliary body with its muscle and
+processes, the macula and fovea, and the optic disc.
+
+    python3 build.py <work dir>     work dir holds the reference organ (3d-vh-m-eye-l.glb)
+                                    writes <work>/eye.glb, eye_organs.json and a picture
+
+One eye was modelled (the left); the right is its mirror image. Each is placed rigidly at its scanned size: turned
+so that its axis (centre of the globe to the middle of the cornea) and the side its optic disc lies on match the
+atlas's eye, and shifted so that the front of its cornea is where the atlas's was (the lids were made round that).
+Nothing is reshaped. The scanned globe is a little smaller than the atlas's, so the front end of the atlas's optic
+nerve is moved up to the scanned optic disc.
+"""
+import json, os, sys
+import numpy as np
+import fast_simplification
+from scipy.spatial import cKDTree
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'skin'))
+from common import read_glb, merge, sample_surface, preview
+from wrap import vertex_normals
+from glbwrite import Writer
+
+SCAN = ' From a scan: the eye of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.'
+unit = lambda v: v / max(np.linalg.norm(v), 1e-12)
+src = lambda p: [p[0], -p[2], p[1]]
+E = ['Eyeball.g', 'Eye.g', 'Sense organs.g']
+# id, name, the part of the reference organ, tissue class, colour, triangles kept, description
+PARTS = [
+    ('sclera', 'Sclera', 'sclera', 'eye', None, 13000, 'The tough white outer coat of the eyeball: dense collagen that keeps its shape and takes the pull of the six muscles that move it. At the front it is continuous with the clear cornea.'),
+    ('cornea', 'Cornea', 'cornea', 'cornea', None, 5000, 'The clear window at the front of the eye. Its curved surface does about two thirds of the bending of light; the lens does the fine adjustment. It has no blood vessels, and is fed by the tears and the aqueous humour.'),
+    ('choroid', 'Choroid', 'optic_choroid', 'retina', [0.1, 0.04, 0.03], 13000, 'The dark, vascular coat between the sclera and the retina. Its blood vessels feed the outer retina (the rods and cones), and its pigment absorbs stray light so that it is not scattered inside the eye. With the ciliary body and the iris it makes up the middle coat (the uvea).'),
+    ('retina', 'Retina', 'retina', 'retina', None, 11000, 'The light-sensitive inner coat. Rods (dim light, no colour) and cones (colour and detail) pass their signal through bipolar cells to ganglion cells, whose axons leave as the optic nerve. Open it under the microscope for its layers.'),
+    ('macula-lutea', 'Macula lutea', 'macula_lutea', 'retina', [0.78, 0.6, 0.22], 2300, 'The yellowish spot at the centre of the retina, on the line of sight, about 5 mm across: the part used for detailed, central vision. It is rich in cones.'),
+    ('fovea-centralis', 'Fovea centralis', 'fovea', 'retina', [0.5, 0.24, 0.12], 226, 'The pit in the middle of the macula: only cones, packed as tightly as they go, with the other layers of the retina swept aside. Vision is sharpest here. Each cone has nearly its own line to the brain.'),
+    ('optic-disc', 'Optic disc', 'optic_disc', 'retina', [0.9, 0.8, 0.62], 1500, 'Where the axons of the ganglion cells gather and leave the eye as the optic nerve, to the nasal side of the macula, and where the retinal vessels enter. It has no rods or cones: the blind spot.'),
+    ('vitreous-body', 'Vitreous body', 'vitreous_humor', 'cornea', None, 6000, 'The clear gel that fills the eye behind the lens. It holds the retina against the wall and keeps the globe in shape. Unlike the aqueous humour it is not renewed.'),
+    ('lens', 'Lens', 'lens', 'cornea', None, 1684, 'A clear, elastic lens hung behind the iris. Left alone it rounds up. For distance the ciliary muscle is relaxed, the zonular fibres are taut and pull it flat; for near vision the muscle contracts, the fibres slacken and it rounds up (accommodation). It stiffens with age (presbyopia) and can cloud (cataract).'),
+    ('iris', 'Iris', 'iris', 'iris', None, 6000, 'The coloured diaphragm in front of the lens; the hole in it is the pupil. A ring of muscle narrows the pupil (parasympathetic: bright light, near vision) and radial muscle widens it (sympathetic: dim light, alarm).'),
+    ('ciliary-body', 'Ciliary body', 'ciliary_body', 'iris', [0.36, 0.2, 0.17], 5000, 'The ring of tissue behind the iris, between it and the choroid. It holds the ciliary muscle, which focuses the lens, and its processes make the aqueous humour.'),
+    ('ciliary-muscle', 'Ciliary muscle', 'ciliary_muscle', 'iris', [0.58, 0.22, 0.2], 5000, 'A ring of smooth muscle inside the ciliary body. When it contracts (parasympathetic fibres of the oculomotor nerve) the ring narrows, the zonular fibres slacken and the lens rounds up, to focus on something near. Relaxed, the lens is pulled flat for distance.'),
+    ('ciliary-processes', 'Ciliary processes', 'ciliary_processes', 'iris', [0.3, 0.15, 0.14], 5000, 'About seventy folds on the inner face of the ciliary body. They secrete the aqueous humour, and the zonular fibres are anchored between them.'),
+    ('zonular-fibres', 'Zonular fibres', 'suspensory_ligament_of_lens', 'eye', None, 5000, 'Fine fibres that sling the lens from the ciliary body (the suspensory ligament of the lens). Taut when the ciliary muscle is relaxed, they pull the lens flat; they go slack when it contracts.'),
+    ('aqueous-humour', 'Aqueous humour', 'aqueous_humor', 'cornea', None, 2500, 'The watery fluid in front of the lens. It is made by the ciliary processes, flows through the pupil, and drains at the angle between the iris and the cornea; it feeds the lens and cornea and sets the pressure in the eye. If it cannot drain the pressure rises: glaucoma.'),
+]
+
+
+KIND = {'sclera': 'outer coat', 'cornea': 'clear window', 'choroid': 'vascular coat', 'retina': 'light-sensitive coat', 'macula-lutea': 'centre of the retina', 'fovea-centralis': 'cones only',
+        'optic-disc': 'blind spot', 'vitreous-body': 'clear gel', 'lens': 'lens', 'iris': 'muscular diaphragm', 'ciliary-body': 'vascular coat', 'ciliary-muscle': 'smooth muscle',
+        'ciliary-processes': 'make the aqueous humour', 'zonular-fibres': 'fibres', 'aqueous-humour': 'clear fluid'}
+
+
+def weld(v, f):
+    u, inv = np.unique(v.round(7), axis=0, return_inverse=True); f = inv.reshape(-1)[f]
+    return u, f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+
+
+def sphere(p):
+    A = np.c_[2 * p, np.ones(len(p))]; x = np.linalg.lstsq(A, (p ** 2).sum(1), rcond=None)[0]
+    return x[:3], float(np.sqrt(x[3] + x[:3] @ x[:3]))
+
+
+def frame(sclera, cornea, nasal):
+    """centre and radius of the globe, its axes (out through the cornea; towards the optic disc), and how far in front of the centre the cornea reaches"""
+    c, r = sphere(sclera); a = unit(cornea.mean(0) - c); n = nasal - c; n = unit(n - a * (n @ a))
+    return c, r, np.stack([a, n, np.cross(a, n)]), float(((cornea - c) @ a).max())
+
+
+def main(work):
+    _, prims = read_glb(os.path.join(work, '3d-vh-m-eye-l.glb'))
+    by = {}
+    for p in prims: by.setdefault(p['name'], []).append((p['v'], p['f']))
+    vh = {n[len('VH_M_'):-2]: merge(l) for n, l in by.items()}
+    data = json.load(open(os.path.join(HERE, '..', 'data', 'atlas_eye.json')))
+    atlas = {k: (np.array(o['v'], float).reshape(-1, 3), np.array(o['t']).reshape(-1, 3)) for k, o in data.items()}
+    old = json.load(open(os.path.join(HERE, '..', '..', 'web', 'public', 'assets', 'manifest.json')))['organs']
+    small = {}
+    for zid, _, key, _, _, keep, _ in PARTS:
+        v, f = weld(*vh[key])                                           # the scan's vertices are not shared between triangles: thinning it as it comes tears it
+        if len(f) > keep * 1.2: v, f = fast_simplification.simplify(v.astype(np.float64), f.astype(np.int64), target_count=keep, agg=5)
+        small[key] = (np.asarray(v, float), np.asarray(f))
+    w = Writer(); organs, changed, pics = {}, {}, []
+    for side in 'lr':
+        flip = np.array([1.0, 1, 1]) if side == 'l' else np.array([-1.0, 1, 1])
+        part = {k: (v * flip, f if side == 'l' else f[:, ::-1]) for k, (v, f) in small.items()}
+        cs, rs, Fs, fs = frame(sample_surface(*part['sclera'], 8000)[0], part['cornea'][0], part['optic_disc'][0].mean(0))
+        tv = atlas[f'sclera-{side}'][0]; ct0, _ = sphere(tv)
+        nerve_v, nerve_f = atlas[f'optic-nerve-ii-{side}']
+        d = np.linalg.norm(nerve_v - ct0, axis=1); end = nerve_v[np.argsort(d)[:12]].mean(0)
+        ct, rt, Ft, ft = frame(tv, atlas[f'cornea-{side}'][0], end)
+        R = Ft.T @ Fs; t = ct + Ft[0] * (ft - fs)                        # the front of the cornea where the atlas's was
+        put = lambda v: (v - cs) @ R.T + t
+        placed = {k: (put(v), f) for k, (v, f) in part.items()}
+        gap = cKDTree(sample_surface(*atlas[f'sclera-{side}'], 6000)[0]).query(sample_surface(*placed['sclera'], 6000)[0])[0]
+        disc = placed['optic_disc'][0].mean(0); target = disc + unit(disc - t) * 0.0006
+        fall = np.clip(1 - np.linalg.norm(nerve_v - end, axis=1) / 0.022, 0, 1); fall = fall * fall * (3 - 2 * fall)
+        nv = nerve_v + (target - end) * fall[:, None]
+        print(f'{side}: globe {2 * rs * 1000:.1f} mm as scanned (the atlas eye it replaces: {2 * rt * 1000:.1f} mm); its surface lies {gap.mean() * 1000:.2f} mm (mean) inside the old one, {np.percentile(gap, 95) * 1000:.2f} at most (95%); '
+              f'the globe\'s centre is {np.linalg.norm(t - ct) * 1000:.2f} mm in front of the old centre; optic nerve end moved {np.linalg.norm(target - end) * 1000:.2f} mm to the disc')
+        for zid, name, key, tissue, colour, _, desc in PARTS:
+            v, f = placed[key]; z = f'{zid}-{side}'
+            w.node(z, [(w.material('tissue_' + tissue), v, vertex_normals(v, f), None, f)])
+            lo, hi = src(v.min(0)), src(v.max(0))
+            organs[z] = {'id': z, 'name': name, 'source_name': name, 'side': side, 'role': 'organ', 'system': 'nervous', 'parents': E, 'tissue': tissue, 'tissues': [tissue], 'source_material': 'eye-scan',
+                         'optional': False, 'tris_source': int(len(vh[key][1])), 'tris': int(len(f)), 'description': desc + SCAN, 'kind': KIND[zid], 'file': 'eye.glb', **({'color': colour} if colour else {}),
+                         'bbox': {'min': [round(min(lo[k], hi[k]), 4) for k in range(3)], 'max': [round(max(lo[k], hi[k]), 4) for k in range(3)]}}
+        z = f'optic-nerve-ii-{side}'
+        w.node(z, [(w.material('tissue_' + old[z]['tissue']), nv, vertex_normals(nv, nerve_f), None, nerve_f)])
+        lo, hi = src(nv.min(0)), src(nv.max(0))
+        changed[z] = {'file': 'eye.glb', 'bbox': {'min': [round(min(lo[k], hi[k]), 4) for k in range(3)], 'max': [round(max(lo[k], hi[k]), 4) for k in range(3)]}}
+        if side == 'l':
+            cut = lambda m: (m[0], m[1][(m[0][m[1]].mean(1) - t) @ Ft[2] < 0])    # the half behind a plane through the axis and the disc
+            cols = {'sclera': (0.9, 0.9, 0.85), 'optic_choroid': (0.35, 0.15, 0.1), 'retina': (0.85, 0.55, 0.45), 'lens': (0.7, 0.85, 0.95), 'iris': (0.3, 0.45, 0.6), 'ciliary_muscle': (0.7, 0.25, 0.2), 'cornea': (0.6, 0.8, 0.9), 'optic_disc': (1, 0.9, 0.6), 'macula_lutea': (0.9, 0.7, 0.2), 'suspensory_ligament_of_lens': (0.8, 0.8, 0.7)}
+            pics = [(*cut(placed[k]), c) for k, c in cols.items()] + [(nv, nerve_f, (0.9, 0.8, 0.3)), (*cut(atlas[f'sclera-{side}']), (0.3, 0.5, 0.9))]
+    w.save(os.path.join(work, 'eye.glb'))
+    json.dump({'organs': organs, 'moved': changed}, open(os.path.join(work, 'eye_organs.json'), 'w'))
+    print(f'eyes: {len(organs)} structures, {sum(o["tris"] for o in organs.values()):,} triangles (of {sum(o["tris_source"] for o in organs.values()):,} scanned); {len(changed)} optic nerves moved to them; {os.path.getsize(os.path.join(work, "eye.glb")) / 1e6:.1f} MB')
+    allv = np.vstack([m[0] for m in pics[:3]]); lo, hi = allv.min(0) - 0.004, allv.max(0) + 0.004
+    preview(os.path.join(work, 'placed.png'), pics, views=('top', 'front', 'left'), box=(lo, hi), height=700)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

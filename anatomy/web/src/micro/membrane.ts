@@ -9,19 +9,19 @@ import { blob, rng, merge, V, stick, type MicroPart, type MicroScene } from './k
 const M = {
   /** metres of the scene per nanometre: 12 million times life size */
   U: 0.012,
-  /** thickness of the bilayer, head to head. reference: about 5 nm, of which the oily core is 3 */
-  THICK: 4.6,
-  /** area of membrane taken by one lipid. reference: 0.6-0.7 square nm */
+  /** thickness of the bilayer, head to head. measured: phosphate-to-phosphate 42.5 A apical plasma membrane, 35.6 A basolateral, 37.5 A ER; pure POPC head-to-head 3.70 nm; textbook about 4 nm with 3 nm hydrophobic (Mitra et al. 2004 PNAS 101:4083 (PMC384699); Grote and Lyubartsev 2020 J Phys Chem B Table 4 (PMC7584372); Cell Biology by the Numbers; https://pmc.ncbi.nlm.nih.gov/articles/PMC384699). Borderline, at the top of the range. Animal: rat hepatocyte membranes (Mitra, snippet only) */
+  THICK: 4.2,
+  /** area of membrane taken by one lipid. measured: area per lipid POPC 0.643 nm2 at 303 K, DPPC 0.631 nm2 at 323 K, DMPC 0.599 nm2 (experiment) (Grote and Lyubartsev 2020 J Phys Chem B (PMC7584372), experimental column after Kucerka et al; https://pmc.ncbi.nlm.nih.gov/articles/PMC7584372/) */
   AREA: 0.65,
-  /** share of the lipid molecules that are cholesterol. reference: 20-50% in a plasma membrane */
-  CHOLESTEROL: 0.25,
-  /** concentrations in mmol per litre: outside and inside. reference: Na 145 and 12, K 4 and 140 */
+  /** share of the lipid molecules that are cholesterol. measured: about 30-40% of the lipids of a plasma membrane (BioNumbers 113404, after Lange et al. 1989, cultured human fibroblasts; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=113404) */
+  CHOLESTEROL: 0.33,
+  /** concentrations in mmol per litre: outside and inside. measured: Na+ 145 mM outside, 12 mM inside; K+ 4 mM outside, 155 mM inside (OpenStax Biology 2e, Table 35.1 Ion Concentration Inside and Outside Neurons; https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate). K inside is 155 in OpenStax against 140 in the model (10% apart; 140 is the figure in other texts, seen as snippets) */
   NA: [145, 12] as [number, number], K: [4, 140] as [number, number],
-  /** ionic radii. reference: Na+ 0.10 nm, K+ 0.14 nm */
+  /** ionic radii. measured: K+ 1.33 A, Na+ 0.95 A (Pauling-type radii); alternatively K+ 138 pm, Na+ 102 pm (Stony Brook Neurotext: Ion Channel Permeation and Selectivity; MIT OCW 5.111 lecture notes; https://neurotext.library.stonybrook.edu/C4/C4_3/C4_3.html). Seen in search-result snippets, pages not opened */
   ION: [0.1, 0.14] as [number, number],
   /** how many times too large the ions are drawn */
   ION_DRAWN: 2.5,
-  /** an actin filament, across. reference: 7 nm */
+  /** an actin filament, across. measured: actin microfilaments 5-7 nm (SynapseWeb (Harris lab, Univ. Texas): Relative sizes of cellular ultrastructural elements; https://synapseweb.clm.utexas.edu/8-how-small-it) */
   ACTIN: 7,
   /** depth of fluid drawn on each side */
   FLUID: 6,
@@ -36,7 +36,7 @@ function membrane() {
   for (const s of [1, -1]) for (let x = -X + step / 2; x < X; x += step) for (let z = -Z + step / 2; z < Z; z += step) {
     const px = x + (rand() - 0.5) * 0.24, pz = z + (rand() - 0.5) * 0.24;
     if (holes.some(([hx, hz, r]) => Math.hypot(px - hx, pz - hz) < r)) continue;
-    if (rand() < M.CHOLESTEROL) { chol.push(blob(0.3, 0.72, 0.2, px, s * 0.95, pz, 6), blob(0.17, 0.17, 0.17, px, s * 1.78, pz, 6)); continue; }
+    if (rand() < M.CHOLESTEROL) { chol.push(blob(0.3, 0.7, 0.2, px, s * (hy - 0.8), pz, 6), blob(0.17, 0.17, 0.17, px, s * (hy - 0.02), pz, 6)); continue; }
     heads.push(head.clone().translate(px, s * hy, pz));
     tails.push(stick(V(px - 0.16, s * (hy - 0.3), pz), V(px - 0.22, s * 0.12, pz + 0.1), 0.1, 3), stick(V(px + 0.16, s * (hy - 0.3), pz), V(px + 0.24, s * 0.12, pz - 0.1), 0.1, 3));
   }

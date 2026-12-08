@@ -2,24 +2,25 @@ import * as THREE from 'three';
 import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
 
 /**
- * The retina, away from the fovea. In micrometres, then enlarged by one factor. "reference": the usual value of
+ * The retina, beside the fovea (the parafovea). In micrometres, then enlarged by one factor. "reference": the usual value of
  * histology texts (see the README for which were checked against a source).
  */
 const R = {
-  /** metres of the scene per micrometre: 2000 times life size */
-  U: 2e-3,
-  /** pigment epithelium: height and width of a cell. reference: 10-14 um */
+  /** metres of the scene per micrometre: 1600 times life size */
+  U: 1.6e-3,
+  /** pigment epithelium: height and width of a cell. measured: RPE cell row-to-row spacing 13.8 +/- 1.1 um at 3 deg and 13.7 +/- 0.7 um at 7 deg; histologic RPE thickness in macula 10.3 +/- 2.8 um (Liu, Kocaoglu et al. 2016 Invest Ophthalmol Vis Sci (PMC4970801); https://pmc.ncbi.nlm.nih.gov/articles/PMC4970801/) */
   RPE: [12, 14] as [number, number],
-  /** rod outer segment: length and width. reference: about 25 um by 2 um */
+  /** rod outer segment: length and width. measured: human rod outer segment diameter 2 um, length 25 um (BioNumbers 109779 (Rodieck 1998, The First Steps in Seeing, p.545); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109779) */
   ROD_OS: [25, 2] as [number, number],
-  /** cone outer segment (shorter and tapered) and the width of its inner segment. reference */
+  /** cone outer segment (shorter and tapered) and the width of its inner segment. measured: primate cone outer segment length 13 um, diameter 3 um at base tapering to 1 um at tip (Pflugers Arch 2007;454:805, Table 2 Physical dimensions of the outer segment (PMC2877390); https://pmc.ncbi.nlm.nih.gov/articles/PMC2877390/table/T2/). The inner-segment width of 6 um was NOT found directly: the nearest figure is a minimum cone-to-cone spacing of 6-8 um in peripheral human retina (snippet) */
   CONE: [13, 6] as [number, number],
-  /** inner segments; then the layers above: outer nuclear, outer plexiform, inner nuclear, inner plexiform,
-   *  ganglion cells, nerve fibres. reference: about 250 um in all near the macula, thinner at the edge */
-  IS: 30, ONL: 45, OPL: 20, INL: 40, IPL: 40, GCL: 25, NFL: 15,
-  /** a ganglion cell body. reference: 10-30 um */
+  /** inner segments. reference: about 30 um */
+  IS: 30,
+  /** the layers above: outer nuclear, outer plexiform, inner nuclear, inner plexiform, ganglion cells, nerve fibres. measured: beside the fovea 71, 30, 40, 40, 49 and 23 um, the whole retina 335 um; further out 294 um (Beijing Eye Study, BMC Ophthalmol 2020;20:49, Table 2, 384 eyes by OCT; https://pmc.ncbi.nlm.nih.gov/articles/PMC7017623/) */
+  ONL: 71, OPL: 30, INL: 40, IPL: 40, GCL: 49, NFL: 23,
+  /** a ganglion cell body. measured: parasol retinal ganglion cell soma 16.5 um (BioNumbers 112285 (Dacey and Petersen 1992); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112285). One cell type only; midget cell soma size not found */
   GANGLION: 16,
-  /** rods to each cone, over the whole retina. reference: about 120 million to 6 million */
+  /** rods to each cone, over the whole retina. measured: mean 92 million rods (77.9-107.3) and 4.6 million cones (4.08-5.29), ratio 20 to 1 (Curcio et al. 1990 J Comp Neurol 292:497 (PubMed 2324310); https://pubmed.ncbi.nlm.nih.gov/2324310/). Seen in search-result snippets of the abstract */
   RODS_PER_CONE: 20,
 };
 
@@ -64,12 +65,12 @@ function retina() {
     for (const [dx, dz, h] of [[-1, 0.2, 14], [1, -0.2, 22], [-0.5, -0.6, 28], [0.5, 0.6, 10]]) ama.push(tube([c, V(x + dx * 10, yIPL + h * 0.7, z + dz * 8), V(x + dx * 24, yIPL + h, z + dz * 14)], 0.5, 4, 3));
   }
   for (let k = 0; k < 6; k++) {
-    const x = -48 + k * 20, z = k % 2 ? -7 : 9, c = V(x, yGCL + 12, z), lane = yNFL + 3 + (k % 4) * 3;
+    const x = -48 + k * 20, z = k % 2 ? -7 : 9, c = V(x, yGCL + 12 + (k % 2) * 24, z), lane = yNFL + 3 + (k % 4) * 5;
     gan.push(blob(R.GANGLION / 2, R.GANGLION / 2, R.GANGLION / 2, c.x, c.y, c.z, 12));
     for (const [dx, dz, h] of [[-1, 0.3, 14], [1, -0.3, 22], [0.1, 0.8, 30]]) gan.push(tube([c, V(x + dx * 7, yIPL + h + 8, z + dz * 6), V(x + dx * 17, yIPL + h, z + dz * 12)], 0.7, 5, 3));
     fib.push(tube([c, V(x - 5, lane - 1, z), V(x - 14, lane, z), V(-62, lane, z)], 0.8, 5, 4));
   }
-  for (let k = 0; k < 12; k++) { const z = -15 + rand() * 30, y = yNFL + 2 + rand() * 11; fib.push(stick(V(-62, y, z), V(62, y, z), 0.7, 5)); }
+  for (let k = 0; k < 12; k++) { const z = -15 + rand() * 30, y = yNFL + 2 + rand() * 19; fib.push(stick(V(-62, y, z), V(62, y, z), 0.7, 5)); }
   for (const [x, z] of [[-30, 15.5], [12, 15.5], [50, -3]]) mul.push(stick(V(x, yONL, z), V(x, top - 7, z), 1.1, 6), blob(2.6, 5, 2.6, x, yINL + 20, z, 8), stick(V(x, top - 7, z), V(x, top, z), 1.1, 8, true, 5), stick(V(x, yONL, z), V(x, yONL + 1, z), 3, 8, true, 3));
 
   const mid = top / 2, lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(0, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, (v.y - mid) * U + lift, v.z * U);
@@ -77,10 +78,10 @@ function retina() {
   const parts: MicroPart[] = [
     { id: 'micro-re-rod', name: 'Rods', kind: `outer segment ${um(R.ROD_OS[0])} × ${um(R.ROD_OS[1])}`, cls: 'organ', color: [0.5, 0.3, 0.62], geometry: fin(merge(rods)), label: at(V(rodAt.x, (yOS + yIS) / 2, rodAt.z + 1)),
       clue: 'By far the more numerous light-sensing cell. So sensitive that it works in dim light, but it gives no colour and little detail; there are none at the very centre of gaze.',
-      description: 'About 120 million in each eye, mostly away from the centre. The outer segment is a stack of membrane discs loaded with rhodopsin (opsin holding 11-cis retinal). In the dark the cell is depolarized: cGMP holds sodium channels open, and it releases glutamate steadily. Light turns the retinal to all-trans; rhodopsin activates the G protein transducin, which activates a phosphodiesterase; cGMP falls, the channels close, the cell hyperpolarizes and releases less glutamate. One photon can be detected. Rods saturate in daylight; many converge on one ganglion cell, so they give sensitivity and not sharpness.' },
+      description: 'About 90 to 120 million in each eye, mostly away from the centre. The outer segment is a stack of membrane discs loaded with rhodopsin (opsin holding 11-cis retinal). In the dark the cell is depolarized: cGMP holds sodium channels open, and it releases glutamate steadily. Light turns the retinal to all-trans; rhodopsin activates the G protein transducin, which activates a phosphodiesterase; cGMP falls, the channels close, the cell hyperpolarizes and releases less glutamate. One photon can be detected. Rods saturate in daylight; many converge on one ganglion cell, so they give sensitivity and not sharpness.' },
     { id: 'micro-re-cone', name: 'Cones', kind: `inner segment ${um(R.CONE[1])} across`, cls: 'organ', color: [0.25, 0.55, 0.4], geometry: fin(merge(cones)), label: at(V(cnAt.x, yIS + 14, cnAt.z + 3)),
       clue: 'The light-sensing cell of daylight, colour and fine detail. It comes in three kinds, and it is packed tightly at the centre of gaze, where there is nothing else.',
-      description: 'About 6 million, packed in the fovea (the centre of the macula), where there are only cones and each has nearly its own line to the brain: the sharpest vision. Three kinds, with opsins that absorb best at short, medium and long wavelengths (blue, green, red); colour is the comparison between them. They need more light than rods and respond faster. The transduction is the same as in a rod.' },
+      description: 'About 5 to 6 million, packed in the fovea (the centre of the macula), where there are only cones and each has nearly its own line to the brain: the sharpest vision. Three kinds, with opsins that absorb best at short, medium and long wavelengths (blue, green, red); colour is the comparison between them. They need more light than rods and respond faster. The transduction is the same as in a rod.' },
     { id: 'micro-re-rpe', name: 'Pigment epithelium', kind: `cells ${um(R.RPE[0])} tall`, cls: 'vein', color: [0.24, 0.14, 0.1], geometry: fin(merge(rpe)), label: at(V(-30, R.RPE[0] * 0.6, 17)),
       clue: 'A single layer of dark cells behind the light-sensing cells. It soaks up stray light, recycles the visual pigment, and eats the worn tips of the cells in front of it.',
       description: 'One layer of cells full of melanin, between the photoreceptors and the choroid. It absorbs light that was not caught (so it does not scatter), turns all-trans retinal back to 11-cis, eats the old discs shed from the tips of the outer segments, and forms the barrier between the blood of the choroid and the retina. A detached retina separates here.' },
@@ -109,7 +110,7 @@ function retina() {
   const facts = [
     `Scale: ${Math.round(U * 1e6).toLocaleString()} times life size in every direction. The retina drawn is ${top} µm thick; a rod's outer segment is ${R.ROD_OS[0]} µm long and ${R.ROD_OS[1]} µm wide.`,
     'Light comes from above, and passes through all the other layers before it reaches the rods and cones at the bottom: the retina is "inside out". From the bottom: pigment epithelium; outer and inner segments; outer nuclear layer (bodies of rods and cones); outer plexiform layer (first synapse); inner nuclear layer (bipolar, horizontal, amacrine); inner plexiform layer (second synapse); ganglion cells; nerve fibres.',
-    `About ${R.RODS_PER_CONE} rods to a cone, as over the retina as a whole. In the fovea there are only cones, and the layers above are swept aside.`,
+    `About ${R.RODS_PER_CONE} rods are drawn to each cone, the ratio over the retina as a whole; here, just beside the fovea, where the layers were measured, cones are in fact more numerous than that. In the fovea itself there are only cones, and the layers above are swept aside.`,
     'Simplified: real cells are packed far more densely, and each kind has several types; the branching of the cells is schematic.',
   ];
   return { parts, facts };
@@ -118,6 +119,6 @@ function retina() {
 export const scene: MicroScene = {
   key: 'retina', title: 'Retina', view: [0.3, 0.15, 1], study: ['nervous'], organ: ['Eye'], build: retina,
   names: ["Rods", "Cones", "Pigment epithelium", "Choroid capillaries", "Bipolar cells", "Horizontal cells", "Amacrine cells", "Ganglion cells", "Optic nerve fibres", "Müller cells"],
-  of: (o) => /retina/i.test(o.name),
+  of: (o) => /^(retina|macula|fovea|optic disc)/i.test(o.name),
   blurb: 'A block of the retina: rods and cones against the pigment epithelium, and the cells that carry their signal up to the optic nerve fibres.',
 };

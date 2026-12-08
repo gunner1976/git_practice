@@ -14,11 +14,11 @@ const Y = {
   VESICLE: 40,
   /** postsynaptic density: thickness, and across. measured: 20-50 nm thick; about 0.04 um2 in area, so about 230 nm across (hippocampal reconstructions) */
   PSD: [35, 230] as [number, number],
-  /** the terminal (bouton) and the dendritic spine it meets. reference: about 1 um and 0.6 um */
+  /** the terminal (bouton) and the dendritic spine it meets. measured: bouton average major diameter 1.1 um; spine head width mean 0.46 um, median 0.40 um, range 0.84 um; spine length mean 1.50 um (Swanger et al. 2011 Mol Brain Table 2, pooled EM studies (PMC3213078); Bunce et al. 2011 Neuroimage (PMC3500621); https://pmc.ncbi.nlm.nih.gov/articles/PMC3213078/). Animals: rat hippocampus (spines), rhesus monkey cortex (boutons, snippet only) */
   BOUTON: 1000, SPINE: 600,
-  /** channels, receptors and transporters, across. reference: about 10 nm */
+  /** channels, receptors and transporters, across. measured: nicotinic acetylcholine receptor: whole pentamer about 160 A long and up to about 80 A in diameter (Unwin group, MRC Laboratory of Molecular Biology: acetylcholine receptor page; https://www2.mrc-lmb.cam.ac.uk/groups/nu/ach-receptor2.php). Animal: Torpedo (electric ray), 55-80% identical to the human muscle receptor */
   PROTEIN: 10,
-  /** mitochondrion: width and length. reference: 250 by 500 nm in a terminal */
+  /** mitochondrion: width and length. measured: mitochondria 100-500 nm across; presynaptic mitochondria volume 0.043-0.056 um3 (mean), small and short (SynapseWeb size table; Delgado et al. 2019 Biol Open (PMC6737966); https://pmc.ncbi.nlm.nih.gov/articles/PMC6737966). Animal: mouse (hippocampus CA1, accumbens, cortex) */
   MITO: [250, 500] as [number, number],
 };
 
