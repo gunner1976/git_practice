@@ -12,7 +12,7 @@ const Q = {
   MUCOSA: 950, PIT: 200,
   /** one gland every. measured: approximately 90 to 100 gastric pits per mm2 with 3-7 glands opening into each; alternatively ~60 pits per mm2, each ~70 um wide (Encyclopaedia Britannica: Gastric mucosa (search snippet only, page returned 403); BioNumbers BNID 111122 (Helander and Fandriks 2014); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111122) */
   EVERY: 90,
-  /** cells, across: parietal, chief, mucous, enteroendocrine. reference: 20-25, 12-15, 10-12, 8-10 um */
+  /** cells, across: parietal, chief, mucous, enteroendocrine. measured: mammalian parietal cells: large oval or pyramidal cells measuring up to 25 um in diameter (Ogata 1997, Histol Histopathol 12:739-754 (invited review, citing Ito 1987); https://www.um.es/hh/pdf/Vol_12/12_3/Gastric%20oxyntic%20cell%20structure%20as%20related%20to%20secretory%20activity.pdf) */
   PARIETAL: 22, CHIEF: 13, MUCOUS: 12, ENDO: 9,
   /** capillary; muscle layer under the glands (muscularis mucosae). measured: muscularis mucosae 0.08 mm (0.05-0.12) in the body of the stomach (Lin et al. 2022, Medicine; https://pmc.ncbi.nlm.nih.gov/articles/PMC10082242/); capillary lumen 5-10 um (OpenStax Anatomy and Physiology 2e, 20.1) */
   CAP: 8, MUSCLE: 80,

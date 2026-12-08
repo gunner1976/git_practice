@@ -8,12 +8,12 @@ import { rng, merge, V, tube, box, type MicroPart, type MicroScene } from './kit
 const D = {
   /** metres of the scene per millimetre: 45 times life size */
   U: 0.045,
-  /** the functional layer: late in the first half of the cycle, and late in the second. reference: the whole lining is 4-8 mm in the proliferative phase and 7-14 mm in the secretory phase, counting both walls on ultrasound */
+  /** the functional layer: late in the first half of the cycle, and late in the second. measured: Functional layer occupies the upper two thirds of the entire thickness; ultrasound (both walls) 9.2 mm late follicular, 10.4 +/- 0.3 mm at ovulation; 7 to 14 mm favourable range later (GLOWM, The Endometrial Cycle; Baerwald & Pierson 2004, Ultrasound Obstet Gynecol 24:453 (PMC2891966); https://www.glowm.com/section-view/heading/The-Endometrial-Cycle/item/292). Secretory 7-14 mm (Wikipedia Endometrium, last-resort source; Radiopaedia snippet 7-16 mm) gives 2.3-5.3 mm (model 5.5, at the top end) */
   FUNCTIONAL: [3, 5.5] as [number, number],
   /** the basal layer, which is not shed. reference: about 1 mm */
   BASAL: 1,
-  /** a gland, across: straight and narrow, then wide and coiled. reference: about 0.05 mm, then 0.1-0.2 mm */
-  GLAND: [0.06, 0.16] as [number, number],
+  /** a gland, across: straight and narrow, then wide and coiled. measured: Diameter of glands 126.5 +/- 17.6 um in control cycles, biopsy on day 6 after ovulation (Sirayapiwat et al. 2007, J Assist Reprod Genet 24:579 (PMC3455003); https://pmc.ncbi.nlm.nih.gov/articles/PMC3455003/) */
+  GLAND: [0.06, 0.13] as [number, number],
   /** a spiral artery. reference: about 0.05-0.1 mm */
   ARTERY: 0.07,
   /** depth of muscle drawn; the muscle coat is 12-15 mm thick in all */

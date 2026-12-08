@@ -8,9 +8,9 @@ import { blob, merge, V, tube, loop, plate, box, type MicroPart, type MicroScene
 const P = {
   /** metres of the scene per millimetre: 26 times life size */
   U: 0.026,
-  /** the gland: front to back, and tall. reference: about 12 mm side to side, 8-10 mm front to back, 5-8 mm tall */
+  /** the gland: front to back, and tall. measured: height 6.45 +/- 1.7 mm (men), 6.46 +/- 1.57 mm (women); depth (front to back) 10.59 +/- 1.71 and 10.49 +/- 1.57 mm; width 9.08 +/- 2.59 and 9.21 +/- 1.86 mm (Ibinaiye et al. 2015, J Clin Imaging Sci, MRI of 100+ normal subjects (PMC4485185); https://pmc.ncbi.nlm.nih.gov/articles/PMC4485185/) */
   GLAND: [11.8, 6.5] as [number, number],
-  /** the stalk: length and width. reference: about 6 mm by 2-3 mm */
+  /** the stalk: length and width. measured: stalk length 5.91 +/- 1.24 mm; diameter at the pituitary insertion 2.32 +/- 0.39 (AP) and 2.16 +/- 0.37 mm (transverse); 3.25-3.35 mm at the optic chiasm (Satogami et al. 2010, AJNR Am J Neuroradiol, 3T MRI (PMC7964128); https://pmc.ncbi.nlm.nih.gov/articles/PMC7964128/) */
   STALK: [5.5, 2] as [number, number],
   /** thickness of the slice drawn */
   SLICE: 1,

@@ -8,19 +8,19 @@ import { blob, rng, merge, V, tube, box, ico, weld, fib, type MicroPart, type Mi
 const B = {
   /** metres of the scene per micrometre: 1500 times life size */
   U: 1.5e-3,
-  /** megakaryocyte, across. reference: 50-100 um, the largest cell of the marrow */
+  /** megakaryocyte, across. measured: megakaryocytes are large, typically 50-100 um in diameter (OpenStax Anatomy and Physiology 2e, section 18.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets) */
   MEGA: 55,
-  /** fat cell. reference: 50-100 um */
+  /** fat cell. measured: iliac crest marrow adipocytes: about 50 um mean diameter at 15% fat fraction, about 65 um at 50%; rib marrow 49, 64 and 75 um at 20, 50 and 70% fat (Shah et al. 2003, J Nucl Med 44:774-783 (citing Rozman 1989 and Allen 1995); https://jnm.snmjournals.org/content/44/5/774) */
   FAT: 60,
-  /** late red cell precursor (normoblast), and the macrophage it clusters round. reference: 8-12 um; 20 um */
+  /** late red cell precursor (normoblast), and the macrophage it clusters round. measured: orthochromatic normoblast 8-12 um; human alveolar macrophage 21.2 +/- 0.3 um (LibreTexts Clinical Hematology Atlas (Taylor & Doty), Cells Series; Krombach et al. 1997, Environ Health Perspect (PMID 9400735); https://med.libretexts.org/Courses/Oregon_Institute_of_Technology/Clinical_Hematology_Atlas%3A_A_Pictorial_Guide_for_the_Hematology_Laboratory_(Taylor_and_Doty)/Cells_Series) */
   ERYTHRO: 9, MACROPHAGE: 20,
-  /** a granulocyte precursor (myelocyte). reference: 12-18 um */
+  /** a granulocyte precursor (myelocyte). measured: myelocyte cell size 10-18 um (LibreTexts Clinical Hematology Atlas (Taylor & Doty), Cells Series; https://med.libretexts.org/Courses/Oregon_Institute_of_Technology/Clinical_Hematology_Atlas%3A_A_Pictorial_Guide_for_the_Hematology_Laboratory_(Taylor_and_Doty)/Cells_Series) */
   MYELO: 14,
-  /** blood stem cell. reference: about 8-10 um, looking like a small lymphocyte */
+  /** blood stem cell. measured: CD34+ cell size fractions with mean sizes of 8.5, 9.3 and 13.5 um; the smallest fraction is the primitive, quiescent one (Wagner et al. 1995, Blood 86:512 (PMID 7541665); https://pubmed.ncbi.nlm.nih.gov/7541665/) */
   STEM: 8,
-  /** sinusoid and arteriole, across. reference: sinusoids 30-60 um; arteriole about 15 um */
+  /** sinusoid and arteriole, across. measured: mouse marrow sinusoidal capillaries of variable diameter 10-50 um (21 +/- 11 um mean); arterial vessels under 10 um; arteriole lumen in general averaging 30 um or less (Bixel et al. 2017, Cell Rep, intravital imaging (PMC5318670); OpenStax Anatomy and Physiology 2e, section 20.1; https://pmc.ncbi.nlm.nih.gov/articles/PMC5318670/) */
   SINUS: 38, ARTERIOLE: 14,
-  /** platelet. reference: 2-3 um */
+  /** platelet. measured: platelets are relatively small, 2-4 um in diameter (OpenStax Anatomy and Physiology 2e, section 18.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets) */
   PLATELET: 2.5,
 };
 

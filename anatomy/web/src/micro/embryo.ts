@@ -8,14 +8,14 @@ import { blob, merge, V, ico, weld, fib, type MicroPart, type MicroScene } from 
 const E = {
   /** metres of the scene per micrometre: 900 times life size */
   U: 9e-4,
-  /** the fertilized egg, across; its zona pellucida. reference: 110-120 um; 15-20 um thick */
+  /** the fertilized egg, across; its zona pellucida. measured: ooplasm about 100 um, 110-120 um without the zona (Zamboni); zona 16 to 18 um thick (Allen 1930), 17.5 um (Dickmann 1965) (ORahilly & Muller, Developmental Stages in Human Embryos, stage 1 (Endowment for Human Development copy); https://www.ehd.org/developmental-stages/stage1.php) */
   ZYGOTE: 112, ZONA: 16,
-  /** a pronucleus; a polar body. reference: about 20-25 um; 10-15 um */
-  PRONUCLEUS: 22, POLAR: 12,
-  /** the blastocyst, across, once expanded; its zona, stretched thin. reference: 150-250 um; a few um */
+  /** a pronucleus; a polar body. measured: pronuclear area: sperm-derived 435 to 556 um2, oocyte-derived 399 to 514 um2 (time-lapse); classic electron microscopy: each pronucleus about 30 um (Orevich et al. 2022, J Assist Reprod Genet (PMC8866592, abstract); ORahilly & Muller stage 1 citing Zamboni 1966; https://pmc.ncbi.nlm.nih.gov/articles/PMC8866592/) */
+  PRONUCLEUS: 24, POLAR: 12,
+  /** the blastocyst, across, once expanded; its zona, stretched thin. measured: expanded blastocyst defined as inner diameter of 170 um or more; mean width of transferred blastocysts 183 um (pregnant) vs 144 um (not pregnant) (Kobayashi et al. 2020, Reprod Med Biol (PMC7542021); Singh et al. 2026, J Hum Reprod Sci (PMC13432211); https://pmc.ncbi.nlm.nih.gov/articles/PMC7542021/). THIN (5): no human figure opened; search snippets only (a patent text saying 3 to 20 um or more at the blastocyst stage, and a mouse value of 5.4 um at E5) */
   BLASTOCYST: 190, THIN: 5,
-  /** cells in the blastocyst drawn: trophoblast and inner cell mass. reference: about 60-120 cells at day 5, a quarter of them in the inner mass */
-  CELLS: [80, 20] as [number, number],
+  /** cells in the blastocyst drawn: trophoblast and inner cell mass. measured: on day 5, 58 cells: 38 trophoblast and 20 inner cell mass; on day 7, 126: 81 and 46 (Hardy, Handyside and Winston 1989, Development 107:597; https://pubmed.ncbi.nlm.nih.gov/2612378/) */
+  CELLS: [38, 20] as [number, number],
 };
 
 function embryo() {
@@ -31,8 +31,8 @@ function embryo() {
   const tetra = [V(s3, s3, s3), V(s3, -s3, -s3), V(-s3, s3, -s3), V(-s3, -s3, s3)];
   const blast = [...ball(C[1], half(2) * 0.96, [V(-1, 0, 0), V(1, 0, 0)], half(2) * 0.8), ...ball(C[2], half(4) * 0.97, tetra, half(4) * 1.05), ...ball(C[3], half(8) * 0.98, cube, half(8) * 1.5)];
   const r16 = half(16), morula = [...ball(C[4], r16, Array.from({ length: 12 }, (_, k) => fib(12, k)), R0 - r16 * 0.9), ...ball(C[4], r16, tetra, r16 * 0.95)];
-  const Rb = E.BLASTOCYST / 2, troph: THREE.BufferGeometry[] = [], eye = V(0.3, 0.2, 1).normalize();
-  for (let k = 0; k < E.CELLS[0]; k++) { const u = fib(E.CELLS[0], k); if (u.dot(eye) > 0.3) continue; troph.push(blob(21, 5, 21, 0, 0, 0, 8).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), u)).translate(C[5].x + u.x * (Rb - 5), C[5].y + u.y * (Rb - 5), C[5].z + u.z * (Rb - 5))); }
+  const Rb = E.BLASTOCYST / 2, tr = Math.sqrt((4 * (Rb - 5) ** 2) / E.CELLS[0]) * 1.02, troph: THREE.BufferGeometry[] = [], eye = V(0.3, 0.2, 1).normalize();
+  for (let k = 0; k < E.CELLS[0]; k++) { const u = fib(E.CELLS[0], k); if (u.dot(eye) > 0.3) continue; troph.push(blob(tr, 5, tr, 0, 0, 0, 10).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), u)).translate(C[5].x + u.x * (Rb - 5), C[5].y + u.y * (Rb - 5), C[5].z + u.z * (Rb - 5))); }
   const ic = ico(11), icm: THREE.BufferGeometry[] = [], pole = V(-0.5, -0.55, -0.67).normalize(), ic0 = C[5].clone().addScaledVector(pole, Rb - 30);
   for (let k = 0; k < E.CELLS[1]; k++) { const u = fib(E.CELLS[1], k); icm.push(ic.clone().translate(ic0.x + u.x * 20 * (k % 3 ? 1 : 0.4), ic0.y + u.y * 20 * (k % 3 ? 1 : 0.4), ic0.z + u.z * 14 * (k % 3 ? 1 : 0.4))); }
 
@@ -67,7 +67,7 @@ function embryo() {
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. Six stages at the same scale, left to right, top row then bottom: zygote, 2 cells, 4 cells, 8 cells, morula, blastocyst. The egg is ${E.ZYGOTE} µm across; the expanded blastocyst ${E.BLASTOCYST} µm.`,
     'The space inside the blastocyst is its fluid-filled cavity (the blastocoel). Each coat is cut open so that the cells can be seen.',
-    'Simplified: cells are balls; the blastocyst is drawn with a hundred cells.',
+    `Simplified: cells are balls; the blastocyst is drawn with ${E.CELLS[0] + E.CELLS[1]} cells, as on day 5.`,
   ];
   return { parts, facts };
 }

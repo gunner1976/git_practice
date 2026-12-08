@@ -116,7 +116,7 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Forty-seven scenes, from tissue at the scale of cells down to molecules at the synapse,
+- **Under the microscope.** Fifty scenes, from tissue at the scale of cells down to molecules at the synapse,
   in the sarcomere and at the cell membrane (`web/src/micro/`, one file each), built in the app from simple shapes to published sizes and enlarged by one
   factor, so every part is in true proportion to the others. Where a part had to be drawn too large to be seen (the
   ions at the membrane, the cilia of the airway, the three neurons of the reflex arc) its page and the scene's
@@ -130,7 +130,7 @@ become a side panel on a wide screen. The same page does both.
 - **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
 - **Quiz.** Seventeen topics on the body (190 structures, each with the function the exam asks about) and one for
-  each microscopic scene (434 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
+  each microscopic scene (460 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
   the structure a function belongs to, or find a structure on the model and tap it. A structure inside another (a
   heart valve, the lens) is shown with what covers it taken away and is never asked as a tap. A study view lists
   the quizzes of its system, scenes included. The best score per topic is kept in the browser.
@@ -184,19 +184,27 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene is
 | Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; synapse; cerebral cortex and glia; cerebellar cortex; spinal cord and a reflex; retina; organ of Corti; taste bud; smell (nose lining and olfactory bulb) |
 | Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
 | Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli |
-| Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; artery, capillaries and vein; red bone marrow |
+| Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; artery, capillaries and vein; fetal circulation (the three shunts); red bone marrow |
 | Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node; spleen; thymus; red bone marrow; blood (the white cells) |
 | Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; large intestine lining; liver lobule; pancreatic islet and acini |
 | Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; bladder wall, empty and full |
 | Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; placental villi |
 | Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere; smooth muscle; cardiac muscle (with the heart) |
-| Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); red bone marrow; synovial joint (cartilage, capsule, ligament, tendon) |
+| Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); red bone marrow; synovial joint (cartilage, capsule, ligament, tendon); cartilage and tendon at the scale of their cells |
 | Skin | the surface | | skin (layers, hair, glands, receptors) |
-| Every cell | | | cell and its organelles; cell membrane; mitosis; meiosis |
+| Every cell | | | cell and its organelles; cell membrane; DNA and nucleosomes; mitosis; meiosis |
 
-Still not there, and not claimed: DNA, proteins and metabolism; tendon and cartilage at the scale of their cells (they appear in the joint and airway
-scenes); the embryo after the fourth week; the fetal circulation. Individual molecules are drawn only at the
-synapse, in the sarcomere and at the cell membrane.
+Still not there, and not claimed: the embryo after the fourth week; proteins and metabolism (biochemistry, not
+anatomy). Individual molecules are drawn only at the synapse, in the sarcomere, at the cell membrane and in the
+DNA scene.
+
+How the teaching text was checked: every description, quiz clue and note of the scenes, and the quiz facts of
+`study.ts`, were read once by independent automated readers told to look for errors and to check doubtful
+statements against OpenStax Anatomy & Physiology 2e and Biology 2e. They reported 35 problems in about 500
+passages, all since corrected (for example: the respiratory bronchiole had been called the last conducting
+airway; the hepatic artery had been said to bring most of the liver's oxygen; the ductus venosus had been said
+to carry most of the umbilical blood). That is a second reading by software, not a review by an anatomist or
+an MCAT teacher.
 
 What the scenes are: drawings in three dimensions built from sizes, not scans of tissue. Shapes are simple (cells
 are mostly balls, columns and tubes), and each scene's notes list what was simplified.

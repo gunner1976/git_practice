@@ -8,14 +8,14 @@ import { blob, rng, merge, V, loop, plate, type MicroPart, type MicroScene } fro
 const G = {
   /** metres of the scene per micrometre: 500 times life size */
   U: 5e-4,
-  /** width of the embryonic disc drawn. reference: about 0.5-1 mm across in the third week */
+  /** width of the embryonic disc drawn. measured: Carnegie stage 8 (week 3, days 17-19) embryonic discs: 0.58 x 0.78 mm, 1.13 x 0.77 mm, 0.98 x 0.7 mm, 0.67 x 0.5 mm, 1.25 x 0.68 mm; widths about 0.4-1.4 mm (UNSW Embryology, Carnegie stage 8 (specimen list after O'Rahilly & Muller 1987); https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_8) */
   WIDTH: 760,
   /** the neural tube, across. reference: about 100-150 um when it closes */
   TUBE: 130,
   /** the notochord. reference: about 40-60 um */
   NOTOCHORD: 46,
-  /** a somite. reference: about 100-200 um */
-  SOMITE: 130,
+  /** a somite. measured: 80 um long on average when the first somites form (O'Rahilly and Muller 1987, Developmental Stages in Human Embryos, stage 10; https://embryology.med.unsw.edu.au/embryology/index.php/1987_Developmental_Stages_In_Human_Embryos_-_Stage_10) */
+  SOMITE: 80,
   /** thickness of each layer of cells as drawn. reference: one cell to a few cells thick, 15-40 um */
   LAYER: 26,
   /** thickness of each slice drawn */
@@ -48,9 +48,9 @@ function germlayers() {
   for (const s of [-1, 1]) for (let k = 0; k < 9; k++) { const u = k / 8; crest.push(blob(8, 8, 8, s * (30 + u * 82 + (rand() - 0.5) * 8), Y[2] + 70 - u * 62 + (rand() - 0.5) * 10, (rand() - 0.5) * h * 1.2, 8)); }
   noto.push(disc(0, Y[2] - 104, G.NOTOCHORD / 2));
   for (const s of [-1, 1]) {
-    const x = (v: number) => s * v, lo = (p: number, q: number) => Math.min(x(p), x(q)), hi = (p: number, q: number) => Math.max(x(p), x(q));
-    meso.push(blk(lo(84, 84 + G.SOMITE), Y[2] - 96, hi(84, 84 + G.SOMITE), Y[2] + 30, 30), blk(lo(226, 268), Y[2] - 70, hi(226, 268), Y[2] - 22, 14));
-    meso.push(band(s > 0 ? [[278, -22], [a, 10]] : [[-a, 10], [-278, -22]], t * 0.8, Y[2] - 6), band(s > 0 ? [[278, -40], [a, -74]] : [[-a, -74], [-278, -40]], t * 0.8, Y[2] - 6));
+    const q0 = 84 + G.SOMITE + 12, x = (v: number) => s * v, lo = (p: number, q: number) => Math.min(x(p), x(q)), hi = (p: number, q: number) => Math.max(x(p), x(q));
+    meso.push(blk(lo(84, 84 + G.SOMITE), Y[2] - 96, hi(84, 84 + G.SOMITE), Y[2] + 30, 30), blk(lo(q0, q0 + 42), Y[2] - 70, hi(q0, q0 + 42), Y[2] - 22, 14));
+    meso.push(band(s > 0 ? [[q0 + 52, -22], [a, 10]] : [[-a, 10], [-q0 - 52, -22]], t * 0.8, Y[2] - 6), band(s > 0 ? [[q0 + 52, -40], [a, -74]] : [[-a, -74], [-q0 - 52, -40]], t * 0.8, Y[2] - 6));
   }
   endo.push(band([[-a, -70], [-180, -34], [0, -18], [180, -34], [a, -70]], t * 0.7, Y[2] - 118));
 

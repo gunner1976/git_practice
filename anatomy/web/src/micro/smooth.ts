@@ -8,15 +8,15 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const M = {
   /** metres of the scene per micrometre: 3000 times life size */
   U: 3e-3,
-  /** a cell: length, and width at the middle. reference: 20-200 um (500 in the pregnant uterus) by 3-10 um */
+  /** a cell: length, and width at the middle. measured: Length: fibers range from about 30 to 200 um (OpenStax). Diameter: 5 to 10 um, length 50 to 250 um (Britannica) (OpenStax Anatomy & Physiology 2e sec 10.8; Britannica, Muscle: structure and organization; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-8-smooth-muscle). Width 7 um: Britannica figure seen in a search-result snippet only (page itself returned 403: https://www.britannica.com/science/muscle/Structure-and-organization); SIU histology page (read) says only a few microns in diameter. The 500 um pregnant-uterus figure was not checked */
   CELL: [130, 7] as [number, number],
-  /** nucleus: length and width. reference: about 15 by 3 um, single and central */
+  /** nucleus: length and width. measured: Smooth muscle nuclei cut across appear as round dots about 3-4 um; nucleus elongated, cigar-shaped (no length given) (SIU School of Medicine histology, Smooth muscle; https://histology.siu.edu/ssb/smoothm.htm) */
   NUCLEUS: [15, 3] as [number, number],
-  /** dense body. reference: about 0.3-1 um long */
+  /** dense body. measured: Dense bodies are elongated, sometimes appearing as chains up to 1.5 microns in length; continuous across the cell for 200 to 300 nm (Bond & Somlyo 1982, J Cell Biol 95:403 (PMC2112980); https://pmc.ncbi.nlm.nih.gov/articles/PMC2112980). Animal: RABBIT vas deferens and portal vein, not human */
   DENSE: 0.7,
-  /** gap junction plaque. reference: under 1 um */
+  /** gap junction plaque. measured: Nexuses range in area from less than 0.1 to approximately 1.5 um2 (a disc 0.8 um across is 0.5 um2) (Gabella & Blundell 1979, J Cell Biol 82:239; https://rupress.org/jcb/article/82/1/239/59159/Nexuses-between-the-smooth-muscle-cells-of-the). Animal: GUINEA-PIG ileum circular muscle, not human */
   GAP: 0.8,
-  /** a swelling (varicosity) of the nerve fibre. reference: 1-2 um */
+  /** a swelling (varicosity) of the nerve fibre. measured: Varicosities 0.5-2.0 um in diameter and 1 to 3 um in length (Goyal & Chaudhury 2013, Auton Neurosci 176:11 (PMC3677731); https://pmc.ncbi.nlm.nih.gov/articles/PMC3677731/) */
   VARICOSITY: 1.6,
   /** how many times too thick the filaments are drawn */
   FILAMENT_DRAWN: 6,

@@ -14,7 +14,7 @@ const T = {
   ENAMEL: 2,
   /** cementum near the tip of the root; periodontal ligament. reference: 0.05-0.2 mm; 0.15-0.4 mm */
   CEMENTUM: 0.15, PDL: 0.25,
-  /** bone crest below the neck of the tooth. reference: 1.5-2 mm */
+  /** bone crest below the neck of the tooth. measured: radiographic CEJ-to-crest distance 0.4-1.9 mm (95% limits) at sites with no attachment loss (Hausmann et al. 1991, J Periodontol 62:570 (PMID 1941497); https://pubmed.ncbi.nlm.nih.gov/1941497/) */
   CREST: 1.6,
 };
 

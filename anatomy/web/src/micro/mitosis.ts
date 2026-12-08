@@ -8,17 +8,17 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const X = {
   /** metres of the scene per micrometre: 5000 times life size */
   U: 5e-3,
-  /** the cell, across. reference: 15-25 um for a rounded dividing cell in culture */
+  /** the cell, across. measured: HeLa: confluent cells compact to a diameter of about 20 um; volume about 2000 um3, range 500-4000 um3 (sphere of 15-20 um) (Milo & Phillips, Cell Biology by the Numbers, How big is a human cell (BNID 100434, 103718, 105877, 105878); http://book.bionumbers.org/how-big-is-a-human-cell/) */
   CELL: 20,
-  /** the nucleus in interphase. reference: 6-10 um */
+  /** the nucleus in interphase. measured: Nuclear diameters typically range between 2 and 10 microns; human fibroblast nucleus roughly 10 micron (Milo & Phillips, Cell Biology by the Numbers, How big are nuclei; http://book.bionumbers.org/how-big-are-nuclei/) */
   NUCLEUS: 9,
-  /** a metaphase chromosome: length, and width of one chromatid. reference: 2-10 um long, about 0.7 um per chromatid */
+  /** a metaphase chromosome: length, and width of one chromatid. measured: Largest human metaphase chromatid: cylinder of about 0.6 um diameter and about 7 um length; chromatid diameter 0.6 um. OpenStax figure: condensed chromosome about 1400 nm wide (two chromatids) (Daban 2015, Sci Rep 5:14891 (PMC4597206); OpenStax Biology 2e sec 10.1; https://pmc.ncbi.nlm.nih.gov/articles/PMC4597206) */
   CHROMOSOME: [4, 0.7] as [number, number],
   /** chromosomes drawn; a human cell has 46 */
   DRAWN: 8,
   /** how many times too thick the spindle fibres are drawn (a microtubule is 25 nm) */
   FIBRE_DRAWN: 5,
-  /** centrosome. reference: about 1 um */
+  /** centrosome. measured: Centriole pair of two approx 200 by 400 nm barrels; pericentriolar material extends outwards to a diameter of about 1 micron (Fry, Sampson, Shak & Shackleton 2017, F1000Research 6:1622 (PMC5583744); https://pmc.ncbi.nlm.nih.gov/articles/PMC5583744). Search snippet of Schatten 2008 (PMC2386528) also says approximately 1 um in size */
   CENTROSOME: 1,
 };
 

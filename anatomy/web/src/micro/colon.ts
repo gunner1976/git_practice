@@ -8,15 +8,15 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const K = {
   /** metres of the scene per micrometre: 800 times life size */
   U: 8e-4,
-  /** a crypt: depth, and one every. reference: 400-600 um deep, about 100 um apart; no villi */
+  /** a crypt: depth, and one every. measured: colon: crypt depth 433 um, crypt diameter 74 um (Dutton et al. 2018, Trends Biotechnol, Table 1 Characteristics of the normal human intestinal epithelium (PMC6571163); https://pmc.ncbi.nlm.nih.gov/articles/PMC6571163/) */
   CRYPT: [460, 95] as [number, number],
   /** cells, across: absorptive cell, goblet cell, stem cell. reference: about 10, 12 and 9 um */
   CELL: 10, GOBLET: 13, STEM: 9,
-  /** capillary; muscle layer under the crypts. reference: 5-10 um; about 40 um */
+  /** capillary; muscle layer under the crypts. measured: mean vessel diameter in normal colorectal mucosa 8.5 +/- 0.9 um (confocal endomicroscopy); 7.6 +/- 1.5 um by CD34 immunohistochemistry (cited) (Cartana et al. 2012, PLoS One (PMC3532115); https://pmc.ncbi.nlm.nih.gov/articles/PMC3532115/). MUSCLE (40): no human muscularis mucosae thickness found; a search snippet gave rabbit values only (about 7.5 um in caecum to 115 um in rectum, PMC6656812) */
   CAP: 8, MUSCLE: 40,
-  /** the inner layer of mucus, which bacteria do not enter. reference: about 50-100 um */
-  MUCUS: 60,
-  /** a bacterium: length. reference: 1-3 um */
+  /** the inner layer of mucus, which bacteria do not enter. measured: 200-300 um thick in the human colon; about 50 um in the mouse (Pelaseyed et al. 2014, Immunol Rev; https://pmc.ncbi.nlm.nih.gov/articles/PMC4281373/) */
+  MUCUS: 200,
+  /** a bacterium: length. measured: E. coli: diameter of about 1 um, length of about 2 um (Milo & Phillips, Cell Biology by the Numbers: How big is an E. coli cell; https://book.bionumbers.org/how-big-is-an-e-coli-cell-and-what-is-its-mass/). BioNumbers database itself was unreachable; search snippets from it gave 1.78 +/- 0.54 um (SEM) and 2.85 +/- 0.66 um (phase contrast) for length */
   BACTERIUM: 2,
   /** how many times too large the bacteria are drawn */
   BACTERIA_DRAWN: 2,

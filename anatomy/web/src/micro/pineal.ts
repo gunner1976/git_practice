@@ -8,11 +8,11 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const N = {
   /** metres of the scene per micrometre: 1500 times life size */
   U: 1.5e-3,
-  /** pinealocyte, and a glial cell. reference: about 10-12 um; smaller, darker */
-  CELL: 11, GLIA: 7,
-  /** capillary. reference: 5-10 um */
+  /** pinealocyte, and a glial cell. measured: light pinealocytes: mean diameter 7 to 11 um, average 9 um (n=80); dark pinealocytes 7 to 11.2 um, average 9.4 um (n=50); nuclei 5.8-6.4 um (Al-Hussain 2006, Folia Morphol 65(3):181-187; https://journals.viamedica.pl/folia_morphologica/article/download/16080/12718) */
+  CELL: 9, GLIA: 7,
+  /** capillary. measured: the diameter of a capillary lumen ranges from 5-10 micrometers (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 8,
-  /** a grain of "brain sand". reference: from a few um to more than 1 mm, larger with age */
+  /** a grain of "brain sand". measured: non-aggregated acervuli 47 +/- 28 um (mean +/- SD); most below 200 um; aggregates up to about 900 um (Kim et al. 2012, Sci Rep, synchrotron X-ray imaging of a whole human pineal (PMC3523289); https://pmc.ncbi.nlm.nih.gov/articles/PMC3523289/) */
   SAND: 70,
   /** how many times too thick the cell processes and nerve fibres are drawn */
   FIBRE_DRAWN: 2,

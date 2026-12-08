@@ -8,18 +8,18 @@ import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene 
 const L = {
   /** metres of the scene per micrometre: 900 times life size */
   U: 9e-4,
-  /** terminal villus and the stem it branches from, across. reference: 30-80 um; stems 100 um to over 1 mm */
+  /** terminal villus and the stem it branches from, across. measured: terminal villi diameter 30-80 um; stem villi diameter 100-3000 um (Hermans et al. 2023, Int J Mol Sci (PMC9959375); https://pmc.ncbi.nlm.nih.gov/articles/PMC9959375/) */
   VILLUS: 64, STEM: 110,
-  /** syncytiotrophoblast, thickness. reference: 2-10 um, thinnest over the capillaries */
+  /** syncytiotrophoblast, thickness. measured: mean thickness of syncytiotrophoblast at term: alpha zones (over capillaries, no nuclei) 1.81 +/- 0.10 um, beta zones (nucleated) 4.59 +/- 0.15 um (Durst-Zivkovic & Grbesa 1991, Int J Dev Biol 35:269-273; https://ijdb.ehu.eus/article/pdf/1814409) */
   SYN: 5,
-  /** cytotrophoblast cell. reference: about 12 um, few at term */
-  CYTO: 12,
-  /** fetal capillary. reference: 10-15 um, wider at term */
+  /** cytotrophoblast cell. measured: isolated mononuclear trophoblasts averaged 10 um in diameter, with occasional cells measuring up to 20-30 um (Kliman et al. 1986, Endocrinology 118:1567 (PMID 3512258); https://pubmed.ncbi.nlm.nih.gov/3512258/) */
+  CYTO: 10,
+  /** fetal capillary. measured: mean vessel diameter of the terminal villi 12.3 um (vessel casts) or 14.5 um (semithin sections); sinusoidal dilations up to 50 um (Kaufmann et al. 1985, Anat Embryol 173:203-214 (PMID 4083522); https://pubmed.ncbi.nlm.nih.gov/4083522/) */
   CAP: 13,
-  /** red blood cell. reference: 7.5-8 um */
+  /** red blood cell. measured: human red cells approximately 7.5 to 8.7 um in diameter and 1.7 to 2.2 um in thickness (Diez-Silva et al. 2010, MRS Bull (PMC2998922); https://pmc.ncbi.nlm.nih.gov/articles/PMC2998922/) */
   RBC: 7.8,
-  /** spiral artery where it opens. reference: about 200 um, widened in pregnancy */
-  SPIRAL: 120,
+  /** the mouth of a spiral artery as drawn. In life it is far wider than this whole view: about 2.5 mm at its mouth at term, 0.4-0.5 mm upstream (Burton et al. 2009, Placenta; https://pmc.ncbi.nlm.nih.gov/articles/PMC2697319/) */
+  SPIRAL_DRAWN: 120,
 };
 
 function placenta() {
@@ -42,7 +42,7 @@ function placenta() {
   let rAt = V(0, 0, -99);
   for (let k = 0, n = 0; k < 4000 && n < 150; k++) { const p = V(-250 + rand() * 500, bot + 10 + rand() * (top - bot - 20), -80 + rand() * 160); if (ends.some((e) => seg(p, fork, e) < R + 8) || seg(p, fork, V(0, top, 0)) < L.STEM / 2 + 8) continue; n++; rbcs.push(blob(L.RBC / 2, 1.1, L.RBC / 2, 0, 0, 0, 8).applyQuaternion(quat(V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize())).translate(p.x, p.y, p.z)); if (p.z > rAt.z) rAt = p; }
   const spiral: THREE.Vector3[] = []; for (let k = 0; k <= 24; k++) { const t = k / 24; spiral.push(V(-150 + Math.cos(t * 9) * 26 * (1 - t * 0.6), bot - 60 + t * 62, 30 + Math.sin(t * 9) * 26 * (1 - t * 0.6))); }
-  const spiralG = merge([tube(spiral, 16 + 0, 8, 2), stick(V(-150, bot + 2, 30), V(-150, bot + 26, 30), 16, 12, false, L.SPIRAL / 2)]);
+  const spiralG = merge([tube(spiral, 16 + 0, 8, 2), stick(V(-150, bot + 2, 30), V(-150, bot + 26, 30), 16, 12, false, L.SPIRAL_DRAWN / 2)]);
   const uvein = stick(V(120, bot - 60, -30), V(120, bot + 4, -30), 14, 10);
 
   const mid = (top + 50 + bot - 60) / 2, lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(0, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3, dz = 0) => new THREE.Vector3(v.x * U, (v.y - mid) * U + lift, (v.z + dz) * U);
@@ -63,7 +63,7 @@ function placenta() {
     { id: 'micro-pl-rbc', name: 'Maternal blood', kind: `red cells ${um(L.RBC)}`, cls: 'artery', color: [0.7, 0.1, 0.08], geometry: fin(merge(rbcs)), label: at(rAt, 2),
       clue: 'It fills the space round the villi, outside any vessel. It never mixes with what flows in the fetus\'s capillaries: the two are always separated by the covering of the villus and the wall of the capillary.',
       description: 'The mother\'s blood fills the space between the villi, outside her vessels, and bathes them. The two circulations do not mix. Across the barrier pass oxygen, CO2, glucose, amino acids, water, wastes, and IgG antibodies (the newborn\'s first, passive, immunity); and also alcohol, many drugs and some viruses.' },
-    { id: 'micro-pl-spiral', name: 'Spiral artery', kind: `opens ${um(L.SPIRAL)} wide`, cls: 'artery', color: [0.75, 0.3, 0.25], geometry: fin(spiralG), label: at(V(-150, bot + 14, 30 + L.SPIRAL / 4)),
+    { id: 'micro-pl-spiral', name: 'Spiral artery', kind: 'drawn far too small: its mouth is 2.5 mm wide', cls: 'artery', color: [0.75, 0.3, 0.25], geometry: fin(spiralG), label: at(V(-150, bot + 14, 30 + L.SPIRAL_DRAWN / 4)),
       clue: 'A coiled vessel of the uterus whose end has been remodelled into a wide open funnel, pouring the mother\'s blood over the villi.',
       description: 'The arteries of the uterine lining. In pregnancy invading trophoblast cells replace their muscular walls, turning them into wide, low-resistance funnels that pour blood into the space round the villi. When this remodelling fails, the result can be pre-eclampsia.' },
     { id: 'micro-pl-uvein', name: 'Uterine vein', kind: 'drains the space', cls: 'vein', color: [0.3, 0.32, 0.6], geometry: fin(uvein), label: at(V(120, bot + 4, -16)),
@@ -78,7 +78,7 @@ function placenta() {
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. A terminal villus is ${L.VILLUS} µm across and its covering ${L.SYN} µm; the whole placenta at term is about 20 cm across and 2 to 3 cm thick.`,
-    'Not in proportion: the space from the chorionic plate to the decidua is drawn half a millimetre deep, where it is some two centimetres, filled with thousands of branching villi; three are drawn, one with its near side left off.',
+    'Not in proportion: the space from the chorionic plate to the decidua is drawn half a millimetre deep, where it is some two centimetres, filled with thousands of branching villi; three are drawn, one with its near side left off. The spiral artery is drawn far too small: its mouth, about 2.5 mm across at term, is five times as wide as this whole view.',
     'Simplified: the villi are plain tubes; the connective tissue inside them and the fetal red cells are not drawn.',
   ];
   return { parts, facts };

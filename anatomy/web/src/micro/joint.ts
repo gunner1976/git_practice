@@ -8,11 +8,11 @@ import { blob, merge, V, tube, loop, plate, type MicroPart, type MicroScene } fr
 const J = {
   /** metres of the scene per millimetre: 8 times life size */
   U: 0.008,
-  /** width of the bone ends: a joint the size of a knee. reference: 70-90 mm at the knee; drawn smaller, as a generic joint */
+  /** width of the bone ends drawn: a generic hinge joint, smaller than a knee (the lower end of the femur is 67 mm wide in women and 77 mm in men: Lonner et al. 2008, Clin Orthop Relat Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC2565021) */
   WIDTH: 50,
-  /** articular cartilage. reference: 2-4 mm in the knee, 1-2 mm in smaller joints */
+  /** articular cartilage. measured: Articular cartilage is hyaline cartilage and is 2 to 4 mm thick (Sophia Fox, Bedi & Rodeo 2009, Sports Health 1:461 (PMC3445147); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3445147&rettype=xml). The 1-2 mm figure for smaller joints was not checked */
   CARTILAGE: 2.5,
-  /** fibrous capsule; ligament; tendon. reference: 1-3 mm; 2-3 mm; 3-5 mm */
+  /** fibrous capsule; ligament; tendon. measured: Patellar tendon (ultrasound, no tendinopathy): midpoint 3.6 +/- 0.7 mm, proximal 5.1 +/- 1.0 mm. Normal MCL attachment thickness: tibial 2.3 mm (1.3-3.2), femoral 4.3 mm (3.3-5.6). Hip capsule 4.4 +/- 0.4 mm (Nishida et al. 2021, J Clin Med (PMC8471213); Meyer et al. 2021, Arch Orthop Trauma Surg (PMC9596543) citing Lee 1996; Tsutsumi et al. 2020, J Anat 236:946 (PMC7163583); https://pmc.ncbi.nlm.nih.gov/articles/PMC8471213/) */
   CAPSULE: 2, LIGAMENT: 2.4, TENDON: 3.6,
   /** how thick the synovial membrane is drawn: about ten times thicker than life (it is under 0.1 mm) */
   MEMBRANE_DRAWN: 0.8,

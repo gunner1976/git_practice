@@ -90,7 +90,7 @@ function fetal() {
 }
 
 export const scene: MicroScene = {
-  key: 'fetal', title: 'Fetal circulation', view: [0.1, 0.1, 1], study: ['circulatory', 'reproductive'], organ: ['Heart'], build: fetal,
+  key: 'fetal', title: 'Fetal circulation', view: [0.1, 0.1, 1], study: ['circulatory', 'reproductive'], organ: ['Heart'], build: fetal, first: 'Left atrium and ventricle', wide: 7,
   names: ["Umbilical vein", "Ductus venosus", "Inferior vena cava", "Foramen ovale", "Right atrium and ventricle", "Left atrium and ventricle", "Pulmonary trunk", "Ductus arteriosus", "Aorta", "Umbilical arteries", "Superior vena cava", "Liver", "Lungs (not yet breathing)", "Placenta and cord"],
   of: () => false,
   blurb: 'The heart and great vessels of the fetus with the placenta: the umbilical vessels and the three shunts that carry blood past the liver and the lungs.',

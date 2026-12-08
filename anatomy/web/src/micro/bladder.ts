@@ -10,13 +10,15 @@ const B = {
   U: 9e-4,
   /** thickness of the lining when the bladder is empty, and when it is full. reference: 5-7 layers of cells, about 100 um; 2-3 layers, about 30 um */
   LINING: [100, 32] as [number, number],
-  /** an umbrella cell: across and tall, relaxed. reference: 25-70 um across; one covers several cells beneath */
+  /** an umbrella cell: across and tall, relaxed. measured: Umbrella cells between 25 and 250 um in diameter; up to about 150 um diameter in distended bladders (Khandelwal, Abraham & Apodaca 2009, Am J Physiol Renal 297:F1477 (PMC2801337); Dalghi et al. 2020, Physiol Rev (PMC7717127); https://pmc.ncbi.nlm.nih.gov/articles/PMC2801337/) */
   UMBRELLA: [42, 22] as [number, number],
-  /** intermediate and basal cells. reference: 10-20 um; about 10 um */
+  /** intermediate and basal cells. measured: Intermediate cells about 10-15 um diameter (Khandelwal) or about 20 um (Dalghi); basal cells about 10 um diameter; up to five intermediate strata in humans (Khandelwal, Abraham & Apodaca 2009, Am J Physiol Renal (PMC2801337); Dalghi et al. 2020, Physiol Rev (PMC7717127); https://pmc.ncbi.nlm.nih.gov/articles/PMC2801337/) */
   MIDDLE: 15, BASAL: 10,
-  /** connective tissue under the lining; a bundle of the muscle coat. reference */
-  LAMINA: 70, BUNDLE: 44,
-  /** capillary. reference: 5-10 um */
+  /** connective tissue under the lining. measured: typically about 400 um, with a lining of 50 um and a muscle coat of 1.6 mm (Lurie et al. 2014, J Biomed Opt, typical values; https://pmc.ncbi.nlm.nih.gov/articles/PMC3951584/) */
+  LAMINA: 400,
+  /** a bundle of the muscle coat. reference: no measurement found */
+  BUNDLE: 44,
+  /** capillary. measured: The diameter of a capillary lumen ranges from 5-10 micrometers (OpenStax Anatomy & Physiology 2e sec 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 8,
 };
 
