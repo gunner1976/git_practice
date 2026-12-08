@@ -60,7 +60,7 @@ for (const s of MICRO) {
   for (const p of built.parts) {
     const bb = p.geometry.boundingBox ?? (p.geometry.computeBoundingBox(), p.geometry.boundingBox);
     if (![bb.min.x, bb.max.y, p.label.x, p.label.y, p.label.z].every(Number.isFinite)) { bad++; console.log(`  scene ${s.key}: ${p.name} has a position that is not a number`); }
-    if (p.clue) for (const w of p.name.toLowerCase().replace(/\(.*?\)/g, '').split(/[^a-z]+/).filter((w) => w.length > 4)) if (new RegExp(`\\b${w}`, 'i').test(p.clue)) console.log(`  note: the clue for ${p.name} (${s.key}) contains "${w}"`);
+    if (p.clue) for (const w of p.name.toLowerCase().replace(/\(.*?\)/g, '').split(/[^a-z]+/).filter((w) => w.length > 4 && !['cells', 'vessels', 'fibres', 'filaments', 'system', 'tissue', 'layer', 'membrane'].includes(w))) if (new RegExp(`\\b${w}`, 'i').test(p.clue)) console.log(`  note: the clue for ${p.name} (${s.key}) contains "${w}"`);
   }
   for (const k of s.study ?? []) if (!study.STUDY.some((x) => x.key === k)) { bad++; console.log(`  scene ${s.key}: no study view ${k}`); }
   for (const o of [].concat(s.organ ?? [])) if (!study.ORGANS.some((x) => x.label === o)) { bad++; console.log(`  scene ${s.key}: no organ ${o}`); }

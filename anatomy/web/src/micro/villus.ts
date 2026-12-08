@@ -1,0 +1,106 @@
+import * as THREE from 'three';
+import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+
+/**
+ * The lining of the small intestine: villi and the crypts between them. In micrometres, then enlarged by one factor.
+ * "reference": the usual value of histology texts (see the README for which were checked against a source).
+ */
+const I = {
+  /** metres of the scene per micrometre: 250 times life size */
+  U: 2.5e-4,
+  /** villus: height and width. reference: 0.5-1 mm tall, about 0.1 mm wide */
+  VILLUS: [800, 120] as [number, number],
+  /** crypt: depth and width. reference: 0.3-0.5 mm deep */
+  CRYPT: [320, 50] as [number, number],
+  /** the cells of the lining: tall columnar cells about 25 um high; goblet cells about 10 um across. reference */
+  ENTEROCYTE: 25, GOBLET: 10,
+  /** lacteal, capillaries. reference: about 30 um; 8 um */
+  LACTEAL: 30, CAP: 8,
+  /** microvilli (not drawn: a hundredth of the width of a line at this scale). reference: 1 um tall, 0.1 um across, some 3000 to a cell */
+  MICROVILLUS: 1,
+};
+
+function villus() {
+  const { U } = I, rand = rng(19), H = I.VILLUS[0], W = I.VILLUS[1] / 2, pitch = 260;
+  const profile = (r: number, h: number, shell: number) => { const pts: THREE.Vector2[] = []; for (let k = 0; k <= 16; k++) { const t = k / 16, y = t * h, round = y > h - r ? Math.sqrt(Math.max(0, 1 - ((y - (h - r)) / r) ** 2)) : 1; pts.push(new THREE.Vector2(Math.max(1e-3, (r - shell) * round * (1 + 0.12 * (1 - t))), y - (round < 1 ? shell * (1 - round) : 0))); } return pts; };
+  const spots: [number, number][] = [[-pitch / 2, -pitch / 2], [pitch / 2, -pitch / 2], [-pitch / 2, pitch / 2], [pitch / 2, pitch / 2]];
+  const epi: THREE.BufferGeometry[] = [], goblet: THREE.BufferGeometry[] = [], lact: THREE.BufferGeometry[] = [], caps: THREE.BufferGeometry[] = [], musc: THREE.BufferGeometry[] = [];
+  let gobAt = V(0, 0, 0);
+  spots.forEach(([x, z], i) => {
+    const open = i === 3;                                               // the near right villus is cut open down its length
+    epi.push(new THREE.LatheGeometry(profile(W, H, 0), 26, open ? Math.PI * 0.5 : 0, open ? Math.PI * 1.25 : Math.PI * 2).translate(x, 0, z));
+    for (let k = 0; k < 16; k++) { const y = 60 + rand() * (H - 140), a = rand() * Math.PI * 2; if (open && Math.cos(a) > -0.1 && Math.sin(a) > -0.75) continue; const r = W * (1 + 0.12 * (1 - y / H)); goblet.push(blob(I.GOBLET / 2, I.GOBLET * 0.7, I.GOBLET / 2, x + Math.sin(a) * r, y, z + Math.cos(a) * r, 8)); if (i === 2 && Math.cos(a) > 0.8) gobAt = V(x + Math.sin(a) * r, y, z + Math.cos(a) * r + 5); }
+    // the core: a blind-ended lacteal up the middle, an arteriole up one side breaking into a net of capillaries under the lining, a venule down
+    lact.push(new THREE.LatheGeometry(profile(I.LACTEAL / 2, H - 70, 0), 12).translate(x, -40, z));
+    const net: THREE.Vector3[][] = [];
+    for (let k = 0; k < 7; k++) { const a0 = (k / 7) * Math.PI * 2, pts: THREE.Vector3[] = []; for (let j = 0; j <= 12; j++) { const y = 20 + (j / 12) * (H - 60), a = a0 + Math.sin(j * 0.9 + k) * 0.35, r = (W - I.ENTEROCYTE - 6) * (y > H - W ? Math.sqrt(Math.max(0.05, 1 - ((y - (H - W)) / W) ** 2)) : 1); pts.push(V(x + Math.sin(a) * r, y, z + Math.cos(a) * r)); } net.push(pts); caps.push(tube(pts, I.CAP / 2, 5, 2)); }
+    for (let j = 1; j < 12; j += 2) for (let k = 0; k < 7; k++) caps.push(stick(net[k][j], net[(k + 1) % 7][j + (k % 2)], I.CAP / 2, 5));
+    for (let k = 0; k < 3; k++) { const a = k * 2.1 + 0.5; musc.push(stick(V(x + Math.sin(a) * 26, -30, z + Math.cos(a) * 26), V(x + Math.sin(a) * 22, H - 110, z + Math.cos(a) * 22), 3, 5)); }
+  });
+  // the floor between the villi, and the crypts opening through it
+  const floor = new THREE.BoxGeometry(pitch * 2.3, 6, pitch * 2.3).translate(0, -3, 0);
+  const crypts: THREE.BufferGeometry[] = [], stem: THREE.BufferGeometry[] = [], paneth: THREE.BufferGeometry[] = [], D = I.CRYPT[0], CW = I.CRYPT[1] / 2;
+  const pits: [number, number][] = [[0, 0], [-pitch, 0], [pitch, 0], [0, -pitch], [0, pitch], [-pitch, -pitch], [pitch, pitch], [-pitch, pitch], [pitch, -pitch]];
+  let stemAt = V(0, 0, 0), panAt = V(0, 0, 0);
+  pits.forEach(([x, z], i) => {
+    const front = i === 4;
+    crypts.push(new THREE.LatheGeometry([new THREE.Vector2(CW * 1.2, 0), new THREE.Vector2(CW, -30), new THREE.Vector2(CW, -D + CW), new THREE.Vector2(CW * 0.7, -D + CW * 0.3), new THREE.Vector2(1e-3, -D)], 16, front ? Math.PI * 0.5 : 0, front ? Math.PI : Math.PI * 2).translate(x * 0.52, -6, z * 0.52));
+    for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; if (front && Math.cos(a) > 0.15) continue; const p = V(x * 0.52 + Math.sin(a) * CW * 0.72, -6 - D + CW * 0.45, z * 0.52 + Math.cos(a) * CW * 0.72); (k % 2 ? stem : paneth).push(blob(5.5, 7, 5.5, p.x, p.y + (k % 2 ? 22 : 0), p.z, 8)); if (front && k === 5) stemAt = V(p.x, p.y + 22, p.z); if (front && k === 4) panAt = p; }
+  });
+  // under the crypts: a thin sheet of muscle, and below it the vessels of the submucosa
+  const sheet = new THREE.BoxGeometry(pitch * 2.3, 28, pitch * 2.3).translate(0, -6 - D - 34, 0);
+  const sy = -6 - D - 120;
+  const artery = tube([V(-pitch * 1.15, sy, 60), V(-100, sy + 10, 90), V(120, sy - 8, 70), V(pitch * 1.15, sy, 100)], 22, 10, 5);
+  const vein = tube([V(-pitch * 1.15, sy - 10, -70), V(-60, sy - 4, -100), V(140, sy + 6, -80), V(pitch * 1.15, sy - 6, -60)], 28, 10, 5);
+  const lymph = tube([V(-pitch * 1.15, sy - 20, -200), V(0, sy - 30, -190), V(pitch * 1.15, sy - 20, -210)], 24, 10, 5);
+  const feeders: THREE.BufferGeometry[] = [];
+  for (const [x, z] of spots) { feeders.push(stick(V(x + 20, sy, 80), V(x + 20, 20, z + 20), 6, 6), stick(V(x - 20, 20, z - 20), V(x - 20, sy, -80), 7, 6)); lact.push(stick(V(x, -40, z), V(x, sy - 20, -200), 9, 6)); }
+
+  const lift = 1.25, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
+  const um = (v: number) => `${v} µm`, O = spots[3];
+  const parts: MicroPart[] = [
+    { id: 'micro-vi-epithelium', name: 'Villus (absorptive epithelium)', kind: `${H / 1000} mm tall; cells ${um(I.ENTEROCYTE)} high`, cls: 'mucosa', color: [0.72, 0.42, 0.38], geometry: fin(merge([...epi, floor])), open: true, label: at(V(spots[2][0] - W * 0.2, H * 0.72, spots[2][1] + W)),
+      clue: 'A finger of the lining covered by one layer of tall absorptive cells. Folds, these fingers and the cells\' own brush border together multiply the surface about six hundred times.',
+      description: `A finger of the mucosa, covered by a single layer of tall columnar cells (enterocytes) joined by tight junctions. Each cell carries about 3000 microvilli, the brush border, where the last digestive enzymes sit (disaccharidases such as lactase, peptidases) and where absorption happens. Glucose and amino acids enter with sodium (secondary active transport) and go on to the capillaries; fats are rebuilt into triglycerides, packed as chylomicrons and go to the lacteal. Circular folds, villi and microvilli together give the small intestine some 200 square metres. (A microvillus is ${I.MICROVILLUS} µm tall: far too fine to draw at this scale.) One villus is drawn cut open.` },
+    { id: 'micro-vi-goblet', name: 'Goblet cells', kind: `${um(I.GOBLET)} across`, cls: 'gland', color: [0.5, 0.7, 0.85], geometry: fin(merge(goblet)), label: at(gobAt),
+      clue: 'Scattered among the absorptive cells; each is a single-celled gland that secretes mucus to protect and lubricate the lining.',
+      description: 'Single-celled glands scattered among the enterocytes. They secrete mucus, which lubricates the contents and protects the lining. They become more numerous towards the colon.' },
+    { id: 'micro-vi-lacteal', name: 'Lacteal', kind: `lymph capillary · ${um(I.LACTEAL)} across`, cls: 'nerve', color: [0.85, 0.85, 0.45], geometry: fin(merge(lact)), label: at(V(O[0], H * 0.55, O[1] + I.LACTEAL / 2)),
+      clue: 'A blind-ended lymph vessel up the middle of the finger. Absorbed fat goes into this, not into the blood, and so reaches the bloodstream without first passing through the liver.',
+      description: 'A blind-ended lymph capillary in the core of each villus. Chylomicrons are too large to enter blood capillaries; they enter the lacteal, travel in the lymph (milky after a fatty meal: chyle) up the thoracic duct and join the blood at the left subclavian vein, bypassing the liver. Fat-soluble vitamins (A, D, E, K) go the same way.' },
+    { id: 'micro-vi-capillary', name: 'Capillaries', kind: `${um(I.CAP)} across`, cls: 'artery', color: [0.75, 0.12, 0.1], geometry: fin(merge([...caps, ...feeders])), label: at(V(O[0] - (W - 31) * 0.7, H * 0.35, O[1] - (W - 31) * 0.7)),
+      clue: 'A net of the smallest blood vessels just under the absorptive cells. Sugars and amino acids go into these and are carried straight to the liver.',
+      description: 'A net of capillaries just under the epithelium. Absorbed monosaccharides, amino acids, water-soluble vitamins, salts and water enter them, and all of this blood drains into the hepatic portal vein: the liver sees what was absorbed before the rest of the body does (first-pass metabolism).' },
+    { id: 'micro-vi-muscle', name: 'Smooth muscle of the villus', kind: 'strands', cls: 'muscle', color: [0.55, 0.2, 0.2], geometry: fin(merge(musc)), label: at(V(O[0] + Math.sin(0.5) * 24, H * 0.2, O[1] + Math.cos(0.5) * 24)),
+      clue: 'Strands that run up the core and shorten the finger now and then, pumping the lymph out of it.',
+      description: 'Strands of smooth muscle from the muscularis mucosae run up the core of the villus. Their contractions shorten it rhythmically, milking lymph out of the lacteal and stirring the fluid at the surface.' },
+    { id: 'micro-vi-crypt', name: 'Crypts (intestinal glands)', kind: `${D / 1000} mm deep`, cls: 'mucosa', color: [0.62, 0.36, 0.42], geometry: fin(merge(crypts)), open: true, label: at(V(0, -6 - D * 0.45, pitch * 0.52 - CW)),
+      clue: 'Pits between the fingers. New cells are born at the bottom and move up; the whole lining is replaced every few days.',
+      description: 'Tubular pits between the villi (crypts of Lieberkühn). Cells are born at the bottom, move up onto the villus, and are shed from its tip after about four to five days: the fastest turnover of any tissue, which is why the gut suffers in chemotherapy and radiation. The crypt cells also secrete water and salts.' },
+    { id: 'micro-vi-stem', name: 'Stem cells', kind: 'at the base of the crypt', cls: 'gland', color: [0.3, 0.75, 0.4], geometry: fin(merge(stem)), label: at(stemAt),
+      clue: 'They divide throughout life and their offspring become every kind of cell in the lining.',
+      description: 'Dividing cells near the bottom of each crypt. Their daughters differentiate into enterocytes, goblet cells, hormone-secreting enteroendocrine cells (which release secretin and CCK) and Paneth cells.' },
+    { id: 'micro-vi-paneth', name: 'Paneth cells', kind: 'at the base of the crypt', cls: 'gland', color: [0.85, 0.45, 0.2], geometry: fin(merge(paneth)), label: at(panAt),
+      clue: 'At the very bottom of the pits; they secrete lysozyme and other antimicrobial proteins that defend the stem cells beside them.',
+      description: 'Cells at the very base of the crypt that secrete lysozyme and defensins: part of the innate defence of the gut.' },
+    { id: 'micro-vi-mm', name: 'Muscularis mucosae', kind: 'a thin sheet of smooth muscle', cls: 'muscle', color: [0.5, 0.18, 0.18], geometry: fin(sheet), label: at(V(-pitch * 0.9, -6 - D - 20, pitch * 1.15)),
+      clue: 'A thin sheet of muscle marking the bottom of the lining. It moves the lining itself; the thick coats that propel the contents lie further out.',
+      description: 'The thin layer of smooth muscle that marks the outer edge of the mucosa. Below it lie the submucosa, with the larger vessels and a nerve plexus, then the two thick muscle coats (circular and longitudinal) whose waves, peristalsis and segmentation, move and mix the contents, with the myenteric plexus between them.' },
+    { id: 'micro-vi-vessels', name: 'Vessels of the submucosa', kind: 'arteriole, venule, lymph vessel', cls: 'vein', color: [0.4, 0.3, 0.65], geometry: fin(merge([artery, vein, lymph])), label: at(V(120, sy - 8, 70 + 22)),
+      clue: 'The larger vessels below the lining that feed the nets in the fingers and collect from them: blood to the portal vein, lymph to the thoracic duct.',
+      description: 'The arteriole, venule and lymph vessel that supply and drain the villi. The venous blood goes to the hepatic portal vein; the lymph to the thoracic duct.' },
+  ];
+  const facts = [
+    `Scale: ${Math.round(U * 1e6)} times life size in every direction. A villus is ${H / 1000} mm tall and ${I.VILLUS[1] / 1000} mm wide; a crypt is ${D / 1000} mm deep.`,
+    `Not drawn because they are too fine at this scale: the microvilli of the brush border, ${I.MICROVILLUS} µm tall (a quarter of a millimetre here) and a tenth of that across.`,
+    'Simplified: the epithelium is one surface, its cells not drawn one by one; the villi are regular fingers (real ones are leaf-shaped in the duodenum); nerves and immune cells are left out.',
+  ];
+  return { parts, facts };
+}
+
+export const scene: MicroScene = {
+  key: 'villus', title: 'Intestinal villi', view: [0.35, 0.3, 1], organ: ['Digestive canal'], study: ['digestive'], build: villus,
+  names: ["Villus (absorptive epithelium)", "Goblet cells", "Lacteal", "Capillaries", "Smooth muscle of the villus", "Crypts (intestinal glands)", "Stem cells", "Paneth cells", "Muscularis mucosae", "Vessels of the submucosa"],
+  of: (o) => o.system === 'digestive' && /intestine|duodenum|jejunum|ileum/i.test(o.name),
+  blurb: 'The lining of the small intestine: four villi, one cut open to show its lacteal and capillaries, and the crypts between them.',
+};
