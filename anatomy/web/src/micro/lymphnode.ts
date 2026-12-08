@@ -8,9 +8,9 @@ import { blob, merge, V, tube, stick, plate, type MicroPart, type MicroScene } f
 const N = {
   /** metres of the scene per millimetre: 40 times life size */
   U: 0.04,
-  /** the node: long and short axis. reference: a normal node is up to about 10 mm in its short axis; many are smaller */
+  /** the node: long and short axis. measured: short axis greater than 10 mm usually considered abnormal; long axis 2-25 mm, average 15 mm (Spijkers et al. 2020, Pediatr Radiol (doi 10.1007/s00247-019-04595-y); Wikipedia: Lymph node (last resort, for long axis); https://link.springer.com/article/10.1007/s00247-019-04595-y). Both figures seen only in search-result snippets (pages not opened in full) */
   NODE: [10, 6.4] as [number, number],
-  /** a follicle, and the germinal centre in it. reference: 0.2-1 mm */
+  /** a follicle, and the germinal centre in it. measured: primary lymphoid follicles average 1 mm in diameter; measured section areas: follicle median 0.045 mm2 (range up to 6.4 mm2), germinal centre median 0.020 mm2 (range up to 2.7 mm2) (Basicmedicalkey: The Normal Lymph Node (textbook chapter excerpt); Seidl et al. 2018, Sci Rep (PMC5871837); https://basicmedicalkey.com/the-normal-lymph-node/). Weak sourcing - textbook excerpt site plus derived diameters */
   FOLLICLE: 0.8, GERMINAL: 0.46,
   /** thickness of the slice drawn */
   SLICE: 0.5,

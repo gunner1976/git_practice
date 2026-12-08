@@ -8,13 +8,13 @@ import { blob, rng, merge, V, type MicroPart, type MicroScene } from './kit.ts';
 const D = {
   /** metres of the scene per micrometre: 5000 times life size */
   U: 5e-3,
-  /** red blood cell: across, and thick at the rim (thinner in the middle). reference: 7.5-8 um by 2.5 um */
+  /** red blood cell: across, and thick at the rim (thinner in the middle). measured: 7.5 to 8.7 um in diameter and 1.7 to 2.2 um in thickness (Diez-Silva et al. 2010, MRS Bull (PMC2998922); https://pmc.ncbi.nlm.nih.gov/articles/PMC2998922/) */
   RBC: [7.8, 2.5] as [number, number],
-  /** white cells, across. reference: neutrophil 10-12 um, eosinophil 12-15, basophil 10-12, lymphocyte 7-9, monocyte 15-20 */
+  /** white cells, across. measured: neutrophils 12-15 um, eosinophils 12-15 um, basophils 10-12 um, small lymphocytes 6-9 um, monocytes 12-20 um (Histology Guide (Sorenson and Brelje, Univ. of Minnesota), blood smear MH 033hr; https://histologyguide.com/slideview/MH-033hr-blood-smear/07-slide-1.html) */
   NEUTROPHIL: 12, EOSINOPHIL: 13, BASOPHIL: 11, LYMPHOCYTE: 8, MONOCYTE: 17,
-  /** platelet. reference: 2-3 um */
+  /** platelet. measured: platelets 2-4 um in diameter (OpenStax Anatomy and Physiology 2e, section 18.4; same range in Histology Guide blood smear page; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets) */
   PLATELET: 2.5,
-  /** the venule they are in. reference: venules are 10-100 um */
+  /** the venule they are in. measured: a venule is generally 8-100 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   VESSEL: 44,
 };
 

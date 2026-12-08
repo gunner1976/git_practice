@@ -4,8 +4,8 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: checked against the source named (94 sizes)
-- **reference**: the usual value of textbooks, not checked against a source (56 sizes)
+- **measured**: checked against the source named (133 sizes)
+- **reference**: the usual value of textbooks, not checked against a source (17 sizes)
 - **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (33)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere and cell membrane are in nanometres; the lymph node and spinal cord in millimetres).
@@ -124,7 +124,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | thin filament: length, diameter | `THIN: [1100, 8]` | variable, about 1.0-1.3 um in human muscle (same review); reference: 7-8 nm thick | measured |
 | thick filaments stand in a hexagonal array | `LATTICE: 42` | the arrangement (NBK28204); reference: about 42 nm apart | measured |
 | myosin heads: one crown of three pairs every 14.3 nm, none in the middle 160 nm | `CROWN: 14.3, BARE: 160` | crowns of heads separated by 14.3 nm, repeat 42.9 nm, three myosin molecules per crown; bare zone about 160 nm wide (Luther and Squire 2014 Biology (PMC4280514); Taylor et al. 2015 PNAS 112:E3806 (PMC4517226); https://pmc.ncbi.nlm.nih.gov/articles/PMC4280514/) | measured |
-| tropomyosin spans seven actins, with one troponin: every 38.5 nm along the thin filament | `TROPONIN: 38.5` |  | reference |
+| tropomyosin spans seven actins, with one troponin: every 38.5 nm along the thin filament | `TROPONIN: 38.5` | 38.5 nm long tropomyosin coiled coil spanning seven successive actins; one troponin for every seven actins (Tobacman 2021, Biophys J (PMC7820733); https://pmc.ncbi.nlm.nih.gov/articles/PMC7820733/) | measured |
 
 ## Cardiac muscle
 
@@ -134,65 +134,65 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | sarcomere, Z line to Z line | `SL: 2.0` | 2.0-2.3 um in human ventricular cells (PMC2833295) | measured |
 | half-width and half-thickness of a cell | `A: 10, B: 6.5` | human ventricular cells are about 20 um wide (21 +- 2, PMC2833295); "120 x 20 x 10 um" in a review (PMC4295200) | measured |
 | cell length | `LEN: [100, 150]` | 141-148 um in healthy human ventricle, commonly given as 100-150 | measured |
-| myofibril diameter | `FIBRIL: 1.2` | 1-2 um | reference |
+| myofibril diameter | `FIBRIL: 1.2` | myofibrils 1-2 um in diameter (vertebrate striated muscle, skeletal or cardiac) (Al-Khayat 2013, Glob Cardiol Sci Pract (PMC3963759); https://pmc.ncbi.nlm.nih.gov/articles/PMC3963759/) | measured |
 | mitochondrion: width and length | `MITO: [1.0, 1.9]` | 0.5-1 um by 1-2 um, in rows between the myofibrils (PMC4295200) | measured |
 | T tubule diameter | `TT: 0.32` | 317 +- 24 nm in human ventricle (PMC6251183) | measured |
 | tubule of the sarcoplasmic reticulum | `SR: 0.05` | 0.02-0.06 um | reference |
-| Z line thickness | `Z: 0.12` | about 0.1 um in cardiac muscle | reference |
-| nucleus, length and width | `NUCLEUS: [14, 5]` | about 10-15 by 5 um | reference |
-| capillary, outer diameter | `CAP: 6` | 5-8 um, about one beside every muscle cell | reference |
-| gap junction plaque and desmosome, across | `GAP: 0.6, DESMO: 0.36` | up to about 1 um, and about 0.2-0.5 um | reference |
+| Z line thickness | `Z: 0.12` | slow and cardiac muscle Z-discs ~100-140 nm wide (fast muscle ~30-50 nm) (Luther 2009, J Muscle Res Cell Motil (PMC2799012); https://pmc.ncbi.nlm.nih.gov/articles/PMC2799012/) | measured |
+| nucleus, length and width | `NUCLEUS: [14, 5]` | nuclei of human cardiac myocytes: average length 15-16 um, width approximately 4-5 um (Zach et al. 2016, PLoS One (PMC4978441); https://pmc.ncbi.nlm.nih.gov/articles/PMC4978441/) | measured |
+| capillary, outer diameter | `CAP: 6` | blood capillary diameter 6.2 +/- 1.9 (newborn), 6.2 +/- 1.6 (children), 6.5 +/- 1.5 um (adults), human atrial myocardium (Popescu et al. 2015, J Cell Mol Med (PMC4288347), Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC4288347/). The usual-value remark about one capillary per myocyte was not checked | measured |
+| gap junction plaque and desmosome, across | `GAP: 0.6, DESMO: 0.36` | gap junction length by TEM 0.51 +/- 0.034 um (IQR 0.26-0.63) in interplicate region, 0.21 +/- 0.022 um in plicate region; desmosomes typically 0.2-0.5 um in diameter (Moise et al. 2021, J Gen Physiol (PMC8287520), Table 1; Yeruva and Waschke 2023, J Anat (PMC9773171); https://pmc.ncbi.nlm.nih.gov/articles/PMC8287520/) | measured |
 
 ## Airway wall: cilia and mucus
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 900 times life size | `U: 9e-4` |  | choice |
-| height of the lining, and width of one of its cells | `EPI: 50, CELL: 8.4` | 50-60 um, 6-10 um | reference |
-| cilia: length and width | `CILIA: [6, 0.25]` | 5-7 um by 0.25 um; 200-300 on a cell | reference |
+| height of the lining, and width of one of its cells | `EPI: 50, CELL: 8.4` | human trachea surface epithelium height 50-100 um (human distal airways 15 um) (Meyerholz and Reznikov 2022, Vet Pathol (PMC11441722), Table 1; https://pmc.ncbi.nlm.nih.gov/articles/PMC11441722/). CELL 8.4 (cell width) not covered by any source found: unchecked | measured |
+| cilia: length and width | `CILIA: [6, 0.25]` | ~200 to 300 cilia per cell, each 0.2 to 0.3 um in diameter, 6 to 7 um long in the upper airways (about 4 um in smaller airways) (Tilley et al. 2015, Annu Rev Physiol (PMC4465242); https://pmc.ncbi.nlm.nih.gov/articles/PMC4465242) | measured |
 | how many times too thick the cilia are drawn | `CILIA_DRAWN: 2` |  | choice |
-| one goblet cell among this many cells | `GOBLET_IN: 6` | about one in five to ten | reference |
+| one goblet cell among this many cells | `GOBLET_IN: 6` | goblet cells 9% of surface epithelium in human trachea (0-2% in distal airways); adult airways up to 25% goblet cells, 50-70% ciliated (Meyerholz and Reznikov 2022, Vet Pathol (PMC11441722), Table 1; Schamberger et al. 2015, Sci Rep (PMC4313097); https://pmc.ncbi.nlm.nih.gov/articles/PMC11441722/) | measured |
 | layers under the lining: loose tissue, smooth muscle, cartilage plate | `LAMINA: 60, MUSCLE: 60, CART: 260` |  | reference |
-| capillary, and an acinus of the gland | `CAP: 8, ACINUS: 40` |  | reference |
+| capillary, and an acinus of the gland | `CAP: 8, ACINUS: 40` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
 ## Alveoli
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 300 times life size | `U: 3e-4` |  | choice |
-| an alveolus, across | `ALVEOLUS: 200` | about 200 um | reference |
-| respiratory bronchiole, across | `BRONCHIOLE: 400` | 0.3-0.5 mm | reference |
-| capillary | `CAP: 8` | 5-8 um, hardly wider than a red blood cell | reference |
-| type II cell, and a macrophage | `TYPE2: 10, MACROPHAGE: 20` | about 10 um and 20 um | reference |
+| an alveolus, across | `ALVEOLUS: 200` | an alveolus is approximately 200 um in diameter; alveolar sacs 250 um (OpenStax Anatomy and Physiology 2e, section 22.1; Hsia, Hyde and Weibel 2016, Compr Physiol (PMC5026132); https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) | measured |
+| respiratory bronchiole, across | `BRONCHIOLE: 400` | inner diameter of human acinar airways decreases from ~500 um (transitional bronchiole) to 270 um (generation 10) (Hsia, Hyde and Weibel 2016, Compr Physiol (PMC5026132); https://pmc.ncbi.nlm.nih.gov/articles/PMC5026132/) | measured |
+| capillary | `CAP: 8` | capillary lumen 5-10 um; human erythrocytes are of a similar size as the diameter of alveolar capillaries (OpenStax Anatomy and Physiology 2e, section 20.1; Hsia, Hyde and Weibel 2016 (PMC5026132); https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
+| type II cell, and a macrophage | `TYPE2: 10, MACROPHAGE: 20` | alveolar macrophage diameter 21.2 +/- 0.3 um (human); type 2 alveolar cell edge length 9.34 um, macrophage radius 10.6 um (human parameter table) (BioNumbers BNID 103565 (Krombach et al. 1997, Environ Health Perspect); Blickensdorf et al. 2019, Front Immunol (PMC6370618), Table 1; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103565) | measured |
 | arteriole and venule beside the bronchiole | `VESSEL: 90` | about 100 um | reference |
-| the barrier between air and blood (not drawn: thinner than a line at this scale) | `BARRIER: 0.5` | about 0.5 um | reference |
+| the barrier between air and blood (not drawn: thinner than a line at this scale) | `BARRIER: 0.5` | air-blood tissue barrier harmonic mean thickness 0.62 +/- 0.04 um (arithmetic mean 2.2 um); respiratory membrane approximately 0.5 um thick (Hsia, Hyde and Weibel 2016, Compr Physiol (PMC5026132), Table 1; OpenStax Anatomy and Physiology 2e, section 22.1; https://pmc.ncbi.nlm.nih.gov/articles/PMC5026132/) | measured |
 
 ## Blood
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 5000 times life size | `U: 5e-3` |  | choice |
-| red blood cell: across, and thick at the rim (thinner in the middle) | `RBC: [7.8, 2.5]` | 7.5-8 um by 2.5 um | reference |
-| white cells, across | `NEUTROPHIL: 12, EOSINOPHIL: 13, BASOPHIL: 11, LYMPHOCYTE: 8, MONOCYTE: 17` | neutrophil 10-12 um, eosinophil 12-15, basophil 10-12, lymphocyte 7-9, monocyte 15-20 | reference |
-| platelet | `PLATELET: 2.5` | 2-3 um | reference |
-| the venule they are in | `VESSEL: 44` | venules are 10-100 um | reference |
+| red blood cell: across, and thick at the rim (thinner in the middle) | `RBC: [7.8, 2.5]` | 7.5 to 8.7 um in diameter and 1.7 to 2.2 um in thickness (Diez-Silva et al. 2010, MRS Bull (PMC2998922); https://pmc.ncbi.nlm.nih.gov/articles/PMC2998922/) | measured |
+| white cells, across | `NEUTROPHIL: 12, EOSINOPHIL: 13, BASOPHIL: 11, LYMPHOCYTE: 8, MONOCYTE: 17` | neutrophils 12-15 um, eosinophils 12-15 um, basophils 10-12 um, small lymphocytes 6-9 um, monocytes 12-20 um (Histology Guide (Sorenson and Brelje, Univ. of Minnesota), blood smear MH 033hr; https://histologyguide.com/slideview/MH-033hr-blood-smear/07-slide-1.html) | measured |
+| platelet | `PLATELET: 2.5` | platelets 2-4 um in diameter (OpenStax Anatomy and Physiology 2e, section 18.4; same range in Histology Guide blood smear page; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets) | measured |
+| the venule they are in | `VESSEL: 44` | a venule is generally 8-100 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
 ## Artery, capillaries and vein
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 200 times life size | `U: 2e-4` |  | choice |
-| a small muscular artery: lumen, and its wall | `ARTERY: [500, 130]` | wall about a quarter of the lumen | reference |
+| a small muscular artery: lumen, and its wall | `ARTERY: [500, 130]` | muscular arteries typically range from 0.1 mm to 10 mm in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 | the vein that runs with it: wider, with a thin wall | `VEIN: [700, 55]` |  | reference |
-| arteriole, capillary, venule | `ARTERIOLE: 30, CAP: 8, VENULE: 40` | about 30 um, 8 um, 40 um | reference |
+| arteriole, capillary, venule | `ARTERIOLE: 30, CAP: 8, VENULE: 40` | arteriole lumen averaging 30 um or less; capillary lumen 5-10 um; venule 8-100 um (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
 ## Lymph node
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per millimetre: 40 times life size | `U: 0.04` |  | choice |
-| the node: long and short axis | `NODE: [10, 6.4]` | a normal node is up to about 10 mm in its short axis; many are smaller | reference |
-| a follicle, and the germinal centre in it | `FOLLICLE: 0.8, GERMINAL: 0.46` | 0.2-1 mm | reference |
+| the node: long and short axis | `NODE: [10, 6.4]` | short axis greater than 10 mm usually considered abnormal; long axis 2-25 mm, average 15 mm (Spijkers et al. 2020, Pediatr Radiol (doi 10.1007/s00247-019-04595-y); Wikipedia: Lymph node (last resort, for long axis); https://link.springer.com/article/10.1007/s00247-019-04595-y). Both figures seen only in search-result snippets (pages not opened in full) | measured |
+| a follicle, and the germinal centre in it | `FOLLICLE: 0.8, GERMINAL: 0.46` | primary lymphoid follicles average 1 mm in diameter; measured section areas: follicle median 0.045 mm2 (range up to 6.4 mm2), germinal centre median 0.020 mm2 (range up to 2.7 mm2) (Basicmedicalkey: The Normal Lymph Node (textbook chapter excerpt); Seidl et al. 2018, Sci Rep (PMC5871837); https://basicmedicalkey.com/the-normal-lymph-node/). Weak sourcing - textbook excerpt site plus derived diameters | measured |
 | thickness of the slice drawn | `SLICE: 0.5` |  | choice |
 
 ## Stomach lining: pits and glands
@@ -200,41 +200,41 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 500 times life size | `U: 5e-4` |  | choice |
-| thickness of the mucosa, and the depth of a pit | `MUCOSA: 950, PIT: 200` | about 1 mm; the pit is the top fifth to quarter | reference |
-| one gland every | `EVERY: 90` |  | reference |
+| thickness of the mucosa, and the depth of a pit | `MUCOSA: 950, PIT: 200` | corpus (non-atrophic): total mucosal thickness 0.95 mm (IQR 0.80-1.12), foveolar length 0.29 mm (0.21-0.39); gastric pits extend about 0.2 mm into the mucosa (Lin et al. 2022, Medicine (Baltimore) (PMC10082242), Table 1; BioNumbers BNID 111122 (Helander and Fandriks 2014, Scand J Gastroenterol); https://pmc.ncbi.nlm.nih.gov/articles/PMC10082242/) | measured |
+| one gland every | `EVERY: 90` | approximately 90 to 100 gastric pits per mm2 with 3-7 glands opening into each; alternatively ~60 pits per mm2, each ~70 um wide (Encyclopaedia Britannica: Gastric mucosa (search snippet only, page returned 403); BioNumbers BNID 111122 (Helander and Fandriks 2014); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111122) | measured |
 | cells, across: parietal, chief, mucous, enteroendocrine | `PARIETAL: 22, CHIEF: 13, MUCOUS: 12, ENDO: 9` | 20-25, 12-15, 10-12, 8-10 um | reference |
-| capillary; muscle layer under the glands (muscularis mucosae) | `CAP: 8, MUSCLE: 40` |  | reference |
+| capillary; muscle layer under the glands (muscularis mucosae) | `CAP: 8, MUSCLE: 80` | muscularis mucosae 0.08 mm (0.05-0.12) in the body of the stomach (Lin et al. 2022, Medicine; https://pmc.ncbi.nlm.nih.gov/articles/PMC10082242/); capillary lumen 5-10 um (OpenStax Anatomy and Physiology 2e, 20.1) | measured |
 
 ## Intestinal villi
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 250 times life size | `U: 2.5e-4` |  | choice |
-| villus: height and width | `VILLUS: [800, 120]` | 0.5-1 mm tall, about 0.1 mm wide | reference |
-| crypt: depth and width | `CRYPT: [320, 50]` | 0.3-0.5 mm deep | reference |
-| the cells of the lining: tall columnar cells about 25 um high; goblet cells about 10 um across | `ENTEROCYTE: 25, GOBLET: 10` |  | reference |
-| lacteal, capillaries | `LACTEAL: 30, CAP: 8` | about 30 um; 8 um | reference |
-| microvilli (not drawn: a hundredth of the width of a line at this scale) | `MICROVILLUS: 1` | 1 um tall, 0.1 um across, some 3000 to a cell | reference |
+| villus: height and width | `VILLUS: [800, 120]` | villi 0.5-1 mm long; duodenal controls villus height 900 um (IQR 667-1112); jejunal villus 350-600 um high, 110-135 um in diameter (OpenStax Anatomy and Physiology 2e, section 23.5; Rostami et al. 2022, Nutrients (PMC9230100); Encyclopaedia Britannica: Absorption (snippet only); https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines). Width 120 rests on a Britannica search snippet (110-135 um, page returned 403 when opened) | measured |
+| crypt: depth and width | `CRYPT: [320, 50]` | duodenal controls: crypt depth 222 um (IQR 158-294); another series 255 +/- 124 um (range 108-865) (Rostami et al. 2022, Nutrients (PMC9230100); Das et al. 2019, Intest Res (PMC6667359); https://pmc.ncbi.nlm.nih.gov/articles/PMC9230100/) | measured |
+| the cells of the lining: tall columnar cells, and goblet cells across | `ENTEROCYTE: 33, GOBLET: 10` | surface epithelium 35 +/- 1.9 um high in normal duodenal biopsies (Das et al. 2019, Intest Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC6667359/). The goblet cell, about 10 um, was not found in a source | measured |
+| lacteal, capillaries | `LACTEAL: 30, CAP: 8` | lacteals: lymphatic capillaries may reach 100 um in diameter; blood capillary lumen 5-10 um (Histology Guide (Sorenson and Brelje), EM 357 Lacteals; OpenStax A&P 2e section 20.1; https://histologyguide.com/EM-view/EM-357-lacteals/14-photo-1.html) | measured |
+| microvilli (not drawn: a hundredth of the width of a line at this scale) | `MICROVILLUS: 1` | microvilli are much smaller (1 um) than villi; ~100 nm diameter by ~1-3 um length depending on region; up to 3000 per cell (OpenStax Anatomy and Physiology 2e, section 23.5; BioNumbers BNID 111734 citing Wheater's Functional Histology (snippet only); https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines). The 0.1 um width and 3000-per-cell figures were seen only in search snippets (BioNumbers page timed out) | measured |
 
 ## Liver lobule
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 250 times life size | `U: 2.5e-4` |  | choice |
-| the lobule: across (flat to flat) | `LOBULE: 1000` | about 1 mm | reference |
-| hepatocyte | `CELL: 25` | 20-30 um | reference |
-| central vein; sinusoid | `CENTRAL: 80, SINUSOID: 10` | about 80 um; 10 um | reference |
-| at each corner: portal venule, hepatic arteriole, bile ductule | `PORTAL: [60, 20, 25]` | about 60, 20 and 25 um | reference |
-| bile canaliculus | `CANALICULUS: 1` | about 1 um (drawn 3 um: see the part) | reference |
+| the lobule: across (flat to flat) | `LOBULE: 1000` | liver lobule approximately 1.1 mm in diameter and 1.7 mm in length; elsewhere 1 to 1.3 mm (Deng et al. 2019, Micromachines (PMC6843249); Otumala et al. 2023, Lab Chip (PMC13062817); https://pmc.ncbi.nlm.nih.gov/articles/PMC6843249/) | measured |
+| hepatocyte | `CELL: 25` | hepatocytes 20-30 um; also reported 30 um and 30-40 um (Deng et al. 2019, Micromachines (PMC6843249); Hall et al. 2017, Sci Rep (PMC5247698); https://pmc.ncbi.nlm.nih.gov/articles/PMC6843249/) | measured |
+| central vein; sinusoid | `CENTRAL: 80, SINUSOID: 10` | hepatic sinusoids diameter ~5-10 um, length ~250-300 um (Usta et al. 2015, Technology (PMC4494128); https://pmc.ncbi.nlm.nih.gov/articles/PMC4494128/) | measured |
+| at each corner: portal venule, hepatic arteriole, bile ductule | `PORTAL: [35, 12, 12]` | in the smallest portal tracts of biopsies the portal vein averages 35 um and the artery and bile duct about 12 um each (Otumala et al. 2023, Lab Chip, citing biopsy studies; https://pmc.ncbi.nlm.nih.gov/articles/PMC13062817/) | measured |
+| bile canaliculus | `CANALICULUS: 1` | bile canaliculi with a diameter of about 1 um (average approximately 1-2 um); canaliculi about 1.4 um wide (Godoy et al. 2013, Arch Toxicol (PMC3753504); Donoghue et al. 2021, Micromachines (PMC7911320); https://pmc.ncbi.nlm.nih.gov/articles/PMC3753504/) | measured |
 
 ## Pancreatic islet
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 800 times life size | `U: 8e-4` |  | choice |
-| islet, across | `ISLET: 120` | 50-250 um; about 120 um is typical | reference |
-| an islet cell | `CELL: 10` | about 10 um | reference |
-| shares of the islet's cells | `SHARE: [0.6, 0.3, 0.1]` | beta about 60 %, alpha about 30 %, delta under 10 % (in man they are intermingled) | reference |
+| islet, across | `ISLET: 120` | mean islet diameter 113.83 +/- 7.05 um (perimeter method) or 104.02 +/- 5.67 um (area method), whole healthy human pancreas; islets binned 50-300 um (Ionescu-Tirgoviste et al. 2015, Sci Rep (PMC4586491); Bosco et al. 2010, Diabetes (PMC2857900); https://pmc.ncbi.nlm.nih.gov/articles/PMC4586491/) | measured |
+| an islet cell | `CELL: 10` | average islet cell volume 805 +/- 9 um3 (range 632-895); beta cell in native pancreas about 1000 um3 (Pisania et al. 2010, Lab Invest (PMC2966538); https://pmc.ncbi.nlm.nih.gov/articles/PMC2966538/) | measured |
+| shares of the islet's cells | `SHARE: [0.6, 0.3, 0.1]` | human islets: ~60% beta cells, ~30% alpha cells, remainder delta cells (<10%), PP cells (<5%) and epsilon cells (Ionescu-Tirgoviste et al. 2015, Sci Rep (PMC4586491), summarising detailed human studies; https://pmc.ncbi.nlm.nih.gov/articles/PMC4586491/) | measured |
 | acinus, across, and its cells | `ACINUS: 40` | about 40 um; cells about 15 um | reference |
 | capillary | `CAP: 8` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 

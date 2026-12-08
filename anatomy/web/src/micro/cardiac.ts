@@ -15,7 +15,7 @@ const C = {
   A: 10, B: 6.5,
   /** cell length. measured: 141-148 um in healthy human ventricle, commonly given as 100-150 */
   LEN: [100, 150] as [number, number],
-  /** myofibril diameter. reference: 1-2 um */
+  /** myofibril diameter. measured: myofibrils 1-2 um in diameter (vertebrate striated muscle, skeletal or cardiac) (Al-Khayat 2013, Glob Cardiol Sci Pract (PMC3963759); https://pmc.ncbi.nlm.nih.gov/articles/PMC3963759/) */
   FIBRIL: 1.2,
   /** mitochondrion: width and length. measured: 0.5-1 um by 1-2 um, in rows between the myofibrils (PMC4295200) */
   MITO: [1.0, 1.9] as [number, number],
@@ -23,13 +23,13 @@ const C = {
   TT: 0.32,
   /** tubule of the sarcoplasmic reticulum. reference: 0.02-0.06 um */
   SR: 0.05,
-  /** Z line thickness. reference: about 0.1 um in cardiac muscle */
+  /** Z line thickness. measured: slow and cardiac muscle Z-discs ~100-140 nm wide (fast muscle ~30-50 nm) (Luther 2009, J Muscle Res Cell Motil (PMC2799012); https://pmc.ncbi.nlm.nih.gov/articles/PMC2799012/) */
   Z: 0.12,
-  /** nucleus, length and width. reference: about 10-15 by 5 um */
+  /** nucleus, length and width. measured: nuclei of human cardiac myocytes: average length 15-16 um, width approximately 4-5 um (Zach et al. 2016, PLoS One (PMC4978441); https://pmc.ncbi.nlm.nih.gov/articles/PMC4978441/) */
   NUCLEUS: [14, 5] as [number, number],
-  /** capillary, outer diameter. reference: 5-8 um, about one beside every muscle cell */
+  /** capillary, outer diameter. measured: blood capillary diameter 6.2 +/- 1.9 (newborn), 6.2 +/- 1.6 (children), 6.5 +/- 1.5 um (adults), human atrial myocardium (Popescu et al. 2015, J Cell Mol Med (PMC4288347), Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC4288347/). The usual-value remark about one capillary per myocyte was not checked */
   CAP: 6,
-  /** gap junction plaque and desmosome, across. reference: up to about 1 um, and about 0.2-0.5 um */
+  /** gap junction plaque and desmosome, across. measured: gap junction length by TEM 0.51 +/- 0.034 um (IQR 0.26-0.63) in interplicate region, 0.21 +/- 0.022 um in plicate region; desmosomes typically 0.2-0.5 um in diameter (Moise et al. 2021, J Gen Physiol (PMC8287520), Table 1; Yeruva and Waschke 2023, J Anat (PMC9773171); https://pmc.ncbi.nlm.nih.gov/articles/PMC8287520/) */
   GAP: 0.6, DESMO: 0.36,
 };
 

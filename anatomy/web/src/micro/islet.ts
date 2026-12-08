@@ -8,11 +8,11 @@ import { blob, rng, merge, V, tube, coil as coilIn, type MicroPart, type MicroSc
 const P = {
   /** metres of the scene per micrometre: 800 times life size */
   U: 8e-4,
-  /** islet, across. reference: 50-250 um; about 120 um is typical */
+  /** islet, across. measured: mean islet diameter 113.83 +/- 7.05 um (perimeter method) or 104.02 +/- 5.67 um (area method), whole healthy human pancreas; islets binned 50-300 um (Ionescu-Tirgoviste et al. 2015, Sci Rep (PMC4586491); Bosco et al. 2010, Diabetes (PMC2857900); https://pmc.ncbi.nlm.nih.gov/articles/PMC4586491/) */
   ISLET: 120,
-  /** an islet cell. reference: about 10 um */
+  /** an islet cell. measured: average islet cell volume 805 +/- 9 um3 (range 632-895); beta cell in native pancreas about 1000 um3 (Pisania et al. 2010, Lab Invest (PMC2966538); https://pmc.ncbi.nlm.nih.gov/articles/PMC2966538/) */
   CELL: 10,
-  /** shares of the islet's cells. reference: beta about 60 %, alpha about 30 %, delta under 10 % (in man they are intermingled) */
+  /** shares of the islet's cells. measured: human islets: ~60% beta cells, ~30% alpha cells, remainder delta cells (<10%), PP cells (<5%) and epsilon cells (Ionescu-Tirgoviste et al. 2015, Sci Rep (PMC4586491), summarising detailed human studies; https://pmc.ncbi.nlm.nih.gov/articles/PMC4586491/) */
   SHARE: [0.6, 0.3, 0.1] as [number, number, number],
   /** acinus, across, and its cells. reference: about 40 um; cells about 15 um */
   ACINUS: 40,

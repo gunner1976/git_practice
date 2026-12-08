@@ -8,15 +8,15 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const L = {
   /** metres of the scene per micrometre: 250 times life size */
   U: 2.5e-4,
-  /** the lobule: across (flat to flat). reference: about 1 mm */
+  /** the lobule: across (flat to flat). measured: liver lobule approximately 1.1 mm in diameter and 1.7 mm in length; elsewhere 1 to 1.3 mm (Deng et al. 2019, Micromachines (PMC6843249); Otumala et al. 2023, Lab Chip (PMC13062817); https://pmc.ncbi.nlm.nih.gov/articles/PMC6843249/) */
   LOBULE: 1000,
-  /** hepatocyte. reference: 20-30 um */
+  /** hepatocyte. measured: hepatocytes 20-30 um; also reported 30 um and 30-40 um (Deng et al. 2019, Micromachines (PMC6843249); Hall et al. 2017, Sci Rep (PMC5247698); https://pmc.ncbi.nlm.nih.gov/articles/PMC6843249/) */
   CELL: 25,
-  /** central vein; sinusoid. reference: about 80 um; 10 um */
+  /** central vein; sinusoid. measured: hepatic sinusoids diameter ~5-10 um, length ~250-300 um (Usta et al. 2015, Technology (PMC4494128); https://pmc.ncbi.nlm.nih.gov/articles/PMC4494128/) */
   CENTRAL: 80, SINUSOID: 10,
-  /** at each corner: portal venule, hepatic arteriole, bile ductule. reference: about 60, 20 and 25 um */
-  PORTAL: [60, 20, 25] as [number, number, number],
-  /** bile canaliculus. reference: about 1 um (drawn 3 um: see the part) */
+  /** at each corner: portal venule, hepatic arteriole, bile ductule. measured: in the smallest portal tracts of biopsies the portal vein averages 35 um and the artery and bile duct about 12 um each (Otumala et al. 2023, Lab Chip, citing biopsy studies; https://pmc.ncbi.nlm.nih.gov/articles/PMC13062817/) */
+  PORTAL: [35, 12, 12] as [number, number, number],
+  /** bile canaliculus. measured: bile canaliculi with a diameter of about 1 um (average approximately 1-2 um); canaliculi about 1.4 um wide (Godoy et al. 2013, Arch Toxicol (PMC3753504); Donoghue et al. 2021, Micromachines (PMC7911320); https://pmc.ncbi.nlm.nih.gov/articles/PMC3753504/) */
   CANALICULUS: 1,
 };
 
@@ -49,7 +49,7 @@ function liver() {
   for (let k = 0; k < 6; k++) {
     const c = corner(k), out = c.clone().normalize(), side = V(-out.z, 0, out.x);
     const up = (p: THREE.Vector3, r: number) => new THREE.CylinderGeometry(r, r, HT + 200, 14, 1, true).translate(p.x, HT / 2 - 60, p.z);
-    pv.push(up(c.clone().addScaledVector(out, -6), L.PORTAL[0] / 2)); ha.push(up(c.clone().addScaledVector(side, 46).addScaledVector(out, 8), L.PORTAL[1] / 2)); bd.push(up(c.clone().addScaledVector(side, -44).addScaledVector(out, 10), L.PORTAL[2] / 2));
+    pv.push(up(c.clone().addScaledVector(out, -6), L.PORTAL[0] / 2)); ha.push(up(c.clone().addScaledVector(side, 30).addScaledVector(out, 8), L.PORTAL[1] / 2)); bd.push(up(c.clone().addScaledVector(side, -28).addScaledVector(out, 10), L.PORTAL[2] / 2));
     // the limit of the lobule: a line from corner to corner
     ring.push(stick(V(c.x, HT + 1, c.z), V(corner(k + 1).x, HT + 1, corner(k + 1).z), 2.5, 4));
   }
@@ -68,10 +68,10 @@ function liver() {
     { id: 'micro-li-portal', name: 'Portal venule', kind: `${um(L.PORTAL[0])} across`, cls: 'vein', color: [0.4, 0.25, 0.6], geometry: fin(merge(pv)), label: at(V(c0.x - o0.x * 6, HT + 100, c0.z - o0.z * 6)),
       clue: 'A branch of the vein that brings blood from the intestines, stomach, spleen and pancreas: everything absorbed from the gut arrives by this.',
       description: 'A branch of the hepatic portal vein, at each corner of the lobule. It brings blood that has already passed through the capillaries of the gut, spleen and pancreas: a portal system, two capillary beds in series. Nutrients, drugs taken by mouth and the hormones of the pancreas all reach the liver first.' },
-    { id: 'micro-li-artery', name: 'Hepatic arteriole', kind: `${um(L.PORTAL[1])} across`, cls: 'artery', color: [0.85, 0.15, 0.12], geometry: fin(merge(ha)), label: at(V(c0.x + s0.x * 46 + o0.x * 8, HT + 100, c0.z + s0.z * 46 + o0.z * 8)),
+    { id: 'micro-li-artery', name: 'Hepatic arteriole', kind: `${um(L.PORTAL[1])} across`, cls: 'artery', color: [0.85, 0.15, 0.12], geometry: fin(merge(ha)), label: at(V(c0.x + s0.x * 30 + o0.x * 8, HT + 100, c0.z + s0.z * 30 + o0.z * 8)),
       clue: 'The smaller of the two vessels bringing blood in at the corners. Its blood comes from the aorta and carries the oxygen.',
       description: 'A branch of the hepatic artery. It supplies about a quarter of the liver\'s blood and most of its oxygen.' },
-    { id: 'micro-li-duct', name: 'Bile ductule', kind: `${um(L.PORTAL[2])} across`, cls: 'gland', color: [0.35, 0.6, 0.2], geometry: fin(merge(bd)), label: at(V(c0.x - s0.x * 44 + o0.x * 10, HT + 100, c0.z - s0.z * 44 + o0.z * 10)),
+    { id: 'micro-li-duct', name: 'Bile ductule', kind: `${um(L.PORTAL[2])} across`, cls: 'gland', color: [0.35, 0.6, 0.2], geometry: fin(merge(bd)), label: at(V(c0.x - s0.x * 28 + o0.x * 10, HT + 100, c0.z - s0.z * 28 + o0.z * 10)),
       clue: 'The third member of the trio at each corner. What it carries flows outward, the opposite way to the blood, towards the gallbladder and the duodenum.',
       description: 'With the portal venule and the arteriole it makes the portal triad. It carries bile away from the lobule, in the opposite direction to the blood, towards the hepatic ducts, the gallbladder (where it is stored and concentrated) and the duodenum.' },
     { id: 'micro-li-canaliculus', name: 'Bile canaliculi', kind: `${um(L.CANALICULUS)} across in life; drawn 3 µm`, cls: 'gland', color: [0.5, 0.75, 0.2], geometry: fin(merge(canal)), label: at(canAt),

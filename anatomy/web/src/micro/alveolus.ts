@@ -8,17 +8,17 @@ import { blob, rng, merge, V, tube, type MicroPart, type MicroScene } from './ki
 const A = {
   /** metres of the scene per micrometre: 300 times life size */
   U: 3e-4,
-  /** an alveolus, across. reference: about 200 um */
+  /** an alveolus, across. measured: an alveolus is approximately 200 um in diameter; alveolar sacs 250 um (OpenStax Anatomy and Physiology 2e, section 22.1; Hsia, Hyde and Weibel 2016, Compr Physiol (PMC5026132); https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) */
   ALVEOLUS: 200,
-  /** respiratory bronchiole, across. reference: 0.3-0.5 mm */
+  /** respiratory bronchiole, across. measured: inner diameter of human acinar airways decreases from ~500 um (transitional bronchiole) to 270 um (generation 10) (Hsia, Hyde and Weibel 2016, Compr Physiol (PMC5026132); https://pmc.ncbi.nlm.nih.gov/articles/PMC5026132/) */
   BRONCHIOLE: 400,
-  /** capillary. reference: 5-8 um, hardly wider than a red blood cell */
+  /** capillary. measured: capillary lumen 5-10 um; human erythrocytes are of a similar size as the diameter of alveolar capillaries (OpenStax Anatomy and Physiology 2e, section 20.1; Hsia, Hyde and Weibel 2016 (PMC5026132); https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 8,
-  /** type II cell, and a macrophage. reference: about 10 um and 20 um */
+  /** type II cell, and a macrophage. measured: alveolar macrophage diameter 21.2 +/- 0.3 um (human); type 2 alveolar cell edge length 9.34 um, macrophage radius 10.6 um (human parameter table) (BioNumbers BNID 103565 (Krombach et al. 1997, Environ Health Perspect); Blickensdorf et al. 2019, Front Immunol (PMC6370618), Table 1; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103565) */
   TYPE2: 10, MACROPHAGE: 20,
   /** arteriole and venule beside the bronchiole. reference: about 100 um */
   VESSEL: 90,
-  /** the barrier between air and blood (not drawn: thinner than a line at this scale). reference: about 0.5 um */
+  /** the barrier between air and blood (not drawn: thinner than a line at this scale). measured: air-blood tissue barrier harmonic mean thickness 0.62 +/- 0.04 um (arithmetic mean 2.2 um); respiratory membrane approximately 0.5 um thick (Hsia, Hyde and Weibel 2016, Compr Physiol (PMC5026132), Table 1; OpenStax Anatomy and Physiology 2e, section 22.1; https://pmc.ncbi.nlm.nih.gov/articles/PMC5026132/) */
   BARRIER: 0.5,
 };
 

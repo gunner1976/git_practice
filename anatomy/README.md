@@ -116,8 +116,8 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Twenty-seven scenes of tissue at the scale of cells, and two at the scale of molecules
-  (`web/src/micro/`, one file each), built in the app from simple shapes to published sizes and enlarged by one
+- **Under the microscope.** Twenty-seven scenes, from tissue at the scale of cells down to molecules at the synapse,
+  in the sarcomere and at the cell membrane (`web/src/micro/`, one file each), built in the app from simple shapes to published sizes and enlarged by one
   factor, so every part is in true proportion to the others. Where a part had to be drawn too large to be seen (the
   ions at the membrane, the cilia of the airway, the three neurons of the reflex arc) its page and the scene's
   notes say so and by how much. Each part's page gives its size and a description written for the exam; the

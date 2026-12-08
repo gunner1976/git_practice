@@ -8,14 +8,14 @@ import { blob, rng, merge, V, tube, type MicroPart, type MicroScene } from './ki
 const Q = {
   /** metres of the scene per micrometre: 500 times life size */
   U: 5e-4,
-  /** thickness of the mucosa, and the depth of a pit. reference: about 1 mm; the pit is the top fifth to quarter */
+  /** thickness of the mucosa, and the depth of a pit. measured: corpus (non-atrophic): total mucosal thickness 0.95 mm (IQR 0.80-1.12), foveolar length 0.29 mm (0.21-0.39); gastric pits extend about 0.2 mm into the mucosa (Lin et al. 2022, Medicine (Baltimore) (PMC10082242), Table 1; BioNumbers BNID 111122 (Helander and Fandriks 2014, Scand J Gastroenterol); https://pmc.ncbi.nlm.nih.gov/articles/PMC10082242/) */
   MUCOSA: 950, PIT: 200,
-  /** one gland every. reference */
+  /** one gland every. measured: approximately 90 to 100 gastric pits per mm2 with 3-7 glands opening into each; alternatively ~60 pits per mm2, each ~70 um wide (Encyclopaedia Britannica: Gastric mucosa (search snippet only, page returned 403); BioNumbers BNID 111122 (Helander and Fandriks 2014); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111122) */
   EVERY: 90,
   /** cells, across: parietal, chief, mucous, enteroendocrine. reference: 20-25, 12-15, 10-12, 8-10 um */
   PARIETAL: 22, CHIEF: 13, MUCOUS: 12, ENDO: 9,
-  /** capillary; muscle layer under the glands (muscularis mucosae). reference */
-  CAP: 8, MUSCLE: 40,
+  /** capillary; muscle layer under the glands (muscularis mucosae). measured: muscularis mucosae 0.08 mm (0.05-0.12) in the body of the stomach (Lin et al. 2022, Medicine; https://pmc.ncbi.nlm.nih.gov/articles/PMC10082242/); capillary lumen 5-10 um (OpenStax Anatomy and Physiology 2e, 20.1) */
+  CAP: 8, MUSCLE: 80,
 };
 
 function gastric() {
@@ -46,7 +46,7 @@ function gastric() {
   for (const x of [-135, -45, 45, 135]) for (const z of [24, -24]) caps.push(tube([V(x, -Q.MUCOSA + 10, z), V(x + 4, -700, z - 3), V(x - 4, -400, z + 3), V(x + 3, -150, z), V(x, -22, z)], Q.CAP / 2, 6, 5));
   for (const y of [-300, -620]) caps.push(tube([V(-135, y, 24), V(-45, y + 12, 26), V(45, y - 10, 24), V(135, y, 24)], Q.CAP / 2, 6, 4));
   const muscle: THREE.BufferGeometry[] = [];
-  for (let z = -44; z <= 44; z += 11) muscle.push(new THREE.CylinderGeometry(5.2, 5.2, 290, 6).rotateZ(Math.PI / 2).translate(0, -Q.MUCOSA - 12, z), new THREE.CylinderGeometry(5.2, 5.2, 290, 6).rotateZ(Math.PI / 2).translate(0, -Q.MUCOSA - 23, z + 5.5), new THREE.CylinderGeometry(5.2, 5.2, 290, 6).rotateZ(Math.PI / 2).translate(0, -Q.MUCOSA - 34, z));
+  for (let row = 0; row < Math.round(Q.MUSCLE / 11); row++) for (let z = -44 + (row % 2) * 5.5; z <= 44; z += 11) muscle.push(new THREE.CylinderGeometry(5.2, 5.2, 290, 6).rotateZ(Math.PI / 2).translate(0, -Q.MUCOSA - 12 - row * 11, z));
 
   const mid = -Q.MUCOSA / 2, lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(0, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3, d = 0) => new THREE.Vector3(v.x * U, (v.y - mid) * U + lift, (v.z + d) * U);
   const um = (v: number) => `${v} µm`;

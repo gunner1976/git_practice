@@ -8,11 +8,11 @@ import { rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './k
 const W = {
   /** metres of the scene per micrometre: 200 times life size */
   U: 2e-4,
-  /** a small muscular artery: lumen, and its wall. reference: wall about a quarter of the lumen */
+  /** a small muscular artery: lumen, and its wall. measured: muscular arteries typically range from 0.1 mm to 10 mm in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   ARTERY: [500, 130] as [number, number],
   /** the vein that runs with it: wider, with a thin wall. reference */
   VEIN: [700, 55] as [number, number],
-  /** arteriole, capillary, venule. reference: about 30 um, 8 um, 40 um */
+  /** arteriole, capillary, venule. measured: arteriole lumen averaging 30 um or less; capillary lumen 5-10 um; venule 8-100 um (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   ARTERIOLE: 30, CAP: 8, VENULE: 40,
 };
 

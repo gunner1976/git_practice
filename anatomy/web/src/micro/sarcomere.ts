@@ -18,7 +18,7 @@ const F = {
   LATTICE: 42,
   /** myosin heads: one crown of three pairs every 14.3 nm, none in the middle 160 nm. measured: crowns of heads separated by 14.3 nm, repeat 42.9 nm, three myosin molecules per crown; bare zone about 160 nm wide (Luther and Squire 2014 Biology (PMC4280514); Taylor et al. 2015 PNAS 112:E3806 (PMC4517226); https://pmc.ncbi.nlm.nih.gov/articles/PMC4280514/) */
   CROWN: 14.3, BARE: 160,
-  /** tropomyosin spans seven actins, with one troponin: every 38.5 nm along the thin filament. reference */
+  /** tropomyosin spans seven actins, with one troponin: every 38.5 nm along the thin filament. measured: 38.5 nm long tropomyosin coiled coil spanning seven successive actins; one troponin for every seven actins (Tobacman 2021, Biophys J (PMC7820733); https://pmc.ncbi.nlm.nih.gov/articles/PMC7820733/) */
   TROPONIN: 38.5,
 };
 

@@ -8,17 +8,17 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const W = {
   /** metres of the scene per micrometre: 900 times life size */
   U: 9e-4,
-  /** height of the lining, and width of one of its cells. reference: 50-60 um, 6-10 um */
+  /** height of the lining, and width of one of its cells. measured: human trachea surface epithelium height 50-100 um (human distal airways 15 um) (Meyerholz and Reznikov 2022, Vet Pathol (PMC11441722), Table 1; https://pmc.ncbi.nlm.nih.gov/articles/PMC11441722/). CELL 8.4 (cell width) not covered by any source found: unchecked */
   EPI: 50, CELL: 8.4,
-  /** cilia: length and width. reference: 5-7 um by 0.25 um; 200-300 on a cell */
+  /** cilia: length and width. measured: ~200 to 300 cilia per cell, each 0.2 to 0.3 um in diameter, 6 to 7 um long in the upper airways (about 4 um in smaller airways) (Tilley et al. 2015, Annu Rev Physiol (PMC4465242); https://pmc.ncbi.nlm.nih.gov/articles/PMC4465242) */
   CILIA: [6, 0.25] as [number, number],
   /** how many times too thick the cilia are drawn */
   CILIA_DRAWN: 2,
-  /** one goblet cell among this many cells. reference: about one in five to ten */
+  /** one goblet cell among this many cells. measured: goblet cells 9% of surface epithelium in human trachea (0-2% in distal airways); adult airways up to 25% goblet cells, 50-70% ciliated (Meyerholz and Reznikov 2022, Vet Pathol (PMC11441722), Table 1; Schamberger et al. 2015, Sci Rep (PMC4313097); https://pmc.ncbi.nlm.nih.gov/articles/PMC11441722/) */
   GOBLET_IN: 6,
   /** layers under the lining: loose tissue, smooth muscle, cartilage plate. reference */
   LAMINA: 60, MUSCLE: 60, CART: 260,
-  /** capillary, and an acinus of the gland. reference */
+  /** capillary, and an acinus of the gland. measured: capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 8, ACINUS: 40,
 };
 

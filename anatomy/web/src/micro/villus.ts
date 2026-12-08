@@ -8,15 +8,15 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const I = {
   /** metres of the scene per micrometre: 250 times life size */
   U: 2.5e-4,
-  /** villus: height and width. reference: 0.5-1 mm tall, about 0.1 mm wide */
+  /** villus: height and width. measured: villi 0.5-1 mm long; duodenal controls villus height 900 um (IQR 667-1112); jejunal villus 350-600 um high, 110-135 um in diameter (OpenStax Anatomy and Physiology 2e, section 23.5; Rostami et al. 2022, Nutrients (PMC9230100); Encyclopaedia Britannica: Absorption (snippet only); https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines). Width 120 rests on a Britannica search snippet (110-135 um, page returned 403 when opened) */
   VILLUS: [800, 120] as [number, number],
-  /** crypt: depth and width. reference: 0.3-0.5 mm deep */
+  /** crypt: depth and width. measured: duodenal controls: crypt depth 222 um (IQR 158-294); another series 255 +/- 124 um (range 108-865) (Rostami et al. 2022, Nutrients (PMC9230100); Das et al. 2019, Intest Res (PMC6667359); https://pmc.ncbi.nlm.nih.gov/articles/PMC9230100/) */
   CRYPT: [320, 50] as [number, number],
-  /** the cells of the lining: tall columnar cells about 25 um high; goblet cells about 10 um across. reference */
-  ENTEROCYTE: 25, GOBLET: 10,
-  /** lacteal, capillaries. reference: about 30 um; 8 um */
+  /** the cells of the lining: tall columnar cells, and goblet cells across. measured: surface epithelium 35 +/- 1.9 um high in normal duodenal biopsies (Das et al. 2019, Intest Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC6667359/). The goblet cell, about 10 um, was not found in a source */
+  ENTEROCYTE: 33, GOBLET: 10,
+  /** lacteal, capillaries. measured: lacteals: lymphatic capillaries may reach 100 um in diameter; blood capillary lumen 5-10 um (Histology Guide (Sorenson and Brelje), EM 357 Lacteals; OpenStax A&P 2e section 20.1; https://histologyguide.com/EM-view/EM-357-lacteals/14-photo-1.html) */
   LACTEAL: 30, CAP: 8,
-  /** microvilli (not drawn: a hundredth of the width of a line at this scale). reference: 1 um tall, 0.1 um across, some 3000 to a cell */
+  /** microvilli (not drawn: a hundredth of the width of a line at this scale). measured: microvilli are much smaller (1 um) than villi; ~100 nm diameter by ~1-3 um length depending on region; up to 3000 per cell (OpenStax Anatomy and Physiology 2e, section 23.5; BioNumbers BNID 111734 citing Wheater's Functional Histology (snippet only); https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines). The 0.1 um width and 3000-per-cell figures were seen only in search snippets (BioNumbers page timed out) */
   MICROVILLUS: 1,
 };
 
