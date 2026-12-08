@@ -47,5 +47,6 @@ import { scene as bladder } from './micro/bladder.ts';
 import { scene as endometrium } from './micro/endometrium.ts';
 import { scene as germlayers } from './micro/germlayers.ts';
 import { scene as mitosis } from './micro/mitosis.ts';
+import { scene as meiosis } from './micro/meiosis.ts';
 
-export const MICRO: MicroScene[] = [cell, membrane, mitosis, neuron, synapse, cortex, cerebellum, cord, retina, corti, tastebud, olfactory, muscle, sarcomere, cardiac, smooth, airway, alveolus, blood, vessels, lymphnode, spleen, thymus, tooth, gastric, villus, colon, liver, islet, pituitary, pineal, adrenal, thyroid, nephron, bladder, testis, sperm, follicle, endometrium, embryo, germlayers, placenta, skin, bone, marrow, joint];
+export const MICRO: MicroScene[] = [cell, membrane, mitosis, meiosis, neuron, synapse, cortex, cerebellum, cord, retina, corti, tastebud, olfactory, muscle, sarcomere, cardiac, smooth, airway, alveolus, blood, vessels, lymphnode, spleen, thymus, tooth, gastric, villus, colon, liver, islet, pituitary, pineal, adrenal, thyroid, nephron, bladder, testis, sperm, follicle, endometrium, embryo, germlayers, placenta, skin, bone, marrow, joint];
