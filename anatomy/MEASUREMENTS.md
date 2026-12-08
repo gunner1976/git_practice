@@ -4,11 +4,11 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (256 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done in one pass by automated searches; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks, not checked against a source (13 sizes)
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (256 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **reference**: the usual value of textbooks; no source was found for it in up to three searches (13 sizes)
 - **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (82)
 
-Units are micrometres unless the scene says otherwise (the synapse, sarcomere and cell membrane are in nanometres; the lymph node and spinal cord in millimetres).
+Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein and electron transport chain are in nanometres; the lymph node, spinal cord, uterus lining and the embryo at four to eight weeks in millimetres).
 
 ## Cell
 
