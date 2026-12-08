@@ -56,7 +56,7 @@ function thyroid() {
       clue: 'A basket of them wraps every hollow ball: like all endocrine glands, this one has no duct and secretes straight into the blood.',
       description: 'Each follicle is wrapped in a basket of leaky (fenestrated) capillaries: the gland has one of the richest blood supplies in the body. Hormones leave into them; endocrine glands have no ducts. Drawn as two hoops round each follicle.' },
     { id: 'micro-th-para', name: 'Parathyroid gland (edge)', kind: 'chief cells · PTH', cls: 'organ', color: [0.4, 0.55, 0.35], geometry: fin(paraG), label: at(P.clone().add(V(-PR * 0.6, PR * 0.6, PR * 0.5))),
-      clue: 'A separate small gland on the back of the thyroid, of small tightly packed cells. Its hormone raises blood calcium, and life is not possible without it.',
+      clue: 'A separate small organ on the back of the thyroid, of small tightly packed cells. Its hormone raises blood calcium, and life is not possible without it.',
       description: 'Four small glands lie on the back of the thyroid. Their chief cells sense blood calcium directly and release parathyroid hormone (PTH) when it falls. PTH raises it: bone is resorbed (osteoclasts, indirectly), the kidney reabsorbs more calcium and excretes phosphate, and the kidney activates vitamin D, which increases absorption from the gut. Only an edge is drawn, as a ball: the gland is 3 to 6 mm across, far larger than this view.' },
   ];
   const facts = [

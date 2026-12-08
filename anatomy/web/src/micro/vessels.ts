@@ -54,13 +54,13 @@ function vessels() {
   const um = (v: number) => `${v} µm`, on = (r: number, x: number) => V(x, r * 0.72, az + r * 0.7);
   const parts: MicroPart[] = [
     { id: 'micro-ve-adventitia', name: 'Artery: outer coat (tunica externa)', kind: 'connective tissue', cls: 'fascia', color: [0.55, 0.42, 0.3], geometry: fin(adventitia), open: true, label: at(on(AR + AW, X0 + 350)),
-      clue: 'The outermost of the three coats: collagen and elastic fibres that tie the vessel to its surroundings and stop it over-stretching.',
+      clue: 'The coat farthest from the blood: collagen and elastic fibres that tie the vessel to its surroundings and stop it over-stretching.',
       description: 'The outer coat (adventitia): connective tissue that anchors the vessel and limits its stretch. In large vessels it carries small vessels of its own that feed the wall.' },
     { id: 'micro-ve-media', name: 'Artery: muscle coat (tunica media)', kind: `smooth muscle · wall ${um(AW)} in all`, cls: 'muscle', color: [0.6, 0.2, 0.2], geometry: fin(merge([media, ...fibres])), open: true, label: at(on(AR + AW * 0.72, X0 + 930)),
-      clue: 'The thick middle coat of an artery: smooth muscle wound round the vessel. By tightening or relaxing it sets the width of the vessel, and so the resistance and the pressure.',
+      clue: 'The thick middle layer: contractile cells wound round the vessel. By tightening or relaxing it sets the width of the vessel, and so the resistance and the pressure.',
       description: 'The middle coat: smooth muscle running round the vessel, with elastic fibres. It is thick in arteries, which must stand high pressure. In the largest arteries the elastic tissue stretches with each beat and recoils between beats, smoothing the flow; in small arteries and arterioles the muscle sets the vessel\'s width. Arterioles are where most of the resistance of the circulation lies and where blood pressure falls most. Sympathetic nerves constrict them.' },
     { id: 'micro-ve-elastic', name: 'Artery: internal elastic lamina', kind: 'elastic sheet', cls: 'ligament', color: [0.7, 0.58, 0.18], geometry: fin(elastic), open: true, label: at(on(AR + 12, X0 + 1320)),
-      clue: 'A thin sheet of elastic tissue between the lining and the muscle. It is well developed in arteries and not in veins.',
+      clue: 'A thin, stretchy sheet between the lining and the muscle. It is well developed in arteries and not in veins.',
       description: 'A sheet of elastin between the lining and the muscle coat, wavy in a relaxed artery. One of the features that tell an artery from a vein under the microscope.' },
     { id: 'micro-ve-intima', name: 'Artery: lining (endothelium)', kind: `lumen ${um(W.ARTERY[0])}`, cls: 'artery', color: [0.7, 0.14, 0.12], geometry: fin(intima), open: true, label: at(on(AR, X0 + 1690)),
       clue: 'One layer of flat cells in contact with the blood. It keeps blood from clotting on it and releases nitric oxide, which relaxes the muscle around it.',

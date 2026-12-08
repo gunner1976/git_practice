@@ -320,7 +320,7 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Optic disc (blind spot)', refs: ['Optic disc@r'], fact: 'Where the axons of the ganglion cells leave the eye and the retinal vessels enter. There are no rods or cones here, so nothing is seen at this spot.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r', 'Optic nerve (II)@r'], view: [-0.5, 0.2, -1], inside: true },
       { label: 'Vitreous body', refs: ['Vitreous body@r'], fact: 'The clear gel that fills the eyeball behind the lens and keeps the retina pressed in place.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r', 'Macula lutea@r', 'Fovea centralis@r', 'Optic disc@r'], view: [-0.7, 0.3, -0.8], inside: true },
       { label: 'Optic nerve', refs: ['Optic nerve (II)@r'], fact: 'The axons of the retinal ganglion cells, about a million of them, on their way from the eye to the brain. It is a tract of the brain, myelinated by oligodendrocytes.', view: [-0.6, 0.6, -0.6] },
-      { label: 'Optic chiasm', refs: ['Optic chiasm'], fact: 'The crossing in front of the pituitary where fibres from the nasal half of each retina change sides.', view: [-0.3, 0.9, -0.3] },
+      { label: 'Optic chiasm', refs: ['Optic chiasm'], fact: 'The crossing just above the pituitary where fibres from the nasal half of each retina change sides.', view: [-0.3, 0.9, -0.3] },
     ],
   },
   {
