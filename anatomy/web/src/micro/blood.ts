@@ -60,7 +60,7 @@ function blood() {
   const parts: MicroPart[] = [
     { id: 'micro-bl-rbc', name: 'Red blood cells', kind: `${um(D.RBC[0])} across, ${um(D.RBC[1])} thick`, cls: 'artery', color: [0.7, 0.08, 0.07], geometry: fin(merge(reds)), label: at(redAt),
       clue: 'By far the most numerous. A disc dimpled on both faces, with no nucleus and no mitochondria, packed with the protein that carries oxygen.',
-      description: 'About five million per microlitre: nearly half the volume of blood (the haematocrit). A biconcave disc with no nucleus and no mitochondria, so it carries the most haemoglobin, has the most surface for its volume, and uses none of the oxygen it carries (it lives on glycolysis). Each haemoglobin binds four O2, cooperatively: the sigmoid curve, shifted right by acid, CO2, heat and 2,3-BPG (the Bohr effect). It lives about 120 days; old ones are removed in the spleen and liver.' },
+      description: 'About five million per microlitre: nearly half the volume of blood (the haematocrit). A biconcave disc with no nucleus and no mitochondria, so it carries the most haemoglobin, has the most surface for its volume, and uses none of the oxygen it carries (it lives on glycolysis). Each haemoglobin binds four O2, cooperatively: the sigmoid curve, shifted right by acid and CO2 (the Bohr effect), and also by heat and 2,3-BPG. It lives about 120 days; old ones are removed in the spleen and liver.' },
     { id: 'micro-bl-platelet', name: 'Platelets', kind: `${um(D.PLATELET)} across`, cls: 'nerve', color: [0.85, 0.75, 0.4], geometry: fin(merge(plates)), label: at(plAt),
       clue: 'Not cells but fragments pinched off a giant cell in the marrow. They stick where a vessel is damaged and plug the leak, and the clotting cascade is built on them.',
       description: 'Fragments of megakaryocytes, without a nucleus: 150,000 to 400,000 per microlitre. Where a vessel is damaged they stick to the exposed collagen, clump into a plug and release factors; the clotting cascade then turns fibrinogen into a mesh of fibrin (thrombin does it) that holds the plug.' },
@@ -80,10 +80,10 @@ function blood() {
       clue: 'The rarest white cell. Its dark granules hold histamine, released in allergic reactions; the mast cell of the tissues does the same job.',
       description: 'The rarest white cell, with dark granules of histamine and heparin. When antigen cross-links the IgE on its surface it releases them: vessels dilate and leak. That is the allergic reaction, and at its worst anaphylaxis. Mast cells are its counterpart in the tissues.' },
     { id: 'micro-bl-nuclei', name: 'Nuclei of the white cells', kind: 'their shapes tell the cells apart', cls: 'vein', color: [0.3, 0.15, 0.5], geometry: fin(merge(nuclei)), label: at(W.neutrophil.at.clone().add(V(0.4, 2.3, 2.4))),
-      clue: 'Red cells and platelets have none. In the white cells their shape is the quickest way to tell the kinds apart: many-lobed, two-lobed, round, kidney-shaped.',
+      clue: 'Red cells and platelets have none. In the cells that do have one, its shape is the quickest way to tell the kinds apart: many-lobed, two-lobed, round, kidney-shaped.',
       description: 'Only the white cells have a nucleus, and its shape names the cell: three to five lobes in a neutrophil, two in an eosinophil or basophil, round and filling the cell in a lymphocyte, kidney-shaped in a monocyte. (A way to remember the white cells in order of number: never let monkeys eat bananas.)' },
     { id: 'micro-bl-wall', name: 'Vessel wall (endothelium)', kind: `a venule ${um(D.VESSEL)} across`, cls: 'vein', color: [0.45, 0.25, 0.4], geometry: fin(wall), open: true, label: at(V(-L * 0.3, VR * 0.7, -VR * 0.7)),
-      clue: 'A single layer of flat cells lining every blood vessel and the heart. White cells squeeze out between these cells to reach an infection.',
+      clue: 'A single layer of flat cells lining the heart and every tube that carries blood. White cells squeeze out between these cells to reach an infection.',
       description: 'The single layer of flat cells that lines every vessel. Here, in the small veins just after the capillaries, white cells leave the blood: they roll, stick and squeeze between the endothelial cells (diapedesis), drawn by chemical signals from the infected tissue. Half of the vessel is drawn.' },
   ];
   const facts = [

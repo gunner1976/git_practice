@@ -57,7 +57,7 @@ function endometrium() {
       clue: 'Tubes running from the surface to the base of the lining. Straight and narrow while estrogen acts alone; wide, coiled and full of glycogen-rich secretion under progesterone.',
       description: 'Simple tubular glands. In the proliferative phase they are straight and narrow; in the secretory phase they widen, coil like a corkscrew and secrete a glycogen-rich fluid that would feed an embryo before it implants.' },
     { id: 'micro-en-artery', name: 'Spiral arteries', kind: `${mm(D.ARTERY)} across`, cls: 'artery', color: [0.8, 0.12, 0.1], geometry: fin(merge(art)), label: at(pts.art1),
-      clue: 'Coiled arteries that grow up through the lining as it thickens. When progesterone is withdrawn they go into spasm, and the tissue they fed dies and is shed.',
+      clue: 'Coiled vessels that grow up through the lining as it thickens. When progesterone is withdrawn they go into spasm, and the tissue they fed dies and is shed.',
       description: 'The arteries of the functional layer, which lengthen and coil as it grows. When progesterone falls at the end of a cycle without pregnancy, they constrict: the layer is starved, breaks down and bleeds. In pregnancy they are the arteries that are opened out to supply the placenta.' },
     { id: 'micro-en-surface', name: 'Surface epithelium', kind: 'one layer of cells', cls: 'organ', color: [0.45, 0.55, 0.65], geometry: fin(merge(surf)), label: at(pts.surf1),
       clue: 'The single layer of cells facing the cavity of the uterus. A blastocyst must attach to it and pass through it to implant.',

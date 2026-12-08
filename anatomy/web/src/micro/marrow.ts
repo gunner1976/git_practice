@@ -54,7 +54,7 @@ function marrow() {
   const um = (v: number) => `${v} µm`;
   const parts: MicroPart[] = [
     { id: 'micro-bm-stem', name: 'Blood stem cells', kind: `${um(B.STEM)} · four drawn`, cls: 'organ', color: [0.85, 0.7, 0.15], geometry: fin(merge(stem)), label: at(stemAt[1], B.STEM / 2),
-      clue: 'Rare cells, resting close to the bone and the small arteries, from which every kind of blood cell descends. They can renew themselves for life.',
+      clue: 'Rare cells, resting close to the bone and the small arteries, from which every kind of cell in the circulation descends. They can renew themselves for life.',
       description: 'Haematopoietic stem cells: multipotent, self-renewing, and rare (about one marrow cell in ten thousand). Each divides to keep itself going and to give two lines: myeloid (red cells, platelets, granulocytes, monocytes) and lymphoid (B, T and natural killer cells). They rest in niches near the bone surface and the small vessels. A marrow transplant is a transplant of these.' },
     { id: 'micro-bm-ery', name: 'Red cell precursors (erythroblasts)', kind: `${um(B.ERYTHRO)} · round a macrophage`, cls: 'organ', color: [0.7, 0.2, 0.25], geometry: fin(weld(ery)), label: at(macAt.clone().add(V(-B.MACROPHAGE / 2 - 4, 4, 2))),
       clue: 'Small dark cells clustered round a nurse cell, filling with haemoglobin. At the last step each throws out its nucleus, and what is left enters the blood.',
@@ -69,7 +69,7 @@ function marrow() {
       clue: 'The giant cell of the marrow, with many copies of its DNA in one lobed nucleus. It reaches into a blood vessel and sheds thousands of fragments: the platelets.',
       description: 'The largest cell in the marrow. It copies its DNA again and again without dividing (up to 64 sets in one lobed nucleus), then pushes long processes through the wall of a sinusoid; the flow of blood breaks them into platelets, a few thousand from each cell. Driven by thrombopoietin, from the liver. A quarter is cut away here.' },
     { id: 'micro-bm-megan', name: 'Nucleus of a megakaryocyte', kind: 'one nucleus, many lobes', cls: 'vein', color: [0.35, 0.2, 0.55], geometry: fin(merge(megaN)), label: at(megaAt[0].clone().add(V(0, 0, 13))),
-      clue: 'A single huge nucleus of many lobes, holding up to 64 copies of the genome: the cell copied its DNA repeatedly and never divided.',
+      clue: 'One huge, many-lobed store of DNA holding up to 64 copies of the genome: the cell copied its DNA again and again and never divided.',
       description: 'One nucleus with many lobes and many copies of the genome (polyploid), made by replicating the DNA without cell division (endomitosis). The extra copies let the cell make the mass of cytoplasm that becomes platelets.' },
     { id: 'micro-bm-plate', name: 'Platelets', kind: `${um(B.PLATELET)} · budding into the blood`, cls: 'organ', color: [0.85, 0.75, 0.4], geometry: fin(merge(plate)), label: at(V(56, megaAt[0].y + 34, 12)),
       clue: 'Fragments of cytoplasm without a nucleus, shed into the blood from the processes of the giant cell.',

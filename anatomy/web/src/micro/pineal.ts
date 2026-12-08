@@ -50,7 +50,7 @@ function pineal() {
       clue: 'The gland cannot see. News of light and dark reaches it by a long route: retina, the clock in the hypothalamus, the spinal cord, a ganglion in the neck, and these fibres.',
       description: 'The gland learns of light by a roundabout path: retina → suprachiasmatic nucleus of the hypothalamus (the body\'s clock) → spinal cord → superior cervical ganglion → these postganglionic sympathetic fibres. In darkness they release norepinephrine, which switches melatonin synthesis on; light on the retina shuts it off.' },
     { id: 'micro-pn-sand', name: 'Brain sand', kind: `${um(N.SAND)} · calcified`, cls: 'bone', color: [0.6, 0.57, 0.45], geometry: fin(merge(sand)), open: true, label: at(sandAt.clone().add(V(-N.SAND * 0.3, N.SAND * 0.25, N.SAND * 0.3))),
-      clue: 'Layered grains of calcium salts that build up in the gland with age. They show on an X-ray, marking the midline of the brain.',
+      clue: 'Layered grains of calcium salts that build up in the gland with age. They show on an X-ray, marking the midline of the head.',
       description: 'Concretions of calcium phosphate and carbonate, laid down in layers, which accumulate with age (corpora arenacea). They are harmless, and because they show on X-rays and CT they mark the midline. Cut open here to show the layers.' },
     { id: 'micro-pn-septa', name: 'Connective tissue septa', kind: 'from the pia mater', cls: 'organ', color: [0.5, 0.42, 0.4], geometry: fin(merge(septa)), label: at(V(X, 60, Z)),
       description: 'Partitions of connective tissue that run in from the pia mater covering the gland, carrying its vessels and nerves and dividing it into lobules.' },

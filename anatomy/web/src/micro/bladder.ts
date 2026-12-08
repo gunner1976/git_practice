@@ -56,8 +56,8 @@ function bladder() {
     { id: 'micro-bl-cap', name: 'Capillaries', kind: `${um(B.CAP)} across`, cls: 'artery', color: [0.75, 0.14, 0.12], geometry: fin(merge(caps)), label: at(pts.capB),
       description: 'The blood supply of the wall, in the connective tissue. The lining itself has none.' },
     { id: 'micro-bl-muscle', name: 'Detrusor muscle', kind: `bundles ${um(B.BUNDLE)}`, cls: 'muscle', color: [0.6, 0.22, 0.2], geometry: fin(merge(mus)), label: at(pts.musB),
-      clue: 'The smooth muscle of the wall, its bundles running in several directions. Parasympathetic nerves make it contract to empty the organ; it relaxes while the organ fills.',
-      description: 'The muscle coat: bundles of smooth muscle running in several directions. Stretch receptors signal fullness (from about 300 mL); the micturition reflex, through the sacral cord, makes the detrusor contract (parasympathetic, acetylcholine) and the internal sphincter of smooth muscle relax. The external sphincter is skeletal muscle and voluntary (pudendal nerve): control is learned. While filling, sympathetic fibres relax the detrusor and tighten the internal sphincter.' },
+      clue: 'The contractile coat of the wall, its bundles running in several directions. Parasympathetic nerves make it contract to empty the organ; it relaxes while the organ fills.',
+      description: 'The muscle coat: bundles of smooth muscle running in several directions. Stretch receptors signal fullness (a first urge at about 150 mL, pressing by 300 to 400 mL); the micturition reflex, through the sacral cord, makes the detrusor contract (parasympathetic, acetylcholine) and the internal sphincter of smooth muscle relax. The external sphincter is skeletal muscle and voluntary (pudendal nerve): control is learned. While filling, sympathetic fibres relax the detrusor and tighten the internal sphincter.' },
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. Left, the wall of an empty bladder: lining ${B.LINING[0]} µm thick. Right, the same piece when the bladder is full: stretched ${(420 / 160).toFixed(1)} times as wide, lining ${B.LINING[1]} µm.`,

@@ -77,7 +77,7 @@ function bone() {
       clue: 'The channel down the middle of each unit. It carries the blood vessels and nerve that keep the bone cells alive.',
       description: 'The canal down the middle of each osteon, holding its blood vessels and a nerve (drawn standing out of the canals). Bone is a living, well-supplied tissue, which is why it bleeds and heals.' },
     { id: 'micro-bo-perforating', name: 'Perforating (Volkmann) canals', kind: 'across the bone', cls: 'artery', color: [0.6, 0.12, 0.2], geometry: fin(merge(perf)), label: at(V(R * 3.3, 470, 14)),
-      clue: 'Channels that run across the bone, at right angles to the units, joining their central canals to each other, to the surface and to the marrow.',
+      clue: 'Channels that run across the bone, at right angles to the units, joining the vessels at their centres to each other, to the surface and to the marrow.',
       description: 'Canals that run across the bone, linking the central canals with each other, with the periosteum and with the marrow cavity.' },
     { id: 'micro-bo-osteocyte', name: 'Osteocytes (in lacunae)', kind: `${B.LACUNA[0]} by ${um(B.LACUNA[1])}`, cls: 'vein', color: [0.3, 0.25, 0.55], geometry: fin(merge(cyt)), label: at(lacAt),
       clue: 'Mature bone cells, each walled into a small chamber between the rings. They sense load and keep the matrix around them in repair.',

@@ -45,7 +45,7 @@ function joint() {
       clue: 'A smooth, glassy layer capping each bone end where it meets the other. It has no blood vessels or nerves, so it is fed by the joint fluid and heals poorly when worn.',
       description: 'Hyaline cartilage covering each bone end: a smooth, slippery, shock-absorbing surface. Its matrix is type II collagen and proteoglycans that hold water; its cells (chondrocytes) are few. It has no blood vessels, nerves or lymphatics, is fed by diffusion from the synovial fluid, and repairs poorly. Wearing it away is osteoarthritis.' },
     { id: 'micro-jt-fluid', name: 'Synovial fluid', kind: 'fills the joint cavity', cls: 'organ', color: [0.75, 0.65, 0.25], geometry: fin(poly(fluid, -h * 0.7, h * 0.7)), label: at(-27.6, 0, h * 0.7),
-      clue: 'A film of slippery, egg-white-like fluid in the cavity of the joint: it lubricates the moving surfaces and feeds the cartilage.',
+      clue: 'A slippery film, like raw egg white, in the cavity of the joint: it lubricates the moving surfaces and feeds the cartilage.',
       description: 'A small amount of viscous fluid (a filtrate of plasma with hyaluronic acid added) filling the joint cavity. It lubricates the cartilage and carries its nutrients and wastes. A cavity with this fluid is what defines a synovial joint, the freely movable kind (as against fibrous joints, such as the sutures of the skull, and cartilaginous ones, such as the discs of the spine).' },
     { id: 'micro-jt-membrane', name: 'Synovial membrane', kind: 'drawn ten times too thick', cls: 'organ', color: [0.75, 0.35, 0.35], geometry: fin(merge([poly(memL), poly(mir(memL))])), label: at(28.9, 3),
       clue: 'The thin lining of the inside of the capsule, everywhere except over the cartilage. It makes the joint fluid.',

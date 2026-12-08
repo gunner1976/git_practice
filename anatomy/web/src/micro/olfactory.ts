@@ -46,7 +46,7 @@ function olfactory() {
   const um = (v: number) => `${v} µm`;
   const parts: MicroPart[] = [
     { id: 'micro-ol-neuron', name: 'Olfactory receptor neurons', kind: `cell body ${um(O.NEURON)}`, cls: 'organ', color: [0.75, 0.5, 0.2], geometry: fin(merge(neu)), label: at(nAt, O.NEURON / 2),
-      clue: 'True neurons exposed at the surface of the body: one end reaches the air of the nose, the other passes through the skull to the brain. They are replaced throughout life.',
+      clue: 'Nerve cells exposed at the surface of the body: one end reaches the air of the nose, the other passes through the skull to the brain. They are replaced throughout life.',
       description: 'Bipolar neurons, about ten million of them: a dendrite ending in a knob at the surface, and a thin unmyelinated axon running up through the bone to the olfactory bulb. Each expresses just one of about 400 kinds of odorant receptor. They are among the few neurons replaced throughout life (every month or two), from the basal cells.' },
     { id: 'micro-ol-cilia', name: 'Olfactory cilia', kind: `${um(O.CILIA)} · in the mucus`, cls: 'organ', color: [0.85, 0.75, 0.3], geometry: fin(merge(cil)), label: at(V(nAt.x + 14, y0 - 8, nAt.z + 8)),
       clue: 'Long, motionless hairs spreading from the tip of each sensory cell into the mucus. The receptor proteins that bind odour molecules are in their membrane.',
@@ -58,10 +58,10 @@ function olfactory() {
       clue: 'Stem cells at the base of the lining that go on making new sensory neurons through adult life: a rare thing in the nervous system.',
       description: 'Stem cells on the basement membrane. They divide to replace the receptor neurons and the supporting cells: one of very few places where new neurons are made in the adult.' },
     { id: 'micro-ol-gland', name: 'Olfactory (Bowman\'s) gland', kind: 'makes the mucus', cls: 'organ', color: [0.4, 0.5, 0.75], geometry: fin(merge(gland)), label: at(V(78, yE + 44, 8)),
-      clue: 'A gland under the lining whose duct opens on the surface. Its watery mucus dissolves odour molecules and washes the old ones away.',
+      clue: 'Secreting cells under the lining, with a duct that opens on the surface. Its watery mucus dissolves odour molecules and washes the old ones away.',
       description: 'Glands in the connective tissue whose secretion covers the surface. Odorants must dissolve in this mucus to reach the cilia; binding proteins in it carry them, and the flow clears them away.' },
     { id: 'micro-ol-bone', name: 'Cribriform plate', kind: `${um(O.BONE)} · of the ethmoid bone`, cls: 'bone', color: [0.6, 0.57, 0.48], geometry: fin(merge(bone)), label: at(V(-60, (yL + yB) / 2, D)),
-      clue: 'A thin plate of bone in the roof of the nose, pierced like a sieve. The fibres of the nerve of smell pass up through its holes.',
+      clue: 'A thin sheet of bone in the roof of the nose, pierced like a sieve. The fibres of the nerve of smell pass up through its holes.',
       description: 'The sieve-like plate of the ethmoid bone that forms the roof of the nasal cavity and the floor of the skull above it. The bundles of olfactory axons (together, cranial nerve I) pass through its holes. A blow to the head can shear them off: loss of smell.' },
     { id: 'micro-ol-glom', name: 'Glomeruli', kind: `${um(O.GLOM)} · in the olfactory bulb`, cls: 'organ', color: [0.4, 0.6, 0.6], geometry: fin(merge(glom)), label: at(gc[1].clone().add(V(-O.GLOM * 0.3, O.GLOM * 0.2, O.GLOM * 0.28))),
       clue: 'Balls of synapses in the bulb. All the sensory cells that carry the same kind of receptor, scattered across the nose, send their axons to the same one: each stands for one receptor type.',

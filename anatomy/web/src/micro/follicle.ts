@@ -82,10 +82,10 @@ function follicle() {
       clue: 'The resting store, just under the surface of the ovary: each a small egg cell in one layer of flat cells. All of them were made before birth, and no more are made.',
       description: 'The resting store: a primary oocyte in a single layer of flat cells. All are formed before birth (about a million at birth, a few hundred thousand at puberty) and no new ones are made. A few start growing each day; about 400 are ever ovulated, and the rest die (atresia). When the store runs out: menopause.' },
     { id: 'micro-fo-primary', name: 'Primary follicle', kind: `${um(G.PRIMARY[1])} across`, cls: 'organ', color: [0.35, 0.6, 0.5], geometry: fin(merge(primary)), open: true, label: at(pc.clone().add(V(-G.PRIMARY[1] * 0.35, G.PRIMARY[1] * 0.3, G.PRIMARY[1] * 0.3))),
-      clue: 'A follicle that has left the resting store: the egg cell is growing, and the cells round it have become one layer of cube-shaped cells.',
+      clue: 'One that has left the resting store: the egg cell is growing, and the cells round it have become one layer of cube-shaped cells.',
       description: 'A follicle that has begun to grow: the oocyte enlarges and lays down its zona pellucida, and the flat cells become a layer of cuboidal granulosa cells. More layers follow (secondary follicle), then fluid gathers in a space, the antrum (antral follicle, as the large one here). Each month one dominant follicle swells to about 20 mm (the Graafian follicle) and ovulates.' },
     { id: 'micro-fo-surface', name: 'Surface epithelium of the ovary', kind: 'one layer of cells', cls: 'organ', color: [0.5, 0.36, 0.34], geometry: fin(merge(surface)), label: at(V(150, 324, 100)),
-      clue: 'A single layer of cells covering the ovary. At ovulation the follicle bursts through it, and the egg is released into the abdominal cavity beside the open end of the tube.',
+      clue: 'A single layer of cells covering the whole organ. At ovulation the follicle bursts through it, and the egg is released into the abdominal cavity beside the open end of the tube.',
       description: 'A single layer of cuboidal cells covering the ovary. At ovulation the follicle bursts through it: the egg is released into the peritoneal cavity and swept into the uterine tube by the fimbriae. Fertilization normally happens in the ampulla of the tube.' },
   ];
   const facts = [

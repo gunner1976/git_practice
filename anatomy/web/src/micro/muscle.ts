@@ -80,7 +80,7 @@ function muscle() {
   const front = sites.filter((s) => cut(s)).sort((a, b) => b.z - a.z || b.y - a.y)[0];
   const parts: MicroPart[] = [
     { id: 'micro-sk-fibre', name: 'Muscle fibre (sarcolemma)', kind: `one cell · ${um(M.FIBRE)} across here, 10–100 µm in life`, cls: 'muscle', color: [0.5, 0.2, 0.18], geometry: fin(shell), open: true, label: at(V(X0 + L * 0.12, R * 0.82, -R * 0.55)),
-      clue: 'One cell, as long as the whole organ it is part of, with many nuclei. Its membrane carries the action potential that the nerve starts at the end plate.',
+      clue: 'One very long cell, up to many centimetres, with many nuclei. Its membrane carries the action potential that the nerve starts at the end plate.',
       description: 'A skeletal muscle fibre is one cell: formed by the fusion of many, it has many nuclei and can be centimetres long (a short piece is drawn, opened). Its membrane, the sarcolemma, carries an action potential from the motor end plate along the fibre and down the T tubules. Skeletal muscle is striated and voluntary, and each fibre contracts only when its motor neuron fires.' },
     { id: 'micro-sk-fibril', name: 'Myofibril', kind: `${um(M.FIBRIL)} across`, cls: 'muscle', color: [0.6, 0.2, 0.17], geometry: fin(merge(fibrils)), label: at(V(X0 + L * 0.1, front.y, front.z + RF)),
       clue: 'A rod of contractile protein running the whole length of the cell, a chain of identical units end to end. The cell is packed with hundreds of these.',
