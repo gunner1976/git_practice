@@ -116,7 +116,7 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Fifty-four scenes, from tissue at the scale of cells down to molecules at the synapse,
+- **Under the microscope.** Fifty-five scenes, from tissue at the scale of cells down to molecules at the synapse,
   in the sarcomere, at the cell membrane and in the mitochondrion (`web/src/micro/`, one file each), built in the app from simple shapes to published sizes and enlarged by one
   factor, so every part is in true proportion to the others. Where a part had to be drawn too large to be seen (the
   ions at the membrane, the cilia of the airway, the three neurons of the reflex arc) its page and the scene's
@@ -130,7 +130,7 @@ become a side panel on a wide screen. The same page does both.
 - **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
 - **Quiz.** Seventeen topics on the body (190 structures, each with the function the exam asks about) and one for
-  each microscopic scene (506 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
+  each microscopic scene (512 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
   the structure a function belongs to, or find a structure on the model and tap it. A structure inside another (a
   heart valve, the lens) is shown with what covers it taken away and is never asked as a tap. A study view lists
   the quizzes of its system, scenes included. The best score per topic is kept in the browser.
@@ -188,7 +188,7 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene is
 | Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node; spleen; thymus; red bone marrow; blood (the white cells) |
 | Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; large intestine lining; liver lobule; pancreatic islet and acini |
 | Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; bladder wall, empty and full |
-| Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; the embryo at four, six and eight weeks; placental villi |
+| Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; the embryo at four, six and eight weeks; the fetus from 12 weeks to term; placental villi |
 | Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere; smooth muscle; cardiac muscle (with the heart) |
 | Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); red bone marrow; synovial joint (cartilage, capsule, ligament, tendon); cartilage and tendon at the scale of their cells |
 | Skin | the surface | | skin (layers, hair, glands, receptors) |
@@ -196,14 +196,13 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene is
 
 Outside what this is: the rest of biochemistry beyond the central pathway (glycolysis, the link step, the citric
 acid cycle and the electron transport chain are drawn; the pathways of fats, amino acids and nucleotides are
-not, being chemistry and not structure). The fetus after the eighth week is the same body growing, and appears
-only as the fetal circulation. Individual molecules are drawn
+not, being chemistry and not structure). Individual molecules are drawn
 at the synapse, in the sarcomere, at the cell membrane, in the mitochondrial membrane, and in the DNA,
 protein and pathway scenes.
 
 How the teaching text was checked: every description, quiz clue and note of the scenes, and the quiz facts of
 `study.ts`, were read once by independent automated readers told to look for errors and to check doubtful
-statements against OpenStax Anatomy & Physiology 2e and Biology 2e. They reported 37 problems in about 720
+statements against OpenStax Anatomy & Physiology 2e and Biology 2e. They reported 39 problems in about 750
 passages, all since corrected (for example: the respiratory bronchiole had been called the last conducting
 airway; the hepatic artery had been said to bring most of the liver's oxygen; the ductus venosus had been said
 to carry most of the umbilical blood). That is a second reading by software, not a review by an anatomist or

@@ -10,13 +10,13 @@ const F = {
   U: 4e-4,
   /** weeks after fertilization of the four drawn (add two for the age counted from the last period) */
   WEEKS: [12, 20, 28, 38] as number[],
-  /** crown to rump at those ages. reference: 87, 190, 270 and 360 mm */
+  /** crown to rump at those ages. measured: 87, 186, 265 and 362 mm (Streeter 1920, Table 1, read from the tables on UNSW Embryology; ages there are from the last period, two weeks more; https://embryology.med.unsw.edu.au/embryology/index.php/Fetal_Development) */
   CRL: [87, 190, 270, 360] as number[],
-  /** weight at those ages, in grams (not drawn; given in the text). reference: 45, 460, 1300 and 3400 g */
+  /** weight at those ages, in grams (not drawn; given in the text). measured: 45, 460, 1323 and 3405 g (Streeter 1920); 43, 430, 1319 and 3462 g in the UNSW Embryology table by age from fertilization (https://embryology.med.unsw.edu.au/embryology/index.php/Fetal_Development) */
   WEIGHT: [45, 460, 1300, 3400] as number[],
-  /** height of the head as a share of the crown-rump length, as drawn. reference: half at 9 weeks; at birth a quarter of the length from crown to heel, which is about a third of crown to rump */
+  /** height of the head as a share of the crown-rump length, as drawn. measured: the two ends are published (about half at 9 weeks; at birth a quarter of the 51 cm from crown to heel, which is 0.35 of crown to rump; UNSW Embryology and OpenStax Anatomy and Physiology 2e, 28.3); the values between are drawn to run from one to the other and are not published as such */
   HEAD: [0.42, 0.38, 0.36, 0.34] as number[],
-  /** the umbilical cord at term: thickness. reference: 1-2 cm thick and 50-60 cm long */
+  /** the umbilical cord at term: thickness. measured: 1-2 cm in diameter and 30-90 cm long (UNSW Embryology glossary; https://embryology.med.unsw.edu.au/embryology/index.php/Umbilical_Cord); about 2 cm and 50 cm in Wikipedia */
   CORD: 15,
   /** how much of each cord is drawn: a short length only */
   CORD_DRAWN: 0.5,
@@ -57,10 +57,10 @@ function fetus() {
       description: 'About half way. The mother feels the movements (quickening). The skin is covered by a greasy protective layer (vernix caseosa) held by fine hair (lanugo). Brown fat forms, which will make heat after birth. In a female the ovaries now hold their greatest number of oocytes, several million, all arrested in prophase of the first meiotic division; no more are ever made.' },
     { id: 'micro-ft-28', name: 'Fetus at 28 weeks', kind: kind(2), cls: 'organ', color: body, geometry: fin(merge(bodies[2])), label: where(2),
       clue: 'Born now it would usually live, with help: the lungs have enough surfactant to stay open, the eyes have reopened, and the bone marrow has taken over the making of blood.',
-      description: 'The start of the third trimester. The type II cells of the lungs, which began to make surfactant some weeks earlier, now make enough for the air sacs to stay open, and the brain can control breathing and body temperature: a baby born now usually survives with intensive care. Before about 22 weeks the lungs cannot exchange gas. The eyelids, fused since week ten, have reopened, and the bone marrow is becoming the main site of blood formation.' },
+      description: 'Early in the third trimester. The type II cells of the lungs, which began to make surfactant some weeks earlier, now make enough for the air sacs to stay open, and the brain can control breathing and body temperature: a baby born now usually survives with intensive care. Before about 22 weeks the lungs cannot exchange gas. The eyelids, fused since week ten, have reopened, and the bone marrow is becoming the main site of blood formation.' },
     { id: 'micro-ft-38', name: 'Fetus at 38 weeks (term)', kind: kind(3), cls: 'organ', color: body, geometry: fin(merge(bodies[3])), label: where(3),
       clue: 'Ready to be born: plump with white fat laid down towards the end, about half a metre from crown to heel, and about 266 days from fertilization.',
-      description: 'Full term: 38 weeks after fertilization, 40 weeks counted from the last period. About 50 cm from crown to heel. In the last weeks the fetus lays down white fat (about a sixth of its weight at birth) and gains some 14 g a day. Antibodies (IgG) cross the placenta from the mother and protect the baby for its first months. With the first breath the lungs open and the three fetal shunts close (see the fetal circulation).' },
+      description: 'Full term: 38 weeks after fertilization, 40 weeks counted from the last period. About 50 cm from crown to heel. In the last weeks the fetus lays down white fat (about a sixth of its weight at birth) and gains some 30 g a day, about 14 g of it fat. Antibodies (IgG) cross the placenta from the mother and protect the baby for its first months. With the first breath the lungs open and the three fetal shunts close (see the fetal circulation).' },
     { id: 'micro-ft-head', name: 'Head', kind: 'from half the length to a third', cls: 'organ', color: [0.52, 0.36, 0.33], geometry: fin(merge(heads)), label: at(top[3]),
       clue: 'The part that is largest in proportion at first and grows more slowly than the rest afterwards. Its bones are still separate at birth, joined by soft seams.',
       description: 'The brain grows early, so the head is half the crown-rump length at nine weeks and still about a third at birth (a quarter of the length from crown to heel; in an adult, an eighth). The bones of the skull vault are not yet fused: the sutures and the soft spots (fontanelles) let the head mould during birth and the brain go on growing.' },
