@@ -12,7 +12,7 @@ const G = {
   BUD: [34, 68] as [number, number],
   /** taste pore. measured: taste pore 4-6 um in diameter (rat) (rat taste bud study, Univ. of Michigan Deep Blue PDF (search snippet); https://deepblue.lib.umich.edu/bitstream/handle/2027.42/29449/0000531.pdf;sequence=1). A second snippet from a histology text gave a 6 um pore, but that page could not be opened */
   PORE: 5,
-  /** a taste cell, across at its widest. reference: about 10 um */
+  /** a taste cell, across at its widest. measured: taste cell nuclear profile width 6.32 +/- 0.99 um (human fungiform, n=15); 5.52 +/- 0.87 um (mouse) (High et al. 2024, preprint (PMC11275760), Table 3; https://pmc.ncbi.nlm.nih.gov/articles/PMC11275760/) */
   CELL: 7,
   /** a basal cell. reference */
   BASAL: 8,

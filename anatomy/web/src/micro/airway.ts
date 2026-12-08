@@ -16,8 +16,10 @@ const W = {
   CILIA_DRAWN: 2,
   /** one goblet cell among this many cells. measured: goblet cells 9% of surface epithelium in human trachea (0-2% in distal airways); adult airways up to 25% goblet cells, 50-70% ciliated (Meyerholz and Reznikov 2022, Vet Pathol (PMC11441722), Table 1; Schamberger et al. 2015, Sci Rep (PMC4313097); https://pmc.ncbi.nlm.nih.gov/articles/PMC11441722/) */
   GOBLET_IN: 6,
-  /** layers under the lining: loose tissue, smooth muscle, cartilage plate. reference */
-  LAMINA: 60, MUSCLE: 60, CART: 260,
+  /** layers under the lining: loose tissue, cartilage plate. reference: no human measurement found */
+  LAMINA: 60, CART: 260,
+  /** the smooth muscle layer. measured: median 36 um (24-42) in 69 people without asthma, airways of all sizes together (James et al. 2009, Eur Respir J; https://pubmed.ncbi.nlm.nih.gov/19282340/) */
+  MUSCLE: 40,
   /** capillary, and an acinus of the gland. measured: capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 8, ACINUS: 40,
 };

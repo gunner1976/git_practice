@@ -10,8 +10,10 @@ const K = {
   U: 8e-4,
   /** a crypt: depth, and one every. measured: colon: crypt depth 433 um, crypt diameter 74 um (Dutton et al. 2018, Trends Biotechnol, Table 1 Characteristics of the normal human intestinal epithelium (PMC6571163); https://pmc.ncbi.nlm.nih.gov/articles/PMC6571163/) */
   CRYPT: [460, 95] as [number, number],
-  /** cells, across: absorptive cell, goblet cell, stem cell. reference: about 10, 12 and 9 um */
-  CELL: 10, GOBLET: 13, STEM: 9,
+  /** cells, across: absorptive cell, stem cell. reference: about 10 and 9 um */
+  CELL: 10, STEM: 9,
+  /** goblet cell, across. measured: 13 um wide (and 25 long), in cells grown from human colon stem cells (Villegas-Novoa et al. 2026, ACS Biomater Sci Eng; https://pmc.ncbi.nlm.nih.gov/articles/PMC13169368/) */
+  GOBLET: 13,
   /** capillary; muscle layer under the crypts. measured: mean vessel diameter in normal colorectal mucosa 8.5 +/- 0.9 um (confocal endomicroscopy); 7.6 +/- 1.5 um by CD34 immunohistochemistry (cited) (Cartana et al. 2012, PLoS One (PMC3532115); https://pmc.ncbi.nlm.nih.gov/articles/PMC3532115/). MUSCLE (40): no human muscularis mucosae thickness found; a search snippet gave rabbit values only (about 7.5 um in caecum to 115 um in rectum, PMC6656812) */
   CAP: 8, MUSCLE: 40,
   /** the inner layer of mucus, which bacteria do not enter. measured: 200-300 um thick in the human colon; about 50 um in the mouse (Pelaseyed et al. 2014, Immunol Rev; https://pmc.ncbi.nlm.nih.gov/articles/PMC4281373/) */

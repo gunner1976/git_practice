@@ -4,8 +4,8 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (236 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done in one pass by automated searches; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks, not checked against a source (32 sizes)
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (247 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done in one pass by automated searches; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **reference**: the usual value of textbooks, not checked against a source (24 sizes)
 - **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (80)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere and cell membrane are in nanometres; the lymph node and spinal cord in millimetres).
@@ -130,7 +130,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | pyramidal cell bodies: layer III and layer V | `PYR: [20, 40]` | human pyramidal soma radius Q1/median/Q3 7.2/8.3/9.4 um (diameter about 14-19 um, n=2403); Betz cells 60-110 um long (Aird-Rossiter et al. 2025, Decoding Gray Matter, arXiv 2501.02100 (Table 2, NeuroMorpho reconstructions); Szocsics et al. 2021, Brain Struct Funct (PMC7817582); https://arxiv.org/html/2501.02100v4) | measured |
 | stellate (granule) cell | `STELLATE: 9` | human granule-type neurons soma radius Q1/median/Q3 3.1/4.0/7.4 um (diameter about 8 um, n=82); human GABAergic interneurons radius 4.5 um (diameter 9 um, n=6) (Aird-Rossiter et al. 2025, Decoding Gray Matter, arXiv 2501.02100 (Table 2, NeuroMorpho reconstructions); https://arxiv.org/html/2501.02100v4) | measured |
 | astrocyte body and the reach of its processes | `ASTRO: [10, 70]` | a human protoplasmic astrocyte spans 143 +/- 6 um, its longest process 98 um; in rodents 56 um (Oberheim et al. 2009, J Neurosci; https://pmc.ncbi.nlm.nih.gov/articles/PMC2819812/). The cell body, about 10 um, was not found in a source | measured |
-| oligodendrocyte; microglial cell | `OLIGO: 8, MICRO: 6` | about 8 um; 6 um (the figures found are for rodent and monkey) | reference |
+| oligodendrocyte; microglial cell | `OLIGO: 8, MICRO: 6` | oligodendrocyte soma radius median 4.1 um (Q1-Q3 3.4-5.0), i.e. about 8 um across (mouse/rat, n=58); human ramified microglia cell body 5.9 x 6.9 um (min/max Feret), area 30.8 um2 (Aird-Rossiter et al. 2025, Decoding Gray Matter (arXiv 2501.02100v4; Commun Biol), Table 2; Torres-Platas et al. 2014, J Neuroinflammation 11:12, Table 1; https://arxiv.org/html/2501.02100v4 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3906907/) | measured |
 | capillary | `CAP: 7` | human cortex capillaries mean diameter 5.91 um (SD 1.30) and 6.56 um (SD 1.27) in two blocks; 7.38 um entorhinal cortex in another study (Cassot et al. 2006, Microcirculation 13:1-18 (Table 3); Mozumder et al. 2019, Neuroimage Clin (PMC6514265) citing Bouras 2006; http://www.zib.de/userpage/prohaska/2005/docs/Cassot_et_al_Microcirculation2006.pdf) | measured |
 | how many times too thick the dendrites and axons are drawn | `FIBRE_DRAWN: 5` |  | choice |
 
@@ -178,7 +178,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | height of the organ, basilar membrane to the tops of the hair cells | `HEIGHT: 55` | human inner pillar cell rod 43-62 um and outer pillar cell 46-99 um long, base to apex (Giese et al. 2024, J Anat (PMC11259753); https://pmc.ncbi.nlm.nih.gov/articles/PMC11259753/) | measured |
 | inner hair cell: length and width | `IHC: [34, 10]` | average inner hair cell length 34.0 um (SD 4.4, n = 31), no systematic change along the cochlea (PLoS One 2012;7:e49338, Structure and Mechanics of Supporting Cells in the Guinea Pig Organ of Corti (PMC3492263); https://pmc.ncbi.nlm.nih.gov/articles/PMC3492263/). Animal: guinea pig. Width 10 not found in any source. A physics review gives about 30 um for inner hair cells (snippet) | measured |
 | outer hair cell | `OHC: [30, 7]` | human outer hair cells 25 um at the base (20 kHz place) to 70 um at the apex; diameter constant at 7 um (Pujol et al., Journey into the World of Hearing (cochlea.eu): Outer hair cells; https://www.cochlea.eu/en/hair-cells/outer-hair-cells-ohcs) | measured |
-| tallest stereocilia | `CILIA: 5` | about 3-5 um, taller towards the apex of the cochlea | reference |
+| tallest stereocilia | `CILIA: 5` | longest row of stereocilia 4-7 um on inner hair cells, 3-6 um on outer hair cells (human) (Miyoshi et al. 2022, Hum Genet (PMC11351816), citing Wright 1984, Hear Res 13:89-98; https://pmc.ncbi.nlm.nih.gov/articles/PMC11351816/) | measured |
 | hair cells along the cochlea: one every | `EVERY: 10` | 3000-3500 inner hair cells in a human cochlea; basilar membrane about 34-35 mm long (about one inner hair cell per 10 um) (Pujol et al., Journey into the World of Hearing (cochlea.eu): Inner hair cells; https://www.cochlea.eu/en/hair-cells/inner-hair-cells-ihcs). Cell count read on the page; membrane length from Britannica and Springer snippets | measured |
 
 ## Taste bud
@@ -188,7 +188,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | metres of the scene per micrometre: 2000 times life size | `U: 2e-3` |  | choice |
 | the bud: across and tall | `BUD: [34, 68]` | human buds of the fungiform papillae are 32 +/- 9 um wide and 68 +/- 17 um tall (High et al. 2024, preprint; https://pmc.ncbi.nlm.nih.gov/articles/PMC11275760/) | measured |
 | taste pore | `PORE: 5` | taste pore 4-6 um in diameter (rat) (rat taste bud study, Univ. of Michigan Deep Blue PDF (search snippet); https://deepblue.lib.umich.edu/bitstream/handle/2027.42/29449/0000531.pdf;sequence=1). A second snippet from a histology text gave a 6 um pore, but that page could not be opened | measured |
-| a taste cell, across at its widest | `CELL: 7` | about 10 um | reference |
+| a taste cell, across at its widest | `CELL: 7` | taste cell nuclear profile width 6.32 +/- 0.99 um (human fungiform, n=15); 5.52 +/- 0.87 um (mouse) (High et al. 2024, preprint (PMC11275760), Table 3; https://pmc.ncbi.nlm.nih.gov/articles/PMC11275760/) | measured |
 | a basal cell | `BASAL: 8` |  | reference |
 | thickness of the epithelium the bud is set in | `EPI: 90` |  | reference |
 
@@ -213,7 +213,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | myofibril diameter | `FIBRIL: 1.2` | myofibrils approximately 1.2 um in diameter (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle) | measured |
 | sarcomere at rest, and its A band (the length of the thick filaments) | `SL: 2.5, A: 1.65` | thick filaments 1.65 um (PMC5034364); sarcomere 2.0-2.5 um is the usual range | measured |
 | T tubule, across; in skeletal muscle they lie where A and I bands meet, two to a sarcomere | `TT: 0.09` | mean 86 nm (rat), 91 nm (toad), 96 nm (zebrafish) (Hall et al. 2020 Nat Commun; https://pmc.ncbi.nlm.nih.gov/articles/PMC7381618/). Animals: no human figure found | measured |
-| tubes of the sarcoplasmic reticulum | `SR: 0.06` | about 0.05 um | reference |
+| tubes of the sarcoplasmic reticulum | `SR: 0.06` | 0.03 um (frog sartorius, longitudinal tubules); 30-60 nm (tubular SR/ER, review); 98% of free-SR tubule profiles 70 nm or less (mouse EDL) (Peachey 1965, J Cell Biol 25:209 (PMC2106683); Al-Qusairi and Laporte 2011, Skelet Muscle (PMC3156648); Boncompagni et al. 2010, Aging Cell (PMC2980556), Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC2106683/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3156648/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC2980556/) | measured |
 | nucleus: length and width | `NUCLEUS: [10, 3]` | myonuclear length 11-25 um, elongated, lying just under the sarcolemma; over 100 myonuclei per mm of human fibre (Van der Meer et al., review Is the myonuclear domain size fixed (MMU e-space); https://e-space.mmu.ac.uk/595925/2/nucleardomainreview.pdf). Weak: seen in a search-result snippet; species of the 11-25 um range not stated (the review's own measurements are rat). Width 3 was not found | measured |
 | mitochondrion | `MITO: [1.0, 0.5]` | intermyofibrillar mitochondria cross-sectional size 0.27 +/- 0.20 um2; mainly in the I band on each side of the Z line (J Appl Physiol 2013, Mitochondrial morphology, topology and membrane interactions in skeletal muscle (PMC3544498); https://pmc.ncbi.nlm.nih.gov/articles/PMC3544498/). Animal: mouse soleus. Paired position beside the Z line is confirmed by human and mouse EM figure legends (snippets) | measured |
 | capillary | `CAP: 6` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, 20.1 Structure and Function of Blood Vessels; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
@@ -241,7 +241,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | myofibril diameter | `FIBRIL: 1.2` | myofibrils 1-2 um in diameter (vertebrate striated muscle, skeletal or cardiac) (Al-Khayat 2013, Glob Cardiol Sci Pract (PMC3963759); https://pmc.ncbi.nlm.nih.gov/articles/PMC3963759/) | measured |
 | mitochondrion: width and length | `MITO: [1.0, 1.9]` | 0.5-1 um by 1-2 um, in rows between the myofibrils (PMC4295200) | measured |
 | T tubule diameter | `TT: 0.32` | 317 +- 24 nm in human ventricle (PMC6251183) | measured |
-| tubule of the sarcoplasmic reticulum | `SR: 0.05` | 0.02-0.06 um | reference |
+| tubule of the sarcoplasmic reticulum | `SR: 0.05` | SR tubules about 40 nm in diameter (rat ventricle); lumen of connecting SR tubules about 30 nm (rabbit ventricle) (Kong et al. 2013, PLoS Comput Biol (PMC3585382), citing Ogata and Yamasaki 1990, Anat Rec 228:277; Brochet et al. 2005, PNAS (PMC548797); https://pmc.ncbi.nlm.nih.gov/articles/PMC3585382/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC548797/). Animal data only (rat, rabbit); no human value found | measured |
 | Z line thickness | `Z: 0.12` | slow and cardiac muscle Z-discs ~100-140 nm wide (fast muscle ~30-50 nm) (Luther 2009, J Muscle Res Cell Motil (PMC2799012); https://pmc.ncbi.nlm.nih.gov/articles/PMC2799012/) | measured |
 | nucleus, length and width | `NUCLEUS: [14, 5]` | nuclei of human cardiac myocytes: average length 15-16 um, width approximately 4-5 um (Zach et al. 2016, PLoS One (PMC4978441); https://pmc.ncbi.nlm.nih.gov/articles/PMC4978441/) | measured |
 | capillary, outer diameter | `CAP: 6` | blood capillary diameter 6.2 +/- 1.9 (newborn), 6.2 +/- 1.6 (children), 6.5 +/- 1.5 um (adults), human atrial myocardium (Popescu et al. 2015, J Cell Mol Med (PMC4288347), Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC4288347/). The usual-value remark about one capillary per myocyte was not checked | measured |
@@ -268,7 +268,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | cilia: length and width | `CILIA: [6, 0.25]` | ~200 to 300 cilia per cell, each 0.2 to 0.3 um in diameter, 6 to 7 um long in the upper airways (about 4 um in smaller airways) (Tilley et al. 2015, Annu Rev Physiol (PMC4465242); https://pmc.ncbi.nlm.nih.gov/articles/PMC4465242) | measured |
 | how many times too thick the cilia are drawn | `CILIA_DRAWN: 2` |  | choice |
 | one goblet cell among this many cells | `GOBLET_IN: 6` | goblet cells 9% of surface epithelium in human trachea (0-2% in distal airways); adult airways up to 25% goblet cells, 50-70% ciliated (Meyerholz and Reznikov 2022, Vet Pathol (PMC11441722), Table 1; Schamberger et al. 2015, Sci Rep (PMC4313097); https://pmc.ncbi.nlm.nih.gov/articles/PMC11441722/) | measured |
-| layers under the lining: loose tissue, smooth muscle, cartilage plate | `LAMINA: 60, MUSCLE: 60, CART: 260` |  | reference |
+| layers under the lining: loose tissue, cartilage plate | `LAMINA: 60, CART: 260` | no human measurement found | reference |
+| the smooth muscle layer | `MUSCLE: 40` | median 36 um (24-42) in 69 people without asthma, airways of all sizes together (James et al. 2009, Eur Respir J; https://pubmed.ncbi.nlm.nih.gov/19282340/) | measured |
 | capillary, and an acinus of the gland | `CAP: 8, ACINUS: 40` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
 ## Alveoli
@@ -328,9 +329,10 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 |---|---|---|---|
 | metres of the scene per micrometre: 250 times life size | `U: 2.5e-4` |  | choice |
 | follicle and its germinal centre, across | `FOLLICLE: 220, GERMINAL: 115` | mean follicle diameter 214-224 +/- 45 um (Milicevic et al. 2010, Pathol Oncol Res); the germinal centre is drawn in proportion | measured |
-| the sheath of T cells round the central arteriole, across; the arteriole | `SHEATH: 280, ARTERIOLE: 50` | 100-300 um; 30-60 um | reference |
+| the sheath of T cells round the central arteriole, across | `SHEATH: 280` | 100-300 um; no measurement found in any species (and one study reports that in humans the sheath is not continuous) | reference |
+| the central arteriole | `ARTERIOLE: 50` | 54 um in the golden hamster; 80-100 um in the rat; no human figure found (Hasan et al. 2023, Open Vet J; https://pmc.ncbi.nlm.nih.gov/articles/PMC10072836/) | measured |
 | marginal zone, thickness | `MARGINAL: 80` | about 100 um | reference |
-| venous sinusoid, across | `SINUS: 40` | 20-40 um (to 100) | reference |
+| venous sinusoid, across | `SINUS: 20` | 12-20 um in humans, from scanning electron microscopy of dried tissue, so if anything an underestimate (Dao, MacDonald and Asaro 2021, Biomech Model Mechanobiol, from Fujita 1974; https://pmc.ncbi.nlm.nih.gov/articles/PMC8609975/) | measured |
 | macrophage | `MACROPHAGE: 20` | human alveolar macrophages 21.2 +/- 0.3 um in diameter (n=10) (BioNumbers 103565, from Krombach et al. 1997; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103565) | measured |
 | capsule | `CAPSULE: 110` | mean capsular thickness 107.71 +/- 8.70, 125.71 +/- 31.29 and 136.39 +/- 6.49 um in three age groups (cadaver study of the human splenic capsule indexed at BVS (sea-167456); https://pesquisa.bvsalud.org/gim/resource/en/sea-167456). Human cadavers; a second study in the same snippet gave 84.6, 117.9 and 132.2 um | measured |
 
@@ -339,8 +341,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 280 times life size | `U: 2.8e-4` |  | choice |
-| the lobule: across and tall | `LOBULE: [1700, 1400]` | 0.5-2 mm | reference |
-| depth of the cortex | `CORTEX: 330` |  | reference |
+| the lobule: across and tall | `LOBULE: [1700, 1400]` | lobule area about 3.0-3.2 x 10^6 um2 (group means; individual cases about 1.2-4.3 x 10^6), i.e. about 2.0 mm across as a circle (1.2-2.3 mm); medullary region about 1.05-1.3 mm across (human infants) (Moreira-Filho et al. 2018, Sci Rep 8:13169 (PMC6120939), Supplementary Figure S4 c and b; https://pmc.ncbi.nlm.nih.gov/articles/PMC6120939/ ; https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-018-31583-3/MediaObjects/41598_2018_31583_MOESM1_ESM.pdf) | measured |
+| depth of the cortex | `CORTEX: 330` | mean cortical thickness about 300-350 um in each of four groups; individual cases about 140-430 um (human infants) (Moreira-Filho et al. 2018, Sci Rep 8:13169 (PMC6120939), Supplementary Figure S4 a; https://pmc.ncbi.nlm.nih.gov/articles/PMC6120939/ ; https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-018-31583-3/MediaObjects/41598_2018_31583_MOESM1_ESM.pdf) | measured |
 | thymic (Hassall's) corpuscle | `HASSALL: 90` | Hassall corpuscles vary in size from 25 to 200 um in diameter (Bergman, Afifi and Heidger, Atlas of Microscopic Anatomy, Plate 9.169 (anatomyatlases.org); https://anatomyatlases.org/MicroscopicAnatomy/Section09/Plate09169.shtml) | measured |
 | thymocyte; epithelial reticular cell; macrophage | `THYMOCYTE: 8, EPITHELIAL: 18, MACROPHAGE: 18` | largest cortical lymphocytes about 9 um; human alveolar macrophages 21.2 +/- 0.3 um (Bergman, Afifi and Heidger, Atlas of Microscopic Anatomy, Plate 9.169; BioNumbers 103565 (Krombach 1997); https://anatomyatlases.org/MicroscopicAnatomy/Section09/Plate09169.shtml). MACROPHAGE 18 um is at the edge of 15% below the 21.2 um alveolar macrophage figure (snippet only, not thymic). EPITHELIAL 18 um not covered: no size for epithelial reticular cells found | measured |
 | how many times too large the cells are drawn | `CELL_DRAWN: 2` |  | choice |
@@ -383,7 +385,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 |---|---|---|---|
 | metres of the scene per micrometre: 800 times life size | `U: 8e-4` |  | choice |
 | a crypt: depth, and one every | `CRYPT: [460, 95]` | colon: crypt depth 433 um, crypt diameter 74 um (Dutton et al. 2018, Trends Biotechnol, Table 1 Characteristics of the normal human intestinal epithelium (PMC6571163); https://pmc.ncbi.nlm.nih.gov/articles/PMC6571163/) | measured |
-| cells, across: absorptive cell, goblet cell, stem cell | `CELL: 10, GOBLET: 13, STEM: 9` | about 10, 12 and 9 um | reference |
+| cells, across: absorptive cell, stem cell | `CELL: 10, STEM: 9` | about 10 and 9 um | reference |
+| goblet cell, across | `GOBLET: 13` | 13 um wide (and 25 long), in cells grown from human colon stem cells (Villegas-Novoa et al. 2026, ACS Biomater Sci Eng; https://pmc.ncbi.nlm.nih.gov/articles/PMC13169368/) | measured |
 | capillary; muscle layer under the crypts | `CAP: 8, MUSCLE: 40` | mean vessel diameter in normal colorectal mucosa 8.5 +/- 0.9 um (confocal endomicroscopy); 7.6 +/- 1.5 um by CD34 immunohistochemistry (cited) (Cartana et al. 2012, PLoS One (PMC3532115); https://pmc.ncbi.nlm.nih.gov/articles/PMC3532115/). MUSCLE (40): no human muscularis mucosae thickness found; a search snippet gave rabbit values only (about 7.5 um in caecum to 115 um in rectum, PMC6656812) | measured |
 | the inner layer of mucus, which bacteria do not enter | `MUCUS: 200` | 200-300 um thick in the human colon; about 50 um in the mouse (Pelaseyed et al. 2014, Immunol Rev; https://pmc.ncbi.nlm.nih.gov/articles/PMC4281373/) | measured |
 | a bacterium: length | `BACTERIUM: 2` | E. coli: diameter of about 1 um, length of about 2 um (Milo & Phillips, Cell Biology by the Numbers: How big is an E. coli cell; https://book.bionumbers.org/how-big-is-an-e-coli-cell-and-what-is-its-mass/). BioNumbers database itself was unreachable; search snippets from it gave 1.78 +/- 0.54 um (SEM) and 2.85 +/- 0.66 um (phase contrast) for length | measured |

@@ -16,7 +16,7 @@ const O = {
   IHC: [34, 10] as [number, number],
   /** outer hair cell. measured: human outer hair cells 25 um at the base (20 kHz place) to 70 um at the apex; diameter constant at 7 um (Pujol et al., Journey into the World of Hearing (cochlea.eu): Outer hair cells; https://www.cochlea.eu/en/hair-cells/outer-hair-cells-ohcs) */
   OHC: [30, 7] as [number, number],
-  /** tallest stereocilia. reference: about 3-5 um, taller towards the apex of the cochlea */
+  /** tallest stereocilia. measured: longest row of stereocilia 4-7 um on inner hair cells, 3-6 um on outer hair cells (human) (Miyoshi et al. 2022, Hum Genet (PMC11351816), citing Wright 1984, Hear Res 13:89-98; https://pmc.ncbi.nlm.nih.gov/articles/PMC11351816/) */
   CILIA: 5,
   /** hair cells along the cochlea: one every. measured: 3000-3500 inner hair cells in a human cochlea; basilar membrane about 34-35 mm long (about one inner hair cell per 10 um) (Pujol et al., Journey into the World of Hearing (cochlea.eu): Inner hair cells; https://www.cochlea.eu/en/hair-cells/inner-hair-cells-ihcs). Cell count read on the page; membrane length from Britannica and Springer snippets */
   EVERY: 10,
@@ -58,7 +58,7 @@ function corti() {
     { id: 'micro-co-ohc', name: 'Outer hair cells', kind: `three rows · ${um(O.OHC[0])} long`, cls: 'organ', color: [0.3, 0.52, 0.72], geometry: fin(merge(ohc)), label: at(V(76 + 13, H - 14, 30 + O.OHC[1] / 2)),
       clue: 'Three rows of about 12,000 cells that are more amplifier than sensor: they shorten and lengthen with the sound, boosting the vibration for the single row beside them.',
       description: 'About 12,000 cylindrical cells in three rows, with the tips of their hair bundles fixed in the tectorial membrane. They change length as their voltage changes, in time with the sound, and so amplify the movement of the basilar membrane at the right place: this gives hearing its sensitivity and sharp tuning. They receive most of the fibres that come down from the brain.' },
-    { id: 'micro-co-cilia', name: 'Stereocilia (hair bundles)', kind: `up to ${um(O.CILIA)} tall`, cls: 'nerve', color: [0.85, 0.75, 0.3], geometry: fin(merge(cilia)), label: at(V(72, H + O.CILIA * 0.7, 30 + 2.4)),
+    { id: 'micro-co-cilia', name: 'Stereocilia (hair bundles)', kind: `about ${um(O.CILIA)} tall`, cls: 'nerve', color: [0.85, 0.75, 0.3], geometry: fin(merge(cilia)), label: at(V(72, H + O.CILIA * 0.7, 30 + 2.4)),
       clue: 'Rows of stiff rods on top of each sensory cell, in steps of height and tied tip to tip. Bending them pulls ion channels open: sound becomes an electrical signal here.',
       description: 'Stiff, actin-filled projections in rows of rising height, joined by fine tip links. When the basilar membrane moves, it shears against the tectorial membrane and the bundle bends: towards the tallest row the tip links pull channels open (depolarization), the other way they close. Mechanical to electrical: transduction.' },
     { id: 'micro-co-tectorial', name: 'Tectorial membrane', kind: 'gel flap over the hair cells', cls: 'fascia', color: [0.45, 0.6, 0.62], geometry: fin(tect), label: at(V(20, 80, F)),

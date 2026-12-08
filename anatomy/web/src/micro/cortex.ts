@@ -16,7 +16,7 @@ const X = {
   STELLATE: 9,
   /** astrocyte body and the reach of its processes. measured: a human protoplasmic astrocyte spans 143 +/- 6 um, its longest process 98 um; in rodents 56 um (Oberheim et al. 2009, J Neurosci; https://pmc.ncbi.nlm.nih.gov/articles/PMC2819812/). The cell body, about 10 um, was not found in a source */
   ASTRO: [10, 70] as [number, number],
-  /** oligodendrocyte; microglial cell. reference: about 8 um; 6 um (the figures found are for rodent and monkey) */
+  /** oligodendrocyte; microglial cell. measured: oligodendrocyte soma radius median 4.1 um (Q1-Q3 3.4-5.0), i.e. about 8 um across (mouse/rat, n=58); human ramified microglia cell body 5.9 x 6.9 um (min/max Feret), area 30.8 um2 (Aird-Rossiter et al. 2025, Decoding Gray Matter (arXiv 2501.02100v4; Commun Biol), Table 2; Torres-Platas et al. 2014, J Neuroinflammation 11:12, Table 1; https://arxiv.org/html/2501.02100v4 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3906907/) */
   OLIGO: 8, MICRO: 6,
   /** capillary. measured: human cortex capillaries mean diameter 5.91 um (SD 1.30) and 6.56 um (SD 1.27) in two blocks; 7.38 um entorhinal cortex in another study (Cassot et al. 2006, Microcirculation 13:1-18 (Table 3); Mozumder et al. 2019, Neuroimage Clin (PMC6514265) citing Bouras 2006; http://www.zib.de/userpage/prohaska/2005/docs/Cassot_et_al_Microcirculation2006.pdf) */
   CAP: 7,

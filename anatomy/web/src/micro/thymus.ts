@@ -8,9 +8,9 @@ import { blob, rng, merge, V, tube, stick, loop, plate, ico, weld, type MicroPar
 const T = {
   /** metres of the scene per micrometre: 280 times life size */
   U: 2.8e-4,
-  /** the lobule: across and tall. reference: 0.5-2 mm */
+  /** the lobule: across and tall. measured: lobule area about 3.0-3.2 x 10^6 um2 (group means; individual cases about 1.2-4.3 x 10^6), i.e. about 2.0 mm across as a circle (1.2-2.3 mm); medullary region about 1.05-1.3 mm across (human infants) (Moreira-Filho et al. 2018, Sci Rep 8:13169 (PMC6120939), Supplementary Figure S4 c and b; https://pmc.ncbi.nlm.nih.gov/articles/PMC6120939/ ; https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-018-31583-3/MediaObjects/41598_2018_31583_MOESM1_ESM.pdf) */
   LOBULE: [1700, 1400] as [number, number],
-  /** depth of the cortex. reference */
+  /** depth of the cortex. measured: mean cortical thickness about 300-350 um in each of four groups; individual cases about 140-430 um (human infants) (Moreira-Filho et al. 2018, Sci Rep 8:13169 (PMC6120939), Supplementary Figure S4 a; https://pmc.ncbi.nlm.nih.gov/articles/PMC6120939/ ; https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-018-31583-3/MediaObjects/41598_2018_31583_MOESM1_ESM.pdf) */
   CORTEX: 330,
   /** thymic (Hassall's) corpuscle. measured: Hassall corpuscles vary in size from 25 to 200 um in diameter (Bergman, Afifi and Heidger, Atlas of Microscopic Anatomy, Plate 9.169 (anatomyatlases.org); https://anatomyatlases.org/MicroscopicAnatomy/Section09/Plate09169.shtml) */
   HASSALL: 90,

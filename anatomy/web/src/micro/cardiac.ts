@@ -21,7 +21,7 @@ const C = {
   MITO: [1.0, 1.9] as [number, number],
   /** T tubule diameter. measured: 317 +- 24 nm in human ventricle (PMC6251183) */
   TT: 0.32,
-  /** tubule of the sarcoplasmic reticulum. reference: 0.02-0.06 um */
+  /** tubule of the sarcoplasmic reticulum. measured: SR tubules about 40 nm in diameter (rat ventricle); lumen of connecting SR tubules about 30 nm (rabbit ventricle) (Kong et al. 2013, PLoS Comput Biol (PMC3585382), citing Ogata and Yamasaki 1990, Anat Rec 228:277; Brochet et al. 2005, PNAS (PMC548797); https://pmc.ncbi.nlm.nih.gov/articles/PMC3585382/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC548797/). Animal data only (rat, rabbit); no human value found */
   SR: 0.05,
   /** Z line thickness. measured: slow and cardiac muscle Z-discs ~100-140 nm wide (fast muscle ~30-50 nm) (Luther 2009, J Muscle Res Cell Motil (PMC2799012); https://pmc.ncbi.nlm.nih.gov/articles/PMC2799012/) */
   Z: 0.12,
