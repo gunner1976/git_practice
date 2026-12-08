@@ -36,6 +36,31 @@
    "what": "human cytochrome c",
    "method": "X-ray, 1.65 A",
    "used_in": "atp"
+  },
+  "7SSX": {
+   "what": "human voltage-gated potassium channel Kv1.3 (tetramer, K+ in the filter)",
+   "method": "cryo-EM",
+   "used_in": "membrane"
+  },
+  "7E20": {
+   "what": "human Na+/K+-ATPase (alpha-1, beta-1, gamma) with K+ bound",
+   "method": "cryo-EM, 2.7 A",
+   "used_in": "membrane"
+  },
+  "9IJE": {
+   "what": "human beta-3 adrenergic receptor with epinephrine, coupled to Gs (G protein chains bovine and rat; nanobody N and scFv D left out)",
+   "method": "cryo-EM, 2.34 A",
+   "used_in": "membrane"
+  },
+  "7UZ3": {
+   "what": "human band 3 with glycophorin A, bound cholesterol and the first sugars, from native red cell membranes",
+   "method": "cryo-EM, 2.35 A",
+   "used_in": "membrane"
+  },
+  "9QEW": {
+   "what": "filament of human cytoplasmic beta-actin, five subunits",
+   "method": "cryo-EM, 2.18 A",
+   "used_in": "membrane"
   }
  }
 }

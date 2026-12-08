@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (292 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (295 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (3 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (103)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (104)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -35,8 +35,12 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | concentrations in mmol per litre: outside and inside | `NA: [145, 12], K: [4, 140]` | Na+ 145 mM outside, 12 mM inside; K+ 4 mM outside, 155 mM inside (OpenStax Biology 2e, Table 35.1 Ion Concentration Inside and Outside Neurons; https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate). K inside is 155 in OpenStax against 140 in the model (10% apart; 140 is the figure in other texts, seen as snippets) | measured |
 | ionic radii | `ION: [0.1, 0.14]` | K+ 1.33 A, Na+ 0.95 A (Pauling-type radii); alternatively K+ 138 pm, Na+ 102 pm (Stony Brook Neurotext: Ion Channel Permeation and Selectivity; MIT OCW 5.111 lecture notes; https://neurotext.library.stonybrook.edu/C4/C4_3/C4_3.html). Seen in search-result snippets, pages not opened | measured |
 | how many times too large the ions are drawn | `ION_DRAWN: 2.5` |  | choice |
-| an actin filament, across | `ACTIN: 7` | actin microfilaments 5-7 nm (SynapseWeb (Harris lab, Univ. Texas): Relative sizes of cellular ultrastructural elements; https://synapseweb.clm.utexas.edu/8-how-small-it) | measured |
 | depth of fluid drawn on each side | `FLUID: 6` |  | choice |
+| where each real protein stands in the patch (x, z): a choice | `PLACE_DRAWN: { channel: [-15, -6], glyco: [-7, 7], pump: [5, -7], receptor: [15, 6] } as Record<string, [number, number]>` |  | choice |
+| where each protein crosses the membrane: circles (x, z, radius) from its own middle that are left free of lipid | `HOLES: { channel: [[1.95, 1.11, 3.05], [1.15, -1.97, 3.03], [-1.93, -1.18, 3.03], [-1.13, 1.91, 3.04]], glyco: [[-5.89, 0.31, 0.91], [-2.7, 0.18, 2.59], [5.89, -0.3, 0.9], [2.7, -0.18, 2.59]], pump: [[0.51, -0.05, 2.28], [1.19, 2.35, 2.18], [1.49, -2.27, 0.59]], receptor: [[-0.35, -0.08, 1.82]] } as Record<string, [number, number, number][]>` | from the atoms within 1.6 nm of the mid-plane (our measurement of the coordinates of PDB 7SSX, 7UZ3, 7E20 and 9IJE) | measured |
+| how far each protein reaches above and below the middle of the membrane, and how wide it is there | `REACH: { channel: [2.6, -7.8, 3.2, 5.0], glyco: [3.8, -3.4, 5.6, 6.3], pump: [6.7, -9.9, 3.5, 5.1], receptor: [2.9, -8.2, 1.7, 5.3] } as Record<string, [number, number, number, number]>` | (our measurement of the coordinates of PDB 7SSX, 7UZ3, 7E20 and 9IJE) | measured |
+| the actin filament: rise from one subunit to the next, turn between them (degrees), and width | `ACTIN_HELIX: [2.75, 166.6, 7.8]` | 2.75 nm, 166.6 degrees and 7.8 nm across its atoms in human beta-actin (our measurement of the coordinates of PDB 9QEW; https://www.rcsb.org/structure/9QEW) | measured |
+| a cholesterol molecule, end to end | `CHOLESTEROL_LONG: 1.6` | 1.6 nm, as bound to band 3 in a human red cell membrane (our measurement of the coordinates of PDB 7UZ3; https://www.rcsb.org/structure/7UZ3) | measured |
 
 ## Glycolysis and the citric acid cycle
 
