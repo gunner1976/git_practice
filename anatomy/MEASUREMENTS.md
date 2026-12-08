@@ -4,11 +4,11 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (277 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (285 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (3 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (92)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (102)
 
-Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, pathway and electron transport chain scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
+Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
 ## Cell
 
@@ -64,6 +64,39 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | cytochrome c | `CYTC: 3` | 2.5 by 2.5 by 3.7 nm; "diameter of 3.4 nm" (BioNumbers BNID 108067 (Beveridge & Graham 1991 Microbiol Rev); Althoff et al. 2011 EMBO J (PMC3243592); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108067 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3243592/) | measured |
 | ATP synthase: its head, and its whole height | `SYNTHASE: [10, 20]` | "10 nm in diameter and 20 nm in height" (F0F1, E. coli); F1 about 130 A high including the central stalk plus membrane F0 about 60 A (BioNumbers BNID 111322 (Borsch et al., citing Boyer 1997 and Yoshida 2001); Carnegie Mellon Biochemistry I structure page (1E79/1C17); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111322 ; https://www.andrew.cmu.edu/course/03-231/ProtStruc/1e79-1c17Bb.htm). Seen in search snippets only: "10-nm F1 head" (Paramecium mitochondrial cryo-EM) and rat liver F1 120 x 120 x 74 A | measured |
 | protons drawn. At pH 7 this volume would hold less than one free proton: they are drawn to show the direction of flow | `PROTONS_DRAWN: 60` |  | choice |
+
+## Burning fat: beta-oxidation
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per nanometre: 60 million times life size | `U: 0.06` |  | choice |
+| a carbon-carbon single bond | `BOND: 0.154` | 154 pm (0.154 nm); ethane 153.5 pm (Wikipedia, Bond length; Wikipedia, Carbon–carbon bond; https://en.wikipedia.org/wiki/Bond_length) | measured |
+| the angle between bonds at a carbon with four single bonds | `ANGLE: 109.5` | arccos(-1/3) = 109.4712...° ≈ 109.5° (Wikipedia, Tetrahedral molecular geometry; https://en.wikipedia.org/wiki/Tetrahedral_molecular_geometry) | measured |
+| carbons in the fatty acid drawn (palmitate) | `CARBONS: 16` | 16 (C16:0); most common saturated fatty acid in animals; 21-30% of human depot fat (Wikipedia, Palmitic acid; https://en.wikipedia.org/wiki/Palmitic_acid) | measured |
+| the ball each carbon atom is drawn as (smaller than the atom, so that the bonds can be seen) | `ATOM_DRAWN: 0.06` |  | choice |
+| the lump coenzyme A, and carnitine, are drawn as: markers, not their shapes | `COA_DRAWN: 0.17` |  | choice |
+
+## Amino acids and the urea cycle
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per nanometre: 60 million times life size | `U: 0.06` |  | choice |
+| a carbon-carbon single bond; carbon-nitrogen bonds are drawn at the same length | `BOND: 0.154` | 154 pm (0.154 nm); ethane 153.5 pm (Wikipedia, Bond length; Wikipedia, Carbon–carbon bond; https://en.wikipedia.org/wiki/Bond_length) | measured |
+| the angle between bonds at a carbon with four single bonds | `ANGLE: 109.5` | arccos(-1/3) = 109.4712...° ≈ 109.5° (Wikipedia, Tetrahedral molecular geometry; https://en.wikipedia.org/wiki/Tetrahedral_molecular_geometry) | measured |
+| the ball each atom is drawn as (smaller than the atom, so that the bonds can be seen) | `ATOM_DRAWN: 0.06` |  | choice |
+| the lump a side chain (R), and a phosphate group, are drawn as | `GROUP_DRAWN: 0.12` |  | choice |
+| the radius of the ring the cycle is laid out on: a diagram, not a distance in the cell | `RING_DRAWN: 1.3` |  | choice |
+
+## Nucleotides: the bases and ATP
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per nanometre: 100 million times life size | `U: 0.1` |  | choice |
+| a bond in the ring of a base | `RING: 0.137` | 0.134-0.140 nm (C-N in pyridine rings 0.1337 and 0.1352; benzene C-C 0.139-0.140) (Wikipedia, Carbon–nitrogen bond; Benzene; Bond length; https://en.wikipedia.org/wiki/Carbon%E2%80%93nitrogen_bond) | measured |
+| a hydrogen bond between paired bases, from one heavy atom to the other | `HBOND: 0.29` | 0.281 and 0.290 nm (N-H...O 2.810 Å, N...H-N 2.898 Å), in a pair of molecules that mimics adenine with thymine, not in DNA itself (Base pair analogs in the gas phase, Proc Natl Acad Sci USA 2003 (abstract, PMC283493); https://pmc.ncbi.nlm.nih.gov/articles/PMC283493) | measured |
+| a bond in the sugar ring | `SUGAR: 0.15` | C-C 0.1535-0.154 nm; C-O 0.143 nm (mean of 3 C-C and 2 C-O in the ring 0.149) (Wikipedia, Carbon–carbon bond; Bond length; Carbon–oxygen bond; https://en.wikipedia.org/wiki/Carbon%E2%80%93oxygen_bond) | measured |
+| the ball each atom is drawn as (smaller than the atom, so that the bonds can be seen) | `ATOM_DRAWN: 0.05` |  | choice |
+| the ball each phosphate group (one phosphorus and four oxygens) is drawn as, and the spacing of the three | `PHOSPHATE_DRAWN: 0.1` |  | choice |
 
 ## DNA and nucleosomes
 

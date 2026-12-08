@@ -8,11 +8,11 @@ import { blob, merge, V, stick, type MicroPart, type MicroScene } from './kit.ts
 const D = {
   /** metres of the scene per nanometre: 100 million times life size */
   U: 0.1,
-  /** a bond in the ring of a base. reference: 0.133-0.140 nm (aromatic carbon-carbon and carbon-nitrogen bonds; benzene 0.140) */
+  /** a bond in the ring of a base. measured: 0.134-0.140 nm (C-N in pyridine rings 0.1337 and 0.1352; benzene C-C 0.139-0.140) (Wikipedia, Carbon–nitrogen bond; Benzene; Bond length; https://en.wikipedia.org/wiki/Carbon%E2%80%93nitrogen_bond) */
   RING: 0.137,
-  /** a hydrogen bond between paired bases, from one heavy atom to the other. reference: 0.28-0.30 nm */
+  /** a hydrogen bond between paired bases, from one heavy atom to the other. measured: 0.281 and 0.290 nm (N-H...O 2.810 Å, N...H-N 2.898 Å), in a pair of molecules that mimics adenine with thymine, not in DNA itself (Base pair analogs in the gas phase, Proc Natl Acad Sci USA 2003 (abstract, PMC283493); https://pmc.ncbi.nlm.nih.gov/articles/PMC283493) */
   HBOND: 0.29,
-  /** a bond in the sugar ring. reference: carbon-carbon 0.153 nm, carbon-oxygen 0.143 nm; drawn at one length */
+  /** a bond in the sugar ring. measured: C-C 0.1535-0.154 nm; C-O 0.143 nm (mean of 3 C-C and 2 C-O in the ring 0.149) (Wikipedia, Carbon–carbon bond; Bond length; Carbon–oxygen bond; https://en.wikipedia.org/wiki/Carbon%E2%80%93oxygen_bond) */
   SUGAR: 0.15,
   /** the ball each atom is drawn as (smaller than the atom, so that the bonds can be seen) */
   ATOM_DRAWN: 0.05,

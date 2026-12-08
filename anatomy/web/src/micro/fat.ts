@@ -13,7 +13,7 @@ const B = {
   BOND: 0.154,
   /** the angle between bonds at a carbon with four single bonds. measured: arccos(-1/3) = 109.4712...° ≈ 109.5° (Wikipedia, Tetrahedral molecular geometry; https://en.wikipedia.org/wiki/Tetrahedral_molecular_geometry) */
   ANGLE: 109.5,
-  /** carbons in the fatty acid drawn (palmitate). reference: 16, the commonest saturated fatty acid of the body */
+  /** carbons in the fatty acid drawn (palmitate). measured: 16 (C16:0); most common saturated fatty acid in animals; 21-30% of human depot fat (Wikipedia, Palmitic acid; https://en.wikipedia.org/wiki/Palmitic_acid) */
   CARBONS: 16,
   /** the ball each carbon atom is drawn as (smaller than the atom, so that the bonds can be seen) */
   ATOM_DRAWN: 0.06,
@@ -72,7 +72,7 @@ function fat() {
       description: `Each round makes one FADH2 and one NADH: ${rounds} of each from palmitate. With the ${N / 2} acetyl-CoA (about 10 ATP each), that is about ${(N / 2) * 10} + ${rounds * 2.5} + ${rounds * 1.5} = ${(N / 2) * 10 + rounds * 4} ATP, less 2 for activation: about ${(N / 2) * 10 + rounds * 4 - 2} ATP from one palmitate, against about 30 from one glucose.` },
     { id: 'micro-fa-beta', name: 'Beta-oxidation', kind: 'four steps a round, in the mitochondrial matrix', cls: 'organ', color: [0.45, 0.45, 0.5], geometry: fin(merge(track)), label: at(-1.75, y0 - 0.6, 0.016),
       clue: 'The repeated cycle of four reactions in the matrix that shortens the chain by two carbons each time, cutting between the second and third carbon.',
-      description: 'A repeating set of four reactions in the mitochondrial matrix: oxidation (making FADH2), addition of water, a second oxidation (making NADH), and cleavage by coenzyme A (thiolysis), which removes two carbons as acetyl-CoA. The cut is between the alpha and beta carbons, hence the name. It needs oxygen, since the carriers must be re-oxidized by the electron transport chain. Glucagon and adrenaline favour it; insulin favours making fat instead.' },
+      description: 'A repeating set of four reactions in the mitochondrial matrix: oxidation (making FADH2), addition of water, a second oxidation (making NADH), and cleavage by coenzyme A (thiolysis), which removes two carbons as acetyl-CoA. The beta carbon is the one oxidized, hence the name; the cut is between the alpha and beta carbons. It needs oxygen, since the carriers must be re-oxidized by the electron transport chain. Glucagon and adrenaline favour it; insulin favours making fat instead.' },
     { id: 'micro-fa-ketone', name: 'Ketone bodies', kind: 'four, four and three carbons', cls: 'organ', color: [0.25, 0.45, 0.6], geometry: fin(ket), label: at(-0.2, ky + 0.05),
       clue: 'Small water-soluble fuels the liver makes from two-carbon pieces when they pile up, in fasting or untreated diabetes. The brain learns to burn them; one of them can be smelled on the breath.',
       description: 'Acetoacetate, beta-hydroxybutyrate and acetone. In prolonged fasting, or in untreated type 1 diabetes, the liver burns so much fat, and uses so much oxaloacetate for making glucose, that acetyl-CoA cannot all enter the citric acid cycle; the liver turns it into ketone bodies. They are water-soluble fuels for the heart, muscle and, after some days of fasting, the brain, which spares muscle protein. The liver cannot use them itself. Acetone is breathed out. In excess they acidify the blood: ketoacidosis.' },
@@ -80,7 +80,7 @@ function fat() {
   const facts = [
     `Scale: ${(U * 1e9 / 1e6).toFixed(0)} million times life size for each molecule: a carbon-carbon bond is ${B.BOND} nm, so a chain of ${N} carbons is about ${((N - 1) * B.BOND * Math.sin((B.ANGLE / 2) * Math.PI / 180)).toFixed(1)} nm long. Where the molecules are set, and the arrows, are a diagram, read from the top down.`,
     'Simplified: only the carbon atoms are drawn, not the oxygens and hydrogens; coenzyme A, carnitine and the electron carriers are plain tokens.',
-    'Fat is burned only with oxygen and only in mitochondria; its carbons cannot be made into glucose (except glycerol). Making fat is not this run backwards: it happens in the cytosol, from acetyl-CoA, two carbons at a time, using NADPH.',
+    'Fat is burned only with oxygen and only in mitochondria; its carbons cannot be made into glucose (except glycerol, and the last three carbons of an odd-numbered chain). Making fat is not this run backwards: it happens in the cytosol, from acetyl-CoA, two carbons at a time, using NADPH.',
   ];
   return { parts, facts };
 }
