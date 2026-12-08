@@ -1,0 +1,126 @@
+import * as THREE from 'three';
+import { along, rod, blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+
+/**
+ * A skeletal muscle fibre. In micrometres, then enlarged by one factor. "measured": checked against the source named;
+ * "reference": the usual value of histology texts.
+ */
+const M = {
+  /** metres of the scene per micrometre: 3000 times life size */
+  U: 3e-3,
+  /** fibre diameter. reference: 10-100 um; a slender one is drawn so that every myofibril in it can be */
+  FIBRE: 24,
+  /** myofibril diameter. reference: 1-2 um */
+  FIBRIL: 1.2,
+  /** sarcomere at rest, and its A band (the length of the thick filaments). measured: thick filaments 1.65 um (PMC5034364); sarcomere 2.0-2.5 um is the usual range */
+  SL: 2.5, A: 1.65,
+  /** T tubule and the tubes of the sarcoplasmic reticulum. reference: about 0.1 um and 0.05 um; in skeletal muscle the T tubules lie where A and I bands meet, two to a sarcomere */
+  TT: 0.12, SR: 0.06,
+  /** nucleus: length and width. reference: about 10 by 3 um, many to a fibre, under the membrane */
+  NUCLEUS: [10, 3] as [number, number],
+  /** mitochondrion. reference: about 1 by 0.5 um, in pairs beside the Z lines */
+  MITO: [1.0, 0.5] as [number, number],
+  /** capillary. reference: 5-8 um */
+  CAP: 6,
+};
+
+function muscle() {
+  const { U, SL } = M, rand = rng(13), R = M.FIBRE / 2, L = 20 * SL, X0 = -L / 2;
+  const P = M.FIBRIL, RF = P / 2 - 0.04;
+  // the fibre's membrane, on the far side, underneath and on top: the near side is opened
+  const shell = along(new THREE.CylinderGeometry(R, R, L, 40, 12, true, Math.PI * 0.36, Math.PI * 1.14), 0, 0, 0);
+  // the myofibrils, close-packed; in the middle third of the length the near half of them is taken out
+  const W0 = -L / 6, W1 = L / 6, sites: { y: number; z: number }[] = [];
+  for (let r = -12; r <= 12; r++) for (let i = -12; i <= 12; i++) { const y = (i + 0.5 * (r & 1)) * P, z = r * P * 0.866; if (Math.hypot(y, z) <= R - 0.9) sites.push({ y, z }); }
+  const zAt: number[] = []; for (let x = X0 + SL / 2; x < X0 + L - 0.1; x += SL) zAt.push(x);
+  const fibrils: THREE.BufferGeometry[] = [], zl: THREE.BufferGeometry[] = [], ab: THREE.BufferGeometry[] = [];
+  const ring = rod(RF + 0.035, 0.1, 0, 0, 0, 6, true), band = rod(RF + 0.02, M.A, 0, 0, 0, 6, true);
+  const cut = (s: { y: number; z: number }) => s.z > -0.3;
+  for (const s of sites) {
+    const spans: [number, number][] = cut(s) ? [[X0, W0], [W1, X0 + L]] : [[X0, X0 + L]];
+    for (const [a, b] of spans) fibrils.push(rod(RF, b - a, (a + b) / 2, s.y, s.z, 6));
+    for (const x of zAt) {
+      if (spans.some(([a, b]) => x - 0.1 > a && x + 0.1 < b)) zl.push(ring.clone().translate(x, s.y, s.z));
+      const m = x + SL / 2;
+      if (m < X0 + L && spans.some(([a, b]) => m - M.A / 2 > a && m + M.A / 2 < b)) ab.push(band.clone().translate(m, s.y, s.z));
+    }
+  }
+  // triads on the fibrils at the face of the cut: a T tubule at each junction of A and I band, the sarcoplasmic reticulum between
+  const tt: THREE.BufferGeometry[] = [], sr: THREE.BufferGeometry[] = [], face = sites.filter((s) => !cut(s) && s.z > -0.3 - P * 0.95);
+  const loopT = new THREE.TorusGeometry(RF + 0.1, M.TT / 2, 5, 14).rotateY(Math.PI / 2), loopS = new THREE.TorusGeometry(RF + 0.1, M.SR * 1.4, 5, 14).rotateY(Math.PI / 2);
+  const ttAt = V(0, 0, 0), srAt = V(0, 0, 0);
+  for (const s of face) for (const x of zAt) {
+    const m = x + SL / 2; if (m - SL / 2 < W0 || m + SL / 2 > W1) continue;
+    for (const sgn of [-1, 1]) {
+      const j = m + sgn * M.A / 2;                                       // where the A band ends
+      tt.push(loopT.clone().translate(j, s.y, s.z));
+      sr.push(loopS.clone().translate(j - sgn * 0.16, s.y, s.z), loopS.clone().translate(j + sgn * 0.16, s.y, s.z));   // terminal cisternae either side: a triad
+      if (Math.abs(s.y - 2.4) < P * 0.6 && !ttAt.lengthSq()) { ttAt.set(j, s.y, s.z + RF + 0.1); srAt.set(m, s.y, s.z + RF + 0.1); }
+    }
+    for (let k = 0; k < 6; k++) { const t = k * Math.PI / 3 + 0.3; sr.push(rod(M.SR / 2, M.A - 0.5, m, s.y + Math.cos(t) * (RF + 0.1), s.z + Math.sin(t) * (RF + 0.1), 4, true)); }
+  }
+  // tubules from the membrane to the triads, on top, where the opening shows them
+  for (const x of zAt) for (const sgn of [-1, 1]) { const j = x + SL / 2 + sgn * M.A / 2; if (j > W0 && j < W1) tt.push(stick(V(j, R * 0.99, 0.3), V(j, R * 0.45, 0.3), M.TT / 2, 5)); }
+  // nuclei under the membrane, mitochondria beside the Z lines
+  const nuclei = [[-L * 0.3, 2.2], [L * 0.05, 3.6], [L * 0.33, 2.9], [-L * 0.05, 4.9]].map(([x, t]) => blob(M.NUCLEUS[0] / 2, M.NUCLEUS[1] / 2, M.NUCLEUS[1] * 0.75, x, Math.cos(t) * (R - 1.4), Math.sin(t) * (R - 1.4), 14).rotateX(0));
+  const mito: THREE.BufferGeometry[] = [], pill = along(new THREE.CapsuleGeometry(M.MITO[1] / 2, M.MITO[0] - M.MITO[1], 1, 5), 0, 0, 0).rotateZ(Math.PI / 2);
+  for (const s of face) for (const x of zAt) if (x > W0 && x < W1 && rand() < 0.8) for (const sgn of [-1, 1]) mito.push(pill.clone().translate(x + sgn * 0.32, s.y + (rand() - 0.5) * 0.3, s.z + RF + 0.3));
+  for (let k = 0; k < 60; k++) { const t = rand() * Math.PI * 2, x = X0 + 1 + rand() * (L - 2); if (Math.sin(t) > -0.3 * 0 && Math.cos(t) < 0.8) mito.push(pill.clone().rotateX(rand() * 3).translate(x, Math.cos(t) * (R - 0.45), Math.sin(t) * (R - 0.45))); }
+  // the motor end plate: an axon's end, in a shallow trough on top of the fibre towards one end
+  const ex = L * 0.3, plate: THREE.BufferGeometry[] = [], axon = tube([V(ex - 14, R + 22, -10), V(ex - 6, R + 10, -5), V(ex, R + 2.5, -2)], 1.6, 10, 5);
+  for (let k = 0; k < 5; k++) { const a = -0.9 + k * 0.45; plate.push(tube([V(ex, R + 2.2, -2), V(ex + Math.cos(a) * 4, R * Math.cos(0.12 + 0.05 * k) + 0.9, -2 + Math.sin(a) * 4 - 1), V(ex + Math.cos(a) * 8, Math.sqrt(R * R - (Math.sin(a) * 7 - 3) ** 2) + 0.7, Math.sin(a) * 7 - 3)], 0.9, 7, 4), blob(1.5, 0.8, 1.5, ex + Math.cos(a) * 8, Math.sqrt(R * R - (Math.sin(a) * 7 - 3) ** 2) + 0.5, Math.sin(a) * 7 - 3, 8)); }
+  const myelin = tube([V(ex - 30, R + 46, -20), V(ex - 14, R + 22, -10)], 2.6, 10, 3);
+  // a capillary alongside
+  const cap = tube([V(X0, -R - 1.6 - M.CAP / 2, 4), V(X0 + L * 0.3, -R - 1.2 - M.CAP / 2, 5.5), V(X0 + L * 0.7, -R - 1.8 - M.CAP / 2, 4.5), V(X0 + L, -R - 1.4 - M.CAP / 2, 6)], M.CAP / 2, 12, 6);
+
+  const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
+  const um = (v: number) => `${v} µm`;
+  const front = sites.filter((s) => cut(s)).sort((a, b) => b.z - a.z || b.y - a.y)[0];
+  const parts: MicroPart[] = [
+    { id: 'micro-sk-fibre', name: 'Muscle fibre (sarcolemma)', kind: `one cell · ${um(M.FIBRE)} across here, 10–100 µm in life`, cls: 'muscle', color: [0.5, 0.2, 0.18], geometry: fin(shell), open: true, label: at(V(X0 + L * 0.12, R * 0.82, -R * 0.55)),
+      clue: 'One cell, as long as the whole organ it is part of, with many nuclei. Its membrane carries the action potential that the nerve starts at the end plate.',
+      description: 'A skeletal muscle fibre is one cell: formed by the fusion of many, it has many nuclei and can be centimetres long (a short piece is drawn, opened). Its membrane, the sarcolemma, carries an action potential from the motor end plate along the fibre and down the T tubules. Skeletal muscle is striated and voluntary, and each fibre contracts only when its motor neuron fires.' },
+    { id: 'micro-sk-fibril', name: 'Myofibril', kind: `${um(M.FIBRIL)} across`, cls: 'muscle', color: [0.6, 0.2, 0.17], geometry: fin(merge(fibrils)), label: at(V(X0 + L * 0.1, front.y, front.z + RF)),
+      clue: 'A rod of contractile protein running the whole length of the cell, a chain of identical units end to end. The cell is packed with hundreds of these.',
+      description: 'A rod of contractile proteins as long as the fibre: a chain of sarcomeres end to end. This fibre holds about three hundred; a thick one holds thousands. Because the sarcomeres of neighbouring myofibrils are in register, the whole fibre is striped. See the Sarcomere scene for the filaments inside one.' },
+    { id: 'micro-sk-z', name: 'Z line', kind: `every ${um(SL)}`, cls: 'tendon', color: [0.16, 0.05, 0.06], geometry: fin(merge(zl)), label: at(V(zAt[2], front.y, front.z + RF + 0.04)),
+      clue: 'The boundary between one contractile unit and the next. The thin filaments are anchored to it, and these boundaries move closer together when the muscle shortens.',
+      description: 'The boundary of a sarcomere, in the middle of the pale I band; the thin filaments are anchored to it. A sarcomere runs from one Z line to the next. In contraction the Z lines are pulled closer together.' },
+    { id: 'micro-sk-a', name: 'A band', kind: `${um(M.A)} long`, cls: 'muscle', color: [0.32, 0.07, 0.07], geometry: fin(merge(ab)), label: at(V(zAt[4] + SL / 2, front.y, front.z + RF + 0.03)),
+      clue: 'The dark band: the full length of the thick filaments. It is the one band that does not change length when the muscle contracts.',
+      description: 'The dark band of the striation: the stretch that holds the thick (myosin) filaments, overlapped at each end by thin filaments. It keeps its length in contraction, because the filaments slide and do not shorten. The pale stretch between two A bands is the I band (thin filaments only), which shortens, as does the H zone in the middle of the A band.' },
+    { id: 'micro-sk-tt', name: 'T tubules', kind: `${um(M.TT)} across`, cls: 'heart', color: [0.9, 0.62, 0.45], geometry: fin(merge(tt)), label: at(ttAt),
+      clue: 'Tubes of the surface membrane that run into the cell, two to each contractile unit, so that the impulse reaches every part of the cell at once.',
+      description: 'Tubes of the sarcolemma running in across the fibre, carrying the action potential deep inside. In skeletal muscle there are two to each sarcomere, where the A band meets the I band. Each runs between two swollen ends of the sarcoplasmic reticulum: the three together are a triad. A voltage sensor in the T tubule (the DHP receptor) is mechanically linked to the calcium release channel (the ryanodine receptor) of the reticulum: depolarization opens it directly.' },
+    { id: 'micro-sk-sr', name: 'Sarcoplasmic reticulum', kind: `tubes ${um(M.SR)} across`, cls: 'organ', color: [0.3, 0.5, 0.8], geometry: fin(merge(sr)), label: at(srAt),
+      clue: 'A sleeve of membrane round each myofibril that stores calcium, lets it out when the impulse arrives, and pumps it back to end the contraction.',
+      description: 'A network of membrane tubes around each myofibril (drawn on one row), swollen where it meets the T tubules. It stores calcium. Released calcium binds troponin and contraction begins; an ATP-driven pump (SERCA) takes it back and the muscle relaxes. Relaxation as well as contraction therefore needs ATP.' },
+    { id: 'micro-sk-nucleus', name: 'Nuclei', kind: `about ${M.NUCLEUS[0]} by ${um(M.NUCLEUS[1])}`, cls: 'vein', color: [0.34, 0.26, 0.6], geometry: fin(merge(nuclei)), label: at(V(L * 0.05, Math.cos(3.6) * (R - 1.4), Math.sin(3.6) * (R - 1.4) + M.NUCLEUS[1] * 0.7)),
+      clue: 'There are many of these in the one cell, and they lie at its edge, just under the membrane, out of the way of the contractile rods.',
+      description: 'A skeletal muscle fibre has many nuclei, flattened against the inside of its membrane. (Cardiac muscle cells have one or two, in the middle; smooth muscle cells one.) The fibre cannot divide; it is repaired and enlarged by satellite cells that lie on its surface and fuse with it.' },
+    { id: 'micro-sk-mito', name: 'Mitochondria', kind: `about ${M.MITO[0]} by ${um(M.MITO[1])}`, cls: 'liver', color: [0.8, 0.45, 0.16], geometry: fin(merge(mito)), label: at(V(zAt[9] + 0.32, face[Math.floor(face.length / 2)].y, face[Math.floor(face.length / 2)].z + RF + 0.5)),
+      clue: 'They make ATP with oxygen. Fibres built for endurance have many, with much myoglobin, and are red; fibres built for brief power have few and are pale.',
+      description: 'In pairs beside the Z lines and in a layer under the membrane. Slow, oxidative (type I, red) fibres have many, with much myoglobin and a rich blood supply, and resist fatigue; fast, glycolytic (type II, white) fibres have few, rely on glycolysis and tire quickly.' },
+    { id: 'micro-sk-endplate', name: 'Motor end plate', kind: 'neuromuscular junction', cls: 'artery', color: [0.75, 0.3, 0.5], geometry: fin(merge(plate)), label: at(V(ex + 6, R + 1.6, -1)),
+      clue: 'Where the nerve meets the muscle cell. Acetylcholine released here opens channels in the cell\'s membrane, and every impulse in the nerve gives one in the muscle.',
+      description: 'The synapse between a motor neuron and the fibre: the neuromuscular junction. The terminal releases acetylcholine, which opens nicotinic receptors (ligand-gated cation channels) in the membrane beneath; the end plate depolarizes far past threshold, so one nerve impulse always gives one muscle impulse. Acetylcholinesterase in the cleft ends it. Curare blocks the receptors; in myasthenia gravis antibodies destroy them.' },
+    { id: 'micro-sk-axon', name: 'Motor axon', kind: 'nerve fibre', cls: 'fascia', color: [0.62, 0.6, 0.5], geometry: fin(merge([axon, myelin])), label: at(V(ex - 14, R + 22, -10 + 2.6)),
+      clue: 'The fibre of the nerve cell that drives this muscle cell. It loses its wrapping just before it ends.',
+      description: 'A branch of the axon of a motor neuron, myelinated until just before it ends. One motor neuron and all the muscle fibres its branches reach are a motor unit; they contract together. Force is graded by recruiting more units and by firing them faster (summation, up to tetanus).' },
+    { id: 'micro-sk-cap', name: 'Capillary', kind: `${um(M.CAP)} across`, cls: 'artery', color: [0.7, 0.1, 0.08], geometry: fin(cap), label: at(V(X0 + L * 0.3, -R - 1.2, 5.5 + M.CAP / 2)),
+      clue: 'The smallest blood vessel, running alongside. Oxygen and glucose leave it here; carbon dioxide, lactate and heat are carried away.',
+      description: 'Capillaries run alongside every fibre, in the thin connective tissue between fibres (endomysium). A red blood cell, 7 to 8 micrometres across, just fits.' },
+  ];
+  const facts = [
+    `Scale: ${Math.round(U * 1e6).toLocaleString()} times life size in every direction. The fibre drawn is a slender one, ${M.FIBRE} µm across, so that all of its ${sites.length} myofibrils can be drawn; a thick fibre is four times as wide and holds thousands. A sarcomere is ${SL} µm, its A band ${M.A} µm.`,
+    'Simplified: the reticulum and triads are drawn on one row of myofibrils (every myofibril has them); T tubules run straight; the end plate has no junctional folds; myofibrils are round rods in a regular array.',
+  ];
+  return { parts, facts };
+}
+
+export const scene: MicroScene = {
+  key: 'muscle', title: 'Skeletal muscle fibre', view: [0.6, 0.5, 1], study: ['muscular'], first: 'Muscle fibre (sarcolemma)', build: muscle,
+  names: ["Muscle fibre (sarcolemma)", "Myofibril", "Z line", "A band", "T tubules", "Sarcoplasmic reticulum", "Nuclei", "Mitochondria", "Motor end plate", "Motor axon", "Capillary"],
+  of: (o) => o.system === 'muscular' && o.tissue === 'muscle',
+  blurb: 'A short piece of one skeletal muscle fibre, opened: its myofibrils with their bands, the triads, its nuclei at the edge, and the nerve ending that drives it.',
+};

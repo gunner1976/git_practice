@@ -1,0 +1,106 @@
+import * as THREE from 'three';
+import { blob, rng, merge, V, tube, type MicroPart, type MicroScene } from './kit.ts';
+
+/**
+ * The end of the airway: a respiratory bronchiole and an alveolar sac. In micrometres, then enlarged by one factor.
+ * "reference": the usual value of histology texts (see the README for which were checked against a source).
+ */
+const A = {
+  /** metres of the scene per micrometre: 300 times life size */
+  U: 3e-4,
+  /** an alveolus, across. reference: about 200 um */
+  ALVEOLUS: 200,
+  /** respiratory bronchiole, across. reference: 0.3-0.5 mm */
+  BRONCHIOLE: 400,
+  /** capillary. reference: 5-8 um, hardly wider than a red blood cell */
+  CAP: 8,
+  /** type II cell, and a macrophage. reference: about 10 um and 20 um */
+  TYPE2: 10, MACROPHAGE: 20,
+  /** arteriole and venule beside the bronchiole. reference: about 100 um */
+  VESSEL: 90,
+  /** the barrier between air and blood (not drawn: thinner than a line at this scale). reference: about 0.5 um */
+  BARRIER: 0.5,
+};
+
+function alveolus() {
+  const { U } = A, rand = rng(31), R = A.ALVEOLUS / 2, BR = A.BRONCHIOLE / 2;
+  // the bronchiole comes in from the left and narrows into the duct; the alveoli open off the duct all round and at its end
+  const bronch = new THREE.LatheGeometry([new THREE.Vector2(BR, 0), new THREE.Vector2(BR, 620), new THREE.Vector2(150, 780), new THREE.Vector2(135, 860)], 28).rotateZ(-Math.PI / 2).translate(-1000, 0, 0);
+  const muscle: THREE.BufferGeometry[] = [];
+  for (let k = 0; k < 7; k++) { const pts: THREE.Vector3[] = []; for (let j = 0; j <= 20; j++) { const t = (j / 20) * Math.PI * 2 + k; pts.push(V(-960 + k * 85 + (j / 20) * 60, Math.cos(t) * (BR + 5), Math.sin(t) * (BR + 5))); } muscle.push(tube(pts, 9, 6, 2)); }
+  // alveoli: centres on rings round the duct, and a few closing its end
+  const centres: THREE.Vector3[] = [];
+  for (let ring = 0; ring < 3; ring++) for (let k = 0; k < 6; k++) { const t = (k / 6) * Math.PI * 2 + ring * 0.5; centres.push(V(-60 + ring * 175, Math.cos(t) * 215, Math.sin(t) * 215)); }
+  for (let k = 0; k < 4; k++) { const t = (k / 4) * Math.PI * 2 + 0.4; centres.push(V(470, Math.cos(t) * 105, Math.sin(t) * 105)); }
+  const axisPoint = (c: THREE.Vector3) => V(Math.min(c.x, 330), 0, 0);
+  const walls: THREE.BufferGeometry[] = [], rings: THREE.BufferGeometry[] = [], caps: THREE.BufferGeometry[] = [], type2: THREE.BufferGeometry[] = [], mac: THREE.BufferGeometry[] = [];
+  const up = V(0, 1, 0);
+  let openAt = V(0, 0, 0), type2At = V(0, 0, 0), macAt = V(0, 0, 0);
+  centres.forEach((c, i) => {
+    const toAxis = axisPoint(c).sub(c).normalize(), q = new THREE.Quaternion().setFromUnitVectors(up, toAxis);
+    // a ball with a mouth towards the duct; the nearest one to the viewer is cut in half to show its inside
+    const opened = i === 1;
+    const g = new THREE.SphereGeometry(R, 24, 16, opened ? Math.PI * 1.0 : 0, opened ? Math.PI * 1.0 : Math.PI * 2, 0.62, Math.PI - 0.62).applyQuaternion(q).translate(c.x, c.y, c.z);
+    walls.push(g);
+    rings.push(new THREE.TorusGeometry(R * Math.sin(0.62), 3, 6, 24).rotateX(Math.PI / 2).translate(0, R * Math.cos(0.62), 0).applyQuaternion(q).translate(c.x, c.y, c.z));
+    // capillaries: a net of arcs over the ball
+    for (let k = 0; k < 9; k++) {
+      const n = V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize(), u = V(rand() - 0.5, rand() - 0.5, rand() - 0.5).cross(n).normalize(), w = n.clone().cross(u), tilt = 0.25 + rand() * 0.5, pts: THREE.Vector3[] = [];
+      const a0 = rand() * 6.28, span = 2.2 + rand() * 2.4;
+      for (let j = 0; j <= 14; j++) { const t = a0 + (j / 14) * span, p = u.clone().multiplyScalar(Math.cos(t) * Math.cos(tilt)).addScaledVector(w, Math.sin(t) * Math.cos(tilt)).addScaledVector(n, Math.sin(tilt)).multiplyScalar(R + 4.5); if (p.clone().normalize().dot(toAxis) < 0.72) pts.push(p.add(c)); }
+      if (pts.length > 3) caps.push(tube(pts, A.CAP / 2, 5, 2));
+    }
+    // type II cells in the wall, bulging inward
+    for (let k = 0; k < 3; k++) { const d = V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize(); if (d.dot(toAxis) > 0.6) continue; const p = c.clone().addScaledVector(d, R - 3); type2.push(blob(A.TYPE2 / 2, A.TYPE2 / 2, A.TYPE2 / 2, p.x, p.y, p.z, 8)); if (opened && d.z < 0) type2At = p; }
+    if (opened || i % 5 === 0) { const d = V(rand() - 0.5, -0.6, rand() - 0.5).normalize(), p = c.clone().addScaledVector(d, R - 14); mac.push(blob(A.MACROPHAGE / 2, A.MACROPHAGE * 0.36, A.MACROPHAGE / 2, p.x, p.y, p.z, 10)); if (opened) macAt = p; }
+    if (opened) openAt = c.clone();
+  });
+  if (!type2At.lengthSq()) { type2At = openAt.clone().add(V(0, R - 3, -20)); type2.push(blob(5, 5, 5, type2At.x, type2At.y, type2At.z, 8)); }
+  // the blood: an arteriole in with the bronchiole (oxygen-poor), a venule out (oxygen-rich), each joined to the net
+  const art = tube([V(-1000, BR + 70, 40), V(-500, BR + 60, 60), V(-150, 300, 120), V(60, 330, 150)], A.VESSEL / 2, 12, 5);
+  const ven = tube([V(520, -260, 120), V(200, -360, 160), V(-300, -BR - 90, 90), V(-1000, -BR - 110, 60)], A.VESSEL / 2, 12, 5);
+  const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0.05, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U + 0.05, v.y * U + lift, v.z * U);
+  const um = (v: number) => `${v} µm`;
+  const parts: MicroPart[] = [
+    { id: 'micro-al-bronchiole', name: 'Respiratory bronchiole', kind: `airway · ${A.BRONCHIOLE / 1000} mm across`, cls: 'mucosa', color: [0.72, 0.42, 0.4], geometry: fin(bronch), open: true, label: at(V(-760, BR * 0.7, BR * 0.7)),
+      clue: 'The last and narrowest of the tubes that only carry air. It has no cartilage to hold it open, only a wall of smooth muscle.',
+      description: 'The last of the conducting airways: about twenty branchings down from the trachea. A bronchiole has no cartilage and no glands; its wall is smooth muscle, so its width is set by that muscle. The air in the airways down to here takes no part in gas exchange: the anatomical dead space, about 150 mL.' },
+    { id: 'micro-al-muscle', name: 'Smooth muscle', kind: 'spiral bands', cls: 'muscle', color: [0.55, 0.2, 0.22], geometry: fin(merge(muscle)), label: at(V(-780, 0, BR + 9)),
+      clue: 'Bands round the airway that narrow it when they contract. Sympathetic nerves and epinephrine relax them; in asthma they tighten.',
+      description: 'Bands of smooth muscle spiralling round the bronchiole. Contracting, they narrow it and raise the resistance to airflow (resistance varies with the fourth power of the radius). Parasympathetic nerves (acetylcholine) constrict; epinephrine acting on beta-2 receptors dilates, which is how an asthma inhaler works.' },
+    { id: 'micro-al-alveoli', name: 'Alveoli', kind: `each ${um(A.ALVEOLUS)} across`, cls: 'lung', color: [0.78, 0.5, 0.5], geometry: fin(merge(walls)), open: true, label: at(centres[8].clone().add(V(0, 0, R))),
+      clue: 'The air sacs where gas exchange happens: hundreds of millions of them, with a wall one flat cell thick and a total surface about the size of half a tennis court.',
+      description: 'The air sacs, where gas is exchanged: about 480 million in the two lungs, with a surface of some 70 square metres. Oxygen diffuses from the air into the blood and carbon dioxide the other way, each down its own gradient of partial pressure. The wall is a single layer of very flat type I cells; between the air and the blood there is only that cell, a fused basement membrane and the capillary wall, half a micrometre in all (too thin to draw here). One alveolus is drawn cut open.' },
+    { id: 'micro-al-capillary', name: 'Pulmonary capillaries', kind: `${um(A.CAP)} across`, cls: 'artery', color: [0.7, 0.12, 0.1], geometry: fin(merge(caps)), label: at(centres[2].clone().add(V(0, 0, R + 5))),
+      clue: 'A net of the narrowest vessels wrapped over each air sac, so dense that the blood flows round the sac almost as a sheet. A red cell spends under a second here and is fully loaded in a third of that.',
+      description: 'A dense net of capillaries over every alveolus: the blood flows round the air sac almost as a sheet. A red blood cell spends about three quarters of a second here at rest and is loaded with oxygen in a third of that, which leaves a reserve for exercise. Carbon dioxide leaves the blood at the same time: bicarbonate is turned back into CO2 by carbonic anhydrase in the red cells.' },
+    { id: 'micro-al-type2', name: 'Type II cells', kind: `${um(A.TYPE2)} across`, cls: 'gland', color: [0.9, 0.7, 0.25], geometry: fin(merge(type2)), label: at(type2At),
+      clue: 'Rounded, cuboidal ones set in the wall of the air sac that secrete surfactant, the detergent that keeps the sacs from collapsing.',
+      description: 'Cuboidal cells set into the alveolar wall that make surfactant: a mixture of lipids and proteins that lowers the surface tension of the fluid lining the alveolus. Without it small alveoli would collapse into large ones and the lung would be far stiffer; premature babies, who do not make it yet, struggle to breathe. Type II cells also divide to replace the type I cells.' },
+    { id: 'micro-al-macrophage', name: 'Alveolar macrophage', kind: `${um(A.MACROPHAGE)} across`, cls: 'vein', color: [0.5, 0.45, 0.75], geometry: fin(merge(mac)), label: at(macAt),
+      clue: 'A wandering cell in the air sac that engulfs dust and microbes that got past the airways\' mucus.',
+      description: 'A phagocyte that wanders over the alveolar surface and engulfs dust, bacteria and debris that got past the mucus and cilia of the airways: part of innate immunity. (Also called a dust cell.)' },
+    { id: 'micro-al-elastic', name: 'Elastic fibres', kind: 'at the mouths of the alveoli', cls: 'ligament', color: [0.85, 0.82, 0.6], geometry: fin(merge(rings)), label: at(centres[13].clone().add(V(-R * 0.6, 0, R * 0.55))),
+      clue: 'Stretched when the lung fills, they pull back when the muscles relax: the reason quiet breathing out needs no muscle.',
+      description: 'Elastic fibres run through the walls of the alveoli and ring their mouths. Breathing in stretches them (the diaphragm and external intercostals do the work); when those relax the fibres recoil and air is pushed out, so quiet expiration is passive. In emphysema they are destroyed: the lung loses its recoil and the walls between alveoli break down.' },
+    { id: 'micro-al-arteriole', name: 'Pulmonary arteriole', kind: `${um(A.VESSEL)} across · oxygen-poor blood`, cls: 'vein', color: [0.25, 0.3, 0.7], geometry: fin(art), label: at(V(-500, BR + 60, 60 + A.VESSEL / 2)),
+      clue: 'It travels with the airway and brings blood from the right side of the heart: blood that is low in oxygen, though it is in an artery.',
+      description: 'A branch of the pulmonary artery, travelling with the airway. It carries oxygen-poor blood from the right ventricle (it is an artery because it leaves the heart). Unlike systemic arterioles it constricts where oxygen is low, sending blood away from poorly ventilated alveoli so that ventilation and perfusion stay matched.' },
+    { id: 'micro-al-venule', name: 'Pulmonary venule', kind: `${um(A.VESSEL)} across · oxygen-rich blood`, cls: 'artery', color: [0.8, 0.15, 0.12], geometry: fin(ven), label: at(V(-300, -BR - 90, 90 + A.VESSEL / 2)),
+      clue: 'It collects the blood that has passed over the air sacs and starts it on its way to the left side of the heart: blood rich in oxygen, though it is in a vein.',
+      description: 'A tributary of the pulmonary veins. It carries the freshly oxygenated blood away, towards the left atrium.' },
+  ];
+  const facts = [
+    `Scale: ${Math.round(U * 1e6)} times life size in every direction. An alveolus is ${A.ALVEOLUS} µm across, the bronchiole ${A.BRONCHIOLE / 1000} mm, a capillary ${A.CAP} µm.`,
+    `Not drawn because it is too thin at this scale: the barrier between air and blood, about ${A.BARRIER} µm (here a seventh of a millimetre).`,
+    'Simplified: the alveoli are plain balls (real ones are pressed into polyhedra and share their walls); the capillary net is far denser in life; one sac of twenty-two alveoli stands for some 480 million.',
+  ];
+  return { parts, facts };
+}
+
+export const scene: MicroScene = {
+  key: 'alveolus', title: 'Alveoli', view: [0.25, 0.3, 1], organ: ['Lungs and airway'], study: ['respiratory'], build: alveolus,
+  names: ["Respiratory bronchiole", "Smooth muscle", "Alveoli", "Pulmonary capillaries", "Type II cells", "Alveolar macrophage", "Elastic fibres", "Pulmonary arteriole", "Pulmonary venule"],
+  of: (o) => o.system === 'respiratory' && o.tissue === 'lung',
+  blurb: 'The end of the airway: a respiratory bronchiole opening into a sac of alveoli, each wrapped in capillaries.',
+};

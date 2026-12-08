@@ -381,7 +381,7 @@ function frameMeshes(meshes: OrganMesh[], view: View = FRONT, pad = 1.15, ms = 5
   if (pad < 0) {
     const around = focus ? boxOf(focus.meshes) : shownBox();
     const size = box.getSize(new THREE.Vector3()).length(), all = around.isEmpty() ? size : around.getSize(new THREE.Vector3()).length();
-    box.expandByScalar(Math.max(size * 0.35, all * 0.1));
+    box.expandByScalar(focus && microOf(focus.meshes.values().next().value) ? size * 0.7 : Math.max(size * 0.35, all * 0.1));   // (a microscopic scene spans a thousandfold in size: there, move right in)
     if (!around.isEmpty()) box.intersect(around.clone().expandByScalar(size * 0.05)).union(boxOf(meshes));   // never wider than the scene itself
     return frame(box, view, 1.05, ms);
   }

@@ -44,16 +44,16 @@ export interface MicroScene {
 /** a shape made along y, laid along x */
 export const along = (g: THREE.BufferGeometry, x: number, y: number, z: number) => g.rotateZ(-Math.PI / 2).translate(x, y, z);
 export const rod = (r: number, len: number, x: number, y: number, z: number, seg = 8, open = false) => along(new THREE.CylinderGeometry(r, r, len, seg, 1, open), x, y, z);
-export const blob = (rx: number, ry: number, rz: number, x: number, y: number, z: number, seg = 16) => new THREE.SphereGeometry(1, seg, Math.max(6, Math.round(seg * 0.62))).scale(rx, ry, rz).translate(x, y, z);
+export const blob = (rx: number, ry: number, rz: number, x: number, y: number, z: number, seg = 16): THREE.BufferGeometry => new THREE.SphereGeometry(1, seg, Math.max(6, Math.round(seg * 0.62))).scale(rx, ry, rz).translate(x, y, z);
 export function rng(seed: number) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 export const merge = (l: THREE.BufferGeometry[]) => mergeGeometries(l.map((g) => g.deleteAttribute('uv')))!;
 export const V = (x: number, y: number, z = 0) => new THREE.Vector3(x, y, z);
 /** a tube through points */
-export const tube = (pts: THREE.Vector3[], r: number, radial = 8, per = 3) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), Math.max(4, pts.length * per), r, radial, false);
+export const tube = (pts: THREE.Vector3[], r: number, radial = 8, per = 3): THREE.BufferGeometry => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), Math.max(4, pts.length * per), r, radial, false);
 /** the length of a path */
 export const run = (pts: THREE.Vector3[]) => pts.reduce((a, q, k) => (k ? a + q.distanceTo(pts[k - 1]) : 0), 0);
 /** a straight tube from a to b (open-ended unless `caps`) */
-export function stick(a: THREE.Vector3, b: THREE.Vector3, r: number, seg = 8, caps = false, r2 = r) {
+export function stick(a: THREE.Vector3, b: THREE.Vector3, r: number, seg = 8, caps = false, r2 = r): THREE.BufferGeometry {
   const g = new THREE.CylinderGeometry(r2, r, a.distanceTo(b), seg, 1, !caps);
   return g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize())).translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
 }
