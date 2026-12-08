@@ -4,8 +4,8 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (222 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done in one pass by automated searches; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks, not checked against a source (44 sizes)
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (236 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done in one pass by automated searches; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **reference**: the usual value of textbooks, not checked against a source (32 sizes)
 - **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (80)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere and cell membrane are in nanometres; the lymph node and spinal cord in millimetres).
@@ -43,11 +43,13 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per nanometre: 6 million times life size | `U: 0.006` |  | choice |
-| thickness of the membrane | `MEMBRANE: 6` | about 5-7 nm, three quarters of it protein | reference |
-| complex I: length of its arm in the membrane, and height of its arm in the matrix | `CI: [18, 14]` | about 18 nm and 14 nm | reference |
-| complexes II, III (a pair) and IV: height | `CII: 11, CIII: 15, CIV: 9` | about 11 nm, 15 nm and 9 nm | reference |
-| cytochrome c | `CYTC: 3` | about 3 nm | reference |
-| ATP synthase: its head, and its whole height | `SYNTHASE: [10, 20]` | about 10 nm, and 20 nm | reference |
+| thickness of the membrane | `MEMBRANE: 6` | typical mitochondrial membrane ~6-8 nm thick (EM); lipid bilayer of the inner membrane 3.6 +/- 0.07 nm head group to head group (cryo-ET, mouse cells), 3.4 nm in yeast; protein 60-70% by mass (other texts ~75-80%) (Iovine et al. 2021 Trends Biochem Sci, "Mitochondrial Compartmentalization: Emerging Themes in Structure and Function" (PMC11008732); Medina et al. 2026 J Cell Biol, Surface Morphometrics (PMC12755900); https://pmc.ncbi.nlm.nih.gov/articles/PMC11008732/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC12755900/). Protein share: the JCB paper quotes 60-70% by mass (Krebs 1979); "about 75%" (Cooper, The Cell) and "80:20" (Wikipedia) were seen in search snippets only | measured |
+| complex I: length of its arm in the membrane, and height of its arm in the matrix | `CI: [18, 14]` | membrane arm 180 A long (Yarrowia mitochondrial complex I); ~220 A by electron microscopy; peripheral arm extends ~145 A above the membrane (140 A for the Thermus fragment); matrix arm "extends 15 nm out of the membrane" (bovine) (Drose et al. 2011 PLoS Biol (PMC3160329); Zickermann et al. 2009 review, Biochim Biophys Acta (PMC2699368); Althoff et al. 2011 EMBO J (PMC3243592); https://pmc.ncbi.nlm.nih.gov/articles/PMC3160329/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC2699368/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3243592/) | measured |
+| complex II: height | `CII: 11` | about 11 nm; no published height was found for the mitochondrial enzyme (bacterial ones are given as 10.5 and 12.5 nm) | reference |
+| complex III (a pair): height | `CIII: 15` | 15.1 nm, of which 4.1 in the intermembrane space, 3.5 in the membrane and 7.5 in the matrix (Crofts, bc1 complex summary, University of Illinois Biophysics 354; https://www-archiv.fdm.uni-hamburg.de/b-online/library/crofts/bioph354/bc-complex_summary.html) | measured |
+| complex IV: height | `CIV: 11` | 11 nm, 11-12 nm by two-dimensional crystals, bovine (Tihova et al. 1993, Biochem J; https://pmc.ncbi.nlm.nih.gov/articles/PMC1134204/) | measured |
+| cytochrome c | `CYTC: 3` | 2.5 by 2.5 by 3.7 nm; "diameter of 3.4 nm" (BioNumbers BNID 108067 (Beveridge & Graham 1991 Microbiol Rev); Althoff et al. 2011 EMBO J (PMC3243592); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108067 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3243592/) | measured |
+| ATP synthase: its head, and its whole height | `SYNTHASE: [10, 20]` | "10 nm in diameter and 20 nm in height" (F0F1, E. coli); F1 about 130 A high including the central stalk plus membrane F0 about 60 A (BioNumbers BNID 111322 (Borsch et al., citing Boyer 1997 and Yoshida 2001); Carnegie Mellon Biochemistry I structure page (1E79/1C17); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111322 ; https://www.andrew.cmu.edu/course/03-231/ProtStruc/1e79-1c17Bb.htm). Seen in search snippets only: "10-nm F1 head" (Paramecium mitochondrial cryo-EM) and rat liver F1 120 x 120 x 74 A | measured |
 | protons drawn. At pH 7 this volume would hold less than one free proton: they are drawn to show the direction of flow | `PROTONS_DRAWN: 60` |  | choice |
 
 ## DNA and nucleosomes
@@ -65,11 +67,11 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per nanometre: 14 million times life size | `U: 0.014` |  | choice |
-| distance from one amino acid to the next along a stretched chain | `RESIDUE: 0.38` | 0.38 nm between alpha carbons | reference |
-| alpha helix: residues in a turn, rise for each residue, radius | `HELIX: [3.6, 0.15, 0.23]` | 3.6, 0.15 nm (so 0.54 nm a turn), 0.23 nm | reference |
-| beta sheet: rise for each residue, and distance between neighbouring strands | `SHEET: [0.34, 0.48]` | 0.33-0.35 nm; 0.48 nm | reference |
-| one globin chain, folded | `GLOBIN: [4.5, 3.5, 2.5]` | about 4.5 by 3.5 by 2.5 nm (myoglobin) | reference |
-| haemoglobin, four chains | `HB: [6.5, 5.5, 5]` | about 6.5 by 5.5 by 5 nm | reference |
+| distance from one amino acid to the next along a stretched chain | `RESIDUE: 0.38` | mean distance between consecutive alpha carbons 3.80 A, standard deviation 0.05 A (trans peptides; cis about 2.9 A) (Huang et al. 2011 J Struct Funct Genomics, "Statistical Measures on Residue-Level Protein Structural Properties" (PMC3694722); https://pmc.ncbi.nlm.nih.gov/articles/PMC3694722/) | measured |
+| alpha helix: residues in a turn, rise for each residue, radius | `HELIX: [3.6, 0.15, 0.23]` | 3.6 residues a turn, rise 1.5 A a residue, pitch 5.4 A; radius 2.3 A (to the alpha carbons) (SWISS-MODEL course "Secondary structure and backbone conformation"; Wikipedia "Alpha helix" (fallback); PMC5453303 and PMC10620413 for the radius; https://swissmodel.expasy.org/course/text/chapter1.htm ; https://en.wikipedia.org/wiki/Alpha_helix ; https://pmc.ncbi.nlm.nih.gov/articles/PMC5453303/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC10620413/) | measured |
+| beta sheet: rise for each residue, and distance between neighbouring strands | `SHEET: [0.34, 0.48]` | 3.5 A between adjacent residues along a strand (7 A for the two-residue repeat); neighbouring hydrogen-bonded strands about 4.8 A apart ("roughly 5 A" in Wikipedia) (SWISS-MODEL course chapter 1; Gonzaga CHEM 440 "beta strands and beta sheets"; PMC13614187 (typical interstrand distance ~4.8 A); Wikipedia "Beta sheet" (fallback); https://swissmodel.expasy.org/course/text/chapter1.htm ; https://web02.gonzaga.edu/faculty/cronk/CHEM440pub/beta.html ; https://pmc.ncbi.nlm.nih.gov/articles/PMC13614187/ ; https://en.wikipedia.org/wiki/Beta_sheet). A Pearson tutorial giving 3.5 A antiparallel and about 3.2 A parallel was seen in a search snippet only | measured |
+| one globin chain, folded | `GLOBIN: [4.5, 3.5, 2.5]` | 45 x 35 x 25 A (sperm whale myoglobin); 4.5 x 3.5 x 2.5 nm (Urnes 1965 J Gen Physiol, "The Crystal-Solution Problem of Sperm Whale Myoglobin" (PMC2195474, citing Kendrew); PMC8831746; Berg, Biochemistry 8e section 2.4 (search snippet); https://pmc.ncbi.nlm.nih.gov/articles/PMC2195474/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC8831746/). The Berg textbook sentence ("overall dimensions are 45 x 35 x 25 A") was seen in a search snippet only; the publisher site and NCBI Bookshelf could not be fetched | measured |
+| haemoglobin, four chains | `HB: [6.5, 5.5, 5]` | 64 x 55 x 50 A ("Open junctions in the endothelium of the postcapillary venules of the diaphragm", J Cell Biol 1978 (PMC2110216), quoting the X-ray dimensions; https://pmc.ncbi.nlm.nih.gov/articles/PMC2110216/) | measured |
 | a haem group, across | `HAEM: 1` | about 1 nm | reference |
 
 ## Mitosis
@@ -545,9 +547,9 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per millimetre: 8 times life size | `U: 0.008` |  | choice |
-| crown to rump at about 4, 6 and 8 weeks after fertilization | `CRL: [5, 12, 30]` | 4-6 mm (Carnegie stage 13), 11-14 mm (stage 17), 27-31 mm (stage 23) | reference |
-| the yolk sac at four weeks | `YOLK: 4.5` | about 4-5 mm across | reference |
-| pairs of somites at four weeks | `SOMITES: 30` | about 30 at stage 13; 42-44 in all | reference |
+| crown to rump at about 4, 6 and 8 weeks after fertilization | `CRL: [5, 12, 30]` | stage 13: 28-32 days, 4-6 mm; stage 17: 42-44 days, 11-14 mm; stage 23: 56-60 days, 27-31 mm (UNSW Embryology (M. Hill), Carnegie stage 13, 17 and 23 pages and the Carnegie Stages table; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_13 ; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_17 ; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_23 ; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_Stages) | measured |
+| the yolk sac at four weeks | `YOLK: 3.6` | median 3.6 mm (3.0-4.5) by ultrasound 28 days after fertilization in pregnancies dated by IVF (Ouyang et al. 2020, BMC Pregnancy Childbirth; https://pmc.ncbi.nlm.nih.gov/articles/PMC7488996/) | measured |
+| pairs of somites at four weeks | `SOMITES: 30` | stage 13 (28-32 days): 30 somite pairs; stage 12: 21-29; on average 44 pairs eventually form (UNSW Embryology (M. Hill), Carnegie stage 13 page, Carnegie Stages table, Somitogenesis page; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_13 ; https://embryology.med.unsw.edu.au/embryology/index.php/Somitogenesis) | measured |
 
 ## Placenta: the villi
 

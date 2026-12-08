@@ -8,15 +8,19 @@ import { blob, rng, merge, V, stick, box, type MicroPart, type MicroScene } from
 const T = {
   /** metres of the scene per nanometre: 6 million times life size */
   U: 0.006,
-  /** thickness of the membrane. reference: about 5-7 nm, three quarters of it protein */
+  /** thickness of the membrane. measured: typical mitochondrial membrane ~6-8 nm thick (EM); lipid bilayer of the inner membrane 3.6 +/- 0.07 nm head group to head group (cryo-ET, mouse cells), 3.4 nm in yeast; protein 60-70% by mass (other texts ~75-80%) (Iovine et al. 2021 Trends Biochem Sci, "Mitochondrial Compartmentalization: Emerging Themes in Structure and Function" (PMC11008732); Medina et al. 2026 J Cell Biol, Surface Morphometrics (PMC12755900); https://pmc.ncbi.nlm.nih.gov/articles/PMC11008732/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC12755900/). Protein share: the JCB paper quotes 60-70% by mass (Krebs 1979); "about 75%" (Cooper, The Cell) and "80:20" (Wikipedia) were seen in search snippets only */
   MEMBRANE: 6,
-  /** complex I: length of its arm in the membrane, and height of its arm in the matrix. reference: about 18 nm and 14 nm */
+  /** complex I: length of its arm in the membrane, and height of its arm in the matrix. measured: membrane arm 180 A long (Yarrowia mitochondrial complex I); ~220 A by electron microscopy; peripheral arm extends ~145 A above the membrane (140 A for the Thermus fragment); matrix arm "extends 15 nm out of the membrane" (bovine) (Drose et al. 2011 PLoS Biol (PMC3160329); Zickermann et al. 2009 review, Biochim Biophys Acta (PMC2699368); Althoff et al. 2011 EMBO J (PMC3243592); https://pmc.ncbi.nlm.nih.gov/articles/PMC3160329/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC2699368/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3243592/) */
   CI: [18, 14] as [number, number],
-  /** complexes II, III (a pair) and IV: height. reference: about 11 nm, 15 nm and 9 nm */
-  CII: 11, CIII: 15, CIV: 9,
-  /** cytochrome c. reference: about 3 nm */
+  /** complex II: height. reference: about 11 nm; no published height was found for the mitochondrial enzyme (bacterial ones are given as 10.5 and 12.5 nm) */
+  CII: 11,
+  /** complex III (a pair): height. measured: 15.1 nm, of which 4.1 in the intermembrane space, 3.5 in the membrane and 7.5 in the matrix (Crofts, bc1 complex summary, University of Illinois Biophysics 354; https://www-archiv.fdm.uni-hamburg.de/b-online/library/crofts/bioph354/bc-complex_summary.html) */
+  CIII: 15,
+  /** complex IV: height. measured: 11 nm, 11-12 nm by two-dimensional crystals, bovine (Tihova et al. 1993, Biochem J; https://pmc.ncbi.nlm.nih.gov/articles/PMC1134204/) */
+  CIV: 11,
+  /** cytochrome c. measured: 2.5 by 2.5 by 3.7 nm; "diameter of 3.4 nm" (BioNumbers BNID 108067 (Beveridge & Graham 1991 Microbiol Rev); Althoff et al. 2011 EMBO J (PMC3243592); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108067 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3243592/) */
   CYTC: 3,
-  /** ATP synthase: its head, and its whole height. reference: about 10 nm, and 20 nm */
+  /** ATP synthase: its head, and its whole height. measured: "10 nm in diameter and 20 nm in height" (F0F1, E. coli); F1 about 130 A high including the central stalk plus membrane F0 about 60 A (BioNumbers BNID 111322 (Borsch et al., citing Boyer 1997 and Yoshida 2001); Carnegie Mellon Biochemistry I structure page (1E79/1C17); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111322 ; https://www.andrew.cmu.edu/course/03-231/ProtStruc/1e79-1c17Bb.htm). Seen in search snippets only: "10-nm F1 head" (Paramecium mitochondrial cryo-EM) and rat liver F1 120 x 120 x 74 A */
   SYNTHASE: [10, 20] as [number, number],
   /** protons drawn. At pH 7 this volume would hold less than one free proton: they are drawn to show the direction of flow */
   PROTONS_DRAWN: 60,
@@ -80,7 +84,7 @@ function atp() {
   ];
   const facts = [
     `Scale: ${(U * 1e9 / 1e6).toFixed(0)} million times life size in every direction. A strip of inner membrane ${2 * X} nm long; the intermembrane space is above it and the matrix below.`,
-    'Not to scale: the protons are drawn far too large and far too many. The complexes are smooth lumps of about the right size, set in a row for clarity; in life they are scattered and often clustered.',
+    'Not to scale: the protons are drawn far too large and far too many. The complexes are smooth lumps of about the right size (the published sizes are of yeast, cattle and bacterial enzymes), set in a row for clarity; in life they are scattered and often clustered.',
     'Electrons run downhill: NADH → I → Q → III → cytochrome c → IV → O2. FADH2 enters at II. The energy released pumps protons; the protons, returning, make ATP.',
   ];
   return { parts, facts };

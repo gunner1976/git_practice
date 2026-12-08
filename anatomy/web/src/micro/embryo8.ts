@@ -8,11 +8,11 @@ import { blob, merge, V, tube, type MicroPart, type MicroScene } from './kit.ts'
 const W = {
   /** metres of the scene per millimetre: 8 times life size */
   U: 0.008,
-  /** crown to rump at about 4, 6 and 8 weeks after fertilization. reference: 4-6 mm (Carnegie stage 13), 11-14 mm (stage 17), 27-31 mm (stage 23) */
+  /** crown to rump at about 4, 6 and 8 weeks after fertilization. measured: stage 13: 28-32 days, 4-6 mm; stage 17: 42-44 days, 11-14 mm; stage 23: 56-60 days, 27-31 mm (UNSW Embryology (M. Hill), Carnegie stage 13, 17 and 23 pages and the Carnegie Stages table; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_13 ; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_17 ; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_23 ; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_Stages) */
   CRL: [5, 12, 30] as [number, number, number],
-  /** the yolk sac at four weeks. reference: about 4-5 mm across */
-  YOLK: 4.5,
-  /** pairs of somites at four weeks. reference: about 30 at stage 13; 42-44 in all */
+  /** the yolk sac at four weeks. measured: median 3.6 mm (3.0-4.5) by ultrasound 28 days after fertilization in pregnancies dated by IVF (Ouyang et al. 2020, BMC Pregnancy Childbirth; https://pmc.ncbi.nlm.nih.gov/articles/PMC7488996/) */
+  YOLK: 3.6,
+  /** pairs of somites at four weeks. measured: stage 13 (28-32 days): 30 somite pairs; stage 12: 21-29; on average 44 pairs eventually form (UNSW Embryology (M. Hill), Carnegie stage 13 page, Carnegie Stages table, Somitogenesis page; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_13 ; https://embryology.med.unsw.edu.au/embryology/index.php/Somitogenesis) */
   SOMITES: 30,
 };
 
@@ -90,7 +90,7 @@ function embryo8() {
       description: 'A sac attached to the midgut. In humans it stores no yolk; it makes the embryo\'s first blood cells and blood vessels, and the primordial germ cells, which arise in the epiblast, gather in its wall before migrating to the gonads. It shrinks after week eight. The other membranes round the embryo: the amnion (the fluid-filled bag), the chorion (the outer membrane, part of the placenta) and the allantois.' },
   ];
   const facts = [
-    `Scale: ${Math.round(U * 1000)} times life size in every direction. Three embryos at one scale, about 4, 6 and 8 weeks after fertilization: ${s0}, ${s1} and ${s2} mm from crown to rump. (Doctors count from the last period, which adds two weeks.)`,
+    `Scale: ${Math.round(U * 1000)} times life size in every direction. Three embryos at one scale, about 4, 6 and 8 weeks after fertilization: ${s0}, ${s1} and ${s2} mm from crown to rump (Carnegie stages 13, 17 and 23, measured on preserved embryos; the first is at the late end of four weeks). (Doctors count from the last period, which adds two weeks.)`,
     'Simplified: each embryo is built from rounded shapes and shows only its outline and landmarks; the membranes are left out, and the cords are cut short.',
     'By eight weeks every organ system is present. The rest of pregnancy is growth: about 50 cm and 3.4 kg at birth.',
   ];

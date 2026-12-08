@@ -8,15 +8,15 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const Q = {
   /** metres of the scene per nanometre: 14 million times life size */
   U: 0.014,
-  /** distance from one amino acid to the next along a stretched chain. reference: 0.38 nm between alpha carbons */
+  /** distance from one amino acid to the next along a stretched chain. measured: mean distance between consecutive alpha carbons 3.80 A, standard deviation 0.05 A (trans peptides; cis about 2.9 A) (Huang et al. 2011 J Struct Funct Genomics, "Statistical Measures on Residue-Level Protein Structural Properties" (PMC3694722); https://pmc.ncbi.nlm.nih.gov/articles/PMC3694722/) */
   RESIDUE: 0.38,
-  /** alpha helix: residues in a turn, rise for each residue, radius. reference: 3.6, 0.15 nm (so 0.54 nm a turn), 0.23 nm */
+  /** alpha helix: residues in a turn, rise for each residue, radius. measured: 3.6 residues a turn, rise 1.5 A a residue, pitch 5.4 A; radius 2.3 A (to the alpha carbons) (SWISS-MODEL course "Secondary structure and backbone conformation"; Wikipedia "Alpha helix" (fallback); PMC5453303 and PMC10620413 for the radius; https://swissmodel.expasy.org/course/text/chapter1.htm ; https://en.wikipedia.org/wiki/Alpha_helix ; https://pmc.ncbi.nlm.nih.gov/articles/PMC5453303/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC10620413/) */
   HELIX: [3.6, 0.15, 0.23] as [number, number, number],
-  /** beta sheet: rise for each residue, and distance between neighbouring strands. reference: 0.33-0.35 nm; 0.48 nm */
+  /** beta sheet: rise for each residue, and distance between neighbouring strands. measured: 3.5 A between adjacent residues along a strand (7 A for the two-residue repeat); neighbouring hydrogen-bonded strands about 4.8 A apart ("roughly 5 A" in Wikipedia) (SWISS-MODEL course chapter 1; Gonzaga CHEM 440 "beta strands and beta sheets"; PMC13614187 (typical interstrand distance ~4.8 A); Wikipedia "Beta sheet" (fallback); https://swissmodel.expasy.org/course/text/chapter1.htm ; https://web02.gonzaga.edu/faculty/cronk/CHEM440pub/beta.html ; https://pmc.ncbi.nlm.nih.gov/articles/PMC13614187/ ; https://en.wikipedia.org/wiki/Beta_sheet). A Pearson tutorial giving 3.5 A antiparallel and about 3.2 A parallel was seen in a search snippet only */
   SHEET: [0.34, 0.48] as [number, number],
-  /** one globin chain, folded. reference: about 4.5 by 3.5 by 2.5 nm (myoglobin) */
+  /** one globin chain, folded. measured: 45 x 35 x 25 A (sperm whale myoglobin); 4.5 x 3.5 x 2.5 nm (Urnes 1965 J Gen Physiol, "The Crystal-Solution Problem of Sperm Whale Myoglobin" (PMC2195474, citing Kendrew); PMC8831746; Berg, Biochemistry 8e section 2.4 (search snippet); https://pmc.ncbi.nlm.nih.gov/articles/PMC2195474/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC8831746/). The Berg textbook sentence ("overall dimensions are 45 x 35 x 25 A") was seen in a search snippet only; the publisher site and NCBI Bookshelf could not be fetched */
   GLOBIN: [4.5, 3.5, 2.5] as [number, number, number],
-  /** haemoglobin, four chains. reference: about 6.5 by 5.5 by 5 nm */
+  /** haemoglobin, four chains. measured: 64 x 55 x 50 A ("Open junctions in the endothelium of the postcapillary venules of the diaphragm", J Cell Biol 1978 (PMC2110216), quoting the X-ray dimensions; https://pmc.ncbi.nlm.nih.gov/articles/PMC2110216/) */
   HB: [6.5, 5.5, 5] as [number, number, number],
   /** a haem group, across. reference: about 1 nm */
   HAEM: 1,
