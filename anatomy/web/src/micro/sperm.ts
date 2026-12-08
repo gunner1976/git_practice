@@ -1,0 +1,71 @@
+import * as THREE from 'three';
+import { blob, merge, V, tube, stick, run, type MicroPart, type MicroScene } from './kit.ts';
+
+/**
+ * A sperm cell. In micrometres, then enlarged by one factor. "reference": the usual value of histology texts and of
+ * the WHO laboratory manual for semen (see the README for which were checked against a source).
+ */
+const Z = {
+  /** metres of the scene per micrometre: 10,000 times life size */
+  U: 1e-2,
+  /** head: length, width, thickness. reference: 4-5 um by 2.5-3.5 um, flattened */
+  HEAD: [5, 3, 1.5] as [number, number, number],
+  /** share of the head under the acrosome. reference: 40-70% */
+  ACROSOME: 0.6,
+  /** midpiece: length and width. reference: about as long as the head, under 1 um wide */
+  MID: [4.5, 0.8] as [number, number],
+  /** turns of the mitochondrial sheath. reference: 10-15 */
+  GYRES: 12,
+  /** the rest of the tail: length, and width where it starts and ends. reference: about 45-50 um, 0.5 um tapering */
+  TAIL: [48, 0.5, 0.2] as [number, number, number],
+};
+
+function sperm() {
+  const { U } = Z, [hl, hw, ht] = Z.HEAD;
+  const nucleus = blob(hl / 2 - 0.2, hw / 2 - 0.15, ht / 2 - 0.1, hl / 2 + 0.1, 0, 0, 24);
+  const cap = Math.acos(1 - 2 * Z.ACROSOME);
+  const acro = new THREE.SphereGeometry(1, 28, 16, Math.PI, Math.PI * 1.5, 0, cap).rotateZ(Math.PI / 2).scale(hl / 2, hw / 2, ht / 2).translate(hl / 2, 0, 0);
+  const x0 = hl + 0.45, x1 = x0 + Z.MID[0];
+  const cent = [stick(V(hl + 0.05, -0.18, 0), V(hl + 0.05, 0.18, 0), 0.1, 8, true), stick(V(hl + 0.2, 0, 0), V(hl + 0.5, 0, 0), 0.1, 8, true)];
+  const helix: THREE.Vector3[] = [];
+  for (let k = 0; k <= Z.GYRES * 12; k++) { const a = (k / 12) * 2 * Math.PI; helix.push(V(x0 + (k / (Z.GYRES * 12)) * Z.MID[0], Math.cos(a) * (Z.MID[1] / 2 - 0.15), Math.sin(a) * (Z.MID[1] / 2 - 0.15))); }
+  const mito = tube(helix, 0.15, 6, 1);
+  // the tail: a travelling wave that grows towards the tip
+  const pts: THREE.Vector3[] = [], n = 60, reach = 42;
+  for (let k = 0; k <= n; k++) { const t = k / n; pts.push(V(x1 + t * reach, 2.6 * t * Math.sin(t * Math.PI * 3), 0)); }
+  const tail: THREE.BufferGeometry[] = [stick(V(hl + 0.45, 0, 0), V(x1, 0, 0), 0.2, 8)];
+  for (let k = 0; k < 6; k++) { const seg = pts.slice(k * 10, k * 10 + 11), t = k / 5; tail.push(tube(seg, (Z.TAIL[1] + (Z.TAIL[2] - Z.TAIL[1]) * t) / 2, 8, 2)); }
+  const whole = x1 + run(pts), cx = (x1 + reach) / 2;
+  const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(-cx, 0, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3((v.x - cx) * U, v.y * U + lift, v.z * U);
+  const um = (v: number) => `${v} µm`;
+  const parts: MicroPart[] = [
+    { id: 'micro-sp-acrosome', name: 'Acrosome', kind: `cap over ${Math.round(Z.ACROSOME * 100)}% of the head`, cls: 'organ', color: [0.3, 0.55, 0.7], geometry: fin(acro), open: true, label: at(V(0.5, -hw * 0.3, ht * 0.3)),
+      clue: 'A cap made by the Golgi over the front of the head: a bag of enzymes that digest a way through the coat of the egg.',
+      description: 'A cap over the front of the nucleus, made by the Golgi apparatus: in effect a large lysosome. When the sperm meets the zona pellucida of the egg it releases its enzymes (the acrosome reaction), which digest a path through. The first sperm to fuse with the egg sets off the cortical reaction, which hardens the zona and blocks any others. A quarter of it is cut away here.' },
+    { id: 'micro-sp-nucleus', name: 'Nucleus', kind: `head ${um(hl)} × ${um(hw)} × ${um(ht)}`, cls: 'vein', color: [0.35, 0.2, 0.55], geometry: fin(nucleus), label: at(V(hl * 0.82, 0, ht / 2 - 0.15)),
+      clue: 'It fills the head: 23 chromosomes packed about as tightly as DNA can be, with either an X or a Y that decides the sex of the child.',
+      description: 'A haploid nucleus: 23 chromosomes, including one X or one Y, so the sperm decides the sex of the child. The DNA is packed on protamines in place of histones, far tighter than in other cells, and is not transcribed. The head is almost all nucleus: the cytoplasm was shed.' },
+    { id: 'micro-sp-centriole', name: 'Centrioles (neck)', kind: 'base of the tail', cls: 'nerve', color: [0.85, 0.75, 0.3], geometry: fin(merge(cent)), label: at(V(hl + 0.3, 0.1, 0.1)),
+      clue: 'A pair of small cylinders between head and tail. The tail grew from one of them, and the fertilized egg uses the sperm\'s for its first division.',
+      description: 'Two centrioles in the short neck. The microtubules of the tail grew from one of them (it is the basal body of the flagellum); at fertilization the sperm brings the centriole that organizes the first spindle of the embryo.' },
+    { id: 'micro-sp-mito', name: 'Mitochondria (midpiece)', kind: `${um(Z.MID[0])} long, ${Z.GYRES} turns`, cls: 'muscle', color: [0.7, 0.3, 0.15], geometry: fin(mito), label: at(V(x0 + Z.MID[0] / 2, Z.MID[1] / 2, 0.1)),
+      clue: 'Wound in a tight spiral round the first part of the tail: they supply the ATP that drives it. None of them are passed on to the child.',
+      description: 'Mitochondria wound end to end in a spiral round the start of the tail. They make ATP for the dynein motors of the flagellum. They are destroyed after fertilization: mitochondrial DNA is inherited from the mother only.' },
+    { id: 'micro-sp-tail', name: 'Tail (flagellum)', kind: `${um(Z.TAIL[0])} beyond the midpiece`, cls: 'ligament', color: [0.6, 0.6, 0.5], geometry: fin(merge(tail)), label: at(pts[34]),
+      clue: 'A long whip with nine pairs of microtubules round two single ones, bent by dynein motors: the only flagellum in the human body.',
+      description: 'A flagellum. Its core, the axoneme, is nine doublets of microtubules round a central pair ("9 + 2"), the same as in a cilium; dynein arms on each doublet walk along the next, using ATP, and the sliding is turned into bending. The fuel for most of its length comes from glycolysis of the fructose in semen. The axoneme is 0.2 µm across, too fine to draw at this scale.' },
+  ];
+  const facts = [
+    `Scale: ${Math.round(U * 1e6).toLocaleString()} times life size in every direction. Drawn ${whole.toFixed(0)} µm long from tip to tip; the head is ${hl} µm.`,
+    'The egg it is made to reach is about 120 µm across: on this scale a ball 1.2 metres wide.',
+    'Simplified: the cell membrane, the dense fibres and the sheath of the tail are not drawn separately; the wave of the tail is drawn in one plane.',
+  ];
+  return { parts, facts };
+}
+
+export const scene: MicroScene = {
+  key: 'sperm', title: 'Sperm cell', view: [0.15, 0.25, 1], study: ['reproductive'], build: sperm, first: 'Nucleus', wide: 4,
+  names: ["Acrosome", "Nucleus", "Centrioles (neck)", "Mitochondria (midpiece)", "Tail (flagellum)"],
+  of: () => false,
+  blurb: 'One sperm: the acrosome and nucleus of the head, the centrioles of the neck, the spiral of mitochondria and the tail.',
+};

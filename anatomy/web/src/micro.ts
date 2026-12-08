@@ -14,5 +14,12 @@ import { scene as liver } from './micro/liver.ts';
 import { scene as islet } from './micro/islet.ts';
 import { scene as skin } from './micro/skin.ts';
 import { scene as bone } from './micro/bone.ts';
+import { scene as blood } from './micro/blood.ts';
+import { scene as vessels } from './micro/vessels.ts';
+import { scene as retina } from './micro/retina.ts';
+import { scene as corti } from './micro/corti.ts';
+import { scene as testis } from './micro/testis.ts';
+import { scene as sperm } from './micro/sperm.ts';
+import { scene as follicle } from './micro/follicle.ts';
 
-export const MICRO: MicroScene[] = [cell, neuron, synapse, muscle, sarcomere, cardiac, alveolus, villus, liver, islet, nephron, skin, bone];
+export const MICRO: MicroScene[] = [cell, neuron, synapse, retina, corti, muscle, sarcomere, cardiac, alveolus, blood, vessels, villus, liver, islet, nephron, testis, sperm, follicle, skin, bone];

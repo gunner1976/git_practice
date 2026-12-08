@@ -1,0 +1,99 @@
+import * as THREE from 'three';
+import { blob, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+
+/**
+ * The organ of Corti: the hearing organ, on the basilar membrane of the cochlea. In micrometres, then enlarged by one
+ * factor. "reference": the usual value of histology texts (see the README for which were checked against a source).
+ */
+const O = {
+  /** metres of the scene per micrometre: 1000 times life size */
+  U: 1e-3,
+  /** basilar membrane: width and thickness. reference: about 100 um wide at the base of the cochlea to 500 um at the apex */
+  BM: [300, 5] as [number, number],
+  /** height of the organ, basilar membrane to the tops of the hair cells. reference */
+  HEIGHT: 55,
+  /** inner hair cell: length and width. reference: about 35 um by 10 um */
+  IHC: [34, 10] as [number, number],
+  /** outer hair cell. reference: 25-45 um (longer towards the apex) by 7 um */
+  OHC: [30, 7] as [number, number],
+  /** tallest stereocilia. reference: 2-6 um */
+  CILIA: 6,
+  /** hair cells along the cochlea: one every. reference: about 10 um */
+  EVERY: 10,
+};
+
+function corti() {
+  const { U } = O, H = O.HEIGHT, D = 70, zs = [-30, -20, -10, 0, 10, 20, 30];
+  const slab = (pts: [number, number][]) => new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))), { depth: D, bevelEnabled: false, curveSegments: 1 }).translate(0, 0, -D / 2);
+  const bm = new THREE.BoxGeometry(O.BM[0], O.BM[1], D).translate(-40 + O.BM[0] / 2, -O.BM[1] / 2, 0);
+  const bone = [slab([[-200, 4], [-40, 4], [-36, 10], [-200, 10]]), slab([[-200, -14], [-36, -14], [-40, -8], [-200, -8]])];
+  const limbus = slab([[-170, 10], [-42, 10], [-36, 28], [-56, 42], [-46, 60], [-52, 66], [-170, 66]]);
+  const tect = slab([[-125, 66], [-50, 66], [-45, H + O.CILIA], [112, H + O.CILIA], [118, H + O.CILIA + 4], [60, 84], [-40, 90], [-125, 73]]);
+  const ihc: THREE.BufferGeometry[] = [], ohc: THREE.BufferGeometry[] = [], cilia: THREE.BufferGeometry[] = [], pillar: THREE.BufferGeometry[] = [], sup: THREE.BufferGeometry[] = [], nerve: THREE.BufferGeometry[] = [];
+  const bundle = (x: number, z: number, n: number) => { for (let r = 0; r < 3; r++) for (let j = -n; j <= n; j++) cilia.push(stick(V(x + r * 1.3 - 1.3, H, z + j * 1.2), V(x + r * 1.3 - 1.3 + 0.4, H + O.CILIA * (0.5 + 0.25 * r), z + j * 1.2), 0.42, 4, true)); };
+  zs.forEach((z, k) => {
+    const iTop = V(4, H, z), iBot = V(-6, H - O.IHC[0], z);
+    ihc.push(blob(O.IHC[1] / 2, O.IHC[0] / 2, O.IHC[1] / 2, 0, 0, 0, 12).rotateZ(-0.29).translate((iTop.x + iBot.x) / 2, (iTop.y + iBot.y) / 2, z), stick(V(2.5, H - 6, z), iTop, 3.2, 10, true, 3.6));
+    bundle(4, z, 2);
+    pillar.push(stick(V(18, 0, z), V(38, H - 2, z), 2.4, 6, true), stick(V(62, 0, z), V(41, H - 2, z), 2.4, 6, true), new THREE.BoxGeometry(34, 2, 7).translate(46, H - 1, z), blob(5, 3.5, 3.5, 21, 3.5, z, 8), blob(5, 3.5, 3.5, 59, 3.5, z, 8));
+    for (let r = 0; r < 3; r++) {
+      const t = V(72 + 13 * r, H, z), b = V(78 + 13 * r, H - O.OHC[0], z);
+      ohc.push(stick(b, t, O.OHC[1] / 2, 10, true), blob(O.OHC[1] / 2, O.OHC[1] / 2, O.OHC[1] / 2, b.x, b.y, b.z, 8));
+      bundle(t.x, z, 2);
+      sup.push(stick(V(80 + 13 * r, 0, z), V(b.x, b.y - 1, z), 2.2, 6, true, 4.2));
+    }
+    // the nerve: nearly all of it from the inner hair cells
+    const g = V(-168 - (k % 3) * 9, (k % 2 ? 2 : -3), z);
+    nerve.push(tube([iBot.clone().add(V(0, 1, 0)), V(-14, 12, z), V(-34, 2, z), V(-90, 0, z), g], 0.9, 5, 4), blob(8, 6.5, 7, g.x, g.y, g.z, 10), stick(g, V(-200, g.y, z), 1.1, 5));
+    if (k % 3 === 1) nerve.push(tube([V(78, H - O.OHC[0] - 3, z + 3), V(50, 8, z + 3), V(30, 5, z + 3), V(-34, 1, z + 3), V(-150, -2, z + 3)], 0.45, 4, 4));
+  });
+  sup.push(blob(8, 22, D / 2, -17, 21, 0, 10), blob(14, 26, D / 2, 128, 25, 0, 12), blob(17, 18, D / 2, 153, 17, 0, 12), blob(22, 11, D / 2, 188, 10, 0, 12));
+
+  const mid = 35, lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(30, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3((v.x + 30) * U, (v.y - mid) * U + lift, v.z * U);
+  const um = (v: number) => `${v} µm`, F = D / 2;
+  const parts: MicroPart[] = [
+    { id: 'micro-co-ihc', name: 'Inner hair cells', kind: `one row · ${um(O.IHC[0])} long`, cls: 'organ', color: [0.75, 0.4, 0.2], geometry: fin(merge(ihc)), label: at(V(-2, H - 16, 30 + O.IHC[1] / 2)),
+      clue: 'The true sensory cells of hearing, in a single row of about 3,500. Nearly all the fibres of the nerve of hearing start from these.',
+      description: 'A single row of about 3,500 flask-shaped cells: the real receptors of hearing. About 95% of the fibres of the cochlear nerve begin on them. When the hair bundle is bent towards its tallest row, channels at the tips open and potassium flows in from the endolymph (which is rich in it); the cell depolarizes, calcium enters at its base and it releases glutamate onto the nerve ending. They are not replaced if they die: loud noise and some drugs cause permanent loss.' },
+    { id: 'micro-co-ohc', name: 'Outer hair cells', kind: `three rows · ${um(O.OHC[0])} long`, cls: 'organ', color: [0.3, 0.52, 0.72], geometry: fin(merge(ohc)), label: at(V(76 + 13, H - 14, 30 + O.OHC[1] / 2)),
+      clue: 'Three rows of about 12,000 cells that are more amplifier than sensor: they shorten and lengthen with the sound, boosting the vibration for the single row beside them.',
+      description: 'About 12,000 cylindrical cells in three rows, with the tips of their hair bundles fixed in the tectorial membrane. They change length as their voltage changes, in time with the sound, and so amplify the movement of the basilar membrane at the right place: this gives hearing its sensitivity and sharp tuning. They receive most of the fibres that come down from the brain.' },
+    { id: 'micro-co-cilia', name: 'Stereocilia (hair bundles)', kind: `up to ${um(O.CILIA)} tall`, cls: 'nerve', color: [0.85, 0.75, 0.3], geometry: fin(merge(cilia)), label: at(V(72, H + O.CILIA * 0.7, 30 + 2.4)),
+      clue: 'Rows of stiff rods on top of each sensory cell, in steps of height and tied tip to tip. Bending them pulls ion channels open: sound becomes an electrical signal here.',
+      description: 'Stiff, actin-filled projections in rows of rising height, joined by fine tip links. When the basilar membrane moves, it shears against the tectorial membrane and the bundle bends: towards the tallest row the tip links pull channels open (depolarization), the other way they close. Mechanical to electrical: transduction.' },
+    { id: 'micro-co-tectorial', name: 'Tectorial membrane', kind: 'gel flap over the hair cells', cls: 'fascia', color: [0.45, 0.6, 0.62], geometry: fin(tect), label: at(V(20, 80, F)),
+      clue: 'A flap of gel that hangs over the sensory cells. The floor moves with the sound and this does not, so the hairs between them are bent.',
+      description: 'A flap of gel fixed at one edge to the spiral limbus and lying over the hair cells. The basilar membrane and this membrane pivot about different lines, so when sound moves the basilar membrane the two slide across each other and the hair bundles between them are bent.' },
+    { id: 'micro-co-basilar', name: 'Basilar membrane', kind: `${um(O.BM[0])} wide here`, cls: 'ligament', color: [0.6, 0.5, 0.35], geometry: fin(bm), label: at(V(215, 0, F)),
+      clue: 'The floor the hearing organ sits on. Narrow and stiff at one end of the cochlea, wide and slack at the other, so each pitch moves it most at its own place.',
+      description: 'The fibrous floor on which the organ of Corti rests. Sound entering at the oval window sends a travelling wave along it. It is narrow and stiff at the base of the cochlea (near the oval window), where high pitches peak, and wide and floppy at the apex, where low pitches peak: place codes pitch (tonotopy), and that map is kept all the way to the auditory cortex in the temporal lobe. Loudness is coded by how fast the nerve fibres fire.' },
+    { id: 'micro-co-pillar', name: 'Pillar cells (tunnel of Corti)', kind: 'stiff props', cls: 'bone', color: [0.55, 0.55, 0.45], geometry: fin(merge(pillar)), label: at(V(29, 28, 30 + 2.4)),
+      clue: 'Two rows of stiff cells leaning together like rafters, leaving a triangular tunnel between the single row of sensory cells and the three rows.',
+      description: 'Two rows of stiff supporting cells that lean together and enclose the triangular tunnel of Corti between the inner and outer hair cells. Their flat heads form part of the plate (the reticular lamina) that holds the tops of the hair cells and seals the endolymph above from the perilymph-like fluid around the cell bodies.' },
+    { id: 'micro-co-support', name: 'Supporting cells', kind: 'Deiters, Hensen and border cells', cls: 'organ', color: [0.55, 0.42, 0.5], geometry: fin(merge(sup)), label: at(V(130, 44, F * 0.5)),
+      clue: 'Not sensory: the cells that cup the bases of the sensory cells and fill in around them.',
+      description: 'The non-sensory cells of the organ. Each outer hair cell sits in the cup of a Deiters cell that stands on the basilar membrane; taller cells bank up on the outer side and border cells on the inner side.' },
+    { id: 'micro-co-nerve', name: 'Cochlear nerve fibres and spiral ganglion', kind: 'to the brainstem', cls: 'nerve', color: [0.8, 0.68, 0.25], geometry: fin(merge(nerve)), label: at(V(-168, 3, 30 + 7)),
+      clue: 'The first neurons of the hearing pathway: bipolar cells whose bodies lie in the bony core of the cochlea, with one end on a sensory cell and the other in the brainstem.',
+      description: 'The bipolar neurons of the spiral ganglion, whose cell bodies lie in the bony core of the cochlea. One process ends on a hair cell (ten or more fibres on each inner hair cell; a few thin fibres cross the tunnel to the outer hair cells); the other joins the cochlear part of the vestibulocochlear nerve (VIII) to the cochlear nuclei of the brainstem. From there: superior olive, inferior colliculus, medial geniculate nucleus of the thalamus, auditory cortex.' },
+    { id: 'micro-co-bone', name: 'Bony spiral lamina', kind: 'two plates of bone', cls: 'bone', color: [0.6, 0.57, 0.48], geometry: fin(merge(bone)), label: at(V(-120, 10, F)),
+      clue: 'A shelf of bone winding round the core of the cochlea like the thread of a screw. The floor of the hearing organ is fixed to its edge and the nerve fibres run inside it.',
+      description: 'A shelf of bone that winds round the core of the cochlea (the modiolus). The basilar membrane is attached to its free edge, and the nerve fibres run between its two plates.' },
+    { id: 'micro-co-limbus', name: 'Spiral limbus', kind: 'where the tectorial membrane is fixed', cls: 'fascia', color: [0.6, 0.45, 0.4], geometry: fin(limbus), label: at(V(-110, 40, F)),
+      clue: 'A mound of connective tissue on the bony shelf: the gel flap that hangs over the sensory cells is anchored on top of it.',
+      description: 'A thickening of tissue on the bony shelf. The tectorial membrane is anchored to its top.' },
+  ];
+  const facts = [
+    `Scale: ${Math.round(U * 1e6).toLocaleString()} times life size in every direction. A slice ${D} µm long of a spiral about 35 mm long: seven hair cells of each row out of thousands. The basilar membrane is drawn ${O.BM[0]} µm wide, as about the middle of the cochlea.`,
+    'Not drawn: the rest of the cochlear duct. Above the organ is the endolymph of the scala media (high in potassium, made by the stria vascularis on the outer wall), roofed by the thin vestibular membrane; above that the scala vestibuli and below the basilar membrane the scala tympani, both filled with perilymph.',
+    'Simplified: the cells are plain rods and balls; the nerve endings and the plate over the tops of the cells are left out so that the cells can be seen.',
+  ];
+  return { parts, facts };
+}
+
+export const scene: MicroScene = {
+  key: 'corti', title: 'Organ of Corti (hearing)', view: [0.25, 0.3, 1], study: ['nervous'], organ: ['Ear'], build: corti, first: 'Outer hair cells', wide: 7,
+  names: ["Inner hair cells", "Outer hair cells", "Stereocilia (hair bundles)", "Tectorial membrane", "Basilar membrane", "Pillar cells (tunnel of Corti)", "Supporting cells", "Cochlear nerve fibres and spiral ganglion", "Bony spiral lamina", "Spiral limbus"],
+  of: (o) => /cochlea/i.test(o.name),
+  blurb: 'A slice of the hearing organ in the cochlea: hair cells on the basilar membrane, under the tectorial membrane, and the nerve fibres that leave them.',
+};
