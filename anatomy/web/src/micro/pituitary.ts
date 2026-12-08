@@ -1,0 +1,93 @@
+import * as THREE from 'three';
+import { blob, merge, V, tube, loop, plate, box, type MicroPart, type MicroScene } from './kit.ts';
+
+/**
+ * The pituitary gland and the base of the hypothalamus, as a slice down the middle. In millimetres, then enlarged
+ * by one factor. "reference": the usual value of anatomy texts (see MEASUREMENTS.md for which were checked).
+ */
+const P = {
+  /** metres of the scene per millimetre: 26 times life size */
+  U: 0.026,
+  /** the gland: front to back, and tall. reference: about 12 mm side to side, 8-10 mm front to back, 5-8 mm tall */
+  GLAND: [11.8, 6.5] as [number, number],
+  /** the stalk: length and width. reference: about 6 mm by 2-3 mm */
+  STALK: [5.5, 2] as [number, number],
+  /** thickness of the slice drawn */
+  SLICE: 1,
+  /** how wide the neurons' cell bodies and axons are drawn: far larger than life */
+  NEURON_DRAWN: [0.5, 0.07] as [number, number],
+};
+
+function pituitary() {
+  const { U } = P, h = P.SLICE / 2, zf = h + 0.08;
+  const ant = plate(loop([[-7, -1], [-6.5, -4.3], [-3.2, -5.2], [0.1, -4.6], [0.55, -1], [-0.2, 1.1], [-2.6, 1.3], [-5.6, 0.6]], 48), -h, h);
+  const post = plate(loop([[1.1, -0.8], [1.2, -3.9], [2.9, -4.7], [4.5, -3.6], [4.8, -1.2], [3.3, 0.5], [1.9, 0.75]], 40), -h, h);
+  const stalk = plate(loop([[-0.1, 1.2], [1.2, 0.85], [2.5, 0.75], [2.3, 3.5], [2.1, 6.3], [0.3, 6.3], [0.4, 3.5]], 32), -h * 0.9, h * 0.9);
+  const hypo = box(-6.5, 6.3, -h, 8.5, 11.3, h);
+  const sella = plate([[-8.6, 0.2], [-8.0, -5], [-4, -6.6], [1, -6.6], [5.2, -5.4], [6.4, -0.4], [7.6, -0.2], [7.2, -7.4], [0, -8.6], [-9.6, -7], [-9.8, 0.3]].map(([x, y]) => new THREE.Vector2(x, y)), -h, h);
+  const [sr, ar] = P.NEURON_DRAWN;
+  // short neurons end on the first capillary bed; long ones run down the stalk to the posterior lobe
+  const short: THREE.BufferGeometry[] = [], long: THREE.BufferGeometry[] = [], sAt: THREE.Vector3[] = [], lAt: THREE.Vector3[] = [];
+  [[-3.2, 9.6], [-1.6, 10.3], [-0.2, 9.4]].forEach(([x, y], i) => { const c = V(x, y, zf); sAt.push(c); const e = V(0.7 + i * 0.35, 6.55 + (i % 2) * 0.25, zf); short.push(blob(sr, sr, sr * 0.6, c.x, c.y, c.z, 10), tube([c, V((x + e.x) / 2, y - 1.4, zf), e], ar, 5, 4), blob(0.14, 0.14, 0.1, e.x, e.y, e.z, 8)); });
+  [[4.6, 10.4], [6.0, 9.6], [7.3, 10.5]].forEach(([x, y], i) => { const c = V(x, y, zf); lAt.push(c); const e = V(2.2 + i * 0.75, -1.4 - i * 0.9, zf); long.push(blob(sr * 1.25, sr * 1.25, sr * 0.7, c.x, c.y, c.z, 10), tube([c, V(3 + i * 0.5, 7.4, zf), V(1.75 + i * 0.12, 5.5, zf), V(1.9 + i * 0.12, 2.5, zf), V(2.0 + i * 0.3, 0.5, zf), e], ar, 5, 6), blob(0.2, 0.2, 0.12, e.x, e.y, e.z, 8)); });
+  const web = (pts: [number, number][], r: number) => tube(pts.map(([x, y]) => V(x, y, zf + 0.05)), r, 5, 4);
+  const plexus1 = [web([[0.3, 6.2], [0.9, 6.7], [1.5, 6.3], [2.0, 6.8], [2.2, 6.2]], 0.09), web([[0.5, 6.7], [1.1, 6.25], [1.8, 6.75]], 0.08)];
+  const portal = [web([[0.6, 6.2], [0.55, 4], [0.2, 1.6], [-0.8, 0.6]], 0.11), web([[1.2, 6.25], [0.95, 4], [0.6, 2], [-0.1, 0.2]], 0.11), web([[1.8, 6.3], [1.35, 4.2], [0.9, 2.4], [0.2, -0.6]], 0.1)];
+  const plexus2 = [web([[-0.8, 0.6], [-2.2, 0.1], [-3.8, -0.4], [-5.4, -0.6], [-6.3, -1.6]], 0.08), web([[-0.1, 0.2], [-1.4, -1.2], [-3, -1.8], [-4.6, -2.2], [-6, -3.2]], 0.08), web([[0.2, -0.6], [-0.9, -2.6], [-2.4, -3.4], [-4, -3.8], [-5.4, -4.2]], 0.08), web([[-2.2, 0.1], [-3, -1.8], [-2.4, -3.4]], 0.07), web([[-3.8, -0.4], [-4.6, -2.2], [-4, -3.8]], 0.07), web([[-1.4, -1.2], [-0.9, -2.6]], 0.07)];
+  const veins = [web([[-6.3, -1.6], [-7.4, -2.2], [-9.4, -1.8]], 0.14), web([[-6, -3.2], [-7.4, -2.2]], 0.12), web([[3.6, -3.6], [5.2, -3.2], [7.4, -2.6]], 0.13)];
+  const arteries = [web([[-4.4, 8.2], [-1.6, 7.2], [0.3, 6.2]], 0.12), web([[8.4, -1.2], [6, -1.6], [4.2, -1.8], [3, -1.2]], 0.12), web([[3, -1.2], [2.2, -1.4], [2.9, -2.3], [3.6, -3.6]], 0.08), web([[3, -1.2], [3.7, -0.6]], 0.07)];
+
+  const mid = 1.4, lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(0.6, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (x: number, y: number, z = h) => new THREE.Vector3((x + 0.6) * U, (y - mid) * U + lift, z * U);
+  const mm = (v: number) => `${v} mm`;
+  const parts: MicroPart[] = [
+    { id: 'micro-pi-ant', name: 'Anterior pituitary', kind: `gland ${mm(P.GLAND[0])} × ${mm(P.GLAND[1])}`, cls: 'organ', color: [0.7, 0.42, 0.35], geometry: fin(ant), label: at(-4.6, -2.8),
+      clue: 'The front lobe, a true gland that grew up from the roof of the mouth. It makes six hormones, each released on orders that arrive from the hypothalamus by blood.',
+      description: 'The front lobe (adenohypophysis): glandular tissue, formed in the embryo from the roof of the mouth. It makes and releases FSH and LH (to the gonads), ACTH (to the adrenal cortex), TSH (to the thyroid), prolactin (milk production) and growth hormone ("FLAT PEG", with endorphins). The first four act on other endocrine glands (tropic hormones). Each is released or held back by a hormone from the hypothalamus, and by feedback from its target.' },
+    { id: 'micro-pi-post', name: 'Posterior pituitary', kind: 'nerve endings, not a gland', cls: 'organ', color: [0.62, 0.5, 0.25], geometry: fin(post), label: at(3.8, -3.2),
+      clue: 'The back lobe: not glandular at all but a downgrowth of the brain, made of axon endings. It stores and releases two hormones made in the hypothalamus.',
+      description: 'The back lobe (neurohypophysis): an extension of the brain, made of the endings of axons from the hypothalamus, with supporting glia. It makes nothing itself: it stores and releases ADH (vasopressin: the collecting ducts of the kidney keep water) and oxytocin (contraction of the uterus in labour; let-down of milk), both made in cell bodies in the hypothalamus. Oxytocin in labour is a positive feedback loop.' },
+    { id: 'micro-pi-stalk', name: 'Infundibulum (stalk)', kind: `${mm(P.STALK[0])} long`, cls: 'organ', color: [0.55, 0.45, 0.4], geometry: fin(stalk), label: at(0.5, 3.6, h * 0.9),
+      clue: 'The stalk on which the gland hangs from the brain. Axons run down it to the back lobe, and the portal vessels run down it to the front lobe.',
+      description: 'The stalk joining the gland to the hypothalamus. It carries the axons bound for the posterior lobe and the portal veins bound for the anterior lobe.' },
+    { id: 'micro-pi-hypo', name: 'Hypothalamus', kind: 'floor of the brain', cls: 'brain', color: [0.6, 0.5, 0.48], geometry: fin(hypo), label: at(-5.2, 10.6),
+      clue: 'The part of the brain just above the gland that controls it: the link between the nervous system and the endocrine system.',
+      description: 'The region of the brain above the pituitary, forming the floor of the third ventricle. It keeps the body\'s internal state steady (temperature, water, hunger, the daily rhythm) and controls the pituitary: the front lobe through hormones sent down the portal vessels, the back lobe through axons.' },
+    { id: 'micro-pi-short', name: 'Releasing-hormone neurons', kind: 'drawn far larger than life', cls: 'organ', color: [0.2, 0.45, 0.8], geometry: fin(merge(short)), label: at(sAt[1].x, sAt[1].y, zf + 0.3),
+      clue: 'Small neurons of the hypothalamus whose short axons end not on other cells but on capillaries at the top of the stalk, releasing hormones that switch the front lobe on or off.',
+      description: 'Neurons whose axons end on the first capillary bed, at the top of the stalk, and release hormones into it: GnRH (releases FSH and LH), CRH (ACTH), TRH (TSH), GHRH (growth hormone), and two that inhibit: somatostatin (growth hormone) and dopamine (prolactin). Three are drawn, thousands of times too large.' },
+    { id: 'micro-pi-long', name: 'ADH and oxytocin neurons', kind: 'drawn far larger than life', cls: 'organ', color: [0.8, 0.25, 0.2], geometry: fin(merge(long)), label: at(lAt[1].x, lAt[1].y, zf + 0.35),
+      clue: 'Large neurons of the hypothalamus whose long axons run down the stalk and end on capillaries in the back lobe: the hormone is made in the cell body and released from the ending.',
+      description: 'Large neurons of the supraoptic and paraventricular nuclei. They make ADH or oxytocin in the cell body, carry it down the axon, and release it from the ending into the capillaries of the posterior lobe when the neuron fires: neurosecretion. ADH is released when the blood is too concentrated or its volume falls. Three are drawn, thousands of times too large.' },
+    { id: 'micro-pi-plexus1', name: 'Primary capillary plexus', kind: 'at the top of the stalk', cls: 'artery', color: [0.8, 0.25, 0.25], geometry: fin(merge(plexus1)), label: at(2.0, 6.8, zf + 0.14),
+      clue: 'The first of two capillary beds in a row. Here blood picks up the hypothalamus\'s hormones, before it has gone anywhere else.',
+      description: 'A capillary bed in the median eminence, at the top of the stalk. The releasing and inhibiting hormones enter the blood here.' },
+    { id: 'micro-pi-portal', name: 'Portal veins', kind: 'capillaries to capillaries', cls: 'vein', color: [0.45, 0.25, 0.65], geometry: fin(merge(portal)), label: at(0.95, 4, zf + 0.16),
+      clue: 'Veins that run down the stalk from one capillary bed to a second, instead of back to the heart: they deliver the hypothalamus\'s hormones undiluted to the front lobe.',
+      description: 'The hypophyseal portal veins. A portal system joins two capillary beds in series; here it carries the hypothalamic hormones the short distance to the anterior lobe at full strength, where the general circulation would dilute them to nothing. (The other portal system of the body runs from gut to liver.)' },
+    { id: 'micro-pi-plexus2', name: 'Secondary capillary plexus', kind: 'in the anterior lobe', cls: 'artery', color: [0.75, 0.3, 0.45], geometry: fin(merge(plexus2)), label: at(-3, -1.8, zf + 0.13),
+      clue: 'The second capillary bed, among the cells of the front lobe: the hypothalamus\'s hormones leave the blood here, and the lobe\'s own hormones enter it.',
+      description: 'The capillary bed of the anterior lobe. The hypothalamic hormones leave it to act on the gland\'s cells, and the hormones those cells release enter it and go on to the body.' },
+    { id: 'micro-pi-artery', name: 'Hypophyseal arteries', kind: 'superior and inferior', cls: 'artery', color: [0.8, 0.12, 0.1], geometry: fin(merge(arteries)), label: at(-1.6, 7.2, zf + 0.17),
+      clue: 'Branches of the internal carotid: the upper one feeds the capillaries at the top of the stalk, the lower one feeds the back lobe directly.',
+      description: 'Branches of the internal carotid artery. The superior one supplies the primary plexus (so the anterior lobe gets its blood by way of the portal veins); the inferior one supplies the posterior lobe.' },
+    { id: 'micro-pi-vein', name: 'Hypophyseal veins', kind: 'hormones out to the body', cls: 'vein', color: [0.28, 0.32, 0.65], geometry: fin(merge(veins)), label: at(-7.4, -2.2, zf + 0.19),
+      clue: 'They carry the hormones of both lobes out of the gland to the general circulation.',
+      description: 'Veins that drain both lobes into the venous sinuses around the gland, taking the hormones to the body.' },
+    { id: 'micro-pi-sella', name: 'Sella turcica', kind: 'of the sphenoid bone', cls: 'bone', color: [0.6, 0.57, 0.48], geometry: fin(sella), label: at(-4, -7.2),
+      clue: 'The saddle-shaped hollow in the floor of the skull in which the gland sits.',
+      description: 'The "Turkish saddle": the hollow in the sphenoid bone that holds the pituitary. The optic chiasm lies just above and in front, so a tumour of the gland growing upward presses on it and narrows the field of vision on both sides.' },
+  ];
+  const facts = [
+    `Scale: ${Math.round(U * 1000)} times life size in every direction, except the neurons. A slice ${P.SLICE} mm thick down the middle of a gland ${P.GLAND[0]} mm from front to back; the front of the head is to the left.`,
+    'Not to scale: the six neurons are drawn thousands of times too large, and three stand for each kind; the vessels are drawn on the face of the slice.',
+    'Two ways the hypothalamus controls the gland: hormones by the portal veins to the anterior lobe; axons to the posterior lobe.',
+  ];
+  return { parts, facts };
+}
+
+export const scene: MicroScene = {
+  key: 'pituitary', title: 'Pituitary and hypothalamus', view: [0.1, 0.1, 1], study: ['endocrine', 'nervous'], build: pituitary,
+  names: ["Anterior pituitary", "Posterior pituitary", "Infundibulum (stalk)", "Hypothalamus", "Releasing-hormone neurons", "ADH and oxytocin neurons", "Primary capillary plexus", "Portal veins", "Secondary capillary plexus", "Hypophyseal arteries", "Hypophyseal veins", "Sella turcica"],
+  of: (o) => /hypophysis|pituitary|hypothalamus/i.test(o.name),
+  blurb: 'A slice down the middle of the pituitary: the two lobes, the stalk, the portal vessels that carry the hypothalamus\'s hormones to the front lobe, and the axons that reach the back lobe.',
+};

@@ -28,5 +28,12 @@ import { scene as adrenal } from './micro/adrenal.ts';
 import { scene as thyroid } from './micro/thyroid.ts';
 import { scene as airway } from './micro/airway.ts';
 import { scene as membrane } from './micro/membrane.ts';
+import { scene as marrow } from './micro/marrow.ts';
+import { scene as cortex } from './micro/cortex.ts';
+import { scene as cerebellum } from './micro/cerebellum.ts';
+import { scene as tooth } from './micro/tooth.ts';
+import { scene as tastebud } from './micro/tastebud.ts';
+import { scene as olfactory } from './micro/olfactory.ts';
+import { scene as pituitary } from './micro/pituitary.ts';
 
-export const MICRO: MicroScene[] = [cell, membrane, neuron, synapse, cord, retina, corti, muscle, sarcomere, cardiac, airway, alveolus, blood, vessels, lymphnode, gastric, villus, liver, islet, adrenal, thyroid, nephron, testis, sperm, follicle, skin, bone];
+export const MICRO: MicroScene[] = [cell, membrane, neuron, synapse, cortex, cerebellum, cord, retina, corti, tastebud, olfactory, muscle, sarcomere, cardiac, airway, alveolus, blood, vessels, lymphnode, tooth, gastric, villus, liver, islet, pituitary, adrenal, thyroid, nephron, testis, sperm, follicle, skin, bone, marrow];

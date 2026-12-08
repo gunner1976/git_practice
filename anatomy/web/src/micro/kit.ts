@@ -83,3 +83,10 @@ export function plate(pts: THREE.Vector2[], z0: number, z1: number, holes: THREE
   const s = new THREE.Shape(pts); for (const h of holes) s.holes.push(new THREE.Path(h));
   return mergeVertices(new THREE.ExtrudeGeometry(s, { depth: z1 - z0, bevelEnabled: false }).translate(0, 0, z0));
 }
+/** a cell drawn as a small faceted ball (twenty faces): for scenes with thousands of cells. Join them with `weld` */
+export const ico = (r: number): THREE.BufferGeometry => { const g = new THREE.IcosahedronGeometry(r, 0); g.deleteAttribute('normal'); g.deleteAttribute('uv'); return g; };
+export const weld = (l: THREE.BufferGeometry[]): THREE.BufferGeometry => { const g = mergeVertices(mergeGeometries(l)!); g.computeVertexNormals(); return g; };
+/** the k-th of n directions spread evenly over a ball */
+export const fib = (n: number, k: number) => { const y = 1 - (2 * (k + 0.5)) / n, r = Math.sqrt(1 - y * y), a = k * 2.399963; return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r); };
+/** a box from corner to corner */
+export const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): THREE.BufferGeometry => new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
