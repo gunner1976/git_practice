@@ -5,8 +5,8 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
 - **measured**: a source was found that gives this value, or a range it lies in; the row names it (222 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done in one pass by automated searches; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks, not checked against a source (30 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (76)
+- **reference**: the usual value of textbooks, not checked against a source (44 sizes)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (80)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere and cell membrane are in nanometres; the lymph node and spinal cord in millimetres).
 
@@ -38,6 +38,18 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | an actin filament, across | `ACTIN: 7` | actin microfilaments 5-7 nm (SynapseWeb (Harris lab, Univ. Texas): Relative sizes of cellular ultrastructural elements; https://synapseweb.clm.utexas.edu/8-how-small-it) | measured |
 | depth of fluid drawn on each side | `FLUID: 6` |  | choice |
 
+## Making ATP: the electron transport chain
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per nanometre: 6 million times life size | `U: 0.006` |  | choice |
+| thickness of the membrane | `MEMBRANE: 6` | about 5-7 nm, three quarters of it protein | reference |
+| complex I: length of its arm in the membrane, and height of its arm in the matrix | `CI: [18, 14]` | about 18 nm and 14 nm | reference |
+| complexes II, III (a pair) and IV: height | `CII: 11, CIII: 15, CIV: 9` | about 11 nm, 15 nm and 9 nm | reference |
+| cytochrome c | `CYTC: 3` | about 3 nm | reference |
+| ATP synthase: its head, and its whole height | `SYNTHASE: [10, 20]` | about 10 nm, and 20 nm | reference |
+| protons drawn. At pH 7 this volume would hold less than one free proton: they are drawn to show the direction of flow | `PROTONS_DRAWN: 60` |  | choice |
+
 ## DNA and nucleosomes
 
 | Size | In the model | Published | Status |
@@ -47,6 +59,18 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | a nucleosome: across and thick; base pairs wound on it, and turns | `NUCLEOSOME: [11, 5.5], WOUND: 147, TURNS: 1.65` | disc about 5.5 nm in height and 11 nm in diameter, 147 bp, about 1 3/4 left-handed turns (Cutter and Hayes); 147 bp in 1.65 turns (Zhu 2018) (Cutter AR, Hayes JJ, FEBS Lett 2015 (PMC4598263); Zhu F et al., Nature 2018 (PMC6173309); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4598263&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6173309&rettype=xml) | measured |
 | linker DNA between nucleosomes | `LINKER: 40` | linker section of variable length (20-80 bp); human HeLa repeat 183-188 bp, i.e. linkers of 36-41 bp (Kinner A et al., Nucleic Acids Res 2008 (PMC2553572); Bass MV et al., J Biol Chem 2019 (PMC6422092); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2553572&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6422092&rettype=xml). The 36- and 41-bp linkers are in the fetched Bass abstract; their attribution to HeLa repeat lengths was seen in a search snippet only | measured |
 | share of base pairs that are G-C | `GC: 0.41` | genomic GC content 40.9% (40.87-40.91% by sex) (Piovesan A et al., BMC Res Notes 2019;12:106 (PMC6391780); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6391780&rettype=xml) | measured |
+
+## Protein structure: haemoglobin
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per nanometre: 14 million times life size | `U: 0.014` |  | choice |
+| distance from one amino acid to the next along a stretched chain | `RESIDUE: 0.38` | 0.38 nm between alpha carbons | reference |
+| alpha helix: residues in a turn, rise for each residue, radius | `HELIX: [3.6, 0.15, 0.23]` | 3.6, 0.15 nm (so 0.54 nm a turn), 0.23 nm | reference |
+| beta sheet: rise for each residue, and distance between neighbouring strands | `SHEET: [0.34, 0.48]` | 0.33-0.35 nm; 0.48 nm | reference |
+| one globin chain, folded | `GLOBIN: [4.5, 3.5, 2.5]` | about 4.5 by 3.5 by 2.5 nm (myoglobin) | reference |
+| haemoglobin, four chains | `HB: [6.5, 5.5, 5]` | about 6.5 by 5.5 by 5 nm | reference |
+| a haem group, across | `HAEM: 1` | about 1 nm | reference |
 
 ## Mitosis
 
@@ -515,6 +539,15 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere an
 | a somite | `SOMITE: 80` | 80 um long on average when the first somites form (O'Rahilly and Muller 1987, Developmental Stages in Human Embryos, stage 10; https://embryology.med.unsw.edu.au/embryology/index.php/1987_Developmental_Stages_In_Human_Embryos_-_Stage_10) | measured |
 | thickness of each layer of cells as drawn | `LAYER: 26` | one cell to a few cells thick, 15-40 um | reference |
 | thickness of each slice drawn | `SLICE: 70` |  | choice |
+
+## Embryo at four, six and eight weeks
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per millimetre: 8 times life size | `U: 0.008` |  | choice |
+| crown to rump at about 4, 6 and 8 weeks after fertilization | `CRL: [5, 12, 30]` | 4-6 mm (Carnegie stage 13), 11-14 mm (stage 17), 27-31 mm (stage 23) | reference |
+| the yolk sac at four weeks | `YOLK: 4.5` | about 4-5 mm across | reference |
+| pairs of somites at four weeks | `SOMITES: 30` | about 30 at stage 13; 42-44 in all | reference |
 
 ## Placenta: the villi
 
