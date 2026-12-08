@@ -49,7 +49,7 @@ function atp() {
   const parts: MicroPart[] = [
     { id: 'micro-at-mem', name: 'Inner mitochondrial membrane', kind: `${nm(T.MEMBRANE)} thick`, cls: 'organ', color: [0.2, 0.26, 0.34], geometry: fin(mem), label: at(-X + 3, h + 0.1, Z - 1),
       clue: 'The folded one of the organelle\'s two boundaries, the one facing its interior. It lets almost nothing through unaided, protons included, and that tightness is what allows a gradient to be built across it.',
-      description: 'The inner of the mitochondrion\'s two membranes, folded into cristae to give more area. It is impermeable to ions, protons included, so a gradient can be held across it; everything crosses by a carrier. Above it here is the intermembrane space; below, the matrix, where the citric acid cycle and the breakdown of fatty acids make the NADH and FADH2 that feed the chain. Its two faces are drawn as two thin sheets.' },
+      description: 'The inner of the mitochondrion\'s two membranes, folded into cristae to give more area. It is impermeable to ions, protons included, so a gradient can be held across it; apart from small uncharged molecules such as O2, CO2 and water, everything crosses by a carrier. Above it here is the intermembrane space; below, the matrix, where the citric acid cycle and the breakdown of fatty acids make the NADH and FADH2 that feed the chain. Its two faces are drawn as two thin sheets.' },
     { id: 'micro-at-c1', name: 'Complex I', kind: `${nm(T.CI[0])} long · NADH dehydrogenase`, cls: 'organ', color: [0.18, 0.3, 0.58], geometry: fin(c1), label: at(-27, -h - 6, 4.5),
       clue: 'The largest of the chain and its usual entry point: it takes a pair of electrons from NADH, hands them to the small carrier in the membrane, and pumps four protons across.',
       description: 'NADH dehydrogenase: an L-shaped giant with one arm in the membrane and one in the matrix. It takes two electrons from NADH (regenerating NAD+), passes them through iron–sulphur clusters to ubiquinone, and pumps four protons out of the matrix.' },
@@ -66,7 +66,7 @@ function atp() {
       clue: 'A small protein with a haem, loosely attached to the outer face of the membrane, ferrying one electron at a time between the last two complexes. If it leaks out into the cytosol the cell kills itself.',
       description: 'A small water-soluble protein with a haem, on the intermembrane face. It carries one electron at a time from complex III to complex IV. Released into the cytosol when the mitochondrion is damaged, it triggers apoptosis.' },
     { id: 'micro-at-c4', name: 'Complex IV', kind: `${nm(T.CIV)} tall · cytochrome c oxidase`, cls: 'organ', color: [0.14, 0.42, 0.46], geometry: fin(c4), label: at(13, h + 1.2, 3.6),
-      clue: 'The end of the chain: it hands the electrons to oxygen, making water. This is the only reason we breathe; cyanide and carbon monoxide stop it.',
+      clue: 'The end of the chain: it hands the electrons to oxygen, making water. This is what the oxygen we breathe is for; cyanide and carbon monoxide stop it.',
       description: 'Cytochrome c oxidase. It passes the electrons to O2, the final electron acceptor, reducing it to water (four electrons and four protons for each O2), and pumps two more protons for each pair. Without oxygen the chain backs up and stops. Cyanide and carbon monoxide block it.' },
     { id: 'micro-at-f0', name: 'ATP synthase: rotor in the membrane', kind: 'F0 · turned by protons', cls: 'organ', color: [0.55, 0.34, 0.12], geometry: fin(merge(f0)), label: at(sx + 4.4, h + 0.5, 0),
       clue: 'A ring of subunits set in the membrane that turns as protons flow back through it, down their gradient: a turbine driven by the gradient the chain has built.',
@@ -90,5 +90,5 @@ export const scene: MicroScene = {
   key: 'atp', title: 'Making ATP: the electron transport chain', view: [0.2, 0.15, 1], build: atp,
   names: ["Inner mitochondrial membrane", "Complex I", "Complex II", "Ubiquinone (coenzyme Q)", "Complex III", "Cytochrome c", "Complex IV", "ATP synthase: rotor in the membrane", "ATP synthase: head in the matrix", "Protons"],
   of: () => false,
-  blurb: 'A strip of the inner mitochondrial membrane: the four complexes that pass electrons to oxygen and pump protons, and the ATP synthase that the protons turn.',
+  blurb: 'A strip of the inner mitochondrial membrane: the four complexes that pass electrons to oxygen, three of them pumping protons, and the ATP synthase that the protons turn.',
 };
