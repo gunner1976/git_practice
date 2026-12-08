@@ -8,9 +8,9 @@ import { rng, merge, V, stick, type MicroPart, type MicroScene } from './kit.ts'
 const Y = {
   /** metres of the scene per micrometre: 5000 times life size */
   U: 5e-3,
-  /** the cell at the start (a primary spermatocyte). reference: about 16-20 um */
-  CELL: 18,
-  /** chromosomes drawn: a long pair and a short pair. reference: 2-10 um long, about 0.7 um per chromatid; a human cell has 23 pairs */
+  /** the cell at the start (a primary spermatocyte). measured: freshly isolated human pachytene (primary) spermatocytes: diameter 14 to 16 um (Liu Y et al., Sci Rep 2015;5:8084 (PMC5155379); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5155379&rettype=xml) */
+  CELL: 16,
+  /** chromosomes drawn: a long pair and a short pair. measured: single chromatid width 0.68 +/- 0.04 um, paired chromosome 1.23 um, 66 Mb per um of length (so about 0.7-4 um long) by volume EM; largest human chromatid about 0.6 um by about 7 um (Daban) (Cisneros-Soberanis F et al., J Cell Biol 2024 (PMC11346515); Daban JR, Sci Rep 2015 (PMC4597206); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11346515&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4597206&rettype=xml). Lengths of 5 and 3 um fall inside the published span (about 0.7 to 7 um for mitotic metaphase chromosomes); the upper end of the assumed 2-10 um was not confirmed (10 um is seen only in spread preparations, not checked) */
   CHROMOSOME: [5, 3, 0.7] as [number, number, number],
   /** how many times too thick the spindle fibres are drawn (a microtubule is 25 nm) */
   FIBRE_DRAWN: 5,

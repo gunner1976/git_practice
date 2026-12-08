@@ -8,15 +8,15 @@ import { blob, rng, merge, V, tube, box, type MicroPart, type MicroScene } from 
 const H = {
   /** metres of the scene per micrometre: 800 times life size */
   U: 8e-4,
-  /** a cartilage cell. reference: 10-30 um, larger deeper in */
-  CHONDROCYTE: 18,
-  /** the perichondrium. reference: a few cell layers, tens of um */
-  PERICHONDRIUM: 30,
-  /** a collagen fibre of tendon, across. reference: 1-20 um; fibres are grouped in fascicles of 50-300 um */
+  /** a cartilage cell. measured: chondrocytes 10 to 30 um in diameter (Scholten); mean cell diameter 13 um in adult human articular cartilage (Hunziker) (Scholten PM et al., J Biomed Mater Res A 2011 (PMC3139701); Hunziker EB et al., Osteoarthritis Cartilage 2002;10:564 (PMID 12127837, abstract); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3139701&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12127837&rettype=abstract&retmode=text). The larger-deeper-in gradient was not checked */
+  CHONDROCYTE: 15,
+  /** the perichondrium. measured: 186 +/- 146 um, range 90-596 um, on human nasal cartilage (Karacalar et al. 2005, Aesthetic Plast Surg; https://pubmed.ncbi.nlm.nih.gov/16044238/); no measurement on airway or rib cartilage was found */
+  PERICHONDRIUM: 100,
+  /** a collagen fibre of tendon, across. measured: type I collagen fibers: length about mm and diameter about 10 um (Salvatore); fiber diameters consistently between 10 and 50 um in rat tendons, said to be conserved in larger species (Lee); fascicles 50-300 um (Wikipedia) (Salvatore L et al., Front Bioeng Biotechnol 2021 (PMC8112590); Lee AH, Elliott DM, J Anat 2019 (PMC6326909, abstract); Wikipedia, Tendon (last resort, for fascicles only); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8112590&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6326909&rettype=xml ; https://en.wikipedia.org/wiki/Tendon) */
   FIBRE: 12,
   /** a tendon cell: length and width. reference: long and flat, tens of um by a few um */
   TENOCYTE: [60, 6] as [number, number],
-  /** capillary. reference: 5-10 um */
+  /** capillary. measured: diameter of a capillary lumen ranges from 5-10 micrometers (OpenStax Anatomy and Physiology 2e sec. 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 8,
 };
 
@@ -62,7 +62,7 @@ function cartilage() {
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. Left: hyaline cartilage, ${T} µm of it from the perichondrium inward. Right: tendon, cut along its fibres.`,
-    'The four families of tissue: epithelial, connective, muscle and nervous. Cartilage, tendon, bone, fat and blood are all connective tissue: few cells in a great deal of matrix that the cells make.',
+    'The four families of tissue: epithelial, connective, muscle and nervous. Cartilage, tendon, bone, fat and blood are all connective tissue. In most of them a few cells lie in a great deal of matrix that the cells make; fat is the exception (mostly cells, little matrix), and the fluid matrix of blood, the plasma, is not made by the blood cells.',
     'Simplified: the cartilage cells are drawn on the cut face; the matrix and fibres are plain shapes.',
   ];
   return { parts, facts };

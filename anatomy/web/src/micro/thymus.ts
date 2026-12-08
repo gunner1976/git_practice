@@ -12,9 +12,9 @@ const T = {
   LOBULE: [1700, 1400] as [number, number],
   /** depth of the cortex. reference */
   CORTEX: 330,
-  /** thymic (Hassall's) corpuscle. reference: 20-100 um, to 200 */
+  /** thymic (Hassall's) corpuscle. measured: Hassall corpuscles vary in size from 25 to 200 um in diameter (Bergman, Afifi and Heidger, Atlas of Microscopic Anatomy, Plate 9.169 (anatomyatlases.org); https://anatomyatlases.org/MicroscopicAnatomy/Section09/Plate09169.shtml) */
   HASSALL: 90,
-  /** thymocyte; epithelial reticular cell; macrophage. reference: 6-9 um; 15-20 um; 15-20 um */
+  /** thymocyte; epithelial reticular cell; macrophage. measured: largest cortical lymphocytes about 9 um; human alveolar macrophages 21.2 +/- 0.3 um (Bergman, Afifi and Heidger, Atlas of Microscopic Anatomy, Plate 9.169; BioNumbers 103565 (Krombach 1997); https://anatomyatlases.org/MicroscopicAnatomy/Section09/Plate09169.shtml). MACROPHAGE 18 um is at the edge of 15% below the 21.2 um alveolar macrophage figure (snippet only, not thymic). EPITHELIAL 18 um not covered: no size for epithelial reticular cells found */
   THYMOCYTE: 8, EPITHELIAL: 18, MACROPHAGE: 18,
   /** how many times too large the cells are drawn */
   CELL_DRAWN: 2,

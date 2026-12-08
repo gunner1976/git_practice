@@ -10,7 +10,7 @@ const O = {
   U: 1e-3,
   /** basilar membrane: width and thickness. measured: 126 um wide at the base of the cochlea to 418 um at the apex; its fibrous layer is about 1 um thick, and with the layer of cells that covers it underneath 12-25 um, drawn here as one (Liu et al. 2015 Cell Tissue Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC4412841/) */
   BM: [300, 12] as [number, number],
-  /** height of the organ, basilar membrane to the tops of the hair cells. reference: no human figure found; in the guinea pig the pillar cells that span it are 55-75 um */
+  /** height of the organ, basilar membrane to the tops of the hair cells. measured: human inner pillar cell rod 43-62 um and outer pillar cell 46-99 um long, base to apex (Giese et al. 2024, J Anat (PMC11259753); https://pmc.ncbi.nlm.nih.gov/articles/PMC11259753/) */
   HEIGHT: 55,
   /** inner hair cell: length and width. measured: average inner hair cell length 34.0 um (SD 4.4, n = 31), no systematic change along the cochlea (PLoS One 2012;7:e49338, Structure and Mechanics of Supporting Cells in the Guinea Pig Organ of Corti (PMC3492263); https://pmc.ncbi.nlm.nih.gov/articles/PMC3492263/). Animal: guinea pig. Width 10 not found in any source. A physics review gives about 30 um for inner hair cells (snippet) */
   IHC: [34, 10] as [number, number],

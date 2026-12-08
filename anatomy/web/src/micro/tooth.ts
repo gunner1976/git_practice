@@ -8,12 +8,12 @@ import { merge, V, tube, plate, type MicroPart, type MicroScene } from './kit.ts
 const T = {
   /** metres of the scene per millimetre: 20 times life size */
   U: 0.02,
-  /** a lower premolar: crown height, root length, crown width. reference: about 8, 14 and 7 mm */
+  /** a lower premolar: crown height, root length, crown width. measured: mandibular first premolar mesiodistal width 7.03-7.17 mm; mean tooth length 22.48 +/- 1.74 mm (Rakhshan et al. 2022, Biomed Res Int (PMC8853791), Table 2; Alhadainy 2012, J Adv Res (PMC4195450); https://pmc.ncbi.nlm.nih.gov/articles/PMC8853791/). The split into crown and root was not verified from a measured source: only a lecture-slide snippet gave root length 14 mm, and the Wheeler table (8.5 and 14 mm) could not be opened */
   CROWN: 8, ROOT: 14, WIDTH: 7.2,
-  /** enamel at the cusp. reference: up to 2-2.5 mm, thinning to nothing at the neck */
+  /** enamel at the cusp. measured: buccal cusp enamel thickness 2.1 mm, internal cusp slope 1.8 mm (mandibular second molar) (dental materials study (search snippet; result list included PMC2100299 and PMC3698988); https://pmc.ncbi.nlm.nih.gov/articles/PMC2100299/figure/fig09). Note that micro-CT work on molars (Suwa and Kono 2005, snippet) describes enamel right at the cusp tip as thin, with the thickest enamel on the cusp slopes */
   ENAMEL: 2,
-  /** cementum near the tip of the root; periodontal ligament. reference: 0.05-0.2 mm; 0.15-0.4 mm */
-  CEMENTUM: 0.15, PDL: 0.25,
+  /** cementum near the tip of the root; periodontal ligament. measured: cementum thickness 50-150 um, thicker in the apical third; normal periodontal ligament width 0.15-0.21 mm (Raju et al. 2016, J Forensic Dent Sci (PMC5210111); Mortazavi and Baharvand 2016, Imaging Sci Dent (PMC5192020); https://pmc.ncbi.nlm.nih.gov/articles/PMC5192020/). CEMENTUM 0.15 mm fits (https://pmc.ncbi.nlm.nih.gov/articles/PMC5210111/, range cited in the paper; snippets of other reviews give 50-200 um apically). PDL 0.25 mm is slightly above the peer-reviewed 0.15-0.21 mm; the wider 0.15-0.38 mm range was found only on Wikipedia (Periodontal fiber, snippet) */
+  CEMENTUM: 0.15, PDL: 0.2,
   /** bone crest below the neck of the tooth. measured: radiographic CEJ-to-crest distance 0.4-1.9 mm (95% limits) at sites with no attachment loss (Hausmann et al. 1991, J Periodontol 62:570 (PMID 1941497); https://pubmed.ncbi.nlm.nih.gov/1941497/) */
   CREST: 1.6,
 };

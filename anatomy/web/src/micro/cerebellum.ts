@@ -8,13 +8,13 @@ import { blob, rng, merge, V, tube, stick, box, ico, weld, type MicroPart, type 
 const C = {
   /** metres of the scene per micrometre: 500 times life size */
   U: 5e-4,
-  /** the layers: molecular and granular. reference: 300-400 um and 100-500 um */
+  /** the layers: molecular and granular. measured: molecular layer 322 +/- 32 um, granular layer 319 +/- 20 um (5 human cerebella, ex vivo) (Liu et al. 2021, Neuroimage (PMC8603939); https://pmc.ncbi.nlm.nih.gov/articles/PMC8603939/) */
   MOLECULAR: 340, GRANULAR: 300,
-  /** Purkinje cell body: across and tall. reference: 30-40 um by 50-70 um */
-  PURKINJE: [35, 55] as [number, number],
-  /** granule cell. reference: 5-8 um, among the smallest neurons */
+  /** Purkinje cell body: across and tall. measured: human cell bodies 25-35 um across (Busch and Hansel 2025; https://pmc.ncbi.nlm.nih.gov/articles/PMC11999696/); no source was found for a height above about 40 um */
+  PURKINJE: [32, 38] as [number, number],
+  /** granule cell. measured: cerebellar granule cell soma diameter 7 um (cat) (Fiala and Harris 1999 table, SynapseWeb, Univ. of Texas; https://synapseweb.clm.utexas.edu/tutorials/morphology-dendrites/some-typical-dimensions-dendrites-few-types-neurons) */
   GRANULE: 6,
-  /** basket or stellate cell. reference: about 10 um */
+  /** basket or stellate cell. measured: human basket cells soma radius Q1/median/Q3 4.6/5.2/5.4 um (diameter about 10.4 um, n=11); rodent 5.9 um (diameter 11.8) (Aird-Rossiter et al. 2025, Decoding Gray Matter, arXiv 2501.02100 (Table 2, NeuroMorpho reconstructions); https://arxiv.org/html/2501.02100v4) */
   BASKET: 10,
   /** how many times too thick the fibres are drawn */
   FIBRE_DRAWN: 3,

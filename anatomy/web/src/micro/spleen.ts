@@ -8,17 +8,17 @@ import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene 
 const S = {
   /** metres of the scene per micrometre: 250 times life size */
   U: 2.5e-4,
-  /** follicle and its germinal centre, across. reference: 0.25-1 mm */
-  FOLLICLE: 460, GERMINAL: 240,
+  /** follicle and its germinal centre, across. measured: mean follicle diameter 214-224 +/- 45 um (Milicevic et al. 2010, Pathol Oncol Res); the germinal centre is drawn in proportion */
+  FOLLICLE: 220, GERMINAL: 115,
   /** the sheath of T cells round the central arteriole, across; the arteriole. reference: 100-300 um; 30-60 um */
   SHEATH: 280, ARTERIOLE: 50,
   /** marginal zone, thickness. reference: about 100 um */
   MARGINAL: 80,
   /** venous sinusoid, across. reference: 20-40 um (to 100) */
   SINUS: 40,
-  /** macrophage. reference: 15-25 um */
+  /** macrophage. measured: human alveolar macrophages 21.2 +/- 0.3 um in diameter (n=10) (BioNumbers 103565, from Krombach et al. 1997; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103565) */
   MACROPHAGE: 20,
-  /** capsule. reference: about 0.1 mm in man, with few muscle cells */
+  /** capsule. measured: mean capsular thickness 107.71 +/- 8.70, 125.71 +/- 31.29 and 136.39 +/- 6.49 um in three age groups (cadaver study of the human splenic capsule indexed at BVS (sea-167456); https://pesquisa.bvsalud.org/gim/resource/en/sea-167456). Human cadavers; a second study in the same snippet gave 84.6, 117.9 and 132.2 um */
   CAPSULE: 110,
 };
 

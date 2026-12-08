@@ -8,13 +8,13 @@ import { blob, merge, V, tube, type MicroPart, type MicroScene } from './kit.ts'
 const F = {
   /** metres of the scene per millimetre: 1.6 times life size */
   U: 1.6e-3,
-  /** the heart, across. reference: about 40 mm at term */
+  /** the heart, across. measured: heart width (cm) = 0.12 x gestational age (weeks) - 0.76, i.e. 40 mm at 40 weeks, 38 mm at 38 weeks (Lussier EC et al., PLoS One 2020;15:e0233179 (PMC7316227), Table 1; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7316227&rettype=xml) */
   HEART: 40,
-  /** vessels, across: umbilical vein, an umbilical artery, ductus venosus, ductus arteriosus, aorta, pulmonary trunk, venae cavae. reference: about 8, 4, 2, 5, 7, 8 and 6 mm at term */
+  /** vessels, across: umbilical vein, an umbilical artery, ductus venosus, ductus arteriosus, aorta, pulmonary trunk, venae cavae. measured: UV area 52.1 mm2 (= 8.1 mm across) and each UA area 15.2-15.5 mm2 (= 4.4 mm) after 30 weeks; DV 1.81 mm after 30 weeks; DA 3.6 mm (Lussier, 38 wk) to 6.3 mm (Garcia-Canadilla, 40 wk); aorta 6.3 mm annulus (38 wk), 8.7 mm ascending and 6.6 mm descending (40 wk); pulmonary 7.5 mm annulus (38 wk), 9.2 mm main artery (40 wk); SVC median 5.2 mm at 40 wk (2.5th-97.5th: 3.7-6.8); IVC 4.3 mm in third-trimester controls (Rostamzadeh S et al., Iran J Radiol 2015 (PMC4623771); Pokharel P, Ansari MA, JNMA 2017 (PMID 28598448, abstract); Lussier EC et al., PLoS One 2020 (PMC7316227); Garcia-Canadilla P et al., PLoS Comput Biol 2014 (PMC4055406), Table 1; Stefopoulou M et al., Front Pediatr 2021 (PMC8289903), Table 2; Ayas Ozkan M et al., J Clin Med 2026 (PMC12898270); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4623771&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28598448&rettype=abstract&retmode=text ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7316227&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4055406&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8289903&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12898270&rettype=xml) */
   UV: 8, UA: 4, DV: 2, DA: 5, AORTA: 7, PT: 8, CAVA: 6,
-  /** foramen ovale. reference: about 5-7 mm */
+  /** foramen ovale. measured: mean foramen ovale width increased from 3 mm at 18 weeks to 6 mm at term (Kiserud T, Rasmussen S, Ultrasound Obstet Gynecol 2001;17:119 (PMID 11251919, abstract); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11251919&rettype=abstract&retmode=text) */
   FO: 6,
-  /** the placenta: across and thick. reference: about 200 mm by 25 mm */
+  /** the placenta: across and thick. measured: normal placenta about 22 cm in diameter, 2 to 2.5 cm thick (Rathbun KM, Hildebrand JP, Placenta Abnormalities, StatPearls 2022 (PMID 29083591, abstract); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29083591&rettype=abstract&retmode=text). Another StatPearls page (20 cm by 3 cm) was seen only in a search snippet */
   PLACENTA: [200, 25] as [number, number],
   /** length of umbilical cord drawn; in life it is about 500-600 mm and coiled */
   CORD_DRAWN: 150,
@@ -31,7 +31,7 @@ function fetal() {
   const aorta = merge([t([[10, 64, 0], [6, 82, 2], [6, 98, -2], [10, 102, -10], [11, 96, -14], [9, 60, -18], [7, 0, -18], [5, -52, -16]], F.AORTA, 8), t([[6, 99, -3], [4, 112, -4], [2, 124, -4]], 4), t([[9, 101, -8], [14, 114, -8], [16, 124, -8]], 4), t([[5, -52, -16], [-8, -66, -14]], 4), t([[5, -52, -16], [18, -66, -14]], 4)]);
   const ua = merge([-1, 1].map((s) => t([[5 + s * 9, -62, -14], [s * 16, -60, 4], [s * 9, -44, 26], [s * 3, -36, 33], [s * 3 + 30, -44, 60], [s * 3 + 70, -70, 80], [110 + s * 6, -96, 70 + s * 4]], F.UA, 6)));
   const uv = t([[112, -92, 72], [72, -64, 84], [32, -40, 62], nav, [-3, -22, 28], [-7, -4, 18], [-9, 6, 8]], F.UV, 7);
-  const dv = t([[-9, 6, 8], [-10, 14, 0], [-11, 24, -5]], F.DV + 1, 4), portal = t([[-9, 6, 8], [-18, 8, 6], [-28, 12, 4]], 4, 4);
+  const dv = t([[-9, 6, 8], [-10, 14, 0], [-11, 24, -5]], F.DV, 4), portal = t([[-9, 6, 8], [-18, 8, 6], [-28, 12, 4]], 4, 4);
   const liver = new THREE.SphereGeometry(1, 28, 18, Math.PI, Math.PI).scale(30, 17, 20).translate(-12, 14, 0);
   const lungs = merge([blob(14, 24, 12, -30, 80, -12, 16), blob(13, 23, 12, 30, 80, -14, 16)]);
   const placenta = new THREE.CylinderGeometry(F.PLACENTA[0] / 2, F.PLACENTA[0] / 2 * 0.94, F.PLACENTA[1], 40).rotateZ(-0.5).rotateX(0.3).translate(190, -150, 60);
@@ -59,7 +59,7 @@ function fetal() {
       clue: 'Filled mostly through the opening from the other side, not from the lungs. Its blood, the best in the heart, goes first to the heart muscle and the brain.',
       description: 'The left side is filled mainly through the foramen ovale, since little blood returns from the lungs. It pumps this better-oxygenated blood into the ascending aorta: the coronary arteries and the arteries to the head leave first.' },
     { id: 'micro-fc-pt', name: 'Pulmonary trunk', kind: `${mm(F.PT)} · little goes on to the lungs`, cls: 'vein', color: [0.35, 0.3, 0.65], geometry: fin(pt), label: at(-1, 78, 12),
-      clue: 'The artery leaving the right ventricle. Only about a tenth of its flow continues into the lungs, whose vessels are clamped down; the rest takes a short cut.',
+      clue: 'The artery leaving the right ventricle. Only about a fifth of its flow (a tenth of the heart\'s whole output) continues into the lungs, whose vessels are clamped down; the rest takes a short cut., whose vessels are clamped down; the rest takes a short cut.',
       description: 'The lungs are full of fluid and their vessels are constricted (low oxygen constricts pulmonary vessels, the opposite of its effect elsewhere), so their resistance is high and only about a tenth of the output passes through them.' },
     { id: 'micro-fc-da', name: 'Ductus arteriosus', kind: `${mm(F.DA)} · pulmonary trunk to aorta`, cls: 'vein', color: [0.45, 0.25, 0.7], geometry: fin(da), label: at(7, 97.5, -6),
       clue: 'The third shunt: a short, muscular vessel joining the artery to the lungs with the body\'s main artery. It carries most of the right ventricle\'s output past the lungs.',
@@ -68,7 +68,7 @@ function fetal() {
       clue: 'The body\'s main artery. Beyond the point where the short cut from the lung artery joins it, its blood is a poorer mixture than what went to the head.',
       description: 'The ascending aorta and arch carry the best blood to the heart and head. The descending aorta, after the ductus arteriosus has joined, carries a less oxygenated mixture (about 60% saturated) to the trunk and legs, and most of it goes on to the placenta.' },
     { id: 'micro-fc-ua', name: 'Umbilical arteries', kind: `two · ${mm(F.UA)} · to the placenta`, cls: 'vein', color: [0.3, 0.3, 0.7], geometry: fin(ua), label: at(16, -60, 6),
-      clue: 'Two vessels that leave the arteries of the pelvis, run up to the navel and out along the cord. Though they lead away from the heart, they carry the fetus\'s most used blood.',
+      clue: 'Two vessels that leave the main vessels of the pelvis, run up to the navel and out along the cord. Though they lead away from the heart, Though they lead away from the heart, they carry oxygen-poor blood and wastes out to the placenta to be refreshed..',
       description: 'Two arteries branch from the internal iliac arteries, pass beside the bladder to the navel and run in the cord to the placenta, carrying oxygen-poor blood and wastes. After birth they close (the medial umbilical ligaments). The cord: two arteries and one vein in a jelly.' },
     { id: 'micro-fc-svc', name: 'Superior vena cava', kind: `${mm(F.CAVA)} · from the head`, cls: 'vein', color: [0.25, 0.3, 0.7], geometry: fin(svc), label: at(-16, 104, 2),
       clue: 'The great vein from the head and arms. Its oxygen-poor stream crosses the right atrium downward into the right ventricle, hardly mixing with the stream from below.',

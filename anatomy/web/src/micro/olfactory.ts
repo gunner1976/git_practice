@@ -8,15 +8,15 @@ import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene 
 const O = {
   /** metres of the scene per micrometre: 600 times life size */
   U: 6e-4,
-  /** thickness of the olfactory epithelium. reference: about 60-70 um */
-  EPI: 70,
-  /** receptor neuron: cell body, and the length of its cilia. reference: 5-8 um; cilia 30-200 um, lying in the mucus */
-  NEURON: 7, CILIA: 40,
-  /** layers above: connective tissue, and the bone (cribriform plate). reference: the plate is thin, 0.1-1 mm */
-  LAMINA: 110, BONE: 150,
-  /** glomerulus, across. reference: 50-200 um */
+  /** thickness of the olfactory epithelium. measured: mean epithelial height 53.2 (age 30-39), 43.5 (40-49), 27.2 (50-59), 20.4 (60 and over) in men, similar in women; Gray (Standring 2005) cited as up to 100 um (Jafari 2006, PhD thesis, Univ. of Health Sciences Lahore (human olfactory mucosa); https://www.uhs.edu.pk/downloads/dr_fahim_thesis.pdf) */
+  EPI: 55,
+  /** receptor neuron: cell body, and the length of its cilia. measured: human receptor cell bodies about 4 to 6 um, 10 to 20 cilia each; mouse cilia generally 10-25 um, occasionally 40-45 um (Review in J Neurol Surg B Skull Base 2014 (PMC4176544); BioNumbers 112193 (mouse, snippet); https://pmc.ncbi.nlm.nih.gov/articles/PMC4176544/). CILIA 40 um: no human length found; the mouse figure (BioNumbers snippet, page timed out when opened) puts 40 at the long end; Wikipedia says up to 100 um without naming a species */
+  NEURON: 6, CILIA: 40,
+  /** layers above: connective tissue, and the bone (cribriform plate). measured: lamina propria 140-143 um in adults (Jafari 2006, thesis); the plate measured from 9 to 522 um */
+  LAMINA: 140, BONE: 150,
+  /** glomerulus, across. measured: in mammals glomeruli typically range between 50 and 120 um in diameter (Wikipedia, Glomerulus (olfaction), citing Pinching and Powell 1971 and Kosaka 1998 (last resort); https://en.wikipedia.org/wiki/Glomerulus_(olfaction)). 2008 (PMC2440537) measured human glomeruli but gives the diameters only in a supplement; one search snippet of a comparative table suggested about 60 um for humans but the table was garbled and the page blocked. Mouse median 77.5 um (snippet) */
   GLOM: 110,
-  /** mitral cell body. reference: 20-30 um */
+  /** mitral cell body. measured: mitral cells have large cell bodies (over 20 um) (Nagayama, Homma and Imamura 2014, Front Neural Circuits (PMC4153298); https://pmc.ncbi.nlm.nih.gov/articles/PMC4153298/) */
   MITRAL: 26,
   /** how many times too thick the axons and cilia are drawn */
   FIBRE_DRAWN: 3,
@@ -28,7 +28,7 @@ function olfactory() {
   const holes = [-120, 20, 150], gc = holes.map((x, i) => V(x + (i - 1) * 6, yB + 40 + O.GLOM / 2, 0));
   let nAt = V(0, 0, -99);
   for (let k = 0; k < 22; k++) {
-    const x = -W + 14 + k * 18.5 + rand() * 4, z = -D + 8 + rand() * (2 * D - 16), ys = 22 + rand() * 26, h = holes.reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a)), g = gc[holes.indexOf(h)];
+    const x = -W + 14 + k * 18.5 + rand() * 4, z = -D + 8 + rand() * (2 * D - 16), ys = 16 + rand() * 24, h = holes.reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a)), g = gc[holes.indexOf(h)];
     neu.push(blob(O.NEURON / 2, O.NEURON / 2 + 1, O.NEURON / 2, x, ys, z, 8), stick(V(x, ys, z), V(x, y0 + 1, z), 0.5 * f, 4), blob(1.8, 1.4, 1.8, x, y0, z, 6),
       tube([V(x, ys, z), V(x + (h - x) * 0.25, yE + 20, z * 0.7), V(h + (rand() - 0.5) * 14, yL - 10, z * 0.3), V(h + (rand() - 0.5) * 12, yB + 6, z * 0.3), g.clone().add(V((rand() - 0.5) * 50, -O.GLOM * 0.3, (rand() - 0.5) * 30))], 0.3 * f, 4, 5));
     for (let j = 0; j < 7; j++) { const a = (j / 7) * 2 * Math.PI + rand(), l = O.CILIA * (0.6 + 0.4 * rand()); cil.push(tube([V(x, y0 - 1, z), V(x + Math.cos(a) * l * 0.4, y0 - 5 - rand() * 4, z + Math.sin(a) * l * 0.3), V(x + Math.cos(a) * l, y0 - 7 - rand() * 6, z + Math.sin(a) * l * 0.6)], 0.12 * f, 3, 3)); }

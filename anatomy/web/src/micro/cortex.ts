@@ -8,15 +8,17 @@ import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene 
 const X = {
   /** metres of the scene per micrometre: 200 times life size */
   U: 2e-4,
-  /** thickness of the six layers, I to VI. reference: 2-4 mm in all; proportions as in association cortex */
+  /** thickness of the six layers, I to VI. measured: total cortical thickness 2.5 mm on the analysed human cortex block (Cassot et al. 2006, Microcirculation 13:1-18 (author PDF); http://www.zib.de/userpage/prohaska/2005/docs/Cassot_et_al_Microcirculation2006.pdf). A search snippet of a review also gave von Economo global mean about 2.5 mm, range 1.3-4.5 mm */
   LAYERS: [250, 200, 600, 300, 500, 650] as number[],
-  /** pyramidal cell bodies: layer III and layer V. reference: 15-25 um, and 30-50 um (the giant cells of the motor cortex reach 100) */
+  /** pyramidal cell bodies: layer III and layer V. measured: human pyramidal soma radius Q1/median/Q3 7.2/8.3/9.4 um (diameter about 14-19 um, n=2403); Betz cells 60-110 um long (Aird-Rossiter et al. 2025, Decoding Gray Matter, arXiv 2501.02100 (Table 2, NeuroMorpho reconstructions); Szocsics et al. 2021, Brain Struct Funct (PMC7817582); https://arxiv.org/html/2501.02100v4) */
   PYR: [20, 40] as [number, number],
-  /** stellate (granule) cell. reference: under 10 um */
+  /** stellate (granule) cell. measured: human granule-type neurons soma radius Q1/median/Q3 3.1/4.0/7.4 um (diameter about 8 um, n=82); human GABAergic interneurons radius 4.5 um (diameter 9 um, n=6) (Aird-Rossiter et al. 2025, Decoding Gray Matter, arXiv 2501.02100 (Table 2, NeuroMorpho reconstructions); https://arxiv.org/html/2501.02100v4) */
   STELLATE: 9,
-  /** astrocyte body and the reach of its processes; oligodendrocyte; microglial cell. reference: 10 um and 50 um; 8 um; 6 um */
-  ASTRO: [10, 50] as [number, number], OLIGO: 8, MICRO: 6,
-  /** capillary. reference: 5-8 um */
+  /** astrocyte body and the reach of its processes. measured: a human protoplasmic astrocyte spans 143 +/- 6 um, its longest process 98 um; in rodents 56 um (Oberheim et al. 2009, J Neurosci; https://pmc.ncbi.nlm.nih.gov/articles/PMC2819812/). The cell body, about 10 um, was not found in a source */
+  ASTRO: [10, 70] as [number, number],
+  /** oligodendrocyte; microglial cell. reference: about 8 um; 6 um (the figures found are for rodent and monkey) */
+  OLIGO: 8, MICRO: 6,
+  /** capillary. measured: human cortex capillaries mean diameter 5.91 um (SD 1.30) and 6.56 um (SD 1.27) in two blocks; 7.38 um entorhinal cortex in another study (Cassot et al. 2006, Microcirculation 13:1-18 (Table 3); Mozumder et al. 2019, Neuroimage Clin (PMC6514265) citing Bouras 2006; http://www.zib.de/userpage/prohaska/2005/docs/Cassot_et_al_Microcirculation2006.pdf) */
   CAP: 7,
   /** how many times too thick the dendrites and axons are drawn */
   FIBRE_DRAWN: 5,

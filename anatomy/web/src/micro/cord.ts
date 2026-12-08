@@ -10,8 +10,8 @@ const S = {
   U: 0.012,
   /** the cord, side to side and front to back. measured: C5: transverse 13.3 +/- 2.2 mm, anteroposterior 7.4 +/- 1.6 mm; T8: 8.3 by 6.3 mm; MRI at C4 14 by 8.7 mm (Frostell et al. 2016 Front Neurol (PMC5179522); Sherman et al. 1990 AJNR; https://pmc.ncbi.nlm.nih.gov/articles/PMC5179522/). Front to back 9 is at the upper edge: pooled estimate 7.4 mm (+/- 2 SD 1.6), single MRI series 8.7 mm (snippet) */
   CORD: [13, 8] as [number, number],
-  /** dorsal root ganglion: long and across. reference: no measurement in the neck was found; in the lower back they grow from 4.4 by 3.4 mm (L1) to 11.6 by 6.4 mm (L5) (AJNR Am J Neuroradiol 2006;27:2098; https://pmc.ncbi.nlm.nih.gov/articles/PMC7977208/) */
-  DRG: [7, 5.5] as [number, number],
+  /** dorsal root ganglion: long and across. measured: the C7 ganglion is 10.4 +/- 0.8 by 4.8 +/- 0.9 mm in the cadaver, 9.9 by 4.9 mm on MRI (Zhao et al. 2024; https://pmc.ncbi.nlm.nih.gov/articles/PMC11226549/). C7 and C8 are the largest in the neck */
+  DRG: [10, 5] as [number, number],
   /** the roots, across: dorsal and ventral. measured: dorsal root 4.61 +/- 0.87 mm at C7, ventral root 2.50 +/- 0.55 mm at C5 (Liu et al. 2015 J Spinal Cord Med 38:532; https://pmc.ncbi.nlm.nih.gov/articles/PMC4612209/) */
   DROOT: 4.6, VROOT: 2.5,
   /** the spinal nerve they form. measured: cervical nerve roots 2.4-3.5 mm across by ultrasound in 100 healthy adults (Kido et al. 2019 Data Brief; https://pmc.ncbi.nlm.nih.gov/articles/PMC6864130/) */
@@ -31,19 +31,19 @@ function cord() {
   const whiteG = plate(white, z0, z1 - 0.3), dorsal = horn(dh, z1), ventral = horn(vh, z1), inter = plate(im.map(([x, y]) => new THREE.Vector2(x, y)), z0, z1 - 0.04);
   const canal = new THREE.CylinderGeometry(0.16, 0.16, S.LEN + 0.1, 12).rotateX(Math.PI / 2).translate(0, 0, 0.06);
   const dr: THREE.BufferGeometry[] = [], vr: THREE.BufferGeometry[] = [], drg: THREE.BufferGeometry[] = [], nerve: THREE.BufferGeometry[] = [];
-  const G = V(10.6, 2.9, zr), J = V(16, 0.8, zr), E = 21;
+  const G = V(11.4, 2.9, zr), J = V(18, 0.8, zr), E = 23;
   for (const s of [1, -1]) {
     const m = (v: THREE.Vector3) => V(v.x * s, v.y, v.z);
-    dr.push(tube([V(2.9, 3.4, zr), V(5.2, 4.3, zr), V(7.8, 3.9, zr), G].map(m), S.DROOT / 2, 12, 5), tube([G, V(13.6, 1.9, zr), J].map(m), S.DROOT / 2 - 0.5, 12, 5));
+    dr.push(tube([V(2.9, 3.4, zr), V(5.2, 4.3, zr), V(7.8, 3.9, zr), G].map(m), S.DROOT / 2, 12, 5), tube([G, V(15.2, 1.7, zr), J].map(m), S.DROOT / 2 - 0.5, 12, 5));
     drg.push(blob(S.DRG[0] / 2, S.DRG[1] / 2, S.DRG[1] / 2, 0, 0, 0, 16).rotateZ(-0.42 * s).translate(G.x * s, G.y, G.z));
-    vr.push(tube([V(3.2, -3.3, zr), V(6.5, -3.6, zr), V(11.5, -1.9, zr), J].map(m), S.VROOT / 2, 10, 5));
-    nerve.push(tube([J, V(18.5, 0.5, zr), V(E, 0.2, zr)].map(m), S.NERVE / 2, 12, 5), tube([V(18.3, 0.5, zr), V(19.8, 3.2, zr - 1), V(20.4, 5.4, zr - 2.6)].map(m), 0.8, 8, 5));
+    vr.push(tube([V(3.2, -3.3, zr), V(6.5, -3.6, zr), V(12.5, -2.1, zr), J].map(m), S.VROOT / 2, 10, 5));
+    nerve.push(tube([J, V(20.5, 0.5, zr), V(E, 0.2, zr)].map(m), S.NERVE / 2, 12, 5), tube([V(20.3, 0.5, zr), V(21.8, 3.2, zr - 1), V(22.4, 5.4, zr - 2.6)].map(m), 0.8, 8, 5));
   }
   const dura = new THREE.CylinderGeometry(1, 1, 3, 48, 1, true).scale(a + 2.2, 1, b + 2).rotateX(Math.PI / 2).translate(0, 0, z0 + 1.5);
   // one reflex arc, on the right, drawn on the cut face: far thicker than life
   const zf = z1 + 0.12, zd = zr + S.DROOT / 2 + 0.1, zv = zr + S.VROOT / 2 + 0.1, zn = zr + S.NERVE / 2 + 0.1, zg = zr + S.DRG[1] / 2 + 0.1, r = 0.09;
-  const sens = [tube([V(E, 0.6, zn), V(18, 0.9, zn), V(15.4, 1.4, zd - 0.3), V(12.6, 2.4, zg - 0.3), V(8.4, 3.9, zg - 0.3), V(5.4, 4.3, zd), V(3.4, 3.9, zd - 0.6), V(2.7, 3.2, zf), V(2.2, 1.6, zf), V(2.3, -0.6, zf), V(2.45, -1.55, zf)], r, 6, 6), blob(0.38, 0.38, 0.3, 10.4, 4.1, zg - 0.5, 10), tube([V(10.6, 3.1, zg), V(10.5, 3.6, zg - 0.2), V(10.4, 4.1, zg - 0.5)], r, 6, 3), tube([V(2.2, 1.6, zf), V(1.7, 0.9, zf), V(1.45, 0.45, zf)], r * 0.8, 6, 3)];
-  const mot = [blob(0.42, 0.42, 0.3, 2.5, -1.95, zf, 10), tube([V(2.5, -1.95, zf), V(2.9, -2.8, zf), V(3.6, -3.4, zv), V(6.5, -3.6, zv), V(11.5, -1.9, zv), V(15.6, 0.5, zv + 0.3), V(18, 0.2, zn), V(E, -0.1, zn)], r, 6, 6), tube([V(2.5, -1.95, zf), V(2.9, -1.6, zf), V(3.1, -1.2, zf)], r * 0.7, 5, 3), tube([V(2.5, -1.95, zf), V(2.0, -2.3, zf), V(1.7, -2.7, zf)], r * 0.7, 5, 3)];
+  const sens = [tube([V(E, 0.6, zn), V(20, 0.9, zn), V(17.2, 1.3, zd - 0.3), V(14.2, 2.2, zg - 0.3), V(8.6, 3.8, zg - 0.3), V(5.4, 4.3, zd), V(3.4, 3.9, zd - 0.6), V(2.7, 3.2, zf), V(2.2, 1.6, zf), V(2.3, -0.6, zf), V(2.45, -1.55, zf)], r, 6, 6), blob(0.38, 0.38, 0.3, 11.2, 4.2, zg - 0.5, 10), tube([V(11.4, 3.1, zg - 0.05), V(11.3, 3.7, zg - 0.2), V(11.2, 4.2, zg - 0.5)], r, 6, 3), tube([V(2.2, 1.6, zf), V(1.7, 0.9, zf), V(1.45, 0.45, zf)], r * 0.8, 6, 3)];
+  const mot = [blob(0.42, 0.42, 0.3, 2.5, -1.95, zf, 10), tube([V(2.5, -1.95, zf), V(2.9, -2.8, zf), V(3.6, -3.4, zv), V(6.5, -3.6, zv), V(12.5, -2.1, zv), V(17.6, 0.5, zv + 0.3), V(20, 0.2, zn), V(E, -0.1, zn)], r, 6, 6), tube([V(2.5, -1.95, zf), V(2.9, -1.6, zf), V(3.1, -1.2, zf)], r * 0.7, 5, 3), tube([V(2.5, -1.95, zf), V(2.0, -2.3, zf), V(1.7, -2.7, zf)], r * 0.7, 5, 3)];
   const intn = [blob(0.3, 0.3, 0.25, 1.4, 0.2, zf, 10), tube([V(1.4, 0.2, zf), V(1.3, -0.8, zf), V(1.5, -1.9, zf), V(1.75, -2.35, zf)], r * 0.8, 6, 4), blob(0.36, 0.36, 0.28, 1.85, -2.55, zf, 10)];
 
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
@@ -73,13 +73,13 @@ function cord() {
     { id: 'micro-sc-vroot', name: 'Ventral root', kind: `${mm(S.VROOT)} · motor fibres out`, cls: 'organ', color: [0.45, 0.5, 0.25], geometry: fin(merge(vr)), label: at(V(-6.5, -3.6, zr + S.VROOT / 2)),
       clue: 'The front root of each spinal nerve. Every fibre in it carries commands out of the cord, to muscles and (through ganglia) to glands and organs.',
       description: 'The anterior root: motor (efferent) fibres leaving the cord, the axons of the ventral horn cells and, at some levels, autonomic preganglionic fibres. It has no ganglion.' },
-    { id: 'micro-sc-nerve', name: 'Spinal nerve', kind: `${mm(S.NERVE)} · mixed`, cls: 'organ', color: [0.62, 0.55, 0.2], geometry: fin(merge(nerve)), label: at(V(-19, 0.4, zr + S.NERVE / 2)),
+    { id: 'micro-sc-nerve', name: 'Spinal nerve', kind: `${mm(S.NERVE)} · mixed`, cls: 'organ', color: [0.62, 0.55, 0.2], geometry: fin(merge(nerve)), label: at(V(-21, 0.4, zr + S.NERVE / 2)),
       clue: 'Formed where the two roots join, so it carries fibres going both ways. There are 31 pairs.',
       description: 'The two roots join into a mixed nerve, sensory and motor, which leaves between two vertebrae and at once divides into a small dorsal ramus (to the back) and a large ventral ramus (to the limbs and the front of the trunk). 31 pairs: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral, 1 coccygeal.' },
     { id: 'micro-sc-dura', name: 'Dura mater', kind: 'outer covering, cut back', cls: 'organ', color: [0.36, 0.34, 0.4], geometry: fin(dura), open: true, label: at(V(-(a + 2.2) * 0.7, (b + 2) * 0.72, z0 + 3)),
       clue: 'The tough outermost of the three coverings of the cord and brain.',
       description: 'The outermost and toughest of the three meninges: dura mater, arachnoid mater, pia mater. The cerebrospinal fluid is in the subarachnoid space, between the arachnoid and the pia, which clings to the cord. Outside the dura, in the spinal canal, is the epidural space. Only the dura is drawn, cut back.' },
-    { id: 'micro-sc-sensory', name: 'Sensory neuron', kind: 'drawn far thicker than life', cls: 'organ', color: [0.1, 0.3, 0.8], geometry: fin(merge(sens)), label: at(V(8.4, 3.9, zg - 0.3 + r)),
+    { id: 'micro-sc-sensory', name: 'Sensory neuron', kind: 'drawn far thicker than life', cls: 'organ', color: [0.1, 0.3, 0.8], geometry: fin(merge(sens)), label: at(V(8.6, 3.8, zg - 0.3 + r)),
       clue: 'The first cell of a reflex: it runs from a stretch receptor in the muscle, past its own cell body in the ganglion, into the back of the cord, and straight on to the front horn.',
       description: 'The afferent limb of the knee-jerk reflex. A stretch receptor (muscle spindle) in the quadriceps fires; the impulse passes the cell body in the dorsal root ganglion, enters by the dorsal root, and the axon synapses directly on a motor neuron of the same muscle. One synapse: a monosynaptic reflex. A branch also excites an interneuron, and others carry the news up to the brain. The fibre is drawn about a hundred times too thick to be seen.' },
     { id: 'micro-sc-motor', name: 'Motor neuron', kind: 'drawn far thicker than life', cls: 'organ', color: [0.8, 0.1, 0.08], geometry: fin(merge(mot)), label: at(V(6.5, -3.6, zv + r)),

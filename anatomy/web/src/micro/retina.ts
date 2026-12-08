@@ -14,7 +14,7 @@ const R = {
   ROD_OS: [25, 2] as [number, number],
   /** cone outer segment (shorter and tapered) and the width of its inner segment. measured: primate cone outer segment length 13 um, diameter 3 um at base tapering to 1 um at tip (Pflugers Arch 2007;454:805, Table 2 Physical dimensions of the outer segment (PMC2877390); https://pmc.ncbi.nlm.nih.gov/articles/PMC2877390/table/T2/). The inner-segment width of 6 um was NOT found directly: the nearest figure is a minimum cone-to-cone spacing of 6-8 um in peripheral human retina (snippet) */
   CONE: [13, 6] as [number, number],
-  /** inner segments. reference: about 30 um */
+  /** inner segments. measured: inner segment length = myoid + ellipsoid: rods 12 + 17 = 29 um; foveal cones 14 + 20 = 34 um; perifoveal cones 13 + 16 = 29 um (Spaide and Curcio 2011, Retina 31:1609 (PMC3619110), Table 1; https://pmc.ncbi.nlm.nih.gov/articles/PMC3619110/) */
   IS: 30,
   /** the layers above: outer nuclear, outer plexiform, inner nuclear, inner plexiform, ganglion cells, nerve fibres. measured: beside the fovea 71, 30, 40, 40, 49 and 23 um, the whole retina 335 um; further out 294 um (Beijing Eye Study, BMC Ophthalmol 2020;20:49, Table 2, 384 eyes by OCT; https://pmc.ncbi.nlm.nih.gov/articles/PMC7017623/) */
   ONL: 71, OPL: 30, INL: 40, IPL: 40, GCL: 49, NFL: 23,
