@@ -141,3 +141,37 @@ def save(path, meshes):
     for name, (v, f) in meshes.items():
         w.node(name, [(mat, v, normals(v.astype(np.float64), f.astype(np.int64)), None, f)]); total += len(f)
     w.save(path); print(f'{os.path.basename(path)}: {len(meshes)} meshes, {total} triangles, {os.path.getsize(path) / 1e6:.2f} MB')
+
+
+def entities(path):
+    """What each entity of the file is: {entity id: description}."""
+    cols, rows, on, pending = [], [], False, ''
+    lines = open(path).read().split('\n'); i = 0; out = {}
+    while i < len(lines):
+        s = lines[i].strip()
+        if s.startswith('_entity.'):
+            # either a loop (columns then rows) or a single record (key value pairs)
+            block = []
+            while i < len(lines) and lines[i].strip() != '#': block.append(lines[i]); i += 1
+            keys = [b.strip().split()[0].split('.')[1] for b in block if b.strip().startswith('_entity.')]
+            rest = [b for b in block if not b.strip().startswith('_entity.')]
+            if any(len(b.strip().split(None, 1)) > 1 for b in block if b.strip().startswith('_entity.')):       # single record
+                rec = {}
+                for b in block:
+                    if b.strip().startswith('_entity.'):
+                        p = b.strip().split(None, 1); rec[p[0].split('.')[1]] = shlex.split(p[1])[0] if len(p) > 1 else ''
+                out[rec.get('id', '1')] = rec.get('pdbx_description', '')
+            else:
+                toks = []
+                text = '\n'.join(rest)
+                # semicolon-delimited multi-line values become one token
+                parts = text.split('\n;')
+                flat = []
+                for k, seg in enumerate(parts):
+                    if k % 2 == 1: flat.append(seg.replace('\n', ' ').strip())
+                    else: flat += shlex.split(seg)
+                for r in range(0, len(flat) - len(keys) + 1, len(keys)):
+                    rec = dict(zip(keys, flat[r:r + len(keys)])); out[rec['id']] = rec.get('pdbx_description', '')
+            break
+        i += 1
+    return out

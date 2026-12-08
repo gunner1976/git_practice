@@ -16,6 +16,26 @@
    "what": "human chromatosome: histone octamer, 197 bp DNA, linker histone H1.0 (antibody fragments M, N left out)",
    "method": "cryo-EM, 2.93 A",
    "used_in": "dna"
+  },
+  "5XTH": {
+   "what": "human respiratory supercomplex I1 III2 IV1 (complexes I, III pair and IV together)",
+   "method": "cryo-EM, 3.9 A",
+   "used_in": "atp"
+  },
+  "8GS8": {
+   "what": "human respiratory complex II (succinate dehydrogenase) with ubiquinone-1 bound",
+   "method": "cryo-EM, 2.86 A",
+   "used_in": "atp"
+  },
+  "8H9S": {
+   "what": "human ATP synthase, state 1",
+   "method": "cryo-EM, 2.53 A",
+   "used_in": "atp"
+  },
+  "3ZCF": {
+   "what": "human cytochrome c",
+   "method": "X-ray, 1.65 A",
+   "used_in": "atp"
   }
  }
 }

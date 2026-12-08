@@ -161266,6 +161266,7 @@
  ],
  "scans": {
   "protein": "micro-protein.glb",
-  "dna": "micro-dna.glb"
+  "dna": "micro-dna.glb",
+  "atp": "micro-atp.glb"
  }
 }
