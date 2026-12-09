@@ -78,6 +78,8 @@ button { -webkit-user-select: none; user-select: none; }
 /* Shell */
 .app { min-height: 100dvh; }
 .largebar { display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 18px) 20px 8px; max-width: 760px; margin: 0 auto; }
+.largebar { flex-wrap: wrap; }
+.home-link { flex-basis: 100%; display: inline-flex; align-items: center; gap: 2px; min-height: 32px; margin-left: -4px; color: var(--accent); font-weight: 600; font-size: .95rem; text-decoration: none; }
 .largebar h1 { flex: 1; margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -.025em; }
 .round-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface); color: var(--text); cursor: pointer; }
 .navbar { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: calc(env(safe-area-inset-top) + 6px) 8px 6px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }

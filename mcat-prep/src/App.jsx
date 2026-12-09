@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { HUB_URL } from './lib/links.js';
 import { useEvents, useAuth, useSyncState } from './lib/store.js';
 import { bank, flat, lessons, diagrams } from './lib/bank.js';
 import { derive } from './lib/derive.mjs';
@@ -138,6 +139,7 @@ export default function App() {
         </header>
       ) : (
         <header className="largebar">
+          <a className="home-link" href={HUB_URL} aria-label="Back to the home page"><Icon name="back" size={18} /><span>Home</span></a>
           <h1>{screen.title}</h1>
           <span className={`sync-dot sync-${sync.status}`} title={`Saved: ${sync.status}`} />
           <button className="round-btn" onClick={() => go('settings')} aria-label="Settings"><Icon name="settings" size={20} /></button>
