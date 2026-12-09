@@ -4,6 +4,8 @@ import { Icon, Tile, Row, Group, Ring, Status, daysBetween, todayISO, pct } from
 import { estimate, status } from '../lib/mastery.mjs';
 import { useActivePlan } from '../lib/usePlan.js';
 import { passageSet, topicDrill, adaptive } from '../lib/select.mjs';
+import { useApply, upcoming } from '../lib/apply.js';
+import { DueChip } from './Apply.jsx';
 
 const greet = () => {
   const h = new Date().getHours();
@@ -33,6 +35,8 @@ export default function Today({ derived, bank, flat, go, start }) {
     .sort((a, b) => a.mastery - b.mastery)[0];
 
   const shown = showAll ? items : items.slice(0, 4);
+  const apply = useApply();
+  const nextUp = upcoming(apply.items).slice(0, 3);
 
   return (
     <div className="screen">
@@ -56,6 +60,14 @@ export default function Today({ derived, bank, flat, go, start }) {
           <span className="cta-text"><b>Make it yours</b><span>Choose your colours and the voice that reads to you</span></span>
           <Icon name="chevron" />
         </button>
+      )}
+
+      {nextUp.length > 0 && (
+        <Group title="Next up" action={<button className="text-link" onClick={() => go('apply')}>All</button>}>
+          {nextUp.map((it) => (
+            <Row key={it.id} icon="apply" tone="violet" title={it.title} sub={it.group && it.group !== 'All schools' ? it.group : null} right={<DueChip date={it.date} />} onClick={() => go('apply')} />
+          ))}
+        </Group>
       )}
 
       <button className="cta" onClick={() => start(passageSet({ bank, derived, count: 1 }))}>

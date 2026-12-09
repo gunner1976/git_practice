@@ -18,14 +18,16 @@ import Run from './views/Run.jsx';
 import Tutor from './views/Tutor.jsx';
 import Personalize from './views/Personalize.jsx';
 import Lesson from './views/Lesson.jsx';
+import Apply from './views/Apply.jsx';
 import { applyLook } from './lib/theme.js';
 import { setVoicePrefs } from './lib/voice.js';
 
-// Four tabs. Every other screen belongs to one of them and has a back button.
+// Five tabs. Every other screen belongs to one of them and has a back button.
 const TABS = [
   ['today', 'Today', 'today'],
   ['practice', 'Practice', 'practice'],
   ['listen', 'Learn', 'listen'],
+  ['apply', 'Apply', 'apply'],
   ['progress', 'Progress', 'progress'],
 ];
 const SCREENS = {
@@ -34,6 +36,7 @@ const SCREENS = {
   listen: { title: 'Learn', tab: 'listen' },
   lesson: { title: 'Lesson', tab: 'listen', sub: true },
   progress: { title: 'Progress', tab: 'progress' },
+  apply: { title: 'Apply', tab: 'apply' },
   plan: { title: 'Study plan', tab: 'today', sub: true },
   run: { title: 'Run mode', tab: 'listen', sub: true },
   tutor: { title: 'Voice tutor', tab: 'listen', sub: true },
@@ -46,7 +49,7 @@ const SCREENS = {
 };
 
 // Only plain tab names are mirrored into the URL hash (the hosted page keeps a plain #name).
-const LINKABLE = ['today', 'practice', 'listen', 'progress', 'plan', 'run', 'tutor', 'topics', 'errors', 'scores'];
+const LINKABLE = ['today', 'practice', 'listen', 'apply', 'progress', 'plan', 'run', 'tutor', 'topics', 'errors', 'scores'];
 function parseHash() {
   let h = '';
   try { h = window.location.hash.replace(/^#\/?/, '').split('/')[0]; } catch { /* no hash access */ }
@@ -111,6 +114,7 @@ export default function App() {
     case 'practice': body = <Practice {...ctx} />; break;
     case 'listen': body = <Listen {...ctx} />; break;
     case 'progress': body = <Progress {...ctx} />; break;
+    case 'apply': body = <Apply {...ctx} />; break;
     case 'review': body = <Review {...ctx} sessionId={route.arg} />; break;
     case 'topics': body = <Topics {...ctx} section={route.arg} />; break;
     case 'errors': body = <Errors {...ctx} />; break;

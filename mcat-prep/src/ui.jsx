@@ -85,6 +85,7 @@ const PATHS = {
   brain: 'M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1',
   dna: 'M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12M8 7h8M8 17h8',
   check: 'M5 12l5 5L20 7',
+  apply: 'M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8.5 12.5l2.5 2.5 4.5-4.5',
 };
 export function Icon({ name, size = 22, stroke = 2 }) {
   return (
