@@ -161280,6 +161280,7 @@
   "cholesterol": "micro-cholesterol.glb",
   "aminoacids": "micro-aminoacids.glb",
   "nucleotidesynthesis": "micro-nucleotidesynthesis.glb",
-  "mouseembryo": "micro-mouseembryo.glb"
+  "mouseembryo": "micro-mouseembryo.glb",
+  "realcell": "micro-realcell.glb"
  }
 }

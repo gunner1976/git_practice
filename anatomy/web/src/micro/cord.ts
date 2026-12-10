@@ -93,6 +93,7 @@ function cord() {
     `Scale: ${Math.round(U * 1000)} times life size in every direction. ${S.LEN} mm of a cord ${S.CORD[0]} mm wide, as in the neck; back (dorsal) is up.`,
     'The three neurons of the reflex are not to scale: their fibres are drawn about a hundred times too thick, and one of each stands for thousands. Everything else is to scale.',
     'Simplified: the grey matter is divided into horns by straight lines; the many rootlets by which each root joins the cord, the arachnoid and pia, and the vessels are not drawn.',
+    'A real one: the motor neuron here is drawn. The traced shape of a real motor neuron (of a rat\'s cord) is in the scene "Real neurons: five traced cells".',
   ];
   return { parts, facts };
 }

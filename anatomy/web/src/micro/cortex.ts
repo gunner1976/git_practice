@@ -92,6 +92,7 @@ function cortex() {
     `Scale: ${Math.round(U * 1e6)} times life size in every direction, except the thickness of the fibres. The cortex drawn is ${(depth / 1000).toFixed(1)} mm thick.`,
     `Not to scale: dendrites and axons are drawn ${X.FIBRE_DRAWN} times too thick. About 250 neurons are drawn where a block this size holds some fifty thousand.`,
     'Glia are about as numerous as neurons. The fourth kind in the central nervous system, the ependymal cells that line the ventricles and help make cerebrospinal fluid, are not in this view; in peripheral nerves the glia are Schwann cells and satellite cells.',
+    'A real one: the neurons here are drawn. The traced shape of a real human pyramidal cell is in the scene "Real neurons: five traced cells".',
   ];
   return { parts, facts };
 }

@@ -83,6 +83,7 @@ function germlayers() {
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. Three slices across the embryo, each ${G.SLICE} µm thick and ${G.WIDTH} µm wide; the back of the embryo is up. Top: gastrulation (about day 16). Middle: the neural plate folding (about day 19). Bottom: the neural tube closed (about day 22).`,
     'After these three: organs form (organogenesis), mostly in weeks 3 to 8, when the embryo is most easily harmed; from week 9 it is a fetus.',
     'Simplified: each layer is a plain band, not drawn cell by cell; the amnion above and the yolk sac below are left out.',
+    'In real embryos: the same layers, streak, neural tube, notochord and somites can be seen in three real mouse embryos in the scene "Germ layers in real embryos (mouse)"; this drawing shows the flat human arrangement.',
   ];
   return { parts, facts };
 }

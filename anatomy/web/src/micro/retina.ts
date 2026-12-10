@@ -112,6 +112,7 @@ function retina() {
     'Light comes from above, and passes through all the other layers before it reaches the rods and cones at the bottom: the retina is "inside out". From the bottom: pigment epithelium; outer and inner segments; outer nuclear layer (bodies of rods and cones); outer plexiform layer (first synapse); inner nuclear layer (bipolar, horizontal, amacrine); inner plexiform layer (second synapse); ganglion cells; nerve fibres.',
     `About ${R.RODS_PER_CONE} rods are drawn to each cone, the ratio over the retina as a whole; here, just beside the fovea, where the layers were measured, cones are in fact more numerous than that. In the fovea itself there are only cones, and the layers above are swept aside.`,
     'Simplified: real cells are packed far more densely, and each kind has several types; the branching of the cells is schematic.',
+    'A real one: the ganglion cells here are drawn. The traced dendrites of a real human ganglion cell are in the scene "Real neurons: five traced cells".',
   ];
   return { parts, facts };
 }

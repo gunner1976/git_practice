@@ -74,6 +74,7 @@ function cerebellum() {
     `Scale: ${Math.round(U * 1e6)} times life size in every direction, except the thickness of the fibres. The molecular layer is ${C.MOLECULAR} µm, the granular layer ${C.GRANULAR} µm.`,
     `Not to scale: axons and dendrites are drawn ${f} times too thick. The granule cells are thinned out about twenty times, and each Purkinje cell's fan has in life many more branches, studded with spines.`,
     'The cerebellum coordinates movement, balance and posture and learns motor skills; it does not start movements.',
+    'A real one: the Purkinje cells here are drawn. The traced shape of a real human Purkinje cell, with all 925 of its branch points, is in the scene "Real neurons: five traced cells".',
   ];
   return { parts, facts };
 }

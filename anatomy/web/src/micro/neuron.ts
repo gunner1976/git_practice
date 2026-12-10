@@ -116,6 +116,7 @@ function neuron() {
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. The cell body is ${S.SOMA} µm across and the dendrites are drawn out to about ${S.REACH} µm and cut short there (in life they reach about a millimetre); the axon is ${S.AXON} µm thick, and what is drawn of it is ${((y0 - endY) / 1000).toFixed(1)} mm long: three stretches of myelin of ${S.INTERNODE / 1000} mm each, a hundred times the fibre's thickness, which is the measured proportion.`,
     'Simplified: the branching of the dendrites is generated, not traced from a real cell; a real motor neuron has thousands of incoming synapses and its dendrites reach further; the axon is cut short.',
+    'A real one: this cell is drawn from published sizes. Traced shapes of real neurons, among them a motor neuron, are in the scene "Real neurons: five traced cells".',
   ];
   return { parts, facts };
 }

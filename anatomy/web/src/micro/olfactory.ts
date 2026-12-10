@@ -74,6 +74,7 @@ function olfactory() {
     `Scale: ${Math.round(U * 1e6)} times life size in every direction, except the thickness of the fibres. The lining is ${O.EPI} µm thick; a glomerulus is ${O.GLOM} µm.`,
     `Not to scale: axons, dendrites and cilia are drawn ${f} times too thick; twenty-two receptor neurons are drawn for three glomeruli, where thousands converge on each.`,
     'The nasal cavity is at the bottom, the brain at the top. Not drawn: the mucus itself, the other cells of the bulb, and the trigeminal endings in the nose that sense irritants.',
+    'A real one: the mitral cells here are drawn. The traced shape of a real mitral cell (of a mouse) is in the scene "Real neurons: five traced cells".',
   ];
   return { parts, facts };
 }
