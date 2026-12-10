@@ -1,0 +1,183 @@
+{
+ "parts": {
+  "capsule": {
+   "source_node": "Yao_capsule_of_lymph_node",
+   "triangles_in_file": 9442,
+   "pieces_in_file": 1,
+   "pieces_kept": 1,
+   "triangles_after_cleaning": 9442,
+   "triangles": 9442,
+   "open_edges": 48,
+   "size_mm": [
+    11.6,
+    19.63,
+    9.34
+   ]
+  },
+  "follicles": {
+   "source_node": "Yao_follicles",
+   "triangles_in_file": 5758,
+   "pieces_in_file": 14,
+   "pieces_kept": 14,
+   "triangles_after_cleaning": 5758,
+   "triangles": 5758,
+   "open_edges": 0,
+   "size_mm": [
+    10.04,
+    16.97,
+    7.87
+   ]
+  },
+  "paracortex": {
+   "source_node": "Yao_paracortex",
+   "triangles_in_file": 10910,
+   "pieces_in_file": 1,
+   "pieces_kept": 1,
+   "triangles_after_cleaning": 10910,
+   "triangles": 10910,
+   "open_edges": 0,
+   "size_mm": [
+    10.04,
+    17.55,
+    6.5
+   ]
+  },
+  "medulla": {
+   "source_node": "Yao_medulla_of_lymph_node",
+   "triangles_in_file": 88388,
+   "pieces_in_file": 1,
+   "pieces_kept": 1,
+   "triangles_after_cleaning": 88388,
+   "triangles": 30000,
+   "open_edges": 0,
+   "size_mm": [
+    10.82,
+    18.53,
+    7.69
+   ]
+  },
+  "blood_vessels": {
+   "source_node": "Yao_blood_vasculature",
+   "triangles_in_file": 131485,
+   "pieces_in_file": 8,
+   "pieces_kept": 1,
+   "triangles_after_cleaning": 131277,
+   "triangles": 51999,
+   "open_edges": 6,
+   "size_mm": [
+    11.82,
+    18.39,
+    7.64
+   ]
+  },
+  "afferent_lymphatics": {
+   "source_node": "Yao_afferent_lymphatic_vessel",
+   "triangles_in_file": 4526,
+   "pieces_in_file": 3,
+   "pieces_kept": 2,
+   "triangles_after_cleaning": 4450,
+   "triangles": 4450,
+   "open_edges": 4,
+   "size_mm": [
+    7.26,
+    9.18,
+    4.02
+   ]
+  },
+  "efferent_lymphatic": {
+   "source_node": "Yao_efferent_lymph_node",
+   "triangles_in_file": 4154,
+   "pieces_in_file": 1,
+   "pieces_kept": 1,
+   "triangles_after_cleaning": 4154,
+   "triangles": 4154,
+   "open_edges": 0,
+   "size_mm": [
+    8.92,
+    8.97,
+    5.11
+   ]
+  }
+ },
+ "measurements": {
+  "node_size_mm": [
+   11.6,
+   19.63,
+   9.34
+  ],
+  "node_volume_mm3": 937.7,
+  "paracortex_volume_mm3": 294.15,
+  "paracortex_share_of_node_volume": 0.314,
+  "medulla_volume_mm3": 282.19,
+  "medulla_share_of_node_volume": 0.301,
+  "blood_vessels_volume_mm3": 58.04,
+  "blood_vessels_share_of_node_volume": 0.062,
+  "follicles_volume_mm3": 96.64,
+  "follicles_share_of_node_volume": 0.103,
+  "efferent_lymphatic_volume_mm3": 30.88,
+  "efferent_lymphatic_share_of_node_volume": 0.033,
+  "follicles": {
+   "count": 14,
+   "equivalent_diameter_mm": {
+    "min": 0.66,
+    "median": 2.28,
+    "max": 3.31
+   },
+   "diameter_as_share_of_node_length": {
+    "min": 0.034,
+    "median": 0.116,
+    "max": 0.169
+   },
+   "centre_depth_below_capsule_mm": {
+    "min": 0.94,
+    "median": 1.33,
+    "max": 1.69
+   }
+  },
+  "capsule_to_tissue_gap_mm": {
+   "median": 0.514,
+   "p10": 0.336,
+   "p90": 0.775
+  },
+  "blood_vessels": {
+   "surface_area_mm2": 1029.8,
+   "calibre_mm": {
+    "p5": 0.058,
+    "median": 0.149,
+    "p95": 0.305,
+    "max": 0.93
+   },
+   "mean_calibre_4V_over_A_mm": 0.225,
+   "length_estimate_mm": 1455.0,
+   "note": "calibre_mm = largest inscribed ball at 6000 surface points (reads low on a rough surface); 4V/A and length = area^2 / (4 pi volume) treat the tree as one long round tube"
+  },
+  "efferent_lymphatic": {
+   "count": 1,
+   "outer_calibre_mm": [
+    2.64
+   ],
+   "wall_or_solid_thickness_mm": [
+    0.67
+   ],
+   "length_mm": [
+    13.6
+   ]
+  },
+  "afferent_lymphatics": {
+   "count": 2,
+   "outer_calibre_mm": [
+    1.23,
+    0.83
+   ],
+   "wall_or_solid_thickness_mm": [
+    0.12,
+    0.12
+   ],
+   "length_mm": [
+    3.7,
+    3.3
+   ]
+  },
+  "unit": "mm, at the human size HRA publishes; the imaged node was a mouse node (roughly a tenth of this length), the enlargement factor is not documented"
+ }
+}

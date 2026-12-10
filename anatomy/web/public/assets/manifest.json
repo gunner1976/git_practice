@@ -161270,6 +161270,7 @@
   "atp": "micro-atp.glb",
   "membrane": "micro-membrane.glb",
   "filaments": "micro-filaments.glb",
-  "gluconeogenesis": "micro-gluconeogenesis.glb"
+  "gluconeogenesis": "micro-gluconeogenesis.glb",
+  "lymphnode": "micro-lymphnode.glb"
  }
 }
