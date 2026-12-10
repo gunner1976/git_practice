@@ -10,10 +10,6 @@ import { type MicroPart, type MicroScene } from './kit.ts';
 const N = {
   /** metres of the scene per millimetre: 22 times the size of the model */
   U: 0.022,
-  /** a human node: long and short axis. measured: short axis greater than 10 mm usually considered abnormal; long axis 2-25 mm, average 15 mm (Spijkers et al. 2020, Pediatr Radiol (doi 10.1007/s00247-019-04595-y); Wikipedia: Lymph node (last resort, for long axis); https://link.springer.com/article/10.1007/s00247-019-04595-y). Both figures seen only in search-result snippets (pages not opened in full) */
-  NODE: [10, 6.4] as [number, number],
-  /** a human follicle, and the germinal centre in it. measured: primary lymphoid follicles average 1 mm in diameter; measured section areas: follicle median 0.045 mm2 (range up to 6.4 mm2), germinal centre median 0.020 mm2 (range up to 2.7 mm2) (Basicmedicalkey: The Normal Lymph Node (textbook chapter excerpt); Seidl et al. 2018, Sci Rep (PMC5871837); https://basicmedicalkey.com/the-normal-lymph-node/). Weak sourcing - textbook excerpt site plus derived diameters */
-  FOLLICLE: 0.8, GERMINAL: 0.46,
   /** the model shown: long, across, thick, as its makers publish it. measured: 19.6 by 11.6 by 9.3 mm (our measurement of the HuBMAP Human Reference Atlas lymph node, v1.4; https://doi.org/10.48539/HBM425.PTPB.732). The node that was imaged was a mouse's, about a tenth of this; the atlas enlarged it to the size of a human node */
   MODEL: [19.6, 11.6, 9.3] as [number, number, number],
   /** follicles in it, and the largest as a share of the node's length. measured: 14 follicles, the largest 17% of the node's length, the median 12% (our measurement of the same model) */
@@ -36,7 +32,7 @@ function lymphnode(scan?: Map<string, THREE.BufferGeometry>) {
   const parts: MicroPart[] = [
     { id: 'micro-ln-follicle', name: 'Lymphoid follicles (B cells)', kind: `${N.FOLLICLES[0]} in this node`, cls: 'organ', color: [0.25, 0.3, 0.6], geometry: g.follicles, label: lab.follicles,
       clue: 'Round clusters in the outer zone of the node: the home of the cells that will make antibodies.',
-      description: 'Round clusters of B cells in the cortex. A follicle that has not met its antigen is uniform (primary). When B cells are activated, with the help of T cells, it develops a germinal centre and is called secondary. In an active follicle the pale middle is the germinal centre, where B cells divide rapidly, mutate their antibody genes (somatic hypermutation), are selected for the best fit (affinity maturation), switch the class of antibody they make, and leave as plasma cells or memory B cells: this is why nodes swell during an infection. The follicles shown are the real ones of this node; germinal centres are not marked in the data.' },
+      description: 'Round clusters of B cells in the cortex. A follicle that has not met its antigen is uniform (primary). When B cells are activated, with the help of T cells, it develops a germinal centre and is called secondary. In an active follicle the pale middle is the germinal centre, where B cells divide rapidly, mutate their antibody genes (somatic hypermutation), are selected for the best fit (affinity maturation), switch the class of antibody they make, and leave as plasma cells or memory B cells: this is why nodes swell during an infection. The follicles shown are the ones in this model of the node (their smooth shapes look tidied by hand); germinal centres are not marked in the data.' },
     { id: 'micro-ln-para', name: 'Paracortex (T cells)', kind: `${pct(N.SHARE[0])} of the node`, cls: 'organ', color: [0.5, 0.26, 0.45], geometry: g.paracortex, label: lab.paracortex,
       clue: 'The zone deep to the follicles: the T-cell zone, where dendritic cells arriving from the tissues show antigen to them.',
       description: 'The deep cortex: the T-cell zone. Dendritic cells that have picked up antigen in the tissues arrive by the lymph and present it here on MHC molecules; the rare T cell whose receptor fits is activated and multiplies. Helper T cells (CD4, MHC II) then help B cells at the edge of the follicles; cytotoxic T cells (CD8, MHC I) leave to kill infected cells. Shown is the real T-cell zone of this node, in two lobes.' },
@@ -54,12 +50,12 @@ function lymphnode(scan?: Map<string, THREE.BufferGeometry>) {
       description: 'Lymph leaves by one or two vessels at the hilum, carrying antibodies and activated lymphocytes. It passes on through further nodes, then by the thoracic duct (or the right lymphatic duct) into the veins at the base of the neck.' },
     { id: 'micro-ln-capsule', name: 'Capsule', kind: 'the front half is taken away', cls: 'organ', color: [0.45, 0.38, 0.33], geometry: g.capsule, open: true, label: lab.capsule,
       clue: 'A coat of connective tissue that holds the soft tissue of the node in shape; the incoming fluid first spreads out in the space just under it.',
-      description: 'A coat of dense connective tissue. Partitions (trabeculae) run inward from it between the follicles, and a fine mesh of reticular fibres fills the rest and holds the cells. Just under it is the subcapsular sinus, where the lymph arrives. Shown is the outer surface of the real node; the half toward you is taken away so that the inside can be seen.' },
+      description: 'A coat of dense connective tissue. Partitions (trabeculae) run inward from it between the follicles, and a fine mesh of reticular fibres fills the rest and holds the cells. Just under it is the subcapsular sinus, where the lymph arrives. Shown is the model\'s outer surface of the node (it looks tidied by hand); the half toward you is taken away so that the inside can be seen.' },
   ];
   const facts = [
-    `Scale: ${Math.round(U * 1000)} times the size of the model, which is ${N.MODEL.join(' by ')} mm: the size of a human node (in people the long axis averages about 15 mm and a follicle about ${N.FOLLICLE} mm).`,
+    `Scale: ${Math.round(U * 1000)} times the size of the model, which is ${N.MODEL.join(' by ')} mm: the size of a human node (in people the long axis averages about 15 mm), though not its follicles: a human follicle is usually well under 1 mm across, so the ${N.FOLLICLES[0]} here, mostly about 2 mm, are a mouse's follicles enlarged, and a human node of this size has many more, smaller ones.`,
     'Real, with a caveat: this is the lymph node of the HuBMAP Human Reference Atlas, built from three-dimensional microscopy of a cleared lymph node of a mouse and enlarged about ten times to human size; the plan of a node is the same in both. The blood vessels, medulla and paracortex have the look of surfaces traced from the images; the capsule, follicles and lymph vessels look tidied by hand, and the atlas does not say which is which.',
-    'From outside in: capsule; cortex with its follicles (B cells); paracortex (T cells); medulla (cords of plasma cells, with sinuses between them). The vessels enter and leave at the hilum, on the far side: turn the node to see it.',
+    'From outside in: capsule; cortex with its follicles (B cells); paracortex (T cells); medulla (cords of plasma cells, with sinuses between them). The blood vessels enter and leave at the hilum, and the efferent lymph vessel leaves there (the afferent lymph vessels come in through the rounded surface), on the far side: turn the node to see it.',
     'Not in the data, so not shown: germinal centres, the lymph sinuses (they are the spaces under the capsule and between the cords), the trabeculae, and which vessels are arteries, veins or high endothelial venules.',
   ];
   return { parts, facts };
@@ -69,5 +65,5 @@ export const scene: MicroScene = {
   key: 'lymphnode', title: 'Lymph node', view: [0.2, 0.1, 1], study: ['lymphatic', 'immune'], build: lymphnode,
   names: ["Lymphoid follicles (B cells)", "Paracortex (T cells)", "Medulla (cords of plasma cells)", "Blood vessels of the node", "Afferent lymphatic vessels", "Efferent lymphatic vessel", "Capsule"],
   of: (o) => o.system === 'lymphatic' && /node/i.test(o.name),
-  blurb: 'A real lymph node, from three-dimensional microscopy of a cleared mouse node: its follicles of B cells, the T-cell zone, the medulla, every blood vessel, and the lymph vessels in and out.',
+  blurb: 'A real lymph node, from three-dimensional microscopy of a cleared mouse node: its follicles of B cells, the T-cell zone, the medulla, its tree of blood vessels, and the lymph vessels in and out.',
 };
