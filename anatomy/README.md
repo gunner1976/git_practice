@@ -16,11 +16,17 @@ anatomy/
     build_assets.py    Blender (bpy) pipeline: source -> per-system .glb + manifest.json
     (see web/scripts/optimize.mjs for the glTF optimiser)
     skin/              the skin: MakeHuman's body posed, fitted to the atlas and cut into its regions; the female
+    molecules/         real molecules: surfaces from Protein Data Bank entries and ball-and-stick models from the
+                       Chemical Component Dictionary, one script per scene (sources.json, small-<scene>.json)
+    scans/             real cells and tissues: conversion of open data sets to named meshes, with notes
+                       (hra/ lymph node, neuromorpho/ traced neurons, embryo/ human and mouse embryos,
+                       openorganelle/ a human cell)
   web/                 Vite + TypeScript + three.js app
     src/main.ts        scene, lights, post chain, UI, selection, peel, section planes
     src/materials.ts   per-tissue MeshPhysicalMaterial (+ AO from COLOR_0, wrap SSS, clipping)
     src/sss.ts         screen-space separable subsurface scattering pass
     src/loader.ts      manifest + glTF loading, BVH raycasting
+    src/micro/         the microscope scenes, one file each (kit.ts: shared shapes and the pathway diagram)
     src/study.ts       study content: layer names, MCAT system views, organs to open, the quiz bank
     src/quiz.ts        the quiz: name it, match a function, find it and tap it
     src/sex.ts         male or female: the grid that carries the body to the female frame
@@ -116,21 +122,24 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Fifty-eight scenes, from tissue at the scale of cells down to molecules at the synapse,
-  in the sarcomere, at the cell membrane and in the mitochondrion (`web/src/micro/`, one file each), built in the app from simple shapes to published sizes and enlarged by one
-  factor, so every part is in true proportion to the others. Where a part had to be drawn too large to be seen (the
-  ions at the membrane, the cilia of the airway, the three neurons of the reflex arc) its page and the scene's
+- **Under the microscope.** Sixty-nine scenes, from tissue at the scale of cells down to single molecules
+  (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
+  They are of two kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
+  shapes to published sizes. Seventeen are made from **real data**: atomic structures from the Protein Data Bank,
+  tracings of real neurons, an electron-microscope volume of a human cell, surfaces of real embryos, a lymph node
+  from cleared-tissue microscopy (see Scenes on real data, below). Where a part had to be drawn too large to be seen
+  (the ions at the membrane, the cilia of the airway, the branches of a traced neuron) its page and the scene's
   notes say so and by how much. Each part's page gives its size and a description written for the exam; the
-  scene's notes give its scale and what is simplified. A scene is offered from the first page, from search (the
-  scene or any part of it), from the opened organ it belongs to, from any structure made of it, and from the
-  study view of its system; Back returns to where it was opened. Its parts are structures like any other: tapped,
-  labelled, listed, shown alone, taken away, and asked in the quiz. A scene is built when it is first opened
-  (a few tenths of a second). The list is under The whole body, system by system; every size, with its status,
-  is in [MEASUREMENTS.md](MEASUREMENTS.md).
+  scene's notes give its scale, what is real, what is drawn and what is simplified. A scene is offered from the
+  first page, from search (the scene or any part of it), from the opened organ it belongs to, from any structure
+  made of it, and from the study view of its system; Back returns to where it was opened. Its parts are structures
+  like any other: tapped, labelled, listed, shown alone, taken away, and asked in the quiz. A scene is built when it
+  is first opened (a few tenths of a second; a scene on real data first fetches its file, 0.1 to 1.2 MB). The list
+  is under The whole body, system by system; every size, with its status, is in [MEASUREMENTS.md](MEASUREMENTS.md).
 - **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
 - **Quiz.** Seventeen topics on the body (190 structures, each with the function the exam asks about) and one for
-  each microscopic scene (548 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
+  each microscopic scene (727 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
   the structure a function belongs to, or find a structure on the model and tap it. A structure inside another (a
   heart valve, the lens) is shown with what covers it taken away and is never asked as a tap. A study view lists
   the quizzes of its system, scenes included. The best score per topic is kept in the browser.
@@ -164,53 +173,79 @@ reticulum is drawn on one row of myofibrils (every myofibril has it); myofibrils
 pills in regular rows, where the real ones are irregular; where the gap junctions and desmosomes sit on the
 disc is not from data. Filaments, channels and anything else under about 0.02 µm are not drawn.
 
-A drawn cell can be replaced by a real one: segmented electron-microscope volumes of heart muscle cells are
-published (for one, Hussain et al., serial block-face SEM with myofibrils, mitochondria and nuclei segmented,
-"free to use" on the authors' repository). Its licence has not been read yet, so nothing of it is used.
-
 `npm run check:study` resolves every structure reference in `study.ts` against the manifest and fails on one that
 names nothing; it also notes any clue that contains its own answer.
 
 A see-through layer takes no part in the passes that read solid surfaces (ambient occlusion, the subsurface mask,
 section caps) and casts no shadow, so the organs inside it are lit as if it were not there.
 
+### Scenes on real data
+
+A scene on real data reads a file of named meshes (`web/public/assets/micro-<scene>.opt.glb`, listed under `scans` in
+the manifest) and gives its parts their teaching text; nothing in such a mesh is modelled by hand. The meshes are
+made once, by scripts kept under `pipeline/` with notes on exactly what was done, and every source is in
+[LICENSES.md](LICENSES.md). What each scene's notes must say: what the data is, of what species, what was done to it,
+and what in the scene is ours (a thickening, a marker, a coloured patch).
+
+| Scenes | Data | Made by |
+|---|---|---|
+| protein structure; DNA and nucleosome; electron transport chain; cell membrane; thick and thin filaments | atomic structures from the Protein Data Bank (CC0): haemoglobin 2HHB, transthyretin 1F41, chromatosome 7K5X, respirasome 5XTH, complex II 8GS8, ATP synthase 8H9S, cytochrome c 3ZCF, Kv1.3 7SSX, sodium pump 7E20, a receptor with its G protein 9IJE, band 3 7UZ3, actin 9QEW, thick filament 8G4L, thin filament 6KN8, myosin on actin 7JH7. Human except where the scene says (complex IV is cattle; the G protein cattle and rat; the actin of the thin filament rabbit; the myosin heads on actin pig) | `pipeline/molecules/` (`protein.py`, `dna.py`, `atp.py`, `membrane.py`, `filaments.py`): a surface of each chain or complex from its atoms |
+| gluconeogenesis; glycogen; pentose phosphate pathway; fatty acid synthesis; cholesterol synthesis; amino acid synthesis; nucleotide synthesis | each molecule's measured coordinates from the wwPDB Chemical Component Dictionary (CC0); a real branched piece of glycogen (3L2L); the surfaces of fatty acid synthase (2VZ8, pig) and HMG-CoA reductase (1HW9, human) | `pipeline/molecules/small.py` and one script per scene; the layout and the arrows are a diagram |
+| a real cell | electron-microscope volume of a human HeLa cell with its organelles marked by trained software (OpenOrganelle `jrc_hela-2`, CC BY 4.0) | `pipeline/scans/openorganelle/` |
+| real neurons | tracings of five dye-filled cells from NeuroMorpho.Org (CC BY 4.0): human pyramidal, Purkinje and retinal ganglion cells, a rat motor neuron, a mouse mitral cell | `pipeline/scans/neuromorpho/` |
+| embryo from four to eight weeks | six surface models of Carnegie Collection embryos (NIH 3D, CC BY 4.0, with two cautions recorded in LICENSES.md) | `pipeline/scans/embryo/build_embryo8.py` |
+| germ layers in real embryos | three mouse embryos painted tissue by tissue (eMouseAtlas, CC BY 4.0) | `pipeline/scans/embryo/build_germlayers.py` |
+| lymph node | the lymph node of the HuBMAP Human Reference Atlas (CC BY 4.0), built by the atlas from microscopy of a cleared mouse node | `pipeline/scans/hra/` |
+
+Where the real data lack something the exam asks about, the drawing is kept beside the real scene and each points
+to the other: the textbook cell (peroxisomes, rough and smooth ER, actin) beside the real cell; the flat human germ
+disc beside the cup-shaped mouse embryos; the drawn neuron, cortex, cerebellum, cord, retina and olfactory bulb
+beside the traced cells. Searched for and not found under an open licence, so still drawn: most tissues at the
+scale of cells (glands, gut lining, muscle, cartilage, the reproductive tissues), the fetus after eight weeks, and
+meiosis. Data sets under non-commercial terms (the Allen Institute's cells, the 3D Atlas of Human Embryology, HDBR)
+were left out.
+
 ## The whole body, system by system
 
 What there is for each system of the MCAT outline. "Scanned" is a surface from the Visible Human (HuBMAP reference
-organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene is in-house and has its own quiz.
+organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene has its own quiz; those marked
+(real) are made from real data, the rest are in-house drawings.
 
 | System | The body | Opened or cut | Under the microscope |
 |---|---|---|---|
-| Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; synapse; cerebral cortex and glia; cerebellar cortex; spinal cord and a reflex; retina; organ of Corti; taste bud; smell (nose lining and olfactory bulb) |
+| Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; real neurons: five traced cells (real); synapse; cerebral cortex and glia; cerebellar cortex; spinal cord and a reflex; retina; organ of Corti; taste bud; smell (nose lining and olfactory bulb) |
 | Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
 | Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli |
 | Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; artery, capillaries and vein; fetal circulation (the three shunts); red bone marrow |
-| Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node; spleen; thymus; red bone marrow; blood (the white cells) |
+| Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); spleen; thymus; red bone marrow; blood (the white cells) |
 | Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; large intestine lining; liver lobule; pancreatic islet and acini |
 | Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; bladder wall, empty and full |
-| Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; the embryo at four, six and eight weeks; the fetus from 12 weeks to term; placental villi |
-| Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere; smooth muscle; cardiac muscle (with the heart) |
+| Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; germ layers in real embryos (real, mouse); the embryo from four to eight weeks (real: six embryos); the fetus from 12 weeks to term; placental villi |
+| Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere; thick and thin filaments (real); smooth muscle; cardiac muscle (with the heart) |
 | Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); red bone marrow; synovial joint (cartilage, capsule, ligament, tendon); cartilage and tendon at the scale of their cells |
 | Skin | the surface | | skin (layers, hair, glands, receptors) |
-| Every cell | | | cell and its organelles; cell membrane; glycolysis and the citric acid cycle (carbon skeletons); the electron transport chain and ATP synthase; burning fat (beta-oxidation, ketone bodies); amino acids and the urea cycle; nucleotides (bases, base pairs, ATP); DNA and nucleosomes; protein structure (haemoglobin); mitosis; meiosis |
+| Every cell | | | cell and its organelles; a real cell: a slice of a human cell (real); cell membrane (real proteins); glycolysis and the citric acid cycle; the electron transport chain and ATP synthase (real); gluconeogenesis (real molecules, as are the next six); glycogen; the pentose phosphate pathway; burning fat (beta-oxidation, ketone bodies); making fat; making cholesterol; amino acids and the urea cycle; making amino acids; nucleotides (bases, base pairs, ATP); making nucleotides; DNA and nucleosomes (real); protein structure (real: haemoglobin, transthyretin); mitosis; meiosis |
 
-Chemistry is drawn only as far as the fuel pathways an anatomy student meets: glucose to ATP (glycolysis, the
-link step, the citric acid cycle, the electron transport chain), the burning of fat, the disposal of nitrogen
-as urea, and the structure of nucleotides. The synthesis pathways (of glucose, glycogen, fat, amino acids and
-nucleotides) are described in the text of those scenes but not drawn. Individual molecules are drawn at the
-synapse, in the sarcomere, at the cell membrane, in the mitochondrial membrane, and in the DNA, protein and
-chemistry scenes.
+Chemistry: the fuel pathways (glucose to ATP by glycolysis, the link step, the citric acid cycle and the electron
+transport chain; the burning of fat; the disposal of nitrogen as urea) and the synthesis pathways the MCAT lists
+(gluconeogenesis, glycogen, the pentose phosphate pathway, fatty acids, cholesterol, amino acids, nucleotides).
+In the synthesis scenes every molecule has its real shape, from measured coordinates; the arrows and the layout
+are a diagram. Individual protein molecules are shown at the synapse and in the sarcomere (drawn) and at the cell
+membrane, in the mitochondrial membrane, in the filaments of muscle, and in the DNA and protein scenes (real).
 
 How the teaching text was checked: every description, quiz clue and note of the scenes, and the quiz facts of
-`study.ts`, were read once by independent automated readers told to look for errors and to check doubtful
-statements against OpenStax Anatomy & Physiology 2e and Biology 2e. They reported 42 problems in about 900
-passages, all since corrected (for example: the respiratory bronchiole had been called the last conducting
-airway; the hepatic artery had been said to bring most of the liver's oxygen; the ductus venosus had been said
-to carry most of the umbilical blood). That is a second reading by software, not a review by an anatomist or
-an MCAT teacher.
+`study.ts`, were read by independent automated readers told to look for errors and to check doubtful statements
+against sources they opened (OpenStax Anatomy & Physiology 2e and Biology 2e, PubMed, the data records
+themselves). For the drawn scenes they reported 42 problems in about 900 passages; for the scenes on real data,
+checked one by one as they were built, 94 more, all since corrected. The second kind of check found things the
+first could not: that complex IV in the "human" supercomplex entry is the cattle enzyme, that a dictionary record
+of carbon dioxide is bent because it was bonded to an enzyme, that a traced "living" cell was filled after death,
+that the imaged block of the real cell holds parts of two neighbours. That is a second reading by software, not a
+review by an anatomist or an MCAT teacher.
 
-What the scenes are: drawings in three dimensions built from sizes, not scans of tissue. Shapes are simple (cells
-are mostly balls, columns and tubes), and each scene's notes list what was simplified.
+What the scenes are: most are drawings in three dimensions built from sizes, not scans of tissue; their shapes are
+simple (cells are mostly balls, columns and tubes), and each scene's notes list what was simplified. Those made
+from real data are listed under Scenes on real data, with what was done to each.
 
 ## Skin, and male or female
 
@@ -548,3 +583,5 @@ that way: `…/artifact/<id>#circulatory` opens the circulatory view.
 | any change under `web/src` | `npm run build:site` in `web/` and commit `anatomy/site` |
 | a size or its comment changed in `web/src/micro/` | `npm run sizes` in `web/` (rewrites `MEASUREMENTS.md`) |
 | a scene's parts were added or renamed | `node scripts/check-study.mjs --fix` in `web/` (rewrites the scene's `names`) |
+| a scene's file of real data was rebuilt (`web/public/assets/micro-<scene>.glb`) | `node scripts/optimize.mjs micro-<scene>` in `web/` (writes the `.opt.glb` the app loads), then `node scripts/check-study.mjs` |
+| a new scene was written | `node scripts/try-scene.mjs <key>` checks it alone; then add it to `web/src/micro.ts` and, if it has a file of real data, to `scans` in `web/public/assets/manifest.json` |

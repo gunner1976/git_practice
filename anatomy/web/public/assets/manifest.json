@@ -161283,6 +161283,8 @@
   "mouseembryo": "micro-mouseembryo.glb",
   "realcell": "micro-realcell.glb",
   "nitrogen": "micro-nitrogen.glb",
-  "metabolism": "micro-metabolism.glb"
+  "metabolism": "micro-metabolism.glb",
+  "cortex": "micro-cortex.glb",
+  "fat": "micro-fat.glb"
  }
 }

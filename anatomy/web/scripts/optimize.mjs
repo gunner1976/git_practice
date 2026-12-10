@@ -35,8 +35,8 @@ for (const f of files) {
     dedup(),                              // shared tile textures and materials collapse to one copy
     weld({ tolerance: 0 }),
     prune(),
-    // traced neurons: branches 0.1 um thin in a cell over 1 mm wide need the finer grid (16 bits: steps of 0.02 um)
-    quantize({ quantizePosition: f.startsWith('micro-neurons') ? 16 : 14, quantizeNormal: 10, quantizeTexcoord: 12, quantizeColor: 8 }),
+    // traced neurons and the cortex block: branches a fraction of a micrometre thin in a mesh over 1 mm wide need the finer grid (16 bits)
+    quantize({ quantizePosition: /^micro-(neurons|cortex)/.test(f) ? 16 : 14, quantizeNormal: 10, quantizeTexcoord: 12, quantizeColor: 8 }),
     reorder({ encoder: MeshoptEncoder }),
     // tissue tiles: WebP keeps the 1024 px detail at a fraction of the PNG size (sharp, Apache-2.0)
     // (the skin's one texture is a photograph of the whole body: the face is a small part of it and needs the full size)
