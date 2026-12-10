@@ -1,0 +1,314 @@
+{
+ "unit": "micrometres",
+ "region": "R4",
+ "crop_um_from_top_left_of_section_image": {
+  "u": [
+   280.0,
+   780.0
+  ],
+  "w": [
+   70.0,
+   570.0
+  ],
+  "z": [
+   0,
+   140.0
+  ]
+ },
+ "block_um": [
+  500.0,
+  500.0,
+  140.0
+ ],
+ "authors_mesh": {
+  "vertices": 869062,
+  "triangles": 1736390,
+  "z_range": [
+   1.46,
+   135.82
+  ],
+  "volume_um3": 10622898,
+  "area_um2": 3332124,
+  "vessel_share_of_region": 0.0823,
+  "shape_diameter_by_area_authors": {
+   "p10": 6.1,
+   "p25": 8.2,
+   "p50": 11.3,
+   "p75": 15.3,
+   "p90": 20.0,
+   "n": 869062,
+   "mean": 12.5
+  }
+ },
+ "split": {
+  "rule": "wide where a flat disc 16 um across fits inside the vessel (standing across the sections: 30 um high); grid 1.4 um; 24 directions",
+  "wide_share_of_vessel_volume_whole_region": 0.714,
+  "sensitivity_wide_share_of_vessel_volume_whole_region": {
+   "T12": 0.918,
+   "T20": 0.478,
+   "T16_without_the_cleaning": 0.566,
+   "T16_on_a_grid_of_2um": 0.789,
+   "T16": 0.714
+  }
+ },
+ "authors_shape_diameter_in_block_by_area": {
+  "narrow_p25_p50_p75": [
+   7.2,
+   9.2,
+   11.5
+  ],
+  "wide_p25_p50_p75": [
+   10.7,
+   14.1,
+   17.8
+  ],
+  "note": "the authors' own shape diameter (rays cast inward from every vertex), read off their mesh for our two classes"
+ },
+ "surface_in_block": {
+  "triangles_before_thinning": 515339,
+  "triangles_after": 100000,
+  "area_um2": 981987,
+  "wide_share_of_area": 0.629
+ },
+ "joins_on_the_exported_surface": {
+  "narrow_stretches": 111,
+  "wide_pieces": 70,
+  "narrow_stretches_touching_wide": 72,
+  "narrow_stretches_joined_at_two_or_more_places": 47,
+  "seams": 173
+ },
+ "shares_of_block_volume": {
+  "vessels": 0.0888,
+  "wide": 0.0653,
+  "narrow": 0.0235,
+  "wide_share_of_vessel_volume": 0.735,
+  "note": "vessel = inside the authors' surface (wall and hollow together); slices 5 to 133"
+ },
+ "profiles_on_the_sections": {
+  "narrow": {
+   "count": 976,
+   "narrow_side": {
+    "p10": 3.8,
+    "p25": 4.9,
+    "p50": 7.0,
+    "p75": 9.8,
+    "p90": 12.9,
+    "n": 976,
+    "mean": 8.2
+   },
+   "long_side": {
+    "p10": 5.7,
+    "p25": 8.5,
+    "p50": 13.5,
+    "p75": 22.2,
+    "p90": 36.8,
+    "n": 976,
+    "mean": 18.5
+   },
+   "equal_area_circle": {
+    "p10": 4.9,
+    "p25": 6.5,
+    "p50": 9.6,
+    "p75": 13.4,
+    "p90": 17.8,
+    "n": 976,
+    "mean": 10.9
+   }
+  },
+  "wide": {
+   "count": 813,
+   "narrow_side": {
+    "p10": 5.1,
+    "p25": 8.2,
+    "p50": 12.0,
+    "p75": 17.9,
+    "p90": 25.6,
+    "n": 813,
+    "mean": 14.3
+   },
+   "long_side": {
+    "p10": 7.5,
+    "p25": 15.1,
+    "p50": 27.0,
+    "p75": 47.4,
+    "p90": 79.0,
+    "n": 813,
+    "mean": 36.8
+   },
+   "equal_area_circle": {
+    "p10": 6.2,
+    "p25": 11.2,
+    "p50": 16.9,
+    "p75": 24.3,
+    "p90": 33.3,
+    "n": 813,
+    "mean": 18.8
+   }
+  },
+  "note": "cross-sections of the solid at the planes of sections 2 to 20, each profile given the class of most of its area; axes of the ellipse with the same second moments"
+ },
+ "tissue_shares_in_block": {
+  "fat": 0.394,
+  "bone": 0.046,
+  "vessels": 0.088,
+  "rest_blood_forming_tissue": 0.472,
+  "fat_per_section_min_max": [
+   0.362,
+   0.422
+  ],
+  "whole_region": {
+   "fat": 0.406,
+   "bone": 0.065
+  },
+  "note": "by area on sections 2 to 20 at 1.12 um; fat and bone are our automatic reading (tissue.py); the rest is everything that is not fat, bone or vessel: blood-forming cells with their stroma, and some empty cracks"
+ },
+ "width_widest_ball_by_volume": {
+  "narrow": {
+   "p10": 4.0,
+   "p25": 4.0,
+   "p50": 8.0,
+   "p75": 8.0,
+   "p90": 10.0,
+   "n": 93991,
+   "mean": 7.0
+  },
+  "wide": {
+   "p10": 6.0,
+   "p25": 8.0,
+   "p50": 12.0,
+   "p75": 14.0,
+   "p90": 20.0,
+   "n": 260542,
+   "mean": 11.5
+  },
+  "note": "at every vessel voxel of the block (2 um voxels) the diameter of the widest ball that fits inside the vessel and covers it, in steps of 2 um: the SMALLEST width of the vessel there, wall and filtering included"
+ },
+ "distance_from_blood_forming_tissue": {
+  "to_nearest_vessel": {
+   "p10": 2.0,
+   "p25": 4.5,
+   "p50": 8.5,
+   "p75": 14.0,
+   "p90": 18.8,
+   "p99": 27.3,
+   "n": 1044959,
+   "mean": 9.7,
+   "max": 45.2
+  },
+  "to_nearest_wide_vessel": {
+   "p10": 2.8,
+   "p25": 6.6,
+   "p50": 13.0,
+   "p75": 22.0,
+   "p90": 31.2,
+   "p99": 47.2,
+   "n": 1044959,
+   "mean": 15.4,
+   "max": 69.6,
+   "share_over_35um": 0.062
+  },
+  "note": "straight distance in three dimensions from every point of the tissue that is neither fat, bone nor vessel (sections 6 to 16 of the block, so that the faces of the stack are at least 35 um away) to the outer surface of the nearest vessel; distances over 35 um may be too long, because a nearer vessel may lie outside the stack"
+ },
+ "fat_cells": {
+  "pieces_after_watershed": 362,
+  "exported": 130,
+  "exported_where": "middle at data z >= 88 um (the back of the block as shown)",
+  "largest_profile_equal_area_circle_um": {
+   "p10": 30.5,
+   "p25": 32.9,
+   "p50": 36.5,
+   "p75": 40.0,
+   "p90": 44.3,
+   "n": 207,
+   "mean": 36.8
+  },
+  "volume_as_ball_um": {
+   "p10": 28.9,
+   "p25": 34.7,
+   "p50": 41.2,
+   "p75": 46.6,
+   "p90": 50.9,
+   "n": 333,
+   "mean": 40.6
+  },
+  "note": "cells as cut out by a watershed on the distance map of the fat solid (seeds at least 18 um apart): a convention; the profile figure is the largest cross-section of each such cell on a real section, for cells not cut by a side of the block and not at its first or last section; the ball figure includes cells cut by the faces, so it is too small"
+ },
+ "bone": {
+  "share_of_block": 0.046,
+  "triangles": 6000
+ },
+ "all_regions_authors_meshes": {
+  "R1": {
+   "vessel_share": 0.0776,
+   "shape_diameter_median_by_vertex": 13.7
+  },
+  "R2": {
+   "vessel_share": 0.0407,
+   "shape_diameter_median_by_vertex": 12.3
+  },
+  "R3": {
+   "vessel_share": 0.0837,
+   "shape_diameter_median_by_vertex": 12.4
+  },
+  "R4": {
+   "vessel_share": 0.0823,
+   "shape_diameter_median_by_vertex": 11.3
+  }
+ },
+ "nodes": {
+  "sinuses_wide": {
+   "triangles": 62309,
+   "box_min": [
+    -250.0,
+    -250.0,
+    -66.0
+   ],
+   "box_max": [
+    250.10000610351562,
+    250.0,
+    67.30000305175781
+   ]
+  },
+  "capillaries_narrow": {
+   "triangles": 45633,
+   "box_min": [
+    -250.0,
+    -250.0,
+    -65.9000015258789
+   ],
+   "box_max": [
+    250.10000610351562,
+    250.0,
+    67.19999694824219
+   ]
+  },
+  "fat_cells_back": {
+   "triangles": 32000,
+   "box_min": [
+    -249.60000610351562,
+    -248.5,
+    -70.69999694824219
+   ],
+   "box_max": [
+    249.10000610351562,
+    250.10000610351562,
+    29.100000381469727
+   ]
+  },
+  "bone_trabecula": {
+   "triangles": 6000,
+   "box_min": [
+    116.80000305175781,
+    -233.1999969482422,
+    -70.5999984741211
+   ],
+   "box_max": [
+    249.0,
+    22.0,
+    70.5999984741211
+   ]
+  }
+ },
+ "triangles": 145942,
+ "peak_memory_mb": 1628
+}
