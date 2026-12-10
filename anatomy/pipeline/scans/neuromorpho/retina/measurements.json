@@ -1,0 +1,1319 @@
+{
+ "unit": "micrometre",
+ "axes": "y = depth through the retina, up = towards the ganglion cells; y = 0 = the scene's line between outer plexiform and inner nuclear layer; x = along the row; z = towards the viewer",
+ "file": "micro-retinacells.glb",
+ "triangles_total": 91281,
+ "triangles": {
+  "horizontal_soma": 1008,
+  "horizontal_processes": 12532,
+  "onbipolar_soma": 1008,
+  "onbipolar_processes": 10982,
+  "offbipolar_soma": 720,
+  "offbipolar_processes": 8657,
+  "midget_soma": 1776,
+  "midget_processes": 8807,
+  "amacrine_soma": 864,
+  "amacrine_dendrites": 5487,
+  "small_soma": 624,
+  "small_dendrites": 6598,
+  "wide_soma": 1536,
+  "wide_dendrites": 30682
+ },
+ "box": {
+  "min": [
+   -226.7,
+   -2.0,
+   -106.7
+  ],
+  "max": [
+   226.7,
+   95.5,
+   106.7
+  ],
+  "size": [
+   453.4,
+   97.5,
+   213.3
+  ]
+ },
+ "row": [
+  {
+   "cells": [
+    "horizontal",
+    "onbipolar",
+    "offbipolar",
+    "midget"
+   ],
+   "x_from": -226.7,
+   "x_to": -129.7
+  },
+  {
+   "cells": [
+    "amacrine"
+   ],
+   "x_from": -104.7,
+   "x_to": -73.3
+  },
+  {
+   "cells": [
+    "small"
+   ],
+   "x_from": -48.3,
+   "x_to": 4.2
+  },
+  {
+   "cells": [
+    "wide"
+   ],
+   "x_from": 29.2,
+   "x_to": 226.7
+  }
+ ],
+ "gap_between_boxes": 25.0,
+ "drawn_layers_used_for_placing": {
+  "INL": 40.0,
+  "IPL": 40.0,
+  "tips_into_OPL": 2.0
+ },
+ "macaque_block_to_scene": {
+  "rotation_rows_xyz": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "shift": [
+   -43.237,
+   149.74,
+   37.411
+  ],
+  "tip_z_block": 151.74
+ },
+ "contacts": {
+  "offbipolar_to_midget": {
+   "smallest_gap_between_surfaces": -1.17,
+   "points_of_first_within_0_3um_of_second": 338,
+   "where_y": 48.9,
+   "first_is_cell_body_there": false,
+   "second_is_cell_body_there": false
+  },
+  "onbipolar_to_midget": {
+   "smallest_gap_between_surfaces": 17.05,
+   "points_of_first_within_0_3um_of_second": 0,
+   "where_y": 65.1,
+   "first_is_cell_body_there": false,
+   "second_is_cell_body_there": false
+  },
+  "onbipolar_to_horizontal": {
+   "smallest_gap_between_surfaces": -0.34,
+   "points_of_first_within_0_3um_of_second": 141,
+   "where_y": 2.0,
+   "first_is_cell_body_there": false,
+   "second_is_cell_body_there": false
+  },
+  "offbipolar_to_horizontal": {
+   "smallest_gap_between_surfaces": 4.87,
+   "points_of_first_within_0_3um_of_second": 0,
+   "where_y": 3.5,
+   "first_is_cell_body_there": false,
+   "second_is_cell_body_there": false
+  }
+ },
+ "cells": [
+  {
+   "key": "horizontal",
+   "file": "dl/src/patterson_neitz/c619.swc (Source-Version, block coordinates)",
+   "neuromorpho_id": 194129,
+   "species": "pig-tailed macaque",
+   "points_in_file": 1622,
+   "separate_pieces": 1,
+   "soma": {
+    "rule": "run of sections through the widest disc with disc radius >= half the widest, continued over a closed pole",
+    "radius_threshold": 2.247,
+    "sections": 102,
+    "widest_disc_diameter": 8.99,
+    "height_of_stack": 9.09,
+    "volume_of_discs": 431.7,
+    "equal_volume_sphere_diameter": 9.38,
+    "centre_of_widest_disc_block_xyz": [
+     57.42,
+     54.92,
+     139.95
+    ]
+   },
+   "processes": {
+    "points": 1520,
+    "length": 591.1,
+    "branch_points": 156,
+    "tips": 175,
+    "stubs_shorter_than_1um": 111,
+    "branch_points_not_counting_stubs": 62,
+    "tips_not_counting_stubs": 64,
+    "length_not_counting_stubs": 550.5,
+    "stems_from_cell_body": 7,
+    "diameter_length_weighted_mean": 0.65,
+    "diameter_5_50_95_percent_of_points": [
+     0.26,
+     0.51,
+     1.38
+    ]
+   },
+   "field_seen_from_above": {
+    "equal_area_diameter": 48.1,
+    "convex_area": 1816.0
+   },
+   "depth_extent_y": 17.6,
+   "tolerance_um": 0.044,
+   "triangles_if_every_point_kept": 17020,
+   "path_length_kept_fraction": 0.9888,
+   "cone_side": {
+    "points": 1509,
+    "length": 585.7,
+    "branch_points": 156,
+    "tips": 174,
+    "stubs_shorter_than_1um": 111,
+    "branch_points_not_counting_stubs": 62,
+    "tips_not_counting_stubs": 63,
+    "length_not_counting_stubs": 545.1,
+    "stems_from_cell_body": 6,
+    "diameter_length_weighted_mean": 0.63,
+    "diameter_5_50_95_percent_of_points": [
+     0.26,
+     0.51,
+     1.3
+    ],
+    "field_equal_area_diameter": 48.1,
+    "y_min": -2.0,
+    "y_max": 7.4,
+    "box": {
+     "min": [
+      0.0,
+      -2.0,
+      -34.7
+     ],
+     "max": [
+      96.4,
+      7.4,
+      34.7
+     ],
+     "size": [
+      96.4,
+      9.4,
+      69.4
+     ]
+    }
+   },
+   "ganglion_side": {
+    "points": 11,
+    "length": 5.4,
+    "branch_points": 0,
+    "tips": 1,
+    "stubs_shorter_than_1um": 0,
+    "branch_points_not_counting_stubs": 0,
+    "tips_not_counting_stubs": 1,
+    "length_not_counting_stubs": 5.4,
+    "stems_from_cell_body": 1,
+    "diameter_length_weighted_mean": 3.06,
+    "diameter_5_50_95_percent_of_points": [
+     0.81,
+     2.89,
+     4.13
+    ],
+    "field_equal_area_diameter": 1.2,
+    "y_min": 14.7,
+    "y_max": 15.6,
+    "box": {
+     "min": [
+      13.4,
+      14.7,
+      -20.7
+     ],
+     "max": [
+      14.5,
+      15.6,
+      -19.1
+     ],
+     "size": [
+      1.0,
+      0.9,
+      1.6
+     ]
+    },
+    "arbor_beyond_first_fork": {
+     "points": 1,
+     "field_equal_area_diameter": 0.0,
+     "y_min": 15.6,
+     "y_max": 15.6,
+     "y_5_50_95_percent": [
+      15.6,
+      15.6,
+      15.6
+     ],
+     "box": {
+      "min": [
+       14.3,
+       15.6,
+       -19.7
+      ],
+      "max": [
+       14.3,
+       15.6,
+       -19.7
+      ],
+      "size": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "unbranched_run_before_it": 1.3
+    }
+   },
+   "long_process": {
+    "length": 118.8,
+    "diameter_median": 0.54,
+    "ends_at_distance_from_cell_body_seen_from_above": 100.9,
+    "starts_at_distance_from_cell_body_seen_from_above": 3.3,
+    "side_stubs_on_it": 60,
+    "end_point_block_xyz": [
+     2.7,
+     139.7,
+     143.3
+    ]
+   },
+   "dendrites_without_long_process": {
+    "field_equal_area_diameter": 28.0,
+    "convex_area": 617.0,
+    "box": {
+     "min": [
+      0.0,
+      -2.0,
+      -34.7
+     ],
+     "max": [
+      25.9,
+      15.6,
+      -1.3
+     ],
+     "size": [
+      25.9,
+      17.6,
+      33.4
+     ]
+    },
+    "furthest_reach_from_cell_body_seen_from_above": 19.4,
+    "reach_95_percent_of_points": 18.2
+   },
+   "box_in_scene": {
+    "min": [
+     -226.7,
+     -2.0,
+     -34.9
+    ],
+    "max": [
+     -129.7,
+     16.8,
+     34.9
+    ],
+    "size": [
+     97.0,
+     18.8,
+     69.8
+    ]
+   },
+   "soma_in_scene": {
+    "y_min": 5.5,
+    "y_max": 14.6,
+    "centre": [
+     -214.8,
+     9.8,
+     -20.1
+    ]
+   },
+   "processes_y_in_scene": [
+    -2.0,
+    15.6
+   ],
+   "triangles": {
+    "soma": 1008,
+    "processes": 12532
+   }
+  },
+  {
+   "key": "onbipolar",
+   "file": "dl/src/patterson_neitz/c1403.swc (Source-Version, block coordinates)",
+   "neuromorpho_id": 194141,
+   "species": "pig-tailed macaque",
+   "points_in_file": 1338,
+   "separate_pieces": 1,
+   "soma": {
+    "rule": "run of sections through the widest disc with disc radius >= half the widest, continued over a closed pole",
+    "radius_threshold": 1.88,
+    "sections": 101,
+    "widest_disc_diameter": 7.52,
+    "height_of_stack": 9.09,
+    "volume_of_discs": 256.6,
+    "equal_volume_sphere_diameter": 7.88,
+    "centre_of_widest_disc_block_xyz": [
+     34.8,
+     67.42,
+     129.87
+    ]
+   },
+   "processes": {
+    "points": 1237,
+    "length": 308.6,
+    "branch_points": 51,
+    "tips": 55,
+    "stubs_shorter_than_1um": 12,
+    "branch_points_not_counting_stubs": 39,
+    "tips_not_counting_stubs": 43,
+    "length_not_counting_stubs": 300.3,
+    "stems_from_cell_body": 2,
+    "diameter_length_weighted_mean": 1.18,
+    "diameter_5_50_95_percent_of_points": [
+     0.28,
+     1.23,
+     2.75
+    ]
+   },
+   "field_seen_from_above": {
+    "equal_area_diameter": 20.1,
+    "convex_area": 318.0
+   },
+   "depth_extent_y": 69.9,
+   "tolerance_um": 0.039,
+   "triangles_if_every_point_kept": 14288,
+   "path_length_kept_fraction": 0.9875,
+   "cone_side": {
+    "points": 657,
+    "length": 166.2,
+    "branch_points": 44,
+    "tips": 46,
+    "stubs_shorter_than_1um": 10,
+    "branch_points_not_counting_stubs": 34,
+    "tips_not_counting_stubs": 36,
+    "length_not_counting_stubs": 159.1,
+    "stems_from_cell_body": 1,
+    "diameter_length_weighted_mean": 0.84,
+    "diameter_5_50_95_percent_of_points": [
+     0.25,
+     0.46,
+     2.13
+    ],
+    "field_equal_area_diameter": 8.6,
+    "y_min": -1.5,
+    "y_max": 14.5,
+    "box": {
+     "min": [
+      12.6,
+      -1.5,
+      -8.6
+     ],
+     "max": [
+      21.0,
+      14.5,
+      2.8
+     ],
+     "size": [
+      8.4,
+      15.9,
+      11.4
+     ]
+    },
+    "arbor_beyond_first_fork": {
+     "points": 653,
+     "field_equal_area_diameter": 8.6,
+     "y_min": -1.5,
+     "y_max": 14.1,
+     "y_5_50_95_percent": [
+      -1.0,
+      0.2,
+      11.0
+     ],
+     "box": {
+      "min": [
+       12.6,
+       -1.5,
+       -8.6
+      ],
+      "max": [
+       21.0,
+       14.1,
+       2.7
+      ],
+      "size": [
+       8.4,
+       15.6,
+       11.3
+      ]
+     },
+     "unbranched_run_before_it": 0.8
+    }
+   },
+   "ganglion_side": {
+    "points": 580,
+    "length": 142.4,
+    "branch_points": 7,
+    "tips": 9,
+    "stubs_shorter_than_1um": 2,
+    "branch_points_not_counting_stubs": 5,
+    "tips_not_counting_stubs": 7,
+    "length_not_counting_stubs": 141.2,
+    "stems_from_cell_body": 1,
+    "diameter_length_weighted_mean": 1.58,
+    "diameter_5_50_95_percent_of_points": [
+     0.91,
+     1.44,
+     2.87
+    ],
+    "field_equal_area_diameter": 14.7,
+    "y_min": 23.7,
+    "y_max": 68.5,
+    "box": {
+     "min": [
+      23.3,
+      23.7,
+      -8.1
+     ],
+     "max": [
+      49.8,
+      68.5,
+      1.3
+     ],
+     "size": [
+      26.5,
+      44.7,
+      9.4
+     ]
+    },
+    "arbor_beyond_first_fork": {
+     "points": 548,
+     "field_equal_area_diameter": 11.1,
+     "y_min": 26.8,
+     "y_max": 68.5,
+     "y_5_50_95_percent": [
+      29.4,
+      52.7,
+      65.1
+     ],
+     "box": {
+      "min": [
+       26.4,
+       26.8,
+       -8.1
+      ],
+      "max": [
+       49.8,
+       68.5,
+       -0.5
+      ],
+      "size": [
+       23.4,
+       41.7,
+       7.6
+      ]
+     },
+     "unbranched_run_before_it": 7.4
+    }
+   },
+   "lean": {
+    "sideways_from_tuft_to_axon_ending": 28.4,
+    "rise": 63.3,
+    "axon_ending_top_8um_field_equal_area_diameter": 8.0,
+    "axon_ending_y_range": [
+     60.5,
+     68.5
+    ]
+   },
+   "box_in_scene": {
+    "min": [
+     -214.0,
+     -1.6,
+     -8.9
+    ],
+    "max": [
+     -176.1,
+     68.8,
+     6.2
+    ],
+    "size": [
+     37.9,
+     70.3,
+     15.1
+    ]
+   },
+   "soma_in_scene": {
+    "y_min": 14.6,
+    "y_max": 23.7,
+    "centre": [
+     -202.3,
+     19.9,
+     2.5
+    ]
+   },
+   "processes_y_in_scene": [
+    -1.5,
+    68.5
+   ],
+   "triangles": {
+    "soma": 1008,
+    "processes": 10982
+   }
+  },
+  {
+   "key": "offbipolar",
+   "file": "dl/src/patterson_neitz/c1411_Scone.swc (Source-Version, block coordinates)",
+   "neuromorpho_id": 194142,
+   "species": "pig-tailed macaque",
+   "points_in_file": 1043,
+   "separate_pieces": 2,
+   "soma": {
+    "rule": "run of sections through the widest disc with disc radius >= half the widest, continued over a closed pole",
+    "radius_threshold": 1.832,
+    "sections": 75,
+    "widest_disc_diameter": 7.33,
+    "height_of_stack": 6.93,
+    "volume_of_discs": 198.7,
+    "equal_volume_sphere_diameter": 7.24,
+    "centre_of_widest_disc_block_xyz": [
+     48.31,
+     96.17,
+     128.16
+    ]
+   },
+   "processes": {
+    "points": 968,
+    "length": 270.9,
+    "branch_points": 47,
+    "tips": 55,
+    "stubs_shorter_than_1um": 29,
+    "branch_points_not_counting_stubs": 25,
+    "tips_not_counting_stubs": 26,
+    "length_not_counting_stubs": 256.7,
+    "stems_from_cell_body": 2,
+    "diameter_length_weighted_mean": 0.98,
+    "diameter_5_50_95_percent_of_points": [
+     0.27,
+     0.85,
+     2.08
+    ]
+   },
+   "field_seen_from_above": {
+    "equal_area_diameter": 22.3,
+    "convex_area": 391.0
+   },
+   "depth_extent_y": 54.8,
+   "tolerance_um": 0.035,
+   "triangles_if_every_point_kept": 10593,
+   "path_length_kept_fraction": 0.9897,
+   "cone_side": {
+    "points": 323,
+    "length": 100.7,
+    "branch_points": 26,
+    "tips": 29,
+    "stubs_shorter_than_1um": 20,
+    "branch_points_not_counting_stubs": 11,
+    "tips_not_counting_stubs": 9,
+    "length_not_counting_stubs": 90.0,
+    "stems_from_cell_body": 1,
+    "diameter_length_weighted_mean": 1.01,
+    "diameter_5_50_95_percent_of_points": [
+     0.26,
+     0.58,
+     2.06
+    ],
+    "field_equal_area_diameter": 9.9,
+    "y_min": 3.0,
+    "y_max": 19.9,
+    "box": {
+     "min": [
+      31.1,
+      3.0,
+      -18.2
+     ],
+     "max": [
+      51.7,
+      19.9,
+      -10.7
+     ],
+     "size": [
+      20.6,
+      16.9,
+      7.4
+     ]
+    },
+    "arbor_beyond_first_fork": {
+     "points": 269,
+     "field_equal_area_diameter": 6.8,
+     "y_min": 3.0,
+     "y_max": 13.2,
+     "y_5_50_95_percent": [
+      3.1,
+      4.3,
+      11.0
+     ],
+     "box": {
+      "min": [
+       31.1,
+       3.0,
+       -18.2
+      ],
+      "max": [
+       41.8,
+       13.2,
+       -12.5
+      ],
+      "size": [
+       10.6,
+       10.3,
+       5.7
+      ]
+     },
+     "unbranched_run_before_it": 12.1
+    }
+   },
+   "ganglion_side": {
+    "points": 627,
+    "length": 166.8,
+    "branch_points": 19,
+    "tips": 22,
+    "stubs_shorter_than_1um": 7,
+    "branch_points_not_counting_stubs": 14,
+    "tips_not_counting_stubs": 15,
+    "length_not_counting_stubs": 163.7,
+    "stems_from_cell_body": 1,
+    "diameter_length_weighted_mean": 0.97,
+    "diameter_5_50_95_percent_of_points": [
+     0.32,
+     0.88,
+     2.14
+    ],
+    "field_equal_area_diameter": 13.7,
+    "y_min": 27.0,
+    "y_max": 57.8,
+    "box": {
+     "min": [
+      53.3,
+      27.0,
+      -14.8
+     ],
+     "max": [
+      71.2,
+      57.8,
+      -0.4
+     ],
+     "size": [
+      18.0,
+      30.8,
+      14.5
+     ]
+    },
+    "arbor_beyond_first_fork": {
+     "points": 621,
+     "field_equal_area_diameter": 13.5,
+     "y_min": 27.5,
+     "y_max": 57.8,
+     "y_5_50_95_percent": [
+      30.4,
+      50.6,
+      56.0
+     ],
+     "box": {
+      "min": [
+       53.7,
+       27.5,
+       -14.8
+      ],
+      "max": [
+       71.2,
+       57.8,
+       -0.4
+      ],
+      "size": [
+       17.5,
+       30.2,
+       14.5
+      ]
+     },
+     "unbranched_run_before_it": 0.7
+    }
+   },
+   "lean": {
+    "sideways_from_tuft_to_axon_ending": 33.2,
+    "rise": 48.4,
+    "axon_ending_top_8um_field_equal_area_diameter": 8.4,
+    "axon_ending_y_range": [
+     49.8,
+     57.8
+    ]
+   },
+   "box_in_scene": {
+    "min": [
+     -195.5,
+     2.9,
+     -18.4
+    ],
+    "max": [
+     -155.2,
+     58.1,
+     -0.3
+    ],
+    "size": [
+     40.3,
+     55.2,
+     18.1
+    ]
+   },
+   "soma_in_scene": {
+    "y_min": 20.0,
+    "y_max": 26.9,
+    "centre": [
+     -173.5,
+     21.6,
+     -11.0
+    ]
+   },
+   "processes_y_in_scene": [
+    3.0,
+    57.8
+   ],
+   "triangles": {
+    "soma": 720,
+    "processes": 8657
+   }
+  },
+  {
+   "key": "midget",
+   "file": "dl/src/patterson_neitz/c1441_Scone.swc (Source-Version, block coordinates)",
+   "neuromorpho_id": 194130,
+   "species": "pig-tailed macaque",
+   "points_in_file": 1094,
+   "separate_pieces": 1,
+   "soma": {
+    "rule": "run of sections through the widest disc with disc radius >= half the widest, continued over a closed pole",
+    "radius_threshold": 2.688,
+    "sections": 182,
+    "widest_disc_diameter": 10.75,
+    "height_of_stack": 16.29,
+    "volume_of_discs": 966.9,
+    "equal_volume_sphere_diameter": 12.27,
+    "centre_of_widest_disc_block_xyz": [
+     54.61,
+     126.57,
+     67.59
+    ]
+   },
+   "processes": {
+    "points": 912,
+    "length": 219.5,
+    "branch_points": 26,
+    "tips": 32,
+    "stubs_shorter_than_1um": 12,
+    "branch_points_not_counting_stubs": 19,
+    "tips_not_counting_stubs": 20,
+    "length_not_counting_stubs": 213.6,
+    "stems_from_cell_body": 1,
+    "diameter_length_weighted_mean": 0.72,
+    "diameter_5_50_95_percent_of_points": [
+     0.24,
+     0.63,
+     1.77
+    ]
+   },
+   "field_seen_from_above": {
+    "equal_area_diameter": 12.2,
+    "convex_area": 116.0
+   },
+   "depth_extent_y": 41.8,
+   "tolerance_um": 0.02,
+   "triangles_if_every_point_kept": 9631,
+   "path_length_kept_fraction": 0.9982,
+   "cone_side": {
+    "points": 912,
+    "length": 219.5,
+    "branch_points": 26,
+    "tips": 32,
+    "stubs_shorter_than_1um": 12,
+    "branch_points_not_counting_stubs": 19,
+    "tips_not_counting_stubs": 20,
+    "length_not_counting_stubs": 213.6,
+    "stems_from_cell_body": 1,
+    "diameter_length_weighted_mean": 0.72,
+    "diameter_5_50_95_percent_of_points": [
+     0.24,
+     0.63,
+     1.77
+    ],
+    "field_equal_area_diameter": 12.2,
+    "y_min": 47.5,
+    "y_max": 72.9,
+    "box": {
+     "min": [
+      62.9,
+      47.5,
+      -17.9
+     ],
+     "max": [
+      79.3,
+      72.9,
+      -0.7
+     ],
+     "size": [
+      16.4,
+      25.4,
+      17.3
+     ]
+    },
+    "arbor_beyond_first_fork": {
+     "points": 828,
+     "field_equal_area_diameter": 10.4,
+     "y_min": 47.5,
+     "y_max": 63.4,
+     "y_5_50_95_percent": [
+      49.2,
+      52.3,
+      61.5
+     ],
+     "box": {
+      "min": [
+       62.9,
+       47.5,
+       -16.2
+      ],
+      "max": [
+       73.5,
+       63.4,
+       -0.7
+      ],
+      "size": [
+       10.6,
+       15.9,
+       15.5
+      ]
+     },
+     "unbranched_run_before_it": 12.7
+    }
+   },
+   "box_in_scene": {
+    "min": [
+     -163.7,
+     47.3,
+     -23.8
+    ],
+    "max": [
+     -137.7,
+     89.3,
+     -0.5
+    ],
+    "size": [
+     26.1,
+     41.9,
+     23.3
+    ]
+   },
+   "soma_in_scene": {
+    "y_min": 73.0,
+    "y_max": 89.3,
+    "centre": [
+     -143.1,
+     82.2,
+     -17.3
+    ]
+   },
+   "processes_y_in_scene": [
+    47.5,
+    72.9
+   ],
+   "triangles": {
+    "soma": 1776,
+    "processes": 8807
+   }
+  },
+  {
+   "key": "amacrine",
+   "file": "dl/swc/kantor/humret_CR_AII_63x_5.CNG.swc",
+   "neuromorpho_id": 53281,
+   "species": "human",
+   "points_in_file": 583,
+   "soma": {
+    "recorded_as": "18 outlines in successive focal planes (centre and mean radius of each)",
+    "largest_outline_diameter": 9.53,
+    "height_of_stack": 4.25,
+    "focal_step": 0.25,
+    "volume": 218.1,
+    "equal_volume_sphere_diameter": 7.47
+   },
+   "processes": {
+    "points": 565,
+    "length": 330.4,
+    "branch_points": 35,
+    "tips": 39,
+    "stubs_shorter_than_1um": 3,
+    "branch_points_not_counting_stubs": 33,
+    "tips_not_counting_stubs": 36,
+    "length_not_counting_stubs": 328.0,
+    "stems_from_cell_body": 4,
+    "diameter_length_weighted_mean": 0.66,
+    "diameter_5_50_95_percent_of_points": [
+     0.38,
+     0.59,
+     1.39
+    ]
+   },
+   "types_in_file": {
+    "1": 18,
+    "3": 565
+   },
+   "field_seen_from_above": {
+    "equal_area_diameter": 38.8,
+    "convex_area": 1182.0,
+    "longest_span": 54.6,
+    "furthest_point_from_cell_body_centre": 40.7
+   },
+   "tree_depth_y": {
+    "min": 39.0,
+    "max": 48.8,
+    "middle_90_percent": 7.5,
+    "whole": 9.8
+   },
+   "soma_y": [
+    35.8,
+    40.0
+   ],
+   "depth_extent_y": 13.0,
+   "tolerance_um": 0.02,
+   "triangles_if_every_point_kept": 6109,
+   "path_length_kept_fraction": 0.9998,
+   "rotation_rows_xyz": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "depth_smoothed_and_outlines_smoothed": true,
+   "box_in_scene": {
+    "min": [
+     -104.7,
+     35.8,
+     -26.9
+    ],
+    "max": [
+     -73.3,
+     49.0,
+     26.9
+    ],
+    "size": [
+     31.4,
+     13.2,
+     53.9
+    ]
+   },
+   "soma_in_scene": {
+    "y_min": 35.8,
+    "y_max": 40.0,
+    "centre": [
+     -84.9,
+     37.9,
+     -12.6
+    ]
+   },
+   "processes_y_in_scene": [
+    39.0,
+    48.8
+   ],
+   "triangles": {
+    "soma": 864,
+    "dendrites": 5487
+   }
+  },
+  {
+   "key": "small",
+   "file": "dl/swc/kantor_szarka/151109_B15_1.CNG.swc",
+   "neuromorpho_id": 110397,
+   "species": "human",
+   "points_in_file": 696,
+   "soma": {
+    "recorded_as": "13 outlines in successive focal planes (centre and mean radius of each)",
+    "largest_outline_diameter": 20.88,
+    "height_of_stack": 6.0,
+    "focal_step": 0.5,
+    "volume": 1372.7,
+    "equal_volume_sphere_diameter": 13.79
+   },
+   "processes": {
+    "points": 683,
+    "length": 340.3,
+    "branch_points": 15,
+    "tips": 16,
+    "stubs_shorter_than_1um": 0,
+    "branch_points_not_counting_stubs": 15,
+    "tips_not_counting_stubs": 16,
+    "length_not_counting_stubs": 340.3,
+    "stems_from_cell_body": 1,
+    "diameter_length_weighted_mean": 1.22,
+    "diameter_5_50_95_percent_of_points": [
+     0.05,
+     0.85,
+     2.65
+    ]
+   },
+   "types_in_file": {
+    "1": 13,
+    "3": 683
+   },
+   "field_seen_from_above": {
+    "equal_area_diameter": 45.4,
+    "convex_area": 1618.0,
+    "longest_span": 66.1,
+    "furthest_point_from_cell_body_centre": 66.4
+   },
+   "tree_depth_y": {
+    "min": 77.0,
+    "max": 79.5,
+    "middle_90_percent": 1.5,
+    "whole": 2.5
+   },
+   "soma_y": [
+    80.0,
+    86.0
+   ],
+   "depth_extent_y": 9.0,
+   "tolerance_um": 0.02,
+   "triangles_if_every_point_kept": 7516,
+   "path_length_kept_fraction": 0.9997,
+   "rotation_rows_xyz": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "depth_smoothed_and_outlines_smoothed": true,
+   "box_in_scene": {
+    "min": [
+     -48.3,
+     75.4,
+     -37.9
+    ],
+    "max": [
+     4.2,
+     86.0,
+     37.9
+    ],
+    "size": [
+     52.5,
+     10.6,
+     75.9
+    ]
+   },
+   "soma_in_scene": {
+    "y_min": 80.0,
+    "y_max": 86.0,
+    "centre": [
+     -7.3,
+     83.0,
+     27.3
+    ]
+   },
+   "processes_y_in_scene": [
+    77.0,
+    79.5
+   ],
+   "triangles": {
+    "soma": 624,
+    "dendrites": 6598
+   }
+  },
+  {
+   "key": "wide",
+   "file": "dl/swc/kantor_szarka/151109_B13_2.CNG.swc",
+   "neuromorpho_id": 110421,
+   "species": "human",
+   "points_in_file": 4819,
+   "soma": {
+    "recorded_as": "32 outlines in successive focal planes (centre and mean radius of each)",
+    "largest_outline_diameter": 23.88,
+    "height_of_stack": 15.5,
+    "focal_step": 0.5,
+    "volume": 5552.4,
+    "equal_volume_sphere_diameter": 21.97
+   },
+   "processes": {
+    "points": 4787,
+    "length": 2202.4,
+    "branch_points": 58,
+    "tips": 61,
+    "stubs_shorter_than_1um": 0,
+    "branch_points_not_counting_stubs": 58,
+    "tips_not_counting_stubs": 61,
+    "length_not_counting_stubs": 2202.4,
+    "stems_from_cell_body": 3,
+    "diameter_length_weighted_mean": 1.28,
+    "diameter_5_50_95_percent_of_points": [
+     0.06,
+     0.68,
+     2.94
+    ]
+   },
+   "types_in_file": {
+    "1": 32,
+    "3": 4787
+   },
+   "field_seen_from_above": {
+    "equal_area_diameter": 200.5,
+    "convex_area": 31586.0,
+    "longest_span": 217.1,
+    "furthest_point_from_cell_body_centre": 139.7
+   },
+   "tree_depth_y": {
+    "min": 76.0,
+    "max": 84.0,
+    "middle_90_percent": 5.5,
+    "whole": 8.0
+   },
+   "soma_y": [
+    80.0,
+    95.5
+   ],
+   "depth_extent_y": 19.5,
+   "tolerance_um": 0.039,
+   "triangles_if_every_point_kept": 51446,
+   "path_length_kept_fraction": 0.9971,
+   "rotation_rows_xyz": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "depth_smoothed_and_outlines_smoothed": true,
+   "box_in_scene": {
+    "min": [
+     29.2,
+     74.8,
+     -106.7
+    ],
+    "max": [
+     226.7,
+     95.5,
+     106.7
+    ],
+    "size": [
+     197.6,
+     20.7,
+     213.3
+    ]
+   },
+   "soma_in_scene": {
+    "y_min": 80.0,
+    "y_max": 95.5,
+    "centre": [
+     142.0,
+     87.8,
+     21.5
+    ]
+   },
+   "processes_y_in_scene": [
+    76.0,
+    84.0
+   ],
+   "triangles": {
+    "soma": 1536,
+    "dendrites": 30682
+   }
+  }
+ ],
+ "cng_check": {
+  "c619": {
+   "points": 1567,
+   "soma_points": 117,
+   "dendrite_length": 602.2,
+   "dendrite_branch_points": 135,
+   "soma_diameter": 8.99,
+   "extent_xyz": [
+    26.4,
+    110.7,
+    13.6
+   ]
+  },
+  "c1403": {
+   "points": 1280,
+   "soma_points": 113,
+   "dendrite_length": 294.2,
+   "dendrite_branch_points": 50,
+   "soma_diameter": 7.52,
+   "extent_xyz": [
+    12.5,
+    76.5,
+    10.4
+   ]
+  },
+  "c1411_Scone": {
+   "points": 978,
+   "soma_points": 87,
+   "dendrite_length": 257.3,
+   "dendrite_branch_points": 40,
+   "soma_diameter": 7.33,
+   "extent_xyz": [
+    7.3,
+    64.4,
+    14.7
+   ]
+  },
+  "c1441_Scone": {
+   "points": 1033,
+   "soma_points": 189,
+   "dendrite_length": 208.0,
+   "dendrite_branch_points": 27,
+   "soma_diameter": 10.75,
+   "extent_xyz": [
+    16.2,
+    46.8,
+    6.4
+   ]
+  }
+ }
+}

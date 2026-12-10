@@ -1,0 +1,490 @@
+{
+ "scene": "retinacells (web/src/micro/retinacells.ts): Real retinal neurons: seven traced cells",
+ "file": "web/public/assets/micro-retinacells.glb, made by build.py in this folder; unit micrometre; y up = towards the ganglion cells; y = 0 = the scene's line between the outer plexiform and inner nuclear layers",
+ "data_set": {
+  "name": "NeuroMorpho.Org",
+  "version": "release 8.8 (released 2026-11-20), read 2026-12-10",
+  "rrid": "RRID:SCR_002145",
+  "access": "API only (https://neuromorpho.org/api/neuron/select?q=..., /api/neuron/name/<name>, /api/morphometry/id/<id>) and the direct URLs of the data files; no .jsp page was fetched by a script",
+  "licence": {
+   "sentence": "NeuroMorpho.Org is licensed under a Creative Commons Attribution 4.0 International License.",
+   "where_stated": "https://neuromorpho.org/useterm.jsp, section 'Data used from NeuroMorpho.Org'. That page must not be fetched by a script; the sentence is quoted from the copy read on 2026-12-08 for pipeline/scans/neuromorpho (kept beside that work as dl/useterm.html), not fetched again",
+   "citation_asked_for": "\"When using any material found on or downloaded from NeuroMorpho.Org in your publication(s), please include each and all three citations listed below: The original paper(s) that describe the reconstructions, which appear(s) as a Pubmed link in the detailed metadata page of each reconstruction; The complete name: NeuroMorpho.Org (RRID:SCR_002145) and Tecuatl C, Ljungquist B, Ascoli GA (2024) Accelerating the continuous community sharing of digital neuromorphology data. FASEB Bioadv. 6(7):207-221. doi: 10.1096/fba.2024-00048\"",
+   "programmatic_access_rule": "\"Programmatic access and usage of NeuroMorpho.Org is required to use the API for accessing meta data, and to use direct HTTP access of the .swc- or auxiliary files by accessing their direct URL. ... Programmatic access not using the API and/or direct links to data files, for example by calling one of the .jsp-pages using a script, is forbidden\""
+  }
+ },
+ "papers": [
+  {
+   "for": "the four macaque cells",
+   "citation": "Patterson SS, Kuchenbecker JA, Anderson JR, Bordt AS, Marshak DW, Neitz M, Neitz J (2019) An S-cone circuit for edge detection in the primate retina. Sci Rep 9:11913",
+   "doi": "10.1038/s41598-019-48042-2",
+   "pmid": "31417169",
+   "pmcid": "PMC6695390",
+   "licence_of_paper": "CC BY 4.0 (read in the full text)",
+   "read": "full text (Europe PMC XML)"
+  },
+  {
+   "for": "the two human ganglion cells",
+   "citation": "Kántor O, Szarka G, Benkő Z, Somogyvári Z, Pálfi E, Baksa G, Rácz G, Nitschke R, Debertin G, Völgyi B (2018) Strategic Positioning of Connexin36 Gap Junctions Across Human Retinal Ganglion Cell Dendritic Arbors. Front Cell Neurosci 12:409",
+   "doi": "10.3389/fncel.2018.00409",
+   "pmid": "30524239",
+   "pmcid": "PMC6262005",
+   "licence_of_paper": "CC BY (read in the full text)",
+   "read": "full text (Europe PMC XML)"
+  },
+  {
+   "for": "the human AII amacrine cell",
+   "citation": "Kántor O, Mezey S, Adeghate J, Naumann A, Nitschke R, Énzsöly A, Szabó A, Lukáts Á, Németh J, Somogyvári Z, Völgyi B (2016) Calcium buffer proteins are specific markers of human retinal neurons. Cell Tissue Res 365:29-50",
+   "doi": "10.1007/s00441-016-2376-z",
+   "pmid": "26899253",
+   "read": "abstract only (the paper is not open access)"
+  },
+  {
+   "for": "the database",
+   "citation": "Tecuatl C, Ljungquist B, Ascoli GA (2024) Accelerating the continuous community sharing of digital neuromorphology data. FASEB Bioadv 6(7):207-221",
+   "doi": "10.1096/fba.2024-00048"
+  },
+  {
+   "for": "the drawn layer thicknesses",
+   "citation": "Wang Q, Wei WB, Wang YX, Yan YN, Yang JY, Zhou WJ, Chan SY, Xu L, Jonas JB (2020) Thickness of individual layers at the macula and associated factors: the Beijing Eye Study 2011. BMC Ophthalmol 20:49",
+   "doi": "10.1186/s12886-019-1296-6",
+   "pmid": "32050936",
+   "pmcid": "PMC7017623",
+   "read": "full text; Table 2: parafovea RNFL 23.0, GCL 49.4, IPL 40.2, INL 39.6, OPL 30.2, ONL 71.3 um; perifovea 37.0, 36.3, 29.4, 32.4, 27.4, 54.2 um; 384 eyes, Spectralis OCT"
+  },
+  {
+   "for": "the ratio of parasol to midget dendritic field in the human retina (text only)",
+   "citation": "Dacey DM, Petersen MR (1992) Dendritic field size and morphology of midget and parasol ganglion cells of the human retina. Proc Natl Acad Sci USA 89:9666-9670",
+   "doi": "10.1073/pnas.89.20.9666",
+   "pmid": "1409680",
+   "read": "abstract only"
+  }
+ ],
+ "cells": [
+  {
+   "node_prefix": "horizontal",
+   "neuron_name": "c619",
+   "record": {
+    "neuron_id": 194129,
+    "archive": "Patterson_Neitz",
+    "species": "monkey",
+    "strain": "pig-tailed macaque",
+    "gender": "Male",
+    "age_classification": "adult",
+    "min_age": "Not Reported",
+    "max_age": "Not Reported",
+    "age_scale": "Not Reported",
+    "brain_region": [
+     "retina",
+     "inner nuclear layer"
+    ],
+    "cell_type": [
+     "interneuron",
+     "Horizontal",
+     "H1 type"
+    ],
+    "stain": "Osmium tetroxide, Potassium ferrocyanide, Thiocarbohydrazide, Uranyl acetate, Lead aspartate",
+    "protocol": "ex vivo",
+    "slicing_direction": "horizontal",
+    "slicing_thickness": "0.09",
+    "reconstruction_software": "Viking",
+    "objective_type": "electron microscopy",
+    "magnification": "Not reported",
+    "original_format": "Viking.swc",
+    "domain": "Dendrites, Soma, No Axon",
+    "attributes": "Diameter, 3D, Angles",
+    "physical_Integrity": "Dendrites Moderate",
+    "shrinkage_reported": "Not reported",
+    "shrinkage_corrected": "",
+    "note": "",
+    "reference_pmid": [
+     "31417169"
+    ],
+    "reference_doi": [
+     "10.1038/s41598-019-48042-2"
+    ],
+    "deposition_date": "2022-06-29",
+    "upload_date": "2022-08-01"
+   },
+   "file_used": "https://neuromorpho.org/dableFiles/patterson_neitz/Source-Version/c619.swc (file as deposited, block coordinates)",
+   "page": "https://neuromorpho.org/neuron_info.jsp?neuron_name=c619"
+  },
+  {
+   "node_prefix": "onbipolar",
+   "neuron_name": "c1403",
+   "record": {
+    "neuron_id": 194141,
+    "archive": "Patterson_Neitz",
+    "species": "monkey",
+    "strain": "pig-tailed macaque",
+    "gender": "Male",
+    "age_classification": "adult",
+    "min_age": "Not Reported",
+    "max_age": "Not Reported",
+    "age_scale": "Not Reported",
+    "brain_region": [
+     "retina",
+     "inner nuclear layer"
+    ],
+    "cell_type": [
+     "interneuron",
+     "bipolar",
+     "cone",
+     "midget",
+     "ON type"
+    ],
+    "stain": "Osmium tetroxide, Potassium ferrocyanide, Thiocarbohydrazide, Uranyl acetate, Lead aspartate",
+    "protocol": "ex vivo",
+    "slicing_direction": "horizontal",
+    "slicing_thickness": "0.09",
+    "reconstruction_software": "Viking",
+    "objective_type": "electron microscopy",
+    "magnification": "Not reported",
+    "original_format": "Viking.swc",
+    "domain": "Dendrites, Soma, No Axon",
+    "attributes": "Diameter, 3D, Angles",
+    "physical_Integrity": "Dendrites Moderate",
+    "shrinkage_reported": "Not reported",
+    "shrinkage_corrected": "",
+    "note": "",
+    "reference_pmid": [
+     "31417169"
+    ],
+    "reference_doi": [
+     "10.1038/s41598-019-48042-2"
+    ],
+    "deposition_date": "2022-06-29",
+    "upload_date": "2022-08-01"
+   },
+   "file_used": "https://neuromorpho.org/dableFiles/patterson_neitz/Source-Version/c1403.swc",
+   "page": "https://neuromorpho.org/neuron_info.jsp?neuron_name=c1403"
+  },
+  {
+   "node_prefix": "offbipolar",
+   "neuron_name": "c1411_Scone",
+   "record": {
+    "neuron_id": 194142,
+    "archive": "Patterson_Neitz",
+    "species": "monkey",
+    "strain": "pig-tailed macaque",
+    "gender": "Male",
+    "age_classification": "adult",
+    "min_age": "Not Reported",
+    "max_age": "Not Reported",
+    "age_scale": "Not Reported",
+    "brain_region": [
+     "retina",
+     "inner nuclear layer"
+    ],
+    "cell_type": [
+     "interneuron",
+     "bipolar",
+     "OFF type",
+     "midget"
+    ],
+    "stain": "Osmium tetroxide, Potassium ferrocyanide, Thiocarbohydrazide, Uranyl acetate, Lead aspartate",
+    "protocol": "ex vivo",
+    "slicing_direction": "horizontal",
+    "slicing_thickness": "0.09",
+    "reconstruction_software": "Viking",
+    "objective_type": "electron microscopy",
+    "magnification": "Not reported",
+    "original_format": "Viking.swc",
+    "domain": "Dendrites, Soma, No Axon",
+    "attributes": "Diameter, 3D, Angles",
+    "physical_Integrity": "Dendrites Moderate",
+    "shrinkage_reported": "Not reported",
+    "shrinkage_corrected": "",
+    "note": "",
+    "reference_pmid": [
+     "31417169"
+    ],
+    "reference_doi": [
+     "10.1038/s41598-019-48042-2"
+    ],
+    "deposition_date": "2022-06-29",
+    "upload_date": "2022-08-01"
+   },
+   "file_used": "https://neuromorpho.org/dableFiles/patterson_neitz/Source-Version/c1411_Scone.swc",
+   "page": "https://neuromorpho.org/neuron_info.jsp?neuron_name=c1411_Scone"
+  },
+  {
+   "node_prefix": "midget",
+   "neuron_name": "c1441_Scone",
+   "record": {
+    "neuron_id": 194130,
+    "archive": "Patterson_Neitz",
+    "species": "monkey",
+    "strain": "pig-tailed macaque",
+    "gender": "Male",
+    "age_classification": "adult",
+    "min_age": "Not Reported",
+    "max_age": "Not Reported",
+    "age_scale": "Not Reported",
+    "brain_region": [
+     "retina",
+     "ganglion layer",
+     "right"
+    ],
+    "cell_type": [
+     "principal cell",
+     "ganglion",
+     "OFF type",
+     "midget"
+    ],
+    "stain": "Osmium tetroxide, Potassium ferrocyanide, Thiocarbohydrazide, Uranyl acetate, Lead aspartate",
+    "protocol": "ex vivo",
+    "slicing_direction": "horizontal",
+    "slicing_thickness": "0.09",
+    "reconstruction_software": "Viking",
+    "objective_type": "electron microscopy",
+    "magnification": "Not reported",
+    "original_format": "Viking.swc",
+    "domain": "Dendrites, Soma, No Axon",
+    "attributes": "Diameter, 3D, Angles",
+    "physical_Integrity": "Dendrites Moderate",
+    "shrinkage_reported": "Not reported",
+    "shrinkage_corrected": "",
+    "note": "",
+    "reference_pmid": [
+     "31417169"
+    ],
+    "reference_doi": [
+     "10.1038/s41598-019-48042-2"
+    ],
+    "deposition_date": "2022-06-29",
+    "upload_date": "2022-08-01"
+   },
+   "file_used": "https://neuromorpho.org/dableFiles/patterson_neitz/Source-Version/c1441_Scone.swc",
+   "page": "https://neuromorpho.org/neuron_info.jsp?neuron_name=c1441_Scone"
+  },
+  {
+   "node_prefix": "amacrine",
+   "neuron_name": "humret_CR_AII_63x_5",
+   "record": {
+    "neuron_id": 53281,
+    "archive": "Kantor",
+    "species": "human",
+    "strain": "Not applicable",
+    "gender": "Male/Female",
+    "age_classification": "adult",
+    "min_age": "37.0",
+    "max_age": "59.0",
+    "age_scale": "Year",
+    "brain_region": [
+     "retina"
+    ],
+    "cell_type": [
+     "interneuron",
+     "amacrine",
+     "AII",
+     "Calretinin (CR)-positive",
+     "Parvalbumin (PV)-positive",
+     "Calbindin (CB)-positive"
+    ],
+    "stain": "immunostaining",
+    "protocol": "in vitro",
+    "slicing_direction": "whole mount",
+    "slicing_thickness": "Not reported",
+    "reconstruction_software": "Neurolucida",
+    "objective_type": "oil",
+    "magnification": "63",
+    "original_format": "Neurolucida.nrx",
+    "domain": "Dendrites, Soma, No Axon",
+    "attributes": "Diameter, 3D, Angles",
+    "physical_Integrity": "Dendrites Moderate",
+    "shrinkage_reported": "Not Reported",
+    "shrinkage_corrected": "Not Corrected",
+    "note": "",
+    "reference_pmid": [
+     "26899253"
+    ],
+    "reference_doi": [
+     "10.1007/s00441-016-2376-z"
+    ],
+    "deposition_date": "2016-01-29",
+    "upload_date": "2017-03-30"
+   },
+   "file_used": "https://neuromorpho.org/dableFiles/kantor/CNG%20version/humret_CR_AII_63x_5.CNG.swc",
+   "page": "https://neuromorpho.org/neuron_info.jsp?neuron_name=humret_CR_AII_63x_5"
+  },
+  {
+   "node_prefix": "small",
+   "neuron_name": "151109_B15_1",
+   "record": {
+    "neuron_id": 110397,
+    "archive": "Kantor_Szarka",
+    "species": "human",
+    "strain": "Not applicable",
+    "gender": "Male/Female",
+    "age_classification": "old",
+    "min_age": "59.0",
+    "max_age": "85.0",
+    "age_scale": "Year",
+    "brain_region": [
+     "retina",
+     "ganglion layer"
+    ],
+    "cell_type": [
+     "principal cell",
+     "ganglion"
+    ],
+    "stain": "lucifer yellow",
+    "protocol": "in vitro",
+    "slicing_direction": "whole mount",
+    "slicing_thickness": "Not applicable",
+    "reconstruction_software": "Neurolucida",
+    "objective_type": "oil",
+    "magnification": "40",
+    "original_format": "Neurolucida.dat",
+    "domain": "Dendrites, Soma, No Axon",
+    "attributes": "Diameter, 3D, Angles",
+    "physical_Integrity": "Dendrites Moderate",
+    "shrinkage_reported": "Not reported",
+    "shrinkage_corrected": "",
+    "note": "3-7 hours post-mortem",
+    "reference_pmid": [
+     "30524239"
+    ],
+    "reference_doi": [
+     "10.3389/fncel.2018.00409"
+    ],
+    "deposition_date": "2019-01-13",
+    "upload_date": "2019-08-19"
+   },
+   "file_used": "https://neuromorpho.org/dableFiles/kantor_szarka/CNG%20version/151109_B15_1.CNG.swc",
+   "page": "https://neuromorpho.org/neuron_info.jsp?neuron_name=151109_B15_1"
+  },
+  {
+   "node_prefix": "wide",
+   "neuron_name": "151109_B13_2",
+   "record": {
+    "neuron_id": 110421,
+    "archive": "Kantor_Szarka",
+    "species": "human",
+    "strain": "Not applicable",
+    "gender": "Male/Female",
+    "age_classification": "old",
+    "min_age": "59.0",
+    "max_age": "85.0",
+    "age_scale": "Year",
+    "brain_region": [
+     "retina",
+     "ganglion layer"
+    ],
+    "cell_type": [
+     "principal cell",
+     "ganglion"
+    ],
+    "stain": "lucifer yellow",
+    "protocol": "in vitro",
+    "slicing_direction": "whole mount",
+    "slicing_thickness": "Not applicable",
+    "reconstruction_software": "Neurolucida",
+    "objective_type": "oil",
+    "magnification": "40",
+    "original_format": "Neurolucida.dat",
+    "domain": "Dendrites, Soma, No Axon",
+    "attributes": "Diameter, 3D, Angles",
+    "physical_Integrity": "Dendrites Moderate",
+    "shrinkage_reported": "Not reported",
+    "shrinkage_corrected": "",
+    "note": "3-7 hours post-mortem",
+    "reference_pmid": [
+     "30524239"
+    ],
+    "reference_doi": [
+     "10.3389/fncel.2018.00409"
+    ],
+    "deposition_date": "2019-01-13",
+    "upload_date": "2019-08-19"
+   },
+   "file_used": "https://neuromorpho.org/dableFiles/kantor_szarka/CNG%20version/151109_B13_2.CNG.swc",
+   "page": "https://neuromorpho.org/neuron_info.jsp?neuron_name=151109_B13_2"
+  }
+ ],
+ "specimens_and_methods": {
+  "macaque": "One adult male pig-tailed macaque (Macaca nemestrina). A block of inferior retina about 1 mm from the centre of the fovea ('inferior parafoveal retinal tissue at ~1 mm eccentricity'), fixed in glutaraldehyde, stained with osmium ferrocyanide, thiocarbohydrazide, osmium tetroxide, uranyl acetate and lead aspartate, embedded in resin and imaged by serial block-face scanning electron microscopy (Zeiss Sigma VP with Gatan 3View): 1,893 horizontal layers 90 nm apart from the ganglion cell layer through the cone pedicles, an area about 200 um on a side, 7.5 nm per pixel. Traced by hand with Viking: a disc placed on the process in each section and linked from section to section (Patterson et al. 2019, Methods).",
+  "human_ganglion_cells": "Retinas of 3 donors (2 women, 1 man, aged 59-85, 3-7 h after death); eyecups fixed 2 h in 4% paraformaldehyde; retinal whole mounts; ganglion cells 3-9 mm from the fovea injected with Lucifer yellow in the fixed tissue; confocal microscope, 40x oil lens (NA 1.4); cell bodies and dendrites of 47 cells traced by hand with Neurolucida from the image stacks (Kantor et al. 2018, Methods). The paper does not classify the cells; no cell's record names a type.",
+  "human_amacrine_cell": "Record: human, donors aged 37-59, whole mount, immunostaining, 63x oil lens, Neurolucida; cell type AII, calretinin-, parvalbumin- and calbindin-positive. The paper (abstract) describes immunohistochemistry, Neurolucida tracing and Lucifer yellow injections in well-preserved human retinal samples. So the cell was followed in a retina in which an antibody stained many cells of its kind, not filled singly."
+ },
+ "resolution": "Macaque: 7.5 nm pixels, 90 nm between sections; tracing points are discs with a hand-set centre and radius. Human: confocal light microscopy with 40x or 63x oil lenses; depth recorded in focus steps of 0.5 um (ganglion cells) or 0.25 um and less (amacrine cell).",
+ "meshes": {
+  "<cell>_soma (macaque)": "Rings in the planes of the sections through the cell body, which is taken by our rule as the run of sections through the widest disc where the disc radius is at least half the widest, continued over a closed pole; discs averaged five sections at a time and each ring averaged twice with its neighbours; joined into a closed surface. Not thickened.",
+  "<cell>_processes (macaque)": "Every other point of the deposited file swept as tubes of the recorded radius (5, 6 or 8 sides); points within a tolerance (0.02 to 0.044 um; twice that for the thinnest branches) of the line between their neighbours dropped; no branch deleted. One rigid motion for all four cells (block x, y, z -> scene z = -x, x = y, y = -z, then a shift).",
+  "<cell>_soma (human)": "The recorded stack of outlines (centre and mean radius per focal plane), each outline averaged twice with its neighbours, joined as rings. Not thickened.",
+  "<cell>_dendrites (human)": "Tubes of the recorded radius; depth (the file's z) averaged along each branch to take out the focus-step staircase; tolerance 0.02 to 0.039 um. Rigid motion: the flat mount's plane becomes x-z, the focus axis y.",
+  "triangles": {
+   "horizontal_soma": 1008,
+   "horizontal_processes": 12532,
+   "onbipolar_soma": 1008,
+   "onbipolar_processes": 10982,
+   "offbipolar_soma": 720,
+   "offbipolar_processes": 8657,
+   "midget_soma": 1776,
+   "midget_processes": 8807,
+   "amacrine_soma": 864,
+   "amacrine_dendrites": 5487,
+   "small_soma": 624,
+   "small_dendrites": 6598,
+   "wide_soma": 1536,
+   "wide_dendrites": 30682
+  },
+  "triangles_total": 91281,
+  "in_the_scene": "The scene joins each cell's soma and branches into one part after thickening the branches along their normals by 0.2 um (macaque), 0.3 um (amacrine) or 0.4 um (human ganglion cells); the four layer frames are drawn by the scene, not in the file."
+ },
+ "placing": {
+  "macaque_group": "The four keep their relative places. Depth: lifted so that the deepest traced point (dendrite tips at the cone feet) lies 2 um below y = 0. A drawing choice; with it the widest section of the midget ganglion cell's body is at y = 82.2, 2.2 um above the drawn line between inner plexiform and ganglion cell layers (y = 80), and the body spans y = 73.0 to 89.3.",
+  "human_cells": "Ganglion cells: the end of the cell-body stack nearest the tree at y = 80. Amacrine cell: the end of the cell-body stack nearest the tree at y = 40. Their true depths in the retina are not recorded; the direction of each on the retina is not recorded.",
+  "row": [
+   {
+    "cells": [
+     "horizontal",
+     "onbipolar",
+     "offbipolar",
+     "midget"
+    ],
+    "x_from": -226.7,
+    "x_to": -129.7
+   },
+   {
+    "cells": [
+     "amacrine"
+    ],
+    "x_from": -104.7,
+    "x_to": -73.3
+   },
+   {
+    "cells": [
+     "small"
+    ],
+    "x_from": -48.3,
+    "x_to": 4.2
+   },
+   {
+    "cells": [
+     "wide"
+    ],
+    "x_from": 29.2,
+    "x_to": 226.7
+   }
+  ],
+  "gap_um": 25.0
+ },
+ "doubts": [
+  "The four macaque cells are a monkey's, the three others human; they come from different places on the retina (about 1 mm from the fovea against 3-9 mm), so the sizes of their trees differ for that reason as well as by cell type.",
+  "The midget line shown (c1411_Scone -> c1441_Scone) is the one the paper is about: an OFF midget bipolar and ganglion cell fed by a short-wavelength (S) cone, a rare case; the authors report no anatomical difference from the lines of L and M cones except slightly smaller bipolar cell bodies. That the two cells are partners rests on the paper's statement that each S-OFF midget bipolar cell contacted a single OFF midget ganglion cell, and on our measurement that 338 of the bipolar cell's 968 process points lie within 0.3 um of the ganglion cell's dendrites (surface to surface); the synapses themselves are not in the files.",
+  "That the ON midget bipolar cell c1403 and the H1 horizontal cell c619 meet under the same cone is our inference from 141 points within 0.3 um; the cone is not in the data.",
+  "The deposited macaque files mark neither cell body nor axon. The cell body is by our rule; the bipolar cells' axons and the horizontal cell's long process ('it may be the cell's axon') are named by position only.",
+  "NeuroMorpho's standardised CNG files of the macaque cells are not rigid copies of the deposited ones (parts differ by up to a few um, point counts differ), so numbers measured here on the deposited files differ somewhat from NeuroMorpho's own (see measurements.json, cng_check, and dl/meta/morphometry_*.json). Hand tracing in EM sections leaves many end stubs of one or two discs: forks are given with and without end branches shorter than 1 um.",
+  "The handedness of the EM block's axes (whether the file is a mirror image of the tissue) is not stated; nothing shown depends on it.",
+  "The paper's Methods give two descriptions of where the block was taken ('~1 mm eccentricity' inferior parafovea; 'a 1 mm square of retina centered 2 mm temporal to the center of the fovea'); the files say REGION Inferior. The text says 'about 1 mm from the centre of the fovea'.",
+  "The three human tracings are flattened in depth (narrow-field cell: body 20.9 um across, stack 6.0 um high, tree 2.5 um deep; amacrine cell: body 9.5 um across, 4.25 um high, tree 9.8 um deep). No shrinkage correction is reported in any record. Whether this is shrinkage, pressing under the cover slip or outlines drawn in only some focal planes cannot be told from the files.",
+  "Many points of the two human ganglion cells carry a radius of about 0.025-0.03 um, far below what a light microscope resolves: a placeholder of the tracing software, not a measurement. The scene thickens all their branches by 0.4 um.",
+  "All seven records are rated 'Dendrites Moderate' (not complete). The amacrine cell was traced among many stained cells of its kind, where a branch of a neighbour can be followed by mistake.",
+  "The human ganglion cells have no type in their records; 'narrow-field' and 'wide-field' are our words for the size of their trees. The comparison with midget and parasol cells in the text is a general statement (Dacey and Petersen 1992, abstract), not a classification of these two cells.",
+  "The drawn layer thicknesses are human means beside the fovea measured by OCT; the macaque block did not have exactly these thicknesses (the midget ganglion cell's body overlaps the drawn inner plexiform layer by about 7 um), and the human cells came from further out, where the layers are thinner.",
+  "No photoreceptor is in NeuroMorpho.Org (queried through the API); horizontal cells exist there only for macaque (6, this archive) and mouse (165). Human bipolar cells exist (archive Kantor, 20 cells, flat mounts) but were not used: their depth is flattened to about 8-14 um, so they cannot show the span from the outer to the inner plexiform layer."
+ ],
+ "rebuild": "bash fetch.sh (from an empty work directory), then python3 -I build.py <work dir> ../../../../web/public/assets/micro-retinacells.glb. Python 3.11 with numpy and scipy; no other packages. Helpers: ../swc.py and ../tubes.py (unchanged), ../../molecules/common.py (save)."
+}

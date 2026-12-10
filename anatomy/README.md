@@ -125,10 +125,10 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Eighty-one scenes, from tissue at the scale of cells down to single molecules
+- **Under the microscope.** Eighty-two scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of two kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
-  shapes to published sizes. Thirty-four are made from **real data**: atomic structures from the Protein Data Bank,
+  shapes to published sizes. Thirty-five are made from **real data**: atomic structures from the Protein Data Bank,
   tracings of real neurons, an electron-microscope volume of a human cell, surfaces of real embryos, a lymph node
   from cleared-tissue microscopy (see Scenes on real data, below). Where a part had to be drawn too large to be seen
   (the ions at the membrane, the cilia of the airway, the branches of a traced neuron) its page and the scene's
@@ -212,6 +212,7 @@ and what in the scene is ours (a thickening, a marker, a coloured patch).
 | liver cells, a real block | hepatocytes with their nuclei, mitochondria and endoplasmic reticulum, sinusoids and bile canaliculi in a 72 µm block of mouse liver, from the label volumes of an electron-microscope data set (OpenOrganelle `jrc_mus-liver`, CC BY 4.0) | `pipeline/scans/liver/` |
 | glomerulus, a real piece | podocytes with their foot processes round two capillaries in a 22 µm piece of a mouse glomerulus, from one threshold of an electron-microscope volume (OpenOrganelle `jrc_mus-kidney-glomerulus-2`, CC BY 4.0) | `pipeline/scans/glomerulus/` |
 | white cells, three real cells | a human T lymphocyte and a human macrophage (cell lines) and a mouse killer T cell against a cancer cell, each whole, with nucleus and organelles, from the label volumes of electron-microscope data sets (OpenOrganelle, CC BY 4.0) | `pipeline/scans/whitecells/` |
+| real retinal neurons | seven traced cells set in their layers: a horizontal cell, two midget bipolar cells and a midget ganglion cell of one block of macaque retina (electron microscopy), a human amacrine cell and two human ganglion cells (NeuroMorpho.Org, CC BY 4.0) | `pipeline/scans/neuromorpho/retina/` |
 | lymph node | the lymph node of the HuBMAP Human Reference Atlas (CC BY 4.0), built by the atlas from microscopy of a cleared mouse node | `pipeline/scans/hra/` |
 
 Where the real data lack something the exam asks about, the drawing is kept beside the real scene and each points
@@ -230,7 +231,7 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 
 | System | The body | Opened or cut | Under the microscope |
 |---|---|---|---|
-| Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; real neurons: five traced cells (real); synapse; molecules of the synapse (real); cerebral cortex and glia (real); cerebellar cortex; spinal cord and a reflex; retina; organ of Corti; cochlea, whole: real hair cells and ganglion (real, mouse); taste bud; smell (nose lining and olfactory bulb) |
+| Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; real neurons: five traced cells (real); synapse; molecules of the synapse (real); cerebral cortex and glia (real); cerebellar cortex; spinal cord and a reflex; retina; real retinal neurons: seven traced cells (real, macaque and human); organ of Corti; cochlea, whole: real hair cells and ganglion (real, mouse); taste bud; smell (nose lining and olfactory bulb) |
 | Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
 | Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli; lung, a real block of alveoli (real) |
 | Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; white cells: three real cells (real, cell lines); artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow |

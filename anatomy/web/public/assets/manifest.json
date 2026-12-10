@@ -161298,6 +161298,7 @@
   "cochlea": "micro-cochlea.glb",
   "liverreal": "micro-liverreal.glb",
   "glomerulus": "micro-glomerulus.glb",
-  "whitecells": "micro-whitecells.glb"
+  "whitecells": "micro-whitecells.glb",
+  "retinacells": "micro-retinacells.glb"
  }
 }
