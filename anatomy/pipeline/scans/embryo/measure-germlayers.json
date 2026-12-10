@@ -1,0 +1,687 @@
+{
+ "e7": {
+  "item": "EMA10, Theiler stage 10, E7.0",
+  "voxel_um": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "block_um": [
+   346.0,
+   366.0,
+   800.0
+  ],
+  "whole_specimen_height_um": 820.5921288316774,
+  "egg_cylinder_without_cone_height_um": 696.2550158132715,
+  "embryonic_part_height_um": 334.8736365952837,
+  "embryonic_part_width_um": [
+   243.810398143489,
+   259.8392088794744
+  ],
+  "egg_cylinder_max_width_um": 267.48703646310435,
+  "thickness_um": {
+   "ectoderm (epiblast)": {
+    "sheet": 32.31364503491446,
+    "two_v_over_a": 30.658245915545173,
+    "thickest": 48.11985634456667
+   },
+   "mesoderm": {
+    "sheet": 16.695932097885546,
+    "two_v_over_a": 14.47404678504806,
+    "thickest": 35.94733192202055
+   },
+   "endoderm": {
+    "sheet": 8.82271162751096,
+    "two_v_over_a": 8.019292522715059,
+    "thickest": 22.657656011875904
+   },
+   "primitive streak": {
+    "sheet": 32.419038892682906,
+    "two_v_over_a": 26.500389773852554,
+    "thickest": 56.51495535331117
+   },
+   "visceral extraembryonic endoderm": {
+    "sheet": 12.582510209440592,
+    "two_v_over_a": 14.046076189346905,
+    "thickest": 21.323807579381203
+   },
+   "extraembryonic ectoderm": {
+    "sheet": 16.335385369014727,
+    "two_v_over_a": 15.630278012442592,
+    "thickest": 51.96295025292817
+   }
+  },
+  "volume_um3": {
+   "EMAPA:16061 proamniotic cavity embryonic part": 1766648.0,
+   "EMAPA:16077 amniotic fold ectoderm": 38496.0,
+   "EMAPA:16076 amniotic fold": 899440.0,
+   "EMAPA:16064 proamniotic cavity extraembryonic part": 3489032.0,
+   "EMAPA:16081 exocoelomic cavity": 445096.0,
+   "EMAPA:16065 extraembryonic ectoderm": 2797280.0,
+   "EMAPA:16058 visceral extraembryonic endoderm": 3532544.0,
+   "EMAPA:31862 extraembryonic mesoderm": 895024.0,
+   "EMAPA:16048 polar trophectoderm": 12655688.0,
+   "EMAPA:16078 amniotic fold mesoderm": 299624.0,
+   "EMAPA:35985 ectoderm": 3596520.0,
+   "EMAPA:35986 endoderm": 1716120.0,
+   "EMAPA:35987 mesoderm": 1945664.0,
+   "EMAPA:16072 primitive streak": 1212064.0
+  },
+  "primitive_streak_length_um": 308.4540931184496,
+  "proamniotic_cavity_embryonic_part_um": [
+   125.43972089666306,
+   254.1955907614099,
+   121.74154511058933
+  ],
+  "axis_tilt_in_block_deg": 9.169523859874444,
+  "cut": "plane through the proximal-distal axis, turned -20 deg from the midsagittal plane; the +z half removed"
+ },
+ "e85": {
+  "item": "EMA24, Theiler stage 13, E8.5",
+  "voxel_um": [
+   4.0,
+   4.0,
+   7.0
+  ],
+  "embryo_bbox_um_xyz": [
+   1084.0,
+   1694.0,
+   544.0
+  ],
+  "greatest_length_um": 1737.8380246731856,
+  "notochord_length_um": 2470.0,
+  "notochord_volume_um3": 886032.0,
+  "notochord_mean_diameter_from_volume_um": 21.371317002121707,
+  "sections_at_somite_levels": 27,
+  "notochord_diameter_um_median_p10_p90": [
+   17.577622028848673,
+   11.941642642883693,
+   23.068943893130214
+  ],
+  "neural_tube_height_um": [
+   168.16843607220312,
+   139.92854546947748,
+   195.26064736549642
+  ],
+  "neural_tube_width_um": [
+   114.08078921289948,
+   96.14350495266021,
+   128.10511521795726
+  ],
+  "neural_lumen_width_um": [
+   14.909348387926151,
+   0.0,
+   25.87910259176483
+  ],
+  "neural_lumen_height_um": [
+   57.86262043990538,
+   0.0,
+   67.75813016071562
+  ],
+  "gap_notochord_to_neural_tube_um": [
+   -0.4321032263774871,
+   -13.663629012587727,
+   3.4358404024435707
+  ],
+  "somites": {
+   "EMAPA:31169 somite": {
+    "blocks": 17,
+    "per_connected_column": [
+     9,
+     8
+    ],
+    "volume_um3_median": 467712.0,
+    "equivalent_sphere_diameter_um_median": 96.30746764267639
+   },
+   "EMAPA:16172 head somite": {
+    "blocks": 7,
+    "per_connected_column": [
+     1,
+     2,
+     1,
+     3
+    ],
+    "volume_um3_median": 235536.0,
+    "equivalent_sphere_diameter_um_median": 76.62189541219912
+   }
+  },
+  "volume_um3": {
+   "EMAPA:16042 extraembryonic component": 23144464.0,
+   "EMAPA:16358 left umbilical vein embryonic part": 67536.0,
+   "EMAPA:16359 right umbilical vein embryonic part": 28672.0,
+   "EMAPA:16242 primary head vein": 763840.0,
+   "EMAPA:16356 common cardinal vein": 134400.0,
+   "EMAPA:16241 anterior cardinal vein": 880880.0,
+   "EMAPA:16244 vitelline vein embryonic part": 119504.0,
+   "EMAPA:16239 sinus venosus right horn": 778736.0,
+   "EMAPA:16352 primitive ventricle endocardial tube": 892304.0,
+   "EMAPA:16353 primitive ventricle cardiac muscle": 3442880.0,
+   "EMAPA:16349 outflow tract mesenchyme": 1545712.0,
+   "EMAPA:16342 common atrial chamber": 758464.0,
+   "EMAPA:16345 common atrial chamber cardiac muscle": 3026240.0,
+   "EMAPA:16343 common atrial chamber cardiac jelly": 1083488.0,
+   "EMAPA:16333 bulbus cordis": 2101344.0,
+   "EMAPA:16332 blood": 14671440.0,
+   "EMAPA:16207 vitelline artery": 372848.0,
+   "EMAPA:16328 internal carotid artery": 271712.0,
+   "EMAPA:16206 right dorsal aorta": 2426704.0,
+   "EMAPA:16205 left dorsal aorta": 2240784.0,
+   "EMAPA:16261 buccopharyngeal membrane endoderm": 11984.0,
+   "EMAPA:16260 buccopharyngeal membrane ectoderm": 10864.0,
+   "EMAPA:16195 otic placode": 784448.0,
+   "EMAPA:16072 primitive streak": 4145792.0,
+   "EMAPA:16191 notochord": 886032.0,
+   "EMAPA:16318 septum transversum": 1162336.0,
+   "EMAPA:16177 trunk mesenchyme": 1521296.0,
+   "EMAPA:16181 splanchnopleure": 1733872.0,
+   "EMAPA:16180 somatopleure": 4852736.0,
+   "EMAPA:16178 intermediate mesenchyme": 1601040.0,
+   "EMAPA:16098 head mesenchyme": 36193920.0,
+   "EMAPA:16172 head somite": 2420656.0,
+   "EMAPA:16096 surface ectoderm": 18948496.0,
+   "EMAPA:16164 neural tube": 17072384.0,
+   "EMAPA:16167 neural lumen": 3539984.0,
+   "EMAPA:16089 future brain": 49627648.0,
+   "EMAPA:16139 peritoneum": 21220304.0,
+   "EMAPA:16138 peritoneal cavity": 13953072.0,
+   "EMAPA:16284 pericardio-peritoneal canal mesothelium": 2060352.0,
+   "EMAPA:16283 pericardio-peritoneal canal cavity": 439040.0,
+   "EMAPA:16133 pericardium": 4847584.0,
+   "EMAPA:16132 pericardial cavity": 5133408.0,
+   "EMAPA:16128 1st branchial arch mesenchyme": 6480544.0,
+   "EMAPA:16126 1st branchial arch ectoderm": 2746800.0,
+   "EMAPA:16123 1st branchial membrane endoderm": 161616.0,
+   "EMAPA:16122 1st branchial membrane ectoderm": 138544.0,
+   "EMAPA:16348 outflow tract endocardial tube": 454272.0,
+   "EMAPA:16347 outflow tract cardiac jelly": 980448.0,
+   "EMAPA:32908 gut lumen": 11819584.0,
+   "EMAPA:32930 gut endoderm": 13483344.0,
+   "EMAPA:35989 eye neural ectoderm": 3734192.0,
+   "EMAPA:32757 paraxial mesenchyme": 12844832.0,
+   "EMAPA:31169 somite": 8274896.0,
+   "EMAPA:16238 sinus venosus left horn": 646464.0,
+   "EMAPA:16351 primitive ventricle cardiac jelly": 2773456.0
+  }
+ },
+ "e9": {
+  "item": "EMA27, Theiler stage 14, E9.0",
+  "voxel_um": [
+   4.0,
+   4.0,
+   7.0
+  ],
+  "embryo_bbox_um_xyz": [
+   1208.0,
+   2065.0,
+   648.0
+  ],
+  "greatest_length_um": 2076.70147108341,
+  "notochord_length_um": 3190.0,
+  "notochord_volume_um3": 1081696.0,
+  "notochord_mean_diameter_from_volume_um": 20.77841086743949,
+  "sections_at_somite_levels": 30,
+  "notochord_diameter_um_median_p10_p90": [
+   17.232827505713843,
+   15.33748148296095,
+   21.305513626437147
+  ],
+  "neural_tube_height_um": [
+   169.70049149516933,
+   126.87753631012018,
+   215.23328588487064
+  ],
+  "neural_tube_width_um": [
+   108.66533293686747,
+   96.32446725235769,
+   116.42206496257536
+  ],
+  "neural_lumen_width_um": [
+   21.27411941762118,
+   15.444887208828419,
+   26.1045365645247
+  ],
+  "neural_lumen_height_um": [
+   119.48594274825751,
+   76.66891120258576,
+   186.99412966079078
+  ],
+  "gap_notochord_to_neural_tube_um": [
+   0.32520212691847705,
+   -1.3659754765576613,
+   3.865987416809754
+  ],
+  "somites": {
+   "EMAPA:31169 somite": {
+    "blocks": 27,
+    "per_connected_column": [
+     14,
+     13
+    ],
+    "volume_um3_median": 721728.0,
+    "equivalent_sphere_diameter_um_median": 111.29055563580245
+   },
+   "EMAPA:16172 head somite": {
+    "blocks": 8,
+    "per_connected_column": [
+     4,
+     3,
+     1
+    ],
+    "volume_um3_median": 292824.0,
+    "equivalent_sphere_diameter_um_median": 82.3126089068978
+   }
+  },
+  "volume_um3": {
+   "EMAPA:16042 extraembryonic component": 39608576.0,
+   "EMAPA:16247 gut": 12850992.0,
+   "EMAPA:16361 thyroid primordium": 404208.0,
+   "EMAPA:32908 gut lumen": 14113680.0,
+   "EMAPA:16561 biliary bud": 17360.0,
+   "EMAPA:16539 optic eminence surface ectoderm": 549808.0,
+   "EMAPA:16725 Rathke's pouch": 249760.0,
+   "EMAPA:16261 buccopharyngeal membrane endoderm": 20608.0,
+   "EMAPA:16260 buccopharyngeal membrane ectoderm": 24976.0,
+   "EMAPA:16577 nephric duct": 400512.0,
+   "EMAPA:16368 nephric cord": 520128.0,
+   "EMAPA:16540 optic vesicle": 6717872.0,
+   "EMAPA:16324 optic eminence mesenchyme": 1159984.0,
+   "EMAPA:18446 otic pit lumen": 800240.0,
+   "EMAPA:16538 otic pit epithelium": 2385600.0,
+   "EMAPA:16537 otic pit mesenchyme": 1023456.0,
+   "EMAPA:16244 vitelline vein embryonic part": 149632.0,
+   "EMAPA:16547 vessels connecting internal carotid artery to primary head veins": 561680.0,
+   "EMAPA:16357 posterior cardinal vein": 171248.0,
+   "EMAPA:16241 anterior cardinal vein": 1732080.0,
+   "EMAPA:16239 sinus venosus right horn": 291760.0,
+   "EMAPA:16238 sinus venosus left horn": 453712.0,
+   "EMAPA:16352 primitive ventricle endocardial tube": 1297856.0,
+   "EMAPA:16353 primitive ventricle cardiac muscle": 6660528.0,
+   "EMAPA:16351 primitive ventricle cardiac jelly": 4779936.0,
+   "EMAPA:16349 outflow tract mesenchyme": 2194976.0,
+   "EMAPA:16348 outflow tract endocardial tube": 926912.0,
+   "EMAPA:16347 outflow tract cardiac jelly": 3763648.0,
+   "EMAPA:16213 dorsal mesocardium": 76720.0,
+   "EMAPA:16344 common atrial chamber endocardial tube": 1178464.0,
+   "EMAPA:16345 common atrial chamber cardiac muscle": 5936672.0,
+   "EMAPA:16343 common atrial chamber cardiac jelly": 1891904.0,
+   "EMAPA:16333 bulbus cordis": 2902480.0,
+   "EMAPA:16332 blood": 29215648.0,
+   "EMAPA:16207 vitelline artery": 890960.0,
+   "EMAPA:16545 right umbilical artery": 533904.0,
+   "EMAPA:16544 left umbilical artery": 648480.0,
+   "EMAPA:16330 right internal carotid artery": 206304.0,
+   "EMAPA:16329 left internal carotid artery": 205184.0,
+   "EMAPA:16205 left dorsal aorta": 2895536.0,
+   "EMAPA:16206 right dorsal aorta": 3203648.0,
+   "EMAPA:16686 2nd arch artery": 129360.0,
+   "EMAPA:16685 1st arch artery": 442064.0,
+   "EMAPA:16072 primitive streak": 2601984.0,
+   "EMAPA:16191 notochord": 1081696.0,
+   "EMAPA:16177 trunk mesenchyme": 6594448.0,
+   "EMAPA:16318 septum transversum": 3786496.0,
+   "EMAPA:16183 trunk paraxial mesenchyme": 16283904.0,
+   "EMAPA:31169 somite": 20336512.0,
+   "EMAPA:16411 mesenchyme derived from splanchnopleure": 6841968.0,
+   "EMAPA:16410 mesenchyme derived from somatopleure": 13664000.0,
+   "EMAPA:16178 intermediate mesenchyme": 3626224.0,
+   "EMAPA:16098 head mesenchyme": 71251152.0,
+   "EMAPA:16172 head somite": 3344768.0,
+   "EMAPA:16170 trigeminal neural crest": 1409408.0,
+   "EMAPA:16312 facio-acoustic neural crest": 742560.0,
+   "EMAPA:16096 surface ectoderm": 25881072.0,
+   "EMAPA:16088 intraembryonic coelom": 85190000.0,
+   "EMAPA:16279 2nd branchial arch mesenchyme": 3617936.0,
+   "EMAPA:16278 2nd branchial arch endoderm": 536928.0,
+   "EMAPA:16277 2nd branchial arch ectoderm": 511056.0,
+   "EMAPA:16275 2nd branchial pouch": 115584.0,
+   "EMAPA:16128 1st branchial arch mesenchyme": 15672048.0,
+   "EMAPA:16127 1st branchial arch endoderm": 746032.0,
+   "EMAPA:16126 1st branchial arch ectoderm": 3260432.0,
+   "EMAPA:16124 1st branchial pouch": 296128.0,
+   "EMAPA:16123 1st branchial membrane endoderm": 124432.0,
+   "EMAPA:16122 1st branchial membrane ectoderm": 83216.0,
+   "EMAPA:16356 common cardinal vein": 121856.0,
+   "EMAPA:16242 primary head vein": 1013712.0,
+   "EMAPA:16092 future spinal cord": 28299600.0,
+   "EMAPA:16167 neural lumen": 5651072.0,
+   "EMAPA:16089 future brain": 95885664.0
+  }
+ },
+ "layout_um": {
+  "e7": {
+   "x_range": [
+    -1575.3166313171387,
+    -1221.5875434875488
+   ],
+   "size": [
+    353.72908782958984,
+    813.8559875488281,
+    188.0999755859375
+   ]
+  },
+  "e85": {
+   "x_range": [
+    -971.5875434875488,
+    112.85636520385742
+   ],
+   "size": [
+    1084.4439086914062,
+    1701.2333374023438,
+    540.4844665527344
+   ]
+  },
+  "e9": {
+   "x_range": [
+    362.8563652038574,
+    1575.3166313171387
+   ],
+   "size": [
+    1212.4602661132812,
+    2072.688232421875,
+    647.4657287597656
+   ]
+  }
+ },
+ "nodes": {
+  "e7_ectoderm": {
+   "triangles": 7000,
+   "min": [
+    -1450.199951171875,
+    -385.20001220703125,
+    -107.9000015258789
+   ],
+   "max": [
+    -1256.0999755859375,
+    -84.30000305175781,
+    0.0
+   ]
+  },
+  "e7_mesoderm": {
+   "triangles": 6000,
+   "min": [
+    -1443.699951171875,
+    -402.79998779296875,
+    -123.5999984741211
+   ],
+   "max": [
+    -1236.9000244140625,
+    -82.5,
+    0.0
+   ]
+  },
+  "e7_endoderm": {
+   "triangles": 6000,
+   "min": [
+    -1462.199951171875,
+    -406.8999938964844,
+    -136.8000030517578
+   ],
+   "max": [
+    -1221.5999755859375,
+    -75.69999694824219,
+    0.0
+   ]
+  },
+  "e7_streak": {
+   "triangles": 3000,
+   "min": [
+    -1318.199951171875,
+    -379.0,
+    -36.0
+   ],
+   "max": [
+    -1229.300048828125,
+    -76.9000015258789,
+    0.0
+   ]
+  },
+  "e7_extraembryonic": {
+   "triangles": 9000,
+   "min": [
+    -1486.5,
+    -146.1999969482422,
+    -138.60000610351562
+   ],
+   "max": [
+    -1234.300048828125,
+    289.70001220703125,
+    0.0
+   ]
+  },
+  "e7_ectoplacental_cone": {
+   "triangles": 5000,
+   "min": [
+    -1575.300048828125,
+    83.0,
+    -188.10000610351562
+   ],
+   "max": [
+    -1240.800048828125,
+    406.8999938964844,
+    0.0
+   ]
+  },
+  "e85_neural_tube": {
+   "triangles": 12000,
+   "min": [
+    -946.2000122070312,
+    -739.0,
+    -245.3000030517578
+   ],
+   "max": [
+    28.899999618530273,
+    850.5999755859375,
+    270.20001220703125
+   ]
+  },
+  "e85_notochord": {
+   "triangles": 2000,
+   "min": [
+    -649.7000122070312,
+    -730.4000244140625,
+    -33.900001525878906
+   ],
+   "max": [
+    -69.0999984741211,
+    501.3999938964844,
+    138.5
+   ]
+  },
+  "e85_somites": {
+   "triangles": 6000,
+   "min": [
+    -566.7000122070312,
+    -779.7999877929688,
+    -53.79999923706055
+   ],
+   "max": [
+    -55.400001525878906,
+    -115.4000015258789,
+    225.89999389648438
+   ]
+  },
+  "e85_presomitic_mesoderm": {
+   "triangles": 2500,
+   "min": [
+    -321.0,
+    -339.6000061035156,
+    19.299999237060547
+   ],
+   "max": [
+    82.9000015258789,
+    564.2000122070312,
+    251.5
+   ]
+  },
+  "e85_heart": {
+   "triangles": 6000,
+   "min": [
+    -877.7000122070312,
+    -303.5,
+    -149.5
+   ],
+   "max": [
+    -490.1000061035156,
+    269.79998779296875,
+    201.60000610351562
+   ]
+  },
+  "e85_gut": {
+   "triangles": 6998,
+   "min": [
+    -830.2999877929688,
+    -843.0999755859375,
+    -106.0
+   ],
+   "max": [
+    22.200000762939453,
+    501.70001220703125,
+    213.89999389648438
+   ]
+  },
+  "e85_primitive_streak": {
+   "triangles": 1500,
+   "min": [
+    -196.10000610351562,
+    165.0,
+    105.4000015258789
+   ],
+   "max": [
+    22.0,
+    564.4000244140625,
+    253.1999969482422
+   ]
+  },
+  "e85_body": {
+   "triangles": 10000,
+   "min": [
+    -971.5999755859375,
+    -850.5999755859375,
+    -270.20001220703125
+   ],
+   "max": [
+    112.9000015258789,
+    846.5999755859375,
+    269.20001220703125
+   ]
+  },
+  "neural_tube": {
+   "triangles": 16000,
+   "min": [
+    367.1000061035156,
+    -1028.800048828125,
+    -284.3999938964844
+   ],
+   "max": [
+    1575.300048828125,
+    1029.5,
+    280.5
+   ]
+  },
+  "notochord": {
+   "triangles": 2500,
+   "min": [
+    509.8999938964844,
+    -790.9000244140625,
+    -204.3000030517578
+   ],
+   "max": [
+    1324.800048828125,
+    749.5999755859375,
+    106.30000305175781
+   ]
+  },
+  "somites": {
+   "triangles": 11000,
+   "min": [
+    385.20001220703125,
+    -1016.0,
+    -261.6000061035156
+   ],
+   "max": [
+    1498.199951171875,
+    154.3000030517578,
+    225.8000030517578
+   ]
+  },
+  "presomitic_mesoderm": {
+   "triangles": 2500,
+   "min": [
+    382.20001220703125,
+    90.5,
+    -321.5
+   ],
+   "max": [
+    917.0999755859375,
+    980.0999755859375,
+    -1.7999999523162842
+   ]
+  },
+  "heart": {
+   "triangles": 7998,
+   "min": [
+    750.5,
+    -642.5,
+    -109.30000305175781
+   ],
+   "max": [
+    1233.5999755859375,
+    127.19999694824219,
+    290.0
+   ]
+  },
+  "gut": {
+   "triangles": 8000,
+   "min": [
+    525.5999755859375,
+    -764.7000122070312,
+    -252.5
+   ],
+   "max": [
+    1357.699951171875,
+    833.5999755859375,
+    229.1999969482422
+   ]
+  },
+  "neural_crest": {
+   "triangles": 3000,
+   "min": [
+    1208.300048828125,
+    166.60000610351562,
+    -99.5999984741211
+   ],
+   "max": [
+    1542.5,
+    609.7999877929688,
+    248.1999969482422
+   ]
+  },
+  "primitive_streak": {
+   "triangles": 1500,
+   "min": [
+    583.7000122070312,
+    749.2000122070312,
+    -276.70001220703125
+   ],
+   "max": [
+    825.2999877929688,
+    987.7999877929688,
+    -34.599998474121094
+   ]
+  },
+  "body": {
+   "triangles": 12000,
+   "min": [
+    362.8999938964844,
+    -1036.300048828125,
+    -323.70001220703125
+   ],
+   "max": [
+    1575.199951171875,
+    1036.300048828125,
+    323.70001220703125
+   ]
+  }
+ },
+ "total_triangles": 147496
+}

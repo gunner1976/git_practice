@@ -1,0 +1,285 @@
+{
+ "stages": {
+  "cs12": {
+   "file": "cs12.stl",
+   "file_triangles": 162962,
+   "file_size_units_xyz_after_rotation": [
+    141.25399780273438,
+    258.9739990234375,
+    84.54600143432617
+   ],
+   "greatest_length_in_file_units": 259.99855594173994,
+   "specimen_greatest_length_mm": 3.9,
+   "carnegie_no_on_linked_VHE_page": 8943,
+   "scale_applied": 0.015000083311516184,
+   "size_mm_x_y_z": [
+    2.1205328702926636,
+    3.8854087591171265,
+    1.2696229815483093
+   ],
+   "height_mm": 3.8854087591171265,
+   "max_caliper_any_direction_mm": 3.900195230384634,
+   "volume_mm3": 2.8161999798432045,
+   "surface_mm2": 25.53504845750908,
+   "watertight": true,
+   "gl_endpoints_local_mm": [
+    [
+     0.056,
+     1.936,
+     -0.174
+    ],
+    [
+     -0.365,
+     -1.941,
+     -0.153
+    ]
+   ],
+   "triangles": 30000,
+   "node_min_mm": [
+    -35.006,
+    -15.554,
+    -0.635
+   ],
+   "node_max_mm": [
+    -32.885,
+    -11.668,
+    0.635
+   ]
+  },
+  "cs14": {
+   "file": "cs14.stl",
+   "file_triangles": 112970,
+   "file_size_units_xyz_after_rotation": [
+    205.5102996826172,
+    257.84580993652344,
+    93.93639755249023
+   ],
+   "greatest_length_in_file_units": 265.338153357229,
+   "specimen_greatest_length_mm": 6.7,
+   "carnegie_no_on_linked_VHE_page": 6502,
+   "scale_applied": 0.02525079757745839,
+   "size_mm_x_y_z": [
+    5.186498403549194,
+    6.511089563369751,
+    2.372647762298584
+   ],
+   "height_mm": 6.511089563369751,
+   "max_caliper_any_direction_mm": 6.701694582278343,
+   "volume_mm3": 32.502903052106184,
+   "surface_mm2": 85.63929144601732,
+   "watertight": true,
+   "gl_endpoints_local_mm": [
+    [
+     1.886,
+     2.931,
+     -0.065
+    ],
+    [
+     -0.91,
+     -3.157,
+     0.086
+    ]
+   ],
+   "triangles": 26000,
+   "node_min_mm": [
+    -29.885,
+    -15.554,
+    -1.186
+   ],
+   "node_max_mm": [
+    -24.699,
+    -9.043,
+    1.186
+   ]
+  },
+  "cs16": {
+   "file": "cs16.stl",
+   "file_triangles": 91096,
+   "file_size_units_xyz_after_rotation": [
+    211.2093048095703,
+    259.6403045654297,
+    103.44750213623047
+   ],
+   "greatest_length_in_file_units": 260.2592650831048,
+   "specimen_greatest_length_mm": 10.5,
+   "carnegie_no_on_linked_VHE_page": 6517,
+   "scale_applied": 0.04034438503715588,
+   "size_mm_x_y_z": [
+    8.523091793060303,
+    10.475880146026611,
+    4.174228668212891
+   ],
+   "height_mm": 10.475880146026611,
+   "max_caliper_any_direction_mm": 10.500164423733652,
+   "volume_mm3": 121.53981058505991,
+   "surface_mm2": 196.64172993846196,
+   "watertight": true,
+   "gl_endpoints_local_mm": [
+    [
+     -1.21,
+     5.096,
+     -0.106
+    ],
+    [
+     0.888,
+     -5.192,
+     -0.165
+    ]
+   ],
+   "triangles": 22000,
+   "node_min_mm": [
+    -21.699,
+    -15.554,
+    -2.087
+   ],
+   "node_max_mm": [
+    -13.176,
+    -5.078,
+    2.087
+   ]
+  },
+  "cs18": {
+   "file": "cs18.stl",
+   "file_triangles": 47982,
+   "file_size_units_xyz_after_rotation": [
+    8.5663001537323,
+    11.496399641036987,
+    4.805500030517578
+   ],
+   "greatest_length_in_file_units": 11.671817050066318,
+   "specimen_greatest_length_mm": 14.0,
+   "carnegie_no_on_linked_VHE_page": 4430,
+   "scale_applied": 1.1994704800415332,
+   "size_mm_x_y_z": [
+    10.275449752807617,
+    13.793732643127441,
+    5.764238357543945
+   ],
+   "height_mm": 13.793732643127441,
+   "max_caliper_any_direction_mm": 14.003249725736449,
+   "volume_mm3": 269.5491048720155,
+   "surface_mm2": 311.46895915577824,
+   "watertight": true,
+   "gl_endpoints_local_mm": [
+    [
+     -1.253,
+     6.698,
+     0.179
+    ],
+    [
+     2.329,
+     -6.836,
+     -0.122
+    ]
+   ],
+   "triangles": 22000,
+   "node_min_mm": [
+    -10.176,
+    -15.554,
+    -2.882
+   ],
+   "node_max_mm": [
+    0.1,
+    -1.76,
+    2.882
+   ]
+  },
+  "cs20": {
+   "file": "cs20.stl",
+   "file_triangles": 103500,
+   "file_size_units_xyz_after_rotation": [
+    124.87680053710938,
+    183.16719818115234,
+    77.69089889526367
+   ],
+   "greatest_length_in_file_units": 183.52410093077046,
+   "specimen_greatest_length_mm": 20.0,
+   "carnegie_no_on_linked_VHE_page": 462,
+   "scale_applied": 0.1089775124823767,
+   "size_mm_x_y_z": [
+    13.609421253204346,
+    19.962644577026367,
+    8.467237949371338
+   ],
+   "height_mm": 19.962644577026367,
+   "max_caliper_any_direction_mm": 20.155604734153464,
+   "volume_mm3": 1013.7284897493073,
+   "surface_mm2": 716.586003378679,
+   "watertight": true,
+   "gl_endpoints_local_mm": [
+    [
+     -0.915,
+     9.976,
+     0.079
+    ],
+    [
+     0.537,
+     -9.972,
+     0.218
+    ]
+   ],
+   "triangles": 24000,
+   "node_min_mm": [
+    3.1,
+    -15.554,
+    -4.234
+   ],
+   "node_max_mm": [
+    16.709,
+    4.409,
+    4.234
+   ]
+  },
+  "cs23": {
+   "file": "cs23.stl",
+   "file_triangles": 30698,
+   "file_size_units_xyz_after_rotation": [
+    12.488899812102318,
+    25.398599863052368,
+    9.909400939941406
+   ],
+   "greatest_length_in_file_units": 25.30875672933446,
+   "specimen_greatest_length_mm": 31.0,
+   "carnegie_no_on_linked_VHE_page": 9226,
+   "scale_applied": 1.2248724949838816,
+   "size_mm_x_y_z": [
+    15.296966075897217,
+    31.107495307922363,
+    12.139919757843018
+   ],
+   "height_mm": 31.107495307922363,
+   "max_caliper_any_direction_mm": 31.55420438692028,
+   "volume_mm3": 2221.5879520808758,
+   "surface_mm2": 1264.4633342436812,
+   "watertight": true,
+   "gl_endpoints_local_mm": [
+    [
+     -0.8,
+     15.55,
+     -0.143
+    ],
+    [
+     1.331,
+     -15.377,
+     -0.804
+    ]
+   ],
+   "triangles": 24000,
+   "node_min_mm": [
+    19.709,
+    -15.554,
+    -6.07
+   ],
+   "node_max_mm": [
+    35.006,
+    15.554,
+    6.07
+   ]
+  }
+ },
+ "total_triangles": 148000,
+ "row_size_mm": [
+  70.01196014881134,
+  31.107495307922363
+ ]
+}

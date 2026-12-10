@@ -1,105 +1,124 @@
 import * as THREE from 'three';
-import { blob, merge, V, tube, type MicroPart, type MicroScene } from './kit.ts';
+import { type MicroPart, type MicroScene } from './kit.ts';
 
 /**
- * The embryo at four, six and eight weeks. In millimetres, then enlarged by one factor. "reference": the usual value
- * of embryology texts (see MEASUREMENTS.md for which were checked against a source).
+ * The embryo from four to eight weeks, on real data: six surface models of embryos of the Carnegie Collection (Human
+ * Developmental Anatomy Center, National Museum of Health and Medicine), published on NIH 3D by K. Browne under CC BY
+ * (entries 3DPX-016950 to 3DPX-016955). Each is the outer surface of one preserved embryo, rebuilt from its serial
+ * sections. pipeline/scans/embryo/build_embryo8.py thins them and sets them in a row; it also sets their size, because
+ * the files are not at life size (see CRL). In millimetres, then enlarged by one factor.
+ * The coloured patches are ours: circles round points picked by eye on each surface (landmarks-embryo8.json).
  */
 const W = {
-  /** metres of the scene per millimetre: 8 times life size */
-  U: 0.008,
-  /** crown to rump at about 4, 6 and 8 weeks after fertilization. measured: stage 13: 28-32 days, 4-6 mm; stage 17: 42-44 days, 11-14 mm; stage 23: 56-60 days, 27-31 mm (UNSW Embryology (M. Hill), Carnegie stage 13, 17 and 23 pages and the Carnegie Stages table; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_13 ; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_17 ; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_23 ; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_Stages) */
-  CRL: [5, 12, 30] as [number, number, number],
-  /** the yolk sac at four weeks. measured: median 3.6 mm (3.0-4.5) by ultrasound 28 days after fertilization in pregnancies dated by IVF (Ouyang et al. 2020, BMC Pregnancy Childbirth; https://pmc.ncbi.nlm.nih.gov/articles/PMC7488996/) */
+  /** metres of the scene per millimetre: 20 times life size */
+  U: 0.02,
+  /** greatest length (crown to rump) of the six embryos, stages 12, 14, 16, 18, 20 and 23. measured: 3.9, 6.7, 10.5, 14.0, 20 and 31 mm: the lengths given for Carnegie embryos no. 8943, 6502, 6517, 4430, 462 and 9226 on the Virtual Human Embryo pages that the six NIH 3D entries link to (https://www.ehd.org/virtual-human-embryo/ ; https://3d.nih.gov/entries/3DPX-016950). The model files are in unlike units, so each was scaled to its specimen's stated length: the sizes shown rest on these six figures, the shapes on the files */
+  CRL: [3.9, 6.7, 10.5, 14, 20, 31] as number[],
+  /** days after fertilization for each of the six stages. measured: stage 12: 26-30 days (3-5 mm); 14: 31-35 (5-7 mm); 16: 37-42 (8-11 mm); 18: 44-48 (13-17 mm); 20: 51-53 (18-22 mm); 23: 56-60 (27-31 mm) (UNSW Embryology (M. Hill), Carnegie Stages table; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_Stages) */
+  DAYS: [[26, 30], [31, 35], [37, 42], [44, 48], [51, 53], [56, 60]] as number[][],
+  /** pairs of somites at stage 12. measured: stage 12: 21-29 somite pairs; stage 13: 30; on average 44 pairs eventually form (UNSW Embryology (M. Hill), Carnegie Stages table and Somitogenesis page; https://embryology.med.unsw.edu.au/embryology/index.php/Somitogenesis) */
+  SOMITES: [21, 29] as number[],
+  /** the yolk sac at four weeks (not in the data, so not shown). measured: median 3.6 mm (3.0-4.5) by ultrasound 28 days after fertilization in pregnancies dated by IVF (Ouyang et al. 2020, BMC Pregnancy Childbirth; https://pmc.ncbi.nlm.nih.gov/articles/PMC7488996/) */
   YOLK: 3.6,
-  /** pairs of somites at four weeks. measured: stage 13 (28-32 days): 30 somite pairs; stage 12: 21-29; on average 44 pairs eventually form (UNSW Embryology (M. Hill), Carnegie stage 13 page, Carnegie Stages table, Somitogenesis page; https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_13 ; https://embryology.med.unsw.edu.au/embryology/index.php/Somitogenesis) */
-  SOMITES: 30,
+  /** radius of each coloured patch, as a share of its embryo's length: arches, heart, somites, limbs, eye, ear, tail, cord. A drawing choice: the patches only point; their edges mean nothing */
+  PATCH: { arch: 0.075, heart: 0.12, somite: 0.085, limb: 0.07, eye: 0.034, ear: 0.04, tail: 0.055, cord: 0.075 },
+  /** points picked by eye on each surface (pipeline/scans/embryo/landmarks-embryo8.json), in the file's millimetres: stage, feature, x, y, z. A drawing choice: where each patch is centred */
+  MARK: [
+    [0, 'ear', -33.288, -12.173, 0.238], [0, 'arch', -33.84, -12.601, 0.211], [0, 'heart', -34.306, -13.106, 0.332], [0, 'somite', -33.204, -14.0, 0.35], [0, 'tail', -34.688, -14.893, 0.266],
+    [1, 'arch', -27.552, -10.736, 0.967], [1, 'heart', -27.188, -11.517, 0.882], [1, 'arm', -26.151, -12.168, 1.175], [1, 'leg', -28.07, -14.252, 0.988], [1, 'somite', -25.736, -13.926, 0.587], [1, 'cord', -29.522, -11.908, 0.291], [1, 'tail', -29.004, -12.949, 0.398],
+    [2, 'eye', -18.801, -8.849, 1.452], [2, 'arm', -15.221, -10.84, 2.082], [2, 'leg', -17.864, -14.087, 1.484], [2, 'tail', -19.824, -13.04, 0.247], [2, 'cord', -20.165, -11.573, 0.499], [2, 'heart', -17.011, -10.84, 1.551],
+    [3, 'eye', -5.038, -7.691, 2.252], [3, 'ear', -2.983, -7.278, 2.197], [3, 'arm', -4.319, -9.622, 2.521], [3, 'leg', -5.552, -14.174, 1.345], [3, 'cord', -9.354, -11.829, 0.158], [3, 'heart', -4.524, -11.002, 2.099],
+    [4, 'eye', 8.952, -3.177, 3.327], [4, 'ear', 12.218, -2.578, 3.898], [4, 'arm', 7.999, -5.572, 3.067], [4, 'leg', 6.502, -14.156, 1.803], [4, 'cord', 4.461, -9.565, 1.704],
+    [5, 'eye', 25.369, 4.355, 3.588], [5, 'ear', 29.499, 5.288, 4.851], [5, 'arm', 24.757, 0.933, 2.091], [5, 'leg', 20.933, -13.687, 1.237], [5, 'cord', 23.992, -9.332, 3.85],
+  ] as [number, string, number, number, number][],
+  /** the top of each head, for the labels of the six embryos (same file) */
+  HEAD: [[-34.306, -12.057, 0.078], [-29.107, -10.345, 0.765], [-19.568, -7.173, 1.17], [-5.038, -3.829, 1.975], [9.904, 1.415, 3.876], [27.357, 10.888, 6.067]] as number[][],
 };
 
-function embryo8() {
-  const { U } = W, C = [V(-24, 4, 0), V(-8, 2, 0), V(16, 0, 0)];
-  const body: THREE.BufferGeometry[] = [], head: THREE.BufferGeometry[] = [], heart: THREE.BufferGeometry[] = [], som: THREE.BufferGeometry[] = [], limb: THREE.BufferGeometry[] = [], arch: THREE.BufferGeometry[] = [], eye: THREE.BufferGeometry[] = [], tail: THREE.BufferGeometry[] = [], cord: THREE.BufferGeometry[] = [];
-  const somAt = V(0, 0, 0);
-  /** a point on the body's axis moved outward, away from the middle of the embryo: on to the back */
-  const out = (p: THREE.Vector3, c: THREE.Vector3, d: number) => { const n = V(p.x - c.x, p.y - c.y, 0).normalize(); return V(p.x + n.x * d, p.y + n.y * d, 0); };
-  const P = (c: THREE.Vector3, s: number, x: number, y: number, z = 0) => V(c.x + x * s, c.y + y * s, c.z + z * s);
-  // four weeks: curled in a C, the heart the largest thing in it
-  { const c = C[0], s = W.CRL[0], back = [[0.05, 0.48], [-0.2, 0.3], [-0.31, 0], [-0.24, -0.3], [-0.02, -0.5]] as [number, number][];
-    body.push(tube(back.map(([x, y]) => P(c, s, x * 0.75, y * 0.82)), 0.13 * s, 10, 5), blob(0.12 * s, 0.12 * s, 0.11 * s, c.x - 0.02 * s, c.y - 0.42 * s, 0, 10));
-    head.push(blob(0.19 * s, 0.17 * s, 0.15 * s, c.x + 0.14 * s, c.y + 0.33 * s, 0, 14));
-    heart.push(blob(0.17 * s, 0.16 * s, 0.14 * s, c.x + 0.06 * s, c.y + 0.02 * s, 0, 14));
-    for (let k = 0; k < 4; k++) arch.push(blob(0.035 * s, 0.07 * s, 0.13 * s, c.x + (0.21 - k * 0.035) * s, c.y + (0.2 - k * 0.035) * s, 0, 8).rotateZ(0));
-    const curve = new THREE.CatmullRomCurve3(back.map(([x, y]) => P(c, s, x * 0.75, y * 0.82)));
-    for (let k = 0; k < W.SOMITES / 2; k++) { const p = out(curve.getPoint(0.12 + (k / (W.SOMITES / 2)) * 0.84), c, 0.09 * s); for (const z of [-1, 1]) som.push(blob(0.028 * s, 0.028 * s, 0.03 * s, p.x, p.y, z * 0.095 * s, 6)); }
-    for (const z of [-1, 1]) limb.push(blob(0.045 * s, 0.05 * s, 0.04 * s, c.x - 0.08 * s, c.y + 0.03 * s, z * 0.15 * s, 8), blob(0.045 * s, 0.05 * s, 0.04 * s, c.x - 0.02 * s, c.y - 0.33 * s, z * 0.14 * s, 8));
-    tail.push(tube([P(c, s, -0.02, -0.46), P(c, s, 0.12, -0.5), P(c, s, 0.2, -0.4)], 0.05 * s, 8, 4));
-    cord.push(tube([P(c, s, 0.1, -0.18), P(c, s, 0.36, -0.3), P(c, s, 0.62, -0.42)], 0.05 * s, 8, 4)); }
-  const yolkAt = P(C[0], W.CRL[0], 0.62, -0.42).add(V(W.YOLK / 2 - 0.2, -W.YOLK / 4, 0)), yolk = blob(W.YOLK / 2, W.YOLK / 2, W.YOLK / 2, yolkAt.x, yolkAt.y, 0, 18);
-  // six weeks: the head grows fastest; paddles for hands and feet
-  { const c = C[1], s = W.CRL[1], back = [[0.02, 0.36], [-0.2, 0.22], [-0.27, -0.05], [-0.18, -0.33], [0.0, -0.46]] as [number, number][];
-    body.push(tube(back.map(([x, y]) => P(c, s, x * 0.7, y * 0.85)), 0.16 * s, 12, 5), blob(0.15 * s, 0.15 * s, 0.14 * s, c.x + 0.0 * s, c.y - 0.37 * s, 0, 12));
-    head.push(blob(0.25 * s, 0.24 * s, 0.2 * s, c.x + 0.1 * s, c.y + 0.27 * s, 0, 16));
-    heart.push(blob(0.17 * s, 0.17 * s, 0.15 * s, c.x + 0.12 * s, c.y - 0.06 * s, 0, 14));
-    for (const z of [-1, 1]) { eye.push(blob(0.035 * s, 0.035 * s, 0.02 * s, c.x + 0.2 * s, c.y + 0.24 * s, z * 0.19 * s, 8)); limb.push(blob(0.1 * s, 0.05 * s, 0.035 * s, c.x + 0.16 * s, c.y + 0.02 * s, z * 0.19 * s, 10), blob(0.1 * s, 0.05 * s, 0.035 * s, c.x + 0.14 * s, c.y - 0.34 * s, z * 0.17 * s, 10)); }
-    const curve = new THREE.CatmullRomCurve3(back.map(([x, y]) => P(c, s, x * 0.7, y * 0.85)));
-    for (let k = 0; k < 16; k++) { const p = out(curve.getPoint(0.2 + (k / 16) * 0.76), c, 0.11 * s); if (k === 7) somAt.set(p.x, p.y, 0.142 * s); for (const z of [-1, 1]) som.push(blob(0.024 * s, 0.024 * s, 0.026 * s, p.x, p.y, z * 0.115 * s, 6)); }
-    tail.push(tube([P(c, s, 0.0, -0.44), P(c, s, 0.1, -0.5), P(c, s, 0.16, -0.45)], 0.035 * s, 8, 4));
-    cord.push(tube([P(c, s, 0.18, -0.2), P(c, s, 0.42, -0.26), P(c, s, 0.6, -0.2), P(c, s, 0.72, -0.3)], 0.045 * s, 8, 5)); }
-  // eight weeks: every organ is laid down; it looks human
-  { const c = C[2], s = W.CRL[2];
-    head.push(blob(0.25 * s, 0.25 * s, 0.22 * s, c.x + 0.02 * s, c.y + 0.25 * s, 0, 18));
-    body.push(blob(0.19 * s, 0.3 * s, 0.17 * s, c.x - 0.03 * s, c.y - 0.2 * s, 0, 16), tube([P(c, s, -0.03, 0.06), P(c, s, -0.03, -0.02)], 0.1 * s, 10, 2));
-    for (const z of [-1, 1]) {
-      eye.push(blob(0.03 * s, 0.03 * s, 0.015 * s, c.x + 0.2 * s, c.y + 0.22 * s, z * 0.13 * s, 8));
-      limb.push(tube([P(c, s, 0.0, -0.02, z * 0.17), P(c, s, 0.1, -0.12, z * 0.2), P(c, s, 0.22, -0.06, z * 0.16)], 0.035 * s, 8, 4), blob(0.04 * s, 0.03 * s, 0.03 * s, c.x + 0.24 * s, c.y - 0.05 * s, z * 0.16 * s, 8));
-      limb.push(tube([P(c, s, -0.02, -0.44, z * 0.1), P(c, s, 0.14, -0.4, z * 0.13), P(c, s, 0.16, -0.52, z * 0.12)], 0.04 * s, 8, 4), blob(0.045 * s, 0.025 * s, 0.03 * s, c.x + 0.19 * s, c.y - 0.53 * s, z * 0.12 * s, 8));
+function embryo8(scan?: Map<string, THREE.BufferGeometry>) {
+  if (!scan) throw new Error('the embryo scene needs its file of real data');
+  const { U } = W, lift = 1.2, stages = ['cs12', 'cs14', 'cs16', 'cs18', 'cs20', 'cs23'];
+  const at = (x: number, y: number, z: number) => new THREE.Vector3(x * U, y * U + lift, z * U);
+  const fin = (g: THREE.BufferGeometry) => { g.scale(U, U, U).translate(0, lift, 0); g.computeVertexNormals(); return g; };
+  // each surface is divided into the patches round its landmarks and the rest; no vertex is moved
+  const rest: THREE.BufferGeometry[] = [], patch: Record<string, THREE.BufferGeometry[]> = {}, where: Record<string, THREE.Vector3> = {};
+  const size = (f: string) => W.PATCH[(f === 'arm' || f === 'leg' ? 'limb' : f) as keyof typeof W.PATCH];
+  stages.forEach((name, s) => {
+    const g = scan.get(name)!, p = g.attributes.position, ix = g.index!, marks = W.MARK.filter((m) => m[0] === s), keep: number[] = [], got = marks.map(() => [] as number[]);
+    for (let i = 0; i < ix.count; i += 3) {
+      const a = ix.getX(i), b = ix.getX(i + 1), c = ix.getX(i + 2), x = (p.getX(a) + p.getX(b) + p.getX(c)) / 3, y = (p.getY(a) + p.getY(b) + p.getY(c)) / 3, z = (p.getZ(a) + p.getZ(b) + p.getZ(c)) / 3;
+      let hit = -1, best = 1;
+      marks.forEach((m, k) => { const d = Math.hypot(x - m[2], y - m[3], z - m[4]) / (size(m[1]) * W.CRL[s]); if (d < best) { best = d; hit = k; } });
+      (hit < 0 ? keep : got[hit]).push(a, b, c);
     }
-    cord.push(tube([P(c, s, 0.14, -0.26), P(c, s, 0.3, -0.34), P(c, s, 0.42, -0.26), P(c, s, 0.52, -0.38)], 0.03 * s, 8, 5)); }
-
-  const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(2, 0, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3, dz = 0) => new THREE.Vector3((v.x + 2) * U, v.y * U + lift, (v.z + dz) * U);
-  const mm = (v: number) => `${v} mm`, s2 = W.CRL[2], s1 = W.CRL[1], s0 = W.CRL[0];
+    const cut = (list: number[]) => { const o = new THREE.BufferGeometry(); o.setAttribute('position', p.clone()); o.setIndex(list); return fin(o.toNonIndexed()); };
+    rest.push(cut(keep));
+    marks.forEach((m, k) => { if (!got[k].length) throw new Error(`no surface at the ${m[1]} mark of ${name}`); (patch[m[1]] ??= []).push(cut(got[k])); where[`${m[1]}${s}`] = at(m[2], m[3], m[4] + 0.02 * W.CRL[s]); });
+  });
+  const join = (l: THREE.BufferGeometry[]) => { const n = l.reduce((a, g) => a + g.attributes.position.count, 0), pos = new Float32Array(n * 3); let o = 0; for (const g of l) { pos.set(g.attributes.position.array as Float32Array, o); o += g.attributes.position.count * 3; } const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.computeVertexNormals(); return out; };
+  const mm = (v: number) => `${v} mm`, days = (s: number) => `days ${W.DAYS[s][0]} to ${W.DAYS[s][1]}`, head = (s: number) => at(W.HEAD[s][0], W.HEAD[s][1], W.HEAD[s][2]);
+  const skin: [number, number, number] = [0.52, 0.36, 0.33];
   const parts: MicroPart[] = [
-    { id: 'micro-e8-head', name: 'Head and brain', kind: 'grows fastest', cls: 'organ', color: [0.5, 0.33, 0.31], geometry: fin(merge(head)), label: at(P(C[2], s2, -0.08, 0.42, 0.14)),
-      clue: 'The front end of the neural tube, swelling into three and then five bulges. By the end of the embryonic period it makes up nearly half the length.',
-      description: 'The front of the neural tube swells into three vesicles (forebrain, midbrain, hindbrain), then five. The head grows faster than the rest: at eight weeks it is nearly half the embryo\'s length. The neural tube closed in week four.' },
-    { id: 'micro-e8-heart', name: 'Heart bulge', kind: 'beating from day 22', cls: 'organ', color: [0.5, 0.1, 0.12], geometry: fin(merge(heart)), label: at(P(C[0], s0, 0.06, 0.02, 0.14)),
-      clue: 'The first organ to work: a tube that begins to beat about three weeks after fertilization and then folds and divides into four chambers. In the early embryo it is the biggest swelling on the front.',
-      description: 'The heart begins as a single tube and starts to beat about day 22: the first organ to function, because the embryo is by then too large to be fed by diffusion. It loops and is divided by septa into four chambers by about week eight. Beside it at six weeks is the bulge of the liver, which makes the first blood cells after the yolk sac.' },
-    { id: 'micro-e8-somite', name: 'Somites', kind: `about ${W.SOMITES} pairs at four weeks`, cls: 'organ', color: [0.6, 0.45, 0.18], geometry: fin(merge(som)), label: at(somAt),
-      clue: 'Paired blocks of mesoderm in a row down the back, added one pair after another from head to tail. Each becomes a vertebra and rib, the muscle beside them, and the dermis of the skin over them.',
-      description: 'Paired blocks of paraxial mesoderm beside the neural tube, forming in order from head to tail (their number dates an embryo). Each divides into a part that becomes vertebra and rib (sclerotome), a part that becomes skeletal muscle (myotome) and a part that becomes the dermis (dermatome): the origin of the body\'s segments and of the strip of skin each spinal nerve serves.' },
-    { id: 'micro-e8-arch', name: 'Pharyngeal arches', kind: 'at four weeks', cls: 'organ', color: [0.42, 0.28, 0.55], geometry: fin(merge(arch)), label: at(P(C[0], s0, 0.2, 0.2, 0.13)),
+    { id: 'micro-e8-s12', name: 'Embryo at 4 weeks (stage 12)', kind: `${mm(W.CRL[0])} · ${days(0)}`, cls: 'organ', color: skin, geometry: rest[0], label: head(0),
+      clue: 'The youngest of the row: smaller than a grain of rice, curled in a C, with a heart already beating, a row of segments down its back, and no limbs yet.',
+      description: `A real embryo of Carnegie stage 12, ${mm(W.CRL[0])} long: about four weeks after fertilization (${days(0)}), six weeks by the way doctors count, from the last period. In this week the flat embryo folds into a cylinder, closing the gut tube inside, and the neural tube finishes closing (the front end about day 25, the back end about day 27; failure gives anencephaly or spina bifida, and folic acid lowers the risk). On the surface you can see the ridges of the pharyngeal arches, the bulge of the heart, the row of somites and the tail end; there are no limb buds yet. The belly side is open: the model stops at cut edges where the embryo was joined to its yolk sac and membranes, which are not in the data.` },
+    { id: 'micro-e8-s14', name: 'Embryo at 5 weeks (stage 14)', kind: `${mm(W.CRL[1])} · ${days(1)}`, cls: 'organ', color: skin, geometry: rest[1], label: head(1),
+      clue: 'The second of the row: buds for all four limbs have appeared, the heart makes the largest swelling on its front, and it has a distinct tail.',
+      description: `A real embryo of Carnegie stage 14, ${mm(W.CRL[1])} long, about five weeks after fertilization (${days(1)}). The arm buds appeared at about day 26 and the leg buds a day or two later; both are now plain. The heart bulge is the biggest thing on the front, the somites show as a row of blocks down the back, and the tail is at its most prominent. The lens of the eye is forming, but on the surface the eye is at most a faint dimple.` },
+    { id: 'micro-e8-s16', name: 'Embryo at 6 weeks (stage 16)', kind: `${mm(W.CRL[2])} · ${days(2)}`, cls: 'organ', color: skin, geometry: rest[2], label: head(2),
+      clue: 'The third of the row: its limbs end in flat paddles, the eye can now be seen, and the head has begun to outgrow the rest.',
+      description: `A real embryo of Carnegie stage 16, ${mm(W.CRL[2])} long, about six weeks after fertilization (${days(2)}). The limb buds have lengthened and end in a hand plate and a foot plate. The eye is visible (its pigment has formed), and the head, driven by the brain, is growing faster than the trunk. The bulge on the front is now heart and liver together: the liver makes the blood cells at this age, after the yolk sac and before the bone marrow.` },
+    { id: 'micro-e8-s18', name: 'Embryo at nearly 7 weeks (stage 18)', kind: `${mm(W.CRL[3])} · ${days(3)}`, cls: 'organ', color: skin, geometry: rest[3], label: head(3),
+      clue: 'The fourth of the row: ridges for the fingers show in its hand plates, the outer ear has appeared, and the tail has shrunk away.',
+      description: `A real embryo of Carnegie stage 18, ${mm(W.CRL[3])} long, nearly seven weeks after fertilization (${days(3)}). Rays for the fingers show in the hand plate while the foot is still a plate (the arm stays a few days ahead of the leg throughout). The external ear is forming from six small swellings round the first pharyngeal groove, and the eyelids are beginning. The heart is by now dividing into its four chambers.` },
+    { id: 'micro-e8-s20', name: 'Embryo at 7½ weeks (stage 20)', kind: `${mm(W.CRL[4])} · ${days(4)}`, cls: 'organ', color: skin, geometry: rest[4], label: head(4),
+      clue: 'The fifth of the row: the arm is bent at an elbow, the fingers are distinct, and the toes are just beginning.',
+      description: `A real embryo of Carnegie stage 20, ${mm(W.CRL[4])} long, about seven and a half weeks after fertilization (${days(4)}). The arms have lengthened and bend at the elbows, the fingers are distinct, and the toes are beginning. The webs between the digits are removed by programmed cell death (apoptosis). The trunk is straightening and the head is nearly half of the whole.` },
+    { id: 'micro-e8-s23', name: 'Embryo at 8 weeks (stage 23)', kind: `${mm(W.CRL[5])} · ${days(5)}`, cls: 'organ', color: skin, geometry: rest[5], label: head(5),
+      clue: 'The last and largest of the row, at the close of the second month: unmistakably human, with a face, separate fingers and toes, knees and elbows, and no tail.',
+      description: `A real embryo of Carnegie stage 23, ${mm(W.CRL[5])} long: eight weeks after fertilization (${days(5)}), the last stage of the embryonic period. Every organ system is now laid down. Weeks three to eight are the time of organogenesis, when the embryo is most easily harmed by drugs, alcohol, infections and radiation (teratogens); thalidomide, taken in these weeks, stopped the limbs forming. From week nine it is called a fetus, and the rest of pregnancy is growth and maturing: about 50 cm and 3.4 kg at birth.` },
+
+    { id: 'micro-e8-arch', name: 'Pharyngeal arches', kind: 'weeks 4 and 5', cls: 'organ', color: [0.42, 0.28, 0.58], geometry: join(patch.arch), label: where.arch1,
       clue: 'A row of bars on each side of the future neck, like the gill bars of a fish embryo. In humans they become the jaws, the bones of the middle ear, and the muscles of the face and throat.',
-      description: 'Bars of tissue on each side of the head end, each with its own nerve, artery and cartilage. They resemble the gill arches of fish but become, in humans, the jaws, the little bones of the middle ear, the hyoid and larynx, and the muscles of chewing, expression and swallowing; the pouches between them give the thymus and parathyroids. A classic example of homologous structures.' },
-    { id: 'micro-e8-limb', name: 'Limb buds, then limbs', kind: 'buds, paddles, then fingers', cls: 'organ', color: [0.24, 0.36, 0.52], geometry: fin(merge(limb)), label: at(P(C[1], s1, 0.16, 0.02, 0.2)),
-      clue: 'Small swellings on the side of the trunk that lengthen into paddles; then the tissue between the future fingers dies away, cell by cell, to separate them.',
-      description: 'The arm buds appear at about day 26 and the leg buds a day or two later. They grow out as paddles (week six); the fingers and toes are then separated by programmed cell death (apoptosis) of the webs between them. Thalidomide, taken in these weeks, stopped the limbs forming.' },
-    { id: 'micro-e8-eye', name: 'Eye', kind: 'from six weeks', cls: 'organ', color: [0.08, 0.08, 0.14], geometry: fin(merge(eye)), label: at(P(C[2], s2, 0.2, 0.22, 0.145)),
+      description: 'Bars of tissue on each side of the head end, each with its own nerve, artery and cartilage. They resemble the gill arches of fish but become, in humans, the jaws, the little bones of the middle ear, the hyoid and larynx, and the muscles of chewing, expression and swallowing; the pouches between them give the thymus and parathyroids. A classic example of homologous structures. Marked on the two youngest embryos, where the ridges can be seen.' },
+    { id: 'micro-e8-heart', name: 'Heart bulge', kind: 'beating from day 22', cls: 'organ', color: [0.55, 0.12, 0.14], geometry: join(patch.heart), label: where.heart1,
+      clue: 'The first organ to work: a tube that begins to beat about three weeks after fertilization and then folds and divides into four chambers. In the early embryo it is the biggest swelling on the front.',
+      description: 'The heart begins as a single tube and starts to beat about day 22: the first organ to function, because the embryo is by then too large to be fed by diffusion. It loops and is divided by septa into four chambers by about week eight. From six weeks the bulge is heart and liver together. Marked on the four youngest embryos; later the chest wall has closed over it.' },
+    { id: 'micro-e8-somite', name: 'Somites', kind: `${W.SOMITES[0]} to ${W.SOMITES[1]} pairs at four weeks`, cls: 'organ', color: [0.62, 0.46, 0.16], geometry: join(patch.somite), label: where.somite1,
+      clue: 'Paired blocks of mesoderm in a row down the back, added one pair after another from head to tail. Each becomes a vertebra and rib, the muscle beside them, and the dermis of the skin over them.',
+      description: 'Paired blocks of paraxial mesoderm beside the neural tube, forming in order from head to tail (their number dates an embryo). Each divides into a part that becomes vertebra and rib (sclerotome), a part that becomes skeletal muscle (myotome) and a part that becomes the dermis (dermatome): the origin of the body\'s segments and of the strip of skin each spinal nerve serves. The patches mark part of the row of ridges on the two youngest embryos.' },
+    { id: 'micro-e8-arm', name: 'Arm: bud, plate, fingers', kind: 'from day 26', cls: 'organ', color: [0.2, 0.42, 0.6], geometry: join(patch.arm), label: where.arm2,
+      clue: 'A swelling high on the side of the trunk that lengthens into a paddle; ridges then appear in the paddle, and the tissue between them dies away to free five digits.',
+      description: 'Follow it along the row: a bud at five weeks, a hand plate at six, finger rays at nearly seven, separate fingers by eight. A limb bud is a core of mesoderm in a jacket of ectoderm; the ridge of ectoderm at its tip keeps it growing outward, and a patch of cells at its hind edge (making the signal Sonic hedgehog) tells thumb side from little-finger side. The fingers are separated by programmed cell death (apoptosis) of the webs between them. Marked on the side toward you only.' },
+    { id: 'micro-e8-leg', name: 'Leg: bud, plate, toes', kind: 'a few days behind the arm', cls: 'organ', color: [0.15, 0.5, 0.45], geometry: join(patch.leg), label: where.leg2,
+      clue: 'A swelling low on the side of the trunk that follows the same steps as the one above it, a few days later: paddle, ridges, then separate toes.',
+      description: 'The leg bud appears a day or two after the arm bud and stays a few days behind it: at nearly seven weeks the hand has finger rays while the foot is still a plate; by eight weeks the toes are separate. The limbs also rotate as they grow, the arm outward and the leg inward, which is why the elbow points back and the knee forward. Marked on the side toward you only.' },
+    { id: 'micro-e8-eye', name: 'Eye', kind: 'from six weeks', cls: 'organ', color: [0.1, 0.1, 0.2], geometry: join(patch.eye), label: where.eye3,
       clue: 'It begins as an outgrowth of the forebrain that meets the surface and makes the skin there fold in to form the lens: one tissue instructing another.',
-      description: 'The eye forms from two tissues: a cup that grows out from the forebrain (the future retina) and the surface ectoderm over it, which the cup induces to fold in as the lens. Pigment makes it visible from about week six.' },
-    { id: 'micro-e8-tail', name: 'Tail', kind: 'gone by eight weeks', cls: 'organ', color: [0.45, 0.3, 0.26], geometry: fin(merge(tail)), label: at(P(C[0], s0, 0.2, -0.4, 0.05)),
+      description: 'The eye forms from two tissues: a cup that grows out from the forebrain (the future retina) and the surface ectoderm over it, which the cup induces to fold in as the lens: the classic example of induction. Pigment makes it visible from about week six; the eyelids grow over it at the end of the embryonic period. It starts on the side of the head and moves to the front as the face forms.' },
+    { id: 'micro-e8-ear', name: 'Ear', kind: 'a pit at week 4, an ear by week 7', cls: 'organ', color: [0.6, 0.3, 0.45], geometry: join(patch.ear), label: where.ear4,
+      clue: 'On the youngest of the row it is a pit sinking in from the surface beside the hindbrain; on the older ones, a flap growing low on the side of the head.',
+      description: 'Two different things are marked. On the four-week embryo it is the otic pit: surface ectoderm beside the hindbrain sinking in to become the inner ear (cochlea and semicircular canals). On the three oldest it is the external ear, built from six small swellings on the first and second pharyngeal arches; it begins low on the neck and rises as the jaw grows. The little bones of the middle ear come from the cartilages of those two arches.' },
+    { id: 'micro-e8-tail', name: 'Tail', kind: 'gone by eight weeks', cls: 'organ', color: [0.4, 0.5, 0.2], geometry: join(patch.tail), label: where.tail2,
       clue: 'Present in the early embryo and then removed by programmed cell death, leaving only the last small bones of the spine.',
-      description: 'The human embryo has a tail from week four, most prominent in week five. It regresses by apoptosis in weeks seven and eight; the coccyx is what remains: a vestigial structure.' },
-    { id: 'micro-e8-body', name: 'Trunk', kind: `${mm(s0)}, ${mm(s1)}, ${mm(s2)} crown to rump`, cls: 'organ', color: [0.48, 0.3, 0.28], geometry: fin(merge(body)), label: at(P(C[2], s2, -0.2, -0.2, 0.1)),
-      description: 'In week four the flat embryo folds into a cylinder, closing the gut tube inside. Weeks three to eight are the embryonic period, when every organ is laid down (organogenesis) and the embryo is most easily harmed by drugs, alcohol, infections and radiation (teratogens). From week nine it is a fetus: the organs grow and mature.' },
-    { id: 'micro-e8-cord', name: 'Umbilical cord', kind: 'to the placenta', cls: 'organ', color: [0.45, 0.16, 0.26], geometry: fin(merge(cord)), label: at(P(C[1], s1, 0.6, -0.2, 0.045)),
+      description: 'The human embryo has a tail from week four, most prominent in week five. It regresses by apoptosis in weeks seven and eight; the coccyx is what remains: a vestigial structure. Marked on the three youngest embryos.' },
+    { id: 'micro-e8-cord', name: 'Umbilical cord', kind: 'cut short', cls: 'organ', color: [0.5, 0.18, 0.3], geometry: join(patch.cord), label: where.cord4,
       clue: 'The stalk that joins the embryo\'s belly to the placenta, carrying two arteries out and one vein back.',
-      description: 'The connecting stalk becomes the umbilical cord, carrying two arteries to the placenta and one vein back. The cords are cut short in this drawing.' },
-    { id: 'micro-e8-yolk', name: 'Yolk sac', kind: `${mm(W.YOLK)} at four weeks`, cls: 'organ', color: [0.58, 0.48, 0.16], geometry: fin(yolk), label: at(yolkAt, W.YOLK / 2),
-      clue: 'A small sac hanging from the belly of the early embryo. It holds no yolk to speak of in humans, but it makes the first blood cells and briefly houses the cells that will become eggs or sperm.',
-      description: 'A sac attached to the midgut. In humans it stores no yolk; it makes the embryo\'s first blood cells and blood vessels, and the primordial germ cells, which arise in the epiblast, gather in its wall before migrating to the gonads. It shrinks after week eight. The other membranes round the embryo: the amnion (the fluid-filled bag), the chorion (the outer membrane, part of the placenta) and the allantois.' },
+      description: `The connecting stalk becomes the umbilical cord, carrying two arteries to the placenta (with blood low in oxygen) and one vein back (with oxygenated blood). In weeks six to ten loops of the gut lie out in the cord, for want of room in the belly, and then return. Each model ends at the cut stump of its cord. The yolk sac, which hangs from the cord (about ${W.YOLK} mm across at four weeks; it makes the first blood cells, and the primordial germ cells gather in its wall), and the amnion and chorion round the embryo are not in the data.` },
   ];
   const facts = [
-    `Scale: ${Math.round(U * 1000)} times life size in every direction. Three embryos at one scale, about 4, 6 and 8 weeks after fertilization: ${s0}, ${s1} and ${s2} mm from crown to rump (Carnegie stages 13, 17 and 23, measured on preserved embryos; the first is at the late end of four weeks). (Doctors count from the last period, which adds two weeks.)`,
-    'Simplified: each embryo is built from rounded shapes and shows only its outline and landmarks; the membranes are left out, and the cords are cut short.',
-    'By eight weeks every organ system is present. The rest of pregnancy is growth: about 50 cm and 3.4 kg at birth.',
+    `Scale: ${Math.round(U * 1000)} times life size, the same for all six, so the growth is real: ${W.CRL.join(', ')} mm from crown to rump, at about 4, 5, 6, nearly 7, 7½ and 8 weeks after fertilization (Carnegie stages 12, 14, 16, 18, 20 and 23). Doctors count from the last period, which adds two weeks.`,
+    'Real: each is the surface of one preserved human embryo of the Carnegie Collection, rebuilt from its microscope sections and published on NIH 3D. They are six different embryos, not one followed through time.',
+    'With these caveats: the model files are not at life size, so each was set to the length recorded for its specimen; the surfaces were cleaned up by their maker to an unknown degree; and preserved, sectioned embryos shrink and distort somewhat.',
+    'Ours, not data: the coloured patches. Each is a circle round a point we picked by eye on the real surface, to point at a feature; its edge is not the edge of anything. Features are marked on the side toward you only.',
+    'Not in the data, so not shown: anything inside (brain, heart, gut), the yolk sac, and the membranes. The surface of each embryo is all there is.',
   ];
   return { parts, facts };
 }
 
 export const scene: MicroScene = {
-  key: 'embryo8', title: 'Embryo at four, six and eight weeks', view: [0.2, 0.1, 1], study: ['reproductive'], build: embryo8,
-  names: ["Head and brain", "Heart bulge", "Somites", "Pharyngeal arches", "Limb buds, then limbs", "Eye", "Tail", "Trunk", "Umbilical cord", "Yolk sac"],
+  key: 'embryo8', title: 'Embryo from four to eight weeks', view: [0.15, 0.08, 1], study: ['reproductive'], build: embryo8,
+  names: ["Embryo at 4 weeks (stage 12)", "Embryo at 5 weeks (stage 14)", "Embryo at 6 weeks (stage 16)", "Embryo at nearly 7 weeks (stage 18)", "Embryo at 7½ weeks (stage 20)", "Embryo at 8 weeks (stage 23)", "Pharyngeal arches", "Heart bulge", "Somites", "Arm: bud, plate, fingers", "Leg: bud, plate, toes", "Eye", "Ear", "Tail", "Umbilical cord"],
   of: () => false,
-  blurb: 'Three embryos at one scale: curled round its beating heart at four weeks, with paddles for limbs at six, and recognizably human at eight.',
+  blurb: 'Six real embryos at one scale, from the Carnegie Collection: curled round its beating heart at four weeks, with paddles for limbs at six, and recognizably human at eight.',
 };
