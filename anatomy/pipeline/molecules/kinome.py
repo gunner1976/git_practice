@@ -8,8 +8,8 @@ defined from UniProt, cut out of its AlphaFold model, turned to face the same wa
         (kinome-SOURCES.json, beside this file, sets out the data sets, their licences and the doubts)
 
 THESE ARE PREDICTIONS, NOT MEASUREMENTS. Everything here but one mesh comes from the AlphaFold Protein Structure
-Database (alphafold.ebi.ac.uk; CC BY 4.0; Jumper et al. 2021, Nature 596:583; the database: Varadi et al. 2022/2024 and
-Bertoni et al. 2025, Nucleic Acids Res): models computed by the neural network AlphaFold 2 from each protein's
+Database (alphafold.ebi.ac.uk; CC BY 4.0; Jumper et al. 2021, Nature 596:583; the database: Varadi et al. 2022 and
+2024, Nucleic Acids Res, and now Bertoni et al. 2025, Nucleic Acids Res 54:D358, the paper its FAQ asks for): models computed by the neural network AlphaFold 2 from each protein's
 sequence. Every figure this script prints about them is a measurement of a model, not of a protein. The one measured
 structure is PDB 1ATP (CC0): the catalytic subunit of protein kinase A of the MOUSE with MnATP and an inhibitor
 peptide, X-ray, 2.2 A (Zheng et al. 1993, Acta Crystallogr D 49:362), set beside the predicted human one.

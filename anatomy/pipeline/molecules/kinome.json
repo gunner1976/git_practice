@@ -397,7 +397,7 @@
    }
   },
   "peak_memory_MB": 137,
-  "seconds": 82
+  "seconds": 78
  },
  "protein_kinase_A_predicted_against_measured": {
   "measured_entry": "PDB 1ATP, chain E (mouse, Mus musculus, UniProt P05132), residues 43 to 297 of its own numbering = 44 to 298 of UniProt numbering; X-ray, 2.2 A",
