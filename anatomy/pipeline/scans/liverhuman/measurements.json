@@ -1,0 +1,2929 @@
+{
+ "field": {
+  "stack": {
+   "slices_deposited": 597,
+   "slice_nm": 50,
+   "pixel_nm": 8,
+   "canvas_pixels": [
+    20000,
+    20000
+   ],
+   "depth_um": 29.85,
+   "marked_field_um": [
+    148.5,
+    156.7
+   ],
+   "marked_field_box_um_x0_x1_y0_y1": [
+    5.6,
+    154.1,
+    2.8,
+    159.5
+   ],
+   "field_volume_um3": 697880,
+   "survey_grid_nm": [
+    256,
+    256,
+    200
+   ],
+   "class_share_of_marked_field": {
+    "hepatocyte": 0.2815,
+    "mitochondria": 0.0596,
+    "nucleus": 0.0146,
+    "capillary_lumen": 0.0066,
+    "endothelial_cells": 0.0103,
+    "bile_duct_lumen": 0.0023,
+    "cholangiocytes": 0.0365,
+    "portal_vein_lumen": 0.0796
+   },
+   "share_of_the_mitochondria_mask_inside_the_hepatocyte_mask": 0.832
+  },
+  "nuclei": {
+   "pieces_over_20_um3": 29,
+   "whole_pieces": 18,
+   "whole_pieces_that_are_two_touching_nuclei": 1,
+   "single_whole_nuclei": 17,
+   "volume_um3_p10_p50_p90": [
+    159.16,
+    430.9,
+    694.94
+   ],
+   "volume_um3_min_max": [
+    23.1,
+    1017.4
+   ],
+   "width_in_the_slice_plane_um_p50": 10.059999999999999,
+   "height_along_the_stack_um_p50": 6.6,
+   "ball_of_median_volume_um": 9.371144269452842,
+   "rule": "a piece of the nucleus mask over 20 um3; it counts as two touching nuclei if it has a neck: along its longest axis a cross-section under 0.6 of the fuller one on each side"
+  },
+  "capillary": {
+   "mask": "humanliver_sinusoid_mask (\"Sinusoidal capillary mask\")",
+   "lumen_share_of_marked_field": 0.00662584667553446,
+   "lumen_volume_um3": 4618.1384192,
+   "pieces_over_5_um3": 1,
+   "largest_piece_share": 0.9998666046046955,
+   "width_um_p10_p50_p90": [
+    1.536,
+    2.111,
+    3.399
+   ],
+   "width_rule": "twice the distance to the wall at the local maxima of that distance (the widest ball that fits there); distances with 50 nm slices",
+   "wall_with_a_marked_endothelial_cell_within_0p8_um": 0.275462844248423
+  },
+  "endothelial_cells": {
+   "pieces_over_5_um3": 30,
+   "volume_um3_p10_p50_p90": [
+    15.574,
+    178.468,
+    457.233
+   ],
+   "total_um3": 7165.3523456
+  },
+  "bile_ductule": {
+   "lumen_volume_um3": 1629.8278911999998,
+   "lumen_width_um_p10_p50_p90": [
+    1.2,
+    4.0,
+    4.0
+   ],
+   "lumen_extent_um_zyx": [
+    29.8,
+    57.1,
+    51.5
+   ],
+   "cholangiocyte_pieces_over_20_um3": 115,
+   "cholangiocyte_piece_volume_um3_p10_p50_p90": [
+    82.754,
+    194.078,
+    340.09
+   ],
+   "cholangiocyte_total_um3": 25444.0767488
+  },
+  "portal_vein": {
+   "lumen_volume_um3": 55566.204928,
+   "cross_section_um2_min_mean_max": [
+    915,
+    1852,
+    2485
+   ],
+   "extent_in_the_slice_plane_um_yx": [
+    86.5,
+    65.5
+   ],
+   "reaches_the_edge_of_the_field": true
+  },
+  "hepatocytes": {
+   "regions_over_500_um3": 43,
+   "whole": 4,
+   "whole_with_one_nucleus": 4,
+   "whole_with_two_nuclei": 0,
+   "volume_um3_min_mean_max": [
+    5052,
+    5783,
+    6886
+   ],
+   "territory_um3_min_mean_max": [
+    6359,
+    7149,
+    8341
+   ],
+   "extent_um_mean_zyx": [
+    20.1,
+    34.1,
+    28.8
+   ],
+   "mito_share_of_mask_min_mean_max": [
+    0.1531,
+    0.1738,
+    0.1953
+   ],
+   "mito_share_of_territory_mean": 0.1583,
+   "mito_share_of_mask_all_regions": 0.1762,
+   "mito_share_of_territory_all_regions": 0.1608,
+   "regions_with_two_nuclei": 6,
+   "regions_with_one_nucleus": 17,
+   "regions_with_no_nucleus_in_the_stack": 20,
+   "distance_from_a_hepatocyte_voxel_to_the_marked_capillary_um_p5_p50_p95_max": [
+    15.454,
+    47.625,
+    88.01,
+    108.42
+   ],
+   "hepatocyte_share_of_marked_field": 0.2815260498835549,
+   "cells": [
+    {
+     "cell": 1,
+     "volume_um3": 1425,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      4.3,
+      10.1,
+      34.7
+     ],
+     "slices": [
+      0,
+      236
+     ],
+     "extent_um_zyx": [
+      12.0,
+      13.6,
+      23.8
+     ],
+     "box_um_y0_y1_x0_x1": [
+      4.9,
+      18.4,
+      23.8,
+      47.6
+     ],
+     "equivalent_diameter_um": 14.0,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1904,
+     "mito_share_of_territory": 0.1571,
+     "territory_um3": 1941,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      30.083,
+      36.626,
+      40.741
+     ]
+    },
+    {
+     "cell": 2,
+     "volume_um3": 1109,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      2.7,
+      12.0,
+      18.1
+     ],
+     "slices": [
+      0,
+      188
+     ],
+     "extent_um_zyx": [
+      9.6,
+      20.5,
+      16.9
+     ],
+     "box_um_y0_y1_x0_x1": [
+      5.4,
+      25.9,
+      10.5,
+      27.4
+     ],
+     "equivalent_diameter_um": 12.8,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1865,
+     "mito_share_of_territory": 0.1598,
+     "territory_um3": 1487,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      21.558,
+      26.788,
+      28.305
+     ]
+    },
+    {
+     "cell": 3,
+     "volume_um3": 13386,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      6.2,
+      20.3,
+      129.9
+     ],
+     "slices": [
+      0,
+      340
+     ],
+     "extent_um_zyx": [
+      17.2,
+      39.4,
+      42.2
+     ],
+     "box_um_y0_y1_x0_x1": [
+      4.6,
+      44.0,
+      107.8,
+      150.0
+     ],
+     "equivalent_diameter_um": 29.5,
+     "nuclei": 2,
+     "nucleus_pieces": [
+      1,
+      3
+     ],
+     "nuclear_volume_um3": 895,
+     "nucleus_cut": true,
+     "mito_share_of_mask": 0.1361,
+     "mito_share_of_territory": 0.1331,
+     "territory_um3": 15240,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      82.577,
+      94.378,
+      101.157
+     ]
+    },
+    {
+     "cell": 4,
+     "volume_um3": 5885,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      6.3,
+      33.1,
+      42.6
+     ],
+     "slices": [
+      0,
+      304
+     ],
+     "extent_um_zyx": [
+      15.4,
+      43.0,
+      32.0
+     ],
+     "box_um_y0_y1_x0_x1": [
+      11.3,
+      54.3,
+      25.6,
+      57.6
+     ],
+     "equivalent_diameter_um": 22.4,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      10
+     ],
+     "nuclear_volume_um3": 419,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1835,
+     "mito_share_of_territory": 0.1657,
+     "territory_um3": 7216,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      27.694,
+      37.353,
+      40.441
+     ]
+    },
+    {
+     "cell": 5,
+     "volume_um3": 1851,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      2.0,
+      43.7,
+      48.5
+     ],
+     "slices": [
+      0,
+      120
+     ],
+     "extent_um_zyx": [
+      6.2,
+      40.4,
+      26.6
+     ],
+     "box_um_y0_y1_x0_x1": [
+      23.6,
+      64.0,
+      35.6,
+      62.2
+     ],
+     "equivalent_diameter_um": 15.2,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1521,
+     "mito_share_of_territory": 0.1329,
+     "territory_um3": 2397,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      32.012,
+      40.448,
+      45.039
+     ]
+    },
+    {
+     "cell": 6,
+     "volume_um3": 7870,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      4.3,
+      56.8,
+      63.3
+     ],
+     "slices": [
+      0,
+      272
+     ],
+     "extent_um_zyx": [
+      13.8,
+      53.2,
+      45.1
+     ],
+     "box_um_y0_y1_x0_x1": [
+      25.6,
+      78.8,
+      44.0,
+      89.1
+     ],
+     "equivalent_diameter_um": 24.7,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1699,
+     "mito_share_of_territory": 0.1539,
+     "territory_um3": 9798,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      33.744,
+      55.961,
+      70.257
+     ]
+    },
+    {
+     "cell": 7,
+     "volume_um3": 14580,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      13.7,
+      39.6,
+      88.6
+     ],
+     "slices": [
+      0,
+      596
+     ],
+     "extent_um_zyx": [
+      30.0,
+      35.6,
+      46.3
+     ],
+     "box_um_y0_y1_x0_x1": [
+      21.0,
+      56.6,
+      67.6,
+      113.9
+     ],
+     "equivalent_diameter_um": 30.3,
+     "nuclei": 2,
+     "nucleus_pieces": [
+      12,
+      22
+     ],
+     "nuclear_volume_um3": 943,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1639,
+     "mito_share_of_territory": 0.1496,
+     "territory_um3": 17012,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      56.591,
+      66.713,
+      72.194
+     ]
+    },
+    {
+     "cell": 8,
+     "volume_um3": 2295,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      2.2,
+      51.7,
+      105.3
+     ],
+     "slices": [
+      0,
+      144
+     ],
+     "extent_um_zyx": [
+      7.4,
+      38.7,
+      33.0
+     ],
+     "box_um_y0_y1_x0_x1": [
+      32.0,
+      70.7,
+      86.0,
+      119.0
+     ],
+     "equivalent_diameter_um": 16.4,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.17,
+     "mito_share_of_territory": 0.1658,
+     "territory_um3": 2997,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      44.901,
+      56.553,
+      64.103
+     ]
+    },
+    {
+     "cell": 9,
+     "volume_um3": 12760,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      10.6,
+      61.5,
+      136.0
+     ],
+     "slices": [
+      0,
+      540
+     ],
+     "extent_um_zyx": [
+      27.2,
+      58.6,
+      36.1
+     ],
+     "box_um_y0_y1_x0_x1": [
+      30.5,
+      89.1,
+      114.2,
+      150.3
+     ],
+     "equivalent_diameter_um": 29.0,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      14
+     ],
+     "nuclear_volume_um3": 1013,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1468,
+     "mito_share_of_territory": 0.1422,
+     "territory_um3": 15204,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      48.992,
+      69.036,
+      79.826
+     ]
+    },
+    {
+     "cell": 10,
+     "volume_um3": 13026,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      14.1,
+      52.6,
+      115.4
+     ],
+     "slices": [
+      0,
+      596
+     ],
+     "extent_um_zyx": [
+      30.0,
+      42.8,
+      35.8
+     ],
+     "box_um_y0_y1_x0_x1": [
+      33.8,
+      76.5,
+      97.0,
+      132.9
+     ],
+     "equivalent_diameter_um": 29.2,
+     "nuclei": 2,
+     "nucleus_pieces": [
+      17,
+      26
+     ],
+     "nuclear_volume_um3": 898,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.2103,
+     "mito_share_of_territory": 0.1949,
+     "territory_um3": 15280,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      48.491,
+      59.073,
+      66.025
+     ]
+    },
+    {
+     "cell": 11,
+     "volume_um3": 10241,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      11.9,
+      58.8,
+      74.8
+     ],
+     "slices": [
+      0,
+      552
+     ],
+     "extent_um_zyx": [
+      27.8,
+      38.1,
+      38.1
+     ],
+     "box_um_y0_y1_x0_x1": [
+      38.4,
+      76.5,
+      57.9,
+      96.0
+     ],
+     "equivalent_diameter_um": 26.9,
+     "nuclei": 2,
+     "nucleus_pieces": [
+      13
+     ],
+     "nuclear_volume_um3": 561,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.2474,
+     "mito_share_of_territory": 0.2274,
+     "territory_um3": 12338,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      35.769,
+      46.708,
+      54.537
+     ]
+    },
+    {
+     "cell": 12,
+     "volume_um3": 888,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      1.9,
+      72.5,
+      21.4
+     ],
+     "slices": [
+      0,
+      120
+     ],
+     "extent_um_zyx": [
+      6.2,
+      20.7,
+      20.7
+     ],
+     "box_um_y0_y1_x0_x1": [
+      61.2,
+      81.9,
+      11.0,
+      31.7
+     ],
+     "equivalent_diameter_um": 11.9,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1806,
+     "mito_share_of_territory": 0.1413,
+     "territory_um3": 1211,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      18.592,
+      21.665,
+      23.409
+     ]
+    },
+    {
+     "cell": 13,
+     "volume_um3": 6658,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      8.6,
+      72.7,
+      102.3
+     ],
+     "slices": [
+      0,
+      376
+     ],
+     "extent_um_zyx": [
+      19.0,
+      33.0,
+      32.8
+     ],
+     "box_um_y0_y1_x0_x1": [
+      56.8,
+      89.9,
+      88.3,
+      121.1
+     ],
+     "equivalent_diameter_um": 23.3,
+     "nuclei": 2,
+     "nucleus_pieces": [
+      2,
+      4
+     ],
+     "nuclear_volume_um3": 257,
+     "nucleus_cut": true,
+     "mito_share_of_mask": 0.2331,
+     "mito_share_of_territory": 0.2063,
+     "territory_um3": 8120,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      25.012,
+      34.433,
+      39.201
+     ]
+    },
+    {
+     "cell": 14,
+     "volume_um3": 1637,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      2.1,
+      94.1,
+      32.7
+     ],
+     "slices": [
+      0,
+      124
+     ],
+     "extent_um_zyx": [
+      6.4,
+      31.2,
+      22.3
+     ],
+     "box_um_y0_y1_x0_x1": [
+      78.1,
+      109.3,
+      21.5,
+      43.8
+     ],
+     "equivalent_diameter_um": 14.6,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1112,
+     "mito_share_of_territory": 0.1042,
+     "territory_um3": 2218,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      14.668,
+      18.164,
+      20.364
+     ]
+    },
+    {
+     "cell": 15,
+     "volume_um3": 1286,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      1.7,
+      89.1,
+      87.0
+     ],
+     "slices": [
+      0,
+      112
+     ],
+     "extent_um_zyx": [
+      5.8,
+      28.7,
+      28.2
+     ],
+     "box_um_y0_y1_x0_x1": [
+      76.0,
+      104.7,
+      73.5,
+      101.6
+     ],
+     "equivalent_diameter_um": 13.5,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1478,
+     "mito_share_of_territory": 0.1355,
+     "territory_um3": 1893,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      9.211,
+      16.048,
+      19.349
+     ]
+    },
+    {
+     "cell": 16,
+     "volume_um3": 2588,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      4.3,
+      93.2,
+      18.5
+     ],
+     "slices": [
+      0,
+      192
+     ],
+     "extent_um_zyx": [
+      9.8,
+      28.9,
+      18.9
+     ],
+     "box_um_y0_y1_x0_x1": [
+      79.4,
+      108.3,
+      10.8,
+      29.7
+     ],
+     "equivalent_diameter_um": 17.0,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1999,
+     "mito_share_of_territory": 0.1718,
+     "territory_um3": 3393,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      18.329,
+      24.223,
+      28.612
+     ]
+    },
+    {
+     "cell": 17,
+     "volume_um3": 1510,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      1.4,
+      94.5,
+      63.8
+     ],
+     "slices": [
+      0,
+      100
+     ],
+     "extent_um_zyx": [
+      5.2,
+      26.4,
+      36.4
+     ],
+     "box_um_y0_y1_x0_x1": [
+      80.9,
+      107.3,
+      43.3,
+      79.6
+     ],
+     "equivalent_diameter_um": 14.2,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.136,
+     "mito_share_of_territory": 0.116,
+     "territory_um3": 2168,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      9.986,
+      13.511,
+      16.185
+     ]
+    },
+    {
+     "cell": 19,
+     "volume_um3": 1608,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      1.7,
+      121.5,
+      27.3
+     ],
+     "slices": [
+      0,
+      88
+     ],
+     "extent_um_zyx": [
+      4.6,
+      33.3,
+      25.3
+     ],
+     "box_um_y0_y1_x0_x1": [
+      107.8,
+      141.1,
+      16.4,
+      41.7
+     ],
+     "equivalent_diameter_um": 14.5,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1859,
+     "mito_share_of_territory": 0.1406,
+     "territory_um3": 2274,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      10.626,
+      16.617,
+      18.687
+     ]
+    },
+    {
+     "cell": 23,
+     "volume_um3": 5052,
+     "whole": true,
+     "cut_by_stack_face": false,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      9.0,
+      20.5,
+      74.8
+     ],
+     "slices": [
+      4,
+      344
+     ],
+     "extent_um_zyx": [
+      17.2,
+      28.9,
+      37.4
+     ],
+     "box_um_y0_y1_x0_x1": [
+      6.1,
+      35.1,
+      55.8,
+      93.2
+     ],
+     "equivalent_diameter_um": 21.3,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      7
+     ],
+     "nuclear_volume_um3": 419,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1796,
+     "mito_share_of_territory": 0.1541,
+     "territory_um3": 6366,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      61.636,
+      72.034,
+      77.117
+     ]
+    },
+    {
+     "cell": 24,
+     "volume_um3": 5987,
+     "whole": true,
+     "cut_by_stack_face": false,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      13.4,
+      22.2,
+      20.0
+     ],
+     "slices": [
+      20,
+      544
+     ],
+     "extent_um_zyx": [
+      26.4,
+      35.8,
+      19.7
+     ],
+     "box_um_y0_y1_x0_x1": [
+      3.8,
+      39.7,
+      11.5,
+      31.2
+     ],
+     "equivalent_diameter_um": 22.5,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      18
+     ],
+     "nuclear_volume_um3": 351,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1531,
+     "mito_share_of_territory": 0.145,
+     "territory_um3": 7529,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      17.644,
+      28.031,
+      32.551
+     ]
+    },
+    {
+     "cell": 25,
+     "volume_um3": 1029,
+     "whole": false,
+     "cut_by_stack_face": false,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      7.2,
+      74.8,
+      14.5
+     ],
+     "slices": [
+      36,
+      268
+     ],
+     "extent_um_zyx": [
+      11.8,
+      24.8,
+      11.3
+     ],
+     "box_um_y0_y1_x0_x1": [
+      62.7,
+      87.6,
+      10.5,
+      21.8
+     ],
+     "equivalent_diameter_um": 12.5,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      11
+     ],
+     "nuclear_volume_um3": 215,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1527,
+     "mito_share_of_territory": 0.121,
+     "territory_um3": 1529,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      14.783,
+      19.787,
+      22.52
+     ]
+    },
+    {
+     "cell": 27,
+     "volume_um3": 14712,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      17.0,
+      19.3,
+      99.0
+     ],
+     "slices": [
+      52,
+      596
+     ],
+     "extent_um_zyx": [
+      27.4,
+      36.1,
+      41.5
+     ],
+     "box_um_y0_y1_x0_x1": [
+      4.1,
+      40.2,
+      76.8,
+      118.3
+     ],
+     "equivalent_diameter_um": 30.4,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      25
+     ],
+     "nuclear_volume_um3": 997,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1535,
+     "mito_share_of_territory": 0.1469,
+     "territory_um3": 17140,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      76.265,
+      87.122,
+      93.491
+     ]
+    },
+    {
+     "cell": 29,
+     "volume_um3": 2802,
+     "whole": false,
+     "cut_by_stack_face": false,
+     "at_edge_of_field": true,
+     "centre_um_zyx": [
+      14.9,
+      11.0,
+      46.5
+     ],
+     "slices": [
+      132,
+      484
+     ],
+     "extent_um_zyx": [
+      17.8,
+      18.7,
+      27.9
+     ],
+     "box_um_y0_y1_x0_x1": [
+      3.3,
+      22.0,
+      34.6,
+      62.5
+     ],
+     "equivalent_diameter_um": 17.5,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      16
+     ],
+     "nuclear_volume_um3": 67,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.2326,
+     "mito_share_of_territory": 0.2015,
+     "territory_um3": 3703,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      40.722,
+      48.65,
+      54.198
+     ]
+    },
+    {
+     "cell": 30,
+     "volume_um3": 5206,
+     "whole": true,
+     "cut_by_stack_face": false,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      16.7,
+      22.5,
+      32.8
+     ],
+     "slices": [
+      156,
+      492
+     ],
+     "extent_um_zyx": [
+      17.0,
+      36.4,
+      26.1
+     ],
+     "box_um_y0_y1_x0_x1": [
+      4.9,
+      41.2,
+      21.8,
+      47.9
+     ],
+     "equivalent_diameter_um": 21.5,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      20
+     ],
+     "nuclear_volume_um3": 281,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1953,
+     "mito_share_of_territory": 0.178,
+     "territory_um3": 6359,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      26.742,
+      32.96,
+      37.155
+     ]
+    },
+    {
+     "cell": 31,
+     "volume_um3": 6886,
+     "whole": true,
+     "cut_by_stack_face": false,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      18.0,
+      33.4,
+      129.0
+     ],
+     "slices": [
+      160,
+      556
+     ],
+     "extent_um_zyx": [
+      20.0,
+      35.3,
+      32.0
+     ],
+     "box_um_y0_y1_x0_x1": [
+      14.6,
+      49.9,
+      114.9,
+      146.9
+     ],
+     "equivalent_diameter_um": 23.6,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      19
+     ],
+     "nuclear_volume_um3": 431,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1673,
+     "mito_share_of_territory": 0.1562,
+     "territory_um3": 8341,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      70.861,
+      81.039,
+      86.641
+     ]
+    },
+    {
+     "cell": 33,
+     "volume_um3": 4712,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      21.0,
+      9.5,
+      63.5
+     ],
+     "slices": [
+      180,
+      596
+     ],
+     "extent_um_zyx": [
+      21.0,
+      16.4,
+      35.3
+     ],
+     "box_um_y0_y1_x0_x1": [
+      3.6,
+      20.0,
+      47.4,
+      82.7
+     ],
+     "equivalent_diameter_um": 20.8,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1308,
+     "mito_share_of_territory": 0.1248,
+     "territory_um3": 5729,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      57.159,
+      68.589,
+      75.008
+     ]
+    },
+    {
+     "cell": 35,
+     "volume_um3": 4415,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      22.7,
+      26.9,
+      53.0
+     ],
+     "slices": [
+      260,
+      596
+     ],
+     "extent_um_zyx": [
+      17.0,
+      20.7,
+      28.9
+     ],
+     "box_um_y0_y1_x0_x1": [
+      16.9,
+      37.6,
+      40.4,
+      69.4
+     ],
+     "equivalent_diameter_um": 20.4,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      29
+     ],
+     "nuclear_volume_um3": 350,
+     "nucleus_cut": true,
+     "mito_share_of_mask": 0.1736,
+     "mito_share_of_territory": 0.1574,
+     "territory_um3": 5341,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      43.143,
+      51.563,
+      56.207
+     ]
+    },
+    {
+     "cell": 37,
+     "volume_um3": 8261,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      24.1,
+      62.6,
+      89.6
+     ],
+     "slices": [
+      284,
+      596
+     ],
+     "extent_um_zyx": [
+      15.8,
+      38.1,
+      36.4
+     ],
+     "box_um_y0_y1_x0_x1": [
+      42.2,
+      80.4,
+      70.1,
+      106.5
+     ],
+     "equivalent_diameter_um": 25.1,
+     "nuclei": 2,
+     "nucleus_pieces": [
+      28,
+      32
+     ],
+     "nuclear_volume_um3": 539,
+     "nucleus_cut": true,
+     "mito_share_of_mask": 0.1984,
+     "mito_share_of_territory": 0.1838,
+     "territory_um3": 9373,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      37.144,
+      49.644,
+      58.219
+     ]
+    },
+    {
+     "cell": 39,
+     "volume_um3": 4725,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      23.5,
+      14.3,
+      134.0
+     ],
+     "slices": [
+      308,
+      596
+     ],
+     "extent_um_zyx": [
+      14.6,
+      28.7,
+      26.9
+     ],
+     "box_um_y0_y1_x0_x1": [
+      3.8,
+      32.5,
+      121.6,
+      148.5
+     ],
+     "equivalent_diameter_um": 20.8,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      27
+     ],
+     "nuclear_volume_um3": 476,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1321,
+     "mito_share_of_territory": 0.1269,
+     "territory_um3": 5632,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      91.219,
+      99.968,
+      104.065
+     ]
+    },
+    {
+     "cell": 40,
+     "volume_um3": 599,
+     "whole": false,
+     "cut_by_stack_face": false,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      20.3,
+      84.7,
+      148.4
+     ],
+     "slices": [
+      304,
+      532
+     ],
+     "extent_um_zyx": [
+      11.6,
+      27.9,
+      7.4
+     ],
+     "box_um_y0_y1_x0_x1": [
+      67.8,
+      95.7,
+      143.6,
+      151.0
+     ],
+     "equivalent_diameter_um": 10.5,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1737,
+     "mito_share_of_territory": 0.1372,
+     "territory_um3": 946,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      46.432,
+      52.071,
+      56.669
+     ]
+    },
+    {
+     "cell": 55,
+     "volume_um3": 3452,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      25.6,
+      81.0,
+      140.1
+     ],
+     "slices": [
+      344,
+      596
+     ],
+     "extent_um_zyx": [
+      12.8,
+      35.1,
+      23.3
+     ],
+     "box_um_y0_y1_x0_x1": [
+      62.2,
+      97.3,
+      127.7,
+      151.0
+     ],
+     "equivalent_diameter_um": 18.8,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      33
+     ],
+     "nuclear_volume_um3": 113,
+     "nucleus_cut": true,
+     "mito_share_of_mask": 0.1697,
+     "mito_share_of_territory": 0.1576,
+     "territory_um3": 4202,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      44.006,
+      55.796,
+      63.039
+     ]
+    },
+    {
+     "cell": 56,
+     "volume_um3": 4825,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      25.5,
+      59.3,
+      132.8
+     ],
+     "slices": [
+      368,
+      596
+     ],
+     "extent_um_zyx": [
+      11.6,
+      39.9,
+      32.0
+     ],
+     "box_um_y0_y1_x0_x1": [
+      37.9,
+      77.8,
+      114.7,
+      146.7
+     ],
+     "equivalent_diameter_um": 21.0,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      34
+     ],
+     "nuclear_volume_um3": 140,
+     "nucleus_cut": true,
+     "mito_share_of_mask": 0.214,
+     "mito_share_of_territory": 0.1913,
+     "territory_um3": 5727,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      53.612,
+      66.791,
+      72.959
+     ]
+    },
+    {
+     "cell": 58,
+     "volume_um3": 3188,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      26.4,
+      18.0,
+      114.5
+     ],
+     "slices": [
+      376,
+      596
+     ],
+     "extent_um_zyx": [
+      11.2,
+      34.0,
+      29.4
+     ],
+     "box_um_y0_y1_x0_x1": [
+      3.8,
+      37.9,
+      100.9,
+      130.3
+     ],
+     "equivalent_diameter_um": 18.3,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      37
+     ],
+     "nuclear_volume_um3": 95,
+     "nucleus_cut": true,
+     "mito_share_of_mask": 0.1943,
+     "mito_share_of_territory": 0.1769,
+     "territory_um3": 3876,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      83.448,
+      93.766,
+      97.38
+     ]
+    },
+    {
+     "cell": 59,
+     "volume_um3": 2209,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": true,
+     "centre_um_zyx": [
+      25.9,
+      17.9,
+      148.7
+     ],
+     "slices": [
+      352,
+      596
+     ],
+     "extent_um_zyx": [
+      12.4,
+      28.9,
+      17.9
+     ],
+     "box_um_y0_y1_x0_x1": [
+      3.6,
+      32.5,
+      136.2,
+      154.1
+     ],
+     "equivalent_diameter_um": 16.2,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      30
+     ],
+     "nuclear_volume_um3": 333,
+     "nucleus_cut": true,
+     "mito_share_of_mask": 0.1785,
+     "mito_share_of_territory": 0.1617,
+     "territory_um3": 2835,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      93.735,
+      104.745,
+      108.42
+     ]
+    },
+    {
+     "cell": 60,
+     "volume_um3": 1155,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": true,
+     "centre_um_zyx": [
+      24.7,
+      7.9,
+      18.0
+     ],
+     "slices": [
+      332,
+      596
+     ],
+     "extent_um_zyx": [
+      13.4,
+      14.8,
+      20.7
+     ],
+     "box_um_y0_y1_x0_x1": [
+      2.8,
+      17.7,
+      11.8,
+      32.5
+     ],
+     "equivalent_diameter_um": 13.0,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1901,
+     "mito_share_of_territory": 0.1695,
+     "territory_um3": 1580,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      34.53,
+      39.096,
+      41.958
+     ]
+    },
+    {
+     "cell": 61,
+     "volume_um3": 2937,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      26.2,
+      16.3,
+      78.2
+     ],
+     "slices": [
+      384,
+      596
+     ],
+     "extent_um_zyx": [
+      10.8,
+      24.8,
+      30.7
+     ],
+     "box_um_y0_y1_x0_x1": [
+      4.1,
+      28.9,
+      62.5,
+      93.2
+     ],
+     "equivalent_diameter_um": 17.8,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.179,
+     "mito_share_of_territory": 0.1669,
+     "territory_um3": 3560,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      69.42,
+      79.984,
+      85.194
+     ]
+    },
+    {
+     "cell": 62,
+     "volume_um3": 1530,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      25.4,
+      104.8,
+      144.2
+     ],
+     "slices": [
+      384,
+      596
+     ],
+     "extent_um_zyx": [
+      10.8,
+      30.0,
+      15.9
+     ],
+     "box_um_y0_y1_x0_x1": [
+      88.3,
+      118.3,
+      134.1,
+      150.0
+     ],
+     "equivalent_diameter_um": 14.3,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1586,
+     "mito_share_of_territory": 0.1303,
+     "territory_um3": 2036,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      42.502,
+      46.637,
+      50.57
+     ]
+    },
+    {
+     "cell": 63,
+     "volume_um3": 3073,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      26.8,
+      34.9,
+      73.8
+     ],
+     "slices": [
+      388,
+      596
+     ],
+     "extent_um_zyx": [
+      10.6,
+      22.0,
+      42.0
+     ],
+     "box_um_y0_y1_x0_x1": [
+      23.6,
+      45.6,
+      56.3,
+      98.3
+     ],
+     "equivalent_diameter_um": 18.0,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      31
+     ],
+     "nuclear_volume_um3": 162,
+     "nucleus_cut": true,
+     "mito_share_of_mask": 0.1669,
+     "mito_share_of_territory": 0.1453,
+     "territory_um3": 3621,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      57.519,
+      67.01,
+      71.452
+     ]
+    },
+    {
+     "cell": 65,
+     "volume_um3": 3075,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      26.2,
+      33.4,
+      29.9
+     ],
+     "slices": [
+      416,
+      596
+     ],
+     "extent_um_zyx": [
+      9.2,
+      30.5,
+      27.6
+     ],
+     "box_um_y0_y1_x0_x1": [
+      18.4,
+      48.9,
+      14.6,
+      42.2
+     ],
+     "equivalent_diameter_um": 18.0,
+     "nuclei": 1,
+     "nucleus_pieces": [
+      38
+     ],
+     "nuclear_volume_um3": 77,
+     "nucleus_cut": true,
+     "mito_share_of_mask": 0.1923,
+     "mito_share_of_territory": 0.1733,
+     "territory_um3": 3697,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      24.612,
+      33.112,
+      37.555
+     ]
+    },
+    {
+     "cell": 66,
+     "volume_um3": 1344,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      26.8,
+      13.6,
+      28.2
+     ],
+     "slices": [
+      428,
+      596
+     ],
+     "extent_um_zyx": [
+      8.6,
+      20.5,
+      20.2
+     ],
+     "box_um_y0_y1_x0_x1": [
+      3.6,
+      24.1,
+      16.9,
+      37.1
+     ],
+     "equivalent_diameter_um": 13.7,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.2237,
+     "mito_share_of_territory": 0.1963,
+     "territory_um3": 1648,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      35.012,
+      41.23,
+      44.715
+     ]
+    },
+    {
+     "cell": 67,
+     "volume_um3": 860,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      26.8,
+      10.5,
+      42.8
+     ],
+     "slices": [
+      448,
+      596
+     ],
+     "extent_um_zyx": [
+      7.6,
+      16.6,
+      13.3
+     ],
+     "box_um_y0_y1_x0_x1": [
+      3.6,
+      20.2,
+      36.9,
+      50.2
+     ],
+     "equivalent_diameter_um": 11.8,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1596,
+     "mito_share_of_territory": 0.1534,
+     "territory_um3": 1068,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      44.017,
+      49.114,
+      52.419
+     ]
+    },
+    {
+     "cell": 68,
+     "volume_um3": 760,
+     "whole": false,
+     "cut_by_stack_face": false,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      25.6,
+      81.9,
+      120.4
+     ],
+     "slices": [
+      448,
+      576
+     ],
+     "extent_um_zyx": [
+      6.6,
+      19.2,
+      19.5
+     ],
+     "box_um_y0_y1_x0_x1": [
+      71.2,
+      90.4,
+      111.6,
+      131.1
+     ],
+     "equivalent_diameter_um": 11.3,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.0033,
+     "mito_share_of_territory": 0.0123,
+     "territory_um3": 1233,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      32.784,
+      35.734,
+      38.979
+     ]
+    },
+    {
+     "cell": 70,
+     "volume_um3": 1216,
+     "whole": false,
+     "cut_by_stack_face": true,
+     "at_edge_of_field": false,
+     "centre_um_zyx": [
+      27.0,
+      47.0,
+      147.9
+     ],
+     "slices": [
+      432,
+      596
+     ],
+     "extent_um_zyx": [
+      8.4,
+      28.4,
+      14.1
+     ],
+     "box_um_y0_y1_x0_x1": [
+      33.8,
+      62.2,
+      138.0,
+      152.1
+     ],
+     "equivalent_diameter_um": 13.2,
+     "nuclei": 0,
+     "nucleus_pieces": [],
+     "nuclear_volume_um3": 0,
+     "nucleus_cut": false,
+     "mito_share_of_mask": 0.1913,
+     "mito_share_of_territory": 0.1571,
+     "territory_um3": 1612,
+     "distance_to_marked_capillary_um_p50_p95_max": [
+      71.063,
+      79.025,
+      82.991
+     ]
+    }
+   ]
+  }
+ },
+ "block": {
+  "block": {
+   "size_um_x_y_z": [
+    148.5,
+    156.7,
+    20.05
+   ],
+   "slices": [
+    0,
+    400
+   ],
+   "front_plane": "slice 400 of 0..596; the block is seen from the side of the later slices",
+   "scene_axes": "X = -x, Y = -y, Z = +z of the stack, centred; front plane at Z = +10.025 um",
+   "opened_cells": {
+    "a": 7,
+    "b": 27
+   }
+  },
+  "bands_between_hepatocyte_masks": {
+   "width_um_p10_p50_p90_p99": [
+    2.048,
+    2.56,
+    3.072,
+    4.404
+   ],
+   "widest_um": 7.11,
+   "rule": "unmarked space enclosed by the hepatocyte mask (2-D closing by 4 um in each 20th slice); width = twice the distance to the nearest mask at the local maxima of that distance"
+  },
+  "nuclei_shown": {
+   "pieces": 18,
+   "rule": "pieces of the nucleus mask of 60 um3 or more with at least 20 um3 behind the front plane, drawn whole (those that cross the plane reach out in front of it)",
+   "of_cell_a": [
+    {
+     "piece": 12,
+     "volume_um3": 494.1,
+     "centre_um_zyx": [
+      10.58,
+      35.54,
+      92.25
+     ],
+     "centre_slice": 212,
+     "width_um": [
+      11.36,
+      9.51
+     ],
+     "height_um": 7.0,
+     "widest_section_um2": 104.5,
+     "nuclei": 1,
+     "cell": 7,
+     "fraction_in_cell": 1.0,
+     "cut_by_stack_face": false
+    },
+    {
+     "piece": 22,
+     "volume_um3": 447.7,
+     "centre_um_zyx": [
+      17.75,
+      35.63,
+      87.34
+     ],
+     "centre_slice": 355,
+     "width_um": [
+      11.28,
+      9.69
+     ],
+     "height_um": 6.4,
+     "widest_section_um2": 105.1,
+     "nuclei": 1,
+     "cell": 7,
+     "fraction_in_cell": 1.0,
+     "cut_by_stack_face": false
+    }
+   ],
+   "of_cell_b": [
+    {
+     "piece": 25,
+     "volume_um3": 996.2,
+     "centre_um_zyx": [
+      21.17,
+      25.09,
+      100.26
+     ],
+     "centre_slice": 423,
+     "width_um": [
+      13.94,
+      12.25
+     ],
+     "height_um": 9.4,
+     "widest_section_um2": 164.9,
+     "nuclei": 1,
+     "cell": 27,
+     "fraction_in_cell": 1.0,
+     "cut_by_stack_face": false
+    }
+   ]
+  },
+  "capillary": {
+   "lumen_in_block_um3": 3132,
+   "width_in_the_slice_plane_um_p10_p50_p90": [
+    2.985,
+    3.727,
+    9.728
+   ],
+   "thickness_along_the_stack_um_p10_p50_p90": [
+    0.6,
+    2.2,
+    5.4
+   ],
+   "rule": "in each slice read, the widest circle that fits in each cut through the lumen (cuts over 2 um2); along the stack, the marked height over each point of its outline (whole stack)"
+  },
+  "endothelial_cells": {
+   "pieces_in_block_over_5_um3": 28
+  },
+  "bile_ductule": {
+   "lumen_width_in_the_slice_plane_um_p10_p50_p90": [
+    4.344,
+    5.632,
+    6.734
+   ],
+   "lumen_cross_section_um2_p50": 36.2,
+   "cholangiocyte_pieces_in_block_over_20_um3": 76,
+   "cholangiocyte_pieces_cut_by_front_plane": 29
+  },
+  "portal_vein": {
+   "lumen_in_block_um3": 32525,
+   "cross_section_at_front_plane_um2": 2140,
+   "widest_circle_at_front_plane_um": 37.1
+  },
+  "opened_cells": {
+   "a": {
+    "cell": 7,
+    "nuclei": 2,
+    "whole_region_um3_mask": 14580,
+    "whole_region_slices": [
+     0,
+     596
+    ],
+    "cut_by_the_stack": true,
+    "behind_the_plane_um3_mask": 11621,
+    "behind_the_plane_um3_grown": 12569,
+    "ball_of_grown_volume_um": 28.8,
+    "depth_behind_plane_um": 20.1,
+    "width_in_plane_um": [
+     46.3,
+     35.6
+    ],
+    "mito_volume_um3": 1994.3,
+    "mito_share_of_grown_cell": 0.1587,
+    "mito_share_of_mask": 0.1658,
+    "joined_pieces_behind_plane": 1236,
+    "joined_piece_volume_um3_p10_p50_p90": [
+     0.067,
+     0.465,
+     3.0
+    ],
+    "largest_joined_piece_um3": 121.1,
+    "mitochondria_behind_plane": 2582,
+    "mitochondrion_volume_um3_p10_p50_p90": [
+     0.046,
+     0.374,
+     1.846
+    ],
+    "mitochondrion_volume_um3_mean": 0.796,
+    "largest_mitochondrion_um3": 35.4,
+    "mitochondria_reaching_into_depth_um": {
+     "2": 390,
+     "3": 532,
+     "4": 754,
+     "5": 902,
+     "6": 1062,
+     "8": 1307
+    },
+    "mitochondria_shown": 390
+   },
+   "b": {
+    "cell": 27,
+    "nuclei": 1,
+    "whole_region_um3_mask": 14712,
+    "whole_region_slices": [
+     52,
+     596
+    ],
+    "cut_by_the_stack": true,
+    "behind_the_plane_um3_mask": 9637,
+    "behind_the_plane_um3_grown": 10329,
+    "ball_of_grown_volume_um": 27.0,
+    "depth_behind_plane_um": 17.5,
+    "width_in_plane_um": [
+     41.5,
+     36.1
+    ],
+    "mito_volume_um3": 1608.1,
+    "mito_share_of_grown_cell": 0.1557,
+    "mito_share_of_mask": 0.1593,
+    "joined_pieces_behind_plane": 759,
+    "joined_piece_volume_um3_p10_p50_p90": [
+     0.062,
+     0.378,
+     2.944
+    ],
+    "largest_joined_piece_um3": 524.3,
+    "mitochondria_behind_plane": 3481,
+    "mitochondrion_volume_um3_p10_p50_p90": [
+     0.034,
+     0.238,
+     1.047
+    ],
+    "mitochondrion_volume_um3_mean": 0.47,
+    "largest_mitochondrion_um3": 58.7,
+    "mitochondria_reaching_into_depth_um": {
+     "2": 697,
+     "3": 992,
+     "4": 1452,
+     "5": 1726,
+     "6": 1983,
+     "8": 2483
+    },
+    "mitochondria_shown": 697
+   }
+  },
+  "whole_hepatocytes": {
+   "cells": [
+    {
+     "cell": 23,
+     "nuclei": 1,
+     "mask_um3": 4947,
+     "grown_um3": 5705,
+     "ball_of_grown_volume_um": 22.2,
+     "extent_um_zyx": [
+      17.2,
+      28.9,
+      37.4
+     ],
+     "joined_pieces": 491,
+     "mitochondria": 1461,
+     "mitochondrion_volume_um3_p50": 0.306,
+     "mitochondrion_volume_um3_mean": 0.654,
+     "mito_share_of_grown_cell": 0.1655,
+     "mito_share_of_mask": 0.1822,
+     "piece_volume_um3_p50": 0.34,
+     "piece_volume_um3_mean": 1.95
+    },
+    {
+     "cell": 24,
+     "nuclei": 1,
+     "mask_um3": 5893,
+     "grown_um3": 6748,
+     "ball_of_grown_volume_um": 23.4,
+     "extent_um_zyx": [
+      26.4,
+      35.8,
+      19.7
+     ],
+     "joined_pieces": 715,
+     "mitochondria": 1166,
+     "mitochondrion_volume_um3_p50": 0.605,
+     "mitochondrion_volume_um3_mean": 0.894,
+     "mito_share_of_grown_cell": 0.1482,
+     "mito_share_of_mask": 0.1543,
+     "piece_volume_um3_p50": 0.867,
+     "piece_volume_um3_mean": 1.503
+    },
+    {
+     "cell": 30,
+     "nuclei": 1,
+     "mask_um3": 5130,
+     "grown_um3": 5731,
+     "ball_of_grown_volume_um": 22.2,
+     "extent_um_zyx": [
+      17.0,
+      36.4,
+      26.1
+     ],
+     "joined_pieces": 482,
+     "mitochondria": 1115,
+     "mitochondrion_volume_um3_p50": 0.606,
+     "mitochondrion_volume_um3_mean": 0.987,
+     "mito_share_of_grown_cell": 0.185,
+     "mito_share_of_mask": 0.1966,
+     "piece_volume_um3_p50": 0.69,
+     "piece_volume_um3_mean": 2.355
+    },
+    {
+     "cell": 31,
+     "nuclei": 1,
+     "mask_um3": 6782,
+     "grown_um3": 7644,
+     "ball_of_grown_volume_um": 24.4,
+     "extent_um_zyx": [
+      20.0,
+      35.3,
+      32.0
+     ],
+     "joined_pieces": 467,
+     "mitochondria": 1417,
+     "mitochondrion_volume_um3_p50": 0.421,
+     "mitochondrion_volume_um3_mean": 0.889,
+     "mito_share_of_grown_cell": 0.1583,
+     "mito_share_of_mask": 0.1682,
+     "piece_volume_um3_p50": 0.551,
+     "piece_volume_um3_mean": 2.814
+    }
+   ],
+   "rule": "field.py: not touching the first or last slice or the edge of the field, a nucleus inside, 2,500 to 12,000 um3 of mask; joined pieces: pieces of the mitochondria mask at 64 x 64 x 100 nm, joined through faces, 0.02 um3 or more, most of their volume in the cell; mitochondria: the mask at 128 x 128 x 100 nm cut into single ones (every part at least 0.2 um deep is a seed, grown back by a watershed on the depth), 0.02 um3 or more",
+   "note": "the mask of a cell stops short of its membrane; grown = the mask grown by up to 0.8 um into the unmarked band"
+  },
+  "er": {
+   "window_um_x_y_depth": [
+    3.008,
+    2.496,
+    0.55
+   ],
+   "window_pixels_y0_x0": [
+    5604,
+    10404
+   ],
+   "window_slices": [
+    390,
+    400
+   ],
+   "triangles_before_thinning": 241332,
+   "share_of_window_marked": 0.1772,
+   "surface_um2_per_um3_of_window": 9.79,
+   "marked_line_width_nm_p10_p50_p90": [
+    37,
+    40,
+    56
+   ],
+   "window_centre_scene_um": [
+    -4.86,
+    35.07,
+    9.98
+   ],
+   "sample_slices": "every 20th slice, 0 to 580 (30 slices), at full resolution",
+   "share_of_hepatocyte_mask_marked_er": 0.0602,
+   "by_slice_min_max": [
+    0.0079,
+    0.1017
+   ],
+   "share_of_er_mask_inside_hepatocyte_mask": 0.797,
+   "note": "the ER mask is drawn as lines along the membranes; the space inside a cisterna is not marked"
+  },
+  "triangles": {
+   "hepatocytes": 21992,
+   "nuclei": 4180,
+   "capillary": 6000,
+   "endothelial_cells": 7970,
+   "bile_duct_lumen": 2600,
+   "cholangiocytes": 12908,
+   "portal_vein": 5500,
+   "hepatocyte_a": 6483,
+   "hepatocyte_b": 6484,
+   "mitochondria": 41244,
+   "er": 22000
+  },
+  "total_triangles": 137361,
+  "scene_bounds_um": [
+   [
+    -74.17,
+    -76.21,
+    -10.13
+   ],
+   [
+    72.3,
+    77.98,
+    15.82
+   ]
+  ],
+  "mesh_check": {
+   "hepatocytes": {
+    "signed_volume_um3": 111063.8,
+    "area_um2": 51491.7
+   },
+   "nuclei": {
+    "signed_volume_um3": 7591.7,
+    "area_um2": 5699.2
+   },
+   "capillary": {
+    "signed_volume_um3": 3083.2,
+    "area_um2": 4044.6
+   },
+   "endothelial_cells": {
+    "signed_volume_um3": 5051.6,
+    "area_um2": 9023.9
+   },
+   "bile_duct_lumen": {
+    "signed_volume_um3": 783.1,
+    "area_um2": 1067.5
+   },
+   "cholangiocytes": {
+    "signed_volume_um3": 14849.0,
+    "area_um2": 18989.2
+   },
+   "portal_vein": {
+    "signed_volume_um3": 32322.6,
+    "area_um2": 9727.0
+   },
+   "hepatocyte_a": {
+    "signed_volume_um3": 9297.4,
+    "area_um2": 3871.8
+   },
+   "hepatocyte_b": {
+    "signed_volume_um3": 6907.9,
+    "area_um2": 3167.8
+   },
+   "mitochondria": {
+    "signed_volume_um3": 581.2,
+    "area_um2": 4094.8
+   },
+   "er": {
+    "signed_volume_um3": 0.8,
+    "area_um2": 40.7
+   }
+  },
+  "peak_memory_mb": {
+   "this_process": 1945,
+   "largest_child_process": 1348
+  }
+ },
+ "nuclei": [
+  {
+   "piece": 1,
+   "volume_um3": 426.6,
+   "centre_um_zyx": [
+    2.43,
+    17.41,
+    127.43
+   ],
+   "centre_slice": 49,
+   "width_um": [
+    10.59,
+    10.26
+   ],
+   "height_um": 5.8,
+   "widest_section_um2": 98.7,
+   "nuclei": 1,
+   "cell": 3,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": true
+  },
+  {
+   "piece": 2,
+   "volume_um3": 63.1,
+   "centre_um_zyx": [
+    0.64,
+    73.43,
+    104.4
+   ],
+   "centre_slice": 13,
+   "width_um": [
+    7.94,
+    6.43
+   ],
+   "height_um": 2.0,
+   "widest_section_um2": 50.7,
+   "nuclei": 1,
+   "cell": 13,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": true
+  },
+  {
+   "piece": 3,
+   "volume_um3": 467.7,
+   "centre_um_zyx": [
+    4.37,
+    23.53,
+    140.4
+   ],
+   "centre_slice": 87,
+   "width_um": [
+    10.95,
+    10.15
+   ],
+   "height_um": 6.6,
+   "widest_section_um2": 102.2,
+   "nuclei": 1,
+   "cell": 3,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 4,
+   "volume_um3": 193.4,
+   "centre_um_zyx": [
+    5.71,
+    77.63,
+    104.45
+   ],
+   "centre_slice": 114,
+   "width_um": [
+    10.26,
+    6.91
+   ],
+   "height_um": 5.0,
+   "widest_section_um2": 59.5,
+   "nuclei": 1,
+   "cell": 13,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 7,
+   "volume_um3": 418.8,
+   "centre_um_zyx": [
+    7.27,
+    20.63,
+    75.69
+   ],
+   "centre_slice": 145,
+   "width_um": [
+    11.74,
+    9.4
+   ],
+   "height_um": 6.6,
+   "widest_section_um2": 100.2,
+   "nuclei": 1,
+   "cell": 23,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 10,
+   "volume_um3": 419.8,
+   "centre_um_zyx": [
+    9.12,
+    36.67,
+    42.16
+   ],
+   "centre_slice": 182,
+   "width_um": [
+    11.51,
+    8.61
+   ],
+   "height_um": 6.0,
+   "widest_section_um2": 92.1,
+   "nuclei": 1,
+   "cell": 4,
+   "fraction_in_cell": 0.999,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 11,
+   "volume_um3": 259.8,
+   "centre_um_zyx": [
+    9.47,
+    75.61,
+    13.06
+   ],
+   "centre_slice": 189,
+   "width_um": [
+    9.87,
+    6.35
+   ],
+   "height_um": 6.6,
+   "widest_section_um2": 53.8,
+   "nuclei": 1,
+   "cell": 25,
+   "fraction_in_cell": 0.825,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 12,
+   "volume_um3": 494.1,
+   "centre_um_zyx": [
+    10.58,
+    35.54,
+    92.25
+   ],
+   "centre_slice": 212,
+   "width_um": [
+    11.36,
+    9.51
+   ],
+   "height_um": 7.0,
+   "widest_section_um2": 104.5,
+   "nuclei": 1,
+   "cell": 7,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 13,
+   "volume_um3": 560.2,
+   "centre_um_zyx": [
+    12.79,
+    59.68,
+    68.53
+   ],
+   "centre_slice": 256,
+   "width_um": [
+    18.67,
+    8.34
+   ],
+   "height_um": 11.6,
+   "widest_section_um2": 73.7,
+   "nuclei": 2,
+   "cell": 11,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 14,
+   "volume_um3": 1017.4,
+   "centre_um_zyx": [
+    12.38,
+    50.59,
+    141.85
+   ],
+   "centre_slice": 248,
+   "width_um": [
+    15.74,
+    10.8
+   ],
+   "height_um": 9.2,
+   "widest_section_um2": 159.0,
+   "nuclei": 1,
+   "cell": 9,
+   "fraction_in_cell": 0.996,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 16,
+   "volume_um3": 107.8,
+   "centre_um_zyx": [
+    12.59,
+    5.88,
+    49.66
+   ],
+   "centre_slice": 252,
+   "width_um": [
+    8.34,
+    4.05
+   ],
+   "height_um": 5.0,
+   "widest_section_um2": 29.4,
+   "nuclei": 1,
+   "cell": 29,
+   "fraction_in_cell": 0.617,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 17,
+   "volume_um3": 441.1,
+   "centre_um_zyx": [
+    14.89,
+    53.73,
+    117.63
+   ],
+   "centre_slice": 298,
+   "width_um": [
+    11.52,
+    9.18
+   ],
+   "height_um": 6.6,
+   "widest_section_um2": 101.2,
+   "nuclei": 1,
+   "cell": 10,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 18,
+   "volume_um3": 358.3,
+   "centre_um_zyx": [
+    15.35,
+    26.63,
+    17.08
+   ],
+   "centre_slice": 307,
+   "width_um": [
+    10.43,
+    8.99
+   ],
+   "height_um": 6.0,
+   "widest_section_um2": 92.3,
+   "nuclei": 1,
+   "cell": 24,
+   "fraction_in_cell": 0.98,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 19,
+   "volume_um3": 430.9,
+   "centre_um_zyx": [
+    16.64,
+    32.45,
+    139.27
+   ],
+   "centre_slice": 333,
+   "width_um": [
+    10.35,
+    9.24
+   ],
+   "height_um": 7.0,
+   "widest_section_um2": 91.3,
+   "nuclei": 1,
+   "cell": 31,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 20,
+   "volume_um3": 280.7,
+   "centre_um_zyx": [
+    16.4,
+    31.98,
+    35.81
+   ],
+   "centre_slice": 328,
+   "width_um": [
+    10.64,
+    7.57
+   ],
+   "height_um": 5.8,
+   "widest_section_um2": 81.7,
+   "nuclei": 1,
+   "cell": 30,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 22,
+   "volume_um3": 447.7,
+   "centre_um_zyx": [
+    17.75,
+    35.63,
+    87.34
+   ],
+   "centre_slice": 355,
+   "width_um": [
+    11.28,
+    9.69
+   ],
+   "height_um": 6.4,
+   "widest_section_um2": 105.1,
+   "nuclei": 1,
+   "cell": 7,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 23,
+   "volume_um3": 23.1,
+   "centre_um_zyx": [
+    15.74,
+    29.0,
+    148.6
+   ],
+   "centre_slice": 315,
+   "width_um": [
+    9.02,
+    4.85
+   ],
+   "height_um": 0.8,
+   "widest_section_um2": 36.1,
+   "nuclei": 1,
+   "cell": 0,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 25,
+   "volume_um3": 996.2,
+   "centre_um_zyx": [
+    21.17,
+    25.09,
+    100.26
+   ],
+   "centre_slice": 423,
+   "width_um": [
+    13.94,
+    12.25
+   ],
+   "height_um": 9.4,
+   "widest_section_um2": 164.9,
+   "nuclei": 1,
+   "cell": 27,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 26,
+   "volume_um3": 455.9,
+   "centre_um_zyx": [
+    21.88,
+    52.52,
+    114.57
+   ],
+   "centre_slice": 438,
+   "width_um": [
+    10.9,
+    9.44
+   ],
+   "height_um": 7.0,
+   "widest_section_um2": 97.8,
+   "nuclei": 1,
+   "cell": 10,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 27,
+   "volume_um3": 476.5,
+   "centre_um_zyx": [
+    24.18,
+    15.73,
+    136.8
+   ],
+   "centre_slice": 484,
+   "width_um": [
+    11.01,
+    9.01
+   ],
+   "height_um": 7.8,
+   "widest_section_um2": 95.2,
+   "nuclei": 1,
+   "cell": 39,
+   "fraction_in_cell": 0.998,
+   "cut_by_stack_face": false
+  },
+  {
+   "piece": 28,
+   "volume_um3": 412.5,
+   "centre_um_zyx": [
+    26.72,
+    68.16,
+    93.03
+   ],
+   "centre_slice": 534,
+   "width_um": [
+    10.76,
+    8.23
+   ],
+   "height_um": 6.6,
+   "widest_section_um2": 83.6,
+   "nuclei": 1,
+   "cell": 37,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": true
+  },
+  {
+   "piece": 29,
+   "volume_um3": 350.6,
+   "centre_um_zyx": [
+    27.2,
+    29.56,
+    46.63
+   ],
+   "centre_slice": 544,
+   "width_um": [
+    9.61,
+    9.01
+   ],
+   "height_um": 5.6,
+   "widest_section_um2": 80.6,
+   "nuclei": 1,
+   "cell": 35,
+   "fraction_in_cell": 0.999,
+   "cut_by_stack_face": true
+  },
+  {
+   "piece": 30,
+   "volume_um3": 339.2,
+   "centre_um_zyx": [
+    27.92,
+    24.58,
+    149.15
+   ],
+   "centre_slice": 558,
+   "width_um": [
+    11.52,
+    8.83
+   ],
+   "height_um": 4.6,
+   "widest_section_um2": 92.8,
+   "nuclei": 1,
+   "cell": 59,
+   "fraction_in_cell": 0.983,
+   "cut_by_stack_face": true
+  },
+  {
+   "piece": 31,
+   "volume_um3": 161.8,
+   "centre_um_zyx": [
+    28.89,
+    36.47,
+    82.98
+   ],
+   "centre_slice": 578,
+   "width_um": [
+    10.08,
+    9.21
+   ],
+   "height_um": 2.6,
+   "widest_section_um2": 91.8,
+   "nuclei": 1,
+   "cell": 63,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": true
+  },
+  {
+   "piece": 32,
+   "volume_um3": 125.8,
+   "centre_um_zyx": [
+    28.9,
+    63.79,
+    83.37
+   ],
+   "centre_slice": 578,
+   "width_um": [
+    9.93,
+    7.42
+   ],
+   "height_um": 2.6,
+   "widest_section_um2": 74.1,
+   "nuclei": 1,
+   "cell": 37,
+   "fraction_in_cell": 1.0,
+   "cut_by_stack_face": true
+  },
+  {
+   "piece": 33,
+   "volume_um3": 122.2,
+   "centre_um_zyx": [
+    28.85,
+    77.64,
+    146.38
+   ],
+   "centre_slice": 577,
+   "width_um": [
+    11.65,
+    7.92
+   ],
+   "height_um": 2.6,
+   "widest_section_um2": 67.9,
+   "nuclei": 1,
+   "cell": 55,
+   "fraction_in_cell": 0.923,
+   "cut_by_stack_face": true
+  },
+  {
+   "piece": 34,
+   "volume_um3": 140.1,
+   "centre_um_zyx": [
+    29.06,
+    47.17,
+    133.59
+   ],
+   "centre_slice": 581,
+   "width_um": [
+    11.34,
+    8.57
+   ],
+   "height_um": 2.4,
+   "widest_section_um2": 95.6,
+   "nuclei": 1,
+   "cell": 56,
+   "fraction_in_cell": 0.997,
+   "cut_by_stack_face": true
+  },
+  {
+   "piece": 37,
+   "volume_um3": 96.7,
+   "centre_um_zyx": [
+    29.23,
+    20.65,
+    107.93
+   ],
+   "centre_slice": 585,
+   "width_um": [
+    10.6,
+    8.03
+   ],
+   "height_um": 1.6,
+   "widest_section_um2": 81.1,
+   "nuclei": 1,
+   "cell": 58,
+   "fraction_in_cell": 0.977,
+   "cut_by_stack_face": true
+  },
+  {
+   "piece": 38,
+   "volume_um3": 77.1,
+   "centre_um_zyx": [
+    29.17,
+    34.93,
+    33.5
+   ],
+   "centre_slice": 583,
+   "width_um": [
+    9.13,
+    7.14
+   ],
+   "height_um": 1.6,
+   "widest_section_um2": 58.5,
+   "nuclei": 1,
+   "cell": 65,
+   "fraction_in_cell": 0.999,
+   "cut_by_stack_face": true
+  }
+ ]
+}
