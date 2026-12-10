@@ -107,3 +107,59 @@ export function skeleton(seq: string, x: number, y: number, o: { bond: number; a
 }
 /** an arrow along a path */
 export const arrow = (pts: THREE.Vector3[], r = 0.016, head = 0.14): THREE.BufferGeometry => { const a = pts[pts.length - 2], b = pts[pts.length - 1], d = b.clone().sub(a).normalize(); return mergeGeometries([tube(pts, r, 6, 6), stick(b, b.clone().add(d.multiplyScalar(head)), r * 3.2, 8, true, 0.001)].map((g) => g.deleteAttribute('uv')))!; };
+
+// ---------------------------------------------------------------- pathways of small molecules, from real coordinates
+/** A molecule of a pathway scene: its mesh key in the scene's file (made by pipeline/molecules/small.py), where it is set, and its text. */
+export interface PathMol {
+  key: string; name: string; kind: string; color: [number, number, number];
+  /** where it stands: x, y in nanometres, and a turn in the plane (radians); further copies of it in `also` */
+  at: [number, number, number?]; also?: [number, number, number?][];
+  clue?: string; description: string;
+}
+/** A process drawn as arrows between the molecules: each arrow a path of points (nanometres). */
+export interface PathTrack { id: string; name: string; kind: string; color: [number, number, number]; arrows: [number, number][][]; clue?: string; description: string }
+export interface PathSpec {
+  /** metres of the scene per nanometre */
+  U: number;
+  /** prefix of the parts' ids, e.g. 'micro-gn' */
+  prefix: string;
+  mols: PathMol[]; tracks: PathTrack[];
+  /** the atoms that are not carbon, gathered from every molecule into one part for each element */
+  elements: Partial<Record<'O' | 'N' | 'P' | 'S' | 'X', { name: string; kind: string; color: [number, number, number]; clue?: string; description: string }>>;
+}
+/**
+ * The parts of a pathway scene. Each molecule's part is its carbon atoms with all its bonds; the atoms of every other
+ * element are gathered across the molecules into one part each (so that, say, the nitrogens can be followed). The
+ * molecules keep their real size and shape; where they stand, and the arrows, are a diagram.
+ */
+export function pathway(scan: Map<string, THREE.BufferGeometry>, spec: PathSpec): MicroPart[] {
+  const { U } = spec, lift = 1.2, all = spec.mols.flatMap((m) => [m.at, ...(m.also ?? [])]);
+  const cx = (Math.min(...all.map((a) => a[0])) + Math.max(...all.map((a) => a[0]))) / 2, cy = (Math.min(...all.map((a) => a[1])) + Math.max(...all.map((a) => a[1]))) / 2;
+  const fin = (g: THREE.BufferGeometry) => g.translate(-cx, -cy, 0).scale(U, U, U).translate(0, lift, 0), at = (x: number, y: number, z: number) => new THREE.Vector3((x - cx) * U, (y - cy) * U + lift, z * U);
+  const front = (g: THREE.BufferGeometry) => { const p = g.attributes.position; let b = 0; for (let i = 1; i < p.count; i++) if (p.getZ(i) > p.getZ(b)) b = i; return at(p.getX(b), p.getY(b), p.getZ(b)); };
+  const plain = (g: THREE.BufferGeometry) => { const o = g.index ? g.toNonIndexed() : g.clone(); for (const k of Object.keys(o.attributes)) if (k !== 'position') o.deleteAttribute(k); return o; };
+  const join = (l: THREE.BufferGeometry[]) => { const g = mergeVertices(mergeGeometries(l.map(plain))!); g.computeVertexNormals(); return g; };
+  const el: Record<string, THREE.BufferGeometry[]> = {}, parts: MicroPart[] = [];
+  for (const m of spec.mols) {
+    const carbon: THREE.BufferGeometry[] = [];
+    for (const [x, y, rot = 0] of [m.at, ...(m.also ?? [])]) for (const e of ['C', 'O', 'N', 'P', 'S', 'X']) {
+      const src = scan.get(`${m.key}__${e}`);
+      if (!src) continue;
+      const g = src.clone().rotateZ(rot).translate(x, y, 0);
+      if (e === 'C') carbon.push(g); else (el[e] ??= []).push(g);
+    }
+    if (!carbon.length) throw new Error(`no mesh for the molecule ${m.key}`);
+    const g = join(carbon), label = front(g);
+    parts.push({ id: `${spec.prefix}-${m.key}`, name: m.name, kind: m.kind, cls: 'organ', color: m.color, geometry: fin(g), label, clue: m.clue, description: m.description });
+  }
+  for (const [e, t] of Object.entries(spec.elements)) {
+    if (!el[e]) continue;
+    const g = join(el[e]), label = front(g);
+    parts.push({ id: `${spec.prefix}-el-${e.toLowerCase()}`, name: t.name, kind: t.kind, cls: 'organ', color: t.color, geometry: fin(g), label, clue: t.clue, description: t.description });
+  }
+  for (const t of spec.tracks) {
+    const g = join(t.arrows.map((a) => arrow(a.map(([x, y]) => new THREE.Vector3(x, y, 0)), 0.014, 0.12))), first = t.arrows[0], mid = first[Math.floor((first.length - 1) / 2)], next = first[Math.min(first.length - 1, Math.floor((first.length - 1) / 2) + 1)];
+    parts.push({ id: `${spec.prefix}-${t.id}`, name: t.name, kind: t.kind, cls: 'organ', color: t.color, geometry: fin(g), label: at((mid[0] + next[0]) / 2, (mid[1] + next[1]) / 2, 0.014), clue: t.clue, description: t.description });
+  }
+  return parts;
+}

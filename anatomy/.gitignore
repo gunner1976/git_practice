@@ -9,3 +9,4 @@ web/public/assets/tiles/
 pipeline/heart/__pycache__/
 pipeline/kidney/__pycache__/
 pipeline/eye/__pycache__/
+pipeline/molecules/__pycache__/

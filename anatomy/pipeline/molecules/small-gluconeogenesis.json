@@ -1,0 +1,237 @@
+{
+ "lactate": {
+  "ccd": "LAC",
+  "name": "LACTIC ACID",
+  "formula": "C3 H6 O3",
+  "heavy_atoms": 6,
+  "coordinates": "experimental, from PDB entry 1AXD",
+  "entry": "1AXD",
+  "size_nm": [
+   0.3,
+   0.22,
+   0.14
+  ],
+  "elements": {
+   "C": 3,
+   "O": 3
+  },
+  "cc_single_nm": 0.148,
+  "cc_single_n": 2
+ },
+ "alanine": {
+  "ccd": "ALA",
+  "name": "ALANINE",
+  "formula": "C3 H7 N O2",
+  "heavy_atoms": 6,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.31,
+   0.23,
+   0.1
+  ],
+  "elements": {
+   "C": 3,
+   "N": 1,
+   "O": 2
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 2
+ },
+ "glycerol": {
+  "ccd": "GOL",
+  "name": "GLYCEROL",
+  "formula": "C3 H8 O3",
+  "heavy_atoms": 6,
+  "coordinates": "experimental, from PDB entry 1BXO",
+  "entry": "1BXO",
+  "size_nm": [
+   0.46,
+   0.22,
+   0.08
+  ],
+  "elements": {
+   "C": 3,
+   "O": 3
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 2
+ },
+ "pyruvate": {
+  "ccd": "PYR",
+  "name": "PYRUVIC ACID",
+  "formula": "C3 H4 O3",
+  "heavy_atoms": 6,
+  "coordinates": "experimental, from PDB entry 1AQ2",
+  "entry": "1AQ2",
+  "size_nm": [
+   0.28,
+   0.21,
+   0.14
+  ],
+  "elements": {
+   "C": 3,
+   "O": 3
+  },
+  "cc_single_nm": 0.144,
+  "cc_single_n": 2
+ },
+ "oaa": {
+  "ccd": "OAA",
+  "name": "OXALOACETATE ION",
+  "formula": "C4 H3 O5",
+  "heavy_atoms": 9,
+  "coordinates": "experimental, from PDB entry 1CSH",
+  "entry": "1CSH",
+  "size_nm": [
+   0.56,
+   0.34,
+   0.22
+  ],
+  "elements": {
+   "C": 4,
+   "O": 5
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 3
+ },
+ "pep": {
+  "ccd": "PEP",
+  "name": "PHOSPHOENOLPYRUVATE",
+  "formula": "C3 H5 O6 P",
+  "heavy_atoms": 10,
+  "coordinates": "experimental, from PDB entry 1ONE",
+  "entry": "1ONE",
+  "size_nm": [
+   0.57,
+   0.36,
+   0.19
+  ],
+  "elements": {
+   "C": 3,
+   "O": 6,
+   "P": 1
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 1
+ },
+ "g3p": {
+  "ccd": "G3H",
+  "name": "GLYCERALDEHYDE-3-PHOSPHATE",
+  "formula": "C3 H7 O6 P",
+  "heavy_atoms": 10,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.59,
+   0.35,
+   0.22
+  ],
+  "elements": {
+   "C": 3,
+   "O": 6,
+   "P": 1
+  },
+  "cc_single_nm": 0.156,
+  "cc_single_n": 2
+ },
+ "dhap": {
+  "ccd": "13P",
+  "name": "1,3-DIHYDROXYACETONEPHOSPHATE",
+  "formula": "C3 H7 O6 P",
+  "heavy_atoms": 10,
+  "coordinates": "experimental, from PDB entry 1ADO",
+  "entry": "1ADO",
+  "size_nm": [
+   0.61,
+   0.29,
+   0.24
+  ],
+  "elements": {
+   "C": 3,
+   "O": 6,
+   "P": 1
+  },
+  "cc_single_nm": 0.151,
+  "cc_single_n": 2
+ },
+ "fbp": {
+  "ccd": "FBP",
+  "name": "1,6-di-O-phosphono-beta-D-fructofuranose",
+  "formula": "C6 H14 O12 P2",
+  "heavy_atoms": 20,
+  "coordinates": "experimental, from PDB entry 1A5Z",
+  "entry": "1A5Z",
+  "size_nm": [
+   1.01,
+   0.63,
+   0.3
+  ],
+  "elements": {
+   "C": 6,
+   "O": 12,
+   "P": 2
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 5
+ },
+ "f6p": {
+  "ccd": "F6P",
+  "name": "6-O-phosphono-beta-D-fructofuranose",
+  "formula": "C6 H13 O9 P",
+  "heavy_atoms": 16,
+  "coordinates": "experimental, from PDB entry 1CNQ",
+  "entry": "1CNQ",
+  "size_nm": [
+   0.76,
+   0.58,
+   0.24
+  ],
+  "elements": {
+   "C": 6,
+   "O": 9,
+   "P": 1
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 5
+ },
+ "g6p": {
+  "ccd": "G6P",
+  "name": "6-O-phosphono-alpha-D-glucopyranose",
+  "formula": "C6 H13 O9 P",
+  "heavy_atoms": 16,
+  "coordinates": "experimental, from PDB entry 2HO7",
+  "entry": "2HO7",
+  "size_nm": [
+   0.9,
+   0.43,
+   0.28
+  ],
+  "elements": {
+   "C": 6,
+   "O": 9,
+   "P": 1
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 5
+ },
+ "glucose": {
+  "ccd": "GLC",
+  "name": "alpha-D-glucopyranose",
+  "formula": "C6 H12 O6",
+  "heavy_atoms": 12,
+  "coordinates": "experimental, from PDB entry 1ANF",
+  "entry": "1ANF",
+  "size_nm": [
+   0.63,
+   0.44,
+   0.14
+  ],
+  "elements": {
+   "C": 6,
+   "O": 6
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 5
+ }
+}

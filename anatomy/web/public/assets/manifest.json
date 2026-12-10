@@ -161269,6 +161269,7 @@
   "dna": "micro-dna.glb",
   "atp": "micro-atp.glb",
   "membrane": "micro-membrane.glb",
-  "filaments": "micro-filaments.glb"
+  "filaments": "micro-filaments.glb",
+  "gluconeogenesis": "micro-gluconeogenesis.glb"
  }
 }

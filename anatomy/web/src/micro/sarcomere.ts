@@ -94,6 +94,7 @@ function sarcomere() {
     `Scale: ${Math.round(U * 1e9).toLocaleString()} times life size in every direction. The sarcomere is ${F.SL / 1000} µm long; the thick filaments are ${TL / 1000} µm and ${F.THICK[1]} nm thick, ${F.LATTICE} nm apart, each among six thin filaments.`,
     `Only a patch is drawn: ${thickAt.length} thick filaments and ${thinAt.length} thin, of the fifteen hundred or so thick filaments across one myofibril.`,
     'Simplified: the filaments are plain rods (actin is a double helix of beads, the myosin shaft a bundle of tails); the heads are fixed in one pose, not at their different stages of the cycle; nebulin, myosin-binding protein C and the detail of the Z disc are left out.',
+    'This scene is a drawing of the whole arrangement. The filaments themselves, from their real atomic structures, are in the scene Muscle filaments: actin, myosin, troponin.',
   ];
   return { parts, facts };
 }
