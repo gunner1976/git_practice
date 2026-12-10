@@ -1,4 +1,4 @@
-"""The respiratory chain and ATP synthase from real structures (Protein Data Bank, CC0), all human.
+"""The respiratory chain and ATP synthase from real structures (Protein Data Bank, CC0), all human except the complex IV chains of 5XTH, which are bovine.
 
     python3 atp.py <work dir>     work dir holds 5XTH.cif, 8GS8.cif, 8H9S.cif, 3ZCF.cif
                                   writes ../../web/public/assets/micro-atp.glb and prints what was measured

@@ -118,5 +118,5 @@ export const scene: MicroScene = {
   key: 'membrane', title: 'Cell membrane', view: [0.3, 0.25, 1], build: membrane,
   names: ["Phospholipid heads", "Fatty acid tails", "Cholesterol", "Potassium channel", "Sodium–potassium pump", "G protein-coupled receptor", "G protein", "Glycoprotein", "Sodium ions", "Potassium ions", "Actin filament (cytoskeleton)"],
   of: () => false,
-  blurb: 'A patch of plasma membrane with real human proteins in it, from their atomic structures: a potassium channel, the sodium pump, an adrenaline receptor and its G protein, a glycoprotein and actin, in a lipid bilayer with cholesterol and with sodium and potassium ions in their true numbers.',
+  blurb: 'A patch of plasma membrane with real proteins in it (human, but for a G protein from cattle and rat), from their atomic structures: a potassium channel, the sodium pump, an adrenaline receptor and its G protein, a glycoprotein and actin, in a lipid bilayer with cholesterol and with sodium and potassium ions in their true numbers.',
 };

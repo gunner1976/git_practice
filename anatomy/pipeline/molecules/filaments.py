@@ -8,7 +8,7 @@ thin filament with tropomyosin and troponin, and myosin heads bound to actin.
         titin and myosin-binding protein C; cryo-EM, 6.4 Å (Dutta et al. 2023, Nature)
   6KN8  cardiac thin filament with calcium bound: fifteen actins (rabbit skeletal), human cardiac tropomyosin and
         troponin C, I and T; cryo-EM, 4.8 Å (Yamada, Namba and Fujii 2020, Nat Commun)
-  7JH7  myosin heads (beta-cardiac myosin, bovine) bound to cardiac actin with tropomyosin, the rigor state; cryo-EM,
+  7JH7  myosin heads (beta-cardiac myosin, porcine) bound to cardiac actin with tropomyosin, the rigor state; cryo-EM,
         3.8 Å (Risi et al. 2021, Structure)
 
 The thick and the thin filament are laid parallel, their axes as far apart as they are in the muscle (the scene gives

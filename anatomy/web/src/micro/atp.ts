@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { blob, rng, merge, V, box, type MicroPart, type MicroScene } from './kit.ts';
 
 /**
- * The inner membrane of a mitochondrion: the electron transport chain and ATP synthase, from real human structures in
+ * The inner membrane of a mitochondrion: the electron transport chain and ATP synthase, from real structures (human, except complex IV: cattle chains fitted into the human supercomplex) in
  * the Protein Data Bank (CC0), all by cryo-electron microscopy or X-ray: the supercomplex of complexes I, III (a pair)
  * and IV (5XTH), complex II (8GS8), ATP synthase (8H9S) and cytochrome c (3ZCF). The surfaces are computed from their
  * atoms by pipeline/molecules/atp.py, which also measures the sizes marked "our measurement" below. The membrane and
@@ -19,7 +19,7 @@ const T = {
   CII: 12.2,
   /** complex III (a pair): height. measured: 16.9 nm in the human pair (our measurement of the coordinates of PDB 5XTH); published as 15.1 nm for the crystal structures */
   CIII: 16.9,
-  /** complex IV: height. measured: 12.5 nm in human complex IV (our measurement of the coordinates of PDB 5XTH); bovine 11-12 nm */
+  /** complex IV: height. measured: 12.5 nm in complex IV as it is modelled in the human supercomplex, with bovine chains (our measurement of the coordinates of PDB 5XTH, whose entities 45 to 57 are Bos taurus); bovine crystal structures 11-12 nm */
   CIV: 12.5,
   /** cytochrome c. measured: 3.8 by 3.1 by 3.5 nm, human, 104 amino acids (our measurement of the coordinates of PDB 3ZCF; https://www.rcsb.org/structure/3ZCF) */
   CYTC: 3.5,
@@ -71,7 +71,7 @@ function atp(scan?: Map<string, THREE.BufferGeometry>) {
       description: 'A small water-soluble protein with a haem, on the intermembrane face. It carries one electron at a time from complex III to complex IV. Released into the cytosol when the mitochondrion is damaged, it triggers apoptosis. Shown is the real surface of human cytochrome c; where it floats between complexes III and IV is a choice.' },
     { id: 'micro-at-c4', name: 'Complex IV', kind: `${nm(T.CIV)} tall · cytochrome c oxidase`, cls: 'organ', color: [0.14, 0.42, 0.46], geometry: g.c4, label: labels.c4,
       clue: 'The end of the chain: it hands the electrons to oxygen, making water. This is what the oxygen we breathe is for; cyanide and carbon monoxide stop it.',
-      description: 'Cytochrome c oxidase. It passes the electrons to O2, the final electron acceptor, reducing it to water (four electrons and four protons for each O2), and pumps two more protons for each pair. Without oxygen the chain backs up and stops. Cyanide and carbon monoxide block it. Shown is the real surface of human complex IV.' },
+      description: 'Cytochrome c oxidase. It passes the electrons to O2, the final electron acceptor, reducing it to water (four electrons and four protons for each O2), and pumps two more protons for each pair. Without oxygen the chain backs up and stops. Cyanide and carbon monoxide block it. Shown is the real surface of complex IV where it sits in the human supercomplex; the chains in this entry are those of the cattle enzyme, fitted into the human map.' },
     { id: 'micro-at-f0', name: 'ATP synthase: rotor in the membrane', kind: `F0 · ring of ${T.RING} · turned by protons`, cls: 'organ', color: [0.55, 0.34, 0.12], geometry: g.f0, label: labels.f0,
       clue: 'A ring of subunits set in the membrane that turns as protons flow back through it, down their gradient: a turbine driven by the gradient the chain has built.',
       description: 'The membrane part (F0) of ATP synthase: a ring that rotates as protons pass through it down their electrochemical gradient, back into the matrix. The gradient (the proton-motive force: a difference in both pH and voltage) is the link between electron transport and ATP: chemiosmosis. Uncouplers such as dinitrophenol let protons leak back without passing here, so the energy is lost as heat; brown fat does this on purpose. In humans the ring has eight subunits, so eight protons turn it once. Shown is the real surface of the membrane part of human ATP synthase.' },
@@ -80,11 +80,11 @@ function atp(scan?: Map<string, THREE.BufferGeometry>) {
       description: 'The catalytic head (F1), held still by a side arm while the central stalk turns inside it. Each turn drives its three catalytic sites through shapes that bind ADP and phosphate, join them, and release ATP: three ATP a turn. This is oxidative phosphorylation, the source of about 26 to 28 of the roughly 30 to 32 ATP from one glucose (the other four are made directly, two in glycolysis and two in the citric acid cycle). Shown is the real surface of the head, its central stalk and the side arm of human ATP synthase.' },
     { id: 'micro-at-h', name: 'Protons', kind: 'drawn to show the flow', cls: 'organ', color: [0.6, 0.58, 0.2], geometry: fin(merge(ions)), label: at(pAt.x, pAt.y, pAt.z + 0.32),
       clue: 'Pumped out of the matrix by three of the complexes, so that they crowd the outer side, and let back in only through the turbine.',
-      description: 'Protons are pumped from the matrix to the intermembrane space at complexes I, III and IV (about ten for each NADH) and return through ATP synthase (about four for each ATP). The intermembrane space becomes more acid and more positive than the matrix. The dots show the direction only: at pH 7 a volume this size holds less than one free proton at any moment.' },
+      description: 'Protons are pumped from the matrix to the intermembrane space at complexes I, III and IV (about ten for each NADH) and return through ATP synthase (eight for the three ATP of one turn; with the proton that brings in each phosphate, about four for each ATP). The intermembrane space becomes more acid and more positive than the matrix. The dots show the direction only: at pH 7 a volume this size holds less than one free proton at any moment.' },
   ];
   const facts = [
     `Scale: ${(U * 1e9 / 1e6).toFixed(0)} million times life size in every direction. A strip of inner membrane ${Math.round(x1 - x0)} nm long; the intermembrane space is above it and the matrix below.`,
-    'Real, not drawn: every protein here is the surface of a human structure from the Protein Data Bank. Complexes I, III and IV stand as they were found together, as one supercomplex (entry 5XTH); complex II (8GS8), ATP synthase (8H9S) and cytochrome c (3ZCF) are set beside them, and where they are set is a choice.',
+    'Real, not drawn: every protein here is the surface of a structure from the Protein Data Bank, all of them human except complex IV, whose chains in entry 5XTH are those of the cattle enzyme fitted into the human supercomplex. Complexes I, III and IV stand as they were found together, as one supercomplex (entry 5XTH); complex II (8GS8), ATP synthase (8H9S) and cytochrome c (3ZCF) are set beside them, and where they are set is a choice.',
     'Drawn: the membrane (two thin sheets where its head groups are) and the protons, which are far too large and far too many. Each surface wraps the atoms smoothly; single atoms are not shown.',
     'Electrons run downhill: NADH → I → Q → III → cytochrome c → IV → O2. FADH2 enters at II. The energy released pumps protons; the protons, returning, make ATP.',
   ];
@@ -95,5 +95,5 @@ export const scene: MicroScene = {
   key: 'atp', title: 'Making ATP: the electron transport chain', view: [0.15, 0.12, 1], build: atp,
   names: ["Inner mitochondrial membrane", "Complex I", "Complex II", "Ubiquinone (coenzyme Q)", "Complex III", "Cytochrome c", "Complex IV", "ATP synthase: rotor in the membrane", "ATP synthase: head in the matrix", "Protons"],
   of: () => false,
-  blurb: 'A strip of the inner mitochondrial membrane with the real human machines in it, from their atomic structures: the four complexes that pass electrons to oxygen, three of them pumping protons, and the ATP synthase that the protons turn.',
+  blurb: 'A strip of the inner mitochondrial membrane with the real machines in it, from atomic structures of the human ones (complex IV from cattle): the four complexes that pass electrons to oxygen, three of them pumping protons, and the ATP synthase that the protons turn.',
 };

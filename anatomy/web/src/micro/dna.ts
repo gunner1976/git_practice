@@ -20,8 +20,8 @@ const N = {
   GC: 0.41,
   /** base pairs in the piece of DNA shown, and the rise for each pair measured in it. measured: 197 base pairs; 0.338 nm a pair along its straight ends; 2.1 nm between phosphorus atoms across the helix (our measurement of the coordinates of PDB 7K5X; https://www.rcsb.org/structure/7K5X) */
   SHOWN: 197, RISE_HERE: 0.338,
-  /** the wound part as it is in the structure, between atom centres: across and thick. measured: 12.0 and 5.1 nm (our measurement of the coordinates of PDB 7K5X) */
-  DISC_HERE: [12.0, 5.1] as [number, number],
+  /** the wound part as it is in the structure, between atom centres: across and thick. measured: 11.0 nm (10.4 to 11.5, by the direction it is measured in) and 5.1 nm (our measurement of the coordinates of PDB 7K5X) */
+  DISC_HERE: [11.0, 5.1] as [number, number],
   /** share of G-C pairs in the piece shown, a laboratory sequence that holds a nucleosome firmly. measured: 59% (PDB 7K5X, chain I) */
   GC_HERE: 0.59,
 };
