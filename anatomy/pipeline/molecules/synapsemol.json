@@ -1,0 +1,772 @@
+{
+ "licence": "CC0 1.0 (data files of the PDB archive, the Chemical Component Dictionary among them; https://www.rcsb.org/pages/usage-policy)",
+ "download": "https://files.rcsb.org/download/<ID>.cif (3SOA: 3SOA-assembly1.cif); transmitters https://files.rcsb.org/ligands/download/<ID>.cif",
+ "verified": "entry records https://data.rcsb.org/rest/v1/core/entry/<ID> and the species of every chain at https://data.rcsb.org/rest/v1/core/polymer_entity/<ID>/<n>, read 2026-12-10",
+ "entries": {
+  "7MIY": {
+   "what": "human N-type voltage-gated calcium channel Cav2.2: alpha-1B (chain A), beta-3 (C), alpha-2/delta-1 (D), with sugar chains",
+   "species": "Homo sapiens (all three chains)",
+   "method": "cryo-EM, 3.1 A",
+   "citation": "Gao S, Yao X, Yan N (2021) Structure of human Cav2.2 channel blocked by the painkiller ziconotide. Nature 596:143. doi:10.1038/s41586-021-03699-6",
+   "left_out": "lipids and cholesterol, two calcium ions"
+  },
+  "3HD7": {
+   "what": "neuronal SNARE complex with its membrane anchors: synaptobrevin-2 (A), syntaxin-1A (B), SNAP-25 (C, D)",
+   "species": "Rattus norvegicus (all chains)",
+   "method": "X-ray, 3.4 A",
+   "citation": "Stein A, Weber G, Wahl MC, Jahn R (2009) Helical extension of the neuronal SNARE complex into the membrane. Nature 460:525. doi:10.1038/nature08156",
+   "left_out": "the second complex of the crystal (chains E-H), sulphate, a tripeptide"
+  },
+  "5W5C": {
+   "what": "synaptotagmin-1, C2A and C2B domains (chain F), from the primed SNARE-complexin-synaptotagmin complex",
+   "species": "Rattus norvegicus (all chains)",
+   "method": "X-ray, 1.85 A",
+   "citation": "Zhou Q, Zhou P, Wang AL, et al. (2017) The primed SNARE-complexin-synaptotagmin complex for neuronal exocytosis. Nature 548:420. doi:10.1038/nature23484",
+   "left_out": "its SNARE chains A-D (used only to set it on 3HD7), complexin-1 (E), magnesium, glycerol"
+  },
+  "5I6X": {
+   "what": "human serotonin transporter (chain A; three stabilising mutations: Y110A, I291A, T439S) with paroxetine at the central site",
+   "species": "Homo sapiens (transporter); Mus musculus (antibody chains B, C: left out)",
+   "method": "X-ray, 3.14 A",
+   "citation": "Coleman JA, Green EM, Gouaux E (2016) X-ray structures and mechanism of the human serotonin transporter. Nature 532:334. doi:10.1038/nature17629",
+   "left_out": "antibody 8B6 fragment (chains B, C), cholesterol, detergent, sodium and chloride ions"
+  },
+  "9BRA": {
+   "what": "V-ATPase (state 2) with synaptophysin, in synaptic vesicles isolated from brain: 33 chains",
+   "species": "Mus musculus (all chains, natural source)",
+   "method": "cryo-EM, 4.3 A",
+   "citation": "Wang C, Jiang W, Leitz J, et al. (2024) Structure and topography of the synaptic V-ATPase-synaptophysin complex. Nature 631:899. doi:10.1038/s41586-024-07610-x",
+   "left_out": "nothing"
+  },
+  "8SBE": {
+   "what": "vesicular glutamate transporter 2 (chain A)",
+   "species": "Rattus norvegicus",
+   "method": "cryo-EM, 3.8 A",
+   "citation": "Li F, Eriksen J, Finer-Moore J, et al. (2020) Ion transport and regulation in a synaptic vesicle glutamate transporter. Science 368:893. doi:10.1126/science.aba9202",
+   "left_out": "nothing (the antibody fragment used for the microscopy is not in the entry)"
+  },
+  "4EY7": {
+   "what": "human acetylcholinesterase, two subunits (A, B), with donepezil in each",
+   "species": "Homo sapiens",
+   "method": "X-ray, 2.35 A",
+   "citation": "Cheung J, Rudolph MJ, Burshteyn F, et al. (2012) Structures of human acetylcholinesterase in complex with pharmacologically important ligands. J Med Chem 55:10282. doi:10.1021/jm300871x",
+   "left_out": "ethanediol, nitrate"
+  },
+  "3KG2": {
+   "what": "AMPA receptor GluA2, four subunits (A-D; eight point mutations for crystallization), closed, with the blocker ZK 200775",
+   "species": "Rattus norvegicus",
+   "method": "X-ray, 3.6 A",
+   "citation": "Sobolevsky AI, Rosconi MP, Gouaux E (2009) X-ray structure, symmetry and mechanism of an AMPA-subtype glutamate receptor. Nature 462:745. doi:10.1038/nature08624",
+   "left_out": "the blocker ZK 200775"
+  },
+  "9GU3": {
+   "what": "human adult muscle nicotinic acetylcholine receptor: two alpha (A, L), beta (B), delta (D), epsilon (E), with two acetylcholine, desensitised",
+   "species": "Homo sapiens (receptor; the green fluorescent protein spliced into epsilon has no coordinates); Rattus norvegicus (antibody chains C, F, G, H: left out)",
+   "method": "cryo-EM, 2.64 A",
+   "citation": "Li A, Pike ACW, Webster R, et al. (2025) Structures of the human adult muscle-type nicotinic receptor in resting and desensitized states. Cell Rep 44:115581. doi:10.1016/j.celrep.2025.115581",
+   "left_out": "two Fab35 antibody fragments (chains C, F, G, H)"
+  },
+  "6HUO": {
+   "what": "human GABA-A receptor: two alpha-1 (A, D), two beta-3 (B, E), gamma-2 (C), with two GABA and one alprazolam",
+   "species": "Homo sapiens (receptor; the signal peptide of alpha-1, not in the coordinates, is bovine); Lama glama (antibody chain G: left out)",
+   "method": "cryo-EM, 3.26 A",
+   "citation": "Masiulis S, Desai R, Uchanski T, et al. (2019) GABA-A receptor signalling mechanisms revealed by structural pharmacology. Nature 565:454. doi:10.1038/s41586-018-0832-5",
+   "left_out": "megabody Mb38 (chain G), two lipids (PIP2)"
+  },
+  "7T8X": {
+   "what": "human muscarinic M2 receptor (chain A) with acetylcholine, on its G protein Go: alpha-o (B), beta-1 (C), gamma-2 (D)",
+   "species": "Homo sapiens (receptor and all three G protein chains); Mus musculus (antibody fragment E: left out)",
+   "method": "cryo-EM, 3.21 A",
+   "citation": "Xu J, Wang Q, Hubner H, et al. (2023) Structural and dynamic insights into supra-physiological activation and allosteric modulation of a muscarinic acetylcholine receptor. Nat Commun 14:376. doi:10.1038/s41467-022-35726-z",
+   "left_out": "antibody fragment scFv16 (chain E)"
+  },
+  "3SOA": {
+   "what": "human CaMKII alpha (with the linker of beta-7; mutations K42M, D135N, T306V), twelve subunits, autoinhibited",
+   "species": "Homo sapiens",
+   "method": "X-ray, 3.55 A",
+   "citation": "Chao LH, Stratton MM, Lee IH, et al. (2011) A mechanism for tunable autoinhibition in the structure of a human Ca2+/calmodulin-dependent kinase II holoenzyme. Cell 146:732. doi:10.1016/j.cell.2011.07.038",
+   "left_out": "the inhibitor bosutinib bound to each kinase domain"
+  }
+ },
+ "identical_to_the_human_protein_percent": {
+  "synaptobrevin-2 (rat P63045, human P63027)": 99.1,
+  "syntaxin-1A (rat P32851, human Q16623)": 98.6,
+  "SNAP-25 (rat P60881, human P60880)": 100.0,
+  "synaptotagmin-1 (rat P21707, human P21579)": 98.1,
+  "GluA2 (rat P19491, human P42262)": 99.5,
+  "VGLUT2 (rat Q9JI12, human Q9P2U8)": 97.8,
+  "V-ATPase subunit A (mouse P50516, human P38606)": 98.1,
+  "synaptophysin (mouse Q62277, human P08247)": 95.2
+ },
+ "triangles": {
+  "cav": 14000,
+  "snare": 3500,
+  "syt": 4500,
+  "sert": 5000,
+  "sert_drug": 480,
+  "vatp": 20000,
+  "vglut": 4000,
+  "ache": 8000,
+  "ache_drug": 1120,
+  "ampa": 14000,
+  "nachr": 10000,
+  "nachr_ach": 400,
+  "gabaa": 10000,
+  "gabaa_gaba": 280,
+  "gabaa_drug": 440,
+  "m2": 4500,
+  "m2_ach": 200,
+  "gprotein": 7000,
+  "camkii": 16000,
+  "nt_glutamate": 890,
+  "nt_gaba": 620,
+  "nt_glycine": 440,
+  "nt_acetylcholine": 890,
+  "nt_dopamine": 990,
+  "nt_noradrenaline": 1080,
+  "nt_serotonin": 1180
+ },
+ "measured_nm": {
+  "cav": {
+   "top": 11.5,
+   "bottom": -11.1,
+   "height": 22.6,
+   "across_x": 13.1,
+   "across_z": 11.5,
+   "x": [
+    -6.1,
+    7.0
+   ],
+   "z": [
+    -5.6,
+    5.8
+   ],
+   "r_top": 4.8,
+   "r_bottom": 6.1,
+   "hole": [
+    4.6,
+    4.77
+   ],
+   "hole_middle": [
+    -0.0,
+    -0.0
+   ],
+   "membrane_helices_found": 16,
+   "direction_kept": "oily slab",
+   "the_two_directions_apart_deg": 2.1,
+   "helix_middles_from_one_plane_nm": 0.39,
+   "against_OPM": {
+    "angle_deg": 1.4,
+    "mid_plane_apart_nm": -0.13,
+    "alpha_carbons_matched": 2598
+   },
+   "chains": {
+    "A": 1326,
+    "C": 324,
+    "D": 948
+   },
+   "alpha2delta_reaches": 11.5,
+   "beta_reaches": -11.1,
+   "lipids_of_the_entry_heights": {
+    "CLR": [
+     0.1,
+     0.8,
+     1.5
+    ],
+    "3PE": [
+     -0.3,
+     0.6,
+     1.6
+    ],
+    "PT5": [
+     -2.3,
+     -1.4,
+     -0.6
+    ]
+   },
+   "sugar_atoms": 224
+  },
+  "snare": {
+   "top": 1.9,
+   "bottom": -13.9,
+   "height": 15.8,
+   "across_x": 3.7,
+   "across_z": 3.3,
+   "x": [
+    -2.0,
+    1.6
+   ],
+   "z": [
+    -1.9,
+    1.3
+   ],
+   "r_top": 0.0,
+   "r_bottom": 1.8,
+   "hole": [
+    1.54,
+    0.81
+   ],
+   "hole_middle": [
+    -0.0,
+    0.0
+   ],
+   "membrane_helices_found": 2,
+   "direction_kept": "helix axis",
+   "the_two_directions_apart_deg": 18.6,
+   "helix_middles_from_one_plane_nm": 0.0,
+   "against_OPM": {
+    "angle_deg": 2.7,
+    "mid_plane_apart_nm": -0.51,
+    "alpha_carbons_matched": 327
+   },
+   "rod_length": 15.8,
+   "bundle_across": 3.6,
+   "anchor_residues": {
+    "syntaxin-1A (B)": [
+     189,
+     286
+    ],
+    "synaptobrevin-2 (A)": [
+     26,
+     116
+    ]
+   }
+  },
+  "syt": {
+   "size": [
+    8.5,
+    4.4,
+    3.8
+   ],
+   "fit_rms_nm": 0.152,
+   "alpha_carbons_fitted": 212,
+   "residues": [
+    143,
+    418
+   ],
+   "height_above_mid_plane": [
+    12.4,
+    3.8
+   ],
+   "x": [
+    -1.0,
+    4.4
+   ],
+   "atoms_within_0.3nm_of_the_SNARE_bundle": 9,
+   "atoms_within_0.2nm": 3,
+   "left_out_of_5W5C": "its SNARE chains A-D (those of 3HD7 are drawn) and complexin-1 (chain E)"
+  },
+  "sert": {
+   "top": 4.2,
+   "bottom": -3.9,
+   "height": 8.1,
+   "across_x": 6.9,
+   "across_z": 5.2,
+   "x": [
+    -3.1,
+    3.8
+   ],
+   "z": [
+    -2.7,
+    2.6
+   ],
+   "r_top": 2.4,
+   "r_bottom": 3.5,
+   "hole": [
+    2.69,
+    2.55
+   ],
+   "hole_middle": [
+    -0.0,
+    -0.0
+   ],
+   "membrane_helices_found": 8,
+   "direction_kept": "oily slab",
+   "the_two_directions_apart_deg": 19.2,
+   "helix_middles_from_one_plane_nm": 0.47,
+   "against_OPM": {
+    "angle_deg": 2.7,
+    "mid_plane_apart_nm": -0.41,
+    "alpha_carbons_matched": 544
+   },
+   "paroxetine_atoms": 24,
+   "paroxetine_height": -0.5,
+   "cholesterol_of_the_entry_height": 1.1,
+   "residues": 544
+  },
+  "vatp": {
+   "top": 6.9,
+   "bottom": -21.6,
+   "height": 28.5,
+   "across_x": 18.6,
+   "across_z": 13.9,
+   "x": [
+    -8.8,
+    9.8
+   ],
+   "z": [
+    -7.8,
+    6.1
+   ],
+   "r_top": 6.4,
+   "r_bottom": 8.4,
+   "hole": [
+    8.44,
+    5.05
+   ],
+   "hole_middle": [
+    0.01,
+    -0.01
+   ],
+   "membrane_helices_found": 41,
+   "direction_kept": "helix axis",
+   "the_two_directions_apart_deg": 8.8,
+   "helix_middles_from_one_plane_nm": 0.58,
+   "chains": 33,
+   "residues": 8554,
+   "head_across": 12.1,
+   "ring_axis_from_the_membrane_normal_deg": 3.0,
+   "head_middle_x_z": [
+    2.8,
+    -0.1
+   ],
+   "ring_middle_x_z": [
+    1.9,
+    0.5
+   ],
+   "ring_of_c_subunits": 9,
+   "ring_across": 8.1,
+   "synaptophysin_residues": 211,
+   "synaptophysin_heights": [
+    -1.8,
+    6.2
+   ]
+  },
+  "vglut": {
+   "top": 2.9,
+   "bottom": -3.5,
+   "height": 6.4,
+   "across_x": 5.9,
+   "across_z": 4.4,
+   "x": [
+    -2.8,
+    3.0
+   ],
+   "z": [
+    -2.2,
+    2.2
+   ],
+   "r_top": 2.4,
+   "r_bottom": 2.3,
+   "hole": [
+    2.95,
+    1.84
+   ],
+   "hole_middle": [
+    0.0,
+    0.0
+   ],
+   "membrane_helices_found": 6,
+   "direction_kept": "helix axis",
+   "the_two_directions_apart_deg": 15.6,
+   "helix_middles_from_one_plane_nm": 0.29,
+   "against_OPM": {
+    "angle_deg": 9.9,
+    "mid_plane_apart_nm": -0.16,
+    "alpha_carbons_matched": 422
+   },
+   "residues": 422,
+   "ends_of_the_chain_heights": [
+    -1.5,
+    -2.8
+   ]
+  },
+  "ache": {
+   "size": [
+    13.5,
+    7.2,
+    6.2
+   ],
+   "subunits": 2,
+   "residues_each": [
+    530,
+    535
+   ],
+   "donepezil_atoms": 56,
+   "atoms_of_B_within_0.4nm_of_A": 64,
+   "one_subunit": [
+    7.5,
+    7.1,
+    5.1
+   ],
+   "donepezil_from_the_surface_nm": 1.2
+  },
+  "ampa": {
+   "top": 14.8,
+   "bottom": -2.7,
+   "height": 17.5,
+   "across_x": 15.2,
+   "across_z": 10.1,
+   "x": [
+    -7.3,
+    8.0
+   ],
+   "z": [
+    -6.1,
+    4.1
+   ],
+   "r_top": 6.5,
+   "r_bottom": 3.1,
+   "hole": [
+    2.68,
+    2.7
+   ],
+   "hole_middle": [
+    0.0,
+    0.0
+   ],
+   "membrane_helices_found": 12,
+   "direction_kept": "helix axis",
+   "the_two_directions_apart_deg": 9.1,
+   "helix_middles_from_one_plane_nm": 0.51,
+   "against_OPM": {
+    "angle_deg": 0.2,
+    "mid_plane_apart_nm": -0.21,
+    "alpha_carbons_matched": 3116
+   },
+   "subunits": 4,
+   "residues_each": 779,
+   "pore": {
+    "narrowest_to_atom_centres_nm": 0.27,
+    "at_height_nm": 1.1
+   },
+   "blocker_ZK200775_atoms_left_out": 108
+  },
+  "nachr": {
+   "top": 7.9,
+   "bottom": -3.1,
+   "height": 11.0,
+   "across_x": 9.4,
+   "across_z": 8.9,
+   "x": [
+    -4.5,
+    4.9
+   ],
+   "z": [
+    -4.4,
+    4.5
+   ],
+   "r_top": 4.2,
+   "r_bottom": 2.5,
+   "hole": [
+    3.28,
+    3.13
+   ],
+   "hole_middle": [
+    -0.0,
+    -0.0
+   ],
+   "membrane_helices_found": 13,
+   "direction_kept": "helix axis",
+   "the_two_directions_apart_deg": 14.8,
+   "helix_middles_from_one_plane_nm": 0.35,
+   "subunits": [
+    "A",
+    "B",
+    "D",
+    "E",
+    "L"
+   ],
+   "residues": 1702,
+   "acetylcholine_molecules": 2,
+   "acetylcholine_height": 4.8,
+   "pore": {
+    "narrowest_to_atom_centres_nm": 0.4,
+    "at_height_nm": -1.4
+   },
+   "longest_run_of_residues_without_coordinates": {
+    "A": 104,
+    "B": 127,
+    "D": 132,
+    "E": 123,
+    "L": 107
+   },
+   "sugar_atoms": 372
+  },
+  "gabaa": {
+   "top": 8.6,
+   "bottom": -3.9,
+   "height": 12.5,
+   "across_x": 8.1,
+   "across_z": 8.6,
+   "x": [
+    -4.0,
+    4.2
+   ],
+   "z": [
+    -4.8,
+    3.9
+   ],
+   "r_top": 3.7,
+   "r_bottom": 2.7,
+   "hole": [
+    3.34,
+    3.31
+   ],
+   "hole_middle": [
+    -0.0,
+    0.0
+   ],
+   "membrane_helices_found": 14,
+   "direction_kept": "helix axis",
+   "the_two_directions_apart_deg": 2.7,
+   "helix_middles_from_one_plane_nm": 0.6,
+   "against_OPM": {
+    "angle_deg": 3.3,
+    "mid_plane_apart_nm": -0.14,
+    "alpha_carbons_matched": 1687
+   },
+   "subunits": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "residues": 1687,
+   "gaba_molecules": 2,
+   "gaba_height": 5.2,
+   "alprazolam_atoms": 22,
+   "alprazolam_height": 4.8,
+   "alprazolam_touches_chains": [
+    "C",
+    "D"
+   ],
+   "gaba_touches_chains": [
+    "A",
+    "B",
+    "D",
+    "E"
+   ],
+   "PIP2_of_the_entry_height": -2.2,
+   "pore": {
+    "narrowest_to_atom_centres_nm": 0.24,
+    "at_height_nm": -1.5
+   },
+   "sugar_atoms": 372
+  },
+  "m2": {
+   "top": 2.6,
+   "bottom": -3.9,
+   "height": 6.5,
+   "across_x": 4.6,
+   "across_z": 4.9,
+   "x": [
+    -2.9,
+    1.7
+   ],
+   "z": [
+    -2.2,
+    2.7
+   ],
+   "r_top": 1.9,
+   "r_bottom": 2.4,
+   "hole": [
+    1.87,
+    2.2
+   ],
+   "hole_middle": [
+    0.0,
+    -0.0
+   ],
+   "membrane_helices_found": 5,
+   "direction_kept": "helix axis",
+   "the_two_directions_apart_deg": 12.7,
+   "helix_middles_from_one_plane_nm": 0.16,
+   "against_OPM": {
+    "angle_deg": 4.9,
+    "mid_plane_apart_nm": 0.12,
+    "alpha_carbons_matched": 890
+   },
+   "residues": 277,
+   "acetylcholine_atoms": 10,
+   "acetylcholine_height": 0.5
+  },
+  "gprotein": {
+   "size": [
+    8.7,
+    7.1,
+    6.6
+   ],
+   "reaches": [
+    -1.8,
+    -8.9
+   ],
+   "x": [
+    -3.7,
+    5.0
+   ],
+   "z": [
+    -4.1,
+    2.5
+   ],
+   "residues": {
+    "B": 219,
+    "C": 338,
+    "D": 56
+   }
+  },
+  "camkii": {
+   "size": [
+    15.1,
+    15.6,
+    11.5
+   ],
+   "subunits": 12,
+   "residues_each": 436,
+   "hub_ring_across": 10.5,
+   "kinase_domains_out_to": 7.3,
+   "hole_through_the_middle_nm": 2.3
+  },
+  "nt_glutamate": {
+   "ccd": "GLU",
+   "name": "GLUTAMIC ACID",
+   "formula": "C5 H9 N O4",
+   "heavy_atoms": 10,
+   "coordinates": "experimental (the record does not name the entry)",
+   "entry": "",
+   "size_nm": [
+    0.66,
+    0.32,
+    0.16
+   ],
+   "elements": {
+    "C": 5,
+    "N": 1,
+    "O": 4
+   },
+   "cc_single_nm": 0.152,
+   "cc_single_n": 4
+  },
+  "nt_gaba": {
+   "ccd": "ABU",
+   "name": "GAMMA-AMINO-BUTANOIC ACID",
+   "formula": "C4 H9 N O2",
+   "heavy_atoms": 7,
+   "coordinates": "experimental, from PDB entry 1QUR",
+   "entry": "1QUR",
+   "size_nm": [
+    0.51,
+    0.21,
+    0.2
+   ],
+   "elements": {
+    "C": 4,
+    "N": 1,
+    "O": 2
+   },
+   "cc_single_nm": 0.153,
+   "cc_single_n": 3
+  },
+  "nt_glycine": {
+   "ccd": "GLY",
+   "name": "GLYCINE",
+   "formula": "C2 H5 N O2",
+   "heavy_atoms": 5,
+   "coordinates": "experimental (the record does not name the entry)",
+   "entry": "",
+   "size_nm": [
+    0.33,
+    0.2,
+    0.05
+   ],
+   "elements": {
+    "C": 2,
+    "N": 1,
+    "O": 2
+   },
+   "cc_single_nm": 0.152,
+   "cc_single_n": 1
+  },
+  "nt_acetylcholine": {
+   "ccd": "ACH",
+   "name": "ACETYLCHOLINE",
+   "formula": "C7 H16 N O2",
+   "heavy_atoms": 10,
+   "coordinates": "experimental, from PDB entry 2ACE",
+   "entry": "2ACE",
+   "size_nm": [
+    0.7,
+    0.25,
+    0.24
+   ],
+   "elements": {
+    "C": 7,
+    "N": 1,
+    "O": 2
+   },
+   "cc_single_nm": 0.154,
+   "cc_single_n": 2
+  },
+  "nt_dopamine": {
+   "ccd": "LDP",
+   "name": "L-DOPAMINE",
+   "formula": "C8 H11 N O2",
+   "heavy_atoms": 11,
+   "coordinates": "experimental, from PDB entry 5PAH",
+   "entry": "5PAH",
+   "size_nm": [
+    0.66,
+    0.31,
+    0.08
+   ],
+   "elements": {
+    "C": 8,
+    "N": 1,
+    "O": 2
+   },
+   "cc_single_nm": 0.153,
+   "cc_single_n": 5
+  },
+  "nt_noradrenaline": {
+   "ccd": "LNR",
+   "name": "L-NOREPINEPHRINE",
+   "formula": "C8 H11 N O3",
+   "heavy_atoms": 12,
+   "coordinates": "experimental, from PDB entry 3HCD",
+   "entry": "3HCD",
+   "size_nm": [
+    0.77,
+    0.36,
+    0.2
+   ],
+   "elements": {
+    "C": 8,
+    "N": 1,
+    "O": 3
+   },
+   "cc_single_nm": 0.144,
+   "cc_single_n": 5
+  },
+  "nt_serotonin": {
+   "ccd": "SRO",
+   "name": "SEROTONIN",
+   "formula": "C10 H12 N2 O",
+   "heavy_atoms": 13,
+   "coordinates": "experimental (the record does not name the entry)",
+   "entry": "",
+   "size_nm": [
+    0.76,
+    0.44,
+    0.06
+   ],
+   "elements": {
+    "C": 10,
+    "N": 2,
+    "O": 1
+   },
+   "cc_single_nm": 0.142,
+   "cc_single_n": 6
+  }
+ }
+}

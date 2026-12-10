@@ -8,7 +8,7 @@ import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } fro
 const Y = {
   /** metres of the scene per nanometre: 100,000 times life size */
   U: 1e-4,
-  /** the cleft. measured: 22.0 +- 0.5 nm by cryo-electron tomography of mouse cortical synapses (PMC4782104); 20 nm is the usual figure */
+  /** the cleft. measured: median 21.2 nm by electron microscopy of synapses of cultured rat neurons (Glebov et al. 2016, Sci Rep 6:22703; https://pmc.ncbi.nlm.nih.gov/articles/PMC4782104/), and about 26 nm from membrane centre to membrane centre, so about 22 nm face to face, by cryo-electron tomography (Tao et al. 2018, J Neurosci 38:1493); 20 nm is the usual figure */
   CLEFT: 22,
   /** synaptic vesicle. measured: 25-60 nm in mammalian central synapses, most near 40 (same review) */
   VESICLE: 40,
@@ -108,6 +108,7 @@ function synapse() {
     `Scale: ${Math.round(U * 1e9).toLocaleString()} times life size in every direction. The terminal is ${Y.BOUTON / 1000} µm across, the cleft ${Y.CLEFT} nm, a vesicle ${Y.VESICLE} nm. Move in to the cleft to see the receptors.`,
     'One departure from scale, marked on the part: the transmitter molecules are drawn about three times too large.',
     'Simplified: the membranes have no thickness (in life about 5 nm); the proteins are plain pegs; the cytoskeleton and the scaffolding of the active zone are left out.',
+    'The real ones: the channels, receptors, transporters and the fusion machinery drawn here as plain shapes are shown from their real atomic structures, at one scale, in the scene "Molecules of the synapse".',
   ];
   return { parts, facts };
 }

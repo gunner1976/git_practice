@@ -161285,6 +161285,7 @@
   "nitrogen": "micro-nitrogen.glb",
   "metabolism": "micro-metabolism.glb",
   "cortex": "micro-cortex.glb",
-  "fat": "micro-fat.glb"
+  "fat": "micro-fat.glb",
+  "synapsemol": "micro-synapsemol.glb"
  }
 }
