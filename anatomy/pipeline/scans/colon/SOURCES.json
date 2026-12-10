@@ -1,0 +1,132 @@
+{
+ "about": "The data set behind web/public/assets/micro-crypts.glb (scene 'crypts', web/src/micro/crypts.ts): where it comes from, its licence as stated on its own record, what was done to it, and what is doubtful. build.py's docstring says the same in prose; measurements.json holds every number.",
+ "read_on": "2026-12-10",
+ "data_set": {
+  "scene": "crypts",
+  "file": "micro-crypts.glb",
+  "unit": "micrometres; origin at the centre of a block of 1201 x 2715 x 1201 um; Y points to the lumen (the normal of the mucosa); scene X, Y, Z are the vectors EX, UP, EZ of build.py in the data's x, y, z (a rotation, no mirroring). Mucosa and submucosa are drawn only in the half with Z < 0; crypt tubes whose centre lies in Z > 0 are whole; sheet, vessels and muscle are whole",
+  "name": "Zoom (VOI-07) at 1.444um of the colon of donor LADAF-2021-17, scanned at ESRF on beamline BM05. (data set 1.444um_VOI-07, sample LADAF-2021-17_colon, of the Human Organ Atlas)",
+  "collection": "Human Organ Atlas (HiP-CT, European Synchrotron Radiation Facility and University College London)",
+  "doi": "10.15151/ESRF-DC-2222689464",
+  "version": "1",
+  "published": "2025 (DataCite: issued 2025, registered 2025-07-21)",
+  "urls": {
+   "atlas": "https://human-organ-atlas.esrf.fr",
+   "doi": "https://doi.org/10.15151/ESRF-DC-2222689464 (the record's url is https://doi.esrf.fr/10.15151/ESRF-DC-2222689464)",
+   "doi_record_that_was_read": "https://api.datacite.org/dois/10.15151/ESRF-DC-2222689464",
+   "bucket": "gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2021-17/colon/1.444um_VOI-07_bm05/",
+   "blocks_over_https": "https://storage.googleapis.com/ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2021-17/colon/1.444um_VOI-07_bm05/s1/<i>/<j>/<k>",
+   "site_bundle_that_holds_the_help_page_and_the_records": "https://human-organ-atlas.esrf.fr/assets/index-Djppyrvt.js (the name changes with each release of the site; fetch.sh reads it from the home page)"
+  },
+  "licence": {
+   "name": "CC BY 4.0",
+   "on_the_data_sets_own_record": "The DataCite record of this DOI has rightsList: \"Creative Commons Attribution 4.0 International\", rightsUri https://creativecommons.org/licenses/by/4.0/legalcode, rightsIdentifier \"cc-by-4.0\" (SPDX); title \"Zoom (VOI-07) at 1.444um of the colon of donor LADAF-2021-17, scanned at ESRF on beamline BM05.\"; publisher European Synchrotron Radiation Facility; subjects HiP-CT, Human Organ Atlas, colon, BM05, MD-1389.",
+   "sentence": "The data are made available under the Creative Commons Attribution CC BY 4.0 license. This means the datasets are accessible by all for re-use as long as the DOI is cited when the data is used.",
+   "stated_at": "the atlas's help page, https://human-organ-atlas.esrf.fr/help, under \"Under what license is data made available?\" (read in the site's JavaScript bundle, which holds the page's text; there the words \"Creative Commons Attribution CC BY 4.0 license\" are a link to https://creativecommons.org/licenses/by/4.0)",
+   "second_sentence": "These datasets are made freely available under the [licence name, a link] licence. Publications using these datasets are required to cite [the data set's DOI] ...",
+   "second_stated_at": "the data set page of the same site (same bundle); read only as far as shown, the licence name and the DOI being filled in by the page's code"
+  },
+  "citation_asked_for": "Help page, \"How should I cite Human Organ Atlas data?\": \"Every dataset you use must be cited with its DOI as a full bibliographic reference in your paper's reference list.\" Its example cites Walsh et al. 2021 for the method and the data set's DOI for the data; the site also asks for the Human Organ Atlas paper.",
+  "citations": [
+   "Human Organ Atlas Collaboration, Bellier, A., Bay, B., Walsh, C., Jonigk, D., Stansby, D., Boller, E., Gaisne, G., Dejea I Velardo, H., Purzycka, J., Brunet, J., Ackermann, M., Palombi, O., Tafforeau, P., Lee, P., Chaffanjon, P., Shipley, R., Walker-Samuel, S., Urban, T., Wagner, W. (2025). Zoom (VOI-07) at 1.444um of the colon of donor LADAF-2021-17, scanned at ESRF on beamline BM05. (Version 1) [Data set]. European Synchrotron Radiation Facility. https://doi.org/10.15151/ESRF-DC-2222689464",
+   "Walsh et al. (2021). Imaging intact human organs with local resolution of cellular structures using hierarchical phase-contrast tomography. Nature Methods 18:1532. https://doi.org/10.1038/s41592-021-01317-x",
+   "Walsh, Brunet, Stansby et al. (2026). The Human Organ Atlas. Science Advances 12(11). https://doi.org/10.1126/sciadv.adz2240 (title, journal and first authors from Crossref; the paper itself was not read)"
+  ],
+  "species": "Homo sapiens",
+  "tissue": "colon wall (record: organ name \"colon\"; which part of the colon is not recorded). The scan is a cylinder 5.5 mm across and 6.4 mm long through the wall: serosa and muscle coat on one side, the folded mucosa and the slit of the lumen on the other. The block lies where one fold's mucosa faces the lumen over a clear run of layers.",
+  "donor": {
+   "id": "LADAF-2021-17",
+   "age_years": 63,
+   "sex": "male",
+   "height_cm": 178,
+   "weight_kg": 60,
+   "medical_information_in_the_record": "Died from pancreatic cancer | stomach hypertrophy noticed during autopsy, stomach liquid into the lungs",
+   "healthy_or_diseased": "The record lists no disease of the colon. The mucosal surface is ragged with loose debris, read here as loss of surface epithelium after death; that reading was not confirmed by anyone."
+  },
+  "preparation": "NOT RECORDED for this scan: its record has only \"scan temperature: room temperature\" (the same for all five colon data sets of this donor). The records of the same donor's brain, heart, kidney and spleen say \"formalin fixed, progressive transfer to ethanol 70%. Vacuum degassing at each transfer to new ethanol bath, mounted with agar crushed gel at 70% ethanol\", which is the method of Walsh et al. 2021. That the colon was prepared the same way is an assumption. Shrinkage is not recorded.",
+  "method": "hierarchical phase-contrast tomography (HiP-CT), ESRF beamline BM05, 72 keV, 6000 projections over 360 degrees, half-acquisition, LuAG:Ce 50 um scintillator, sample to detector 300 mm (record's unit not given), PCO edge 4.2 CLHS, investigation MD-1389, scanned 2024-01-19",
+  "voxel_size": "1.444 um isotropic (attributes.json of the N5: \"resolution\":[1.444,1.444,1.444], \"units\":[\"um\",\"um\",\"um\"]; the record gives the pixel size as 1.444). Level s1, which is what was read, has voxels of 2.888 um; masks and meshes are on a grid of 5.776 um.",
+  "resolution_really_reached": "Not published for this scan. Walsh et al. 2021 measured, by Fourier shell correlation in a lung, 10.4 um for voxels of 2.5 um (quoted as in the testis scene; not re-read here).",
+  "volume": "3820 x 3820 x 4450 voxels, uint16, N5 with blosc/zstd blocks of 128 voxels, 5 pyramid levels",
+  "labels": "None. A grey-level volume; everything is found by the rules in build.py.",
+  "fetched": "one cube of level s1: voxels x 375..1366, y 436..1024, z 667..1692 = 405 blocks, 1.24 GB. To choose it: the whole 1/16 level, sections of the 1/4 level, two other s1 cubes and two full-resolution patches of this data set, and the 1/16 level of the other 1.444 um colon data set (VOI-01, doi 10.15151/ESRF-DC-2222688450: fat and vessels outside the wall, no mucosa; not used).",
+  "what_separates": {
+   "lumen_fluid": "Yes: dark and without texture.",
+   "crypts": "Yes, as dark tubes inside a thin bright ring; a band-pass finds most (126 pieces in the block). On a level through the mucosa a 2D filter finds nearly every one (101 in 1.19 mm2). Many hold a bright crescent or plug. Whether the dark tube is lumen alone or lumen plus what is left of the lining cannot be told.",
+   "crypt_mouths_on_the_surface": "Poorly: the surface is ragged; pits only.",
+   "muscularis_mucosae": "A thin smooth sheet (median 50 um) between the crypt bases and the coarse collagen is found by texture under 89 % of the block and is named for its position. No muscle cell is resolved; the crypt bases stand a median 155 um above it and 114 um of finer tissue lie between it and the coarse collagen, so the true muscle layer may be thicker, thinner or elsewhere in that zone.",
+   "submucosa": "Yes, by its coarse bright collagen.",
+   "vessels": "The larger ones, as smooth pieces with a dark lumen (lumen and wall together, partial); 14 of 20 smooth pieces kept.",
+   "muscle_coat": "The smooth tissue at the bottom of the block; boundary coarse; reached under 46 % of the block and not passed through. Called circular by position only.",
+   "not_separated": "cells of any kind, lamina propria against epithelium, capillaries, lymphatics, nerve plexuses, lymphoid follicles"
+  },
+  "what_was_done": "See build.py's docstring, steps 1 to 8 (window to 8 bits, trilinear resampling into a block turned square to the mucosa, texture, binning to 5.776 um, fluid, levels of the layers by texture steps, crypts by band-pass and vertical runs, counting on three levels, vessels, marching cubes, weld, Taubin smoothing, thinning).",
+  "meshes": {
+   "mucosa": {
+    "triangles": 46000,
+    "triangles_before_thinning": 497278,
+    "how": "tissue (not fluid) from the level of the smooth sheet up to the surface (the lowest fluid in each column), with the crypt tubes and the sheet taken out, in the half of the block with Z < 0; loose pieces dropped"
+   },
+   "crypts": {
+    "triangles": 40000,
+    "triangles_before_thinning": 312442,
+    "how": "the crypt tubes (dark cores) whose centre of mass lies in the half with Z > 0, whole"
+   },
+   "band": {
+    "triangles": 9000,
+    "triangles_before_thinning": 265232,
+    "how": "the thin smooth sheet over the coarse collagen; whole block"
+   },
+   "submucosa": {
+    "triangles": 22000,
+    "triangles_before_thinning": 756038,
+    "how": "from the level of the smooth sheet down to the muscle (or the bottom of the block), sheet and vessels taken out, in the half with Z < 0"
+   },
+   "vessels": {
+    "triangles": 20000,
+    "triangles_before_thinning": 530652,
+    "how": "smooth pieces inside the submucosa that hold a dark lumen (lumen and wall together), whole block"
+   },
+   "muscle": {
+    "triangles": 6000,
+    "triangles_before_thinning": 166468,
+    "how": "smooth tissue under the submucosa, to the bottom of the block; whole block"
+   }
+  },
+  "triangles_total": 143000,
+  "memory": "every process capped at 3 GB by lowmem.py; peak resident memory: build 1.96 GB from an empty cache (1.6 GB with the block cached), preview 0.59 GB, the looks at the data under 1.7 GB"
+ },
+ "reference_figures": [
+  {
+   "what": "human colon crypt depth 433 um, crypt diameter 74 um; colon diameter 4-5 cm, length 150 cm",
+   "source": "Dutton JS, Hinman SS, Kim R, Wang Y, Allbritton NL (2018, online 24 Dec 2018; vol. 37). Primary cell-derived intestinal models: recapitulating physiology. Trends in Biotechnology. Table 1.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6571163/",
+   "opened": "yes: the table and the title were read on the PMC page"
+  },
+  {
+   "what": "\"The entire colon is 150 cm long (about 5 feet) and has about 10 million crypts in its mucosal layer.\"",
+   "source": "Nguyen H, Loustaunau C, Facista A, et al. (2010). Deficient Pms2, ERCC1, Ku86, CcOI in field defects during progression to colon cancer. J Vis Exp (41):1931.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3149991/",
+   "opened": "yes (Europe PMC full text)"
+  },
+  {
+   "what": "about 100 crypts per mm2",
+   "source": "NOT FOUND in a source that could be opened; the scene does not quote it. It sets the measured 85 per mm2 beside 42 to 53 per mm2, which is 10 million crypts over a smooth tube 150 cm long and 4 to 5 cm wide (our arithmetic from the two sources above)."
+  },
+  {
+   "what": "cell sizes, capillary, lymphoid nodule 0.5-2 mm",
+   "source": "as stated with their sources in web/src/micro/colon.ts; not re-opened here"
+  }
+ ],
+ "doubts": [
+  "What the dark tube of a crypt is (lumen alone, or lumen with a degraded lining) is unknown; its width (38 um) is therefore not comparable with the textbook 74 um.",
+  "The 'muscularis mucosae' is a smooth sheet named by position; see what_separates.",
+  "The 'circular muscle' is named by position; fibre direction not measured; its upper boundary is coarse.",
+  "Crypt density depends on the level's area: 84.7 per mm2 with the level smoothed over 92 um, 86.9 per mm2 of flat block face, 80.4 if every bump of the level is counted. Detection was looked at, not corrected: a few discs are missed and a few centres lie between discs.",
+  "Crypt depth 338 um is from the surface (smoothed lowest fluid) to the lowest point of the found dark tube of 79 single crypts; a worn surface and tubes lost near their base both shorten it.",
+  "The mucosa in this block is folded and tilted (median surface tilt 25 degrees after levelling); thicknesses are corrected by the local tilt of smoothed levels only.",
+  "The surface that is drawn is a height map of the lowest fluid, capped 35 um above its smoothed level: it is not a faithful surface where tissue overhangs or loose pieces lie on it.",
+  "Preparation assumed, not recorded; which part of the colon is not recorded; one block of one donor aged 63 with cancer.",
+  "The reading of the ragged surface as post-mortem loss of epithelium is ours."
+ ]
+}

@@ -41,7 +41,7 @@ camera.position.set(0.0, 1.05, 2.6);
 // Render on demand. The picture only changes when the camera moves, a control is used or something finishes
 // loading, so frames are drawn while such a change is in flight (plus a slow heartbeat as a safety net) instead
 // of sixty times a second for a still image. `view.always` restores continuous rendering (tests, debugging).
-const view = { always: false, owed: 12 };
+const view = { always: false, owed: 12, /** pictures drawn so far: for measuring */ drawn: 0 };
 function invalidate(frames = 4) { view.owed = Math.max(view.owed, frames); }
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 0.95, 0);
@@ -1330,6 +1330,19 @@ document.addEventListener('visibilitychange', () => invalidate(8));
 
 // Resolution governor for high-density screens (phones, retina laptops): if frames take too long while the view
 // is moving, step the pixel ratio down towards 1; step it back up if there is clear headroom.
+// While a motion plays, a steady picture matters more than its finish. If frames come slower than about 22 a second,
+// the costliest finishing passes are left off one step at a time (ambient occlusion; then anti-aliasing and bloom; then
+// the subsurface pass; all at once if frames take longer than a ninth of a second), and are all back for the still picture the moment it is paused or left.
+const lite = { level: 0, ms: 20, n: 0, last: 0 };
+function setLite(level: number) {
+  if (level === lite.level) return;
+  lite.level = level; lite.n = 0; lite.ms = 20;
+  const on = (id: string) => $<HTMLInputElement>(id).checked;
+  gtao.enabled = on('opt-ao') && level < 1;
+  smaa.enabled = level < 2; bloom.enabled = on('opt-bloom') && level < 2;
+  const sss = on('opt-sss') && level < 3; sssPass.enabledSSS = sss; sssUniforms.uSSS.value = sss ? 1 : 0;
+  invalidate(3);
+}
 const prMax = renderer.getPixelRatio();
 let pr = prMax, frameMs = 25, samples = 0, lastChange = 0, lastFrame = 0, lastBeat = 0, lastActive = false;
 function setPixelRatio(next: number, now: number) {
@@ -1338,7 +1351,11 @@ function setPixelRatio(next: number, now: number) {
 }
 renderer.setAnimationLoop((t: number) => {
   stepFlight(performance.now());
-  if (motion.tick(t)) invalidate(2);                   // a motion that is playing asks for the next frame; paused or left, it asks for none
+  if (motion.tick(t)) {                                // a motion that is playing asks for the next frame; paused or left, it asks for none
+    invalidate(2);
+    if (lite.last) { lite.ms += (Math.min(t - lite.last, 500) - lite.ms) * 0.2; if (++lite.n > 4 && lite.ms > 45 && lite.level < 3) setLite(lite.ms > 110 ? 3 : lite.level + 1); }
+    lite.last = t;
+  } else if (lite.level || lite.last) { lite.last = 0; setLite(0); }
   controls.update();                                   // damping keeps firing 'change' while the camera coasts
   const active = view.always || view.owed > 0;         // drawn because something is changing, not as a heartbeat
   if (!active && t - lastBeat < 500) return;
@@ -1350,7 +1367,7 @@ renderer.setAnimationLoop((t: number) => {
   // (further back the higher an arm is raised: the armpit is where the warp is hardest on the skin)
   // At rest too, a little: the skin is a fitted surface, and a tooth or the tip of a cartilage may stand a few millimetres proud of it.
   poseUniforms.uSink.value = !capPass.bodyGate || section.on ? 0 : poseUniforms.uPosed.value > 0.5 ? 0.012 + 0.033 * (rig?.armsRaised ?? 0) : 0.012;
-  composer.render();
+  composer.render(); view.drawn++;
   updateCallout();
   updateLabels();
   // Two frames in a row drawn for a change give a real frame time, however long it is (a slow device may need
@@ -1367,7 +1384,7 @@ renderer.setAnimationLoop((t: number) => {
 });
 
 // debugging hooks
-(window as any).anatomy = { THREE, scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate, body, get rig() { return rig; }, poseChanged, seamTest: (limit?: number) => (rig && systems.get('integumentary') ? seamTest(rig, systems.get('integumentary')!.meshes, limit) : null),
+(window as any).anatomy = { THREE, scene, camera, controls, renderer, composer, outline, smaa, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate, body, get rig() { return rig; }, poseChanged, seamTest: (limit?: number) => (rig && systems.get('integumentary') ? seamTest(rig, systems.get('integumentary')!.meshes, limit) : null),
   // the study tool
   setSex, get sex() { return sex; }, need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, openMicro, setLabels, get labels() { return labs; }, get idle() { return !loading.size && !flight; },
   // motion: drive the player from a test or the console

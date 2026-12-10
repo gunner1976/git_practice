@@ -204,7 +204,7 @@ export function phaseAt(m: Motion, t: number): number { let k = 0; for (let i = 
 /** the sentence that states the time scale */
 export function timeScale(m: Motion): string {
   const n = (v: number) => (v >= 100 ? Math.round(v).toLocaleString('en-GB') : v >= 10 ? v.toFixed(0) : String(+v.toPrecision(2)));
-  const life = m.seconds >= 3600 * 48 ? `${n(m.seconds / 86400)} days` : m.seconds >= 7200 ? `${n(m.seconds / 3600)} hours` : m.seconds >= 120 ? `${n(m.seconds / 60)} minutes` : m.seconds >= 1 ? `${n(m.seconds)} s` : m.seconds >= 1e-3 ? `${n(m.seconds * 1e3)} ms` : `${n(m.seconds * 1e6)} µs`;
+  const life = m.seconds >= 3600 * 48 ? `${n(m.seconds / 86400)} days` : m.seconds >= 7200 ? `${n(m.seconds / 3600)} hours` : m.seconds >= 120 ? `${n(m.seconds / 60)} minutes` : m.seconds >= 0.1 ? `${n(m.seconds)} s` : m.seconds >= 1e-3 ? `${n(m.seconds * 1e3)} ms` : `${n(m.seconds * 1e6)} µs`;
   const f = m.shown / m.seconds, rate = Math.abs(f - 1) < 0.02 ? 'at its real speed' : f > 1 ? `slowed ${n(f)} times` : `speeded up ${n(1 / f)} times`;
   return `${m.span ?? (m.loop ? 'One cycle' : 'The sequence')}: ${m.uneven ? 'about ' : ''}${life} in life, shown in ${n(m.shown)} s${m.uneven ? '' : ` (${rate})`}.${m.scale ? ` ${m.scale}` : ''}`;
 }

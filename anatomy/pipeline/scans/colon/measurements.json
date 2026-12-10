@@ -1,0 +1,419 @@
+{
+ "columns_without_lumen_above": 0.05549648668639053,
+ "debris_dropped_voxels": 18,
+ "smooth_pieces_in_the_submucosa": {
+  "of_2500_voxels_or_more": 20,
+  "kept_as_vessels_for_their_dark_lumen": 14
+ },
+ "mucosa_thickness_surface_to_sheet_um": {
+  "n": 31936,
+  "mean": 504.5,
+  "p5": 429.9,
+  "p25": 462.8,
+  "p50": 496.5,
+  "p75": 533.4,
+  "p95": 623.8
+ },
+ "sheet_share_of_columns": 0.892,
+ "sheet_thickness_um_where_found": {
+  "n": 30213,
+  "mean": 50.5,
+  "p5": 16.7,
+  "p25": 33.8,
+  "p50": 50.3,
+  "p75": 69.0,
+  "p95": 79.8
+ },
+ "sheet_to_coarse_collagen_um": {
+  "n": 31936,
+  "mean": 125.3,
+  "p5": 60.6,
+  "p25": 82.4,
+  "p50": 113.5,
+  "p75": 155.2,
+  "p95": 230.0
+ },
+ "muscle_reached_share_of_columns": 0.457,
+ "submucosa_thickness_um_where_the_muscle_is_reached": {
+  "n": 17553,
+  "mean": 1251.7,
+  "p5": 858.2,
+  "p25": 1115.4,
+  "p50": 1279.0,
+  "p75": 1456.9,
+  "p95": 1514.6
+ },
+ "submucosa_thickness_um_at_least_where_it_is_not": {
+  "n": 16303,
+  "mean": 1628.2,
+  "p5": 1360.9,
+  "p25": 1560.6,
+  "p50": 1652.7,
+  "p75": 1708.2,
+  "p95": 1821.8
+ },
+ "muscle_thickness_in_the_block_um": {
+  "n": 17553,
+  "mean": 231.7,
+  "p5": 39.7,
+  "p25": 163.9,
+  "p50": 241.3,
+  "p75": 264.8,
+  "p95": 518.0
+ },
+ "surface_to_collagen_um": {
+  "n": 31936,
+  "mean": 629.8,
+  "p5": 530.6,
+  "p25": 575.8,
+  "p50": 628.4,
+  "p75": 674.1,
+  "p95": 767.2
+ },
+ "surface_to_muscle_um": {
+  "n": 16272,
+  "mean": 1829.7,
+  "p5": 1228.1,
+  "p25": 1633.0,
+  "p50": 1863.3,
+  "p75": 2103.8,
+  "p95": 2255.4
+ },
+ "surface_tilt_deg": {
+  "n": 31936,
+  "mean": 28.8,
+  "p5": 6.8,
+  "p25": 14.6,
+  "p50": 24.5,
+  "p75": 41.0,
+  "p95": 62.7
+ },
+ "levels": {
+  "0.35": {
+   "minima": 124,
+   "crypts": 99,
+   "area_mm2": 1.1868,
+   "per_mm2": 83.4,
+   "per_mm2_of_the_block_face": 85.1,
+   "per_mm2_if_every_bump_of_the_level_counts": 80.6,
+   "nearest_neighbour_um": {
+    "n": 99,
+    "mean": 90.8,
+    "p5": 69.4,
+    "p25": 82.4,
+    "p50": 90.4,
+    "p75": 98.7,
+    "p95": 119.2
+   },
+   "diameter_um": {
+    "n": 79,
+    "mean": 35.0,
+    "p5": 22.2,
+    "p25": 28.2,
+    "p50": 34.4,
+    "p75": 38.2,
+    "p95": 50.5
+   },
+   "rim_peak_diameter_um": {
+    "n": 79,
+    "mean": 88.6,
+    "p5": 45.6,
+    "p25": 60.6,
+    "p50": 98.2,
+    "p75": 115.5,
+    "p95": 132.8
+   },
+   "minima_that_pass_the_disc_test": 83,
+   "minima_inside_a_kept_tube": 95,
+   "in_tube_and_disc": 71,
+   "densest_half_mm_square_per_mm2": 81.0,
+   "median_half_mm_square_per_mm2": 73.4
+  },
+  "0.50": {
+   "minima": 133,
+   "crypts": 101,
+   "area_mm2": 1.1923,
+   "per_mm2": 84.7,
+   "per_mm2_of_the_block_face": 86.9,
+   "per_mm2_if_every_bump_of_the_level_counts": 80.4,
+   "nearest_neighbour_um": {
+    "n": 101,
+    "mean": 92.5,
+    "p5": 71.4,
+    "p25": 85.5,
+    "p50": 93.0,
+    "p75": 99.3,
+    "p95": 112.3
+   },
+   "diameter_um": {
+    "n": 83,
+    "mean": 38.6,
+    "p5": 26.5,
+    "p25": 33.6,
+    "p50": 38.4,
+    "p75": 43.7,
+    "p95": 51.8
+   },
+   "rim_peak_diameter_um": {
+    "n": 83,
+    "mean": 98.3,
+    "p5": 52.6,
+    "p25": 80.9,
+    "p50": 104.0,
+    "p75": 121.3,
+    "p95": 132.8
+   },
+   "minima_that_pass_the_disc_test": 87,
+   "minima_inside_a_kept_tube": 114,
+   "in_tube_and_disc": 83,
+   "densest_half_mm_square_per_mm2": 72.8,
+   "median_half_mm_square_per_mm2": 69.0
+  },
+  "0.65": {
+   "minima": 123,
+   "crypts": 98,
+   "area_mm2": 1.2003,
+   "per_mm2": 81.6,
+   "per_mm2_of_the_block_face": 84.3,
+   "per_mm2_if_every_bump_of_the_level_counts": 75.8,
+   "nearest_neighbour_um": {
+    "n": 98,
+    "mean": 96.2,
+    "p5": 73.0,
+    "p25": 86.7,
+    "p50": 97.9,
+    "p75": 106.1,
+    "p95": 116.0
+   },
+   "diameter_um": {
+    "n": 74,
+    "mean": 36.6,
+    "p5": 25.6,
+    "p25": 30.5,
+    "p50": 35.2,
+    "p75": 39.5,
+    "p95": 56.8
+   },
+   "rim_peak_diameter_um": {
+    "n": 74,
+    "mean": 90.5,
+    "p5": 46.2,
+    "p25": 63.5,
+    "p50": 92.4,
+    "p75": 115.5,
+    "p95": 132.8
+   },
+   "minima_that_pass_the_disc_test": 78,
+   "minima_inside_a_kept_tube": 105,
+   "in_tube_and_disc": 74,
+   "densest_half_mm_square_per_mm2": 79.7,
+   "median_half_mm_square_per_mm2": 79.6
+  }
+ },
+ "crypts_per_mm2": 84.7,
+ "crypt_mean_radial_profile_grey": [
+  66.3,
+  67.3,
+  68.7,
+  70.3,
+  72.6,
+  76.6,
+  82.0,
+  87.3,
+  91.2,
+  93.4,
+  94.3,
+  94.4,
+  94.6,
+  95.3,
+  96.5,
+  97.6,
+  98.0,
+  97.9,
+  97.8,
+  97.6,
+  97.5,
+  97.7,
+  98.1,
+  98.2,
+  98.0,
+  97.8
+ ],
+ "crypt_components": {
+  "all": 126,
+  "with_one_centre_and_clear_of_the_sides": 79,
+  "with_several_centres": 6,
+  "with_none": 21
+ },
+ "single_crypt_core_length_um": {
+  "n": 79,
+  "mean": 305.7,
+  "p5": 162.5,
+  "p25": 255.1,
+  "p50": 297.2,
+  "p75": 354.6,
+  "p95": 424.8
+ },
+ "single_crypt_tube_width_in_the_mesh_um": {
+  "n": 79,
+  "mean": 50.5,
+  "p5": 36.9,
+  "p25": 45.9,
+  "p50": 51.0,
+  "p75": 54.6,
+  "p95": 62.7
+ },
+ "single_crypt_core_length_over_mucosa_thickness": {
+  "n": 79,
+  "mean": 61.6,
+  "p5": 30.2,
+  "p25": 50.6,
+  "p50": 60.6,
+  "p75": 72.4,
+  "p95": 90.4
+ },
+ "single_crypt_lean_from_the_surface_normal_deg": {
+  "n": 79,
+  "mean": 27.9,
+  "p5": 4.4,
+  "p25": 11.8,
+  "p50": 21.3,
+  "p75": 39.8,
+  "p95": 64.7
+ },
+ "single_crypt_base_depth_under_the_surface_um": {
+  "n": 79,
+  "mean": 350.4,
+  "p5": 285.0,
+  "p25": 316.8,
+  "p50": 337.6,
+  "p75": 368.5,
+  "p95": 462.8
+ },
+ "single_crypt_base_to_sheet_um": {
+  "n": 79,
+  "mean": 154.4,
+  "p5": 66.8,
+  "p25": 127.7,
+  "p50": 154.8,
+  "p75": 181.4,
+  "p95": 238.8
+ },
+ "single_crypt_gap_between_core_top_and_surface_um": {
+  "n": 79,
+  "mean": 88.9,
+  "p5": -13.0,
+  "p25": 10.3,
+  "p50": 83.8,
+  "p75": 136.7,
+  "p95": 234.9
+ },
+ "crypt_cores_share_of_the_mucosa_volume": 0.099,
+ "volumes_mm3": {
+  "mucosa_zone": 0.7871,
+  "band": 0.0729,
+  "submucosa": 2.4819,
+  "muscle": 0.1602,
+  "vessels": 0.134,
+  "crypt_cores": 0.0782,
+  "lumen_fluid": 0.2122
+ },
+ "grey": {
+  "lumen_fluid": {
+   "value": 84.1,
+   "texture": 8.2
+  },
+  "crypt_cores": {
+   "value": 82.8,
+   "texture": 13.9
+  },
+  "mucosa_between_crypts": {
+   "value": 98.3,
+   "texture": 18.8
+  },
+  "band": {
+   "value": 92.0,
+   "texture": 14.5
+  },
+  "submucosa_without_vessels": {
+   "value": 107.4,
+   "texture": 23.1
+  },
+  "vessels": {
+   "value": 96.0,
+   "texture": 13.1
+  },
+  "muscle": {
+   "value": 109.5,
+   "texture": 18.3
+  }
+ },
+ "vessels": {
+  "pieces": 13,
+  "widest_um": [
+   158.0,
+   139.0,
+   98.0,
+   92.0,
+   80.0,
+   77.0,
+   74.0,
+   71.0
+  ]
+ },
+ "crypt_tubes_drawn_whole_in_front": {
+  "pieces": 64,
+  "level_centres_in_them": 61
+ },
+ "meshes": {
+  "mucosa": {
+   "triangles": 46000,
+   "triangles_before_thinning": 497278,
+   "area_mm2": 6.294,
+   "volume_mm3": 0.3307,
+   "how": "tissue (not fluid) from the level of the smooth sheet up to the surface (the lowest fluid in each column), with the crypt tubes and the sheet taken out, in the half of the block with Z < 0; loose pieces dropped"
+  },
+  "crypts": {
+   "triangles": 40000,
+   "triangles_before_thinning": 312442,
+   "area_mm2": 3.617,
+   "volume_mm3": 0.0456,
+   "how": "the crypt tubes (dark cores) whose centre of mass lies in the half with Z > 0, whole"
+  },
+  "band": {
+   "triangles": 9000,
+   "triangles_before_thinning": 265232,
+   "area_mm2": 3.25,
+   "volume_mm3": 0.0729,
+   "how": "the thin smooth sheet over the coarse collagen; whole block"
+  },
+  "submucosa": {
+   "triangles": 22000,
+   "triangles_before_thinning": 756038,
+   "area_mm2": 10.472,
+   "volume_mm3": 1.1718,
+   "how": "from the level of the smooth sheet down to the muscle (or the bottom of the block), sheet and vessels taken out, in the half with Z < 0"
+  },
+  "vessels": {
+   "triangles": 20000,
+   "triangles_before_thinning": 530652,
+   "area_mm2": 5.599,
+   "volume_mm3": 0.134,
+   "how": "smooth pieces inside the submucosa that hold a dark lumen (lumen and wall together), whole block"
+  },
+  "muscle": {
+   "triangles": 6000,
+   "triangles_before_thinning": 166468,
+   "area_mm2": 2.241,
+   "volume_mm3": 0.1602,
+   "how": "smooth tissue under the submucosa, to the bottom of the block; whole block"
+  }
+ },
+ "triangles_total": 143000,
+ "block_um": [
+  1201.4,
+  2714.7,
+  1201.4
+ ],
+ "peak_memory_mb": 1599
+}

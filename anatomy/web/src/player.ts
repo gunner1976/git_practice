@@ -468,7 +468,9 @@ export class PlayerUi {
     g.font = '10px system-ui, sans-serif'; g.lineWidth = 1;
     g.strokeStyle = '#3a4049'; g.strokeRect(b.x + 0.5, b.y + 0.5, b.w, b.h);
     g.fillStyle = '#9aa0a8'; g.textAlign = 'right'; g.textBaseline = 'middle';
-    g.fillText(String(tr.y.max), b.x - 4, b.y + 4); g.fillText(String(tr.y.min), b.x - 4, b.y + b.h - 4);
+    const clear = (v: number) => !(tr.marks ?? []).some((mk) => Math.abs(Y(mk.y) - Y(v)) < 13);      // (a level with a dashed line has its own number)
+    if (clear(tr.y.max)) g.fillText(String(tr.y.max), b.x - 4, b.y + 4);
+    if (clear(tr.y.min)) g.fillText(String(tr.y.min), b.x - 4, b.y + b.h - 4);
     g.textBaseline = 'top'; g.textAlign = 'left'; g.fillText(String(tr.x.min), b.x, b.y + b.h + 3);
     g.textAlign = 'right'; g.fillText(`${tr.x.max} ${tr.x.unit}`, b.x + b.w, b.y + b.h + 3);
     for (const mk of tr.marks ?? []) {

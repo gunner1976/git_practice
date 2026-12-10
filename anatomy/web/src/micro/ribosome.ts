@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { merge, type MicroPart, type MicroScene } from './kit.ts';
+import { merge, type MicroPart, type MicroScene, type Key, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * The ribosome and translation, from real atomic structures in the Protein Data Bank (CC0): a human 80S ribosome with
@@ -131,8 +131,81 @@ function ribosome(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * One round of elongation, as motion. The shapes are the measured ones of this scene; the motion is a diagram. The
+ * structure is one snapshot, with tRNAs in all three sites: here each tRNA is carried, as a rigid body, from the place it
+ * was found in to the place its neighbour was found in. No structure of the states in between is shown (they exist:
+ * hybrid states, the ratcheting of the small subunit, the factors), so it is labelled 'schematic'.
+ */
+const E = {
+  /** how fast a ribosome adds amino acids, per second. measured: 5.6 in mouse embryonic stem cells, by following ribosomes after initiation was blocked (Ingolia, Lareau and Weissman 2011, Cell 147:789; https://pmc.ncbi.nlm.nih.gov/articles/PMC3225288/); 3.1 to 4.9 codons a second on single mRNAs in a human cell line, U2OS (Yan, Hoek, Vale and Tanenbaum 2016, Cell 165:976; https://pmc.ncbi.nlm.nih.gov/articles/PMC4889334/) */
+  RATE: 5.6, RATE_HUMAN: [3.1, 4.9] as [number, number],
+  /** one codon along the mRNA, nm: how far the mRNA is moved in translocation. measured: 1.67 nm between the middles of the two codons in the structure (CGU in the P site, AUC in the A site), and 1.41 to 1.74 nm from one phosphorus atom to the one three nucleotides on (our measurement of the coordinates of PDB 9SPI, chain Mr; https://www.rcsb.org/structure/9SPI). The mRNA is bent between the two codons, so their anticodons are further apart than that */
+  CODON_STEP: 1.67,
+  /** where an arriving tRNA is drawn coming from, and a leaving one going to, nm from its site: drawing choices */
+  IN_DRAWN: [3, -9, 14] as Vec3, OUT_DRAWN: [3, 9, 14] as Vec3,
+  /** seconds it plays in */
+  SHOWN: 16,
+};
+function elongation(): Motion {
+  const { U } = R, lift = 1.2, opened: [Vec3, Vec3] = [[-40, -13, -40], [40, 13, 40]];
+  const tracks = (geometry: (part: string) => THREE.BufferGeometry | undefined): Track[] => {
+    /** the vertices of a part that belong to the opened copy, in nanometres */
+    const pts = (part: string) => { const p = geometry(part)!.attributes.position, out: THREE.Vector3[] = []; for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3(p.getX(i) / U, (p.getY(i) - lift) / U, p.getZ(i) / U); if (Math.abs(v.y) < 13 && Math.abs(v.x) < 40) out.push(v); } return out; };
+    const mean = (l: THREE.Vector3[]) => l.reduce((a, v) => a.add(v), new THREE.Vector3()).multiplyScalar(1 / l.length);
+    /** A tRNA's place and bearing from its three corners: the anticodon end (toward the small subunit, -x), the acceptor end (+x) and the elbow (toward the viewer, +z) */
+    const fit = (part: string) => {
+      const l = pts(part), n = Math.max(3, Math.round(l.length * 0.08));
+      const a = mean([...l].sort((p, q) => p.x - q.x).slice(0, n)), b = mean([...l].sort((p, q) => q.x - p.x).slice(0, n)), c = mean([...l].sort((p, q) => q.z - p.z).slice(0, n));
+      const o = a.clone().add(b).add(c).multiplyScalar(1 / 3), ex = b.clone().sub(a).normalize(), ey = c.clone().sub(a.clone().add(b).multiplyScalar(0.5)).cross(ex).normalize(), ez = ex.clone().cross(ey);
+      return { o, a, q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(ex, ey, ez)) };
+    };
+    const A = fit('tRNA in the A site'), P = fit('tRNA in the P site'), S = fit('tRNA in the E site');
+    /** the rigid motion that sets one tRNA where another was found: a turn about its own middle, and a move */
+    const carry = (from: typeof A, to: typeof A) => ({ quat: to.q.clone().multiply(from.q.clone().invert()).toArray() as [number, number, number, number], pos: to.o.clone().sub(from.o).toArray() as Vec3 });
+    const AP = carry(A, P), PE = carry(P, S), v3 = (v: THREE.Vector3) => v.toArray() as Vec3, add = (p: Vec3, q: Vec3): Vec3 => [p[0] + q[0], p[1] + q[1], p[2] + q[2]];
+    /** the pieces of a part that is several things in one mesh, told apart along the row of the tRNAs (y): each as a box */
+    const pieces = (part: string) => { const l = pts(part).sort((p, q) => p.y - q.y); let cut = 1; for (let i = 2; i < l.length; i++) if (l[i].y - l[i - 1].y > l[cut].y - l[cut - 1].y) cut = i; return [l.slice(0, cut), l.slice(cut)].map((g) => { const b = new THREE.Box3().setFromPoints(g).expandByScalar(0.03); return [v3(b.min), v3(b.max)] as [Vec3, Vec3]; }); };
+    const [antiA, antiP] = pieces('Anticodon'), [, ccaE] = pieces('Acceptor end of tRNA (3′ CCA)');
+    // the mRNA moves one codon, the way from the anticodon in the A site to the one in the P site
+    const middle = (b: [Vec3, Vec3]) => new THREE.Vector3(...b[0]).add(new THREE.Vector3(...b[1])).multiplyScalar(0.5), step = v3(middle(antiP).sub(middle(antiA)).setLength(E.CODON_STEP));
+    const still: Key['quat'] = [0, 0, 0, 1], zero: Vec3 = [0, 0, 0];
+    const arrives: Key[] = [{ at: 0, show: false, pos: E.IN_DRAWN, quat: still }, { at: 0.15, show: true, pos: E.IN_DRAWN }, { at: 0.36, pos: zero }, { at: 0.58, pos: zero, quat: still }, { at: 0.78, ...AP }];
+    const moves: Key[] = [{ at: 0.58, pos: zero, quat: still }, { at: 0.78, ...PE }, { at: 0.84, ...PE }, { at: 0.97, pos: add(PE.pos, E.OUT_DRAWN), quat: PE.quat }, { at: 0.975, show: false }];
+    const leaves: Key[] = [{ at: 0.16, pos: zero }, { at: 0.36, pos: E.OUT_DRAWN }, { at: 0.365, show: false }];
+    return [
+      { kind: 'keys', part: 'tRNA in the A site', within: opened, pivot: v3(A.o), keys: arrives },
+      { kind: 'keys', part: 'Anticodon', within: antiA, pivot: v3(A.o), keys: arrives },
+      { kind: 'keys', part: 'tRNA in the P site', within: opened, pivot: v3(P.o), keys: moves },
+      { kind: 'keys', part: 'Anticodon', within: antiP, pivot: v3(P.o), keys: moves },
+      { kind: 'keys', part: 'tRNA in the E site', within: opened, pivot: v3(S.o), keys: leaves },
+      { kind: 'keys', part: 'Acceptor end of tRNA (3′ CCA)', within: ccaE, pivot: v3(S.o), keys: leaves },
+      { kind: 'keys', part: 'mRNA', within: opened, keys: [{ at: 0.58, pos: zero }, { at: 0.78, pos: step }] },
+      { kind: 'keys', part: 'Peptidyl transferase centre', glow: 1.2, keys: [{ at: 0.38, color: [1, 0.85, 0.2], tint: 0 }, { at: 0.44, color: [1, 0.85, 0.2], tint: 1 }, { at: 0.52, color: [1, 0.85, 0.2], tint: 1 }, { at: 0.58, color: [1, 0.85, 0.2], tint: 0 }] },
+    ];
+  };
+  const here: [Vec3, Vec3] = [[-12, -11, -2], [8, 11, 12]];
+  return {
+    kind: 'schematic', seconds: 1 / E.RATE, shown: E.SHOWN, loop: false, span: 'Adding one amino acid', units: { per: U, origin: [0, lift, 0] }, tracks,
+    note: 'The shapes are measured: the tRNAs, the mRNA and the catalytic centre of one human ribosome (PDB 9SPI), in its opened copy. The stepping is a diagram: each tRNA is carried as a rigid body from the site it was found in to the next, and no structure of the states in between is shown. The amino acids, the growing chain and the elongation factors are not in the data and are not drawn.',
+    scale: `The rate is measured: ${E.RATE} amino acids a second in mouse embryonic stem cells, ${E.RATE_HUMAN[0]} to ${E.RATE_HUMAN[1]} in a human cell line. How that time is shared between the steps is not shown to scale.`,
+    phases: [
+      { at: 0, name: 'The A site is empty', frame: here,
+        text: 'The ribosome stands with the growing chain on the tRNA in the P site, and the next codon of the mRNA exposed in the empty A site. The tRNA of the round before is still in the E site. (The opened copy below is the one that moves; the whole ribosome above stays as it was solved.)' },
+      { at: 0.15, name: 'A charged tRNA arrives at the A site', frame: here,
+        text: 'A tRNA carrying its amino acid is brought in by an elongation factor with GTP (eEF1A; EF-Tu in bacteria). Its anticodon is tried against the codon in the A site, on the small subunit. If they match, the GTP is split, the factor leaves, and the acceptor end swings into the large subunit. The spent tRNA leaves the E site.' },
+      { at: 0.4, name: 'The peptide bond forms', frame: here,
+        text: 'In the peptidyl transferase centre the amino group of the new amino acid attacks the bond that holds the chain to the P-site tRNA. The whole chain passes to the A-site tRNA, one residue longer. The catalyst is the rRNA of the large subunit, not a protein (a ribozyme), and the energy comes from the bond made with ATP when the tRNA was charged.' },
+      { at: 0.58, name: 'Translocation', frame: here,
+        text: `A second factor with GTP (eEF2; EF-G in bacteria) moves the ribosome one codon, three nucleotides, toward the 3′ end of the mRNA (about ${E.CODON_STEP.toFixed(1)} nm along the mRNA in this structure). The tRNA with the chain goes from the A site to the P site, the empty tRNA from the P site to the E site, and the mRNA moves with their anticodons.` },
+      { at: 0.82, name: 'The E-site tRNA leaves', frame: here,
+        text: 'The empty tRNA leaves from the E site, to be charged with its amino acid again by its aminoacyl-tRNA synthetase. The A site is empty over the next codon, and the round begins again. Each round costs about four high-energy phosphate bonds: two to charge the tRNA and one GTP each for delivery and translocation.' },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'ribosome', title: 'Ribosomes and translation', view: [0.2, 0.08, 1], build: ribosome,
+  key: 'ribosome', title: 'Ribosomes and translation', view: [0.2, 0.08, 1], build: ribosome, motion: elongation(),
   names: ["Small subunit rRNA (18S)", "Small subunit proteins (40S)", "Large subunit rRNA (28S)", "5.8S and 5S rRNA", "Large subunit proteins (60S)", "Peptidyl transferase centre", "mRNA", "tRNA in the A site", "tRNA in the P site", "tRNA in the E site", "Anticodon", "Acceptor end of tRNA (3′ CCA)", "Free tRNA (yeast phenylalanine)", "Bacterial small subunit (30S)", "Bacterial large subunit (50S)"],
   of: () => false,
   blurb: 'A real human ribosome from its atomic structure, whole and opened: the RNA and the proteins of its two subunits, the mRNA, tRNAs in the A, P and E sites and the RNA that joins the amino acids, with a bacterial ribosome and a free tRNA beside it at the same scale.',

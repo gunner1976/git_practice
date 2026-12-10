@@ -24,7 +24,7 @@ anatomy/
                        mitosis/ a living cell dividing, touch/ nerve endings of touch, cochlea/ a whole mouse cochlea,
                        liver/ a block of liver cells, glomerulus/ a piece of a glomerulus,
                        whitecells/ three white cells, marrow/ the vessels of bone marrow,
-                       testis/ seminiferous tubules, fetus/ fetal trunk, brain and head)
+                       testis/ seminiferous tubules, fetus/ fetal trunk, brain and head, colon/ colon wall)
   web/                 Vite + TypeScript + three.js app
     src/main.ts        scene, lights, post chain, UI, selection, peel, section planes
     src/materials.ts   per-tissue MeshPhysicalMaterial (+ AO from COLOR_0, wrap SSS, clipping)
@@ -32,7 +32,9 @@ anatomy/
     src/loader.ts      manifest + glTF loading, BVH raycasting
     src/micro/         the microscope scenes, one file each (kit.ts: shared shapes and the pathway diagram)
     src/study.ts       study content: layer names, MCAT system views, organs to open, the quiz bank
-    src/quiz.ts        the quiz: name it, match a function, find it and tap it
+    src/micro/motion.ts  what a scene says about what moves in it: the types, the helpers and the rules (see Motion)
+    src/player.ts      the motion engine and the player in the sheet
+    src/quiz.ts        the quiz: name it, match a function, find it and tap it; for a scene that moves, its phases
     src/sex.ts         male or female: the grid that carries the body to the female frame
     public/assets/     pipeline output (CC-BY-SA 4.0): manifest.json, tiles/, <system>.glb
 ```
@@ -126,10 +128,10 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Eighty-seven scenes, from tissue at the scale of cells down to single molecules
+- **Under the microscope.** Eighty-eight scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of three kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
-  shapes to published sizes. Forty are made from **real data**: atomic structures from the Protein Data Bank,
+  shapes to published sizes. Forty-one are made from **real data**: atomic structures from the Protein Data Bank,
   tracings of real neurons, an electron-microscope volume of a human cell, surfaces of real embryos, a lymph node
   from cleared-tissue microscopy (see Scenes on real data, below). One scene, the human kinome, is made of **predictions**: shapes computed by AlphaFold from protein sequences, not measured, asked for by name by the owner; it is labelled as predicted in its title, on every part and in its notes, and stands beside one measured structure for comparison. Where a part had to be drawn too large to be seen
   (the ions at the membrane, the cilia of the airway, the branches of a traced neuron) its page and the scene's
@@ -217,6 +219,7 @@ and what in the scene is ours (a thickening, a marker, a coloured patch).
 | real retinal neurons | seven traced cells set in their layers: a horizontal cell, two midget bipolar cells and a midget ganglion cell of one block of macaque retina (electron microscopy), a human amacrine cell and two human ganglion cells (NeuroMorpho.Org, CC BY 4.0) | `pipeline/scans/neuromorpho/retina/` |
 | bone marrow, a real block | the wide and narrow vessels of a block of human iliac crest marrow from the authors' 3D model of stained serial sections, with fat cells and bone outlined from the same sections (Steiniger et al. 2016, Zenodo, CC BY 4.0) | `pipeline/scans/marrow/` |
 | testis, a real block of tubules | the coiled seminiferous tubules of a 1.3 mm block of human testis from synchrotron tomography at 2 µm, three of them followed along their length (Human Organ Atlas, CC BY 4.0) | `pipeline/scans/testis/` |
+| colon wall, a real block | the crypts, mucosa, submucosa with vessels and the start of the muscle coat in a 1.2 mm block of human colon from synchrotron tomography (Human Organ Atlas, CC BY 4.0) | `pipeline/scans/colon/` |
 | the fetus, 20 to 36 weeks | the trunk at five ages opened on its organs, the brain at three ages and one head with its face, from averaged in-utero MRI atlases (King's College London, GIN, CC0); no limbs: no open whole-body data exists | `pipeline/scans/fetus/` |
 | lymph node | the lymph node of the HuBMAP Human Reference Atlas (CC BY 4.0), built by the atlas from microscopy of a cleared mouse node | `pipeline/scans/hra/` |
 
@@ -227,6 +230,177 @@ beside the traced cells. Searched for and not found under an open licence, so st
 scale of cells (glands, gut lining, muscle, cartilage, the reproductive tissues), the fetus after eight weeks, and
 meiosis. Data sets under non-commercial terms (the Allen Institute's cells, the 3D Atlas of Human Embryology, HDBR)
 were left out.
+
+## Motion
+
+A microscopic scene can move. The app says plainly what is measured, what is predicted and what is drawn; motion is
+one more kind of claim, so every motion carries one of three labels, shown in the player beside the name of the phase:
+
+- **Recorded.** The motion itself is in the data: a time series of real shapes, shown in order.
+- **Computed from measurements.** The shapes are real or built to measurements, and they move by published curves or
+  speeds, each cited in a constant comment of the scene's file in the usual form (`/** what. measured: … (source; url) */`).
+- **Schematic.** A diagram of a sequence. The order of events is right; the timing is not to scale.
+
+The time scale is always stated, in a sentence the engine writes from the scene's numbers ("One action potential at the
+trigger zone: 6 ms in life, shown in 18 s (slowed 3,000 times)"), followed by anything the scene has to add (a step that
+is compressed, a speed that is not to scale).
+
+**The player** appears in the sheet when a scene that moves is opened: play and pause, a scrubber, a step back and
+forward between phases, the speed (1×, 0.5×, 0.25×), the label and the name of the phase, and under them the phase's
+text (the teaching content), a graph if the motion has one, the time-scale sentence, a legend for the moving dots, the
+list of phases to jump between, and the scene's note. It lives in the sheet and covers no more of the model than the
+sheet does. Labels follow parts that move. A phase can say where to look; the view goes there when the phase begins,
+until she moves the camera herself. The quiz of a scene that moves asks three of its ten questions about the phases:
+"which phase is this" (the motion is stopped in the middle of one) and "what happens next".
+
+**The engine** (`web/src/player.ts`; the types, helpers and rules are in `web/src/micro/motion.ts`). Everything is a
+function of one number, t, from 0 to 1 over the cycle or the sequence. Nothing is simulated and nothing is remembered
+from one frame to the next, so the scrubber can go to any moment, forwards or backwards. Geometry is never rewritten,
+so the cache of built scenes works as before: a whole part is moved by its mesh's own position, turn and scale, and a
+piece of a part, and every deformation, is done in the vertex shader. The shader finds its vertices by two attributes
+every mesh of the app already carries (the organ's hash and the middle of its box), so one set of uniforms serves the lit
+material and the passes that draw everything with one material (subsurface mask, ambient occlusion, outline, shadows):
+what moves, moves in all of them. Frames are drawn only while a motion plays; paused, or with the scene left, the loop
+goes back to drawing on demand. If frames come slower than about 22 a second while playing, the finishing passes are
+left off one step at a time (ambient occlusion, then anti-aliasing and bloom, then the subsurface pass) and return for
+the still picture when it is paused.
+
+Three scenes move so far: **Neuron** (the action potential: the trace of the membrane potential in step with a coloured
+band down the axon and the ions at the nodes), **Synapse** (arrival, calcium, fusion, the crossing of the cleft, the
+postsynaptic potential, clearance, recycling) and **Ribosomes and translation** (one round of elongation, stepping the
+real tRNAs between the sites they were found in). All three are labelled schematic, with their published numbers cited.
+
+### Motion: how to add it to a scene
+
+A scene gets a `motion` on its `MicroScene`. The type (`Motion` in `web/src/micro/motion.ts`, exported through `kit.ts`):
+
+```ts
+motion: {
+  kind: 'recorded' | 'computed' | 'schematic',
+  seconds: 0.8,          // how long one cycle (or the whole sequence) lasts in life
+  shown: 4,              // how long it plays for at 1×
+  loop: true,            // a cycle that repeats, or a sequence that plays once and stops
+  note: 'One sentence: what moves, by what rule, from what source.',
+  span: 'One heartbeat', // optional: what the stretch of time is, for the time-scale sentence
+  scale: '…',            // optional: more that must be said about the time scale
+  uneven: true,          // optional: the steps are not stretched alike, so no factor is printed; `scale` must then say how long each takes
+  units: { per: U, origin: [0, lift, 0] },   // optional: the tracks are in the scene's own units (µm, nm); metres = units × per + origin
+  phases: [{ at: 0, name: 'Atrial systole', text: 'What happens, at exam level.', look: ['Left atrium'] }, …],
+  tracks: [ … ],         // or (geometry) => [ … ] where a track must be measured from the built parts
+}
+```
+
+`phases` are the captions and the quiz: the first begins at 0, each lasts until the next, each needs a name and a text
+of a sentence or three. `look` (part names) or `frame` (a box, two corners) moves the view when the phase begins. Five
+to eight phases suit a phone. Write the text so that it teaches the step, not so that it describes the picture.
+
+There are five kinds of track. Positions and lengths are in the scene's units if `units` is given, otherwise in metres
+as built. A curve is a plain array of samples, the first at t = 0 and the last at t = 1 (`sample(f, n)` makes one from a
+function, `through(points)` from landmarks, `at(curve, x)` reads one); a curve of a motion that loops should end where
+it began.
+
+**keys**: a part, or a piece of one, moved, turned, resized, recoloured or hidden by keys. For things that step.
+
+```ts
+{ kind: 'keys', part: 'Vesicle fusing (exocytosis)', pivot: [150, -360, 40], keys: [
+  { at: 0,    pos: [0, 16, 0], scale: [1, 1.43, 1] },          // only what a key gives is keyed
+  { at: 0.34, pos: [0, 0, 0],  scale: 1, ease: 'smooth' },     // ease: how this key is arrived at (linear, smooth, in, out, step)
+  { at: 0.5,  color: [1, 0.8, 0.2], tint: 1 },                 // a colour laid over the part's own, 0 to 1 (`glow` on the track makes it shine)
+  { at: 0.88, show: false } ] }
+```
+
+`rot` is angles about x, y, z in radians, `quat` a computed turn; both turn about `pivot` (default: the middle of the
+part). A part that is several things in one mesh (all the channels, both copies of a tRNA) can be keyed piece by piece:
+`within: [corner, corner]` limits the track to the vertices inside a box. Such a piece is moved in the shader; a hidden
+piece is drawn into a single point.
+
+**deform**: a part bent out of shape in the vertex shader, driven by a sampled curve. Every point follows the same
+curve in time, each a little later than the one before: at a fraction u along `axis` the value is
+`amount × curve(t − delay(u))`. With no delay the whole part moves together; with a delay it is a travelling wave.
+
+```ts
+// a chamber or a vessel changing volume: radial, no delay (about: 'point' for a ball, the axis for a tube)
+{ kind: 'deform', part: 'Arteriole', mode: 'radial', origin: [0, 0, 0], axis: [1, 0, 0], curve: pulse, amount: 0.12 }
+// peristalsis, a pulse wave: the same, each point later along the axis (delay: a fraction of the cycle, far end against near end)
+{ kind: 'deform', part: 'Oesophagus', mode: 'radial', origin: […], axis: […], length: 250, curve: squeeze, amount: -0.5, delay: 0.6 }
+// an action potential's coloured band: colours over the cycle (red, green, blue, amount), drawn for each pixel
+{ kind: 'deform', part: 'Axon', mode: 'colour', origin: […], axis: [0, -1, 0], length: 3190, colors: ramp(vm, stops), glow: 0.6, delay: arrivals }
+// a travelling wave across a membrane: shift along `dir`; with grow: true, more the further along the axis (a shear)
+{ kind: 'deform', part: 'Basilar membrane', mode: 'shift', origin: […], axis: […], length: 32, dir: [0, 1, 0], curve: wave, amount: 0.4, delay: 0.5 }
+// a leaflet, a cilium, a hair bundle: bend about the hinge `dir` through `origin`; with grow: true, more toward the tip
+{ kind: 'deform', part: 'Cilia', mode: 'bend', origin: […], dir: [0, 0, 1], axis: [0, 1, 0], length: 6, grow: true, curve: stroke, amount: 0.9 }
+```
+
+`delay` may be an array instead of a number: the lateness along the axis as samples, so a wave can dwell and jump (the
+neuron's nodes of Ranvier). Displacement is worked out at each vertex, so a part that is to swell or bend along its
+length needs vertices along its length (a cylinder of one segment will only stretch); colour is worked out at each pixel
+and needs none. Normals are turned with a bend and with a keyed piece, and left as they are by `radial` and `shift`,
+which reads well up to about a third of the radius. At most twelve deform tracks and keyed pieces in one scene.
+
+**flow**: small balls moving along paths (ions, blood cells, vesicles, molecules), one instanced mesh for the track.
+
+```ts
+// a steady stream: blood turning from blue to red along an alveolar capillary, faster in systole
+{ kind: 'flow', name: 'Red cells', paths: [{ part: 'Capillary' }], count: 40, radius: 3.5, colors: [[0.3, 0.3, 0.9], [0.9, 0.1, 0.1]], laps: 2, speed: flowCurve }
+// released only during one phase: each ball leaves between emit[0] and emit[1], takes `life` of the cycle to arrive, and may wait there until `hold`
+{ kind: 'flow', name: 'Neurotransmitter', paths: [[pore, mid, receptor], …], count: 150, radius: 1.6, colors: [[0.15, 0.9, 0.45]], spread: 7, emit: [0.31, 0.43], life: 0.1, hold: 0.69 }
+```
+
+A path is points, or `{ part }` for the centre line of a long part (`centreLine` in `motion.ts`: good for a tube that
+does not double back). `speed` is a relative speed over the cycle; the engine adds it up, so the place of a ball is still
+a function of t alone. The balls are drawn in the lit pass only, are never tapped or labelled, and their `name` goes in
+the legend: if they are drawn too large, the scene's `note` must say so.
+
+**swap**: one of several parts drawn at a time, for a recorded time series.
+
+```ts
+{ kind: 'swap', parts: ['Metaphase (0 min)', 'Anaphase (4 min)', 'Telophase (9 min)'], at: [0, 0.3, 0.7] }   // at: optional, default evenly spaced
+```
+
+**trace**: a small graph in the player, with a dot that follows t.
+
+```ts
+{ kind: 'trace', title: 'Left ventricle', x: { label: 'Time', unit: 's', min: 0, max: 0.8 }, y: { label: 'pressure', unit: 'mmHg', min: 0, max: 130 },
+  series: [{ name: 'Ventricle', color: '#e0a458', values: lvPressure }, { name: 'Aorta', color: '#7fc4ff', values: aortaPressure }],
+  marks: [{ y: 80, label: 'aortic valve opens' }] }
+// a loop instead of a time course: give each series `xs` as well (pressure against volume)
+```
+
+One trace to a scene. Its samples run evenly over the x axis, which is t.
+
+**How to label.** `recorded` only if the frames themselves are data. `computed` if every shape is real or measured
+and every curve and speed that drives it is cited; put each number in a named constant with a comment in the form
+`/** what. measured: value, in what (authors year, journal; url) */`, as the sizes are, and name a constant that is a
+drawing choice `…_DRAWN`. Anything else is `schematic`, and its `note` says what is from a source and what is drawn.
+If one part of a motion is to scale and another is not, label it schematic and say which is which in `scale`. State the
+scale of dots drawn too large. British spelling, plain sentences.
+
+**How to cite a curve.** A published curve is entered as its landmarks (time and value), each from the source, and
+`through` or a short function draws between them; say in the comment which points are published and that the shape
+between them is drawn. Open the source: a number seen only in a search result is marked as such, as in the sizes.
+
+**How to test.** `npm run check:study` builds every scene and checks its motion (it must name parts the scene has, carry
+a kind and a note, and have phases in order from 0 with their text; curves and keys must be numbers; at most twelve
+shader tracks): it must end with 0 problems. Then look at it: `anatomy.openMicro(key)` in the console, and
+
+```js
+anatomy.motion.set(0.4)     // any moment, 0 to 1
+anatomy.motion.step(2)      // the start of the third phase, and the view with it
+anatomy.motion.play(); anatomy.motion.pause()
+anatomy.motion.state()      // { key, t, playing, phase, kind, speed, frames }
+anatomy.quiz.previewPhase('micro-<key>', 2)   // a phase as the quiz shows it, and the questions it would ask
+```
+
+Step through every phase on a phone-sized window with Labels on and off; check that nothing leaves the picture, that
+each phase's text matches what is on screen, and that the scene looks as it did before at t = 0 and after Back.
+
+**What the engine does not do.** It does not simulate: a motion that depends on what came before (a random walk, a
+collision) has to be written as a function of t. A deformation is one of four simple shapes about one axis; a part
+cannot follow a curved centre line, and normals are not recomputed for `radial` or `shift`. Picking and the labels' lines
+of sight use the part as built, so a tap on a deformed or keyed piece lands where it was. A cut (the Cut tab) does not
+follow a deformation. Flows are balls only. The body-scale model (the heart beating in the chest, breathing, the
+joints) is moved by the rig (`web/src/motion.ts`, see Movement), on the processor; this engine's shader slots would serve those meshes too
+(they carry the same two attributes), but the two are not yet joined.
 
 ## The whole body, system by system
 
