@@ -3,7 +3,7 @@
 Reads R4_final.nrrd of Zenodo 128884 a section at a time (nrrd.py; averaged to 1.12 x 1.12 x 1 um), makes the mesh
 R4_diameter.ply of Zenodo 129037 solid on a grid of 2 um, and prints how well the two overlap for several grey levels
 and for the possible flips. Result of our run: the mesh sits on the volume with x = -column * 0.28, y = -row * 0.28,
-z = slice (overlap / union 0.65 at grey level 100, under 0.08 for every flip); the mesh is fuller than the volume
+z = slice (overlap / union 0.65 at grey level 100, under 0.09 for every flip); the mesh is fuller than the volume
 because its hollows are filled and its inner contours removed, and it lacks the unconnected pieces under 70 um.
 
 usage: python3 -I check_volume.py <dl dir>"""

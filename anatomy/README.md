@@ -23,7 +23,7 @@ anatomy/
                        openorganelle/ a human cell, h01/ human cortex, placenta/ placental villi and the fetal heart, lung/ a block of lung, bone/ the osteocyte network, spleen/ the vessels of the spleen,
                        mitosis/ a living cell dividing, touch/ nerve endings of touch, cochlea/ a whole mouse cochlea,
                        liver/ a block of liver cells, glomerulus/ a piece of a glomerulus,
-                       whitecells/ three white cells)
+                       whitecells/ three white cells, marrow/ the vessels of bone marrow)
   web/                 Vite + TypeScript + three.js app
     src/main.ts        scene, lights, post chain, UI, selection, peel, section planes
     src/materials.ts   per-tissue MeshPhysicalMaterial (+ AO from COLOR_0, wrap SSS, clipping)
@@ -125,10 +125,10 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Eighty-two scenes, from tissue at the scale of cells down to single molecules
+- **Under the microscope.** Eighty-three scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of two kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
-  shapes to published sizes. Thirty-five are made from **real data**: atomic structures from the Protein Data Bank,
+  shapes to published sizes. Thirty-six are made from **real data**: atomic structures from the Protein Data Bank,
   tracings of real neurons, an electron-microscope volume of a human cell, surfaces of real embryos, a lymph node
   from cleared-tissue microscopy (see Scenes on real data, below). Where a part had to be drawn too large to be seen
   (the ions at the membrane, the cilia of the airway, the branches of a traced neuron) its page and the scene's
@@ -213,6 +213,7 @@ and what in the scene is ours (a thickening, a marker, a coloured patch).
 | glomerulus, a real piece | podocytes with their foot processes round two capillaries in a 22 µm piece of a mouse glomerulus, from one threshold of an electron-microscope volume (OpenOrganelle `jrc_mus-kidney-glomerulus-2`, CC BY 4.0) | `pipeline/scans/glomerulus/` |
 | white cells, three real cells | a human T lymphocyte and a human macrophage (cell lines) and a mouse killer T cell against a cancer cell, each whole, with nucleus and organelles, from the label volumes of electron-microscope data sets (OpenOrganelle, CC BY 4.0) | `pipeline/scans/whitecells/` |
 | real retinal neurons | seven traced cells set in their layers: a horizontal cell, two midget bipolar cells and a midget ganglion cell of one block of macaque retina (electron microscopy), a human amacrine cell and two human ganglion cells (NeuroMorpho.Org, CC BY 4.0) | `pipeline/scans/neuromorpho/retina/` |
+| bone marrow, a real block | the wide and narrow vessels of a block of human iliac crest marrow from the authors' 3D model of stained serial sections, with fat cells and bone outlined from the same sections (Steiniger et al. 2016, Zenodo, CC BY 4.0) | `pipeline/scans/marrow/` |
 | lymph node | the lymph node of the HuBMAP Human Reference Atlas (CC BY 4.0), built by the atlas from microscopy of a cleared mouse node | `pipeline/scans/hra/` |
 
 Where the real data lack something the exam asks about, the drawing is kept beside the real scene and each points
@@ -234,13 +235,13 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 | Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; real neurons: five traced cells (real); synapse; molecules of the synapse (real); cerebral cortex and glia (real); cerebellar cortex; spinal cord and a reflex; retina; real retinal neurons: seven traced cells (real, macaque and human); organ of Corti; cochlea, whole: real hair cells and ganglion (real, mouse); taste bud; smell (nose lining and olfactory bulb) |
 | Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
 | Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli; lung, a real block of alveoli (real) |
-| Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; white cells: three real cells (real, cell lines); artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow |
-| Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); spleen; spleen, real vessels of the red and white pulp (real); thymus; red bone marrow; blood (the white cells) |
+| Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; white cells: three real cells (real, cell lines); artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow; bone marrow: a real block with its vessels (real) |
+| Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); spleen; spleen, real vessels of the red and white pulp (real); thymus; red bone marrow; bone marrow: a real block with its vessels (real); blood (the white cells) |
 | Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; large intestine lining; liver lobule; liver cells: a real block (real, mouse); pancreatic islet and acini |
 | Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; glomerulus: a real piece (real, mouse); bladder wall, empty and full |
 | Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; germ layers in real embryos (real, mouse); the embryo from four to eight weeks (real: six embryos); the fetus from 12 weeks to term; placental villi; placental villi, a real block (real) |
 | Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere; thick and thin filaments (real); smooth muscle; cardiac muscle (with the heart) |
-| Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); osteocyte network: lacunae and canaliculi (real, sheep); red bone marrow; synovial joint (cartilage, capsule, ligament, tendon); cartilage and tendon at the scale of their cells |
+| Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); osteocyte network: lacunae and canaliculi (real, sheep); red bone marrow; bone marrow: a real block with its vessels (real); synovial joint (cartilage, capsule, ligament, tendon); cartilage and tendon at the scale of their cells |
 | Skin | the surface | | skin (layers, hair, glands, receptors); touch receptors: real nerve endings (real, mouse) |
 | Every cell | | | cell and its organelles; a real cell: a slice of a human cell (real); cell membrane (real proteins); the electron transport chain and ATP synthase (real); ten pathway scenes with real molecule shapes: glycolysis and the citric acid cycle; gluconeogenesis; glycogen; the pentose phosphate pathway; burning fat (beta-oxidation, ketone bodies); making fat; making cholesterol; amino acids and the urea cycle; making amino acids; making nucleotides; nucleotides (bases, base pairs from a DNA crystal, ATP and dATP; real molecule shapes); DNA and nucleosomes (real); protein structure (real: haemoglobin, transthyretin); mitosis; mitosis in a real cell (real: one living cell at six moments); meiosis |
 

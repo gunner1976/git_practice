@@ -1,0 +1,164 @@
+{
+  "about": "The data behind web/public/assets/micro-marrowreal.glb (scene 'marrowreal', \"Bone marrow: a real block with its vessels\"): where they come from, their licence as stated on their own pages, what was done to them, and what is doubtful. The numbers are in measurements.json; the same account in prose is in the docstring of build.py.",
+  "read_on": "2026-12-10",
+  "scene": "marrowreal",
+  "file": "micro-marrowreal.glb",
+  "unit": "micrometres",
+  "orientation": "y up; the plane of the sections faces +z, with section 1 toward the viewer. The block was given a half turn about y (x -> -x, z -> -z; no mirroring), which shows it as in the authors' registered section images (checked by drawing the mesh on sections 11 and 17: check_overlay.py). file = (u - 530, 320 - w, 70 - z), where u and w are micrometres from the left and the top edge of the authors' section image of region R4 and z = 7 um x (section - 1). Whether the stack is seen from its upper or its lower side (handedness of the real tissue) is not recorded anywhere and cannot be checked.",
+  "credit_line": "3D model and registered sections of human bone marrow: Steiniger BS, Stachniss V, Wilhelmi V, Seiler A, Lampp K, Neff A, Guthe M, Lobachev O, PLoS ONE 11(12):e0168173 (2016); data doi:10.5281/zenodo.129037 (Lobachev O) and doi:10.5281/zenodo.128996 (Lobachev O, Steiniger BS). CC BY 4.0. Cropped, parted by width and simplified; fat cells and bone outlined from the sections by us.",
+  "specimen": {
+    "species": "Homo sapiens",
+    "tissue": "bone marrow of the iliac crest (spongy bone with fatty marrow that holds patches of blood formation)",
+    "donor": "one 'healthy male patient' of 53 years; the specimen 'was left over after retrieval of bone for facial reconstructive surgery'; 'removed from the iliac crest approximately 5 to 10 cm dorsal of the anterior superior iliac spine'",
+    "consent_as_the_paper_states_it": "'This study was approved by the ethics committee of the Medical Faculty of Marburg University (AZ 35/12). Written informed consent was obtained.'",
+    "preparation": "immersed at once in 3.7 % formol in tap water for 24 h at 4 degrees C; stored in isopropanol; sawn into tiles under 3 mm thick; dehydrated, defatted in xylol; NOT decalcified; embedded in Technovit 9100 (methacrylate) under pressure; 21 serial sections cut on a rotary microtome with a tungsten carbide knife; plastic removed before staining",
+    "how_typical": "the authors compared it with iliac crest specimens of five more people aged 30 to 60 (no serial sections) and found the same picture in 2D: fat everywhere, blood formation in patches"
+  },
+  "paper": {
+    "citation": "Steiniger BS, Stachniss V, Wilhelmi V, Seiler A, Lampp K, Neff A, Guthe M, Lobachev O. Three-Dimensional Arrangement of Human Bone Marrow Microvessels Revealed by Immunohistology in Undecalcified Sections. PLoS ONE 11(12): e0168173 (2016). PMID 27997569, PMCID PMC5172587.",
+    "doi": "10.1371/journal.pone.0168173",
+    "licence_sentence": "This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.",
+    "full_text_that_was_read": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5172587/fullTextXML",
+    "not_read": "the supplementary files (S1 Text 'Discussion of QC results', S2 Text 'Repository listing', the tables and videos)"
+  },
+  "stains": {
+    "on_the_21_sections": "a MIXTURE of two monoclonal antibodies, both shown in brown (peroxidase, diaminobenzidine): QBend10 against CD34 (1:3000) and TM1009 against CD141, thrombomodulin (1:60, with tyramide amplification). One colour for all microvessel endothelium.",
+    "CD34": "'present in endothelia of small microvessels in the adipose tissue, but ... only weakly expressed in large microvessels in haematopoietic areas'; also in 'round extravascular cells which were interpreted as HSPCs'",
+    "CD141": "'stained endothelia in large microvessels, while small microvessels reacted more weakly'; also in cells outside vessels 'which might correspond to dendritic cells'",
+    "smooth_muscle_alpha_actin": "stained on other sections of the same specimen to find arterioles; NOT in the series, so not in the models",
+    "consequence": "the stain does not tell a capillary from a sinus or a venule, nor an arteriole from any of them; the authors do it by calibre and say that single vessels cannot be named that way"
+  },
+  "resolution": "Leica SCN 400, x20, 0.28 um per pixel; 21 sections whose thickness the authors 'assumed ... to be 7 um, which is the average in a thickness range from 5 to 10 um'; four regions (R1 to R4) of 3500 x 3500 pixels = 980 x 980 um after two non-rigid registrations; between neighbouring sections the volume was interpolated by dense optical flow to slices of 1 um (140 slices)",
+  "what_the_authors_conclude": [
+    "'In iliac crest bone marrow, the adipose tissue harbours irregularly distributed haematopoietic areas. These are fed by networks of large sinuses, which are loosely connected to networks of small capillaries prevailing in areas of pure adipose tissue. Our findings are compatible with the hypothesis that capillaries and sinuses in human iliac crest bone marrow are partially arranged in parallel.' (abstract)",
+    "'Connections of small vessel networks to large vessel networks were present, but relatively rare. In such cases, the connecting small vessel often anastomosed to a large vessel network end-to-side with an abrupt change of calibre.'",
+    "'We define all vessels containing smooth muscle cells in their walls ... as arterioles and hypothesize that these vessels feed capillaries (small microvessels) which only connect to sinuses (large microvessels) near haematopoietic areas. Capillaries and sinuses most probably both drain into initial venules (very large microvessels without smooth muscle cells).'",
+    "'We can, however, not directly demonstrate, which vessels feed the sinus network, because 21 sections are not sufficient to follow branching arterioles and because small arterioles were also not detected by immunohistology.'",
+    "'the microvessels of human iliac crest bone marrow appeared to form a closed vasculature, because erythrocytes were not found outside vessels'",
+    "'the microvessel network at the surface of bone trabeculae did not differ in shape from the network at other locations'; arterioles 'were rare. They were not associated with the endosteum and tended to occur in groups, preferentially in areas of adipose tissue without haematopoiesis'",
+    "Region R4, used here: 'R3 and R4 contained only adipose tissue with haematopoiesis'; 'The centre of R4 ... was an exception, because it contained an arrangement of small vessels connected to a network of larger vessels.'",
+    "'Our hypothesis is derived from a single specimen and thus needs to be regarded with some reservation.'"
+  ],
+  "what_the_paper_says_about_textbooks": "Nothing: the word does not occur in the article. The authors set their finding against studies of MOUSE long bones ('Our findings are thus different from the arrangement published for microvessels of the growth plates or the diaphysis in mouse femora') and note that even there the naming is not consistent ('bone marrow arterioles were described to split up into sinuses or arteries were described to give off capillaries connected to sinuses'). The scene therefore says 'the usual account' only of what the drawn scene 'Red bone marrow' itself states.",
+  "records": [
+    {
+      "used_for": "the vessels (nodes sinuses_wide, capillaries_narrow)",
+      "name": "Three-dimensional arrangement of human bone marrow microvessels revealed by immunohistology in undecalcified sections - final data",
+      "creators": "Lobachev O",
+      "doi": "10.5281/zenodo.129037",
+      "published": "2016-07-12",
+      "urls": { "record": "https://zenodo.org/records/129037", "record_api_that_was_read": "https://zenodo.org/api/records/129037", "files": "https://zenodo.org/api/records/129037/files/R<n>_diameter.ply/content" },
+      "licence": { "name": "CC BY 4.0", "sentence": "License: Creative Commons Attribution 4.0 International", "stated_at": "the Rights box of the record page https://zenodo.org/records/129037 ('Rights  License  Creative Commons Attribution 4.0 International'); the record's API gives \"license\": {\"id\": \"cc-by-4.0\"} and \"access_right\": \"open\"" },
+      "description_on_the_record": "'These are the meshes used to render the videos ... R[n]_[kind].ply where n is the ROI number, 1-4; kind is the diameter mesh or the overview mesh. The diameter meshes have additionally removed inner components and also other small non-connected components, as described in the paper.'",
+      "files_read": {
+        "R4_diameter.ply": "USED. Binary PLY of VCGLIB/MeshLab: 869,062 vertices (x, y, z, normal, colour, and 'quality' = the authors' shape diameter in um), 1,736,390 triangles; closed; x and y run 0..-980, z 1.46..135.82. md5 a03cf086bbddc493177479a19f1a1751",
+        "R1_diameter.ply, R2_diameter.ply, R3_diameter.ply": "only measured (vessel share of each region)",
+        "R<n>_overview.ply": "looked at, not used: the same surface before the removal of inner contours and of unconnected pieces under 70 um (pieces down to 7 um kept); no colours in the file"
+      }
+    },
+    {
+      "used_for": "the fat cells and the bone (nodes fat_cells_back, bone_trabecula); the tissue shares; the distances",
+      "name": "Three-dimensional arrangement of human bone marrow microvessels revealed by immunohistology in undecalcified sections - registered sections (input data)",
+      "creators": "Lobachev O, Steiniger BS",
+      "doi": "10.5281/zenodo.128996",
+      "published": "2016-07-12",
+      "urls": { "record": "https://zenodo.org/records/128996", "record_api_that_was_read": "https://zenodo.org/api/records/128996", "files": "https://zenodo.org/api/records/128996/files/R4.zip/content" },
+      "licence": { "name": "CC BY 4.0", "sentence": "License: Creative Commons Attribution 4.0 International", "stated_at": "the Rights box of the record page https://zenodo.org/records/128996 ('Rights  License  Creative Commons Attribution 4.0 International'); the record's API gives \"license\": {\"id\": \"cc-by-4.0\"} and \"access_right\": \"open\"" },
+      "description_on_the_record": "'These are the 3500x3500 ROI data, selected from complete scans. ... Coarse registration ... ROI selection ... Normalisation ... Fine-grain registration ... Crop to the center to obtain 3500x3500 size. We estimated the slice thickness to be 7 um.'",
+      "files_read": { "R4.zip": "USED. 21 RGB TIFFs R4/crop_warped2_3_01.tiff .. _21.tiff of 3500 x 3500 pixels. md5 62ba5b2d75b3b3dcaa416390ea351abb", "legend_small.jpg": "the whole first section with the four regions marked: looked at" }
+    },
+    {
+      "used_for": "a check only (check_volume.py); this is the record the survey named",
+      "name": "Three-dimensional arrangement of human bone marrow microvessels revealed by immunohistology in undecalcified sections - final volumes",
+      "creators": "Lobachev O",
+      "doi": "10.5281/zenodo.128884",
+      "published": "2016-07-12 (created 2016-11-01, modified 2020-01-24)",
+      "urls": { "record": "https://zenodo.org/records/128884", "record_api_that_was_read": "https://zenodo.org/api/records/128884" },
+      "licence": { "name": "CC BY 4.0", "sentence": "License: Creative Commons Attribution 4.0 International", "stated_at": "the Rights box of the record page https://zenodo.org/records/128884 ('Rights  License  Creative Commons Attribution 4.0 International'); the record's API gives \"license\": {\"id\": \"cc-by-4.0\"}, \"access_right\": \"open\"" },
+      "description_on_the_record": "'These are the registered and filtered volumes used to generate the meshes that we then show in videos.'",
+      "files_read": { "R4_final.nrrd": "NRRD, gzip, unsigned char, 3500 x 3500 x 140, spacing 0.28 x 0.28 x 1 um. Compared with the mesh and not meshed: the authors' own finished meshes exist (record 129037). md5 30ff28b381ff6daed38d4f64207afbc8" }
+    },
+    {
+      "used_for": "nothing (their records were read)",
+      "name": "the other records of the same paper",
+      "list": "10.5281/zenodo.127180 (videos coloured by diameter, the MeshLab colour scale scale.qmap), 10.5281/zenodo.129038 (overview videos, stills), 10.5281/zenodo.128861 (verification of the volume filtering), 10.5281/zenodo.141383 (methods and manual quality control videos), 10.5281/zenodo.163967 (difference between the two meshes)",
+      "licence": "each: \"license\": {\"id\": \"cc-by-4.0\"} in the record's API"
+    }
+  ],
+  "citation_asked_for": "The records ask for nothing beyond the licence's attribution; each record page offers its own citation (e.g. 'Lobachev, O. (2016). Three-dimensional arrangement of human bone marrow microvessels revealed by immunohistology in undecalcified sections - final data [Data set]. Zenodo. https://doi.org/10.5281/zenodo.129037'). The credit line above names the paper and both records used.",
+  "how_the_authors_made_the_mesh": "Saturation channel of the scans as a grey volume; optical-flow interpolation to 1 um slices; in 3D Slicer: threshold 70 of 255, grey closing with a radius of 10 voxels, hole filling, dilation by 3 voxels, closing by 5, Gaussian blur 0.33; marching cubes; PolyMender; 10 rounds of Taubin smoothing (MeshLab); made solid and re-meshed (MeshMixer); lost parts added back where the result lay more than 10 um from the first mesh. For the 'diameter' mesh: inner contours removed by volumetric obscurance, and 'all non-connected components ... less than 70 um' removed ('less than 18% of the model surface'); then the shape diameter function of MeshLab at every vertex. Voxels are 0.28 x 0.28 x 1 um, so every filter reaches 3.5 times further across the sections than within them. Quality control by the authors: semi-automatic for the volume filtering and for the mesh filtering, and by hand for 10 blind vessel ends per region and for the small elongated pieces.",
+  "block": {
+    "region": "R4 (of R1 to R4): 'only adipose tissue with haematopoiesis'",
+    "crop": "u 280..780 um, w 70..570 um of the 980 um region (pixels 1000..2786 across, 250..2036 down), all 21 sections: 500 x 500 x 140 um",
+    "why_this_crop": "it holds the largest sinus of the region with its branches, the meshwork of small vessels in the middle of the region that the authors point out, and one whole cross-section of a trabecula; chosen by eye before anything was measured",
+    "not_one_of_several": "one block; nothing is moved, scaled or reshaped inside it"
+  },
+  "nodes": {
+    "sinuses_wide": {
+      "what": "the wide vessels: the authors' surface (outer contour of the stained endothelium, hollow filled) where a flat disc 16 um across fits inside",
+      "from": "R4_diameter.ply (authors' automatic surface)",
+      "done": "exact plane clip to the block (cut ends left OPEN: draw two-sided); welded; thinned 515,339 -> 100,000 triangles together with the narrow part; OUR SPLIT by calibre (build.py, steps 2 and 4); 62,309 triangles after the cut along the seam"
+    },
+    "capillaries_narrow": {
+      "what": "the narrow vessels: the rest of the same surface",
+      "from": "the same",
+      "done": "the same; 45,633 triangles. The two nodes share their border points."
+    },
+    "fat_cells_back": {
+      "what": "fat cells, only those whose middle lies at data z >= 88 um (18 um behind the middle of the block and further back): 130 of 362 pieces",
+      "from": "R4.zip, the 21 registered sections: OURS, automatic (tissue.py): even, neutral white discs",
+      "done": "outlines at 1.12 um joined across the sections by interpolating the signed distance (2.33 um steps), binned to 2.24 um, cut into cells by a watershed on the distance map (seeds at least 18 um apart, one-voxel lines between cells), blurred by one voxel, marching cubes at one half, closed at the faces of the block; cells lying against bone for a fifth of their surface left out; thinned to 32,000 triangles"
+    },
+    "bone_trabecula": {
+      "what": "one trabecula of spongy bone, through the whole depth of the block, cut by its front, back and right faces",
+      "from": "R4.zip: OURS, automatic (tissue.py): pale, faintly warm, faintly textured areas that stay in place through five neighbouring sections, large and compact",
+      "done": "as the fat, without the watershed; blurred by 1.2 voxels; thinned to 6,000 triangles"
+    }
+  },
+  "scene_parts_from_nodes": {
+    "Sinuses (sinusoids, the wide vessels)": ["sinuses_wide"],
+    "Capillaries (the narrow vessels)": ["capillaries_narrow"],
+    "Fat cells (shown only at the back)": ["fat_cells_back"],
+    "Bone (a trabecula)": ["bone_trabecula"],
+    "Haematopoietic tissue (the gaps; frame drawn)": "no data: a frame drawn by the scene round the block"
+  },
+  "not_exported": [
+    "the three other regions, and region R4 outside the block",
+    "the other fat cells of the block, most of them in its front (232 of 362 pieces): fat fills 39 % of the block and would hide the vessels",
+    "the unconnected pieces under 70 um that the authors had already removed from the diameter mesh (single stained cells, among them the CD34-positive round cells they take for stem and progenitor cells; short pieces of broken capillaries)",
+    "anything for the blood-forming cells: they are not stained"
+  ],
+  "measurements_quoted_by_the_scene": {
+    "note": "all in measurements.json; lengths in um; 'our measurement' throughout unless said otherwise",
+    "block": "500 x 500 x 140 um of a region of 980 um",
+    "vessel_shares": "inside the authors' surface (wall and hollow together), slices 5 to 133 of the block, 1 um voxels: 8.9 % of the block; wide 6.5 %, narrow 2.4 %. Whole region R4: 8.2 % (R1 7.8, R2 4.1, R3 8.4)",
+    "profiles": "cross-sections of the solid at the planes of sections 2 to 20, each given the class of most of its area, axes of the ellipse with the same second moments: wide (813): narrow side median 12.0, middle half 8.2-17.9; long side 27.0, 15.1-47.4; equal-area circle 16.9. Narrow (976): narrow side 7.0, 4.9-9.8; equal-area circle 9.6",
+    "authors_shape_diameter": "the values stored in the PLY, weighted by area, in the block: narrow part median 9.2 (7.2-11.5), wide part 14.1 (10.7-17.8); whole surface of R4 11.3 by vertex",
+    "split_sensitivity": "share of the vessel volume of the whole region that is wide: limit 12 um 92 %, 16 um 71 %, 20 um 48 %; 16 um on a 2 um grid 79 %; 16 um without the three clean-up steps 57 %",
+    "joins": "on the exported surface: 111 separate narrow stretches, 72 of which touch a wide vessel inside the block (47 at two or more places); 173 seams; 70 separate wide pieces",
+    "tissue_shares": "by area on sections 2 to 20 of the block at 1.12 um: fat 39.4 %, bone 4.6 %, vessels 8.8 %, rest 47.2 %; fat between 36 and 42 % on single sections; whole region: fat 40.6 %, bone 6.5 %",
+    "distances": "3D straight distance from every point that is neither fat, bone nor vessel (sections 6 to 16 of the block, 2 um grid for the vessels) to the outer surface of the nearest wide vessel: median 13.0, 75 % within 22.0, 90 % within 31.2, largest 69.6; 6 % are over 35 um and may be too long (a nearer vessel may lie outside the stack). To the nearest vessel of any width: median 8.5, 90 % within 18.8, largest 45.2",
+    "fat_cells": "largest profile of a watershed cell on a real section, as a circle of equal area: median 36.5, middle half 32.9-40.0 (207 cells not cut by a side of the block and not at its first or last section). Literature for iliac crest marrow fat cells (Shah et al. 2003, J Nucl Med 44:774, quoted from the drawn scene marrow.ts, not opened by us): about 50 um mean diameter at 15 % fat, about 65 um at 50 %"
+  },
+  "checked_by_eye": [
+    "the mesh against the stain: its outline drawn on registered sections 11 and 17 follows the outer edge of the brown vessel walls (check_overlay.py)",
+    "the mesh against the authors' filtered volume: overlap / union 0.65 at grey level 100, under 0.09 for any flip (check_volume.py)",
+    "our wide / narrow classes on section 11: large open profiles came out wide, small rings and thin strips narrow; in-between profiles could go either way",
+    "fat and bone masks on sections 1, 6, 11, 16 and 21 and at higher zoom on 7, 13 and 16; the watershed cells on sections 6, 11 and 16",
+    "the finished file: preview.py (front, oblique, from behind; vessels alone; fat and bone alone) and a close view: no torn surfaces, the parts lie on each other"
+  ],
+  "doubts": [
+    "One man, one bone, one region, 21 sections. The authors call their own reading a hypothesis.",
+    "The split into sinuses and capillaries is OURS and a convention. Calibres form one continuous spread; the limit of 16 um follows the middle of the authors' colour scale (16.5 um). The authors' statement that capillary networks and sinus networks have few connections is about whole networks (capillaries in pure fat, sinuses in blood-forming areas); region R4 has blood formation throughout, and our narrow part there also holds thin stretches of the sinus network. So the 72 'joins' are joins of narrow to wide stretches, not counted capillary-to-sinus junctions.",
+    "The test for 'wide' is made in a frame where z is shortened by 16/30, to undo roughly the authors' smear across the sections; 30 um is our judgement of that smear (one 7 um section, its two interpolated neighbours, the dilation and closing), not a measured value.",
+    "Widths include the vessel wall and the authors' closing and dilation (about 1 um a side within a section, more across); hollow and wall cannot be parted, so 'share of the block that is sinus' is not the share that is sinus lumen. Capillaries were collapsed by immersion fixation (the authors: 'near 2 um in adipose tissue'); some are broken in the model.",
+    "A sinus cannot be told from a venule in these data, nor an arteriole from a capillary. The authors saw 'only very few arterioles' in the regions; none is marked.",
+    "Fat and bone: our automatic reading of unstained tissue. Empty cracks and the white shrinkage gap round the trabecula read as fat (cells lying against bone are left out of the mesh but not out of the 39 %). The bone edge is good to a few um. 'Rest' (47 %) is everything else: blood-forming cells, stroma, megakaryocytes, small vessels the model lost.",
+    "Fat cells measure about 37 um here against 50 to 65 um in the literature the drawn scene cites: our outline lies inside the cell membrane (an opening by 2 blocks of 1.12 um), the largest of profiles 7 um apart is a little under the true equator, the watershed may split a large cell, and methacrylate embedding may shrink tissue; we did not measure any of these effects.",
+    "Distances over about 35 um are uncertain because the stack is only 140 um deep.",
+    "Handedness (which face of the stack is up) is not recorded.",
+    "The paper's supplementary texts were not read."
+  ],
+  "software": "python 3.11 with numpy, scipy, scikit-image, trimesh, fast_simplification, Pillow (all already installed; nothing was added). Every script imports lowmem.py first (address space capped at 3 GB, one thread). Measured peak of build.py: 1.6 GB resident; of preview.py 1.3 GB; of check_volume.py 1.0 GB, of check_overlay.py 0.3 GB.",
+  "rebuild": "sh fetch.sh <work>; python3 -I build.py <work>/dl <out>; python3 -I preview.py <out>/micro-marrowreal.glb <out>/preview.png"
+}
