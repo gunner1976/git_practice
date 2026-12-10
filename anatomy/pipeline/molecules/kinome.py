@@ -21,8 +21,8 @@ What is done, in order:
      human kinases, in ten groups (AGC, CAMK, CK1, CMGC, NEK, RGC, STE, TKL, Tyr, Other) and six atypical families.
   2. The domain. From each kinase's UniProt record (rest.uniprot.org; CC BY 4.0) every feature "Domain" whose
      description begins "Protein kinase" is taken, with its first and last residue as annotated there (they come from
-     the PROSITE rule PS50011). A protein with two such domains gives two (the Janus kinases, the RSK and MSK kinases,
-     GCN2, SPEG, obscurin). A kinase without such a feature is left out; so are the six atypical families, whose
+     the PROSITE rule PRU00159). A protein with two such domains gives two (the four Janus kinases, the six RSK and MSK
+     kinases, GCN2). A kinase without such a feature is left out; so are the six atypical families, whose
      catalytic domains have other folds or are annotated otherwise; so is a protein with no single model in the
      database. Each is listed in kinome.json under `left_out` with the reason.
   3. The model. The residues of the domain are cut out of the AlphaFold model (all atoms but hydrogen). Its mean pLDDT

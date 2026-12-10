@@ -1,0 +1,89 @@
+{
+ "what": "The scene 'kinome' is made of PREDICTED structures (AlphaFold DB), not measured ones, except the meshes pka_measured and pka_atp (PDB 1ATP). Read 2026-12-10.",
+ "data_sets": {
+  "AlphaFold Protein Structure Database (the predicted structures)": {
+   "url": "https://alphafold.ebi.ac.uk",
+   "files": "https://alphafold.ebi.ac.uk/files/AF-<UniProt accession>-F1-model_v6.cif (504 of the 512 accessions of the list; 8 are not there: O60229, O75962, P78527, Q13315, Q15772, Q5VST9, Q8WZ42, Q96Q15, all proteins longer than 2,700 residues)",
+   "version": "model_v6 (the API https://alphafold.ebi.ac.uk/api/prediction/P17612 answers latestVersion 6, toolUsed 'AlphaFold Monomer v2.0 pipeline', modelCreatedDate 2025-08-01)",
+   "licence": "CC BY 4.0",
+   "licence_sentences": [
+    {
+     "sentence": "AlphaFold data are available under the Creative Commons Attribution 4.0 International license (CC BY 4.0), except AlphaFold Kinome data, which are available under the Creative Commons Attribution–NonCommercial 4.0 International license (CC BY-NC 4.0). Commercial use of AlphaFold Kinome data is not permitted under that licence.",
+     "where": "https://alphafold.ebi.ac.uk/faq , question 'What licence applies to the predictions?' (the page is drawn by script; the sentence was read in the script file the page loads, chunk-QHAMJLMI.js, and is repeated on the home and download pages)"
+    },
+    {
+     "sentence": "Data in this file is available under a CC-BY-4.0 license.",
+     "where": "in every model file used, mmCIF category _pdbx_data_usage (e.g. https://alphafold.ebi.ac.uk/files/AF-P17612-F1-model_v6.cif), followed there by: 'ALPHAFOLD DATA, COPYRIGHT (2021) DEEPMIND TECHNOLOGIES LIMITED. THE INFORMATION PROVIDED IS THEORETICAL MODELLING ONLY AND CAUTION SHOULD BE EXERCISED IN ITS USE. ... IT IS AVAILABLE FOR ACADEMIC AND COMMERCIAL PURPOSES, UNDER CC-BY 4.0 LICENCE.'"
+    }
+   ],
+   "not_used": "The database also serves a separate data set NAMED 'AlphaFold Kinome' (a model that ranks which serine/threonine kinase could phosphorylate an observed site; FAQ 'What is AlphaFold Kinome?'), under CC BY-NC 4.0. NOTHING of it is used here: this scene is made only of the ordinary AlphaFold DB structure predictions (CC BY 4.0) of the human protein kinases. The scene's name 'kinome' means the set of kinases, not that data set.",
+   "citations_asked_for": [
+    "Jumper J, Evans R, Pritzel A, et al. (2021) Highly accurate protein structure prediction with AlphaFold. Nature 596:583-589. doi:10.1038/s41586-021-03819-2 (asked for in the FAQ 'How should I cite this resource?' and named in the _citation category of every model file)",
+    "Bertoni D, et al. (2025) AlphaFold Protein Structure Database 2025: a redesigned interface and updated structural coverage. Nucleic Acids Res 54(D1):D358 (asked for in the same FAQ answer, 2026-12-10; link https://academic.oup.com/nar/article/54/D1/D358/8340156)",
+    "Earlier database papers, which the FAQ no longer names: Varadi M, et al. (2022) Nucleic Acids Res 50:D439, doi:10.1093/nar/gkab1061; Varadi M, et al. (2024) Nucleic Acids Res 52:D368. The download page also names Fleming J, et al. (2025) J Mol Biol."
+   ],
+   "what_the_database_says_of_its_models": "FAQ 'How confident should I be in a prediction?': pLDDT is a per-residue estimate of confidence from 0 to 100, stored in the B-factor field; over 90 'expected to be modelled to high accuracy', 70 to 90 'modelled well (a generally good backbone prediction)', 50 to 70 'low confidence and should be treated with caution', under 50 'often have a ribbon-like appearance and should not be interpreted'. Elsewhere in the FAQ: 'AlphaFold does not predict the positions of any non-protein components found in experimental structures (such as cofactors, metals, ligands, ions, DNA/RNA, or post-translational modifications)'; 'Where a protein is known to have multiple conformations, AlphaFold usually only produces one of them'; the maximum length is 2,700 residues for proteomes and Swiss-Prot."
+  },
+  "UniProt: the list of kinases and their groups": {
+   "url": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/docs/pkinfam.txt",
+   "title": "Human and mouse protein kinases: classification and index (pkinfam.txt), release 2026_04 of 04-Nov-2026",
+   "licence": "CC BY 4.0",
+   "licence_sentences": [
+    {
+     "sentence": "Copyrighted by the UniProt Consortium, see https://www.uniprot.org/terms / Distributed under the Creative Commons Attribution (CC BY 4.0) License",
+     "where": "the last lines of pkinfam.txt itself"
+    },
+    {
+     "sentence": "We have chosen to apply the Creative Commons Attribution 4.0 International (CC BY 4.0) License to all copyrightable parts of our databases.",
+     "where": "https://www.uniprot.org/help/license (read as https://rest.uniprot.org/help/license)"
+    }
+   ],
+   "citations": [
+    "The UniProt Consortium, UniProt: the Universal Protein Knowledgebase (Nucleic Acids Res; see https://www.uniprot.org/help/publications)",
+    "the list itself cites Manning G, Whyte DB, Martinez R, Hunter T, Sudarsanam S (2002) The protein kinase complement of the human genome. Science 298:1912-1934. doi:10.1126/science.1075762, and Miranda-Saavedra D, Barton GJ (2007) Proteins 68:893-914"
+   ],
+   "what_it_gives": "512 human entries: 482 in ten groups (AGC, CAMK, CK1, CMGC, NEK, RGC, STE, TKL, Tyr, Other) and 30 in six atypical families (ADCK, Alpha-type, FAST, PDK/BCKDK, PI3/PI4-kinase, RIO-type)"
+  },
+  "UniProt: the kinase domain of each protein": {
+   "url": "https://rest.uniprot.org/uniprotkb/<accession>.json?fields=accession,id,gene_names,protein_name,length,sequence,ft_domain,ft_region,ft_act_site,ft_binding,ft_mod_res,cc_caution,cc_similarity,protein_families",
+   "licence": "CC BY 4.0 (the same sentence, https://www.uniprot.org/help/license)",
+   "what_is_taken": "every feature of type 'Domain' whose description begins 'Protein kinase' (their evidence is the PROSITE rule PRU00159), first and last residue; the 'Active site' features; the family text of the 'similarity' comment; the sequence (checked to be identical to the sequence of the AlphaFold model: it was, for all 504)"
+  },
+  "Protein Data Bank: the one measured structure": {
+   "entry": "1ATP",
+   "url": "https://www.rcsb.org/structure/1ATP ; record read at https://data.rcsb.org/rest/v1/core/entry/1ATP and .../polymer_entity/1ATP/1 and /2",
+   "what": "catalytic subunit of cAMP-dependent protein kinase (chain E, 350 residues, Mus musculus, UniProt P05132) with MnATP and the inhibitor peptide PKI(5-24) (chain I); X-ray diffraction, 2.2 A; deposited 1993-01-08",
+   "licence": "CC0 1.0",
+   "licence_sentence": {
+    "sentence": "The wwPDB policy states that data files contained in the PDB archive are available under the CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.",
+    "where": "https://www.rcsb.org/pages/usage-policy"
+   },
+   "citation": "Zheng J, Trafny EA, Knighton DR, Xuong NH, Taylor SS, Ten Eyck LF, Sowadski JM (1993) 2.2 A refined crystal structure of the catalytic subunit of cAMP-dependent protein kinase complexed with MnATP and a peptide inhibitor. Acta Crystallogr D 49:362. doi:10.1107/S0907444993000423",
+   "used": "chain E residues 43 to 297 (its numbering; 44 to 298 in UniProt numbering), with its phosphothreonine 197; the ATP and the two manganese ions. Left out: the rest of chain E, the inhibitor peptide, water"
+  }
+ },
+ "figures_from_other_sources": {
+  "518 kinase genes": "Manning et al. 2002, abstract: 'We identify 518 putative protein kinase genes' (https://pubmed.ncbi.nlm.nih.gov/12471243/; the full text was not opened)",
+  "more than three quarters of proteins phosphorylated": "Sharma K, et al. (2014) Ultradeep human phosphoproteome reveals a distinct regulatory nature of Tyr and Ser/Thr-based signaling. Cell Rep 8:1583, abstract: 'We detected more than three-quarters of cellular proteins as phosphoproteins' (one human cancer cell line; https://pubmed.ncbi.nlm.nih.gov/25159151/)",
+  "measured human kinase structures in the PDB": "our search of https://search.rcsb.org on 2026-12-10: polymer entities annotated with Pfam PF00069 or PF07714 and taxonomy lineage 9606: 6,936 entries, 314 different UniProt accessions",
+  "teaching text": "checked against OpenStax Biology 2e, sections 9.1 to 9.3 (Cell Communication) and 10.3 to 10.4 (https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors and following), read 2026-12-10; details beyond it (residue numbers, the subunits of PKA and AMPK, drugs) are standard biochemistry-text statements that were not each traced to a page"
+ },
+ "what_was_done": [
+  "list parsed; UniProt record and AlphaFold model fetched for each human accession (kinome-fetch.sh: three connections at most, 0.4 s after every request, cached, generic User-Agent)",
+  "the residues of each annotated kinase domain cut out of the model; mean pLDDT over its alpha carbons",
+  "each domain set as a rigid body on the kinase domain of protein kinase A (P17612, residues 44 to 298) by kinome_align.py: alpha carbons only, sequence alignment for a first pairing, then superposition and re-pairing by distance until stable, then a final fit discarding pairs over 0.3 nm. No outside structural-alignment program",
+  "the frame set on protein kinase A: small lobe up, large lobe down, the mouth of the ATP cleft toward the viewer (the direction in which the ATP of 1ATP is least covered)",
+  "residues with pLDDT under 50 not drawn (5,854 of 134,057 residues, in 274 domains)",
+  "surfaces: a Gaussian on every atom, level set, thinned (common.surface): 236 triangles for each of 478 domains; 3,200 for the six shown apart and for the measured structure; the ATP as balls of 0.17 nm radius, the manganese ions 0.14 nm",
+  "the layout (a grid by group, a front row) is made in web/src/micro/kinome.ts and is a drawing choice"
+ ],
+ "doubts": [
+  "The owner asked for 'the whole human kinome from AlphaFold'. AlphaFold DB now has a product called 'AlphaFold Kinome' (kinase-substrate predictions, CC BY-NC 4.0). This scene does not use it; if that product was what was meant, this is not it.",
+  "The kinase-domain ranges are UniProt's automatic PROSITE-rule annotation; some include long inserts (MASTL 35 to 835, SRPK1 80 to 653), and the catalytic domains of the atypical kinases are not annotated this way, so 30 kinases (mTOR, ATM, the alpha-kinases, the pyruvate dehydrogenase kinases and others) are left out.",
+  "Five kinases have no single model in AlphaFold DB (longer than 2,700 residues: titin, obscurin, SPEG, kalirin, TRIO); their fragment models exist only in the bulk proteome archive and were not fetched.",
+  "The superposition is our own simple method, not a published program. Its figures (RMSD, pairs kept, which residue lies on K73/D167/D185) are reproducible from the scripts but were not checked against TM-align or similar. The count of 50 domains lacking a catalytic residue equals Manning's 50 by coincidence of method, not by identity of the lists (ours includes the four WNK kinases, which are active).",
+  "The agreement of predicted and measured protein kinase A (0.059 nm) is not an independent test: 1ATP (1993) is in the Protein Data Bank that AlphaFold was trained on. The measured structure is of the mouse enzyme (3 of 255 residues differ in the domain).",
+  "Coarse and fine surfaces are made at different grid settings; the level of the coarse one was set so that it encloses about the same volume for protein kinase A (56 against 54 nm3). Coarse surfaces lie a median of 0.32 nm beyond the atom centres, fine ones 0.29 nm.",
+  "pLDDT is the model's own estimate of its accuracy, not a measured error."
+ ]
+}
