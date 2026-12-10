@@ -521,15 +521,48 @@ const scans = new Map<string, Map<string, THREE.BufferGeometry>>();
 /** Fetch the real data a scene is built from, if it has any: before it is built. */
 async function readyMicro(s: MicroScene) {
   const file = manifest.scans?.[s.key];
-  if (file && !scans.has(s.key)) scans.set(s.key, await loadScan(ASSETS, file, manifest));
+  if (file && !scans.has(s.key) && !microMade.has(s.key)) scans.set(s.key, await loadScan(ASSETS, file, manifest));
+}
+/** The scenes that are built, least recently used first. Only a few are kept: each holds its meshes in memory, and a
+ *  phone has little to spare. One that is dropped is built again when it is next opened. */
+const microKept: string[] = [], MICRO_KEEP = 4;
+/** in use: on screen, the place Back returns to, or holding the selection */
+function microBusy(s: MicroScene) {
+  const mine = new Set(meshesOf(byParent.get(microRef(s)) ?? []));
+  if (selected && mine.has(selected)) return true;
+  if (focus) for (const m of focus.meshes) if (mine.has(m)) return true;
+  return !!microFrom?.meshes.some((m) => mine.has(m));
+}
+/** Forget a built scene: its meshes leave the model and every index, and their memory is freed. */
+function dropMicro(s: MicroScene) {
+  const sys = systems.get('micro'), entries = byParent.get(microRef(s)) ?? [];
+  if (!sys) return;
+  const gone = new Set(meshesOf(entries)), ids = new Set(entries.map((o) => o.id)), mine = new Set(entries);
+  for (const m of gone) { sys.group.remove(m); (m.geometry as any).disposeBoundsTree?.(); m.geometry.dispose(); }
+  sys.meshes = sys.meshes.filter((m) => !gone.has(m)); sys.tris -= entries.reduce((a, o) => a + o.tris, 0);
+  for (const id of ids) byId.delete(id);
+  organs = organs.filter((o) => !mine.has(o));
+  for (const o of entries) { const l = (byName.get(o.name) ?? []).filter((x) => x !== o); if (l.length) byName.set(o.name, l); else byName.delete(o.name); }
+  bySystem.set('micro', (bySystem.get('micro') ?? []).filter((o) => !mine.has(o))); byParent.delete(microRef(s));
+  for (let i = removed.length - 1; i >= 0; i--) if (removed[i].meshes.some((m) => gone.has(m))) removed.splice(i, 1);
+  microMade.delete(s.key);
 }
 function buildMicro(s: MicroScene): OrganMesh[] {
+  const at = microKept.indexOf(s.key);
+  if (at >= 0) microKept.splice(at, 1);
+  microKept.push(s.key);
   if (!microMade.has(s.key)) {
+    for (const k of [...microKept]) {                                 // make room first: the oldest that is not in use goes
+      if (microKept.length <= MICRO_KEEP) break;
+      const old = MICRO.find((x) => x.key === k)!;
+      if (k !== s.key && !microBusy(old)) { dropMicro(old); microKept.splice(microKept.indexOf(k), 1); }
+    }
     microMade.add(s.key);
     const push = (map: Map<string, OrganEntry[]>, k: string, o: OrganEntry) => { const l = map.get(k); if (l) l.push(o); else map.set(k, [o]); };
     let sys = systems.get('micro');
     if (!sys) { sys = { name: 'micro', group: new THREE.Group(), meshes: [], tris: 0 }; sys.group.name = 'micro'; install(sys); }
     const built = s.build(scans.get(s.key)), topic = microTopics.find((t) => t.key === `micro-${s.key}`)!;
+    scans.delete(s.key);                                             // (built from: its geometry now belongs to the parts, or was copied)
     microFacts.set(s.key, built.facts);
     for (const p of built.parts) {
       p.geometry.computeBoundingBox();
