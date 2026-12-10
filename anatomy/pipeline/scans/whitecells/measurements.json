@@ -1,0 +1,659 @@
+{
+ "jurkat": {
+  "cell": {
+   "volume_um3": 609.2148598374401,
+   "equal_volume_ball_diameter_um": 10.517776919021507,
+   "principal_extents_um": [
+    22.824115878686115,
+    12.309171687808487,
+    7.044623362965956
+   ],
+   "bbox_um_data_x_y_z": [
+    12.352,
+    7.04,
+    22.78656
+   ],
+   "height_above_coverslip_um": 6.656,
+   "footprint_um2": 163.10509568,
+   "nucleus_volume_um3": 290.10316230656,
+   "nucleus_share_of_cell": 0.47619186830729926,
+   "nucleus_principal_extents_um": [
+    11.479101397215604,
+    9.141623687948469,
+    5.738777291100193
+   ],
+   "nucleus_equal_volume_ball_diameter_um": 8.213304929489592,
+   "cytoplasm_volume_um3": 319.11169753088006,
+   "nucleus_share_of_its_convex_hull": 0.9442556957269552,
+   "touches_block_face": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "body_volume_um3": 556.2080532889601,
+   "body_principal_extents_um": [
+    15.670379254393058,
+    10.804869335232697,
+    6.725614065886783
+   ],
+   "nucleus_surface_um2": 241.37288749657984
+  },
+  "membrane": {
+   "surface_area_whole_cell_um2": 510.4134822954521,
+   "surface_area_below_cut_um2": 390.1573399488509,
+   "cut_height_um": 2.2186666666666666,
+   "shell_nm": 200.0
+  },
+  "mito": {
+   "labelled_objects": 120,
+   "objects_at_least_0p01_um3": 120,
+   "volume_um3": 32.05717352448001,
+   "share_of_cell": 0.05262047208276237,
+   "share_of_cytoplasm": 0.10045753186900293,
+   "object_volume_um3_p50_p90_max": [
+    0.22172401664000002,
+    0.5065948528640001,
+    0.9062842368000001
+   ],
+   "mean_width_nm_4V_over_A": 510.49105412439553,
+   "note": "objects are the ids of the automatic segmentation: touching mitochondria can share an id and one mitochondrion can be split",
+   "volume_at_64nm_level_um3": 31.595277844480005
+  },
+  "er": {
+   "label_volume_um3": 33.11917957120001,
+   "label_volume_at_64nm_level_um3": 28.613783060480003,
+   "volume_without_envelope_zone_um3": 22.055797882880004,
+   "share_of_cell": 0.03620364396358497,
+   "share_of_cytoplasm": 0.06911623125550166,
+   "label_share_of_cell_with_envelope": 0.05436370934884511,
+   "share_of_it_below_the_cut": 0.5435246825218201,
+   "envelope_zone_nm": 192.0,
+   "envelope_label_um3": 7.0262848716800015,
+   "note": "the ER class includes the nuclear envelope; the zone within envelope_zone_nm of the nucleus is left out of the mesh and of the shares"
+  },
+  "golgi": {
+   "volume_um3": 4.376122081280001,
+   "volume_at_32nm_level_um3": 4.24321941504,
+   "share_of_cell": 0.007183216250581451,
+   "share_of_cytoplasm": 0.013713449287945732,
+   "pieces_over_0p05_um3": [
+    3.64937216,
+    0.1039859712
+   ],
+   "extent_um_data_x_y_z": [
+    7.968,
+    4.608,
+    13.26464
+   ]
+  },
+  "endosomes": {
+   "labelled_objects": 1494,
+   "label_volume_um3": 6.068997488640001,
+   "counted_at_least_nm": 150.0,
+   "counted": 543,
+   "counted_volume_um3": 5.05752256512,
+   "drawn_at_least_nm": 250.0,
+   "drawn": 127,
+   "drawn_volume_um3": 3.44926257152,
+   "equal_volume_diameter_nm_of_counted_p10_p50_p90_max": [
+    157.07030489905543,
+    202.8120807374603,
+    308.81367051743644,
+    1009.5567581784144
+   ],
+   "triangles_before_weld": 2444,
+   "label_volume_at_32nm_level_um3": 5.77260224512,
+   "share_of_cell": 0.009961998448723693,
+   "share_of_cytoplasm": 0.019018411219641082
+  },
+  "lysosomes": {
+   "labelled_objects": 3,
+   "label_volume_um3": 0.03720880128000001,
+   "counted": 1,
+   "drawn": 0,
+   "label_volume_at_32nm_level_um3": 0.00653787136,
+   "share_of_cell": 6.107664755572216e-05,
+   "share_of_cytoplasm": 0.00011660118249472618
+  },
+  "lipid_droplets": {
+   "labelled_objects": 375,
+   "label_volume_um3": 2.7659352473600003,
+   "counted_at_least_nm": 150.0,
+   "counted": 180,
+   "counted_volume_um3": 2.54247108608,
+   "drawn_at_least_nm": 250.0,
+   "drawn": 79,
+   "drawn_volume_um3": 2.161950064640001,
+   "equal_volume_diameter_nm_of_counted_p10_p50_p90_max": [
+    161.93530891691333,
+    234.7918766336228,
+    390.07461789462286,
+    638.6531254090831
+   ],
+   "triangles_before_weld": 1468,
+   "label_volume_at_32nm_level_um3": 2.7048188313600003,
+   "share_of_cell": 0.004540163790650229,
+   "share_of_cytoplasm": 0.00866760845422266
+  },
+  "nucleolus_seg": {
+   "volume_in_nucleus_um3": 5.00891123712,
+   "share_of_nucleus": 0.017265965656130786
+  },
+  "chrom_seg": {
+   "volume_in_nucleus_um3": 54.50781163520001,
+   "share_of_nucleus": 0.18789113225039614
+  },
+  "frame": {
+   "data_set": "jrc_jurkat-1",
+   "centre_nm_data": [
+    30304.0,
+    832.0,
+    11668.480000000001
+   ],
+   "coverslip_y_nm": 832.0,
+   "top_y_nm": 7488.0,
+   "cut_y_nm": 3050.6666666666665,
+   "crop_lo_vox_64nm": [
+    373,
+    3,
+    1
+   ],
+   "crop_hi_vox_64nm": [
+    574,
+    121,
+    423
+   ],
+   "voxel_nm_used": [
+    64.0,
+    64.0,
+    55.040000000000006
+   ],
+   "voxel_nm_small_parts": [
+    32.0,
+    32.0,
+    27.52
+   ],
+   "turn_about_z_deg": 0.0,
+   "placed_at_um": [
+    15.5,
+    11.0
+   ],
+   "placed_centre_in_file_um": [
+    15.42171484375,
+    11.8069462890625,
+    -2.9259957275390622
+   ]
+  },
+  "triangles": {
+   "membrane": 9000,
+   "nucleus": 3000,
+   "mito": 6982,
+   "er": 6998,
+   "golgi": 2500,
+   "endosomes": 2444,
+   "lipid_droplets": 1468
+  }
+ },
+ "macrophage": {
+  "cell": {
+   "volume_um3": 1696.8276403814398,
+   "equal_volume_ball_diameter_um": 14.798341180195077,
+   "principal_extents_um": [
+    33.31097858979129,
+    26.871881135148826,
+    6.286306135552652
+   ],
+   "bbox_um_data_x_y_z": [
+    28.416,
+    6.272,
+    32.63231999999999
+   ],
+   "height_above_coverslip_um": 6.016,
+   "footprint_um2": 718.7118489599999,
+   "nucleus_volume_um3": 391.13613901823993,
+   "nucleus_share_of_cell": 0.2305102355182723,
+   "nucleus_principal_extents_um": [
+    17.251090806444434,
+    12.843410456962111,
+    4.1654476128909
+   ],
+   "nucleus_equal_volume_ball_diameter_um": 9.073533368451512,
+   "cytoplasm_volume_um3": 1305.6915013632,
+   "nucleus_share_of_its_convex_hull": 0.8156764018443938,
+   "touches_block_face": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "body_volume_um3": 1275.01376421888,
+   "body_principal_extents_um": [
+    25.027764402275448,
+    21.729603583878028,
+    5.270701454892163
+   ],
+   "nucleus_surface_um2": 465.2544875119121
+  },
+  "membrane": {
+   "surface_area_whole_cell_um2": 1716.0535637269984,
+   "surface_area_below_cut_um2": 1569.7811072883937,
+   "cut_height_um": 2.005333333333333,
+   "shell_nm": 200.0
+  },
+  "mito": {
+   "labelled_objects": 526,
+   "objects_at_least_0p01_um3": 526,
+   "volume_um3": 54.42250555391999,
+   "share_of_cell": 0.032073089958439174,
+   "share_of_cytoplasm": 0.04168098321625015,
+   "object_volume_um3_p50_p90_max": [
+    0.06462898176,
+    0.22746759167999997,
+    1.1263279104
+   ],
+   "mean_width_nm_4V_over_A": 286.01571477037925,
+   "note": "objects are the ids of the automatic segmentation: touching mitochondria can share an id and one mitochondrion can be split",
+   "volume_at_64nm_level_um3": 52.70157656063999
+  },
+  "er": {
+   "label_volume_um3": 191.77052504063997,
+   "label_volume_at_64nm_level_um3": 165.83356317695998,
+   "volume_without_envelope_zone_um3": 168.30453448703997,
+   "share_of_cell": 0.09918776102044508,
+   "share_of_cytoplasm": 0.1289006892603058,
+   "label_share_of_cell_with_envelope": 0.11301709170504244,
+   "share_of_it_below_the_cut": 0.6360760927200317,
+   "envelope_zone_nm": 192.0,
+   "envelope_label_um3": 18.895444377599997,
+   "note": "the ER class includes the nuclear envelope; the zone within envelope_zone_nm of the nucleus is left out of the mesh and of the shares"
+  },
+  "golgi": {
+   "volume_um3": 12.301481902079999,
+   "volume_at_32nm_level_um3": 12.104281620480002,
+   "share_of_cell": 0.00724969443526667,
+   "share_of_cytoplasm": 0.00942143062831971,
+   "pieces_over_0p05_um3": [
+    9.97488328704,
+    0.14602076160000002,
+    0.08199733248,
+    0.08040087552000001,
+    0.07605190656000001,
+    0.06754664448,
+    0.060114862080000005,
+    0.05672927232000001,
+    0.052325253120000005
+   ],
+   "extent_um_data_x_y_z": [
+    17.536,
+    4.928,
+    20.428800000000003
+   ]
+  },
+  "endosomes": {
+   "labelled_objects": 5034,
+   "label_volume_um3": 18.2894272512,
+   "counted_at_least_nm": 150.0,
+   "counted": 1670,
+   "counted_volume_um3": 14.955333550080002,
+   "drawn_at_least_nm": 250.0,
+   "drawn": 540,
+   "drawn_volume_um3": 10.391448453120002,
+   "equal_volume_diameter_nm_of_counted_p10_p50_p90_max": [
+    159.37019644341402,
+    216.48574403172398,
+    322.4061590515152,
+    818.1339614153588
+   ],
+   "triangles_before_weld": 7270,
+   "label_volume_at_32nm_level_um3": 17.4807908352,
+   "share_of_cell": 0.010778600498921985,
+   "share_of_cytoplasm": 0.014007464421806396
+  },
+  "lysosomes": {
+   "labelled_objects": 4217,
+   "label_volume_um3": 17.05885827072,
+   "counted_at_least_nm": 150.0,
+   "counted": 1636,
+   "counted_volume_um3": 14.345927393280002,
+   "drawn_at_least_nm": 250.0,
+   "drawn": 346,
+   "drawn_volume_um3": 9.501038346240001,
+   "equal_volume_diameter_nm_of_counted_p10_p50_p90_max": [
+    157.97824590306067,
+    195.89448614830718,
+    303.1573733999193,
+    1269.9073437625032
+   ],
+   "triangles_before_weld": 7666,
+   "label_volume_at_32nm_level_um3": 16.31724896256,
+   "share_of_cell": 0.010053383068939895,
+   "share_of_cytoplasm": 0.013064999085090002
+  },
+  "lipid_droplets": {
+   "labelled_objects": 516,
+   "label_volume_um3": 2.5122521088,
+   "counted_at_least_nm": 150.0,
+   "counted": 242,
+   "counted_volume_um3": 2.23371853824,
+   "drawn_at_least_nm": 250.0,
+   "drawn": 116,
+   "drawn_volume_um3": 1.7374956748800001,
+   "equal_volume_diameter_nm_of_counted_p10_p50_p90_max": [
+    160.7382478763795,
+    245.36171910159464,
+    328.2505698744948,
+    426.5195922959168
+   ],
+   "triangles_before_weld": 1410,
+   "label_volume_at_32nm_level_um3": 2.4636083404800004,
+   "share_of_cell": 0.0014805582187683223,
+   "share_of_cytoplasm": 0.0019240778592623886
+  },
+  "nucleolus_seg": {
+   "volume_in_nucleus_um3": 0.10437525503999999,
+   "share_of_nucleus": 0.00026685147350992444
+  },
+  "chrom_seg": {
+   "volume_in_nucleus_um3": 12.81503526912,
+   "share_of_nucleus": 0.03276361857353813
+  },
+  "frame": {
+   "data_set": "jrc_macrophage-2",
+   "centre_nm_data": [
+    21056.0,
+    896.0,
+    19810.559999999994
+   ],
+   "coverslip_y_nm": 896.0,
+   "top_y_nm": 6912.0,
+   "cut_y_nm": 2901.333333333333,
+   "crop_lo_vox_64nm": [
+    103,
+    6,
+    61
+   ],
+   "crop_hi_vox_64nm": [
+    555,
+    112,
+    676
+   ],
+   "voxel_nm_used": [
+    64.0,
+    64.0,
+    53.75999999999999
+   ],
+   "voxel_nm_small_parts": [
+    32.0,
+    32.0,
+    26.880000000000003
+   ],
+   "turn_about_z_deg": 90.0,
+   "placed_at_um": [
+    -13.5,
+    0.0
+   ],
+   "placed_centre_in_file_um": [
+    -13.57828515625,
+    0.8069462890625001,
+    -2.9259957275390622
+   ]
+  },
+  "triangles": {
+   "membrane": 22000,
+   "nucleus": 4000,
+   "mito": 15756,
+   "er": 19998,
+   "golgi": 4500,
+   "endosomes": 7270,
+   "lysosomes": 7666,
+   "lipid_droplets": 1410
+  }
+ },
+ "ctl": {
+  "cell": {
+   "volume_um3": 603.3411932160001,
+   "equal_volume_ball_diameter_um": 10.483865770474694,
+   "principal_extents_um": [
+    20.367601802140403,
+    14.353850239051043,
+    8.487723094731304
+   ],
+   "bbox_um_data_x_y_z": [
+    14.528,
+    7.872,
+    20.352
+   ],
+   "height_above_coverslip_um": 7.552,
+   "footprint_um2": 188.653568,
+   "nucleus_volume_um3": 146.366529536,
+   "nucleus_share_of_cell": 0.24259329742731464,
+   "nucleus_principal_extents_um": [
+    9.695522066627186,
+    6.424894917581957,
+    5.021563393611102
+   ],
+   "nucleus_equal_volume_ball_diameter_um": 6.538544007056622,
+   "cytoplasm_volume_um3": 456.97466368000005,
+   "nucleus_share_of_its_convex_hull": 0.9274360233631885,
+   "nucleus_note": "the nucleus label is the envelope only and has holes; the nucleus is the space it encloses (cells.ctl_nucleus)",
+   "envelope_label_um3": 12.700090368000001,
+   "touches_block_face": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "membrane": {
+   "surface_area_whole_cell_um2": 684.829462763523,
+   "surface_area_below_cut_um2": 464.6302558444625,
+   "cut_height_um": 2.517333333333333,
+   "shell_nm": 200.0,
+   "contact_with_cancer_cell_um2": 194.12895858380207,
+   "contact_share_of_surface": 0.28347051220668107
+  },
+  "mito": {
+   "connected_pieces_at_least_0p01_um3": 30,
+   "volume_um3": 14.180282368,
+   "share_of_cell": 0.023502924261502176,
+   "share_of_cytoplasm": 0.03103078462557795,
+   "piece_volume_um3_p50_max": [
+    0.269221888,
+    1.6363028480000001
+   ],
+   "in_cancer_cell_in_whole_block_um3": 194.10347622400002,
+   "volume_at_64nm_level_um3": 13.983809536
+  },
+  "granules": {
+   "connected_pieces": 17,
+   "volume_um3": 27.118084096,
+   "share_of_cell": 0.04494651517402948,
+   "share_of_cytoplasm": 0.05934264249492318,
+   "equal_volume_diameter_nm_sorted": [
+    2544.053584544054,
+    2202.5140550347633,
+    1987.3212939828961,
+    1573.3367621181208,
+    1282.4612538243684,
+    1280.2250483220482,
+    1207.3194846461336,
+    1197.04245262425,
+    1192.600262039134,
+    1059.8662185607357,
+    822.1570012628113,
+    801.131695807514,
+    759.7694065429492,
+    657.6021308363305,
+    623.01161506025,
+    375.79331916610926,
+    324.10326350802785
+   ],
+   "distance_of_each_from_contact_centre_um": [
+    1.6795213132328197,
+    1.8856547998249191,
+    2.4742517308458467,
+    2.65338240642764,
+    3.0504682342070666,
+    3.5513873855098588,
+    3.684141041437352,
+    4.461950048570398,
+    4.542102801326099,
+    4.918080757947886,
+    5.547494874304266,
+    6.094881416144176,
+    7.373280673453124,
+    7.6642502843397065,
+    7.724700846273515,
+    7.895327256357454,
+    8.23637111614629
+   ],
+   "lyso_label_in_cancer_cell_um3": 0.004194304,
+   "volume_at_64nm_level_um3": 27.009744896
+  },
+  "er": {
+   "label_volume_um3": 7.249227776000001,
+   "label_volume_at_64nm_level_um3": 4.147380224,
+   "share_of_cell": 0.012015138129984653,
+   "share_of_cytoplasm": 0.01586352231789447,
+   "share_of_it_below_the_cut": 0.6134229898452759
+  },
+  "golgi": {
+   "volume_um3": 1.668435968,
+   "volume_at_32nm_level_um3": 1.6277504,
+   "share_of_cell": 0.002765327457763503,
+   "share_of_cytoplasm": 0.003651046984890031,
+   "extent_um_data_x_y_z": [
+    3.712,
+    3.584,
+    3.264
+   ],
+   "distance_from_contact_centre_um": 3.607987019662836
+  },
+  "centrosome": {
+   "label_volume_um3": 0.013893632000000001,
+   "distance_from_contact_centre_um": 2.726554376439219,
+   "drawn": false
+  },
+  "nucleus_centre_distance_from_contact_centre_um": 4.664432690335359,
+  "target": {
+   "volume_in_whole_block_um3": 4879.454568448,
+   "bbox_in_block_um_data_x_y_z": [
+    46.784,
+    8.0,
+    62.912
+   ],
+   "reaches_block_faces": true,
+   "volume_in_window_um3": 1109.67652352,
+   "volume_drawn_below_the_cut_um3": 279.977918464,
+   "window_um_data_x_y_z": [
+    18.048,
+    8.96,
+    24.96
+   ],
+   "other_cells_in_window_um3": 40.50386944
+  },
+  "frame": {
+   "data_set": "jrc_ctl-id8-2",
+   "centre_nm_data": [
+    38816.0,
+    768.0,
+    32576.0
+   ],
+   "coverslip_y_nm": 768.0,
+   "top_y_nm": 8320.0,
+   "cut_y_nm": 3285.333333333333,
+   "crop_lo_vox_64nm": [
+    442,
+    0,
+    314
+   ],
+   "crop_hi_vox_64nm": [
+    724,
+    140,
+    704
+   ],
+   "voxel_nm_used": [
+    64.0,
+    64.0,
+    64.0
+   ],
+   "voxel_nm_small_parts": [
+    32.0,
+    32.0,
+    32.0
+   ],
+   "contact_centre_nm_data": [
+    35824.09893634589,
+    3989.1921960267964,
+    32123.119697299077
+   ],
+   "turn_about_z_deg": 0.0,
+   "placed_at_um": [
+    15.5,
+    -8.0
+   ],
+   "placed_centre_in_file_um": [
+    15.42171484375,
+    -7.1930537109375,
+    -2.9259957275390622
+   ]
+  },
+  "triangles": {
+   "membrane": 9000,
+   "nucleus": 3000,
+   "mito": 3476,
+   "granules": 2464,
+   "er": 2996,
+   "golgi": 1500,
+   "target": 7000
+  }
+ },
+ "scene": {
+  "unit": "micrometre",
+  "axes": "x = data z, y = data x, z = data y (height above the coverslip); each cell turned about z and moved; no mirroring, no resizing",
+  "shift_um": [
+   0.07828515625000065,
+   -0.8069462890625001,
+   2.9259957275390622
+  ],
+  "size_um": [
+   55.771640624999996,
+   35.410486328125,
+   6.829891357421875
+  ],
+  "total_triangles": 144428,
+  "nodes": {
+   "jurkat_membrane": 9000,
+   "jurkat_nucleus": 3000,
+   "jurkat_mito": 6982,
+   "jurkat_er": 6998,
+   "jurkat_golgi": 2500,
+   "jurkat_endosomes": 2444,
+   "jurkat_lipid_droplets": 1468,
+   "macrophage_membrane": 22000,
+   "macrophage_nucleus": 4000,
+   "macrophage_mito": 15756,
+   "macrophage_er": 19998,
+   "macrophage_golgi": 4500,
+   "macrophage_endosomes": 7270,
+   "macrophage_lysosomes": 7666,
+   "macrophage_lipid_droplets": 1410,
+   "ctl_membrane": 9000,
+   "ctl_nucleus": 3000,
+   "ctl_mito": 3476,
+   "ctl_granules": 2464,
+   "ctl_er": 2996,
+   "ctl_golgi": 1500,
+   "target_cell": 7000
+  },
+  "shell_nm": 200.0,
+  "cut_share_of_height": 0.3333333333333333
+ }
+}

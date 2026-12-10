@@ -1,0 +1,521 @@
+{
+ "about": "The data behind web/public/assets/micro-whitecells.glb (scene 'whitecells', web/src/micro/whitecells.ts): where they come from, their licence as stated on their own records, what was done to them, and what is doubtful. build.py's docstring says the same in prose; measurements.json holds every number.",
+ "read_on": "2026-12-10",
+ "file": {
+  "name": "micro-whitecells.glb",
+  "unit": "micrometres",
+  "triangles": 144428,
+  "size_um": [
+   55.771640624999996,
+   35.410486328125,
+   6.829891357421875
+  ],
+  "frame": "scene x = data z, y = data x, z = data y (the height above the coverslip the cells lay on); a rotation, no mirroring. Each cell is then turned about z and moved in the plane (frame.turn_about_z_deg and frame.placed_centre_in_file_um of each data set below); nothing is resized. Seen from +z one looks down on the cells."
+ },
+ "collection": "OpenOrganelle (https://openorganelle.janelia.org), HHMI Janelia Research Campus, COSEM / CellMap project team",
+ "licence": {
+  "name": "CC BY 4.0",
+  "sentence_figshare": "\"license\": {\"value\": 1, \"name\": \"CC BY 4.0\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"} (the figshare records of 10.25378/janelia.13114259, .13117697, .13114343 and .13117745)",
+  "sentence_datacite": "\"rights\": \"Creative Commons Attribution 4.0 International\", \"rightsUri\": \"https://creativecommons.org/licenses/by/4.0/legalcode\", \"rightsIdentifier\": \"cc-by-4.0\" (the DataCite records of all six DOIs, including 10.6084/m9.figshare.14447541 and .19196318)",
+  "sentence_bucket": "\"License: CC-BY-4.0\" (AWS Open Data registry entry of s3://janelia-cosem-datasets, https://github.com/awslabs/open-data-registry/blob/main/datasets/janelia-cosem.yaml)",
+  "stated_at": "each record below: licence_on_figshare_record (read at figshare_record_read_at) and licence_on_doi_registry_record (read at doi_registry_record_read_at)"
+ },
+ "citations": [
+  "Xu, C. S. et al. An open-access volume electron microscopy atlas of whole cells and tissues. Nature 599, 147-151 (2021). https://doi.org/10.1038/s41586-021-03992-4",
+  "Heinrich, L. et al. Whole-cell organelle segmentation in volume electron microscopy. Nature 599, 141-146 (2021). https://doi.org/10.1038/s41586-021-03977-3",
+  "Ritter, A. T. et al. ESCRT-mediated membrane repair protects tumor-derived cells against T cell attack. Science 376, 377-382 (2022). https://doi.org/10.1126/science.abl3855 (title and pages from Crossref; the paper itself was not read)",
+  "and the citation_asked_for of each of the six records below"
+ ],
+ "method": "Cultured cells, high-pressure frozen, freeze-substituted (2% OsO4, 0.1% uranyl acetate, 3% water in acetone), embedded in Eponate 12 resin, imaged by focused-ion-beam scanning electron microscopy (FIB-SEM) at Janelia.",
+ "data_sets": {
+  "jrc_jurkat-1": {
+   "part_of_scene": "jurkat",
+   "species": "Homo sapiens",
+   "specimen": "Jurkat, clone E6-1 (ATCC TIB-152): a T-lymphocyte cell line (grown from a T-cell leukaemia; the origin of the line is general knowledge, not in the record)",
+   "openorganelle": {
+    "title": "Immortalized T-Cells (Jurkat)",
+    "sample": "Wild-type Jurkats. Clone E6-1 (ATCC TIB-152)",
+    "organism": [
+     "Human"
+    ],
+    "type": [
+     "Cell culture"
+    ],
+    "protocol": "High pressure freezing, freeze-substitution resin embedding with 2% OsO₄ 0.1% UA 3% H₂O in acetone; resin embedding in Eponate 12.",
+    "contributions": "Sample provided by Huxley Hoffman and Schuyler van Engelenburg (U. Denver), prepared for imaging by Gleb Shtengel (HHMI/Janelia), with imaging and post-processing by C. Shan Xu (HHMI/Janelia). Segmentation and analysis by COSEM Project Team (HHMI/Janelia).",
+    "voxel_nm": {
+     "x": 4.0,
+     "y": 4.0,
+     "z": 3.44
+    },
+    "block_um": {
+     "x": 40.0,
+     "y": 12.0,
+     "z": 29.0
+    },
+    "imaged": "2018-08-10",
+    "read_at": "https://raw.githubusercontent.com/janelia-cosem/fibsem-metadata/stable/api/jrc_jurkat-1/manifest.json"
+   },
+   "images": {
+    "doi": "https://doi.org/10.25378/janelia.13114259",
+    "title": "Isotropic 3D electron microscopy reference data of wild-type, immortalized T-Cells (jrc_jurkat-1)",
+    "version": 2,
+    "published": "2024-12-12",
+    "licence_on_figshare_record": {
+     "value": 1,
+     "name": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "figshare_record_read_at": "https://api.figshare.com/v2/articles/13114259",
+    "landing_page": "https://janelia.figshare.com/articles/dataset/Isotropic_3D_electron_microscopy_reference_data_of_wild-type_immortalized_T-Cells_jrc_jurkat-1_/13114259",
+    "licence_on_doi_registry_record": [
+     {
+      "rights": "Creative Commons Attribution 4.0 International",
+      "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "schemeUri": "https://spdx.org/licenses/",
+      "rightsIdentifier": "cc-by-4.0",
+      "rightsIdentifierScheme": "SPDX"
+     }
+    ],
+    "doi_registry_record_read_at": "https://api.datacite.org/dois/10.25378/janelia.13114259",
+    "citation_asked_for": "Technology Group, FIB-SEM; CellMap Project Team; Bennett, Davis; Hess, Harald; Hoffman, Huxley; van Engelenburg, Schuyler; et al. (2020). Isotropic 3D electron microscopy reference data of wild-type, immortalized T-Cells (jrc_jurkat-1). Janelia Research Campus. Dataset. https://doi.org/10.25378/janelia.13114259.v2"
+   },
+   "segmentations": {
+    "doi": "https://doi.org/10.25378/janelia.13117697",
+    "title": "Automatic segmentation of organelles in isotropic electron microscopy data of immortalized wild-type T-Cell (jrc_jurkat-1)",
+    "version": 1,
+    "published": "2020-11-13",
+    "licence_on_figshare_record": {
+     "value": 1,
+     "name": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "figshare_record_read_at": "https://api.figshare.com/v2/articles/13117697",
+    "landing_page": "https://janelia.figshare.com/articles/dataset/Automatic_segmentation_of_organelles_in_isotropic_electron_microscopy_data_of_immortalized_wild-type_T-Cell_jrc_jurkat-1_/13117697",
+    "licence_on_doi_registry_record": [
+     {
+      "rights": "Creative Commons Attribution 4.0 International",
+      "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "schemeUri": "https://spdx.org/licenses/",
+      "rightsIdentifier": "cc-by-4.0",
+      "rightsIdentifierScheme": "SPDX"
+     }
+    ],
+    "doi_registry_record_read_at": "https://api.datacite.org/dois/10.25378/janelia.13117697",
+    "citation_asked_for": "Heinrich, Larissa; Bennett, Davis; Ackerman, David; Park, Woohyun; Bogovic, John; Eckstein, Nils; et al. (2020). Automatic segmentation of organelles in isotropic electron microscopy data of immortalized wild-type T-Cell (jrc_jurkat-1). Janelia Research Campus. Dataset. https://doi.org/10.25378/janelia.13117697.v1"
+   },
+   "bucket": "s3://janelia-cosem-datasets/jrc_jurkat-1/jrc_jurkat-1.n5/ (anonymous HTTPS: https://janelia-cosem-datasets.s3.amazonaws.com/jrc_jurkat-1/jrc_jurkat-1.n5/<path>)",
+   "fetched": {
+    "total": "508 chunks, 49 MB",
+    "by_label_and_level": {
+     "labels/chrom_seg/s4": "4 chunks, 0.8 MB",
+     "labels/ecs_pred/s4": "84 chunks, 12.0 MB",
+     "labels/endo_seg/s2": "55 chunks, 3.4 MB",
+     "labels/endo_seg/s3": "12 chunks, 1.1 MB",
+     "labels/er_seg/s2": "55 chunks, 9.0 MB",
+     "labels/er_seg/s4": "4 chunks, 0.6 MB",
+     "labels/golgi_seg/s2": "15 chunks, 1.0 MB",
+     "labels/golgi_seg/s3": "11 chunks, 0.4 MB",
+     "labels/ld_seg/s2": "54 chunks, 2.9 MB",
+     "labels/ld_seg/s3": "12 chunks, 0.8 MB",
+     "labels/lyso_seg/s2": "17 chunks, 0.6 MB",
+     "labels/lyso_seg/s3": "1 chunks, 0.0 MB",
+     "labels/mito_seg/s2": "39 chunks, 3.5 MB",
+     "labels/mito_seg/s4": "4 chunks, 0.3 MB",
+     "labels/ne_seg/s2": "47 chunks, 3.0 MB",
+     "labels/nucleolus_seg/s4": "3 chunks, 0.1 MB",
+     "labels/nucleus_seg/s4": "7 chunks, 0.6 MB",
+     "labels/pm_pred/s4": "84 chunks, 9.1 MB"
+    }
+   },
+   "frame": {
+    "data_set": "jrc_jurkat-1",
+    "centre_nm_data": [
+     30304.0,
+     832.0,
+     11668.480000000001
+    ],
+    "coverslip_y_nm": 832.0,
+    "top_y_nm": 7488.0,
+    "cut_y_nm": 3050.6666666666665,
+    "crop_lo_vox_64nm": [
+     373,
+     3,
+     1
+    ],
+    "crop_hi_vox_64nm": [
+     574,
+     121,
+     423
+    ],
+    "voxel_nm_used": [
+     64.0,
+     64.0,
+     55.040000000000006
+    ],
+    "voxel_nm_small_parts": [
+     32.0,
+     32.0,
+     27.52
+    ],
+    "turn_about_z_deg": 0.0,
+    "placed_at_um": [
+     15.5,
+     11.0
+    ],
+    "placed_centre_in_file_um": [
+     15.42171484375,
+     11.8069462890625,
+     -2.9259957275390622
+    ]
+   },
+   "segmentation_made_by": "Automatic: 3D networks of the COSEM team (Heinrich et al. 2021), trained on small blocks annotated by people (labels/gt in the same N5), refined automatically, not proofread. The record is titled \"Automatic segmentation of organelles ...\".",
+   "chosen_cell": "the cell whose nucleus has id 10 in labels/nucleus_seg: the only one of the eleven in the block that stands free of its neighbours and whose nucleus is whole. The tip of its tail lies within 0.3 um of the block face at z = 0, so the tail may be cut short."
+  },
+  "jrc_macrophage-2": {
+   "part_of_scene": "macrophage",
+   "species": "Homo sapiens",
+   "specimen": "THP-1 (ATCC TIB-202), a monocyte cell line, treated with PMA to become macrophages (the line comes from a monocytic leukaemia: general knowledge, not in the record)",
+   "openorganelle": {
+    "title": "Macrophage cell",
+    "sample": "Wild-type THP-1 macrophage. THP-1 human monocyte cell line (ATCC TIB-202) treated with PMA to differentiate into macrophages",
+    "organism": [
+     "Human"
+    ],
+    "type": [
+     "Cell culture"
+    ],
+    "protocol": "High pressure freezing, freeze-substitution resin embedding with 2% OsO₄ 0.1% UA 3% H₂O in acetone; resin embedding in Eponate 12.",
+    "contributions": "Sample provided by Huxley Hoffman and Schuyler van Engelenburg (U. Denver), prepared for imaging by Gleb Shtengel (HHMI/Janelia), with imaging and post-processing by C. Shan Xu (HHMI/Janelia). Segmentation and analysis by COSEM Project Team (HHMI/Janelia).",
+    "voxel_nm": {
+     "x": 4.0,
+     "y": 4.0,
+     "z": 3.36
+    },
+    "block_um": {
+     "x": 40.0,
+     "y": 8.0,
+     "z": 37.0
+    },
+    "imaged": "2018-11-11",
+    "read_at": "https://raw.githubusercontent.com/janelia-cosem/fibsem-metadata/stable/api/jrc_macrophage-2/manifest.json"
+   },
+   "images": {
+    "doi": "https://doi.org/10.25378/janelia.13114343",
+    "title": "Isotropic 3D electron microscopy reference data of wild-type, THP-1 macrophage (jrc_macrophage-2)",
+    "version": 2,
+    "published": "2024-12-12",
+    "licence_on_figshare_record": {
+     "value": 1,
+     "name": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "figshare_record_read_at": "https://api.figshare.com/v2/articles/13114343",
+    "landing_page": "https://janelia.figshare.com/articles/dataset/Isotropic_3D_electron_microscopy_reference_data_of_wild-type_THP-1_macrophage_jrc_macrophage-2_/13114343",
+    "licence_on_doi_registry_record": [
+     {
+      "rights": "Creative Commons Attribution 4.0 International",
+      "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "schemeUri": "https://spdx.org/licenses/",
+      "rightsIdentifier": "cc-by-4.0",
+      "rightsIdentifierScheme": "SPDX"
+     }
+    ],
+    "doi_registry_record_read_at": "https://api.datacite.org/dois/10.25378/janelia.13114343",
+    "citation_asked_for": "Technology Group, FIB-SEM; CellMap Project Team; Bennett, Davis; Hess, Harald; Hoffman, Huxley; Shtengel, Gleb; et al. (2020). Isotropic 3D electron microscopy reference data of wild-type, THP-1 macrophage (jrc_macrophage-2). Janelia Research Campus. Dataset. https://doi.org/10.25378/janelia.13114343.v2"
+   },
+   "segmentations": {
+    "doi": "https://doi.org/10.25378/janelia.13117745",
+    "title": "Automatic segmentation of organelles in isotropic electron microscopy data of wild-type THP-1 macrophage (jrc_macrophage-2)",
+    "version": 1,
+    "published": "2020-11-13",
+    "licence_on_figshare_record": {
+     "value": 1,
+     "name": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "figshare_record_read_at": "https://api.figshare.com/v2/articles/13117745",
+    "landing_page": "https://janelia.figshare.com/articles/dataset/Automatic_segmentation_of_organelles_in_isotropic_electron_microscopy_data_of_wild-type_THP-1_macrophage_jrc_macrophage-2_/13117745",
+    "licence_on_doi_registry_record": [
+     {
+      "rights": "Creative Commons Attribution 4.0 International",
+      "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "schemeUri": "https://spdx.org/licenses/",
+      "rightsIdentifier": "cc-by-4.0",
+      "rightsIdentifierScheme": "SPDX"
+     }
+    ],
+    "doi_registry_record_read_at": "https://api.datacite.org/dois/10.25378/janelia.13117745",
+    "citation_asked_for": "Heinrich, Larissa; Bennett, Davis; Ackerman, David; Park, Woohyun; Bogovic, John; Eckstein, Nils; et al. (2020). Automatic segmentation of organelles in isotropic electron microscopy data of wild-type THP-1 macrophage (jrc_macrophage-2). Janelia Research Campus. Dataset. https://doi.org/10.25378/janelia.13117745.v1"
+   },
+   "bucket": "s3://janelia-cosem-datasets/jrc_macrophage-2/jrc_macrophage-2.n5/ (anonymous HTTPS: https://janelia-cosem-datasets.s3.amazonaws.com/jrc_macrophage-2/jrc_macrophage-2.n5/<path>)",
+   "fetched": {
+    "total": "892 chunks, 69 MB",
+    "by_label_and_level": {
+     "labels/chrom_seg/s4": "4 chunks, 0.2 MB",
+     "labels/ecs_pred/s4": "112 chunks, 8.3 MB",
+     "labels/endo_seg/s2": "97 chunks, 5.9 MB",
+     "labels/endo_seg/s3": "27 chunks, 1.6 MB",
+     "labels/er_seg/s2": "102 chunks, 21.7 MB",
+     "labels/er_seg/s4": "9 chunks, 0.9 MB",
+     "labels/golgi_seg/s2": "39 chunks, 2.3 MB",
+     "labels/golgi_seg/s3": "13 chunks, 0.5 MB",
+     "labels/ld_seg/s2": "95 chunks, 3.5 MB",
+     "labels/ld_seg/s3": "26 chunks, 0.9 MB",
+     "labels/lyso_seg/s2": "103 chunks, 6.3 MB",
+     "labels/lyso_seg/s3": "28 chunks, 1.7 MB",
+     "labels/mito_seg/s2": "69 chunks, 5.2 MB",
+     "labels/mito_seg/s4": "8 chunks, 0.4 MB",
+     "labels/ne_seg/s2": "35 chunks, 2.4 MB",
+     "labels/nucleolus_seg/s4": "4 chunks, 0.1 MB",
+     "labels/nucleus_seg/s4": "9 chunks, 0.1 MB",
+     "labels/pm_pred/s4": "112 chunks, 7.0 MB"
+    }
+   },
+   "frame": {
+    "data_set": "jrc_macrophage-2",
+    "centre_nm_data": [
+     21056.0,
+     896.0,
+     19810.559999999994
+    ],
+    "coverslip_y_nm": 896.0,
+    "top_y_nm": 6912.0,
+    "cut_y_nm": 2901.333333333333,
+    "crop_lo_vox_64nm": [
+     103,
+     6,
+     61
+    ],
+    "crop_hi_vox_64nm": [
+     555,
+     112,
+     676
+    ],
+    "voxel_nm_used": [
+     64.0,
+     64.0,
+     53.75999999999999
+    ],
+    "voxel_nm_small_parts": [
+     32.0,
+     32.0,
+     26.880000000000003
+    ],
+    "turn_about_z_deg": 90.0,
+    "placed_at_um": [
+     -13.5,
+     0.0
+    ],
+    "placed_centre_in_file_um": [
+     -13.57828515625,
+     0.8069462890625001,
+     -2.9259957275390622
+    ]
+   },
+   "segmentation_made_by": "Automatic, as for jrc_jurkat-1 (Heinrich et al. 2021); not proofread.",
+   "chosen_cell": "the one whole cell of the block (nucleus id 2 in labels/nucleus_seg); two other cells are cut by the corners of the block."
+  },
+  "jrc_ctl-id8-2": {
+   "part_of_scene": "ctl",
+   "species": "Mus musculus",
+   "specimen": "a cytotoxic T lymphocyte of an OT-I mouse attacking an ID8 ovarian cancer cell (a mouse line), fixed moments after the release of perforin and granzyme; the ID8 cell expresses mEmerald-Chmp4b and TOMM20-SNAP",
+   "openorganelle": {
+    "title": "Killer T-Cell attacking cancer cell",
+    "sample": "OT-I mouse cytotoxic T lymphocyte attacking an ID8 ovarian cancer cell;  fixed and imaged moments after the release of perforin/granzyme from lytic granules. The ID8 murine ovarian cancer cell is stably expressing mEmerald-Chmp4b and TOMM20-SNAP.",
+    "organism": [
+     "Mouse"
+    ],
+    "type": [
+     "Cell culture"
+    ],
+    "protocol": "High pressure freezing, freeze-substitution resin embedding with 2% OsO₄ 0.1% UA 3% H₂O in acetone; resin embedding in Eponate 12.",
+    "contributions": "Sample provided by Alex Ritter (Genentech) and prepared for imaging by Gleb Shtengel and Nirmala Iyer (HHMI/Janelia). LM imaging by Nensi Alivodej, Gleb Shtengel, and David Hoffman (HHMI/Janelia). EM imaging and post-processing by C. Shan Xu (HHMI/Janelia). Segmentations by Ariadne.ai.",
+    "voxel_nm": {
+     "x": 8.0,
+     "y": 8.0,
+     "z": 8.0
+    },
+    "block_um": {
+     "x": 50.0,
+     "y": 9.0,
+     "z": 62.9
+    },
+    "imaged": "2019-10-18",
+    "read_at": "https://raw.githubusercontent.com/janelia-cosem/fibsem-metadata/stable/api/jrc_ctl-id8-2/manifest.json"
+   },
+   "images": {
+    "doi": "https://doi.org/10.6084/m9.figshare.14447541",
+    "title": "Cytotoxic T lymphocyte attacking a cancer cell (jrc_ctl-id8-2)",
+    "version": 1,
+    "published": "2022-03-08",
+    "licence_on_figshare_record": {
+     "value": null,
+     "name": null,
+     "url": null
+    },
+    "figshare_record_read_at": "https://api.figshare.com/v2/articles/14447541",
+    "landing_page": "https://figshare.com/articles/dataset/Cytotoxic_T_lymphocyte_attacking_a_cancer_cell_jrc_ctl-id8-2_/14447541",
+    "licence_on_doi_registry_record": [
+     {
+      "rights": "Creative Commons Attribution 4.0 International",
+      "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "schemeUri": "https://spdx.org/licenses/",
+      "rightsIdentifier": "cc-by-4.0",
+      "rightsIdentifierScheme": "SPDX"
+     }
+    ],
+    "doi_registry_record_read_at": "https://api.datacite.org/dois/10.6084/m9.figshare.14447541",
+    "citation_asked_for": "Ritter, Alex; Shtengel, Gleb; Xu, C. Shan; Weigel, Aubrey; Hoffman, David; Freeman, Melanie; et al. (2022). Cytotoxic T lymphocyte attacking a cancer cell (jrc_ctl-id8-2). figshare. Dataset. https://doi.org/10.6084/m9.figshare.14447541.v1"
+   },
+   "segmentations": {
+    "doi": "https://doi.org/10.6084/m9.figshare.19196318",
+    "title": "Organelle segmentations for Cytotoxic T lymphocyte attacking a cancer cell (jrc_ctl-id8-2)",
+    "version": 1,
+    "published": "2022-03-08",
+    "licence_on_figshare_record": {
+     "value": null,
+     "name": null,
+     "url": null
+    },
+    "figshare_record_read_at": "https://api.figshare.com/v2/articles/19196318",
+    "landing_page": "https://figshare.com/articles/dataset/Organelle_segmentations_for_Cytotoxic_T_lymphocyte_attacking_a_cancer_cell_jrc_ctl-id8-2_/19196318",
+    "licence_on_doi_registry_record": [
+     {
+      "rights": "Creative Commons Attribution 4.0 International",
+      "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "schemeUri": "https://spdx.org/licenses/",
+      "rightsIdentifier": "cc-by-4.0",
+      "rightsIdentifierScheme": "SPDX"
+     }
+    ],
+    "doi_registry_record_read_at": "https://api.datacite.org/dois/10.6084/m9.figshare.19196318",
+    "citation_asked_for": "Ritter, Alex (2022). Organelle segmentations for Cytotoxic T lymphocyte attacking a cancer cell (jrc_ctl-id8-2). figshare. Dataset. https://doi.org/10.6084/m9.figshare.19196318.v1"
+   },
+   "bucket": "s3://janelia-cosem-datasets/jrc_ctl-id8-2/jrc_ctl-id8-2.n5/ (anonymous HTTPS: https://janelia-cosem-datasets.s3.amazonaws.com/jrc_ctl-id8-2/jrc_ctl-id8-2.n5/<path>)",
+   "fetched": {
+    "total": "882 chunks, 13 MB",
+    "by_label_and_level": {
+     "labels/ariadne/cell_seg/s3": "59 chunks, 0.9 MB",
+     "labels/ariadne/cent_seg/s3": "1 chunks, 0.0 MB",
+     "labels/ariadne/er_seg/s1": "431 chunks, 7.6 MB",
+     "labels/ariadne/er_seg/s3": "14 chunks, 0.4 MB",
+     "labels/ariadne/golgi_seg/s1": "9 chunks, 0.2 MB",
+     "labels/ariadne/golgi_seg/s2": "3 chunks, 0.0 MB",
+     "labels/ariadne/lyso_seg/s1": "58 chunks, 0.5 MB",
+     "labels/ariadne/lyso_seg/s3": "6 chunks, 0.0 MB",
+     "labels/ariadne/mito_seg/s1": "249 chunks, 2.9 MB",
+     "labels/ariadne/mito_seg/s3": "43 chunks, 0.5 MB",
+     "labels/ariadne/nucleus_seg/s3": "9 chunks, 0.1 MB"
+    }
+   },
+   "frame": {
+    "data_set": "jrc_ctl-id8-2",
+    "centre_nm_data": [
+     38816.0,
+     768.0,
+     32576.0
+    ],
+    "coverslip_y_nm": 768.0,
+    "top_y_nm": 8320.0,
+    "cut_y_nm": 3285.333333333333,
+    "crop_lo_vox_64nm": [
+     442,
+     0,
+     314
+    ],
+    "crop_hi_vox_64nm": [
+     724,
+     140,
+     704
+    ],
+    "voxel_nm_used": [
+     64.0,
+     64.0,
+     64.0
+    ],
+    "voxel_nm_small_parts": [
+     32.0,
+     32.0,
+     32.0
+    ],
+    "contact_centre_nm_data": [
+     35824.09893634589,
+     3989.1921960267964,
+     32123.119697299077
+    ],
+    "turn_about_z_deg": 0.0,
+    "placed_at_um": [
+     15.5,
+     -8.0
+    ],
+    "placed_centre_in_file_um": [
+     15.42171484375,
+     -7.1930537109375,
+     -2.9259957275390622
+    ]
+   },
+   "segmentation_made_by": "\"Segmentations by Ariadne.ai\" (the figshare record and the OpenOrganelle description); neither says how much is automatic and how much was corrected by people, and the paper (Ritter et al. 2022) was not open to us.",
+   "chosen_cell": "cell 2 of labels/ariadne/cell_seg, the one killer T cell that lies wholly inside the block (cells 3 and 4, also T cells, are cut by it); the cancer cell is cell 1.",
+   "licence_note": "The figshare API returns an empty licence field for both records of this data set (they are link-only records); the licence rests on the DOI registry record (DataCite), which gives \"Creative Commons Attribution 4.0 International\" for both, and on the AWS Open Data registry entry of the bucket the data are read from (\"License: CC-BY-4.0\"). The figshare landing pages could not be rendered by a script (they answer 202 to a plain request)."
+  }
+ },
+ "what_was_done": [
+  "Whole-cell outline of the two human cells (they have no such label), cells.py: at 64 nm, free = pm_pred < 30 and ecs_pred < 127 (the networks' predictions for plasma membrane and extracellular space; block faces closed); core = the piece of `free` eroded by 2 voxels that holds the chosen nucleus; cell = core grown back 3 voxels inside `free`, plus the membrane-ridge voxels touching it, holes filled. The prediction volumes are stored flipped in y relative to the segmentations and images (overlap of nucleus_pred with nucleus_seg 0.95 and 0.98 after flipping, 0.12 and 0.20 before) and are flipped back.",
+  "Killer T cell: the cell is label 2 of cell_seg. Its nucleus label marks only the envelope and has holes: a voxel counts as nucleus when rays from it meet the envelope in at least 18 of the 26 grid directions (64 nm); largest piece, closed by 3 voxels, holes filled, opened by 1 voxel, clipped to the cell.",
+  "Coverslip level of each cell = the height below which 5% of its columns end; cut plane = one third of the way from there to the top of the cell (2.2, 2.0 and 2.5 um above the coverslip).",
+  "Membranes (<cell>_membrane): signed distance to the cell outline (64 nm), blurred by 1 voxel; the shell |distance| < 100 nm below the cut plane; marching cubes; so a closed shell 0.2 um thick, flat at the cut. Welded and thinned by quadric edge collapse (fast_simplification).",
+  "Nuclei: the nucleus mask (64 nm; nucleus_seg id of the chosen cell, or the filled envelope), blurred by 1 voxel, marching cubes at 0.5, thinned.",
+  "Mitochondria: mito_seg at 64 nm inside the cell (dilated by one voxel), objects of at least 0.01 cubic um, blurred by 0.7 voxel, marching cubes, thinned one object at a time.",
+  "Endoplasmic reticulum: er_seg read at 16 nm and summed onto the 64 nm grid (share of each voxel that is ER), inside the cell, outside a zone of 3 voxels (192 nm) round the nucleus (the ER class of the two human data sets includes the nuclear envelope), below the cut plane only; blurred by 0.8 voxel; marching cubes at 0.3, the level at which the surface encloses about the label volume (1.08 and 1.15 times in the human cells, 0.82 in the mouse cell); pieces under 0.6 square um (0.3 in the mouse cell) dropped; thinned.",
+  "Golgi: golgi_seg at 32 nm inside the cell, blurred by 1 voxel, marching cubes at 0.45, pieces under 0.15 (0.1) square um dropped, thinned.",
+  "Endosomes, lysosomes, lipid droplets (human cells): each labelled object of the 32 nm level with more than half of it inside the cell and the volume of a ball at least 0.25 um across, meshed and thinned on its own (blur 0.8 voxel). Counted: those at least 0.15 um across.",
+  "Lytic granules (mouse cell): connected pieces of lyso_seg inside the cell at 64 nm, at least 0.004 cubic um, meshed one at a time.",
+  "Cancer cell (target_cell): label 1 of cell_seg inside a window (the killer T cell's bounding box plus 3 um toward the cancer cell and 2 um sideways), below the killer T cell's cut plane; blurred by 1.2 voxels; closed flat at the plane and the window; thinned.",
+  "All volumes quoted are sums at the 16 nm level inside the 64 nm cell outline (density.py): the 16 nm level holds 2 to 27% more of the thin and small classes than the 64 nm level (mitochondria 2-3%, Golgi 11-12%, ER 16%, endosomes and lysosomes 24-27%; in the mouse cell the ER 75% more).",
+  "Check of the voxel size along the milling axis: nearly round lipid droplets and endosomes measure the same along z as along x (ratio of standard deviations 0.95 to 1.06), so the cells' elongation along z in jrc_jurkat-1 is real, not a scale error."
+ ],
+ "nodes": {
+  "jurkat_membrane": "9000 triangles",
+  "jurkat_nucleus": "3000 triangles",
+  "jurkat_mito": "6982 triangles",
+  "jurkat_er": "6998 triangles",
+  "jurkat_golgi": "2500 triangles",
+  "jurkat_endosomes": "2444 triangles",
+  "jurkat_lipid_droplets": "1468 triangles",
+  "macrophage_membrane": "22000 triangles",
+  "macrophage_nucleus": "4000 triangles",
+  "macrophage_mito": "15756 triangles",
+  "macrophage_er": "19998 triangles",
+  "macrophage_golgi": "4500 triangles",
+  "macrophage_endosomes": "7270 triangles",
+  "macrophage_lysosomes": "7666 triangles",
+  "macrophage_lipid_droplets": "1410 triangles",
+  "ctl_membrane": "9000 triangles",
+  "ctl_nucleus": "3000 triangles",
+  "ctl_mito": "3476 triangles",
+  "ctl_granules": "2464 triangles",
+  "ctl_er": "2996 triangles",
+  "ctl_golgi": "1500 triangles",
+  "target_cell": "7000 triangles"
+ },
+ "measurements": "measurements.json (per cell: cell, membrane, mito, er, golgi, endosomes, lysosomes, lipid_droplets or granules, frame). In short: Jurkat cell 609 cubic um, nucleus 290 (47.6%); THP-1 macrophage 1,697 cubic um, nucleus 391 (23.1%); killer T cell 603 cubic um, nucleus about 146 (24%), 194 of its 685 square um of surface within 150 nm of the cancer cell.",
+ "not_in_the_data_or_not_used": [
+  "No red cells, platelets, granulocytes or B cells in any of the three blocks; none of the cells was taken from blood.",
+  "Marked in the two human data sets and not used: nucleolus, chromatin, nuclear pores, ribosomes, vesicles, microtubules, centrosome, ER exit sites. Marked in the mouse data set and not drawn: centrosome (0.014 cubic um).",
+  "The mouse data set marks no endosomes or lipid droplets; the human Jurkat cell has almost no lysosome label (0.04 cubic um).",
+  "In none: cristae, actin, intermediate filaments, rough versus smooth ER."
+ ],
+ "doubts": [
+  "The whole-cell outline of the two human cells is ours, made from network predictions; it sits within about one 64 nm voxel of the membrane ridge. One voxel over the whole surface is 5% of the Jurkat cell's volume and 6.5% of the macrophage's; cell volumes and nucleus shares carry that uncertainty. Protrusions thinner than about 0.25 um (microvilli, fine ruffles) are lost or shortened.",
+  "The killer T cell's nucleus (146 cubic um, 24% of the cell) is the least certain number: in trials with a lighter closing the rule gave 146, 144, 135 and 100 cubic um for thresholds of 17, 19, 21 and 23 of 26 rays.",
+  "Automatic segmentation, not proofread (human cells). Endosome, lysosome and lipid droplet are told apart by the network from their look; the Jurkat cell has 180 \"droplets\" and no lysosomes, which may be a misclassification.",
+  "How the mouse cell's labels were made (ariadne.ai) is not stated on its records. Its ER label is sparse (1.6% of the cytoplasm at 16 nm; 4.1 cubic um at the 64 nm level against 7.2 at 16 nm) and may be incomplete. Its lytic granules are large (17 connected pieces, 0.3 to 2.5 um as balls of equal volume); some pieces may be several granules.",
+  "Licence of jrc_ctl-id8-2: confirmed on the DataCite records of its two DOIs and on the bucket's registry entry; the figshare API shows an empty licence field (see licence_note).",
+  "Contact area of the killer T cell (194 square um, 28% of its surface) counts every part of its surface within 150 nm of the cancer cell, including where it lies on the cancer cell's thin margin; it is not the area of the synapse proper.",
+  "Mitochondrial \"pieces\" are label ids (human cells) or connected pieces (mouse cell), not counted mitochondria.",
+  "Cultured cells on a support: flattened (6 to 8.5 um high) and, for the two lines, larger than blood cells. Jurkat and THP-1 are leukaemia lines; the THP-1 cell is a PMA-induced macrophage-like cell, not a tissue macrophage.",
+  "That the Jurkat and THP-1 lines come from leukaemias, and that OT-I T cells are activated in culture before such experiments, is general knowledge and not stated on the records read here."
+ ],
+ "software": "numpy, scipy, scikit-image (marching cubes), fast_simplification; matplotlib for the preview. No package was installed for this build."
+}

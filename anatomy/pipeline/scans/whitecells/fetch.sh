@@ -25,7 +25,7 @@ done
 get https://raw.githubusercontent.com/awslabs/open-data-registry/main/datasets/janelia-cosem.yaml "$DL/licence/aws_registry_janelia-cosem.yaml"
 
 # 2. the label chunks, and the build. build.py fetches each N5 chunk it needs on first use into $DL/n5/<data set>/... and keeps
-#    it, so a second run needs no network. What it reads (about 330 MB in 3,400 files; SOURCES.json has the list by class):
+#    it, so a second run needs no network. What it reads (133 MB in 2,282 chunks; SOURCES.json has the list by class):
 #    jrc_jurkat-1, jrc_macrophage-2 (labels/<class>):
 #      whole block at 64 nm (s4): nucleus_seg, pm_pred, ecs_pred                       -> which voxels are the chosen cell
 #      the cell's box at 64 nm (s4): mito_seg, er_seg, nucleolus_seg, chrom_seg
