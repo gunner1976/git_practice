@@ -1,0 +1,1067 @@
+{
+ "about": "Numbers behind micro-myocytes.glb, all computed by pipeline/scans/heartcells from human.zip of Zenodo record 16362349 (stack 160130_2), unless a source is named. Lengths in micrometres.",
+ "unit": "micrometres",
+ "voxel_um": 0.2,
+ "voxel_source": "Table 1 of Greiner et al. 2026 (the files carry no voxel size)",
+ "block_um": [
+  204.8,
+  204.8,
+  56.6
+ ],
+ "voxels": [
+  1024,
+  1024,
+  283
+ ],
+ "labels": 231,
+ "labels_from_3000_um3": 135,
+ "myocyte_share_of_block": 0.687,
+ "whole_cells": {
+  "rule": "touches no face of the imaged volume and is at least 3000 um3",
+  "n": 36,
+  "length_um": {
+   "n": 36,
+   "least": 35.4,
+   "median": 65.0,
+   "mean": 70.4,
+   "sd": 24.4,
+   "most": 128.9
+  },
+  "mean_width_um": {
+   "n": 36,
+   "least": 14.4,
+   "median": 20.7,
+   "mean": 21.7,
+   "sd": 5.0,
+   "most": 34.8
+  },
+  "mean_thickness_um": {
+   "n": 36,
+   "least": 6.8,
+   "median": 11.8,
+   "mean": 11.4,
+   "sd": 2.4,
+   "most": 16.6
+  },
+  "volume_um3": {
+   "n": 36,
+   "least": 3063.4,
+   "median": 10844.0,
+   "mean": 10945.0,
+   "sd": 5262.3,
+   "most": 25774.2
+  },
+  "mean_section_um2": {
+   "n": 36,
+   "least": 71.9,
+   "median": 145.1,
+   "mean": 154.5,
+   "sd": 53.4,
+   "most": 269.1
+  },
+  "thickness_axis_along_z_mean_abs_cos": 0.96,
+  "tilt_of_long_axis_out_of_plane_deg": {
+   "n": 36,
+   "least": 0.0,
+   "median": 3.7,
+   "mean": 4.5,
+   "sd": 3.5,
+   "most": 16.0
+  },
+  "with_a_branch_arms_from_8um": 5,
+  "with_a_branch_arms_from_4um": 15,
+  "with_more_than_one_branch": 0,
+  "length_100_to_150": 4,
+  "length_under_100": 32,
+  "neighbours": {
+   "n": 36,
+   "least": 4.0,
+   "median": 10.0,
+   "mean": 10.9,
+   "sd": 3.8,
+   "most": 23.0
+  },
+  "end_on": {
+   "n": 36,
+   "least": 0.0,
+   "median": 1.0,
+   "mean": 1.4,
+   "sd": 1.0,
+   "most": 3.0
+  },
+  "side_on": {
+   "n": 36,
+   "least": 4.0,
+   "median": 9.0,
+   "mean": 9.6,
+   "sd": 3.3,
+   "most": 20.0
+  },
+  "bias": "a cell that fits whole into a slab 56.6 um thick and 205 um wide is more likely a small one: long and thick cells are cut by the faces and are left out"
+ },
+ "largest_30_labels_cut_or_not": {
+  "note": "the authors' lower-bound method (their Table 4, 'Top 30 cells by volume analysed per stack'); no human row is given there",
+  "length_um": {
+   "n": 30,
+   "least": 51.9,
+   "median": 101.0,
+   "mean": 97.4,
+   "sd": 26.0,
+   "most": 152.9
+  },
+  "mean_width_um": {
+   "n": 30,
+   "least": 19.3,
+   "median": 26.7,
+   "mean": 27.0,
+   "sd": 4.6,
+   "most": 34.8
+  },
+  "mean_thickness_um": {
+   "n": 30,
+   "least": 7.3,
+   "median": 14.3,
+   "mean": 14.3,
+   "sd": 2.8,
+   "most": 18.8
+  },
+  "volume_um3": {
+   "n": 30,
+   "least": 14896.6,
+   "median": 20685.9,
+   "mean": 21870.8,
+   "sd": 5383.8,
+   "most": 33965.2
+  },
+  "whole_among_them": 7
+ },
+ "contacts": {
+  "rule": "two cells are neighbours if the mid-surface between them, where their surfaces are at most 1.6 um apart, has a flat-projected (vector) area of at least 10 um2; end-on for a cell if that vector area lies within 45 degrees of its long axis",
+  "pairs": 742,
+  "by_kind": {
+   "side to side": {
+    "pairs": 629,
+    "median_flat_um2": 97.2,
+    "total_flat_um2": 105431,
+    "median_stain": 12043
+   },
+   "end to side": {
+    "pairs": 62,
+    "median_flat_um2": 57.6,
+    "total_flat_um2": 4093,
+    "median_stain": 13918
+   },
+   "end to end": {
+    "pairs": 51,
+    "median_flat_um2": 33.7,
+    "total_flat_um2": 2314,
+    "median_stain": 13443
+   }
+  },
+  "mid_surface_faces_by_gap_um": {
+   "0.0": 43838,
+   "0.2": 5584,
+   "0.4": 11699,
+   "0.6": 46487,
+   "0.8": 668349,
+   "1.0": 778644,
+   "1.2": 969195,
+   "1.4": 757523,
+   "1.6": 918643,
+   "1.8": 668859,
+   "2.0": 891630,
+   "2.2": 608211,
+   "2.4": 719591,
+   "2.6": 528813,
+   "2.8": 598852,
+   "3.0": 416123,
+   "3.2": 468960,
+   "3.4": 337190,
+   "3.6": 385637,
+   "3.8": 267116,
+   "4.0": 293932,
+   "4.2": 188536,
+   "4.4": 216713,
+   "4.6": 153802,
+   "4.8": 164902,
+   "5.0": 110327,
+   "5.2": 120206,
+   "5.4": 84661,
+   "5.6": 93213,
+   "5.8": 62318,
+   "6.0": 132169
+  },
+  "stain_mean_inside_cells": 5615,
+  "stain_mean_outside_cells": 11897,
+  "note": "the labels of two cells never share a face except in 43838 voxel faces; the least usual gap is 0.8 um, so the membranes and whatever lies between them are inside the unlabelled band. The stain in end gaps is as bright as in side gaps: it does not single out the intercalated discs."
+ },
+ "direction": {
+  "rule": "per section, the long axis of each cell outline (second moments), averaged with area times elongation as weight; angle in the plane of the sections, from the x axis of the stack",
+  "front_0_to_30um_deg": 76.8,
+  "back_42_to_56um_deg": 168.6,
+  "turn_deg": 88.1,
+  "depths_of_low_agreement_um": [
+   34.0,
+   35.0,
+   36.0,
+   37.0,
+   38.0,
+   39.0,
+   40.0,
+   41.0,
+   42.0
+  ],
+  "by_depth": [
+   {
+    "z_um": 0.0,
+    "azimuth_deg": 73.3,
+    "agreement": 0.895,
+    "myocyte_share": 0.757,
+    "outlines": 55
+   },
+   {
+    "z_um": 1.0,
+    "azimuth_deg": 73.8,
+    "agreement": 0.897,
+    "myocyte_share": 0.775,
+    "outlines": 56
+   },
+   {
+    "z_um": 2.0,
+    "azimuth_deg": 74.3,
+    "agreement": 0.897,
+    "myocyte_share": 0.767,
+    "outlines": 56
+   },
+   {
+    "z_um": 3.0,
+    "azimuth_deg": 75.1,
+    "agreement": 0.893,
+    "myocyte_share": 0.757,
+    "outlines": 55
+   },
+   {
+    "z_um": 4.0,
+    "azimuth_deg": 75.9,
+    "agreement": 0.903,
+    "myocyte_share": 0.74,
+    "outlines": 51
+   },
+   {
+    "z_um": 5.0,
+    "azimuth_deg": 76.4,
+    "agreement": 0.912,
+    "myocyte_share": 0.737,
+    "outlines": 55
+   },
+   {
+    "z_um": 6.0,
+    "azimuth_deg": 77.1,
+    "agreement": 0.917,
+    "myocyte_share": 0.741,
+    "outlines": 55
+   },
+   {
+    "z_um": 7.0,
+    "azimuth_deg": 78.0,
+    "agreement": 0.909,
+    "myocyte_share": 0.754,
+    "outlines": 53
+   },
+   {
+    "z_um": 8.0,
+    "azimuth_deg": 78.5,
+    "agreement": 0.899,
+    "myocyte_share": 0.76,
+    "outlines": 56
+   },
+   {
+    "z_um": 9.0,
+    "azimuth_deg": 78.7,
+    "agreement": 0.904,
+    "myocyte_share": 0.76,
+    "outlines": 52
+   },
+   {
+    "z_um": 10.0,
+    "azimuth_deg": 79.2,
+    "agreement": 0.896,
+    "myocyte_share": 0.769,
+    "outlines": 52
+   },
+   {
+    "z_um": 11.0,
+    "azimuth_deg": 79.8,
+    "agreement": 0.904,
+    "myocyte_share": 0.763,
+    "outlines": 49
+   },
+   {
+    "z_um": 12.0,
+    "azimuth_deg": 80.3,
+    "agreement": 0.912,
+    "myocyte_share": 0.756,
+    "outlines": 50
+   },
+   {
+    "z_um": 13.0,
+    "azimuth_deg": 80.7,
+    "agreement": 0.915,
+    "myocyte_share": 0.75,
+    "outlines": 51
+   },
+   {
+    "z_um": 14.0,
+    "azimuth_deg": 80.7,
+    "agreement": 0.928,
+    "myocyte_share": 0.747,
+    "outlines": 51
+   },
+   {
+    "z_um": 15.0,
+    "azimuth_deg": 79.9,
+    "agreement": 0.934,
+    "myocyte_share": 0.741,
+    "outlines": 51
+   },
+   {
+    "z_um": 16.0,
+    "azimuth_deg": 78.5,
+    "agreement": 0.934,
+    "myocyte_share": 0.736,
+    "outlines": 54
+   },
+   {
+    "z_um": 17.0,
+    "azimuth_deg": 77.9,
+    "agreement": 0.929,
+    "myocyte_share": 0.739,
+    "outlines": 56
+   },
+   {
+    "z_um": 18.0,
+    "azimuth_deg": 78.3,
+    "agreement": 0.92,
+    "myocyte_share": 0.735,
+    "outlines": 56
+   },
+   {
+    "z_um": 19.0,
+    "azimuth_deg": 78.6,
+    "agreement": 0.922,
+    "myocyte_share": 0.713,
+    "outlines": 58
+   },
+   {
+    "z_um": 20.0,
+    "azimuth_deg": 78.6,
+    "agreement": 0.916,
+    "myocyte_share": 0.702,
+    "outlines": 57
+   },
+   {
+    "z_um": 21.0,
+    "azimuth_deg": 78.3,
+    "agreement": 0.919,
+    "myocyte_share": 0.693,
+    "outlines": 59
+   },
+   {
+    "z_um": 22.0,
+    "azimuth_deg": 77.8,
+    "agreement": 0.899,
+    "myocyte_share": 0.687,
+    "outlines": 56
+   },
+   {
+    "z_um": 23.0,
+    "azimuth_deg": 76.7,
+    "agreement": 0.885,
+    "myocyte_share": 0.685,
+    "outlines": 59
+   },
+   {
+    "z_um": 24.0,
+    "azimuth_deg": 75.9,
+    "agreement": 0.87,
+    "myocyte_share": 0.687,
+    "outlines": 56
+   },
+   {
+    "z_um": 25.0,
+    "azimuth_deg": 74.2,
+    "agreement": 0.835,
+    "myocyte_share": 0.701,
+    "outlines": 55
+   },
+   {
+    "z_um": 26.0,
+    "azimuth_deg": 73.0,
+    "agreement": 0.822,
+    "myocyte_share": 0.71,
+    "outlines": 57
+   },
+   {
+    "z_um": 27.0,
+    "azimuth_deg": 72.4,
+    "agreement": 0.81,
+    "myocyte_share": 0.705,
+    "outlines": 61
+   },
+   {
+    "z_um": 28.0,
+    "azimuth_deg": 72.8,
+    "agreement": 0.803,
+    "myocyte_share": 0.696,
+    "outlines": 58
+   },
+   {
+    "z_um": 29.0,
+    "azimuth_deg": 73.1,
+    "agreement": 0.797,
+    "myocyte_share": 0.694,
+    "outlines": 59
+   },
+   {
+    "z_um": 30.0,
+    "azimuth_deg": 72.8,
+    "agreement": 0.786,
+    "myocyte_share": 0.698,
+    "outlines": 62
+   },
+   {
+    "z_um": 31.0,
+    "azimuth_deg": 72.2,
+    "agreement": 0.759,
+    "myocyte_share": 0.689,
+    "outlines": 59
+   },
+   {
+    "z_um": 32.0,
+    "azimuth_deg": 71.6,
+    "agreement": 0.744,
+    "myocyte_share": 0.685,
+    "outlines": 62
+   },
+   {
+    "z_um": 33.0,
+    "azimuth_deg": 71.6,
+    "agreement": 0.66,
+    "myocyte_share": 0.687,
+    "outlines": 58
+   },
+   {
+    "z_um": 34.0,
+    "azimuth_deg": 71.6,
+    "agreement": 0.519,
+    "myocyte_share": 0.668,
+    "outlines": 54
+   },
+   {
+    "z_um": 35.0,
+    "azimuth_deg": 70.1,
+    "agreement": 0.339,
+    "myocyte_share": 0.643,
+    "outlines": 49
+   },
+   {
+    "z_um": 36.0,
+    "azimuth_deg": 60.0,
+    "agreement": 0.166,
+    "myocyte_share": 0.628,
+    "outlines": 50
+   },
+   {
+    "z_um": 37.0,
+    "azimuth_deg": 23.1,
+    "agreement": 0.102,
+    "myocyte_share": 0.631,
+    "outlines": 47
+   },
+   {
+    "z_um": 38.0,
+    "azimuth_deg": 179.7,
+    "agreement": 0.192,
+    "myocyte_share": 0.646,
+    "outlines": 48
+   },
+   {
+    "z_um": 39.0,
+    "azimuth_deg": 178.8,
+    "agreement": 0.319,
+    "myocyte_share": 0.658,
+    "outlines": 53
+   },
+   {
+    "z_um": 40.0,
+    "azimuth_deg": 176.5,
+    "agreement": 0.412,
+    "myocyte_share": 0.672,
+    "outlines": 54
+   },
+   {
+    "z_um": 41.0,
+    "azimuth_deg": 174.3,
+    "agreement": 0.461,
+    "myocyte_share": 0.684,
+    "outlines": 52
+   },
+   {
+    "z_um": 42.0,
+    "azimuth_deg": 172.6,
+    "agreement": 0.514,
+    "myocyte_share": 0.668,
+    "outlines": 50
+   },
+   {
+    "z_um": 43.0,
+    "azimuth_deg": 171.7,
+    "agreement": 0.6,
+    "myocyte_share": 0.638,
+    "outlines": 47
+   },
+   {
+    "z_um": 44.0,
+    "azimuth_deg": 169.6,
+    "agreement": 0.663,
+    "myocyte_share": 0.627,
+    "outlines": 46
+   },
+   {
+    "z_um": 45.0,
+    "azimuth_deg": 168.6,
+    "agreement": 0.725,
+    "myocyte_share": 0.615,
+    "outlines": 48
+   },
+   {
+    "z_um": 46.0,
+    "azimuth_deg": 168.3,
+    "agreement": 0.799,
+    "myocyte_share": 0.602,
+    "outlines": 47
+   },
+   {
+    "z_um": 47.0,
+    "azimuth_deg": 167.9,
+    "agreement": 0.854,
+    "myocyte_share": 0.598,
+    "outlines": 48
+   },
+   {
+    "z_um": 48.0,
+    "azimuth_deg": 168.1,
+    "agreement": 0.885,
+    "myocyte_share": 0.586,
+    "outlines": 48
+   },
+   {
+    "z_um": 49.0,
+    "azimuth_deg": 167.6,
+    "agreement": 0.909,
+    "myocyte_share": 0.608,
+    "outlines": 47
+   },
+   {
+    "z_um": 50.0,
+    "azimuth_deg": 166.9,
+    "agreement": 0.906,
+    "myocyte_share": 0.623,
+    "outlines": 47
+   },
+   {
+    "z_um": 51.0,
+    "azimuth_deg": 166.3,
+    "agreement": 0.885,
+    "myocyte_share": 0.62,
+    "outlines": 48
+   },
+   {
+    "z_um": 52.0,
+    "azimuth_deg": 166.6,
+    "agreement": 0.857,
+    "myocyte_share": 0.612,
+    "outlines": 46
+   },
+   {
+    "z_um": 53.0,
+    "azimuth_deg": 167.4,
+    "agreement": 0.845,
+    "myocyte_share": 0.61,
+    "outlines": 48
+   },
+   {
+    "z_um": 54.0,
+    "azimuth_deg": 168.7,
+    "agreement": 0.858,
+    "myocyte_share": 0.609,
+    "outlines": 51
+   },
+   {
+    "z_um": 55.0,
+    "azimuth_deg": 169.8,
+    "agreement": 0.882,
+    "myocyte_share": 0.614,
+    "outlines": 51
+   },
+   {
+    "z_um": 56.0,
+    "azimuth_deg": 169.6,
+    "agreement": 0.883,
+    "myocyte_share": 0.625,
+    "outlines": 53
+   }
+  ],
+  "authors": "'one of the volumes showed an unusually abrupt 90 degree change of cardiomyocyte orientation in the centre of the volume'; Fig. A2: 'A ~90 degree cardiomyocyte orientation change starts around 35.6 um'"
+ },
+ "shown_cells": [
+  {
+   "id": 67,
+   "volume_um3": 11060.2,
+   "length_um": 86.3,
+   "mean_width_um": 20.2,
+   "mean_thickness_um": 10.2,
+   "box_width_um": 33.7,
+   "box_thickness_um": 13.1,
+   "mean_section_um2": 128.1,
+   "azimuth_deg": 63.0,
+   "tilt_out_of_plane_deg": 2.2,
+   "ends": 2,
+   "forks": 0,
+   "ends_if_arms_from_4um": 3,
+   "raw_free_ends": 6,
+   "arms": [
+    {
+     "um": 86.0,
+     "share": 0.993,
+     "to_fork": false
+    },
+    {
+     "um": 86.0,
+     "share": 0.993,
+     "to_fork": false
+    }
+   ],
+   "neighbours": 10,
+   "end_on": 1,
+   "side_on": 9,
+   "node": "cell_67",
+   "depth_um": [
+    5.0,
+    20.4
+   ],
+   "triangles": 7000,
+   "triangles_before_thinning": 74842,
+   "mesh_volume_um3": 11009,
+   "surface_um2": 4311,
+   "with_shown": {
+    "59": "side to side, 26 um2 (87 um2 up to 3 um apart)",
+    "61": "end to end, 109 um2 (218 um2 up to 3 um apart)",
+    "82": "side to side, 390 um2 (548 um2 up to 3 um apart)",
+    "90": "side to side, 777 um2 (950 um2 up to 3 um apart)"
+   }
+  },
+  {
+   "id": 61,
+   "volume_um3": 11209.8,
+   "length_um": 50.8,
+   "mean_width_um": 27.0,
+   "mean_thickness_um": 13.6,
+   "box_width_um": 35.5,
+   "box_thickness_um": 20.1,
+   "mean_section_um2": 220.7,
+   "azimuth_deg": 78.4,
+   "tilt_out_of_plane_deg": 5.3,
+   "ends": 2,
+   "forks": 0,
+   "ends_if_arms_from_4um": 2,
+   "raw_free_ends": 4,
+   "arms": [
+    {
+     "um": 52.0,
+     "share": 1.0,
+     "to_fork": false
+    },
+    {
+     "um": 52.0,
+     "share": 1.0,
+     "to_fork": false
+    }
+   ],
+   "neighbours": 10,
+   "end_on": 1,
+   "side_on": 9,
+   "node": "cell_61",
+   "depth_um": [
+    3.6,
+    23.8
+   ],
+   "triangles": 7000,
+   "triangles_before_thinning": 63936,
+   "mesh_volume_um3": 11173,
+   "surface_um2": 3596,
+   "with_shown": {
+    "59": "side to side, 118 um2 (205 um2 up to 3 um apart)",
+    "67": "end to end, 109 um2 (218 um2 up to 3 um apart)",
+    "82": "side to side, 206 um2 (297 um2 up to 3 um apart)",
+    "84": "side to side, 694 um2 (846 um2 up to 3 um apart)",
+    "90": "side to side, 46 um2 (145 um2 up to 3 um apart)"
+   }
+  },
+  {
+   "id": 90,
+   "volume_um3": 15879.4,
+   "length_um": 91.9,
+   "mean_width_um": 21.1,
+   "mean_thickness_um": 12.3,
+   "box_width_um": 33.9,
+   "box_thickness_um": 20.0,
+   "mean_section_um2": 172.7,
+   "azimuth_deg": 71.0,
+   "tilt_out_of_plane_deg": 1.9,
+   "ends": 2,
+   "forks": 0,
+   "ends_if_arms_from_4um": 2,
+   "raw_free_ends": 6,
+   "arms": [
+    {
+     "um": 92.0,
+     "share": 1.0,
+     "to_fork": false
+    },
+    {
+     "um": 92.0,
+     "share": 1.0,
+     "to_fork": false
+    }
+   ],
+   "neighbours": 14,
+   "end_on": 3,
+   "side_on": 11,
+   "node": "cell_90",
+   "depth_um": [
+    13.8,
+    32.8
+   ],
+   "triangles": 9000,
+   "triangles_before_thinning": 89062,
+   "mesh_volume_um3": 15824,
+   "surface_um2": 5098,
+   "with_shown": {
+    "59": "side to side, 82 um2 (221 um2 up to 3 um apart)",
+    "61": "side to side, 46 um2 (145 um2 up to 3 um apart)",
+    "67": "side to side, 777 um2 (950 um2 up to 3 um apart)",
+    "82": "side to side, 343 um2 (563 um2 up to 3 um apart)",
+    "84": "end to end, 67 um2 (141 um2 up to 3 um apart)"
+   }
+  },
+  {
+   "id": 84,
+   "volume_um3": 9990.5,
+   "length_um": 88.4,
+   "mean_width_um": 20.5,
+   "mean_thickness_um": 9.1,
+   "box_width_um": 32.2,
+   "box_thickness_um": 17.1,
+   "mean_section_um2": 113.0,
+   "azimuth_deg": 79.9,
+   "tilt_out_of_plane_deg": 0.0,
+   "ends": 2,
+   "forks": 0,
+   "ends_if_arms_from_4um": 2,
+   "raw_free_ends": 3,
+   "arms": [
+    {
+     "um": 88.0,
+     "share": 1.0,
+     "to_fork": false
+    },
+    {
+     "um": 88.0,
+     "share": 1.0,
+     "to_fork": false
+    }
+   ],
+   "neighbours": 13,
+   "end_on": 1,
+   "side_on": 12,
+   "node": "cell_84",
+   "depth_um": [
+    11.8,
+    29.0
+   ],
+   "triangles": 7000,
+   "triangles_before_thinning": 76708,
+   "mesh_volume_um3": 9937,
+   "surface_um2": 4336,
+   "with_shown": {
+    "61": "side to side, 694 um2 (846 um2 up to 3 um apart)",
+    "90": "end to end, 67 um2 (141 um2 up to 3 um apart)",
+    "111": "side to side, 482 um2 (823 um2 up to 3 um apart)"
+   }
+  },
+  {
+   "id": 59,
+   "volume_um3": 11831.2,
+   "length_um": 71.4,
+   "mean_width_um": 17.2,
+   "mean_thickness_um": 13.8,
+   "box_width_um": 22.1,
+   "box_thickness_um": 20.9,
+   "mean_section_um2": 165.7,
+   "azimuth_deg": 86.6,
+   "tilt_out_of_plane_deg": 5.0,
+   "ends": 2,
+   "forks": 0,
+   "ends_if_arms_from_4um": 2,
+   "raw_free_ends": 4,
+   "arms": [
+    {
+     "um": 72.0,
+     "share": 0.998,
+     "to_fork": false
+    },
+    {
+     "um": 72.0,
+     "share": 0.998,
+     "to_fork": false
+    }
+   ],
+   "neighbours": 10,
+   "end_on": 2,
+   "side_on": 8,
+   "node": "cell_59",
+   "depth_um": [
+    2.8,
+    23.8
+   ],
+   "triangles": 7000,
+   "triangles_before_thinning": 65430,
+   "mesh_volume_um3": 11788,
+   "surface_um2": 3750,
+   "with_shown": {
+    "56": "side to side, 305 um2 (386 um2 up to 3 um apart)",
+    "61": "side to side, 118 um2 (205 um2 up to 3 um apart)",
+    "67": "side to side, 26 um2 (87 um2 up to 3 um apart)",
+    "70": "end to end, 18 um2 (69 um2 up to 3 um apart)",
+    "90": "side to side, 82 um2 (221 um2 up to 3 um apart)"
+   }
+  },
+  {
+   "id": 70,
+   "volume_um3": 8672.7,
+   "length_um": 87.5,
+   "mean_width_um": 20.9,
+   "mean_thickness_um": 8.1,
+   "box_width_um": 28.5,
+   "box_thickness_um": 11.9,
+   "mean_section_um2": 99.2,
+   "azimuth_deg": 87.6,
+   "tilt_out_of_plane_deg": 1.6,
+   "ends": 2,
+   "forks": 0,
+   "ends_if_arms_from_4um": 2,
+   "raw_free_ends": 2,
+   "arms": [
+    {
+     "um": 88.0,
+     "share": 1.0,
+     "to_fork": false
+    },
+    {
+     "um": 88.0,
+     "share": 1.0,
+     "to_fork": false
+    }
+   ],
+   "neighbours": 12,
+   "end_on": 3,
+   "side_on": 9,
+   "node": "cell_70",
+   "depth_um": [
+    6.4,
+    22.6
+   ],
+   "triangles": 7000,
+   "triangles_before_thinning": 75914,
+   "mesh_volume_um3": 8625,
+   "surface_um2": 4305,
+   "with_shown": {
+    "56": "side to side, 210 um2 (288 um2 up to 3 um apart)",
+    "59": "end to end, 18 um2 (69 um2 up to 3 um apart)"
+   }
+  },
+  {
+   "id": 56,
+   "volume_um3": 14487.0,
+   "length_um": 124.3,
+   "mean_width_um": 16.3,
+   "mean_thickness_um": 12.0,
+   "box_width_um": 26.6,
+   "box_thickness_um": 22.3,
+   "mean_section_um2": 116.5,
+   "azimuth_deg": 76.8,
+   "tilt_out_of_plane_deg": 1.3,
+   "ends": 2,
+   "forks": 0,
+   "ends_if_arms_from_4um": 2,
+   "raw_free_ends": 3,
+   "arms": [
+    {
+     "um": 124.0,
+     "share": 1.0,
+     "to_fork": false
+    },
+    {
+     "um": 124.0,
+     "share": 1.0,
+     "to_fork": false
+    }
+   ],
+   "neighbours": 17,
+   "end_on": 1,
+   "side_on": 16,
+   "node": "cell_56",
+   "depth_um": [
+    0.2,
+    21.2
+   ],
+   "triangles": 9000,
+   "triangles_before_thinning": 102828,
+   "mesh_volume_um3": 14416,
+   "surface_um2": 5701,
+   "with_shown": {
+    "59": "side to side, 305 um2 (386 um2 up to 3 um apart)",
+    "70": "side to side, 210 um2 (288 um2 up to 3 um apart)"
+   }
+  },
+  {
+   "id": 82,
+   "volume_um3": 20371.9,
+   "length_um": 128.9,
+   "mean_width_um": 22.4,
+   "mean_thickness_um": 11.6,
+   "box_width_um": 37.5,
+   "box_thickness_um": 20.0,
+   "mean_section_um2": 158.1,
+   "azimuth_deg": 67.2,
+   "tilt_out_of_plane_deg": 2.0,
+   "ends": 2,
+   "forks": 0,
+   "ends_if_arms_from_4um": 2,
+   "raw_free_ends": 5,
+   "arms": [
+    {
+     "um": 130.0,
+     "share": 1.0,
+     "to_fork": false
+    },
+    {
+     "um": 130.0,
+     "share": 1.0,
+     "to_fork": false
+    }
+   ],
+   "neighbours": 18,
+   "end_on": 2,
+   "side_on": 16,
+   "node": "cell_82",
+   "depth_um": [
+    11.2,
+    32.8
+   ],
+   "triangles": 9000,
+   "triangles_before_thinning": 125354,
+   "mesh_volume_um3": 20296,
+   "surface_um2": 7172,
+   "with_shown": {
+    "61": "side to side, 206 um2 (297 um2 up to 3 um apart)",
+    "67": "side to side, 390 um2 (548 um2 up to 3 um apart)",
+    "90": "side to side, 343 um2 (563 um2 up to 3 um apart)",
+    "111": "side to side, 124 um2 (229 um2 up to 3 um apart)"
+   }
+  },
+  {
+   "id": 111,
+   "volume_um3": 25774.2,
+   "length_um": 117.2,
+   "mean_width_um": 34.8,
+   "mean_thickness_um": 14.3,
+   "box_width_um": 80.6,
+   "box_thickness_um": 22.1,
+   "mean_section_um2": 220.0,
+   "azimuth_deg": 178.8,
+   "tilt_out_of_plane_deg": 9.8,
+   "ends": 3,
+   "forks": 1,
+   "ends_if_arms_from_4um": 3,
+   "raw_free_ends": 11,
+   "arms": [
+    {
+     "um": 30.0,
+     "share": 0.182,
+     "to_fork": true
+    },
+    {
+     "um": 10.0,
+     "share": 0.039,
+     "to_fork": true
+    },
+    {
+     "um": 86.0,
+     "share": 0.749,
+     "to_fork": true
+    }
+   ],
+   "neighbours": 23,
+   "end_on": 3,
+   "side_on": 20,
+   "node": "cell_111",
+   "depth_um": [
+    18.8,
+    51.2
+   ],
+   "triangles": 9000,
+   "triangles_before_thinning": 182528,
+   "mesh_volume_um3": 25657,
+   "surface_um2": 10266,
+   "with_shown": {
+    "82": "side to side, 124 um2 (229 um2 up to 3 um apart)",
+    "84": "side to side, 482 um2 (823 um2 up to 3 um apart)"
+   }
+  }
+ ],
+ "contact_plates": {
+  "contacts_end": {
+   "triangles_before_thinning": 48794,
+   "plate_volume_um3": 208
+  },
+  "contacts_side": {
+   "triangles_before_thinning": 650280,
+   "plate_volume_um3": 3107
+  }
+ },
+ "rest": {
+  "cut_depth_um": 34.0,
+  "thickness_um": 22.6,
+  "labels_in_it": 131,
+  "volume_um3": 568366,
+  "triangles_before_thinning": 1946836
+ },
+ "triangles": {
+  "cell_67": 7000,
+  "cell_61": 7000,
+  "cell_90": 9000,
+  "cell_84": 7000,
+  "cell_59": 7000,
+  "cell_70": 7000,
+  "cell_56": 9000,
+  "cell_82": 9000,
+  "cell_111": 9000,
+  "contacts_end": 5000,
+  "contacts_side": 4998,
+  "rest_cut": 69000
+ },
+ "triangles_total": 149998,
+ "peak_memory_mb_build": 1479
+}

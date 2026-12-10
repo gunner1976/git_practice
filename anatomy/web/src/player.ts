@@ -138,7 +138,7 @@ export interface PlayerHost {
   /** the picture has changed: draw it, and let the labels follow */
   changed(): void;
   /** move the view to these, or to this box */
-  look(meshes: OrganMesh[], box: THREE.Box3 | null): void;
+  look(meshes: OrganMesh[], box: THREE.Box3 | null, from: Vec3 | null): void;
 }
 interface Chan<T> { at: number[]; v: T[]; ease: Ease[] }
 interface KeyRun { mesh: OrganMesh; base: Kept; slot: number; /** a keyed piece: its box, and where it is now (turn, scale, move, drawn or not) */ lo: THREE.Vector3 | null; hi: THREE.Vector3 | null; nq: THREE.Quaternion; ns: THREE.Vector3; np: THREE.Vector3; pivot: THREE.Vector3; pos: Chan<THREE.Vector3> | null; rot: Chan<THREE.Quaternion> | null; scale: Chan<THREE.Vector3> | null; col: Chan<THREE.Vector3> | null; tint: Chan<number> | null; show: { at: number[]; v: boolean[] } | null; glow: number; shown: boolean }
@@ -379,7 +379,7 @@ export class MotionEngine {
     if (ph !== this.phase) {
       this.phase = ph;
       const p = m.phases[ph];
-      if ((p.look || p.frame) && this.follow) this.host.look((p.look ?? []).map((x) => this.meshes.get(x)!).filter(Boolean), p.frame ? new THREE.Box3().setFromPoints([this.place(p.frame[0]), this.place(p.frame[1])]) : null);
+      if ((p.look || p.frame) && this.follow) this.host.look((p.look ?? []).map((x) => this.meshes.get(x)!).filter(Boolean), p.frame ? new THREE.Box3().setFromPoints([this.place(p.frame[0]), this.place(p.frame[1])]) : null, p.from ?? null);
     }
     this.ui?.show(t, ph);
     this.host.changed();

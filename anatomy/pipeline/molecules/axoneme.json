@@ -1,0 +1,884 @@
+{
+ "licence": "CC0 1.0. PDB: \"Data files contained in the PDB archive are available under the CC0 1.0 Universal (CC0 1.0) Public Domain Dedication\" (https://www.wwpdb.org/about/usage-policies). EMDB: \"Data files contained in the EMDB are free of all copyright restrictions and made fully and freely available for both non-commercial and commercial use. Users of the data should attribute the original authors of the structural data and the EMDB accession id.\" (https://www.ebi.ac.uk/emdb/documentation/faq); \"Since EMDB is a Worldwide Protein Data Bank (wwPDB) core archive\" and \"Upon release, EM data and metadata of an EMDB entry are distributed publicly without restriction.\" (https://www.ebi.ac.uk/emdb/documentation/policies). Read 2026-12-10. The EMDB pages do not themselves name CC0.",
+ "download": "https://files.rcsb.org/download/8J07.cif.gz ; https://ftp.ebi.ac.uk/pub/databases/emdb/structures/EMD-<n>/map/emd_<n>.map.gz",
+ "verified": "entry records https://data.rcsb.org/rest/v1/core/entry/8J07 and https://www.ebi.ac.uk/emdb/api/entry/EMD-<n> (title, organism, method, resolution, contour level, citation), every entity of 8J07 through https://data.rcsb.org/graphql, and the two papers in full text at Europe PMC (PMC10266980, PMC10023559); read 2026-12-10",
+ "units": "nanometres; distances in the model are between atom centres; the file has y toward the tip of the cilium (the plus end) and the ring in the plane of x and z, its centre at the origin",
+ "entries": {
+  "8J07": {
+   "what": "one 96-nm repeat of a doublet microtubule of a human airway cilium: 285 alpha-tubulin (TUBA1A) and 289 beta-tubulin (TUBB4B) chains with their GTP and GDP; 30 kinds of microtubule inner protein; the inner junction (CFAP20, PACRG); four outer dynein arms (heavy chains DNAH5 and DNAH9) on their docking complex (ODAD1-4, calaxin); six single-headed inner dynein arms (DNAH12, DNAH7 twice, DNAH3, DNAH6, DNAH1) and the two-headed one (DNAH10, DNAH2); radial spokes 1 and 2 and the base of spoke 3; the nexin-dynein regulatory complex (DRC1-5, 7-11); CCDC39 and CCDC40 and other proteins on the outer surface",
+   "title_on_the_record": "96nm repeat of human respiratory doublet microtubule and associated axonemal complexes",
+   "species": "Homo sapiens (all 106 polymer entities); sample recorded as from a natural source",
+   "sample_by_the_paper": "doublets from cilia of nasal epithelial cells of a healthy volunteer, grown at an air-liquid interface; the axonemes were splayed on the grid, so the dynein arms had lost their hold on the next doublet",
+   "method": "cryo-EM, single particle, 4.1 A, 90,482 particles (EMD-35888, a composite map); released 2023-07-26",
+   "how_built_by_the_paper": "an integrative model: previous structures, AlphaFold2 predictions and homology models of the dynein motors (in the state after the power stroke) placed in the maps and refined; the microtubule-binding domains of the dyneins were included although no density was seen for them",
+   "citation": "Walton T, Gui M, Velkova S, Fassad MR, Hirst RA, Haarman E, et al. (2023) Axonemal structures reveal mechanoregulatory and disease mechanisms. Nature 618:625-633. doi:10.1038/s41586-023-06140-2 (PMC10266980)",
+   "ethics_by_the_paper": "\"respiratory epithelial cells, collected from the inferior nasal turbinate by nasal-scrape brushing, were obtained from affected individuals and healthy volunteers under ethical approval granted through the Health Research Authority London Bloomsbury Research Ethics Committee (REC 08/H0713/82; IRAS 103488) and Living Airway Biobank, administered through the UCL Great Ormond Street Institute of Child Health (REC 19/NW/0171, IRAS 261511, Health Research Authority North West Liverpool East Research Ethics Committee). Informed written consent was obtained from all participants before enrolment in the study.\"",
+   "left_out": "285 magnesium ions",
+   "not_in_the_entry": "the head and most of the stalk of radial spoke 3; the membrane; the next doublet; ATP in the motors"
+  },
+  "EMD-27464 to EMD-27471 and EMD-27473": {
+   "what": "doublets 1 to 9 of the axoneme of human sperm tails, one map each (\"96-nm repeating structure of microtubule doublet N from human sperm\"); EMD-27472 is withdrawn and doublet 9 is EMD-27473",
+   "species": "Homo sapiens (organism field of all nine)",
+   "method": "cryo-electron tomography of whole frozen sperm (the principal piece of the tail), subtomogram averaging; 34 to 35 A; 632 to 704 subtomograms each; voxel 1.064 nm, box 120 voxels; released 2023-01-18",
+   "contour_level": "0.1, recommended by the depositors (primary contour of each record)",
+   "citation": "Chen Z, Greenan GA, Shiozaki M, Liu Y, Skinner WM, Zhao X, et al. (2023) In situ cryo-electron tomography reveals the asymmetric architecture of mammalian sperm axonemes. Nat Struct Mol Biol 30:360-369. doi:10.1038/s41594-022-00861-0 (PMC10023559)",
+   "ethics_by_the_paper": "\"Human sperm cells were collected by masturbation from healthy donors and visually inspected for normal morphology and motility before use.\" \"All experimental procedures using human-derived samples were approved by the Committee on Human Research at the University of California, Berkeley, under IRB protocol number 2013-06-5395.\" The word consent does not occur in the article.",
+   "not_in_the_maps": "atoms: at 3.5 nm a map shows shapes, not chains; the outer dense fibres and sheath of the sperm tail; the membrane"
+  },
+  "EMD-27463": {
+   "what": "the central pair of the same sperm tails (\"32-nm repeating structure of central pair complex from human sperm\")",
+   "species": "Homo sapiens (organism field)",
+   "method": "subtomogram averaging, 31 A; voxel 1.064 nm, box 100 voxels; released 2023-01-18",
+   "contour_level": "0.1 (depositors)",
+   "doubt_on_the_record": "the record gives 6,613 subtomograms, which is the number the paper gives for the consensus doublet; the paper gives 2,365 for the human central pair. A second entry, EMD-27457, has the same title, 2,365 subtomograms and the organism Mus musculus (strain C57Bl/6J); the consensus doublet EMD-27462 is likewise titled human and recorded as mouse. The paper lists EMD-27462 to 27473 as human and does not list EMD-27457. Neither EMD-27457 nor EMD-27462 is used here.",
+   "citation": "Chen et al. 2023, as above",
+   "ethics_by_the_paper": "as above"
+  }
+ },
+ "triangles": {
+  "a_tubule": 15000,
+  "b_tubule": 11000,
+  "mips": 11000,
+  "inner_junction": 2000,
+  "outer_arms": 17000,
+  "docking": 4000,
+  "inner_arms": 14000,
+  "spokes": 12000,
+  "ndrc": 5000,
+  "ruler": 7000,
+  "dimer_alpha": 1500,
+  "dimer_beta": 1500,
+  "dimer_gtp": 2560,
+  "dimer_gdp": 2240,
+  "sperm_doublet_1": 3600,
+  "sperm_doublet_2": 3600,
+  "sperm_doublet_3": 3600,
+  "sperm_doublet_4": 3598,
+  "sperm_doublet_5": 3600,
+  "sperm_doublet_6": 3600,
+  "sperm_doublet_7": 3600,
+  "sperm_doublet_8": 3600,
+  "sperm_doublet_9": 3600,
+  "central_pair": 9000
+ },
+ "triangles_in_all": 147198,
+ "measured_nm": {
+  "doublet_8J07": {
+   "atoms_without_hydrogen": 3163608,
+   "hydrogen_atoms_in_the_file": 0,
+   "chains": 974,
+   "whole_model_x_y_z": [
+    77.1,
+    79.0,
+    117.2
+   ],
+   "tubulin_x_y_z": [
+    45.5,
+    33.1,
+    110.9
+   ],
+   "tubulin_chains": {
+    "alpha": 285,
+    "beta": 289,
+    "in_A_tubule": 326,
+    "in_B_tubule": 248
+   },
+   "protofilaments": {
+    "A_tubule": 13,
+    "B_tubule": 10,
+    "clusters_found": 23,
+    "largest_spread_of_a_cluster": 0.32,
+    "A_gaps_between_neighbours_degrees_smallest_largest": [
+     26.6,
+     28.6
+    ],
+    "ring_through_their_middles_radius_A": 11.16,
+    "radius_B": 13.08,
+    "spacing_in_A": 5.34
+   },
+   "A_tubule_alpha_carbons_from_its_axis_1st_and_99th_percentile": [
+    8.4,
+    14.0
+   ],
+   "B_tubule_alpha_carbons_from_its_axis_1st_and_99th_percentile": [
+    10.6,
+    15.6
+   ],
+   "A_axis_to_B_axis": 15.6,
+   "tubulin_dimer_repeat_along_a_protofilament": 8.38,
+   "monomer_repeat": 4.15,
+   "twelve_dimers": 100.5,
+   "nucleotide_lies_toward_plus_end_of_its_tubulin_by": 1.36,
+   "share_of_tubulins_where_it_does": 1.0,
+   "nucleotides": {
+    "GTP": 285,
+    "GDP": 289,
+    "alpha_chains_with_GTP": 285,
+    "alpha_chains_with_GDP": 0,
+    "beta_chains_with_GTP": 0,
+    "beta_chains_with_GDP": 289,
+    "magnesium_left_out": 285
+   },
+   "outer_arms": {
+    "whole_DNAH5_chains": 3,
+    "whole_DNAH9_chains": 3,
+    "DNAH5_chains_in_all": 4,
+    "the_partial_DNAH5_chain_has_atoms": 6751,
+    "of": 36802,
+    "DNAH5_middles_along_axis": [
+     -34.9,
+     -9.8,
+     15.2
+    ],
+    "spacing": [
+     25.0,
+     25.0
+    ],
+    "DNAH9_spacing": [
+     25.0,
+     25.0
+    ],
+    "docking_complex_ODAD2_copies": 4,
+    "ODAD2_spacing": [
+     25.0,
+     25.0,
+     25.0
+    ],
+    "mean_spacing": 24.99,
+    "in_tubulin_dimers": 2.98,
+    "reach_from_A_axis": 40.2
+   },
+   "dynein_heavy_chains": {
+    "outer_arm_heavy_chains": 8,
+    "inner_arm_single_headed_heavy_chains": 6,
+    "inner_arm_two_headed_heavy_chains": 2
+   },
+   "radial_spokes": {
+    "spoke1_middle_along_axis": -22.6,
+    "spoke2": 12.0,
+    "spoke3_base": 33.1,
+    "spoke1_to_spoke2": 34.6,
+    "spoke2_to_spoke3_base": 21.0,
+    "head_reaches_from_A_axis": 57.7,
+    "direction_of_spokes_degrees_from_x": -97.9
+   },
+   "ndrc": {
+    "middle_along_axis": 20.1,
+    "reach_from_A_axis": 39.4
+   },
+   "CCDC39_CCDC40_span_along_axis": 108.5,
+   "inner_proteins": {
+    "in_A_tubule_atoms": 186052,
+    "in_B_tubule_atoms": 122298,
+    "share_of_their_atoms_within_the_rings_of_protofilament_middles": 0.99
+   },
+   "parts": {
+    "tubulin": {
+     "chains": 574,
+     "different_proteins": 2,
+     "atoms": 1954108
+    },
+    "mip": {
+     "chains": 149,
+     "different_proteins": 30,
+     "atoms": 308350
+    },
+    "junction": {
+     "chains": 24,
+     "different_proteins": 2,
+     "atoms": 39618
+    },
+    "ndrc": {
+     "chains": 14,
+     "different_proteins": 10,
+     "atoms": 42210
+    },
+    "spoke": {
+     "chains": 82,
+     "different_proteins": 21,
+     "atoms": 149571
+    },
+    "oda": {
+     "chains": 52,
+     "different_proteins": 11,
+     "atoms": 293212
+    },
+    "dock": {
+     "chains": 22,
+     "different_proteins": 5,
+     "atoms": 58335
+    },
+    "ida": {
+     "chains": 40,
+     "different_proteins": 20,
+     "atoms": 242960
+    },
+    "ruler": {
+     "chains": 17,
+     "different_proteins": 11,
+     "atoms": 74959
+    }
+   },
+   "shared_chains_went_to": {
+    "W": "spoke (entity 52)",
+    "a0": "spoke (entity 57)",
+    "a1": "spoke (entity 58)",
+    "a2": "spoke (entity 58)",
+    "a3": "spoke (entity 58)",
+    "a4": "spoke (entity 58)",
+    "a5": "spoke (entity 58)",
+    "a6": "spoke (entity 58)",
+    "a7": "spoke (entity 58)",
+    "a8": "spoke (entity 58)",
+    "a9": "spoke (entity 58)",
+    "b0": "spoke (entity 58)",
+    "b1": "spoke (entity 58)",
+    "b2": "spoke (entity 58)",
+    "b3": "spoke (entity 58)",
+    "b4": "spoke (entity 58)",
+    "b5": "spoke (entity 58)",
+    "b6": "spoke (entity 58)",
+    "b7": "spoke (entity 58)",
+    "b8": "spoke (entity 58)",
+    "b9": "spoke (entity 58)",
+    "c0": "spoke (entity 58)",
+    "k4": "ida (entity 89)",
+    "k5": "ida (entity 90)",
+    "l1": "ida (entity 58)",
+    "l2": "ida (entity 58)",
+    "l3": "ida (entity 58)",
+    "l4": "ida (entity 58)",
+    "l5": "ida (entity 58)",
+    "l6": "ida (entity 58)",
+    "l7": "ida (entity 93)",
+    "l8": "ida (entity 94)",
+    "m4": "oda (entity 89)",
+    "m5": "oda (entity 90)",
+    "n1": "oda (entity 58)",
+    "n2": "oda (entity 58)",
+    "n3": "oda (entity 58)",
+    "n4": "oda (entity 58)",
+    "n5": "oda (entity 58)",
+    "n6": "oda (entity 58)",
+    "n7": "oda (entity 93)",
+    "n8": "oda (entity 94)",
+    "o4": "oda (entity 89)",
+    "o5": "oda (entity 90)",
+    "p1": "oda (entity 58)",
+    "p2": "oda (entity 58)",
+    "p3": "oda (entity 58)",
+    "p4": "oda (entity 58)",
+    "p5": "oda (entity 58)",
+    "p6": "oda (entity 58)",
+    "p7": "oda (entity 93)",
+    "p8": "oda (entity 94)",
+    "q4": "oda (entity 89)",
+    "q5": "oda (entity 90)",
+    "r1": "oda (entity 58)",
+    "r2": "oda (entity 58)",
+    "r3": "oda (entity 58)",
+    "r4": "oda (entity 58)",
+    "r5": "oda (entity 58)",
+    "r6": "oda (entity 58)",
+    "r7": "oda (entity 93)",
+    "r8": "oda (entity 94)",
+    "w": "spoke (entity 106)"
+   },
+   "dimer_set_apart": {
+    "alpha_chain": "HO",
+    "beta_chain": "HN",
+    "middles_apart": 4.13,
+    "GTP_atoms": 32,
+    "GDP_atoms": 28,
+    "long_wide": [
+     9.9,
+     6.2
+    ],
+    "GTP_middle_from_alpha_middle_along_axis": 1.35,
+    "GDP_middle_from_beta_middle_along_axis": 1.37
+   },
+   "surface_outside_the_atom_centres": {
+    "a_tubule": 0.41,
+    "b_tubule": 0.4,
+    "mips": 0.39,
+    "inner_junction": 0.36,
+    "outer_arms": 0.4,
+    "docking": 0.35,
+    "inner_arms": 0.4,
+    "spokes": 0.38,
+    "ndrc": 0.35,
+    "ruler": 0.35,
+    "dimer_alpha": 0.3,
+    "dimer_beta": 0.3
+   },
+   "ball_radius_of_nucleotide_atoms": 0.2
+  },
+  "ring": {
+   "sense": "seen from the tip, the doublet numbers rise counter-clockwise (clockwise seen from the base)",
+   "the_two_senses_tried": {
+    "+40": {
+     "spokes_of_the_model_off_the_line_to_the_centre_degrees": 1.1,
+     "summed_score": 0.1124,
+     "median_offset": [
+      -65.0,
+      -15.2
+     ]
+    },
+    "-40": {
+     "spokes_of_the_model_off_the_line_to_the_centre_degrees": 156.8,
+     "summed_score": 0.1058,
+     "median_offset": [
+      -65.0,
+      5.3
+     ]
+    }
+   },
+   "outer_arm_period_in_the_nine_maps": [
+    24.91,
+    24.91,
+    24.92,
+    24.94,
+    24.93,
+    24.87,
+    24.9,
+    24.87,
+    24.89
+   ],
+   "median": 24.91,
+   "four_of_them": 99.6,
+   "length_of_each_map_drawn": 98.0,
+   "angle_between_regulatory_complex_of_the_model_and_the_line_to_the_next_doublet_degrees": 17.4,
+   "offset_to_next_doublet_in_each_map_x_y": [
+    [
+     -64.8,
+     -17.2
+    ],
+    [
+     -65.4,
+     -14.4
+    ],
+    [
+     -65.5,
+     -15.2
+    ],
+    [
+     -63.6,
+     -13.8
+    ],
+    [
+     -62.4,
+     -11.9
+    ],
+    [
+     -65.0,
+     -18.1
+    ],
+    [
+     -65.3,
+     -17.7
+    ],
+    [
+     -66.0,
+     -16.7
+    ],
+    [
+     -63.9,
+     -15.0
+    ]
+   ],
+   "median_offset": [
+    -65.0,
+    -15.2
+   ],
+   "spread_sd": [
+    1.1,
+    1.9
+   ],
+   "side_of_the_nine_sided_ring_A_axis_to_A_axis": 66.7,
+   "sides_measured_in_each_map": [
+    67.0,
+    67.0,
+    67.3,
+    65.1,
+    63.5,
+    67.4,
+    67.7,
+    68.1,
+    65.6
+   ],
+   "radius_to_the_A_axes": 97.6,
+   "radius_if_sides_were_smallest_and_largest": [
+    92.8,
+    99.5
+   ],
+   "turn_of_each_doublet_x_axis_from_outward_degrees": 276.8,
+   "angle_between_spokes_of_the_model_and_the_line_to_the_centre_degrees": 0.5,
+   "angle_between_outer_arms_of_the_model_and_the_line_to_the_next_doublet_degrees": 35.1,
+   "model_on_doublet_1": {
+    "tubulin_atoms_from_centre_least_most": [
+     82.8,
+     116.8
+    ],
+    "outer_arms_reach": 119.4,
+    "spoke_heads_come_within": 40.1
+   },
+   "maps_surface_from_centre_least_most": [
+    40.9,
+    120.6
+   ],
+   "diameter_over_the_tubulin_of_nine_models": 233.7,
+   "diameter_over_the_map_surfaces": 241.1,
+   "volume_drawn_for_each_doublet_nm3": [
+    52588,
+    59704,
+    59168,
+    59790,
+    54595,
+    53632,
+    60611,
+    61106,
+    55091
+   ],
+   "fits": [
+    {
+     "map": "EMD-27464",
+     "voxel_nm": 1.064,
+     "box_nm": 127.7,
+     "voxels_above_contour": 66719,
+     "mean_density_under_alpha_carbons": 0.1209,
+     "the_other_polarity": 0.0752,
+     "plus_end_of_the_map_is_toward": "-z",
+     "axis_of_doublet_from_z_of_map_degrees": 3.6,
+     "model_middle_in_map_nm": [
+      66.7,
+      54.0,
+      71.4
+     ],
+     "share_of_alpha_carbons_in_density_above_contour": 0.59,
+     "best_match_with_itself_along_the_axis_between_20_and_30_nm": {
+      "lag": 24.91,
+      "correlation": 0.12
+     },
+     "neighbour_sense_+40": {
+      "score": 0.0118,
+      "offset": [
+       -64.8,
+       -17.2
+      ],
+      "above_median_in_sd": 5.8
+     },
+     "neighbour_sense_-40": {
+      "score": 0.0105,
+      "offset": [
+       -64.7,
+       2.8
+      ],
+      "above_median_in_sd": 6.1
+     },
+     "surface": {
+      "volume_above_contour_nm3": 57876,
+      "removed_as_neighbour_nm3": 3777,
+      "pieces": 200,
+      "removed_as_specks_nm3": 1511,
+      "triangles_before_thinning": 176652
+     }
+    },
+    {
+     "map": "EMD-27465",
+     "voxel_nm": 1.064,
+     "box_nm": 127.7,
+     "voxels_above_contour": 78413,
+     "mean_density_under_alpha_carbons": 0.1369,
+     "the_other_polarity": 0.0829,
+     "plus_end_of_the_map_is_toward": "-z",
+     "axis_of_doublet_from_z_of_map_degrees": 3.38,
+     "model_middle_in_map_nm": [
+      67.0,
+      53.7,
+      71.2
+     ],
+     "share_of_alpha_carbons_in_density_above_contour": 0.63,
+     "best_match_with_itself_along_the_axis_between_20_and_30_nm": {
+      "lag": 24.91,
+      "correlation": 0.19
+     },
+     "neighbour_sense_+40": {
+      "score": 0.0152,
+      "offset": [
+       -65.4,
+       -14.4
+      ],
+      "above_median_in_sd": 8.9
+     },
+     "neighbour_sense_-40": {
+      "score": 0.0148,
+      "offset": [
+       -65.4,
+       6.0
+      ],
+      "above_median_in_sd": 10.0
+     },
+     "surface": {
+      "volume_above_contour_nm3": 67118,
+      "removed_as_neighbour_nm3": 6227,
+      "pieces": 281,
+      "removed_as_specks_nm3": 1187,
+      "triangles_before_thinning": 206352
+     }
+    },
+    {
+     "map": "EMD-27466",
+     "voxel_nm": 1.064,
+     "box_nm": 127.7,
+     "voxels_above_contour": 74601,
+     "mean_density_under_alpha_carbons": 0.1389,
+     "the_other_polarity": 0.0824,
+     "plus_end_of_the_map_is_toward": "-z",
+     "axis_of_doublet_from_z_of_map_degrees": 3.35,
+     "model_middle_in_map_nm": [
+      67.1,
+      53.5,
+      71.4
+     ],
+     "share_of_alpha_carbons_in_density_above_contour": 0.63,
+     "best_match_with_itself_along_the_axis_between_20_and_30_nm": {
+      "lag": 24.92,
+      "correlation": 0.16
+     },
+     "neighbour_sense_+40": {
+      "score": 0.0138,
+      "offset": [
+       -65.5,
+       -15.2
+      ],
+      "above_median_in_sd": 6.1
+     },
+     "neighbour_sense_-40": {
+      "score": 0.0134,
+      "offset": [
+       -65.3,
+       5.3
+      ],
+      "above_median_in_sd": 6.8
+     },
+     "surface": {
+      "volume_above_contour_nm3": 65352,
+      "removed_as_neighbour_nm3": 4894,
+      "pieces": 161,
+      "removed_as_specks_nm3": 1290,
+      "triangles_before_thinning": 191924
+     }
+    },
+    {
+     "map": "EMD-27467",
+     "voxel_nm": 1.064,
+     "box_nm": 127.7,
+     "voxels_above_contour": 72143,
+     "mean_density_under_alpha_carbons": 0.1265,
+     "the_other_polarity": 0.0823,
+     "plus_end_of_the_map_is_toward": "-z",
+     "axis_of_doublet_from_z_of_map_degrees": 3.49,
+     "model_middle_in_map_nm": [
+      66.9,
+      53.7,
+      71.4
+     ],
+     "share_of_alpha_carbons_in_density_above_contour": 0.6,
+     "best_match_with_itself_along_the_axis_between_20_and_30_nm": {
+      "lag": 24.94,
+      "correlation": 0.19
+     },
+     "neighbour_sense_+40": {
+      "score": 0.0104,
+      "offset": [
+       -63.6,
+       -13.8
+      ],
+      "above_median_in_sd": 5.1
+     },
+     "neighbour_sense_-40": {
+      "score": 0.0094,
+      "offset": [
+       -63.0,
+       6.2
+      ],
+      "above_median_in_sd": 5.9
+     },
+     "surface": {
+      "volume_above_contour_nm3": 63659,
+      "removed_as_neighbour_nm3": 2985,
+      "pieces": 246,
+      "removed_as_specks_nm3": 884,
+      "triangles_before_thinning": 193440
+     }
+    },
+    {
+     "map": "EMD-27468",
+     "voxel_nm": 1.064,
+     "box_nm": 127.7,
+     "voxels_above_contour": 70448,
+     "mean_density_under_alpha_carbons": 0.121,
+     "the_other_polarity": 0.0782,
+     "plus_end_of_the_map_is_toward": "-z",
+     "axis_of_doublet_from_z_of_map_degrees": 3.34,
+     "model_middle_in_map_nm": [
+      66.7,
+      53.9,
+      71.4
+     ],
+     "share_of_alpha_carbons_in_density_above_contour": 0.58,
+     "best_match_with_itself_along_the_axis_between_20_and_30_nm": {
+      "lag": 24.93,
+      "correlation": 0.17
+     },
+     "neighbour_sense_+40": {
+      "score": 0.0124,
+      "offset": [
+       -62.4,
+       -11.9
+      ],
+      "above_median_in_sd": 7.3
+     },
+     "neighbour_sense_-40": {
+      "score": 0.0127,
+      "offset": [
+       -62.1,
+       8.7
+      ],
+      "above_median_in_sd": 8.4
+     },
+     "surface": {
+      "volume_above_contour_nm3": 60670,
+      "removed_as_neighbour_nm3": 3620,
+      "pieces": 383,
+      "removed_as_specks_nm3": 2455,
+      "triangles_before_thinning": 183140
+     }
+    },
+    {
+     "map": "EMD-27469",
+     "voxel_nm": 1.064,
+     "box_nm": 127.7,
+     "voxels_above_contour": 68244,
+     "mean_density_under_alpha_carbons": 0.1248,
+     "the_other_polarity": 0.0778,
+     "plus_end_of_the_map_is_toward": "-z",
+     "axis_of_doublet_from_z_of_map_degrees": 3.31,
+     "model_middle_in_map_nm": [
+      66.7,
+      53.8,
+      71.4
+     ],
+     "share_of_alpha_carbons_in_density_above_contour": 0.59,
+     "best_match_with_itself_along_the_axis_between_20_and_30_nm": {
+      "lag": 24.87,
+      "correlation": 0.17
+     },
+     "neighbour_sense_+40": {
+      "score": 0.0122,
+      "offset": [
+       -65.0,
+       -18.1
+      ],
+      "above_median_in_sd": 6.3
+     },
+     "neighbour_sense_-40": {
+      "score": 0.0107,
+      "offset": [
+       -65.0,
+       2.4
+      ],
+      "above_median_in_sd": 6.5
+     },
+     "surface": {
+      "volume_above_contour_nm3": 59479,
+      "removed_as_neighbour_nm3": 4113,
+      "pieces": 191,
+      "removed_as_specks_nm3": 1734,
+      "triangles_before_thinning": 180608
+     }
+    },
+    {
+     "map": "EMD-27470",
+     "voxel_nm": 1.064,
+     "box_nm": 127.7,
+     "voxels_above_contour": 74270,
+     "mean_density_under_alpha_carbons": 0.1365,
+     "the_other_polarity": 0.0835,
+     "plus_end_of_the_map_is_toward": "-z",
+     "axis_of_doublet_from_z_of_map_degrees": 3.42,
+     "model_middle_in_map_nm": [
+      66.9,
+      53.4,
+      71.7
+     ],
+     "share_of_alpha_carbons_in_density_above_contour": 0.63,
+     "best_match_with_itself_along_the_axis_between_20_and_30_nm": {
+      "lag": 24.9,
+      "correlation": 0.18
+     },
+     "neighbour_sense_+40": {
+      "score": 0.0126,
+      "offset": [
+       -65.3,
+       -17.7
+      ],
+      "above_median_in_sd": 6.9
+     },
+     "neighbour_sense_-40": {
+      "score": 0.0117,
+      "offset": [
+       -65.3,
+       2.6
+      ],
+      "above_median_in_sd": 7.7
+     },
+     "surface": {
+      "volume_above_contour_nm3": 65870,
+      "removed_as_neighbour_nm3": 4502,
+      "pieces": 145,
+      "removed_as_specks_nm3": 757,
+      "triangles_before_thinning": 200530
+     }
+    },
+    {
+     "map": "EMD-27471",
+     "voxel_nm": 1.064,
+     "box_nm": 127.7,
+     "voxels_above_contour": 74349,
+     "mean_density_under_alpha_carbons": 0.1384,
+     "the_other_polarity": 0.0884,
+     "plus_end_of_the_map_is_toward": "-z",
+     "axis_of_doublet_from_z_of_map_degrees": 3.42,
+     "model_middle_in_map_nm": [
+      67.1,
+      53.5,
+      71.4
+     ],
+     "share_of_alpha_carbons_in_density_above_contour": 0.64,
+     "best_match_with_itself_along_the_axis_between_20_and_30_nm": {
+      "lag": 24.87,
+      "correlation": 0.14
+     },
+     "neighbour_sense_+40": {
+      "score": 0.0102,
+      "offset": [
+       -66.0,
+       -16.7
+      ],
+      "above_median_in_sd": 4.9
+     },
+     "neighbour_sense_-40": {
+      "score": 0.0096,
+      "offset": [
+       -65.9,
+       3.2
+      ],
+      "above_median_in_sd": 5.2
+     },
+     "surface": {
+      "volume_above_contour_nm3": 65770,
+      "removed_as_neighbour_nm3": 3340,
+      "pieces": 248,
+      "removed_as_specks_nm3": 1324,
+      "triangles_before_thinning": 192798
+     }
+    },
+    {
+     "map": "EMD-27473",
+     "voxel_nm": 1.064,
+     "box_nm": 127.7,
+     "voxels_above_contour": 70227,
+     "mean_density_under_alpha_carbons": 0.128,
+     "the_other_polarity": 0.0813,
+     "plus_end_of_the_map_is_toward": "-z",
+     "axis_of_doublet_from_z_of_map_degrees": 3.31,
+     "model_middle_in_map_nm": [
+      66.6,
+      54.1,
+      71.4
+     ],
+     "share_of_alpha_carbons_in_density_above_contour": 0.61,
+     "best_match_with_itself_along_the_axis_between_20_and_30_nm": {
+      "lag": 24.89,
+      "correlation": 0.14
+     },
+     "neighbour_sense_+40": {
+      "score": 0.0139,
+      "offset": [
+       -63.9,
+       -15.0
+      ],
+      "above_median_in_sd": 7.9
+     },
+     "neighbour_sense_-40": {
+      "score": 0.0129,
+      "offset": [
+       -63.8,
+       5.5
+      ],
+      "above_median_in_sd": 8.7
+     },
+     "surface": {
+      "volume_above_contour_nm3": 60960,
+      "removed_as_neighbour_nm3": 4559,
+      "pieces": 199,
+      "removed_as_specks_nm3": 1310,
+      "triangles_before_thinning": 180280
+     }
+    }
+   ]
+  },
+  "central_pair": {
+   "map": "EMD-27463",
+   "voxel_nm": 1.064,
+   "box_nm": 106.4,
+   "axis_in_map": [
+    0.98,
+    -0.18,
+    0.03
+   ],
+   "axis_from_x_of_map_degrees": 10.3,
+   "microtubules_apart_axis_to_axis": 38.3,
+   "ring_radius_that_fits_best": 11.0,
+   "best_match_with_itself_along_its_axis_between_12_and_21_nm": {
+    "lag": 16.65,
+    "correlation": 0.8
+   },
+   "between_28_and_38_nm": {
+    "lag": 33.32,
+    "correlation": 0.96
+   },
+   "repeat_used": 33.32,
+   "length_drawn_three_repeats": 100.0,
+   "step_in_density_across_a_join_against_an_ordinary_step": 1.06,
+   "surface_x_through_microtubules_y_z_axis": [
+    81.9,
+    82.9,
+    101.6
+   ],
+   "reaches_from_centre": 42.8,
+   "surface": {
+    "volume_above_contour_nm3": 102955,
+    "removed_as_neighbour_nm3": 0,
+    "pieces": 66,
+    "removed_as_specks_nm3": 628,
+    "triangles_before_thinning": 305484
+   },
+   "gap_to_spoke_heads_of_the_model_on_doublet_1": -2.8,
+   "nearest_approach_of_each_doublet_map_surface_to_its_surface": [
+    2.0,
+    6.9,
+    1.7,
+    3.6,
+    6.6,
+    3.0,
+    3.0,
+    3.8,
+    5.5
+   ]
+  }
+ },
+ "peak_memory_MB": 782,
+ "memory_cap_MB": 3072
+}

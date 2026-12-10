@@ -39,7 +39,8 @@ Frames (rigid motions only, nanometres):
   maps      the atomic model is fitted as one rigid body into each of the nine doublet maps (most density under its
             alpha carbons: a search over turns about the axis, both polarities and all shifts on projections, then a
             scan along the axis, then a free refinement of all six freedoms); each map is then resampled (linear) in
-            the frame of the model fitted to it and cut to the 96 nm about the model's middle. Which end of a map is
+            the frame of the model fitted to it and cut to one repeat about the model's middle: four periods of its
+            outer arms, the period being the lag at which the map best matches itself along its axis (24.9 nm). Which end of a map is
             the tip is therefore decided by the fit (and stands on the maps having been deposited with the right hand).
   ring      every doublet map also holds a piece of the next doublet round. The tubulin of the model, turned by 40
             degrees, is slid over the projection of each map to find it (both senses of turn are tried); the mean of
@@ -50,8 +51,9 @@ Frames (rigid motions only, nanometres):
   model     stored where its fit puts it on the map of sperm doublet 1 (the scene moves it straight out to stand
             beside the ring). A fit of an airway doublet to a sperm doublet: they share the tubules, arms and spokes.
   central   the axis of the central-pair map is the direction along which its projection is sharpest; its two
-            microtubules are found in that projection; the middle 32 nm is repeated three times to make 96 nm (the
-            map is an average of 32-nm repeats cut by a round mask, so its ends are not whole). It is set in the
+            microtubules are found in that projection; its repeat is the lag at which it best matches itself (33.3 nm)
+            and the middle repeat is drawn three times end to end (the map is an average of such repeats cut by a
+            round mask, so its ends are not whole). It is set in the
             middle of the ring with the line through its two microtubules at right angles to the line from the centre
             to doublet 1 (the classical arrangement). NOT in the data, and so choices: which of its ends points to the
             tip, which microtubule lies toward doublet 3, and how far along it stands against the doublets.
@@ -143,12 +145,16 @@ for k, p in shared.items(): cp[k] = p
 del tree
 # nucleotides and ions go with the tubulin chain nearest to them; magnesium is left out
 GTP, GDP, MG = (a['comps'].index(c) for c in ('GTP', 'GDP', 'MG')); nuc = het & np.isin(a['comp'], [GTP, GDP]); assert (het == (nuc | (a['comp'] == MG))).all()
-tub_atom = ~het & np.isin(ent, [42, 43]); t2 = cKDTree(X0[tub_atom & ca]); nuc_ch = ch.copy(); nuc_ch[nuc] = ch[tub_atom & ca][t2.query(X0[nuc])[1]]; chn = np.where(nuc, nuc_ch, ch)   # chain each atom is drawn with
-is_alpha = ce == 42; is_beta = ce == 43
-# ---- the axis and its direction: the nucleotide of each tubulin lies on its plus-end side
-tc, _ = per_chain(X0, ch, nch, tub_atom); nc, nn = per_chain(X0, chn, nch, nuc); tubc = is_alpha | is_beta; assert (nn[tubc] > 0).all()
-_, _, vt = np.linalg.svd(X0[tub_atom & ca][::5] - X0[tub_atom & ca].mean(0), full_matrices=False); zhat = vt[0]; side = (nc - tc)[tubc] @ zhat
-if side.mean() < 0: zhat, side = -zhat, -side
+tub_atom = ~het & np.isin(ent, [42, 43]); is_alpha = ce == 42; is_beta = ce == 43; tubc = is_alpha | is_beta; tc, _ = per_chain(X0, ch, nch, tub_atom)
+# ---- the axis and its direction: the nucleotide of each tubulin lies on its plus-end side. The sign is taken from the
+# nucleotides filed under the chain name of a tubulin (most are); then every nucleotide goes with the tubulin on whose plus-end side it lies
+_, _, vt = np.linalg.svd(X0[tub_atom & ca][::5] - X0[tub_atom & ca].mean(0), full_matrices=False); zhat = vt[0]
+own = nuc & tubc[ch]; nc0, n0 = per_chain(X0, ch, nch, own); filed = tubc & (n0 > 0)
+if ((nc0 - tc)[filed] @ zhat).mean() < 0: zhat = -zhat
+ni = np.nonzero(nuc)[0]; res = np.concatenate([[0], np.cumsum((np.diff(ch[ni]) != 0) | (np.diff(a['seq'][ni]) != 0) | (np.diff(a['comp'][ni]) != 0))]); rc, _ = per_chain(X0[ni], res, res.max() + 1)
+tidx = np.nonzero(tubc)[0]; dd, ii = cKDTree(tc[tidx]).query(rc, k=4); relv = rc[:, None, :] - tc[tidx][ii]; along_z = relv @ zhat; okk = (along_z > 0) & (along_z < 3.0) & (np.linalg.norm(relv - along_z[..., None] * zhat, axis=2) < 2.5)
+assert okk.any(1).all(); res_chain = tidx[ii[np.arange(len(rc)), np.argmax(okk, 1)]]; chn = ch.copy(); chn[ni] = res_chain[res]                # the chain each atom is drawn with
+nc, nn = per_chain(X0, chn, nch, nuc); assert (np.bincount(res_chain, minlength=nch)[tubc] == 1).all(); side = (nc - tc)[tubc] @ zhat
 # ---- protofilaments: clusters of tubulin chains across the doublet
 e1 = np.cross(zhat, [1.0, 0.0, 0.0]); e1 /= np.linalg.norm(e1); e2 = np.cross(zhat, e1); idx = np.nonzero(tubc)[0]; q = np.stack([tc[idx] @ e1, tc[idx] @ e2], 1)
 pairs = cKDTree(q).query_pairs(2.0, output_type='ndarray'); lab = np.arange(len(q))
@@ -185,8 +191,9 @@ for k in range(len(ids)):
     members = idx[pf == k]; al = np.sort(pc[members[is_alpha[members]]][:, 2]); alpha_z += np.diff(al).tolist(); mono_z += np.diff(np.sort(pc[members][:, 2])).tolist()
 alpha_z = np.array(alpha_z); mono_z = np.array(mono_z); dimer_rise = float(np.median(alpha_z[alpha_z < 12]))
 cname = {c: i for i, c in enumerate(chains)}; zc = lambda names: np.array([pc[cname[n]][2] for n in names])
-oda_z = np.sort(zc(['n0', 'p0', 'r0', 't0'])); oda9_z = np.sort(zc(['n9', 'p9', 'r9', 't9']))
-rs1 = np.isin(chn, [cname[c] for c in 'ABCDEFGHIJKLMNOP']); rs2 = np.isin(chn, [cname[c] for c in 'abcdefghijklmnop']); rs3 = np.isin(chn, [cname[c] for c in ('d0', 'd1', 'd2')])
+catoms = np.bincount(ch[~het], minlength=nch); whole = lambda e: [chains[k] for k in np.nonzero(ce == e)[0] if catoms[k] > 0.9 * catoms[ce == e].max()]
+oda_z = np.sort(zc(whole(103))); oda9_z = np.sort(zc(whole(104))); dock_z = np.sort(zc(whole(100)))
+rs1 = np.isin(chn, [cname[c] for c in 'ABCDEFGHIJKLMNOP']); rs2 = np.isin(chn, [cname[c] for c in 'abcdefghijklmnop']); rs3 = np.isin(chn, [cname[c] for c in ('d0', 'd1', 'd2')]); head = np.isin(ent, [41, 45, 47]); h1 = rs1 & head; h2 = rs2 & head
 heads = {'outer_arm_heavy_chains': int(np.isin(ce, [103, 104]).sum()), 'inner_arm_single_headed_heavy_chains': int(np.isin(ce, [70, 71, 72, 73, 74]).sum()), 'inner_arm_two_headed_heavy_chains': int(np.isin(ce, [91, 92]).sum())}
 ruler = np.isin(ent, [75, 76]) & ~het; mip = part == 'mip'
 count = lambda p: {'chains': int((cp == p).sum()), 'different_proteins': len(set(ce[cp == p].tolist())), 'atoms': int((part == p).sum())}
@@ -200,9 +207,10 @@ note('doublet_8J07', {
     'A_axis_to_B_axis': r1(between), 'tubulin_dimer_repeat_along_a_protofilament': r2(dimer_rise), 'monomer_repeat': r2(np.median(mono_z[mono_z < 6])), 'twelve_dimers': r1(12 * dimer_rise),
     'nucleotide_lies_toward_plus_end_of_its_tubulin_by': r2(side.mean()), 'share_of_tubulins_where_it_does': r2((side > 0).mean()),
     'nucleotides': {'GTP': int((a['comp'] == GTP).sum() // 32), 'GDP': int((a['comp'] == GDP).sum() // 28), 'alpha_chains_with_GTP': nuc_on(GTP, is_alpha), 'alpha_chains_with_GDP': nuc_on(GDP, is_alpha), 'beta_chains_with_GTP': nuc_on(GTP, is_beta), 'beta_chains_with_GDP': nuc_on(GDP, is_beta), 'magnesium_left_out': int((a['comp'] == MG).sum())},
-    'outer_arms': {'DNAH5_middles_along_axis': l1(oda_z), 'spacing': l1(np.diff(oda_z)), 'DNAH9_spacing': l1(np.diff(oda9_z)), 'mean_spacing': r1(np.concatenate([np.diff(oda_z), np.diff(oda9_z)]).mean()), 'reach_from_A_axis': r1(np.hypot(P[part == 'oda'][:, 0], P[part == 'oda'][:, 1]).max())},
+    'outer_arms': {'whole_DNAH5_chains': len(oda_z), 'whole_DNAH9_chains': len(oda9_z), 'DNAH5_chains_in_all': int((ce == 103).sum()), 'the_partial_DNAH5_chain_has_atoms': int(catoms[ce == 103].min()), 'of': int(catoms[ce == 103].max()), 'DNAH5_middles_along_axis': l1(oda_z), 'spacing': l1(np.diff(oda_z)), 'DNAH9_spacing': l1(np.diff(oda9_z)),
+                   'docking_complex_ODAD2_copies': len(dock_z), 'ODAD2_spacing': l1(np.diff(dock_z)), 'mean_spacing': r2(np.concatenate([np.diff(oda_z), np.diff(oda9_z), np.diff(dock_z)]).mean()), 'in_tubulin_dimers': r2(np.concatenate([np.diff(oda_z), np.diff(oda9_z), np.diff(dock_z)]).mean() / dimer_rise), 'reach_from_A_axis': r1(np.hypot(P[part == 'oda'][:, 0], P[part == 'oda'][:, 1]).max())},
     'dynein_heavy_chains': heads,
-    'radial_spokes': {'spoke1_middle_along_axis': r1(P[rs1][:, 2].mean()), 'spoke2': r1(P[rs2][:, 2].mean()), 'spoke3_base': r1(P[rs3][:, 2].mean()), 'spoke1_to_spoke2': r1(abs(P[rs2][:, 2].mean() - P[rs1][:, 2].mean())), 'spoke2_to_spoke3_base': r1(abs(P[rs3][:, 2].mean() - P[rs2][:, 2].mean())),
+    'radial_spokes': {'spoke1_middle_along_axis': r1(P[rs1][:, 2].mean()), 'spoke2': r1(P[rs2][:, 2].mean()), 'spoke3_base': r1(P[rs3][:, 2].mean()), 'spoke1_to_spoke2': r1(abs(P[rs2][:, 2].mean() - P[rs1][:, 2].mean())), 'head1_to_head2_RSPH1_RSPH4A_RSPH9_only': r1(abs(P[h2][:, 2].mean() - P[h1][:, 2].mean())), 'head_across_along_axis': r1(np.ptp(P[h1][:, 2])), 'spoke2_to_spoke3_base': r1(abs(P[rs3][:, 2].mean() - P[rs2][:, 2].mean())),
                       'head_reaches_from_A_axis': r1(np.hypot(P[rs1 | rs2][:, 0], P[rs1 | rs2][:, 1]).max()), 'direction_of_spokes_degrees_from_x': r1(np.degrees(np.arctan2(P[rs1 | rs2][:, 1].mean(), P[rs1 | rs2][:, 0].mean())))},
     'ndrc': {'middle_along_axis': r1(P[part == 'ndrc'][:, 2].mean()), 'reach_from_A_axis': r1(np.hypot(P[part == 'ndrc'][:, 0], P[part == 'ndrc'][:, 1]).max())},
     'CCDC39_CCDC40_span_along_axis': r1(P[ruler][:, 2].max() - P[ruler][:, 2].min()),
@@ -223,12 +231,12 @@ for key, m in (('dimer_alpha', (chn == d_alpha) & ~nuc), ('dimer_beta', (chn == 
     out[key], offs[key] = wrap(P[m], 1500, 0.12, 0.2, 12.0)
 BALL = 0.2; out['dimer_gtp'] = balls(P[gtp_d], BALL, 1); out['dimer_gdp'] = balls(P[gdp_d], BALL, 1)
 note('doublet_8J07', {'surface_outside_the_atom_centres': offs, 'ball_radius_of_nucleotide_atoms': BALL})
-CA = P[ca & ~het]; TUB_CA = P[ca & (part == 'tubulin')]; ALL = P[::4].copy()
+CA = P[ca & ~het]; TUB_CA = P[ca & (part == 'tubulin')]; ALL = P[::4].copy(); SPOKE_ANGLE = float(np.arctan2(P[rs1 | rs2][:, 1].mean(), P[rs1 | rs2][:, 0].mean())); NDRC_ANGLE = float(np.arctan2(P[part == 'ndrc'][:, 1].mean(), P[part == 'ndrc'][:, 0].mean()))
 del P, a, part, chn, ch, ent
 
 # ================================================================ the nine doublets of a human sperm tail (maps)
 DOUBLETS = [27464, 27465, 27466, 27467, 27468, 27469, 27470, 27471, 27473]; LEVEL = 0.1; FLIP = np.diag([1.0, -1.0, -1.0])
-STEP = 1.0; HALF = 72; LONG = 48                                                         # the grid each map is resampled on, in the frame of its fitted model
+STEP = 1.0; HALF = 72; LONG = 56                                                         # the grid each map is resampled on, in the frame of its fitted model
 
 
 def fit(m, vx, atoms):
@@ -250,10 +258,16 @@ def fit(m, vx, atoms):
     return res
 
 
-def resample(m, vx, R, t):
-    """The map on a grid in the frame of the model fitted to it."""
-    g = np.arange(-HALF, HALF + 0.01, STEP); gz = np.arange(-LONG, LONG + 0.01, STEP); xx, yy, zz = np.meshgrid(g, g, gz, indexing='ij'); pts = np.stack([xx.ravel(), yy.ravel(), zz.ravel()], 1)
+def resample(m, vx, R, t, gz):
+    """The map on a grid in the frame of the model fitted to it; `gz`: where along the axis."""
+    g = np.arange(-HALF, HALF + 0.01, STEP); xx, yy, zz = np.meshgrid(g, g, gz, indexing='ij'); pts = np.stack([xx.ravel(), yy.ravel(), zz.ravel()], 1)
     return ndimage.map_coordinates(m, ((pts @ R.T + t) / vx).T, order=1, mode='constant').reshape(xx.shape).astype(np.float32)
+
+
+def period(vol, lo, hi, step=STEP):
+    """The lag along z, between lo and hi nm, at which a volume best matches itself (a parabola through the best three lags)."""
+    b = vol - vol.mean(2, keepdims=True); L = np.arange(int(round(lo / step)), int(round(hi / step)) + 1); ac = np.array([(b[:, :, :-k] * b[:, :, k:]).sum() / np.sqrt((b[:, :, :-k] ** 2).sum() * (b[:, :, k:] ** 2).sum()) for k in L]); k = int(np.clip(np.argmax(ac), 1, len(L) - 2))
+    y0, y1, y2 = ac[k - 1], ac[k], ac[k + 1]; return float((L[k] + 0.5 * (y0 - y2) / (y0 - 2 * y1 + y2)) * step), float(y1)
 
 
 def neighbour(vol):
@@ -273,17 +287,19 @@ def neighbour(vol):
     return res
 
 
-vols, fits, nb = [], [], []
+poses, fits, nb = [], [], []; GZ0 = np.arange(-LONG, LONG + 0.01, STEP)
 for n in DOUBLETS:
-    m, vx = read_map(n); both = fit(m, vx, CA); pick = int(np.argmax([b[0] for b in both])); score, R, t, cc2 = both[pick]; vol = resample(m, vx, R, t); vols.append(vol); nbr = neighbour(vol); nb.append(nbr)
+    m, vx = read_map(n); both = fit(m, vx, CA); pick = int(np.argmax([b[0] for b in both])); score, R, t, cc2 = both[pick]; vol = resample(m, vx, R, t, GZ0); poses.append((R, t)); nbr = neighbour(vol); nb.append(nbr); per = period(vol, 20, 30)
     tilt = np.degrees(np.arccos(abs((R @ np.array([0, 0, 1.0]))[2])))
     fits.append({'map': f'EMD-{n}', 'voxel_nm': r2(vx) if abs(vx - round(vx, 2)) < 1e-6 else round(vx, 4), 'box_nm': r1(m.shape[0] * vx), 'voxels_above_contour': int((m > LEVEL).sum()), 'mean_density_under_alpha_carbons': round(score, 4), 'the_other_polarity': round(both[1 - pick][0], 4),
                  'plus_end_of_the_map_is_toward': '+z' if (R @ np.array([0, 0, 1.0]))[2] > 0 else '-z', 'axis_of_doublet_from_z_of_map_degrees': r2(tilt), 'model_middle_in_map_nm': l1(t), 'share_of_alpha_carbons_in_density_above_contour': r2((ndimage.map_coordinates(m, ((CA[::4] @ R.T + t) / vx).T, order=1) > LEVEL).mean()),
-                 'neighbour_sense_+40': {'score': round(nbr[1][0], 4), 'offset': l1(nbr[1][1:3]), 'above_median_in_sd': r1(nbr[1][3])}, 'neighbour_sense_-40': {'score': round(nbr[-1][0], 4), 'offset': l1(nbr[-1][1:3]), 'above_median_in_sd': r1(nbr[-1][3])}})
-    print(json.dumps(fits[-1])); del m
-sense = 1 if sum(b[1][0] for b in nb) > sum(b[-1][0] for b in nb) else -1; D = np.array([b[sense][1:3] for b in nb]); d = np.median(D, 0); side_nm = float(np.linalg.norm(d)); DELTA = np.radians(40)
-RING = side_nm / (2 * np.sin(DELTA / 2)); alpha = sense * (DELTA / 2 + np.pi / 2) - np.arctan2(d[1], d[0])
-spoke_dir = np.array([ALL[:, 0].mean(), ALL[:, 1].mean()])                                # crude, replaced below by the spokes themselves
+                 'best_match_with_itself_along_the_axis_between_20_and_30_nm': {'lag': r2(per[0]), 'correlation': r2(per[1])}, 'neighbour_sense_+40': {'score': round(nbr[1][0], 4), 'offset': l1(nbr[1][1:3]), 'above_median_in_sd': r1(nbr[1][3])}, 'neighbour_sense_-40': {'score': round(nbr[-1][0], 4), 'offset': l1(nbr[-1][1:3]), 'above_median_in_sd': r1(nbr[-1][3])}})
+    print(json.dumps(fits[-1])); del m, vol
+DELTA = np.radians(40); wrap180 = lambda v: float((np.degrees(v) + 180) % 360 - 180); trial = {}
+for sn in (1, -1):                                                                       # the sense in which the numbers rise: the one for which the spokes of the model point at the middle of the ring
+    Dn = np.array([b[sn][1:3] for b in nb]); dn = np.median(Dn, 0); al = sn * (DELTA / 2 + np.pi / 2) - np.arctan2(dn[1], dn[0]); trial[sn] = (Dn, dn, al, abs(wrap180(SPOKE_ANGLE - (np.pi - al))), float(sum(b[sn][0] for b in nb)))
+sense = 1 if trial[1][3] < trial[-1][3] else -1; D, d, alpha = trial[sense][:3]; side_nm = float(np.linalg.norm(d)); RING = side_nm / (2 * np.sin(DELTA / 2))
+ARM = float(np.median([f['best_match_with_itself_along_the_axis_between_20_and_30_nm']['lag'] for f in fits])); REPEAT = 4 * ARM; GZ = np.linspace(-REPEAT / 2, REPEAT / 2, int(round(REPEAT / STEP)) + 1); STEPS = np.array([STEP, STEP, GZ[1] - GZ[0]])     # each map is drawn for one repeat: four periods of its outer arms
 
 
 def pose(k):
@@ -297,20 +313,20 @@ def thin(v, f, tris):
     return v.astype(np.float32), f.astype(np.uint32)
 
 
-def map_surface(vol, lo, tris, drop=None, least=150):
+def map_surface(vol, lo, tris, drop=None, least=150, steps=np.array([STEP, STEP, STEP])):
     """The surface of a resampled map at the contour level, without what lies within 3 nm of `drop` (points) and without specks."""
     v = np.pad(vol, 1); mask = v > LEVEL; removed = 0
     if drop is not None:
-        ii = np.argwhere(mask); near = cKDTree(drop).query((ii - 1) * STEP + lo, distance_upper_bound=3.0)[0] < np.inf; v[tuple(ii[near].T)] = 0; removed = int(near.sum()); mask = v > LEVEL
-    lab, n = ndimage.label(mask); size = ndimage.sum(mask, lab, np.arange(1, n + 1)); small = np.isin(lab, np.nonzero(size < least / STEP ** 3)[0] + 1); v[small] = 0
-    vv, ff, _, _ = measure.marching_cubes(v, LEVEL); vv = (vv - 1) * STEP + lo; ff = ff[:, ::-1]
-    return thin(vv, ff, tris), {'volume_above_contour_nm3': int(mask.sum() * STEP ** 3), 'removed_as_neighbour_nm3': int(removed * STEP ** 3), 'pieces': int(n), 'removed_as_specks_nm3': int(small.sum() * STEP ** 3), 'triangles_before_thinning': int(len(ff))}
+        ii = np.argwhere(mask); near = cKDTree(drop).query((ii - 1) * steps + lo, distance_upper_bound=3.0)[0] < np.inf; v[tuple(ii[near].T)] = 0; removed = int(near.sum()); mask = v > LEVEL
+    lab, n = ndimage.label(mask); cell = float(np.prod(steps)); size = ndimage.sum(mask, lab, np.arange(1, n + 1)); small = np.isin(lab, np.nonzero(size < least / cell)[0] + 1); v[small] = 0
+    vv, ff, _, _ = measure.marching_cubes(v, LEVEL); vv = (vv - 1) * steps + lo; ff = ff[:, ::-1]
+    return thin(vv, ff, tris), {'volume_above_contour_nm3': int(mask.sum() * cell), 'removed_as_neighbour_nm3': int(removed * cell), 'pieces': int(n), 'removed_as_specks_nm3': int(small.sum() * cell), 'triangles_before_thinning': int(len(ff))}
 
 
 M0, T0 = pose(0); M1, T1 = pose(1); rel = M0.T @ M1; relt = M0.T @ (T1 - T0)             # the next doublet round, in the frame of this one
-next_atoms = ALL @ rel.T + relt; lo = np.array([-HALF, -HALF, -LONG], float); kept = []
+next_atoms = ALL @ rel.T + relt; lo = np.array([-HALF, -HALF, GZ[0]], float); kept = []
 for k, n in enumerate(DOUBLETS):
-    (v, f), info = map_surface(vols[k], lo, 3600, next_atoms); M, T = pose(k); out[f'sperm_doublet_{k + 1}'] = ((v @ M.T + T).astype(np.float32), f); fits[k]['surface'] = info; kept.append(info['volume_above_contour_nm3'] - info['removed_as_neighbour_nm3'] - info['removed_as_specks_nm3'])
+    m, vx = read_map(n); (v, f), info = map_surface(resample(m, vx, *poses[k], GZ), lo, 3600, next_atoms, steps=STEPS); del m; M, T = pose(k); out[f'sperm_doublet_{k + 1}'] = ((v @ M.T + T).astype(np.float32), f); fits[k]['surface'] = info; kept.append(info['volume_above_contour_nm3'] - info['removed_as_neighbour_nm3'] - info['removed_as_specks_nm3'])
 # the model, where its fit puts it on doublet 1
 for key in ('a_tubule', 'b_tubule', 'mips', 'inner_junction', 'outer_arms', 'docking', 'inner_arms', 'spokes', 'ndrc', 'ruler', 'dimer_alpha', 'dimer_beta', 'dimer_gtp', 'dimer_gdp'):
     v, f = out[key]; out[key] = ((v @ M0.T + T0).astype(np.float32), f)
@@ -318,14 +334,16 @@ spk = np.concatenate([out['spokes'][0]]); inward = -T0 / np.linalg.norm(T0); sd 
 arm = out['outer_arms'][0].mean(0) - T0; arm[1] = 0; nxt = T1 - T0
 ring_r = lambda key: np.hypot(out[key][0][:, 0], out[key][0][:, 2])
 note('ring', {
-    'sense': 'seen from the tip, the doublet numbers rise counter-clockwise' if sense == 1 else 'seen from the tip, the doublet numbers rise clockwise', 'offset_to_next_doublet_in_each_map_x_y': [l1(v) for v in D], 'median_offset': l1(d), 'spread_sd': l1(D.std(0)),
+    'sense': 'seen from the tip, the doublet numbers rise counter-clockwise (clockwise seen from the base)' if sense == 1 else 'seen from the tip, the doublet numbers rise clockwise',
+    'the_two_senses_tried': {('+40' if sn == 1 else '-40'): {'spokes_of_the_model_off_the_line_to_the_centre_degrees': r1(trial[sn][3]), 'summed_score': round(trial[sn][4], 4), 'median_offset': l1(trial[sn][1])} for sn in (1, -1)},
+    'outer_arm_period_in_the_nine_maps': [f['best_match_with_itself_along_the_axis_between_20_and_30_nm']['lag'] for f in fits], 'median': r2(ARM), 'four_of_them': r1(REPEAT), 'length_of_each_map_drawn': r1(GZ[-1] - GZ[0]), 'in_tubulin_dimers_of_the_model': r2(REPEAT / dimer_rise),
+    'angle_between_regulatory_complex_of_the_model_and_the_line_to_the_next_doublet_degrees': r1(abs(wrap180(NDRC_ANGLE - np.arctan2(d[1], d[0])))), 'offset_to_next_doublet_in_each_map_x_y': [l1(v) for v in D], 'median_offset': l1(d), 'spread_sd': l1(D.std(0)),
     'side_of_the_nine_sided_ring_A_axis_to_A_axis': r1(side_nm), 'sides_measured_in_each_map': l1(np.linalg.norm(D, axis=1)), 'radius_to_the_A_axes': r1(RING), 'radius_if_sides_were_smallest_and_largest': l1(np.sort(np.linalg.norm(D, axis=1))[[0, -1]] / (2 * np.sin(DELTA / 2))),
     'turn_of_each_doublet_x_axis_from_outward_degrees': r1(np.degrees(alpha) % 360), 'angle_between_spokes_of_the_model_and_the_line_to_the_centre_degrees': r1(np.degrees(np.arccos(np.clip(sd @ inward, -1, 1)))),
     'angle_between_outer_arms_of_the_model_and_the_line_to_the_next_doublet_degrees': r1(np.degrees(np.arccos((arm @ nxt) / np.linalg.norm(arm) / np.linalg.norm(nxt)))),
     'model_on_doublet_1': {'tubulin_atoms_from_centre_least_most': l1([min(ring_r('a_tubule').min(), ring_r('b_tubule').min()), max(ring_r('a_tubule').max(), ring_r('b_tubule').max())]), 'outer_arms_reach': r1(ring_r('outer_arms').max()), 'spoke_heads_come_within': r1(ring_r('spokes').min())},
     'maps_surface_from_centre_least_most': l1([min(ring_r(f'sperm_doublet_{k + 1}').min() for k in range(9)), max(ring_r(f'sperm_doublet_{k + 1}').max() for k in range(9))]),
     'diameter_over_the_tubulin_of_nine_models': r1(2 * max(ring_r('a_tubule').max(), ring_r('b_tubule').max())), 'diameter_over_the_map_surfaces': r1(2 * max(ring_r(f'sperm_doublet_{k + 1}').max() for k in range(9))), 'volume_drawn_for_each_doublet_nm3': kept, 'fits': fits})
-del vols
 
 # ================================================================ the central pair of the same sperm tails (map)
 m, vx = read_map(27463); n = m.shape[0]; g = (np.arange(n) - (n - 1) / 2) * vx; ball = np.add.outer(np.add.outer(g ** 2, g ** 2), g ** 2) < (0.42 * n * vx) ** 2; pts = np.argwhere(ball & (m > LEVEL)) * vx; c0 = pts.mean(0)
@@ -348,30 +366,31 @@ for rad in np.arange(9.0, 13.01, 0.5):
     found.append((float(sc[k1] + sc2[k2]), rad, np.array([gs[k1[0]], gs[k1[1]]]), np.array([gs[k2[0]], gs[k2[1]]])))
 _, mt_r, m1, m2 = max(found, key=lambda t: t[0]); cmid = (m1 + m2) / 2; apart = float(np.linalg.norm(m2 - m1)); line = (m2 - m1) / apart
 centre = c0 + cmid[0] * u + cmid[1] * w; v1 = line[0] * u + line[1] * w; v2 = np.cross(axis, v1); Rc = np.stack([v1, v2, axis])     # central-pair frame: x through the two microtubules, z its axis
-# how it repeats along its axis
-zs = np.arange(-30, 30.01, 0.5); prof = np.array([ndimage.map_coordinates(m, ((centre + np.stack([xx.ravel(), yy.ravel(), np.full(xx.size, z)], 1) @ Rc) / vx).T, order=1) for xx, yy in [np.meshgrid(np.arange(-24, 24.1, 2.0), np.arange(-14, 14.1, 2.0), indexing='ij')] for z in zs])
-prof -= prof.mean(0); lags = np.arange(8, 41); ac = [float((prof[:len(zs) - 2 * L] * prof[2 * L:]).sum() / np.sqrt((prof[:len(zs) - 2 * L] ** 2).sum() * (prof[2 * L:] ** 2).sum())) for L in lags]
-# 96 nm: the middle 32 nm, three times
-gx = np.arange(-44, 44.01, STEP); gz = np.arange(-LONG, LONG + 0.01, STEP); xx, yy, zz = np.meshgrid(gx, gx, gz, indexing='ij'); zw = ((zz + 16.0) % 32.0) - 16.0
+# how it repeats along its axis: the map resampled about its axis (not yet repeated), matched with itself
+fz = np.arange(-30, 30.01, 0.5); fx = np.arange(-28, 28.01, 1.0); xx, yy, zz = np.meshgrid(fx, fx, fz, indexing='ij'); core = ndimage.map_coordinates(m, ((centre + np.stack([xx.ravel(), yy.ravel(), zz.ravel()], 1) @ Rc) / vx).T, order=1, mode='constant').reshape(xx.shape)
+P16 = period(core, 12, 21, 0.5); P32 = period(core, 28, 38, 0.5); CP_REPEAT = P32[0]
+# three repeats: the middle one, three times
+gx = np.arange(-44, 44.01, STEP); CPL = round(1.5 * CP_REPEAT); gz = np.arange(-CPL, CPL + 0.01, STEP); xx, yy, zz = np.meshgrid(gx, gx, gz, indexing='ij'); zw = ((zz + CP_REPEAT / 2) % CP_REPEAT) - CP_REPEAT / 2
 cvol = ndimage.map_coordinates(m, ((centre + np.stack([xx.ravel(), yy.ravel(), zw.ravel()], 1) @ Rc) / vx).T, order=1, mode='constant').reshape(xx.shape).astype(np.float32); cvol[np.hypot(xx, yy) > 42] = 0
-seam = float(np.abs(cvol[:, :, 31] - cvol[:, :, 32]).mean() / np.abs(cvol[:, :, 20] - cvol[:, :, 21]).mean())
-(v, f), info = map_surface(cvol, np.array([-44.0, -44.0, -LONG]), 9000)
+jump = np.abs(np.diff(cvol, axis=2)).mean((0, 1)); wrapped = np.nonzero(np.abs(np.diff(zw[0, 0])) > 2)[0]; seam = float(jump[wrapped].mean() / np.median(jump))
+(v, f), info = map_surface(cvol, np.array([-44.0, -44.0, -float(CPL)]), 9000)
 # in the ring: its axis up, the line through its microtubules (its x) along the file's z, at right angles to the line to doublet 1 (the file's x)
 out['central_pair'] = (np.stack([v[:, 1], v[:, 2], v[:, 0]], 1).astype(np.float32), f); cr = np.hypot(v[:, 0], v[:, 1])
 note('central_pair', {'map': 'EMD-27463', 'voxel_nm': round(vx, 4), 'box_nm': r1(n * vx), 'axis_in_map': [r2(t) for t in axis], 'axis_from_x_of_map_degrees': r1(np.degrees(np.arccos(abs(axis[0])))), 'microtubules_apart_axis_to_axis': r1(apart), 'ring_radius_that_fits_best': r1(mt_r),
-                      'autocorrelation_along_axis_at_8_16_24_32_40_nm': [r2(ac[int(L) - 8]) for L in (8, 16, 24, 32, 40)], 'lag_of_best_autocorrelation_between_20_and_40_nm': int(lags[12:][int(np.argmax(ac[12:]))]), 'seam_step_against_ordinary_step': r2(seam),
-                      'surface_x_through_microtubules_y_z_axis': l1(v.max(0) - v.min(0)), 'reaches_from_centre': r1(cr.max()), 'surface': info, 'gap_to_spoke_heads_of_the_model_on_doublet_1': r1(ring_r('spokes').min() - cr.max())})
+                      'best_match_with_itself_along_its_axis_between_12_and_21_nm': {'lag': r2(P16[0]), 'correlation': r2(P16[1])}, 'between_28_and_38_nm': {'lag': r2(P32[0]), 'correlation': r2(P32[1])}, 'repeat_used': r2(CP_REPEAT), 'length_drawn_three_repeats': r1(2 * CPL), 'step_in_density_across_a_join_against_an_ordinary_step': r2(seam),
+                      'surface_x_through_microtubules_y_z_axis': l1(v.max(0) - v.min(0)), 'reaches_from_centre': r1(cr.max()), 'surface': info, 'gap_to_spoke_heads_of_the_model_on_doublet_1': r1(ring_r('spokes').min() - cr.max()),
+                      'nearest_approach_of_each_doublet_map_surface_to_its_surface': l1([cKDTree(out['central_pair'][0]).query(out[f'sperm_doublet_{k + 1}'][0])[0].min() for k in range(9)])})
 del m, cvol
 
 # what the records say (read 2026-12-10 at https://data.rcsb.org/rest/v1/core/entry/8J07, through https://data.rcsb.org/graphql for every entity, and at https://www.ebi.ac.uk/emdb/api/entry/EMD-<n>)
 ENTRIES = {
- '8J07': {'what': 'one 96-nm repeat of a doublet microtubule of a human airway cilium: 285 alpha-tubulin (TUBA1A) and 289 beta-tubulin (TUBB4B) chains with their GTP and GDP; 30 kinds of microtubule inner protein; the inner junction (CFAP20, PACRG); four outer dynein arms (heavy chains DNAH5 and DNAH9) on their docking complex (ODAD1-4, calaxin); six single-headed inner dynein arms (DNAH12, DNAH7 twice, DNAH3, DNAH6, DNAH1) and the two-headed one (DNAH10, DNAH2); radial spokes 1 and 2 and the base of spoke 3; the nexin-dynein regulatory complex (DRC1-5, 7-11); CCDC39 and CCDC40 and other proteins on the outer surface',
+ '8J07': {'what': 'one 96-nm repeat of a doublet microtubule of a human airway cilium: 285 alpha-tubulin (TUBA1A) and 289 beta-tubulin (TUBB4B) chains with their GTP and GDP; 30 kinds of microtubule inner protein; the inner junction (CFAP20, PACRG); three whole outer dynein arms (heavy chains DNAH5 and DNAH9) and the tails of a fourth, on four copies of their docking complex (ODAD1-4, calaxin); six single-headed inner dynein arms (DNAH12, DNAH7 twice, DNAH3, DNAH6, DNAH1) and the two-headed one (DNAH10, DNAH2); radial spokes 1 and 2 and the base of spoke 3; the nexin-dynein regulatory complex (DRC1-5, 7-11); CCDC39 and CCDC40 and other proteins on the outer surface',
           'title_on_the_record': '96nm repeat of human respiratory doublet microtubule and associated axonemal complexes', 'species': 'Homo sapiens (all 106 polymer entities); sample recorded as from a natural source',
           'sample_by_the_paper': 'doublets from cilia of nasal epithelial cells of a healthy volunteer, grown at an air-liquid interface; the axonemes were splayed on the grid, so the dynein arms had lost their hold on the next doublet',
           'method': 'cryo-EM, single particle, 4.1 A, 90,482 particles (EMD-35888, a composite map); released 2023-07-26', 'how_built_by_the_paper': 'an integrative model: previous structures, AlphaFold2 predictions and homology models of the dynein motors (in the state after the power stroke) placed in the maps and refined; the microtubule-binding domains of the dyneins were included although no density was seen for them',
           'citation': 'Walton T, Gui M, Velkova S, Fassad MR, Hirst RA, Haarman E, et al. (2023) Axonemal structures reveal mechanoregulatory and disease mechanisms. Nature 618:625-633. doi:10.1038/s41586-023-06140-2 (PMC10266980)',
           'ethics_by_the_paper': '"respiratory epithelial cells, collected from the inferior nasal turbinate by nasal-scrape brushing, were obtained from affected individuals and healthy volunteers under ethical approval granted through the Health Research Authority London Bloomsbury Research Ethics Committee (REC 08/H0713/82; IRAS 103488) and Living Airway Biobank, administered through the UCL Great Ormond Street Institute of Child Health (REC 19/NW/0171, IRAS 261511, Health Research Authority North West Liverpool East Research Ethics Committee). Informed written consent was obtained from all participants before enrolment in the study."',
-          'left_out': '285 magnesium ions', 'not_in_the_entry': 'the head and most of the stalk of radial spoke 3; the membrane; the next doublet; ATP in the motors'},
+          'left_out': '285 magnesium ions', 'not_in_the_entry': 'the motor domains of the fourth outer arm of the repeat (only the first 836 and 718 residues of its two heavy chains are there); the head and most of the stalk of radial spoke 3; the membrane; the next doublet; nucleotide in the motors'},
  'EMD-27464 to EMD-27471 and EMD-27473': {'what': 'doublets 1 to 9 of the axoneme of human sperm tails, one map each ("96-nm repeating structure of microtubule doublet N from human sperm"); EMD-27472 is withdrawn and doublet 9 is EMD-27473',
           'species': 'Homo sapiens (organism field of all nine)', 'method': 'cryo-electron tomography of whole frozen sperm (the principal piece of the tail), subtomogram averaging; 34 to 35 A; 632 to 704 subtomograms each; voxel 1.064 nm, box 120 voxels; released 2023-01-18',
           'contour_level': '0.1, recommended by the depositors (primary contour of each record)', 'citation': 'Chen Z, Greenan GA, Shiozaki M, Liu Y, Skinner WM, Zhao X, et al. (2023) In situ cryo-electron tomography reveals the asymmetric architecture of mammalian sperm axonemes. Nat Struct Mol Biol 30:360-369. doi:10.1038/s41594-022-00861-0 (PMC10023559)',

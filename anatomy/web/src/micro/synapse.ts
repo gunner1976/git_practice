@@ -137,7 +137,11 @@ function transmission(): Motion {
   // the impulse: a warm band that runs down the axon and over the terminal
   const band = Array.from({ length: 64 }, (_, k) => { const x = k / 63, a = x < 0.01 ? 0 : x < 0.04 ? (x - 0.01) / 0.03 : x < 0.1 ? 1 - (x - 0.04) / 0.06 : 0; return [1, 0.5, 0.1, 0.85 * a] as [number, number, number, number]; });
   /** the active zone and the membrane opposite it: where the view goes for the steps at the cleft */
-  const zone: [Vec3, Vec3] = [[-70, gap - 110, -70], [300, flat + 130, 170]];
+  const zone: [Vec3, Vec3] = [[20, gap - 90, -100], [300, flat + 110, 150]];
+  /** the terminal and the spine are opened on one side (+x): from there the cleft is seen in section. (Turned a little toward +z, past the astrocyte's process, which stands in the opening) */
+  const inside: Vec3 = [0.79, 0.2, 0.62];
+  /** paths spread over the opened quarter, where they can be seen */
+  const fan = (n: number, f: (a: number, k: number) => Vec3[]) => Array.from({ length: n }, (_, k) => f(((k + 0.5) / n - 0.5) * 1.4, k));
   const cross = T.CROSS_US < 1 ? `${T.CROSS_US.toFixed(1)} µs` : `${Math.round(T.CROSS_US)} µs`;
   return {
     kind: 'schematic', seconds: T.RECYCLE_S, shown: 21, loop: true, span: 'From one impulse to the vesicle being ready again', uneven: true,
@@ -147,17 +151,17 @@ function transmission(): Motion {
     phases: [
       { at: 0, name: 'The impulse arrives', look: ['Axon terminal (presynaptic)', 'Postsynaptic density'],
         text: 'An action potential runs down the axon and depolarizes the membrane of the terminal. Up to here the signal is electrical; the synapse turns it into a chemical one. A vesicle is docked at the active zone, held by SNARE proteins and ready.' },
-      { at: 0.13, name: 'Calcium enters', frame: zone,
+      { at: 0.13, name: 'Calcium enters', frame: zone, from: inside,
         text: 'The depolarization opens the voltage-gated calcium channels of the presynaptic membrane. Ca²⁺ is about ten thousand times more concentrated outside the cell than inside, so it rushes in, right beside the docked vesicles. More impulses, more calcium, more transmitter released.' },
-      { at: 0.27, name: 'The vesicle fuses: exocytosis', frame: zone,
+      { at: 0.27, name: 'The vesicle fuses: exocytosis', frame: zone, from: inside,
         text: `Ca²⁺ binds synaptotagmin on the vesicle, and the SNARE proteins pull the vesicle's membrane into the presynaptic membrane. The vesicle opens and spills its few thousand molecules of transmitter into the cleft: one quantum. This follows the entry of calcium by only about ${T.FUSION_US} µs.` },
-      { at: 0.41, name: 'Transmitter crosses the cleft', frame: zone,
+      { at: 0.41, name: 'Transmitter crosses the cleft', frame: zone, from: inside,
         text: `The transmitter crosses the ${Y.CLEFT} nm of the cleft by diffusion alone. Over so short a distance diffusion is very fast: about ${cross}. That is why the synaptic delay is spent almost entirely on opening the calcium channels and fusing the vesicle, not on crossing the gap.` },
-      { at: 0.55, name: 'Receptors open: the postsynaptic potential', frame: zone,
+      { at: 0.55, name: 'Receptors open: the postsynaptic potential', frame: zone, from: inside,
         text: 'The transmitter binds its receptors. Ionotropic receptors are ion channels and open at once: Na⁺ entering depolarizes the spine (an EPSP); at an inhibitory synapse Cl⁻ entering or K⁺ leaving does the opposite (an IPSP). The potential is graded, a few millivolts at most, and fades; many must add up at the axon hillock to fire the cell.' },
-      { at: 0.69, name: 'Clearance', frame: zone,
+      { at: 0.69, name: 'Clearance', frame: zone, from: inside,
         text: 'The signal ends only when the transmitter is removed: carried back into the terminal and into the astrocyte by reuptake transporters, split by an enzyme in the cleft (acetylcholinesterase, for acetylcholine), or lost by diffusion. Drugs that block reuptake, such as SSRIs, leave it in the cleft for longer.' },
-      { at: 0.84, name: 'The vesicle is recycled', frame: [[-120, gap - 60, -70], [320, flat + 260, 170]],
+      { at: 0.84, name: 'The vesicle is recycled', frame: [[0, gap - 60, -150], [330, flat + 300, 190]], from: inside,
         text: `The vesicle's membrane is taken back into the terminal by endocytosis, made into a vesicle again and refilled with transmitter, using ATP from the mitochondria. This is by far the slowest step: seconds (time constant about ${T.RECYCLE_S} s), against well under a millisecond for release. Another vesicle docks, and the synapse is ready.` },
     ],
     tracks: [
@@ -165,7 +169,7 @@ function transmission(): Motion {
       // calcium: the channels light up and the ion comes in through the membrane
       { kind: 'keys', part: 'Voltage-gated calcium channels', glow: 0.9, keys: [{ at: 0.1, color: [0.45, 0.7, 1], tint: 0 }, { at: 0.15, color: [0.45, 0.7, 1], tint: 1 }, { at: 0.27, color: [0.45, 0.7, 1], tint: 1 }, { at: 0.34, color: [0.45, 0.7, 1], tint: 0 }] },
       { kind: 'flow', name: 'Calcium ions (Ca²⁺)', count: 70, radius: 2.2, colors: [[0.55, 0.8, 1]], spread: 5, emit: [0.14, 0.27], life: 0.07,
-        paths: ring(10, (a, k) => { const r = 35 + (k % 3) * 30; return [[Math.cos(a) * r, gap + 4, Math.sin(a) * r], [Math.cos(a) * r, flat + 12, Math.sin(a) * r], [Math.cos(a) * r * 0.8, flat + 34, Math.sin(a) * r * 0.8]] as Vec3[]; }) },
+        paths: fan(10, (a, k) => { const r = 40 + (k % 3) * 28; return [[Math.cos(a) * r, gap + 4, Math.sin(a) * r], [Math.cos(a) * r, flat + 12, Math.sin(a) * r], [Math.cos(a) * r * 0.8, flat + 34, Math.sin(a) * r * 0.8]] as Vec3[]; }) },
       // the docked vesicle: round and just above the membrane, then flattened into it, then gone (taken back); the next one comes down from the reserve
       { kind: 'keys', part: 'Vesicle fusing (exocytosis)', pivot: [150, flat, 40], keys: [
         { at: 0, pos: [0, 16, 0], scale: [1, 1.43, 1], show: true }, { at: 0.27, pos: [0, 16, 0], scale: [1, 1.43, 1] }, { at: 0.34, pos: [0, 0, 0], scale: 1 }, { at: 0.8, pos: [0, 0, 0], scale: 1 },
@@ -177,16 +181,16 @@ function transmission(): Motion {
       // receptors open; sodium enters the spine, which depolarizes a little and recovers
       { kind: 'keys', part: 'Receptors', glow: 0.9, keys: [{ at: 0.5, color: [1, 0.55, 0.5], tint: 0 }, { at: 0.56, color: [1, 0.55, 0.5], tint: 1 }, { at: 0.7, color: [1, 0.55, 0.5], tint: 1 }, { at: 0.78, color: [1, 0.55, 0.5], tint: 0 }] },
       { kind: 'flow', name: 'Sodium ions (Na⁺)', count: 60, radius: 2.2, colors: [[1, 0.8, 0.15]], spread: 5, emit: [0.56, 0.7], life: 0.07,
-        paths: ring(9, (a, k) => { const r = 25 + (k % 3) * 35; return [[psd[0] + Math.cos(a) * r, gap + 9, psd[2] + Math.sin(a) * r], [psd[0] + Math.cos(a) * r, gap - 8, psd[2] + Math.sin(a) * r], [psd[0] + Math.cos(a) * r * 0.9, gap - 70, psd[2] + Math.sin(a) * r * 0.9]] as Vec3[]; }) },
+        paths: fan(9, (a, k) => { const r = 50 + (k % 3) * 40; return [[Math.cos(a) * r, gap + 9, psd[2] + Math.sin(a) * r], [Math.cos(a) * r, gap - 8, psd[2] + Math.sin(a) * r], [Math.cos(a) * r * 0.9, gap - 70, psd[2] + Math.sin(a) * r * 0.9]] as Vec3[]; }) },
       { kind: 'keys', part: 'Dendritic spine (postsynaptic)', keys: [{ at: 0.55, color: warm, tint: 0 }, { at: 0.64, color: warm, tint: 0.3 }, { at: 0.9, color: warm, tint: 0 }] },
       // clearance: the transporters work, and the transmitter leaves the cleft for the terminal and the astrocyte
       { kind: 'keys', part: 'Reuptake transporters', glow: 0.8, keys: [{ at: 0.66, color: [1, 0.95, 0.4], tint: 0 }, { at: 0.7, color: [1, 0.95, 0.4], tint: 1 }, { at: 0.82, color: [1, 0.95, 0.4], tint: 1 }, { at: 0.88, color: [1, 0.95, 0.4], tint: 0 }] },
       { kind: 'flow', name: 'Neurotransmitter', count: 110, radius: 1.6, colors: [[0.15, 0.9, 0.45], [0.6, 0.9, 0.3]], spread: 6, emit: [0.69, 0.82], life: 0.08,
-        paths: [...ring(12, (a) => [[130 + Math.cos(a) * 70, gap + 8, 34 + Math.sin(a) * 70], [Math.cos(a) * face * 0.86, flat - 8, Math.sin(a) * face * 0.86], [Math.cos(a) * face * 0.84, flat + 30, Math.sin(a) * face * 0.84]] as Vec3[]),
+        paths: [...fan(10, (a) => [[130 + Math.cos(a * 2.2) * 70, gap + 8, 34 + Math.sin(a * 2.2) * 70], [Math.cos(a) * face * 0.86, flat - 8, Math.sin(a) * face * 0.86], [Math.cos(a) * face * 0.84, flat + 30, Math.sin(a) * face * 0.84]] as Vec3[]),
           [[190, gap + 10, 30], [face + 20, flat - 14, 10], [face + 60, flat - 30, 0]], [[170, gap + 10, 50], [face + 20, flat - 10, 20], [face + 62, flat + 40, -10]]] },
       // recycling: the membrane comes back in beside the active zone as a new vesicle and rejoins the reserve
       { kind: 'flow', name: 'Vesicle taken back (endocytosis)', count: 2, radius: vr, colors: [[0.95, 0.6, 0.1]], emit: [0.86, 0.9], life: 0.09, brightness: 0.9,
-        paths: [[[235, flat + 4, 70], [240, flat + 70, 80], [200, flat + 190, 60]], [[60, flat + 4, 150], [70, flat + 80, 160], [80, flat + 200, 120]]] },
+        paths: [[[235, flat + 4, 70], [240, flat + 70, 80], [200, flat + 190, 60]], [[200, flat + 4, -90], [205, flat + 80, -95], [170, flat + 200, -70]]] },
     ],
   };
 }

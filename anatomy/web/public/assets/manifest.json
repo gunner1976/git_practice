@@ -161306,6 +161306,7 @@
   "immunemol": "micro-immunemol.glb",
   "kinome": "micro-kinome.glb",
   "fetusreal": "micro-fetusreal.glb",
-  "crypts": "micro-crypts.glb"
+  "crypts": "micro-crypts.glb",
+  "myocytes": "micro-myocytes.glb"
  }
 }

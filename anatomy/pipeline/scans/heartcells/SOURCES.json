@@ -1,0 +1,97 @@
+{
+ "about": "The data behind web/public/assets/micro-myocytes.glb (scene 'myocytes', \"Heart muscle cells: a real block\"): where they come from, their licence as stated on their own record, what was done to them, and what is doubtful. The numbers are in measurements.json; the same account in prose is in the docstring of build.py.",
+ "read_on": "2026-12-10",
+ "scene": "myocytes",
+ "file": "micro-myocytes.glb",
+ "unit": "micrometres",
+ "orientation": "y up; the face where the stack begins (z = 0; presumably the side of the objective, not stated) faces +z. file = (x - 102.4, 102.4 - y, 28.3 - z), x, y, z in um of the stack 160130_2 (voxel index times 0.2): a half turn about x, no mirroring relative to the files. Whether the files themselves are mirrored relative to the tissue, and how the block lay in the ventricular wall, is not recorded.",
+ "credit_line": "3D labels of human ventricular cardiomyocytes: Greiner J, Frangiamore F, Sonak F, Madl J, Seidel T, Kohl P, Rog-Zielinska EA, J Physiol 604(13):5561-5584 (2026), doi:10.1113/JP288557; data doi:10.5281/zenodo.16362349, CC BY-SA 4.0. Nine cells and their surroundings turned into surfaces, cut and simplified by us; the derived file is CC BY-SA 4.0.",
+ "record": {
+  "name": "A Deep Learning-Enabled Toolkit for the 3D Segmentation of Ventricular Cardiomyocytes",
+  "creators": "Greiner J, Fabio F [Frangiamore F], Frédéric S [Sonak F], Madl J, Seidel T, Kohl P, Rog-Zielinska E",
+  "doi": "10.5281/zenodo.16362349",
+  "concept_doi": "10.5281/zenodo.14390418",
+  "version": "second version of the concept record (relations.version index 2, is_last true)",
+  "published": "2025-07-24",
+  "urls": {
+   "record": "https://zenodo.org/records/16362349",
+   "record_api_that_was_read": "https://zenodo.org/api/records/16362349",
+   "file": "https://zenodo.org/api/records/16362349/files/human.zip/content"
+  },
+  "licence": {
+   "name": "CC BY-SA 4.0",
+   "sentence": "License: Creative Commons Attribution Share Alike 4.0 International",
+   "stated_at": "the Rights box of the record page https://zenodo.org/records/16362349 ('Rights  License  Creative Commons Attribution Share Alike 4.0 International'); the record's API gives \"license\": {\"id\": \"cc-by-sa-4.0\"} and \"access_right\": \"open\"",
+   "consequence": "share-alike: the GLB derived from it is offered under CC BY-SA 4.0 with the credit line above"
+  },
+  "description_on_the_record": "the record has no description text; its files are readme.pdf, human.zip, species.zip, slice_culture.zip, myocardial_infarction.zip and three Supplementary_Web_Vis zips (48.8 GB in all)",
+  "citation_asked_for": "none stated on the record page beyond the record's own citation; we cite the record and the paper",
+  "files_read": {
+   "human.zip": "USED. 1,055,144,330 bytes, md5 64f7adf00cea4164372ee8bcd3a0023c (matches the record). Holds human/test/imgs_norm/160129_2.nrrd and 160130_2.nrrd (unsigned short, the stain image as normalised by the authors) and human/test/labels/160129_2.nrrd and 160130_2.nrrd (unsigned int, one number per cardiomyocyte, 0 elsewhere); NRRD, gzip, 1024 x 1024 x 252 and 1024 x 1024 x 283 voxels, 'space directions' (1,0,0) (0,1,0) (0,0,1): no physical voxel size in the files",
+   "readme.pdf": "NOT read (the task allowed one download only)",
+   "the other zips": "not downloaded (animal data and web visualisations)"
+  }
+ },
+ "paper": {
+  "citation": "Greiner J, Frangiamore F, Sonak F, Madl J, Seidel T, Kohl P, Rog-Zielinska EA. A deep learning-enabled toolkit for the 3D segmentation of ventricular cardiomyocytes. J Physiol 604(13):5561-5584 (2026; first published 1 October 2025). PMID 41031902, PMCID PMC13327770.",
+  "doi": "10.1113/JP288557",
+  "licence_sentence": "This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited.",
+  "full_text_that_was_read": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13327770/fullTextXML",
+  "not_read": "the figures as images, the supporting information, the web visualisations",
+  "earlier_study_cited_for_the_human_tissue": "Seidel T, Navankasattusas S, Ahmad A, et al. Sheet-like remodeling of the transverse tubular system in human heart failure impairs excitation-contraction coupling and functional recovery by mechanical unloading. Circulation 135(17):1632-1645 (2017), doi:10.1161/CIRCULATIONAHA.116.024470, PMC5404964 (read through https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5404964)"
+ },
+ "specimen": {
+  "species": "Homo sapiens",
+  "tissue": "left ventricular myocardium ('Dataset III: left ventricular human myocardium')",
+  "donors": "'We included two image volumes of ventricular myocardium from two female donors, aged 42 and 48 years, whose hearts were rejected for transplantation. The donors were individuals who had passed away from causes unrelated to cardiac diseases' (Greiner et al. 2026). The table of datasets calls the set 'Healthy human'. Which donor the stack 160130_2 is from is not stated in the paper or in the files.",
+  "consent_as_the_paper_states_it": "'All datasets were sourced with ethical approval from the respective institutions.' ... 'Human cardiac tissue datasets had been acquired by the Intermountain Donor Services at the University of Utah, USA, with ethical approval and informed consent, as previously published (Seidel et al., 2017).'",
+  "the_earlier_study_says": "'The study was approved by the institutional review boards of the University of Utah.' ... 'We also included tissue samples from matched regions of 5 donor hearts that were not allocated for transplantation due to non-cardiac reasons.' (matched to samples 'from the LV apical core' of patients). 'We are in debt to the Intermountain Donor Services for help in acquiring myocardial tissue from donor hearts.' Its written-consent sentence is about the heart-failure patients; for the donors the consent statement is the one in Greiner et al. 2026.",
+  "which_wall": "left ventricle; no more is said in Greiner et al. 2026. In Seidel et al. 2017 the donor samples are 'from matched regions' to the patients' 'LV apical core'; that these two volumes are from the same samples is likely but not stated. The scene says only 'left ventricle'.",
+  "preparation": "Greiner et al. 2026 say only that 'sample preparation and imaging were performed by different researchers than for datasets I and II' (University of Utah). Seidel et al. 2017 describe their donor tissue as snap-frozen in OCT, cut into sections 100 um thick with a cryotome, 'immediately immersed in 1% paraformaldehyde for 15min', stained with wheat germ agglutinin (and other labels), mounted in Fluoromount-G 'and then dried for at least 24h'. Whether exactly this was done for these two volumes is not stated."
+ },
+ "method": {
+  "stain": "wheat germ agglutinin (WGA), a lectin: 'WGA effectively stains the glycocalyx and can therefore be used to visualise cardiomyocyte outlines in tissue'",
+  "microscope": "confocal, Leica TCS SP8, 40x oil objective (Table 1, row 'Healthy human')",
+  "voxel": "200 x 200 x 200 nm (Table 1); average volume of the two stacks 205 x 205 x 54 um (Table 1); ours: 204.8 x 204.8 x 50.4 and 204.8 x 204.8 x 56.6 um",
+  "segmentation": "automatic, then corrected by people: 'These images were purposely excluded from neural network training'; the best automatic method (DTWS-MC: a 3D U-Net predicts cell boundaries, a distance-transform watershed makes supervoxels, MultiCut joins them) was run and 'The resulting segmentations were proofread using SegmentPuzzler, requiring 28 and 76 min for the two stacks containing 82 and 232 cardiomyocytes, respectively'. 'Comparing the initial segmentations with the corrected segmentations, the DTWS-MC model resulted in an adapted Rand error of 0.06, a merge error of 0.09 and a split error of 0.07'. The files in human/test/labels are taken to be the proofread labels (we count 81 and 231 labels).",
+  "what_the_authors_measured": "segmentation quality (adapted Rand error 0.063 +- 0.034 on 14 animal test stacks) and proofreading speed (3 cells per minute on the human stacks); as examples of use, in animals only: myocyte and WGA-positive volume fractions in rabbit infarct border zone against control (45.94 % against 62.36 % myocytes), distance of the cytoplasm to the nearest T-tubule voxel, and cell length, width, height, cross-section and volume from an oriented bounding box (whole cells: rabbit 118.1 +- 23.3 um long, pig 158.7 +- 13.6, horse 175.9 +- 20.1; Table 4). No morphological figures are given for the human stacks. Of one human stack: 'an unusually abrupt 90 degree change of cardiomyocyte orientation in the centre of the volume'; Fig. A2: 'A ~90 degree cardiomyocyte orientation change starts around 35.6 um'.",
+  "note_on_a_threshold": "the paper counts cells 'with a volume larger than 3 uL', which can only mean 3 pL (3,000 um3); we use 3,000 um3 as the least volume of a whole cell"
+ },
+ "meshes": [
+  {
+   "node": "cell_67, cell_61, cell_90, cell_84, cell_59, cell_70, cell_56, cell_82, cell_111",
+   "scene_names": "Myocyte A, B, C, D, E, F, G, H, J in that order",
+   "what": "nine whole cardiomyocytes (labels that touch no face of the imaged volume), chosen by eye because they lie against one another; the numbers are ours (order of first appearance in the label file), the original label values are in the survey file that survey.py writes",
+   "how": "voxels of the label averaged over 2 x 2 x 2 (0.4 um), Gaussian blur of 0.28 um, marching cubes at one half, welded, quadric edge collapse to 7,000 or 9,000 triangles; mesh volume within 0.5 % of the voxel count"
+  },
+  {
+   "node": "contacts_end, contacts_side",
+   "what": "plates in the unlabelled gap between two of the nine cells",
+   "how": "every unlabelled voxel is given to its nearest cell; voxel faces between different cells are the mid-surface; kept where the two cell surfaces are at most 1.6 um apart, widened by one voxel within the unlabelled space, blurred by 0.16 um, marching cubes at 0.4, thinned to 5,000 triangles each. 'end' (3 pairs: 67-61, 90-84, 59-70) if the vector area of the mid-surface is within 45 degrees of the long axis of at least one of the two cells; 'side' (13 pairs) otherwise. A construction of ours from the labels, not a structure marked in the data"
+  },
+  {
+   "node": "rest_cut",
+   "what": "all other labels deeper than 34 um (131 cells and pieces), one surface",
+   "how": "voxels averaged over 3 x 3 x 3 (0.6 um), marching cubes at one half without blur, closed flat at the cut and at the faces of the imaged volume, thinned from 1.95 million to 69,000 triangles; at this thinning narrow gaps between cells close in places and small pieces lose their shape"
+  }
+ ],
+ "peak_memory_mb": {
+  "survey.py": 661,
+  "contacts.py": 1885,
+  "cells.py": 746,
+  "stain.py": 1480,
+  "build.py": 1531,
+  "note": "resident peak of each process (ru_maxrss); every process runs under lowmem.py, which caps its address space at 3 GB"
+ },
+ "software": "python 3.11 with numpy, scipy, scikit-image, fast_simplification, matplotlib (preview only): all as installed; nothing was added",
+ "doubts": [
+  "Voxel size (0.2 um) is from Table 1 of the paper; the files carry none.",
+  "Which donor, and where in the left ventricle, is not recorded for this stack.",
+  "Labels are corrected software output; the correction of this stack took the authors 76 minutes. A wrongly split cell would count as two short ones: the whole cells here are short (median 65 um) against the 100 to 150 um of textbooks. Part of that is selection (only small cells fit whole into a block 56.6 um deep; the 30 largest labels, mostly cut, average 97 um), part may be splitting or shrinkage; we cannot tell them apart.",
+  "The thin axis of the whole cells lies along the optical axis (mean |cos| 0.96; median thickness 12 um against width 21 um). Cardiomyocytes are flattened in life too (the paper's animal cells: width 25 to 32, depth 16 to 18 um), but flattening of a dried, mounted section, or an axial scale error, cannot be ruled out.",
+  "Neighbour, end/side and branch counts depend on rules of ours (1.6 um, 10 um2, 45 degrees, arms of 8 um). End contacts double in area if gaps up to 3 um are counted. With arms from 4 um, 15 of 36 whole cells count as branched instead of 5.",
+  "The branch rule cuts a cell into slabs across its principal axis; an arm that leaves at a right angle is not found, and the three pieces it reports for cell 111 (86, 30, 10 um) describe a more complicated shape only roughly.",
+  "The stain is as bright in end gaps (median 13,443) as in side gaps (12,043; cell interior 5,615): nothing in the data marks intercalated discs. 'Where intercalated discs would lie' is an inference from anatomy, said as such in the scene.",
+  "The record's readme.pdf was not read."
+ ]
+}

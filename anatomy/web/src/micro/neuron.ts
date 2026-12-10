@@ -164,7 +164,7 @@ function actionPotential(): Motion {
   /** the colour laid over the membrane at that time: warm while it is depolarized, violet as it falls, blue through the undershoot. `ramp`: with the slow rise to threshold shown (the trigger zone) */
   const mix = (a: number[], b: number[], u: number) => a.map((v, i) => v + (b[i] - v) * u) as [number, number, number, number];
   const colour = (ms: number, ramp: boolean): [number, number, number, number] => (ms < T0 ? [1, 0.8, 0.25, ramp && ms > 0.5 ? 0.35 * ((ms - 0.5) / 0.5) : 0]
-    : ms < TP ? mix([1, 0.75, 0.15, 0.45], [1, 0.3, 0.06, 1], s((ms - T0) / (TP - T0))) : ms < 2.36 ? mix([1, 0.3, 0.06, 1], [0.5, 0.2, 0.8, 0.9], (ms - TP) / (2.36 - TP))
+    : ms < TP ? mix([1, 0.7, 0.1, 0.5], [1, 0.22, 0.03, 1], s((ms - T0) / (TP - T0))) : ms < 2.36 ? mix([1, 0.22, 0.03, 1], [0.45, 0.15, 0.8, 0.9], (ms - TP) / (2.36 - TP))
     : ms < TR ? mix([0.2, 0.42, 1, 0.8], [0.2, 0.42, 1, 0], s((ms - 2.36) / (TR - 2.36))) : [0.2, 0.42, 1, 0]);
   const colours = (ramp: boolean, strength = 1) => Array.from({ length: 128 }, (_, k) => { const c = colour((k / 127) * W, ramp); return [c[0], c[1], c[2], c[3] * strength] as [number, number, number, number]; });
   /** how much a node swells as it fires: up with the spike, gone as it falls */
@@ -187,19 +187,21 @@ function actionPotential(): Motion {
     ions.push({ kind: 'flow', name: 'Potassium ions (K⁺) going out', count: 24, radius: 1.0, colors: [[0.35, 0.6, 1]], paths: Array.from({ length: 8 }, (_, k) => ray(site.y, ((k + 0.5) / 8) * Math.PI * 2, false)), emit: [(site.t + 0.45) / W, (site.t + 1.35) / W], life: 0.3 / W });
   }
   const ms = (v: number) => v / W;
+  /** the cell body, the hillock and the bare first stretch of the axon: where the view is while the trace is drawn */
+  const trigger: [Vec3, Vec3] = [[-42, L.bare - 12, -30], [42, L.R, 30]];
   return {
     kind: 'schematic', seconds: AP.WINDOW / 1000, shown: AP.SHOWN, loop: false, span: 'One action potential at the trigger zone',
     units: { per: S.U, origin: [0, 1.5, 0] },
     note: `The trace is the membrane potential at the trigger zone: its levels (${AP.REST}, ${AP.THRESHOLD} and +${AP.PEAK} mV) and its length (about ${AP.SPIKE} ms) are from OpenStax Anatomy and Physiology; the shape between them is drawn. Every point of the axon is coloured by the same curve, each a little later: warm while depolarized, violet as it repolarizes, blue through the undershoot. The dots are ions, drawn thousands of times too large.`,
     scale: `The journey down the axon is not to that scale. A myelinated fibre ${S.FIBRE} µm across conducts at about ${AP.HURSH * S.FIBRE} m/s, so in life the impulse covers the 3 mm drawn here in 0.05 ms, while the trigger zone has barely begun to depolarize, and the nodes fire almost together. Here it is shown taking ${aEnd} ms, about ${Math.round(aEnd / 0.05)} times too long, so that the jump from node to node can be seen.`,
     phases: [
-      { at: 0, name: 'Resting potential', look: ['Cell body (soma)', 'Axon hillock'],
+      { at: 0, name: 'Resting potential', frame: trigger,
         text: `At rest the inside of the membrane is at about ${AP.REST} mV. Potassium leak channels let K⁺ out, which leaves the inside negative, and the sodium-potassium pump (3 Na⁺ out, 2 K⁺ in for each ATP) keeps the two gradients in place. The voltage-gated sodium and potassium channels are closed.` },
-      { at: ms(0.5), name: 'Summation to threshold', look: ['Cell body (soma)', 'Axon hillock'],
+      { at: ms(0.5), name: 'Summation to threshold', frame: trigger,
         text: `Excitatory synapses on the dendrites and the cell body each depolarize the membrane a little (graded potentials). They add up in space and in time, and are summed at the axon hillock. If the total reaches threshold there, about ${AP.THRESHOLD} mV, the cell fires; if not, nothing is sent.` },
-      { at: ms(T0), name: 'Depolarization: sodium rushes in', look: ['Cell body (soma)', 'Axon hillock'],
+      { at: ms(T0), name: 'Depolarization: sodium rushes in', frame: trigger,
         text: `At threshold the voltage-gated Na⁺ channels open. Na⁺ flows in down its gradient, which depolarizes the membrane further and opens more channels: positive feedback. Within about half a millisecond the potential swings to about +${AP.PEAK} mV. The size of this spike is always the same: all or none.` },
-      { at: ms(TP), name: 'Repolarization: potassium leaves', look: ['Cell body (soma)', 'Axon hillock'],
+      { at: ms(TP), name: 'Repolarization: potassium leaves', frame: trigger,
         text: 'At the peak the Na⁺ channels inactivate (a second gate closes them) and the slower voltage-gated K⁺ channels are open. K⁺ flows out and the potential falls back towards rest. While the Na⁺ channels are inactivated no stimulus, however strong, can fire the membrane again: the absolute refractory period. The impulse is already on its way down the axon.' },
       { at: ms(1.9), name: 'Saltatory conduction', frame: [[-45, L.nodes[1] - 75, -20], [45, L.nodes[1] + 75, 20]],
         text: `Under the myelin almost no current leaks out, so the depolarization spreads quickly inside the axon to the next node of Ranvier, where the Na⁺ channels are crowded and the action potential is made afresh. The impulse jumps from node to node (the view is at the second node: its red ring swells as it fires, a millimetre below the first and above the third): about ${AP.HURSH * S.FIBRE} m/s in a fibre this size, far faster than in a bare one, and at less cost to the pumps.` },
