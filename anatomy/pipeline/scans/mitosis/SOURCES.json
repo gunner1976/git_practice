@@ -1,0 +1,159 @@
+{
+ "about": "The data set behind web/public/assets/micro-mitosisreal.glb and web/src/micro/mitosisreal.ts: where it comes from, its licence as stated on its own record, what was done to it, and what is doubtful. The numbers are in measurements.json; the same account in prose is in the docstring of build.py.",
+ "read_on": "2026-12-10",
+ "scene": "mitosisreal",
+ "file": "micro-mitosisreal.glb",
+ "unit": "micrometres (x: along the row of six time points; y: the division axis; z: the optical axis, away from the glass, toward the viewer)",
+ "data_set": {
+  "name": "Image Data Resource study idr0052, experiment A (idr0052-walther-condensinmap/experimentA): FCS-calibrated live 3D confocal time-lapse imaging of HeLa Kyoto cells through mitosis, with segmentation masks",
+  "doi": "10.17867/10000123 (study); 10.17867/10000123a (experiment A)",
+  "released": "2019-04-15",
+  "urls": {
+   "record": "https://idr.openmicroscopy.org/webclient/?show=project-751 (where https://doi.org/10.17867/10000123 resolves; experiment A is project-752)",
+   "record_annotations_that_were_read": "https://idr.openmicroscopy.org/webclient/api/annotations/?type=map&project=751",
+   "study_file": "https://raw.githubusercontent.com/IDR/idr0052-walther-condensinmap/master/idr0052-study.txt (the path .../master/experimentA/idr0052-study.txt returns 404)",
+   "study_file_beside_the_data": "https://ftp.ebi.ac.uk/pub/databases/IDR/idr0052-walther-condensinmap/20181113-ftp/study.txt",
+   "files": "https://ftp.ebi.ac.uk/pub/databases/IDR/idr0052-walther-condensinmap/20181113-ftp/ (an https listing of the original files; no login). Checksums: .../20181113-ftp/SHASUMS; table of files: .../20181113-ftp/MitoSys_assay_file.txt",
+   "masks_used": "https://ftp.ebi.ac.uk/pub/databases/IDR/idr0052-walther-condensinmap/20181113-ftp/MitoSys/160515_SMC4gfpz82z68_MitoSys1/cell0004_R0018/masktif/TR1_2_W0001_P0011_T0001.tif ... _T0040.tif (40 files of 4,077,272 bytes; sha1 of all 40 agrees with SHASUMS)",
+   "images_used_for_a_check_only": ".../cell0004_R0018/rawtif/TR1_2_W0001_P0011_T00NN.tif for NN = 01, 12, 16, 19, 20, 24, 40 (12.2 MB each)",
+   "paper": "https://doi.org/10.1083/jcb.201801048 (open access; text read from https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6028534/fullTextXML)"
+  },
+  "licence": {
+   "name": "CC BY 4.0",
+   "sentence": "License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ ; Copyright: Walther et al.",
+   "stated_at": "the annotations of the study's own record at the Image Data Resource, https://idr.openmicroscopy.org/webclient/?show=project-751 (read through its annotations API; the page is drawn by script)",
+   "also_stated_at": "the study's metadata file, https://raw.githubusercontent.com/IDR/idr0052-walther-condensinmap/master/idr0052-study.txt : \"Study License\tCC BY 4.0\", \"Study License URL\thttps://creativecommons.org/licenses/by/4.0/\", \"Study Copyright\tWalther et al.\"; and the copy beside the data (20181113-ftp/study.txt): \"Study License CC-BY 4.0\"",
+   "paper": "The article itself is CC BY 4.0 too: \"This article is available under a Creative Commons License (Attribution 4.0 International ...)\""
+  },
+  "citation": "Walther N, Hossain MJ, Politi AZ, Koch B, Kueblbeck M, Ødegård-Fougner Ø, Lampe M, Ellenberg J (2018). A quantitative map of human Condensins provides new insights into mitotic chromosome architecture. J Cell Biol 217(7):2309-2328. https://doi.org/10.1083/jcb.201801048. Data: Image Data Resource, idr0052, https://doi.org/10.17867/10000123.",
+  "citation_note": "The record asks for no particular wording; it gives the publication (PubMed 29632028, PMC6028534), the copyright holder (Walther et al.), the data publisher (University of Dundee) and the data DOI, which are what CC BY needs. The paper deposits the same data as the 'mitotic cell atlas' pipeline of Cai et al. (cited there as Cai et al. 2017, a preprint), whose software made the masks.",
+  "species": "Homo sapiens",
+  "specimen": "HeLa Kyoto cells (a cervical cancer cell line), genome-edited so that all alleles of one condensin subunit carry mEGFP; this cell: SMC4-mEGFP (assay file: source 'SMC4gfpz82z68', cell line HeLa, gene SMC4). Living cells on glass in imaging medium with 50 nM SiR-DNA (a live DNA stain) and 500 kDa dextran labelled with Dy481XL (stays outside the cells). One cell is used: experiment 160515_SMC4gfpz82z68_MitoSys1, cell0004_R0018.",
+  "method": "Automated confocal time-lapse microscopy (Zeiss LSM780, 40x NA 1.2 water objective, GaAsP detectors, incubation chamber). Study file: 'Mitotic cells were imaged live every 90 seconds for 60 minutes, taking 31 z-planes with a spatial resolution of 0.25 um in x-y and 0.75 um in z'; imaging 'was automatically triggered after prophase onset' (paper: prophase cells were detected by the software CellCognition from the DNA stain).",
+  "resolution": "Voxel 0.2515957 x 0.2515957 x 0.75 um; time step 90 s; 256 x 256 x 31 voxels (field 64.4 um, depth 23.25 um); 40 time points (0 to 58.5 min). Read from the OME header of every mask TIFF (PhysicalSizeX/Y/Z, TimeIncrement) and in agreement with the study file. These are sampling distances: the optical resolution of the microscope is coarser, especially in z, and is not given in the record.",
+  "masks": "One TIFF per time point with two channels: 'NUC' (chromatin; value 1, or 1 and 2 once the software tells two masses apart) and 'CELL' (the cell; 0/1). Paper: 'A 3D segmentation pipeline was used to detect and track cells through mitosis as well as to reconstruct chromosomal and cell surfaces from the SiR-DNA and Dextran-Dy481XL channels, respectively (Cai et al., 2017)'; '3D segmentations of the Dextran-DY481XL and SiR-DNA channels defined binary masks for the cell and chromatin/nuclear regions'. Automatic; the paper mentions a quality-control pipeline but no correction by hand."
+ },
+ "how_the_cell_was_chosen": {
+  "account": "Experiment A has 141 cells with 40 masks each. The last mask (T0040) of ten cells drawn at random (Python random.seed(52), sample of the sorted list) was downloaded and the tilt of the line joining the two daughter nuclei out of the image plane measured; the first of the two cells with no tilt was taken and its whole series examined (contact sheet, table of every time point) before it was kept. No other cell's series was downloaded.",
+  "probed_T0040": {
+   "160511_gfpNCAPHz9_MitoSys1/cell0028_R0010": "6 deg",
+   "160511_gfpNCAPHz9_MitoSys2/cell0009_R0008": "3 deg",
+   "160515_NCAPD3gfpc16_MitoSys2/cell0014_R0003": "3 deg",
+   "160515_SMC4gfpz82z68_MitoSys1/cell0004_R0018": "0 deg (used)",
+   "160829_NCAPH2gfpc67_MitoSys2/cell0024_R0017": "9 deg",
+   "160831_NCAPHgfpc86_MitoSys2/cell0013_R0012": "10 deg",
+   "160901_NCAPHgfpc86_MitoSys2/cell0020_R0003": "0 deg",
+   "160901_NCAPHgfpc86_MitoSys2/cell0023_R0018": "2 deg",
+   "170124_gfpNCAPHz9_MitoSys2/cell0027_R0008": "7 deg",
+   "170125_NCAPHgfpc86_MitoSys2/cell0021_R0001": "11 deg",
+   "also": "160513_gfpNCAPHz9_MitoSys1/cell0015_R0011 T0001 was the first file opened, to read the header"
+  }
+ },
+ "time_points": [
+  {
+   "node_suffix": "t0",
+   "file": "T0001.tif",
+   "minutes": 0.0,
+   "stage": "prophase",
+   "shift_x_um": -65.0,
+   "cut_above_glass_um": 7.65
+  },
+  {
+   "node_suffix": "t1",
+   "file": "T0006.tif",
+   "minutes": 7.5,
+   "stage": "prometaphase",
+   "shift_x_um": -39.0,
+   "cut_above_glass_um": 9.06
+  },
+  {
+   "node_suffix": "t2",
+   "file": "T0014.tif",
+   "minutes": 19.5,
+   "stage": "metaphase",
+   "shift_x_um": -13.0,
+   "cut_above_glass_um": 8.76
+  },
+  {
+   "node_suffix": "t3",
+   "file": "T0020.tif",
+   "minutes": 28.5,
+   "stage": "anaphase",
+   "shift_x_um": 13.0,
+   "cut_above_glass_um": 9.72
+  },
+  {
+   "node_suffix": "t4",
+   "file": "T0024.tif",
+   "minutes": 34.5,
+   "stage": "telophase and cytokinesis",
+   "shift_x_um": 39.0,
+   "cut_above_glass_um": 8.46
+  },
+  {
+   "node_suffix": "t5",
+   "file": "T0040.tif",
+   "minutes": 58.5,
+   "stage": "two daughter cells",
+   "shift_x_um": 65.0,
+   "cut_above_glass_um": 6.13
+  }
+ ],
+ "why_these_time_points": "T01: the first stack (the mask is the whole nucleus, 1,425 um3; the cell is spread). T06: the mask has shrunk to 893 um3 and is a ragged lump; the cell has just become round (long/across under 1.15 for the first time). T14: of the six stacks with a plate (T13-T18) the one with the smallest spread along the thin axis, and with the plate's normal lying in the image plane (0.1 deg). T20: the first stack with two masses in the mask; the waist of the cell is still 93 % of the cross-sections beside it. T24: the first stack with a deep furrow (38 %); chromatin near its smallest volume. T40: the last stack.",
+ "what_was_done": [
+  "Each mask is used as published; pieces under 5 um3 are dropped (at most 0.1 um3 in the six time points).",
+  "Gaussian blur of the mask: chromatin sigma 0.3 um in x and y and 0.75 um in z; cell 0.5 um and 0.75 um. The blurred field is resampled along z to slices 0.25 um apart (cubic spline) so that the surface has no 0.75 um terraces. This is interpolation between the optical slices, not new data.",
+  "Marching cubes at 0.5. The blur changes the enclosed volume by -1.6 % to -3.6 % (chromatin) and -1.0 % to -1.6 % (cell).",
+  "The cell is cut open: before meshing, the field is limited by a ramp that crosses 0.5 at the height of the centre of the chromatin at that time point (6.1 to 9.7 um above the lowest slice of the cell mask, taken as the glass), so everything above is removed and the cut is a flat face. The flat face is taken off, the wall is thinned, and the face is made again by filling the wall's rim with triangles (ear clipping); it is the node cellcut_tN. cell_tN and cellcut_tN together are one closed surface.",
+  "Thinned with fast_simplification: chromatin from 25,600-42,000 to 9,000 triangles per time point; the cut cell from 42,000-65,500 (wall and face) to a wall of 7,500 and a face of 79-186.",
+  "Axes: scene x = stack x, scene y = minus stack y (the image row), scene z = stack z. Then one turn of -14.8 deg about z for all time points (it makes the mean division axis of T20-T24 upright), and a shift of 26 um along x from one time point to the next. The common origin is the mean centre of the cell over the 40 stacks (x, y) and the middle of what is shown (z). No time point is turned, scaled or centred on its own."
+ ],
+ "nodes": {
+  "chromatin_t0": "chromatin mass(es) at 0.0 min (prophase); mask channel NUC > 0 of T0001.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5; 9,000 triangles (from 32,864); mask 1425 um3, surface encloses 1402 um3",
+  "cell_t0": "cell outline at 0.0 min, the part below the cut; mask channel CELL of T0001.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 9.15 um, marching cubes 0.5; 7,500 triangles (from 53,260); whole mask 4598 um3, its blurred surface before the cut encloses 4540 um3, the part kept below the cut 3119 um3",
+  "cellcut_t0": "the flat face that closes cell_t0 at the cut: a cut, not anatomy; the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping); 148 triangles; 347 um2",
+  "chromatin_t1": "chromatin mass(es) at 7.5 min (prometaphase); mask channel NUC > 0 of T0006.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5; 9,000 triangles (from 32,344); mask 893 um3, surface encloses 869 um3",
+  "cell_t1": "cell outline at 7.5 min, the part below the cut; mask channel CELL of T0006.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 10.56 um, marching cubes 0.5; 7,499 triangles (from 45,016); whole mask 4816 um3, its blurred surface before the cut encloses 4765 um3, the part kept below the cut 2756 um3",
+  "cellcut_t1": "the flat face that closes cell_t1 at the cut: a cut, not anatomy; the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping); 79 triangles; 299 um2",
+  "chromatin_t2": "chromatin mass(es) at 19.5 min (metaphase); mask channel NUC > 0 of T0014.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5; 9,000 triangles (from 25,604); mask 731 um3, surface encloses 712 um3",
+  "cell_t2": "cell outline at 19.5 min, the part below the cut; mask channel CELL of T0014.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 10.26 um, marching cubes 0.5; 7,500 triangles (from 42,004); whole mask 4897 um3, its blurred surface before the cut encloses 4846 um3, the part kept below the cut 2211 um3",
+  "cellcut_t2": "the flat face that closes cell_t2 at the cut: a cut, not anatomy; the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping); 138 triangles; 304 um2",
+  "chromatin_t3": "chromatin mass(es) at 28.5 min (anaphase); mask channel NUC > 0 of T0020.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5; 9,000 triangles (from 33,088); mask 878 um3, surface encloses 847 um3",
+  "cell_t3": "cell outline at 28.5 min, the part below the cut; mask channel CELL of T0020.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 11.22 um, marching cubes 0.5; 7,500 triangles (from 43,800); whole mask 4649 um3, its blurred surface before the cut encloses 4600 um3, the part kept below the cut 2378 um3",
+  "cellcut_t3": "the flat face that closes cell_t3 at the cut: a cut, not anatomy; the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping); 156 triangles; 317 um2",
+  "chromatin_t4": "chromatin mass(es) at 34.5 min (telophase and cytokinesis); mask channel NUC > 0 of T0024.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5; 9,000 triangles (from 25,756); mask 689 um3, surface encloses 664 um3",
+  "cell_t4": "cell outline at 34.5 min, the part below the cut; mask channel CELL of T0024.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 9.96 um, marching cubes 0.5; 7,500 triangles (from 53,444); whole mask 4621 um3, its blurred surface before the cut encloses 4551 um3, the part kept below the cut 2404 um3",
+  "cellcut_t4": "the flat face that closes cell_t4 at the cut: a cut, not anatomy; the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping); 134 triangles; 356 um2",
+  "chromatin_t5": "chromatin mass(es) at 58.5 min (two daughter cells); mask channel NUC > 0 of T0040.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5; 9,000 triangles (from 41,952); mask 1457 um3, surface encloses 1424 um3",
+  "cell_t5": "cell outline at 58.5 min, the part below the cut; mask channel CELL of T0040.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 7.63 um, marching cubes 0.5; 7,500 triangles (from 65,504); whole mask 5022 um3, its blurred surface before the cut encloses 4943 um3, the part kept below the cut 3311 um3",
+  "cellcut_t5": "the flat face that closes cell_t5 at the cut: a cut, not anatomy; the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping); 186 triangles; 439 um2"
+ },
+ "triangles": 99840,
+ "packages": "numpy, scipy, scikit-image, fast_simplification, tifffile (BSD-3-Clause), matplotlib (previews only). No package was installed for this.",
+ "not_in_the_data": [
+  "single chromosomes, chromatids, centromeres and kinetochores (the chromatin is one or two masses)",
+  "the spindle and the centrosomes; the nuclear envelope and the nucleolus; the contractile ring",
+  "interphase before prophase (the series begins when the software recognised prophase)",
+  "the membrane between the two daughter cells, and whether they have separated (abscission)",
+  "The fluorescence images also hold the tagged condensin subunit SMC4 (channel 'POI'); it is not used here."
+ ],
+ "doubts": [
+  "The chromatin mask is the stained region as the microscope sees it, blur included, with the gaps between chromosomes: its volume (735 um3 in metaphase) is larger than the chromosomes themselves and should not be quoted as a chromatin volume. In prophase it is the whole nucleus.",
+  "z is sampled every 0.75 um and the optical blur along z is larger still (not stated in the record): heights, and the plate's second width (12.7 um, mostly along z), are less certain than lengths in the image plane.",
+  "The cell mask comes from a dye outside the cells, so it shows the border of the space the dye reaches. It cannot show a membrane between two daughter cells that lie against each other; at 58.5 min it is one piece with a waist of 101 um2. The scene says the data do not tell whether the cells have separated.",
+  "The cell mask is smooth: in the dextran image of T24 the furrow looks deeper and sharper than the mask's waist (check_raw.py). The furrow measure (38 % at 34.5 min) therefore understates the pinch.",
+  "At T19 (27.0 min) the fluorescence image shows two sets of chromosomes already apart, but the mask is one piece (1,170 um3, 10.4 um thick). Anaphase therefore began between 25.5 and 27.0 min; the speed of 4.0 um/min is an average over 3 min from the last plate to the first two-mass stack and the true peak is not resolved at 90 s. The extent of all chromatin along the division axis grows 6.1 -> 12.0 -> 16.5 um over the same stacks (4.0 and 3.0 um/min), which agrees.",
+  "The top of the cell mask ends flat (for example 107 um2 in its last slice at T14), and at five time points a few voxels lie in the last slice of the stack: the rounded cell (21 um across) nearly fills the 23.25 um depth of the stack, so its height (19.0 um) is a lower bound. Heights are measured over slices of more than 20 um2.",
+  "'Prometaphase' at 7.5 min is judged from the shape and volume of the chromatin mask and from the timing; the nuclear envelope is not in the data, so the moment of its breakdown is not known (the mask's volume falls from 1,675 to 999 um3 between 1.5 and 4.5 min, which is probably when it happened).",
+  "The plate at 19.5 min is turned about 11 deg relative to the later division axis (its normal is at 63.8 deg in the stack, the division axis at 75.2 deg on average): the spindle turned a little before anaphase. Real, and kept.",
+  "The lowest slice of the cell mask (slice 2) is taken as the glass; the record does not say where the glass is.",
+  "Whether the stack is a mirror image of the real cell (the handedness of x, y, z) is not recorded. For a cell this does not matter.",
+  "One cell of a cancer cell line (HeLa Kyoto, about three copies of most chromosomes: Landry et al. 2013, G3 3:1213, https://doi.org/10.1534/g3.113.005777), genome-edited (SMC4-mEGFP), stained with SiR-DNA and under laser light for an hour; the paper reports that mitotic timing was not perturbed by the tags. Times and sizes are of this cell, not of human cells in general.",
+  "The masks are automatic. They were laid over the images at seven time points here (check_raw.py: about 70 % of the DNA signal of the cell lies inside the chromatin mask at each) but not checked slice by slice."
+ ],
+ "coverage_of_the_drawn_scene_Mitosis": {
+  "covered": "Chromosomes (as one mass per stage, not singly), Cell membrane (as the outline of the cell)",
+  "stay_drawn": "Spindle fibres, Centrosomes, Nuclear envelope, Contractile ring; interphase",
+  "new_in_the_real_scene": "prometaphase as a stage of its own; real times, sizes and speeds of one cell"
+ }
+}

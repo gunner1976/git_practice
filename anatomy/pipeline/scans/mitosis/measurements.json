@@ -273,6 +273,8 @@
  "layout": {
   "unit": "micrometres",
   "slot_um": 26.0,
+  "plate_normal_in_stack_deg": 63.765870877649974,
+  "plate_normal_off_division_axis_deg": 11.44586353077625,
   "turn_about_optical_axis_deg": -14.788265591573776,
   "division_axis_in_stack_deg": 75.21173440842622,
   "origin_in_stack_um": [

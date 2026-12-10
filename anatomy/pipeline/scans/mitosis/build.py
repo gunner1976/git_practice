@@ -290,7 +290,9 @@ def main(work):
                            cell=r['cell'], chromatin=r['chromatin']))
     gaps = [chosen[i + 1]['cell_box_um'][0] - chosen[i]['cell_box_um'][3] for i in range(len(chosen) - 1)]
     allv = np.concatenate([m[0] for m in meshes.values()])
-    layout = dict(unit='micrometres', slot_um=SLOT, turn_about_optical_axis_deg=float(np.degrees(turn)), division_axis_in_stack_deg=ang, origin_in_stack_um=[x0, y0, z0], glass_at_scene_z_um=zb - z0,
+    pl = np.array(R[f'T{CHOSEN[2]:04d}']['chromatin']['thin_axis']); pl_ang = float(np.degrees(np.arctan2(pl[1], pl[0])) % 180)
+    off = abs((pl_ang - ang + 90) % 180 - 90)
+    layout = dict(unit='micrometres', slot_um=SLOT, plate_normal_in_stack_deg=pl_ang, plate_normal_off_division_axis_deg=float(off), turn_about_optical_axis_deg=float(np.degrees(turn)), division_axis_in_stack_deg=ang, origin_in_stack_um=[x0, y0, z0], glass_at_scene_z_um=zb - z0,
                   gaps_between_neighbours_um=gaps, box_um=[float(x) for x in allv.min(0)] + [float(x) for x in allv.max(0)], axes='x: along the row of time points; y: the division axis (after the turn); z: the optical axis, away from the glass, toward the viewer')
     sha = {}
     for t in CHOSEN: sha[f'T{t:04d}.tif'] = hashlib.sha1(open(os.path.join(folder, f'T{t:04d}.tif'), 'rb').read()).hexdigest()
