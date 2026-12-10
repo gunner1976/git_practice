@@ -1,0 +1,118 @@
+{
+ "about": "The data set behind web/public/assets/micro-cochlea.glb (scene 'cochlea', web/src/micro/cochlea.ts): where it comes from, its licence as stated on its own record, what was done to it, and what is doubtful. build.py's docstring says the same in prose; measurements.json holds every number.",
+ "read_on": "2026-12-10",
+ "data_set": {
+  "scene": "cochlea",
+  "file": "micro-cochlea.glb",
+  "unit": "micrometres; Y = the fitted axis of the spiral with the apex up; origin = middle of the bounding box of everything shown; a rotation and a shift of the file's frame only (measurements.json, scene_frame)",
+  "name": "CochleaNet: light-sheet volumes of a mouse and a gerbil cochlea with SGN and IHC segmentations",
+  "collection": "BioImage Archive (EMBL-EBI), study S-BIAD4285",
+  "doi": "10.6019/S-BIAD4285",
+  "released": "2026-10-20",
+  "urls": {
+   "study": "https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD4285",
+   "record_that_was_read": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD4285",
+   "file_table": "https://www.ebi.ac.uk/biostudies/api/v1/files/S-BIAD4285?start=0&length=100",
+   "files": [
+    "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/285/S-BIAD4285/Files/M_IHC.ome.zarr.zip",
+    "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/285/S-BIAD4285/Files/M_SGN.ome.zarr.zip"
+   ],
+   "code_of_the_authors": "https://github.com/computational-cell-analytics/cochlea-net (MIT licence in setup.py; read at commit a89f590e3efb4acf2a4889810287be6f4d779c83, never run)"
+  },
+  "files_used": {
+   "M_IHC.ome.zarr.zip": {
+    "bytes": 10186559,
+    "sha256": "b45715a44b0fd38f986760e5e0cd156336d9d1708f62f41a3c53546b67ab718d",
+    "what": "instance labels of inner hair cells (name in the file: IHC_v11), made from the Vglut3 volume"
+   },
+   "M_SGN.ome.zarr.zip": {
+    "bytes": 84454548,
+    "sha256": "cfc37e03e9ee439890b681bcf3f44653e2497b3786879d1252ae399e6b387806",
+    "what": "instance labels of spiral ganglion neurons (name in the file: SGN_v2), made from the parvalbumin volume"
+   }
+  },
+  "not_fetched": "the image volumes of the mouse (M_PV 60.6 GB, M_Vglut3 42.9 GB, M_CTBP2 62.6 GB) and all gerbil files (G_IHC 67 MB, G_SGN 146 MB, images 90 to 118 GB)",
+  "licence": {
+   "name": "CC BY 4.0",
+   "sentence": "License: CC BY 4.0",
+   "stated_at": "the study's own record, attribute \"License\" of the Study section, value \"CC BY 4.0\", with the URL https://creativecommons.org/licenses/by/4.0/legalcode attached to it (https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD4285; shown on https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD4285)",
+   "note": "The licence covers the data set. The preprint that describes it is under CC BY-NC-ND on bioRxiv (the journal version is CC BY according to Europe PMC and OpenAlex); nothing of the paper's text or figures is reused here."
+  },
+  "citation_asked_for": "The record names no citation sentence; it gives its own DOI and one publication. Both are cited.",
+  "citations": [
+   "Schilling M, Pape C, Roos L, Diniz AM, Koert E, Uhl M, Thirumalai A, Aakhte M, Kusch K, Huisken J, Moser T. CochleaNet: light-sheet volumes of a mouse and a gerbil cochlea with SGN and IHC segmentations. BioImage Archive, 2026, S-BIAD4285. https://doi.org/10.6019/S-BIAD4285 (authors in the order of the record)",
+   "Roos L, Diniz AM, Koert E, Schilling M, Uhl M, Thirumalai A, Aakhte M, Kusch K, Huisken J, Moser T, Pape C. CochleaNet: deep learning-based image analysis for cochlear connectomics and gene therapy. bioRxiv 2025. https://doi.org/10.1101/2025.11.16.688700 (the publication named by the record)",
+   "The same paper as published: Mol Ther. 2026 Oct 23:S1525-0016(26)00883-X. https://doi.org/10.1016/j.ymthe.2026.10.025 (PubMed 42920300)"
+  ],
+  "paper_reading": "ONLY THE ABSTRACT of the paper was read (bioRxiv's API and PubMed). Its full text could not be opened: bioRxiv, Cell Press, ScienceDirect and the Goettingen repository answered 403 to a script and to the fetch tool, and Europe PMC's full-text service answered 500 for PPR1120449. Species, age, staining, clearing, voxel size and the way the labels were made are taken from the BioImage Archive record, which the authors wrote and which is detailed; the accuracy figures are taken from the test records in the authors' code repository, not from the paper's text.",
+  "species": "Mus musculus (mouse), wild type; the strain is not in the record",
+  "specimen": "sample M_02R (M_LR_000227_R in the authors' code): the right cochlea of one mouse 52 days old (born 2025-02-02, cochlea taken 2025-03-26); sex not recorded",
+  "preparation": "Record: fixed 45 min in 4% formaldehyde; decalcified 4 to 7 days in 10% EDTA; decolorized 2 days in 25% amino alcohol; permeabilized about 4 days as in iDISCO, without methanol; whole-mount immunostaining against parvalbumin (guinea pig anti-parvalbumin, Synaptic Systems 195 308; Atto 565), Vglut3 (rabbit anti-Vglut3, Synaptic Systems 135 203; Alexa Fluor 488) and CtBP2, 7 to 14 days per antibody; dehydrated in an ethanol or methanol series to 100%; delipidated in dichloromethane; refractive index matched, stored and imaged in ethyl cinnamate. Shrinkage is not recorded.",
+  "method": "light-sheet fluorescence microscopy (selective plane illumination) on a custom microscope of the Flamingo platform; 16x detection objective NA 0.4; tiles of about 800 um stitched with BigStitcher; resolution about 850 nm",
+  "voxel_size": "0.38 um in all three axes (record, and the scale in the files' .zattrs); block 4148 x 4020 x 4382 voxels (z, y, x) = 1576 x 1528 x 1665 um",
+  "labels": "Automatic, not proofread (record: \"The segmentations are automatic and were not proofread\"). 3D U-Nets predict foreground and distances to the cell centre and boundary; seeded watershed; objects under 1000 voxels removed. Record: \"The files contain all objects of the volume, also objects outside of Rosenthal's canal\"; the mouse cochlea M_02R \"was not used for training; crops of M_02R are evaluation data in the preprint\".",
+  "accuracy_as_recorded_by_the_authors": {
+   "source": "reproducibility/model_accuracy/IHC_3D.json (key v11) and SGN_3D.json (key v2) of the authors' repository; doc/paper_figures.md repeats the SGN figures. Scored against cell centres marked in sample blocks (consensus of three annotators).",
+   "IHC_v11": {
+    "precision": 0.933,
+    "recall": 0.822,
+    "f1": 0.874,
+    "blocks": "12 blocks of 4 cochleae of 2 mice; the 3 blocks of this cochlea alone: 69 found, 1 false, 7 missed"
+   },
+   "SGN_v2": {
+    "precision": 0.887,
+    "recall": 0.88,
+    "f1": 0.884,
+    "blocks": "12 blocks of 5 cochleae; the 2 blocks of this cochlea alone: 548 found, 51 false, 18 missed"
+   },
+   "note": "reproducibility/model_accuracy/IHC.json and SGN.json hold lower figures (IHC distance_unet_v11: 0.824, 0.640, 0.713; SGN distance_unet: 0.886, 0.804, 0.837), apparently from scoring annotated slices rather than blocks; which set the paper prints was not checked."
+  },
+  "what_was_done": [
+   "Each zip is read member by member (zarr v2 chunks, zlib) without unpacking; nothing from the archives is executed.",
+   "Every label measured at 0.38 um: voxels, centre, covariance, bounding box.",
+   "Row of inner hair cells: labels of at least 5,000 voxels, chained where centres are at most 30 um apart; the largest chain (635 labels). These are the settings the authors record for this cochlea (reproducibility/processing/M_LR_000227_R_IHC.json: min_size 5000, max_edge_distance 30); their further refinement of the row was not repeated. Their record of a later version of the segmentation gives 636 cells in the row and 1 in a gap.",
+   "Spiral ganglion: SGN labels chained at 30 um; the largest chain (11,820). Second largest chain (1,869) kept as ganglion_other. 179 other labels left out.",
+   "Centre lines, axis, turns, spacing: spiral.py. The row is cut into thirds of its centre-line length.",
+   "Inner hair cells: voxels at 0.76 um, Gaussian blur of one voxel, marching cubes at 0.5, fast_simplification to 60 triangles each (median 4,580 before); the thinned surfaces keep 90% of the voxel volume.",
+   "Neurons (both ganglia): an eight-faced solid each, corners at the centre plus and minus root 5 standard deviations of the voxels along the three principal axes; it holds 33% of the voxel volume. Not real shapes.",
+   "One rotation (axis to Y, apex up; turned 205 degrees about it for the view) and one shift for all nodes. No scaling. No mirroring, given right-handed file axes."
+  ],
+  "nodes": {
+   "ihc_base": "213 inner hair cells of the basal third of the row; real shapes; 12,780 triangles",
+   "ihc_middle": "222 of the middle third; 13,320 triangles",
+   "ihc_apex": "200 of the apical third; 12,000 triangles",
+   "spiral_ganglion": "11,820 nerve cell bodies as eight-faced solids; 94,560 triangles",
+   "ganglion_other": "1,869 larger cell bodies of a separate mass beside the base, as eight-faced solids; 14,952 triangles",
+   "total": "147,612 triangles, 4.2 MB (the scene adds a drawn axis of 40 triangles)"
+  },
+  "measurements": "measurements.json. In short: row of 635 inner hair cells, 5.24 mm long (5.16 to 5.28 with other smoothing), 1.77 turns, 236 to 561 um from the axis, rising 1.08 mm; 8.3 um of row per cell, neighbours 9.1 um apart; a cell 29 um long, 11.5 by 13.8 um across, 1,931 cubic um. Ganglion of 11,820 cell bodies, centre line 2.1 mm (1.99 to 2.25), 1.56 turns, 219 um from the axis, 211 um from the row; cell body 11.4 um across; 18.6 per inner hair cell. Second mass: 1,869 cells, 13.3 um across, about 427 x 297 x 116 um, 97 um from the nearest canal neuron.",
+  "figures_from_other_sources_quoted_in_the_scene": {
+   "pitch_map_of_the_mouse": "d = 82.5 log10(f) - 56.5, d in % from the apex, f in kHz (Mueller et al. 2005, Hear Res 202:63-73), read as quoted in Muniak et al. 2013, J Comp Neurol, https://pmc.ncbi.nlm.nih.gov/articles/PMC3992438/ and in the authors' code; gives 4.8, 12.3, 31.1 and 78.9 kHz at 0, 1/3, 2/3 and 1 of the length. Mueller's paper itself was not opened; its abstract (search snippet) says the map was measured between 7.2 and 61.8 kHz, 90% to 10% of the length, so the ends are extrapolated.",
+   "authors_pitch_function": "f = 1.46 * 10^(1.77 x) kHz, x from the apex: 1.5 to 86 kHz (flamingo_tools/postprocessing/cochlea_mapping.py, where it is attributed to Ou and Bohne, Hear Res 2000; that paper was not opened)",
+   "hearing_ranges": "\"Mouse hearing extends into the ultrasonic frequencies and ranges from 1 to about 100 kHz\"; \"the human hearing range is between 20 Hz and 20 kHz\" (Reynolds et al. 2010, J Am Assoc Lab Anim Sci 49:592, https://pmc.ncbi.nlm.nih.gov/articles/PMC2949429/)",
+   "human_turns": "\"The range for cochlear duct angular distance was 876 to 1051 degrees, with a mean of 2.63 turns\" in 15 temporal bones (Danielian et al. 2020, Hear Res 386, https://pmc.ncbi.nlm.nih.gov/articles/PMC7100312/); the same paper: Rosenthal's canal ends at 1.93 turns",
+   "human_inner_hair_cells": "\"A human cochlea has between 3000 and 3500 IHCs\" (Pujol, cochlea.eu, https://www.cochlea.eu/en/hair-cells/inner-hair-cells-ihcs); row about 35 mm as in web/src/micro/corti.ts",
+   "mouse_row_length_elsewhere": "\"Mean length of the organ of Corti, as measured along the row of IHCs, was 5.23 +- 0.24 mm (n = 23)\", CBA/J mice (Muniak et al. 2013, same URL)"
+  },
+  "not_in_the_data": [
+   "outer hair cells, pillar cells and all other supporting cells",
+   "hair bundles, the basilar and tectorial membranes, the fluid spaces",
+   "bone (decalcified and cleared), the modiolus, the osseous spiral lamina",
+   "nerve fibres, the synapses (a CtBP2 image volume of the ribbons exists in the study, 62.6 GB, without a segmentation, and was not fetched), blood vessels",
+   "which neurons are type I and which type II; which neuron serves which hair cell; pitch"
+  ],
+  "doubts": [
+   "Automatic segmentation, not proofread; see accuracy_as_recorded_by_the_authors. 10 of the 635 row labels are over 1.6 times the median volume (probably two cells each), 14 are under half; 5 small labels lying on the row are left out.",
+   "The row and the canal both end 20 to 30 um short of the y = 0 face of the imaged block (no label touches a face): the very start of the basal turn may lie outside the block. Counts and lengths would then be a little low.",
+   "ganglion_other is not named in the record. That it is the vestibular (Scarpa) ganglion is our reading: a solid mass (not a sheet, so not a macula of hair cells), of larger cells, beside the base, positive for parvalbumin, with the fitted axis passing its edge. Unverified. Only part of that ganglion may be inside the block.",
+   "Handedness: no mirroring is applied provided the file's x, y, z axes form a right-handed frame, which the file cannot show. As built, the row turns anticlockwise from base to apex seen from the apex.",
+   "Lengths are of the cleared specimen. Dehydration and clearing in solvents usually shrink tissue; the record gives no figure. The row length (5.24 mm) nevertheless equals the 5.23 mm of Muniak et al. 2013 for CBA/J mice; the strain here is not recorded.",
+   "Centre-line lengths depend on the smoothing: 5.16 to 5.28 mm for the row, 1.99 to 2.25 mm for the canal.",
+   "The axis is a straight line fitted to the row (rms misfit 15 um); the basal end of the cochlea (the hook) does not wind round it and the ganglion's basal stretch crosses it in some views.",
+   "Pitch is not in the data: the thirds are thirds of length, and the kHz quoted are from maps made in other mice. The two published functions differ much at the apex (4.8 against 1.5 kHz).",
+   "Neurons are drawn as eight-faced solids holding a third of each cell's volume, so the ganglia look more loosely packed than they are.",
+   "The paper's full text was not read (see paper_reading)."
+  ],
+  "software": "numpy, scipy, scikit-image, fast_simplification (all preinstalled); matplotlib for the preview; render.py is a copy of pipeline/scans/lung/render.py. No package was installed."
+ }
+}

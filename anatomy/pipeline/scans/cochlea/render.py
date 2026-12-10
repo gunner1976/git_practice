@@ -1,4 +1,4 @@
-"""A small software renderer to eyeball the meshes: orthographic, z-buffer by dense surface samples, two-sided Lambert
+"""(A copy of pipeline/scans/lung/render.py.) A small software renderer to eyeball the meshes: orthographic, z-buffer by dense surface samples, two-sided Lambert
 shading with a depth cue. render(parts, colours, az, el) -> image; the camera looks along -z of the rotated model."""
 import numpy as np
 

@@ -161294,6 +161294,7 @@
   "spleenreal": "micro-spleenreal.glb",
   "nucleotide": "micro-nucleotide.glb",
   "mitosisreal": "micro-mitosisreal.glb",
-  "touch": "micro-touch.glb"
+  "touch": "micro-touch.glb",
+  "cochlea": "micro-cochlea.glb"
  }
 }
