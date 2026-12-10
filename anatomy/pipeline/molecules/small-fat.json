@@ -1,0 +1,590 @@
+{
+ "tri": {
+  "ccd": "4RF",
+  "name": "Tripalmitoylglycerol",
+  "formula": "C51 H98 O6",
+  "heavy_atoms": 57,
+  "coordinates": "experimental, from PDB entry 4ZRA",
+  "entry": "4ZRA",
+  "size_nm": [
+   2.12,
+   1.26,
+   0.58
+  ],
+  "elements": {
+   "C": 51,
+   "O": 6
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 47,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   2.12,
+   1.26,
+   0.58
+  ],
+  "box_nm": [
+   [
+    -0.79,
+    -0.69
+   ],
+   [
+    1.33,
+    0.57
+   ]
+  ]
+ },
+ "glycerol": {
+  "ccd": "GOL",
+  "name": "GLYCEROL",
+  "formula": "C3 H8 O3",
+  "heavy_atoms": 6,
+  "coordinates": "experimental, from PDB entry 1BXO",
+  "entry": "1BXO",
+  "size_nm": [
+   0.46,
+   0.22,
+   0.08
+  ],
+  "elements": {
+   "C": 3,
+   "O": 3
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 2,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.46,
+   0.22,
+   0.08
+  ],
+  "box_nm": [
+   [
+    -0.23,
+    -0.14
+   ],
+   [
+    0.23,
+    0.09
+   ]
+  ]
+ },
+ "acid": {
+  "ccd": "PLM",
+  "name": "PALMITIC ACID",
+  "formula": "C16 H32 O2",
+  "heavy_atoms": 18,
+  "coordinates": "experimental, from PDB entry 1LIE",
+  "entry": "1LIE",
+  "size_nm": [
+   1.44,
+   0.56,
+   0.22
+  ],
+  "elements": {
+   "C": 16,
+   "O": 2
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 15,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   1.44,
+   0.56,
+   0.22
+  ],
+  "box_nm": [
+   [
+    -0.62,
+    -0.24
+   ],
+   [
+    0.82,
+    0.32
+   ]
+  ]
+ },
+ "carnitine": {
+  "ccd": "OCB",
+  "name": "OCTANOYLCARNITINE",
+  "formula": "C15 H30 N O4",
+  "heavy_atoms": 20,
+  "coordinates": "experimental, from PDB entry 1XL8",
+  "entry": "1XL8",
+  "size_nm": [
+   1.33,
+   0.57,
+   0.22
+  ],
+  "elements": {
+   "C": 15,
+   "N": 1,
+   "O": 4
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 10,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   1.33,
+   0.57,
+   0.22
+  ],
+  "box_nm": [
+   [
+    -0.87,
+    -0.26
+   ],
+   [
+    0.46,
+    0.31
+   ]
+  ],
+  "handedness": "CAP is R"
+ },
+ "freecarnitine": {
+  "ccd": "152",
+  "name": "CARNITINE",
+  "formula": "C7 H16 N O3",
+  "heavy_atoms": 11,
+  "coordinates": "experimental, from PDB entry 1NDF",
+  "entry": "1NDF",
+  "size_nm": [
+   0.61,
+   0.36,
+   0.22
+  ],
+  "elements": {
+   "C": 7,
+   "N": 1,
+   "O": 3
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 3,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.61,
+   0.36,
+   0.22
+  ],
+  "box_nm": [
+   [
+    -0.33,
+    -0.14
+   ],
+   [
+    0.27,
+    0.22
+   ]
+  ],
+  "handedness": "C3 is R"
+ },
+ "acyl": {
+  "ccd": "PKZ",
+  "name": "Palmitoyl-CoA",
+  "formula": "C37 H66 N7 O17 P3 S",
+  "heavy_atoms": 65,
+  "coordinates": "experimental, from PDB entry 5DV5",
+  "entry": "5DV5",
+  "size_nm": [
+   2.39,
+   1.39,
+   0.91
+  ],
+  "elements": {
+   "C": 37,
+   "N": 7,
+   "O": 17,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 28,
+  "turned": "as small.py lays it, S1P on the right and N9A in the upper half",
+  "principal_nm": [
+   2.39,
+   1.39,
+   0.91
+  ],
+  "box_nm": [
+   [
+    -1.09,
+    -0.5
+   ],
+   [
+    1.3,
+    0.89
+   ]
+  ]
+ },
+ "butyryl": {
+  "ccd": "BCO",
+  "name": "Butyryl Coenzyme A",
+  "formula": "C25 H42 N7 O17 P3 S",
+  "heavy_atoms": 53,
+  "coordinates": "experimental, from PDB entry 4XC7",
+  "entry": "4XC7",
+  "size_nm": [
+   2.85,
+   1.04,
+   0.53
+  ],
+  "elements": {
+   "C": 25,
+   "N": 7,
+   "O": 17,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 16,
+  "turned": "as small.py lays it, S1 on the right and N1 in the upper half",
+  "principal_nm": [
+   2.85,
+   1.04,
+   0.53
+  ],
+  "box_nm": [
+   [
+    -0.99,
+    -0.5
+   ],
+   [
+    1.86,
+    0.54
+   ]
+  ]
+ },
+ "enoyl": {
+  "ccd": "A1D88",
+  "name": "S-[2-[3-[[(2R)-4-[[[(2R,3S,4R,5R)-5-(6-aminopurin-9-yl)-4-oxidanyl-3-phosphonooxy-oxolan-2-yl]methoxy-oxidanyl-phosphoryl]oxy-oxidanyl-phosphoryl]oxy-3,3-dimethyl-2-oxidanyl-butanoyl]amino]propanoylamino]ethyl] (E)-but-2-enethioate",
+  "formula": "C25 H40 N7 O17 P3 S",
+  "heavy_atoms": 53,
+  "coordinates": "experimental, from PDB entry 8ZRY",
+  "entry": "8ZRY",
+  "size_nm": [
+   2.08,
+   1.15,
+   0.42
+  ],
+  "elements": {
+   "C": 25,
+   "N": 7,
+   "O": 17,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.151,
+  "cc_single_n": 15,
+  "turned": "as small.py lays it, S06 on the left and N37 in the upper half",
+  "principal_nm": [
+   2.08,
+   1.15,
+   0.42
+  ],
+  "box_nm": [
+   [
+    -1.32,
+    -0.56
+   ],
+   [
+    0.75,
+    0.59
+   ]
+  ]
+ },
+ "hydroxy": {
+  "ccd": "3HC",
+  "name": "3-HYDROXYBUTANOYL-COENZYME A",
+  "formula": "C25 H42 N7 O18 P3 S",
+  "heavy_atoms": 54,
+  "coordinates": "experimental, from PDB entry 1F12",
+  "entry": "1F12",
+  "size_nm": [
+   2.37,
+   1.11,
+   0.68
+  ],
+  "elements": {
+   "C": 25,
+   "N": 7,
+   "O": 18,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 16,
+  "turned": "as small.py lays it, S1P on the right and N9A in the upper half",
+  "principal_nm": [
+   2.37,
+   1.11,
+   0.68
+  ],
+  "box_nm": [
+   [
+    -0.97,
+    -0.47
+   ],
+   [
+    1.41,
+    0.64
+   ]
+  ],
+  "handedness": "C3 is S"
+ },
+ "keto": {
+  "ccd": "CAA",
+  "name": "ACETOACETYL-COENZYME A",
+  "formula": "C25 H40 N7 O18 P3 S",
+  "heavy_atoms": 54,
+  "coordinates": "experimental, from PDB entry 1DUB",
+  "entry": "1DUB",
+  "size_nm": [
+   2.0,
+   1.2,
+   0.45
+  ],
+  "elements": {
+   "C": 25,
+   "N": 7,
+   "O": 18,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.151,
+  "cc_single_n": 16,
+  "turned": "as small.py lays it, S1P on the right and N9A in the upper half",
+  "principal_nm": [
+   2.0,
+   1.2,
+   0.45
+  ],
+  "box_nm": [
+   [
+    -0.7,
+    -0.58
+   ],
+   [
+    1.3,
+    0.62
+   ]
+  ]
+ },
+ "acetyl": {
+  "ccd": "ACO",
+  "name": "ACETYL COENZYME *A",
+  "formula": "C23 H38 N7 O17 P3 S",
+  "heavy_atoms": 51,
+  "coordinates": "experimental, from PDB entry 4CSC",
+  "entry": "4CSC",
+  "size_nm": [
+   1.92,
+   1.04,
+   0.66
+  ],
+  "elements": {
+   "C": 23,
+   "N": 7,
+   "O": 17,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 14,
+  "turned": "as small.py lays it, S1P on the right and N9A in the upper half",
+  "principal_nm": [
+   1.92,
+   1.04,
+   0.66
+  ],
+  "box_nm": [
+   [
+    -0.81,
+    -0.53
+   ],
+   [
+    1.11,
+    0.52
+   ]
+  ]
+ },
+ "fadh2": {
+  "ccd": "FDA",
+  "name": "DIHYDROFLAVINE-ADENINE DINUCLEOTIDE",
+  "formula": "C27 H35 N9 O15 P2",
+  "heavy_atoms": 53,
+  "coordinates": "experimental, from PDB entry 1FNC",
+  "entry": "1FNC",
+  "size_nm": [
+   1.87,
+   0.93,
+   1.17
+  ],
+  "elements": {
+   "C": 27,
+   "N": 9,
+   "O": 15,
+   "P": 2
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 15,
+  "turned": "flavin facing the viewer, N5 on the left and N9A in the upper half",
+  "principal_nm": [
+   1.92,
+   1.03,
+   0.93
+  ],
+  "box_nm": [
+   [
+    -0.91,
+    -0.44
+   ],
+   [
+    0.95,
+    0.49
+   ]
+  ]
+ },
+ "nadh": {
+  "ccd": "NAI",
+  "name": "1,4-DIHYDRONICOTINAMIDE ADENINE DINUCLEOTIDE",
+  "formula": "C21 H29 N7 O14 P2",
+  "heavy_atoms": 44,
+  "coordinates": "experimental, from PDB entry 1EK6",
+  "entry": "1EK6",
+  "size_nm": [
+   1.72,
+   0.81,
+   0.38
+  ],
+  "elements": {
+   "C": 21,
+   "N": 7,
+   "O": 14,
+   "P": 2
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 12,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   1.72,
+   0.81,
+   0.38
+  ],
+  "box_nm": [
+   [
+    -0.86,
+    -0.44
+   ],
+   [
+    0.86,
+    0.36
+   ]
+  ]
+ },
+ "ketone": {
+  "ccd": "AAE",
+  "name": "ACETOACETIC ACID",
+  "formula": "C4 H6 O3",
+  "heavy_atoms": 7,
+  "coordinates": "experimental, from PDB entry 1E3W",
+  "entry": "1E3W",
+  "size_nm": [
+   0.45,
+   0.23,
+   0.16
+  ],
+  "elements": {
+   "C": 4,
+   "O": 3
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 3,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.45,
+   0.23,
+   0.16
+  ],
+  "box_nm": [
+   [
+    -0.22,
+    -0.1
+   ],
+   [
+    0.23,
+    0.13
+   ]
+  ]
+ },
+ "hydroxybutyrate": {
+  "ccd": "3HR",
+  "name": "(3R)-3-hydroxybutanoic acid",
+  "formula": "C4 H8 O3",
+  "heavy_atoms": 7,
+  "coordinates": "experimental, from PDB entry 3VDR",
+  "entry": "3VDR",
+  "size_nm": [
+   0.43,
+   0.2,
+   0.17
+  ],
+  "elements": {
+   "C": 4,
+   "O": 3
+  },
+  "cc_single_nm": 0.151,
+  "cc_single_n": 3,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.43,
+   0.2,
+   0.17
+  ],
+  "box_nm": [
+   [
+    -0.25,
+    -0.12
+   ],
+   [
+    0.18,
+    0.08
+   ]
+  ],
+  "handedness": "C3 is R"
+ },
+ "acetone": {
+  "ccd": "ACN",
+  "name": "ACETONE",
+  "formula": "C3 H6 O",
+  "heavy_atoms": 4,
+  "coordinates": "experimental, from PDB entry 1A2Q",
+  "entry": "1A2Q",
+  "size_nm": [
+   0.26,
+   0.2,
+   0.02
+  ],
+  "elements": {
+   "C": 3,
+   "O": 1
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 2,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.26,
+   0.2,
+   0.02
+  ],
+  "box_nm": [
+   [
+    -0.13,
+    -0.07
+   ],
+   [
+    0.13,
+    0.13
+   ]
+  ]
+ }
+}
