@@ -100,7 +100,7 @@ function liverreal(scan?: Map<string, THREE.BufferGeometry>) {
 }
 
 export const scene: MicroScene = {
-  key: 'liverreal', title: 'Liver cells: a real block', view: [0.15, 0.1, 1], first: 'Hepatocyte with two nuclei (cut open)', wide: 2.6, organ: ['Liver'], study: ['digestive'], build: liverreal,
+  key: 'liverreal', title: 'Liver cells: a real block', view: [0.15, 0.1, 1], organ: ['Liver'], study: ['digestive'], build: liverreal,
   names: ["Hepatocyte with two nuclei (cut open)", "Hepatocyte with one nucleus (cut open)", "Neighbouring hepatocytes (uncut)", "Nuclei of the hepatocytes", "Mitochondria", "Endoplasmic reticulum (one window)", "Sinusoids (the blood space)", "Wall of the sinusoid and space of Disse", "Nuclei of the sinusoid cells (endothelial, Kupffer, stellate)", "Bile canaliculi"],
   of: (o) => o.tissue === 'liver',
   blurb: 'A block of real mouse liver imaged by electron microscopy: two hepatocytes cut open, one with two nuclei and one with one, their thousand mitochondria and a window of ER, the sinusoids beside them with their thin wall, and the bile canaliculi between the cells.',
