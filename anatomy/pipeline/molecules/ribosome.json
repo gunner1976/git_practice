@@ -1,0 +1,491 @@
+{
+ "licence": "CC0 1.0: \"Data files contained in the PDB archive are available under the CC0 1.0 Universal (CC0 1.0) Public Domain Dedication\" (https://www.wwpdb.org/about/usage-policies)",
+ "download": "https://files.rcsb.org/download/<ID>.cif",
+ "verified": "entry records https://data.rcsb.org/rest/v1/core/entry/<ID> (title, method, resolution, citation) and, through https://data.rcsb.org/graphql, the description, species, chains and weight of every entity; read 2026-12-10",
+ "units": "nanometres; distances are between atom centres",
+ "entries": {
+  "9SPI": {
+   "what": "human 80S ribosome with tRNAs in its A, P and E sites and a short mRNA: 18S rRNA (chain S2) and 33 proteins of the small subunit (SA-Sg; Sg is RACK1); 28S (L5), 5S (L7) and 5.8S (L8) rRNA and 42 proteins of the large subunit (LA-Lr); A-site tRNA-Ile (At, anticodon IAU), P-site tRNA-Arg (Pt, anticodon ICG), E-site tRNA (Et); mRNA (Mr)",
+   "title_on_the_record": "Cryo-EM structure of human 80S ribosome with A/P/E-site tRNA and mRNA containing uridine",
+   "species": "Homo sapiens (every one of the 83 entities; the mRNA is synthetic; the sample is recorded as from a natural source, the cell line is not recorded)",
+   "method": "cryo-EM, single particle, 2.4 A, 94,974 particles (EMD-55091); released 2026-01-21",
+   "citation": "Rozman B, Broennimann K, Rajan KS, et al. (2026) N1-Methylpseudouridine directly modulates translation dynamics. Nature 651:533-541. doi:10.1038/s41586-025-09945-5",
+   "weights_of_the_full_sequences_kDa": {
+    "28S": 1640.9,
+    "18S": 603.6,
+    "5.8S": 50.2,
+    "5S": 38.7,
+    "rRNA": 2333.3,
+    "proteins_small_subunit": 627.0,
+    "proteins_large_subunit": 828.7,
+    "proteins": 1455.7,
+    "tRNAs_and_mRNA": 75.8,
+    "rRNA_share_of_rRNA_plus_protein": 0.62,
+    "small_subunit": 1231,
+    "small_subunit_rRNA_share": 0.49,
+    "large_subunit": 2558,
+    "large_subunit_rRNA_share": 0.68,
+    "entry_total_on_the_record": 3876.76,
+    "note": "sums of the formula weights of the entities; the sequences of three proteins include the ubiquitin-like part that is cut off in the cell; five proteins of the large subunit are not in the entry"
+   },
+   "left_out": "water (9,946 molecules), magnesium, potassium and zinc ions, spermidine, putrescine and one molecule of the antibiotic hygromycin B (on 18S rRNA beside the A-site codon)",
+   "not_in_the_entry": "about a third of 28S rRNA (mostly its mobile expansion segments) and a sixth of 18S rRNA; five proteins of the large subunit (uL1, uL10 or P0, uL11, P1, P2: the two mobile stalks); most of the mRNA; the amino acids on the tRNAs and the growing chain; about a quarter of the E-site tRNA; every translation factor"
+  },
+  "7K00": {
+   "what": "Escherichia coli 70S ribosome: 16S rRNA (chain A) and 20 proteins of the small subunit (B-U); 23S (a) and 5S (b) rRNA and 29 proteins of the large subunit (c-z, 0-4); mRNA (X), A-site tRNA-Val (Y), P-site tRNA-fMet (Z), two nucleotides of an E-site tRNA (5); paromomycin",
+   "title_on_the_record": "Structure of the bacterial ribosome at 2 Angstrom resolution",
+   "species": "Escherichia coli (all 56 entities)",
+   "method": "cryo-EM, 1.98 A (EMD-22586); released 2020-09-23",
+   "citation": "Watson ZL, Ward FR, Meheust R, et al. (2020) Structure of the bacterial ribosome at 2 A resolution. eLife 9:e60482. doi:10.7554/eLife.60482",
+   "weights_of_the_full_sequences_kDa": {
+    "16S": 499.9,
+    "23S": 941.8,
+    "5S": 38.8,
+    "rRNA": 1480.5,
+    "proteins_small_subunit": 289.9,
+    "proteins_large_subunit": 370.2,
+    "proteins": 660.1,
+    "tRNAs_and_mRNA": 58.7,
+    "rRNA_share_of_rRNA_plus_protein": 0.69,
+    "small_subunit": 790,
+    "large_subunit": 1351,
+    "entry_total_on_the_record": 2209.99
+   },
+   "left_out": "its mRNA and tRNAs (not drawn), water, magnesium and zinc ions, spermidine, spermine, and the aminoglycoside antibiotic paromomycin (on 16S rRNA beside the A-site codon)",
+   "not_in_the_entry": "proteins bS1, uL1, uL10, uL11 and bL12 (four of the 33 names of the large subunit and one of the 21 of the small one in Ban et al. 2014)"
+  },
+  "1EHZ": {
+   "what": "phenylalanine tRNA of yeast, free: one chain (A) of 76 nucleotides, 14 of them modified; anticodon Gm-A-A (34-36), 3' end C-C-A (74-76)",
+   "title_on_the_record": "The crystal structure of yeast phenylalanine tRNA at 1.93 A resolution",
+   "species": "Saccharomyces cerevisiae",
+   "method": "X-ray, 1.93 A; released 2000-10-02",
+   "citation": "Shi H, Moore PB (2000) The crystal structure of yeast phenylalanine tRNA at 1.93 A resolution: a classic structure revisited. RNA 6:1091-1105. doi:10.1017/S1355838200000364",
+   "left_out": "water, magnesium and manganese ions",
+   "not_in_the_entry": "an amino acid: the tRNA is not charged"
+  }
+ },
+ "triangles": {
+  "ssu_rna": 9500,
+  "ssu_protein": 7500,
+  "lsu_rna": 15000,
+  "lsu_rna_small": 2200,
+  "lsu_protein": 10000,
+  "ptc": 500,
+  "mrna": 500,
+  "trna_a": 1700,
+  "trna_p": 1700,
+  "trna_e": 1500,
+  "anticodons": 500,
+  "cca": 700,
+  "b_small": 7000,
+  "b_large": 10000,
+  "free_trna": 5000,
+  "free_anticodon": 5440,
+  "free_cca": 4960
+ },
+ "measured_nm": {
+  "80S": {
+   "whole_x_y_z": [
+    30.6,
+    23.0,
+    25.6
+   ],
+   "greatest_distance_between_two_atoms": 31.4,
+   "small_subunit_x_y_z": [
+    14.6,
+    19.8,
+    24.2
+   ],
+   "large_subunit_x_y_z": [
+    24.4,
+    23.0,
+    24.9
+   ],
+   "boxes": {
+    "small": [
+     [
+      -15.3,
+      -11.0,
+      -12.8
+     ],
+     [
+      -0.7,
+      8.8,
+      11.4
+     ]
+    ],
+    "large": [
+     [
+      -9.1,
+      -11.5,
+      -12.1
+     ],
+     [
+      15.3,
+      11.5,
+      12.8
+     ]
+    ],
+    "tRNAs_and_mRNA": [
+     [
+      -7.6,
+      -4.0,
+      0.1
+     ],
+     [
+      2.6,
+      6.6,
+      6.0
+     ]
+    ],
+    "ptc": [
+     [
+      -0.0,
+      -2.8,
+      -0.9
+     ],
+     [
+      3.0,
+      0.5,
+      1.7
+     ]
+    ]
+   },
+   "subunit_middles_apart": 11.6,
+   "chains": {
+    "small_subunit_proteins": 33,
+    "large_subunit_proteins": 42,
+    "all": 83
+   },
+   "residues_with_coordinates": {
+    "18S": 1562,
+    "28S": 3413,
+    "5.8S": 149,
+    "5S": 119,
+    "A_tRNA": 73,
+    "P_tRNA": 72,
+    "E_tRNA": 54,
+    "mRNA": 7,
+    "small_subunit_proteins": 4609,
+    "large_subunit_proteins": 6453
+   },
+   "atoms": {
+    "rRNA": 112389,
+    "protein": 88883,
+    "tRNA": 4261,
+    "mRNA": 145,
+    "left_out_not_water": 541
+   },
+   "mass_of_the_atoms_with_coordinates_kDa_no_hydrogen": {
+    "rRNA": 1636,
+    "protein": 1170,
+    "rRNA_share": 0.58,
+    "small_subunit_rRNA_share": 0.5,
+    "large_subunit_rRNA_share": 0.63
+   },
+   "rRNA_share_of_atoms": 0.56,
+   "mRNA": {
+    "sequence_5_to_3": "CGUAUCC",
+    "P_site_codon": "CGU (2-4)",
+    "A_site_codon": "AUC (5-7)",
+    "length_end_to_end": 3.2
+   },
+   "tRNA": {
+    "anticodon_to_3_end_A": 8.5,
+    "anticodon_to_3_end_P": 8.1,
+    "ends_apart_A_P": 0.47,
+    "ends_apart_P_E": 4.8,
+    "middles_apart_A_P": 3.1,
+    "middles_apart_P_E": 3.6,
+    "anticodon_A": "I-A-U",
+    "anticodon_P": "I-C-G",
+    "E_site_tRNA_nucleotides_without_coordinates": [
+     1,
+     17,
+     18,
+     19,
+     20,
+     29,
+     30,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     47,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61
+    ],
+    "E_site_note": "the entry gives it 75 nucleotides; its anticodon (34-36) is among those without coordinates"
+   },
+   "base_pairs_codon_anticodon": {
+    "P_C2_G36_N3_N1": 0.29,
+    "P_G3_C35_N1_N3": 0.29,
+    "P_U4_I34_N3_O6": 0.36,
+    "P_U4_I34_O2_N1": 0.35,
+    "A_A5_U36_N1_N3": 0.31,
+    "A_U6_A35_N3_N1": 0.29,
+    "A_C7_I34_N3_N1": 0.31,
+    "A_C7_I34_N4_O6": 0.3
+   },
+   "peptidyl_transferase_centre": {
+    "nucleotides_of_28S_within_1nm_of_where_the_3_ends_meet": [
+     3907,
+     3909,
+     4385,
+     4396,
+     4397,
+     4398,
+     4451,
+     4452,
+     4453,
+     4519,
+     4529,
+     4530,
+     4531,
+     4548
+    ],
+    "atoms": 298,
+    "nearest_protein_atom_to_that_point": 1.37,
+    "it_belongs_to": "LI ARG110",
+    "nearest_protein_atom_to_the_P_site_3_end": 1.33,
+    "protein_atoms_within_1nm": 0,
+    "rRNA_atoms_within_1nm": 123
+   },
+   "hygromycin_B_left_out": {
+    "atoms": 36,
+    "on_chain": [
+     "S2"
+    ],
+    "from_the_A_site_codon": 1.1
+   },
+   "surface_outside_the_atom_centres": {
+    "ssu_rna": 0.48,
+    "ssu_protein": 0.47,
+    "lsu_rna": 0.49,
+    "lsu_rna_small": 0.48,
+    "lsu_protein": 0.47,
+    "ptc": 0.33,
+    "mrna": 0.29,
+    "trna_a": 0.34,
+    "trna_p": 0.34,
+    "trna_e": 0.34,
+    "anticodons": 0.28,
+    "cca": 0.28
+   }
+  },
+  "exit_tunnel": {
+   "length_from_where_the_3_ends_meet_to_where_the_wall_stops": 9.8,
+   "path_runs_on_to_open_solvent_at": 10.0,
+   "narrowest_from_path_to_atom_centre": 0.4,
+   "narrowest_at": 1.5,
+   "median_from_path_to_atom_centre": 0.64,
+   "straight_line_start_to_end": 8.2,
+   "direction_in_frame": [
+    0.59,
+    0.01,
+    -0.81
+   ],
+   "chains_within_0.8nm_of_the_path_from_to": {
+    "L5": [
+     0.8,
+     7.6
+    ],
+    "LP": [
+     2.6,
+     6.2
+    ],
+    "LC": [
+     2.6,
+     5.6
+    ],
+    "Ll": [
+     5.9,
+     7.8
+    ]
+   },
+   "chains_within_2nm_of_its_end": [
+    "L5",
+    "LY",
+    "Lh"
+   ],
+   "path_in_frame_every_tenth_point": [
+    [
+     1.8,
+     -1.1,
+     -0.3
+    ],
+    [
+     2.1,
+     -0.9,
+     -1.2
+    ],
+    [
+     2.9,
+     -0.4,
+     -1.7
+    ],
+    [
+     4.1,
+     -0.4,
+     -2.3
+    ],
+    [
+     5.2,
+     -0.6,
+     -3.1
+    ],
+    [
+     5.9,
+     -0.7,
+     -4.2
+    ],
+    [
+     6.4,
+     -0.9,
+     -5.5
+    ],
+    [
+     6.7,
+     -1.0,
+     -6.9
+    ]
+   ],
+   "profile_at_every_tenth_point_distance_along_clearance_share_of_sideways_rays_that_meet_an_atom": [
+    [
+     0.8,
+     0.54,
+     1.0
+    ],
+    [
+     1.8,
+     0.49,
+     1.0
+    ],
+    [
+     2.9,
+     0.68,
+     1.0
+    ],
+    [
+     4.2,
+     0.58,
+     1.0
+    ],
+    [
+     5.6,
+     0.52,
+     1.0
+    ],
+    [
+     7.0,
+     0.63,
+     1.0
+    ],
+    [
+     8.3,
+     0.88,
+     1.0
+    ],
+    [
+     9.7,
+     1.48,
+     0.56
+    ]
+   ]
+  },
+  "70S": {
+   "whole_x_y_z": [
+    25.6,
+    22.2,
+    22.4
+   ],
+   "greatest_distance_between_two_atoms": 27.9,
+   "small_subunit_x_y_z": [
+    12.2,
+    21.1,
+    19.2
+   ],
+   "large_subunit_x_y_z": [
+    19.1,
+    19.2,
+    22.4
+   ],
+   "chains": {
+    "small_subunit_proteins": 20,
+    "large_subunit_proteins": 29
+   },
+   "residues_with_coordinates": {
+    "16S": 1519,
+    "23S": 2753,
+    "5S": 119,
+    "mRNA": 12,
+    "A_tRNA": 74,
+    "P_tRNA": 75,
+    "E_tRNA": 2
+   },
+   "mass_of_the_atoms_with_coordinates_kDa_no_hydrogen": {
+    "rRNA": 1372,
+    "protein": 577,
+    "rRNA_share": 0.7
+   },
+   "mRNA": {
+    "sequence_5_to_3": "AAAAUGGUAUAA",
+    "P_site_codon": "AUG (16-18), the start codon, paired with the initiator tRNA-fMet (anticodon CAU)",
+    "A_site_codon": "GUA (19-21), with tRNA-Val"
+   },
+   "paromomycin_left_out": {
+    "atoms": 42,
+    "on_chain": [
+     "A"
+    ],
+    "from_the_A_site_codon": 1.5
+   },
+   "not_drawn": "its mRNA and tRNAs",
+   "surface_outside_the_atom_centres": {
+    "b_small": 0.48,
+    "b_large": 0.48
+   }
+  },
+  "free_tRNA": {
+   "x_y_z": [
+    7.3,
+    7.0,
+    3.0
+   ],
+   "residues": 76,
+   "atoms": 1652,
+   "anticodon_to_3_end": 7.2,
+   "anticodon_to_elbow": 5.6,
+   "elbow_to_3_end": 5.5,
+   "anticodon": "OMG-A-A (OMG is guanosine methylated on its ribose)",
+   "end": "C-C-A",
+   "anticodon_atoms": 68,
+   "end_atoms": 62,
+   "mass_kDa_no_hydrogen": 24.0,
+   "ball_radius": 0.17,
+   "surface_outside_the_atom_centres": 0.29,
+   "labels": {
+    "anticodon": [
+     -2.51,
+     -3.09,
+     0.13
+    ],
+    "end": [
+     2.84,
+     1.71,
+     0.88
+    ]
+   }
+  }
+ },
+ "peak_memory_MB": 463,
+ "memory_cap_MB": 3072
+}

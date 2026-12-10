@@ -1,0 +1,1086 @@
+{
+ "licence": "CC0 1.0: \"Data files contained in the PDB archive are available under the CC0 1.0 Universal (CC0 1.0) Public Domain Dedication\" (https://www.wwpdb.org/about/usage-policies, read 2026-12-10)",
+ "download": "https://files.rcsb.org/download/<ID>.cif",
+ "verified": "entry records https://data.rcsb.org/rest/v1/core/entry/<ID> (title, method, resolution, citation) and the species, host and mutations of every chain at https://data.rcsb.org/rest/v1/core/polymer_entity/<ID>/<n>, read 2026-12-10",
+ "surface": "a Gaussian of width 0.18 nm on every atom but hydrogen, cut where the density of one lone atom would have fallen to 0.45 of its peak, on a grid of 0.10 or 0.14 nm, then thinned to the number of triangles listed (common.py)",
+ "frames": "see the top of immunemol.py: every structure is moved as a rigid body, none is reshaped",
+ "entries": {
+  "1HZH": {
+   "what": "whole human antibody IgG1 b12 (kappa light chains), which neutralises HIV-1: heavy chains H and K, light chains L and M, and the sugar chain on Asn297 of each heavy chain (entities 3 and 4)",
+   "species": "Homo sapiens (all four chains; the antibody genes came from a phage library made from the bone marrow of a person with HIV; made in hamster (CHO) cells)",
+   "method": "X-ray, 2.7 A",
+   "citation": "Saphire EO, Parren PWHI, Pantophlet R, et al. (2001) Crystal structure of a neutralizing human IgG against HIV-1: a template for vaccine design. Science 293:1155. doi:10.1126/science.1061692",
+   "left_out": "nothing; residues without coordinates (see measured_nm.igg) are missing from the surfaces",
+   "drawn": true
+  },
+  "2NY7": {
+   "what": "core of the envelope protein gp120 of HIV-1 (chain G; strain HXBc2, its variable loops V1/V2 and V3 and both ends cut off, nine residues changed to pin it in the shape that binds CD4, with 13 sugar residues) held by the arm (Fab) of antibody b12 (H, L)",
+   "species": "Human immunodeficiency virus 1 (gp120, made in human cells); Homo sapiens (Fab b12, made in hamster cells)",
+   "method": "X-ray, 2.3 A",
+   "citation": "Zhou T, Xu L, Dey B, et al. (2007) Structural definition of a conserved neutralization epitope on HIV-1 gp120. Nature 445:732. doi:10.1038/nature05580",
+   "left_out": "its Fab (chains H, L: used only to set gp120 on the arm of 1HZH)",
+   "drawn": true
+  },
+  "8ES8": {
+   "what": "T cell receptor PN45545 (alpha A, beta B) with CD3 delta (D), epsilon (E, F), gamma (G) and zeta (Y, Z), whole chains, holding HLA-A*02:01 (N), beta-2 microglobulin (M) and the peptide GVYDGREHTV, residues 230-239 of MAGE-A4 (P)",
+   "species": "Homo sapiens (every chain; the receptor was raised in mice that carry human T cell receptor genes, immunised with the peptide; receptor and CD3 made in human HEK293 cells, HLA-A2 and beta-2 microglobulin in E. coli)",
+   "method": "cryo-EM, 2.65 A, in the detergent glyco-diosgenin",
+   "citation": "Saotome K, Dudgeon D, Colotti K, et al. (2023) Structural analysis of cancer-relevant TCR-CD3 and peptide-MHC complexes by cryoEM. Nat Commun 14:2401. doi:10.1038/s41467-023-37532-7",
+   "left_out": "one cholesterol hemisuccinate (from the detergent mixture)",
+   "drawn": true
+  },
+  "1AKJ": {
+   "what": "CD8 alpha-alpha, the outer domain of each chain (D, E; residues 1-120 made) on HLA-A*02:01 (A) with beta-2 microglobulin (B) and the peptide ILKEPVHGV, residues 309-317 of the reverse transcriptase of HIV-1 (C)",
+   "species": "Homo sapiens (A, B, D, E; all made in E. coli); Human immunodeficiency virus (C)",
+   "method": "X-ray, 2.65 A",
+   "citation": "Gao GF, Tormo J, Gerth UC, et al. (1997) Crystal structure of the complex between human CD8alpha(alpha) and HLA-A2. Nature 387:630. doi:10.1038/42523",
+   "left_out": "nothing",
+   "drawn": true
+  },
+  "3T0E": {
+   "what": "T cell receptor MS2-3C8 (alpha C, beta D; outer domains) on HLA-DR4 (DR alpha A; DRB1*04:01 beta B) holding FSWGAEGQRPGFG, residues 114-126 of myelin basic protein (made as the start of chain B, joined to the beta chain by a linker), with CD4, all four outer domains (E; two residues changed, Q40Y and T45W)",
+   "species": "Homo sapiens (every chain, the peptide included; receptor and HLA-DR4 made in E. coli, CD4 in insect cells)",
+   "method": "X-ray, 4.0 A",
+   "citation": "Yin Y, Wang XX, Mariuzza RA (2012) Crystal structure of a complete ternary complex of T-cell receptor, peptide-MHC, and CD4. Proc Natl Acad Sci USA 109:5405. doi:10.1073/pnas.1118801109",
+   "left_out": "the three residues of the linker that have coordinates (B 14-16)",
+   "drawn": true
+  },
+  "7PHR": {
+   "what": "T cell receptor GPa3b17 (affinity-matured) with CD3 on HLA-A*02:01 with a gp100 peptide",
+   "species": "Homo sapiens",
+   "method": "cryo-EM, 3.08 A",
+   "citation": "Susac L, Vuong MT, Thomas C, et al. (2022) Structure of a fully assembled tumor-specific T cell receptor ligated by pMHC. Cell 185:3201. doi:10.1016/j.cell.2022.07.010",
+   "drawn": false
+  },
+  "1AO7": {
+   "what": "T cell receptor A6 on HLA-A*02:01 with the Tax peptide of HTLV-1",
+   "species": "Homo sapiens; Human T-lymphotropic virus 1 (peptide)",
+   "method": "X-ray, 2.6 A",
+   "citation": "Garboczi DN, Ghosh P, Utz U, et al. (1996) Structure of the complex between human T-cell receptor, viral peptide and HLA-A2. Nature 384:134. doi:10.1038/384134a0",
+   "drawn": false
+  },
+  "1FYT": {
+   "what": "T cell receptor HA1.7 on HLA-DR1 with a peptide of influenza haemagglutinin",
+   "species": "Homo sapiens; influenza A virus (peptide)",
+   "method": "X-ray, 2.6 A",
+   "citation": "Hennecke J, Carfi A, Wiley DC (2000) Structure of a covalently stabilized complex of a human alphabeta T-cell receptor, influenza HA peptide and MHC class II molecule, HLA-DR1. EMBO J 19:5611. doi:10.1093/emboj/19.21.5611",
+   "drawn": false
+  }
+ },
+ "meshes": {
+  "igg_heavy": "1HZH chains H, K without their hypervariable loops and hinge: surface",
+  "igg_light": "1HZH chains L, M without their hypervariable loops: surface",
+  "igg_cdr": "1HZH, the six hypervariable loops (Kabat) of each arm: surface",
+  "igg_hinge": "1HZH, hinge residues EPKSCDKTHTCPPCP of H and the twelve of them seen in K: surface",
+  "igg_sugar": "1HZH, the two sugar chains: surface",
+  "igg_antigen": "2NY7 chain G with its sugars, moved as a rigid body on to an arm of 1HZH: surface",
+  "tcr_tcr": "8ES8 chains A, B with their sugars: surface",
+  "tcr_cd3": "8ES8 chains D, E, F, G, Y, Z with their sugars: surface",
+  "tcr_mhc1": "8ES8 chain N: surface",
+  "tcr_b2m": "8ES8 chain M: surface",
+  "tcr_peptide": "8ES8 chain P: a ball of 0.2 nm radius on every atom",
+  "cd8_cd8": "1AKJ chains D, E: surface",
+  "cd8_mhc1": "1AKJ chain A: surface",
+  "cd8_b2m": "1AKJ chain B: surface",
+  "cd8_peptide": "1AKJ chain C: a ball of 0.2 nm radius on every atom",
+  "cd4_cd4": "3T0E chain E: surface",
+  "cd4_tcr": "3T0E chains C, D: surface",
+  "cd4_mhc2a": "3T0E chain A: surface",
+  "cd4_mhc2b": "3T0E chain B from residue 31: surface",
+  "cd4_peptide": "3T0E chain B residues 1-13: a ball of 0.2 nm radius on every atom"
+ },
+ "triangles": {
+  "igg_heavy": 15000,
+  "igg_light": 7000,
+  "igg_cdr": 3600,
+  "igg_hinge": 900,
+  "igg_sugar": 2400,
+  "igg_antigen": 5500,
+  "tcr_tcr": 10500,
+  "tcr_cd3": 9500,
+  "tcr_mhc1": 5200,
+  "tcr_b2m": 2200,
+  "tcr_peptide": 6400,
+  "cd8_cd8": 4600,
+  "cd8_mhc1": 5200,
+  "cd8_b2m": 2200,
+  "cd8_peptide": 5600,
+  "cd4_cd4": 7200,
+  "cd4_tcr": 8200,
+  "cd4_mhc2a": 3700,
+  "cd4_mhc2b": 3700,
+  "cd4_peptide": 7920
+ },
+ "triangles_in_all": 116520,
+ "measured_nm": {
+  "igg": {
+   "size_long_wide_deep": [
+    14.9,
+    15.0,
+    6.7
+   ],
+   "size_protein_only": [
+    14.9,
+    15.0,
+    6.7
+   ],
+   "x": [
+    -7.5,
+    7.5
+   ],
+   "y": [
+    -7.5,
+    7.5
+   ],
+   "residues_with_coordinates": {
+    "H": 457,
+    "K": 444,
+    "L": 215,
+    "M": 215
+   },
+   "residues_in_the_chain_made": {
+    "heavy": 457,
+    "light": 215
+   },
+   "between_the_two_binding_sites_nm": {
+    "middles_of_the_six_loops_of_each_arm": 13.6,
+    "furthest_atoms_of_the_two_H3_loops": 17.1
+   },
+   "angle_between_the_two_arms_deg": 145.2,
+   "arm_long_wide_deep": {
+    "1": [
+     7.9,
+     5.6,
+     4.2
+    ],
+    "2": [
+     8.2,
+     5.1,
+     4.3
+    ]
+   },
+   "Fc_long_wide_deep_with_sugar": [
+    7.7,
+    6.4,
+    4.3
+   ],
+   "arm_tilt_out_of_the_picture_deg": {
+    "1": 14.4,
+    "2": 1.9
+   },
+   "hypervariable_loops_residues": {
+    "H1": 5,
+    "H2": 17,
+    "H3": 18,
+    "L1": 12,
+    "L2": 7,
+    "L3": 9
+   },
+   "hypervariable_loop_atoms_drawn": 1108,
+   "hypervariable_residues_per_arm": 68,
+   "binding_site_across_nm": {
+    "1": [
+     3.9,
+     3.3,
+     2.3
+    ],
+    "2": [
+     3.9,
+     3.3,
+     2.3
+    ]
+   },
+   "hinge_residues_with_coordinates": {
+    "H": "EPKSCDKTHTCPPCP",
+    "K": "EPKSCDKCPPCP"
+   },
+   "hinge_as_made": "EPKSCDKTHTCPPCP",
+   "hinge_long_nm": {
+    "H": 2.7,
+    "K": 2.4
+   },
+   "disulfide_bridges": {
+    "within one chain": 12,
+    "heavy to light": 2,
+    "heavy to heavy": 1
+   },
+   "disulfide_bridges_all": 15,
+   "cysteines": 32,
+   "cysteines_not_in_a_bridge_in_the_crystal": [
+    "H:242",
+    "K:242"
+   ],
+   "their_sulfur_atoms_apart_nm": 1.86,
+   "heavy_to_heavy_bridges_at": [
+    "239"
+   ],
+   "sugar_residues": {
+    "A": {
+     "NAG": 4,
+     "BMA": 1,
+     "MAN": 2,
+     "GAL": 2
+    },
+    "B": {
+     "NAG": 4,
+     "BMA": 1,
+     "MAN": 2,
+     "FUC": 1,
+     "GAL": 1
+    }
+   },
+   "sugar_atoms": 221,
+   "sugar_hangs_on": [
+    "H:ASN314 in EEQYNSTYR",
+    "K:ASN314 in EEQYNSTYR"
+   ],
+   "sugar_between_the_two_CH2_domains": "yes"
+  },
+  "antigen": {
+   "entry": "2NY7",
+   "x": [
+    -10.3,
+    -5.6
+   ],
+   "y": [
+    -3.1,
+    3.1
+   ],
+   "z": [
+    -5.0,
+    1.6
+   ],
+   "set_on_arm": "K+M",
+   "fit_rms_nm": 0.03,
+   "alpha_carbons_fitted": 235,
+   "fit_on_the_other_arm_rms_nm": 0.04,
+   "atoms_within_0.25nm_of_the_antibody_after_the_fit": 6,
+   "atoms_within_0.25nm_on_the_other_arm": 7,
+   "nearest_atom_of_the_rest_of_the_antibody_nm": 3.76,
+   "size": [
+    6.7,
+    5.8,
+    3.9
+   ],
+   "residues_with_coordinates": 290,
+   "sugar_residues": 13,
+   "in_its_own_crystal": {
+    "gp120_residues_touching_the_antibody": 23,
+    "heavy_chain_residues_touching_gp120": 15,
+    "light_chain_residues_touching_gp120": 0,
+    "heavy_chain_residues_touching_by_loop": {
+     "H1": 3,
+     "H2": 4,
+     "H3": 6,
+     "L1": 0,
+     "L2": 0,
+     "L3": 0
+    },
+    "heavy_chain_residues_touching_outside_the_loops": 2,
+    "surface_hidden_nm2": {
+     "on_gp120": 9.42,
+     "on_the_antibody": 9.68
+    }
+   }
+  },
+  "tcr": {
+   "membrane_helices_found": [
+    "Z 33-51",
+    "Y 33-51",
+    "D 102-120",
+    "F 130-148",
+    "G 118-136",
+    "E 130-148",
+    "A 232-250",
+    "B 265-283"
+   ],
+   "direction_kept": "helix axis",
+   "the_two_directions_apart_deg": 15.2,
+   "helix_middles_from_one_plane_nm": 0.3,
+   "against_OPM": {
+    "angle_deg": 1.7,
+    "mid_plane_apart_nm": 0.16,
+    "alpha_carbons_matched": 1464
+   },
+   "chains": {
+    "receptor": 8,
+    "MHC_and_peptide": 3
+   },
+   "residues_with_coordinates": {
+    "A": 257,
+    "B": 287,
+    "D": 106,
+    "E": 123,
+    "F": 124,
+    "G": 116,
+    "Y": 31,
+    "Z": 35,
+    "N": 275,
+    "M": 100,
+    "P": 10
+   },
+   "residues_in_the_chains_made": {
+    "A": 278,
+    "B": 319,
+    "D": 174,
+    "E": 211,
+    "F": 211,
+    "G": 185,
+    "Y": 173,
+    "Z": 173,
+    "N": 277,
+    "M": 100,
+    "P": 10
+   },
+   "heights_above_the_mid_plane": {
+    "receptor_alpha_beta": [
+     -2.9,
+     10.7
+    ],
+    "CD3": [
+     -2.3,
+     6.7
+    ],
+    "HLA_heavy_chain": [
+     8.5,
+     15.4
+    ],
+    "beta2_microglobulin": [
+     10.8,
+     15.8
+    ],
+    "peptide": [
+     8.9,
+     11.0
+    ]
+   },
+   "lowest_atom": -2.9,
+   "last_residue_of_the_HLA_heavy_chain": {
+    "number": 275,
+    "height_above_the_mid_plane": 14.8,
+    "above_the_face_of_the_T_cell_membrane": 12.8
+   },
+   "highest_atom_above_the_face_of_the_T_cell_membrane": 13.8,
+   "receptor_top_above_the_face": 8.7,
+   "CD3_top_above_the_face": 4.7,
+   "complex_tall_from_the_T_cell_face_to_the_last_HLA_residue": 12.8,
+   "size": [
+    10.1,
+    18.7,
+    7.8
+   ],
+   "x": [
+    -5.1,
+    5.1
+   ],
+   "z": [
+    -3.6,
+    3.6
+   ],
+   "outer_part_of_CD3_delta_touches_chains": [
+    "E",
+    "Z"
+   ],
+   "outer_part_of_CD3_gamma_touches_chains": [
+    "E",
+    "F"
+   ],
+   "zeta_residues_seen": [
+    22,
+    56
+   ],
+   "residues_below_the_inner_face": 12,
+   "holes": [
+    [
+     -1.35,
+     0.35,
+     0.6
+    ],
+    [
+     -2.09,
+     0.89,
+     0.9
+    ],
+    [
+     -0.58,
+     1.09,
+     0.65
+    ],
+    [
+     0.06,
+     0.18,
+     0.66
+    ],
+    [
+     -3.1,
+     1.11,
+     0.79
+    ],
+    [
+     -2.89,
+     -0.05,
+     0.67
+    ],
+    [
+     -1.73,
+     -0.83,
+     0.66
+    ],
+    [
+     -0.95,
+     -1.18,
+     0.79
+    ]
+   ],
+   "sugar_residues": 18,
+   "left_out": {
+    "cholesterol_hemisuccinate_atoms": 35
+   },
+   "last_residues_at": {
+    "N": [
+     3.4,
+     14.8,
+     -0.6
+    ]
+   },
+   "groove": {
+    "wall_helix_residues": [
+     37,
+     37
+    ],
+    "walls_long_nm": 4.9,
+    "between_the_walls_nm": {
+     "nearest_alpha_carbons": 0.54,
+     "between_the_two_helix_axes_at_the_middle": 1.83
+    },
+    "peptide": {
+     "sequence": "GVYDGREHTV",
+     "residues": 10,
+     "atoms": 80,
+     "end_to_end_alpha_carbons_nm": 2.3,
+     "end_to_end_atoms_nm": 2.61,
+     "along_its_backbone_nm": 3.42,
+     "stretched_out_it_would_be_nm": 3.42,
+     "middle_bulges_above_its_ends_nm": 0.77,
+     "alpha_carbons_beyond_the_ends_of_the_walls": [
+      0,
+      0
+     ],
+     "wide_and_deep_nm": [
+      0.91,
+      1.33
+     ],
+     "share_of_its_surface_hidden_by_the_MHC": 0.7,
+     "share_hidden_residue_by_residue": [
+      0.99,
+      0.96,
+      0.92,
+      0.42,
+      0.25,
+      0.2,
+      0.65,
+      0.69,
+      0.63,
+      0.98
+     ]
+    },
+    "receptor": {
+     "peptide_residues_touched": [
+      "P:ASP4",
+      "P:GLY5",
+      "P:ARG6"
+     ],
+     "peptide_residues_touched_count": 3,
+     "MHC_residues_touched": 14,
+     "MHC_residues_touched_on_each_wall": [
+      6,
+      8
+     ],
+     "receptor_residues_touching": 14,
+     "receptor_residues_touching_by_chain": {
+      "A": 8,
+      "B": 6
+     },
+     "surface_hidden_nm2": {
+      "on_MHC_and_peptide": 6.75,
+      "on_receptor": 7.26,
+      "both": 14.01,
+      "share_of_the_first_that_is_peptide": 0.29
+     },
+     "footprint_along_and_across_the_groove_nm": [
+      2.6,
+      1.8
+     ],
+     "docking_angle_deg": 45.0,
+     "middle_of_the_variable_domains_from_the_middle_of_the_groove_nm": {
+      "along": -0.33,
+      "across": -0.46,
+      "above": 2.61
+     }
+    }
+   }
+  },
+  "cd8": {
+   "fit_of_its_HLA_heavy_chain_on_that_of_8ES8": {
+    "rms_nm": 0.13,
+    "alpha_carbons": 275
+   },
+   "residues_with_coordinates": {
+    "A": 276,
+    "B": 98,
+    "C": 9,
+    "D": 114,
+    "E": 114
+   },
+   "CD8_size": [
+    5.2,
+    4.4,
+    3.7
+   ],
+   "CD8_heights_above_the_mid_plane": [
+    8.6,
+    13.9
+   ],
+   "last_residues_of_CD8": {
+    "number": 114,
+    "above_the_face_of_the_T_cell_membrane": [
+     6.8,
+     8.7
+    ]
+   },
+   "last_residue_of_the_HLA_heavy_chain_height": 14.5,
+   "highest_atom": 15.7,
+   "lowest_atom": 8.6,
+   "HLA_residues_touching_CD8": [
+    "A:GLN115",
+    "A:ASP122",
+    "A:GLU128",
+    "A:GLU198",
+    "A:THR214",
+    "A:THR225",
+    "A:GLN226",
+    "A:ASP227",
+    "A:THR228",
+    "A:GLU229",
+    "A:LEU230",
+    "A:VAL231",
+    "A:GLU232",
+    "A:LYS243",
+    "A:VAL248",
+    "A:PRO250",
+    "A:GLN262"
+   ],
+   "HLA_residues_touching_CD8_by_domain": {
+    "alpha1 (1-90)": 0,
+    "alpha2 (91-182)": 3,
+    "alpha3 (183-276)": 14
+   },
+   "beta2_microglobulin_residues_touching_CD8": 2,
+   "CD8_residues_touching_by_chain": {
+    "D": 17,
+    "E": 6
+   },
+   "peptide_atoms_within_1nm_of_CD8": 0,
+   "surface_hidden_nm2": {
+    "on_HLA_and_beta2m": 10.34,
+    "on_CD8": 9.47
+   },
+   "set_on_the_HLA_of_8ES8_its_nearest_atom_to_the_receptor_and_CD3_nm": 2.19,
+   "size": [
+    8.1,
+    7.1,
+    5.7
+   ],
+   "x": [
+    -4.0,
+    4.0
+   ],
+   "z": [
+    -2.8,
+    2.8
+   ],
+   "last_residues_at": {
+    "A": [
+     0.6,
+     14.47,
+     -2.13
+    ],
+    "D": [
+     1.73,
+     8.79,
+     -0.01
+    ],
+    "E": [
+     3.26,
+     10.73,
+     2.05
+    ]
+   },
+   "groove": {
+    "wall_helix_residues": [
+     37,
+     37
+    ],
+    "walls_long_nm": 4.9,
+    "between_the_walls_nm": {
+     "nearest_alpha_carbons": 0.5,
+     "between_the_two_helix_axes_at_the_middle": 1.82
+    },
+    "peptide": {
+     "sequence": "ILKEPVHGV",
+     "residues": 9,
+     "atoms": 70,
+     "end_to_end_alpha_carbons_nm": 2.19,
+     "end_to_end_atoms_nm": 2.57,
+     "along_its_backbone_nm": 2.94,
+     "stretched_out_it_would_be_nm": 3.04,
+     "middle_bulges_above_its_ends_nm": 0.66,
+     "alpha_carbons_beyond_the_ends_of_the_walls": [
+      0,
+      0
+     ],
+     "wide_and_deep_nm": [
+      0.88,
+      1.18
+     ],
+     "share_of_its_surface_hidden_by_the_MHC": 0.76,
+     "share_hidden_residue_by_residue": [
+      0.92,
+      0.99,
+      0.89,
+      0.35,
+      0.12,
+      0.75,
+      0.71,
+      0.61,
+      0.97
+     ]
+    }
+   },
+   "groove_frame_middle_axis_face": [
+    [
+     -2.11,
+     10.07,
+     0.08
+    ],
+    [
+     -0.54,
+     0.3,
+     0.79
+    ],
+    [
+     -0.84,
+     -0.27,
+     -0.47
+    ]
+   ]
+  },
+  "cd4": {
+   "fit_of_its_receptor_constant_domains_on_those_of_8ES8": {
+    "rms_nm": 0.12,
+    "alpha_carbons": 212
+   },
+   "residues_with_coordinates": {
+    "DR alpha (A)": 178,
+    "DR beta (B)": 179,
+    "peptide (B 1-13)": 13,
+    "linker seen, left out": 3,
+    "receptor alpha (C)": 193,
+    "receptor beta (D)": 245,
+    "CD4 (E)": 365
+   },
+   "last_residues_height_above_the_mid_plane": {
+    "DR alpha": 14.3,
+    "DR beta": 15.2,
+    "receptor alpha": 4.9,
+    "receptor beta": 3.4,
+    "CD4": 2.2
+   },
+   "CD4_last_residue_above_the_face_of_the_T_cell_membrane": 0.2,
+   "CD4_lowest_atom_above_the_face": -0.0,
+   "highest_atom": 16.0,
+   "lowest_atom": 2.0,
+   "CD4_long_nm": 13.0,
+   "CD4_size": [
+    13.0,
+    4.8,
+    3.7
+   ],
+   "CD4_tilt_from_upright_deg": 23.4,
+   "receptor_tilt_from_upright_deg": 32.1,
+   "CD4_to_the_membrane_deg": 66.6,
+   "receptor_to_the_membrane_deg": 57.9,
+   "CD4_foot_from_the_receptor_foot_nm": 10.4,
+   "CD4_nearest_atom_to_the_receptor_nm": 3.22,
+   "set_beside_the_receptor_of_8ES8_CD4_nearest_atom_to_its_CD3_nm": 1.52,
+   "DR_residues_touching_CD4": {
+    "alpha": [
+     "A:GLU88",
+     "A:THR90",
+     "A:VAL91",
+     "A:LEU92",
+     "A:PHE108",
+     "A:LYS176"
+    ],
+    "beta": [
+     "B:TYR131",
+     "B:ALA133",
+     "B:VAL171",
+     "B:VAL172",
+     "B:SER173",
+     "B:THR174",
+     "B:ILE177",
+     "B:LEU187",
+     "B:MET189",
+     "B:GLU191"
+    ]
+   },
+   "CD4_residues_touching": [
+    "E:LYS35",
+    "E:TYR40",
+    "E:SER42",
+    "E:PHE43",
+    "E:LEU44",
+    "E:TRP45",
+    "E:LYS46",
+    "E:GLY47",
+    "E:PRO48",
+    "E:ARG58",
+    "E:ARG59",
+    "E:SER60",
+    "E:ASP63"
+   ],
+   "CD4_residues_touching_are_all_in_its_first_domain": true,
+   "surface_hidden_nm2": {
+    "on_DR": 6.24,
+    "on_CD4": 6.48
+   },
+   "peptide_atoms_within_1nm_of_CD4": 0,
+   "size": [
+    13.4,
+    14.0,
+    6.3
+   ],
+   "x": [
+    -6.7,
+    6.7
+   ],
+   "z": [
+    -3.2,
+    3.2
+   ],
+   "CD4_x": [
+    -6.7,
+    -0.2
+   ],
+   "last_residues_at": {
+    "A": [
+     0.0,
+     14.33,
+     -1.02
+    ],
+    "B": [
+     -0.62,
+     15.22,
+     1.0
+    ],
+    "C": [
+     5.37,
+     4.9,
+     1.72
+    ],
+    "D": [
+     4.82,
+     3.38,
+     0.63
+    ],
+    "E": [
+     -5.31,
+     2.18,
+     0.29
+    ]
+   },
+   "groove": {
+    "wall_helix_residues": [
+     33,
+     36
+    ],
+    "walls_long_nm": 4.6,
+    "between_the_walls_nm": {
+     "nearest_alpha_carbons": 0.65,
+     "between_the_two_helix_axes_at_the_middle": 1.97
+    },
+    "peptide": {
+     "sequence": "FSWGAEGQRPGFG",
+     "residues": 13,
+     "atoms": 99,
+     "end_to_end_alpha_carbons_nm": 3.86,
+     "end_to_end_atoms_nm": 4.23,
+     "along_its_backbone_nm": 4.57,
+     "stretched_out_it_would_be_nm": 4.56,
+     "middle_bulges_above_its_ends_nm": 0.16,
+     "alpha_carbons_beyond_the_ends_of_the_walls": [
+      0,
+      0
+     ],
+     "wide_and_deep_nm": [
+      1.02,
+      1.16
+     ],
+     "share_of_its_surface_hidden_by_the_MHC": 0.62,
+     "share_hidden_residue_by_residue": [
+      0.38,
+      0.32,
+      0.95,
+      0.62,
+      0.54,
+      0.72,
+      0.5,
+      0.88,
+      0.71,
+      0.35,
+      0.96,
+      0.42,
+      0.62
+     ]
+    },
+    "receptor": {
+     "peptide_residues_touched": [
+      "B:SER2",
+      "B:GLY4",
+      "B:ALA5",
+      "B:GLU6",
+      "B:GLN8",
+      "B:ARG9",
+      "B:PRO10",
+      "B:GLY13"
+     ],
+     "peptide_residues_touched_count": 8,
+     "MHC_residues_touched": 18,
+     "MHC_residues_touched_on_each_wall": [
+      12,
+      3
+     ],
+     "receptor_residues_touching": 24,
+     "receptor_residues_touching_by_chain": {
+      "C": 9,
+      "D": 15
+     },
+     "surface_hidden_nm2": {
+      "on_MHC_and_peptide": 10.69,
+      "on_receptor": 11.17,
+      "both": 21.86,
+      "share_of_the_first_that_is_peptide": 0.27
+     },
+     "footprint_along_and_across_the_groove_nm": [
+      3.4,
+      2.7
+     ],
+     "docking_angle_deg": 37.5,
+     "middle_of_the_variable_domains_from_the_middle_of_the_groove_nm": {
+      "along": 0.09,
+      "across": 0.1,
+      "above": 2.37
+     }
+    }
+   },
+   "groove_frame_middle_axis_face": [
+    [
+     1.15,
+     9.69,
+     0.24
+    ],
+    [
+     -0.6,
+     0.79,
+     0.16
+    ],
+    [
+     -0.51,
+     -0.22,
+     -0.83
+    ]
+   ]
+  },
+  "labels": {
+   "igg_site": [
+    5.6,
+    6.4,
+    -0.0
+   ],
+   "igg_hinge": [
+    1.3,
+    0.8,
+    -0.7
+   ],
+   "tcr_peptide": [
+    0.7,
+    9.9,
+    0.8
+   ],
+   "cd8_peptide": [
+    -2.1,
+    10.1,
+    0.1
+   ],
+   "cd4_peptide": [
+    1.2,
+    9.7,
+    0.2
+   ]
+  }
+ },
+ "checks_on_entries_not_drawn": {
+  "7PHR": {
+   "membrane_helices_found": [
+    "A 225-243",
+    "B 264-282",
+    "C 96-114",
+    "D 81-99",
+    "E 108-126",
+    "Z 12-30",
+    "e 108-126",
+    "z 12-30"
+   ],
+   "direction_kept": "helix axis",
+   "the_two_directions_apart_deg": 11.9,
+   "helix_middles_from_one_plane_nm": 0.32,
+   "against_OPM": {
+    "angle_deg": 12.7,
+    "mid_plane_apart_nm": -0.05,
+    "alpha_carbons_matched": 1443
+   },
+   "last_residue_of_the_HLA_heavy_chain_above_the_face_of_the_T_cell_membrane": 12.8,
+   "receptor_top_above_the_face": 8.0,
+   "surface_hidden_nm2_ours": 21.32,
+   "surface_hidden_published_nm2": 21.54,
+   "docking_angle_deg": 43.0,
+   "peptide_residues_touched": 7,
+   "peptide": {
+    "sequence": "YLEPGPVTV",
+    "residues": 9,
+    "atoms": 69,
+    "end_to_end_alpha_carbons_nm": 2.21,
+    "end_to_end_atoms_nm": 2.59,
+    "along_its_backbone_nm": 3.04,
+    "stretched_out_it_would_be_nm": 3.04,
+    "middle_bulges_above_its_ends_nm": 0.55,
+    "alpha_carbons_beyond_the_ends_of_the_walls": [
+     0,
+     0
+    ],
+    "wide_and_deep_nm": [
+     0.82,
+     0.93
+    ],
+    "share_of_its_surface_hidden_by_the_MHC": 0.79,
+    "share_hidden_residue_by_residue": [
+     0.77,
+     0.99,
+     0.97,
+     0.45,
+     0.12,
+     0.79,
+     0.69,
+     0.73,
+     0.99
+    ]
+   }
+  },
+  "1AO7": {
+   "docking_angle_deg": 33.5,
+   "peptide_residues_touched": 7,
+   "surface_hidden_nm2": {
+    "on_MHC_and_peptide": 9.73,
+    "on_receptor": 9.84,
+    "both": 19.57,
+    "share_of_the_first_that_is_peptide": 0.35
+   },
+   "peptide": {
+    "sequence": "LLFGYPVYV",
+    "residues": 9,
+    "atoms": 77,
+    "end_to_end_alpha_carbons_nm": 2.25,
+    "end_to_end_atoms_nm": 2.56,
+    "along_its_backbone_nm": 3.06,
+    "stretched_out_it_would_be_nm": 3.04,
+    "middle_bulges_above_its_ends_nm": 0.55,
+    "alpha_carbons_beyond_the_ends_of_the_walls": [
+     0,
+     0
+    ],
+    "wide_and_deep_nm": [
+     1.16,
+     1.34
+    ],
+    "share_of_its_surface_hidden_by_the_MHC": 0.71,
+    "share_hidden_residue_by_residue": [
+     0.88,
+     0.98,
+     0.93,
+     0.24,
+     0.19,
+     0.7,
+     0.64,
+     0.51,
+     0.98
+    ]
+   },
+   "between_the_walls_nm": {
+    "nearest_alpha_carbons": 0.55,
+    "between_the_two_helix_axes_at_the_middle": 1.83
+   },
+   "walls_long_nm": 4.9
+  },
+  "1FYT": {
+   "docking_angle_deg": 47.2,
+   "peptide_residues_touched": 7,
+   "surface_hidden_nm2": {
+    "on_MHC_and_peptide": 9.81,
+    "on_receptor": 10.44,
+    "both": 20.25,
+    "share_of_the_first_that_is_peptide": 0.31
+   },
+   "peptide": {
+    "sequence": "PKYVKQNTLKLAT",
+    "residues": 13,
+    "atoms": 106,
+    "end_to_end_alpha_carbons_nm": 3.74,
+    "end_to_end_atoms_nm": 4.19,
+    "along_its_backbone_nm": 4.54,
+    "stretched_out_it_would_be_nm": 4.56,
+    "middle_bulges_above_its_ends_nm": 0.11,
+    "alpha_carbons_beyond_the_ends_of_the_walls": [
+     0,
+     0
+    ],
+    "wide_and_deep_nm": [
+     1.07,
+     1.33
+    ],
+    "share_of_its_surface_hidden_by_the_MHC": 0.64,
+    "share_hidden_residue_by_residue": [
+     0.46,
+     0.46,
+     0.96,
+     0.58,
+     0.63,
+     0.96,
+     0.35,
+     0.91,
+     0.81,
+     0.42,
+     0.96,
+     0.86,
+     0.06
+    ]
+   },
+   "between_the_walls_nm": {
+    "nearest_alpha_carbons": 0.67,
+    "between_the_two_helix_axes_at_the_middle": 1.97
+   },
+   "walls_long_nm": 4.6
+  }
+ },
+ "peak_memory_MB": 141
+}
