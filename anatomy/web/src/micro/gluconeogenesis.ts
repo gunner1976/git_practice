@@ -60,7 +60,7 @@ const spec: PathSpec = {
   elements: {
     O: { name: 'Oxygen atoms', kind: 'in hydroxyl, carboxyl and phosphate groups', color: [0.6, 0.2, 0.2],
       clue: 'The element that makes these molecules sugars and acids and lets them dissolve in water: one on nearly every carbon.',
-      description: 'A sugar has an oxygen on nearly every carbon, as hydroxyl groups, which is why it dissolves so well in water; the acids carry two on their end carbon (a carboxyl group). Each phosphate group brings four more. Hydrogens are not shown.' },
+      description: 'A sugar has an oxygen on nearly every carbon, as hydroxyl groups, which is why it dissolves so well in water; the acids carry two on their end carbon (a carboxyl group). Each phosphate group has four, one of them the oxygen that joins it to the carbon. Hydrogens are not shown.' },
     P: { name: 'Phosphorus atoms', kind: 'one at the centre of each phosphate group', color: [0.62, 0.42, 0.1],
       clue: 'The centre of each of the charged groups that trap these intermediates inside the cell. Two of the three bypass steps do nothing but cut such a group off with water.',
       description: 'Each marks a phosphate group. Phosphates keep the intermediates inside the cell. In glycolysis they are put on by kinases using ATP; in gluconeogenesis two of them are removed by phosphatases with water, giving no ATP back, which is what makes these steps run in the new direction.' },
@@ -73,7 +73,7 @@ const spec: PathSpec = {
       arrows: [[[-1.5, -4.15], [-1.05, -3.6]], [[-0.1, -4.15], [-0.6, -3.6]], [[-0.8, -0.85], [-0.8, -0.3]], [[-0.7, 0.3], [-0.25, 0.9]], [[0.9, 0.3], [0.45, 0.9]], [[1.8, -0.85], [1.25, -0.3]], [[0.1, 2.75], [0.1, 3.3]]],
       clue: 'The whole route from three-carbon acids up to free sugar, run mainly by the liver during fasting, and paid for by burning fat.',
       description: 'The making of new glucose from things that are not carbohydrate: lactate, amino acids (above all alanine) and glycerol. It happens in the liver, and in the kidney during long fasts. It is not glycolysis backwards: seven steps are shared and reversible, but the three irreversible steps of glycolysis are bypassed by four different enzymes. Glucagon, adrenaline and cortisol switch it on; insulin switches it off. Alcohol blocks it by using up NAD+, which is why drinking without eating can cause hypoglycaemia. Only the main intermediates are shown.' },
-    { id: 'bypass', name: 'The three bypasses', kind: 'four enzymes found only in this pathway', color: [0.55, 0.3, 0.3],
+    { id: 'bypass', name: 'The three bypasses', kind: 'four enzymes that glycolysis does not use', color: [0.55, 0.3, 0.3],
       arrows: [[[-0.8, -3.05], [-0.8, -2.5]], [[-0.8, -1.95], [-0.8, -1.4]], [[0.1, 1.6], [0.1, 2.15]], [[0.1, 3.95], [0.1, 4.5]]],
       clue: 'The steps that differ from glycolysis: the places where a reaction that cannot be reversed has to be gone round by other enzymes. These are where the pathway is controlled.',
       description: 'Glycolysis has three irreversible steps. Gluconeogenesis goes round each: pyruvate to phosphoenolpyruvate by pyruvate carboxylase and PEP carboxykinase (round pyruvate kinase); fructose 1,6-bisphosphate to fructose 6-phosphate by fructose 1,6-bisphosphatase (round phosphofructokinase-1); glucose 6-phosphate to glucose by glucose 6-phosphatase (round hexokinase). Because each direction has its own enzyme at these points, the cell can switch one pathway on and the other off.' },
@@ -84,8 +84,8 @@ function gluconeogenesis(scan?: Map<string, THREE.BufferGeometry>) {
   if (!scan) throw new Error('the gluconeogenesis scene needs its file of real molecules');
   const parts = pathway(scan, spec);
   const facts = [
-    `Scale: ${(N.U * 1e9 / 1e6).toFixed(0)} million times life size for each molecule. A carbon-carbon bond in them is ${N.BOND} nm; glucose is ${N.GLUCOSE.join(' by ')} nm. Read from the bottom up: the three starting materials, then pyruvate, and so to glucose at the top.`,
-    'Real, not drawn: each molecule\'s atoms are placed from coordinates measured in a crystal structure in the Protein Data Bank (through its dictionary of chemical components), so each is shown in one real shape, the one it had when bound to a protein. Hydrogens are not shown: X-rays do not see them.',
+    `Scale: ${(N.U * 1e9 / 1e6).toFixed(0)} million times life size for each molecule. A carbon-carbon single bond in them is ${N.BOND} nm; glucose is ${N.GLUCOSE.join(' by ')} nm. Read from the bottom up: the three starting materials, then pyruvate, and so to glucose at the top.`,
+    'Real, not drawn: each molecule\'s atoms are placed from coordinates measured in a crystal structure in the Protein Data Bank (through its dictionary of chemical components), so each is shown in one real shape, in most cases the one it had when bound to a protein (glucose 6-phosphate was bound to an RNA molecule, and the lactate comes from a structure of the ribosome). For alanine and glyceraldehyde 3-phosphate the dictionary gives measured coordinates without naming the entry. Hydrogens are not shown: X-rays rarely see them.',
     'A diagram: where the molecules stand and the arrows between them. In the cell they are dissolved and tumbling. Each molecule\'s part is its carbon atoms and bonds; the oxygens, phosphorus atoms and the nitrogen are parts of their own.',
     'Cost: 2 pyruvate + 4 ATP + 2 GTP + 2 NADH → 1 glucose. Glycolysis the other way yields 2 ATP and 2 NADH.',
   ];

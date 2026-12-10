@@ -49,12 +49,13 @@ def read_ccd(path):
 
 
 def molecule(work, ccd):
+    ideal = ccd.endswith(':ideal'); ccd = ccd.split(':')[0]    # <id>:ideal takes the computed coordinates (for a record whose measured set is of an altered, bound form)
     path = os.path.join(work, ccd + '.cif')
     if not os.path.exists(path): subprocess.run(['curl', '-s', '-m', '60', '-o', path, f'https://files.rcsb.org/ligands/download/{ccd}.cif'], check=True)
     info, atoms, bonds = read_ccd(path)
     heavy = [a for a in atoms if a['type_symbol'] not in ('H', 'D')]
     num = lambda a, k: [a[k + '_x'], a[k + '_y'], a[k + '_z']]
-    real = all('?' not in num(a, 'model_Cartn') for a in heavy) and info.get('pdbx_model_coordinates_missing_flag', 'N') == 'N'
+    real = not ideal and all('?' not in num(a, 'model_Cartn') for a in heavy) and info.get('pdbx_model_coordinates_missing_flag', 'N') == 'N'
     xyz = np.array([[float(v) for v in num(a, 'model_Cartn' if real else 'pdbx_model_Cartn')] if real else [float(a['pdbx_model_Cartn_x_ideal']), float(a['pdbx_model_Cartn_y_ideal']), float(a['pdbx_model_Cartn_z_ideal'])] for a in heavy]) / 10.0
     ids = [a['atom_id'] for a in heavy]; el = [a['type_symbol'].capitalize() for a in heavy]
     c = xyz.mean(0)

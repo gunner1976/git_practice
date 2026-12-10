@@ -1,21 +1,21 @@
 {
  "lactate": {
-  "ccd": "LAC",
-  "name": "LACTIC ACID",
+  "ccd": "2OP",
+  "name": "(2S)-2-HYDROXYPROPANOIC ACID",
   "formula": "C3 H6 O3",
   "heavy_atoms": 6,
-  "coordinates": "experimental, from PDB entry 1AXD",
-  "entry": "1AXD",
+  "coordinates": "experimental, from PDB entry 1VQ7",
+  "entry": "1VQ7",
   "size_nm": [
    0.3,
-   0.22,
-   0.14
+   0.23,
+   0.09
   ],
   "elements": {
    "C": 3,
    "O": 3
   },
-  "cc_single_nm": 0.148,
+  "cc_single_nm": 0.152,
   "cc_single_n": 2
  },
  "alanine": {

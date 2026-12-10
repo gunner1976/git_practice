@@ -186,11 +186,11 @@
   "name": "CARBON DIOXIDE",
   "formula": "C O2",
   "heavy_atoms": 3,
-  "coordinates": "experimental, from PDB entry 1KRC",
-  "entry": "1KRC",
+  "coordinates": "ideal (computed)",
+  "entry": "",
   "size_nm": [
-   0.22,
-   0.06,
+   0.24,
+   0.0,
    0.0
   ],
   "elements": {
