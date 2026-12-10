@@ -20,8 +20,9 @@ WHAT IS BUILT. One whole cell from each data set, laid side by side (moved and t
 the coverslip the cells lay on: scene z is the height above the coverslip. For each cell:
   * the cell surface (plasma membrane) as a closed shell SHELL_NM thick, kept only below a plane at CUT of the cell's
     height above the coverslip, so that the inside can be seen (the cut is made in the volume: flat and closed);
-  * the nucleus; the mitochondria; the Golgi apparatus; the endoplasmic reticulum (below the same plane only, since it
-    would hide everything else); and, as each data set has them, endosomes, lysosomes, lipid droplets, lytic granules;
+  * the nucleus; the mitochondria; the Golgi apparatus; the endoplasmic reticulum of the two human cells (below the same
+    plane only, since it would hide everything else); and, as each data set has them, endosomes, lysosomes, lipid
+    droplets, lytic granules;
   * for the killer T cell, the part of the cancer cell within TARGET_PAD of it and below the same plane, as a solid
     (closed flat at the plane and at the faces of the window).
 
@@ -32,10 +33,14 @@ mitochondria are meshed from the 64 nm level; the Golgi, endosomes, lysosomes an
 small ones one object at a time (only those at least SMALL_NM wide). The coarse levels lose thin structures, so every
 volume quoted is measured at 16 nm (density.py), and the endoplasmic reticulum is meshed from its 16 nm label summed
 onto the 64 nm grid, blurred by ER_SIGMA voxels and cut at the level ER_LEVEL, at which the surface encloses about the
-volume of the label (1.1 times in the two human cells, 0.8 in the mouse cell); the nuclear envelope, which the ER class
-of the two human data sets includes, is left out. Every surface is marching cubes of a lightly blurred mask, welded and
-thinned by quadric edge collapse. Nothing is modelled by hand. Unit: micrometres. Scene x = data z, y = data x,
-z = data y (a rotation, no mirroring), then each cell is turned about z and moved to its place (PLACE).
+volume of the label; the nuclear envelope, which the ER class of the two human data sets includes, is left out. The ER
+label of the mouse cell is in crumbs that give no surface at that level: it is measured but not drawn. Every surface
+is marching cubes of a lightly blurred mask, welded and thinned by quadric edge collapse. Blurring and thinning shrink
+a closed surface, so mitochondria, ER, Golgi, granules and the small organelles are afterwards pushed out along their
+normals by one distance per object (at most CAP_NM, or SMALL_CAP_NM for the small ones; the distances are in
+measurements.json) until each encloses its labelled volume again. Nothing is modelled by hand. Unit: micrometres.
+Scene x = data z, y = data x, z = data y (a rotation, no mirroring), then each cell is turned about z and moved to its
+place (PLACE). measurements.json holds every number; SOURCES.json the records, licences and doubts.
 
 Usage: python3 -I build.py <dl dir> <out dir>      (missing chunks are downloaded into <dl>/n5; see fetch.sh)
 """
@@ -51,11 +56,12 @@ CUT = 1 / 3                         # the membrane and the ER are kept below thi
 TARGET_PAD = (3000.0, 2000.0)       # how far beyond the killer T cell the cancer cell is shown: toward the cancer cell's body, and sideways (nm)
 SMALL_NM = 250.0                    # endosomes, lysosomes and droplets are drawn when the ball of equal volume is at least this wide
 ER_ZONE, ER_SIGMA, ER_LEVEL = 3, 0.8, 0.3   # ER: voxels (64 nm) round the nucleus left out as nuclear envelope; blur (voxels) and level of its surface
+SMALL_CAP_NM, CAP_NM = 60.0, 96.0   # the most a thinned surface is pushed out again to enclose its labelled volume: small organelles; the rest
 COUNT_NM = 150.0                    # ... and counted when it is at least this wide
 BUDGET = {
     'jurkat': dict(membrane=9000, nucleus=3000, mito=7000, er=7000, golgi=2500, endosomes=2500, lipid_droplets=1500),
-    'macrophage': dict(membrane=22000, nucleus=4000, mito=16000, er=20000, golgi=4500, endosomes=6000, lysosomes=8000, lipid_droplets=1200),
-    'ctl': dict(membrane=9000, nucleus=3000, mito=3500, er=3000, golgi=1500, granules=2500, target=7000),
+    'macrophage': dict(membrane=22000, nucleus=4000, mito=17500, er=20000, golgi=4500, endosomes=6000, lysosomes=9500, lipid_droplets=1200),
+    'ctl': dict(membrane=9000, nucleus=3000, mito=3500, golgi=1500, granules=2500, target=7000),
 }
 # where each cell is put: a turn about scene z (degrees) and the place of the middle of its footprint (um)
 PLACE = {'macrophage': (90.0, (-13.5, 0.0)), 'jurkat': (0.0, (15.5, 11.0)), 'ctl': (0.0, (15.5, -8.0))}
@@ -94,13 +100,21 @@ def small_objects(ids_vol, inside, res, origin, budget, name, m):
                    counted_volume_um3=float(vol[cnt].sum()), drawn_at_least_nm=SMALL_NM, drawn=int(big.sum()), drawn_volume_um3=float(vol[big].sum()),
                    equal_volume_diameter_nm_of_counted_p10_p50_p90_max=[float(x) for x in np.percentile(d[cnt], [10, 50, 90, 100])] if cnt.any() else [])
     if not big.any(): return np.zeros((0, 3), np.float32), np.zeros((0, 3), np.int64)
-    objs = ndi.find_objects(ids_vol); area = vol[big] ** (2 / 3); share = area / area.sum(); out = []
-    for i, s in zip(ids[big], share):
+    objs = ndi.find_objects(ids_vol); raw, ratio = [], []
+    for i in ids[big]:
         sl = objs[i - 1]; lo = [max(a.start - 3, 0) for a in sl]; hi = [min(a.stop + 3, n) for a, n in zip(sl, ids_vol.shape)]
         sub = tuple(slice(a, b) for a, b in zip(lo, hi)); msk = (ids_vol[sub] == i) & inside[sub]
-        v, f = P.solid(msk, res, origin + np.array(lo) * res, max(12, int(budget * s)), sigma=0.8, level=0.5)
-        if len(f): out.append((v, f))
-    v, f = M.merge(out); m[name]['triangles_before_weld'] = int(len(f))
+        p = np.argwhere(msk) * res; q = p - p.mean(0); w = np.sqrt(np.maximum(np.linalg.eigvalsh(q.T @ q / len(q)), 0)); ratio.append(w[0] / max(w[2], 1e-9))
+        v, f = M.weld(*M.surface(ndi.gaussian_filter(msk.astype(np.float32), 0.8, mode='constant'), res, origin + np.array(lo) * res), 1.0)
+        if len(f): raw.append((v, f, M.area(v, f), msk.sum() * res.prod()))
+    tot = sum(r[2] for r in raw); out, shifts = [], []
+    for v, f, a, lab_nm3 in raw:                       # thinned one at a time, triangles in proportion to area, then pushed out to the labelled volume
+        v, f = M.decimate(v, f, max(12, int(budget * a / tot)), tol=1.0)
+        if len(f) < 4: continue
+        v, d = P.inflate(v, f, lab_nm3, SMALL_CAP_NM); shifts.append(d); out.append((v, f))
+    v, f = M.merge(out)
+    m[name].update(triangles_before_weld=int(len(f)), drawn_surfaces_enclose_um3=M.signed_volume(v, f) / 1e9, pushed_out_nm_median_max=[float(np.median(shifts)), float(np.max(shifts))],
+                   shortest_to_longest_axis_of_drawn_p25_p50_p75=[float(x) for x in np.percentile(ratio, [25, 50, 75])])
     return v, f
 
 
@@ -132,11 +146,11 @@ def build_cosem(dl, ds, key, cache):
     cyto = m['cell']['cytoplasm_volume_um3']; V = m['cell']['volume_um3']
     # mitochondria
     mito = R4('mito_seg'); ids, vol = P.object_table(mito, inside, vox); keep = np.isin(mito, ids[vol >= 0.01]) & inside
-    out['mito'] = P.solid(keep, r, origin, B['mito'], sigma=0.7, per_object=True, min_tris=16)
+    im = {}; out['mito'] = P.solid(keep, r, origin, B['mito'], sigma=0.7, per_object=True, min_tris=16, label_nm3=float(keep.sum() * r.prod()), cap_nm=CAP_NM, info=im)
     vm, fm = M.surface(ndi.gaussian_filter(keep.astype(np.float32), 0.7), r, origin); am = M.area(vm, fm); vv = M.signed_volume(vm, fm)
     m['mito'] = dict(labelled_objects=int(len(ids)), objects_at_least_0p01_um3=int((vol >= 0.01).sum()), volume_um3=float(vol.sum()), share_of_cell=float(vol.sum() / V), share_of_cytoplasm=float(vol.sum() / cyto),
                      object_volume_um3_p50_p90_max=[float(x) for x in np.percentile(vol[vol >= 0.01], [50, 90, 100])], mean_width_nm_4V_over_A=float(4 * vv / am),
-                     note='objects are the ids of the automatic segmentation: touching mitochondria can share an id and one mitochondrion can be split')
+                     note='objects are the ids of the automatic segmentation: touching mitochondria can share an id and one mitochondrion can be split', mesh=im)
     log(f'  {key} mito {len(out["mito"][1])} {time.time() - t0:.0f}s')
     # endoplasmic reticulum, without the nuclear envelope (which the ER class includes), below the cut plane only
     dens = lambda c: D.density(dl, cache, ds, 'labels/' + c, 2, lo, hi, 4)          # share of each 64 nm voxel labelled at 16 nm
@@ -144,8 +158,8 @@ def build_cosem(dl, ds, key, cache):
     erd = dens('er_seg') * cell; zone = ndi.binary_dilation(nuc, iterations=ER_ZONE) | nuc
     yy = origin[1] + np.arange(cell.shape[1]) * r[1]; low = (yy < cut)[None, :, None]
     e = erd * ~zone
-    out['er'] = P.solid(e * low, r, origin, B['er'], sigma=ER_SIGMA, level=ER_LEVEL, min_area_nm2=0.6e6)
-    m['er'] = dict(label_volume_um3=float(erd.sum() * vox), label_volume_at_64nm_level_um3=float(((R4('er_seg') > 0) & cell).sum() * vox), volume_without_envelope_zone_um3=float(e.sum() * vox),
+    ie = {}; out['er'] = P.solid(e * low, r, origin, B['er'], sigma=ER_SIGMA, level=ER_LEVEL, min_area_nm2=0.6e6, label_nm3=float((e * low).sum() * r.prod()), cap_nm=CAP_NM, info=ie)
+    m['er'] = dict(mesh=ie, label_volume_um3=float(erd.sum() * vox), label_volume_at_64nm_level_um3=float(((R4('er_seg') > 0) & cell).sum() * vox), volume_without_envelope_zone_um3=float(e.sum() * vox),
                    share_of_cell=float(e.sum() * vox / V), share_of_cytoplasm=float(e.sum() * vox / cyto), label_share_of_cell_with_envelope=float(erd.sum() * vox / V),
                    share_of_it_below_the_cut=float((e * low).sum() / max(e.sum(), 1e-9)), envelope_zone_nm=float(ER_ZONE * r[0]), envelope_label_um3=v16('ne_seg'),
                    note='the ER class includes the nuclear envelope; the zone within envelope_zone_nm of the nucleus is left out of the mesh and of the shares')
@@ -156,10 +170,10 @@ def build_cosem(dl, ds, key, cache):
     R3 = lambda c: n5.read(dl, ds, 'labels/' + c, 's3', lo3, hi3)
     g = R3('golgi_seg'); in3 = up2(inside, g.shape); g = (g > 0) & in3
     p = np.argwhere(g); a, b = np.maximum(p.min(0) - 4, 0), p.max(0) + 5; sub = tuple(slice(x, y) for x, y in zip(a, b))
-    out['golgi'] = P.solid(g[sub], r3, o3 + a * r3, B['golgi'], sigma=1.0, level=0.45, min_area_nm2=0.15e6)
+    ig = {}; out['golgi'] = P.solid(g[sub], r3, o3 + a * r3, B['golgi'], sigma=1.0, level=0.45, min_area_nm2=0.15e6, label_nm3=float(g.sum() * r3.prod()), cap_nm=SMALL_CAP_NM, info=ig)
     lab, n = ndi.label(g[sub]); sz = np.sort(np.bincount(lab.ravel())[1:])[::-1] * vox3
     gv = v16('golgi_seg')
-    m['golgi'] = dict(volume_um3=gv, volume_at_32nm_level_um3=float(g.sum() * vox3), share_of_cell=gv / V, share_of_cytoplasm=gv / cyto, pieces_over_0p05_um3=[float(x) for x in sz[sz > 0.05]],
+    m['golgi'] = dict(mesh=ig, volume_um3=gv, volume_at_32nm_level_um3=float(g.sum() * vox3), share_of_cell=gv / V, share_of_cytoplasm=gv / cyto, pieces_over_0p05_um3=[float(x) for x in sz[sz > 0.05]],
                       extent_um_data_x_y_z=[float(x) for x in (np.ptp(p, 0) + 1) * r3 / 1e3])
     log(f'  {key} golgi {len(out["golgi"][1])} {time.time() - t0:.0f}s')
     for name, c in (('endosomes', 'endo_seg'), ('lysosomes', 'lyso_seg'), ('lipid_droplets', 'ld_seg')):
@@ -207,31 +221,31 @@ def build_ctl(dl, cache):
     def pieces(mask, floor):
         lab, n = ndi.label(mask); sz = np.bincount(lab.ravel())[1:] * vox; return lab, sz, np.nonzero(sz >= floor)[0] + 1
     mito = (R3('mito_seg') > 0) & cell; lab, sz, ok = pieces(mito, 0.01)
-    out['mito'] = P.solid(np.isin(lab, ok), r, origin, B['mito'], sigma=0.7, per_object=True, min_tris=16)
-    m['mito'] = dict(connected_pieces_at_least_0p01_um3=int(len(ok)), volume_um3=float(mito.sum() * vox), share_of_cell=float(mito.sum() * vox / V), share_of_cytoplasm=float(mito.sum() * vox / cyto),
+    im = {}; out['mito'] = P.solid(np.isin(lab, ok), r, origin, B['mito'], sigma=0.7, per_object=True, min_tris=16, label_nm3=float(np.isin(lab, ok).sum() * r.prod()), cap_nm=CAP_NM, info=im)
+    m['mito'] = dict(mesh=im, connected_pieces_at_least_0p01_um3=int(len(ok)), volume_um3=float(mito.sum() * vox), share_of_cell=float(mito.sum() * vox / V), share_of_cytoplasm=float(mito.sum() * vox / cyto),
                      piece_volume_um3_p50_max=[float(x) for x in np.percentile(sz[ok - 1], [50, 100])], in_cancer_cell_in_whole_block_um3=float(((A('mito_seg', 3) > 0) & (cs == cells.TARGET)).sum() * vox))
     gran = (R3('lyso_seg') > 0) & cell; lab, sz, ok = pieces(gran, 0.004)
-    out['granules'] = P.solid(np.isin(lab, ok), r, origin, B['granules'], sigma=0.7, per_object=True, min_tris=24)
+    igr = {}; out['granules'] = P.solid(np.isin(lab, ok), r, origin, B['granules'], sigma=0.7, per_object=True, min_tris=24, label_nm3=float(np.isin(lab, ok).sum() * r.prod()), cap_nm=CAP_NM, info=igr)
     d = P.eq_diam_nm(sz[ok - 1]); gc = np.array(ndi.center_of_mass(gran, lab, ok)) * r + origin
-    m['granules'] = dict(connected_pieces=int(len(ok)), volume_um3=float(gran.sum() * vox), share_of_cell=float(gran.sum() * vox / V), share_of_cytoplasm=float(gran.sum() * vox / cyto),
+    m['granules'] = dict(mesh=igr, connected_pieces=int(len(ok)), volume_um3=float(gran.sum() * vox), share_of_cell=float(gran.sum() * vox / V), share_of_cytoplasm=float(gran.sum() * vox / cyto),
                          equal_volume_diameter_nm_sorted=[float(x) for x in np.sort(d)[::-1]], distance_of_each_from_contact_centre_um=[float(x) for x in np.sort(np.linalg.norm(gc - ccen, axis=1)) / 1e3],
                          lyso_label_in_cancer_cell_um3=float(((R3('lyso_seg') > 0) & tgt).sum() * vox))
     yy = origin[1] + np.arange(cell.shape[1]) * r[1]; low = (yy < cut)[None, :, None]
     dens = lambda c: D.density(dl, cache, ds, 'labels/ariadne/' + c, 1, lo, hi, 4)   # share of each 64 nm voxel labelled at 16 nm
     v16 = lambda c: float(dens(c)[cell].sum() * vox)
     erd = dens('er_seg') * cell
-    out['er'] = P.solid(erd * low, r, origin, B['er'], sigma=ER_SIGMA, level=ER_LEVEL, min_area_nm2=0.3e6)
-    m['er'] = dict(label_volume_um3=float(erd.sum() * vox), label_volume_at_64nm_level_um3=float(((R3('er_seg') > 0) & cell).sum() * vox), share_of_cell=float(erd.sum() * vox / V), share_of_cytoplasm=float(erd.sum() * vox / cyto),
+    # not meshed: at the level used for the other cells its surface would be a few specks (0.3 um3 of the 4.4 below the cut): the label is in crumbs
+    m['er'] = dict(drawn=False, label_volume_um3=float(erd.sum() * vox), label_volume_at_64nm_level_um3=float(((R3('er_seg') > 0) & cell).sum() * vox), share_of_cell=float(erd.sum() * vox / V), share_of_cytoplasm=float(erd.sum() * vox / cyto),
                    share_of_it_below_the_cut=float((erd * low).sum() / max(erd.sum(), 1e-9)))
     for k_, c_ in (('mito', 'mito_seg'), ('granules', 'lyso_seg')):
         x = v16(c_); m[k_].update(volume_at_64nm_level_um3=m[k_]['volume_um3'], volume_um3=x, share_of_cell=x / V, share_of_cytoplasm=x / cyto)
     # Golgi at 32 nm
     r2 = n5.res(dl, ds, 'labels/ariadne/golgi_seg', 's2'); g = A('golgi_seg', 2, lo * 2, hi * 2) > 0; g &= up2(cell, g.shape); o2 = (lo * 2 + 0.5) * r2; vox2 = r2.prod() / 1e9
     p = np.argwhere(g); a2, b2 = np.maximum(p.min(0) - 4, 0), p.max(0) + 5; sub = tuple(slice(x, y) for x, y in zip(a2, b2))
-    out['golgi'] = P.solid(g[sub], r2, o2 + a2 * r2, B['golgi'], sigma=1.0, level=0.45, min_area_nm2=0.1e6)
+    ig = {}; out['golgi'] = P.solid(g[sub], r2, o2 + a2 * r2, B['golgi'], sigma=1.0, level=0.45, min_area_nm2=0.1e6, label_nm3=float(g.sum() * r2.prod()), cap_nm=SMALL_CAP_NM, info=ig)
     gcen = p.mean(0) * r2 + o2
     gv = v16('golgi_seg')
-    m['golgi'] = dict(volume_um3=gv, volume_at_32nm_level_um3=float(g.sum() * vox2), share_of_cell=gv / V, share_of_cytoplasm=gv / cyto, extent_um_data_x_y_z=[float(x) for x in (np.ptp(p, 0) + 1) * r2 / 1e3], distance_from_contact_centre_um=float(np.linalg.norm(gcen - ccen) / 1e3))
+    m['golgi'] = dict(mesh=ig, volume_um3=gv, volume_at_32nm_level_um3=float(g.sum() * vox2), share_of_cell=gv / V, share_of_cytoplasm=gv / cyto, extent_um_data_x_y_z=[float(x) for x in (np.ptp(p, 0) + 1) * r2 / 1e3], distance_from_contact_centre_um=float(np.linalg.norm(gcen - ccen) / 1e3))
     cent = (R3('cent_seg') > 0) & cell
     if cent.any():
         cc = np.argwhere(cent).mean(0) * r + origin; m['centrosome'] = dict(label_volume_um3=float(cent.sum() * vox), distance_from_contact_centre_um=float(np.linalg.norm(cc - ccen) / 1e3), drawn=False)
