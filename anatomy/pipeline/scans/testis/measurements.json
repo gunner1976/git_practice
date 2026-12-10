@@ -1,0 +1,764 @@
+{
+ "dataset": "LADAF-2021-17/testis-1/2.02um_VOI-01_bm18",
+ "voxel_um_of_the_data_set": 2.02,
+ "level_read": 1,
+ "voxel_um_read": 4.04,
+ "voxel_um_of_labels_and_meshes": 8.08,
+ "cube_lo_voxels_at_level_read": [
+  760,
+  760,
+  3776
+ ],
+ "cube_lo_voxels_of_the_data_set": [
+  1520,
+  1520,
+  7552
+ ],
+ "cube_voxels_read": 448,
+ "cube_mm": 1.81,
+ "cube_mm3": 5.929,
+ "tubule_rule": {
+  "contrast": "sqrt(G3((a - G1(a))^2)): the standard deviation of the grain finer than about 4 um, taken over a neighbourhood of 12 um (G = Gaussian blur, sigma in 4.04 um voxels)",
+  "otsu_threshold": 996.9,
+  "contrast_percentiles": {
+   "p5": 657.5,
+   "p25": 783.0,
+   "p50": 951.5,
+   "p75": 1164.0,
+   "p95": 1362.0,
+   "mean": 978.9,
+   "n": 3375000
+  }
+ },
+ "cleaning": {
+  "pieces_dropped": 421,
+  "holes_filled": 598
+ },
+ "shares_of_the_cube": {
+  "tubules": 0.441,
+  "vessels_lumen_and_rim": 0.0025,
+  "vessel_lumen": 0.0009,
+  "between_the_tubules": 0.5565,
+  "tubules_with_a_rim_of_8um_added": 0.5421
+ },
+ "values": {
+  "smoothed_value_between_tubules": {
+   "p5": 17856.0,
+   "p25": 18496.0,
+   "p50": 18928.0,
+   "p75": 19344.0,
+   "p95": 19952.0,
+   "mean": 18917.0,
+   "n": 1886317
+  },
+  "smoothed_value_in_tubules": {
+   "p5": 17456.0,
+   "p25": 18288.0,
+   "p50": 18816.0,
+   "p75": 19312.0,
+   "p95": 20000.0,
+   "mean": 18789.8,
+   "n": 1480213
+  },
+  "contrast_between_tubules": {
+   "p5": 630.0,
+   "p25": 725.5,
+   "p50": 799.5,
+   "p75": 885.0,
+   "p95": 983.5,
+   "mean": 806.6,
+   "n": 1886317
+  },
+  "contrast_in_tubules": {
+   "p5": 1020.5,
+   "p25": 1099.0,
+   "p50": 1186.0,
+   "p75": 1282.0,
+   "p95": 1428.0,
+   "mean": 1200.3,
+   "n": 1480213
+  },
+  "raw_value_in_vessel_lumen": {
+   "p5": 16556.0,
+   "p25": 17193.0,
+   "p50": 17592.0,
+   "p75": 17989.0,
+   "p95": 18553.7,
+   "mean": 17580.4,
+   "n": 10387
+  }
+ },
+ "tracks": {
+  "rule": "track.py: from a seed deep in the mask, steps of 8.08 um along the axis; at each step the piece of the mask in the plane across the direction of travel (inside a limiting disc) is the cross-section; clean = clear of the rim of that disc",
+  "count": 201,
+  "length_mm_total": 138.4,
+  "share_of_steps_clean": 0.672,
+  "share_of_the_tubule_mask_given_to_a_track": 0.773,
+  "length_um": {
+   "p5": 113.1,
+   "p25": 274.7,
+   "p50": 476.7,
+   "p75": 896.9,
+   "p95": 1882.6,
+   "mean": 688.8,
+   "n": 201
+  },
+  "longest_um": [
+   2440,
+   2505,
+   2626,
+   2683,
+   2788,
+   2804,
+   2990,
+   3143
+  ],
+  "ends": {
+   "fused with a neighbour": 126,
+   "left the cube": 126,
+   "met a track": 113,
+   "lost the mask": 37
+  },
+  "length_mm_per_mm3_tracked_only": 23.4,
+  "longest_12": [
+   {
+    "track": 13,
+    "length_um": 3291,
+    "end_to_end_um": 4,
+    "share_clean": 0.86,
+    "ends": [
+     "met a track",
+     "met a track"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 161.6,
+     "p50": 188.1,
+     "p90": 203.9,
+     "mean": 183.4,
+     "n": 333
+    },
+    "radius_of_curvature_um": {
+     "p10": 99.3,
+     "p50": 236.3,
+     "p90": 707.4,
+     "mean": 335.9,
+     "n": 907
+    },
+    "share_of_centre_line_in_block": 0.86,
+    "volume_mm3": 0.0461
+   },
+   {
+    "track": 1,
+    "length_um": 3170,
+    "end_to_end_um": 12,
+    "share_clean": 0.66,
+    "ends": [
+     "fused with a neighbour",
+     "fused with a neighbour"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 129.4,
+     "p50": 162.7,
+     "p90": 198.3,
+     "mean": 164.5,
+     "n": 244
+    },
+    "radius_of_curvature_um": {
+     "p10": 100.2,
+     "p50": 151.9,
+     "p90": 397.0,
+     "mean": 200.7,
+     "n": 894
+    },
+    "share_of_centre_line_in_block": 0.38,
+    "volume_mm3": 0.045
+   },
+   {
+    "track": 4,
+    "length_um": 2956,
+    "end_to_end_um": 793,
+    "share_clean": 0.77,
+    "ends": [
+     "met a track",
+     "met a track"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 174.9,
+     "p50": 202.2,
+     "p90": 220.2,
+     "mean": 199.2,
+     "n": 267
+    },
+    "radius_of_curvature_um": {
+     "p10": 92.4,
+     "p50": 146.2,
+     "p90": 301.6,
+     "mean": 205.6,
+     "n": 855
+    },
+    "share_of_centre_line_in_block": 0.89,
+    "volume_mm3": 0.0931
+   },
+   {
+    "track": 89,
+    "length_um": 2922,
+    "end_to_end_um": 981,
+    "share_clean": 0.83,
+    "ends": [
+     "left the cube",
+     "met a track"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 96.6,
+     "p50": 141.3,
+     "p90": 164.7,
+     "mean": 135.8,
+     "n": 288
+    },
+    "radius_of_curvature_um": {
+     "p10": 100.2,
+     "p50": 221.4,
+     "p90": 618.9,
+     "mean": 308.4,
+     "n": 789
+    },
+    "share_of_centre_line_in_block": 0.43,
+    "volume_mm3": 0.0447
+   },
+   {
+    "track": 85,
+    "length_um": 2863,
+    "end_to_end_um": 331,
+    "share_clean": 0.85,
+    "ends": [
+     "lost the mask",
+     "fused with a neighbour"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 91.5,
+     "p50": 129.3,
+     "p90": 153.4,
+     "mean": 126.0,
+     "n": 283
+    },
+    "radius_of_curvature_um": {
+     "p10": 91.6,
+     "p50": 152.9,
+     "p90": 347.0,
+     "mean": 221.4,
+     "n": 782
+    },
+    "share_of_centre_line_in_block": 0.86,
+    "volume_mm3": 0.0379
+   },
+   {
+    "track": 5,
+    "length_um": 2812,
+    "end_to_end_um": 424,
+    "share_clean": 0.64,
+    "ends": [
+     "fused with a neighbour",
+     "fused with a neighbour"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 135.6,
+     "p50": 168.7,
+     "p90": 200.0,
+     "mean": 169.1,
+     "n": 209
+    },
+    "radius_of_curvature_um": {
+     "p10": 81.9,
+     "p50": 159.1,
+     "p90": 378.6,
+     "mean": 206.8,
+     "n": 788
+    },
+    "share_of_centre_line_in_block": 0.38,
+    "volume_mm3": 0.064
+   },
+   {
+    "track": 9,
+    "length_um": 2602,
+    "end_to_end_um": 1025,
+    "share_clean": 0.84,
+    "ends": [
+     "fused with a neighbour",
+     "left the cube"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 125.9,
+     "p50": 157.9,
+     "p90": 187.3,
+     "mean": 154.4,
+     "n": 259
+    },
+    "radius_of_curvature_um": {
+     "p10": 101.3,
+     "p50": 218.4,
+     "p90": 755.9,
+     "mean": 344.6,
+     "n": 688
+    },
+    "share_of_centre_line_in_block": 0.6,
+    "volume_mm3": 0.0508
+   },
+   {
+    "track": 30,
+    "length_um": 2545,
+    "end_to_end_um": 1434,
+    "share_clean": 0.9,
+    "ends": [
+     "left the cube",
+     "met a track"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 122.2,
+     "p50": 157.8,
+     "p90": 175.3,
+     "mean": 150.0,
+     "n": 272
+    },
+    "radius_of_curvature_um": {
+     "p10": 102.0,
+     "p50": 227.4,
+     "p90": 439.6,
+     "mean": 288.2,
+     "n": 680
+    },
+    "share_of_centre_line_in_block": 0.59,
+    "volume_mm3": 0.0461
+   },
+   {
+    "track": 37,
+    "length_um": 2306,
+    "end_to_end_um": 1595,
+    "share_clean": 0.84,
+    "ends": [
+     "met a track",
+     "left the cube"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 129.3,
+     "p50": 152.0,
+     "p90": 175.8,
+     "mean": 150.2,
+     "n": 229
+    },
+    "radius_of_curvature_um": {
+     "p10": 116.1,
+     "p50": 250.7,
+     "p90": 624.9,
+     "mean": 333.4,
+     "n": 615
+    },
+    "share_of_centre_line_in_block": 0.01,
+    "volume_mm3": 0.0445
+   },
+   {
+    "track": 42,
+    "length_um": 2009,
+    "end_to_end_um": 965,
+    "share_clean": 0.8,
+    "ends": [
+     "left the cube",
+     "left the cube"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 111.2,
+     "p50": 144.9,
+     "p90": 175.0,
+     "mean": 141.1,
+     "n": 195
+    },
+    "radius_of_curvature_um": {
+     "p10": 84.1,
+     "p50": 213.0,
+     "p90": 657.1,
+     "mean": 325.0,
+     "n": 541
+    },
+    "share_of_centre_line_in_block": 0.55,
+    "volume_mm3": 0.035
+   },
+   {
+    "track": 95,
+    "length_um": 1965,
+    "end_to_end_um": 1176,
+    "share_clean": 0.84,
+    "ends": [
+     "left the cube",
+     "fused with a neighbour"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 111.2,
+     "p50": 142.9,
+     "p90": 163.3,
+     "mean": 140.2,
+     "n": 195
+    },
+    "radius_of_curvature_um": {
+     "p10": 81.5,
+     "p50": 172.6,
+     "p90": 652.3,
+     "mean": 367.4,
+     "n": 523
+    },
+    "share_of_centre_line_in_block": 0.58,
+    "volume_mm3": 0.0316
+   },
+   {
+    "track": 45,
+    "length_um": 1962,
+    "end_to_end_um": 418,
+    "share_clean": 0.64,
+    "ends": [
+     "fused with a neighbour",
+     "met a track"
+    ],
+    "diameter_of_equal_area_circle_um": {
+     "p10": 143.7,
+     "p50": 166.8,
+     "p90": 216.5,
+     "mean": 171.8,
+     "n": 146
+    },
+    "radius_of_curvature_um": {
+     "p10": 85.4,
+     "p50": 145.4,
+     "p90": 253.4,
+     "mean": 161.7,
+     "n": 560
+    },
+    "share_of_centre_line_in_block": 0.73,
+    "volume_mm3": 0.0434
+   }
+  ],
+  "closed_on_themselves": 7,
+  "at_least_1mm_long": 45
+ },
+ "tubule_cross_section": {
+  "of": "11522 clean cross-sections, one every 8.08 um along 201 tracks",
+  "area_um2": {
+   "p5": 3590.8,
+   "p25": 11539.4,
+   "p50": 16256.3,
+   "p75": 21413.9,
+   "p95": 31140.8,
+   "mean": 16764.4,
+   "n": 11522
+  },
+  "diameter_of_equal_area_circle_um": {
+   "p5": 67.6,
+   "p25": 121.2,
+   "p50": 143.9,
+   "p75": 165.1,
+   "p95": 199.1,
+   "mean": 141.0,
+   "n": 11522
+  },
+  "short_width_um": {
+   "p5": 46.6,
+   "p25": 99.0,
+   "p50": 122.0,
+   "p75": 145.3,
+   "p95": 178.9,
+   "mean": 120.0,
+   "n": 11522
+  },
+  "long_width_um": {
+   "p5": 99.9,
+   "p25": 152.0,
+   "p50": 176.5,
+   "p75": 202.3,
+   "p95": 242.2,
+   "mean": 175.4,
+   "n": 11522
+  },
+  "long_over_short": {
+   "p5": 1.1,
+   "p25": 1.3,
+   "p50": 1.5,
+   "p75": 1.7,
+   "p95": 2.3,
+   "mean": 1.6,
+   "n": 11522
+  },
+  "note_widths": "four times the standard deviation of the cross-section along its two principal directions (the axes of the ellipse with the same second moments)",
+  "note_outline": "the outline is the edge of the grainy contents (contrast threshold, blurred over 12 um): the thin wall of the tubule lies outside it",
+  "histogram_diameter": {
+   "bin_edges_um": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160,
+    180,
+    200,
+    220,
+    240,
+    260,
+    280,
+    300
+   ],
+   "share": [
+    0.0017,
+    0.0112,
+    0.0246,
+    0.0387,
+    0.0588,
+    0.1062,
+    0.2134,
+    0.2369,
+    0.1698,
+    0.0914,
+    0.0359,
+    0.0095,
+    0.0014,
+    0.0003,
+    0.0001
+   ]
+  }
+ },
+ "bending": {
+  "rule": "radius of curvature of the centre lines of the tracks at least 300 um long, smoothed over 60 um (Gaussian sigma), each 4 um of path counted once",
+  "radius_um": {
+   "p5": 59.7,
+   "p25": 112.4,
+   "p50": 177.6,
+   "p75": 305.7,
+   "p95": 795.6,
+   "mean": 282.7,
+   "n": 37757
+  },
+  "share_of_length_with_radius_under_150um": 0.409,
+  "share_of_length_with_radius_under_300um": 0.743,
+  "share_of_length_with_radius_over_1000um": 0.032,
+  "end_to_end_over_path_for_500um_stretches": {
+   "p5": 0.4,
+   "p25": 0.6,
+   "p50": 0.8,
+   "p75": 0.9,
+   "p95": 0.9,
+   "mean": 0.7,
+   "n": 317
+  },
+  "radius_over_median_tubule_radius": 2.47
+ },
+ "length": {
+  "mm_per_mm3": 25.9,
+  "rule": "the share of the volume that is tubule divided by the mean area of a clean cross-section (length = volume / cross-section)",
+  "tubule_share": 0.4336,
+  "mean_cross_section_um2": 16764,
+  "cross_check_by_thinning_mm_per_mm3": 26.6,
+  "cross_check_rule": "thinning of the mask (blurred over 16 um, holes filled), spurs under 130 um pruned, paths smoothed over 25 um, counted in the cube less a margin of 129 um; it counts the false bridges where tubules touch (405 branch points), so it is an upper figure",
+  "lower_bound_tracked_only_mm_per_mm3": 23.4
+ },
+ "whole_testis": {
+  "testis_volume_ml_from_the_literature": 18.6,
+  "source": "Condorelli, Calogero and La Vignera 2013, Int J Endocrinol 2013:145792 (PMC3780703): mean adult testis volume 18.6 +/- 4.8 cm3",
+  "metres_if_the_whole_testis_were_like_this_cube": 481,
+  "metres_if_10_percent_linear_shrinkage_is_undone": 390,
+  "note": "length for each cubic mm times the volume; shrinkage of the specimen is not recorded: if every length shrank by 10 %, the scan packs 1/0.81 times more tubule into a cubic mm than life does"
+ },
+ "followed": [
+  {
+   "track": 4,
+   "length_um": 2956,
+   "end_to_end_um": 793,
+   "share_clean": 0.77,
+   "ends": [
+    "met a track",
+    "met a track"
+   ],
+   "diameter_of_equal_area_circle_um": {
+    "p10": 174.9,
+    "p50": 202.2,
+    "p90": 220.2,
+    "mean": 199.2,
+    "n": 267
+   },
+   "radius_of_curvature_um": {
+    "p10": 92.4,
+    "p50": 146.2,
+    "p90": 301.6,
+    "mean": 205.6,
+    "n": 855
+   },
+   "share_of_centre_line_in_block": 0.89,
+   "volume_mm3": 0.0931
+  },
+  {
+   "track": 85,
+   "length_um": 2863,
+   "end_to_end_um": 331,
+   "share_clean": 0.85,
+   "ends": [
+    "lost the mask",
+    "fused with a neighbour"
+   ],
+   "diameter_of_equal_area_circle_um": {
+    "p10": 91.5,
+    "p50": 129.3,
+    "p90": 153.4,
+    "mean": 126.0,
+    "n": 283
+   },
+   "radius_of_curvature_um": {
+    "p10": 91.6,
+    "p50": 152.9,
+    "p90": 347.0,
+    "mean": 221.4,
+    "n": 782
+   },
+   "share_of_centre_line_in_block": 0.86,
+   "volume_mm3": 0.0379
+  },
+  {
+   "track": 9,
+   "length_um": 2602,
+   "end_to_end_um": 1025,
+   "share_clean": 0.84,
+   "ends": [
+    "fused with a neighbour",
+    "left the cube"
+   ],
+   "diameter_of_equal_area_circle_um": {
+    "p10": 125.9,
+    "p50": 157.9,
+    "p90": 187.3,
+    "mean": 154.4,
+    "n": 259
+   },
+   "radius_of_curvature_um": {
+    "p10": 101.3,
+    "p50": 218.4,
+    "p90": 755.9,
+    "mean": 344.6,
+    "n": 688
+   },
+   "share_of_centre_line_in_block": 0.6,
+   "volume_mm3": 0.0508
+  }
+ ],
+ "vessels": {
+  "rule": "lumen = lightly smoothed value under 18000 and grain contrast under 700, opened with a ball of 12 um radius, pieces of at least 3000 voxels of 4.04 um; a rim of 16 um is added for the wall",
+  "pieces": [
+   {
+    "voxels": 5322,
+    "lumen_volume_um3": 2807430,
+    "length_um": 510,
+    "widest_lumen_um": 58.3,
+    "lumen_equivalent_diameter_um": 83.7,
+    "in_block": true
+   },
+   {
+    "voxels": 1710,
+    "lumen_volume_um3": 902049,
+    "length_um": 340,
+    "widest_lumen_um": 58.3,
+    "lumen_equivalent_diameter_um": 58.1,
+    "in_block": true
+   },
+   {
+    "voxels": 818,
+    "lumen_volume_um3": 431507,
+    "length_um": 244,
+    "widest_lumen_um": 39.6,
+    "lumen_equivalent_diameter_um": 47.4,
+    "in_block": false
+   },
+   {
+    "voxels": 553,
+    "lumen_volume_um3": 291715,
+    "length_um": 142,
+    "widest_lumen_um": 53.6,
+    "lumen_equivalent_diameter_um": 51.1,
+    "in_block": false
+   },
+   {
+    "voxels": 481,
+    "lumen_volume_um3": 253734,
+    "length_um": 302,
+    "widest_lumen_um": 36.1,
+    "lumen_equivalent_diameter_um": 32.7,
+    "in_block": true
+   },
+   {
+    "voxels": 433,
+    "lumen_volume_um3": 228414,
+    "length_um": 191,
+    "widest_lumen_um": 39.6,
+    "lumen_equivalent_diameter_um": 39.0,
+    "in_block": false
+   },
+   {
+    "voxels": 356,
+    "lumen_volume_um3": 187795,
+    "length_um": 114,
+    "widest_lumen_um": 39.6,
+    "lumen_equivalent_diameter_um": 45.8,
+    "in_block": false
+   }
+  ]
+ },
+ "block": {
+  "lo_voxels_8um_in_cube": 32,
+  "voxels": 160,
+  "edge_um": 1292.8,
+  "volume_mm3": 2.161,
+  "kept_half": "scene Z < 0 (data x from the middle of the block)",
+  "interstitium_shown_below_scene_Y_um": -193.9,
+  "lo_voxels_of_the_data_set": [
+   1648,
+   1648,
+   7680
+  ],
+  "tubule_share": 0.4491,
+  "vessel_share": 0.003,
+  "share_of_the_cut_plane_that_is_tubule": 0.427
+ },
+ "meshes": {
+  "tubules_cut": {
+   "full": 634086,
+   "tris": 40388,
+   "area_mm2": 11.88
+  },
+  "tubules_cut_faces": {
+   "tris": 3612,
+   "area_mm2": 2.369,
+   "area_mm2_in_the_cut_plane": 0.433
+  },
+  "tubule_a": {
+   "full": 103216,
+   "tris": 13000,
+   "track": 4
+  },
+  "tubule_b": {
+   "full": 66336,
+   "tris": 13000,
+   "track": 85
+  },
+  "tubule_c": {
+   "full": 70350,
+   "tris": 13000,
+   "track": 9
+  },
+  "interstitium": {
+   "full": 299070,
+   "tris": 34000,
+   "share_of_its_region": 0.549
+  },
+  "vessels": {
+   "full": 14544,
+   "tris": 6000
+  }
+ },
+ "triangles_total": 123000,
+ "axes": "scene X = data y, scene Y = -data z, scene Z = -data x (a rotation, no mirroring); micrometres; origin at the centre of the 1.29 mm block",
+ "peak_memory_mb": 1044
+}

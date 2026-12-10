@@ -161300,6 +161300,7 @@
   "glomerulus": "micro-glomerulus.glb",
   "whitecells": "micro-whitecells.glb",
   "retinacells": "micro-retinacells.glb",
-  "marrowreal": "micro-marrowreal.glb"
+  "marrowreal": "micro-marrowreal.glb",
+  "tubules": "micro-tubules.glb"
  }
 }

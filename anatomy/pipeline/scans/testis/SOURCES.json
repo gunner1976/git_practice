@@ -71,8 +71,8 @@
    "The cut: the packed tubules and the tissue between them are meshed only where scene Z < 0 (the tissue between also only where scene Y < -194 um); the fields are set to zero elsewhere before marching cubes, so the surfaces are closed and flat at the cut plane and at the faces of the block. The flat triangles of the tubules (all corners within 10 um of a plane, then set onto it) are split off as tubules_cut_faces."
   ],
   "nodes": {
-   "tubules_cut": "the surface of the tubule mask (the grainy contents of the tubules) in the back half of the block, without the three followed tubules; 42,294 triangles",
-   "tubules_cut_faces": "the flat faces where the cut plane and the sides of the block pass through those tubules; a cut, not anatomy; 1,706 triangles",
+   "tubules_cut": "the surface of the tubule mask (the grainy contents of the tubules) in the back half of the block, without the three followed tubules; 40,388 triangles",
+   "tubules_cut_faces": "the flat faces where the cut plane and the sides of the block pass through those tubules; a cut, not anatomy; 3,612 triangles",
    "tubule_a": "track 4: 2,956 um of one tubule, 202 um across (median circle of equal area), whole as far as the 1.81 mm cube goes; 13,000 triangles",
    "tubule_b": "track 85: 2,863 um, 129 um across; 13,000 triangles",
    "tubule_c": "track 9: 2,602 um, 158 um across; 13,000 triangles",
