@@ -1,0 +1,1026 @@
+[
+ {
+  "file": "micro-neuron.glb",
+  "scene": "neuron",
+  "swc": "dl/swc/tamas/Fig1b_140312-1rm6_pyr.CNG.swc",
+  "neuromorpho_id": 107146,
+  "unit": "micrometre",
+  "orientation": "+y = from the soma to the centroid of the apical dendrite; +z = direction in which the dendrites spread least",
+  "rotation_rows_xyz": [
+   [
+    0.09504,
+    0.98467,
+    0.14628
+   ],
+   [
+    -0.93783,
+    0.03929,
+    0.34487
+   ],
+   [
+    0.33384,
+    -0.16997,
+    0.92718
+   ]
+  ],
+  "soma": {
+   "recorded_as": "one outline, given by NeuroMorpho as a centre and one radius (sphere of that radius)",
+   "diameter": 18.684
+  },
+  "tolerance_um": 0.535,
+  "triangles": {
+   "soma": 1280,
+   "apical_dendrites": 6233,
+   "basal_dendrites": 15912,
+   "axon": 33285
+  },
+  "triangles_total": 56710,
+  "triangles_if_every_point_kept": 232168,
+  "points_in_file": 22892,
+  "rings": 5755,
+  "sections": 494,
+  "untraced_links_to_soma_not_drawn": [],
+  "z_smoothed_and_soma_outlines_smoothed": false,
+  "box_dendrites_and_soma": {
+   "min": [
+    -364.3,
+    -217.7,
+    -128.2
+   ],
+   "max": [
+    644.2,
+    372.7,
+    231.5
+   ],
+   "size": [
+    1008.5,
+    590.4,
+    359.8
+   ]
+  },
+  "box_all": {
+   "min": [
+    -486.6,
+    -792.5,
+    -131.3
+   ],
+   "max": [
+    764.8,
+    387.3,
+    410.3
+   ],
+   "size": [
+    1251.3,
+    1179.8,
+    541.7
+   ]
+  },
+  "measured": {
+   "soma_recorded_as": "3 points (centre + two at one radius)",
+   "soma_diameter": 18.684,
+   "axon_length": 23944.645163914374,
+   "axon_mean_diameter": 0.28909250198017916,
+   "axon_min_diameter": 0.1,
+   "axon_max_diameter": 2.03,
+   "axon_distinct_radii": 20,
+   "basal_length": 11714.864212173254,
+   "basal_mean_diameter": 0.7009719374799293,
+   "basal_min_diameter": 0.1,
+   "basal_max_diameter": 4.65,
+   "basal_distinct_radii": 38,
+   "apical_length": 4494.8250839636985,
+   "apical_mean_diameter": 0.7389966768252141,
+   "apical_min_diameter": 0.1,
+   "apical_max_diameter": 6.69,
+   "apical_distinct_radii": 38,
+   "dendrite_length": 16209.689296136952,
+   "dendrite_mean_diameter": 0.7115159120804234,
+   "dendrite_surface": 36233.407646728876,
+   "dendrite_branch_points": 88,
+   "dendrite_tips": 95,
+   "axon_branch_points": 155,
+   "axon_tips": 156,
+   "dendrite_stems": 7,
+   "points": 22892,
+   "all_extent_xyz": [
+    1283.98,
+    1236.38,
+    274.93
+   ],
+   "dendrites_extent_xyz": [
+    615.0799999999999,
+    1004.28,
+    270.4
+   ],
+   "axon_extent_xyz": [
+    1277.58,
+    1236.38,
+    274.93
+   ],
+   "dendrite_max_path": 792.103448585909,
+   "dendrite_max_radial": 670.8506299467863
+  },
+  "extra": {
+   "dendritic_field_area_seen_from_z": 331257.0,
+   "dendritic_field_equal_area_diameter": 649.4,
+   "dendrites_z_5_50_95_percent": [
+    -42.7,
+    28.7,
+    158.2
+   ],
+   "dendrite_path_from_soma_to_furthest_tip": 792.0,
+   "dendrite_reach_straight_line_max": 671.0,
+   "dendrite_reach_straight_line_95_percent_of_points": 346.0,
+   "type3_reach_max": 671.0,
+   "type3_stems": 6,
+   "type3_tips": 69,
+   "type4_reach_max": 403.0,
+   "type4_stems": 1,
+   "type4_tips": 26,
+   "stem_diameters_median_over_first_15um": {
+    "dendrite type 4 #0": 4.17,
+    "dendrite type 3 #1": 1.94,
+    "dendrite type 3 #2": 2.13,
+    "dendrite type 3 #3": 2.03,
+    "dendrite type 3 #4": 3.25,
+    "dendrite type 3 #5": 2.03,
+    "dendrite type 3 #6": 3.68,
+    "axon #7": 1.45
+   },
+   "axon_origin": "the axon leaves the soma at the first axon point of the file",
+   "axon_origin_xyz": [
+    -2.3,
+    -7.6,
+    3.2
+   ],
+   "main_axon_path_length_to_its_far_end": 1253.0,
+   "main_axon_far_end_xyz": [
+    470.0,
+    -783.0,
+    366.0
+   ],
+   "main_axon_diameter_by_100um_of_path_median": [
+    0.68,
+    0.68,
+    0.58,
+    0.39,
+    0.39,
+    0.48,
+    0.48,
+    0.48,
+    0.29,
+    0.29,
+    0.1,
+    0.1,
+    0.19
+   ],
+   "main_axon_diameter_median": 0.39,
+   "main_axon_diameter_first_30um_median": 1.26,
+   "main_axon_side_branches": 13,
+   "main_axon_side_branches_at_path": [
+    112.0,
+    118.0,
+    128.0,
+    139.0,
+    198.0,
+    204.0,
+    267.0,
+    267.0,
+    350.0,
+    467.0,
+    692.0,
+    856.0,
+    861.0
+   ],
+   "axon_diameter_5_50_95_percent_of_points": [
+    0.1,
+    0.29,
+    0.55
+   ],
+   "axon_lowest_y": -793.0,
+   "apical_highest_y": 373.0
+  },
+  "box_axon": {
+   "min": [
+    -486.6,
+    -792.5,
+    -131.3
+   ],
+   "max": [
+    764.8,
+    387.3,
+    410.3
+   ],
+   "size": [
+    1251.3,
+    1179.8,
+    541.7
+   ]
+  },
+  "box_type3": {
+   "min": [
+    -364.3,
+    -217.7,
+    -70.3
+   ],
+   "max": [
+    644.2,
+    173.5,
+    231.5
+   ],
+   "size": [
+    1008.5,
+    391.1,
+    301.8
+   ]
+  },
+  "box_type4": {
+   "min": [
+    -254.8,
+    8.1,
+    -128.2
+   ],
+   "max": [
+    314.9,
+    372.7,
+    124.4
+   ],
+   "size": [
+    569.8,
+    364.6,
+    252.6
+   ]
+  },
+  "path_length_kept_fraction": 0.9513
+ },
+ {
+  "file": "micro-purkinje.glb",
+  "scene": "cerebellum",
+  "swc": "dl/swc/d_angelo/Human_PC.CNG.swc",
+  "neuromorpho_id": 307495,
+  "unit": "micrometre",
+  "orientation": "+y = from the soma to the centroid of the dendritic tree; +z = direction in which the tree is thinnest (the fan faces +z)",
+  "rotation_rows_xyz": [
+   [
+    0.86275,
+    -0.50556,
+    0.0088
+   ],
+   [
+    0.50497,
+    0.86058,
+    -0.06644
+   ],
+   [
+    0.02602,
+    0.06176,
+    0.99775
+   ]
+  ],
+  "soma": {
+   "recorded_as": "one outline, given by NeuroMorpho as a centre and one radius (sphere of that radius)",
+   "diameter": 29.18
+  },
+  "tolerance_um": 0.842,
+  "triangles": {
+   "soma": 1280,
+   "dendrites": 57489
+  },
+  "triangles_total": 58769,
+  "triangles_if_every_point_kept": 1164209,
+  "points_in_file": 114756,
+  "rings": 6515,
+  "sections": 1853,
+  "untraced_links_to_soma_not_drawn": [],
+  "z_smoothed_and_soma_outlines_smoothed": false,
+  "box_dendrites_and_soma": {
+   "min": [
+    -235.7,
+    -13.3,
+    -34.2
+   ],
+   "max": [
+    208.7,
+    423.0,
+    25.8
+   ],
+   "size": [
+    444.3,
+    436.3,
+    60.0
+   ]
+  },
+  "box_all": {
+   "min": [
+    -235.7,
+    -13.3,
+    -34.2
+   ],
+   "max": [
+    208.7,
+    423.0,
+    25.8
+   ],
+   "size": [
+    444.3,
+    436.3,
+    60.0
+   ]
+  },
+  "measured": {
+   "soma_recorded_as": "3 points (centre + two at one radius)",
+   "soma_diameter": 29.18,
+   "axon_length": 0.0,
+   "basal_length": 51698.06371562303,
+   "basal_mean_diameter": 0.7454655741972593,
+   "basal_min_diameter": 0.01,
+   "basal_max_diameter": 9.51,
+   "basal_distinct_radii": 469,
+   "apical_length": 0.0,
+   "dendrite_length": 51698.06371562303,
+   "dendrite_mean_diameter": 0.7454655741972593,
+   "dendrite_surface": 121074.23748190183,
+   "dendrite_branch_points": 925,
+   "dendrite_tips": 928,
+   "axon_branch_points": 0,
+   "axon_tips": 0,
+   "dendrite_stems": 3,
+   "points": 114756,
+   "all_extent_xyz": [
+    437.37,
+    446.65999999999997,
+    34.4
+   ],
+   "dendrites_extent_xyz": [
+    437.37,
+    446.65999999999997,
+    34.4
+   ],
+   "dendrite_max_path": 568.7011511731575,
+   "dendrite_max_radial": 423.36532380439473
+  },
+  "extra": {
+   "dendritic_field_area_seen_from_z": 139403.0,
+   "dendritic_field_equal_area_diameter": 421.3,
+   "dendrites_z_5_50_95_percent": [
+    -11.3,
+    -0.5,
+    12.8
+   ],
+   "dendrite_path_from_soma_to_furthest_tip": 569.0,
+   "dendrite_reach_straight_line_max": 423.0,
+   "dendrite_reach_straight_line_95_percent_of_points": 365.0,
+   "type3_reach_max": 423.0,
+   "type3_stems": 3,
+   "type3_tips": 928,
+   "stem_diameters_median_over_first_15um": {
+    "dendrite type 3 #0": 5.46,
+    "dendrite type 3 #1": 7.45,
+    "dendrite type 3 #2": 5.04
+   }
+  },
+  "box_type3": {
+   "min": [
+    -235.7,
+    -13.3,
+    -34.2
+   ],
+   "max": [
+    208.7,
+    423.0,
+    25.8
+   ],
+   "size": [
+    444.3,
+    436.3,
+    60.0
+   ]
+  },
+  "path_length_kept_fraction": 0.861
+ },
+ {
+  "file": "micro-motoneuron.glb",
+  "scene": "cord",
+  "swc": "dl/swc/alvarez/Alvarez-Control-Cell-1.CNG.swc",
+  "neuromorpho_id": 32021,
+  "unit": "micrometre",
+  "orientation": "-y = from the soma to the far end of the main axon, projected into the plane of sectioning (ventral); x = the file z (side to side; which side is medial is not recorded); +z = along the length of the cord, so the view is a cross-section",
+  "rotation_rows_xyz": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.97872,
+    -0.20521,
+    -0.0
+   ],
+   [
+    0.20521,
+    0.97872,
+    -0.0
+   ]
+  ],
+  "soma": {
+   "recorded_as": "21 outlines in successive focal planes (centre and mean radius of each)",
+   "largest_outline_diameter": 39.948,
+   "height_of_stack": 46.84,
+   "volume": 35144.01856247723,
+   "equal_volume_sphere_diameter": 40.63974108889615
+  },
+  "tolerance_um": 0.842,
+  "triangles": {
+   "soma": 1008,
+   "dendrites": 45020,
+   "axon": 10642
+  },
+  "triangles_total": 56670,
+  "triangles_if_every_point_kept": 880320,
+  "points_in_file": 84254,
+  "rings": 5320,
+  "sections": 376,
+  "untraced_links_to_soma_not_drawn": [
+   {
+    "type": 2,
+    "first_traced_point": [
+     -129.0,
+     -29.4,
+     58.8
+    ],
+    "gap_to_soma_surface": 128.2
+   }
+  ],
+  "z_smoothed_and_soma_outlines_smoothed": true,
+  "box_dendrites_and_soma": {
+   "min": [
+    -455.4,
+    -580.4,
+    -694.7
+   ],
+   "max": [
+    532.5,
+    751.7,
+    746.6
+   ],
+   "size": [
+    987.8,
+    1332.1,
+    1441.3
+   ]
+  },
+  "box_all": {
+   "min": [
+    -455.4,
+    -1051.1,
+    -694.7
+   ],
+   "max": [
+    532.5,
+    751.7,
+    746.6
+   ],
+   "size": [
+    987.8,
+    1802.8,
+    1441.3
+   ]
+  },
+  "measured": {
+   "soma_recorded_as": "21 points",
+   "soma_diameter": 39.948,
+   "axon_length": 12632.101610715896,
+   "axon_mean_diameter": 1.4653508850244719,
+   "axon_min_diameter": 0.07,
+   "axon_max_diameter": 11.12,
+   "axon_distinct_radii": 331,
+   "basal_length": 54337.626569740954,
+   "basal_mean_diameter": 1.160425770794552,
+   "basal_min_diameter": 0.07,
+   "basal_max_diameter": 13.0,
+   "basal_distinct_radii": 418,
+   "apical_length": 0.0,
+   "dendrite_length": 54337.626569740954,
+   "dendrite_mean_diameter": 1.160425770794552,
+   "dendrite_surface": 198092.44051857886,
+   "dendrite_branch_points": 128,
+   "dendrite_tips": 135,
+   "axon_branch_points": 56,
+   "axon_tips": 57,
+   "dendrite_stems": 7,
+   "points": 84254,
+   "all_extent_xyz": [
+    1881.2199999999998,
+    1451.1,
+    987.8499999999999
+   ],
+   "dendrites_extent_xyz": [
+    1454.12,
+    1451.1,
+    987.8499999999999
+   ],
+   "axon_extent_xyz": [
+    1071.31,
+    570.22,
+    394.57000000000005
+   ],
+   "dendrite_max_path": 1373.699231013647,
+   "dendrite_max_radial": 958.2968209730609
+  },
+  "extra": {
+   "dendritic_field_area_seen_from_z": 993351.0,
+   "dendritic_field_equal_area_diameter": 1124.6,
+   "dendrites_z_5_50_95_percent": [
+    -494.8,
+    58.4,
+    531.1
+   ],
+   "dendrite_path_from_soma_to_furthest_tip": 1374.0,
+   "dendrite_reach_straight_line_max": 959.0,
+   "dendrite_reach_straight_line_95_percent_of_points": 738.0,
+   "type3_reach_max": 959.0,
+   "type3_stems": 7,
+   "type3_tips": 135,
+   "stem_diameters_median_over_first_15um": {
+    "dendrite type 3 #0": 6.6,
+    "dendrite type 3 #1": 4.77,
+    "dendrite type 3 #2": 9.83,
+    "dendrite type 3 #3": 5.21,
+    "dendrite type 3 #4": 8.8,
+    "dendrite type 3 #5": 3.71,
+    "dendrite type 3 #6": 10.87,
+    "axon #7": 0.32
+   },
+   "axon_origin": "the file joins the axon tree to the soma at a point 128 um outside it (an untraced straight link, not drawn); the thick end of the axon that touches the soma is taken as where the axon really leaves it",
+   "axon_origin_xyz": [
+    8.6,
+    -8.3,
+    -19.9
+   ],
+   "main_axon_path_length_to_its_far_end": 1374.0,
+   "main_axon_far_end_xyz": [
+    -0.0,
+    -1051.0,
+    0.0
+   ],
+   "main_axon_diameter_by_100um_of_path_median": [
+    2.13,
+    2.32,
+    3.38,
+    4.03,
+    5.23,
+    5.16,
+    4.26,
+    5.46,
+    8.71,
+    7.23,
+    8.09,
+    10.86,
+    8.59,
+    8.59
+   ],
+   "main_axon_diameter_median": 5.14,
+   "main_axon_diameter_first_30um_median": 2.58,
+   "main_axon_side_branches": 3,
+   "main_axon_side_branches_at_path": [
+    186.0,
+    630.0,
+    884.0
+   ],
+   "axon_diameter_5_50_95_percent_of_points": [
+    0.35,
+    0.79,
+    1.94
+   ],
+   "axon_lowest_y": -1051.0
+  },
+  "box_axon": {
+   "min": [
+    -26.5,
+    -1051.1,
+    -404.7
+   ],
+   "max": [
+    368.1,
+    27.4,
+    202.6
+   ],
+   "size": [
+    394.6,
+    1078.5,
+    607.2
+   ]
+  },
+  "box_type3": {
+   "min": [
+    -455.4,
+    -580.4,
+    -694.7
+   ],
+   "max": [
+    532.5,
+    751.7,
+    746.6
+   ],
+   "size": [
+    987.8,
+    1332.1,
+    1441.3
+   ]
+  },
+  "path_length_kept_fraction": 0.9357
+ },
+ {
+  "file": "micro-ganglion.glb",
+  "scene": "retina",
+  "swc": "dl/swc/kantor_szarka/160107_B6_1.CNG.swc",
+  "neuromorpho_id": 110412,
+  "unit": "micrometre",
+  "orientation": "+z = normal of the flat dendritic tree, pointing from the soma to the tree (towards the outer retina); +y = the file y (direction on the retina not recorded)",
+  "rotation_rows_xyz": [
+   [
+    -0.99998,
+    0.0,
+    0.00687
+   ],
+   [
+    -0.00011,
+    0.99988,
+    -0.01578
+   ],
+   [
+    -0.00687,
+    -0.01578,
+    -0.99985
+   ]
+  ],
+  "soma": {
+   "recorded_as": "48 outlines in successive focal planes (centre and mean radius of each)",
+   "largest_outline_diameter": 37.4902,
+   "height_of_stack": 23.5,
+   "volume": 21104.324522708732,
+   "equal_volume_sphere_diameter": 34.2865887273283
+  },
+  "tolerance_um": 0.098,
+  "triangles": {
+   "soma": 2304,
+   "dendrites": 53320
+  },
+  "triangles_total": 55624,
+  "triangles_if_every_point_kept": 170342,
+  "points_in_file": 15939,
+  "rings": 5036,
+  "sections": 258,
+  "untraced_links_to_soma_not_drawn": [],
+  "z_smoothed_and_soma_outlines_smoothed": true,
+  "box_dendrites_and_soma": {
+   "min": [
+    -199.1,
+    -200.2,
+    -11.6
+   ],
+   "max": [
+    306.8,
+    369.9,
+    14.2
+   ],
+   "size": [
+    505.9,
+    570.1,
+    25.9
+   ]
+  },
+  "box_all": {
+   "min": [
+    -199.1,
+    -200.2,
+    -11.6
+   ],
+   "max": [
+    306.8,
+    369.9,
+    14.2
+   ],
+   "size": [
+    505.9,
+    570.1,
+    25.9
+   ]
+  },
+  "measured": {
+   "soma_recorded_as": "48 points",
+   "soma_diameter": 37.4902,
+   "axon_length": 0.0,
+   "basal_length": 9609.308725744298,
+   "basal_mean_diameter": 1.377554030188806,
+   "basal_min_diameter": 0.05,
+   "basal_max_diameter": 11.03,
+   "basal_distinct_radii": 486,
+   "apical_length": 0.0,
+   "dendrite_length": 9609.308725744298,
+   "dendrite_mean_diameter": 1.377554030188806,
+   "dendrite_surface": 41586.33626237527,
+   "dendrite_branch_points": 127,
+   "dendrite_tips": 131,
+   "axon_branch_points": 0,
+   "axon_tips": 0,
+   "dendrite_stems": 4,
+   "points": 15939,
+   "all_extent_xyz": [
+    505.87,
+    570.13,
+    23.5
+   ],
+   "dendrites_extent_xyz": [
+    505.87,
+    570.13,
+    23.5
+   ],
+   "dendrite_max_path": 477.81609284709515,
+   "dendrite_max_radial": 370.17200881866694
+  },
+  "extra": {
+   "dendritic_field_area_seen_from_z": 212267.0,
+   "dendritic_field_equal_area_diameter": 519.9,
+   "dendrites_z_5_50_95_percent": [
+    -2.2,
+    5.3,
+    10.1
+   ],
+   "dendrite_path_from_soma_to_furthest_tip": 478.0,
+   "dendrite_reach_straight_line_max": 370.0,
+   "dendrite_reach_straight_line_95_percent_of_points": 317.0,
+   "type3_reach_max": 370.0,
+   "type3_stems": 4,
+   "type3_tips": 131,
+   "stem_diameters_median_over_first_15um": {
+    "dendrite type 3 #0": 2.75,
+    "dendrite type 3 #1": 4.36,
+    "dendrite type 3 #2": 8.04,
+    "dendrite type 3 #3": 5.18
+   }
+  },
+  "box_type3": {
+   "min": [
+    -199.1,
+    -200.2,
+    -6.6
+   ],
+   "max": [
+    306.8,
+    369.9,
+    14.2
+   ],
+   "size": [
+    505.9,
+    570.1,
+    20.8
+   ]
+  },
+  "path_length_kept_fraction": 0.9934
+ },
+ {
+  "file": "micro-mitral.glb",
+  "scene": "olfactory",
+  "swc": "dl/swc/fukunaga/IF04208.CNG.swc",
+  "neuromorpho_id": 35112,
+  "unit": "micrometre",
+  "orientation": "+y = normal of the sheet of lateral dendrites, on the side of the primary dendrite and its tuft (towards the glomeruli, the surface of the bulb); the primary dendrite lies in the x-y plane, leaning to +x; the layer is seen edge-on from +z",
+  "rotation_rows_xyz": [
+   [
+    -0.58709,
+    -0.80949,
+    -0.00776
+   ],
+   [
+    0.03574,
+    -0.01634,
+    -0.99923
+   ],
+   [
+    0.80874,
+    -0.58691,
+    0.03852
+   ]
+  ],
+  "soma": {
+   "recorded_as": "one outline, given by NeuroMorpho as a centre and one radius (sphere of that radius)",
+   "diameter": 25.198
+  },
+  "tolerance_um": 0.02,
+  "triangles": {
+   "soma": 1280,
+   "apical_dendrites": 8111,
+   "basal_dendrites": 49456,
+   "axon": 1050
+  },
+  "triangles_total": 59897,
+  "triangles_if_every_point_kept": 59333,
+  "points_in_file": 5624,
+  "rings": 5645,
+  "sections": 92,
+  "untraced_links_to_soma_not_drawn": [],
+  "z_smoothed_and_soma_outlines_smoothed": false,
+  "box_dendrites_and_soma": {
+   "min": [
+    -731.2,
+    -353.6,
+    -551.3
+   ],
+   "max": [
+    546.0,
+    243.8,
+    726.1
+   ],
+   "size": [
+    1277.2,
+    597.3,
+    1277.5
+   ]
+  },
+  "box_all": {
+   "min": [
+    -731.2,
+    -353.6,
+    -551.3
+   ],
+   "max": [
+    546.0,
+    243.8,
+    726.1
+   ],
+   "size": [
+    1277.2,
+    597.3,
+    1277.5
+   ]
+  },
+  "measured": {
+   "soma_recorded_as": "3 points (centre + two at one radius)",
+   "soma_diameter": 25.198,
+   "axon_length": 257.9180757586041,
+   "axon_mean_diameter": 1.2198308829049875,
+   "axon_min_diameter": 0.68,
+   "axon_max_diameter": 5.22,
+   "axon_distinct_radii": 9,
+   "basal_length": 12124.94741153287,
+   "basal_mean_diameter": 1.0593287417657675,
+   "basal_min_diameter": 0.45,
+   "basal_max_diameter": 4.88,
+   "basal_distinct_radii": 33,
+   "apical_length": 1845.0826159908495,
+   "apical_mean_diameter": 1.3474275197692427,
+   "apical_min_diameter": 0.34,
+   "apical_max_diameter": 6.69,
+   "apical_distinct_radii": 33,
+   "dendrite_length": 13970.03002752372,
+   "dendrite_mean_diameter": 1.0973792002068108,
+   "dendrite_surface": 48161.93603744182,
+   "dendrite_branch_points": 43,
+   "dendrite_tips": 48,
+   "axon_branch_points": 0,
+   "axon_tips": 1,
+   "dendrite_stems": 5,
+   "points": 5624,
+   "all_extent_xyz": [
+    1108.68,
+    1398.9899999999998,
+    598.94
+   ],
+   "dendrites_extent_xyz": [
+    1108.68,
+    1398.9899999999998,
+    598.94
+   ],
+   "axon_extent_xyz": [
+    131.88,
+    23.18,
+    155.38
+   ],
+   "dendrite_max_path": 1113.5796155850826,
+   "dendrite_max_radial": 841.0308914659437
+  },
+  "extra": {
+   "dendritic_field_area_seen_from_z": 515952.0,
+   "dendritic_field_equal_area_diameter": 810.5,
+   "dendrites_z_5_50_95_percent": [
+    -440.7,
+    -70.2,
+    451.6
+   ],
+   "dendrite_path_from_soma_to_furthest_tip": 1114.0,
+   "dendrite_reach_straight_line_max": 841.0,
+   "dendrite_reach_straight_line_95_percent_of_points": 678.0,
+   "type3_reach_max": 841.0,
+   "type3_stems": 4,
+   "type3_tips": 22,
+   "type4_reach_max": 477.0,
+   "type4_stems": 1,
+   "type4_tips": 26,
+   "stem_diameters_median_over_first_15um": {
+    "dendrite type 3 #0": 3.29,
+    "dendrite type 3 #1": 4.88,
+    "dendrite type 3 #2": 4.2,
+    "dendrite type 3 #3": 2.04,
+    "axon #4": 2.15,
+    "dendrite type 4 #5": 6.18
+   },
+   "axon_origin": "the axon leaves the soma at the first axon point of the file",
+   "axon_origin_xyz": [
+    -5.6,
+    -13.8,
+    2.2
+   ],
+   "main_axon_path_length_to_its_far_end": 243.0,
+   "main_axon_far_end_xyz": [
+    84.0,
+    -173.0,
+    -85.0
+   ],
+   "main_axon_diameter_by_100um_of_path_median": [
+    0.68,
+    0.91,
+    0.91
+   ],
+   "main_axon_diameter_median": 0.91,
+   "main_axon_diameter_first_30um_median": 1.53,
+   "main_axon_side_branches": 0,
+   "main_axon_side_branches_at_path": [],
+   "axon_diameter_5_50_95_percent_of_points": [
+    0.68,
+    0.91,
+    1.58
+   ],
+   "axon_lowest_y": -173.0,
+   "apical_highest_y": 244.0,
+   "apical_tuft_estimate": {
+    "how": "apical points within 75 um of the median position of the apical tips",
+    "centre": [
+     51.0,
+     224.0,
+     61.0
+    ],
+    "tips": 24,
+    "of_all_apical_tips": 26,
+    "size_xyz": [
+     86.0,
+     91.0,
+     64.0
+    ],
+    "length_in_it": 879.0
+   }
+  },
+  "box_axon": {
+   "min": [
+    -7.3,
+    -173.3,
+    -84.5
+   ],
+   "max": [
+    84.0,
+    -13.8,
+    8.0
+   ],
+   "size": [
+    91.3,
+    159.5,
+    92.6
+   ]
+  },
+  "box_type3": {
+   "min": [
+    -731.2,
+    -353.6,
+    -551.3
+   ],
+   "max": [
+    546.0,
+    116.9,
+    726.1
+   ],
+   "size": [
+    1277.2,
+    470.5,
+    1277.5
+   ]
+  },
+  "box_type4": {
+   "min": [
+    0.8,
+    -133.8,
+    -215.7
+   ],
+   "max": [
+    424.2,
+    243.8,
+    93.1
+   ],
+   "size": [
+    423.4,
+    377.5,
+    308.8
+   ]
+  },
+  "path_length_kept_fraction": 1.0
+ }
+]
