@@ -161271,6 +161271,15 @@
   "membrane": "micro-membrane.glb",
   "filaments": "micro-filaments.glb",
   "gluconeogenesis": "micro-gluconeogenesis.glb",
-  "lymphnode": "micro-lymphnode.glb"
+  "lymphnode": "micro-lymphnode.glb",
+  "neurons": "micro-neurons.glb",
+  "embryo8": "micro-embryo8.glb",
+  "glycogen": "micro-glycogen.glb",
+  "pentose": "micro-pentose.glb",
+  "lipogenesis": "micro-lipogenesis.glb",
+  "cholesterol": "micro-cholesterol.glb",
+  "aminoacids": "micro-aminoacids.glb",
+  "nucleotidesynthesis": "micro-nucleotidesynthesis.glb",
+  "mouseembryo": "micro-mouseembryo.glb"
  }
 }
