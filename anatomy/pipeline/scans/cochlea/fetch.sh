@@ -3,10 +3,10 @@
 # Source: CochleaNet, BioImage Archive study S-BIAD4285 (https://doi.org/10.6019/S-BIAD4285), licence "CC BY 4.0"
 # (the record's own License field). Only the two label volumes of the mouse cochlea M_02R are fetched; the image
 # volumes (M_PV, M_Vglut3, M_CTBP2: 43 to 63 GB each) and the gerbil files are not needed.
-# The EBI server often cuts long transfers through a proxy: each file is retried and resumed (-C -).
+# The EBI server often cuts long transfers through a proxy: each file is retried and resumed (-C -) as <name>.part.
 set -e
 W="${1:-.}"; mkdir -p "$W/dl/record" "$W/dl/paper"
-get() { for i in 1 2 3 4 5 6 7 8; do curl -sS --fail -m 1500 -C - -o "$2" "$1" && return 0; sleep 6; done; echo "FAILED $1" >&2; return 1; }
+get() { [ -s "$2" ] && return 0; for i in 1 2 3 4 5 6 7 8; do curl -sS --fail -m 1500 -C - -o "$2.part" "$1" && mv "$2.part" "$2" && return 0; sleep 6; done; echo "FAILED $1" >&2; return 1; }
 
 # the record: licence, species, age, staining, clearing, voxel size, how the labels were made; and its table of files
 get https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD4285      "$W/dl/record/study.json"

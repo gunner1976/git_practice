@@ -41,6 +41,41 @@ WHAT IS DONE (nothing is modelled by hand)
   7. One rotation and one shift for everything (no mirroring, no scaling): the axis becomes Y with the apex up, the
      view is turned about it by a chosen angle, and the middle of the bounding box goes to the origin. Micrometres.
 
+NODES of micro-cochlea.glb (micrometres; Y = the fitted axis of the spiral, apex up; origin = middle of the bounding box)
+  ihc_base         213 inner hair cells, the basal third of the row's length     real shapes, 60 triangles each   12,780
+  ihc_middle       222 inner hair cells, the middle third                        real shapes, 60 triangles each   13,320
+  ihc_apex         200 inner hair cells, the apical third                        real shapes, 60 triangles each   12,000
+  spiral_ganglion  11,820 nerve cell bodies of the largest SGN group             eight-faced solids                94,560
+  ganglion_other   1,869 larger cell bodies of the second SGN group              eight-faced solids                14,952
+                                                                                                          total   147,612
+
+MEASURED (measurements.json has all of it)
+  Inner hair cells: 682 labels, 649 of at least 5,000 voxels, 635 in the row (the authors' own record of a later
+  version of this cochlea's segmentation gives 636 + 1). Row 5.24 mm along its centre line (5.16 to 5.28 with other
+  smoothing), 1.77 turns, 236 um from the axis at the apical end and up to 561 um in the basal turn, rising 1.08 mm.
+  8.3 um of row for each cell (121 cells per mm); neighbours' centres 9.1 um apart. A cell as labelled: 29 um long,
+  11.5 by 13.8 um across, 1,931 cubic um. Spiral ganglion: 13,868 labels, 11,820 in the canal, 1,869 in the second
+  group, 179 scattered. Canal centre line 2.1 mm (1.99 to 2.25), 1.56 turns, 219 um from the axis; 211 um from an
+  inner hair cell to the nearest neuron; a cell body 11.4 um across (ball of equal volume); 18.6 neurons for each
+  inner hair cell.
+
+DOUBTS
+  - Automatic segmentation, not proofread. The authors' test records (reproducibility/model_accuracy/IHC_3D.json
+    and SGN_3D.json in their repository; sample blocks with cell centres marked by three people) give precision
+    0.933 and recall 0.822 for the IHC model (v11) and 0.887 and 0.880 for the SGN model (v2). The paper's full
+    text could not be opened by a script (see fetch.sh), so these figures come from the repository, not the paper.
+  - 10 of the 635 row labels have more than 1.6 times the median volume (probably two cells in one label) and 14
+    have less than half; 5 small labels on the row line are left out. The true count is uncertain by some per cent.
+  - The row and the canal both end 20 to 30 um from the y = 0 face of the imaged block: the very start of the basal
+    turn (the hook) may lie outside the block. The row length equals the 5.23 +- 0.24 mm that Muniak et al. 2013
+    measured in CBA/J mice, but this specimen was dehydrated and cleared and its strain is not recorded.
+  - The second group is not named anywhere in the record: "vestibular ganglion" is our reading (a solid mass, not
+    a sheet; larger cells; beside the base; parvalbumin-positive).
+  - No mirroring only if the file's x, y, z axes are right-handed, which the file cannot show. As built, the row
+    turns anticlockwise from base to apex when seen from the apex.
+  - Pitch is not in the data. The thirds are thirds of the measured length of the row.
+  - Neurons are not real shapes (see 6); the hair cells lose about 10% of their volume to thinning.
+
   usage: python3 -I build.py <dl dir> <out.glb> <measurements.json> [cache dir]
   Needs numpy, scipy, scikit-image, fast_simplification; pipeline/molecules/common.py writes the GLB.
 """
