@@ -2,7 +2,7 @@
  * Motion: how a scene says what moves. A scene's `motion` is data, not code: a few tracks, every one a function of a
  * single number t that runs from 0 to 1 over the cycle (or the sequence). Nothing is simulated and nothing is
  * remembered from one frame to the next, so the scrubber can be set to any moment, forwards or backwards. The engine
- * that plays it is ../player.ts; the guide for authors is in the README ("Motion: how to add it to a scene").
+ * that plays it is player.ts; the guide for authors is in the README ("Motion: how to add it to a scene").
  *
  * Motion is a claim like any other in this app, so it carries one of three labels, shown in the player:
  *   'recorded'   the motion itself is in the data (a time series of real shapes);

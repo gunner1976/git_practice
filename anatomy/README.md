@@ -32,7 +32,7 @@ anatomy/
     src/loader.ts      manifest + glTF loading, BVH raycasting
     src/micro/         the microscope scenes, one file each (kit.ts: shared shapes and the pathway diagram)
     src/study.ts       study content: layer names, MCAT system views, organs to open, the quiz bank
-    src/micro/motion.ts  what a scene says about what moves in it: the types, the helpers and the rules (see Motion)
+    src/motionspec.ts  what a scene says about what moves in it: the types, the helpers and the rules (see Motion)
     src/player.ts      the motion engine and the player in the sheet
     src/quiz.ts        the quiz: name it, match a function, find it and tap it; for a scene that moves, its phases
     src/sex.ts         male or female: the grid that carries the body to the female frame
@@ -150,7 +150,8 @@ become a side panel on a wide screen. The same page does both.
   each microscopic scene (781 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
   the structure a function belongs to, or find a structure on the model and tap it. A structure inside another (a
   heart valve, the lens) is shown with what covers it taken away and is never asked as a tap. A study view lists
-  the quizzes of its system, scenes included. The best score per topic is kept in the browser.
+  the quizzes of its system, scenes included. The best score per topic is kept in the browser. A scene that moves
+  (see Motion) asks three of its ten questions about the phases of its motion.
 
 ### Measurements under the microscope
 
@@ -253,7 +254,7 @@ sheet does. Labels follow parts that move. A phase can say where to look; the vi
 until she moves the camera herself. The quiz of a scene that moves asks three of its ten questions about the phases:
 "which phase is this" (the motion is stopped in the middle of one) and "what happens next".
 
-**The engine** (`web/src/player.ts`; the types, helpers and rules are in `web/src/micro/motion.ts`). Everything is a
+**The engine** (`web/src/player.ts`; the types, helpers and rules are in `web/src/motionspec.ts`). Everything is a
 function of one number, t, from 0 to 1 over the cycle or the sequence. Nothing is simulated and nothing is remembered
 from one frame to the next, so the scrubber can go to any moment, forwards or backwards. Geometry is never rewritten,
 so the cache of built scenes works as before: a whole part is moved by its mesh's own position, turn and scale, and a
@@ -262,8 +263,8 @@ every mesh of the app already carries (the organ's hash and the middle of its bo
 material and the passes that draw everything with one material (subsurface mask, ambient occlusion, outline, shadows):
 what moves, moves in all of them. Frames are drawn only while a motion plays; paused, or with the scene left, the loop
 goes back to drawing on demand. If frames come slower than about 22 a second while playing, the finishing passes are
-left off one step at a time (ambient occlusion, then anti-aliasing and bloom, then the subsurface pass) and return for
-the still picture when it is paused.
+left off one step at a time (ambient occlusion, then anti-aliasing and bloom, then the subsurface pass, then the redrawing
+of shadows) and return for the still picture when it is paused.
 
 Three scenes move so far: **Neuron** (the action potential: the trace of the membrane potential in step with a coloured
 band down the axon and the ions at the nodes), **Synapse** (arrival, calcium, fusion, the crossing of the cleft, the
@@ -272,7 +273,7 @@ real tRNAs between the sites they were found in). All three are labelled schemat
 
 ### Motion: how to add it to a scene
 
-A scene gets a `motion` on its `MicroScene`. The type (`Motion` in `web/src/micro/motion.ts`, exported through `kit.ts`):
+A scene gets a `motion` on its `MicroScene`. The type (`Motion` in `web/src/motionspec.ts`, exported through `kit.ts`):
 
 ```ts
 motion: {
@@ -346,7 +347,7 @@ which reads well up to about a third of the radius. At most twelve deform tracks
 { kind: 'flow', name: 'Neurotransmitter', paths: [[pore, mid, receptor], …], count: 150, radius: 1.6, colors: [[0.15, 0.9, 0.45]], spread: 7, emit: [0.31, 0.43], life: 0.1, hold: 0.69 }
 ```
 
-A path is points, or `{ part }` for the centre line of a long part (`centreLine` in `motion.ts`: good for a tube that
+A path is points, or `{ part }` for the centre line of a long part (`centreLine` in `motionspec.ts`: good for a tube that
 does not double back). `speed` is a relative speed over the cycle; the engine adds it up, so the place of a ball is still
 a function of t alone. The balls are drawn in the lit pass only, are never tapped or labelled, and their `name` goes in
 the legend: if they are drawn too large, the scene's `note` must say so.
@@ -434,7 +435,7 @@ How the teaching text was checked: every description, quiz clue and note of the 
 `study.ts`, were read by independent automated readers told to look for errors and to check doubtful statements
 against sources they opened (OpenStax Anatomy & Physiology 2e and Biology 2e, PubMed, the data records
 themselves). For the drawn scenes they reported 42 problems in about 900 passages; for the scenes on real data,
-checked one by one as they were built, 460 more, all since corrected. The second kind of check found things the
+checked one by one as they were built, 472 more, all since corrected. The second kind of check found things the
 first could not: that complex IV in the "human" supercomplex entry is the cattle enzyme, that a dictionary record
 of carbon dioxide is bent because it was bonded to an enzyme, that a traced "living" cell was filled after death,
 that the imaged block of the real cell holds parts of two neighbours. That is a second reading by software, not a

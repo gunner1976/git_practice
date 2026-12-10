@@ -82,7 +82,7 @@ for (const s of MICRO) {
   for (const k of s.study ?? []) if (!study.STUDY.some((x) => x.key === k)) { bad++; console.log(`  scene ${s.key}: no study view ${k}`); }
   for (const o of [].concat(s.organ ?? [])) if (!study.ORGANS.some((x) => x.label === o)) { bad++; console.log(`  scene ${s.key}: no organ ${o}`); }
   // a scene that moves: its motion must name parts the scene has, carry its label (recorded, computed or schematic) and a
-  // note, and have phases that cover 0 to 1 in order, each with its text (the rules are in src/micro/motion.ts)
+  // note, and have phases that cover 0 to 1 in order, each with its text (the rules are in src/motionspec.ts)
   if (s.motion) { moving++; for (const m of checkMotion(s.motion, built.parts)) { bad++; console.log(`  scene ${s.key}: motion: ${m}`); } }
   if (s.first && !names.includes(s.first)) { bad++; console.log(`  scene ${s.key}: opens on ${s.first}, which it does not have`); }
   if (ms > 400) console.log(`  note: scene ${s.key} takes ${ms.toFixed(0)} ms to build`);

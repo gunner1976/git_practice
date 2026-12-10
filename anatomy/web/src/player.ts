@@ -1,5 +1,5 @@
 /**
- * The motion engine and its player. A scene's `motion` (micro/motion.ts) is a list of tracks, each a function of one
+ * The motion engine and its player. A scene's `motion` (motionspec.ts) is a list of tracks, each a function of one
  * number t from 0 to 1; this file turns them into what is drawn at t, and puts the controls in the sheet.
  *
  * Nothing here keeps a state that depends on the frames before: `set(t)` alone decides the picture. Geometry is never
@@ -141,7 +141,7 @@ export interface PlayerHost {
   look(meshes: OrganMesh[], box: THREE.Box3 | null): void;
 }
 interface Chan<T> { at: number[]; v: T[]; ease: Ease[] }
-interface KeyRun { mesh: OrganMesh; base: Kept; slot: number; pivot: THREE.Vector3; pos: Chan<THREE.Vector3> | null; rot: Chan<THREE.Quaternion> | null; scale: Chan<THREE.Vector3> | null; col: Chan<THREE.Vector3> | null; tint: Chan<number> | null; show: { at: number[]; v: boolean[] } | null; glow: number; shown: boolean }
+interface KeyRun { mesh: OrganMesh; base: Kept; slot: number; /** a keyed piece: its box, and where it is now (turn, scale, move, drawn or not) */ lo: THREE.Vector3 | null; hi: THREE.Vector3 | null; nq: THREE.Quaternion; ns: THREE.Vector3; np: THREE.Vector3; pivot: THREE.Vector3; pos: Chan<THREE.Vector3> | null; rot: Chan<THREE.Quaternion> | null; scale: Chan<THREE.Vector3> | null; col: Chan<THREE.Vector3> | null; tint: Chan<number> | null; show: { at: number[]; v: boolean[] } | null; glow: number; shown: boolean }
 interface FlowRun { mesh: THREE.InstancedMesh; n: number; paths: { p: Float32Array; cum: Float32Array }[]; order: Float32Array; off: Float32Array; travel: Float32Array | null; laps: number; emit: [number, number] | null; life: number; hold: number; radius: number; colors: Float32Array; bright: number; name: string }
 interface SwapRun { meshes: OrganMesh[]; at: number[]; now: number }
 interface Kept { mesh: OrganMesh; position: THREE.Vector3; quaternion: THREE.Quaternion; scale: THREE.Vector3; color: THREE.Color; emissive: THREE.Color; culled: boolean }
@@ -243,8 +243,9 @@ export class MotionEngine {
       for (const k of tr.keys) { const v = pick(k); if (v !== undefined) { c.at.push(k.at); c.v.push(v); c.ease.push(k.ease ?? 'smooth'); } }
       return c.at.length ? c : null;
     };
-    const show = chan((k) => k.show);
+    const show = chan((k) => k.show), a = tr.within ? P(tr.within[0]) : null, b = tr.within ? P(tr.within[1]) : null;
     return {
+      lo: a && b ? a.clone().min(b) : null, hi: a && b ? a.clone().max(b) : null, nq: new THREE.Quaternion(), ns: new THREE.Vector3(1, 1, 1), np: new THREE.Vector3(),
       mesh, base, slot: tr.within ? slot(mesh, 0, tr.within) : -1, pivot: tr.pivot ? P(tr.pivot) : mid(mesh, tr.within), glow: tr.glow ?? 0, shown: true,
       pos: chan((k) => (k.pos ? new THREE.Vector3(...k.pos).multiplyScalar(per) : undefined)),
       rot: chan((k) => (k.quat ? new THREE.Quaternion(...k.quat).normalize() : k.rot ? new THREE.Quaternion().setFromEuler(new THREE.Euler(...k.rot)) : undefined)),
@@ -297,6 +298,17 @@ export class MotionEngine {
     this.host.changed();
   }
 
+  /** Where a point of a mesh (as built, in the mesh's own space) is now, if it lies in a keyed piece: for the labels,
+   *  which must follow what the shader moves. False if that piece is not drawn at this moment. */
+  carry(mesh: OrganMesh, p: THREE.Vector3): boolean {
+    for (const k of this.keys) {
+      if (k.slot < 0 || k.mesh !== mesh || p.x < k.lo!.x || p.y < k.lo!.y || p.z < k.lo!.z || p.x > k.hi!.x || p.y > k.hi!.y || p.z > k.hi!.z) continue;
+      if (!k.shown) return false;
+      p.sub(k.pivot).multiply(k.ns).applyQuaternion(k.nq).add(k.pivot).add(k.np);
+      return true;
+    }
+    return true;
+  }
   /** a point given in the motion's units, in metres */
   private place(p: Vec3) { const per = this.motion?.units?.per ?? 1, o = this.motion?.units?.origin ?? [0, 0, 0]; return new THREE.Vector3(p[0] * per + o[0], p[1] * per + o[1], p[2] * per + o[2]); }
   set(t: number) { if (!this.motion) return; this.t = Math.min(1, Math.max(0, t)); this.apply(); }
@@ -350,6 +362,7 @@ export class MotionEngine {
       } else {
         const i = k.slot * 4;
         if (!on) _s.set(0, 0, 0);                                     // a hidden piece: drawn into a single point
+        k.nq.copy(_q); k.ns.copy(_s); k.np.copy(_v); k.shown = on;
         U.uMoA.value[i] = k.pivot.x; U.uMoA.value[i + 1] = k.pivot.y; U.uMoA.value[i + 2] = k.pivot.z;
         U.uMoC.value[i] = _q.x; U.uMoC.value[i + 1] = _q.y; U.uMoC.value[i + 2] = _q.z; U.uMoC.value[i + 3] = _q.w;
         U.uMoD.value[i] = _v.x; U.uMoD.value[i + 1] = _v.y; U.uMoD.value[i + 2] = _v.z;

@@ -923,7 +923,7 @@ function updateCallout() {
   callout.style.opacity = p.z < 1 ? '1' : '0';
 }
 // ---------------------------------------------------------------- labels: a targeted set, pinned to the model
-interface Lab { name: string; meshes: OrganMesh[]; own: Set<THREE.Object3D>; /** points on it, the best first */ cands: THREE.Vector3[]; anchor: THREE.Vector3; /** the same points, and the anchor, as the first mesh carries them: so that a label follows a part that moves */ local: THREE.Vector3[]; al: THREE.Vector3; aw: THREE.Vector3; /** nothing of it is in sight: it lies behind what is drawn */ hid: boolean; el: HTMLButtonElement; line: SVGPathElement; dot: SVGCircleElement; w: number; h: number }
+interface Lab { name: string; meshes: OrganMesh[]; own: Set<THREE.Object3D>; /** points on it, the best first */ cands: THREE.Vector3[]; anchor: THREE.Vector3; /** the same points, and the anchor, as the first mesh carries them: so that a label follows a part that moves */ local: THREE.Vector3[]; al: THREE.Vector3; aw: THREE.Vector3; /** what it names is not there at this moment of a motion */ gone: boolean; /** nothing of it is in sight: it lies behind what is drawn */ hid: boolean; el: HTMLButtonElement; line: SVGPathElement; dot: SVGCircleElement; w: number; h: number }
 const labelLayer = $('labels'), labelLines = document.getElementById('label-lines')!, labelsBtn = $<HTMLButtonElement>('labels-btn');
 let labelsOn = false, labelsDirty = true, labs: Lab[] = [];
 try { labelsOn = localStorage.getItem('anatomy.labels') === '1'; } catch { /* a sandboxed frame may refuse storage: the switch still works */ }
@@ -1039,10 +1039,19 @@ function rebuildLabels() {
     dot.setAttribute('r', '2.5');
     labelLines.append(line, dot);
     const cands = anchorsOf(t.meshes), local = cands.map((c) => t.meshes[0].worldToLocal(c.clone()));
-    return { name: t.name, meshes: t.meshes, own: new Set<THREE.Object3D>(t.meshes), cands, anchor: cands[0], local, al: local[0].clone(), aw: new THREE.Vector3(), hid: false, el, line, dot, w: 0, h: 0 };
+    return { name: t.name, meshes: t.meshes, own: new Set<THREE.Object3D>(t.meshes), cands, anchor: cands[0], local, al: local[0].clone(), aw: new THREE.Vector3(), gone: false, hid: false, el, line, dot, w: 0, h: 0 };
   });
   sighted = 0;
   for (const l of labs) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }
+}
+/** Parts have moved: their labels' points go with them, whether the mesh itself was moved or a piece of it in the shader. */
+function followLabels() {
+  for (const lab of labs) {
+    const m0 = lab.meshes[0], mw = m0.matrixWorld;
+    for (let k = 0; k < lab.cands.length; k++) { motion.carry(m0, lab.cands[k].copy(lab.local[k])); lab.cands[k].applyMatrix4(mw); }
+    lab.gone = !motion.carry(m0, lab.aw.copy(lab.al));
+    lab.anchor = lab.aw.applyMatrix4(mw);
+  }
 }
 const _lp = new THREE.Vector3(), _seenP = new THREE.Vector3(), _seenQ = new THREE.Quaternion();
 let sighted = 0, sightDue = 0;
@@ -1053,10 +1062,7 @@ function updateLabels() {
   if (labelLayer.hidden === want) labelLayer.hidden = !want;
   if (!want) return;
   if (labelsDirty) rebuildLabels();
-  if (motionMoved) {                                     // parts have moved: their labels' points go with them
-    motionMoved = false;
-    for (const lab of labs) { const mw = lab.meshes[0].matrixWorld; for (let k = 0; k < lab.cands.length; k++) lab.cands[k].copy(lab.local[k]).applyMatrix4(mw); lab.anchor = lab.aw.copy(lab.al).applyMatrix4(mw); }
-  }
+  if (motionMoved) { motionMoved = false; followLabels(); }
   const w = canvas.clientWidth, h = canvas.clientHeight, gap = 4;
   const x0 = inset.left + 6, x1 = w - inset.right - 6, y0 = inset.top + 4, y1 = h - inset.bottom - 6;
   const max = Math.max(4, Math.min(phone.matches ? 12 : 20, 2 * Math.floor((y1 - y0) / 42)));
@@ -1067,13 +1073,15 @@ function updateLabels() {
   if (moved && now - sighted > 140) {
     sighted = now; _seenP.copy(camera.position); _seenQ.copy(camera.quaternion);
     sightLabels(inView, x0, x1, y0, y1, w, h);
-    for (const lab of labs) lab.meshes[0].worldToLocal(lab.al.copy(lab.anchor));
+    // (the anchor it chose is kept as the first mesh carries it, as built: one of its own points, or a point where the line of sight met it)
+    for (const lab of labs) { const k = lab.cands.indexOf(lab.anchor); if (k >= 0) lab.al.copy(lab.local[k]); else lab.meshes[0].worldToLocal(lab.al.copy(lab.anchor)); }
+    if (motion.scene) followLabels();
     for (const lab of labs) { lab.el.classList.toggle('hid', lab.hid); lab.line.classList.toggle('hid', lab.hid); lab.dot.classList.toggle('hid', lab.hid); }
   } else if (moved && !sightDue) sightDue = window.setTimeout(() => { sightDue = 0; invalidate(); }, 160);
   const on: { lab: Lab; x: number; y: number; right: boolean; top: number }[] = [];
   for (const lab of labs) {
     const q = place(lab.anchor);
-    const ok = on.length < max && q.ok && q.x > x0 && q.x < x1 && q.y > y0 && q.y < y1 && !lab.meshes[0].userData.away;
+    const ok = on.length < max && q.ok && q.x > x0 && q.x < x1 && q.y > y0 && q.y < y1 && !lab.meshes[0].userData.away && !lab.gone;
     const show = ok ? '' : 'none';
     if (lab.el.style.display !== show) { lab.el.style.display = show; lab.line.style.display = show; lab.dot.style.display = show; }
     if (ok) on.push({ lab, x: q.x, y: q.y, right: false, top: q.y });
@@ -1333,7 +1341,7 @@ document.addEventListener('visibilitychange', () => invalidate(8));
 // is moving, step the pixel ratio down towards 1; step it back up if there is clear headroom.
 // While a motion plays, a steady picture matters more than its finish. If frames come slower than about 22 a second,
 // the costliest finishing passes are left off one step at a time (ambient occlusion; then anti-aliasing and bloom; then
-// the subsurface pass; all at once if frames take longer than a ninth of a second), and are all back for the still picture the moment it is paused or left.
+// the subsurface pass; then the shadows are no longer redrawn; all at once if frames take longer than a ninth of a second), and are all back for the still picture the moment it is paused or left.
 const lite = { level: 0, ms: 20, n: 0, last: 0 };
 function setLite(level: number) {
   if (level === lite.level) return;
@@ -1342,6 +1350,7 @@ function setLite(level: number) {
   gtao.enabled = on('opt-ao') && level < 1;
   smaa.enabled = level < 2; bloom.enabled = on('opt-bloom') && level < 2;
   const sss = on('opt-sss') && level < 3; sssPass.enabledSSS = sss; sssUniforms.uSSS.value = sss ? 1 : 0;
+  renderer.shadowMap.autoUpdate = level < 4; if (level < 4) renderer.shadowMap.needsUpdate = true;   // (the last step: shadows stay as they fell)
   invalidate(3);
 }
 const prMax = renderer.getPixelRatio();
@@ -1354,7 +1363,7 @@ renderer.setAnimationLoop((t: number) => {
   stepFlight(performance.now());
   if (motion.tick(t)) {                                // a motion that is playing asks for the next frame; paused or left, it asks for none
     invalidate(2);
-    if (lite.last) { lite.ms += (Math.min(t - lite.last, 500) - lite.ms) * 0.2; if (++lite.n > 4 && lite.ms > 45 && lite.level < 3) setLite(lite.ms > 110 ? 3 : lite.level + 1); }
+    if (lite.last) { lite.ms += (Math.min(t - lite.last, 500) - lite.ms) * 0.2; if (++lite.n > 4 && lite.ms > 45 && lite.level < 4) setLite(lite.ms > 110 ? 4 : lite.level + 1); }
     lite.last = t;
   } else if (lite.level || lite.last) { lite.last = 0; setLite(0); }
   controls.update();                                   // damping keeps firing 'change' while the camera coasts

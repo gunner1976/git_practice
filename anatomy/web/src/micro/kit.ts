@@ -8,8 +8,8 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { Motion } from './motion.ts';
-export * from './motion.ts';
+import type { Motion } from '../motionspec.ts';
+export * from '../motionspec.ts';
 
 export interface MicroPart {
   id: string; name: string;
@@ -40,7 +40,7 @@ export interface MicroScene {
   organ?: string | string[];
   /** the study views (their keys in study.ts) it belongs to: offered there, and its quiz listed with theirs */
   study?: string[];
-  /** what moves in it, if anything does: played by the player in the sheet (see motion.ts, and "Motion" in the README) */
+  /** what moves in it, if anything does: played by the player in the sheet (see ../motionspec.ts, and "Motion" in the README) */
   motion?: Motion;
   /** `scan`: the meshes of the scene's file of real data (the manifest's `scans`), by name, in the file's own units */
   build(scan?: Map<string, THREE.BufferGeometry>): { parts: MicroPart[]; /** its scale and proportions, and what is simplified: shown with the scene */ facts: string[] };
