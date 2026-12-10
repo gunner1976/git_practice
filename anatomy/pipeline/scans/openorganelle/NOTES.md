@@ -7,7 +7,7 @@ Condensed from the report of the conversion run. Numbers are in `measurements.js
   Human; one wild-type interphase HeLa cell (a cervical carcinoma cell line) grown on a coverslip.
 - High-pressure frozen, freeze-substituted, resin-embedded; imaged by enhanced focused-ion-beam scanning electron
   microscopy. Voxels 4.0 x 4.0 x 5.24 nm as stored (the text of the segmentation record says 4 x 4 x 4 nm; the files
-  were followed). Imaged volume 48.0 x 6.4 x 33.4 um; the cell runs past it on every side.
+  were followed). Imaged volume 48.0 x 6.4 x 33.4 um; the cell reaches its border on three sides as a thin sheet, and two corners hold parts of two neighbouring cells (found by an independent check of the 64 nm labels).
 - 35 organelle classes predicted by 3D U-Nets and refined automatically. Not proofread by hand.
 - Public bucket `s3://janelia-cosem-datasets/jrc_hela-2/` (no credentials); `fetch.sh` lists exactly what is read
   (about 0.9 GB of N5 label chunks).
