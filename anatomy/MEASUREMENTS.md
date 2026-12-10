@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (634 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (630 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (4 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (181)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (178)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -1088,19 +1088,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | points picked by eye on each surface (pipeline/scans/embryo/landmarks-embryo8.json), in the file's millimetres: stage, feature, x, y, z. A drawing choice: where each patch is centred | `MARK: [` |  | choice |
 | the top of each head, for the labels of the six embryos (same file) | `HEAD: [[-34.306, -12.057, 0.078], [-29.107, -10.345, 0.765], [-19.568, -7.173, 1.17], [-5.038, -3.829, 1.975], [9.904, 1.415, 3.876], [27.357, 10.888, 6.067]] as number[][]` |  | choice |
 
-## The fetus: 12 weeks to term
-
-| Size | In the model | Published | Status |
-|---|---|---|---|
-| metres of the scene per millimetre: two fifths of life size | `U: 4e-4` |  | choice |
-| weeks after fertilization of the four drawn (add two for the age counted from the last period) | `WEEKS: [12, 20, 28, 38] as number[]` |  | choice |
-| crown to rump at those ages | `CRL: [87, 190, 270, 360] as number[]` | 87, 186, 265 and 362 mm (Streeter 1920, Table 1, read from the tables on UNSW Embryology; ages there are from the last period, two weeks more; https://embryology.med.unsw.edu.au/embryology/index.php/Fetal_Development) | measured |
-| weight at those ages, in grams (not drawn; given in the text) | `WEIGHT: [45, 460, 1300, 3400] as number[]` | 45, 460, 1323 and 3405 g (Streeter 1920); 43, 430, 1319 and 3462 g in the UNSW Embryology table by age from fertilization (https://embryology.med.unsw.edu.au/embryology/index.php/Fetal_Development) | measured |
-| height of the head as a share of the crown-rump length, as drawn | `HEAD: [0.42, 0.38, 0.36, 0.34] as number[]` | the two ends are published (about half at 9 weeks; at birth a quarter of the 51 cm from crown to heel, which is 0.35 of crown to rump; UNSW Embryology and OpenStax Anatomy and Physiology 2e, 28.3); the values between are drawn to run from one to the other and are not published as such | measured |
-| the umbilical cord at term: thickness | `CORD: 15` | 1-2 cm in diameter and 30-90 cm long (UNSW Embryology glossary; https://embryology.med.unsw.edu.au/embryology/index.php/Umbilical_Cord); about 2 cm and 50 cm in Wikipedia | measured |
-| how much of each cord is drawn: a short length only | `CORD_DRAWN: 0.5` |  | choice |
-
-## The fetus: 20 to 36 weeks (real)
+## The fetus: 20 to 36 weeks after fertilization (averaged MRI)
 
 | Size | In the model | Published | Status |
 |---|---|---|---|

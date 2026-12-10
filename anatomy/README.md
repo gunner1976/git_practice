@@ -126,7 +126,7 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Eighty-eight scenes, from tissue at the scale of cells down to single molecules
+- **Under the microscope.** Eighty-seven scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of three kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
   shapes to published sizes. Forty are made from **real data**: atomic structures from the Protein Data Bank,
@@ -243,7 +243,7 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 | Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); spleen; spleen, real vessels of the red and white pulp (real); thymus; molecules of immune recognition (real: antibody, MHC, T cell receptor); red bone marrow; bone marrow: a real block with its vessels (real); blood (the white cells) |
 | Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; large intestine lining; liver lobule; liver cells: a real block (real, mouse); pancreatic islet and acini |
 | Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; glomerulus: a real piece (real, mouse); bladder wall, empty and full |
-| Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); testis: a real block of seminiferous tubules (real); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; germ layers in real embryos (real, mouse); the embryo from four to eight weeks (real: six embryos); the fetus from 12 weeks to term; placental villi; placental villi, a real block (real) |
+| Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); testis: a real block of seminiferous tubules (real); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; germ layers in real embryos (real, mouse); the embryo from four to eight weeks (real: six embryos); the fetus, 20 to 36 weeks: trunk organs, brain and head (real, averaged MRI); placental villi; placental villi, a real block (real) |
 | Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere; thick and thin filaments (real); smooth muscle; cardiac muscle (with the heart) |
 | Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); osteocyte network: lacunae and canaliculi (real, sheep); red bone marrow; bone marrow: a real block with its vessels (real); synovial joint (cartilage, capsule, ligament, tendon); cartilage and tendon at the scale of their cells |
 | Skin | the surface | | skin (layers, hair, glands, receptors); touch receptors: real nerve endings (real, mouse) |
@@ -260,7 +260,7 @@ How the teaching text was checked: every description, quiz clue and note of the 
 `study.ts`, were read by independent automated readers told to look for errors and to check doubtful statements
 against sources they opened (OpenStax Anatomy & Physiology 2e and Biology 2e, PubMed, the data records
 themselves). For the drawn scenes they reported 42 problems in about 900 passages; for the scenes on real data,
-checked one by one as they were built, 440 more, all since corrected. The second kind of check found things the
+checked one by one as they were built, 460 more, all since corrected. The second kind of check found things the
 first could not: that complex IV in the "human" supercomplex entry is the cattle enzyme, that a dictionary record
 of carbon dioxide is bent because it was bonded to an enzyme, that a traced "living" cell was filled after death,
 that the imaged block of the real cell holds parts of two neighbours. That is a second reading by software, not a
