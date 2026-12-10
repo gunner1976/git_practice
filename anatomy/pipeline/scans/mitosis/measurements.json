@@ -1,0 +1,3828 @@
+{
+ "about": "Every number quoted by web/src/micro/mitosisreal.ts, measured by pipeline/scans/mitosis/build.py from the masks of IDR idr0052, cell MitoSys/160515_SMC4gfpz82z68_MitoSys1/cell0004_R0018. Lengths in micrometres, times in minutes from the first stack. \"derived\" holds the figures the scene quotes; \"per_time_point\" the table they come from.",
+ "cell": "MitoSys/160515_SMC4gfpz82z68_MitoSys1/cell0004_R0018",
+ "derived": {
+  "voxel_um": {
+   "x": 0.2515957033223755,
+   "y": 0.2515957033223755,
+   "z": 0.75,
+   "source": "OME header of every mask TIFF (PhysicalSizeX/Y/Z)"
+  },
+  "time_step_s": 90.0,
+  "stack": {
+   "slices": 31,
+   "rows": 256,
+   "columns": 256,
+   "field_um": 64.40850005052813,
+   "depth_um": 23.25
+  },
+  "time_points": 40,
+  "last_minutes": 58.5,
+  "cell_volume_um3": {
+   "min": 4576.1914926732725,
+   "max": 5068.652763471375,
+   "mean": 4835.829152353957
+  },
+  "rounding": {
+   "start": {
+    "minutes": 0.0,
+    "long_um": 37.66832550010323,
+    "across_um": 18.413281819537048,
+    "high_um": 14.25
+   },
+   "first_round": {
+    "file": "T0006",
+    "minutes": 7.5,
+    "long_um": 22.69262022864768,
+    "across_um": 20.47876579763594
+   },
+   "in_metaphase": {
+    "long_um": 21.460128432688503,
+    "across_um": 20.912905223866876,
+    "high_at_least_um": 19.0,
+    "equal_sphere_diameter_um": 21.010963439097672,
+    "note": "the mask ends flat at its top (see top_ends_flat_um2), so the height is a lower bound"
+   },
+   "end": {
+    "minutes": 58.5,
+    "long_um": 46.397283054600585,
+    "across_um": 20.529750214381714,
+    "high_um": 12.75
+   }
+  },
+  "chromatin_volume_um3": {
+   "first": 1424.5438052220043,
+   "largest_before_plate": 1675.0709551305733,
+   "plate_mean": 734.9413576197841,
+   "smallest_two": 633.1780553971163,
+   "smallest_two_at": 31.5,
+   "smallest_two_each": [
+    323.4017330258046,
+    309.77632237131166
+   ],
+   "last": 1457.1593352555815,
+   "last_each": [
+    725.5175108779134,
+    731.6418243776682
+   ],
+   "note": "the volume of the marked region, which includes the blur of the microscope and the gaps between chromosomes: larger than the chromosomes themselves"
+  },
+  "plate": {
+   "criterion": "one mass whose spread along its thin axis is within 15 % of the smallest of the series",
+   "files": [
+    "T0013",
+    "T0014",
+    "T0015",
+    "T0016",
+    "T0017",
+    "T0018"
+   ],
+   "first_minutes": 18.0,
+   "last_minutes": 25.5,
+   "wide_um": [
+    13.328498987000238,
+    14.288354836824539
+   ],
+   "other_width_um": [
+    12.066243323362745,
+    12.708478902420588
+   ],
+   "thick_um": [
+    4.6295117694898655,
+    5.264364980624286
+   ],
+   "wide_mean_um": 13.702028703421343,
+   "other_width_mean_um": 12.415971949491771,
+   "thick_mean_um": 4.956413354586057,
+   "tilt_of_normal_out_of_image_plane_deg": [
+    0.08554040756737538,
+    15.273387982364666
+   ],
+   "note": "widths and thickness are the extent holding the middle 95 % of the marked voxels along the three principal axes; the second width lies mostly along z, where a voxel is 0.75 um"
+  },
+  "anaphase": {
+   "last_plate_minutes": 25.5,
+   "one_piece_but_thick_again": [
+    {
+     "file": "T0019",
+     "minutes": 27.0,
+     "thick_um": 10.361517354581864,
+     "volume_um3": 1170.4085326314096
+    }
+   ],
+   "first_two_masses_minutes": 28.5,
+   "extent_along_division_axis_um": {
+    "T0016": 6.3601261490295045,
+    "T0017": 6.649779128273858,
+    "T0018": 6.055750513462234,
+    "T0019": 12.012523708948267,
+    "T0020": 16.537380129506083,
+    "T0021": 18.097511456822126,
+    "T0022": 19.455432841129223
+   },
+   "centre_to_centre_um": {
+    "T0020": 12.052980845400247,
+    "T0021": 14.151581881675483,
+    "T0022": 15.459326744800052,
+    "T0023": 16.189034032563306,
+    "T0024": 16.837385241877403,
+    "T0025": 17.011932698549955,
+    "T0026": 17.206370547493332,
+    "T0027": 17.812756376029633,
+    "T0028": 18.256612923153458,
+    "T0029": 18.77293233552279,
+    "T0030": 19.55141496611985,
+    "T0031": 20.28617386699451,
+    "T0032": 21.15955927689952,
+    "T0033": 21.3892879880246,
+    "T0034": 21.378223656831118,
+    "T0035": 21.9423099413888,
+    "T0036": 21.633911997936018,
+    "T0037": 21.77406881861199,
+    "T0038": 22.196144680830898,
+    "T0039": 22.2047465809345,
+    "T0040": 22.630601414822326
+   },
+   "speed_um_per_min": {
+    "first": {
+     "from_minutes": 25.5,
+     "to_minutes": 28.5,
+     "value": 4.017660281800082,
+     "note": "from one plate (distance 0) to the first time point with two masses; both masses together, so each moves at half of it"
+    },
+    "then": [
+     {
+      "from_minutes": 28.5,
+      "to_minutes": 30.0,
+      "value": 1.3990673575168238
+     },
+     {
+      "from_minutes": 30.0,
+      "to_minutes": 31.5,
+      "value": 0.8718299087497124
+     },
+     {
+      "from_minutes": 31.5,
+      "to_minutes": 33.0,
+      "value": 0.48647152517550296
+     },
+     {
+      "from_minutes": 33.0,
+      "to_minutes": 34.5,
+      "value": 0.4322341395427311
+     },
+     {
+      "from_minutes": 34.5,
+      "to_minutes": 36.0,
+      "value": 0.11636497111503512
+     },
+     {
+      "from_minutes": 36.0,
+      "to_minutes": 37.5,
+      "value": 0.12962523262891779
+     }
+    ]
+   }
+  },
+  "furrow": {
+   "criterion": "the smallest cross-section of the cell between the two masses, as a share of the larger cross-sections beside it (slabs 0.5 um thick across the division axis); \"visible\" under 0.8, \"deep\" under 0.5",
+   "share": {
+    "T0020": 0.9270998415213946,
+    "T0021": 0.9374161823871257,
+    "T0022": 0.9673617407071623,
+    "T0023": 0.7298924731182795,
+    "T0024": 0.3843607778237485,
+    "T0025": 0.39461697722567285,
+    "T0026": 0.4700043159257661,
+    "T0027": 0.6095505617977528
+   },
+   "first_visible_minutes": 33.0,
+   "deep_minutes": 34.5,
+   "neck_um2": {
+    "T0020": 222.18439673528562,
+    "T0021": 199.11140168969828,
+    "T0022": 202.62457377482886,
+    "T0023": 161.1311629315298,
+    "T0024": 88.2091045158463,
+    "T0025": 90.48791884133641,
+    "T0026": 103.4012000191137,
+    "T0027": 123.62567715783841,
+    "T0028": 123.05597357646589,
+    "T0029": 109.76289001110692,
+    "T0030": 99.88802793398311,
+    "T0031": 92.76673316682653,
+    "T0032": 89.72831406617304,
+    "T0033": 87.06969735310125,
+    "T0034": 89.72831406617304,
+    "T0035": 88.11415391895088,
+    "T0036": 102.73654584084575,
+    "T0037": 99.12842315881974,
+    "T0038": 99.60317614329685,
+    "T0039": 102.9264470346366,
+    "T0040": 100.55268211225106
+   },
+   "narrowest_neck_um2": 87.06969735310125,
+   "narrowest_neck_equal_circle_um": 10.52903517982968,
+   "last_neck_um2": 100.55268211225106,
+   "last_neck_equal_circle_um": 11.314930454691362,
+   "cell_pieces_at_end": 1
+  },
+  "daughters": {
+   "minutes": 58.5,
+   "halves_um3": [
+    2394.796479597866,
+    2626.76078781338
+   ],
+   "halves_equal_sphere_um": [
+    16.599308493385266,
+    17.118825595178052
+   ],
+   "nuclei_um3": [
+    725.5175108779134,
+    731.6418243776682
+   ],
+   "nuclei_span95_um": [
+    [
+     12.51099893120864,
+     10.11638942739862,
+     6.029493236886379
+    ],
+    [
+     11.848493550421246,
+     9.841630178768437,
+     6.53999233404679
+    ]
+   ],
+   "centres_apart_um": 22.630601414822326,
+   "note": "the cell mask is one piece: it is divided here at its narrowest cross-section between the two nuclei"
+  },
+  "timing_minutes": {
+   "prophase_start": 0.0,
+   "plate_first": 18.0,
+   "plate_last": 25.5,
+   "separation_first_seen": 27.0,
+   "two_masses_first": 28.5,
+   "furrow_first_visible": 33.0,
+   "furrow_deep": 34.5,
+   "last": 58.5,
+   "plate_to_separation": 9.0,
+   "separation_to_furrow": 6.0,
+   "note": "every time is known only to the 1.5 min between stacks"
+  }
+ },
+ "layout": {
+  "unit": "micrometres",
+  "slot_um": 26.0,
+  "turn_about_optical_axis_deg": -14.788265591573776,
+  "division_axis_in_stack_deg": 75.21173440842622,
+  "origin_in_stack_um": [
+   33.790996419693236,
+   34.532185798647326,
+   10.12
+  ],
+  "glass_at_scene_z_um": -8.62,
+  "gaps_between_neighbours_um": [
+   7.451391138405164,
+   5.659962439191162,
+   5.697453499757161,
+   7.442698561800228,
+   6.468812554753711
+  ],
+  "box_um": [
+   -74.90515595110679,
+   -23.32155975249973,
+   -8.620008931309796,
+   75.11399981648391,
+   21.032794600269334,
+   8.630068725310037
+  ],
+  "axes": "x: along the row of time points; y: the division axis (after the turn); z: the optical axis, away from the glass, toward the viewer"
+ },
+ "chosen": [
+  {
+   "node_suffix": "t0",
+   "file": "T0001",
+   "minutes": 0.0,
+   "stage": "prophase",
+   "shift_x_um": -65.0,
+   "cut_above_glass_um": 7.65,
+   "cut_stack_z_um": 9.15,
+   "cut_scene_z_um": -0.9699999999999989,
+   "cell_box_um": [
+    -74.90515595110679,
+    -17.99217860488179,
+    -8.620000529404258,
+    -56.04603400231287,
+    17.251237102012738,
+    -0.9699999999999989
+   ],
+   "chromatin_box_um": [
+    -73.60925386195493,
+    -4.840830631971882,
+    -7.120249784484198,
+    -57.347351761650245,
+    10.408671053172153,
+    5.557820205688477
+   ],
+   "cell": {
+    "volume_um3": 4597.60285227319,
+    "equal_sphere_diameter_um": 20.63055653411536,
+    "longest_seen_from_above_um": 37.66832550010323,
+    "across_that_um": 18.413281819537048,
+    "height_um": 14.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 43.04427059259094,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.37961987437524,
+     34.0429313362347,
+     7.222682307263377
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 1424.5438052220043,
+    "masses": 1,
+    "centre_um": [
+     32.334106142621565,
+     32.10716188793513,
+     9.149420115976804
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 7.649420115976804,
+    "sd_um": [
+     4.076661275293361,
+     3.24511602381775,
+     2.3896945008243535
+    ],
+    "span95_um": [
+     14.952707751775563,
+     11.78032714612378,
+     8.621491771318318
+    ],
+    "span_full_um": [
+     18.44064384510609,
+     14.826518363571854,
+     12.545464234227097
+    ],
+    "thin_axis": [
+     0.03151627647713656,
+     -0.49848819997057736,
+     0.8663234031279026
+    ],
+    "thin_axis_out_of_image_plane_deg": 60.03416585519946
+   }
+  },
+  {
+   "node_suffix": "t1",
+   "file": "T0006",
+   "minutes": 7.5,
+   "stage": "prometaphase",
+   "shift_x_um": -39.0,
+   "cut_above_glass_um": 9.06,
+   "cut_stack_z_um": 10.56,
+   "cut_scene_z_um": 0.4400000000000013,
+   "cell_box_um": [
+    -48.59464286390771,
+    -10.53183971555596,
+    -8.62,
+    -28.344882217495908,
+    11.730662208320659,
+    0.4400000000000013
+   ],
+   "chromatin_box_um": [
+    -46.26382145605926,
+    -4.1025716082770245,
+    -7.0985188265523105,
+    -31.5654315144492,
+    8.601110953386101,
+    7.8652903055527315
+   ],
+   "cell": {
+    "volume_um3": 4815.799323938868,
+    "equal_sphere_diameter_um": 20.951892301867563,
+    "longest_seen_from_above_um": 22.69262022864768,
+    "across_that_um": 20.47876579763594,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 92.10207898855857,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.05088083649342,
+     33.61347665391554,
+     9.509261815098878
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 893.0578390998842,
+    "masses": 1,
+    "centre_um": [
+     33.49037607032412,
+     31.996316762720628,
+     10.56098160650683
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 9.06098160650683,
+    "sd_um": [
+     3.371515307477217,
+     3.1594676189595092,
+     2.5428875244916074
+    ],
+    "span95_um": [
+     12.596939171007698,
+     11.54426114364967,
+     9.202478902086487
+    ],
+    "span_full_um": [
+     15.942452530536547,
+     16.03868094936354,
+     12.67667417280228
+    ],
+    "thin_axis": [
+     -0.11957708653561809,
+     -0.9647322864983654,
+     0.23450572650425533
+    ],
+    "thin_axis_out_of_image_plane_deg": 13.562488843213808
+   }
+  },
+  {
+   "node_suffix": "t2",
+   "file": "T0014",
+   "minutes": 19.5,
+   "stage": "metaphase",
+   "shift_x_um": -13.0,
+   "cut_above_glass_um": 8.76,
+   "cut_stack_z_um": 10.26,
+   "cut_scene_z_um": 0.14000000000000057,
+   "cell_box_um": [
+    -22.684919778304746,
+    -9.940143435661016,
+    -8.620000000000001,
+    -2.1686858067181625,
+    11.272108905471518,
+    0.14000000000000057
+   ],
+   "chromatin_box_um": [
+    -20.264770010828865,
+    -3.9037507291850817,
+    -7.8339735221862785,
+    -4.738831782506649,
+    3.6787337686672217,
+    8.628745208205126
+   ],
+   "cell": {
+    "volume_um3": 4896.697232493767,
+    "equal_sphere_diameter_um": 21.06856112672631,
+    "longest_seen_from_above_um": 21.814275854519725,
+    "across_that_um": 21.066834280821542,
+    "height_um": 18.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 107.23087409389566,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.200413682167216,
+     33.80403494792614,
+     10.782600686432298
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 731.167071393191,
+    "masses": 1,
+    "centre_um": [
+     34.01580933537023,
+     34.532755925587345,
+     10.259309460424648
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.759309460424648,
+    "sd_um": [
+     3.968218662348029,
+     3.5900432040546897,
+     1.2666690730355468
+    ],
+    "span95_um": [
+     14.050953922314132,
+     12.708478902420588,
+     4.6295117694898655
+    ],
+    "span_full_um": [
+     17.468345520392212,
+     15.393380719488466,
+     6.731734903328962
+    ],
+    "thin_axis": [
+     -0.44203974769929305,
+     -0.8969942210074703,
+     -0.0014929612009295656
+    ],
+    "thin_axis_out_of_image_plane_deg": 0.08554040756737538
+   }
+  },
+  {
+   "node_suffix": "t3",
+   "file": "T0020",
+   "minutes": 28.5,
+   "stage": "anaphase",
+   "shift_x_um": 13.0,
+   "cut_above_glass_um": 9.72,
+   "cut_stack_z_um": 11.22,
+   "cut_scene_z_um": 1.1000000000000014,
+   "cell_box_um": [
+    3.528767693038999,
+    -10.561019953518727,
+    -8.62,
+    22.974321757570095,
+    11.845025423766172,
+    1.1000000000000014
+   ],
+   "chromatin_box_um": [
+    7.991998913342231,
+    -8.09673450625022,
+    -6.584139639049961,
+    19.44521066148809,
+    10.039900610680085,
+    8.630068725310037
+   ],
+   "cell": {
+    "volume_um3": 4648.591322806032,
+    "equal_sphere_diameter_um": 20.70654219163979,
+    "longest_seen_from_above_um": 22.798370139531556,
+    "across_that_um": 19.76703879997546,
+    "height_um": 18.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 61.84448877788434,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.944483617479996,
+     33.847567007957814,
+     10.829218411699824
+    ],
+    "pieces": 1,
+    "neck_um2": 222.18439673528562,
+    "lobes_um2": [
+     247.061453121886,
+     239.65530656404312
+    ],
+    "neck_over_smaller_lobe": 0.9270998415213946,
+    "neck_equal_circle_diameter_um": 16.81945183846643,
+    "halves_um3": [
+     3948.4256212991954,
+     700.165701506836
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 878.3879718795416,
+    "masses": 2,
+    "centre_um": [
+     34.10885479224765,
+     33.400179509648716,
+     11.215544265484812
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 9.715544265484812,
+    "sd_um": [
+     6.193206603984561,
+     3.002484665880648,
+     2.7184744453739875
+    ],
+    "span95_um": [
+     16.60220317855558,
+     10.407527343844375,
+     9.314105656958343
+    ],
+    "span_full_um": [
+     18.410831743019152,
+     13.709567245911531,
+     11.541911287249366
+    ],
+    "thin_axis": [
+     -0.9523717540545379,
+     0.27065943638926193,
+     -0.14046889895108483
+    ],
+    "thin_axis_out_of_image_plane_deg": 8.074980308443479,
+    "each_um3": [
+     447.7870149588064,
+     430.6009569207352
+    ],
+    "centre_to_centre_um": 12.052980845400247,
+    "axis": [
+     0.2180545604766592,
+     0.9474450053151005,
+     0.23409436250965227
+    ],
+    "axis_in_plane_deg": 77.03906787436154,
+    "axis_out_of_plane_deg": 13.53824456664868,
+    "each_span95_um": [
+     [
+      10.814710954585887,
+      9.781433529303312,
+      4.968586511948255
+     ],
+     [
+      10.448965266391735,
+      8.992820845492854,
+      5.257188727634389
+     ]
+    ],
+    "extent_along_first_division_axis_um": 16.537380129506083
+   }
+  },
+  {
+   "node_suffix": "t4",
+   "file": "T0024",
+   "minutes": 34.5,
+   "stage": "telophase and cytokinesis",
+   "shift_x_um": 39.0,
+   "cut_above_glass_um": 8.46,
+   "cut_stack_z_um": 9.96,
+   "cut_scene_z_um": -0.15999999999999837,
+   "cell_box_um": [
+    30.417020319370323,
+    -14.927091010802044,
+    -8.62,
+    47.76625728492509,
+    13.912117591911231,
+    -0.15999999999999837
+   ],
+   "chromatin_box_um": [
+    32.477097011104675,
+    -11.630283411220127,
+    -7.118830060547435,
+    44.66111165510751,
+    11.31161801396283,
+    7.110083465576173
+   ],
+   "cell": {
+    "volume_um3": 4621.055649706359,
+    "equal_sphere_diameter_um": 20.665576513803057,
+    "longest_seen_from_above_um": 29.46369385958901,
+    "across_that_um": 18.762959509112793,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 30.13098941481366,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.77370410530845,
+     35.073778944186564,
+     9.460828984137422
+    ],
+    "pieces": 1,
+    "neck_um2": 88.2091045158463,
+    "lobes_um2": [
+     233.19866597515448,
+     229.49559269623305
+    ],
+    "neck_over_smaller_lobe": 0.3843607778237485,
+    "neck_equal_circle_diameter_um": 10.597703528371255,
+    "halves_um3": [
+     2363.890060308406,
+     2257.1655893979528
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 688.8665804762809,
+    "masses": 2,
+    "centre_um": [
+     33.32155342533016,
+     34.69574106693689,
+     9.96197450034459
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.46197450034459,
+    "sd_um": [
+     8.504231223581577,
+     2.8942722342402973,
+     2.5020201834702642
+    ],
+    "span95_um": [
+     20.838218332795662,
+     10.045099231050644,
+     8.67692977596832
+    ],
+    "span_full_um": [
+     23.061468713973934,
+     12.173387270189338,
+     10.701720768091377
+    ],
+    "thin_axis": [
+     0.960166363062755,
+     -0.18453225026386286,
+     0.20982946374472172
+    ],
+    "thin_axis_out_of_image_plane_deg": 12.112358575102036,
+    "each_um3": [
+     353.2162204509669,
+     335.65036002531394
+    ],
+    "centre_to_centre_um": 16.837385241877403,
+    "axis": [
+     0.14929759355121144,
+     0.982289588510022,
+     0.11321392522401513
+    ],
+    "axis_in_plane_deg": 81.3577917043902,
+    "axis_out_of_plane_deg": 6.500617692219117,
+    "each_span95_um": [
+     [
+      9.986589286609526,
+      9.007080717715182,
+      3.813942140159829
+     ],
+     [
+      10.064813940374675,
+      8.578092936480724,
+      3.8340753072432348
+     ]
+    ]
+   }
+  },
+  {
+   "node_suffix": "t5",
+   "file": "T0040",
+   "minutes": 58.5,
+   "stage": "two daughter cells",
+   "shift_x_um": 65.0,
+   "cut_above_glass_um": 6.13,
+   "cut_stack_z_um": 7.63,
+   "cut_scene_z_um": -2.4899999999999993,
+   "cell_box_um": [
+    54.2350698396788,
+    -23.32155975249973,
+    -8.620008931309796,
+    75.11399981648391,
+    21.032794600269334,
+    -2.4899999999999993
+   ],
+   "chromatin_box_um": [
+    57.43301986678881,
+    -15.937796693471794,
+    -8.58390039389395,
+    70.82085604696503,
+    18.180384754608667,
+    3.376950037590875
+   ],
+   "cell": {
+    "volume_um3": 5021.557267411246,
+    "equal_sphere_diameter_um": 21.24613479579285,
+    "longest_seen_from_above_um": 46.397283054600585,
+    "across_that_um": 20.529750214381714,
+    "height_um": 12.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 42.980970194660664,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.23075155105903,
+     34.90902276901809,
+     6.182096868736528
+    ],
+    "pieces": 1,
+    "neck_um2": 100.55268211225106,
+    "lobes_um2": [
+     166.25849516388254,
+     165.21403859803291
+    ],
+    "neck_over_smaller_lobe": 0.6086206896551724,
+    "neck_equal_circle_diameter_um": 11.314930454691362,
+    "halves_um3": [
+     2394.796479597866,
+     2626.76078781338
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1457.1593352555815,
+    "masses": 2,
+    "centre_um": [
+     32.78859750204871,
+     34.184567158974694,
+     7.628005571302903
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 6.128005571302903,
+    "sd_um": [
+     11.61796199450316,
+     2.9133015290695994,
+     2.696566124659334
+    ],
+    "span95_um": [
+     31.41092762853819,
+     10.638389582811303,
+     9.760761727338643
+    ],
+    "span_full_um": [
+     34.6591625491574,
+     14.25263532592426,
+     12.51854199299974
+    ],
+    "thin_axis": [
+     0.32540335717840596,
+     -0.11908051115655541,
+     0.9380471667244223
+    ],
+    "thin_axis_out_of_image_plane_deg": 69.72614787043052,
+    "each_um3": [
+     725.5175108779134,
+     731.6418243776682
+    ],
+    "centre_to_centre_um": 22.630601414822326,
+    "axis": [
+     0.3077898190986156,
+     0.9514543592685677,
+     -0.00017172093895399343
+    ],
+    "axis_in_plane_deg": 72.0739146300586,
+    "axis_out_of_plane_deg": 0.00983888510444245,
+    "each_span95_um": [
+     [
+      12.51099893120864,
+      10.11638942739862,
+      6.029493236886379
+     ],
+     [
+      11.848493550421246,
+      9.841630178768437,
+      6.53999233404679
+     ]
+    ]
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "node": "chromatin_t0",
+   "what": "chromatin mass(es) at 0.0 min (prophase)",
+   "derived": "mask channel NUC > 0 of T0001.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5",
+   "triangles": 9000,
+   "triangles_before_thinning": 32864,
+   "mask_volume_um3": 1424.5438052220043,
+   "mesh_volume_um3": 1401.9670660083502,
+   "specks_dropped_um3": 0.14242589534313183
+  },
+  {
+   "node": "cell_t0",
+   "what": "cell outline at 0.0 min, the part below the cut",
+   "derived": "mask channel CELL of T0001.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 9.15 um, marching cubes 0.5",
+   "triangles": 7500,
+   "triangles_before_thinning": 53260,
+   "mask_volume_um3": 4597.60285227319,
+   "whole_mesh_volume_um3": 4539.88740023947,
+   "cut_mesh_volume_before_thinning_um3": 3119.073864327489,
+   "cut_mesh_volume_um3": 3118.6856769251863,
+   "specks_dropped_um3": 0.0
+  },
+  {
+   "node": "cellcut_t0",
+   "what": "the flat face that closes cell_t0 at the cut: a cut, not anatomy",
+   "derived": "the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping)",
+   "triangles": 148,
+   "area_um2": 347.24224589161713,
+   "area_before_thinning_um2": 346.22152647967084,
+   "rim_loops": 1
+  },
+  {
+   "node": "chromatin_t1",
+   "what": "chromatin mass(es) at 7.5 min (prometaphase)",
+   "derived": "mask channel NUC > 0 of T0006.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5",
+   "triangles": 9000,
+   "triangles_before_thinning": 32344,
+   "mask_volume_um3": 893.0578390998842,
+   "mesh_volume_um3": 868.7104607081251,
+   "specks_dropped_um3": 0.09495059689542121
+  },
+  {
+   "node": "cell_t1",
+   "what": "cell outline at 7.5 min, the part below the cut",
+   "derived": "mask channel CELL of T0006.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 10.56 um, marching cubes 0.5",
+   "triangles": 7499,
+   "triangles_before_thinning": 45016,
+   "mask_volume_um3": 4815.799323938868,
+   "whole_mesh_volume_um3": 4765.435674809875,
+   "cut_mesh_volume_before_thinning_um3": 2756.720112126161,
+   "cut_mesh_volume_um3": 2756.317841482536,
+   "specks_dropped_um3": 0.0
+  },
+  {
+   "node": "cellcut_t1",
+   "what": "the flat face that closes cell_t1 at the cut: a cut, not anatomy",
+   "derived": "the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping)",
+   "triangles": 79,
+   "area_um2": 298.9519526654994,
+   "area_before_thinning_um2": 296.46741371465,
+   "rim_loops": 1
+  },
+  {
+   "node": "chromatin_t2",
+   "what": "chromatin mass(es) at 19.5 min (metaphase)",
+   "derived": "mask channel NUC > 0 of T0014.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5",
+   "triangles": 9000,
+   "triangles_before_thinning": 25604,
+   "mask_volume_um3": 731.167071393191,
+   "mesh_volume_um3": 712.4993458111358,
+   "specks_dropped_um3": 0.0
+  },
+  {
+   "node": "cell_t2",
+   "what": "cell outline at 19.5 min, the part below the cut",
+   "derived": "mask channel CELL of T0014.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 10.26 um, marching cubes 0.5",
+   "triangles": 7500,
+   "triangles_before_thinning": 42004,
+   "mask_volume_um3": 4896.697232493767,
+   "whole_mesh_volume_um3": 4846.113039474257,
+   "cut_mesh_volume_before_thinning_um3": 2211.2676028443293,
+   "cut_mesh_volume_um3": 2210.912708617898,
+   "specks_dropped_um3": 0.0
+  },
+  {
+   "node": "cellcut_t2",
+   "what": "the flat face that closes cell_t2 at the cut: a cut, not anatomy",
+   "derived": "the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping)",
+   "triangles": 138,
+   "area_um2": 304.43534950762773,
+   "area_before_thinning_um2": 302.1644495271518,
+   "rim_loops": 1
+  },
+  {
+   "node": "chromatin_t3",
+   "what": "chromatin mass(es) at 28.5 min (anaphase)",
+   "derived": "mask channel NUC > 0 of T0020.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5",
+   "triangles": 9000,
+   "triangles_before_thinning": 33088,
+   "mask_volume_um3": 878.3879718795416,
+   "mesh_volume_um3": 847.0689406245652,
+   "specks_dropped_um3": 0.0
+  },
+  {
+   "node": "cell_t3",
+   "what": "cell outline at 28.5 min, the part below the cut",
+   "derived": "mask channel CELL of T0020.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 11.22 um, marching cubes 0.5",
+   "triangles": 7500,
+   "triangles_before_thinning": 43800,
+   "mask_volume_um3": 4648.591322806032,
+   "whole_mesh_volume_um3": 4599.855778647918,
+   "cut_mesh_volume_before_thinning_um3": 2377.9444171035575,
+   "cut_mesh_volume_um3": 2377.557403620807,
+   "specks_dropped_um3": 0.0
+  },
+  {
+   "node": "cellcut_t3",
+   "what": "the flat face that closes cell_t3 at the cut: a cut, not anatomy",
+   "derived": "the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping)",
+   "triangles": 156,
+   "area_um2": 316.67606136471125,
+   "area_before_thinning_um2": 315.0144303010903,
+   "rim_loops": 1
+  },
+  {
+   "node": "chromatin_t4",
+   "what": "chromatin mass(es) at 34.5 min (telophase and cytokinesis)",
+   "derived": "mask channel NUC > 0 of T0024.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5",
+   "triangles": 9000,
+   "triangles_before_thinning": 25756,
+   "mask_volume_um3": 688.8665804762809,
+   "mesh_volume_um3": 663.7781241623371,
+   "specks_dropped_um3": 0.0
+  },
+  {
+   "node": "cell_t4",
+   "what": "cell outline at 34.5 min, the part below the cut",
+   "derived": "mask channel CELL of T0024.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 9.96 um, marching cubes 0.5",
+   "triangles": 7500,
+   "triangles_before_thinning": 53444,
+   "mask_volume_um3": 4621.055649706359,
+   "whole_mesh_volume_um3": 4551.080803363595,
+   "cut_mesh_volume_before_thinning_um3": 2404.6184741790794,
+   "cut_mesh_volume_um3": 2403.934065084646,
+   "specks_dropped_um3": 0.0
+  },
+  {
+   "node": "cellcut_t4",
+   "what": "the flat face that closes cell_t4 at the cut: a cut, not anatomy",
+   "derived": "the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping)",
+   "triangles": 134,
+   "area_um2": 356.12011658880294,
+   "area_before_thinning_um2": 354.03912562868607,
+   "rim_loops": 1
+  },
+  {
+   "node": "chromatin_t5",
+   "what": "chromatin mass(es) at 58.5 min (two daughter cells)",
+   "derived": "mask channel NUC > 0 of T0040.tif, blur 0.3 um (xy) / 0.75 um (z), marching cubes 0.5",
+   "triangles": 9000,
+   "triangles_before_thinning": 41952,
+   "mask_volume_um3": 1457.1593352555815,
+   "mesh_volume_um3": 1423.7728083811805,
+   "specks_dropped_um3": 0.0
+  },
+  {
+   "node": "cell_t5",
+   "what": "cell outline at 58.5 min, the part below the cut",
+   "derived": "mask channel CELL of T0040.tif, blur 0.5 um (xy) / 0.75 um (z), cut at stack z = 7.63 um, marching cubes 0.5",
+   "triangles": 7500,
+   "triangles_before_thinning": 65504,
+   "mask_volume_um3": 5021.557267411246,
+   "whole_mesh_volume_um3": 4942.89835858448,
+   "cut_mesh_volume_before_thinning_um3": 3311.856342499402,
+   "cut_mesh_volume_um3": 3311.454982285748,
+   "specks_dropped_um3": 0.0
+  },
+  {
+   "node": "cellcut_t5",
+   "what": "the flat face that closes cell_t5 at the cut: a cut, not anatomy",
+   "derived": "the rim of the thinned cell surface in the cut plane, filled with triangles (ear clipping)",
+   "triangles": 186,
+   "area_um2": 438.529330044581,
+   "area_before_thinning_um2": 437.5007002960199,
+   "rim_loops": 1
+  }
+ ],
+ "triangles": 99840,
+ "sha1_of_chosen_masks": {
+  "T0001.tif": "7344f791069ae95a878391a909cf1596a5ef9dee",
+  "T0006.tif": "ad7971e7f39a4a08c2bbb945a302b9ec0f1aef1b",
+  "T0014.tif": "d7b0b583115e1ef760d9ac17051c93a82d9b9002",
+  "T0020.tif": "0ca22e6aa209ef5c71b23ba1f7d78a3954ccc4db",
+  "T0024.tif": "1d59483bfa7466f867a7ddc895de7cfc2442369b",
+  "T0040.tif": "ea143e10546739f4c10194f88c31ecb004bc3adb"
+ },
+ "per_time_point": [
+  {
+   "file": "T0001",
+   "minutes": 0.0,
+   "cell": {
+    "volume_um3": 4597.60285227319,
+    "equal_sphere_diameter_um": 20.63055653411536,
+    "longest_seen_from_above_um": 37.66832550010323,
+    "across_that_um": 18.413281819537048,
+    "height_um": 14.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 43.04427059259094,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.37961987437524,
+     34.0429313362347,
+     7.222682307263377
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 1424.5438052220043,
+    "masses": 1,
+    "centre_um": [
+     32.334106142621565,
+     32.10716188793513,
+     9.149420115976804
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 7.649420115976804,
+    "sd_um": [
+     4.076661275293361,
+     3.24511602381775,
+     2.3896945008243535
+    ],
+    "span95_um": [
+     14.952707751775563,
+     11.78032714612378,
+     8.621491771318318
+    ],
+    "span_full_um": [
+     18.44064384510609,
+     14.826518363571854,
+     12.545464234227097
+    ],
+    "thin_axis": [
+     0.03151627647713656,
+     -0.49848819997057736,
+     0.8663234031279026
+    ],
+    "thin_axis_out_of_image_plane_deg": 60.03416585519946
+   }
+  },
+  {
+   "file": "T0002",
+   "minutes": 1.5,
+   "cell": {
+    "volume_um3": 4907.664026435188,
+    "equal_sphere_diameter_um": 21.084277998701385,
+    "longest_seen_from_above_um": 37.23244708739441,
+    "across_that_um": 18.448896422280292,
+    "height_um": 15.0,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 52.539330282133065,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.79233944347869,
+     34.19521189159824,
+     7.6937703752430515
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 1675.0709551305733,
+    "masses": 1,
+    "centre_um": [
+     32.581978727433636,
+     31.324014472404183,
+     9.288655301419947
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 7.788655301419947,
+    "sd_um": [
+     4.357613066745905,
+     3.543609259023609,
+     2.5144952480076457
+    ],
+    "span95_um": [
+     16.076249177484204,
+     13.266784181006251,
+     9.316694638211743
+    ],
+    "span_full_um": [
+     19.912227391963015,
+     16.935236945728,
+     12.987717519049939
+    ],
+    "thin_axis": [
+     0.12588814594949846,
+     -0.5901657039166738,
+     0.7974061804563186
+    ],
+    "thin_axis_out_of_image_plane_deg": 52.88311983849628
+   }
+  },
+  {
+   "file": "T0003",
+   "minutes": 3.0,
+   "cell": {
+    "volume_um3": 4914.120667024077,
+    "equal_sphere_diameter_um": 21.093520274168547,
+    "longest_seen_from_above_um": 30.649840314949554,
+    "across_that_um": 19.311726372327158,
+    "height_um": 16.5,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 51.21002192559717,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.79327903800457,
+     34.21379380539191,
+     8.562454714082833
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 1266.1662096004418,
+    "masses": 1,
+    "centre_um": [
+     32.81413612274594,
+     30.727070992628786,
+     9.692210348706412
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.192210348706412,
+    "sd_um": [
+     4.318226838028114,
+     3.414054080365181,
+     2.6303013278993044
+    ],
+    "span95_um": [
+     15.031156668541435,
+     12.585874145713106,
+     9.825615711697196
+    ],
+    "span_full_um": [
+     18.211169054686522,
+     16.203495391423854,
+     13.136062708310863
+    ],
+    "thin_axis": [
+     -0.208726796501447,
+     0.7814784558681805,
+     -0.5879834584715186
+    ],
+    "thin_axis_out_of_image_plane_deg": 36.01403850428884
+   }
+  },
+  {
+   "file": "T0004",
+   "minutes": 4.5,
+   "cell": {
+    "volume_um3": 4876.994983637967,
+    "equal_sphere_diameter_um": 21.040266135971926,
+    "longest_seen_from_above_um": 27.651974977345578,
+    "across_that_um": 19.814609031778254,
+    "height_um": 16.5,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 67.41492379574905,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.849044046991345,
+     33.67583887075678,
+     8.800696262910433
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 999.070180533622,
+    "masses": 1,
+    "centre_um": [
+     32.98835250609988,
+     30.769004378204045,
+     9.810551701197491
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.310551701197491,
+    "sd_um": [
+     3.8527191854600455,
+     3.1235815674334697,
+     2.4631937132859902
+    ],
+    "span95_um": [
+     13.418136289801845,
+     11.72236897458015,
+     9.350674067258083
+    ],
+    "span_full_um": [
+     18.075881282866042,
+     15.089310091720089,
+     12.314381046831183
+    ],
+    "thin_axis": [
+     -0.24959175352974639,
+     0.8102892584821572,
+     -0.5302219102964176
+    ],
+    "thin_axis_out_of_image_plane_deg": 32.020449637738416
+   }
+  },
+  {
+   "file": "T0005",
+   "minutes": 6.0,
+   "cell": {
+    "volume_um3": 4839.916775550305,
+    "equal_sphere_diameter_um": 20.98680966669183,
+    "longest_seen_from_above_um": 24.844103013437728,
+    "across_that_um": 20.04152918172599,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 39.37284751263466,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.936900536801915,
+     33.49506930095017,
+     9.206248896474603
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 916.0358835485761,
+    "masses": 1,
+    "centre_um": [
+     33.321187602514264,
+     31.272863464250154,
+     10.14618424462296
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.64618424462296,
+    "sd_um": [
+     3.56446251749568,
+     3.1507903432814164,
+     2.4987252735128247
+    ],
+    "span95_um": [
+     12.365116927599647,
+     11.359231662501928,
+     9.082994036271945
+    ],
+    "span_full_um": [
+     17.622332427679886,
+     15.294373146283775,
+     12.166974196220728
+    ],
+    "thin_axis": [
+     -0.02817427410364541,
+     -0.9595399719935218,
+     0.280159333996574
+    ],
+    "thin_axis_out_of_image_plane_deg": 16.269714485973495
+   }
+  },
+  {
+   "file": "T0006",
+   "minutes": 7.5,
+   "cell": {
+    "volume_um3": 4815.799323938868,
+    "equal_sphere_diameter_um": 20.951892301867563,
+    "longest_seen_from_above_um": 22.69262022864768,
+    "across_that_um": 20.47876579763594,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 92.10207898855857,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.05088083649342,
+     33.61347665391554,
+     9.509261815098878
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 893.0578390998842,
+    "masses": 1,
+    "centre_um": [
+     33.49037607032412,
+     31.996316762720628,
+     10.56098160650683
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 9.06098160650683,
+    "sd_um": [
+     3.371515307477217,
+     3.1594676189595092,
+     2.5428875244916074
+    ],
+    "span95_um": [
+     12.596939171007698,
+     11.54426114364967,
+     9.202478902086487
+    ],
+    "span_full_um": [
+     15.942452530536547,
+     16.03868094936354,
+     12.67667417280228
+    ],
+    "thin_axis": [
+     -0.11957708653561809,
+     -0.9647322864983654,
+     0.23450572650425533
+    ],
+    "thin_axis_out_of_image_plane_deg": 13.562488843213808
+   }
+  },
+  {
+   "file": "T0007",
+   "minutes": 9.0,
+   "cell": {
+    "volume_um3": 4799.5627718697515,
+    "equal_sphere_diameter_um": 20.92831923192133,
+    "longest_seen_from_above_um": 22.30582577549117,
+    "across_that_um": 20.4570360279381,
+    "height_um": 18.0,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 40.51225467537971,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.34744742769603,
+     34.04884800465471,
+     9.841175714172667
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 935.6906571059283,
+    "masses": 1,
+    "centre_um": [
+     34.002139976965,
+     33.62872288256183,
+     10.80802552133543
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 9.30802552133543,
+    "sd_um": [
+     3.429516602861953,
+     3.0684688140706253,
+     2.4527663853023105
+    ],
+    "span95_um": [
+     12.41894027948225,
+     10.426058167497118,
+     9.115564387658473
+    ],
+    "span_full_um": [
+     17.59458267319733,
+     13.567481772396881,
+     12.17173705439183
+    ],
+    "thin_axis": [
+     -0.15926884183362267,
+     -0.8736796533555812,
+     0.45969261396442695
+    ],
+    "thin_axis_out_of_image_plane_deg": 27.36727422336973
+   }
+  },
+  {
+   "file": "T0008",
+   "minutes": 10.5,
+   "cell": {
+    "volume_um3": 4824.7246800470375,
+    "equal_sphere_diameter_um": 20.964828035470042,
+    "longest_seen_from_above_um": 22.257139605441107,
+    "across_that_um": 20.431016370068974,
+    "height_um": 18.0,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 68.61763135642438,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.46471212433644,
+     34.33540867847768,
+     10.032447405191585
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 839.6481283462098,
+    "masses": 1,
+    "centre_um": [
+     34.16406760209859,
+     34.85739969463102,
+     11.350291190772362
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 9.850291190772362,
+    "sd_um": [
+     3.0887339985450764,
+     2.9331140555970605,
+     2.681453371341128
+    ],
+    "span95_um": [
+     10.823133132967543,
+     10.54753729896392,
+     9.983985814956974
+    ],
+    "span_full_um": [
+     14.31683332834468,
+     13.800910176682036,
+     13.862569209711033
+    ],
+    "thin_axis": [
+     0.30849767572569675,
+     0.8545461431035362,
+     0.4178278035012907
+    ],
+    "thin_axis_out_of_image_plane_deg": 24.697523412416007
+   }
+  },
+  {
+   "file": "T0009",
+   "minutes": 12.0,
+   "cell": {
+    "volume_um3": 4808.962880962398,
+    "equal_sphere_diameter_um": 20.94197326664917,
+    "longest_seen_from_above_um": 21.971876215919135,
+    "across_that_um": 20.650171299267498,
+    "height_um": 18.0,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 93.49468774302474,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.32008906682293,
+     34.23172481285526,
+     10.176510948328627
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 850.7098728845264,
+    "masses": 1,
+    "centre_um": [
+     33.89304704530157,
+     35.029727761757165,
+     10.862192365645404
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 9.362192365645404,
+    "sd_um": [
+     3.6847976427257563,
+     3.420709437409428,
+     2.129419763251385
+    ],
+    "span95_um": [
+     12.79529487113031,
+     11.944059857381358,
+     7.786263457370763
+    ],
+    "span_full_um": [
+     16.51652536948718,
+     14.770628894719875,
+     11.217409079929695
+    ],
+    "thin_axis": [
+     0.36800209524924965,
+     0.8802773546384406,
+     0.2994766047672351
+    ],
+    "thin_axis_out_of_image_plane_deg": 17.426169513961174
+   }
+  },
+  {
+   "file": "T0010",
+   "minutes": 13.5,
+   "cell": {
+    "volume_um3": 4885.350636164764,
+    "equal_sphere_diameter_um": 21.052275228173336,
+    "longest_seen_from_above_um": 21.69633924810368,
+    "across_that_um": 20.47579302538851,
+    "height_um": 19.5,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 30.25759021067422,
+    "voxels_in_last_slice": 18,
+    "centre_um": [
+     34.356405143352006,
+     34.14413204186386,
+     10.6680891227661
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 835.660203276602,
+    "masses": 1,
+    "centre_um": [
+     33.992906514676605,
+     34.41916984068965,
+     10.722630951028293
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 9.222630951028293,
+    "sd_um": [
+     3.740911791563883,
+     3.569172502588839,
+     1.833426385082432
+    ],
+    "span95_um": [
+     13.099798556787565,
+     12.116899086971806,
+     6.9202515906202215
+    ],
+    "span_full_um": [
+     15.880015616794536,
+     15.282050276759549,
+     9.961666444450557
+    ],
+    "thin_axis": [
+     -0.5007423782618986,
+     -0.7855370910476537,
+     -0.36357743219431043
+    ],
+    "thin_axis_out_of_image_plane_deg": 21.320061644400198
+   }
+  },
+  {
+   "file": "T0011",
+   "minutes": 15.0,
+   "cell": {
+    "volume_um3": 4964.87176106468,
+    "equal_sphere_diameter_um": 21.165886895707388,
+    "longest_seen_from_above_um": 21.731071454469667,
+    "across_that_um": 20.511116473847316,
+    "height_um": 19.5,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 28.991582252068607,
+    "voxels_in_last_slice": 57,
+    "centre_um": [
+     34.21805737132544,
+     34.13106296875394,
+     10.822180573351948
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 783.8646526701498,
+    "masses": 1,
+    "centre_um": [
+     33.54039220005371,
+     33.47337518695867,
+     9.839508509478529
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.339508509478529,
+    "sd_um": [
+     3.6904223181556906,
+     3.5580438066084548,
+     1.7446680920196496
+    ],
+    "span95_um": [
+     13.601869092068116,
+     12.294026075437909,
+     6.847329021402544
+    ],
+    "span_full_um": [
+     16.9570060783172,
+     14.831413289622692,
+     11.655413000088345
+    ],
+    "thin_axis": [
+     -0.4677277113461465,
+     -0.8617718627979368,
+     -0.1964180351410451
+    ],
+    "thin_axis_out_of_image_plane_deg": 11.32757317334274
+   }
+  },
+  {
+   "file": "T0012",
+   "minutes": 16.5,
+   "cell": {
+    "volume_um3": 4901.82456472612,
+    "equal_sphere_diameter_um": 21.07591219247781,
+    "longest_seen_from_above_um": 21.619281974223096,
+    "across_that_um": 20.81322837862223,
+    "height_um": 18.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 101.72373947396125,
+    "voxels_in_last_slice": 31,
+    "centre_um": [
+     34.13836427638887,
+     33.884702198670404,
+     10.737937046004843
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 774.1796917868168,
+    "masses": 1,
+    "centre_um": [
+     33.76161462301271,
+     32.79536184126428,
+     9.615034954314098
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.115034954314098,
+    "sd_um": [
+     3.68722908900945,
+     3.455943446641278,
+     1.6644459360026365
+    ],
+    "span95_um": [
+     12.873912419898833,
+     11.970225750922605,
+     6.228657696798624
+    ],
+    "span_full_um": [
+     15.850727966461543,
+     15.418678315846101,
+     9.260383140946335
+    ],
+    "thin_axis": [
+     -0.509269223976177,
+     -0.8161485230594611,
+     -0.2730319501790262
+    ],
+    "thin_axis_out_of_image_plane_deg": 15.844765514184074
+   }
+  },
+  {
+   "file": "T0013",
+   "minutes": 18.0,
+   "cell": {
+    "volume_um3": 4864.08170246019,
+    "equal_sphere_diameter_um": 21.021679620580695,
+    "longest_seen_from_above_um": 21.515814007858623,
+    "across_that_um": 21.00590579625763,
+    "height_um": 18.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 110.52249478627027,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.172586436462055,
+     33.883185688459804,
+     10.743966863501049
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 732.3064785559361,
+    "masses": 1,
+    "centre_um": [
+     33.943897709910594,
+     34.321397285774,
+     10.098403565640195
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.598403565640195,
+    "sd_um": [
+     3.833951166617524,
+     3.4839472772206164,
+     1.3786505311711745
+    ],
+    "span95_um": [
+     13.488824820603433,
+     12.066243323362745,
+     5.059806968616513
+    ],
+    "span_full_um": [
+     17.46306943285486,
+     14.46292248607919,
+     7.690526842004066
+    ],
+    "thin_axis": [
+     -0.5029865102832806,
+     -0.8309564784810624,
+     -0.2377307328542091
+    ],
+    "thin_axis_out_of_image_plane_deg": 13.752644987383311
+   }
+  },
+  {
+   "file": "T0014",
+   "minutes": 19.5,
+   "cell": {
+    "volume_um3": 4896.697232493767,
+    "equal_sphere_diameter_um": 21.06856112672631,
+    "longest_seen_from_above_um": 21.814275854519725,
+    "across_that_um": 21.066834280821542,
+    "height_um": 18.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 107.23087409389566,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.200413682167216,
+     33.80403494792614,
+     10.782600686432298
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 731.167071393191,
+    "masses": 1,
+    "centre_um": [
+     34.01580933537023,
+     34.532755925587345,
+     10.259309460424648
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.759309460424648,
+    "sd_um": [
+     3.968218662348029,
+     3.5900432040546897,
+     1.2666690730355468
+    ],
+    "span95_um": [
+     14.050953922314132,
+     12.708478902420588,
+     4.6295117694898655
+    ],
+    "span_full_um": [
+     17.468345520392212,
+     15.393380719488466,
+     6.731734903328962
+    ],
+    "thin_axis": [
+     -0.44203974769929305,
+     -0.8969942210074703,
+     -0.0014929612009295656
+    ],
+    "thin_axis_out_of_image_plane_deg": 0.08554040756737538
+   }
+  },
+  {
+   "file": "T0015",
+   "minutes": 21.0,
+   "cell": {
+    "volume_um3": 4852.640155534292,
+    "equal_sphere_diameter_um": 21.005183915689273,
+    "longest_seen_from_above_um": 21.3241205483724,
+    "across_that_um": 20.839064206771017,
+    "height_um": 18.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 116.092929804135,
+    "voxels_in_last_slice": 7,
+    "centre_um": [
+     34.442495261364655,
+     33.589953716958576,
+     10.861807091005145
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 725.5649861763611,
+    "masses": 1,
+    "centre_um": [
+     34.48926350525323,
+     34.06754478955534,
+     10.369094745795982
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.869094745795982,
+    "sd_um": [
+     3.8457530152406596,
+     3.507446704041199,
+     1.3182672629334191
+    ],
+    "span95_um": [
+     13.59586238241802,
+     12.389266058059446,
+     4.8920671627917365
+    ],
+    "span_full_um": [
+     17.170728663427102,
+     15.865194059750435,
+     7.16867347109468
+    ],
+    "thin_axis": [
+     0.4286817550886937,
+     0.8684653789498491,
+     0.24899766749825536
+    ],
+    "thin_axis_out_of_image_plane_deg": 14.418207248034813
+   }
+  },
+  {
+   "file": "T0016",
+   "minutes": 22.5,
+   "cell": {
+    "volume_um3": 4831.3237465312695,
+    "equal_sphere_diameter_um": 20.974381966891222,
+    "longest_seen_from_above_um": 21.32087455258314,
+    "across_that_um": 21.03791783778466,
+    "height_um": 19.5,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 53.931939036599246,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.26517274816946,
+     33.73514677400286,
+     10.97436127352233
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 759.2724480742357,
+    "masses": 1,
+    "centre_um": [
+     33.273504234058265,
+     33.928112425826306,
+     10.038290189457888
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.538290189457888,
+    "sd_um": [
+     4.075828107739966,
+     3.469755268411135,
+     1.4235697317884897
+    ],
+    "span95_um": [
+     14.288354836824539,
+     12.502318230010093,
+     5.264364980624286
+    ],
+    "span_full_um": [
+     18.437234166804018,
+     15.878827419378016,
+     7.562054016895427
+    ],
+    "thin_axis": [
+     0.4787945817177009,
+     0.8410261011475195,
+     0.2518548107667874
+    ],
+    "thin_axis_out_of_image_plane_deg": 14.587297516193216,
+    "extent_along_first_division_axis_um": 6.3601261490295045
+   }
+  },
+  {
+   "file": "T0017",
+   "minutes": 24.0,
+   "cell": {
+    "volume_um3": 4874.336366924896,
+    "equal_sphere_diameter_um": 21.036442184882066,
+    "longest_seen_from_above_um": 21.32087455258314,
+    "across_that_um": 21.03791783778466,
+    "height_um": 19.5,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 44.24697815326628,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.10975586347278,
+     33.795027823807125,
+     11.051354569449991
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 731.7842502730113,
+    "masses": 1,
+    "centre_um": [
+     32.90220203473863,
+     32.497386604733705,
+     10.181198910081743
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.681198910081743,
+    "sd_um": [
+     3.7936262412856108,
+     3.5911054157628928,
+     1.3539999773241538
+    ],
+    "span95_um": [
+     13.459677271367708,
+     12.53233659969424,
+     4.874891620003925
+    ],
+    "span_full_um": [
+     17.2233938896522,
+     15.058753420850918,
+     7.384793699594768
+    ],
+    "thin_axis": [
+     0.5027929110219106,
+     0.8232900761655572,
+     0.26342501611165103
+    ],
+    "thin_axis_out_of_image_plane_deg": 15.273387982364666,
+    "extent_along_first_division_axis_um": 6.649779128273858
+   }
+  },
+  {
+   "file": "T0018",
+   "minutes": 25.5,
+   "cell": {
+    "volume_um3": 4821.069082066564,
+    "equal_sphere_diameter_um": 20.95953181981648,
+    "longest_seen_from_above_um": 21.464811080213995,
+    "across_that_um": 20.489791383781746,
+    "height_um": 18.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 128.81630978812143,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.772970257744795,
+     33.96239606295388,
+     10.995769283794031
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 729.5529112459689,
+    "masses": 1,
+    "centre_um": [
+     33.22238008376143,
+     32.65505772313011,
+     10.643904145246307
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 9.143904145246307,
+    "sd_um": [
+     3.730292307285064,
+     3.471674066662119,
+     1.3879573098822968
+    ],
+    "span95_um": [
+     13.328498987000238,
+     12.297188583403516,
+     5.017837625990012
+    ],
+    "span_full_um": [
+     16.64763117985672,
+     14.596707338861307,
+     7.2021706183679575
+    ],
+    "thin_axis": [
+     -0.4429913051093756,
+     -0.8595971931224393,
+     -0.2546593198245759
+    ],
+    "thin_axis_out_of_image_plane_deg": 14.753399194574982,
+    "extent_along_first_division_axis_um": 6.055750513462234
+   }
+  },
+  {
+   "file": "T0019",
+   "minutes": 27.0,
+   "cell": {
+    "volume_um3": 4819.407446620894,
+    "equal_sphere_diameter_um": 20.957123564002032,
+    "longest_seen_from_above_um": 21.600144017506604,
+    "across_that_um": 20.638570606795287,
+    "height_um": 19.5,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 66.21221623507371,
+    "voxels_in_last_slice": 38,
+    "centre_um": [
+     33.79303993830554,
+     33.749050221238996,
+     11.196147821975295
+    ],
+    "pieces": 1
+   },
+   "chromatin": {
+    "volume_um3": 1170.4085326314096,
+    "masses": 1,
+    "centre_um": [
+     34.03980259094559,
+     32.90108531592799,
+     12.219177179247962
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 10.719177179247962,
+    "sd_um": [
+     3.776602624491026,
+     3.129584356863284,
+     2.923327379134558
+    ],
+    "span95_um": [
+     12.000864131096694,
+     11.052459967905389,
+     10.361517354581864
+    ],
+    "span_full_um": [
+     14.28379028405653,
+     14.186667406110274,
+     13.061192939029661
+    ],
+    "thin_axis": [
+     -0.7012549000562902,
+     0.5874833405334096,
+     -0.4038624638942681
+    ],
+    "thin_axis_out_of_image_plane_deg": 23.81986289881748,
+    "extent_along_first_division_axis_um": 12.012523708948267
+   }
+  },
+  {
+   "file": "T0020",
+   "minutes": 28.5,
+   "cell": {
+    "volume_um3": 4648.591322806032,
+    "equal_sphere_diameter_um": 20.70654219163979,
+    "longest_seen_from_above_um": 22.798370139531556,
+    "across_that_um": 19.76703879997546,
+    "height_um": 18.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 61.84448877788434,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.944483617479996,
+     33.847567007957814,
+     10.829218411699824
+    ],
+    "pieces": 1,
+    "neck_um2": 222.18439673528562,
+    "lobes_um2": [
+     247.061453121886,
+     239.65530656404312
+    ],
+    "neck_over_smaller_lobe": 0.9270998415213946,
+    "neck_equal_circle_diameter_um": 16.81945183846643,
+    "halves_um3": [
+     3948.4256212991954,
+     700.165701506836
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 878.3879718795416,
+    "masses": 2,
+    "centre_um": [
+     34.10885479224765,
+     33.400179509648716,
+     11.215544265484812
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 9.715544265484812,
+    "sd_um": [
+     6.193206603984561,
+     3.002484665880648,
+     2.7184744453739875
+    ],
+    "span95_um": [
+     16.60220317855558,
+     10.407527343844375,
+     9.314105656958343
+    ],
+    "span_full_um": [
+     18.410831743019152,
+     13.709567245911531,
+     11.541911287249366
+    ],
+    "thin_axis": [
+     -0.9523717540545379,
+     0.27065943638926193,
+     -0.14046889895108483
+    ],
+    "thin_axis_out_of_image_plane_deg": 8.074980308443479,
+    "each_um3": [
+     447.7870149588064,
+     430.6009569207352
+    ],
+    "centre_to_centre_um": 12.052980845400247,
+    "axis": [
+     0.2180545604766592,
+     0.9474450053151005,
+     0.23409436250965227
+    ],
+    "axis_in_plane_deg": 77.03906787436154,
+    "axis_out_of_plane_deg": 13.53824456664868,
+    "each_span95_um": [
+     [
+      10.814710954585887,
+      9.781433529303312,
+      4.968586511948255
+     ],
+     [
+      10.448965266391735,
+      8.992820845492854,
+      5.257188727634389
+     ]
+    ],
+    "extent_along_first_division_axis_um": 16.537380129506083
+   }
+  },
+  {
+   "file": "T0021",
+   "minutes": 30.0,
+   "cell": {
+    "volume_um3": 4620.485946124987,
+    "equal_sphere_diameter_um": 20.664727231900414,
+    "longest_seen_from_above_um": 24.736868198192273,
+    "across_that_um": 18.65984410599194,
+    "height_um": 18.0,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 35.574823636817804,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.13157434661497,
+     34.501690745861914,
+     10.411709855739591
+    ],
+    "pieces": 1,
+    "neck_um2": 199.11140168969828,
+    "lobes_um2": [
+     212.40448525505724,
+     232.9138141844682
+    ],
+    "neck_over_smaller_lobe": 0.9374161823871257,
+    "neck_equal_circle_diameter_um": 15.922201808762868,
+    "halves_um3": [
+     530.204133064032,
+     4090.281813060955
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 684.3089518253006,
+    "masses": 2,
+    "centre_um": [
+     33.92628594221606,
+     33.63210015174905,
+     10.418828916331345
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.918828916331345,
+    "sd_um": [
+     7.16049249804367,
+     2.8496647334306866,
+     2.511872218791896
+    ],
+    "span95_um": [
+     17.920925256019018,
+     9.959471772588675,
+     8.799655281082835
+    ],
+    "span_full_um": [
+     19.975679933899595,
+     12.194161250668596,
+     11.266146547327654
+    ],
+    "thin_axis": [
+     -0.8983638588474222,
+     0.3607226231899134,
+     -0.2506423073540384
+    ],
+    "thin_axis_out_of_image_plane_deg": 14.515523870673572,
+    "each_um3": [
+     363.7082614079109,
+     320.6006904173897
+    ],
+    "centre_to_centre_um": 14.151581881675483,
+    "axis": [
+     0.33472817437312335,
+     0.93386840341844,
+     0.12588428963746726
+    ],
+    "axis_in_plane_deg": 70.28070363733563,
+    "axis_out_of_plane_deg": 7.23182524826864,
+    "each_span95_um": [
+     [
+      10.084162242167457,
+      9.042399156118186,
+      4.096779058922612
+     ],
+     [
+      9.746838466968374,
+      8.364361962104356,
+      4.086444569722098
+     ]
+    ],
+    "extent_along_first_division_axis_um": 18.097511456822126
+   }
+  },
+  {
+   "file": "T0022",
+   "minutes": 31.5,
+   "cell": {
+    "volume_um3": 4644.650873034871,
+    "equal_sphere_diameter_um": 20.700689798288707,
+    "longest_seen_from_above_um": 26.89381193380679,
+    "across_that_um": 17.917128804349016,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 28.6750802624172,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     34.01718411924851,
+     34.87235182766099,
+     9.842625954432554
+    ],
+    "pieces": 1,
+    "neck_um2": 202.62457377482886,
+    "lobes_um2": [
+     209.46101675129918,
+     216.48736092156037
+    ],
+    "neck_over_smaller_lobe": 0.9673617407071623,
+    "neck_equal_circle_diameter_um": 16.062055287702737,
+    "halves_um3": [
+     622.5435885448292,
+     4022.1072844900423
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 633.1780553971163,
+    "masses": 2,
+    "centre_um": [
+     33.81336272675768,
+     34.528855104025354,
+     9.909959136237534
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.409959136237534,
+    "sd_um": [
+     7.810801162326644,
+     2.7808007455303354,
+     2.4158794722056713
+    ],
+    "span95_um": [
+     19.106037090941356,
+     9.67592866520647,
+     8.425546107125836
+    ],
+    "span_full_um": [
+     20.92256273074979,
+     11.757069542238675,
+     10.457120491297662
+    ],
+    "thin_axis": [
+     -0.9076817508793547,
+     0.35577447949018365,
+     -0.22257214305496117
+    ],
+    "thin_axis_out_of_image_plane_deg": 12.860152395363968,
+    "each_um3": [
+     323.4017330258046,
+     309.77632237131166
+    ],
+    "centre_to_centre_um": 15.459326744800052,
+    "axis": [
+     0.3419500691475965,
+     0.935870266021565,
+     0.08495290099036737
+    ],
+    "axis_in_plane_deg": 69.92861067853465,
+    "axis_out_of_plane_deg": 4.873316498855987,
+    "each_span95_um": [
+     [
+      9.74282459493078,
+      8.570323216555103,
+      3.8539166580640316
+     ],
+     [
+      9.681240550271845,
+      8.297536397800538,
+      3.851937233462305
+     ]
+    ],
+    "extent_along_first_division_axis_um": 19.455432841129223
+   }
+  },
+  {
+   "file": "T0023",
+   "minutes": 33.0,
+   "cell": {
+    "volume_um3": 4747.007616488136,
+    "equal_sphere_diameter_um": 20.851650423985532,
+    "longest_seen_from_above_um": 28.87599912785827,
+    "across_that_um": 17.538892895046683,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 27.915475487253833,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.770616900613845,
+     35.09380613287615,
+     9.49273295062457
+    ],
+    "pieces": 1,
+    "neck_um2": 161.1311629315298,
+    "lobes_um2": [
+     223.51370509182152,
+     220.7601377818543
+    ],
+    "neck_over_smaller_lobe": 0.7298924731182795,
+    "neck_equal_circle_diameter_um": 14.323357446268956,
+    "halves_um3": [
+     2510.0665042289074,
+     2236.9411122592282
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 663.6097217020988,
+    "masses": 2,
+    "centre_um": [
+     33.57690276035086,
+     34.61788043283306,
+     9.682769351838603
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.182769351838603,
+    "sd_um": [
+     8.168352981282638,
+     2.9015892157389853,
+     2.4528362906282815
+    ],
+    "span95_um": [
+     19.91152404940579,
+     10.088107458129791,
+     8.570945780226051
+    ],
+    "span_full_um": [
+     22.16919584296435,
+     12.157256294395326,
+     10.428092246629163
+    ],
+    "thin_axis": [
+     -0.9603912654205937,
+     0.24139692798907908,
+     -0.13919820566826901
+    ],
+    "thin_axis_out_of_image_plane_deg": 8.001452532333388,
+    "each_um3": [
+     345.5252221024378,
+     318.08449959966106
+    ],
+    "centre_to_centre_um": 16.189034032563306,
+    "axis": [
+     0.2155926666637455,
+     0.9686744162971245,
+     0.12324640884115202
+    ],
+    "axis_in_plane_deg": 77.45249814750912,
+    "axis_out_of_plane_deg": 7.079499360638117,
+    "each_span95_um": [
+     [
+      10.464388173982535,
+      8.889862853754053,
+      3.7477741593792997
+     ],
+     [
+      9.87378394828756,
+      8.330299826492494,
+      3.762113759424916
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0024",
+   "minutes": 34.5,
+   "cell": {
+    "volume_um3": 4621.055649706359,
+    "equal_sphere_diameter_um": 20.665576513803057,
+    "longest_seen_from_above_um": 29.46369385958901,
+    "across_that_um": 18.762959509112793,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 30.13098941481366,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.77370410530845,
+     35.073778944186564,
+     9.460828984137422
+    ],
+    "pieces": 1,
+    "neck_um2": 88.2091045158463,
+    "lobes_um2": [
+     233.19866597515448,
+     229.49559269623305
+    ],
+    "neck_over_smaller_lobe": 0.3843607778237485,
+    "neck_equal_circle_diameter_um": 10.597703528371255,
+    "halves_um3": [
+     2363.890060308406,
+     2257.1655893979528
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 688.8665804762809,
+    "masses": 2,
+    "centre_um": [
+     33.32155342533016,
+     34.69574106693689,
+     9.96197450034459
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.46197450034459,
+    "sd_um": [
+     8.504231223581577,
+     2.8942722342402973,
+     2.5020201834702642
+    ],
+    "span95_um": [
+     20.838218332795662,
+     10.045099231050644,
+     8.67692977596832
+    ],
+    "span_full_um": [
+     23.061468713973934,
+     12.173387270189338,
+     10.701720768091377
+    ],
+    "thin_axis": [
+     0.960166363062755,
+     -0.18453225026386286,
+     0.20982946374472172
+    ],
+    "thin_axis_out_of_image_plane_deg": 12.112358575102036,
+    "each_um3": [
+     353.2162204509669,
+     335.65036002531394
+    ],
+    "centre_to_centre_um": 16.837385241877403,
+    "axis": [
+     0.14929759355121144,
+     0.982289588510022,
+     0.11321392522401513
+    ],
+    "axis_in_plane_deg": 81.3577917043902,
+    "axis_out_of_plane_deg": 6.500617692219117,
+    "each_span95_um": [
+     [
+      9.986589286609526,
+      9.007080717715182,
+      3.813942140159829
+     ],
+     [
+      10.064813940374675,
+      8.578092936480724,
+      3.8340753072432348
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0025",
+   "minutes": 36.0,
+   "cell": {
+    "volume_um3": 4576.1914926732725,
+    "equal_sphere_diameter_um": 20.598480705440075,
+    "longest_seen_from_above_um": 28.424141464736163,
+    "across_that_um": 17.376683078192624,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 29.497985435510852,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.77342066910296,
+     34.96464962485129,
+     9.536272836675623
+    ],
+    "pieces": 1,
+    "neck_um2": 90.48791884133641,
+    "lobes_um2": [
+     230.35014806829184,
+     229.30569150244222
+    ],
+    "neck_over_smaller_lobe": 0.39461697722567285,
+    "neck_equal_circle_diameter_um": 10.733722401365497,
+    "halves_um3": [
+     2326.764376922297,
+     2249.427115750976
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 786.7606458754601,
+    "masses": 2,
+    "centre_um": [
+     33.46602403583011,
+     34.733794926847736,
+     9.559060463432296
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.059060463432296,
+    "sd_um": [
+     8.609495114280266,
+     2.9221330796201053,
+     2.65008651764594
+    ],
+    "span95_um": [
+     21.42371457871027,
+     10.236316637162911,
+     9.209753638157734
+    ],
+    "span_full_um": [
+     24.14557317721139,
+     13.26655083927948,
+     11.352889779239796
+    ],
+    "thin_axis": [
+     0.9915295645532647,
+     -0.12987832403601515,
+     0.0008623006490665087
+    ],
+    "thin_axis_out_of_image_plane_deg": 0.04940619398566852,
+    "each_um3": [
+     396.4662173368313,
+     390.2944285386289
+    ],
+    "centre_to_centre_um": 17.011932698549955,
+    "axis": [
+     0.11476112309134379,
+     0.9830714755940505,
+     0.14282982356689328
+    ],
+    "axis_in_plane_deg": 83.34158157285096,
+    "axis_out_of_plane_deg": 8.211629203906089,
+    "each_span95_um": [
+     [
+      10.46383422904824,
+      9.50723105041132,
+      4.372558675079277
+     ],
+     [
+      10.506505543339316,
+      9.179467294493941,
+      4.099968891038635
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0026",
+   "minutes": 37.5,
+   "cell": {
+    "volume_um3": 4580.464269533567,
+    "equal_sphere_diameter_um": 20.60488962529195,
+    "longest_seen_from_above_um": 28.630088596897092,
+    "across_that_um": 17.42016979686645,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 28.738380660347485,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.63226119537316,
+     35.05113360092834,
+     9.40468719229693
+    ],
+    "pieces": 1,
+    "neck_um2": 103.4012000191137,
+    "lobes_um2": [
+     220.00053300669094,
+     225.41271702972995
+    ],
+    "neck_over_smaller_lobe": 0.4700043159257661,
+    "neck_equal_circle_diameter_um": 11.47407934596087,
+    "halves_um3": [
+     2285.6507684665794,
+     2294.8135010669876
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 914.7540504904879,
+    "masses": 2,
+    "centre_um": [
+     33.203725316908354,
+     34.68480764226873,
+     9.59239412497405
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 8.09239412497405,
+    "sd_um": [
+     8.716763537017657,
+     3.0660191233663063,
+     2.748748623408138
+    ],
+    "span95_um": [
+     21.905199204593064,
+     10.698617952608203,
+     9.611919735203394
+    ],
+    "span_full_um": [
+     24.594997282344742,
+     13.238646785445443,
+     12.08660190358755
+    ],
+    "thin_axis": [
+     0.9866666967012143,
+     -0.1432823522068431,
+     0.0771945410426706
+    ],
+    "thin_axis_out_of_image_plane_deg": 4.4273259203926445,
+    "each_um3": [
+     460.7002961365837,
+     454.0537543539042
+    ],
+    "centre_to_centre_um": 17.206370547493332,
+    "axis": [
+     0.11751711134522891,
+     0.9848104721003978,
+     0.1278204310056271
+    ],
+    "axis_in_plane_deg": 83.19509129871828,
+    "axis_out_of_plane_deg": 7.343661452247201,
+    "each_span95_um": [
+     [
+      10.590373368834516,
+      9.992656327438356,
+      4.603294454996783
+     ],
+     [
+      11.192757003476885,
+      9.477732750857626,
+      4.521427739966509
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0027",
+   "minutes": 39.0,
+   "cell": {
+    "volume_um3": 4610.088855764938,
+    "equal_sphere_diameter_um": 20.64921555947754,
+    "longest_seen_from_above_um": 28.771566954296336,
+    "across_that_um": 17.121762375226496,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 25.320159172112323,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.622354095239665,
+     35.33439154002185,
+     9.219554863292313
+    ],
+    "pieces": 1,
+    "neck_um2": 123.62567715783841,
+    "lobes_um2": [
+     202.8144749686197,
+     219.52578002221384
+    ],
+    "neck_over_smaller_lobe": 0.6095505617977528,
+    "neck_equal_circle_diameter_um": 12.546118957750336,
+    "halves_um3": [
+     2275.8233816879033,
+     2334.265474077035
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1003.3429573939159,
+    "masses": 2,
+    "centre_um": [
+     33.14369223858338,
+     35.01907665874859,
+     9.488064256648055
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 7.988064256648055,
+    "sd_um": [
+     9.026531850366867,
+     3.1213505867461886,
+     2.8518588779278713
+    ],
+    "span95_um": [
+     22.7078385403936,
+     10.88697118193502,
+     9.932333145643259
+    ],
+    "span_full_um": [
+     25.626879804809363,
+     14.05432271996589,
+     12.468513956435967
+    ],
+    "thin_axis": [
+     -0.9712808480835423,
+     0.1980736230445555,
+     -0.13183457058039771
+    ],
+    "thin_axis_out_of_image_plane_deg": 7.575618015641731,
+    "each_um3": [
+     502.4310834721213,
+     500.9118739217946
+    ],
+    "centre_to_centre_um": 17.812756376029633,
+    "axis": [
+     0.16856834507807592,
+     0.9791151260096245,
+     0.11365862508756701
+    ],
+    "axis_in_plane_deg": 80.23149426215211,
+    "axis_out_of_plane_deg": 6.526262648940721,
+    "each_span95_um": [
+     [
+      10.864773005162427,
+      10.27446263058275,
+      4.863096953957218
+     ],
+     [
+      11.349823508468994,
+      9.945121020190191,
+      4.714988157918244
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0028",
+   "minutes": 40.5,
+   "cell": {
+    "volume_um3": 4726.498287558725,
+    "equal_sphere_diameter_um": 20.821577392508612,
+    "longest_seen_from_above_um": 29.297548365059534,
+    "across_that_um": 16.736080490967154,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 24.43395360108839,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.98881506110954,
+     35.66517627972504,
+     9.085153479916029
+    ],
+    "pieces": 1,
+    "neck_um2": 123.05597357646589,
+    "lobes_um2": [
+     208.03675779786786,
+     229.78044448691932
+    ],
+    "neck_over_smaller_lobe": 0.5915107256960292,
+    "neck_equal_circle_diameter_um": 12.517177468320948,
+    "halves_um3": [
+     2302.9792523999936,
+     2423.5190351587307
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1108.8330705447288,
+    "masses": 2,
+    "centre_um": [
+     33.397907684515474,
+     35.30208944872452,
+     9.408267682822402
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 7.908267682822402,
+    "sd_um": [
+     9.252133372920696,
+     3.226214653343594,
+     2.900153727060259
+    ],
+    "span95_um": [
+     23.30382727842118,
+     11.215833332024033,
+     10.152007087459136
+    ],
+    "span_full_um": [
+     26.240734433346805,
+     14.521251800754065,
+     12.837292143248387
+    ],
+    "thin_axis": [
+     -0.9767403231305593,
+     0.20641840085351235,
+     -0.058049848922192636
+    ],
+    "thin_axis_out_of_image_plane_deg": 3.3278821734362527,
+    "each_um3": [
+     548.2922217726098,
+     560.5408487721191
+    ],
+    "centre_to_centre_um": 18.256612923153458,
+    "axis": [
+     0.18508163757786902,
+     0.9788863070935945,
+     0.0867547417502882
+    ],
+    "axis_in_plane_deg": 79.2932665373112,
+    "axis_out_of_plane_deg": 4.976936977439338,
+    "each_span95_um": [
+     [
+      11.22502884915652,
+      10.351820533043316,
+      4.957292945785753
+     ],
+     [
+      11.835243993267113,
+      10.276052775295817,
+      4.9131136707969265
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0029",
+   "minutes": 42.0,
+   "cell": {
+    "volume_um3": 4614.076780834546,
+    "equal_sphere_diameter_um": 20.655167996524582,
+    "longest_seen_from_above_um": 31.31627777681597,
+    "across_that_um": 18.71899603399044,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 21.838637285946877,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.63475807754305,
+     35.1971319555126,
+     9.131407618146087
+    ],
+    "pieces": 1,
+    "neck_um2": 109.76289001110692,
+    "lobes_um2": [
+     197.9719945269532,
+     220.57023658806347
+    ],
+    "neck_over_smaller_lobe": 0.5544364508393286,
+    "neck_equal_circle_diameter_um": 11.821778720080896,
+    "halves_um3": [
+     2247.48062851462,
+     2366.5961523199257
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1167.4650641276514,
+    "masses": 2,
+    "centre_um": [
+     33.12814370195884,
+     34.87043704139759,
+     9.432155056728071
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 7.932155056728071,
+    "sd_um": [
+     9.51976106180953,
+     3.266249563334583,
+     2.881449190118475
+    ],
+    "span95_um": [
+     24.037705781127826,
+     11.393141871803378,
+     10.143498591463946
+    ],
+    "span_full_um": [
+     27.169427716598676,
+     14.939544687574813,
+     12.77243291488033
+    ],
+    "thin_axis": [
+     -0.9695476026338004,
+     0.23978142749807504,
+     -0.049822818607897765
+    ],
+    "thin_axis_out_of_image_plane_deg": 2.8558195681808023,
+    "each_um3": [
+     577.7269068101904,
+     589.7381573174612
+    ],
+    "centre_to_centre_um": 18.77293233552279,
+    "axis": [
+     0.2163995952101973,
+     0.973111308518951,
+     0.0789024487921492
+    ],
+    "axis_in_plane_deg": 77.46262834789383,
+    "axis_out_of_plane_deg": 4.525481255023462,
+    "each_span95_um": [
+     [
+      11.281625304577531,
+      10.278039024355106,
+      5.100729454798316
+     ],
+     [
+      11.889736695837254,
+      10.44009059603863,
+      5.038857716156234
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0030",
+   "minutes": 43.5,
+   "cell": {
+    "volume_um3": 4827.003494372528,
+    "equal_sphere_diameter_um": 20.968128218997602,
+    "longest_seen_from_above_um": 34.33474423816699,
+    "across_that_um": 19.692135326112588,
+    "height_um": 17.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 23.86425001971586,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     32.90145226976387,
+     35.14678196370657,
+     8.845100517339732
+    ],
+    "pieces": 1,
+    "neck_um2": 99.88802793398311,
+    "lobes_um2": [
+     196.83258736420817,
+     222.5641991228673
+    ],
+    "neck_over_smaller_lobe": 0.5074770863482875,
+    "neck_equal_circle_diameter_um": 11.27747255421878,
+    "halves_um3": [
+     2411.8875870390416,
+     2415.115907333486
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1218.1686828698064,
+    "masses": 2,
+    "centre_um": [
+     32.396851786928735,
+     34.80916617686298,
+     9.377221442768619
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 7.877221442768619,
+    "sd_um": [
+     9.934184101297873,
+     3.2139912815200793,
+     2.8831421460468243
+    ],
+    "span95_um": [
+     25.524519676992107,
+     11.24930032937966,
+     10.186749669843397
+    ],
+    "span_full_um": [
+     28.71532853629158,
+     14.633305899271745,
+     12.829711185242918
+    ],
+    "thin_axis": [
+     -0.9613519865732553,
+     0.2591267891353643,
+     -0.09303582677684995
+    ],
+    "thin_axis_out_of_image_plane_deg": 5.338280249667712,
+    "each_um3": [
+     603.2686173750586,
+     614.9000654947478
+    ],
+    "centre_to_centre_um": 19.55141496611985,
+    "axis": [
+     0.22854584321161328,
+     0.9704858324187564,
+     0.0769678285075397
+    ],
+    "axis_in_plane_deg": 76.74850293442815,
+    "axis_out_of_plane_deg": 4.414297486999132,
+    "each_span95_um": [
+     [
+      11.422023827258585,
+      10.61164837368073,
+      5.237207861502141
+     ],
+     [
+      11.622884447074437,
+      10.63614601548291,
+      5.226806292756253
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0031",
+   "minutes": 45.0,
+   "cell": {
+    "volume_um3": 4939.377525798259,
+    "equal_sphere_diameter_um": 21.129596306851273,
+    "longest_seen_from_above_um": 39.90854919768797,
+    "across_that_um": 19.85221502054228,
+    "height_um": 16.5,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 29.11818304792917,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.18745041807111,
+     35.9447280693756,
+     8.228600984227372
+    ],
+    "pieces": 1,
+    "neck_um2": 92.76673316682653,
+    "lobes_um2": [
+     188.85673722499277,
+     220.47528599116805
+    ],
+    "neck_over_smaller_lobe": 0.49120160884866776,
+    "neck_equal_circle_diameter_um": 10.868039064334399,
+    "halves_um3": [
+     2390.2388509468856,
+     2549.1386748513733
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1261.371204457223,
+    "masses": 2,
+    "centre_um": [
+     32.538793997746026,
+     35.47493261656866,
+     8.871490270616132
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 7.371490270616132,
+    "sd_um": [
+     10.323647392828073,
+     3.165475685605944,
+     2.888924666620809
+    ],
+    "span95_um": [
+     26.789826494517175,
+     11.094518490164607,
+     10.244501805638317
+    ],
+    "span_full_um": [
+     29.685124426405146,
+     13.814098169310856,
+     12.952590290631804
+    ],
+    "thin_axis": [
+     -0.9543528282404645,
+     0.2889523587649724,
+     -0.07561225822302244
+    ],
+    "thin_axis_out_of_image_plane_deg": 4.336402011497586,
+    "each_um3": [
+     626.341612420646,
+     635.029592036577
+    ],
+    "centre_to_centre_um": 20.28617386699451,
+    "axis": [
+     0.2583022811302113,
+     0.9638397145669177,
+     0.06552050203174396
+    ],
+    "axis_in_plane_deg": 74.99765903363414,
+    "axis_out_of_plane_deg": 3.7567394217194465,
+    "each_span95_um": [
+     [
+      11.794039186544843,
+      10.944582747956659,
+      5.259695901124551
+     ],
+     [
+      11.709306696122859,
+      10.756437614695127,
+      5.205804613898748
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0032",
+   "minutes": 46.5,
+   "cell": {
+    "volume_um3": 5015.195577419253,
+    "equal_sphere_diameter_um": 21.237158932088533,
+    "longest_seen_from_above_um": 42.335383868035514,
+    "across_that_um": 20.839001459345823,
+    "height_um": 16.5,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 22.091838877668,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.113098360032566,
+     35.94777631006468,
+     7.654156174861319
+    ],
+    "pieces": 1,
+    "neck_um2": 89.72831406617304,
+    "lobes_um2": [
+     180.785936488882,
+     214.20854659607025
+    ],
+    "neck_over_smaller_lobe": 0.49632352941176466,
+    "neck_equal_circle_diameter_um": 10.688575103888631,
+    "halves_um3": [
+     2423.6139857556263,
+     2591.5815916636266
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1276.0885469760133,
+    "masses": 2,
+    "centre_um": [
+     32.578835488021284,
+     35.549226086502685,
+     8.551476059377208
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 7.051476059377208,
+    "sd_um": [
+     10.784860303864349,
+     3.125901578642574,
+     2.7405942408446515
+    ],
+    "span95_um": [
+     28.167049000808483,
+     11.129803262432086,
+     9.929235573231614
+    ],
+    "span_full_um": [
+     31.473265917548506,
+     14.100436751303818,
+     12.8044670917966
+    ],
+    "thin_axis": [
+     -0.8586035100467113,
+     0.3293546871701384,
+     -0.39284284717241147
+    ],
+    "thin_axis_out_of_image_plane_deg": 23.131505707568984,
+    "each_um3": [
+     631.1366175638648,
+     644.9519294121485
+    ],
+    "centre_to_centre_um": 21.15955927689952,
+    "axis": [
+     0.3026090613831552,
+     0.9511125472936,
+     0.061746889391170595
+    ],
+    "axis_in_plane_deg": 72.35084173727765,
+    "axis_out_of_plane_deg": 3.5400881312593744,
+    "each_span95_um": [
+     [
+      11.412380488447015,
+      10.800707743509639,
+      5.5489744735339
+     ],
+     [
+      11.328266477929848,
+      10.720949401973066,
+      5.359900646429324
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0033",
+   "minutes": 48.0,
+   "cell": {
+    "volume_um3": 4997.867093485838,
+    "equal_sphere_diameter_um": 21.212671191217762,
+    "longest_seen_from_above_um": 42.842154229657716,
+    "across_that_um": 20.78571589657184,
+    "height_um": 15.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 29.054882649998884,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.22192886975053,
+     35.59709000968412,
+     7.330209312929241
+    ],
+    "pieces": 1,
+    "neck_um2": 87.06969735310125,
+    "lobes_um2": [
+     177.7475173882285,
+     207.08725182891365
+    ],
+    "neck_over_smaller_lobe": 0.4898504273504274,
+    "neck_equal_circle_diameter_um": 10.52903517982968,
+    "halves_um3": [
+     2425.4180470966394,
+     2572.449046389199
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1310.0808606645742,
+    "masses": 2,
+    "centre_um": [
+     32.75451020590596,
+     35.261477445198466,
+     8.396888023192608
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 6.8968880231926075,
+    "sd_um": [
+     10.903638428491632,
+     3.1014274967406634,
+     2.807648408156776
+    ],
+    "span95_um": [
+     28.495092307009035,
+     10.99540593191109,
+     10.127416832916163
+    ],
+    "span_full_um": [
+     31.562911255407762,
+     13.759805881558968,
+     12.818581891650219
+    ],
+    "thin_axis": [
+     -0.8637654816968541,
+     0.34297776633328264,
+     -0.36915504118193176
+    ],
+    "thin_axis_out_of_image_plane_deg": 21.66351592537791,
+    "each_um3": [
+     653.0227301482594,
+     657.0581305163148
+    ],
+    "centre_to_centre_um": 21.3892879880246,
+    "axis": [
+     0.3154927069167824,
+     0.9469178915556243,
+     0.061732151543359474
+    ],
+    "axis_in_plane_deg": 71.5730343976147,
+    "axis_out_of_plane_deg": 3.539242100805119,
+    "each_span95_um": [
+     [
+      11.673192965304818,
+      10.458405758793383,
+      5.541998610964609
+     ],
+     [
+      11.262429459619689,
+      10.740920534336388,
+      5.385712305932733
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0034",
+   "minutes": 49.5,
+   "cell": {
+    "volume_um3": 5030.577574116311,
+    "equal_sphere_diameter_um": 21.25884878096044,
+    "longest_seen_from_above_um": 42.66401017741208,
+    "across_that_um": 19.81041732196676,
+    "height_um": 15.0,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 33.675811698909385,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.35338862337539,
+     35.28159015174912,
+     7.004949887695589
+    ],
+    "pieces": 1,
+    "neck_um2": 89.72831406617304,
+    "lobes_um2": [
+     174.6141476906796,
+     199.11140168969828
+    ],
+    "neck_over_smaller_lobe": 0.5138662316476346,
+    "neck_equal_circle_diameter_um": 10.688575103888631,
+    "halves_um3": [
+     2437.7141493945965,
+     2592.8634247217146
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1341.0822305509291,
+    "masses": 2,
+    "centre_um": [
+     32.88940476449618,
+     34.96203214135746,
+     8.232981096006798
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 6.732981096006798,
+    "sd_um": [
+     10.916357112984779,
+     3.0754640105318796,
+     2.7636718333080004
+    ],
+    "span95_um": [
+     28.750796287935056,
+     10.944921604285181,
+     10.009827389116644
+    ],
+    "span_full_um": [
+     31.907972154961527,
+     13.848934758880702,
+     12.85867744209036
+    ],
+    "thin_axis": [
+     -0.8269240141363493,
+     0.3380363714287113,
+     -0.44936409117322285
+    ],
+    "thin_axis_out_of_image_plane_deg": 26.7028920178683,
+    "each_um3": [
+     666.0309619229321,
+     675.051268627997
+    ],
+    "centre_to_centre_um": 21.378223656831118,
+    "axis": [
+     0.32070103695321955,
+     0.9457062491309428,
+     0.05282551705201599
+    ],
+    "axis_in_plane_deg": 71.26754764762603,
+    "axis_out_of_plane_deg": 3.0280886241182277,
+    "each_span95_um": [
+     [
+      11.67555188708825,
+      10.319684542364463,
+      5.554814336120465
+     ],
+     [
+      11.105899143143143,
+      10.739390509620844,
+      5.6486479953250495
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0035",
+   "minutes": 51.0,
+   "cell": {
+    "volume_um3": 5020.038057860919,
+    "equal_sphere_diameter_um": 21.243991995279508,
+    "longest_seen_from_above_um": 43.22558457019365,
+    "across_that_um": 19.709295023680205,
+    "height_um": 15.0,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 25.573360763833442,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.47339497497728,
+     34.977553724692115,
+     6.880317287686779
+    ],
+    "pieces": 1,
+    "neck_um2": 88.11415391895088,
+    "lobes_um2": [
+     175.37375246584298,
+     191.1355515504829
+    ],
+    "neck_over_smaller_lobe": 0.5024363833243096,
+    "neck_equal_circle_diameter_um": 10.59199816939604,
+    "halves_um3": [
+     2394.938905493209,
+     2625.0991523677103
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1359.9299240346702,
+    "masses": 2,
+    "centre_um": [
+     32.98281773801695,
+     34.4621249377485,
+     8.091346657357304
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 6.591346657357304,
+    "sd_um": [
+     11.201134402015944,
+     3.0053071594001883,
+     2.8268837737478902
+    ],
+    "span95_um": [
+     29.31396307565617,
+     10.52747077412498,
+     10.066166718055243
+    ],
+    "span_full_um": [
+     32.429940971126655,
+     12.931539342058924,
+     12.87948369378546
+    ],
+    "thin_axis": [
+     -0.9104702886193361,
+     0.3520464772047389,
+     -0.21704177346574677
+    ],
+    "thin_axis_out_of_image_plane_deg": 12.535341290528512,
+    "each_um3": [
+     685.5433095849411,
+     674.3866144497291
+    ],
+    "centre_to_centre_um": 21.9423099413888,
+    "axis": [
+     0.32490459340441813,
+     0.9452140515254951,
+     0.031739596460388764
+    ],
+    "axis_in_plane_deg": 71.03028266867186,
+    "axis_out_of_plane_deg": 1.8188503934225133,
+    "each_span95_um": [
+     [
+      12.019992461200374,
+      10.636995040187237,
+      5.703287787195311
+     ],
+     [
+      10.755869943940324,
+      10.88253835617805,
+      5.816637021628809
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0036",
+   "minutes": 52.5,
+   "cell": {
+    "volume_um3": 5066.89617742881,
+    "equal_sphere_diameter_um": 21.309886065424536,
+    "longest_seen_from_above_um": 42.94028143410909,
+    "across_that_um": 20.237161983699586,
+    "height_um": 14.25,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 28.991582252068607,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.508000539346156,
+     34.90715289471426,
+     6.745295239255296
+    ],
+    "pieces": 1,
+    "neck_um2": 102.73654584084575,
+    "lobes_um2": [
+     174.32929589999333,
+     185.15366394607136
+    ],
+    "neck_over_smaller_lobe": 0.5893246187363835,
+    "neck_equal_circle_diameter_um": 11.437142687492432,
+    "halves_um3": [
+     2405.3834711517056,
+     2661.5127062771044
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1382.7180672895713,
+    "masses": 2,
+    "centre_um": [
+     33.07592007647977,
+     34.273489708854555,
+     7.9498841201716735
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 6.4498841201716735,
+    "sd_um": [
+     11.072445114254766,
+     2.9757620954454147,
+     2.8116818755801374
+    ],
+    "span95_um": [
+     29.398537727845085,
+     10.951175322986696,
+     10.378186221500226
+    ],
+    "span_full_um": [
+     32.69218405782415,
+     14.527618418392285,
+     13.56642630217587
+    ],
+    "thin_axis": [
+     0.6557556417233011,
+     -0.2633061807243058,
+     0.707569355993065
+    ],
+    "thin_axis_out_of_image_plane_deg": 45.03749399871195,
+    "each_um3": [
+     692.2848019645161,
+     690.4332653250553
+    ],
+    "centre_to_centre_um": 21.633911997936018,
+    "axis": [
+     0.3117430453107812,
+     0.949764098898921,
+     0.027648329842519262
+    ],
+    "axis_in_plane_deg": 71.82850478453888,
+    "axis_out_of_plane_deg": 1.5843345064735908,
+    "each_span95_um": [
+     [
+      12.173022001791782,
+      10.306272249706822,
+      5.727920056788809
+     ],
+     [
+      11.38853912666702,
+      10.44650879967768,
+      5.918193070529185
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0037",
+   "minutes": 54.0,
+   "cell": {
+    "volume_um3": 4993.594316625545,
+    "equal_sphere_diameter_um": 21.20662442164435,
+    "longest_seen_from_above_um": 43.97133980077323,
+    "across_that_um": 19.75864613042946,
+    "height_um": 13.5,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 41.77826263398533,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.435908382524396,
+     34.726666602302025,
+     6.550244573742905
+    ],
+    "pieces": 1,
+    "neck_um2": 99.12842315881974,
+    "lobes_um2": [
+     167.58780352041842,
+     178.2222703727056
+    ],
+    "neck_over_smaller_lobe": 0.591501416430595,
+    "neck_equal_circle_diameter_um": 11.234510597843158,
+    "halves_um3": [
+     2368.257787765596,
+     2625.336528859949
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1404.8415563662045,
+    "masses": 2,
+    "centre_um": [
+     32.97483041761353,
+     34.06561695321076,
+     7.795136190057788
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 6.295136190057788,
+    "sd_um": [
+     11.170138896935741,
+     2.8781450687586734,
+     2.8096352623495013
+    ],
+    "span95_um": [
+     30.078074682697306,
+     10.680339585253027,
+     10.397167765861322
+    ],
+    "span_full_um": [
+     33.25833090671404,
+     14.275530523282361,
+     13.264631327227809
+    ],
+    "thin_axis": [
+     0.6512777615120334,
+     -0.2650614733037404,
+     0.7110412735769461
+    ],
+    "thin_axis_out_of_image_plane_deg": 45.31969948010179,
+    "each_um3": [
+     702.8243182199078,
+     702.0172381462967
+    ],
+    "centre_to_centre_um": 21.77406881861199,
+    "axis": [
+     0.3330902227870643,
+     0.9428312209316041,
+     0.010963225815640921
+    ],
+    "axis_in_plane_deg": 70.54233635824332,
+    "axis_out_of_plane_deg": 0.6281591528313204,
+    "each_span95_um": [
+     [
+      12.295777824111088,
+      10.155109138408616,
+      5.783181211058542
+     ],
+     [
+      11.391337418182385,
+      10.202819318205158,
+      6.098987475730441
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0038",
+   "minutes": 55.5,
+   "cell": {
+    "volume_um3": 5068.652763471375,
+    "equal_sphere_diameter_um": 21.312348343595776,
+    "longest_seen_from_above_um": 45.90765868244029,
+    "across_that_um": 20.27086941646177,
+    "height_um": 13.5,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 38.04353915609876,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.32647422693029,
+     34.837910128755325,
+     6.428086714622907
+    ],
+    "pieces": 1,
+    "neck_um2": 99.60317614329685,
+    "lobes_um2": [
+     166.16354456698713,
+     174.80404888447043
+    ],
+    "neck_over_smaller_lobe": 0.5994285714285714,
+    "neck_equal_circle_diameter_um": 11.261381027514677,
+    "halves_um3": [
+     2353.2081181576714,
+     2715.4446453137034
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1462.666469875516,
+    "masses": 2,
+    "centre_um": [
+     32.83806557006823,
+     34.11930172448033,
+     7.753598786069006
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 6.253598786069006,
+    "sd_um": [
+     11.394906964392652,
+     2.899242092244205,
+     2.776471450086592
+    ],
+    "span95_um": [
+     30.802791693764874,
+     10.787011552022252,
+     10.333840561056588
+    ],
+    "span_full_um": [
+     33.901118121715186,
+     14.260946802525316,
+     13.383433320910484
+    ],
+    "thin_axis": [
+     -0.6949080878909815,
+     0.27640862535708927,
+     -0.6638531623875149
+    ],
+    "thin_axis_out_of_image_plane_deg": 41.594403181243365,
+    "each_um3": [
+     724.2356778198252,
+     738.4307920556907
+    ],
+    "centre_to_centre_um": 22.196144680830898,
+    "axis": [
+     0.3282021563840852,
+     0.9445351026914576,
+     0.011695483250994987
+    ],
+    "axis_in_plane_deg": 70.83894837283646,
+    "axis_out_of_plane_deg": 0.6701171071598135,
+    "each_span95_um": [
+     [
+      12.328551268062242,
+      10.29557341749736,
+      5.918164455656197
+     ],
+     [
+      11.71526645945203,
+      10.340812378466644,
+      6.276603598856148
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0039",
+   "minutes": 57.0,
+   "cell": {
+    "volume_um3": 4966.343495316559,
+    "equal_sphere_diameter_um": 21.167978086560527,
+    "longest_seen_from_above_um": 44.53291419355478,
+    "across_that_um": 20.688582198807037,
+    "height_um": 12.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 49.374310385619026,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.195263010511496,
+     34.878485862778064,
+     6.305175701899454
+    ],
+    "pieces": 1,
+    "neck_um2": 102.9264470346366,
+    "lobes_um2": [
+     165.40393979182375,
+     165.30898919492833
+    ],
+    "neck_over_smaller_lobe": 0.6226306720275704,
+    "neck_equal_circle_diameter_um": 11.447708179526089,
+    "halves_um3": [
+     2324.105760209225,
+     2642.2377351073337
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1443.4389740041931,
+    "masses": 2,
+    "centre_um": [
+     32.78669192693508,
+     34.314471335240604,
+     7.711871793185107
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 6.211871793185107,
+    "sd_um": [
+     11.390304074993225,
+     2.9288312989122436,
+     2.7517550144370713
+    ],
+    "span95_um": [
+     30.73879536185298,
+     10.713308455299005,
+     9.984170919299459
+    ],
+    "span_full_um": [
+     33.92315128785036,
+     14.173797962307901,
+     12.973957518737905
+    ],
+    "thin_axis": [
+     0.3549408764530903,
+     -0.13151881975757887,
+     0.9255915807051648
+    ],
+    "thin_axis_out_of_image_plane_deg": 67.75773001966515,
+    "each_um3": [
+     717.2568089480118,
+     726.1821650561814
+    ],
+    "centre_to_centre_um": 22.2047465809345,
+    "axis": [
+     0.30679360422115076,
+     0.9517750262735285,
+     0.0014084640641828673
+    ],
+    "axis_in_plane_deg": 72.13387765827908,
+    "axis_out_of_plane_deg": 0.08069907315495017,
+    "each_span95_um": [
+     [
+      12.520161828347959,
+      10.30964412978646,
+      5.8861504229959625
+     ],
+     [
+      11.690168391522747,
+      9.992457961482781,
+      6.363738330490953
+     ]
+    ]
+   }
+  },
+  {
+   "file": "T0040",
+   "minutes": 58.5,
+   "cell": {
+    "volume_um3": 5021.557267411246,
+    "equal_sphere_diameter_um": 21.24613479579285,
+    "longest_seen_from_above_um": 46.397283054600585,
+    "across_that_um": 20.529750214381714,
+    "height_um": 12.75,
+    "lowest_slice": 2,
+    "top_ends_flat_um2": 42.980970194660664,
+    "voxels_in_last_slice": 0,
+    "centre_um": [
+     33.23075155105903,
+     34.90902276901809,
+     6.182096868736528
+    ],
+    "pieces": 1,
+    "neck_um2": 100.55268211225106,
+    "lobes_um2": [
+     166.25849516388254,
+     165.21403859803291
+    ],
+    "neck_over_smaller_lobe": 0.6086206896551724,
+    "neck_equal_circle_diameter_um": 11.314930454691362,
+    "halves_um3": [
+     2394.796479597866,
+     2626.76078781338
+    ]
+   },
+   "chromatin": {
+    "volume_um3": 1457.1593352555815,
+    "masses": 2,
+    "centre_um": [
+     32.78859750204871,
+     34.184567158974694,
+     7.628005571302903
+    ],
+    "height_of_centre_above_lowest_cell_slice_um": 6.128005571302903,
+    "sd_um": [
+     11.61796199450316,
+     2.9133015290695994,
+     2.696566124659334
+    ],
+    "span95_um": [
+     31.41092762853819,
+     10.638389582811303,
+     9.760761727338643
+    ],
+    "span_full_um": [
+     34.6591625491574,
+     14.25263532592426,
+     12.51854199299974
+    ],
+    "thin_axis": [
+     0.32540335717840596,
+     -0.11908051115655541,
+     0.9380471667244223
+    ],
+    "thin_axis_out_of_image_plane_deg": 69.72614787043052,
+    "each_um3": [
+     725.5175108779134,
+     731.6418243776682
+    ],
+    "centre_to_centre_um": 22.630601414822326,
+    "axis": [
+     0.3077898190986156,
+     0.9514543592685677,
+     -0.00017172093895399343
+    ],
+    "axis_in_plane_deg": 72.0739146300586,
+    "axis_out_of_plane_deg": 0.00983888510444245,
+    "each_span95_um": [
+     [
+      12.51099893120864,
+      10.11638942739862,
+      6.029493236886379
+     ],
+     [
+      11.848493550421246,
+      9.841630178768437,
+      6.53999233404679
+     ]
+    ]
+   }
+  }
+ ]
+}
