@@ -22,7 +22,7 @@ anatomy/
                        (hra/ lymph node, neuromorpho/ traced neurons, embryo/ human and mouse embryos,
                        openorganelle/ a human cell, h01/ human cortex, placenta/ placental villi and the fetal heart, lung/ a block of lung, bone/ the osteocyte network, spleen/ the vessels of the spleen,
                        mitosis/ a living cell dividing, touch/ nerve endings of touch, cochlea/ a whole mouse cochlea,
-                       liver/ a block of liver cells)
+                       liver/ a block of liver cells, glomerulus/ a piece of a glomerulus)
   web/                 Vite + TypeScript + three.js app
     src/main.ts        scene, lights, post chain, UI, selection, peel, section planes
     src/materials.ts   per-tissue MeshPhysicalMaterial (+ AO from COLOR_0, wrap SSS, clipping)
@@ -124,10 +124,10 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Seventy-nine scenes, from tissue at the scale of cells down to single molecules
+- **Under the microscope.** Eighty scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of two kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
-  shapes to published sizes. Thirty-two are made from **real data**: atomic structures from the Protein Data Bank,
+  shapes to published sizes. Thirty-three are made from **real data**: atomic structures from the Protein Data Bank,
   tracings of real neurons, an electron-microscope volume of a human cell, surfaces of real embryos, a lymph node
   from cleared-tissue microscopy (see Scenes on real data, below). Where a part had to be drawn too large to be seen
   (the ions at the membrane, the cilia of the airway, the branches of a traced neuron) its page and the scene's
@@ -209,6 +209,7 @@ and what in the scene is ours (a thickening, a marker, a coloured patch).
 | touch receptors, real nerve endings | a Meissner corpuscle, the endings round a hair and the axon of a Pacinian corpuscle, from proofread electron-microscope reconstructions of mouse end organs (Handler et al. 2023, OpenOrganelle, CC BY 4.0) | `pipeline/scans/touch/` |
 | cochlea, whole | every inner hair cell along the spiral and the cell bodies of the spiral ganglion of one mouse cochlea, from the automatic labels of a cleared, light-sheet imaged specimen (CochleaNet, BioImage Archive S-BIAD4285, CC BY 4.0) | `pipeline/scans/cochlea/` |
 | liver cells, a real block | hepatocytes with their nuclei, mitochondria and endoplasmic reticulum, sinusoids and bile canaliculi in a 72 µm block of mouse liver, from the label volumes of an electron-microscope data set (OpenOrganelle `jrc_mus-liver`, CC BY 4.0) | `pipeline/scans/liver/` |
+| glomerulus, a real piece | podocytes with their foot processes round two capillaries in a 22 µm piece of a mouse glomerulus, from one threshold of an electron-microscope volume (OpenOrganelle `jrc_mus-kidney-glomerulus-2`, CC BY 4.0) | `pipeline/scans/glomerulus/` |
 | lymph node | the lymph node of the HuBMAP Human Reference Atlas (CC BY 4.0), built by the atlas from microscopy of a cleared mouse node | `pipeline/scans/hra/` |
 
 Where the real data lack something the exam asks about, the drawing is kept beside the real scene and each points
@@ -233,7 +234,7 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 | Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow |
 | Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); spleen; spleen, real vessels of the red and white pulp (real); thymus; red bone marrow; blood (the white cells) |
 | Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; large intestine lining; liver lobule; liver cells: a real block (real, mouse); pancreatic islet and acini |
-| Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; bladder wall, empty and full |
+| Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; glomerulus: a real piece (real, mouse); bladder wall, empty and full |
 | Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; germ layers in real embryos (real, mouse); the embryo from four to eight weeks (real: six embryos); the fetus from 12 weeks to term; placental villi; placental villi, a real block (real) |
 | Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere; thick and thin filaments (real); smooth muscle; cardiac muscle (with the heart) |
 | Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); osteocyte network: lacunae and canaliculi (real, sheep); red bone marrow; synovial joint (cartilage, capsule, ligament, tendon); cartilage and tendon at the scale of their cells |

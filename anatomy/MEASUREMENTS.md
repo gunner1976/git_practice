@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (496 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (510 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (4 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (138)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (140)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -798,6 +798,27 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | distal convoluted tubule: length and diameter | `DCT: [5000, 40]` | diameter approximately 30-50 um; length approximately 5 mm (Elsevier Complete Anatomy: Distal Convoluted Tubule (citing Kerr 2007) for diameter; SAJAA refresher course article for length (search snippet); https://www.elsevier.com/resources/anatomy/kidney-lobe/nephron/distal-convoluted-tubule/15791). Length (The DCT is approximately 5 mm long) was seen only in a search snippet of https://www.sajaa.co.za/index.php/sajaa/article/view/2559/2856 ; the page itself did not open to the article | measured |
 | collecting duct: where it starts in the cortex, and at the papilla | `DUCT: [40, 200]` | ducts in the papillary collecting system vary from 40 to 200 um in diameter (Histology lecture slides hosted on Scribd (K2 HISTO), search snippet only: weak source; https://www.scribd.com/presentation/376556616/K2-HISTO). Weak, last-resort source: lecture slides, seen only in a search snippet, not opened | measured |
 | from this corpuscle (of a nephron beside the medulla) down to the medulla, and the depth of the medulla to the papilla | `TO_MEDULLA: 1000, MEDULLA: 16000` | the pyramids of the scanned kidneys in this model (Visible Human Male) are 13-36 mm along their axes, median 23 mm; an ultrasound review gives a parenchyma of 15-20 mm with a cortex of 7-10 mm, which would leave 8-10 mm (Hansen et al. 2015; https://pmc.ncbi.nlm.nih.gov/articles/PMC4808817). The two do not agree; 16 mm lies between | measured |
+
+## Glomerulus: a real piece
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 45,000 times life size | `U: 0.045` |  | choice |
+| the block shown: long, and the side of the square field that was imaged; the box it leans through, high and deep | `BLOCK: [21.8, 14.8, 18.6, 23.2] as number[]` | 21.8 um long (of the 26.5 um imaged), field 14.8 um square, box 18.6 by 23.2 um (our measurement of the OpenOrganelle data set jrc_mus-kidney-glomerulus-2; https://doi.org/10.25378/janelia.24164004) | measured |
+| the specimen | `AGE_MONTHS: 3, VOXEL_NM: 4` | kidney glomerulus of a wild-type C57BL/6 mouse, 3 months old; perfusion fixation, reduced osmium, Epon; voxels of 4 x 4 x 4 nm (CellMap Project Team et al. 2024, the data set's own record at Janelia's figshare; https://doi.org/10.25378/janelia.24164004) | measured |
+| shares of the block shown: tissue, urinary space, spaces on the blood side | `SHARE: [0.381, 0.293, 0.326] as number[]` | 38.1%, 29.3%, 32.6% of 4,663 cubic um (our measurement of the same data set, at 32 nm) | measured |
+| the lumen of the large capillary where it is cut across whole (55 sections over 7.4 um of its length): short and long axis, and the circle of equal area; and its volume in the block | `LUMEN: [7.0, 8.8, 7.8, 1092] as number[]` | 7.0 by 8.8 um, 7.8 um; 1,092 cubic um (our measurement of the same data set) | measured |
+| the second capillary, cut by the side of the block: the widest ball that fits in its lumen | `SECOND: 4.4` | 4.4 um (our measurement of the same data set) | measured |
+| share of the capillary lining that has urinary space within 1 um of it (the filtering wall) | `FILTERING: 0.73` | 73% (our measurement of the same data set, on a 64 nm grid) | measured |
+| the shortest way from the capillary lumen to the urinary space, in a box 3.2 by 4.1 by 3.1 um of the window at 8 nm: 1st percentile, quartiles | `WALL_NM: [400, 490, 560, 660] as number[]` | 400 nm; 490, 560 and 660 nm (our measurement of the same data set) | measured |
+| foot processes in the same box: the commonest width of a profile cut across and separated from both neighbours (the fullest 100 nm class of 578 profiles); the gaps between processes at that height, quartiles | `FOOT_NM: [200, 300], GAP_NM: [50, 80, 140] as number[]` | 200 to 300 nm; 50, 80 and 140 nm (our measurement of the same data set, at 8 nm; over half of the profiles were wider than 500 nm, that is, neighbours not separated) | measured |
+| the window of full detail: along the capillary, high; the podocyte surface inside it | `WINDOW: [5.1, 5.7, 148] as number[]` | 5.1 by 5.7 um; 148 square um (our measurement of the same data set, at 16 nm) | measured |
+| the nucleus that annotators outlined, whole: its box and volume; the part on this side of the cut | `NUCLEUS: [6.4, 7.3, 5.3, 95, 46] as number[]` | 6.4 by 7.3 by 5.3 um, 95 cubic um; 46 cubic um (our measurement of the label of ground-truth crop 421 of the same data set) | measured |
+| length of a triangle of the thinned surfaces: the podocytes, the window | `TRIANGLE: [0.3, 0.08]` | about 0.3 um and 0.08 um (square root of twice the mean triangle area, our meshes) | measured |
+| the widest clear place in the urinary space that is seen from the front: its centre in the file's axes, and the radius of the ball that fits | `CLEAR: [7.96, -6.39, 1.32, 2.63] as number[]` | (7.96, -6.39, 1.32) um, 2.63 um (our measurement of the same data set) | measured |
+| the drawn scale bar: its length, and half its thickness (um). A drawing choice | `BAR: 5, BAR_R: 0.07` |  | choice |
+| a renal corpuscle across, in a person | `CORPUSCLE: 200` | average diameter of 200 um (Histology Guide, slide MH-141b kidney; https://www.histologyguide.com/slideview/MH-141b-kidney/16-slide-1.html?page=4), as in the scene "Nephron" | measured |
+| the lumen of a capillary, the usual figure | `CAPILLARY: [5, 10]` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels), as in the scene "Nephron" | measured |
 
 ## Bladder wall, empty and full
 

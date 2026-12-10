@@ -1,0 +1,311 @@
+{
+ "imaged_block": {
+  "voxels_32nm": [
+   593,
+   769,
+   829
+  ],
+  "box_um": [
+   18.98,
+   24.61,
+   26.53
+  ],
+  "field_um2_per_slice": 218.4,
+  "field_side_um": 14.8,
+  "volume_um3": 5794
+ },
+ "threshold": {
+  "grey": 128,
+  "tissue_peak": 96,
+  "resin_peak": 146,
+  "valley": 128
+ },
+ "holes_filled_um3": 7.5,
+ "nucleus_label": {
+  "source": "crop421/nuc, instance 1, drawn by annotators",
+  "voxels_outside_thresholded_tissue": 0,
+  "instances": {
+   "1": {
+    "volume_um3": 95.0,
+    "box_um": [
+     6.37,
+     7.28,
+     5.31
+    ],
+    "touches_crop_face": false,
+    "z_range_um": [
+     19.31,
+     24.62
+    ]
+   },
+   "2": {
+    "volume_um3": 34.0,
+    "box_um": [
+     6.24,
+     2.56,
+     4.7
+    ],
+    "touches_crop_face": true,
+    "z_range_um": [
+     21.82,
+     26.53
+    ]
+   }
+  },
+  "below_cut_um3": 45.4
+ },
+ "shown_block": {
+  "height_um": 21.79,
+  "volume_um3": 4663,
+  "tissue_share": 0.381,
+  "urinary_share": 0.293,
+  "blood_side_share": 0.326,
+  "tissue_um3": 1776,
+  "urinary_um3": 1368,
+  "blood_side_um3": 1519
+ },
+ "blood_side_rooms": {
+  "count_over_2um3": 9,
+  "largest": [
+   {
+    "volume_um3": 1092.1,
+    "z_range_um": [
+     0.1,
+     21.8
+    ],
+    "widest_ball_um": 5.77,
+    "whole_cross_sections": {
+     "count": 55,
+     "z_range_um": [
+      0.3,
+      7.7
+     ],
+     "equal_circle_um": [
+      7.5,
+      7.8,
+      7.9
+     ],
+     "short_axis_um_median": 7.0,
+     "long_axis_um_median": 8.8
+    }
+   },
+   {
+    "volume_um3": 332.3,
+    "z_range_um": [
+     9.2,
+     21.8
+    ],
+    "widest_ball_um": 4.38
+   },
+   {
+    "volume_um3": 28.9,
+    "z_range_um": [
+     0.1,
+     3.7
+    ],
+    "widest_ball_um": 1.74
+   },
+   {
+    "volume_um3": 20.2,
+    "z_range_um": [
+     0.1,
+     3.6
+    ],
+    "widest_ball_um": 1.41
+   },
+   {
+    "volume_um3": 17.2,
+    "z_range_um": [
+     3.6,
+     9.6
+    ],
+    "widest_ball_um": 1.32
+   },
+   {
+    "volume_um3": 17.1,
+    "z_range_um": [
+     0.1,
+     10.6
+    ],
+    "widest_ball_um": 0.87
+   },
+   {
+    "volume_um3": 4.5,
+    "z_range_um": [
+     3.0,
+     5.9
+    ],
+    "widest_ball_um": 1.31
+   },
+   {
+    "volume_um3": 3.5,
+    "z_range_um": [
+     4.3,
+     10.5
+    ],
+    "widest_ball_um": 0.42
+   }
+  ]
+ },
+ "blood_to_urinary_um": {
+  "note": "from the lining of every blood-side room to the nearest urinary space, 64 nm grid, whole block shown",
+  "percentiles_5_25_50_75": [
+   0.3,
+   0.56,
+   0.73,
+   1.05
+  ],
+  "share_under_1um": 0.73,
+  "share_under_2um": 0.95
+ },
+ "coarse_surface": {
+  "grid_nm": 64,
+  "blur_voxels": 1.5,
+  "rooms_joining_blood_and_urine": 0
+ },
+ "window": {
+  "size_um": [
+   5.76,
+   4.42,
+   5.12
+  ],
+  "axes": "data x, y, z",
+  "voxel_nm": 16,
+  "threshold_16nm_agrees_with_32nm": 0.979,
+  "urinary_side_area_um2": 147.8,
+  "triangles_before": 1720283
+ },
+ "wall_at_8nm": {
+  "box_um": [
+   3.2,
+   4.1,
+   3.07
+  ],
+  "voxel_nm": 8,
+  "blur_nm": 12,
+  "rooms_joining_blood_and_urine": 0,
+  "lumen_to_urinary_nm": {
+   "note": "from each voxel of the lumen that touches the wall to the nearest urinary space: endothelium, basement membrane and whatever closes the slit, together",
+   "percentiles_1_5_25_50_75": [
+    400,
+    430,
+    490,
+    560,
+    660
+   ]
+  },
+  "foot_process_profiles": {
+   "note": "lines 450, 500 and 550 nm outside the lumen, in planes of constant z and of constant x, every 64 nm; a profile is a run of tissue with urinary space at both ends",
+   "profiles": 578,
+   "of_them_100_to_500nm": 209,
+   "width_nm_quartiles_of_those": [
+    190,
+    250,
+    350
+   ],
+   "wider_than_500nm": 298,
+   "gap_nm_quartiles": [
+    50,
+    80,
+    140
+   ],
+   "histogram_100nm_bins_to_1000": [
+    71,
+    57,
+    79,
+    35,
+    34,
+    41,
+    41,
+    25,
+    25,
+    32
+   ]
+  }
+ },
+ "meshes": {
+  "podocytes": {
+   "triangles": 42303,
+   "area_um2": 1762.4,
+   "box_um": [
+    21.76,
+    18.01,
+    23.23
+   ]
+  },
+  "foot_processes": {
+   "triangles": 52000,
+   "area_um2": 147.8,
+   "box_um": [
+    5.1,
+    5.74,
+    4.4
+   ]
+  },
+  "capillary_lining": {
+   "triangles": 30834,
+   "area_um2": 1354.2,
+   "box_um": [
+    21.76,
+    18.19,
+    20.21
+   ]
+  },
+  "cut_faces": {
+   "triangles": 15140,
+   "area_um2": 675.1,
+   "box_um": [
+    21.77,
+    18.58,
+    23.24
+   ]
+  },
+  "nucleus": {
+   "triangles": 2500,
+   "area_um2": 88.2,
+   "box_um": [
+    2.49,
+    5.94,
+    7.23
+   ]
+  }
+ },
+ "triangles_total": 142777,
+ "dropped": {
+  "tissue_faces_against_the_nucleus": 635,
+  "coarse_triangles_in_window": 1086
+ },
+ "scene_box_um": [
+  21.77,
+  18.58,
+  23.24
+ ],
+ "nucleus_shown": {
+  "box_um": [
+   2.49,
+   5.94,
+   7.23
+  ],
+  "volume_um3": 46.1
+ },
+ "urinary_clear_place": {
+  "scene_xyz_um": [
+   7.96,
+   -6.39,
+   1.32
+  ],
+  "clear_radius_um": 2.63
+ },
+ "window_scene": {
+  "centre_um": [
+   -8.12,
+   1.21,
+   8.06
+  ],
+  "box_um": [
+   5.1,
+   5.74,
+   4.4
+  ]
+ }
+}

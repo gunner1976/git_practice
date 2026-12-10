@@ -22,6 +22,7 @@ import { scene as mitosisreal } from './micro/mitosisreal.ts';
 import { scene as touch } from './micro/touch.ts';
 import { scene as cochlea } from './micro/cochlea.ts';
 import { scene as liverreal } from './micro/liverreal.ts';
+import { scene as glomerulus } from './micro/glomerulus.ts';
 import { scene as neurons } from './micro/neurons.ts';
 import { scene as synapse } from './micro/synapse.ts';
 import { scene as muscle } from './micro/muscle.ts';
@@ -81,4 +82,4 @@ import { scene as nucleotide } from './micro/nucleotide.ts';
 import { scene as filaments } from './micro/filaments.ts';
 import { scene as gluconeogenesis } from './micro/gluconeogenesis.ts';
 
-export const MICRO: MicroScene[] = [cell, realcell, membrane, metabolism, atp, gluconeogenesis, glycogen, pentose, fat, lipogenesis, cholesterol, nitrogen, aminoacids, nucleotide, nucleotidesynthesis, dna, protein, mitosis, mitosisreal, meiosis, neuron, neurons, synapse, synapsemol, cortex, cerebellum, cord, retina, corti, cochlea, tastebud, olfactory, muscle, sarcomere, filaments, cardiac, smooth, airway, alveolus, lungblock, blood, vessels, fetal, fetalheart, lymphnode, spleen, spleenreal, thymus, tooth, gastric, villus, colon, liver, liverreal, islet, pituitary, pineal, adrenal, thyroid, nephron, bladder, testis, sperm, follicle, endometrium, embryo, germlayers, mouseembryo, embryo8, fetus, placenta, villi, skin, touch, bone, osteocytes, marrow, joint, cartilage];
+export const MICRO: MicroScene[] = [cell, realcell, membrane, metabolism, atp, gluconeogenesis, glycogen, pentose, fat, lipogenesis, cholesterol, nitrogen, aminoacids, nucleotide, nucleotidesynthesis, dna, protein, mitosis, mitosisreal, meiosis, neuron, neurons, synapse, synapsemol, cortex, cerebellum, cord, retina, corti, cochlea, tastebud, olfactory, muscle, sarcomere, filaments, cardiac, smooth, airway, alveolus, lungblock, blood, vessels, fetal, fetalheart, lymphnode, spleen, spleenreal, thymus, tooth, gastric, villus, colon, liver, liverreal, islet, pituitary, pineal, adrenal, thyroid, nephron, glomerulus, bladder, testis, sperm, follicle, endometrium, embryo, germlayers, mouseembryo, embryo8, fetus, placenta, villi, skin, touch, bone, osteocytes, marrow, joint, cartilage];

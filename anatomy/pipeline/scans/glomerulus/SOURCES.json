@@ -1,0 +1,108 @@
+{
+ "about": "The data set behind web/public/assets/micro-glomerulus.glb (scene 'glomerulus', web/src/micro/glomerulus.ts): where it comes from, its licence as stated on its own record, what was done to it, and what is doubtful. build.py's docstring says the same in prose; measurements.json holds every number.",
+ "read_on": "2026-12-10",
+ "data_set": {
+  "scene": "glomerulus",
+  "file": "micro-glomerulus.glb",
+  "unit": "micrometres; origin at the middle of the box of the block shown; scene X = data z (the long axis of the block), Y (up) = data x, Z (toward the viewer) = data y: a rotation, nothing mirrored",
+  "name": "Near-isotropic, reconstructed volume electron microscopy (FIB-SEM) of mouse kidney glomerulus (jrc_mus-kidney-glomerulus-2)",
+  "collection": "OpenOrganelle (HHMI Janelia Research Campus, CellMap project); part of the CellMap 2024 Segmentation Challenge",
+  "doi": "10.25378/janelia.24164004",
+  "version": "1",
+  "published": "2024-12-12",
+  "urls": {
+   "doi": "https://doi.org/10.25378/janelia.24164004",
+   "record_that_was_read": "https://api.figshare.com/v2/articles/24164004 (the DOI's landing page at janelia.figshare.com, through figshare's own API) and https://api.datacite.org/dois/10.25378/janelia.24164004",
+   "bucket": "s3://janelia-cosem-datasets/jrc_mus-kidney-glomerulus-2/",
+   "chunks_over_https": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-kidney-glomerulus-2/jrc_mus-kidney-glomerulus-2.zarr/recon-1/<array>/<iz>/<iy>/<ix>",
+   "arrays_read": [
+    "em/fibsem-uint8/s3 (32 nm): all of it",
+    "em/fibsem-uint8/s2 (16 nm): the window of full detail",
+    "em/fibsem-uint8/s1 (8 nm): a box inside the window, for measuring",
+    "labels/groundtruth/crop421/nuc/s0 (16 nm): nuclei drawn by annotators"
+   ]
+  },
+  "licence": {
+   "name": "CC BY 4.0",
+   "sentence": "\"license\": {\"value\": 1, \"name\": \"CC BY 4.0\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}",
+   "stated_at": "the data set's own figshare record (https://doi.org/10.25378/janelia.24164004), read through figshare's API",
+   "second_sentence": "\"rights\": \"Creative Commons Attribution 4.0 International\", \"rightsUri\": \"https://creativecommons.org/licenses/by/4.0/legalcode\"",
+   "second_stated_at": "the DataCite record of the same DOI",
+   "third": "the AWS Open Data registry entry of the bucket (datasets/janelia-cosem.yaml): \"License: CC-BY-4.0\"",
+   "note": "The figshare landing page itself was not rendered in a browser; the licence rests on the three machine-readable records, which agree."
+  },
+  "citation_asked_for": "CellMap Project Team; Iyer, Nirmala; Li, Wei-Ping; Pedram, Kayvon; Preibisch, Stephan; Qiu, Wei; et al. (2024). Near-isotropic, reconstructed volume electron microscopy (FIB-SEM) of mouse kidney glomerulus (jrc_mus-kidney-glomerulus-2). Janelia Research Campus. Dataset. https://doi.org/10.25378/janelia.24164004.v1",
+  "references_of_the_record": [
+   "https://doi.org/10.1038/s41586-021-03992-4 (Xu et al. 2021, An open-access volume electron microscopy atlas of whole cells and tissues, Nature)",
+   "https://doi.org/10.25378/janelia.c.7456966 (CellMap 2024 Segmentation Challenge)",
+   "https://cellmapchallenge.janelia.org/"
+  ],
+  "species": "mouse (Mus musculus), wild-type C57BL/6 from Jackson Laboratory, 3 months old",
+  "specimen": "kidney glomerulus; one block of one animal. Record: \"The kidney tissue was prepared through perfusion fixation and reducing osmium. The sample was then subjected to dehydration, infiltration with graded ethanol and Epon resin, and polymerized in a 60°C oven.\"",
+  "method": "focused-ion-beam scanning electron microscopy (FIB-SEM), near-isotropic; imaging started 2023-04-12, 7 days",
+  "resolution": "voxels 4 x 4 x 4 nm; data dimensions 18.98 x 24.61 x 26.54 um (x, y, z) as a box; the imaged field is about 14.8 um square in each slice and drifts, so the block is a leaning prism of 5,794 cubic um",
+  "segmentation_in_the_data_set": "None of the glomerulus. The only labels are ground-truth crop 421 of the segmentation challenge (584 x 550 x 550 voxels of 16 nm), whose classes are the challenge's general list; in this crop only 'nuc' is present: two nuclei drawn by annotators (instance 1 whole, 95 cubic um; instance 2 cut by the faces of the crop, not used)."
+ },
+ "what_is_automatic_and_what_is_by_hand": {
+  "automatic_ours": "tissue against empty space by one brightness threshold (grey 128 of 255, the valley of the histogram between the tissue peak at 96 and the resin peak at 146), the cleaning of floating specks, the surfaces, the sorting of triangles by what they face, all measurements",
+  "read_by_us_from_the_sections": "that the largest empty room is the urinary space and every other room is on the blood side (capillary lumens and narrow spaces of the stalk); that the outlined nucleus belongs to a podocyte; that the uniform round body in one small lumen is a red blood cell",
+  "by_the_data_set's_annotators": "the outline of the nucleus",
+  "modelled": "nothing in the file; the scene adds a drawn 5 um scale bar"
+ },
+ "meshes": {
+  "podocytes": "tissue mask (32 nm threshold, cleaned, nucleus taken out) pooled to 64 nm, blurred 1.5 voxels, marching cubes at 0.5, closed at the limits of the block, welded, quadric-thinned to 90,000 triangles together with the next two; the triangles that face the urinary space, less those inside the window. 42303 triangles",
+  "capillary_lining": "the same surface: the triangles that face any empty room other than the urinary space. 30834 triangles",
+  "cut_faces": "the same surface: the triangles that face the outside of the block (its imaged limits, and the cut at data z = 21.79 um made here). 15140 triangles",
+  "foot_processes": "inside the window (data z 0.25-5.37, y 18.1-22.5, x 8.0-13.8 um): the 16 nm level, same threshold, blur 0.7 voxel, marching cubes, urinary-facing triangles only, pieces under 0.05 square um dropped, quadric-thinned from 1.72 million to 52000 triangles",
+  "nucleus": "annotators' label crop421/nuc instance 1, resampled to 32 nm, cut at the same plane, same surface recipe, 2500 triangles",
+  "total_triangles": 142777
+ },
+ "measurements_quoted_by_the_scene": {
+  "block": "21.8 um long of 26.5 imaged; field 14.8 um square; box 18.6 x 23.2 um (measurements.json: shown_block, imaged_block, scene_box_um)",
+  "shares": "tissue 38.1%, urinary 29.3%, blood side 32.6% (shown_block)",
+  "large_capillary": "lumen 7.0 x 8.8 um (median axes of 55 whole cross-sections), equal circle 7.8 um, 1,092 cubic um (blood_side_rooms.largest[0])",
+  "second_capillary": "widest ball 4.4 um (blood_side_rooms.largest[1]); cut by the side of the block",
+  "filtering_share": "73% of lining voxels have urinary space within 1 um (blood_to_urinary_um, 64 nm grid)",
+  "wall": "lumen to urinary space at 8 nm in a 3.2 x 4.1 x 3.1 um box: 1st percentile 400 nm, quartiles 490 / 560 / 660 nm (wall_at_8nm.lumen_to_urinary_nm)",
+  "foot_processes": "commonest 100 nm class of profile widths: 200-300 nm (79 of 578); gaps quartiles 50 / 80 / 140 nm (wall_at_8nm.foot_process_profiles)",
+  "nucleus": "whole 6.4 x 7.3 x 5.3 um, 95 cubic um; 46 cubic um on this side of the cut (nucleus_label, nucleus_shown)"
+ },
+ "doubts": [
+  "A mouse, not a human; one block (15 x 15 x 26.5 um) of one glomerulus of one animal.",
+  "No segmentation exists for this data set. A brightness threshold separates only tissue from empty space: endothelium, basement membrane, podocytes, mesangial cells and the red blood cell are one mass. Individual podocytes are not separated. The scene says so.",
+  "Which room is blood side and which is urinary space, and the cell type of the nucleus, are our reading of the sections, not labels of the data set.",
+  "The 'blood side' surface includes a few narrow spaces in the stalk between capillaries whose nature (collapsed lumen or mesangial space) we could not tell; they lie at the back of the block.",
+  "Foot process width: the method (footproc.py) counts runs of tissue along lines at a fixed distance from the lumen. Over half of the runs are wider than 500 nm (neighbouring processes not separated by the threshold, or the line dipping into the basement membrane), and the histogram is broad; only its fullest class (200-300 nm) is quoted, as 'most often'. It is not a stereological mean and should not be compared with published foot process widths as if it were.",
+  "The shortest way from lumen to urinary space (400-660 nm) is thicker than the basement membrane plus endothelium because the base of each slit is dark (slit diaphragm, cell coats) and counts as tissue.",
+  "Perfusion fixation holds the capillaries open; the lumen sizes are those of this preparation.",
+  "The coarse surfaces are blurred by 96 nm and thinned to triangles about 0.3 um long: foot processes are resolved only in the window. At the rim of the window some coarse triangles overlap the fine ones.",
+  "Specks of precipitate and membrane blebs floating in the spaces were removed; clumps attached to the capillary lining by a neck wider than about 160 nm remain as bumps on the lining.",
+  "Nuclei other than the outlined one are in the block (at least three were seen in the sections) and are part of the tissue mass; where the limits of the block cut them they show as plain cut face."
+ ],
+ "candidates_examined_and_not_used": {
+  "HRA_3D_FTU_glomerulus_v1.0": {
+   "url": "https://cdn.humanatlas.io/digital-objects/3d-ftu/glomerulus/v1.0/assets/glomerulus.glb",
+   "doi": "https://doi.org/10.48539/HBM523.RDFD.869",
+   "licence": "CC BY 4.0 (catalogue metadata and DataCite)",
+   "verdict": "NOT real data as far as its own records show: an illustrator's 3D model. Not used.",
+   "evidence": [
+    "raw metadata (https://raw.githubusercontent.com/hubmapconsortium/hra-kg/main/digital-objects/3d-ftu/glomerulus/v1.0/raw/metadata.yaml): 'description: |- TODO **Bibliography**: * TODO', 'references: []', '# citation: TODO'; one creator, Heidi Schlehlein; no specimen, imaging method or source data named",
+    "DataCite record of the DOI: description 'TODO<br><br>**Bibliography**:<br><br>* TODO'; relatedIdentifiers []; the DOI's landing URL (entity.api.hubmapconsortium.org/redirect/HBM523.RDFD.869) answered 404",
+    "the GLB's own header: generator 'babylon.js glTF exporter for Autodesk MAYA 2023.3.5 v20260319.2'; material names 'united_hypershade_colors:pasted__pasted__...Arteries_Mat17'; nodes afferent_arteriole, efferent_arteriole, capillaries, podocyte_1 ... podocyte_15",
+    "an earlier inspection in this project (scratchpad scan_hra/code/build_glomerulus.py) found 15 podocytes, capillary 'sausages' forming a hollow ball, two arterioles as open pipes not joined to it, and no real scale (46 mm as exported)",
+    "no paper or documentation describing a scan behind it was found (web search for the 3D FTU glomerulus and its creator; the HRA portal page did not render to text). The 2D FTU paper (Bidanta et al., Functional tissue units in the Human Reference Atlas) was seen only as a search summary, which says the FTU illustrations are made by medical illustrators from literature and histology and validated by experts; it was not opened"
+   ]
+  },
+  "Ali_et_al_2024_expansion_microscopy_of_whole_mouse_glomeruli": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11565967",
+   "verdict": "real and segmented (18 whole mouse glomeruli: basement membranes, blood space, mesangium, Bowman's space, nuclei), but not open: the data are on a university SharePoint with no licence stated, and the preprint is CC BY-NC-ND. Not used."
+  },
+  "McLaughlin_et_al_2025_human_kidney_light_sheet": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12134253",
+   "verdict": "human glomeruli as isosurfaces at organ scale; article CC BY-NC-ND; the data availability section was not reached. Not used."
+  },
+  "Human_Organ_Atlas_kidney": {
+   "verdict": "CC BY 4.0, human, 1.3-2.5 um voxels, unlabelled; too coarse for the tuft's capillaries and podocytes (earlier survey). Not used."
+  }
+ }
+}
