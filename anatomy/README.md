@@ -20,7 +20,7 @@ anatomy/
                        Chemical Component Dictionary, one script per scene (sources.json, small-<scene>.json)
     scans/             real cells and tissues: conversion of open data sets to named meshes, with notes
                        (hra/ lymph node, neuromorpho/ traced neurons, embryo/ human and mouse embryos,
-                       openorganelle/ a human cell, h01/ human cortex, placenta/ placental villi and the fetal heart)
+                       openorganelle/ a human cell, h01/ human cortex, placenta/ placental villi and the fetal heart, lung/ a block of lung)
   web/                 Vite + TypeScript + three.js app
     src/main.ts        scene, lights, post chain, UI, selection, peel, section planes
     src/materials.ts   per-tissue MeshPhysicalMaterial (+ AO from COLOR_0, wrap SSS, clipping)
@@ -122,10 +122,10 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Seventy-two scenes, from tissue at the scale of cells down to single molecules
+- **Under the microscope.** Seventy-three scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of two kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
-  shapes to published sizes. Twenty-four are made from **real data**: atomic structures from the Protein Data Bank,
+  shapes to published sizes. Twenty-five are made from **real data**: atomic structures from the Protein Data Bank,
   tracings of real neurons, an electron-microscope volume of a human cell, surfaces of real embryos, a lymph node
   from cleared-tissue microscopy (see Scenes on real data, below). Where a part had to be drawn too large to be seen
   (the ions at the membrane, the cilia of the airway, the branches of a traced neuron) its page and the scene's
@@ -134,7 +134,9 @@ become a side panel on a wide screen. The same page does both.
   first page, from search (the scene or any part of it), from the opened organ it belongs to, from any structure
   made of it, and from the study view of its system; Back returns to where it was opened. Its parts are structures
   like any other: tapped, labelled, listed, shown alone, taken away, and asked in the quiz. A scene is built when it
-  is first opened (a few tenths of a second; a scene on real data first fetches its file, 0.1 to 1.2 MB). The list
+  is first opened (a few tenths of a second; a scene on real data first fetches its file, 0.1 to 1.2 MB). Only the four
+  scenes used most recently are kept in memory (a phone has little to spare); an older one is built again when
+  it is next opened. The list
   is under The whole body, system by system; every size, with its status, is in [MEASUREMENTS.md](MEASUREMENTS.md).
 - **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
@@ -198,6 +200,7 @@ and what in the scene is ours (a thickening, a marker, a coloured patch).
 | germ layers in real embryos | three mouse embryos painted tissue by tissue (eMouseAtlas, CC BY 4.0) | `pipeline/scans/embryo/build_germlayers.py` |
 | placental villi, a real block | villous tissue and fetal vessels of one block of a human placenta from synchrotron micro-CT (BioImage Archive S-BIAD4303, CC0) | `pipeline/scans/placenta/build_placenta.py` |
 | fetal heart and great vessels | the blood inside the heart and great vessels, with the arterial duct, from an MRI atlas of fetuses of 29 to 34 weeks (KCL, CC0) | `pipeline/scans/placenta/build_heart.py` |
+| lung, a real block of alveoli | a 0.75 mm block of human lung from synchrotron tomography at 2.45 um (Human Organ Atlas, CC BY 4.0): walls, a duct, a vessel | `pipeline/scans/lung/` |
 | lymph node | the lymph node of the HuBMAP Human Reference Atlas (CC BY 4.0), built by the atlas from microscopy of a cleared mouse node | `pipeline/scans/hra/` |
 
 Where the real data lack something the exam asks about, the drawing is kept beside the real scene and each points
@@ -218,7 +221,7 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 |---|---|---|---|
 | Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; real neurons: five traced cells (real); synapse; molecules of the synapse (real); cerebral cortex and glia (real); cerebellar cortex; spinal cord and a reflex; retina; organ of Corti; taste bud; smell (nose lining and olfactory bulb) |
 | Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
-| Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli |
+| Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli; lung, a real block of alveoli (real) |
 | Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow |
 | Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); spleen; thymus; red bone marrow; blood (the white cells) |
 | Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; large intestine lining; liver lobule; pancreatic islet and acini |

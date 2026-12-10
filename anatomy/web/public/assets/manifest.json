@@ -161288,6 +161288,7 @@
   "fat": "micro-fat.glb",
   "synapsemol": "micro-synapsemol.glb",
   "villi": "micro-villi.glb",
-  "fetalheart": "micro-fetalheart.glb"
+  "fetalheart": "micro-fetalheart.glb",
+  "lungblock": "micro-lungblock.glb"
  }
 }

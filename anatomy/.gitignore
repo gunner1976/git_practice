@@ -10,3 +10,4 @@ pipeline/heart/__pycache__/
 pipeline/kidney/__pycache__/
 pipeline/eye/__pycache__/
 pipeline/molecules/__pycache__/
+pipeline/scans/**/__pycache__/

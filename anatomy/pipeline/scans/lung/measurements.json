@@ -1,0 +1,622 @@
+{
+ "dataset": "LADAF-2020-27/lung-left/2.45um_VOI-06-lower-lobe-basal_bm05",
+ "voxel_um": 2.45,
+ "cube_lo_voxels": [
+  2944,
+  1024,
+  768
+ ],
+ "cube_voxels": 512,
+ "cube_mm": 1.254,
+ "threshold": {
+  "otsu": 24938,
+  "air_peak": 19550,
+  "tissue_median_above_27000": 30639,
+  "smoothing_sigma_um": 2.45
+ },
+ "cleaning": {
+  "specks_dropped": 468,
+  "speck_voxels": 11699,
+  "sealed_cavity_voxels": 64971
+ },
+ "air_fraction": 0.8723,
+ "tissue_fraction": 0.1277,
+ "surface": {
+  "area_mm2": 33.57,
+  "volume_mm3": 1.974,
+  "surface_per_volume_per_mm": 17.01,
+  "surface_per_volume_cm2_per_cm3": 170.0,
+  "mean_chord_of_air_um_4Vair_over_S": 205.2,
+  "mean_linear_intercept_um_4V_over_S": 235.2,
+  "mean_wall_thickness_um_2Vtissue_over_S": 15.02
+ },
+ "wall_thickness_um": {
+  "thin_walls_only": {
+   "p5": 5.7,
+   "p25": 9.7,
+   "p50": 12.6,
+   "p75": 13.5,
+   "p95": 19.0,
+   "mean": 12.5,
+   "n": 307231
+  },
+  "all_tissue_incl_vessels": {
+   "p5": 5.7,
+   "p25": 9.7,
+   "p50": 12.6,
+   "p75": 13.5,
+   "p95": 19.6,
+   "mean": 12.6,
+   "n": 308300
+  },
+  "thick_tissue_share_of_tissue": 0.16,
+  "note": "twice the distance from the wall mid-sheet to the air, less half a voxel; \"thin walls\" excludes tissue in which a ball of 25 um radius fits (the vessels)",
+  "histogram_thin": {
+   "bin_edges_um": [
+    0.0,
+    2.45,
+    4.9,
+    7.35,
+    9.8,
+    12.25,
+    14.7,
+    17.15,
+    19.6,
+    22.05,
+    24.5,
+    26.95,
+    29.4,
+    31.85,
+    34.3,
+    36.75,
+    39.2,
+    41.65,
+    44.1,
+    46.55,
+    49.0,
+    51.45,
+    53.9,
+    56.35,
+    58.8,
+    61.25
+   ],
+   "share": [
+    0.0,
+    0.0342,
+    0.0391,
+    0.2783,
+    0.084,
+    0.3748,
+    0.0976,
+    0.0508,
+    0.0123,
+    0.0128,
+    0.0053,
+    0.0033,
+    0.0023,
+    0.0015,
+    0.001,
+    0.0012,
+    0.0006,
+    0.0005,
+    0.0002,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "air_space_compartments": {
+  "rule": "watershed of the air space on its wall-distance map (4.9 um grid, smoothed 4.9 um), seeded at maxima at least H um high; contacts of at least 1500 um2 are mouths",
+  "H_12um_used": {
+   "compartments": 77,
+   "per_mm3": 39.0,
+   "not_cut_by_cube": 5,
+   "inscribed_diameter_um_all": {
+    "p5": 60.0,
+    "p25": 131.5,
+    "p50": 197.2,
+    "p75": 289.7,
+    "p95": 403.4,
+    "mean": 216.6,
+    "n": 77
+   },
+   "inscribed_diameter_um_not_cut": {
+    "p5": 141.2,
+    "p25": 179.9,
+    "p50": 202.5,
+    "p75": 230.9,
+    "p95": 298.8,
+    "mean": 212.1,
+    "n": 5
+   },
+   "volume_equivalent_diameter_um_not_cut": {
+    "p5": 236.4,
+    "p25": 267.7,
+    "p50": 304.9,
+    "p75": 319.3,
+    "p95": 535.8,
+    "mean": 342.1,
+    "n": 5
+   },
+   "mouths": 74,
+   "mouth_equivalent_diameter_um": {
+    "p5": 46.4,
+    "p25": 62.1,
+    "p50": 100.4,
+    "p75": 202.2,
+    "p95": 316.2,
+    "mean": 136.0,
+    "n": 74
+   },
+   "mouths_per_compartment": {
+    "p5": 0.0,
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 3.0,
+    "p95": 5.0,
+    "mean": 1.9,
+    "n": 77
+   },
+   "inscribed_diameter_histogram": {
+    "bin_edges_um": [
+     0,
+     40,
+     80,
+     120,
+     160,
+     200,
+     240,
+     280,
+     320,
+     360,
+     400,
+     440,
+     480,
+     520
+    ],
+    "count": [
+     0,
+     9,
+     8,
+     8,
+     14,
+     7,
+     9,
+     11,
+     2,
+     5,
+     1,
+     2,
+     1
+    ]
+   }
+  },
+  "H_5um": {
+   "compartments": 122,
+   "per_mm3": 61.8,
+   "not_cut_by_cube": 14,
+   "inscribed_diameter_um_all": {
+    "p5": 40.5,
+    "p25": 93.7,
+    "p50": 180.2,
+    "p75": 262.5,
+    "p95": 388.3,
+    "mean": 189.3,
+    "n": 122
+   },
+   "inscribed_diameter_um_not_cut": {
+    "p5": 142.6,
+    "p25": 184.6,
+    "p50": 216.7,
+    "p75": 298.5,
+    "p95": 329.7,
+    "mean": 235.2,
+    "n": 14
+   },
+   "volume_equivalent_diameter_um_not_cut": {
+    "p5": 216.5,
+    "p25": 243.1,
+    "p50": 308.6,
+    "p75": 336.4,
+    "p95": 461.5,
+    "mean": 311.7,
+    "n": 14
+   },
+   "mouths": 107,
+   "mouth_equivalent_diameter_um": {
+    "p5": 45.1,
+    "p25": 62.4,
+    "p50": 138.6,
+    "p75": 228.5,
+    "p95": 327.1,
+    "mean": 157.2,
+    "n": 107
+   },
+   "mouths_per_compartment": {
+    "p5": 0.0,
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 3.0,
+    "p95": 5.0,
+    "mean": 1.8,
+    "n": 122
+   }
+  },
+  "H_20um": {
+   "compartments": 58,
+   "per_mm3": 29.4,
+   "not_cut_by_cube": 2,
+   "inscribed_diameter_um_all": {
+    "p5": 94.5,
+    "p25": 141.1,
+    "p50": 202.5,
+    "p75": 309.9,
+    "p95": 422.1,
+    "mean": 231.4,
+    "n": 58
+   },
+   "inscribed_diameter_um_not_cut": {
+    "p5": 181.0,
+    "p25": 185.6,
+    "p50": 191.2,
+    "p75": 196.9,
+    "p95": 201.4,
+    "mean": 191.2,
+    "n": 2
+   },
+   "volume_equivalent_diameter_um_not_cut": {
+    "p5": 269.5,
+    "p25": 277.0,
+    "p50": 286.3,
+    "p75": 295.6,
+    "p95": 303.0,
+    "mean": 286.3,
+    "n": 2
+   },
+   "mouths": 55,
+   "mouth_equivalent_diameter_um": {
+    "p5": 48.9,
+    "p25": 62.6,
+    "p50": 84.1,
+    "p75": 181.8,
+    "p95": 253.2,
+    "mean": 123.8,
+    "n": 55
+   },
+   "mouths_per_compartment": {
+    "p5": 0.0,
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 3.0,
+    "p95": 5.0,
+    "mean": 1.9,
+    "n": 58
+   }
+  }
+ },
+ "duct": {
+  "compartment": 44,
+  "rule": "the compartment with the most mouths among those not cut by the 1.25 mm cube",
+  "mouths": 6,
+  "inscribed_diameter_um": 316.0,
+  "volume_mm3": 0.1075,
+  "volume_equivalent_diameter_um": 590.0,
+  "length_um_along_long_axis": 875.0,
+  "cross_section_equivalent_diameter_um": {
+   "p10": 120.2,
+   "p50": 398.2,
+   "p90": 477.3,
+   "mean": 340.7,
+   "n": 208
+  },
+  "long_axis_data_xyz": [
+   0.29,
+   0.83,
+   0.48
+  ],
+  "share_inside_meshed_cube": 0.93,
+  "chambers_at_H_5um": {
+   "count": 4,
+   "inscribed_diameter_um": [
+    316,
+    299,
+    298,
+    248
+   ],
+   "openings_between_them_equivalent_diameter_um": [
+    323,
+    388,
+    312
+   ]
+  }
+ },
+ "spaces_opening_into_duct": [
+  {
+   "compartment": 39,
+   "kind": "channel going on (wide mouth)",
+   "mouth_over_inscribed_diameter": 1.0,
+   "mouth_area_um2": 78545,
+   "mouth_equivalent_diameter_um": 316.0,
+   "inscribed_diameter_um": 356.0,
+   "volume_equivalent_diameter_um": 595.0,
+   "mouths_in_all": 8,
+   "cut_by_1.25mm_cube": true,
+   "share_inside_meshed_cube": 0.44,
+   "share_in_kept_half": 0.02
+  },
+  {
+   "compartment": 51,
+   "kind": "channel going on (wide mouth)",
+   "mouth_over_inscribed_diameter": 0.98,
+   "mouth_area_um2": 56295,
+   "mouth_equivalent_diameter_um": 268.0,
+   "inscribed_diameter_um": 273.0,
+   "volume_equivalent_diameter_um": 452.0,
+   "mouths_in_all": 4,
+   "cut_by_1.25mm_cube": true,
+   "share_inside_meshed_cube": 0.47,
+   "share_in_kept_half": 0.21
+  },
+  {
+   "compartment": 63,
+   "kind": "side chamber (narrow mouth)",
+   "mouth_over_inscribed_diameter": 0.35,
+   "mouth_area_um2": 6067,
+   "mouth_equivalent_diameter_um": 88.0,
+   "inscribed_diameter_um": 249.0,
+   "volume_equivalent_diameter_um": 480.0,
+   "mouths_in_all": 3,
+   "cut_by_1.25mm_cube": true,
+   "share_inside_meshed_cube": 0.48,
+   "share_in_kept_half": 0.48
+  },
+  {
+   "compartment": 24,
+   "kind": "side chamber (narrow mouth)",
+   "mouth_over_inscribed_diameter": 0.26,
+   "mouth_area_um2": 5426,
+   "mouth_equivalent_diameter_um": 83.0,
+   "inscribed_diameter_um": 417.0,
+   "volume_equivalent_diameter_um": 475.0,
+   "mouths_in_all": 5,
+   "cut_by_1.25mm_cube": true,
+   "share_inside_meshed_cube": 0.2,
+   "share_in_kept_half": 0.0
+  },
+  {
+   "compartment": 70,
+   "kind": "side chamber (narrow mouth)",
+   "mouth_over_inscribed_diameter": 0.22,
+   "mouth_area_um2": 3618,
+   "mouth_equivalent_diameter_um": 68.0,
+   "inscribed_diameter_um": 311.0,
+   "volume_equivalent_diameter_um": 403.0,
+   "mouths_in_all": 5,
+   "cut_by_1.25mm_cube": true,
+   "share_inside_meshed_cube": 0.1,
+   "share_in_kept_half": 0.1
+  },
+  {
+   "compartment": 38,
+   "kind": "side chamber (narrow mouth)",
+   "mouth_over_inscribed_diameter": 0.18,
+   "mouth_area_um2": 1889,
+   "mouth_equivalent_diameter_um": 49.0,
+   "inscribed_diameter_um": 278.0,
+   "volume_equivalent_diameter_um": 433.0,
+   "mouths_in_all": 4,
+   "cut_by_1.25mm_cube": true,
+   "share_inside_meshed_cube": 0.37,
+   "share_in_kept_half": 0.0
+  }
+ ],
+ "compartments_with_centre_in_meshed_cube": {
+  "count": 6,
+  "per_mm3": 14.2,
+  "inscribed_diameter_um": [
+   165,
+   180,
+   249,
+   278,
+   316,
+   356
+  ]
+ },
+ "meshed_cube": {
+  "lo_voxels_in_fetched_cube": [
+   189,
+   61,
+   63
+  ],
+  "lo_voxels_in_dataset": [
+   3133,
+   1085,
+   831
+  ],
+  "voxels": 306,
+  "edge_um": 749.7,
+  "kept_half": "scene Z < 0, which is data x from voxel 342 of the fetched cube",
+  "air_fraction": 0.8474,
+  "air_fraction_kept_half": 0.8072,
+  "wall_surface_mm2": 7.25,
+  "wall_surface_mm2_kept_half": 3.8,
+  "outer_surface_mm2_of_the_cube": 3.37
+ },
+ "thick_tissue_pieces_in_meshed_cube": [
+  {
+   "voxels": 1232521,
+   "volume_um3": 18125608,
+   "extent_um_principal_axes": [
+    950,
+    528,
+    472
+   ],
+   "max_inscribed_diameter_um": 140.1,
+   "diameter_along_centre_line_um": {
+    "p10": 54.1,
+    "p50": 82.9,
+    "p90": 120.1,
+    "mean": 82.9,
+    "n": 90
+   },
+   "centre_scene_um": [
+    -165,
+    -64,
+    -136
+   ],
+   "vessel": true,
+   "voxels_in_kept_half": 1089795,
+   "diameter_along_centre_line_um_kept_half": {
+    "p10": 65.1,
+    "p50": 84.5,
+    "p90": 129.0,
+    "mean": 88.6,
+    "n": 70
+   }
+  },
+  {
+   "voxels": 6434,
+   "volume_um3": 94619,
+   "extent_um_principal_axes": [
+    55,
+    51,
+    50
+   ],
+   "max_inscribed_diameter_um": 51.4,
+   "diameter_along_centre_line_um": {
+    "p10": 50.2,
+    "p50": 50.2,
+    "p90": 50.2,
+    "mean": 50.2,
+    "n": 1
+   },
+   "centre_scene_um": [
+    -43,
+    294,
+    34
+   ],
+   "vessel": false
+  },
+  {
+   "voxels": 5127,
+   "volume_um3": 75398,
+   "extent_um_principal_axes": [
+    48,
+    48,
+    48
+   ],
+   "max_inscribed_diameter_um": 50.7,
+   "diameter_along_centre_line_um": {
+    "p10": 49.5,
+    "p50": 49.5,
+    "p90": 49.5,
+    "mean": 49.5,
+    "n": 1
+   },
+   "centre_scene_um": [
+    38,
+    -94,
+    -236
+   ],
+   "vessel": false
+  },
+  {
+   "voxels": 5100,
+   "volume_um3": 75001,
+   "extent_um_principal_axes": [
+    48,
+    48,
+    47
+   ],
+   "max_inscribed_diameter_um": 50.2,
+   "diameter_along_centre_line_um": {
+    "p10": 49.0,
+    "p50": 49.0,
+    "p90": 49.0,
+    "mean": 49.0,
+    "n": 1
+   },
+   "centre_scene_um": [
+    -38,
+    -85,
+    -241
+   ],
+   "vessel": false
+  }
+ ],
+ "vessel_rule": "tissue in which a ball of 25 um radius fits (local thickness at least 50 um), in a connected piece at least 150 um long",
+ "vessel_share_of_meshed_cube_volume": 0.043,
+ "vessel_share_of_tissue_in_meshed_cube": 0.282,
+ "meshes": {
+  "walls_cut": {
+   "full": 2021328,
+   "tris": 92174,
+   "area_mm2": 3.606,
+   "pieces_found_kept_triangles_dropped": [
+    8,
+    1,
+    1112
+   ]
+  },
+  "walls_cut_faces": {
+   "tris": 3824,
+   "area_mm2": 0.2708,
+   "area_mm2_in_the_cut_plane": 0.0626,
+   "share_of_the_cut_plane_that_is_tissue": 0.111
+  },
+  "airspace_duct": {
+   "full": 500452,
+   "tris": 9000,
+   "volume_mm3_shown": 0.0501,
+   "share_of_the_compartment_shown": 0.47
+  },
+  "airspace_duct_next": {
+   "tris": 5578,
+   "compartments": [
+    39,
+    51
+   ],
+   "mouths_to_the_duct_um": [
+    316,
+    268
+   ],
+   "inscribed_diameters_um": [
+    356,
+    273
+   ],
+   "shares_shown": [
+    0.02,
+    0.21
+   ]
+  },
+  "airspace_side": {
+   "tris": 10418,
+   "compartments": [
+    63,
+    70
+   ],
+   "mouths_to_the_duct_um": [
+    88,
+    68
+   ],
+   "inscribed_diameters_um": [
+    249,
+    311
+   ],
+   "shares_shown": [
+    0.48,
+    0.1
+   ]
+  },
+  "vessel": {
+   "full": 306366,
+   "tris": 8000
+  }
+ },
+ "triangles_total": 128994,
+ "axes": "scene X = data y, scene Y = -data z, scene Z = -data x; micrometres; origin at the centre of the 0.75 mm cube"
+}

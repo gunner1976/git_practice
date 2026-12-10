@@ -1,0 +1,102 @@
+{
+ "about": "The data set behind web/public/assets/micro-lungblock.glb (scene 'lungblock', web/src/micro/lungblock.ts): where it comes from, its licence as stated on its own site, what was done to it, and what is doubtful. build.py's docstring says the same in prose; measurements.json holds every number.",
+ "read_on": "2026-12-10",
+ "data_set": {
+  "scene": "lungblock",
+  "file": "micro-lungblock.glb",
+  "unit": "micrometres; origin at the centre of a cube of 749.7 um; scene X = data y, Y = -data z, Z = -data x (a rotation, no mirroring); only the half with Z < 0 is in the file",
+  "name": "Zoom at 2.45um in the lower basal lobe of the left lung from the body donor LADAF-2020-27 (data set 2.45um_VOI-06_lower-lobe-basal of the Human Organ Atlas)",
+  "collection": "Human Organ Atlas (HiP-CT, European Synchrotron Radiation Facility and University College London)",
+  "doi": "10.15151/ESRF-DC-572194514",
+  "version": "1",
+  "published": "2021",
+  "urls": {
+   "atlas": "https://human-organ-atlas.esrf.fr",
+   "doi": "https://doi.org/10.15151/ESRF-DC-572194514",
+   "doi_record_that_was_read": "https://api.datacite.org/dois/10.15151/ESRF-DC-572194514",
+   "bucket": "gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2020-27/lung-left/2.45um_VOI-06-lower-lobe-basal_bm05/",
+   "blocks_over_https": "https://storage.googleapis.com/ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2020-27/lung-left/2.45um_VOI-06-lower-lobe-basal_bm05/s0/<i>/<j>/<k>",
+   "site_bundle_that_holds_the_help_page_and_the_records": "https://human-organ-atlas.esrf.fr/assets/index-Djppyrvt.js (the name changes with each release of the site; fetch.sh reads it from the home page)"
+  },
+  "licence": {
+   "name": "CC BY 4.0",
+   "sentence": "The data are made available under the Creative Commons Attribution CC BY 4.0 license. This means the datasets are accessible by all for re-use as long as the DOI is cited when the data is used.",
+   "stated_at": "the atlas's help page, https://human-organ-atlas.esrf.fr/help, under \"Under what license is data made available?\" (read in the site's own JavaScript bundle, which holds the page's text)",
+   "second_sentence": "These datasets are made freely available under the CC-BY-4.0 license. When using any Human Organ Atlas dataset in publications, you agree to cite the dataset DOI for every individual dataset used. We also ask you to cite the HOA paper.",
+   "second_stated_at": "the download dialog of the same site (same bundle); the licence name links to https://creativecommons.org/licenses/by/4.0/ and \"HOA paper\" to https://doi.org/10.1126/sciadv.adz2240",
+   "note": "The DataCite record of the DOI has an empty rights field: the licence statement is the site's, not the DOI record's."
+  },
+  "citation_asked_for": "Help page, \"How should I cite Human Organ Atlas data?\": \"Every dataset you use must be cited with its DOI as a full bibliographic reference in your paper's reference list.\" Its example cites Walsh et al. 2021 for the method and the data set's DOI for the data.",
+  "citations": [
+   "Tafforeau, P., Walsh, C. L., Wagner, W. L., Xian, R. P., Verleden, S. E., Jafree, D. J., Bellier, A., Werlein, C., Kühnel, M. P., Boller, E., Walker-Samuel, S., Robertus, J. L., Long, D. A., Jacob, J., Marussi, S., Brown, E., Holroyd, N., Jonigk, D. D., Ackermann, M., Lee, P. D. (2021). Zoom at 2.45um in the lower basal lobe of the left lung from the body donor LADAF-2020-27 (Version 1) [Data set]. European Synchrotron Radiation Facility. https://doi.org/10.15151/ESRF-DC-572194514",
+   "Walsh et al. (2021). Imaging intact human organs with local resolution of cellular structures using hierarchical phase-contrast tomography. Nature Methods. https://doi.org/10.1038/s41592-021-01317-x (worded as the site's help page words it)"
+  ],
+  "also_asked": "The download dialog also asks for the Human Organ Atlas paper, https://doi.org/10.1126/sciadv.adz2240 (its title was not read here).",
+  "species": "Homo sapiens",
+  "tissue": "left lung, lower lobe, basal (record: organ description \"left_lower_basal_lobe\"); the whole lung was imaged and this is a zoom inside it",
+  "donor": {
+   "id": "LADAF-2020-27",
+   "age_years": 94,
+   "sex": "female",
+   "height_cm": 140,
+   "weight_kg": 45,
+   "programme": "body donor program of the Laboratoire d'Anatomie des Alpes Française (LADAF)",
+   "medical_information_in_the_record": "Right sylvian and right cerebellar stroke, Cognitive disorders of vascular origin, Depressive syndrome, Rhythmic and hypertensive heart disease (AF), Micro-crystalline arthritis (gout), Right lung pneumopathy (3 years before death), Left cataract, Left temporal squamous cell carcinoma.",
+   "healthy_or_diseased": "Not a COVID-19 lung. The record lists no disease of the left lung, and the scanning team's own name for this volume (its scan radix) is \"HA-900_2.45um_LADAF-2020-27_left-lung_06-lobule-normal_\". The record does not use the word \"control\"; that this donor was the non-COVID comparison in Walsh et al. 2021 is remembered, not re-read. At 94 the air spaces are larger than a young adult's."
+  },
+  "preparation": "Record: \"formalin fixed, progressive transfer to ethanol 70% with inflation using ethanol at each step aternatively with vacuum degassing, mounted with agar gel cubes\"; reference: \"reference jar with 70% ethanol\". So the air spaces of the scan are filled with 70 % ethanol, not air. Shrinkage from fixing and ethanol is not recorded.",
+  "method": "hierarchical phase-contrast tomography (HiP-CT), ESRF beamline BM05, 79 keV, local tomography, half-acquisition; investigation MD-1252",
+  "voxel_size": "2.45 um isotropic (attributes.json of the N5: \"resolution\":[2.45,2.45,2.45], \"units\":[\"um\",\"um\",\"um\"]; record: pixel size 2.45)",
+  "volume": "3809 x 3809 x 2048 voxels, uint16, N5 with blosc/zstd blocks of 128 voxels, 5 pyramid levels",
+  "labels": "None. The scan is a grey-level volume; tissue, air spaces, duct and vessel are all found by the rules in what_was_done.",
+  "fetched": "one cube of 512 voxels (1.254 mm; 1.974 cubic mm): voxels x 2944..3456, y 1024..1536, z 768..1280 = 64 blocks, about 220 MB. To choose it, the whole 1/16 and 1/8 levels (11 MB, 84 MB) and five half-resolution patches were also looked at.",
+  "choice_of_the_cube": "By eye, on the 1/8 and 1/2 levels: the most regular, finest-grained parenchyma of the scan, away from the large vessels, the bronchiole and the interlobular septum. Elsewhere in the same scan many air spaces are 300 to 600 um across.",
+  "what_was_done": [
+   "Gaussian smoothing, sigma one voxel (2.45 um).",
+   "Tissue = smoothed value above the Otsu threshold of the cube's histogram: 24938 of 65535 (air peak 19550, tissue median 30639). 468 loose specks of tissue under 2000 voxels were dropped; the air space is the largest connected region below the threshold; cavities sealed inside tissue (0.05 % of the cube) count as tissue.",
+   "Measured in the 1.254 mm cube: air share; wall surface (marching cubes at full resolution, the cube's faces excluded); wall thickness (twice the distance from the wall's mid-sheet to the air, less half a voxel); thick tissue (a ball of 25 um radius fits), whose connected pieces at least 150 um long are taken as blood vessel.",
+   "Air-space compartments: distance from each air cell to the nearest wall on a 4.9 um grid (a cell is air only if all eight of its voxels are), smoothed by one cell; maxima at least H = 12 um high (h-maxima) seed a watershed of the air space. Two compartments touching over at least 1500 square um share a mouth.",
+   "Duct = the compartment with the most mouths (6) among the 5 that the fetched cube does not cut. A neighbour whose mouth to it is at least half as wide as the narrower of the two spaces is the channel going on (ratios 1.00 and 0.98); a neighbour with a narrower mouth is a side space (ratios 0.35, 0.26, 0.22, 0.18).",
+   "Meshed: a cube of 306 voxels (749.7 um) centred on the duct in data x and z and moved 40 voxels (98 um) toward -y so that the vessel beside the duct lies inside the cube rather than being sliced lengthwise by its face.",
+   "The cut: only the half with scene Z < 0 is meshed. For the walls every voxel of Z > 0 is set to the air value before marching cubes; for the casts and the vessel the label masks are set to zero there. So every node is closed and flat at the cut plane and at the faces of the cube.",
+   "Walls: marching cubes at the threshold (2.0 million triangles), 7 loose pieces (1112 triangles) dropped, 30 passes of Taubin smoothing, decimated with fast_simplification to 96,000, 3 more passes. Triangles lying flat in the cut plane or a face of the cube (all corners within 3 um, then set onto the plane) are split off as walls_cut_faces.",
+   "Casts: each compartment's mask, eroded one voxel so that it stays clear of the wall surface, blurred (sigma 1.5 voxels), marching cubes at 0.5, decimated, 2 Taubin passes. Compartments with under 20,000 voxels in the kept half are left out.",
+   "Vessel: the thick-tissue piece, dilated one voxel so that it stands just proud of the wall it is part of, blurred (sigma 1.2 voxels), marching cubes at 0.5, decimated."
+  ],
+  "nodes": {
+   "walls_cut": "the surface of the tissue (alveolar walls, with the vessel embedded) in the kept half; 92,174 triangles",
+   "walls_cut_faces": "the flat faces where the cut plane and the sides of the cube pass through tissue; a cut, not anatomy; 3,824 triangles; 11 % of the cut plane is tissue",
+   "airspace_duct": "cast of the duct compartment, the kept half (47 % of the compartment); 9,000 triangles",
+   "airspace_duct_next": "casts of the two compartments the duct opens into through mouths of 316 and 268 um; only 2 % and 21 % of them lie in the kept half of the block; 5,578 triangles",
+   "airspace_side": "casts of two of the four compartments that open into the duct by narrow mouths (88 and 68 um; the other two, with mouths of 83 and 49 um, lie in the half that was cut away); 48 % and 10 % of them lie in the kept half; 10,418 triangles",
+   "vessel": "one blood vessel with a branch, wall and contents together, the kept half; 8,000 triangles",
+   "total": "128,994 triangles, 3.1 MB"
+  },
+  "measurements": "measurements.json. In short, in the 1.254 mm cube: air space 87.2 %, tissue 12.8 %; wall surface 17.0 square mm per cubic mm; mean chord of the air space 205 um; walls 12.6 um thick (median; 5 % under 5.7, 95 % under 19.0; 15.0 by 2V/S with the vessel's tissue); 77 compartments (39 per cubic mm; 122 at H = 5 um, 58 at H = 20 um), inscribed diameter median 197 um (quartiles 132 and 290); 74 mouths, median 100 um (quartiles 62 and 202); the duct 875 um long, inscribed diameter 316 um, cross-section median 398 um, four chambers of 248 to 316 um joined by openings of 312 to 388 um; the vessel 83 um across (median; 54 to 120 for the middle 80 %; widest 140), 28 % of the tissue of the meshed cube. In the meshed cube: air space 84.7 %, wall surface 7.25 square mm in 0.421 cubic mm.",
+  "not_in_the_data": [
+   "capillaries inside the walls (the wall is one solid sheet at this resolution)",
+   "type I and type II cells, or any single cell; macrophages (loose specks were removed as noise or debris and cannot be identified)",
+   "surfactant; the blood-air barrier of about 0.5 um (a fifth of a voxel)",
+   "pores of Kohn; elastic and collagen fibres; smooth muscle",
+   "any airway: the cube was chosen away from the bronchioles of the scan",
+   "which vessels are arteries and which veins; the vessel's lumen apart from its wall"
+  ],
+  "doubts": [
+   "Duct, duct continuing and side spaces are an interpretation of a computed partition; the scan has no labels. The side spaces are as large as the duct's own chambers (249 to 417 um) and each has 3 to 5 mouths in all: they are neighbouring air spaces, not shown to be alveoli of this duct. The duct's own shallow alveolar cups could not be separated from it by a rule worth trusting.",
+   "The number of compartments depends on the setting H of the rule: 58, 77 or 122 for 20, 12 or 5 um. Their sizes are steadier (median 203, 197, 180 um).",
+   "One donor, aged 94: air spaces are larger and walls measure thicker than textbook values for a young adult. How much of the wall thickness is age and how much is the limit of a 2.45 um voxel is not known.",
+   "Holes about 10 to 30 um across in the thinnest walls: a wall under about 5 um (two voxels) falls below the threshold, so most are probably gaps of the method, not pores. Some of the narrow mouths (around 50 um) may be the same thing.",
+   "Wall thickness carries about one voxel (2.45 um) of error either way, and unknown shrinkage from formalin and ethanol.",
+   "The vessel is found by thickness alone (at least 50 um). Slices show round, layered profiles with a bright filled core, which supports the reading; it is not a labelled structure, and it may include perivascular connective tissue.",
+   "Only 5 of the 77 compartments lie wholly inside the fetched cube; the others are cut by its faces, which lowers their inscribed diameters.",
+   "Mouth areas are counts of 4.9 um faces divided by 1.5 (the mean overcount for a tilted plane): approximate.",
+   "Decimation: about 2.0 million triangles become 96,000 after light smoothing (edges of about 9 um on walls about 12 um thick); the fine relief of the walls is lost. The wall surface is closed but not strictly manifold; it should be drawn two-sided.",
+   "That the thickened free edges of walls inside the duct are the rims of alveolar mouths is a reading of the pictures, not a measurement."
+  ],
+  "looked_at_and_not_used": [
+   "The other lungs of the atlas at about 2 um: COVID-19 lungs (FO-20-124, FO-20-129, FO-20-154, FO-20-155, S-20-29), transplant explants (A129, A135), a core biopsy beside a tumour (GLR-163) and a paraffin biopsy (A-020175-2). None is a whole, inflated lung without lung disease.",
+   "The other 2.45 and 2.5 um zooms of the same lung (LADAF-2020-27): one is named for a granuloma, one for a vascular lobule; the others were not opened."
+  ],
+  "software": "numpy, scipy, scikit-image, fast_simplification, numcodecs 0.16.6 (MIT; decodes the blosc blocks); matplotlib for the preview"
+ }
+}
