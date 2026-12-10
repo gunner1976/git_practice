@@ -387,7 +387,10 @@ lab['tcr_peptide'] = [r1(v) for v in P[pep].mean(0)]
 b = load('1AKJ'); pb = prot(b); A, B = same(b, 'A', a8, 'N'); R, t, rms = fit(A, M8(B)); P0 = b['xyz'] @ R.T + t
 cd8 = chains(b, 'D', 'E'); mhc = chains(b, 'A'); b2m = chains(b, 'B'); pep = chains(b, 'C')
 clash = cKDTree(P8[chains(a8, 'A', 'B', 'D', 'E', 'F', 'G', 'Y', 'Z')]).query(P0[cd8])[0]
-g2, gf2 = class1(b, 'A', 'C'); gframe = lambda gf, f, P0, x: [[r2(v) for v in f(P0[x].mean(0)[None])[0]], [r2(v) for v in (f(gf[0][None] + gf[1]) - f(gf[0][None]))[0]], [r2(v) for v in (f(gf[0][None] + gf[2]) - f(gf[0][None]))[0]]]
+g2, gf2 = class1(b, 'A', 'C')
+def gframe(gf, f):
+    """The frame of a groove (see `groove`) carried into the frame of its group by the motion f."""
+    o = f(gf[0][None])[0]; return [[r2(v) for v in o], [r2(v) for v in f((gf[0] + gf[1])[None])[0] - o], [r2(v) for v in f((gf[0] + gf[2])[None])[0] - o]]
 up = upright(P0[pb], front=P0[pep]); P = up(P0)
 tm = touching(b, mhc, cd8); tb = touching(b, b2m, cd8); bm, bc = buried(b, mhc | b2m, cd8)
 dom = lambda m: {'alpha1 (1-90)': len([x for x in residues(b, m) if int(x[5:]) <= 90]), 'alpha2 (91-182)': len([x for x in residues(b, m) if 90 < int(x[5:]) <= 182]), 'alpha3 (183-276)': len([x for x in residues(b, m) if int(x[5:]) > 182])}
@@ -397,7 +400,7 @@ note('cd8', {'fit_of_its_HLA_heavy_chain_on_that_of_8ES8': {'rms_nm': r2(rms), '
              'HLA_residues_touching_CD8': residues(b, tm), 'HLA_residues_touching_CD8_by_domain': dom(tm), 'beta2_microglobulin_residues_touching_CD8': len(residues(b, tb)), 'CD8_residues_touching_by_chain': {ch: len(residues(b, touching(b, chains(b, ch), mhc | b2m))) for ch in 'DE'},
              'peptide_atoms_within_1nm_of_CD8': int(touching(b, pep, cd8, 1.0).sum()), 'surface_hidden_nm2': {'on_HLA_and_beta2m': r2(bm.sum()), 'on_CD8': r2(bc.sum())},
              'set_on_the_HLA_of_8ES8_its_nearest_atom_to_the_receptor_and_CD3_nm': r2(clash.min()), 'size': size(P[pb]), 'x': [r1(P[pb][:, 0].min()), r1(P[pb][:, 0].max())], 'z': [r1(P[pb][:, 2].min()), r1(P[pb][:, 2].max())], 'last_residues_at': ends(b, P, 'ADE'), 'groove': g2,
-             'groove_frame_middle_axis_face': gframe(gf2, up, P0, pep)})
+             'groove_frame_middle_axis_face': gframe(gf2, lambda q: up(q @ R.T + t))})
 out['cd8_cd8'] = surface(P[cd8], 4600, spacing=0.14, sigma=0.18); out['cd8_mhc1'] = surface(P[mhc], 5200, spacing=0.14, sigma=0.18); out['cd8_b2m'] = surface(P[b2m], 2200, spacing=0.14, sigma=0.18); out['cd8_peptide'] = pep_balls(P[pep])
 lab['cd8_peptide'] = [r1(v) for v in P[pep].mean(0)]
 
@@ -419,7 +422,7 @@ note('cd4', {'fit_of_its_receptor_constant_domains_on_those_of_8ES8': {'rms_nm':
              'CD4_nearest_atom_to_the_receptor_nm': r2(cKDTree(P[tcr]).query(P[cd4])[0].min()), 'set_beside_the_receptor_of_8ES8_CD4_nearest_atom_to_its_CD3_nm': r2(host.min()),
              'DR_residues_touching_CD4': {'alpha': residues(b, ta), 'beta': residues(b, tb)}, 'CD4_residues_touching': residues(b, c4), 'CD4_residues_touching_are_all_in_its_first_domain': bool((b['idx'][c4] < 100).all()), 'surface_hidden_nm2': {'on_DR': r2(bm.sum()), 'on_CD4': r2(bc.sum())},
              'peptide_atoms_within_1nm_of_CD4': int(touching(b, pep, cd4, 1.0).sum()), 'size': size(P[pb]), 'x': [r1(P[pb][:, 0].min()), r1(P[pb][:, 0].max())], 'z': [r1(P[pb][:, 2].min()), r1(P[pb][:, 2].max())], 'CD4_x': [r1(P[cd4][:, 0].min()), r1(P[cd4][:, 0].max())], 'last_residues_at': ends(b, P, 'ABCDE'), 'groove': g3,
-             'groove_frame_middle_axis_face': gframe(gf3, up, P0, pep)})
+             'groove_frame_middle_axis_face': gframe(gf3, lambda q: up(q @ R.T + t))})
 out['cd4_cd4'] = surface(P[cd4], 7200, spacing=0.14, sigma=0.18); out['cd4_tcr'] = surface(P[tcr], 8200, spacing=0.14, sigma=0.18)
 out['cd4_mhc2a'] = surface(P[alpha_], 3700, spacing=0.14, sigma=0.18); out['cd4_mhc2b'] = surface(P[beta], 3700, spacing=0.14, sigma=0.18); out['cd4_peptide'] = pep_balls(P[pep])
 lab['cd4_peptide'] = [r1(v) for v in P[pep].mean(0)]

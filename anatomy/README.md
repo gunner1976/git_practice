@@ -258,7 +258,7 @@ How the teaching text was checked: every description, quiz clue and note of the 
 `study.ts`, were read by independent automated readers told to look for errors and to check doubtful statements
 against sources they opened (OpenStax Anatomy & Physiology 2e and Biology 2e, PubMed, the data records
 themselves). For the drawn scenes they reported 42 problems in about 900 passages; for the scenes on real data,
-checked one by one as they were built, 407 more, all since corrected. The second kind of check found things the
+checked one by one as they were built, 414 more, all since corrected. The second kind of check found things the
 first could not: that complex IV in the "human" supercomplex entry is the cattle enzyme, that a dictionary record
 of carbon dioxide is bent because it was bonded to an enzyme, that a traced "living" cell was filled after death,
 that the imaged block of the real cell holds parts of two neighbours. That is a second reading by software, not a
