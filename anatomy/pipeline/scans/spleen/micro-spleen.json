@@ -1,0 +1,623 @@
+{
+ "redpulp_counts_in_crop": {
+  "open_end_patches": 55,
+  "sheath_components": 8
+ },
+ "white_pulp_fdc_component_share_of_cd271_area": 0.46,
+ "white_pulp_cd34_unpainted": {
+  "components": 593,
+  "area_um2_largest": 399290,
+  "area_um2_second": 69874,
+  "area_um2_all": 1771460,
+  "note": "the remaining unpainted CD34 surface (red-pulp capillaries and CD34 residue of perifollicular sinuses) is not exported"
+ },
+ "white_pulp_open_end_patches": {
+  "all_in_block": 211,
+  "attached_to_perifollicular_net": 80
+ },
+ "b_cell_surface": {
+  "stored_triangles": 323806,
+  "stored_components": 1176,
+  "stored_area_um2": 1645944,
+  "resampled_triangles": 54542,
+  "resampled_components": 205,
+  "fine_voxel_volume_um3": 3859696.0,
+  "coarse_surface_volume_um3": 3657432.19,
+  "iso_level": 0.32,
+  "coarse_cell_um": 6.0
+ },
+ "units": "micrometres",
+ "block_sizes_um": {
+  "redpulp_crop": [
+   270.0,
+   270.0,
+   138.0
+  ],
+  "whitepulp_slab_roi2_2022": [
+   1000.0,
+   1000.0,
+   140.2
+  ],
+  "arterioles_block_part_of_roi2_2021": [
+   749.3,
+   603.8,
+   584.2
+  ],
+  "sinus_block_hand_segmented_roi3_2022": [
+   361.0,
+   412.2,
+   139.9
+  ],
+  "full_regions": "2022: 4545 x 4545 px at 0.22 um = 1000 x 1000 um, 21 sections x 6.676 um = 140 um; 2021: 1000 x 1000 um, 83 sections x 7 um = 581 um"
+ },
+ "sinuses": {
+  "kept_in_glb": "only data z >= 70 um of the crop (the half away from the viewer); all figures here are for the whole hand-outlined block",
+  "what": "CD141+ sinuses as outlined by the authors (outer contour of the endothelium, so wall included), ROI 3",
+  "block_um": [
+   361.0,
+   412.2,
+   139.9
+  ],
+  "mesh_volume_um3": 7843077,
+  "mesh_area_um2": 1432816,
+  "voxel_volume_um3_check": 7857688,
+  "volume_fraction_of_red_pulp": 0.423,
+  "area_fraction_per_section_plane_min_max": [
+   0.359,
+   0.475
+  ],
+  "diameter_4V_over_A_um": 21.9,
+  "local_diameter_um": {
+   "p10": 5.0,
+   "p25": 9.0,
+   "p50": 13.56,
+   "p75": 18.7,
+   "p90": 22.66,
+   "n": 29458,
+   "mean": 13.82
+  },
+  "local_diameter_note": "largest inscribed sphere along the thinned centre lines, 1 um voxels; for a flat cleft this is its thickness"
+ },
+ "capillaries": {
+  "what": "CD34 iso-surface (outer surface of the stained endothelium after a 3 um closing and blur), ROI 3, red pulp; includes the few arterioles and venules of the block",
+  "window_um": [
+   290.0,
+   290.0,
+   140.0
+  ],
+  "volume_fraction_in_window": 0.0331,
+  "volume_fraction_whole_roi3": 0.0319,
+  "local_diameter_um": {
+   "p10": 2.5,
+   "p25": 3.74,
+   "p50": 5.33,
+   "p75": 6.5,
+   "p90": 7.75,
+   "n": 11783,
+   "mean": 5.16
+  },
+  "diameter_4V_over_A_whole_roi3_um": 7.8,
+  "diameter_4V_over_A_per_connected_piece_um": {
+   "p10": 3.54,
+   "p25": 5.32,
+   "p50": 7.13,
+   "p75": 8.08,
+   "p90": 8.93,
+   "n": 344,
+   "mean": 6.64
+  },
+  "surface_per_volume_mm2_per_mm3": 16.4
+ },
+ "open_capillary_ends": {
+  "painted_patches_per_1x1x0.14mm_block": {
+   "ROI 1": {
+    "red_open_end": 254,
+    "yellow_ambiguous_or_broken": 21,
+    "red_per_mm3": 1812
+   },
+   "ROI 2": {
+    "red_open_end": 212,
+    "yellow_ambiguous_or_broken": 62,
+    "red_per_mm3": 1512
+   },
+   "ROI 3": {
+    "red_open_end": 346,
+    "yellow_ambiguous_or_broken": 21,
+    "red_per_mm3": 2468
+   },
+   "ROI 4": {
+    "red_open_end": 236,
+    "yellow_ambiguous_or_broken": 6,
+    "red_per_mm3": 1683
+   }
+  },
+  "note": "connected red patches of at least 30 um2. A LOWER BOUND: the authors write that they did not count the ends \"because we expected their number to be underestimated by at least a factor of two\" (neighbouring ends are painted as one patch, short side ends are missed). No density is given in the paper."
+ },
+ "open_end_to_sinus_gap": {
+  "what": "closest approach (surface to surface) of each painted open-end patch lying wholly inside the sinus block to the hand-drawn sinus surface",
+  "file_s3_ends_um": {
+   "p10": 0.18,
+   "p25": 0.37,
+   "p50": 1.23,
+   "p75": 1.77,
+   "p90": 3.03,
+   "n": 38,
+   "mean": 1.37
+  },
+  "file_s3_patches_closer_than_1um": 16,
+  "file_s5_ends_um": {
+   "p10": 2.96,
+   "p25": 2.99,
+   "p50": 3.08,
+   "p75": 3.41,
+   "p90": 3.62,
+   "n": 47,
+   "mean": 3.25
+  },
+  "file_s5_share_of_cd34_vertices_within_3um_of_sinus": 0.0022,
+  "note": "NOT a biological gap width. In file_s5 the CD34 surfaces keep a uniform clearance of about 3 um from the sinus surface (only ~0.3 % of vertices are nearer), which is how that model was put together; in file_s3 (same region, ordinary CD34 surface) blurred iso-surfaces of 7 um sections sometimes touch. The authors decided open vs joined on the stained sections, not on the meshes, and state only that the end processes keep \"a certain distance\" (optimally a few microns) from the sinus wall."
+ },
+ "capillary_sheaths": {
+  "what": "CD271 iso-surface, sheath components (green + dark green) of the 2021 block ROI 2 (1 x 1 x 0.58 mm); only components that do not touch the block faces",
+  "components_all": 187,
+  "components_complete": 135,
+  "authors_count_table1_roi2": {
+   "all_sheaths": 186,
+   "complete_sheaths": 105
+  },
+  "length_um_longest_extent": {
+   "p10": 65.5,
+   "p25": 78.15,
+   "p50": 98.42,
+   "p75": 163.6,
+   "p90": 217.68,
+   "n": 135,
+   "mean": 124.31
+  },
+  "longest_um": 302.0,
+  "width_um_4V_over_A": {
+   "p10": 11.09,
+   "p25": 13.34,
+   "p50": 16.62,
+   "p75": 20.36,
+   "p90": 24.45,
+   "n": 135,
+   "mean": 17.15
+  },
+  "width_um_shortest_extent": {
+   "p10": 22.79,
+   "p25": 27.13,
+   "p50": 34.07,
+   "p75": 55.64,
+   "p90": 97.2,
+   "n": 135,
+   "mean": 47.77
+  },
+  "volume_um3": {
+   "p10": 12470.76,
+   "p25": 19096.41,
+   "p50": 36874.31,
+   "p75": 114333.35,
+   "p90": 249519.87,
+   "n": 135,
+   "mean": 89418.02
+  },
+  "sheaths_per_mm3": 321,
+  "sheath_components_in_arteriole_piece": 37,
+  "note": "length = extent along the first principal axis (a straight measure; the authors report sheaths longer than 300 um along the vessel). Widths are inflated by the 4 um dilation used before meshing."
+ },
+ "terminal_arterioles_painted_area_um2_roi2_2021": 1368346,
+ "follicle_fdc_networks_2021_roi2": [
+  {
+   "extent_um": [
+    353.8,
+    332.7,
+    201.0
+   ],
+   "volume_um3": 4871013,
+   "cut_by_block_face": true
+  },
+  {
+   "extent_um": [
+    232.7,
+    188.3,
+    116.9
+   ],
+   "volume_um3": 1618058,
+   "cut_by_block_face": true
+  }
+ ],
+ "follicle_fdc_networks_2021_roi3": [
+  {
+   "extent_um": [
+    526.7,
+    285.8,
+    215.8
+   ],
+   "volume_um3": 3150037,
+   "cut_by_block_face": true
+  },
+  {
+   "extent_um": [
+    306.7,
+    216.6,
+    95.1
+   ],
+   "volume_um3": 1461821,
+   "cut_by_block_face": true
+  }
+ ],
+ "follicle": {
+  "what": "the CD271+ follicular-dendritic-cell network of the follicle in the 140 um slab (ROI 2, 2022); it runs through the whole slab, so its depth is cut",
+  "in_plane_extent_um": [
+   385.9,
+   240.2
+  ],
+  "bounding_box_um": [
+   277.6,
+   348.4,
+   138.8
+  ],
+  "volume_inside_surface_um3": 1271988,
+  "perifollicular_net_bounding_box_um": [
+   871.7,
+   891.2,
+   140.1
+  ],
+  "perifollicular_net_note": "the painted net rings the whole white-pulp profile (follicle + its artery and T-cell zone), so its box is the size of that profile",
+  "central_artery_component_bounding_box_um": [
+   323.4,
+   506.8,
+   140.1
+  ]
+ },
+ "perifollicular_net": {
+  "painted_area_um2": 287555,
+  "connected_patches": 98,
+  "distance_from_fdc_network_um": {
+   "p10": 79.97,
+   "p25": 116.02,
+   "p50": 207.1,
+   "p75": 283.51,
+   "p90": 330.0,
+   "n": 116518,
+   "mean": 203.77
+  }
+ },
+ "redpulp_crop": {
+  "rp_sinuses_cd141": {
+   "area_um2": 329944
+  },
+  "rp_capillaries_cd34": {
+   "area_um2": 54940
+  },
+  "rp_capillary_open_ends_cd34": {
+   "area_um2": 114817
+  },
+  "rp_capillary_sheaths_cd271": {
+   "area_um2": 34881
+  }
+ },
+ "layout": "white-pulp slab on the left; on the right the arteriole piece (top edges level) above the red-pulp piece; three separate pieces of one spleen",
+ "pieces": {
+  "redpulp": {
+   "offset_in_glb_um": [
+    550.0,
+    -318.8,
+    0.0
+   ],
+   "size_um": [
+    270.0,
+    270.0,
+    138.0
+   ],
+   "data_box_min_um": [
+    -790.0,
+    -490.0,
+    1.0
+   ],
+   "data_box_max_um": [
+    -520.0,
+    -220.0,
+    139.0
+   ],
+   "transform": "glb = (data - box centre) * (-1, 1, -1) + offset   (a 180 degree turn about y; no mirroring, no scaling)"
+  },
+  "whitepulp": {
+   "offset_in_glb_um": [
+    -424.6,
+    0.0,
+    0.0
+   ],
+   "size_um": [
+    1000.0,
+    1000.0,
+    140.2
+   ],
+   "data_box_min_um": [
+    -1000.0,
+    -1000.0,
+    0.0
+   ],
+   "data_box_max_um": [
+    0.0,
+    0.0,
+    140.2
+   ],
+   "transform": "glb = (data - box centre) * (-1, 1, -1) + offset   (a 180 degree turn about y; no mirroring, no scaling)"
+  },
+  "arterioles": {
+   "offset_in_glb_um": [
+    550.0,
+    198.1,
+    0.0
+   ],
+   "size_um": [
+    749.3,
+    603.8,
+    584.2
+   ],
+   "data_box_min_um": [
+    -817.1,
+    -1000.6,
+    -0.5
+   ],
+   "data_box_max_um": [
+    -67.9,
+    -396.8,
+    583.8
+   ],
+   "transform": "glb = (data - box centre) * (-1, 1, -1) + offset   (a 180 degree turn about y; no mirroring, no scaling)"
+  }
+ },
+ "nodes": [
+  {
+   "node": "rp_sinuses_cd141",
+   "piece": "redpulp",
+   "derived": "file_s5 vertex colour (170,150,20): CD141+ sinus wall, outlined by hand by the authors (ITK-SNAP); clipped to the box x -790..-520, y -490..-220, z 70..139 um (cut at the middle plane z = 70: only the half away from the viewer is kept, left open at the cut)",
+   "triangles_source": 651191,
+   "triangles": 23000,
+   "area_um2_source": 329944,
+   "area_um2_exported": 326801,
+   "bbox_min": [
+    415.0,
+    -453.8,
+    -69.0
+   ],
+   "bbox_max": [
+    685.0,
+    -183.8,
+    -0.0
+   ]
+  },
+  {
+   "node": "rp_capillaries_cd34",
+   "piece": "redpulp",
+   "derived": "file_s5 vertex colour (0,0,127): CD34 iso-surface, automatic; clipped to the box x -790..-520, y -490..-220, z 1..139 um",
+   "triangles_source": 46663,
+   "triangles": 16999,
+   "area_um2_source": 54940,
+   "area_um2_exported": 52483,
+   "bbox_min": [
+    415.0,
+    -453.7,
+    -69.0
+   ],
+   "bbox_max": [
+    685.0,
+    -183.8,
+    69.0
+   ]
+  },
+  {
+   "node": "rp_capillary_open_ends_cd34",
+   "piece": "redpulp",
+   "derived": "file_s5 vertex colour (255,0,0): open capillary ends painted by hand in VR on the unfiltered CD34 surface; clipped to the box x -790..-520, y -490..-220, z 1..139 um",
+   "triangles_source": 93402,
+   "triangles": 12500,
+   "area_um2_source": 114817,
+   "area_um2_exported": 107114,
+   "bbox_min": [
+    415.0,
+    -453.8,
+    -69.0
+   ],
+   "bbox_max": [
+    685.0,
+    -183.8,
+    69.0
+   ]
+  },
+  {
+   "node": "rp_capillary_sheaths_cd271",
+   "piece": "redpulp",
+   "derived": "file_s3 (same ROI 3, same coordinates) vertex colour (0,170,0): CD271 iso-surface, automatic; clipped to the box x -790..-520, y -490..-220, z 1..139 um",
+   "triangles_source": 7254,
+   "triangles": 3299,
+   "area_um2_source": 34881,
+   "area_um2_exported": 34418,
+   "bbox_min": [
+    415.0,
+    -446.6,
+    -68.5
+   ],
+   "bbox_max": [
+    684.9,
+    -183.9,
+    68.8
+   ]
+  },
+  {
+   "node": "wp_follicle_fdc_cd271",
+   "piece": "whitepulp",
+   "derived": "file_s7 vertex colour (0,170,0), CD271 iso-surface: the largest connected component",
+   "triangles_source": 84958,
+   "triangles": 9000,
+   "area_um2_source": 389944,
+   "area_um2_exported": 394891,
+   "bbox_min": [
+    -673.3,
+    -188.3,
+    -69.4
+   ],
+   "bbox_max": [
+    -398.6,
+    158.5,
+    69.6
+   ]
+  },
+  {
+   "node": "wp_central_artery_cd34",
+   "piece": "whitepulp",
+   "derived": "file_s7 vertex colour (0,0,127), CD34 iso-surface: the largest connected component of the unpainted surface",
+   "triangles_source": 333102,
+   "triangles": 20000,
+   "area_um2_source": 399290,
+   "area_um2_exported": 401590,
+   "bbox_min": [
+    -532.8,
+    -400.8,
+    -70.3
+   ],
+   "bbox_max": [
+    -209.7,
+    106.5,
+    70.3
+   ]
+  },
+  {
+   "node": "wp_small_artery_cd34",
+   "piece": "whitepulp",
+   "derived": "file_s7 vertex colour (0,0,127), CD34 iso-surface: the second largest connected component",
+   "triangles_source": 57806,
+   "triangles": 3500,
+   "area_um2_source": 69874,
+   "area_um2_exported": 70194,
+   "bbox_min": [
+    -331.9,
+    63.7,
+    -69.9
+   ],
+   "bbox_max": [
+    -113.8,
+    378.7,
+    70.1
+   ]
+  },
+  {
+   "node": "wp_perifollicular_capillaries_cd34",
+   "piece": "whitepulp",
+   "derived": "file_s7 vertex colour (255,0,0): perifollicular capillary net painted by hand in VR",
+   "triangles_source": 227724,
+   "triangles": 11999,
+   "area_um2_source": 287555,
+   "area_um2_exported": 286130,
+   "bbox_min": [
+    -923.3,
+    -393.6,
+    -70.2
+   ],
+   "bbox_max": [
+    -51.7,
+    493.7,
+    70.3
+   ]
+  },
+  {
+   "node": "wp_perifollicular_open_ends_cd34",
+   "piece": "whitepulp",
+   "derived": "file_s7 vertex colour (255,255,0): open capillary ends painted by hand; only the patches that share a vertex with the red perifollicular net",
+   "triangles_source": 121342,
+   "triangles": 5999,
+   "area_um2_source": 151771,
+   "area_um2_exported": 147008,
+   "bbox_min": [
+    -864.0,
+    -401.1,
+    -69.9
+   ],
+   "bbox_max": [
+    -69.3,
+    426.4,
+    70.6
+   ]
+  },
+  {
+   "node": "wp_capillary_sheaths_cd271",
+   "piece": "whitepulp",
+   "derived": "file_s7 vertex colour (0,170,0), CD271 iso-surface: all other components",
+   "triangles_source": 94416,
+   "triangles": 4000,
+   "area_um2_source": 458392,
+   "area_um2_exported": 438645,
+   "bbox_min": [
+    -923.4,
+    -498.5,
+    -69.3
+   ],
+   "bbox_max": [
+    74.0,
+    498.6,
+    69.6
+   ]
+  },
+  {
+   "node": "art_terminal_arterioles_cd34",
+   "piece": "arterioles",
+   "derived": "suppl_file_08 vertex colour (0,0,127): a terminal artery, its arterioles and the capillaries inside the sheaths, painted by hand in VR on the CD34 surface",
+   "triangles_source": 42518,
+   "triangles": 10999,
+   "area_um2_source": 576678,
+   "area_um2_exported": 556622,
+   "bbox_min": [
+    244.5,
+    -102.1,
+    -288.7
+   ],
+   "bbox_max": [
+    866.7,
+    475.1,
+    291.5
+   ]
+  },
+  {
+   "node": "art_capillary_sheaths_cd271",
+   "piece": "arterioles",
+   "derived": "suppl_file_08 vertex colour (0,170,0): CD271 iso-surface, the sheaths connected to those arterioles",
+   "triangles_source": 111198,
+   "triangles": 9000,
+   "area_um2_source": 551413,
+   "area_um2_exported": 551793,
+   "bbox_min": [
+    232.4,
+    -101.9,
+    -282.5
+   ],
+   "bbox_max": [
+    867.6,
+    372.8,
+    291.8
+   ]
+  },
+  {
+   "node": "art_b_cells_cd20",
+   "piece": "arterioles",
+   "derived": "suppl_file_08 vertex colour (255,0,0): CD20 iso-surface (B cells already thinned out by the authors), RESAMPLED: interior voxelised at 2 um, averaged to a 6 um occupancy grid, blurred 0.7 cell, marching cubes at the volume-keeping level; single cells and clumps under about 6 um are lost",
+   "triangles_source": 54542,
+   "triangles": 18000,
+   "area_um2_source": 637841,
+   "area_um2_exported": 632491,
+   "bbox_min": [
+    175.4,
+    -104.0,
+    -291.9
+   ],
+   "bbox_max": [
+    924.6,
+    499.9,
+    292.1
+   ]
+  }
+ ],
+ "total_triangles": 148295
+}
