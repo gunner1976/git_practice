@@ -1,0 +1,271 @@
+{
+ "about": "Measurements behind micro-cochlea.glb, all computed by build.py from the two mouse label volumes of BioImage Archive S-BIAD4285 (CochleaNet). Lengths in micrometres unless said. Automatic segmentations, not proofread.",
+ "voxel_um": 0.38,
+ "imaged_block_um_zyx": [
+  1576.2,
+  1527.6,
+  1665.2
+ ],
+ "imaged_block_voxels_zyx": [
+  4148,
+  4020,
+  4382
+ ],
+ "inner_hair_cells": {
+  "labels_in_file": 682,
+  "labels_of_at_least_5000_voxels": 649,
+  "in_the_row": 635,
+  "other_groups_of_large_labels": [
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "small_labels_within_15_um_of_the_row_line_left_out": 5,
+  "row_length_um": 5240.9,
+  "row_length_with_other_settings_um": {
+   "step15.0_smooth2": 5275.7,
+   "step25.0_smooth1": 5272.5,
+   "step25.0_smooth3": 5194.8,
+   "step40.0_smooth2": 5164.5
+  },
+  "turns": 1.77,
+  "axis_fit_rms_um": 15.2,
+  "distance_from_axis_um": {
+   "apex_end": 236.0,
+   "base_end": 519.0,
+   "least": 236.0,
+   "most": 561.0
+  },
+  "rise_along_axis_um": 1081.0,
+  "spacing_um": {
+   "length_over_cells_minus_one": 8.27,
+   "cells_per_mm": 121.0,
+   "median_gap_along_line": 9.0,
+   "largest_gap_along_line": 13.0,
+   "nearest_neighbour_centre_distance_median": 9.1,
+   "nearest_neighbour_5_95": [
+    8.0,
+    10.4
+   ]
+  },
+  "volume_um3": {
+   "median": 1931.0,
+   "p5_p95": [
+    1152.6,
+    2446.9
+   ],
+   "over_1.6_medians_probably_two_cells": 10,
+   "under_half_median": 14
+  },
+  "thirds_base_middle_apex": {
+   "cells": [
+    213,
+    222,
+    200
+   ],
+   "median_volume_um3": [
+    1722.0,
+    2108.0,
+    1878.0
+   ]
+  },
+  "least_distance_of_a_row_cell_from_a_face_of_the_block_um": 21.7,
+  "base_end_of_line_zyx_um": [
+   834.2,
+   30.4,
+   1042.2
+  ],
+  "apex_end_of_line_zyx_um": [
+   1056.6,
+   1171.8,
+   718.5
+  ],
+  "turning_base_to_apex_seen_from_the_apex": "anticlockwise if the file axes x, y, z are right-handed (not verifiable from the file)",
+  "size_um": {
+   "length_median": 29.4,
+   "length_p5_p95": [
+    21.9,
+    33.2
+   ],
+   "width_median_narrow_and_wide": [
+    11.5,
+    13.8
+   ],
+   "note": "extent of the labelled voxels along the principal axes of each label (measured at 0.76 um)"
+  },
+  "mesh": {
+   "triangles_per_cell": 60,
+   "triangles_before_thinning_median": 4580,
+   "volume_of_thinned_surface_over_voxel_volume_median": 0.9
+  }
+ },
+ "spiral_ganglion": {
+  "labels_in_file": 13868,
+  "in_the_canal_group": 11820,
+  "second_group": 1869,
+  "scattered_left_out": 179,
+  "next_groups": [
+   21,
+   20,
+   20,
+   8,
+   8
+  ],
+  "canal_centre_line_length_um": 2113.5,
+  "canal_length_with_other_settings_um": {
+   "step25.0_smooth2": 2249.3,
+   "step40.0_smooth1": 2218.9,
+   "step60.0_smooth2": 1988.0
+  },
+  "turns_about_the_row_axis": 1.56,
+  "distance_from_axis_um": {
+   "base_end": 219.0,
+   "apex_end": 109.0,
+   "median": 219.0
+  },
+  "neurons_per_inner_hair_cell": 18.6,
+  "volume_um3": {
+   "median": 772.0,
+   "p5_p95": [
+    455.6,
+    1030.9
+   ]
+  },
+  "equal_volume_diameter_um": {
+   "median": 11.4,
+   "p5_p95": [
+    9.5,
+    12.5
+   ]
+  },
+  "extent_along_own_axes_um_median": [
+   9.5,
+   11.0,
+   14.4
+  ],
+  "nearest_neighbour_centre_distance_median_um": 11.2,
+  "where_the_canal_begins_and_ends_in_turns_from_the_base_end_of_the_row": [
+   -0.0,
+   1.55
+  ],
+  "distance_from_an_inner_hair_cell_to_the_nearest_neuron_centre_um": {
+   "median": 211.0,
+   "p5_p95": [
+    184.8,
+    246.5
+   ],
+   "median_by_thirds_base_middle_apex": [
+    219.0,
+    193.0,
+    219.0
+   ]
+  },
+  "least_distance_of_a_canal_cell_from_a_face_of_the_block_um": 20.9,
+  "mesh": {
+   "triangles_per_cell": 8,
+   "solid_volume_over_voxel_volume_median": 0.33,
+   "note": "eight-faced solid, corners at root 5 standard deviations of the voxels along the principal axes"
+  }
+ },
+ "second_group_of_stained_cell_bodies": {
+  "cells": 1869,
+  "volume_um3_median": 1234.0,
+  "equal_volume_diameter_um_median": 13.3,
+  "extent_um_as_a_box_with_the_same_spread": [
+   427.0,
+   297.0,
+   116.0
+  ],
+  "nearest_neighbour_centre_distance_median_um": 13.6,
+  "distance_of_its_middle_from_the_base_end_of_the_canal_um": 488.0,
+  "least_gap_to_a_canal_cell_um": 97.0,
+  "what_it_is": "not named in the record. A solid mass (not a sheet) of parvalbumin-stained cell bodies larger than the spiral ganglion neurons, beside the base of the cochlea: by place, size and stain probably the vestibular (Scarpa) ganglion. Our reading, unverified."
+ },
+ "pitch_not_measured": {
+  "note": "kHz at the boundaries of the thirds (apex end, 1/3, 2/3, base end of the length) from two published place-to-pitch functions for the mouse, as written in the authors' code (flamingo_tools/postprocessing/cochlea_mapping.py). Nothing in this data set measures pitch.",
+  "authors_function_wild_type_mouse_khz": [
+   1.5,
+   5.7,
+   22.1,
+   86.0
+  ],
+  "mueller_2005_khz": [
+   4.8,
+   12.3,
+   31.1,
+   78.9
+  ]
+ },
+ "scene_frame": {
+  "unit": "micrometre",
+  "rotation_rows_XYZ_in_file_zyx": [
+   [
+    0.4224,
+    -0.15901,
+    0.89235
+   ],
+   [
+    0.03207,
+    0.9865,
+    0.16061
+   ],
+   [
+    0.90584,
+    0.03923,
+    -0.4218
+   ]
+  ],
+  "origin_in_file_zyx_um": [
+   791.55,
+   661.2,
+   620.37
+  ],
+  "axis_crosses_the_scene_at_X_Z": [
+   6.0,
+   10.7
+  ],
+  "row_spans_Y_from_to": [
+   -562.2,
+   629.0
+  ],
+  "turn_about_axis_deg": 205.0,
+  "size_XYZ_um": [
+   1017.0,
+   1258.0,
+   1083.0
+  ],
+  "note": "Y is the fitted axis of the spiral, apex up. A rotation and a shift only: no mirroring (given right-handed file axes), no scaling."
+ },
+ "nodes": {
+  "ihc_base": {
+   "triangles": 12780,
+   "cells": 213
+  },
+  "ihc_middle": {
+   "triangles": 13320,
+   "cells": 222
+  },
+  "ihc_apex": {
+   "triangles": 12000,
+   "cells": 200
+  },
+  "spiral_ganglion": {
+   "triangles": 94560,
+   "cells": 11820
+  },
+  "ganglion_other": {
+   "triangles": 14952,
+   "cells": 1869
+  },
+  "total_triangles": 147612
+ }
+}
