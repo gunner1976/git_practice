@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (412 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (422 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (4 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (125)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (127)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -319,7 +319,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | blood vessels of the block: usual width, length in each cubic millimetre, share of the volume | `VESSEL: [5.0, 257, 0.0072] as number[]` | median 5.0 um (3.7 to 7.2 for the middle 80%), 257 mm per cubic mm, 0.72% (our measurement of the data set's vessel mask in this block) | measured |
 | cells in the whole sample by the data set's own table: all, neurons, glia; glia for each neuron; share that are oligodendrocytes | `CELLS: [49379, 16087, 32315, 2.0, 0.41] as number[]` | 49,379; 16,087; 32,315; 2.0; 41% (our count of the data set's table of cell bodies) | measured |
 | cell bodies with their centre in the block: all, neurons, glia; glial cells for each neuron in layers I to VI | `IN_BLOCK: [14177, 5857, 8140, 1.4] as number[]` | 14,177; 5,857; 8,140; 1.4 (our count of the data set's table of cell bodies inside the block; 180 more are blood-vessel cells or unclassed) | measured |
-| neurons in each cubic millimetre of layers I to VI, to the nearest thousand | `DENSITY: [6, 47, 20, 43, 19, 15] as number[]` | 6,300; 46,900; 20,200; 42,600; 19,200; 15,100 (our count of cell bodies by layer in the block, over the volume of each layer between the authors' borders; on the data set's 8 nm grid, which the paper says is compressed 28% in the cutting direction (true pixel 5.55 by 4 nm), so densities in the uncut tissue are about 28% lower; shrinkage from fixing unknown) | measured |
+| neurons in each cubic millimetre of layers I to VI, to the nearest thousand | `DENSITY: [6, 47, 20, 43, 19, 15] as number[]` | 6,300; 46,900; 20,200; 42,600; 19,200; 15,100 (our count of cell bodies by layer in the block, over the volume of each layer between the authors' borders; on the data set's 8 nm grid, which the paper says is compressed 28% in the cutting direction (corrected pixel 5.55 by 4 nm), so densities with the authors' correction are 1.3875 times lower; our own checks of the squeeze at larger scales are in pipeline/scans/h01/compression_check.json; shrinkage from fixing unknown) | measured |
 
 ## Cerebellar cortex
 
@@ -880,6 +880,23 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | canaliculus | `CANALICULUS: 0.3` | canaliculi of about 300 nm in diameter (reported values 100-500 nm); 100-400 nm (Repp et al. 2017, Bone Reports (PMC5369863); Shah et al. 2018, J Dent Res (PMC6055115); https://pmc.ncbi.nlm.nih.gov/articles/PMC5369863) | measured |
 | a trabecula of spongy bone | `TRABECULA: 150` | normal reference trabecular thickness 144.5 +/- 17.1 um (iliac crest) (Hatano et al. 2020, Arch Osteoporos (PMC7661412), reference value in a bone biopsy case report; https://pmc.ncbi.nlm.nih.gov/articles/PMC7661412/). Other human iliac crest series seen in search snippets: 131.3 +/- 28.1 um and 105 +/- 15 um (range 71-162 um) | measured |
 | osteoclast | `OSTEOCLAST: 80` | very large (up to 100 um), multinucleated: about 5-10 nuclei visible in a section, up to 50 in the cell (UNSW Embryology: Osteoclast histology image page; https://embryology.med.unsw.edu.au/embryology/index.php/File:Osteoclast.jpg). Wikipedia (snippet) gives a larger 150-200 um for human osteoclasts on bone | measured |
+
+## Osteocyte network: lacunae and canaliculi (real)
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 13,000 times life size | `U: 0.013` |  | choice |
+| the block shown: across, high, deep (um); the side of the whole image (um); a voxel across and in depth (um) | `BLOCK: [62.5, 50, 10.2], IMAGE: 100, VOXEL: [0.195, 0.2]` | 62.5 by 50.0 by 10.2 um of a stack 100 um square and 10.2 um deep (51 sections); voxels of 0.195 and 0.2 um (our measurement of Zenodo record 291852, stack ovine_cs/3; https://doi.org/10.5281/zenodo.291852) | measured |
+| half the width of the bars of the drawn frame (um). A drawing choice | `BAR: 0.2` |  | choice |
+| canaliculi: their length in each cubic micrometre of the stack (um); the length traced in the whole stack and in the block (mm) | `LENGTH: [0.19, 19.1, 6.1]` | 0.19 um (0.187; the makers of the data report 0.19 +/- 0.01 for this kind of bone); 19.1 and 6.1 mm (our measurement of the same stack) | measured |
+| how thick the canaliculi look in the images, as the widest ball that fits at each point of the centreline: the median, and the range that holds nine-tenths of them (um) | `LOOKS: [0.59, 0.2, 1.04]` | 0.59; 0.2 to 1.04 (our measurement of the same stack) | measured |
+| a canaliculus in life: across, and the range reported (um) | `LIFE: [0.3, 0.1, 0.5]` | canaliculi of about 300 nm in diameter (reported values 100-500 nm); 100-400 nm (Repp et al. 2017, Bone Reports (PMC5369863); Shah et al. 2018, J Dent Res (PMC6055115); https://pmc.ncbi.nlm.nih.gov/articles/PMC5369863) | measured |
+| the matrix: the share of it within 1 um and within 2 um of a lacuna or canaliculus; the median and the greatest distance (um) | `NEAR: [0.69, 0.96, 0.73, 4.9] as number[]` | 69% and 96%; 0.73 and 4.9 um (our measurement of the same stack; the makers of the data report 93% and 96% within 2 um for their two groups of this kind of bone) | measured |
+| lacunae: how many in the block and in the whole stack; in the block the shortest and the longest, the narrowest and the widest (um) | `LACUNAE: [5, 14], SIZE: [10, 18, 9, 10] as number[]` | 5 and 14; 10 to 18 um long, 9 to 10 um wide, taking the part of each that is at least 2.4 um thick (our measurement of the same stack) | measured |
+| canaliculi that leave one lacuna inside the slab: the fewest and the most among the five of the block | `LEAVING: [14, 31]` | 14 to 31, counted 0.4 um outside each lacuna (our measurement of the same stack) | measured |
+| share of the stack marked as space: all of it, and the canaliculi alone; share of the marked network that is one connected piece; the void fraction its makers found with their own, stricter threshold | `SPACE: [0.16, 0.12, 0.86, 0.05] as number[]` | 16% and 12%; 86%; 0.05 +/- 0.01 (our measurement of the same stack; the last from Kollmannsberger et al. 2017, New J Phys 19:073019, https://doi.org/10.1088/1367-2630/aa764b) | measured |
+| the large space along the top edge: the width of the strip of it that is in the image; its length in the block and in the image (um) | `CANAL: [2.7, 60, 87]` | 2.7 um (14 pixels); 60 and 87 um; it runs through the whole depth of the slab (our measurement of the same stack) | measured |
+| an osteon of human compact bone, across (um) | `OSTEON: 220` | osteons 170-250 um in diameter (Shah, Thomsen and Palmquist 2018, J Dent Res (PMC6055115); https://pmc.ncbi.nlm.nih.gov/articles/PMC6055115/) | measured |
 
 ## Red bone marrow
 

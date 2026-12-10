@@ -1,9 +1,16 @@
 """Shared helpers for the H01 cortex scene: bucket paths, the column geometry, cached mesh fetching.
 
-H01 = Shapson-Coe et al., Science 2024, "A petavoxel fragment of human cerebral cortex reconstructed at
+H01 = Shapson-Coe et al., Science 384, eadk4858 (2024), "A petavoxel fragment of human cerebral cortex reconstructed at
 nanoscale resolution". Public bucket gs://h01-release (CC BY 4.0, https://h01-release.storage.googleapis.com/data.html).
-All dataset coordinates used here are micrometres in the dataset frame (x, y in the section plane, z across the
-5,293 sections of 33 nm); cloud-volume returns mesh vertices in nanometres, which fetch_mesh() divides by 1000.
+All dataset coordinates used here are micrometres on the release's own grid (8 x 8 x 33 nm voxels; x, y in the section
+plane, z across the 5,293 slices); cloud-volume returns mesh vertices in nanometres, which fetch_mesh() divides by 1000.
+
+KNOWN ARTEFACT, NOT CORRECTED HERE. The paper's Methods: "Because cutting these sections caused compression by 28% in
+the cutting direction, we adjusted for this by correcting the pixel size to 5.55 x 4 nm". The release's grid keeps the
+uncorrected pixel, and to_column() below is a pure rotation of that grid. check_compression.py measures what the data
+show: cell bodies are 0.71-0.75 times as wide along dataset x as along y or z (so x is the cutting direction), but
+capillary directions are short along x by only about 0.88, and layer borders stay perpendicular to the apical dendrites
+on the uncorrected grid, which a uniform stretch of x by 5.55/4 would undo (they would lean 16 degrees).
 """
 import os
 import numpy as np

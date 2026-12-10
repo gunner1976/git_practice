@@ -161289,6 +161289,7 @@
   "synapsemol": "micro-synapsemol.glb",
   "villi": "micro-villi.glb",
   "fetalheart": "micro-fetalheart.glb",
-  "lungblock": "micro-lungblock.glb"
+  "lungblock": "micro-lungblock.glb",
+  "osteocytes": "micro-osteocytes.glb"
  }
 }

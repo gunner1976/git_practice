@@ -1,0 +1,236 @@
+{
+ "paper_factor": 1.3875,
+ "cell_body_width_ratio_by_class": {
+  "ASTROCYTE": {
+   "n": 2889,
+   "x_over_y": 0.769,
+   "x_over_z": 0.851,
+   "z_over_y": 0.91
+  },
+  "C_SHAPED": {
+   "n": 86,
+   "x_over_y": 0.591,
+   "x_over_z": 0.65,
+   "z_over_y": 0.949
+  },
+  "INTERNEURON": {
+   "n": 2761,
+   "x_over_y": 0.809,
+   "x_over_z": 0.854,
+   "z_over_y": 0.961
+  },
+  "MG_OPC": {
+   "n": 3159,
+   "x_over_y": 0.763,
+   "x_over_z": 0.703,
+   "z_over_y": 1.065
+  },
+  "OLIGO": {
+   "n": 6218,
+   "x_over_y": 0.745,
+   "x_over_z": 0.711,
+   "z_over_y": 1.047
+  },
+  "PYRAMIDAL": {
+   "n": 4880,
+   "x_over_y": 0.864,
+   "x_over_z": 0.839,
+   "z_over_y": 1.032
+  },
+  "SPINY_ATYPICAL": {
+   "n": 544,
+   "x_over_y": 0.889,
+   "x_over_z": 0.8,
+   "z_over_y": 1.133
+  },
+  "SPINY_STELLATE": {
+   "n": 119,
+   "x_over_y": 0.851,
+   "x_over_z": 0.693,
+   "z_over_y": 1.276
+  },
+  "UNCLASSIFIED_NEURON": {
+   "n": 160,
+   "x_over_y": 0.926,
+   "x_over_z": 0.918,
+   "z_over_y": 1.025
+  },
+  "UNKNOWN": {
+   "n": 205,
+   "x_over_y": 0.884,
+   "x_over_z": 0.893,
+   "z_over_y": 1.007
+  }
+ },
+ "capillary_directions": {
+  "length_mm": 69.6,
+  "tensor_xx_yy_zz": [
+   0.287,
+   0.364,
+   0.349
+  ],
+  "tensor_xy": 0.0,
+  "in_plane_principal_axes_deg": [
+   179.9,
+   89.9
+  ],
+  "rms_length_ratio_x_over_y": 0.887,
+  "rms_length_ratio_x_over_z": 0.907,
+  "rms_length_ratio_y_over_z": 1.022,
+  "same_ratio_for_isotropic_directions_squeezed_by": {
+   "0.72": 0.768,
+   "0.8": 0.836,
+   "0.85": 0.878,
+   "0.88": 0.903,
+   "0.9": 0.92,
+   "0.95": 0.961,
+   "1.0": 1.001
+  },
+  "length_factor_under_paper_correction": 1.119
+ },
+ "tilt_of_pyramidal_onset_across_box_deg_release_grid": -0.7,
+ "height_of_pyramidal_onset_by_x_um": {
+  "-280": 661,
+  "-200": 680,
+  "-120": 673,
+  "-40": 682,
+  "40": 665,
+  "120": 667,
+  "200": 676,
+  "280": 658
+ },
+ "apical_dendrite_lean_from_layer_normal_deg_release_grid": {
+  "n": 34,
+  "median": -0.8,
+  "sd": 8.8
+ },
+ "apical_dendrite_lean_from_layer_normal_deg_paper_correction": {
+  "n": 34,
+  "median": 15.8,
+  "sd": 8.8
+ },
+ "tissue_footprint_mm2_release_grid": 4.27,
+ "tissue_volume_mm3": {
+  "release_grid_175um": 0.745,
+  "paper_correction_175um": 1.034,
+  "paper_correction_170um": 1.006,
+  "paper_says": 1.05
+ },
+ "neurons_per_mm3_whole_dataset": {
+  "release_grid": 21581,
+  "paper_correction": 15554,
+  "paper_says": "~16,000"
+ },
+ "under_the_paper_correction": {
+  "neurons_old_new": [
+   {
+    "segment_id": 1930502394,
+    "cable_whole_cell_um": [
+     8980,
+     10089
+    ],
+    "soma_to_apical_tip_straight_um": [
+     484,
+     611
+    ]
+   },
+   {
+    "segment_id": 3329117097,
+    "cable_whole_cell_um": [
+     11124,
+     12612
+    ],
+    "soma_to_apical_tip_straight_um": [
+     793,
+     940
+    ]
+   },
+   {
+    "segment_id": 3093748739,
+    "cable_whole_cell_um": [
+     4869,
+     5534
+    ],
+    "soma_to_apical_tip_straight_um": [
+     572,
+     690
+    ]
+   },
+   {
+    "segment_id": 4157825456,
+    "cable_whole_cell_um": [
+     15317,
+     17623
+    ],
+    "soma_to_apical_tip_straight_um": [
+     1156,
+     1478
+    ]
+   },
+   {
+    "segment_id": 5015035926,
+    "cable_whole_cell_um": [
+     12073,
+     13936
+    ],
+    "soma_to_apical_tip_straight_um": [
+     1094,
+     1383
+    ]
+   },
+   {
+    "segment_id": 5654281423,
+    "cable_whole_cell_um": [
+     8370,
+     9565
+    ],
+    "soma_to_apical_tip_straight_um": [
+     424,
+     532
+    ]
+   },
+   {
+    "segment_id": 1787105373,
+    "cable_whole_cell_um": [
+     2411,
+     2654
+    ]
+   },
+   {
+    "segment_id": 1900905433,
+    "cable_whole_cell_um": [
+     12398,
+     14154
+    ]
+   },
+   {
+    "segment_id": 2889815798,
+    "cable_whole_cell_um": [
+     6899,
+     7880
+    ]
+   }
+  ],
+  "every_volume_and_volume_density": "volumes x 1.3875, densities per mm3 / 1.3875, equal-volume diameters x 1.1153",
+  "capillaries_old_new": {
+   "length_density_mm_per_mm3": [
+    257,
+    207
+   ],
+   "mean_equal_area_diameter_um": [
+    5.97,
+    6.65
+   ],
+   "volume_fraction_percent": [
+    0.72,
+    0.72
+   ]
+  },
+  "length_factors_at_the_box": {
+   "along_the_apical_dendrites": 1.229,
+   "thickness_measured_square_to_the_layers": 1.167,
+   "across_the_column_in_the_section_plane": 1.189,
+   "through_the_slab": 1.0
+  }
+ }
+}

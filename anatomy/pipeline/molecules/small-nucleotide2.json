@@ -1,0 +1,219 @@
+{
+ "at": {
+  "entry": "1FQ2",
+  "pyrimidine": "DT 8 of strand A",
+  "purine": "DA 5 of strand B",
+  "heavy_atoms": 43,
+  "coordinates": "experimental, from PDB entry 1FQ2 (not through the dictionary)",
+  "hydrogen_bonds_nm": {
+   "DA:N6 to DT:O4": 0.314,
+   "DT:N3 to DA:N1": 0.2824
+  },
+  "c1_c1_nm": 1.0628,
+  "angle_between_the_two_bases_deg": 13.5,
+  "atoms_out_of_their_base_plane_rms_nm": [
+   0.0018,
+   0.0014
+  ],
+  "atoms_out_of_the_plane_of_the_pair_rms_nm": 0.0165,
+  "mean_temperature_factor_A2": [
+   14.4,
+   14.4
+  ],
+  "size_nm": [
+   2.18,
+   0.75,
+   0.53
+  ],
+  "elements": {
+   "C": 20,
+   "N": 7,
+   "O": 14,
+   "P": 2
+  },
+  "turned": "as one rigid body: the plane of the two bases facing the viewer, the pyrimidine on the left, the major groove on top",
+  "ring_bonds_nm": {
+   "bases": [
+    16,
+    0.1379
+   ],
+   "sugars": [
+    10,
+    0.149
+   ]
+  }
+ },
+ "gc": {
+  "entry": "1FQ2",
+  "pyrimidine": "DC 9 of strand A",
+  "purine": "DG 4 of strand B",
+  "heavy_atoms": 43,
+  "coordinates": "experimental, from PDB entry 1FQ2 (not through the dictionary)",
+  "hydrogen_bonds_nm": {
+   "DC:N4 to DG:O6": 0.2946,
+   "DG:N1 to DC:N3": 0.2962,
+   "DG:N2 to DC:O2": 0.2997
+  },
+  "c1_c1_nm": 1.0829,
+  "angle_between_the_two_bases_deg": 14.2,
+  "atoms_out_of_their_base_plane_rms_nm": [
+   0.0008,
+   0.0025
+  ],
+  "atoms_out_of_the_plane_of_the_pair_rms_nm": 0.0189,
+  "mean_temperature_factor_A2": [
+   13.4,
+   13.2
+  ],
+  "size_nm": [
+   2.11,
+   0.67,
+   0.61
+  ],
+  "elements": {
+   "C": 19,
+   "N": 8,
+   "O": 14,
+   "P": 2
+  },
+  "turned": "as one rigid body: the plane of the two bases facing the viewer, the pyrimidine on the left, the major groove on top",
+  "ring_bonds_nm": {
+   "bases": [
+    16,
+    0.1377
+   ],
+   "sugars": [
+    10,
+    0.1488
+   ]
+  }
+ },
+ "atp": {
+  "ccd": "ATP",
+  "name": "ADENOSINE-5'-TRIPHOSPHATE",
+  "formula": "C10 H16 N5 O13 P3",
+  "heavy_atoms": 31,
+  "coordinates": "experimental, from PDB entry 1B0U",
+  "entry": "1B0U",
+  "size_nm": [
+   1.3,
+   0.7,
+   0.53
+  ],
+  "elements": {
+   "C": 10,
+   "N": 5,
+   "O": 13,
+   "P": 3
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 5,
+  "turned": "as small.py lays it, turned over so that the phosphates are on the left and the adenine on top, then tipped 25 degrees about the horizontal axis",
+  "principal_nm": [
+   1.3,
+   0.73,
+   0.54
+  ],
+  "rings_turned_from_the_viewer_deg": {
+   "adenine": 28.0,
+   "sugar": 51.0
+  },
+  "c2_o2_nm": 0.141
+ },
+ "datp": {
+  "ccd": "DTP",
+  "name": "2'-DEOXYADENOSINE 5'-TRIPHOSPHATE",
+  "formula": "C10 H16 N5 O12 P3",
+  "heavy_atoms": 30,
+  "coordinates": "experimental, from PDB entry 1CR2",
+  "entry": "1CR2",
+  "size_nm": [
+   1.29,
+   0.82,
+   0.47
+  ],
+  "elements": {
+   "C": 10,
+   "N": 5,
+   "O": 12,
+   "P": 3
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 5,
+  "turned": "laid on the ATP by the best rigid fit of 7 atoms of the sugar and its neighbours (root mean square distance 0.022 nm)",
+  "principal_nm": [
+   1.3,
+   0.84,
+   0.43
+  ],
+  "rings_turned_from_the_viewer_deg": {
+   "adenine": 49.0,
+   "sugar": 48.0
+  }
+ },
+ "ura": {
+  "ccd": "URA",
+  "name": "URACIL",
+  "formula": "C4 H4 N2 O2",
+  "heavy_atoms": 8,
+  "coordinates": "experimental, from PDB entry 5EUG",
+  "entry": "5EUG",
+  "size_nm": [
+   0.29,
+   0.45,
+   0.04
+  ],
+  "elements": {
+   "C": 4,
+   "N": 2,
+   "O": 2
+  },
+  "cc_single_nm": 0.144,
+  "cc_single_n": 1,
+  "turned": "laid on the thymine of the A-T pair by the best rigid fit of the 8 atoms the two share (root mean square distance 0.004 nm)",
+  "principal_nm": [
+   0.45,
+   0.28,
+   0.01
+  ]
+ },
+ "dna": {
+  "entry": "1FQ2",
+  "ring_bonds_nm": {
+   "bases": [
+    32,
+    0.1378
+   ],
+   "sugars": [
+    20,
+    0.1489
+   ]
+  },
+  "mean_temperature_factor_of_each_nucleotide_A2": {
+   "A1": 13.7,
+   "A2": 14.5,
+   "A3": 18.3,
+   "A4": 24.9,
+   "A5": 20.7,
+   "A6": 13.9,
+   "A7": 13.6,
+   "A8": 14.4,
+   "A9": 13.4,
+   "A10": 14.4,
+   "A11": 16.5,
+   "A12": 20.7,
+   "B1": 20.7,
+   "B2": 14.1,
+   "B3": 13.6,
+   "B4": 13.2,
+   "B5": 14.4,
+   "B6": 16.3,
+   "B7": 17.6,
+   "B8": 22.1,
+   "B9": 18.9,
+   "B10": 16.9,
+   "B11": 13.9,
+   "B12": 12.5
+  }
+ }
+}

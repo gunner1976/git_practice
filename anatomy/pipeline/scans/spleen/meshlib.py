@@ -1,4 +1,4 @@
-"""Helpers shared by build.py and the exploration scripts: load a painted PLY, split it by vertex colour, weld,
+"""Helpers of build.py: load a painted PLY, split it by vertex colour, weld,
 connected components, crop, decimate, closed-mesh volume/area."""
 import numpy as np
 from scipy import sparse

@@ -1,0 +1,106 @@
+{
+ "about": "The data set behind web/public/assets/micro-osteocytes.glb (scene 'osteocytes', web/src/micro/osteocytes.ts): where it comes from, its licence as stated on its own record, what was done to it, and what is doubtful. The numbers are in measurements_lcn.json; the same account in prose is in the docstring of build_lcn.py.",
+ "read_on": "2026-12-10",
+ "data_sets": [
+  {
+   "scene": "osteocytes",
+   "file": "micro-osteocytes.glb",
+   "unit": "micrometres",
+   "name": "Data for arXiv:1702.04117: \"The Small World of Osteocytes: Connectomics of the Lacuno-Canalicular Network in Bone\"",
+   "doi": "10.5281/zenodo.291852",
+   "released": "2017-02-15 (version v1; record last modified 2020-01-24)",
+   "urls": {
+    "record": "https://zenodo.org/records/291852",
+    "record_api_that_was_read": "https://zenodo.org/api/records/291852",
+    "file": "https://zenodo.org/api/records/291852/files/Data.zip/content",
+    "paper": "https://doi.org/10.1088/1367-2630/aa764b",
+    "paper_preprint_that_was_read": "https://arxiv.org/abs/1702.04117"
+   },
+   "download": {
+    "file": "Data.zip",
+    "bytes": 438402761,
+    "md5": "819584e6fb82501efe9c6197cf375d6f",
+    "md5_matches_record": true,
+    "contents": "20 folders of TIFF images (mouse_cs, mouse_ls, ovine_cs, ovine_ls; five stacks each), two channels per section: ch00 fluorescence, ch01 transmitted light"
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "sentence": "Rights: License: Creative Commons Attribution 4.0 International",
+    "stated_at": "the Rights / License field of the record page, https://zenodo.org/records/291852; the record's API gives license id \"cc-by-4.0\"",
+    "of_the_paper": "CC BY 3.0 (Crossref licence field of doi:10.1088/1367-2630/aa764b: http://creativecommons.org/licenses/by/3.0/); nothing of the paper is reproduced, only numbers are quoted"
+   },
+   "citation": "Kollmannsberger P, Kerschnitzki M, Repp F, Wagermaier W, Fratzl P (2017). Data for arXiv:1702.04117: \"The Small World of Osteocytes: Connectomics of the Lacuno-Canalicular Network in Bone\" [Data set]. Zenodo. https://doi.org/10.5281/zenodo.291852",
+   "citation_of_the_paper": "Kollmannsberger P, Kerschnitzki M, Repp F, Wagermaier W, Weinkamer R, Fratzl P (2017). The small world of osteocytes: connectomics of the lacuno-canalicular network in bone. New Journal of Physics 19(7), 073019. https://doi.org/10.1088/1367-2630/aa764b",
+   "citation_note": "The journal reference was checked on 2026-12-10 against the DOI's metadata (doi.org content negotiation, served by Crossref: New Journal of Physics, volume 19, issue 7, page 073019, issued 2017-07-19, IOP Publishing) and against the arXiv record 1702.04117, which links the same DOI. The record asks for no particular citation. The data record lists five authors; the paper has six (Weinkamer as well).",
+   "species": "sheep (Ovis aries); the record also holds mouse stacks, which are not used",
+   "tissue": "fibrolamellar bone, mid-diaphysis of the femur, cross section",
+   "specimen": "Paper, section 2.1: \"fibrolamellar ovine bone from the mid-diaphysis of the femur of a 5 year old sheep\", \"without initial aldehyde fixation\"; sections cut at 200 um and polished to 80 um, kept wet; staining with rhodamine-6G as in Kerschnitzki et al. 2011 and 2013. Five fields of view for each bone type and orientation. The stack used is the third of the sheep cross sections: Data/ovine_cs/3 (files \"Ovine_CS 02 - 02m_z000_ch00.tif\" and so on, acquired 2009-11-27 by the TIFF header).",
+   "method": "confocal laser scanning microscopy of the dye-filled pore space. Paper: \"Leica DM IRBE confocal microscope (Leica Microsystems, Wetzlar) using a 100x oil immersion objective (NA = 1.4)\". TIFF header: objective \"PL APO 100.0x1.40 OIL UV\", pinhole 1.0 Airy unit, 514 nm laser line active, emission collected at 542-642 nm, 8-bit, frame average 3.",
+   "voxel_size": "0.195313 x 0.195313 um in the image plane, 0.2 um between sections (fields Voxel-Width, Voxel-Height, Voxel-Depth of the Leica header in each TIFF; the paper says about 0.2 um each way)",
+   "volume": "512 x 512 pixels x 51 sections = 100 x 100 x 10.2 um; uint8",
+   "segmentation": "Ours, automatic, not proofread: see what_was_done. The makers of the data used a different recipe (Gaussian 0.65 voxel, top-hat of radius 25 pixels, one global threshold chosen where the number of separate objects is least, closing; lacunae by a seeded watershed; skeleton by Lee's thinning, branches under 1 um pruned).",
+   "what_was_done": [
+    "Channel 0 of the 51 sections read from the zip; nothing in the download is executed.",
+    "Smoothed with a Gaussian of 1 voxel. Network = voxels brighter than their surroundings (the smoothed image minus the same image blurred over 6 x 12 x 12 voxels) by more than the Otsu threshold of that difference (37.2 grey levels), or brighter than 200 of 255 (the saturated inside of lacunae). Pieces under 150 voxels (1.1 cubic um) dropped.",
+    "Thick part = voxels lying in a ball at least 2.4 um across that fits in the network (opening by a ball of radius 6 voxels with distance transforms), in pieces of at least 50 cubic um: 15 pieces. The one whose long axis (ellipsoid with the same second moments) is over 40 um is the node 'canal'; the other 14 are lacunae.",
+    "Centreline of the whole network by 3D thinning (scikit-image skeletonize, Lee et al. 1994). Side spurs shorter than 1 um or than 1.5 radii of the place they join removed (19.43 mm of centreline before, 19.10 mm after). Centreline more than 2 voxels inside a lacuna or the canal removed.",
+    "A block of the image is meshed: rows 0-256, columns 50-370, all 51 sections = 62.5 x 50.0 x 10.2 um. It was chosen by eye to hold five lacunae and the large space at the top edge of the image.",
+    "Lacunae and canal: marching cubes at 0.5 on the mask padded with zeros and smoothed by 0.6 voxel, so that faces cut by the slab or the block are closed and flat; welded; thinned with fast_simplification (lacunae 87,644 triangles to 16,000; canal 58,604 to 3,000).",
+    "Canaliculi: each branch of the centreline (2,363 of them, 6.06 mm) swept into a closed six-sided tube, one ring every 4 voxels (0.8 um), whose radius at each ring is the measured one (distance from the centreline to the edge of the network, less half a voxel; median of 5 along the branch). The voxel staircase of the path is smoothed twice with a 1-2-1 average. Branches shorter than 0.5 um between two junctions are skipped (2,120; the neighbouring tubes cover them). Network pieces that hold no lacuna and no canal and are under 20 cubic um are not meshed (688 of 25,095 centreline voxels of the block).",
+    "Axes: X = image column, Y = minus image row, Z = minus section number (a proper rotation), origin at the middle of the block, so the image is seen as recorded when looked at from +z. The anatomical orientation of the field in the femur is not recorded beyond 'cross section'."
+   ],
+   "nodes": {
+    "lcn_lacunae": "5 lacunae (the dye-filled chambers of osteocytes), every one cut by a face of the 10 um slab; 16,000 triangles",
+    "lcn_canaliculi": "the canaliculi of the block as tubes along their traced centreline, 6.06 mm; 102,504 triangles",
+    "canal": "a strip 2.7 um wide (14 pixels) and 60 um long, through all 51 sections, of a large dye-filled space that lies along the top edge of the image and continues beyond it; 3,000 triangles"
+   },
+   "how_the_canal_was_judged": [
+    "It is a dye-filled space like the lacunae (mean grey level 240 of 255, 74 % of its voxels saturated; lacunae 229-248) and dark in the transmitted-light channel, so it is a space, not bright matrix.",
+    "It is far larger than any lacuna: 87 um long in the image (columns 62-507 of 512) against 7-20 um, through the whole depth of the slab, and at least 2.7 um wide with the rest outside the image.",
+    "Its boundary is smooth and gently curved, it runs parallel to the rows of lacunae (the layers of fibrolamellar bone), and canaliculi run straight to it and join it.",
+    "That fits the wall of a canal for blood vessels, which in fibrolamellar bone lie between the layers; the paper says its lacuna detection also picks up \"other large structures (e.g. blood vessels)\". But only its edge is in the field, so a free surface of the specimen or a crack cannot be ruled out. The scene therefore names it 'Edge of a vessel canal (probable)'."
+   ],
+   "measurements_quoted_in_the_scene": {
+    "canaliculi_um_per_cubic_um": "0.187 of the whole stack (0.195 leaving out lacunae and canal; 0.190 before pruning). The makers report 0.19 +/- 0.01 for fibrolamellar bone: agreement.",
+    "matrix_within_2_um_of_a_pore": "95.7 % (69.4 % within 1 um; median 0.73 um; maximum 4.85 um). The makers report 93 % and 96 % for their two fibrolamellar groups.",
+    "lacunae": "14 in the stack, all cut by the slab; the 5 of the block 10.3-18.0 um long and 8.7-9.9 um wide (axes of the ellipsoid with the same second moments, of the part at least 2.4 um thick)",
+    "canaliculi_leaving_a_lacuna_within_the_slab": "14 to 31 for the 5 of the block (3 to 31 for all 14): separate centreline pieces met in a shell 2 voxels (0.4 um) outside the lacuna",
+    "apparent_width_of_canaliculi": "median 0.59 um, 5th-95th percentile 0.2-1.04 um",
+    "share_marked_as_space": "16.2 % of the stack (lacunae 2.9 %, canal 0.9 %, canaliculi 12.3 %); the makers, with their threshold, report a void fraction of 0.05 +/- 0.01",
+    "largest_connected_piece": "86.2 % of the marked network"
+   },
+   "not_in_the_data": "the osteocytes and their processes (only the spaces they lie in are stained), nuclei, gap junctions, blood vessels, the lamellae and fibres of the matrix, osteoblasts, osteoclasts; anything outside the 10 um slab",
+   "doubts": [
+    "Sheep, not human, and one field of 100 um in one animal. The plan (lacunae joined by canaliculi) is common to both; the layered arrangement is that of fibrolamellar bone, not of human osteons.",
+    "The slab is 10 um thick: every lacuna is cut by its faces, lacuna sizes are lower limits, and the count of canaliculi leaving a lacuna covers only the part inside the slab.",
+    "Canaliculi look about twice too thick. Their true width (about 0.1-0.5 um) is at or below the resolution of the microscope, and the images are partly saturated (5 % of all voxels are 255). The tubes carry the apparent width, median 0.59 um. Resolution along the optical axis is worse than in the plane and was not measured.",
+    "Our threshold marks more than the makers' own: 16 % of the volume against their 5 %. Length per volume, which does not depend much on the threshold, agrees with theirs (0.187 against 0.19 +/- 0.01).",
+    "The tubes are round and six-sided; real canaliculi need not be round. Where branches meet, the tube ends overlap instead of forming a modelled junction. Short spurs (under 1 um) were removed and could have been real stubs.",
+    "What the 'canal' node is cannot be settled from this field (see how_the_canal_was_judged).",
+    "Lacunae are defined by thickness (2.4 um) and size (50 cubic um): their thin ends count as canaliculi, and a thick junction of canaliculi of 50 cubic um or more would count as a lacuna (none was seen in the block).",
+    "The block was chosen by eye. The thinning treats the voxels as cubes (0.195 against 0.2 um)."
+   ],
+   "looked_at_and_not_used": [
+    "The other 19 stacks of the record (mouse woven bone; sheep longitudinal sections; the other four sheep cross sections): projections of eight of them were compared and ovine_cs/3 chosen for its clear rows of lacunae.",
+    "Channel 1 (transmitted light) of the same stack: used only to judge the large space."
+   ]
+  }
+ ],
+ "examined_and_not_used": [
+  {
+   "name": "Human Organ Atlas (ESRF / UCL), HiP-CT of a human spine, donor LADAF-2023-69, volume VOI-1 at 2.207 um",
+   "path": "gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2023-69/spine/2.207um_VOI-1_bm18.ome.zarr (the same path under https://storage.googleapis.com/ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/)",
+   "why_not": "Its licence could not be confirmed on the data set's own record, and no DOI was found for it. The atlas states on its site that its data are CC BY 4.0, but the record of this volume could not be read (the atlas's data pages need a sign-in to the ESRF data service, which was not done), DataCite lists no data set of this donor, and the volume is not in the atlas team's published inventory (hoa-tools 2.0.0). The owner's rule is that every asset's licence is verified before use, so nothing derived from this volume is in the repository.",
+   "what_it_holds": "The edge of a vertebral body with its thin wall, spongy bone, marrow with fat cells, endplate and disc. Trabeculae, the canals of the wall and (as blurred specks) osteocyte lacunae could be thresholded from it; canaliculi are far below its resolution.",
+   "examined_on": "2026-12-10"
+  },
+  {
+   "name": "MicroCT Trabecular Bone Samples for Trabecular Thickness and Separation Measures (Zenodo 11061947, CC BY 4.0 on its record)",
+   "why_not": "Not needed for this scene (it holds spongy bone only), and its record states neither species nor site."
+  }
+ ],
+ "software": {
+  "added": "none",
+  "used": "numpy, scipy (filters, distance transforms, labelling), scikit-image (Otsu threshold, 3D thinning, marching cubes), tifffile, fast_simplification; the GLB writer of pipeline/molecules/common.py"
+ }
+}

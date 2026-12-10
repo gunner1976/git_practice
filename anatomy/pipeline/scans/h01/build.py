@@ -6,6 +6,12 @@ epileptic focus"), cut into about 5,300 sections of 33 nm, imaged by multi-beam 
 Connectomics at Google). Released under CC BY 4.0 at https://h01-release.storage.googleapis.com/data.html, public
 bucket gs://h01-release. Nothing here is drawn by hand; fetch.sh lists what is downloaded, h01.py holds the bucket paths.
 
+KNOWN ARTEFACT, NOT CORRECTED. The paper says cutting compressed the sections by 28 % in the cutting direction and
+corrects the pixel to 5.55 x 4 nm; the release's grid, and therefore this file, keeps the uncorrected pixel. Cell bodies
+are indeed about 0.73 times as wide along dataset x as along y or z, but capillary directions and the right angle
+between layers and apical dendrites do not support stretching the whole block by 5.55/4 (check_compression.py).
+Volumes and densities quoted from this build are on the release grid: divide densities by 1.3875 for the paper's.
+
 THE BLOCK. The cortical layers of the release are circular arcs in the section plane (measure.py); the column is a box
 640 um wide, 2300 um tall and 175 um deep (the whole thickness of the imaged slab) whose long axis is a radius of
 those arcs, so the pia is up. Scene frame: micrometres, x across, y toward the pia, z through the slab, centred on the

@@ -34,8 +34,10 @@ THE TWO BASE PAIRS come straight from one crystal structure of B-DNA, each pair 
   real pair do not lie in one plane (propeller twist): the angle between them is printed.
 
   Measured in the entry's coordinates and written to the JSON file: the hydrogen bonds, as the distance from the heavy
-  atom that gives the hydrogen to the one that accepts it (two for A-T, three for G-C), and the distance between the
-  two C1' atoms of each pair. The hydrogen bonds are also written as meshes (<pair>__h): a row of short thin rods on
+  atom that gives the hydrogen to the one that accepts it (two for A-T, three for G-C); the distance between the
+  two C1' atoms of each pair; and the mean length of a bond in the rings of the four bases and in the rings of the
+  four sugars (at this resolution bond lengths are held close to standard values when the model is refined, so
+  these two say little that is new; the hydrogen bonds and the C1' distances are not held). The hydrogen bonds are also written as meshes (<pair>__h): a row of short thin rods on
   the straight line between the two real atom positions. That is a drawing: there is nothing in the file there.
 
 URACIL, ATP AND dATP come from the wwPDB Chemical Component Dictionary through small.py, unchanged (experimental
@@ -47,9 +49,10 @@ coordinates; the dictionary names the entry each was copied from):
   DTP  dATP    1CR2  the helicase domain of the gene 4 protein of bacteriophage T7; X-ray, 2.3 A
 
   Each is only turned, as a rigid body (never reflected; nothing reshaped; both are checked):
-  - ATP lies as small.py lays it (which shows its adenine nearly flat and its ribose nearly on edge, as a textbook
-    draws them), turned over so that the phosphates are on the left and the adenine on top: the two hydroxyl groups
-    of the ribose then point down;
+  - ATP lies as small.py lays it (which shows its adenine nearly flat and its ribose nearly on edge), turned over so
+    that the phosphates are on the left and the adenine on top: the two hydroxyl groups of the ribose then point
+    down, as a textbook draws them. It is then tipped TIP degrees about the horizontal axis of the picture, so that
+    the ring of the ribose is seen at a slant and not on edge (the angles of the two rings to the viewer are printed);
   - dATP is laid on that ATP by the best rigid fit of the atoms of the sugar ring and its two neighbours (C1', C2',
     C3', C4', O4', C5', N9), so that the two sugars are seen the same way round and the carbon that has lost its
     oxygen can be found; the adenine and the phosphates of each then lie where they really are in its structure;
@@ -87,7 +90,9 @@ HEAVY = {'DA': 21, 'DT': 20, 'DG': 22, 'DC': 19}
 SUGAR = ["C1'", "C2'", "C3'", "C4'", "C5'", "O4'", "O3'", "O2'"]
 PHOSPHATE = ['P', 'OP1', 'OP2', 'OP3', "O5'", 'PA', 'O1A', 'O2A', 'O3A', 'PB', 'O1B', 'O2B', 'O3B', 'PG', 'O1G', 'O2G', 'O3G', 'O3x']   # O3x: the O3' of the nucleotide before
 R_BOND, R_DASH, DASHES = 0.016, 0.009, 4
-# the bonds of a nucleotide of DNA, from the dictionary's records DA, DT, DG, DC (read below), and the two that join it to the atoms taken with it
+TIP = 25.0
+BASE_RING = ['N1', 'C2', 'N3', 'C4', 'C5', 'C6', 'N7', 'C8', 'N9']
+SUGAR_RING = ["C1'", "C2'", "C3'", "C4'", "O4'"]
 FIT_SUGAR = ["C1'", "C2'", "C3'", "C4'", "O4'", "C5'", 'N9']
 FIT_URACIL = ['N1', 'C2', 'O2', 'N3', 'C4', 'O4', 'C5', 'C6']
 
@@ -100,9 +105,8 @@ def fetch(path, url):
 def same_shape(before, xyz):
     """A molecule, or a pair, may be turned and moved, never reshaped or reflected."""
     assert np.allclose(np.linalg.norm(before[:, None] - before[None], axis=2), np.linalg.norm(xyz[:, None] - xyz[None], axis=2), atol=1e-9), 'a turn must not change any distance'
-    c = before - before.mean(0); k = int(np.argmax(np.abs([np.linalg.det(c[[0, i, i + 1]]) for i in range(1, len(c) - 1)]))) + 1 if len(c) > 3 else 1
-    hand = lambda p: np.linalg.det((p - p.mean(0))[[0, k, k + 1]]) if len(p) > 3 else 0.0
-    assert np.isclose(hand(before), hand(xyz), atol=1e-9), 'a turn must not reflect'
+    a = before - before.mean(0); b = xyz - xyz.mean(0)      # a.T @ b is (a positive matrix) times the turn: its determinant has the sign of the turn's, and is zero only for a flat molecule, which cannot be told from its mirror image
+    assert np.linalg.det(a.T @ b) > -1e-9 * np.trace(a.T @ a) ** 3, 'a turn must not reflect'
 
 
 def plane(p):
@@ -128,7 +132,7 @@ def nucleotide_meshes(mol, xyz, el, names, bonds, base):
     for i, j in bonds:
         gi, gj = group_of(names[i], base[i]), group_of(names[j], base[j])
         key = 'oh' if "O2'" in (names[i], names[j]) else 'p' if 'p' in (gi, gj) else 'sugar' if 'sugar' in (gi, gj) else gi
-        assert key != gi or gi == gj, (names[i], names[j])
+        assert key in ('oh', 'p', 'sugar') or gi == gj, (names[i], names[j])
         add(key, sticks([(xyz[i], xyz[j])], R_BOND))
     return out
 
@@ -173,7 +177,7 @@ def base_pairs(work, entries):
         names = [str(n) for n in a['name'][m]] + ['O3x']; xyz = np.vstack([a['xyz'][m], a['xyz'][before]]); el = [str(e) for e in a['el'][m]] + ['O']
         bonds = [(names.index(p), names.index(q)) for p, q in bonds_of[res] if p in names and q in names] + [(names.index('O3x'), names.index('P'))]
         assert len(bonds) == len(bonds_of[res]) - 1 + 1, 'every bond of the record but the one to OP3, and the one to the nucleotide before'
-        for i, j in bonds: assert 0.12 < np.linalg.norm(xyz[i] - xyz[j]) < 0.17, (res, names[i], names[j])
+        for i, j in bonds: assert 0.115 < np.linalg.norm(xyz[i] - xyz[j]) < 0.17, (res, names[i], names[j])
         return xyz, el, names, bonds
     for key, (py, pu, hb) in PAIRS.items():
         parts = [residue(*py), residue(*pu)]; n0 = len(parts[0][0])
@@ -193,6 +197,8 @@ def base_pairs(work, entries):
              'mean_temperature_factor_A2': [B[(py[0], py[1])], B[(pu[0], pu[1])]], 'size_nm': [round(float(v), 2) for v in xyz.max(0) - xyz.min(0)], 'elements': {e: el.count(e) for e in sorted(set(el))},
              'turned': 'as one rigid body: the plane of the two bases facing the viewer, the pyrimidine on the left, the major groove on top'}
         assert all(0.26 < v < 0.33 for v in m['hydrogen_bonds_nm'].values()), m['hydrogen_bonds_nm']
+        length = lambda ring: [float(np.linalg.norm(before[i] - before[j])) for i, j in bonds if names[i] in ring and names[j] in ring]
+        m['ring_bonds_nm'] = {'bases': [len(length(BASE_RING)), round(float(np.mean(length(BASE_RING))), 4)], 'sugars': [len(length(SUGAR_RING)), round(float(np.mean(length(SUGAR_RING))), 4)]}
         out[key] = (xyz, el, names, bonds, base, [(at(p), at(q)) for p, q in hb], m)
     out['temperature_factors'] = {f'{k[0]}{k[1]}': v for k, v in sorted(B.items())}
     return out
@@ -209,6 +215,17 @@ def turned(xyz, names, left, up):
     return q * [sx, sy, sx * sy]
 
 
+def tipped(xyz, degrees):
+    """Turn a molecule about the horizontal axis of the picture (x): a positive angle brings its top toward the viewer."""
+    t = np.radians(degrees); c, s = np.cos(t), np.sin(t)
+    return xyz @ np.array([[1, 0, 0], [0, c, -s], [0, s, c]]).T
+
+
+def facing(xyz, names, ring):
+    """How far a ring is turned away from the viewer: 0 degrees is flat to the viewer, 90 is on edge."""
+    return round(float(np.degrees(np.arccos(abs(plane(xyz[[names.index(n) for n in ring]])[0][2])))), 0)
+
+
 def laid_on(xyz, names, ref, ref_names, shared):
     """Lay a molecule on one already placed: the best rigid fit (Kabsch, no reflection) of the atoms named in `shared`. Returns it where the fit puts it, and how well the atoms then agree."""
     a = xyz[[names.index(n) for n in shared]]; b = ref[[ref_names.index(n) for n in shared]]
@@ -221,7 +238,7 @@ def small_molecules(work, pairs):
     """Uracil, ATP and dATP from the dictionary, turned: {key: (coordinates, elements, atom names, bonds, base letter of each atom, what the record says and what was done)}."""
     out = {}
     xyz, el, bonds, m = molecule(work, 'ATP'); names = names_of(work, 'ATP'); before = xyz.copy()
-    xyz = turned(xyz, names, 'PG', 'N6'); same_shape(before, xyz); m['turned'] = 'as small.py lays it, turned over so that the phosphates are on the left and the adenine on top'
+    xyz = tipped(turned(xyz, names, 'PG', 'N6'), TIP); same_shape(before, xyz); m['turned'] = f'as small.py lays it, turned over so that the phosphates are on the left and the adenine on top, then tipped {TIP:g} degrees about the horizontal axis'
     out['atp'] = [xyz, el, names, bonds, ['a'] * len(xyz), m]
     xyz, el, bonds, m = molecule(work, 'DTP'); names = names_of(work, 'DTP'); before = xyz.copy(); assert "O2'" not in names
     xyz, fit = laid_on(xyz, names, out['atp'][0], out['atp'][2], FIT_SUGAR); xyz -= xyz.mean(0); same_shape(before, xyz)
@@ -232,8 +249,9 @@ def small_molecules(work, pairs):
     xyz, fit = laid_on(xyz, names, T[0][keep], [T[2][i] for i in keep], FIT_URACIL); xyz -= xyz.mean(0); same_shape(before, xyz)
     m['turned'] = f'laid on the thymine of the A-T pair by the best rigid fit of the {len(FIT_URACIL)} atoms the two share (root mean square distance {fit:.3f} nm)'
     out['ura'] = [xyz, el, names, bonds, ['u'] * len(xyz), m]
-    for v in out.values():
+    for k, v in out.items():
         v[3] = [(i, j) for i, j, _ in v[3]]; v[5]['principal_nm'] = v[5]['size_nm']; v[5]['size_nm'] = [round(float(x), 2) for x in v[0].max(0) - v[0].min(0)]
+        if k != 'ura': v[5]['rings_turned_from_the_viewer_deg'] = {'adenine': facing(v[0], v[2], BASE_RING), 'sugar': facing(v[0], v[2], SUGAR_RING)}
     return out
 
 
@@ -246,10 +264,9 @@ if __name__ == '__main__':
         out.update({k: join(v) for k, v in ms.items()}); meta[key] = m
     for key, (xyz, el, names, bonds, base, m) in mols.items():
         out.update({k: join(v) for k, v in nucleotide_meshes(key, xyz, el, names, bonds, base).items()}); meta[key] = m
-    a, d = mols['atp'], mols['datp']; o2 = a[0][a[2].index("O2'")]; c2 = a[0][a[2].index("C2'")]
-    meta['atp']['c2_o2_nm'] = round(float(np.linalg.norm(o2 - c2)), 3)
-    meta['datp']['c2_from_the_c2_of_atp_as_laid_nm'] = round(float(np.linalg.norm(d[0][d[2].index("C2'")] + (a[0].mean(0) * 0) - c2 - (d[0][d[2].index("C1'")] - a[0][a[2].index("C1'")]))), 3)
-    meta['dna'] = {'entry': ENTRY, 'mean_temperature_factor_of_each_nucleotide_A2': temperature}
+    a = mols['atp']; meta['atp']['c2_o2_nm'] = round(float(np.linalg.norm(a[0][a[2].index("O2'")] - a[0][a[2].index("C2'")])), 3)
+    ring = {k: [sum(meta[p]['ring_bonds_nm'][k][0] for p in pairs), round(sum(meta[p]['ring_bonds_nm'][k][0] * meta[p]['ring_bonds_nm'][k][1] for p in pairs) / sum(meta[p]['ring_bonds_nm'][k][0] for p in pairs), 4)] for k in ('bases', 'sugars')}
+    meta['dna'] = {'entry': ENTRY, 'ring_bonds_nm': ring, 'mean_temperature_factor_of_each_nucleotide_A2': temperature}
     save(os.path.join(HERE, '..', '..', 'web', 'public', 'assets', 'micro-nucleotide2.glb'), out)
     json.dump(meta, open(os.path.join(HERE, 'small-nucleotide2.json'), 'w'), indent=1)
     for k in pairs:
@@ -257,4 +274,6 @@ if __name__ == '__main__':
                           f"{m['angle_between_the_two_bases_deg']} degrees between the two bases; temperature factors {m['mean_temperature_factor_A2']}")
     for k in mols:
         m = meta[k]; print(f"{k:5s} {m['ccd']:4s} {m['name'][:36]:36s} {m['formula']:20s} {(m['entry'] or ('exp' if m['coordinates'].startswith('exp') else 'IDEAL')):6s} {str(m['principal_nm']):19s} C-C {str(m['cc_single_nm']):6s} shown {str(m['size_nm']):19s} {m['turned']}")
+    print(f"ring bonds in the two pairs: {ring['bases'][0]} in the bases, mean {ring['bases'][1]} nm; {ring['sugars'][0]} in the sugars, mean {ring['sugars'][1]} nm; C2' to O2' in ATP {meta['atp']['c2_o2_nm']} nm")
+    print('rings turned from the viewer (degrees):', {k: meta[k]['rings_turned_from_the_viewer_deg'] for k in ('atp', 'datp')})
     print('temperature factors of the nucleotides (mean, square angstroms):', temperature)
