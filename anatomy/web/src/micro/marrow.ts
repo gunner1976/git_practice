@@ -82,7 +82,7 @@ function marrow() {
       description: 'Arteries enter the bone by the nutrient canals and branch in the marrow; they open into the sinusoids. Stem cells rest beside them.' },
     { id: 'micro-bm-fat', name: 'Fat cells', kind: `${um(B.FAT)}`, cls: 'organ', color: [0.8, 0.72, 0.4], geometry: fin(merge(fat)), label: at(fatAt, B.FAT / 2),
       clue: 'Large pale cells that take up more and more of the marrow with age: where they have replaced the blood-forming cells, the marrow is called yellow.',
-      description: 'Fat cells make up about half of adult red marrow, and more with age. In the child nearly every bone holds red marrow; in the adult it remains in the flat bones, vertebrae, ribs, pelvis and the ends of the humerus and femur, and the shafts of the long bones hold yellow (fatty) marrow, which can turn red again when more blood is needed.' },
+      description: 'Fat cells make up about half of adult red marrow, and more with age. In the child nearly every bone holds red marrow; in the adult it remains in the flat bones, vertebrae, ribs, pelvis and the upper ends of the humerus and femur, and the shafts of the long bones hold yellow (fatty) marrow, which can turn red again when more blood is needed.' },
     { id: 'micro-bm-bone', name: 'Bone (a trabecula)', kind: 'spongy bone', cls: 'bone', color: [0.6, 0.57, 0.48], geometry: fin(bone), label: at(V(-X - 20, 60, Z)),
       clue: 'The marrow fills the spaces of this: the lattice of spongy bone inside the flat bones and the ends of the long bones.',
       description: 'A plate of spongy bone. Red marrow fills the spaces between such plates. The cells lining the bone help keep the stem cells in their niche.' },
