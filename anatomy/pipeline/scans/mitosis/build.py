@@ -63,7 +63,7 @@ What is done to each mesh.
 Doubts. See SOURCES.json. The chief ones: the chromatin mask is one lump because the microscope cannot separate
 chromosomes (and it is larger than the chromosomes themselves: blur is included); the cell outline is the border of
 the space the dextran reaches, so it cannot show a membrane between two daughter cells lying against each other, and
-it is smooth; the masks are automatic and were not corrected by hand; at 27.0 min the images already show two sets
+it is smooth; the masks are automatic (the pipeline paper, Cai et al. 2018, says they were looked over and some cells run again with other settings; no source says any was redrawn by hand); at 27.0 min the images already show two sets
 of chromosomes while the mask is still one piece; the top of the cell mask ends flat a little below the true top;
 whether the stack is a mirror image of the cell is not recorded (for a cell this does not matter).
 """
