@@ -151,6 +151,16 @@
    "what": "human CaMKII alpha (with the linker of beta-7; mutations K42M, D135N, T306V), twelve subunits, autoinhibited (Homo sapiens)",
    "method": "X-ray, 3.55 A",
    "used_in": "synapsemol"
+  },
+  "1FQ2": {
+   "what": "B-DNA dodecamer d(CGCGAATTCGCG)2, the Dickerson-Drew sequence, potassium form (the pairs T8\u00b7A5 and C9\u00b7G4 used, each as one rigid piece)",
+   "method": "X-ray, 1.2 A",
+   "used_in": "nucleotide"
+  },
+  "3D92": {
+   "what": "human carbonic anhydrase II with carbon dioxide in the active site (the carbon dioxide molecule, residue 301 of chain A, used)",
+   "method": "X-ray, 1.1 A",
+   "used_in": "metabolism"
   }
  }
 }

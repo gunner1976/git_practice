@@ -1,11 +1,12 @@
-"""The molecules of the scene "Nucleotides: the bases and ATP" (web/src/micro/nucleotide2.ts), from real coordinates.
+"""The molecules of the scene "Nucleotides: the bases and ATP" (web/src/micro/nucleotide.ts), from real coordinates.
 
-    python3 nucleotide2.py <work dir> <entry dir>
+    python3 nucleotide.py <work dir> <entry dir>
         work dir    holds, or receives, the dictionary files (<ID>.cif, as for small.py)
         entry dir   holds, or receives, 1FQ2.cif (https://files.rcsb.org/download/1FQ2.cif)
-        writes ../../web/public/assets/micro-nucleotide2.glb and small-nucleotide2.json, and prints what was measured
+        writes ../../web/public/assets/micro-nucleotide.glb and small-nucleotide.json, and prints what was measured
 
-Two kinds of source, both from the Protein Data Bank archive (CC0); hydrogens are left out (the files have none).
+Two kinds of source, both from the Protein Data Bank archive (CC0). Hydrogens are left out: the crystal structures do
+not locate them (1FQ2 has none; those in the dictionary's records are computed).
 
 THE TWO BASE PAIRS come straight from one crystal structure of B-DNA, each pair as one rigid unit:
 
@@ -14,10 +15,11 @@ THE TWO BASE PAIRS come straight from one crystal structure of B-DNA, each pair 
 
   Why this entry. The dodecamer is the first B-DNA ever seen in a single crystal (1BNA, 1981, 1.9 A) and still the
   reference for the B form. 1FQ2 is the same molecule at 1.2 A: both strands are in the file (no symmetry operation is
-  needed to make a pair), every nucleotide is an ordinary one, nothing but water and ions is bound, and no atom of the
-  DNA has an alternative position. The entries of the dodecamer that are better resolved all carry a modified
+  needed to make a pair), every nucleotide is an ordinary one, no atom of the DNA has an alternative position, and
+  nothing is bound but water, one magnesium ion and part of a spermine from the crystallization (both more than
+  0.5 nm from the four nucleotides used). The entries of the dodecamer that are better resolved all carry a modified
   nucleotide or a drug (436D, 1.1 A, and 1DPN, 0.95 A: a fluorinated sugar on a thymine; 2DYW, 1.13 A: a platinum
-  compound on the backbone); 1JGR (also 1.2 A) was soaked in thallium. Other B-DNA at about 1 A or better was looked at
+  compound on the backbone); 1JGR (also 1.2 A) has thallium ions in it. Other B-DNA at about 1 A or better was looked at
   and not used: 1D8G (0.74 A) and 1EN3 (0.99 A) have one strand in the file and alternative positions in most of
   their nucleotides, in 1D8G in a base; 1ENN (0.89 A) is not a plain duplex (an unpaired guanine at each end); 1SK5
   (0.89 A) has its only G-C pairs at the very ends; 1ZF7 (1.05 A) is, by its own record, not fully refined (R 0.28).
@@ -37,8 +39,9 @@ THE TWO BASE PAIRS come straight from one crystal structure of B-DNA, each pair 
   atom that gives the hydrogen to the one that accepts it (two for A-T, three for G-C); the distance between the
   two C1' atoms of each pair; and the mean length of a bond in the rings of the four bases and in the rings of the
   four sugars (at this resolution bond lengths are held close to standard values when the model is refined, so
-  these two say little that is new; the hydrogen bonds and the C1' distances are not held). The hydrogen bonds are also written as meshes (<pair>__h): a row of short thin rods on
-  the straight line between the two real atom positions. That is a drawing: there is nothing in the file there.
+  these two say little that is new). The hydrogen bonds are also written as meshes (<pair>__h): a row of short
+  thin rods on the straight line between the two real atom positions. That is a drawing: there is nothing in the
+  file there.
 
 URACIL, ATP AND dATP come from the wwPDB Chemical Component Dictionary through small.py, unchanged (experimental
 coordinates; the dictionary names the entry each was copied from):
@@ -70,7 +73,8 @@ phosphate groups and one hydroxyl group. For each of the five molecules (at, gc,
   <mol>__p                       each phosphorus, the oxygens round it (O5' among them) and their bonds, and the bond
                                  from O5' to C5'
   <mol>__h                       (the pairs only) the hydrogen bonds, drawn
-Atoms are balls of the sizes small.py uses, bonds rods of the same thickness.
+Atoms are balls of the sizes small.py uses (more finely faceted, as there are few of them), bonds rods of the same
+thickness.
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -90,6 +94,7 @@ HEAVY = {'DA': 21, 'DT': 20, 'DG': 22, 'DC': 19}
 SUGAR = ["C1'", "C2'", "C3'", "C4'", "C5'", "O4'", "O3'", "O2'"]
 PHOSPHATE = ['P', 'OP1', 'OP2', 'OP3', "O5'", 'PA', 'O1A', 'O2A', 'O3A', 'PB', 'O1B', 'O2B', 'O3B', 'PG', 'O1G', 'O2G', 'O3G', 'O3x']   # O3x: the O3' of the nucleotide before
 R_BOND, R_DASH, DASHES = 0.016, 0.009, 4
+BALL = 2          # how finely a ball is faceted (320 triangles): finer than small.py's, because this scene has few atoms and they are seen from close by
 TIP = 25.0
 BASE_RING = ['N1', 'C2', 'N3', 'C4', 'C5', 'C6', 'N7', 'C8', 'N9']
 SUGAR_RING = ["C1'", "C2'", "C3'", "C4'", "O4'"]
@@ -128,7 +133,7 @@ def nucleotide_meshes(mol, xyz, el, names, bonds, base):
         g = group_of(n, base[i])
         key = 'p' if g == 'p' else 'oh' if n == "O2'" else 'n' if e == 'N' else 'o' if e == 'O' else g
         assert e in ('C', 'N', 'O', 'P') and (e == 'C') == (key in ('sugar', 'a', 't', 'g', 'c', 'u')), (n, e, key)
-        add(key, balls(p[None], R_ATOM[e], 1))
+        add(key, balls(p[None], R_ATOM[e], BALL))
     for i, j in bonds:
         gi, gj = group_of(names[i], base[i]), group_of(names[j], base[j])
         key = 'oh' if "O2'" in (names[i], names[j]) else 'p' if 'p' in (gi, gj) else 'sugar' if 'sugar' in (gi, gj) else gi
@@ -267,8 +272,8 @@ if __name__ == '__main__':
     a = mols['atp']; meta['atp']['c2_o2_nm'] = round(float(np.linalg.norm(a[0][a[2].index("O2'")] - a[0][a[2].index("C2'")])), 3)
     ring = {k: [sum(meta[p]['ring_bonds_nm'][k][0] for p in pairs), round(sum(meta[p]['ring_bonds_nm'][k][0] * meta[p]['ring_bonds_nm'][k][1] for p in pairs) / sum(meta[p]['ring_bonds_nm'][k][0] for p in pairs), 4)] for k in ('bases', 'sugars')}
     meta['dna'] = {'entry': ENTRY, 'ring_bonds_nm': ring, 'mean_temperature_factor_of_each_nucleotide_A2': temperature}
-    save(os.path.join(HERE, '..', '..', 'web', 'public', 'assets', 'micro-nucleotide2.glb'), out)
-    json.dump(meta, open(os.path.join(HERE, 'small-nucleotide2.json'), 'w'), indent=1)
+    save(os.path.join(HERE, '..', '..', 'web', 'public', 'assets', 'micro-nucleotide.glb'), out)
+    json.dump(meta, open(os.path.join(HERE, 'small-nucleotide.json'), 'w'), indent=1)
     for k in pairs:
         m = meta[k]; print(f"{k:5s} {ENTRY}  {m['pyrimidine']} with {m['purine']}: {m['heavy_atoms']} atoms, shown {m['size_nm']} nm; C1' to C1' {m['c1_c1_nm']} nm; hydrogen bonds {m['hydrogen_bonds_nm']}; "
                           f"{m['angle_between_the_two_bases_deg']} degrees between the two bases; temperature factors {m['mean_temperature_factor_A2']}")

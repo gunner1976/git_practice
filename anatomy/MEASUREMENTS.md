@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (433 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (437 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (4 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (129)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (127)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -167,12 +167,14 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
-| metres of the scene per nanometre: 100 million times life size | `U: 0.1` |  | choice |
-| a bond in the ring of a base | `RING: 0.137` | 0.134-0.140 nm (C-N in pyridine rings 0.1337 and 0.1352; benzene C-C 0.139-0.140) (Wikipedia, Carbon–nitrogen bond; Benzene; Bond length; https://en.wikipedia.org/wiki/Carbon%E2%80%93nitrogen_bond) | measured |
-| a hydrogen bond between paired bases, from one heavy atom to the other | `HBOND: 0.29` | 0.281 and 0.290 nm (N-H...O 2.810 Å, N...H-N 2.898 Å), in a pair of molecules that mimics adenine with thymine, not in DNA itself (Base pair analogs in the gas phase, Proc Natl Acad Sci USA 2003 (abstract, PMC283493); https://pmc.ncbi.nlm.nih.gov/articles/PMC283493) | measured |
-| a bond in the sugar ring | `SUGAR: 0.15` | C-C 0.1535-0.154 nm; C-O 0.143 nm (mean of 3 C-C and 2 C-O in the ring 0.149) (Wikipedia, Carbon–carbon bond; Bond length; Carbon–oxygen bond; https://en.wikipedia.org/wiki/Carbon%E2%80%93oxygen_bond) | measured |
-| the ball each atom is drawn as (smaller than the atom, so that the bonds can be seen) | `ATOM_DRAWN: 0.05` |  | choice |
-| the ball each phosphate group (one phosphorus and four oxygens) is drawn as, and the spacing of the three | `PHOSPHATE_DRAWN: 0.1` |  | choice |
+| metres of the scene per nanometre: 80 million times life size | `U: 0.08` |  | choice |
+| the two hydrogen bonds of the adenine-thymine pair, each from the heavy atom that gives the hydrogen to the one that accepts it: N6 of adenine to O4 of thymine, then N3 of thymine to N1 of adenine | `HBOND_AT: [0.314, 0.282]` | 0.314 and 0.282 nm (thymine 8 of strand A with adenine 5 of strand B of the B-DNA dodecamer of PDB entry 1FQ2, X-ray, 1.2 Å; our measurement of the entry's coordinates; https://www.rcsb.org/structure/1FQ2) | measured |
+| the three hydrogen bonds of the guanine-cytosine pair, | `HBOND_GC: [0.295, 0.296, 0.3]` | the same way: N4 of cytosine to O6 of guanine, N1 of guanine to N3 of cytosine, N2 of guanine to O2 of cytosine. measured: 0.295, 0.296 and 0.300 nm (cytosine 9 of strand A with guanine 4 of strand B of PDB entry 1FQ2, X-ray, 1.2 Å; our measurement of the entry's coordinates; https://www.rcsb.org/structure/1FQ2) | measured |
+| across a base pair, from carbon 1′ of one sugar to carbon 1′ of the other: the A-T pair, then the G-C pair | `C1_C1: [1.063, 1.083]` | 1.063 and 1.083 nm (the same two pairs of PDB entry 1FQ2; our measurement of the entry's coordinates; https://www.rcsb.org/structure/1FQ2) | measured |
+| the angle between the planes of the two bases of a pair (a real pair is twisted like a propeller, not flat): the A-T pair, then the G-C pair | `PROPELLER: [13.5, 14.2]` | 13.5 and 14.2 degrees (the same two pairs of PDB entry 1FQ2; our measurement of the entry's coordinates; https://www.rcsb.org/structure/1FQ2) | measured |
+| a bond in the ring of a base | `RING: 0.138` | mean 0.138 nm over the 32 ring bonds of the four bases of the two pairs (PDB entry 1FQ2; our measurement of the entry's coordinates, in which bond lengths were held near standard values during refinement; https://www.rcsb.org/structure/1FQ2) | measured |
+| a bond in the sugar ring | `SUGAR: 0.149` | mean 0.149 nm over the 20 ring bonds of the four deoxyriboses of the two pairs, three C-C and two C-O in each (PDB entry 1FQ2; our measurement of the entry's coordinates, in which bond lengths were held near standard values during refinement; https://www.rcsb.org/structure/1FQ2) | measured |
+| ATP, along its longest direction and across, in the shape it has here | `ATP: [1.3, 0.73]` | 1.30 by 0.73 nm between atom centres (ATP as found bound to a protein in PDB entry 1B0U; our measurement of the dictionary's experimental coordinates; https://www.wwpdb.org/data/ccd) | measured |
 
 ## Making nucleotides: purines, pyrimidines and salvage
 

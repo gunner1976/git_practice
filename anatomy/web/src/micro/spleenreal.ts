@@ -106,7 +106,7 @@ function spleenreal(scan?: Map<string, THREE.BufferGeometry>) {
 }
 
 export const scene: MicroScene = {
-  key: 'spleenreal', title: 'Spleen: real vessels of the red and white pulp', view: [0.15, 0.12, 1], study: ['lymphatic', 'immune'], first: 'Perifollicular capillary net (marginal zone)', wide: 1.15, build: spleenreal,
+  key: 'spleenreal', title: 'Spleen: real vessels of the red and white pulp', view: [0.15, 0.12, 1], study: ['lymphatic', 'immune'], first: 'Perifollicular capillary net (marginal zone)', wide: 1.4, build: spleenreal,
   names: ["Central artery (central arteriole)", "Follicle (its mesh of dendritic cells)", "Perifollicular capillary net (marginal zone)", "Open ends of the perifollicular net", "Penicillar arterioles", "Capillary sheaths (sheathed capillaries)", "B lymphocytes (CD20) of the red pulp", "Capillaries of the red pulp", "Open ends of the capillaries", "Venous sinuses (sinusoids)", "Cords of the red pulp (the gaps; frame drawn)", "Edges of the other two pieces (drawn)"],
   of: (o) => /^spleen/i.test(o.name),
   blurb: 'Three real pieces of one human spleen, rebuilt from stained serial sections: a follicle with its artery and the ring of capillaries round the white pulp, a brush of arterioles with their sheathed capillaries, and the red pulp, where capillaries end open beside the venous sinuses.',
