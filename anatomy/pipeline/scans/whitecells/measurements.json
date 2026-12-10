@@ -60,9 +60,29 @@
    ],
    "mean_width_nm_4V_over_A": 510.49105412439553,
    "note": "objects are the ids of the automatic segmentation: touching mitochondria can share an id and one mitochondrion can be split",
+   "mesh": {
+    "surface_before_thinning_um3": 30.686498937114973,
+    "label_volume_meshed_um3": 31.59527784448,
+    "kept_after_dropping_small_pieces_um3": 30.686498937114973,
+    "encloses_um3": 31.59237468029066,
+    "pushed_out_nm_median_max": [
+     10.466123469473438,
+     17.92031145827803
+    ]
+   },
    "volume_at_64nm_level_um3": 31.595277844480005
   },
   "er": {
+   "mesh": {
+    "surface_before_thinning_um3": 10.936546676073627,
+    "label_volume_meshed_um3": 11.987870515200001,
+    "kept_after_dropping_small_pieces_um3": 10.27770548290338,
+    "encloses_um3": 11.167686869398079,
+    "pushed_out_nm_median_max": [
+     36.04226865676849,
+     36.04226865676849
+    ]
+   },
    "label_volume_um3": 33.11917957120001,
    "label_volume_at_64nm_level_um3": 28.613783060480003,
    "volume_without_envelope_zone_um3": 22.055797882880004,
@@ -75,6 +95,16 @@
    "note": "the ER class includes the nuclear envelope; the zone within envelope_zone_nm of the nucleus is left out of the mesh and of the shares"
   },
   "golgi": {
+   "mesh": {
+    "surface_before_thinning_um3": 3.803706442882271,
+    "label_volume_meshed_um3": 4.2432194150399996,
+    "kept_after_dropping_small_pieces_um3": 3.7647431424519806,
+    "encloses_um3": 4.178802245326935,
+    "pushed_out_nm_median_max": [
+     40.752569964891855,
+     40.752569964891855
+    ]
+   },
    "volume_um3": 4.376122081280001,
    "volume_at_32nm_level_um3": 4.24321941504,
    "share_of_cell": 0.007183216250581451,
@@ -104,7 +134,17 @@
     308.81367051743644,
     1009.5567581784144
    ],
-   "triangles_before_weld": 2444,
+   "triangles_before_weld": 2650,
+   "drawn_surfaces_enclose_um3": 3.322205916065796,
+   "pushed_out_nm_median_max": [
+    38.09953884776089,
+    60.0
+   ],
+   "shortest_to_longest_axis_of_drawn_p25_p50_p75": [
+    0.3488548601785484,
+    0.4894570616013963,
+    0.6328185415221983
+   ],
    "label_volume_at_32nm_level_um3": 5.77260224512,
    "share_of_cell": 0.009961998448723693,
    "share_of_cytoplasm": 0.019018411219641082
@@ -133,7 +173,17 @@
     390.07461789462286,
     638.6531254090831
    ],
-   "triangles_before_weld": 1468,
+   "triangles_before_weld": 1552,
+   "drawn_surfaces_enclose_um3": 2.1192596929508922,
+   "pushed_out_nm_median_max": [
+    37.43225466432721,
+    60.0
+   ],
+   "shortest_to_longest_axis_of_drawn_p25_p50_p75": [
+    0.22016433991625994,
+    0.4310717993981508,
+    0.6930426814492245
+   ],
    "label_volume_at_32nm_level_um3": 2.7048188313600003,
    "share_of_cell": 0.004540163790650229,
    "share_of_cytoplasm": 0.00866760845422266
@@ -184,7 +234,7 @@
    "placed_centre_in_file_um": [
     15.42171484375,
     11.8069462890625,
-    -2.9259957275390622
+    -2.9306739501953123
    ]
   },
   "triangles": {
@@ -193,8 +243,8 @@
    "mito": 6982,
    "er": 6998,
    "golgi": 2500,
-   "endosomes": 2444,
-   "lipid_droplets": 1468
+   "endosomes": 2650,
+   "lipid_droplets": 1552
   }
  },
  "macrophage": {
@@ -258,9 +308,29 @@
    ],
    "mean_width_nm_4V_over_A": 286.01571477037925,
    "note": "objects are the ids of the automatic segmentation: touching mitochondria can share an id and one mitochondrion can be split",
+   "mesh": {
+    "surface_before_thinning_um3": 47.113485896451046,
+    "label_volume_meshed_um3": 52.70157656063999,
+    "kept_after_dropping_small_pieces_um3": 47.113485896451046,
+    "encloses_um3": 52.65037052902009,
+    "pushed_out_nm_median_max": [
+     19.451051808469487,
+     39.404715447264344
+    ]
+   },
    "volume_at_64nm_level_um3": 52.70157656063999
   },
   "er": {
+   "mesh": {
+    "surface_before_thinning_um3": 112.96996465812181,
+    "label_volume_meshed_um3": 107.05449517055999,
+    "kept_after_dropping_small_pieces_um3": 109.56328486312755,
+    "encloses_um3": 103.10967827238423,
+    "pushed_out_nm_median_max": [
+     82.74082960724361,
+     82.74082960724361
+    ]
+   },
    "label_volume_um3": 191.77052504063997,
    "label_volume_at_64nm_level_um3": 165.83356317695998,
    "volume_without_envelope_zone_um3": 168.30453448703997,
@@ -273,6 +343,16 @@
    "note": "the ER class includes the nuclear envelope; the zone within envelope_zone_nm of the nucleus is left out of the mesh and of the shares"
   },
   "golgi": {
+   "mesh": {
+    "surface_before_thinning_um3": 10.46781839657898,
+    "label_volume_meshed_um3": 12.104281620480002,
+    "kept_after_dropping_small_pieces_um3": 10.285300696241086,
+    "encloses_um3": 11.853480543191234,
+    "pushed_out_nm_median_max": [
+     48.31029163758256,
+     48.31029163758256
+    ]
+   },
    "volume_um3": 12.301481902079999,
    "volume_at_32nm_level_um3": 12.104281620480002,
    "share_of_cell": 0.00724969443526667,
@@ -309,7 +389,17 @@
     322.4061590515152,
     818.1339614153588
    ],
-   "triangles_before_weld": 7270,
+   "triangles_before_weld": 7750,
+   "drawn_surfaces_enclose_um3": 9.821134422382459,
+   "pushed_out_nm_median_max": [
+    33.44746365493947,
+    60.0
+   ],
+   "shortest_to_longest_axis_of_drawn_p25_p50_p75": [
+    0.4515537187634447,
+    0.6039076313339963,
+    0.7183043123591897
+   ],
    "label_volume_at_32nm_level_um3": 17.4807908352,
    "share_of_cell": 0.010778600498921985,
    "share_of_cytoplasm": 0.014007464421806396
@@ -329,7 +419,17 @@
     303.1573733999193,
     1269.9073437625032
    ],
-   "triangles_before_weld": 7666,
+   "triangles_before_weld": 9500,
+   "drawn_surfaces_enclose_um3": 8.181687559780885,
+   "pushed_out_nm_median_max": [
+    59.632294592216,
+    60.0
+   ],
+   "shortest_to_longest_axis_of_drawn_p25_p50_p75": [
+    0.11216619127068941,
+    0.16132690774599995,
+    0.24431210511761384
+   ],
    "label_volume_at_32nm_level_um3": 16.31724896256,
    "share_of_cell": 0.010053383068939895,
    "share_of_cytoplasm": 0.013064999085090002
@@ -349,7 +449,17 @@
     328.2505698744948,
     426.5195922959168
    ],
-   "triangles_before_weld": 1410,
+   "triangles_before_weld": 1450,
+   "drawn_surfaces_enclose_um3": 1.6687899395891659,
+   "pushed_out_nm_median_max": [
+    34.71078553788435,
+    60.0
+   ],
+   "shortest_to_longest_axis_of_drawn_p25_p50_p75": [
+    0.5076825778304517,
+    0.6388706565320266,
+    0.7211068475650069
+   ],
    "label_volume_at_32nm_level_um3": 2.4636083404800004,
    "share_of_cell": 0.0014805582187683223,
    "share_of_cytoplasm": 0.0019240778592623886
@@ -400,18 +510,18 @@
    "placed_centre_in_file_um": [
     -13.57828515625,
     0.8069462890625001,
-    -2.9259957275390622
+    -2.9306739501953123
    ]
   },
   "triangles": {
    "membrane": 22000,
    "nucleus": 4000,
-   "mito": 15756,
+   "mito": 17250,
    "er": 19998,
    "golgi": 4500,
-   "endosomes": 7270,
-   "lysosomes": 7666,
-   "lipid_droplets": 1410
+   "endosomes": 7750,
+   "lysosomes": 9500,
+   "lipid_droplets": 1450
   }
  },
  "ctl": {
@@ -460,6 +570,16 @@
    "contact_share_of_surface": 0.28347051220668107
   },
   "mito": {
+   "mesh": {
+    "surface_before_thinning_um3": 13.423626841854926,
+    "label_volume_meshed_um3": 13.981974528,
+    "kept_after_dropping_small_pieces_um3": 13.423626841854926,
+    "encloses_um3": 13.981094259525696,
+    "pushed_out_nm_median_max": [
+     10.421912866562993,
+     13.4040283592033
+    ]
+   },
    "connected_pieces_at_least_0p01_um3": 30,
    "volume_um3": 14.180282368,
    "share_of_cell": 0.023502924261502176,
@@ -472,6 +592,16 @@
    "volume_at_64nm_level_um3": 13.983809536
   },
   "granules": {
+   "mesh": {
+    "surface_before_thinning_um3": 26.6125381700171,
+    "label_volume_meshed_um3": 27.009744896,
+    "kept_after_dropping_small_pieces_um3": 26.6125381700171,
+    "encloses_um3": 27.009320742826873,
+    "pushed_out_nm_median_max": [
+     8.49554048614948,
+     12.11485317255939
+    ]
+   },
    "connected_pieces": 17,
    "volume_um3": 27.118084096,
    "share_of_cell": 0.04494651517402948,
@@ -518,6 +648,7 @@
    "volume_at_64nm_level_um3": 27.009744896
   },
   "er": {
+   "drawn": false,
    "label_volume_um3": 7.249227776000001,
    "label_volume_at_64nm_level_um3": 4.147380224,
    "share_of_cell": 0.012015138129984653,
@@ -525,6 +656,16 @@
    "share_of_it_below_the_cut": 0.6134229898452759
   },
   "golgi": {
+   "mesh": {
+    "surface_before_thinning_um3": 1.5465860346313076,
+    "label_volume_meshed_um3": 1.6277504,
+    "kept_after_dropping_small_pieces_um3": 1.5433365818339517,
+    "encloses_um3": 1.6213838574436976,
+    "pushed_out_nm_median_max": [
+     20.369103858021834,
+     20.369103858021834
+    ]
+   },
    "volume_um3": 1.668435968,
    "volume_at_32nm_level_um3": 1.6277504,
    "share_of_cell": 0.002765327457763503,
@@ -602,7 +743,7 @@
    "placed_centre_in_file_um": [
     15.42171484375,
     -7.1930537109375,
-    -2.9259957275390622
+    -2.9306739501953123
    ]
   },
   "triangles": {
@@ -610,7 +751,6 @@
    "nucleus": 3000,
    "mito": 3476,
    "granules": 2464,
-   "er": 2996,
    "golgi": 1500,
    "target": 7000
   }
@@ -621,35 +761,34 @@
   "shift_um": [
    0.07828515625000065,
    -0.8069462890625001,
-   2.9259957275390622
+   2.9306739501953123
   ],
   "size_um": [
    55.771640624999996,
    35.410486328125,
-   6.829891357421875
+   6.839247802734375
   ],
-  "total_triangles": 144428,
+  "total_triangles": 145570,
   "nodes": {
    "jurkat_membrane": 9000,
    "jurkat_nucleus": 3000,
    "jurkat_mito": 6982,
    "jurkat_er": 6998,
    "jurkat_golgi": 2500,
-   "jurkat_endosomes": 2444,
-   "jurkat_lipid_droplets": 1468,
+   "jurkat_endosomes": 2650,
+   "jurkat_lipid_droplets": 1552,
    "macrophage_membrane": 22000,
    "macrophage_nucleus": 4000,
-   "macrophage_mito": 15756,
+   "macrophage_mito": 17250,
    "macrophage_er": 19998,
    "macrophage_golgi": 4500,
-   "macrophage_endosomes": 7270,
-   "macrophage_lysosomes": 7666,
-   "macrophage_lipid_droplets": 1410,
+   "macrophage_endosomes": 7750,
+   "macrophage_lysosomes": 9500,
+   "macrophage_lipid_droplets": 1450,
    "ctl_membrane": 9000,
    "ctl_nucleus": 3000,
    "ctl_mito": 3476,
    "ctl_granules": 2464,
-   "ctl_er": 2996,
    "ctl_golgi": 1500,
    "target_cell": 7000
   },

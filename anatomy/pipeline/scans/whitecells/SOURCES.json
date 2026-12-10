@@ -4,11 +4,11 @@
  "file": {
   "name": "micro-whitecells.glb",
   "unit": "micrometres",
-  "triangles": 144428,
+  "triangles": 145570,
   "size_um": [
    55.771640624999996,
    35.410486328125,
-   6.829891357421875
+   6.839247802734375
   ],
   "frame": "scene x = data z, y = data x, z = data y (the height above the coverslip the cells lay on); a rotation, no mirroring. Each cell is then turned about z and moved in the plane (frame.turn_about_z_deg and frame.placed_centre_in_file_um of each data set below); nothing is resized. Seen from +z one looks down on the cells."
  },
@@ -166,7 +166,7 @@
     "placed_centre_in_file_um": [
      15.42171484375,
      11.8069462890625,
-     -2.9259957275390622
+     -2.9306739501953123
     ]
    },
    "segmentation_made_by": "Automatic: 3D networks of the COSEM team (Heinrich et al. 2021), trained on small blocks annotated by people (labels/gt in the same N5), refined automatically, not proofread. The record is titled \"Automatic segmentation of organelles ...\".",
@@ -310,7 +310,7 @@
     "placed_centre_in_file_um": [
      -13.57828515625,
      0.8069462890625001,
-     -2.9259957275390622
+     -2.9306739501953123
     ]
    },
    "segmentation_made_by": "Automatic, as for jrc_jurkat-1 (Heinrich et al. 2021); not proofread.",
@@ -452,7 +452,7 @@
     "placed_centre_in_file_um": [
      15.42171484375,
      -7.1930537109375,
-     -2.9259957275390622
+     -2.9306739501953123
     ]
    },
    "segmentation_made_by": "\"Segmentations by Ariadne.ai\" (the figshare record and the OpenOrganelle description); neither says how much is automatic and how much was corrected by people, and the paper (Ritter et al. 2022) was not open to us.",
@@ -467,11 +467,12 @@
   "Membranes (<cell>_membrane): signed distance to the cell outline (64 nm), blurred by 1 voxel; the shell |distance| < 100 nm below the cut plane; marching cubes; so a closed shell 0.2 um thick, flat at the cut. Welded and thinned by quadric edge collapse (fast_simplification).",
   "Nuclei: the nucleus mask (64 nm; nucleus_seg id of the chosen cell, or the filled envelope), blurred by 1 voxel, marching cubes at 0.5, thinned.",
   "Mitochondria: mito_seg at 64 nm inside the cell (dilated by one voxel), objects of at least 0.01 cubic um, blurred by 0.7 voxel, marching cubes, thinned one object at a time.",
-  "Endoplasmic reticulum: er_seg read at 16 nm and summed onto the 64 nm grid (share of each voxel that is ER), inside the cell, outside a zone of 3 voxels (192 nm) round the nucleus (the ER class of the two human data sets includes the nuclear envelope), below the cut plane only; blurred by 0.8 voxel; marching cubes at 0.3, the level at which the surface encloses about the label volume (1.08 and 1.15 times in the human cells, 0.82 in the mouse cell); pieces under 0.6 square um (0.3 in the mouse cell) dropped; thinned.",
+  "Endoplasmic reticulum: er_seg read at 16 nm and summed onto the 64 nm grid (share of each voxel that is ER), inside the cell, outside a zone of 3 voxels (192 nm) round the nucleus (the ER class of the two human data sets includes the nuclear envelope), below the cut plane only; blurred by 0.8 voxel; marching cubes at 0.3, the level at which the surface encloses about the label volume; pieces under 0.6 square um dropped; thinned. Drawn for the two human cells only: the ER label of the mouse cell is in crumbs (at that level its surface would hold 0.3 of the 4.4 cubic um below the cut), so it is measured (7.2 cubic um at 16 nm, 1.6% of the cytoplasm) but not drawn.",
   "Golgi: golgi_seg at 32 nm inside the cell, blurred by 1 voxel, marching cubes at 0.45, pieces under 0.15 (0.1) square um dropped, thinned.",
   "Endosomes, lysosomes, lipid droplets (human cells): each labelled object of the 32 nm level with more than half of it inside the cell and the volume of a ball at least 0.25 um across, meshed and thinned on its own (blur 0.8 voxel). Counted: those at least 0.15 um across.",
   "Lytic granules (mouse cell): connected pieces of lyso_seg inside the cell at 64 nm, at least 0.004 cubic um, meshed one at a time.",
   "Cancer cell (target_cell): label 1 of cell_seg inside a window (the killer T cell's bounding box plus 3 um toward the cancer cell and 2 um sideways), below the killer T cell's cut plane; blurred by 1.2 voxels; closed flat at the plane and the window; thinned.",
+  "Volume kept: blurring and thinning shrink a closed surface (a ball of 12 triangles holds a third of the ball), so after thinning each mitochondrion, granule, endosome, lysosome and droplet, and the ER and Golgi of each cell as a whole, is pushed out along its vertex normals by one distance (mitochondria and granules 8 to 39 nm; Golgi 20 to 48 nm; ER 36 and 83 nm; small organelles a median of 33 to 60 nm, capped at 60 nm) until it encloses its labelled volume again; the distances and the volumes before and after are in measurements.json (mesh, pushed_out_nm_median_max).",
   "All volumes quoted are sums at the 16 nm level inside the 64 nm cell outline (density.py): the 16 nm level holds 2 to 27% more of the thin and small classes than the 64 nm level (mitochondria 2-3%, Golgi 11-12%, ER 16%, endosomes and lysosomes 24-27%; in the mouse cell the ER 75% more).",
   "Check of the voxel size along the milling axis: nearly round lipid droplets and endosomes measure the same along z as along x (ratio of standard deviations 0.95 to 1.06), so the cells' elongation along z in jrc_jurkat-1 is real, not a scale error."
  ],
@@ -481,21 +482,20 @@
   "jurkat_mito": "6982 triangles",
   "jurkat_er": "6998 triangles",
   "jurkat_golgi": "2500 triangles",
-  "jurkat_endosomes": "2444 triangles",
-  "jurkat_lipid_droplets": "1468 triangles",
+  "jurkat_endosomes": "2650 triangles",
+  "jurkat_lipid_droplets": "1552 triangles",
   "macrophage_membrane": "22000 triangles",
   "macrophage_nucleus": "4000 triangles",
-  "macrophage_mito": "15756 triangles",
+  "macrophage_mito": "17250 triangles",
   "macrophage_er": "19998 triangles",
   "macrophage_golgi": "4500 triangles",
-  "macrophage_endosomes": "7270 triangles",
-  "macrophage_lysosomes": "7666 triangles",
-  "macrophage_lipid_droplets": "1410 triangles",
+  "macrophage_endosomes": "7750 triangles",
+  "macrophage_lysosomes": "9500 triangles",
+  "macrophage_lipid_droplets": "1450 triangles",
   "ctl_membrane": "9000 triangles",
   "ctl_nucleus": "3000 triangles",
   "ctl_mito": "3476 triangles",
   "ctl_granules": "2464 triangles",
-  "ctl_er": "2996 triangles",
   "ctl_golgi": "1500 triangles",
   "target_cell": "7000 triangles"
  },
@@ -510,9 +510,10 @@
   "The whole-cell outline of the two human cells is ours, made from network predictions; it sits within about one 64 nm voxel of the membrane ridge. One voxel over the whole surface is 5% of the Jurkat cell's volume and 6.5% of the macrophage's; cell volumes and nucleus shares carry that uncertainty. Protrusions thinner than about 0.25 um (microvilli, fine ruffles) are lost or shortened.",
   "The killer T cell's nucleus (146 cubic um, 24% of the cell) is the least certain number: in trials with a lighter closing the rule gave 146, 144, 135 and 100 cubic um for thresholds of 17, 19, 21 and 23 of 26 rays.",
   "Automatic segmentation, not proofread (human cells). Endosome, lysosome and lipid droplet are told apart by the network from their look; the Jurkat cell has 180 \"droplets\" and no lysosomes, which may be a misclassification.",
-  "How the mouse cell's labels were made (ariadne.ai) is not stated on its records. Its ER label is sparse (1.6% of the cytoplasm at 16 nm; 4.1 cubic um at the 64 nm level against 7.2 at 16 nm) and may be incomplete. Its lytic granules are large (17 connected pieces, 0.3 to 2.5 um as balls of equal volume); some pieces may be several granules.",
+  "How the mouse cell's labels were made (ariadne.ai) is not stated on its records. Its ER label is sparse and in crumbs (1.6% of the cytoplasm at 16 nm; 4.1 cubic um at the 64 nm level against 7.2 at 16 nm), may be incomplete, and is not drawn. Its lytic granules are large (17 connected pieces, 0.3 to 2.5 um as balls of equal volume); some pieces may be several granules.",
   "Licence of jrc_ctl-id8-2: confirmed on the DataCite records of its two DOIs and on the bucket's registry entry; the figshare API shows an empty licence field (see licence_note).",
   "Contact area of the killer T cell (194 square um, 28% of its surface) counts every part of its surface within 150 nm of the cancer cell, including where it lies on the cancer cell's thin margin; it is not the area of the synapse proper.",
+  "The lysosomes marked in the macrophage are mostly long and thin (shortest to longest axis 0.16 at the median for those drawn), unlike its endosomes and droplets (0.6): tubular lysosomes, or mistakes of the network; we cannot tell which.",
   "Mitochondrial \"pieces\" are label ids (human cells) or connected pieces (mouse cell), not counted mitochondria.",
   "Cultured cells on a support: flattened (6 to 8.5 um high) and, for the two lines, larger than blood cells. Jurkat and THP-1 are leukaemia lines; the THP-1 cell is a PMA-induced macrophage-like cell, not a tissue macrophage.",
   "That the Jurkat and THP-1 lines come from leukaemias, and that OT-I T cells are activated in culture before such experiments, is general knowledge and not stated on the records read here."

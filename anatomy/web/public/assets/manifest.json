@@ -161297,6 +161297,7 @@
   "touch": "micro-touch.glb",
   "cochlea": "micro-cochlea.glb",
   "liverreal": "micro-liverreal.glb",
-  "glomerulus": "micro-glomerulus.glb"
+  "glomerulus": "micro-glomerulus.glb",
+  "whitecells": "micro-whitecells.glb"
  }
 }
