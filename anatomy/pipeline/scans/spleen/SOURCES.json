@@ -1,0 +1,176 @@
+{
+  "about": "The data behind web/public/assets/micro-spleenreal.glb (scene 'spleenreal', \"Spleen: real vessels of the red and white pulp\"): where they come from, their licence as stated on their own pages, what was done to them, and what is doubtful. The numbers are in micro-spleen.json; the same account in prose is in the docstring of build.py.",
+  "read_on": "2026-12-10",
+  "scene": "spleenreal",
+  "file": "micro-spleenreal.glb",
+  "unit": "micrometres",
+  "orientation": "y up; the plane of the sections faces +z. Every piece was given the same half turn about y (x -> -x, z -> -z; no mirroring), which shows the 2022 regions as in the authors' section images (checked against section 11 of ROI 2: the follicle, the central artery and the smaller artery fall on the stain). The handedness of the 2021 block was not checked against a section.",
+  "credit_line": "3D models of human spleen: Steiniger BS, Pfeffer H, Gaffling S, Lobachev O, Sci Rep 12:16487 (2022), data doi:10.5281/zenodo.6599487; and Steiniger BS, Pfeffer H, Guthe M, Lobachev O, Histochem Cell Biol 155:341 (2021), data doi:10.5281/zenodo.4059595. CC BY 4.0. Split by colour, cropped, cut and simplified.",
+  "specimen": {
+    "species": "Homo sapiens",
+    "tissue": "spleen: red pulp and white pulp",
+    "donor": "one man of 22, an accident victim; the authors call the spleen that of 'a healthy adult' and 'representative'. Specimen obtained in the year 2000.",
+    "preparation": "fixed in 3.7 % formaldehyde for 24 h at 4 degrees C, embedded in paraffin; serial sections of 7 um average thickness cut in 2018 (150 sections) and in 2020 (21 sections); immunostained for transmitted light; scanned whole",
+    "note": "Both section series are from this one specimen. Their regions do not overlap, and 'ROI 2' of the 2021 paper is not 'ROI 2' of the 2022 paper."
+  },
+  "records": [
+    {
+      "used_for": "the white-pulp piece (wp_ nodes) and the red-pulp piece (rp_ nodes); counts of open ends",
+      "name": "The human splenic microcirculation is entirely open as shown by 3D models in virtual reality. Supplementary files",
+      "creators": "Lobachev O, Steiniger BS",
+      "doi": "10.5281/zenodo.6599487",
+      "published": "2022-05-31 (record revision 7, modified 2024-07-16)",
+      "urls": {
+        "record": "https://zenodo.org/records/6599487",
+        "record_api_that_was_read": "https://zenodo.org/api/records/6599487",
+        "files": "https://zenodo.org/api/records/6599487/files/file_s<N>.zip/content  (N = 1, 2, 3, 4, 5, 7)"
+      },
+      "licence": {
+        "name": "CC BY 4.0",
+        "sentence": "License: Creative Commons Attribution 4.0 International",
+        "stated_at": "the Rights box of the record page https://zenodo.org/records/6599487; the record's API gives \"license\": {\"id\": \"cc-by-4.0\"}"
+      },
+      "paper": {
+        "citation": "Steiniger BS, Pfeffer H, Gaffling S, Lobachev O. The human splenic microcirculation is entirely open as shown by 3D models in virtual reality. Sci Rep 12:16487 (2022).",
+        "doi": "10.1038/s41598-022-19885-z",
+        "licence_sentence": "This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made.",
+        "full_text_that_was_read": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9526706/fullTextXML"
+      },
+      "stains": {
+        "CD141": "brown: endothelium of the sinuses, of arteries and of larger vessels; also fibroblasts at the surface of the white pulp. Not in capillaries.",
+        "CD34": "blue: endothelium of capillaries, arteries, arterioles and venules, not of most sinuses (sinuses close to follicles carry a little); also some fibroblasts round arteries",
+        "CD271": "red: the stromal cells of capillary sheaths and follicular dendritic cells; weakly, fibroblasts of the red pulp"
+      },
+      "resolution": "Zeiss AxioScan.Z1, x20, 0.22 um per pixel; 21 sections; four regions (ROI 1-4) of 4545 x 4545 px = 1 x 1 mm; the viewer's img/list.txt reads '0.22 6.676' (um per pixel, um per section), 21 x 6.676 = 140.2 um; volumes interpolated by optical flow to 0.22 x 0.22 x 1 um before meshing",
+      "how_the_authors_made_the_models": "Colour deconvolution; per channel a grey-scale closing (CD34: 14-14-3 px), for CD271 also a dilation (20-20-5 px ball), Gaussian blur; iso-surfaces in 3D Slicer (iso-values 100 for capillaries, 205 for sheaths, 180 for sinuses); mesh repair with PolyMender, which also closes the meshes at the faces of the volume; Taubin smoothing; small unconnected pieces removed (capillaries under 28 um, sheaths under 43 um). Sinuses: outlined BY HAND in ITK-SNAP ('delineating the outermost brown contour of the endothelial cells') in a part of ROI 3 only, because 'the staining for CD141 in sinus walls was too variable for automatic processing'. Open capillary ends and the perifollicular capillary net: painted BY HAND on the meshes in virtual reality, with the registered sections blended in for control.",
+      "files_read": {
+        "file_s5.zip": "ROI 3: 'sinus network and open capillary ends in red'. Vertex colours (170,150,20) sinuses, (0,0,127) CD34, (255,0,0) open ends (from the unfiltered 'detailed' CD34 surface). 2,974,798 vertices, 4,870,422 triangles.",
+        "file_s3.zip": "ROI 3 'with open capillary ends in red'. (0,0,127) CD34, (255,0,0) ends, (0,170,0) CD271, (255,255,0) broken or ambiguous capillaries, (255,255,255) frame of the bounding box. Same coordinates as file_s5.",
+        "file_s7.zip": "ROI 2 'with perifollicular capillary network in red and open ends in yellow'. (0,0,127) CD34, (255,0,0) net, (255,255,0) ends, (0,170,0) CD271, white frame.",
+        "file_s1.zip, file_s2.zip, file_s4.zip": "ROI 1, 2, 4 with open ends in red: only counted.",
+        "file_s6.zip": "not used: its mesh.ply is byte-identical to that of file_s2.zip (md5 34e7a854b1254179b9af29a3e9f9fb9d), so the model its description promises exists only as part of file_s7."
+      }
+    },
+    {
+      "used_for": "the arteriole piece (art_ nodes); sizes of sheaths and follicles",
+      "name": "Exploring human splenic red pulp vasculature in virtual reality. Details of sheathed capillaries and the open capillary network. Supplementary material",
+      "creators": "Steiniger BS, Lobachev O",
+      "doi": "10.5281/zenodo.4059595",
+      "published": "dated 2019-12-07; created 2020-09-30, modified 2020-10-20 (revision 3)",
+      "urls": {
+        "record": "https://zenodo.org/records/4059595",
+        "record_api_that_was_read": "https://zenodo.org/api/records/4059595",
+        "files": "https://zenodo.org/api/records/4059595/files/<name>.zip/content"
+      },
+      "licence": {
+        "name": "CC BY 4.0",
+        "sentence": "License: Creative Commons Attribution 4.0 International",
+        "stated_at": "the Rights box of the record page https://zenodo.org/records/4059595; the record's API gives \"license\": {\"id\": \"cc-by-4.0\"}"
+      },
+      "paper": {
+        "citation": "Steiniger BS, Pfeffer H, Guthe M, Lobachev O. Exploring human splenic red pulp vasculature in virtual reality: details of sheathed capillaries and the open capillary network. Histochem Cell Biol 155:341-354 (2021; online 2020).",
+        "doi": "10.1007/s00418-020-01924-3",
+        "licence_sentence": "This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made.",
+        "full_text_that_was_read": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8021519/fullTextXML"
+      },
+      "stains": {
+        "SMA": "smooth muscle alpha-actin, brown: the muscle of arteries and arterioles; fibroblasts round follicles and vessels (shown by the authors only as a colour on the CD34 surface; not used here)",
+        "CD34": "blue: endothelium of all vessels except most sinuses",
+        "CD271": "red, on every other section: stromal cells of capillary sheaths; follicular dendritic cells",
+        "CD20": "red, on the sections between: B lymphocytes"
+      },
+      "resolution": "Leica SCN 400, x20, 0.5 um per pixel; 83 sections used for ROI 2 (83 x 7 um = 581 um; the mesh runs 0..581 in z); blocks of 1 x 1 x 0.58-0.64 mm. CD34 interpolated to 0.5 x 0.5 x 1 um, CD271 to 0.5 x 0.5 x 2 um, CD20 left at 0.5 x 0.5 x 14 um.",
+      "how_the_authors_made_the_models": "Iso-surfaces in ParaView (iso-value 100 for CD34 and CD20, 160 for CD271) after closing, for CD271 dilation (8-8-2 px), and blur; PolyMender; Taubin smoothing (not for CD20); pieces under 76 um (CD34) removed; meshes decimated to 10 % (CD34) and 50 % (CD271, CD20). Terminal arteries and arterioles, with the capillaries inside the sheaths: painted BY HAND in virtual reality. Sheaths joined to the painted arterioles, other sheaths and follicular dendritic cells: told apart 'semi-automatically'. For file 8 the B cells were 'digitally reduced in number' (pruned by distance, by hand, and by removing pieces under 10 um).",
+      "files_read": {
+        "suppl_file_08_r2_bcell_sel.zip": "'Lower part of ROI 2 with selected terminal artery and terminal arterioles colored blue and connected capillary sheaths in green (CD271). B-lymphocytes were digitally reduced in number and automatically labelled red (CD20).' Box 800 x 620 x 614 um by the record; the mesh measures 806 x 622 x 614. 239,812 vertices; 940,262 triangles stored, 482,706 distinct.",
+        "suppl_file_03_r2_art.zip": "the whole ROI 2: only measured (sheaths: (0,170,0) and (0,50,0); follicular dendritic cells (85,255,127); arteries (255,0,0)).",
+        "suppl_file_05_r3.zip": "ROI 3 of 2021, about half white pulp: only measured (follicular dendritic cells)."
+      }
+    },
+    {
+      "used_for": "nothing (read, not downloaded)",
+      "name": "Locating human splenic capillary sheaths in virtual reality - Supplementary material",
+      "creators": "Lobachev O, Steiniger BS, Berthold M",
+      "doi": "10.5281/zenodo.1229434",
+      "published": "2018-05-11",
+      "urls": { "record": "https://zenodo.org/records/1229434" },
+      "licence": { "name": "CC BY 4.0", "sentence": "License: Creative Commons Attribution 4.0 International", "stated_at": "the Rights box of the record page; API \"license\": {\"id\": \"cc-by-4.0\"}" },
+      "paper": { "citation": "Steiniger BS, Wilhelmi V, Berthold M, Guthe M, Lobachev O. Locating human splenic capillary sheaths in virtual reality. Sci Rep 8:15720 (2018).", "doi": "10.1038/s41598-018-34105-3" },
+      "why_not": "Eleven regions and four detail files with capillary sheaths; record 4059595 shows the same structures in deeper blocks."
+    }
+  ],
+  "format_of_the_downloads": "Each zip (1.0-1.5 GB; file 8 of record 4059595 is 84 MB) holds one mesh.ply (binary little-endian PLY written by VCGLIB/MeshLab: x, y, z as float, RGBA for every vertex, triangles), an img/ folder of registered section TIFFs (about 55 MB each) and a Windows VR viewer (Unlicense; not used). Structures are not separate objects: they differ only by vertex colour. Many files store each triangle two or three times. fetch.sh pulls only mesh.ply out of each remote zip by HTTP range requests (remote_zip.py); checksums in mesh.md5.",
+  "units_how_known": "Micrometres, although the PLY files do not say so: the '1 mm' regions run 0..-1000 in x and y; the 2021 block is 83 sections x 7 um = 581 um and its mesh runs 0..581 in z; the 2022 viewer's img/list.txt reads '0.22 6.676' and 21 x 6.676 = 140.2 = the z range of those meshes; record 4059595 says 'Bounding boxes for all files have a side length of 1 mm with exception of Suppl. File 8 which is 800 (b) x 620 (h) x 614 (d) um' and that mesh measures 806 x 622 x 614.",
+  "pieces": {
+    "note": "THREE SEPARATE PIECES OF ONE SPLEEN, set beside each other; not one block. Each is moved as a whole; within a piece nothing is moved, scaled or reshaped. glb = (data - centre of the piece's box) * (-1, 1, -1) + offset.",
+    "whitepulp": { "prefix": "wp_", "source": "record 6599487, ROI 2, the whole slab", "size_um": [1000, 1000, 140.2], "centre_in_glb_um": [-424.6, 0, 0] },
+    "arterioles": { "prefix": "art_", "source": "record 4059595, lower part of ROI 2 (file 8)", "size_um": [749.3, 603.8, 584.2], "centre_in_glb_um": [550, 198.1, 0] },
+    "redpulp": { "prefix": "rp_", "source": "record 6599487, ROI 3, a crop: data x -790..-520, y -490..-220, z 1..139", "size_um": [270, 270, 138], "centre_in_glb_um": [550, -318.8, 0], "why_this_crop": "inside the part where the authors outlined the sinuses (x -805..-445, y -615..-203), at least 15 um from its edge; of all such 270 um windows on a 10 um grid, the one with the most sheath surface" }
+  },
+  "nodes": {
+    "rp_sinuses_cd141": { "what": "venous sinuses: the outer contour of the CD141-positive endothelium, so wall and hollow as one body", "from": "file_s5, colour (170,150,20): the authors' outline by hand", "done": "exact plane clip to the crop; CUT at the middle plane (data z = 70): only the half away from the viewer is kept and it is left open at the cut and at the faces of the crop (to be drawn two-sided), because the sinuses fill 42 % of the volume and would hide the capillaries; thinned 651,191 -> 23,000 triangles" },
+    "rp_capillaries_cd34": { "what": "capillaries of the red pulp, the stretches not painted as ends", "from": "file_s5, colour (0,0,127): CD34 iso-surface, automatic", "done": "plane clip to the crop, whole depth; thinned 46,663 -> 16,999" },
+    "rp_capillary_open_ends_cd34": { "what": "open capillary ends: the last stretch of each capillary with its funnel and end processes", "from": "file_s5, colour (255,0,0): painted by hand in VR on the unfiltered CD34 surface", "done": "plane clip to the crop; thinned 93,402 -> 12,500" },
+    "rp_capillary_sheaths_cd271": { "what": "capillary sheaths (CD271-positive stromal sheath cells)", "from": "file_s3 (same region and coordinates), colour (0,170,0): automatic", "done": "plane clip to the crop; thinned 7,254 -> 3,299" },
+    "wp_follicle_fdc_cd271": { "what": "the follicle, shown by its network of follicular dendritic cells", "from": "file_s7, colour (0,170,0), CD271 iso-surface, automatic", "done": "OUR SPLIT: the largest connected component (46 % of the CD271 surface of the slab); thinned 84,958 -> 9,000" },
+    "wp_capillary_sheaths_cd271": { "what": "capillary sheaths in the red pulp round the white pulp", "from": "file_s7, colour (0,170,0)", "done": "all other components; thinned 94,416 -> 4,000" },
+    "wp_central_artery_cd34": { "what": "the central artery of the white pulp with its branches: CD34-positive endothelium and CD34-positive cells of its outer coat; a spongy envelope in several layers, not a clean tube", "from": "file_s7, colour (0,0,127), CD34 iso-surface, automatic", "done": "OUR SPLIT: the largest connected component of the unpainted CD34 surface; thinned 333,102 -> 20,000" },
+    "wp_small_artery_cd34": { "what": "a second, smaller artery of the white pulp (a ring in section) with branches towards the capillary net", "from": "the same surface", "done": "OUR SPLIT: the second largest component; thinned 57,806 -> 3,500" },
+    "wp_perifollicular_capillaries_cd34": { "what": "the capillary net round the white pulp (round the follicle and its T-cell zone): the authors' 'perifollicular capillary network'", "from": "file_s7, colour (255,0,0): painted by hand in VR", "done": "thinned 227,724 -> 11,999" },
+    "wp_perifollicular_open_ends_cd34": { "what": "open ends of that net", "from": "file_s7, colour (255,255,0): painted by hand", "done": "only the 80 of 211 patches that share a mesh vertex with the red net; thinned 121,342 -> 5,999" },
+    "art_terminal_arterioles_cd34": { "what": "a terminal artery, its terminal (penicillar) arterioles and the capillaries inside the sheaths", "from": "suppl_file_08, colour (0,0,127): painted by hand in VR on the CD34 surface", "done": "thinned 42,518 -> 10,999" },
+    "art_capillary_sheaths_cd271": { "what": "the 37 capillary sheaths fed by those arterioles", "from": "suppl_file_08, colour (0,170,0): CD271 iso-surface, automatic; selected by the authors", "done": "thinned 111,198 -> 9,000" },
+    "art_b_cells_cd20": { "what": "clumps of B lymphocytes round the artery and round and inside the sheaths", "from": "suppl_file_08, colour (255,0,0): CD20 iso-surface, automatic; B cells already 'digitally reduced in number' by the authors", "done": "RESAMPLED, not just thinned: the stored surface (323,806 triangles; single cells of about 7 um, sampled every 14 um in z) tears into shards when thinned, so its inside was voxelised at 2 um (ray parity in three directions, majority), averaged to a 6 um occupancy grid, blurred by 0.7 cell and meshed by marching cubes at the level that keeps the volume (0.32); 1,176 pieces -> 205; volume 3.86 -> 3.66 million cubic um; then thinned 54,542 -> 18,000. It shows where B cells gather, not how many there are." }
+  },
+  "not_exported": [
+    "the white frame of each bounding box",
+    "in the white-pulp slab: the rest of the unpainted CD34 surface (red-pulp capillaries and, near the follicle, CD34 residue of sinuses: 1.30 of 1.77 million square um) and the 131 open-end patches that do not touch the net",
+    "in ROI 3: everything outside the crop, and the near half of the sinuses inside it",
+    "in the 2021 block: the capillary network, the other sheaths, the follicular dendritic cells, the smooth-muscle colouring"
+  ],
+  "scene_parts_from_nodes": {
+    "Central artery (central arteriole)": ["wp_central_artery_cd34", "wp_small_artery_cd34"],
+    "Follicle (its mesh of dendritic cells)": ["wp_follicle_fdc_cd271"],
+    "Perifollicular capillary net (marginal zone)": ["wp_perifollicular_capillaries_cd34"],
+    "Open ends of the perifollicular net": ["wp_perifollicular_open_ends_cd34"],
+    "Penicillar arterioles": ["art_terminal_arterioles_cd34"],
+    "Capillary sheaths (sheathed capillaries)": ["art_capillary_sheaths_cd271", "wp_capillary_sheaths_cd271", "rp_capillary_sheaths_cd271"],
+    "B lymphocytes (CD20) of the red pulp": ["art_b_cells_cd20"],
+    "Capillaries of the red pulp": ["rp_capillaries_cd34"],
+    "Open ends of the capillaries": ["rp_capillary_open_ends_cd34"],
+    "Venous sinuses (sinusoids)": ["rp_sinuses_cd141"],
+    "Cords of the red pulp (the gaps; frame drawn)": "no data: a frame drawn by the scene round the red-pulp piece",
+    "Edges of the other two pieces (drawn)": "no data: frames drawn by the scene"
+  },
+  "measurements_quoted_by_the_scene": {
+    "note": "all in micro-spleen.json; lengths in um",
+    "sinuses": "whole hand-outlined part of ROI 3 (361 x 412 x 140 um), full-resolution mesh: 42.3 % of the volume (36-48 % from section plane to section plane); 4 x volume / surface = 21.9; widest ball that fits along the thinned middle lines (1 um voxels): median 13.6, middle half 9.0-18.7, 10th-90th percentile 5-23. Wall included.",
+    "capillaries": "ROI 3, the complete CD34 surface of file_s3: 4V/A = 7.8 (median 7.1 over 344 connected pieces); widest ball that fits (0.5 um voxels, a 290 x 290 x 140 um window round the crop): median 5.3, middle half 3.7-6.5; 3.2 % of the volume; 16.4 square mm of surface per cubic mm. The stained wall after a 3 um closing and blur.",
+    "sheaths": "2021 block ROI 2 (suppl_file_03): 187 connected pieces (the authors' table 1: 186 sheaths, 105 complete) in 0.58 cubic mm, about 320 per cubic mm; 135 do not touch a face of the block: straight length along the long axis median 98, middle half 78-164, longest 302; 4V/A median 16.6 (middle half 13-20); smallest dimension median 34. The authors report sheaths 'for a distance of more than 300 um' measured along the vessel. Widths include about 4 um of dilation.",
+    "follicle": "the FDC network of the slab: 386 x 240 in the plane of the section (principal extents; bounding box 278 x 348), through all 140 um, so its depth is unknown. FDC networks of the 2021 blocks: 354 x 333 x 201, 233 x 188 x 117, 527 x 286 x 216, 307 x 217 x 95, every one cut by a face of its block: no complete follicle is in the data read.",
+    "capillary_net": "bounding box 872 x 891; 98 painted stretches; 0.29 square mm of surface; 80-330 um (10th-90th percentile, median 207) from the FDC network",
+    "central_artery": "read BY EYE off section 11 of 21 of file_s7 against a 50 um grid, not computed: collapsed hollow about 30 x 85, outer wall about 75 x 120",
+    "open_ends": "painted red patches of at least 30 square um in each region of 0.14 cubic mm: ROI 1 254, ROI 2 212, ROI 3 346, ROI 4 236, i.e. about 1,500-2,500 per cubic mm AS A LOWER BOUND. The paper gives no density: 'We did thus not count highlighted open ends per ROI, because we expected their number to be underestimated by at least a factor of two.' In the red-pulp crop 55 patches; in the white-pulp slab 80 of 211 on the net.",
+    "gap_between_end_and_sinus": "NOT measurable on these meshes: in file_s5 the CD34 surfaces keep a uniform clearance of about 3 um from the sinus surface (only 0.2 % of their vertices are nearer), an effect of how that model was put together; in file_s3 the blurred surfaces of the same region touch in 16 of 38 patches. The authors judged every end on the stained sections and say that the end processes keep 'a certain distance' from the sinus wall ('optimally only few microns')."
+  },
+  "not_in_the_data": [
+    "the T-cell sheath round the artery (PALS): no T-cell stain in any model; it is the unstained space between the artery and the capillary net",
+    "the B cells of the follicle (CD20 was stained only in the 2021 series, where no follicle lies in the part used) and germinal centres (the authors: adult follicles show 'small non-polarized remnants of germinal centers')",
+    "the marginal zone as a region, its fibroblasts, macrophages and B cells: only the capillary net that lies in it",
+    "the cords of the red pulp: reticular fibres, fibroblasts, macrophages, plasma cells, red cells, platelets (macrophages were left out by the authors on purpose)",
+    "the slits and ring fibres of the sinus wall and single endothelial cells",
+    "red-pulp venules and veins (present in ROI 4 of 2022 and in suppl_file_10 of 2021; not exported), trabeculae and the capsule"
+  ],
+  "doubts": [
+    "One person, one spleen.",
+    "Sections, not a volume scan: 7 um steps across the sections, filled in by the authors' optical-flow interpolation, against 0.22-0.5 um in the plane. Shapes are sound in the plane of a section and soft across it; thin structures can break between sections (the authors mark such breaks yellow). Shrinkage in paraffin is not stated.",
+    "Surfaces of filtered stain (closing, dilation, blur, a chosen iso-value, hole filling, smoothing): widths are those of the processed stain, wall included, not of a hollow.",
+    "Hand work by the authors: sinuses outlined in one part of one region; ends, net and arterioles painted in VR. The red 'open end' patches include tens of micrometres of the capillary leading to each end; in the sinus block they cover more surface than the unpainted capillaries. Neighbouring ends are often painted as one patch and short side ends are missed.",
+    "OUR splits by connectivity are not the authors' labels. That the largest CD34 piece of ROI 2 is the central artery and the largest CD271 piece the follicle rests on the authors' words (ROI 2 holds 'a follicle plus PALS'; their figure 1 marks 'CA: central artery with CD141+CD34+ endothelial and CD34+ adventitial cells'), and on our comparison with one section image. The artery piece may include some CD34 residue of sinuses at the surface of the follicle, and the authors note that arterioles inside the follicle 'are interrupted due to tears caused by sectioning'.",
+    "The sinus surface is cut in half by us and left open; the sinuses of the near half are simply absent from the file.",
+    "art_b_cells_cd20 is a 6 um resampling of a surface the authors had already thinned out.",
+    "The 2021 paper still allowed a 'very minor closed part' (capillaries apparently joining venules); the 2022 paper, with better scans, withdraws it ('entirely open'). Teaching text follows 2022.",
+    "The central artery's size is read by eye from one section.",
+    "A triangle of the thinned surfaces is about 3 to 16 um long (red-pulp capillaries about 3 um, their open ends 4 um, sinuses 6 um, the central artery and the capillary net 7 um, the follicle 10 um, the arterioles 11 um, the sheaths round the white pulp 16 um): fine end processes and the texture of the surfaces are lost."
+  ]
+}

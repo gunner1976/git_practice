@@ -43,8 +43,8 @@ THE TWO BASE PAIRS come straight from one crystal structure of B-DNA, each pair 
 URACIL, ATP AND dATP come from the wwPDB Chemical Component Dictionary through small.py, unchanged (experimental
 coordinates; the dictionary names the entry each was copied from):
 
-  URA  uracil  5EUG  uracil-DNA glycosylase of Escherichia coli (the H187Q variant) with the uracil it has cut out
-                     of DNA; X-ray, 1.6 A
+  URA  uracil  5EUG  uracil-DNA glycosylase of Escherichia coli (the H187Q variant) with uracil, the base it cuts
+                     out of DNA, in its pocket; X-ray, 1.6 A
   ATP  ATP     1B0U  the ATP-binding subunit of the histidine permease of Salmonella typhimurium; X-ray, 1.5 A
   DTP  dATP    1CR2  the helicase domain of the gene 4 protein of bacteriophage T7; X-ray, 2.3 A
 
