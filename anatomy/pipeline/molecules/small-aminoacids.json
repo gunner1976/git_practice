@@ -1,0 +1,337 @@
+{
+ "akg": {
+  "ccd": "AKG",
+  "name": "2-OXOGLUTARIC ACID",
+  "formula": "C5 H6 O5",
+  "heavy_atoms": 10,
+  "coordinates": "experimental, from PDB entry 1DS1",
+  "entry": "1DS1",
+  "size_nm": [
+   0.67,
+   0.34,
+   0.19
+  ],
+  "elements": {
+   "C": 5,
+   "O": 5
+  },
+  "cc_single_nm": 0.151,
+  "cc_single_n": 4,
+  "turned": "as small.py lays it, C1 on the left and O5 on top",
+  "principal_nm": [
+   0.67,
+   0.34,
+   0.19
+  ]
+ },
+ "glu": {
+  "ccd": "GLU",
+  "name": "GLUTAMIC ACID",
+  "formula": "C5 H9 N O4",
+  "heavy_atoms": 10,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.66,
+   0.33,
+   0.16
+  ],
+  "elements": {
+   "C": 5,
+   "N": 1,
+   "O": 4
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 4,
+  "turned": "laid on akg by the best rigid fit of 6 shared atoms (root mean square distance 0.050 nm)",
+  "principal_nm": [
+   0.66,
+   0.32,
+   0.16
+  ]
+ },
+ "gln": {
+  "ccd": "GLN",
+  "name": "GLUTAMINE",
+  "formula": "C5 H10 N2 O3",
+  "heavy_atoms": 10,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.54,
+   0.34,
+   0.25
+  ],
+  "elements": {
+   "C": 5,
+   "N": 2,
+   "O": 3
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 4,
+  "turned": "laid on glu by the best rigid fit of 6 shared atoms (root mean square distance 0.059 nm)",
+  "principal_nm": [
+   0.55,
+   0.31,
+   0.21
+  ]
+ },
+ "pyr": {
+  "ccd": "PYR",
+  "name": "PYRUVIC ACID",
+  "formula": "C3 H4 O3",
+  "heavy_atoms": 6,
+  "coordinates": "experimental, from PDB entry 1AQ2",
+  "entry": "1AQ2",
+  "size_nm": [
+   0.28,
+   0.21,
+   0.14
+  ],
+  "elements": {
+   "C": 3,
+   "O": 3
+  },
+  "cc_single_nm": 0.144,
+  "cc_single_n": 2,
+  "turned": "as small.py lays it, C on the left and O3 on top",
+  "principal_nm": [
+   0.28,
+   0.21,
+   0.14
+  ]
+ },
+ "ala": {
+  "ccd": "ALA",
+  "name": "ALANINE",
+  "formula": "C3 H7 N O2",
+  "heavy_atoms": 6,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.3,
+   0.22,
+   0.12
+  ],
+  "elements": {
+   "C": 3,
+   "N": 1,
+   "O": 2
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 2,
+  "turned": "laid on pyr by the best rigid fit of 4 shared atoms (root mean square distance 0.021 nm)",
+  "principal_nm": [
+   0.31,
+   0.23,
+   0.1
+  ]
+ },
+ "oaa": {
+  "ccd": "OAA",
+  "name": "OXALOACETATE ION",
+  "formula": "C4 H3 O5",
+  "heavy_atoms": 9,
+  "coordinates": "experimental, from PDB entry 1CSH",
+  "entry": "1CSH",
+  "size_nm": [
+   0.56,
+   0.34,
+   0.22
+  ],
+  "elements": {
+   "C": 4,
+   "O": 5
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 3,
+  "turned": "as small.py lays it, C4 on the left and O3 on top",
+  "principal_nm": [
+   0.56,
+   0.34,
+   0.22
+  ]
+ },
+ "asp": {
+  "ccd": "ASP",
+  "name": "ASPARTIC ACID",
+  "formula": "C4 H7 N O4",
+  "heavy_atoms": 9,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.49,
+   0.35,
+   0.23
+  ],
+  "elements": {
+   "C": 4,
+   "N": 1,
+   "O": 4
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 3,
+  "turned": "laid on oaa by the best rigid fit of 5 shared atoms (root mean square distance 0.085 nm)",
+  "principal_nm": [
+   0.48,
+   0.35,
+   0.23
+  ]
+ },
+ "asn": {
+  "ccd": "ASN",
+  "name": "ASPARAGINE",
+  "formula": "C4 H8 N2 O3",
+  "heavy_atoms": 9,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.54,
+   0.27,
+   0.22
+  ],
+  "elements": {
+   "C": 4,
+   "N": 2,
+   "O": 3
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 3,
+  "turned": "laid on asp by the best rigid fit of 5 shared atoms (root mean square distance 0.069 nm)",
+  "principal_nm": [
+   0.53,
+   0.27,
+   0.2
+  ]
+ },
+ "pg3": {
+  "ccd": "3PG",
+  "name": "3-PHOSPHOGLYCERIC ACID",
+  "formula": "C3 H7 O7 P",
+  "heavy_atoms": 11,
+  "coordinates": "experimental, from PDB entry 1QHF",
+  "entry": "1QHF",
+  "size_nm": [
+   0.68,
+   0.35,
+   0.28
+  ],
+  "elements": {
+   "C": 3,
+   "O": 7,
+   "P": 1
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 2,
+  "turned": "as small.py lays it, C1 on the left and O3 on top",
+  "principal_nm": [
+   0.68,
+   0.35,
+   0.28
+  ]
+ },
+ "ser": {
+  "ccd": "SER",
+  "name": "SERINE",
+  "formula": "C3 H7 N O3",
+  "heavy_atoms": 7,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.38,
+   0.27,
+   0.21
+  ],
+  "elements": {
+   "C": 3,
+   "N": 1,
+   "O": 3
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 2,
+  "turned": "laid on pg3 by the best rigid fit of 5 shared atoms (root mean square distance 0.043 nm)",
+  "principal_nm": [
+   0.43,
+   0.27,
+   0.12
+  ]
+ },
+ "gly": {
+  "ccd": "GLY",
+  "name": "GLYCINE",
+  "formula": "C2 H5 N O2",
+  "heavy_atoms": 5,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.33,
+   0.2,
+   0.05
+  ],
+  "elements": {
+   "C": 2,
+   "N": 1,
+   "O": 2
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 1,
+  "turned": "as small.py lays it, C on the left and N on top",
+  "principal_nm": [
+   0.33,
+   0.2,
+   0.05
+  ]
+ },
+ "phe": {
+  "ccd": "PHE",
+  "name": "PHENYLALANINE",
+  "formula": "C9 H11 N O2",
+  "heavy_atoms": 12,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.65,
+   0.26,
+   0.34
+  ],
+  "elements": {
+   "C": 9,
+   "N": 1,
+   "O": 2
+  },
+  "cc_single_nm": 0.146,
+  "cc_single_n": 6,
+  "turned": "ring facing the viewer, CA on the left and N on top",
+  "principal_nm": [
+   0.62,
+   0.28,
+   0.26
+  ]
+ },
+ "tyr": {
+  "ccd": "TYR",
+  "name": "TYROSINE",
+  "formula": "C9 H11 N O3",
+  "heavy_atoms": 13,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.88,
+   0.28,
+   0.23
+  ],
+  "elements": {
+   "C": 9,
+   "N": 1,
+   "O": 3
+  },
+  "cc_single_nm": 0.145,
+  "cc_single_n": 6,
+  "turned": "ring facing the viewer, CA on the left and N on top",
+  "principal_nm": [
+   0.88,
+   0.29,
+   0.21
+  ]
+ }
+}

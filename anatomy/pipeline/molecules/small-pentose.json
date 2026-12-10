@@ -1,0 +1,245 @@
+{
+ "g6p": {
+  "ccd": "G6P",
+  "name": "6-O-phosphono-alpha-D-glucopyranose",
+  "formula": "C6 H13 O9 P",
+  "heavy_atoms": 16,
+  "coordinates": "experimental, from PDB entry 2HO7",
+  "entry": "2HO7",
+  "size_nm": [
+   0.9,
+   0.43,
+   0.28
+  ],
+  "elements": {
+   "C": 6,
+   "O": 9,
+   "P": 1
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 5
+ },
+ "pg6": {
+  "ccd": "6PG",
+  "name": "6-PHOSPHOGLUCONIC ACID",
+  "formula": "C6 H13 O10 P",
+  "heavy_atoms": 17,
+  "coordinates": "experimental, from PDB entry 1DQR",
+  "entry": "1DQR",
+  "size_nm": [
+   0.94,
+   0.42,
+   0.27
+  ],
+  "elements": {
+   "C": 6,
+   "O": 10,
+   "P": 1
+  },
+  "cc_single_nm": 0.155,
+  "cc_single_n": 5
+ },
+ "ru5p": {
+  "ccd": "5RP",
+  "name": "RIBULOSE-5-PHOSPHATE",
+  "formula": "C5 H11 O8 P",
+  "heavy_atoms": 14,
+  "coordinates": "experimental, from PDB entry 1TKU",
+  "entry": "1TKU",
+  "size_nm": [
+   0.62,
+   0.57,
+   0.28
+  ],
+  "elements": {
+   "C": 5,
+   "O": 8,
+   "P": 1
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 4
+ },
+ "r5p": {
+  "ccd": "R5P",
+  "name": "RIBOSE-5-PHOSPHATE",
+  "formula": "C5 H11 O8 P",
+  "heavy_atoms": 14,
+  "coordinates": "experimental, from PDB entry 1JCY",
+  "entry": "1JCY",
+  "size_nm": [
+   0.79,
+   0.36,
+   0.28
+  ],
+  "elements": {
+   "C": 5,
+   "O": 8,
+   "P": 1
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 4
+ },
+ "xu5p": {
+  "ccd": "5SP",
+  "name": "5-O-phosphono-D-xylulose",
+  "formula": "C5 H11 O8 P",
+  "heavy_atoms": 14,
+  "coordinates": "experimental, from PDB entry 3LQU",
+  "entry": "3LQU",
+  "size_nm": [
+   0.81,
+   0.44,
+   0.29
+  ],
+  "elements": {
+   "C": 5,
+   "O": 8,
+   "P": 1
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 4
+ },
+ "f6p": {
+  "ccd": "F6P",
+  "name": "6-O-phosphono-beta-D-fructofuranose",
+  "formula": "C6 H13 O9 P",
+  "heavy_atoms": 16,
+  "coordinates": "experimental, from PDB entry 1CNQ",
+  "entry": "1CNQ",
+  "size_nm": [
+   0.76,
+   0.58,
+   0.24
+  ],
+  "elements": {
+   "C": 6,
+   "O": 9,
+   "P": 1
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 5
+ },
+ "g3p": {
+  "ccd": "G3H",
+  "name": "GLYCERALDEHYDE-3-PHOSPHATE",
+  "formula": "C3 H7 O6 P",
+  "heavy_atoms": 10,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.59,
+   0.35,
+   0.22
+  ],
+  "elements": {
+   "C": 3,
+   "O": 6,
+   "P": 1
+  },
+  "cc_single_nm": 0.156,
+  "cc_single_n": 2
+ },
+ "nadp": {
+  "ccd": "NAP",
+  "name": "NADP NICOTINAMIDE-ADENINE-DINUCLEOTIDE PHOSPHATE",
+  "formula": "C21 H28 N7 O17 P3",
+  "heavy_atoms": 48,
+  "coordinates": "experimental, from PDB entry 1D4O",
+  "entry": "1D4O",
+  "size_nm": [
+   1.81,
+   0.83,
+   0.69
+  ],
+  "elements": {
+   "C": 21,
+   "N": 7,
+   "O": 17,
+   "P": 3
+  },
+  "cc_single_nm": 0.145,
+  "cc_single_n": 12
+ },
+ "nadph": {
+  "ccd": "NDP",
+  "name": "NADPH DIHYDRO-NICOTINAMIDE-ADENINE-DINUCLEOTIDE PHOSPHATE",
+  "formula": "C21 H30 N7 O17 P3",
+  "heavy_atoms": 48,
+  "coordinates": "experimental, from PDB entry 1DGF",
+  "entry": "1DGF",
+  "size_nm": [
+   1.29,
+   1.0,
+   0.82
+  ],
+  "elements": {
+   "C": 21,
+   "N": 7,
+   "O": 17,
+   "P": 3
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 12
+ },
+ "co2": {
+  "ccd": "CO2",
+  "name": "CARBON DIOXIDE",
+  "formula": "C O2",
+  "heavy_atoms": 3,
+  "coordinates": "experimental, from PDB entry 1KRC",
+  "entry": "1KRC",
+  "size_nm": [
+   0.22,
+   0.06,
+   0.0
+  ],
+  "elements": {
+   "C": 1,
+   "O": 2
+  },
+  "cc_single_nm": null,
+  "cc_single_n": 0
+ },
+ "gsh": {
+  "ccd": "GSH",
+  "name": "Glutathione",
+  "formula": "C10 H17 N3 O6 S",
+  "heavy_atoms": 20,
+  "coordinates": "experimental, from PDB entry 1DUG",
+  "entry": "1DUG",
+  "size_nm": [
+   1.1,
+   0.69,
+   0.38
+  ],
+  "elements": {
+   "C": 10,
+   "N": 3,
+   "O": 6,
+   "S": 1
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 7
+ },
+ "gssg": {
+  "ccd": "GDS",
+  "name": "OXIDIZED GLUTATHIONE DISULFIDE",
+  "formula": "C20 H32 N6 O12 S2",
+  "heavy_atoms": 40,
+  "coordinates": "experimental, from PDB entry 2GRT",
+  "entry": "2GRT",
+  "size_nm": [
+   1.49,
+   1.02,
+   0.73
+  ],
+  "elements": {
+   "C": 20,
+   "N": 6,
+   "O": 12,
+   "S": 2
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 14
+ }
+}

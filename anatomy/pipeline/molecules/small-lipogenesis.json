@@ -1,0 +1,250 @@
+{
+ "citrate": {
+  "ccd": "CIT",
+  "name": "CITRIC ACID",
+  "formula": "C6 H8 O7",
+  "heavy_atoms": 13,
+  "coordinates": "experimental, from PDB entry 1CZ9",
+  "entry": "1CZ9",
+  "size_nm": [
+   0.58,
+   0.49,
+   0.31
+  ],
+  "elements": {
+   "C": 6,
+   "O": 7
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 5
+ },
+ "acetylcoa": {
+  "ccd": "ACO",
+  "name": "ACETYL COENZYME *A",
+  "formula": "C23 H38 N7 O17 P3 S",
+  "heavy_atoms": 51,
+  "coordinates": "experimental, from PDB entry 4CSC",
+  "entry": "4CSC",
+  "size_nm": [
+   1.92,
+   1.04,
+   0.66
+  ],
+  "elements": {
+   "C": 23,
+   "N": 7,
+   "O": 17,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 14
+ },
+ "bicarbonate": {
+  "ccd": "BCT",
+  "name": "BICARBONATE ION",
+  "formula": "C H O3",
+  "heavy_atoms": 4,
+  "coordinates": "experimental, from PDB entry 1HCB",
+  "entry": "1HCB",
+  "size_nm": [
+   0.23,
+   0.21,
+   0.01
+  ],
+  "elements": {
+   "C": 1,
+   "O": 3
+  },
+  "cc_single_nm": null,
+  "cc_single_n": 0
+ },
+ "atp": {
+  "ccd": "ATP",
+  "name": "ADENOSINE-5'-TRIPHOSPHATE",
+  "formula": "C10 H16 N5 O13 P3",
+  "heavy_atoms": 31,
+  "coordinates": "experimental, from PDB entry 1B0U",
+  "entry": "1B0U",
+  "size_nm": [
+   1.3,
+   0.73,
+   0.54
+  ],
+  "elements": {
+   "C": 10,
+   "N": 5,
+   "O": 13,
+   "P": 3
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 5
+ },
+ "biotin": {
+  "ccd": "BTN",
+  "name": "BIOTIN",
+  "formula": "C10 H16 N2 O3 S",
+  "heavy_atoms": 16,
+  "coordinates": "experimental, from PDB entry 1DF8",
+  "entry": "1DF8",
+  "size_nm": [
+   1.02,
+   0.41,
+   0.26
+  ],
+  "elements": {
+   "C": 10,
+   "N": 2,
+   "O": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 8
+ },
+ "malonylcoa": {
+  "ccd": "MLC",
+  "name": "MALONYL-COENZYME A",
+  "formula": "C24 H38 N7 O19 P3 S",
+  "heavy_atoms": 54,
+  "coordinates": "experimental, from PDB entry 1CML",
+  "entry": "1CML",
+  "size_nm": [
+   2.08,
+   1.09,
+   0.73
+  ],
+  "elements": {
+   "C": 24,
+   "N": 7,
+   "O": 19,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 15
+ },
+ "nadph": {
+  "ccd": "NDP",
+  "name": "NADPH DIHYDRO-NICOTINAMIDE-ADENINE-DINUCLEOTIDE PHOSPHATE",
+  "formula": "C21 H30 N7 O17 P3",
+  "heavy_atoms": 48,
+  "coordinates": "experimental, from PDB entry 1DGF",
+  "entry": "1DGF",
+  "size_nm": [
+   1.29,
+   1.0,
+   0.82
+  ],
+  "elements": {
+   "C": 21,
+   "N": 7,
+   "O": 17,
+   "P": 3
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 12
+ },
+ "butyrylcoa": {
+  "ccd": "BCO",
+  "name": "Butyryl Coenzyme A",
+  "formula": "C25 H42 N7 O17 P3 S",
+  "heavy_atoms": 53,
+  "coordinates": "experimental, from PDB entry 4XC7",
+  "entry": "4XC7",
+  "size_nm": [
+   2.85,
+   1.04,
+   0.53
+  ],
+  "elements": {
+   "C": 25,
+   "N": 7,
+   "O": 17,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 16
+ },
+ "palmitate": {
+  "ccd": "PLM",
+  "name": "PALMITIC ACID",
+  "formula": "C16 H32 O2",
+  "heavy_atoms": 18,
+  "coordinates": "experimental, from PDB entry 1LIE",
+  "entry": "1LIE",
+  "size_nm": [
+   1.44,
+   0.56,
+   0.22
+  ],
+  "elements": {
+   "C": 16,
+   "O": 2
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 15
+ },
+ "g3p": {
+  "ccd": "G3P",
+  "name": "SN-GLYCEROL-3-PHOSPHATE",
+  "formula": "C3 H9 O6 P",
+  "heavy_atoms": 10,
+  "coordinates": "experimental, from PDB entry 2TSY",
+  "entry": "2TSY",
+  "size_nm": [
+   0.72,
+   0.29,
+   0.22
+  ],
+  "elements": {
+   "C": 3,
+   "O": 6,
+   "P": 1
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 2
+ },
+ "triglyceride": {
+  "ccd": "TGL",
+  "name": "TRISTEAROYLGLYCEROL",
+  "formula": "C57 H110 O6",
+  "heavy_atoms": 63,
+  "coordinates": "experimental, from PDB entry 1V54",
+  "entry": "1V54",
+  "size_nm": [
+   1.96,
+   1.19,
+   0.93
+  ],
+  "elements": {
+   "C": 57,
+   "O": 6
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 53
+ },
+ "enzyme": {
+  "pdb": "2VZ8",
+  "what": "fatty acid synthase, Sus scrofa, the dimer; X-ray diffraction, 3.2 \u00c5",
+  "mesh": "fas",
+  "atoms": 30281,
+  "residues_seen": {
+   "A": 1962,
+   "B": 2004
+  },
+  "residues_in_chain": 2512,
+  "size_nm": [
+   20.0,
+   17.0,
+   8.5
+  ],
+  "surface_size_nm": [
+   21.0,
+   17.9,
+   9.5
+  ],
+  "triangles": 24000,
+  "condensing_part_below_modifying_part_nm": 6.6
+ }
+}

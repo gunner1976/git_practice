@@ -1,0 +1,347 @@
+{
+ "prpp": {
+  "ccd": "PRP",
+  "name": "1-O-pyrophosphono-5-O-phosphono-alpha-D-ribofuranose",
+  "formula": "C5 H13 O14 P3",
+  "heavy_atoms": 22,
+  "coordinates": "experimental, from PDB entry 1TC2",
+  "entry": "1TC2",
+  "size_nm": [
+   0.5,
+   1.17,
+   0.29
+  ],
+  "elements": {
+   "C": 5,
+   "O": 14,
+   "P": 3
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 4,
+  "turned": "as small.py lays it, stood on end with P at the bottom",
+  "principal_nm": [
+   1.17,
+   0.5,
+   0.29
+  ]
+ },
+ "r5p": {
+  "ccd": "HSX",
+  "name": "5-O-phosphono-alpha-D-ribofuranose",
+  "formula": "C5 H11 O8 P",
+  "heavy_atoms": 14,
+  "coordinates": "experimental, from PDB entry 1ZN7",
+  "entry": "1ZN7",
+  "size_nm": [
+   0.37,
+   0.74,
+   0.27
+  ],
+  "elements": {
+   "C": 5,
+   "O": 8,
+   "P": 1
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 4,
+  "turned": "laid on prpp by the best rigid fit of 11 shared atoms (root mean square distance 0.025 nm)",
+  "principal_nm": [
+   0.81,
+   0.27,
+   0.25
+  ]
+ },
+ "imp": {
+  "ccd": "IMP",
+  "name": "INOSINIC ACID",
+  "formula": "C10 H13 N4 O8 P",
+  "heavy_atoms": 23,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.59,
+   0.93,
+   0.73
+  ],
+  "elements": {
+   "C": 10,
+   "N": 4,
+   "O": 8,
+   "P": 1
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 5,
+  "turned": "base facing the viewer, N9 at the bottom with its bond to the sugar pointing down, N1 on the left",
+  "principal_nm": [
+   1.11,
+   0.6,
+   0.38
+  ]
+ },
+ "amp": {
+  "ccd": "AMP",
+  "name": "ADENOSINE MONOPHOSPHATE",
+  "formula": "C10 H14 N5 O7 P",
+  "heavy_atoms": 23,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.93,
+   0.89,
+   0.4
+  ],
+  "elements": {
+   "C": 10,
+   "N": 5,
+   "O": 7,
+   "P": 1
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 5,
+  "turned": "base facing the viewer, N9 at the bottom with its bond to the sugar pointing down, N1 on the left",
+  "principal_nm": [
+   0.95,
+   0.65,
+   0.26
+  ]
+ },
+ "gmp": {
+  "ccd": "5GP",
+  "name": "GUANOSINE-5'-MONOPHOSPHATE",
+  "formula": "C10 H14 N5 O8 P",
+  "heavy_atoms": 24,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.67,
+   1.01,
+   0.62
+  ],
+  "elements": {
+   "C": 10,
+   "N": 5,
+   "O": 8,
+   "P": 1
+  },
+  "cc_single_nm": 0.151,
+  "cc_single_n": 5,
+  "turned": "base facing the viewer, N9 at the bottom with its bond to the sugar pointing down, N1 on the left",
+  "principal_nm": [
+   1.14,
+   0.67,
+   0.39
+  ]
+ },
+ "hpa": {
+  "ccd": "HPA",
+  "name": "HYPOXANTHINE",
+  "formula": "C5 H4 N4 O",
+  "heavy_atoms": 10,
+  "coordinates": "experimental, from PDB entry 1A9T",
+  "entry": "1A9T",
+  "size_nm": [
+   0.44,
+   0.44,
+   0.0
+  ],
+  "elements": {
+   "C": 5,
+   "N": 4,
+   "O": 1
+  },
+  "cc_single_nm": 0.141,
+  "cc_single_n": 1,
+  "turned": "laid on imp by the best rigid fit of 10 shared atoms (root mean square distance 0.007 nm)",
+  "principal_nm": [
+   0.44,
+   0.39,
+   0.0
+  ]
+ },
+ "urc": {
+  "ccd": "URC",
+  "name": "URIC ACID",
+  "formula": "C5 H4 N4 O3",
+  "heavy_atoms": 12,
+  "coordinates": "experimental, from PDB entry 1L5S",
+  "entry": "1L5S",
+  "size_nm": [
+   0.67,
+   0.42,
+   0.0
+  ],
+  "elements": {
+   "C": 5,
+   "N": 4,
+   "O": 3
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 1,
+  "turned": "laid on imp by the best rigid fit of 9 shared atoms (root mean square distance 0.005 nm)",
+  "principal_nm": [
+   0.67,
+   0.4,
+   0.0
+  ]
+ },
+ "asp": {
+  "ccd": "ASP",
+  "name": "ASPARTIC ACID",
+  "formula": "C4 H7 N O4",
+  "heavy_atoms": 9,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.48,
+   0.35,
+   0.23
+  ],
+  "elements": {
+   "C": 4,
+   "N": 1,
+   "O": 4
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 3,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.48,
+   0.35,
+   0.23
+  ]
+ },
+ "cp": {
+  "ccd": "CP",
+  "name": "PHOSPHORIC ACID MONO(FORMAMIDE)ESTER",
+  "formula": "C H4 N O5 P",
+  "heavy_atoms": 8,
+  "coordinates": "experimental, from PDB entry 1C9Y",
+  "entry": "1C9Y",
+  "size_nm": [
+   0.49,
+   0.24,
+   0.24
+  ],
+  "elements": {
+   "C": 1,
+   "N": 1,
+   "O": 5,
+   "P": 1
+  },
+  "cc_single_nm": null,
+  "cc_single_n": 0,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.49,
+   0.24,
+   0.24
+  ]
+ },
+ "ump": {
+  "ccd": "U5P",
+  "name": "URIDINE-5'-MONOPHOSPHATE",
+  "formula": "C9 H13 N2 O9 P",
+  "heavy_atoms": 21,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.72,
+   0.89,
+   0.73
+  ],
+  "elements": {
+   "C": 9,
+   "N": 2,
+   "O": 9,
+   "P": 1
+  },
+  "cc_single_nm": 0.151,
+  "cc_single_n": 5,
+  "turned": "base facing the viewer, N1 at the bottom with its bond to the sugar pointing down, O2 on the left",
+  "principal_nm": [
+   1.01,
+   0.61,
+   0.29
+  ]
+ },
+ "oro": {
+  "ccd": "ORO",
+  "name": "OROTIC ACID",
+  "formula": "C5 H4 N2 O4",
+  "heavy_atoms": 11,
+  "coordinates": "experimental, from PDB entry 1D3G",
+  "entry": "1D3G",
+  "size_nm": [
+   0.57,
+   0.5,
+   0.15
+  ],
+  "elements": {
+   "C": 5,
+   "N": 2,
+   "O": 4
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 2,
+  "turned": "laid on ump by the best rigid fit of 8 shared atoms (root mean square distance 0.002 nm)",
+  "principal_nm": [
+   0.5,
+   0.45,
+   0.14
+  ]
+ },
+ "dump": {
+  "ccd": "UMP",
+  "name": "2'-DEOXYURIDINE 5'-MONOPHOSPHATE",
+  "formula": "C9 H13 N2 O8 P",
+  "heavy_atoms": 20,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.82,
+   0.76,
+   0.52
+  ],
+  "elements": {
+   "C": 9,
+   "N": 2,
+   "O": 8,
+   "P": 1
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 5,
+  "turned": "base facing the viewer, N1 at the bottom with its bond to the sugar pointing down, O2 on the left",
+  "principal_nm": [
+   0.8,
+   0.59,
+   0.31
+  ]
+ },
+ "dtmp": {
+  "ccd": "TMP",
+  "name": "THYMIDINE-5'-PHOSPHATE",
+  "formula": "C10 H15 N2 O8 P",
+  "heavy_atoms": 21,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.79,
+   0.84,
+   0.35
+  ],
+  "elements": {
+   "C": 10,
+   "N": 2,
+   "O": 8,
+   "P": 1
+  },
+  "cc_single_nm": 0.151,
+  "cc_single_n": 6,
+  "turned": "base facing the viewer, N1 at the bottom with its bond to the sugar pointing down, O2 on the left",
+  "principal_nm": [
+   0.87,
+   0.67,
+   0.28
+  ]
+ }
+}

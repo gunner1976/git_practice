@@ -1,0 +1,253 @@
+{
+ "acetylcoa": {
+  "ccd": "ACO",
+  "name": "ACETYL COENZYME *A",
+  "formula": "C23 H38 N7 O17 P3 S",
+  "heavy_atoms": 51,
+  "coordinates": "experimental, from PDB entry 4CSC",
+  "entry": "4CSC",
+  "size_nm": [
+   1.92,
+   1.04,
+   0.66
+  ],
+  "elements": {
+   "C": 23,
+   "N": 7,
+   "O": 17,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 14
+ },
+ "hmgcoa": {
+  "ccd": "HMG",
+  "name": "3-HYDROXY-3-METHYLGLUTARYL-COENZYME A",
+  "formula": "C27 H39 N7 O20 P3 S",
+  "heavy_atoms": 58,
+  "coordinates": "experimental, from PDB entry 1DQ9",
+  "entry": "1DQ9",
+  "size_nm": [
+   2.59,
+   1.04,
+   0.75
+  ],
+  "elements": {
+   "C": 27,
+   "N": 7,
+   "O": 20,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 18
+ },
+ "statin": {
+  "ccd": "SIM",
+  "name": "Simvastatin acid",
+  "formula": "C25 H40 O6",
+  "heavy_atoms": 31,
+  "coordinates": "experimental, from PDB entry 1HW9",
+  "entry": "1HW9",
+  "size_nm": [
+   1.18,
+   0.88,
+   0.52
+  ],
+  "elements": {
+   "C": 25,
+   "O": 6
+  },
+  "cc_single_nm": 0.155,
+  "cc_single_n": 23
+ },
+ "nadph": {
+  "ccd": "NDP",
+  "name": "NADPH DIHYDRO-NICOTINAMIDE-ADENINE-DINUCLEOTIDE PHOSPHATE",
+  "formula": "C21 H30 N7 O17 P3",
+  "heavy_atoms": 48,
+  "coordinates": "experimental, from PDB entry 1DGF",
+  "entry": "1DGF",
+  "size_nm": [
+   1.29,
+   1.0,
+   0.82
+  ],
+  "elements": {
+   "C": 21,
+   "N": 7,
+   "O": 17,
+   "P": 3
+  },
+  "cc_single_nm": 0.149,
+  "cc_single_n": 12
+ },
+ "mevalonate": {
+  "ccd": "MEV",
+  "name": "(R)-MEVALONATE",
+  "formula": "C6 H11 O4",
+  "heavy_atoms": 10,
+  "coordinates": "experimental, from PDB entry 1QAY",
+  "entry": "1QAY",
+  "size_nm": [
+   0.64,
+   0.37,
+   0.21
+  ],
+  "elements": {
+   "C": 6,
+   "O": 4
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 5
+ },
+ "ipp": {
+  "ccd": "IPE",
+  "name": "3-METHYLBUT-3-ENYL TRIHYDROGEN DIPHOSPHATE",
+  "formula": "C5 H12 O7 P2",
+  "heavy_atoms": 14,
+  "coordinates": "experimental, from PDB entry 1X07",
+  "entry": "1X07",
+  "size_nm": [
+   0.89,
+   0.29,
+   0.23
+  ],
+  "elements": {
+   "C": 5,
+   "O": 7,
+   "P": 2
+  },
+  "cc_single_nm": 0.147,
+  "cc_single_n": 3
+ },
+ "fpp": {
+  "ccd": "FPP",
+  "name": "FARNESYL DIPHOSPHATE",
+  "formula": "C15 H28 O7 P2",
+  "heavy_atoms": 24,
+  "coordinates": "experimental, from PDB entry 1UBX",
+  "entry": "1UBX",
+  "size_nm": [
+   1.49,
+   0.52,
+   0.43
+  ],
+  "elements": {
+   "C": 15,
+   "O": 7,
+   "P": 2
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 11
+ },
+ "squalene": {
+  "ccd": "SQL",
+  "name": "(6E,10E,14E,18E)-2,6,10,15,19,23-hexamethyltetracosa-2,6,10,14,18,22-hexaene",
+  "formula": "C30 H50",
+  "heavy_atoms": 30,
+  "coordinates": "experimental, from PDB entry 4FBZ",
+  "entry": "4FBZ",
+  "size_nm": [
+   2.9,
+   0.5,
+   0.28
+  ],
+  "elements": {
+   "C": 30
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 23
+ },
+ "lanosterol": {
+  "ccd": "LAN",
+  "name": "LANOSTEROL",
+  "formula": "C30 H50 O",
+  "heavy_atoms": 31,
+  "coordinates": "experimental, from PDB entry 1W6K",
+  "entry": "1W6K",
+  "size_nm": [
+   1.47,
+   0.62,
+   0.42
+  ],
+  "elements": {
+   "C": 30,
+   "O": 1
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 31
+ },
+ "cholesterol": {
+  "ccd": "CLR",
+  "name": "CHOLESTEROL",
+  "formula": "C27 H46 O",
+  "heavy_atoms": 28,
+  "coordinates": "experimental, from PDB entry 1LRI",
+  "entry": "1LRI",
+  "size_nm": [
+   1.74,
+   0.44,
+   0.28
+  ],
+  "elements": {
+   "C": 27,
+   "O": 1
+  },
+  "cc_single_nm": 0.155,
+  "cc_single_n": 29
+ },
+ "cholate": {
+  "ccd": "CHD",
+  "name": "CHOLIC ACID",
+  "formula": "C24 H40 O5",
+  "heavy_atoms": 29,
+  "coordinates": "experimental, from PDB entry 1HRK",
+  "entry": "1HRK",
+  "size_nm": [
+   1.39,
+   0.43,
+   0.51
+  ],
+  "elements": {
+   "C": 24,
+   "O": 5
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 27
+ },
+ "enzyme": {
+  "pdb": "1HW9",
+  "what": "catalytic portion of human HMG-CoA reductase with simvastatin; X-ray diffraction, 2.33 \u00c5",
+  "mesh": "reductase",
+  "atoms": 11750,
+  "residues_seen": {
+   "A": 408,
+   "B": 398,
+   "C": 389,
+   "D": 388
+  },
+  "residues_in_chain": 467,
+  "first_and_last_residue_seen": [
+   442,
+   860
+  ],
+  "left_out": {
+   "ADP": 5,
+   "HOH": 176,
+   "SIM": 4
+  },
+  "size_nm": [
+   11.5,
+   8.2,
+   7.3
+  ],
+  "surface_size_nm": [
+   12.3,
+   8.8,
+   8.0
+  ],
+  "triangles": 19000
+ }
+}

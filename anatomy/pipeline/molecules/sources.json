@@ -18,7 +18,7 @@
    "used_in": "dna"
   },
   "5XTH": {
-   "what": "human respiratory supercomplex I1 III2 IV1 (complexes I, III pair and IV together)",
+   "what": "human respiratory supercomplex I1 III2 IV1 (complexes I, III pair and IV together); the complex IV chains in the entry are bovine, fitted into the human map",
    "method": "cryo-EM, 3.9 A",
    "used_in": "atp"
   },
@@ -73,9 +73,24 @@
    "used_in": "filaments"
   },
   "7JH7": {
-   "what": "cardiac myosin heads bound to cardiac actin with tropomyosin (rigor)",
+   "what": "pig cardiac myosin heads bound to pig cardiac actin with tropomyosin (rigor)",
    "method": "cryo-EM, 3.8 A",
    "used_in": "filaments"
+  },
+  "3L2L": {
+   "what": "pig pancreatic alpha-amylase with a branched six-glucose limit dextrin of glycogen (chain C used)",
+   "method": "X-ray, 2.11 A",
+   "used_in": "glycogen"
+  },
+  "2VZ8": {
+   "what": "mammalian (pig) fatty acid synthase, the dimer; acyl carrier protein and thioesterase not in the model",
+   "method": "X-ray, 3.22 A",
+   "used_in": "lipogenesis"
+  },
+  "1HW9": {
+   "what": "catalytic part of human HMG-CoA reductase with simvastatin, four chains",
+   "method": "X-ray, 2.33 A",
+   "used_in": "cholesterol"
   }
  }
 }
