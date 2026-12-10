@@ -176,6 +176,31 @@
    "what": "yeast phenylalanine tRNA (Shi and Moore 2000, RNA 6:1091)",
    "method": "X-ray, 1.93 A",
    "used_in": "ribosome"
+  },
+  "1HZH": {
+   "what": "whole human IgG1 antibody b12, with its Fc sugars (Saphire et al. 2001, Science 293:1155)",
+   "method": "X-ray, 2.7 A",
+   "used_in": "immunemol"
+  },
+  "2NY7": {
+   "what": "core of HIV-1 gp120 held by the Fab of antibody b12 (gp120 chain used; Zhou et al. 2007, Nature 445:732)",
+   "method": "X-ray, 2.3 A",
+   "used_in": "immunemol"
+  },
+  "8ES8": {
+   "what": "human T cell receptor with its CD3 chains on HLA-A2, beta-2 microglobulin and a MAGE-A4 peptide (Saotome et al. 2023, Nat Commun 14:2401)",
+   "method": "cryo-EM, 2.65 A",
+   "used_in": "immunemol"
+  },
+  "1AKJ": {
+   "what": "human CD8 alpha-alpha on HLA-A2 with beta-2 microglobulin and an HIV peptide (Gao et al. 1997, Nature 387:630)",
+   "method": "X-ray, 2.65 A",
+   "used_in": "immunemol"
+  },
+  "3T0E": {
+   "what": "human T cell receptor, HLA-DR4 with a myelin basic protein peptide, and CD4 (Yin, Wang and Mariuzza 2012, PNAS 109:5405)",
+   "method": "X-ray, 4.0 A",
+   "used_in": "immunemol"
   }
  }
 }

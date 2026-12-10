@@ -30,16 +30,21 @@ Three frames, all rigid motions (nothing is reshaped):
     one of 8ES8, and 3T0E by fitting the constant domains of its receptor on those of 8ES8: each then stands as if it
     were held by the membrane-bound receptor. Each of the three is then centred on its own middle and turned about y
     (a choice: see `upright`), so that the scene can set them side by side;
-  * the presenting membrane has no anchor in any of these entries (their MHC chains stop 8 to 10 residues short of the
-    membrane); what is measured here is how high their last residues stand.
+  * the presenting cell's membrane has no anchor in any of these entries (their MHC chains stop 9 or 10 residues short
+    of the membrane); what is measured here is how high their last residues stand.
 If a second directory is given, the membrane found for 8ES8 and 7PHR is compared with the Orientations of Proteins in
 Membranes database (opm.phar.lsa.umich.edu; <id>.pdb): a check only, nothing is taken from it.
+The groove of an MHC protein is measured on the helices usually taken for it (class I heavy chain 50-86 and 140-176;
+class II alpha 46-78, beta 54-64 and 67-91): its long axis is the line that best fits their alpha carbons, and the docking
+angle of a receptor is the angle between that line and the line from the disulfide bridge of V-alpha to that of V-beta.
+Checked on 8ES8 (45.0 degrees; its authors give 45) and on 1AO7 (33.5). Touching means atoms within 0.4 nm; hidden
+surface is by Shrake and Rupley's method with a 0.14 nm probe (for 7PHR 21.3 nm2, where its authors give 21.5).
 Water, ions, detergent and crystallization chemicals are left out; sugar chains are kept. Lengths are nanometres.
 """
 import difflib, json, os, sys
 import numpy as np
 from scipy.spatial import cKDTree
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'scans', 'liver'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'scans', 'liver')); sys.dont_write_bytecode = True
 import lowmem                                             # noqa: E402  (one thread, and no more than 3 GB)
 from common import read_cif, surface, balls, save         # noqa: E402
 
@@ -332,7 +337,8 @@ unpaired = [f"{a['chain'][sg[i]]}:{a['seq'][sg[i]]}" for i in range(len(sg)) if 
 near = cKDTree(P[pr]).query(P[sug & (a['res'] == 'NAG') & (a['name'] == 'C1')]); asn = [f"{a['chain'][i]}:{a['res'][i]}{a['seq'][i]} in {letters(a, a['chain'][i])[0][a['idx'][i] - 4:a['idx'][i] + 5]}" for i, d in zip(np.where(pr)[0][near[1]], near[0]) if d < 0.3]
 open_pair = r2(np.linalg.norm(P[sg[[k for k in range(len(sg)) if a['chain'][sg[k]] == 'H' and not any(k in br for br in bridges)][0]]] - P[sg[[k for k in range(len(sg)) if a['chain'][sg[k]] == 'K' and not any(k in br for br in bridges)][0]]]))
 fabsize = {k: size(turned(P[fab[k]])(P[fab[k]])) for k in arms}; fcsize = size(turned(P[fc | sug])(P[fc | sug]))
-domains = lambda c: int(round((chains(a, c) & (a['name'] == 'CA')).sum() / 110))
+ch2 = {c: chains(a, c) & (a['idx'] > a['idx'][hinge[c]].max()) & (a['idx'] <= a['idx'][hinge[c]].max() + 110) for c in ('H', 'K')}                    # the second constant domain: the 110 residues after the hinge
+c1, c2 = P[ch2['H']].mean(0), P[ch2['K']].mean(0); between = ((P[sug] - c1) @ (c2 - c1)) / ((c2 - c1) @ (c2 - c1))
 gt = touching(b, gp & prot(b), chains(b, 'H', 'L')); ht = touching(b, chains(b, 'H'), gp & prot(b)); lt = touching(b, chains(b, 'L'), gp & prot(b)); bg, bh = buried(b, gp & prot(b), chains(b, 'H', 'L'))
 loops2 = {name: len(residues(b, ht & spell(b, 'H', s))) if name[0] == 'H' else len(residues(b, lt & spell(b, 'L', s))) for name, s in CDR.items()}
 note('igg', {'size_long_wide_deep': size(P[pr | sug]), 'size_protein_only': size(P[pr]), 'x': [r1(P[pr | sug][:, 0].min()), r1(P[pr | sug][:, 0].max())], 'y': [r1(P[pr | sug][:, 1].min()), r1(P[pr | sug][:, 1].max())],
@@ -346,7 +352,7 @@ note('igg', {'size_long_wide_deep': size(P[pr | sug]), 'size_protein_only': size
              'disulfide_bridges': {k2: sum(1 for i, j in bridges if kind(i, j) == k2) for k2 in ('within one chain', 'heavy to light', 'heavy to heavy')}, 'disulfide_bridges_all': len(bridges), 'cysteines': int(len(sg)), 'cysteines_not_in_a_bridge_in_the_crystal': unpaired, 'their_sulfur_atoms_apart_nm': open_pair,
              'heavy_to_heavy_bridges_at': [f"{a['seq'][sg[i]]}" for i, j in bridges if kind(i, j) == 'heavy to heavy'],
              'sugar_residues': {c: {r: int(((a['chain'] == c) & (a['res'] == r) & (a['name'] == 'C1')).sum()) for r in SUGAR if ((a['chain'] == c) & (a['res'] == r)).any()} for c in sorted(set(a['chain'][sug]))}, 'sugar_atoms': int(sug.sum()), 'sugar_hangs_on': asn,
-             'sugar_between_the_two_CH2_domains': 'yes' if abs(P[sug][:, 0].mean() - P[fc][:, 0].mean()) < 1.5 else 'no'})
+             'share_of_sugar_atoms_between_the_middles_of_the_two_second_constant_domains': r2(((between > 0) & (between < 1)).mean()), 'those_two_domains_middles_apart_nm': r1(np.linalg.norm(c2 - c1))})
 note('antigen', {'entry': '2NY7', 'x': [r1(G[gp][:, 0].min()), r1(G[gp][:, 0].max())], 'y': [r1(G[gp][:, 1].min()), r1(G[gp][:, 1].max())], 'z': [r1(G[gp][:, 2].min()), r1(G[gp][:, 2].max())], 'set_on_arm': f'{h}+{l}', 'fit_rms_nm': r2(T['rms']), 'alpha_carbons_fitted': T['n'], 'fit_on_the_other_arm_rms_nm': r2(tries['2' if arm == '1' else '1']['rms']),
                  'atoms_within_0.25nm_of_the_antibody_after_the_fit': T['clash'], 'atoms_within_0.25nm_on_the_other_arm': tries['2' if arm == '1' else '1']['clash'], 'nearest_atom_of_the_rest_of_the_antibody_nm': r2(T['nearest_other']),
                  'size': size(turned(G[gp])(G[gp])), 'residues_with_coordinates': int((chains(b, 'G') & (b['name'] == 'CA')).sum()), 'sugar_residues': int((np.isin(b['res'], SUGAR) & (b['name'] == 'C1')).sum()),
@@ -444,9 +450,9 @@ print('checks', json.dumps(checks))
 meas['labels'] = lab
 
 ENTRIES = {
- '1HZH': {'what': 'whole human antibody IgG1 b12 (kappa light chains), which neutralises HIV-1: heavy chains H and K, light chains L and M, and the sugar chain on Asn297 of each heavy chain (entities 3 and 4)', 'species': 'Homo sapiens (all four chains; the antibody genes came from a phage library made from the bone marrow of a person with HIV; made in hamster (CHO) cells)', 'method': 'X-ray, 2.7 A',
+ '1HZH': {'what': 'whole human antibody IgG1 b12 (kappa light chains), which neutralises HIV-1: heavy chains H and K, light chains L and M, and the sugar chain on Asn297 of each heavy chain (entities 3 and 4)', 'species': 'Homo sapiens (all four chains, by the record; made in hamster (CHO) cells)', 'method': 'X-ray, 2.7 A',
           'citation': 'Saphire EO, Parren PWHI, Pantophlet R, et al. (2001) Crystal structure of a neutralizing human IgG against HIV-1: a template for vaccine design. Science 293:1155. doi:10.1126/science.1061692', 'left_out': 'nothing; residues without coordinates (see measured_nm.igg) are missing from the surfaces', 'drawn': True},
- '2NY7': {'what': 'core of the envelope protein gp120 of HIV-1 (chain G; strain HXBc2, its variable loops V1/V2 and V3 and both ends cut off, nine residues changed to pin it in the shape that binds CD4, with 13 sugar residues) held by the arm (Fab) of antibody b12 (H, L)', 'species': 'Human immunodeficiency virus 1 (gp120, made in human cells); Homo sapiens (Fab b12, made in hamster cells)', 'method': 'X-ray, 2.3 A',
+ '2NY7': {'what': 'core of the envelope protein gp120 of HIV-1 (chain G; the record calls it CORE and lists nine residues changed: M95W, W96C, I109C, T257S, V275C, S334A, S375W, Q428C, A433M; the chain has no residues 121-203 and 300-328, the variable loops V1/V2 and V3, and none with coordinates at 402-409; 13 sugar residues; the paper says it was stabilised in the shape that binds CD4) held by the arm (Fab) of antibody b12 (H, L)', 'species': 'Human immunodeficiency virus 1 (gp120, made in human cells); Homo sapiens (Fab b12, made in hamster cells)', 'method': 'X-ray, 2.3 A',
           'citation': 'Zhou T, Xu L, Dey B, et al. (2007) Structural definition of a conserved neutralization epitope on HIV-1 gp120. Nature 445:732. doi:10.1038/nature05580', 'left_out': 'its Fab (chains H, L: used only to set gp120 on the arm of 1HZH)', 'drawn': True},
  '8ES8': {'what': 'T cell receptor PN45545 (alpha A, beta B) with CD3 delta (D), epsilon (E, F), gamma (G) and zeta (Y, Z), whole chains, holding HLA-A*02:01 (N), beta-2 microglobulin (M) and the peptide GVYDGREHTV, residues 230-239 of MAGE-A4 (P)', 'species': 'Homo sapiens (every chain; the receptor was raised in mice that carry human T cell receptor genes, immunised with the peptide; receptor and CD3 made in human HEK293 cells, HLA-A2 and beta-2 microglobulin in E. coli)', 'method': 'cryo-EM, 2.65 A, in the detergent glyco-diosgenin',
           'citation': 'Saotome K, Dudgeon D, Colotti K, et al. (2023) Structural analysis of cancer-relevant TCR-CD3 and peptide-MHC complexes by cryoEM. Nat Commun 14:2401. doi:10.1038/s41467-023-37532-7', 'left_out': 'one cholesterol hemisuccinate (from the detergent mixture)', 'drawn': True},
@@ -470,5 +476,9 @@ json.dump({'licence': 'CC0 1.0: "Data files contained in the PDB archive are ava
            'verified': 'entry records https://data.rcsb.org/rest/v1/core/entry/<ID> (title, method, resolution, citation) and the species, host and mutations of every chain at https://data.rcsb.org/rest/v1/core/polymer_entity/<ID>/<n>, read 2026-12-10',
            'surface': 'a Gaussian of width 0.18 nm on every atom but hydrogen, cut where the density of one lone atom would have fallen to 0.45 of its peak, on a grid of 0.10 or 0.14 nm, then thinned to the number of triangles listed (common.py)',
            'frames': 'see the top of immunemol.py: every structure is moved as a rigid body, none is reshaped', 'entries': ENTRIES, 'meshes': DONE, 'triangles': {k: int(len(v[1])) for k, v in out.items()}, 'triangles_in_all': int(sum(len(v[1]) for v in out.values())),
+           'not_in_the_structures': {'what': 'residues outside the cell that follow the last residue with coordinates, before the membrane-spanning stretch, by the topology in UniProt (https://rest.uniprot.org/uniprotkb/<ID>.txt, read 2026-12-10); numbers are of the mature chain',
+                                     'HLA-A heavy chain (P04439)': 'seen to 275; outside the cell to 284: 9 missing', 'HLA-DR alpha (P01903)': 'seen to 181; outside to 191: 10 missing', 'HLA-DRB1 beta (P01911)': 'seen to 189 (218 in the numbering of 3T0E); outside to 198: 9 missing',
+                                     'CD8 alpha (P01732)': 'seen to 114; outside to 161: 47 missing (the stalk)', 'CD4 (P01730)': 'seen to 365; outside to 371: 6 missing',
+                                     'tails in the cytosol': 'T cell receptor alpha 2 residues, beta 6 (P01848, P01850); ITAM motifs: CD3 zeta 3, epsilon 1, delta 1, gamma 1 (P20963, P07766, P04234, P09693), so 10 on the six CD3 chains'},
            'measured_nm': meas, 'checks_on_entries_not_drawn': checks, 'peak_memory_MB': round(lowmem.peak_mb())}, open(os.path.join(HERE, 'immunemol.json'), 'w'), indent=1)
 print('peak memory MB', round(lowmem.peak_mb()))

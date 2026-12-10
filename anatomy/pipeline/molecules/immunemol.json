@@ -7,14 +7,14 @@
  "entries": {
   "1HZH": {
    "what": "whole human antibody IgG1 b12 (kappa light chains), which neutralises HIV-1: heavy chains H and K, light chains L and M, and the sugar chain on Asn297 of each heavy chain (entities 3 and 4)",
-   "species": "Homo sapiens (all four chains; the antibody genes came from a phage library made from the bone marrow of a person with HIV; made in hamster (CHO) cells)",
+   "species": "Homo sapiens (all four chains, by the record; made in hamster (CHO) cells)",
    "method": "X-ray, 2.7 A",
    "citation": "Saphire EO, Parren PWHI, Pantophlet R, et al. (2001) Crystal structure of a neutralizing human IgG against HIV-1: a template for vaccine design. Science 293:1155. doi:10.1126/science.1061692",
    "left_out": "nothing; residues without coordinates (see measured_nm.igg) are missing from the surfaces",
    "drawn": true
   },
   "2NY7": {
-   "what": "core of the envelope protein gp120 of HIV-1 (chain G; strain HXBc2, its variable loops V1/V2 and V3 and both ends cut off, nine residues changed to pin it in the shape that binds CD4, with 13 sugar residues) held by the arm (Fab) of antibody b12 (H, L)",
+   "what": "core of the envelope protein gp120 of HIV-1 (chain G; the record calls it CORE and lists nine residues changed: M95W, W96C, I109C, T257S, V275C, S334A, S375W, Q428C, A433M; the chain has no residues 121-203 and 300-328, the variable loops V1/V2 and V3, and none with coordinates at 402-409; 13 sugar residues; the paper says it was stabilised in the shape that binds CD4) held by the arm (Fab) of antibody b12 (H, L)",
    "species": "Human immunodeficiency virus 1 (gp120, made in human cells); Homo sapiens (Fab b12, made in hamster cells)",
    "method": "X-ray, 2.3 A",
    "citation": "Zhou T, Xu L, Dey B, et al. (2007) Structural definition of a conserved neutralization epitope on HIV-1 gp120. Nature 445:732. doi:10.1038/nature05580",
@@ -112,6 +112,15 @@
   "cd4_peptide": 7920
  },
  "triangles_in_all": 116520,
+ "not_in_the_structures": {
+  "what": "residues outside the cell that follow the last residue with coordinates, before the membrane-spanning stretch, by the topology in UniProt (https://rest.uniprot.org/uniprotkb/<ID>.txt, read 2026-12-10); numbers are of the mature chain",
+  "HLA-A heavy chain (P04439)": "seen to 275; outside the cell to 284: 9 missing",
+  "HLA-DR alpha (P01903)": "seen to 181; outside to 191: 10 missing",
+  "HLA-DRB1 beta (P01911)": "seen to 189 (218 in the numbering of 3T0E); outside to 198: 9 missing",
+  "CD8 alpha (P01732)": "seen to 114; outside to 161: 47 missing (the stalk)",
+  "CD4 (P01730)": "seen to 365; outside to 371: 6 missing",
+  "tails in the cytosol": "T cell receptor alpha 2 residues, beta 6 (P01848, P01850); ITAM motifs: CD3 zeta 3, epsilon 1, delta 1, gamma 1 (P20963, P07766, P04234, P09693), so 10 on the six CD3 chains"
+ },
  "measured_nm": {
   "igg": {
    "size_long_wide_deep": [
@@ -234,7 +243,8 @@
     "H:ASN314 in EEQYNSTYR",
     "K:ASN314 in EEQYNSTYR"
    ],
-   "sugar_between_the_two_CH2_domains": "yes"
+   "share_of_sugar_atoms_between_the_middles_of_the_two_second_constant_domains": 0.98,
+   "those_two_domains_middles_apart_nm": 3.6
   },
   "antigen": {
    "entry": "2NY7",
@@ -1082,5 +1092,5 @@
    "walls_long_nm": 4.6
   }
  },
- "peak_memory_MB": 141
+ "peak_memory_MB": 142
 }
