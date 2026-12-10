@@ -1,0 +1,379 @@
+{
+ "glucose": {
+  "ccd": "GLC",
+  "name": "alpha-D-glucopyranose",
+  "formula": "C6 H12 O6",
+  "heavy_atoms": 12,
+  "coordinates": "experimental, from PDB entry 1ANF",
+  "entry": "1ANF",
+  "size_nm": [
+   0.63,
+   0.44,
+   0.14
+  ],
+  "elements": {
+   "C": 6,
+   "O": 6
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 5,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.63,
+   0.44,
+   0.14
+  ]
+ },
+ "fbp": {
+  "ccd": "FBP",
+  "name": "1,6-di-O-phosphono-beta-D-fructofuranose",
+  "formula": "C6 H14 O12 P2",
+  "heavy_atoms": 20,
+  "coordinates": "experimental, from PDB entry 1A5Z",
+  "entry": "1A5Z",
+  "size_nm": [
+   1.01,
+   0.63,
+   0.3
+  ],
+  "elements": {
+   "C": 6,
+   "O": 12,
+   "P": 2
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 5,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   1.01,
+   0.63,
+   0.3
+  ]
+ },
+ "g3p": {
+  "ccd": "G3H",
+  "name": "GLYCERALDEHYDE-3-PHOSPHATE",
+  "formula": "C3 H7 O6 P",
+  "heavy_atoms": 10,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.59,
+   0.35,
+   0.22
+  ],
+  "elements": {
+   "C": 3,
+   "O": 6,
+   "P": 1
+  },
+  "cc_single_nm": 0.156,
+  "cc_single_n": 2,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.59,
+   0.35,
+   0.22
+  ]
+ },
+ "pyr": {
+  "ccd": "PYR",
+  "name": "PYRUVIC ACID",
+  "formula": "C3 H4 O3",
+  "heavy_atoms": 6,
+  "coordinates": "experimental, from PDB entry 1AQ2",
+  "entry": "1AQ2",
+  "size_nm": [
+   0.28,
+   0.21,
+   0.14
+  ],
+  "elements": {
+   "C": 3,
+   "O": 3
+  },
+  "cc_single_nm": 0.144,
+  "cc_single_n": 2,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.28,
+   0.21,
+   0.14
+  ]
+ },
+ "acetyl": {
+  "ccd": "ACO",
+  "name": "ACETYL COENZYME *A",
+  "formula": "C23 H38 N7 O17 P3 S",
+  "heavy_atoms": 51,
+  "coordinates": "experimental, from PDB entry 4CSC",
+  "entry": "4CSC",
+  "size_nm": [
+   1.04,
+   1.92,
+   0.66
+  ],
+  "elements": {
+   "C": 23,
+   "N": 7,
+   "O": 17,
+   "P": 3,
+   "S": 1
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 14,
+  "turned": "as small.py lays it, stood on end with CH3 (the acetyl group) at the bottom",
+  "principal_nm": [
+   1.92,
+   1.04,
+   0.66
+  ],
+  "sulphur": "its ball is in the mesh acetyl__N"
+ },
+ "oaa": {
+  "ccd": "OAA",
+  "name": "OXALOACETATE ION",
+  "formula": "C4 H3 O5",
+  "heavy_atoms": 9,
+  "coordinates": "experimental, from PDB entry 1CSH",
+  "entry": "1CSH",
+  "size_nm": [
+   0.56,
+   0.34,
+   0.22
+  ],
+  "elements": {
+   "C": 4,
+   "O": 5
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 3,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.56,
+   0.34,
+   0.22
+  ]
+ },
+ "cit": {
+  "ccd": "CIT",
+  "name": "CITRIC ACID",
+  "formula": "C6 H8 O7",
+  "heavy_atoms": 13,
+  "coordinates": "experimental, from PDB entry 1CZ9",
+  "entry": "1CZ9",
+  "size_nm": [
+   0.58,
+   0.49,
+   0.31
+  ],
+  "elements": {
+   "C": 6,
+   "O": 7
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 5,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.58,
+   0.49,
+   0.31
+  ]
+ },
+ "akg": {
+  "ccd": "AKG",
+  "name": "2-OXOGLUTARIC ACID",
+  "formula": "C5 H6 O5",
+  "heavy_atoms": 10,
+  "coordinates": "experimental, from PDB entry 1DS1",
+  "entry": "1DS1",
+  "size_nm": [
+   0.67,
+   0.34,
+   0.19
+  ],
+  "elements": {
+   "C": 5,
+   "O": 5
+  },
+  "cc_single_nm": 0.151,
+  "cc_single_n": 4,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.67,
+   0.34,
+   0.19
+  ]
+ },
+ "suc": {
+  "ccd": "SIN",
+  "name": "SUCCINIC ACID",
+  "formula": "C4 H6 O4",
+  "heavy_atoms": 8,
+  "coordinates": "experimental, from PDB entry 3BIF",
+  "entry": "3BIF",
+  "size_nm": [
+   0.57,
+   0.23,
+   0.06
+  ],
+  "elements": {
+   "C": 4,
+   "O": 4
+  },
+  "cc_single_nm": 0.154,
+  "cc_single_n": 3,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.57,
+   0.23,
+   0.06
+  ]
+ },
+ "mal": {
+  "ccd": "LMR",
+  "name": "(2S)-2-hydroxybutanedioic acid",
+  "formula": "C4 H6 O5",
+  "heavy_atoms": 9,
+  "coordinates": "experimental, from PDB entry 1CSC",
+  "entry": "1CSC",
+  "size_nm": [
+   0.55,
+   0.35,
+   0.22
+  ],
+  "elements": {
+   "C": 4,
+   "O": 5
+  },
+  "cc_single_nm": 0.15,
+  "cc_single_n": 3,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.55,
+   0.35,
+   0.22
+  ]
+ },
+ "co2": {
+  "ccd": "CO2",
+  "name": "CARBON DIOXIDE, residue 301 of chain A of PDB entry 3D92",
+  "formula": "C O2",
+  "heavy_atoms": 3,
+  "coordinates": "experimental, from PDB entry 3D92 (not through the dictionary)",
+  "entry": "3D92",
+  "size_nm": [
+   0.24,
+   0.0,
+   0.0
+  ],
+  "elements": {
+   "C": 1,
+   "O": 2
+  },
+  "cc_single_nm": null,
+  "cc_single_n": 0,
+  "carbon_oxygen_nm": [
+   0.122,
+   0.122
+  ],
+  "angle_at_carbon_deg": 180.0,
+  "turned": "centred, its length along x",
+  "dictionary_record_not_used": {
+   "carbon_oxygen_nm_1": 0.124,
+   "carbon_oxygen_nm_2": 0.125,
+   "angle_at_carbon_deg": 121.1,
+   "entry": "1KRC"
+  }
+ },
+ "nadh": {
+  "ccd": "NAI + FDA",
+  "name": "NADH above, FADH2 below: two molecules in one set of meshes",
+  "formula": "C21 H29 N7 O14 P2 + C27 H35 N9 O15 P2",
+  "heavy_atoms": 97,
+  "coordinates": "experimental, from PDB entry 1EK6; experimental, from PDB entry 1FNC",
+  "entry": "1EK6 + 1FNC",
+  "size_nm": [
+   1.87,
+   2.03,
+   1.17
+  ],
+  "gap_nm": 0.3,
+  "molecules": {
+   "nadh": {
+    "ccd": "NAI",
+    "name": "1,4-DIHYDRONICOTINAMIDE ADENINE DINUCLEOTIDE",
+    "formula": "C21 H29 N7 O14 P2",
+    "heavy_atoms": 44,
+    "coordinates": "experimental, from PDB entry 1EK6",
+    "entry": "1EK6",
+    "size_nm": [
+     1.73,
+     0.81,
+     0.55
+    ],
+    "elements": {
+     "C": 21,
+     "N": 7,
+     "O": 14,
+     "P": 2
+    },
+    "cc_single_nm": 0.15,
+    "cc_single_n": 12,
+    "ring_out_of_plane_nm": 0.016,
+    "turned": "the nicotinamide ring facing the viewer, C4N on the left and N6A toward the top",
+    "principal_nm": [
+     1.72,
+     0.81,
+     0.38
+    ],
+    "moved_nm": [
+     0.0,
+     0.613,
+     0.0
+    ]
+   },
+   "fadh2": {
+    "ccd": "FDA",
+    "name": "DIHYDROFLAVINE-ADENINE DINUCLEOTIDE",
+    "formula": "C27 H35 N9 O15 P2",
+    "heavy_atoms": 53,
+    "coordinates": "experimental, from PDB entry 1FNC",
+    "entry": "1FNC",
+    "size_nm": [
+     1.87,
+     0.93,
+     1.17
+    ],
+    "elements": {
+     "C": 27,
+     "N": 9,
+     "O": 15,
+     "P": 2
+    },
+    "cc_single_nm": 0.149,
+    "cc_single_n": 15,
+    "ring_out_of_plane_nm": 0.009,
+    "turned": "the three rings of the flavin facing the viewer, N5 on the left and N6A toward the top",
+    "principal_nm": [
+     1.92,
+     1.03,
+     0.93
+    ],
+    "moved_nm": [
+     0.0,
+     -0.554,
+     0.0
+    ]
+   }
+  },
+  "elements": {
+   "C": 48,
+   "N": 16,
+   "O": 29,
+   "P": 4
+  },
+  "cc_single_n": 27,
+  "cc_single_nm": 0.149
+ }
+}
