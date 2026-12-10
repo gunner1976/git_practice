@@ -1,0 +1,118 @@
+{
+ "about": "The data set behind web/public/assets/micro-tubules.glb (scene 'tubules', web/src/micro/tubules.ts): where it comes from, its licence as stated on its own record, what was done to it, and what is doubtful. build.py's docstring says the same in prose; measurements.json holds every number.",
+ "read_on": "2026-12-10",
+ "data_set": {
+  "scene": "tubules",
+  "file": "micro-tubules.glb",
+  "unit": "micrometres; origin at the centre of a block of 1292.8 um; scene X = data y, Y = -data z, Z = -data x (a rotation, no mirroring). The packed tubules and the tissue between them are shown only in the half with Z < 0; the three followed tubules and the vessels are whole",
+  "name": "Zoom (VOI-01) at 2.02um of the testis of donor LADAF-2021-17, scanned at ESRF on beamline BM18. (data set 2.02um_VOI-01, sample LADAF-2021-17_testis-1, of the Human Organ Atlas)",
+  "collection": "Human Organ Atlas (HiP-CT, European Synchrotron Radiation Facility and University College London)",
+  "doi": "10.15151/ESRF-DC-2222688418",
+  "version": "1",
+  "published": "2025 (DataCite: issued 2025, registered 2025-07-21)",
+  "urls": {
+   "atlas": "https://human-organ-atlas.esrf.fr",
+   "doi": "https://doi.org/10.15151/ESRF-DC-2222688418 (resolves to https://doi.esrf.fr/10.15151/ESRF-DC-2222688418; the record also names https://human-organ-atlas.esrf.eu/datasets/2222687635)",
+   "doi_record_that_was_read": "https://api.datacite.org/dois/10.15151/ESRF-DC-2222688418",
+   "bucket": "gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2021-17/testis-1/2.02um_VOI-01_bm18/",
+   "blocks_over_https": "https://storage.googleapis.com/ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2021-17/testis-1/2.02um_VOI-01_bm18/s1/<i>/<j>/<k>",
+   "site_bundle_that_holds_the_help_page_and_the_records": "https://human-organ-atlas.esrf.fr/assets/index-Djppyrvt.js (the name changes with each release of the site; fetch.sh reads it from the home page)"
+  },
+  "licence": {
+   "name": "CC BY 4.0",
+   "on_the_data_sets_own_record": "The DataCite record of this DOI has rightsList: \"Creative Commons Attribution 4.0 International\", rightsUri https://creativecommons.org/licenses/by/4.0/legalcode, rightsIdentifier \"cc-by-4.0\" (SPDX). (Unlike the 2021 lung record used for the scene 'lungblock', whose rights field was empty.)",
+   "sentence": "The data are made available under the Creative Commons Attribution CC BY 4.0 license. This means the datasets are accessible by all for re-use as long as the DOI is cited when the data is used.",
+   "stated_at": "the atlas's help page, https://human-organ-atlas.esrf.fr/help, under \"Under what license is data made available?\" (read in the site's own JavaScript bundle, which holds the page's text)",
+   "second_sentence": "These datasets are made freely available under the CC-BY-4.0 license. When using any Human Organ Atlas dataset in publications, you agree to cite the dataset DOI for every individual dataset used. We also ask you to cite the HOA paper.",
+   "second_stated_at": "the download dialog of the same site (same bundle); the licence name links to https://creativecommons.org/licenses/by/4.0/ and \"HOA paper\" to https://doi.org/10.1126/sciadv.adz2240"
+  },
+  "citation_asked_for": "Help page, \"How should I cite Human Organ Atlas data?\": \"Every dataset you use must be cited with its DOI as a full bibliographic reference in your paper's reference list.\" Its example cites Walsh et al. 2021 for the method and the data set's DOI for the data; \"We also encourage you to cite\" the Human Organ Atlas paper.",
+  "citations": [
+   "Human Organ Atlas Collaboration, Bellier, A., Bay, B., Walsh, C., Jonigk, D., Stansby, D., Boller, E., Gaisne, G., Dejea I Velardo, H., Purzycka, J., Brunet, J., Ackermann, M., Palombi, O., Tafforeau, P., Lee, P., Chaffanjon, P., Shipley, R., Walker-Samuel, S., Urban, T., Wagner, W. (2025). Zoom (VOI-01) at 2.02um of the testis of donor LADAF-2021-17, scanned at ESRF on beamline BM18. (Version 1) [Data set]. European Synchrotron Radiation Facility. https://doi.org/10.15151/ESRF-DC-2222688418",
+   "Walsh et al. (2021). Imaging intact human organs with local resolution of cellular structures using hierarchical phase-contrast tomography. Nature Methods 18:1532. https://doi.org/10.1038/s41592-021-01317-x",
+   "Walsh, Brunet, Stansby et al. (2026). The Human Organ Atlas. Science Advances 12(11). https://doi.org/10.1126/sciadv.adz2240 (title, journal and first authors from Crossref; the paper itself was not read)"
+  ],
+  "species": "Homo sapiens",
+  "tissue": "testis (record: organ name \"testis\", organ description \"1\"; the same donor's other testis is sample testis-2). The scan is a column 8.7 mm across and 38 mm long that passes through the whole testis from capsule to capsule; the cube used lies deep in the parenchyma.",
+  "donor": {
+   "id": "LADAF-2021-17",
+   "age_years": 63,
+   "sex": "male",
+   "height_cm": 178,
+   "weight_kg": 60,
+   "programme": "body donor programme of the Laboratoire d'Anatomie des Alpes Francaises (LADAF), as for the donor's other organs in the atlas",
+   "medical_information_in_the_record": "Died from pancreatic cancer | Stomach hypertrophy noticed during autopsy, stomach liquid into the lungs",
+   "healthy_or_diseased": "The record lists no disease of the testis and nothing on fertility. At 63 and in a man who died of cancer, reduced sperm production is possible; the scan cannot show it either way."
+  },
+  "preparation": "NOT RECORDED for this scan: its record has only \"scan temperature: room temperature\". The records of the same donor's brain, heart, kidney and spleen say \"formalin fixed, progressive transfer to ethanol 70%. Vacuum degassing at each transfer to new ethanol bath, mounted with agar crushed gel at 70% ethanol\", which is the method of Walsh et al. 2021 (bodies embalmed with formalin, organs post-fixed in 4 % formaldehyde, dehydrated through 50, 60, 70 % ethanol, degassed, mounted in agar gel in 70 % ethanol). That the testis was prepared the same way is an assumption. Shrinkage from fixing and ethanol is not recorded.",
+  "method": "hierarchical phase-contrast tomography (HiP-CT), ESRF beamline BM18, 77 keV, 8000 projections over 360 degrees, half-acquisition, LuAG:Ce 100 um scintillator, sample to detector 2 m; investigation MD-1389",
+  "voxel_size": "2.02 um isotropic (attributes.json of the N5: \"resolution\":[2.02,2.02,2.02], \"units\":[\"um\",\"um\",\"um\"]; the record gives the pixel size as 2.015). Level s1, which is what was read, has voxels of 4.04 um.",
+  "resolution_really_reached": "Not published for this scan. Walsh et al. 2021 measured, by Fourier shell correlation in a lung on beamline BM05, 10.4 +/- 0.17 um for voxels of 2.5 um. The surfaces here are made on a grid of 8.08 um, so nothing finer than about 15 um is in the file in any case.",
+  "volume": "4324 x 4324 x 18872 voxels, uint16, N5 with blosc/zstd blocks of 128 voxels, 5 pyramid levels",
+  "labels": "None. The scan is a grey-level volume; tubules, the tissue between them and vessels are all found by the rules in what_was_done.",
+  "fetched": "one cube of 448 voxels of level s1 (4.04 um; 1.81 mm; 5.93 cubic mm): voxels x 760..1208, y 760..1208, z 3776..4224 of that level = 100 blocks, 334 MB. To choose it, the whole 1/16 level (87 MB), two sections and two strips of the 1/4 level, a few full-resolution patches and one other s1 cube (under the capsule) were also looked at.",
+  "choice_of_the_cube": "By eye. In the middle of the testis the tubules are filled with coarse bright grains and dark gaps and are set apart by smooth tissue, so one threshold of the grain's contrast finds them. Under the capsule (first cube tried: s1 voxels x 616..1064, y 856..1304, z 1000..1448) the tubules look emptier, their thin bright walls are what the eye sees, and no rule tried there (contrast, dark fraction, a sheet filter for the walls with distance cores or superpixels) gave outlines worth trusting; that cube was dropped, and with it the tunica albuginea.",
+  "what_separates": {
+   "tubule_against_tissue_between": "Yes, by texture, not by grey level: lightly smoothed values are the same inside and between (medians 18,816 and 18,928), grain contrast is not (medians 1,186 and 800; threshold 997).",
+   "lumen": "No. Inside a tubule the grain of bright specks and dark gaps reaches the middle; no open channel can be outlined, so no lumen diameter is measured.",
+   "wall_and_epithelium": "No. The outline is the edge of the grainy contents; the wall and perhaps the outer rim of the epithelium lie outside it and are counted with the tissue between the tubules.",
+   "vessels": "Only those with a smooth dark lumen over about 30 um wide. At least one vessel with a lumen as bright as tissue is visible in the sections and is missed.",
+   "tunica_or_septum": "Not in the cube (the tunica lies about 7 and 11 mm away); no septum could be told from ordinary tissue between tubules."
+  },
+  "what_was_done": [
+   "Grain contrast at each 4.04 um voxel: sqrt(G3((a - G1(a))^2)), G = Gaussian blur with sigma in voxels; computed slab by slab.",
+   "Tubule = contrast above the Otsu threshold of the cube (997); opened with a ball of 8 um radius; 421 unattached pieces under 30,000 voxels dropped; 598 enclosed gaps under 4,000 voxels filled.",
+   "Vessel lumen = lightly smoothed value (G1.5) under 18,000 and contrast under 700, opened with a ball of 12 um radius, pieces of at least 3,000 voxels; a rim of 16 um added for the wall; the whole removed from the tubule mask.",
+   "Pooled to a grid of 8.08 um (a cell is tubule if more than half of its eight voxels are).",
+   "Following tubules (track.py): seeds at the deepest places of the mask (down to 48 um deep); steps of 8.08 um along the axis; at each step the piece of the mask in the plane across the direction of travel that contains the centre, inside a disc 1.45 times as wide as the last clean cross-section (between 81 and 178 um in radius), is the cross-section; its centroid is the new centre and the direction turns toward the way the centre has moved over the last 5 steps. A step is clean if under 12 % of the rim of the disc lies in the cross-section. A track ends when it leaves the cube, meets a track, loses the mask, or after 14 unclean steps in a row. 201 tracks; 67 % of their steps clean; 77 % of the tubule mask given to a track.",
+   "Measurements: see measurements.json. Length for each cubic mm = tubule share of the volume / mean clean cross-section; cross-checked by thinning the mask (skel.py). Bending = radius of curvature of the centre lines of tracks at least 300 um long, smoothed over 60 um.",
+   "The followed tubules: the three longest tracks with at least 55 % of their centre line inside the block, at least 75 % clean steps, and ends at least 250 um apart (a track whose ends meet has stepped across where two loops touch). Each is the mask within 24 um of that track's own cross-sections.",
+   "Meshes on the 8.08 um grid of a block of 160 cells (1292.8 um) in the middle of the cube: each field blurred with sigma one cell, marching cubes at 0.5, welded, pieces under 300 triangles dropped (150 for the vessels), 10 passes of Taubin smoothing, thinned with fast_simplification, 2 more passes.",
+   "The cut: the packed tubules and the tissue between them are meshed only where scene Z < 0 (the tissue between also only where scene Y < -194 um); the fields are set to zero elsewhere before marching cubes, so the surfaces are closed and flat at the cut plane and at the faces of the block. The flat triangles of the tubules (all corners within 10 um of a plane, then set onto it) are split off as tubules_cut_faces."
+  ],
+  "nodes": {
+   "tubules_cut": "the surface of the tubule mask (the grainy contents of the tubules) in the back half of the block, without the three followed tubules; 42,294 triangles",
+   "tubules_cut_faces": "the flat faces where the cut plane and the sides of the block pass through those tubules; a cut, not anatomy; 1,706 triangles",
+   "tubule_a": "track 4: 2,956 um of one tubule, 202 um across (median circle of equal area), whole as far as the 1.81 mm cube goes; 13,000 triangles",
+   "tubule_b": "track 85: 2,863 um, 129 um across; 13,000 triangles",
+   "tubule_c": "track 9: 2,602 um, 158 um across; 13,000 triangles",
+   "interstitium": "everything that is neither tubule mask nor vessel, in the lower part of the back half (scene Y < -194 um, Z < 0); it includes the walls of the tubules; 34,000 triangles",
+   "vessels": "lumen plus a 16 um rim, the three pieces that lie in the block, not cut at the cut plane; 6,000 triangles",
+   "total": "123,000 triangles, 3.0 MB"
+  },
+  "measurements": "measurements.json. In short, in the 1.81 mm cube: tubules 44.1 % of the volume, between them 55.7 %, found vessels 0.25 % (tubules 54.2 % if a rim of 8 um is added). Cross-sections square to the axis (11,522 clean ones): circle of equal area 144 um (median; quartiles 121 and 165), short width 122 um, long width 177 um. Length 25.9 mm for each cubic mm (26.6 by thinning; 23.4 actually followed). For a testis of 18.6 mL: 481 m (390 m if every length had shrunk by 10 %). Bending: radius of curvature 178 um (median; quartiles 112 and 306), 41 % of the length under 150 um, 74 % under 300 um. 45 tracks of at least 1 mm, 7 of them closed on themselves. Largest vessel lumen 84 um as a circle of equal area (widest ball 58 um), 510 um long in the cube.",
+  "figures_from_the_literature_quoted_in_the_scene": [
+   "Holstein, Schulze, Davidoff 2003, Reprod Biol Endocrinol 1:107 (PMC293421): \"about 370 conical lobules\"; \"The seminiferous tubules are coiled loops. Their both ends open into the spaces of the rete testis\"; \"The mean diameter of a seminiferous tubule is about 180 um, the height of the germinal epithelium measures 80 um and the thickness of the peritubular tissue is about 8 um.\"",
+   "Lim et al. 2012, PLoS One 7:e42382 (PMC3412839): \"Each testis comprises an average of 500 seminiferous tubules that are ~70-80 cm in length and ~120-300 um in diameter\"; lobules \"comprising a small number (1-4) of tubules\"; \"an estimated 250 lobules per testis\"; \"cross-sections through testicular tissue show several distinct sections of the length of the same tubule\".",
+   "Nistal and Paniagua 2008, Non-neoplastic diseases of the testis, in Bostwick and Cheng (eds), Urologic Surgical Pathology, 2nd ed., pp. 614-755 (PMC7339753): \"approximately 250 pyramidal lobules\"; \"Each lobule contains two to four seminiferous tubules\"; \"Adult seminiferous tubules are 180-200 um in diameter and 30-80 cm long. The total combined length of the seminiferous tubules is about 540 m (range, 299-981 m).\"; \"The seminiferous tubules comprise about 80% of testicular volume.\"; \"the testes of 60-year-old men contain about half as many [Leydig cells] as those of 20-year-old men\"; \"The testis is supplied by the testicular artery, which arises from the abdominal aorta\"; veins \"join to form the pampiniform plexus\".",
+   "Condorelli, Calogero, La Vignera 2013, Int J Endocrinol 2013:145792 (PMC3780703): the adult testis \"has an average volume (TV) of 18.6 +/- 4.8 cm3\".",
+   "OpenStax Anatomy and Physiology 2e, section 27.1: septa \"divide the testis into 300 to 400 structures called lobules\"; \"from the lumens of the seminiferous tubules, sperm move into the straight tubules (or tubuli recti), and from there into a fine meshwork of tubules called the rete testes. Sperm leave the rete testes, and the testis itself, through the 15 to 20 efferent ductules\"; testes \"each approximately 4 to 5 cm in length\".",
+   "Walsh et al. 2021, Nature Methods (PMC8648561): \"Resolution was estimated at the 1/2 bit criterion to be 10.4+/-0.17 um for 2.5 um/voxel images\"; \"To avoid organ shrinkage, serial dehydration was performed through: 50%, 60%, 75%, and finally, 70%.\" (as printed)"
+  ],
+  "not_in_the_data": [
+   "the lumen of the tubules as a separate space; the wall (lamina propria, myoid cells) of the tubules",
+   "Sertoli cells, spermatogonia, spermatocytes, spermatids, sperm: no single cell is resolved",
+   "Leydig cells, capillaries, lymph spaces, nerves in the tissue between the tubules",
+   "which vessels are arteries and which veins; the vessel wall (the rim is a setting, not a measurement)",
+   "the tunica albuginea, septa, the rete testis, the epididymis: outside the cube or not told apart"
+  ],
+  "doubts": [
+   "Tracing: where two loops touch, the mask joins them and the follower can step from one to the other. 7 of the 45 tracks of a millimetre or more closed on themselves in that way and were excluded from the three shown; the three shown may each contain such a step that went unnoticed (their clean shares are 77, 85 and 84 %). They were looked at in renderings and in two sections coloured by track, not checked slice by slice.",
+   "The followed pieces are 2.6 to 3.0 mm long: well under 1 % of a whole tubule (30 to 80 cm). They end where the follower stopped, not where a tubule ends.",
+   "Tubule share (44 %) is low against textbook figures (about 80 % in Nistal and Paniagua). The outline is the edge of the grainy contents, blurred over 12 um; the wall and perhaps the basal rim of the epithelium are outside it (a rim of 8 um would give 54 %). The rest of the difference may be this donor (63, cancer), the place in the testis, or shrinkage of the tubules' contents; it cannot be decided from the scan.",
+   "Tubule diameter (144 um) is the circle of equal area of the cross-section of the grainy contents, not the outer diameter with the wall, and carries unknown shrinkage. The 5th percentile (68 um) comes from places where the follower ran through a thin part of the mask; the quartiles are steadier.",
+   "Length for each cubic mm: three routes give 23.4 (followed only, a lower bound), 25.9 (volume over cross-section) and 26.6 (thinning, which counts false bridges). The whole-testis figure multiplies one small cube by a literature volume and ignores the capsule, septa and mediastinum (which hold no tubules) and shrinkage (which works the other way): good to within perhaps a third.",
+   "Radius of curvature depends on how much the centre lines are smoothed (60 um here).",
+   "The preparation is not in this scan's record; formalin and 70 % ethanol are assumed from the same donor's other organs.",
+   "What the bright grains inside the tubules are (germ cells, their nuclei, debris) is not known.",
+   "Vessels: found by one rule with fixed thresholds; small vessels and vessels with bright contents are missed, so the 0.25 % share is a lower bound, and part of what is called tissue between the tubules is vessel.",
+   "Decimation: the surfaces are made on an 8.08 um grid and thinned to triangles about 20 to 30 um long; relief finer than that is lost. Surfaces are closed but not strictly manifold; the packed tubules should be drawn two-sided."
+  ],
+  "looked_at_and_not_used": [
+   "The same data set under the capsule (see choice_of_the_cube): tunica albuginea about 1 mm thick with large vessels beneath it; tubule segmentation not trustworthy there.",
+   "2.02um_VOI-02 of the donor's other testis (https://doi.org/10.15151/ESRF-DC-2222688434) and the two 9.595 um overviews (https://doi.org/10.15151/ESRF-DC-2222689456, https://doi.org/10.15151/ESRF-DC-2222688798): not opened. The volume of this donor's own testis could be measured from an overview; it was not."
+  ],
+  "software": "numpy, scipy, scikit-image, networkx 3.6.1 (BSD-3-Clause), fast_simplification, numcodecs 0.16.6 (MIT; decodes the blosc blocks); matplotlib for the preview",
+  "memory": "every script imports lowmem.py (RLIMIT_AS 3 GB). Measured peak resident memory: build.py 2.0 GB (the mask stage; 1.0 GB when the cache is warm), preview.py 0.4 GB."
+ }
+}
