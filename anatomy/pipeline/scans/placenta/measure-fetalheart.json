@@ -1,0 +1,619 @@
+{
+ "voxel_mm": 0.6000000238418579,
+ "shape": [
+  166,
+  178,
+  182
+ ],
+ "axes": "x=left, y=superior, z=anterior (mm)",
+ "labels": {
+  "ivc": {
+   "label": 1,
+   "key_text": "Inferior vena cava",
+   "node": "ivc",
+   "voxels": 1442,
+   "volume_ml": 0.3114720371303573,
+   "components": 1,
+   "smoothing_volume_change": 0.013068542321765797,
+   "mesh_volume_ml": 0.3083213691991423,
+   "extent_mm_left_right": 12.000000476837158,
+   "extent_mm_sup_inf": 20.40000081062317,
+   "extent_mm_ant_post": 15.000000596046448,
+   "centroid_mm": [
+    -9.77101287092812,
+    -18.400278123671733,
+    -4.727184653860851
+   ],
+   "principal_extents_mm": [
+    24.434264271253934,
+    12.757642823796294,
+    8.915369862779556
+   ],
+   "length_mm": 26.943225446453884,
+   "calibre_median_mm": 3.3681694204976225,
+   "calibre_min_mm": 2.7133942309496106,
+   "calibre_max_mm": 5.263317546583427,
+   "stations": 29,
+   "volume_over_length_diameter_mm": 3.8365405997845623,
+   "triangles": 3290
+  },
+  "svc": {
+   "label": 2,
+   "key_text": "Superior vena cava",
+   "node": "svc",
+   "voxels": 1740,
+   "volume_ml": 0.3758400448036212,
+   "components": 1,
+   "smoothing_volume_change": 0.013858156488516293,
+   "mesh_volume_ml": 0.3759386492413175,
+   "extent_mm_left_right": 7.200000286102295,
+   "extent_mm_sup_inf": 22.8000009059906,
+   "extent_mm_ant_post": 7.200000286102295,
+   "centroid_mm": [
+    -10.071379710545486,
+    16.87069032555339,
+    -1.0982759057105274
+   ],
+   "principal_extents_mm": [
+    23.463028850052588,
+    7.737771071879206,
+    5.903115418975517
+   ],
+   "length_mm": 19.380039973428758,
+   "calibre_median_mm": 4.989490773306675,
+   "calibre_min_mm": 3.423008595023946,
+   "calibre_max_mm": 5.357722260190189,
+   "stations": 21,
+   "volume_over_length_diameter_mm": 4.969117322151062,
+   "triangles": 2840
+  },
+  "left_pulmonary_artery": {
+   "label": 3,
+   "key_text": "Left pulmonary artery",
+   "node": "left_pulmonary_artery",
+   "voxels": 947,
+   "volume_ml": 0.20455202438449957,
+   "components": 1,
+   "smoothing_volume_change": 0.01887452218242469,
+   "mesh_volume_ml": 0.20173717944106398,
+   "extent_mm_left_right": 8.40000033378601,
+   "extent_mm_sup_inf": 19.80000078678131,
+   "extent_mm_ant_post": 19.200000762939453,
+   "centroid_mm": [
+    6.4691660437563785,
+    7.127772194531047,
+    -9.707708939075973
+   ],
+   "principal_extents_mm": [
+    27.714781278055288,
+    8.245458728716855,
+    6.645196744958911
+   ],
+   "length_mm": 22.92615484195956,
+   "calibre_median_mm": 2.7656026408174177,
+   "calibre_min_mm": 2.3145530476145204,
+   "calibre_max_mm": 3.4313676028187876,
+   "stations": 22,
+   "volume_over_length_diameter_mm": 3.3704767808501113,
+   "triangles": 2468
+  },
+  "right_pulmonary_artery": {
+   "label": 4,
+   "key_text": "Right pulmonary artery",
+   "node": "right_pulmonary_artery",
+   "voxels": 804,
+   "volume_ml": 0.17366402070236286,
+   "components": 1,
+   "smoothing_volume_change": 0.01897460480105595,
+   "mesh_volume_ml": 0.16963177960672945,
+   "extent_mm_left_right": 20.40000081062317,
+   "extent_mm_sup_inf": 16.80000066757202,
+   "extent_mm_ant_post": 18.000000715255737,
+   "centroid_mm": [
+    -7.754477920075554,
+    7.028358488237087,
+    -7.44701522129092
+   ],
+   "principal_extents_mm": [
+    29.637767468988322,
+    9.75433452057337,
+    4.579850025062946
+   ],
+   "length_mm": 26.269940798336865,
+   "calibre_median_mm": 2.6166478930019896,
+   "calibre_min_mm": 2.0240179250090016,
+   "calibre_max_mm": 3.1117499107810023,
+   "stations": 25,
+   "volume_over_length_diameter_mm": 2.9012184999032096,
+   "triangles": 2452
+  },
+  "aorta_ascending_and_arch": {
+   "label": 5,
+   "key_text": "Ascending aorta and aortic arch",
+   "node": "aorta_ascending_and_arch",
+   "voxels": 2831,
+   "volume_ml": 0.6114960728960066,
+   "components": 1,
+   "smoothing_volume_change": 0.009614892222136628,
+   "mesh_volume_ml": 0.609797371446754,
+   "extent_mm_left_right": 11.4000004529953,
+   "extent_mm_sup_inf": 17.40000069141388,
+   "extent_mm_ant_post": 23.40000092983246,
+   "centroid_mm": [
+    -1.8740728402760962,
+    14.182762838386891,
+    -3.154503834285487
+   ],
+   "principal_extents_mm": [
+    24.786728900659966,
+    13.454066095933031,
+    9.103134684919564
+   ],
+   "length_mm": 25.37472889638309,
+   "calibre_median_mm": 5.377736069568983,
+   "calibre_min_mm": 4.887979332581916,
+   "calibre_max_mm": 6.086191288401911,
+   "stations": 24,
+   "volume_over_length_diameter_mm": 5.539252852184685,
+   "triangles": 4676
+  },
+  "arterial_duct": {
+   "label": 6,
+   "key_text": "Arterial duct",
+   "node": "arterial_duct",
+   "voxels": 993,
+   "volume_ml": 0.2144880255689631,
+   "components": 1,
+   "smoothing_volume_change": 0.01662780232790384,
+   "mesh_volume_ml": 0.213479664403989,
+   "extent_mm_left_right": 9.000000357627869,
+   "extent_mm_sup_inf": 8.40000033378601,
+   "extent_mm_ant_post": 13.800000548362732,
+   "centroid_mm": [
+    4.412386882281135,
+    13.682779999898159,
+    -8.619335689933639
+   ],
+   "principal_extents_mm": [
+    15.922040348153821,
+    9.106794950198513,
+    6.03848874883507
+   ],
+   "length_mm": 15.517869890892404,
+   "calibre_median_mm": 3.809219576215024,
+   "calibre_min_mm": 3.5664638036537384,
+   "calibre_max_mm": 4.742214171261952,
+   "stations": 18,
+   "volume_over_length_diameter_mm": 4.195082750025463,
+   "triangles": 2024
+  },
+  "aorta_descending": {
+   "label": 7,
+   "key_text": "Descending aorta",
+   "node": "aorta_descending",
+   "voxels": 5352,
+   "volume_ml": 1.1560321378097589,
+   "components": 1,
+   "smoothing_volume_change": 0.009000871151992218,
+   "mesh_volume_ml": 1.1557309246096341,
+   "extent_mm_left_right": 12.000000476837158,
+   "extent_mm_sup_inf": 45.6000018119812,
+   "extent_mm_ant_post": 9.600000381469727,
+   "centroid_mm": [
+    -2.2367713893297365,
+    -8.813901695524452,
+    -20.098431291913418
+   ],
+   "principal_extents_mm": [
+    46.75005991974359,
+    8.1944405583573,
+    7.10361985220809
+   ],
+   "length_mm": 38.96450042183406,
+   "calibre_median_mm": 5.791949193047375,
+   "calibre_min_mm": 5.62890474149258,
+   "calibre_max_mm": 5.981740311109752,
+   "stations": 44,
+   "volume_over_length_diameter_mm": 6.146182574443991,
+   "triangles": 6968
+  },
+  "pulmonary_trunk": {
+   "label": 8,
+   "key_text": "Main pulmonary artery",
+   "node": "pulmonary_trunk",
+   "voxels": 2041,
+   "volume_ml": 0.4408560525541326,
+   "components": 1,
+   "smoothing_volume_change": 0.008286431757674961,
+   "mesh_volume_ml": 0.4401715274020706,
+   "extent_mm_left_right": 8.40000033378601,
+   "extent_mm_sup_inf": 9.000000357627869,
+   "extent_mm_ant_post": 10.800000429153442,
+   "centroid_mm": [
+    4.23836371569818,
+    11.868300324617094,
+    2.837432743812647
+   ],
+   "principal_extents_mm": [
+    12.149381740318827,
+    10.159545401502978,
+    9.588192972078303
+   ],
+   "axis": "straight line from the centre of the contact with the right ventricle to the centre of the contact with duct and branch arteries",
+   "length_mm": 9.544934500895346,
+   "calibre_median_mm": 7.882618830411692,
+   "calibre_min_mm": 6.785069085681176,
+   "calibre_max_mm": 8.312563719109134,
+   "stations": 28,
+   "volume_over_length_diameter_mm": 7.6686159208278255,
+   "triangles": 2626
+  },
+  "left_subclavian_artery": {
+   "label": 9,
+   "key_text": "Left subclavian artery",
+   "node": "left_subclavian_artery",
+   "voxels": 246,
+   "volume_ml": 0.05313600633430506,
+   "components": 1,
+   "smoothing_volume_change": 0.019762851909907342,
+   "mesh_volume_ml": 0.05112071786030695,
+   "extent_mm_left_right": 9.000000357627869,
+   "extent_mm_sup_inf": 7.800000309944153,
+   "extent_mm_ant_post": 6.000000238418579,
+   "centroid_mm": [
+    5.404878263551045,
+    24.61707414892631,
+    -10.019512593261595
+   ],
+   "principal_extents_mm": [
+    11.561018999378948,
+    5.334115239513883,
+    3.3626629210313146
+   ],
+   "length_mm": 8.104699725123002,
+   "calibre_median_mm": 2.3145530476145204,
+   "calibre_min_mm": 1.9738574711779082,
+   "calibre_max_mm": 2.708110108639853,
+   "stations": 7,
+   "volume_over_length_diameter_mm": 2.88922290902999,
+   "triangles": 844
+  },
+  "brachiocephalic_artery": {
+   "label": 10,
+   "key_text": "Brachiocephalic artery",
+   "node": "brachiocephalic_artery",
+   "voxels": 505,
+   "volume_ml": 0.10908001300334982,
+   "components": 1,
+   "smoothing_volume_change": 0.020816936210138692,
+   "mesh_volume_ml": 0.10672948585472421,
+   "extent_mm_left_right": 12.600000500679016,
+   "extent_mm_sup_inf": 11.4000004529953,
+   "extent_mm_ant_post": 7.800000309944153,
+   "centroid_mm": [
+    -4.2100991771952945,
+    26.822971362878782,
+    -2.6364357483268965
+   ],
+   "principal_extents_mm": [
+    16.416650467191293,
+    8.668696300249094,
+    4.153438281654259
+   ],
+   "length_mm": 14.623413129336683,
+   "calibre_median_mm": 2.847341469760112,
+   "calibre_min_mm": 2.2133209296641394,
+   "calibre_max_mm": 3.8670660249557964,
+   "stations": 13,
+   "volume_over_length_diameter_mm": 3.081791656765059,
+   "triangles": 1516
+  },
+  "left_common_carotid_artery": {
+   "label": 11,
+   "key_text": "Left common carotid artery",
+   "node": "left_common_carotid_artery",
+   "voxels": 211,
+   "volume_ml": 0.0455760054330828,
+   "components": 1,
+   "smoothing_volume_change": 0.01465143808467717,
+   "mesh_volume_ml": 0.04319371686835663,
+   "extent_mm_left_right": 7.200000286102295,
+   "extent_mm_sup_inf": 11.4000004529953,
+   "extent_mm_ant_post": 4.200000166893005,
+   "centroid_mm": [
+    3.15497642868503,
+    25.538389640396804,
+    -5.672986007414723
+   ],
+   "principal_extents_mm": [
+    12.92580561163245,
+    4.486807231933551,
+    3.3407472165689605
+   ],
+   "length_mm": 11.439111141323849,
+   "calibre_median_mm": 2.1721830637100483,
+   "calibre_min_mm": 1.5326862518885647,
+   "calibre_max_mm": 2.521870740419926,
+   "stations": 12,
+   "volume_over_length_diameter_mm": 2.2523042101282758,
+   "triangles": 776
+  },
+  "pulmonary_veins": {
+   "label": 12,
+   "key_text": "Pulmonary veins",
+   "node": "pulmonary_veins",
+   "voxels": 584,
+   "volume_ml": 0.12614401503753722,
+   "components": 5,
+   "smoothing_volume_change": 0.007596624430588728,
+   "mesh_volume_ml": 0.11855081017298655,
+   "extent_mm_left_right": 25.200001001358032,
+   "extent_mm_sup_inf": 14.40000057220459,
+   "extent_mm_ant_post": 12.600000500679016,
+   "centroid_mm": [
+    -2.6280822962114256,
+    -1.1342466204133752,
+    -11.518151142621694
+   ],
+   "principal_extents_mm": [
+    25.228046204291083,
+    16.389159103938354,
+    5.216540046878327
+   ],
+   "triangles": 2202
+  },
+  "azygos_vein": {
+   "label": 13,
+   "key_text": "Azygos vein (arch)",
+   "node": "azygos_vein",
+   "voxels": 522,
+   "volume_ml": 0.11275201344108635,
+   "components": 1,
+   "smoothing_volume_change": 0.026017120276513594,
+   "mesh_volume_ml": 0.10986797837073192,
+   "extent_mm_left_right": 7.800000309944153,
+   "extent_mm_sup_inf": 18.000000715255737,
+   "extent_mm_ant_post": 17.40000069141388,
+   "centroid_mm": [
+    -6.85287383552712,
+    11.803448744888964,
+    -14.1620695282673
+   ],
+   "principal_extents_mm": [
+    24.425102772484895,
+    8.110611384849506,
+    4.177397557566009
+   ],
+   "length_mm": 21.75271424014475,
+   "calibre_median_mm": 2.3021424860670816,
+   "calibre_min_mm": 2.038122750185642,
+   "calibre_max_mm": 2.8723845330286175,
+   "stations": 21,
+   "volume_over_length_diameter_mm": 2.5689785905697016,
+   "triangles": 1768
+  },
+  "innominate_vein": {
+   "label": 14,
+   "key_text": "Innominate (brachiocephalic) vein",
+   "node": "innominate_vein",
+   "voxels": 765,
+   "volume_ml": 0.16524001969814378,
+   "components": 1,
+   "smoothing_volume_change": 0.02306172942407425,
+   "mesh_volume_ml": 0.16369194234490922,
+   "extent_mm_left_right": 19.200000762939453,
+   "extent_mm_sup_inf": 9.000000357627869,
+   "extent_mm_ant_post": 7.200000286102295,
+   "centroid_mm": [
+    1.138431417786218,
+    22.369412653586444,
+    0.2478431471033034
+   ],
+   "principal_extents_mm": [
+    20.820941731252937,
+    6.28115844079932,
+    5.555167805915957
+   ],
+   "length_mm": 17.490641941489187,
+   "calibre_median_mm": 3.0932823891640564,
+   "calibre_min_mm": 2.686869701415436,
+   "calibre_max_mm": 3.618298862615527,
+   "stations": 19,
+   "volume_over_length_diameter_mm": 3.4682452785874984,
+   "triangles": 1944
+  },
+  "left_ventricle": {
+   "label": 18,
+   "key_text": "Left ventricle",
+   "node": "left_ventricle",
+   "voxels": 11033,
+   "volume_ml": 2.3831282840910073,
+   "components": 1,
+   "smoothing_volume_change": 0.003607465988147762,
+   "mesh_volume_ml": 2.383677409092115,
+   "extent_mm_left_right": 21.000000834465027,
+   "extent_mm_sup_inf": 19.80000078678131,
+   "extent_mm_ant_post": 19.80000078678131,
+   "centroid_mm": [
+    9.526393925177699,
+    -5.430236778816372,
+    5.709272410315744
+   ],
+   "principal_extents_mm": [
+    29.289224728829996,
+    17.542296077565727,
+    13.228175078377907
+   ],
+   "triangles": 8316
+  },
+  "left_atrium": {
+   "label": 19,
+   "key_text": "Left atrium",
+   "node": "left_atrium",
+   "voxels": 7562,
+   "volume_ml": 1.6333921947155077,
+   "components": 1,
+   "smoothing_volume_change": 0.00473960194937284,
+   "mesh_volume_ml": 1.6348582192437864,
+   "extent_mm_left_right": 20.40000081062317,
+   "extent_mm_sup_inf": 15.000000596046448,
+   "extent_mm_ant_post": 13.800000548362732,
+   "centroid_mm": [
+    0.8692938721517317,
+    -0.3837873730921802,
+    -6.3486381787466835
+   ],
+   "principal_extents_mm": [
+    21.084924612555632,
+    16.207084471785688,
+    14.659821501012384
+   ],
+   "triangles": 6356
+  },
+  "right_ventricle": {
+   "label": 20,
+   "key_text": "Right ventricle",
+   "node": "right_ventricle",
+   "voxels": 12961,
+   "volume_ml": 2.7995763337354793,
+   "components": 1,
+   "smoothing_volume_change": 0.0034664736615415137,
+   "mesh_volume_ml": 2.8020379694895237,
+   "extent_mm_left_right": 16.200000643730164,
+   "extent_mm_sup_inf": 23.40000092983246,
+   "extent_mm_ant_post": 16.80000066757202,
+   "centroid_mm": [
+    0.941154269324658,
+    0.11582440086816824,
+    15.995571964979632
+   ],
+   "principal_extents_mm": [
+    27.37987523400158,
+    18.524744526162312,
+    14.671785147187244
+   ],
+   "triangles": 8756
+  },
+  "right_atrium": {
+   "label": 21,
+   "key_text": "Right atrium",
+   "node": "right_atrium",
+   "voxels": 15027,
+   "volume_ml": 3.2458323869333423,
+   "components": 1,
+   "smoothing_volume_change": 0.0029993575113405058,
+   "mesh_volume_ml": 3.2473622599616663,
+   "extent_mm_left_right": 16.80000066757202,
+   "extent_mm_sup_inf": 20.40000081062317,
+   "extent_mm_ant_post": 23.40000092983246,
+   "centroid_mm": [
+    -8.830405621401857,
+    -3.118826236927621,
+    5.25374347089317
+   ],
+   "principal_extents_mm": [
+    27.920308237204043,
+    23.426954100274003,
+    16.23800165263774
+   ],
+   "triangles": 10068
+  },
+  "trachea": {
+   "label": 22,
+   "key_text": "Trachea",
+   "node": "trachea",
+   "voxels": 1748,
+   "volume_ml": 0.3775680450096148,
+   "components": 1,
+   "smoothing_volume_change": 0.019160560671561466,
+   "mesh_volume_ml": 0.37536401336613157,
+   "extent_mm_left_right": 16.80000066757202,
+   "extent_mm_sup_inf": 27.000001072883606,
+   "extent_mm_ant_post": 13.800000548362732,
+   "centroid_mm": [
+    -4.114187806503724,
+    17.76899384108779,
+    -8.313501474513615
+   ],
+   "principal_extents_mm": [
+    29.466263742663926,
+    16.927844844575937,
+    6.175633778386443
+   ],
+   "length_mm": 29.39282370693691,
+   "calibre_median_mm": 3.487217875274742,
+   "calibre_min_mm": 2.708110108639853,
+   "calibre_max_mm": 5.432064873900997,
+   "stations": 30,
+   "volume_over_length_diameter_mm": 4.044194367666105,
+   "triangles": 4196
+  }
+ },
+ "triangles_before_thinning": 74086,
+ "total_triangles": 74086,
+ "four_chambers": {
+  "volume_ml": 10.061929199475337,
+  "extent_mm_left_right": 34.80000138282776,
+  "extent_mm_sup_inf": 26.400001049041748,
+  "extent_mm_ant_post": 38.400001525878906,
+  "principal_extents_mm": [
+   37.9144654151407,
+   35.34131532298959,
+   27.897943032077972
+  ],
+  "long_axis_direction_xyz": [
+   -0.3557313170577941,
+   0.013699009791163674,
+   -0.9344878635889654
+  ]
+ },
+ "all_labels_extent_mm": [
+  36.000001430511475,
+  65.40000259876251,
+  48.60000193119049
+ ],
+ "smallest_gap_mm": {
+  "left_atrium | right_atrium": 1.4696939040702932,
+  "left_ventricle | right_ventricle": 2.8142495677222836,
+  "aorta_ascending_and_arch | pulmonary_trunk": 1.3416408398118889,
+  "left_atrium | left_ventricle": 0.6000000238418579
+ },
+ "left_atrium_surface_within_1p5mm_of_right_atrium_voxels": 4,
+ "aortic_isthmus": {
+  "least_calibre_mm": 2.951094572885519,
+  "at_mm_from_the_handover_of_labels": -0.6118823659451529,
+  "narrow_stretch_under_4mm_length_mm": 5.174540339628383,
+  "arch_before_it_median_mm": 5.336291285253393,
+  "descending_after_it_median_mm": 5.79442227171903
+ },
+ "label_contacts_mm2": {
+  "right_ventricle | right_atrium": 98.64,
+  "left_ventricle | left_atrium": 45.72,
+  "pulmonary_veins | left_atrium": 45.72,
+  "ivc | right_atrium": 43.92,
+  "pulmonary_trunk | right_ventricle": 32.4,
+  "aorta_ascending_and_arch | left_ventricle": 32.04,
+  "arterial_duct | aorta_descending": 25.92,
+  "arterial_duct | pulmonary_trunk": 21.24,
+  "left_pulmonary_artery | arterial_duct": 19.08,
+  "left_pulmonary_artery | pulmonary_trunk": 18.0,
+  "svc | right_atrium": 16.2,
+  "svc | innominate_vein": 13.68,
+  "right_pulmonary_artery | pulmonary_trunk": 11.52,
+  "left_pulmonary_artery | right_pulmonary_artery": 11.16,
+  "aorta_ascending_and_arch | left_subclavian_artery": 9.0,
+  "azygos_vein | trachea": 6.84,
+  "svc | azygos_vein": 6.84,
+  "aorta_ascending_and_arch | aorta_descending": 6.84,
+  "aorta_ascending_and_arch | left_common_carotid_artery": 6.12,
+  "brachiocephalic_artery | left_common_carotid_artery": 5.76,
+  "aorta_ascending_and_arch | arterial_duct": 5.04,
+  "aorta_ascending_and_arch | brachiocephalic_artery": 4.68,
+  "brachiocephalic_artery | trachea": 4.32,
+  "right_pulmonary_artery | trachea": 3.6,
+  "right_pulmonary_artery | arterial_duct": 2.52,
+  "left_pulmonary_artery | trachea": 0.72,
+  "aorta_ascending_and_arch | trachea": 0.36,
+  "aorta_descending | azygos_vein": 0.36
+ }
+}

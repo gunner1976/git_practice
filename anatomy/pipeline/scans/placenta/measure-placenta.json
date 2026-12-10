@@ -1,0 +1,157 @@
+{
+ "voxel_um": 0.81,
+ "block_voxels": [
+  640,
+  640,
+  640
+ ],
+ "block_um": [
+  518.4000000000001,
+  518.4000000000001,
+  518.4000000000001
+ ],
+ "raw_villi_fraction": 0.5445482635498047,
+ "raw_vessel_fraction": 0.04960845565795898,
+ "vessel_voxels_outside_villi_label": 0.001880340579023095,
+ "villi_specks_removed": 462,
+ "villi_speck_volume_share": 0.0003071861525824784,
+ "vessel_specks_removed": 481,
+ "vessel_speck_volume_share": 0.0029613648429332525,
+ "cut_plane_z_um": 40.50001525878906,
+ "triangles": {
+  "villi": 53355,
+  "villi_block_faces": 2645,
+  "villi_cut": 37499,
+  "villi_cut_faces": 2501,
+  "fetal_vessels": 48000
+ },
+ "triangles_before_thinning": {
+  "villi": 3869732,
+  "villi_cut": 2109984,
+  "fetal_vessels": 877426
+ },
+ "total_triangles": 144000,
+ "bbox_um": {
+  "villi": [
+   [
+    -259.20001220703125,
+    -259.20001220703125,
+    -259.20001220703125
+   ],
+   [
+    259.20001220703125,
+    259.20001220703125,
+    259.29998779296875
+   ]
+  ],
+  "villi_block_faces": [
+   [
+    -259.29998779296875,
+    -259.20001220703125,
+    -259.20001220703125
+   ],
+   [
+    259.20001220703125,
+    259.20001220703125,
+    259.29998779296875
+   ]
+  ],
+  "villi_cut": [
+   [
+    -259.20001220703125,
+    -259.20001220703125,
+    -259.20001220703125
+   ],
+   [
+    259.20001220703125,
+    259.20001220703125,
+    40.5
+   ]
+  ],
+  "villi_cut_faces": [
+   [
+    -259.20001220703125,
+    -259.20001220703125,
+    -259.20001220703125
+   ],
+   [
+    259.20001220703125,
+    259.20001220703125,
+    40.5
+   ]
+  ],
+  "fetal_vessels": [
+   [
+    -259.20001220703125,
+    -259.20001220703125,
+    -259.20001220703125
+   ],
+   [
+    259.20001220703125,
+    259.29998779296875,
+    259.29998779296875
+   ]
+  ]
+ },
+ "block_volume_mm3": 0.1393140695040001,
+ "villous_volume_fraction": 0.548218994140625,
+ "vessel_share_of_villous_volume": 0.09168589025631206,
+ "intervillous_space_fraction": 0.451781005859375,
+ "villous_surface_mm2": 2.776894275848286,
+ "villous_surface_per_block_volume_mm2_per_mm3": 19.93261905086014,
+ "villous_surface_per_villous_volume_mm2_per_mm3": 36.3588625419775,
+ "villus_mean_calibre_4V_over_S_um": 110.01444270655794,
+ "vessel_lumen_volume_mm3": 0.007002474940872001,
+ "vessel_lumen_surface_mm2": 0.7073512084618617,
+ "vessel_mean_calibre_4V_over_S_um": 39.598292090849256,
+ "vessel_length_mm_if_uniform_cylinders_S2_over_4piV": 5.686025097771663,
+ "vessel_components": 90,
+ "largest_vessel_component_share": 0.7200811876270834,
+ "villi_components": 4,
+ "largest_villi_component_share": 0.9951014916466452,
+ "thickest_villus_inscribed_diameter_um": 207.6047404108797,
+ "villous_volume_share_with_calibre_at_least_um": {
+  "20": 0.9762589595658883,
+  "30": 0.9333486788049904,
+  "40": 0.8445999340905498,
+  "50": 0.7264992173252788,
+  "60": 0.5846735478210915,
+  "80": 0.36156955785001593,
+  "100": 0.23947814634124617,
+  "125": 0.16409560432953835,
+  "150": 0.0798229685527309,
+  "200": 0.01983217583572515
+ },
+ "villus_calibre_volume_weighted_median_um": 67.59050054031476,
+ "villous_volume_share_by_calibre": {
+  "under_40um": 0.1554000659094502,
+  "40_to_80um": 0.48303037624053385,
+  "80_to_150um": 0.281746589297285,
+  "over_150um": 0.0798229685527309
+ },
+ "widest_vessel_inscribed_diameter_um": 70.82860247099319,
+ "vessel_volume_share_with_calibre_at_least_um": {
+  "4": 0.9774209604398347,
+  "5": 0.9697688426611584,
+  "6": 0.9624128826386753,
+  "8": 0.9488846678844184,
+  "10": 0.9349897852960413,
+  "12.5": 0.9146733940789741,
+  "15": 0.8905309439725686,
+  "20": 0.8419798075224234,
+  "30": 0.6783095099174341,
+  "40": 0.5029662141199199,
+  "50": 0.39602889774378297,
+  "60": 0.04570780832871396
+ },
+ "vessel_calibre_volume_weighted_median_um": 40.27737876921155,
+ "vessel_volume_share_by_calibre": {
+  "under_5um": 0.03023115733884163,
+  "5_to_10um": 0.034779057365117105,
+  "10_to_20um": 0.09300997777361786,
+  "20_to_50um": 0.44595090977864044,
+  "over_50um": 0.39602889774378297
+ },
+ "vessel_share_of_villi_with_calibre_at_least_80um": 0.2296330395288865,
+ "vessel_share_of_villi_with_calibre_under_80um": 0.013375081416609773
+}

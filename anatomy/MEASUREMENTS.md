@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (357 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (398 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (4 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (114)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (123)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -67,7 +67,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 |---|---|---|---|
 | metres of the scene per nanometre: 55 million times life size | `U: 0.055` |  | choice |
 | a carbon-carbon single bond as it is in these molecules | `BOND: 0.152` | mean 0.152 nm over the twelve molecules that have one, 0.144 to 0.156 (our measurement of the dictionary's experimental coordinates; https://www.wwpdb.org/data/ccd) | measured |
-| glucose, across its ring and its side group | `GLUCOSE: [0.63, 0.44]` | 0.63 by 0.44 nm between atom centres (alpha-D-glucopyranose as found in PDB entry 1ANF; our measurement) | measured |
+| glucose, across its ring and its side group | `GLUCOSE: [0.63, 0.44]` | 0.63 by 0.44 nm between atom centres (alpha-D-glucopyranose, the reducing-end glucose unit of the maltose in PDB entry 1ANF; our measurement) | measured |
 | acetyl-CoA, its length and its width as it is folded here | `ACETYL_COA: [1.92, 1.04]` | 1.92 by 1.04 nm between atom centres (as found bound to citrate synthase in PDB entry 4CSC; our measurement of the dictionary's experimental coordinates; https://www.wwpdb.org/data/ccd) | measured |
 | carbon to oxygen in carbon dioxide, as it is in the structure the molecule is taken from | `CO: 0.122` | 0.122 nm for both bonds, and 180 degrees between them (the carbon dioxide in the active site of human carbonic anhydrase II, PDB entry 3D92, X-ray, 1.1 Å; our measurement; https://www.rcsb.org/structure/3D92). The value for the free gas is 116.3 pm (Wikipedia, Carbon dioxide; https://en.wikipedia.org/wiki/Carbon_dioxide) | measured |
 
@@ -267,12 +267,41 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per nanometre: 100,000 times life size | `U: 1e-4` |  | choice |
-| the cleft | `CLEFT: 22` | 22.0 +- 0.5 nm by cryo-electron tomography of mouse cortical synapses (PMC4782104); 20 nm is the usual figure | measured |
+| the cleft | `CLEFT: 22` | median 21.2 nm by electron microscopy of synapses of cultured rat neurons (Glebov et al. 2016, Sci Rep 6:22703; https://pmc.ncbi.nlm.nih.gov/articles/PMC4782104/), and about 26 nm from membrane centre to membrane centre, so about 22 nm face to face, by cryo-electron tomography (Tao et al. 2018, J Neurosci 38:1493); 20 nm is the usual figure | measured |
 | synaptic vesicle | `VESICLE: 40` | 25-60 nm in mammalian central synapses, most near 40 (same review) | measured |
 | postsynaptic density: thickness, and across | `PSD: [35, 230]` | 20-50 nm thick; about 0.04 um2 in area, so about 230 nm across (hippocampal reconstructions) | measured |
 | the terminal (bouton) and the dendritic spine it meets | `BOUTON: 1000, SPINE: 600` | bouton average major diameter 1.1 um; spine head width mean 0.46 um, median 0.40 um, range 0.84 um; spine length mean 1.50 um (Swanger et al. 2011 Mol Brain Table 2, pooled EM studies (PMC3213078); Bunce et al. 2011 Neuroimage (PMC3500621); https://pmc.ncbi.nlm.nih.gov/articles/PMC3213078/). Animals: rat hippocampus (spines), rhesus monkey cortex (boutons, snippet only) | measured |
 | channels, receptors and transporters, across | `PROTEIN: 10` | nicotinic acetylcholine receptor: whole pentamer about 160 A long and up to about 80 A in diameter (Unwin group, MRC Laboratory of Molecular Biology: acetylcholine receptor page; https://www2.mrc-lmb.cam.ac.uk/groups/nu/ach-receptor2.php). Animal: Torpedo (electric ray), 55-80% identical to the human muscle receptor | measured |
 | mitochondrion: width and length | `MITO: [250, 500]` | mitochondria 100-500 nm across; presynaptic mitochondria volume 0.043-0.056 um3 (mean), small and short (SynapseWeb size table; Delgado et al. 2019 Biol Open (PMC6737966); https://pmc.ncbi.nlm.nih.gov/articles/PMC6737966). Animal: mouse (hippocampus CA1, accumbens, cortex) | measured |
+
+## Molecules of the synapse
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per nanometre: 6 million times life size | `U: 0.006` |  | choice |
+| the cleft, from the face of one membrane to the face of the other | `CLEFT: 22` | about 26 nm from the middle of the presynaptic membrane to the middle of the postsynaptic one, in excitatory and in inhibitory synapses, by cryo-electron tomography; less one membrane's thickness that is 22 nm (Tao et al. 2018 J Neurosci 38:1493; https://pmc.ncbi.nlm.nih.gov/articles/PMC5815350/). In fixed and stained sections: median 21.2 nm, and "20 nm" as the usual figure (Glebov et al. 2016 Sci Rep 6:22703; https://pmc.ncbi.nlm.nih.gov/articles/PMC4782104/). Animal: rat, cultured hippocampal neurons (both) | measured |
+| thickness of a membrane | `THICK: 4` | bilayer thickness 37.5, 39.5, 35.6 and 42.5 A for the membranes of the endoplasmic reticulum, the Golgi, and the basolateral and apical cell surface, by X-ray scattering (Mitra et al. 2004 PNAS 101:4083; https://pmc.ncbi.nlm.nih.gov/articles/PMC384699/). Animal: rat liver cells; no figure for a synaptic membrane was looked up | measured |
+| a synaptic vesicle, across | `VESICLE: 40` | 40.9 +- 5.0 nm (16,476 vesicles of excitatory synapses) and 41.3 +- 6.6 nm (inhibitory) by cryo-electron tomography (Tao et al. 2018 J Neurosci 38:1493; https://pmc.ncbi.nlm.nih.gov/articles/PMC5815350/); "an average diameter of approximately 40 nm" (Wang et al. 2024 Nature 631:899). Animal: rat, cultured hippocampal neurons | measured |
+| proton pumps on one vesicle | `PUMPS: 1` | 71.3% of the vesicles with a pump had only one whole pump, 21.9% two (Wang et al. 2024 Nature 631:899; https://pmc.ncbi.nlm.nih.gov/articles/PMC11269182/). Animal: mouse brain | measured |
+| each membrane protein in its own frame (y across the membrane, the side away from the cytosol up, the mid-plane at 0): how far it reaches up and down, and the half-widths (along and across the strip) of the hole it needs in the membrane | `REACH: { cav: [11.5, -11.1, 4.6, 4.77], snare: [1.9, -13.9, 1.54, 0.81], sert: [4.2, -3.9, 2.69, 2.55], vatp: [6.9, -21.6, 8.44, 5.05], vglut: [2.9, -3.5, 2.95, 1.84], ampa: [14.8, -2.7, 2.68, 2.7], nachr: [7.9, -3.1, 3.28, 3.13], gabaa: [8.6, -3.9, 3.34, 3.31], m2: [2.6, -3.9, 1.87, 2.2] } as Record<string, [number, number, number, number]>` | (our measurement of the coordinates of PDB 7MIY, 3HD7, 5I6X, 9BRA, 8SBE, 3KG2, 9GU3, 6HUO and 7T8X; the hole is the ellipse that covers 97 in 100 of the atoms within 1.6 nm of the mid-plane) | measured |
+| how far our membrane lies from the one the OPM database computes for the same entry: degrees between the two directions across the membrane | `AGAINST_OPM: { cav: 1.4, snare: 2.7, sert: 2.7, vglut: 9.9, ampa: 0.2, gabaa: 3.3, m2: 4.9 } as Record<string, number>` | (our comparison of the frames of synapsemol.py with opm.phar.lsa.umich.edu; 9GU3 and 9BRA are not in that database) | measured |
+| the calcium channel: across | `CAV_ACROSS: 13.1` | 13.1 nm; its alpha-2/delta subunit reaches 11.5 nm from the mid-plane on the cleft side, its beta subunit 11.1 nm on the cytosol side (our measurement of the coordinates of PDB 7MIY; https://www.rcsb.org/structure/7MIY) | measured |
+| the SNARE complex: the length of the rod, anchors included, and the width of the cylinder about the line through its anchors that holds the tilted bundle (the bundle of four helices itself is about 2.6 nm across) | `SNARE: [15.8, 3.6]` | 15.8 nm and 3.6 nm (our measurement of the coordinates of PDB 3HD7; https://www.rcsb.org/structure/3HD7) | measured |
+| synaptotagmin's two C2 domains: length, and how well the SNARE helices of its own crystal fit the SNARE complex drawn | `SYT: [8.5, 0.15]` | 8.5 nm; 0.15 nm root-mean-square over 212 alpha carbons (our measurement and fit of PDB 5W5C on PDB 3HD7) | measured |
+| the proton pump: length, chains, the head across, the ring of c subunits across, and the copies of subunit c in it | `PUMP: [28.5, 33, 12.1, 8.1, 9]` | 28.5 nm, 33 chains, 12.1 nm, 8.1 nm and 9 (our measurement of the coordinates of PDB 9BRA; https://www.rcsb.org/structure/9BRA) | measured |
+| paroxetine in the serotonin transporter: its height from the mid-plane of the membrane | `PAROXETINE: -0.5` | 0.5 nm toward the cytosol, 24 atoms (our measurement of the coordinates of PDB 5I6X; https://www.rcsb.org/structure/5I6X) | measured |
+| acetylcholinesterase, the pair of subunits: long, wide, deep | `ACHE: [13.5, 7.2, 6.2]` | 13.5 x 7.2 x 6.2 nm; one subunit 7.5 x 7.1 x 5.1 nm (our measurement of the coordinates of PDB 4EY7; https://www.rcsb.org/structure/4EY7) | measured |
+| the AMPA receptor: tall, and across its outer domains | `AMPA: [17.5, 15.2]` | 17.5 nm and 15.2 nm (our measurement of the coordinates of PDB 3KG2; https://www.rcsb.org/structure/3KG2) | measured |
+| the two receptors of five subunits: tall, across | `FIVE: { nachr: [11.0, 9.4], gabaa: [12.5, 8.6] } as Record<string, [number, number]>` | nicotinic receptor 11.0 and 9.4 nm, with 104 to 132 residues of each subunit's loop in the cytosol missing; GABA-A receptor 12.5 and 8.6 nm (our measurement of the coordinates of PDB 9GU3 and 6HUO) | measured |
+| where the ligands sit, from the mid-plane of the membrane | `LIGAND: { nachr: 4.8, m2: 0.5, gaba: 5.2, alprazolam: 4.8 } as Record<string, number>` | acetylcholine 4.8 nm out in the nicotinic receptor and 0.5 nm out in the M2 receptor; GABA 5.2 nm and alprazolam 4.8 nm out in the GABA-A receptor, the alprazolam touching one alpha-1 and the gamma-2 subunit (our measurement of the coordinates of PDB 9GU3, 7T8X and 6HUO) | measured |
+| the G protein under its receptor: long, wide, deep, and how far below the mid-plane it reaches | `GPROTEIN: [8.7, 7.1, 6.6, 8.9]` | 8.7 x 7.1 x 6.6 nm, to 8.9 nm (our measurement of the coordinates of PDB 7T8X; https://www.rcsb.org/structure/7T8X) | measured |
+| CaMKII: across two ways, thick, its ring of hub domains across, and subunits | `CAMKII: [15.1, 15.6, 11.5, 10.5, 12]` | 15.1 x 15.6 x 11.5 nm, 10.5 nm, 12 (our measurement of the coordinates of PDB 3SOA, the whole enzyme as built by the crystal's symmetry; https://www.rcsb.org/structure/3SOA) | measured |
+| the transmitters, end to end between atom centres | `LONG: { glutamate: 0.66, gaba: 0.51, glycine: 0.33, acetylcholine: 0.7, dopamine: 0.66, noradrenaline: 0.77, serotonin: 0.76 } as Record<string, number>` | glutamate 0.66, GABA 0.51, glycine 0.33, acetylcholine 0.70, dopamine 0.66, noradrenaline 0.77, serotonin 0.76 nm (our measurement of the coordinates of the Chemical Component Dictionary records GLU, ABU, GLY, ACH, LDP, LNR, SRO) | measured |
+| how like the human protein the rat and mouse proteins drawn are: residues identical | `LIKE_HUMAN: { snare: 98.6, syt: 98.1, ampa: 99.5, vglut: 97.8 } as Record<string, number>` | synaptobrevin-2 99.1%, syntaxin-1A 98.6%, SNAP-25 100%, synaptotagmin-1 98.1%, GluA2 99.5%, VGLUT2 97.8% (rat); V-ATPase subunit A 98.1%, synaptophysin 95.2% (mouse) (our alignment of the UniProt sequences; the other 15 kinds of subunit of the pump were not compared) | measured |
+| half the width of the strip of synapse drawn, and how far the membranes run back from the plane they are cut along: a choice | `STRIP_DRAWN: [46, 9]` |  | choice |
+| where each protein stands along the strip (x): a choice | `PLACE_DRAWN: { sert: -33, snare: 19, cav: 34, nachr: -35, m2: -19, ampa: 5, gabaa: 29 } as Record<string, number>` |  | choice |
+| the vesicle: its middle (x), the gap left between it and the membrane, and where on it the pump and the transporter sit (degrees from its top): a choice | `VESICLE_DRAWN: [-8, 6, -50, 55]` |  | choice |
+| the gap left between a membrane and a protein that is not in it, and round a protein in its hole: a choice | `GAP_DRAWN: [3, 0.3]` |  | choice |
 
 ## Cerebral cortex and glia
 
@@ -289,6 +318,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | astrocytes shown: across | `ASTRO: [68, 122] as number[]` | 68 to 122 um (our measurement of three machine-segmented cells) | measured |
 | blood vessels of the block: usual width, length in each cubic millimetre, share of the volume | `VESSEL: [5.0, 257, 0.0072] as number[]` | median 5.0 um (3.7 to 7.2 for the middle 80%), 257 mm per cubic mm, 0.72% (our measurement of the data set's vessel mask in this block) | measured |
 | cells in the whole sample by the data set's own table: all, neurons, glia; glia for each neuron; share that are oligodendrocytes | `CELLS: [49379, 16087, 32315, 2.0, 0.41] as number[]` | 49,379; 16,087; 32,315; 2.0; 41% (our count of the data set's table of cell bodies) | measured |
+| cell bodies with their centre in the block: all, neurons, glia; glial cells for each neuron in layers I to VI | `IN_BLOCK: [14177, 5857, 8140, 1.4] as number[]` | 14,177; 5,857; 8,140; 1.4 (our count of the data set's table of cell bodies inside the block; 180 more are blood-vessel cells or unclassed) | measured |
+| neurons in each cubic millimetre of layers I to VI, to the nearest thousand | `DENSITY: [6, 47, 20, 43, 19, 15] as number[]` | 6,300; 46,900; 20,200; 42,600; 19,200; 15,100 (our count of cell bodies by layer in the block, over the volume of each layer between the authors' borders; on the data set's 8 nm grid, which the paper says is compressed 28% in the cutting direction (true pixel 5.55 by 4 nm), so densities in the uncut tissue are about 28% lower; shrinkage from fixing unknown) | measured |
 
 ## Cerebellar cortex
 
@@ -484,6 +515,26 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | foramen ovale | `FO: 6` | mean foramen ovale width increased from 3 mm at 18 weeks to 6 mm at term (Kiserud T, Rasmussen S, Ultrasound Obstet Gynecol 2001;17:119 (PMID 11251919, abstract); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11251919&rettype=abstract&retmode=text) | measured |
 | the placenta: across and thick | `PLACENTA: [200, 25]` | normal placenta about 22 cm in diameter, 2 to 2.5 cm thick (Rathbun KM, Hildebrand JP, Placenta Abnormalities, StatPearls 2022 (PMID 29083591, abstract); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29083591&rettype=abstract&retmode=text). Another StatPearls page (20 cm by 3 cm) was seen only in a search snippet | measured |
 | length of umbilical cord drawn; in life it is about 500-600 mm and coiled | `CORD_DRAWN: 150` |  | choice |
+
+## Fetal heart and great vessels (real)
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per millimetre: 14 times the size of the atlas | `U: 0.014` |  | choice |
+| the fetuses that were averaged: their age in weeks of gestation, from and to, and how many | `AGE: [29, 34], FETUSES: [28, 29]` | "third-trimester singleton pregnancies (gestational age 29 to 34 weeks)"; 29 fetuses without reported anomalies by the atlas's README, 28 healthy controls by the paper's abstract (Uus et al. 2022, J Cardiovasc Magn Reson 24:71; https://doi.org/10.1186/s12968-022-00902-z) | measured |
+| everything labelled: across, high, front to back (mm); and the size of a voxel | `ALL: [36.0, 65.4, 48.6], VOXEL: 0.6` | 36.0 by 65.4 by 48.6 mm; 0.6 mm (our measurement of the KCL fetal heart MRI atlas, normal heart; https://gin.g-node.org/kcl_cdb/fetal_heart_mri_atlases) | measured |
+| the blood of the four chambers together: across, high, front to back (mm) and its volume (mL) | `HEART: [34.8, 26.4, 38.4, 10.1] as number[]` | 34.8 by 26.4 by 38.4 mm; 10.1 mL (our measurement of the same atlas) | measured |
+| blood in the right atrium, right ventricle, left atrium and left ventricle (mL) | `BLOOD: [3.25, 2.8, 1.63, 2.38] as number[]` | 3.25, 2.80, 1.63 and 2.38 mL, a blur over the whole heartbeat (our measurement of the same atlas) | measured |
+| least distance between the blood of the two atria, and of the two ventricles (mm) | `GAP: [1.5, 2.8]` | 1.5 and 2.8 mm, with nothing labelled between (our measurement of the same atlas) | measured |
+| pulmonary trunk: across and long (mm) | `TRUNK: [7.9, 9.5]` | 7.9 mm (6.8 to 8.3), 9.5 mm from the ventricle to where it divides (our measurement of the same atlas: the circle of equal area on sections across the vessel) | measured |
+| the aorta, across (mm): ascending part and arch; its narrowest place, the isthmus, and the length that is under 4 mm; descending part | `AORTA: [5.4, 3.0, 5, 5.8] as number[]` | 5.4 (4.9 to 6.1); 3.0 and 5 mm; 5.8 (5.6 to 6.0) (our measurement of the same atlas) | measured |
+| arterial duct (ductus arteriosus): across, and the length of its label (mm) | `DUCT: [3.8, 15.5]` | 3.8 mm (3.6 to 4.7); 15.5 mm (our measurement of the same atlas) | measured |
+| right and left pulmonary artery, across (mm) | `LUNG_ARTERIES: [2.6, 2.8]` | 2.6 and 2.8 mm (our measurement of the same atlas) | measured |
+| pulmonary veins: separate pieces labelled, and the blood in them (mL) | `LUNG_VEINS: [5, 0.13]` | 5 pieces, 0.13 mL (our measurement of the same atlas) | measured |
+| brachiocephalic, left common carotid and left subclavian artery, across (mm) | `ARCH_BRANCHES: [2.8, 2.2, 2.3] as number[]` | 2.8, 2.2 and 2.3 mm; at 3 to 5 voxels across these are good to about 0.6 mm (our measurement of the same atlas) | measured |
+| superior vena cava, across; inferior vena cava, across, at its widest, and the length labelled (mm) | `SVC: 5.0, IVC: [3.4, 5.3, 27] as number[]` | 5.0; 3.4, 5.3 and 27 (our measurement of the same atlas) | measured |
+| left brachiocephalic (innominate) vein, arch of the azygos vein, and trachea, across (mm) | `OTHERS: [3.1, 2.3, 3.5] as number[]` | 3.1, 2.3 and 3.5 mm (our measurement of the same atlas) | measured |
+| length of descending aorta labelled (mm) | `DESCENDING: 39` | 39 mm (our measurement of the same atlas) | measured |
 
 ## Lymph node
 
@@ -769,6 +820,20 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | fetal capillary | `CAP: 13` | mean vessel diameter of the terminal villi 12.3 um (vessel casts) or 14.5 um (semithin sections); sinusoidal dilations up to 50 um (Kaufmann et al. 1985, Anat Embryol 173:203-214 (PMID 4083522); https://pubmed.ncbi.nlm.nih.gov/4083522/) | measured |
 | red blood cell | `RBC: 7.8` | human red cells approximately 7.5 to 8.7 um in diameter and 1.7 to 2.2 um in thickness (Diez-Silva et al. 2010, MRS Bull (PMC2998922); https://pmc.ncbi.nlm.nih.gov/articles/PMC2998922/) | measured |
 | the mouth of a spiral artery as drawn. In life it is far wider than this whole view: about 2.5 mm at its mouth at term, 0.4-0.5 mm upstream (Burton et al. 2009, Placenta; https://pmc.ncbi.nlm.nih.gov/articles/PMC2697319/) | `SPIRAL_DRAWN: 120` |  | choice |
+
+## Placental villi: a real block
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 1,700 times life size | `U: 0.0017` |  | choice |
+| the block: its side (um), the size of a voxel (um), its volume (cubic mm) | `BLOCK: [518.4, 0.81, 0.139]` | 640 voxels of 0.81 um, so 518.4 um; 0.139 cubic mm (our measurement of BioImage Archive S-BIAD4303, scan DAPHNE-61_167971; https://doi.org/10.6019/S-BIAD4303) | measured |
+| the plane, in micrometres in front of the middle of the block, beyond which the villi are left out so that the inside can be seen. A drawing choice | `CUT: 40.5` |  | choice |
+| half the width of the bars of the drawn frame (um). A drawing choice | `BAR: 1.5` |  | choice |
+| share of the block that is villous tissue (its vessels included) and that is the space between; share of tissue in the whole scan of 1.63 by 1.30 by 1.63 mm | `TISSUE: [0.548, 0.452, 0.72]` | 54.8% and 45.2%; 72.0% (our measurement of the same scan) | measured |
+| surface of the villi: in the block (square mm), for each cubic mm of placenta, for each cubic mm of villous tissue | `SURFACE: [2.78, 19.9, 36.4]` | 2.78; 19.9; 36.4 (our measurement of the same scan) | measured |
+| how thick the villi are, as the widest ball that fits at each place, by volume: the median and the thickest place (um); the shares under 40, from 40 to 80, from 80 to 150 and over 150 um | `THICK: [68, 208], SHARES: [0.155, 0.483, 0.282, 0.08] as number[]` | 68 and 208 um; 15.5%, 48.3%, 28.2% and 8.0% (our measurement of the same scan) | measured |
+| the hollow of the vessels: its share of the volume of the villi; its width, as the widest ball that fits, by volume: median and widest (um); the share of it under 10 um wide; the separate pieces it is in | `VESSELS: [0.092, 40, 71, 0.065, 90] as number[]` | 9.2%; 40 and 71 um; 6.5%; 90 pieces, the largest holding 72% (our measurement of the same scan) | measured |
+| how much of the thick villi (80 um and over) and of the thinner ones the vessel mark fills | `FILLED: [0.23, 0.013]` | 23.0% and 1.3% (our measurement of the same scan) | measured |
 
 ## Skin
 

@@ -1,0 +1,133 @@
+{
+  "about": "The two data sets behind web/public/assets/micro-villi.glb and micro-fetalheart.glb: where they come from, their licences as stated on their own pages, what was done to them, and what is doubtful. The numbers are in measure-placenta.json and measure-fetalheart.json; the same account in prose is in the docstring of build.py.",
+  "read_on": "2026-12-08",
+  "data_sets": [
+    {
+      "scene": "villi",
+      "file": "micro-villi.glb",
+      "unit": "micrometres",
+      "name": "Human Placenta Data, Crops and Tissue Segmentation of Synchrotron micro-CT images (BioImage Archive S-BIAD4303)",
+      "doi": "10.6019/S-BIAD4303",
+      "released": "2026-10-28",
+      "urls": {
+        "record": "https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD4303",
+        "record_api_that_was_read": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD4303",
+        "villi_labels": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VILLI_SEGMENTATION/DAPHNE-61_167971-CROP_VILLI.tif",
+        "vessel_labels": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VASCULATURE_SEGMENTATION/DAPHNE-61_167971-CROP_VASCULATURE.tif",
+        "file_tables": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VILLI_SEGMENTATION.tsv"
+      },
+      "licence": {
+        "name": "CC0 1.0",
+        "sentence": "License: CC0",
+        "url_attached_to_that_field": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "stated_at": "the License field of the study record, https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD4303 (read through the record's API; the page itself is drawn by script)"
+      },
+      "citation": "Darrow M, Kersley S, Pennington A, Adebo D (Rosalind Franklin Institute). Human Placenta Data, Crops and Tissue Segmentation of Synchrotron micro-CT images. BioImage Archive, S-BIAD4303, doi:10.6019/S-BIAD4303.",
+      "citation_note": "The record asks for no particular citation. It lists King ONF, Bellos D, Basham M 2022 (Volume Segmantics, doi:10.21105/joss.04691) and Ando Y et al. 2026 (the resin contrast agent, doi:10.1039/d6ma00511j). The method of imaging placenta this way: Tun WM et al. 2021, J R Soc Interface 18:20210140, doi:10.1098/rsif.2021.0140.",
+      "species": "Homo sapiens",
+      "tissue": "placenta, villous parenchyma; a punch biopsy of about 3 x 3 x 9 mm embedded in wax",
+      "specimen": "DAPHNE-61, scan 167971. Record: \"A placenta associated with Normal pathology outcome and Normal pathology was prepared with Dual perfusion\". Perfused from the maternal and fetal sides for 3 h, fixed with zinc fixative from the maternal side, resin contrast agent infused into the fetal circulation. Delivered by caesarean section; the age at delivery is not recorded.",
+      "method": "synchrotron X-ray micro-CT, Diamond Light Source beamline I13-2, filtered polychromatic beam of 8-30 keV, x8 optical magnification",
+      "voxel_size": "0.81 um isotropic (record: \"0.81 µm isotropic pixel size\"; file tables: \"0.81 micron/voxel\"; the TIFF headers carry no pixel size)",
+      "volume": "2010 x 1610 x 2010 voxels (1.63 x 1.30 x 1.63 mm) for each of the two label files; int64; values 0 and 1 only",
+      "segmentation": "A U-Net (Volume Segmantics) trained on small manually labelled cubes, \"then manually edit results; this process is iterated on progressively larger images\". Machine-made and hand-corrected; not a fully proofread tracing.",
+      "what_was_done": [
+        "A block of 640 x 640 x 640 voxels (518.4 um cube; voxels z 400-1040, y 0-640, x 100-740) read from both label files. It was chosen by scoring every 518 um block of the scan for a low share of tissue, a high share of thin villi and the presence of large and small vessels.",
+        "Both masks binned 2 x 2 x 2 to 1.62 um; the vessel mask added to the villi mask so that the villi are solid; specks removed (villi components under 4,000 cubic um: 462 of them, 0.03 % of the volume; vessel components under 500 cubic um: 481, 0.3 %).",
+        "Gaussian blur (sigma 2.4 um villi, 1.6 um vessels), then marching cubes at 0.5 after padding with zeros, so that surfaces are closed where tissue meets the faces of the block.",
+        "For the cut version the blurred villi field is set to zero in front of the plane z = +40 um before meshing, so the cut is closed by a flat face.",
+        "Welded and thinned with fast_simplification (villi 3.87 M triangles to 56,000; cut villi 2.11 M to 40,000; vessels 877,000 to 48,000). The flat triangles lying on the faces of the block or on the cut plane are put in nodes of their own.",
+        "Axes turned (x = scan x, y = minus scan y, z = scan z: a proper rotation) and the middle of the block moved to the origin. The anatomical orientation of the biopsy is not recorded."
+      ],
+      "nodes": {
+        "villi": "the villous surface (the boundary with the space for maternal blood), whole block; 53,355 triangles",
+        "villi_block_faces": "flat faces where the six sides of the block cut through tissue; a cut, not anatomy; 2,645",
+        "villi_cut": "the villous surface with everything in front of z = +40.5 um taken away; 37,499",
+        "villi_cut_faces": "the flat faces closing villi_cut: the cut plane and five sides of the block; 2,501",
+        "fetal_vessels": "the hollow (lumen) of the fetal vessels, whole block, closed at the faces of the block; 48,000"
+      },
+      "not_in_the_data": [
+        "the layers of the villus wall: syncytiotrophoblast and cytotrophoblast (the label is whole villous tissue)",
+        "which vessels are arteries, veins or capillaries (the vessel label has one value)",
+        "maternal blood (the space is empty: the specimen was perfused)",
+        "the basal plate (decidua) with its spiral arteries and veins, and the chorionic plate"
+      ],
+      "doubts": [
+        "The capillary loops of the terminal villi are almost absent from the vessel label: only 6.5 % of the labelled lumen is under 10 um in calibre, and the label fills 23.0 % of the villi 80 um thick and over but 1.3 % of the thinner ones (see measure-placenta.json).",
+        "Vessels were filled with resin under perfusion pressure and the tissue was fixed, dehydrated and embedded in wax: calibres may be distended (vessels) or shrunk (tissue). The record gives no correction.",
+        "Villi that touch are merged in the mask, so local thickness over-reads there. The share of tissue varies from 44 % to 96 % between 518 um blocks of this scan (this block 55 %, whole scan 72 %).",
+        "Streaks along one axis and ragged edges in the label volume survive the blur as some ridges on the surface.",
+        "The classes terminal, intermediate and stem villus are assigned by thickness alone (under 80 um, 80 to 150 um, over 150 um); nothing in the data says which is which.",
+        "One block of one placenta. Its place in the placenta and the age at delivery are not recorded.",
+        "A triangle of the thinned surface is about 10 to 15 um long: a villus 50 um thick has about a dozen edges round it."
+      ],
+      "looked_at_and_not_used": [
+        "Scan DAPHNE-61_167977 of the same placenta: its villous mask is more fused.",
+        "EMPIAR-13952 (256-voxel cubes of labels from the same kind of data; CC0 by the EMPIAR FAQ, \"All data in EMPIAR is freely and publicly available to the global community under the CC0 license\", https://www.ebi.ac.uk/empiar/faq): its record gives no voxel size, so no real unit could be put on it.",
+        "S-BIAD999 was not opened."
+      ]
+    },
+    {
+      "scene": "fetalheart",
+      "file": "micro-fetalheart.glb",
+      "unit": "millimetres (x = the fetus's left, y = toward the head, z = front)",
+      "name": "KCL fetal heart MRI atlas: 3D black blood T2w MRI atlases of congenital aortic arch anomalies and normal fetal heart (the label map of the NORMAL heart)",
+      "urls": {
+        "repository": "https://gin.g-node.org/kcl_cdb/fetal_heart_mri_atlases",
+        "labels": "https://gin.g-node.org/kcl_cdb/fetal_heart_mri_atlases/raw/master/t2w_black_blood/t2w-heart-labels-normal-06.nii.gz",
+        "label_key": "https://gin.g-node.org/kcl_cdb/fetal_heart_mri_atlases/raw/master/t2w_black_blood/Label-descriptions-normal.txt",
+        "atlas_image_used_for_one_check": "https://gin.g-node.org/kcl_cdb/fetal_heart_mri_atlases/raw/master/t2w_black_blood/t2w-atlas-normal-06.nii.gz",
+        "paper": "https://doi.org/10.1186/s12968-022-00902-z"
+      },
+      "licence": {
+        "name": "CC0 1.0 Universal",
+        "sentence": "The fetal MRI atlases (heart and body) are distributed under the terms of the Creative Commons CC0 1.0 Universal license.",
+        "stated_at": "README.md of https://gin.g-node.org/kcl_cdb/fetal_heart_mri_atlases ; the LICENSE file of the repository is the CC0 1.0 Universal text",
+        "credit_asked_for": "In case you found this resource useful please give appropriate credit to the atlases: SVRTK fetal MRI atlas repository: https://gin.g-node.org/kcl_cdb/fetal_heart_mri_atlases/"
+      },
+      "citation": "Uus A, van Poppel MPM, Steinweg JK, Grigorescu I, Ramirez Gilliland P, Egloff Collado A, Roberts TA, Hajnal JV, Rutherford M, Lloyd DFA, Pushparajah K, Deprez M. 3D black blood cardiovascular magnetic resonance atlases of congenital aortic arch anomalies and the normal fetal heart: application to automated multi-label segmentation. J Cardiovasc Magn Reson 24, 71 (2022). doi:10.1186/s12968-022-00902-z (article CC BY 4.0; PMC9753334).",
+      "species": "Homo sapiens, in utero",
+      "subjects": "The normal atlas is an average of the healthy fetuses of the study: 29 \"without reported anomalies\" by the README, 28 healthy controls by the paper's abstract.",
+      "gestational_age": "29 to 34 weeks (paper: \"third-trimester singleton pregnancies (gestational age 29 to 34 weeks)\"); one average over that range, not a single age",
+      "method": "MRI at 1.5 T, black-blood T2-weighted single-shot turbo spin echo stacks, motion-corrected by deformable slice-to-volume reconstruction, registered and averaged into an atlas with MIRTK",
+      "voxel_size": "0.6 mm isotropic (NIfTI header); 166 x 178 x 182 voxels; axes R-A-S",
+      "segmentation": "\"a clinician (MvP) with 5 years of fetal CMR experience manually segmented 20 labels of main cardiovascular structures using ITK-SNAP\" on the averaged image. The key file and the volume hold 19 labels.",
+      "labels_are": "blood (lumen), not wall. Flowing blood is dark in black-blood images and the labels lie on the dark signal: mean atlas intensity inside each label 214 to 812, against 470 to 1950 in the unlabelled shell 1 to 3 voxels outside it (computed here from the atlas image).",
+      "label_key": {
+        "1": ["Inferior vena cava", "ivc"], "2": ["Superior vena cava", "svc"], "3": ["Left pulmonary artery", "left_pulmonary_artery"],
+        "4": ["Right pulmonary artery", "right_pulmonary_artery"], "5": ["Ascending aorta and aortic arch", "aorta_ascending_and_arch"],
+        "6": ["Arterial duct", "arterial_duct"], "7": ["Descending aorta", "aorta_descending"], "8": ["Main pulmonary artery", "pulmonary_trunk"],
+        "9": ["Left subclavian artery", "left_subclavian_artery"], "10": ["Brachiocephalic artery", "brachiocephalic_artery"],
+        "11": ["Left common carotid artery", "left_common_carotid_artery"], "12": ["Pulmonary veins", "pulmonary_veins"],
+        "13": ["Azygos vein (arch)", "azygos_vein"], "14": ["Innominate (brachiocephalic) vein", "innominate_vein"],
+        "18": ["Left ventricle", "left_ventricle"], "19": ["Left atrium", "left_atrium"], "20": ["Right ventricle", "right_ventricle"],
+        "21": ["Right atrium", "right_atrium"], "22": ["Trachea", "trachea"]
+      },
+      "what_was_done": [
+        "For each label: marching cubes of its binary mask at 0.5 on the 0.6 mm grid (padded, so closed).",
+        "Taubin smoothing of the mesh (lambda 0.5, mu -0.53, 20 passes): takes off the voxel staircase without shrinking; volumes change by +0.3 % to +2.6 %.",
+        "Voxel to millimetres with the NIfTI affine, then a proper rotation to x = left, y = superior, z = anterior; the middle of the bounding box of all labels moved to the origin.",
+        "No thinning: 74,086 triangles in 19 nodes, all watertight."
+      ],
+      "how_calibres_were_measured": "The circle with the same area as the lumen on planes perpendicular to the centreline (the mask resampled on a 0.15 mm grid); the median over the middle 70 % of the vessel's length. For the short pulmonary trunk the axis is the straight line from its contact with the right ventricle to its contact with the duct and branch arteries. The isthmus is read on the aorta taken as one tube (labels 5 and 7 together).",
+      "not_in_the_data": [
+        "the foramen ovale: there is no opening and no label; the blood of the two atria is two separate objects 1.5 mm apart at the nearest",
+        "the ductus venosus, the umbilical vein and arteries, the placenta, the liver, the lungs",
+        "heart muscle, septa, valves, vessel walls, coronary arteries"
+      ],
+      "doubts": [
+        "A population average (28 or 29 fetuses over five weeks of age), not one heart: sizes should be quoted as about, with the age range.",
+        "The images are not gated to the heartbeat: chambers are a blur over the cardiac cycle. The paper says black-blood imaging has \"limited value for inspection of cardiac chambers\" and that the chamber labels \"were added to the atlases primarily for completeness\". Chamber volumes are the least certain numbers.",
+        "Small vessels are 2 to 3 mm across, 3 to 5 voxels: their calibres are good to about 0.6 mm.",
+        "Where one label hands over to the next along a continuous vessel (arch to descending aorta, trunk to duct) is the labeller's convention; the length of the duct depends on it.",
+        "No label reaches the edge of the atlas volume: every vessel stops where the labelling stopped and is closed there by a rounded cap that is not anatomy.",
+        "Where two labels touch, each node is closed along the shared boundary, and as each is smoothed on its own the two surfaces can overlap or gap by a fraction of a voxel.",
+        "The label Trachea is darker than its surroundings in the atlas image like the blood labels; whether it marks the fluid inside the trachea or the whole trachea was not established."
+      ]
+    }
+  ],
+  "software": {
+    "added": "nibabel 5.3.3 (MIT). Do not install nibabel 5.5: it requires numpy 2, which bpy 5.0.1 does not accept.",
+    "used": "numpy, scipy, scikit-image (marching cubes), tifffile, fast_simplification, matplotlib (previews)"
+  }
+}

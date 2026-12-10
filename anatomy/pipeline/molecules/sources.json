@@ -91,6 +91,66 @@
    "what": "catalytic part of human HMG-CoA reductase with simvastatin, four chains",
    "method": "X-ray, 2.33 A",
    "used_in": "cholesterol"
+  },
+  "7MIY": {
+   "what": "human N-type voltage-gated calcium channel Cav2.2: alpha-1B (chain A), beta-3 (C), alpha-2/delta-1 (D), with sugar chains (Homo sapiens (all three chains))",
+   "method": "cryo-EM, 3.1 A",
+   "used_in": "synapsemol"
+  },
+  "3HD7": {
+   "what": "neuronal SNARE complex with its membrane anchors: synaptobrevin-2 (A), syntaxin-1A (B), SNAP-25 (C, D) (Rattus norvegicus (all chains))",
+   "method": "X-ray, 3.4 A",
+   "used_in": "synapsemol"
+  },
+  "5W5C": {
+   "what": "synaptotagmin-1, C2A and C2B domains (chain F), from the primed SNARE-complexin-synaptotagmin complex (Rattus norvegicus (all chains))",
+   "method": "X-ray, 1.85 A",
+   "used_in": "synapsemol"
+  },
+  "5I6X": {
+   "what": "human serotonin transporter (chain A; three stabilising mutations: Y110A, I291A, T439S) with paroxetine at the central site (Homo sapiens (transporter); Mus musculus (antibody chains B, C: left out))",
+   "method": "X-ray, 3.14 A",
+   "used_in": "synapsemol"
+  },
+  "9BRA": {
+   "what": "V-ATPase (state 2) with synaptophysin, in synaptic vesicles isolated from brain: 33 chains (Mus musculus (all chains, natural source))",
+   "method": "cryo-EM, 4.3 A",
+   "used_in": "synapsemol"
+  },
+  "8SBE": {
+   "what": "vesicular glutamate transporter 2 (chain A) (Rattus norvegicus)",
+   "method": "cryo-EM, 3.8 A",
+   "used_in": "synapsemol"
+  },
+  "4EY7": {
+   "what": "human acetylcholinesterase, two subunits (A, B), with donepezil in each (Homo sapiens)",
+   "method": "X-ray, 2.35 A",
+   "used_in": "synapsemol"
+  },
+  "3KG2": {
+   "what": "AMPA receptor GluA2, four subunits (A-D; eight point mutations for crystallization), closed, with the blocker ZK 200775 (Rattus norvegicus)",
+   "method": "X-ray, 3.6 A",
+   "used_in": "synapsemol"
+  },
+  "9GU3": {
+   "what": "human adult muscle nicotinic acetylcholine receptor: two alpha (A, L), beta (B), delta (D), epsilon (E), with two acetylcholine, desensitised (Homo sapiens (receptor; the green fluorescent protein spliced into epsilon has no coordinates); Rattus norvegicus (antibody chains C, F, G, H: left out))",
+   "method": "cryo-EM, 2.64 A",
+   "used_in": "synapsemol"
+  },
+  "6HUO": {
+   "what": "human GABA-A receptor: two alpha-1 (A, D), two beta-3 (B, E), gamma-2 (C), with two GABA and one alprazolam (Homo sapiens (receptor; the signal peptide of alpha-1, not in the coordinates, is bovine); Lama glama (antibody chain G: left out))",
+   "method": "cryo-EM, 3.26 A",
+   "used_in": "synapsemol"
+  },
+  "7T8X": {
+   "what": "human muscarinic M2 receptor (chain A) with acetylcholine, on its G protein Go: alpha-o (B), beta-1 (C), gamma-2 (D) (Homo sapiens (receptor and all three G protein chains); Mus musculus (antibody fragment E: left out))",
+   "method": "cryo-EM, 3.21 A",
+   "used_in": "synapsemol"
+  },
+  "3SOA": {
+   "what": "human CaMKII alpha (with the linker of beta-7; mutations K42M, D135N, T306V), twelve subunits, autoinhibited (Homo sapiens)",
+   "method": "X-ray, 3.55 A",
+   "used_in": "synapsemol"
   }
  }
 }

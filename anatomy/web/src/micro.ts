@@ -13,6 +13,8 @@ import { scene as nucleotidesynthesis } from './micro/nucleotidesynthesis.ts';
 import { scene as mouseembryo } from './micro/mouseembryo.ts';
 import { scene as realcell } from './micro/realcell.ts';
 import { scene as synapsemol } from './micro/synapsemol.ts';
+import { scene as villi } from './micro/villi.ts';
+import { scene as fetalheart } from './micro/fetalheart.ts';
 import { scene as neurons } from './micro/neurons.ts';
 import { scene as synapse } from './micro/synapse.ts';
 import { scene as muscle } from './micro/muscle.ts';
@@ -72,4 +74,4 @@ import { scene as nucleotide } from './micro/nucleotide.ts';
 import { scene as filaments } from './micro/filaments.ts';
 import { scene as gluconeogenesis } from './micro/gluconeogenesis.ts';
 
-export const MICRO: MicroScene[] = [cell, realcell, membrane, metabolism, atp, gluconeogenesis, glycogen, pentose, fat, lipogenesis, cholesterol, nitrogen, aminoacids, nucleotide, nucleotidesynthesis, dna, protein, mitosis, meiosis, neuron, neurons, synapse, synapsemol, cortex, cerebellum, cord, retina, corti, tastebud, olfactory, muscle, sarcomere, filaments, cardiac, smooth, airway, alveolus, blood, vessels, fetal, lymphnode, spleen, thymus, tooth, gastric, villus, colon, liver, islet, pituitary, pineal, adrenal, thyroid, nephron, bladder, testis, sperm, follicle, endometrium, embryo, germlayers, mouseembryo, embryo8, fetus, placenta, skin, bone, marrow, joint, cartilage];
+export const MICRO: MicroScene[] = [cell, realcell, membrane, metabolism, atp, gluconeogenesis, glycogen, pentose, fat, lipogenesis, cholesterol, nitrogen, aminoacids, nucleotide, nucleotidesynthesis, dna, protein, mitosis, meiosis, neuron, neurons, synapse, synapsemol, cortex, cerebellum, cord, retina, corti, tastebud, olfactory, muscle, sarcomere, filaments, cardiac, smooth, airway, alveolus, blood, vessels, fetal, fetalheart, lymphnode, spleen, thymus, tooth, gastric, villus, colon, liver, islet, pituitary, pineal, adrenal, thyroid, nephron, bladder, testis, sperm, follicle, endometrium, embryo, germlayers, mouseembryo, embryo8, fetus, placenta, villi, skin, bone, marrow, joint, cartilage];
