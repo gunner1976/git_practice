@@ -1,8 +1,8 @@
 #!/bin/sh
-# Exact downloads for micro-liverreal.glb, and the build. Usage:  sh fetch.sh <work dir>      (default: the parent of this folder)
+# Exact downloads for micro-liverreal.glb, and the build. Usage:  sh fetch.sh <work dir>   (downloads go to <work dir>/dl, results to <work dir>)
 # Source: OpenOrganelle jrc_mus-liver, public bucket s3://janelia-cosem-datasets (HTTPS, no credentials), licence CC BY 4.0.
 set -e
-HERE=$(cd "$(dirname "$0")" && pwd); WORK=${1:-"$HERE/.."}; DL="$WORK/dl"; mkdir -p "$DL/licence"
+HERE=$(cd "$(dirname "$0")" && pwd); WORK=${1:?usage: sh fetch.sh <work dir outside the repository>}; DL="$WORK/dl"; mkdir -p "$DL/licence"
 # 1. the licence and citation records (figshare = the DOI landing pages' own API; DataCite = the DOI registry):
 #    16913047 the images, 20133356 the ariadne.ai segmentations; 24128700 and 24135486 the two larger liver sets looked at and not used
 for id in 16913047 20133356 24128700 24135486; do
