@@ -161,6 +161,21 @@
    "what": "human carbonic anhydrase II with carbon dioxide in the active site (the carbon dioxide molecule, residue 301 of chain A, used)",
    "method": "X-ray, 1.1 A",
    "used_in": "metabolism"
+  },
+  "9SPI": {
+   "what": "human 80S ribosome with A-, P- and E-site tRNAs and mRNA (Rozman et al. 2026, Nature 651:533)",
+   "method": "cryo-EM, 2.4 A",
+   "used_in": "ribosome"
+  },
+  "7K00": {
+   "what": "Escherichia coli 70S ribosome (the two subunits used; Watson et al. 2020, eLife 9:e60482)",
+   "method": "cryo-EM, 1.98 A",
+   "used_in": "ribosome"
+  },
+  "1EHZ": {
+   "what": "yeast phenylalanine tRNA (Shi and Moore 2000, RNA 6:1091)",
+   "method": "X-ray, 1.93 A",
+   "used_in": "ribosome"
   }
  }
 }
