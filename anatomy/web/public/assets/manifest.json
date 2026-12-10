@@ -161293,6 +161293,7 @@
   "osteocytes": "micro-osteocytes.glb",
   "spleenreal": "micro-spleenreal.glb",
   "nucleotide": "micro-nucleotide.glb",
-  "mitosisreal": "micro-mitosisreal.glb"
+  "mitosisreal": "micro-mitosisreal.glb",
+  "touch": "micro-touch.glb"
  }
 }

@@ -1,0 +1,669 @@
+{
+ "about": "The three data sets behind web/public/assets/micro-touch.glb: where they come from, their licence as stated on their own records, what was done to each mesh, and what is doubtful. The numbers are in measurements.json; the same account in prose is in the docstring of build.py.",
+ "read_on": "2026-12-10",
+ "scene": "touch",
+ "file": "micro-touch.glb",
+ "unit": "micrometres",
+ "paper": {
+  "citation": "Handler A, Zhang Q, Pang S, Nguyen TM, Iskols M, Nolan-Tamariz M, Cattel S, Plumb R, Sanchez B, Ashjian K, Shotland A, Brown B, Kabeer M, Turecek J, DeLisle MM, Rankin G, Xiang W, Pavarino EC, Africawala N, Santiago C, Lee W-CA, Xu CS, Ginty DD. Three-dimensional reconstructions of mechanosensory end organs suggest a unifying mechanism underlying dynamic, light touch. Neuron 111(20):3211-3229.e9 (2023).",
+  "doi": "10.1016/j.neuron.2023.08.023",
+  "pmid": "37725982",
+  "pmc": "PMC10773061",
+  "where_checked": "the DOI is listed under \"references\" of the figshare records 23969115 (Pacinian segmentation) and 23969106, 23969112, 23969052 (the three image records), and as IsSupplementTo on DataCite; title, journal, volume, issue and pages from Europe PMC (search by that DOI); the text read is the author manuscript PMC10773061 (NCBI efetch)",
+  "note": "The segmentation records of the Meissner corpuscle and the hair follicle (23969109, 23969061) name the paper only as \"Publication: Handler et al., 2023\" and link to their image records, which carry the DOI."
+ },
+ "licence_summary": "CC BY 4.0 on all three segmentation records and on the three image records (figshare), \"Creative Commons Attribution 4.0 International\" on DataCite, and \"License: CC-BY-4.0\" in the AWS Open Data registry entry of the bucket (https://github.com/awslabs/open-data-registry/blob/main/datasets/janelia-cosem.yaml). Attribution: cite the paper and the data records.",
+ "data_sets": [
+  {
+   "organ": "Meissner corpuscle (doubly innervated)",
+   "name": "jrc_mus-meissner-corpuscle-2",
+   "title": "Segmentation of isotropic 3D electron microscopy (FIB-SEM) data of mouse double-innervated Meissner corpuscle (jrc_mus-meissner-corpuscle-2)",
+   "doi_segmentation": "10.25378/janelia.23969109.v1",
+   "doi_images": "10.25378/janelia.23969106.v1",
+   "urls": {
+    "record": "https://doi.org/10.25378/janelia.23969109",
+    "record_api_that_was_read": "https://api.figshare.com/v2/articles/23969109",
+    "datacite": "https://api.datacite.org/dois/10.25378/janelia.23969109",
+    "images_record": "https://doi.org/10.25378/janelia.23969106",
+    "viewer": "https://openorganelle.janelia.org/datasets/jrc_mus-meissner-corpuscle-2",
+    "meshes": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-meissner-corpuscle-2/neuroglancer/mesh/<label>/<segment id>"
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "sentence": "\"license\": {\"value\": 1, \"name\": \"CC BY 4.0\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "stated_at": "the licence field of the figshare record of the segmentation (read through the API; the landing page is drawn by script)",
+    "datacite_rights": "Creative Commons Attribution 4.0 International",
+    "images_record_licence": "CC BY 4.0"
+   },
+   "citation": "Technology Group, FIB-SEM; Handler, Annie; Zhang, Qiyu; Pang, Song; Nguyen, Tri M.; Iskols, Michael; et al. (2023). Segmentation of isotropic 3D electron microscopy (FIB-SEM) data of mouse double-innervated Meissner corpuscle (jrc_mus-meissner-corpuscle-2). Janelia Research Campus. Dataset. https://doi.org/10.25378/janelia.23969109.v1",
+   "published": "2023-10-31",
+   "references_on_the_records": [
+    "https://doi.org/10.1016/j.neuron.2023.08.023",
+    "https://doi.org/10.25378/janelia.23969106"
+   ],
+   "species": "Mus musculus",
+   "specimen": "Double-innervated Meissner corpuscle from the forepaw of a 3-week-old C57BL/6J WT mouse",
+   "voxel_size_nm": "6 x 6 x 6 (x, y, z)",
+   "volume_um": "74.1 x 55.1 x 69.6 (x, y, z)",
+   "record_says": "This dataset contains manually proofread automatic segmentation of the FIB-SEM dataset in jrc_mus-meissner-corpuscle-2.",
+   "frame": {
+    "centre_um": [
+     41.0,
+     14.2,
+     29.5
+    ],
+    "rotation": [
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "move_um": [
+     -33.0,
+     73.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "organ": "guard hair follicle: the lanceolate complex and the circumferential endings",
+   "name": "jrc_mus-guard-hair-follicle",
+   "title": "Segmentation of isotropic 3D electron microscopy (FIB-SEM) data of mouse guard hair follicle (jrc_mus-guard-hair-follicle)",
+   "doi_segmentation": "10.25378/janelia.23969061.v1",
+   "doi_images": "10.25378/janelia.23969052.v1",
+   "urls": {
+    "record": "https://doi.org/10.25378/janelia.23969061",
+    "record_api_that_was_read": "https://api.figshare.com/v2/articles/23969061",
+    "datacite": "https://api.datacite.org/dois/10.25378/janelia.23969061",
+    "images_record": "https://doi.org/10.25378/janelia.23969052",
+    "viewer": "https://openorganelle.janelia.org/datasets/jrc_mus-guard-hair-follicle",
+    "meshes": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-guard-hair-follicle/neuroglancer/mesh/<label>/<segment id>"
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "sentence": "\"license\": {\"value\": 1, \"name\": \"CC BY 4.0\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "stated_at": "the licence field of the figshare record of the segmentation (read through the API; the landing page is drawn by script)",
+    "datacite_rights": "Creative Commons Attribution 4.0 International",
+    "images_record_licence": "CC BY 4.0"
+   },
+   "citation": "Technology Group, FIB-SEM; Handler, Annie; Zhang, Qiyu; Pang, Song; Nguyen, Tri M.; Iskols, Michael; et al. (2023). Segmentation of isotropic 3D electron microscopy (FIB-SEM) data of mouse guard hair follicle (jrc_mus-guard-hair-follicle). Janelia Research Campus. Dataset. https://doi.org/10.25378/janelia.23969061.v1",
+   "published": "2023-10-31",
+   "references_on_the_records": [
+    "https://doi.org/10.1016/j.neuron.2023.08.023",
+    "https://doi.org/10.25378/janelia.23969052"
+   ],
+   "species": "Mus musculus",
+   "specimen": "Guard hair follicle from the back of a 3-week-old C57BL/6J WT mouse",
+   "voxel_size_nm": "6 x 6 x 6 (x, y, z)",
+   "volume_um": "88.1 x 95.9 x 77.6 (x, y, z)",
+   "record_says": "This dataset contains manually proofread automatic segmentation of the FIB-SEM dataset in jrc_mus-guard-hair-follicle.",
+   "frame": {
+    "centre_um": [
+     53.3,
+     47.0,
+     36.0
+    ],
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "move_um": [
+     -33.0,
+     -58.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "organ": "Pacinian corpuscle (axon only)",
+   "name": "jrc_mus-pacinian-corpuscle",
+   "title": "Segmentation of isotropic 3D electron microscopy (FIB-SEM) data of mouse Pacinian corpuscle (jrc_mus-pacinian-corpuscle)",
+   "doi_segmentation": "10.25378/janelia.23969115.v1",
+   "doi_images": "10.25378/janelia.23969112.v1",
+   "urls": {
+    "record": "https://doi.org/10.25378/janelia.23969115",
+    "record_api_that_was_read": "https://api.figshare.com/v2/articles/23969115",
+    "datacite": "https://api.datacite.org/dois/10.25378/janelia.23969115",
+    "images_record": "https://doi.org/10.25378/janelia.23969112",
+    "viewer": "https://openorganelle.janelia.org/datasets/jrc_mus-pacinian-corpuscle",
+    "meshes": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-pacinian-corpuscle/neuroglancer/mesh/<label>/<segment id>"
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "sentence": "\"license\": {\"value\": 1, \"name\": \"CC BY 4.0\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "stated_at": "the licence field of the figshare record of the segmentation (read through the API; the landing page is drawn by script)",
+    "datacite_rights": "Creative Commons Attribution 4.0 International",
+    "images_record_licence": "CC BY 4.0"
+   },
+   "citation": "Technology Group, FIB-SEM; Handler, Annie; Zhang, Qiyu; Pang, Song; Nguyen, Tri M.; Iskols, Michael; et al. (2023). Segmentation of isotropic 3D electron microscopy (FIB-SEM) data of mouse Pacinian corpuscle (jrc_mus-pacinian-corpuscle). Janelia Research Campus. Dataset. https://doi.org/10.25378/janelia.23969115.v1",
+   "published": "2023-10-31",
+   "references_on_the_records": [
+    "https://doi.org/10.1016/j.neuron.2023.08.023",
+    "https://doi.org/10.25378/janelia.23969112"
+   ],
+   "species": "Mus musculus",
+   "specimen": "Pacinian corpuscle from the fibular periosteum membrane of a 16-week-old mixed background Plp1-EGFP mouse",
+   "voxel_size_nm": "12 x 12 x 12 (X, Y, Z)",
+   "volume_um": "58.0 x 62.5 x 291.1 (X, Y, Z)",
+   "record_says": "This dataset contains manually proofread automatic segmentation of the FIB-SEM dataset in jrc_mus-pacinian-corpuscle.",
+   "frame": {
+    "centre_um": [
+     26.8,
+     25.9,
+     143.3
+    ],
+    "rotation": [
+     [
+      0.9063077870366499,
+      0.42261826174069944,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.42261826174069944,
+      -0.9063077870366499,
+      0.0
+     ]
+    ],
+    "move_um": [
+     52.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "method": {
+  "imaging": "enhanced focused-ion-beam scanning electron microscopy (FIB-SEM), customized Zeiss systems at HHMI Janelia; 6 nm isotropic voxels (1 nA beam at 0.9 keV, 6 nm milled away for each image)",
+  "preparation": "drop-fixed in glutaraldehyde and paraformaldehyde, osmium tetroxide with potassium ferrocyanide then osmium tetroxide alone, uranyl acetate and samarium chloride, dehydrated, embedded in Durcupan resin (from the records)",
+  "tracing": "automatic, then proofread by people: a 3-D U-Net (Segway pipeline) trained on small volumes segmented by hand in webKnossos predicts affinities between voxels; proofreaders then assemble each chosen axon and cell from the fragments with MD-Seg (merge-deferred segmentation). All volumes segmented at 6 nm except the Pacinian corpuscle (12 nm). Only the cells the authors chose were reconstructed.",
+  "axes": "\"Volumes were rotated in 3-D space to align their z-axes to major anatomical axes, such as the hair shaft\" (STAR Methods)"
+ },
+ "labels": {
+  "Ab_RA_TrkB": "the A-beta rapidly adapting low-threshold mechanoreceptor (A-beta RA-LTMR) of the Meissner corpuscle: the central, more extensively wrapped axon, which the authors take to be the TrkB-positive one",
+  "Ab_Ret": "the other A-beta LTMR of the doubly innervated Meissner corpuscle, the peripheral one, taken to be Ret-positive (on average less sensitive, varying rates of adaptation)",
+  "Lamellar": "lamellar cells: the non-myelinating Schwann cells of the corpuscle; four here, cell bodies at the edge",
+  "Unmyelinated": "\"a subset of unmyelinated axons associated with the corpuscle, which may correspond to peptidergic and non-peptidergic C-fibers\"",
+  "Ab_RA": "A-beta RA-LTMR: at the hair, the heavily myelinated axons that form the 47 lanceolate endings; in the Pacinian volume, the single axon of the corpuscle",
+  "Small_lan": "four unmyelinated, small-calibre axons that form six more lanceolate endings (possibly CGRP+ fibres)",
+  "lTSC": "terminal Schwann cells of the lanceolate endings: 17, all reconstructed",
+  "Ab_field": "A-beta field-LTMR: two large, myelinated axons with circumferential endings",
+  "Ad_circ": "CGRP+ A-delta circumferential high-threshold mechanoreceptor (A-delta circ-HTMR): two small axons",
+  "cTSC": "terminal Schwann cells of the circumferential endings: seven reconstructed, a subset",
+  "CSC": "circumferential support cells, a cell type first described in the paper: four reconstructed of about 17",
+  "source": "the Results and STAR Methods of Handler et al. 2023; the records themselves give only the label names"
+ },
+ "nodes": [
+  {
+   "node": "meissner_lamellar",
+   "what": "the four lamellar cells of the corpuscle (non-myelinating Schwann cells), the half away from the viewer",
+   "data_set": "jrc_mus-meissner-corpuscle-2",
+   "label": "Lamellar",
+   "segment_ids": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "level_of_detail_read": 5,
+   "made_as": "surface",
+   "done": "authors' mesh at the level read; welded; connected pieces under 2 square um dropped; thinned by quadric edge collapse (fast_simplification); then cut: only the part with data x <= 41.0 um kept, the cut left open",
+   "triangles_read": 214504,
+   "triangles": 28999,
+   "box_um": [
+    [
+     -48.3,
+     63.3,
+     -7.3
+    ],
+    [
+     -17.1,
+     82.3,
+     0.1
+    ]
+   ]
+  },
+  {
+   "node": "meissner_axon_trkb",
+   "what": "the A-beta rapidly adapting low-threshold mechanoreceptor axon (central, more heavily wrapped; presumed TrkB+)",
+   "data_set": "jrc_mus-meissner-corpuscle-2",
+   "label": "Ab_RA_TrkB",
+   "segment_ids": [
+    1
+   ],
+   "level_of_detail_read": 4,
+   "made_as": "surface",
+   "done": "authors' mesh at the level read; welded; connected pieces under 2 square um dropped; thinned by quadric edge collapse (fast_simplification)",
+   "triangles_read": 51120,
+   "triangles": 9000,
+   "box_um": [
+    [
+     -47.8,
+     45.0,
+     -4.4
+    ],
+    [
+     -21.0,
+     81.0,
+     6.5
+    ]
+   ]
+  },
+  {
+   "node": "meissner_axon_ret",
+   "what": "the second A-beta low-threshold mechanoreceptor axon (peripheral; presumed Ret+)",
+   "data_set": "jrc_mus-meissner-corpuscle-2",
+   "label": "Ab_Ret",
+   "segment_ids": [
+    1
+   ],
+   "level_of_detail_read": 4,
+   "made_as": "surface",
+   "done": "authors' mesh at the level read; welded; connected pieces under 2 square um dropped; thinned by quadric edge collapse (fast_simplification)",
+   "triangles_read": 44958,
+   "triangles": 7000,
+   "box_um": [
+    [
+     -47.1,
+     38.1,
+     -5.4
+    ],
+    [
+     -7.4,
+     81.9,
+     5.6
+    ]
+   ]
+  },
+  {
+   "node": "meissner_axons_small",
+   "what": "eight unmyelinated small axons associated with the corpuscle (a subset; possibly C fibres)",
+   "data_set": "jrc_mus-meissner-corpuscle-2",
+   "label": "Unmyelinated",
+   "segment_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "level_of_detail_read": 3,
+   "made_as": "surface",
+   "done": "authors' mesh at the level read; welded; connected pieces under 2 square um dropped; thinned by quadric edge collapse (fast_simplification)",
+   "triangles_read": 203574,
+   "triangles": 6000,
+   "box_um": [
+    [
+     -51.7,
+     38.1,
+     -12.1
+    ],
+    [
+     -9.0,
+     80.8,
+     6.8
+    ]
+   ]
+  },
+  {
+   "node": "hair_lanceolate",
+   "what": "the six traced A-beta RA-LTMR axons with all their lanceolate endings",
+   "data_set": "jrc_mus-guard-hair-follicle",
+   "label": "Ab_RA",
+   "segment_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "level_of_detail_read": 4,
+   "made_as": "surface",
+   "done": "authors' mesh at the level read; welded; connected pieces under 2 square um dropped; thinned by quadric edge collapse (fast_simplification)",
+   "triangles_read": 755850,
+   "triangles": 30000,
+   "box_um": [
+    [
+     -80.5,
+     -91.9,
+     -32.1
+    ],
+    [
+     -5.0,
+     -36.1,
+     43.6
+    ]
+   ]
+  },
+  {
+   "node": "hair_lanceolate_small",
+   "what": "four small-calibre unmyelinated axons that form six further lanceolate endings",
+   "data_set": "jrc_mus-guard-hair-follicle",
+   "label": "Small_lan",
+   "segment_ids": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "level_of_detail_read": 3,
+   "made_as": "surface",
+   "done": "authors' mesh at the level read; welded; connected pieces under 2 square um dropped; thinned by quadric edge collapse (fast_simplification)",
+   "triangles_read": 238248,
+   "triangles": 6000,
+   "box_um": [
+    [
+     -64.5,
+     -88.5,
+     -20.7
+    ],
+    [
+     -1.2,
+     -37.1,
+     47.3
+    ]
+   ]
+  },
+  {
+   "node": "hair_tsc",
+   "what": "9 of the 17 terminal Schwann cells of the lanceolate endings (those round the far half), whole",
+   "data_set": "jrc_mus-guard-hair-follicle",
+   "label": "lTSC",
+   "segment_ids": [
+    3,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17
+   ],
+   "level_of_detail_read": 5,
+   "made_as": "surface",
+   "done": "authors' mesh at the level read; welded; connected pieces under 2 square um dropped; thinned by quadric edge collapse (fast_simplification)",
+   "triangles_read": 273462,
+   "triangles": 16000,
+   "box_um": [
+    [
+     -65.9,
+     -82.4,
+     -30.5
+    ],
+    [
+     -3.9,
+     -37.1,
+     22.3
+    ]
+   ]
+  },
+  {
+   "node": "hair_field",
+   "what": "the two A-beta field-LTMR axons: circumferential endings",
+   "data_set": "jrc_mus-guard-hair-follicle",
+   "label": "Ab_field",
+   "segment_ids": [
+    1,
+    2
+   ],
+   "level_of_detail_read": 3,
+   "made_as": "tube",
+   "done": "centre line of the authors' mesh (rings of surface vertices, 1 um bands), twigs under 2 um pruned, running mean of 3 on positions and running median of 5 on radii, radii capped at 3 times the usual, line straightened within 0.2 um, swept into closed tubes; all radii of an axon scaled by one factor so that the tubes hold the traced volume",
+   "triangles_read": 8602,
+   "triangles": 8602,
+   "box_um": [
+    [
+     -79.6,
+     -80.2,
+     -29.2
+    ],
+    [
+     -2.1,
+     -31.5,
+     48.9
+    ]
+   ],
+   "centre_line_um": 2132.6,
+   "median_diameter_um": 0.97
+  },
+  {
+   "node": "hair_adelta",
+   "what": "the two A-delta circumferential high-threshold mechanoreceptor axons (CGRP+ circ-HTMR)",
+   "data_set": "jrc_mus-guard-hair-follicle",
+   "label": "Ad_circ",
+   "segment_ids": [
+    1,
+    2
+   ],
+   "level_of_detail_read": 3,
+   "made_as": "tube",
+   "done": "centre line of the authors' mesh (rings of surface vertices, 1 um bands), twigs under 2 um pruned, running mean of 3 on positions and running median of 5 on radii, radii capped at 3 times the usual, line straightened within 0.2 um, swept into closed tubes; all radii of an axon scaled by one factor so that the tubes hold the traced volume",
+   "triangles_read": 5986,
+   "triangles": 5986,
+   "box_um": [
+    [
+     -70.2,
+     -89.8,
+     -32.1
+    ],
+    [
+     -4.9,
+     -42.5,
+     42.3
+    ]
+   ],
+   "centre_line_um": 2509.6,
+   "median_diameter_um": 0.43
+  },
+  {
+   "node": "hair_ctsc",
+   "what": "3 of the 7 traced terminal Schwann cells of the circumferential endings (those at the far side), whole",
+   "data_set": "jrc_mus-guard-hair-follicle",
+   "label": "cTSC",
+   "segment_ids": [
+    1,
+    5,
+    7
+   ],
+   "level_of_detail_read": 5,
+   "made_as": "surface",
+   "done": "authors' mesh at the level read; welded; connected pieces under 2 square um dropped; thinned by quadric edge collapse (fast_simplification)",
+   "triangles_read": 73144,
+   "triangles": 6998,
+   "box_um": [
+    [
+     -65.3,
+     -74.4,
+     -32.1
+    ],
+    [
+     -6.4,
+     -40.0,
+     11.0
+    ]
+   ]
+  },
+  {
+   "node": "pacinian_axon",
+   "what": "the single A-beta RA-LTMR axon of the corpuscle: entering stretch, terminal region, ultraterminal region",
+   "data_set": "jrc_mus-pacinian-corpuscle",
+   "label": "Ab_RA",
+   "segment_ids": [
+    1
+   ],
+   "level_of_detail_read": 3,
+   "made_as": "remesh",
+   "done": "authors' mesh filled into 0.15 um voxels by parity, blurred by 0.6 voxel, marching cubes, pieces under 2 square um dropped, thinned by quadric edge collapse",
+   "triangles_read": 3364110,
+   "triangles": 25000,
+   "box_um": [
+    [
+     38.7,
+     -127.9,
+     -9.0
+    ],
+    [
+     65.5,
+     127.4,
+     10.7
+    ]
+   ]
+  }
+ ],
+ "total_triangles": 149585,
+ "layout": "Each organ is rotated as a whole (no mirroring) and moved as a whole: scene = R (data - centre) + move (see \"frame\" of each data set). They are three separate pieces of tissue from different mice, set side by side at one scale. y up, +z toward the viewer.",
+ "not_used": [
+  "jrc_mus-meissner-corpuscle-1 (a second, singly innervated Meissner corpuscle, of which only the axon is meshed): its record was not looked up, so nothing of it is read or shown",
+  "the CSC meshes of the hair follicle (measured, but left out of the file)",
+  "the label volumes (zarr) and the electron microscope images"
+ ],
+ "measurements_quoted": {
+  "meissner": {
+   "size_um": [
+    14.7,
+    19.7,
+    31.8
+   ],
+   "lamellar_cells": 4,
+   "sheets_crossed_median": 18.0,
+   "sheet_thickness_um": 0.15,
+   "trkb_calibre_um": 1.48,
+   "ret_calibre_um": 0.96,
+   "small_axon_calibre_um": [
+    0.28,
+    0.92
+   ]
+  },
+  "hair": {
+   "lanceolate_endings_counted": 45,
+   "most_profiles_in_one_plane": 46,
+   "authors_count": 47,
+   "free_length_um": {
+    "n": 45,
+    "median": 17.2,
+    "p10": 9.3,
+    "p90": 26.5,
+    "min": 5.3,
+    "max": 41.0
+   },
+   "palisade_height_um": 37.0,
+   "follicle_width_um": {
+    "at_tips": 28.0,
+    "at_base": 38.0
+   },
+   "blade_um": [
+    2.44,
+    0.79
+   ],
+   "field_calibre_um": [
+    0.94,
+    0.94
+   ],
+   "field_length_um": 2049.0,
+   "field_turns": 10.4,
+   "adelta_calibre_um": [
+    0.3,
+    0.31
+   ],
+   "adelta_length_um": 2593.0,
+   "adelta_turns": 12.7
+  },
+  "pacinian": {
+   "stretches": {
+    "z_first_um": 16.1,
+    "z_terminal_region_begins_um": 45.1,
+    "z_ultraterminal_region_begins_um": 217.1,
+    "z_last_um": 269.1,
+    "entering_axon_um": 29.0,
+    "terminal_region_um": 172.0,
+    "ultraterminal_region_um": 52.0,
+    "path_length_terminal_region_um": 174.0,
+    "note": "terminal region = where a plane across the axon cuts one body at least twice as wide as thick; ultraterminal region = from where it cuts two or more bodies of over 1 square um"
+   },
+   "ribbon_reach_um": [
+    5.95,
+    1.86
+   ],
+   "entering_diameter_um": 1.6,
+   "ultraterminal": {
+    "volume_um3": 1372.0,
+    "share_of_axon_volume": 0.47,
+    "widest_ball_inside_um": 4.6,
+    "largest_body_reach_um": [
+     13.5,
+     6.5
+    ],
+    "spread_xy_um": [
+     22.2,
+     22.7
+    ],
+    "area_um2": {
+     "n": 53,
+     "median": 25.38,
+     "p10": 9.32,
+     "p90": 44.12,
+     "min": 6.1,
+     "max": 57.08
+    },
+    "bodies_over_1um2_per_plane": {
+     "n": 53,
+     "median": 2.0,
+     "p10": 1.0,
+     "p90": 2.0,
+     "min": 1.0,
+     "max": 5.0
+    }
+   }
+  }
+ },
+ "software": [
+  "numpy, scipy, scikit-image, fast_simplification (MIT), DracoPy (Apache-2.0; decodes the draco fragments), matplotlib (previews only)"
+ ],
+ "doubts": [
+  "Mouse, not human. The Meissner corpuscle is from the glabrous skin of a forepaw digit tip (3 weeks old), the guard hair from the back (3 weeks), the Pacinian corpuscle from the periosteum of the fibula (16 weeks, Plp1-EGFP), not from skin. Human end organs are several times larger.",
+  "Machine segmentation proofread by people; only the cells the authors chose exist as meshes. No epidermis, hair follicle, hair shaft, capsule, collagen, vessels or myelin sheath. The lamellar cells and capsule of the Pacinian corpuscle are not segmented (the authors found about 73 lamellar cells too thin and dense to reconstruct). cTSC, CSC and the unmyelinated axons are subsets.",
+  "Whether the axon meshes include the myelin sheath was not checked against the images; it is assumed that they are the axon alone.",
+  "Which way the skin surface lies is not recorded with the meshes. The hair collar is set with the tips of the lanceolate endings up because the terminal Schwann cell bodies and the branching parent axons (the base of the complex, in the authors' words) lie at the other end and the ring narrows toward the tips; the Meissner corpuscle is set with its axons entering from below.",
+  "TrkB and Ret are the authors' presumption from how heavily each axon is wrapped, not a stain in this volume.",
+  "The axon protrusions (the main finding of the paper; about 1 um long and 0.1 to 0.2 um thick) are mostly lost in thinning to 150,000 triangles; what remains are short spikes. Thin axons lose volume in thinning (the small lanceolate axons keep 60%).",
+  "hair_field and hair_adelta are tubes swept along centre lines, not the authors' surfaces: course, volume and changes of calibre are from the data, the regular cross-section is not.",
+  "Our count of lanceolate endings (45 tips, at most 46 profiles in one plane) is two short of the authors' 47; the method joins endings that touch at the 0.1 um grid. \"Free length\" is our definition (tip to the first meeting with another branch), not the authors'.",
+  "The cross-section of the Pacinian ribbon is measured in planes across z, to which the axon is inclined by a few degrees, and still includes the stumps of the protrusions: about 6.0 by 1.9 um against the authors' 4.5 by 1.5 um."
+ ]
+}

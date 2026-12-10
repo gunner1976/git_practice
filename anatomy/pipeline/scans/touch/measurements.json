@@ -1,0 +1,1469 @@
+{
+ "about": "Measured by pipeline/scans/touch/measure.py from the level-3 meshes of three OpenOrganelle data sets (Handler et al. 2023). Micrometres, in the frame of each data set. See the docstring of measure.py for the methods.",
+ "meissner": {
+  "lamellar_cells": {
+   "count": 4,
+   "volume_um3": [
+    407.0,
+    472.7,
+    499.4,
+    126.8
+   ],
+   "surface_um2": [
+    3309.0,
+    4114.0,
+    4441.0,
+    621.0
+   ],
+   "extent_xyz_um": [
+    14.7,
+    19.7,
+    31.8
+   ],
+   "extent_xyz_um_central_99pc": [
+    11.6,
+    17.4,
+    29.1
+   ],
+   "note": "x and z lie in the plane of the lamellae, y is the axis of the stack (the axons arrive from +y)"
+  },
+  "lamellar_stack": {
+   "voxel_um": 0.05,
+   "footprint_um2": 312.0,
+   "sheets_crossed_all_columns": {
+    "n": 124945,
+    "median": 12.0,
+    "p10": 2.0,
+    "p90": 23.0,
+    "min": 1.0,
+    "max": 36.0
+   },
+   "sheets_crossed_3um_inside_outline": {
+    "n": 47315,
+    "median": 18.0,
+    "p10": 8.0,
+    "p90": 26.0,
+    "min": 2.0,
+    "max": 36.0
+   },
+   "sheet_thickness_along_y_um": {
+    "n": 1499670,
+    "median": 0.15,
+    "p10": 0.05,
+    "p90": 0.55,
+    "min": 0.05,
+    "max": 9.5
+   },
+   "note": "a column is a line along y (the axis of the stack); a sheet is one unbroken run of lamellar cell along it, so cell bodies count as one thick sheet"
+  },
+  "axon_trkb": {
+   "volume_um3": 224.0,
+   "surface_um2": 965.0,
+   "centre_line_outside_um": 24.1,
+   "outside_volume_um3": 41.2,
+   "equivalent_diameter_outside_um": 1.48,
+   "outside_cross_sections_across_y": {
+    "n": 9,
+    "area_um2": {
+     "n": 9,
+     "median": 1.59,
+     "p10": 0.84,
+     "p90": 4.35,
+     "min": 0.4,
+     "max": 5.17
+    },
+    "long_um": {
+     "n": 9,
+     "median": 2.28,
+     "p10": 1.51,
+     "p90": 3.69,
+     "min": 1.32,
+     "max": 4.76
+    },
+    "short_um": {
+     "n": 9,
+     "median": 0.94,
+     "p10": 0.63,
+     "p90": 1.82,
+     "min": 0.49,
+     "max": 2.36
+    }
+   },
+   "inside_volume_um3": 182.7,
+   "inside_plan_area_um2": 146.2,
+   "inside_plan_extent_x_z_um": [
+    10.9,
+    26.8
+   ],
+   "inside_thickness_along_y_um": {
+    "n": 23607,
+    "median": 0.6,
+    "p10": 0.1,
+    "p90": 1.6,
+    "min": 0.1,
+    "max": 5.7
+   },
+   "inside_layers_along_y": {
+    "n": 14619,
+    "median": 1.0,
+    "p10": 1.0,
+    "p90": 3.0,
+    "min": 1.0,
+    "max": 6.0
+   },
+   "reach_xyz_um": [
+    11.0,
+    36.1,
+    27.1
+   ],
+   "failed_rays": 0,
+   "note": "inside = within the height of the lamellar cells (y below 22.6 um); there the axon is a flat, branching plate with many protrusions, for which a centre line means little, so it is described by its plan (seen along y) and its thickness along y"
+  },
+  "axon_ret": {
+   "volume_um3": 158.3,
+   "surface_um2": 843.0,
+   "centre_line_outside_um": 44.1,
+   "outside_volume_um3": 31.9,
+   "equivalent_diameter_outside_um": 0.96,
+   "outside_cross_sections_across_y": {
+    "n": 13,
+    "area_um2": {
+     "n": 13,
+     "median": 0.7,
+     "p10": 0.29,
+     "p90": 2.19,
+     "min": 0.29,
+     "max": 4.21
+    },
+    "long_um": {
+     "n": 13,
+     "median": 1.28,
+     "p10": 0.75,
+     "p90": 2.83,
+     "min": 0.65,
+     "max": 3.29
+    },
+    "short_um": {
+     "n": 13,
+     "median": 0.74,
+     "p10": 0.55,
+     "p90": 1.27,
+     "min": 0.54,
+     "max": 2.14
+    }
+   },
+   "inside_volume_um3": 126.6,
+   "inside_plan_area_um2": 175.4,
+   "inside_plan_extent_x_z_um": [
+    10.9,
+    36.8
+   ],
+   "inside_thickness_along_y_um": {
+    "n": 24129,
+    "median": 0.5,
+    "p10": 0.2,
+    "p90": 0.9,
+    "min": 0.1,
+    "max": 5.8
+   },
+   "inside_layers_along_y": {
+    "n": 17538,
+    "median": 1.0,
+    "p10": 1.0,
+    "p90": 2.0,
+    "min": 1.0,
+    "max": 4.0
+   },
+   "reach_xyz_um": [
+    11.1,
+    43.9,
+    39.8
+   ],
+   "failed_rays": 0,
+   "note": "inside = within the height of the lamellar cells (y below 22.6 um); there the axon is a flat, branching plate with many protrusions, for which a centre line means little, so it is described by its plan (seen along y) and its thickness along y"
+  },
+  "unmyelinated_axons": {
+   "count": 8,
+   "each": [
+    {
+     "segment": 1,
+     "volume_um3": 56.8,
+     "centre_line_um": 89.6,
+     "equivalent_diameter_um": 0.9,
+     "median_ring_diameter_um": 0.92
+    },
+    {
+     "segment": 2,
+     "volume_um3": 8.9,
+     "centre_line_um": 77.6,
+     "equivalent_diameter_um": 0.38,
+     "median_ring_diameter_um": 0.39
+    },
+    {
+     "segment": 3,
+     "volume_um3": 9.1,
+     "centre_line_um": 73.6,
+     "equivalent_diameter_um": 0.4,
+     "median_ring_diameter_um": 0.45
+    },
+    {
+     "segment": 4,
+     "volume_um3": 3.4,
+     "centre_line_um": 47.8,
+     "equivalent_diameter_um": 0.3,
+     "median_ring_diameter_um": 0.29
+    },
+    {
+     "segment": 5,
+     "volume_um3": 5.0,
+     "centre_line_um": 65.3,
+     "equivalent_diameter_um": 0.31,
+     "median_ring_diameter_um": 0.3
+    },
+    {
+     "segment": 6,
+     "volume_um3": 3.2,
+     "centre_line_um": 51.6,
+     "equivalent_diameter_um": 0.28,
+     "median_ring_diameter_um": 0.26
+    },
+    {
+     "segment": 7,
+     "volume_um3": 40.0,
+     "centre_line_um": 59.7,
+     "equivalent_diameter_um": 0.92,
+     "median_ring_diameter_um": 0.99
+    },
+    {
+     "segment": 8,
+     "volume_um3": 17.6,
+     "centre_line_um": 67.6,
+     "equivalent_diameter_um": 0.58,
+     "median_ring_diameter_um": 0.64
+    }
+   ],
+   "total_centre_line_um": 533.0,
+   "equivalent_diameter_um": {
+    "n": 8,
+    "median": 0.39,
+    "p10": 0.29,
+    "p90": 0.91,
+    "min": 0.28,
+    "max": 0.92
+   }
+  }
+ },
+ "hair": {
+  "palisade_levels": [
+   {
+    "z_um": [
+     18.0,
+     21.0
+    ],
+    "axis_xy_um": [
+     52.4,
+     47.1
+    ],
+    "radius_um": 15.7,
+    "inner_radius_um": 13.9,
+    "outer_radius_um": 17.4
+   },
+   {
+    "z_um": [
+     21.0,
+     24.0
+    ],
+    "axis_xy_um": [
+     53.1,
+     47.2
+    ],
+    "radius_um": 17.0,
+    "inner_radius_um": 14.9,
+    "outer_radius_um": 18.7
+   },
+   {
+    "z_um": [
+     24.0,
+     27.0
+    ],
+    "axis_xy_um": [
+     53.2,
+     46.9
+    ],
+    "radius_um": 17.9,
+    "inner_radius_um": 15.8,
+    "outer_radius_um": 19.7
+   },
+   {
+    "z_um": [
+     27.0,
+     30.0
+    ],
+    "axis_xy_um": [
+     53.4,
+     46.4
+    ],
+    "radius_um": 18.9,
+    "inner_radius_um": 17.0,
+    "outer_radius_um": 20.6
+   },
+   {
+    "z_um": [
+     30.0,
+     33.0
+    ],
+    "axis_xy_um": [
+     53.5,
+     46.6
+    ],
+    "radius_um": 19.5,
+    "inner_radius_um": 17.9,
+    "outer_radius_um": 21.0
+   },
+   {
+    "z_um": [
+     33.0,
+     36.0
+    ],
+    "axis_xy_um": [
+     53.6,
+     46.6
+    ],
+    "radius_um": 20.0,
+    "inner_radius_um": 18.5,
+    "outer_radius_um": 21.3
+   },
+   {
+    "z_um": [
+     36.0,
+     39.0
+    ],
+    "axis_xy_um": [
+     53.5,
+     46.6
+    ],
+    "radius_um": 20.3,
+    "inner_radius_um": 18.8,
+    "outer_radius_um": 21.8
+   },
+   {
+    "z_um": [
+     39.0,
+     42.0
+    ],
+    "axis_xy_um": [
+     53.7,
+     46.8
+    ],
+    "radius_um": 20.7,
+    "inner_radius_um": 18.9,
+    "outer_radius_um": 22.5
+   },
+   {
+    "z_um": [
+     42.0,
+     45.0
+    ],
+    "axis_xy_um": [
+     53.4,
+     47.8
+    ],
+    "radius_um": 21.6,
+    "inner_radius_um": 19.2,
+    "outer_radius_um": 23.5
+   }
+  ],
+  "axis": {
+   "mean_xy_um": [
+    53.3,
+    46.9
+   ],
+   "drift_um": [
+    1.3,
+    1.4
+   ],
+   "note": "the centre of the ring of endings moves by this much over 27 um of height: the hair runs along the z axis of the data"
+  },
+  "lanceolate_profiles_by_level": [
+   {
+    "z_um": 15.0,
+    "profiles": 1,
+    "area_um2": 0.61,
+    "long_um": 2.15,
+    "short_um": 0.42,
+    "long_axis_radial_share": 1.0,
+    "distance_from_axis_um": 14.5
+   },
+   {
+    "z_um": 16.5,
+    "profiles": 2,
+    "area_um2": 2.25,
+    "long_um": 3.47,
+    "short_um": 1.04,
+    "long_axis_radial_share": 1.0,
+    "distance_from_axis_um": 15.7
+   },
+   {
+    "z_um": 18.0,
+    "profiles": 4,
+    "area_um2": 2.07,
+    "long_um": 3.42,
+    "short_um": 0.97,
+    "long_axis_radial_share": 1.0,
+    "distance_from_axis_um": 15.9
+   },
+   {
+    "z_um": 19.5,
+    "profiles": 7,
+    "area_um2": 1.68,
+    "long_um": 2.98,
+    "short_um": 0.82,
+    "long_axis_radial_share": 0.71,
+    "distance_from_axis_um": 16.4
+   },
+   {
+    "z_um": 21.0,
+    "profiles": 9,
+    "area_um2": 1.38,
+    "long_um": 2.87,
+    "short_um": 0.87,
+    "long_axis_radial_share": 0.67,
+    "distance_from_axis_um": 16.8
+   },
+   {
+    "z_um": 22.5,
+    "profiles": 14,
+    "area_um2": 0.96,
+    "long_um": 2.59,
+    "short_um": 0.57,
+    "long_axis_radial_share": 0.5,
+    "distance_from_axis_um": 17.1
+   },
+   {
+    "z_um": 24.0,
+    "profiles": 18,
+    "area_um2": 1.41,
+    "long_um": 2.89,
+    "short_um": 0.73,
+    "long_axis_radial_share": 0.61,
+    "distance_from_axis_um": 17.6
+   },
+   {
+    "z_um": 25.5,
+    "profiles": 21,
+    "area_um2": 1.67,
+    "long_um": 3.24,
+    "short_um": 0.75,
+    "long_axis_radial_share": 0.57,
+    "distance_from_axis_um": 17.7
+   },
+   {
+    "z_um": 27.0,
+    "profiles": 26,
+    "area_um2": 1.32,
+    "long_um": 2.75,
+    "short_um": 0.73,
+    "long_axis_radial_share": 0.54,
+    "distance_from_axis_um": 18.3
+   },
+   {
+    "z_um": 28.5,
+    "profiles": 30,
+    "area_um2": 1.46,
+    "long_um": 2.76,
+    "short_um": 0.73,
+    "long_axis_radial_share": 0.57,
+    "distance_from_axis_um": 18.8
+   },
+   {
+    "z_um": 30.0,
+    "profiles": 34,
+    "area_um2": 1.24,
+    "long_um": 2.44,
+    "short_um": 0.74,
+    "long_axis_radial_share": 0.53,
+    "distance_from_axis_um": 19.1
+   },
+   {
+    "z_um": 31.5,
+    "profiles": 39,
+    "area_um2": 1.25,
+    "long_um": 2.46,
+    "short_um": 0.77,
+    "long_axis_radial_share": 0.56,
+    "distance_from_axis_um": 19.4
+   },
+   {
+    "z_um": 33.0,
+    "profiles": 43,
+    "area_um2": 1.16,
+    "long_um": 2.35,
+    "short_um": 0.72,
+    "long_axis_radial_share": 0.47,
+    "distance_from_axis_um": 19.7
+   },
+   {
+    "z_um": 34.5,
+    "profiles": 41,
+    "area_um2": 1.29,
+    "long_um": 2.42,
+    "short_um": 0.76,
+    "long_axis_radial_share": 0.63,
+    "distance_from_axis_um": 19.8
+   },
+   {
+    "z_um": 36.0,
+    "profiles": 42,
+    "area_um2": 1.16,
+    "long_um": 2.44,
+    "short_um": 0.79,
+    "long_axis_radial_share": 0.71,
+    "distance_from_axis_um": 20.0
+   },
+   {
+    "z_um": 37.5,
+    "profiles": 45,
+    "area_um2": 1.23,
+    "long_um": 2.42,
+    "short_um": 0.81,
+    "long_axis_radial_share": 0.67,
+    "distance_from_axis_um": 20.1
+   },
+   {
+    "z_um": 39.0,
+    "profiles": 46,
+    "area_um2": 1.43,
+    "long_um": 2.56,
+    "short_um": 0.79,
+    "long_axis_radial_share": 0.65,
+    "distance_from_axis_um": 20.2
+   },
+   {
+    "z_um": 40.5,
+    "profiles": 42,
+    "area_um2": 1.29,
+    "long_um": 2.63,
+    "short_um": 0.84,
+    "long_axis_radial_share": 0.79,
+    "distance_from_axis_um": 20.5
+   },
+   {
+    "z_um": 42.0,
+    "profiles": 42,
+    "area_um2": 1.36,
+    "long_um": 2.46,
+    "short_um": 0.79,
+    "long_axis_radial_share": 0.67,
+    "distance_from_axis_um": 20.6
+   },
+   {
+    "z_um": 43.5,
+    "profiles": 40,
+    "area_um2": 1.24,
+    "long_um": 2.17,
+    "short_um": 0.79,
+    "long_axis_radial_share": 0.65,
+    "distance_from_axis_um": 21.2
+   },
+   {
+    "z_um": 45.0,
+    "profiles": 40,
+    "area_um2": 1.25,
+    "long_um": 2.2,
+    "short_um": 0.92,
+    "long_axis_radial_share": 0.57,
+    "distance_from_axis_um": 21.8
+   },
+   {
+    "z_um": 46.5,
+    "profiles": 46,
+    "area_um2": 1.67,
+    "long_um": 2.28,
+    "short_um": 0.84,
+    "long_axis_radial_share": 0.57,
+    "distance_from_axis_um": 22.9
+   },
+   {
+    "z_um": 48.0,
+    "profiles": 46,
+    "area_um2": 1.42,
+    "long_um": 2.15,
+    "short_um": 0.83,
+    "long_axis_radial_share": 0.61,
+    "distance_from_axis_um": 23.8
+   },
+   {
+    "z_um": 49.5,
+    "profiles": 37,
+    "area_um2": 1.1,
+    "long_um": 1.66,
+    "short_um": 0.84,
+    "long_axis_radial_share": 0.46,
+    "distance_from_axis_um": 24.4
+   },
+   {
+    "z_um": 51.0,
+    "profiles": 43,
+    "area_um2": 1.7,
+    "long_um": 2.42,
+    "short_um": 1.04,
+    "long_axis_radial_share": 0.37,
+    "distance_from_axis_um": 27.3
+   },
+   {
+    "z_um": 52.5,
+    "profiles": 39,
+    "area_um2": 2.63,
+    "long_um": 2.74,
+    "short_um": 1.36,
+    "long_axis_radial_share": 0.38,
+    "distance_from_axis_um": 27.8
+   },
+   {
+    "z_um": 54.0,
+    "profiles": 37,
+    "area_um2": 2.29,
+    "long_um": 2.65,
+    "short_um": 1.33,
+    "long_axis_radial_share": 0.43,
+    "distance_from_axis_um": 30.0
+   },
+   {
+    "z_um": 55.5,
+    "profiles": 28,
+    "area_um2": 3.93,
+    "long_um": 3.9,
+    "short_um": 1.31,
+    "long_axis_radial_share": 0.46,
+    "distance_from_axis_um": 29.7
+   },
+   {
+    "z_um": 57.0,
+    "profiles": 19,
+    "area_um2": 3.05,
+    "long_um": 3.26,
+    "short_um": 1.12,
+    "long_axis_radial_share": 0.47,
+    "distance_from_axis_um": 29.3
+   },
+   {
+    "z_um": 58.5,
+    "profiles": 13,
+    "area_um2": 4.1,
+    "long_um": 5.2,
+    "short_um": 1.77,
+    "long_axis_radial_share": 0.38,
+    "distance_from_axis_um": 30.7
+   },
+   {
+    "z_um": 60.0,
+    "profiles": 7,
+    "area_um2": 7.85,
+    "long_um": 4.18,
+    "short_um": 1.9,
+    "long_axis_radial_share": 0.29,
+    "distance_from_axis_um": 30.7
+   },
+   {
+    "z_um": 61.5,
+    "profiles": 5,
+    "area_um2": 4.45,
+    "long_um": 4.87,
+    "short_um": 1.23,
+    "long_axis_radial_share": 0.4,
+    "distance_from_axis_um": 31.3
+   },
+   {
+    "z_um": 63.0,
+    "profiles": 6,
+    "area_um2": 5.06,
+    "long_um": 4.3,
+    "short_um": 1.68,
+    "long_axis_radial_share": 0.5,
+    "distance_from_axis_um": 34.4
+   },
+   {
+    "z_um": 64.5,
+    "profiles": 7,
+    "area_um2": 2.18,
+    "long_um": 3.03,
+    "short_um": 1.08,
+    "long_axis_radial_share": 0.57,
+    "distance_from_axis_um": 38.2
+   }
+  ],
+  "lanceolate_profiles": {
+   "most_in_one_plane": 46,
+   "at_z_um": [
+    39.0,
+    46.5,
+    48.0
+   ],
+   "in_planes_z30_to_45": {
+    "n": 11,
+    "median": 42.0,
+    "p10": 39.0,
+    "p90": 45.0,
+    "min": 34.0,
+    "max": 46.0
+   },
+   "area_um2": 1.25,
+   "long_width_um": 2.44,
+   "short_width_um": 0.79,
+   "long_axis_radial_share": 0.63,
+   "note": "profiles of at least 0.3 square um; the base of the complex is at high z, the tips at low z"
+  },
+  "lanceolate_endings": {
+   "branches_with_free_run_of_5um": 49,
+   "of_them_in_the_palisade": 45,
+   "free_length_um": {
+    "n": 45,
+    "median": 17.2,
+    "p10": 9.3,
+    "p90": 26.5,
+    "min": 5.3,
+    "max": 41.0
+   },
+   "tip_z_um": {
+    "n": 45,
+    "median": 24.6,
+    "p10": 16.9,
+    "p90": 31.5,
+    "min": 14.0,
+    "max": 33.5
+   },
+   "ending_at_a_meeting": 45,
+   "authors_count": 47,
+   "voxel_um": 0.1,
+   "note": "in the palisade = tip below z 45 um and within 26 um of the axis; free length = from the tip toward the base to the first meeting with another branch that had itself run 5 um (vertical distance along the hair)"
+  },
+  "lanceolate_axons": {
+   "count": 6,
+   "volume_um3": [
+    474.7,
+    982.1,
+    744.2,
+    626.7,
+    145.2,
+    263.1
+   ],
+   "total_volume_um3": 3236.0,
+   "z_range_um": [
+    [
+     13.9,
+     69.9
+    ],
+    [
+     15.2,
+     60.7
+    ],
+    [
+     15.9,
+     68.2
+    ],
+    [
+     15.9,
+     59.0
+    ],
+    [
+     22.3,
+     55.6
+    ],
+    [
+     23.5,
+     57.6
+    ]
+   ],
+   "profiles_at_base_z59_to_66": {
+    "n": 51,
+    "equivalent_diameter_um": {
+     "n": 51,
+     "median": 2.19,
+     "p10": 0.96,
+     "p90": 3.71,
+     "min": 0.63,
+     "max": 5.72
+    },
+    "short_width_um": {
+     "n": 51,
+     "median": 1.34,
+     "p10": 0.53,
+     "p90": 2.96,
+     "min": 0.37,
+     "max": 3.96
+    }
+   },
+   "note": "six separately traced A-beta axons enter the volume (the authors presume two or three neurons); the planes are across the hair, not across each axon"
+  },
+  "field_axons": {
+   "count": 2,
+   "each": [
+    {
+     "segment": 1,
+     "volume_um3": 398.1,
+     "centre_line_um": 575.0,
+     "equivalent_diameter_um": 0.94,
+     "median_ring_diameter_um": 1.07,
+     "turns_round_the_axis": 3.0,
+     "share_of_length_running_round": 0.85,
+     "distance_from_axis_um": {
+      "n": 2019,
+      "median": 25.7,
+      "p10": 22.0,
+      "p90": 30.0,
+      "min": 20.6,
+      "max": 35.0
+     },
+     "z_range_um": [
+      16.8,
+      56.2
+     ]
+    },
+    {
+     "segment": 2,
+     "volume_um3": 1024.0,
+     "centre_line_um": 1474.0,
+     "equivalent_diameter_um": 0.94,
+     "median_ring_diameter_um": 0.95,
+     "turns_round_the_axis": 7.4,
+     "share_of_length_running_round": 0.83,
+     "distance_from_axis_um": {
+      "n": 4957,
+      "median": 25.1,
+      "p10": 21.3,
+      "p90": 31.8,
+      "min": 17.9,
+      "max": 35.8
+     },
+     "z_range_um": [
+      9.0,
+      58.7
+     ]
+    }
+   ],
+   "total_centre_line_um": 2049.0,
+   "total_turns": 10.4,
+   "height_of_band_um_p2_p98": 41.0
+  },
+  "adelta_axons": {
+   "count": 2,
+   "each": [
+    {
+     "segment": 1,
+     "volume_um3": 119.5,
+     "centre_line_um": 1652.0,
+     "equivalent_diameter_um": 0.3,
+     "median_ring_diameter_um": 0.33,
+     "turns_round_the_axis": 8.1,
+     "share_of_length_running_round": 0.83,
+     "distance_from_axis_um": {
+      "n": 5600,
+      "median": 26.3,
+      "p10": 22.9,
+      "p90": 32.8,
+      "min": 19.8,
+      "max": 35.9
+     },
+     "z_range_um": [
+      20.3,
+      66.7
+     ]
+    },
+    {
+     "segment": 2,
+     "volume_um3": 72.3,
+     "centre_line_um": 941.0,
+     "equivalent_diameter_um": 0.31,
+     "median_ring_diameter_um": 0.35,
+     "turns_round_the_axis": 4.6,
+     "share_of_length_running_round": 0.8,
+     "distance_from_axis_um": {
+      "n": 3196,
+      "median": 25.7,
+      "p10": 23.0,
+      "p90": 31.3,
+      "min": 20.2,
+      "max": 35.7
+     },
+     "z_range_um": [
+      22.8,
+      68.2
+     ]
+    }
+   ],
+   "total_centre_line_um": 2593.0,
+   "total_turns": 12.7,
+   "height_of_band_um_p2_p98": 37.5
+  },
+  "small_lanceolate_axons": {
+   "count": 4,
+   "each": [
+    {
+     "segment": 1,
+     "volume_um3": 39.4,
+     "centre_line_um": 256.0,
+     "equivalent_diameter_um": 0.44,
+     "median_ring_diameter_um": 0.37,
+     "turns_round_the_axis": 0.7,
+     "share_of_length_running_round": 0.31,
+     "distance_from_axis_um": {
+      "n": 814,
+      "median": 24.9,
+      "p10": 17.8,
+      "p90": 29.7,
+      "min": 11.6,
+      "max": 35.5
+     },
+     "z_range_um": [
+      14.0,
+      66.5
+     ]
+    },
+    {
+     "segment": 2,
+     "volume_um3": 18.2,
+     "centre_line_um": 68.0,
+     "equivalent_diameter_um": 0.58,
+     "median_ring_diameter_um": 0.5,
+     "turns_round_the_axis": 0.2,
+     "share_of_length_running_round": 0.41,
+     "distance_from_axis_um": {
+      "n": 193,
+      "median": 24.2,
+      "p10": 20.3,
+      "p90": 32.5,
+      "min": 19.1,
+      "max": 35.1
+     },
+     "z_range_um": [
+      28.9,
+      58.7
+     ]
+    },
+    {
+     "segment": 3,
+     "volume_um3": 25.5,
+     "centre_line_um": 145.0,
+     "equivalent_diameter_um": 0.47,
+     "median_ring_diameter_um": 0.44,
+     "turns_round_the_axis": 0.6,
+     "share_of_length_running_round": 0.46,
+     "distance_from_axis_um": {
+      "n": 483,
+      "median": 23.6,
+      "p10": 19.3,
+      "p90": 32.3,
+      "min": 18.5,
+      "max": 35.4
+     },
+     "z_range_um": [
+      33.5,
+      59.0
+     ]
+    },
+    {
+     "segment": 4,
+     "volume_um3": 48.2,
+     "centre_line_um": 428.0,
+     "equivalent_diameter_um": 0.38,
+     "median_ring_diameter_um": 0.36,
+     "turns_round_the_axis": 1.7,
+     "share_of_length_running_round": 0.65,
+     "distance_from_axis_um": {
+      "n": 1310,
+      "median": 27.4,
+      "p10": 21.4,
+      "p90": 33.4,
+      "min": 18.4,
+      "max": 35.9
+     },
+     "z_range_um": [
+      16.1,
+      57.4
+     ]
+    }
+   ],
+   "total_centre_line_um": 897.0,
+   "total_turns": 3.2,
+   "height_of_band_um_p2_p98": 45.1
+  },
+  "terminal_schwann_cells_lanceolate": {
+   "count": 17,
+   "volume_um3": {
+    "n": 17,
+    "median": 246.0,
+    "p10": 182.0,
+    "p90": 298.0,
+    "min": 76.0,
+    "max": 346.0
+   },
+   "arc_covered_deg_p5_p95": {
+    "n": 17,
+    "median": 42.0,
+    "p10": 32.0,
+    "p90": 53.0,
+    "min": 21.0,
+    "max": 57.0
+   },
+   "z_range_um": [
+    11.5,
+    60.4
+   ]
+  },
+  "terminal_schwann_cells_circumferential": {
+   "count": 7,
+   "volume_um3": {
+    "n": 7,
+    "median": 140.0,
+    "p10": 119.0,
+    "p90": 249.0,
+    "min": 117.0,
+    "max": 301.0
+   },
+   "arc_covered_deg_p5_p95": {
+    "n": 7,
+    "median": 123.0,
+    "p10": 90.0,
+    "p90": 163.0,
+    "min": 82.0,
+    "max": 174.0
+   },
+   "z_range_um": [
+    9.0,
+    52.5
+   ]
+  },
+  "circumferential_support_cells": {
+   "count": 4,
+   "volume_um3": {
+    "n": 4,
+    "median": 403.0,
+    "p10": 381.0,
+    "p90": 422.0,
+    "min": 380.0,
+    "max": 423.0
+   },
+   "arc_covered_deg_p5_p95": {
+    "n": 4,
+    "median": 252.0,
+    "p10": 219.0,
+    "p90": 263.0,
+    "min": 206.0,
+    "max": 267.0
+   },
+   "z_range_um": [
+    15.5,
+    50.0
+   ]
+  },
+  "collar": {
+   "height_of_palisade_um": 37.0,
+   "follicle_width_inside_palisade_um": {
+    "at_tips": 28.0,
+    "at_base": 38.0
+   },
+   "palisade_outer_width_um": {
+    "at_tips": 35.0,
+    "at_base": 47.0
+   }
+  }
+ },
+ "pacinian": {
+  "mesh": {
+   "volume_um3": 2937.0,
+   "surface_um2": 8983.0,
+   "reach_xyz_um": [
+    23.1,
+    24.2,
+    255.9
+   ],
+   "filled_volume_um3": 2937.0,
+   "failed_rays": 0
+  },
+  "profile_every_10um": [
+   {
+    "z_um": 16.1,
+    "area_um2": 2.32,
+    "body_area_um2": 2.17,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 1.71,
+    "largest_body_short_um": 1.65,
+    "patches": 1
+   },
+   {
+    "z_um": 26.1,
+    "area_um2": 1.26,
+    "body_area_um2": 0.99,
+    "bodies_over_1um2": 0,
+    "largest_body_long_um": 1.21,
+    "largest_body_short_um": 1.08,
+    "patches": 1
+   },
+   {
+    "z_um": 36.1,
+    "area_um2": 3.78,
+    "body_area_um2": 3.56,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 2.43,
+    "largest_body_short_um": 1.89,
+    "patches": 1
+   },
+   {
+    "z_um": 46.1,
+    "area_um2": 4.07,
+    "body_area_um2": 3.87,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 3.44,
+    "largest_body_short_um": 1.47,
+    "patches": 1
+   },
+   {
+    "z_um": 56.1,
+    "area_um2": 6.73,
+    "body_area_um2": 6.36,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 5.36,
+    "largest_body_short_um": 1.55,
+    "patches": 1
+   },
+   {
+    "z_um": 66.1,
+    "area_um2": 7.7,
+    "body_area_um2": 7.56,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 5.63,
+    "largest_body_short_um": 1.77,
+    "patches": 1
+   },
+   {
+    "z_um": 76.1,
+    "area_um2": 7.82,
+    "body_area_um2": 7.58,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 6.28,
+    "largest_body_short_um": 1.68,
+    "patches": 3
+   },
+   {
+    "z_um": 86.1,
+    "area_um2": 9.57,
+    "body_area_um2": 9.05,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 6.61,
+    "largest_body_short_um": 1.83,
+    "patches": 4
+   },
+   {
+    "z_um": 96.1,
+    "area_um2": 9.55,
+    "body_area_um2": 9.24,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 6.68,
+    "largest_body_short_um": 1.82,
+    "patches": 2
+   },
+   {
+    "z_um": 106.1,
+    "area_um2": 8.06,
+    "body_area_um2": 7.88,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 6.58,
+    "largest_body_short_um": 1.68,
+    "patches": 2
+   },
+   {
+    "z_um": 116.1,
+    "area_um2": 12.3,
+    "body_area_um2": 11.88,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 7.49,
+    "largest_body_short_um": 2.12,
+    "patches": 4
+   },
+   {
+    "z_um": 126.1,
+    "area_um2": 7.91,
+    "body_area_um2": 7.49,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 6.04,
+    "largest_body_short_um": 1.64,
+    "patches": 3
+   },
+   {
+    "z_um": 136.1,
+    "area_um2": 9.54,
+    "body_area_um2": 8.94,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 6.81,
+    "largest_body_short_um": 1.85,
+    "patches": 5
+   },
+   {
+    "z_um": 146.1,
+    "area_um2": 9.78,
+    "body_area_um2": 9.22,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 6.38,
+    "largest_body_short_um": 1.91,
+    "patches": 8
+   },
+   {
+    "z_um": 156.1,
+    "area_um2": 8.49,
+    "body_area_um2": 7.79,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 6.14,
+    "largest_body_short_um": 1.72,
+    "patches": 3
+   },
+   {
+    "z_um": 166.1,
+    "area_um2": 8.09,
+    "body_area_um2": 7.48,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 5.92,
+    "largest_body_short_um": 1.66,
+    "patches": 6
+   },
+   {
+    "z_um": 176.1,
+    "area_um2": 7.34,
+    "body_area_um2": 6.56,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 5.29,
+    "largest_body_short_um": 1.63,
+    "patches": 3
+   },
+   {
+    "z_um": 186.1,
+    "area_um2": 8.62,
+    "body_area_um2": 7.66,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 5.89,
+    "largest_body_short_um": 1.74,
+    "patches": 6
+   },
+   {
+    "z_um": 196.1,
+    "area_um2": 6.81,
+    "body_area_um2": 6.15,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 5.49,
+    "largest_body_short_um": 1.5,
+    "patches": 6
+   },
+   {
+    "z_um": 206.1,
+    "area_um2": 6.13,
+    "body_area_um2": 5.3,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 5.17,
+    "largest_body_short_um": 1.39,
+    "patches": 7
+   },
+   {
+    "z_um": 216.1,
+    "area_um2": 9.65,
+    "body_area_um2": 9.17,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 7.71,
+    "largest_body_short_um": 1.66,
+    "patches": 4
+   },
+   {
+    "z_um": 226.1,
+    "area_um2": 7.71,
+    "body_area_um2": 5.37,
+    "bodies_over_1um2": 2,
+    "largest_body_long_um": 2.95,
+    "largest_body_short_um": 1.34,
+    "patches": 16
+   },
+   {
+    "z_um": 236.1,
+    "area_um2": 25.38,
+    "body_area_um2": 22.07,
+    "bodies_over_1um2": 2,
+    "largest_body_long_um": 6.04,
+    "largest_body_short_um": 4.03,
+    "patches": 29
+   },
+   {
+    "z_um": 246.1,
+    "area_um2": 57.08,
+    "body_area_um2": 52.05,
+    "bodies_over_1um2": 2,
+    "largest_body_long_um": 10.37,
+    "largest_body_short_um": 6.03,
+    "patches": 35
+   },
+   {
+    "z_um": 256.1,
+    "area_um2": 36.13,
+    "body_area_um2": 32.08,
+    "bodies_over_1um2": 1,
+    "largest_body_long_um": 9.12,
+    "largest_body_short_um": 5.22,
+    "patches": 20
+   },
+   {
+    "z_um": 266.1,
+    "area_um2": 27.21,
+    "body_area_um2": 19.28,
+    "bodies_over_1um2": 4,
+    "largest_body_long_um": 4.16,
+    "largest_body_short_um": 3.46,
+    "patches": 37
+   }
+  ],
+  "stretches": {
+   "z_first_um": 16.1,
+   "z_terminal_region_begins_um": 45.1,
+   "z_ultraterminal_region_begins_um": 217.1,
+   "z_last_um": 269.1,
+   "entering_axon_um": 29.0,
+   "terminal_region_um": 172.0,
+   "ultraterminal_region_um": 52.0,
+   "path_length_terminal_region_um": 174.0,
+   "note": "terminal region = where a plane across the axon cuts one body at least twice as wide as thick; ultraterminal region = from where it cuts two or more bodies of over 1 square um"
+  },
+  "terminal_region": {
+   "body_long_um": {
+    "n": 172,
+    "median": 6.37,
+    "p10": 5.06,
+    "p90": 7.37,
+    "min": 3.07,
+    "max": 7.8
+   },
+   "body_short_um": {
+    "n": 172,
+    "median": 1.71,
+    "p10": 1.47,
+    "p90": 2.0,
+    "min": 1.26,
+    "max": 2.24
+   },
+   "body_reach_long_um": {
+    "n": 172,
+    "median": 5.95,
+    "p10": 4.81,
+    "p90": 6.77,
+    "min": 3.14,
+    "max": 7.36
+   },
+   "body_reach_short_um": {
+    "n": 172,
+    "median": 1.86,
+    "p10": 1.52,
+    "p90": 2.17,
+    "min": 1.28,
+    "max": 2.37
+   },
+   "body_area_um2": {
+    "n": 172,
+    "median": 8.18,
+    "p10": 5.64,
+    "p90": 10.43,
+    "min": 3.19,
+    "max": 12.83
+   },
+   "whole_area_um2": {
+    "n": 172,
+    "median": 8.83,
+    "p10": 6.19,
+    "p90": 11.15,
+    "min": 3.44,
+    "max": 13.51
+   },
+   "patches_per_plane": {
+    "n": 172,
+    "median": 4.0,
+    "p10": 1.0,
+    "p90": 8.0,
+    "min": 1.0,
+    "max": 11.0
+   },
+   "protrusions_share_of_area": 0.07,
+   "long_axis_direction_deg": {
+    "n": 172,
+    "median": 26.0,
+    "p10": 17.0,
+    "p90": 37.0,
+    "min": 9.0,
+    "max": 40.0
+   },
+   "note": "body = the profile after a morphological opening of about 0.4 um, which removes the fine protrusions; long and short = 4 x the root of the second moments (exact for an ellipse); reach = the full extent along those two directions; the planes are across z, to which the axon is inclined by a few degrees"
+  },
+  "entering_axon": {
+   "equivalent_diameter_um": {
+    "n": 29,
+    "median": 1.6,
+    "p10": 1.22,
+    "p90": 2.02,
+    "min": 1.12,
+    "max": 2.18
+   },
+   "body_long_um": {
+    "n": 29,
+    "median": 1.71,
+    "p10": 1.31,
+    "p90": 2.47,
+    "min": 1.2,
+    "max": 2.77
+   },
+   "body_short_um": {
+    "n": 29,
+    "median": 1.39,
+    "p10": 1.19,
+    "p90": 1.7,
+    "min": 1.08,
+    "max": 1.92
+   }
+  },
+  "ultraterminal_region": {
+   "volume_um3": 1372.0,
+   "share_of_axon_volume": 0.47,
+   "widest_ball_inside_um": 4.6,
+   "largest_body_reach_um": [
+    13.5,
+    6.5
+   ],
+   "spread_xy_um": [
+    22.2,
+    22.7
+   ],
+   "area_um2": {
+    "n": 53,
+    "median": 25.38,
+    "p10": 9.32,
+    "p90": 44.12,
+    "min": 6.1,
+    "max": 57.08
+   },
+   "bodies_over_1um2_per_plane": {
+    "n": 53,
+    "median": 2.0,
+    "p10": 1.0,
+    "p90": 2.0,
+    "min": 1.0,
+    "max": 5.0
+   }
+  },
+  "authors": {
+   "corpuscle_length_um": [
+    200,
+    300
+   ],
+   "corpuscle_diameter_um": 40,
+   "axon_in_terminal_region_um": [
+    1.5,
+    4.5
+   ],
+   "terminal_region_um": 200,
+   "ultraterminal_region_um": 60,
+   "lamellar_cells": 73,
+   "note": "from the text of Handler et al. 2023; the lamellar cells and the capsule are not segmented in the data set"
+  }
+ }
+}
