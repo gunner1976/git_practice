@@ -1,0 +1,86 @@
+{
+ "file": "web/public/assets/micro-liverreal.glb",
+ "unit": "micrometre; scene X, Y, Z = the block's turned frame (frame.py); the cut plane is at Z = +22.016 facing +Z; the block is centred on the origin",
+ "data_set": {
+  "name": "jrc_mus-liver (OpenOrganelle; HHMI Janelia Research Campus, FIB-SEM Technology Group and CellMap Project Team)",
+  "title_of_record": "Reference isotropic 3D electron microscopy data of mouse liver tissue (jrc_mus-liver)",
+  "doi": "https://doi.org/10.25378/janelia.16913047 (version 2, published 2024-10-17)",
+  "second_record": "https://doi.org/10.25378/janelia.20133356 (jrc_mus-liver Ariadne.ai organelle segmentations, 2022; a 40 um sub-volume; not used here)",
+  "page": "https://openorganelle.janelia.org/datasets/jrc_mus-liver",
+  "bucket": "s3://janelia-cosem-datasets/jrc_mus-liver/jrc_mus-liver.n5/labels/ = https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.n5/labels/ (public, no credentials)",
+  "read": "pm_seg/s5, er_seg/s5, mito_seg/s3 (128 nm) and ecs_seg/s4, nucleus_seg/s2 (64 nm) for the whole volume; er_seg/s2 (16 nm) in one window and 24 sample cubes; mito_seg/s0 and nucleus_seg/s0 (16 nm) in the window. About 310 MB.",
+  "species": "mouse (Mus musculus), wild type, strain C57BL/6 (Jackson Laboratory), 8 weeks old",
+  "specimen": "liver tissue; the record does not say which lobe or which zone of the lobule",
+  "method": "perfusion fixation with glutaraldehyde, vibratome section, room-temperature reduced osmium-thiocarbohydrazide-osmium staining, dehydration, Durcupan resin; enhanced focused-ion-beam scanning electron microscopy (FIB-SEM), imaging started 2021-03-19 and took 8 days",
+  "resolution": "8 x 8 x 8 nm voxels; imaged volume 102.0 x 101.8 x 71.5 um",
+  "labels_in_the_bucket": "COSEM/CellMap network outputs for the whole volume: pm (plasma membrane), ecs (extracellular space), nucleus, mito (one id per mitochondrion), mito-mem, er, each as prediction and as segmentation; ariadne.ai segmentations of a 40 um cube: plasma membrane, ER, mitochondria, cristae, nuclei; 24 small hand-annotated crops (zarr, groundtruth). No label for single cells, lipid droplets, glycogen, peroxisomes, Golgi, lysosomes, endothelium, Kupffer or stellate cells.",
+  "segmentation": "automatic (trained networks), not proofread by hand; the record does not say which networks made the whole-volume label sets"
+ },
+ "licence": {
+  "sentence": "\"license\": {\"value\": 1, \"name\": \"CC BY 4.0\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}",
+  "where": "the figshare records of both DOIs, read through figshare's own API: https://api.figshare.com/v2/articles/16913047 and https://api.figshare.com/v2/articles/20133356",
+  "also": "DataCite's copies of both records (https://api.datacite.org/dois/10.25378/janelia.16913047 and .../janelia.20133356): \"rights\": \"Creative Commons Attribution 4.0 International\", rightsIdentifier cc-by-4.0; and the AWS Open Data registry entry of the bucket (janelia-cosem.yaml): \"License: CC-BY-4.0\"",
+  "not_read": "the rendered figshare landing pages and the OpenOrganelle page itself (they need a browser); the three machine-readable records agree"
+ },
+ "citation": {
+  "asked_for_by_the_record": "Technology Group, FIB-SEM; CellMap Project Team; Bennett, Davis; Li, Wei-Ping; Pang, Song; Xu, C. Shan (2021). Reference isotropic 3D electron microscopy data of mouse liver tissue (jrc_mus-liver). Janelia Research Campus. Dataset. https://doi.org/10.25378/janelia.16913047.v2",
+  "publications_named_by_the_record": [
+   "Conrad R. and Narayan K., Instance segmentation of mitochondria in electron microscopy images with a generalist deep learning model trained on a diverse dataset, Cell Systems 14, 58-71 (2023), doi:10.1016/j.cels.2022.12.006",
+   "Xu C. S. et al., Enhanced FIB-SEM systems for large-volume 3D imaging, eLife 6, e25916 (2017), doi:10.7554/eLife.25916"
+  ],
+  "openorganelle_papers": [
+   "Xu C. S. et al., An open-access volume electron microscopy atlas of whole cells and tissues, Nature 599, 147-151 (2021), doi:10.1038/s41586-021-03992-4 (the record's sample description repeats this paper's abstract)",
+   "Heinrich L. et al., Whole-cell organelle segmentation in volume electron microscopy, Nature 599, 141-146 (2021), doi:10.1038/s41586-021-03977-3 (the COSEM segmentation method)"
+  ],
+  "note": "the record itself does not name the two Nature papers; they are the papers of the atlas and of its segmentation method"
+ },
+ "other_data_sets_looked_at": {
+  "jrc_mus-liver-zon-1": "mouse liver acinus, 397 x 172 x 189 um at 8 nm, CC BY 4.0 (https://doi.org/10.25378/janelia.24128700): images and small hand-annotated crops only; no label volume for the whole block, so no named meshes without thresholding the raw images",
+  "jrc_mus-liver-zon-2": "mouse liver acinus, 210 x 156 um in section at 8 nm, CC BY 4.0 (https://doi.org/10.25378/janelia.24135486): images, a nucleus label and small crops only",
+  "jrc_mus-liver-2 to -8": "in the bucket (images; nuclei, or er / ld / mito / cell labels by inference); no figshare record found for -4 to -8, so their licence was not confirmed and they were not used",
+  "why_this_one": "jrc_mus-liver is the only liver set with whole-volume labels for membrane, extracellular space, nuclei, mitochondria and ER and a licence confirmed on its own record"
+ },
+ "what_was_done": {
+  "all": "labels read at coarse pyramid levels, resampled onto grids turned with the block (linear for occupancy, nearest for ids), lightly blurred (0.5 to 1.2 voxels), surfaced by marching cubes, closed flat at the block faces and at the cut plane, welded, thinned by quadric edge collapse. Nothing modelled by hand.",
+  "cells": "the data set has no cell label: cells were found by a watershed on the distance from the plasma-membrane and extracellular-space labels (field.py at 256 nm; repeated at 128 nm round the two opened cells)",
+  "nodes": {
+   "hepatocyte_a": "cell 1008 (two nuclei), the part behind the cut plane; watershed cell opened by a ball of 0.38 um, blurred 0.15 um; open at the cut; 128 nm",
+   "hepatocyte_b": "cell 1299 (one nucleus), the same",
+   "hepatocytes_whole": "cells 1031 and 640, whole and closed; watershed cells opened by 0.5 um, blurred 0.3 um; 256 nm",
+   "nuclei": "nucleus_seg pieces of hepatocyte size in the four cells, whole (three reach in front of the cut plane); 256 nm. The two nuclei of cell 1031 and those of cell 640 touch and are one surface each",
+   "mitochondria": "mito_seg ids (128 nm) with at least half of their voxels behind the cut in cell A or B: 1,251 objects, each its own closed surface, cut flat at the plane",
+   "er": "er_seg at 16 nm in one window of 6.0 x 5.0 x 1.0 um on the cut face of cell A (X -9.5 to -3.5, Y -12.0 to -7.0 um in the block frame), closed at the window's faces; the label includes the nuclear envelope",
+   "sinusoid": "the lumen: ecs_seg opened by 0.5 um, pieces over 100 um3 (rule applied to the whole volume), in the block; a cast of the blood space, closed at the block faces; 256 nm",
+   "sinusoid_wall": "what is neither lumen nor hepatocyte body within 2.5 um of a lumen and connected to it (endothelium, other sinusoidal cells, the space of Disse with the hepatocytes' microvilli); only the front 4.1 um of the block; drawn 0.13 um clear of the hepatocyte surfaces; 128 nm",
+   "lining_nuclei": "nucleus_seg pieces of 20 um3 or more that are not of hepatocyte size (under 190 um3 or thinner than 5.5 um) with a point within 2.5 um of a lumen, behind the cut plane; 256 nm. Endothelial, Kupffer and stellate cells are not told apart by the data",
+   "canaliculi": "ecs_seg (64 nm) further than 2.5 um from any lumen, opened by one voxel, pieces of 0.05 um3 or more, not wider than 1.5 um, with two or more hepatocytes within 0.4 um, one of them cell A or B; front 14 um of the block"
+  },
+  "triangles": {
+   "sinusoid": 15000,
+   "hepatocytes_whole": 12000,
+   "nuclei": 3196,
+   "lining_nuclei": 2534,
+   "hepatocyte_a": 8999,
+   "hepatocyte_b": 8999,
+   "mitochondria": 36754,
+   "sinusoid_wall": 19000,
+   "canaliculi": 10582,
+   "er": 26000
+  },
+  "total_triangles": 143064
+ },
+ "doubts": [
+  "Mouse, not human. Automatic segmentation, not proofread.",
+  "Cells are our own watershed, not a label of the data set: a cell border can be off where the membrane label has gaps; 20 cells passed the test for 'whole', 85 regions were of hepatocyte size.",
+  "A nucleus piece that is long and of double volume is counted as two touching nuclei (14 such pieces); this is a rule, not a label.",
+  "The sinusoid wall is defined by exclusion and is not one tissue: it mixes endothelium, the space of Disse, microvilli and whole sinusoidal cells; fenestrae (about 0.1 um) are below the 128 nm grid, so holes in the drawn wall are not fenestrae.",
+  "Bile canaliculi are found by a rule (extracellular label between hepatocytes, away from sinusoids). The label covers only the open part of each canaliculus between its microvilli, so the pieces are narrower (median 0.33 um as 4V/A) and more broken than a canaliculus is; the tight junctions are not in the data.",
+  "ER volume cannot be measured on coarse levels: the 128 nm level gives 12.7% of the cell, the 16 nm level 1.29 times as much in the same cubes. The label includes membrane and nuclear envelope, so it is generous. Rough and smooth ER are not told apart.",
+  "Mitochondria are counted as ids of mito_seg; touching ones may be merged or split by the network. At 16 to 38 triangles each their shapes are coarse.",
+  "Perfusion fixation empties and may widen the sinusoids; no blood cells are in them.",
+  "The record does not say which lobe or zone the sample is from, nor which way the portal and central ends lie.",
+  "The record's own publication line names Conrad and Narayan 2023 and Xu et al. 2017, not the two Nature papers of 2021."
+ ],
+ "memory": "every stage runs under a hard 3 GB cap (lowmem.py); measured peaks: field.py 1.8 GB, mitocount.py 0.6 GB, build.py 1.9 GB",
+ "python_packages": "numpy, scipy, scikit-image, fast_simplification, numcodecs (blosc decoder; MIT licence), matplotlib and Pillow for the preview"
+}

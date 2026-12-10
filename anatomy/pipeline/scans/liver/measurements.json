@@ -1,0 +1,1819 @@
+{
+ "block": {
+  "size_um": [
+   71.68,
+   46.08,
+   44.03
+  ],
+  "volume_um3": 145438.33006079998,
+  "grids_nm": [
+   256,
+   128,
+   16
+  ],
+  "share_inside_the_imaged_volume": 0.9997927048726467,
+  "cut_plane_normal_in_data_axes": [
+   0.3766,
+   -0.9167,
+   0.1333
+  ],
+  "x_axis_in_data_axes": [
+   0.925,
+   0.38,
+   -0.0
+  ],
+  "y_axis_in_data_axes": [
+   -0.0507,
+   0.1233,
+   0.9911
+  ],
+  "origin_of_the_cut_plane_in_data_um": [
+   68.97,
+   22.83,
+   31.0
+  ],
+  "nuclei_that_define_the_plane_um": [
+   [
+    60.1,
+    19.7,
+    34.5
+   ],
+   [
+    63.8,
+    20.1,
+    26.8
+   ],
+   [
+    83.0,
+    28.7,
+    31.7
+   ]
+  ]
+ },
+ "sinusoid": {
+  "lumen_volume_um3": 21743.959801856003,
+  "share_of_block": 0.14953738910670736,
+  "surface_um2": 13675.962365373924,
+  "separate_pieces": 22,
+  "width_um_p10_p50_p90": [
+   2.717,
+   5.815,
+   7.832
+  ],
+  "raw_triangles": 597096,
+  "triangles": 15000,
+  "bbox_scene_um": [
+   [
+    -35.86,
+    -22.03,
+    -22.02
+   ],
+   [
+    35.84,
+    24.07,
+    22.02
+   ]
+  ]
+ },
+ "whole_cell_1031": {
+  "volume_um3": 6635,
+  "nuclei": 2,
+  "nuclear_volume_um3": 446,
+  "equivalent_diameter_um": 23.31358403319598,
+  "axes_um": [
+   30.8,
+   27.5,
+   19.6
+  ],
+  "mito_share_of_cell": 0.18551861994674596,
+  "er_share_of_cell": 0.13277411540396952,
+  "mitochondria": 911,
+  "mesh_volume_um3": 6277.4179955055215,
+  "mesh_area_um2": 2315.8875588335413,
+  "extent_um": [
+   28.5,
+   25.0,
+   34.2
+  ]
+ },
+ "whole_cell_640": {
+  "volume_um3": 6102,
+  "nuclei": 2,
+  "nuclear_volume_um3": 437,
+  "equivalent_diameter_um": 22.67183119901249,
+  "axes_um": [
+   28.6,
+   26.0,
+   17.3
+  ],
+  "mito_share_of_cell": 0.20284385860718843,
+  "er_share_of_cell": 0.13099642283665477,
+  "mitochondria": 933,
+  "mesh_volume_um3": 5798.521417095336,
+  "mesh_area_um2": 2039.0421945177304,
+  "extent_um": [
+   27.3,
+   24.3,
+   25.4
+  ]
+ },
+ "hepatocytes_whole": {
+  "cells": [
+   1031,
+   640
+  ],
+  "raw_triangles": 197676,
+  "triangles": 12000,
+  "bbox_scene_um": [
+   [
+    -32.98,
+    -9.33,
+    -18.81
+   ],
+   [
+    17.89,
+    17.84,
+    15.4
+   ]
+  ]
+ },
+ "nuclei": {
+  "pieces": 5,
+  "nuclei": [
+   {
+    "cell": 640,
+    "volume_um3": 436.91225907200004,
+    "axes_um": [
+     19.5,
+     7.76,
+     6.93
+    ],
+    "two_touching": true,
+    "mesh_volume_um3": 415.15127006469265
+   },
+   {
+    "cell": 1008,
+    "volume_um3": 210.268848128,
+    "axes_um": [
+     8.05,
+     7.76,
+     6.46
+    ],
+    "two_touching": false,
+    "mesh_volume_um3": 199.4662130428942
+   },
+   {
+    "cell": 1008,
+    "volume_um3": 212.81898496000002,
+    "axes_um": [
+     8.11,
+     7.58,
+     6.63
+    ],
+    "two_touching": false,
+    "mesh_volume_um3": 201.85260612953957
+   },
+   {
+    "cell": 1031,
+    "volume_um3": 445.61963417600003,
+    "axes_um": [
+     18.0,
+     7.81,
+     7.46
+    ],
+    "two_touching": true,
+    "mesh_volume_um3": 423.7806286547527
+   },
+   {
+    "cell": 1299,
+    "volume_um3": 423.758921728,
+    "axes_um": [
+     10.65,
+     9.95,
+     7.68
+    ],
+    "two_touching": false,
+    "mesh_volume_um3": 406.6033847715576
+   }
+  ],
+  "raw_triangles": 59694,
+  "triangles": 3196,
+  "bbox_scene_um": [
+   [
+    -25.93,
+    -7.92,
+    -3.26
+   ],
+   [
+    20.41,
+    9.67,
+    25.83
+   ]
+  ]
+ },
+ "lining_nuclei": {
+  "count": 21,
+  "volume_um3_p10_p50_p90": [
+   41.943,
+   104.673,
+   148.243
+  ],
+  "axes_um_p50": [
+   9.6,
+   6.87,
+   3.57
+  ],
+  "nuclei": [
+   {
+    "volume_um3": 71.001178112,
+    "axes_um": [
+     9.49,
+     5.45,
+     3.18
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": true
+   },
+   {
+    "volume_um3": 117.457289216,
+    "axes_um": [
+     9.81,
+     6.96,
+     3.86
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": true
+   },
+   {
+    "volume_um3": 99.28756428800001,
+    "axes_um": [
+     9.86,
+     7.73,
+     3.69
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": false
+   },
+   {
+    "volume_um3": 20.686307328,
+    "axes_um": [
+     6.24,
+     5.07,
+     1.88
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": true
+   },
+   {
+    "volume_um3": 41.94304,
+    "axes_um": [
+     5.96,
+     4.3,
+     3.47
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": false
+   },
+   {
+    "volume_um3": 148.243480576,
+    "axes_um": [
+     9.6,
+     8.24,
+     4.52
+    ],
+    "cut_by_the_plane": true,
+    "touches_block_face": false
+   },
+   {
+    "volume_um3": 41.993371648,
+    "axes_um": [
+     6.06,
+     4.01,
+     3.57
+    ],
+    "cut_by_the_plane": true,
+    "touches_block_face": true
+   },
+   {
+    "volume_um3": 122.55756288,
+    "axes_um": [
+     8.89,
+     7.82,
+     4.08
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": true
+   },
+   {
+    "volume_um3": 124.117843968,
+    "axes_um": [
+     8.27,
+     5.89,
+     5.44
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": false
+   },
+   {
+    "volume_um3": 175.842000896,
+    "axes_um": [
+     18.66,
+     4.89,
+     4.18
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": false
+   },
+   {
+    "volume_um3": 140.156862464,
+    "axes_um": [
+     10.58,
+     7.91,
+     3.97
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": false
+   },
+   {
+    "volume_um3": 116.26610688000001,
+    "axes_um": [
+     9.8,
+     9.36,
+     3.27
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": false
+   },
+   {
+    "volume_um3": 104.67305062400001,
+    "axes_um": [
+     9.76,
+     8.32,
+     3.41
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": false
+   },
+   {
+    "volume_um3": 122.67500339200001,
+    "axes_um": [
+     8.34,
+     7.21,
+     4.16
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": false
+   },
+   {
+    "volume_um3": 205.218906112,
+    "axes_um": [
+     14.32,
+     6.16,
+     4.68
+    ],
+    "cut_by_the_plane": true,
+    "touches_block_face": false
+   },
+   {
+    "volume_um3": 88.73469542400001,
+    "axes_um": [
+     9.85,
+     6.87,
+     3.55
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": true
+   },
+   {
+    "volume_um3": 123.76552243200001,
+    "axes_um": [
+     7.93,
+     7.08,
+     4.9
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": false
+   },
+   {
+    "volume_um3": 57.864617984000006,
+    "axes_um": [
+     8.2,
+     6.03,
+     2.49
+    ],
+    "cut_by_the_plane": true,
+    "touches_block_face": true
+   },
+   {
+    "volume_um3": 96.737427456,
+    "axes_um": [
+     10.78,
+     7.76,
+     3.23
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": true
+   },
+   {
+    "volume_um3": 87.50995865600001,
+    "axes_um": [
+     9.78,
+     6.37,
+     3.35
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": true
+   },
+   {
+    "volume_um3": 24.612175872,
+    "axes_um": [
+     6.5,
+     3.57,
+     2.56
+    ],
+    "cut_by_the_plane": false,
+    "touches_block_face": true
+   }
+  ],
+  "rule": "nucleus pieces of 20 um3 or more that are not of hepatocyte size (under 190 um3 or thinner than 5.5 um) with a point within 2.5 um of a lumen",
+  "raw_triangles": 103916,
+  "triangles": 2534,
+  "bbox_scene_um": [
+   [
+    -35.83,
+    -22.01,
+    -22.01
+   ],
+   [
+    35.83,
+    24.06,
+    22.02
+   ]
+  ]
+ },
+ "hepatocyte_a": {
+  "cell": 1008,
+  "volume_whole_cell_um3": 6625,
+  "volume_behind_the_cut_um3": 2795.069505536,
+  "nuclei": 2,
+  "nuclear_volume_um3": 423,
+  "equivalent_diameter_um": 23.302692359873685,
+  "axes_um": [
+   28.8,
+   26.2,
+   18.3
+  ],
+  "mito_share_of_cell": 0.19938580786966112,
+  "er_share_of_cell": 0.12523138241974735,
+  "nucleus_share_of_cell": 0.06411698644497846,
+  "mitochondria_whole_cell": 1148,
+  "distance_to_lumen_um_p50_p95_max": [
+   4.898,
+   11.316,
+   14.905
+  ],
+  "extent_of_the_opened_part_um": [
+   25.9,
+   27.6,
+   11.6
+  ],
+  "area_of_the_opened_part_um2": 1167.9807162318891,
+  "raw_triangles": 210806,
+  "triangles": 8999,
+  "bbox_scene_um": [
+   [
+    -19.85,
+    -15.81,
+    10.37
+   ],
+   [
+    6.03,
+    11.81,
+    21.95
+   ]
+  ]
+ },
+ "hepatocyte_b": {
+  "cell": 1299,
+  "volume_whole_cell_um3": 6213,
+  "volume_behind_the_cut_um3": 3717.1431997440004,
+  "nuclei": 1,
+  "nuclear_volume_um3": 423,
+  "equivalent_diameter_um": 22.80897320533692,
+  "axes_um": [
+   36.6,
+   29.2,
+   12.4
+  ],
+  "mito_share_of_cell": 0.2039428383954031,
+  "er_share_of_cell": 0.13255158828739308,
+  "nucleus_share_of_cell": 0.06833216153709064,
+  "mitochondria_whole_cell": 1029,
+  "distance_to_lumen_um_p50_p95_max": [
+   4.183,
+   7.886,
+   11.217
+  ],
+  "extent_of_the_opened_part_um": [
+   30.8,
+   35.0,
+   9.3
+  ],
+  "area_of_the_opened_part_um2": 1362.05655346791,
+  "raw_triangles": 242768,
+  "triangles": 8999,
+  "bbox_scene_um": [
+   [
+    1.36,
+    -15.67,
+    12.67
+   ],
+   [
+    32.17,
+    19.38,
+    21.95
+   ]
+  ]
+ },
+ "mitochondria": {
+  "shown": 1251,
+  "in_cell_a": 533,
+  "in_cell_b": 718,
+  "volume_shown_um3": 1429.269905408,
+  "surface_um2": 7843.698375554529,
+  "share_of_the_opened_parts": 0.20644267604963987,
+  "volume_um3_p10_p50_p90": [
+   0.413,
+   0.956,
+   2.097
+  ],
+  "whole_cell_a": {
+   "mitochondria": 1148,
+   "smaller_than_0p02_um3_left_out": 0,
+   "volume_um3_p10_p50_p90": [
+    0.532,
+    0.976,
+    1.987
+   ],
+   "total_um3": 1321.161719808
+  },
+  "whole_cell_b": {
+   "mitochondria": 1029,
+   "smaller_than_0p02_um3_left_out": 0,
+   "volume_um3_p10_p50_p90": [
+    0.536,
+    1.009,
+    2.178
+   ],
+   "total_um3": 1266.65883648
+  },
+  "rule": "ids of mito_seg at 128 nm with at least half of their voxels behind the cut in cell A or B; each id its own closed surface, cut flat at the plane",
+  "raw_triangles": 1506794,
+  "triangles": 36754,
+  "bbox_scene_um": [
+   [
+    -19.02,
+    -15.22,
+    11.3
+   ],
+   [
+    31.69,
+    18.76,
+    22.11
+   ]
+  ]
+ },
+ "sinusoid_wall": {
+  "depth_shown_um": 4.096,
+  "volume_shown_um3": 1504.5954109440002,
+  "wall_volume_per_lumen_volume_in_slab": 0.757514935666393,
+  "thickness_um_p10_p50_p90": [
+   0.334,
+   0.855,
+   1.952
+  ],
+  "share_labelled_extracellular": 0.36632104809724336,
+  "share_labelled_plasma_membrane": 0.19594183855552,
+  "rule": "what is neither lumen nor hepatocyte body (hepatocyte regions opened by 0.38 um) within 2.5 um of a lumen and connected to it; thickness = distance to the lumen from the hepatocyte bodies that border the wall (front 14 um of the block, at 128 nm)",
+  "raw_triangles": 644990,
+  "triangles": 19000,
+  "bbox_scene_um": [
+   [
+    -35.84,
+    -22.02,
+    17.84
+   ],
+   [
+    35.86,
+    24.07,
+    22.07
+   ]
+  ]
+ },
+ "canaliculi": {
+  "pieces_shown": 104,
+  "volume_shown_um3": 225.87978547199998,
+  "surface_shown_um2": 1943.9975054082486,
+  "width_um_4V_over_A_all": 0.46542843513141646,
+  "width_um_4V_over_A_p10_p50_p90": [
+   0.197,
+   0.325,
+   0.508
+  ],
+  "widest_ball_um_p10_p50_p90": [
+   0.256,
+   0.384,
+   0.678
+  ],
+  "longest_piece_um": 21.200563430786133,
+  "pieces": [
+   {
+    "volume_um3": 53.913583616000004,
+    "widest_ball_um": 0.896,
+    "width_um_4V_over_A": 0.48518572523870324,
+    "longest_extent_um": 17.415407180786133,
+    "between_cells": [
+     1252,
+     1299,
+     1479,
+     1552,
+     1698
+    ]
+   },
+   {
+    "volume_um3": 40.38459392,
+    "widest_ball_um": 0.8586501033599193,
+    "width_um_4V_over_A": 0.4434103011459002,
+    "longest_extent_um": 16.10394859313965,
+    "between_cells": [
+     640,
+     824,
+     1008,
+     1031
+    ]
+   },
+   {
+    "volume_um3": 21.767389184000002,
+    "widest_ball_um": 1.2671353518862931,
+    "width_um_4V_over_A": 0.5416009645717258,
+    "longest_extent_um": 9.48639965057373,
+    "between_cells": [
+     1031,
+     1299,
+     1479
+    ]
+   },
+   {
+    "volume_um3": 12.686196736000001,
+    "widest_ball_um": 0.7010848736066126,
+    "width_um_4V_over_A": 0.509537609331762,
+    "longest_extent_um": 21.200563430786133,
+    "between_cells": [
+     1235,
+     1299,
+     1508,
+     1759
+    ]
+   },
+   {
+    "volume_um3": 12.383944704000001,
+    "widest_ball_um": 0.9050966799187808,
+    "width_um_4V_over_A": 0.47841582834445384,
+    "longest_extent_um": 8.882841110229492,
+    "between_cells": [
+     1299,
+     1508,
+     1698,
+     1759
+    ]
+   },
+   {
+    "volume_um3": 8.480882688000001,
+    "widest_ball_um": 0.896,
+    "width_um_4V_over_A": 0.6341598517827719,
+    "longest_extent_um": 10.082534790039062,
+    "between_cells": [
+     830,
+     1008,
+     1031,
+     1126
+    ]
+   },
+   {
+    "volume_um3": 8.244953088,
+    "widest_ball_um": 0.7890449923800289,
+    "width_um_4V_over_A": 0.5031218852367418,
+    "longest_extent_um": 13.690549850463867,
+    "between_cells": [
+     1299,
+     1479,
+     1698
+    ]
+   },
+   {
+    "volume_um3": 7.773356032000001,
+    "widest_ball_um": 0.6526744977398764,
+    "width_um_4V_over_A": 0.35869183155461026,
+    "longest_extent_um": 7.718785285949707,
+    "between_cells": [
+     824,
+     1008,
+     1031,
+     1299
+    ]
+   },
+   {
+    "volume_um3": 5.882773504,
+    "widest_ball_um": 1.286384079503474,
+    "width_um_4V_over_A": 1.0915311073660703,
+    "longest_extent_um": 3.466684341430664,
+    "between_cells": [
+     1299,
+     1479,
+     1698
+    ]
+   },
+   {
+    "volume_um3": 5.659164672,
+    "widest_ball_um": 0.5430580079512685,
+    "width_um_4V_over_A": 0.3661382481568344,
+    "longest_extent_um": 5.86717414855957,
+    "between_cells": [
+     1031,
+     1299
+    ]
+   },
+   {
+    "volume_um3": 4.551344128,
+    "widest_ball_um": 0.5724334022399462,
+    "width_um_4V_over_A": 0.4384198645640936,
+    "longest_extent_um": 6.892559051513672,
+    "between_cells": [
+     531,
+     830,
+     1008
+    ]
+   },
+   {
+    "volume_um3": 3.7339791360000003,
+    "widest_ball_um": 0.6526744977398764,
+    "width_um_4V_over_A": 0.6071575208466238,
+    "longest_extent_um": 4.872992515563965,
+    "between_cells": [
+     1031,
+     1299
+    ]
+   }
+  ],
+  "rule": "pieces of the extracellular label (64 nm) further than 2.5 um from any sinusoid lumen, opened by one voxel (takes off sheets thinner than 0.2 um), of 0.05 um3 or more, not wider than 1.5 um, with two or more hepatocytes within 0.4 um, one of them cell A or B; behind the cut, to a depth of 14 um",
+  "raw_triangles": 1447970,
+  "triangles": 10582,
+  "bbox_scene_um": [
+   [
+    -18.84,
+    -18.97,
+    7.97
+   ],
+   [
+    35.22,
+    23.03,
+    22.05
+   ]
+  ]
+ },
+ "er": {
+  "window_um": [
+   6.0,
+   4.992,
+   1.008
+  ],
+  "window_x_um": [
+   -9.504,
+   -3.504
+  ],
+  "window_y_um": [
+   -12.0,
+   -7.008
+  ],
+  "grid_nm": 16,
+  "er_share_of_window": 0.1557909374576041,
+  "the_same_from_the_128_nm_level": 0.08651594084927418,
+  "mito_share_of_window": 0.2476213539546873,
+  "mito_share_of_window_from_the_128_nm_level": 0.23945136345136345,
+  "nucleus_share_of_window": 0.12056695156695156,
+  "er_share_of_window_cytoplasm": 0.17714928695844268,
+  "surface_um2": 169.32817393836328,
+  "surface_um2_per_um3_of_window": 5.6084501716755835,
+  "pieces": 57,
+  "raw_triangles": 1910194,
+  "triangles": 26000,
+  "bbox_scene_um": [
+   [
+    -9.51,
+    -12.01,
+    21.0
+   ],
+   [
+    -3.5,
+    -7.01,
+    22.02
+   ]
+  ]
+ },
+ "er_sampled_at_16_nm": {
+  "cubes": 24,
+  "cube_um": 4.096,
+  "er_share_at_16_nm_mean": 0.1908081223567327,
+  "er_share_at_16_nm_min_max": [
+   0.03949671983718872,
+   0.26485317945480347
+  ],
+  "the_same_cubes_from_the_128_nm_level": 0.14813359578450522,
+  "ratio_16_nm_over_128_nm": 1.2880813521485532,
+  "er_share_of_cytoplasm_at_16_nm": 0.2327231876903357,
+  "mito_share_in_the_cubes": 0.19251124064127603,
+  "nucleus_share_in_the_cubes": 0.18010695775349936,
+  "rows": [
+   {
+    "cell": 1008,
+    "chunk": [
+     13,
+     3,
+     8
+    ],
+    "er_share_16nm": 0.19931334257125854,
+    "er_share_128nm_level": 0.151153564453125,
+    "mito_share": 0.26165771484375,
+    "nucleus_share": 0.0
+   },
+   {
+    "cell": 1008,
+    "chunk": [
+     14,
+     3,
+     7
+    ],
+    "er_share_16nm": 0.20517504215240479,
+    "er_share_128nm_level": 0.153900146484375,
+    "mito_share": 0.224761962890625,
+    "nucleus_share": 0.0
+   },
+   {
+    "cell": 1008,
+    "chunk": [
+     14,
+     4,
+     5
+    ],
+    "er_share_16nm": 0.12108945846557617,
+    "er_share_128nm_level": 0.07427978515625,
+    "mito_share": 0.188629150390625,
+    "nucleus_share": 0.0030670166015625
+   },
+   {
+    "cell": 1008,
+    "chunk": [
+     14,
+     4,
+     8
+    ],
+    "er_share_16nm": 0.03949671983718872,
+    "er_share_128nm_level": 0.036224365234375,
+    "mito_share": 0.003875732421875,
+    "nucleus_share": 0.9167747497558594
+   },
+   {
+    "cell": 1008,
+    "chunk": [
+     15,
+     3,
+     6
+    ],
+    "er_share_16nm": 0.22205984592437744,
+    "er_share_128nm_level": 0.1689453125,
+    "mito_share": 0.258880615234375,
+    "nucleus_share": 0.0
+   },
+   {
+    "cell": 1008,
+    "chunk": [
+     15,
+     4,
+     5
+    ],
+    "er_share_16nm": 0.20939302444458008,
+    "er_share_128nm_level": 0.16748046875,
+    "mito_share": 0.200653076171875,
+    "nucleus_share": 0.15910720825195312
+   },
+   {
+    "cell": 1008,
+    "chunk": [
+     15,
+     4,
+     7
+    ],
+    "er_share_16nm": 0.16944074630737305,
+    "er_share_128nm_level": 0.143096923828125,
+    "mito_share": 0.140228271484375,
+    "nucleus_share": 0.3544654846191406
+   },
+   {
+    "cell": 1008,
+    "chunk": [
+     15,
+     5,
+     6
+    ],
+    "er_share_16nm": 0.10066431760787964,
+    "er_share_128nm_level": 0.081268310546875,
+    "mito_share": 0.073150634765625,
+    "nucleus_share": 0.6596603393554688
+   },
+   {
+    "cell": 1008,
+    "chunk": [
+     15,
+     5,
+     8
+    ],
+    "er_share_16nm": 0.1921672821044922,
+    "er_share_128nm_level": 0.138458251953125,
+    "mito_share": 0.102020263671875,
+    "nucleus_share": 0.26137542724609375
+   },
+   {
+    "cell": 1008,
+    "chunk": [
+     16,
+     4,
+     7
+    ],
+    "er_share_16nm": 0.26485317945480347,
+    "er_share_128nm_level": 0.2301025390625,
+    "mito_share": 0.200836181640625,
+    "nucleus_share": 0.035564422607421875
+   },
+   {
+    "cell": 1008,
+    "chunk": [
+     16,
+     4,
+     9
+    ],
+    "er_share_16nm": 0.18749380111694336,
+    "er_share_128nm_level": 0.14019775390625,
+    "mito_share": 0.276641845703125,
+    "nucleus_share": 0.0
+   },
+   {
+    "cell": 1008,
+    "chunk": [
+     16,
+     5,
+     8
+    ],
+    "er_share_16nm": 0.18720078468322754,
+    "er_share_128nm_level": 0.124481201171875,
+    "mito_share": 0.2421875,
+    "nucleus_share": 0.0
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     18,
+     6,
+     7
+    ],
+    "er_share_16nm": 0.24869418144226074,
+    "er_share_128nm_level": 0.2037353515625,
+    "mito_share": 0.25604248046875,
+    "nucleus_share": 0.0
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     18,
+     6,
+     8
+    ],
+    "er_share_16nm": 0.2241969108581543,
+    "er_share_128nm_level": 0.151580810546875,
+    "mito_share": 0.21978759765625,
+    "nucleus_share": 0.0
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     19,
+     6,
+     7
+    ],
+    "er_share_16nm": 0.1191825270652771,
+    "er_share_128nm_level": 0.104888916015625,
+    "mito_share": 0.061279296875,
+    "nucleus_share": 0.6283531188964844
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     19,
+     6,
+     8
+    ],
+    "er_share_16nm": 0.14517748355865479,
+    "er_share_128nm_level": 0.1168212890625,
+    "mito_share": 0.11370849609375,
+    "nucleus_share": 0.4401206970214844
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     19,
+     7,
+     9
+    ],
+    "er_share_16nm": 0.21481812000274658,
+    "er_share_128nm_level": 0.142486572265625,
+    "mito_share": 0.23748779296875,
+    "nucleus_share": 0.0
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     19,
+     8,
+     10
+    ],
+    "er_share_16nm": 0.2267431616783142,
+    "er_share_128nm_level": 0.172088623046875,
+    "mito_share": 0.240570068359375,
+    "nucleus_share": 0.0
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     20,
+     7,
+     8
+    ],
+    "er_share_16nm": 0.08664941787719727,
+    "er_share_128nm_level": 0.069793701171875,
+    "mito_share": 0.077667236328125,
+    "nucleus_share": 0.7229423522949219
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     20,
+     7,
+     9
+    ],
+    "er_share_16nm": 0.2572854161262512,
+    "er_share_128nm_level": 0.210540771484375,
+    "mito_share": 0.2213134765625,
+    "nucleus_share": 0.000576019287109375
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     21,
+     7,
+     5
+    ],
+    "er_share_16nm": 0.2270662784576416,
+    "er_share_128nm_level": 0.1729736328125,
+    "mito_share": 0.274169921875,
+    "nucleus_share": 0.0
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     21,
+     7,
+     6
+    ],
+    "er_share_16nm": 0.24476641416549683,
+    "er_share_128nm_level": 0.195159912109375,
+    "mito_share": 0.230743408203125,
+    "nucleus_share": 0.0245819091796875
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     21,
+     7,
+     8
+    ],
+    "er_share_16nm": 0.24411720037460327,
+    "er_share_128nm_level": 0.210296630859375,
+    "mito_share": 0.226104736328125,
+    "nucleus_share": 0.11597824096679688
+   },
+   {
+    "cell": 1299,
+    "chunk": [
+     22,
+     8,
+     6
+    ],
+    "er_share_16nm": 0.2423502802848816,
+    "er_share_128nm_level": 0.19525146484375,
+    "mito_share": 0.287872314453125,
+    "nucleus_share": 0.0
+   }
+  ],
+  "note": "the er_seg label includes the nuclear envelope and marks the membrane together with the space inside it"
+ },
+ "total_triangles": 143064,
+ "whole_field": {
+  "imaged_volume": {
+   "size_um": [
+    101.9,
+    101.6,
+    71.4
+   ],
+   "volume_um3": 739601,
+   "survey_voxel_nm": 256,
+   "label_share_of_volume": {
+    "plasma_membrane": 0.03840450569987297,
+    "extracellular_space": 0.20038992166519165,
+    "mitochondria": 0.14099639654159546,
+    "endoplasmic_reticulum": 0.09726110845804214,
+    "nucleus": 0.06050797924399376
+   }
+  },
+  "nuclei": {
+   "pieces_over_20_um3": 198,
+   "hepatocyte_size_pieces": 106,
+   "pieces_that_are_two_touching_nuclei": 14,
+   "hepatocyte_nuclei_counted": 120,
+   "hepatocyte_nuclei_by_volume_class": {
+    "about 850 um3": 2,
+    "about 215 um3": 89,
+    "about 430 um3": 28
+   },
+   "volume_um3_of_small_class_p10_p50_p90": [
+    205.84,
+    219.807,
+    243.213
+   ],
+   "volume_um3_of_middle_class_p10_p50_p90": [
+    378.751,
+    415.152,
+    464.35
+   ],
+   "diameter_um_of_small_class_p50": 7.487682687238339,
+   "diameter_um_of_middle_class_p50": 9.255564477135428,
+   "other_nuclei": 92,
+   "other_nuclei_volume_um3_p10_p50_p90": [
+    62.431,
+    117.902,
+    172.352
+   ],
+   "other_nuclei_axes_um_p50": [
+    9.309999999999999,
+    7.0649999999999995,
+    3.9299999999999997
+   ],
+   "rule": "hepatocyte size: at least 190 um3 and at least 5.5 um thick; two touching nuclei: over 380 um3 and more than 1.9 times as long as thick"
+  },
+  "sinusoids": {
+   "lumen_share_of_volume": 0.12202685284352661,
+   "lumen_volume_um3": 90251.221532672,
+   "separate_pieces": 16,
+   "width_um_p10_p50_p90": [
+    2.29,
+    5.221,
+    8.066
+   ],
+   "width_um_volume_weighted_mean": 6.953556653548635,
+   "rule": "lumen = extracellular label opened by 0.5 um, pieces over 100 um3; width = twice the distance to the wall at the local maxima of that distance (the widest ball that fits there)"
+  },
+  "hepatocytes": {
+   "regions_over_1500_um3": 85,
+   "whole": 20,
+   "whole_with_one_nucleus": 3,
+   "whole_with_two_nuclei": 17,
+   "volume_um3_min_mean_max": [
+    4250,
+    6229,
+    7321
+   ],
+   "equivalent_diameter_um_min_mean_max": [
+    20.1,
+    22.8,
+    24.1
+   ],
+   "axes_um_mean": [
+    31.6,
+    24.6,
+    17.6
+   ],
+   "mito_share_of_cell_min_mean_max": [
+    0.176,
+    0.204,
+    0.23
+   ],
+   "mito_share_of_cytoplasm_mean": 0.22,
+   "er_share_of_cell_min_mean_max": [
+    0.108,
+    0.127,
+    0.144
+   ],
+   "er_share_of_cytoplasm_mean": 0.136,
+   "nucleus_share_of_cell_mean": 0.071,
+   "whole_cells_touching_a_lumen": 20,
+   "distance_from_a_point_of_a_whole_hepatocyte_to_the_nearest_lumen_um_p50_p95_max": [
+    4.36,
+    8.212,
+    14.905
+   ],
+   "the_same_for_all_hepatocyte_voxels_um_p50_p95": [
+    4.734,
+    11.035
+   ],
+   "hepatocyte_share_of_volume": 0.6995098684379165,
+   "cells": [
+    {
+     "cell": 217,
+     "volume_um3": 7055,
+     "equivalent_diameter_um": 23.795946693760232,
+     "axes_um": [
+      30.2,
+      26.5,
+      18.6
+     ],
+     "centre_um": [
+      24.4,
+      41.2,
+      17.9
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 470,
+     "mito_share": 0.18226527331572026,
+     "mito_share_of_cytoplasm": 0.19529404139477177,
+     "er_share": 0.12481629930490985,
+     "er_share_of_cytoplasm": 0.1337384740370775,
+     "nucleus_share": 0.06671359753734059,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.104,
+      7.245,
+      9.205
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 237,
+     "volume_um3": 5922,
+     "equivalent_diameter_um": 22.446790500887296,
+     "axes_um": [
+      33.0,
+      24.4,
+      16.1
+     ],
+     "centre_um": [
+      23.9,
+      93.3,
+      32.9
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 447,
+     "mito_share": 0.1853604949953679,
+     "mito_share_of_cytoplasm": 0.20052085166521352,
+     "er_share": 0.12385437413059923,
+     "er_share_of_cytoplasm": 0.13398423749219257,
+     "nucleus_share": 0.07560488868836993,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.382,
+      7.611,
+      10.221
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 278,
+     "volume_um3": 5932,
+     "equivalent_diameter_um": 22.458993818388016,
+     "axes_um": [
+      33.1,
+      23.0,
+      16.3
+     ],
+     "centre_um": [
+      25.6,
+      77.5,
+      37.3
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 415,
+     "mito_share": 0.21329044913152065,
+     "mito_share_of_cytoplasm": 0.22939083773595234,
+     "er_share": 0.12460436884279123,
+     "er_share_of_cytoplasm": 0.13401022254298114,
+     "nucleus_share": 0.07018758361641526,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.871,
+      8.022,
+      9.878
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 396,
+     "volume_um3": 4250,
+     "equivalent_diameter_um": 20.09737768742791,
+     "axes_um": [
+      26.6,
+      19.4,
+      17.4
+     ],
+     "centre_um": [
+      29.3,
+      66.7,
+      20.6
+     ],
+     "nuclei": 1,
+     "nuclear_volume_um3": 251,
+     "mito_share": 0.2067920666624562,
+     "mito_share_of_cytoplasm": 0.21979680609888505,
+     "er_share": 0.12818845327943917,
+     "er_share_of_cytoplasm": 0.1362499686971416,
+     "nucleus_share": 0.059167099227902864,
+     "distance_to_lumen_um_p50_p95_max": [
+      3.425,
+      6.08,
+      7.459
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 541,
+     "volume_um3": 5811,
+     "equivalent_diameter_um": 22.30591774977169,
+     "axes_um": [
+      38.0,
+      21.5,
+      14.6
+     ],
+     "centre_um": [
+      44.1,
+      94.1,
+      44.1
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 432,
+     "mito_share": 0.21785076031631007,
+     "mito_share_of_cytoplasm": 0.23536657081873513,
+     "er_share": 0.13236569958627936,
+     "er_share_of_cytoplasm": 0.14300827208686576,
+     "nucleus_share": 0.07441927900591566,
+     "distance_to_lumen_um_p50_p95_max": [
+      5.473,
+      8.887,
+      10.924
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 582,
+     "volume_um3": 7321,
+     "equivalent_diameter_um": 24.09101347166946,
+     "axes_um": [
+      28.2,
+      26.7,
+      21.0
+     ],
+     "centre_um": [
+      40.4,
+      18.2,
+      53.4
+     ],
+     "nuclei": 1,
+     "nuclear_volume_um3": 479,
+     "mito_share": 0.17593884851693217,
+     "mito_share_of_cytoplasm": 0.1882809746678047,
+     "er_share": 0.13014169525551209,
+     "er_share_of_cytoplasm": 0.13927114695916668,
+     "nucleus_share": 0.06555163724135402,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.587,
+      8.034,
+      10.304
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 631,
+     "volume_um3": 6075,
+     "equivalent_diameter_um": 22.638389876381876,
+     "axes_um": [
+      31.5,
+      29.2,
+      14.7
+     ],
+     "centre_um": [
+      44.7,
+      91.7,
+      21.5
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 416,
+     "mito_share": 0.20367333721819775,
+     "mito_share_of_cytoplasm": 0.2187008719743809,
+     "er_share": 0.12514430153912437,
+     "er_share_of_cytoplasm": 0.13437776511665064,
+     "nucleus_share": 0.06871273360969264,
+     "distance_to_lumen_um_p50_p95_max": [
+      3.933,
+      6.921,
+      8.989
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 640,
+     "volume_um3": 6102,
+     "equivalent_diameter_um": 22.67183119901249,
+     "axes_um": [
+      28.6,
+      26.0,
+      17.3
+     ],
+     "centre_um": [
+      43.7,
+      34.0,
+      30.8
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 437,
+     "mito_share": 0.20284385860718843,
+     "mito_share_of_cytoplasm": 0.21855220845164722,
+     "er_share": 0.13099642283665477,
+     "er_share_of_cytoplasm": 0.1411408642430652,
+     "nucleus_share": 0.0718745875676389,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.299,
+      7.697,
+      9.599
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 660,
+     "volume_um3": 6802,
+     "equivalent_diameter_um": 23.508208078005502,
+     "axes_um": [
+      32.6,
+      23.1,
+      19.3
+     ],
+     "centre_um": [
+      47.4,
+      69.5,
+      34.7
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 438,
+     "mito_share": 0.20873350598100873,
+     "mito_share_of_cytoplasm": 0.22314713870750771,
+     "er_share": 0.13040603033666295,
+     "er_share_of_cytoplasm": 0.13941093167130714,
+     "nucleus_share": 0.06459250524109014,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.222,
+      9.051,
+      11.867
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 673,
+     "volume_um3": 6390,
+     "equivalent_diameter_um": 23.023801660899135,
+     "axes_um": [
+      34.4,
+      24.3,
+      15.9
+     ],
+     "centre_um": [
+      46.2,
+      61.4,
+      53.5
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 437,
+     "mito_share": 0.19665121200108165,
+     "mito_share_of_cytoplasm": 0.21277078679402897,
+     "er_share": 0.1291904153069449,
+     "er_share_of_cytoplasm": 0.1397802028850696,
+     "nucleus_share": 0.07576028192512975,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.622,
+      9.389,
+      11.999
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 751,
+     "volume_um3": 6006,
+     "equivalent_diameter_um": 22.552640113530522,
+     "axes_um": [
+      31.7,
+      20.9,
+      20.3
+     ],
+     "centre_um": [
+      51.9,
+      71.9,
+      15.9
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 420,
+     "mito_share": 0.2299921087181206,
+     "mito_share_of_cytoplasm": 0.24809761127341468,
+     "er_share": 0.14367440431296963,
+     "er_share_of_cytoplasm": 0.1549847806076928,
+     "nucleus_share": 0.07297733526076147,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.12,
+      7.49,
+      9.541
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 951,
+     "volume_um3": 6078,
+     "equivalent_diameter_um": 22.642223886214715,
+     "axes_um": [
+      32.5,
+      22.6,
+      17.3
+     ],
+     "centre_um": [
+      64.8,
+      89.9,
+      51.5
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 392,
+     "mito_share": 0.19529815912309226,
+     "mito_share_of_cytoplasm": 0.20881010914516318,
+     "er_share": 0.10811045813516326,
+     "er_share_of_cytoplasm": 0.11559021684740395,
+     "nucleus_share": 0.06470927139201652,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.898,
+      8.571,
+      10.361
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 961,
+     "volume_um3": 6384,
+     "equivalent_diameter_um": 23.01628375999708,
+     "axes_um": [
+      28.4,
+      27.0,
+      18.9
+     ],
+     "centre_um": [
+      63.9,
+      86.9,
+      18.5
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 419,
+     "mito_share": 0.19447192833078425,
+     "mito_share_of_cytoplasm": 0.20822845747825136,
+     "er_share": 0.12296137451842976,
+     "er_share_of_cytoplasm": 0.13165939971463303,
+     "nucleus_share": 0.06606459709717602,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.128,
+      7.529,
+      9.347
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 1008,
+     "volume_um3": 6625,
+     "equivalent_diameter_um": 23.302692359873685,
+     "axes_um": [
+      28.8,
+      26.2,
+      18.3
+     ],
+     "centre_um": [
+      62.9,
+      19.7,
+      30.2
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 423,
+     "mito_share": 0.19938580786966112,
+     "mito_share_of_cytoplasm": 0.21304565312311766,
+     "er_share": 0.12523138241974735,
+     "er_share_of_cytoplasm": 0.13381093641613023,
+     "nucleus_share": 0.06411698644497846,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.898,
+      11.316,
+      14.905
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 1031,
+     "volume_um3": 6635,
+     "equivalent_diameter_um": 23.31358403319598,
+     "axes_um": [
+      30.8,
+      27.5,
+      19.6
+     ],
+     "centre_um": [
+      64.0,
+      41.4,
+      34.4
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 446,
+     "mito_share": 0.18551861994674596,
+     "mito_share_of_cytoplasm": 0.20275542048338388,
+     "er_share": 0.13277411540396952,
+     "er_share_of_cytoplasm": 0.14511034852333904,
+     "nucleus_share": 0.08501277300278409,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.643,
+      8.831,
+      10.807
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 1065,
+     "volume_um3": 6376,
+     "equivalent_diameter_um": 23.007025763779698,
+     "axes_um": [
+      30.8,
+      23.6,
+      18.9
+     ],
+     "centre_um": [
+      68.2,
+      65.7,
+      22.4
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 422,
+     "mito_share": 0.22705865018536203,
+     "mito_share_of_cytoplasm": 0.24498508343072262,
+     "er_share": 0.11742074423720025,
+     "er_share_of_cytoplasm": 0.12669119102031265,
+     "nucleus_share": 0.07317357038364287,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.104,
+      7.62,
+      9.694
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 1067,
+     "volume_um3": 6169,
+     "equivalent_diameter_um": 22.75511919084021,
+     "axes_um": [
+      29.3,
+      21.9,
+      20.4
+     ],
+     "centre_um": [
+      66.8,
+      70.7,
+      45.2
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 440,
+     "mito_share": 0.2230385158232237,
+     "mito_share_of_cytoplasm": 0.24494347742151076,
+     "er_share": 0.12111659990373083,
+     "er_share_of_cytoplasm": 0.13301165067563017,
+     "nucleus_share": 0.08942863810409579,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.261,
+      8.196,
+      11.394
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 1126,
+     "volume_um3": 6424,
+     "equivalent_diameter_um": 23.0642896519264,
+     "axes_um": [
+      29.5,
+      26.4,
+      17.9
+     ],
+     "centre_um": [
+      71.2,
+      42.8,
+      13.5
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 425,
+     "mito_share": 0.20619816041283634,
+     "mito_share_of_cytoplasm": 0.22084195369885296,
+     "er_share": 0.12329497377987632,
+     "er_share_of_cytoplasm": 0.13205114360031742,
+     "nucleus_share": 0.06630892835690708,
+     "distance_to_lumen_um_p50_p95_max": [
+      3.874,
+      7.442,
+      9.613
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 1177,
+     "volume_um3": 6009,
+     "equivalent_diameter_um": 22.556629278748872,
+     "axes_um": [
+      37.2,
+      21.6,
+      16.8
+     ],
+     "centre_um": [
+      78.4,
+      87.8,
+      29.7
+     ],
+     "nuclei": 2,
+     "nuclear_volume_um3": 414,
+     "mito_share": 0.22711416047797198,
+     "mito_share_of_cytoplasm": 0.24398219345608763,
+     "er_share": 0.12536887877603436,
+     "er_share_of_cytoplasm": 0.13468017128713536,
+     "nucleus_share": 0.06913632810318834,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.352,
+      7.815,
+      9.489
+     ],
+     "touches_lumen": true
+    },
+    {
+     "cell": 1299,
+     "volume_um3": 6213,
+     "equivalent_diameter_um": 22.80897320533692,
+     "axes_um": [
+      36.6,
+      29.2,
+      12.4
+     ],
+     "centre_um": [
+      82.6,
+      30.0,
+      32.6
+     ],
+     "nuclei": 1,
+     "nuclear_volume_um3": 423,
+     "mito_share": 0.2039428383954031,
+     "mito_share_of_cytoplasm": 0.21890080345788632,
+     "er_share": 0.13255158828739308,
+     "er_share_of_cytoplasm": 0.14227343996985048,
+     "nucleus_share": 0.06833216153709064,
+     "distance_to_lumen_um_p50_p95_max": [
+      4.183,
+      7.886,
+      11.217
+     ],
+     "touches_lumen": true
+    }
+   ]
+  },
+  "mitochondria": {
+   "labelled_objects_in_volume": 87077,
+   "of_at_least_0p02_um3": 87077,
+   "volume_um3_p10_p50_p90_max": [
+    0.503,
+    0.988,
+    2.114,
+    22.867
+   ],
+   "equivalent_ball_diameter_um_p50": 1.2356175398868614,
+   "per_whole_hepatocyte_min_mean_max": [
+    641,
+    1052,
+    1218
+   ],
+   "rule": "one mitochondrion = one id of mito_seg at 128 nm, of at least 0.02 um3 (10 voxels); it belongs to the cell that holds its centre"
+  }
+ },
+ "peak_memory_mb_of_build": 1879
+}
