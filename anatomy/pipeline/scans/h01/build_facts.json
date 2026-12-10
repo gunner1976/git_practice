@@ -1,0 +1,1153 @@
+{
+ "fibre_scale": 1.0,
+ "box_um": [
+  640.0,
+  2300.0,
+  175.0
+ ],
+ "pyramidal": [
+  {
+   "segment_id": 1930502394,
+   "soma_id": 21166,
+   "table_type": "PYRAMIDAL",
+   "table_layer": "Layer 2",
+   "soma_xyz_scene": [
+    -69.1,
+    463.5,
+    52.2
+   ],
+   "soma_inscribed_radius_um": 5.41,
+   "cable_whole_cell_um": 8980,
+   "mesh_sphere_radius_um": 20.0,
+   "apical_rise_um": 469,
+   "apical_path_um": 624,
+   "apical_top_y_scene": 933,
+   "apical_ends_at_slab_face": false,
+   "cable_in_box_um": 8818,
+   "straightening_tolerance_um": 1.22,
+   "tube_triangles": 7010,
+   "tube_radius_um_p10_p50_p90": [
+    0.13,
+    0.29,
+    0.44
+   ],
+   "soma_mesh_triangles_before": 3313,
+   "soma_mesh_triangles": 1299,
+   "release_layer_tag": "L2"
+  },
+  {
+   "segment_id": 3329117097,
+   "soma_id": 13203,
+   "table_type": "PYRAMIDAL",
+   "table_layer": "Layer 3",
+   "soma_xyz_scene": [
+    109.2,
+    40.3,
+    55.9
+   ],
+   "soma_inscribed_radius_um": 6.23,
+   "cable_whole_cell_um": 11124,
+   "mesh_sphere_radius_um": 20.0,
+   "apical_rise_um": 777,
+   "apical_path_um": 968,
+   "apical_top_y_scene": 817,
+   "apical_ends_at_slab_face": true,
+   "cable_in_box_um": 10803,
+   "straightening_tolerance_um": 0.98,
+   "tube_triangles": 7276,
+   "tube_radius_um_p10_p50_p90": [
+    0.1,
+    0.24,
+    0.39
+   ],
+   "soma_mesh_triangles_before": 4113,
+   "soma_mesh_triangles": 1300,
+   "release_layer_tag": "L3"
+  },
+  {
+   "segment_id": 3093748739,
+   "soma_id": 14015,
+   "table_type": "PYRAMIDAL",
+   "table_layer": "Layer 4",
+   "soma_xyz_scene": [
+    -125.1,
+    -190.7,
+    62.4
+   ],
+   "soma_inscribed_radius_um": 5.84,
+   "cable_whole_cell_um": 4869,
+   "mesh_sphere_radius_um": 20.0,
+   "apical_rise_um": 568,
+   "apical_path_um": 651,
+   "apical_top_y_scene": 378,
+   "apical_ends_at_slab_face": false,
+   "cable_in_box_um": 4780,
+   "straightening_tolerance_um": 0.62,
+   "tube_triangles": 5340,
+   "tube_radius_um_p10_p50_p90": [
+    0.12,
+    0.26,
+    0.43
+   ],
+   "soma_mesh_triangles_before": 2534,
+   "soma_mesh_triangles": 1300,
+   "release_layer_tag": "L4"
+  },
+  {
+   "segment_id": 4157825456,
+   "soma_id": 7640,
+   "table_type": "PYRAMIDAL",
+   "table_layer": "Layer 5",
+   "soma_xyz_scene": [
+    -31.5,
+    -409.7,
+    48.4
+   ],
+   "soma_inscribed_radius_um": 7.16,
+   "cable_whole_cell_um": 15317,
+   "mesh_sphere_radius_um": 24.0,
+   "apical_rise_um": 1135,
+   "apical_path_um": 1556,
+   "apical_top_y_scene": 726,
+   "apical_ends_at_slab_face": true,
+   "cable_in_box_um": 15024,
+   "straightening_tolerance_um": 1.53,
+   "tube_triangles": 8999,
+   "tube_radius_um_p10_p50_p90": [
+    0.09,
+    0.27,
+    0.46
+   ],
+   "soma_mesh_triangles_before": 4962,
+   "soma_mesh_triangles": 1599,
+   "release_layer_tag": "L5"
+  },
+  {
+   "segment_id": 5015035926,
+   "soma_id": 4482,
+   "table_type": "PYRAMIDAL",
+   "table_layer": "Layer 5",
+   "soma_xyz_scene": [
+    -95.0,
+    -792.3,
+    73.5
+   ],
+   "soma_inscribed_radius_um": 4.57,
+   "cable_whole_cell_um": 12073,
+   "mesh_sphere_radius_um": 30.0,
+   "apical_rise_um": 1075,
+   "apical_path_um": 1314,
+   "apical_top_y_scene": 283,
+   "apical_ends_at_slab_face": false,
+   "cable_in_box_um": 10650,
+   "straightening_tolerance_um": 1.53,
+   "tube_triangles": 6762,
+   "tube_radius_um_p10_p50_p90": [
+    0.12,
+    0.29,
+    0.46
+   ],
+   "soma_mesh_triangles_before": 5738,
+   "soma_mesh_triangles": 1300,
+   "release_layer_tag": "L5"
+  },
+  {
+   "segment_id": 5654281423,
+   "soma_id": 12370,
+   "table_type": "PYRAMIDAL",
+   "table_layer": "Layer 6",
+   "soma_xyz_scene": [
+    -63.9,
+    -902.0,
+    54.2
+   ],
+   "soma_inscribed_radius_um": 4.84,
+   "cable_whole_cell_um": 8370,
+   "mesh_sphere_radius_um": 20.0,
+   "apical_rise_um": 405,
+   "apical_path_um": 636,
+   "apical_top_y_scene": -497,
+   "apical_ends_at_slab_face": false,
+   "cable_in_box_um": 8159,
+   "straightening_tolerance_um": 1.22,
+   "tube_triangles": 7162,
+   "tube_radius_um_p10_p50_p90": [
+    0.12,
+    0.27,
+    0.45
+   ],
+   "soma_mesh_triangles_before": 4239,
+   "soma_mesh_triangles": 1300,
+   "release_layer_tag": "L6"
+  }
+ ],
+ "interneurons": [
+  {
+   "segment_id": 1787105373,
+   "soma_id": 26620,
+   "table_type": "INTERNEURON",
+   "table_layer": "Layer 1",
+   "soma_xyz_scene": [
+    65.9,
+    768.9,
+    58.7
+   ],
+   "soma_inscribed_radius_um": 3.83,
+   "cable_whole_cell_um": 2411,
+   "mesh_sphere_radius_um": 14.0,
+   "cable_in_box_um": 2268,
+   "straightening_tolerance_um": 0.4,
+   "tube_triangles": 3855,
+   "tube_radius_um_p10_p50_p90": [
+    0.07,
+    0.15,
+    0.25
+   ],
+   "soma_mesh_triangles_before": 2246,
+   "soma_mesh_triangles": 800,
+   "release_layer_tag": "L1"
+  },
+  {
+   "segment_id": 1900905433,
+   "soma_id": 14224,
+   "table_type": "INTERNEURON",
+   "table_layer": "Layer 3",
+   "soma_xyz_scene": [
+    -267.1,
+    235.8,
+    59.6
+   ],
+   "soma_inscribed_radius_um": 4.24,
+   "cable_whole_cell_um": 12398,
+   "mesh_sphere_radius_um": 16.0,
+   "cable_in_box_um": 9337,
+   "straightening_tolerance_um": 1.22,
+   "tube_triangles": 6735,
+   "tube_radius_um_p10_p50_p90": [
+    0.06,
+    0.14,
+    0.35
+   ],
+   "soma_mesh_triangles_before": 3053,
+   "soma_mesh_triangles": 799,
+   "release_layer_tag": "L3"
+  },
+  {
+   "segment_id": 2889815798,
+   "soma_id": 38,
+   "table_type": "INTERNEURON",
+   "table_layer": "Layer 4",
+   "soma_xyz_scene": [
+    -274.1,
+    -358.7,
+    52.3
+   ],
+   "soma_inscribed_radius_um": 6.0,
+   "cable_whole_cell_um": 6899,
+   "mesh_sphere_radius_um": 16.0,
+   "cable_in_box_um": 5146,
+   "straightening_tolerance_um": 0.62,
+   "tube_triangles": 5149,
+   "tube_radius_um_p10_p50_p90": [
+    0.1,
+    0.23,
+    0.41
+   ],
+   "soma_mesh_triangles_before": 2342,
+   "soma_mesh_triangles": 799,
+   "release_layer_tag": "L4"
+  }
+ ],
+ "astrocytes": [
+  {
+   "segment_id": 28383601745,
+   "soma_id": 35546,
+   "table_type": "ASTROCYTE",
+   "table_layer": "Layer 1",
+   "soma_xyz_scene": [
+    87.1,
+    925.7,
+    7.2
+   ],
+   "cell_volume_um3": 5925,
+   "envelope_volume_um3": 11501,
+   "extent_dataset_xyz_um": [
+    68,
+    95,
+    84
+   ],
+   "envelope_triangles_before": 12040,
+   "triangles": 10000,
+   "centroid_offset_mesh_vs_envelope_um": 3.6
+  },
+  {
+   "segment_id": 2745033206,
+   "soma_id": 15845,
+   "table_type": "ASTROCYTE",
+   "table_layer": "Layer 3",
+   "soma_xyz_scene": [
+    -247.9,
+    174.7,
+    36.8
+   ],
+   "cell_volume_um3": 11820,
+   "envelope_volume_um3": 15424,
+   "extent_dataset_xyz_um": [
+    90,
+    108,
+    107
+   ],
+   "envelope_triangles_before": 22304,
+   "triangles": 9999,
+   "centroid_offset_mesh_vs_envelope_um": 1.6
+  },
+  {
+   "segment_id": 5609983020,
+   "soma_id": 1611,
+   "table_type": "ASTROCYTE",
+   "table_layer": "Layer 5",
+   "soma_xyz_scene": [
+    -240.7,
+    -734.6,
+    15.7
+   ],
+   "cell_volume_um3": 12673,
+   "envelope_volume_um3": 18897,
+   "extent_dataset_xyz_um": [
+    87,
+    122,
+    112
+   ],
+   "envelope_triangles_before": 23268,
+   "triangles": 10000,
+   "centroid_offset_mesh_vs_envelope_um": 0.4
+  }
+ ],
+ "oligodendrocytes": [
+  {
+   "segment_id": 48496784868,
+   "soma_id": 6155,
+   "table_type": "OLIGO",
+   "table_layer": "Layer 4",
+   "soma_xyz_scene": [
+    -216.7,
+    -301.3,
+    -18.1
+   ],
+   "mesh_triangles_before": 4843,
+   "triangles": 4691,
+   "extent_um": [
+    54,
+    60,
+    46
+   ]
+  },
+  {
+   "segment_id": 51071364911,
+   "soma_id": 11061,
+   "table_type": "OLIGO",
+   "table_layer": "Layer 6",
+   "soma_xyz_scene": [
+    -94.1,
+    -1062.5,
+    -26.5
+   ],
+   "mesh_triangles_before": 3134,
+   "triangles": 3066,
+   "extent_um": [
+    81,
+    64,
+    50
+   ]
+  },
+  {
+   "segment_id": 42091691792,
+   "soma_id": 9211,
+   "table_type": "OLIGO",
+   "table_layer": "Layer 5",
+   "soma_xyz_scene": [
+    228.8,
+    -707.6,
+    -1.2
+   ],
+   "mesh_triangles_before": 3533,
+   "triangles": 3489,
+   "extent_um": [
+    70,
+    69,
+    62
+   ]
+  }
+ ],
+ "microglia": [
+  {
+   "segment_id": 31188394860,
+   "soma_id": 11656,
+   "table_type": "MG_OPC",
+   "table_layer": "Layer 5",
+   "soma_xyz_scene": [
+    -135.8,
+    -374.9,
+    11.5
+   ],
+   "mesh_triangles_before": 9459,
+   "triangles": 5496,
+   "extent_um": [
+    71,
+    129,
+    64
+   ]
+  },
+  {
+   "segment_id": 50592992046,
+   "soma_id": 17113,
+   "table_type": "MG_OPC",
+   "table_layer": "Layer 5",
+   "soma_xyz_scene": [
+    170.3,
+    -674.9,
+    -26.5
+   ],
+   "mesh_triangles_before": 8144,
+   "triangles": 5000,
+   "extent_um": [
+    64,
+    58,
+    66
+   ]
+  }
+ ],
+ "capillaries": {
+  "triangles": 27895,
+  "straightening_tolerance_um": 2.93,
+  "centre_line_length_in_box_mm": 66.2,
+  "voxel_path_to_smoothed_length_factor": 0.888,
+  "length_density_mm_per_mm3": 257,
+  "vessel_volume_fraction_percent": 0.72,
+  "mean_equal_area_diameter_um": 5.97,
+  "equal_area_diameter_um_p10_p50_p90": [
+   3.7,
+   5.0,
+   7.2
+  ],
+  "equal_area_diameter_um_max": 55.1,
+  "inscribed_diameter_um_p10_p50_p90": [
+   1.0,
+   1.8,
+   3.5
+  ],
+  "share_of_length_under_10um_percent": 96.9,
+  "vessel_segments_in_box": 562,
+  "grid_spacing_um": 1.0
+ },
+ "layers": {
+  "L1/L2": {
+   "y_scene_at_axis_um": 747,
+   "y_scene_range_um": [
+    728,
+    749
+   ],
+   "x_scene_range_um": [
+    -320,
+    320
+   ],
+   "triangles": 128
+  },
+  "L2/L3": {
+   "y_scene_at_axis_um": 404,
+   "y_scene_range_um": [
+    379,
+    405
+   ],
+   "x_scene_range_um": [
+    -320,
+    320
+   ],
+   "triangles": 128
+  },
+  "L3/L4": {
+   "y_scene_at_axis_um": -76,
+   "y_scene_range_um": [
+    -111,
+    -74
+   ],
+   "x_scene_range_um": [
+    -320,
+    320
+   ],
+   "triangles": 128
+  },
+  "L4/L5": {
+   "y_scene_at_axis_um": -291,
+   "y_scene_range_um": [
+    -332,
+    -291
+   ],
+   "x_scene_range_um": [
+    -320,
+    320
+   ],
+   "triangles": 128
+  },
+  "L5/L6": {
+   "y_scene_at_axis_um": -792,
+   "y_scene_range_um": [
+    -854,
+    -780
+   ],
+   "x_scene_range_um": [
+    -320,
+    320
+   ],
+   "triangles": 128
+  },
+  "L6/white matter": {
+   "y_scene_at_axis_um": -1109,
+   "y_scene_range_um": [
+    -1150,
+    -1094
+   ],
+   "x_scene_range_um": [
+    -320,
+    200
+   ],
+   "triangles": 104
+  }
+ },
+ "somas": {
+  "what": "markers at real positions and real sizes, not real shapes: octahedra, corner to corner = diameter of the ball with the volume of the cell-body mask",
+  "cell_bodies_in_box_by_table_class": {
+   "ASTROCYTE": 1990,
+   "BLOOD_VESSEL_CELL": 46,
+   "C_SHAPED": 55,
+   "INTERNEURON": 1809,
+   "MG_OPC": 2107,
+   "OLIGO": 3988,
+   "PYRAMIDAL": 3258,
+   "SPINY_ATYPICAL": 562,
+   "SPINY_STELLATE": 86,
+   "UNCLASSIFIED_NEURON": 142,
+   "UNKNOWN": 134
+  },
+  "cell_bodies_in_box": 14177,
+  "left_out_classes": {
+   "BLOOD_VESSEL_CELL": 46,
+   "UNKNOWN": 134
+  },
+  "shown_in_full_and_left_out_of_markers": 17,
+  "nodes": {
+   "somas_pyramidal": {
+    "table_classes": [
+     "PYRAMIDAL"
+    ],
+    "cells": 3252,
+    "by_class": {
+     "PYRAMIDAL": 3252
+    },
+    "triangles": 26016,
+    "diameter_um_p10_median_p90": [
+     14.0,
+     18.1,
+     23.0
+    ],
+    "without_mask_given_class_median": 0,
+    "mask_cut_by_slab_face": 290
+   },
+   "somas_interneuron": {
+    "table_classes": [
+     "INTERNEURON"
+    ],
+    "cells": 1806,
+    "by_class": {
+     "INTERNEURON": 1806
+    },
+    "triangles": 14448,
+    "diameter_um_p10_median_p90": [
+     11.0,
+     12.9,
+     15.9
+    ],
+    "without_mask_given_class_median": 0,
+    "mask_cut_by_slab_face": 127
+   },
+   "somas_other_neurons": {
+    "table_classes": [
+     "SPINY_ATYPICAL",
+     "SPINY_STELLATE",
+     "UNCLASSIFIED_NEURON"
+    ],
+    "cells": 790,
+    "by_class": {
+     "SPINY_ATYPICAL": 562,
+     "SPINY_STELLATE": 86,
+     "UNCLASSIFIED_NEURON": 142
+    },
+    "triangles": 6320,
+    "diameter_um_p10_median_p90": [
+     10.4,
+     16.1,
+     21.8
+    ],
+    "without_mask_given_class_median": 0,
+    "mask_cut_by_slab_face": 275
+   },
+   "somas_astrocyte": {
+    "table_classes": [
+     "ASTROCYTE"
+    ],
+    "cells": 1987,
+    "by_class": {
+     "ASTROCYTE": 1987
+    },
+    "triangles": 15896,
+    "diameter_um_p10_median_p90": [
+     10.0,
+     12.3,
+     14.5
+    ],
+    "without_mask_given_class_median": 0,
+    "mask_cut_by_slab_face": 119
+   },
+   "somas_oligodendrocyte": {
+    "table_classes": [
+     "OLIGO"
+    ],
+    "cells": 3985,
+    "by_class": {
+     "OLIGO": 3985
+    },
+    "triangles": 31880,
+    "diameter_um_p10_median_p90": [
+     6.6,
+     7.5,
+     8.2
+    ],
+    "without_mask_given_class_median": 0,
+    "mask_cut_by_slab_face": 228
+   },
+   "somas_microglia_opc": {
+    "table_classes": [
+     "MG_OPC",
+     "C_SHAPED"
+    ],
+    "cells": 2160,
+    "by_class": {
+     "MG_OPC": 2105,
+     "C_SHAPED": 55
+    },
+    "triangles": 17280,
+    "diameter_um_p10_median_p90": [
+     6.3,
+     7.0,
+     10.1
+    ],
+    "without_mask_given_class_median": 0,
+    "mask_cut_by_slab_face": 123
+   }
+  },
+  "marker_triangles": 111840,
+  "marker_cells": 13980,
+  "mask_centre_minus_table_position_um": {
+   "n": 14177,
+   "median_xyz": [
+    0.49,
+    1.24,
+    0.0
+   ],
+   "distance_median": 2.4,
+   "distance_p95": 5.32,
+   "distance_max": 17.6
+  },
+  "table_z_step_um": 4.22,
+  "density_by_layer_2024_borders": {
+   "layer 1": {
+    "volume_mm3": 0.04059,
+    "neurons": 256,
+    "glia": 1398,
+    "neurons_per_mm3": 6306,
+    "glia_per_mm3": 34438,
+    "glia_per_neuron": 5.46,
+    "by_class": {
+     "INTERNEURON": 246,
+     "UNCLASSIFIED_NEURON": 10,
+     "ASTROCYTE": 775,
+     "OLIGO": 293,
+     "MG_OPC": 330,
+     "BLOOD_VESSEL_CELL": 12,
+     "UNKNOWN": 4
+    }
+   },
+   "layer 2": {
+    "volume_mm3": 0.03864,
+    "neurons": 1813,
+    "glia": 726,
+    "neurons_per_mm3": 46916,
+    "glia_per_mm3": 18787,
+    "glia_per_neuron": 0.4,
+    "by_class": {
+     "PYRAMIDAL": 1011,
+     "INTERNEURON": 636,
+     "SPINY_ATYPICAL": 129,
+     "SPINY_STELLATE": 6,
+     "UNCLASSIFIED_NEURON": 31,
+     "ASTROCYTE": 177,
+     "OLIGO": 196,
+     "MG_OPC": 347,
+     "C_SHAPED": 6,
+     "BLOOD_VESSEL_CELL": 6,
+     "UNKNOWN": 17
+    }
+   },
+   "layer 3": {
+    "volume_mm3": 0.05403,
+    "neurons": 1093,
+    "glia": 1505,
+    "neurons_per_mm3": 20231,
+    "glia_per_mm3": 27857,
+    "glia_per_neuron": 1.38,
+    "by_class": {
+     "PYRAMIDAL": 630,
+     "INTERNEURON": 397,
+     "SPINY_ATYPICAL": 49,
+     "SPINY_STELLATE": 1,
+     "UNCLASSIFIED_NEURON": 16,
+     "ASTROCYTE": 337,
+     "OLIGO": 668,
+     "MG_OPC": 488,
+     "C_SHAPED": 12,
+     "BLOOD_VESSEL_CELL": 8,
+     "UNKNOWN": 5
+    }
+   },
+   "layer 4": {
+    "volume_mm3": 0.02441,
+    "neurons": 1041,
+    "glia": 837,
+    "neurons_per_mm3": 42638,
+    "glia_per_mm3": 34283,
+    "glia_per_neuron": 0.8,
+    "by_class": {
+     "PYRAMIDAL": 671,
+     "INTERNEURON": 196,
+     "SPINY_ATYPICAL": 141,
+     "SPINY_STELLATE": 7,
+     "UNCLASSIFIED_NEURON": 26,
+     "ASTROCYTE": 158,
+     "OLIGO": 491,
+     "MG_OPC": 184,
+     "C_SHAPED": 4,
+     "BLOOD_VESSEL_CELL": 4,
+     "UNKNOWN": 16
+    }
+   },
+   "layer 5": {
+    "volume_mm3": 0.0556,
+    "neurons": 1070,
+    "glia": 2048,
+    "neurons_per_mm3": 19245,
+    "glia_per_mm3": 36836,
+    "glia_per_neuron": 1.91,
+    "by_class": {
+     "PYRAMIDAL": 587,
+     "INTERNEURON": 246,
+     "SPINY_ATYPICAL": 137,
+     "SPINY_STELLATE": 55,
+     "UNCLASSIFIED_NEURON": 45,
+     "ASTROCYTE": 304,
+     "OLIGO": 1282,
+     "MG_OPC": 439,
+     "C_SHAPED": 23,
+     "BLOOD_VESSEL_CELL": 10,
+     "UNKNOWN": 57
+    }
+   },
+   "layer 6": {
+    "volume_mm3": 0.0354,
+    "neurons": 534,
+    "glia": 1397,
+    "neurons_per_mm3": 15083,
+    "glia_per_mm3": 39458,
+    "glia_per_neuron": 2.62,
+    "by_class": {
+     "PYRAMIDAL": 336,
+     "INTERNEURON": 68,
+     "SPINY_ATYPICAL": 103,
+     "SPINY_STELLATE": 15,
+     "UNCLASSIFIED_NEURON": 12,
+     "ASTROCYTE": 176,
+     "OLIGO": 940,
+     "MG_OPC": 272,
+     "C_SHAPED": 9,
+     "BLOOD_VESSEL_CELL": 5,
+     "UNKNOWN": 30
+    }
+   },
+   "white matter": {
+    "volume_mm3": 0.00373,
+    "neurons": 36,
+    "glia": 153,
+    "neurons_per_mm3": 9640,
+    "glia_per_mm3": 40969,
+    "glia_per_neuron": 4.25,
+    "by_class": {
+     "PYRAMIDAL": 23,
+     "INTERNEURON": 8,
+     "SPINY_ATYPICAL": 3,
+     "SPINY_STELLATE": 2,
+     "ASTROCYTE": 16,
+     "OLIGO": 104,
+     "MG_OPC": 32,
+     "C_SHAPED": 1,
+     "BLOOD_VESSEL_CELL": 1,
+     "UNKNOWN": 4
+    }
+   },
+   "layers 1-6 together": {
+    "volume_mm3": 0.24868,
+    "neurons": 5807,
+    "glia": 7911,
+    "neurons_per_mm3": 23351,
+    "glia_per_mm3": 31812,
+    "glia_per_neuron": 1.36
+   },
+   "whole box (tissue with a layer label)": {
+    "volume_mm3": 0.25242,
+    "neurons": 5843,
+    "glia": 8064,
+    "neurons_per_mm3": 23148,
+    "glia_per_mm3": 31947,
+    "glia_per_neuron": 1.38
+   }
+  },
+  "cell_bodies_in_box_outside_labelled_tissue": {
+   "n": 91,
+   "no_layer_label": 4,
+   "above_tissue_surface": 87
+  },
+  "box_volume_mm3": 0.2576,
+  "tissue_surface_y_scene_um_min_max": [
+   1020,
+   1137
+  ],
+  "check_against_the_17_full_cells": [
+   {
+    "soma_id": 21166,
+    "node": "pyramidal",
+    "table_position_scene": [
+     -70.2,
+     466.7,
+     57.9
+    ],
+    "mask_centre_scene": [
+     -67.8,
+     463.8,
+     57.1
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 6.2,
+    "table_to_mask_centre_um": 3.8,
+    "table_to_fattest_skeleton_node_um": 6.6,
+    "inscribed_radius_um": 5.41
+   },
+   {
+    "soma_id": 13203,
+    "node": "pyramidal",
+    "table_position_scene": [
+     109.9,
+     40.7,
+     53.7
+    ],
+    "mask_centre_scene": [
+     112.3,
+     38.6,
+     58.0
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 5.2,
+    "table_to_mask_centre_um": 5.4,
+    "table_to_fattest_skeleton_node_um": 2.3,
+    "inscribed_radius_um": 6.23
+   },
+   {
+    "soma_id": 14015,
+    "node": "pyramidal",
+    "table_position_scene": [
+     -125.0,
+     -189.7,
+     66.4
+    ],
+    "mask_centre_scene": [
+     -124.9,
+     -191.1,
+     60.6
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 4.5,
+    "table_to_mask_centre_um": 6.0,
+    "table_to_fattest_skeleton_node_um": 4.1,
+    "inscribed_radius_um": 5.84
+   },
+   {
+    "soma_id": 7640,
+    "node": "pyramidal",
+    "table_position_scene": [
+     -32.6,
+     -405.5,
+     53.7
+    ],
+    "mask_centre_scene": [
+     -31.4,
+     -408.9,
+     55.1
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 8.6,
+    "table_to_mask_centre_um": 3.9,
+    "table_to_fattest_skeleton_node_um": 6.9,
+    "inscribed_radius_um": 7.16
+   },
+   {
+    "soma_id": 4482,
+    "node": "pyramidal",
+    "table_position_scene": [
+     -95.5,
+     -788.3,
+     66.4
+    ],
+    "mask_centre_scene": [
+     -92.9,
+     -789.3,
+     64.1
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 7.4,
+    "table_to_mask_centre_um": 3.6,
+    "table_to_fattest_skeleton_node_um": 8.2,
+    "inscribed_radius_um": 4.57
+   },
+   {
+    "soma_id": 12370,
+    "node": "pyramidal",
+    "table_position_scene": [
+     -64.9,
+     -902.0,
+     57.9
+    ],
+    "mask_centre_scene": [
+     -63.3,
+     -903.6,
+     60.0
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 4.8,
+    "table_to_mask_centre_um": 3.1,
+    "table_to_fattest_skeleton_node_um": 3.8,
+    "inscribed_radius_um": 4.84
+   },
+   {
+    "soma_id": 26620,
+    "node": "interneurons",
+    "table_position_scene": [
+     63.2,
+     771.7,
+     53.7
+    ],
+    "mask_centre_scene": [
+     64.3,
+     770.7,
+     57.9
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 3.0,
+    "table_to_mask_centre_um": 4.5,
+    "table_to_fattest_skeleton_node_um": 6.3,
+    "inscribed_radius_um": 3.83
+   },
+   {
+    "soma_id": 14224,
+    "node": "interneurons",
+    "table_position_scene": [
+     -270.0,
+     238.2,
+     62.2
+    ],
+    "mask_centre_scene": [
+     -269.1,
+     236.5,
+     59.1
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 4.0,
+    "table_to_mask_centre_um": 3.6,
+    "table_to_fattest_skeleton_node_um": 4.6,
+    "inscribed_radius_um": 4.24
+   },
+   {
+    "soma_id": 38,
+    "node": "interneurons",
+    "table_position_scene": [
+     -275.4,
+     -355.5,
+     53.7
+    ],
+    "mask_centre_scene": [
+     -273.0,
+     -355.3,
+     53.8
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 6.6,
+    "table_to_mask_centre_um": 2.4,
+    "table_to_fattest_skeleton_node_um": 3.7,
+    "inscribed_radius_um": 6.0
+   },
+   {
+    "soma_id": 35546,
+    "node": "astrocytes",
+    "table_position_scene": [
+     87.1,
+     925.7,
+     7.2
+    ],
+    "mask_centre_scene": [
+     89.3,
+     924.5,
+     5.8
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 3.7,
+    "table_to_mask_centre_um": 2.9
+   },
+   {
+    "soma_id": 15845,
+    "node": "astrocytes",
+    "table_position_scene": [
+     -247.9,
+     174.7,
+     36.8
+    ],
+    "mask_centre_scene": [
+     -246.1,
+     173.9,
+     35.7
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 5.5,
+    "table_to_mask_centre_um": 2.3
+   },
+   {
+    "soma_id": 1611,
+    "node": "astrocytes",
+    "table_position_scene": [
+     -240.7,
+     -734.6,
+     15.7
+    ],
+    "mask_centre_scene": [
+     -240.7,
+     -732.4,
+     15.5
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 5.6,
+    "table_to_mask_centre_um": 2.2
+   },
+   {
+    "soma_id": 6155,
+    "node": "oligodendrocytes",
+    "table_position_scene": [
+     -216.7,
+     -301.3,
+     -18.1
+    ],
+    "mask_centre_scene": [
+     -215.8,
+     -301.9,
+     -18.7
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 2.1,
+    "table_to_mask_centre_um": 1.2
+   },
+   {
+    "soma_id": 11061,
+    "node": "oligodendrocytes",
+    "table_position_scene": [
+     -94.1,
+     -1062.5,
+     -26.5
+    ],
+    "mask_centre_scene": [
+     -92.1,
+     -1061.8,
+     -23.7
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 1.7,
+    "table_to_mask_centre_um": 3.5
+   },
+   {
+    "soma_id": 9211,
+    "node": "oligodendrocytes",
+    "table_position_scene": [
+     228.8,
+     -707.6,
+     -1.2
+    ],
+    "mask_centre_scene": [
+     228.5,
+     -707.4,
+     -3.3
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 1.4,
+    "table_to_mask_centre_um": 2.1
+   },
+   {
+    "soma_id": 11656,
+    "node": "microglia",
+    "table_position_scene": [
+     -135.8,
+     -374.9,
+     11.5
+    ],
+    "mask_centre_scene": [
+     -134.6,
+     -373.9,
+     10.6
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 2.3,
+    "table_to_mask_centre_um": 1.8
+   },
+   {
+    "soma_id": 17113,
+    "node": "microglia",
+    "table_position_scene": [
+     170.3,
+     -674.9,
+     -26.5
+    ],
+    "mask_centre_scene": [
+     171.3,
+     -673.9,
+     -23.6
+    ],
+    "table_to_nearest_vertex_of_its_node_um": 1.2,
+    "table_to_mask_centre_um": 3.2
+   }
+  ]
+ },
+ "triangles": {
+  "pyramidal": 50647,
+  "interneurons": 18137,
+  "astrocytes": 29999,
+  "oligodendrocytes": 11246,
+  "microglia": 10496,
+  "capillaries": 27895,
+  "layers": 744,
+  "somas_pyramidal": 26016,
+  "somas_interneuron": 14448,
+  "somas_other_neurons": 6320,
+  "somas_astrocyte": 15896,
+  "somas_oligodendrocyte": 31880,
+  "somas_microglia_opc": 17280,
+  "total": 261004
+ },
+ "bounds_um": [
+  [
+   -332.5,
+   -1160.2,
+   -98.4
+  ],
+  [
+   331.9,
+   1154.2,
+   97.3
+  ]
+ ]
+}

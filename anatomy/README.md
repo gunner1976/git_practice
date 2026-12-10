@@ -125,7 +125,7 @@ become a side panel on a wide screen. The same page does both.
 - **Under the microscope.** Sixty-nine scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of two kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
-  shapes to published sizes. Seventeen are made from **real data**: atomic structures from the Protein Data Bank,
+  shapes to published sizes. Twenty-one are made from **real data**: atomic structures from the Protein Data Bank,
   tracings of real neurons, an electron-microscope volume of a human cell, surfaces of real embryos, a lymph node
   from cleared-tissue microscopy (see Scenes on real data, below). Where a part had to be drawn too large to be seen
   (the ions at the membrane, the cilia of the airway, the branches of a traced neuron) its page and the scene's
@@ -190,8 +190,9 @@ and what in the scene is ours (a thickening, a marker, a coloured patch).
 | Scenes | Data | Made by |
 |---|---|---|
 | protein structure; DNA and nucleosome; electron transport chain; cell membrane; thick and thin filaments | atomic structures from the Protein Data Bank (CC0): haemoglobin 2HHB, transthyretin 1F41, chromatosome 7K5X, respirasome 5XTH, complex II 8GS8, ATP synthase 8H9S, cytochrome c 3ZCF, Kv1.3 7SSX, sodium pump 7E20, a receptor with its G protein 9IJE, band 3 7UZ3, actin 9QEW, thick filament 8G4L, thin filament 6KN8, myosin on actin 7JH7. Human except where the scene says (complex IV is cattle; the G protein cattle and rat; the actin of the thin filament rabbit; the myosin heads on actin pig) | `pipeline/molecules/` (`protein.py`, `dna.py`, `atp.py`, `membrane.py`, `filaments.py`): a surface of each chain or complex from its atoms |
-| gluconeogenesis; glycogen; pentose phosphate pathway; fatty acid synthesis; cholesterol synthesis; amino acid synthesis; nucleotide synthesis | each molecule's measured coordinates from the wwPDB Chemical Component Dictionary (CC0); a real branched piece of glycogen (3L2L); the surfaces of fatty acid synthase (2VZ8, pig) and HMG-CoA reductase (1HW9, human) | `pipeline/molecules/small.py` and one script per scene; the layout and the arrows are a diagram |
+| glycolysis and the citric acid cycle; burning fat; amino acids and the urea cycle; gluconeogenesis; glycogen; pentose phosphate pathway; fatty acid synthesis; cholesterol synthesis; amino acid synthesis; nucleotide synthesis | each molecule's measured coordinates from the wwPDB Chemical Component Dictionary (CC0); a real branched piece of glycogen (3L2L); the surfaces of fatty acid synthase (2VZ8, pig) and HMG-CoA reductase (1HW9, human) | `pipeline/molecules/small.py` and one script per scene; the layout and the arrows are a diagram |
 | a real cell | electron-microscope volume of a human HeLa cell with its organelles marked by trained software (OpenOrganelle `jrc_hela-2`, CC BY 4.0) | `pipeline/scans/openorganelle/` |
+| cerebral cortex and glia | a column of human temporal cortex from the H01 electron-microscope reconstruction (CC BY 4.0): nine proofread neurons, eight machine-segmented glial cells, the vessels and the layer borders | `pipeline/scans/h01/` |
 | real neurons | tracings of five dye-filled cells from NeuroMorpho.Org (CC BY 4.0): human pyramidal, Purkinje and retinal ganglion cells, a rat motor neuron, a mouse mitral cell | `pipeline/scans/neuromorpho/` |
 | embryo from four to eight weeks | six surface models of Carnegie Collection embryos (NIH 3D, CC BY 4.0, with two cautions recorded in LICENSES.md) | `pipeline/scans/embryo/build_embryo8.py` |
 | germ layers in real embryos | three mouse embryos painted tissue by tissue (eMouseAtlas, CC BY 4.0) | `pipeline/scans/embryo/build_germlayers.py` |
@@ -199,7 +200,7 @@ and what in the scene is ours (a thickening, a marker, a coloured patch).
 
 Where the real data lack something the exam asks about, the drawing is kept beside the real scene and each points
 to the other: the textbook cell (peroxisomes, rough and smooth ER, actin) beside the real cell; the flat human germ
-disc beside the cup-shaped mouse embryos; the drawn neuron, cortex, cerebellum, cord, retina and olfactory bulb
+disc beside the cup-shaped mouse embryos; the drawn neuron, cerebellum, cord, retina and olfactory bulb
 beside the traced cells. Searched for and not found under an open licence, so still drawn: most tissues at the
 scale of cells (glands, gut lining, muscle, cartilage, the reproductive tissues), the fetus after eight weeks, and
 meiosis. Data sets under non-commercial terms (the Allen Institute's cells, the 3D Atlas of Human Embryology, HDBR)
@@ -213,7 +214,7 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 
 | System | The body | Opened or cut | Under the microscope |
 |---|---|---|---|
-| Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; real neurons: five traced cells (real); synapse; cerebral cortex and glia; cerebellar cortex; spinal cord and a reflex; retina; organ of Corti; taste bud; smell (nose lining and olfactory bulb) |
+| Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; real neurons: five traced cells (real); synapse; cerebral cortex and glia (real); cerebellar cortex; spinal cord and a reflex; retina; organ of Corti; taste bud; smell (nose lining and olfactory bulb) |
 | Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
 | Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli |
 | Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; blood; artery, capillaries and vein; fetal circulation (the three shunts); red bone marrow |
@@ -224,12 +225,12 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 | Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere; thick and thin filaments (real); smooth muscle; cardiac muscle (with the heart) |
 | Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); red bone marrow; synovial joint (cartilage, capsule, ligament, tendon); cartilage and tendon at the scale of their cells |
 | Skin | the surface | | skin (layers, hair, glands, receptors) |
-| Every cell | | | cell and its organelles; a real cell: a slice of a human cell (real); cell membrane (real proteins); glycolysis and the citric acid cycle; the electron transport chain and ATP synthase (real); gluconeogenesis (real molecules, as are the next six); glycogen; the pentose phosphate pathway; burning fat (beta-oxidation, ketone bodies); making fat; making cholesterol; amino acids and the urea cycle; making amino acids; nucleotides (bases, base pairs, ATP); making nucleotides; DNA and nucleosomes (real); protein structure (real: haemoglobin, transthyretin); mitosis; meiosis |
+| Every cell | | | cell and its organelles; a real cell: a slice of a human cell (real); cell membrane (real proteins); the electron transport chain and ATP synthase (real); ten pathway scenes with real molecule shapes: glycolysis and the citric acid cycle; gluconeogenesis; glycogen; the pentose phosphate pathway; burning fat (beta-oxidation, ketone bodies); making fat; making cholesterol; amino acids and the urea cycle; making amino acids; making nucleotides; nucleotides (bases, base pairs, ATP; drawn); DNA and nucleosomes (real); protein structure (real: haemoglobin, transthyretin); mitosis; meiosis |
 
 Chemistry: the fuel pathways (glucose to ATP by glycolysis, the link step, the citric acid cycle and the electron
 transport chain; the burning of fat; the disposal of nitrogen as urea) and the synthesis pathways the MCAT lists
 (gluconeogenesis, glycogen, the pentose phosphate pathway, fatty acids, cholesterol, amino acids, nucleotides).
-In the synthesis scenes every molecule has its real shape, from measured coordinates; the arrows and the layout
+In all of these every molecule has its real shape, from measured coordinates; the arrows and the layout
 are a diagram. Individual protein molecules are shown at the synapse and in the sarcomere (drawn) and at the cell
 membrane, in the mitochondrial membrane, in the filaments of muscle, and in the DNA and protein scenes (real).
 

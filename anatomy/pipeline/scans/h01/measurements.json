@@ -1,0 +1,1320 @@
+{
+ "cells_in_table": 49379,
+ "count_by_type": {
+  "OLIGO": 20139,
+  "PYRAMIDAL": 8803,
+  "MG_OPC": 6536,
+  "ASTROCYTE": 5474,
+  "INTERNEURON": 4688,
+  "SPINY_ATYPICAL": 1535,
+  "UNCLASSIFIED_NEURON": 868,
+  "UNKNOWN": 692,
+  "BLOOD_VESSEL_CELL": 285,
+  "SPINY_STELLATE": 193,
+  "C_SHAPED": 166
+ },
+ "neurons": 16087,
+ "glia": 32315,
+ "glia_per_neuron": 2.01,
+ "count_by_layer_and_type": {
+  "Layer 1": {
+   "ASTROCYTE": 1688,
+   "OLIGO": 1086,
+   "MG_OPC": 845,
+   "INTERNEURON": 586,
+   "UNCLASSIFIED_NEURON": 156,
+   "UNKNOWN": 121,
+   "PYRAMIDAL": 72,
+   "BLOOD_VESSEL_CELL": 28,
+   "SPINY_ATYPICAL": 13
+  },
+  "Layer 2": {
+   "PYRAMIDAL": 2641,
+   "INTERNEURON": 1594,
+   "MG_OPC": 893,
+   "OLIGO": 519,
+   "ASTROCYTE": 514,
+   "SPINY_ATYPICAL": 301,
+   "UNCLASSIFIED_NEURON": 110,
+   "UNKNOWN": 37,
+   "C_SHAPED": 17,
+   "BLOOD_VESSEL_CELL": 15,
+   "SPINY_STELLATE": 10
+  },
+  "Layer 3": {
+   "PYRAMIDAL": 1569,
+   "OLIGO": 1497,
+   "MG_OPC": 1172,
+   "INTERNEURON": 965,
+   "ASTROCYTE": 828,
+   "SPINY_ATYPICAL": 102,
+   "UNCLASSIFIED_NEURON": 54,
+   "UNKNOWN": 41,
+   "C_SHAPED": 25,
+   "BLOOD_VESSEL_CELL": 20,
+   "SPINY_STELLATE": 2
+  },
+  "Layer 4": {
+   "PYRAMIDAL": 2193,
+   "OLIGO": 1785,
+   "MG_OPC": 710,
+   "INTERNEURON": 688,
+   "ASTROCYTE": 637,
+   "SPINY_ATYPICAL": 407,
+   "UNCLASSIFIED_NEURON": 130,
+   "UNKNOWN": 103,
+   "C_SHAPED": 47,
+   "BLOOD_VESSEL_CELL": 23,
+   "SPINY_STELLATE": 22
+  },
+  "Layer 5": {
+   "OLIGO": 2609,
+   "PYRAMIDAL": 1206,
+   "MG_OPC": 879,
+   "ASTROCYTE": 674,
+   "INTERNEURON": 505,
+   "SPINY_ATYPICAL": 341,
+   "UNKNOWN": 168,
+   "UNCLASSIFIED_NEURON": 143,
+   "SPINY_STELLATE": 118,
+   "C_SHAPED": 48,
+   "BLOOD_VESSEL_CELL": 29
+  },
+  "Layer 6": {
+   "OLIGO": 1854,
+   "PYRAMIDAL": 621,
+   "MG_OPC": 535,
+   "ASTROCYTE": 352,
+   "SPINY_ATYPICAL": 249,
+   "INTERNEURON": 128,
+   "UNKNOWN": 93,
+   "UNCLASSIFIED_NEURON": 43,
+   "SPINY_STELLATE": 36,
+   "C_SHAPED": 24,
+   "BLOOD_VESSEL_CELL": 12
+  },
+  "NULL": {
+   "OLIGO": 560,
+   "MG_OPC": 57,
+   "UNCLASSIFIED_NEURON": 31,
+   "INTERNEURON": 22,
+   "PYRAMIDAL": 20,
+   "UNKNOWN": 10,
+   "ASTROCYTE": 10,
+   "SPINY_ATYPICAL": 10,
+   "BLOOD_VESSEL_CELL": 4
+  },
+  "White matter": {
+   "OLIGO": 10110,
+   "MG_OPC": 1348,
+   "ASTROCYTE": 703,
+   "PYRAMIDAL": 301,
+   "BLOOD_VESSEL_CELL": 152,
+   "UNCLASSIFIED_NEURON": 142,
+   "INTERNEURON": 111,
+   "UNKNOWN": 99,
+   "SPINY_ATYPICAL": 89,
+   "SPINY_STELLATE": 5,
+   "C_SHAPED": 3
+  },
+  "unclassified": {
+   "PYRAMIDAL": 180,
+   "OLIGO": 119,
+   "MG_OPC": 97,
+   "INTERNEURON": 89,
+   "ASTROCYTE": 68,
+   "UNCLASSIFIED_NEURON": 59,
+   "SPINY_ATYPICAL": 23,
+   "UNKNOWN": 20,
+   "BLOOD_VESSEL_CELL": 2,
+   "C_SHAPED": 2
+  }
+ },
+ "layer_annotation_same_in_every_section": true,
+ "border_circle_fits_dataset_frame": {
+  "L1/L2": {
+   "centre_um": [
+    1160,
+    2411
+   ],
+   "radius_um": 2478,
+   "rms_um": 1.6
+  },
+  "L2/L3": {
+   "centre_um": [
+    1158,
+    2412
+   ],
+   "radius_um": 2136,
+   "rms_um": 1.5
+  },
+  "L3/L4": {
+   "centre_um": [
+    1150,
+    2458
+   ],
+   "radius_um": 1692,
+   "rms_um": 1.5
+  },
+  "L4/L5": {
+   "centre_um": [
+    1149,
+    2459
+   ],
+   "radius_um": 1477,
+   "rms_um": 1.5
+  },
+  "L5/L6": {
+   "centre_um": [
+    462,
+    2806
+   ],
+   "radius_um": 1732,
+   "rms_um": 1.6
+  },
+  "L6/white matter": {
+   "centre_um": [
+    462,
+    2807
+   ],
+   "radius_um": 1418,
+   "rms_um": 1.5
+  }
+ },
+ "along_lines_parallel_to_column_axis_at_x_scene_um": {
+  "-200": {
+   "borders_y_scene_um": {
+    "L1/L2": 740,
+    "L2/L3": 396,
+    "L3/L4": -90,
+    "L4/L5": -308,
+    "L5/L6": -782,
+    "L6/white matter": -1096
+   },
+   "tissue_surface_y_scene_um": 1093,
+   "coverage_plateau_in_layer1": 0.74,
+   "thickness_um": {
+    "layer 1": 354,
+    "layer 2": 343,
+    "layer 3": 486,
+    "layer 4": 219,
+    "layer 5": 473,
+    "layer 6": 315,
+    "pia to white matter": 2190
+   }
+  },
+  "-100": {
+   "borders_y_scene_um": {
+    "L1/L2": 746,
+    "L2/L3": 402,
+    "L3/L4": -78,
+    "L4/L5": -298,
+    "L5/L6": -782,
+    "L6/white matter": -1100
+   },
+   "tissue_surface_y_scene_um": 1107,
+   "coverage_plateau_in_layer1": 0.75,
+   "thickness_um": {
+    "layer 1": 360,
+    "layer 2": 345,
+    "layer 3": 480,
+    "layer 4": 220,
+    "layer 5": 484,
+    "layer 6": 318,
+    "pia to white matter": 2208
+   }
+  },
+  "0": {
+   "borders_y_scene_um": {
+    "L1/L2": 748,
+    "L2/L3": 404,
+    "L3/L4": -76,
+    "L4/L5": -292,
+    "L5/L6": -792,
+    "L6/white matter": -1108
+   },
+   "tissue_surface_y_scene_um": 1115,
+   "coverage_plateau_in_layer1": 0.72,
+   "thickness_um": {
+    "layer 1": 368,
+    "layer 2": 344,
+    "layer 3": 480,
+    "layer 4": 215,
+    "layer 5": 500,
+    "layer 6": 317,
+    "pia to white matter": 2224
+   }
+  },
+  "100": {
+   "borders_y_scene_um": {
+    "L1/L2": 748,
+    "L2/L3": 402,
+    "L3/L4": -78,
+    "L4/L5": -296,
+    "L5/L6": -806,
+    "L6/white matter": -1124
+   },
+   "tissue_surface_y_scene_um": 1134,
+   "coverage_plateau_in_layer1": 0.65,
+   "thickness_um": {
+    "layer 1": 386,
+    "layer 2": 346,
+    "layer 3": 479,
+    "layer 4": 218,
+    "layer 5": 511,
+    "layer 6": 318,
+    "pia to white matter": 2258
+   }
+  },
+  "200": {
+   "borders_y_scene_um": {
+    "L1/L2": 740,
+    "L2/L3": 396,
+    "L3/L4": -86,
+    "L4/L5": -304,
+    "L5/L6": -822,
+    "L6/white matter": -1150
+   },
+   "tissue_surface_y_scene_um": 1123,
+   "coverage_plateau_in_layer1": 0.64,
+   "thickness_um": {
+    "layer 1": 384,
+    "layer 2": 344,
+    "layer 3": 481,
+    "layer 4": 219,
+    "layer 5": 517,
+    "layer 6": 328,
+    "pia to white matter": 2272
+   }
+  }
+ },
+ "thickness_um_mean_of_lines": {
+  "layer 1": 370,
+  "layer 2": 344,
+  "layer 3": 481,
+  "layer 4": 218,
+  "layer 5": 497,
+  "layer 6": 319,
+  "pia to white matter": 2230
+ },
+ "cell_body_size_by_type": {
+  "PYRAMIDAL": {
+   "n": 125,
+   "equal_volume_diameter_um_q1_median_q3": [
+    15.0,
+    17.7,
+    20.7
+   ],
+   "volume_um3_median": 2910
+  },
+  "INTERNEURON": {
+   "n": 123,
+   "equal_volume_diameter_um_q1_median_q3": [
+    11.8,
+    12.9,
+    14.3
+   ],
+   "volume_um3_median": 1121
+  },
+  "SPINY_STELLATE": {
+   "n": 120,
+   "equal_volume_diameter_um_q1_median_q3": [
+    18.7,
+    20.8,
+    22.1
+   ],
+   "volume_um3_median": 4685
+  },
+  "SPINY_ATYPICAL": {
+   "n": 120,
+   "equal_volume_diameter_um_q1_median_q3": [
+    14.9,
+    17.3,
+    20.5
+   ],
+   "volume_um3_median": 2688
+  },
+  "ASTROCYTE": {
+   "n": 123,
+   "equal_volume_diameter_um_q1_median_q3": [
+    10.8,
+    12.3,
+    13.6
+   ],
+   "volume_um3_median": 973
+  },
+  "OLIGO": {
+   "n": 124,
+   "equal_volume_diameter_um_q1_median_q3": [
+    7.2,
+    7.5,
+    7.8
+   ],
+   "volume_um3_median": 225
+  },
+  "MG_OPC": {
+   "n": 122,
+   "equal_volume_diameter_um_q1_median_q3": [
+    6.5,
+    6.9,
+    9.0
+   ],
+   "volume_um3_median": 175
+  }
+ },
+ "pyramidal_cell_body_diameter_um_median_by_layer": {
+  "Layer 2": [
+   15.7,
+   40
+  ],
+  "Layer 3": [
+   19.0,
+   15
+  ],
+  "Layer 4": [
+   15.7,
+   33
+  ],
+  "Layer 5": [
+   22.6,
+   22
+  ],
+  "Layer 6": [
+   21.5,
+   8
+  ]
+ },
+ "cell_body_size_of_cells_used": {
+  "14015": {
+   "type": "PYRAMIDAL",
+   "equal_volume_diameter_um": 18.86,
+   "extent_um": [
+    16.6,
+    18.2,
+    25.3
+   ]
+  },
+  "13203": {
+   "type": "PYRAMIDAL",
+   "equal_volume_diameter_um": 21.52,
+   "extent_um": [
+    22.0,
+    26.1,
+    21.1
+   ]
+  },
+  "1611": {
+   "type": "ASTROCYTE",
+   "equal_volume_diameter_um": 12.87,
+   "extent_um": [
+    13.6,
+    17.7,
+    12.7
+   ]
+  },
+  "11656": {
+   "type": "MG_OPC",
+   "equal_volume_diameter_um": 10.0,
+   "extent_um": [
+    11.3,
+    13.3,
+    8.4
+   ]
+  },
+  "7640": {
+   "type": "PYRAMIDAL",
+   "equal_volume_diameter_um": 24.39,
+   "extent_um": [
+    25.1,
+    25.3,
+    25.3
+   ]
+  },
+  "15845": {
+   "type": "ASTROCYTE",
+   "equal_volume_diameter_um": 14.24,
+   "extent_um": [
+    13.1,
+    15.9,
+    16.9
+   ]
+  },
+  "12370": {
+   "type": "PYRAMIDAL",
+   "equal_volume_diameter_um": 22.56,
+   "extent_um": [
+    24.6,
+    22.5,
+    25.3
+   ]
+  },
+  "26620": {
+   "type": "INTERNEURON",
+   "equal_volume_diameter_um": 13.41,
+   "extent_um": [
+    11.5,
+    16.4,
+    12.7
+   ]
+  },
+  "14224": {
+   "type": "INTERNEURON",
+   "equal_volume_diameter_um": 14.37,
+   "extent_um": [
+    13.1,
+    19.2,
+    12.7
+   ]
+  },
+  "17113": {
+   "type": "MG_OPC",
+   "equal_volume_diameter_um": 6.8,
+   "extent_um": [
+    5.6,
+    6.4,
+    8.4
+   ]
+  },
+  "4482": {
+   "type": "PYRAMIDAL",
+   "equal_volume_diameter_um": 24.01,
+   "extent_um": [
+    21.0,
+    27.1,
+    25.3
+   ]
+  },
+  "38": {
+   "type": "INTERNEURON",
+   "equal_volume_diameter_um": 18.94,
+   "extent_um": [
+    22.3,
+    17.2,
+    21.1
+   ]
+  },
+  "35546": {
+   "type": "ASTROCYTE",
+   "equal_volume_diameter_um": 9.08,
+   "extent_um": [
+    7.7,
+    12.3,
+    8.4
+   ]
+  },
+  "21166": {
+   "type": "PYRAMIDAL",
+   "equal_volume_diameter_um": 20.66,
+   "extent_um": [
+    18.4,
+    22.3,
+    21.1
+   ]
+  },
+  "6155": {
+   "type": "OLIGO",
+   "equal_volume_diameter_um": 7.51,
+   "extent_um": [
+    6.1,
+    9.2,
+    8.4
+   ]
+  },
+  "11061": {
+   "type": "OLIGO",
+   "equal_volume_diameter_um": 8.57,
+   "extent_um": [
+    7.9,
+    9.7,
+    8.4
+   ]
+  },
+  "9211": {
+   "type": "OLIGO",
+   "equal_volume_diameter_um": 8.69,
+   "extent_um": [
+    9.5,
+    12.8,
+    8.4
+   ]
+  }
+ },
+ "proofread_cells": 104,
+ "proofread_tag_counts": {
+  "neuron": 104,
+  "pyramidal": 69,
+  "L2": 38,
+  "interneuron": 25,
+  "L4": 25,
+  "L5": 16,
+  "L3": 13,
+  "sparsely-spiny": 10,
+  "bipolar": 10,
+  "excitatory/spiny-with-atypical-tree": 10,
+  "L6": 5,
+  "L1": 4,
+  "WM": 3,
+  "web-like-interneuron": 2,
+  "lot-of-axon": 1
+ },
+ "apical_dendrites_all_proofread_pyramidal": [
+  {
+   "segment_id": 546925828,
+   "layer": "L2",
+   "soma_radial_um": 2374,
+   "apical_rise_um": 126,
+   "apical_path_um": 165,
+   "ends_at_slab_face": false,
+   "cable_um": 2568,
+   "soma_inscribed_radius_um": 4.47
+  },
+  {
+   "segment_id": 547114083,
+   "layer": "L2",
+   "soma_radial_um": 2385,
+   "apical_rise_um": 120,
+   "apical_path_um": 151,
+   "ends_at_slab_face": false,
+   "cable_um": 3184,
+   "soma_inscribed_radius_um": 4.63
+  },
+  {
+   "segment_id": 751294744,
+   "layer": "L2",
+   "soma_radial_um": 2324,
+   "apical_rise_um": 184,
+   "apical_path_um": 264,
+   "ends_at_slab_face": false,
+   "cable_um": 4844,
+   "soma_inscribed_radius_um": 6.5
+  },
+  {
+   "segment_id": 620880207,
+   "layer": "L2",
+   "soma_radial_um": 2419,
+   "apical_rise_um": 251,
+   "apical_path_um": 441,
+   "ends_at_slab_face": true,
+   "cable_um": 7462,
+   "soma_inscribed_radius_um": 6.02
+  },
+  {
+   "segment_id": 810151953,
+   "layer": "L2",
+   "soma_radial_um": 2406,
+   "apical_rise_um": 212,
+   "apical_path_um": 315,
+   "ends_at_slab_face": false,
+   "cable_um": 1977,
+   "soma_inscribed_radius_um": 4.4
+  },
+  {
+   "segment_id": 883843993,
+   "layer": "L2",
+   "soma_radial_um": 2416,
+   "apical_rise_um": 271,
+   "apical_path_um": 398,
+   "ends_at_slab_face": false,
+   "cable_um": 4438,
+   "soma_inscribed_radius_um": 4.3
+  },
+  {
+   "segment_id": 955432427,
+   "layer": "L2",
+   "soma_radial_um": 2416,
+   "apical_rise_um": 108,
+   "apical_path_um": 138,
+   "ends_at_slab_face": false,
+   "cable_um": 1946,
+   "soma_inscribed_radius_um": 4.24
+  },
+  {
+   "segment_id": 1072605926,
+   "layer": "L2",
+   "soma_radial_um": 2426,
+   "apical_rise_um": 175,
+   "apical_path_um": 328,
+   "ends_at_slab_face": false,
+   "cable_um": 2826,
+   "soma_inscribed_radius_um": 4.18
+  },
+  {
+   "segment_id": 1465400601,
+   "layer": "L2",
+   "soma_radial_um": 2405,
+   "apical_rise_um": 261,
+   "apical_path_um": 417,
+   "ends_at_slab_face": false,
+   "cable_um": 3590,
+   "soma_inscribed_radius_um": 4.18
+  },
+  {
+   "segment_id": 1304599410,
+   "layer": "L2",
+   "soma_radial_um": 2293,
+   "apical_rise_um": 345,
+   "apical_path_um": 463,
+   "ends_at_slab_face": true,
+   "cable_um": 5268,
+   "soma_inscribed_radius_um": 5.25
+  },
+  {
+   "segment_id": 1684504313,
+   "layer": "L2",
+   "soma_radial_um": 2205,
+   "apical_rise_um": 464,
+   "apical_path_um": 607,
+   "ends_at_slab_face": false,
+   "cable_um": 6217,
+   "soma_inscribed_radius_um": 5.55
+  },
+  {
+   "segment_id": 810970127,
+   "layer": "L2",
+   "soma_radial_um": 2340,
+   "apical_rise_um": 357,
+   "apical_path_um": 508,
+   "ends_at_slab_face": false,
+   "cable_um": 5189,
+   "soma_inscribed_radius_um": 5.99
+  },
+  {
+   "segment_id": 1874244336,
+   "layer": "L2",
+   "soma_radial_um": 2287,
+   "apical_rise_um": 348,
+   "apical_path_um": 506,
+   "ends_at_slab_face": false,
+   "cable_um": 10541,
+   "soma_inscribed_radius_um": 5.69
+  },
+  {
+   "segment_id": 1930502394,
+   "layer": "L2",
+   "soma_radial_um": 2215,
+   "apical_rise_um": 468,
+   "apical_path_um": 624,
+   "ends_at_slab_face": false,
+   "cable_um": 8980,
+   "soma_inscribed_radius_um": 5.41
+  },
+  {
+   "segment_id": 1669770671,
+   "layer": "L2",
+   "soma_radial_um": 2314,
+   "apical_rise_um": 358,
+   "apical_path_um": 485,
+   "ends_at_slab_face": false,
+   "cable_um": 6522,
+   "soma_inscribed_radius_um": 4.87
+  },
+  {
+   "segment_id": 1830470325,
+   "layer": "L2",
+   "soma_radial_um": 2389,
+   "apical_rise_um": 230,
+   "apical_path_um": 431,
+   "ends_at_slab_face": false,
+   "cable_um": 2750,
+   "soma_inscribed_radius_um": 4.24
+  },
+  {
+   "segment_id": 2047644309,
+   "layer": "L2",
+   "soma_radial_um": 2215,
+   "apical_rise_um": 445,
+   "apical_path_um": 612,
+   "ends_at_slab_face": false,
+   "cable_um": 4331,
+   "soma_inscribed_radius_um": 4.95
+  },
+  {
+   "segment_id": 2074305737,
+   "layer": "L4",
+   "soma_radial_um": 1609,
+   "apical_rise_um": 808,
+   "apical_path_um": 926,
+   "ends_at_slab_face": false,
+   "cable_um": 4722,
+   "soma_inscribed_radius_um": 4.69
+  },
+  {
+   "segment_id": 2103991145,
+   "layer": "L3",
+   "soma_radial_um": 1728,
+   "apical_rise_um": 685,
+   "apical_path_um": 818,
+   "ends_at_slab_face": false,
+   "cable_um": 8517,
+   "soma_inscribed_radius_um": 5.3
+  },
+  {
+   "segment_id": 2252715458,
+   "layer": "L2",
+   "soma_radial_um": 2355,
+   "apical_rise_um": 260,
+   "apical_path_um": 419,
+   "ends_at_slab_face": false,
+   "cable_um": 4026,
+   "soma_inscribed_radius_um": 4.77
+  },
+  {
+   "segment_id": 2306214824,
+   "layer": "L4",
+   "soma_radial_um": 1482,
+   "apical_rise_um": 406,
+   "apical_path_um": 486,
+   "ends_at_slab_face": false,
+   "cable_um": 4049,
+   "soma_inscribed_radius_um": 4.37
+  },
+  {
+   "segment_id": 2001418787,
+   "layer": "L4",
+   "soma_radial_um": 1646,
+   "apical_rise_um": 215,
+   "apical_path_um": 276,
+   "ends_at_slab_face": false,
+   "cable_um": 2921,
+   "soma_inscribed_radius_um": 5.02
+  },
+  {
+   "segment_id": 2195261734,
+   "layer": "L2",
+   "soma_radial_um": 2421,
+   "apical_rise_um": 254,
+   "apical_path_um": 421,
+   "ends_at_slab_face": false,
+   "cable_um": 4642,
+   "soma_inscribed_radius_um": 4.79
+  },
+  {
+   "segment_id": 2848552900,
+   "layer": "L2",
+   "soma_radial_um": 2231,
+   "apical_rise_um": 346,
+   "apical_path_um": 451,
+   "ends_at_slab_face": false,
+   "cable_um": 4956,
+   "soma_inscribed_radius_um": 5.71
+  },
+  {
+   "segment_id": 2888180252,
+   "layer": "L4",
+   "soma_radial_um": 1574,
+   "apical_rise_um": 238,
+   "apical_path_um": 325,
+   "ends_at_slab_face": false,
+   "cable_um": 2874,
+   "soma_inscribed_radius_um": 4.39
+  },
+  {
+   "segment_id": 2903686765,
+   "layer": "L4",
+   "soma_radial_um": 1544,
+   "apical_rise_um": 478,
+   "apical_path_um": 593,
+   "ends_at_slab_face": false,
+   "cable_um": 4306,
+   "soma_inscribed_radius_um": 3.67
+  },
+  {
+   "segment_id": 3093748739,
+   "layer": "L4",
+   "soma_radial_um": 1564,
+   "apical_rise_um": 569,
+   "apical_path_um": 651,
+   "ends_at_slab_face": false,
+   "cable_um": 4869,
+   "soma_inscribed_radius_um": 5.84
+  },
+  {
+   "segment_id": 3111823553,
+   "layer": "L2",
+   "soma_radial_um": 2364,
+   "apical_rise_um": 255,
+   "apical_path_um": 362,
+   "ends_at_slab_face": false,
+   "cable_um": 4609,
+   "soma_inscribed_radius_um": 4.16
+  },
+  {
+   "segment_id": 3139317430,
+   "layer": "L4",
+   "soma_radial_um": 1644,
+   "apical_rise_um": 475,
+   "apical_path_um": 557,
+   "ends_at_slab_face": true,
+   "cable_um": 5209,
+   "soma_inscribed_radius_um": 5.16
+  },
+  {
+   "segment_id": 3178243558,
+   "layer": "L5",
+   "soma_radial_um": 1392,
+   "apical_rise_um": 82,
+   "apical_path_um": 135,
+   "ends_at_slab_face": true,
+   "cable_um": 1602,
+   "soma_inscribed_radius_um": 4.32
+  },
+  {
+   "segment_id": 4039221194,
+   "layer": "L5",
+   "soma_radial_um": 1395,
+   "apical_rise_um": 224,
+   "apical_path_um": 380,
+   "ends_at_slab_face": true,
+   "cable_um": 8772,
+   "soma_inscribed_radius_um": 10.51
+  },
+  {
+   "segment_id": 3329117097,
+   "layer": "L3",
+   "soma_radial_um": 1794,
+   "apical_rise_um": 774,
+   "apical_path_um": 968,
+   "ends_at_slab_face": true,
+   "cable_um": 11124,
+   "soma_inscribed_radius_um": 6.23
+  },
+  {
+   "segment_id": 3383650350,
+   "layer": "L4",
+   "soma_radial_um": 1510,
+   "apical_rise_um": 353,
+   "apical_path_um": 430,
+   "ends_at_slab_face": false,
+   "cable_um": 3222,
+   "soma_inscribed_radius_um": 5.01
+  },
+  {
+   "segment_id": 3432315514,
+   "layer": "L2",
+   "soma_radial_um": 2392,
+   "apical_rise_um": 228,
+   "apical_path_um": 332,
+   "ends_at_slab_face": false,
+   "cable_um": 2984,
+   "soma_inscribed_radius_um": 3.21
+  },
+  {
+   "segment_id": 3470629528,
+   "layer": "L5",
+   "soma_radial_um": 1314,
+   "apical_rise_um": 26,
+   "apical_path_um": 488,
+   "ends_at_slab_face": false,
+   "cable_um": 8698,
+   "soma_inscribed_radius_um": 10.06
+  },
+  {
+   "segment_id": 3519995546,
+   "layer": "L2",
+   "soma_radial_um": 2305,
+   "apical_rise_um": 296,
+   "apical_path_um": 434,
+   "ends_at_slab_face": false,
+   "cable_um": 4966,
+   "soma_inscribed_radius_um": 4.53
+  },
+  {
+   "segment_id": 3571083397,
+   "layer": "L5",
+   "soma_radial_um": 1218,
+   "apical_rise_um": 153,
+   "apical_path_um": 224,
+   "ends_at_slab_face": true,
+   "cable_um": 3993,
+   "soma_inscribed_radius_um": 5.41
+  },
+  {
+   "segment_id": 3761379470,
+   "layer": "L4",
+   "soma_radial_um": 1428,
+   "apical_rise_um": 454,
+   "apical_path_um": 548,
+   "ends_at_slab_face": false,
+   "cable_um": 1660,
+   "soma_inscribed_radius_um": 3.68
+  },
+  {
+   "segment_id": 3812058320,
+   "layer": "L2",
+   "soma_radial_um": 2444,
+   "apical_rise_um": 199,
+   "apical_path_um": 299,
+   "ends_at_slab_face": false,
+   "cable_um": 3257,
+   "soma_inscribed_radius_um": 5.25
+  },
+  {
+   "segment_id": 3955003482,
+   "layer": "L4",
+   "soma_radial_um": 1656,
+   "apical_rise_um": 658,
+   "apical_path_um": 828,
+   "ends_at_slab_face": false,
+   "cable_um": 15395,
+   "soma_inscribed_radius_um": 7.3
+  },
+  {
+   "segment_id": 3954491075,
+   "layer": "L4",
+   "soma_radial_um": 1455,
+   "apical_rise_um": 527,
+   "apical_path_um": 625,
+   "ends_at_slab_face": true,
+   "cable_um": 3572,
+   "soma_inscribed_radius_um": 4.48
+  },
+  {
+   "segment_id": 4010150634,
+   "layer": "L4",
+   "soma_radial_um": 1459,
+   "apical_rise_um": 712,
+   "apical_path_um": 793,
+   "ends_at_slab_face": false,
+   "cable_um": 3144,
+   "soma_inscribed_radius_um": 3.81
+  },
+  {
+   "segment_id": 4188575291,
+   "layer": "L3",
+   "soma_radial_um": 1964,
+   "apical_rise_um": 691,
+   "apical_path_um": 873,
+   "ends_at_slab_face": false,
+   "cable_um": 8216,
+   "soma_inscribed_radius_um": 5.43
+  },
+  {
+   "segment_id": 4365276903,
+   "layer": "L2",
+   "soma_radial_um": 2364,
+   "apical_rise_um": 242,
+   "apical_path_um": 325,
+   "ends_at_slab_face": false,
+   "cable_um": 2941,
+   "soma_inscribed_radius_um": 3.73
+  },
+  {
+   "segment_id": 4554213569,
+   "layer": "L2",
+   "soma_radial_um": 2418,
+   "apical_rise_um": 227,
+   "apical_path_um": 416,
+   "ends_at_slab_face": false,
+   "cable_um": 3212,
+   "soma_inscribed_radius_um": 4.67
+  },
+  {
+   "segment_id": 4437316933,
+   "layer": "L2",
+   "soma_radial_um": 2413,
+   "apical_rise_um": 239,
+   "apical_path_um": 359,
+   "ends_at_slab_face": false,
+   "cable_um": 3207,
+   "soma_inscribed_radius_um": 3.36
+  },
+  {
+   "segment_id": 3836078296,
+   "layer": "L4",
+   "soma_radial_um": 1497,
+   "apical_rise_um": 608,
+   "apical_path_um": 741,
+   "ends_at_slab_face": false,
+   "cable_um": 3680,
+   "soma_inscribed_radius_um": 5.05
+  },
+  {
+   "segment_id": 3503540481,
+   "layer": "L4",
+   "soma_radial_um": 1410,
+   "apical_rise_um": 1053,
+   "apical_path_um": 1218,
+   "ends_at_slab_face": false,
+   "cable_um": 13454,
+   "soma_inscribed_radius_um": 5.39
+  },
+  {
+   "segment_id": 4522237537,
+   "layer": "L4",
+   "soma_radial_um": 1523,
+   "apical_rise_um": 393,
+   "apical_path_um": 740,
+   "ends_at_slab_face": true,
+   "cable_um": 5882,
+   "soma_inscribed_radius_um": 5.1
+  },
+  {
+   "segment_id": 4535129012,
+   "layer": "L4",
+   "soma_radial_um": 1597,
+   "apical_rise_um": 777,
+   "apical_path_um": 931,
+   "ends_at_slab_face": false,
+   "cable_um": 5227,
+   "soma_inscribed_radius_um": 4.99
+  },
+  {
+   "segment_id": 4582188328,
+   "layer": "L3",
+   "soma_radial_um": 2069,
+   "apical_rise_um": 511,
+   "apical_path_um": 644,
+   "ends_at_slab_face": false,
+   "cable_um": 8240,
+   "soma_inscribed_radius_um": 6.63
+  },
+  {
+   "segment_id": 4711567524,
+   "layer": "L3",
+   "soma_radial_um": 1776,
+   "apical_rise_um": 336,
+   "apical_path_um": 441,
+   "ends_at_slab_face": false,
+   "cable_um": 12888,
+   "soma_inscribed_radius_um": 5.17
+  },
+  {
+   "segment_id": 4157825456,
+   "layer": "L5",
+   "soma_radial_um": 1341,
+   "apical_rise_um": 1139,
+   "apical_path_um": 1556,
+   "ends_at_slab_face": true,
+   "cable_um": 15317,
+   "soma_inscribed_radius_um": 7.16
+  },
+  {
+   "segment_id": 4873639924,
+   "layer": "L3",
+   "soma_radial_um": 1900,
+   "apical_rise_um": 674,
+   "apical_path_um": 872,
+   "ends_at_slab_face": false,
+   "cable_um": 15395,
+   "soma_inscribed_radius_um": 4.59
+  },
+  {
+   "segment_id": 4607885827,
+   "layer": "L5",
+   "soma_radial_um": 1193,
+   "apical_rise_um": 913,
+   "apical_path_um": 1083,
+   "ends_at_slab_face": false,
+   "cable_um": 3681,
+   "soma_inscribed_radius_um": 5.06
+  },
+  {
+   "segment_id": 5136107765,
+   "layer": "L2",
+   "soma_radial_um": 2276,
+   "apical_rise_um": 301,
+   "apical_path_um": 381,
+   "ends_at_slab_face": false,
+   "cable_um": 9176,
+   "soma_inscribed_radius_um": 4.06
+  },
+  {
+   "segment_id": 4932057570,
+   "layer": "L2",
+   "soma_radial_um": 2377,
+   "apical_rise_um": 110,
+   "apical_path_um": 201,
+   "ends_at_slab_face": false,
+   "cable_um": 2593,
+   "soma_inscribed_radius_um": 3.04
+  },
+  {
+   "segment_id": 5439194879,
+   "layer": "L4",
+   "soma_radial_um": 1612,
+   "apical_rise_um": 684,
+   "apical_path_um": 794,
+   "ends_at_slab_face": false,
+   "cable_um": 3665,
+   "soma_inscribed_radius_um": 4.07
+  },
+  {
+   "segment_id": 5175880292,
+   "layer": "L4",
+   "soma_radial_um": 1459,
+   "apical_rise_um": 242,
+   "apical_path_um": 400,
+   "ends_at_slab_face": false,
+   "cable_um": 7270,
+   "soma_inscribed_radius_um": 5.18
+  },
+  {
+   "segment_id": 5319188363,
+   "layer": "L6",
+   "soma_radial_um": 885,
+   "apical_rise_um": 362,
+   "apical_path_um": 485,
+   "ends_at_slab_face": true,
+   "cable_um": 5537,
+   "soma_inscribed_radius_um": 3.6
+  },
+  {
+   "segment_id": 5352961465,
+   "layer": "L4",
+   "soma_radial_um": 1710,
+   "apical_rise_um": 546,
+   "apical_path_um": 639,
+   "ends_at_slab_face": false,
+   "cable_um": 10589,
+   "soma_inscribed_radius_um": 5.36
+  },
+  {
+   "segment_id": 5355296383,
+   "layer": "L2",
+   "soma_radial_um": 2386,
+   "apical_rise_um": 194,
+   "apical_path_um": 267,
+   "ends_at_slab_face": false,
+   "cable_um": 4053,
+   "soma_inscribed_radius_um": 3.84
+  },
+  {
+   "segment_id": 5015035926,
+   "layer": "L5",
+   "soma_radial_um": 962,
+   "apical_rise_um": 1071,
+   "apical_path_um": 1314,
+   "ends_at_slab_face": false,
+   "cable_um": 12073,
+   "soma_inscribed_radius_um": 4.57
+  },
+  {
+   "segment_id": 4668874666,
+   "layer": "L4",
+   "soma_radial_um": 1650,
+   "apical_rise_um": 579,
+   "apical_path_um": 696,
+   "ends_at_slab_face": false,
+   "cable_um": 6278,
+   "soma_inscribed_radius_um": 3.3
+  },
+  {
+   "segment_id": 5654281423,
+   "layer": "L6",
+   "soma_radial_um": 850,
+   "apical_rise_um": 403,
+   "apical_path_um": 636,
+   "ends_at_slab_face": false,
+   "cable_um": 8370,
+   "soma_inscribed_radius_um": 4.84
+  },
+  {
+   "segment_id": 5832764277,
+   "layer": "L4",
+   "soma_radial_um": 1744,
+   "apical_rise_um": 656,
+   "apical_path_um": 856,
+   "ends_at_slab_face": false,
+   "cable_um": 13569,
+   "soma_inscribed_radius_um": 5.47
+  },
+  {
+   "segment_id": 5687162964,
+   "layer": "L4",
+   "soma_radial_um": 1697,
+   "apical_rise_um": 680,
+   "apical_path_um": 895,
+   "ends_at_slab_face": false,
+   "cable_um": 4509,
+   "soma_inscribed_radius_um": 3.8
+  },
+  {
+   "segment_id": 7052969349,
+   "layer": "WM",
+   "soma_radial_um": 464,
+   "apical_rise_um": 679,
+   "apical_path_um": 978,
+   "ends_at_slab_face": true,
+   "cable_um": 4942,
+   "soma_inscribed_radius_um": 5.11
+  },
+  {
+   "segment_id": 7893125555,
+   "layer": "WM",
+   "soma_radial_um": 259,
+   "apical_rise_um": 113,
+   "apical_path_um": 313,
+   "ends_at_slab_face": false,
+   "cable_um": 3291,
+   "soma_inscribed_radius_um": 4.42
+  }
+ ],
+ "apical_dendrites_by_layer": {
+  "L2": {
+   "n": 30,
+   "apical_rise_um_median_min_max": [
+    252,
+    108,
+    468
+   ],
+   "apical_path_um_median": 407,
+   "cut_by_slab_face": 2,
+   "soma_inscribed_diameter_um_median": 9.2
+  },
+  "L3": {
+   "n": 6,
+   "apical_rise_um_median_min_max": [
+    680,
+    336,
+    774
+   ],
+   "apical_path_um_median": 845,
+   "cut_by_slab_face": 1,
+   "soma_inscribed_diameter_um_median": 10.7
+  },
+  "L4": {
+   "n": 22,
+   "apical_rise_um_median_min_max": [
+    558,
+    215,
+    1053
+   ],
+   "apical_path_um_median": 674,
+   "cut_by_slab_face": 3,
+   "soma_inscribed_diameter_um_median": 10.0
+  },
+  "L5": {
+   "n": 7,
+   "apical_rise_um_median_min_max": [
+    224,
+    26,
+    1139
+   ],
+   "apical_path_um_median": 488,
+   "cut_by_slab_face": 4,
+   "soma_inscribed_diameter_um_median": 10.8
+  },
+  "L6": {
+   "n": 2,
+   "apical_rise_um_median_min_max": [
+    382,
+    362,
+    403
+   ],
+   "apical_path_um_median": 560,
+   "cut_by_slab_face": 1,
+   "soma_inscribed_diameter_um_median": 8.4
+  },
+  "WM": {
+   "n": 2,
+   "apical_rise_um_median_min_max": [
+    396,
+    113,
+    679
+   ],
+   "apical_path_um_median": 646,
+   "cut_by_slab_face": 1,
+   "soma_inscribed_diameter_um_median": 9.5
+  }
+ }
+}

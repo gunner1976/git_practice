@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (343 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (357 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (4 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (120)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (114)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -23,6 +23,25 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | ribosome | `RIBOSOME: 0.03` | eukaryotic ribosomes 25-30 nm in diameter (prokaryotic 20 nm) (Martin-Villanueva et al. 2024 Biomolecules (PMC11274626); https://pmc.ncbi.nlm.nih.gov/articles/PMC11274626/). StatPearls NBK563126 gives the same 25-30 nm (snippet) | measured |
 | centriole: width and length | `CENTRIOLE: [0.2, 0.5]` | diameter about 200-220 nm; length 150 nm (fly embryo) to 500 nm (human somatic cells) (J Cell Biol 2018;217:823, Building the right centriole for each cell type; https://rupress.org/jcb/article/217/3/823/39074/Building-the-right-centriole-for-each-cell-type). Figures seen in the search-result snippet of this page, page itself not opened | measured |
 | microtubule and actin filament, across | `MT: 0.025, ACTIN: 0.007` | microtubules 20-25 nm; actin microfilaments 5-7 nm (SynapseWeb (Harris lab, Univ. Texas): Relative sizes of cellular ultrastructural elements; https://synapseweb.clm.utexas.edu/8-how-small-it) | measured |
+
+## A real cell: a slice of a human cell
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 60,000 times life size | `U: 0.06` |  | choice |
+| the slab: long, thick; the height of the cell at its nuclear end and at its far end | `SLAB: [12, 2.1, 5.6, 1.7] as number[]` | 12.0 and 2.1 um; 5.6 and 1.7 um (our measurement of the OpenOrganelle data set jrc_hela-2; https://doi.org/10.25378/janelia.13108343) | measured |
+| the whole nucleus: long, wide, high; and the field that was imaged | `NUCLEUS: [21.7, 13.7, 4.8, 48, 33] as number[]` | 21.7 by 13.7 by 4.8 um; 48 by 33 um, which the cell overlaps on three sides; two corners hold parts of neighbouring cells (our measurement of the same data set, at 64 nm) | measured |
+| nuclear pores: on the whole nucleus, for each square micrometre of envelope, in the slab; one across | `PORES: [2749, 4.9, 157, 0.12] as number[]` | 2,749; 4.9; 157; about 0.11 to 0.16 um as labelled (our measurement of the same data set; the textbook figure for a pore complex is about 0.12 um) | measured |
+| nucleoli: large ones in this nucleus, and their share of its volume; dense chromatin's share | `NUCLEOLI: [3, 0.09, 0.18] as number[]` | 3 (of 27, 19 and 13 cubic um), 9%; 18% (our measurement of the same data set) | measured |
+| endoplasmic reticulum in the slab: share of the cytoplasm's volume, and its membrane area | `ER: [0.088, 235, 52] as number[]` | 8.8%; 235 square um in 52 cubic um of cytoplasm (our measurement of the same data set, at 16 nm) | measured |
+| Golgi apparatus: its volume in the slab, in the whole cell, and how far it is spread | `GOLGI: [2.0, 7.1, 14] as number[]` | 2.0 and 7.1 cubic um; over 14 um, beneath and beside the nucleus (our measurement of the same data set) | measured |
+| mitochondria: in the slab, in the whole field, their width, their share of the slab's cytoplasm | `MITO: [16, 421, 0.35, 0.052] as number[]` | 16 (8 of them cut by the faces of the slab); 421; 0.32 to 0.38 um; 5.2% (our measurement of the same data set) | measured |
+| number in the slab and usual width (the ball of equal volume) of endosomes, lysosomes, lipid droplets and vesicles | `BAGS: [273, 155, 96, 171, 12, 178, 3677, 52] as number[]` | 273 at 155 nm; 96 at 171 nm; 12 at 178 nm; 3,677 at 52 nm (our measurement of the same data set) | measured |
+| microtubules: their total length in the slab and their width | `MT: [139, 23] as number[]` | 139 um in 195 labelled pieces; 23 nm across (our measurement of the same data set, at 8 nm; the textbook figure is 25 nm) | measured |
+| added to the radius of every microtubule so that it can be seen (um). A drawing choice | `MT_THICKER: 0.012` |  | choice |
+| a centriole as labelled: long and across; the two centres apart | `CENTRIOLE: [0.59, 0.4, 0.5] as number[]` | 0.59 by about 0.4 um; 0.5 um (our measurement of the same data set) | measured |
+| ribosomes: in the whole slab, for each cubic micrometre of cytoplasm; in the small window where they are drawn: free, bound; the ball the data set draws for each | `RIBO: [111777, 2100, 355, 378, 23.5] as number[]` | 111,777; about 2,100; 355 and 378 (231 on the endoplasmic reticulum, 147 on the nuclear envelope); 23.5 nm (our measurement of the same data set, at 4 nm) | measured |
+| how far the overview of the whole nucleus is lifted above the slab (um). A drawing choice | `LIFT: 8` |  | choice |
 
 ## Cell membrane
 
@@ -46,14 +65,11 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
-| metres of the scene per nanometre: 60 million times life size | `U: 0.06` |  | choice |
-| a carbon-carbon single bond | `BOND: 0.154` | 154 pm (0.154 nm); ethane 153.5 pm (Wikipedia, Bond length; Wikipedia, Carbon–carbon bond; https://en.wikipedia.org/wiki/Bond_length) | measured |
-| the angle between bonds at a carbon with four single bonds | `ANGLE: 109.5` | arccos(-1/3) = 109.4712...° ≈ 109.5° (Wikipedia, Tetrahedral molecular geometry; https://en.wikipedia.org/wiki/Tetrahedral_molecular_geometry) | measured |
-| carbon to oxygen in carbon dioxide | `CO: 0.116` | 116.3 pm (0.1163 nm) (Wikipedia, Carbon dioxide; https://en.wikipedia.org/wiki/Carbon_dioxide) | measured |
-| the ball each carbon atom is drawn as (smaller than the atom, so that the bonds can be seen) | `ATOM_DRAWN: 0.06` |  | choice |
-| the ball each phosphate group (one phosphorus and four oxygens) is drawn as | `PHOSPHATE_DRAWN: 0.11` |  | choice |
-| the lump coenzyme A is drawn as: a marker, not its shape | `COA_DRAWN: 0.2` |  | choice |
-| the radius of the ring the cycle is laid out on: a diagram, not a distance in the cell | `RING_DRAWN: 1.0` |  | choice |
+| metres of the scene per nanometre: 55 million times life size | `U: 0.055` |  | choice |
+| a carbon-carbon single bond as it is in these molecules | `BOND: 0.152` | mean 0.152 nm over the twelve molecules that have one, 0.144 to 0.156 (our measurement of the dictionary's experimental coordinates; https://www.wwpdb.org/data/ccd) | measured |
+| glucose, across its ring and its side group | `GLUCOSE: [0.63, 0.44]` | 0.63 by 0.44 nm between atom centres (alpha-D-glucopyranose as found in PDB entry 1ANF; our measurement) | measured |
+| acetyl-CoA, its length and its width as it is folded here | `ACETYL_COA: [1.92, 1.04]` | 1.92 by 1.04 nm between atom centres (as found bound to citrate synthase in PDB entry 4CSC; our measurement of the dictionary's experimental coordinates; https://www.wwpdb.org/data/ccd) | measured |
+| carbon to oxygen in carbon dioxide, as it is in the structure the molecule is taken from | `CO: 0.122` | 0.122 nm for both bonds, and 180 degrees between them (the carbon dioxide in the active site of human carbonic anhydrase II, PDB entry 3D92, X-ray, 1.1 Å; our measurement; https://www.rcsb.org/structure/3D92). The value for the free gas is 116.3 pm (Wikipedia, Carbon dioxide; https://en.wikipedia.org/wiki/Carbon_dioxide) | measured |
 
 ## Making ATP: the electron transport chain
 
@@ -103,12 +119,10 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
-| metres of the scene per nanometre: 60 million times life size | `U: 0.06` |  | choice |
-| a carbon-carbon single bond | `BOND: 0.154` | 154 pm (0.154 nm); ethane 153.5 pm (Wikipedia, Bond length; Wikipedia, Carbon–carbon bond; https://en.wikipedia.org/wiki/Bond_length) | measured |
-| the angle between bonds at a carbon with four single bonds | `ANGLE: 109.5` | arccos(-1/3) = 109.4712...° ≈ 109.5° (Wikipedia, Tetrahedral molecular geometry; https://en.wikipedia.org/wiki/Tetrahedral_molecular_geometry) | measured |
-| carbons in the fatty acid drawn (palmitate) | `CARBONS: 16` | 16 (C16:0); most common saturated fatty acid in animals; 21-30% of human depot fat (Wikipedia, Palmitic acid; https://en.wikipedia.org/wiki/Palmitic_acid) | measured |
-| the ball each carbon atom is drawn as (smaller than the atom, so that the bonds can be seen) | `ATOM_DRAWN: 0.06` |  | choice |
-| the lump coenzyme A, and carnitine, are drawn as: markers, not their shapes | `COA_DRAWN: 0.17` |  | choice |
+| metres of the scene per nanometre: 55 million times life size | `U: 0.055` |  | choice |
+| a carbon-carbon single bond as it is in these molecules | `BOND: 0.152` | mean 0.152 nm over the 217 such bonds of the sixteen molecules, 0.149 to 0.154 by molecule (our measurement of the dictionary's experimental coordinates; https://www.wwpdb.org/data/ccd) | measured |
+| palmitate, bent as it lies in the protein it was crystallized with | `PALMITATE: [1.44, 0.56]` | 1.44 by 0.56 nm between atom centres (palmitic acid as found in PDB entry 1LIE; our measurement of the dictionary's experimental coordinates; https://www.wwpdb.org/data/ccd) | measured |
+| carbons in the fatty acid shown (palmitate) | `CARBONS: 16` | 16 (C16:0); most common saturated fatty acid in animals; 21-30% of human depot fat (Wikipedia, Palmitic acid; https://en.wikipedia.org/wiki/Palmitic_acid) | measured |
 
 ## Making fat: fatty acid synthesis
 
@@ -135,12 +149,10 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
-| metres of the scene per nanometre: 60 million times life size | `U: 0.06` |  | choice |
-| a carbon-carbon single bond; carbon-nitrogen bonds are drawn at the same length | `BOND: 0.154` | 154 pm (0.154 nm); ethane 153.5 pm (Wikipedia, Bond length; Wikipedia, Carbon–carbon bond; https://en.wikipedia.org/wiki/Bond_length) | measured |
-| the angle between bonds at a carbon with four single bonds | `ANGLE: 109.5` | arccos(-1/3) = 109.4712...° ≈ 109.5° (Wikipedia, Tetrahedral molecular geometry; https://en.wikipedia.org/wiki/Tetrahedral_molecular_geometry) | measured |
-| the ball each atom is drawn as (smaller than the atom, so that the bonds can be seen) | `ATOM_DRAWN: 0.06` |  | choice |
-| the lump a side chain (R), and a phosphate group, are drawn as | `GROUP_DRAWN: 0.12` |  | choice |
-| the radius of the ring the cycle is laid out on: a diagram, not a distance in the cell | `RING_DRAWN: 1.3` |  | choice |
+| metres of the scene per nanometre: 65 million times life size | `U: 0.065` |  | choice |
+| a carbon-carbon single bond as it is in these molecules | `BOND: 0.152` | mean 0.152 nm over the 36 such bonds of the ten molecules that have one; the means of the molecules run from 0.144 to 0.153 (our measurement of the dictionary's experimental coordinates; https://www.wwpdb.org/data/ccd) | measured |
+| urea, across its two nitrogens and along the line of its carbon and oxygen | `UREA: [0.23, 0.2]` | 0.23 by 0.20 nm between atom centres (urea as found in PDB entry 1BV3; our measurement of the dictionary's experimental coordinates; https://www.wwpdb.org/data/ccd) | measured |
+| argininosuccinate, the largest molecule here, along its longest direction and across | `ARGININOSUCCINATE: [1.29, 0.38]` | 1.29 by 0.38 nm between atom centres (argininosuccinate as found in PDB entry 9GGJ; our measurement of the dictionary's experimental coordinates; https://www.wwpdb.org/data/ccd) | measured |
 
 ## Making amino acids
 
@@ -247,7 +259,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | motor neuron: cell body across; dendrites leaving it; length of all dendrites (mm); their ends; furthest reach in a straight line | `MOTOR: [40, 7, 54.3, 135, 959] as number[]` | 40 um; 7; 54.3 mm; 135; 959 um (our measurement of NeuroMorpho.Org cell NMO_32021, a motor neuron of the calf muscle in the lumbar cord of a RAT; Rotterman et al. 2014, J Neurosci; https://neuromorpho.org/neuron_info.jsp?neuron_name=Alvarez-Control-Cell-1) | measured |
 | motor neuron: length of the main axon traced (mm); its width near the cell body and further out; its side branches | `MOTOR_AXON: [1.4, 2.6, 9, 3] as number[]` | 1.4 mm; 2.6 um over the first 30 um, 8 to 11 um beyond 0.8 mm; 3 (our measurement of the same tracing) | measured |
 | ganglion cell: cell body across and high; length of all dendrites (mm); their ends; the tree across (the circle of equal area); its thickness (the middle 90% of its points) | `GANGLION: [37.5, 23.5, 9.6, 131, 520, 12] as number[]` | 37.5 by 23.5 um; 9.6 mm; 131; 520 um; 12 um (our measurement of NeuroMorpho.Org cell NMO_110412, a ganglion cell of a human retina; Kántor et al. 2018, Front Cell Neurosci; https://neuromorpho.org/neuron_info.jsp?neuron_name=160107_B6_1) | measured |
-| mitral cell: cell body across; length of the primary dendrite with its tuft (mm); the tuft's ends; the tuft across | `MITRAL: [25.2, 1.85, 24, 90] as number[]` | 25.2 um; 1.85 mm; 24 of the 26 ends lie in a tuft 86 by 91 by 64 um (our measurement of NeuroMorpho.Org cell NMO_35112, a mitral cell of the olfactory bulb of a MOUSE; Fukunaga et al. 2012, Neuron; https://neuromorpho.org/neuron_info.jsp?neuron_name=IF04208) | measured |
+| mitral cell: cell body across; length of everything the file marks as apical (mm): the primary dendrite with its tuft is 1.05 mm of it, the rest (0.79 mm) is one side branch that leaves the stem 56 um of path from the centre of the cell body and does not go to the tuft; the tuft's ends; the tuft across | `MITRAL: [25.2, 1.85, 24, 90] as number[]` | 25.2 um; 1.85 mm; 24 of the 26 ends lie in a tuft 86 by 91 by 64 um (our measurement of NeuroMorpho.Org cell NMO_35112, a mitral cell of the olfactory bulb of a MOUSE; Fukunaga et al. 2012, Neuron; https://neuromorpho.org/neuron_info.jsp?neuron_name=IF04208) | measured |
 | mitral cell: lateral dendrites leaving the cell body; their length (mm); their furthest reach; length of axon traced | `MITRAL_SIDE: [4, 12.1, 841, 258] as number[]` | 4; 12.1 mm; 841 um; 258 um (our measurement of the same tracing) | measured |
 
 ## Synapse
@@ -266,14 +278,17 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
-| metres of the scene per micrometre: 200 times life size | `U: 2e-4` |  | choice |
-| thickness of the six layers, I to VI | `LAYERS: [250, 200, 600, 300, 500, 650] as number[]` | total cortical thickness 2.5 mm on the analysed human cortex block (Cassot et al. 2006, Microcirculation 13:1-18 (author PDF); http://www.zib.de/userpage/prohaska/2005/docs/Cassot_et_al_Microcirculation2006.pdf). A search snippet of a review also gave von Economo global mean about 2.5 mm, range 1.3-4.5 mm | measured |
-| pyramidal cell bodies: layer III and layer V | `PYR: [20, 40]` | human pyramidal soma radius Q1/median/Q3 7.2/8.3/9.4 um (diameter about 14-19 um, n=2403); Betz cells 60-110 um long (Aird-Rossiter et al. 2025, Decoding Gray Matter, arXiv 2501.02100 (Table 2, NeuroMorpho reconstructions); Szocsics et al. 2021, Brain Struct Funct (PMC7817582); https://arxiv.org/html/2501.02100v4) | measured |
-| stellate (granule) cell | `STELLATE: 9` | human granule-type neurons soma radius Q1/median/Q3 3.1/4.0/7.4 um (diameter about 8 um, n=82); human GABAergic interneurons radius 4.5 um (diameter 9 um, n=6) (Aird-Rossiter et al. 2025, Decoding Gray Matter, arXiv 2501.02100 (Table 2, NeuroMorpho reconstructions); https://arxiv.org/html/2501.02100v4) | measured |
-| astrocyte body and the reach of its processes | `ASTRO: [10, 70]` | a human protoplasmic astrocyte spans 143 +/- 6 um, its longest process 98 um; in rodents 56 um (Oberheim et al. 2009, J Neurosci; https://pmc.ncbi.nlm.nih.gov/articles/PMC2819812/). The cell body, about 10 um, was not found in a source | measured |
-| oligodendrocyte; microglial cell | `OLIGO: 8, MICRO: 6` | oligodendrocyte soma radius median 4.1 um (Q1-Q3 3.4-5.0), i.e. about 8 um across (mouse/rat, n=58); human ramified microglia cell body 5.9 x 6.9 um (min/max Feret), area 30.8 um2 (Aird-Rossiter et al. 2025, Decoding Gray Matter (arXiv 2501.02100v4; Commun Biol), Table 2; Torres-Platas et al. 2014, J Neuroinflammation 11:12, Table 1; https://arxiv.org/html/2501.02100v4 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3906907/) | measured |
-| capillary | `CAP: 7` | human cortex capillaries mean diameter 5.91 um (SD 1.30) and 6.56 um (SD 1.27) in two blocks; 7.38 um entorhinal cortex in another study (Cassot et al. 2006, Microcirculation 13:1-18 (Table 3); Mozumder et al. 2019, Neuroimage Clin (PMC6514265) citing Bouras 2006; http://www.zib.de/userpage/prohaska/2005/docs/Cassot_et_al_Microcirculation2006.pdf) | measured |
-| how many times too thick the dendrites and axons are drawn | `FIBRE_DRAWN: 5` |  | choice |
+| metres of the scene per micrometre: 600 times life size | `U: 6e-4` |  | choice |
+| the block shown: across, tall (from above the surface to 40 um of white matter), and thick (the whole thickness of the sample) | `BOX: [640, 2300, 175] as number[]` | 640 by 2,300 by 175 um (our cut of the H01 data set; https://h01-release.storage.googleapis.com/landing.html) | measured |
+| thickness of the six layers, I to VI, and of the whole cortex here | `LAYERS: [370, 344, 481, 218, 497, 319] as number[]` | 370, 344, 481, 218, 497 and 319 um, together 2.23 mm (2.19 to 2.27 across the block): our measurement of the authors' layer annotation (2024 revision) along five lines up the column; the top is where the reconstruction ends, taken as the surface | measured |
+| height of the tissue surface in the file's frame (um) | `SURFACE: 1134` | 1,115 at the middle of the block, 1,093 to 1,134 across it (our measurement of the same data) | measured |
+| cell bodies, the ball of equal volume, median of about 120 cells of each kind: pyramidal, interneuron, astrocyte, oligodendrocyte, microglia or precursor cell | `SOMA: [17.7, 12.9, 12.3, 7.5, 6.9] as number[]` | 17.7, 12.9, 12.3, 7.5 and 6.9 um (our measurement of the data set's cell-body masks) | measured |
+| the large layer V pyramidal cell shown: its cell body, and how far its apical dendrite rises | `BIG: [24.4, 1135] as number[]` | 24.4 um; 1,135 um, to the top of layer II, where it leaves the sample (our measurement of proofread cell 4157825456) | measured |
+| dendrite and axon inside the block for one pyramidal cell; their usual width | `CABLE: [4.8, 15, 0.55] as number[]` | 4.8 to 15.0 mm for each of the six cells; 0.5 to 0.6 um across (our measurement of the proofread skeletons; the width is that of the largest ball that fits inside) | measured |
+| added to the radius of every branch of the nine neurons so that they can be seen (their cell bodies grow by the same). A drawing choice | `THICKER: 1.5` |  | choice |
+| astrocytes shown: across | `ASTRO: [68, 122] as number[]` | 68 to 122 um (our measurement of three machine-segmented cells) | measured |
+| blood vessels of the block: usual width, length in each cubic millimetre, share of the volume | `VESSEL: [5.0, 257, 0.0072] as number[]` | median 5.0 um (3.7 to 7.2 for the middle 80%), 257 mm per cubic mm, 0.72% (our measurement of the data set's vessel mask in this block) | measured |
+| cells in the whole sample by the data set's own table: all, neurons, glia; glia for each neuron; share that are oligodendrocytes | `CELLS: [49379, 16087, 32315, 2.0, 0.41] as number[]` | 49,379; 16,087; 32,315; 2.0; 41% (our count of the data set's table of cell bodies) | measured |
 
 ## Cerebellar cortex
 
@@ -475,8 +490,6 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per millimetre: 22 times the size of the model | `U: 0.022` |  | choice |
-| a human node: long and short axis | `NODE: [10, 6.4]` | short axis greater than 10 mm usually considered abnormal; long axis 2-25 mm, average 15 mm (Spijkers et al. 2020, Pediatr Radiol (doi 10.1007/s00247-019-04595-y); Wikipedia: Lymph node (last resort, for long axis); https://link.springer.com/article/10.1007/s00247-019-04595-y). Both figures seen only in search-result snippets (pages not opened in full) | measured |
-| a human follicle, and the germinal centre in it | `FOLLICLE: 0.8, GERMINAL: 0.46` | primary lymphoid follicles average 1 mm in diameter; measured section areas: follicle median 0.045 mm2 (range up to 6.4 mm2), germinal centre median 0.020 mm2 (range up to 2.7 mm2) (Basicmedicalkey: The Normal Lymph Node (textbook chapter excerpt); Seidl et al. 2018, Sci Rep (PMC5871837); https://basicmedicalkey.com/the-normal-lymph-node/). Weak sourcing - textbook excerpt site plus derived diameters | measured |
 | the model shown: long, across, thick, as its makers publish it | `MODEL: [19.6, 11.6, 9.3]` | 19.6 by 11.6 by 9.3 mm (our measurement of the HuBMAP Human Reference Atlas lymph node, v1.4; https://doi.org/10.48539/HBM425.PTPB.732). The node that was imaged was a mouse's, about a tenth of this; the atlas enlarged it to the size of a human node | measured |
 | follicles in it, and the largest as a share of the node's length | `FOLLICLES: [14, 0.17]` | 14 follicles, the largest 17% of the node's length, the median 12% (our measurement of the same model) | measured |
 | share of the node's volume taken by the paracortex, the medulla, the follicles and the blood vessels | `SHARE: [0.31, 0.3, 0.1, 0.06]` | 31%, 30%, 10% and 6% (our measurement of the same model) | measured |
@@ -713,10 +726,10 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 |---|---|---|---|
 | metres of the scene per micrometre: 400 times life size | `U: 0.0004` |  | choice |
 | the 7-day embryo (an "egg cylinder"): its length without the cone on top, its width, and the height of the part that becomes the embryo | `CUP: [696, 267, 335] as number[]` | 696, 267 and 335 um (our measurement of the eMouseAtlas model EMA10, Theiler stage 10, E7.0; https://doi.org/10.7488/ds/2141) | measured |
-| thickness of the three layers at 7 days: ectoderm, mesoderm, endoderm | `LAYERS: [31, 15, 8] as number[]` | about 31, 15 and 8 um (our measurement of the same model: twice the volume over the area of each painted layer) | measured |
+| thickness of the three layers at 7 days: ectoderm, mesoderm, endoderm | `LAYERS: [31, 15, 8] as number[]` | about 31, 15 and 8 um (our measurement of the same model: twice the volume over the area of each painted layer gives 30.7, 14.5 and 8.0, and the distance across the sheet in voxels gives 32.3, 16.7 and 8.8; the mesoderm figure is the middle of its two estimates) | measured |
 | the primitive streak at 7 days: its length | `STREAK: 308` | 308 um (our measurement of the same model) | measured |
 | greatest length of the 8.5-day and the 9-day embryo | `LONG: [1.74, 2.08] as number[]` | 1.74 and 2.08 mm (our measurement of the eMouseAtlas models EMA24, Theiler stage 13, E8.5, and EMA27, Theiler stage 14, E9.0; https://doi.org/10.7488/ds/2149 ; https://doi.org/10.7488/ds/2182) | measured |
-| pairs of somites at 8.5 and at 9 days | `SOMITES: [12, 17] as number[]` | about 12, and 17 (give or take one), counted as the separate painted blocks on each side (our measurement of the same two models) | measured |
+| pairs of somites at 8.5 and at 9 days | `SOMITES: [12, 17] as number[]` | about 12, and 17 (give or take one), counted after splitting the painted somite region into blocks by computer (the atlas paints the somites as one region, not block by block) and halving the number of blocks (our measurement of the same two models) | measured |
 | one somite across at 8.5 and at 9 days (the ball of the same volume) | `SOMITE: [96, 111] as number[]` | 96 and 111 um (our measurement of the same two models) | measured |
 | the neural tube at 9 days, top to bottom and side to side, and the notochord across | `TUBE: [170, 109, 17] as number[]` | 170 by 109 um, and about 17 um (our measurement of the model EMA27, median of 30 cross-sections at the level of the somites) | measured |
 

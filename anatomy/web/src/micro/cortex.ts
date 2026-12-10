@@ -6,7 +6,7 @@ import { box, type MicroPart, type MicroScene } from './kit.ts';
  * cortex imaged by serial-section electron microscopy at 4 nm and reconstructed by machine (Shapson-Coe et al. 2024,
  * Science; Lichtman lab at Harvard and Google; CC BY 4.0). pipeline/scans/h01 takes six pyramidal cells and three
  * interneurons that people proofread, eight glial cells as the machine segmented them, every blood vessel of the
- * block and the authors' layer borders, and (as markers at their real places) every other cell body in the block.
+ * block and the authors' layer borders, and (as markers at their real places and sizes) every other cell body in the block.
  * In micrometres, then enlarged by one factor. The pia is drawn; the neurons are thickened (THICKER).
  */
 const X = {
@@ -32,6 +32,10 @@ const X = {
   VESSEL: [5.0, 257, 0.0072] as number[],
   /** cells in the whole sample by the data set's own table: all, neurons, glia; glia for each neuron; share that are oligodendrocytes. measured: 49,379; 16,087; 32,315; 2.0; 41% (our count of the data set's table of cell bodies) */
   CELLS: [49379, 16087, 32315, 2.0, 0.41] as number[],
+  /** cell bodies with their centre in the block: all, neurons, glia; glial cells for each neuron in layers I to VI. measured: 14,177; 5,857; 8,140; 1.4 (our count of the data set's table of cell bodies inside the block; 180 more are blood-vessel cells or unclassed) */
+  IN_BLOCK: [14177, 5857, 8140, 1.4] as number[],
+  /** neurons in each cubic millimetre of layers I to VI, to the nearest thousand. measured: 6,300; 46,900; 20,200; 42,600; 19,200; 15,100 (our count of cell bodies by layer in the block, over the volume of each layer between the authors' borders; fixed tissue, shrinkage unknown) */
+  DENSITY: [6, 47, 20, 43, 19, 15] as number[],
 };
 
 function cortex(scan?: Map<string, THREE.BufferGeometry>) {
@@ -77,22 +81,23 @@ function cortex(scan?: Map<string, THREE.BufferGeometry>) {
   const marks: [string, string, string, string, [number, number, number], string, string][] = [
     ['somas_pyramidal', 'micro-cx-all-pyr', 'Cell bodies: all pyramidal neurons', 'markers at real positions', [0.3, 0.42, 0.6], 'Every other body of the cortex\'s output cells in this block: densest in the second layer, nearly absent from the first.', 'pyramidal cells'],
     ['somas_interneuron', 'micro-cx-all-inter', 'Cell bodies: all interneurons', 'markers at real positions', [0.6, 0.46, 0.2], 'Every other body of the local, mostly inhibitory nerve cells in this block: the only nerve cells at all common in the first layer.', 'interneurons'],
-    ['somas_other_neurons', 'micro-cx-all-other', 'Cell bodies: other neurons', 'markers at real positions', [0.3, 0.52, 0.56], 'Nerve cell bodies of this block that the data set puts in neither of the two main classes, the spiny stellate cells of the input layer among them.', 'neurons of the other classes (spiny stellate, other spiny cells, and those not classified)'],
+    ['somas_other_neurons', 'micro-cx-all-other', 'Cell bodies: other neurons', 'markers at real positions', [0.3, 0.52, 0.56], 'The nerve cells of this block that the data set puts in neither of the two main classes, the spiny stellate cells of the input layer among them, each marked where it sits.', 'neurons of the other classes (other spiny cells, those not classified, and the spiny stellate cells)'],
     ['somas_astrocyte', 'micro-cx-all-astro', 'Cell bodies: all astrocytes', 'markers at real positions', [0.3, 0.52, 0.3], 'Every other body of the star-shaped glia in this block, spread evenly through every layer and commonest of all in the first.', 'astrocytes'],
     ['somas_oligodendrocyte', 'micro-cx-all-oligo', 'Cell bodies: all oligodendrocytes', 'markers at real positions', [0.5, 0.36, 0.6], 'Every other body of the myelin-making glia in this block: more and more of them toward the white matter.', 'oligodendrocytes'],
-    ['somas_microglia_opc', 'micro-cx-all-micro', 'Cell bodies: all microglia and precursor cells', 'markers at real positions', [0.6, 0.3, 0.42], 'Every other body in this block of the class that holds the brain\'s phagocytes together with the cells that can still become myelin-makers.', 'microglia and oligodendrocyte precursor cells (one class in the data)'],
+    ['somas_microglia_opc', 'micro-cx-all-micro', 'Cell bodies: all microglia and precursor cells', 'markers at real positions', [0.6, 0.3, 0.42], 'Every other body in this block of the class that holds the brain\'s phagocytes together with the cells that can still become myelin-makers.', 'microglia and oligodendrocyte precursor cells (one class in the data, with a few C-shaped glial cells)'],
   ];
   for (const [node, id, name, kind, color, clue, what] of marks) {
     if (!scan.has(node)) continue;
     const g = G(node, 1, -0.2, 1), n = Math.round(g.geometry.index!.count / 24);                 // (each marker is an octahedron: 8 triangles)
     parts.push({ id, name, kind: `${k(n)} · ${kind}`, cls: 'organ', color, ...g, clue,
-      description: `The cell bodies of all the other ${what} of this block, ${k(n)} of them, from the data set's table of cells. Each is a small marker at the real position of a real cell body, with the size of that body; the shape is not real, and the cell's branches are not shown. Hide the other parts to see how the layers differ in what they hold.` });
+      description: `The cell bodies of all the other ${what} of this block, ${k(n)} of them, from the data set's table of cells. Each is a small marker at the real position of a real cell body, as wide as the ball of that body's volume; the shape is not real, and the cell's branches are not shown. Hide the other parts to see how the layers differ in what they hold.` });
   }
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size. A column of human cerebral cortex ${X.BOX[0]} µm across and ${X.BOX[2]} µm thick, from the surface down through all six layers (${(total / 1000).toFixed(2)} mm) into the white matter.`,
     'Real: this is a piece of the temporal lobe of one person, removed at an operation for epilepsy, cut into more than five thousand sections, imaged by electron microscope at 4 nm and put together again by computer (the H01 data set). The nine neurons were then checked and corrected by people; the glia, the vessels and the cell-body markers are as the computer made them and may have errors.',
     `Changed so that a phone can show it: the dendrites and axons, about ${X.CABLE[2]} µm across, are drawn as round tubes of the recorded width and then made ${X.THICKER} µm thicker all round (the neurons' cell bodies grow by the same, about a sixth); their spines are left out; fine wiggles are straightened. Nothing is moved.`,
-    `What is shown is a tiny share of what is there: nine neurons and eight glial cells in full, where the whole sample holds ${k(X.CELLS[0])} cells, ${k(X.CELLS[1])} of them neurons, with ${X.CELLS[3].toFixed(1)} glial cells for each neuron (in this sample; for the whole human brain the two are about equal in number).`,
+    `Seventeen cells are shown in full; all the others of the block are shown as markers where their cell bodies are: ${k(X.IN_BLOCK[0])} cells, ${k(X.IN_BLOCK[1])} of them neurons, ${X.IN_BLOCK[3]} glial cells for each neuron in the grey matter (${X.CELLS[3].toFixed(1)} in the whole sample of ${k(X.CELLS[0])} cells, which has more white matter; for the whole human brain the two are about equal in number).`,
+    `The layers by what they hold: neurons in each cubic millimetre, layers I to VI, about ${X.DENSITY.map((v) => v + ',000').join('; ')}. Layer I has almost no pyramidal cells; layers II and IV are the crowded ones; oligodendrocytes grow more numerous toward the white matter.`,
     'Not in this view: the fourth kind of glia in the central nervous system, the ependymal cells that line the ventricles and help make cerebrospinal fluid; myelin; synapses (the data set marks about 150 million of them). In peripheral nerves the glia are Schwann cells and satellite cells. One traced human pyramidal cell with its whole dendritic tree is in the scene "Real neurons: five traced cells".',
   ];
   return { parts, facts };
@@ -100,7 +105,7 @@ function cortex(scan?: Map<string, THREE.BufferGeometry>) {
 
 export const scene: MicroScene = {
   key: 'cortex', title: 'Cerebral cortex and glia', view: [0.25, 0.1, 1], study: ['nervous'], organ: ['Brain'], build: cortex,
-  names: ["Pyramidal neurons", "Interneurons", "Astrocytes", "Oligodendrocytes", "Microglia", "Capillaries and small vessels", "Pia mater", "Borders of the six layers"],
+  names: ["Pyramidal neurons", "Interneurons", "Astrocytes", "Oligodendrocytes", "Microglia", "Capillaries and small vessels", "Pia mater", "Borders of the six layers", "Cell bodies: all pyramidal neurons", "Cell bodies: all interneurons", "Cell bodies: other neurons", "Cell bodies: all astrocytes", "Cell bodies: all oligodendrocytes", "Cell bodies: all microglia and precursor cells"],
   of: (o) => /gyrus|lobe$/i.test(o.name),
   blurb: 'A real column of human cerebral cortex from the surface to the white matter: pyramidal cells and interneurons, astrocytes, oligodendrocytes and microglia, and every capillary, where they really lie.',
 };
