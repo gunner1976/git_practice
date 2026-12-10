@@ -1,0 +1,88 @@
+{
+  "about": "The data behind web/public/assets/micro-fetusreal.glb (scene web/src/micro/fetusreal.ts): where they come from, their licence as stated on their own pages, what was done, what is doubtful, and what else was looked at. Numbers are in measure-fetusreal.json; the method is in the docstring of build.py.",
+  "read_on": "2026-12-10",
+  "unit": "millimetres (x = the fetus's left, y = toward the head, z = front); ages in weeks of gestation (from the last period)",
+  "data_sets": [
+    {
+      "name": "Normal fetal development models for low field MRI: 4D structural 0.55T MRI atlases of the fetal brain and body (King's College London)",
+      "urls": {
+        "repository": "https://gin.g-node.org/kcl_cdb/055t_fetal_mri_atlases",
+        "body_images": "https://gin.g-node.org/kcl_cdb/055t_fetal_mri_atlases/raw/master/t2w-body/t2w-NN.nii.gz (NN = 22, 26, 30, 34, 38)",
+        "body_labels": "https://gin.g-node.org/kcl_cdb/055t_fetal_mri_atlases/raw/master/body-organ-labels/labels/label-t2w-NN.nii.gz",
+        "brain_labels": "https://gin.g-node.org/kcl_cdb/055t_fetal_mri_atlases/raw/master/brain-tissue-labels/labels/label-t2w-NN.nii.gz (NN = 22, 26, 30; the folder holds 21 to 32 only)",
+        "volume_tables": "https://gin.g-node.org/kcl_cdb/055t_fetal_mri_atlases/raw/master/centiles/body-organ-MRI-centiles-055t.xlsx and fetal-brain-MRI-tissue-centiles-055t.xlsx"
+      },
+      "licence": {
+        "name": "CC0 1.0 Universal",
+        "sentence": "The fetal MRI atlases are distributed under the terms of the Creative Commons CC0 1.0 Universal license.",
+        "stated_at": "README.md of https://gin.g-node.org/kcl_cdb/055t_fetal_mri_atlases (section License); the LICENSE file of the repository is the CC0 1.0 Universal text",
+        "credit_asked_for": "In case you found this resource useful please give appropriate credit to the atlases: 3D fetal MRI atlas repository: https://gin.g-node.org/kcl_cdb/055t_fetal_mri_atlases"
+      },
+      "citation": "Uus A, Aviles Verdera J, Payette K, Hall M, Neves Silva S, Colford K, Luis A, Matthew J, Deprez M, Mcelroy S, Hajnal JV, Rutherford M, Story L, Hutter J. Normative growth models for T2w 0.55T fetal brain and body MRI: population-averaged 4D atlases and volumetry centiles. ISMRM 2024, 0819. (The README asks for this citation.)",
+      "species": "Homo sapiens, in utero",
+      "subjects": "README: body atlas \"created from 3D DSVR-reconstructed images of 106 normal control fetuses (0.55T, TE=100ms)\"; brain atlas \"from 3D SVR-reconstructed images of 108 normal control fetuses\"; volume tables from 125 (body) and 115 (brain) fetuses. Acknowledgements: King's College London and St Thomas' Hospital.",
+      "method": "README: \"contemporary clinical 0.55T scanner (MAGNETOM Free.Max, Siemens Healthcare, Erlangen, Germany) using T2w HASTE protocol with TE = 105-106 ms\"; \"Each dataset included 6-11 stacks with 1.48mm in-plane resolution, 4.5mm slice thickness\"; atlases \"generated using affine and 3 non-rigid registration iterations in MIRTK toolbox with 1 week temporal window sigma averaging and Laplacian sharpening\"; \"17 week timepoints from 22 to 38 weeks\".",
+      "voxel_size": "body 0.7 mm isotropic, 231 x 196 x 327 voxels, axes A-L-S with an affine oblique by about 30 degrees (not applied: the fetus is upright in the voxel grid); brain 0.8 mm, 170 x 209 x 170",
+      "label_key": "The repository has no label key file. Body: taken from the header row of the volume table (\"Lungs (1)\", \"Liver (2)\", \"Stomach (3)\", \"Spleen (4)\", \"Renal pelvis (5)\", \"Renal parenchyma (6)\", \"Bladded (7)\", \"Thymus (8)\", \"Gallbladder (9)\"), the same order as the key of the 3T atlas (kcl_cdb/fetal_body_mri_atlas, ITK-SNAP-colourmap-body-organs-10.txt). Brain: \"External CSF (1+2)\", \"Cortical GM (3+4)\", \"Fetal WM (5+6)\", \"Lateral ventricles (7+8)\", \"Cavum (9)\", \"Brainstem (10)\", \"Cerebellum (11+12+13)\", \"Deep GM (14+15+16+17)\", \"3rd & 4th ventricles (18+19)\".",
+      "segmentation": "By trained networks (body: the protocol of Uus et al. 2024, Sci Rep 14:6637, doi:10.1038/s41598-024-57087-x; brain: Uus et al. 2023, eLife, doi:10.7554/eLife.88818.1). The README does not say whether the labels of this atlas were corrected by hand."
+    },
+    {
+      "name": "3D fetal MRI atlases of craniofacial features (King's College London): structural 3D T2w MRI atlas of the fetal head at 1.5T",
+      "urls": {
+        "repository": "https://gin.g-node.org/kcl_cdb/craniofacial_fetal_mri_atlas",
+        "head_mask": "https://gin.g-node.org/kcl_cdb/craniofacial_fetal_mri_atlas/raw/master/fetal-t2w-head-label.nii.gz",
+        "paper": "https://doi.org/10.1186/s12880-024-01230-7"
+      },
+      "licence": {
+        "name": "CC0 1.0 Universal",
+        "sentence": "The fetal MRI atlases are distributed under the terms of the Creative Commons CC0 1.0 Universal license.",
+        "stated_at": "README.md of https://gin.g-node.org/kcl_cdb/craniofacial_fetal_mri_atlas (section License); LICENSE file = CC0 1.0 Universal text",
+        "credit_asked_for": "3D fetal MRI atlas repository: https://gin.g-node.org/kcl_cdb/craniofacial_fetal_mri_atlas"
+      },
+      "citation": "Matthew J, Uus A, De Souza L, Wright R, Fukami-Gartner A, Priego G, Saija C, Deprez M, Egloff Collado A, Hutter J, Story L, Malamateniou C, Rhode K, Hajnal J, Rutherford MA. Craniofacial phenotyping with fetal MRI: a feasibility study of 3D visualisation, segmentation, surface-rendered and physical models. BMC Med Imaging 24, 52 (2024). doi:10.1186/s12880-024-01230-7 (PMC10905839).",
+      "species": "Homo sapiens, in utero",
+      "subjects_and_method": "Paper: \"created using MIRTK construct-atlas tool from 12 normal subjects in the iFIND cohort (1.5T, TE = 80ms). The inclusion criteria were 29-31 weeks GA ... 3 iterations and 0.8mm resolution. The final atlas was resampled to a 0.5mm grid. We used the trained network to segment the atlas followed by smoothing.\" Scanned at St Thomas' Hospital, London.",
+      "voxel_size": "0.5 mm grid (0.8 mm atlas resampled), 250 x 302 x 296; fetal-t2w-head-label.nii.gz has the single value 1 = the whole head (577.6 mL, one piece, not touching the faces of the volume)"
+    }
+  ],
+  "what_was_done": [
+    "Organs: per label and age, mask blurred by 1 voxel, marching cubes at 0.5, Taubin smoothing (10 passes), thinning to a fixed count (lungs and liver 3,000, kidneys 2,000, stomach, bladder, thymus 800, spleen 600, gallbladder 400). Volume change from mask to mesh: under 3 % except the gallbladder (up to 10 % at 22 weeks). Labels 5 and 6 are joined as kidneys.",
+    "Trunk: found by us (trunk.py): watershed of the smoothed T2w image between the organs (with their convex outline in each cross-section) and the empty border; closed by flat cuts 4 % of the organs' extent beyond the top and bottom organ; knobs removed by an opening; blurred by 2 voxels; front removed at the coronal plane through the centre of the kidneys; organ sockets hollowed; marching cubes; thinned to 9,000 triangles.",
+    "Brain (22, 26, 30 weeks): all labels >= 3 with holes filled; same meshing; 8,000 triangles each.",
+    "Head: mask blurred by 1.6 voxels (0.8 mm), marching cubes, thinned from 418,000 to 16,000 triangles.",
+    "Axes turned to x = left, y = up, z = front (proper rotation). Layout by us: trunks in a row on one baseline, 22 mm apart; each brain above its trunk and the head above the 30-week brain with a gap of 12 % of the trunk's height. No rescaling anywhere."
+  ],
+  "checks": {
+    "left_right": "asserted in build.py: stomach and spleen on the fetus's left of the liver's centre, thymus above liver above bladder, kidneys behind the liver",
+    "trunk_outline_against_charts": "girth at the level of the stomach 174, 229, 278, 324, 350 mm against the WHO 50th centile abdominal circumference 173, 219, 260, 298, 338 mm (Kiserud et al. 2017, PLoS Med 14:e1002220)",
+    "brain_against_charts": "width of brain plus outer fluid 56.0, 67.2, 76.0 mm against the WHO biparietal diameter 53, 66, 77 mm",
+    "head": "largest level girth of the head mask 316 mm (skin and ears) against the WHO head circumference at 30 weeks, 281 mm (measured on the skull)",
+    "memory": "build.py peak 984 MB; preview.py peak 1,523 MB; every process under the 3 GB cap of lowmem.py"
+  },
+  "not_in_the_data": [
+    "the limbs, the neck, the surface of the whole body in one piece; where the head sits relative to the trunk (so no crown-rump length)",
+    "the umbilical cord, the placenta, the membranes",
+    "the heart and vessels (unlabelled dark gap between the lungs), the gut other than the stomach, the adrenal glands (labelled in the 3T atlas only), the skeleton",
+    "any age before 22 weeks of gestation or after 38; brain labels after 32 weeks"
+  ],
+  "doubts": [
+    "Population averages, not individuals; the README gives no numbers of fetuses per week.",
+    "The organ labels of the body atlas are one set of shapes at five sizes: each organ's linear factor from 22 weeks is 1.30, 1.57, 1.80, 1.93 (to within 0.02) and lung/liver volume is 0.80 at all ages, whereas the repository's own table of single fetuses has the bladder growing 23-fold and the lungs 6.5-fold between 22 and 38 weeks. Organ sizes at the ends of the range therefore differ from that table (for example bladder 2.1 and 14.8 mL here against 1.0 and 23.5 mL; thymus 0.9 and 6.4 against 1.5 and 15.1).",
+    "The trunk surface is ours, not a label: it follows the crest of the bright layer of fat and amniotic fluid, so it is the skin to within a few millimetres; it is ragged where the limbs join (shoulders, hips) and a small knob remains on the back of the 38-week trunk. Its girth is 1 to 9 % above the chart.",
+    "The flat cuts at the top and bottom of each trunk, the coronal cut and the organ sockets are not anatomy.",
+    "The 0.55T slices were 4.5 mm thick; the 0.7 mm grid is the reconstruction grid, not the true resolution. The gallbladder and spleen are a few voxels thick at 22 weeks.",
+    "The head is from another cohort (12 fetuses, 1.5 T, 29 to 31 weeks) and its mask was made by a network and smoothed by the authors; its lower edge is where the mask ends, not a real boundary.",
+    "For 34 and 38 weeks the brain was tried from the T2w image (threshold and watershed); it failed (half the brain lost) and was dropped: those two fetuses have no brain."
+  ],
+  "looked_at_and_not_used": [
+    "KCL 3T fetal body atlas (https://gin.g-node.org/kcl_cdb/fetal_body_mri_atlas, CC0; 17 fetuses of 25 to 28 weeks, 10 organ labels with manual refinement): one age only, trunk only; its key was read.",
+    "KCL fetal brain atlas and dHCP surface atlas (same organisation on GIN): brain only; not opened further.",
+    "NIH 3D 3DPX-003412 \"11 week fetal ultrasound\" by Nevit Dilmen, CC BY-SA 4.0 (licence badge on the entry page), description \"11 week fetus scanned with 3D ultrasound. (Not to scale)\": real, but a rough one-sided relief with a flat back and no scale; left out rather than sized by guess.",
+    "NIH 3D 3DPX-003365 and -003377 (fetal skull bones from CT, Anthrobones) and 3DPX-020529 (placental vessels and fetus): CC BY-NC-SA, not open enough.",
+    "MedicalVisionGroup/fetal-smpl (\"Fetuses Made Simple\", MICCAI 2025; a body-shape model fitted to fetal MRI, with one example segmentation sequence): the repository has no licence file; not used.",
+    "Zenodo searches (fetal body MRI atlas, whole body fetal MRI segmentation, fetus micro-CT, fetal surface model): only brain data sets (FeTA, spina bifida atlas) and unrelated records.",
+    "Post-mortem micro-CT of first-trimester fetuses (Great Ormond Street / UCL papers): the articles are open, no data repository was found.",
+    "Not opened: hdbratlas.org, the Kyoto collection, dHCP fetal release (brain; under a data agreement)."
+  ],
+  "software": { "added": "nibabel 5.3.3 (MIT), already present", "used": "numpy, scipy, scikit-image (marching cubes, watershed), fast_simplification, matplotlib and Pillow (previews)" }
+}

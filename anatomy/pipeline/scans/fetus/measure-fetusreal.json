@@ -1,0 +1,1815 @@
+{
+ "unit": "mm",
+ "axes": "x = the fetus's left, y = toward the head, z = front",
+ "ages_weeks_gestation": [
+  22,
+  26,
+  30,
+  34,
+  38
+ ],
+ "fetuses": {
+  "22": {
+   "organs": {
+    "lungs": {
+     "labels": [
+      1
+     ],
+     "volume_ml": 15.86,
+     "mesh_volume_before_thinning_ml": 15.62,
+     "mesh_volume_ml": 15.59,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      43.4,
+      36.4,
+      39.2
+     ]
+    },
+    "liver": {
+     "labels": [
+      2
+     ],
+     "volume_ml": 19.87,
+     "mesh_volume_before_thinning_ml": 19.71,
+     "mesh_volume_ml": 19.69,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      47.6,
+      29.4,
+      39.9
+     ]
+    },
+    "stomach": {
+     "labels": [
+      3
+     ],
+     "volume_ml": 1.62,
+     "mesh_volume_before_thinning_ml": 1.56,
+     "mesh_volume_ml": 1.56,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      14.7,
+      19.6,
+      19.6
+     ]
+    },
+    "spleen": {
+     "labels": [
+      4
+     ],
+     "volume_ml": 0.39,
+     "mesh_volume_before_thinning_ml": 0.35,
+     "mesh_volume_ml": 0.35,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      14.0,
+      9.1,
+      9.8
+     ]
+    },
+    "kidneys": {
+     "labels": [
+      5,
+      6
+     ],
+     "volume_ml": 4.46,
+     "mesh_volume_before_thinning_ml": 4.33,
+     "mesh_volume_ml": 4.33,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      38.5,
+      25.9,
+      15.4
+     ],
+     "renal_pelvis_ml": 0.43
+    },
+    "bladder": {
+     "labels": [
+      7
+     ],
+     "volume_ml": 2.05,
+     "mesh_volume_before_thinning_ml": 1.99,
+     "mesh_volume_ml": 1.98,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      14.0,
+      20.3,
+      15.4
+     ]
+    },
+    "thymus": {
+     "labels": [
+      8
+     ],
+     "volume_ml": 0.9,
+     "mesh_volume_before_thinning_ml": 0.85,
+     "mesh_volume_ml": 0.85,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      15.4,
+      13.3,
+      11.9
+     ]
+    },
+    "gallbladder": {
+     "labels": [
+      9
+     ],
+     "volume_ml": 0.3,
+     "mesh_volume_before_thinning_ml": 0.25,
+     "mesh_volume_ml": 0.25,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      19.6,
+      12.6,
+      13.3
+     ]
+    }
+   },
+   "trunk": {
+    "volume_ml": 142.1,
+    "height_between_cuts_mm": 86.1,
+    "width_max_mm": 56.0,
+    "depth_max_mm": 54.6,
+    "girth_at_stomach_mm": 174.2,
+    "width_depth_at_stomach_mm": [
+     55.4,
+     54.5
+    ],
+    "girth_at_liver_centre_mm": 174.6,
+    "girth_of_chest_at_lung_centre_mm": 163.7,
+    "who_abdominal_circumference_50th_mm": 173,
+    "who_estimated_weight_50th_g": 476,
+    "cut_above_top_organ_mm": 3.5,
+    "cut_below_bladder_mm": 3.5,
+    "organs_share_of_trunk_volume": 0.32,
+    "cut_plane_behind_front_of_trunk_mm": 39.2,
+    "triangles_before_thinning": 47624
+   },
+   "brain": {
+    "volume_ml": 59.6,
+    "mesh_volume_ml": 59.2,
+    "regions_ml": {
+     "external CSF": 35.8,
+     "cortical grey matter": 14.68,
+     "fetal white matter": 34.14,
+     "lateral ventricles": 3.23,
+     "cavum": 0.32,
+     "brainstem": 1.87,
+     "cerebellum": 1.94,
+     "deep grey matter": 3.25,
+     "third and fourth ventricles": 0.12
+    },
+    "width_mm": 51.2,
+    "length_front_back_mm": 62.4,
+    "height_mm": 52.0,
+    "width_with_outer_fluid_mm": 56.0,
+    "length_with_outer_fluid_mm": 66.4,
+    "who_biparietal_diameter_50th_mm": 53,
+    "who_head_circumference_50th_mm": 198
+   }
+  },
+  "26": {
+   "organs": {
+    "lungs": {
+     "labels": [
+      1
+     ],
+     "volume_ml": 35.14,
+     "mesh_volume_before_thinning_ml": 34.83,
+     "mesh_volume_ml": 34.77,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      58.1,
+      46.9,
+      49.7
+     ]
+    },
+    "liver": {
+     "labels": [
+      2
+     ],
+     "volume_ml": 44.19,
+     "mesh_volume_before_thinning_ml": 43.99,
+     "mesh_volume_ml": 43.94,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      63.7,
+      38.5,
+      51.8
+     ]
+    },
+    "stomach": {
+     "labels": [
+      3
+     ],
+     "volume_ml": 3.63,
+     "mesh_volume_before_thinning_ml": 3.54,
+     "mesh_volume_ml": 3.53,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      18.9,
+      25.9,
+      25.9
+     ]
+    },
+    "spleen": {
+     "labels": [
+      4
+     ],
+     "volume_ml": 0.86,
+     "mesh_volume_before_thinning_ml": 0.81,
+     "mesh_volume_ml": 0.8,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      18.2,
+      11.9,
+      12.6
+     ]
+    },
+    "kidneys": {
+     "labels": [
+      5,
+      6
+     ],
+     "volume_ml": 9.85,
+     "mesh_volume_before_thinning_ml": 9.69,
+     "mesh_volume_ml": 9.67,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      51.1,
+      34.3,
+      19.6
+     ],
+     "renal_pelvis_ml": 0.94
+    },
+    "bladder": {
+     "labels": [
+      7
+     ],
+     "volume_ml": 4.54,
+     "mesh_volume_before_thinning_ml": 4.47,
+     "mesh_volume_ml": 4.46,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      18.9,
+      26.6,
+      18.9
+     ]
+    },
+    "thymus": {
+     "labels": [
+      8
+     ],
+     "volume_ml": 1.97,
+     "mesh_volume_before_thinning_ml": 1.91,
+     "mesh_volume_ml": 1.9,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      21.0,
+      17.5,
+      16.1
+     ]
+    },
+    "gallbladder": {
+     "labels": [
+      9
+     ],
+     "volume_ml": 0.69,
+     "mesh_volume_before_thinning_ml": 0.61,
+     "mesh_volume_ml": 0.61,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      25.9,
+      16.8,
+      17.5
+     ]
+    }
+   },
+   "trunk": {
+    "volume_ml": 333.0,
+    "height_between_cuts_mm": 111.3,
+    "width_max_mm": 74.9,
+    "depth_max_mm": 71.4,
+    "girth_at_stomach_mm": 229.2,
+    "width_depth_at_stomach_mm": [
+     74.6,
+     69.9
+    ],
+    "girth_at_liver_centre_mm": 229.8,
+    "girth_of_chest_at_lung_centre_mm": 218.7,
+    "who_abdominal_circumference_50th_mm": 219,
+    "who_estimated_weight_50th_g": 902,
+    "cut_above_top_organ_mm": 4.2,
+    "cut_below_bladder_mm": 4.2,
+    "organs_share_of_trunk_volume": 0.303,
+    "cut_plane_behind_front_of_trunk_mm": 51.1,
+    "triangles_before_thinning": 90576
+   },
+   "brain": {
+    "volume_ml": 101.4,
+    "mesh_volume_ml": 101.1,
+    "regions_ml": {
+     "external CSF": 56.75,
+     "cortical grey matter": 24.8,
+     "fetal white matter": 60.33,
+     "lateral ventricles": 3.6,
+     "cavum": 0.49,
+     "brainstem": 2.78,
+     "cerebellum": 3.87,
+     "deep grey matter": 5.33,
+     "third and fourth ventricles": 0.2
+    },
+    "width_mm": 59.2,
+    "length_front_back_mm": 75.2,
+    "height_mm": 60.8,
+    "width_with_outer_fluid_mm": 67.2,
+    "length_with_outer_fluid_mm": 80.0,
+    "who_biparietal_diameter_50th_mm": 66,
+    "who_head_circumference_50th_mm": 244
+   }
+  },
+  "30": {
+   "organs": {
+    "lungs": {
+     "labels": [
+      1
+     ],
+     "volume_ml": 61.49,
+     "mesh_volume_before_thinning_ml": 61.12,
+     "mesh_volume_ml": 61.03,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      68.6,
+      56.0,
+      63.7
+     ]
+    },
+    "liver": {
+     "labels": [
+      2
+     ],
+     "volume_ml": 77.22,
+     "mesh_volume_before_thinning_ml": 76.97,
+     "mesh_volume_ml": 76.89,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      74.2,
+      45.5,
+      64.4
+     ]
+    },
+    "stomach": {
+     "labels": [
+      3
+     ],
+     "volume_ml": 6.22,
+     "mesh_volume_before_thinning_ml": 6.12,
+     "mesh_volume_ml": 6.1,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      22.4,
+      30.1,
+      30.8
+     ]
+    },
+    "spleen": {
+     "labels": [
+      4
+     ],
+     "volume_ml": 1.54,
+     "mesh_volume_before_thinning_ml": 1.48,
+     "mesh_volume_ml": 1.47,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      21.0,
+      14.0,
+      16.1
+     ]
+    },
+    "kidneys": {
+     "labels": [
+      5,
+      6
+     ],
+     "volume_ml": 17.31,
+     "mesh_volume_before_thinning_ml": 17.11,
+     "mesh_volume_ml": 17.07,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      60.2,
+      39.9,
+      24.5
+     ],
+     "renal_pelvis_ml": 1.65
+    },
+    "bladder": {
+     "labels": [
+      7
+     ],
+     "volume_ml": 7.94,
+     "mesh_volume_before_thinning_ml": 7.85,
+     "mesh_volume_ml": 7.83,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      22.4,
+      30.8,
+      25.2
+     ]
+    },
+    "thymus": {
+     "labels": [
+      8
+     ],
+     "volume_ml": 3.47,
+     "mesh_volume_before_thinning_ml": 3.39,
+     "mesh_volume_ml": 3.38,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      23.8,
+      21.0,
+      18.9
+     ]
+    },
+    "gallbladder": {
+     "labels": [
+      9
+     ],
+     "volume_ml": 1.16,
+     "mesh_volume_before_thinning_ml": 1.07,
+     "mesh_volume_ml": 1.06,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      30.1,
+      20.3,
+      21.0
+     ]
+    }
+   },
+   "trunk": {
+    "volume_ml": 583.1,
+    "height_between_cuts_mm": 132.3,
+    "width_max_mm": 88.2,
+    "depth_max_mm": 88.9,
+    "girth_at_stomach_mm": 277.6,
+    "width_depth_at_stomach_mm": [
+     87.5,
+     87.2
+    ],
+    "girth_at_liver_centre_mm": 278.3,
+    "girth_of_chest_at_lung_centre_mm": 266.3,
+    "who_abdominal_circumference_50th_mm": 260,
+    "who_estimated_weight_50th_g": 1523,
+    "cut_above_top_organ_mm": 4.9,
+    "cut_below_bladder_mm": 4.9,
+    "organs_share_of_trunk_volume": 0.302,
+    "cut_plane_behind_front_of_trunk_mm": 63.7,
+    "triangles_before_thinning": 121928
+   },
+   "brain": {
+    "volume_ml": 160.6,
+    "mesh_volume_ml": 160.1,
+    "regions_ml": {
+     "external CSF": 78.97,
+     "cortical grey matter": 42.7,
+     "fetal white matter": 93.4,
+     "lateral ventricles": 4.45,
+     "cavum": 0.72,
+     "brainstem": 3.73,
+     "cerebellum": 6.96,
+     "deep grey matter": 8.31,
+     "third and fourth ventricles": 0.31
+    },
+    "width_mm": 68.8,
+    "length_front_back_mm": 88.8,
+    "height_mm": 68.8,
+    "width_with_outer_fluid_mm": 76.0,
+    "length_with_outer_fluid_mm": 92.8,
+    "who_biparietal_diameter_50th_mm": 77,
+    "who_head_circumference_50th_mm": 281
+   }
+  },
+  "34": {
+   "organs": {
+    "lungs": {
+     "labels": [
+      1
+     ],
+     "volume_ml": 93.14,
+     "mesh_volume_before_thinning_ml": 92.73,
+     "mesh_volume_ml": 92.55,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      81.9,
+      61.6,
+      72.8
+     ]
+    },
+    "liver": {
+     "labels": [
+      2
+     ],
+     "volume_ml": 117.07,
+     "mesh_volume_before_thinning_ml": 116.78,
+     "mesh_volume_ml": 116.65,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      88.9,
+      51.1,
+      73.5
+     ]
+    },
+    "stomach": {
+     "labels": [
+      3
+     ],
+     "volume_ml": 9.51,
+     "mesh_volume_before_thinning_ml": 9.39,
+     "mesh_volume_ml": 9.36,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      26.6,
+      33.6,
+      35.7
+     ]
+    },
+    "spleen": {
+     "labels": [
+      4
+     ],
+     "volume_ml": 2.31,
+     "mesh_volume_before_thinning_ml": 2.24,
+     "mesh_volume_ml": 2.23,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      24.5,
+      15.4,
+      18.2
+     ]
+    },
+    "kidneys": {
+     "labels": [
+      5,
+      6
+     ],
+     "volume_ml": 26.23,
+     "mesh_volume_before_thinning_ml": 26.0,
+     "mesh_volume_ml": 25.94,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      71.4,
+      45.5,
+      27.3
+     ],
+     "renal_pelvis_ml": 2.47
+    },
+    "bladder": {
+     "labels": [
+      7
+     ],
+     "volume_ml": 12.02,
+     "mesh_volume_before_thinning_ml": 11.92,
+     "mesh_volume_ml": 11.88,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      25.9,
+      35.0,
+      28.0
+     ]
+    },
+    "thymus": {
+     "labels": [
+      8
+     ],
+     "volume_ml": 5.22,
+     "mesh_volume_before_thinning_ml": 5.13,
+     "mesh_volume_ml": 5.11,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      28.7,
+      23.1,
+      22.4
+     ]
+    },
+    "gallbladder": {
+     "labels": [
+      9
+     ],
+     "volume_ml": 1.76,
+     "mesh_volume_before_thinning_ml": 1.66,
+     "mesh_volume_ml": 1.63,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      36.4,
+      22.4,
+      25.2
+     ]
+    }
+   },
+   "trunk": {
+    "volume_ml": 891.2,
+    "height_between_cuts_mm": 147.7,
+    "width_max_mm": 105.7,
+    "depth_max_mm": 102.2,
+    "girth_at_stomach_mm": 324.4,
+    "width_depth_at_stomach_mm": [
+     103.8,
+     99.7
+    ],
+    "girth_at_liver_centre_mm": 325.5,
+    "girth_of_chest_at_lung_centre_mm": 309.7,
+    "who_abdominal_circumference_50th_mm": 298,
+    "who_estimated_weight_50th_g": 2312,
+    "cut_above_top_organ_mm": 5.6,
+    "cut_below_bladder_mm": 5.6,
+    "organs_share_of_trunk_volume": 0.3,
+    "cut_plane_behind_front_of_trunk_mm": 73.5,
+    "triangles_before_thinning": 162672
+   }
+  },
+  "38": {
+   "organs": {
+    "lungs": {
+     "labels": [
+      1
+     ],
+     "volume_ml": 114.35,
+     "mesh_volume_before_thinning_ml": 113.9,
+     "mesh_volume_ml": 113.61,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      87.5,
+      65.8,
+      79.1
+     ]
+    },
+    "liver": {
+     "labels": [
+      2
+     ],
+     "volume_ml": 143.74,
+     "mesh_volume_before_thinning_ml": 143.43,
+     "mesh_volume_ml": 143.25,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      95.2,
+      53.9,
+      79.1
+     ]
+    },
+    "stomach": {
+     "labels": [
+      3
+     ],
+     "volume_ml": 11.67,
+     "mesh_volume_before_thinning_ml": 11.54,
+     "mesh_volume_ml": 11.5,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      28.7,
+      35.7,
+      38.5
+     ]
+    },
+    "spleen": {
+     "labels": [
+      4
+     ],
+     "volume_ml": 2.83,
+     "mesh_volume_before_thinning_ml": 2.75,
+     "mesh_volume_ml": 2.74,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      26.6,
+      16.1,
+      20.3
+     ]
+    },
+    "kidneys": {
+     "labels": [
+      5,
+      6
+     ],
+     "volume_ml": 32.22,
+     "mesh_volume_before_thinning_ml": 31.97,
+     "mesh_volume_ml": 31.9,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      76.3,
+      46.9,
+      30.1
+     ],
+     "renal_pelvis_ml": 3.08
+    },
+    "bladder": {
+     "labels": [
+      7
+     ],
+     "volume_ml": 14.76,
+     "mesh_volume_before_thinning_ml": 14.65,
+     "mesh_volume_ml": 14.6,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      27.3,
+      36.4,
+      30.1
+     ]
+    },
+    "thymus": {
+     "labels": [
+      8
+     ],
+     "volume_ml": 6.44,
+     "mesh_volume_before_thinning_ml": 6.34,
+     "mesh_volume_ml": 6.32,
+     "pieces": 1,
+     "extent_mm_left_right_up_down_front_back": [
+      30.8,
+      25.2,
+      23.1
+     ]
+    },
+    "gallbladder": {
+     "labels": [
+      9
+     ],
+     "volume_ml": 2.18,
+     "mesh_volume_before_thinning_ml": 2.07,
+     "mesh_volume_ml": 2.04,
+     "pieces": 2,
+     "extent_mm_left_right_up_down_front_back": [
+      39.2,
+      23.8,
+      26.6
+     ]
+    }
+   },
+   "trunk": {
+    "volume_ml": 1093.2,
+    "height_between_cuts_mm": 156.1,
+    "width_max_mm": 114.1,
+    "depth_max_mm": 111.3,
+    "girth_at_stomach_mm": 349.5,
+    "width_depth_at_stomach_mm": [
+     112.2,
+     107.7
+    ],
+    "girth_at_liver_centre_mm": 350.8,
+    "girth_of_chest_at_lung_centre_mm": 333.0,
+    "who_abdominal_circumference_50th_mm": 338,
+    "who_estimated_weight_50th_g": 3186,
+    "cut_above_top_organ_mm": 5.6,
+    "cut_below_bladder_mm": 5.6,
+    "organs_share_of_trunk_volume": 0.3,
+    "cut_plane_behind_front_of_trunk_mm": 81.2,
+    "triangles_before_thinning": 179440
+   }
+  }
+ },
+ "head": {
+  "source": "craniofacial atlas, 12 fetuses of 29 to 31 weeks, 1.5 T",
+  "voxel_mm": 0.5,
+  "mask_volume_ml": 577.6,
+  "pieces": 1,
+  "mesh_volume_ml": 577.0,
+  "extent_mm_left_right_up_down_front_back": [
+   85.5,
+   115.0,
+   116.0
+  ],
+  "largest_horizontal_girth_mm": 315.9,
+  "girth_slice_above_bottom_mm": 65.0,
+  "width_length_at_that_level_mm": [
+   85.5,
+   114.0
+  ],
+  "who_head_circumference_50th_at_30_weeks_mm": 281,
+  "who_biparietal_diameter_50th_at_30_weeks_mm": 77,
+  "mask_touches_faces_of_volume_Rlo_Rhi_Alo_Ahi_Slo_Shi": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "triangles_before_thinning": 417988
+ },
+ "layout": {
+  "slots": {
+   "22": {
+    "x": -234.1918733716011,
+    "trunk_height": 86.09999853372574,
+    "trunk_width": 55.999999046325684,
+    "trunk_depth": 54.59999907016754,
+    "brain_gap": 10.331999824047088,
+    "top": -25.34587731480599,
+    "baseline_y": -173.73593689084055
+   },
+   "26": {
+    "x": -146.74187448620796,
+    "trunk_height": 111.2999981045723,
+    "trunk_width": 74.8999987244606,
+    "trunk_depth": 71.39999878406525,
+    "brain_gap": 13.355999772548675,
+    "top": 11.665845745801903,
+    "baseline_y": -173.73593689084055
+   },
+   "30": {
+    "x": -43.191875874996185,
+    "trunk_height": 132.29999774694443,
+    "trunk_width": 88.19999849796295,
+    "trunk_depth": 88.89999848604202,
+    "brain_gap": 15.87599972963333,
+    "top": 173.85162092328073,
+    "baseline_y": -173.73593689084055
+   },
+   "34": {
+    "x": 75.75812247395515,
+    "trunk_height": 147.699997484684,
+    "trunk_width": 105.69999819993973,
+    "trunk_depth": 102.19999825954437,
+    "top": -26.035939406156558,
+    "baseline_y": -173.73593689084055
+   },
+   "38": {
+    "x": 207.6581206023693,
+    "trunk_height": 156.09999734163284,
+    "trunk_width": 114.09999805688858,
+    "trunk_depth": 111.2999981045723,
+    "top": -17.635939549207706,
+    "baseline_y": -173.73593689084055
+   }
+  },
+  "gap_between_fetuses_mm": 22.0,
+  "gap_above_trunk_as_share_of_trunk_height": 0.12,
+  "extent_mm": [
+   519.6,
+   347.7,
+   115.9
+  ]
+ },
+ "nodes": {
+  "lungs_22": {
+   "triangles": 3000,
+   "vertices": 1502,
+   "volume_ml": 15.59,
+   "box_min": [
+    -256.1,
+    -127.4,
+    -19.2
+   ],
+   "box_max": [
+    -213.6,
+    -91.7,
+    20.0
+   ]
+  },
+  "liver_22": {
+   "triangles": 3000,
+   "vertices": 1502,
+   "volume_ml": 19.69,
+   "box_min": [
+    -258.8,
+    -147.1,
+    -15.7
+   ],
+   "box_max": [
+    -211.4,
+    -118.1,
+    24.1
+   ]
+  },
+  "stomach_22": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 1.56,
+   "box_min": [
+    -229.6,
+    -140.3,
+    -9.4
+   ],
+   "box_max": [
+    -215.0,
+    -120.8,
+    9.5
+   ]
+  },
+  "spleen_22": {
+   "triangles": 600,
+   "vertices": 302,
+   "volume_ml": 0.35,
+   "box_min": [
+    -227.7,
+    -129.8,
+    -15.8
+   ],
+   "box_max": [
+    -214.9,
+    -121.1,
+    -6.8
+   ]
+  },
+  "kidneys_22": {
+   "triangles": 2000,
+   "vertices": 1004,
+   "volume_ml": 4.33,
+   "box_min": [
+    -252.8,
+    -154.4,
+    -20.0
+   ],
+   "box_max": [
+    -215.0,
+    -129.2,
+    -4.7
+   ]
+  },
+  "bladder_22": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 1.98,
+   "box_min": [
+    -240.8,
+    -170.5,
+    -3.2
+   ],
+   "box_max": [
+    -226.8,
+    -150.3,
+    12.1
+   ]
+  },
+  "thymus_22": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 0.85,
+   "box_min": [
+    -241.5,
+    -108.9,
+    6.8
+   ],
+   "box_max": [
+    -226.4,
+    -95.7,
+    17.8
+   ]
+  },
+  "gallbladder_22": {
+   "triangles": 400,
+   "vertices": 202,
+   "volume_ml": 0.25,
+   "box_min": [
+    -247.0,
+    -146.0,
+    -1.0
+   ],
+   "box_max": [
+    -233.1,
+    -134.1,
+    11.3
+   ]
+  },
+  "trunk_22": {
+   "triangles": 9000,
+   "vertices": 4502,
+   "volume_ml": 24.9,
+   "box_min": [
+    -259.5,
+    -170.6,
+    -27.6
+   ],
+   "box_max": [
+    -208.3,
+    -88.2,
+    -12.2
+   ]
+  },
+  "brain_22": {
+   "triangles": 8000,
+   "vertices": 4002,
+   "volume_ml": 59.2,
+   "box_min": [
+    -259.8,
+    -77.3,
+    -31.2
+   ],
+   "box_max": [
+    -208.6,
+    -25.3,
+    31.2
+   ]
+  },
+  "lungs_26": {
+   "triangles": 3000,
+   "vertices": 1502,
+   "volume_ml": 34.77,
+   "box_min": [
+    -176.0,
+    -113.5,
+    -25.5
+   ],
+   "box_max": [
+    -118.7,
+    -67.2,
+    24.2
+   ]
+  },
+  "liver_26": {
+   "triangles": 3000,
+   "vertices": 1502,
+   "volume_ml": 43.94,
+   "box_min": [
+    -179.5,
+    -139.5,
+    -20.7
+   ],
+   "box_max": [
+    -115.9,
+    -101.3,
+    30.7
+   ]
+  },
+  "stomach_26": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 3.53,
+   "box_min": [
+    -139.7,
+    -130.5,
+    -12.9
+   ],
+   "box_max": [
+    -120.8,
+    -104.9,
+    12.3
+   ]
+  },
+  "spleen_26": {
+   "triangles": 600,
+   "vertices": 302,
+   "volume_ml": 0.8,
+   "box_min": [
+    -138.1,
+    -116.8,
+    -21.4
+   ],
+   "box_max": [
+    -120.3,
+    -105.5,
+    -9.4
+   ]
+  },
+  "kidneys_26": {
+   "triangles": 2000,
+   "vertices": 1004,
+   "volume_ml": 9.67,
+   "box_min": [
+    -171.2,
+    -148.8,
+    -25.6
+   ],
+   "box_max": [
+    -120.2,
+    -115.4,
+    -6.0
+   ]
+  },
+  "bladder_26": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 4.46,
+   "box_min": [
+    -155.1,
+    -169.9,
+    -3.2
+   ],
+   "box_max": [
+    -136.3,
+    -143.3,
+    15.8
+   ]
+  },
+  "thymus_26": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 1.9,
+   "box_min": [
+    -156.5,
+    -90.1,
+    6.6
+   ],
+   "box_max": [
+    -136.1,
+    -72.6,
+    21.4
+   ]
+  },
+  "gallbladder_26": {
+   "triangles": 400,
+   "vertices": 202,
+   "volume_ml": 0.61,
+   "box_min": [
+    -164.1,
+    -138.3,
+    -1.9
+   ],
+   "box_max": [
+    -144.8,
+    -122.1,
+    14.5
+   ]
+  },
+  "trunk_26": {
+   "triangles": 9000,
+   "vertices": 4500,
+   "volume_ml": 64.82,
+   "box_min": [
+    -180.4,
+    -173.8,
+    -36.0
+   ],
+   "box_max": [
+    -111.2,
+    -63.0,
+    -15.7
+   ]
+  },
+  "brain_26": {
+   "triangles": 8000,
+   "vertices": 4002,
+   "volume_ml": 101.06,
+   "box_min": [
+    -176.4,
+    -49.1,
+    -37.6
+   ],
+   "box_max": [
+    -117.1,
+    11.7,
+    37.6
+   ]
+  },
+  "lungs_30": {
+   "triangles": 3000,
+   "vertices": 1502,
+   "volume_ml": 61.03,
+   "box_min": [
+    -77.8,
+    -102.6,
+    -29.9
+   ],
+   "box_max": [
+    -10.6,
+    -47.0,
+    33.6
+   ]
+  },
+  "liver_30": {
+   "triangles": 3000,
+   "vertices": 1502,
+   "volume_ml": 76.89,
+   "box_min": [
+    -82.0,
+    -133.4,
+    -24.5
+   ],
+   "box_max": [
+    -7.8,
+    -88.0,
+    39.4
+   ]
+  },
+  "stomach_30": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 6.1,
+   "box_min": [
+    -35.8,
+    -122.3,
+    -14.7
+   ],
+   "box_max": [
+    -13.4,
+    -92.2,
+    15.8
+   ]
+  },
+  "spleen_30": {
+   "triangles": 600,
+   "vertices": 302,
+   "volume_ml": 1.47,
+   "box_min": [
+    -33.6,
+    -106.4,
+    -25.2
+   ],
+   "box_max": [
+    -12.8,
+    -92.8,
+    -9.3
+   ]
+  },
+  "kidneys_30": {
+   "triangles": 2000,
+   "vertices": 1004,
+   "volume_ml": 17.07,
+   "box_min": [
+    -73.0,
+    -143.9,
+    -32.1
+   ],
+   "box_max": [
+    -12.7,
+    -104.6,
+    -7.8
+   ]
+  },
+  "bladder_30": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 7.83,
+   "box_min": [
+    -54.0,
+    -169.2,
+    -6.2
+   ],
+   "box_max": [
+    -31.6,
+    -138.4,
+    18.7
+   ]
+  },
+  "thymus_30": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 3.38,
+   "box_min": [
+    -54.8,
+    -74.7,
+    12.8
+   ],
+   "box_max": [
+    -31.0,
+    -53.7,
+    30.8
+   ]
+  },
+  "gallbladder_30": {
+   "triangles": 400,
+   "vertices": 204,
+   "volume_ml": 1.06,
+   "box_min": [
+    -63.8,
+    -132.1,
+    -1.6
+   ],
+   "box_max": [
+    -33.8,
+    -112.6,
+    18.7
+   ]
+  },
+  "trunk_30": {
+   "triangles": 9000,
+   "vertices": 4502,
+   "volume_ml": 106.04,
+   "box_min": [
+    -82.8,
+    -173.8,
+    -44.8
+   ],
+   "box_max": [
+    -2.2,
+    -42.6,
+    -19.6
+   ]
+  },
+  "brain_30": {
+   "triangles": 8000,
+   "vertices": 4002,
+   "volume_ml": 160.09,
+   "box_min": [
+    -77.6,
+    -25.6,
+    -44.3
+   ],
+   "box_max": [
+    -8.8,
+    43.0,
+    44.3
+   ]
+  },
+  "head_30": {
+   "triangles": 16000,
+   "vertices": 8002,
+   "volume_ml": 577.0,
+   "box_min": [
+    -85.9,
+    58.9,
+    -57.9
+   ],
+   "box_max": [
+    -0.4,
+    173.9,
+    57.9
+   ]
+  },
+  "lungs_34": {
+   "triangles": 3000,
+   "vertices": 1502,
+   "volume_ml": 92.55,
+   "box_min": [
+    34.4,
+    -93.3,
+    -35.6
+   ],
+   "box_max": [
+    115.1,
+    -31.8,
+    37.4
+   ]
+  },
+  "liver_34": {
+   "triangles": 3000,
+   "vertices": 1502,
+   "volume_ml": 116.65,
+   "box_min": [
+    29.5,
+    -128.3,
+    -28.4
+   ],
+   "box_max": [
+    118.5,
+    -77.5,
+    45.0
+   ]
+  },
+  "stomach_34": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 9.36,
+   "box_min": [
+    84.9,
+    -116.0,
+    -17.1
+   ],
+   "box_max": [
+    111.4,
+    -82.4,
+    18.4
+   ]
+  },
+  "spleen_34": {
+   "triangles": 600,
+   "vertices": 302,
+   "volume_ml": 2.23,
+   "box_min": [
+    87.8,
+    -97.6,
+    -29.0
+   ],
+   "box_max": [
+    112.2,
+    -82.4,
+    -11.1
+   ]
+  },
+  "kidneys_34": {
+   "triangles": 2000,
+   "vertices": 1004,
+   "volume_ml": 25.94,
+   "box_min": [
+    40.0,
+    -139.7,
+    -36.1
+   ],
+   "box_max": [
+    111.4,
+    -95.0,
+    -8.7
+   ]
+  },
+  "bladder_34": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 11.88,
+   "box_min": [
+    62.5,
+    -168.4,
+    -5.9
+   ],
+   "box_max": [
+    88.4,
+    -133.5,
+    22.0
+   ]
+  },
+  "thymus_34": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 5.11,
+   "box_min": [
+    63.8,
+    -62.8,
+    12.8
+   ],
+   "box_max": [
+    92.4,
+    -39.7,
+    33.8
+   ]
+  },
+  "gallbladder_34": {
+   "triangles": 400,
+   "vertices": 204,
+   "volume_ml": 1.63,
+   "box_min": [
+    51.0,
+    -126.5,
+    -2.3
+   ],
+   "box_max": [
+    86.9,
+    -104.6,
+    21.9
+   ]
+  },
+  "trunk_34": {
+   "triangles": 9000,
+   "vertices": 4502,
+   "volume_ml": 161.93,
+   "box_min": [
+    27.6,
+    -173.8,
+    -51.2
+   ],
+   "box_max": [
+    124.2,
+    -26.6,
+    -22.7
+   ]
+  },
+  "lungs_38": {
+   "triangles": 3000,
+   "vertices": 1500,
+   "volume_ml": 113.61,
+   "box_min": [
+    164.1,
+    -89.3,
+    -38.7
+   ],
+   "box_max": [
+    250.2,
+    -23.8,
+    40.6
+   ]
+  },
+  "liver_38": {
+   "triangles": 3000,
+   "vertices": 1502,
+   "volume_ml": 143.25,
+   "box_min": [
+    158.0,
+    -126.5,
+    -31.4
+   ],
+   "box_max": [
+    253.1,
+    -72.6,
+    47.6
+   ]
+  },
+  "stomach_38": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 11.5,
+   "box_min": [
+    217.5,
+    -113.2,
+    -19.1
+   ],
+   "box_max": [
+    246.1,
+    -77.5,
+    18.7
+   ]
+  },
+  "spleen_38": {
+   "triangles": 600,
+   "vertices": 302,
+   "volume_ml": 2.74,
+   "box_min": [
+    221.1,
+    -93.5,
+    -32.0
+   ],
+   "box_max": [
+    247.5,
+    -77.5,
+    -12.1
+   ]
+  },
+  "kidneys_38": {
+   "triangles": 2000,
+   "vertices": 1004,
+   "volume_ml": 31.9,
+   "box_min": [
+    170.6,
+    -137.7,
+    -40.6
+   ],
+   "box_max": [
+    246.8,
+    -90.9,
+    -10.7
+   ]
+  },
+  "bladder_38": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 14.6,
+   "box_min": [
+    193.7,
+    -168.5,
+    -8.4
+   ],
+   "box_max": [
+    221.0,
+    -132.1,
+    21.7
+   ]
+  },
+  "thymus_38": {
+   "triangles": 800,
+   "vertices": 402,
+   "volume_ml": 6.32,
+   "box_min": [
+    193.7,
+    -57.2,
+    14.9
+   ],
+   "box_max": [
+    223.8,
+    -32.1,
+    37.1
+   ]
+  },
+  "gallbladder_38": {
+   "triangles": 400,
+   "vertices": 204,
+   "volume_ml": 2.04,
+   "box_min": [
+    180.5,
+    -124.4,
+    -3.7
+   ],
+   "box_max": [
+    219.5,
+    -101.4,
+    22.3
+   ]
+  },
+  "trunk_38": {
+   "triangles": 9000,
+   "vertices": 4504,
+   "volume_ml": 189.69,
+   "box_min": [
+    157.9,
+    -173.9,
+    -56.0
+   ],
+   "box_max": [
+    259.8,
+    -18.4,
+    -25.9
+   ]
+  }
+ },
+ "triangles_total": 142000,
+ "growth_in_the_atlas": {
+  "22": {
+   "linear_factor_from_22_weeks": {
+    "lungs": 1.0,
+    "liver": 1.0,
+    "stomach": 1.0,
+    "spleen": 1.0,
+    "kidneys": 1.0,
+    "bladder": 1.0,
+    "thymus": 1.0,
+    "gallbladder": 1.0
+   },
+   "lung_to_liver_volume": 0.798,
+   "trunk_girth_factor": 1.0
+  },
+  "26": {
+   "linear_factor_from_22_weeks": {
+    "lungs": 1.304,
+    "liver": 1.305,
+    "stomach": 1.309,
+    "spleen": 1.302,
+    "kidneys": 1.302,
+    "bladder": 1.303,
+    "thymus": 1.298,
+    "gallbladder": 1.32
+   },
+   "lung_to_liver_volume": 0.795,
+   "trunk_girth_factor": 1.316
+  },
+  "30": {
+   "linear_factor_from_22_weeks": {
+    "lungs": 1.571,
+    "liver": 1.572,
+    "stomach": 1.566,
+    "spleen": 1.581,
+    "kidneys": 1.572,
+    "bladder": 1.57,
+    "thymus": 1.568,
+    "gallbladder": 1.57
+   },
+   "lung_to_liver_volume": 0.796,
+   "trunk_girth_factor": 1.594
+  },
+  "34": {
+   "linear_factor_from_22_weeks": {
+    "lungs": 1.804,
+    "liver": 1.806,
+    "stomach": 1.804,
+    "spleen": 1.809,
+    "kidneys": 1.805,
+    "bladder": 1.803,
+    "thymus": 1.797,
+    "gallbladder": 1.804
+   },
+   "lung_to_liver_volume": 0.796,
+   "trunk_girth_factor": 1.862
+  },
+  "38": {
+   "linear_factor_from_22_weeks": {
+    "lungs": 1.932,
+    "liver": 1.934,
+    "stomach": 1.931,
+    "spleen": 1.936,
+    "kidneys": 1.933,
+    "bladder": 1.931,
+    "thymus": 1.927,
+    "gallbladder": 1.937
+   },
+   "lung_to_liver_volume": 0.796,
+   "trunk_girth_factor": 2.006
+  }
+ },
+ "published_mean_volumes_ml_same_repository": {
+  "source": "centiles/body-organ-MRI-centiles-055t.xlsx and fetal-brain-MRI-tissue-centiles-055t.xlsx, sheet \"formulas\", columns \": mean\"; volumes measured by a network on 125 (body) and 115 (brain) individual fetuses",
+  "body": {
+   "22": {
+    "Lungs (1)": 17.45,
+    "Liver (2)": 24.95,
+    "Stomach (3)": 2.02,
+    "Spleen (4)": 0.4,
+    "Renal pelvis (5)": 0.31,
+    "Renal parenchyma (6)": 3.94,
+    "Bladded (7)": 1.02,
+    "Thymus (8)": 1.46,
+    "Gallbladder (9)": 0.3
+   },
+   "26": {
+    "Lungs (1)": 30.93,
+    "Liver (2)": 43.57,
+    "Stomach (3)": 3.25,
+    "Spleen (4)": 0.79,
+    "Renal pelvis (5)": 0.54,
+    "Renal parenchyma (6)": 7.2,
+    "Bladded (7)": 2.66,
+    "Thymus (8)": 2.98,
+    "Gallbladder (9)": 0.37
+   },
+   "30": {
+    "Lungs (1)": 50.49,
+    "Liver (2)": 70.22,
+    "Stomach (3)": 4.9,
+    "Spleen (4)": 1.42,
+    "Renal pelvis (5)": 0.86,
+    "Renal parenchyma (6)": 12.07,
+    "Bladded (7)": 6.05,
+    "Thymus (8)": 5.49,
+    "Gallbladder (9)": 0.44
+   },
+   "34": {
+    "Lungs (1)": 77.52,
+    "Liver (2)": 106.61,
+    "Stomach (3)": 7.01,
+    "Spleen (4)": 2.38,
+    "Renal pelvis (5)": 1.29,
+    "Renal parenchyma (6)": 18.97,
+    "Bladded (7)": 12.42,
+    "Thymus (8)": 9.37,
+    "Gallbladder (9)": 0.51
+   },
+   "38": {
+    "Lungs (1)": 113.47,
+    "Liver (2)": 154.5,
+    "Stomach (3)": 9.64,
+    "Spleen (4)": 3.76,
+    "Renal pelvis (5)": 1.85,
+    "Renal parenchyma (6)": 28.36,
+    "Bladded (7)": 23.52,
+    "Thymus (8)": 15.06,
+    "Gallbladder (9)": 0.59
+   }
+  },
+  "brain": {
+   "22": {
+    "External CSF (1+2)": 32.26,
+    "Cortical GM (3+4)": 12.0,
+    "Fetal WM (5+6)": 27.1,
+    "Lateral ventricles (7+8)": 2.95,
+    "Cavum (9)": 0.27,
+    "Brainstem (10)": 1.6,
+    "Cerebellum (11+12+13)": 1.49,
+    "Deep GM (14+15+16+17)": 2.63,
+    "3rd  & 4th ventricles (18+19)": 0.09
+   },
+   "26": {
+    "External CSF (1+2)": 63.23,
+    "Cortical GM (3+4)": 27.23,
+    "Fetal WM (5+6)": 54.45,
+    "Lateral ventricles (7+8)": 3.78,
+    "Cavum (9)": 0.53,
+    "Brainstem (10)": 2.65,
+    "Cerebellum (11+12+13)": 3.68,
+    "Deep GM (14+15+16+17)": 4.87,
+    "3rd  & 4th ventricles (18+19)": 0.18
+   },
+   "30": {
+    "External CSF (1+2)": 86.65,
+    "Cortical GM (3+4)": 48.35,
+    "Fetal WM (5+6)": 88.33,
+    "Lateral ventricles (7+8)": 4.77,
+    "Cavum (9)": 0.68,
+    "Brainstem (10)": 3.86,
+    "Cerebellum (11+12+13)": 7.22,
+    "Deep GM (14+15+16+17)": 7.73,
+    "3rd  & 4th ventricles (18+19)": 0.29
+   },
+   "34": {
+    "External CSF (1+2)": 102.52,
+    "Cortical GM (3+4)": 75.36,
+    "Fetal WM (5+6)": 128.73,
+    "Lateral ventricles (7+8)": 5.93,
+    "Cavum (9)": 0.7,
+    "Brainstem (10)": 5.23,
+    "Cerebellum (11+12+13)": 12.11,
+    "Deep GM (14+15+16+17)": 11.19,
+    "3rd  & 4th ventricles (18+19)": 0.41
+   },
+   "38": {
+    "External CSF (1+2)": 110.85,
+    "Cortical GM (3+4)": 108.26,
+    "Fetal WM (5+6)": 175.66,
+    "Lateral ventricles (7+8)": 7.26,
+    "Cavum (9)": 0.6,
+    "Brainstem (10)": 6.75,
+    "Cerebellum (11+12+13)": 18.36,
+    "Deep GM (14+15+16+17)": 15.26,
+    "3rd  & 4th ventricles (18+19)": 0.55
+   }
+  }
+ },
+ "who_charts_50th_centile": {
+  "source": "Kiserud T et al. 2017, PLoS Med 14(1):e1002220, https://doi.org/10.1371/journal.pmed.1002220 (CC BY 4.0); abdominal and head circumference, outer-inner biparietal diameter in mm, estimated fetal weight in g",
+  "values": {
+   "22": {
+    "ac": 173,
+    "hc": 198,
+    "bpd": 53,
+    "efw": 476
+   },
+   "26": {
+    "ac": 219,
+    "hc": 244,
+    "bpd": 66,
+    "efw": 902
+   },
+   "30": {
+    "ac": 260,
+    "hc": 281,
+    "bpd": 77,
+    "efw": 1523
+   },
+   "34": {
+    "ac": 298,
+    "hc": 309,
+    "bpd": 85,
+    "efw": 2312
+   },
+   "38": {
+    "ac": 338,
+    "hc": 332,
+    "bpd": 92,
+    "efw": 3186
+   }
+  }
+ },
+ "peak_memory_mb": 984
+}

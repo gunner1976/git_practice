@@ -24,7 +24,7 @@ anatomy/
                        mitosis/ a living cell dividing, touch/ nerve endings of touch, cochlea/ a whole mouse cochlea,
                        liver/ a block of liver cells, glomerulus/ a piece of a glomerulus,
                        whitecells/ three white cells, marrow/ the vessels of bone marrow,
-                       testis/ seminiferous tubules)
+                       testis/ seminiferous tubules, fetus/ fetal trunk, brain and head)
   web/                 Vite + TypeScript + three.js app
     src/main.ts        scene, lights, post chain, UI, selection, peel, section planes
     src/materials.ts   per-tissue MeshPhysicalMaterial (+ AO from COLOR_0, wrap SSS, clipping)
@@ -126,10 +126,10 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Eighty-seven scenes, from tissue at the scale of cells down to single molecules
+- **Under the microscope.** Eighty-eight scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of three kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
-  shapes to published sizes. Thirty-nine are made from **real data**: atomic structures from the Protein Data Bank,
+  shapes to published sizes. Forty are made from **real data**: atomic structures from the Protein Data Bank,
   tracings of real neurons, an electron-microscope volume of a human cell, surfaces of real embryos, a lymph node
   from cleared-tissue microscopy (see Scenes on real data, below). One scene, the human kinome, is made of **predictions**: shapes computed by AlphaFold from protein sequences, not measured, asked for by name by the owner; it is labelled as predicted in its title, on every part and in its notes, and stands beside one measured structure for comparison. Where a part had to be drawn too large to be seen
   (the ions at the membrane, the cilia of the airway, the branches of a traced neuron) its page and the scene's
@@ -217,6 +217,7 @@ and what in the scene is ours (a thickening, a marker, a coloured patch).
 | real retinal neurons | seven traced cells set in their layers: a horizontal cell, two midget bipolar cells and a midget ganglion cell of one block of macaque retina (electron microscopy), a human amacrine cell and two human ganglion cells (NeuroMorpho.Org, CC BY 4.0) | `pipeline/scans/neuromorpho/retina/` |
 | bone marrow, a real block | the wide and narrow vessels of a block of human iliac crest marrow from the authors' 3D model of stained serial sections, with fat cells and bone outlined from the same sections (Steiniger et al. 2016, Zenodo, CC BY 4.0) | `pipeline/scans/marrow/` |
 | testis, a real block of tubules | the coiled seminiferous tubules of a 1.3 mm block of human testis from synchrotron tomography at 2 µm, three of them followed along their length (Human Organ Atlas, CC BY 4.0) | `pipeline/scans/testis/` |
+| the fetus, 20 to 36 weeks | the trunk at five ages opened on its organs, the brain at three ages and one head with its face, from averaged in-utero MRI atlases (King's College London, GIN, CC0); no limbs: no open whole-body data exists | `pipeline/scans/fetus/` |
 | lymph node | the lymph node of the HuBMAP Human Reference Atlas (CC BY 4.0), built by the atlas from microscopy of a cleared mouse node | `pipeline/scans/hra/` |
 
 Where the real data lack something the exam asks about, the drawing is kept beside the real scene and each points
