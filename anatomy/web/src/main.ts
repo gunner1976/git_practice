@@ -622,6 +622,7 @@ async function openMicro(key: string, part?: string) {
   if (!s) return;
   try { await readyMicro(s); } catch { tell('That scene could not be loaded. Check the connection and try again.'); return; }
   const meshes = buildMicro(s);
+  quizPose = null;
   if (tab !== 'explore') setTab('explore');
   if (!microNow()) microFrom = focus && !focus.quiz ? { meshes: [...focus.meshes], title: focus.title } : null;
   select(null);
