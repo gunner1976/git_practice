@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (398 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (412 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (4 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (123)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (125)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -485,6 +485,27 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | arteriole and venule beside the bronchiole | `VESSEL: 90` | venule generally 8-100 um in diameter; arteriole lumen averaging 30 um or less (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 | the barrier between air and blood (not drawn: thinner than a line at this scale) | `BARRIER: 0.5` | air-blood tissue barrier harmonic mean thickness 0.62 +/- 0.04 um (arithmetic mean 2.2 um); respiratory membrane approximately 0.5 um thick (Hsia, Hyde and Weibel 2016, Compr Physiol (PMC5026132), Table 1; OpenStax Anatomy and Physiology 2e, section 22.1; https://pmc.ncbi.nlm.nih.gov/articles/PMC5026132/) | measured |
 
+## Lung: a real block of alveoli
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 1,000 times life size | `U: 0.001` |  | choice |
+| the block shown: its side (um), the size of a voxel (um), its volume (cubic mm); the side (mm) and the volume (cubic mm) of the larger cube round it in which the measurements were made | `BLOCK: [749.7, 2.45, 0.421, 1.254, 1.974] as number[]` | 306 voxels of 2.45 um, so 749.7 um; 0.421 cubic mm; 1.254 mm and 1.974 cubic mm (our measurement of the Human Organ Atlas data set "Zoom at 2.45um in the lower basal lobe of the left lung from the body donor LADAF-2020-27"; https://doi.org/10.15151/ESRF-DC-572194514) | measured |
+| the donor's age in years | `AGE: 94` | 94, female, donor LADAF-2020-27 (the record of the same data set; https://human-organ-atlas.esrf.fr) | measured |
+| share of the volume that is air space and that is tissue, in the larger cube; the air space's share of the block shown | `AIR: [0.872, 0.128, 0.847] as number[]` | 87.2% and 12.8%; 84.7% (our measurement of the same data set) | measured |
+| surface of the walls: for each cubic mm (square mm); in the whole block shown (square mm); the six faces of that block, for comparison (square mm) | `SURFACE: [17.0, 7.25, 3.37] as number[]` | 17.0; 7.25; 3.37 (our measurement of the same data set, at full detail, the faces of the cube left out) | measured |
+| thickness of the walls (um): the median; the values that 5% and 95% of the wall lie under; twice the tissue volume over the surface, with the vessel's tissue counted in | `WALL: [12.6, 5.7, 19.0, 15.0] as number[]` | 12.6; 5.7 and 19.0; 15.0 (our measurement of the same data set: twice the distance from the middle of the wall to the air, the vessel left out) | measured |
+| the thinnest wall the scan can show (um): about two voxels; a thinner wall falls below the threshold. Our estimate, not a measurement | `LIMIT: 5` |  | choice |
+| compartments of the air space in the larger cube: their number; for each cubic mm; their number with a finer and a coarser setting of the rule; across, as the widest ball that fits (um): the median and the quartiles | `SPACES: [77, 39, 122, 58, 197, 132, 290] as number[]` | 77; 39; 122 and 58; 197, 132 and 290 (our measurement of the same data set) | measured |
+| mouths between compartments in the larger cube: their number; across, as the circle of equal area (um): the median and the quartiles | `MOUTHS: [74, 100, 62, 202] as number[]` | 74; 100, 62 and 202 (our measurement of the same data set; areas counted in faces of 4.9 um, so approximate) | measured |
+| the mean straight path through air from wall to wall (um): four times the air volume over the surface | `CHORD: 205` | 205 (our measurement of the same data set) | measured |
+| the duct: long (um); the widest ball that fits (um); its usual cross-section, as the circle of equal area (um); its volume (cubic mm); with the finer setting of the rule, its chambers: their number, the narrowest and the widest (um), and the openings between them, the narrowest and the widest (um) | `DUCT: [875, 316, 398, 0.108, 4, 248, 316, 312, 388] as number[]` | 875; 316; 398; 0.108; 4 chambers of 248 to 316; openings of 312 to 388 (our measurement of the same data set) | measured |
+| the mouths through which the duct runs on into two further compartments, across (um) | `NEXT: [316, 268] as number[]` | 316 and 268 (our measurement of the same data set) | measured |
+| compartments that open into the duct by a narrow mouth: their number; their mouths, the narrowest and the widest (um); the compartments across, the narrowest and the widest (um); of the two that are shown, the mouths (um) and the widths (um) | `SIDE: [4, 49, 88, 249, 417, 88, 68, 249, 311] as number[]` | 4; 49 to 88; 249 to 417; 88 and 68; 249 and 311 (our measurement of the same data set) | measured |
+| the vessel: across (um), the median along its length, the values a tenth and nine tenths of its length lie under, and its widest place; from end to end inside the block (um); its share of the tissue of the block | `VESSEL: [83, 54, 120, 140, 950, 0.28] as number[]` | 83; 54 and 120; 140; 950; 28% (our measurement of the same data set: tissue at least 50 um thick in one connected piece) | measured |
+| share of the cut plane that passes through tissue | `CUT: 0.11` | 11% (our measurement of the same data set) | measured |
+| figures the scan cannot give, as the drawn scene "Alveoli" states them, with its sources: alveoli in the two lungs (millions); their surface (square metres); an alveolus across (um); the barrier between air and blood (um); a capillary across (um); the anatomical dead space (mL). Not | `TEXT: [480, 70, 200, 0.5, 8, 150] as number[]` | here | measured |
+
 ## Blood
 
 | Size | In the model | Published | Status |
@@ -530,11 +551,11 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the aorta, across (mm): ascending part and arch; its narrowest place, the isthmus, and the length that is under 4 mm; descending part | `AORTA: [5.4, 3.0, 5, 5.8] as number[]` | 5.4 (4.9 to 6.1); 3.0 and 5 mm; 5.8 (5.6 to 6.0) (our measurement of the same atlas) | measured |
 | arterial duct (ductus arteriosus): across, and the length of its label (mm) | `DUCT: [3.8, 15.5]` | 3.8 mm (3.6 to 4.7); 15.5 mm (our measurement of the same atlas) | measured |
 | right and left pulmonary artery, across (mm) | `LUNG_ARTERIES: [2.6, 2.8]` | 2.6 and 2.8 mm (our measurement of the same atlas) | measured |
-| pulmonary veins: separate pieces labelled, and the blood in them (mL) | `LUNG_VEINS: [5, 0.13]` | 5 pieces, 0.13 mL (our measurement of the same atlas) | measured |
+| pulmonary veins: separate pieces labelled, and the blood in them (mL) | `LUNG_VEINS: [4, 0.13]` | 4 pieces, two on each side (82 to 217 voxels each), and a fifth piece that is one stray voxel; 0.13 mL (our measurement of the same atlas) | measured |
 | brachiocephalic, left common carotid and left subclavian artery, across (mm) | `ARCH_BRANCHES: [2.8, 2.2, 2.3] as number[]` | 2.8, 2.2 and 2.3 mm; at 3 to 5 voxels across these are good to about 0.6 mm (our measurement of the same atlas) | measured |
-| superior vena cava, across; inferior vena cava, across, at its widest, and the length labelled (mm) | `SVC: 5.0, IVC: [3.4, 5.3, 27] as number[]` | 5.0; 3.4, 5.3 and 27 (our measurement of the same atlas) | measured |
+| superior vena cava, across; inferior vena cava, across, at its widest, and the length labelled (mm) | `SVC: 5.0, IVC: [3.4, 5.3, 22] as number[]` | 5.0; 3.4, 5.3 and about 22 (our measurement of the same atlas) | measured |
 | left brachiocephalic (innominate) vein, arch of the azygos vein, and trachea, across (mm) | `OTHERS: [3.1, 2.3, 3.5] as number[]` | 3.1, 2.3 and 3.5 mm (our measurement of the same atlas) | measured |
-| length of descending aorta labelled (mm) | `DESCENDING: 39` | 39 mm (our measurement of the same atlas) | measured |
+| length of descending aorta labelled (mm) | `DESCENDING: 46` | 46 mm along the middle of the label (its height alone is 45.6 mm; the 39 mm of length_mm is the path through its skeleton, which stops short of both ends) (our measurement of the same atlas) | measured |
 
 ## Lymph node
 
