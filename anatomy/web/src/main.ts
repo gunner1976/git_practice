@@ -19,6 +19,7 @@ import type { Manifest } from './types';
 import { Rig, JOINTS } from './motion';
 import { ALIASES, FRONT, GHOST, LAYERS, ORGANS, STUDY, TOPICS, layerLabel, type QuizTopic, type StudySystem, type View } from './study';
 import { Quiz } from './quiz';
+import { MotionEngine, PlayerUi } from './player';
 import type { OrganEntry } from './types';
 
 const ASSETS = './assets/';
@@ -152,8 +153,8 @@ const smaa = new SMAAPass();
 const ghosts: THREE.Object3D[] = [], cards: THREE.Object3D[] = [];
 let shownCards: THREE.Object3D[] = [];
 const hideGhosts = {
-  begin() { for (const g of ghosts) g.visible = false; shownCards = cards.filter((c) => c.visible); for (const c of shownCards) c.visible = false; },
-  end() { for (const g of ghosts) g.visible = true; for (const c of shownCards) c.visible = true; },
+  begin() { for (const g of ghosts) g.visible = false; shownCards = cards.filter((c) => c.visible); for (const c of shownCards) c.visible = false; for (const b of motion.flows) b.visible = false; },
+  end() { for (const g of ghosts) g.visible = true; for (const c of shownCards) c.visible = true; for (const b of motion.flows) b.visible = true; },
 };
 function solidOnly(pass: { render: (...a: any[]) => void }) { const render = pass.render.bind(pass); pass.render = (...a: any[]) => { hideGhosts.begin(); try { render(...a); } finally { hideGhosts.end(); } }; }
 solidOnly(gtao); solidOnly(capPass); solidOnly(outline);   // (the outline: a see-through layer does not make what is inside it "hidden")
@@ -185,6 +186,25 @@ composer.addPass(outline);
 composer.addPass(bloom);
 composer.addPass(output);
 composer.addPass(smaa);
+
+// ---------------------------------------------------------------- motion: what moves in a microscopic scene (player.ts)
+/** set when something has been moved by the motion: the labels are brought after it on the next frame */
+let motionMoved = false;
+const motion: MotionEngine = new MotionEngine({
+  root: () => systems.get('micro')!.group,
+  show: (m, on) => { m.userData.away = !on; m.visible = on && (m.userData.vis0 ?? true); },
+  changed: () => { motionMoved = true; invalidate(2); },
+  look: (meshes, box) => { const v = microNow()?.view as View | undefined; if (box) frame(box.applyMatrix4(systems.get('micro')!.group.matrixWorld), v, 1.15); else if (meshes.length) frameMeshes(meshes, v, 1.25); },
+}, [{ material: (gtao as any).normalMaterial, normals: true }, { material: outline.depthMaterial, normals: false }, { material: outline.prepareMaskMaterial, normals: false }]);
+motion.bind(new PlayerUi($('player')));
+/** a moving scene stopped at one moment for a quiz question about its phases */
+let quizPose: { key: string; t: number } | null = null;
+/** The motion on screen is that of the scene on screen: taken up when a scene that moves is opened, let go when it is left. */
+function syncMotion() {
+  const s = quizPose ? MICRO.find((x) => x.key === quizPose!.key) : microNow(), want = s?.motion ? s : null;
+  if (want !== motion.scene) { if (want) motion.attach(want, meshesOf(byParent.get(microRef(want)) ?? []), !quizPose); else motion.detach(); }
+  if (want && quizPose && want === motion.scene) { motion.pause(); motion.set(quizPose.t); }
+}
 
 
 /** How much of the picture the controls cover on each side, in CSS pixels: the body is centred in what is left. */
@@ -273,10 +293,13 @@ function applyVisibility() {
       m.castShadow = op > 0.5 && !m.userData.cards;           // a see-through layer casts no shadow on what it surrounds
       // the eyes that come with the skin give way to the anatomical eyeballs when the nerves are shown
       if (m.userData.zid.startsWith('eye-surface') && eyeballsShown) m.visible = false;
+      m.userData.vis0 = m.visible;
+      if (m.userData.away) m.visible = false;                 // (a moment of a motion in which this part is not there)
     }
   }
   floor.visible = !(focus && microOf(focus.meshes.values().next().value));                           // cells are not standing on anything
   syncLayers();
+  syncMotion();
 }
 /** what a tap can land on: what is drawn solid (a see-through system is there for bearings, not for picking) */
 function tappable() {
@@ -334,7 +357,7 @@ function boxOf(meshes: Iterable<OrganMesh>) {
 let flight: { from: THREE.Vector3; to: THREE.Vector3; t0: THREE.Vector3; t1: THREE.Vector3; d0: number; d1: number; start: number; ms: number } | null = null;
 /** the last view the app chose, kept until she moves the camera herself: it is fitted again when the sheet opens or closes */
 let auto: { box: THREE.Box3; view: View; pad: number } | null = null;
-controls.addEventListener('start', () => { flight = null; auto = null; });
+controls.addEventListener('start', () => { flight = null; auto = null; motion.follow = false; });
 function flyTo(position: THREE.Vector3, target: THREE.Vector3, ms = 520) {
   const o0 = camera.position.clone().sub(controls.target), o1 = position.clone().sub(target);
   flight = { from: o0.clone().normalize(), to: o1.clone().normalize(), t0: controls.target.clone(), t1: target.clone(), d0: o0.length(), d1: o1.length(), start: performance.now(), ms };
@@ -429,11 +452,13 @@ const quiz = new Quiz($('quiz'), {
   onTap: (fn) => { tapAnswer = fn; },
   sex: () => sex,
   extra: () => microTopics,
+  pose: (key, t = 0) => { quizPose = key ? { key, t } : null; syncMotion(); },
   open: () => { if (tab === 'quiz') setSheet('open'); },
 });
 let tapAnswer: ((m: OrganMesh | null) => void) | null = null;
 function setTab(next: Tab, state?: SheetState) {
   if (tab === 'quiz' && next !== 'quiz') quiz.stop();
+  if (next !== 'explore') motion.pause();                 // (its player is on the Explore page)
   if (next !== tab && next === 'quiz') { select(null); if (focus) leaveFocus(); quiz.home(study ? topicsOf(study) : null); }
   if (next === 'dissect' || next === 'cut' || next === 'move') select(null);
   tab = next;
@@ -511,7 +536,8 @@ const microRef = (s: MicroScene) => `${s.title}.g`;
 const microFacts = new Map<string, string[]>(), microMade = new Set<string>();
 /** A scene's quiz: its parts by name, asked by pointing; by what they do as well, where a part says that without naming itself (filled in when the scene is built). */
 const microTopics: QuizTopic[] = MICRO.map((s) => ({ key: `micro-${s.key}`, label: s.title, group: 'Under the microscope', scene: [`µ:${s.key}`], view: s.view as View,
-  items: s.names.map((name) => ({ label: name, refs: [`µ:${s.key}:${name}`], fact: '', noClue: true })) }));
+  items: s.names.map((name) => ({ label: name, refs: [`µ:${s.key}:${name}`], fact: '', noClue: true })),
+  motion: s.motion ? { key: s.key, loop: s.motion.loop, phases: s.motion.phases } : undefined }));
 /** the quiz topics of a study view: its own, and those of the microscopic scenes that belong to it */
 const topicsOf = (st: StudySystem) => [...st.topics, ...MICRO.filter((m) => m.study?.includes(st.key)).map((m) => `micro-${m.key}`)];
 /** Make a scene (once): its parts join the index of structures, so they are named, listed, labelled and found like any
@@ -537,6 +563,7 @@ function microBusy(s: MicroScene) {
 function dropMicro(s: MicroScene) {
   const sys = systems.get('micro'), entries = byParent.get(microRef(s)) ?? [];
   if (!sys) return;
+  if (motion.scene === s) motion.detach();
   const gone = new Set(meshesOf(entries)), ids = new Set(entries.map((o) => o.id)), mine = new Set(entries);
   for (const m of gone) { sys.group.remove(m); (m.geometry as any).disposeBoundsTree?.(); m.geometry.dispose(); }
   sys.meshes = sys.meshes.filter((m) => !gone.has(m)); sys.tris -= entries.reduce((a, o) => a + o.tris, 0);
@@ -895,7 +922,7 @@ function updateCallout() {
   callout.style.opacity = p.z < 1 ? '1' : '0';
 }
 // ---------------------------------------------------------------- labels: a targeted set, pinned to the model
-interface Lab { name: string; meshes: OrganMesh[]; own: Set<THREE.Object3D>; /** points on it, the best first */ cands: THREE.Vector3[]; anchor: THREE.Vector3; /** nothing of it is in sight: it lies behind what is drawn */ hid: boolean; el: HTMLButtonElement; line: SVGPathElement; dot: SVGCircleElement; w: number; h: number }
+interface Lab { name: string; meshes: OrganMesh[]; own: Set<THREE.Object3D>; /** points on it, the best first */ cands: THREE.Vector3[]; anchor: THREE.Vector3; /** the same points, and the anchor, as the first mesh carries them: so that a label follows a part that moves */ local: THREE.Vector3[]; al: THREE.Vector3; aw: THREE.Vector3; /** nothing of it is in sight: it lies behind what is drawn */ hid: boolean; el: HTMLButtonElement; line: SVGPathElement; dot: SVGCircleElement; w: number; h: number }
 const labelLayer = $('labels'), labelLines = document.getElementById('label-lines')!, labelsBtn = $<HTMLButtonElement>('labels-btn');
 let labelsOn = false, labelsDirty = true, labs: Lab[] = [];
 try { labelsOn = localStorage.getItem('anatomy.labels') === '1'; } catch { /* a sandboxed frame may refuse storage: the switch still works */ }
@@ -904,7 +931,7 @@ labelsBtn.setAttribute('aria-pressed', String(labelsOn));
  *  organ or a microscopic scene opened, its parts. On the whole body nothing: there would be thousands. */
 function labelTargets(): { name: string; meshes: OrganMesh[] }[] {
   if (tab === 'quiz' || focus?.quiz) return [];
-  const shown = (m: OrganMesh) => m.visible && (systems.get(m.userData.system)?.group.visible ?? false);
+  const shown = (m: OrganMesh) => (m.userData.away ? !!m.userData.vis0 : m.visible) && (systems.get(m.userData.system)?.group.visible ?? false);   // (a part a motion has hidden for the moment keeps its label for when it is back)
   const out = new Map<string, OrganMesh[]>();
   if (focus) {
     // first what the quizzes ask for, by the names they use (a valve, not its three leaflets); then the other parts, the large ones first
@@ -1010,8 +1037,8 @@ function rebuildLabels() {
     const line = document.createElementNS(SVG, 'path'), dot = document.createElementNS(SVG, 'circle');
     dot.setAttribute('r', '2.5');
     labelLines.append(line, dot);
-    const cands = anchorsOf(t.meshes);
-    return { name: t.name, meshes: t.meshes, own: new Set<THREE.Object3D>(t.meshes), cands, anchor: cands[0], hid: false, el, line, dot, w: 0, h: 0 };
+    const cands = anchorsOf(t.meshes), local = cands.map((c) => t.meshes[0].worldToLocal(c.clone()));
+    return { name: t.name, meshes: t.meshes, own: new Set<THREE.Object3D>(t.meshes), cands, anchor: cands[0], local, al: local[0].clone(), aw: new THREE.Vector3(), hid: false, el, line, dot, w: 0, h: 0 };
   });
   sighted = 0;
   for (const l of labs) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }
@@ -1025,6 +1052,10 @@ function updateLabels() {
   if (labelLayer.hidden === want) labelLayer.hidden = !want;
   if (!want) return;
   if (labelsDirty) rebuildLabels();
+  if (motionMoved) {                                     // parts have moved: their labels' points go with them
+    motionMoved = false;
+    for (const lab of labs) { const mw = lab.meshes[0].matrixWorld; for (let k = 0; k < lab.cands.length; k++) lab.cands[k].copy(lab.local[k]).applyMatrix4(mw); lab.anchor = lab.aw.copy(lab.al).applyMatrix4(mw); }
+  }
   const w = canvas.clientWidth, h = canvas.clientHeight, gap = 4;
   const x0 = inset.left + 6, x1 = w - inset.right - 6, y0 = inset.top + 4, y1 = h - inset.bottom - 6;
   const max = Math.max(4, Math.min(phone.matches ? 12 : 20, 2 * Math.floor((y1 - y0) / 42)));
@@ -1035,12 +1066,13 @@ function updateLabels() {
   if (moved && now - sighted > 140) {
     sighted = now; _seenP.copy(camera.position); _seenQ.copy(camera.quaternion);
     sightLabels(inView, x0, x1, y0, y1, w, h);
+    for (const lab of labs) lab.meshes[0].worldToLocal(lab.al.copy(lab.anchor));
     for (const lab of labs) { lab.el.classList.toggle('hid', lab.hid); lab.line.classList.toggle('hid', lab.hid); lab.dot.classList.toggle('hid', lab.hid); }
   } else if (moved && !sightDue) sightDue = window.setTimeout(() => { sightDue = 0; invalidate(); }, 160);
   const on: { lab: Lab; x: number; y: number; right: boolean; top: number }[] = [];
   for (const lab of labs) {
     const q = place(lab.anchor);
-    const ok = on.length < max && q.ok && q.x > x0 && q.x < x1 && q.y > y0 && q.y < y1;
+    const ok = on.length < max && q.ok && q.x > x0 && q.x < x1 && q.y > y0 && q.y < y1 && !lab.meshes[0].userData.away;
     const show = ok ? '' : 'none';
     if (lab.el.style.display !== show) { lab.el.style.display = show; lab.line.style.display = show; lab.dot.style.display = show; }
     if (ok) on.push({ lab, x: q.x, y: q.y, right: false, top: q.y });
@@ -1306,6 +1338,7 @@ function setPixelRatio(next: number, now: number) {
 }
 renderer.setAnimationLoop((t: number) => {
   stepFlight(performance.now());
+  if (motion.tick(t)) invalidate(2);                   // a motion that is playing asks for the next frame; paused or left, it asks for none
   controls.update();                                   // damping keeps firing 'change' while the camera coasts
   const active = view.always || view.owed > 0;         // drawn because something is changing, not as a heartbeat
   if (!active && t - lastBeat < 500) return;
@@ -1336,4 +1369,6 @@ renderer.setAnimationLoop((t: number) => {
 // debugging hooks
 (window as any).anatomy = { THREE, scene, camera, controls, renderer, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate, body, get rig() { return rig; }, poseChanged, seamTest: (limit?: number) => (rig && systems.get('integumentary') ? seamTest(rig, systems.get('integumentary')!.meshes, limit) : null),
   // the study tool
-  setSex, get sex() { return sex; }, need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, openMicro, setLabels, get labels() { return labs; }, get idle() { return !loading.size && !flight; } };
+  setSex, get sex() { return sex; }, need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, openMicro, setLabels, get labels() { return labs; }, get idle() { return !loading.size && !flight; },
+  // motion: drive the player from a test or the console
+  motion: { set: (t: number) => motion.set(t), play: () => motion.play(), pause: () => motion.pause(), step: (i: number) => motion.step(i), state: () => motion.state(), engine: motion } };

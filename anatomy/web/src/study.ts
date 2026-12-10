@@ -179,6 +179,8 @@ export interface QuizTopic {
   ghost?: string[];
   view: View;
   items: QuizItem[];
+  /** a scene that moves: the phases of its motion, asked as "which phase is this" and "what happens next" (`key`: the scene's) */
+  motion?: { key: string; loop: boolean; phases: { at: number; name: string; text: string }[] };
 }
 
 const ATRIA_OFF = ['Left atrium', 'Right atrium', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Arteries of heart.g', 'Left pulmonary artery', 'Right pulmonary artery', 'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Coronary sinus', 'Inferior vena cava (thoracic part)'];

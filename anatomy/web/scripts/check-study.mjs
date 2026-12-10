@@ -41,7 +41,7 @@ for (const t of study.TOPICS) {
 }
 // the microscopic scenes: each is built here as the app builds it, so a scene that throws, or whose list of names has
 // fallen behind what it builds, fails the check. `--fix` rewrites the lists.
-const { MICRO } = await import('../src/micro.ts');
+const { MICRO, checkMotion } = await import('../src/micro.ts');
 const fix = process.argv.includes('--fix');
 // scenes made from real data: their meshes are read from the file the manifest names, as the app does
 const scanFiles = JSON.parse(readFileSync(new URL('../public/assets/manifest.json', import.meta.url), 'utf8')).scans ?? {};
@@ -59,7 +59,7 @@ async function readScan(file) {
   }
   return out;
 }
-let parts = 0, tris = 0;
+let parts = 0, tris = 0, moving = 0;
 for (const s of MICRO) {
   const scan = scanFiles[s.key] ? await readScan(scanFiles[s.key]) : undefined;
   const t0 = performance.now(), built = s.build(scan), ms = performance.now() - t0;
@@ -81,9 +81,12 @@ for (const s of MICRO) {
   }
   for (const k of s.study ?? []) if (!study.STUDY.some((x) => x.key === k)) { bad++; console.log(`  scene ${s.key}: no study view ${k}`); }
   for (const o of [].concat(s.organ ?? [])) if (!study.ORGANS.some((x) => x.label === o)) { bad++; console.log(`  scene ${s.key}: no organ ${o}`); }
+  // a scene that moves: its motion must name parts the scene has, carry its label (recorded, computed or schematic) and a
+  // note, and have phases that cover 0 to 1 in order, each with its text (the rules are in src/micro/motion.ts)
+  if (s.motion) { moving++; for (const m of checkMotion(s.motion, built.parts)) { bad++; console.log(`  scene ${s.key}: motion: ${m}`); } }
   if (s.first && !names.includes(s.first)) { bad++; console.log(`  scene ${s.key}: opens on ${s.first}, which it does not have`); }
   if (ms > 400) console.log(`  note: scene ${s.key} takes ${ms.toFixed(0)} ms to build`);
 }
-console.log(`${MICRO.length} microscopic scenes, ${parts} parts, ${Math.round(tris).toLocaleString()} triangles`);
+console.log(`${MICRO.length} microscopic scenes, ${parts} parts, ${Math.round(tris).toLocaleString()} triangles, ${moving} with motion`);
 console.log(`${study.STUDY.length} systems, ${study.TOPICS.length} topics, ${items} quiz items, ${refs} references, ${bad} problems`);
 process.exit(bad ? 1 : 0);

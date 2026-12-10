@@ -1,0 +1,291 @@
+/**
+ * Motion: how a scene says what moves. A scene's `motion` is data, not code: a few tracks, every one a function of a
+ * single number t that runs from 0 to 1 over the cycle (or the sequence). Nothing is simulated and nothing is
+ * remembered from one frame to the next, so the scrubber can be set to any moment, forwards or backwards. The engine
+ * that plays it is ../player.ts; the guide for authors is in the README ("Motion: how to add it to a scene").
+ *
+ * Motion is a claim like any other in this app, so it carries one of three labels, shown in the player:
+ *   'recorded'   the motion itself is in the data (a time series of real shapes);
+ *   'computed'   the shapes are real or built to measurements, and the motion follows published curves or speeds,
+ *                each cited in a constant comment of the form `/** what. measured: … (source; url) *\/`;
+ *   'schematic'  a diagram of a sequence: the order is right, the timing is not to scale.
+ */
+import type * as THREE from 'three';
+
+export type Vec3 = [number, number, number];
+/** samples of a quantity, evenly spaced: over t from 0 to 1 (a time course) or along a length. Any number of them (two or more) */
+export type Curve = number[];
+export type Ease = 'linear' | 'smooth' | 'in' | 'out' | 'step';
+
+export interface MotionPhase {
+  /** where it begins, 0 to 1; the first is 0, and each lasts until the next begins */
+  at: number;
+  name: string;
+  /** what happens, in a sentence or three: the teaching content. Shown under the scrubber, and asked in the quiz */
+  text: string;
+  /** parts the view moves to when this phase begins (unless she has moved the camera herself) */
+  look?: string[];
+  /** or a box to move to (two opposite corners, in the motion's units), where no part marks the place */
+  frame?: [Vec3, Vec3];
+}
+
+/** One moment of a keyed part. Only what is given is keyed; each quantity runs between the keys that give it. */
+export interface Key {
+  at: number;
+  /** moved by this much from where it was built */
+  pos?: Vec3;
+  /** turned about `pivot`: angles about x, y and z, radians */
+  rot?: Vec3;
+  /** the same as a quaternion (x, y, z, w), for a turn that was computed; used instead of `rot` */
+  quat?: [number, number, number, number];
+  /** grown or shrunk about `pivot`: one factor, or one for each axis */
+  scale?: number | Vec3;
+  /** a colour (linear red, green, blue), and how much of it is laid over the part's own colour (0 to 1; 1 if left out) */
+  color?: Vec3; tint?: number;
+  /** drawn or not, from this key on */
+  show?: boolean;
+  /** how this key is arrived at from the one before (default 'smooth') */
+  ease?: Ease;
+}
+/** A part, or a piece of one, moved, turned, resized, recoloured or hidden by keys: for things that step. */
+export interface KeysTrack {
+  kind: 'keys';
+  /** a part, by its name or its id */
+  part: string;
+  /** only the piece of it inside this box (two opposite corners), where the part is several things in one mesh */
+  within?: [Vec3, Vec3];
+  /** the point it turns and scales about (default: the middle of the part, or of the box) */
+  pivot?: Vec3;
+  /** how strongly a keyed colour also glows (0: not at all) */
+  glow?: number;
+  keys: Key[];
+}
+/**
+ * A part bent out of shape in the vertex shader; its geometry is never touched. Every point of it follows the same
+ * `curve` in time, each a little later than the one before: at a point a fraction u of the way along `axis` the value is
+ * amount × curve(t − delay(u)). With no delay the whole part moves together (a chamber changing volume); with a delay
+ * that grows along the axis it is a travelling wave (peristalsis, a pulse wave, an action potential).
+ */
+export interface DeformTrack {
+  kind: 'deform';
+  part: string;
+  within?: [Vec3, Vec3];
+  /** 'radial': swell and shrink about the axis (about the point `origin` alone if `about` is 'point').
+   *  'shift': move along `dir` (with `grow`, by more the further along the axis: a shear).
+   *  'bend': turn about the hinge through `origin` along `dir` (with `grow`, by more the further along the axis: a bend).
+   *  'colour': lay `colors` over it (drawn for each pixel, so the band is sharp however coarse the mesh) */
+  mode: 'radial' | 'shift' | 'bend' | 'colour';
+  /** where the axis starts, the way it runs, and how long it is: u goes from 0 at `origin` to 1 at `length` along it */
+  origin: Vec3; axis?: Vec3; length?: number;
+  /** 'shift': the way it moves. 'bend': the hinge */
+  dir?: Vec3;
+  about?: 'axis' | 'point';
+  grow?: boolean;
+  /** the value over one cycle (0 to 1). 'radial': a fraction of the radius; 'shift': a length; 'bend': radians */
+  curve?: Curve;
+  amount?: number;
+  /** 'colour': the colour over one cycle, as red, green, blue and how much of it (0: the part's own colour) */
+  colors?: [number, number, number, number][];
+  glow?: number;
+  /** how much later the far end follows than the near end, as a fraction of the cycle; or the lateness along the
+   *  axis as samples (so a wave may dwell and jump: saltatory conduction) */
+  delay?: number | Curve;
+}
+/** Small balls moving along paths: ions, blood cells, vesicles, molecules. One instanced mesh for the whole track. */
+export interface FlowTrack {
+  kind: 'flow';
+  /** what the balls are, for the legend in the player */
+  name: string;
+  /** one or more paths as points, or the centre line of a part (see `centreLine`) */
+  paths: (Vec3[] | { part: string; axis?: 'x' | 'y' | 'z'; n?: number })[];
+  count: number;
+  radius: number;
+  /** the colour along the path, from its start to its end (blood turning from blue to red); one colour for no change */
+  colors: Vec3[];
+  /** with no `emit`, a steady stream: how many times each ball runs the path in one cycle (default 1) */
+  laps?: number;
+  /** how fast the stream goes over the cycle, relative (it is added up, so t can still be set to any moment) */
+  speed?: Curve;
+  /** the balls leave the start of the path only between these two moments of t, spread evenly … */
+  emit?: [number, number];
+  /** … and each takes this fraction of the cycle to reach the end, where it vanishes (default 0.2) */
+  life?: number;
+  /** how far to either side of the path the balls are scattered */
+  spread?: number;
+  /** balls that have arrived stay at the end of the path instead of vanishing, until this moment of t */
+  hold?: number;
+  brightness?: number;
+}
+/** One of several parts drawn at a time: a recorded time series (the six, or forty, time points of a dividing cell). */
+export interface SwapTrack {
+  kind: 'swap';
+  parts: string[];
+  /** when each begins to be shown, 0 to 1 (default: evenly spaced) */
+  at?: number[];
+}
+/** A small graph in the player, with a dot that moves in step with t. */
+export interface TraceTrack {
+  kind: 'trace';
+  title: string;
+  x: { label: string; unit: string; min: number; max: number };
+  y: { label: string; unit: string; min: number; max: number };
+  /** each line: its values over t, evenly spaced; with `xs` it is a loop of points instead (pressure against volume) */
+  series: { name: string; color: string; values: Curve; xs?: Curve }[];
+  /** levels worth a dashed line and a word (threshold, resting potential) */
+  marks?: { y: number; label: string }[];
+}
+export type Track = KeysTrack | DeformTrack | FlowTrack | SwapTrack | TraceTrack;
+
+export interface Motion {
+  kind: 'recorded' | 'computed' | 'schematic';
+  /** how long one cycle (or the whole sequence) lasts in life, in seconds */
+  seconds: number;
+  /** how long it plays for at 1× */
+  shown: number;
+  loop: boolean;
+  /** one sentence: what moves, by what rule, from what source */
+  note: string;
+  /** what the stretch of time is, for the sentence that states the time scale ("One heartbeat"). Default: "One cycle" or "The sequence" */
+  span?: string;
+  /** anything more that must be said about the time scale (a step that is compressed) */
+  scale?: string;
+  /** the steps are not all stretched alike, so no single factor is stated: `scale` must then say which step takes how long in life */
+  uneven?: boolean;
+  /** the captions that follow the scrubber */
+  phases: MotionPhase[];
+  /** positions and lengths in the tracks are in the scene's own units: metres = units × per, then moved by `origin` */
+  units?: { per: number; origin: Vec3 };
+  /** the tracks; or a function of the built geometry, where a track must be measured from it */
+  tracks: Track[] | ((geometry: (part: string) => THREE.BufferGeometry | undefined) => Track[]);
+}
+
+// ---------------------------------------------------------------- helpers for authors
+/** n samples of a function of t (0 to 1) */
+export const sample = (f: (t: number) => number, n = 64): Curve => Array.from({ length: n }, (_, k) => f(k / (n - 1)));
+/** a curve read at x (0 to 1), between its samples. Its first sample is at 0 and its last at 1; with `loop`, x wraps round (so a curve that repeats should end where it began) */
+export function at(c: Curve, x: number, loop = false): number {
+  const n = c.length;
+  if (n === 1) return c[0];
+  if (loop) x -= Math.floor(x);
+  const f = Math.min(1, Math.max(0, x)) * (n - 1), i = Math.min(n - 2, Math.floor(f));
+  return c[i] + (c[i + 1] - c[i]) * (f - i);
+}
+/** a curve through points (x, y), x rising from 0 to 1, with a smooth step between each pair: for a time course known by its landmarks */
+export function through(points: [number, number][], n = 128): Curve {
+  return sample((t) => {
+    let k = 0; while (k < points.length - 2 && t > points[k + 1][0]) k++;
+    const [x0, y0] = points[k], [x1, y1] = points[k + 1], u = Math.min(1, Math.max(0, (t - x0) / Math.max(1e-9, x1 - x0))), e = u * u * (3 - 2 * u);
+    return y0 + (y1 - y0) * e;
+  }, n);
+}
+/** colours for a curve: each sample of `values` is given the colour of the stops it lies between (stops: value, red, green, blue, amount) */
+export function ramp(values: Curve, stops: [number, number, number, number, number][]): [number, number, number, number][] {
+  return values.map((v) => {
+    let k = 0; while (k < stops.length - 2 && v > stops[k + 1][0]) k++;
+    const a = stops[k], b = stops[k + 1], u = Math.min(1, Math.max(0, (v - a[0]) / Math.max(1e-9, b[0] - a[0])));
+    return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u, a[4] + (b[4] - a[4]) * u];
+  });
+}
+/** The centre line of a long part: its vertices gathered into `n` slices along an axis (its longest side if none is
+ *  given), and the middle of each slice. Good for a tube that does not double back on itself. */
+export function centreLine(g: THREE.BufferGeometry, axis?: 'x' | 'y' | 'z', n = 24): Vec3[] {
+  const p = g.attributes.position, lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  const get = (i: number, a: number) => (a === 0 ? p.getX(i) : a === 1 ? p.getY(i) : p.getZ(i));
+  for (let i = 0; i < p.count; i++) for (let a = 0; a < 3; a++) { const v = get(i, a); if (v < lo[a]) lo[a] = v; if (v > hi[a]) hi[a] = v; }
+  const size = [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]], ax = axis ? 'xyz'.indexOf(axis) : size.indexOf(Math.max(...size));
+  const sum = Array.from({ length: n }, () => [0, 0, 0, 0]);
+  for (let i = 0; i < p.count; i++) { const k = Math.min(n - 1, Math.floor(((get(i, ax) - lo[ax]) / Math.max(1e-12, size[ax])) * n)); sum[k][0] += p.getX(i); sum[k][1] += p.getY(i); sum[k][2] += p.getZ(i); sum[k][3]++; }
+  return sum.filter((s) => s[3] > 0).map((s) => [s[0] / s[3], s[1] / s[3], s[2] / s[3]] as Vec3);
+}
+/** the tracks of a motion, measured from the built geometry where they have to be */
+export const tracksOf = (m: Motion, geometry: (part: string) => THREE.BufferGeometry | undefined): Track[] => (typeof m.tracks === 'function' ? m.tracks(geometry) : m.tracks);
+/** the phase that t falls in */
+export function phaseAt(m: Motion, t: number): number { let k = 0; for (let i = 0; i < m.phases.length; i++) if (t >= m.phases[i].at - 1e-9) k = i; return k; }
+/** the sentence that states the time scale */
+export function timeScale(m: Motion): string {
+  const n = (v: number) => (v >= 100 ? Math.round(v).toLocaleString('en-GB') : v >= 10 ? v.toFixed(0) : String(+v.toPrecision(2)));
+  const life = m.seconds >= 3600 * 48 ? `${n(m.seconds / 86400)} days` : m.seconds >= 7200 ? `${n(m.seconds / 3600)} hours` : m.seconds >= 120 ? `${n(m.seconds / 60)} minutes` : m.seconds >= 1 ? `${n(m.seconds)} s` : m.seconds >= 1e-3 ? `${n(m.seconds * 1e3)} ms` : `${n(m.seconds * 1e6)} µs`;
+  const f = m.shown / m.seconds, rate = Math.abs(f - 1) < 0.02 ? 'at its real speed' : f > 1 ? `slowed ${n(f)} times` : `speeded up ${n(1 / f)} times`;
+  return `${m.span ?? (m.loop ? 'One cycle' : 'The sequence')}: ${m.uneven ? 'about ' : ''}${life} in life, shown in ${n(m.shown)} s${m.uneven ? '' : ` (${rate})`}.${m.scale ? ` ${m.scale}` : ''}`;
+}
+export const KIND_LABEL: Record<Motion['kind'], string> = { recorded: 'Recorded', computed: 'Computed from measurements', schematic: 'Schematic' };
+export const KIND_MEANS: Record<Motion['kind'], string> = {
+  recorded: 'The motion itself is in the data.',
+  computed: 'The shapes are real or built to measurements; the motion follows published curves and speeds.',
+  schematic: 'A diagram of a sequence: the order is right, the timing is not to scale.',
+};
+
+/** What is wrong with a scene's motion, if anything: used by scripts/check-study.mjs and, in the app, before it is played. */
+export function checkMotion(m: Motion, parts: { id: string; name: string; geometry: THREE.BufferGeometry }[]): string[] {
+  const bad: string[] = [], has = (p: string) => parts.some((x) => x.name === p || x.id === p);
+  const num = (v: unknown) => typeof v === 'number' && Number.isFinite(v), vec = (v: unknown) => Array.isArray(v) && v.length === 3 && v.every(num);
+  if (!['recorded', 'computed', 'schematic'].includes(m.kind)) bad.push(`its kind is ${JSON.stringify(m.kind)}: recorded, computed or schematic`);
+  if (!m.note || m.note.trim().length < 20) bad.push('no note saying what moves, by what rule, from what source');
+  if (!(m.seconds > 0) || !(m.shown > 0)) bad.push('seconds and shown must be above zero');
+  if (m.uneven && !m.scale) bad.push('its steps are not stretched alike (uneven), so `scale` must say how long each takes in life');
+  if (m.shown < 1 || m.shown > 120) bad.push(`it plays for ${m.shown} s: between 1 and 120`);
+  if (!Array.isArray(m.phases) || m.phases.length < 2) bad.push('fewer than two phases');
+  else {
+    if (m.phases[0].at !== 0) bad.push('the first phase must begin at 0');
+    m.phases.forEach((p, i) => {
+      if (!num(p.at) || p.at < 0 || p.at >= 1) bad.push(`phase ${i + 1} begins at ${p.at}: from 0 to below 1`);
+      if (i && !(p.at > m.phases[i - 1].at)) bad.push(`phase ${i + 1} (${p.name}) does not begin after the one before`);
+      if (!p.name?.trim()) bad.push(`phase ${i + 1} has no name`);
+      if (!p.text || p.text.trim().length < 20) bad.push(`phase ${i + 1} (${p.name}) has no text`);
+      for (const l of p.look ?? []) if (!has(l)) bad.push(`phase ${i + 1} looks at ${JSON.stringify(l)}, which the scene does not have`);
+      if (p.frame && !(vec(p.frame[0]) && vec(p.frame[1]))) bad.push(`phase ${i + 1}: frame is two corners`);
+    });
+    if (new Set(m.phases.map((p) => p.name)).size !== m.phases.length) bad.push('two phases with one name');
+  }
+  if (m.units && (!num(m.units.per) || !vec(m.units.origin))) bad.push('units: a number per unit and an origin');
+  let tracks: Track[];
+  try { tracks = tracksOf(m, (p) => parts.find((x) => x.name === p || x.id === p)?.geometry); } catch (e) { bad.push(`its tracks could not be made: ${(e as Error).message}`); return bad; }
+  if (!Array.isArray(tracks) || !tracks.length) { bad.push('no tracks'); return bad; }
+  let slots = 0, traces = 0;
+  tracks.forEach((tr, i) => {
+    const w = `track ${i + 1} (${tr.kind})`;
+    const part = (p: string) => { if (!has(p)) bad.push(`${w}: no part named ${JSON.stringify(p)}`); };
+    const box = (b?: [Vec3, Vec3]) => { if (b && !(vec(b[0]) && vec(b[1]))) bad.push(`${w}: within is two corners`); };
+    if (tr.kind === 'keys') {
+      part(tr.part); box(tr.within); if (tr.within) slots++;
+      if (!tr.keys?.length) bad.push(`${w}: no keys`);
+      tr.keys?.forEach((k, j) => {
+        if (!num(k.at) || k.at < 0 || k.at > 1) bad.push(`${w}: key ${j + 1} is at ${k.at}`);
+        if (j && k.at < tr.keys[j - 1].at) bad.push(`${w}: key ${j + 1} comes before the one before it`);
+        if ((k.pos && !vec(k.pos)) || (k.rot && !vec(k.rot)) || (k.color && !vec(k.color)) || (k.quat && !(k.quat.length === 4 && k.quat.every(num))) || (k.scale !== undefined && !num(k.scale) && !vec(k.scale))) bad.push(`${w}: key ${j + 1} has a value that is not a number`);
+      });
+    } else if (tr.kind === 'deform') {
+      part(tr.part); box(tr.within); slots++;
+      if (!['radial', 'shift', 'bend', 'colour'].includes(tr.mode)) bad.push(`${w}: mode ${JSON.stringify(tr.mode)}`);
+      if (!vec(tr.origin)) bad.push(`${w}: no origin`);
+      if (tr.mode === 'colour') { if (!tr.colors || tr.colors.length < 2 || !tr.colors.every((c) => c.length === 4 && c.every(num))) bad.push(`${w}: colours are needed, each red, green, blue and amount`); }
+      else if (!tr.curve || tr.curve.length < 2 || !tr.curve.every(num)) bad.push(`${w}: a curve of two or more numbers is needed`);
+      if ((tr.mode === 'shift' || tr.mode === 'bend') && !vec(tr.dir)) bad.push(`${w}: ${tr.mode} needs dir`);
+      if ((tr.delay !== undefined || tr.grow) && !(vec(tr.axis) && (tr.length ?? 0) > 0)) bad.push(`${w}: a delay or grow needs an axis and a length`);
+      if (Array.isArray(tr.delay) && !tr.delay.every(num)) bad.push(`${w}: the delay has a value that is not a number`);
+    } else if (tr.kind === 'flow') {
+      if (!tr.name?.trim()) bad.push(`${w}: no name for the legend`);
+      if (!tr.paths?.length) bad.push(`${w}: no path`);
+      for (const p of tr.paths ?? []) { if (Array.isArray(p)) { if (p.length < 2 || !p.every(vec)) bad.push(`${w}: a path is two or more points`); } else part(p.part); }
+      if (!(tr.count >= 1 && tr.count <= 4000)) bad.push(`${w}: ${tr.count} balls: from 1 to 4,000`);
+      if (!(tr.radius > 0)) bad.push(`${w}: no radius`);
+      if (!tr.colors?.length || !tr.colors.every(vec)) bad.push(`${w}: no colours`);
+      if (tr.emit && !(tr.emit[0] >= 0 && tr.emit[1] <= 1 && tr.emit[1] >= tr.emit[0])) bad.push(`${w}: emit is two moments, 0 to 1, in order`);
+    } else if (tr.kind === 'swap') {
+      for (const p of tr.parts ?? []) part(p);
+      if ((tr.parts?.length ?? 0) < 2) bad.push(`${w}: fewer than two parts`);
+      if (tr.at && (tr.at.length !== tr.parts.length || tr.at[0] !== 0 || tr.at.some((v, j) => j > 0 && v <= tr.at![j - 1]))) bad.push(`${w}: at is one rising moment for each part, the first 0`);
+    } else if (tr.kind === 'trace') {
+      traces++;
+      if (!tr.title?.trim() || !tr.x?.label || !tr.y?.label || tr.x.unit === undefined || tr.y.unit === undefined) bad.push(`${w}: a title, and a label and unit for each axis`);
+      if (!(tr.x?.max > tr.x?.min) || !(tr.y?.max > tr.y?.min)) bad.push(`${w}: each axis needs a minimum below its maximum`);
+      if (!tr.series?.length) bad.push(`${w}: no series`);
+      for (const s of tr.series ?? []) { if (!s.values || s.values.length < 2 || !s.values.every(num)) bad.push(`${w}: series ${s.name} needs two or more numbers`); if (s.xs && s.xs.length !== s.values.length) bad.push(`${w}: series ${s.name} has xs of another length`); }
+    } else bad.push(`track ${i + 1}: unknown kind ${JSON.stringify((tr as { kind: string }).kind)}`);
+  });
+  if (slots > MAX_SLOTS) bad.push(`${slots} tracks that work in the shader (deform, and keys with within): at most ${MAX_SLOTS}`);
+  if (traces > 1) bad.push('more than one trace');
+  return bad;
+}
+/** how many deform tracks and keyed pieces one scene may have */
+export const MAX_SLOTS = 12;

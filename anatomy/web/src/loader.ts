@@ -12,7 +12,7 @@ import { tissueMaterial, classId, organHash, initClassTables, FIBROUS, CENTRE_LO
 
 export interface OrganMesh extends THREE.Mesh {
   material: TissueMaterial;
-  userData: { zid: string; organ: OrganEntry; system: string; centre: THREE.Vector3; half: THREE.Vector3; hidden?: boolean; /** hair drawn on cards: see-through where its texture is */ cards?: boolean; /** where its label points, if not at its middle */ label?: THREE.Vector3 };
+  userData: { zid: string; organ: OrganEntry; system: string; centre: THREE.Vector3; half: THREE.Vector3; hidden?: boolean; /** hair drawn on cards: see-through where its texture is */ cards?: boolean; /** where its label points, if not at its middle */ label?: THREE.Vector3; /** not drawn at this moment of a motion (see player.ts), and whether it would be drawn otherwise */ away?: boolean; vis0?: boolean };
 }
 
 export interface LoadedSystem {
