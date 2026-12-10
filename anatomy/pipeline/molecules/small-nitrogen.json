@@ -1,0 +1,336 @@
+{
+ "keto": {
+  "ccd": "PYR",
+  "name": "PYRUVIC ACID",
+  "formula": "C3 H4 O3",
+  "heavy_atoms": 6,
+  "coordinates": "experimental, from PDB entry 1AQ2",
+  "entry": "1AQ2",
+  "size_nm": [
+   0.28,
+   0.21,
+   0.14
+  ],
+  "elements": {
+   "C": 3,
+   "O": 3
+  },
+  "cc_single_nm": 0.144,
+  "cc_single_n": 2,
+  "turned": "as small.py lays it, C on the left and O3 on top",
+  "principal_nm": [
+   0.28,
+   0.21,
+   0.14
+  ]
+ },
+ "amino": {
+  "ccd": "ALA",
+  "name": "ALANINE",
+  "formula": "C3 H7 N O2",
+  "heavy_atoms": 6,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.3,
+   0.22,
+   0.12
+  ],
+  "elements": {
+   "C": 3,
+   "N": 1,
+   "O": 2
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 2,
+  "turned": "laid on keto by the best rigid fit of 4 shared atoms (root mean square distance 0.021 nm)",
+  "principal_nm": [
+   0.31,
+   0.23,
+   0.1
+  ]
+ },
+ "akg": {
+  "ccd": "AKG",
+  "name": "2-OXOGLUTARIC ACID",
+  "formula": "C5 H6 O5",
+  "heavy_atoms": 10,
+  "coordinates": "experimental, from PDB entry 1DS1",
+  "entry": "1DS1",
+  "size_nm": [
+   0.67,
+   0.34,
+   0.19
+  ],
+  "elements": {
+   "C": 5,
+   "O": 5
+  },
+  "cc_single_nm": 0.151,
+  "cc_single_n": 4,
+  "turned": "as small.py lays it, C1 on the left and O5 on top",
+  "principal_nm": [
+   0.67,
+   0.34,
+   0.19
+  ]
+ },
+ "glu": {
+  "ccd": "GLU",
+  "name": "GLUTAMIC ACID",
+  "formula": "C5 H9 N O4",
+  "heavy_atoms": 10,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.66,
+   0.33,
+   0.16
+  ],
+  "elements": {
+   "C": 5,
+   "N": 1,
+   "O": 4
+  },
+  "cc_single_nm": 0.152,
+  "cc_single_n": 4,
+  "turned": "laid on akg by the best rigid fit of 6 shared atoms (root mean square distance 0.050 nm)",
+  "principal_nm": [
+   0.66,
+   0.32,
+   0.16
+  ]
+ },
+ "ammonium": {
+  "ccd": "NH4",
+  "name": "AMMONIUM ION",
+  "formula": "H4 N",
+  "heavy_atoms": 1,
+  "coordinates": "experimental, from PDB entry 1SY2",
+  "entry": "1SY2",
+  "size_nm": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "elements": {
+   "N": 1
+  },
+  "cc_single_nm": null,
+  "cc_single_n": 0,
+  "turned": "a single atom (the hydrogens are left out); written as the mesh of a part of its own",
+  "principal_nm": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "cp": {
+  "ccd": "CP",
+  "name": "PHOSPHORIC ACID MONO(FORMAMIDE)ESTER",
+  "formula": "C H4 N O5 P",
+  "heavy_atoms": 8,
+  "coordinates": "experimental, from PDB entry 1C9Y",
+  "entry": "1C9Y",
+  "size_nm": [
+   0.49,
+   0.24,
+   0.24
+  ],
+  "elements": {
+   "C": 1,
+   "N": 1,
+   "O": 5,
+   "P": 1
+  },
+  "cc_single_nm": null,
+  "cc_single_n": 0,
+  "turned": "as small.py lays it, N on the left and O4P on top",
+  "principal_nm": [
+   0.49,
+   0.24,
+   0.24
+  ]
+ },
+ "orn": {
+  "ccd": "ORN",
+  "name": "L-ornithine",
+  "formula": "C5 H12 N2 O2",
+  "heavy_atoms": 9,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.55,
+   0.33,
+   0.22
+  ],
+  "elements": {
+   "C": 5,
+   "N": 2,
+   "O": 2
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 4,
+  "turned": "as small.py lays it, C on the left and N on top",
+  "principal_nm": [
+   0.55,
+   0.33,
+   0.22
+  ]
+ },
+ "cit": {
+  "ccd": "CIR",
+  "name": "CITRULLINE",
+  "formula": "C6 H13 N3 O3",
+  "heavy_atoms": 12,
+  "coordinates": "experimental, from PDB entry 1KOD",
+  "entry": "1KOD",
+  "size_nm": [
+   0.74,
+   0.32,
+   0.17
+  ],
+  "elements": {
+   "C": 6,
+   "N": 3,
+   "O": 3
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 4,
+  "turned": "as small.py lays it, C on the left and N on top",
+  "principal_nm": [
+   0.74,
+   0.32,
+   0.17
+  ]
+ },
+ "asp": {
+  "ccd": "ASP",
+  "name": "ASPARTIC ACID",
+  "formula": "C4 H7 N O4",
+  "heavy_atoms": 9,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.48,
+   0.35,
+   0.23
+  ],
+  "elements": {
+   "C": 4,
+   "N": 1,
+   "O": 4
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 3,
+  "turned": "as small.py lays it, C on the left and N on top",
+  "principal_nm": [
+   0.48,
+   0.35,
+   0.23
+  ]
+ },
+ "asu": {
+  "ccd": "AS1",
+  "name": "ARGININOSUCCINATE",
+  "formula": "C10 H18 N4 O6",
+  "heavy_atoms": 20,
+  "coordinates": "experimental, from PDB entry 9GGJ",
+  "entry": "9GGJ",
+  "size_nm": [
+   1.29,
+   0.38,
+   0.3
+  ],
+  "elements": {
+   "C": 10,
+   "N": 4,
+   "O": 6
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 7,
+  "turned": "as small.py lays it, C5 on the left and N4 on top",
+  "principal_nm": [
+   1.29,
+   0.38,
+   0.3
+  ]
+ },
+ "fum": {
+  "ccd": "FUM",
+  "name": "FUMARIC ACID",
+  "formula": "C4 H4 O4",
+  "heavy_atoms": 8,
+  "coordinates": "experimental, from PDB entry 1E39",
+  "entry": "1E39",
+  "size_nm": [
+   0.53,
+   0.22,
+   0.11
+  ],
+  "elements": {
+   "C": 4,
+   "O": 4
+  },
+  "cc_single_nm": 0.148,
+  "cc_single_n": 2,
+  "turned": "as small.py lays it",
+  "principal_nm": [
+   0.53,
+   0.22,
+   0.11
+  ]
+ },
+ "arg": {
+  "ccd": "ARG",
+  "name": "ARGININE",
+  "formula": "C6 H15 N4 O2",
+  "heavy_atoms": 12,
+  "coordinates": "experimental (the record does not name the entry)",
+  "entry": "",
+  "size_nm": [
+   0.77,
+   0.32,
+   0.33
+  ],
+  "elements": {
+   "C": 6,
+   "N": 4,
+   "O": 2
+  },
+  "cc_single_nm": 0.153,
+  "cc_single_n": 4,
+  "turned": "as small.py lays it, C on the left and N on top",
+  "principal_nm": [
+   0.77,
+   0.32,
+   0.33
+  ]
+ },
+ "urea": {
+  "ccd": "URE",
+  "name": "UREA",
+  "formula": "C H4 N2 O",
+  "heavy_atoms": 4,
+  "coordinates": "experimental, from PDB entry 1BV3",
+  "entry": "1BV3",
+  "size_nm": [
+   0.23,
+   0.2,
+   0.0
+  ],
+  "elements": {
+   "C": 1,
+   "N": 2,
+   "O": 1
+  },
+  "cc_single_nm": null,
+  "cc_single_n": 0,
+  "turned": "as small.py lays it, turned in the plane of the picture so that the bond from C to O points up",
+  "principal_nm": [
+   0.21,
+   0.22,
+   0.0
+  ]
+ }
+}

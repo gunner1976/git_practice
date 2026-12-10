@@ -161281,6 +161281,7 @@
   "aminoacids": "micro-aminoacids.glb",
   "nucleotidesynthesis": "micro-nucleotidesynthesis.glb",
   "mouseembryo": "micro-mouseembryo.glb",
-  "realcell": "micro-realcell.glb"
+  "realcell": "micro-realcell.glb",
+  "nitrogen": "micro-nitrogen.glb"
  }
 }
