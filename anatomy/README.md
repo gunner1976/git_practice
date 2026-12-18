@@ -389,7 +389,7 @@ the legend: if they are drawn too large, the scene's `note` must say so.
 // a loop instead of a time course: give each series `xs` as well (pressure against volume)
 ```
 
-Up to three traces to a motion, one small graph each. A trace's samples run evenly over the x axis, which is t. Optional:
+Up to four traces to a motion, one small graph each (`MAX_TRACES` in `motionspec.ts`: it was three until the heartbeat, whose Wiggers diagram is three graphs and its pressure-volume loop a fourth; nothing else changed in the engine for it). A trace's samples run evenly over the x axis, which is t. Optional:
 `spans` (stretches of the y axis as labelled brackets beside the plot: the volumes of a spirogram), `times` (moments worth
 a dashed line), `drawn: true` (the line is drawn as t goes, what is to come stays faint) and `height` in pixels.
 
@@ -465,10 +465,61 @@ are the atlas's (and the female body's, carried from it); nothing here was recor
   happens next, on the breathing model with its graphs) and "Breathing: volumes and patterns" (which of the six patterns
   is this, read from the model and its spirogram).
 
+### Motion of the body: the heartbeat
+
+The second motion of the whole body is on the scanned heart: open **Circulatory system** (`#circulatory`) or the organ
+**Heart** and press play (the first phase turns the view to the heart). The heart contracts, atria and then ventricles;
+the impulse spreads over it as a colour; the valves are drawn green while they are open; and the sheet shows a Wiggers
+diagram (aortic, left ventricular and left atrial pressure; left ventricular volume; the ECG; S1 and S2 marked where the
+valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/heartbeat.ts`.
+
+- **What drives it.** The left ventricle's volume over one beat, drawn between textbook landmarks: 75 a minute, atrial
+  systole 100 ms beginning 25 ms into the P wave, ventricular systole (S1 to S2) 270 ms, the impulse 50 ms from the SA
+  to the AV node, 100 ms in the AV node, 25 ms to the Purkinje fibres and 75 ms through the ventricular muscle (OpenStax
+  A&P 2e, 19.2 to 19.4); EDV 120 mL, ESV 50 mL, LVEDP 8 to 12 mmHg (Klabunde, cvphysiology.com); 120/80 (OpenStax
+  20.2); left atrial pressure inside the wedge pressure's 4 to 12 mmHg (StatPearls); PR, QRS and QT inside their normal
+  limits (Utah ECG tutorial). The two isovolumetric phases are given drawn durations (50 and 80 ms): the sources opened
+  describe them without numbers. Every value is a constant with its source in the file; drawing choices end in `_DRAWN`.
+- **How the heart moves.** One `field` for the ventricles: each has a frame from its apex to the middle of its inflow
+  valve, and its cavity is measured slice by slice across that axis from the meshes themselves (the cubes inside the
+  wall, septum and valves are found by counting crossings; each slice's enclosed free space gives an area and a middle).
+  At the end of systole the base has come down towards the apex by the measured annular excursion (MAPSE 14.4 mm,
+  TAPSE 20.7 mm, MRI: Andre et al. 2012; "the apex is relatively stationary": Wang et al. 2023), and each slice has
+  lost the ejected fraction of its cavity while the wall keeps its volume (r'² = (r² − k)/s), so the wall thickens and
+  the endocardium moves in further than the epicardium. The two ventricles' moves are blended by nearness; above the
+  base the atria and the roots of the great vessels are pulled down with it, fading over 3 cm. Read between the
+  lattice's points the move is a little blurred, so the build moves the meshes as the shader will, measures the cavities
+  again, scales the loss across the axis once to make up, and keeps the measured result for the note (on the male body
+  the left ventricle then loses 58 % at the end of a resting systole, against the 58 % asked; the ventricular walls'
+  volumes change by 1 to 6 %, and the atria are stretched as the base pulls them down, as they are in life). A second `field` draws each atrium 8 % smaller in atrial systole (a drawn amount). The curve of the
+  ventricles' field is the share of the end-diastolic volume ejected, over the resting fraction, so the picture moves
+  further in exercise and less in heart failure.
+- **The impulse and the valves.** `deform` tracks in colour mode: the SA node flashes; a front crosses both atria from
+  it, at the speed that brings it to the AV node in 50 ms; the AV node glows for its delay; then the bundle of His, the
+  bundle branches (from His to the apex), the Purkinje fibres, and the ventricles from the apex to the base during the
+  QRS, staying faintly tinted while depolarised and fading at the T wave. Each scanned valve is one mesh (ring and cusps
+  together), so the leaflets cannot be moved: a valve is drawn green while open. Sixteen shader slots exactly: two
+  fields, four chambers, four valves, six parts of the conducting system (the septum is not coloured).
+- **The five states.** 01 at rest (75 a minute); 02 exercise (150 a minute and a stroke volume of 130 mL, OpenStax;
+  systole and diastole share the beat as measured at peak exercise by Bombardini et al. 2008, so diastole shortens far
+  more than systole; EDV, blood pressure and PR drawn); 03 aortic stenosis and 04 heart failure with reduced ejection
+  fraction, both labelled **schematic**: examples whose thresholds are StatPearls' (severe stenosis a mean gradient of
+  40 mmHg or more; HFrEF an ejection fraction of 40 % or less) and whose numbers are drawn, with the resting curves grey
+  behind them, an ejection murmur and S4, or S3, marked; 05 phase by phase, the resting beat with its five phases
+  (atrial systole, isovolumetric contraction, ejection, isovolumetric relaxation, filling) stretched to 4 s each.
+- **What does not match, said in the player's note.** The scanned left ventricle holds about 79 mL by these slices,
+  against the textbook's 120 mL: the picture ejects the textbook's fraction of its own volume, and the curves and numbers
+  are the textbook's. The moment the heart was fixed in is unknown; it is taken as the end of filling. The right
+  ventricle is given the left's ejection fraction. The twist of the ventricles, the pericardium, the thickening of
+  hypertrophy and the dilation of failure are not drawn (the last two are in the numbers and the loop only). The colour
+  fades at the T wave in the order of activation, which is not the order of repolarisation.
+- **Quiz.** "Heartbeat: the cardiac cycle" in the circulatory view asks which of the five phases is on screen and what
+  happens next, on the phase-by-phase state.
+
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). The heartbeat, the joints, peristalsis and the circulation are meant to be built this way.
+(`bodymotion/index.ts`). Breathing and the heartbeat are built this way; the joints, peristalsis and the circulation are meant to be.
 
 ```ts
 export const heartbeat: BodyMotion = {

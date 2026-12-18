@@ -387,5 +387,5 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
  *  included, so sixteen fits and more would not be safe. A field is one slot however many parts lie in it, and a rigid
  *  track costs none. */
 export const MAX_SLOTS = 16;
-/** graphs in the player, and displacement fields, to one motion */
-export const MAX_TRACES = 3, MAX_FIELDS = 2;
+/** graphs in the player, and displacement fields, to one motion (four graphs: the heartbeat's Wiggers diagram is three and its pressure-volume loop the fourth) */
+export const MAX_TRACES = 4, MAX_FIELDS = 2;
