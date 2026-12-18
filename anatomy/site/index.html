@@ -4,28 +4,96 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#0e1013" />
+  <meta name="theme-color" content="#060709" />
   <title>Anatomy Explorer</title>
-  <script type="module" crossorigin src="./assets/index-D-AFbeom.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BvL9A2lF.css">
+  <script type="module" crossorigin src="./assets/index-jl98ZOcl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BfGBWSNE.css">
 </head>
 <body>
   <canvas id="view"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
 
-  <div id="top">
+  <!-- the bar: name, body, search, help -->
+  <header id="bar">
+    <span id="brand">Anatomy Explorer</span>
+    <nav id="sex" role="group" aria-label="Body" hidden><button data-sex="m" class="on" aria-pressed="true">Male</button><button data-sex="f" aria-pressed="false">Female</button></nav>
+    <span class="grow"></span>
+    <button id="search-btn" class="icon" aria-label="Search" title="Search (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5l5 5" /></svg></button>
+    <button id="help-btn" class="icon" aria-label="Help, settings and credits" title="Help, settings and credits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" /><path d="M9.3 9.4a2.8 2.8 0 1 1 4.1 2.5c-.8.45-1.4 1-1.4 2" /><circle cx="12" cy="17" r=".5" /></svg></button>
+  </header>
+
+  <!-- under the bar: the systems, the mode, the labels; the loading line -->
+  <div id="pills">
+    <button id="systems-btn" class="pill" aria-expanded="false" aria-controls="syscard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.5 4.3L12 12 3.5 7.8z" /><path d="M3.5 12.1L12 16.3l8.5-4.2M3.5 16.3L12 20.5l8.5-4.2" /></svg><span id="systems-label">Systems</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg></button>
+    <button id="modes-btn" class="pill" aria-expanded="false" aria-controls="modecard"><span id="mode-label">Tools</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg></button>
+    <button id="labels-btn" class="pill" aria-pressed="false" title="Show or hide labels">Labels</button>
+  </div>
+  <p id="status">loading…</p>
+
+  <!-- the systems: one row each, and the layers under them -->
+  <section id="syscard" class="card float" hidden aria-label="Systems">
+    <div class="card-head"><span class="eyebrow">Systems</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div id="syslist" class="rows"></div>
+    <div class="card-sub"><span class="eyebrow">Layers</span><span class="muted">tap to show or hide</span></div>
+    <div id="chips" role="group" aria-label="Layers"></div>
+  </section>
+
+  <!-- the modes: what a tap on the body does, and the pages of the card -->
+  <section id="modecard" class="card float" hidden aria-label="Modes">
+    <div class="card-head"><span class="eyebrow">Tools</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div id="modelist" class="rows"></div>
+  </section>
+
+  <!-- search: a field across the top and its results, only while it is asked for -->
+  <section id="searchpane" hidden aria-label="Search">
     <div id="searchbox">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5" /></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5l5 5" /></svg>
       <input id="search" type="search" placeholder="Search structures" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search structures" />
       <button id="search-clear" hidden aria-label="Clear search">×</button>
-      <button id="labels-btn" aria-pressed="false" title="Show or hide labels">Labels</button>
+      <button id="search-close">Cancel</button>
     </div>
     <div id="results" hidden></div>
-    <div id="chips" role="group" aria-label="Layers"></div>
-    <p id="status">loading…</p>
-  </div>
+  </section>
 
-  <aside id="panel" class="peek">
-    <button id="grab" aria-label="Open or close the panel"><i></i></button>
+  <!-- help, settings and credits -->
+  <section id="help" class="card" hidden aria-label="Help and settings">
+    <div class="card-head"><span class="eyebrow">Help</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="help-body">
+      <ul class="how">
+        <li><b>Drag</b> to turn the body, <b>pinch</b> or scroll to zoom, two fingers to move.</li>
+        <li><b>Tap</b> a part to name it. <b>More</b> on its card opens its page: show it alone, take it away, look at it under the microscope.</li>
+        <li><b>Systems</b> shows one system of the body at a time, with what the MCAT expects of it. Layers turn whole layers on and off.</li>
+        <li><b>Tools</b>: browse organs and microscope scenes, dissect, cut, move a joint, or take a quiz.</li>
+        <li><b>Labels</b> names the parts of an open system, organ or scene.</li>
+      </ul>
+      <label class="switch"><input id="labels-chk" type="checkbox" /> Labels on the model</label>
+      <details id="more">
+        <summary>Layer opacity and look</summary>
+        <section id="systems"></section>
+        <section id="render-section">
+          <h4>Look</h4>
+          <div class="row"><label class="chk"><input id="opt-sss" type="checkbox" checked /> subsurface</label><label class="chk"><input id="opt-ao" type="checkbox" checked /> ambient occlusion</label><label class="chk"><input id="opt-bloom" type="checkbox" checked /> bloom</label><label class="chk"><input id="opt-attach" type="checkbox" /> muscle attachments</label><label class="chk"><input id="opt-glass" type="checkbox" checked /> glass skin</label></div>
+          <div class="row"><label for="hdri">environment</label><select id="hdri"></select></div>
+        </section>
+      </details>
+      <details id="credits">
+        <summary>Credits and licences</summary>
+        <footer id="about"></footer>
+      </details>
+    </div>
+  </section>
+
+  <!-- the card: compact when something is tapped, expanded by More into the full page with its modes -->
+  <aside id="panel" class="shut">
+    <button id="grab" aria-label="Expand or collapse the card"><i></i></button>
+    <button id="panel-close" class="x" aria-label="Close the card">×</button>
+    <nav id="tabs">
+      <button data-tab="explore" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5" /><path d="M5 9.5h14M12 9.5V15M12 15l-3.5 6.5M12 15l3.5 6.5" /></svg>Explore</button>
+      <button data-tab="dissect"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z" /><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5" /></svg>Dissect</button>
+      <button data-tab="cut"><svg viewBox="0 0 24 24"><path d="M3 12h18" stroke-dasharray="3 2.5" /><rect x="6.5" y="3.5" width="11" height="17" rx="5.5" /></svg>Cut</button>
+      <button data-tab="move"><svg viewBox="0 0 24 24"><path d="M6 3.5v7l8 5v5" /><circle cx="6" cy="11" r="2.2" /><path d="M17.5 6.5a7 7 0 0 1 1.5 6" /></svg>Move</button>
+      <button data-tab="quiz"><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5.2 3c-1 .6-1.7 1.3-1.7 2.5" /><circle cx="12" cy="18.3" r=".6" /><circle cx="12" cy="12" r="9.5" /></svg>Quiz</button>
+    </nav>
     <div id="sheet">
       <div class="pane" data-tab="explore">
         <div id="crumb" hidden><button id="back">‹ Back</button><b id="crumb-title"></b><span id="crumb-count" class="muted"></span></div>
@@ -33,23 +101,13 @@
         <section id="selection"></section>
         <section id="parts" hidden></section>
         <section id="home">
-          <label>Study a system</label>
-          <div id="study" class="grid"></div>
           <label>Open an organ</label>
           <div id="organs" class="grid"></div>
           <label>Under the microscope</label>
           <div id="micro" class="grid"></div>
+          <label>Study a system</label>
+          <div id="study" class="grid"></div>
         </section>
-        <details id="more">
-          <summary>Layer opacity, look and credits</summary>
-          <section id="systems"></section>
-          <section id="render-section">
-            <label>Look</label>
-            <div class="row"><label class="chk"><input id="opt-sss" type="checkbox" checked /> subsurface</label><label class="chk"><input id="opt-ao" type="checkbox" checked /> ambient occlusion</label><label class="chk"><input id="opt-bloom" type="checkbox" checked /> bloom</label><label class="chk"><input id="opt-attach" type="checkbox" /> muscle attachments</label></div>
-            <div class="row"><label for="hdri">environment</label><select id="hdri"></select></div>
-          </section>
-          <footer id="about"></footer>
-        </details>
       </div>
 
       <div class="pane" data-tab="dissect" hidden>
@@ -91,14 +149,15 @@
 
       <div class="pane" data-tab="quiz" hidden><div id="quiz"></div></div>
     </div>
-    <nav id="tabs">
-      <button data-tab="explore" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5" /><path d="M5 9.5h14M12 9.5V15M12 15l-3.5 6.5M12 15l3.5 6.5" /></svg>Explore</button>
-      <button data-tab="dissect"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z" /><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5" /></svg>Dissect</button>
-      <button data-tab="cut"><svg viewBox="0 0 24 24"><path d="M3 12h18" stroke-dasharray="3 2.5" /><rect x="6.5" y="3.5" width="11" height="17" rx="5.5" /></svg>Cut</button>
-      <button data-tab="move"><svg viewBox="0 0 24 24"><path d="M6 3.5v7l8 5v5" /><circle cx="6" cy="11" r="2.2" /><path d="M17.5 6.5a7 7 0 0 1 1.5 6" /></svg>Move</button>
-      <button data-tab="quiz"><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5.2 3c-1 .6-1.7 1.3-1.7 2.5" /><circle cx="12" cy="18.3" r=".6" /><circle cx="12" cy="12" r="9.5" /></svg>Quiz</button>
-    </nav>
+    <button id="more-btn" aria-label="More about this">More<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5" /></svg></button>
   </aside>
+
+  <!-- bottom: how to begin, and the view -->
+  <p id="hint">Tap a part or zoom in to explore<br />Drag to rotate</p>
+  <div id="viewctl">
+    <div id="zoom" role="group" aria-label="Zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button></div>
+    <button id="reset-view" aria-label="Reset the view" title="Reset the view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12a6.5 6.5 0 1 0 2-4.7" /><path d="M5 4v4h4" /></svg></button>
+  </div>
 
   <div id="labels" hidden><svg id="label-lines" aria-hidden="true"></svg></div>
   <div id="callout" hidden><b id="callout-name"></b><span id="callout-meta"></span></div>
