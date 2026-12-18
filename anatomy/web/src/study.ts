@@ -39,6 +39,9 @@ const NERVE_TARGETS = ['Biceps brachii muscle.g', 'Brachialis muscle', 'Rectus f
 const NERVE_TARGETS_OPACITY = 0.2;
 /** how faintly the hypothalamus and the pituitary are drawn in the Reproductive view (below half, so the view still frames the pelvis). Drawn */
 const HPG_OPACITY = 0.45;
+/** the heart and great vessels that the hormones of the Endocrine view travel through, and how faintly they, the kidneys and the liver, pancreas and duodenum are drawn there (see-through, so that the adrenals behind the liver show). Drawn */
+const ENDO_VESSELS = ['Heart.g', 'Ascending aorta', 'Aortic arch', 'Thoracic aorta', 'Abdominal aorta', 'Superior vena cava', 'Inferior vena cava (thoracic part)', 'Inferior vena cava (abdominal part)', 'Hepatic portal vein', 'Internal jugular vein', 'Right common carotid artery', 'Left common carotid artery'];
+const ENDO_VESSELS_OPACITY = 0.15, ENDO_TARGETS_OPACITY = 0.4, ENDO_GUT_OPACITY = 0.55;
 
 export interface StudySystem {
   /** the name after `#` in the address: letters only */
@@ -70,11 +73,12 @@ export const STUDY: StudySystem[] = [
   {
     key: 'endocrine', label: 'Endocrine system', aamc: '3A',
     blurb: 'Glands that signal through the blood. Know each gland, its hormones, what they act on, and the feedback loops through the hypothalamus and pituitary.',
-    layers: { endocrine: 1, integumentary: GHOST },
-    only: { nervous: ['Hypothalamus'], digestive: ['Pancreas+'], reproductive: ['Testis', 'Ovary'], lymphatic: ['Thymus.g'] },
-    topics: ['endocrine'],
-    gap: 'The ovaries are on the female body: switch to Female to see them.',
-    gapFemale: 'The testes are on the male body: switch to Male to see them.',
+    // (the organs hormones act on, and the great vessels and the heart they travel through, see-through: bodymotion/endocrine.ts)
+    layers: { endocrine: 1, integumentary: GHOST, cardiovascular: ENDO_VESSELS_OPACITY, urinary: ENDO_TARGETS_OPACITY, digestive: ENDO_GUT_OPACITY },
+    only: { nervous: ['Hypothalamus'], digestive: ['Pancreas+', 'Liver+', 'Duodenum'], reproductive: ['Testis', 'Ovary', 'Uterus'], lymphatic: ['Thymus.g'], cardiovascular: ENDO_VESSELS, urinary: ['Kidney'] },
+    topics: ['endocrine', 'hormones'],
+    gap: 'Press play to see hormones at work: a gland lights as it secretes, its hormone rides this body\'s own vessels to the organs it acts on, which light as it arrives, and the feedback travels back. Five states: blood glucose after a meal, stress (CRH, ACTH, cortisol, adrenaline), the thyroid axis, calcium, and water (ADH); a sixth, oxytocin in labour and let-down, is on the female body. Every state is schematic: the graphs pass through published values where there are some and are drawn between them, and the dots are drawn far slower than blood moves. The ovaries are on the female body: switch to Female to see them.',
+    gapFemale: 'Press play to see hormones at work: a gland lights as it secretes, its hormone rides this body\'s own vessels to the organs it acts on, and the feedback travels back. Six states, the last oxytocin in labour and let-down. Every state is schematic: the graphs pass through published values where there are some and are drawn between them, and the dots are drawn far slower than blood moves. The testes are on the male body: switch to Male to see them.',
   },
   {
     key: 'respiratory', label: 'Respiratory system', aamc: '3B',
@@ -460,6 +464,23 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Testes', refs: ['Testis'], sex: 'm', fact: 'Make testosterone (Leydig cells, under LH) and sperm (seminiferous tubules, supported by Sertoli cells under FSH).' },
       { label: 'Thymus', refs: ['Thymus.g'], fact: 'Where T cells mature and are selected. It is largest in childhood and shrinks after puberty.' },
     ],
+  },
+  {
+    // hormones from gland to target, asked on the stress axis (bodymotion/endocrine.ts)
+    key: 'hormones', label: 'Hormones: glands, targets and feedback', view: FRONT, ghost: ['integumentary'],
+    scene: ['Endocrine glands.g', 'Hypothalamus', 'Pancreas', 'Liver+', 'Kidney'],
+    items: [
+      { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'Starts the stress axis with CRH and the thyroid axis with TRH, sent to the anterior pituitary by the hypophyseal portal vessels; makes ADH and oxytocin, which its axons carry down the stalk. Cortisol and T3/T4 feed back on it.', view: [0.8, 0.1, 0.6] },
+      { label: 'Anterior pituitary', refs: ['Adenohypophysis'], fact: 'Answers CRH with ACTH and TRH with TSH, carried in the blood to the adrenal cortex and the thyroid; inhibited by their hormones (negative feedback).', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Posterior pituitary', refs: ['Neurohypophysis'], fact: 'Releases ADH, which makes the collecting ducts insert aquaporins and keep water, when plasma osmolality rises; and oxytocin, the hormone of a positive feedback loop in labour.', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Adrenal glands', refs: ['Suprarenal gland'], fact: 'The medulla releases adrenaline within seconds of a sympathetic nerve signal; the cortex releases cortisol under ACTH, peaking 20 to 40 minutes after a stressor begins.' },
+      { label: 'Thyroid gland', refs: ['Thyroid gland'], fact: 'Under TSH it traps iodide and releases mostly T4, which tissues turn into the more active T3; its C cells release calcitonin when calcium is high.' },
+      { label: 'Parathyroid glands', refs: ['Superior parathyroid gland', 'Inferior parathyroid gland'], fact: 'Release PTH when blood calcium falls: osteoclasts free calcium from bone, the kidney keeps calcium and makes calcitriol, which raises absorption in the gut.', view: BACK, inside: true },
+      { label: 'Pancreas', refs: ['Pancreas'], fact: 'Beta cells answer rising glucose with insulin, alpha cells answer falling glucose with glucagon; both reach the liver first, by the portal vein.' },
+      { label: 'Liver', refs: ['Liver+'], fact: 'A target of insulin (stores glucose as glycogen), glucagon and adrenaline (break it down), and cortisol (makes new glucose); it also turns T4 into T3.' },
+      { label: 'Kidney', refs: ['Kidney'], fact: 'A target of ADH (water kept), PTH (calcium kept, calcitriol made) and aldosterone; it makes the hormone calcitriol itself.' },
+    ],
+    motion: { key: 'body:endocrine:stress', loop: true, phases: [] },
   },
   {
     key: 'digestive', label: 'Digestive organs', view: FRONT, ghost: ['integumentary'],
