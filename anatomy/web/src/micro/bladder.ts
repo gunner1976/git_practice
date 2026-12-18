@@ -83,7 +83,7 @@ const FILL = {
   URGE: 150, LIMIT: [300, 400] as [number, number],
   /** urine made in a day, litres. measured: "The normal range is one to two liters per day" (OpenStax Anatomy and Physiology 2e, 25.1 Physical Characteristics of Urine; https://openstax.org/books/anatomy-and-physiology-2e/pages/25-1-physical-characteristics-of-urine). So 350 mL gathers in about 4 to 8 hours */
   DAILY: [1, 2] as [number, number],
-  /** how long emptying takes, s. measured: mammals above about 3 kg "urinated for about 21 s" (Yang, Pham, Choo and Hu 2014, PNAS 111:11932; https://doi.org/10.1073/pnas.1402289111). Seen in the abstract as a search result gives it; the paper itself was not opened */
+  /** how long emptying takes, s. measured: "all mammals above 3 kg in weight empty their bladders over nearly constant duration of 21 ± 13 s", measured in animals (Zoo Atlanta and others), not in people (Yang, Pham, Choo and Hu 2014, PNAS 111:11932; https://doi.org/10.1073/pnas.1402289111; abstract read via Europe PMC and full text at https://pmc.ncbi.nlm.nih.gov/articles/PMC4143032/) */
   VOIDING: 21,
   /** the seconds it plays in */
   SHOWN: 20,
@@ -104,7 +104,7 @@ function filling(): Motion {
     kind: 'schematic', seconds: 6 * 3600, shown: FILL.SHOWN, loop: true, uneven: true, span: 'One filling and emptying',
     units: { per: B.U, origin: [0, 1.2 + 30 * B.U, 0] },
     note: `The two blocks of this scene are still pictures of one piece of wall, empty and full, built to the measured thicknesses given with the scene. For the motion the right-hand block is put away and the left-hand one is stretched until it is the right-hand one's size (${wide.toFixed(1)} times as wide, the lining ${B.LINING_EMPTY} to ${B.LINING_FULL} µm thick) and then let go. Only those two end states come from sources: the stretching between them is drawn, each cell simply flattened where it stands, whereas in life the cells of the middle layers also slide past one another into fewer layers and the umbrella cells unfold stored membrane.`,
-    scale: `Filling and emptying are not shown to one scale. At ${FILL.DAILY[0]} to ${FILL.DAILY[1]} litres of urine a day, the ${FILL.LIMIT[0]} to ${FILL.LIMIT[1]} mL of a full bladder take about 4 to 8 hours to gather; emptying takes about ${FILL.VOIDING} seconds. Here filling is shown in about ${Math.round((T[2] - T[1]) * FILL.SHOWN)} seconds and emptying in about ${Math.round((T[4] - T[3]) * FILL.SHOWN)}.`,
+    scale: `Filling and emptying are not shown to one scale. At ${FILL.DAILY[0]} to ${FILL.DAILY[1]} litres of urine a day, the ${FILL.LIMIT[0]} to ${FILL.LIMIT[1]} mL of a full bladder take about 4 to 8 hours to gather; emptying takes well under a minute (about ${FILL.VOIDING} ± 13 s across mammals above 3 kg, measured in animals). Here filling is shown in about ${Math.round((T[2] - T[1]) * FILL.SHOWN)} seconds and emptying in about ${Math.round((T[4] - T[3]) * FILL.SHOWN)}.`,
     phases: [
       { at: 0, name: 'Empty: a thick, folded wall',
         text: `With the bladder empty the lining (transitional epithelium, or urothelium) is five or six cells deep and its top cells, the umbrella cells, are tall and domed. The detrusor muscle under it is relaxed. (The scene shows this state on the left and the full state on the right; from here on the left block alone is shown, stretching.)` },
@@ -115,7 +115,7 @@ function filling(): Motion {
       { at: T[2], name: 'Full: the micturition reflex is let go',
         text: 'When voiding is allowed, parasympathetic fibres from the sacral cord make the detrusor contract and the internal sphincter relax, and the external sphincter is relaxed voluntarily. In an infant, or after the cord is cut off from the brain, the reflex runs by itself as soon as the bladder is stretched.' },
       { at: T[3], name: 'Emptying: the detrusor contracts',
-        text: `The detrusor squeezes from all sides and the urine leaves through the urethra in about ${FILL.VOIDING} seconds. The wall shortens and thickens, and the lining is heaped up again into many layers of tall cells, taking its spare membrane back inside.` },
+        text: `The detrusor squeezes from all sides and the urine leaves through the urethra in well under a minute (mammals heavier than about 3 kg, measured in animals, take about ${FILL.VOIDING} ± 13 seconds). The wall shortens and thickens, and the lining is heaped up again into many layers of tall cells, taking its spare membrane back inside.` },
     ],
     tracks: [...parts.map(([part, pivotY, sy, rise]) => stretch(part, pivotY, sy, rise)), ...parts.map(([part]) => hide(part)),
       { kind: 'keys', part: 'Detrusor muscle', keys: [{ at: 0, color: [1, 0.45, 0.2], tint: 0 }, { at: T[2], color: [1, 0.45, 0.2], tint: 0 }, { at: T[3], color: [1, 0.45, 0.2], tint: 0.7 }, { at: T[4], color: [1, 0.45, 0.2], tint: 0.5 }, { at: 0.97, color: [1, 0.45, 0.2], tint: 0 }] }],

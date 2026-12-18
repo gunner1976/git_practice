@@ -130,7 +130,7 @@ const TW = {
   TWITCH: 100,
   /** how long an action potential lasts, ms. measured: depolarization and repolarization "within approximately 2 milliseconds", said of a neuron (OpenStax Anatomy and Physiology 2e, 12.4 The Action Potential; https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential) */
   SPIKE: 2,
-  /** tension in a fused tetanus against one twitch. measured: "about three to four times greater than the tension of a single twitch" (OpenStax 10.4, as above) */
+  /** tension at the peak of summation (what the source calls incomplete tetanus) against one twitch. measured: "about three to four times greater than the tension of a single twitch" (OpenStax 10.4, as above) */
   TETANUS: [3, 4] as [number, number],
   /** when the tension begins to rise and when it is greatest, ms after the impulse reaches the end plate. Drawn, not measured: the source names the latent period, the contraction phase and the relaxation phase without timing them */
   LATENT_DRAWN: 8, PEAK_DRAWN: 38,
@@ -160,20 +160,20 @@ function coupling(): Motion {
     kind: 'schematic', seconds: W / 1000, shown: TW.SHOWN, loop: false, span: 'The window of the trace, with one twitch',
     units: { per: M.U, origin: [0, 1.2, 0] },
     note: `A diagram of the sequence: the order of the steps is the textbook one. A twitch of up to about ${TW.TWITCH} ms is from OpenStax Anatomy and Physiology; the shape of the tension curve, its latent period (drawn as ${TW.LATENT_DRAWN} ms) and the moment of its peak are drawn. The bands of colour mark the action potential passing; the dots are acetylcholine and calcium ions, drawn thousands of times too large, on paths that are drawn. How far the fibre shortens (${Math.round(s * 100)}%) is drawn: a fibre held at both ends would build tension without shortening.`,
-    scale: `The spread of the impulse along the fibre is drawn slowly enough to be seen (${TW.SPREAD_DRAWN} ms for this short piece) and is not to scale; the action potential itself lasts about ${TW.SPIKE} ms, so it is over before the tension has begun to rise.`,
+    scale: `The spread of the impulse along the fibre is drawn slowly enough to be seen (${TW.SPREAD_DRAWN} ms for this short piece) and is not to scale; the action potential of the muscle fibre itself lasts only a few milliseconds (about 2 to 5 ms), so it is over before the tension has risen far.`,
     phases: [
       { at: 0, name: 'The motor neuron fires', look: ['Motor axon', 'Motor end plate'],
         text: 'An action potential comes down the motor axon. One motor neuron and all the fibres its branches reach are a motor unit: they fire together, all or none. Small units, with few fibres, are recruited first and give fine control; more force means recruiting larger units and firing them faster.' },
       { at: ms(T0), name: 'Acetylcholine at the end plate', frame: plate,
         text: 'At the terminal, voltage-gated Ca²⁺ channels open and vesicles release acetylcholine into the cleft. It binds nicotinic receptors on the motor end plate: ligand-gated channels that let Na⁺ in (and some K⁺ out). The end plate depolarizes well past threshold, so every nerve impulse gives one muscle impulse. Acetylcholinesterase in the cleft then destroys the transmitter.' },
       { at: ms(T0 + 3), name: 'Action potential along the sarcolemma and down the T tubules', look: ['Muscle fibre (sarcolemma)'],
-        text: 'Voltage-gated Na⁺ channels around the end plate open, and an action potential runs along the sarcolemma in both directions. At each T tubule it turns inward, so that the middle of the fibre is reached almost as soon as its surface. This is the latent period: the membrane has fired, but no tension has appeared yet.' },
+        text: 'Voltage-gated Na⁺ channels around the end plate open, and an action potential runs along the sarcolemma in both directions. At each T tubule it turns inward, so that the middle of the fibre is reached almost as soon as its surface. This begins the latent period, which lasts until calcium has been released from the sarcoplasmic reticulum (the next step): the membrane has fired, but no tension has appeared yet.' },
       { at: ms(TL), name: 'Calcium released from the sarcoplasmic reticulum', frame: triads,
         text: 'At the triads the voltage sensor in the T tubule (the dihydropyridine receptor) is linked mechanically to the release channel (the ryanodine receptor) of the sarcoplasmic reticulum. It pulls the channel open and Ca²⁺ floods out of the store. Skeletal muscle needs no calcium from outside the cell for this, unlike cardiac muscle.' },
       { at: ms(TL + 10), name: 'Cross-bridges cycle: the contraction phase',
         text: 'Ca²⁺ binds troponin C, which shifts tropomyosin off the myosin-binding sites on actin. Myosin heads attach, pull (the power stroke), release when a new ATP binds, and re-cock as it is split. The thin filaments slide inward: the Z lines come closer, the I band and H zone narrow, and the A band keeps its length.' },
       { at: ms(TP), name: 'Relaxation',
-        text: `The Ca²⁺ pump of the sarcoplasmic reticulum (SERCA) takes the calcium back, using ATP; troponin lets go, tropomyosin covers the sites, and tension falls. A second impulse before this is over adds to the first (wave summation); at a high enough rate the twitches fuse into tetanus, with ${TW.TETANUS[0]} to ${TW.TETANUS[1]} times the tension of one twitch.` },
+        text: `The Ca²⁺ pump of the sarcoplasmic reticulum (SERCA) takes the calcium back, using ATP; troponin lets go, tropomyosin covers the sites, and tension falls. A second impulse before this is over adds to the first (wave summation); as the rate rises the tension climbs to about ${TW.TETANUS[0]} to ${TW.TETANUS[1]} times that of one twitch (incomplete tetanus), and at a still higher rate the relaxation phase disappears and the twitches fuse completely (complete tetanus).` },
     ],
     tracks: [
       { kind: 'trace', title: 'Tension of one twitch (shape drawn)', x: { label: 'Time', unit: 'ms', min: 0, max: W }, y: { label: 'tension', unit: '% of peak', min: 0, max: 110 },

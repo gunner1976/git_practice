@@ -125,7 +125,7 @@ const AP = {
   PEAK: 30, UPSTROKE: 4, PLATEAU: 175, REPOLARIZATION: 75,
   /** refractory periods, ms. measured: absolute "approximately 200 ms", relative "approximately 50 ms" (same section) */
   REFRACTORY: [200, 50] as [number, number],
-  /** speed of conduction from cell to cell in working heart muscle, m/s. measured: "primarily by cell-to-cell conduction at a velocity of about 0.5 m/sec", said of atrial muscle (Klabunde, Cardiovascular Physiology Concepts, Normal and Abnormal Electrical Conduction; https://cvphysiology.com/arrhythmias/a003). For ventricular muscle 0.3 to 0.5 m/s is the usual textbook figure: seen only in search-result snippets */
+  /** speed of conduction from cell to cell in working heart muscle, m/s. measured: "primarily by cell-to-cell conduction at a velocity of about 0.5 m/sec", said of atrial muscle (Klabunde, Cardiovascular Physiology Concepts, Normal and Abnormal Electrical Conduction; https://cvphysiology.com/arrhythmias/a003). For ventricular muscle: "The velocity of conduction of the excitatory action potential signal along both atrial and ventricular muscle fibers is about 0.3 to 0.5 m/sec" (Guyton and Hall, Textbook of Medical Physiology, Physiology of Cardiac Muscle; read in the reproduction at https://www.brainkart.com/article/Physiology-of-Cardiac-Muscle_19213/, not in the book itself). 0.5 is the top of that range */
   SPEED: 0.5,
   /** the levels of the plateau at its start and end, mV. Drawn, not measured */
   PLATEAU_DRAWN: [15, 0] as [number, number],
@@ -149,7 +149,7 @@ function excitation(): Motion {
     kind: 'schematic', seconds: W / 1000, shown: AP.SHOWN, loop: false, span: 'The window of the trace, with one action potential of a ventricular cell',
     units: { per: H.U, origin: [0, 1.2, 0] },
     note: `The shapes of these cells are real; the movement is drawn. The trace is the membrane potential of a ventricular cell, with its levels (${AP.REST} and +${AP.PEAK} mV) and the lengths of its parts from OpenStax Anatomy and Physiology; the curve between them is drawn. Each cell is coloured by that curve (red at the upstroke, orange through the plateau), each place a little later than the one above it. Nothing was recorded from this tissue: the side the impulse comes from is chosen, and the cells, which in life would shorten, are not drawn shortening.`,
-    scale: `The spread across the block is not to that scale. From cell to cell the impulse travels at about ${AP.SPEED} m/s, so in life it crosses these ${Math.round(side)} µm in less than half a millisecond and all nine cells fire almost together. Here the crossing is shown taking ${AP.CROSSING_DRAWN} ms, about ${Math.round(AP.CROSSING_DRAWN / 0.41)} times too long, so that it can be seen going from cell to cell.`,
+    scale: `The spread across the block is not to that scale. From cell to cell the impulse travels at about 0.3 to ${AP.SPEED} m/s, so in life it crosses these ${Math.round(side)} µm in well under a millisecond (about 0.4 to 0.7 ms) and all nine cells fire almost together. Here the crossing is shown taking ${AP.CROSSING_DRAWN} ms, about ${Math.round(AP.CROSSING_DRAWN / 0.41)} times too long, so that it can be seen going from cell to cell.`,
     phases: [
       { at: 0, name: 'Resting potential',
         text: `Between beats each of these cells rests at about ${AP.REST} mV. A working cell of the ventricle does not fire of its own accord: it waits for the impulse, which began in the SA node and reached the ventricle through the AV node, the bundle and the Purkinje fibres.` },
