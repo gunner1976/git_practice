@@ -19,7 +19,7 @@
  * azygos vein (where it lies in the posterior mediastinum), then over to the left venous angle. The venous angles are
  * measured: where the atlas's internal jugular and subclavian veins meet.
  * Every number is a constant below with its source; a drawing choice ends in _DRAWN. Sources opened for this file:
- *   OpenStax Anatomy and Physiology 2e (Rice University, CC BY 4.0), 21.1;
+ *   OpenStax Anatomy and Physiology 2e (Rice University, CC BY-NC-SA 4.0; cited for facts only), 21.1;
  *   Rasmussen et al. 2010, Transl Oncol 3:362 (lymph speed and pulses in the limbs of 24 healthy people; full text);
  *   breathing rate and stride time as in breathing.ts (OpenStax 22.3) and gaitdata.ts (Fukuchi et al. 2018).
  * The guide is in the README ("Motion of the body: lymph").

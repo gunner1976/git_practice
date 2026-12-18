@@ -1041,7 +1041,7 @@ which the Skin view used to carry, is under Muscular and Skeletal.)
 - **Numbers and sources.** Core 36.5–37.5 °C, 60 % of metabolic energy as heat, heat lost at rest by radiation 60 %,
   evaporation 20, convection 15, conduction 3, thermoneutral about 84 °F (OpenStax A&P 2e 24.6); insensible sweat 500 mL a
   day, 0.7–1.5 L/h when active, the digits and nose pale most (5.3); arrector pili and insulation (5.2); TRH, TSH, the
-  calorigenic effect (17.4); NSAIDs and prostaglandins (21.2); pyrogens (LPS; IL-1, IL-6, IFN-γ, TNF), PGE2, pallor,
+  calorigenic effect (17.4); NSAIDs and prostaglandins (21.2; in fever, Ricciotti and FitzGerald 2011); sympathetic fibres to sweat glands release ACh, the exception (15.1); pyrogens (LPS; IL-1, IL-6, IFN-γ, TNF), PGE2, pallor,
   shivering, the crisis, superantigen fevers above 42 °C (OpenStax Microbiology 17.5); 2–4 million eccrine glands, the
   preoptic area, acetylcholine from C fibres on M3 receptors, 2426 J per gram of sweat (Baker 2019); skin blood flow
   250 mL/min at rest (about 5 % of cardiac output), near zero in severe cold, 5–7 L/min in severe heating, reflex

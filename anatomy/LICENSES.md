@@ -112,6 +112,15 @@ Numbers averaged from open datasets and stored as code (`web/src/bodymotion/gait
 | What each muscle does, its origin and insertion (`web/src/bodymotion/muscledata.ts`, written in our own words) | OpenStax Anatomy and Physiology 2e, sections 11.3, 11.5, 11.6 (https://openstax.org/books/anatomy-and-physiology-2e); the atlas's own muscle descriptions (Z-Anatomy, from Wikipedia) | CC BY 4.0; CC BY-SA 4.0 (the atlas, already credited) | Yes (credited in the file and the README) | The muscle-action motion's table and texts |
 | Normal ranges of joint motion; the nerve to each muscle and its root levels | AAOS normal values (American Academy of Orthopaedic Surgeons 1965, as reproduced in goniometry texts) and standard anatomy textbook values: facts, written in from those usual values and not copied from any one table; not checked against an opened copy for this build (said in the file, the README and the player) | Facts carry no licence | Yes | The ranges and the nerves the muscle-action motion shows |
 
+## Textbooks cited as sources of facts
+
+OpenStax *Anatomy and Physiology 2e* and OpenStax *Microbiology* (Rice University) are cited throughout the code comments,
+notes and quiz explanations as the source of facts and numbers. Their pages state the licence **Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0** (CC BY-NC-SA 4.0; checked on openstax.org on 2026-12-18; some older comments
+here had said CC BY, now corrected). No OpenStax text, figure or image is reproduced in the app: the explanations are
+written in-house, and code comments carry only short quotations to show what a cited number rests on. Facts and numbers
+are not themselves licensed; this project is non-commercial in any case.
+
 ## Lighting
 
 | Asset | Source | License | Compatible | Use |

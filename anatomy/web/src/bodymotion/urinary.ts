@@ -25,7 +25,7 @@
  *    this mesh), the bolus volume (urine flow over wave rate), the blood speed (flow over this vessel's cross-section),
  *    the fluid left in the tubule after each segment (OpenStax's shares of 180 L), the times to the first urge.
  * Every number is a constant below with its source; a drawing choice ends in _DRAWN. Sources opened for this file:
- *   OpenStax Anatomy and Physiology 2e (Rice University, CC BY 4.0): 25.1, 25.2, 25.5, 25.6, 25.8;
+ *   OpenStax Anatomy and Physiology 2e (Rice University, CC BY-NC-SA 4.0; cited for facts only): 25.1, 25.2, 25.5, 25.6, 25.8;
  *   Kondo 1969, Nagoya J Med Sci 32:387 (ureteral peristalsis in 21 people and 19 dogs; full text);
  *   Fowler, Griffiths and de Groat 2008, Nat Rev Neurosci 9:453 (the neural control of micturition; full text);
  *   Yang, Pham, Choo and Hu 2014, PNAS 111:11932 (duration of urination, mammals; as in the scene "Bladder wall");

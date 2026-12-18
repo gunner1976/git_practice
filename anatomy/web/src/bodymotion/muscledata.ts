@@ -11,7 +11,7 @@
  *              healthy people differ from these "most commonly used normative values" (Soucie et al. 2011, Haemophilia
  *              17:500, abstract opened; https://doi.org/10.1111/j.1365-2516.2010.02399.x).
  *   ACTIONS    what each muscle does, its origin and insertion: OpenStax Anatomy and Physiology 2e, sections 11.3, 11.5 and
- *              11.6 (CC BY 4.0; https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs),
+ *              11.6 (CC BY-NC-SA 4.0, cited for facts only; https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs),
  *              and the atlas's own descriptions of the muscles (Z-Anatomy, from Wikipedia, CC BY-SA 4.0), written here in our words.
  *   NERVES     the nerve to each muscle and its root levels as the standard anatomy textbooks give them, cross-checked for this build against
  *              the infoboxes of the English Wikipedia article on each muscle (which mostly cite Moore's Clinically Oriented Anatomy,
