@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene, type Motion, type Vec3, type Track } from './kit.ts';
 
 /**
  * The lining of the small intestine: villi and the crypts between them. In micrometres, then enlarged by one factor.
@@ -98,8 +98,61 @@ function villus() {
   return { parts, facts };
 }
 
+/**
+ * Absorption, as motion: a diagram of the two ways out of a villus. Sugars and amino acids go to the blood, fats to the
+ * lymph. Nothing is timed: no rate of absorption for one villus was found.
+ */
+const ABS = {
+  /** the absorbing surface of the small intestine, square metres. reference: approximately 200, the folds, villi and microvilli together increasing it more than 600-fold (OpenStax Anatomy and Physiology 2e, section 23.5; https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines) */
+  SURFACE: 200, FOLD: 600,
+  /** how long the loop is said to stand for: a drawing choice (a steady flow has no beginning or end) */
+  LOOP_S_DRAWN: 60,
+};
+function absorption(): Motion {
+  const H = I.VILLUS[0], W = I.VILLUS[1] / 2, x = 130, z = 130, sy = -6 - I.CRYPT[0] - 120;
+  // the capillaries of the opened villus, as they are built (seven strands under the lining)
+  const net: Vec3[][] = [];
+  for (let k = 0; k < 7; k++) { const a0 = (k / 7) * Math.PI * 2, pts: Vec3[] = []; for (let j = 0; j <= 12; j++) { const y = 20 + (j / 12) * (H - 60), a = a0 + Math.sin(j * 0.9 + k) * 0.35, r = (W - I.ENTEROCYTE - 6) * (y > H - W ? Math.sqrt(Math.max(0.05, 1 - ((y - (H - W)) / W) ** 2)) : 1); pts.push([x + Math.sin(a) * r, y, z + Math.cos(a) * r]); } net.push(pts); }
+  // blood: up the arteriole, up one strand and down the next, down the venule
+  const blood: Vec3[][] = [0, 2, 4].map((k) => [[x + 20, sy, 80], [x + 20, 20, z + 20], ...net[k], ...[...net[k + 1]].reverse(), [x - 20, 20, z - 20], [x - 20, sy, -80]] as Vec3[]);
+  // from the lumen through the lining: the side of the villus that is left standing (the near side is cut away), at several heights
+  const cross = (inner: (y: number, a: number) => Vec3, n: number, shift: number): Vec3[][] => Array.from({ length: n }, (_, k) => { const y = 90 + ((k * 0.618 + shift) % 1) * (H - 240), a = Math.PI * (0.55 + 1.15 * ((k * 0.382 + shift) % 1)), wide = W * (1 + 0.12 * (1 - y / H));
+    return [[x + Math.sin(a) * (wide + 38), y, z + Math.cos(a) * (wide + 38)], [x + Math.sin(a) * (wide - 4), y, z + Math.cos(a) * (wide - 4)], [x + Math.sin(a) * (wide - I.ENTEROCYTE), y, z + Math.cos(a) * (wide - I.ENTEROCYTE)], inner(y, a)] as Vec3[]; });
+  const toBlood = cross((y, a) => [x + Math.sin(a) * 23, y + 12, z + Math.cos(a) * 23], 26, 0.1), toLymph = cross((y) => [x, Math.min(y + 10, H - 130), z], 18, 0.55);
+  const middle: [Vec3, Vec3] = [[30, 240, 30], [240, 580, 240]], base: [Vec3, Vec3] = [[30, -480, -210], [230, 120, 230]];
+  const SUGAR = 'Sugars and amino acids', FAT = 'Fat (as chylomicrons)';
+  const tracks: Track[] = [
+    { kind: 'flow', name: 'Blood', paths: blood, count: 150, radius: 6.5, colors: [[1, 0.12, 0.08], [1, 0.12, 0.08], [0.6, 0.2, 0.6], [0.35, 0.3, 0.95], [0.35, 0.3, 0.95]], laps: 2 },
+    { kind: 'flow', name: SUGAR, paths: toBlood, count: 150, radius: 4, spread: 5, colors: [[1, 0.85, 0.2]], laps: 4 },
+    { kind: 'flow', name: FAT, paths: toLymph, count: 100, radius: 5, spread: 5, colors: [[1, 1, 0.92]], laps: 4 },
+    // the lacteal: up to the dots that enter it there is nothing to see inside a closed tube, so they ride on its wall, and run down to the lymph vessel
+    { kind: 'flow', name: FAT, paths: [[[x, H - 130, z], [x, -40, z]]], count: 70, radius: 5, spread: I.LACTEAL / 2 + 3, colors: [[1, 1, 0.92]], laps: 2 },
+    { kind: 'flow', name: FAT, paths: [[[x, -40, z], [x, sy - 20, -200]]], count: 26, radius: 10, colors: [[1, 1, 0.92]], laps: 3 },
+    { kind: 'keys', part: 'Lacteal', keys: [{ at: 0.56, color: [1, 1, 0.8], tint: 0 }, { at: 0.62, color: [1, 1, 0.8], tint: 0.6 }, { at: 0.96, color: [1, 1, 0.8], tint: 0.6 }, { at: 1, color: [1, 1, 0.8], tint: 0 }] },
+  ];
+  return {
+    kind: 'schematic', seconds: ABS.LOOP_S_DRAWN, shown: 30, loop: true, span: 'A minute of steady absorption', uneven: true,
+    units: { per: I.U, origin: [0, 1.25, 0] },
+    note: 'A diagram of the two routes of absorption, drawn on the opened villus of this scene: what crosses the lining and where it goes are the textbook account (OpenStax Anatomy and Physiology, sections 23.5 and 23.7). Nothing is measured or timed. The dots stand for molecules and for droplets of fat and are drawn enormously too large; their paths are drawn; the dots in the lacteal ride on its wall so that they can be seen.',
+    scale: 'The dots show the routes, not the speed: no rate for a single villus was found, so nothing here is timed, and the two routes run at once though the captions take them in turn.',
+    phases: [
+      { at: 0, name: 'Digested food reaches the lining', look: ['Villus (absorptive epithelium)'],
+        text: `By the time food reaches the villi it has been cut down by pancreatic enzymes; enzymes fixed in the brush border finish the job, giving single sugars and amino acids. The folds, the villi and the microvilli multiply the surface more than ${ABS.FOLD} times, to about ${ABS.SURFACE} m², and most absorption happens in the duodenum and jejunum.` },
+      { at: 0.2, name: 'Sugars and amino acids: in with sodium', frame: middle,
+        text: 'Glucose, galactose and most amino acids enter the absorptive cell by cotransport with sodium: the sodium-potassium pump on the other side of the cell keeps sodium low inside, and that gradient drags them in against their own (secondary active transport). Fructose enters by facilitated diffusion. They leave the far side of the cell by carriers and diffuse into the capillaries.' },
+      { at: 0.4, name: 'By the blood to the liver', frame: base,
+        text: 'The capillaries of the villus drain to venules, the venules to the hepatic portal vein, and the portal vein runs to the liver. So everything water-soluble that is absorbed passes the liver before it reaches the rest of the body: the liver stores glucose as glycogen and deals with amino acids and drugs (first-pass metabolism).' },
+      { at: 0.6, name: 'Fats: rebuilt, and packed as chylomicrons', frame: middle,
+        text: 'Fats take another route. Bile salts hold fatty acids and monoglycerides in micelles, from which they diffuse straight through the cell membrane. Inside the cell they are rebuilt into triglycerides, coated with protein and released as chylomicrons. These are too big to enter a blood capillary, so they go into the lacteal, the lymph capillary in the middle of the villus.' },
+      { at: 0.8, name: 'By the lymph, past the liver', frame: base,
+        text: 'The lacteal drains to the lymph vessels of the gut, and these to the thoracic duct, which empties into the veins at the root of the neck (left subclavian). So absorbed fat reaches the blood without passing the liver first. Short-chain fatty acids are the exception: they are small enough to go by the blood.' },
+    ],
+    tracks,
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'villus', title: 'Intestinal villi', view: [0.35, 0.3, 1], organ: ['Digestive canal'], study: ['digestive'], build: villus,
+  key: 'villus', title: 'Intestinal villi', view: [0.35, 0.3, 1], organ: ['Digestive canal'], study: ['digestive'], build: villus, motion: absorption(),
   names: ["Villus (absorptive epithelium)", "Goblet cells", "Lacteal", "Capillaries", "Smooth muscle of the villus", "Crypts (intestinal glands)", "Stem cells", "Paneth cells", "Muscularis mucosae", "Vessels of the submucosa"],
   of: (o) => o.system === 'digestive' && /intestine|duodenum|jejunum|ileum/i.test(o.name),
   blurb: 'The lining of the small intestine: four villi, one cut open to show its lacteal and capillaries, and the crypts between them.',

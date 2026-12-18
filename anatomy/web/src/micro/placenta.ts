@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene, type Motion, type Vec3, type Track } from './kit.ts';
 
 /**
  * Villi of the placenta, at term. In micrometres, then enlarged by one factor. "reference": the usual value of
@@ -84,8 +84,61 @@ function placenta() {
   return { parts, facts };
 }
 
+/**
+ * Exchange in the placenta, as motion: a diagram. The mother's blood washes over the villi, the fetus's blood runs
+ * inside them, and gases and nutrients cross the wall between; the two bloods never mix.
+ */
+const X = {
+  /** the mother's blood flowing through the placenta at term, mL a minute. seen in a search result only: about 600-700, 80% of the flow to the uterus (Wang and Zhao 2010, Vascular Biology of the Placenta, chapter 2, NCBI Bookshelf NBK53254; the page itself could not be opened from here) */
+  MATERNAL_FLOW: [600, 700] as [number, number],
+  /** oxygen saturation of the fetal blood going to and coming from the placenta, per cent. measured: descending aorta (which feeds the umbilical arteries) about 55; umbilical vein 80-85 (Rudolph 2009, Congenital Diseases of the Heart, 3rd ed., chapter 1; https://catalogimages.wiley.com/images/db/pdf/9781405162456.excerpt.pdf). Animal: fetal lamb */
+  SAT: [55, 82] as [number, number],
+  /** how long the loop is said to stand for: a drawing choice (a steady flow has no beginning or end) */
+  LOOP_S_DRAWN: 60,
+};
+function exchange(): Motion {
+  const R = L.VILLUS / 2, top = 300, bot = -230, mid = (top + 50 + bot - 60) / 2;
+  const add = (a: Vec3, b: Vec3, f = 1): Vec3 => [a[0] + b[0] * f, a[1] + b[1] * f, a[2] + b[2] * f];
+  // the middle villus, which is the opened one: its two capillaries as they are built
+  const fork: Vec3 = [0, 130, 0], e: Vec3 = [0, -90, 30], d: Vec3 = [e[0] - fork[0], e[1] - fork[1], e[2] - fork[2]], len = Math.hypot(...d), u: Vec3 = [d[0] / len, d[1] / len, d[2] / len];
+  const sl = Math.hypot(u[1], u[0]), side: Vec3 = [u[1] / sl, -u[0] / sl, 0], m: Vec3 = add(fork, d, 0.5), tip = add(e, u, R * 0.45);
+  const down: Vec3[] = [add(fork, side, -10), add(m, side, -R * 0.55), add(e, side, -R * 0.5), tip], up: Vec3[] = [tip, add(e, side, R * 0.5), add(m, side, R * 0.55), add(fork, side, 10)];
+  // the mother's blood: up from the mouth of the spiral artery as a fountain, over the villi (in front of them and behind), and down to the vein
+  const wash: Vec3[][] = Array.from({ length: 10 }, (_, k) => { const zz = (k % 2 ? -1 : 1) * (58 + (k % 3) * 9), hi = 120 + (k % 5) * 38, over = -60 + (k % 4) * 45;
+    return [[-150, bot - 50, 30], [-150, bot + 30, 30], [-150 + (k % 3) * 20, bot + 150, zz], [over, hi, zz], [over + 120, hi - 60, zz], [150, bot + 120, zz * 0.6], [120, bot + 20, -30], [120, bot - 50, -30]] as Vec3[]; });
+  // across the wall of the opened villus: from the space outside, through the covering, to a capillary inside (and back)
+  const cross = (n: number, shift: number, inner: number): Vec3[][] => Array.from({ length: n }, (_, k) => { const f = 0.22 + 0.7 * ((k * 0.618 + shift) % 1), a = Math.PI * (0.8 + 1.4 * ((k * 0.382 + shift) % 1)), c = add(fork, d, f), n1: Vec3 = [Math.sin(a), 0, Math.cos(a)];
+    return [add(c, n1, R + 26), add(c, n1, R + 2), add(c, n1, R - L.SYN - 3), add(c, side, (Math.sin(a) < 0 ? 1 : -1) * inner)] as Vec3[]; });
+  const inward = cross(22, 0.2, R * 0.5), outward = cross(16, 0.7, R * 0.5).map((p) => [...p].reverse());
+  const poor: Vec3 = [0.3, 0.32, 1], rich: Vec3 = [1, 0.12, 0.08];
+  const villus: [Vec3, Vec3] = [[-75, -140, -60], [95, 150, 100]], seen: Vec3 = [1, 0.12, 0.75];
+  const tracks: Track[] = [
+    { kind: 'flow', name: "Mother's blood", paths: wash, count: 170, radius: 4.5, spread: 12, colors: [[1, 0.1, 0.06], [1, 0.1, 0.06], [0.95, 0.12, 0.1], [0.7, 0.1, 0.2], [0.55, 0.1, 0.3]], laps: 2 },
+    { kind: 'flow', name: "Fetus's blood", paths: [[...down, ...up.slice(1)]], count: 34, radius: 8, colors: [poor, poor, [0.7, 0.2, 0.55], rich, rich], laps: 3 },
+    { kind: 'flow', name: 'Oxygen and nutrients, to the fetus', paths: inward, count: 80, radius: 2.4, spread: 3, colors: [[0.6, 0.95, 1]], laps: 4 },
+    { kind: 'flow', name: 'Carbon dioxide and wastes, to the mother', paths: outward, count: 60, radius: 2.4, spread: 3, colors: [[1, 0.9, 0.35]], laps: 4 },
+  ];
+  return {
+    kind: 'schematic', seconds: X.LOOP_S_DRAWN, shown: 30, loop: true, span: 'A minute of steady flow', uneven: true,
+    units: { per: L.U, origin: [0, 1.2 - mid * L.U, 0] },
+    note: 'A diagram of exchange in the placenta, drawn on this scene\'s parts: which blood flows where and what crosses the wall of the villus are the textbook account (OpenStax Anatomy and Physiology, section 28.2). Nothing is tracked or timed. The dots of blood are about the size of red cells; the dots that cross the wall stand for molecules and are drawn enormously too large. The fetus\'s blood is shown only in the opened villus.',
+    scale: `The dots show the routes, not the speed: nothing here is timed. At term about ${X.MATERNAL_FLOW[0]} to ${X.MATERNAL_FLOW[1]} mL of the mother's blood passes through the whole placenta each minute (a figure we saw quoted but could not open at its source).`,
+    phases: [
+      { at: 0, name: "The mother's blood enters the space", look: ['Spiral artery', 'Maternal blood', 'Decidua'],
+        text: "The spiral arteries of the uterus open straight into the space between the villi. The mother's blood spurts in, spreads up toward the chorionic plate and washes over the villi: here it is outside any vessel, in direct contact with the syncytiotrophoblast, which is fetal tissue." },
+      { at: 0.25, name: "The fetus's blood arrives, poor in oxygen", frame: villus, from: seen,
+        text: `Inside each villus run the fetus's own capillaries. Their blood comes from the two umbilical arteries, which carry blood away from the fetal heart: it is poor in oxygen (about ${X.SAT[0]}% saturated, in fetal lambs) and loaded with carbon dioxide and urea. Arteries are named for the direction of flow, not for what they carry.` },
+      { at: 0.5, name: 'Exchange across the wall of the villus', frame: villus, from: seen,
+        text: "Oxygen and carbon dioxide cross by simple diffusion, each down its own gradient. Fetal haemoglobin binds oxygen more tightly than the mother's, so oxygen moves to the fetus even at the low pressures of the placenta. Glucose crosses by facilitated diffusion, amino acids by active transport, and IgG antibodies are carried across. The two bloods never mix: the syncytiotrophoblast and the capillary wall always lie between them." },
+      { at: 0.75, name: 'Both bloods leave', look: ['Fetal vessels to the umbilical vein', 'Uterine vein', 'Chorionic plate'],
+        text: `The fetus's blood, now rich in oxygen (about ${X.SAT[1]}%), gathers into the single umbilical vein and returns to the fetus. The mother's blood, having given up oxygen and taken on the fetus's wastes, drains from the floor of the space into the uterine veins. The placenta is the fetus's lung, gut and kidney at once.` },
+    ],
+    tracks,
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'placenta', title: 'Placenta: the villi', view: [0.25, 0.15, 1], study: ['reproductive'], build: placenta,
+  key: 'placenta', title: 'Placenta: the villi', view: [0.25, 0.15, 1], study: ['reproductive'], build: placenta, motion: exchange(),
   names: ["Syncytiotrophoblast", "Cytotrophoblast", "Fetal vessels from the umbilical arteries", "Fetal vessels to the umbilical vein", "Maternal blood", "Spiral artery", "Uterine vein", "Chorionic plate", "Decidua"],
   of: () => false,
   blurb: 'Where mother and fetus exchange: villi carrying the fetus\'s capillaries, covered by the syncytiotrophoblast and bathed in the mother\'s blood.',

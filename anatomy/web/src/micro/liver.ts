@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * A liver lobule. In micrometres, then enlarged by one factor. "reference": the usual value of histology texts
@@ -92,8 +92,64 @@ function liver() {
   return { parts, facts };
 }
 
+/**
+ * The two flows of the lobule, as motion: blood inward along the sinusoids, bile outward along the canaliculi. A diagram
+ * of the directions; one speed is measured (in mice) and sets the time scale.
+ */
+const FLOW = {
+  /** how fast red cells move along a sinusoid, micrometres a second. measured: 325.68 +/- 112.66 in the control group, by two-photon microscopy of the living liver (Ma et al. 2019, World J Gastroenterol 25:1355, "Hemodynamic changes in hepatic sinusoids of hepatic steatosis mice"; https://pmc.ncbi.nlm.nih.gov/articles/PMC6429340/). Animal: mouse (C57BL/6, under anaesthesia) */
+  SINUSOID_SPEED: 326,
+  /** the length of a sinusoid as drawn here, micrometres: from the edge of the lobule to the central vein (half the lobule less the vein and the margin) */
+  SINUSOID_DRAWN: 450,
+  /** the time to cross the lobule, seconds: our arithmetic, the drawn length over the measured speed */
+  get CROSS_S() { return Math.round((this.SINUSOID_DRAWN / this.SINUSOID_SPEED) * 10) / 10; },
+};
+function lobuleFlow(): Motion {
+  const A = L.LOBULE / 2, HT = 6 * L.CELL, C = L.CELL, n = 48, yS = HT - C * 0.6, yB = HT + 3;
+  const reach = (t: number) => { const a = ((t % (Math.PI / 3)) + Math.PI / 3) % (Math.PI / 3) - Math.PI / 6; return A / Math.cos(a); };
+  const corner = (k: number) => { const t = Math.PI / 6 + k * Math.PI / 3, r = A / Math.cos(Math.PI / 6); return [Math.cos(t) * r, Math.sin(t) * r] as [number, number]; };
+  /** the nearest corner to a direction, and the three things that stand there */
+  const triad = (t: number) => { const k = Math.floor((((t % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (Math.PI / 3)), [cx, cz] = corner(k), r = Math.hypot(cx, cz), ox = cx / r, oz = cz / r, sx = -oz, sz = ox;
+    return { vein: [cx - ox * 6, cz - oz * 6], artery: [cx + sx * 30 + ox * 8, cz + sz * 30 + oz * 8], duct: [cx - sx * 28 + ox * 10, cz - sz * 28 + oz * 10] }; };
+  const fromVein: Vec3[][] = [], fromArtery: Vec3[][] = [], bile: Vec3[][] = [];
+  for (let k = 0; k < n; k++) {
+    const t = (k / n) * Math.PI * 2 + 0.03, r0 = k % 4 === 0 ? L.CENTRAL / 2 + 14 : k % 2 === 0 ? 190 : 330, r1 = reach(t) - 40;
+    const ts = t + Math.PI / n, dx = Math.cos(ts), dz = Math.sin(ts), rs = Math.max(L.CENTRAL / 2, r0 - 60), re = reach(ts) - 45, at = triad(ts);
+    // a sinusoid that is drawn short joins its neighbour that reaches the vein (real sinusoids branch and join all the way in)
+    const kl = Math.round(k / 4) * 4, tl = (kl / n) * Math.PI * 2 + 0.03 + Math.PI / n, join: Vec3[] = rs > L.CENTRAL / 2 ? [[Math.cos(tl) * rs * 0.8, yS, Math.sin(tl) * rs * 0.8]] : [];
+    const inward: Vec3[] = [[dx * re, yS, dz * re], [dx * rs, yS, dz * rs], ...join, [Math.cos(tl) * (L.CENTRAL / 2 - 6), yS - 6, Math.sin(tl) * (L.CENTRAL / 2 - 6)], [Math.cos(tl) * 12, yS - 50, Math.sin(tl) * 12]];
+    fromVein.push([[at.vein[0], yS, at.vein[1]], ...inward]);
+    if (k % 2 === 0) fromArtery.push([[at.artery[0], yS, at.artery[1]], ...inward]);
+    const bt = triad(t);
+    bile.push([[Math.cos(t) * r0, yB, Math.sin(t) * r0], [Math.cos(t) * r1, yB, Math.sin(t) * r1], [bt.duct[0], yB + 2, bt.duct[1]], [bt.duct[0], yB + 36, bt.duct[1]]]);
+  }
+  return {
+    kind: 'schematic', seconds: FLOW.CROSS_S, shown: 10, loop: true, span: 'Blood crossing the lobule, from its edge to the central vein',
+    units: { per: L.U, origin: [0, 1.15, 0] },
+    note: `A diagram of the two flows of the liver lobule, drawn on this scene's parts: blood inward along the sinusoids, bile outward along the canaliculi. The directions are the textbook ones. The time scale comes from one measurement, the speed of red cells in the sinusoids of living mice (${FLOW.SINUSOID_SPEED} µm a second; Ma and others 2019), applied to the ${FLOW.SINUSOID_DRAWN} µm of a sinusoid as drawn here; the paths of the dots are drawn, not tracked. The dots of blood are drawn a little wider than a sinusoid and those of bile several times wider than a canaliculus, so that both can be seen.`,
+    scale: 'Only the blood is timed. How fast bile moves along a canaliculus is not a number we found, and it is drawn at the speed of the blood.',
+    phases: [
+      { at: 0, name: 'Blood arrives two ways', frame: [[250, 60, 100], [620, 200, 440]],
+        text: 'At each corner of the lobule stands a portal triad. The portal venule brings most of the blood: it comes from the capillaries of the gut, so it is poor in oxygen but loaded with what was just absorbed. The hepatic arteriole brings a smaller stream of oxygen-rich blood from the aorta. The two mix as they enter the sinusoids.' },
+      { at: 0.25, name: 'Along the sinusoid: the hepatocytes work on it', frame: [[30, 80, -40], [480, 190, 330]],
+        text: 'The mixed blood runs inward between the plates of hepatocytes. The wall of a sinusoid is full of gaps, so plasma bathes the cells directly. They take up glucose and store it as glycogen (or release it), take up amino acids, make urea from ammonia and make the plasma proteins, and detoxify drugs. Kupffer cells in the sinusoid eat bacteria and worn-out red cells. This is why everything absorbed from the gut passes the liver first.' },
+      { at: 0.5, name: 'Out by the central vein', frame: [[-170, 40, -170], [170, 200, 170]],
+        text: 'The sinusoids empty into the central vein in the middle of the lobule. Central veins join into the hepatic veins, which enter the inferior vena cava just below the heart. So the liver lies between two sets of capillaries: those of the gut and its own sinusoids. That arrangement is a portal system.' },
+      { at: 0.75, name: 'Bile runs the other way', frame: [[150, 110, 40], [620, 200, 450]],
+        text: 'Hepatocytes secrete bile (bile salts, cholesterol, and bilirubin from broken-down haem) into the canaliculi, fine channels between neighbouring cells that never touch the blood. Bile flows outward, against the blood, to the bile ductule of the triad, then by the hepatic ducts to the gallbladder, where it is stored and concentrated, and to the duodenum, where bile salts emulsify fat.' },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'Blood from the gut (portal vein)', paths: fromVein, count: 290, radius: 6.5, colors: [[0.5, 0.3, 0.95], [0.55, 0.25, 0.8], [0.45, 0.25, 0.75], [0.3, 0.3, 0.8]], laps: 1 },
+      { kind: 'flow', name: 'Blood from the aorta (hepatic artery)', paths: fromArtery, count: 100, radius: 6.5, colors: [[1, 0.15, 0.1], [0.8, 0.2, 0.45], [0.45, 0.25, 0.75], [0.3, 0.3, 0.8]], laps: 1 },
+      { kind: 'flow', name: 'Blood leaving (central vein)', paths: [[[5, yS - 40, 4], [8, 40, -6], [-4, -60, 5], [0, -200, 0]]], count: 30, radius: 6.5, spread: 22, colors: [[0.3, 0.3, 0.8]], laps: 1 },
+      { kind: 'flow', name: 'Bile', paths: bile, count: 190, radius: 3.5, colors: [[0.55, 0.9, 0.15]], laps: 1 },
+      { kind: 'keys', part: 'Kupffer cells', glow: 0.6, keys: [{ at: 0.22, color: [0.75, 0.7, 1], tint: 0 }, { at: 0.28, color: [0.75, 0.7, 1], tint: 0.9 }, { at: 0.46, color: [0.75, 0.7, 1], tint: 0.9 }, { at: 0.52, color: [0.75, 0.7, 1], tint: 0 }] },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'liver', title: 'Liver lobule', view: [0.3, 0.75, 1], organ: ['Liver'], study: ['digestive'], build: liver,
+  key: 'liver', title: 'Liver lobule', view: [0.3, 0.75, 1], organ: ['Liver'], study: ['digestive'], build: liver, motion: lobuleFlow(),
   names: ["Hepatocytes", "Sinusoids", "Central vein", "Portal venule", "Hepatic arteriole", "Bile ductule", "Bile canaliculi", "Kupffer cells", "Edge of the lobule"],
   of: (o) => o.tissue === 'liver',
   blurb: 'One lobule of the liver in slice: plates of hepatocytes round the central vein, with a portal triad at each corner.',

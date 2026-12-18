@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, merge, V, tube, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, merge, V, tube, type MicroPart, type MicroScene, type Motion, type Vec3, type Track } from './kit.ts';
 
 /**
  * The circulation of the fetus at term: the three shunts. In millimetres, then enlarged by one factor. "reference":
@@ -89,8 +89,80 @@ function fetal() {
   return { parts, facts };
 }
 
+/**
+ * The fetal circulation as motion: two streams of dots that follow the blood through the three shunts, coloured by how
+ * much oxygen it carries. A diagram of the route. The saturations are measured ones; the speed of the dots is not.
+ */
+const O = {
+  /** oxygen saturation of the blood, per cent, by place. measured: umbilical vein about 80-85; superior vena cava, and inferior vena cava below the liver, 35-40; right ventricle and pulmonary artery about 50; left ventricle and ascending aorta about 65; descending aorta about 55 (Rudolph 2009, Congenital Diseases of the Heart, 3rd ed., chapter 1 "The fetal circulation", Wiley; https://catalogimages.wiley.com/images/db/pdf/9781405162456.excerpt.pdf). Animal: fetal lambs with catheters left in place, late in gestation; the chapter says the values of the human fetus in the womb "are not well defined" */
+  UV: 82, CAVA: 38, RV: 50, LV: 65, DESC: 55,
+  /** the share of the umbilical vein's blood that takes the ductus venosus past the liver, per cent. measured: about 55 on average, range 20-90 (same chapter). Animal: fetal lamb */
+  DUCTUS_VENOSUS: 55,
+  /** the share of the combined output of the two ventricles that goes through the lungs, per cent. measured: 7-9 at term in fetal lambs; in human fetuses about 13 before 20 weeks and about 25 after 32 weeks, by ultrasound (same chapter) */
+  LUNGS: [8, 25] as [number, number],
+  /** the combined output of the two ventricles, millilitres a minute for each kilogram of the fetus. measured: about 400-450 in the human fetus in the last third of gestation, 450-500 in fetal lambs (same chapter) */
+  OUTPUT: [400, 450] as [number, number],
+  /** how long the loop is said to stand for: a drawing choice (a steady flow has no beginning or end) */
+  LOOP_S_DRAWN: 60,
+};
+function shunts(): Motion {
+  /** a colour for a saturation: blue at the poorest blood of the fetus, red at the richest */
+  const tone = (s: number): Vec3 => { const u = Math.min(1, Math.max(0, (s - 35) / 50)); return [0.2 + 0.78 * u, 0.26 - 0.14 * u, 0.9 - 0.82 * u]; };
+  /** a stretch of a vessel as a stream of dots. The dots ride on the wall of the vessel (scattered just outside it), because dots inside a closed tube could not be seen; a vessel thinner than a dot carries them as beads */
+  const ball = 1.5, pace = 150;
+  const run = (name: string, pts: Vec3[], r: number, sats: number[], laps?: number): Track => {
+    const len = pts.reduce((a, q, k) => (k ? a + Math.hypot(q[0] - pts[k - 1][0], q[1] - pts[k - 1][1], q[2] - pts[k - 1][2]) : 0), 0);
+    return { kind: 'flow', name, paths: [pts], count: Math.max(4, Math.round((len / 5) * (r > ball ? 1.6 : 1))), radius: r >= 2 ? ball : 1.2, spread: r > ball ? r + ball * 0.5 : 0, laps: laps ?? Math.max(1, Math.round(pace / len)), colors: sats.map(tone) };
+  };
+  const RICH = 'Richer blood (from the placenta)', POOR = 'Poorer blood (from the body)';
+  const streams: Track[] = [
+    // the rich stream: umbilical vein, ductus venosus, inferior vena cava, across the atria, left ventricle, aorta, head
+    run(RICH, [[112, -92, 72], [72, -64, 84], [32, -40, 62], [0, -34, 34], [-3, -22, 28], [-7, -4, 18], [-9, 6, 8]], F.UV / 2, [O.UV]),
+    run(RICH, [[-9, 6, 8], [-10, 14, 0], [-11, 24, -5]], F.DV / 2, [O.UV], 5),
+    run(RICH, [[-11, 24, -5], [-11, 30, -6], [-13, 58, 0]], F.CAVA / 2, [O.UV, 70]),
+    run(RICH, [[-13, 60, 12.5], [-13, 70, 13], [-3, 73, 9.5], [8, 75, 2.5], [12, 62, 8.5], [12, 52, 10]], 0, [70, 67, O.LV], 3),
+    run(RICH, [[10, 64, 0], [6, 82, 2], [6, 98, -2]], F.AORTA / 2, [O.LV]),
+    run(RICH, [[6, 99, -3], [4, 112, -4], [2, 124, -4]], 2, [O.LV]), run(RICH, [[9, 101, -8], [14, 114, -8], [16, 124, -8]], 2, [O.LV]),
+    // the poor stream: superior vena cava, right atrium and ventricle, pulmonary trunk, ductus arteriosus, descending aorta, umbilical arteries
+    run(POOR, [[-17, 122, -4], [-16, 100, -2], [-14, 82, 0]], F.CAVA / 2, [O.CAVA]),
+    run(POOR, [[-15, 80, 9], [-12, 68, 12.5], [-7, 57, 17.5], [-4, 47, 18.5]], 0, [O.CAVA, O.RV], 3),
+    run(POOR, [[-4, 62, 10], [-1, 78, 8], [2, 90, 0]], F.PT / 2, [O.RV]),
+    run(POOR, [[2, 90, 0], [7, 95, -6], [11, 96, -12]], F.DA / 2, [O.RV, O.DESC]),
+    run(POOR, [[11, 96, -14], [9, 60, -18], [7, 0, -18], [5, -52, -16]], F.AORTA / 2, [O.DESC]),
+    ...[-1, 1].map((s) => run(POOR, [[5 + s * 9, -62, -14], [s * 16, -60, 4], [s * 9, -44, 26], [s * 3, -36, 33], [s * 3 + 30, -44, 60], [s * 3 + 70, -70, 80], [110 + s * 6, -96, 70 + s * 4]], F.UA / 2, [O.DESC])),
+    // poor blood from the legs, which keeps for the most part to the right heart; and the trickle through the lungs
+    run(POOR, [[-10, -40, -14], [-10, 0, -12], [-11, 24, -5]], F.CAVA / 2, [O.CAVA]),
+    run(POOR, [[2, 90, 0], [-10, 92, -8], [-24, 86, -10]], 1.5, [O.RV], 1), run(POOR, [[2, 90, 0], [12, 94, -10], [26, 86, -12]], 1.5, [O.RV], 1),
+  ];
+  const sat = `${O.UV}%`;
+  return {
+    kind: 'schematic', seconds: O.LOOP_S_DRAWN, shown: 30, loop: true, span: 'A minute of steady flow', uneven: true,
+    units: { per: F.U, origin: [-70 * F.U, 1.2 + 20 * F.U, 0] },
+    note: 'A diagram of the route of the blood before birth, drawn on this scene\'s vessels: two streams of dots, coloured by the oxygen saturation measured at each place in fetal lambs (Rudolph 2009, chapter 1). The dots are drawn far larger than blood cells and ride on the outside of the vessels and across the front of the heart, where they can be seen (the blood is inside); their speed is not to scale, and the beat of the heart is not drawn.',
+    scale: `The dots show the route and how rich the blood is, not how fast it goes: nothing here is timed. In life the two ventricles together pump about ${O.OUTPUT[0]} to ${O.OUTPUT[1]} mL a minute for each kilogram of the fetus, and they work side by side, not one after the other as they do after birth.`,
+    phases: [
+      { at: 0, name: 'From the placenta: the umbilical vein', look: ['Umbilical vein', 'Placenta and cord'],
+        text: `The fetus does not breathe: its blood takes up oxygen in the placenta. The umbilical vein carries that blood to the fetus. It is a vein because it runs toward the heart, yet it holds the richest blood of all, about ${sat} saturated (measured in fetal lambs).` },
+      { at: 0.17, name: 'First shunt: the ductus venosus', look: ['Ductus venosus', 'Liver', 'Inferior vena cava'],
+        text: `At the liver about half of this blood (${O.DUCTUS_VENOSUS}% on average) takes the ductus venosus straight into the inferior vena cava, past the liver's sinusoids. There it meets the poor blood coming up from the legs (${O.CAVA}%), but the two streams mix only in part.` },
+      { at: 0.34, name: 'Second shunt: the foramen ovale', look: ['Foramen ovale', 'Right atrium and ventricle', 'Left atrium and ventricle'],
+        text: `In the right atrium the rich stream from the inferior vena cava is aimed at the foramen ovale, a flap-covered hole in the wall between the atria, and passes into the left atrium without going through the lungs. Pressure is higher on the right side than on the left before birth, which is what keeps the flap open.` },
+      { at: 0.5, name: 'Left heart: the best blood to the heart and brain', look: ['Left atrium and ventricle', 'Aorta'],
+        text: `The left ventricle pumps this blood (about ${O.LV}% saturated) into the ascending aorta, and the first branches of the aorta are the coronary arteries and the arteries to the head. So the heart muscle and the brain get the richest blood the fetus has.` },
+      { at: 0.64, name: 'Right heart, and the third shunt: the ductus arteriosus', look: ['Superior vena cava', 'Pulmonary trunk', 'Ductus arteriosus', 'Lungs (not yet breathing)'],
+        text: `Poor blood from the head (${O.CAVA}%) comes down the superior vena cava, through the right atrium into the right ventricle, and out into the pulmonary trunk. The lungs are full of fluid and their vessels are tightly constricted, so their resistance is high: most of this blood turns through the ductus arteriosus into the aorta instead. Only ${O.LUNGS[0]} to ${O.LUNGS[1]}% of the heart's output goes through the lungs.` },
+      { at: 0.82, name: 'Back to the placenta: the umbilical arteries', look: ['Aorta', 'Umbilical arteries', 'Placenta and cord'],
+        text: `The ductus arteriosus joins the aorta after the branches to the head, so the lower body gets a poorer mixture (about ${O.DESC}%). Much of it leaves by the two umbilical arteries, branches of the internal iliac arteries, for the placenta, where it gives up carbon dioxide and takes on oxygen. At birth the first breaths open the lungs, pressure on the left rises above the right, and all three shunts close.` },
+    ],
+    tracks: [
+      ...streams,
+      { kind: 'keys', part: 'Foramen ovale', glow: 0.7, keys: [{ at: 0.3, color: [1, 0.9, 0.3], tint: 0 }, { at: 0.36, color: [1, 0.9, 0.3], tint: 1 }, { at: 0.48, color: [1, 0.9, 0.3], tint: 1 }, { at: 0.54, color: [1, 0.9, 0.3], tint: 0 }] },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'fetal', title: 'Fetal circulation', view: [0.1, 0.1, 1], study: ['circulatory', 'reproductive'], organ: ['Heart'], build: fetal, first: 'Left atrium and ventricle', wide: 7,
+  key: 'fetal', title: 'Fetal circulation', view: [0.1, 0.1, 1], study: ['circulatory', 'reproductive'], organ: ['Heart'], build: fetal, motion: shunts(), first: 'Left atrium and ventricle', wide: 7,
   names: ["Umbilical vein", "Ductus venosus", "Inferior vena cava", "Foramen ovale", "Right atrium and ventricle", "Left atrium and ventricle", "Pulmonary trunk", "Ductus arteriosus", "Aorta", "Umbilical arteries", "Superior vena cava", "Liver", "Lungs (not yet breathing)", "Placenta and cord"],
   of: () => false,
   blurb: 'The heart and great vessels of the fetus with the placenta: the umbilical vessels and the three shunts that carry blood past the liver and the lungs.',

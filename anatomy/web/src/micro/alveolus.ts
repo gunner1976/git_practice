@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, type MicroPart, type MicroScene, type Motion, type Vec3, through } from './kit.ts';
 
 /**
  * The end of the airway: a respiratory bronchiole and an alveolar sac. In micrometres, then enlarged by one factor.
@@ -34,7 +34,7 @@ function alveolus() {
   for (let k = 0; k < 4; k++) { const t = (k / 4) * Math.PI * 2 + 0.4; centres.push(V(470, Math.cos(t) * 105, Math.sin(t) * 105)); }
   const axisPoint = (c: THREE.Vector3) => V(Math.min(c.x, 330), 0, 0);
   const walls: THREE.BufferGeometry[] = [], rings: THREE.BufferGeometry[] = [], caps: THREE.BufferGeometry[] = [], type2: THREE.BufferGeometry[] = [], mac: THREE.BufferGeometry[] = [];
-  const up = V(0, 1, 0);
+  const up = V(0, 1, 0), arcs: THREE.Vector3[][] = [];
   let openAt = V(0, 0, 0), type2At = V(0, 0, 0), macAt = V(0, 0, 0);
   centres.forEach((c, i) => {
     const toAxis = axisPoint(c).sub(c).normalize(), q = new THREE.Quaternion().setFromUnitVectors(up, toAxis);
@@ -48,12 +48,12 @@ function alveolus() {
       const n = V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize(), u = V(rand() - 0.5, rand() - 0.5, rand() - 0.5).cross(n).normalize(), w = n.clone().cross(u), tilt = 0.25 + rand() * 0.5, pts: THREE.Vector3[] = [];
       const a0 = rand() * 6.28, span = 2.2 + rand() * 2.4;
       for (let j = 0; j <= 14; j++) { const t = a0 + (j / 14) * span, p = u.clone().multiplyScalar(Math.cos(t) * Math.cos(tilt)).addScaledVector(w, Math.sin(t) * Math.cos(tilt)).addScaledVector(n, Math.sin(tilt)).multiplyScalar(R + 4.5); if (p.clone().normalize().dot(toAxis) < 0.72) pts.push(p.add(c)); }
-      if (pts.length > 3) caps.push(tube(pts, A.CAP / 2, 5, 2));
+      if (pts.length > 3) { caps.push(tube(pts, A.CAP / 2, 5, 2)); if (opened) arcs.push(pts.map((p) => p.clone())); }
     }
     // type II cells in the wall, bulging inward
     for (let k = 0; k < 3; k++) { const d = V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize(); if (d.dot(toAxis) > 0.6) continue; const p = c.clone().addScaledVector(d, R - 3); type2.push(blob(A.TYPE2 / 2, A.TYPE2 / 2, A.TYPE2 / 2, p.x, p.y, p.z, 8)); if (opened && d.z < 0) type2At = p; }
     if (opened || i % 5 === 0) { const d = V(rand() - 0.5, -0.6, rand() - 0.5).normalize(), p = c.clone().addScaledVector(d, R - 14); mac.push(blob(A.MACROPHAGE / 2, A.MACROPHAGE * 0.36, A.MACROPHAGE / 2, p.x, p.y, p.z, 10)); if (opened) macAt = p; }
-    if (opened) openAt = c.clone();
+    if (opened) { openAt = c.clone(); sac = { c: c.clone(), toAxis: toAxis.clone(), arcs }; }   // kept for the motion
   });
   if (!type2At.lengthSq()) { type2At = openAt.clone().add(V(0, R - 3, -20)); type2.push(blob(5, 5, 5, type2At.x, type2At.y, type2At.z, 8)); }
   // the blood: an arteriole in with the bronchiole (oxygen-poor), a venule out (oxygen-rich), each joined to the net
@@ -98,8 +98,79 @@ function alveolus() {
   return { parts, facts };
 }
 
+/** the opened alveolus as it was built (its capillaries are placed by chance), for the motion: its centre, the way to its mouth, and its capillaries */
+let sac: { c: THREE.Vector3; toAxis: THREE.Vector3; arcs: THREE.Vector3[][] } | undefined;
+
+/**
+ * One quiet breath, and the exchange of gases, as motion. The rate, the pressures and the time a red cell spends in the
+ * capillary are published; the stretch and the paths of the dots are drawn.
+ */
+const B = {
+  /** breaths a minute at rest. measured: adults 12 to 18 (OpenStax Anatomy and Physiology 2e, section 22.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing). The lower end is used: one breath in 5 s */
+  RATE: 12,
+  /** air moved by one quiet breath, millilitres. measured: tidal volume about 500 (same section) */
+  TIDAL: 500,
+  /** partial pressure of oxygen, mm Hg: in alveolar air, and in the blood arriving at the capillary. measured: about 104 and about 40, a difference of 64 (OpenStax Anatomy and Physiology 2e, section 22.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange) */
+  O2: [104, 40] as [number, number],
+  /** partial pressure of carbon dioxide, mm Hg: in the blood arriving, and in alveolar air. measured: about 45 and about 40, a difference of 5; carbon dioxide is about 20 times more soluble (same section) */
+  CO2: [45, 40] as [number, number],
+  /** time a red cell spends in an alveolar capillary at rest, seconds, and the time by which its oxygen has reached the level of the alveolar air. reference: 0.75, and "within 0.25 seconds (i.e., a third of the distance around the capillary)" (Binks, Pulmonary Physiology for Pre-Clinical Students, chapter 8, Virginia Tech Publishing; https://pressbooks.lib.vt.edu/pulmonaryphysiology/chapter/perfusion-and-diffusion-limitations-in-gas-exchange/) */
+  TRANSIT: 0.75, LOADED: 0.25,
+  /** how much wider an alveolus is drawn at the top of the breath, as a fraction: a drawing choice */
+  STRETCH_DRAWN: 0.06,
+  /** the part of the breath spent breathing in, as drawn: a drawing choice */
+  IN_DRAWN: 0.4,
+};
+function breath(): Motion {
+  /** round the opened alveolus (the second of the first ring: its centre does not depend on chance) */
+  const OPEN: [Vec3, Vec3] = [[-150, 20, 100], [30, 200, 275]];
+  const R = A.ALVEOLUS / 2, life = 60 / B.RATE, swell = through([[0, 0], [B.IN_DRAWN, 1], [1, 0]], 96);
+  return {
+    kind: 'schematic', seconds: life, shown: 10, loop: true, span: 'One quiet breath',
+    units: { per: A.U, origin: [0.05, 1.2, 0] },
+    note: `A diagram drawn on this scene's parts. One breath at ${B.RATE} a minute; the red cells take about the published ${B.TRANSIT} s through the capillary and have turned red a third of the way along, as measured (OpenStax; Binks, Pulmonary Physiology). Drawn, not measured: the stretch of the alveoli (${Math.round(B.STRETCH_DRAWN * 100)}% wider), the share of the breath spent breathing in, and the paths of the dots. The dots of gas stand for molecules and are drawn enormously too large; blood is shown only on the opened alveolus and on the outside of the two larger vessels.`,
+    scale: 'Gas crosses the wall all through the breath, not in turns as the captions take it.',
+    phases: [
+      { at: 0, name: 'Breathing in: the alveoli stretch', look: ['Alveoli', 'Respiratory bronchiole'],
+        text: `The diaphragm contracts and the chest widens. The lungs are held to the chest wall by the pleura, so they are pulled wider too; pressure in the alveoli falls just below that of the atmosphere, and air flows in down the pressure gradient (Boyle's law: more volume, less pressure). A quiet breath brings in about ${B.TIDAL} mL.` },
+      { at: 0.4, name: 'Oxygen crosses into the blood', frame: OPEN, from: [0.2, 0.75, 0.6],
+        text: `Oxygen diffuses from the air of the alveolus, where its partial pressure is about ${B.O2[0]} mm Hg, into blood arriving at about ${B.O2[1]}: through the thin type I cell, the fused basement membranes and the capillary wall, half a micrometre in all. A red cell spends about ${B.TRANSIT} s in the capillary and is fully loaded within the first ${B.LOADED} s, so there is time to spare, even in exercise.` },
+      { at: 0.6, name: 'Carbon dioxide crosses into the air', frame: OPEN, from: [0.2, 0.75, 0.6],
+        text: `Carbon dioxide goes the other way, from blood at about ${B.CO2[0]} mm Hg to alveolar air at about ${B.CO2[1]}. The gradient is small, but carbon dioxide is about 20 times more soluble than oxygen, so it crosses just as fast. Each gas follows its own partial pressure gradient; neither is pumped.` },
+      { at: 0.8, name: 'Breathing out: elastic recoil', look: ['Elastic fibres', 'Alveoli', 'Type II cells'],
+        text: 'Quiet breathing out takes no muscle work. The diaphragm relaxes, and the stretched elastic fibres and the surface tension of the film of water lining the alveoli pull the lung back; pressure in the alveoli rises just above atmospheric and the air leaves. Surfactant from the type II cells lowers that surface tension, so the alveoli do not collapse at the end of the breath.' },
+    ],
+    tracks: () => {
+      if (!sac) alveolus();
+      const { c, toAxis, arcs } = sac!, v = (p: THREE.Vector3): Vec3 => [p.x, p.y, p.z], o = v(c), mean = 1 + B.STRETCH_DRAWN / 2;
+      const grow = (part: string) => ({ kind: 'deform' as const, part, mode: 'radial' as const, about: 'point' as const, origin: o, curve: swell, amount: B.STRETCH_DRAWN });
+      const out = (p: THREE.Vector3, f: number) => v(c.clone().addScaledVector(p.clone().sub(c), f));
+      // the capillaries of the opened alveolus, at its middle size
+      const beads = arcs.map((a) => a.map((p) => out(p, mean)));
+      // where gas crosses: points of those capillaries, from the air inside the alveolus (not across its mouth)
+      const spots = arcs.flatMap((a) => a.filter((_, k) => k % 3 === 1)).filter((p) => p.clone().sub(c).normalize().dot(toAxis) < 0.5);
+      const o2 = spots.map((p) => [out(p, 0.45), out(p, 0.93), out(p, mean)]), co2 = spots.map((p) => [out(p, mean), out(p, 0.93), out(p, 0.45)]);
+      // air: in through the mouth from the alveolar duct, and out again
+      const mouth = c.clone().addScaledVector(toAxis, R * 0.8), duct = c.clone().addScaledVector(toAxis, R * 1.9);
+      const air = spots.filter((_, k) => k % 2 === 0).map((p) => [v(duct), v(mouth), out(p, 0.25), out(p, 0.6)]);
+      const blue: Vec3 = [0.3, 0.32, 1], red: Vec3 = [1, 0.12, 0.08];
+      return [
+        grow('Alveoli'), grow('Pulmonary capillaries'), grow('Type II cells'), grow('Alveolar macrophage'), grow('Elastic fibres'),
+        { kind: 'flow', name: 'Red cells', paths: beads, count: beads.length * 6, radius: 7.5, colors: [blue, red, red, red], laps: Math.round(life / B.TRANSIT) },
+        { kind: 'flow', name: 'Red cells', paths: [[[-1000, BR() + 70, 40], [-500, BR() + 60, 60], [-150, 300, 120], [60, 330, 150]]], count: 70, radius: 8, spread: A.VESSEL / 2 + 4, colors: [blue], laps: 2 },
+        { kind: 'flow', name: 'Red cells', paths: [[[520, -260, 120], [200, -360, 160], [-300, -BR() - 90, 90], [-1000, -BR() - 110, 60]]], count: 80, radius: 8, spread: A.VESSEL / 2 + 4, colors: [red], laps: 2 },
+        { kind: 'flow', name: 'Air', paths: air, count: 70, radius: 4, spread: 14, colors: [[0.75, 0.9, 1]], emit: [0.02, B.IN_DRAWN - 0.08], life: 0.14 },
+        { kind: 'flow', name: 'Air', paths: air.map((p) => [...p].reverse()), count: 70, radius: 4, spread: 14, colors: [[0.75, 0.9, 1]], emit: [0.8, 0.94], life: 0.14 },
+        { kind: 'flow', name: 'Oxygen (O₂)', paths: o2, count: 90, radius: 3.6, spread: 4, colors: [[0.6, 0.95, 1], [1, 0.5, 0.45]], laps: 3 },
+        { kind: 'flow', name: 'Carbon dioxide (CO₂)', paths: co2, count: 70, radius: 3.6, spread: 4, colors: [[0.75, 0.6, 1], [1, 0.9, 0.35]], laps: 3 },
+      ];
+    },
+  };
+}
+const BR = () => A.BRONCHIOLE / 2;
+
 export const scene: MicroScene = {
-  key: 'alveolus', title: 'Alveoli', view: [0.25, 0.3, 1], organ: ['Lungs and airway'], study: ['respiratory'], build: alveolus,
+  key: 'alveolus', title: 'Alveoli', view: [0.25, 0.3, 1], organ: ['Lungs and airway'], study: ['respiratory'], build: alveolus, motion: breath(),
   names: ["Respiratory bronchiole", "Smooth muscle", "Alveoli", "Pulmonary capillaries", "Type II cells", "Alveolar macrophage", "Elastic fibres", "Pulmonary arteriole", "Pulmonary venule"],
   of: (o) => o.system === 'respiratory' && o.tissue === 'lung',
   blurb: 'The end of the airway: a respiratory bronchiole opening into a sac of alveoli, each wrapped in capillaries.',

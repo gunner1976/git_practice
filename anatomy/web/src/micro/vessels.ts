@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { rng, merge, V, tube, stick, type MicroPart, type MicroScene, type Motion, type Vec3, sample, through, at as read } from './kit.ts';
 
 /**
  * Artery, capillaries and vein. In micrometres, then enlarged by one factor. "reference": the usual value of
@@ -45,12 +45,13 @@ function vessels() {
   const venule = [tube([V(X0 + 1500, 240, -120), V(X0 + 1420, 200, -260), V(X0 + 1400, 120, vz + VR * 0.6), V(X0 + 1380, 0, vz)], W.VENULE / 2, 8, 5)];
   const caps: THREE.BufferGeometry[] = [], sphinct: THREE.BufferGeometry[] = [];
   const from = V(X0 + 1900, 240, 120), to = V(X0 + 1500, 240, -120);
-  const nodes: THREE.Vector3[] = [];
+  const nodes: THREE.Vector3[] = [], links: [number, number, THREE.Vector3][] = [];
   for (let k = 0; k < 16; k++) nodes.push(from.clone().lerp(to, 0.12 + 0.76 * rand()).add(V((rand() - 0.5) * 260, (rand() - 0.5) * 200, (rand() - 0.5) * 120)));
-  for (let i = 0; i < nodes.length; i++) { const near = nodes.map((p, j) => [p.distanceTo(nodes[i]), j] as [number, number]).sort((p, q) => p[0] - q[0]).slice(1, 3); for (const [, j] of near) if (j > i || near.length) caps.push(tube([nodes[i], nodes[i].clone().lerp(nodes[j], 0.5).add(V((rand() - 0.5) * 30, (rand() - 0.5) * 30, (rand() - 0.5) * 30)), nodes[j]], W.CAP / 2, 5, 3)); }
+  for (let i = 0; i < nodes.length; i++) { const near = nodes.map((p, j) => [p.distanceTo(nodes[i]), j] as [number, number]).sort((p, q) => p[0] - q[0]).slice(1, 3); for (const [, j] of near) if (j > i || near.length) { const mid = nodes[i].clone().lerp(nodes[j], 0.5).add(V((rand() - 0.5) * 30, (rand() - 0.5) * 30, (rand() - 0.5) * 30)); links.push([i, j, mid]); caps.push(tube([nodes[i], mid, nodes[j]], W.CAP / 2, 5, 3)); } }
   const firsts = [...nodes].sort((p, q) => p.distanceTo(from) - q.distanceTo(from)).slice(0, 4), lasts = [...nodes].sort((p, q) => p.distanceTo(to) - q.distanceTo(to)).slice(0, 4);
   for (const p of firsts) { caps.push(stick(from, p, W.CAP / 2, 5)); const m = from.clone().lerp(p, 0.18); sphinct.push(new THREE.TorusGeometry(W.CAP / 2 + 3, 3, 5, 12).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), p.clone().sub(from).normalize())).translate(m.x, m.y, m.z)); }
   for (const p of lasts) caps.push(stick(p, to, W.CAP / 2, 5));
+  bed = { nodes, links, firsts, lasts };                               // kept for the motion: the dots follow these capillaries
 
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
   const um = (v: number) => `${v} µm`, on = (r: number, x: number) => V(x, r * 0.72, az + r * 0.7);
@@ -93,8 +94,85 @@ function vessels() {
   return { parts, facts };
 }
 
+/** the capillary bed as it was built (its nodes are placed by chance), for the dots of the motion to follow */
+let bed: { nodes: THREE.Vector3[]; links: [number, number, THREE.Vector3][]; firsts: THREE.Vector3[]; lasts: THREE.Vector3[] } | undefined;
+
+/**
+ * The pulse and the flow, as motion: four heartbeats. The pressure curve is drawn through its published landmarks; the
+ * speeds are published ones but cannot all be shown at one scale, so the motion is a diagram.
+ */
+const P = {
+  /** heart rate at rest, beats a minute. measured: "an average resting HR would be approximately 75 bpm", range 60-100 (OpenStax Anatomy and Physiology 2e, section 19.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology) */
+  RATE: 75,
+  /** arterial pressure, mm Hg: the highest of each beat and the lowest. measured: systolic typically around 120, diastolic 80, so a pulse pressure of 40 (OpenStax Anatomy and Physiology 2e, section 20.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance). In a large artery such as that of the arm; the curve between the two is drawn */
+  SYSTOLIC: 120, DIASTOLIC: 80,
+  /** mean speed of the blood in the aorta, metres a second. computed in the source: 0.27, from a flow of 5.0 L/min through an aorta of radius 10 mm (OpenStax College Physics 2e, example 12.3; https://openstax.org/books/college-physics-2e/pages/12-1-flow-rate-and-its-relation-to-velocity) */
+  AORTA_SPEED: 0.27,
+  /** speed of the blood in the capillaries, millimetres a second. reference: "about 0.33 mm/s" (same example) */
+  CAP_SPEED: 0.33,
+  /** how much wider the artery is drawn at the top of the pulse: a drawing choice, larger than life so that it can be seen */
+  SWELL_DRAWN: 0.05,
+  /** how many beats the loop holds: a drawing choice */
+  BEATS_DRAWN: 4,
+};
+function pulseAndFlow(): Motion {
+  const X0 = -1100, az = 420, vz = -480, VR = W.VEIN / 2, beats = P.BEATS_DRAWN, beat = 60 / P.RATE;
+  /** one beat of arterial pressure, 0 to 1 of the pulse pressure: a fast rise, the notch as the aortic valve shuts, a slow fall (landmarks: the two published pressures; the shape between is drawn) */
+  const one = through([[0, 0], [0.16, 1], [0.36, 0.5], [0.42, 0.58], [1, 0]], 48);
+  const pulse = sample((t) => read(one, (t * beats) % 1), 193);
+  const pressure = pulse.map((v) => P.DIASTOLIC + (P.SYSTOLIC - P.DIASTOLIC) * v);
+  /** the blood in the artery goes fastest as the pressure rises and never stops (drawn) */
+  const surge = sample((t) => { const u = (t * beats) % 1; return 0.45 + 1.6 * Math.max(0, Math.sin(Math.min(1, u / 0.36) * Math.PI)); }, 193);
+  /** the vein: the muscle around it squeezes, the valve opens and blood moves on; the muscle lets go, the blood begins to fall back, and the valve shuts */
+  const venous = through([[0, 0], [0.05, 1], [0.9, 1], [0.95, 0], [1, 0]], 128), cusp = through([[0, 0], [0.05, 1], [0.91, 1], [0.97, 0], [1, 0]], 128);
+  return {
+    kind: 'schematic', seconds: beats * beat, shown: 16, loop: true, span: `${beats} heartbeats`,
+    units: { per: W.U, origin: [0, 1.2, 0] },
+    note: `A diagram drawn on this scene's parts. The pressure curve runs through its two published values (${P.SYSTOLIC} over ${P.DIASTOLIC} mm Hg, in a large artery; OpenStax) with the shape between them drawn, at ${P.RATE} beats a minute. The dots are red cells, drawn a little too large; their paths are drawn, not tracked; the blood of the artery can be seen only by looking into its cut end. The swelling of the artery is drawn larger than life, and the opening of the valve is a sketch of how it works.`,
+    scale: `The beat and the time the dots take through the capillaries (about ${P.CAP_SPEED} mm a second in life) are near this scale. The artery and the vein are not: blood moving at the ${P.AORTA_SPEED * 100} cm a second of the aorta would cross this whole scene in a hundredth of a second, so there the dots are drawn far too slow. What is true to life is the order: fastest in the arteries, slowest by far in the capillaries, faster again in the veins.`,
+    phases: [
+      { at: 0, name: 'Artery: the pulse', look: ['Artery: muscle coat (tunica media)', 'Artery: lining (endothelium)'], from: [1, 0.3, 0.6],
+        text: `Each time the left ventricle ejects, pressure in the arteries rises to about ${P.SYSTOLIC} mm Hg (systolic) and the elastic wall stretches. Between beats the wall springs back and keeps the blood moving, so pressure falls only to about ${P.DIASTOLIC} (diastolic) and flow never stops. The pulse you feel is this wave in the wall, which travels much faster than the blood itself.` },
+      { at: 0.25, name: 'Arterioles: the resistance', look: ['Arteriole', 'Precapillary sphincters'],
+        text: 'The arterioles are narrow and ringed with smooth muscle, and resistance rises steeply as a tube narrows (with the fourth power of the radius). So most of the fall in pressure happens here, the pulse is smoothed out, and by tightening or relaxing them the body sets both the blood pressure and how much blood each tissue gets.' },
+      { at: 0.5, name: 'Capillaries: slow, for exchange', look: ['Capillaries'],
+        text: `Each capillary is tiny, but there are so many that their total cross-section is the largest in the circulation. The same flow through a larger cross-section must go slower: about ${P.CAP_SPEED} mm a second, against ${P.AORTA_SPEED * 100} cm a second in the aorta. That gives time for oxygen, nutrients and wastes to cross the one-cell-thick wall. Fluid is filtered out at the arterial end and most of it is drawn back by osmosis at the venous end.` },
+      { at: 0.75, name: 'Veins: low pressure, and valves', frame: [[-450, -380, -860], [500, 380, -380]], from: [0.15, 0.3, 1],
+        text: 'In the veins the pressure is only a few mm Hg, too low to lift blood from the legs by itself. When the muscles around a vein contract they squeeze it, and the blood can only go toward the heart, because the valve behind it shuts. When the muscles relax, the blood starts to fall back, fills the pockets of the valve and closes it. Breathing helps too. Arteries need no valves.' },
+    ],
+    tracks: () => {
+      if (!bed) vessels();
+      const { nodes, links, firsts, lasts } = bed!, v = (p: THREE.Vector3): Vec3 => [p.x, p.y, p.z];
+      const from = V(X0 + 1900, 240, 120), to = V(X0 + 1500, 240, -120);
+      // through the bed: from each first capillary, the fewest links to one that drains into the venule
+      const next = nodes.map(() => [] as [number, Vec3[]][]);
+      for (const [i, j, mid] of links) { const pts = new THREE.CatmullRomCurve3([nodes[i], mid, nodes[j]], false, 'centripetal').getPoints(8).map(v); next[i].push([j, pts]); next[j].push([i, [...pts].reverse()]); }
+      const through1 = (start: number): Vec3[] | null => {
+        const seen = new Map<number, [number, Vec3[]] | null>([[start, null]]), queue = [start];
+        while (queue.length) { const a = queue.shift()!; if (lasts.includes(nodes[a])) { const out: Vec3[][] = []; let k = a; while (seen.get(k)) { const [b, pts] = seen.get(k)!; out.unshift(pts); k = b; } return [v(from), ...out.flat(), v(nodes[a]), v(to)]; } for (const [b, pts] of next[a]) if (!seen.has(b)) { seen.set(b, [a, pts]); queue.push(b); } }
+        return null;
+      };
+      const beds = firsts.map((p) => through1(nodes.indexOf(p))).filter((p): p is Vec3[] => !!p);
+      const coat = (part: string) => ({ kind: 'deform' as const, part, mode: 'radial' as const, origin: [X0, 0, az] as Vec3, axis: [1, 0, 0] as Vec3, curve: pulse, amount: P.SWELL_DRAWN });
+      const leaf = (s: number) => ({ kind: 'deform' as const, part: 'Venous valve', mode: 'bend' as const, within: [[-140, s > 0 ? 0.5 : -VR - 5, vz - VR - 5], [205, s > 0 ? VR + 5 : -0.5, vz + VR + 5]] as [Vec3, Vec3], origin: [200, s * VR, vz] as Vec3, dir: [0, 0, 1] as Vec3, axis: [-1, 0, 0] as Vec3, length: 330, grow: true, curve: cusp, amount: -0.6 * s });
+      const red: Vec3 = [1, 0.12, 0.08], blue: Vec3 = [0.35, 0.3, 0.95];
+      return [
+        coat('Artery: outer coat (tunica externa)'), coat('Artery: muscle coat (tunica media)'), coat('Artery: internal elastic lamina'), coat('Artery: lining (endothelium)'),
+        leaf(1), leaf(-1),
+        { kind: 'flow', name: 'Red cells', paths: [[[X0, 0, az], [X0 + 1850, 0, az]]], count: 220, radius: 7, spread: 225, colors: [red], laps: beats, speed: surge },
+        { kind: 'flow', name: 'Red cells', paths: [[[X0 + 1850, 0, az], [X0 + 1960, 60, az - 80], [X0 + 2000, 160, az - 240], [X0 + 1900, 240, 120]]], count: 14, radius: 5, spread: 8, colors: [red], laps: beats, speed: surge },
+        { kind: 'flow', name: 'Red cells', paths: beds, count: 40, radius: 5, colors: [red, red, [0.7, 0.2, 0.5], blue, blue], laps: 2 },
+        { kind: 'flow', name: 'Red cells', paths: [[[X0 + 1500, 240, -120], [X0 + 1420, 200, -260], [X0 + 1400, 120, vz + VR * 0.6], [X0 + 1380, 0, vz]]], count: 12, radius: 5, spread: 10, colors: [blue], laps: 3 },
+        { kind: 'flow', name: 'Red cells', paths: [[[1100, 0, vz], [-1100, 0, vz]]], count: 130, radius: 6, spread: 200, colors: [blue], laps: 2, speed: venous },
+        { kind: 'trace', title: 'Pressure in a large artery', x: { label: 'Time', unit: 's', min: 0, max: beats * beat }, y: { label: 'pressure', unit: 'mmHg', min: 60, max: 130 },
+          series: [{ name: 'Artery', color: '#ff8a7a', values: pressure }], marks: [{ y: P.SYSTOLIC, label: 'systolic' }, { y: P.DIASTOLIC, label: 'diastolic' }] },
+      ];
+    },
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'vessels', title: 'Artery, capillaries and vein', view: [0.3, 0.35, 1], study: ['circulatory'], build: vessels,
+  key: 'vessels', title: 'Artery, capillaries and vein', view: [0.3, 0.35, 1], study: ['circulatory'], build: vessels, motion: pulseAndFlow(),
   names: ["Artery: outer coat (tunica externa)", "Artery: muscle coat (tunica media)", "Artery: internal elastic lamina", "Artery: lining (endothelium)", "Arteriole", "Precapillary sphincters", "Capillaries", "Venule", "Vein", "Venous valve"],
   of: (o) => o.system === 'cardiovascular' && (o.tissue === 'artery' || o.tissue === 'vein'),
   blurb: 'A small artery with its coats cut back one by one, the vein that runs with it opened at a valve, and a bed of capillaries between them.',

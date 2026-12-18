@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { merge, type MicroPart, type MicroScene } from './kit.ts';
+import { merge, type MicroPart, type MicroScene, type Motion, type Vec3, type Track } from './kit.ts';
 
 /**
  * The heart and great vessels of the human fetus from real data: the label map of the normal heart of the KCL fetal
@@ -111,8 +111,65 @@ function fetalheart(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * The two streams of the fetal heart, as motion, drawn on the real shapes. The shapes are data; the movement is not:
+ * no flow was measured in these images. The centre lines below were worked out from the atlas's own meshes (the middle
+ * of each of a few slices across a vessel), in millimetres.
+ */
+const FLOW = {
+  /** oxygen saturation of the blood, per cent, by place. measured: superior vena cava, and inferior vena cava below the liver, 35-40; right ventricle and pulmonary artery about 50; left ventricle and ascending aorta about 65; descending aorta about 55 (Rudolph 2009, Congenital Diseases of the Heart, 3rd ed., chapter 1 "The fetal circulation", Wiley; https://catalogimages.wiley.com/images/db/pdf/9781405162456.excerpt.pdf). Animal: fetal lambs; the chapter says the values of the human fetus in the womb "are not well defined" */
+  CAVA: 38, RV: 50, LV: 65, DESC: 55,
+  /** the share of the combined output of the two ventricles that goes through the lungs, per cent. measured: about 13 before 20 weeks and about 25 after 32 weeks in human fetuses, by ultrasound; 7-9 at term in fetal lambs (same chapter) */
+  LUNGS: [8, 25] as [number, number],
+  /** how long the loop is said to stand for: a drawing choice (a steady flow has no beginning or end) */
+  LOOP_S_DRAWN: 60,
+  /** centre lines of the labelled blood, from the meshes: each vessel in the direction its blood flows */
+  SVC: [[-11.4, 27.7, 0.4], [-10.1, 22.7, 0], [-9.8, 18.2, -1.1], [-9.9, 13.7, -2], [-9.7, 8.9, -1.7]] as Vec3[],
+  IVC: [[-12.1, -30.6, -10], [-11.9, -26.6, -9], [-11.6, -22.5, -7.7], [-9.4, -17.9, -3.5], [-9, -14.2, -3]] as Vec3[],
+  TRUNK: [[4.2, 11.1, 7.4], [4.4, 11.7, 4.7], [4.3, 12, 2], [4.3, 12.5, -0.8]] as Vec3[],
+  DUCT: [[4.6, 14.5, -2.8], [5.5, 14.7, -6.7], [5.2, 13.8, -10.2], [2.7, 11.9, -13.9]] as Vec3[],
+  DESCENDING: [[1.1, 11.2, -17.4], [-0.4, 5.7, -18.9], [-1.3, -0.1, -19.6], [-2.1, -5.8, -20.2], [-2.9, -11.5, -20.7], [-3.5, -17.3, -21], [-4, -23, -21.2], [-4.4, -28.8, -21.3]] as Vec3[],
+  ARCH: [[-2.4, 4.3, 1.9], [-2.3, 6.4, 3.2], [-4, 10.1, 2.4], [-4.2, 13.4, 0.8], [-2.7, 16.7, -2.1], [-0.2, 18.1, -6.5], [1.4, 17.6, -11.6], [1.5, 15.1, -15.4]] as Vec3[],
+  HEAD: [[[-0.3, 21.9, -4], [-1.8, 25, -2.4], [-5.1, 27.8, -2.1], [-8.1, 30.4, -3.5]], [[1.8, 22.2, -6.1], [3.6, 26.2, -6], [4.5, 29.9, -4.6]], [[2.9, 21.7, -11.1], [5.2, 24.7, -10.3], [7.5, 27.1, -8.7]]] as Vec3[][],
+  LUNG: [[[0.2, 10.3, -3.3], [-4.9, 9.3, -5.4], [-10.3, 7.3, -7.7], [-15.4, 1.9, -12.9]], [[4.8, 11, -3.6], [6.4, 9.3, -8.5], [7.8, 4.9, -14], [8.5, -1.4, -18.3]]] as Vec3[][],
+  /** the middles of the four chambers' blood (the mean of each mesh's points) */
+  RA: [-8.7, -3, 5.2] as Vec3, RVC: [1, 0.4, 15.7] as Vec3, LA: [0.75, -0.4, -6.5] as Vec3, LVC: [9.1, -5.1, 5.65] as Vec3,
+};
+function streams(): Motion {
+  const tone = (s: number): Vec3 => { const u = Math.min(1, Math.max(0, (s - 35) / 50)); return [0.2 + 0.78 * u, 0.26 - 0.14 * u, 0.9 - 0.82 * u]; };
+  const RICH = 'Richer blood (toward the left heart)', POOR = 'Poorer blood (toward the right heart)', ball = 0.8;
+  /** dots riding on the surface of a vessel's blood (scattered just outside it, since inside they could not be seen) */
+  const on = (name: string, pts: Vec3[], r: number, sats: number[], laps = 2): Track => ({ kind: 'flow', name, paths: [pts], count: Math.round(pts.length * 9 * (r / 2.5)), radius: ball, spread: r + ball * 0.5, laps, colors: sats.map(tone) });
+  /** dots from the middle of one chamber to the middle of the next: seen only in the gap between them, where the unlabelled wall or valve lies */
+  const gap = (name: string, a: Vec3, b: Vec3, sats: number[]): Track => ({ kind: 'flow', name, paths: [[a, b]], count: 26, radius: ball, spread: 2.2, laps: 2, colors: sats.map(tone) });
+  return {
+    kind: 'schematic', seconds: FLOW.LOOP_S_DRAWN, shown: 30, loop: true, span: 'A minute of steady flow', uneven: true,
+    units: { per: H.U, origin: [0, 1.2, 0] },
+    note: 'The shapes are real (an average of magnetic resonance images of human fetuses); the movement is drawn. No flow was measured in these images: the dots follow the textbook route of the blood before birth, along centre lines worked out from the meshes, and are coloured by saturations measured in fetal lambs (Rudolph 2009). The dots ride on the surface of the labelled blood, where they can be seen, and cross between chambers in straight lines; the beat of the heart is not drawn.',
+    scale: 'The dots show the route and how rich the blood is, not how fast it goes: nothing here is timed.',
+    phases: [
+      { at: 0, name: 'Two streams enter the right atrium', look: ['Inferior vena cava', 'Superior vena cava', 'Right atrium'],
+        text: `The inferior vena cava brings a mixture: rich blood from the placenta, which has come past the liver by the ductus venosus, with poor blood from the legs. The superior vena cava brings poor blood from the head (about ${FLOW.CAVA}% saturated, in fetal lambs). The two streams cross in the right atrium and mix only in part.` },
+      { at: 0.2, name: 'The richer stream crosses to the left atrium', look: ['Right atrium', 'Left atrium', 'Left ventricle'],
+        text: 'Most of the stream from the inferior vena cava is aimed at the foramen ovale, a flap-covered hole in the wall between the atria, and so reaches the left atrium without passing the lungs. The hole itself is not in these data: what was labelled is blood, and it lies in the gap you see between the two atria.' },
+      { at: 0.4, name: 'Left ventricle: the best blood to the heart and brain', look: ['Left ventricle', 'Ascending aorta and aortic arch', 'Arteries to the head and arms'],
+        text: `The left ventricle pumps this blood (about ${FLOW.LV}%) into the ascending aorta. Its first branches are the coronary arteries and the three arteries of the arch to the head and arms, so the heart muscle and the brain get the richest blood the fetus has.` },
+      { at: 0.6, name: 'Right ventricle: past the lungs by the ductus arteriosus', look: ['Right ventricle', 'Pulmonary trunk', 'Ductus arteriosus (arterial duct)', 'Right and left pulmonary arteries'],
+        text: `The poorer blood (about ${FLOW.RV}%) goes from the right atrium to the right ventricle and out by the pulmonary trunk. The fluid-filled lungs resist flow, so only ${FLOW.LUNGS[0]} to ${FLOW.LUNGS[1]}% of the heart's output takes the small pulmonary arteries; the rest runs through the wide ductus arteriosus into the aorta.` },
+      { at: 0.8, name: 'Descending aorta: to the body and the placenta', look: ['Descending aorta', 'Ductus arteriosus (arterial duct)'], from: [0.9, 0.1, -0.5],
+        text: `The duct joins the aorta beyond the branches to the head, so the lower body gets a poorer mixture (about ${FLOW.DESC}%). Much of it goes on by the umbilical arteries to the placenta to be loaded with oxygen again. Before birth the two ventricles pump side by side into the same aorta; after birth, with the duct and the foramen closed, they pump one after the other.` },
+    ],
+    tracks: [
+      on(POOR, FLOW.SVC, 2.6, [FLOW.CAVA]), gap(POOR, FLOW.RA, FLOW.RVC, [FLOW.CAVA, FLOW.RV]), on(POOR, FLOW.TRUNK, 3.7, [FLOW.RV], 3), on(POOR, FLOW.DUCT, 2.4, [FLOW.RV, FLOW.DESC], 3),
+      on(POOR, FLOW.DESCENDING, 3.3, [FLOW.DESC], 1), on(POOR, FLOW.LUNG[0], 2.4, [FLOW.RV], 1), on(POOR, FLOW.LUNG[1], 2.6, [FLOW.RV], 1),
+      on(RICH, FLOW.IVC, 2.2, [60, 67]), gap(RICH, FLOW.RA, FLOW.LA, [67, FLOW.LV]), gap(RICH, FLOW.LA, FLOW.LVC, [FLOW.LV]), on(RICH, FLOW.ARCH, 3, [FLOW.LV, FLOW.LV, 60], 1),
+      ...FLOW.HEAD.map((p) => on(RICH, p, 1.8, [FLOW.LV], 3)),
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'fetalheart', title: 'Fetal heart and great vessels (real)', view: [0.7, 0.15, 1], study: ['circulatory', 'reproductive'], build: fetalheart,
+  key: 'fetalheart', title: 'Fetal heart and great vessels (real)', view: [0.7, 0.15, 1], study: ['circulatory', 'reproductive'], build: fetalheart, motion: streams(),
   names: ["Right atrium", "Right ventricle", "Left atrium", "Left ventricle", "Pulmonary trunk", "Ductus arteriosus (arterial duct)", "Ascending aorta and aortic arch", "Arteries to the head and arms", "Descending aorta", "Right and left pulmonary arteries", "Pulmonary veins", "Superior vena cava", "Inferior vena cava", "Left brachiocephalic vein (innominate vein)", "Azygos vein (its arch)", "Trachea"],
   of: () => false,
   blurb: 'An average of 28 or 29 real human hearts before birth, from MRI in the womb: the blood in its four chambers and great vessels, with the ductus arteriosus joining the pulmonary trunk to the aorta.',

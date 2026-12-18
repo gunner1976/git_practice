@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene, type Motion, type Vec3, type Track } from './kit.ts';
 
 /**
  * The spleen: white pulp and red pulp. In micrometres, then enlarged by one factor. "reference": the usual value of
@@ -43,6 +43,7 @@ function spleen() {
   for (let k = 0; k < 3000 && nodes.length < 110; k++) { const p = V(-X + 30 + rand() * (1560), -Y + 30 + rand() * (2 * Y - 60), -Z + 20 + rand() * (2 * Z - 40)); if (white(p) || sp.some((q) => q.distanceTo(p) < S.SINUS / 2 + 16)) continue; nodes.push(p); if (nodes.length % 2) { mac.push(blob(S.MACROPHAGE / 2, S.MACROPHAGE / 2, S.MACROPHAGE / 2, p.x, p.y, p.z, 8)); if (p.z > macAt.z) macAt = p; } }
   nodes.forEach((p, i) => { const near = nodes.map((q, j) => [q.distanceTo(p), j] as [number, number]).sort((a, b) => a[0] - b[0]).slice(1, 3); for (const [d, j] of near) if (j > i && d < 260) mesh.push(stick(p, nodes[j], 2.5, 4)); });
 
+  pulp = { sp, ends, from, nodes };                                       // kept for the motion: the red pulp is placed by chance
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.translate(150, -40, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3, dz = 0) => new THREE.Vector3((v.x + 150) * U, (v.y - 40) * U + lift, (v.z + dz) * U);
   const um = (v: number) => `${v} µm`;
   const parts: MicroPart[] = [
@@ -85,8 +86,66 @@ function spleen() {
   return { parts, facts };
 }
 
+/** the red pulp as it was built (placed by chance), for the motion: the sinusoids (three points each), the ends of the penicillar arterioles and where they leave the central arteriole, and the knots of the cords */
+let pulp: { sp: THREE.Vector3[]; ends: THREE.Vector3[]; from: THREE.Vector3[]; nodes: THREE.Vector3[] } | undefined;
+
+/**
+ * The spleen filtering blood, as motion: a diagram of the open circulation of the red pulp. Nothing is timed.
+ */
+const SPL = {
+  /** how long a red cell lives, days. reference: "erythrocytes live up to 120 days in the circulation", after which macrophages of the spleen, liver and marrow remove them (OpenStax Anatomy and Physiology 2e, section 18.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes) */
+  RBC_DAYS: 120,
+  /** how long the loop is said to stand for: a drawing choice (a steady flow has no beginning or end) */
+  LOOP_S_DRAWN: 60,
+};
+function filtering(): Motion {
+  const X = 1000, Y = 650;
+  return {
+    kind: 'schematic', seconds: SPL.LOOP_S_DRAWN, shown: 30, loop: true, span: 'A minute of steady flow', uneven: true,
+    units: { per: S.U, origin: [150 * S.U, 1.2 - 40 * S.U, 0] },
+    note: 'A diagram of how blood passes through the spleen, drawn on this scene\'s parts: out of the open ends of the arterioles into the cords, and back into the sinusoids through their walls, which is the textbook account of the human spleen. Nothing is tracked or timed. The dots are red cells, drawn about three times too large; the ones on the central arteriole ride on its wall so that they can be seen.',
+    scale: `The dots show the route, not the speed: nothing here is timed. A red cell makes this passage again and again over a life of about ${SPL.RBC_DAYS} days, and fails it at the end.`,
+    phases: [
+      { at: 0, name: 'Blood arrives: the white pulp samples it', look: ['Central arteriole', 'T-cell sheath (PALS)', 'Follicle (B cells)'],
+        text: 'Blood enters by branches of the splenic artery. Each central arteriole is wrapped in lymphocytes, the white pulp: a sleeve of T cells with follicles of B cells on it. Antigens carried in the blood are caught at the marginal zone and shown to these cells, so the spleen answers infections of the blood as a lymph node answers those of the lymph.' },
+      { at: 0.25, name: 'Open circulation: out into the cords', look: ['Penicillar arterioles', 'Cords of the red pulp'],
+        text: 'The arteriole ends in a brush of fine branches that simply stop, open, in the red pulp. The blood pours out of the vessels into the cords, a mesh of fibres crowded with macrophages. Nearly everywhere else in the body blood stays inside vessels; here it does not.' },
+      { at: 0.5, name: 'The test: squeezing back into a sinusoid', look: ['Macrophages', 'Venous sinusoids'],
+        text: `To get back into the circulation a red cell must squeeze through narrow slits in the wall of a venous sinusoid. A young, supple cell folds and passes. A cell near the end of its ${SPL.RBC_DAYS} days is stiff, sticks in the cords and is eaten by a macrophage: its iron is kept and reused, and its haem becomes bilirubin, which the liver puts into bile.` },
+      { at: 0.75, name: 'Out by the vein, to the liver', look: ['Venous sinusoids', 'Capsule and trabecula'],
+        text: 'The sinusoids join into veins that run in the trabeculae and leave as the splenic vein, which joins the hepatic portal vein. So the blood the spleen has filtered, and the bilirubin it has made, go to the liver next. The red pulp also holds a reserve of platelets.' },
+    ],
+    tracks: () => {
+      if (!pulp) spleen();
+      const { sp, ends, from, nodes } = pulp!, v = (p: THREE.Vector3): Vec3 => [p.x, p.y, p.z], red: Vec3 = [1, 0.12, 0.08], dark: Vec3 = [0.5, 0.12, 0.4], blue: Vec3 = [0.4, 0.3, 0.95];
+      const sin: [THREE.Vector3, THREE.Vector3, THREE.Vector3][] = []; for (let k = 0; k < sp.length; k += 3) sin.push([sp[k], sp[k + 1], sp[k + 2]]);
+      const twigs = [V(-30, -34, 0), V(30, -30, 10), V(0, -44, -10)];
+      const nearest = <T extends THREE.Vector3>(p: THREE.Vector3, l: T[], skip: T[] = []) => l.filter((q) => !skip.includes(q)).reduce((a, q) => (q.distanceTo(p) < a.distanceTo(p) ? q : a));
+      const passing: Vec3[][] = [], failing: Vec3[][] = [];
+      ends.forEach((e, i) => twigs.forEach((tw, j) => {
+        const out = e.clone().add(tw), feed = [from[i], from[i].clone().lerp(e, 0.5).add(V(20, 0, 30)), e, out];
+        // through the cords: two knots of the mesh, then into the middle of the nearest sinusoid and along it
+        const n1 = nearest(out, nodes), n2 = nearest(n1, nodes, [n1]), s = sin.reduce((a, q) => (q[1].distanceTo(n2) < a[1].distanceTo(n2) ? q : a));
+        passing.push([...feed, n1, n2, s[1], s[2]].map(v));
+        // a worn-out cell: to a macrophage (they sit on every other knot), and no further
+        const macs = nodes.filter((_, k) => k % 2 === 0), mc = nearest(n1, macs, j === 0 ? [] : [nearest(n1, macs)]);
+        if (j < 2) failing.push([...feed, n1, mc].map(v));
+      }));
+      const tracks: Track[] = [
+        { kind: 'flow', name: 'Red cells', paths: [[[-X, -60, 0], [-500, -30, 0], [-100, -70, 0], [300, -40, 0], [560, -90, 0]]], count: 110, radius: 7, spread: S.ARTERIOLE / 2 + 4, colors: [red], laps: 2 },
+        { kind: 'flow', name: 'Red cells', paths: passing, count: 150, radius: 13, spread: 3, colors: [red, red, [0.85, 0.12, 0.3], blue], laps: 2 },
+        { kind: 'flow', name: 'Worn-out red cells', paths: failing, count: 36, radius: 13, spread: 3, colors: [red, dark, dark, [0.3, 0.1, 0.25]], laps: 2 },
+        { kind: 'flow', name: 'Red cells', paths: sin.map((s) => s.map(v)), count: 110, radius: 14, colors: [blue], laps: 3 },
+        { kind: 'flow', name: 'Red cells', paths: [[[600, 420, 0], [660, 200, -20], [660, -200, -20], [660, -Y, -20]]], count: 60, radius: 8, spread: 38, colors: [blue], laps: 2 },
+        { kind: 'keys', part: 'Macrophages', glow: 0.7, keys: [{ at: 0.46, color: [0.7, 0.8, 1], tint: 0 }, { at: 0.52, color: [0.7, 0.8, 1], tint: 0.9 }, { at: 0.72, color: [0.7, 0.8, 1], tint: 0.9 }, { at: 0.78, color: [0.7, 0.8, 1], tint: 0 }] },
+      ];
+      return tracks;
+    },
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'spleen', title: 'Spleen: white and red pulp', view: [0.2, 0.2, 1], study: ['lymphatic', 'immune'], build: spleen,
+  key: 'spleen', title: 'Spleen: white and red pulp', view: [0.2, 0.2, 1], study: ['lymphatic', 'immune'], build: spleen, motion: filtering(),
   names: ["Central arteriole", "T-cell sheath (PALS)", "Follicle (B cells)", "Germinal centre", "Marginal zone", "Penicillar arterioles", "Cords of the red pulp", "Macrophages", "Venous sinusoids", "Capsule and trabecula"],
   of: (o) => /^spleen/i.test(o.name),
   blurb: 'A block of spleen: a central arteriole in its sleeve of T cells with a follicle of B cells, and the red pulp of cords and sinusoids that filters the blood.',

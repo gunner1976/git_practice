@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { type MicroPart, type MicroScene } from './kit.ts';
+import { type MicroPart, type MicroScene, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * A lymph node from real data: the lymph node of the HuBMAP Human Reference Atlas (v1.4, CC BY 4.0; Yao, Browne and
@@ -61,8 +61,46 @@ function lymphnode(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * Lymph passing through the node, as motion, drawn on the real shapes. The shapes are data; the movement is not. The
+ * ends of the vessels below were read off the atlas's own meshes, in millimetres.
+ */
+const LY = {
+  /** fluid that leaves the blood capillaries each day and is not taken back by them, litres: this is what becomes lymph. reference: 20 L filtered, 17 L reabsorbed, the remaining 3 L drained by the lymphatic system (OpenStax Anatomy and Physiology 2e, section 21.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems) */
+  PER_DAY: 3,
+  /** how long the loop is said to stand for: a drawing choice (a steady flow has no beginning or end) */
+  LOOP_S_DRAWN: 60,
+  /** the two afferent vessels of the model (outer end, middle, inner end) and the efferent vessel (inner end, middle, outer end), from the meshes */
+  AFFERENT: [[[1.01, -1.22, 6.12], [1.02, -1.12, 5.03], [0.1, -0.07, 4.13]], [[-4.98, 6.15, 3], [-3.91, 6.23, 2.8], [-2.61, 6.51, 3.04]]] as Vec3[][],
+  EFFERENT: [[0.7, 0.24, -0.26], [1.77, -0.83, -3.02], [6.45, -3.93, -4.39]] as Vec3[],
+};
+function lymphFlow(): Motion {
+  // inside the node the sinuses are not in the data: the dots are led under the capsule, through the cortex and the medulla, to the hilum, in a few drawn lines
+  const inside: Vec3[][] = [[[0.6, -1.5, 3.2], [0.9, -1.2, 1.6]], [[-1.6, 0.4, 3.3], [-0.4, 0.2, 1.5]], [[-2.2, 4.2, 2.6], [-0.6, 2, 1.2]], [[-1.2, 5.6, 1.6], [0.4, 2.6, 0.6]]];
+  const paths = inside.map((mid, k) => [...LY.AFFERENT[k < 2 ? 0 : 1], ...mid, ...LY.EFFERENT] as Vec3[]);
+  return {
+    kind: 'schematic', seconds: LY.LOOP_S_DRAWN, shown: 30, loop: true, span: 'A minute of steady flow', uneven: true,
+    units: { per: N.U, origin: [0, 1.2, 0] },
+    note: 'The shapes are real (a cleared lymph node of a mouse, at the size of a human node); the movement is drawn. The dots stand for lymph and the cells it carries, and are drawn far too large. They go in by the afferent vessels and out by the efferent one, which is the textbook direction; the sinuses they would run in are not in the data, so the lines through the node are drawn, and part of the way the dots are hidden inside the tissue.',
+    scale: `The dots show the direction, not the speed: nothing here is timed. About ${LY.PER_DAY} litres of lymph a day pass through the body's nodes on the way back to the blood.`,
+    phases: [
+      { at: 0, name: 'Lymph arrives by the afferent vessels', look: ['Afferent lymphatic vessels', 'Capsule'],
+        text: `Fluid that leaks from the blood capillaries and is not taken back, about ${LY.PER_DAY} litres a day, is collected by the lymph vessels. Several afferent vessels bring it through the capsule of a node. With it come anything that entered the tissue (bacteria, bits of virus) and dendritic cells that have picked up antigen there.` },
+      { at: 0.25, name: 'Through the cortex: antigen meets lymphocytes', look: ['Lymphoid follicles (B cells)', 'Paracortex (T cells)'],
+        text: 'The lymph seeps slowly through sinuses lined with macrophages, which filter it. In the paracortex, dendritic cells show antigen on MHC to T cells; in the follicles, B cells meet antigen directly. The rare lymphocyte whose receptor fits is selected and divides (clonal selection): that is why a node swells during an infection.' },
+      { at: 0.5, name: 'Through the medulla: antibodies are added', look: ['Medulla (cords of plasma cells)'],
+        text: 'Activated B cells become plasma cells, which settle in the cords of the medulla and pour antibody into the lymph passing by. Activated T cells leave with the lymph to go where the infection is.' },
+      { at: 0.75, name: 'Out by the efferent vessel, back to the blood', look: ['Efferent lymphatic vessel', 'Blood vessels of the node'], from: [0.6, 0.1, -1],
+        text: 'One efferent vessel leaves at the hilum, where the blood vessels enter. Valves keep the lymph moving one way, from node to node, to the thoracic duct or the right lymphatic duct and into the veins at the root of the neck. Fewer vessels lead out than in, which slows the lymph inside the node. Most lymphocytes enter a node not with the lymph but from its blood vessels.' },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'Lymph', paths, count: 220, radius: 0.26, spread: 0.35, colors: [[0.6, 1, 0.45], [0.6, 1, 0.45], [0.95, 1, 0.5]], laps: 2 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'lymphnode', title: 'Lymph node', view: [0.2, 0.1, 1], study: ['lymphatic', 'immune'], build: lymphnode,
+  key: 'lymphnode', title: 'Lymph node', view: [0.2, 0.1, 1], study: ['lymphatic', 'immune'], build: lymphnode, motion: lymphFlow(),
   names: ["Lymphoid follicles (B cells)", "Paracortex (T cells)", "Medulla (cords of plasma cells)", "Blood vessels of the node", "Afferent lymphatic vessels", "Efferent lymphatic vessel", "Capsule"],
   of: (o) => o.system === 'lymphatic' && /node/i.test(o.name),
   blurb: 'A real lymph node, from three-dimensional microscopy of a cleared mouse node: its follicles of B cells, the T-cell zone, the medulla, its tree of blood vessels, and the lymph vessels in and out.',

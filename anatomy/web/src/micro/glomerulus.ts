@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, merge, type MicroPart, type MicroScene } from './kit.ts';
+import { box, merge, type MicroPart, type MicroScene, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * A piece of a real glomerulus: the block "jrc_mus-kidney-glomerulus-2" of OpenOrganelle (HHMI Janelia, CellMap
@@ -86,8 +86,43 @@ function glomerulus(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * Filtration, as motion, drawn on the real shapes. The shapes are data; the movement is not. The crossings below are
+ * places where, in this block, a point of the capillary's lining lies 0.35 to 0.75 um from the nearest point of the
+ * podocytes' surface (found by our program, spread over the block): blood side first, then urinary side, in micrometres.
+ */
+const F = {
+  /** the net pressure that drives filtration, mm Hg, and the filtrate formed by both human kidneys, mL a minute. reference: about 10; about 125 (OpenStax Anatomy and Physiology 2e, section 25.5; https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation) */
+  NFP: 10, GFR: 125,
+  /** how long the loop is said to stand for: a drawing choice (a steady flow has no beginning or end) */
+  LOOP_S_DRAWN: 60,
+  CROSSINGS: [[8.25,-7.68,-4,8.41,-8,-3.6],[-8.14,7.39,4.1,-7.7,6.91,4.38],[-7.76,-6.08,-3.27,-7.84,-5.73,-2.95],[6.31,5.63,1.44,6.87,5.69,1.75],[2.56,1.56,-9,2.5,1.73,-8.33],[-1.5,-0.96,4.28,-1.33,-1.5,4.71],[-5.45,3.41,-3.99,-5,3.03,-3.57],[-9.42,-3.19,5.61,-9.15,-3.57,6.07],[9.39,0.99,-4.21,9.77,0.58,-4.33],[-0.71,-5.03,-6.59,-1.14,-5.36,-6.21],[-0.55,7.94,-0.61,-0.95,7.41,-0.83],[4.71,-3,0.4,4.83,-3.51,0.85],[9.24,-3.58,-9.87,9.34,-3.06,-9.64],[8.62,4.12,-9.58,8.56,4.19,-10.19],[2.75,2.16,-2.3,3.19,2.2,-2.84],[-2.94,-2.7,-1.35,-3.35,-3.01,-1.88],[-8.91,-1.08,0.2,-9.1,-1.61,-0.28],[-5.92,2.68,6.2,-5.46,3.19,6.45],[-9.43,7.03,-1.18,-9.09,7.07,-1.55],[3.87,-3.56,-9.41,4,-2.99,-9.65],[-2.38,3.51,1.81,-2.13,4.14,1.93],[-0.75,6.17,-5.18,-0.72,5.92,-5.57],[2.85,0.99,2.37,3.25,1.16,2.87],[-5.04,7.92,-2.86,-4.79,7.7,-2.29],[-3.07,-0.82,-5.47,-3.58,-0.97,-5.19],[7.27,-2.84,-3.41,7.96,-2.76,-3.45],[1.37,-0.91,-5.51,0.97,-0.68,-6.09],[-6.79,4.03,0.46,-7.04,4.61,0.28],[0.51,-3.62,1.15,1.01,-3.96,1.52],[8.56,4.91,-2.17,9.22,5.11,-1.91],[-1.71,1.98,-2.16,-1.91,2.6,-2.41],[-5.22,-2.75,2.27,-5.13,-3.28,2.2],[2.31,6.74,2.43,1.91,6.79,3.03],[6.62,0.56,-8.2,6.89,0.24,-8.53],[4.18,-6.63,-1.7,3.93,-6.94,-1.1],[-9.47,-5.2,0.83,-9.15,-5.6,1.37]] as number[][],
+};
+function filtration(): Motion {
+  const paths = F.CROSSINGS.map(([ax, ay, az, bx, by, bz]) => { const d = Math.hypot(bx - ax, by - ay, bz - az), n: Vec3 = [(bx - ax) / d, (by - ay) / d, (bz - az) / d];
+    return [[ax - n[0] * 1.5, ay - n[1] * 1.5, az - n[2] * 1.5], [ax, ay, az], [bx, by, bz], [bx + n[0] * 1.4, by + n[1] * 1.4, bz + n[2] * 1.4]] as Vec3[]; });
+  const nm = `${G.WALL_NM[1]} to ${G.WALL_NM[3]} nm`;
+  return {
+    kind: 'schematic', seconds: F.LOOP_S_DRAWN, shown: 24, loop: true, span: 'A minute of steady filtering', uneven: true,
+    units: { per: G.U, origin: [0, 1.2, 0] },
+    note: 'The shapes are real (a mouse glomerulus, by electron microscopy); the movement is drawn. Nothing moved in this fixed tissue and no flow was measured. The dots stand for water and small solutes crossing from the blood side to the urinary side, at places where the wall of this block measures thin; that direction is the textbook one. The dots are drawn thousands of times too large for molecules, and their straight paths are drawn.',
+    scale: 'The dots show the direction, not the speed: nothing here is timed.',
+    phases: [
+      { at: 0, name: 'Blood under pressure', look: ['Glomerular capillaries (the blood side)'],
+        text: `Blood reaches these capillaries by the afferent arteriole and leaves by the narrower efferent one, so the pressure inside them is higher than in any other capillaries. Against it stand the pull of the plasma proteins and the pressure of the fluid already in the capsule; what is left over, about ${F.NFP} mm Hg in the human kidney, pushes fluid out through the wall.` },
+      { at: 0.34, name: 'Through the three layers of the filter', look: ['Filtration barrier (the wall, cut)', 'Foot processes (a window at full detail)'],
+        text: `The filtrate passes the pores of the capillary lining, then the basement membrane, then the slits between the foot processes of the podocytes: here ${nm} in all where the wall is thin. Water, salts, glucose, amino acids and urea go through freely. Nothing is chosen at this step except by size and charge.` },
+      { at: 0.67, name: 'What stays behind, and where the filtrate goes', look: ['Podocytes', 'Urinary space (empty; the bar is drawn)'],
+        text: `Blood cells and nearly all proteins are too large, and the proteins too negatively charged, to pass: protein or blood in the urine means the filter is damaged. The filtrate collects in the urinary space and runs on into the proximal tubule. In a person the two kidneys make about ${F.GFR} mL of it a minute, and the tubules take almost all of it back.` },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'Filtrate (water and small solutes)', paths, count: 360, radius: 0.24, spread: 0.3, colors: [[1, 0.85, 0.3], [1, 0.95, 0.55]], laps: 6 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'glomerulus', title: 'Glomerulus: a real piece', view: [-0.75, 0.3, 1], organ: ['Kidney', 'Kidneys and bladder'], study: ['excretory'], build: glomerulus,
+  key: 'glomerulus', title: 'Glomerulus: a real piece', view: [-0.75, 0.3, 1], organ: ['Kidney', 'Kidneys and bladder'], study: ['excretory'], build: glomerulus, motion: filtration(),
   names: ["Podocytes", "Foot processes (a window at full detail)", "Glomerular capillaries (the blood side)", "Nucleus of a podocyte", "Filtration barrier (the wall, cut)", "Urinary space (empty; the bar is drawn)"],
   of: () => false,
   blurb: 'A 22 µm long piece of a real glomerulus, from electron microscopy of a mouse kidney: a capillary cut open, the podocytes that wrap it with their interlocking foot processes, and the wall between blood and urine in section.',
