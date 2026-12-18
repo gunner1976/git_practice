@@ -973,7 +973,7 @@ hypogastric plexus, the cord's anterior horn and central canal, and the pons (`o
   as OpenStax's least volume at the highest concentration (0.5 L × 1200 mOsmol/L = 600 mOsmol); after a large drink the
   urine at 100 mOsmol/L (OpenStax: 50–100 at the dilute end) would carry them in 6 L a day (a rate, while it lasts); short
   of water, 0.5 L a day at 1200 mOsmol/L. The bolus and the time to the first urge follow (worked out); the wave rate is
-  kept (in dogs it rises with flow, said in the note). The dots are pale with plenty of water and dark amber when short. Renin, angiotensin II and
+  kept (in dogs it rises with flow, said in the constant's comment). The dots are pale with plenty of water and dark amber when short. Renin, angiotensin II and
   aldosterone are given in words and as "up" only: no number for them was opened.
 - **05 Blood to urine, phase by phase** (ten phases of 4 s; the quiz is asked on it): renal artery; filtration (55 − (15 +
   30) = 10 mmHg); proximal tubule (67 %); loop of Henle (300 to 1200 mOsmol/kg); distal tubule; collecting duct and ADH;

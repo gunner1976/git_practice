@@ -55,7 +55,7 @@ const URINE_OSM_MIN = 100, URINE_OSM_MAX = 1200, URINE_MIN_L_DAY = 0.5, URINE_PH
 const SOLUTE_MOSM_DAY = URINE_MIN_L_DAY * URINE_OSM_MAX;
 /** After a large drink, the urine is taken to be at the dilute end, 100 mOsmol/L (the top of OpenStax's 50–100), so the same solutes leave in 6 L a day while it lasts (a rate, not a daily total). Computed from the figures above; the drink itself is drawn */
 const DRINK_L_DAY = SOLUTE_MOSM_DAY / URINE_OSM_MIN;
-/** How long fluid takes along the nephron, s: through the proximal convoluted tubule, and from the glomerulus to the early distal tubule. measured: 12.8 ± 0.7 and 66.9 ± 2.4 by timing a dye on the surface of the kidney; animal: rat, under anaesthesia (Hayslett, Kashgarian and Epstein 1967, J Clin Invest 46:1254; https://www.jci.org/articles/view/105618/files/pdf), as in the scene "Nephron" */
+/** How long fluid takes along the nephron, s: through the first 55 to 60 % of the proximal tubule (its surface convolutions), and from the glomerulus to the early distal tubule. measured: 12.8 ± 0.7 and 66.9 ± 2.4 by timing a dye on the surface of the kidney; animal: rat, under anaesthesia (Hayslett, Kashgarian and Epstein 1967, J Clin Invest 46:1254; https://www.jci.org/articles/view/105618/files/pdf), as in the scene "Nephron" */
 const PCT_S = 12.8, TO_DISTAL_S = 66.9;
 
 // ---------------------------------------------------------------- ureters, bladder, urethra
