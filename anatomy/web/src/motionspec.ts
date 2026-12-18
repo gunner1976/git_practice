@@ -255,6 +255,8 @@ export interface LimbsTrack {
  *  - a tide (`shift`): `count` dots fixed in a column of fluid, spread over `span` of the lane at t = 0, carried to and
  *    fro by `shift(t)` (a share of the lane); a dot off either end is not drawn. A dot that has passed `turn` since the
  *    cycle began takes the last colour (air that has been in the alveoli), as does one that began beyond 0.
+ *  - pulses (`times` and `pulses`): a nerve signal. Each pulse runs the lane once, from t0 to t1, with a short train of
+ *    dots behind its head; it is not drawn before it leaves or after it arrives. Pulses are always drawn (lite or not).
  * Fewer dots are drawn when the frame rate governor steps down (lite).
  */
 export interface StreamLane {
@@ -282,6 +284,12 @@ export interface StreamLane {
   colors?: Vec3[];
   /** how far to either side of the line the dots are scattered (motion units) */
   spread?: number;
+  /** pulses instead of a steady stream (a nerve signal): each [t0, t1] sends one pulse along the lane, leaving the start
+   *  at t0 and reaching the end at t1 (shares of the cycle); `times` then only place it along the way (any units: a pulse
+   *  stands still where two points share a place, a synapse). Not drawn before t0 or after it has arrived */
+  pulses?: [number, number][];
+  /** a pulse: how many dots follow its head, each `trail` (a share of the cycle) behind the one before, smaller and dimmer */
+  train?: number; trail?: number;
 }
 export interface StreamTrack {
   kind: 'stream';
@@ -491,6 +499,8 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
         const lw = `${w}, lane ${j + 1}`;
         if (!(l.points?.length >= 2) || !l.points.every(vec)) bad.push(`${lw}: a lane is two or more points`);
         if (!!l.times === !!l.shift) bad.push(`${lw}: times (a stream) or shift (a tide), one of them`);
+        if (l.pulses && (!l.times || !l.pulses.length || l.pulses.some((q) => !(q?.length === 2 && num(q[0]) && num(q[1]) && q[0] >= 0 && q[0] < q[1] && q[1] <= 1)))) bad.push(`${lw}: pulses need times, and each is [t0, t1] with 0 ≤ t0 < t1 ≤ 1`);
+        if (l.train !== undefined && !(Number.isInteger(l.train) && l.train >= 1 && l.train <= 12 && num(l.trail) && l.trail! >= 0)) bad.push(`${lw}: a train is 1 to 12 dots, with a trail`);
         if (l.times && (l.times.length !== l.points?.length || l.times[0] !== 0 || l.times.some((v, k) => !num(v) || (k > 0 && v < l.times![k - 1])) || !(l.times[l.times.length - 1] > 0))) bad.push(`${lw}: times are one rising number for each point, from 0`);
         if (l.shift && (l.shift.length < 2 || !l.shift.every(num))) bad.push(`${lw}: shift is a curve of numbers`);
         if (l.shift && !(Number.isInteger(l.count) && l.count! >= 1 && l.count! <= 2000)) bad.push(`${lw}: a tide needs a count of dots`);

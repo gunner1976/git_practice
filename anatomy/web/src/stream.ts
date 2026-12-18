@@ -6,6 +6,8 @@
  *    curve added up (0 at t = 0, 1 at t = 1); after a cycle every dot stands where its k-th neighbour stood, so the
  *    picture repeats without a jump (n and k from paths.ts `loopCount`).
  *  - a tide lane: dot i sits at its share of the lane at t = 0 plus shift(t), and is not drawn off either end.
+ *  - a pulse lane: dot j of a pulse's train sits at the share (t − j × trail − t0) / (t1 − t0) of the lane's times, and
+ *    is drawn only between 0 and 1 (a nerve signal: it leaves, runs once and has arrived).
  * The dots are put in an order such that any first part of them is spread evenly along every lane: when the frame
  * rate governor steps down (lite) only that first part is drawn.
  */
@@ -59,12 +61,14 @@ export class StreamRun {
   private lanes: Lane[] = [];
   /** for each dot, in drawing order: its lane, its place in the lane (0 to 1) at t = 0, its scatter */
   private lane: Uint16Array; private base: Float32Array; private off: Float32Array;
+  /** for a dot of a pulse: when it leaves (with its lag in the train) and arrives, and its size; NaN for any other dot */
+  private p0: Float32Array; private p1: Float32Array; private pk: Float32Array;
   private pos: THREE.BufferAttribute; private tint: THREE.BufferAttribute; private size: THREE.BufferAttribute;
   private radius: number; private bright: number;
 
   constructor(tr: StreamTrack, P: (p: Vec3, out?: THREE.Vector3) => THREE.Vector3, per: number, cycle: number) {
     this.name = tr.name; this.colors = Float32Array.from(tr.colors.flat()); this.radius = tr.radius * per; this.bright = tr.brightness ?? 1.25;
-    const dots: { lane: number; base: number; key: number }[] = [];
+    const dots: { lane: number; base: number; key: number; p0?: number; p1?: number; pk?: number }[] = [];
     let worst = 0;
     tr.lanes.forEach((l, li) => {
       const pts = l.points.map((q) => P(q)), n = pts.length, p = new Float32Array(n * 3), key = new Float32Array(n);
@@ -74,7 +78,11 @@ export class StreamRun {
       else for (let i = 1; i < n; i++) key[i] = key[i - 1] + pts[i].distanceTo(pts[i - 1]);
       const total = key[n - 1] || 1, cols = Float32Array.from((l.colors ?? tr.colors).flat());
       const lane: Lane = { p, key, total, travel: null, step: 0, shift: null, reach: null, turn: l.turn ?? Infinity, inside: l.inside ?? 0, wrap: !!l.wrap, colors: cols, spread: (l.spread ?? 0) * per };
-      if (l.times) {
+      if (l.times && l.pulses) {
+        // a pulse: always drawn first (key below 0), the head largest
+        const train = l.train ?? 1, trail = l.trail ?? 0;
+        for (const [a, b] of l.pulses) for (let j = 0; j < train; j++) dots.push({ lane: li, base: 0, key: -1 + j * 1e-3, p0: a + j * trail, p1: b + j * trail, pk: 1 - (0.65 * j) / Math.max(1, train) });
+      } else if (l.times) {
         const fit = loopCount(total, cycle, l.rate ?? 4); worst = Math.max(worst, fit.error);
         lane.step = fit.k / fit.n;
         const tv = new Float32Array(G); let sum = 0;
@@ -96,6 +104,7 @@ export class StreamRun {
     dots.sort((x, y) => x.key - y.key || x.lane - y.lane);
     const N = dots.length;
     this.lane = Uint16Array.from(dots.map((d) => d.lane)); this.base = Float32Array.from(dots.map((d) => d.base));
+    this.p0 = Float32Array.from(dots.map((d) => d.p0 ?? NaN)); this.p1 = Float32Array.from(dots.map((d) => d.p1 ?? NaN)); this.pk = Float32Array.from(dots.map((d) => d.pk ?? 1));
     this.off = new Float32Array(N * 3);
     let seed = 11 + N; const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     for (let i = 0; i < N; i++) { const s = this.lanes[this.lane[i]].spread, a = rand() * Math.PI * 2, z = rand() * 2 - 1, r = Math.sqrt(1 - z * z) * Math.cbrt(rand()) * s; this.off.set([Math.cos(a) * r, Math.sin(a) * r, z * Math.cbrt(rand()) * s], i * 3); }
@@ -120,14 +129,17 @@ export class StreamRun {
 
   /** where every dot is at t; `lite` the governor's step */
   update(t: number, lite: number) {
-    const N = this.base.length, show = Math.ceil(N * (LITE_SHARE[Math.min(LITE_SHARE.length - 1, Math.max(0, lite))] ?? 1));
+    const N = this.base.length, pulses = this.p0.reduce((a, v) => a + (Number.isNaN(v) ? 0 : 1), 0);
+    const show = pulses + Math.ceil((N - pulses) * (LITE_SHARE[Math.min(LITE_SHARE.length - 1, Math.max(0, lite))] ?? 1));
     const P = this.pos.array as Float32Array, C = this.tint.array as Float32Array, S = this.size.array as Float32Array;
     const gi = Math.min(G - 2, Math.floor(t * (G - 1))), ge = t * (G - 1) - gi;
     const curveAt = (c: Float32Array) => c[gi] + (c[gi + 1] - c[gi]) * ge;
     for (let i = 0; i < N; i++) {
       const L = this.lanes[this.lane[i]], key = L.key, n = key.length;
       let f: number, used = 0;
-      if (L.travel) { f = this.base[i] + L.step * curveAt(L.travel); f -= Math.floor(f); }
+      const pulse = !Number.isNaN(this.p0[i]);
+      if (pulse) f = (t - this.p0[i]) / (this.p1[i] - this.p0[i]);
+      else if (L.travel) { f = this.base[i] + L.step * curveAt(L.travel); f -= Math.floor(f); }
       else {
         // the parcel here at t began at f − shift; with `wrap` the dot stands for every parcel a lane's length apart, and shows the one inside the lane
         f = this.base[i] + curveAt(L.shift!); let b0 = this.base[i];
@@ -143,10 +155,11 @@ export class StreamRun {
       // colour: along the lane (a stream), or before and after the turn (a tide)
       const nc = L.colors.length / 3;
       let c0 = 0, c1 = 0, ce = 0;
-      if (L.travel) { const cf = f * (nc - 1); c0 = Math.min(nc - 1, Math.floor(cf)); c1 = Math.min(nc - 1, c0 + 1); ce = cf - c0; }
+      if (L.travel || pulse) { const cf = f * (nc - 1); c0 = Math.min(nc - 1, Math.floor(cf)); c1 = Math.min(nc - 1, c0 + 1); ce = cf - c0; }
       else { c0 = c1 = used ? nc - 1 : 0; }
-      for (let q = 0; q < 3; q++) C[i * 3 + q] = (L.colors[c0 * 3 + q] + (L.colors[c1 * 3 + q] - L.colors[c0 * 3 + q]) * ce) * this.bright;
-      S[i] = this.radius * 2 * (L.travel ? 1 : Math.min(1, f * 25, (1 - f) * 25));
+      const dim = pulse ? 0.45 + 0.55 * this.pk[i] : 1;
+      for (let q = 0; q < 3; q++) C[i * 3 + q] = (L.colors[c0 * 3 + q] + (L.colors[c1 * 3 + q] - L.colors[c0 * 3 + q]) * ce) * this.bright * dim;
+      S[i] = this.radius * 2 * (pulse ? this.pk[i] : L.travel ? 1 : Math.min(1, f * 25, (1 - f) * 25));
     }
     this.pos.needsUpdate = true; this.tint.needsUpdate = true; this.size.needsUpdate = true;
   }

@@ -34,6 +34,9 @@ export const layerLabel = (system: string) => (system === 'micro' ? 'Under the m
 
 /** opacity of the see-through skin that shows where the organs of a system sit in the body */
 export const GHOST = 0.14;
+/** the muscles the nerve signals reach (biceps and brachialis, quadriceps, hamstrings), and how faintly they are drawn in the Nervous view. Drawn */
+const NERVE_TARGETS = ['Biceps brachii muscle.g', 'Brachialis muscle', 'Rectus femoris muscle', 'Vastus lateralis muscle', 'Vastus medialis muscle', 'Vastus intermedius muscle', 'Long head of biceps femoris', 'Short head of biceps femoris', 'Semitendinosus muscle', 'Semimembranosus muscle'];
+const NERVE_TARGETS_OPACITY = 0.2;
 
 export interface StudySystem {
   /** the name after `#` in the address: letters only */
@@ -59,7 +62,8 @@ export const STUDY: StudySystem[] = [
   {
     key: 'nervous', label: 'Nervous system', aamc: '3A',
     blurb: 'Central nervous system (brain, spinal cord) and peripheral nerves. Know what each brain region does, the sympathetic and parasympathetic divisions, and how the eye and ear turn a stimulus into a signal.',
-    layers: { nervous: 1, integumentary: GHOST }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear'],
+    // the muscles that the nerve signals (bodymotion/nerves.ts) end in are shown faintly, so they can be seen to contract
+    layers: { nervous: 1, integumentary: GHOST, muscular: NERVE_TARGETS_OPACITY }, only: { muscular: NERVE_TARGETS }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear', 'nervesignals'],
   },
   {
     key: 'endocrine', label: 'Endocrine system', aamc: '3A',
@@ -333,6 +337,24 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Trachea', refs: ['Trachea'], fact: 'At the end of a breath out it is full of air that has been in the alveoli; that stale air is the first to go back in with the next breath (part of the dead space, about 150 mL).' },
       { label: 'Main bronchi', refs: ['Right main bronchus', 'Left main bronchus'], fact: 'The two airways the windpipe divides into, one to each lung; air reaches the alveoli only after many more divisions.', inside: true },
     ],
+  },
+  {
+    // nerve signals to and from the brain, asked on the knee jerk phase by phase (bodymotion/nerves.ts)
+    key: 'nervesignals', label: 'Nerve signals: pathways and reflexes', view: FRONT, ghost: ['integumentary'],
+    scene: ['Brain.g', 'Spinal cord.g', 'Spinal nerves.g', 'Sacral plexus.g'],
+    items: [
+      { label: 'Median nerve', refs: ['Median nerve'], fact: 'Carries touch from the thumb side of the palm and the first three fingers up the arm, in fast myelinated Aβ fibres. It is squeezed at the wrist in carpal tunnel syndrome.' },
+      { label: 'Musculocutaneous nerve', refs: ['Musculocutaneous nerve'], fact: 'From the brachial plexus (C5–C7): the motor nerve to biceps and brachialis, the muscles that bend the elbow.' },
+      { label: 'Femoral nerve', refs: ['Femoral nerve'], fact: 'Both limbs of the knee-jerk reflex run in it: Ia afferents from the quadriceps spindles in, α motor axons to the quadriceps out (L2–L4).' },
+      { label: 'Sciatic nerve', refs: ['Sciatic nerve'], fact: 'The largest nerve of the body (L4–S3): pain from the sole travels up it, and the command to the hamstrings travels down it, in the withdrawal reflex.', view: BACK },
+      { label: 'Thalamus', refs: ['Thalamus'], fact: 'The relay for every sensation but smell: in the touch pathway the third neuron starts here and runs to the cortex.', inside: true },
+      { label: 'Postcentral gyrus (primary somatosensory cortex)', refs: ['Postcentral gyrus'], fact: 'Where touch and pain from the opposite side of the body are first registered in the cortex, mapped with large hands and lips.' },
+      { label: 'Precentral gyrus (primary motor cortex)', refs: ['Precentral gyrus'], fact: 'Upper motor neurons here begin the pathway that crosses at the pyramids and commands the opposite side of the body.' },
+      { label: 'Lateral corticospinal tract', refs: ['Lateral corticospinal tract'], fact: 'Carries voluntary motor commands down the cord after they have crossed at the pyramids, to synapse on anterior horn motor neurons.', inside: true },
+      { label: 'Cuneate fasciculus', refs: ['Cuneate fasciculus'], fact: 'The part of the dorsal column that carries fine touch and position from the arm up to the medulla, on the same side; it crosses only after its synapse there.', inside: true },
+      { label: 'Lateral spinothalamic tract', refs: ['Lateral spinothalamic tract'], fact: 'Carries pain and temperature up the cord on the side opposite the stimulus, its fibres having crossed within a segment or two of where they entered.', inside: true },
+    ],
+    motion: { key: 'body:nerves:kneephases', loop: true, phases: [] },
   },
   {
     key: 'lobes', label: 'Brain: lobes and surface', view: LEFT,

@@ -626,7 +626,7 @@ OpenStax A&P 2e tables 22.2 and 22.3). `web/src/bodymotion/airflow.ts`.
 
 ### Motion of the body: things that flow along the body (how to add one)
 
-Blood and air are built on two pieces meant to be used again (nerve signals to and from the brain, food along the gut):
+Blood, air and nerve signals are built on two pieces meant to be used again (food along the gut is to follow):
 
 1. **Lines** (`web/src/bodymotion/paths.ts`). `route(points, steps)` makes one line through the body from steps in
    order: `{ tube: 'Femoral artery@r' }` (the tube's centre line, between where the route enters and leaves it),
@@ -657,10 +657,62 @@ tracks.push({ kind: 'stream', name: 'Nerve impulses', colors: [[1, 0.9, 0.3]], r
 A stream at 50 m/s crosses a metre in 20 ms: say the time scale, slow the state down (`shown`), or label it schematic.
 A stream track uses no shader slot, so it can be added to any motion, the heartbeat's sixteen-slot states included.
 
+A lane can also carry **pulses** instead of a steady stream (nerve signals): `pulses: [[t0, t1], …]` sends one pulse
+along the lane, leaving its start at t0 and reaching its end at t1 (shares of the cycle), with `train` dots behind the
+head, each `trail` later; `times` then only place it along the way (a pulse stands still where two points share a place:
+a synapse), so a lane may be timed in any units, the warped time of a phase-by-phase state included. A pulse is drawn
+only between leaving and arriving, and always (the lite governor thins only steady streams).
+
+### Motion of the body: nerve signals
+
+Open **Nervous system** (`#nervous`) and press play: signals travel as pulses along the atlas's own nerves and spinal
+tracts, sensory (afferent, cyan) up to the brain and motor (efferent, orange) down from it, inhibitory (violet) inside
+the cord, and the muscles they reach light up as walking lights its muscles (orange contracting, blue told to relax);
+the thalamus and the sensory and motor cortex light as a signal arrives. The view now shows the target muscles faintly
+(biceps and brachialis, quadriceps, hamstrings: `only` in study.ts), which loads the muscular file in this view.
+`web/src/bodymotion/nerves.ts`, on the path engine above. Every state is labelled **schematic**.
+
+- **The five states.** 01 touch and reach (right middle fingertip, median nerve, Aβ, dorsal column–medial lemniscus,
+  crossing in the medulla, left thalamus and postcentral gyrus; then left precentral gyrus, corticospinal tract crossing
+  at the pyramids, anterior horn at C5–C6, musculocutaneous nerve, biceps); 02 the knee jerk (Ia afferent up the femoral
+  nerve, one synapse in the anterior horn at L3, back to the quadriceps; a collateral through an inhibitory interneuron to
+  the hamstrings; the dorsal column to the cortex, which hears of it after the reflex has been sent); 03 the withdrawal
+  reflex (a tack under the right sole: Aδ up the tibial and sciatic nerves, interneurons, right hamstrings contract and
+  quadriceps relax, the left quadriceps contracts: crossed extensor; pain crosses in the cord and climbs the left
+  spinothalamic tract); 04 touch and pain, fibre by fibre (one pinprick carried at once by Aβ, Aδ and C fibres: touch,
+  first pain, second pain); 05 the knee jerk phase by phase (five phases, 3.5 s each; the quiz is asked on it).
+- **The lines.** Centre lines (paths.ts) of the digital, median, musculocutaneous, femoral, sciatic, tibial and medial
+  plantar nerves and of the trunks and roots of the brachial plexus; in the cord, of the atlas's cuneate and gracile
+  fasciculi, lateral spinothalamic and lateral corticospinal tracts and its grey horns (each modelled as one mesh for
+  both sides, so each side is taken from its own half). Drawn: everything inside the brainstem and brain (the atlas has
+  the nuclei and gyri but not the medial lemniscus, internal capsule or decussations as tracts), the lumbar and sacral
+  roots in the canal, the heights of segments L3 and S1 above the conus, the hand and leg areas of the gyri (by a stated
+  rule), and the last link from a nerve into its muscle.
+- **Speeds and times.** Fibre ranges from Henley, *Foundations of Neuroscience*, Table 21.1 (Aα/Ia 80–120, Aβ 35–75,
+  Aδ 5–30, C 0.5–2 m/s); the value used inside each range is a named `_DRAWN` choice. Motor axons: measured motor
+  conduction velocities (median 57.8, tibial 50.1 m/s: Alanazy et al. 2020), used for the musculocutaneous and for the
+  femoral and sciatic nerves as stand-ins. The corticospinal speed is worked out from the central motor conduction time
+  (7 ms to the arm, 14.5 ms to the leg: Jaiser et al. 2015) over this body's drawn path. Synaptic delay 0.5 ms (0.5–1 ms,
+  seen in a search result only). Speeds of second- and third-order neurons inside the cord and brain are drawn (30 m/s).
+  Each time is a length measured on this body over a speed, plus the synapses; the readout lists them, and sets the
+  computed knee-jerk latency beside the measured one (17.7 ± 3.7 ms in young adults: Khatun et al. 2025) and the
+  computed withdrawal beside the measured RIII window (90–150 ms: Rhudy and France 2011).
+  On the male body: fingertip to cord 1054 mm, touch in the cortex in 27 ms, sharp pain (Aδ) 79 ms, dull pain (C)
+  about 1.06 s; knee jerk, tap to quadriceps 19.8 ms (Ia 581 mm, motor axon 578 mm); tack to hamstrings 92 ms, the pain
+  felt at 102 ms. The female body's lines are shorter (fingertip to cord 938 mm).
+- **Time scale.** Real signals are far too fast to see (an arm's length in about 15 ms), so every state is slowed by a
+  stated factor: touch and reach about 200 times with each step held at least 2.2 s and the decision not to scale; the
+  knee jerk 250 times; the withdrawal 100 times; fibre speeds 12 times (the C fibre still takes many seconds).
+- **What is not shown.** The limbs do not move (the nerves view has no bones); a contraction is a colour. One pulse
+  stands for a volley in many axons; the dots are drawn far larger than axons. The spinal interneuron circuits are drawn as one or two synapses.
+  The withdrawal shows only the hamstrings flexing. The speeds inside the brain are not from a source.
+- **Quiz.** "Nerve signals: pathways and reflexes" (nervous view): the phases of the knee jerk, and the nerves, tracts and
+  areas the signals use.
+
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). Breathing, the heartbeat and walking are built this way, the circulation and the air as states of the heartbeat and of breathing; peristalsis is meant to be.
+(`bodymotion/index.ts`). Breathing, the heartbeat, walking and nerve signals are built this way, the circulation and the air as states of the heartbeat and of breathing; peristalsis is meant to be.
 
 ```ts
 export const heartbeat: BodyMotion = {
