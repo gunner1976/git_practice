@@ -298,7 +298,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { label: 'Since the cut', unit: 'h', values: sample((t) => H(t), N) },
       { label: 'Red by', unit: 'h', text: String(RED_BY_H) }, { label: 'Spreads until', unit: 'h', text: String(RED_GROWS_TO_H) },
       { label: 'Neutrophil peak', unit: 'h', text: String(NEUT_PEAK_H) }, { label: '90 % gone by', unit: 'h', text: String(NEUT_90_GONE_H) },
-      { label: 'Macrophage peaks', unit: 'h', text: `${MAC_PEAK1_H} · ${MAC_RISE_H}` }, { label: 'Off to the node', unit: 'h', text: `${CCR7_H[0]}–${CCR7_H[1]}` },
+      { label: 'Macrophage peak · rise', unit: 'h', text: `${MAC_PEAK1_H} · ${MAC_RISE_H}` }, { label: 'CCR7 up (macrophages)', unit: 'h', text: `${CCR7_H[0]}–${CCR7_H[1]}` },
       { label: 'Flow normal', unit: 'h', text: String(RESOLVED_H) },
     ], note: 'The hours are measured in the skin of the forearm of healthy men after an injection of killed bacteria (Motwani et al. 2016), not after a cut; the curves between them, and the dots, are drawn.' });
     const phases: MotionPhase[] = [
@@ -306,7 +306,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: T(0.3), name: 'Inflammation: red, hot, swollen, painful', text: `Mast cells release histamine; with other signals it widens the small vessels (more blood: redness and heat) and makes them leaky (plasma leaks out: swelling). Pressure and chemical signals on the nerve endings cause pain. Here the site was red within ${RED_BY_H} h, and the redness spread until ${RED_GROWS_TO_H} h (Motwani 2016).`, deeper: 'µ:vessels' },
       { at: T(1.5), name: 'Neutrophils leave the blood', text: `Signals from the site make neutrophils stick to the wall of the small venules, squeeze between the cells of the wall and crawl towards the bacteria (chemotaxis), which they engulf. They are the first cells to arrive in numbers: here they peaked at ${NEUT_PEAK_H} h, and over 90 % were gone by ${NEUT_90_GONE_H} h.`, frame: armBox, from: front, deeper: 'µ:blood' },
       { at: T(MAC_PEAK1_H - 1), name: 'Macrophages clean up', text: `Monocytes follow the neutrophils out of the blood and become macrophages, which engulf bacteria, debris and the dying neutrophils. Here they peaked at ${MAC_PEAK1_H} h and rose again from ${MAC_RISE_H} h.`, frame: cutBox, from: front, deeper: 'µ:whitecells' },
-      { at: T(DC_LEAVE_DRAWN - 4), name: 'A dendritic cell takes antigen to the node', text: `A dendritic cell takes up pieces of the bacteria, matures, and enters a lymphatic capillary; lymph carries it up the forearm to the draining node (here the cubital node above the elbow), where it shows the antigen to T cells. In the skin, dendritic cells peaked at ${DC_PEAK_H} h and cells bound for the nodes (CCR7) appeared from ${CCR7_H[0]} to ${CCR7_H[1]} h; its journey is drawn.`, frame: box([cut, node], 0.05), from: front, deeper: 'µ:lymphnode' },
+      { at: T(DC_LEAVE_DRAWN - 4), name: 'A dendritic cell takes antigen to the node', text: `A dendritic cell takes up pieces of the bacteria, matures, and enters a lymphatic capillary; lymph carries it up the forearm to the draining node (here the cubital node above the elbow), where it shows the antigen to T cells. In the skin, dendritic cells peaked at ${DC_PEAK_H} h and monocytes and macrophages there raised CCR7, the receptor that leads cells to the nodes, from ${CCR7_H[0]} to ${CCR7_H[1]} h; its journey is drawn.`, frame: box([cut, node], 0.05), from: front, deeper: 'µ:lymphnode' },
       { at: T(FLOW_FALLS_H - 6), name: 'Resolution', text: `If the innate response wins, the signals stop: the vessels narrow, the swelling drains away by the lymph, and the redness had faded by ${RESOLVED_H} h. Lymphocytes were then the main cells at the site (${LYMPHS_MAJOR_H[0]}–${LYMPHS_MAJOR_H[1]} h). If the infection persists, the adaptive response (the next state) takes over.`, frame: armBox, from: front },
     ];
     states.push({ key: 'innate', name: 'A cut: the first three days', motion: {
@@ -339,13 +339,13 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: d(1.5), name: 'A helper T cell recognises it', text: 'Of the many naive T cells passing through the node, the few whose receptor fits the peptide shown on the dendritic cell\'s MHC class II (with a second, co-stimulating signal) are activated: these are CD4 helper T cells. CD8 T cells are activated by peptide on MHC class I.', frame: nodeBox, from: front, deeper: 'µ:immunemol' },
       { at: d(2.2), name: 'Clonal expansion', text: 'The activated T cell divides again and again, making a clone of identical cells with the same receptor; helper T cells secrete cytokines that drive the response, and killer (cytotoxic) T cells are made to kill infected cells. Drawn here as doublings every half-day; in life the clone grows to thousands.', frame: nodeBox, from: front, deeper: 'µ:whitecells' },
       { at: d(B_FIRST_DRAWN / 24), name: 'Helper T cells activate B cells', text: 'A B cell whose receptor binds the antigen takes it in and shows it on MHC class II; a helper T cell of the clone recognises it and gives the second signal. The B cell divides (in germinal centres of the follicles) and its daughters become plasma cells, which move to the medulla and secrete antibody, and memory B cells.', frame: nodeBox, from: front, deeper: 'µ:lymphnode' },
-      { at: d(5), name: 'Effector cells leave the node', text: `Effector T cells and plasmablasts leave by the efferent lymph, through the axillary nodes to the left venous angle, and so into the blood. Plasmablasts in the blood peak at day ${PB_PEAK_D[0]} or ${PB_PEAK_D[1]} after an infection or a vaccine (Fink 2012).`, frame: routeBox, from: front, deeper: 'µ:whitecells' },
+      { at: d(5), name: 'Effector cells leave the node', text: `Effector T cells and plasmablasts leave by the efferent lymph, through the axillary nodes to the left venous angle, and so into the blood. Plasmablasts in the blood peak at day ${PB_PEAK_D[0]} or ${PB_PEAK_D[1]} after an infection or a vaccine, often in people who had met the microbe before; after a first rabies vaccine, at day ${RABIES_PRIMARY_D} (Fink 2012).`, frame: routeBox, from: front, deeper: 'µ:whitecells' },
       { at: d(8), name: 'Antibodies and T cells reach the cut', text: `Antibody (IgM first, then IgG) reaches the cut in the blood and leaks out where the vessels are inflamed: it neutralises toxins and microbes, coats bacteria for phagocytes and activates complement. Effector T cells leave the blood there too. In a first response antibody appears in the blood after about ${LAG_D} days.`, frame: armBox, from: front, deeper: 'µ:immunemol' },
       { at: d(12), name: 'Memory remains', text: 'When the antigen is gone most effector cells die and the node shrinks back. Memory T and B cells remain, long-lived, so that the next time the same antigen comes the response is faster and larger (the next state).', frame: nodeBox, from: front },
     ];
     states.push({ key: 'adaptive', name: 'In the node: two weeks', motion: {
       kind: 'schematic', seconds: H02 * 3600, shown: SHOWN02_DRAWN, loop: false, span: 'Two weeks after the cut',
-      scale: `Cells and antibodies are drawn taking ${NODE_TO_CUT_DRAWN} h from the node to the cut, and the dendritic cell ${DC_ARRIVE_DRAWN - DC_LEAVE_DRAWN} h from the cut to the node; in life lymph and blood carry them in minutes.`,
+      scale: `Cells and antibodies are drawn taking ${NODE_TO_CUT_DRAWN} h from the node to the cut, and the dendritic cell ${DC_ARRIVE_DRAWN - DC_LEAVE_DRAWN} h from the cut to the node; in life lymph and blood carry them in minutes, though a dendritic cell may first crawl for hours in the lymphatic capillaries.`,
       note: `Schematic. The order and the measured days are right; when each cell divides and leaves is drawn. A small clean cut is usually dealt with by the innate response alone; this is what happens when antigen reaches the node and the adaptive response is needed. ${shared}`, phases, tracks,
     } });
   }
@@ -456,7 +456,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       'A dendritic cell takes up antigen at the site and carries it up the lymph to the draining lymph node, where it shows peptides on MHC to T cells.',
       'A naive helper (CD4) T cell whose receptor fits the peptide on MHC class II is activated and divides into a clone: clonal expansion. Killer (CD8) T cells are activated on MHC class I.',
       'A B cell that binds the antigen gets the second signal from a helper T cell of the clone; it divides, and its daughters become plasma cells that secrete antibody (IgM first) and memory B cells.',
-      `Effector T cells and antibody leave the node by efferent lymph, enter the blood at the venous angle and reach the site. Plasmablasts in the blood peak at day ${PB_PEAK_D[0]}–${PB_PEAK_D[1]}; antibody appears after about ${LAG_D} days.`,
+      `Effector T cells and antibody leave the node by efferent lymph, enter the blood at the venous angle and reach the site. Plasmablasts in the blood peak at day ${PB_PEAK_D[0]}–${PB_PEAK_D[1]} (day ${RABIES_PRIMARY_D} after a first rabies vaccine); antibody appears after about ${LAG_D} days.`,
       'Once the antigen is cleared most effector cells die; long-lived memory T and B cells remain, so a second exposure gives a faster, larger response.',
     ];
     const frames: { frame: [Vec3, Vec3]; deeper?: string }[] = [
@@ -467,7 +467,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     states.push({ key: 'phases', name: 'The response, step by step', motion: {
       kind: 'schematic', seconds: H02 * 3600, shown: (NP * PHASE_SHOWN_DRAWN) / (1 - PHASE_REST_DRAWN), loop: false, uneven: true, span: 'Two weeks after a cut, step by step',
       scale: `Each of the ${NP} phases is shown for ${PHASE_SHOWN_DRAWN} s whatever its length in life: the first four together last about a day, the last ones days each (the readout gives the hours).`,
-      note: `Schematic: the innate and the adaptive response one step at a time, for the quiz. ${shared}`, phases, tracks,
+      note: `Schematic: the innate and the adaptive response one step at a time, for the quiz. The hours of the first phases were measured after killed bacteria were injected into forearm skin (Motwani et al. 2016), not after a cut. ${shared}`, phases, tracks,
     } });
   }
   return states;

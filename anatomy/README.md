@@ -1084,7 +1084,7 @@ On both bodies (the skin regions have the same names).
 - **Numbers.** Inflammation: Motwani et al. 2016 (J Pathol Clin Res 2:154; killed E. coli injected into the forearm skin
   of 24 healthy men, not a cut): red within 4 h, spreading until 24 h, faded by 72 h; blood flow up from 4 to 24 h;
   neutrophils peak at 4 h, over 90 % gone by 48 h; monocytes and macrophages peak at 8 h and rise again from 24 h;
-  dendritic cells peak at 24 h and cells bound for the nodes (CCR7) appear from 24 to 48 h; lymphocytes the main cells at
+  dendritic cells peak at 24 h and monocytes and macrophages raise CCR7 (the receptor that leads cells to the nodes) from 24 to 48 h; lymphocytes the main cells at
   48–72 h. Plasmablasts in the blood peak at day 6–7 (Fink 2012, Front Immunol 3:78; after rabies vaccine day 10 the first
   time, day 7 after a booster). Antibody: a lag of about 10 days, IgM peaks at about day 14, IgG at about three weeks; the
   second time a lag of a few days and mostly IgG (OpenStax Microbiology 18.4), tens to hundreds-fold more (OpenStax
