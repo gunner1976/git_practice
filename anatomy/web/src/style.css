@@ -334,3 +334,44 @@ body[data-card=peek] #hint, body[data-card=open] #hint { opacity:0; }
 #deeper-list b { font-family:var(--serif); font-weight:400; font-size:16px; }
 #deeper-list small { color:var(--muted); font-size:12px; line-height:1.3; }
 body.laddered #status { top:calc(var(--top) + 118px); }
+
+/* ------------------------------------------------------------ pose by dragging (dragpose.ts) */
+#move-section .posing { padding:2px 0 12px; margin-bottom:10px; border-bottom:1px solid var(--line); }
+#sheet #move-section .posing .switch { display:flex; border-top:0; padding:4px 0 8px; margin:0; font-size:15px; text-transform:none; letter-spacing:0; color:var(--text); font-weight:600; }
+#move-section .posing p { font-size:12px; margin:8px 0 0; }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:2px; }
+.seg button, #sheet .seg button { border:0; background:none; color:var(--muted); min-height:0; height:30px; padding:0 14px; border-radius:999px; font-size:13px; }
+.seg button.on, #sheet .seg button.on { background:color-mix(in srgb, var(--accent) 22%, transparent); color:#f3d2ad; }
+body.posing #hint { display:none; }
+#posechip { position:fixed; top:calc(var(--top) + 44px); left:var(--gut-l); display:flex; align-items:center; gap:2px; padding:3px; border-radius:999px; background:var(--card); backdrop-filter:var(--blur); -webkit-backdrop-filter:var(--blur); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); z-index:3; font-size:12.5px; }
+#posechip button { height:28px; padding:0 10px; border:0; border-radius:999px; background:none; color:var(--text); white-space:nowrap; }
+#posechip button:hover { background:var(--raised); }
+#posechip-label { color:#f3d2ad !important; font-weight:600; display:inline-flex; align-items:center; gap:6px; }
+#posechip .dot { width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); }
+#posechip-mode { color:var(--muted) !important; }
+#posearc { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:visible; }
+#posearc .arc { stroke:rgba(236,233,228,.55); stroke-width:2; fill:none; }
+#posearc .arc.lim, #posearc .now.lim { stroke:var(--bad); }
+#posearc .tick { stroke:rgba(236,233,228,.35); stroke-width:1.2; }
+#posearc .restl { stroke:rgba(236,233,228,.45); stroke-width:1.2; stroke-dasharray:3 3; }
+#posearc .now { stroke:var(--accent); stroke-width:2.6; }
+#posearc .hub { fill:var(--accent); stroke:none; }
+#posebox { position:fixed; left:var(--gut-l); bottom:calc(var(--card-b) + var(--safe-b) + 64px); width:min(290px, calc(100% - var(--gut-l) - var(--gut-r))); max-height:calc(100% - var(--top) - var(--card-b) - 150px); overflow:auto; background:var(--card); backdrop-filter:var(--blur); -webkit-backdrop-filter:var(--blur); border-radius:14px; padding:8px 12px 8px; z-index:3; font-size:12px; line-height:1.3; pointer-events:none; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+#posebox.at-end { box-shadow:0 10px 30px rgba(0,0,0,.4), inset 0 0 0 1px color-mix(in srgb, var(--bad) 70%, transparent); }
+#posebox .ph { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:10.5px; }
+#posebox .pj { font-family:var(--serif); font-size:14px; margin-top:3px; }
+#posebox .pr { padding:1px 0 2px; }
+#posebox .pl { display:flex; align-items:center; gap:7px; }
+#posebox .pl .pn { flex:1; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#posebox .pl b { font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+#posebox .pmin, #posebox .pmax { flex:none; width:34px; color:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
+#posebox .pmax { text-align:right; }
+#posebox .pbar { flex:1; position:relative; height:4px; border-radius:2px; background:rgba(255,255,255,.12); }
+#posebox .pbar i { position:absolute; top:-3px; width:2px; height:10px; margin-left:-1px; border-radius:1px; }
+#posebox .pbar .rest { background:rgba(236,233,228,.45); }
+#posebox .pbar .now { background:var(--accent); width:4px; margin-left:-2px; }
+#posebox .pend { color:var(--bad); font-weight:600; font-size:11px; text-align:right; }
+#posebox .pr.lim b { color:var(--bad); }
+#posebox .pr.lim .pbar .now { background:var(--bad); box-shadow:0 0 8px var(--bad); }
+#posebox .pm { margin:5px 0 0; padding-top:5px; border-top:1px solid var(--line); font-size:11.5px; }
+#posebox .pf { margin:4px 0 0; color:var(--muted); font-size:10px; }

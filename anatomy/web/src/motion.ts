@@ -321,6 +321,7 @@ export class Rig {
       const hDir = elbow.clone().sub(shoulder).normalize(), fDir = wrist.clone().sub(elbow).normalize(), handDir = tip.clone().sub(wrist).normalize();
       const fLen = wrist.distanceTo(elbow);
       P[`shoulder-${side}`] = shoulder; P[`elbow-${side}`] = elbow; P[`wrist-${side}`] = wrist;
+      P[`hand-${side}`] = tip;                                                     // tip of the middle finger (for picking and dragging the hand)
       armBox[side].setFromPoints([shoulder, elbow, wrist, tip]).expandByScalar(0.11);
 
       // Membership of the arm, measured from its axis (shoulder, elbow, wrist, fingertip) at the point's height:
@@ -394,6 +395,7 @@ export class Rig {
         pts.push(last.c.clone().addScaledVector(lastDir, last.hi.distanceTo(last.lo) * 0.5 + 0.004));       // the fingertip
         const region = new THREE.Box3().setFromPoints(pts).expandByScalar(radius * Math.max(1.5, spread) + 0.006);
         const mine = lines.length; lines.push(pts);
+        P[`tip-${owner}`] = pts[pts.length - 1];
         // a point belongs to the digit whose bones it is nearest to: neighbouring fingers share only the web between them
         // (the base joint of the thumb carries the ball of the thumb with it, fading out widely into the palm: a narrow
         // edge there would fold the skin over itself)
@@ -1001,6 +1003,13 @@ export class Rig {
       g.userData.bvhStale = false;
     }
   }
+
+  /**
+   * Where a rest-pose point goes in the current pose, carried rigidly as part of the limb segment that `ref` (a rest-pose
+   * point) lies in: each joint whose weight at `ref` is over one half turns it (body frame, without the root offset).
+   * The joints' own clamps apply; this only reads the pose. Used to drag the body into a pose (dragpose.ts).
+   */
+  carryWith(p: THREE.Vector3, ref: THREE.Vector3) { return this.carried(p, '', null, ref); }
 
   /** Joint centres and reference points, for drawing or measuring. */
   point(name: string) { return this.P[name]; }
