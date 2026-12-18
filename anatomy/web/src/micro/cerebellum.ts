@@ -114,7 +114,7 @@ function circuit(): Motion {
       { at: 0.6, name: 'Interneurons sharpen the picture', look: ['Basket and stellate cells', 'Purkinje cells'],
         text: 'Basket and stellate cells are excited by the same parallel fibres and inhibit the Purkinje cells to either side, so that a narrow strip of them stands out.' },
       { at: 0.72, name: 'The climbing fibre: an error signal', look: ['Climbing fibre', 'Purkinje cells'],
-        text: `Each Purkinje cell is also wrapped by one climbing fibre from the inferior olive of the medulla. When it fires, the whole cell answers with a large complex spike. This happens only about ${FIRING.COMPLEX_HZ} time a second, and is thought to report an error in a movement; it weakens the parallel-fibre synapses that were active just before. That is how the cerebellum learns to make a movement smooth.` },
+        text: `Each Purkinje cell is also wrapped by one climbing fibre from the inferior olive of the medulla. When it fires, the whole cell answers with a large complex spike. This happens only about ${FIRING.COMPLEX_HZ} time a second (the usual figure, from monkeys), and is thought to report an error in a movement; it weakens the parallel-fibre synapses that were active just before. That is how the cerebellum learns to make a movement smooth.` },
     ],
     tracks: [
       { kind: 'flow', name: 'Impulse in the mossy fibres (a marker)', paths: mossy, count: 9, radius: 5, colors: [go], emit: [0.02, 0.06], life: 0.12, brightness: 1.6 },

@@ -97,7 +97,7 @@ function makingHormone(): Motion {
     scale: `Not to scale in time: the steps do not follow one another within a day. The gland works from a store: colloid made earlier is what is taken back in today. What a day amounts to: about ${Math.round(HORMONE.T3_UG_DAY)} µg of T3 is turned over and about ${t4} µg of T4 made (our arithmetic from the measured ratio, ${HORMONE.T3_TO_T4}).`,
     phases: [
       { at: 0, name: 'Iodide is trapped', frame: one,
-        text: 'The follicular cells pump iodide (I⁻) in from the blood at their outer face, against its gradient, by a symporter driven by the Na⁺ gradient. The thyroid is the only tissue that concentrates iodine like this, which is why radioactive iodine can be used to image or destroy it.' },
+        text: 'The follicular cells pump iodide (I⁻) in from the blood at their outer face, against its gradient, by a symporter driven by the Na⁺ gradient. No other tissue concentrates iodine nearly as much (the salivary glands, the stomach and the breast in lactation take up some by the same symporter, but only the thyroid builds it into hormone), which is why radioactive iodine can be used to image or destroy the thyroid.' },
       { at: 0.16, name: 'Thyroglobulin is secreted into the follicle', frame: one,
         text: 'The same cells make thyroglobulin, a large protein rich in tyrosine, and release it by exocytosis at their inner face into the closed space of the follicle. Iodide is passed through into the same space.' },
       { at: 0.32, name: 'Iodination and coupling', look: ['Colloid'],

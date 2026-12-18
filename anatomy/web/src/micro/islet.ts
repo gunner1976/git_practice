@@ -86,7 +86,7 @@ function islet() {
  * time is from a source (the peak of the first burst of insulin, in the mouse); the rest is a drawing choice.
  */
 const RELEASE = {
-  /** how long after glucose is raised the first burst of insulin peaks, minutes. measured: "A first-phase insulin response consistently peaked at 1 min, and a slowly ascending second phase occurred" at the higher glucose levels; mice, in the living animal and in the perfused pancreas (Henquin, Nenquin, Stiernet and Ahren 2006, Diabetes 55:441; abstract read at Europe PMC; https://europepmc.org/article/MED/16443779). Animal: mouse; no human figure was opened */
+  /** how long after glucose is raised the first burst of insulin peaks, minutes. measured: "A first-phase insulin response consistently peaked at 1 min, and a slowly ascending second phase occurred" at the higher glucose levels; mice: the 1-minute peak is from hyperglycaemic clamps in the living animal (perifused islets gave a similar biphasic pattern) (Henquin, Nenquin, Stiernet and Ahren 2006, Diabetes 55:441; abstract read at Europe PMC; https://europepmc.org/article/MED/16443779). Animal: mouse; no human figure was opened */
   FIRST_PEAK_MIN: 1,
   /** how long the sequence plays for, seconds. A drawing choice */
   SHOWN_DRAWN: 20,

@@ -148,7 +148,7 @@ function phototransduction(): Motion {
       { at: 0.16, name: 'Light is absorbed', look: ['Rods', 'Cones'],
         text: 'Light has to cross every other layer of the retina first. In the outer segment a photon is caught by retinal, the vitamin A part of rhodopsin, and flips it from 11-cis to all-trans. That change of shape is the only thing light does; the rest is chemistry.' },
       { at: 0.3, name: 'The cascade closes the channels', look: ['Rods', 'Cones'],
-        text: `Activated rhodopsin switches on a G protein (transducin), which switches on phosphodiesterase, which breaks down cGMP. With less cGMP the cation channels close and the cell hyperpolarises. Each step multiplies the one before, so one photon closes many channels. A rod's answer to a dim flash peaks ${p0} to ${p1} ms after it.` },
+        text: `Activated rhodopsin switches on a G protein (transducin), which switches on phosphodiesterase, which breaks down cGMP. With less cGMP the cation channels close and the cell hyperpolarises. Each step multiplies the one before, so one photon closes many channels. A rod's answer to a dim flash peaks ${p0} to ${p1} ms after it (in monkey rods).` },
       { at: 0.44, name: 'Less glutamate is released', frame: [[-60, yONL + 40, -16], [60, yINL + 30, 16]],
         text: 'A hyperpolarised photoreceptor releases less glutamate at its synapse in the outer plexiform layer. The signal is graded: there are no action potentials yet, only more or less transmitter.' },
       { at: 0.58, name: 'Bipolar and horizontal cells answer', look: ['Bipolar cells', 'Horizontal cells'],

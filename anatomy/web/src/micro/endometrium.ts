@@ -107,7 +107,7 @@ function cycle(): Motion {
   return {
     kind: 'schematic', seconds: CYCLE.DAYS * 86400, shown: CYCLE.DAYS, loop: true, span: 'One menstrual cycle',
     units: { per: D.U, origin: [0, 1.2 - mid * D.U, 0] },
-    note: `The two blocks of this scene are one lining at two moments; here each is squeezed and let grow to show the days between. The thickness of the layer that is shed passes through the two measured values of the scene (${f0} mm late in the first half, ${f1} mm late in the second) on the textbook days (OpenStax); the curve between them, and what is left after bleeding, are drawn. The left block shows the lining up to ovulation and then waits; the right block follows the whole cycle, so in its first half its glands are drawn coiled when they would be straight.`,
+    note: `The two blocks of this scene are one lining at two moments; here each is squeezed and let grow to show the days between. The thickness of the layer that is shed passes through the two thicknesses of the scene (worked out from ultrasound of the whole lining, not measured as such; the second set at the top of its range) (${f0} mm late in the first half, ${f1} mm late in the second) on the textbook days (OpenStax); the curve between them, and what is left after bleeding, are drawn. The left block shows the lining up to ovulation and then waits; the right block follows the whole cycle, so in its first half its glands are drawn coiled when they would be straight.`,
     scale: 'One second for each day. A cycle of 28 days is the average; 21 to 32 is usual.',
     phases: [
       { at: 0, name: `Menstruation (days 1 to ${CYCLE.MENSES})`,

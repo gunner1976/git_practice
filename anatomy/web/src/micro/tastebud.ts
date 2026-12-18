@@ -95,7 +95,7 @@ function tasting(): Motion {
     kind: 'schematic', seconds: p1 / 1000, shown: TASTE.SHOWN_DRAWN, loop: false, span: 'A taste lasting one second on the tongue', uneven: true,
     units: { per: G.U, origin: [0, 1.2 - mid * G.U, 0] },
     note: 'A diagram of the order of events in tasting, drawn on this scene\'s parts. The dots are molecules of a tastant, drawn far too large and not tracked; the bands on the nerve fibres mark impulses and are drawn. No time for the single steps was found in a source that could be opened; the one figure given is how brief a taste people can still name (Kelling and Halpern 1983).',
-    scale: `Not to scale. What is known from a source: a taste put on the tongue for only ${p0} to ${p1} ms is enough to be named, so the whole chain runs within a second. How that second is shared between the steps is not shown.`,
+    scale: `Not to scale. What is known from a source: a taste put on the tongue for as little as ${p0} ms (the shortest pulse tried) could still be named. That is how long the stimulus lasted, not how long the cells take; how long the chain itself takes, and how that time is shared between the steps, is not shown.`,
     phases: [
       { at: 0, name: 'Food dissolves in saliva', frame: bud,
         text: 'Only what is dissolved can be tasted. Saliva carries the tastants over the surface of the tongue and down the sides of the papillae, where the taste buds sit in the epithelium.' },
