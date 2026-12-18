@@ -412,7 +412,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { kind: 'readout', note: readNote, items: [...live(b.V, v.frc, b.flow),
         { label: 'FEV1', unit: 'L', text: fmt(b.fev1, 2) }, { label: 'FVC', unit: 'L', text: fmt(b.fvc, 2) }, { label: 'FEV1 / FVC', unit: '', text: fmt(ratio, 2) },
         { label: 'Total lung capacity', unit: 'L', text: fmt(v.tlc) }, { label: 'FRC', unit: 'L', text: fmt(v.frc) }, { label: 'Residual volume', unit: 'L', text: fmt(v.rv) }] }];
-    return { key, name, motion: { kind: 'computed', seconds: b.T, shown: b.T, loop: true, span: words.span, note, scale: `${scaleNote} The blow is drawn as one exponential fall, fixed by FEV1 and FVC; a real one starts with a sharper peak.`, phases, tracks } };
+    return { key, name, motion: { kind: 'computed', seconds: b.T, shown: b.T, loop: true, span: words.span, note, scale: `${scaleNote} The blow is drawn as one exponential fall, fixed by FEV1 and FVC: a real one starts with a sharper peak, and the falling limb of the flow-volume loop comes out as a straight line. In real obstruction that limb is scooped out (concave), which this drawing cannot show. The loops all start at 0 because volume is counted from full; on a scale of absolute lung volume the obstructive loop would sit at larger volumes and the restrictive one at smaller.`, phases, tracks } };
   };
   const normalBlast = forced('forced', 'Forced expiration', NORMAL, FEV1_RATIO, {
     span: 'One forced expiration',
@@ -432,7 +432,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     span: 'One forced expiration, lungs stiff',
     full: `Pulmonary fibrosis: the lungs are stiff (low compliance), so the same muscle effort expands them less. Total lung capacity and vital capacity are small, and the chest and diaphragm move little.`,
     first: `The airways are not obstructed, so what air there is leaves quickly. FEV1 is low only because FVC is low.`,
-    rest: `FEV1 and FVC fall together, so FEV1/FVC is normal or high (0.9 here, against 0.8). The grey line is the normal blow: the same shape, cut down.`,
+    rest: `FEV1 and FVC fall together, so FEV1/FVC is normal or high (0.9 here, against 0.8). The grey line is the normal blow: the restrictive one is smaller but empties at least as fast.`,
     back: `The pattern to remember: low volumes with a normal or raised FEV1/FVC. It is the total lung capacity, not the ratio, that shows restriction.`,
   }, true);
 
@@ -445,7 +445,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: 0, name: 'Start of inspiration', text: `In exercise the muscles make more carbon dioxide and acid, and signals from the motor cortex and the moving limbs reach the respiratory centres: breathing becomes deeper and faster. Each breath now starts below FRC, because expiration has become active.` },
       { at: 0.12, name: 'Inspiration, deep and fast', text: `The diaphragm, the external intercostals and the accessory muscles all work. Tidal volume rises several times over (${fmt(EXERCISE_TV_DRAWN)} L drawn here, against ${TV} L at rest), eating into both reserve volumes.` },
       { at: 0.46, name: 'End of inspiration', text: `Minute ventilation is tidal volume × rate: ${fmt(EXERCISE_TV_DRAWN)} L × ${EXERCISE_RATE_DRAWN} = ${Math.round(minute)} L/min, against ${fmt(TV * RATE)} L/min at rest. Dead space is still about ${DEAD_SPACE * 1000} mL a breath, so deep breaths waste less: alveolar ventilation is ${Math.round(alveolar)} L/min.` },
-      { at: 0.58, name: 'Active expiration', text: `There is no time to wait for recoil. The abdominal muscles and internal intercostals drive the air out and push the end of expiration below FRC. Arterial carbon dioxide and pH are held close to their resting values by this rise in ventilation.` },
+      { at: 0.58, name: 'Active expiration', text: `There is no time to wait for recoil. The abdominal muscles and internal intercostals drive the air out and push the end of expiration below FRC. In moderate exercise this rise in ventilation holds arterial carbon dioxide and pH close to their resting values; in very hard exercise like this, lactic acid lowers the pH and ventilation rises further still, pushing arterial carbon dioxide below its resting value.` },
     ];
     const tracks: Track[] = [...moves(V), spirogram('Spirogram', T, [{ name: 'Rest', color: FAINT, values: sample((t) => quiet.V[Math.round(((t * T) / quiet.T % 1) * (N - 1))], N) }, { name: 'Exercise', color: SPIRO, values: V }]),
       { kind: 'readout', note: readNote, items: [...live(V, FRC, flow), { label: 'Breaths', unit: '/min', text: String(EXERCISE_RATE_DRAWN) }, { label: 'Tidal volume', unit: 'L', text: fmt(EXERCISE_TV_DRAWN) }, { label: 'Minute ventilation', unit: 'L/min', text: String(Math.round(minute)) }, { label: 'Alveolar ventilation', unit: 'L/min', text: String(Math.round(alveolar)) }] }];

@@ -263,7 +263,7 @@ export const TOPICS: QuizTopic[] = [
     key: 'breathpatterns', label: 'Breathing: volumes and patterns', view: FRONT,
     scene: ['Lungs.g', 'Trachea', 'Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g', 'Diaphragm'], ghost: ['integumentary'],
     items: [
-      { label: 'Scalene muscles', refs: ['Scalenus anterior muscle', 'Scalenus medius muscle', 'Scalenus posterior muscle'], fact: 'Accessory muscles of inspiration in the neck. In a deep or forced breath they help to lift the top of the chest wall; a quiet breath does not need them.', view: [0.8, 0.2, 0.7] },
+      { label: 'Scalene muscles', refs: ['Scalenus anterior muscle', 'Scalenus medius muscle', 'Scalenus posterior muscle'], fact: 'Accessory muscles of inspiration in the neck. In a deep or forced breath they help to lift the top of the chest wall; in a quiet breath the diaphragm does most of the work.', view: [0.8, 0.2, 0.7] },
       { label: 'Abdominal oblique muscles', refs: ['External abdominal oblique muscle', 'Internal abdominal oblique muscle'], fact: 'Muscles of the belly wall. In a forced expiration they squeeze the organs of the belly up against the diaphragm and drive air out past the resting level.', view: [0.8, 0, 0.7] },
       { label: 'Internal intercostal muscles', refs: ['Internal intercostal muscles'], fact: 'Muscles between the ribs that pull the rib cage down and in during a forced expiration, such as the blow of a spirometry test.', view: [0.9, 0.05, 0.5] },
       { label: 'Diaphragm', refs: ['Diaphragm'], fact: 'A dome of muscle under the lungs. In a deep breath it comes down about 6 to 7 cm from its resting place; where air is trapped in the lungs (an obstructive pattern) it already sits low and flat.', view: [0, -0.5, 1] },
