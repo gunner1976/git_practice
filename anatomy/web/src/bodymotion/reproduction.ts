@@ -32,7 +32,7 @@ const CYCLE_DAYS = 28, CYCLE_RANGE = [21, 32] as const, MENSES_DAYS = 5, MENSES_
 const LUTEUM_DAYS = [10, 12] as const;
 /** the endometrial glands' secretion after ovulation, days. quoted: "Over the next 10 to 12 days, the endometrial glands secrete a fluid rich in glycogen" (OpenStax A&P 2e, 27.2) */
 const SECRETORY_DAYS = [10, 12] as const;
-/** from the peak of LH in the blood to ovulation, hours. measured: median 16.5 h (95% limits 9.5 to 23.0) from the peak, 32.0 h from the first rise, in 107 women (World Health Organization task force 1980, Am J Obstet Gynecol 138:383; https://europepmc.org/article/MED/6775535) */
+/** from the peak of LH in the blood to ovulation, hours. measured: median 16.5 h (95% confidence limits of the median 9.5 to 23.0; 8 to 40 h in single women) from the peak, 32.0 h from the first rise, in 107 women (World Health Organization task force 1980, Am J Obstet Gynecol 138:383; https://europepmc.org/article/MED/6775535) */
 const LH_PEAK_TO_OVULATION_H = 16.5, LH_RISE_TO_OVULATION_H = 32;
 /** where an unfertilised egg is, hours after ovulation. measured: "a period of retention in the ampulla, which lasts approximately 72 hours, followed by rapid transit through the isthmus and appearance of the ovum in the endometrial cavity around 80 hours after ovulation" (23 women, eggs located at operation 24 to 144 h after the LH peak; Croxatto et al. 1978, Am J Obstet Gynecol 132:629, abstract; https://pubmed.ncbi.nlm.nih.gov/717467/) */
 const AMPULLA_H = 72, UTERUS_H = 80;
@@ -52,7 +52,7 @@ const FUNCTIONAL_MM = [3, 5.5] as const;
 const LEFT_DRAWN = 0.1, FULL_DAY_DRAWN = 22;
 
 // ---------------------------------------------------------------- the male axis and sperm
-/** LH pulses in men. measured: "LH interpulse intervals varied from 30 to 480 min (mean 119 +/- 32)"; "Mean FSH levels showed marked variation between individual subjects, with discrete pulses rarely observed"; "T secretion was found to lag behind LH secretion by approximately 40 min" (20 normal men sampled every 10 min; Spratt et al. 1988, Am J Physiol 254:E658, abstract; https://pubmed.ncbi.nlm.nih.gov/3129947/) */
+/** LH pulses in men. measured: "LH interpulse intervals varied from 30 to 480 min (mean 119 +/- 32)"; "Mean FSH levels showed marked variation between individual subjects, with discrete pulses rarely observed"; "T secretion was found to lag behind LH secretion by approximately 40 min" (20 normal men, LH sampled every 10 min, testosterone every 20 min in 10 of them; Spratt et al. 1988, Am J Physiol 254:E658, abstract; https://pubmed.ncbi.nlm.nih.gov/3129947/) */
 const LH_INTERVAL_MIN = 119, LH_INTERVAL_SD = 32, LH_INTERVAL_RANGE = [30, 480] as const, T_LAG_MIN = 40;
 /** testosterone made a day, mg, and how much higher it is in the testis than in the blood. quoted: "Leydig cells produce approximately 6 to 7 mg of testosterone per day"; "testosterone concentrations that are 100 times higher in the testes than in the circulation" (OpenStax A&P 2e, 27.1) */
 const T_MG_DAY = [6, 7] as const, T_TESTIS_FOLD = 100;
@@ -175,7 +175,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     // ---- the hormones over the cycle: textbook shapes, each scaled to its own peak; the days they turn on are cited above
     const lhPeak = OVULATION_DAY - LH_PEAK_TO_OVULATION_H / 24, lhRise = OVULATION_DAY - LH_RISE_TO_OVULATION_H / 24;
     const luteolysis = OVULATION_DAY + LUTEUM_DAYS[0];        // the corpus luteum begins to fail (10 to 12 days after ovulation)
-    /** the shapes between the cited days are drawn (after the usual textbook figure, e.g. OpenStax Figure 27.15): FSH a little raised early, held down, a smaller surge with LH; LH low but for the surge; oestradiol rising to a peak the day before the LH peak, falling, a second smaller rise in the luteal phase; progesterone low until ovulation and highest in the middle of the luteal phase */
+    /** the shapes between the cited days are drawn (after the usual textbook figure, e.g. OpenStax Figure 27.15): FSH a little raised early, held down, a smaller surge with LH; LH low but for the surge; oestradiol rising to a peak shortly (hours) before the LH peak, falling, a second smaller rise in the luteal phase; progesterone low until ovulation and highest in the middle of the luteal phase */
     const cyc = (pts: [number, number][]) => through(pts.map(([d, v]) => [T(d), v] as [number, number]), N);
     const FSH = cyc([[0, 0.5], [3, 0.62], [7, 0.45], [11, 0.3], [lhRise, 0.38], [lhPeak, 0.75], [OVULATION_DAY + 1, 0.28], [21, 0.15], [luteolysis, 0.2], [27, 0.42], [28, 0.5]]);
     const LH = cyc([[0, 0.14], [8, 0.16], [lhRise, 0.25], [lhPeak, 1], [OVULATION_DAY + 0.6, 0.35], [OVULATION_DAY + 2, 0.15], [22, 0.11], [28, 0.14]]);
@@ -339,7 +339,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { at: 0, name: 'Before ovulation: sperm arrive', frame: pelvis, from: front,
           text: `Sperm deposited in the vagina pass the cervix (its mucus thin under high oestradiol) and the uterus and reach the uterine tubes in ${SPERM_TRIP_H[0] * 60} minutes to ${SPERM_TRIP_H[1]} hours. On the way they are capacitated, primed to fertilise. They can live in the tubes for ${SPERM_LIFE_D[0]} to ${SPERM_LIFE_D[1]} days, so intercourse a few days before ovulation can lead to pregnancy.` },
         { at: tOv, name: 'Ovulation and fertilisation in the ampulla', frame: adnexa, from: front,
-          text: `The egg is swept into the tube and meets the capacitated sperm in the ampulla, within the ${OOCYTE_LIFE_H} hours it can live. One sperm crosses the corona radiata and zona pellucida (the acrosomal reaction); the cortical reaction then blocks every other. The oocyte finishes meiosis II and the two nuclei join: a diploid zygote.` },
+          text: `The egg is swept into the tube and meets the capacitated sperm in the ampulla, within the ${OOCYTE_LIFE_H} hours it can live. Hundreds of sperm release their acrosomal enzymes (the acrosomal reaction) to clear the corona radiata and zona pellucida, and one fuses with the oocyte; the fast block and then the cortical reaction keep every other out. The oocyte finishes meiosis II and the two nuclei join: a diploid zygote.` },
         { at: hF(fertH + 12), name: 'Cleavage on the way down', frame: adnexa, from: front, deeper: 'µ:embryo',
           text: `Cilia and the tube's peristalsis carry the conceptus towards the uterus while it divides (cleavage) without growing. About ${MORULA_IN_UTERUS_D} days after fertilisation a morula of about 16 cells reaches the uterus.` },
         { at: Tf(OVULATION_DAY + MORULA_IN_UTERUS_D + 1), name: 'Blastocyst, free in the uterus', frame: pelvis, from: front,
@@ -416,19 +416,19 @@ function build(ctx: BodyCtx): BodyState[] | null {
           { label: 'T made', unit: 'mg/day', text: `${T_MG_DAY[0]}–${T_MG_DAY[1]}` },
           { label: 'T, testis : blood', unit: '', text: `${T_TESTIS_FOLD} : 1` },
           { label: 'Sperm a day', unit: 'million', text: `${SPERM_PER_DAY_M[0]}–${SPERM_PER_DAY_M[1]}` },
-        ], note: `Pulse interval (mean ± SD; ${LH_INTERVAL_RANGE[0]} to ${LH_INTERVAL_RANGE[1]} min in different men) and the lag of testosterone (T) behind LH measured in 20 men sampled every 10 minutes (Spratt et al. 1988); amounts: OpenStax 27.1. The shapes of the curves are drawn; FSH is drawn steady because discrete FSH pulses were rarely seen.` },
+        ], note: `Pulse interval (mean ± 32 as the abstract gives it; single intervals of ${LH_INTERVAL_RANGE[0]} to ${LH_INTERVAL_RANGE[1]} min) measured in 20 men sampled every 10 minutes, and the lag of testosterone (T) behind LH in 10 of them sampled every 20 minutes (Spratt et al. 1988); amounts: OpenStax 27.1. The shapes of the curves are drawn; FSH is drawn steady because discrete FSH pulses were rarely seen.` },
       );
       const phases: MotionPhase[] = [
         { at: 0, name: 'GnRH pulse from the hypothalamus', frame: axisBox, from: front,
           text: 'Neurons of the hypothalamus release a pulse of GnRH into the hypophyseal portal vessels, which carry it straight to the anterior pituitary. The release is pulsatile: a steady GnRH signal would shut the pituitary\'s response down.' },
         { at: min(5), name: 'LH and FSH from the anterior pituitary', frame: axisBox, from: front,
-          text: `GnRH makes the gonadotrophs release LH (blue) and FSH (purple) into the blood. LH comes in pulses, here one every ${LH_INTERVAL_MIN} minutes on average (${LH_INTERVAL_RANGE[0]} to ${LH_INTERVAL_RANGE[1]} in different men); FSH changes slowly.` },
+          text: `GnRH makes the gonadotrophs release LH (blue) and FSH (purple) into the blood. LH comes in pulses, here one every ${LH_INTERVAL_MIN} minutes on average (single intervals from ${LH_INTERVAL_RANGE[0]} to ${LH_INTERVAL_RANGE[1]}); FSH changes slowly.` },
         { at: min(LH_PEAK_MIN_DRAWN), name: 'LH on Leydig cells: testosterone', frame: scrotum, from: front, deeper: 'Testis@r',
           text: `In the testis LH binds the Leydig (interstitial) cells between the seminiferous tubules, which make testosterone from cholesterol, ${T_MG_DAY[0]} to ${T_MG_DAY[1]} mg a day. Testosterone in the testis is about ${T_TESTIS_FOLD} times its level in the blood. In the blood it peaks about ${T_LAG_MIN} minutes after LH.` },
         { at: min(LH_PEAK_MIN_DRAWN + 20), name: 'FSH on Sertoli cells: sperm and inhibin', frame: scrotum, from: front, deeper: 'µ:testis',
           text: 'FSH binds the Sertoli cells, which wrap every developing germ cell from the basement membrane to the lumen. With the high local testosterone they support spermatogenesis, and they release inhibin (teal) into the blood.' },
         { at: min(LH_PEAK_MIN_DRAWN + T_LAG_MIN), name: 'Negative feedback', frame: axisBox, from: front,
-          text: 'Testosterone (orange) acts on the hypothalamus and the anterior pituitary to reduce GnRH and LH; inhibin acts on the pituitary to reduce FSH. As testosterone falls, GnRH is released again: a negative feedback loop that holds testosterone steady over the day. (In the female cycle a high, sustained oestradiol can switch this to positive feedback; in the male it does not.)' },
+          text: 'Testosterone (orange) acts on the hypothalamus and the anterior pituitary to reduce GnRH and LH; inhibin acts on the pituitary to reduce FSH. As testosterone falls, GnRH is released again: a negative feedback loop that keeps testosterone within its normal range. (In the female cycle a high, sustained oestradiol can switch this to positive feedback; in the male it does not.)' },
       ];
       states.push({ key: 'axis', name: 'Hormones: one LH pulse', motion: {
         kind: 'schematic', seconds: LH_INTERVAL_MIN * 60, shown, loop: true, span: 'One interval between LH pulses',
@@ -491,7 +491,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         glow('Urethra', colourOver((t) => [1, 0.8, 0.5, 0.6 * pulse(at(3) - 0.01, at(4), 1)(t)]), 0.5),
         { kind: 'readout', items: [
           { label: 'Days', unit: '', values: Array.from({ length: 161 }, (_, k) => { const s = (k / 160) * shown; let i = 0; while (i < 3 && s > shownAt[i + 1]) i++; const u = Math.min(1, (s - shownAt[i]) / (shownAt[i + 1] - shownAt[i])); return Math.round(life[i] + (life[i + 1] - life[i]) * u); }) },
-          { label: 'Spermatogenesis', unit: 'days', text: `${SPERMATOGENESIS_D} ± ${SPERMATOGENESIS_SD}` },
+          { label: 'Spermatogenesis', unit: 'days', text: `${SPERMATOGENESIS_D}` },
           { label: 'New round every', unit: 'days', text: `${NEW_CYCLE_D}` },
           { label: 'In epididymis', unit: 'days', text: `${EPIDIDYMIS_D}` },
           { label: 'Epididymal duct', unit: 'm', text: `${EPIDIDYMIS_M}` },
@@ -500,7 +500,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
           { label: 'Prostate, others', unit: '% of semen', text: `${100 - SEMINAL_SHARE - SPERM_SHARE}` },
           { label: 'Semen, at least', unit: 'mL', text: `${SEMEN_ML}` },
           { label: 'Sperm, at least', unit: 'million', text: `${SPERM_EJ_M}` },
-        ], note: `Days follow the stages (OpenStax 27.1: about ${SPERMATOGENESIS_D} days to make a sperm, about ${EPIDIDYMIS_D} in the epididymis, as little as ${EPIDIDYMIS_MIN_D}; ${SPERMATOGENESIS_D} ± ${SPERMATOGENESIS_SD} days, ${SPERMATOGENESIS_RANGE[0]} to ${SPERMATOGENESIS_RANGE[1]}, by heavy-water labelling, Misell 2006). Shares of semen: OpenStax (seminal vesicles, sperm); the rest by difference, mostly the prostate's. The bulbourethral glands are not modelled in this atlas. Lower limits of semen (an ejaculate of at least ${SEMEN_ML} mL with at least ${SPERM_EJ_M} million sperm, ${SPERM_ML_M} million a mL): WHO reference values, Cooper 2010.` },
+        ], note: `Days follow the stages (OpenStax 27.1: about ${SPERMATOGENESIS_D} days to make a sperm, about ${EPIDIDYMIS_D} in the epididymis, as little as ${EPIDIDYMIS_MIN_D}; labelled sperm first in the ejaculate after ${SPERMATOGENESIS_D} ± ${SPERMATOGENESIS_SD} days, ${SPERMATOGENESIS_RANGE[0]} to ${SPERMATOGENESIS_RANGE[1]}, making and epididymis together, by heavy-water labelling, Misell 2006). Shares of semen: OpenStax (seminal vesicles, sperm); the rest by difference, mostly the prostate's. The bulbourethral glands are not modelled in this atlas. Lower limits of semen (an ejaculate of at least ${SEMEN_ML} mL with at least ${SPERM_EJ_M} million sperm, ${SPERM_ML_M} million a mL): WHO reference values, Cooper 2010.` },
       ];
       const shownSec = (k: number) => shownAt[k + 1] - shownAt[k];
       const phases: MotionPhase[] = [
