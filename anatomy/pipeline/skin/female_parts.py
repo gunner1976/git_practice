@@ -15,6 +15,7 @@ EXT = ['Female external genitalia.g', 'Female genital system.g', 'Genital system
 LIG = ['Ligaments of uterus and ovaries.g'] + INT
 BREAST = ['Breast.g', 'Female genital system.g', 'Genital systems.g']
 NERVES = ['Pelvic autonomic nerves.g', 'Peripheral nervous system.g']
+LM = {}                                         # landmarks of the modelled parts, for the skin of the vulva (perineum.py)
 
 #  name: (system, tissue, parents, VH parts per side or None, triangle budget, description)
 SCANNED = {
@@ -154,6 +155,7 @@ def modelled(vh, aorta, skin, report=print):
     lift = float(np.clip((dist * outside).max() + 0.0015, 0, 0.02)) if outside.any() else 0.0
     report('  external genitalia: %.0f%% of the modelled surface stood outside the skin by up to %.1f mm; the group is set %.1f mm deeper' % (outside.mean() * 100, (dist * outside).max() * 1000, lift * 1000))
     for e in ext: out.append(e[:6] + ((e[6][0] - down * lift if e[3] == 'reproductive' or e[0].startswith('dorsal') else e[6][0], e[6][1]),))
+    LM.update(sym=sym, v0=v0 - down * lift, glans=glans - down * lift, ure=ure, fwd=fwd, down=down, lab_back=v0 - fwd * 0.010 - down * lift)
     # ---- the ovarian vessels, down the suspensory ligament the scan has
     origin, cava, renal = aorta
     sac = vh.get(['VH_F_sacrum'])[0]

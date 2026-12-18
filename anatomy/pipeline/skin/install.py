@@ -45,5 +45,13 @@ if os.path.exists(fo):
     for zid in ('hip-bone-l', 'hip-bone-r', 'sacrum', 'coccyx', 'urinary-bladder'): man['organs'][zid]['sex'] = 'm'
     shutil.copy(os.path.join(S, 'female.glb'), os.path.join(ASSETS, 'female.glb'))
     man['female']['parts'] = 'female.glb'
+# the male's anal canal, modelled in-house (pipeline/skin/perineum.py): a file of its own
+po = os.path.join(S, 'perineum_organs.json')
+if os.path.exists(po):
+    for zid, o in json.load(open(po)).items():
+        if zid in man['organs']: old = man['organs'][zid]; man['systems'][old['system']]['meshes'] -= 1; man['systems'][old['system']]['tris'] -= old['tris']
+        man['organs'][zid] = o; man['systems'][o['system']]['meshes'] += 1; man['systems'][o['system']]['tris'] += o['tris']
+    shutil.copy(os.path.join(S, 'perineum.glb'), os.path.join(ASSETS, 'perineum.glb'))
+    if 'perineum.glb' not in man.setdefault('files', []): man['files'].append('perineum.glb')
 open(path, 'w').write(json.dumps(man, indent=1))
 print(f'{len(skin)} skin entries; removed {len(gone)}: {sorted(set(gone))}')
