@@ -24,7 +24,8 @@ anatomy/
                        mitosis/ a living cell dividing, touch/ nerve endings of touch, cochlea/ a whole mouse cochlea,
                        liver/ a block of liver cells, glomerulus/ a piece of a glomerulus,
                        whitecells/ three white cells, marrow/ the vessels of bone marrow,
-                       testis/ seminiferous tubules, fetus/ fetal trunk, brain and head, colon/ colon wall, heartcells/ heart muscle cells, pancreas/ islets in the pancreas)
+                       testis/ seminiferous tubules, fetus/ fetal trunk, brain and head, colon/ colon wall, heartcells/ heart muscle cells, pancreas/ islets in the pancreas,
+                       kidney/ kidney cortex)
   web/                 Vite + TypeScript + three.js app
     src/main.ts        scene, lights, post chain, UI, selection, peel, section planes
     src/materials.ts   per-tissue MeshPhysicalMaterial (+ AO from COLOR_0, wrap SSS, clipping)
@@ -128,10 +129,10 @@ become a side panel on a wide screen. The same page does both.
   appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
   of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
   label selects the structure. No labels during a quiz.
-- **Under the microscope.** Ninety-one scenes, from tissue at the scale of cells down to single molecules
+- **Under the microscope.** Ninety-two scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of three kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
-  shapes to published sizes. Forty-four are made from **real data**: atomic structures from the Protein Data Bank,
+  shapes to published sizes. Forty-five are made from **real data**: atomic structures from the Protein Data Bank,
   tracings of real neurons, an electron-microscope volume of a human cell, surfaces of real embryos, a lymph node
   from cleared-tissue microscopy (see Scenes on real data, below). One scene, the human kinome, is made of **predictions**: shapes computed by AlphaFold from protein sequences, not measured, asked for by name by the owner; it is labelled as predicted in its title, on every part and in its notes, and stands beside one measured structure for comparison. Where a part had to be drawn too large to be seen
   (the ions at the membrane, the cilia of the airway, the branches of a traced neuron) its page and the scene's
@@ -223,6 +224,7 @@ and what in the scene is ours (a thickening, a marker, a coloured patch).
 | colon wall, a real block | the crypts, mucosa, submucosa with vessels and the start of the muscle coat in a 1.2 mm block of human colon from synchrotron tomography (Human Organ Atlas, CC BY 4.0) | `pipeline/scans/colon/` |
 | heart muscle cells, a real block | nine whole human ventricular muscle cells and their neighbours from proofread labels of a confocal stack (Greiner et al. 2026, Zenodo, CC BY-SA 4.0) | `pipeline/scans/heartcells/` |
 | pancreas, a real block with its islets | two islets of Langerhans in the exocrine tissue of a 1 mm piece of human pancreas from synchrotron tomography (Hessel et al. 2026, BioImage Archive S-BIAD2917, CC BY 4.0) | `pipeline/scans/pancreas/` |
+| kidney cortex, a real block | 31 renal corpuscles (tuft and capsule), tubule lumens and an artery in a 1.7 mm block of human kidney cortex from synchrotron tomography (Human Organ Atlas, CC BY 4.0) | `pipeline/scans/kidney/` |
 | the fetus, 20 to 36 weeks | the trunk at five ages opened on its organs, the brain at three ages and one head with its face, from averaged in-utero MRI atlases (King's College London, GIN, CC0); no limbs: no open whole-body data exists | `pipeline/scans/fetus/` |
 | lymph node | the lymph node of the HuBMAP Human Reference Atlas (CC BY 4.0), built by the atlas from microscopy of a cleared mouse node | `pipeline/scans/hra/` |
 
@@ -438,7 +440,7 @@ How the teaching text was checked: every description, quiz clue and note of the 
 `study.ts`, were read by independent automated readers told to look for errors and to check doubtful statements
 against sources they opened (OpenStax Anatomy & Physiology 2e and Biology 2e, PubMed, the data records
 themselves). For the drawn scenes they reported 42 problems in about 900 passages; for the scenes on real data,
-checked one by one as they were built, 521 more, all since corrected. The second kind of check found things the
+checked one by one as they were built, 537 more, all since corrected. The second kind of check found things the
 first could not: that complex IV in the "human" supercomplex entry is the cattle enzyme, that a dictionary record
 of carbon dioxide is bent because it was bonded to an enzyme, that a traced "living" cell was filled after death,
 that the imaged block of the real cell holds parts of two neighbours. That is a second reading by software, not a

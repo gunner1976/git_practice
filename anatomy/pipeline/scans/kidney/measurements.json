@@ -1,0 +1,1124 @@
+{
+ "data_set": "LADAF-2020-27/kidney-left/1.29um_central-column_bm05",
+ "doi": "10.15151/ESRF-DC-572174012",
+ "voxel_um": {
+  "data_set": 1.29,
+  "outlines_and_tracks": 2.58,
+  "spheres_lumens_artery": 5.16
+ },
+ "block": {
+  "edge_um": 1682.2,
+  "volume_mm3": 4.76,
+  "lo_voxels_of_the_data_set": [
+   1268,
+   1268,
+   8308
+  ],
+  "voxels_of_the_data_set": 1304
+ },
+ "candidates": {
+  "in_or_near_the_block": 234,
+  "G": 31,
+  "Gx": 12,
+  "S": 8,
+  "Sx": 1,
+  "other": 164,
+  "outside": 18,
+  "note": "G corpuscle, S small solid body; x = passed the rule, dropped after being looked at"
+ },
+ "corpuscles": {
+  "count": 31,
+  "per_mm3": 6.51,
+  "per_mm3_poisson_sd": 1.17,
+  "capsule_diameter_um": {
+   "p5": 142.9,
+   "p25": 151.4,
+   "p50": 159.0,
+   "p75": 167.1,
+   "p95": 190.2,
+   "mean": 162.1,
+   "sd": 14.4,
+   "min": 140.2,
+   "max": 202.4
+  },
+  "tuft_diameter_um": {
+   "p5": 118.0,
+   "p25": 133.1,
+   "p50": 141.4,
+   "p75": 148.2,
+   "p95": 160.9,
+   "mean": 140.9
+  },
+  "tuft_volume_1e6_um3": {
+   "p5": 0.9,
+   "p25": 1.2,
+   "p50": 1.5,
+   "p75": 1.7,
+   "p95": 2.2,
+   "mean": 1.51
+  },
+  "capsule_volume_1e6_um3": {
+   "p5": 1.5,
+   "p25": 1.8,
+   "p50": 2.1,
+   "p75": 2.4,
+   "p95": 3.6,
+   "mean": 2.28
+  },
+  "space_share_of_corpuscle": {
+   "p5": 0.2,
+   "p25": 0.3,
+   "p50": 0.3,
+   "p75": 0.4,
+   "p95": 0.6
+  },
+  "space_width_um_if_spread_evenly": {
+   "p5": 6.6,
+   "p25": 8.1,
+   "p50": 9.6,
+   "p75": 11.1,
+   "p95": 20.1
+  },
+  "with_space_share_over_0.3": 17,
+  "share_of_block_volume": 0.0149,
+  "tuft_share_of_block_volume": 0.0098,
+  "list": [
+   {
+    "start": [
+     120,
+     76,
+     224
+    ],
+    "centre_um": [
+     -689.9,
+     -397.9,
+     794.4
+    ],
+    "capsule_d_um": 167.6,
+    "tuft_d_um": 149.6,
+    "capsule_volume_um3": 2462888,
+    "tuft_volume_um3": 1754772,
+    "space_share": 0.288,
+    "space_width_um": 9.0,
+    "axes_um": [
+     157,
+     168,
+     175
+    ],
+    "support": 0.75,
+    "second_look": false
+   },
+   {
+    "start": [
+     64,
+     436,
+     488
+    ],
+    "centre_um": [
+     -781.9,
+     261.7,
+     -122.5
+    ],
+    "capsule_d_um": 202.4,
+    "tuft_d_um": 160.4,
+    "capsule_volume_um3": 4339214,
+    "tuft_volume_um3": 2160273,
+    "space_share": 0.502,
+    "space_width_um": 21.0,
+    "axes_um": [
+     188,
+     204,
+     208
+    ],
+    "support": 0.86,
+    "second_look": false
+   },
+   {
+    "start": [
+     108,
+     232,
+     508
+    ],
+    "centre_um": [
+     -713.5,
+     321.9,
+     383.6
+    ],
+    "capsule_d_um": 147.8,
+    "tuft_d_um": 109.5,
+    "capsule_volume_um3": 1691179,
+    "tuft_volume_um3": 687627,
+    "space_share": 0.593,
+    "space_width_um": 19.2,
+    "axes_um": [
+     139,
+     146,
+     155
+    ],
+    "support": 0.76,
+    "second_look": false
+   },
+   {
+    "start": [
+     524,
+     684,
+     500
+    ],
+    "centre_um": [
+     361.3,
+     301.3,
+     -777.6
+    ],
+    "capsule_d_um": 149.5,
+    "tuft_d_um": 127.6,
+    "capsule_volume_um3": 1750479,
+    "tuft_volume_um3": 1087908,
+    "space_share": 0.379,
+    "space_width_um": 11.0,
+    "axes_um": [
+     137,
+     150,
+     158
+    ],
+    "support": 0.62,
+    "second_look": false
+   },
+   {
+    "start": [
+     232,
+     116,
+     388
+    ],
+    "centre_um": [
+     -392.6,
+     -3.0,
+     666.3
+    ],
+    "capsule_d_um": 187.6,
+    "tuft_d_um": 135.7,
+    "capsule_volume_um3": 3454589,
+    "tuft_volume_um3": 1308999,
+    "space_share": 0.621,
+    "space_width_um": 25.9,
+    "axes_um": [
+     176,
+     181,
+     202
+    ],
+    "support": 0.85,
+    "second_look": false
+   },
+   {
+    "start": [
+     660,
+     560,
+     552
+    ],
+    "centre_um": [
+     714.0,
+     444.4,
+     -460.4
+    ],
+    "capsule_d_um": 173.5,
+    "tuft_d_um": 154.2,
+    "capsule_volume_um3": 2733714,
+    "tuft_volume_um3": 1919295,
+    "space_share": 0.298,
+    "space_width_um": 9.6,
+    "axes_um": [
+     168,
+     171,
+     180
+    ],
+    "support": 0.67,
+    "second_look": false
+   },
+   {
+    "start": [
+     620,
+     332,
+     640
+    ],
+    "centre_um": [
+     610.1,
+     672.6,
+     128.7
+    ],
+    "capsule_d_um": 158.5,
+    "tuft_d_um": 142.4,
+    "capsule_volume_um3": 2086358,
+    "tuft_volume_um3": 1511647,
+    "space_share": 0.275,
+    "space_width_um": 8.1,
+    "axes_um": [
+     153,
+     158,
+     164
+    ],
+    "support": 0.67,
+    "second_look": false
+   },
+   {
+    "start": [
+     632,
+     76,
+     280
+    ],
+    "centre_um": [
+     641.4,
+     -266.0,
+     783.6
+    ],
+    "capsule_d_um": 159.0,
+    "tuft_d_um": 137.0,
+    "capsule_volume_um3": 2103618,
+    "tuft_volume_um3": 1346283,
+    "space_share": 0.36,
+    "space_width_um": 11.0,
+    "axes_um": [
+     148,
+     162,
+     165
+    ],
+    "support": 0.64,
+    "second_look": false
+   },
+   {
+    "start": [
+     416,
+     480,
+     240
+    ],
+    "centre_um": [
+     78.4,
+     -367.7,
+     -248.6
+    ],
+    "capsule_d_um": 176.9,
+    "tuft_d_um": 155.2,
+    "capsule_volume_um3": 2898253,
+    "tuft_volume_um3": 1958124,
+    "space_share": 0.324,
+    "space_width_um": 10.8,
+    "axes_um": [
+     171,
+     177,
+     181
+    ],
+    "support": 0.64,
+    "second_look": false
+   },
+   {
+    "start": [
+     680,
+     412,
+     692
+    ],
+    "centre_um": [
+     756.9,
+     808.3,
+     -79.1
+    ],
+    "capsule_d_um": 163.0,
+    "tuft_d_um": 147.0,
+    "capsule_volume_um3": 2266423,
+    "tuft_volume_um3": 1661984,
+    "space_share": 0.267,
+    "space_width_um": 8.0,
+    "axes_um": [
+     155,
+     163,
+     169
+    ],
+    "support": 0.75,
+    "second_look": false
+   },
+   {
+    "start": [
+     252,
+     532,
+     656
+    ],
+    "centre_um": [
+     -333.7,
+     689.4,
+     -367.5
+    ],
+    "capsule_d_um": 180.7,
+    "tuft_d_um": 161.3,
+    "capsule_volume_um3": 3090099,
+    "tuft_volume_um3": 2196870,
+    "space_share": 0.289,
+    "space_width_um": 9.7,
+    "axes_um": [
+     175,
+     179,
+     186
+    ],
+    "support": 0.71,
+    "second_look": false
+   },
+   {
+    "start": [
+     668,
+     592,
+     216
+    ],
+    "centre_um": [
+     729.0,
+     -422.7,
+     -541.2
+    ],
+    "capsule_d_um": 164.3,
+    "tuft_d_um": 138.3,
+    "capsule_volume_um3": 2322391,
+    "tuft_volume_um3": 1384099,
+    "space_share": 0.404,
+    "space_width_um": 13.0,
+    "axes_um": [
+     153,
+     162,
+     175
+    ],
+    "support": 0.64,
+    "second_look": false
+   },
+   {
+    "start": [
+     176,
+     424,
+     640
+    ],
+    "centre_um": [
+     -525.1,
+     671.9,
+     -119.4
+    ],
+    "capsule_d_um": 162.9,
+    "tuft_d_um": 148.3,
+    "capsule_volume_um3": 2265152,
+    "tuft_volume_um3": 1707442,
+    "space_share": 0.246,
+    "space_width_um": 7.3,
+    "axes_um": [
+     151,
+     162,
+     172
+    ],
+    "support": 0.67,
+    "second_look": true
+   },
+   {
+    "start": [
+     312,
+     712,
+     644
+    ],
+    "centre_um": [
+     -176.6,
+     668.0,
+     -841.6
+    ],
+    "capsule_d_um": 166.7,
+    "tuft_d_um": 144.6,
+    "capsule_volume_um3": 2426480,
+    "tuft_volume_um3": 1581749,
+    "space_share": 0.348,
+    "space_width_um": 11.1,
+    "axes_um": [
+     155,
+     168,
+     174
+    ],
+    "support": 0.68,
+    "second_look": false
+   },
+   {
+    "start": [
+     192,
+     164,
+     68
+    ],
+    "centre_um": [
+     -494.9,
+     -817.5,
+     558.2
+    ],
+    "capsule_d_um": 142.8,
+    "tuft_d_um": 126.5,
+    "capsule_volume_um3": 1525798,
+    "tuft_volume_um3": 1059760,
+    "space_share": 0.305,
+    "space_width_um": 8.2,
+    "axes_um": [
+     128,
+     146,
+     151
+    ],
+    "support": 0.77,
+    "second_look": false
+   },
+   {
+    "start": [
+     292,
+     84,
+     472
+    ],
+    "centre_um": [
+     -240.9,
+     235.2,
+     782.9
+    ],
+    "capsule_d_um": 150.6,
+    "tuft_d_um": 127.5,
+    "capsule_volume_um3": 1788312,
+    "tuft_volume_um3": 1084782,
+    "space_share": 0.393,
+    "space_width_um": 11.6,
+    "axes_um": [
+     138,
+     149,
+     161
+    ],
+    "support": 0.72,
+    "second_look": false
+   },
+   {
+    "start": [
+     244,
+     704,
+     536
+    ],
+    "centre_um": [
+     -351.5,
+     385.6,
+     -818.5
+    ],
+    "capsule_d_um": 140.2,
+    "tuft_d_um": 110.6,
+    "capsule_volume_um3": 1442266,
+    "tuft_volume_um3": 708253,
+    "space_share": 0.509,
+    "space_width_um": 14.8,
+    "axes_um": [
+     126,
+     142,
+     148
+    ],
+    "support": 0.7,
+    "second_look": false
+   },
+   {
+    "start": [
+     92,
+     472,
+     648
+    ],
+    "centre_um": [
+     -764.2,
+     703.7,
+     -238.8
+    ],
+    "capsule_d_um": 150.4,
+    "tuft_d_um": 133.3,
+    "capsule_volume_um3": 1779966,
+    "tuft_volume_um3": 1239223,
+    "space_share": 0.304,
+    "space_width_um": 8.5,
+    "axes_um": [
+     143,
+     148,
+     158
+    ],
+    "support": 0.72,
+    "second_look": false
+   },
+   {
+    "start": [
+     196,
+     416,
+     644
+    ],
+    "centre_um": [
+     -477.2,
+     660.8,
+     -78.5
+    ],
+    "capsule_d_um": 159.0,
+    "tuft_d_um": 146.9,
+    "capsule_volume_um3": 2104064,
+    "tuft_volume_um3": 1660696,
+    "space_share": 0.211,
+    "space_width_um": 6.0,
+    "axes_um": [
+     145,
+     155,
+     172
+    ],
+    "support": 0.67,
+    "second_look": false
+   },
+   {
+    "start": [
+     528,
+     612,
+     304
+    ],
+    "centre_um": [
+     367.3,
+     -206.0,
+     -598.5
+    ],
+    "capsule_d_um": 154.8,
+    "tuft_d_um": 131.6,
+    "capsule_volume_um3": 1942960,
+    "tuft_volume_um3": 1192202,
+    "space_share": 0.386,
+    "space_width_um": 11.6,
+    "axes_um": [
+     148,
+     157,
+     159
+    ],
+    "support": 0.62,
+    "second_look": false
+   },
+   {
+    "start": [
+     676,
+     120,
+     236
+    ],
+    "centre_um": [
+     757.4,
+     -369.7,
+     675.2
+    ],
+    "capsule_d_um": 160.6,
+    "tuft_d_um": 141.4,
+    "capsule_volume_um3": 2170045,
+    "tuft_volume_um3": 1480202,
+    "space_share": 0.318,
+    "space_width_um": 9.6,
+    "axes_um": [
+     152,
+     161,
+     167
+    ],
+    "support": 0.64,
+    "second_look": false
+   },
+   {
+    "start": [
+     148,
+     568,
+     408
+    ],
+    "centre_um": [
+     -609.5,
+     77.1,
+     -467.9
+    ],
+    "capsule_d_um": 142.9,
+    "tuft_d_um": 125.5,
+    "capsule_volume_um3": 1526948,
+    "tuft_volume_um3": 1036181,
+    "space_share": 0.321,
+    "space_width_um": 8.7,
+    "axes_um": [
+     129,
+     141,
+     154
+    ],
+    "support": 0.64,
+    "second_look": false
+   },
+   {
+    "start": [
+     600,
+     164,
+     488
+    ],
+    "centre_um": [
+     558.0,
+     274.0,
+     565.7
+    ],
+    "capsule_d_um": 152.3,
+    "tuft_d_um": 132.9,
+    "capsule_volume_um3": 1849381,
+    "tuft_volume_um3": 1228043,
+    "space_share": 0.336,
+    "space_width_um": 9.7,
+    "axes_um": [
+     141,
+     153,
+     160
+    ],
+    "support": 0.63,
+    "second_look": false
+   },
+   {
+    "start": [
+     256,
+     520,
+     300
+    ],
+    "centre_um": [
+     -327.7,
+     -220.3,
+     -354.0
+    ],
+    "capsule_d_um": 155.4,
+    "tuft_d_um": 135.1,
+    "capsule_volume_um3": 1963791,
+    "tuft_volume_um3": 1292118,
+    "space_share": 0.342,
+    "space_width_um": 10.1,
+    "axes_um": [
+     141,
+     158,
+     163
+    ],
+    "support": 0.62,
+    "second_look": false
+   },
+   {
+    "start": [
+     276,
+     460,
+     464
+    ],
+    "centre_um": [
+     -279.6,
+     213.3,
+     -206.1
+    ],
+    "capsule_d_um": 150.5,
+    "tuft_d_um": 137.5,
+    "capsule_volume_um3": 1785393,
+    "tuft_volume_um3": 1361756,
+    "space_share": 0.237,
+    "space_width_um": 6.5,
+    "axes_um": [
+     141,
+     147,
+     160
+    ],
+    "support": 0.6,
+    "second_look": false
+   },
+   {
+    "start": [
+     648,
+     608,
+     344
+    ],
+    "centre_um": [
+     689.5,
+     -101.0,
+     -589.5
+    ],
+    "capsule_d_um": 192.9,
+    "tuft_d_um": 171.3,
+    "capsule_volume_um3": 3757908,
+    "tuft_volume_um3": 2631532,
+    "space_share": 0.3,
+    "space_width_um": 10.8,
+    "axes_um": [
+     183,
+     194,
+     200
+    ],
+    "support": 0.67,
+    "second_look": false
+   },
+   {
+    "start": [
+     308,
+     556,
+     420
+    ],
+    "centre_um": [
+     -198.4,
+     97.9,
+     -449.8
+    ],
+    "capsule_d_um": 173.4,
+    "tuft_d_um": 157.8,
+    "capsule_volume_um3": 2731808,
+    "tuft_volume_um3": 2059224,
+    "space_share": 0.246,
+    "space_width_um": 7.8,
+    "axes_um": [
+     159,
+     168,
+     188
+    ],
+    "support": 0.61,
+    "second_look": false
+   },
+   {
+    "start": [
+     256,
+     612,
+     460
+    ],
+    "centre_um": [
+     -320.7,
+     207.5,
+     -586.7
+    ],
+    "capsule_d_um": 162.9,
+    "tuft_d_um": 146.7,
+    "capsule_volume_um3": 2262971,
+    "tuft_volume_um3": 1652762,
+    "space_share": 0.27,
+    "space_width_um": 8.1,
+    "axes_um": [
+     142,
+     167,
+     173
+    ],
+    "support": 0.67,
+    "second_look": true
+   },
+   {
+    "start": [
+     264,
+     436,
+     476
+    ],
+    "centre_um": [
+     -307.8,
+     224.1,
+     -132.7
+    ],
+    "capsule_d_um": 163.4,
+    "tuft_d_um": 148.1,
+    "capsule_volume_um3": 2285279,
+    "tuft_volume_um3": 1700521,
+    "space_share": 0.256,
+    "space_width_um": 7.7,
+    "axes_um": [
+     151,
+     165,
+     171
+    ],
+    "support": 0.76,
+    "second_look": false
+   },
+   {
+    "start": [
+     388,
+     460,
+     332
+    ],
+    "centre_um": [
+     25.8,
+     -133.6,
+     -194.6
+    ],
+    "capsule_d_um": 153.7,
+    "tuft_d_um": 140.4,
+    "capsule_volume_um3": 1901022,
+    "tuft_volume_um3": 1447607,
+    "space_share": 0.239,
+    "space_width_um": 6.7,
+    "axes_um": [
+     143,
+     156,
+     161
+    ],
+    "support": 0.63,
+    "second_look": false
+   },
+   {
+    "start": [
+     704,
+     220,
+     508
+    ],
+    "centre_um": [
+     812.0,
+     327.9,
+     417.3
+    ],
+    "capsule_d_um": 158.8,
+    "tuft_d_um": 144.7,
+    "capsule_volume_um3": 2097401,
+    "tuft_volume_um3": 1585922,
+    "space_share": 0.244,
+    "space_width_um": 7.1,
+    "axes_um": [
+     148,
+     156,
+     169
+    ],
+    "support": 0.66,
+    "second_look": false
+   }
+  ]
+ },
+ "small_solid_bodies": {
+  "count": 8,
+  "per_mm3": 1.68,
+  "diameter_um": {
+   "p5": 58.9,
+   "p25": 69.9,
+   "p50": 75.4,
+   "p75": 84.5,
+   "p95": 115.2
+  },
+  "share_of_all_round_bodies": 0.21,
+  "list": [
+   {
+    "start": [
+     344,
+     424,
+     616
+    ],
+    "centre_um": [
+     -99.8,
+     599.8,
+     -95.9
+    ],
+    "d_um": 66.2
+   },
+   {
+    "start": [
+     344,
+     320,
+     104
+    ],
+    "centre_um": [
+     -100.0,
+     -709.7,
+     160.5
+    ],
+    "d_um": 80.7
+   },
+   {
+    "start": [
+     152,
+     476,
+     484
+    ],
+    "centre_um": [
+     -596.1,
+     264.8,
+     -241.5
+    ],
+    "d_um": 54.9
+   },
+   {
+    "start": [
+     264,
+     140,
+     232
+    ],
+    "centre_um": [
+     -310.7,
+     -381.1,
+     623.7
+    ],
+    "d_um": 125.6
+   },
+   {
+    "start": [
+     600,
+     128,
+     120
+    ],
+    "centre_um": [
+     558.9,
+     -673.3,
+     649.7
+    ],
+    "d_um": 71.1
+   },
+   {
+    "start": [
+     240,
+     396,
+     196
+    ],
+    "centre_um": [
+     -361.4,
+     -485.6,
+     -38.9
+    ],
+    "d_um": 95.9
+   },
+   {
+    "start": [
+     80,
+     180,
+     172
+    ],
+    "centre_um": [
+     -775.7,
+     -546.2,
+     522.0
+    ],
+    "d_um": 79.5
+   },
+   {
+    "start": [
+     304,
+     140,
+     692
+    ],
+    "centre_um": [
+     -203.4,
+     791.0,
+     629.3
+    ],
+    "d_um": 71.3
+   }
+  ]
+ },
+ "spacing": {
+  "nearest_neighbour_um_all_round_bodies": {
+   "p5": 77.8,
+   "p25": 233.3,
+   "p50": 305.5,
+   "p75": 360.1,
+   "p95": 497.3
+  },
+  "mean_um": 300.1,
+  "expected_for_random_points_um": 274.8
+ },
+ "implied": {
+  "cortex_cm3_that_would_hold_860000_at_this_density": 132.1,
+  "cortex_cm3_that_would_hold_1000000_at_this_density": 153.5,
+  "corpuscles_in_100_cm3_of_cortex_like_this": 651000
+ },
+ "artery": {
+  "lumen_volume_1e6_um3": 2.16,
+  "length_in_block_um": 400,
+  "lumen_d_um_from_volume_and_length": 83,
+  "widest_ball_in_lumen_um": 102,
+  "outer_d_um_of_bright_wall": 197,
+  "bright_wall_thickness_um": 57,
+  "pieces": 2,
+  "note": "the bright wall is the outer coat; a grey layer between it and the lumen (seen in the sections) is counted in neither"
+ },
+ "tubule_lumens": {
+  "share_of_block_volume": 0.1618,
+  "threshold_grey": 100,
+  "shown_below_scene_Y_um": -283.8,
+  "share_of_the_shown_region": 0.1569,
+  "share_of_the_cut_plane": 0.165
+ },
+ "followed_lumens": {
+  "cube_edge_um": 825.6,
+  "cube_volume_mm3": 0.563,
+  "tracks": 800,
+  "length_followed_mm": 118.3,
+  "clean_cross_sections": 30832,
+  "lumen_d_um_circle_of_equal_area": {
+   "p5": 11.6,
+   "p25": 21.6,
+   "p50": 28.6,
+   "p75": 35.3,
+   "p95": 46.4
+  },
+  "short_width_um": {
+   "p5": 9.1,
+   "p25": 16.8,
+   "p50": 24.2,
+   "p75": 31.4,
+   "p95": 42.4
+  },
+  "long_width_um": {
+   "p5": 14.2,
+   "p25": 28.6,
+   "p50": 37.8,
+   "p75": 45.4,
+   "p95": 57.0
+  },
+  "lumen_share_of_cube": 0.2332,
+  "tracks_of_at_least_500_um": 30,
+  "shown": [
+   {
+    "name": "lumen_a",
+    "length_um": 1171,
+    "d_um_median": 43.4,
+    "end_to_end_um": 1005,
+    "clean_share": 0.96,
+    "ends": [
+     "lost the mask",
+     "lost the mask"
+    ]
+   },
+   {
+    "name": "lumen_b",
+    "length_um": 960,
+    "d_um_median": 34.5,
+    "end_to_end_um": 608,
+    "clean_share": 0.75,
+    "ends": [
+     "fused with a neighbour",
+     "fused with a neighbour"
+    ]
+   },
+   {
+    "name": "lumen_c",
+    "length_um": 949,
+    "d_um_median": 30.5,
+    "end_to_end_um": 272,
+    "clean_share": 0.86,
+    "ends": [
+     "lost the mask",
+     "fused with a neighbour"
+    ]
+   }
+  ]
+ },
+ "meshes": {
+  "artery_lumen": {
+   "triangles": 3000,
+   "vertices": 1504
+  },
+  "artery_wall": {
+   "triangles": 7000,
+   "vertices": 3498
+  },
+  "tubule_lumens": {
+   "triangles": 45224,
+   "vertices": 25126
+  },
+  "lumen_cut_faces": {
+   "triangles": 776,
+   "vertices": 1416
+  },
+  "lumen_a": {
+   "triangles": 3500,
+   "vertices": 1758
+  },
+  "lumen_b": {
+   "triangles": 3500,
+   "vertices": 1750
+  },
+  "lumen_c": {
+   "triangles": 3500,
+   "vertices": 1750
+  },
+  "tufts": {
+   "triangles": 34100,
+   "vertices": 17184
+  },
+  "capsules": {
+   "triangles": 12431,
+   "vertices": 6851
+  },
+  "solid_bodies": {
+   "triangles": 3168,
+   "vertices": 1600
+  }
+ },
+ "triangles_total": 116199,
+ "axes": "scene X = data x, scene Y = data z (towards the capsule of the kidney), scene Z = -data y (a rotation, no mirroring); micrometres; origin at the centre of the 1.68 mm block",
+ "peak_memory_mb_of_this_run": 2366
+}

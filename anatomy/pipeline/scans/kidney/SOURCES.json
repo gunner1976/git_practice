@@ -1,0 +1,117 @@
+{
+ "about": "The data set behind web/public/assets/micro-cortexkidney.glb (scene 'cortexkidney', web/src/micro/cortexkidney.ts): where it comes from, its licence and where that is (and is not) stated, what was done to it, and what is doubtful. build.py's docstring says the same in prose; measurements.json holds every number.",
+ "read_on": "2026-12-10 (records, licence, papers) and 2026-12-18 (final build)",
+ "data_set": {
+  "scene": "cortexkidney",
+  "file": "micro-cortexkidney.glb",
+  "unit": "micrometres; origin at the centre of a block of 1682.2 um; scene X = data x, Y = data z (towards the capsule of the kidney), Z = -data y (a rotation, no mirroring)",
+  "name": "Zoom at 1.29um in the left kidney from the body donor LADAF-2020-27 (data set 1.29um_central-column, sample LADAF-2020-27_kidney-left, of the Human Organ Atlas)",
+  "collection": "Human Organ Atlas (HiP-CT, European Synchrotron Radiation Facility and University College London)",
+  "doi": "10.15151/ESRF-DC-572174012",
+  "version": "1",
+  "published": "2021",
+  "urls": {
+   "atlas": "https://human-organ-atlas.esrf.fr",
+   "doi": "https://doi.org/10.15151/ESRF-DC-572174012",
+   "doi_record_that_was_read": "https://api.datacite.org/dois/10.15151/ESRF-DC-572174012",
+   "data_set_page_named_by_the_doi_record": "https://human-organ-atlas.esrf.eu/datasets/572173942",
+   "bucket": "gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2020-27/kidney-left/1.29um_central-column_bm05/",
+   "blocks_over_https": "https://storage.googleapis.com/ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2020-27/kidney-left/1.29um_central-column_bm05/s1/<i>/<j>/<k>",
+   "site_bundle_that_holds_the_help_page_and_the_records": "https://human-organ-atlas.esrf.fr/assets/index-Djppyrvt.js (the name changes with each release of the site; fetch.sh reads it from the home page)"
+  },
+  "licence": {
+   "name": "CC BY 4.0",
+   "on_the_data_sets_own_doi_record": "NOT STATED THERE. The DataCite record of this DOI has an empty rightsList (read 2026-12-10; record last updated 2025-09-16). The record confirms identity only: title, creators, publisher (European Synchrotron Radiation Facility), year 2021, and it names the atlas page of the data set as a related identifier. All ten other kidney zoom records of the atlas that were checked are the same; atlas records registered in 2025-26 (the testis scan, the K292 kidney overview) do carry 'Creative Commons Attribution 4.0 International' (cc-by-4.0).",
+   "sentence": "The data are made available under the Creative Commons Attribution CC BY 4.0 license. This means the datasets are accessible by all for re-use as long as the DOI is cited when the data is used.",
+   "stated_at": "the atlas's help page, https://human-organ-atlas.esrf.fr/help, under \"Under what license is data made available?\" (read in the site's own JavaScript bundle, which holds the page's text)",
+   "second_sentence": "These datasets are made freely available under the CC-BY-4.0 license. When using any Human Organ Atlas dataset in publications, you agree to cite the dataset DOI for every individual dataset used. We also ask you to cite the HOA paper.",
+   "second_stated_at": "the download dialog shown on every data set's page of the same site (same bundle)",
+   "note": "So the licence rests on the atlas's site-wide statement, as for the scene 'lungblock' (same donor, same year, also an empty rights field), not on the DOI record. The task's STEP 0 asked for the licence on the DOI record: that could not be had; the owner should decide whether the site's statement is enough."
+  },
+  "citation_asked_for": "Help page, \"How should I cite Human Organ Atlas data?\": \"Every dataset you use must be cited with its DOI as a full bibliographic reference in your paper's reference list.\" Its example cites Walsh et al. 2021 for the method and the data set's DOI for the data.",
+  "citations": [
+   "Tafforeau, P., Walsh, C. L., Wagner, W. L., Jafree, D. J., Bellier, A., Werlein, C., Kühnel, M. P., Boller, E., Walker-Samuel, S., Robertus, J. L., Long, D. A., Jacob, J., Marussi, S., Brown, E., Holroyd, N., Jonigk, D. D., Ackermann, M., Lee, P. D. (2021). Zoom at 1.29um in the left kidney from the body donor LADAF-2020-27 (Version 1) [Data set]. European Synchrotron Radiation Facility. https://doi.org/10.15151/ESRF-DC-572174012",
+   "Walsh et al. (2021). Imaging intact human organs with local resolution of cellular structures using hierarchical phase-contrast tomography. Nature Methods 18:1532. https://doi.org/10.1038/s41592-021-01317-x",
+   "The Human Organ Atlas paper asked for by the download dialog: https://doi.org/10.1126/sciadv.adz2240 (not read here)"
+  ],
+  "species": "Homo sapiens",
+  "tissue": "left kidney, cortex. The scan is a column 5 mm across and 14 mm long (record: 'Vertical central column in local tomography') that ends at the capsule of the kidney; the block lies in the cortex, its top at least about 0.3 mm under the capsule (judged by eye on the 10 um level). Whether it lies in the outer cortex proper or partly in a medullary ray was not determined.",
+  "donor": {
+   "id": "LADAF-2020-27",
+   "age_years": 94,
+   "sex": "female",
+   "height_cm": 140,
+   "weight_kg": 45,
+   "programme": "body donor program of the Laboratoire d'Anatomie des Alpes Francaise (LADAF)",
+   "medical_information_in_the_record": "Right sylvian and right cerebellar stroke, Cognitive disorders of vascular origin, Depressive syndrome, Rhythmic and hypertensive heart disease (AF), Micro-crystalline arthritis (gout), Right lung pneumopathy (3 years before death), Left cataract, Left temporal squamous cell carcinoma.",
+   "cause_of_death": "not recorded",
+   "kidney_disease": "none recorded; no kidney function is recorded either. Hypertensive heart disease and an age of 94 both go with scarred glomeruli and thickened arteries (nephrosclerosis); the scan fits that (small solid bodies, corpuscles with a wide space, patches without open tubules) but no histologist has read it."
+  },
+  "method": {
+   "technique": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM05 of the ESRF, 74 keV (record: TOMOAcquisition_energy 74), scanned 2020-07-20, local tomography with half-acquisition",
+   "preparation_recorded": "formalin fixed, progressive transfer to ethanol 70%. Vacuum degassing at each transfer to new ethanol bath, mounted with agar crushed gel at 70% ethanol",
+   "voxel_um": 1.29,
+   "voxel_read_um": [
+    2.58,
+    5.16
+   ],
+   "resolved_detail": "no figure is published for this scan. Walsh et al. 2021 measured 10.4 um by Fourier shell correlation for voxels of 2.5 um in a lung; at 1.29 um the single glomerulus looked at here shows the capsule as a line and the tuft as a speckle, but no capillary loop or cell can be outlined.",
+   "shrinkage": "not recorded; fixation and 70% ethanol shrink tissue, and can pull the tuft away from the capsule, so sizes are probably somewhat smaller, and the urinary space wider, than in life"
+  },
+  "what_was_done": "see build.py's docstring, steps 0 to 8. In short: spheres found by gradient voting at 5.16 um; each outlined at 2.58 um by a smooth surface fitted to the capsule's edge along 1,500 rays; tuft and space split by grey level inside it; candidates sorted by a rule and then LOOKED AT; an artery by its bright wall; tubule lumens by a grey threshold; three lumens followed by cross-sections.",
+  "meshes": {
+   "tufts": "31 tufts, marching cubes of the tuft masks (2.58 um grid), smoothed, thinned to about 1,100 triangles each",
+   "capsules": "the fitted capsule surface of the same 31, 400 ray directions each, the part towards the viewer left out; no thickness",
+   "solid_bodies": "8 small solid round bodies (55 to 126 um), their fitted surfaces, closed",
+   "artery_lumen": "one artery's lumen (dark, enclosed by bright wall), 5.16 um grid",
+   "artery_wall": "its bright outer coat, the half away from the viewer",
+   "tubule_lumens": "all dark lumens in the lower third of the back half of the block, closed at the cuts",
+   "lumen_cut_faces": "the flat triangles of that surface in the cut planes",
+   "lumen_a, lumen_b, lumen_c": "three lumens followed by track.py in a cube of 0.83 mm in the lower front of the block"
+  },
+  "checked_by": "Automatic, then looked at by the maker of the pipeline (an AI model reading three sections of each candidate), not by a pathologist or any person. Of 43 rule-corpuscles 12 were dropped (7 plainly not corpuscles, 5 doubtful, one of them a real corpuscle with a far too large outline); of 9 small solid bodies 1.",
+  "doubts": [
+   "LICENCE: not on the DOI record (see licence.on_the_data_sets_own_doi_record).",
+   "The count (31 corpuscles, 6.5 per cubic mm) is a lower bound from one block of 4.76 cubic mm: at least three probable corpuscles failed the rule and were not added, five doubtful ones were dropped, and small or oddly shaped corpuscles under 140 um are not looked for at all. Poisson scatter alone is 18%.",
+   "The outline is not stable: when the same 31 were outlined again from a starting point moved by half a voxel, the diameter changed by more than 5 um in 10 of them and by 35 to 124 um in 3 (one of those a second-look outline). In about one in seven the outline looks too small in one of the sections. Diameters are good to perhaps 10%.",
+   "Tuft against space is one grey threshold on voxels of 2.58 um after a blur of one voxel: a space narrower than about 5 um is not seen, small dark gaps inside the tuft are counted as space, and the tuft's outline is its envelope, not its capillary loops. The 'width' of the space is the difference of the radii of spheres of equal volume, not a width measured point by point.",
+   "That the small solid bodies are scarred (globally sclerosed) glomeruli is an interpretation of their look (small, dense, bright, round, in a ring, no space). One of the eight (126 um, texture like a normal tuft) may be a normal small glomerulus without a visible space. Their outlines follow an inner edge and are probably too small.",
+   "The artery: only its bright outer coat is called wall; a grey layer between it and the lumen is counted in neither, so the lumen may be narrower in life than the wall suggests or the inner wall thickened. Which artery it is (probably a cortical radiate, i.e. interlobular, artery by size and place) is not labelled. Smaller arterioles seen in the sections were not found by the rule; no afferent or efferent arteriole could be followed.",
+   "Tubule lumens are whatever is darker than one threshold: proximal, distal and collecting tubules, and probably peritubular capillaries and veins too where they are wide and empty, are not told apart; the tubule wall is not outlined, so no outer diameter is given. The followed lumens may step from one tubule to another where lumens touch.",
+   "A 94-year-old kidney with hypertensive heart disease is not a normal young kidney: fewer, partly scarred glomeruli and wide spaces are expected. The scene must not be read as textbook-normal cortex."
+  ],
+  "figures_from_the_literature": [
+   {
+    "what": "about 1.3 million nephrons in each kidney; glomerulus about 200 um in diameter; kidney 11-14 cm long, 6 cm wide, 4 cm thick, 125-175 g in males and 115-155 g in females; about 15 percent of nephrons juxtamedullary",
+    "source": "OpenStax Anatomy and Physiology 2e, section 25.3",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney",
+    "read": "page opened"
+   },
+   {
+    "what": "mean 860,000 +/- 370,000 nephrons per kidney in 1,388 living donors (mean age 44); 210,000 to 2,700,000 at autopsy in earlier studies; nonsclerotic glomerular volume 0.0027 +/- 0.0010 cubic mm; tubular cross-sectional area 4,669 +/- 1,490 square um",
+    "source": "Denic et al. 2017, N Engl J Med 376:2349 (author manuscript PMC5664219)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5664219/",
+    "read": "page opened"
+   },
+   {
+    "what": "990,661 nonsclerotic and 16,614 globally sclerotic glomeruli per kidney at 18-29 years; 520,410 and 141,714 at 70-75 years",
+    "source": "Denic et al. 2017, J Am Soc Nephrol 28:313 (PMC5198286)",
+    "url": "https://doi.org/10.1681/asn.2016020154",
+    "read": "abstract only (through Europe PMC); the full text did not open"
+   },
+   {
+    "what": "global glomerulosclerosis, arteriosclerosis, interstitial fibrosis and tubular atrophy all increase with age",
+    "source": "Hommos, Glassock and Rule 2017, J Am Soc Nephrol 28:2838 (PMC5619977)",
+    "url": "https://doi.org/10.1681/asn.2017040421",
+    "read": "abstract only"
+   },
+   {
+    "what": "glomeruli 110-276 um, mean 201 +/- 28 um; proximal tubule about 60 um; afferent arteriole 21.5 um",
+    "source": "as the drawn scene 'Nephron' states them with its sources (web/src/micro/nephron.ts)",
+    "read": "not re-opened here"
+   }
+  ],
+  "packages": "numpy, scipy, scikit-image (BSD), fast_simplification (MIT), numcodecs (MIT), Pillow (HPND; only for audit.py), matplotlib (for the preview)",
+  "memory": "every process capped at 3 GB of address space (lowmem.py); measured peaks: outlining 1.0 GB, final stage 2.4 GB (the largest), preview 0.4 GB; the three first stages (reading, flattening, voting) ran under the same cap and were not measured again in the final run"
+ }
+}
