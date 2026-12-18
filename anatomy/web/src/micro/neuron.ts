@@ -138,7 +138,7 @@ const AP = {
   SPIKE: 2,
   /** the lowest point of the undershoot, mV. Drawn, not measured: the source says only that the potential falls below -70 mV while the potassium channels are still open */
   UNDERSHOOT_DRAWN: -80,
-  /** conduction speed of a myelinated fibre, metres a second for each micrometre of its outer diameter (the "Hursh factor"). measured: about 6 for large axons of peripheral nerves and the central nervous system (Firmin et al. 2014, J Neurophysiol 112:1229, after Hursh 1939 and Swadlow and Waxman 1975; https://pmc.ncbi.nlm.nih.gov/articles/PMC4137254/). So this 10 um fibre conducts at about 60 m/s */
+  /** conduction speed of a myelinated fibre, metres a second for each micrometre of its outer diameter (the "Hursh factor"). quoted, not measured there: "around 6" for large axons of peripheral nerves and the central nervous system, assumed by the authors for macaque pyramidal tract axons; the values in the literature run from 4.24 to 8.48 (Firmin et al. 2014, J Neurophysiol 112:1229, after Hursh 1939 and Swadlow and Waxman 1975; https://pmc.ncbi.nlm.nih.gov/articles/PMC4137254/). So this 10 um fibre conducts at about 60 m/s */
   HURSH: 6,
   /** the window of time the trace covers, ms, and the seconds it plays in */
   WINDOW: 6, SHOWN: 18,
@@ -190,10 +190,10 @@ function actionPotential(): Motion {
   /** the cell body, the hillock and the bare first stretch of the axon: where the view is while the trace is drawn */
   const trigger: [Vec3, Vec3] = [[-42, L.bare - 12, -30], [42, L.R, 30]];
   return {
-    kind: 'schematic', seconds: AP.WINDOW / 1000, shown: AP.SHOWN, loop: false, span: 'One action potential at the trigger zone',
+    kind: 'schematic', seconds: AP.WINDOW / 1000, shown: AP.SHOWN, loop: false, span: 'The window of the trace, with one action potential at the trigger zone',
     units: { per: S.U, origin: [0, 1.5, 0] },
-    note: `The trace is the membrane potential at the trigger zone: its levels (${AP.REST}, ${AP.THRESHOLD} and +${AP.PEAK} mV) and its length (about ${AP.SPIKE} ms) are from OpenStax Anatomy and Physiology; the shape between them is drawn. Every point of the axon is coloured by the same curve, each a little later: warm while depolarized, violet as it repolarizes, blue through the undershoot. The dots are ions, drawn thousands of times too large.`,
-    scale: `The journey down the axon is not to that scale. A myelinated fibre ${S.FIBRE} µm across conducts at about ${AP.HURSH * S.FIBRE} m/s, so in life the impulse covers the 3 mm drawn here in 0.05 ms, while the trigger zone has barely begun to depolarize, and the nodes fire almost together. Here it is shown taking ${aEnd} ms, about ${Math.round(aEnd / 0.05)} times too long, so that the jump from node to node can be seen.`,
+    note: `The trace is the membrane potential at the trigger zone: its levels (${AP.REST}, ${AP.THRESHOLD} and +${AP.PEAK} mV) and its length (about ${AP.SPIKE} ms) are from OpenStax Anatomy and Physiology; the shape between them, the depth of the undershoot (drawn at ${AP.UNDERSHOOT_DRAWN} mV) and how long it lasts are drawn. Every point of the axon is coloured by the same curve, each a little later: warm while depolarized, violet as it repolarizes, blue through the undershoot. The dots are ions, drawn thousands of times too large, on paths that are drawn. The swelling of a node as it fires is a marker, not a change of size.`,
+    scale: `The journey down the axon is not to that scale. A myelinated fibre ${S.FIBRE} µm across conducts at about ${AP.HURSH * S.FIBRE} m/s by the usual rule of ${AP.HURSH} m/s for each micrometre of its diameter (published values of that factor run from about 4 to 8), so in life the impulse covers the 3 mm drawn here in 0.05 ms, while the trigger zone has barely begun to depolarize, and the nodes fire almost together. Here it is shown taking ${aEnd} ms, about ${Math.round(aEnd / 0.05)} times too long, so that the jump from node to node can be seen.`,
     phases: [
       { at: 0, name: 'Resting potential', frame: trigger,
         text: `At rest the inside of the membrane is at about ${AP.REST} mV. Potassium leak channels let K⁺ out, which leaves the inside negative, and the sodium-potassium pump (3 Na⁺ out, 2 K⁺ in for each ATP) keeps the two gradients in place. The voltage-gated sodium and potassium channels are closed.` },

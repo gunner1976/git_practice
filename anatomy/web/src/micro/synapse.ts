@@ -122,11 +122,11 @@ const T = {
   DELAY_US: 150,
   /** from the entry of calcium to the fusion of the vesicle, microseconds. measured: vesicle fusion lags behind calcium influx by 60 us (same paper; https://pubmed.ncbi.nlm.nih.gov/8906792/) */
   FUSION_US: 60,
-  /** how fast glutamate diffuses in the cleft, square micrometres per millisecond. measured: 0.33 in the cleft of cerebellar mossy fibre synapses, about a third of its value in free solution, 0.76 at 25 C (Nielsen, DiGregorio and Silver 2004, Neuron 42:757, as quoted with the free value by Kinney et al. 2013, J Comp Neurol 521:448; https://pmc.ncbi.nlm.nih.gov/articles/PMC3540825/) */
+  /** how fast glutamate diffuses in the cleft, square micrometres per millisecond. measured: 0.33 in the cleft of cerebellar mossy fibre synapses, about a third of its value in free solution near body temperature (free solution: 0.76 at 25 C, at most 0.96 at 35 C) (Nielsen, DiGregorio and Silver 2004, Neuron 42:757, as quoted with the free value by Kinney et al. 2013, J Comp Neurol 521:448; https://pmc.ncbi.nlm.nih.gov/articles/PMC3540825/) */
   D_CLEFT: 0.33,
   /** the time to diffuse straight across the cleft, microseconds: our arithmetic, width squared over twice the diffusion coefficient */
   get CROSS_US() { return ((Y.CLEFT / 1000) ** 2 / (2 * this.D_CLEFT)) * 1000; },
-  /** taking the vesicle's membrane back in, seconds. measured: a single slow mode of endocytosis with a time constant of 15 s after one impulse or a short burst, at hippocampal synapses (Granseth, Odermatt, Royle and Lagnado 2006, Neuron 51:773; https://pubmed.ncbi.nlm.nih.gov/16982422/) */
+  /** taking the vesicle's membrane back in, seconds. measured: a single slow mode of endocytosis with a time constant of 15 s after one impulse or a short burst, at synapses of cultured rat hippocampal neurons at room temperature, and about 10 s at 35 C (Granseth and Lagnado 2008, J Physiol 586:5969; https://pmc.ncbi.nlm.nih.gov/articles/PMC2655433) (Granseth, Odermatt, Royle and Lagnado 2006, Neuron 51:773; https://pubmed.ncbi.nlm.nih.gov/16982422/) */
   RECYCLE_S: 15,
 };
 function transmission(): Motion {
@@ -146,15 +146,15 @@ function transmission(): Motion {
   return {
     kind: 'schematic', seconds: T.RECYCLE_S, shown: 21, loop: true, span: 'From one impulse to the vesicle being ready again', uneven: true,
     units: { per: Y.U, origin: [0, 1.25, 0] },
-    note: 'A diagram of the order of events at a chemical synapse, drawn on this scene\'s parts. The times in life are from the papers named in the text; the dots are ions and transmitter molecules, drawn several times too large, and their paths are drawn, not tracked.',
-    scale: `The steps are shown at equal length, which they are not. From the impulse to the postsynaptic current takes about ${T.DELAY_US} µs at body temperature (of which the vesicle fuses ${T.FUSION_US} µs after calcium enters, and crossing the cleft takes about ${cross}); clearing the transmitter takes milliseconds; taking the vesicle's membrane back takes seconds (time constant ${T.RECYCLE_S} s).`,
+    note: 'A diagram of the order of events at a chemical synapse, drawn on this scene\'s parts. The times in life are measured ones: the delay and the lag of fusion at synapses of the rat cerebellum at body temperature (Sabatini and Regehr 1996), the recycling in cultured rat hippocampal neurons at room temperature (Granseth and others 2006). The time to cross the cleft is our own arithmetic from the measured diffusion of glutamate (Nielsen and others 2004), not a measurement. the dots are ions and transmitter molecules, drawn several times too large, and their paths are drawn, not tracked.',
+    scale: `The steps are shown at equal length, which they are not. From the impulse to the postsynaptic current takes about ${T.DELAY_US} µs at a fast synapse of the rat cerebellum at body temperature, against the 0.5 to 1 ms of textbooks, which comes from cooler preparations and slower synapses (the vesicle fuses ${T.FUSION_US} µs after calcium enters, and crossing the cleft takes about ${cross}); clearing the transmitter takes milliseconds; taking the vesicle's membrane back takes seconds (time constant ${T.RECYCLE_S} s in cultured rat hippocampal neurons at room temperature, about 10 s at 35 °C).`,
     phases: [
       { at: 0, name: 'The impulse arrives', look: ['Axon terminal (presynaptic)', 'Postsynaptic density'],
         text: 'An action potential runs down the axon and depolarizes the membrane of the terminal. Up to here the signal is electrical; the synapse turns it into a chemical one. A vesicle is docked at the active zone, held by SNARE proteins and ready.' },
       { at: 0.13, name: 'Calcium enters', frame: zone, from: inside,
         text: 'The depolarization opens the voltage-gated calcium channels of the presynaptic membrane. Ca²⁺ is about ten thousand times more concentrated outside the cell than inside, so it rushes in, right beside the docked vesicles. More impulses, more calcium, more transmitter released.' },
       { at: 0.27, name: 'The vesicle fuses: exocytosis', frame: zone, from: inside,
-        text: `Ca²⁺ binds synaptotagmin on the vesicle, and the SNARE proteins pull the vesicle's membrane into the presynaptic membrane. The vesicle opens and spills its few thousand molecules of transmitter into the cleft: one quantum. This follows the entry of calcium by only about ${T.FUSION_US} µs.` },
+        text: `Ca²⁺ binds synaptotagmin on the vesicle, and the SNARE proteins pull the vesicle's membrane into the presynaptic membrane. The vesicle opens and spills its few thousand molecules of transmitter into the cleft: one quantum. At a fast synapse at body temperature this follows the entry of calcium by only about ${T.FUSION_US} µs.` },
       { at: 0.41, name: 'Transmitter crosses the cleft', frame: zone, from: inside,
         text: `The transmitter crosses the ${Y.CLEFT} nm of the cleft by diffusion alone. Over so short a distance diffusion is very fast: about ${cross}. That is why the synaptic delay is spent almost entirely on opening the calcium channels and fusing the vesicle, not on crossing the gap.` },
       { at: 0.55, name: 'Receptors open: the postsynaptic potential', frame: zone, from: inside,
@@ -162,7 +162,7 @@ function transmission(): Motion {
       { at: 0.69, name: 'Clearance', frame: zone, from: inside,
         text: 'The signal ends only when the transmitter is removed: carried back into the terminal and into the astrocyte by reuptake transporters, split by an enzyme in the cleft (acetylcholinesterase, for acetylcholine), or lost by diffusion. Drugs that block reuptake, such as SSRIs, leave it in the cleft for longer.' },
       { at: 0.84, name: 'The vesicle is recycled', frame: [[0, gap - 60, -150], [330, flat + 300, 190]], from: inside,
-        text: `The vesicle's membrane is taken back into the terminal by endocytosis, made into a vesicle again and refilled with transmitter, using ATP from the mitochondria. This is by far the slowest step: seconds (time constant about ${T.RECYCLE_S} s), against well under a millisecond for release. Another vesicle docks, and the synapse is ready.` },
+        text: `The vesicle's membrane is taken back into the terminal by endocytosis, made into a vesicle again and refilled with transmitter, using ATP from the mitochondria. This is by far the slowest step: seconds (time constant about ${T.RECYCLE_S} s in cultured neurons at room temperature, about 10 s near body temperature), against well under a millisecond for release. A faster first step, membrane taken back within a tenth of a second, has also been seen at body temperature. Another vesicle docks, and the synapse is ready.` },
     ],
     tracks: [
       { kind: 'deform', part: 'Axon terminal (presynaptic)', mode: 'colour', origin: [-260, R * 2.6, -120], axis: [0.15, -0.98, 0.07], length: 1690, delay: 0.08, colors: band, glow: 0.5 },

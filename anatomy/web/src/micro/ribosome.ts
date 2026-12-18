@@ -171,7 +171,7 @@ function elongation(): Motion {
     const middle = (b: [Vec3, Vec3]) => new THREE.Vector3(...b[0]).add(new THREE.Vector3(...b[1])).multiplyScalar(0.5), step = v3(middle(antiP).sub(middle(antiA)).setLength(E.CODON_STEP));
     const still: Key['quat'] = [0, 0, 0, 1], zero: Vec3 = [0, 0, 0];
     const arrives: Key[] = [{ at: 0, show: false, pos: E.IN_DRAWN, quat: still }, { at: 0.15, show: true, pos: E.IN_DRAWN }, { at: 0.36, pos: zero }, { at: 0.58, pos: zero, quat: still }, { at: 0.78, ...AP }];
-    const moves: Key[] = [{ at: 0.58, pos: zero, quat: still }, { at: 0.78, ...PE }, { at: 0.84, ...PE }, { at: 0.97, pos: add(PE.pos, E.OUT_DRAWN), quat: PE.quat }, { at: 0.975, show: false }];
+    const moves: Key[] = [{ at: 0.58, pos: zero, quat: still }, { at: 0.78, ...PE }, { at: 1, ...PE }];
     const leaves: Key[] = [{ at: 0.16, pos: zero }, { at: 0.36, pos: E.OUT_DRAWN }, { at: 0.365, show: false }];
     return [
       { kind: 'keys', part: 'tRNA in the A site', within: opened, pivot: v3(A.o), keys: arrives },
@@ -193,13 +193,13 @@ function elongation(): Motion {
       { at: 0, name: 'The A site is empty', frame: here,
         text: 'The ribosome stands with the growing chain on the tRNA in the P site, and the next codon of the mRNA exposed in the empty A site. The tRNA of the round before is still in the E site. (The opened copy below is the one that moves; the whole ribosome above stays as it was solved.)' },
       { at: 0.15, name: 'A charged tRNA arrives at the A site', frame: here,
-        text: 'A tRNA carrying its amino acid is brought in by an elongation factor with GTP (eEF1A; EF-Tu in bacteria). Its anticodon is tried against the codon in the A site, on the small subunit. If they match, the GTP is split, the factor leaves, and the acceptor end swings into the large subunit. The spent tRNA leaves the E site.' },
+        text: 'A tRNA carrying its amino acid is brought in by an elongation factor with GTP (eEF1A; EF-Tu in bacteria). Its anticodon is tried against the codon in the A site, on the small subunit. If they match, the GTP is split, the factor leaves, and the acceptor end swings into the large subunit. The spent tRNA of the round before, still in the E site while the new one is tested, leaves about now (in life a little later, once the peptide bond is made).' },
       { at: 0.4, name: 'The peptide bond forms', frame: here,
         text: 'In the peptidyl transferase centre the amino group of the new amino acid attacks the bond that holds the chain to the P-site tRNA. The whole chain passes to the A-site tRNA, one residue longer. The catalyst is the rRNA of the large subunit, not a protein (a ribozyme), and the energy comes from the bond made with ATP when the tRNA was charged.' },
       { at: 0.58, name: 'Translocation', frame: here,
         text: `A second factor with GTP (eEF2; EF-G in bacteria) moves the ribosome one codon, three nucleotides, toward the 3′ end of the mRNA (about ${E.CODON_STEP.toFixed(1)} nm along the mRNA in this structure). The tRNA with the chain goes from the A site to the P site, the empty tRNA from the P site to the E site, and the mRNA moves with their anticodons.` },
-      { at: 0.82, name: 'The E-site tRNA leaves', frame: here,
-        text: 'The empty tRNA leaves from the E site, to be charged with its amino acid again by its aminoacyl-tRNA synthetase. The A site is empty over the next codon, and the round begins again. Each round costs about four high-energy phosphate bonds: two to charge the tRNA and one GTP each for delivery and translocation.' },
+      { at: 0.82, name: 'The round is complete', frame: here,
+        text: 'The empty tRNA now sits in the E site and the A site is empty over the next codon: the ribosome is as it was at the start, one codon further on, and the round begins again. In a human ribosome the empty tRNA is still in the E site when the next tRNA arrives and leaves during that round, to be charged again by its aminoacyl-tRNA synthetase; in bacteria it usually leaves soon after translocation. Each round costs about four high-energy phosphate bonds: two to charge the tRNA and one GTP each for delivery and translocation.' },
     ],
   };
 }
