@@ -1,5 +1,5 @@
 /**
- * Motions of the body itself: breathing, the heartbeat and walking; peristalsis and the circulation are to be
+ * Motions of the body itself: breathing, the heartbeat, walking and a muscle's action (or a joint's range of motion); peristalsis and the circulation are to be
  * built the same way. A body motion is carried by study views and opened organs (not by a microscopic scene), is
  * built from the body as it is loaded (so it fits the male and the female alike), and is one or more states: each state
  * an ordinary `Motion` (../motionspec.ts) played by the same engine and the same player (../player.ts).
@@ -18,6 +18,7 @@ import type { Motion } from '../motionspec.ts';
 import { breathing } from './breathing.ts';
 import { heartbeat } from './heartbeat.ts';
 import { gait } from './gait.ts';
+import { muscleAction } from './muscleaction.ts';
 
 /** What a body motion is built from: the body as it stands at this moment. */
 export interface BodyCtx {
@@ -47,6 +48,11 @@ export interface BodyMotion {
   needs: string[];
   /** its states, built from the body as loaded; null while something it cannot do without is missing */
   build(ctx: BodyCtx): BodyState[] | null;
+  /** a motion that shows what has been chosen (a muscle's action): what is chosen now, so that it is built again when that changes */
+  sig?(): string;
+  /** every choice it can be built for, and the way to choose one (for the check script) */
+  variants?(): string[];
+  choose?(v: string | null): void;
 }
 
-export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat, gait];
+export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat, gait, muscleAction];

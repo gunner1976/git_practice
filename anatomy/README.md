@@ -567,10 +567,67 @@ as graphs with the gait events marked, the eight gait phases as captions, and li
   next, on the phase-by-phase state, and which muscle does what (gluteus medius and the Trendelenburg sign, tibialis
   anterior and foot drop, the quadriceps absorbing the load, the hamstrings braking the swing).
 
+### Motion of the body: a muscle's action, and a joint's range of motion
+
+The fourth motion of the body is chosen, not carried by a view: tap a muscle (on any view) and press **Show action** on
+its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **Range of motion**. Console:
+`anatomy.motion.action({ muscle: 'biceps', side: 'r' })`, `({ joint: 'hip', side: 'r' })`, `(null)` to stop.
+`web/src/bodymotion/muscleaction.ts` builds it; `web/src/bodymotion/muscledata.ts` is the table.
+
+- **A muscle's action.** The muscle is lit gold (a little even at rest, so it can be found); it contracts, glows and
+  thickens as its joint moves through the movement's normal range; it holds at the end and relaxes, and the joint comes
+  back. The other muscles that make the same movement glow green, the antagonists blue as they are stretched. The
+  card above the player names what it moves (each movement with its normal range), what else it does, the muscles with
+  it and against it, its nerve and root levels, origin and insertion. The chips are each movement it makes, then the
+  range of motion of each joint it moves. The readout: the joint's angle, how much the muscle's ends come together (mm),
+  the normal range, the angles shown; a small graph of the angle. Labelled **schematic**: the tempo, the glow and the
+  shape of the bulge are drawn.
+- **A joint's range of motion.** Each movement of the joint from neutral to the end of its normal range and back, in
+  turn (shoulder: flexion, extension, abduction, internal and external rotation; elbow; forearm; wrist: flexion,
+  extension, radial and ulnar deviation; hip: flexion, extension, abduction, adduction, internal and external rotation;
+  knee; ankle and foot: dorsiflexion, plantarflexion, inversion, eversion; neck: flexion, extension, side bend and turn
+  each way), with every angle live and graphed. Labelled **computed**: the end angles are the published normal values;
+  the way between them and the tempo are drawn.
+- **Coverage.** 92 muscles (or groups) in the table. 72 of them can be shown moving a joint (shoulder, elbow, forearm, wrist, hip, knee,
+  ankle and foot, neck); the others (fingers and thumb, toes, the shoulder blade, the trunk, the jaw) have their card,
+  with their actions in words and "cannot be moved here yet". Synergists and antagonists are worked out from the
+  table (who makes the same movement, who makes the opposite one), not typed in per muscle.
+- **Sources, said in the file.** Normal ranges: the AAOS values (1965, as goniometry texts reproduce them; the same as the
+  movement rig's except hip extension 30°, knee flexion 135°, and the neck's 45/45/45/60°); not re-checked against an
+  opened copy for this build, and a large measured sample (Soucie et al. 2011, abstract read) found real means differ
+  from them with age and sex. Actions, origins and insertions: OpenStax A&P 2e (11.3, 11.5, 11.6) and the atlas's
+  descriptions, in our words. Nerves and root levels: standard textbook values, written in, not checked against an
+  opened source (roots differ by a level between textbooks).
+- **How the body is moved.** The `limbs` track, with three additions to the engine: a hinge's axis may be any line
+  through the joint (abduction about the front-to-back line, rotation about the bone's own line), several hinges may
+  share one centre (a ball joint: up to six hinges to a limb now, rows of the curve texture, no shader slot); a limb
+  may be a `part`, told by a plane, a width and two heights instead of a leg's groin or an arm's line (the neck and
+  head, with its hair; its movement is shared between C6-C7 and the atlas, half each, a drawn split); and a field's
+  move, made at rest, is now turned with the limb that carries it (`q = moW + moField` in the shader). Joint centres
+  as walking measures them, the radius turning about the line from its head to the ulna's for pronation (the forearm's
+  soft tissue twisted from none at the elbow to all of it near the wrist), the neck at the middle of the bodies of C6
+  and C7 and at the atlas. A helper position is set first where the movement needs one, and the first caption says
+  so: the elbow bent 90° to show the arm's rotation; the knee bending with the hip in hip flexion (as it is measured);
+  the other leg moved aside for hip adduction; an extensor starting from the bent joint (the triceps from 150°, the
+  quadriceps from 90°, as from sitting).
+- **The thickening, computed roughly.** A muscle's ends are the two ends of its mesh along its long axis; the end beyond
+  the joint is turned with the joint; its girth goes with √(length at rest ÷ length now), kept between 0.88 and 1.3, as
+  the movement rig does. That girth is a `field` (one for the muscle chosen, one for the first two antagonists), a smooth
+  bulge at the middle of the belly that carries the skin with it. Shader slots: two fields and at most fourteen coloured
+  structures (the chosen muscle first, then the antagonists, then the synergists).
+- **What is simplified, said in the player's note.** One joint at a time; bones turn whole about a fixed centre (no
+  gliding of joint surfaces); the shoulder blade does not turn, so raising the arm is shown to 120°, the shoulder joint's
+  own share of 180°; inversion and eversion turn the whole foot, talus too, about the ankle's centre; tendons and
+  muscles do not slide over each other, so at the ends of a range soft tissue may pass into its neighbour (the armpit,
+  behind the bent knee); the muscle's length is a straight line between its ends, not its path round the bone; the
+  female body is given the same angles.
+- **Quiz.** "Muscle actions, nerves and ranges" in the muscular view: which muscle does this, with its nerve and the range
+  it moves its joint through, in the clue and the explanation.
+
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). Breathing, the heartbeat and walking are built this way; peristalsis and the circulation are meant to be.
+(`bodymotion/index.ts`). Breathing, the heartbeat, walking and a muscle's action are built this way; peristalsis and the circulation are meant to be.
 
 ```ts
 export const heartbeat: BodyMotion = {
@@ -581,6 +638,10 @@ export const heartbeat: BodyMotion = {
   build(ctx) { … return [{ key: 'rest', name: 'At rest', motion }, { key: 'exercise', name: 'Exercise', motion }]; },
 };
 ```
+
+A motion that shows what she chose (a muscle's action) carries no view (`study: [], organs: []`); `main.ts` takes it up
+while something is chosen, and it adds `sig()` (what is chosen, so that it is built again when that changes),
+`variants()` and `choose(v)` (so that the check script builds and checks it for every choice).
 
 `build(ctx)` is given the body as it stands (`ctx.points(ref, max?)`: the vertices of the structures a reference names,
 in the body's frame, metres, x to the body's left, y up, z forwards; `ctx.surfaces(ref)`: the same with triangles, for a
@@ -633,7 +694,12 @@ atlas's are stored small, with a scale on the mesh). All nine kinds of track wor
   regions of the upper limb), because on the female body the hand and forearm lie against the hip and no distance tells
   the two skins apart: that skin goes with the arm and never the leg, and any other skin, or anything of the trunk,
   follows an arm only near the shoulder. Hair is left alone. `lift` raises or lowers the whole body.
-  No shader slot: the numbers are rows of the curve texture. At most four limbs of three hinges, one limbs track.
+  No shader slot: the numbers are rows of the curve texture. At most four limbs of six hinges, one limbs track.
+  A hinge's axis may be any line through its centre, and several hinges may share a centre (flexion, abduction and
+  rotation of one ball joint: give the later ones `along` the bone with `from: -1, to: -0.99`, so that they carry all
+  the first does). A limb may also be a `part` (the neck and head: a muscle's action), told by `region`: what lies past
+  a plane, within `half` of its point side to side below the height `above` and all of it above, and nothing below
+  `below`; a part carries hair too. A field's move is turned with the limb that carries it.
 
   ```ts
   { kind: 'limbs', lift, limbs: [{ kind: 'leg', side: 'r', groin: { at: hip, dir: [-0.41, -0.91, 0], from: -0.035, to: 0.045 },

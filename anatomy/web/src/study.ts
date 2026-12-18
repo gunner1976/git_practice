@@ -118,8 +118,8 @@ export const STUDY: StudySystem[] = [
   {
     key: 'muscular', label: 'Muscular system', aamc: '3B',
     blurb: 'Skeletal muscle on the skeleton. Know the three muscle types, the sarcomere and sliding filaments, and that muscles work in antagonistic pairs because they can only pull.',
-    layers: { muscular: 1, skeletal: 1 }, topics: ['muscles', 'gait'],
-    gap: 'Press play to see it walk: the joint angles, the gait events and the muscle activity are the means of young adults recorded in gait laboratories, applied to this body\'s skeleton at joint centres measured on its bones; only the sagittal plane is moved, the pelvis is held still and the body does not travel. Three states: a stride at comfortable speed, a fast stride, and one stride phase by phase.',
+    layers: { muscular: 1, skeletal: 1 }, topics: ['muscles', 'gait', 'muscleactions'],
+    gap: 'Press play to see it walk: the joint angles, the gait events and the muscle activity are the means of young adults recorded in gait laboratories, applied to this body\'s skeleton at joint centres measured on its bones; only the sagittal plane is moved, the pelvis is held still and the body does not travel. Three states: a stride at comfortable speed, a fast stride, and one stride phase by phase. Tap a muscle and choose Show action to see it move its joint through its range, or choose a joint under Range of motion.',
   },
   {
     key: 'skeletal', label: 'Skeletal system', aamc: '3B',
@@ -513,6 +513,28 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Gastrocnemius and soleus', refs: ['Medial head of gastrocnemius', 'Lateral head of gastrocnemius', 'Soleus muscle'], fact: 'Point the foot down (plantarflexion) through the calcaneal (Achilles) tendon. They brake the forward roll of the tibia over the planted foot in mid-stance, and push off as the heel rises.', view: BACK },
     ],
     motion: { key: 'body:gait:phases', loop: true, phases: [] },
+  },
+  {
+    // what each muscle does, its nerve, and the range it moves its joint through (bodymotion/muscledata.ts, where the ranges and nerves are sourced)
+    key: 'muscleactions', label: 'Muscle actions, nerves and ranges', view: FRONT,
+    scene: ['sys:muscular', 'sys:skeletal'],
+    items: [
+      { label: 'Biceps brachii', refs: ['Biceps brachii muscle.g'], fact: 'Flexes the elbow (normal range 0 to 150 degrees) and is the strongest supinator of the bent forearm. Nerve: musculocutaneous (C5–C6).' },
+      { label: 'Brachialis', refs: ['Brachialis muscle'], fact: 'Lies deep on the front of the arm and flexes the elbow whatever the turn of the forearm. Nerve: musculocutaneous (C5–C6).', inside: true },
+      { label: 'Triceps brachii', refs: ['Triceps brachii muscle.g'], fact: 'The only prime mover of elbow extension; it straightens the elbow from full flexion (150 degrees). Nerve: radial (C6–C8), which a fracture of the shaft of the humerus can injure.', view: BACK },
+      { label: 'Deltoid', refs: ['Deltoid muscle.g'], fact: 'Abducts the arm from about 15 degrees on (normal range 0 to 180 degrees, the last third with the shoulder blade turning). Nerve: axillary (C5–C6), at risk in a fracture of the surgical neck of the humerus.' },
+      { label: 'Supraspinatus', refs: ['Supraspinatus muscle'], fact: 'A rotator cuff muscle that starts abduction of the arm and holds the head of the humerus in its socket; its tendon is the one most often torn. Nerve: suprascapular (C5–C6).', view: [-0.3, 0.8, -0.5] },
+      { label: 'Infraspinatus', refs: ['Infraspinatus muscle'], fact: 'A rotator cuff muscle that turns the arm outwards (external rotation, normal range 0 to 90 degrees). Nerve: suprascapular (C5–C6).', view: BACK },
+      { label: 'Pronator teres', refs: ['Superficial head of pronator teres', 'Deep head of pronator teres'], fact: 'Turns the palm from facing forwards to facing backwards (pronation, 80 degrees each way from the thumb-up position). Nerve: median (C6–C7).' },
+      { label: 'Iliopsoas', refs: ['Iliopsoas muscle.g'], fact: 'Prime mover of hip flexion (normal range 0 to 120 degrees, measured with the knee bent). Nerves: femoral and branches of the lumbar plexus (L1–L3).', inside: true },
+      { label: 'Gluteus medius', refs: ['Gluteus medius muscle'], fact: 'Abducts the hip (normal range 0 to 45 degrees) and holds the pelvis level on one leg. Nerve: superior gluteal (L4–S1).', view: [0.8, 0.1, -0.6] },
+      { label: 'Quadriceps femoris', refs: ['Vastus lateralis muscle', 'Vastus medialis muscle', 'Vastus intermedius muscle', 'Rectus femoris muscle'], fact: 'Extends the knee, back from as much as 135 degrees of flexion to straight. Nerve: femoral (L2–L4); its tendon reflex is the knee jerk.' },
+      { label: 'Hamstrings', refs: ['Long head of biceps femoris', 'Short head of biceps femoris', 'Semitendinosus muscle', 'Semimembranosus muscle'], fact: 'Flex the knee (normal range 0 to 135 degrees) and extend the hip. Nerve: sciatic, mostly its tibial part (L5–S2).', view: BACK },
+      { label: 'Tibialis anterior', refs: ['Tibialis anterior muscle'], fact: 'Dorsiflexes the ankle (normal range 0 to 20 degrees) and inverts the foot. Nerve: deep fibular (L4–L5); when it is paralysed the foot drops.' },
+      { label: 'Gastrocnemius and soleus', refs: ['Medial head of gastrocnemius', 'Lateral head of gastrocnemius', 'Soleus muscle'], fact: 'Plantarflex the ankle (normal range 0 to 50 degrees) through the calcaneal tendon. Nerve: tibial (S1–S2); their tendon reflex is the ankle jerk.', view: BACK },
+      { label: 'Sternocleidomastoid', refs: ['Sternocleidomastoid muscle'], fact: 'One side turns the face to the opposite side (normal neck rotation 0 to 60 degrees each way); both together flex the neck. Nerve: accessory (cranial nerve XI).', view: [-0.7, 0.1, 0.8] },
+      { label: 'Serratus anterior', refs: ['Serratus anterior muscle'], fact: 'Holds the shoulder blade on the chest and turns it upwards so that the arm can be raised overhead. Nerve: long thoracic (C5–C7); when it is cut the blade "wings".', view: [0.9, 0.05, 0.3] },
+    ],
   },
   {
     key: 'muscles', label: 'Muscles', view: FRONT,

@@ -105,6 +105,17 @@ for (const bm of BODY_MOTIONS) {
   builtStates.set(bm.key, states);
   if (new Set(states.map((x) => x.key)).size !== states.length) { bad++; console.log(`  motion ${bm.key}: two states with one key`); }
   for (const st of states) { bodyStates++; for (const m of checkMotion(st.motion, [], (ref) => resolve(ref).length > 0)) { bad++; console.log(`  motion ${bm.key}, state ${st.key}: ${m}`); } }
+  // a motion that shows what has been chosen (a muscle's action): built and checked for every choice
+  if (bm.variants) {
+    for (const v of bm.variants()) {
+      bm.choose(v);
+      let vs = null;
+      try { vs = bm.build(ctx); } catch (e) { bad++; console.log(`  motion ${bm.key} (${v}): could not be built: ${e.message}`); }
+      if (!vs) { bad++; console.log(`  motion ${bm.key} (${v}): nothing built`); continue; }
+      for (const st of vs) { bodyStates++; for (const m of checkMotion(st.motion, [], (ref) => resolve(ref).length > 0)) { bad++; console.log(`  motion ${bm.key} (${v}), state ${st.key}: ${m}`); } }
+    }
+    bm.choose(null);
+  }
 }
 for (const t of study.TOPICS) {
   if (!t.motion?.key.startsWith('body:')) continue;
