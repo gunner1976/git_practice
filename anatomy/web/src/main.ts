@@ -21,6 +21,7 @@ import { ALIASES, FRONT, GHOST, LAYERS, ORGANS, STUDY, TOPICS, layerLabel, type 
 import { Quiz } from './quiz';
 import { MotionEngine, PlayerUi } from './player';
 import { BODY_MOTIONS, type BodyCtx, type BodyMotion, type BodyState } from './bodymotion';
+import { SYS_ICONS } from './sysicons';
 import type { OrganEntry } from './types';
 
 const ASSETS = './assets/';
@@ -34,7 +35,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NoToneMapping;          // OutputPass applies ACES at the end of the chain
 const scene = new THREE.Scene();
-const BG = new THREE.Color(0x050506);                 // dark studio
+const BG = new THREE.Color(0x07080a);                 // dark studio (a vignette is laid over it in the page)
 scene.background = BG;
 renderer.localClippingEnabled = true;
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 20);
@@ -72,7 +73,7 @@ rim.position.set(-2.2, 1.8, -2.0);
 scene.add(rim);
 
 // studio floor: catches the key light's shadow and fades into the backdrop
-const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.MeshLambertMaterial({ color: 0x30323a })   /* matte: a glossy floor glares at grazing angles */);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.MeshLambertMaterial({ color: 0x16171c })   /* matte: a glossy floor glares at grazing angles */);
 floor.rotation.x = -Math.PI / 2;
 floor.position.y = -0.003;
 floor.receiveShadow = true;
@@ -80,7 +81,7 @@ floor.receiveShadow = true;
   shader.uniforms.uBg = { value: BG };
   shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFloorPos;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFloorPos = (modelMatrix * vec4(position, 1.0)).xyz;');
   shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFloorPos; uniform vec3 uBg;')
-    .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.rgb = mix(gl_FragColor.rgb, uBg, smoothstep(0.5, 2.6, length(vFloorPos.xz)));');
+    .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.rgb = mix(gl_FragColor.rgb, uBg, smoothstep(0.25, 1.6, length(vFloorPos.xz)));');
 };
 scene.add(floor);
 
@@ -322,11 +323,26 @@ let focus: { meshes: Set<OrganMesh>; ghost: Map<string, number>; title: string; 
 /** structures taken away one at a time, most recent last */
 const removed: { name: string; meshes: OrganMesh[] }[] = [];
 let study: StudySystem | null = null;
+/** The opening view, and Whole body: the body in a glass skin with its organs, vessels and nerves inside. */
+const OVERVIEW = {
+  /** loaded in this order: the outline first, then what is inside it, the largest last */
+  layers: { integumentary: 0.2, respiratory: 1, digestive: 1, urinary: 1, cardiovascular: 1, nervous: 1 } as Record<string, number>,
+  // (the lungs without the pleura that wraps them in white, the gut without the peritoneal sheets that hang in front of it)
+  only: { respiratory: ['Respiratory system.g'], digestive: ['Digestive canal.g', 'Liver+', 'Gallbladder', 'Pancreas+'] } as Record<string, string[]>,
+  /** named by Labels on the whole body: the large organs */
+  labels: [['Brain', 'Brain.g'], ['Heart', 'Heart.g'], ['Right lung', 'Right lung.g'], ['Left lung', 'Left lung.g'], ['Liver', 'Liver+'], ['Stomach', 'Stomach'], ['Small intestine', 'Small intestine.g'], ['Large intestine', 'Large intestine.g'], ['Kidneys', 'Kidney'], ['Urinary bladder', 'Urinary bladder']] as [string, string][],
+  pad: 1.04,
+};
+/** the overview is on screen (no system chosen since, no layer turned on or off by hand) */
+let overview = false;
+/** set while the card lists the organs and scenes to open (Tools, Browse) */
+let browsing = false;
 let sex: Sex = 'm';
 let warp: Warp | null = null;
 /** the skin of the sex that is not shown, once it has been loaded */
 const otherSkin = new Map<Sex, LoadedSystem>();
 let peel = 0;
+let glassOn = true;            // a see-through skin drawn as cool glass, bright at its outline (off: plain see-through skin)
 let showAttachments = false;   // muscle origin/insertion footprints (Z-Anatomy .ol/.or/.el/.er) are hidden until asked for
 let selected: OrganMesh | null = null;
 type Tab = 'explore' | 'dissect' | 'cut' | 'move' | 'quiz';
@@ -371,6 +387,8 @@ function applyVisibility() {
       mat.opacity = op * clear;
       mat.depthWrite = op * clear > 0.5;
       if (mat.userData.soft) { mat.transparent = true; mat.depthWrite = false; }
+      const glass = mat.userData.uniforms?.uGlass;             // a see-through skin is drawn as glass (Help: glass skin)
+      if (glass) glass.value = glassOn && name === 'integumentary' && op < 0.5 ? 1 : 0;
       m.castShadow = op > 0.5 && !m.userData.cards;           // a see-through layer casts no shadow on what it surrounds
       // the eyes that come with the skin give way to the anatomical eyeballs when the nerves are shown
       if (m.userData.zid.startsWith('eye-surface') && eyeballsShown) m.visible = false;
@@ -497,33 +515,62 @@ function frameAll(view: View = FRONT, ms = 0) {
   frame(box.isEmpty() ? new THREE.Box3(new THREE.Vector3(-0.5, 0, -0.3), new THREE.Vector3(0.5, 1.8, 0.3)) : box, view, 1.08, ms);
 }
 
-// ---------------------------------------------------------------- UI: layout, tabs, sheet
-const panel = $('panel'), sheet = $('sheet'), topBar = $('top'), chips = $('chips');
+// ---------------------------------------------------------------- UI: layout, the card and its modes
+// The body owns the screen. Over it: a bar (name, body, search, help), a row of pills (systems, tools, labels), and at
+// the bottom a hint and the view controls. What there is to read is on one card, only when asked: compact ("peek")
+// when a part is tapped or a system chosen, expanded by More ("open") into the full page with its modes, or gone ("shut").
+const panel = $('panel'), sheet = $('sheet'), chips = $('chips'), pills = $('pills'), viewctl = $('viewctl');
 type SheetState = 'open' | 'peek' | 'shut';
-let sheetState: SheetState = 'peek';
+let sheetState: SheetState = 'shut';
 function layout() {
-  const w = innerWidth, h = innerHeight;
-  const p = panel.getBoundingClientRect();
-  if (phone.matches) { inset.right = 0; inset.bottom = Math.max(0, h - p.top); inset.top = (chips.hidden ? $('searchbox') : chips).getBoundingClientRect().bottom + 4; }
-  else { inset.right = Math.max(0, w - p.left); inset.bottom = 0; inset.top = 0; }
+  const w = innerWidth, h = innerHeight, root = document.documentElement.style;
+  const shown = sheetState !== 'shut', p = panel.getBoundingClientRect();
+  const cardB = shown && phone.matches ? Math.max(0, h - p.top) : 0, cardR = shown && !phone.matches ? Math.max(0, w - p.left) : 0;
+  root.setProperty('--card-b', `${cardB}px`); root.setProperty('--card-r', `${cardR}px`);
+  const c = viewctl.getBoundingClientRect();                         // (placed by --card-b, just set)
+  inset.top = pills.getBoundingClientRect().bottom + 6;
+  inset.right = cardR ? cardR + 8 : 0;
+  inset.bottom = c.height ? Math.max(0, h - c.top + 6) : cardB + 6;   // (above the view controls, which stand above the card)
   inset.left = 0;
-  document.documentElement.style.setProperty('--toast-b', `${inset.bottom}px`);
+  root.setProperty('--toast-b', `${c.height ? Math.max(0, h - c.top) : cardB}px`);
   resize();
   const key = `${inset.top}|${inset.right}|${inset.bottom}|${w}|${h}`;
   if (key !== insetKey) { insetKey = key; if (auto) frame(auto.box, auto.view, auto.pad, 0); }
   invalidate();
 }
 let insetKey = '';
-function setSheet(state: SheetState) { sheetState = state; panel.classList.toggle('peek', state === 'peek'); panel.classList.toggle('shut', state === 'shut'); if (state !== 'open') sheet.scrollTop = 0; layout(); }
+/** Nothing to show on the card: on the Explore page with nothing tapped, opened or chosen, and no motion playing. */
+const cardEmpty = () => tab === 'explore' && !selected && !focus && !study && $('player').hidden && !browsing;
+function setSheet(state: SheetState) {
+  if (state === 'peek' && cardEmpty()) state = 'shut';
+  sheetState = state;
+  panel.classList.toggle('peek', state === 'peek'); panel.classList.toggle('shut', state === 'shut'); panel.classList.toggle('open', state === 'open');
+  document.body.dataset.card = state;
+  if (state !== 'open') sheet.scrollTop = 0;
+  layout();
+}
 new ResizeObserver(() => layout()).observe(panel);
 phone.addEventListener('change', () => layout());
 {
   const grab = $('grab');
   let y0 = 0, moved = false;
   grab.addEventListener('pointerdown', (e) => { y0 = e.clientY; moved = false; grab.setPointerCapture(e.pointerId); });
-  grab.addEventListener('pointermove', (e) => { if (!e.buttons || moved) return; const dy = e.clientY - y0; if (Math.abs(dy) > 28) { moved = true; setSheet(dy < 0 ? (sheetState === 'shut' ? 'peek' : 'open') : sheetState === 'open' ? 'peek' : 'shut'); } });
+  grab.addEventListener('pointermove', (e) => { if (!e.buttons || moved) return; const dy = e.clientY - y0; if (Math.abs(dy) > 28) { moved = true; setSheet(dy < 0 ? 'open' : sheetState === 'open' ? 'peek' : 'shut'); } });
   grab.addEventListener('pointerup', () => { if (!moved) setSheet(sheetState === 'open' ? 'peek' : 'open'); });
 }
+$('more-btn').onclick = () => setSheet('open');
+// a tap on the compact card (not on one of its controls) opens it
+sheet.addEventListener('click', (e) => { if (sheetState === 'peek' && !(e.target as Element).closest('button, input, select, a, label, summary')) setSheet('open'); });
+/** The card's ×: let go of what it shows, one step at a time (the selection; then the organ or scene; then the system). */
+function closeCard() {
+  if (tab !== 'explore') { setTab('explore'); if (sheetState !== 'shut' && !selected && !focus && !study) setSheet('shut'); return; }
+  if (browsing) { browsing = false; renderSelection(); }
+  if (selected) { select(null); if (!focus && !study && $('player').hidden) setSheet('shut'); else setSheet('peek'); return; }
+  if (focus && !focus.quiz) { $('back').click(); return; }
+  if (study) { wholeBody(); return; }
+  setSheet('shut');
+}
+$('panel-close').onclick = closeCard;
 const quiz = new Quiz($('quiz'), {
   need,
   show: (meshes, ghost) => { enterFocus(meshes, 'Quiz', ghost, true); },
@@ -538,18 +585,99 @@ const quiz = new Quiz($('quiz'), {
   open: () => { if (tab === 'quiz') setSheet('open'); },
 });
 let tapAnswer: ((m: OrganMesh | null) => void) | null = null;
+const TAB_NAME: Record<Tab, string> = { explore: 'Explore', dissect: 'Dissect', cut: 'Cut', move: 'Move', quiz: 'Quiz' };
 function setTab(next: Tab, state?: SheetState) {
   if (tab === 'quiz' && next !== 'quiz') quiz.stop();
   if (next !== 'explore') motion.pause();                 // (its player is on the Explore page)
   if (next !== tab && next === 'quiz') { select(null); if (focus) leaveFocus(); quiz.home(study ? topicsOf(study) : null); }
   if (next === 'dissect' || next === 'cut' || next === 'move') select(null);
+  if (next !== 'explore') browsing = false;
   tab = next;
   for (const b of document.querySelectorAll<HTMLButtonElement>('#tabs button')) b.classList.toggle('on', b.dataset.tab === tab);
   for (const p of document.querySelectorAll<HTMLElement>('.pane')) p.hidden = p.dataset.tab !== tab;
+  // the Tools pill says which mode a tap on the body is in, when it is not the plain one
+  $('mode-label').textContent = tab === 'explore' ? 'Tools' : TAB_NAME[tab];
+  $('modes-btn').classList.toggle('set', tab !== 'explore');
   syncMotion();                                           // (a motion of the body is let go on the pages that cut, pose and take apart, and taken up again on this one)
   setSheet(state ?? (tab === 'explore' ? 'peek' : 'open'));
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>('#tabs button')) b.onclick = () => { const t = b.dataset.tab as Tab; if (t === tab) setSheet(sheetState === 'open' ? 'peek' : 'open'); else setTab(t); };
+
+// ---- the floating cards: systems, tools, help (one at a time; a tap on the body closes them)
+const FLOATS: [string, string][] = [['syscard', 'systems-btn'], ['modecard', 'modes-btn'], ['help', 'help-btn']];
+function closeFloats() { for (const [card, btn] of FLOATS) { $(card).hidden = true; $(btn).setAttribute('aria-expanded', 'false'); } }
+function toggleFloat(id: string) {
+  const el = $(id), opening = el.hidden;
+  closeFloats(); closeSearch();
+  if (!opening) return;
+  if (id === 'modecard') buildModes();
+  el.hidden = false; el.scrollTop = 0;
+  $(FLOATS.find((f) => f[0] === id)![1]).setAttribute('aria-expanded', 'true');
+}
+for (const [card, btn] of FLOATS) { $(btn).onclick = () => toggleFloat(card); $(card).querySelector<HTMLButtonElement>('[data-close]')!.onclick = closeFloats; }
+/** The systems card: the whole body, then one row per MCAT system, each with its picture. */
+function buildSystems() {
+  const row = (key: string, label: string) => `<button data-sys="${key}"><span class="ico">${SYS_ICONS[key] ? `<img src="${SYS_ICONS[key]}" alt="" width="36" height="36" />` : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /></svg>'}</span><span>${esc(label)}</span></button>`;
+  $('syslist').innerHTML = row('body', 'Whole body') + STUDY.map((s) => row(s.key, s.label.replace(/ system$/, ''))).join('');
+  for (const b of $('syslist').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => {
+    closeFloats();
+    const s = STUDY.find((x) => x.key === b.dataset.sys);
+    if (s) applyStudy(s); else wholeBody();
+  };
+}
+/** The systems pill and card say which system is on screen. */
+function syncSystems() {
+  for (const b of $('syslist').querySelectorAll<HTMLButtonElement>('button')) b.classList.toggle('on', study ? b.dataset.sys === study.key : overview && !focus && b.dataset.sys === 'body');
+  $('systems-label').textContent = study ? study.label.replace(/ system$/, '') : 'Systems';
+  $('systems-btn').classList.toggle('set', !!study);
+}
+/** The tools card: browse the organs and scenes, or one of the modes of the card. */
+const MODES: { key: Tab | 'browse'; label: string; sub: string }[] = [
+  { key: 'browse', label: 'Browse', sub: 'organs, scenes under the microscope' },
+  { key: 'dissect', label: 'Dissect', sub: 'take parts away, peel by layer' },
+  { key: 'cut', label: 'Cut', sub: 'a section along a plane' },
+  { key: 'move', label: 'Move', sub: 'bend a joint, raise the heels' },
+  { key: 'quiz', label: 'Quiz', sub: 'ten questions on the model' },
+];
+const BROWSE_ICON = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" /><circle cx="16.75" cy="16.75" r="3.4" /></svg>';
+function buildModes() {
+  const tabBtn = (k: string) => document.querySelector<HTMLButtonElement>(`#tabs [data-tab=${k}]`);
+  const list = MODES.filter((m) => m.key === 'browse' || !tabBtn(m.key)!.hidden);
+  $('modelist').innerHTML = list.map((m) => `<button data-mode="${m.key}" class="${m.key === tab || (m.key === 'browse' && tab === 'explore' && browsing) ? 'on' : ''}"><span class="ico">${m.key === 'browse' ? BROWSE_ICON : tabBtn(m.key)!.querySelector('svg')!.outerHTML}</span><span>${m.label}<small>${m.sub}</small></span></button>`).join('');
+  for (const b of $('modelist').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => {
+    closeFloats();
+    const k = b.dataset.mode as Tab | 'browse';
+    if (k === 'browse') browse(); else if (k === tab) setSheet('open'); else setTab(k);
+  };
+}
+function browse() {
+  if (tab !== 'explore') setTab('explore');
+  if (focus && !focus.quiz) { microFrom = null; leaveFocus(); }
+  select(null);
+  browsing = true;
+  renderSelection(); setSheet('open');
+}
+
+// ---- search: a field across the top, only while it is asked for
+function openSearch() { closeFloats(); $('searchpane').hidden = false; $('search-btn').setAttribute('aria-expanded', 'true'); searchInput.focus(); searchInput.select(); runSearch(); }
+function closeSearch() { $('searchpane').hidden = true; $('search-btn').setAttribute('aria-expanded', 'false'); closeResults(); if (document.activeElement === searchInput) searchInput.blur(); }
+$('search-btn').onclick = () => ($('searchpane').hidden ? openSearch() : closeSearch());
+$('search-close').onclick = closeSearch;
+
+// ---- the view: zoom in and out, and back to where the app put it
+function zoomBy(f: number) {
+  const off = camera.position.clone().sub(controls.target), d = THREE.MathUtils.clamp(off.length() * f, controls.minDistance, controls.maxDistance);
+  auto = null; motion.follow = false;
+  flyTo(controls.target.clone().addScaledVector(off.normalize(), d), controls.target.clone(), 280);
+}
+function resetView() {
+  if (focus) { frameMeshes([...focus.meshes], microNow()?.view as View | undefined ?? FRONT, 1.12); return; }
+  if (overview && !study) { frame(overviewBox(), FRONT, OVERVIEW.pad, 520); return; }
+  frameAll(FRONT, 520);
+}
+$('zoom-in').onclick = () => zoomBy(0.72);
+$('zoom-out').onclick = () => zoomBy(1 / 0.72);
+$('reset-view').onclick = resetView;
 
 // ---------------------------------------------------------------- UI: layers
 function layerState(name: string): 'on' | 'part' | 'off' {
@@ -559,7 +687,7 @@ function layerState(name: string): 'on' | 'part' | 'off' {
 /** A tap on a layer: off → on; shown in part or see-through → on in full; on → off. */
 function toggleLayer(name: string) {
   const state = layerState(name);
-  study = null;
+  study = null; overview = false;
   sysOnly.delete(name);
   if (state === 'on') sysVisible.set(name, false);
   else { sysVisible.set(name, true); sysOpacity.set(name, 1); ensureLoaded(name); }
@@ -581,12 +709,9 @@ function syncLayers() {
   chips.hidden = !!focus;
 }
 function buildLayers(names: string[]) {
-  if (manifest.female) {
-    const seg = document.createElement('div');
-    seg.id = 'sex'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Body');
-    seg.innerHTML = '<button data-sex="m" class="on" aria-pressed="true">Male</button><button data-sex="f" aria-pressed="false">Female</button>';
-    for (const b of seg.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => setSex(b.dataset.sex as Sex);
-    chips.appendChild(seg);
+  if (manifest.female) {                                  // Male | Female, in the bar
+    $('sex').hidden = false;
+    for (const b of $('sex').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => setSex(b.dataset.sex as Sex);
   }
   for (const l of LAYERS) {
     if (!names.includes(l.system)) continue;
@@ -603,10 +728,10 @@ function buildLayers(names: string[]) {
     row.dataset.name = name;
     row.innerHTML = `<input type="checkbox" title="visible" aria-label="${layerLabel(name)} visible" /><div class="name">${layerLabel(name)}<small>${sys.meshes} parts · ${(sys.tris / 1000).toFixed(0)}k triangles</small></div><input type="range" min="0.05" max="1" step="0.01" value="1" title="opacity" aria-label="${layerLabel(name)} opacity" /><button class="solo" title="show only this layer">only</button>`;
     const [chk, rng] = [...row.querySelectorAll('input')] as HTMLInputElement[];
-    chk.onchange = () => { study = null; sysOnly.delete(name); sysVisible.set(name, chk.checked); if (chk.checked) ensureLoaded(name); applyVisibility(); };
+    chk.onchange = () => { study = null; overview = false; sysOnly.delete(name); sysVisible.set(name, chk.checked); if (chk.checked) ensureLoaded(name); applyVisibility(); };
     rng.oninput = () => { sysOpacity.set(name, +rng.value); applyVisibility(); };
     (row.querySelector('.solo') as HTMLButtonElement).onclick = () => {
-      study = null; sysOnly.clear();
+      study = null; overview = false; sysOnly.clear();
       for (const n of names) sysVisible.set(n, n === name);
       sysOpacity.set(name, 1); ensureLoaded(name); applyVisibility();
     };
@@ -768,7 +893,7 @@ async function setSex(next: Sex) {
     document.querySelector<HTMLElement>('#tabs [data-tab=move]')!.hidden = sex === 'f' || !rig;
     for (const b of document.querySelectorAll<HTMLButtonElement>('#sex button')) { b.classList.toggle('on', b.dataset.sex === sex); b.setAttribute('aria-pressed', String(b.dataset.sex === sex)); }
     renderRemoved(); renderOrgans(); applyVisibility(); renderSelection();
-    if (study) applyStudy(study, 400); else frameAll(FRONT, 400);
+    if (study) applyStudy(study, 400); else if (overview) frame(overviewBox(), FRONT, OVERVIEW.pad, 400); else frameAll(FRONT, 400);
     say(sex === 'f' ? 'female' : 'male');
   } finally { sexBusy = false; }
 }
@@ -827,6 +952,7 @@ $<HTMLInputElement>('opt-sss').onchange = (e) => { const on = (e.target as HTMLI
 $<HTMLInputElement>('opt-ao').onchange = (e) => { gtao.enabled = (e.target as HTMLInputElement).checked; };
 $<HTMLInputElement>('opt-bloom').onchange = (e) => { bloom.enabled = (e.target as HTMLInputElement).checked; };
 $<HTMLInputElement>('opt-attach').onchange = (e) => { showAttachments = (e.target as HTMLInputElement).checked; applyVisibility(); };
+$<HTMLInputElement>('opt-glass').onchange = (e) => { glassOn = (e.target as HTMLInputElement).checked; applyVisibility(); };
 
 function sceneBounds() {
   const box = new THREE.Box3();
@@ -840,7 +966,7 @@ const raycaster = new THREE.Raycaster();
 (raycaster as any).firstHitOnly = true;
 const pointer = new THREE.Vector2();
 let downAt = 0, downPos = [0, 0];
-canvas.addEventListener('pointerdown', (e) => { downAt = performance.now(); downPos = [e.clientX, e.clientY]; if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur(); closeResults(); });
+canvas.addEventListener('pointerdown', (e) => { downAt = performance.now(); downPos = [e.clientX, e.clientY]; if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur(); closeSearch(); closeFloats(); });
 canvas.addEventListener('pointerup', (e) => {
   if (performance.now() - downAt > 350 || Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 6) return;
   pointer.set((e.clientX / canvas.clientWidth) * 2 - 1, -(e.clientY / canvas.clientHeight) * 2 + 1);
@@ -859,9 +985,9 @@ canvas.addEventListener('pointerup', (e) => {
 });
 addEventListener('keydown', (e) => {
   if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
-  if (e.key === 'Escape') select(null);
+  if (e.key === 'Escape') { if (FLOATS.some(([c]) => !$(c).hidden)) closeFloats(); else if (sheetState === 'open') setSheet('peek'); else select(null); }
   if (e.key === 'u') putAllBack();
-  if (e.key === '/') { e.preventDefault(); $<HTMLInputElement>('search').focus(); }
+  if (e.key === '/') { e.preventDefault(); openSearch(); }
 });
 
 // ---------------------------------------------------------------- dissection: take structures away one at a time
@@ -896,7 +1022,7 @@ function leaveFocus() {
   if (!focus) return;
   focus = null; outline.selectedObjects = selected ? [selected] : [];
   applyVisibility(); renderSelection();
-  frameAll(FRONT, 520);
+  if (overview && !study) frame(overviewBox(), FRONT, OVERVIEW.pad, 520); else frameAll(FRONT, 520);
 }
 /** Show the structures of these references alone, listed by name. */
 async function openGroup(title: string, refs: string[], view?: View) {
@@ -959,7 +1085,8 @@ function renderSelection() {
     parts.innerHTML = [...names.keys()].sort((a, b) => a.localeCompare(b)).map((n) => `<button data-name="${esc(n)}" class="${selected?.userData.organ.name === n ? 'on' : ''}">${esc(n)}<small>${esc(names.get(n)![0].userData.organ.kind ?? names.get(n)![0].userData.organ.tissue)}</small></button>`).join('');
     for (const b of parts.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => { const l = names.get(b.dataset.name!)!; select(l[0], undefined, l); frameMeshes(l, undefined, -1); sheet.scrollTop = 0; };
   } else parts.hidden = true;
-  home.hidden = !!selected || inOrgan || !!study;
+  if (selected || inOrgan) browsing = false;
+  home.hidden = !browsing && (!!selected || inOrgan || !!study);
   if (selected) {
     const o = selected.userData.organ;
     const side = o.side === 'l' ? 'left' : o.side === 'r' ? 'right' : '';
@@ -968,9 +1095,9 @@ function renderSelection() {
     const scope = o.system === 'micro' ? undefined : MICRO.find((x) => x.of(o));          // what it is made of, at the scale of cells
     sel.innerHTML = `<h2>${esc(o.name)}${side ? ` <small class="muted">(${side})</small>` : ''}</h2>
       <div class="meta">${layerLabel(o.system)} · ${o.kind ?? o.tissue}${o.optional ? ' · variant structure' : ''}</div>
+      ${sex === 'm' ? muscleLine(o) : ''}${o.description ? `<div class="desc">${prose(o.description)}</div>` : ''}
       <div class="acts"><button data-act="isolate">Show alone</button><button data-act="hide">Take away</button><button data-act="zoom">Zoom to</button></div>
       ${scope ? `<div class="acts"><button data-act="micro">Under the microscope: ${esc(scope.title.toLowerCase())}</button></div>` : ''}
-      ${sex === 'm' ? muscleLine(o) : ''}${o.description ? `<div class="desc">${prose(o.description)}</div>` : ''}
       ${[...own, ...groups].length ? `<label>Part of</label><div class="chips-wrap">${[...own, ...groups].map((g) => `<button data-ref="${esc(g.ref)}" data-label="${esc(g.label)}">${esc(g.label)} <i>${entries(g.ref).length}</i></button>`).join('')}</div>` : ''}`;
     const m = selected;
     const act = (name: string) => sel.querySelector<HTMLButtonElement>(`[data-act=${name}]`)!;
@@ -989,7 +1116,7 @@ function renderSelection() {
     const s = study;
     const topics = TOPICS.filter((t) => s.topics.includes(t.key) && (!t.sex || t.sex === sex)), scenes = MICRO.filter((m) => m.study?.includes(s.key));
     const gap = sex === 'f' ? s.gapFemale ?? s.gap : s.gap;
-    sel.innerHTML = `<div class="study"><h2>${esc(s.label)}<small>MCAT content category ${s.aamc}</small></h2><div class="desc">${esc(s.blurb)}</div>${gap ? `<div class="gap">${esc(gap)}</div>` : ''}
+    sel.innerHTML = `<div class="study"><h2>${esc(s.label)}<small>MCAT ${s.aamc}</small></h2><div class="desc">${esc(s.blurb)}</div>${gap ? `<div class="gap">${esc(gap)}</div>` : ''}
       <div class="acts">${topics.length ? '<button class="pri" data-act="quiz">Quiz me</button>' : ''}<button data-act="all">Whole body</button></div>
       ${scenes.length ? `<label>Under the microscope</label><div class="chips-wrap">${scenes.map((m) => `<button data-micro="${m.key}">${esc(m.title)}</button>`).join('')}</div>` : ''}
       ${topics.map((t) => `<label>${esc(t.label)}</label><div class="list">${t.items.map((it, i) => (!it.sex || it.sex === sex ? `<button data-topic="${t.key}" data-i="${i}">${esc(it.label)}</button>` : '')).join('')}</div>`).join('')}</div>`;
@@ -997,7 +1124,11 @@ function renderSelection() {
     sel.querySelector<HTMLButtonElement>('[data-act=all]')!.onclick = () => { wholeBody(); };
     for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-micro]')) b.onclick = () => openMicro(b.dataset.micro!);
     for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-topic]')) b.onclick = () => { const it = TOPICS.find((t) => t.key === b.dataset.topic)!.items[+b.dataset.i!]; goTo(it.refs, it.view); };
-  } else sel.innerHTML = '<p class="hint">Tap a structure on the model to name it, or search for one.</p>';
+  } else sel.innerHTML = browsing ? '' : '<p class="hint">Tap a structure on the model to name it, or search for one.</p>';
+  syncSystems();
+  // the card comes when there is something on it, and goes when there is not
+  if (tab === 'explore' && sheetState === 'shut' && selected) setSheet('peek');
+  else if (sheetState === 'peek' && cardEmpty()) setSheet('shut');
 }
 function updateCallout() {
   if (!calloutAnchor || callout.hidden) return;
@@ -1013,7 +1144,8 @@ let labelsOn = false, labelsDirty = true, labs: Lab[] = [];
 try { labelsOn = localStorage.getItem('anatomy.labels') === '1'; } catch { /* a sandboxed frame may refuse storage: the switch still works */ }
 labelsBtn.setAttribute('aria-pressed', String(labelsOn));
 /** What is labelled: in a study view, the structures that system's quiz asks for, by the names the MCAT uses; with an
- *  organ or a microscopic scene opened, its parts. On the whole body nothing: there would be thousands. */
+ *  organ or a microscopic scene opened, its parts; on the whole body as it opens, its large organs. Otherwise nothing:
+ *  there would be thousands. */
 function labelTargets(): { name: string; meshes: OrganMesh[] }[] {
   if (tab === 'quiz' || focus?.quiz) return [];
   const shown = (m: OrganMesh) => (m.userData.away ? !!m.userData.vis0 : m.visible) && (systems.get(m.userData.system)?.group.visible ?? false);   // (a part a motion has hidden for the moment keeps its label for when it is back)
@@ -1047,6 +1179,12 @@ function labelTargets(): { name: string; meshes: OrganMesh[] }[] {
         const l = meshesOf(it.refs.flatMap(entries)).filter((m) => shown(m) && (sysOpacity.get(m.userData.system) ?? 1) >= 0.5);
         if (l.length) out.set(it.label, l);
       }
+    }
+  }
+  else if (overview) {                                   // the whole body: its large organs
+    for (const [name, ref] of OVERVIEW.labels) {
+      const l = meshesOf(entries(ref)).filter((m) => shown(m) && !otherSex(m.userData.organ, sex) && (sysOpacity.get(m.userData.system) ?? 1) >= 0.5);
+      if (l.length) out.set(name, l);
     }
   }
   return [...out].map(([name, meshes]) => ({ name, meshes }));
@@ -1192,12 +1330,14 @@ function updateLabels() {
 }
 function setLabels(on: boolean) {
   labelsOn = on; labelsDirty = true;
-  labelsBtn.setAttribute('aria-pressed', String(on));
+  labelsBtn.setAttribute('aria-pressed', String(on)); $<HTMLInputElement>('labels-chk').checked = on;
   try { localStorage.setItem('anatomy.labels', on ? '1' : '0'); } catch { /* as above */ }
-  if (on) tell(labelTargets().length ? 'Labels on. A dashed line: that part lies behind what you see' : 'Labels name the parts of a system, an organ or a microscope view: open one');
+  if (on) tell(labelTargets().length ? 'Labels on. A dashed line: that part lies behind what you see' : 'Labels name the parts of a system, an organ or a microscope scene: open one');
   renderSelection(); invalidate();
 }
 labelsBtn.onclick = () => setLabels(!labelsOn);
+$<HTMLInputElement>('labels-chk').checked = labelsOn;
+$<HTMLInputElement>('labels-chk').onchange = (e) => setLabels((e.target as HTMLInputElement).checked);
 
 /** Find structures by reference on the whole body: turn their layers on, outline them and fly to them. */
 async function goTo(refs: string[], view?: View) {
@@ -1224,14 +1364,27 @@ function renderOrgans() {
   $('organs').innerHTML = ORGANS.map((o, i) => (!o.sex || o.sex === sex ? `<button data-i="${i}">${esc(o.label)}</button>` : '')).join('');
   for (const b of $('organs').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => { const o = ORGANS[+b.dataset.i!]; openGroup(o.label, o.refs, o.view); };
 }
-function wholeBody() {
-  study = null; sysOnly.clear(); if (focus) { focus = null; }
+/** The box of the whole body: its skin, see-through or not, once it has arrived. */
+function overviewBox() {
+  const skin = systems.get('integumentary'), l = skin ? skin.meshes.filter((m) => m.visible || m.userData.vis0) : [];
+  const box = l.length ? boxOf(l) : new THREE.Box3();
+  return box.isEmpty() ? new THREE.Box3(new THREE.Vector3(-0.45, 0, -0.2), new THREE.Vector3(0.45, 1.78, 0.2)) : box;
+}
+/** The whole body as it opens: a glass skin with the organs, vessels and nerves inside (OVERVIEW). */
+async function wholeBody(ms = 520) {
+  if (tab !== 'explore') setTab('explore');
+  study = null; overview = true; browsing = false; sysOnly.clear(); if (focus) { focus = null; microFrom = null; }
   select(null);
-  const names = Object.keys(manifest.systems);
-  for (const n of names) { sysVisible.set(n, n === 'skeletal' || n === 'muscular'); sysOpacity.set(n, 1); }
-  ensureLoaded('skeletal'); ensureLoaded('muscular');
+  for (const n of Object.keys(manifest.systems)) { sysVisible.set(n, n in OVERVIEW.layers); sysOpacity.set(n, OVERVIEW.layers[n] ?? 1); }
+  for (const [sys, refs] of Object.entries(OVERVIEW.only)) sysOnly.set(sys, new Set(refs.flatMap(entries).map((o) => o.id)));
   applyVisibility(); renderSelection(); setHash('');
-  frameAll(FRONT, 520);
+  if (tab === 'explore') setSheet('peek');
+  frame(overviewBox(), FRONT, OVERVIEW.pad, ms);
+  const [first, ...rest] = Object.keys(OVERVIEW.layers).filter((x) => x in manifest.systems);
+  try { await ensureLoaded(first); } catch { /* said in the status line */ }
+  if (!overview || study) return;
+  if (auto) frame(overviewBox(), FRONT, OVERVIEW.pad, ms);   // (fitted to the skin once it is there, unless she has moved the view)
+  await Promise.all(rest.map((n) => ensureLoaded(n).catch(() => {})));
 }
 
 // ---------------------------------------------------------------- study views: one MCAT system, opened by #name
@@ -1241,7 +1394,7 @@ async function applyStudy(s: StudySystem, ms = 520) {
   if (tab !== 'explore') setTab('explore');
   if (focus) focus = null;
   select(null);
-  study = s;
+  study = s; overview = false; browsing = false;
   sysOnly.clear();
   const shown = new Set([...Object.keys(s.layers), ...Object.keys(s.only ?? {})]);
   for (const n of Object.keys(manifest.systems)) { sysVisible.set(n, shown.has(n)); sysOpacity.set(n, s.layers[n] ?? 1); }
@@ -1296,10 +1449,10 @@ function runSearch() {
   results.hidden = false; results.scrollTop = 0;
   for (const b of results.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => pick(found[+b.dataset.i!]);
 }
-function pick(f: Found | undefined) { if (!f) return; closeResults(); searchInput.blur(); searchInput.value = f.label; searchClear.hidden = false; f.go(); }
+function pick(f: Found | undefined) { if (!f) return; closeSearch(); searchInput.value = f.label; searchClear.hidden = false; f.go(); }
 searchInput.addEventListener('input', runSearch);
 searchInput.addEventListener('focus', runSearch);
-searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') pick(found[0]); if (e.key === 'Escape') { closeResults(); searchInput.blur(); } });
+searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') pick(found[0]); if (e.key === 'Escape') closeSearch(); });
 searchClear.onclick = () => { searchInput.value = ''; searchClear.hidden = true; closeResults(); searchInput.focus(); };
 
 // ---------------------------------------------------------------- UI: movement
@@ -1377,6 +1530,7 @@ async function boot() {
   buildSearch();
   $('study').innerHTML = STUDY.map((s) => `<button data-key="${s.key}">${esc(s.label)}<small>MCAT ${s.aamc}</small></button>`).join('');
   for (const b of $('study').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => applyStudy(STUDY.find((s) => s.key === b.dataset.key)!);
+  buildSystems();
   renderOrgans();
   $('micro').innerHTML = MICRO.map((m) => `<button data-key="${m.key}">${esc(m.title)}<small>${esc(STUDY.find((st) => st.key === m.study?.[0])?.label.replace(/ system$/, '').toLowerCase() ?? 'every cell')}</small></button>`).join('');
   for (const b of $('micro').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => openMicro(b.dataset.key!);
@@ -1384,14 +1538,7 @@ async function boot() {
   renderRemoved(); renderSelection(); layout();
   const s = studyFromHash();
   if (s) await applyStudy(s, 0);
-  else {
-    // the skeleton first (it is the quickest to arrive), then the muscles over it
-    sysVisible.set('skeletal', true); sysVisible.set('muscular', true);
-    applyVisibility();
-    await ensureLoaded(names.includes('skeletal') ? 'skeletal' : names[0]);
-    frameAll();
-    ensureLoaded('muscular').catch(() => {});
-  }
+  else wholeBody(0).catch(() => {});                      // the skin first (the quickest to arrive), then what is inside it
   // On a desk, fetch the rest while idle so that a layer appears the moment it is asked for. A phone has neither
   // the memory nor, often, the connection for all of it: there a layer is fetched when it is first shown.
   if (!phone.matches && !matchMedia('(pointer: coarse)').matches) {
@@ -1480,7 +1627,7 @@ renderer.setAnimationLoop((t: number) => {
 // debugging hooks
 (window as any).anatomy = { THREE, scene, camera, controls, renderer, composer, outline, smaa, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate, body, get rig() { return rig; }, poseChanged, seamTest: (limit?: number) => (rig && systems.get('integumentary') ? seamTest(rig, systems.get('integumentary')!.meshes, limit) : null),
   // the study tool
-  setSex, get sex() { return sex; }, need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, openMicro, setLabels, get labels() { return labs; }, get idle() { return !loading.size && !flight; },
+  setSex, get sex() { return sex; }, need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, openMicro, setLabels, get labels() { return labs; }, ui: { openSearch, closeSearch, browse, closeCard, toggleFloat, closeFloats, zoomBy, resetView, get card() { return sheetState; } }, get idle() { return !loading.size && !flight; },
   // motion: drive the player from a test or the console
   motion: { set: (t: number) => motion.set(t), play: () => motion.play(), pause: () => motion.pause(), step: (i: number) => motion.step(i), state: () => motion.state(), engine: motion,
     // a motion of the body: its states by name, and choosing one

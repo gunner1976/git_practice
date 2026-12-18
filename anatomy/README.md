@@ -102,13 +102,29 @@ The controls are described under Study tool.
 
 ## Study tool
 
-The controls are built for a phone first (a bottom sheet under the model, five tabs along the bottom edge) and
-become a side panel on a wide screen. The same page does both.
+The controls are built for a phone first, and the body owns the screen. It opens standing, whole, on a dark ground,
+in a see-through skin drawn as cool glass (bright at its outline, faint where it faces the eye) with the organs,
+vessels and nerves inside, and nothing over it. Over the picture there is only a thin bar (the name; Male | Female;
+search; help), a row of three pills under it (Systems, Tools, Labels), two lines of hint at the bottom left and the
+view controls at the bottom right (zoom out, zoom in, reset the view). Everything else is on one card that comes
+only when asked: compact when a part is tapped or a system is chosen (name, system, the start of its description,
+and More), expanded by More (or a tap on it, or by dragging its handle up) into the full page, with the five modes
+along its top: Explore, Dissect, Cut, Move, Quiz. Its × lets go one step at a time: the part, then the organ or
+scene, then the system. On a phone the card sits at the bottom; on a wide screen it floats at the right. The same
+page does both.
 
-- **Search.** Every named structure (1,814 names), the groups of the source hierarchy ("Frontal lobe", "Heart"),
+- **Systems.** The first pill opens a card of the systems: Whole body (the opening view) and one row for each MCAT
+  system, each with a small picture rendered from this app's own models (`web/scripts/sysicons.mjs`, kept in
+  `web/src/sysicons.ts`). Below them, the layers.
+- **Tools.** The second pill opens Browse (the organs and the microscope scenes to open) and the modes of the card.
+  While a mode other than Explore is on, the pill names it.
+- **Help.** The ? in the bar: how to use the page, the Labels switch, the layer opacity and look (subsurface,
+  ambient occlusion, bloom, muscle attachments, glass skin, environment), and the credits.
+
+- **Search.** The magnifier in the bar opens a field across the top of the screen (or press /). Every named structure (1,814 names), the groups of the source hierarchy ("Frontal lobe", "Heart"),
   and the everyday or exam names the atlas does not use ("mitral valve", "pituitary gland", "collarbone":
   `ALIASES` in `study.ts`). Picking a result turns its layer on, outlines the structure and flies to it.
-- **Layers.** One chip per system. A chip is on, off, or part-on (a see-through layer, or one of which only some
+- **Layers.** One chip per system, on the Systems card under the systems. A chip is on, off, or part-on (a see-through layer, or one of which only some
   structures are shown); a tap on a part-on chip shows the layer in full. On a phone a layer is fetched when it is
   first shown, not in advance: the whole model is about 85 MB of meshes.
 - **Study views.** One view per system of the MCAT content outline, opened by a plain `#name` in the address:
@@ -119,9 +135,9 @@ become a side panel on a wide screen. The same page does both.
   the view, so a copied link opens the same one. Letters only: a claude.ai page keeps only a plain `#name`.
 - **Open an organ.** A structure's page lists the groups it belongs to; opening one shows that group alone with
   its parts listed by name. `ORGANS` in `study.ts` is the short list offered on the first page.
-- **Labels.** The Labels switch beside the search box pins names to the model with leader lines, for when a set
+- **Labels.** The Labels pill pins names to the model with leader lines, for when a set
   of names seen together is what makes them stick. The set is targeted, not everything: in a study view, the
-  structures that system's quiz asks for, by the exam's names; on an opened organ, the same (a valve, not its
+  structures that system's quiz asks for, by the exam's names; on the whole body as it opens, its large organs (brain, heart, lungs, liver, stomach, intestines, kidneys, bladder); on an opened organ, the same (a valve, not its
   three leaflets) and then its other parts, the large ones first; in a microscopic scene, every part. At most
   twelve at a time on a phone and twenty on a wide screen: moving in names the smaller parts. A label points at a
   point of its structure that is in sight (a ray is cast to several points on it and the first one seen is used);
@@ -145,7 +161,7 @@ become a side panel on a wide screen. The same page does both.
   scenes used most recently are kept in memory (a phone has little to spare); an older one is built again when
   it is next opened. The list
   is under The whole body, system by system; every size, with its status, is in [MEASUREMENTS.md](MEASUREMENTS.md).
-- **Dissect.** In the Dissect tab a tap takes a structure away. What was removed is listed in order; each can be
+- **Dissect.** In the Dissect mode (Tools, Dissect) a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
 - **Quiz.** Seventeen topics on the body (190 structures, each with the function the exam asks about) and one for
   each microscopic scene (781 parts). Ten questions a round, of three kinds: name the highlighted structure, pick

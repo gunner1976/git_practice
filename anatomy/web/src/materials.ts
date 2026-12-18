@@ -186,6 +186,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
     uFibrous: { value: fibrous },
     uSkin: { value: cls === 'skin' && base?.map ? 1 : 0 },      // the outer skin: fine relief and uneven oiliness, which its photograph is too coarse to carry
     uTintAmt: { value: cls === 'skin' || cls === 'skin_in' || cls === 'hair' ? 0 : 1 },   // skin is one surface made of many regional patches: no per-patch tone
+    uGlass: { value: 0 },                                       // 1: drawn as cool glass, bright at its edges (a see-through skin over the organs; set by the app)
   };
   m.userData.uniforms = uniforms;
 
@@ -200,7 +201,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec3 vWorldPos; varying vec2 vOrgan;
-        uniform vec3 uSSSColor; uniform float uSSSAmount; uniform float uSSS; uniform float uFibrous; uniform float uTintAmt; uniform float uPosed; uniform float uSkin;
+        uniform vec3 uSSSColor; uniform float uSSSAmount; uniform float uSSS; uniform float uFibrous; uniform float uTintAmt; uniform float uPosed; uniform float uSkin; uniform float uGlass;
         ${SECTION_FS_PARS}
         float gFibH = 0.5; float gFibAmp = 0.0; float gSkinOil = 0.5;
         ${NOISE3}`)
@@ -266,6 +267,13 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
       // that follow would then smear an infinity (or a not-a-number) over the whole frame.
       .replace('#include <opaque_fragment>', `if (any(isnan(outgoingLight)) || any(isinf(outgoingLight))) outgoingLight = vec3(0.0);
         outgoingLight = min(outgoingLight, vec3(32.0));
+        /* Glass: a see-through skin reads as an outline of the body, faint where it faces the eye and brighter where it
+           turns away (its silhouette), in one cool tone, so the organs inside keep their own colours. */
+        if (uGlass > 0.5) {
+          float fr = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 1.7);
+          outgoingLight = mix(outgoingLight * 0.18 + vec3(0.035, 0.05, 0.07), vec3(0.32, 0.45, 0.62), 0.25 + 0.55 * fr);
+          diffuseColor.a = clamp(diffuseColor.a * (0.45 + 3.2 * fr), 0.0, 0.85);
+        }
         #include <opaque_fragment>`)
       // baked AO (colour alpha) for indirect light and specular occlusion
       .replace('#include <aomap_fragment>', `
@@ -297,7 +305,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           reflectedLight.indirectDiffuse += diffuseColor.rgb * uSSSColor * 0.06 * uSSSAmount * uSSS * vColor.a;
         }`);
   };
-  m.customProgramCacheKey = () => 'tissue-v24';
+  m.customProgramCacheKey = () => 'tissue-v25';
   cache.set(key, m);
   return m;
 }
