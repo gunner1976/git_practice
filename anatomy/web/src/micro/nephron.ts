@@ -129,7 +129,7 @@ const T = {
   GFR: 125, PER_DAY: 180, URINE: [1, 2] as [number, number],
   /** the net pressure that drives filtration, mm Hg. reference: about 10 (same section) */
   NFP: 10,
-  /** water reabsorbed, per cent of what was filtered: proximal tubule, descending limb, and left at the start of the collecting duct. reference: 67; up to 15; about 20 still present (OpenStax Anatomy and Physiology 2e, section 25.6 and its table of reabsorption; https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption) */
+  /** water reabsorbed, per cent of what was filtered: proximal tubule, descending limb, and left at the start of the distal tubule. reference: 67; up to 15; about 20 still present there, and about 10 reaching the collecting ducts (OpenStax Anatomy and Physiology 2e, section 25.6 and its table of reabsorption; https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption) */
   WATER: [67, 15, 20] as [number, number, number],
   /** sodium reabsorbed, per cent of what was filtered: proximal tubule, thick ascending limb, distal tubule, collecting duct. reference: 65, 25, 5, 5 (same table) */
   SODIUM: [65, 25, 5, 5] as number[],
@@ -147,7 +147,7 @@ function filtrateCourse(): Motion {
     kind: 'schematic', seconds: T.TRANSIT[1], shown: 42, loop: true, span: 'From the glomerulus to the distal tubule (timed in rats)', uneven: true,
     units: { per: N.U, origin: [0, 1.65, 0] },
     note: 'A diagram of what happens to the filtrate along the nephron, drawn on this scene\'s tubule. The shares reabsorbed and the concentrations are textbook values (OpenStax Anatomy and Physiology); the only timing is a measurement in rats (Hayslett and others 1967). The dots stand for fluid and for what leaves it; they are drawn very much too large, they ride on the outside of the tubule so that they can be seen (the fluid is inside), their speed is the same everywhere, and their paths are drawn, not tracked.',
-    scale: `The captions take the stretches in turn, each for the same time, while the fluid flows through all of them at once. In anaesthetised rats a dye took about ${Math.round(T.TRANSIT[0])} s to pass the proximal convoluted tubule and about ${Math.round(T.TRANSIT[1])} s to reach the distal tubule; we found no such timing for the human nephron, which is longer.`,
+    scale: `The captions take the stretches in turn, each for the same time, while the fluid flows through all of them at once. In anaesthetised rats a dye took about ${Math.round(T.TRANSIT[0])} s to pass the convolutions of the proximal tubule at the surface of the kidney (its first 55 to 60%) and about ${Math.round(T.TRANSIT[1])} s to show first in a distal tubule there, in nephrons of the outer cortex, whose loops are short; we found no such timing for the human nephron, which is longer, nor for a long loop like the one drawn here.`,
     phases: [
       { at: 0, name: 'Filtration', look: ["Bowman's capsule", 'Glomerulus', 'Afferent arteriole'],
         text: `Blood enters the glomerulus by the afferent arteriole and leaves by the narrower efferent one, which keeps the pressure in these capillaries high. A net pressure of about ${T.NFP} mm Hg pushes water and small solutes (salts, glucose, amino acids, urea) through the filter into Bowman's capsule; cells and proteins stay in the blood. The two kidneys form about ${T.GFR} mL of filtrate a minute, ${T.PER_DAY} L a day.` },
@@ -160,7 +160,7 @@ function filtrateCourse(): Motion {
       { at: 0.67, name: 'Distal tubule: fine adjustment', frame: [[-930, 20, -480], [-220, 680, 170]],
         text: `The distal convoluted tubule passes the macula densa, which senses the salt in the fluid and adjusts filtration, then makes the fine adjustments under hormones. Aldosterone makes the distal tubule and collecting duct reabsorb more sodium (about ${T.SODIUM[2]}% of the filtered load each) and secrete potassium; parathyroid hormone makes the tubule reabsorb more calcium.` },
       { at: 0.84, name: 'Collecting duct: ADH sets the final concentration', frame: [[-1500, -12350, -380], [-720, -11450, 280]],
-        text: `About ${T.WATER[2]}% of the filtered water arrives at the collecting duct, which runs down through the salty medulla. With ADH (vasopressin), aquaporins are put into its wall, water leaves by osmosis and the urine can become as concentrated as the deepest medulla (about ${osm(T.OSM[1])}); without ADH the wall is watertight and the urine stays dilute. Of ${T.PER_DAY} L filtered a day, only ${T.URINE[0]} to ${T.URINE[1]} L leave as urine.` },
+        text: `About ${T.WATER[2]}% of the filtered water is left when the fluid enters the distal tubule, and about 10% (some 18 L a day) arrives at the collecting duct, which runs down through the salty medulla. With ADH (vasopressin), aquaporins are put into its wall, water leaves by osmosis and the urine can become as concentrated as the deepest medulla (about ${osm(T.OSM[1])}); without ADH the wall is watertight and the urine stays dilute. Of ${T.PER_DAY} L filtered a day, only ${T.URINE[0]} to ${T.URINE[1]} L leave as urine.` },
     ],
     tracks: () => {
       if (!course) nephron();
@@ -189,7 +189,7 @@ function filtrateCourse(): Motion {
         { kind: 'flow', name: 'Reabsorbed: Na⁺, water, glucose, amino acids', paths: leave(c.pct, 5, (p, k) => side(p, k, 95)), count: 150, radius: 8, spread: 6, colors: [[0.45, 1, 0.5]], laps: 5 },
         { kind: 'flow', name: 'Water', paths: leave(column(380, 0, -8300, bottom + 100, 110), 1, (p) => p.clone().add(V(95, -30, 78))), count: 230, radius: 12, spread: 6, colors: [[0.35, 0.65, 1]], laps: 5 },
         { kind: 'flow', name: 'Salt (Na⁺, Cl⁻)', paths: leave(column(250, 0, -1700, bottom + 100, 110), 1, (p, k) => p.clone().add(V(58 + (k % 3) * 8, -20, 34))), count: 260, radius: 11, spread: 5, colors: [[1, 1, 1]], laps: 5 },
-        { kind: 'flow', name: 'Reabsorbed: Na⁺, water, glucose, amino acids', paths: leave(c.dct, 6, (p, k) => side(p, k, 70)), count: 30, radius: 6, spread: 5, colors: [[0.45, 1, 0.5]], laps: 5 },
+        { kind: 'flow', name: `Reabsorbed in the distal tubule: Na⁺, Cl⁻, Ca²⁺, some water`, paths: leave(c.dct, 6, (p, k) => side(p, k, 70)), count: 30, radius: 6, spread: 5, colors: [[0.45, 1, 0.5]], laps: 5 },
         { kind: 'flow', name: 'Water', paths: leave(column(DX, DZ, -1500, -16800, 170), 1, (p, k) => p.clone().add(V(170, -40, 60 * Math.cos(k)))), count: 180, radius: 14, spread: 8, colors: [[0.35, 0.65, 1]], laps: 5 },
       ];
     },

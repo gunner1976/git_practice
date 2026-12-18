@@ -120,7 +120,7 @@ function absorption(): Motion {
     return [[x + Math.sin(a) * (wide + 38), y, z + Math.cos(a) * (wide + 38)], [x + Math.sin(a) * (wide - 4), y, z + Math.cos(a) * (wide - 4)], [x + Math.sin(a) * (wide - I.ENTEROCYTE), y, z + Math.cos(a) * (wide - I.ENTEROCYTE)], inner(y, a)] as Vec3[]; });
   const toBlood = cross((y, a) => [x + Math.sin(a) * 23, y + 12, z + Math.cos(a) * 23], 26, 0.1), toLymph = cross((y) => [x, Math.min(y + 10, H - 130), z], 18, 0.55);
   const middle: [Vec3, Vec3] = [[30, 240, 30], [240, 580, 240]], base: [Vec3, Vec3] = [[30, -480, -210], [230, 120, 230]];
-  const SUGAR = 'Sugars and amino acids', FAT = 'Fat (as chylomicrons)';
+  const SUGAR = 'Sugars and amino acids', FAT = 'Fat (fatty acids in, chylomicrons out to the lacteal)';
   const tracks: Track[] = [
     { kind: 'flow', name: 'Blood', paths: blood, count: 150, radius: 6.5, colors: [[1, 0.12, 0.08], [1, 0.12, 0.08], [0.6, 0.2, 0.6], [0.35, 0.3, 0.95], [0.35, 0.3, 0.95]], laps: 2 },
     { kind: 'flow', name: SUGAR, paths: toBlood, count: 150, radius: 4, spread: 5, colors: [[1, 0.85, 0.2]], laps: 4 },

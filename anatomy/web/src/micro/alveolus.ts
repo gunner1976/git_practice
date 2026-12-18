@@ -128,8 +128,8 @@ function breath(): Motion {
   return {
     kind: 'schematic', seconds: life, shown: 10, loop: true, span: 'One quiet breath',
     units: { per: A.U, origin: [0.05, 1.2, 0] },
-    note: `A diagram drawn on this scene's parts. One breath at ${B.RATE} a minute; the red cells take about the published ${B.TRANSIT} s through the capillary and have turned red a third of the way along, as measured (OpenStax; Binks, Pulmonary Physiology). Drawn, not measured: the stretch of the alveoli (${Math.round(B.STRETCH_DRAWN * 100)}% wider), the share of the breath spent breathing in, and the paths of the dots. The dots of gas stand for molecules and are drawn enormously too large; blood is shown only on the opened alveolus and on the outside of the two larger vessels.`,
-    scale: 'Gas crosses the wall all through the breath, not in turns as the captions take it.',
+    note: `A diagram drawn on this scene's parts. One breath at ${B.RATE} a minute; the red cells take about the published ${B.TRANSIT} s through the capillary and have turned red a third of the way along, as the textbooks give it (OpenStax; Binks, Pulmonary Physiology). Drawn, not measured: the stretch of the alveoli (${Math.round(B.STRETCH_DRAWN * 100)}% wider), the share of the breath spent breathing in, and the paths of the dots. The dots of gas stand for molecules and are drawn enormously too large; blood is shown only on the opened alveolus and on the outside of the two larger vessels.`,
+    scale: 'Gas crosses the wall all through the breath, not in turns as the captions take it; and breathing out begins as soon as breathing in ends (two fifths of the way through, as the shrinking shows), not at the last caption.',
     phases: [
       { at: 0, name: 'Breathing in: the alveoli stretch', look: ['Alveoli', 'Respiratory bronchiole'],
         text: `The diaphragm contracts and the chest widens. The lungs are held to the chest wall by the pleura, so they are pulled wider too; pressure in the alveoli falls just below that of the atmosphere, and air flows in down the pressure gradient (Boyle's law: more volume, less pressure). A quiet breath brings in about ${B.TIDAL} mL.` },
