@@ -119,7 +119,7 @@ function membrane(scan?: Map<string, THREE.BufferGeometry>) {
  * the real pump. The pump's shape is one real structure and does not change here; the ions are balls on drawn paths.
  */
 const P = {
-  /** ions carried by one pump in a second. measured: rate of transport of the Na+/K+ ATPase 450 a second, in mammals (BioNumbers 103161, after Gennis 1989, Biomembranes, and Stein 1990, Channels, Carriers and Pumps; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103161). The entry gives no temperature and asks for a better reference; a table seen only as a search-result snippet gives a turnover nearer 30 a second for the enzyme from kidney at 37 C */
+  /** ions carried by one pump in a second. measured: rate of transport of the Na+/K+ ATPase 450 a second, in mammals (BioNumbers 103161, after Gennis 1989, Biomembranes, and Stein 1990, Channels, Carriers and Pumps; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103161). The entry gives no temperature and asks for a better reference; a measured turnover of the purified kidney enzyme is about 48 (pig) and 43 (rabbit) cycles a second, i.e. about 215 to 240 ions a second, about half this figure (Lüpfert, Grell, Pintschovius, Apell, Cornelius and Clarke 2001, Biophys J 81:2069; https://pmc.ncbi.nlm.nih.gov/articles/PMC1301680/; abstract read; the temperature of the turnover is not stated there, its kinetic experiments are at 24 C) */
   IONS_PER_S: 450,
   /** ions carried in one cycle: three sodium out, two potassium in, for one ATP. reference: the stoichiometry of every text (OpenStax Biology 2e, 5.3 Active Transport; https://openstax.org/books/biology-2e/pages/5-3-active-transport) */
   PER_CYCLE: [3, 2] as [number, number],
@@ -141,7 +141,7 @@ function pumpCycle(): Motion {
     kind: 'schematic', seconds: P.CYCLE_S, shown: 24, loop: true, span: 'One cycle of the pump', uneven: true,
     units: { per: M.U, origin: [0, 1.2, 0] },
     note: `A diagram of the order of events in one cycle of the sodium–potassium pump, drawn on the real structure. The shape of the pump is real (PDB 7E20) and the movement is drawn: the pump is one fixed structure, so its opening to one side and then the other is not shown, only told. The ions are balls ${P.BALL_DRAWN} times too large on drawn paths, and ATP, ADP and phosphate are plain balls. The numbers three, two and one are the pump's real stoichiometry.`,
-    scale: `The six steps are shown at equal length; how long each takes in life is not given here. The whole cycle takes about ${ms} ms, from a published rate of ${P.IONS_PER_S} ions a second for mammalian pumps (no temperature is given with it; other measurements are several times slower).`,
+    scale: `The six steps are shown at equal length; how long each takes in life is not given here. The whole cycle takes about ${ms} ms, from a published rate of ${P.IONS_PER_S} ions a second for mammalian pumps (no temperature is given with it; the purified kidney enzyme has been measured at about 45 cycles a second, about half as fast, and pumps in a living cell usually run below their maximum).`,
     phases: [
       { at: 0, name: 'Three sodium ions bind inside', frame: view,
         text: 'The pump begins open to the cytoplasm (the form called E1), where its binding sites hold Na⁺ tightly. Three Na⁺ bind, although sodium is scarce inside the cell: the sites have a high affinity for it in this form.' },

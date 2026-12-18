@@ -188,7 +188,7 @@ function slidingDoublets(): Motion {
       { at: 0.5, name: 'Links turn sliding into bending', look: ['Nine doublets of a sperm tail (maps)'],
         text: 'In the whole cilium the doublets are anchored at the basal body and tied to each other by nexin links and to the central pair by the radial spokes. They cannot slide freely, so the bundle bends. Now the arms on the opposite side take over.' },
       { at: 0.75, name: 'The bend reverses', look: ['Nine doublets of a sperm tail (maps)'],
-        text: 'The doublets slide back the other way and the bend reverses. Switching between the two sides, many times a second, is the beat. Without working dynein arms (primary ciliary dyskinesia, Kartagener syndrome) cilia and sperm tails do not move: chest infections, infertility.' },
+        text: 'The doublets slide back the other way and the bend reverses. Switching between the two sides, many times a second, is the beat. Without working dynein arms (primary ciliary dyskinesia, Kartagener syndrome) cilia and sperm tails move weakly, abnormally or not at all: chest infections, infertility.' },
     ],
     // the lattice is measured from the built ring: where its middle is, in the scene's own metres
     tracks: (geometry) => {

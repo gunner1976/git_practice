@@ -114,7 +114,7 @@ function division(): Motion {
     kind: 'schematic', seconds: whole * 3600, shown: 30, loop: true, span: 'One cell cycle', uneven: true,
     units: { per: X.U, origin: [0, 1.2, 0] },
     note: 'The six cells are drawings of one cell at six moments, and the view goes from each to the next. Between them nothing is drawn but one thing: in the anaphase cell the chromatids start at the equator and travel to where the scene draws them, their fibres shortening. That movement is drawn, not measured, and the cell is not drawn growing longer as it does in life.',
-    scale: `The six steps are shown at equal length, which they are not. In HeLa cells, human cells in culture, the cycle takes about ${whole} hours: G1 ${g1} h, S ${sPh} h and G2 ${g2} h, which together are interphase, and mitosis only about ${Math.round(m * 60)} minutes, of which anaphase is a small part.`,
+    scale: `The six steps are shown at equal length, which they are not. In HeLa cells, human cells in culture, the phases add up to about ${Math.round(g1 + sPh + g2 + m)} hours (the doubling time measured was ${whole} h): G1 ${g1} h, S ${sPh} h and G2 ${g2} h, which together are interphase, and mitosis only about ${Math.round(m * 60)} minutes, of which anaphase is a small part.`,
     phases: [
       { at: at[0], name: 'Interphase', frame: box(0),
         text: 'Most of a cell\'s life. In G1 it grows; in S it copies its DNA, so that every chromosome becomes two identical sister chromatids joined at the centromere; in G2 it grows again and checks the copy. The centrosome is copied too. The chromatin is loose, and no chromosomes can be seen.' },
