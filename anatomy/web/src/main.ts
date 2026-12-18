@@ -24,6 +24,7 @@ import { BODY_MOTIONS, type BodyCtx, type BodyMotion, type BodyState } from './b
 import { muscleAction, setActionTarget, actionTarget, actionFacts, type ActionTarget } from './bodymotion/muscleaction';
 import { MUSCLES as MUSCLE_ACTIONS, JOINT_ROM, muscleFor, movesOf } from './bodymotion/muscledata';
 import { SYS_ICONS } from './sysicons';
+import { deeperFrom, entryFor, scaleBar, sceneScale, type Step } from './zoom';
 import type { OrganEntry } from './types';
 
 const ASSETS = './assets/';
@@ -575,6 +576,8 @@ function frameAll(view: View = FRONT, ms = 0) {
 // the bottom a hint and the view controls. What there is to read is on one card, only when asked: compact ("peek")
 // when a part is tapped or a system chosen, expanded by More ("open") into the full page with its modes, or gone ("shut").
 const panel = $('panel'), sheet = $('sheet'), chips = $('chips'), pills = $('pills'), viewctl = $('viewctl');
+/** the rungs of the zoom ladder at the top, and the veil drawn while the view goes from one scale to another */
+const ladderEl = $('ladder'), fadeEl = $('zoomfade');
 type SheetState = 'open' | 'peek' | 'shut';
 let sheetState: SheetState = 'shut';
 function layout() {
@@ -583,7 +586,7 @@ function layout() {
   const cardB = shown && phone.matches ? Math.max(0, h - p.top) : 0, cardR = shown && !phone.matches ? Math.max(0, w - p.left) : 0;
   root.setProperty('--card-b', `${cardB}px`); root.setProperty('--card-r', `${cardR}px`);
   const c = viewctl.getBoundingClientRect();                         // (placed by --card-b, just set)
-  inset.top = pills.getBoundingClientRect().bottom + 6;
+  inset.top = (ladderEl.hidden ? pills : ladderEl).getBoundingClientRect().bottom + 6;
   inset.right = cardR ? cardR + 8 : 0;
   inset.bottom = c.height ? Math.max(0, h - c.top + 6) : cardB + 6;   // (above the view controls, which stand above the card)
   inset.left = 0;
@@ -1022,9 +1025,21 @@ const raycaster = new THREE.Raycaster();
 (raycaster as any).firstHitOnly = true;
 const pointer = new THREE.Vector2();
 let downAt = 0, downPos = [0, 0];
-canvas.addEventListener('pointerdown', (e) => { downAt = performance.now(); downPos = [e.clientX, e.clientY]; if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur(); closeSearch(); closeFloats(); });
+/** A double tap: two taps within DOUBLE_TAP_MS and DOUBLE_TAP_PX of each other (chosen: about what phones use). A gesture
+ *  with two fingers (a pinch) is never a tap. */
+const DOUBLE_TAP_MS = 330, DOUBLE_TAP_PX = 28;
+let lastTap: { t: number; x: number; y: number; hit?: OrganMesh | null } = { t: 0, x: 0, y: 0 }, fingers = 0, pinched = false;
+canvas.addEventListener('pointerdown', (e) => { fingers++; if (fingers > 1) pinched = true; downAt = e.timeStamp;   // (the time the finger came down, not the time this ran: a busy page answers late)
+  downPos = [e.clientX, e.clientY]; if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur(); closeSearch(); closeFloats(); closeDeeper(); });
+canvas.addEventListener('pointercancel', () => { fingers = Math.max(0, fingers - 1); if (!fingers) pinched = false; });
 canvas.addEventListener('pointerup', (e) => {
-  if (performance.now() - downAt > 350 || Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 6) return;
+  fingers = Math.max(0, fingers - 1);
+  const wasPinch = pinched; if (!fingers) pinched = false;
+  if (wasPinch) { lastTap.t = 0; return; }
+  if (e.timeStamp - downAt > 350 || Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 6) return;
+  const now = e.timeStamp, twice = now - lastTap.t < DOUBLE_TAP_MS && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < DOUBLE_TAP_PX;
+  const first = lastTap.hit;
+  lastTap = twice ? { t: 0, x: 0, y: 0 } : { t: now, x: e.clientX, y: e.clientY };
   pointer.set((e.clientX / canvas.clientWidth) * 2 - 1, -(e.clientY / canvas.clientHeight) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
   const meshes = tappable();
@@ -1037,6 +1052,10 @@ canvas.addEventListener('pointerup', (e) => {
   if (focus?.quiz) return;                                // a quiz question that is not answered by a tap: a tap must not name the structure
   if (hit && (e.shiftKey || tab === 'dissect')) { takeAway(hit); return; }
   if (tab !== 'explore' && hit) setTab('explore');
+  // the zoom ladder: one rung down, or up from empty space. What the first tap found is what is meant: the first tap may
+  // have brought the card, and the view moved up out of its way
+  if (twice && tab === 'explore') { const m = first === undefined ? hit : first; if (m) zoomInto(m); else if (ladder.length > 1) goRung(ladder.length - 2); return; }
+  if (!twice) lastTap.hit = hit ?? null;
   select(hit ?? null, hits[0]?.point);
 });
 addEventListener('keydown', (e) => {
@@ -1093,6 +1112,7 @@ async function openGroup(title: string, refs: string[], view?: View) {
   frameMeshes(meshes, view ?? FRONT, 1.12);
 }
 $('back').onclick = () => {
+  if (ladder.length > 1) { goRung(ladder.length - 2); return; }   // (on the zoom ladder: one rung up)
   searchInput.value = ''; searchClear.hidden = true;
   const from = microNow() ? microFrom : null;
   microFrom = null;
@@ -1100,6 +1120,225 @@ $('back').onclick = () => {
   if (from) { enterFocus(from.meshes, from.title); setSheet('open'); frameMeshes(from.meshes, FRONT, 1.12); return; }   // up from the cells, back to the organ
   leaveFocus(); setSheet('peek');
 };
+
+
+// ---------------------------------------------------------------- the zoom ladder: body → organ → part → tissue → cell → molecule
+// A double tap (or "Go deeper") moves one rung down: on the body, to the organ the part belongs to, shown alone, framed
+// and labelled; on an organ, to the part alone; from a part, to the scene under the microscope of the tissue it is made of
+// (zoom.ts: ENTRY); in a scene, to the finer scene of the part tapped (zoom.ts: DEEPER). The rungs are listed at the top,
+// each a step back; every rung shows a true scale bar. Back, × and a double tap on empty space go up one rung.
+interface Rung { kind: 'body' | 'organ' | 'part' | 'scene'; title: string; meshes?: OrganMesh[]; scene?: string; part?: OrganEntry; view?: View }
+let ladder: Rung[] = [];
+/** set while the ladder itself is changing the view: what it does then is not taken as leaving the ladder */
+let ladderBusy = false;
+/** labels turned on by the ladder (not by her): turned off again when the ladder is left */
+let labelsAuto = false;
+/** How long the view takes to leave one scale and arrive at the next (chosen, for the look of it). */
+const ZOOM_LEAVE_MS = 230, ZOOM_ARRIVE_MS = 650, ZOOM_ISOLATE_MS = 320;
+/** An organ of the Browse list is the first rung if its parts span less than this (metres, the diagonal of their box:
+ *  chosen so that the heart 0.24, a kidney 0.32, the lungs 0.54 and the brain 0.60 are, and the whole gut 0.76, the spine
+ *  0.78 and the knee 0.84 are not); a group of the atlas, if it spans less than GROUP_SPAN_MAX (chosen: a muscle with
+ *  its heads, a lobe of a lung, a lobe of the brain). */
+const ORGAN_SPAN_MAX = 0.65, GROUP_SPAN_MAX = 0.45;
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const shortTitle = (t: string) => t.split(/[:(]/)[0].trim();
+/** the diagonal of the box of some structures of the atlas, from the manifest (nothing needs to be loaded) */
+function spanOf(list: OrganEntry[]) {
+  const b = new THREE.Box3();
+  for (const o of list) b.union(new THREE.Box3(new THREE.Vector3(...o.bbox.min), new THREE.Vector3(...o.bbox.max)));
+  return b.isEmpty() ? Infinity : b.getSize(new THREE.Vector3()).length();
+}
+/** The organ a structure belongs to, as the first rung: the smallest organ of the Browse list that holds it, else the
+ *  nearest group of the atlas that is organ-sized, else none (the structure is shown alone). */
+function organOf(o: OrganEntry): { title: string; refs: string[]; view?: View } | null {
+  let best: { title: string; refs: string[]; view?: View; n: number } | null = null;
+  for (const g of ORGANS) {
+    if (g.sex && g.sex !== sex) continue;
+    const list = g.refs.flatMap(entries);
+    if (list.length < 2 || !list.includes(o) || (best && list.length >= best.n) || spanOf(list) > ORGAN_SPAN_MAX) continue;
+    best = { title: g.label, refs: g.refs, view: g.view, n: list.length };
+  }
+  if (best) return best;
+  for (const p of o.parents) {                                     // (of its own side: the left biceps, not both)
+    const at = o.side ? `@${o.side}` : '', ref = (p.endsWith('.g') ? p : `${p}+`) + at, list = entries(ref);
+    if (list.length >= 2 && list.length <= 80 && spanOf(list) <= GROUP_SPAN_MAX) return { title: p.replace(/\.g$/, '') + (o.side === 'l' ? ' (left)' : o.side === 'r' ? ' (right)' : ''), refs: [ref] };
+  }
+  return null;
+}
+/** What is on screen, as rungs: used when the ladder is entered from a view opened some other way. */
+function screenRungs(): Rung[] {
+  const base: Rung = { kind: 'body', title: study ? study.label.replace(/ system$/, '') : 'Body' };
+  const s = microNow();
+  if (s) return [base, { kind: 'scene', title: s.title, scene: s.key, view: s.view as View }];
+  if (focus && !focus.quiz) return [base, { kind: 'organ', title: focus.title, meshes: [...focus.meshes] }];
+  return [base];
+}
+/** The ladder still describes what is on screen; if not (something else was opened), it is taken from the screen again. */
+function syncLadder() {
+  if (ladderBusy) return;
+  const top = ladder[ladder.length - 1], s = microNow();
+  const same = !!top && (top.kind === 'scene' ? s?.key === top.scene : top.kind === 'body' ? !focus : !!focus && !focus.quiz && !s && focus.title === top.title);
+  if (same) return;
+  // something was opened another way (Browse, search, a button on the card): it joins the ladder where it fits. A scene, or
+  // a part of the organ on screen, goes below what is there (so Back returns to it, as before); a rung already on the list
+  // is gone back to; anything else starts from the body.
+  const now = focus && !focus.quiz ? screenRungs()[1] : undefined;
+  const at = now ? ladder.findIndex((r) => (now.kind === 'scene' ? r.scene === now.scene : r.kind !== 'scene' && r.kind !== 'body' && r.title === now.title)) : -1;
+  if (!now) ladder = [];
+  else if (at >= 0) ladder = ladder.slice(0, at + 1);
+  else if (top && top.kind !== 'body' && (now.kind === 'scene' || (top.meshes && now.meshes!.every((m) => top.meshes!.includes(m))))) ladder.push(now.kind === 'scene' ? now : { ...now, kind: 'part' });
+  else ladder = screenRungs();
+  if (ladder.length < 2) endLadderLabels();
+  renderLadder();
+}
+function autoLabels() { if (!labelsOn) { labelsOn = true; labelsAuto = true; labelsDirty = true; labelsBtn.setAttribute('aria-pressed', 'true'); } }
+function endLadderLabels() { if (labelsAuto) { labelsAuto = false; labelsOn = false; labelsDirty = true; labelsBtn.setAttribute('aria-pressed', 'false'); } }
+/** Leave one scale for another that is not in the same space (the body and a scene, or two scenes): the view moves on
+ *  in (or back out) as it darkens, the change is made, and it arrives moving the same way as it clears. */
+async function travel(dir: 'in' | 'out', change: () => Promise<void> | void) {
+  const t0 = controls.target.clone(), o0 = camera.position.clone().sub(t0);
+  flyTo(t0.clone().addScaledVector(o0, dir === 'in' ? 0.45 : 1.9), t0, ZOOM_LEAVE_MS);
+  fadeEl.classList.add('on');
+  await wait(ZOOM_LEAVE_MS);
+  try { await change(); } finally {
+    if (flight) { flight.ms = 0; stepFlight(performance.now()); }              // the view the change chose, at once
+    const t = controls.target.clone(), o = camera.position.clone().sub(t);
+    camera.position.copy(t).addScaledVector(o, dir === 'in' ? 2.2 : 0.5);
+    flyTo(t.clone().addScaledVector(o, 1), t, ZOOM_ARRIVE_MS);
+    fadeEl.classList.remove('on');
+  }
+}
+/** Show some structures alone, framing them first: the rest goes as the view arrives. */
+async function isolate(meshes: OrganMesh[], title: string, view?: View, keep?: OrganMesh | null) {
+  frameMeshes(meshes, view ?? FRONT, 1.12, ZOOM_ISOLATE_MS + 300);
+  await wait(ZOOM_ISOLATE_MS);
+  if (tab !== 'explore') setTab('explore');
+  enterFocus(meshes, title);
+  if (keep && meshes.includes(keep)) select(keep, undefined, byId.get(keep.userData.zid) ?? [keep]);
+  setSheet('peek');
+}
+/** Put a rung on screen and make it the last. */
+async function goRung(i: number) {
+  const from = ladder[ladder.length - 1], r = ladder[i];
+  if (!r) return;
+  ladderBusy = true; closeDeeper();
+  try {
+    ladder = ladder.slice(0, i + 1);
+    const leaveScene = from?.kind === 'scene' && r.kind !== 'scene';
+    if (r.kind === 'body') {
+      const go = () => { microFrom = null; select(null); leaveFocus(); setSheet('peek'); };
+      if (leaveScene) await travel('out', go); else go();
+      ladder = []; endLadderLabels();
+    } else if (r.kind === 'scene') {
+      await travel('out', () => openMicro(r.scene!));
+    } else {
+      const go = () => { select(null); enterFocus(r.meshes!, r.title); setSheet('peek'); frameMeshes(r.meshes!, r.view ?? FRONT, 1.12, leaveScene ? 0 : 520); };
+      if (leaveScene) await travel('out', go); else go();
+    }
+  } finally { ladderBusy = false; renderLadder(); }
+}
+/** One rung down, from a structure tapped twice (or the one selected, for "Go deeper"). */
+async function zoomInto(hit: OrganMesh | null) {
+  if (tab !== 'explore' || focus?.quiz) return;
+  if (!ladder.length) ladder = screenRungs();
+  const top = ladder[ladder.length - 1];
+  const scene = microNow();
+  if (scene) {                                                       // in a scene: the finer scene of the part tapped
+    const d = deeperFrom(scene.key, hit?.userData.organ.name);
+    if (d.forPart) return goDeeper(d.forPart);
+    if (hit) select(hit, undefined, byId.get(hit.userData.zid) ?? [hit]);
+    if (d.to.length || d.beside.length) openDeeper(); else tell('Nothing finer is modelled here');
+    return;
+  }
+  if (!hit) return;
+  const o = hit.userData.organ;
+  ladderBusy = true; closeDeeper();
+  try {
+    if (top.kind === 'body') {                                       // on the body: the organ it belongs to
+      const g = organOf(o);
+      if (g) {
+        say(`opening ${g.title.toLowerCase()}…`);
+        const meshes = (await need(g.refs)).filter((m) => !otherSex(m.userData.organ, sex));
+        if (meshes.length > 1) { autoLabels(); await isolate(meshes, g.title, g.view, hit); ladder.push({ kind: 'organ', title: g.title, meshes, view: g.view }); return; }
+      }
+    }
+    const own = byId.get(hit.userData.zid) ?? [hit];
+    const many = !!focus && new Set([...focus.meshes].map((m) => m.userData.organ.name)).size > 1;
+    if (top.kind === 'body' || (top.kind === 'organ' && many)) {     // the part alone
+      const title = o.name + (o.side === 'l' ? ' (left)' : o.side === 'r' ? ' (right)' : '');
+      autoLabels(); await isolate(own, title, top.view, hit);
+      ladder.push({ kind: 'part', title, meshes: own, part: o, view: top.view });
+      return;
+    }
+  } finally { ladderBusy = false; renderLadder(); }
+  const steps = deeperSteps();                                      // a part already alone: down to its tissue
+  if (steps.to[0]) return goDeeper(steps.to[0]);
+}
+/** The ways down from the last rung: for a scene, by the part selected in it; for an organ or a part, by what it is made of. */
+function deeperSteps(): { to: Step[]; beside: Step[] } {
+  const top = ladder[ladder.length - 1];
+  if (!top || top.kind === 'body') return { to: [], beside: [] };
+  if (top.kind === 'scene') return deeperFrom(top.scene!, selected && microOf(selected)?.key === top.scene ? selected.userData.organ.name : undefined);
+  const part = selected && focus?.meshes.has(selected) ? selected.userData.organ : top.part;
+  const row = part ? entryFor(part) : entryFor(top.meshes?.[0]?.userData.organ ?? null, top.title);
+  return { to: row.to, beside: row.beside ?? [] };
+}
+async function goDeeper(step: Step) {
+  closeDeeper();
+  const s = MICRO.find((x) => x.key === step.to);
+  if (!s) return;
+  if (!ladder.length) ladder = screenRungs();
+  ladderBusy = true;
+  try {
+    autoLabels();
+    await travel('in', () => openMicro(s.key));
+    if (microNow() === s) ladder.push({ kind: 'scene', title: s.title, scene: s.key, view: s.view as View });
+  } finally { ladderBusy = false; renderLadder(); }
+}
+function closeDeeper() { $('deeper-list').hidden = true; $('deeper').setAttribute('aria-expanded', 'false'); }
+function openDeeper() {
+  const { to, beside } = deeperSteps(), list = $('deeper-list');
+  if (!to.length && !beside.length) return;
+  const row = (st: Step, i: number, kind: string) => { const s = MICRO.find((x) => x.key === st.to)!, sc = sceneScale(s.key); return `<button data-i="${i}" data-kind="${kind}"><b>${esc(shortTitle(s.title))}</b><small>${esc(st.why)}${sc ? ` · ${esc(sc.says)}` : ''}</small></button>`; };
+  list.innerHTML = (to.length ? `<span class="eyebrow">Closer</span>${to.map((st, i) => row(st, i, 'to')).join('')}` : '') + (beside.length ? `<span class="eyebrow">At about this scale</span>${beside.map((st, i) => row(st, i, 'beside')).join('')}` : '');
+  for (const b of list.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => goDeeper((b.dataset.kind === 'to' ? to : beside)[+b.dataset.i!]);
+  if (phone.matches && sheetState === 'open') setSheet('peek');   // (on a phone the expanded card would cover the list)
+  list.hidden = false; $('deeper').setAttribute('aria-expanded', 'true');
+}
+$('deeper').onclick = () => {
+  if (!$('deeper-list').hidden) { closeDeeper(); return; }
+  const { to, beside } = deeperSteps();
+  if (to.length === 1 && !beside.length) goDeeper(to[0]); else openDeeper();
+};
+/** The rungs at the top, each a step back, and under them the scale and the way down. */
+function renderLadder() {
+  const show = ladder.length > 1;
+  ladderEl.hidden = !show; document.body.classList.toggle('laddered', show);
+  if (!show) { closeDeeper(); layout(); return; }
+  const crumbs = $('ladder-crumbs');
+  crumbs.innerHTML = ladder.map((r, i) => `${i ? '<i>›</i>' : ''}<button data-i="${i}" title="${esc(r.title)}" ${i === ladder.length - 1 ? 'aria-current="page"' : ''}>${esc(r.kind === 'scene' ? shortTitle(r.title) : r.title)}</button>`).join('');
+  for (const b of crumbs.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => { if (+b.dataset.i! < ladder.length - 1) goRung(+b.dataset.i!); };
+  crumbs.scrollLeft = crumbs.scrollWidth;
+  const { to, beside } = deeperSteps();
+  const btn = $<HTMLButtonElement>('deeper');
+  btn.hidden = !to.length && !beside.length;
+  btn.textContent = to.length ? 'Go deeper ›' : 'Related ›';
+  scaleKey = ''; updateScale(); layout();
+}
+let scaleKey = '';
+/** The scale bar: the real length that a stretch of the screen spans at the point the view turns about. */
+function updateScale() {
+  if (ladderEl.hidden) return;
+  const top = ladder[ladder.length - 1], sc = top?.kind === 'scene' ? sceneScale(top.scene!) : null;
+  const perPx = 2 * camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / Math.max(1, canvas.clientHeight);
+  const bar = scaleBar(sc ? perPx / sc.perMetre : perPx, phone.matches ? 72 : 96);
+  const says = (sc ? `drawn ${sc.says}` : 'the atlas, life size') + (top?.kind === 'scene' && !deeperFrom(top.scene!).to.length ? ' · finest level' : '');
+  const key = `${bar.label}|${bar.px.toFixed(0)}|${says}`;
+  if (key === scaleKey) return;
+  scaleKey = key;
+  $('scalebar').style.setProperty('--bar', `${bar.px.toFixed(1)}px`);
+  $('scale-len').textContent = bar.label; $('scale-says').textContent = says;
+}
 
 // ---------------------------------------------------------------- selection
 /** For a muscle with known attachments: how far apart its origin and insertion are, at rest and in the current pose. */
@@ -1188,6 +1427,7 @@ function renderSelection() {
   } else sel.innerHTML = browsing ? '' : '<p class="hint">Tap a structure on the model to name it, or search for one.</p>';
   syncSystems();
   renderAction();
+  syncLadder();
   // the card comes when there is something on it, and goes when there is not
   if (tab === 'explore' && sheetState === 'shut' && selected) setSheet('peek');
   else if (sheetState === 'peek' && cardEmpty()) setSheet('shut');
@@ -1200,7 +1440,7 @@ function updateCallout() {
   callout.style.opacity = p.z < 1 ? '1' : '0';
 }
 // ---------------------------------------------------------------- labels: a targeted set, pinned to the model
-interface Lab { name: string; meshes: OrganMesh[]; own: Set<THREE.Object3D>; /** points on it, the best first */ cands: THREE.Vector3[]; anchor: THREE.Vector3; /** the same points, and the anchor, as the first mesh carries them: so that a label follows a part that moves */ local: THREE.Vector3[]; al: THREE.Vector3; aw: THREE.Vector3; /** what it names is not there at this moment of a motion */ gone: boolean; /** nothing of it is in sight: it lies behind what is drawn */ hid: boolean; el: HTMLButtonElement; line: SVGPathElement; dot: SVGCircleElement; w: number; h: number }
+interface Lab { name: string; meshes: OrganMesh[]; own: Set<THREE.Object3D>; /** points on it, the best first */ cands: THREE.Vector3[]; anchor: THREE.Vector3; /** the same points, and the anchor, as the first mesh carries them: so that a label follows a part that moves */ local: THREE.Vector3[]; al: THREE.Vector3; aw: THREE.Vector3; /** what it names is not there at this moment of a motion */ gone: boolean; /** nothing of it is in sight: it lies behind what is drawn */ hid: boolean; el: HTMLButtonElement; line: SVGPathElement; dot: SVGCircleElement; w: number; h: number; /** where it was put last (kept if it still fits) */ slot?: string }
 const labelLayer = $('labels'), labelLines = document.getElementById('label-lines')!, labelsBtn = $<HTMLButtonElement>('labels-btn');
 let labelsOn = false, labelsDirty = true, labs: Lab[] = [];
 try { labelsOn = localStorage.getItem('anatomy.labels') === '1'; } catch { /* a sandboxed frame may refuse storage: the switch still works */ }
@@ -1280,7 +1520,7 @@ const labelRay = new THREE.Raycaster();
  *  For each label: the first of its points that is in the picture and that the eye can see becomes its anchor (the one
  *  it has is asked first, so a label stays put while it can). Failing that, a point of the structure found by looking
  *  through the screen itself, on a grid: moved in close, the piece of it in view is the one named. If nothing of it
- *  can be seen but a point of it is in the picture, it lies behind what is drawn (a dashed line). */
+ *  can be seen but a point of it is in the picture, it lies behind what is drawn, and is not named until it comes into sight. */
 function sightLabels(inView: (p: THREE.Vector3) => boolean, x0: number, x1: number, y0: number, y1: number, w: number, h: number) {
   if (section.on) { for (const lab of labs) { lab.hid = false; lab.anchor = lab.cands[0]; } return; }   // with the body cut open, what is in sight is not asked
   const solid = tappable(), eye = camera.getWorldPosition(new THREE.Vector3()), dir = new THREE.Vector3();
@@ -1339,8 +1579,8 @@ function followLabels() {
 }
 const _lp = new THREE.Vector3(), _seenP = new THREE.Vector3(), _seenQ = new THREE.Quaternion();
 let sighted = 0, sightDue = 0;
-/** Each frame: the labels of what is in view go to the two edges of the free part of the screen, nearest side first,
- *  spread so that none covers another, each with a line to its structure. */
+/** Each frame: the labels of what is in view and in sight are set beside their structures, none covering another, each
+ *  with a line to its structure (see the placement below). */
 function updateLabels() {
   const want = labelsOn && tab !== 'quiz' && !focus?.quiz;
   if (labelLayer.hidden === want) labelLayer.hidden = !want;
@@ -1362,39 +1602,66 @@ function updateLabels() {
     if (motion.scene) followLabels();
     for (const lab of labs) { lab.el.classList.toggle('hid', lab.hid); lab.line.classList.toggle('hid', lab.hid); lab.dot.classList.toggle('hid', lab.hid); }
   } else if (moved && !sightDue) sightDue = window.setTimeout(() => { sightDue = 0; invalidate(); }, 160);
-  const on: { lab: Lab; x: number; y: number; right: boolean; top: number }[] = [];
-  for (const lab of labs) {
+  // Which labels are shown: those whose structure is in the free part of the picture and in sight (one that lies behind
+  // what is drawn is left out: its label would seem to name the thing in front; with the body cut open all are in
+  // sight), the selected one first, then in the order of labelTargets (what the exam asks for, then the larger parts).
+  const on: { lab: Lab; x: number; y: number }[] = [];
+  const order = selected ? [...labs.filter((l) => l.meshes.includes(selected!)), ...labs.filter((l) => !l.meshes.includes(selected!))] : labs;
+  const named = !phone.matches && !callout.hidden ? selected : null;   // (on a wide screen the selected part already has its callout)
+  for (const lab of order) {
     const q = place(lab.anchor);
-    const ok = on.length < max && q.ok && q.x > x0 && q.x < x1 && q.y > y0 && q.y < y1 && !lab.meshes[0].userData.away && !lab.gone;
-    const show = ok ? '' : 'none';
-    if (lab.el.style.display !== show) { lab.el.style.display = show; lab.line.style.display = show; lab.dot.style.display = show; }
-    if (ok) on.push({ lab, x: q.x, y: q.y, right: false, top: q.y });
+    if (on.length < max && q.ok && q.x > x0 && q.x < x1 && q.y > y0 && q.y < y1 && !lab.meshes[0].userData.away && !lab.gone && !lab.hid && !(named && lab.meshes.includes(named))) on.push({ lab, x: q.x, y: q.y });
   }
-  // the half of them further right go to the right edge: the two columns stay even, and few lines cross
-  const byX = [...on].sort((a, b) => a.x - b.x);
-  byX.forEach((o, i) => { o.right = i >= Math.ceil(byX.length / 2); });
-  for (const right of [false, true]) {
-    const col = on.filter((o) => o.right === right).sort((a, b) => a.y - b.y);
-    // spread about where their structures are, wider than the structures themselves: the labels stand clear of what they name
-    const pitch = Math.min((y1 - y0) / Math.max(1, col.length), 52), mid = col.reduce((a, o) => a + o.y, 0) / Math.max(1, col.length);
-    let prev = y0;
-    col.forEach((o, i) => { o.top = Math.max(mid + (i - (col.length - 1) / 2) * pitch - o.lab.h / 2, prev); prev = o.top + o.lab.h + gap; });
-    let lim = y1;
-    for (let i = col.length - 1; i >= 0; i--) { const o = col[i]; if (o.top + o.lab.h > lim) o.top = lim - o.lab.h; lim = o.top - gap; }
-    for (const o of col) {
-      const left = right ? x1 - o.lab.w : x0, ex = right ? left : left + o.lab.w, ey = o.top + o.lab.h / 2;
-      o.lab.el.style.transform = `translate(${left.toFixed(1)}px,${o.top.toFixed(1)}px)`;
-      o.lab.el.classList.toggle('on', !!selected && o.lab.meshes.includes(selected));
-      o.lab.line.setAttribute('d', `M${ex.toFixed(1)} ${ey.toFixed(1)}L${o.x.toFixed(1)} ${o.y.toFixed(1)}`);
-      o.lab.dot.setAttribute('cx', o.x.toFixed(1)); o.lab.dot.setAttribute('cy', o.y.toFixed(1));
+  // Each is set beside its own point, on the side away from the middle of the picture (so that the lines run outwards and
+  // seldom cross), as close as it can be without covering a label already placed, another label's point, or the edge of
+  // the free area; failing that at the edge of the picture; failing that it is left out (a lower one gives way to a higher
+  // one). The place it had last time is preferred, so that labels do not jump about as the view turns.
+  const placed: { l: number; t: number; r: number; b: number }[] = [], lines: [number, number, number, number][] = [];
+  const cx = (x0 + x1) / 2, DY = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5], GX = [14, 40, 76];
+  const hits = (a: { l: number; t: number; r: number; b: number }) => placed.some((b) => a.l < b.r + 3 && a.r > b.l - 3 && a.t < b.b + 2 && a.b > b.t - 2);
+  const cross = (ax: number, ay: number, bx: number, by: number) => lines.reduce((n, [cx1, cy1, dx, dy]) => {
+    const d = (bx - ax) * (dy - cy1) - (by - ay) * (dx - cx1); if (Math.abs(d) < 1e-6) return n;
+    const u = ((cx1 - ax) * (dy - cy1) - (cy1 - ay) * (dx - cx1)) / d, v = ((cx1 - ax) * (by - ay) - (cy1 - ay) * (bx - ax)) / d;
+    return n + (u > 0.02 && u < 0.98 && v > 0.02 && v < 0.98 ? 1 : 0);
+  }, 0);
+  const shown = new Set<Lab>();
+  for (const o of on) {
+    const { w: lw, h: lh } = o.lab, out = o.x < cx ? -1 : 1;
+    let best: { l: number; t: number; key: string; ex: number; ey: number } | null = null, bestScore = Infinity;
+    const tryAt = (l: number, t: number, key: string, cost: number) => {
+      if (l < x0 || l + lw > x1 || t < y0 || t + lh > y1) return;
+      const rect = { l, t, r: l + lw, b: t + lh };
+      if (hits(rect)) return;
+      const ex = o.x < l ? l : o.x > l + lw ? l + lw : o.x, ey = t + lh / 2;
+      let score = cost + 30 * cross(o.x, o.y, ex, ey);
+      for (const p of on) if (p !== o && p.x > l - 4 && p.x < l + lw + 4 && p.y > t - 4 && p.y < t + lh + 4) score += 45;   // (it would cover the point another names)
+      if (o.lab.slot === key) score -= 24;
+      if (score < bestScore) { bestScore = score; best = { l, t, key, ex, ey }; }
+    };
+    for (const side of [out, -out]) for (const k of DY) {
+      const t = o.y + k * (lh + 4) - lh / 2, away = Math.abs(k) * 9 + (side === out ? 0 : 55);
+      GX.forEach((g, gi) => tryAt(side > 0 ? o.x + g : o.x - g - lw, t, `${side}:${k}:${gi}`, away + g * 0.5));
+      tryAt(side > 0 ? x1 - lw : x0, t, `${side}:${k}:e`, away + 60 + Math.abs((side > 0 ? x1 - lw : x0 + lw) - o.x) * 0.12);   // (at the edge of the picture)
     }
+    if (!best) continue;
+    const b = best as { l: number; t: number; key: string; ex: number; ey: number };
+    o.lab.slot = b.key;
+    placed.push({ l: b.l, t: b.t, r: b.l + lw, b: b.t + lh }); lines.push([o.x, o.y, b.ex, b.ey]); shown.add(o.lab);
+    o.lab.el.style.transform = `translate(${b.l.toFixed(1)}px,${b.t.toFixed(1)}px)`;
+    o.lab.el.classList.toggle('on', !!selected && o.lab.meshes.includes(selected));
+    o.lab.line.setAttribute('d', `M${b.ex.toFixed(1)} ${b.ey.toFixed(1)}L${o.x.toFixed(1)} ${o.y.toFixed(1)}`);
+    o.lab.dot.setAttribute('cx', o.x.toFixed(1)); o.lab.dot.setAttribute('cy', o.y.toFixed(1));
+  }
+  for (const lab of labs) {
+    const show = shown.has(lab) ? '' : 'none';
+    if (lab.el.style.display !== show) { lab.el.style.display = show; lab.line.style.display = show; lab.dot.style.display = show; }
   }
 }
 function setLabels(on: boolean) {
-  labelsOn = on; labelsDirty = true;
+  labelsOn = on; labelsDirty = true; labelsAuto = false;
   labelsBtn.setAttribute('aria-pressed', String(on)); $<HTMLInputElement>('labels-chk').checked = on;
   try { localStorage.setItem('anatomy.labels', on ? '1' : '0'); } catch { /* as above */ }
-  if (on) tell(labelTargets().length ? 'Labels on. A dashed line: that part lies behind what you see' : 'Labels name the parts of a system, an organ or a microscope scene: open one');
+  if (on) tell(labelTargets().length ? 'Labels on. A part hidden behind others is not named until it comes into sight' : 'Labels name the parts of a system, an organ or a microscope scene: open one');
   renderSelection(); invalidate();
 }
 labelsBtn.onclick = () => setLabels(!labelsOn);
@@ -1676,6 +1943,7 @@ renderer.setAnimationLoop((t: number) => {
   composer.render(); view.drawn++;
   updateCallout();
   updateLabels();
+  updateScale();
   // Two frames in a row drawn for a change give a real frame time, however long it is (a slow device may need
   // a second per frame: that is the case this exists for). A heartbeat frame says nothing about speed.
   if (active && lastActive && prMax > 1) {
@@ -1694,6 +1962,8 @@ renderer.setAnimationLoop((t: number) => {
   // the study tool
   setSex, get sex() { return sex; }, need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, openMicro, setLabels, get labels() { return labs; }, ui: { openSearch, closeSearch, browse, closeCard, toggleFloat, closeFloats, zoomBy, resetView, get card() { return sheetState; } }, get idle() { return !loading.size && !flight; },
   // motion: drive the player from a test or the console
+  // the zoom ladder
+  zoom: { into: (m: OrganMesh | null) => zoomInto(m), deeper: (i = 0) => { const st = deeperSteps(); const step = st.to[i] ?? st.beside[i - st.to.length]; return step ? goDeeper(step) : Promise.resolve(); }, steps: () => deeperSteps(), rung: (i: number) => goRung(i), open: openDeeper, get ladder() { return ladder.map((r) => ({ kind: r.kind, title: r.title, scene: r.scene })); }, byName: (n: string) => meshesOf(byName.get(n) ?? []) },
   motion: { set: (t: number) => motion.set(t), play: () => motion.play(), pause: () => motion.pause(), step: (i: number) => motion.step(i), state: () => motion.state(), engine: motion,
     // a motion of the body: its states by name, and choosing one
     states: () => (bodyNow ? bodyNow.states.filter((x) => !x.hidden).map((x) => x.name) : []), setState: (i: number) => setBodyState(i), body: () => bodyNow,
