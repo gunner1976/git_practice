@@ -69,10 +69,10 @@ export const SKIN_DETAIL_TILE_M = 0.02, SKIN_DETAIL_SLOPE_MAX = 1.5;
 export const SKIN_DETAIL_FADE_M_DRAWN = [0.00015, 0.0006] as const;
 /** The same map laid three times larger, faintly, for arm's length, where the true furrows are too fine for a pixel:
  *  it stands for the larger pores and fine wrinkles that a face or the back of a hand shows at that distance (drawn:
- *  not a measurement; its size is within the range of enlarged facial pores, 0.2 to 0.5 mm, Flament et al. 2015) */
+ *  not a measurement; its size is within the range of visible facial pores, 0.25 to 0.5 mm, Flament et al. 2015) */
 export const SKIN_COARSE_DRAWN = { scale: 3, amount: 1.3, /** in from the first to the second (m a pixel), out from the third to the fourth */ fade: [0.00008, 0.00025, 0.0006, 0.0013] as const };
-/** how far light is drawn to wrap past the terminator, red, green, blue (drawn: red scatters farthest in skin, about
- *  2 to 3 times blue's mean free path, Jensen et al. 2001 / d'Eon & Luebke 2007; the values themselves are chosen on screen) */
+/** how far light is drawn to wrap past the terminator, red, green, blue (drawn: red scatters farthest in skin: its transport mean free path about twice blue's, and its diffusion distance about
+ *  five times (skin1 of Jensen et al. 2001; d'Eon & Luebke 2007); the values themselves are chosen on screen) */
 export const SKIN_WRAP_DRAWN = [0.5, 0.22, 0.13] as const;
 /** how much of each colour is lit with the normal before the fine relief (red: almost all, blue: little), drawn */
 export const SKIN_SMOOTH_NORMAL_DRAWN = [0.92, 0.6, 0.3] as const;
@@ -81,8 +81,8 @@ export const SKIN_SHADOW_POWER_DRAWN = [0.5, 0.8, 0.95] as const;
 /** light let through thin parts from behind, as a share of the light, and its colour (blood-red), drawn */
 export const SKIN_TRANSLUCENCY_DRAWN = 0.45;
 export const SKIN_TRANSMIT_COLOUR_DRAWN = [1.0, 0.32, 0.18] as const;
-/** roughness of dry skin and of the oiliest (T-zone), drawn within the range measured for skin's two specular lobes
- *  (about 0.3 to 0.6 in this parameterisation; Donner & Jensen / Weyrich et al. 2006 "Analysis of human faces") */
+/** roughness of dry skin and of the oiliest (T-zone), drawn near the values fitted to faces
+ *  (Weyrich et al. 2006 "Analysis of human faces": Beckmann m about 0.24 to 0.32 by face region, lowest on the nose; about 0.49 to 0.57 as three.js roughness, the square root of m) */
 export const SKIN_ROUGHNESS_DRY_DRAWN = 0.62, SKIN_ROUGHNESS_OILY_DRAWN = 0.47;
 /** how much darker the bottom of the deepest furrow or pore is (a share of its colour), drawn */
 export const SKIN_CAVITY_DARKEN_DRAWN = 0.22;

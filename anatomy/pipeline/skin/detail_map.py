@@ -34,7 +34,7 @@ PX_MM = TILE_MM / N                       # 0.039 mm a pixel
 
 # Primary lines: on most body skin the surface is cut by furrows running mostly in two or three directions that cross
 # into triangles and rhombs about 0.5 to 2 mm across, a few tens of micrometres deep (skin microrelief by
-# profilometry and fringe projection: Lagarde, Rouvrais & Black 2005, Skin Res Technol 11:47; Piérard et al. 2004).
+# profilometry and fringe projection: Lagarde, Rouvrais & Black 2005, Skin Res Technol 11:110; Piérard et al. 2004, J Cosmet Dermatol 2:21).
 # Drawn as the borders of irregular cells, each border as deep as it runs close to one of the main directions, and
 # deeper or shallower at random, so that some furrows run on across several cells and others fade out.
 PRIMARY_SPACING_MM = 0.75                 # mean distance between cell centres
@@ -47,10 +47,10 @@ DIRECTION_SHARPNESS_DRAWN = 6.0           # how strongly a border off those dire
 SECONDARY_SPACING_MM = 0.4
 SECONDARY_DEPTH_UM = 10.0
 SECONDARY_HALF_WIDTH_MM_DRAWN = 0.02
-# Pores: openings 0.05 to 0.1 mm across on body skin, wider on the nose and cheeks (up to about 0.25 mm)
-# (Flament et al. 2015, Clin Cosmet Investig Dermatol 8:85, facial pore sizes); here 0.08 to 0.17 mm across.
+# Pores: follicle openings 0.04 to 0.08 mm across (sweat-duct openings far smaller); the pores visible on the face are
+# 0.25 to 0.5 mm (Flament et al. 2015, Clin Cosmet Investig Dermatol 8:85, cheek pores); here 0.08 to 0.17 mm across (drawn between the two).
 PORE_RADIUS_MM = (0.04, 0.085)
-PORE_SPACING_MM_DRAWN = 0.85              # (a density of about 140 a square centimetre, within the facial range)
+PORE_SPACING_MM_DRAWN = 0.85              # (a density of about 140 a square centimetre: drawn; Flament et al. 2015 count 10 to 90 visible (>0.25 mm) pores a square centimetre on the cheek, finer openings are not counted there)
 PORE_DEPTH_UM_DRAWN = 75.0
 # The rest, by eye
 UNDULATION_WAVELENGTH_MM_DRAWN = (2.0, 6.0)
