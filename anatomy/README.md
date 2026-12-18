@@ -1434,6 +1434,31 @@ What the female body is not:
 Eyebrows and eyelashes are blended at their soft edges, not cut out. The head keeps MakeHuman's own face, moved almost
 as one piece; only the nose is fitted to the atlas, over its cartilages.
 
+**The perineum** (`perineum.py`). MakeHuman's body is smooth and closed between the legs, and no open model of the
+vulva or the anus was found to put on it, so they are modelled on this body (in-house, CC0), from real-body data:
+- The skin around the perineum is divided finer (each quad into 5 x 5, about 4 mm), its
+  photograph divided with it, so the texture runs on without a seam; the coarse quads beside it take the new points.
+- Female: the floor of her perineum is lifted (up to 3 cm) to where the Visible Human Female's own skin is, measured
+  under her own scanned rectum and vagina. MakeHuman's female was lower there, which had left the rectum 7 cm above
+  the skin. The anus is cut below the scanned rectum, its margin puckered, and an anal canal (in-house, 40 mm, the
+  published length in women; Nivatvongs et al. 1981) joins it to the rectum. The pudendal cleft runs 80 mm between the labia majora (the
+  measured mean, Lloyd et al. 2005), drawn parted (20 mm) as in an atlas figure, down to the floor of the vestibule:
+  mucosa, with the vaginal orifice (joined to the scanned vagina) and the external urethral orifice (joined to the
+  in-house urethra) in it. The in-house labia minora and the glans of the clitoris (Reproductive layer) stand in the
+  cleft; the Skin view shows them with the skin on the female body. Mons pubis, labium majus, prepuce of the
+  clitoris, vestibule and the two orifices are named, tappable parts, in the Skin view, the "Vulva and perineum,
+  from outside" organ view and the quiz "External genitalia and perineum (female)".
+- Male: the anus is cut under the centre of the atlas's external anal sphincter, and an anal canal (in-house, 44
+  mm, the published length in men) runs up through the sphincter and ends closed where the rectum would begin (the
+  atlas has no rectum). It is in a file of its own (`perineum.glb`).
+- What is drawn, not measured: how far the labia are parted, the width of the vestibule, the openings' sizes (the
+  orifices and the anus are drawn a little open; in life they are closed), the folds round the anus.
+- Measured against real bodies: anal canal 41 mm on the female (40 mm published), cleft 81 mm (labia majora 80 mm,
+  range 70 to 120, Lloyd et al. 2005), clitoris to urethral opening 24 mm (28.5 mm, range 16 to 45), posterior
+  commissure to anus 37 mm (31 mm, range 15 to 55). The last is set by the scanned vagina and rectum.
+- No inner wall under the finer grid (as at the lips and eyelids): a section through the perineum shows the skin
+  as a sheet.
+
 Known faults of the new skin:
 - With the skin and the skeleton both shown, the tip of the nasal cartilages shows at the nose: the two noses are
   not the same shape.

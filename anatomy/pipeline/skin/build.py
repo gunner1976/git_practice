@@ -207,6 +207,33 @@ for _ in range(4):
     push2 = np.maximum(push2, 0.85 * total / np.maximum(count, 1))
 fitted_f = fitted_f + push2[:, None] * nS
 print('  skin over the real pelvis: %d vertices moved out, by up to %.0f mm' % ((push2 > 0.001).sum(), push2.max() * 1000))
+# skin as thick as the atlas's, except where the form itself is thinner than that (eyelids, lips, nostrils, ears):
+# there the inner wall would come out through the other side
+hops = np.where(features | touched('nose/*.target'), 0, 99)
+for k in range(1, 18):                               # rings of neighbours out from those features
+    near = np.zeros(len(hops), bool); near[edges[hops[edges[:, 1]] == k - 1, 0]] = True; near[edges[hops[edges[:, 0]] == k - 1, 1]] = True
+    hops[near & (hops == 99)] = k
+# No inner wall on or next to them (an inner wall beside a fold comes out through the fold); it reaches its full
+# depth a few rings farther out.
+thick = np.where(hops <= 8, 0.0003, THICK * np.clip((hops - 8) / 8, 0.15, 1))
+
+# ---- the perineum (perineum.py): the anus on both bodies, the vulva on the female, on a finer grid of the skin
+import perineum as PR
+_, _, f_ = trimesh.proximity.closest_point(target, np.array([fitted_m[[c[0] for c in p]].mean(0) for p in polys]))   # regions are those of the male fit: the same patch on both
+region0 = [part_zid[i] for i in face_part[f_]]
+urethra = next(e[6] for e in entries if e[0] == 'female-urethra')
+topo_f, anal_f, per_f = PR.female(polys, fitted_f, mh.vt, region0, thick, vh, FP.LM, urethra)
+entries.append(('anal-canal-f', 'Anal canal', None, 'digestive', 'mucosa', ['Large intestine.g', 'Digestive canal.g', 'Digestive system.g'], anal_f, PR.CANAL_F))
+sph = [man_before[z]['bbox'] for z in ('external-anal-sphincter-l', 'external-anal-sphincter-r')]
+lo_ = np.min([[b_['min'][0], b_['min'][2], -b_['max'][1]] for b_ in sph], 0); hi_ = np.max([[b_['max'][0], b_['max'][2], -b_['min'][1]] for b_ in sph], 0)
+topo_m, anal_m = PR.male(polys, fitted_m, mh.vt, region0, thick, (lo_, hi_))
+w_p = Writer(); v_, f_ = anal_m
+w_p.node('anal-canal', [(w_p.material('tissue_mucosa'), v_, vertex_normals(v_, f_), None, f_)]); w_p.save(os.path.join(S, 'perineum.glb'))
+a_, c_ = src(v_.min(0)), src(v_.max(0))
+perineum_organs = {'anal-canal': {'id': 'anal-canal', 'name': 'Anal canal', 'source_name': 'Anal canal (in-house)', 'side': None, 'role': 'organ', 'system': 'digestive', 'parents': ['Large intestine.g', 'Digestive canal.g', 'Digestive system.g'],
+                                  'tissue': 'mucosa', 'source_material': 'inhouse', 'optional': False, 'tris_source': int(len(f_)), 'tris': int(len(f_)), 'description': PR.CANAL_M, 'sex': 'm', 'file': 'perineum.glb',
+                                  'bbox': {'min': [round(min(a_[k], c_[k]), 4) for k in range(3)], 'max': [round(max(a_[k], c_[k]), 4) for k in range(3)]}}}
+json.dump(perineum_organs, open(os.path.join(S, 'perineum_organs.json'), 'w'))
 w_f = Writer(); female_organs = {}
 for zid, name, side, system, tissue, parents, (v_, f_), text in entries:
     v_, f_ = np.asarray(v_, float), np.asarray(f_)
@@ -223,16 +250,6 @@ q = np.round(grid / 5e-5).astype(np.int16)              # twentieths of a millim
 open(os.path.join(S, 'female.warp.bin'), 'wb').write(q.transpose(2, 1, 0, 3).tobytes())   # x fastest, then y, then z
 json.dump({'origin': lo.tolist(), 'step': step, 'dims': list(grid.shape[:3]), 'unit': 5e-5}, open(os.path.join(S, 'female.warp.json'), 'w'))
 
-
-# skin as thick as the atlas's, except where the form itself is thinner than that (eyelids, lips, nostrils, ears):
-# there the inner wall would come out through the other side
-hops = np.where(features | touched('nose/*.target'), 0, 99)
-for k in range(1, 18):                               # rings of neighbours out from those features
-    near = np.zeros(len(hops), bool); near[edges[hops[edges[:, 1]] == k - 1, 0]] = True; near[edges[hops[edges[:, 0]] == k - 1, 1]] = True
-    hops[near & (hops == 99)] = k
-# No inner wall on or next to them (an inner wall beside a fold comes out through the fold); it reaches its full
-# depth a few rings farther out.
-thick = np.where(hops <= 8, 0.0003, THICK * np.clip((hops - 8) / 8, 0.15, 1))
 
 from proxy import load_obj, fit as fit_proxy
 ASSETS = os.path.join(S, 'assets')
@@ -273,12 +290,10 @@ def extras(w, v, sex):
 by_eye = touched('eyes/*.target')                       # (the lining of the eye sockets stays one-sided: seen from both sides it shows through the eyeball it cups)
 
 
-def assemble(v, sex, path):
+def assemble(topo, sex, path):
     """cut the fitted surface into the atlas's regions, give each patch its inner wall and rim, write the file"""
-    n = vertex_normals(v, tris)
-    cen = np.array([v[[c[0] for c in p]].mean(0) for p in polys])
-    _, _, f = trimesh.proximity.closest_point(target, np.array([fitted_m[[c[0] for c in p]].mean(0) for p in polys]))   # regions are those of the male fit: the same patch on both
-    region = [part_zid[i] for i in face_part[f]]
+    v, polys, vt, thick, region = topo.V, topo.polys, topo.VT, topo.thick, topo.region
+    n = vertex_normals(v, topo.tris())
     w = Writer()
     tex = w.image(os.path.join(S, f'skin_{sex}.jpg'), f'skin_{sex}')
     m_out, m_in = w.material('tissue_skin', tex), w.material('tissue_skin_in')
@@ -286,12 +301,13 @@ def assemble(v, sex, path):
     for pi, p in enumerate(polys):
         for k in range(len(p)): edge_owner.setdefault(tuple(sorted((p[k][0], p[(k + 1) % len(p)][0]))), []).append(pi)
     organs = {}
-    for zid in sorted(set(region)):
+    m_muc = w.material('tissue_mucosa')
+    for zid in sorted(set(region) | set(topo.extra)):
         mine = [pi for pi, r in enumerate(region) if r == zid]
         key, ov, on, ouv, of, oth = {}, [], [], [], [], []
         def corner(c):
             k = (c[0], c[1])
-            if k not in key: key[k] = len(ov); ov.append(v[c[0]]); on.append(n[c[0]]); ouv.append([mh.vt[c[1]][0], 1 - mh.vt[c[1]][1]]); oth.append(thick[c[0]])
+            if k not in key: key[k] = len(ov); ov.append(v[c[0]]); on.append(n[c[0]]); ouv.append([vt[c[1]][0], 1 - vt[c[1]][1]]); oth.append(thick[c[0]])
             return key[k]
         rim_v, rim_n, rim_f = [], [], []
         for pi in mine:
@@ -304,14 +320,14 @@ def assemble(v, sex, path):
                 pa, pb = v[a], v[b]; qa, qb = pa - n[a] * thick[a], pb - n[b] * thick[b]
                 fn = np.cross(qa - pa, pb - pa); fn /= max(np.linalg.norm(fn), 1e-12)
                 i0 = len(rim_v); rim_v += [pa, qa, pb, qb]; rim_n += [fn] * 4; rim_f += [[i0, i0 + 1, i0 + 2], [i0 + 2, i0 + 1, i0 + 3]]
-        ov, on, ouv, of = np.array(ov), np.array(on), np.array(ouv), np.array(of)
+        ov, on, ouv, of = np.array(ov).reshape(-1, 3), np.array(on).reshape(-1, 3), np.array(ouv).reshape(-1, 2), np.array(of, int).reshape(-1, 3)
         # (no inner wall behind the eyelids, lips, nostrils and ears: folded as they are, it would show through the fold)
-        walled = of[(np.array(oth)[of] > 0.001).all(1)]
+        walled = of[(np.array(oth)[of] > 0.001).all(1)] if len(of) else of
         iv, inn, inf = ov - on * np.array(oth)[:, None], -on, walled[:, ::-1]
         if rim_v:
             inf = np.concatenate([inf, np.array(rim_f) + len(iv)]); iv = np.concatenate([iv, np.array(rim_v)]); inn = np.concatenate([inn, np.array(rim_n)])
         prims = [(m_out, ov, on, ouv, of), (m_in, iv, inn, None, inf)]
-        if sex == 'male' and name_of(zid) == 'Urogenital region':
+        if sex == 'male' and zid in manifest['organs'] and name_of(zid) == 'Urogenital region':
             # the atlas's own skin over the external genitalia, which MakeHuman's body does not model: it takes its
             # colour from one point of the photograph, low on the abdomen
             tone = ouv[np.argmax(ov[:, 1])] if len(ouv) else np.array([0.3, 0.5])
@@ -319,6 +335,11 @@ def assemble(v, sex, path):
                 if q['zid'] != zid: continue
                 qn = q['n'] / np.maximum(np.linalg.norm(q['n'], axis=1, keepdims=True), 1e-12)
                 prims.append((m_out, q['v'], qn, np.tile(tone, (len(q['v']), 1)), q['f']) if q['material'] == 'tissue_skin' else (m_in, q['v'], qn, None, q['f']))
+        if topo.extra.get(zid):                           # the mucosa of an opening, or of the vestibule (perineum.py): one primitive
+            f_ = np.concatenate([np.asarray(x).reshape(-1, 3) for x in topo.extra[zid]])
+            used = np.unique(f_); remap = -np.ones(len(v), int); remap[used] = np.arange(len(used))
+            mv = v[used]; prims.append((m_muc, mv, vertex_normals(mv, remap[f_]), None, remap[f_]))
+        prims = [p_ for p_ in prims if len(p_[4])]
         w.node(zid, prims)
         allv = np.concatenate([p[1] for p in prims])
         organs[zid] = {'min': allv.min(0).tolist(), 'max': allv.max(0).tolist(), 'tris': int(sum(len(p[4]) for p in prims))}
@@ -332,8 +353,8 @@ from PIL import Image
 for sex in ('male', 'female'):
     src = os.path.join(S, 'assets', 'skins', f'young_lightskinned_{sex}_diffuse.png')
     Image.open(src).convert('RGB').save(os.path.join(S, f'skin_{sex}.jpg'), quality=90)
-organs_m = assemble(fitted_m, 'male', os.path.join(S, 'integumentary.glb'))
-organs_f = assemble(fitted_f, 'female', os.path.join(S, 'integumentary.f.glb'))
+organs_m = assemble(topo_m, 'male', os.path.join(S, 'integumentary.glb'))
+organs_f = assemble(topo_f, 'female', os.path.join(S, 'integumentary.f.glb'))
 lost = sorted({name_of(p['zid']) for p in outer} - {name_of(z) for z in organs_m if z in manifest['organs']})
 print('atlas regions too small to get a patch of their own:', len(lost), lost)
 # entries for the manifest: the hair keeps the atlas's own entries, the eyes are new
@@ -346,8 +367,11 @@ for zid in organs_m:
         side = zid[-1]
         extra[zid] = {'id': zid, 'name': 'Eye', 'source_name': 'MakeHuman eyes', 'side': side, 'role': 'organ', 'system': 'integumentary', 'parents': ['Regions of head.g'], 'tissue': 'eye', 'source_material': 'eye', 'optional': False, 'tris_source': organs_m[zid]['tris'],
                       'description': 'The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.'}
+for zid, (name, side, tissue, parents, sex, text) in PR.PARTS.items():         # the parts of the perineum (perineum.py)
+    extra[zid] = {'id': zid, 'name': name, 'source_name': f'{name} (in-house)', 'side': side, 'role': 'organ', 'system': 'integumentary', 'parents': parents, 'tissue': tissue, 'source_material': 'inhouse', 'optional': False,
+                  'tris_source': (organs_m.get(zid) or organs_f[zid])['tris'], 'description': text + PR.OWN_SKIN, **({'sex': sex} if sex else {})}
 for zid, o in extra.items():
-    b = organs_m[zid]; a, c = src(b['min']), src(b['max'])
+    b = organs_m.get(zid) or organs_f[zid]; a, c = src(b['min']), src(b['max'])
     o['bbox'] = {'min': [round(min(a[k], c[k]), 4) for k in range(3)], 'max': [round(max(a[k], c[k]), 4) for k in range(3)]}; o['tris'] = b['tris']
 json.dump({'male': organs_m, 'female': organs_f, 'lost': lost, 'extra': extra}, open(os.path.join(S, 'skin_organs.json'), 'w'))
 np.save(os.path.join(S, 'fitted_female.npy'), fitted_f)

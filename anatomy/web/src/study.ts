@@ -51,6 +51,12 @@ const LYMPH_VEINS_OPACITY = 0.3;
 /** the same, with the arm's vessels and skin the immune response runs along (bodymotion/immune.ts), shown faintly in the Immune view. Drawn */
 const IMMUNE_VESSELS = [...LYMPH_VEINS, 'Basilic vein@l', 'Brachial artery@l', 'Ulnar artery@l'];
 
+/** the parts of the vulva that are not skin, shown with the skin (in-house, female.glb) */
+const VULVA_IN_SKIN = ['Labium minus', 'Glans of clitoris'];
+/** the external genitalia and perineum on the skin, from below and in front (pipeline/skin/perineum.py) */
+const VULVA_SURFACE = ['Mons pubis', 'Labium majus', 'Prepuce of clitoris', 'Vestibule of vagina', 'External urethral orifice', 'Vaginal orifice', 'Anus', ...VULVA_IN_SKIN];
+const FROM_BELOW: View = [0, -1, 0.45];
+
 export interface StudySystem {
   /** the name after `#` in the address: letters only */
   key: string;
@@ -136,7 +142,7 @@ export const STUDY: StudySystem[] = [
     key: 'reproductive', label: 'Reproductive system', aamc: '3B',
     blurb: 'Gonads, ducts and glands. Know the path of sperm and what each gland adds to semen; the path of the egg from ovary to uterus; and the hormonal control of both (GnRH, FSH, LH, and the menstrual cycle).',
     // (the hypothalamus and the anterior pituitary, faint, so that the reproduction motion can light them: bodymotion/reproduction.ts. Below half opacity they are not framed)
-    layers: { reproductive: 1, integumentary: GHOST, nervous: HPG_OPACITY, endocrine: HPG_OPACITY }, only: { urinary: ['Urinary bladder', 'Urethra', 'Female urethra'], nervous: ['Hypothalamus'], endocrine: ['Adenohypophysis', 'Neurohypophysis'] }, topics: ['reproductive', 'reproductivef', 'spermpath', 'menstrualcycle'],
+    layers: { reproductive: 1, integumentary: GHOST, nervous: HPG_OPACITY, endocrine: HPG_OPACITY }, only: { urinary: ['Urinary bladder', 'Urethra', 'Female urethra'], nervous: ['Hypothalamus'], endocrine: ['Adenohypophysis', 'Neurohypophysis'] }, topics: ['reproductive', 'reproductivef', 'perineum', 'spermpath', 'menstrualcycle'],
     gap: 'This is the male body. Switch to Female for the ovaries, uterine tubes, uterus and vagina. Press play to see the hormones of the hypothalamus, pituitary and testes over one LH pulse, and sperm made, matured and carried out (schematic: the days and the pulse interval are published values, the shapes of the curves and the hormones\' lines through the blood are drawn).',
     gapFemale: 'The pelvis, uterus, ovaries, tubes, ligaments, uterine vessels and breast are from the Visible Human Female. The external genitalia, the urethra, the ovarian vessels and the nerves to the organs are modelled on that pelvis: each description says which. Press play to follow the menstrual cycle (28 days, 2 s a day: hormones, ovulation, the egg in the tube, the lining of the uterus) or a cycle in which the egg is fertilised; schematic, with cited days and textbook-shaped hormone curves. Switch to Male for the male organs.',
   },
@@ -155,7 +161,8 @@ export const STUDY: StudySystem[] = [
   {
     key: 'skin', label: 'Skin', aamc: '3B',
     blurb: 'The largest organ. Know its layers (epidermis, dermis, hypodermis), and its part in temperature control, water balance and defence.',
-    layers: { integumentary: 1 }, topics: ['thermo'],
+    // (on the female, the labia minora and the glans of the clitoris, which are in the Reproductive layer, stand in the cleft of the vulva: shown with the skin)
+    layers: { integumentary: 1, reproductive: 1 }, only: { reproductive: VULVA_IN_SKIN }, frame: ['sys:integumentary'], topics: ['thermo', 'perineum'],
     gap: 'On the body the skin is a surface. Its layers, glands and receptors are under the microscope, below. Press play to see the skin regulate temperature: too hot (sweating and flushing), too cold (pallor, goose bumps, shivering) and a fever (a raised set point, chills, the crisis). It is schematic: the levels on the graphs are published values, the curves between them are drawn, the whole skin is tinted as one, and the nerve signals and sweat are drawn as dots far slower than life. Walking is under Muscular system.',
   },
 ];
@@ -165,6 +172,8 @@ export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | '
   { label: 'Uterus and ovaries', refs: ['Female internal genitalia.g'], view: FRONT, sex: 'f' },
   { label: 'Female pelvis', refs: ['Hip bone', 'Sacrum', 'Coccyx', 'Female internal genitalia.g', 'Female external genitalia.g', 'Urinary bladder', 'Rectum', 'Female urethra', 'Pelvic autonomic nerves.g', 'Uterine artery', 'Uterine vein', 'Ovarian artery', 'Ovarian vein'], view: [0.25, 0.3, 1], sex: 'f' },
   { label: 'Vulva and clitoris', refs: ['Female external genitalia.g', 'Female urethra', 'Dorsal nerve of clitoris'], view: [0.3, -0.6, 1], sex: 'f' },
+  { label: 'Vulva and perineum, from outside', refs: VULVA_SURFACE, view: FROM_BELOW, sex: 'f' },
+  { label: 'Anus and anal canal', refs: ['Anus', 'Anal canal', 'External anal sphincter'], view: [0, -0.7, -1] },
   { label: 'Breast', refs: ['Breast.g'], view: [0.5, 0.1, 1], sex: 'f' },
   { label: 'Heart', refs: ['Heart.g', 'Arteries of heart.g', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Coronary sinus'], view: FRONT },
   { label: 'Brain', refs: ['Brain.g'], view: LEFT },
@@ -682,6 +691,21 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Suspensory ligament of the ovary', refs: ['Suspensory ligament of ovary'], sex: 'f', fact: 'The fold of peritoneum that brings the gonadal artery and vein down from the abdomen to the female gonad.', inside: true },
       { label: 'Uterine artery', refs: ['Uterine artery'], sex: 'f', fact: 'A branch of the internal iliac artery that crosses over the ureter beside the cervix ("water under the bridge") and climbs the side of the womb.', inside: true },
       { label: 'Clitoris', refs: ['Clitoris.g'], sex: 'f', fact: 'Erectile tissue homologous to the penis: a small visible glans, a body, and two long roots fixed along the pubic arch. It is supplied by the end branch of the pudendal nerve.', hide: ['Hip bone'], view: [0.3, -0.5, 1], inside: true },
+    ],
+  },
+  {
+    // the vulva and the anus on the skin (pipeline/skin/perineum.py): modelled in-house on this body's scanned organs
+    key: 'perineum', label: 'External genitalia and perineum (female)', sex: 'f', view: FROM_BELOW,
+    scene: [...VULVA_SURFACE, 'Urogenital region', 'Anal region'],
+    items: [
+      { label: 'Mons pubis', refs: ['Mons pubis'], sex: 'f', fact: 'The rounded pad of fat over the pubic symphysis, in front of the vulva; it carries the pubic hair after puberty.', view: [0, -0.35, 1] },
+      { label: 'Labium majus', refs: ['Labium majus'], sex: 'f', fact: 'The outer fold of skin and fat on each side of the vulva. It develops from the same tissue as the scrotum, and the round ligament of the uterus ends in it.' },
+      { label: 'Labium minus', refs: ['Labium minus'], sex: 'f', fact: 'The thin, hairless fold on each side of the vestibule. In front the two split round the clitoris to form its hood.' },
+      { label: 'Glans of clitoris', refs: ['Glans of clitoris'], sex: 'f', fact: 'The small, densely innervated tip of an erectile organ that is homologous to the penis, under its hood where the inner folds meet in front.' },
+      { label: 'Vestibule', refs: ['Vestibule of vagina'], sex: 'f', fact: 'The space between the inner folds into which the urinary passage and the birth canal both open.' },
+      { label: 'External urethral orifice', refs: ['External urethral orifice'], sex: 'f', fact: 'The opening that carries urine only in the female, just in front of the opening of the birth canal; the tube behind it is about 4 cm long.' },
+      { label: 'Vaginal orifice', refs: ['Vaginal orifice'], sex: 'f', fact: 'The opening of the birth canal into the back of the vestibule, behind the urinary opening; the greater vestibular glands open beside it.' },
+      { label: 'Anus', refs: ['Anus'], fact: 'The opening at the end of the digestive tract, closed by an involuntary (smooth) and a voluntary (skeletal) sphincter.', view: [0, -0.7, -1] },
     ],
   },
   {
