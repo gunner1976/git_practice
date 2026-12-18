@@ -641,11 +641,11 @@ its lines in `web/src/bodymotion/gutpath.ts`. Every state is labelled **schemati
   laryngeal inlet about its base, and raised with the larynx: all drawn whole-part moves, `keys`), and the oesophageal
   phase: a narrowing wave, the bolus widening the wall just ahead of it, runs down three straight pieces of the oesophagus
   (`deform`, radial, with a delay along each piece), timed by the measured latencies from the opening of the upper
-  sphincter (6.0 s to the contractile deceleration point at about 20/31 of the length, 9.2 s to the closing of the lower
+  sphincter (6.0 s to the contractile deceleration point at about 0.71 of the length, 9.2 s to the closing of the lower
   sphincter: Roman et al. 2010) applied to this body's oesophagus. The bolus rides the line just ahead of the wave.
 - **02 Stomach** (one wave, 20 s, shown in 10 s): a ring of narrowing runs along two straight pieces of the stomach (body,
   then the stronger antrum) to the pylorus; the chyme is pushed forward, about 3 mL squirts into the duodenum, the rest is
-  thrown back. Readout: 3 waves a minute × 3 mL = 9 mL/min, which would empty a drawn 1 L meal in about 1.9 h, inside the
+  thrown back. Readout: 3 waves a minute × 3 mL = 9 mL/min, which would empty a drawn 1 L meal in about 1.9 h, just short of the
   textbook's 2 to 4 h (OpenStax 23.4).
 - **03 Small intestine** (15 s, real time): segmentation drawn as alternating bands of colour at 12 a minute on the
   duodenum and 8 a minute on the jejunum-ileum mass (OpenStax 23.5); the gallbladder contracts and glows, the pancreas
