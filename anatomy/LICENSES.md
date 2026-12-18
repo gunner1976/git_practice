@@ -100,6 +100,16 @@ Required attribution, shown in the app's About panel and in this file:
 > "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0"
 > "Brain for Blender - by Anderson Winkler, brainder.org - CC-BY-SA 3.0"
 
+## Recorded data in the motions of the body
+
+Numbers averaged from open datasets and stored as code (`web/src/bodymotion/gaitdata.ts`, written by
+`pipeline/gait/build.py` from what `pipeline/gait/fetch.py` downloads). No file of either dataset is shipped.
+
+| Data | Source | License | Compatible | Use |
+|---|---|---|---|---|
+| Overground walking of 24 young adults at comfortable and fast speed: each participant's ensemble-average sagittal pelvis, hip, knee, ankle and foot angles (`*walkO[CF]ang.txt`), the gait events in the first three trials at each speed (`WBDSc3dWithGaitEvents.zip`), and the metadata (`WBDSinfo.csv`) | Fukuchi, Fukuchi and Duarte 2018, "A public dataset of overground and treadmill walking kinematics and kinetics in healthy individuals", PeerJ 6:e4640, https://doi.org/10.7717/peerj.4640; data https://doi.org/10.6084/m9.figshare.5722711 | CC BY 4.0 (the article; it states that all data are available at that figshare record, whose API lists no licence of its own: read as the article's) | Yes (attribution: in the file's comments, the README and the player's note) | Mean joint angles and gait events of the walking motion |
+| Full-body gait of young adults at preferred speed: shoulder and elbow angles (Plug-in Gait) from the first walking trial of each participant (`138_HealthyPiG.zip`), and the stride-normalised EMG envelopes of six leg muscles (`MAT_normalizedData_AbleBodiedAdults_v06-03-23.xlsx`) | Van Criekinge, Saeys, Truijen, Vereeck, Sloot and Hallemans 2023, "A full-body motion capture gait dataset of 138 able-bodied adults across the life span and 50 stroke survivors", Sci Data 10:852, https://doi.org/10.1038/s41597-023-02767-y; data https://doi.org/10.6084/m9.figshare.c.6503791 | CC0 1.0 (each data item); the article CC BY 4.0; the workbook asks that the article be cited, which it is | Yes | Mean arm swing and muscle activity of the walking motion |
+
 ## Lighting
 
 | Asset | Source | License | Compatible | Use |

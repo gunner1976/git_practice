@@ -1,5 +1,5 @@
 /**
- * Motions of the body itself: breathing and the heartbeat; the joints, peristalsis and the circulation are to be
+ * Motions of the body itself: breathing, the heartbeat and walking; peristalsis and the circulation are to be
  * built the same way. A body motion is carried by study views and opened organs (not by a microscopic scene), is
  * built from the body as it is loaded (so it fits the male and the female alike), and is one or more states: each state
  * an ordinary `Motion` (../motionspec.ts) played by the same engine and the same player (../player.ts).
@@ -7,7 +7,8 @@
  * What differs from a scene's motion:
  *  - A track names structures by reference, as study.ts does (`Fifth rib@l`, `Sternum.g`, `Diaphragm`).
  *  - Its numbers are in the body's frame, in metres: x to the body's left, y up, z forwards.
- *  - Whole bones are turned by `rigid` tracks (no shader slot, any number of them); soft tissue follows `field` tracks,
+ *  - Whole bones are turned by `rigid` tracks (no shader slot, any number of them), or limb by limb at their joints by a
+ *    `limbs` track (bones whole, soft tissue by the movement rig's weights, in the shader); soft tissue follows `field` tracks,
  *    a lattice of displacements over a box of space that moves whatever lies in it, so that surfaces which touch stay
  *    together; `keys`, `deform`, `flow`, `swap`, `trace` and `readout` work as in a scene.
  *  - A track that names something not loaded is left out; the motion is taken up again when more has loaded.
@@ -16,6 +17,7 @@
 import type { Motion } from '../motionspec.ts';
 import { breathing } from './breathing.ts';
 import { heartbeat } from './heartbeat.ts';
+import { gait } from './gait.ts';
 
 /** What a body motion is built from: the body as it stands at this moment. */
 export interface BodyCtx {
@@ -47,4 +49,4 @@ export interface BodyMotion {
   build(ctx: BodyCtx): BodyState[] | null;
 }
 
-export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat];
+export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat, gait];
