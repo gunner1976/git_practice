@@ -1,0 +1,746 @@
+{
+ "block": {
+  "grid_um": 2.6,
+  "voxel_of_data_um": 0.65,
+  "slices": [
+   2720,
+   3516
+  ],
+  "every_nth_slice": 4,
+  "height_um": 520.0,
+  "core_diameter_um_circle_of_equal_area_median": 946,
+  "rim_left_out_um": 10,
+  "volume_measured_mm3": 0.3653,
+  "core_slices_total": 4916,
+  "core_length_um": 3195
+ },
+ "against_authors_frames": [
+  {
+   "slice": 2746,
+   "our_slice": 2744,
+   "frame_cells": 13467,
+   "islet": {
+    "authors_um2": 0,
+    "ours_um2": 0,
+    "dice": 0.0,
+    "iou": 0.0
+   },
+   "islet_profiles_authors": 0,
+   "islet_profiles_ours": 0,
+   "authors_profiles_found": 0,
+   "our_profiles_not_in_authors": 0,
+   "authors_profile_diam_um": [],
+   "paraffin": {
+    "authors_um2": 0,
+    "ours_um2": 61,
+    "dice": 0.0,
+    "iou": 0.0
+   }
+  },
+  {
+   "slice": 3038,
+   "our_slice": 3040,
+   "frame_cells": 63492,
+   "islet": {
+    "authors_um2": 17421,
+    "ours_um2": 17698,
+    "dice": 0.91,
+    "iou": 0.834
+   },
+   "islet_profiles_authors": 1,
+   "islet_profiles_ours": 1,
+   "authors_profiles_found": 1,
+   "our_profiles_not_in_authors": 0,
+   "authors_profile_diam_um": [
+    149
+   ],
+   "paraffin": {
+    "authors_um2": 38275,
+    "ours_um2": 21706,
+    "dice": 0.712,
+    "iou": 0.553
+   }
+  },
+  {
+   "slice": 3332,
+   "our_slice": 3332,
+   "frame_cells": 37918,
+   "islet": {
+    "authors_um2": 25695,
+    "ours_um2": 25208,
+    "dice": 0.922,
+    "iou": 0.856
+   },
+   "islet_profiles_authors": 1,
+   "islet_profiles_ours": 3,
+   "authors_profiles_found": 1,
+   "our_profiles_not_in_authors": 2,
+   "authors_profile_diam_um": [
+    181
+   ],
+   "paraffin": {
+    "authors_um2": 7585,
+    "ours_um2": 3062,
+    "dice": 0.575,
+    "iou": 0.404
+   }
+  },
+  {
+   "slice": 3454,
+   "our_slice": 3456,
+   "frame_cells": 34499,
+   "islet": {
+    "authors_um2": 15413,
+    "ours_um2": 14128,
+    "dice": 0.595,
+    "iou": 0.424
+   },
+   "islet_profiles_authors": 3,
+   "islet_profiles_ours": 6,
+   "authors_profiles_found": 1,
+   "our_profiles_not_in_authors": 3,
+   "authors_profile_diam_um": [
+    75,
+    87,
+    80
+   ],
+   "paraffin": {
+    "authors_um2": 6936,
+    "ours_um2": 3623,
+    "dice": 0.659,
+    "iou": 0.492
+   }
+  }
+ ],
+ "islets": {
+  "pieces": [
+   {
+    "id": 6,
+    "volume_um3": 2826941,
+    "diameter_equal_volume_um": 175.4,
+    "calipers_um": [
+     149,
+     154,
+     194
+    ],
+    "centre_grid_zyx": [
+     63.6,
+     148.3,
+     138.0
+    ],
+    "centre_slice": 2974,
+    "marked_by_authors": true,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": false,
+    "cells_if_805_um3_each": 3510
+   },
+   {
+    "id": 16,
+    "volume_um3": 2257901,
+    "diameter_equal_volume_um": 162.8,
+    "calipers_um": [
+     111,
+     175,
+     191
+    ],
+    "centre_grid_zyx": [
+     152.8,
+     212.7,
+     143.9
+    ],
+    "centre_slice": 3331,
+    "marked_by_authors": true,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": false,
+    "cells_if_805_um3_each": 2800
+   },
+   {
+    "id": 8,
+    "volume_um3": 2050399,
+    "diameter_equal_volume_um": 157.6,
+    "calipers_um": [
+     135,
+     285,
+     414
+    ],
+    "centre_grid_zyx": [
+     143.3,
+     284.4,
+     386.7
+    ],
+    "centre_slice": 3293,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": true,
+    "cells_if_805_um3_each": 2550
+   },
+   {
+    "id": 11,
+    "volume_um3": 1051291,
+    "diameter_equal_volume_um": 126.2,
+    "calipers_um": [
+     116,
+     125,
+     215
+    ],
+    "centre_grid_zyx": [
+     126.4,
+     80.2,
+     208.3
+    ],
+    "centre_slice": 3226,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": true,
+    "cells_if_805_um3_each": 1310
+   },
+   {
+    "id": 18,
+    "volume_um3": 675920,
+    "diameter_equal_volume_um": 108.9,
+    "calipers_um": [
+     121,
+     127,
+     178
+    ],
+    "centre_grid_zyx": [
+     175.5,
+     137.9,
+     142.5
+    ],
+    "centre_slice": 3422,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": false,
+    "cells_if_805_um3_each": 840
+   },
+   {
+    "id": 5,
+    "volume_um3": 347741,
+    "diameter_equal_volume_um": 87.2,
+    "calipers_um": [
+     66,
+     72,
+     133
+    ],
+    "centre_grid_zyx": [
+     40.7,
+     110.2,
+     309.7
+    ],
+    "centre_slice": 2883,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": false,
+    "cells_if_805_um3_each": 430
+   },
+   {
+    "id": 2,
+    "volume_um3": 256961,
+    "diameter_equal_volume_um": 78.9,
+    "calipers_um": [
+     46,
+     141,
+     182
+    ],
+    "centre_grid_zyx": [
+     25.9,
+     307.7,
+     415.4
+    ],
+    "centre_slice": 2823,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": true,
+    "cells_if_805_um3_each": 320
+   },
+   {
+    "id": 20,
+    "volume_um3": 254483,
+    "diameter_equal_volume_um": 78.6,
+    "calipers_um": [
+     49,
+     78,
+     113
+    ],
+    "centre_grid_zyx": [
+     173.8,
+     201.6,
+     63.8
+    ],
+    "centre_slice": 3415,
+    "marked_by_authors": true,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": true,
+    "cells_if_805_um3_each": 320
+   },
+   {
+    "id": 14,
+    "volume_um3": 186798,
+    "diameter_equal_volume_um": 70.9,
+    "calipers_um": [
+     49,
+     85,
+     103
+    ],
+    "centre_grid_zyx": [
+     114.5,
+     134.3,
+     107.6
+    ],
+    "centre_slice": 3178,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": true,
+    "cells_if_805_um3_each": 230
+   },
+   {
+    "id": 17,
+    "volume_um3": 139975,
+    "diameter_equal_volume_um": 64.4,
+    "calipers_um": [
+     60,
+     64,
+     69
+    ],
+    "centre_grid_zyx": [
+     147.2,
+     78.2,
+     155.4
+    ],
+    "centre_slice": 3309,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": true,
+    "cells_if_805_um3_each": 170
+   },
+   {
+    "id": 1,
+    "volume_um3": 130256,
+    "diameter_equal_volume_um": 62.9,
+    "calipers_um": [
+     48,
+     68,
+     78
+    ],
+    "centre_grid_zyx": [
+     8.5,
+     79.9,
+     317.8
+    ],
+    "centre_slice": 2754,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": true,
+    "cells_if_805_um3_each": 160
+   },
+   {
+    "id": 21,
+    "volume_um3": 115650,
+    "diameter_equal_volume_um": 60.4,
+    "calipers_um": [
+     52,
+     59,
+     60
+    ],
+    "centre_grid_zyx": [
+     177.5,
+     151.5,
+     234.1
+    ],
+    "centre_slice": 3430,
+    "marked_by_authors": true,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": false,
+    "cells_if_805_um3_each": 140
+   },
+   {
+    "id": 22,
+    "volume_um3": 90762,
+    "diameter_equal_volume_um": 55.8,
+    "calipers_um": [
+     47,
+     51,
+     69
+    ],
+    "centre_grid_zyx": [
+     190.7,
+     49.2,
+     239.4
+    ],
+    "centre_slice": 3483,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": true,
+    "cells_if_805_um3_each": 110
+   },
+   {
+    "id": 10,
+    "volume_um3": 88196,
+    "diameter_equal_volume_um": 55.2,
+    "calipers_um": [
+     41,
+     52,
+     83
+    ],
+    "centre_grid_zyx": [
+     67.5,
+     269.1,
+     85.9
+    ],
+    "centre_slice": 2990,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": true,
+    "cells_if_805_um3_each": 110
+   },
+   {
+    "id": 4,
+    "volume_um3": 84945,
+    "diameter_equal_volume_um": 54.5,
+    "calipers_um": [
+     40,
+     51,
+     69
+    ],
+    "centre_grid_zyx": [
+     25.8,
+     310.9,
+     209.5
+    ],
+    "centre_slice": 2823,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": false,
+    "cells_if_805_um3_each": 110
+   },
+   {
+    "id": 13,
+    "volume_um3": 78793,
+    "diameter_equal_volume_um": 53.2,
+    "calipers_um": [
+     47,
+     55,
+     69
+    ],
+    "centre_grid_zyx": [
+     97.4,
+     378.8,
+     172.1
+    ],
+    "centre_slice": 3110,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": false,
+    "cells_if_805_um3_each": 100
+   },
+   {
+    "id": 9,
+    "volume_um3": 68125,
+    "diameter_equal_volume_um": 50.7,
+    "calipers_um": [
+     39,
+     51,
+     58
+    ],
+    "centre_grid_zyx": [
+     69.1,
+     67.4,
+     274.3
+    ],
+    "centre_slice": 2996,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": false,
+    "cells_if_805_um3_each": 80
+   },
+   {
+    "id": 7,
+    "volume_um3": 65049,
+    "diameter_equal_volume_um": 49.9,
+    "calipers_um": [
+     35,
+     38,
+     83
+    ],
+    "centre_grid_zyx": [
+     37.1,
+     276.3,
+     85.8
+    ],
+    "centre_slice": 2869,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": true,
+    "cells_if_805_um3_each": 80
+   },
+   {
+    "id": 15,
+    "volume_um3": 62781,
+    "diameter_equal_volume_um": 49.3,
+    "calipers_um": [
+     35,
+     52,
+     60
+    ],
+    "centre_grid_zyx": [
+     127.1,
+     168.3,
+     77.6
+    ],
+    "centre_slice": 3228,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": true,
+    "cells_if_805_um3_each": 80
+   },
+   {
+    "id": 19,
+    "volume_um3": 49916,
+    "diameter_equal_volume_um": 45.7,
+    "calipers_um": [
+     40,
+     45,
+     50
+    ],
+    "centre_grid_zyx": [
+     161.1,
+     97.4,
+     128.9
+    ],
+    "centre_slice": 3365,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": false,
+    "cells_if_805_um3_each": 60
+   },
+   {
+    "id": 3,
+    "volume_um3": 45961,
+    "diameter_equal_volume_um": 44.4,
+    "calipers_um": [
+     32,
+     52,
+     64
+    ],
+    "centre_grid_zyx": [
+     11.3,
+     286.4,
+     396.6
+    ],
+    "centre_slice": 2765,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": false,
+    "cells_if_805_um3_each": 60
+   },
+   {
+    "id": 12,
+    "volume_um3": 40794,
+    "diameter_equal_volume_um": 42.7,
+    "calipers_um": [
+     31,
+     42,
+     78
+    ],
+    "centre_grid_zyx": [
+     95.8,
+     251.9,
+     273.7
+    ],
+    "centre_slice": 3103,
+    "marked_by_authors": false,
+    "cut_by_block_end": false,
+    "cut_by_core_rim": false,
+    "cells_if_805_um3_each": 50
+   }
+  ],
+  "marked": 4,
+  "rule_only": 18,
+  "share_of_core_marked": 0.0149,
+  "share_of_core_all": 0.03,
+  "per_mm3_marked": 11.0,
+  "per_mm3_all": 60.2,
+  "nearest_neighbour_centre_to_centre_um_marked": [
+   286,
+   217,
+   217,
+   291
+  ],
+  "nearest_neighbour_centre_to_centre_um_all": [
+   158,
+   203,
+   320,
+   148,
+   117,
+   117,
+   83,
+   153,
+   122,
+   92,
+   117,
+   238,
+   202,
+   81,
+   274,
+   274,
+   162,
+   81,
+   122,
+   92,
+   83,
+   291
+  ],
+  "two_largest_gap_surface_to_surface_um": 107,
+  "authors_profile_diameters_um_circle_of_equal_area": [
+   75,
+   80,
+   87,
+   149,
+   181
+  ],
+  "two_largest_centre_to_centre_um": 286,
+  "diameters_equal_volume_um_all_whole": [
+   42.7,
+   44.4,
+   45.7,
+   50.7,
+   53.2,
+   54.5,
+   60.4,
+   87.2,
+   108.9,
+   162.8,
+   175.4
+  ]
+ },
+ "paraffin_filled_space": {
+  "share_of_core": 0.0519,
+  "round_spaces_fat_cells": 22,
+  "fat_share_of_core": 0.0109,
+  "fat_cell_diameter_equal_volume_um_median_quartiles": [
+   60,
+   47,
+   76
+  ],
+  "fat_cell_diameter_um_min_max": [
+   39,
+   112
+  ],
+  "clefts_share_of_core": 0.039,
+  "cleft_pieces": 5,
+  "cleft_width_um_mean_as_twice_volume_over_surface": 15,
+  "cleft_width_um_on_mid_surface_median_p90_max": [
+   15,
+   31,
+   59
+  ],
+  "small_spaces_not_shown_share_of_core": 0.0021
+ },
+ "tissue_not_islet_share_of_core": 0.9181,
+ "cut": {
+  "column": 142,
+  "scene_z_um": 248.3,
+  "fat_cells_shown": 22
+ },
+ "meshes": {
+  "islet_a": {
+   "triangles": 13998,
+   "vertices": 7001,
+   "bbox_um": [
+    [
+     142,
+     -199,
+     170
+    ],
+    [
+     335,
+     11,
+     353
+    ]
+   ]
+  },
+  "islet_b": {
+   "triangles": 13994,
+   "vertices": 6999,
+   "bbox_um": [
+    [
+     -27,
+     55,
+     153
+    ],
+    [
+     173,
+     242,
+     349
+    ]
+   ]
+  },
+  "islets_small_marked": {
+   "triangles": 7998,
+   "vertices": 4003,
+   "bbox_um": [
+    [
+     50,
+     139,
+     -28
+    ],
+    [
+     267,
+     247,
+     480
+    ]
+   ]
+  },
+  "exocrine_cut": {
+   "triangles": 73996,
+   "vertices": 36884,
+   "bbox_um": [
+    [
+     -474,
+     -260,
+     -532
+    ],
+    [
+     527,
+     260,
+     248
+    ]
+   ]
+  },
+  "clefts_cut": {
+   "triangles": 22000,
+   "vertices": 10825,
+   "bbox_um": [
+    [
+     -472,
+     -258,
+     -533
+    ],
+    [
+     493,
+     257,
+     248
+    ]
+   ]
+  },
+  "fat_cells": {
+   "triangles": 13910,
+   "vertices": 7012,
+   "bbox_um": [
+    [
+     -466,
+     -257,
+     -480
+    ],
+    [
+     445,
+     239,
+     426
+    ]
+   ]
+  }
+ },
+ "meshes_total_triangles": 145896,
+ "peak_memory_MB": 1809
+}
