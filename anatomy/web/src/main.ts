@@ -21,6 +21,8 @@ import { ALIASES, FRONT, GHOST, LAYERS, ORGANS, STUDY, TOPICS, layerLabel, type 
 import { Quiz } from './quiz';
 import { MotionEngine, PlayerUi } from './player';
 import { BODY_MOTIONS, type BodyCtx, type BodyMotion, type BodyState } from './bodymotion';
+import { muscleAction, setActionTarget, actionTarget, actionFacts, type ActionTarget } from './bodymotion/muscleaction';
+import { MUSCLES as MUSCLE_ACTIONS, JOINT_ROM, muscleFor, movesOf } from './bodymotion/muscledata';
 import { SYS_ICONS } from './sysicons';
 import type { OrganEntry } from './types';
 
@@ -239,7 +241,7 @@ const bodyCtx = (): BodyCtx => {
 };
 /** the states of a motion of the body, built once for the body and the structures that are loaded; null while it cannot be built */
 function bodyStates(bm: BodyMotion): BodyState[] | null {
-  const sig = `${sex}|${bm.needs.map((r) => meshesOf(entries(r)).length).join(',')}`, hit = bodyBuilt.get(bm.key);
+  const sig = `${sex}|${bm.needs.map((r) => meshesOf(entries(r)).length).join(',')}|${bm.sig?.() ?? ''}`, hit = bodyBuilt.get(bm.key);
   if (hit && hit.sig === sig) return hit.states;
   if (motion.scene && bodyNow) { motion.detach(); bodyNow = null; }  // (it is built from the body at rest)
   let states: BodyState[] | null = null;
@@ -251,12 +253,13 @@ function bodyStates(bm: BodyMotion): BodyState[] | null {
 function bodyWanted(): { bm: BodyMotion; state?: string } | null {
   if (quizPose) { const [kind, key, state] = quizPose.key.split(':'), bm = kind === 'body' ? BODY_MOTIONS.find((b) => b.key === key) : undefined; return bm ? { bm, state } : null; }
   if (tab !== 'explore') return null;                                  // (the other pages cut, pose and take apart the body as built)
+  if (actionTarget() && !microNow()) return { bm: muscleAction };      // a muscle's action, or a joint's range, chosen on its card
   if (focus) { const bm = focus.quiz || microNow() ? undefined : BODY_MOTIONS.find((b) => b.organs.includes(focus!.title)); return bm ? { bm } : null; }
   const bm = study ? BODY_MOTIONS.find((b) => b.study.includes(study!.key)) : undefined;
   return bm ? { bm } : null;
 }
 /** The player sits at the top of the Explore page; for a quiz question about a motion of the body its graphs go to the quiz page. */
-function placePlayer(inQuiz: boolean) { const el = $('player'), to = inQuiz ? $('quiz') : $('selection'); if (el.nextElementSibling !== to) to.before(el); }
+function placePlayer(inQuiz: boolean) { const el = $('player'), to = inQuiz ? $('quiz') : $('selection'); if (el.nextElementSibling !== to) to.before(el); if (actCard.nextElementSibling !== el) el.before(actCard); }
 /** Take up, keep or let go the motion of the body. True if one is (or is about to be) on screen, so that no scene's motion is looked for. */
 function syncBodyMotion(): boolean {
   const want = bodyWanted();
@@ -287,6 +290,56 @@ function syncBodyMotion(): boolean {
   if (quizPose) { motion.pause(); motion.set(quizPose.t); }
   return true;
 }
+// ---- a muscle's action, or a joint's range of motion (bodymotion/muscleaction.ts): chosen on a muscle's card or a system's
+/** what the action shows, in words, above the player */
+const actCard = document.createElement('section');
+actCard.id = 'action'; actCard.className = 'action-card'; actCard.hidden = true;
+$('player').before(actCard);
+/** Show a muscle's action (on its side), or a joint's range of motion; null to stop. */
+function startAction(t: ActionTarget | null) {
+  setActionTarget(t);
+  if (t) { bodyState.set('muscleaction', 0); if (tab !== 'explore') setTab('explore'); }
+  renderAction();
+  syncMotion();
+  if (t && bodyNow?.bm === muscleAction) { motion.step(0); motion.play(); if (sheetState === 'shut') setSheet('peek'); }   // (from its first step, whose view turns to the joint)
+  else if (t?.muscle && !movesOf(MUSCLE_ACTIONS.find((m) => m.key === t.muscle)!).length) setSheet('open');   // (a muscle this model cannot move yet: what it does is in words, on the opened card)
+  if (!t && cardEmpty()) setSheet('shut');
+}
+function renderAction() {
+  const t = actionTarget();
+  // nothing chosen yet, but a muscle is tapped while another motion's player stands above its card (walking, in the muscular view): offer its action here, where it is seen
+  const offer = !t && selected && tab === 'explore' && !$('player').hidden ? actionOf(selected.userData.organ) : null;
+  actCard.hidden = !t && !offer;
+  if (offer) {
+    actCard.innerHTML = `<div class="act-head"><b>${esc(offer.e.name)}</b> <small class="muted">(${offer.side === 'l' ? 'left' : 'right'})</small><button class="act-go pri">${movesOf(offer.e).length ? 'Show action' : 'What it does'}</button></div>`;
+    actCard.querySelector<HTMLButtonElement>('.act-go')!.onclick = () => startAction({ muscle: offer.e.key, side: offer.side });
+    return;
+  }
+  if (!t) { actCard.innerHTML = ''; return; }
+  const sideName = t.side === 'l' ? 'left' : 'right';
+  const entry = t.muscle ? MUSCLE_ACTIONS.find((m) => m.key === t.muscle) : undefined;
+  if (entry) {
+    const f = actionFacts(entry), mv = f.moves[0];
+    const syn = mv ? f.synergists(mv.key, t.side) : [], ant = mv ? f.antagonists(mv.key, t.side) : [];
+    actCard.innerHTML = `<div class="act-head"><b>${esc(entry.name)}</b> <small class="muted">(${sideName})</small><button class="act-stop" aria-label="Stop showing the action">Stop</button></div>
+      <dl class="act-facts">
+        <dt>Moves</dt><dd>${f.moves.map((m) => `${esc(m.name)}${m.prime ? '' : ' (helps)'} <span class="muted">· normal ${esc(m.range)}</span>`).join('<br>') || 'nothing that can be shown here'}</dd>
+        ${f.other ? `<dt>Also</dt><dd>${esc(f.other)}</dd>` : ''}
+        ${syn.length ? `<dt>With it</dt><dd>${esc(syn.join(', '))}</dd>` : ''}
+        ${ant.length ? `<dt>Against it</dt><dd>${esc(ant.join(', '))}</dd>` : ''}
+        <dt>Nerve</dt><dd>${esc(f.nerve)} <span class="muted">· ${esc(f.roots)}</span></dd>
+        <dt>Origin</dt><dd>${esc(f.origin)}</dd><dt>Insertion</dt><dd>${esc(f.insertion)}</dd>
+      </dl>
+      <p class="muted act-src">${f.moves.length ? '<span class="act-key"><i style="background:#ffcc1f"></i>this muscle <i style="background:#73f266"></i>helping <i style="background:#3380ff"></i>against it (stretched)</span> The chips below: each movement it makes, then the whole range of its joint. ' : 'Not shown moving: the fingers, the toes, the shoulder blade, the trunk and the jaw cannot be moved here yet. '}Ranges: AAOS normal values. Nerves and roots: standard textbook values (roots differ by a level between books).</p>`;
+  } else {
+    const j = JOINT_ROM.find((x) => x.joint === t.joint);
+    actCard.innerHTML = `<div class="act-head"><b>Range of motion: ${esc(j?.label.toLowerCase() ?? '')}</b> <small class="muted">(${sideName})</small><button class="act-stop" aria-label="Stop">Stop</button></div>
+      <p class="muted act-src">Each movement from the neutral position to the end of its normal range (AAOS) and back. Tap a muscle on the body to see what moves it.</p>`;
+  }
+  actCard.querySelector<HTMLButtonElement>('.act-stop')!.onclick = () => startAction(null);
+}
+/** the action of a structure, if it is a muscle in the table: its entry and side */
+function actionOf(o: OrganMesh['userData']['organ']) { const e = o.system === 'muscular' ? muscleFor(o.name, o.parents) : undefined; return e ? { e, side: (o.side ?? 'r') as 'l' | 'r' } : null; }
 /** choose one of the states of the motion of the body that is on screen */
 function setBodyState(i: number) { if (!bodyNow) return; bodyState.set(bodyNow.bm.key, i); syncMotion(); if (labelsOn) labelsDirty = true; }
 
@@ -542,7 +595,7 @@ function layout() {
 }
 let insetKey = '';
 /** Nothing to show on the card: on the Explore page with nothing tapped, opened or chosen, and no motion playing. */
-const cardEmpty = () => tab === 'explore' && !selected && !focus && !study && $('player').hidden && !browsing;
+const cardEmpty = () => tab === 'explore' && !selected && !focus && !study && $('player').hidden && !browsing && !actionTarget();
 function setSheet(state: SheetState) {
   if (state === 'peek' && cardEmpty()) state = 'shut';
   sheetState = state;
@@ -567,6 +620,7 @@ sheet.addEventListener('click', (e) => { if (sheetState === 'peek' && !(e.target
 function closeCard() {
   if (tab !== 'explore') { setTab('explore'); if (sheetState !== 'shut' && !selected && !focus && !study) setSheet('shut'); return; }
   if (browsing) { browsing = false; renderSelection(); }
+  if (actionTarget() && !selected) { startAction(null); return; }
   if (selected) { select(null); if (!focus && !study && $('player').hidden) setSheet('shut'); else setSheet('peek'); return; }
   if (focus && !focus.quiz) { $('back').click(); return; }
   if (study) { wholeBody(); return; }
@@ -1095,9 +1149,11 @@ function renderSelection() {
     const groups = o.parents.slice(0, 3).map((p) => ({ label: p.replace(/\.g$/, '').replace(/\.$/, ''), ref: p.endsWith('.g') ? p : `${p}+` })).filter((g) => entries(g.ref).length > 1 && g.label !== focus?.title);
     const own = byParent.get(o.name)?.length ? [{ label: o.name, ref: `${o.name}+` }] : [];
     const scope = o.system === 'micro' ? undefined : MICRO.find((x) => x.of(o));          // what it is made of, at the scale of cells
+    const mact = actionOf(o);
     sel.innerHTML = `<h2>${esc(o.name)}${side ? ` <small class="muted">(${side})</small>` : ''}</h2>
       <div class="meta">${layerLabel(o.system)} · ${o.kind ?? o.tissue}${o.optional ? ' · variant structure' : ''}</div>
       ${sex === 'm' ? muscleLine(o) : ''}${o.description ? `<div class="desc">${prose(o.description)}</div>` : ''}
+      ${mact ? `<div class="acts"><button class="pri" data-act="action">${movesOf(mact.e).length ? 'Show action' : 'What it does'}</button>${actionTarget()?.muscle === mact.e.key ? '<button data-act="action-stop">Stop action</button>' : ''}</div>` : ''}
       <div class="acts"><button data-act="isolate">Show alone</button><button data-act="hide">Take away</button><button data-act="zoom">Zoom to</button></div>
       ${scope ? `<div class="acts"><button data-act="micro">Under the microscope: ${esc(scope.title.toLowerCase())}</button></div>` : ''}
       ${[...own, ...groups].length ? `<label>Part of</label><div class="chips-wrap">${[...own, ...groups].map((g) => `<button data-ref="${esc(g.ref)}" data-label="${esc(g.label)}">${esc(g.label)} <i>${entries(g.ref).length}</i></button>`).join('')}</div>` : ''}`;
@@ -1107,6 +1163,7 @@ function renderSelection() {
     act('hide').onclick = () => takeAway(m);
     act('zoom').onclick = () => frameMeshes(byId.get(m.userData.zid) ?? [m], undefined, -1);
     if (scope) act('micro').onclick = () => openMicro(scope.key);
+    if (mact) { sel.querySelector<HTMLButtonElement>('[data-act=action]')!.onclick = () => startAction({ muscle: mact.e.key, side: mact.side }); const stop = sel.querySelector<HTMLButtonElement>('[data-act=action-stop]'); if (stop) stop.onclick = () => { startAction(null); renderSelection(); }; }
     for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-ref]')) b.onclick = () => openGroup(b.dataset.label!, [b.dataset.ref!]);
   } else if (inOrgan) {
     const here = microNow(), down = here ? undefined : MICRO.find((x) => organsOf(x).includes(focus!.title));
@@ -1121,13 +1178,16 @@ function renderSelection() {
     sel.innerHTML = `<div class="study"><h2>${esc(s.label)}<small>MCAT ${s.aamc}</small></h2><div class="desc">${esc(s.blurb)}</div>${gap ? `<div class="gap">${esc(gap)}</div>` : ''}
       <div class="acts">${topics.length ? '<button class="pri" data-act="quiz">Quiz me</button>' : ''}<button data-act="all">Whole body</button></div>
       ${scenes.length ? `<label>Under the microscope</label><div class="chips-wrap">${scenes.map((m) => `<button data-micro="${m.key}">${esc(m.title)}</button>`).join('')}</div>` : ''}
+      ${s.key === 'muscular' || s.key === 'skeletal' ? `<label>Range of motion</label><div class="chips-wrap">${JOINT_ROM.map((j) => `<button data-rom="${j.joint}">${esc(j.label)}</button>`).join('')}</div><p class="hint">Or tap a muscle, then Show action.</p>` : ''}
       ${topics.map((t) => `<label>${esc(t.label)}</label><div class="list">${t.items.map((it, i) => (!it.sex || it.sex === sex ? `<button data-topic="${t.key}" data-i="${i}">${esc(it.label)}</button>` : '')).join('')}</div>`).join('')}</div>`;
     const quizBtn = sel.querySelector<HTMLButtonElement>('[data-act=quiz]'); if (quizBtn) quizBtn.onclick = () => setTab('quiz');
     sel.querySelector<HTMLButtonElement>('[data-act=all]')!.onclick = () => { wholeBody(); };
     for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-micro]')) b.onclick = () => openMicro(b.dataset.micro!);
+    for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-rom]')) b.onclick = () => startAction({ joint: b.dataset.rom as ActionTarget['joint'], side: 'r' });
     for (const b of sel.querySelectorAll<HTMLButtonElement>('[data-topic]')) b.onclick = () => { const it = TOPICS.find((t) => t.key === b.dataset.topic)!.items[+b.dataset.i!]; goTo(it.refs, it.view); };
   } else sel.innerHTML = browsing ? '' : '<p class="hint">Tap a structure on the model to name it, or search for one.</p>';
   syncSystems();
+  renderAction();
   // the card comes when there is something on it, and goes when there is not
   if (tab === 'explore' && sheetState === 'shut' && selected) setSheet('peek');
   else if (sheetState === 'peek' && cardEmpty()) setSheet('shut');
@@ -1376,6 +1436,7 @@ function overviewBox() {
 async function wholeBody(ms = 520) {
   if (tab !== 'explore') setTab('explore');
   study = null; overview = true; browsing = false; sysOnly.clear(); if (focus) { focus = null; microFrom = null; }
+  if (actionTarget()) { setActionTarget(null); renderAction(); }
   select(null);
   for (const n of Object.keys(manifest.systems)) { sysVisible.set(n, n in OVERVIEW.layers); sysOpacity.set(n, OVERVIEW.layers[n] ?? 1); }
   for (const [sys, refs] of Object.entries(OVERVIEW.only)) sysOnly.set(sys, new Set(refs.flatMap(entries).map((o) => o.id)));
@@ -1396,6 +1457,7 @@ async function applyStudy(s: StudySystem, ms = 520) {
   if (tab !== 'explore') setTab('explore');
   if (focus) focus = null;
   select(null);
+  if (actionTarget()) { setActionTarget(null); renderAction(); }
   study = s; overview = false; browsing = false;
   sysOnly.clear();
   const shown = new Set([...Object.keys(s.layers), ...Object.keys(s.only ?? {})]);
@@ -1634,4 +1696,6 @@ renderer.setAnimationLoop((t: number) => {
   // motion: drive the player from a test or the console
   motion: { set: (t: number) => motion.set(t), play: () => motion.play(), pause: () => motion.pause(), step: (i: number) => motion.step(i), state: () => motion.state(), engine: motion,
     // a motion of the body: its states by name, and choosing one
-    states: () => (bodyNow ? bodyNow.states.filter((x) => !x.hidden).map((x) => x.name) : []), setState: (i: number) => setBodyState(i), body: () => bodyNow } };
+    states: () => (bodyNow ? bodyNow.states.filter((x) => !x.hidden).map((x) => x.name) : []), setState: (i: number) => setBodyState(i), body: () => bodyNow,
+    // a muscle's action or a joint's range of motion: anatomy.motion.action({ muscle: 'biceps', side: 'r' }), ({ joint: 'hip', side: 'r' }), or null to stop
+    action: (t: ActionTarget | null) => startAction(t) } };

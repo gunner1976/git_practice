@@ -293,3 +293,17 @@ body[data-card=peek] #hint, body[data-card=open] #hint { opacity:0; }
 #player.bare .pl-states, #player.bare .pl-row, #player.bare .pl-phase, #player.bare .pl-text, #player.bare .pl-list, #player.bare .pl-note, #player.bare .pl-scale, #player.bare .pl-readnote { display:none; }
 #sheet #player.bare { border-bottom:0; margin-bottom:0; padding-bottom:0; }
 #selection:empty { display:none; }
+
+/* a muscle's action, or a joint's range of motion (bodymotion/muscleaction.ts): what it shows, above the player */
+#sheet .action-card { padding:2px 0 8px; }
+.action-card .act-head { display:flex; align-items:center; gap:6px; font-size:15px; }
+.action-card .act-head b { color:#f3d2ad; }
+#sheet .action-card .act-stop, #sheet .action-card .act-go { margin-left:auto; flex:none; min-height:30px; height:30px; padding:0 12px; border-radius:999px; font-size:12.5px; }
+.action-card .act-facts { display:grid; grid-template-columns:auto 1fr; gap:3px 10px; margin:8px 0 4px; font-size:12.5px; line-height:1.4; }
+.action-card .act-facts dt { color:var(--accent); font-size:11px; letter-spacing:.05em; text-transform:uppercase; padding-top:1px; }
+.action-card .act-facts dd { margin:0; color:#cfd2d6; }
+.action-card .act-src { font-size:11.5px; margin:4px 0 0; }
+#panel.peek .action-card .act-facts, #panel.peek .action-card .act-src { display:none; }
+.action-card .act-key { display:block; margin-bottom:3px; color:var(--text); }
+.action-card .act-key i { display:inline-block; width:9px; height:9px; border-radius:50%; margin:0 4px 0 8px; vertical-align:-1px; }
+.action-card .act-key i:first-child { margin-left:0; }

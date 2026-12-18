@@ -98,6 +98,12 @@ const GLSL_LIMBS = /* glsl */`
     float dx = (p.x - mix(a.x, b.x, t)) * s, dz = p.z - mix(a.z, b.z, t);
     float within = dx >= 0.0 ? 1.0 - smoothstep(e.x, e.x + 0.025, dx) : 1.0 - smoothstep(inner, inner + band, -dx);
     return within * (1.0 - smoothstep(e.y, e.y + 0.02, abs(dz))) * smoothstep(-0.04, 0.075, dot(p - sh.xyz, normalize(el.xyz - sh.xyz))) * (below ? 1.0 : 1.0 - smoothstep(0.10, 0.16, sh.y - p.y));
+  }
+  // a part (the head and neck, the lower jaw): past its plane, within a width of its point side to side below a height, between heights
+  float moPartW(int L, vec3 p) {
+    vec4 a = moLm(L, 1), b = moLm(L, 2), c = moLm(L, 3);
+    float lat = max(1.0 - smoothstep(c.x, c.x + c.y, abs(p.x - a.x)), smoothstep(c.z - c.y, c.z, p.y));
+    return smoothstep(a.w, b.w, dot(p - a.xyz, b.xyz)) * lat * smoothstep(c.w - c.y, c.w, p.y);
   }`;
 const pars = (vs: string, colour: boolean) => /* glsl */`
   ${vs.includes('attribute vec2 organ') ? '' : 'attribute vec2 organ;'} ${vs.includes('attribute vec3 ocentre') ? '' : 'attribute vec3 ocentre;'}
@@ -171,7 +177,8 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
       int cls = int(organ.x * 255.0 + 0.5);
       // (a bone is moved whole, by its mesh; so is the articular cartilage that is part of the same organ: looked up for cartilage only, the list being long)
       if (cls == ${classId('cartilage')} && moSpared < -0.5) moSpared = moSparedOrgan() ? 1.0 : 0.0;
-      if (cls != ${classId('bone')} && cls != ${classId('hair')} && moSpared < 0.5) {   // (hair hangs from the head, which a limb does not carry)
+      if (cls != ${classId('bone')} && moSpared < 0.5) {
+        bool hair = cls == ${classId('hair')};                          // (hair hangs from the head, which only a part carries)
         // the skin is one continuous surface, weighed point by point; anything else belongs to the part of the body its
         // middle lies in (a muscle of the thigh does not follow the hand that hangs beside it; nor a sheet of fascia)
         bool cont = cls == ${classId('skin')} || cls == ${classId('skin_in')};
@@ -182,18 +189,20 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
         for (int L = 0; L < ${MAX_LIMBS}; L++) {
           if (L >= uMoLimbs) break;
           vec4 h = moLm(L, 0);
-          if (h.x < 0.5) continue;
+          if (h.x < 0.5 || h.x > 1.5) continue;
           if (own) armHere = max(armHere, moArmW(L, moW, h.w, true, true)); else if (!cont && moArmW(L, oc, h.w, false, true) > 0.5) zone = 1;
         }
         if (!cont && zone == 0) for (int L = 0; L < ${MAX_LIMBS}; L++) { if (L >= uMoLimbs) break; vec4 h = moLm(L, 0); if (h.x < 0.5 && moLegW(L, oc, h.w) > 0.5) zone = 2; }
-        vec3 q = moW;
+        vec3 q = moW + moField;                                         // (a field's move, made at rest, is carried round with the limb)
         ${normals ? 'vec3 qn = normalize(mat3(modelMatrix) * moNrm);' : ''}
         for (int L = 0; L < ${MAX_LIMBS}; L++) {
           if (L >= uMoLimbs) break;
           vec4 h = moLm(L, 0);
           int n = int(h.y + 0.5);
           float m = 0.0;
-          if (h.x > 0.5) { if (cont || zone != 2) m = moArmW(L, moW, h.w, own, zone == 1); if (!cont && zone == 0) n = 1; }   // (what lies on the trunk follows the shoulder only, and only near it)
+          if (h.x > 1.5) m = moPartW(L, moW);
+          else if (hair) m = 0.0;
+          else if (h.x > 0.5) { if (cont || zone != 2) m = moArmW(L, moW, h.w, own, zone == 1); if (!cont && zone == 0) n = 1; }   // (what lies on the trunk follows the shoulder only, and only near it)
           else if (cont || zone != 1) m = moLegW(L, moW, h.w) * (1.0 - armHere);
           if (m <= 0.0) continue;
           for (int k = ${MAX_HINGES - 1}; k >= 0; k--) {                // the farthest joint first, each by its weight at rest: forward kinematics in the rest frame
@@ -207,7 +216,7 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
             ${normals ? 'qn = moRot(rq, qn);' : ''}
           }
         }
-        if (q != moW) { moPos += inverse(mat3(modelMatrix)) * (q - moW); ${normals ? 'moNrm = normalize(inverse(mat3(modelMatrix)) * qn);' : ''} }
+        if (q != moW + moField) { moPos += inverse(mat3(modelMatrix)) * (q - moW - moField); ${normals ? 'moNrm = normalize(inverse(mat3(modelMatrix)) * qn);' : ''} }
       }
     }
   }
@@ -287,7 +296,7 @@ interface FlowRun { mesh: THREE.InstancedMesh; n: number; paths: { p: Float32Arr
 interface SwapRun { meshes: OrganMesh[]; at: number[]; now: number }
 interface RigidRun { base: Kept[]; pivot: THREE.Vector3; axis: THREE.Vector3; angle: number; shift: THREE.Vector3 | null; curve: Curve }
 /** a limbs track as taken up: each limb's hinges (centre, axis, curve, and what each carries), its bones by depth, and how it tells what belongs to it */
-interface LimbRun { kind: 'leg' | 'arm'; s: number; hinges: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; along: THREE.Vector3; from: number; to: number }[]; bones: { base: Kept; depth: number }[]; p: Float32Array }
+interface LimbRun { kind: 'leg' | 'arm' | 'part'; s: number; hinges: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; along: THREE.Vector3; from: number; to: number }[]; bones: { base: Kept; depth: number }[]; p: Float32Array }
 interface FieldRun { lo: THREE.Vector3; size: THREE.Vector3; dims: [number, number, number]; values: Float32Array; curve: Curve; amount: number; mask: Uint8Array; tex: THREE.Data3DTexture }
 interface Kept { mesh: OrganMesh; position: THREE.Vector3; quaternion: THREE.Quaternion; scale: THREE.Vector3; color: THREE.Color; emissive: THREE.Color; culled: boolean }
 
@@ -513,13 +522,18 @@ export class MotionEngine {
     tr.limbs.slice(0, MAX_LIMBS).forEach((l, L) => {
       const r = LIMB_ROW + L, s = l.side === 'l' ? 1 : -1, hinges = l.hinges.slice(0, MAX_HINGES);
       curveData.fill(0, r * W * 4, (r + 1) * W * 4);
-      set(r, 0, [l.kind === 'arm' ? 1 : 0, hinges.length, loop, s]);
+      set(r, 0, [l.kind === 'arm' ? 1 : l.kind === 'part' ? 2 : 0, hinges.length, loop, s]);
       const p = new Float32Array(16);
       if (l.kind === 'leg' && l.groin) {
         const a = P(l.groin.at), d = new THREE.Vector3(...l.groin.dir).normalize();
         set(r, 1, [a.x, a.y, a.z, l.groin.from * per]); set(r, 2, [d.x, d.y, d.z, l.groin.to * per]);
         p.set([a.x, a.y, a.z, l.groin.from * per, d.x, d.y, d.z, l.groin.to * per]);
         region.union(new THREE.Box3(new THREE.Vector3(s > 0 ? -0.03 : -1, -1, -1), new THREE.Vector3(s > 0 ? 1 : 0.03, a.y + 0.12, 1)));
+      } else if (l.kind === 'part' && l.region) {
+        const g = l.region, a = P(g.at), d = new THREE.Vector3(...g.dir).normalize(), above = g.above ?? 10, below = g.below ?? -10;
+        set(r, 1, [a.x, a.y, a.z, g.from * per]); set(r, 2, [d.x, d.y, d.z, g.to * per]); set(r, 3, [g.half * per, g.band * per, above, below]);
+        p.set([a.x, a.y, a.z, g.from * per, d.x, d.y, d.z, g.to * per, g.half * per, g.band * per, above, below]);
+        region.union(new THREE.Box3(new THREE.Vector3(a.x - 0.25, (g.below ?? a.y - 0.1) - 0.05, a.z - 0.25), new THREE.Vector3(a.x + 0.25, a.y + 0.45, a.z + 0.25)));   // (what lies near the plane and above it: the rest of the body keeps its culling)
       } else if (l.line && l.inner) {
         const pts = l.line.map((q) => P(q));
         pts.forEach((q, i) => { set(r, 1 + i, [q.x, q.y, q.z, i < 3 ? l.inner![i] * per : 0]); p.set([q.x, q.y, q.z, i < 3 ? l.inner![i] * per : 0], i * 4); });
@@ -552,7 +566,8 @@ export class MotionEngine {
   /** Where a limbs track carries a point of the body (in the frame the meshes hang in), as the shader does it: `out` gets the move. */
   limbMove(p: THREE.Vector3, centre: THREE.Vector3, cls: number, t: number, out: THREE.Vector3, zid?: string) {
     out.set(0, 0, 0);
-    if (!this.limbRuns.length || cls === classId('bone') || cls === classId('hair')) return out;
+    const hair = cls === classId('hair');
+    if (!this.limbRuns.length || cls === classId('bone') || (hair && !this.limbRuns.some((r) => r.kind === 'part'))) return out;
     const sm = (a: number, b: number, x: number) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
     const leg = (r: LimbRun, q: THREE.Vector3) => { const a = r.p; if (q.x * r.s < -0.005 || q.y > a[1] + 0.12) return 0; return sm(a[3], a[7], (q.x - a[0]) * a[4] + (q.y - a[1]) * a[5] + (q.z - a[2]) * a[6]) * sm(-0.005, 0.025, q.x * r.s); };
     const arm = (r: LimbRun, q: THREE.Vector3, own: boolean, below: boolean) => {
@@ -567,6 +582,7 @@ export class MotionEngine {
       const e = curveData.subarray(((LIMB_ROW + this.limbRuns.indexOf(r)) * W + 5) * 4), within = dx >= 0 ? 1 - sm(e[0], e[0] + 0.025, dx) : 1 - sm(inner, inner + band, -dx);
       return within * (1 - sm(e[1], e[1] + 0.02, Math.abs(dz))) * down * (below ? 1 : 1 - sm(0.10, 0.16, sh[1] - q.y));
     };
+    const part = (r: LimbRun, q: THREE.Vector3) => { const a = r.p, lat = Math.max(1 - sm(a[8], a[8] + a[9], Math.abs(q.x - a[0])), sm(a[10] - a[9], a[10], q.y)); return sm(a[3], a[7], (q.x - a[0]) * a[4] + (q.y - a[1]) * a[5] + (q.z - a[2]) * a[6]) * lat * sm(a[11] - a[9], a[11], q.y); };
     const cont = cls === classId('skin') || cls === classId('skin_in');
     let zone = 0, armHere = 0;
     const own = cont && !!zid && this.armSkin.has(zid);
@@ -575,7 +591,9 @@ export class MotionEngine {
     const q = _w2.copy(p);
     for (const r of this.limbRuns) {
       let n = r.hinges.length, m = 0;
-      if (r.kind === 'arm') { if (cont || zone !== 2) m = arm(r, p, own, zone === 1); if (!cont && !zone) n = 1; } else if (cont || zone !== 1) m = leg(r, p) * (1 - armHere);
+      if (r.kind === 'part') m = part(r, p);
+      else if (hair) m = 0;
+      else if (r.kind === 'arm') { if (cont || zone !== 2) m = arm(r, p, own, zone === 1); if (!cont && !zone) n = 1; } else if (cont || zone !== 1) m = leg(r, p) * (1 - armHere);
       if (m <= 0) continue;
       for (let k = n - 1; k >= 0; k--) {
         const h = r.hinges[k], w = k ? m * sm(h.from, h.to, _v.copy(p).sub(h.c).dot(h.along)) : m;

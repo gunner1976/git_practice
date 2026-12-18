@@ -47,9 +47,9 @@ const ACTIVE_DRAWN = 0.5;
 
 // ---------------------------------------------------------------- how the body is moved (the movement rig's numbers, ../motion.ts)
 /** The leg begins below an oblique plane through the hip joint (the line of the groin), tilted 0.45 outwards per unit down, and is eased in from 35 mm above it to 45 mm below; the knee carries what lies from 45 mm above its centre (eased) to 45 mm below; the ankle from 20 mm above to 20 mm below; the elbow from 35 mm before to 35 mm past its centre, along the forearm. Drawn, as in the movement rig */
-const GROIN_DRAWN = { out: 0.45, from: -0.035, to: 0.045 }, KNEE_EASE_DRAWN = 0.045, ANKLE_EASE_DRAWN = 0.02, ELBOW_EASE_DRAWN = 0.035;
+export const GROIN_DRAWN = { out: 0.45, from: -0.035, to: 0.045 }, KNEE_EASE_DRAWN = 0.045, ANKLE_EASE_DRAWN = 0.02, ELBOW_EASE_DRAWN = 0.035;
 /** What belongs to an arm: within 62, 51 and 62 mm inwards of the line of its bones at the upper arm, forearm and hand, 100 mm outwards and 75 mm forwards or backwards. Measured on the male atlas's skin for the movement rig ("the arm's inner surface lies within 45 mm of the axis all the way down, the chest wall and the hip no closer than 65 mm; the hand's inner edge reaches 60 mm, the thigh beside it is 90 mm away": ../motion.ts); used here for both bodies */
-const ARM_REACH = { inner: [0.062, 0.051, 0.062] as [number, number, number], outer: 0.10, depth: 0.075 };
+export const ARM_REACH = { inner: [0.062, 0.051, 0.062] as [number, number, number], outer: 0.10, depth: 0.075 };
 /** How much slower than life the two strides are played. Drawn */
 const SLOW_DRAWN = 4;
 /** How long each phase is shown in the phase-by-phase state, seconds. Drawn */
@@ -64,10 +64,10 @@ const mid = (a: Vec3, b: Vec3): Vec3 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (
 /** a curve of 101 points over the stride, read at a fraction of it (wrapping round) */
 function at101(c: number[], u: number) { u -= Math.floor(u); const f = u * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)); return c[i] + (c[i + 1] - c[i]) * (f - i); }
 /** the point of P for which `score` is least */
-function least(P: Float32Array, score: (x: number, y: number, z: number) => number): Vec3 { let best = Infinity, k = 0; for (let i = 0; i < P.length; i += 3) { const s = score(P[i], P[i + 1], P[i + 2]); if (s < best) { best = s; k = i; } } return [P[k], P[k + 1], P[k + 2]]; }
-function bounds(P: Float32Array) { const lo: Vec3 = [Infinity, Infinity, Infinity], hi: Vec3 = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < P.length; i += 3) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], P[i + a]); hi[a] = Math.max(hi[a], P[i + a]); } return { lo, hi }; }
+export function least(P: Float32Array, score: (x: number, y: number, z: number) => number): Vec3 { let best = Infinity, k = 0; for (let i = 0; i < P.length; i += 3) { const s = score(P[i], P[i + 1], P[i + 2]); if (s < best) { best = s; k = i; } } return [P[k], P[k + 1], P[k + 2]]; }
+export function bounds(P: Float32Array) { const lo: Vec3 = [Infinity, Infinity, Infinity], hi: Vec3 = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < P.length; i += 3) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], P[i + a]); hi[a] = Math.max(hi[a], P[i + a]); } return { lo, hi }; }
 /** a sphere fitted to points by least squares (x² + y² + z² = 2ax + 2by + 2cz + d), or null where they do not hold one */
-function sphere(P: Float32Array): { c: Vec3; r: number } | null {
+export function sphere(P: Float32Array): { c: Vec3; r: number } | null {
   const n = P.length / 3;
   if (n < 30) return null;
   const A = Array.from({ length: 4 }, () => new Float64Array(5));
@@ -85,25 +85,25 @@ function sphere(P: Float32Array): { c: Vec3; r: number } | null {
   return r2 > 0 ? { c, r: Math.sqrt(r2) } : null;
 }
 /** the points of P that pass a test */
-function only(P: Float32Array, keep: (x: number, y: number, z: number) => boolean) { const out: number[] = []; for (let i = 0; i < P.length; i += 3) if (keep(P[i], P[i + 1], P[i + 2])) out.push(P[i], P[i + 1], P[i + 2]); return Float32Array.from(out); }
+export function only(P: Float32Array, keep: (x: number, y: number, z: number) => boolean) { const out: number[] = []; for (let i = 0; i < P.length; i += 3) if (keep(P[i], P[i + 1], P[i + 2])) out.push(P[i], P[i + 1], P[i + 2]); return Float32Array.from(out); }
 /** turn p about the line through c along the unit axis a by the angle (radians) */
 function turn(p: Vec3, c: Vec3, a: Vec3, angle: number): Vec3 {
   const v = sub(p, c), co = Math.cos(angle), si = Math.sin(angle), d = a[0] * v[0] + a[1] * v[1] + a[2] * v[2];
   const x: Vec3 = [a[1] * v[2] - a[2] * v[1], a[2] * v[0] - a[0] * v[2], a[0] * v[1] - a[1] * v[0]];
   return [c[0] + v[0] * co + x[0] * si + a[0] * d * (1 - co), c[1] + v[1] * co + x[1] * si + a[1] * d * (1 - co), c[2] + v[2] * co + x[2] * si + a[2] * d * (1 - co)];
 }
-const HAND_BONES = ['Scaphoid bone', 'Lunate bone', 'Triquetrum bone', 'Pisiform bone', 'Trapezium bone', 'Trapezoid bone', 'Capitate bone', 'Hamate bone',
+export const HAND_BONES = ['Scaphoid bone', 'Lunate bone', 'Triquetrum bone', 'Pisiform bone', 'Trapezium bone', 'Trapezoid bone', 'Capitate bone', 'Hamate bone',
   ...['First', 'Second', 'Third', 'Fourth', 'Fifth'].map((n) => `${n} metacarpal bone`),
   ...['first', 'second', 'third', 'fourth', 'fifth'].flatMap((n) => [`Proximal phalanx of ${n} finger of hand`, ...(n === 'first' ? [] : [`Middle phalanx of ${n} finger of hand`]), `Distal phalanx of ${n} finger of hand`])];
 
 // ---------------------------------------------------------------- the body's own joint centres
-interface Side { s: number; hip: Vec3; knee: Vec3; ankle: Vec3; shoulder: Vec3; elbow: Vec3; wrist: Vec3; tip: Vec3; foot: Float32Array; head: { femur: number; humerus: number } }
+export interface Side { s: number; hip: Vec3; knee: Vec3; ankle: Vec3; shoulder: Vec3; elbow: Vec3; wrist: Vec3; tip: Vec3; foot: Float32Array; head: { femur: number; humerus: number } }
 /**
  * The joint centres of one side, measured on its bones as loaded. Where a sphere cannot be fitted (the check script
  * gives only the corners of each bone's box), the centre of the head is put 24 mm in from the top and the inner side of
  * the bone's box, a drawn stand-in.
  */
-function side(ctx: BodyCtx, sd: 'l' | 'r'): Side | null {
+export function side(ctx: BodyCtx, sd: 'l' | 'r'): Side | null {
   const s = sd === 'l' ? 1 : -1, P = (ref: string) => ctx.points(`${ref}@${sd}`);
   const femur = P('Femur'), tibia = P('Tibia'), fibula = P('Fibula'), humerus = P('Humerus'), radius = P('Radius'), ulna = P('Ulna'), tipBone = P('Distal phalanx of third finger of hand');
   if ([femur, tibia, fibula, humerus, radius, ulna].some((x) => x.length < 9)) return null;
