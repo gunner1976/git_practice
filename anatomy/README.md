@@ -95,6 +95,16 @@ muscle origin/insertion footprints (kept with a `role`, hidden by default),
 muscular file is split into its own `fascia` system so the muscles are visible
 when the muscular system is shown alone.
 
+The atlas's stomach has a window cut in its front wall: a flat, round opening 49 mm across, in the source file
+itself (VisceralSystem100.fbx), presumably to show its lining: the stomach's child object "Mucosa of stomach" has
+no geometry in that file. Every organ is drawn from the front of its faces only, so the window used to show straight
+through the stomach (a black disc with whatever lay behind). The stomach is now drawn from both sides, its inside
+lifted a little so the inner wall reads (`ATLAS_WINDOWS` in `loader.ts`, `INSIDE_LIGHT_DRAWN` in `materials.ts`),
+and its card and the Digestive view say what the window is. The scanned shape is unchanged. A search of every
+model file for open boundaries (loops of edges that have one triangle, less those met by a neighbouring part's)
+found no other window on an organ: the remaining loops are the cut ends of vessels and tubes,
+the skin's patches, sheets, and the seams of the scanned female bladder (checked on screen: closed).
+
 ## Phase 3: interaction
 
 Raycast selection (three-mesh-bvh) with outline + callout, per-system

@@ -135,6 +135,10 @@ const NOISE3 = /* glsl */`
                mix(mix(tHash(i + vec3(0,0,1)), tHash(i + vec3(1,0,1)), f.x), mix(tHash(i + vec3(0,1,1)), tHash(i + vec3(1,1,1)), f.x), f.y), f.z);
   }`;
 
+/** How much the inside of an organ seen through an atlas window is lifted, as a share of its own colour (drawn: enough for
+ *  the lining to read as the inside of the wall on a phone, not so much that it looks lit from within) */
+export const INSIDE_LIGHT_DRAWN = 0.3;
+
 /** the parts of the eye (visible through the lids, so never drawn farther back in a pose) */
 const EYE = new Set(['eye', 'iris', 'cornea', 'retina']);
 
@@ -265,7 +269,13 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
         ${sectionDiscard('vWorldPos')}`)
       // A mirror-sharp highlight on very smooth tissue can exceed what a half-float buffer holds; the blur passes
       // that follow would then smear an infinity (or a not-a-number) over the whole frame.
-      .replace('#include <opaque_fragment>', `if (any(isnan(outgoingLight)) || any(isinf(outgoingLight))) outgoingLight = vec3(0.0);
+      .replace('#include <opaque_fragment>', `
+        #ifdef ATLAS_WINDOW
+        /* the inside of an organ, seen through a window the atlas cut in its wall (loader.ts, ATLAS_WINDOWS): the wall
+           shades its own inside from every light, so the lining is lifted as if lit through the window */
+        if (!gl_FrontFacing) outgoingLight += diffuseColor.rgb * ${INSIDE_LIGHT_DRAWN.toFixed(3)};
+        #endif
+        if (any(isnan(outgoingLight)) || any(isinf(outgoingLight))) outgoingLight = vec3(0.0);
         outgoingLight = min(outgoingLight, vec3(32.0));
         /* Glass: a see-through skin reads as an outline of the body, faint where it faces the eye and brighter where it
            turns away (its silhouette), in one cool tone, so the organs inside keep their own colours. */

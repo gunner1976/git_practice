@@ -10,7 +10,7 @@ import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { SSSPass } from './sss';
-import { customMesh, loadBytes, loadManifest, loadScan, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
+import { ATLAS_WINDOWS, customMesh, loadBytes, loadManifest, loadScan, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
 import { MICRO, type MicroScene } from './micro';
 import { loadWarp, otherSex, shape, type Sex, type Warp } from './sex';
 import { allTissueMaterials, poseUniforms, setClipPlane, setWholeClasses, sectionRemoves, patchSectionClip, sssUniforms, section } from './materials';
@@ -1391,7 +1391,7 @@ function renderSelection() {
     const mact = actionOf(o);
     sel.innerHTML = `<h2>${esc(o.name)}${side ? ` <small class="muted">(${side})</small>` : ''}</h2>
       <div class="meta">${layerLabel(o.system)} · ${o.kind ?? o.tissue}${o.optional ? ' · variant structure' : ''}</div>
-      ${sex === 'm' ? muscleLine(o) : ''}${o.description ? `<div class="desc">${prose(o.description)}</div>` : ''}
+      ${sex === 'm' ? muscleLine(o) : ''}${ATLAS_WINDOWS[o.id] ? `<div class="gap">${esc(ATLAS_WINDOWS[o.id])}</div>` : ''}${o.description ? `<div class="desc">${prose(o.description)}</div>` : ''}
       ${mact ? `<div class="acts"><button class="pri" data-act="action">${movesOf(mact.e).length ? 'Show action' : 'What it does'}</button>${actionTarget()?.muscle === mact.e.key ? '<button data-act="action-stop">Stop action</button>' : ''}</div>` : ''}
       <div class="acts"><button data-act="isolate">Show alone</button><button data-act="hide">Take away</button><button data-act="zoom">Zoom to</button></div>
       ${scope ? `<div class="acts"><button data-act="micro">Under the microscope: ${esc(scope.title.toLowerCase())}</button></div>` : ''}

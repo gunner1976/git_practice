@@ -119,6 +119,19 @@ const HAIR_PARAMS = { color: [0.035, 0.024, 0.018], roughness: 0.55, sss: 0.0, s
  * end, end): in a pose they are kept on the straight line between the ends of their edge, so that a patch and its
  * neighbour, refined or not, still meet without a gap.
  */
+/** Organs that the atlas itself shows with a window cut in the wall, to look inside. Checked in the source
+ *  (Z-Anatomy VisceralSystem100.fbx, object "Stomach"): a flat, round opening in the front wall of the body of the
+ *  stomach, 49 mm across (radius 24.0 to 25.1 mm about its centre, 1.3 mm out of its plane), which the decimation keeps
+ *  (72 boundary vertices). It is presumably there to show the lining: the stomach's child object "Mucosa of stomach"
+ *  has no geometry in the exported file, so nothing is behind the window but the stomach's own far wall.
+ *  Such an organ is drawn from both sides, so that the window shows the inside of the wall instead of a see-through
+ *  hole (every other organ is drawn from the front only), with its inside lifted a little (materials.ts,
+ *  INSIDE_LIGHT_DRAWN), and its card says what the window is (main.ts). The scanned shape is not changed. A search of
+ *  every model file for open boundaries found no other window in an organ (the rest are the cut ends of vessels and
+ *  tubes, the skin's patches, sheets, and seams between parts; see README, Phase 2). */
+export const ATLAS_WINDOWS: Record<string, string> = {
+  stomach: 'The round opening in the front wall is a window cut by the atlas (Z-Anatomy) to look inside the stomach, not a hole in a real stomach. The atlas names a lining behind it (the mucosa, with its folds), but its files hold no shape for it, so the window shows the inside of the stomach\'s own wall.',
+};
 /** skin that is finely modelled already */
 const FINE_SKIN = /nail|perionyx|auricle|helix|concha|tragus|scapha|lobule|fossa antihelica|antihelix|eyelid|lip|nostril|umbilicus/i;
 /** Load one model file: in one piece, or, where the manifest says it is stored in pieces, piece by piece. */
@@ -468,7 +481,9 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
     const plain = organ.frame === 'f' && cls === 'bone' ? { ...params, color: [0.40, 0.34, 0.25] as [number, number, number], roughness: 0.66, sss: 0.15 } : params;
     // the eyes that come with the skin: moist, but not the mirror that the eye class (made for the cornea) is
     const eyeShell = zid!.startsWith('eye-surface') ? { ...params, roughness: 0.3, clearcoat: 0.35, coat_rough: 0.15, specular: 0.5 } : null;
-    const mat = tissueMaterial(organ.color ? `${name}.${zid}` : name, cls, organ.color ? { ...params, color: organ.color } : eyeShell ? eyeShell : hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : plain, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
+    const windowed = zid! in ATLAS_WINDOWS;
+    const mat = tissueMaterial(organ.color || windowed ? `${name}.${zid}` : name, cls, organ.color ? { ...params, color: organ.color } : eyeShell ? eyeShell : hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : plain, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
+    if (windowed) { mat.side = THREE.DoubleSide; mat.defines = { ...mat.defines, ATLAS_WINDOW: '' }; }   // (its own material: see ATLAS_WINDOWS)
     const mesh = new THREE.Mesh(geom, mat) as unknown as OrganMesh;
     // keep the node transform on the object: quantized (normalized int16) positions cannot hold metres if baked into the attribute
     mesh.applyMatrix4(src.matrixWorld);
