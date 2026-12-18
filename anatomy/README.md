@@ -925,13 +925,13 @@ Every state is labelled **schematic**.
   down the stalk by neurosecretion, to the collecting ducts; a drink ends it); 06, female body only, oxytocin (positive
   feedback in labour; let-down).
 - **The graphs.** Glucose passes through healthy people's measured fasting level, peak and time to peak (Freckmann et
-  al. 2007, continuous monitors), with the fasting range 70–100 mg/dL (OpenStax 17.9); insulin secretion starts at the
+  al. 2007, continuous monitors), with the normal range 70–100 mg/dL (OpenStax 17.9); insulin secretion starts at the
   measured basal 5.4 nmol/h and its drawn bump is scaled so that the 4 h after the meal secrete the measured 63 nmol
   (Polonsky et al. 1988). The cortisol peak is placed inside the 21–40 min window of a meta-analysis (Dickerson and
   Kemeny 2004). Calcium has the normal range 8.8–10.4 mg/dL; osmolality the ADH threshold 280 mOsm/kg and the normal
   285–295 (MSD Manual; Armstrong and Johnson 2018, from Robertson 1973). Everything else on the graphs is drawn and the
   axis says so; the thyroid, calcium and oxytocin states have a drawn time axis. Half-lives (adrenaline, TSH, ADH,
-  oxytocin), the iodine intake and the oxytocin pulses were seen in search results only, and say so.
+  oxytocin), the iodine intake and the oxytocin pulses are from opened sources (Goldstein 2010, Odell 1967, Fabian 1969, Baumann and Dingman 1976, MSD Manual, Uvnäs Moberg 2020).
 - **Time scale.** The graphs are speeded up hundreds of times (the meal: 3.5 h in 42 s), but a hormone reaches any organ
   in about one circulation time (about a minute at rest), which at that speed would be instant: so each dot is drawn
   crossing the body in a few seconds at one drawn speed, and stands for hormone secreted over a stretch of the graph.

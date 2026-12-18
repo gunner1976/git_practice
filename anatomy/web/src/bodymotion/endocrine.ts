@@ -38,27 +38,27 @@ const INS_BASAL = 5.4, INS_MEAL_4H = 63, INS_BASAL_SHARE = 50;
 const INS_PEAK_MIN_DRAWN = 45, GLUCAGON_LOW_DRAWN = 0.65, GLU_LATE_DIP_DRAWN = 76;
 /** The cortisol response to an acute psychological stressor. measured: across 208 laboratory studies "a significant quadratic effect, with a peak 21–40 min from stressor onset"; tasks that were both uncontrollable and social-evaluative still raised cortisol 41–60 min after they ended (0.28 SD), other tasks "returned to baseline levels by 21–40 min poststressor" (Dickerson and Kemeny 2004, Psychol Bull 130:355, "Acute stressors and cortisol responses: a theoretical integration and synthesis of laboratory research"; https://pubmed.ncbi.nlm.nih.gov/15122924/) */
 const CORT_PEAK_MIN = [21, 40] as const;
-/** Adrenaline. measured: secreted with noradrenaline at "approximately a 4 to 1 ratio" (OpenStax A&P 2e, 17.6; https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands). Plasma half-life: seen in a search result only, "typically less than 5 minutes" (StatPearls, Epinephrine; https://www.ncbi.nlm.nih.gov/books/NBK482160/) */
+/** Adrenaline. measured: secreted with noradrenaline at "approximately a 4 to 1 ratio" (OpenStax A&P 2e, 17.6; https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands). Plasma half-life: under 5 min; measured: epinephrine half-time "~3" min (Goldstein et al. 2010, Clin Auton Res 20:331, "Catecholamines 101", table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC3046107/) */
 const ADRENALINE_RATIO = 4, ADRENALINE_HALF_MIN = 5;
 /** The timing of the stress curves that no source here gives a number for: the stressor lasts 15 min (as a typical laboratory task), adrenaline rises within a minute, ACTH peaks 10 min before cortisol. Drawn */
 const STRESSOR_MIN_DRAWN = 15, ACTH_LEAD_MIN_DRAWN = 10, CORT_PEAK_DRAWN = 30;
 /** Thyroid hormones. measured: T4's "long half-life (8 days) serves as a reservoir or prohormone for T3"; "Only one fifth of circulating T3 is secreted directly by the thyroid"; "Approximately 0.3% of total serum T3 and 0.03% of total serum T4 are free" (MSD Manual Professional, Overview of Thyroid Function; https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/thyroid-disorders/overview-of-thyroid-function). "less than one percent of the circulating T3 and T4 remains unbound" (OpenStax A&P 2e, 17.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/17-4-the-thyroid-gland) */
 const T4_HALF_DAYS = 8, T3_SECRETED_SHARE = '1/5', T3_FREE_PCT = 0.3, T4_FREE_PCT = 0.03;
-/** TSH half-life in the blood. seen in a search result only: "ranges from 50 to 80 minutes" (a review found by search, not opened) */
+/** TSH half-life in the blood. measured: "The average t½ in euthyroid subjects was 53.9 minutes", 75 to 97 min in mildly hypothyroid patients (Odell et al. 1967, J Clin Invest 46:953, "Estimation of the Secretion Rate of Thyrotropin in Man"; https://pmc.ncbi.nlm.nih.gov/articles/PMC297099/); the 50 to 80 min seen in a search result spans these */
 const TSH_HALF_MIN = [50, 80] as const;
 /** Calcium. measured: "Normal total serum calcium concentration ranges from 8.8 to 10.4 mg/dL (2.20 to 2.60 mmol/L)"; "approximately 99% of body calcium is in bone"; "PTH increases serum calcium within minutes"; "roughly 1000 mg of calcium is ingested each day", "roughly 200 to 400 mg" absorbed (MSD Manual Professional, Overview of Disorders of Calcium Concentration; https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/electrolyte-disorders/overview-of-disorders-of-calcium-concentration) */
 const CA_NORMAL = [8.8, 10.4] as const, CA_BONE_PCT = 99, CA_INTAKE_MG = 1000, CA_ABSORBED_MG = '200–400';
 /** The calcium story's own values: a fall to 8.6 and a rise to 10.6 mg/dL, just outside the range. Drawn examples */
 const CA_LOW_DRAWN = 8.6, CA_HIGH_DRAWN = 10.6, CA_REST_DRAWN = 9.5;
-/** Iodine. seen in a search result only: the recommended intake for adults is 150 µg a day (NIH Office of Dietary Supplements, Iodine fact sheet; https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/). "dietary iodine is required for the synthesis of T3 and T4" (OpenStax 17.4) */
+/** Iodine. measured: "adequate intake (150 mcg/day)"; "Requirements are higher for pregnant (220 mcg/day) and lactating (290 mcg/day) women" (MSD Manual Professional, Iodine Deficiency; https://www.msdmanuals.com/professional/nutritional-disorders/mineral-deficiency-and-toxicity/iodine-deficiency). "dietary iodine is required for the synthesis of T3 and T4" (OpenStax 17.4) */
 const IODINE_UG = 150;
-/** ADH (vasopressin). measured: the osmotic threshold at which plasma AVP rises from baseline, 280 (272–284) mOsm/kg in 25 normal adults (Robertson et al. 1973, as tabulated by Armstrong and Johnson 2018, Nutrients 10:1928, table 4; "the mean osmotic threshold values range from 280–288"; normal plasma osmolality "285–295 mOsm/kg"; https://pmc.ncbi.nlm.nih.gov/articles/PMC6315424/). Half-life: seen in a search result only, 5 to 15 min (a review found by search) */
-const ADH_THRESHOLD = 280, POSM_NORMAL = [285, 295] as const, ADH_HALF_MIN = [5, 15] as const;
+/** ADH (vasopressin). measured: the osmotic threshold at which plasma AVP rises from baseline, 280 (272–284) mOsm/kg in 25 normal adults (Robertson et al. 1973, as tabulated by Armstrong and Johnson 2018, Nutrients 10:1928, table 4; "the mean osmotic threshold values range from 280–288"; normal plasma osmolality "285–295 mOsm/kg"; https://pmc.ncbi.nlm.nih.gov/articles/PMC6315424/). Half-life: measured, 5.6 min for infused AVP by bioassay (Fabian et al. 1969, J Physiol 204:653; https://pmc.ncbi.nlm.nih.gov/articles/PMC1351579/) and "the mean plasma half-life 24.1 min" with labelled AVP (Baumann and Dingman 1976, J Clin Invest 57:1109; https://pmc.ncbi.nlm.nih.gov/articles/PMC436762/) */
+const ADH_THRESHOLD = 280, POSM_NORMAL = [285, 295] as const, ADH_HALF_MIN = [6, 24] as const;
 /** Urine of a normal person after dehydration. measured: "often > 1.020 specific gravity or > 700 mOsm/kg" (MSD Manual Professional, Central Diabetes Insipidus; https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/pituitary-disorders/central-diabetes-insipidus) */
 const URINE_CONC = 700;
 /** The water story's own values: osmolality drifts from 287 to 296 mOsm/kg over hours without a drink, and comes back after a drink. Drawn */
 const POSM_START_DRAWN = 287, POSM_HIGH_DRAWN = 296;
-/** Oxytocin. seen in a search result only: plasma half-life 3.2 min (bolus) to 4.8 min (infusion) (a review found by search, not opened); breastfeeding causes "an immediate and short lasting (20 minutes) release of oxytocin", pulsatile early after birth, about 5 pulses in 10 minutes (Uvnäs Moberg et al. 2020, PLoS One, "Maternal plasma levels of oxytocin during breastfeeding—A systematic review"; https://pubmed.ncbi.nlm.nih.gov/32756565/) */
+/** Oxytocin. measured: "The median half-life of oxytocin after a single injection of 2 u. was 3·2 min", 4·8 min "when the hormone was infused" (Fabian et al. 1969, J Physiol 204:653, by bioassay; https://pmc.ncbi.nlm.nih.gov/articles/PMC1351579/); breastfeeding causes "an immediate and short lasting (20 minutes) release of oxytocin", pulsatile early after birth, about 5 pulses in 10 minutes (Uvnäs Moberg et al. 2020, PLoS One, "Maternal plasma levels of oxytocin during breastfeeding—A systematic review"; https://pubmed.ncbi.nlm.nih.gov/32756565/) */
 const OXY_HALF_MIN = [3.2, 4.8] as const, OXY_PULSES_10MIN = 5;
 
 // ---------------------------------------------------------------- how it is drawn
@@ -244,7 +244,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       marks: [{ at: muscle, name: 'thigh muscle' }, { at: belly, name: 'belly fat' }],
       traces: [
         graph('Blood glucose', { label: 'glucose', unit: 'mg/dL', min: 60, max: 150 }, { label: 'minutes from the first bite', unit: 'min', min: -30, max: 180 }, [{ name: 'Glucose (CGM means, shape drawn)', color: '#e8e8e8', values: gluC }],
-          [{ y: GLUCOSE_NORMAL[0], label: `${GLUCOSE_NORMAL[0]}` }, { y: GLUCOSE_NORMAL[1], label: `${GLUCOSE_NORMAL[1]} (fasting range, OpenStax)` }], [{ x: 0, label: 'meal' }, { x: GLU_PEAK_MIN, label: 'peak' }]),
+          [{ y: GLUCOSE_NORMAL[0], label: `${GLUCOSE_NORMAL[0]}` }, { y: GLUCOSE_NORMAL[1], label: `${GLUCOSE_NORMAL[1]} (normal range, OpenStax)` }], [{ x: 0, label: 'meal' }, { x: GLU_PEAK_MIN, label: 'peak' }]),
         graph('Hormones from the islets', { label: 'insulin secretion', unit: 'nmol/h', min: 0, max: Math.ceil(peakIns / 5) * 5 + 5 }, { label: 'minutes from the first bite', unit: 'min', min: -30, max: 180 },
           [{ name: 'Insulin secretion', color: hex(C.insulin), values: insC }], [{ y: INS_BASAL, label: 'basal' }]),
         { ...graph('Glucagon (schematic)', { label: 'relative to fasting (drawn)', unit: '×', min: 0.5, max: 1.25 }, { label: 'minutes from the first bite', unit: 'min', min: -30, max: 180 },
@@ -259,7 +259,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { label: 'Insulin, 4 h after a meal', unit: 'nmol', text: String(INS_MEAL_4H) },
         { label: 'Basal share of daily insulin', unit: '%', text: String(INS_BASAL_SHARE) },
       ],
-      readNote: `Glucose: Freckmann 2007 (continuous monitors in healthy people: fasting about ${GLU_FAST}, peak ${GLU_PEAK} mg/dL at 46–50 min); fasting range ${GLUCOSE_NORMAL[0]}–${GLUCOSE_NORMAL[1]} mg/dL: OpenStax 17.9. Insulin: Polonsky 1988 (basal ${INS_BASAL} nmol/h; ${INS_MEAL_4H} nmol in 4 h after breakfast; basal secretion is half the day's insulin). The curves between these points and the glucagon line are drawn.`,
+      readNote: `Glucose: Freckmann 2007 (continuous monitors in healthy people: fasting about ${GLU_FAST}, peak ${GLU_PEAK} mg/dL at 46–50 min); normal range ${GLUCOSE_NORMAL[0]}–${GLUCOSE_NORMAL[1]} mg/dL: OpenStax 17.9. Insulin: Polonsky 1988 (basal ${INS_BASAL} nmol/h; ${INS_MEAL_4H} nmol in 4 h after breakfast; basal secretion is half the day's insulin). The curves between these points and the glucagon line are drawn.`,
       phases: [
         { at: 0, name: 'Fasting: glucagon holds glucose up', text: `Before the meal glucose sits near ${GLU_FAST} mg/dL. Alpha cells (about ${ISLET_PCT.alpha} % of an islet) release glucagon, which reaches the liver first by the portal vein and makes it break down glycogen (glycogenolysis) and make new glucose from amino acids (gluconeogenesis). Beta cells keep up a low basal insulin secretion.`, frame: abdBox, from: fromFront },
         { at: W.t(5), name: 'Glucose absorbed into the portal vein', text: 'Glucose absorbed in the small intestine enters the superior mesenteric and hepatic portal veins and passes the liver before reaching the rest of the body (white dots). Rising glucose reaches the islets in their arterial blood.' },
@@ -310,7 +310,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { label: 'Adrenaline : noradrenaline', unit: '', text: `${ADRENALINE_RATIO} : 1` },
         { label: 'Adrenaline half-life', unit: 'min', text: `< ${ADRENALINE_HALF_MIN}` },
       ],
-      readNote: `Cortisol peak window: Dickerson and Kemeny 2004 (208 studies). Adrenaline 4 : 1 with noradrenaline: OpenStax 17.6; half-life under ${ADRENALINE_HALF_MIN} min: StatPearls, seen in a search result only. The curves are drawn.`,
+      readNote: `Cortisol peak window: Dickerson and Kemeny 2004 (208 studies). Adrenaline 4 : 1 with noradrenaline: OpenStax 17.6; half-life under ${ADRENALINE_HALF_MIN} min (about 3: Goldstein et al. 2010). The curves are drawn.`,
       phases: [
         { at: 0, name: 'A stressor: the hypothalamus responds', text: 'A threat is perceived. The hypothalamus starts two responses at once: a fast one by nerves (sympathetic) and a slow one by hormones (the hypothalamic–pituitary–adrenal axis).', frame: trunkBox, from: fromFront },
         { at: W.t(0.5), name: 'Fast: nerve to the adrenal medulla, adrenaline', text: `Sympathetic preganglionic fibres run from the cord straight to the adrenal medulla (orange), whose chromaffin cells act as postganglionic neurons: they release adrenaline and noradrenaline (about ${ADRENALINE_RATIO} : 1) into the blood within seconds. Adrenaline raises heart rate and contractility, opens the airways, and turns liver and muscle glycogen into glucose: fight or flight.` },
@@ -334,7 +334,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     states.push(state({
       key: 'thyroid', name: 'Thyroid axis', seconds: 14 * 86400, shown, uneven: true,
       span: 'The thyroid loop, drawn over a few weeks',
-      scale: `Schematic: the time axis is not to scale. TSH lasts about ${TSH_HALF_MIN[0]}–${TSH_HALF_MIN[1]} min in the blood, T4 about ${T4_HALF_DAYS} days, so a change in T4 takes days to weeks to settle.`,
+      scale: `Schematic: the time axis is not to scale. TSH has a half-life of about ${TSH_HALF_MIN[0]}–${TSH_HALF_MIN[1]} min in the blood, T4 of about ${T4_HALF_DAYS} days, so a change in T4 takes days to weeks to settle.`,
       note: `Schematic: the order of events and the feedback are textbook (OpenStax 17.4); every curve and the time axis are drawn. The free fractions and T4's half-life are from the MSD Manual. ${shared}`,
       emits: [
         { name: `Iodide from the gut (about ${IODINE_UG} µg a day)`, colour: C.iodine, level: W.curve(iod), n: 10, lanes: [blood(duo, thyroid, { portal: true })] },
@@ -354,7 +354,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { label: 'T3 secreted by the thyroid', unit: 'of T3', text: T3_SECRETED_SHARE },
         { label: 'Iodine needed (adults)', unit: 'µg/day', text: String(IODINE_UG) },
       ],
-      readNote: `T4 half-life ${T4_HALF_DAYS} days, ${T3_SECRETED_SHARE} of T3 secreted directly (the rest made from T4 in the tissues), free T3 ${T3_FREE_PCT} % and T4 ${T4_FREE_PCT} %: MSD Manual. TSH half-life and the iodine intake were seen in search results only. The curves are drawn.`,
+      readNote: `T4 half-life ${T4_HALF_DAYS} days, ${T3_SECRETED_SHARE} of T3 secreted directly (the rest made from T4 in the tissues), free T3 ${T3_FREE_PCT} % and T4 ${T4_FREE_PCT} %: MSD Manual. TSH half-life: Odell et al. 1967 (53.9 min in euthyroid adults); iodine intake: MSD Manual. The curves are drawn.`,
       phases: [
         { at: 0, name: 'Iodide is trapped', text: 'Iodide absorbed from the gut (amber) reaches the thyroid, whose follicular cells pump it in (Na⁺/I⁻ symporter). In the colloid it is oxidised and joined to tyrosines of thyroglobulin: two iodinated tyrosines make T4 (four iodines), or T3 (three). Without iodine no T3 or T4 is made, TSH stays high and the gland swells (a goitre).', frame: neckBox, from: fromFront },
         { at: W.t(8), name: 'T4 falls: TRH from the hypothalamus', text: 'Low T3 and T4 in the blood are sensed by the hypothalamus, which releases thyrotropin-releasing hormone (TRH) into the portal vessels to the anterior pituitary (pink).', frame: headBox, from: fromSide },
@@ -407,7 +407,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { at: W.t(10), name: 'PTH: bone and kidney', text: `PTH reaches bone, where it stimulates osteoclasts (through osteoblasts) to resorb matrix and release calcium (${CA_BONE_PCT} % of body calcium is in bone), and inhibits deposition by osteoblasts. In the kidney it increases calcium reabsorption in the distal tubule, increases phosphate excretion, and switches on 1α-hydroxylase.`, frame: box([kidR, kidL, femur, paraPt], 0.06), from: fromFront },
         { at: W.t(24), name: 'Calcitriol: the gut absorbs more', text: 'The kidney makes calcitriol (1,25-dihydroxyvitamin D, a steroid hormone, amber), which raises calcium absorption in the small intestine (duodenum). Calcium returns to the blood from bone, kidney and gut.' },
         { at: W.t(40), name: 'Negative feedback: PTH falls', text: 'As calcium returns to normal, the parathyroids sense it and stop releasing PTH (violet).', frame: neckBox },
-        { at: W.t(58), name: 'Calcium rises: calcitonin', text: `A calcium-rich meal pushes calcium above its range (${CA_HIGH_DRAWN} mg/dL here). Parafollicular (C) cells of the thyroid release calcitonin (blue), which inhibits osteoclasts and reduces calcium absorption in the gut and reabsorption in the kidney, so calcium falls back. In adults calcitonin plays a minor part; PTH is the main regulator.`, frame: box([thyroid, femur, kidR], 0.06) },
+        { at: W.t(58), name: 'Calcium rises: calcitonin', text: `Calcium rises above its range (${CA_HIGH_DRAWN} mg/dL here). Parafollicular (C) cells of the thyroid release calcitonin (blue), which inhibits osteoclasts and reduces calcium absorption in the gut and reabsorption in the kidney, so calcium falls back. In adults calcitonin plays a minor part; PTH is the main regulator.`, frame: box([thyroid, femur, kidR], 0.06) },
       ],
     }));
   }
@@ -422,7 +422,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     states.push(state({
       key: 'adh', name: 'Water: ADH', seconds: 360 * 60, shown,
       span: 'A morning without a drink, then a large glass of water',
-      scale: `ADH lasts ${ADH_HALF_MIN[0]}–${ADH_HALF_MIN[1]} min in the blood, so it follows osmolality closely.`,
+      scale: `ADH has a half-life of ${ADH_HALF_MIN[0]}–${ADH_HALF_MIN[1]} min in the blood, so it follows osmolality closely.`,
       note: `Schematic: the osmotic threshold of ADH (${ADH_THRESHOLD} mOsm/kg) and the normal range of plasma osmolality (${POSM_NORMAL[0]}–${POSM_NORMAL[1]}) are from Armstrong and Johnson 2018; the osmolality of this example and the ADH curve are drawn. The axons of the supraoptic and paraventricular nuclei down the pituitary stalk are a drawn line through landmarks. ${female ? '' : 'Oxytocin, the other hormone of the posterior pituitary, is a state of the female body: switch to Female. '}${shared}`,
       emits: [
         { name: 'ADH down the stalk (neurosecretion)', colour: C.nerve, level: adhC, n: 18, lanes: [stalkLine] },
@@ -442,7 +442,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { label: 'Normal osmolality', unit: 'mOsm/kg', text: `${POSM_NORMAL[0]}–${POSM_NORMAL[1]}` },
         { label: 'ADH half-life', unit: 'min', text: `${ADH_HALF_MIN[0]}–${ADH_HALF_MIN[1]}` },
       ],
-      readNote: `Threshold (Robertson 1973) and normal range: Armstrong and Johnson 2018, table 4. Half-life: seen in a search result only. The example's curves are drawn.`,
+      readNote: `Threshold (Robertson 1973) and normal range: Armstrong and Johnson 2018, table 4. Half-life: Fabian et al. 1969 (bioassay) to Baumann and Dingman 1976 (labelled AVP). The example's curves are drawn.`,
       phases: [
         { at: 0, name: 'Water lost: osmolality creeps up', text: 'Without a drink, water is lost in breath, sweat and urine; the blood\'s solutes become more concentrated. Osmoreceptors in the hypothalamus shrink as water leaves them, and fire faster.', frame: headBox, from: fromSide },
         { at: W.t(40), name: 'Neurosecretion down the stalk', text: 'ADH is made in the cell bodies of the supraoptic (and paraventricular) nuclei of the hypothalamus, carried down their axons through the pituitary stalk (orange), and stored in the posterior pituitary. When these neurons fire, action potentials release it from the axon terminals into the blood. The posterior pituitary makes no hormone of its own.' },
@@ -467,8 +467,8 @@ function build(ctx: BodyCtx): BodyState[] | null {
     states.push(state({
       key: 'oxytocin', name: 'Oxytocin: labour and let-down', seconds: 12 * 3600, shown, uneven: true,
       span: 'The last hours of labour, the birth, and a first feed (drawn)',
-      scale: `Schematic: the time axis is not to scale (labour lasts hours). Oxytocin lasts ${OXY_HALF_MIN[0]}–${OXY_HALF_MIN[1]} min in the blood, so each burst is brief.`,
-      note: `Schematic: positive feedback in labour and the milk ejection reflex as the textbook gives them (OpenStax 17.3); the curves and the time axis are drawn. Early in breastfeeding oxytocin comes in pulses, about ${OXY_PULSES_10MIN} in 10 min (a systematic review, seen in a search result only). The nerves from the cervix and the nipple are drawn lines through the cord and brainstem; the breast is marked. ${shared}`,
+      scale: `Schematic: the time axis is not to scale (labour lasts hours). Oxytocin has a half-life of ${OXY_HALF_MIN[0]}–${OXY_HALF_MIN[1]} min in the blood, so each burst is brief.`,
+      note: `Schematic: positive feedback in labour and the milk ejection reflex as the textbook gives them (OpenStax 17.3); the curves and the time axis are drawn. Early in breastfeeding oxytocin comes in pulses, about ${OXY_PULSES_10MIN} in 10 min (Uvnäs Moberg et al. 2020, a systematic review). The nerves from the cervix and the nipple are drawn lines through the cord and brainstem; the breast is marked. ${shared}`,
       emits: [
         { name: 'Stretch of the cervix (sensory nerve)', colour: C.tropic, level: W.curve((m) => (m < BIRTH ? wave(m) : 0)), n: 12, lanes: [up(cervix)] },
         { name: 'Suckling (sensory nerve)', colour: C.tropic, level: W.curve((m) => (m >= SUCK ? 1 : 0)), n: 5, lanes: [up(breast)] },
@@ -484,7 +484,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { label: 'Pulses in breastfeeding', unit: 'per 10 min', text: `≈ ${OXY_PULSES_10MIN}` },
         { label: 'Kind of loop', unit: '', text: 'Positive feedback' },
       ],
-      readNote: 'Half-life and pulses: seen in search results only. The curves are drawn.',
+      readNote: 'Half-life: Fabian et al. 1969 (bioassay). Pulses: Uvnäs Moberg et al. 2020. The curves are drawn.',
       phases: [
         { at: 0, name: 'The baby presses on the cervix', text: 'Late in labour the baby\'s head stretches the cervix. Stretch receptors send signals up the cord and brainstem to the paraventricular and supraoptic nuclei of the hypothalamus (blue).', frame: box([uterus, hyp], 0.08), from: fromFront },
         { at: W.t(6), name: 'Oxytocin released from the posterior pituitary', text: 'Their axons carry oxytocin down the stalk and release it into the blood from the posterior pituitary (pink dots), like ADH.' },
