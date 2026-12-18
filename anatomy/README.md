@@ -474,7 +474,7 @@ diagram (aortic, left ventricular and left atrial pressure; left ventricular vol
 valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/heartbeat.ts`.
 
 - **What drives it.** The left ventricle's volume over one beat, drawn between textbook landmarks: 75 a minute, atrial
-  systole 100 ms beginning 25 ms into the P wave, ventricular systole (S1 to S2) 270 ms, the impulse 50 ms from the SA
+  systole 100 ms beginning 25 ms into the P wave, ventricular systole (S1 to S2) 315 ms (Bombardini et al. 2008, at rest), the impulse 50 ms from the SA
   to the AV node, 100 ms in the AV node, 25 ms to the Purkinje fibres and 75 ms through the ventricular muscle (OpenStax
   A&P 2e, 19.2 to 19.4); EDV 120 mL, ESV 50 mL, LVEDP 8 to 12 mmHg (Klabunde, cvphysiology.com); 120/80 (OpenStax
   20.2); left atrial pressure inside the wedge pressure's 4 to 12 mmHg (StatPearls); PR, QRS and QT inside their normal

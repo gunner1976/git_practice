@@ -36,7 +36,7 @@ const HR_REST = 75;
 /** Atrial systole. measured: "Atrial systole lasts approximately 100 ms and ends prior to ventricular systole" (OpenStax A&P 2e, 19.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle); "The atria begin contracting approximately 25 ms after the start of the P wave" (OpenStax A&P 2e, 19.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity) */
 const ATRIAL_SYSTOLE = 0.1, ATRIA_AFTER_P = 0.025;
 /** Ventricular systole, from the closing of the AV valves to the closing of the semilunar valves. measured: "two phases, lasting a total of 270 ms"; ventricular diastole "lasts approximately 430 ms" (OpenStax A&P 2e, 19.3). At 75 a minute a beat is 800 ms: 270 + 430 + the 100 ms of atrial systole, which is how they are read here */
-const V_SYSTOLE = 0.27;
+const V_SYSTOLE = 0.315; // S1 to S2 at rest measured by phonocardiography, 315 ± 45 ms at 71 a minute (Bombardini 2008, table 3); OpenStax\'s 270 ms would put S2 before the T wave\'s peak
 /** The path of the impulse. measured: about 50 ms from the SA node to the AV node; about 100 ms through the AV node; about 25 ms from there through the bundle of His and the bundle branches to the Purkinje fibres; the ventricular muscle is all reached "in about 75 ms" (OpenStax A&P 2e, 19.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity). Those steps add to 250 ms; the same section gives the total as about 225 ms */
 const SA_TO_AV = 0.05, AV_DELAY = 0.1, HIS_TO_PURKINJE = 0.025, VENTRICLES_REACHED = 0.075;
 /** The ECG's normal limits. measured: PR interval 0.12 to 0.20 s, QRS 0.06 to 0.10 s, P wave shorter than 0.12 s, QT at most 0.40 s at 70 a minute, QTc at most 0.40 s (University of Utah ECG tutorial, lesson 3; https://ecg.utah.edu/lesson/3). The PR interval here (175 ms) and QRS (75 ms) come from the conduction times above and fall inside these limits; the QT of 380 ms is drawn inside its limit */
@@ -62,7 +62,7 @@ const SBP_REST = 120, DBP_REST = 80;
 /** Left ventricular end-diastolic pressure. measured: 8 to 12 mmHg (Klabunde, https://cvphysiology.com/heart-disease/hd002a) */
 const EDP_REST = 10;
 /** Left atrial pressure, read as the wedge pressure. measured: "The normal pulmonary capillary wedge pressure is between 4 and 12 mmHg" (Nair and Lamaa, Pulmonary Capillary Wedge Pressure, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK557748/). The a, c and v waves and the x and y descents are named in Klabunde's phases; their heights here are drawn inside 4 to 12 */
-const LA_DRAWN = { base: 7, a: 10, c: 8, x: 4, v: 12, y: 5 };
+const LA_DRAWN = { base: 7, a: 10, c: 11, x: 4, v: 12, y: 5 };
 /** During ejection "ventricular pressure normally exceeds outflow tract pressure by a few mmHg", and falls slightly below it late in ejection (Klabunde, https://cvphysiology.com/heart-disease/hd002c, hd002d): 3 mmHg is drawn */
 const EJECT_GRADIENT_DRAWN = 3;
 /** The lowest pressure of the left ventricle, early in filling, and the dip and rise at the aortic valve's closing (the incisura and the dicrotic wave, Klabunde hd002e). Drawn */
@@ -75,19 +75,19 @@ const HR_EX = 150, SV_EX = 130;
 const EX_SYSTOLE_SHARE = 236 / (236 + 250);
 /** How stroke volume rises: end-diastolic volume up a little, end-systolic volume down more. Drawn: the source gives the stroke volume only */
 const EDV_EX_DRAWN = 160;
-/** Blood pressure in exercise: "sharp increments in systolic BP (SBP) and variable changes in diastolic BP"; a peak above 210 mmHg in men is an exaggerated response (Cuspidi et al. 2023, Rev Cardiovasc Med 24:1; https://pmc.ncbi.nlm.nih.gov/articles/PMC11263987/). 170/78 is drawn, well inside a normal response */
+/** Blood pressure in exercise: "sharp increments in systolic BP (SBP) and variable changes in diastolic BP"; a peak above 210 mmHg in men is an exaggerated response (Cuspidi et al. 2023, Rev Cardiovasc Med 24(3):64; https://pmc.ncbi.nlm.nih.gov/articles/PMC11263987/). 170/78 is drawn, well inside a normal response */
 const SBP_EX_DRAWN = 170, DBP_EX_DRAWN = 78;
 /** The PR interval in exercise: the AV node conducts faster under sympathetic drive. 120 ms, the lower limit of normal (Utah, as above), is drawn */
 const PR_EX_DRAWN = 0.12;
 
 // ---------------------------------------------------------------- two conditions
 /** Severe aortic stenosis. measured: "a peak velocity of at least 4.0 m/s, a mean gradient of at least 40 mm Hg, and a valve area of 1.0 cm² or less"; the ventricle compensates by concentric hypertrophy; "Diastolic dysfunction with elevated filling pressures precedes any fall in ejection fraction"; a harsh crescendo-decrescendo systolic ejection murmur; a slow-rising, small-volume carotid pulse (pulsus parvus et tardus); a soft or absent aortic component of S2 (Pujari and Agasthi, Aortic Stenosis, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK557628/). The example's numbers are drawn: a mean gradient of 45 mmHg, the volumes of the normal heart, raised filling pressures */
-const AS_DRAWN = { gradient: 45, sbp: 112, dbp: 78, edp: 20, la: { base: 15, a: 24, c: 16, x: 11, v: 18, y: 13 } };
+const AS_DRAWN = { gradient: 45, sbp: 112, dbp: 78, edp: 20, la: { base: 15, a: 24, c: 21, x: 11, v: 18, y: 13 } };
 /** Heart failure with reduced ejection fraction. measured: HFrEF is an ejection fraction of 40 % or less (Golla, Hajouli and Ludhwani, Heart Failure and Ejection Fraction, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK553115/; Shams, Goyal and Makaryus, Left Ventricular Ejection Fraction, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK459131/: normal 52 to 72 % in men). A third heart sound in an adult "is often pathological ... and caused by ventricular dilation" (Klabunde, https://cvphysiology.com/heart-disease/hd002f). The example's numbers are drawn: a dilated ventricle of 200 mL ejecting 30 %, raised filling pressures, a lower blood pressure, the resting rate kept for comparison */
-const HF_DRAWN = { edv: 200, esv: 140, sbp: 104, dbp: 70, edp: 22, la: { base: 18, a: 22, c: 19, x: 16, v: 26, y: 19 } };
+const HF_DRAWN = { edv: 200, esv: 140, sbp: 104, dbp: 70, edp: 22, la: { base: 18, a: 22, c: 23, x: 16, v: 26, y: 19 } };
 
 // ---------------------------------------------------------------- the moving heart
-/** How far the base of each ventricle comes down towards its apex in systole. measured by cardiac MRI in healthy volunteers: mitral annular plane systolic excursion 14.4 mm and tricuspid annular plane systolic excursion 20.7 mm, men (Andre et al. 2012, J Cardiovasc Magn Reson 14(Suppl 1):P140, tables 1 and 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC3305022/). "the apex is relatively stationary" (Wang et al. 2023, Eur Heart J Cardiovasc Imaging 24:1, M-mode MAPSE 14.0 mm septal and 15.5 mm lateral; https://pmc.ncbi.nlm.nih.gov/articles/PMC10531139/). They are the values at the resting ejection fraction; the excursion is drawn in proportion to the fraction ejected */
+/** How far the base of each ventricle comes down towards its apex in systole. measured by cardiac MRI in healthy volunteers: mitral annular plane systolic excursion 14.4 mm and tricuspid annular plane systolic excursion 20.7 mm, men (Andre et al. 2012, J Cardiovasc Magn Reson 14(Suppl 1):M3, tables 1 and 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC3305022/). "the apex is relatively stationary" (Wang et al. 2023, Eur Heart J Cardiovasc Imaging 24(10):1384-1393, M-mode MAPSE 14.0 mm septal and 15.5 mm lateral; https://pmc.ncbi.nlm.nih.gov/articles/PMC10531139/). They are the values at the resting ejection fraction; the excursion is drawn in proportion to the fraction ejected */
 const MAPSE = 0.0144, TAPSE = 0.0207;
 // (Drawn: the right ventricle is given the left's ejection fraction: the two eject the same stroke volume; the right's larger volume is not modelled.)
 /** How much smaller each atrium is drawn at the height of atrial systole, in each direction (8 %, about a fifth of its volume). Drawn: no measurement of the atria's own emptying is used */
@@ -387,7 +387,7 @@ function beat(p: Params): Beat {
   };
   // ---- left atrial pressure: a wave (atrial systole), c wave (the valve bulging back), x descent (the base pulled down), v wave, y descent
   const L = p.la;
-  const LA = (t: number) => { t = wrap(t, T); return landmarks([[0, L.base], [atrOn + ATRIAL_SYSTOLE * 0.55, L.a], [s1 - 0.005, L.base + 1], [s1 + 0.03, L.c], [ao + 0.09, L.x], [mo, L.v], [mo + 0.07, L.y], [T, L.base]], t); };
+  const LA = (t: number) => { t = wrap(t, T); return landmarks([[0, L.base], [atrOn + ATRIAL_SYSTOLE * 0.55, L.a], [s1 - 0.005, p.edp], [s1 + 0.03, L.c], [ao + 0.09, L.x], [mo, L.v], [mo + 0.07, L.y], [T, L.base]], t); };
   // ---- left ventricular pressure
   /** the stiffness of the filling ventricle: pressure rises with the fourth power of the share of filling, from its lowest to the end-diastolic pressure (drawn); the lowest is raised with the end-diastolic pressure */
   const lvMin = LV_MIN_DRAWN + Math.max(0, p.edp - EDP_REST) * 0.5;
@@ -498,7 +498,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { label: 'EDV', unit: 'mL', text: fmt(p.edv) }, { label: 'ESV', unit: 'mL', text: fmt(p.esv) }, { label: 'Cardiac output', unit: 'L/min', text: fmt(co, 1) },
       { label: 'Blood pressure', unit: 'mmHg', text: `${p.sbp}/${p.dbp}` }, { label: 'Systole', unit: 'ms', text: fmt(p.sys * 1000) }, { label: 'Diastole', unit: 'ms', text: fmt((T - p.sys) * 1000) },
     ];
-    tracks.push(...traces, { kind: 'readout', items, note: 'Volume and pressures follow the curves. Heart rate, volumes and blood pressure are the sources\' values (or a drawn example, in the two conditions); stroke volume, ejection fraction and cardiac output are worked out from them. Systole is S1 to S2.' });
+    tracks.push(...traces, { kind: 'readout', items, note: 'Volume and pressures follow the curves. Heart rate, volumes and blood pressure are the sources\' values (drawn in part in exercise: EDV and blood pressure; a drawn example in the two conditions); stroke volume, ejection fraction and cardiac output are worked out from them. Systole is S1 to S2.' });
     const motion: Motion = { kind: o.kind, seconds: T, shown: o.shown ?? +(T * 10).toFixed(2), loop: true, span: o.span, note: o.note, scale: o.scale, uneven: o.uneven, phases: o.phases(b), tracks };
     return { key, name, motion };
   };
@@ -510,14 +510,14 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: 0, name: 'SA node fires: P wave', text: `The pacemaker cells of the SA node, in the wall of the right atrium, reach threshold on their own and fire. The impulse spreads through both atria (about ${Math.round(SA_TO_AV * 1000)} ms to reach the AV node): the P wave of the ECG is atrial depolarisation.${add('atria')}`, look: ['Heart.g'], from: VIEW_DRAWN },
       { at: u(SA_TO_AV), name: 'AV node delay; atrial systole', text: `The impulse is held in the AV node (about ${Math.round(p.avDelay * 1000)} ms here), the only electrical path from atria to ventricles, so the atria contract while the ventricles are still relaxed. Atrial systole tops up the ventricles: about ${Math.round(p.kick * 100)} % of their filling (the "atrial kick"); the a wave in the atrial pressure. Mitral and tricuspid valves are open (green).${add('avnode')}` },
       { at: u(SA_TO_AV + p.avDelay), name: 'His–Purkinje: QRS', text: `The bundle of His carries the impulse through the fibrous skeleton into the septum, the bundle branches run down it to the apex, and the Purkinje fibres spread it under the endocardium (about ${Math.round(HIS_TO_PURKINJE * 1000)} ms). The ventricular muscle is reached from the apex up in about ${Math.round(p.qrs * 1000)} ms: the QRS complex. The PR interval (${Math.round(p.pr * 1000)} ms) is mostly the AV node's delay.${add('qrs')}` },
-      { at: u(b.s1), name: 'Isovolumetric contraction', text: `Ventricular pressure rises above atrial pressure and the AV valves close: the first heart sound, S1 ("lub"). The aortic valve is still shut because ventricular pressure is below aortic, so all four valves are closed and the volume cannot change while pressure climbs fast. The papillary muscles pull the chordae tight so the cusps do not bulge back.${add('ivc')}` },
-      { at: u(b.ao), name: 'Ejection', text: `Ventricular pressure passes aortic diastolic pressure (${p.dbp} mmHg) and the semilunar valves open. Blood is ejected fast at first, then more slowly as the T wave (repolarisation) begins; aortic pressure peaks at the systolic ${p.sbp} mmHg. The base of the heart comes down towards the apex and the walls thicken. Meanwhile the atria fill (x descent, then rising to the v wave).${add('eject')}` },
+      { at: u(b.s1), name: 'Isovolumetric contraction', text: `Ventricular pressure rises above atrial pressure and the AV valves close: the first heart sound, S1 ("lub"). The aortic valve is still shut because ventricular pressure is below aortic, so all four valves are closed and the volume cannot change while pressure climbs fast. The papillary muscles pull the chordae tight so the cusps do not turn back into the atria; they bulge back only a little (the c wave).${add('ivc')}` },
+      { at: u(b.ao), name: 'Ejection', text: `Left ventricular pressure passes aortic diastolic pressure (${p.dbp} mmHg), and right ventricular pressure passes pulmonary arterial pressure (about 10 mmHg): the semilunar valves open. Blood is ejected fast at first, then more slowly as the T wave (repolarisation) begins; aortic pressure peaks at the systolic ${p.sbp} mmHg. The base of the heart comes down towards the apex and the walls thicken. Meanwhile the atria fill (x descent, then rising to the v wave).${add('eject')}` },
       { at: u(b.s2), name: 'Isovolumetric relaxation', text: `The ventricles relax, their pressure falls below aortic and the aortic and pulmonary valves snap shut: the second heart sound, S2 ("dub"), and the notch in the aortic trace (incisura). All valves are closed again; ${p.esv} mL stays in the left ventricle (end-systolic volume).${add('ivr')}` },
       { at: u(b.mo), name: 'Rapid filling', text: `Ventricular pressure falls below atrial pressure, the AV valves open and blood that collected in the atria during systole rushes in (y descent). Most filling is passive.${add('rapid')}` },
       { at: u(b.mo + Math.min(0.12, (b.T - b.mo) * 0.55)), name: 'Slow filling (diastasis)', text: `As the ventricle fills it becomes stiffer and inflow slows. Aortic pressure runs down towards its diastolic value as blood leaves the arteries for the tissues; the coronary arteries fill mostly now, in diastole.${add('slow')}` },
     ];
   };
-  const restScale = 'Between the published landmarks the curves are drawn; their heights are the sources\' values, the shapes between them are not. The isovolumetric phases are given drawn durations (50 and 80 ms).';
+  const restScale = 'Between the published landmarks the curves are drawn; the main heights (volumes, 120/80, end-diastolic pressure) are the sources\' values; the atrial waves, the notch and the lowest ventricular pressure are drawn, the shapes between them are not. The isovolumetric phases are given drawn durations (50 and 80 ms).';
 
   // ---- 01 at rest
   const pr = paramsRest();
@@ -558,7 +558,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     phases: (b) => beatPhases(b, phf, {
       atria: `Here the left ventricle is weak and dilated, as after a myocardial infarction or in a dilated cardiomyopathy (heart failure with reduced ejection fraction).`,
       avnode: `The ventricle is already overfull: end-diastolic volume ${HF_DRAWN.edv} mL and end-diastolic pressure ${HF_DRAWN.edp} mmHg. That pressure backs up into the left atrium and the lungs (pulmonary congestion, shortness of breath).`,
-      eject: `Contractility is low, so the ventricle ejects only ${HF_DRAWN.edv - HF_DRAWN.esv} mL of ${HF_DRAWN.edv}: an ejection fraction of ${Math.round(efHF * 100)} % (40 % or less defines HFrEF). The pressure-volume loop sits far to the right and is narrow. Stroke volume is kept up only by the larger filling (Frank-Starling).`,
+      eject: `Contractility is low, so the ventricle ejects only ${HF_DRAWN.edv - HF_DRAWN.esv} mL of ${HF_DRAWN.edv}: an ejection fraction of ${Math.round(efHF * 100)} % (40 % or less defines HFrEF). The pressure-volume loop sits far to the right and is narrow. Stroke volume is kept up in part by the larger filling (Frank-Starling, on a flatter curve than normal) and by sympathetic drive.`,
       rapid: `Blood rushing into a dilated ventricle can be heard as a third heart sound (S3), often abnormal in an adult.`,
     }) });
 
@@ -572,7 +572,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     phases: (b) => [
       { at: 0, name: 'Atrial systole', text: `The SA node fires (P wave) and the atria contract, topping up ventricles that are already about ${100 - Math.round(KICK_REST * 100)} % full. The impulse is held in the AV node, then crosses to the ventricles (QRS). AV valves open, semilunar valves shut. End-diastolic volume is reached: ${EDV_REST} mL, at ${EDP_REST} mmHg.`, look: ['Heart.g'], from: VIEW_DRAWN },
       { at: 0.2, name: 'Isovolumetric contraction', text: `The ventricles contract; the AV valves shut (S1). All four valves are closed: pressure rises steeply, volume stays at ${EDV_REST} mL.` },
-      { at: 0.4, name: 'Ejection', text: `Ventricular pressure exceeds aortic pressure (${DBP_REST} mmHg): the aortic and pulmonary valves open and ${EDV_REST - ESV_REST} mL is ejected; aortic pressure peaks at ${SBP_REST} mmHg. The T wave comes near its end.` },
+      { at: 0.4, name: 'Ejection', text: `Left ventricular pressure exceeds aortic pressure (${DBP_REST} mmHg), and the right ventricle's exceeds pulmonary arterial pressure (about 10 mmHg): the aortic and pulmonary valves open and ${EDV_REST - ESV_REST} mL is ejected; aortic pressure peaks at ${SBP_REST} mmHg. The T wave comes near its end.` },
       { at: 0.6, name: 'Isovolumetric relaxation', text: `The ventricles relax; the semilunar valves shut (S2, the incisura). All valves closed again: pressure falls steeply, volume stays at the end-systolic ${ESV_REST} mL.` },
       { at: 0.8, name: 'Ventricular filling', text: `Ventricular pressure falls below atrial: the AV valves open and the ventricles fill, fast at first (rapid filling), then slowly (diastasis), until the atria contract again.` },
     ] });

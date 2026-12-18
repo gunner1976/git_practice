@@ -81,7 +81,7 @@ export const STUDY: StudySystem[] = [
     key: 'circulatory', label: 'Circulatory system', aamc: '3B',
     blurb: 'Heart, arteries, veins. Know the path of blood through the four chambers and valves, the pulmonary and systemic circuits, and how pressure and resistance change along the vessels.',
     layers: { cardiovascular: 1, integumentary: GHOST }, topics: ['heart', 'conduction', 'heartbeat', 'vessels'],
-    gap: 'Press play to see the heart beat: the motion is computed from published volumes, timings and the measured descent of the base of the heart, not recorded. The valves are shown green while open, not moved, and the impulse is drawn as a colour at its published times. Five states: at rest, exercise, aortic stenosis, heart failure, and one beat phase by phase.',
+    gap: 'Press play to see the heart beat: the motion is worked out from published volumes and timings, with the curves between them drawn, and the measured descent of the base of the heart; it is not recorded. The valves are shown green while open, not moved, and the impulse is drawn as a colour at its published times. Five states: at rest, exercise, aortic stenosis, heart failure, and one beat phase by phase.',
   },
   {
     key: 'lymphatic', label: 'Lymphatic system', aamc: '3B',
@@ -252,7 +252,7 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Sinoatrial (SA) node', refs: ['Sinoatrial (SA) node'], fact: 'Fires first in every beat and so starts the P wave. How often it fires is the heart rate: sympathetic nerves raise it, the vagus nerve lowers it.', view: [-0.9, 0.3, 0.6] },
       { label: 'Atrioventricular (AV) node', refs: ['Atrioventricular (AV) node'], fact: 'Holds the impulse for about a tenth of a second, most of the PR interval, so that the atria finish contracting before the ventricles start. Sympathetic drive shortens the hold.', hide: ['Right atrium', 'Superior vena cava'], view: [-0.6, 0.5, -0.6], inside: true },
       { label: 'Mitral (bicuspid) valve', refs: ['Mitral valve'], fact: 'Shuts as isovolumetric contraction begins (the louder part of S1), and opens when the pressure in the left ventricle falls below the pressure in the left atrium, which starts rapid filling.', hide: ATRIA_OFF, view: VALVES, inside: true },
-      { label: 'Aortic valve', refs: ['Aortic valve'], fact: 'Opens when left ventricular pressure passes the diastolic blood pressure (about 80 mmHg), starting ejection. Its closing is S2 and the notch (incisura) in the arterial pressure trace. Narrowed, it makes a systolic ejection murmur.', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Aortic valve', refs: ['Aortic valve'], fact: 'Opens when left ventricular pressure passes the diastolic blood pressure (about 80 mmHg), starting ejection. Its closing is the first part of S2 (A2, before the pulmonary valve\'s P2) and the notch (incisura) in the arterial pressure trace. Narrowed, it makes a systolic ejection murmur.', hide: ATRIA_OFF, view: VALVES, inside: true },
       { label: 'Left ventricle', refs: ['Left ventricle'], fact: 'Holds about 120 mL at the end of filling and ejects about 70 mL a beat (an ejection fraction near 58 %), at a peak pressure of about 120 mmHg. Plotted as pressure against volume, one beat is a loop.', view: [0.9, 0, 0.5] },
       { label: 'Left atrium', refs: ['Left atrium'], fact: 'Its pressure shows an a wave when it contracts; it then fills while the valve below it is shut, rising to the v wave, and empties fast when that valve opens (the y descent).', view: [0.3, 0.2, -1] },
     ],
