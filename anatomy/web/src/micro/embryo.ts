@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, merge, V, ico, weld, fib, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, merge, V, ico, weld, fib, type MicroPart, type MicroScene, type Motion, type Track, type Vec3, type Key } from './kit.ts';
 
 /**
  * The first week: from the fertilized egg to the blastocyst. In micrometres, then enlarged by one factor.
@@ -72,8 +72,61 @@ function embryo() {
   return { parts, facts };
 }
 
+/**
+ * The first week, as motion: the six drawn stages of the scene shown one after another in one place. Nothing between
+ * the stages is drawn. Two times are from a source (the 16-cell stage, and the end of the week). Labelled 'schematic'.
+ */
+const WEEK = {
+  /** when the embryo of 16 cells reaches the uterus, and when the blastocyst meets its wall. quoted: "Approximately 3 days after fertilization, a 16-cell conceptus reaches the uterus"; it divides on into "a ball of approximately 100 cells"; "At the end of the first week, the blastocyst comes in contact with the uterine wall" (OpenStax Anatomy and Physiology 2e, section 28.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development) */
+  MORULA_DAY: 3, CONTACT_DAY: 7,
+  /** when each of the six stages comes on, as a share of the playing time (after the opening view): zygote, 2, 4 and 8 cells, morula, blastocyst. Drawn: the divisions before day 3 are spaced evenly because no source that could be opened gives their hours */
+  ON_DRAWN: [0.1, 0.26, 0.38, 0.5, 0.62, 0.78] as number[],
+  /** how long the sequence plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 22,
+};
+function firstWeek(): Motion {
+  const C: Vec3[] = [[-200, 110, 0], [0, 110, 0], [200, 110, 0], [-200, -120, 0], [-10, -120, 0], [205, -120, 0]], on = WEEK.ON_DRAWN;
+  /** the space each stage stands in, as built */
+  const room = (k: number): [Vec3, Vec3] => { const up = k < 3, x0 = k === 5 ? 95 : k === 4 ? -100 : C[k][0] - 100, x1 = k === 5 ? 315 : k === 4 ? 95 : C[k][0] + 100; return [[x0, up ? 8 : -232, -125], [x1, up ? 215 : -8, 125]]; };
+  /** stage k: as built for the opening view, then brought to the middle and drawn only in its turn */
+  const stage = (part: string, k: number, piece = false, until?: number): Track => {
+    const keys: Key[] = [{ at: 0, pos: [0, 0, 0], show: true }, { at: on[0], pos: [-C[k][0], -C[k][1], 0], ease: 'step', show: k === 0 }];
+    if (k > 0) keys.push({ at: on[k], show: true });
+    if (k < 5) keys.push({ at: on[k + 1], show: false }); else if (until) keys.push({ at: until, show: false });
+    return piece ? { kind: 'keys', part, within: room(k), keys } : { kind: 'keys', part, keys };
+  };
+  const middle: [Vec3, Vec3] = [[-125, -125, -110], [125, 125, 110]];
+  return {
+    kind: 'schematic', seconds: WEEK.CONTACT_DAY * 86400, shown: WEEK.SHOWN_DRAWN, loop: false, span: 'The first week', uneven: true,
+    units: { per: E.U, origin: [0, 1.2, 0] },
+    note: 'The six drawn stages of this scene, shown one after another in one place and at one scale. Each stage is a drawing, and nothing between the stages is drawn: the picture jumps from one to the next. The embryo does not grow in this week, so the same space holds every stage until the blastocyst swells. The days are textbook ones (OpenStax).',
+    scale: `About ${WEEK.MORULA_DAY} days to the ball of 16 cells and about a week to meeting the wall of the uterus; the divisions before day ${WEEK.MORULA_DAY} are spaced evenly here for want of a source, and the opening view takes no time at all.`,
+    phases: [
+      { at: 0, name: 'Six stages, side by side',
+        text: 'The scene as it is built: the fertilised egg, then 2, 4 and 8 cells, the morula and the blastocyst, at one scale. Play on to see them one after another in one place.' },
+      { at: on[0], name: 'Zygote (day 0)', frame: middle,
+        text: 'Fertilisation takes place in the uterine tube. The sperm\'s entry makes the oocyte finish meiosis II, giving off the second polar body, and hardens the zona pellucida against further sperm. Two pronuclei, one from each parent, each haploid, lie in one cell: the zygote. They do not fuse; their chromosomes meet on the first mitotic spindle.' },
+      { at: on[1], name: 'Cleavage: 2, 4, 8 cells', frame: middle,
+        text: 'The zygote divides by mitosis again and again without growing: the same volume is shared among more and smaller cells (blastomeres), still inside the zona pellucida, as the embryo is carried down the tube. Up to about the 8-cell stage each cell can still form a whole embryo (totipotent).' },
+      { at: on[4], name: `Morula (about day ${WEEK.MORULA_DAY})`, frame: middle,
+        text: `A solid ball of 16 or so cells, named after a mulberry. The cells press tightly together (compaction), and for the first time there is an inside and an outside. About ${WEEK.MORULA_DAY} days after fertilisation it reaches the uterus.` },
+      { at: on[5], name: 'Blastocyst', frame: middle,
+        text: 'Fluid collects inside and the ball becomes a hollow blastocyst of about a hundred cells, with two kinds of cell: the trophoblast, the outer layer, which will make the embryo\'s part of the placenta and later the hormone hCG; and the inner cell mass, which will make the embryo itself and is the source of embryonic stem cells (pluripotent).' },
+      { at: 0.9, name: 'Hatching and implantation', frame: middle,
+        text: 'The blastocyst swells, breaks out of its zona pellucida and, at the end of the first week, meets the lining of the uterus, where the trophoblast begins to burrow in. Implantation anywhere else, most often in the tube, is an ectopic pregnancy.' },
+    ],
+    tracks: [
+      stage('Zygote', 0), stage('Pronuclei', 0),
+      stage('Polar bodies', 0, true), stage('Polar bodies', 1, true), stage('Polar bodies', 2, true),
+      stage('Cleavage: 2, 4 and 8 cells', 1, true), stage('Cleavage: 2, 4 and 8 cells', 2, true), stage('Cleavage: 2, 4 and 8 cells', 3, true),
+      stage('Morula', 4), stage('Trophoblast', 5), stage('Inner cell mass', 5),
+      stage('Zona pellucida', 0, true), stage('Zona pellucida', 1, true), stage('Zona pellucida', 2, true), stage('Zona pellucida', 3, true), stage('Zona pellucida', 4, true), stage('Zona pellucida', 5, true, 0.93),
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'embryo', title: 'The first week: egg to blastocyst', view: [0.2, 0.15, 1], study: ['reproductive'], build: embryo,
+  key: 'embryo', title: 'The first week: egg to blastocyst', view: [0.2, 0.15, 1], study: ['reproductive'], build: embryo, motion: firstWeek(),
   names: ["Zygote", "Pronuclei", "Polar bodies", "Cleavage: 2, 4 and 8 cells", "Morula", "Trophoblast", "Inner cell mass", "Zona pellucida"],
   of: () => false,
   blurb: 'Six stages at one scale: the fertilized egg, cleavage to 2, 4 and 8 cells, the morula, and the blastocyst with its trophoblast and inner cell mass.',

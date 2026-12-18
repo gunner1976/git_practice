@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { type MicroPart, type MicroScene } from './kit.ts';
+import { type MicroPart, type MicroScene, type Motion, type Track, type Vec3, type Key } from './kit.ts';
 
 /**
  * Mitosis in a real cell: one living HeLa cell (a human cancer cell line) followed through division by confocal
@@ -103,8 +103,66 @@ function mitosisreal(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * Mitosis, as motion: the six real moments of the scene shown one after another in one place, as the microscope saw
+ * them. Every frame is recorded data, so the motion is labelled 'recorded'; nothing is drawn between the frames.
+ */
+const LAPSE = {
+  /** the share of the playing time given to the opening view (the six moments side by side, as the scene is built) before the recording plays. A drawing choice */
+  OPENING_DRAWN: 0.1,
+  /** how long the last of the six moments is held, minutes of the recording's own time. A drawing choice */
+  HOLD_LAST_DRAWN: 6.5,
+  /** how long the whole plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 24,
+  /** where each moment's cell stands in the scene, as two corners (um): three in the upper row, three in the lower. measured: our measurement of the file's meshes (micro-mitosisreal.glb), which leaves at least 5 um between one cell and the next */
+  ROOMS: [[-76, -52], [-52, -25.5], [-25.5, 0], [-76, -51.3], [-51.3, -27], [-27, 0]] as [number, number][],
+};
+function timeLapse(): Motion {
+  const T = X.TIMES, open = LAPSE.OPENING_DRAWN, total = T[5] + LAPSE.HOLD_LAST_DRAWN, on = T.map((m) => open + (1 - open) * (m / total));
+  /** the move that puts moment k back where the cell lay under the microscope when the first was taken: the scene sets the six side by side, ROW[0] apart, and the last three a row lower */
+  const back = (k: number): Vec3 => [-(k % 3) * X.ROW[0], k >= 3 ? X.ROW[2] : 0, 0];
+  const room = (k: number): [Vec3, Vec3] => [[LAPSE.ROOMS[k][0], k < 3 ? -26 : -80, -12], [LAPSE.ROOMS[k][1], k < 3 ? 20 : -26, 12]];
+  /** moment k: as built for the opening view, then put back in its place under the microscope and drawn only from its own time to the next */
+  const frame = (part: string, k: number, piece = false): Track => {
+    const keys: Key[] = [{ at: 0, pos: [0, 0, 0], show: true }, { at: open, pos: back(k), ease: 'step', show: k === 0 }];
+    if (k > 0) keys.push({ at: on[k], show: true });
+    if (k < 5) keys.push({ at: on[k + 1], show: false });
+    return piece ? { kind: 'keys', part, within: room(k), keys } : { kind: 'keys', part, keys };
+  };
+  const stages = ['Prophase: chromatin condensing in the nucleus', 'Prometaphase: chromosomes free of the nucleus', 'Metaphase: chromosomes at the plate', 'Anaphase: the two sets moving apart', 'Telophase: a set at each pole', 'Daughter nuclei (two new cells)'];
+  const here: [Vec3, Vec3] = [[-80, -25, -10], [-50, 24, 10]], min = (v: number) => `${v} min`;
+  const perMin = ((1 - open) * LAPSE.SHOWN_DRAWN) / total;
+  return {
+    kind: 'recorded', seconds: total * 60, shown: LAPSE.SHOWN_DRAWN, loop: false, span: 'An hour in the life of one cell', uneven: true,
+    units: { per: X.U, origin: [0, 1.2, 0] },
+    note: `Recorded: each of the six shapes is the real cell and its real chromosomes at one moment, ${T.map((m) => m).join(', ')} minutes from the first picture (Walther and others 2018, Image Data Resource idr0052). The microscope took 40 pictures, ${X.VOXEL[2]} s apart; only these six are in the scene, so 34 are missing and the picture jumps from one to the next: nothing between them is drawn or smoothed. For the moving part each shape is put back where it lay under the microscope (the scene sets them side by side), so the drift of the cell from frame to frame is real too.`,
+    scale: `After the opening view the six pictures follow at their real spacing (${T.map((m) => m).join(', ')} minutes), a minute of the recording to ${perMin.toFixed(2)} s; each is held until the next was taken, and the last for ${LAPSE.HOLD_LAST_DRAWN} minutes' worth.`,
+    phases: [
+      { at: 0, name: 'Six moments of one cell',
+        text: 'The scene as it is built: one living human cell at six moments of the same division, set side by side. Play on to see them in order where the cell actually lay, as a time-lapse of six frames.' },
+      { at: on[0] + 1e-6, name: `Prophase (${min(T[0])})`, frame: here,
+        text: `The chromatin is condensing into chromosomes inside the nucleus, which still has its envelope: the mass is as large as the nucleus, ${X.LUMP[0]} by ${X.LUMP[1]} µm. The DNA was copied earlier, in S phase, so each chromosome is two sister chromatids. Outside the nucleus the two centrosomes are moving apart and the spindle is forming; neither is in this data.` },
+      { at: on[1], name: `Prometaphase (${min(T[1])})`, frame: here,
+        text: `The nuclear envelope has broken down and the chromosomes lie free in the cell as one ragged lump about ${Math.round(X.LUMP[3])} µm across. Spindle microtubules attach to the kinetochore of each chromatid and pull the chromosomes to and fro. The cell has let go of the dish and rounded up.` },
+      { at: on[2], name: `Metaphase (${min(T[2])})`, frame: here,
+        text: `The chromosomes are lined up across the middle of the cell on the metaphase plate, here ${X.PLATE[0]} µm wide and only ${X.PLATE[2]} µm thick, each attached to both poles. The cell waits here until every chromosome is attached (the spindle checkpoint): in this cell the plate stood for several frames.` },
+      { at: on[3], name: `Anaphase (${min(T[3])})`, frame: here,
+        text: `All at once the sister chromatids separate, and each, now a chromosome in its own right, is pulled to its pole. In this frame the two sets are already ${X.APART[0]} µm apart. Anaphase is the shortest stage: the picture taken 1.5 minutes earlier still showed a single mass.` },
+      { at: on[4], name: `Telophase and cytokinesis (${min(T[4])})`, frame: here,
+        text: `A set of chromosomes at each pole, ${X.APART[3]} µm apart; a nuclear envelope re-forms round each and the chromosomes begin to loosen. A ring of actin and myosin is pinching the cell in two between them (cytokinesis): look at the waist of the outline.` },
+      { at: on[5], name: `Two daughter cells (${min(T[5])})`, frame: here,
+        text: `Two cells, each with a nucleus (${X.DAUGHTERS[0]} and ${X.DAUGHTERS[1]} µm³) holding a full copy of the genome, flattening onto the dish again. Each daughter is genetically identical to the parent, has about half its volume, and enters interphase (G1).` },
+    ],
+    tracks: [
+      ...stages.map((s, k) => frame(s, k)),
+      ...stages.map((_, k) => frame('Cell membrane (the outline of the cell)', k, true)),
+      ...stages.map((_, k) => frame('Cytoplasm (where each cell is cut open)', k, true)),
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'mitosisreal', title: 'Mitosis: a real cell dividing', view: [0.1, 0.25, 1], build: mitosisreal,
+  key: 'mitosisreal', title: 'Mitosis: a real cell dividing', view: [0.1, 0.25, 1], build: mitosisreal, motion: timeLapse(),
   names: ["Prophase: chromatin condensing in the nucleus", "Prometaphase: chromosomes free of the nucleus", "Metaphase: chromosomes at the plate", "Anaphase: the two sets moving apart", "Telophase: a set at each pole", "Daughter nuclei (two new cells)", "Cell membrane (the outline of the cell)", "Cytoplasm (where each cell is cut open)"],
   of: () => false,
   blurb: 'One living human cell followed under the microscope for an hour, at six moments: its DNA gathers into a plate, parts into two sets, and the cell pinches in to make two.',

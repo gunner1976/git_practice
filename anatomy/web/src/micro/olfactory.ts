@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * The lining of the roof of the nose and the olfactory bulb above it. In micrometres, then enlarged by one factor.
@@ -79,8 +79,55 @@ function olfactory() {
   return { parts, facts };
 }
 
+/**
+ * Smelling, as motion: a diagram of the order of events from an odorant in the mucus to the olfactory tract. One time
+ * is from a source (the delay of the receptor current); the rest of the timing is a drawing choice. 'schematic'.
+ */
+const SMELL = {
+  /** how long after the odorant arrives the receptor neuron's current begins, ms, and how fast it then dies away (time constant, s). measured: "activated with a long latency of 150-600 ms after the odour solution arrived at the cell"; decay time constant 0.8 to 1.3 s; isolated receptor neurones of the salamander (Firestein, Shepherd and Werblin 1990, J Physiol 430:135; abstract read at Europe PMC; https://europepmc.org/article/MED/2086763). Animal: salamander; no human figure found */
+  LATENCY_MS: [150, 600] as [number, number],
+  /** how long the sequence plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 18,
+};
+function smelling(): Motion {
+  const yE = O.EPI, yL = yE + O.LAMINA, yB = yL + O.BONE, top = yB + 40 + O.GLOM + 140, mid = (top - 14) / 2;
+  const drift: Vec3[][] = Array.from({ length: 14 }, (_, k) => { const x = -185 + k * 28, z = (k % 3 - 1) * 14; return [[x - 30, -52 - (k % 4) * 6, z], [x - 8, -26, z], [x, -7, z]] as Vec3[]; });
+  // impulses in the receptor neurons' axons: short bands that climb from the epithelium to the glomeruli
+  const spikes = Array.from({ length: 128 }, (_, k) => { const t = k / 127, u = (t - 0.46) / 0.05, on = t > 0.46 && t < 0.66 && u - Math.floor(u) < 0.4; return [1, 0.85, 0.25, on ? 0.95 : 0] as [number, number, number, number]; });
+  const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.7, glow = 0.5): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
+  const [l0, l1] = SMELL.LATENCY_MS;
+  return {
+    kind: 'schematic', seconds: l1 / 1000, shown: SMELL.SHOWN_DRAWN, loop: false, span: 'From the odorant arriving to the receptor neuron\'s answer', uneven: true,
+    units: { per: O.U, origin: [0, 1.2 - mid * O.U, 0] },
+    note: 'A diagram of the order of events in smelling, drawn on this scene\'s parts. The dots are odorant molecules, drawn thousands of times too large and not tracked; the bands on the axons mark impulses and are drawn. The one time from a source is the delay before the receptor neuron answers, measured in isolated neurons of the salamander (Firestein, Shepherd and Werblin 1990).',
+    scale: `The receptor neuron's current begins ${l0} to ${l1} ms after the odorant arrives (salamander neurons): a long wait for a nerve cell, because a chain of messengers has to act first. The other steps are not to scale.`,
+    phases: [
+      { at: 0, name: 'An odorant dissolves in the mucus', look: ['Olfactory cilia', 'Supporting cells'],
+        text: 'Breathed-in air carries odorant molecules to the roof of the nose (the nasal cavity is at the bottom of this picture). To be smelt, a molecule must dissolve in the layer of mucus made by the olfactory glands, in which the cilia lie.' },
+      { at: 0.18, name: 'It binds a receptor on a cilium', look: ['Olfactory cilia', 'Supporting cells'],
+        text: 'The receptors are G protein-coupled receptors in the membrane of the cilia. Each receptor neuron makes only one kind out of several hundred, and each kind answers to a range of molecules, so a smell is a pattern across many neurons.' },
+      { at: 0.32, name: 'A receptor potential', look: ['Olfactory receptor neurons', 'Olfactory cilia'],
+        text: `The receptor activates a G protein, which turns on adenylyl cyclase; cAMP rises and opens cation channels, and Na⁺ and Ca²⁺ flow in. The cell depolarises: a graded receptor potential. Because this goes by second messengers it is slow to start, ${l0} to ${l1} ms after the odorant arrives in the cells measured.` },
+      { at: 0.46, name: 'Impulses climb through the skull', look: ['Olfactory receptor neurons', 'Cribriform plate'],
+        text: 'The receptor cell is itself a neuron: a bipolar one, with the cilia on its dendrite. If the potential reaches threshold its own thin, unmyelinated axon fires. The axons gather into bundles (cranial nerve I) and pass up through the holes of the cribriform plate of the ethmoid bone into the olfactory bulb.' },
+      { at: 0.64, name: 'Sorted in a glomerulus', look: ['Glomeruli', 'Mitral cells'],
+        text: 'In the bulb the axons of all the neurons that carry the same receptor converge on the same glomerulus, where they synapse on the dendrites of mitral cells. Each glomerulus stands for one receptor type.' },
+      { at: 0.8, name: 'Mitral cells carry it to the brain', look: ['Mitral cells', 'Glomeruli'],
+        text: 'The axons of the mitral cells form the olfactory tract. It runs to the olfactory cortex and the limbic system (amygdala, hippocampus) without first relaying in the thalamus, the only sense that does so: one reason smells call up memory and emotion so directly.' },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'Odorant molecules (drawn far too large)', paths: drift, count: 70, radius: 1.6, colors: [[0.5, 1, 0.55]], spread: 7, emit: [0.02, 0.22], life: 0.12, hold: 0.6 },
+      lit('Olfactory cilia', [1, 0.8, 0.3], 0.18, 0.26, 0.6, 0.7, 0.8, 0.6),
+      lit('Olfactory receptor neurons', [1, 0.6, 0.2], 0.3, 0.4, 0.62, 0.72, 0.45, 0.2),
+      { kind: 'deform', part: 'Olfactory receptor neurons', mode: 'colour', origin: [0, 0, 0], axis: [0, 1, 0], length: yB + 80, delay: 0.14, colors: spikes, glow: 0.9 },
+      lit('Glomeruli', [1, 0.8, 0.3], 0.62, 0.68, 0.86, 0.94),
+      lit('Mitral cells', [1, 0.5, 0.2], 0.76, 0.82, 0.97, 1, 0.8, 0.7),
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'olfactory', title: 'Smell: nose lining and olfactory bulb', view: [0.2, 0.15, 1], study: ['nervous'], build: olfactory,
+  key: 'olfactory', title: 'Smell: nose lining and olfactory bulb', view: [0.2, 0.15, 1], study: ['nervous'], build: olfactory, motion: smelling(),
   names: ["Olfactory receptor neurons", "Olfactory cilia", "Supporting cells", "Basal cells", "Olfactory (Bowman's) gland", "Cribriform plate", "Glomeruli", "Mitral cells"],
   of: (o) => /olfactory/i.test(o.name),
   blurb: 'From the roof of the nose to the brain: receptor neurons with their cilia, the bone their axons pass through, and the glomeruli and mitral cells of the olfactory bulb.',

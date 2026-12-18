@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, merge, V, tube, loop, plate, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, merge, V, tube, loop, plate, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * A segment of the spinal cord with its roots, and a reflex arc. In millimetres, then enlarged by one factor.
@@ -98,8 +98,60 @@ function cord() {
   return { parts, facts };
 }
 
+/**
+ * The knee jerk, as motion: a diagram of the order of events on the three drawn neurons of the scene. One time is from
+ * a source (tap to the start of the muscle's answer); how that time is shared between the steps is not, so the steps
+ * are shown at lengths chosen for reading and the motion is labelled 'schematic'.
+ */
+const REFLEX = {
+  /** from the tap on the patellar tendon to the start of the answer in the thigh muscle (rectus femoris, surface EMG), ms. measured: 17.68 +/- 3.708 ms in the younger group (mean age 23.8) and 20.92 +/- 3.013 ms in the older (mean age 59.8), 40 healthy people in all (Khatun et al. 2025, Front Neurol 15:1522121; https://pmc.ncbi.nlm.nih.gov/articles/PMC11822941/). Read through a machine summary of the full text, not line by line */
+  LATENCY_MS: 18,
+  /** how long the sequence plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 14,
+};
+function reflexArc(): Motion {
+  const zr = S.LEN / 2 - S.DROOT / 2 - 0.15, zf = S.LEN / 2 + 0.12, zd = zr + S.DROOT / 2 + 0.1, zv = zr + S.VROOT / 2 + 0.1, zn = zr + S.NERVE / 2 + 0.1, zg = zr + S.DRG[1] / 2 + 0.1, E = 23, o = 0.12;
+  // the same points the three neurons are built through, a little in front of them
+  const inPath: Vec3[] = [[E, 0.6, zn + o], [20, 0.9, zn + o], [17.2, 1.3, zd - 0.3 + o], [14.2, 2.2, zg - 0.3 + o], [8.6, 3.8, zg - 0.3 + o], [5.4, 4.3, zd + o], [3.4, 3.9, zd - 0.6 + o], [2.7, 3.2, zf + o], [2.2, 1.6, zf + o], [2.3, -0.6, zf + o], [2.45, -1.55, zf + o]];
+  const side: Vec3[] = [[2.2, 1.6, zf + o], [1.7, 0.9, zf + o], [1.45, 0.45, zf + o]];
+  const inter: Vec3[] = [[1.4, 0.2, zf + o], [1.3, -0.8, zf + o], [1.5, -1.9, zf + o], [1.75, -2.35, zf + o]];
+  const outPath: Vec3[] = [[2.5, -1.95, zf + o], [2.9, -2.8, zf + o], [3.6, -3.4, zv + o], [6.5, -3.6, zv + o], [12.5, -2.1, zv + o], [17.6, 0.5, zv + 0.3 + o], [20, 0.2, zn + o], [E, -0.1, zn + o]];
+  const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.8): Track => ({ kind: 'keys', part, glow: 0.7, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
+  const arc: [Vec3, Vec3] = [[-1, -5.5, 0], [24.5, 6.5, 5]], horn: [Vec3, Vec3] = [[0, -4, 3], [7, 4.8, 5]];
+  const ms = REFLEX.LATENCY_MS;
+  return {
+    kind: 'schematic', seconds: ms / 1000, shown: REFLEX.SHOWN_DRAWN, loop: true, span: 'From the tap on the tendon to the start of the kick', uneven: true,
+    units: { per: S.U, origin: [0, 1.2, 0] },
+    note: 'A diagram of the order of events in the knee-jerk reflex, drawn on the three neurons of this scene. The dots are markers for where the nerve impulse has got to; they are drawn, not tracked, and far larger than an axon. The one time from a source is the whole delay, measured from the tap to the first electrical answer of the thigh muscle in healthy people (Khatun and others 2025).',
+    scale: `From the tap to the muscle's answer takes about ${ms} ms in healthy young adults (about 21 ms in older ones). Almost all of it is the journey along the nerve to the cord and back; the steps are not shown at their true shares of that time, and the muscle and its receptor lie outside the picture.`,
+    phases: [
+      { at: 0, name: 'The tendon is tapped', frame: arc,
+        text: 'The tap stretches the quadriceps muscle for an instant. Stretch receptors inside the muscle (muscle spindles) are pulled, and the sensory neuron wrapped round them fires. The receptor and the muscle are in the thigh, outside this picture; the impulse enters from the right, along the spinal nerve.' },
+      { at: 0.12, name: 'In by the dorsal root', frame: arc,
+        text: 'The impulse runs toward the cord in the sensory (afferent) neuron. Its cell body sits in the dorsal root ganglion, off to the side of the fibre, and the fibre enters the cord by the dorsal root: sensory in at the back. A sensory neuron has no synapse in the ganglion.' },
+      { at: 0.44, name: 'One synapse in the ventral horn', frame: horn,
+        text: 'In the grey matter the sensory fibre ends directly on a motor neuron of the same muscle and excites it. One synapse and two neurons: a monosynaptic reflex, the fastest kind. No signal from the brain is needed, though a branch also carries the news upward.' },
+      { at: 0.56, name: 'The opposing muscle is switched off', frame: horn,
+        text: 'At the same moment a side branch of the sensory fibre excites an inhibitory interneuron, which holds down the motor neuron of the hamstrings, the muscle that would oppose the kick. This is reciprocal inhibition, and it adds a second synapse to that path.' },
+      { at: 0.66, name: 'Out by the ventral root', frame: arc,
+        text: 'The motor (efferent) neuron fires. Its axon leaves the cord by the ventral root: motor out at the front. The two roots join into the spinal nerve, which is why a spinal nerve is mixed and each root is not.' },
+      { at: 0.88, name: 'The muscle contracts', frame: arc,
+        text: `At the neuromuscular junction the motor neuron releases acetylcholine, the quadriceps contracts and the leg kicks. The muscle's first electrical answer comes about ${ms} ms after the tap. A reflex is tested because it needs every link: receptor, sensory fibre, cord segment (L2 to L4 for the knee), motor fibre and muscle.` },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'Impulse in the sensory neuron (a marker)', paths: [inPath], count: 4, radius: 0.24, colors: [[1, 0.85, 0.2]], emit: [0.12, 0.15], life: 0.3, brightness: 1.6 },
+      lit('Sensory neuron', [0.35, 0.65, 1], 0.1, 0.16, 0.44, 0.52),
+      { kind: 'flow', name: 'Impulse in its side branch (a marker)', paths: [side], count: 2, radius: 0.2, colors: [[1, 0.85, 0.2]], emit: [0.5, 0.51], life: 0.06, brightness: 1.6 },
+      lit('Interneuron', [0.3, 1, 0.45], 0.54, 0.58, 0.7, 0.78),
+      { kind: 'flow', name: 'Impulse in the inhibitory interneuron (a marker)', paths: [inter], count: 3, radius: 0.2, colors: [[0.3, 1, 0.5]], emit: [0.57, 0.59], life: 0.08, brightness: 1.5 },
+      lit('Motor neuron', [1, 0.45, 0.3], 0.44, 0.5, 0.9, 0.98),
+      { kind: 'flow', name: 'Impulse in the motor neuron (a marker)', paths: [outPath], count: 4, radius: 0.24, colors: [[1, 0.85, 0.2]], emit: [0.66, 0.69], life: 0.2, brightness: 1.6 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'cord', title: 'Spinal cord and a reflex', view: [0.2, 0.3, 1], study: ['nervous'], organ: ['Spine'], build: cord,
+  key: 'cord', title: 'Spinal cord and a reflex', view: [0.2, 0.3, 1], study: ['nervous'], organ: ['Spine'], build: cord, motion: reflexArc(),
   names: ["Dorsal horn", "Ventral horn", "Intermediate grey matter", "White matter", "Central canal", "Dorsal root", "Dorsal root ganglion", "Ventral root", "Spinal nerve", "Dura mater", "Sensory neuron", "Motor neuron", "Interneuron"],
   of: (o) => /^spinal cord/i.test(o.name),
   blurb: 'A segment of spinal cord cut across: grey and white matter, the two roots and the ganglion of each spinal nerve, and the three neurons of the knee-jerk reflex.',

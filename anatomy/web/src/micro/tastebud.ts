@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * A taste bud in the wall of a papilla of the tongue. In micrometres, then enlarged by one factor. "reference": the
@@ -75,8 +75,51 @@ function tastebud() {
   return { parts, facts };
 }
 
+/**
+ * Tasting, as motion: a diagram of the order of events from a tastant in the saliva to the taste nerve. The one figure
+ * from a source is how short a taste on the tongue people can still name; the timing of the steps is a drawing choice.
+ */
+const TASTE = {
+  /** the lengths of the pulses of taste solution that people could still name, ms. measured: pulses of sodium chloride or saccharin on the tongue lasting 100 to 1000 ms were called "salty" 68 to 83 percent and "sweet" 94 to 100 percent of the time (Kelling and Halpern 1983, Science 219:412; abstract read at Europe PMC; https://europepmc.org/article/MED/6849142). This is how long the stimulus lasted, not how long the cells take */
+  PULSE_MS: [100, 1000] as [number, number],
+  /** how long the sequence plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 16,
+};
+function tasting(): Motion {
+  const R = G.BUD[0] / 2, top = -5, bot = top - G.BUD[1], mid = -(G.EPI + 70) / 2;
+  const fall: Vec3[][] = Array.from({ length: 10 }, (_, k) => { const a = (k / 10) * 2 * Math.PI, r = 14 + (k % 3) * 6; return [[Math.cos(a) * r, 22 + (k % 4) * 4, Math.sin(a) * r * 0.5 + 2], [Math.cos(a) * 3, 3, Math.sin(a) * 2 + 1], [Math.cos(a) * 1.6, top + 2.5, Math.sin(a) * 1.2 + 1]] as Vec3[]; });
+  const spikes = Array.from({ length: 128 }, (_, k) => { const t = k / 127, u = (t - 0.66) / 0.05, on = t > 0.66 && t < 0.9 && u - Math.floor(u) < 0.4; return [1, 0.85, 0.25, on ? 0.95 : 0] as [number, number, number, number]; });
+  const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.7, glow = 0.5): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
+  const [p0, p1] = TASTE.PULSE_MS, bud: [Vec3, Vec3] = [[-R - 6, bot - 8, -R], [R + 6, 26, R]];
+  return {
+    kind: 'schematic', seconds: p1 / 1000, shown: TASTE.SHOWN_DRAWN, loop: false, span: 'A taste lasting one second on the tongue', uneven: true,
+    units: { per: G.U, origin: [0, 1.2 - mid * G.U, 0] },
+    note: 'A diagram of the order of events in tasting, drawn on this scene\'s parts. The dots are molecules of a tastant, drawn far too large and not tracked; the bands on the nerve fibres mark impulses and are drawn. No time for the single steps was found in a source that could be opened; the one figure given is how brief a taste people can still name (Kelling and Halpern 1983).',
+    scale: `Not to scale. What is known from a source: a taste put on the tongue for only ${p0} to ${p1} ms is enough to be named, so the whole chain runs within a second. How that second is shared between the steps is not shown.`,
+    phases: [
+      { at: 0, name: 'Food dissolves in saliva', frame: bud,
+        text: 'Only what is dissolved can be tasted. Saliva carries the tastants over the surface of the tongue and down the sides of the papillae, where the taste buds sit in the epithelium.' },
+      { at: 0.18, name: 'Through the pore to the taste hairs', look: ['Taste pore', 'Taste hairs (microvilli)'],
+        text: 'Each bud opens to the surface by one small pore. The receptor cells push their microvilli (the taste hairs) into it, and that is where their receptors and channels meet the saliva.' },
+      { at: 0.34, name: 'The receptor cell depolarises', look: ['Taste receptor cells', 'Taste hairs (microvilli)'],
+        text: 'Salty is Na⁺ itself entering through ion channels; sour is H⁺. Sweet, bitter and umami molecules bind G protein-coupled receptors, and second messengers release Ca²⁺ inside the cell. By either route the receptor cell depolarises. It is a modified epithelial cell, not a neuron, and it is replaced all through life from the basal cells.' },
+      { at: 0.52, name: 'Transmitter onto the nerve ending', look: ['Taste receptor cells', 'Sensory nerve fibres'],
+        text: 'The depolarised cell releases transmitter at its base onto the ending of a sensory nerve fibre. The receptor cell has no axon of its own: the first neuron of the path begins here.' },
+      { at: 0.66, name: 'Impulses to the brainstem', look: ['Sensory nerve fibres', 'Basal cells'],
+        text: 'The fibre fires. From the front two thirds of the tongue it runs in the facial nerve (VII), from the back third in the glossopharyngeal (IX), from the throat in the vagus (X). All end in the nucleus of the solitary tract in the medulla, and the path goes on through the thalamus to the gustatory cortex.' },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'Tastant molecules (drawn far too large)', paths: fall, count: 44, radius: 0.7, colors: [[0.5, 1, 0.55]], spread: 1.6, emit: [0.02, 0.24], life: 0.14, hold: 0.56 },
+      lit('Taste pore', [1, 0.9, 0.5], 0.16, 0.22, 0.34, 0.4, 0.6, 0.4),
+      lit('Taste hairs (microvilli)', [1, 0.8, 0.3], 0.2, 0.28, 0.56, 0.64, 0.9, 0.8),
+      lit('Taste receptor cells', [1, 0.6, 0.2], 0.34, 0.44, 0.66, 0.78, 0.7, 0.4),
+      { kind: 'deform', part: 'Sensory nerve fibres', mode: 'colour', origin: [0, top - 30, 0], axis: [0, -1, 0], length: G.BUD[1] + 32, delay: 0.12, colors: spikes, glow: 0.9 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'tastebud', title: 'Taste bud', view: [0.25, 0.3, 1], study: ['nervous', 'digestive'], build: tastebud,
+  key: 'tastebud', title: 'Taste bud', view: [0.25, 0.3, 1], study: ['nervous', 'digestive'], build: tastebud, motion: tasting(),
   names: ["Taste receptor cells", "Supporting cells", "Taste hairs (microvilli)", "Taste pore", "Basal cells", "Sensory nerve fibres", "Epithelium of the tongue", "Connective tissue"],
   of: (o) => /^tongue/i.test(o.name),
   blurb: 'One taste bud opened in the epithelium of the tongue: receptor and supporting cells, the taste hairs in the pore, and the nerve fibres that leave it.',

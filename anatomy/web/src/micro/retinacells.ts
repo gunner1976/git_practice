@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, merge, type MicroPart, type MicroScene } from './kit.ts';
+import { box, merge, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * Seven real neurons of the retina, set in their layers at one scale: tracings of single cells from NeuroMorpho.Org
@@ -111,8 +111,54 @@ function retinacells(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * "Light on" and "light off", as motion, on the real cells of the scene. The shapes are real; nothing was recorded from
+ * these cells, and the movement (colour laid over whole cells, in the textbook order) is drawn. Labelled 'schematic'.
+ */
+const FLICKER = {
+  /** the rate of flicker a macaque cone answers best, Hz. measured: the response of a cone to a brief flash "resembled the output of a bandpass filter with a peak frequency near 5 Hz", from the membrane current of single cones (Schnapf, Nunn, Meister and Baylor 1990, J Physiol 427:681; abstract read at Europe PMC; https://europepmc.org/article/MED/2100987) */
+  CONE_HZ: 5,
+  /** how long one round plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 16,
+};
+function onAndOff(): Motion {
+  const warm: Vec3 = [1, 0.6, 0.18], cool: Vec3 = [0.25, 0.5, 1], fire: Vec3 = [1, 0.88, 0.35];
+  // each cell: depolarised (warm) or hyperpolarised (blue), by turns. Light comes on at 0.22 and goes off at 0.6
+  const cell = (part: string, dark: Vec3, lit: Vec3, lag: number, glow = 0.3): Track => ({ kind: 'keys', part, glow, keys: [
+    { at: 0, color: dark, tint: 0.55 }, { at: 0.24 + lag, color: dark, tint: 0.55 }, { at: 0.29 + lag, color: lit, tint: 0 }, { at: 0.34 + lag, color: lit, tint: 0.6 }, { at: 0.62 + lag, color: lit, tint: 0.6 },
+    { at: 0.67 + lag, color: dark, tint: 0 }, { at: 0.72 + lag, color: dark, tint: 0.55 }, { at: 1, color: dark, tint: 0.55 }] });
+  return {
+    kind: 'schematic', seconds: 1 / FLICKER.CONE_HZ, shown: FLICKER.SHOWN_DRAWN, loop: true, span: `One round of light on and off, at the ${FLICKER.CONE_HZ} flashes a second a cone follows best`, uneven: true,
+    note: 'The shapes are real: these cells were traced from real retinas. The movement is drawn: nothing was recorded from them. Colour is laid over each whole cell in the textbook order, warm for depolarised and blue for hyperpolarised, to show what its kind of cell does when light comes on and goes off. The cones are not in this scene; they stand just below the outer plexiform layer, whose frame lights while light is on. The rate is from macaque cones (Schnapf and others 1990).',
+    scale: `A macaque cone answers flicker best near ${FLICKER.CONE_HZ} flashes a second, so one round of on and off is taken as a fifth of a second (our arithmetic). The steps within it are not to scale.`,
+    phases: [
+      { at: 0, name: 'Dark: the cone releases glutamate',
+        text: 'In the dark a cone is depolarised and releases glutamate steadily at its foot, in the outer plexiform layer. The OFF bipolar cell is excited by glutamate (ionotropic receptors), so it is depolarised and drives its OFF ganglion cell. The ON bipolar cell is inhibited by the same glutamate (a metabotropic receptor, mGluR6) and is held down.' },
+      { at: 0.22, name: 'Light on: less glutamate', look: ['Outer plexiform layer (drawn frame)', 'OFF midget bipolar cell (macaque)', 'ON midget bipolar cell (macaque)'],
+        text: 'Light hyperpolarises the cone, and it releases less glutamate. Nothing has been added to the synapse; something has been taken away. The horizontal cell, which glutamate also excites, hyperpolarises too and passes the change sideways to neighbouring cones.' },
+      { at: 0.34, name: 'ON cell up, OFF cell down', look: ['OFF midget bipolar cell (macaque)', 'ON midget bipolar cell (macaque)', 'Midget ganglion cell (macaque)'],
+        text: 'Freed from glutamate, the ON bipolar cell depolarises: one transmitter, opposite effects, because the two kinds of bipolar cell carry different receptors. The OFF bipolar cell loses its drive and hyperpolarises. Both changes are graded potentials.' },
+      { at: 0.46, name: 'The OFF ganglion cell falls silent', look: ['Midget ganglion cell (macaque)', 'OFF midget bipolar cell (macaque)'],
+        text: 'The midget ganglion cell shown is an OFF cell, wired to the OFF bipolar cell below it, so while the light is on it fires less. An ON ganglion cell, driven by the ON bipolar cell, would be firing now; that one is not among the traced cells.' },
+      { at: 0.6, name: 'Light off', look: ['Outer plexiform layer (drawn frame)', 'OFF midget bipolar cell (macaque)', 'ON midget bipolar cell (macaque)'],
+        text: 'The cone depolarises again and its glutamate returns. The OFF bipolar cell is excited; the ON bipolar cell is shut down again.' },
+      { at: 0.74, name: 'The OFF ganglion cell fires', look: ['Midget ganglion cell (macaque)', 'OFF midget bipolar cell (macaque)'],
+        text: 'The OFF bipolar cell releases glutamate onto the OFF midget ganglion cell, which fires a burst of action potentials: "it got darker here". Two channels, ON and OFF, leave the eye side by side, so both brightening and darkening are reported by an increase in firing.' },
+    ],
+    tracks: [
+      { kind: 'keys', part: 'Outer plexiform layer (drawn frame)', glow: 0.9, keys: [{ at: 0.2, color: [1, 1, 0.7], tint: 0 }, { at: 0.24, color: [1, 1, 0.7], tint: 0.9 }, { at: 0.6, color: [1, 1, 0.7], tint: 0.9 }, { at: 0.64, color: [1, 1, 0.7], tint: 0 }] },
+      cell('Horizontal cell (macaque)', warm, cool, 0),
+      cell('OFF midget bipolar cell (macaque)', warm, cool, 0.1),
+      cell('ON midget bipolar cell (macaque)', cool, warm, 0.1),
+      { kind: 'keys', part: 'Midget ganglion cell (macaque)', glow: 0.8, keys: [
+        { at: 0, color: fire, tint: 0.5 }, { at: 0.46, color: fire, tint: 0.5 }, { at: 0.52, color: cool, tint: 0 }, { at: 0.56, color: cool, tint: 0.5 }, { at: 0.74, color: cool, tint: 0.5 }, { at: 0.78, color: fire, tint: 0 },
+        { at: 0.8, color: fire, tint: 1 }, { at: 0.83, color: fire, tint: 0.3 }, { at: 0.86, color: fire, tint: 1 }, { at: 0.89, color: fire, tint: 0.3 }, { at: 0.92, color: fire, tint: 1 }, { at: 1, color: fire, tint: 0.5 }] },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'retinacells', title: 'Real retinal neurons: seven traced cells', view: [0.3, 0.35, 1], study: ['nervous'], organ: ['Eye'], first: 'OFF midget bipolar cell (macaque)', wide: 2.6, build: retinacells,
+  key: 'retinacells', title: 'Real retinal neurons: seven traced cells', view: [0.3, 0.35, 1], study: ['nervous'], organ: ['Eye'], first: 'OFF midget bipolar cell (macaque)', wide: 2.6, build: retinacells, motion: onAndOff(),
   names: ["Midget ganglion cell (macaque)", "OFF midget bipolar cell (macaque)", "ON midget bipolar cell (macaque)", "Horizontal cell (macaque)", "AII amacrine cell (human)", "Narrow-field ganglion cell (human)", "Wide-field ganglion cell (human)", "Outer plexiform layer (drawn frame)", "Inner nuclear layer (drawn frame)", "Inner plexiform layer (drawn frame)", "Ganglion cell layer (drawn frame)"],
   of: (o) => /^(retina|macula|fovea|optic disc)/i.test(o.name),
   blurb: 'Seven real nerve cells of the retina, traced branch by branch and set in their layers at one scale: a horizontal cell, two bipolar cells and a midget ganglion cell from one block of a macaque\'s retina, in their true places, beside an amacrine cell and two ganglion cells from human retinas.',

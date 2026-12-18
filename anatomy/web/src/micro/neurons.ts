@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { type MicroPart, type MicroScene } from './kit.ts';
+import { type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * Five real neurons, side by side at one scale: tracings of single dye-filled cells from NeuroMorpho.Org (CC BY 4.0),
@@ -110,8 +110,49 @@ function neurons(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * From input to output in one neuron, as motion, on the five real cells. The shapes are real; nothing was recorded from
+ * these cells. Colour is laid over whole parts in the textbook order: dendrites, cell body, axon. Labelled 'schematic'.
+ */
+const SIGNAL = {
+  /** resting potential, threshold and peak of the action potential, mV, and how long the spike lasts, ms. measured: -70 mV "most commonly used"; the voltage-gated sodium channels open at -55 mV; the peak is +30 mV; depolarization and repolarization take place "within approximately 2 milliseconds" (OpenStax Anatomy and Physiology 2e, section 12.4 The Action Potential; https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential) */
+  REST: -70, THRESHOLD: -55, PEAK: 30, SPIKE_MS: 2,
+  /** how long one round plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 16,
+};
+function inToOut(): Motion {
+  const input: Vec3 = [1, 0.85, 0.3], sum: Vec3 = [1, 0.6, 0.15], spike: Vec3 = [1, 0.3, 0.2];
+  const dend = (part: string): Track => ({ kind: 'keys', part, glow: 0.35, keys: [{ at: 0.1, color: input, tint: 0 }, { at: 0.2, color: input, tint: 0.6 }, { at: 0.42, color: input, tint: 0.6 }, { at: 0.56, color: input, tint: 0 }] });
+  const soma = (part: string): Track => ({ kind: 'keys', part, glow: 0.6, keys: [{ at: 0.3, color: sum, tint: 0 }, { at: 0.5, color: sum, tint: 0.9 }, { at: 0.6, color: sum, tint: 0.9 }, { at: 0.72, color: sum, tint: 0 }] });
+  const axon = (part: string): Track => ({ kind: 'keys', part, glow: 0.9, keys: [{ at: 0.55, color: spike, tint: 0 }, { at: 0.58, color: spike, tint: 1 }, { at: 0.7, color: spike, tint: 1 }, { at: 0.8, color: spike, tint: 0 }] });
+  return {
+    kind: 'schematic', seconds: SIGNAL.SPIKE_MS / 1000, shown: SIGNAL.SHOWN_DRAWN, loop: true, span: 'The spike itself', uneven: true,
+    note: 'The shapes are real: each cell was traced from a real neuron. The movement is drawn: nothing was recorded from these cells. Colour is laid over each whole part in the textbook order (input on the dendrites, adding up at the cell body, an impulse in the axon); it does not show where on a dendrite a synapse lies or how fast anything travels. The voltages and the length of the spike are textbook values (OpenStax).',
+    scale: `Only the spike is timed from a source: about ${SIGNAL.SPIKE_MS} ms. The slower build-up on the dendrites before it is not to scale, and all five cells are shown firing together only so that they can be compared.`,
+    phases: [
+      { at: 0, name: 'At rest',
+        text: `Each neuron sits at its resting potential, about ${SIGNAL.REST} mV, inside negative. Whatever its shape, it is read the same way: dendrites and cell body receive, the axon sends.` },
+      { at: 0.1, name: 'Synapses excite the dendrites',
+        text: 'Transmitter from other cells opens ion channels on the dendrites. Each excitatory synapse gives a small depolarisation (an EPSP), each inhibitory one a small hyperpolarisation (an IPSP). These are graded potentials: their size varies, and they fade as they spread. The shape of the tree decides whom the cell listens to: the flat fan of the Purkinje cell, the single tuft of the mitral cell.' },
+      { at: 0.3, name: 'Adding up at the cell body',
+        text: `The potentials from all over the tree add up where the axon leaves the cell body: many synapses at once (spatial summation), or one firing again and again (temporal summation). If the sum reaches threshold, about ${SIGNAL.THRESHOLD} mV, the cell fires; if not, nothing is sent.` },
+      { at: 0.56, name: 'The axon fires',
+        text: `At threshold the voltage-gated Na⁺ channels open and an action potential starts at the beginning of the axon: up to about +${SIGNAL.PEAK} mV and back within about ${SIGNAL.SPIKE_MS} ms. It is all-or-none, the same size every time, and it does not fade as it travels. A stronger input means more spikes a second, not bigger ones.` },
+      { at: 0.78, name: 'Output, and ready again',
+        text: 'At the axon\'s endings the impulse releases transmitter onto the next cells. Behind the impulse the Na⁺ channels are inactivated for a moment (the refractory period), so it runs one way only. For the Purkinje and ganglion cells no axon was traced, so none lights up; they have one.' },
+    ],
+    tracks: [
+      dend('Pyramidal cell: apical dendrite'), dend('Pyramidal cell: basal dendrites'), soma('Pyramidal cell: cell body'), axon('Pyramidal cell: axon'),
+      dend('Purkinje cell: dendritic fan'), soma('Purkinje cell: cell body'),
+      dend('Motor neuron: dendrites'), soma('Motor neuron: cell body'), axon('Motor neuron: axon'),
+      dend('Retinal ganglion cell: dendrites'), soma('Retinal ganglion cell: cell body'),
+      dend('Mitral cell: primary dendrite and tuft'), soma('Mitral cell: cell body'), axon('Mitral cell: axon'),
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'neurons', title: 'Real neurons: five traced cells', view: [0.15, 0.05, 1], organ: ['Brain'], study: ['nervous'], first: 'Pyramidal cell: basal dendrites', wide: 1.25, build: neurons,
+  key: 'neurons', title: 'Real neurons: five traced cells', view: [0.15, 0.05, 1], organ: ['Brain'], study: ['nervous'], first: 'Pyramidal cell: basal dendrites', wide: 1.25, build: neurons, motion: inToOut(),
   names: ["Pyramidal cell: cell body", "Pyramidal cell: apical dendrite", "Pyramidal cell: basal dendrites", "Pyramidal cell: axon", "Purkinje cell: cell body", "Purkinje cell: dendritic fan", "Motor neuron: cell body", "Motor neuron: dendrites", "Motor neuron: axon", "Retinal ganglion cell: cell body", "Retinal ganglion cell: dendrites", "Mitral cell: cell body", "Mitral cell: primary dendrite and tuft", "Mitral cell: lateral dendrites", "Mitral cell: axon"],
   of: (o) => o.system === 'nervous' && (o.tissue === 'brain' || /spinal cord|retina|olfactory/i.test(o.name)),
   blurb: 'Five real nerve cells, traced branch by branch under the microscope and shown at one scale: a pyramidal cell, a Purkinje cell, a motor neuron, a retinal ganglion cell and a mitral cell.',

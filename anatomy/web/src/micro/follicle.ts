@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { blob, rng, merge, V, tube, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * Follicles of the ovary. In micrometres, then enlarged by one factor. "reference": the usual value of histology
@@ -96,8 +96,61 @@ function follicle() {
   return { parts, facts };
 }
 
+/**
+ * Ovulation, as motion: a diagram of the order of events, drawn on the growing follicle of this scene, which is far
+ * smaller than a follicle about to ovulate. One time is from a source (LH rise to ovulation). Labelled 'schematic'.
+ */
+const OVULATION = {
+  /** from the first rise of LH in the blood to ovulation, and from the peak of LH to ovulation, hours. measured: median 32.0 h (95% limits 23.6 to 38.2) from the rise and 16.5 h (9.5 to 23.0) from the peak, in 107 women whose ovaries were looked at during an operation (World Health Organization task force 1980, Am J Obstet Gynecol 138:383; abstract read at Europe PMC; https://europepmc.org/article/MED/6775535) */
+  FROM_RISE_H: 32, FROM_PEAK_H: 16.5,
+  /** how long the corpus luteum lasts if there is no pregnancy, days. quoted: "If no pregnancy occurs within approximately 10 to 12 days, the corpus luteum will degrade into the corpus albicans" (OpenStax Anatomy and Physiology 2e, section 27.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system) */
+  LUTEUM_DAYS: [10, 12] as [number, number],
+  /** the piece of the follicle's wall, and of the ovary's surface over it, that is drawn giving way (two corners each, um), and the way the egg is drawn leaving. Drawing choices: the place is chosen so that the egg passes behind the resting follicles of the scene */
+  HOLE_DRAWN: [[-70, 85, -190], [105, 205, -18]] as [Vec3, Vec3], SURFACE_DRAWN: [[-70, 300, -200], [105, 335, -20]] as [Vec3, Vec3],
+  /** how long the sequence plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 22,
+};
+function ovulation(): Motion {
+  const lh: Vec3 = [1, 0.85, 0.35], lutein: Vec3 = [1, 0.8, 0.2];
+  // the egg's way out: up through the opened wall, behind the resting follicles, and out above the surface
+  const way: [number, Vec3][] = [[0.5, [0, 0, 0]], [0.62, [42, 150, -4]], [0.7, [49, 265, -6]], [0.8, [49, 400, -8]], [0.9, [20, 520, -8]]];
+  const leaves = (part: string): Track => ({ kind: 'keys', part, keys: way.map(([at, pos]) => ({ at, pos })) });
+  const opens = (part: string, box: [Vec3, Vec3], a: number, b: number): Track => ({ kind: 'keys', part, within: box, keys: [{ at: a, scale: 1 }, { at: b, scale: 0.02 }, { at: b + 0.005, show: false }] });
+  const all: [Vec3, Vec3] = [[-220, -300, -240], [290, 420, 160]];
+  const [d0, d1] = OVULATION.LUTEUM_DAYS;
+  return {
+    kind: 'schematic', seconds: OVULATION.FROM_RISE_H * 3600, shown: OVULATION.SHOWN_DRAWN, loop: false, span: 'From the first rise of LH to ovulation', uneven: true,
+    units: { per: G.U, origin: [0, 1.2 - 30 * G.U, 0] },
+    note: 'A diagram of the order of events at ovulation, drawn on the growing follicle of this scene. That follicle is small: one about to ovulate is very much larger and bulges from the surface of the ovary, so the sizes here are wrong for this moment and only the order is shown. The egg leaves with a cloud of cumulus cells around it; in this picture those cells stay where they were built. The time from the rise of LH to ovulation was measured in women (WHO task force 1980).',
+    scale: `Ovulation comes about ${OVULATION.FROM_RISE_H} hours after LH first rises and about ${OVULATION.FROM_PEAK_H} hours after its peak (medians). The first step here, the growth of the follicle, takes far longer than that and the last, the corpus luteum, lasts ${d0} to ${d1} days; neither is to scale.`,
+    phases: [
+      { at: 0, name: 'A follicle grows', frame: all,
+        text: 'In the first half of the cycle FSH makes a group of follicles grow. The cells of the theca interna, under LH, make androgens; the granulosa cells, under FSH, turn them into estradiol. One follicle becomes dominant and the others die back. The oocyte inside has been held in prophase of meiosis I since before birth.' },
+      { at: 0.16, name: 'The LH surge', look: ['Granulosa cells', 'Theca interna'],
+        text: 'Modest estradiol holds LH and FSH down (negative feedback). But the high, sustained estradiol of a dominant follicle does the opposite: it makes the anterior pituitary release a great burst of LH. This switch to positive feedback is the trigger for everything that follows.' },
+      { at: 0.32, name: 'Meiosis resumes', look: ['Oocyte', 'Nucleus of the oocyte', 'Zona pellucida'],
+        text: 'Under LH the oocyte\'s nuclear envelope breaks down and it finishes meiosis I, dividing unequally into a secondary oocyte and a small first polar body. It starts meiosis II at once and stops again at metaphase II. It will finish only if a sperm enters.' },
+      { at: 0.48, name: 'The wall gives way', look: ['Theca externa', 'Granulosa cells', 'Surface epithelium of the ovary'],
+        text: `LH also makes the follicle swell with fluid and release enzymes and prostaglandins that weaken its wall where it meets the surface of the ovary. About ${OVULATION.FROM_RISE_H} hours after LH first rose, the wall and the surface over it open.` },
+      { at: 0.62, name: 'Ovulation', frame: [[-160, -120, -240], [230, 560, 120]],
+        text: 'The secondary oocyte is carried out with the fluid, still inside its zona pellucida and surrounded by cumulus cells (the corona radiata). It is released into the peritoneal cavity, not into a duct, and is swept into the uterine tube by the fimbriae. Fertilisation, if it happens, happens in the tube.' },
+      { at: 0.8, name: 'What is left becomes the corpus luteum', frame: all,
+        text: `The emptied follicle is not finished. Its granulosa and theca cells, still under LH, become the corpus luteum and make progesterone (and estrogen), which readies the lining of the uterus. Without pregnancy it lasts about ${d0} to ${d1} days; with one, hCG from the embryo keeps it going.` },
+    ],
+    tracks: [
+      { kind: 'keys', part: 'Granulosa cells', glow: 0.35, keys: [{ at: 0.14, color: lh, tint: 0 }, { at: 0.2, color: lh, tint: 0.6 }, { at: 0.3, color: lh, tint: 0.15 }, { at: 0.78, color: lutein, tint: 0.1 }, { at: 0.92, color: lutein, tint: 0.75 }] },
+      { kind: 'keys', part: 'Theca interna', glow: 0.35, keys: [{ at: 0.14, color: lh, tint: 0 }, { at: 0.2, color: lh, tint: 0.6 }, { at: 0.3, color: lh, tint: 0.15 }, { at: 0.78, color: lutein, tint: 0.1 }, { at: 0.92, color: lutein, tint: 0.6 }] },
+      // the oocyte's nucleus (germinal vesicle) breaks down as meiosis resumes; the spindle that replaces it is too small to draw
+      { kind: 'keys', part: 'Nucleus of the oocyte', keys: [{ at: 0.32, scale: 1 }, { at: 0.42, scale: 0.25 }, { at: 0.425, show: false }] },
+      opens('Granulosa cells', OVULATION.HOLE_DRAWN, 0.5, 0.6), opens('Theca interna', OVULATION.HOLE_DRAWN, 0.5, 0.6), opens('Theca externa', OVULATION.HOLE_DRAWN, 0.5, 0.6),
+      opens('Surface epithelium of the ovary', OVULATION.SURFACE_DRAWN, 0.56, 0.66),
+      leaves('Oocyte'), leaves('Zona pellucida'),
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'follicle', title: 'Ovary: follicle and egg', view: [0.3, 0.2, 1], study: ['reproductive'], organ: ['Uterus and ovaries'], build: follicle,
+  key: 'follicle', title: 'Ovary: follicle and egg', view: [0.3, 0.2, 1], study: ['reproductive'], organ: ['Uterus and ovaries'], build: follicle, motion: ovulation(),
   names: ["Oocyte", "Nucleus of the oocyte", "Zona pellucida", "Granulosa cells", "Theca interna", "Theca externa", "Capillaries of the theca", "Primordial follicles", "Primary follicle", "Surface epithelium of the ovary"],
   of: (o) => /^ovary/i.test(o.name),
   blurb: 'A growing follicle of the ovary opened up: the egg in its zona pellucida, the granulosa and theca that make its hormones, and the resting follicles under the surface.',

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * The adrenal gland, from its capsule to its core. In micrometres, then enlarged by one factor. "reference": the
@@ -72,8 +72,60 @@ function adrenal() {
   return { parts, facts };
 }
 
+/**
+ * The two answers of the adrenal gland to stress, as motion: a diagram of the order of events. One measurement is from
+ * a source (how far a 20-minute stress raises cortisol); the timing of the steps is a drawing choice. 'schematic'.
+ */
+const STRESS = {
+  /** a standard stress in the laboratory (minutes: getting ready, then the task) and what it does to cortisol in saliva. measured: an anticipation period of 10 min and a test period of 10 min (a speech and mental arithmetic before an audience) "reliably led to 2- to 4-fold elevations above baseline" (Kirschbaum, Pirke and Hellhammer 1993, Neuropsychobiology 28:76; abstract read at Europe PMC; https://europepmc.org/article/MED/8255414) */
+  TEST_MIN: 20, CORTISOL_FOLD: [2, 4] as [number, number],
+  /** epinephrine to norepinephrine as the medulla releases them. quoted: "approximately a 4 to 1 ratio with norepinephrine"; and "Blood flows to each adrenal gland at the adrenal cortex and then drains into the adrenal medulla" (OpenStax Anatomy and Physiology 2e, section 17.6; https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands) */
+  EPI_TO_NOR: 4,
+  /** how long the sequence plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 20,
+};
+function stress(): Motion {
+  const y1 = -D.CAPSULE, y2 = y1 - D.GLOM, y3 = y2 - D.FASC, y4 = y3 - D.RETIC, y5 = y4 - D.MEDULLA, zf = [-80, -20, 60, 120, 180], vy = y4 - 320, o = 9;
+  const nerve: Vec3[][] = [-242, -66, 110, 286].map((x) => [[x - 30, 90, zf[0] + 6 + o], [x, 20, zf[0] + 5 + o], [x, y1 + 5, zf[0] + 5 + o], [x, y1 - 10, zf[1] + 12 + o], [x, y2 + 5, zf[1] + 12 + o], [x, y2 - 12, zf[2] + 2 + o], [x, y3 + 5, zf[2] + 2 + o], [x, y3 - 14, zf[3] + o], [x, y4 + 5, zf[3] + o], [x + 10, y4 - 30, zf[4] - 14 + o], [x + 20, y4 - 70, zf[4] - 6 + o]] as Vec3[]);
+  const vein: Vec3[] = [[-150, vy + 15, 155], [100, vy - 10, 155], [400, vy, 150]];
+  const epi: Vec3[][] = [[[-260, vy + 170, 185], ...vein], [[-60, vy - 190, 185], ...vein.slice(1)], [[200, vy + 180, 185], [250, vy, 136], vein[2]], [[-320, vy - 150, 185], ...vein]];
+  // the sinusoids of the front row, as they are built: straight down from the capsule to the medulla
+  const sx = [-292, -160, -28, 104, 236], zs = 38 + 5;
+  const acth: Vec3[][] = sx.map((x) => [[x, y1, zs], [x, y2 - 200, zs + 24]] as Vec3[]);
+  const cortisol: Vec3[][] = sx.map((x) => [[x, y2 - 200, zs + 24], [x, y3, zs + 24], [x, y4, zs + 84], [x + 20, vy + 40, 150], [400, vy, 140]] as Vec3[]);
+  const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.7, glow = 0.5): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
+  const [f0, f1] = STRESS.CORTISOL_FOLD;
+  return {
+    kind: 'schematic', seconds: STRESS.TEST_MIN * 60, shown: STRESS.SHOWN_DRAWN, loop: false, span: 'A 20-minute stress', uneven: true,
+    units: { per: D.U, origin: [0, 1.2 - (y5 / 2) * D.U, 0] },
+    note: 'A diagram of the adrenal gland\'s two answers to stress, drawn on this scene\'s parts: the fast one by nerve to the medulla, the slow one by ACTH in the blood to the cortex. The dots are a marker for the nerve impulse and molecules of hormone, drawn far too large and not tracked. The measurement is of cortisol in the saliva of people given a standard 20-minute stress (Kirschbaum and others 1993).',
+    scale: `The two answers are not on one clock, and the steps are shown at equal length. The medulla is driven by nerve impulses and answers almost at once; the cortex is driven by a hormone carried in the blood and answers over minutes: a ${STRESS.TEST_MIN}-minute stress test raises cortisol in saliva ${f0}- to ${f1}-fold.`,
+    phases: [
+      { at: 0, name: 'Alarm: sympathetic nerves fire', look: ['Sympathetic nerve fibres', 'Capsule'],
+        text: 'In sudden stress the hypothalamus drives the sympathetic nervous system. Preganglionic fibres from the thoracic spinal cord run straight through the cortex to the medulla, without the usual relay in a ganglion, and release acetylcholine there.' },
+      { at: 0.2, name: 'The medulla releases epinephrine', look: ['Medulla (chromaffin cells)', 'Medullary veins'],
+        text: `The chromaffin cells of the medulla are, in effect, sympathetic postganglionic neurons without axons: they release their transmitter into the blood, where it acts as a hormone. About ${STRESS.EPI_TO_NOR} parts epinephrine to 1 of norepinephrine leave by the medullary veins: heart rate, blood pressure and blood glucose rise. Fast on, fast off.` },
+      { at: 0.46, name: 'ACTH arrives by the blood', look: ['Sinusoids', 'Zona fasciculata'],
+        text: 'The slower arm is hormonal: the hypothalamus releases CRH, the anterior pituitary answers with ACTH, and ACTH reaches the cortex in the blood of the sinusoids. This is the hypothalamic-pituitary-adrenal axis.' },
+      { at: 0.6, name: 'The zona fasciculata makes cortisol', look: ['Zona fasciculata', 'Sinusoids'],
+        text: `ACTH makes the cells of the middle zone turn cholesterol into cortisol. A steroid is not stored: it is made when called for, which is one reason this arm is slow. In a standard ${STRESS.TEST_MIN}-minute stress test cortisol in saliva rises ${f0}- to ${f1}-fold. The outer zone makes aldosterone (driven by angiotensin II and K⁺, not ACTH), the inner zone androgens: salt, sugar, sex, from outside in.` },
+      { at: 0.78, name: 'Cortisol flows through the medulla', look: ['Sinusoids', 'Medulla (chromaffin cells)', 'Medullary veins'],
+        text: 'Blood runs from the cortex inward, so the medulla is bathed in cortisol before the blood leaves by the veins. Cortisol raises blood glucose (gluconeogenesis), breaks down protein and damps inflammation and immunity; it also keeps up the enzyme that turns norepinephrine into epinephrine. It shuts off its own drive by holding back CRH and ACTH.' },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'Nerve impulse (a marker, drawn large)', paths: nerve, count: 8, radius: 9, colors: [[1, 0.9, 0.3]], emit: [0.03, 0.06], life: 0.16, brightness: 1.6 },
+      lit('Sympathetic nerve fibres', [1, 0.85, 0.3], 0, 0.04, 0.2, 0.28, 0.8, 0.7),
+      lit('Medulla (chromaffin cells)', [1, 0.5, 0.25], 0.18, 0.24, 0.4, 0.5, 0.5, 0.4),
+      { kind: 'flow', name: 'Epinephrine (drawn far too large)', paths: epi, count: 60, radius: 8, colors: [[1, 0.4, 0.2]], spread: 18, emit: [0.22, 0.4], life: 0.14 },
+      { kind: 'flow', name: 'ACTH (drawn far too large)', paths: acth, count: 40, radius: 7, colors: [[0.45, 0.7, 1]], spread: 6, emit: [0.46, 0.6], life: 0.12 },
+      lit('Zona fasciculata', [1, 0.85, 0.35], 0.56, 0.64, 0.9, 1, 0.5, 0.35),
+      { kind: 'flow', name: 'Cortisol (drawn far too large)', paths: cortisol, count: 60, radius: 7, colors: [[1, 0.9, 0.35]], spread: 6, emit: [0.64, 0.86], life: 0.14 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'adrenal', title: 'Adrenal gland: cortex and medulla', view: [0.3, 0.25, 1], study: ['endocrine'], build: adrenal,
+  key: 'adrenal', title: 'Adrenal gland: cortex and medulla', view: [0.3, 0.25, 1], study: ['endocrine'], build: adrenal, motion: stress(),
   names: ["Capsule", "Zona glomerulosa", "Zona fasciculata", "Zona reticularis", "Medulla (chromaffin cells)", "Sinusoids", "Medullary veins", "Sympathetic nerve fibres"],
   of: (o) => /suprarenal|adrenal/i.test(o.name),
   blurb: 'A block of adrenal gland from capsule to core: the three zones of the cortex, the medulla, and the blood that flows from one to the other.',

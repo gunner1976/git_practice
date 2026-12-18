@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * The retina, beside the fovea (the parafovea). In micrometres, then enlarged by one factor. "reference": the usual value of
@@ -117,8 +117,60 @@ function retina() {
   return { parts, facts };
 }
 
+/**
+ * Seeing, as motion: a diagram of the order of events from light to the optic nerve. The order is the textbook one;
+ * one time is from a source (how long a rod's answer to a dim flash takes to peak). Everything else about the timing
+ * is a drawing choice, so the motion is labelled 'schematic'.
+ */
+const LIGHT = {
+  /** how long a rod's response to a dim flash takes to reach its peak, ms. measured: "usually had a time to peak of 150-250 ms", from the membrane current of single rods of the macaque (Baylor, Nunn and Schnapf 1984, J Physiol 357:575; abstract read at Europe PMC; https://europepmc.org/article/MED/6512705) */
+  ROD_PEAK_MS: [150, 250] as [number, number],
+  /** how long the sequence plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 18,
+};
+function phototransduction(): Motion {
+  const yOS = R.RPE[0], yIS = yOS + R.ROD_OS[0], yONL = yIS + R.IS, yOPL = yONL + R.ONL, yINL = yOPL + R.OPL, yIPL = yINL + R.INL, yGCL = yIPL + R.IPL, yNFL = yGCL + R.GCL, top = yNFL + R.NFL;
+  const warm: Vec3 = [1, 0.62, 0.2], cool: Vec3 = [0.25, 0.5, 1];
+  const rays: Vec3[][] = [], drip: Vec3[][] = [];
+  for (const x of [-50, -30, -10, 10, 30, 50]) for (const z of [-9, 9]) rays.push([[x + z * 0.3, top + 26, z], [x + z * 0.3, yOS + 6, z]]);
+  for (let k = 0; k < 13; k++) drip.push([[-54 + k * 9, yOPL + 1, 13], [-54 + k * 9, yOPL + 9, 13]]);
+  // the ganglion cells' impulses: a few short bands that run along the fibres toward the optic disc (drawn to the left)
+  const spikes = Array.from({ length: 128 }, (_, k) => { const t = k / 127, u = (t - 0.74) / 0.055, on = t > 0.74 && t < 0.97 && u - Math.floor(u) < 0.36; return [1, 0.85, 0.3, on ? 0.9 : 0] as [number, number, number, number]; });
+  const [p0, p1] = LIGHT.ROD_PEAK_MS;
+  return {
+    kind: 'schematic', seconds: (p0 + p1) / 2000, shown: LIGHT.SHOWN_DRAWN, loop: false, span: 'A rod\'s answer to a dim flash, up to its peak', uneven: true,
+    units: { per: R.U, origin: [0, 1.2 - (top / 2) * R.U, 0] },
+    note: 'A diagram of the order of events from light to the optic nerve, drawn on this scene\'s cells. Colour stands for voltage: warm for a cell that is depolarised, blue for one that is hyperpolarised. The dots of light and of glutamate are drawn, not tracked, and far too large. All bipolar cells are coloured as the ON kind; the OFF kind does the opposite. The one time from a source is the rod\'s time to peak, measured in macaque rods (Baylor, Nunn and Schnapf 1984).',
+    scale: `The only time here from a source: a rod's answer to a dim flash peaks ${p0} to ${p1} ms after the flash (macaque). The steps are shown at equal length, which they are not, and light crosses the retina in no time at all.`,
+    phases: [
+      { at: 0, name: 'In the dark: the dark current',
+        text: 'In the dark a photoreceptor is not at rest. cGMP holds cation channels in its outer segment open, Na⁺ and Ca²⁺ flow in, and the cell sits depolarised, releasing its transmitter, glutamate, all the time. Rods and cones signal by releasing less, not more.' },
+      { at: 0.16, name: 'Light is absorbed', look: ['Rods', 'Cones'],
+        text: 'Light has to cross every other layer of the retina first. In the outer segment a photon is caught by retinal, the vitamin A part of rhodopsin, and flips it from 11-cis to all-trans. That change of shape is the only thing light does; the rest is chemistry.' },
+      { at: 0.3, name: 'The cascade closes the channels', look: ['Rods', 'Cones'],
+        text: `Activated rhodopsin switches on a G protein (transducin), which switches on phosphodiesterase, which breaks down cGMP. With less cGMP the cation channels close and the cell hyperpolarises. Each step multiplies the one before, so one photon closes many channels. A rod's answer to a dim flash peaks ${p0} to ${p1} ms after it.` },
+      { at: 0.44, name: 'Less glutamate is released', frame: [[-60, yONL + 40, -16], [60, yINL + 30, 16]],
+        text: 'A hyperpolarised photoreceptor releases less glutamate at its synapse in the outer plexiform layer. The signal is graded: there are no action potentials yet, only more or less transmitter.' },
+      { at: 0.58, name: 'Bipolar and horizontal cells answer', look: ['Bipolar cells', 'Horizontal cells'],
+        text: 'Glutamate inhibits ON bipolar cells, so when it falls they depolarise: "light on". OFF bipolar cells are excited by glutamate and do the opposite. Horizontal cells spread sideways and damp the neighbours of a lit patch (lateral inhibition), which sharpens edges. All of these cells answer with graded potentials.' },
+      { at: 0.74, name: 'Ganglion cells fire', look: ['Ganglion cells', 'Optic nerve fibres'],
+        text: 'Bipolar cells excite ganglion cells, with amacrine cells shaping the message on the way. Ganglion cells are the first cells on the path to fire action potentials. Their axons run across the inner face of the retina to the optic disc, the blind spot, and leave as the optic nerve for the lateral geniculate nucleus of the thalamus.' },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'Light (drawn)', paths: rays, count: 48, radius: 1.5, colors: [[1, 1, 0.75]], emit: [0.15, 0.3], life: 0.07, brightness: 1.8 },
+      { kind: 'flow', name: 'Glutamate (drawn large)', paths: drip, count: 90, radius: 0.9, colors: [[0.2, 0.95, 0.5]], emit: [0, 0.42], life: 0.05, spread: 1.5 },
+      { kind: 'keys', part: 'Rods', keys: [{ at: 0, color: warm, tint: 0.4 }, { at: 0.3, color: warm, tint: 0.4 }, { at: 0.37, color: cool, tint: 0 }, { at: 0.44, color: cool, tint: 0.6 }] },
+      { kind: 'keys', part: 'Cones', keys: [{ at: 0, color: warm, tint: 0.4 }, { at: 0.3, color: warm, tint: 0.4 }, { at: 0.37, color: cool, tint: 0 }, { at: 0.44, color: cool, tint: 0.6 }] },
+      { kind: 'keys', part: 'Horizontal cells', keys: [{ at: 0, color: warm, tint: 0.35 }, { at: 0.58, color: warm, tint: 0.35 }, { at: 0.63, color: cool, tint: 0 }, { at: 0.68, color: cool, tint: 0.6 }] },
+      { kind: 'keys', part: 'Bipolar cells', glow: 0.5, keys: [{ at: 0.58, color: warm, tint: 0 }, { at: 0.68, color: warm, tint: 0.75 }] },
+      { kind: 'keys', part: 'Ganglion cells', glow: 0.7, keys: [{ at: 0.72, color: [1, 0.85, 0.3], tint: 0 }, { at: 0.78, color: [1, 0.85, 0.3], tint: 0.7 }] },
+      { kind: 'deform', part: 'Optic nerve fibres', mode: 'colour', origin: [62, yNFL, 0], axis: [-1, 0, 0], length: 124, delay: 0.1, colors: spikes, glow: 0.8 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'retina', title: 'Retina', view: [0.3, 0.15, 1], study: ['nervous'], organ: ['Eye'], build: retina,
+  key: 'retina', title: 'Retina', view: [0.3, 0.15, 1], study: ['nervous'], organ: ['Eye'], build: retina, motion: phototransduction(),
   names: ["Rods", "Cones", "Pigment epithelium", "Choroid capillaries", "Bipolar cells", "Horizontal cells", "Amacrine cells", "Ganglion cells", "Optic nerve fibres", "Müller cells"],
   of: (o) => /^(retina|macula|fovea|optic disc)/i.test(o.name),
   blurb: 'A block of the retina: rods and cones against the pigment epithelium, and the cells that carry their signal up to the optic nerve fibres.',

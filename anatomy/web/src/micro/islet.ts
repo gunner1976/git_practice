@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, coil as coilIn, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, coil as coilIn, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * The pancreas: an islet of Langerhans among the acini. In micrometres, then enlarged by one factor. "reference":
@@ -81,8 +81,64 @@ function islet() {
   return { parts, facts };
 }
 
+/**
+ * Glucose-stimulated insulin release, as motion: a diagram of the order of events in the beta cells of the islet. One
+ * time is from a source (the peak of the first burst of insulin, in the mouse); the rest is a drawing choice.
+ */
+const RELEASE = {
+  /** how long after glucose is raised the first burst of insulin peaks, minutes. measured: "A first-phase insulin response consistently peaked at 1 min, and a slowly ascending second phase occurred" at the higher glucose levels; mice, in the living animal and in the perfused pancreas (Henquin, Nenquin, Stiernet and Ahren 2006, Diabetes 55:441; abstract read at Europe PMC; https://europepmc.org/article/MED/16443779). Animal: mouse; no human figure was opened */
+  FIRST_PEAK_MIN: 1,
+  /** how long the sequence plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 20,
+};
+/** the centre lines of tubes that were made ring by ring and merged into one part (each ring has `ring` vertices): one path for each tube, in metres as built */
+function tubeLines(g: THREE.BufferGeometry | undefined, ring: number): Vec3[][] {
+  if (!g) return [];
+  const p = g.attributes.position, mids: THREE.Vector3[] = [];
+  for (let i = 0; i + ring <= p.count; i += ring) { const c = new THREE.Vector3(); for (let j = 0; j < ring; j++) c.add(new THREE.Vector3(p.getX(i + j), p.getY(i + j), p.getZ(i + j))); mids.push(c.multiplyScalar(1 / ring)); }
+  const step = mids.slice(1).map((m, i) => m.distanceTo(mids[i])).sort((a, b) => a - b), usual = step[Math.floor(step.length / 2)] || 1;
+  const out: Vec3[][] = [[]];
+  mids.forEach((m, i) => { if (i && m.distanceTo(mids[i - 1]) > usual * 5) out.push([]); out[out.length - 1].push([m.x, m.y, m.z]); });
+  return out.filter((l) => l.length > 3);
+}
+function insulinRelease(): Motion {
+  const U = P.U, lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.7, glow = 0.5): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
+  return {
+    kind: 'schematic', seconds: RELEASE.FIRST_PEAK_MIN * 60, shown: RELEASE.SHOWN_DRAWN, loop: false, span: 'From the rise in glucose to the peak of the first burst of insulin', uneven: true,
+    note: 'A diagram of the order of events when glucose makes the beta cells release insulin, drawn on this scene\'s parts. The dots are glucose and insulin in the islet\'s own capillaries, drawn thousands of times too large (wider than the capillary itself, so that they show through its wall) and not tracked; the changes inside a beta cell (ATP, channels, calcium) cannot be drawn at this size and are shown as colour over all the beta cells. The time is that of the first burst of insulin in mice (Henquin and others 2006).',
+    scale: `In mice the first burst of insulin peaks about ${RELEASE.FIRST_PEAK_MIN} minute after glucose is raised; a second, slower phase then lasts for as long as glucose stays high. The steps before the burst are shown at equal length, which they are not.`,
+    phases: [
+      { at: 0, name: 'Blood glucose rises', look: ['Capillaries', 'Beta cells'],
+        text: 'After a meal glucose from the gut arrives in the blood. An islet has a rich supply of leaky capillaries, so its cells sample the blood directly: the beta cell is its own glucose sensor.' },
+      { at: 0.16, name: 'Glucose enters the beta cell', look: ['Beta cells', 'Capillaries'],
+        text: 'Glucose enters through a GLUT transporter by facilitated diffusion, which needs no insulin, and is phosphorylated by glucokinase. Both keep pace with the blood level, so the more glucose outside, the more is burnt inside (glycolysis, then the mitochondria) and the more ATP the cell holds.' },
+      { at: 0.32, name: 'ATP closes K⁺ channels', look: ['Beta cells'],
+        text: 'The beta cell has K⁺ channels that ATP closes. With ATP up, they shut, K⁺ stops leaking out and the cell depolarises. Sulfonylurea drugs close the same channel, which is how they release insulin.' },
+      { at: 0.46, name: 'Calcium enters', look: ['Beta cells'],
+        text: 'Depolarisation opens voltage-gated Ca²⁺ channels and Ca²⁺ flows in: the same signal that releases transmitter at a synapse.' },
+      { at: 0.58, name: 'Insulin granules fuse', look: ['Beta cells', 'Capillaries'],
+        text: `Ca²⁺ makes the stored granules fuse with the membrane and release insulin, together with the C-peptide cut from it when it was made. Granules already docked give a first burst (peaking about ${RELEASE.FIRST_PEAK_MIN} minute after the rise in glucose, in mice); a slower second phase follows for as long as glucose stays high.` },
+      { at: 0.74, name: 'Insulin leaves by the capillaries', look: ['Capillaries', 'Alpha cells'],
+        text: 'Insulin goes by the portal vein to the liver first, then to muscle and fat, which take up glucose and store it (glycogen, fat). As blood glucose falls, so does release: negative feedback. Inside the islet insulin also holds back the alpha cells, so glucagon falls as insulin rises; delta cells (somatostatin) damp both.' },
+    ],
+    tracks: (geometry) => {
+      const lines = tubeLines(geometry('Capillaries'), 7), late = lines.map((l) => l.slice(Math.floor(l.length * 0.45)));
+      const flows: Track[] = lines.length ? [
+        { kind: 'flow', name: 'Glucose (drawn far too large)', paths: lines, count: 70, radius: (P.CAP / 2 + 1.6) * U, colors: [[0.55, 1, 0.35]], spread: 1.2 * U, emit: [0.01, 0.34], life: 0.3 },
+        { kind: 'flow', name: 'Insulin (drawn far too large)', paths: late, count: 80, radius: (P.CAP / 2 + 1.6) * U, colors: [[0.3, 0.95, 1]], spread: 1.2 * U, emit: [0.6, 0.86], life: 0.14, brightness: 1.6 },
+      ] : [];
+      return [
+        ...flows,
+        lit('Capillaries', [1, 0.95, 0.8], 0, 0.06, 0.36, 0.46, 0.15, 0.2),
+        { kind: 'keys', part: 'Beta cells', glow: 0.5, keys: [{ at: 0.2, color: [1, 0.85, 0.4], tint: 0 }, { at: 0.32, color: [1, 0.85, 0.4], tint: 0.3 }, { at: 0.4, color: [1, 0.6, 0.2], tint: 0.6 }, { at: 0.52, color: [1, 0.45, 0.25], tint: 0.8 }, { at: 0.74, color: [1, 0.45, 0.25], tint: 0.8 }, { at: 0.9, color: [1, 0.6, 0.2], tint: 0.25 }] },
+        { kind: 'keys', part: 'Alpha cells', keys: [{ at: 0.74, color: [0.2, 0.25, 0.4], tint: 0 }, { at: 0.86, color: [0.2, 0.25, 0.4], tint: 0.55 }] },
+      ];
+    },
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'islet', title: 'Pancreatic islet', view: [0.3, 0.2, 1], organ: ['Digestive canal'], study: ['endocrine', 'digestive'], build: islet,
+  key: 'islet', title: 'Pancreatic islet', view: [0.3, 0.2, 1], organ: ['Digestive canal'], study: ['endocrine', 'digestive'], build: islet, motion: insulinRelease(),
   names: ["Beta cells", "Alpha cells", "Delta cells", "Capillaries", "Acinar cells", "Pancreatic ducts"],
   of: (o) => /pancreas/i.test(o.name),
   blurb: 'An islet of Langerhans, cut open, among the enzyme-making acini of the pancreas.',

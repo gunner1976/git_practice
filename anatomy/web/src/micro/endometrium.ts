@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { rng, merge, V, tube, box, type MicroPart, type MicroScene } from './kit.ts';
+import { rng, merge, V, tube, box, type MicroPart, type MicroScene, type Motion, type Track, type Vec3, through } from './kit.ts';
 
 /**
  * The lining of the uterus, before and after ovulation. In millimetres, then enlarged by one factor. "reference":
@@ -74,8 +74,66 @@ function endometrium() {
   return { parts, facts };
 }
 
+/**
+ * The lining of the uterus through one cycle, as motion. The thickness of the layer that is shed follows the two
+ * measured thicknesses of the scene and the textbook days; the curve between them is drawn. Labelled 'schematic'.
+ */
+const CYCLE = {
+  /** the days of the cycle: its length, the last day of bleeding, the day of ovulation. quoted: "the average length of a menstrual cycle is 28 days", "typically from 21 to 32 days"; the menses phase "averages approximately five days" and "can last from 2 to 7 days"; "In a typical 28-day menstrual cycle, ovulation occurs on day 14" (OpenStax Anatomy and Physiology 2e, section 27.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system) */
+  DAYS: 28, MENSES: 5, OVULATION: 14,
+  /** how long the corpus luteum lasts without a pregnancy, days. quoted: "approximately 10 to 12 days" (same section) */
+  LUTEUM: [10, 12] as [number, number],
+  /** how much of the functional layer is drawn left at the end of bleeding, as a share of its thickness late in the first half, and the day by which it is drawn fully thick again in the second half. Drawn: the sources say only that this layer is shed and regrows */
+  LEFT_DRAWN: 0.1, FULL_DAY_DRAWN: 22,
+};
+function cycle(): Motion {
+  const W = 3.6, [f0, f1] = D.FUNCTIONAL, day = (d: number) => d / CYCLE.DAYS, low = CYCLE.LEFT_DRAWN * f0;
+  /** the thickness of the functional layer through the cycle, mm: through the two measured thicknesses, the rest drawn */
+  const marks: [number, number][] = [[0, f1], [day(CYCLE.MENSES), low], [day(CYCLE.OVULATION), f0], [day(CYCLE.FULL_DAY_DRAWN), f1], [1, f1]];
+  const thick = through(marks, 113);
+  // each block: its functional layer, glands, arteries and surface, squeezed toward the basal layer. The left block (drawn at 3 mm) follows the cycle to ovulation and waits there; the right block follows all of it
+  const block = (x0: number, f: number, top: number): Track[] => {
+    const s = (mm: number) => Math.min(1, mm / f), ks = marks.map(([at, mm]) => ({ at, mm: Math.min(mm, f) }));
+    const squeeze = (part: string, lo: number, hi: number): Track => ({ kind: 'keys', part, within: [[x0 - 0.05, lo, -1.6], [x0 + W + 0.05, hi, 1.7]], pivot: [x0 + W / 2, D.BASAL, 0], keys: ks.map(({ at, mm }) => ({ at, scale: [1, s(mm), 1] as Vec3 })) });
+    return [
+      squeeze('Functional layer', D.BASAL - 0.03, top + 0.2), squeeze('Uterine glands', D.BASAL, top + 0.3), squeeze('Spiral arteries', D.BASAL, top + 0.3),
+      { kind: 'keys', part: 'Surface epithelium', within: [[x0 - 0.05, top - 0.1, -1.6], [x0 + W + 0.05, top + 0.2, 1.7]], keys: ks.map(({ at, mm }) => ({ at, pos: [0, -(1 - s(mm)) * f, 0] as Vec3 })) },
+    ];
+  };
+  const blood: Vec3 = [0.75, 0.05, 0.05];
+  const shed: Vec3[][] = [];
+  for (let k = 0; k < 5; k++) { shed.push([[0.7 + k * 0.7, D.BASAL + 2.2, 1.2], [0.8 + k * 0.7, D.BASAL + f1 + 1.3, 1.25]]); shed.push([[-3.7 + k * 0.7, D.BASAL + 1.2, 1.2], [-3.6 + k * 0.7, D.BASAL + f0 + 1.3, 1.25]]); }
+  const [l0, l1] = CYCLE.LUTEUM, mid = (D.BASAL + D.FUNCTIONAL[1] - D.MUSCLE) / 2;
+  return {
+    kind: 'schematic', seconds: CYCLE.DAYS * 86400, shown: CYCLE.DAYS, loop: true, span: 'One menstrual cycle',
+    units: { per: D.U, origin: [0, 1.2 - mid * D.U, 0] },
+    note: `The two blocks of this scene are one lining at two moments; here each is squeezed and let grow to show the days between. The thickness of the layer that is shed passes through the two measured values of the scene (${f0} mm late in the first half, ${f1} mm late in the second) on the textbook days (OpenStax); the curve between them, and what is left after bleeding, are drawn. The left block shows the lining up to ovulation and then waits; the right block follows the whole cycle, so in its first half its glands are drawn coiled when they would be straight.`,
+    scale: 'One second for each day. A cycle of 28 days is the average; 21 to 32 is usual.',
+    phases: [
+      { at: 0, name: `Menstruation (days 1 to ${CYCLE.MENSES})`,
+        text: 'Day 1 is the first day of bleeding. With no pregnancy the corpus luteum has failed and progesterone and estrogen have fallen. The spiral arteries clamp shut, the functional layer dies for want of blood and is shed with the blood from the broken vessels. The basal layer, fed by its own straight arteries, stays.' },
+      { at: day(CYCLE.MENSES), name: `Proliferative phase (to day ${CYCLE.OVULATION})`, look: ['Functional layer', 'Uterine glands'],
+        text: `Estrogen from the growing follicles of the ovary rebuilds the functional layer from the basal layer: the surface is covered again, the glands grow long and straight, and the spiral arteries grow up into the new tissue. By ovulation the layer is about ${f0} mm thick. This is the follicular phase of the ovary.` },
+      { at: day(CYCLE.OVULATION), name: `Ovulation (day ${CYCLE.OVULATION})`,
+        text: 'A surge of LH releases the oocyte, and the emptied follicle becomes the corpus luteum. From here the ovary\'s main hormone is progesterone. The first half of the cycle varies in length from woman to woman; the second half is nearly constant.' },
+      { at: day(CYCLE.OVULATION + 1.5), name: 'Secretory phase', look: ['Uterine glands', 'Spiral arteries'],
+        text: `Progesterone from the corpus luteum stops the lining dividing and makes it secrete: the glands widen, coil and fill with a fluid rich in glycogen, and the spiral arteries lengthen and coil. The layer reaches about ${f1} mm, ready for a blastocyst to implant about a week after ovulation. This is the luteal phase of the ovary.` },
+      { at: day(CYCLE.DAYS - 3), name: 'The corpus luteum fails', look: ['Spiral arteries', 'Functional layer'],
+        text: `Without hCG from an embryo the corpus luteum lasts only about ${l0} to ${l1} days. As it degenerates, progesterone falls, the spiral arteries begin to constrict, and the cycle starts again. If an embryo has implanted, its hCG keeps the corpus luteum, and so the lining, alive.` },
+    ],
+    tracks: [
+      ...block(-W - 0.4, f0, D.BASAL + f0), ...block(0.4, f1, D.BASAL + f1),
+      { kind: 'keys', part: 'Functional layer', keys: [{ at: 0, color: blood, tint: 0.45 }, { at: day(CYCLE.MENSES) * 0.8, color: blood, tint: 0.45 }, { at: day(CYCLE.MENSES + 2), color: blood, tint: 0 }, { at: day(CYCLE.DAYS - 2), color: blood, tint: 0 }, { at: 1, color: blood, tint: 0.45 }] },
+      { kind: 'keys', part: 'Spiral arteries', keys: [{ at: 0, color: [0.3, 0.02, 0.05], tint: 0.7 }, { at: day(CYCLE.MENSES), color: [0.3, 0.02, 0.05], tint: 0 }, { at: day(CYCLE.DAYS - 3), color: [0.3, 0.02, 0.05], tint: 0 }, { at: 1, color: [0.3, 0.02, 0.05], tint: 0.7 }] },
+      { kind: 'flow', name: 'Blood and shed lining (drawn)', paths: shed, count: 60, radius: 0.07, colors: [[0.8, 0.05, 0.05]], spread: 0.25, emit: [0.005, day(CYCLE.MENSES) * 0.85], life: 0.05 },
+      { kind: 'trace', title: 'Functional layer', x: { label: 'Day of the cycle', unit: '', min: 0, max: CYCLE.DAYS }, y: { label: 'thickness', unit: 'mm', min: 0, max: 6 },
+        series: [{ name: 'thickness', color: '#e58a8a', values: thick }], times: [{ x: CYCLE.MENSES, label: 'bleeding ends' }, { x: CYCLE.OVULATION, label: 'ovulation' }] },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'endometrium', title: 'Uterus lining through the cycle', view: [0.2, 0.15, 1], study: ['reproductive'], organ: ['Uterus and ovaries'], build: endometrium,
+  key: 'endometrium', title: 'Uterus lining through the cycle', view: [0.2, 0.15, 1], study: ['reproductive'], organ: ['Uterus and ovaries'], build: endometrium, motion: cycle(),
   names: ["Functional layer", "Basal layer", "Uterine glands", "Spiral arteries", "Surface epithelium", "Myometrium"],
   of: (o) => /^uterus|endometri|myometri/i.test(o.name),
   blurb: 'The lining of the uterus twice over: rebuilt under estrogen before ovulation, and thick and secretory under progesterone after it, with its glands and spiral arteries.',

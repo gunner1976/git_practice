@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { blob, rng, merge, V, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * Follicles of the thyroid gland. In micrometres, then enlarged by one factor. "reference": the usual value of
@@ -69,8 +69,60 @@ function thyroid() {
   return { parts, facts };
 }
 
+/**
+ * Making, storing and releasing thyroid hormone, as motion: a diagram of the order of events at one follicle. The
+ * amounts made in a day are from a source; the timing of the steps is a drawing choice. Labelled 'schematic'.
+ */
+const HORMONE = {
+  /** how much T3 the body turns over in a day (ug), how its production compares with that of T4, and the half-life of T3 in the blood (days). measured: T3 production rate 27.6 ug a day; ratio of T3 to T4 production 0.31; half-life of T3 1.0 days; normal subjects, by labelled hormone (Nicoloff, Low, Dussault and Fisher 1972, J Clin Invest 51:473; abstract read at Europe PMC; https://pmc.ncbi.nlm.nih.gov/articles/PMC302152/) */
+  T3_UG_DAY: 27.6, T3_TO_T4: 0.31, T3_HALF_LIFE_DAYS: 1.0,
+  /** how much of the hormone in the blood is bound to carrier proteins. quoted: "less than one percent of the circulating T3 and T4 remains unbound" (OpenStax Anatomy and Physiology 2e, section 17.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/17-4-the-thyroid-gland) */
+  BOUND_PERCENT: 99,
+  /** how long one round plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 20,
+};
+function makingHormone(): Motion {
+  const r0 = 125, eye = V(0.3, 0.2, 1).normalize(), u = new THREE.Vector3().crossVectors(eye, V(0, 1, 0)).normalize(), v = new THREE.Vector3().crossVectors(eye, u);
+  /** a point at distance r from the middle of the large opened follicle, just behind the rim of its opening, at angle a round the rim */
+  const P = (a: number, r: number): Vec3 => { const d = eye.clone().multiplyScalar(0.2).addScaledVector(u, Math.cos(a) * 0.98).addScaledVector(v, Math.sin(a) * 0.98).normalize(); return [d.x * r, d.y * r, d.z * r]; };
+  const round = (n: number, f: (a: number) => Vec3[]) => Array.from({ length: n }, (_, k) => f((k / n) * Math.PI * 2 + 0.2));
+  const wall = r0 - H.CELL / 2;
+  const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.7, glow = 0.5): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
+  const t4 = Math.round(HORMONE.T3_UG_DAY / HORMONE.T3_TO_T4);
+  const one: [Vec3, Vec3] = [[-150, -150, -80], [150, 150, 150]];
+  return {
+    kind: 'schematic', seconds: 86400, shown: HORMONE.SHOWN_DRAWN, loop: true, span: 'A day\'s hormone', uneven: true,
+    units: { per: H.U, origin: [0, 1.2 + 40 * H.U, 0] },
+    note: 'A diagram of the order of events in making thyroid hormone, drawn at the rim of the large opened follicle of this scene. The dots are iodide, thyroglobulin and hormone, drawn thousands of times too large and not tracked. The daily amounts are from measurements with labelled hormone in normal people (Nicoloff and others 1972).',
+    scale: `Not to scale in time: the steps do not follow one another within a day. The gland works from a store: colloid made earlier is what is taken back in today. What a day amounts to: about ${Math.round(HORMONE.T3_UG_DAY)} µg of T3 is turned over and about ${t4} µg of T4 made (our arithmetic from the measured ratio, ${HORMONE.T3_TO_T4}).`,
+    phases: [
+      { at: 0, name: 'Iodide is trapped', frame: one,
+        text: 'The follicular cells pump iodide (I⁻) in from the blood at their outer face, against its gradient, by a symporter driven by the Na⁺ gradient. The thyroid is the only tissue that concentrates iodine like this, which is why radioactive iodine can be used to image or destroy it.' },
+      { at: 0.16, name: 'Thyroglobulin is secreted into the follicle', frame: one,
+        text: 'The same cells make thyroglobulin, a large protein rich in tyrosine, and release it by exocytosis at their inner face into the closed space of the follicle. Iodide is passed through into the same space.' },
+      { at: 0.32, name: 'Iodination and coupling', look: ['Colloid'],
+        text: 'At the inner face of the cells thyroid peroxidase oxidises the iodide and fastens it to tyrosines of thyroglobulin, one or two iodines to each. It then couples pairs of them: two doubly iodinated tyrosines make T4 (thyroxine), one single and one double make T3. The hormone is still part of the protein.' },
+      { at: 0.48, name: 'Stored as colloid', look: ['Colloid'],
+        text: 'The iodinated thyroglobulin is the colloid. No other endocrine gland stores its hormone outside its cells, and in such quantity: the gland can go on releasing hormone for a long time after its supply of iodine stops.' },
+      { at: 0.6, name: 'TSH: colloid is taken back in', frame: one,
+        text: 'TSH from the anterior pituitary drives every step, and above all this one: the follicular cells take up droplets of colloid by endocytosis. Lysosomes fuse with the droplets and their enzymes cut T4 and T3 free of the thyroglobulin.' },
+      { at: 0.76, name: 'Into the blood', look: ['Capillaries', 'Follicular cells'],
+        text: `T4 and T3 leave through the outer face of the cell into the capillaries, where more than ${HORMONE.BOUND_PERCENT} percent travels bound to carrier proteins. Most of what is released is T4; the tissues turn it into T3, the active form (half-life in blood about ${HORMONE.T3_HALF_LIFE_DAYS.toFixed(0)} day). T3 and T4 hold back TSH and TRH: negative feedback. The C cells between the follicles are separate: they make calcitonin.` },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'Iodide (drawn far too large)', paths: round(12, (a) => [P(a, r0 + 34), P(a, r0 + 6), P(a, wall - 8)]), count: 60, radius: 2.4, colors: [[0.7, 0.45, 1]], spread: 4, emit: [0.02, 0.2], life: 0.12 },
+      { kind: 'keys', part: 'Follicular cells', glow: 0.2, keys: [{ at: 0.04, color: [1, 0.75, 0.35], tint: 0 }, { at: 0.12, color: [1, 0.75, 0.35], tint: 0.35 }, { at: 0.3, color: [1, 0.75, 0.35], tint: 0.35 }, { at: 0.4, color: [1, 0.75, 0.35], tint: 0 }, { at: 0.6, color: [0.62, 0.45, 0.9], tint: 0 }, { at: 0.68, color: [0.62, 0.45, 0.9], tint: 0.35 }, { at: 0.8, color: [0.62, 0.45, 0.9], tint: 0.35 }, { at: 0.9, color: [0.62, 0.45, 0.9], tint: 0 }] },
+      { kind: 'flow', name: 'Thyroglobulin (drawn far too large)', paths: round(12, (a) => [P(a + 0.25, wall), P(a + 0.25, wall - 22), P(a + 0.25, wall - 34)]), count: 50, radius: 3.2, colors: [[1, 0.8, 0.3]], spread: 4, emit: [0.17, 0.32], life: 0.1, hold: 0.44 },
+      lit('Colloid', [0.62, 0.35, 0.9], 0.32, 0.44, 0.6, 0.74, 0.4, 0.25),
+      { kind: 'flow', name: 'Colloid taken back in (drawn)', paths: round(12, (a) => [P(a + 0.1, wall - 26), P(a + 0.1, wall)]), count: 40, radius: 3.2, colors: [[0.62, 0.35, 0.9]], spread: 3, emit: [0.6, 0.72], life: 0.08 },
+      { kind: 'flow', name: 'T3 and T4 (drawn far too large)', paths: round(12, (a) => [P(a + 0.1, wall), P(a + 0.1, r0 + 14), P(a + 0.1, r0 + 60)]), count: 60, radius: 2.4, colors: [[0.3, 0.9, 1]], spread: 4, emit: [0.72, 0.9], life: 0.1 },
+      lit('Capillaries', [0.3, 0.9, 1], 0.78, 0.84, 0.94, 1, 0.5, 0.5),
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'thyroid', title: 'Thyroid follicles', view: [0.3, 0.2, 1], study: ['endocrine'], build: thyroid,
+  key: 'thyroid', title: 'Thyroid follicles', view: [0.3, 0.2, 1], study: ['endocrine'], build: thyroid, motion: makingHormone(),
   names: ["Follicular cells", "Colloid", "Parafollicular (C) cells", "Capillaries", "Parathyroid gland (edge)"],
   of: (o) => /thyroid/i.test(o.name),
   blurb: 'Follicles of the thyroid: a wall of hormone-making cells round a store of colloid, with C cells between them and the edge of a parathyroid gland.',

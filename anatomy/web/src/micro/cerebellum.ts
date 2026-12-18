@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, box, ico, weld, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, box, ico, weld, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * The cortex of the cerebellum. In micrometres, then enlarged by one factor. "reference": the usual value of
@@ -79,8 +79,61 @@ function cerebellum() {
   return { parts, facts };
 }
 
+/**
+ * The circuit of the cerebellar cortex, as motion: a diagram of the order in which its cells pass a signal on. One
+ * rate is from a source (complex spikes); the rest of the timing is a drawing choice. Labelled 'schematic'.
+ */
+const FIRING = {
+  /** how often a Purkinje cell fires a complex spike (the answer to its climbing fibre), a second. measured: "the ultra-low CS firing rate (1 Hz)", in awake monkeys (Kobayashi et al. 1998, J Neurophysiol 80:832; abstract read at Europe PMC; https://europepmc.org/article/MED/9705472) */
+  COMPLEX_HZ: 1,
+  /** how long one round plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 18,
+};
+function circuit(): Motion {
+  const yG = -C.GRANULAR, bot = yG - 160, mid = (C.MOLECULAR + bot) / 2;
+  const cells: [number, number][] = [[-270, 40], [-70, -30], [120, 55], [300, -50]], [cx, cz] = cells[1];
+  const mossy: Vec3[][] = ([[-340, 60], [20, 70], [220, 20]] as [number, number][]).map(([x, z]) => [[x, bot, z + 4], [x + 8, yG - 20, z + 4], [x + 16, yG + 100, z + 4]]);
+  const out: Vec3[][] = cells.map(([x, z]) => [[x, 4, z + 3], [x + 8, yG * 0.5, z + 3], [x - 5, yG - 20, z + 3], [x + 4, bot, z + 3]]);
+  const climb: Vec3[] = [[cx - 30, bot, cz + 9], [cx - 22, yG, cz + 9], [cx - 16, -10, cz + 11], [cx - 12, 30, cz + 15], [cx + 10, 55, cz + 15], [cx - 8, 80, cz + 9], [cx - 26, 120, cz + 8], [cx - 40, 170, cz + 8]];
+  const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.7, glow = 0.5): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
+  const go: Vec3 = [1, 0.8, 0.25], stop: Vec3 = [0.35, 0.55, 1];
+  return {
+    kind: 'schematic', seconds: 1 / FIRING.COMPLEX_HZ, shown: FIRING.SHOWN_DRAWN, loop: true, span: 'About the time from one complex spike to the next', uneven: true,
+    units: { per: C.U, origin: [0, 1.2 - mid * C.U, 0] },
+    note: 'A diagram of the order in which the cells of the cerebellar cortex pass a signal on, drawn on this scene\'s parts: yellow where a cell excites the next, blue where it inhibits. The dots mark an impulse; they are drawn, not tracked, and far larger than a fibre. The one rate from a source is that of complex spikes, in awake monkeys (Kobayashi and others 1998).',
+    scale: `A Purkinje cell fires a complex spike only about ${FIRING.COMPLEX_HZ} time a second, and simple spikes far more often. Here one volley of each is drawn, in order; the steps are not to scale.`,
+    phases: [
+      { at: 0, name: 'Mossy fibres bring the input', look: ['Mossy fibres', 'Granule cells'],
+        text: 'Most of what the cerebellum is told arrives by mossy fibres: copies of the motor commands from the cortex (by way of the pons), and reports of position and balance from the spinal cord and the inner ear. They end in the granular layer and excite the granule cells.' },
+      { at: 0.16, name: 'Granule cells relay it upward', look: ['Granule cells', 'Parallel fibres'],
+        text: 'Granule cells are the most numerous neurons in the brain. Each sends its axon up into the molecular layer, where it splits like a T into a parallel fibre running along the folium.' },
+      { at: 0.3, name: 'Parallel fibres excite the Purkinje cells', look: ['Parallel fibres', 'Purkinje cells'],
+        text: 'Each parallel fibre passes through the flat fans of many Purkinje cells, at right angles to them, and makes a weak excitatory synapse on each. A Purkinje cell adds up a vast number of such inputs and answers with ordinary action potentials, called simple spikes.' },
+      { at: 0.46, name: 'Purkinje cells inhibit', look: ['Purkinje cells', 'Axons of the Purkinje cells'],
+        text: 'The axon of the Purkinje cell is the only way out of the cerebellar cortex, and it is inhibitory (GABA). It ends on the deep cerebellar nuclei, which carry the cerebellum\'s output onward. The cortex works by sculpting, braking those nuclei more or less.' },
+      { at: 0.6, name: 'Interneurons sharpen the picture', look: ['Basket and stellate cells', 'Purkinje cells'],
+        text: 'Basket and stellate cells are excited by the same parallel fibres and inhibit the Purkinje cells to either side, so that a narrow strip of them stands out.' },
+      { at: 0.72, name: 'The climbing fibre: an error signal', look: ['Climbing fibre', 'Purkinje cells'],
+        text: `Each Purkinje cell is also wrapped by one climbing fibre from the inferior olive of the medulla. When it fires, the whole cell answers with a large complex spike. This happens only about ${FIRING.COMPLEX_HZ} time a second, and is thought to report an error in a movement; it weakens the parallel-fibre synapses that were active just before. That is how the cerebellum learns to make a movement smooth.` },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'Impulse in the mossy fibres (a marker)', paths: mossy, count: 9, radius: 5, colors: [go], emit: [0.02, 0.06], life: 0.12, brightness: 1.6 },
+      lit('Mossy fibres', go, 0, 0.04, 0.16, 0.24),
+      lit('Granule cells', go, 0.12, 0.18, 0.3, 0.38, 0.5),
+      lit('Parallel fibres', go, 0.24, 0.3, 0.46, 0.56, 0.9, 0.8),
+      lit('Purkinje cells', go, 0.34, 0.42, 0.58, 0.64, 0.5, 0.3),
+      { kind: 'flow', name: 'Impulse in the Purkinje axons, inhibitory (a marker)', paths: out, count: 16, radius: 5, colors: [stop], emit: [0.46, 0.6], life: 0.1, brightness: 1.5 },
+      lit('Axons of the Purkinje cells', stop, 0.44, 0.48, 0.62, 0.7, 0.9, 0.8),
+      lit('Basket and stellate cells', stop, 0.56, 0.62, 0.7, 0.76, 0.8, 0.6),
+      { kind: 'flow', name: 'Impulse in the climbing fibre (a marker)', paths: [climb], count: 4, radius: 5, colors: [go], emit: [0.73, 0.75], life: 0.1, brightness: 1.6 },
+      lit('Climbing fibre', go, 0.7, 0.74, 0.86, 0.92, 0.9, 0.8),
+      { kind: 'keys', part: 'Purkinje cells', within: [[-262, -8, -47], [118, C.MOLECULAR + 2, -13]], glow: 1, keys: [{ at: 0.8, color: [1, 0.95, 0.6], tint: 0 }, { at: 0.84, color: [1, 0.95, 0.6], tint: 1 }, { at: 0.9, color: [1, 0.95, 0.6], tint: 1 }, { at: 0.97, color: [1, 0.95, 0.6], tint: 0 }] },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'cerebellum', title: 'Cerebellar cortex', view: [0.2, 0.2, 1], study: ['nervous'], organ: ['Brain'], build: cerebellum,
+  key: 'cerebellum', title: 'Cerebellar cortex', view: [0.2, 0.2, 1], study: ['nervous'], organ: ['Brain'], build: cerebellum, motion: circuit(),
   names: ["Purkinje cells", "Axons of the Purkinje cells", "Granule cells", "Parallel fibres", "Climbing fibre", "Mossy fibres", "Basket and stellate cells", "Pia mater and white matter"],
   of: (o) => /cerebell/i.test(o.name),
   blurb: 'The three layers of the cerebellar cortex: Purkinje cells with their flat fans of dendrites, the granule cells and their parallel fibres, and the fibres that climb in from the brainstem.',

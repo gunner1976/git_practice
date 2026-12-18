@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, loop, plate, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, loop, plate, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * The three germ layers and the neural tube: the embryo cut across at three ages. In micrometres, then enlarged by
@@ -88,8 +88,62 @@ function germlayers() {
   return { parts, facts };
 }
 
+/**
+ * Gastrulation and neurulation, as motion: a diagram of the order of events on the three slices of the scene. The
+ * weeks are from a source; the paths of the cells and the timing of the steps are drawn. Labelled 'schematic'.
+ */
+const LAYERS = {
+  /** when the layers form and when the neural folds rise. quoted: "As the third week of development begins, the two-layered disc of cells becomes a three-layered disc through the process of gastrulation"; "During the fourth week, tissues on either side of the plate fold upward into a neural fold" and "The two folds converge to form the neural tube" (OpenStax Anatomy and Physiology 2e, section 28.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development) */
+  GASTRULATION_WEEK: 3, NEURULATION_WEEK: 4,
+  /** how long the sequence plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 24,
+};
+function gastrulation(): Motion {
+  const h = G.SLICE / 2, a = G.WIDTH / 2, Y = [330, 0, -360], z = h + 7;
+  // the ways cells are drawn taking in the first slice, on its cut face: along the top layer to the midline, down through the streak, and out sideways
+  const dive = (s: number, y: number, far: number): Vec3[] => [[s * 250, Y[0] + 27, z], [s * 70, Y[0] + 27, z], [s * 16, Y[0] + 14, z], [s * 7, Y[0] - 8, z], [s * 30, y, z], [s * far, y + (y > Y[0] - 20 ? 3 : 0), z]];
+  const crest: Vec3[][] = [-1, 1].flatMap((s) => [[[s * 22, Y[2] + 66, z], [s * 70, Y[2] + 42, z], [s * 118, Y[2] + 6, z], [s * 150, Y[2] - 60, z]], [[s * 18, Y[2] + 70, z], [s * 60, Y[2] + 52, z], [s * 108, Y[2] + 14, z]]] as Vec3[][]);
+  const lit = (part: string, c: Vec3, a0: number, b: number, c2: number, d: number, amount = 0.7, glow = 0.5): Track => ({ kind: 'keys', part, glow, keys: [{ at: a0, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
+  const slice = (k: number, lo: number, hi: number): [Vec3, Vec3] => [[-a, Y[k] + lo, -h], [a, Y[k] + hi, h]];
+  const first = slice(0, -60, 60), second = slice(1, -110, 100), third = slice(2, -210, 100);
+  const cellR = 7;
+  return {
+    kind: 'schematic', seconds: 14 * 86400, shown: LAYERS.SHOWN_DRAWN, loop: false, span: 'The third and fourth weeks', uneven: true,
+    units: { per: G.U, origin: [0, 1.2, 0] },
+    note: 'A diagram of how the three germ layers and the neural tube form, drawn on the three slices of this scene. The slices show the layers already in place; the dots retrace how the cells got there. The dots are cells, drawn at about the size of the cells of the scene; their paths are drawn on the cut face, not tracked. The weeks are textbook ones (OpenStax).',
+    scale: `Gastrulation takes place in week ${LAYERS.GASTRULATION_WEEK} and the neural folds rise and meet in week ${LAYERS.NEURULATION_WEEK}. The steps are shown at equal length, which they are not.`,
+    phases: [
+      { at: 0, name: 'A disc of two layers', frame: first,
+        text: `At the start of week ${LAYERS.GASTRULATION_WEEK} the embryo is a flat disc of two layers: the epiblast above and the hypoblast below. Every tissue of the body will come from the epiblast. The top slice here shows the disc once gastrulation is under way.` },
+      { at: 0.12, name: 'The primitive streak: cells dive in', frame: first,
+        text: 'A groove, the primitive streak, forms along the midline of the epiblast and marks head from tail and left from right. Epiblast cells move toward it, let go of their neighbours and dive through it. This movement of cells, not cell division, is gastrulation.' },
+      { at: 0.26, name: 'First wave: endoderm', frame: first,
+        text: 'The first cells through push the hypoblast aside and form the endoderm, the inner layer: the lining of the gut and of what buds from it, so also the lining of the lungs, the liver and the pancreas.' },
+      { at: 0.42, name: 'Second wave: mesoderm', frame: first,
+        text: 'Later cells spread out between the other two layers as the mesoderm: muscle, bone and connective tissue, the heart, blood and vessels, the kidneys and gonads. The notochord also comes from it.' },
+      { at: 0.58, name: 'What stays on top: ectoderm', frame: first,
+        text: 'The epiblast cells that never dive in are the ectoderm, the outer layer: the epidermis of the skin and the whole nervous system. One sheet has become three, and each cell\'s fate now depends on its layer.' },
+      { at: 0.7, name: 'Neurulation: the notochord signals', frame: second,
+        text: `The notochord, a rod of mesoderm under the midline, signals to the ectoderm above it, which thickens into the neural plate: one tissue telling another what to become is induction. In week ${LAYERS.NEURULATION_WEEK} the edges of the plate rise as the neural folds.` },
+      { at: 0.86, name: 'The tube closes; the crest migrates', frame: third,
+        text: 'The folds meet and fuse into the neural tube, which sinks below the surface and becomes the brain and spinal cord; if it fails to close, the result is spina bifida or anencephaly. Cells at the crests of the folds break away as the neural crest and migrate: they form the sensory and autonomic neurons, Schwann cells, pigment cells and the adrenal medulla. Beside the tube the mesoderm has split into somites.' },
+    ],
+    tracks: [
+      lit('Cells entering at the primitive streak', [1, 0.85, 0.3], 0.1, 0.16, 0.56, 0.64, 0.8, 0.6),
+      { kind: 'flow', name: 'Cells that become endoderm (drawn)', paths: [dive(-1, Y[0] - 37, 210), dive(1, Y[0] - 37, 210)], count: 26, radius: cellR, colors: [[1, 0.85, 0.3], [1, 0.85, 0.3], [0.95, 0.75, 0.2]], spread: 5, emit: [0.13, 0.36], life: 0.16, hold: 0.62 },
+      lit('Endoderm', [0.95, 0.75, 0.2], 0.3, 0.38, 0.44, 0.52, 0.5, 0.35),
+      { kind: 'flow', name: 'Cells that become mesoderm (drawn)', paths: [dive(-1, Y[0] - 8, 260), dive(1, Y[0] - 8, 260)], count: 30, radius: cellR, colors: [[1, 0.85, 0.3], [1, 0.85, 0.3], [0.95, 0.4, 0.35]], spread: 5, emit: [0.34, 0.54], life: 0.16, hold: 0.66 },
+      lit('Mesoderm', [0.95, 0.4, 0.35], 0.46, 0.54, 0.6, 0.68, 0.5, 0.35),
+      lit('Ectoderm', [0.4, 0.65, 1], 0.58, 0.62, 0.7, 0.76, 0.5, 0.35),
+      lit('Notochord', [1, 0.9, 0.4], 0.68, 0.72, 0.86, 0.92, 0.9, 0.9),
+      lit('Neural plate, then neural tube', [0.45, 0.7, 1], 0.74, 0.8, 0.96, 1, 0.55, 0.4),
+      { kind: 'flow', name: 'Neural crest cells (drawn)', paths: crest, count: 20, radius: cellR, colors: [[0.6, 1, 0.75]], spread: 4, emit: [0.87, 0.95], life: 0.08, hold: 1.1 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'germlayers', title: 'Germ layers and the neural tube', view: [0.15, 0.15, 1], study: ['reproductive', 'nervous'], build: germlayers,
+  key: 'germlayers', title: 'Germ layers and the neural tube', view: [0.15, 0.15, 1], study: ['reproductive', 'nervous'], build: germlayers, motion: gastrulation(),
   names: ["Ectoderm", "Neural plate, then neural tube", "Neural crest cells", "Mesoderm", "Notochord", "Endoderm", "Cells entering at the primitive streak"],
   of: () => false,
   blurb: 'The embryo cut across at three ages: cells diving in to make three layers, the neural plate folding, and the closed neural tube with crest cells, notochord and somites.',

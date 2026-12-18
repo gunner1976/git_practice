@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, merge, V, tube, loop, plate, box, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, merge, V, tube, loop, plate, box, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * The pituitary gland and the base of the hypothalamus, as a slice down the middle. In millimetres, then enlarged
@@ -85,8 +85,62 @@ function pituitary() {
   return { parts, facts };
 }
 
+/**
+ * The two ways the hypothalamus drives the pituitary, as motion: a diagram of the order of events. One time is from a
+ * source (the gap between pulses of LH, which follow pulses of GnRH); the rest is a drawing choice. 'schematic'.
+ */
+const PULSE = {
+  /** the time from one pulse of LH to the next, minutes, which follows the pulses of GnRH from the hypothalamus. measured: 94 +/- 4 (SEM) min in the early follicular phase, 71 +/- 4 min late in it, and 103 to 216 min through the luteal phase; blood taken every 10 min for 20 to 24 h in normal women, 51 cycles (Filicori, Santoro, Merriam and Crowley 1986, J Clin Endocrinol Metab 62:1136; abstract read at Europe PMC; https://europepmc.org/article/MED/3084534) */
+  LH_MIN: 94,
+  /** how fast the milk-ejection reflex of oxytocin acts. quoted: "Within seconds, cells in the milk ducts contract" (OpenStax Anatomy and Physiology 2e, section 17.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus) */
+  MILK_QUOTED: 'within seconds',
+  /** how long one round plays for, seconds. A drawing choice */
+  SHOWN_DRAWN: 20,
+};
+function twoLobes(): Motion {
+  const z = P.SLICE / 2 + 0.2;
+  const portal: Vec3[][] = [
+    [[0.7, 6.55, z], [0.6, 6.2, z], [0.55, 4, z], [0.2, 1.6, z], [-0.8, 0.6, z], [-2.2, 0.1, z], [-3.8, -0.4, z]],
+    [[1.05, 6.8, z], [1.2, 6.25, z], [0.95, 4, z], [0.6, 2, z], [-0.1, 0.2, z], [-1.4, -1.2, z], [-3, -1.8, z]],
+    [[1.4, 6.55, z], [1.8, 6.3, z], [1.35, 4.2, z], [0.9, 2.4, z], [0.2, -0.6, z], [-0.9, -2.6, z], [-2.4, -3.4, z]]];
+  const away: Vec3[][] = [[[-3.8, -0.4, z], [-5.4, -0.6, z], [-6.3, -1.6, z], [-7.4, -2.2, z], [-9.4, -1.8, z]], [[-3, -1.8, z], [-4.6, -2.2, z], [-6, -3.2, z], [-7.4, -2.2, z], [-9.4, -1.8, z]]];
+  const down: Vec3[][] = [0, 1, 2].map((i) => [[[4.6, 6.0, 7.3][i], [10.4, 9.6, 10.5][i], z], [3 + i * 0.5, 7.4, z], [1.75 + i * 0.12, 5.5, z], [1.9 + i * 0.12, 2.5, z], [2.0 + i * 0.3, 0.5, z], [2.2 + i * 0.75, -1.4 - i * 0.9, z]] as Vec3[]);
+  const leave: Vec3[][] = [0, 1, 2].map((i) => [[2.2 + i * 0.75, -1.4 - i * 0.9, z], [2.9, -2.3, z], [3.6, -3.6, z], [5.2, -3.2, z], [7.4, -2.6, z]] as Vec3[]);
+  const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.7, glow = 0.5): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
+  const stalk: [Vec3, Vec3] = [[-7.5, -5.5, -1], [8.8, 11.4, 1]];
+  return {
+    kind: 'schematic', seconds: PULSE.LH_MIN * 60, shown: PULSE.SHOWN_DRAWN, loop: true, span: 'From one pulse of releasing hormone to the next', uneven: true,
+    units: { per: P.U, origin: [0.6 * P.U, 1.2 - 1.4 * P.U, 0] },
+    note: 'A diagram of the two routes from the hypothalamus to the pituitary, drawn on this scene\'s parts: by the blood of the portal veins to the anterior lobe, and by nerve fibres to the posterior lobe. The dots are hormone molecules (and, on the long neurons, a marker for the nerve impulse); they are drawn, not tracked, and vastly too large. The time between pulses is that of LH in the blood of normal women (Filicori and others 1986).',
+    scale: `GnRH is released in pulses, and LH follows them: about one every ${PULSE.LH_MIN} minutes early in the follicular phase. The journey down the portal veins and the answer of the gland take only a small part of that time; the steps are shown at equal length. The posterior lobe keeps its own time: oxytocin acts ${PULSE.MILK_QUOTED} of suckling.`,
+    phases: [
+      { at: 0, name: 'Releasing-hormone neurons fire', frame: stalk,
+        text: `Small neurons of the hypothalamus make the releasing and inhibiting hormones (GnRH, CRH, TRH, GHRH, somatostatin, dopamine). They fire in bursts, so the hormone comes in pulses: for GnRH about one every ${PULSE.LH_MIN} minutes early in the cycle. Their short axons end not on other cells but on capillaries at the top of the stalk.` },
+      { at: 0.12, name: 'Down the portal veins', look: ['Primary capillary plexus', 'Portal veins', 'Secondary capillary plexus'],
+        text: 'The hormone enters the primary capillary plexus, runs down the portal veins and reaches a second capillary bed in the anterior lobe. Two capillary beds in series are a portal system: the hormone arrives undiluted, in an amount far too small to act anywhere else in the body.' },
+      { at: 0.4, name: 'The anterior pituitary answers', look: ['Anterior pituitary', 'Secondary capillary plexus'],
+        text: 'The anterior lobe is a true gland. Its cells carry receptors for the releasing hormones and secrete their own hormones in answer: FSH and LH, ACTH, TSH, prolactin and growth hormone.' },
+      { at: 0.52, name: 'Out to the body', look: ['Hypophyseal veins', 'Anterior pituitary'],
+        text: 'The pituitary hormones leave by the hypophyseal veins for their targets: gonads, adrenal cortex, thyroid, breast, liver and bone. The hormones those targets make then hold back both the hypothalamus and the pituitary: negative feedback.' },
+      { at: 0.7, name: 'The posterior lobe: a nerve impulse', look: ['ADH and oxytocin neurons', 'Posterior pituitary', 'Infundibulum (stalk)'],
+        text: 'The posterior lobe makes nothing. ADH (supraoptic nucleus) and oxytocin (paraventricular nucleus) are made in the cell bodies of large neurons in the hypothalamus, carried down their axons through the stalk and stored in the endings. Release needs an action potential down the same axon.' },
+      { at: 0.84, name: 'Released straight into the blood', look: ['Posterior pituitary', 'Hypophyseal veins'],
+        text: 'The endings release their hormone into the capillaries of the posterior lobe and it leaves by the veins: no portal vessels and no second hormone. ADH is released when the blood is too concentrated and makes the collecting ducts take back water; oxytocin, released on suckling, ejects milk within seconds (the textbook\'s words), and contracts the uterus in labour.' },
+    ],
+    tracks: [
+      lit('Releasing-hormone neurons', [1, 0.85, 0.3], 0, 0.04, 0.14, 0.2, 0.9, 0.8),
+      { kind: 'flow', name: 'Releasing hormone (drawn far too large)', paths: portal, count: 45, radius: 0.085, colors: [[0.4, 1, 0.5]], spread: 0.05, emit: [0.08, 0.2], life: 0.26 },
+      lit('Anterior pituitary', [1, 0.7, 0.3], 0.38, 0.44, 0.62, 0.7, 0.35, 0.2),
+      { kind: 'flow', name: 'Anterior pituitary hormone (drawn far too large)', paths: away, count: 40, radius: 0.085, colors: [[1, 0.6, 0.15]], spread: 0.05, emit: [0.46, 0.62], life: 0.16 },
+      lit('ADH and oxytocin neurons', [1, 0.85, 0.3], 0.68, 0.72, 0.84, 0.9, 0.9, 0.8),
+      { kind: 'flow', name: 'Nerve impulse (a marker)', paths: down, count: 6, radius: 0.12, colors: [[1, 0.9, 0.3]], emit: [0.72, 0.74], life: 0.1, brightness: 1.6 },
+      { kind: 'flow', name: 'ADH or oxytocin (drawn far too large)', paths: leave, count: 36, radius: 0.085, colors: [[0.45, 0.75, 1]], spread: 0.05, emit: [0.83, 0.93], life: 0.1 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'pituitary', title: 'Pituitary and hypothalamus', view: [0.1, 0.1, 1], study: ['endocrine', 'nervous'], build: pituitary,
+  key: 'pituitary', title: 'Pituitary and hypothalamus', view: [0.1, 0.1, 1], study: ['endocrine', 'nervous'], build: pituitary, motion: twoLobes(),
   names: ["Anterior pituitary", "Posterior pituitary", "Infundibulum (stalk)", "Hypothalamus", "Releasing-hormone neurons", "ADH and oxytocin neurons", "Primary capillary plexus", "Portal veins", "Secondary capillary plexus", "Hypophyseal arteries", "Hypophyseal veins", "Sella turcica"],
   of: (o) => /hypophysis|pituitary|hypothalamus/i.test(o.name),
   blurb: 'A slice down the middle of the pituitary: the two lobes, the stalk, the portal vessels that carry the hypothalamus\'s hormones to the front lobe, and the axons that reach the back lobe.',
