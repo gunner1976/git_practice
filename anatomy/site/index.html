@@ -6,12 +6,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#060709" />
   <title>Anatomy Explorer</title>
-  <script type="module" crossorigin src="./assets/index-EBOAUQ_K.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-ClpbqcJZ.css">
+  <script type="module" crossorigin src="./assets/index-CE7VKieN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BgCfbirG.css">
 </head>
 <body>
   <canvas id="view"></canvas>
   <div id="vignette" aria-hidden="true"></div>
+  <div id="zoomfade" aria-hidden="true"></div>
 
   <!-- the bar: name, body, search, help -->
   <header id="bar">
@@ -29,6 +30,13 @@
     <button id="labels-btn" class="pill" aria-pressed="false" title="Show or hide labels">Labels</button>
   </div>
   <p id="status">loading…</p>
+
+  <!-- the zoom ladder: where she is, from the body down to molecules; each rung a step back; the true scale; the way down -->
+  <nav id="ladder" hidden aria-label="Zoom levels">
+    <div id="ladder-crumbs"></div>
+    <div id="ladder-row"><span id="scalebar" aria-label="Scale"><i></i><b id="scale-len"></b></span><span id="scale-says"></span><button id="deeper" aria-expanded="false" aria-controls="deeper-list">Go deeper ›</button></div>
+    <div id="deeper-list" hidden></div>
+  </nav>
 
   <!-- the systems: one row each, and the layers under them -->
   <section id="syscard" class="card float" hidden aria-label="Systems">
