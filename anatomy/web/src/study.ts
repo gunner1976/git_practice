@@ -345,7 +345,7 @@ export const TOPICS: QuizTopic[] = [
     key: 'nervesignals', label: 'Nerve signals: pathways and reflexes', view: FRONT, ghost: ['integumentary'],
     scene: ['Brain.g', 'Spinal cord.g', 'Spinal nerves.g', 'Sacral plexus.g'],
     items: [
-      { label: 'Median nerve', refs: ['Median nerve'], fact: 'Carries touch from the thumb side of the palm and the first three fingers up the arm, in fast myelinated Aβ fibres. It is squeezed at the wrist in carpal tunnel syndrome.' },
+      { label: 'Median nerve', refs: ['Median nerve'], fact: 'Carries touch from the thumb side of the palm and the palmar side of the thumb, index, middle and thumb-side half of the ring finger up the arm, in fast myelinated Aβ fibres. It is squeezed at the wrist in carpal tunnel syndrome.' },
       { label: 'Musculocutaneous nerve', refs: ['Musculocutaneous nerve'], fact: 'From the brachial plexus (C5–C7): the motor nerve to biceps and brachialis, the muscles that bend the elbow.' },
       { label: 'Femoral nerve', refs: ['Femoral nerve'], fact: 'Both limbs of the knee-jerk reflex run in it: Ia afferents from the quadriceps spindles in, α motor axons to the quadriceps out (L2–L4).' },
       { label: 'Sciatic nerve', refs: ['Sciatic nerve'], fact: 'The largest nerve of the body (L4–S3): pain from the sole travels up it, and the command to the hamstrings travels down it, in the withdrawal reflex.', view: BACK },
