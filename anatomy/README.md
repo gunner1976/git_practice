@@ -1397,12 +1397,42 @@ What the female body is not:
 - The head keeps the form it has on the male, at the female's size.
 - Movement is on the male body only (the joint rig is built on the atlas's own joint centres).
 
-The skin's photograph is 2048 pixels for the whole body, too coarse for the surface itself, so the shader adds what
-it cannot carry (`uSkin` in `materials.ts`): pores as pits a few tenths of a millimetre across, a coarser grain,
-and patches a centimetre or two wide that are oilier or drier, redder or paler; each scale fades out as it falls
-below a pixel. Reflectance is skin's (index 1.4, a thin oily coat, a warm sheen for the down on it). Eyebrows and
-eyelashes are blended at their soft edges, not cut out. The head keeps MakeHuman's own face, moved almost as one
-piece; only the nose is fitted to the atlas, over its cartilages.
+**What the skin is made of: photographed, drawn and computed.**
+- **Photographed:** the skin's colour everywhere is MakeHuman's photograph (`young_lightskinned_male/female_diffuse`,
+  CC0), only taken down a little (×0.80, 0.76, 0.74) because the shader adds the light that skin scatters. It is
+  2048 pixels for the whole body (about 1 mm a pixel on the trunk): enough for colour, too coarse for the surface.
+- **Drawn (`pipeline/skin/detail_map.py`, written into `web/src/skindetail.ts`):** the relief below a millimetre, one
+  tileable map 20 mm a side: furrows that cut the surface into small plateaus, running mostly in three directions and
+  deeper or fainter at random, finer lines inside the plateaus, and pores. Its sizes are from published measurements of
+  skin's microrelief and pores (furrows 0.75 mm apart and up to 45 µm deep, pores 0.08 to 0.17 mm across); how they
+  are arranged is drawn. It is laid on the body at that real size, projected along the three axes of the body's rest
+  frame (so it does not slide when a motion moves the skin), fades out where a pixel covers more than about 0.6 mm,
+  and is laid once more three times larger and faintly for arm's length, where it stands for the larger pores and
+  fine wrinkles a face shows there (drawn, not measured). Per region (`loader.ts`, `SKIN_TRAITS_DRAWN`, blurred over a
+  few centimetres so no border shows): oilier (smoother, shinier) on the forehead, nose and chin and the middle of
+  the chest and back, drier on the limbs; deeper creases over the backs of the hands, the knees and the elbows; finer
+  on the lips; thin at the ears, the fingers and the wings of the nose. Slow patches a centimetre or two wide make
+  the skin a little redder or paler, oilier or drier (noise).
+- **Computed in the shader (`materials.ts`, "soft light"):** light that enters skin comes out a few millimetres away,
+  red farther than blue. Drawn per pixel: each colour's light wraps past the terminator by its own amount (red the
+  most) and red is lit with the surface before the fine relief, so shadows on skin turn warm and soft instead of grey;
+  the edge of a cast shadow is warmer than its middle; the thin parts let red light through from behind. These are an
+  approximation with chosen strengths (`..._DRAWN`), not a simulation; the screen-space subsurface pass (`sss.ts`)
+  still blurs the lit skin on top when it is on. Reflection is skin's (index 1.4), broad and low (roughness 0.62
+  where dry to 0.47 where oily, rougher in the furrows), with a thin oily coat only where the skin is oily.
+- **Looked for and not found usable:** an open-licensed scan of real skin relief or a sharper photograph to use instead
+  of the drawn relief. MakeHuman's own skins (1.0, 1.1 and 1.2 asset mirrors) are 2048-pixel colour photographs only,
+  with no normal or specular maps; its community skins with normal maps (CC0) are hand-sculpted muscle relief, not
+  scans; ambientCG and Poly Haven (CC0) have no human skin; cgbookcase (CC0) has none; the USC "Digital Emily" scans
+  are for research and illustration only (not an open licence); Wikimedia Commons refused the build machine's
+  automated searches, and Sketchfab's downloads need an account, so neither was used. A real, open scan of skin
+  microrelief could replace `skindetail.ts` without other changes.
+- **On a phone:** the relief costs two to six texture reads per pixel of skin, only close up; the `lite` governor
+  leaves it off while a motion plays slowly (with anti-aliasing and bloom); the soft light stays (it costs a few
+  instructions) and follows the "subsurface" option. The see-through (glass) skin draws no relief.
+
+Eyebrows and eyelashes are blended at their soft edges, not cut out. The head keeps MakeHuman's own face, moved almost
+as one piece; only the nose is fitted to the atlas, over its cartilages.
 
 Known faults of the new skin:
 - With the skin and the skeleton both shown, the tip of the nasal cartilages shows at the nose: the two noses are

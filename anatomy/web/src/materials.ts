@@ -41,6 +41,122 @@ export const sssUniforms = {
   uSSS: { value: 1.0 },                 // global subsurface strength (0 disables the wrap term)
 };
 
+/**
+ * The outer skin (see README, "Skin, and male or female": what is photographed, what is drawn).
+ * - Fine relief: one tileable map drawn by pipeline/skin/detail_map.py (furrows and pores), laid on the body at its
+ *   real size by projecting it along the three axes of the body's rest frame (so it does not slide over the skin when
+ *   a motion moves it), faded out where a pixel covers more than the relief can show.
+ * - Soft light: light that enters skin leaves it again a few millimetres away, red farther than blue. Per pixel this
+ *   is drawn as a lit side that wraps past the terminator (red the most), lit with the normal before the fine relief
+ *   (red) or with it (blue), and a shadow edge that is warmer and softer than a grey one. Thin parts (the ears, the
+ *   fingers, the wings of the nose) let some light through from behind.
+ * - Per region (loader.ts, SKIN_TRAITS): oilier on the forehead, nose and chin, drier on the limbs, deeper creases on
+ *   the backs of the hands, the knees and the elbows.
+ */
+export const skinUniforms = {
+  /** 1: draw the fine relief (the `lite` governor leaves it off while a motion plays slowly) */
+  uSkinDetail: { value: 1 },
+  /** 1: the soft light of skin (follows the subsurface option, not the governor: it costs a few instructions) */
+  uSkinSoft: { value: 1 },
+  /** the body's own position in the world (main.ts points this at the body group's position): the relief is laid in the body's frame */
+  uRestOrigin: { value: new THREE.Vector3() },
+  tSkinDetail: { value: flatDetail() as THREE.Texture },
+};
+/** the relief map's tile, metres a side, and the slope at the ends of its range (pipeline/skin/detail_map.py, TILE_MM, SLOPE_MAX) */
+export const SKIN_DETAIL_TILE_M = 0.02, SKIN_DETAIL_SLOPE_MAX = 1.5;
+/** the relief is at full strength while a pixel covers less than this much skin (m), and gone above the second: the
+ *  furrows are 0.75 mm apart, so above about 0.6 mm a pixel they can no longer be drawn (drawn: chosen on screen) */
+export const SKIN_DETAIL_FADE_M_DRAWN = [0.00015, 0.0006] as const;
+/** The same map laid three times larger, faintly, for arm's length, where the true furrows are too fine for a pixel:
+ *  it stands for the larger pores and fine wrinkles that a face or the back of a hand shows at that distance (drawn:
+ *  not a measurement; its size is within the range of enlarged facial pores, 0.2 to 0.5 mm, Flament et al. 2015) */
+export const SKIN_COARSE_DRAWN = { scale: 3, amount: 1.3, /** in from the first to the second (m a pixel), out from the third to the fourth */ fade: [0.00008, 0.00025, 0.0006, 0.0013] as const };
+/** how far light is drawn to wrap past the terminator, red, green, blue (drawn: red scatters farthest in skin, about
+ *  2 to 3 times blue's mean free path, Jensen et al. 2001 / d'Eon & Luebke 2007; the values themselves are chosen on screen) */
+export const SKIN_WRAP_DRAWN = [0.5, 0.22, 0.13] as const;
+/** how much of each colour is lit with the normal before the fine relief (red: almost all, blue: little), drawn */
+export const SKIN_SMOOTH_NORMAL_DRAWN = [0.92, 0.6, 0.3] as const;
+/** shadow edges on skin: each colour's shadow is raised to this power (below 1: warmer, softer penumbra), drawn */
+export const SKIN_SHADOW_POWER_DRAWN = [0.5, 0.8, 0.95] as const;
+/** light let through thin parts from behind, as a share of the light, and its colour (blood-red), drawn */
+export const SKIN_TRANSLUCENCY_DRAWN = 0.45;
+export const SKIN_TRANSMIT_COLOUR_DRAWN = [1.0, 0.32, 0.18] as const;
+/** roughness of dry skin and of the oiliest (T-zone), drawn within the range measured for skin's two specular lobes
+ *  (about 0.3 to 0.6 in this parameterisation; Donner & Jensen / Weyrich et al. 2006 "Analysis of human faces") */
+export const SKIN_ROUGHNESS_DRY_DRAWN = 0.62, SKIN_ROUGHNESS_OILY_DRAWN = 0.47;
+/** how much darker the bottom of the deepest furrow or pore is (a share of its colour), drawn */
+export const SKIN_CAVITY_DARKEN_DRAWN = 0.22;
+
+function flatDetail() {
+  const t = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1);
+  t.needsUpdate = true;
+  return t;
+}
+let detailLoading = false;
+/** Fetch the relief map (its own small script, loaded with the skin only). */
+function loadSkinDetail() {
+  if (detailLoading) return;
+  detailLoading = true;
+  import('./skindetail').then(({ SKIN_DETAIL }) => new THREE.TextureLoader().loadAsync(SKIN_DETAIL.url)).then((t) => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.NoColorSpace;
+    t.anisotropy = 4;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.generateMipmaps = true;
+    t.needsUpdate = true;
+    skinUniforms.tSkinDetail.value = t;
+    onSkinDetail?.();
+  }).catch((e) => console.warn('skin relief not loaded', e));
+}
+/** called when the relief map arrives (the app redraws) */
+export let onSkinDetail: (() => void) | null = null;
+export function setOnSkinDetail(f: () => void) { onSkinDetail = f; }
+
+const v3 = (a: readonly number[]) => `vec3(${a.map((x) => x.toFixed(3)).join(', ')})`;
+/** The soft light of skin, put into three's own lighting (RE_Direct_Physical and the directional shadows). */
+const SKIN_LIGHT_FNS = /* glsl */`
+  #ifdef SKIN
+  /* shadow on skin: warmer and softer at its edge; and not the skin's own shadow where it turns from the light
+     (the shading already darkens it there, and the light that wraps past the terminator is what shows) */
+  vec3 skinShadow(float s, vec3 L) {
+    if (uSkinSoft < 0.5) return vec3(s);
+    float ns = dot(gSkinSmoothN, L);
+    s = max(s, 1.0 - smoothstep(-0.1, 0.2, ns));
+    return pow(vec3(s), ${v3(SKIN_SHADOW_POWER_DRAWN)});
+  }
+  vec3 skinDiffuse(vec3 lightColour, vec3 L, vec3 N, vec3 irradiance) {
+    if (uSkinSoft < 0.5) return irradiance;
+    float nd = dot(N, L), ns = dot(gSkinSmoothN, L);
+    vec3 nl = mix(vec3(nd), vec3(ns), ${v3(SKIN_SMOOTH_NORMAL_DRAWN)});
+    vec3 w = ${v3(SKIN_WRAP_DRAWN)};
+    vec3 d = pow(clamp((nl + w) / (1.0 + w), 0.0, 1.0), 1.0 + w);       /* wrapped past the terminator; close to plain shading where lit */
+    vec3 through = gSkinThin * ${SKIN_TRANSLUCENCY_DRAWN.toFixed(3)} * ${v3(SKIN_TRANSMIT_COLOUR_DRAWN)} * smoothstep(0.0, 0.6, -ns);
+    return lightColour * (d + through);
+  }
+  #endif`;
+const LIGHTS_SKIN = (() => {
+  const chunk = THREE.ShaderChunk.lights_physical_pars_fragment;
+  const line = 'reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseContribution );';
+  if (!chunk.includes(line)) return null;                         // (another three: the skin keeps three's own diffuse)
+  return SKIN_LIGHT_FNS + '\n' + chunk.replace(line, `
+    #ifdef SKIN
+    reflectedLight.directDiffuse += skinDiffuse(directLight.color, directLight.direction, geometryNormal, irradiance) * BRDF_Lambert( material.diffuseContribution );
+    #else
+    ${line}
+    #endif`);
+})();
+const SHADOWS_SKIN = (() => {
+  const chunk = THREE.ShaderChunk.lights_fragment_begin;
+  const re = /directLight\.color \*= \( directLight\.visible && receiveShadow \) \? (getShadow\( directionalShadowMap\[ i \][^;]*) : 1\.0;/;
+  if (!re.test(chunk)) return null;
+  return chunk.replace(re, `
+    #ifdef SKIN
+    directLight.color *= skinShadow(( directLight.visible && receiveShadow ) ? $1 : 1.0, directLight.direction);
+    #else
+    $&
+    #endif`);
+})();
+
 /** The section plane, shared by every shader: keep the half-space dot(p, n) - w <= 0. */
 export const section = {
   on: false,
@@ -191,23 +307,44 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
     uSkin: { value: cls === 'skin' && base?.map ? 1 : 0 },      // the outer skin: fine relief and uneven oiliness, which its photograph is too coarse to carry
     uTintAmt: { value: cls === 'skin' || cls === 'skin_in' || cls === 'hair' ? 0 : 1 },   // skin is one surface made of many regional patches: no per-patch tone
     uGlass: { value: 0 },                                       // 1: drawn as cool glass, bright at its edges (a see-through skin over the organs; set by the app)
+    ...skinUniforms,
   };
+  const outerSkin = cls === 'skin' && !!base?.map;
+  if (outerSkin) { m.defines = { ...m.defines, SKIN: '' }; loadSkinDetail(); }
   m.userData.uniforms = uniforms;
 
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nattribute vec2 organ;\nvarying vec3 vWorldPos;\nvarying vec2 vOrgan;\nuniform float uSink;\n${SECTION_VS_PARS}`)
+      .replace('#include <common>', `#include <common>\nattribute vec2 organ;\nvarying vec3 vWorldPos;\nvarying vec2 vOrgan;\nuniform float uSink;\n${SECTION_VS_PARS}\n#ifdef SKIN\nuniform vec3 uRestOrigin; varying vec3 vRest; varying vec3 vRestN;\n#endif`)
       // In a crease the pose folds tissue over itself and muscle would show through the skin. With the skin shown,
       // what lies under it is drawn a centimetre farther along the line of sight, so the skin stays on top.
       .replace('#include <project_vertex>', `#include <project_vertex>\nif (uSink > 0.0) gl_Position = projectionMatrix * vec4(mvPosition.xyz + normalize(mvPosition.xyz) * uSink, 1.0);`)
-      .replace('#include <worldpos_vertex>', `#include <worldpos_vertex>\nvWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvOrgan = organ;\n${SECTION_VS}`);
+      .replace('#include <worldpos_vertex>', `#include <worldpos_vertex>\nvWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvOrgan = organ;\n${SECTION_VS}
+        #ifdef SKIN
+        /* the rest position and normal, before any motion moves the vertex: the relief is laid on these, so it stays put on the skin */
+        vRest = (modelMatrix * vec4(position, 1.0)).xyz - uRestOrigin; vRestN = normalize(mat3(modelMatrix) * normal);
+        #endif`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec3 vWorldPos; varying vec2 vOrgan;
         uniform vec3 uSSSColor; uniform float uSSSAmount; uniform float uSSS; uniform float uFibrous; uniform float uTintAmt; uniform float uPosed; uniform float uSkin; uniform float uGlass;
         ${SECTION_FS_PARS}
         float gFibH = 0.5; float gFibAmp = 0.0; float gSkinOil = 0.5;
+        vec3 gSkinSmoothN = vec3(0.0, 0.0, 1.0); float gSkinThin = 0.0;
+        #ifdef SKIN
+        uniform float uSkinDetail; uniform float uSkinSoft; uniform sampler2D tSkinDetail; varying vec3 vRest; varying vec3 vRestN;
+        vec3 gSkinGrad = vec3(0.0); float gSkinDet = 0.0; float gSkinCav = 0.0; vec3 gSkinTraits = vec3(0.0, 0.0, 0.5);
+        /* one projection of the relief map: slope along the tile's two axes (rise over run) and height (-1..1) */
+        vec3 skinTap(vec2 uv, vec2 gx, vec2 gy) { vec3 t = textureGrad(tSkinDetail, uv, gx, gy).rgb; return vec3((t.rg * 2.0 - 1.0) * ${SKIN_DETAIL_SLOPE_MAX.toFixed(2)}, t.b * 2.0 - 1.0); }
+        /* the relief at k tiles a metre: its slope as a vector in the rest frame (xyz) and its height (w) */
+        vec4 skinRelief(float k, vec3 tw, vec3 rdx, vec3 rdy) {
+          vec3 ta = tw.x > 0.01 ? skinTap(vRest.zy * k, rdx.zy * k, rdy.zy * k) : vec3(0.0);
+          vec3 tb = tw.y > 0.01 ? skinTap(vRest.xz * k, rdx.xz * k, rdy.xz * k) : vec3(0.0);
+          vec3 tc = tw.z > 0.01 ? skinTap(vRest.xy * k, rdx.xy * k, rdy.xy * k) : vec3(0.0);
+          return vec4(tw.x * vec3(0.0, ta.y, ta.x) + tw.y * vec3(tb.x, 0.0, tb.y) + tw.z * vec3(tc.x, tc.y, 0.0), tw.x * ta.z + tw.y * tb.z + tw.z * tc.z);
+        }
+        #endif
         ${NOISE3}`)
       // the colour attribute is not an albedo: apply the per-organ tint and the fibre structure instead
       .replace('#include <color_fragment>', `
@@ -216,18 +353,36 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           float tv = 0.9 + 0.18 * oh, tw = (fract(oh * 7.31) - 0.5) * 0.08;
           diffuseColor.rgb *= mix(vec3(1.0), vec3(tv * (1.0 + tw), tv, tv * (1.0 - tw)), uTintAmt);
           if (uSkin > 0.5) {
-            /* Skin is not smooth: pores and fine lines a few tenths of a millimetre across, a coarser grain over them,
-               and patches a centimetre or two wide that are oilier or drier, redder or paler. Each scale fades out
-               as it falls below a pixel, so the surface does not shimmer from a distance. */
-            float px = length(fwidth(vWorldPos));
-            float pore = smoothstep(0.6, 2.2, 0.00042 / px), grain = smoothstep(0.6, 2.2, 0.0014 / px);
-            float n1 = tNoise(vWorldPos * 2400.0), n2 = tNoise(vWorldPos * 720.0 + 7.3), n3 = tNoise(vWorldPos * 95.0 + 3.1), n4 = tNoise(vWorldPos * 34.0 + 11.7);
-            float pit = 1.0 - smoothstep(0.0, 0.35, n1);                              /* pores are pits, not bumps */
-            gFibH = mix(0.5, n2, grain) * 0.6 + mix(0.5, 1.0 - pit, pore) * 0.4;
-            gFibAmp = 0.34 * max(pore * 0.7, grain);
+            /* Patches a centimetre or two wide that are oilier or drier, redder or paler (faded with distance by their size). */
+            #ifdef SKIN
+            vec3 sp = vRest;
+            gSkinTraits = vColor.rgb;                                          /* oiliness, thinness, depth of the relief / 2 (loader.ts, SKIN_TRAITS) */
+            gSkinThin = gSkinTraits.g;
+            #else
+            vec3 sp = vWorldPos;
+            #endif
+            float n3 = tNoise(sp * 95.0 + 3.1), n4 = tNoise(sp * 34.0 + 11.7);
             gSkinOil = n3;
             diffuseColor.rgb *= vec3(1.0 + 0.07 * (n4 - 0.5), 1.0 - 0.02 * (n4 - 0.5) - 0.035 * (n3 - 0.5), 1.0 - 0.06 * (n4 - 0.5) - 0.03 * (n3 - 0.5));
-            diffuseColor.rgb *= 1.0 - 0.10 * pit * pore;
+            #ifdef SKIN
+            /* the fine relief: the map projected along the three axes of the body's rest frame, blended by the rest normal;
+               at its own size close up, and three times larger at arm's length (see SKIN_COARSE_DRAWN) */
+            vec3 rdx = dFdx(vRest), rdy = dFdy(vRest);
+            float rpx = max(length(rdx), length(rdy));                        /* metres of skin a pixel */
+            float on = uSkinDetail * (1.0 - uGlass);
+            float wf = on * (1.0 - smoothstep(${SKIN_DETAIL_FADE_M_DRAWN[0]}, ${SKIN_DETAIL_FADE_M_DRAWN[1]}, rpx));
+            float wc = on * ${SKIN_COARSE_DRAWN.amount.toFixed(2)} * smoothstep(${SKIN_COARSE_DRAWN.fade[0]}, ${SKIN_COARSE_DRAWN.fade[1]}, rpx) * (1.0 - smoothstep(${SKIN_COARSE_DRAWN.fade[2]}, ${SKIN_COARSE_DRAWN.fade[3]}, rpx));
+            gSkinDet = max(wf, wc);
+            if (gSkinDet > 0.001) {
+              vec3 an = abs(normalize(vRestN)); vec3 tw = an * an; tw *= tw; tw /= dot(tw, vec3(1.0));
+              vec4 rel = vec4(0.0);
+              if (wf > 0.001) rel += wf * skinRelief(${(1 / SKIN_DETAIL_TILE_M).toFixed(1)}, tw, rdx, rdy);
+              if (wc > 0.001) rel += wc * skinRelief(${(1 / (SKIN_DETAIL_TILE_M * SKIN_COARSE_DRAWN.scale)).toFixed(2)}, tw, rdx, rdy);
+              gSkinGrad = rel.xyz * gSkinTraits.b * 2.0;
+              gSkinCav = rel.w;
+              diffuseColor.rgb *= 1.0 + ${SKIN_CAVITY_DARKEN_DRAWN.toFixed(2)} * min(gSkinCav, 0.0) * vec3(1.0, 1.08, 1.12);   /* the bottoms of furrows and pores see less light */
+            }
+            #endif
           }
           if (uFibrous > 0.0) {
             vec3 f = normalize(vColor.rgb * 2.0 - 1.0);
@@ -251,7 +406,16 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
         }`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
         if (uFibrous > 0.0) roughnessFactor = clamp(roughnessFactor * mix(1.18, 0.86, gFibH), 0.05, 1.0);
-        if (uSkin > 0.5) roughnessFactor = clamp(roughnessFactor + (0.5 - gSkinOil) * 0.20 + (0.5 - gFibH) * 0.18, 0.32, 0.9);`)
+        #ifdef SKIN
+        /* oily (forehead, nose, chin) to dry (limbs), patchy, and rougher in the furrows */
+        roughnessFactor = clamp(mix(${SKIN_ROUGHNESS_DRY_DRAWN.toFixed(2)}, ${SKIN_ROUGHNESS_OILY_DRAWN.toFixed(2)}, gSkinTraits.r) + (0.5 - gSkinOil) * 0.10 - 0.15 * min(gSkinCav, 0.0), 0.3, 0.9);
+        #else
+        if (uSkin > 0.5) roughnessFactor = clamp(roughnessFactor + (0.5 - gSkinOil) * 0.20 + (0.5 - gFibH) * 0.18, 0.32, 0.9);
+        #endif`)
+      .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
+        #if defined( SKIN ) && defined( USE_CLEARCOAT )
+        material.clearcoat *= 0.2 + 1.0 * gSkinTraits.r;                 /* the thin film of sebum: where the skin is oily */
+        #endif`)
       // fibres as relief: bump from the screen-space derivatives of the fibre height
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         if (gFibAmp > 0.0) {
@@ -264,7 +428,24 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           if (dot(nb, nb) > 0.0) normal = normalize(nb);                     /* det and grad both vanish on sub-pixel slivers */
         }
         /* Posed skin can be turned inside out where it is folded hard (a raised armpit): light it from the side it is seen from. */
-        if (uPosed > 0.5 && uTintAmt == 0.0 && dot(normal, vViewPosition) < 0.0) normal = -normal;`)
+        if (uPosed > 0.5 && uTintAmt == 0.0 && dot(normal, vViewPosition) < 0.0) normal = -normal;
+        gSkinSmoothN = normal;
+        #ifdef SKIN
+        {
+          /* the fine relief as a bump: its height changes across the pixel are known exactly (slope . step in the rest frame) */
+          vec3 dpdx = dFdx(-vViewPosition), dpdy = dFdy(-vViewPosition);
+          vec3 rx = dFdx(vRest), ry = dFdy(vRest);
+          if (gSkinDet > 0.001) {
+            float dhx = dot(gSkinGrad, rx), dhy = dot(gSkinGrad, ry);
+            vec3 r1 = cross(dpdy, normal), r2 = cross(normal, dpdx); float det = dot(dpdx, r1);
+            if (abs(det) > 1e-20) {
+              vec3 off = sign(det) * (dhx * r1 + dhy * r2) / abs(det);
+              off *= min(1.0, 0.8 / max(length(off), 1e-6));                 /* never tilted more than about 40 degrees (slivers, grazing views) */
+              normal = normalize(normal - off);
+            }
+          }
+        }
+        #endif`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         ${sectionDiscard('vWorldPos')}`)
       // A mirror-sharp highlight on very smooth tissue can exceed what a half-float buffer holds; the blur passes
@@ -299,11 +480,12 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
         float dotNV = saturate( dot( geometryNormal, geometryViewDir ) );
         reflectedLight.indirectSpecular *= computeSpecularOcclusion( dotNV, ambientOcclusion, material.roughness );`)
       // wrapped + back-scattered diffuse so light bleeds through thin tissue; strength scaled by the class
-      .replace('#include <lights_fragment_begin>', `#include <lights_fragment_begin>
+      .replace('#include <lights_physical_pars_fragment>', LIGHTS_SKIN ?? '#include <lights_physical_pars_fragment>')
+      .replace('#include <lights_fragment_begin>', `${SHADOWS_SKIN ?? '#include <lights_fragment_begin>'}
         {
           float wrap = 0.35 * uSSSAmount * uSSS;
           vec3 N = normalize(normal);
-          #if NUM_DIR_LIGHTS > 0
+          #if NUM_DIR_LIGHTS > 0 && !defined( SKIN )
           for (int i = 0; i < NUM_DIR_LIGHTS; i++) {
             vec3 L = directionalLights[i].direction;
             float nl = dot(N, L);
@@ -315,7 +497,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           reflectedLight.indirectDiffuse += diffuseColor.rgb * uSSSColor * 0.06 * uSSSAmount * uSSS * vColor.a;
         }`);
   };
-  m.customProgramCacheKey = () => 'tissue-v25';
+  m.customProgramCacheKey = () => 'tissue-v26';
   cache.set(key, m);
   return m;
 }
