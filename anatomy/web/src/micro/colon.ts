@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, ico, weld, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, ico, weld, type MicroPart, type MicroScene, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * The lining of the large intestine. In micrometres, then enlarged by one factor. "reference": the usual value of
@@ -87,8 +87,53 @@ function colon() {
   return { parts, facts };
 }
 
+/**
+ * Renewal of the lining, as motion: one batch of cells followed from the base of a crypt to the surface, as if it had
+ * been labelled at birth. From a source: how often the lining is replaced. Drawn: the band of colour that stands for the
+ * batch, its even speed up the crypt, and where along the way each step is put.
+ */
+const RENEW = {
+  /** how often the lining of the colon is replaced, days. measured: "epithelial turnover occurs every 5-7 d in the colon and every 3-5 d in the small intestine" (De Francesco et al. 2016, Cancer Biol Ther 17:889, legend of Figure 2 (a review); https://pmc.ncbi.nlm.nih.gov/articles/PMC5036414/) */
+  DAYS: [5, 7] as [number, number],
+  /** the seconds it plays in */
+  SHOWN: 20,
+  /** when the batch is drawn reaching the mouth of the crypt, as a share of the cycle. Drawn */
+  CLIMB_DRAWN: 0.74,
+};
+function renewal(): Motion {
+  const depth = K.CRYPT[0], mid = (-depth - K.MUSCLE + 14 + K.MUCUS + 70) / 2, days = (RENEW.DAYS[0] + RENEW.DAYS[1]) / 2, w = 0.09;
+  // a band of colour that leaves the base at 0.06 and is `w` of the cycle long; each height sees it later
+  const band = (c: [number, number, number], a: number) => Array.from({ length: 256 }, (_, k) => { const t = k / 255, u = t < 0.05 ? 0 : t < 0.07 ? (t - 0.05) / 0.02 : t < 0.07 + w ? 1 : t < 0.09 + w ? 1 - (t - 0.07 - w) / 0.02 : 0; return [c[0], c[1], c[2], a * u] as [number, number, number, number]; });
+  const up = { origin: [0, -depth, 0] as Vec3, axis: [0, 1, 0] as Vec3, length: depth + 12, delay: RENEW.CLIMB_DRAWN };
+  const shed: Vec3[][] = []; for (const gx of [-K.CRYPT[1], 0, K.CRYPT[1]]) for (const [dx, dz] of [[-46, 10], [46, -8], [-44, -24], [44, 26], [0, -44]]) shed.push([[gx + dx, 9, dz], [gx + dx * 1.05, 40, dz + 4], [gx + dx * 0.9 + 6, 95, dz + 10]]);
+  const c: Vec3 = [1, 0.9, 0.3], top = 0.05 + RENEW.CLIMB_DRAWN;
+  return {
+    kind: 'schematic', seconds: days * 86400, shown: RENEW.SHOWN, loop: true, span: 'One renewal of the lining',
+    units: { per: K.U, origin: [0, 1.2 - mid * K.U, 0] },
+    note: `The bright band is one batch of cells, followed as if it had been labelled when it was born: a way of showing that the cells of a crypt are all on their way up. The lining of the colon being replaced every ${RENEW.DAYS[0]} to ${RENEW.DAYS[1]} days is from a published review; the band, its even speed and where each step falls along the crypt are drawn. The cells themselves are not redrawn moving: the colour passes over them. Shed cells are shown as dots of about a cell's size.`,
+    phases: [
+      { at: 0, name: 'Stem cells divide at the base', look: ['Stem cells'],
+        text: 'At the bottom of every crypt sit a few stem cells. Each division keeps one daughter as a stem cell and sends the other upward, so the crypt is renewed for life from its base. (In the small intestine Paneth cells sit beside them; the colon has none.)' },
+      { at: 0.14, name: 'Transit-amplifying cells multiply', frame: [[-140, -470, -45], [140, -200, 45]],
+        text: 'In the lower part of the crypt the daughters divide several times more as they are pushed upward by the cells born beneath them. This zone of rapid division is why the gut lining is hit hard by radiation and by drugs that kill dividing cells.' },
+      { at: 0.38, name: 'Differentiation on the way up', frame: [[-140, -370, -45], [140, -70, 45]],
+        text: 'Higher up the cells stop dividing and specialise: most become absorptive cells (colonocytes), which take up water and salts, and many become goblet cells, which secrete the mucus that lubricates the stool and keeps bacteria off the surface.' },
+      { at: 0.7, name: 'At the surface: absorbing water', frame: [[-140, -210, -45], [140, 70, 45]],
+        text: 'The cells reach the mouth of the crypt and spread over the flat surface between crypts, where they do most of their work. The colon has no villi: its job is to recover water and electrolytes, not to digest.' },
+      { at: top + 0.06, name: 'Shed into the lumen', frame: [[-140, -130, -45], [140, 120, 45]],
+        text: `After ${RENEW.DAYS[0]} to ${RENEW.DAYS[1]} days in all the oldest cells let go of their neighbours, die and are shed into the lumen, and are lost in the stool. Birth at the base and loss at the surface are balanced; when division outruns loss, a polyp grows.` },
+    ],
+    tracks: [
+      { kind: 'deform', part: 'Absorptive cells (colonocytes)', mode: 'colour', ...up, colors: band([1, 0.9, 0.3], 0.9), glow: 0.5 },
+      { kind: 'deform', part: 'Goblet cells', mode: 'colour', ...up, colors: band([1, 0.9, 0.3], 0.9), glow: 0.5 },
+      { kind: 'keys', part: 'Stem cells', glow: 1, keys: [{ at: 0, color: c, tint: 0.2 }, { at: 0.04, color: c, tint: 1 }, { at: 0.1, color: c, tint: 1 }, { at: 0.18, color: c, tint: 0 }, { at: 0.95, color: c, tint: 0 }, { at: 1, color: c, tint: 0.2 }] },
+      { kind: 'flow', name: 'Old cells shed from the surface', paths: shed, count: 45, radius: 6, colors: [[1, 0.9, 0.3], [0.6, 0.5, 0.3]], spread: 6, emit: [top + 0.06, top + 0.12], life: 0.08 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'colon', title: 'Large intestine lining', view: [0.25, 0.15, 1], study: ['digestive'], organ: ['Digestive canal'], build: colon,
+  key: 'colon', title: 'Large intestine lining', view: [0.25, 0.15, 1], study: ['digestive'], organ: ['Digestive canal'], build: colon, motion: renewal(),
   names: ["Absorptive cells (colonocytes)", "Goblet cells", "Stem cells", "Gut bacteria", "Capillaries", "Lymphoid nodule", "Muscularis mucosae"],
   of: (o) => /colon|caecum|rectum/i.test(o.name),
   blurb: 'The lining of the colon: straight crypts with no villi, absorptive and goblet cells, stem cells at the base, and the bacteria held off by mucus.',

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { along, rod, blob, rng, merge, V, tube, run, coil as coilIn, type MicroPart, type MicroScene } from './kit.ts';
+import { along, rod, blob, rng, merge, V, tube, run, coil as coilIn, type MicroPart, type MicroScene, through, type Key, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * Cardiac muscle. Everything below is in micrometres and is then enlarged by one factor, so the parts keep their
@@ -208,8 +208,96 @@ function cardiac() {
   return { parts, facts };
 }
 
+/**
+ * One beat of a ventricular cell, as motion. From a source: the levels and the durations of the action potential, the
+ * share of the calcium that comes from outside, the speed of conduction. Drawn: the shape of the curve between those
+ * landmarks, the level of the plateau, the colours, the ions and their paths, how long the impulse is shown taking to
+ * cross the picture, when and by how much the cell shortens. So the motion is labelled 'schematic'.
+ */
+const BEAT = {
+  /** resting potential of a ventricular cell, mV. measured: "approximately -80 mV for cells in the atria and -90 mV for cells in the ventricles" (OpenStax Anatomy and Physiology 2e, 19.2 Cardiac Muscle and Electrical Activity; https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity) */
+  REST: -90,
+  /** peak of the upstroke, mV, and how long the upstroke lasts, ms. measured: "raises the membrane potential to approximately +30 mV"; "The rapid depolarization period typically lasts 3-5 ms" (same section) */
+  PEAK: 30, UPSTROKE: 4,
+  /** the plateau and the repolarization, ms. measured: "The relatively long plateau phase lasts approximately 175 ms"; "The repolarization lasts approximately 75 ms"; "The entire event lasts between 250 and 300 ms" (same section) */
+  PLATEAU: 175, REPOLARIZATION: 75,
+  /** refractory periods, ms. measured: "The absolute refractory period for cardiac contractile muscle lasts approximately 200 ms, and the relative refractory period lasts approximately 50 ms" (same section) */
+  REFRACTORY: [200, 50] as [number, number],
+  /** share of the calcium for contraction that enters from outside during the plateau, per cent. measured: "Approximately 20 percent of the calcium required for contraction is supplied by the influx of Ca2+ during the plateau phase. The remaining Ca2+ for contraction is released from storage in the sarcoplasmic reticulum" (same section) */
+  CALCIUM_OUTSIDE: 20,
+  /** speed of conduction from cell to cell in working heart muscle, m/s. measured: "primarily by cell-to-cell conduction at a velocity of about 0.5 m/sec", said of atrial muscle (Klabunde, Cardiovascular Physiology Concepts, Normal and Abnormal Electrical Conduction; https://cvphysiology.com/arrhythmias/a003). For ventricular muscle 0.3 to 0.5 m/s is the usual textbook figure: seen only in search-result snippets */
+  SPEED: 0.5,
+  /** the levels of the plateau at its start and end, mV. Drawn, not measured: the source gives the plateau's length and says the potential "declines relatively slowly" */
+  PLATEAU_DRAWN: [15, 0] as [number, number],
+  /** the window of time the trace covers, ms; when the impulse reaches the right-hand edge of the picture, ms; the seconds it plays in */
+  WINDOW: 400, START: 40, SHOWN: 20,
+  /** how long the impulse is drawn taking to cross the 220 um of the picture, ms. Drawn, not to scale: at 0.5 m/s it takes 0.44 ms */
+  CROSSING_DRAWN: 20,
+  /** how much the cells are drawn shortening, as a fraction of their length, and when the shortening is drawn greatest, ms after the upstroke. Drawn, not measured */
+  SHORTENING_DRAWN: 0.1, PEAK_FORCE_DRAWN: 150,
+};
+function beat(): Motion {
+  const W = BEAT.WINDOW, T0 = BEAT.START, T1 = T0 + BEAT.UPSTROKE, T2 = T1 + BEAT.PLATEAU, T3 = T2 + BEAT.REPOLARIZATION, ms = (v: number) => v / W;
+  const { A, B, SL } = C, PY = 2 * A + 1.2, PZ = 2 * B + 1.0, XA = -58, XB = 56, NX = -8;
+  const vm = through([[0, BEAT.REST], [ms(T0), BEAT.REST], [ms(T1), BEAT.PEAK], [ms(T1 + 14), BEAT.PLATEAU_DRAWN[0]], [ms(T2), BEAT.PLATEAU_DRAWN[1]], [ms(T3), BEAT.REST], [1, BEAT.REST]], 400);
+  /** the colour laid over a membrane: red at the upstroke, orange through the plateau, violet as it repolarizes */
+  const mix = (a: number[], b: number[], u: number) => a.map((v, i) => v + (b[i] - v) * Math.min(1, Math.max(0, u))) as [number, number, number, number];
+  const colour = (t: number): [number, number, number, number] => (t < T0 ? [1, 0.25, 0.05, 0] : t < T1 + 4 ? mix([1, 0.25, 0.05, 0], [1, 0.22, 0.03, 1], (t - T0) / BEAT.UPSTROKE)
+    : t < T1 + 30 ? mix([1, 0.22, 0.03, 1], [1, 0.55, 0.1, 0.8], (t - T1 - 4) / 26) : t < T2 ? [1, 0.55, 0.1, 0.8] : t < T3 ? mix([1, 0.55, 0.1, 0.8], [0.45, 0.2, 0.8, 0], (t - T2) / BEAT.REPOLARIZATION) : [0.45, 0.2, 0.8, 0]);
+  const colours = (strength: number) => Array.from({ length: 256 }, (_, k) => { const c = colour((k / 255) * W); return [c[0], c[1], c[2], c[3] * strength] as [number, number, number, number]; });
+  // the impulse comes in from the right, through the junction whose face is shown, and runs to the left
+  const along = { origin: [110, 0, 0] as Vec3, axis: [-1, 0, 0] as Vec3, length: 220, delay: ms(BEAT.CROSSING_DRAWN) };
+  const reach = (x: number) => T0 + ((110 - x) / 220) * BEAT.CROSSING_DRAWN;                      // when the impulse is drawn reaching x, ms
+  const tFace = reach(XB), tWin = reach(NX);
+  // every part is shortened together about the middle of the bundle, and thickened so that its volume stays the same
+  const s = BEAT.SHORTENING_DRAWN, squeeze = (extra: Key[] = []): Key[] => ([...extra, { at: 0, scale: 1 }, { at: ms(T1 + 15), scale: 1 }, { at: ms(T1 + BEAT.PEAK_FORCE_DRAWN), scale: [1 - s, 1 / Math.sqrt(1 - s), 1 / Math.sqrt(1 - s)] }, { at: ms(T3 + 60), scale: 1 }] as Key[]).sort((a, b) => a.at - b.at);
+  const still = ['Cardiac muscle cell (myocyte)', 'Intercalated disc', 'Desmosome', 'Sarcolemma', 'T tubule', 'Myofibril', 'Z line', 'Mitochondrion', 'Nucleus', 'Capillary'];
+  const flash = (from: number, to: number, c: Vec3): Key[] => [{ at: 0, color: c, tint: 0 }, { at: ms(from), color: c, tint: 0 }, { at: ms(from + 6), color: c, tint: 1 }, { at: ms(to), color: c, tint: 1 }, { at: ms(to + 30), color: c, tint: 0 }];
+  // paths of the ions, in micrometres
+  const OY = PY, OZ = PZ, face: Vec3[][] = Array.from({ length: 8 }, (_, k) => { const a = (k / 8) * Math.PI * 2 + 0.3, y = OY + Math.cos(a) * A * 0.55, z = OZ + Math.sin(a) * B * 0.55; return [[XB + 7, y, z], [XB - 6, y, z]] as Vec3[]; });
+  const tubules: Vec3[][] = []; for (let x = XA + SL / 2 + 19 * SL; x < 5; x += SL) tubules.push([[x, OY + A * 0.98, OZ + 0.35], [x, OY + A * 0.42, OZ + 0.35]], [[x, OY - A * 0.98, OZ + 0.35], [x, OY - A * 0.42, OZ + 0.35]]);
+  const stores: Vec3[][] = []; for (let x = -20; x < 4; x += SL) for (const y of [-6, -3.6, -1.2, 1.2, 3.6, 6]) stores.push([[x + 0.2, OY + y, OZ - 0.3], [x + 1, OY + y + 0.3, OZ - 1.4]]);
+  const window: [Vec3, Vec3] = [[NX - 16, OY - A - 1, OZ - B], [NX + 16, OY + A + 1, OZ + B]], junction: [Vec3, Vec3] = [[XB - 26, OY - A - 2, OZ - B], [XB + 14, OY + A + 2, OZ + B]];
+  return {
+    kind: 'schematic', seconds: W / 1000, shown: BEAT.SHOWN, loop: false, span: 'The window of the trace, with one action potential of a ventricular cell',
+    units: { per: C.U, origin: [0, 1, 0] },
+    note: `The trace is the membrane potential of a ventricular cell: its resting level (${BEAT.REST} mV), its peak (+${BEAT.PEAK} mV) and the lengths of its upstroke (3 to 5 ms), plateau (about ${BEAT.PLATEAU} ms) and repolarization (about ${BEAT.REPOLARIZATION} ms) are from OpenStax Anatomy and Physiology; the shape between them and the level of the plateau are drawn. Every membrane is coloured by the same curve, each place a little later: red at the upstroke, orange through the plateau, fading as it repolarizes. The dots are ions, drawn thousands of times too large, on paths that are drawn. How much the cells shorten (${Math.round(s * 100)}%) and when are drawn, not measured.`,
+    scale: `The spread across the picture is not to that scale. From cell to cell the impulse travels at about ${BEAT.SPEED} m/s, so in life it crosses the 220 µm drawn here in less than half a millisecond: every cell in view fires almost together. Here the crossing is shown taking ${BEAT.CROSSING_DRAWN} ms, about ${Math.round(BEAT.CROSSING_DRAWN / 0.44)} times too long, so that it can be seen passing through the junction.`,
+    phases: [
+      { at: 0, name: 'Resting potential',
+        text: `Between beats the membrane of a ventricular cell rests at about ${BEAT.REST} mV, held there by potassium leaving through open K⁺ channels. Unlike a pacemaker cell of the SA node it does not drift towards threshold by itself: it waits for its neighbour.` },
+      { at: ms(T0), name: 'The impulse arrives through gap junctions', frame: junction,
+        text: `The cell next door has fired, and positive ions pass from it through the gap junctions of the intercalated disc. That brings this cell to threshold: fast voltage-gated Na⁺ channels open and the potential leaps to about +${BEAT.PEAK} mV in 3 to 5 ms. The same happens at the next disc, so the impulse runs from cell to cell at about ${BEAT.SPEED} m/s and the wall behaves as one unit (a functional syncytium).` },
+      { at: ms(tWin + 8), name: 'Plateau: calcium enters', frame: window,
+        text: `The Na⁺ channels inactivate, but slow voltage-gated (L-type) Ca²⁺ channels in the sarcolemma and the T tubules have opened. Ca²⁺ coming in balances K⁺ going out, so the potential stays near zero for about ${BEAT.PLATEAU} ms: the plateau, which nerve and skeletal muscle do not have.` },
+      { at: ms(tWin + 30), name: 'Calcium-induced calcium release', frame: window,
+        text: `The Ca²⁺ that enters is itself the signal: it opens the release channels (ryanodine receptors) of the sarcoplasmic reticulum, which pours out far more. About ${BEAT.CALCIUM_OUTSIDE}% of the calcium for a contraction comes from outside the cell and the rest from this store.` },
+      { at: ms(T1 + 70), name: 'Contraction',
+        text: 'Ca²⁺ binds troponin C, tropomyosin moves off the binding sites on actin, and the myosin heads pull: the Z lines move closer together and every cell shortens and thickens. Desmosomes hold the cells together against the pull. Because the cells were excited almost together, they contract together: systole.' },
+      { at: ms(T2), name: 'Repolarization and the refractory period',
+        text: `The Ca²⁺ channels close while K⁺ keeps leaving, and in about ${BEAT.REPOLARIZATION} ms the potential is back at ${BEAT.REST} mV. Through nearly all of this (an absolute refractory period of about ${BEAT.REFRACTORY[0]} ms, then a relative one of about ${BEAT.REFRACTORY[1]} ms) the cell cannot be fired again. The muscle has begun to relax before it can be re-excited, so heart muscle cannot be held in tetanus.` },
+      { at: ms(T3), name: 'Relaxation',
+        text: 'Ca²⁺ is pumped back into the sarcoplasmic reticulum (SERCA, using ATP) and out of the cell (the Na⁺/Ca²⁺ exchanger). It leaves troponin, tropomyosin covers the binding sites again, and the cell lengthens as the chamber fills: diastole.' },
+    ],
+    tracks: [
+      { kind: 'trace', title: 'Membrane potential of a ventricular cell', x: { label: 'Time', unit: 'ms', min: 0, max: W }, y: { label: 'potential', unit: 'mV', min: -100, max: 40 },
+        series: [{ name: 'Membrane potential', color: '#e0a458', values: vm }], marks: [{ y: BEAT.REST, label: 'rest' }, { y: 0, label: '0 mV' }] },
+      { kind: 'deform', part: 'Cardiac muscle cell (myocyte)', mode: 'colour', ...along, colors: colours(0.75), glow: 0.35 },
+      { kind: 'deform', part: 'Sarcolemma', mode: 'colour', ...along, colors: colours(0.8), glow: 0.35 },
+      { kind: 'deform', part: 'T tubule', mode: 'colour', ...along, colors: colours(1), glow: 0.9 },
+      ...still.map((part): Track => ({ kind: 'keys', part, pivot: [0, 0, 0], keys: squeeze() })),
+      { kind: 'keys', part: 'Intercalated disc (face)', pivot: [0, 0, 0], keys: squeeze(flash(tFace - 2, tFace + 20, [1, 0.5, 0.15])) },
+      { kind: 'keys', part: 'Gap junction', glow: 1.2, pivot: [0, 0, 0], keys: squeeze(flash(tFace - 3, tFace + 14, [0.5, 1, 0.8])) },
+      { kind: 'keys', part: 'Sarcoplasmic reticulum', glow: 0.8, pivot: [0, 0, 0], keys: squeeze(flash(tWin + 30, T1 + 110, [0.6, 0.85, 1])) },
+      { kind: 'flow', name: 'Positive ions passing through the gap junctions', paths: face, count: 48, radius: 0.35, colors: [[1, 0.8, 0.15]], spread: 1.2, emit: [ms(tFace - 3), ms(tFace + 12)], life: ms(14) },
+      { kind: 'flow', name: 'Calcium (Ca²⁺) entering through the T tubules', paths: tubules, count: 70, radius: 0.22, colors: [[0.55, 0.9, 1]], spread: 0.25, emit: [ms(tWin + 6), ms(T2 - 20)], life: ms(40) },
+      { kind: 'flow', name: 'Calcium released from the sarcoplasmic reticulum', paths: stores, count: 260, radius: 0.16, colors: [[0.75, 0.95, 1]], spread: 0.5, emit: [ms(tWin + 30), ms(tWin + 80)], life: ms(30), hold: ms(T2 + 10) },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'cardiac', title: 'Cardiac muscle', view: [0.7, 0.55, 1], organ: 'Heart', study: ['circulatory', 'muscular'], first: 'Sarcolemma', build: cardiac,
+  key: 'cardiac', title: 'Cardiac muscle', view: [0.7, 0.55, 1], organ: 'Heart', study: ['circulatory', 'muscular'], first: 'Sarcolemma', build: cardiac, motion: beat(),
   names: ["Cardiac muscle cell (myocyte)", "Intercalated disc", "Intercalated disc (face)", "Desmosome", "Gap junction", "Sarcolemma", "T tubule", "Sarcoplasmic reticulum", "Myofibril", "Z line", "Mitochondrion", "Nucleus", "Capillary"],
   of: (o) => o.system === 'cardiovascular' && o.tissue === 'heart',
   blurb: 'The muscle of the heart wall, built to measured sizes. One cell is opened, and around its nucleus the near half of its contents is taken out as well.',

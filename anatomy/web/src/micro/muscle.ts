@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { along, rod, blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { along, rod, blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene, sample, through, type Key, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * A skeletal muscle fibre. In micrometres, then enlarged by one factor. "measured": checked against the source named;
@@ -120,8 +120,81 @@ function muscle() {
   return { parts, facts };
 }
 
+/**
+ * From nerve impulse to twitch (excitation-contraction coupling), as motion. A diagram of the sequence: the order is
+ * the textbook one. From a source: how long a twitch lasts. Drawn: the shape of the tension curve, the latent period,
+ * the paths, the colours, how fast the impulse is shown spreading, and how far the fibre shortens.
+ */
+const TW = {
+  /** how long a twitch lasts, ms. measured: "A twitch can last for a few milliseconds or 100 milliseconds, depending on the muscle type" (OpenStax Anatomy and Physiology 2e, 10.4 Nervous System Control of Muscle Tension; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension). Here the long kind is drawn */
+  TWITCH: 100,
+  /** how long an action potential lasts, ms. measured: depolarization and repolarization "within approximately 2 milliseconds", said of a neuron (OpenStax Anatomy and Physiology 2e, 12.4 The Action Potential; https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential) */
+  SPIKE: 2,
+  /** tension in a fused tetanus against one twitch. measured: "about three to four times greater than the tension of a single twitch" (OpenStax 10.4, as above) */
+  TETANUS: [3, 4] as [number, number],
+  /** when the tension begins to rise and when it is greatest, ms after the impulse reaches the end plate. Drawn, not measured: the source names the latent period, the contraction phase and the relaxation phase without timing them */
+  LATENT_DRAWN: 8, PEAK_DRAWN: 38,
+  /** when the nerve impulse reaches the end plate, ms into the window; the window, ms; the seconds it plays in */
+  START: 10, WINDOW: 120, SHOWN: 24,
+  /** how long the impulse is drawn taking to run from the end plate to the far end of the piece of fibre, ms. Drawn, not to scale */
+  SPREAD_DRAWN: 6,
+  /** how much the fibre is drawn shortening. Drawn, not measured */
+  SHORTENING_DRAWN: 0.1,
+};
+function coupling(): Motion {
+  const W = TW.WINDOW, ms = (v: number) => v / W, T0 = TW.START, R = M.FIBRE / 2, L = 20 * M.SL, X0 = -L / 2, ex = L * 0.3, s = TW.SHORTENING_DRAWN, fat = 1 / Math.sqrt(1 - s);
+  const TL = T0 + TW.LATENT_DRAWN, TP = T0 + TW.PEAK_DRAWN, TE = T0 + TW.TWITCH;
+  const tension = through([[0, 0], [ms(TL), 0], [ms(TP), 100], [ms(TE), 0], [1, 0]], 240);
+  const pulse = (start: number, c: [number, number, number], a: number, len = 5) => Array.from({ length: 256 }, (_, k) => { const t = (k / 255) * W - start, u = t < 0 ? 0 : t < 1 ? t : t < len ? 1 - (t - 1) / (len - 1) : 0; return [c[0], c[1], c[2], a * u] as [number, number, number, number]; });
+  // down the axon to the end plate, then along the fibre both ways from the end plate
+  const a0: Vec3 = [ex - 30, R + 46, -20], a1: Vec3 = [ex, R + 2.5, -2], al = Math.hypot(a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2]);
+  const away = sample((u) => (Math.abs(X0 + u * L - ex) / (ex - X0)) * ms(TW.SPREAD_DRAWN), 64), fibre = { origin: [X0, 0, 0] as Vec3, axis: [1, 0, 0] as Vec3, length: L, delay: away };
+  const squeeze = (extra: Key[] = []): Key[] => ([...extra, { at: 0, scale: 1 }, { at: ms(TL), scale: 1 }, { at: ms(TP), scale: [1 - s, fat, fat] }, { at: ms(TE), scale: 1 }] as Key[]).sort((a, b) => a.at - b.at);
+  const tint = (from: number, to: number, c: Vec3, fade = 8): Key[] => [{ at: 0, color: c, tint: 0 }, { at: ms(from), color: c, tint: 0 }, { at: ms(from + 2), color: c, tint: 1 }, { at: ms(to), color: c, tint: 1 }, { at: ms(to + fade), color: c, tint: 0 }];
+  const still = ['Myofibril', 'Z line', 'A band', 'Nuclei', 'Mitochondria', 'Capillary'];
+  // acetylcholine from the five endings on to the membrane under them; calcium from the reticulum of the opened stretch on to the myofibrils
+  const ach: Vec3[][] = Array.from({ length: 5 }, (_, k) => { const a = -0.9 + k * 0.45, z = Math.sin(a) * 7 - 3, x = ex + Math.cos(a) * 8, y = Math.sqrt(R * R - z * z); return [[x, y + 0.9, z], [x, y - 0.5, z]] as Vec3[]; });
+  const ca: Vec3[][] = []; for (let x = -L / 6 + M.SL / 2; x < L / 6; x += M.SL / 2) for (const y of [-7.2, -4.8, -2.4, 0, 2.4, 4.8, 7.2]) ca.push([[x, y, -0.3], [x + 0.5, y + 0.4, -1.5]]);
+  const plate: [Vec3, Vec3] = [[ex - 12, R - 8, -12], [ex + 14, R + 14, 10]], triads: [Vec3, Vec3] = [[-L / 6 - 1, -R, -R * 0.6], [L / 6 + 1, R, R]];
+  return {
+    kind: 'schematic', seconds: W / 1000, shown: TW.SHOWN, loop: false, span: 'The window of the trace, with one twitch',
+    units: { per: M.U, origin: [0, 1.2, 0] },
+    note: `A diagram of the sequence: the order of the steps is the textbook one. A twitch of up to about ${TW.TWITCH} ms is from OpenStax Anatomy and Physiology; the shape of the tension curve, its latent period (drawn as ${TW.LATENT_DRAWN} ms) and the moment of its peak are drawn. The bands of colour mark the action potential passing; the dots are acetylcholine and calcium ions, drawn thousands of times too large, on paths that are drawn. How far the fibre shortens (${Math.round(s * 100)}%) is drawn: a fibre held at both ends would build tension without shortening.`,
+    scale: `The spread of the impulse along the fibre is drawn slowly enough to be seen (${TW.SPREAD_DRAWN} ms for this short piece) and is not to scale; the action potential itself lasts about ${TW.SPIKE} ms, so it is over before the tension has begun to rise.`,
+    phases: [
+      { at: 0, name: 'The motor neuron fires', look: ['Motor axon', 'Motor end plate'],
+        text: 'An action potential comes down the motor axon. One motor neuron and all the fibres its branches reach are a motor unit: they fire together, all or none. Small units, with few fibres, are recruited first and give fine control; more force means recruiting larger units and firing them faster.' },
+      { at: ms(T0), name: 'Acetylcholine at the end plate', frame: plate,
+        text: 'At the terminal, voltage-gated Ca²⁺ channels open and vesicles release acetylcholine into the cleft. It binds nicotinic receptors on the motor end plate: ligand-gated channels that let Na⁺ in (and some K⁺ out). The end plate depolarizes well past threshold, so every nerve impulse gives one muscle impulse. Acetylcholinesterase in the cleft then destroys the transmitter.' },
+      { at: ms(T0 + 3), name: 'Action potential along the sarcolemma and down the T tubules', look: ['Muscle fibre (sarcolemma)'],
+        text: 'Voltage-gated Na⁺ channels around the end plate open, and an action potential runs along the sarcolemma in both directions. At each T tubule it turns inward, so that the middle of the fibre is reached almost as soon as its surface. This is the latent period: the membrane has fired, but no tension has appeared yet.' },
+      { at: ms(TL), name: 'Calcium released from the sarcoplasmic reticulum', frame: triads,
+        text: 'At the triads the voltage sensor in the T tubule (the dihydropyridine receptor) is linked mechanically to the release channel (the ryanodine receptor) of the sarcoplasmic reticulum. It pulls the channel open and Ca²⁺ floods out of the store. Skeletal muscle needs no calcium from outside the cell for this, unlike cardiac muscle.' },
+      { at: ms(TL + 10), name: 'Cross-bridges cycle: the contraction phase',
+        text: 'Ca²⁺ binds troponin C, which shifts tropomyosin off the myosin-binding sites on actin. Myosin heads attach, pull (the power stroke), release when a new ATP binds, and re-cock as it is split. The thin filaments slide inward: the Z lines come closer, the I band and H zone narrow, and the A band keeps its length.' },
+      { at: ms(TP), name: 'Relaxation',
+        text: `The Ca²⁺ pump of the sarcoplasmic reticulum (SERCA) takes the calcium back, using ATP; troponin lets go, tropomyosin covers the sites, and tension falls. A second impulse before this is over adds to the first (wave summation); at a high enough rate the twitches fuse into tetanus, with ${TW.TETANUS[0]} to ${TW.TETANUS[1]} times the tension of one twitch.` },
+    ],
+    tracks: [
+      { kind: 'trace', title: 'Tension of one twitch (shape drawn)', x: { label: 'Time', unit: 'ms', min: 0, max: W }, y: { label: 'tension', unit: '% of peak', min: 0, max: 110 },
+        series: [{ name: 'Tension', color: '#e0a458', values: tension }], times: [{ x: T0 + 3, label: 'action potential' }] },
+      { kind: 'deform', part: 'Motor axon', mode: 'colour', origin: a0, axis: [(a1[0] - a0[0]) / al, (a1[1] - a0[1]) / al, (a1[2] - a0[2]) / al], length: al, delay: ms(6), colors: pulse(T0 - 7, [1, 0.8, 0.2], 1), glow: 0.8 },
+      { kind: 'deform', part: 'Muscle fibre (sarcolemma)', mode: 'colour', ...fibre, colors: pulse(T0 + 3, [1, 0.3, 0.08], 1, 8), glow: 0.7 },
+      { kind: 'deform', part: 'T tubules', mode: 'colour', ...fibre, colors: pulse(T0 + 4, [1, 0.45, 0.1], 1, 8), glow: 1 },
+      { kind: 'keys', part: 'Muscle fibre (sarcolemma)', pivot: [0, 0, 0], keys: squeeze() },
+      { kind: 'keys', part: 'T tubules', pivot: [0, 0, 0], keys: squeeze() },
+      { kind: 'keys', part: 'Motor axon', pivot: [0, 0, 0], keys: squeeze() },
+      ...still.map((part): Track => ({ kind: 'keys', part, pivot: [0, 0, 0], keys: squeeze() })),
+      { kind: 'keys', part: 'Motor end plate', glow: 1, pivot: [0, 0, 0], keys: squeeze(tint(T0 - 1, T0 + 5, [0.4, 1, 0.55], 5)) },
+      { kind: 'keys', part: 'Sarcoplasmic reticulum', glow: 0.9, pivot: [0, 0, 0], keys: squeeze(tint(TL - 1, TP - 6, [0.65, 0.9, 1], 30)) },
+      { kind: 'flow', name: 'Acetylcholine', paths: ach, count: 60, radius: 0.22, colors: [[0.3, 0.95, 0.5]], spread: 1.1, emit: [ms(T0), ms(T0 + 3)], life: ms(3) },
+      { kind: 'flow', name: 'Calcium ions (Ca²⁺) from the sarcoplasmic reticulum', paths: ca, count: 220, radius: 0.13, colors: [[0.75, 0.95, 1]], spread: 0.45, emit: [ms(TL), ms(TL + 10)], life: ms(8), hold: ms(TP + 15) },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'muscle', title: 'Skeletal muscle fibre', view: [0.6, 0.5, 1], study: ['muscular'], first: 'Muscle fibre (sarcolemma)', build: muscle,
+  key: 'muscle', title: 'Skeletal muscle fibre', view: [0.6, 0.5, 1], study: ['muscular'], first: 'Muscle fibre (sarcolemma)', build: muscle, motion: coupling(),
   names: ["Muscle fibre (sarcolemma)", "Myofibril", "Z line", "A band", "T tubules", "Sarcoplasmic reticulum", "Nuclei", "Mitochondria", "Motor end plate", "Motor axon", "Capillary"],
   of: (o) => o.system === 'muscular' && o.tissue === 'muscle',
   blurb: 'A short piece of one skeletal muscle fibre, opened: its myofibrils with their bands, the triads, its nuclei at the edge, and the nerve ending that drives it.',

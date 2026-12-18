@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene, type Key, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * A seminiferous tubule of the testis, cut across. In micrometres, then enlarged by one factor. "reference": the
@@ -79,8 +79,68 @@ function testis() {
   return { parts, facts };
 }
 
+/**
+ * Spermatogenesis, as motion: one batch of cells followed from the wall of the tubule to its lumen. From a source: how
+ * long it takes in all. Drawn: the batch itself (balls moving among the cells of the scene, which stay where they
+ * are), its paths, and how the time is divided between the steps.
+ */
+const GEN = {
+  /** from spermatogonium to formed sperm, days, and how often a new round begins. measured: "One production cycle, from spermatogonia through formed sperm, takes approximately 64 days. A new cycle starts approximately every 16 days, although this timing is not synchronous across the seminiferous tubules" (OpenStax Anatomy and Physiology 2e, 27.1 Anatomy and Physiology of the Testicular Reproductive System; https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system) */
+  DAYS: 64, EVERY: 16,
+  /** sperm made in a day, millions, and days in the epididymis. measured: "Approximately 100 to 300 million sperm are produced each day"; "It takes an average of 12 days for sperm to move through the coils of the epididymis" (same section) */
+  DAILY: [100, 300] as [number, number], EPIDIDYMIS: 12,
+  /** radius of the ball drawn for a secondary spermatocyte and for a sperm, um. Drawn: the other balls have the sizes the scene gives the cells */
+  SECONDARY_DRAWN: 5, SPERM_DRAWN: 2,
+  /** the seconds it plays in */
+  SHOWN: 26,
+};
+function spermatogenesis(): Motion {
+  const R = T.TUBULE / 2, N = 12, z = 33;
+  const pol = (r: number, a: number, zz = z): Vec3 => [r * Math.cos(a), r * Math.sin(a), zz], ang = (k: number, off = 0) => ((k + 0.5) / N) * 2 * Math.PI + off;
+  // the gaps between the Sertoli cells: one stem cell's descendants go in along each
+  const one: Vec3[][] = [], two: Vec3[][] = [], four: Vec3[][] = [], out: Vec3[][] = [];
+  for (let k = 0; k < N; k++) {
+    one.push([pol(R - 8, ang(k)), pol(R - 24, ang(k))]);
+    for (const o of [-0.05, 0.05]) two.push([pol(R - 24, ang(k)), pol(R - 34, ang(k, o))]);
+    for (const o of [-0.1, -0.035, 0.035, 0.1]) { four.push([pol(R - 34, ang(k, o > 0 ? 0.05 : -0.05)), pol(R - 46, ang(k, o)), pol(R - 58, ang(k, o))]); out.push([pol(R - 58, ang(k, o)), pol(R - 78, ang(k, o), z + 8), pol(22, ang(k, o), z + 40), pol(18, ang(k, o), z + 90)]); }
+  }
+  const T0 = [0.12, 0.36, 0.52, 0.84], c: Vec3 = [1, 0.95, 0.6];
+  const lit = (from: number, to: number): Key[] => [{ at: 0, color: c, tint: 0 }, { at: Math.max(0, from - 0.03), color: c, tint: 0 }, { at: from + 0.02, color: c, tint: 0.5 }, { at: to, color: c, tint: 0.5 }, { at: Math.min(1, to + 0.04), color: c, tint: 0 }];
+  return {
+    kind: 'schematic', seconds: GEN.DAYS * 86400, shown: GEN.SHOWN, loop: false, uneven: true, span: 'From spermatogonium to sperm',
+    units: { per: T.U, origin: [0, 1.2, 0] },
+    note: `One batch of cells is followed inward as bright balls: one cell at the wall, then two, then four, then four sperm, from each of twelve places round the tubule. The cells of the scene stay where they are, because in a real tubule every stage is present at once, each batch a step behind the one before. That the whole journey takes about ${GEN.DAYS} days is from OpenStax Anatomy and Physiology; the paths and the balls are drawn (at about the size of the cells they stand for; the sperm larger than life).`,
+    scale: `How the ${GEN.DAYS} days are shared between the steps is not to scale: they are given roughly equal time here so that each can be read. In life the two divisions of meiosis are brief and the long stretches are the growth of the primary spermatocyte before meiosis and the remodelling of the spermatid after it.`,
+    phases: [
+      { at: 0, name: 'A spermatogonium divides by mitosis', look: ['Spermatogonia'],
+        text: 'Spermatogonia are the stem cells, diploid (2n), lying against the wall of the tubule outside the blood-testis barrier. From puberty on they divide by mitosis: one daughter stays a stem cell, so the supply never runs out, and the other is committed to become sperm. FSH acting on the Sertoli cells, and testosterone from the Leydig cells (driven by LH), keep the process going.' },
+      { at: T0[0], name: 'Primary spermatocyte: ready for meiosis', look: ['Primary spermatocytes'],
+        text: 'The committed daughter moves inward, passing through the tight junctions between Sertoli cells (the blood-testis barrier, which hides the later cells from the immune system), and copies its DNA. It is now a primary spermatocyte: still diploid, 46 chromosomes of two chromatids each, and the largest cell in the tubule. It enters the long prophase of meiosis I, in which homologous chromosomes pair and cross over.' },
+      { at: T0[1], name: 'Meiosis I: two secondary spermatocytes',
+        text: 'The first meiotic division separates the homologous chromosomes. Each of the two secondary spermatocytes is haploid (n): 23 chromosomes, each still made of two chromatids. This is the reduction division, and with crossing over it is where the genetic variety of the sperm comes from. They go straight on to the second division.' },
+      { at: T0[2], name: 'Meiosis II: four spermatids', look: ['Spermatids'],
+        text: 'The second division separates the sister chromatids, as mitosis does. One primary spermatocyte has given four haploid spermatids, round cells of 23 single chromosomes: half carry an X and half a Y. (In the ovary the same divisions give one large egg and polar bodies.)' },
+      { at: 0.66, name: 'Spermiogenesis: a round cell becomes a sperm', look: ['Sertoli cells', 'Spermatids'],
+        text: 'No more divisions: each spermatid, held in a pocket of a Sertoli cell, is remodelled. The Golgi makes the acrosome, a cap of enzymes over the nucleus; the DNA is packed tight; a centriole grows the flagellum; mitochondria gather round its first part (the midpiece) to power it; and most of the cytoplasm is shed and eaten by the Sertoli cell.' },
+      { at: T0[3], name: 'Release into the lumen', look: ['Sperm (spermatozoa)'],
+        text: `The finished sperm are let go into the lumen, about ${GEN.DAYS} days after the first division; a new round starts about every ${GEN.EVERY} days, and ${GEN.DAILY[0]} to ${GEN.DAILY[1]} million sperm are made a day. They cannot yet swim: fluid from the Sertoli cells carries them to the epididymis, where over about ${GEN.EPIDIDYMIS} days they mature and are stored.` },
+    ],
+    tracks: [
+      { kind: 'keys', part: 'Spermatogonia', glow: 0.6, keys: lit(0.02, T0[0]) },
+      { kind: 'keys', part: 'Primary spermatocytes', glow: 0.6, keys: lit(T0[0] + 0.1, T0[1]) },
+      { kind: 'keys', part: 'Spermatids', glow: 0.6, keys: lit(T0[2] + 0.06, T0[3]) },
+      { kind: 'keys', part: 'Sertoli cells', glow: 0.4, keys: lit(0.68, T0[3]) },
+      { kind: 'keys', part: 'Sperm (spermatozoa)', glow: 0.6, keys: lit(T0[3], 0.97) },
+      { kind: 'flow', name: 'Committed daughter of a spermatogonium, then primary spermatocyte (2n)', paths: one, count: N, radius: T.CYTE / 2, colors: [[0.45, 0.65, 1], [0.9, 0.5, 0.9]], emit: [0.06, 0.065], life: 0.16, hold: T0[1] },
+      { kind: 'flow', name: 'Secondary spermatocytes (n)', paths: two, count: 2 * N, radius: GEN.SECONDARY_DRAWN, colors: [[0.9, 0.5, 0.9], [1, 0.55, 0.55]], emit: [T0[1], T0[1] + 0.005], life: 0.1, hold: T0[2] },
+      { kind: 'flow', name: 'Spermatids (n)', paths: four, count: 4 * N, radius: T.TID / 2, colors: [[1, 0.55, 0.55], [1, 0.75, 0.3], [1, 0.9, 0.6]], emit: [T0[2], T0[2] + 0.005], life: 0.26, hold: T0[3] },
+      { kind: 'flow', name: 'Sperm released', paths: out, count: 4 * N, radius: GEN.SPERM_DRAWN, colors: [[1, 0.95, 0.75]], emit: [T0[3], T0[3] + 0.03], life: 0.12 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'testis', title: 'Testis: where sperm are made', view: [0.25, 0.25, 1], study: ['reproductive'], build: testis,
+  key: 'testis', title: 'Testis: where sperm are made', view: [0.25, 0.25, 1], study: ['reproductive'], build: testis, motion: spermatogenesis(),
   names: ["Spermatogonia", "Primary spermatocytes", "Spermatids", "Sperm (spermatozoa)", "Sertoli cells", "Leydig cells", "Capillaries", "Wall of the tubule"],
   of: (o) => /^testis|seminiferous/i.test(o.name),
   blurb: 'A seminiferous tubule cut across: stem cells at the wall, meiosis on the way in, sperm at the lumen, and the hormone cells between the tubules.',

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { merge, stick, V, type MicroPart, type MicroScene } from './kit.ts';
+import { merge, stick, V, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * A real cochlea, whole: the inner hair cells and the nerve cell bodies of the spiral ganglion that software marked (it misses some) in the right cochlea of
@@ -91,8 +91,58 @@ function cochlea(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * Three tones, as motion: where along the row of hair cells each pitch is answered. The shapes are real; the movement
+ * is drawn. From a source: the map of pitch along a mouse's cochlea (above) and how long the travelling wave takes to
+ * reach its place in another animal. Drawn: the bands of colour, their speed, and which nerve cells light up.
+ */
+const TONE = {
+  /** the three tones, kHz: one for each third of the row, chosen inside the ranges of K.PITCH (31 to 79, 12 to 31 and 4.8 to 12 kHz). A choice */
+  KHZ_CHOSEN: [50, 20, 8] as [number, number, number],
+  /** how long the travelling wave takes from the stapes to its place: near the base (a place tuned to 9 to 10 kHz) and far up the coil (a place tuned to about 500 Hz), ms. measured: 30 microseconds, and "delays are considerably longer, ~1-1.5 ms", both in the CHINCHILLA, not the mouse (Robles and Ruggero 2001, Physiol Rev 81:1305; https://pmc.ncbi.nlm.nih.gov/articles/PMC3590856/) */
+  DELAY: [0.03, 1, 1.5] as [number, number, number],
+  /** how long each tone is taken to last, s, and the seconds it all plays in. A choice */
+  EACH_CHOSEN: 0.2, SHOWN: 24,
+};
+function tones(): Motion {
+  // the row climbs the axis of the coil from its base (low in the picture) to its apex: the three thirds, by their heights (um)
+  const thirds: [string, number, number][] = [['Inner hair cells of the base (highest pitch)', -563, 174], ['Inner hair cells of the middle (middle pitch)', 20, 245], ['Inner hair cells of the apex (lowest pitch)', 230, 630]];
+  const start = [0.08, 0.38, 0.68], len = 0.26, step = 0.045, w = 0.05, every = 0.085;       // when each tone begins; how long it sounds; the time a wave is drawn taking to cross one third; the length of a wave; one wave after another
+  /** the colour of a third over the sequence: a train of waves for every tone that reaches it, bright where the tone is answered, faint where the wave only passes */
+  const colours = (third: number) => Array.from({ length: 512 }, (_, k) => {
+    const t = k / 511; let a = 0;
+    for (let tone = third; tone < 3; tone++) for (let s = start[tone]; s < start[tone] + len - step * (tone + 1) - w; s += every) { const u = (t - s) / w; if (u > 0 && u < 1) a = Math.max(a, Math.sin(u * Math.PI) * (tone === third ? 1 : 0.4)); }
+    return [1, 0.85, 0.3, a] as [number, number, number, number];
+  });
+  const waves: Track[] = thirds.map(([part, y0, y1], i): Track => ({ kind: 'deform', part, mode: 'colour', origin: [0, y0, 0], axis: [0, 1, 0], length: y1 - y0, delay: [i * step, (i + 1) * step], colors: colours(i), glow: 0.9 }));
+  // the nerve cells: the stretch of the ganglion at the height of each third (the ganglion is one part, so a slab of it is lit)
+  const slabs: [number, number][] = [[-630, -220], [-220, 180], [180, 590]], c: Vec3 = [1, 0.9, 0.4];
+  const nerve: Track[] = slabs.map(([y0, y1], i): Track => ({ kind: 'keys', part: 'Spiral ganglion (nerve cell bodies)', within: [[-360, y0, -340], [320, y1, 330]], pivot: [0, (y0 + y1) / 2, 0], glow: 0.8,
+    keys: [{ at: 0, color: c, tint: 0 }, { at: start[i] + step * (i + 0.5), color: c, tint: 0 }, { at: start[i] + step * (i + 1), color: c, tint: 0.85 }, { at: start[i] + len - 0.02, color: c, tint: 0.85 }, { at: start[i] + len + 0.03, color: c, tint: 0 }] }));
+  const [hi, mi, lo] = TONE.KHZ_CHOSEN;
+  return {
+    kind: 'schematic', seconds: 3 * TONE.EACH_CHOSEN, shown: TONE.SHOWN, loop: false, uneven: true, span: 'Three tones, one after another',
+    units: { per: K.U, origin: [0, 1.2, 0] },
+    note: `The shapes are real (a mouse's cochlea); the movement is drawn. Nothing was recorded from this ear. That high tones are answered at the base and low tones at the apex is measured, and the three tones (${hi}, ${mi} and ${lo} kHz) are chosen to fall in the three thirds of the row by a published map of the mouse's cochlea; the bands of light, which stand for the travelling wave of the basilar membrane under these cells, and the lighting of a slab of the ganglion at the same height, are a diagram. A band lights a whole third, although in life each tone is answered over a much shorter stretch.`,
+    scale: `Not to scale. Each tone is a chosen burst of ${TONE.EACH_CHOSEN} s. The wave is shown crawling along the row; in life it takes about ${TONE.DELAY[0] * 1000} millionths of a second to reach a place near the base and ${TONE.DELAY[1]} to ${TONE.DELAY[2]} ms to reach one far up the coil (measured in the chinchilla, not the mouse), and a new wave follows with every cycle of the tone: ${(hi * 1000).toLocaleString('en-GB')} a second for the first tone here.`,
+    phases: [
+      { at: 0, name: 'Silence',
+        text: 'The row of inner hair cells winds from the base of the cochlea, by the oval window, to its apex. The basilar membrane they stand on is narrow and stiff at the base and wide and floppy at the apex, so each place along it vibrates best at its own pitch: a map of frequency laid out along the coil (tonotopy).' },
+      { at: start[0], name: `A high tone (${hi} kHz): answered at the base`,
+        text: 'The stapes pushes on the oval window and a travelling wave sets off along the basilar membrane. For a high pitch it grows to its peak almost at once, near the base, and dies there. Only the hair cells of that stretch are bent enough to release transmitter, and only the nerve cells wired to them fire.' },
+      { at: start[1], name: `A middle tone (${mi} kHz): further along`,
+        text: 'A lower pitch passes the base as a small wave and peaks further up the coil, then dies just beyond its peak. Which nerve fibres fire tells the brain the pitch (place coding); how fast they fire tells it the loudness.' },
+      { at: start[2], name: `A low tone (${lo} kHz): at the apex`,
+        text: `The lowest pitches travel the whole length and peak near the apex. A mouse hears from about ${K.HEARD[0]} to ${K.HEARD[1]} kHz; a person from ${K.HEARD[2]} Hz to ${K.HEARD[3]} kHz, laid out the same way, base high and apex low. Loud noise and ageing damage the base first, so the high pitches are lost first.` },
+      { at: start[2] + len, name: 'To the brain',
+        text: 'The nerve cells of the spiral ganglion are bipolar neurons: one process to a hair cell, the other into the cochlear nerve (cranial nerve VIII) and on to the cochlear nuclei of the brainstem. The map of pitch is kept at every station up to the auditory cortex in the temporal lobe.' },
+    ],
+    tracks: [...waves, ...nerve],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'cochlea', title: 'Cochlea, whole: real hair cells and ganglion (mouse)', view: [-0.25, 0.8, 1], study: ['nervous'], organ: ['Ear'], build: cochlea,
+  key: 'cochlea', title: 'Cochlea, whole: real hair cells and ganglion (mouse)', view: [-0.25, 0.8, 1], study: ['nervous'], organ: ['Ear'], build: cochlea, motion: tones(),
   names: ["Inner hair cells of the base (highest pitch)", "Inner hair cells of the middle (middle pitch)", "Inner hair cells of the apex (lowest pitch)", "Spiral ganglion (nerve cell bodies)", "Second ganglion at the base (probably vestibular)", "Axis of the coil (drawn; the modiolus)"],
   of: () => false,
   blurb: 'A real mouse cochlea imaged whole: the single row of inner hair cells winding from base to apex, coloured by the pitch each stretch answers to, and the thousands of nerve cell bodies of the spiral ganglion inside it.',

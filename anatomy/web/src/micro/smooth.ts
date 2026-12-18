@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene, type Key, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * Smooth muscle. In micrometres, then enlarged by one factor. "reference": the usual value of histology texts (see
@@ -69,8 +69,65 @@ function smooth() {
   return { parts, facts };
 }
 
+/**
+ * One slow contraction of a sheet of single-unit smooth muscle, as motion. A diagram of the sequence: the order of the
+ * steps is the textbook one; the paths, the colours, the amount of shortening and all the timing are drawn.
+ */
+const TWITCH = {
+  /** how long one contraction is taken to last, s. Not checked: 1 to 3 s is the figure usually given for a single contraction of visceral smooth muscle (remembered from Guyton and Hall, Textbook of Medical Physiology, chapter on smooth muscle; NOT opened in this pass). The source that was opened gives no figure: "visceral smooth muscle produces slow, steady contractions" (OpenStax Anatomy and Physiology 2e, 10.8 Smooth Muscle; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-8-smooth-muscle) */
+  SECONDS_UNCHECKED: 3,
+  /** a skeletal twitch, for comparison, ms. measured: "A twitch can last for a few milliseconds or 100 milliseconds, depending on the muscle type" (OpenStax Anatomy and Physiology 2e, 10.4 Nervous System Control of Muscle Tension; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension) */
+  SKELETAL_MS: 100,
+  /** how much the cells are drawn shortening, as a fraction of their length. Drawn, not measured */
+  SHORTENING_DRAWN: 0.2,
+  /** the seconds it plays in */
+  SHOWN: 21,
+};
+function contraction(): Motion {
+  const L = M.CELL[0], W = M.CELL[1], zf = 1.5 * W * 0.72 - 6 + W * 0.4, s = TWITCH.SHORTENING_DRAWN, fat = 1 / Math.sqrt(1 - s);
+  // the same arithmetic as the nerve fibre in smooth(): its swellings are the odd points
+  const swell: Vec3[] = []; for (let k = 1; k <= 13; k += 2) swell.push([-70 + k * 10, 14 - k * 2.1 + Math.sin(k * 1.3) * 1.5, zf + 4.5]);
+  const release: Vec3[][] = swell.flatMap((p, i) => [[p, [p[0] - 3, p[1] - 9 - (i % 3) * 3, p[2] - 5]], [p, [p[0] + 4, p[1] + 6 + (i % 2) * 4, p[2] - 5]]] as Vec3[][]);
+  const entry: Vec3[][] = Array.from({ length: 14 }, (_, k) => { const x = -52 + k * 8, up = k % 2 ? 1 : -1; return [[x, up * (W / 2 + 2.5), zf - 1], [x + 1, up * 0.6, zf - 1.5]] as Vec3[]; });
+  const band = (from: number, rise: number, to: number, fall: number, c: [number, number, number], a: number) => Array.from({ length: 128 }, (_, k) => { const t = k / 127, u = t < from ? 0 : t < from + rise ? (t - from) / rise : t < to ? 1 : t < to + fall ? 1 - (t - to) / fall : 0; return [c[0], c[1], c[2], a * u] as [number, number, number, number]; });
+  const squeeze = (extra: Key[] = []): Key[] => ([...extra, { at: 0, scale: 1 }, { at: 0.44, scale: 1 }, { at: 0.66, scale: [1 - s, fat, fat] }, { at: 0.84, scale: [1 - s, fat, fat] }, { at: 0.98, scale: 1 }] as Key[]).sort((a, b) => a.at - b.at);
+  const tint = (from: number, to: number, c: Vec3, most = 1): Key[] => [{ at: 0, color: c, tint: 0 }, { at: from, color: c, tint: 0 }, { at: from + 0.04, color: c, tint: most }, { at: to, color: c, tint: most }, { at: Math.min(1, to + 0.08), color: c, tint: 0 }];
+  const inside: [Vec3, Vec3] = [[-46, -9, zf - 8], [46, 9, zf + 6]];
+  return {
+    kind: 'schematic', seconds: TWITCH.SECONDS_UNCHECKED, shown: TWITCH.SHOWN, loop: true, uneven: true, span: 'One contraction',
+    units: { per: M.U, origin: [0, 1.2, 0] },
+    note: `A diagram of the sequence, not a recording: the order of the steps is the textbook one, and everything about how they look is drawn: the paths and sizes of the dots (transmitter and calcium ions, thousands of times too large), the colours, and how far the cells shorten (${Math.round(s * 100)}%). The sheet is drawn shortening freely; in the wall of an organ it would squeeze the contents.`,
+    scale: `The steps are not timed to scale. One contraction of smooth muscle of the gut is usually said to last 1 to 3 seconds (a textbook figure that was not checked against a source for this scene), against at most about ${TWITCH.SKELETAL_MS} ms for a skeletal twitch; the electrical steps at the start take a small part of that and are stretched here so that they can be followed, and the tone can in life be held for minutes or hours.`,
+    phases: [
+      { at: 0, name: 'Transmitter from the varicosities', look: ['Autonomic nerve fibre', 'Nucleus'],
+        text: 'An impulse runs along the autonomic fibre, and each swelling (varicosity) releases transmitter into the wide space around it, reaching many cells at once: there is no motor end plate. Here it excites, as acetylcholine does in the gut wall; on other receptors the same transmitter can relax the muscle. Stretch, hormones and pacemaker cells can start a contraction with no nerve at all.' },
+      { at: 0.14, name: 'Depolarization spreads through gap junctions',
+        text: 'The cells nearest the fibre depolarize, and because the cells of single-unit (visceral) smooth muscle are joined by gap junctions, the depolarization passes from cell to cell. The whole sheet is excited as one unit, although only some of its cells were reached by transmitter.' },
+      { at: 0.3, name: 'Calcium enters and binds calmodulin', frame: inside,
+        text: 'Voltage-gated Ca²⁺ channels open in the membrane (there are no T tubules, and the sarcoplasmic reticulum is sparse, so most of the calcium comes from outside the cell). There is no troponin: Ca²⁺ binds calmodulin, and the pair switches on myosin light-chain kinase.' },
+      { at: 0.44, name: 'Myosin is phosphorylated: slow contraction', frame: inside,
+        text: 'The kinase phosphorylates the light chains of myosin, using ATP, and only then can the heads bind actin and pull. The filaments run obliquely between dense bodies, so as they slide the dense bodies are drawn together and the cell shortens and bulges. Regulation is on the thick filament, where striated muscle regulates the thin one.' },
+      { at: 0.66, name: 'Tone held at little cost (latch state)',
+        text: 'Cross-bridges that lose their phosphate while still attached let go only slowly: latch-bridges. They keep the filaments linked for a long time with very little ATP, which is how the wall of a vessel or a sphincter holds its tone for hours without tiring.' },
+      { at: 0.84, name: 'Relaxation',
+        text: 'Ca²⁺ is pumped out of the cell and into the sarcoplasmic reticulum, calmodulin lets go of the kinase, and myosin light-chain phosphatase removes the phosphates. The heads release and the cells lengthen again.' },
+    ],
+    tracks: [
+      { kind: 'deform', part: 'Smooth muscle cells', mode: 'colour', origin: [0, 14, 0], axis: [0, -1, 0], length: 50, delay: 0.1, colors: band(0.14, 0.05, 0.8, 0.12, [1, 0.5, 0.12], 0.42), glow: 0.2 },
+      { kind: 'keys', part: 'Smooth muscle cells', pivot: [0, 0, 0], keys: squeeze() },
+      { kind: 'keys', part: 'Nucleus', pivot: [0, 0, 0], keys: squeeze() },
+      { kind: 'keys', part: 'Dense bodies', pivot: [0, 0, 0], keys: squeeze() },
+      { kind: 'keys', part: 'Actin and myosin filaments', glow: 0.7, pivot: [0, 0, 0], keys: squeeze(tint(0.44, 0.84, [1, 0.9, 0.4], 0.9)) },
+      { kind: 'keys', part: 'Gap junctions', glow: 1.2, pivot: [0, 0, 0], keys: squeeze(tint(0.14, 0.3, [0.5, 1, 0.75])) },
+      { kind: 'keys', part: 'Autonomic nerve fibre', glow: 0.8, pivot: [0, 0, 0], keys: squeeze(tint(0, 0.1, [1, 0.95, 0.5])) },
+      { kind: 'flow', name: 'Transmitter (here acetylcholine)', paths: release, count: 110, radius: 0.5, colors: [[0.3, 0.95, 0.5]], spread: 2.5, emit: [0.02, 0.13], life: 0.09 },
+      { kind: 'flow', name: 'Calcium ions (Ca²⁺) entering', paths: entry, count: 120, radius: 0.32, colors: [[0.6, 0.9, 1]], spread: 1.2, emit: [0.3, 0.5], life: 0.1, hold: 0.84 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'smooth', title: 'Smooth muscle', view: [0.2, 0.3, 1], study: ['muscular'], build: smooth, first: 'Nucleus', wide: 9,
+  key: 'smooth', title: 'Smooth muscle', view: [0.2, 0.3, 1], study: ['muscular'], build: smooth, first: 'Nucleus', wide: 9, motion: contraction(),
   names: ["Smooth muscle cells", "Nucleus", "Dense bodies", "Actin and myosin filaments", "Gap junctions", "Autonomic nerve fibre"],
   of: () => false,
   blurb: 'A sheet of smooth muscle cells, one opened: a single nucleus, dense bodies with a criss-cross of filaments between them, gap junctions, and a nerve fibre with its string of swellings.',

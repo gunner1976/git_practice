@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, merge, V, tube, loop, plate, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, merge, V, tube, loop, plate, type MicroPart, type MicroScene, through, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * A synovial joint, as a slice. In millimetres, then enlarged by one factor. "reference": the usual value of anatomy
@@ -74,8 +74,52 @@ function joint() {
   return { parts, facts };
 }
 
+/**
+ * One bend and straightening, as motion. A diagram: the order of events is right; the movement is drawn as a plain
+ * hinge, its size and its timing are chosen. In millimetres, as the scene is.
+ */
+const BEND = {
+  /** how far the lower bone is drawn turning, radians (about 17 degrees), and the point it turns about (mm). Drawn: a real joint of this kind rolls and glides as well as turning */
+  ANGLE_DRAWN: 0.3, HINGE_DRAWN: [0, 8] as [number, number],
+  /** how much the muscle is drawn shortening. Drawn */
+  SHORTENING_DRAWN: 0.08,
+  /** how long the movement is taken to last, s, and the seconds it plays in. A choice */
+  SECONDS_CHOSEN: 2, SHOWN: 10,
+};
+function bending(): Motion {
+  const h = J.SLICE / 2, [px, py] = BEND.HINGE_DRAWN, a = -BEND.ANGLE_DRAWN, s = BEND.SHORTENING_DRAWN;
+  // how far it is bent, 0 to 1, over the cycle: at rest, bending, held, straightening
+  const bent = through([[0, 0], [0.14, 0], [0.5, 1], [0.66, 1], [0.94, 0], [1, 0]], 128);
+  const turn = (part: string, y0: number, y1: number): Track => ({ kind: 'keys', part, within: [[-45, y0, -h - 2], [45, y1, h + 2]], pivot: [px, py, 0], keys: [{ at: 0, rot: [0, 0, 0] }, { at: 0.14, rot: [0, 0, 0] }, { at: 0.5, rot: [0, 0, a] }, { at: 0.66, rot: [0, 0, a] }, { at: 0.94, rot: [0, 0, 0] }, { at: 1, rot: [0, 0, 0] }] });
+  // what crosses the joint is bent: nothing above the hinge moves, everything below the joint line turns with the lower bone
+  const bend = (part: string): Track => ({ kind: 'deform', part, mode: 'bend', origin: [px, py, 0], dir: [0, 0, 1], axis: [0, -1, 0], length: 16.5, grow: true, curve: bent, amount: a });
+  const c: Vec3 = [1, 0.45, 0.25];
+  return {
+    kind: 'schematic', seconds: BEND.SECONDS_CHOSEN, shown: BEND.SHOWN, loop: true, span: 'One bend and straightening (a chosen, slow movement)',
+    units: { per: J.U, origin: [0, 1.2 + 5 * J.U, 0] },
+    note: `A diagram of a joint being bent: a muscle shortens, its tendon pulls, and the lower bone turns ${Math.round((BEND.ANGLE_DRAWN * 180) / Math.PI)}° while the capsule, the ligament and the fluid follow. The movement is drawn as a plain hinge about one fixed point; a real joint of this shape rolls and glides as it turns. The angle, the timing and how far the muscle shortens (${Math.round(s * 100)}%) are chosen, not measured, and the muscle that straightens the joint again is not drawn.`,
+    phases: [
+      { at: 0, name: 'At rest',
+        text: 'The two bone ends do not touch: each is capped with smooth articular cartilage, and between the caps is a film of synovial fluid, made by the synovial membrane that lines the capsule. The cartilage has no blood vessels and is fed by this fluid.' },
+      { at: 0.14, name: 'The muscle contracts and its tendon pulls', look: ['Muscle', 'Tendon'],
+        text: 'A muscle can only pull. As it shortens, its tendon (dense collagen, muscle to bone) carries the pull across the joint to the bone beyond, where it is attached. The bone is a lever and the joint its fulcrum.' },
+      { at: 0.3, name: 'The bone turns on a film of fluid', look: ['Articular cartilage', 'Synovial fluid'],
+        text: 'The lower bone swings round. Cartilage slides on cartilage with almost no friction, because the fluid between them, thick with hyaluronic acid and lubricin, keeps the surfaces apart, and the cartilage itself, mostly water held in a mesh of collagen and proteoglycan, spreads the load.' },
+      { at: 0.5, name: 'Ligament and capsule check the movement', look: ['Ligament', 'Fibrous capsule'],
+        text: 'On the side that opens, the ligament (dense collagen, bone to bone) and the fibrous capsule are pulled taut and stop the joint going further or in the wrong direction. Stretch receptors in them and in the muscle and tendon report the position of the joint to the nervous system (proprioception).' },
+      { at: 0.66, name: 'Straightening',
+        text: 'The muscle relaxes. A muscle cannot push the bone back: the opposing muscle on the other side of the joint (its antagonist, not drawn) pulls it straight again. Muscles work across joints in such opposing pairs.' },
+    ],
+    tracks: [
+      turn('Bone ends', -80, -9), turn('Articular cartilage', -20, -8),
+      bend('Synovial fluid'), bend('Synovial membrane'), bend('Fibrous capsule'), bend('Ligament'), bend('Tendon'),
+      { kind: 'keys', part: 'Muscle', pivot: [-20, 77, 0], keys: [{ at: 0, scale: 1, color: c, tint: 0 }, { at: 0.14, scale: 1, color: c, tint: 0 }, { at: 0.3, color: c, tint: 0.6 }, { at: 0.5, scale: [1 / Math.sqrt(1 - s), 1 - s, 1 / Math.sqrt(1 - s)] }, { at: 0.66, scale: [1 / Math.sqrt(1 - s), 1 - s, 1 / Math.sqrt(1 - s)], color: c, tint: 0.6 }, { at: 0.8, color: c, tint: 0 }, { at: 0.94, scale: 1 }, { at: 1, scale: 1, color: c, tint: 0 }] },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'joint', title: 'Synovial joint', view: [0.15, 0.1, 1], study: ['skeletal', 'muscular'], organ: ['Knee joint'], build: joint,
+  key: 'joint', title: 'Synovial joint', view: [0.15, 0.1, 1], study: ['skeletal', 'muscular'], organ: ['Knee joint'], build: joint, motion: bending(),
   names: ["Bone ends", "Articular cartilage", "Synovial fluid", "Synovial membrane", "Fibrous capsule", "Ligament", "Tendon", "Muscle", "Epiphyseal line"],
   of: (o) => /meniscus|cruciate|collateral ligament|articular/i.test(o.name),
   blurb: 'A slice through a movable joint: bone ends capped with cartilage, the fluid-filled cavity and its lining, the capsule, a ligament, and a tendon crossing from its muscle.',

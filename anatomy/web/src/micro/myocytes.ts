@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { type MicroPart, type MicroScene } from './kit.ts';
+import { type MicroPart, type MicroScene, through, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * Heart muscle cells from real data: a block of the left ventricle of a HUMAN donor heart, stained with wheat germ
@@ -113,8 +113,67 @@ function myocytes(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * Excitation crossing the real block, as motion. The shapes are real; the movement is drawn. From a source: the levels
+ * and durations of the action potential and the speed of conduction. Drawn: the shape of the curve between its
+ * landmarks, the colours, the direction the impulse comes from, and how long it is shown taking to cross.
+ */
+const AP = {
+  /** resting potential of a ventricular cell, mV. measured: "-90 mV for cells in the ventricles" (OpenStax Anatomy and Physiology 2e, 19.2 Cardiac Muscle and Electrical Activity; https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity) */
+  REST: -90,
+  /** peak, mV; the upstroke, the plateau and the repolarization, ms. measured: "approximately +30 mV"; "typically lasts 3-5 ms"; "approximately 175 ms"; "approximately 75 ms"; "The entire event lasts between 250 and 300 ms" (same section) */
+  PEAK: 30, UPSTROKE: 4, PLATEAU: 175, REPOLARIZATION: 75,
+  /** refractory periods, ms. measured: absolute "approximately 200 ms", relative "approximately 50 ms" (same section) */
+  REFRACTORY: [200, 50] as [number, number],
+  /** speed of conduction from cell to cell in working heart muscle, m/s. measured: "primarily by cell-to-cell conduction at a velocity of about 0.5 m/sec", said of atrial muscle (Klabunde, Cardiovascular Physiology Concepts, Normal and Abnormal Electrical Conduction; https://cvphysiology.com/arrhythmias/a003). For ventricular muscle 0.3 to 0.5 m/s is the usual textbook figure: seen only in search-result snippets */
+  SPEED: 0.5,
+  /** the levels of the plateau at its start and end, mV. Drawn, not measured */
+  PLATEAU_DRAWN: [15, 0] as [number, number],
+  /** the window of the trace, ms; when the impulse enters the block, ms; the seconds it plays in */
+  WINDOW: 400, START: 40, SHOWN: 18,
+  /** how long the impulse is drawn taking to cross the block, ms. Drawn, not to scale: at 0.5 m/s the 205 um take 0.41 ms */
+  CROSSING_DRAWN: 30,
+};
+function excitation(): Motion {
+  const W = AP.WINDOW, T0 = AP.START, T1 = T0 + AP.UPSTROKE, T2 = T1 + AP.PLATEAU, T3 = T2 + AP.REPOLARIZATION, ms = (v: number) => v / W, side = H.BLOCK[0];
+  const vm = through([[0, AP.REST], [ms(T0), AP.REST], [ms(T1), AP.PEAK], [ms(T1 + 14), AP.PLATEAU_DRAWN[0]], [ms(T2), AP.PLATEAU_DRAWN[1]], [ms(T3), AP.REST], [1, AP.REST]], 400);
+  const mix = (a: number[], b: number[], u: number) => a.map((v, i) => v + (b[i] - v) * Math.min(1, Math.max(0, u))) as [number, number, number, number];
+  const colour = (t: number): [number, number, number, number] => (t < T0 ? [1, 0.25, 0.05, 0] : t < T1 + 4 ? mix([1, 0.25, 0.05, 0], [1, 0.2, 0.03, 1], (t - T0) / AP.UPSTROKE)
+    : t < T1 + 30 ? mix([1, 0.2, 0.03, 1], [1, 0.55, 0.1, 0.7], (t - T1 - 4) / 26) : t < T2 ? [1, 0.55, 0.1, 0.7] : t < T3 ? mix([1, 0.55, 0.1, 0.7], [0.45, 0.2, 0.8, 0], (t - T2) / AP.REPOLARIZATION) : [0.45, 0.2, 0.8, 0]);
+  const colours = (strength: number) => Array.from({ length: 256 }, (_, k) => { const c = colour((k / 255) * W); return [c[0], c[1], c[2], c[3] * strength] as [number, number, number, number]; });
+  // the cells of the front of the block run up and down the picture: the impulse is drawn coming from the top
+  const along = { origin: [0, side / 2, 0] as Vec3, axis: [0, -1, 0] as Vec3, length: side, delay: ms(AP.CROSSING_DRAWN) };
+  const cells = ['A (upper cell of a row of two)', 'B (lower cell of that row)', 'C (behind A, upper cell of a deeper row)', 'D (lower cell of the deeper row)', 'E (upper cell of a second row)', 'F (lower cell of the second row)', 'G (long and slender, at the left)', 'H (the longest, at the right)', 'J (branched, lying across the others)'].map((n) => `Myocyte ${n}`);
+  const mid = T0 + AP.CROSSING_DRAWN / 2, c: Vec3 = [0.5, 1, 0.8];
+  return {
+    kind: 'schematic', seconds: W / 1000, shown: AP.SHOWN, loop: false, span: 'The window of the trace, with one action potential of a ventricular cell',
+    units: { per: H.U, origin: [0, 1.2, 0] },
+    note: `The shapes of these cells are real; the movement is drawn. The trace is the membrane potential of a ventricular cell, with its levels (${AP.REST} and +${AP.PEAK} mV) and the lengths of its parts from OpenStax Anatomy and Physiology; the curve between them is drawn. Each cell is coloured by that curve (red at the upstroke, orange through the plateau), each place a little later than the one above it. Nothing was recorded from this tissue: the side the impulse comes from is chosen, and the cells, which in life would shorten, are not drawn shortening.`,
+    scale: `The spread across the block is not to that scale. From cell to cell the impulse travels at about ${AP.SPEED} m/s, so in life it crosses these ${Math.round(side)} µm in less than half a millisecond and all nine cells fire almost together. Here the crossing is shown taking ${AP.CROSSING_DRAWN} ms, about ${Math.round(AP.CROSSING_DRAWN / 0.41)} times too long, so that it can be seen going from cell to cell.`,
+    phases: [
+      { at: 0, name: 'Resting potential',
+        text: `Between beats each of these cells rests at about ${AP.REST} mV. A working cell of the ventricle does not fire of its own accord: it waits for the impulse, which began in the SA node and reached the ventricle through the AV node, the bundle and the Purkinje fibres.` },
+      { at: ms(T0), name: 'The impulse passes from cell to cell',
+        text: `Where two cells meet end to end lie intercalated discs, and in them gap junctions. Positive ions pass through from the cell that has fired, bring the next to threshold, and its fast Na⁺ channels open: +${AP.PEAK} mV within 3 to 5 ms. Branched cells such as J carry the impulse sideways from row to row. At about ${AP.SPEED} m/s the whole block is crossed in under a millisecond: a functional syncytium.` },
+      { at: ms(T0 + AP.CROSSING_DRAWN + 8), name: 'Plateau: all the cells depolarized together',
+        text: `Slow (L-type) Ca²⁺ channels hold every cell near 0 mV for about ${AP.PLATEAU} ms. Because that is hundreds of times longer than the impulse needed to cross, all the cells are depolarized at once, and the calcium that enters, with the far larger amount it releases from the sarcoplasmic reticulum, makes them contract together.` },
+      { at: ms(T2), name: 'Repolarization',
+        text: `The Ca²⁺ channels close, K⁺ leaves, and in about ${AP.REPOLARIZATION} ms the cells are back at ${AP.REST} mV. Until then they are refractory (about ${AP.REFRACTORY[0]} ms absolutely, ${AP.REFRACTORY[1]} ms relatively), so the impulse cannot turn back or circle, and the muscle relaxes before it can be fired again: no tetanus.` },
+      { at: ms(T3), name: 'Diastole: ready for the next beat',
+        text: 'Calcium is pumped back into the sarcoplasmic reticulum and out of the cell, the cells relax and the chamber fills. The next impulse from the SA node finds every cell at rest again.' },
+    ],
+    tracks: [
+      { kind: 'trace', title: 'Membrane potential of a ventricular cell', x: { label: 'Time', unit: 'ms', min: 0, max: W }, y: { label: 'potential', unit: 'mV', min: -100, max: 40 },
+        series: [{ name: 'Membrane potential', color: '#e0a458', values: vm }], marks: [{ y: AP.REST, label: 'rest' }, { y: 0, label: '0 mV' }] },
+      ...cells.map((part): Track => ({ kind: 'deform', part, mode: 'colour', ...along, colors: colours(0.85), glow: 0.4 })),
+      { kind: 'deform', part: 'Rest of the block (cut open)', mode: 'colour', ...along, colors: colours(0.5), glow: 0.15 },
+      { kind: 'keys', part: 'End contacts (where intercalated discs would lie)', glow: 1.2, keys: [{ at: 0, color: c, tint: 0 }, { at: ms(mid - 8), color: c, tint: 0 }, { at: ms(mid), color: c, tint: 1 }, { at: ms(mid + 14), color: c, tint: 1 }, { at: ms(mid + 50), color: c, tint: 0 }] },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'myocytes', title: 'Heart muscle cells: a real block', view: [0.2, 0.15, 1], organ: 'Heart', study: ['circulatory', 'muscular'], build: myocytes,
+  key: 'myocytes', title: 'Heart muscle cells: a real block', view: [0.2, 0.15, 1], organ: 'Heart', study: ['circulatory', 'muscular'], build: myocytes, motion: excitation(),
   names: ["Myocyte A (upper cell of a row of two)", "Myocyte B (lower cell of that row)", "Myocyte C (behind A, upper cell of a deeper row)", "Myocyte D (lower cell of the deeper row)", "Myocyte E (upper cell of a second row)", "Myocyte F (lower cell of the second row)", "Myocyte G (long and slender, at the left)", "Myocyte H (the longest, at the right)", "Myocyte J (branched, lying across the others)", "End contacts (where intercalated discs would lie)", "Side contacts (cells lying flank to flank)", "Rest of the block (cut open)"],
   of: (o) => o.system === 'cardiovascular' && o.tissue === 'heart',
   blurb: 'A block of real human ventricular muscle imaged by confocal microscopy: nine whole heart muscle cells, each its own stepped and ridged shape, lying end to end and side by side, one of them branched and running across the others, with the rest of the block cut open behind them.',

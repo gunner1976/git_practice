@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, box, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, box, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * The wall of the urinary bladder, empty and full. In micrometres, then enlarged by one factor. "reference": the
@@ -71,8 +71,59 @@ function bladder() {
   return { parts, facts };
 }
 
+/**
+ * Filling and emptying, as motion. The scene is built as two still blocks; here the left one (empty) is stretched to
+ * the size of the right one (full) and let go again. A diagram: the two end states are the scene's own, built to the
+ * sizes cited above; everything between them is drawn. The volumes in the text are from a source.
+ */
+const FILL = {
+  /** what the bladder holds, mL. measured: "Volumes in adults can range from nearly zero to 500-600 mL" (OpenStax Anatomy and Physiology 2e, 25.2 Gross Anatomy of Urine Transport; https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport) */
+  CAPACITY: [500, 600] as [number, number],
+  /** the volume at which the urge is first felt, and at which it can no longer be held, mL. measured: "When bladder volume reaches about 150 mL, an urge to void is sensed but is easily overridden"; incontinence as "bladder volume approaches 300 to 400 mL" (same section) */
+  URGE: 150, LIMIT: [300, 400] as [number, number],
+  /** urine made in a day, litres. measured: "The normal range is one to two liters per day" (OpenStax Anatomy and Physiology 2e, 25.1 Physical Characteristics of Urine; https://openstax.org/books/anatomy-and-physiology-2e/pages/25-1-physical-characteristics-of-urine). So 350 mL gathers in about 4 to 8 hours */
+  DAILY: [1, 2] as [number, number],
+  /** how long emptying takes, s. measured: mammals above about 3 kg "urinated for about 21 s" (Yang, Pham, Choo and Hu 2014, PNAS 111:11932; https://doi.org/10.1073/pnas.1402289111). Seen in the abstract as a search result gives it; the paper itself was not opened */
+  VOIDING: 21,
+  /** the seconds it plays in */
+  SHOWN: 20,
+};
+function filling(): Motion {
+  const D = 50, x0 = -330, wide = 420 / 160, lam = B.LAMINA;
+  const left: [Vec3, Vec3] = [[x0 - 8, -700, -D - 12], [x0 + 168, 200, D + 12]], right: [Vec3, Vec3] = [[-98, -700, -D - 12], [340, 200, D + 12]];
+  // when it is empty, begins to fill, is full, begins to empty, is empty again
+  const T = [0.08, 0.14, 0.62, 0.72, 0.9];
+  /** the left block stretched: `sy` its thickness when full against empty, `rise` how far it is carried up by the thinning of what lies under it, `pivot` the level that stays */
+  const stretch = (part: string, pivotY: number, sy: number, rise = 0): Track => ({ kind: 'keys', part, within: left, pivot: [x0, pivotY, 0], keys: [
+    { at: 0, scale: 1, pos: [0, 0, 0] }, { at: T[1], scale: 1, pos: [0, 0, 0] }, { at: T[2], scale: [wide, sy, 1], pos: [240, rise, 0], ease: 'smooth' }, { at: T[3], scale: [wide, sy, 1], pos: [240, rise, 0] }, { at: T[4], scale: 1, pos: [0, 0, 0], ease: 'smooth' }] });
+  const hide = (part: string): Track => ({ kind: 'keys', part, within: right, keys: [{ at: 0, show: true }, { at: T[0], show: false }, { at: 0.96, show: true }] });
+  const lining = B.LINING_FULL / B.LINING_EMPTY, parts: [string, number, number, number][] = [
+    ['Umbrella cells', 0, lining, 0], ['Intermediate cells', 0, lining, 0], ['Basal cells', 0, lining, 0],
+    ['Lamina propria', 0, 0.55, 0], ['Capillaries', 0, 0.55, 0], ['Detrusor muscle', -lam, 0.6, lam * 0.45]];
+  return {
+    kind: 'schematic', seconds: 6 * 3600, shown: FILL.SHOWN, loop: true, uneven: true, span: 'One filling and emptying',
+    units: { per: B.U, origin: [0, 1.2 + 30 * B.U, 0] },
+    note: `The two blocks of this scene are still pictures of one piece of wall, empty and full, built to the measured thicknesses given with the scene. For the motion the right-hand block is put away and the left-hand one is stretched until it is the right-hand one's size (${wide.toFixed(1)} times as wide, the lining ${B.LINING_EMPTY} to ${B.LINING_FULL} µm thick) and then let go. Only those two end states come from sources: the stretching between them is drawn, each cell simply flattened where it stands, whereas in life the cells of the middle layers also slide past one another into fewer layers and the umbrella cells unfold stored membrane.`,
+    scale: `Filling and emptying are not shown to one scale. At ${FILL.DAILY[0]} to ${FILL.DAILY[1]} litres of urine a day, the ${FILL.LIMIT[0]} to ${FILL.LIMIT[1]} mL of a full bladder take about 4 to 8 hours to gather; emptying takes about ${FILL.VOIDING} seconds. Here filling is shown in about ${Math.round((T[2] - T[1]) * FILL.SHOWN)} seconds and emptying in about ${Math.round((T[4] - T[3]) * FILL.SHOWN)}.`,
+    phases: [
+      { at: 0, name: 'Empty: a thick, folded wall',
+        text: `With the bladder empty the lining (transitional epithelium, or urothelium) is five or six cells deep and its top cells, the umbrella cells, are tall and domed. The detrusor muscle under it is relaxed. (The scene shows this state on the left and the full state on the right; from here on the left block alone is shown, stretching.)` },
+      { at: T[1], name: 'Filling: the wall stretches and thins',
+        text: `Urine arrives from the ureters in spurts. The wall gives way: the cells of the lining flatten and slide over one another until it is two or three cells deep, and the umbrella cells spread, adding membrane from stored vesicles, so the barrier to urine stays tight. Sympathetic nerves keep the detrusor relaxed and the internal sphincter shut, so pressure hardly rises as volume does.` },
+      { at: 0.4, name: 'Stretch receptors signal',
+        text: `At about ${FILL.URGE} mL stretch receptors in the wall begin to signal the sacral cord, and the urge is felt but is easily overridden. The cortex holds the reflex back and keeps the external sphincter (skeletal muscle, pudendal nerve) closed. As the volume nears ${FILL.LIMIT[0]} to ${FILL.LIMIT[1]} mL the urge becomes hard to resist; the bladder can hold ${FILL.CAPACITY[0]} to ${FILL.CAPACITY[1]} mL.` },
+      { at: T[2], name: 'Full: the micturition reflex is let go',
+        text: 'When voiding is allowed, parasympathetic fibres from the sacral cord make the detrusor contract and the internal sphincter relax, and the external sphincter is relaxed voluntarily. In an infant, or after the cord is cut off from the brain, the reflex runs by itself as soon as the bladder is stretched.' },
+      { at: T[3], name: 'Emptying: the detrusor contracts',
+        text: `The detrusor squeezes from all sides and the urine leaves through the urethra in about ${FILL.VOIDING} seconds. The wall shortens and thickens, and the lining is heaped up again into many layers of tall cells, taking its spare membrane back inside.` },
+    ],
+    tracks: [...parts.map(([part, pivotY, sy, rise]) => stretch(part, pivotY, sy, rise)), ...parts.map(([part]) => hide(part)),
+      { kind: 'keys', part: 'Detrusor muscle', keys: [{ at: 0, color: [1, 0.45, 0.2], tint: 0 }, { at: T[2], color: [1, 0.45, 0.2], tint: 0 }, { at: T[3], color: [1, 0.45, 0.2], tint: 0.7 }, { at: T[4], color: [1, 0.45, 0.2], tint: 0.5 }, { at: 0.97, color: [1, 0.45, 0.2], tint: 0 }] }],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'bladder', title: 'Bladder wall, empty and full', view: [0.2, 0.25, 1], study: ['excretory'], organ: ['Kidneys and bladder'], build: bladder,
+  key: 'bladder', title: 'Bladder wall, empty and full', view: [0.2, 0.25, 1], study: ['excretory'], organ: ['Kidneys and bladder'], build: bladder, motion: filling(),
   names: ["Umbrella cells", "Intermediate cells", "Basal cells", "Lamina propria", "Capillaries", "Detrusor muscle"],
   of: (o) => /bladder|^ureter|urethra/i.test(o.name),
   blurb: 'The lining of the bladder twice over: relaxed and many-layered when empty, and the same cells stretched thin when full, over the detrusor muscle.',

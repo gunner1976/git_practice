@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { stick, V, type MicroPart, type MicroScene } from './kit.ts';
+import { stick, V, type MicroPart, type MicroScene, sample, type Key, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * Touch receptors from real data: three mechanosensory end organs of the MOUSE, imaged by electron microscopy (FIB-SEM,
@@ -118,8 +118,70 @@ function touch(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * Three stimuli and the answers of rapidly adapting endings, as motion. The shapes are real (mouse); the movement is
+ * drawn: nothing was recorded from these endings. From a source: the kinds of stimulus each end organ answers. Drawn:
+ * the stimuli, the lighting of the fibres, the trace.
+ */
+const STIM = {
+  /** what each end organ answers. measured: tactile (Meissner) corpuscles "Light touch, vibrations below 50 Hz"; lamellated (Pacinian) corpuscles "Deep pressure, high-frequency vibration (around 250 Hz)"; the hair follicle plexus: "These nerve endings detect the movement of hair at the surface of the skin" (OpenStax Anatomy and Physiology 2e, 14.1 Sensory Perception, text and Table 14.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception) */
+  MEISSNER_BELOW_HZ: 50, PACINIAN_HZ: 250,
+  /** the stimuli: how long the hair is held bent and the skin held pressed, s, and the cycles of vibration shown. A choice */
+  HOLD_CHOSEN: 1, CYCLES_CHOSEN: 8,
+  /** how far the marker for the hair is drawn tilting, radians. Drawn */
+  TILT_DRAWN: 0.13,
+  /** the seconds it plays in */
+  SHOWN: 24,
+};
+function adapting(): Motion {
+  const [hx, hy] = T.MOVE[1], n = STIM.CYCLES_CHOSEN;
+  // hair: bent from a to b, held to c, back by d. skin over the Meissner corpuscle: the same. then the vibration, from v0 to v1
+  const hair = [0.06, 0.11, 0.25, 0.3], press = [0.38, 0.43, 0.57, 0.62], v0 = 0.7, v1 = 0.96, per = (v1 - v0) / n;
+  const c: Vec3 = [1, 0.9, 0.35], burst = (l: number[], most = 1): Key[] => [{ at: 0, color: c, tint: 0 }, { at: l[0], color: c, tint: 0, ease: 'linear' }, { at: l[0] + 0.012, color: c, tint: most, ease: 'linear' }, { at: l[1], color: c, tint: most }, { at: l[1] + 0.03, color: c, tint: 0 },
+    { at: l[2], color: c, tint: 0, ease: 'linear' }, { at: l[2] + 0.012, color: c, tint: most, ease: 'linear' }, { at: l[3], color: c, tint: most }, { at: l[3] + 0.03, color: c, tint: 0 }];
+  const held = (l: number[], c2: Vec3, most: number): Key[] => [{ at: 0, color: c2, tint: 0 }, { at: l[0], color: c2, tint: 0 }, { at: l[1], color: c2, tint: most }, { at: l[2], color: c2, tint: most }, { at: l[3], color: c2, tint: 0 }];
+  const buzz: Key[] = [{ at: 0, color: c, tint: 0 }, { at: v0, color: c, tint: 0 }]; for (let k = 0; k < n; k++) buzz.push({ at: v0 + (k + 0.3) * per, color: c, tint: 1, ease: 'linear' }, { at: v0 + (k + 0.85) * per, color: c, tint: 0.05, ease: 'linear' });
+  buzz.push({ at: v1 + 0.02, color: c, tint: 0 });
+  const tilt = STIM.TILT_DRAWN, ramp = (l: number[], t: number) => (t < l[0] ? 0 : t < l[1] ? (t - l[0]) / (l[1] - l[0]) : t < l[2] ? 1 : t < l[3] ? 1 - (t - l[2]) / (l[3] - l[2]) : 0);
+  const stimulus = sample((t) => 100 * (ramp(hair, t) + ramp(press, t)) + (t > v0 && t < v1 ? 50 - 50 * Math.cos(((t - v0) / per) * 2 * Math.PI) : 0), 480);
+  const moving = (l: number[], t: number) => (t > l[0] && t < l[1]) || (t > l[2] && t < l[3]);
+  const impulses = sample((t) => { const comb = (Math.round(t * 480) % 3 === 0) ? 100 : 0; return moving(hair, t) || moving(press, t) ? comb : t > v0 && t < v1 ? (((t - v0) / per) % 1 > 0.2 && ((t - v0) / per) % 1 < 0.32 ? 100 : 0) : 0; }, 480);
+  const life = 2 * (STIM.HOLD_CHOSEN + 0.4) + n / STIM.PACINIAN_HZ;
+  const follicle: [Vec3, Vec3] = [[-85, -100, -35], [0, -18, 50]], corpuscle: [Vec3, Vec3] = [[-55, 36, -14], [-5, 86, 10]];
+  return {
+    kind: 'schematic', seconds: life, shown: STIM.SHOWN, loop: false, uneven: true, span: 'Three stimuli, one after another',
+    units: { per: T.U, origin: [0, 1.2, 0] },
+    note: `The shapes are real (three end organs of a mouse, traced from electron microscopy); the movement is drawn. Nothing was recorded from them: that these endings answer movement and vibration and fall silent under a steady push is the textbook account of rapidly adapting receptors, and the lighting of a fibre stands for a burst of impulses in it. The stimuli are chosen. The trace is a diagram too: its bars mark when impulses are sent, not how many. Only the marker for the hair is moved; the squeezing of the two corpuscles, which their capsules are built to pass on, is not drawn.`,
+    scale: `Each of the two pushes (a chosen ${STIM.HOLD_CHOSEN + 0.4} s: 0.2 s going on, ${STIM.HOLD_CHOSEN} s held, 0.2 s coming off) is shown in about ${Math.round((hair[3] - hair[0]) * STIM.SHOWN)} s, about ${Math.round(((hair[3] - hair[0]) * STIM.SHOWN) / (STIM.HOLD_CHOSEN + 0.4))} times slower than life. The vibration is slowed far more: ${n} cycles at ${STIM.PACINIAN_HZ} Hz last ${Math.round((n / STIM.PACINIAN_HZ) * 1000)} ms in life and are shown in ${Math.round((v1 - v0) * STIM.SHOWN)} s (about ${Math.round(((v1 - v0) * STIM.SHOWN) / (n / STIM.PACINIAN_HZ) / 10) * 10} times slower).`,
+    phases: [
+      { at: 0, name: 'At rest: silence',
+        text: 'Each of these endings is the tip of a large myelinated (Aβ) sensory fibre whose cell body lies in a dorsal root ganglion. Its membrane holds channels that open when it is stretched or squeezed. With nothing moving they are shut, and the fibres send no impulses.' },
+      { at: hair[0], name: 'A hair is bent: the endings round it fire', frame: follicle,
+        text: 'A hair is a lever. When it is pushed over, the follicle presses on the palisade of lanceolate endings standing round it, their channels open, Na⁺ enters and a receptor (generator) potential builds; if it reaches threshold, the fibre sends action potentials. A stronger or faster movement gives more impulses, not bigger ones.' },
+      { at: hair[1], name: 'The hair is held, then let go', frame: follicle,
+        text: 'While the hair is held still the impulses stop, although it is still bent: the ending has adapted. When the hair is let go it fires again. A rapidly adapting receptor reports change, not a steady state, which is why clothes are felt as they go on and then not at all.' },
+      { at: press[0], name: 'The skin is pressed: the Meissner corpuscle fires', frame: corpuscle,
+        text: `In hairless skin, such as a fingertip, the same job is done by Meissner (tactile) corpuscles, just under the epidermis: flat endings of Aβ fibres stacked between sheets of lamellar cells. They answer light touch and slow flutter (vibration below ${STIM.MEISSNER_BELOW_HZ} Hz) with a burst as the skin is dented.` },
+      { at: press[1], name: 'The press is held, then lifted', frame: corpuscle,
+        text: 'Again there is nothing during the steady press and a second burst as it is lifted. Steady pressure is reported by other, slowly adapting endings (Merkel cells and Ruffini endings, not in this scene), which keep firing for as long as the skin is held down.' },
+      { at: v0, name: 'Vibration: the Pacinian corpuscle', look: ['Pacinian axon (Aβ, rapidly adapting)'],
+        text: `A Pacinian (lamellated) corpuscle lies deeper, and its axon is wrapped in many layers like an onion (only the axon is shown). The layers slip, so a steady push never reaches the axon, but each cycle of a fast vibration does: it sends an impulse for every cycle, and answers best at around ${STIM.PACINIAN_HZ} Hz. It adapts fastest of all.` },
+    ],
+    tracks: [
+      { kind: 'trace', title: 'A rapidly adapting fibre (diagram)', x: { label: 'Sequence', unit: '', min: 0, max: 1 }, y: { label: 'drawn', unit: '%', min: 0, max: 110 }, height: 90,
+        series: [{ name: 'Stimulus: how far pushed', color: '#7fc4ff', values: stimulus }, { name: 'Impulses sent', color: '#e0a458', values: impulses }] },
+      { kind: 'keys', part: 'Hair shaft (drawn, not data)', pivot: [hx, hy - T.HAIR[2], 0], keys: [{ at: 0, rot: [0, 0, 0] }, { at: hair[0], rot: [0, 0, 0], ease: 'linear' }, { at: hair[1], rot: [0, 0, -tilt], ease: 'linear' }, { at: hair[2], rot: [0, 0, -tilt] }, { at: hair[3], rot: [0, 0, 0], ease: 'linear' }] },
+      { kind: 'keys', part: 'Lanceolate endings (Aβ, along the hair)', glow: 0.9, keys: burst(hair) },
+      { kind: 'keys', part: 'Meissner lamellar cells (cut open)', keys: held(press, [0.55, 0.75, 1], 0.45) },
+      { kind: 'keys', part: 'Meissner Aβ fibre (rapidly adapting)', glow: 0.9, keys: burst(press) },
+      { kind: 'keys', part: 'Meissner second Aβ fibre (less sensitive)', glow: 0.6, keys: burst(press, 0.5) },
+      { kind: 'keys', part: 'Pacinian axon (Aβ, rapidly adapting)', glow: 0.9, keys: buzz },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'touch', title: 'Touch receptors: real nerve endings', view: [0.3, 0.15, 1], study: ['skin'], build: touch,
+  key: 'touch', title: 'Touch receptors: real nerve endings', view: [0.3, 0.15, 1], study: ['skin'], build: touch, motion: adapting(),
   names: ["Meissner lamellar cells (cut open)", "Meissner Aβ fibre (rapidly adapting)", "Meissner second Aβ fibre (less sensitive)", "Meissner small axons (unmyelinated)", "Lanceolate endings (Aβ, along the hair)", "Thin lanceolate endings (unmyelinated axons)", "Terminal Schwann cells (far half)", "Circumferential endings (Aβ field receptors)", "Aδ circumferential endings (high threshold)", "Schwann cells of the hoops (far half)", "Hair shaft (drawn, not data)", "Pacinian axon (Aβ, rapidly adapting)"],
   of: () => false,
   blurb: 'Three touch end organs of the mouse, traced from electron microscopy: a Meissner corpuscle cut open, the collar of nerve endings round a hair, and the axon of a Pacinian corpuscle.',

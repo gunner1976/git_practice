@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, type MicroPart, type MicroScene, type Key, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * The lining of the body of the stomach: pits and glands. In micrometres, then enlarged by one factor. "reference":
@@ -81,8 +81,63 @@ function gastric() {
   return { parts, facts };
 }
 
+/**
+ * Acid secretion, as motion. A diagram of the chain of cause in one gland: the order is the textbook one; the dots, their
+ * paths and all the timing are drawn. The numbers in the text are from a source.
+ */
+const ACID = {
+  /** acidity of the stomach contents. measured: "HCl is responsible for the high acidity (pH 1.5 to 3.5) of the stomach contents" (OpenStax Anatomy and Physiology 2e, 23.4 The Stomach; https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach) */
+  PH: [1.5, 3.5] as [number, number],
+  /** how long the gastric phase of secretion lasts, hours. measured: "The gastric phase of secretion lasts 3 to 4 hours" (same section) */
+  GASTRIC_PHASE: [3, 4] as [number, number],
+  /** how often the surface lining is replaced, days. measured: "the surface epithelium of the stomach is completely replaced every 3 to 6 days" (same section) */
+  REPLACED: [3, 6] as [number, number],
+  /** the seconds one round of the diagram plays in */
+  SHOWN: 24,
+};
+function secretion(): Motion {
+  const mid = -Q.MUCOSA / 2, hours = (ACID.GASTRIC_PHASE[0] + ACID.GASTRIC_PHASE[1]) / 2;
+  // the middle gland is cut open towards the viewer: its cells stand on the far wall, its lumen runs up the middle
+  const from = [-330, -400, -480, -560, -660, -760], wall = (y: number, k: number): Vec3 => [(k % 2 ? 1 : -1) * 19, y, -6];
+  const acid: Vec3[][] = from.map((y, k) => [wall(y, k), [(k % 2 ? 3 : -3), y + 14, -2], [0, -230, 0], [(k % 2 ? 8 : -8), -80, 4], [(k % 2 ? 22 : -22), 34, 8]]);
+  const tide: Vec3[][] = from.slice(0, 4).map((y, k) => { const sx = k % 2 ? 1 : -1; return [[sx * 22, y, -14], [sx * 36, y + 20, 8], [sx * 45, y + 60, 24], [sx * 45, y + 190, 24]] as Vec3[]; });
+  const enzyme: Vec3[][] = [-900, -860, -810].map((y, k) => [[(k % 2 ? 14 : -14), y, -10], [0, y + 30, 0], [0, -500, 0], [0, -230, 0], [(k % 2 ? 6 : -6), -60, 4], [(k % 2 ? 18 : -18), 34, 8]] as Vec3[]);
+  const on = (from0: number, to: number, c: Vec3, most = 0.8): Key[] => [{ at: 0, color: c, tint: 0 }, { at: from0, color: c, tint: 0 }, { at: from0 + 0.05, color: c, tint: most }, { at: to, color: c, tint: most }, { at: Math.min(1, to + 0.06), color: c, tint: 0 }];
+  const gland: [Vec3, Vec3] = [[-60, -720, -30], [60, -250, 40]], pit: [Vec3, Vec3] = [[-70, -300, -40], [70, 60, 40]];
+  return {
+    kind: 'schematic', seconds: hours * 3600, shown: ACID.SHOWN, loop: true, uneven: true, span: 'The gastric phase of secretion after a meal',
+    units: { per: Q.U, origin: [0, 1.2 - mid * Q.U, 0] },
+    note: `A diagram of how one gland makes acid: the order of the steps is the textbook chain of cause. The dots stand for ions and enzyme molecules, drawn many thousands of times too large, on paths that are drawn; the glow on a kind of cell marks it as active. The numbers in the text (pH ${ACID.PH[0]} to ${ACID.PH[1]}, a gastric phase of ${ACID.GASTRIC_PHASE[0]} to ${ACID.GASTRIC_PHASE[1]} hours, a surface replaced every ${ACID.REPLACED[0]} to ${ACID.REPLACED[1]} days) are from OpenStax Anatomy and Physiology.`,
+    scale: `No step here is timed. In life the steps shown one after another all go on together, without pause, for the ${ACID.GASTRIC_PHASE[0]} to ${ACID.GASTRIC_PHASE[1]} hours that food is in the stomach; the order shown is the order of cause, not a timetable.`,
+    phases: [
+      { at: 0, name: 'The signals: acetylcholine, gastrin, histamine', look: ['Enteroendocrine cells', 'Parietal cells'],
+        text: 'Food stretches the stomach and raises its pH. The vagus nerve releases acetylcholine, G cells of the antrum release gastrin into the blood, and both make the enteroendocrine (ECL) cells beside the glands release histamine. All three act on the parietal cells, and together they do far more than any one alone.' },
+      { at: 0.14, name: 'The proton pump', frame: gland,
+        text: `Inside the parietal cell carbonic anhydrase makes carbonic acid from CO₂ and water; it splits into H⁺ and HCO₃⁻. The H⁺/K⁺ ATPase (the proton pump) drives H⁺ into the lumen of the gland in exchange for K⁺, against an enormous gradient, which is why these cells are packed with mitochondria. Cl⁻ follows through its own channel: HCl, and a pH of ${ACID.PH[0]} to ${ACID.PH[1]} in the stomach.` },
+      { at: 0.32, name: 'Bicarbonate to the blood: the alkaline tide', frame: gland,
+        text: 'The HCO₃⁻ left behind leaves the other side of the cell in exchange for the Cl⁻ it needs, and is carried off by the capillaries. Blood leaving a secreting stomach is therefore more alkaline than the blood that reached it: the alkaline tide.' },
+      { at: 0.48, name: 'Pepsinogen becomes pepsin',
+        text: 'Chief cells at the bottom of the gland release pepsinogen, an inactive enzyme (a zymogen), so that it does not digest the cell that makes it. Acid in the lumen cuts it to pepsin, which then activates more pepsinogen and begins the digestion of protein. Pepsin works best at low pH and stops working in the duodenum.' },
+      { at: 0.68, name: 'The lining protects itself', frame: pit,
+        text: `The surface mucous cells cover the lining with mucus rich in bicarbonate, so the pH at the cells stays near neutral while the lumen is strongly acid; tight junctions seal the cells together, and the whole surface is replaced every ${ACID.REPLACED[0]} to ${ACID.REPLACED[1]} days. Where this barrier fails (Helicobacter pylori, NSAIDs), an ulcer forms.` },
+      { at: 0.86, name: 'Shut-off',
+        text: 'As the stomach empties and its pH falls, D cells release somatostatin, which holds back the G cells, the ECL cells and the parietal cells themselves: negative feedback. Acid reaching the duodenum adds secretin and nervous reflexes that slow the stomach further. Drugs do the same at two points: H₂ blockers at the histamine receptor, proton-pump inhibitors at the pump.' },
+    ],
+    tracks: [
+      { kind: 'keys', part: 'Enteroendocrine cells', glow: 0.6, keys: on(0.02, 0.8, [1, 0.9, 0.4], 0.8) },
+      { kind: 'keys', part: 'Parietal cells', glow: 0.15, keys: on(0.1, 0.84, [1, 0.5, 0.3], 0.4) },
+      { kind: 'keys', part: 'Chief cells', glow: 0.15, keys: on(0.46, 0.84, [0.5, 0.6, 1], 0.4) },
+      { kind: 'keys', part: 'Surface mucous cells', glow: 0.15, keys: on(0.66, 0.9, [0.6, 0.9, 1], 0.45) },
+      { kind: 'flow', name: 'Hydrogen ions (H⁺)', paths: acid, count: 170, radius: 5.5, colors: [[1, 0.85, 0.2]], spread: 7, brightness: 1.8, emit: [0.14, 0.82], life: 0.14 },
+      { kind: 'flow', name: 'Chloride ions (Cl⁻)', paths: acid, count: 120, radius: 5.5, colors: [[0.45, 0.95, 0.45]], spread: 8, brightness: 1.8, emit: [0.17, 0.83], life: 0.14 },
+      { kind: 'flow', name: 'Bicarbonate (HCO₃⁻) to the blood', paths: tide, count: 100, radius: 5.5, colors: [[0.4, 0.65, 1]], spread: 5, brightness: 1.8, emit: [0.32, 0.84], life: 0.12 },
+      { kind: 'flow', name: 'Pepsinogen (blue) becoming pepsin (red)', paths: enzyme, count: 80, radius: 6.5, brightness: 1.8, colors: [[0.4, 0.5, 1], [0.4, 0.5, 1], [0.7, 0.4, 0.8], [1, 0.3, 0.25], [1, 0.3, 0.25]], spread: 5, emit: [0.48, 0.82], life: 0.16 },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'gastric', title: 'Stomach lining: pits and glands', view: [0.25, 0.15, 1], study: ['digestive'], organ: ['Digestive canal'], build: gastric,
+  key: 'gastric', title: 'Stomach lining: pits and glands', view: [0.25, 0.15, 1], study: ['digestive'], organ: ['Digestive canal'], build: gastric, motion: secretion(),
   names: ["Surface mucous cells", "Mucous neck cells", "Parietal cells", "Chief cells", "Enteroendocrine cells", "Capillaries", "Muscularis mucosae"],
   of: (o) => /^stomach/i.test(o.name),
   blurb: 'Three gastric glands: mucous cells at the top, acid-making parietal cells, enzyme-making chief cells at the bottom.',

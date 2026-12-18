@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene, sample, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
  * The wall of a bronchus. In micrometres, then enlarged by one factor. "reference": the usual value of histology
@@ -93,8 +93,60 @@ function airway() {
   return { parts, facts };
 }
 
+/**
+ * The beat of the cilia and the travel of the mucus, as motion. From a source: how often a cilium beats and how fast
+ * the mucus travels. Drawn: the shape of the stroke (the cilia are tilted as straight rods), its swing, how the beat is
+ * divided between its two strokes, and the wave from patch to patch.
+ */
+const BEAT = {
+  /** beats a second. measured: "Human airway cilia are approximately 7 um long and beat ... at lower frequencies (10-20 Hz)"; "The basal CBF ranges between 10 and 20 Hz" (Bustamante-Marin and Ostrowski 2017, Cold Spring Harb Perspect Biol 9:a028241; https://pmc.ncbi.nlm.nih.gov/articles/PMC5378048/) */
+  HZ: 15, HZ_RANGE: [10, 20] as [number, number],
+  /** speed of the mucus, mm a minute. measured: "a mucociliary clearance velocity of ~5.5 mm/min" (same review) */
+  MUCUS: 5.5,
+  /** the share of one beat taken by the effective stroke, and how far the tip of a cilium is drawn swinging to either side, um. Drawn, not measured: the source says only that the beat has "an effective stroke and a recovery stroke within the same plane" */
+  EFFECTIVE_DRAWN: 0.25, SWING_DRAWN: 2.6,
+  /** the patches that are drawn beating in step with themselves and a little after their neighbour: cells to a patch, and the share of a beat by which each patch follows the one before. Drawn: the source says that the cilia "beat in a coordinated fashion that results in metachronal waves" and gives no wavelength */
+  PATCH_DRAWN: 3, LAG_DRAWN: 1 / 6,
+  /** the beats shown after the first, and the seconds it all plays in */
+  MORE: 6, SHOWN: 24,
+};
+function clearance(): Motion {
+  const yc = -W.TO_CART, mid = (yc - W.CART_DRAWN) / 2, period = 1 / BEAT.HZ, um = (BEAT.MUCUS * 1000) / 60;      // micrometres a second
+  // one beat shown slowly (its two strokes), then several at a steadier pace. `beats(t)`: how many beats have gone by
+  const T = [0.1, 0.3, 0.55], beats = (t: number) => (t < T[0] ? 0 : t < T[1] ? ((t - T[0]) / (T[1] - T[0])) * BEAT.EFFECTIVE_DRAWN : t < T[2] ? BEAT.EFFECTIVE_DRAWN + ((t - T[1]) / (T[2] - T[1])) * (1 - BEAT.EFFECTIVE_DRAWN) : 1 + ((t - T[2]) / (1 - T[2])) * BEAT.MORE);
+  const sm = (u: number) => u * u * (3 - 2 * u), e = BEAT.EFFECTIVE_DRAWN;
+  /** where the tip is in its swing, -1 (back) to 1 (forward), at a moment of one beat */
+  const stroke = (p: number) => { const f = p - Math.floor(p); return f < e ? -1 + 2 * sm(f / e) : 1 - 2 * sm((f - e) / (1 - e)); };
+  const wide = BEAT.PATCH_DRAWN * W.CELL, x0 = -150 + 0.7, patches: Track[] = Array.from({ length: 12 }, (_, k): Track => ({
+    kind: 'deform', part: 'Cilia', mode: 'shift', within: [[x0 + k * wide, -1, -60], [x0 + (k + 1) * wide, W.CILIA[0] + 2, 60]], origin: [0, 0, 0], axis: [0, 1, 0], length: W.CILIA[0], grow: true, dir: [1, 0, 0],
+    curve: sample((t) => stroke(beats(t) - k * BEAT.LAG_DRAWN) - stroke(-k * BEAT.LAG_DRAWN), 256), amount: BEAT.SWING_DRAWN }));
+  const total = (1 + BEAT.MORE) * period, travel = um * total;
+  const close: [Vec3, Vec3] = [[-16, -10, 34], [24, 12, 50]], side: Vec3 = [0.12, 0.1, 1], wider: [Vec3, Vec3] = [[-70, -30, -50], [70, 30, 52]];
+  return {
+    kind: 'schematic', seconds: total, shown: BEAT.SHOWN, loop: false, uneven: true, span: `${1 + BEAT.MORE} beats of the cilia`,
+    units: { per: W.U, origin: [0, 1.2 - mid * W.U, 0] },
+    note: `The rate of beating (${BEAT.HZ_RANGE[0]} to ${BEAT.HZ_RANGE[1]} times a second; ${BEAT.HZ} is drawn) and the speed of the mucus (about ${BEAT.MUCUS} mm a minute) are from a published review. How the cilia are shown moving is drawn: each is tilted to and fro as a straight rod, its tip swinging through about ${2 * BEAT.SWING_DRAWN} µm, a quarter of the beat going forward and three quarters coming back, whereas a real cilium stands straight for the effective stroke and bends over close to the surface to swing back. The wave is drawn by letting patches of ${BEAT.PATCH_DRAWN} cells each follow the patch before by a sixth of a beat; its real wavelength was not found. The mucus is moved at its measured speed.`,
+    scale: `The first beat is slowed more than the rest, so that its two strokes can be told apart: one beat lasts about ${Math.round(period * 1000)} ms in life and is shown in ${Math.round((T[2] - T[0]) * BEAT.SHOWN)} s (slowed about ${Math.round(((T[2] - T[0]) * BEAT.SHOWN) / period / 10) * 10} times); the ${BEAT.MORE} beats after it are shown in ${Math.round((1 - T[2]) * BEAT.SHOWN)} s (slowed about ${Math.round(((1 - T[2]) * BEAT.SHOWN) / (BEAT.MORE * period))} times). In these ${1 + BEAT.MORE} beats the mucus travels about ${Math.round(travel)} µm.`,
+    phases: [
+      { at: 0, name: 'Mucus traps what is breathed in', frame: wider,
+        text: 'Goblet cells and the glands under the lining secrete mucus, a sticky gel that floats on the tips of the cilia over a thin watery layer. Dust, pollen and microbes that land on it stick. Each ciliated cell carries a few hundred cilia, each built on the 9 + 2 arrangement of microtubules and bent by dynein arms using ATP.' },
+      { at: T[0], name: 'Effective stroke', frame: close, from: side,
+        text: 'The cilium swings forward stiff and upright, fast, so that its tip reaches up into the mucus and pushes it along. All the cilia of the airway strike the same way: towards the throat.' },
+      { at: T[1], name: 'Recovery stroke', frame: close, from: side,
+        text: 'It comes back more slowly, and in life bent over, low in the watery layer beneath the mucus, so that it does not drag the mucus back with it. (Here it is drawn tilting back as a straight rod.) The watery layer must be deep enough for this: in cystic fibrosis it is lost, the mucus sits on the cilia and they cannot clear it.' },
+      { at: T[2], name: 'Metachronal wave', frame: wider,
+        text: `The cilia beat ${BEAT.HZ_RANGE[0]} to ${BEAT.HZ_RANGE[1]} times a second, and not all at once: each row strikes a little after the row before it, so waves run over the surface like wind over a field of grain. Some cilia are always in their effective stroke, and the mucus is carried smoothly.` },
+      { at: 0.78, name: 'The mucociliary escalator',
+        text: `The sheet of mucus travels at about ${BEAT.MUCUS} mm a minute up the bronchi and the trachea to the pharynx, where it is swallowed, and the acid of the stomach kills what it carries. Tobacco smoke slows and destroys the cilia: the mucus then has to be coughed up.` },
+    ],
+    tracks: [...patches,
+      { kind: 'keys', part: 'Mucus', keys: Array.from({ length: 33 }, (_, k) => ({ at: k / 32, pos: [um * beats(k / 32) * period, 0, 0] as Vec3, ease: 'linear' as const })) },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'airway', title: 'Airway wall: cilia and mucus', view: [0.3, 0.3, 1], study: ['respiratory'], organ: ['Lungs and airway'], build: airway,
+  key: 'airway', title: 'Airway wall: cilia and mucus', view: [0.3, 0.3, 1], study: ['respiratory'], organ: ['Lungs and airway'], build: airway, motion: clearance(),
   names: ["Cilia", "Ciliated cells", "Goblet cells", "Basal cells", "Mucus", "Capillaries", "Smooth muscle", "Mucous gland", "Cartilage", "Chondrocytes"],
   of: (o) => /^trachea|bronch/i.test(o.name),
   blurb: 'A block of the wall of a bronchus: the ciliated lining with its goblet cells and mucus, and the muscle, gland and cartilage beneath.',
