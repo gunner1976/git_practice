@@ -36,6 +36,8 @@ anatomy/
     src/motionspec.ts  what a scene says about what moves in it: the types, the helpers and the rules (see Motion)
     src/player.ts      the motion engine and the player in the sheet
     src/quiz.ts        the quiz: name it, match a function, find it and tap it; for a scene that moves, its phases
+    src/zoom.ts        the zoom ladder: where each structure goes under the microscope, and which scene is finer than which
+    src/zoomscales.ts  the enlargement of every scene (written by scripts/zoom-scales.mjs)
     src/sex.ts         male or female: the grid that carries the body to the female frame
     public/assets/     pipeline output (CC-BY-SA 4.0): manifest.json, tiles/, <system>.glb
 ```
@@ -141,10 +143,39 @@ page does both.
   three leaflets) and then its other parts, the large ones first; in a microscopic scene, every part. At most
   twelve at a time on a phone and twenty on a wide screen: moving in names the smaller parts. A label points at a
   point of its structure that is in sight (a ray is cast to several points on it and the first one seen is used);
-  when none is, the structure lies behind what is drawn, and its label and line are dashed, so a label never
-  appears to name the thing in front. Moved in close, where a structure's own points are off screen, the piece
-  of it that is in view is found by looking through the screen on a grid, and that piece is named. A tap on a
-  label selects the structure. No labels during a quiz.
+  when none is, the structure lies behind what is drawn and it is not named until it comes into sight, so a label
+  never appears to name the thing in front (with the body cut open, all are named). A see-through layer (the glass
+  skin, a ghosted system) does not hide what is inside it. Moved in close, where a structure's own points are off
+  screen, the piece of it that is in view is found by looking through the screen on a grid, and that piece is named.
+  **Placement** (`updateLabels` in `main.ts`): each label is set beside its own point, on the side away from the middle
+  of the picture so that the lines run outwards, as close as it can be without covering another label, another
+  label's point, the bar, the zoom ladder, the view controls or the card (it stays inside the free part of the screen);
+  failing that at the edge of the picture; failing that it is left out, the selected structure first, then in the
+  order above, so a smaller part gives way to a larger one. A place that would make its line cross another costs
+  more. The place a label had is preferred, so labels do not jump about as the view turns. A tap on a label selects
+  the structure. No labels during a quiz.
+- **The zoom ladder.** A double tap (a double click on a desk) on any part goes one rung down, and the rungs are
+  listed at the top of the screen, each a step back (Body › Heart › Left ventricle › Heart muscle cells › Membrane
+  potential of a ventricular cell › Making ATP …). On the body, the first rung is the organ the part belongs to (the
+  smallest organ of the Browse list that holds it and spans less than 0.65 m, else the nearest organ-sized group of the
+  atlas), shown alone, framed, with its parts labelled and the part tapped on the card. A double tap on one of its parts
+  shows that part alone. From there, and from any scene, **Go deeper** (or a double tap again) goes down to the scale of
+  tissue, cells, organelles and molecules: the microscopic scenes, chained coarse to fine by two tables in
+  `web/src/zoom.ts`. `ENTRY` says which scene each structure of the body goes to first, by what it is made of (heart
+  muscle → a real block of heart muscle cells; a renal pyramid → a real block of kidney cortex; a skeletal muscle → one
+  muscle fibre). `DEEPER` says, for each of the 92 scenes, which finer scenes show a part of it: a double tap on the
+  mitochondrion of a heart muscle cell goes to the electron transport chain, on a myofibril to the sarcomere, on the
+  nucleus to DNA. Go deeper lists them all, with the views "at about this scale" beside (the drawing beside the real
+  data, the next step of development). Every rung has a true scale bar, worked out from the view: on the body and its
+  organs from the atlas, which is life size; in a scene from its own enlargement (the constant `U` at the top of its
+  file, gathered by `web/scripts/zoom-scales.mjs` into `web/src/zoomscales.ts`), with the scene's own words for it
+  ("drawn 4000 times life size"). Two scenes are enlarged from a model, not from life (the lymph node, whose model
+  the atlas made human-sized from a mouse node; the fetal heart, from an averaged MRI atlas), and say so. Going from
+  the body to a scene, or between scenes, the view moves on in as it darkens and arrives moving the same way; back out,
+  the other way. Back, the card's ×, a rung of the list or a double tap on empty space go back up; the body comes back
+  exactly as it was. Two fingers on the screen (a pinch) never count as a tap, and the page does not zoom itself on a
+  double tap. `node scripts/check-zoom.mjs` checks both tables: every scene named exists, every part pattern names a
+  part of its scene, every scene has a scale and can be reached from the body.
 - **Under the microscope.** Ninety-two scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of three kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
