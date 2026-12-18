@@ -88,5 +88,30 @@ for (const s of MICRO) {
   if (ms > 400) console.log(`  note: scene ${s.key} takes ${ms.toFixed(0)} ms to build`);
 }
 console.log(`${MICRO.length} microscopic scenes, ${parts} parts, ${Math.round(tris).toLocaleString()} triangles, ${moving} with motion`);
+// the motions of the body (src/bodymotion/): each is built here from the manifest's boxes (the corners of a structure's
+// box stand in for its vertices), and every state's motion is checked by the same rules as a scene's, its tracks
+// resolved as references. The states that quiz topics ask about must exist.
+const { BODY_MOTIONS } = await import('../src/bodymotion/index.ts');
+let bodyStates = 0;
+const builtStates = new Map();
+for (const bm of BODY_MOTIONS) {
+  for (const k of bm.study) if (!study.STUDY.some((x) => x.key === k)) { bad++; console.log(`  motion ${bm.key}: no study view ${k}`); }
+  for (const o of bm.organs) if (!study.ORGANS.some((x) => x.label === o)) { bad++; console.log(`  motion ${bm.key}: no organ ${o}`); }
+  check(`motion ${bm.key} needs`, bm.needs);
+  const ctx = { sex: 'm', points(ref) { const out = []; for (const o of resolve(ref)) for (let c = 0; c < 8; c++) { const p = [c & 1 ? o.bbox.max[0] : o.bbox.min[0], c & 2 ? o.bbox.max[1] : o.bbox.min[1], c & 4 ? o.bbox.max[2] : o.bbox.min[2]]; out.push(p[0], p[2], -p[1]); } return Float32Array.from(out); } };   // (the manifest's frame has z up)
+  let states = null;
+  try { states = bm.build(ctx); } catch (e) { bad++; console.log(`  motion ${bm.key}: could not be built: ${e.message}`); }
+  if (!states) { bad++; console.log(`  motion ${bm.key}: nothing built`); continue; }
+  builtStates.set(bm.key, states);
+  if (new Set(states.map((x) => x.key)).size !== states.length) { bad++; console.log(`  motion ${bm.key}: two states with one key`); }
+  for (const st of states) { bodyStates++; for (const m of checkMotion(st.motion, [], (ref) => resolve(ref).length > 0)) { bad++; console.log(`  motion ${bm.key}, state ${st.key}: ${m}`); } }
+}
+for (const t of study.TOPICS) {
+  if (!t.motion?.key.startsWith('body:')) continue;
+  const [, k, st] = t.motion.key.split(':'), state = builtStates.get(k)?.find((x) => x.key === st);
+  if (!state) { bad++; console.log(`  topic ${t.key}: no motion of the body ${t.motion.key}`); }
+  else if (state.motion.phases.length < 4) { bad++; console.log(`  topic ${t.key}: ${t.motion.key} has fewer than four phases, no multiple choice`); }
+}
+console.log(`${BODY_MOTIONS.length} motions of the body, ${bodyStates} states`);
 console.log(`${study.STUDY.length} systems, ${study.TOPICS.length} topics, ${items} quiz items, ${refs} references, ${bad} problems`);
 process.exit(bad ? 1 : 0);

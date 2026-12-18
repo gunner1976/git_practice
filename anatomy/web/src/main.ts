@@ -20,6 +20,7 @@ import { Rig, JOINTS } from './motion';
 import { ALIASES, FRONT, GHOST, LAYERS, ORGANS, STUDY, TOPICS, layerLabel, type QuizTopic, type StudySystem, type View } from './study';
 import { Quiz } from './quiz';
 import { MotionEngine, PlayerUi } from './player';
+import { BODY_MOTIONS, type BodyCtx, type BodyMotion, type BodyState } from './bodymotion';
 import type { OrganEntry } from './types';
 
 const ASSETS = './assets/';
@@ -187,24 +188,104 @@ composer.addPass(bloom);
 composer.addPass(output);
 composer.addPass(smaa);
 
-// ---------------------------------------------------------------- motion: what moves in a microscopic scene (player.ts)
+// ---------------------------------------------------------------- motion: what moves in a microscopic scene, or on the body (player.ts, bodymotion/)
 /** set when something has been moved by the motion: the labels are brought after it on the next frame */
 let motionMoved = false;
 const motion: MotionEngine = new MotionEngine({
-  root: () => systems.get('micro')!.group,
+  root: () => (bodyNow ? body : systems.get('micro')!.group),
   show: (m, on) => { m.userData.away = !on; m.visible = on && (m.userData.vis0 ?? true); },
   changed: () => { motionMoved = true; invalidate(2); },
-  look: (meshes, box, from) => { const v = (from ?? motion.scene?.view) as View | undefined; if (box) frame(box.applyMatrix4(systems.get('micro')!.group.matrixWorld), v, 1.15); else if (meshes.length) frameMeshes(meshes, v, 1.25); },
+  look: (meshes, box, from) => { const v = (from ?? motion.scene?.view) as View | undefined; if (box) frame(box.applyMatrix4((bodyNow ? body : systems.get('micro')!.group).matrixWorld), v, 1.15); else if (meshes.length) frameMeshes(meshes, v, 1.25); },
 }, [{ material: (gtao as any).normalMaterial, normals: true }, { material: outline.depthMaterial, normals: false }, { material: outline.prepareMaskMaterial, normals: false }]);
 motion.bind(new PlayerUi($('player')));
 /** a moving scene stopped at one moment for a quiz question about its phases */
 let quizPose: { key: string; t: number } | null = null;
 /** The motion on screen is that of the scene on screen: taken up when a scene that moves is opened, let go when it is left. */
 function syncMotion() {
+  if (syncBodyMotion()) return;
   const s = quizPose ? MICRO.find((x) => x.key === quizPose!.key) : microNow(), want = s?.motion ? s : null;
   if (want !== motion.scene) { if (want) motion.attach(want, meshesOf(byParent.get(microRef(want)) ?? []), !quizPose); else motion.detach(); }
   if (want && quizPose && want === motion.scene) { motion.pause(); motion.follow = true; motion.phase = -1; motion.set(quizPose.t); }   // (and the view goes where that phase looks)
 }
+
+// ---- motions of the body (bodymotion/): carried by a study view or an opened organ, built from the body as it is loaded
+/** the motion of the body that is on screen: which, its states as built, and what it was taken up with (so that it is taken up again when that changes) */
+let bodyNow: { bm: BodyMotion; states: BodyState[]; state: number; sig: string } | null = null;
+/** the state each motion was last left in, and its states as last built (for one body, from one set of structures) */
+const bodyState = new Map<string, number>(), bodyBuilt = new Map<string, { sig: string; states: BodyState[] | null }>(), bodyAsked = new Set<string>();
+/** The body as a motion is built from it: every structure where it stands at rest, in the body's frame. */
+const bodyCtx = (): BodyCtx => {
+  const v = new THREE.Vector3(), rest = (m: OrganMesh) => { m.updateMatrix(); return m.matrix; };
+  const of = (ref: string) => meshesOf(entries(ref)).filter((m) => !otherSex(m.userData.organ, sex));
+  return {
+    sex,
+    points(ref, max) {
+      const l = of(ref), total = l.reduce((a, m) => a + m.geometry.attributes.position.count, 0), step = max ? Math.max(1, Math.floor(total / max)) : 1, out: number[] = [];
+      let k = 0;
+      for (const m of l) { const p = m.geometry.attributes.position, mat = rest(m); for (let i = 0; i < p.count; i++, k++) if (k % step === 0) { v.fromBufferAttribute(p, i).applyMatrix4(mat); out.push(v.x, v.y, v.z); } }
+      return Float32Array.from(out);
+    },
+    surfaces(ref) {
+      return of(ref).map((m) => {
+        const p = m.geometry.attributes.position, mat = rest(m), positions = new Float32Array(p.count * 3);
+        for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(mat); positions[i * 3] = v.x; positions[i * 3 + 1] = v.y; positions[i * 3 + 2] = v.z; }
+        return { positions, index: m.geometry.index ? (m.geometry.index.array as ArrayLike<number>) : Array.from({ length: p.count }, (_, i) => i) };
+      });
+    },
+  };
+};
+/** the states of a motion of the body, built once for the body and the structures that are loaded; null while it cannot be built */
+function bodyStates(bm: BodyMotion): BodyState[] | null {
+  const sig = `${sex}|${bm.needs.map((r) => meshesOf(entries(r)).length).join(',')}`, hit = bodyBuilt.get(bm.key);
+  if (hit && hit.sig === sig) return hit.states;
+  if (motion.scene && bodyNow) { motion.detach(); bodyNow = null; }  // (it is built from the body at rest)
+  let states: BodyState[] | null = null;
+  if (bm.needs.every((r) => meshesOf(entries(r)).length)) { const t0 = performance.now(); try { states = bm.build(bodyCtx()); } catch (e) { console.warn(`motion of the body, ${bm.key}:`, e); } console.info(`${bm.key}: built in ${Math.round(performance.now() - t0)} ms`); }
+  bodyBuilt.set(bm.key, { sig, states });
+  return states;
+}
+/** which motion of the body belongs on screen now, if any: that of a quiz question, of the opened organ, or of the study view */
+function bodyWanted(): { bm: BodyMotion; state?: string } | null {
+  if (quizPose) { const [kind, key, state] = quizPose.key.split(':'), bm = kind === 'body' ? BODY_MOTIONS.find((b) => b.key === key) : undefined; return bm ? { bm, state } : null; }
+  if (tab !== 'explore') return null;                                  // (the other pages cut, pose and take apart the body as built)
+  if (focus) { const bm = focus.quiz || microNow() ? undefined : BODY_MOTIONS.find((b) => b.organs.includes(focus!.title)); return bm ? { bm } : null; }
+  const bm = study ? BODY_MOTIONS.find((b) => b.study.includes(study!.key)) : undefined;
+  return bm ? { bm } : null;
+}
+/** The player sits at the top of the Explore page; for a quiz question about a motion of the body its graphs go to the quiz page. */
+function placePlayer(inQuiz: boolean) { const el = $('player'), to = inQuiz ? $('quiz') : $('selection'); if (el.nextElementSibling !== to) to.before(el); }
+/** Take up, keep or let go the motion of the body. True if one is (or is about to be) on screen, so that no scene's motion is looked for. */
+function syncBodyMotion(): boolean {
+  const want = bodyWanted();
+  if (!want) { if (bodyNow) { motion.detach(); bodyNow = null; placePlayer(false); } return false; }
+  const { bm } = want;
+  if (!bm.needs.every((r) => meshesOf(entries(r)).length)) {         // what it is built from has not all arrived: fetch it, and come back
+    if (!bodyAsked.has(bm.key)) { bodyAsked.add(bm.key); need(bm.needs).then(() => { bodyAsked.delete(bm.key); syncMotion(); }, () => { bodyAsked.delete(bm.key); }); }
+    if (bodyNow) { motion.detach(); bodyNow = null; }
+    return true;
+  }
+  if (rig?.posed) { rig.reset(); $<HTMLInputElement>('heel').value = '0'; poseChanged(); }   // (a motion of the body starts from the body at rest)
+  const states = bodyStates(bm);
+  if (!states) { if (bodyNow) { motion.detach(); bodyNow = null; } return true; }
+  const shown = states.filter((x) => !x.hidden);
+  const state = want.state ? states.findIndex((x) => x.key === want.state) : states.indexOf(shown[Math.min(shown.length - 1, bodyState.get(bm.key) ?? 0)]);
+  if (state < 0) return true;
+  const all = allMeshes(), sig = `${bm.key}|${states[state].key}|${sex}|${all.length}|${quizPose ? 'quiz' : ''}`;
+  if (!bodyNow || bodyNow.sig !== sig || bodyNow.states !== states) {
+    const again = bodyNow && bodyNow.bm === bm && bodyNow.state === state && !quizPose ? { t: motion.t, playing: motion.playing } : bodyNow && !quizPose ? { t: 0, playing: motion.playing } : {};
+    motion.detach();
+    bodyNow = { bm, states, state, sig };
+    placePlayer(!!quizPose);
+    motion.attach({ key: `body:${bm.key}:${states[state].key}`, motion: states[state].motion, view: FRONT }, all, true, {
+      find: (ref) => meshesOf(entries(ref)), world: true, bare: !!quizPose, ...again,
+      states: quizPose ? undefined : { names: shown.map((x) => x.name), now: shown.indexOf(states[state]), pick: (i) => setBodyState(i) },
+    });
+  }
+  if (quizPose) { motion.pause(); motion.set(quizPose.t); }
+  return true;
+}
+/** choose one of the states of the motion of the body that is on screen */
+function setBodyState(i: number) { if (!bodyNow) return; bodyState.set(bodyNow.bm.key, i); syncMotion(); if (labelsOn) labelsDirty = true; }
 
 
 /** How much of the picture the controls cover on each side, in CSS pixels: the body is centred in what is left. */
@@ -453,6 +534,7 @@ const quiz = new Quiz($('quiz'), {
   sex: () => sex,
   extra: () => microTopics,
   pose: (key, t = 0) => { quizPose = key ? { key, t } : null; syncMotion(); },
+  motion: (key) => { const [kind, k, st] = key.split(':'), bm = kind === 'body' ? BODY_MOTIONS.find((b) => b.key === k) : undefined, m = bm ? bodyStates(bm)?.find((x) => x.key === st)?.motion : undefined; return m ? { loop: m.loop, phases: m.phases } : null; },
   open: () => { if (tab === 'quiz') setSheet('open'); },
 });
 let tapAnswer: ((m: OrganMesh | null) => void) | null = null;
@@ -464,6 +546,7 @@ function setTab(next: Tab, state?: SheetState) {
   tab = next;
   for (const b of document.querySelectorAll<HTMLButtonElement>('#tabs button')) b.classList.toggle('on', b.dataset.tab === tab);
   for (const p of document.querySelectorAll<HTMLElement>('.pane')) p.hidden = p.dataset.tab !== tab;
+  syncMotion();                                           // (a motion of the body is let go on the pages that cut, pose and take apart, and taken up again on this one)
   setSheet(state ?? (tab === 'explore' ? 'peek' : 'open'));
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>('#tabs button')) b.onclick = () => { const t = b.dataset.tab as Tab; if (t === tab) setSheet(sheetState === 'open' ? 'peek' : 'open'); else setTab(t); };
@@ -673,6 +756,7 @@ async function setSex(next: Sex) {
     if (tab === 'move' || tab === 'quiz') setTab('explore');
     if (focus) { focus = null; }
     select(null);
+    if (bodyNow) { motion.detach(); bodyNow = null; }       // (a motion of the body moves bones by their own places: put back before the body is reshaped)
     const old = systems.get('integumentary');
     if (old) { uninstall(old); otherSkin.set(sex, old); }
     sex = next;
@@ -1296,7 +1380,7 @@ async function boot() {
   renderOrgans();
   $('micro').innerHTML = MICRO.map((m) => `<button data-key="${m.key}">${esc(m.title)}<small>${esc(STUDY.find((st) => st.key === m.study?.[0])?.label.replace(/ system$/, '').toLowerCase() ?? 'every cell')}</small></button>`).join('');
   for (const b of $('micro').querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => openMicro(b.dataset.key!);
-  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>White matter · in-house model' : ''}${manifest.female?.parts ? '<br>Female pelvis, pelvic organs and breast · Visible Human Female, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body<br>Skin · MakeHuman · CC0' : ''}${manifest.files?.some((f) => f.startsWith('heart')) ? '<br>Heart (chambers, septum, valves, papillary muscles) · Visible Human Male, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body. Its chordae tendineae and conducting system are modelled on it to published sizes' : ''}${manifest.files?.some((f) => f.startsWith('kidney')) ? '<br>Kidneys (capsule, cortex, columns, pyramids, papillae, calyces, renal pelvis) · Visible Human Male, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · placed in this body at nine tenths of their scanned size' : ''}${manifest.files?.some((f) => f.startsWith('eye')) ? '<br>Eyes (sclera, cornea, choroid, retina, macula, fovea, optic disc, lens, iris, ciliary body, muscle and processes, zonular fibres, aqueous and vitreous) · Visible Human Male, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · the left eye, mirrored for the right, placed in this body at its scanned size' : ''}<br>Under the microscope · most scenes are in-house models built to published sizes, not taken from a scan (every size and its status in MEASUREMENTS.md). Those on real data say so in their notes:${Object.keys(manifest.scans ?? {}).length ? '<br>Molecules, filaments and pathway scenes · Protein Data Bank and its Chemical Component Dictionary (wwPDB) · CC0<br>A real cell · OpenOrganelle jrc_hela-2, HHMI Janelia COSEM/CellMap (Xu et al. 2021; Heinrich et al. 2021) · CC-BY 4.0 · surfaces made from its label volumes, thinned<br>Cerebral cortex · H01 human cortex data set, Shapson-Coe et al. 2024, Science (Lichtman lab, Harvard; Connectomics at Google) · CC-BY 4.0 · meshes derived and thinned, neurons drawn thicker<br>Placental villi · BioImage Archive S-BIAD4303 (Darrow, Kersley, Pennington and Adebo, Rosalind Franklin Institute) · CC0<br>Fetus, trunk organs, brain and head · KCL normal fetal development models for low field MRI (Uus et al., ISMRM 2024) and KCL craniofacial fetal MRI atlas (Matthew et al. 2024, BMC Med Imaging 24:52), gin.g-node.org/kcl_cdb · CC0 · surfaces made from the atlases, trunk outline ours<br>Fetal heart · KCL fetal heart MRI atlas (Uus et al. 2022; gin.g-node.org/kcl_cdb/fetal_heart_mri_atlases) · CC0<br>Lung block · Human Organ Atlas, Tafforeau et al. 2021, doi:10.15151/ESRF-DC-572194514 (ESRF; Walsh et al. 2021, Nature Methods) · CC-BY 4.0 · surfaces made from the scan, thinned<br>Osteocyte network · Kollmannsberger et al. 2017, New J Phys, data doi:10.5281/zenodo.291852 · CC-BY 4.0 · meshes made from one confocal stack (sheep)<br>Spleen vessels · Steiniger, Pfeffer, Gaffling and Lobachev 2022, Sci Rep 12:16487 (data doi:10.5281/zenodo.6599487) and Steiniger, Pfeffer, Guthe and Lobachev 2021, Histochem Cell Biol 155:341 (data doi:10.5281/zenodo.4059595) · CC-BY 4.0 · split by colour, cropped, cut and thinned<br>A real cell dividing · Walther et al. 2018, J Cell Biol 217:2309 (Image Data Resource idr0052, doi:10.17867/10000123) · CC-BY 4.0 · surfaces made from the study\'s masks of one cell, smoothed, cut open, thinned<br>Touch receptors · Handler et al. 2023, Neuron 111:3211 (OpenOrganelle jrc_mus-meissner-corpuscle-2, jrc_mus-guard-hair-follicle, jrc_mus-pacinian-corpuscle; HHMI Janelia and Harvard) · CC-BY 4.0 · the authors\' meshes of mouse nerve endings, thinned, one cut open<br>Whole cochlea · CochleaNet, Roos et al. 2025 (BioImage Archive S-BIAD4285, doi:10.6019/S-BIAD4285; Pape and Moser labs, Göttingen) · CC-BY 4.0 · surfaces and markers made from its automatic labels of one mouse cochlea<br>Liver cells · OpenOrganelle jrc_mus-liver, HHMI Janelia FIB-SEM Technology and CellMap (Bennett, Li, Pang and Xu 2021, doi:10.25378/janelia.16913047) · CC-BY 4.0 · surfaces made from its label volumes of mouse liver, cells divided by our own rule, cut open, thinned<br>Glomerulus · OpenOrganelle jrc_mus-kidney-glomerulus-2, HHMI Janelia CellMap (2024, doi:10.25378/janelia.24164004) · CC-BY 4.0 · surfaces made by one threshold of the electron-microscope volume of a mouse glomerulus, cut and thinned<br>White cells · OpenOrganelle jrc_jurkat-1, jrc_macrophage-2 and jrc_ctl-id8-2, HHMI Janelia COSEM/CellMap (Xu et al. 2021; Heinrich et al. 2021; Ritter et al. 2022) · CC-BY 4.0 · surfaces made from the label volumes of three cultured cells, cut open, thinned<br>Bone marrow vessels · Steiniger, Stachniss, Wilhelmi, Seiler, Lampp, Neff, Guthe and Lobachev 2016, PLoS ONE 11:e0168173 (data doi:10.5281/zenodo.129037 and 10.5281/zenodo.128996) · CC-BY 4.0 · the authors\' vessel model cropped, split by width and thinned; fat cells and bone outlined by program from their sections<br>Seminiferous tubules · Human Organ Atlas, testis of donor LADAF-2021-17, doi:10.15151/ESRF-DC-2222688418 (ESRF beamline BM18; Walsh et al. 2021, Nature Methods) · CC-BY 4.0 · surfaces made from the scan by its fine grain, tubules followed by program, thinned<br>Human kinome · PREDICTED structures, not measured: AlphaFold Protein Structure Database, model version 6 (Jumper et al. 2021, Nature 596:583; Bertoni et al. 2025, Nucleic Acids Res 54:D358), kinase list and domains from UniProt (pkinfam) · CC-BY 4.0 · kinase domains cut out, turned to one view, coarse surfaces; measured protein kinase A from PDB 1ATP (CC0)<br>Colon wall · Human Organ Atlas, colon of donor LADAF-2021-17, doi:10.15151/ESRF-DC-2222689464 (ESRF beamline BM05; Walsh et al. 2021, Nature Methods) · CC-BY 4.0 · surfaces made from the scan by grey level and texture, thinned<br>Heart muscle cells · Greiner, Frangiamore, Sonak, Madl, Seidel, Kohl and Rog-Zielinska 2026, J Physiol 604:5561 (data doi:10.5281/zenodo.16362349) · CC-BY-SA 4.0 · surfaces made from the authors\' proofread labels of human ventricular muscle, thinned<br>Pancreas with islets · Hessel et al. 2026, Scientific Data, doi:10.1038/s41597-026-08613-1 (BioImage Archive S-BIAD2917) · CC-BY 4.0 · surfaces made from the scan by our own grey-level rules, checked against the authors\' outlines, thinned<br>Real neurons · NeuroMorpho.Org (RRID:SCR_002145; Tecuatl, Ljungquist and Ascoli 2024), cells of Molnár et al. 2016, Masoli et al. 2024, Rotterman et al. 2014, Kántor et al. 2018, Fukunaga et al. 2012; retinal cells of Patterson et al. 2019, Kántor et al. 2016 and 2018 · CC-BY 4.0 · branches drawn thicker<br>Embryos of weeks 4 to 8 · Carnegie Collection of Embryology, Archives of the Human Developmental Anatomy Center, National Museum of Health and Medicine, Silver Spring, MD; models by K. Browne on NIH 3D (3DPX-016950 to 016955) · CC-BY 4.0 · thinned, set to recorded size<br>Mouse embryos · eMouseAtlas (EMA10, EMA24, EMA27; Graham et al. 2017, University of Edinburgh) · CC-BY 4.0 · surfaces made from its painted volumes<br>Lymph node · HuBMAP Human Reference Atlas 3D Reference Object Library (Yao, Browne and Schlehlein 2024) · CC-BY 4.0 · thinned' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
+  $('about').innerHTML = `Models: ${manifest.attribution.map((a) => a.replace(/ - /g, ' · ')).join('<br>')}${manifest.inhouse ? '<br>Inner ear · adapted from Wimmer et al. 2019, Human Bony Labyrinth (Zenodo, doi:10.5281/zenodo.3355272) · CC-BY 4.0<br>White matter · in-house model' : ''}${manifest.female?.parts ? '<br>Female pelvis, pelvic organs and breast · Visible Human Female, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body<br>Skin · MakeHuman · CC0' : ''}${manifest.files?.some((f) => f.startsWith('heart')) ? '<br>Heart (chambers, septum, valves, papillary muscles) · Visible Human Male, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · fitted to this body. Its chordae tendineae and conducting system are modelled on it to published sizes' : ''}${manifest.files?.some((f) => f.startsWith('kidney')) ? '<br>Kidneys (capsule, cortex, columns, pyramids, papillae, calyces, renal pelvis) · Visible Human Male, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · placed in this body at nine tenths of their scanned size' : ''}${manifest.files?.some((f) => f.startsWith('eye')) ? '<br>Eyes (sclera, cornea, choroid, retina, macula, fovea, optic disc, lens, iris, ciliary body, muscle and processes, zonular fibres, aqueous and vitreous) · Visible Human Male, HuBMAP Human Reference Atlas 3D Reference Object Library · CC-BY 4.0 · the left eye, mirrored for the right, placed in this body at its scanned size' : ''}<br>Under the microscope · most scenes are in-house models built to published sizes, not taken from a scan (every size and its status in MEASUREMENTS.md). Those on real data say so in their notes:${Object.keys(manifest.scans ?? {}).length ? '<br>Molecules, filaments and pathway scenes · Protein Data Bank and its Chemical Component Dictionary (wwPDB) · CC0<br>A real cell · OpenOrganelle jrc_hela-2, HHMI Janelia COSEM/CellMap (Xu et al. 2021; Heinrich et al. 2021) · CC-BY 4.0 · surfaces made from its label volumes, thinned<br>Cerebral cortex · H01 human cortex data set, Shapson-Coe et al. 2024, Science (Lichtman lab, Harvard; Connectomics at Google) · CC-BY 4.0 · meshes derived and thinned, neurons drawn thicker<br>Placental villi · BioImage Archive S-BIAD4303 (Darrow, Kersley, Pennington and Adebo, Rosalind Franklin Institute) · CC0<br>Fetus, trunk organs, brain and head · KCL normal fetal development models for low field MRI (Uus et al., ISMRM 2024) and KCL craniofacial fetal MRI atlas (Matthew et al. 2024, BMC Med Imaging 24:52), gin.g-node.org/kcl_cdb · CC0 · surfaces made from the atlases, trunk outline ours<br>Fetal heart · KCL fetal heart MRI atlas (Uus et al. 2022; gin.g-node.org/kcl_cdb/fetal_heart_mri_atlases) · CC0<br>Lung block · Human Organ Atlas, Tafforeau et al. 2021, doi:10.15151/ESRF-DC-572194514 (ESRF; Walsh et al. 2021, Nature Methods) · CC-BY 4.0 · surfaces made from the scan, thinned<br>Osteocyte network · Kollmannsberger et al. 2017, New J Phys, data doi:10.5281/zenodo.291852 · CC-BY 4.0 · meshes made from one confocal stack (sheep)<br>Spleen vessels · Steiniger, Pfeffer, Gaffling and Lobachev 2022, Sci Rep 12:16487 (data doi:10.5281/zenodo.6599487) and Steiniger, Pfeffer, Guthe and Lobachev 2021, Histochem Cell Biol 155:341 (data doi:10.5281/zenodo.4059595) · CC-BY 4.0 · split by colour, cropped, cut and thinned<br>A real cell dividing · Walther et al. 2018, J Cell Biol 217:2309 (Image Data Resource idr0052, doi:10.17867/10000123) · CC-BY 4.0 · surfaces made from the study\'s masks of one cell, smoothed, cut open, thinned<br>Touch receptors · Handler et al. 2023, Neuron 111:3211 (OpenOrganelle jrc_mus-meissner-corpuscle-2, jrc_mus-guard-hair-follicle, jrc_mus-pacinian-corpuscle; HHMI Janelia and Harvard) · CC-BY 4.0 · the authors\' meshes of mouse nerve endings, thinned, one cut open<br>Whole cochlea · CochleaNet, Roos et al. 2025 (BioImage Archive S-BIAD4285, doi:10.6019/S-BIAD4285; Pape and Moser labs, Göttingen) · CC-BY 4.0 · surfaces and markers made from its automatic labels of one mouse cochlea<br>Liver cells · OpenOrganelle jrc_mus-liver, HHMI Janelia FIB-SEM Technology and CellMap (Bennett, Li, Pang and Xu 2021, doi:10.25378/janelia.16913047) · CC-BY 4.0 · surfaces made from its label volumes of mouse liver, cells divided by our own rule, cut open, thinned<br>Glomerulus · OpenOrganelle jrc_mus-kidney-glomerulus-2, HHMI Janelia CellMap (2024, doi:10.25378/janelia.24164004) · CC-BY 4.0 · surfaces made by one threshold of the electron-microscope volume of a mouse glomerulus, cut and thinned<br>White cells · OpenOrganelle jrc_jurkat-1, jrc_macrophage-2 and jrc_ctl-id8-2, HHMI Janelia COSEM/CellMap (Xu et al. 2021; Heinrich et al. 2021; Ritter et al. 2022) · CC-BY 4.0 · surfaces made from the label volumes of three cultured cells, cut open, thinned<br>Bone marrow vessels · Steiniger, Stachniss, Wilhelmi, Seiler, Lampp, Neff, Guthe and Lobachev 2016, PLoS ONE 11:e0168173 (data doi:10.5281/zenodo.129037 and 10.5281/zenodo.128996) · CC-BY 4.0 · the authors\' vessel model cropped, split by width and thinned; fat cells and bone outlined by program from their sections<br>Seminiferous tubules · Human Organ Atlas, testis of donor LADAF-2021-17, doi:10.15151/ESRF-DC-2222688418 (ESRF beamline BM18; Walsh et al. 2021, Nature Methods) · CC-BY 4.0 · surfaces made from the scan by its fine grain, tubules followed by program, thinned<br>Human kinome · PREDICTED structures, not measured: AlphaFold Protein Structure Database, model version 6 (Jumper et al. 2021, Nature 596:583; Bertoni et al. 2025, Nucleic Acids Res 54:D358), kinase list and domains from UniProt (pkinfam) · CC-BY 4.0 · kinase domains cut out, turned to one view, coarse surfaces; measured protein kinase A from PDB 1ATP (CC0)<br>Colon wall · Human Organ Atlas, colon of donor LADAF-2021-17, doi:10.15151/ESRF-DC-2222689464 (ESRF beamline BM05; Walsh et al. 2021, Nature Methods) · CC-BY 4.0 · surfaces made from the scan by grey level and texture, thinned<br>Heart muscle cells · Greiner, Frangiamore, Sonak, Madl, Seidel, Kohl and Rog-Zielinska 2026, J Physiol 604:5561 (data doi:10.5281/zenodo.16362349) · CC-BY-SA 4.0 · surfaces made from the authors\' proofread labels of human ventricular muscle, thinned<br>Pancreas with islets · Hessel et al. 2026, Scientific Data, doi:10.1038/s41597-026-08613-1 (BioImage Archive S-BIAD2917) · CC-BY 4.0 · surfaces made from the scan by our own grey-level rules, checked against the authors\' outlines, thinned<br>Kidney cortex · Human Organ Atlas, left kidney of donor LADAF-2020-27, doi:10.15151/ESRF-DC-572174012 (ESRF beamline BM05; Walsh et al. 2021, Nature Methods) · CC-BY 4.0 · surfaces made from the scan by grey level and shape, thinned<br>Real neurons · NeuroMorpho.Org (RRID:SCR_002145; Tecuatl, Ljungquist and Ascoli 2024), cells of Molnár et al. 2016, Masoli et al. 2024, Rotterman et al. 2014, Kántor et al. 2018, Fukunaga et al. 2012; retinal cells of Patterson et al. 2019, Kántor et al. 2016 and 2018 · CC-BY 4.0 · branches drawn thicker<br>Embryos of weeks 4 to 8 · Carnegie Collection of Embryology, Archives of the Human Developmental Anatomy Center, National Museum of Health and Medicine, Silver Spring, MD; models by K. Browne on NIH 3D (3DPX-016950 to 016955) · CC-BY 4.0 · thinned, set to recorded size<br>Mouse embryos · eMouseAtlas (EMA10, EMA24, EMA27; Graham et al. 2017, University of Edinburgh) · CC-BY 4.0 · surfaces made from its painted volumes<br>Lymph node · HuBMAP Human Reference Atlas 3D Reference Object Library (Yao, Browne and Schlehlein 2024) · CC-BY 4.0 · thinned' : ''}<br>Derived assets ${manifest.license}. Code MIT.`;
   renderRemoved(); renderSelection(); layout();
   const s = studyFromHash();
   if (s) await applyStudy(s, 0);
@@ -1398,4 +1482,6 @@ renderer.setAnimationLoop((t: number) => {
   // the study tool
   setSex, get sex() { return sex; }, need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, openMicro, setLabels, get labels() { return labs; }, get idle() { return !loading.size && !flight; },
   // motion: drive the player from a test or the console
-  motion: { set: (t: number) => motion.set(t), play: () => motion.play(), pause: () => motion.pause(), step: (i: number) => motion.step(i), state: () => motion.state(), engine: motion } };
+  motion: { set: (t: number) => motion.set(t), play: () => motion.play(), pause: () => motion.pause(), step: (i: number) => motion.step(i), state: () => motion.state(), engine: motion,
+    // a motion of the body: its states by name, and choosing one
+    states: () => (bodyNow ? bodyNow.states.filter((x) => !x.hidden).map((x) => x.name) : []), setState: (i: number) => setBodyState(i), body: () => bodyNow } };

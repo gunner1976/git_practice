@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (706 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (725 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (4 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (184)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (186)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -224,7 +224,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the wound part as it is in the structure, between atom centres: across and thick | `DISC_HERE: [11.0, 5.1]` | 11.0 nm (10.4 to 11.5, by the direction it is measured in) and 5.1 nm (our measurement of the coordinates of PDB 7K5X) | measured |
 | share of G-C pairs in the piece shown, a laboratory sequence that holds a nucleosome firmly | `GC_HERE: 0.59` | 59% (PDB 7K5X, chain I) | measured |
 
-## Protein structure: haemoglobin
+## Oxygen dissociation curve (Hill equation)
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
@@ -508,7 +508,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | mitral cell body | `MITRAL: 26` | mitral cells have large cell bodies (over 20 um) (Nagayama, Homma and Imamura 2014, Front Neural Circuits (PMC4153298); https://pmc.ncbi.nlm.nih.gov/articles/PMC4153298/) | measured |
 | how many times too thick the axons and cilia are drawn | `FIBRE_DRAWN: 3` |  | choice |
 
-## Skeletal muscle fibre
+## Tension of one twitch (shape drawn)
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
@@ -522,7 +522,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | mitochondrion | `MITO: [1.0, 0.5]` | intermyofibrillar mitochondria cross-sectional size 0.27 +/- 0.20 um2; mainly in the I band on each side of the Z line (J Appl Physiol 2013, Mitochondrial morphology, topology and membrane interactions in skeletal muscle (PMC3544498); https://pmc.ncbi.nlm.nih.gov/articles/PMC3544498/). Animal: mouse soleus. Paired position beside the Z line is confirmed by human and mouse EM figure legends (snippets) | measured |
 | capillary | `CAP: 6` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, 20.1 Structure and Function of Blood Vessels; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
-## Sarcomere
+## Lengths in the sarcomere
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
@@ -547,7 +547,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | how well the actins under the bound heads fit the actins of the thin filament they are set on | `FIT: 0.12` | 0.12 nm root-mean-square over the alpha carbons of five actins (our fit of PDB 7JH7 on PDB 6KN8) | measured |
 | from the axis of a thick filament to the axis of a thin filament beside it | `APART: 24.2` | thick filaments stand about 42 nm apart in a hexagonal array with a thin filament at the centre of each triangle, which is 42 / 1.73 = 24 nm from each | reference |
 
-## Cardiac muscle
+## Membrane potential of a ventricular cell
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
@@ -564,7 +564,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | capillary, outer diameter | `CAP: 6` | blood capillary diameter 6.2 +/- 1.9 (newborn), 6.2 +/- 1.6 (children), 6.5 +/- 1.5 um (adults), human atrial myocardium (Popescu et al. 2015, J Cell Mol Med (PMC4288347), Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC4288347/). The usual-value remark about one capillary per myocyte was not checked | measured |
 | gap junction plaque and desmosome, across | `GAP: 0.6, DESMO: 0.36` | gap junction length by TEM 0.51 +/- 0.034 um (IQR 0.26-0.63) in interplicate region, 0.21 +/- 0.022 um in plicate region; desmosomes typically 0.2-0.5 um in diameter (Moise et al. 2021, J Gen Physiol (PMC8287520), Table 1; Yeruva and Waschke 2023, J Anat (PMC9773171); https://pmc.ncbi.nlm.nih.gov/articles/PMC8287520/) | measured |
 
-## Heart muscle cells: a real block
+## Membrane potential of a ventricular cell
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
@@ -682,7 +682,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the most any thinned surface was pushed out along its normals so that it encloses its labelled volume again (um) | `PUSHED: 0.08` | 0.083, the macrophage's ER; small organelles at most 0.06, mitochondria at most 0.04 (our measurement, pipeline/scans/whitecells/measurements.json) | measured |
 | the lysosomes drawn in the macrophage: shortest axis over longest (of the spread of each one's voxels), at the median; the same for its endosomes and droplets | `LYSO_SHAPE: [0.16, 0.6, 0.64] as number[]` | 0.16; 0.60 and 0.64 (our measurement of jrc_macrophage-2) | measured |
 
-## Artery, capillaries and vein
+## Pressure in a large artery
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
@@ -948,7 +948,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the round spaces: how many pieces; diameter of the ball of equal volume (um): median, quartiles, smallest and largest | `FAT: [22, 60, 47, 76, 39, 112] as number[]` | 22; 60, 47 and 76; 39 and 112 (our measurement of the same data set) | measured |
 | the clefts: mean width as twice their volume over their surface, and their widest place (um) | `CLEFT: [15, 59] as number[]` | 15 and 59 (our measurement of the same data set) | measured |
 | where the cut lies: the tissue and the clefts are shown behind this plane (um in front of the middle of the core). A drawing choice, made in pipeline/scans/pancreas/build.py so that the plane passes through both large islets | `CUT: 248` |  | choice |
-| islets of a whole human pancreas: mean diameter (um); mean volume (thousandths of a cubic mm); number counted (millions), and the range of earlier estimates (millions) | `WHOLE: [109, 0.68, 3.2, 3.6, 14.8] as number[]` | 108.92 um; 0.00068 cubic mm; about 3.2 million; 3.6 to 14.8 million (Ionescu-Tirgoviste et al. 2015, Sci Rep; https://pmc.ncbi.nlm.nih.gov/articles/PMC4586491/) | measured |
+| islets of a whole human pancreas: mean diameter (um); mean volume (thousandths of a cubic mm); number estimated from four cross-sections (millions), and the range of earlier estimates (millions) | `WHOLE: [109, 0.68, 3.2, 3.6, 14.8] as number[]` | 108.92 um; 0.00068 cubic mm; about 3.2 million; 3.6 to 14.8 million (Ionescu-Tirgoviste et al. 2015, Sci Rep; https://pmc.ncbi.nlm.nih.gov/articles/PMC4586491/) | measured |
 | shares of the volume of the human pancreas: islets from and to; connective tissue (mesenchyme, "contains numerous fat cells") from and to; a lobule across (mm) from and to | `GLAND: [1, 4, 15, 25, 1, 10] as number[]` | 1 to 4%; 15 to 25%; 1 to 10 mm (Dolensek, Rupnik and Stozer 2015, Islets 7:e1024405; https://pmc.ncbi.nlm.nih.gov/articles/PMC4589993/) | measured |
 
 ## Pituitary and hypothalamus
@@ -1004,6 +1004,32 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | distal convoluted tubule: length and diameter | `DCT: [5000, 40]` | diameter approximately 30-50 um; length approximately 5 mm (Elsevier Complete Anatomy: Distal Convoluted Tubule (citing Kerr 2007) for diameter; SAJAA refresher course article for length (search snippet); https://www.elsevier.com/resources/anatomy/kidney-lobe/nephron/distal-convoluted-tubule/15791). Length (The DCT is approximately 5 mm long) was seen only in a search snippet of https://www.sajaa.co.za/index.php/sajaa/article/view/2559/2856 ; the page itself did not open to the article | measured |
 | collecting duct: where it starts in the cortex, and at the papilla | `DUCT: [40, 200]` | ducts in the papillary collecting system vary from 40 to 200 um in diameter (Histology lecture slides hosted on Scribd (K2 HISTO), search snippet only: weak source; https://www.scribd.com/presentation/376556616/K2-HISTO). Weak, last-resort source: lecture slides, seen only in a search snippet, not opened | measured |
 | from this corpuscle (of a nephron beside the medulla) down to the medulla, and the depth of the medulla to the papilla | `TO_MEDULLA: 1000, MEDULLA: 16000` | the pyramids of the scanned kidneys in this model (Visible Human Male) are 13-36 mm along their axes, median 23 mm; an ultrasound review gives a parenchyma of 15-20 mm with a cortex of 7-10 mm, which would leave 8-10 mm (Hansen et al. 2015; https://pmc.ncbi.nlm.nih.gov/articles/PMC4808817). The two do not agree; 16 mm lies between | measured |
+
+## Kidney cortex: a real block of renal corpuscles
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 600 times life size | `U: 0.0006` |  | choice |
+| the block shown: its side (um) and volume (cubic mm); the voxel of the data set, the voxel in which corpuscles were outlined and lumens followed, and the voxel of the grid for lumens and artery (um) | `BLOCK: [1682, 4.76, 1.29, 2.58, 5.16] as number[]` | 652 cells of 2.58 um, so 1,682 um; 4.76 cubic mm; 1.29, 2.58 and 5.16 um (our measurement of the Human Organ Atlas data set "Zoom at 1.29um in the left kidney from the body donor LADAF-2020-27"; https://doi.org/10.15151/ESRF-DC-572174012) | measured |
+| the donor's age in years | `AGE: 94` | 94, female, 140 cm, 45 kg; the record lists among other things "Rhythmic and hypertensive heart disease (AF)", two strokes and gout, and no kidney disease and no cause of death, donor LADAF-2020-27 (the record of the same data set; https://human-organ-atlas.esrf.fr) | measured |
+| renal corpuscles whose centre lies in the block: their number; for each cubic mm; the scatter of that figure by chance alone (one standard deviation of a count of 31) | `COUNT: [31, 6.5, 1.2] as number[]` | 31; 6.5; 1.2 (our measurement of the same data set: found by rule, then kept after being looked at in sections) | measured |
+| candidates: found by the votes in or near the block; passed the rule for a corpuscle; of those dropped after being looked at; passed the rule for a small solid body; of those dropped | `SORT: [234, 43, 12, 9, 1] as number[]` | 234; 43; 12; 9; 1 (our measurement of the same data set) | measured |
+| a corpuscle across, as the sphere with the volume inside the fitted capsule surface (um): median, quartiles, smallest and largest, mean; the longest axis of the outline over its shortest (median) | `CAPSULE: [159, 151, 167, 140, 202, 162, 1.13] as number[]` | 159, 151 and 167, 140 and 202, 162; 1.13 (our measurement of the same data set; the rule keeps nothing under 140 um) | measured |
+| a tuft across, as the sphere of its volume (um): median and quartiles; its volume in millions of cubic um: mean, and the 5th and 95th percentile | `TUFT: [141, 133, 148, 1.51, 0.9, 2.2] as number[]` | 141, 133 and 148; 1.51, 0.9 and 2.2 (our measurement of the same data set) | measured |
+| the urinary space: its share of the volume inside the capsule (median, quartiles, largest); its width if it were spread evenly round the tuft, that is the difference of the two radii (um: median, quartiles, 95th percentile); corpuscles in which it takes over 30% of the volume | `SPACE: [0.31, 0.27, 0.37, 0.62, 9.6, 8.1, 11.1, 20, 17] as number[]` | 31%, 27% and 37%, 62%; 9.6, 8.1 and 11.1, 20; 17 of 31 (our measurement of the same data set; everything inside the capsule that is darker than one grey level, on voxels of 2.58 um) | measured |
+| share of the block's volume inside the capsules of the corpuscles; inside their tufts; share that is tubule lumen | `SHARE: [0.015, 0.01, 0.162] as number[]` | 1.5%; 1.0%; 16.2% (our measurement of the same data set) | measured |
+| from the centre of one round body (corpuscle or small solid body) to the nearest other (um): median, quartiles, mean; what the mean would be for as many points thrown at random | `SPACING: [306, 233, 360, 300, 275] as number[]` | 306, 233 and 360, 300; 275 (our measurement of the same data set) | measured |
+| small solid round bodies in the block: their number; for each cubic mm; their share of all round bodies; across (um): median, smallest, largest | `SOLID: [8, 1.7, 0.21, 75, 55, 126] as number[]` | 8; 1.7; 21%; 75, 55 and 126 (our measurement of the same data set; the outline follows an inner edge and is probably too small) | measured |
+| the cortex that would be needed to hold as many nephrons as an average kidney has, at the density of this block (cubic cm): for 860,000; for a million | `NEED: [132, 154] as number[]` | 132; 154 (our measurement of the same data set, divided into the figures of Denic et al. 2017 below) | measured |
+| tubule lumens followed in a cube of 0.83 mm: stretches; their length in all (mm); cross-sections taken; a lumen across as the circle of equal area (um): median and quartiles; its short and long width (um, medians) | `LUMEN: [800, 118, 30832, 29, 22, 35, 24, 38] as number[]` | 800; 118; 30,832; 29, 22 and 35; 24 and 38 (our measurement of the same data set; the stretches are capped at 800) | measured |
+| the three followed lumens, each: the length followed (um), across as the circle of equal area (um, median), the straight distance between its two ends (um) | `A: [1171, 43, 1005] as number[], B: [960, 35, 608] as number[], C: [949, 31, 272] as number[]` | 1,171, 43 and 1,005; 960, 35 and 608; 949, 31 and 272 (our measurement of the same data set) | measured |
+| the artery: its lumen across, from its volume and length and as the widest ball that fits (um); its length inside the block (um); across with its bright outer coat (um) | `ARTERY: [83, 102, 400, 200] as number[]` | 83 and 102; 400; about 200 (our measurement of the same data set; a grey layer between lumen and bright coat is counted in neither) | measured |
+| below this height in the block the tubule lumens are shown (um from its middle), in the back half only. A drawing choice | `FLOOR: -284` |  | choice |
+| the detail really resolved by scans of this kind with voxels of 2.5 um (um) | `RESOLVED: 10` | 10.4 by Fourier shell correlation, in a lung on an earlier beamline (Walsh et al. 2021, Nature Methods 18:1532; https://pmc.ncbi.nlm.nih.gov/articles/PMC8648561/); no figure is published for this scan | measured |
+| textbook figures: a glomerulus across (um); nephrons in one kidney (millions); a kidney's length (cm, from and to) and weight in women (g, from and to) | `BOOK: [200, 1.3, 11, 14, 115, 155] as number[]` | about 200 um in diameter; about 1.3 million nephrons in each kidney; 11-14 cm in length; 115-155 g in females (OpenStax Anatomy and Physiology 2e, section 25.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney) | measured |
+| counted in living kidney donors: nephrons in one kidney, mean and standard deviation; the range found at autopsy; the volume of a glomerulus that is not scarred (cubic mm), mean and standard deviation; the cross-section of a tubule (square um) | `DONORS: [860000, 370000, 210000, 2700000, 0.0027, 0.001, 4669] as number[]` | 860,000 +/- 370,000; 210,000 to 2,700,000; 0.0027 +/- 0.0010; 4,669 +/- 1,490 (Denic et al. 2017, N Engl J Med 376:2349; https://pmc.ncbi.nlm.nih.gov/articles/PMC5664219/) | measured |
+| glomeruli in one kidney by age: working and scarred at 18 to 29 years; working and scarred at 70 to 75 years | `BYAGE: [990661, 16614, 520410, 141714] as number[]` | 990,661 and 16,614; 520,410 and 141,714 (Denic et al. 2017, J Am Soc Nephrol 28:313, abstract; https://doi.org/10.1681/asn.2016020154) | measured |
+| sizes the drawn scene "Nephron" states with its sources (um): a corpuscle across (glomeruli 110 to 276, mean 201); the proximal tubule across (60 is the source's figure; Nephron itself draws and states 55); the afferent and the efferent arteriole; a capillary. Not | `DRAWN: [200, 110, 276, 60, 22, 16, 8] as number[]` | here | measured |
 
 ## Glomerulus: a real piece
 
@@ -1131,7 +1157,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | primordial follicle: oocyte, and whole | `PRIMORDIAL: [28, 40]` | primordial follicle about 40-44 um, oocyte about 29-35 um (NICHD Ovarian Nomenclature Workshop 2021 table; https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021) | measured |
 | primary follicle: oocyte, and whole | `PRIMARY: [38, 86]` | oocyte about 29-40 um, follicle about 41-100 um (NICHD Ovarian Nomenclature Workshop 2021; https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021) | measured |
 
-## Uterus lining through the cycle
+## Functional layer
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
@@ -1249,7 +1275,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | Meissner corpuscle; Pacinian corpuscle | `MEISSNER: [100, 50], PACINIAN: [1000, 600]` | Meissner 80-150 um long and 20-40 um in diameter; finger corpuscles 108 +/- 24 by 64 +/- 9 um, toes 87 by 34 um; Pacinian about 1 mm, reaching up to 3-4 mm in adult hands (StatPearls: Meissner corpuscle (NBK518980, search snippet); Transl Res Anat 2023 finger and toe study (snippet); BioNumbers 112606 citing Zimmerman et al. 2014, Science; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112606). Only the BioNumbers page was opened; NCBI Bookshelf, DOAJ and Radiopaedia were blocked, so the Meissner figures and the 1 mm Pacinian length (Radiopaedia) come from search snippets. Pacinian length 1000 is supported; its width of 600 was not found for humans (macaque hand: 88-1240 um wide, PMC1259863 snippet) | measured |
 | a fat cell | `ADIPOCYTE: 100` | adipocyte diameter from 20 um to several hundred um; mean 75-80 um in lean people, about 120 um in severe obesity (Li, Spalding et al. 2022, The regulation of adipocyte growth in white adipose tissue, Front Cell Dev Biol (PMC9723158); https://pmc.ncbi.nlm.nih.gov/articles/PMC9723158) | measured |
 
-## Touch receptors: real nerve endings
+## A rapidly adapting fibre (diagram)
 
 | Size | In the model | Published | Status |
 |---|---|---|---|

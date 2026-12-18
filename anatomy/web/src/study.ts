@@ -73,8 +73,9 @@ export const STUDY: StudySystem[] = [
   {
     key: 'respiratory', label: 'Respiratory system', aamc: '3B',
     blurb: 'Airway, lungs and the muscles of breathing. Know the path of air, negative-pressure breathing, gas exchange by diffusion at the alveoli, and how breathing controls blood pH.',
-    layers: { respiratory: 1, integumentary: GHOST }, only: { muscular: ['Diaphragm'] }, topics: ['airway'],
-    gap: 'The lungs are shown as lobes. The alveoli and the lining of the airways are microscopic: open them under the microscope, below.',
+    // (the rib cage see-through, and the lungs without the pleura that wraps them in white: so that the lungs themselves are seen filling)
+    layers: { integumentary: GHOST, skeletal: 0.34 }, only: { respiratory: ['Respiratory system.g'], muscular: ['Diaphragm'], skeletal: ['Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g'] }, topics: ['airway', 'breathing', 'breathpatterns'],
+    gap: 'Press play to see it breathe: the motion is computed from published volumes, rib angles and diaphragm excursions, not recorded, and the belly wall is not moved. The lungs are shown as lobes. The alveoli and the lining of the airways are microscopic: open them under the microscope, below.',
   },
   {
     key: 'circulatory', label: 'Circulatory system', aamc: '3B',
@@ -179,8 +180,11 @@ export interface QuizTopic {
   ghost?: string[];
   view: View;
   items: QuizItem[];
-  /** a scene that moves: the phases of its motion, asked as "which phase is this" and "what happens next" (`key`: the scene's) */
-  motion?: { key: string; loop: boolean; phases: { at: number; name: string; text: string }[] };
+  /** a scene that moves: the phases of its motion, asked as "which phase is this" and "what happens next" (`key`: the scene's).
+   *  A motion of the body: `key` is `body:<motion>:<state>` (bodymotion/), and its phases are filled in when the body is loaded.
+   *  `ask`: how many of the ten questions are about it (default three). `unordered`: its phases do not follow from one
+   *  another, so "what happens next" is not asked. `what`: what a phase is called in the question (default "phase") */
+  motion?: { key: string; loop: boolean; phases: { at: number; name: string; text: string }[]; ask?: number; unordered?: boolean; what?: string };
 }
 
 const ATRIA_OFF = ['Left atrium', 'Right atrium', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Arteries of heart.g', 'Left pulmonary artery', 'Right pulmonary artery', 'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Coronary sinus', 'Inferior vena cava (thoracic part)'];
@@ -238,6 +242,34 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Femoral artery', refs: ['Femoral artery'], fact: 'The main artery of the thigh, continuing from the external iliac artery; its pulse can be felt at the groin.' },
       { label: 'Subclavian arteries', refs: ['Left subclavian artery', 'Right subclavian artery'], fact: 'Run under the collarbones to supply the arms.' },
     ],
+  },
+  {
+    // the phases of a quiet breath are asked on the model as it breathes (bodymotion/breathing.ts)
+    key: 'breathing', label: 'Breathing: the chest wall and a quiet breath', view: FRONT,
+    scene: ['Lungs.g', 'Trachea', 'Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g', 'Diaphragm'], ghost: ['integumentary'],
+    items: [
+      { label: 'Diaphragm', refs: ['Diaphragm'], fact: 'The main muscle of inspiration, supplied by the phrenic nerve (C3 to C5). When it contracts its dome flattens and comes down, about 2 cm in a quiet breath, and the chest grows downwards.', view: [0, -0.5, 1] },
+      { label: 'External intercostal muscles', refs: ['External intercostal muscles'], fact: 'The outer layer of muscle between the ribs. It contracts in inspiration and lifts the ribs up and out, so the chest grows wider and deeper.', view: [0.9, 0.05, 0.5] },
+      { label: 'Internal intercostal muscles', refs: ['Internal intercostal muscles'], fact: 'A deeper layer of muscle between the ribs. It pulls the ribs down in a forced expiration; a quiet expiration needs no muscle at all.', hide: ['External intercostal muscles'], view: [0.9, 0.05, 0.5] },
+      { label: 'Ribs', refs: ['Ribs.g'], fact: 'Twelve pairs of curved bones hinged on the spine. In inspiration the upper ones swing forwards and up like a pump handle and the lower ones outwards like a bucket handle.' },
+      { label: 'Sternum', refs: ['Sternum.g'], fact: 'The breastbone. The upper ribs carry it forwards and up in inspiration, which deepens the chest from front to back.' },
+      { label: 'Costal cartilages', refs: ['Costal cartilages.g'], fact: 'Flexible bars that join the ribs to the breastbone. They bend and twist as the ribs turn, and spring back when the muscles relax.' },
+      { label: 'Lungs', refs: ['Lungs.g'], fact: 'Passive in breathing: they have no muscle of their own to move them. They follow the chest wall and the diaphragm because the pressure in the film of fluid around them is below atmospheric (about −4 mmHg).' },
+    ],
+    motion: { key: 'body:breathing:quiet', loop: true, phases: [] },
+  },
+  {
+    // "which pattern is this": the six states of the breathing motion, read from the model and its spirogram
+    key: 'breathpatterns', label: 'Breathing: volumes and patterns', view: FRONT,
+    scene: ['Lungs.g', 'Trachea', 'Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g', 'Diaphragm'], ghost: ['integumentary'],
+    items: [
+      { label: 'Scalene muscles', refs: ['Scalenus anterior muscle', 'Scalenus medius muscle', 'Scalenus posterior muscle'], fact: 'Accessory muscles of inspiration in the neck. In a deep or forced breath they help to lift the top of the chest wall; a quiet breath does not need them.', view: [0.8, 0.2, 0.7] },
+      { label: 'Abdominal oblique muscles', refs: ['External abdominal oblique muscle', 'Internal abdominal oblique muscle'], fact: 'Muscles of the belly wall. In a forced expiration they squeeze the organs of the belly up against the diaphragm and drive air out past the resting level.', view: [0.8, 0, 0.7] },
+      { label: 'Internal intercostal muscles', refs: ['Internal intercostal muscles'], fact: 'Muscles between the ribs that pull the rib cage down and in during a forced expiration, such as the blow of a spirometry test.', view: [0.9, 0.05, 0.5] },
+      { label: 'Diaphragm', refs: ['Diaphragm'], fact: 'A dome of muscle under the lungs. In a deep breath it comes down about 6 to 7 cm from its resting place; where air is trapped in the lungs (an obstructive pattern) it already sits low and flat.', view: [0, -0.5, 1] },
+      { label: 'Lungs', refs: ['Lungs.g'], fact: 'They hold about 6 litres when full (total lung capacity) and about 1.2 litres that can never be breathed out (residual volume). In fibrosis they are stiff and hold less; in COPD they trap air and hold more.' },
+    ],
+    motion: { key: 'body:breathing:tour', loop: false, phases: [], ask: 5, unordered: true, what: 'pattern' },
   },
   {
     key: 'airway', label: 'Lungs and airway', view: FRONT,

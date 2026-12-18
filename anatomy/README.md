@@ -300,7 +300,7 @@ of a sentence or three. `look` (part names) or `frame` (a box, two corners) move
 `from` (a direction) turns it to another side than the scene's own, where the action is hidden from there. Five
 to eight phases suit a phone. Write the text so that it teaches the step, not so that it describes the picture.
 
-There are five kinds of track. Positions and lengths are in the scene's units if `units` is given, otherwise in metres
+There are five kinds of track for a scene (three more, `rigid`, `field` and `readout`, were added for the body and work in a scene too: see "Motion of the body" below). Positions and lengths are in the scene's units if `units` is given, otherwise in metres
 as built. A curve is a plain array of samples, the first at t = 0 and the last at t = 1 (`sample(f, n)` makes one from a
 function, `through(points)` from landmarks, `at(curve, x)` reads one); a curve of a motion that loops should end where
 it began.
@@ -341,7 +341,8 @@ curve in time, each a little later than the one before: at a fraction u along `a
 neuron's nodes of Ranvier). Displacement is worked out at each vertex, so a part that is to swell or bend along its
 length needs vertices along its length (a cylinder of one segment will only stretch); colour is worked out at each pixel
 and needs none. Normals are turned with a bend and with a keyed piece, and left as they are by `radial` and `shift`,
-which reads well up to about a third of the radius. At most twelve deform tracks and keyed pieces in one scene.
+which reads well up to about a third of the radius. At most sixteen deform tracks, keyed pieces and fields in one motion
+(`MAX_SLOTS` in `motionspec.ts`, which says what that costs in shader uniforms).
 
 **flow**: small balls moving along paths (ions, blood cells, vesicles, molecules), one instanced mesh for the track.
 
@@ -372,7 +373,9 @@ the legend: if they are drawn too large, the scene's `note` must say so.
 // a loop instead of a time course: give each series `xs` as well (pressure against volume)
 ```
 
-One trace to a scene. Its samples run evenly over the x axis, which is t.
+Up to three traces to a motion, one small graph each. A trace's samples run evenly over the x axis, which is t. Optional:
+`spans` (stretches of the y axis as labelled brackets beside the plot: the volumes of a spirogram), `times` (moments worth
+a dashed line), `drawn: true` (the line is drawn as t goes, what is to come stays faint) and `height` in pixels.
 
 **How to label.** `recorded` only if the frames themselves are data. `computed` if every shape is real or measured
 and every curve and speed that drives it is cited; put each number in a named constant with a comment in the form
@@ -386,7 +389,7 @@ scale of dots drawn too large. British spelling, plain sentences.
 between them is drawn. Open the source: a number seen only in a search result is marked as such, as in the sizes.
 
 **How to test.** `npm run check:study` builds every scene and checks its motion (it must name parts the scene has, carry
-a kind and a note, and have phases in order from 0 with their text; curves and keys must be numbers; at most twelve
+a kind and a note, and have phases in order from 0 with their text; curves and keys must be numbers; at most sixteen
 shader tracks): it must end with 0 problems. Then look at it: `anatomy.openMicro(key)` in the console, and
 
 ```js
@@ -402,11 +405,133 @@ each phase's text matches what is on screen, and that the scene looks as it did 
 
 **What the engine does not do.** It does not simulate: a motion that depends on what came before (a random walk, a
 collision) has to be written as a function of t. A deformation is one of four simple shapes about one axis; a part
-cannot follow a curved centre line, and normals are not recomputed for `radial` or `shift`. Picking and the labels' lines
-of sight use the part as built, so a tap on a deformed or keyed piece lands where it was. A cut (the Cut tab) does not
-follow a deformation. Flows are balls only. The body-scale model (the heart beating in the chest, breathing, the
-joints) is moved by the rig (`web/src/motion.ts`, see Movement), on the processor; this engine's shader slots would serve those meshes too
-(they carry the same two attributes), but the two are not yet joined.
+cannot follow a curved centre line, and normals are not recomputed for `radial`, `shift` or a `field`. Picking and the
+labels' lines of sight use the part as built, so a tap on a piece that the shader has moved (a deform, a keyed piece, a
+field) lands where it was; a part moved whole (`keys` without `within`, `rigid`) is tapped where it is. A cut (the Cut
+tab) does not follow a deformation. Flows are balls only. The joints of the body are still posed by the rig
+(`web/src/motion.ts`, see Movement), on the processor: a motion of the body starts from the body at rest and puts a pose
+back to rest when it is taken up.
+
+### Motion of the body: breathing
+
+The first motion of the whole body is on the real model: open **Respiratory system** (`#respiratory`) or the organ
+**Lungs and airway** and press play. Ribs, sternum, costal cartilages, diaphragm and lungs breathe, the skin follows (in
+the study view the rib cage is drawn see-through and the pleura left out, so that the lungs themselves are seen
+filling; see-through ribs are not tapped or labelled there, but they are in the quiz), and the sheet shows a row of numbered states, live numbers, a spirogram that is drawn as the breath goes, and
+the captions that carry the teaching. It is labelled **Computed from measurements**, and that is all it is: the shapes
+are the atlas's (and the female body's, carried from it); nothing here was recorded from a breathing person.
+
+- **What drives it.** One curve: litres of air in the lungs over time, drawn from textbook volumes (tidal volume 0.5 L,
+  inspiratory reserve 3.1 L, expiratory reserve 1.2 L, residual volume 1.2 L: OpenStax). From the volume above FRC
+  come two things, each tied to a measurement at stated volumes: the turn of every rib (pump-handle and bucket-handle
+  angles between FRC and total lung capacity, by computed tomography: Wilson et al. 1987) and the descent of the dome
+  of the diaphragm (1.9 cm in a quiet breath, 6.6 cm from FRC to total lung capacity, by ultrasound: Boussuges et al.
+  2021). Every number, with its source and what is drawn between the measured points, is a constant with a comment in
+  `web/src/bodymotion/breathing.ts`.
+- **What follows.** Each rib turns as a whole about an axis through its head, so it stays on its vertebra. The sternum
+  rides where the true ribs carry the ends of their cartilages. Everything soft takes two displacement fields worked out
+  once from the loaded body: the chest wall's motion carried into what lies against and between the ribs (cartilages,
+  intercostal muscles, pleura, lung, skin), and the dome's descent carried into the lung above it and the organs under
+  it. Both fall to nothing at the spine, the trachea and the main bronchi.
+- **The six states.** 01 quiet breath; 02 deep breath (to total lung capacity and out to residual volume); 03 forced
+  expiration (FEV1, FVC, their ratio, with a flow-volume loop); 04 exercise; 05 obstructive pattern; 06 restrictive
+  pattern. The last two are the forced expiration again with other volumes and another ratio, the normal curve drawn
+  grey behind them. Their volumes are examples, named `_DRAWN`; the direction of each change is from a source.
+- **The numbers.** Volume above FRC, flow, alveolar and intrapleural pressure follow the curve (the two pressures between
+  measured values: Lutfi 2017). Diaphragm descent and the chest's widening and deepening are this body's, by the cited
+  movements. Gas pressures are steady textbook values (OpenStax): the small swing with each breath is not drawn.
+- **What does not match, said in the player's note.** The atlas's lungs enclose 3.5 L. Moved by the cited excursions
+  they gain about 0.5 L in the quiet breath, as the textbook says, but only about 2.1 L from FRC to total lung capacity
+  where the textbook's average man gains 3.6 L. The spirogram and the numbers are the textbook's; the picture is this
+  one body's. The belly wall is not moved. The lower edge of the lung does not slide as far into the gap between
+  diaphragm and chest wall as it does in life.
+- **Quiz.** Two topics in the respiratory view: "Breathing: the chest wall and a quiet breath" (which phase is this, what
+  happens next, on the breathing model with its graphs) and "Breathing: volumes and patterns" (which of the six patterns
+  is this, read from the model and its spirogram).
+
+### Motion of the body: how to add one
+
+A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
+(`bodymotion/index.ts`). The heartbeat, the joints, peristalsis and the circulation are meant to be built this way.
+
+```ts
+export const heartbeat: BodyMotion = {
+  key: 'heartbeat', title: 'Heartbeat',
+  study: ['circulatory'],            // study views (their keys in study.ts) that carry it
+  organs: ['Heart'],                 // opened organs (their labels in study.ts) that carry it
+  needs: ['Heart.g'],                // references that must be loaded before it can be built: fetched if they are not
+  build(ctx) { … return [{ key: 'rest', name: 'At rest', motion }, { key: 'exercise', name: 'Exercise', motion }]; },
+};
+```
+
+`build(ctx)` is given the body as it stands (`ctx.points(ref, max?)`: the vertices of the structures a reference names,
+in the body's frame, metres, x to the body's left, y up, z forwards; `ctx.surfaces(ref)`: the same with triangles, for a
+volume; `ctx.sex`). It returns the **states**: each has a name for its numbered chip and an ordinary `Motion` (as in "how
+to add it to a scene": kind, seconds, shown, loop, note, phases, tracks). A state marked `hidden` gets no chip: it is
+there for the quiz. Build from the geometry, not from numbers typed in for one body: it is called again for the female
+body, and from the check script with only the corners of each structure's box. Return `null` if something essential is
+missing. What it returns is kept until the body or what is loaded changes.
+
+How the app attaches it (`syncBodyMotion` in `main.ts`): while the Explore page shows a study view or an opened organ
+that carries the motion, the engine takes up the chosen state with every loaded mesh. A track names structures **by
+reference**, as `study.ts` does (`Fifth rib@l`, `Sternum.g`, `Diaphragm`); a reference may name several organs, and an
+organ may be several meshes. A track that names nothing loaded is left out, and the motion is taken up again when more
+arrives. The other pages (Dissect, Cut, Move) let it go, because they work on the body as built; so does changing sex,
+which rebuilds it. Leaving the view puts every mesh back exactly as it was and stops the frames.
+
+On the body all the tracks' numbers are in the **body's frame**, whatever frame each mesh stores its vertices in (the
+atlas's are stored small, with a scale on the mesh). All eight kinds of track work:
+
+- `keys`, `deform`, `flow`, `swap`, `trace`: as in a scene. A `deform` on a chamber of the heart or a stretch of gut is
+  the scene's `radial` with a delay, given in metres.
+- **rigid**: whole parts turned about an axis through a pivot, and shifted, by one curve. No shader slot, any number of
+  them, each for any number of parts: bones.
+
+  ```ts
+  { kind: 'rigid', parts: ['Fifth rib@l'], pivot: head, turn: [-0.16, -0.08, 0.14], curve: share }
+  // turn: a rotation vector for curve = 1 (it points along the axis, its length is the angle in radians); shift: a move added to it
+  ```
+
+- **field**: a lattice of displacements over a box of space. Everything in the box moves by `amount × curve(t) ×
+  field(where it was built)`, read between the lattice points, whatever organ it belongs to: one slot for all of it.
+  Surfaces that touch stay together because they read the same field. Work the lattice out in `build`, by any rule
+  (breathing blends the motions of the nearest ribs by distance, and carries the dome's descent up and down from a map
+  of its heights). `except` or `only` choose tissue classes. A part that a `rigid` track moves is left alone by every
+  field automatically, cartilage facets and all. At most two fields to a motion; the move is linear in the curve, so a
+  field that copies a large turn is exact only at the curve values it was worked out for.
+
+  ```ts
+  { kind: 'field', box: [lo, hi], dims: [36, 46, 30], values: Float32Array /* 3 a point, x fastest */, curve: share, except: ['bone', 'tooth'] }
+  ```
+
+- **readout**: the live numbers. Each item follows a curve (`values`, with `digits` and `sign`) or is a steady value
+  printed as given (`text`). Those that follow t sit under the controls; the steady ones after the graphs. `note`: one
+  sentence saying which are worked out and which are a source's.
+
+Honesty is the same as for a scene: `computed` only if every shape is real and every curve is cited in a constant
+comment (`/** what. measured: … (source; url) */`) from a source that was opened; a drawing choice is named `…_DRAWN`
+and says so; what the picture cannot do goes in the `note`, which the player shows.
+
+**Quiz.** A topic in `study.ts` asks about a state's phases with `motion: { key: 'body:<motion>:<state>', loop, phases: [] }`:
+the phases are filled in from the built state when the quiz starts. `ask` sets how many of the ten questions are about
+them, `unordered: true` leaves out "what happens next" where the phases do not follow from one another, and `what`
+names what a phase is in the question ("pattern"). During such a question the player's graphs and numbers are shown
+above it, without its controls or captions.
+
+**Check and look.** `npm run check:study` builds every body motion from the manifest's boxes and checks every state's
+motion by the scene rules. In the console:
+
+```js
+anatomy.applyStudy(anatomy.STUDY.find((s) => s.key === 'respiratory'))
+anatomy.motion.states()        // ['Quiet breath', 'Deep breath', …]
+anatomy.motion.setState(1); anatomy.motion.set(0.3)
+anatomy.motion.state()         // { key: 'body:breathing:deep', t, phase, state, slots, rigid, fields, … }
+anatomy.quiz.previewPhase('breathing', 1)
+```
+
+Look from the front, the side, the back and below, with the skin on and off, on both bodies, at the extremes of the
+curve: bones must stay on their joints, nothing may pass through its neighbour, and after leaving the view the body
+must be as it was.
 
 ## The whole body, system by system
 

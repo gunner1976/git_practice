@@ -1,0 +1,49 @@
+/**
+ * Motions of the body itself: breathing first; the heartbeat, the joints, peristalsis and the circulation are to be
+ * built the same way. A body motion is carried by study views and opened organs (not by a microscopic scene), is
+ * built from the body as it is loaded (so it fits the male and the female alike), and is one or more states: each state
+ * an ordinary `Motion` (../motionspec.ts) played by the same engine and the same player (../player.ts).
+ *
+ * What differs from a scene's motion:
+ *  - A track names structures by reference, as study.ts does (`Fifth rib@l`, `Sternum.g`, `Diaphragm`).
+ *  - Its numbers are in the body's frame, in metres: x to the body's left, y up, z forwards.
+ *  - Whole bones are turned by `rigid` tracks (no shader slot, any number of them); soft tissue follows `field` tracks,
+ *    a lattice of displacements over a box of space that moves whatever lies in it, so that surfaces which touch stay
+ *    together; `keys`, `deform`, `flow`, `swap`, `trace` and `readout` work as in a scene.
+ *  - A track that names something not loaded is left out; the motion is taken up again when more has loaded.
+ * The guide is in the README ("Motion of the body: how to add one").
+ */
+import type { Motion } from '../motionspec.ts';
+import { breathing } from './breathing.ts';
+
+/** What a body motion is built from: the body as it stands at this moment. */
+export interface BodyCtx {
+  /** The vertices of the structures a reference names, in the body's frame, metres (three numbers each); at most
+   *  about `max` of them, evenly taken, if `max` is given. Empty if nothing by that name is loaded. In the check
+   *  script (scripts/check-study.mjs) the corners of their boxes stand in for them. */
+  points(ref: string, max?: number): Float32Array;
+  /** The same structures as surfaces, for measuring a volume: every mesh's vertices and triangles. Absent in the check script. */
+  surfaces?(ref: string): { positions: Float32Array; index: ArrayLike<number> }[];
+  sex: 'm' | 'f';
+}
+export interface BodyState {
+  key: string;
+  /** on its chip, after its number */
+  name: string;
+  motion: Motion;
+  /** not offered as a chip: made for the quiz (the states one after another) */
+  hidden?: boolean;
+}
+export interface BodyMotion {
+  key: string;
+  title: string;
+  /** the study views (their keys in study.ts) and the opened organs (their labels there) that carry it */
+  study: string[];
+  organs: string[];
+  /** what must be loaded before it can be built: references */
+  needs: string[];
+  /** its states, built from the body as loaded; null while something it cannot do without is missing */
+  build(ctx: BodyCtx): BodyState[] | null;
+}
+
+export const BODY_MOTIONS: BodyMotion[] = [breathing];

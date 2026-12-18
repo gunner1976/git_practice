@@ -181,3 +181,25 @@ details#more summary { padding:12px 0; color:var(--muted); cursor:pointer; }
 #sheet #player .pl-list button { min-height:34px; padding:4px 10px; font-size:12.5px; border-radius:999px; color:var(--muted); }
 #sheet #player .pl-list button.on { color:var(--text); border-color:var(--accent); }
 #player .pl-list button i { font-style:normal; margin-right:6px; color:var(--accent); font-variant-numeric:tabular-nums; }
+
+/* the same player, for a motion of the body: a row of numbered states, live numbers, several graphs */
+#player .pl-states { display:flex; gap:6px; overflow-x:auto; padding:2px 0 7px; scrollbar-width:none; overscroll-behavior-x:contain; }
+#player .pl-states::-webkit-scrollbar { display:none; }
+#sheet #player .pl-states button { flex:none; min-height:32px; height:32px; padding:0 11px; font-size:12.5px; border-radius:999px; color:var(--muted); white-space:nowrap; touch-action:manipulation; }
+#sheet #player .pl-states button.on { color:var(--text); border-color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, var(--raised)); }
+#player .pl-states button i { font-style:normal; margin-right:6px; color:var(--accent); font-size:11px; font-variant-numeric:tabular-nums; }
+#player .pl-read { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:5px; margin:7px 0 4px; }
+#player .pl-read > div { background:var(--raised); border:1px solid var(--line); border-radius:9px; padding:3px 8px 4px; min-width:0; white-space:nowrap; overflow:hidden; }
+#player .pl-read small { display:block; font-size:10.5px; line-height:1.25; color:var(--muted); overflow:hidden; text-overflow:ellipsis; }
+#player .pl-read b { font-size:15px; line-height:1.2; font-variant-numeric:tabular-nums; }
+#player .pl-read i { font-style:normal; font-size:10.5px; color:var(--muted); margin-left:3px; }
+#player .pl-graph { margin:8px 0; }
+#player .pl-over { pointer-events:none; }
+#player .pl-readnote { margin:6px 0; font-size:12.5px; color:var(--muted); border-left:2px solid var(--line); padding-left:9px; }
+/* in a quiz question about a motion: its graphs and numbers only, nothing that names the answer */
+/* closed to its handle's height, the sheet still shows the first row of live numbers */
+@media (max-width: 720px) { #panel.peek #sheet:has(#player:not([hidden]) .pl-read:not([hidden])) { max-height:134px; } }
+#player.of-states .pl-phase { flex-wrap:wrap; white-space:normal; row-gap:2px; }
+#player.of-states .pl-name { overflow:visible; }
+#player.bare .pl-states, #player.bare .pl-row, #player.bare .pl-phase, #player.bare .pl-text, #player.bare .pl-list, #player.bare .pl-note, #player.bare .pl-scale, #player.bare .pl-readnote { display:none; }
+#sheet #player.bare { border-bottom:0; margin-bottom:0; padding-bottom:0; }

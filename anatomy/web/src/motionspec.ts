@@ -135,8 +135,76 @@ export interface TraceTrack {
   series: { name: string; color: string; values: Curve; xs?: Curve }[];
   /** levels worth a dashed line and a word (threshold, resting potential) */
   marks?: { y: number; label: string }[];
+  /** stretches of the y axis worth a bracket and a word (the volumes of a spirogram), drawn to the right of the plot in
+   *  columns: `col` 0 is the nearest */
+  spans?: { from: number; to: number; label: string; col?: number }[];
+  /** moments of the x axis worth a dashed line and a word (the first second of a forced breath) */
+  times?: { x: number; label: string }[];
+  /** the line is drawn as t goes: what is still to come is faint (a time course only: not with `xs`) */
+  drawn?: boolean;
+  /** how tall the plot is, in pixels (default 104) */
+  height?: number;
 }
-export type Track = KeysTrack | DeformTrack | FlowTrack | SwapTrack | TraceTrack;
+/**
+ * Whole parts moved rigidly by one curve: turned about an axis through `pivot`, and shifted. No shader slot is used (the
+ * meshes' own places are moved), so one track drives any number of parts and a motion may have any number of these:
+ * the ribs of a breathing chest, the bones of a joint.
+ */
+export interface RigidTrack {
+  kind: 'rigid';
+  /** the parts moved together: names or ids; on the body, references (`Fifth rib@l`, `Sternum.g`) */
+  parts: string[];
+  pivot: Vec3;
+  /** the turn when the curve reads 1, as a rotation vector: it points along the axis, and its length is the angle in radians */
+  turn: Vec3;
+  /** a move added to the turn, when the curve reads 1 */
+  shift?: Vec3;
+  /** how much of the turn and the move over the cycle (it may go below 0 and above 1) */
+  curve: Curve;
+  amount?: number;
+}
+/**
+ * A displacement field: a lattice of moves over a box of space, laid over everything in the box whatever part it
+ * belongs to. Each point is moved by amount × curve(t) × field(where it was built), read between the lattice's points.
+ * For a deformation that no one axis describes and that several structures must share, so that their surfaces stay
+ * together: lungs against the chest wall and the diaphragm, skin over ribs. The author works the lattice out once, in
+ * ordinary code, from whatever rule the motion follows. One shader slot serves every part in the box.
+ */
+export interface FieldTrack {
+  kind: 'field';
+  /** the box the lattice spans: two opposite corners */
+  box: [Vec3, Vec3];
+  /** how many lattice points along x, y and z (2 or more each) */
+  dims: [number, number, number];
+  /** the move of each lattice point when the curve reads 1: three numbers a point, x running fastest, then y, then z.
+   *  It should fall to nothing at the faces of the box */
+  values: Float32Array | number[];
+  curve: Curve;
+  amount?: number;
+  /** tissue classes it leaves alone (bone that a rigid track moves), or the only ones it moves */
+  except?: string[];
+  only?: string[];
+}
+/** Live numbers in the player, several at once: each follows a curve over t, or is a steady value given as text. */
+export interface Readout {
+  label: string;
+  unit: string;
+  /** its value over t … */
+  values?: Curve;
+  /** … or what to print, where it does not change (a textbook's steady value) */
+  text?: string;
+  /** decimal places (default 0), and whether a plus sign is printed */
+  digits?: number; sign?: boolean;
+}
+export interface ReadoutTrack {
+  kind: 'readout';
+  items: Readout[];
+  /** one sentence under the numbers: which are worked out and which are steady values from a source */
+  note?: string;
+}
+export type Track = KeysTrack | DeformTrack | FlowTrack | SwapTrack | TraceTrack | RigidTrack | FieldTrack | ReadoutTrack;
+/** What the engine plays: a microscopic scene, or one state of a motion of the body (bodymotion/). */
+export interface Moving { key: string; motion?: Motion; view?: [number, number, number] }
 
 export interface Motion {
   kind: 'recorded' | 'computed' | 'schematic';
@@ -218,8 +286,8 @@ export const KIND_MEANS: Record<Motion['kind'], string> = {
 };
 
 /** What is wrong with a scene's motion, if anything: used by scripts/check-study.mjs and, in the app, before it is played. */
-export function checkMotion(m: Motion, parts: { id: string; name: string; geometry: THREE.BufferGeometry }[]): string[] {
-  const bad: string[] = [], has = (p: string) => parts.some((x) => x.name === p || x.id === p);
+export function checkMotion(m: Motion, parts: { id: string; name: string; geometry: THREE.BufferGeometry }[], /** on the body: does this reference name anything? (instead of the list of parts) */ resolves?: (ref: string) => boolean): string[] {
+  const bad: string[] = [], has = (p: string) => (resolves ? resolves(p) : parts.some((x) => x.name === p || x.id === p));
   const num = (v: unknown) => typeof v === 'number' && Number.isFinite(v), vec = (v: unknown) => Array.isArray(v) && v.length === 3 && v.every(num);
   if (!['recorded', 'computed', 'schematic'].includes(m.kind)) bad.push(`its kind is ${JSON.stringify(m.kind)}: recorded, computed or schematic`);
   if (!m.note || m.note.trim().length < 20) bad.push('no note saying what moves, by what rule, from what source');
@@ -244,7 +312,7 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
   let tracks: Track[];
   try { tracks = tracksOf(m, (p) => parts.find((x) => x.name === p || x.id === p)?.geometry); } catch (e) { bad.push(`its tracks could not be made: ${(e as Error).message}`); return bad; }
   if (!Array.isArray(tracks) || !tracks.length) { bad.push('no tracks'); return bad; }
-  let slots = 0, traces = 0;
+  let slots = 0, traces = 0, fields = 0, readouts = 0;
   tracks.forEach((tr, i) => {
     const w = `track ${i + 1} (${tr.kind})`;
     const part = (p: string) => { if (!has(p)) bad.push(`${w}: no part named ${JSON.stringify(p)}`); };
@@ -284,11 +352,40 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
       if (!(tr.x?.max > tr.x?.min) || !(tr.y?.max > tr.y?.min)) bad.push(`${w}: each axis needs a minimum below its maximum`);
       if (!tr.series?.length) bad.push(`${w}: no series`);
       for (const s of tr.series ?? []) { if (!s.values || s.values.length < 2 || !s.values.every(num)) bad.push(`${w}: series ${s.name} needs two or more numbers`); if (s.xs && s.xs.length !== s.values.length) bad.push(`${w}: series ${s.name} has xs of another length`); }
+      for (const sp of tr.spans ?? []) if (!num(sp.from) || !num(sp.to) || !sp.label) bad.push(`${w}: a span is two levels and a word`);
+      for (const tm of tr.times ?? []) if (!num(tm.x) || !tm.label) bad.push(`${w}: a time is a moment and a word`);
+      if (tr.drawn && tr.series?.some((s) => s.xs)) bad.push(`${w}: only a time course can be drawn as it goes`);
+    } else if (tr.kind === 'rigid') {
+      if (!tr.parts?.length) bad.push(`${w}: no parts`);
+      for (const p of tr.parts ?? []) part(p);
+      if (!vec(tr.pivot) || !vec(tr.turn) || (tr.shift && !vec(tr.shift))) bad.push(`${w}: a pivot and a turn (and a shift, if any), three numbers each`);
+      if (!tr.curve || tr.curve.length < 2 || !tr.curve.every(num)) bad.push(`${w}: a curve of two or more numbers is needed`);
+    } else if (tr.kind === 'field') {
+      slots++; fields++;
+      if (!tr.box || !(vec(tr.box[0]) && vec(tr.box[1]))) bad.push(`${w}: box is two corners`);
+      const d = tr.dims;
+      if (!Array.isArray(d) || d.length !== 3 || !d.every((n) => Number.isInteger(n) && n >= 2 && n <= 96)) bad.push(`${w}: dims are three whole numbers from 2 to 96`);
+      else if (!tr.values || tr.values.length !== d[0] * d[1] * d[2] * 3) bad.push(`${w}: ${d[0] * d[1] * d[2] * 3} values are needed (three for each lattice point), not ${tr.values?.length}`);
+      else { let ok = true; for (let k = 0; k < tr.values.length; k++) if (!Number.isFinite(tr.values[k])) { ok = false; break; } if (!ok) bad.push(`${w}: a value that is not a number`); }
+      if (!tr.curve || tr.curve.length < 2 || !tr.curve.every(num)) bad.push(`${w}: a curve of two or more numbers is needed`);
+      if (tr.except && tr.only) bad.push(`${w}: except or only, not both`);
+    } else if (tr.kind === 'readout') {
+      readouts++;
+      if (!tr.items?.length) bad.push(`${w}: no numbers`);
+      for (const it of tr.items ?? []) { if (!it.label?.trim() || it.unit === undefined) bad.push(`${w}: a number needs a label and a unit`); if (it.values ? it.values.length < 2 || !it.values.every(num) : !it.text) bad.push(`${w}: ${it.label} needs values over t, or a text`); }
     } else bad.push(`track ${i + 1}: unknown kind ${JSON.stringify((tr as { kind: string }).kind)}`);
   });
   if (slots > MAX_SLOTS) bad.push(`${slots} tracks that work in the shader (deform, and keys with within): at most ${MAX_SLOTS}`);
-  if (traces > 1) bad.push('more than one trace');
+  if (traces > MAX_TRACES) bad.push(`${traces} traces: at most ${MAX_TRACES}`);
+  if (fields > MAX_FIELDS) bad.push(`${fields} fields: at most ${MAX_FIELDS}`);
+  if (readouts > 1) bad.push('more than one readout track: put the numbers in one');
   return bad;
 }
-/** how many deform tracks and keyed pieces one scene may have */
-export const MAX_SLOTS = 12;
+/** How many deform tracks, keyed pieces and fields one motion may have. Each costs nine uniform vectors in every vertex
+ *  shader: 147 with the rest of the motion's uniforms, and 216 in all in the lit material's vertex shader as counted
+ *  from the linked programs (active uniforms named in the vertex source). WebGL 2 promises 256 on any device, an iPhone
+ *  included, so sixteen fits and more would not be safe. A field is one slot however many parts lie in it, and a rigid
+ *  track costs none. */
+export const MAX_SLOTS = 16;
+/** graphs in the player, and displacement fields, to one motion */
+export const MAX_TRACES = 3, MAX_FIELDS = 2;

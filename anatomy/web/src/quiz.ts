@@ -24,6 +24,8 @@ export interface QuizHost {
   extra?(): QuizTopic[];
   /** stop a moving scene at a moment of its motion (0 to 1), or let it go (null) */
   pose?(key: string | null, t?: number): void;
+  /** the phases of a motion that is only known once its model is loaded (a motion of the body: `body:<motion>:<state>`) */
+  motion?(key: string): { loop: boolean; phases: { at: number; name: string; text: string }[] } | null;
 }
 
 type Kind = 'name' | 'clue' | 'tap' | 'phase' | 'next';
@@ -79,8 +81,9 @@ export class Quiz {
     try { this.scene = await this.load(topic); }
     catch (e) { if (turn === this.turn) { this.topic = null; this.el.innerHTML = `<h2>${esc(topic.label)}</h2><p class="lead">The model for this topic did not load (${esc(String((e as Error).message ?? e))}).</p><div class="acts"><button data-back>Back</button></div>`; this.el.querySelector<HTMLButtonElement>('[data-back]')!.onclick = () => this.home(); } return; }
     if (turn !== this.turn) return;
+    this.learn(topic);
     const pool = topic.items.filter((i) => !i.sex || i.sex === this.host.sex());
-    const about = this.phaseQuestions(topic);
+    const about = this.phaseQuestions(topic, topic.motion?.ask ?? PHASE_QUESTIONS);
     const items = shuffle(pool).slice(0, LENGTH - about.length);
     this.questions = items.map((item, i) => {
       const kinds = ((item.inside ? ['name', 'clue'] : ['name', 'clue', 'tap']) as Kind[]).filter((k) => k !== 'clue' || !item.noClue);
@@ -100,13 +103,15 @@ export class Quiz {
     const names = m.phases.map((p) => p.name), out: Question[] = [];
     const shown = shuffle(m.phases.map((_, i) => i)).slice(0, n);
     shown.forEach((i, k) => {
-      const last = i === m.phases.length - 1, kind: Kind = k % 2 === 1 && (!last || m.loop) ? 'next' : 'phase';
+      const last = i === m.phases.length - 1, kind: Kind = k % 2 === 1 && (!last || m.loop) && !m.unordered ? 'next' : 'phase';
       const answer = kind === 'next' ? (i + 1) % m.phases.length : i, p = m.phases[answer];
       const others = shuffle(names.filter((_, j) => j !== answer && !(kind === 'next' && j === i))).slice(0, 3);
       out.push({ item: { label: p.name, refs: [], fact: p.text, noClue: true }, kind, options: shuffle([p.name, ...others]), phase: i });
     });
     return out;
   }
+  /** a motion of the body has its phases from the body it is built on: fetched once the model is there */
+  private learn(topic: QuizTopic) { const m = topic.motion, live = m ? this.host.motion?.(m.key) : null; if (m && live) { m.loop = live.loop; m.phases = live.phases; } }
   /** the moment a phase is shown at: its middle */
   private middle(topic: QuizTopic, i: number) { const ph = topic.motion!.phases; return (ph[i].at + (ph[i + 1]?.at ?? 1)) / 2; }
   /** put the whole scene on screen, stopped in a phase */
@@ -151,7 +156,8 @@ export class Quiz {
     const target = moving ? [] : await this.stage(q.item, q.kind === 'name');
     if (turn !== this.turn) return;
     const options = `<div class="opts">${q.options.map((o) => `<button data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
-    if (q.kind === 'phase') this.el.innerHTML = `${this.header()}<p class="ask"><small>Which phase is this?</small>The motion is stopped at one moment. Which phase of it is on screen?</p>${options}`;
+    const what = this.topic!.motion?.what ?? 'phase';
+    if (q.kind === 'phase') this.el.innerHTML = `${this.header()}<p class="ask"><small>Which ${what} is this?</small>The motion is stopped at one moment${this.topic!.motion?.key.startsWith('body:') ? ', marked on the graph' : ''}. Which ${what} of it is on screen?</p>${options}`;
     else if (q.kind === 'next') this.el.innerHTML = `${this.header()}<p class="ask"><small>What happens next?</small>On screen: <b>${esc(this.topic!.motion!.phases[q.phase!].name)}</b>. Which phase follows it?</p>${options}`;
     else if (q.kind === 'name') this.el.innerHTML = `${this.header()}<p class="ask"><small>Name it</small>What is the outlined structure?</p>${options}`;
     else if (q.kind === 'clue') this.el.innerHTML = `${this.header()}<p class="ask"><small>Which structure?</small>${esc(q.item.fact)}</p>${options}`;
@@ -211,6 +217,7 @@ export class Quiz {
     if (!topic.motion) return null;
     this.turn++; this.topic = topic;
     this.scene = await this.load(topic);
+    this.learn(topic);
     this.stagePhase(i);
     return { phase: topic.motion.phases[i].name, questions: this.phaseQuestions(topic, topic.motion.phases.length).map((q) => ({ kind: q.kind, shown: topic.motion!.phases[q.phase!].name, answer: q.item.label, options: q.options })) };
   }

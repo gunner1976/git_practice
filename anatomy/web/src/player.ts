@@ -8,26 +8,43 @@
  * already carries (the organ's hash and the middle of its box), so the same few uniforms serve the lit material and
  * the passes that draw the scene with one material for everything (subsurface mask, ambient occlusion, outline,
  * shadows): what moves, moves in all of them. Balls that flow are one instanced mesh for each track.
+ *
+ * The same engine moves the body (bodymotion/): there a track names structures by reference, its numbers are in the
+ * body's frame whatever frame each mesh keeps its vertices in, whole bones are turned by `rigid` tracks (no slot), and
+ * soft tissue follows a `field`: a lattice of displacements over a box of space, one slot for everything in the box.
  */
 import * as THREE from 'three';
 import type { OrganMesh } from './loader';
-import { CENTRE_LO, CENTRE_SPAN, organHash, sectionDepthMaterial, sssMaskMaterial } from './materials';
-import { KIND_LABEL, KIND_MEANS, MAX_SLOTS, at as read, centreLine, checkMotion, phaseAt, timeScale, tracksOf, type Curve, type DeformTrack, type Ease, type FlowTrack, type KeysTrack, type MicroScene, type Motion, type TraceTrack, type Vec3 } from './micro';
+import { CENTRE_LO, CENTRE_SPAN, N_CLASS, classId, organHash, sectionDepthMaterial, sssMaskMaterial } from './materials';
+import { KIND_LABEL, KIND_MEANS, MAX_FIELDS, MAX_SLOTS, at as read, centreLine, checkMotion, phaseAt, timeScale, tracksOf, type Curve, type DeformTrack, type Ease, type FieldTrack, type FlowTrack, type KeysTrack, type Motion, type Moving, type Readout, type ReadoutTrack, type RigidTrack, type TraceTrack, type Vec3 } from './motionspec';
 
 // ---------------------------------------------------------------- the shader side
-/** samples in a row of the curve texture; each slot has two rows: its curve (or colours), and its delay along the axis */
+/** samples in a row of the curve texture; each slot has two rows: its curve (or colours), and its delay along the axis
+ *  (for a field: which tissue classes it moves, one sample a class) */
 const W = 128;
-const curveData = new Float32Array(W * MAX_SLOTS * 2 * 4);
-const curveTex = new THREE.DataTexture(curveData, W, MAX_SLOTS * 2, THREE.RGBAFormat, THREE.FloatType);
+/** two more rows after the slots': the organs a field leaves alone (those a rigid track moves whole), each by the middle of its box and its hash; and, by hash (two hashes to a sample), whether any such organ has it, so that most vertices need not read the list */
+const SPARE_ROW = MAX_SLOTS * 2;
+const curveData = new Float32Array(W * (MAX_SLOTS * 2 + 2) * 4);
+const curveTex = new THREE.DataTexture(curveData, W, MAX_SLOTS * 2 + 2, THREE.RGBAFormat, THREE.FloatType);
 curveTex.minFilter = curveTex.magFilter = THREE.NearestFilter; curveTex.generateMipmaps = false;
 const arr = () => new Float32Array(MAX_SLOTS * 4);
+/** a field's lattice is a small 3D texture of half floats (which every WebGL 2 device can read between the points of); with no field, one empty point */
+function lattice(data: Uint16Array, nx: number, ny: number, nz: number) {
+  const t = new THREE.Data3DTexture(data, nx, ny, nz);
+  t.format = THREE.RGBAFormat; t.type = THREE.HalfFloatType; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.ClampToEdgeWrapping; t.generateMipmaps = false; t.unpackAlignment = 1; t.needsUpdate = true;
+  return t;
+}
+const fieldNone = lattice(new Uint16Array(4), 1, 1, 1);
 /** One set of uniforms for every material. A slot is one deform track or one keyed piece of a part:
  *  Id: the middle of the organ's box (as its `ocentre` attribute stores it) and its hash. Lo, Hi: the box it is limited to; Lo.w: what it does
- *  (0 keyed piece, 1 radial, 2 shift, 3 bend, 4 colour); Hi.w: 1 if its curve repeats. A: origin or pivot, amount. B: axis, 1 / length.
+ *  (0 keyed piece, 1 radial, 2 shift, 3 bend, 4 colour); Hi.w: 1 if its curve repeats, and 2 more if its numbers are in the body's frame.
+ *  A: origin or pivot, amount. B: axis, 1 / length.
  *  C: a keyed piece's turn (quaternion), or dir and whether it grows along the axis. D: a keyed piece's move, or curve row, delay row, delay.
- *  E: a keyed piece's scale and glow, or whether a radial one is about a point. F: a keyed piece's colour and how much. */
+ *  E: a keyed piece's scale and glow, or whether a radial one is about a point. F: a keyed piece's colour and how much.
+ *  A field (Id.w below zero: it belongs to no one organ): Lo, Hi its box; A: 1 / the box's size, amount; B, C: where in its texture a place
+ *  in the box is read (scale, offset); D: curve row, class row, nothing, which of the field textures. */
 const U = {
-  uMoN: { value: 0 }, uMoT: { value: 0 }, uMoTex: { value: curveTex },
+  uMoN: { value: 0 }, uMoT: { value: 0 }, uMoTex: { value: curveTex }, uMoF0: { value: fieldNone }, uMoF1: { value: fieldNone }, uMoSpare: { value: 0 },
   uMoId: { value: arr() }, uMoLo: { value: arr() }, uMoHi: { value: arr() }, uMoA: { value: arr() }, uMoB: { value: arr() }, uMoC: { value: arr() }, uMoD: { value: arr() }, uMoE: { value: arr() }, uMoF: { value: arr() },
 };
 const GLSL_READ = /* glsl */`
@@ -42,7 +59,7 @@ const GLSL_READ = /* glsl */`
   }`;
 const pars = (vs: string, colour: boolean) => /* glsl */`
   ${vs.includes('attribute vec2 organ') ? '' : 'attribute vec2 organ;'} ${vs.includes('attribute vec3 ocentre') ? '' : 'attribute vec3 ocentre;'}
-  uniform int uMoN; uniform float uMoT; uniform highp sampler2D uMoTex;
+  uniform int uMoN; uniform int uMoSpare; uniform float uMoT; uniform highp sampler2D uMoTex; uniform highp sampler3D uMoF0; uniform highp sampler3D uMoF1;
   uniform vec4 uMoId[${MAX_SLOTS}]; uniform vec4 uMoLo[${MAX_SLOTS}]; uniform vec4 uMoHi[${MAX_SLOTS}]; uniform vec4 uMoA[${MAX_SLOTS}]; uniform vec4 uMoB[${MAX_SLOTS}];
   uniform vec4 uMoC[${MAX_SLOTS}]; uniform vec4 uMoD[${MAX_SLOTS}]; uniform vec4 uMoE[${MAX_SLOTS}]; uniform vec4 uMoF[${MAX_SLOTS}];
   ${colour ? 'flat varying vec4 vMoK; varying vec2 vMoU; varying vec4 vMoCol;' : ''}
@@ -50,15 +67,36 @@ const pars = (vs: string, colour: boolean) => /* glsl */`
   ${GLSL_READ}
 `;
 const body = (normals: boolean, colour: boolean) => /* glsl */`
-  vec3 moPos = position;
+  vec3 moPos = position, moField = vec3(0.0);
+  float moSpared = -1.0;
   ${normals ? 'vec3 moNrm = normal;' : ''}
   ${colour ? 'vMoK = vec4(-1.0, -1.0, 0.0, 0.0); vMoU = vec2(0.0); vMoCol = vec4(0.0);' : ''}
   if (uMoN > 0) {
+    vec3 moW = (modelMatrix * vec4(position, 1.0)).xyz;                 // where the vertex was built, in the frame the meshes hang in
     for (int i = 0; i < ${MAX_SLOTS}; i++) {
       if (i >= uMoN) break;
       vec4 id = uMoId[i];
+      if (id.w < 0.0) {                                                 // a field: whatever lies in its box, of the classes it moves
+        if (moSpared > 0.5) continue;
+        vec3 ff = (moW - uMoLo[i].xyz) * uMoA[i].xyz;
+        if (any(lessThan(ff, vec3(0.0))) || any(greaterThan(ff, vec3(1.0)))) continue;
+        if (texelFetch(uMoTex, ivec2(int(organ.x * 255.0 + 0.5), int(uMoD[i].y + 0.5)), 0).r < 0.5) continue;
+        if (moSpared < -0.5) {                                          // (a part that a rigid track moves whole is carried by that alone: asked once for a vertex, and only of the few whose hash is on the list)
+          moSpared = 0.0;
+          if (uMoSpare > 0 && texelFetch(uMoTex, ivec2(int(organ.y * 255.0 + 0.5) / 2, ${SPARE_ROW + 1}), 0).r > 0.5)
+            for (int j = 0; j < ${W}; j++) { if (j >= uMoSpare) break; vec4 sp = texelFetch(uMoTex, ivec2(j, ${SPARE_ROW}), 0); if (abs(organ.y - sp.w) < 0.002 && all(lessThan(abs(ocentre - sp.xyz), vec3(0.000005)))) { moSpared = 1.0; break; } }
+          if (moSpared > 0.5) continue;
+        }
+        vec3 fq = ff * uMoB[i].xyz + uMoC[i].xyz;
+        moField += (uMoD[i].w < 0.5 ? textureLod(uMoF0, fq, 0.0).xyz : textureLod(uMoF1, fq, 0.0).xyz) * (uMoA[i].w * moCurve(uMoD[i].x, uMoT, uMoHi[i].w).r);
+        continue;
+      }
       if (abs(organ.y - id.w) > 0.002 || any(greaterThan(abs(ocentre - id.xyz), vec3(0.000005)))) continue;
-      if (any(lessThan(position, uMoLo[i].xyz)) || any(greaterThan(position, uMoHi[i].xyz))) continue;
+      bool ws = uMoHi[i].w > 1.5;                                       // its numbers are in the body's frame: worked there, and brought back
+      float lp = ws ? uMoHi[i].w - 2.0 : uMoHi[i].w;
+      vec3 p0 = ws ? moW : position;
+      if (any(lessThan(p0, uMoLo[i].xyz)) || any(greaterThan(p0, uMoHi[i].xyz))) continue;
+      if (ws) { moPos = (modelMatrix * vec4(moPos, 1.0)).xyz; ${normals ? 'moNrm = normalize(mat3(modelMatrix) * moNrm);' : ''} }
       int kind = int(uMoLo[i].w + 0.5);
       vec3 o = uMoA[i].xyz;
       if (kind == 0) {
@@ -66,11 +104,11 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
         ${normals ? 'moNrm = moRot(uMoC[i], moNrm);' : ''}
         ${colour ? 'vMoCol = uMoF[i]; vMoU.y = uMoE[i].w;' : ''}
       } else {
-        float u = clamp(dot(position - o, uMoB[i].xyz) * uMoB[i].w, 0.0, 1.0);
+        float u = clamp(dot(p0 - o, uMoB[i].xyz) * uMoB[i].w, 0.0, 1.0);
         if (kind == 4) {
-          ${colour ? 'vMoK = vec4(uMoD[i].xyz, uMoHi[i].w); vMoU = vec2(u, uMoA[i].w);' : ''}
+          ${colour ? 'vMoK = vec4(uMoD[i].xyz, lp); vMoU = vec2(u, uMoA[i].w);' : ''}
         } else {
-          float v = uMoA[i].w * moCurve(uMoD[i].x, uMoT - moDelay(uMoD[i].y, u) - uMoD[i].z * u, uMoHi[i].w).r;
+          float v = uMoA[i].w * moCurve(uMoD[i].x, uMoT - moDelay(uMoD[i].y, u) - uMoD[i].z * u, lp).r;
           float g = uMoC[i].w > 0.5 ? u : 1.0;
           vec3 d = moPos - o;
           if (kind == 1) {
@@ -84,7 +122,9 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
           }
         }
       }
+      if (ws) { moPos = (inverse(modelMatrix) * vec4(moPos, 1.0)).xyz; ${normals ? 'moNrm = normalize(inverse(mat3(modelMatrix)) * moNrm);' : ''} }
     }
+    if (moField != vec3(0.0)) moPos += inverse(mat3(modelMatrix)) * moField;   // (the fields' moves, in the frame the meshes hang in, brought into the mesh's own)
   }
 `;
 function patchVertex(vs: string, normals: boolean, colour: boolean): string {
@@ -140,10 +180,26 @@ export interface PlayerHost {
   /** move the view to these, or to this box */
   look(meshes: OrganMesh[], box: THREE.Box3 | null, from: Vec3 | null): void;
 }
+/** How a motion is taken up, where it is not a microscopic scene's. */
+export interface AttachOpts {
+  /** on the body: the meshes a reference names (an organ may be several meshes, a reference several organs). A track
+   *  that names nothing that is loaded is left out, not an error */
+  find?: (ref: string) => OrganMesh[];
+  /** the tracks' numbers are in the frame the meshes hang in (the body's, in metres), whatever frame each mesh keeps its own vertices in */
+  world?: boolean;
+  /** this motion is one of several states of the same thing: their names, which this is, and what choosing another does (a row of numbered chips) */
+  states?: { names: string[]; now: number; pick: (i: number) => void };
+  /** the moment to begin at, and whether to go on playing (a motion taken up again after what is loaded has changed) */
+  t?: number; playing?: boolean;
+  /** only its graphs and numbers are shown, not its controls or its captions (a quiz question about it) */
+  bare?: boolean;
+}
 interface Chan<T> { at: number[]; v: T[]; ease: Ease[] }
 interface KeyRun { mesh: OrganMesh; base: Kept; slot: number; /** a keyed piece: its box, and where it is now (turn, scale, move, drawn or not) */ lo: THREE.Vector3 | null; hi: THREE.Vector3 | null; nq: THREE.Quaternion; ns: THREE.Vector3; np: THREE.Vector3; pivot: THREE.Vector3; pos: Chan<THREE.Vector3> | null; rot: Chan<THREE.Quaternion> | null; scale: Chan<THREE.Vector3> | null; col: Chan<THREE.Vector3> | null; tint: Chan<number> | null; show: { at: number[]; v: boolean[] } | null; glow: number; shown: boolean }
 interface FlowRun { mesh: THREE.InstancedMesh; n: number; paths: { p: Float32Array; cum: Float32Array }[]; order: Float32Array; off: Float32Array; travel: Float32Array | null; laps: number; emit: [number, number] | null; life: number; hold: number; radius: number; colors: Float32Array; bright: number; name: string }
 interface SwapRun { meshes: OrganMesh[]; at: number[]; now: number }
+interface RigidRun { base: Kept[]; pivot: THREE.Vector3; axis: THREE.Vector3; angle: number; shift: THREE.Vector3 | null; curve: Curve }
+interface FieldRun { lo: THREE.Vector3; size: THREE.Vector3; dims: [number, number, number]; values: Float32Array; curve: Curve; amount: number; mask: Uint8Array; tex: THREE.Data3DTexture }
 interface Kept { mesh: OrganMesh; position: THREE.Vector3; quaternion: THREE.Quaternion; scale: THREE.Vector3; color: THREE.Color; emissive: THREE.Color; culled: boolean }
 
 const ease = (e: Ease, u: number) => (e === 'linear' ? u : e === 'in' ? u * u : e === 'out' ? u * (2 - u) : e === 'step' ? 0 : u * u * (3 - 2 * u));
@@ -157,10 +213,22 @@ function seg(c: { at: number[]; ease?: Ease[] }, t: number) {
   _i = k; _j = k + 1; _e = ease(c.ease ? c.ease[k + 1] : 'smooth', (t - c.at[k]) / (c.at[k + 1] - c.at[k]));
 }
 const _v = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quaternion(), _c = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1);
+const _w = new THREE.Vector3(), _d = new THREE.Vector3(), _m4 = new THREE.Matrix4(), _m3 = new THREE.Matrix3();
 const ball = new THREE.IcosahedronGeometry(1, 1);
+/** a lattice of moves read at a place (in the lattice's own frame), between its points: added to `out` times k */
+function readField(f: FieldRun, p: THREE.Vector3, k: number, out: THREE.Vector3) {
+  const [nx, ny, nz] = f.dims, v = f.values;
+  const gx = ((p.x - f.lo.x) / f.size.x) * (nx - 1), gy = ((p.y - f.lo.y) / f.size.y) * (ny - 1), gz = ((p.z - f.lo.z) / f.size.z) * (nz - 1);
+  if (gx < 0 || gy < 0 || gz < 0 || gx > nx - 1 || gy > ny - 1 || gz > nz - 1) return;
+  const ix = Math.min(nx - 2, Math.floor(gx)), iy = Math.min(ny - 2, Math.floor(gy)), iz = Math.min(nz - 2, Math.floor(gz)), fx = gx - ix, fy = gy - iy, fz = gz - iz;
+  for (let c = 0; c < 8; c++) {
+    const ax = c & 1, ay = (c >> 1) & 1, az = c >> 2, w = (ax ? fx : 1 - fx) * (ay ? fy : 1 - fy) * (az ? fz : 1 - fz) * k, o = (((iz + az) * ny + iy + ay) * nx + ix + ax) * 3;
+    out.x += w * v[o]; out.y += w * v[o + 1]; out.z += w * v[o + 2];
+  }
+}
 
 export class MotionEngine {
-  scene: MicroScene | null = null;
+  scene: Moving | null = null;
   motion: Motion | null = null;
   t = 0; playing = false; speed = 1; phase = 0;
   /** frames this engine has asked for while playing: for measuring */
@@ -170,10 +238,15 @@ export class MotionEngine {
   /** the balls of the flows: drawn in the lit pass only (the host hides them from the passes that read solid surfaces) */
   readonly flows: THREE.Object3D[] = [];
   private meshes = new Map<string, OrganMesh>();
-  private keys: KeyRun[] = []; private flowRuns: FlowRun[] = []; private swaps: SwapRun[] = []; private kept: Kept[] = [];
-  private slots = 0; private last = 0;
+  private find: (ref: string) => OrganMesh[] = () => [];
+  private world = false;
+  private keys: KeyRun[] = []; private flowRuns: FlowRun[] = []; private swaps: SwapRun[] = []; private kept: Kept[] = []; private rigids: RigidRun[] = []; private fieldRuns: FieldRun[] = [];
+  private slots = 0; private last = 0; private spared = new Set<string>();
   private ui: PlayerUi | null = null;
-  trace: TraceTrack | null = null;
+  /** the graphs of the motion (`trace`: the first of them), and its live numbers */
+  trace: TraceTrack | null = null; traces: TraceTrack[] = []; readout: ReadoutTrack | null = null;
+  /** which of its states the motion is, where it is one of several */
+  states: AttachOpts['states'] | null = null;
 
   constructor(private host: PlayerHost, passes: { material: THREE.Material; normals: boolean }[]) {
     // the passes that draw every mesh with one material: taught once, here
@@ -182,62 +255,89 @@ export class MotionEngine {
   }
   bind(ui: PlayerUi) { this.ui = ui; ui.engine = this; }
 
-  /** Take up a scene's motion: its meshes as the app built them. */
-  attach(scene: MicroScene, meshes: OrganMesh[], withUi = true) {
+  /** Take up a motion: a scene's, with its meshes as the app built them; or one of the body's (`opts`), with every mesh that is loaded. */
+  attach(scene: Moving, meshes: OrganMesh[], withUi = true, opts: AttachOpts = {}) {
     this.detach();
     const m = scene.motion;
     if (!m) return;
-    for (const x of meshes) { this.meshes.set(x.userData.organ.name, x); this.meshes.set(x.userData.organ.id, x); }
-    const wrong = checkMotion(m, meshes.map((x) => ({ id: x.userData.organ.id, name: x.userData.organ.name, geometry: x.geometry })));
-    if (wrong.length) { console.warn(`motion of ${scene.key}:`, wrong.join('; ')); this.meshes.clear(); return; }
-    this.scene = scene; this.motion = m;
+    const body = !!opts.find;
+    if (body) this.find = opts.find!;
+    else {
+      for (const x of meshes) { this.meshes.set(x.userData.organ.name, x); this.meshes.set(x.userData.organ.id, x); }
+      this.find = (p) => { const x = this.meshes.get(p); return x ? [x] : []; };
+    }
+    const wrong = checkMotion(m, body ? [] : meshes.map((x) => ({ id: x.userData.organ.id, name: x.userData.organ.name, geometry: x.geometry })), body ? () => true : undefined);
+    if (wrong.length) { console.warn(`motion of ${scene.key}:`, wrong.join('; ')); this.meshes.clear(); this.find = () => []; return; }
+    this.scene = scene; this.motion = m; this.world = !!opts.world; this.states = opts.states ?? null;
     const per = m.units?.per ?? 1, org = m.units?.origin ?? [0, 0, 0];
     const P = (p: Vec3, out = new THREE.Vector3()) => out.set(p[0] * per + org[0], p[1] * per + org[1], p[2] * per + org[2]);
     const keep = (mesh: OrganMesh): Kept => { let k = this.kept.find((x) => x.mesh === mesh); if (!k) this.kept.push(k = { mesh, position: mesh.position.clone(), quaternion: mesh.quaternion.clone(), scale: mesh.scale.clone(), color: mesh.material.color.clone(), emissive: mesh.material.emissive.clone(), culled: mesh.frustumCulled }); return k; };
-    /** a slot of the shader for a mesh, limited to a box */
-    const slot = (mesh: OrganMesh, kind: number, within?: [Vec3, Vec3]) => {
+    const flags = (m.loop ? 1 : 0) + (this.world ? 2 : 0);
+    /** a slot of the shader for an organ (its mesh, and any more meshes it is made of), limited to a box */
+    const slot = (mesh: OrganMesh, kind: number, within?: [Vec3, Vec3], also: OrganMesh[] = []) => {
       const s = this.slots++, c = mesh.userData.centre, k = s * 4;
-      keep(mesh); mesh.frustumCulled = false;                         // (its vertices may leave the box it was built in)
-      teach(mesh.material, true, true);
+      for (const x of [mesh, ...also]) { keep(x); x.frustumCulled = false; teach(x.material, true, true); }   // (its vertices may leave the box it was built in)
       for (let a = 0; a < 3; a++) U.uMoId.value[k + a] = Math.round(THREE.MathUtils.clamp((c.getComponent(a) - CENTRE_LO.getComponent(a)) / CENTRE_SPAN, 0, 1) * 65535) / 65535;
       U.uMoId.value[k + 3] = organHash(mesh.userData.organ.id) / 255;
       const lo = within ? P(within[0]) : _v.set(-1e9, -1e9, -1e9).clone(), hi = within ? P(within[1]) : _v.set(1e9, 1e9, 1e9).clone();
       U.uMoLo.value.set([Math.min(lo.x, hi.x), Math.min(lo.y, hi.y), Math.min(lo.z, hi.z), kind], k);
-      U.uMoHi.value.set([Math.max(lo.x, hi.x), Math.max(lo.y, hi.y), Math.max(lo.z, hi.z), m.loop ? 1 : 0], k);
+      U.uMoHi.value.set([Math.max(lo.x, hi.x), Math.max(lo.y, hi.y), Math.max(lo.z, hi.z), flags], k);
       for (const u of [U.uMoA, U.uMoB, U.uMoC, U.uMoD, U.uMoE, U.uMoF]) u.value.fill(0, k, k + 4);
       return s;
     };
+    /** the meshes a track's part names, organ by organ (in a scene: the one mesh) */
+    const organsOf = (part: string) => { const by = new Map<string, OrganMesh[]>(); for (const x of this.find(part)) { const l = by.get(x.userData.zid); if (l) l.push(x); else by.set(x.userData.zid, [x]); } return [...by.values()]; };
     const row = (r: number, values: (k: number) => [number, number, number, number]) => { for (let k = 0; k < W; k++) curveData.set(values(k / (W - 1)), (r * W + k) * 4); };
-    const mid = (mesh: OrganMesh, within?: [Vec3, Vec3]) => (within ? P(within[0]).add(P(within[1])).multiplyScalar(0.5) : (mesh.geometry.boundingBox ?? (mesh.geometry.computeBoundingBox(), mesh.geometry.boundingBox!)).getCenter(new THREE.Vector3()));
+    const mid = (mesh: OrganMesh, within?: [Vec3, Vec3]) => (within ? P(within[0]).add(P(within[1])).multiplyScalar(0.5) : this.world ? mesh.userData.centre.clone() : (mesh.geometry.boundingBox ?? (mesh.geometry.computeBoundingBox(), mesh.geometry.boundingBox!)).getCenter(new THREE.Vector3()));
     const unit = (v: Vec3 | undefined, fallback: Vec3) => new THREE.Vector3(...(v ?? fallback)).normalize();
-    const tracks = tracksOf(m, (p) => this.meshes.get(p)?.geometry);
+    const tracks = tracksOf(m, (p) => this.find(p)[0]?.geometry);
+    this.traces = [];
     for (const tr of tracks) {
-      if (tr.kind === 'keys') this.keys.push(this.compileKeys(tr, P, per, keep, slot, mid));
-      else if (tr.kind === 'deform') {
-        const mesh = this.meshes.get(tr.part)!, kind = { radial: 1, shift: 2, bend: 3, colour: 4 }[tr.mode], s = slot(mesh, kind, tr.within), k = s * 4;
-        const o = P(tr.origin), ax = unit(tr.axis, [0, 1, 0]), len = (tr.length ?? 0) * per, dir = unit(tr.dir, [0, 0, 1]);
-        const amount = tr.mode === 'colour' ? tr.glow ?? 0 : (tr.amount ?? 1) * (tr.mode === 'shift' ? per : 1);
-        U.uMoA.value.set([o.x, o.y, o.z, amount], k);
-        U.uMoB.value.set([ax.x, ax.y, ax.z, len > 0 ? 1 / len : 0], k);
-        U.uMoC.value.set([dir.x, dir.y, dir.z, tr.grow ? 1 : 0], k);
-        U.uMoD.value.set([s * 2, Array.isArray(tr.delay) ? s * 2 + 1 : -1, typeof tr.delay === 'number' ? tr.delay : 0, 0], k);
-        U.uMoE.value[k] = tr.about === 'point' ? 1 : 0;
-        if (tr.mode === 'colour') { const c = tr.colors!, n = c.length; row(s * 2, (x) => { const f = x * (n - 1), i = Math.min(n - 2, Math.floor(f)), e = f - i; return [0, 1, 2, 3].map((a) => c[i][a] + (c[i + 1][a] - c[i][a]) * e) as [number, number, number, number]; }); }
-        else row(s * 2, (x) => [read(tr.curve!, x), 0, 0, 0]);
-        if (Array.isArray(tr.delay)) { const d = tr.delay as Curve; row(s * 2 + 1, (x) => [read(d, x), 0, 0, 0]); }
+      if (tr.kind === 'keys') {
+        // a whole part: each of its meshes by its own place. A piece of one (within): in the shader, a slot for each organ
+        if (tr.within) for (const l of organsOf(tr.part)) { if (this.slots < MAX_SLOTS) this.keys.push(this.compileKeys(tr, l[0], P, per, keep, slot, mid, l.slice(1))); }
+        else for (const mesh of this.find(tr.part)) this.keys.push(this.compileKeys(tr, mesh, P, per, keep, slot, mid, []));
+      } else if (tr.kind === 'deform') {
+        for (const l of organsOf(tr.part)) {
+          if (this.slots >= MAX_SLOTS) break;
+          const mesh = l[0], kind = { radial: 1, shift: 2, bend: 3, colour: 4 }[tr.mode], s = slot(mesh, kind, tr.within, l.slice(1)), k = s * 4;
+          const o = P(tr.origin), ax = unit(tr.axis, [0, 1, 0]), len = (tr.length ?? 0) * per, dir = unit(tr.dir, [0, 0, 1]);
+          const amount = tr.mode === 'colour' ? tr.glow ?? 0 : (tr.amount ?? 1) * (tr.mode === 'shift' ? per : 1);
+          U.uMoA.value.set([o.x, o.y, o.z, amount], k);
+          U.uMoB.value.set([ax.x, ax.y, ax.z, len > 0 ? 1 / len : 0], k);
+          U.uMoC.value.set([dir.x, dir.y, dir.z, tr.grow ? 1 : 0], k);
+          U.uMoD.value.set([s * 2, Array.isArray(tr.delay) ? s * 2 + 1 : -1, typeof tr.delay === 'number' ? tr.delay : 0, 0], k);
+          U.uMoE.value[k] = tr.about === 'point' ? 1 : 0;
+          if (tr.mode === 'colour') { const c = tr.colors!, n = c.length; row(s * 2, (x) => { const f = x * (n - 1), i = Math.min(n - 2, Math.floor(f)), e = f - i; return [0, 1, 2, 3].map((a) => c[i][a] + (c[i + 1][a] - c[i][a]) * e) as [number, number, number, number]; }); }
+          else row(s * 2, (x) => [read(tr.curve!, x), 0, 0, 0]);
+          if (Array.isArray(tr.delay)) { const d = tr.delay as Curve; row(s * 2 + 1, (x) => [read(d, x), 0, 0, 0]); }
+        }
       } else if (tr.kind === 'flow') this.flowRuns.push(this.compileFlow(tr, P, per));
-      else if (tr.kind === 'swap') { const n = tr.parts.length; this.swaps.push({ meshes: tr.parts.map((p) => this.meshes.get(p)!), at: tr.at ?? tr.parts.map((_, i) => i / n), now: -1 }); }
-      else if (tr.kind === 'trace') this.trace = tr;
+      else if (tr.kind === 'swap') { const n = tr.parts.length; this.swaps.push({ meshes: tr.parts.map((p) => this.find(p)[0]).filter(Boolean), at: tr.at ?? tr.parts.map((_, i) => i / n), now: -1 }); }
+      else if (tr.kind === 'trace') this.traces.push(tr);
+      else if (tr.kind === 'readout') this.readout = tr;
+      else if (tr.kind === 'rigid') this.compileRigid(tr, P, per, keep);
+      else if (tr.kind === 'field') { if (this.slots < MAX_SLOTS && this.fieldRuns.length < MAX_FIELDS) this.compileField(tr, P, per, meshes, keep, row, flags & 1); }
     }
+    this.trace = this.traces[0] ?? null;
+    // what a rigid track moves whole, a field leaves alone (a rib's own cartilage facets go with the rib, not with the field as well)
+    const spared = new Map<string, OrganMesh>();
+    if (this.fieldRuns.length) for (const r of this.rigids) for (const k of r.base) spared.set(k.mesh.userData.zid, k.mesh);
+    let ns = 0;
+    curveData.fill(0, (SPARE_ROW + 1) * W * 4, (SPARE_ROW + 2) * W * 4);
+    for (const x of spared.values()) { curveData[((SPARE_ROW + 1) * W + (organHash(x.userData.organ.id) >> 1)) * 4] = 1; }
+    for (const x of spared.values()) { if (ns >= W) break; const c = x.userData.centre, q = (a: number) => Math.round(THREE.MathUtils.clamp((c.getComponent(a) - CENTRE_LO.getComponent(a)) / CENTRE_SPAN, 0, 1) * 65535) / 65535; curveData.set([q(0), q(1), q(2), organHash(x.userData.organ.id) / 255], (SPARE_ROW * W + ns++) * 4); }
+    U.uMoSpare.value = ns; this.spared = new Set(spared.keys());
     curveTex.needsUpdate = true;
     U.uMoN.value = this.slots;
-    this.t = 0; this.phase = 0; this.playing = false; this.speed = 1; this.follow = false;
-    if (withUi) this.ui?.open(m, this.trace, this.flowRuns.map((f) => ({ name: f.name, colors: f.colors })));
+    this.t = Math.min(1, Math.max(0, opts.t ?? 0)); this.phase = -1; this.playing = false; this.speed = 1; this.follow = false;
+    if (withUi) this.ui?.open(m, this.traces, this.flowRuns.map((f) => ({ name: f.name, colors: f.colors })), this.readout, this.states, !!opts.bare);
     this.apply();
+    if (opts.playing) this.play();
   }
 
-  private compileKeys(tr: KeysTrack, P: (p: Vec3, out?: THREE.Vector3) => THREE.Vector3, per: number, keep: (m: OrganMesh) => Kept, slot: (m: OrganMesh, kind: number, within?: [Vec3, Vec3]) => number, mid: (m: OrganMesh, within?: [Vec3, Vec3]) => THREE.Vector3): KeyRun {
-    const mesh = this.meshes.get(tr.part)!, base = keep(mesh);
+  private compileKeys(tr: KeysTrack, mesh: OrganMesh, P: (p: Vec3, out?: THREE.Vector3) => THREE.Vector3, per: number, keep: (m: OrganMesh) => Kept, slot: (m: OrganMesh, kind: number, within?: [Vec3, Vec3], also?: OrganMesh[]) => number, mid: (m: OrganMesh, within?: [Vec3, Vec3]) => THREE.Vector3, also: OrganMesh[]): KeyRun {
+    const base = keep(mesh);
     const chan = <T>(pick: (k: KeysTrack['keys'][number]) => T | undefined): Chan<T> | null => {
       const c: Chan<T> = { at: [], v: [], ease: [] };
       for (const k of tr.keys) { const v = pick(k); if (v !== undefined) { c.at.push(k.at); c.v.push(v); c.ease.push(k.ease ?? 'smooth'); } }
@@ -246,7 +346,7 @@ export class MotionEngine {
     const show = chan((k) => k.show), a = tr.within ? P(tr.within[0]) : null, b = tr.within ? P(tr.within[1]) : null;
     return {
       lo: a && b ? a.clone().min(b) : null, hi: a && b ? a.clone().max(b) : null, nq: new THREE.Quaternion(), ns: new THREE.Vector3(1, 1, 1), np: new THREE.Vector3(),
-      mesh, base, slot: tr.within ? slot(mesh, 0, tr.within) : -1, pivot: tr.pivot ? P(tr.pivot) : mid(mesh, tr.within), glow: tr.glow ?? 0, shown: true,
+      mesh, base, slot: tr.within ? slot(mesh, 0, tr.within, also) : -1, pivot: tr.pivot ? P(tr.pivot) : mid(mesh, tr.within), glow: tr.glow ?? 0, shown: true,
       pos: chan((k) => (k.pos ? new THREE.Vector3(...k.pos).multiplyScalar(per) : undefined)),
       rot: chan((k) => (k.quat ? new THREE.Quaternion(...k.quat).normalize() : k.rot ? new THREE.Quaternion().setFromEuler(new THREE.Euler(...k.rot)) : undefined)),
       scale: chan((k) => (k.scale === undefined ? undefined : typeof k.scale === 'number' ? new THREE.Vector3(k.scale, k.scale, k.scale) : new THREE.Vector3(...k.scale))),
@@ -256,9 +356,46 @@ export class MotionEngine {
     };
   }
 
+  /** Whole parts turned and shifted together: their meshes' own places, as they were, are what the turn starts from. */
+  private compileRigid(tr: RigidTrack, P: (p: Vec3, out?: THREE.Vector3) => THREE.Vector3, per: number, keep: (m: OrganMesh) => Kept) {
+    const base: Kept[] = [];
+    for (const p of tr.parts) for (const mesh of this.find(p)) { const k = keep(mesh); if (!base.includes(k)) base.push(k); }
+    if (!base.length) return;
+    const turn = new THREE.Vector3(...tr.turn), angle = turn.length() * (tr.amount ?? 1);
+    this.rigids.push({ base, pivot: P(tr.pivot), axis: angle > 0 ? turn.normalize() : new THREE.Vector3(0, 1, 0), angle, shift: tr.shift ? new THREE.Vector3(...tr.shift).multiplyScalar(per * (tr.amount ?? 1)) : null, curve: tr.curve });
+  }
+
+  /** A field: its lattice into a texture, one slot for everything in its box, and every material that may be drawn there taught to move. */
+  private compileField(tr: FieldTrack, P: (p: Vec3, out?: THREE.Vector3) => THREE.Vector3, per: number, meshes: OrganMesh[], keep: (m: OrganMesh) => Kept, row: (r: number, values: (k: number) => [number, number, number, number]) => void, loop: number) {
+    const s = this.slots++, k = s * 4, a = P(tr.box[0]), b = P(tr.box[1]), lo = a.clone().min(b), size = a.clone().max(b).sub(lo), [nx, ny, nz] = tr.dims, n = nx * ny * nz, which = this.fieldRuns.length;
+    const values = new Float32Array(n * 3), half = new Uint16Array(n * 4);
+    for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { const v = tr.values[i * 3 + c] * per; values[i * 3 + c] = v; half[i * 4 + c] = THREE.DataUtils.toHalfFloat(v); }
+    const tex = lattice(half, nx, ny, nz);
+    (which ? U.uMoF1 : U.uMoF0).value = tex;
+    const mask = new Uint8Array(N_CLASS).fill(tr.only ? 0 : 1);
+    for (const c of tr.only ?? []) mask[classId(c)] = 1;
+    for (const c of tr.except ?? []) mask[classId(c)] = 0;
+    row(s * 2, (x) => [read(tr.curve, x), 0, 0, 0]);
+    for (let c = 0; c < W; c++) curveData.set([c < N_CLASS ? mask[c] : 0, 0, 0, 0], ((s * 2 + 1) * W + c) * 4);
+    U.uMoId.value.set([0, 0, 0, -1], k);
+    U.uMoLo.value.set([lo.x, lo.y, lo.z, 5], k); U.uMoHi.value.set([lo.x + size.x, lo.y + size.y, lo.z + size.z, loop], k);
+    U.uMoA.value.set([1 / size.x, 1 / size.y, 1 / size.z, tr.amount ?? 1], k);
+    U.uMoB.value.set([(nx - 1) / nx, (ny - 1) / ny, (nz - 1) / nz, 0], k); U.uMoC.value.set([0.5 / nx, 0.5 / ny, 0.5 / nz, 0], k);
+    U.uMoD.value.set([s * 2, s * 2 + 1, 0, which], k);
+    for (const u of [U.uMoE, U.uMoF]) u.value.fill(0, k, k + 4);
+    this.fieldRuns.push({ lo, size, dims: tr.dims, values, curve: tr.curve, amount: tr.amount ?? 1, mask, tex });
+    // what may be drawn in the box learns to move; what lies in it may leave the box it was built in
+    const box = new THREE.Box3(lo, lo.clone().add(size)), one = new THREE.Box3();
+    for (const x of meshes) {
+      if (!mask[classId(x.material.userData.tissue)]) continue;
+      teach(x.material, true, true);
+      if (one.setFromCenterAndSize(x.userData.centre, _v.copy(x.userData.half).multiplyScalar(2)).intersectsBox(box)) { keep(x); x.frustumCulled = false; }
+    }
+  }
+
   private compileFlow(tr: FlowTrack, P: (p: Vec3, out?: THREE.Vector3) => THREE.Vector3, per: number): FlowRun {
     const paths = tr.paths.map((src) => {
-      const pts = Array.isArray(src) ? src.map((p) => P(p)) : centreLine(this.meshes.get(src.part)!.geometry, src.axis, src.n).map((p) => new THREE.Vector3(...p));   // (a part's own line is already in metres)
+      const pts = Array.isArray(src) ? src.map((p) => P(p)) : centreLine(this.find(src.part)[0].geometry, src.axis, src.n).map((p) => new THREE.Vector3(...p));   // (a part's own line is already in metres)
       const p = new Float32Array(pts.length * 3), cum = new Float32Array(pts.length);
       pts.forEach((q, i) => { q.toArray(p, i * 3); cum[i] = i ? cum[i - 1] + q.distanceTo(pts[i - 1]) : 0; });
       return { p, cum };
@@ -291,24 +428,36 @@ export class MotionEngine {
     for (const k of this.keys) if (!k.shown) this.host.show(k.mesh, true);
     for (const s of this.swaps) for (const m of s.meshes) this.host.show(m, true);
     for (const f of this.flowRuns) { f.mesh.removeFromParent(); (f.mesh.material as THREE.Material).dispose(); f.mesh.dispose(); }
-    this.kept = []; this.keys = []; this.flowRuns = []; this.swaps = []; this.flows.length = 0; this.meshes.clear();
-    this.slots = 0; U.uMoN.value = 0; U.uMoT.value = 0;
-    this.scene = null; this.motion = null; this.trace = null; this.playing = false; this.t = 0; this.phase = 0;
+    for (const f of this.fieldRuns) f.tex.dispose();
+    U.uMoF0.value = fieldNone; U.uMoF1.value = fieldNone;
+    this.kept = []; this.keys = []; this.flowRuns = []; this.swaps = []; this.rigids = []; this.fieldRuns = []; this.flows.length = 0; this.meshes.clear(); this.find = () => [];
+    this.slots = 0; U.uMoN.value = 0; U.uMoT.value = 0; U.uMoSpare.value = 0; this.spared.clear();
+    this.scene = null; this.motion = null; this.trace = null; this.traces = []; this.readout = null; this.states = null; this.world = false; this.playing = false; this.t = 0; this.phase = 0;
     this.ui?.close();
     this.host.changed();
   }
 
-  /** Where a point of a mesh (as built, in the mesh's own space) is now, if it lies in a keyed piece: for the labels,
-   *  which must follow what the shader moves. False if that piece is not drawn at this moment. */
+  /** Where a point of a mesh (as built, in the mesh's own space) is now, if the shader moves it (a keyed piece, a field): for the labels,
+   *  which must follow what the shader moves. False if that piece is not drawn at this moment. (A mesh moved whole carries its points itself.) */
   carry(mesh: OrganMesh, p: THREE.Vector3): boolean {
     for (const k of this.keys) {
-      if (k.slot < 0 || k.mesh !== mesh || p.x < k.lo!.x || p.y < k.lo!.y || p.z < k.lo!.z || p.x > k.hi!.x || p.y > k.hi!.y || p.z > k.hi!.z) continue;
-      if (!k.shown) return false;
-      p.sub(k.pivot).multiply(k.ns).applyQuaternion(k.nq).add(k.pivot).add(k.np);
-      return true;
+      if (k.slot < 0 || k.mesh !== mesh) continue;
+      if (this.world) p.applyMatrix4(mesh.matrixWorld);
+      const inside = !(p.x < k.lo!.x || p.y < k.lo!.y || p.z < k.lo!.z || p.x > k.hi!.x || p.y > k.hi!.y || p.z > k.hi!.z);
+      if (inside && k.shown) p.sub(k.pivot).multiply(k.ns).applyQuaternion(k.nq).add(k.pivot).add(k.np);
+      if (this.world) p.applyMatrix4(_m4.copy(mesh.matrixWorld).invert());
+      if (inside) return k.shown;
+    }
+    if (this.fieldRuns.length && !this.spared.has(mesh.userData.zid)) {
+      const cls = classId(mesh.material.userData.tissue);
+      _w.copy(p).applyMatrix4(mesh.matrixWorld); _d.set(0, 0, 0);
+      for (const f of this.fieldRuns) if (f.mask[cls]) readField(f, _w, f.amount * read(f.curve, this.t), _d);
+      if (_d.lengthSq() > 0) p.add(_d.applyMatrix3(_m3.setFromMatrix4(mesh.matrixWorld).invert()));
     }
     return true;
   }
+  /** how far a point of the body (in the frame the meshes hang in) is moved by the fields at this moment: for measuring */
+  fieldAt(p: THREE.Vector3, t = this.t, out = new THREE.Vector3()) { out.set(0, 0, 0); for (const f of this.fieldRuns) readField(f, p, f.amount * read(f.curve, t), out); return out; }
   /** a point given in the motion's units, in metres */
   private place(p: Vec3) { const per = this.motion?.units?.per ?? 1, o = this.motion?.units?.origin ?? [0, 0, 0]; return new THREE.Vector3(p[0] * per + o[0], p[1] * per + o[1], p[2] * per + o[2]); }
   set(t: number) { if (!this.motion) return; this.t = Math.min(1, Math.max(0, t)); this.apply(); }
@@ -326,7 +475,7 @@ export class MotionEngine {
     this.follow = true; this.phase = -1;
     this.set(Math.min(1, this.motion.phases[k].at + 1e-4));
   }
-  state() { return { key: this.scene?.key ?? null, t: this.t, playing: this.playing, phase: this.motion ? this.motion.phases[this.phase]?.name ?? null : null, kind: this.motion?.kind ?? null, speed: this.speed, frames: this.frames }; }
+  state() { return { key: this.scene?.key ?? null, t: this.t, playing: this.playing, phase: this.motion ? this.motion.phases[this.phase]?.name ?? null : null, kind: this.motion?.kind ?? null, speed: this.speed, frames: this.frames, state: this.states ? this.states.names[this.states.now] : null, slots: this.slots, rigid: this.rigids.reduce((a, r) => a + r.base.length, 0), fields: this.fieldRuns.length }; }
 
   /** Called for every frame the app draws. While playing, moves t on by the time that has passed; says whether another frame is wanted. */
   tick(now: number): boolean {
@@ -354,9 +503,15 @@ export class MotionEngine {
       if (k.col) { seg(k.col, t); _c.copy(k.col.v[_i]).lerp(k.col.v[_j], _e); seg(k.tint!, t); tint = k.tint!.v[_i] + (k.tint!.v[_j] - k.tint!.v[_i]) * _e; }
       if (k.slot < 0) {
         const o = k.mesh, kept = k.base;
-        // turned and scaled about the pivot: p' = pivot + q·(s·(p − pivot)) + move
-        o.quaternion.copy(_q); o.scale.copy(_s);
-        o.position.copy(k.pivot).multiply(_s).applyQuaternion(_q).negate().add(k.pivot).add(_v);
+        if (this.world) {
+          // on the body a mesh has a place of its own already (its vertices are stored small): the turn is laid over it
+          o.quaternion.copy(_q).multiply(kept.quaternion); o.scale.copy(kept.scale).multiply(_s);
+          o.position.copy(kept.position).sub(k.pivot).multiply(_s).applyQuaternion(_q).add(k.pivot).add(_v);
+        } else {
+          // turned and scaled about the pivot: p' = pivot + q·(s·(p − pivot)) + move
+          o.quaternion.copy(_q); o.scale.copy(_s);
+          o.position.copy(k.pivot).multiply(_s).applyQuaternion(_q).negate().add(k.pivot).add(_v);
+        }
         if (k.col) { const mat = o.material; mat.color.copy(kept.color); mat.color.r += (_c.x - mat.color.r) * tint; mat.color.g += (_c.y - mat.color.g) * tint; mat.color.b += (_c.z - mat.color.b) * tint; mat.emissive.setRGB(_c.x * tint * k.glow, _c.y * tint * k.glow, _c.z * tint * k.glow); }
         if (on !== k.shown) { k.shown = on; this.host.show(o, on); }
       } else {
@@ -370,6 +525,16 @@ export class MotionEngine {
         U.uMoF.value[i] = _c.x; U.uMoF.value[i + 1] = _c.y; U.uMoF.value[i + 2] = _c.z; U.uMoF.value[i + 3] = k.col ? tint : 0;
       }
     }
+    for (const r of this.rigids) {
+      // p' = pivot + q·(p − pivot) + shift, laid over each mesh's own place
+      const c = read(r.curve, t);
+      _q.setFromAxisAngle(r.axis, r.angle * c);
+      for (const k of r.base) {
+        k.mesh.quaternion.copy(_q).multiply(k.quaternion);
+        k.mesh.position.copy(k.position).sub(r.pivot).applyQuaternion(_q).add(r.pivot);
+        if (r.shift) k.mesh.position.addScaledVector(r.shift, c);
+      }
+    }
     for (const s of this.swaps) {
       let now = 0; for (let i = 0; i < s.at.length; i++) if (t >= s.at[i]) now = i;
       if (now !== s.now) { s.now = now; for (let i = 0; i < s.meshes.length; i++) this.host.show(s.meshes[i], i === now); }
@@ -379,7 +544,7 @@ export class MotionEngine {
     if (ph !== this.phase) {
       this.phase = ph;
       const p = m.phases[ph];
-      if ((p.look || p.frame) && this.follow) this.host.look((p.look ?? []).map((x) => this.meshes.get(x)!).filter(Boolean), p.frame ? new THREE.Box3().setFromPoints([this.place(p.frame[0]), this.place(p.frame[1])]) : null, p.from ?? null);
+      if ((p.look || p.frame) && this.follow) this.host.look((p.look ?? []).flatMap((x) => this.find(x)), p.frame ? new THREE.Box3().setFromPoints([this.place(p.frame[0]), this.place(p.frame[1])]) : null, p.from ?? null);
     }
     this.ui?.show(t, ph);
     this.host.changed();
@@ -413,71 +578,110 @@ export class MotionEngine {
 const SPEEDS = [1, 0.5, 0.25];
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>' };
+/** one graph of the player: its trace, its two layers (the second only where the line is drawn as t goes), its dots */
+interface Graph { tr: TraceTrack; plot: HTMLElement; canvas: HTMLCanvasElement; over: HTMLCanvasElement | null; dots: HTMLElement[]; cursor: HTMLElement; box: { x: number; y: number; w: number; h: number }; w: number }
+/** a number as it is printed: a true minus sign, a plus where asked for */
+const figure = (v: number, r: Readout) => { const d = r.digits ?? 0, s = Math.abs(v).toFixed(d), zero = +s === 0; return `${zero ? '' : v < 0 ? '−' : r.sign ? '+' : ''}${s}`; };
 
 export class PlayerUi {
   engine!: MotionEngine;
-  private motion: Motion | null = null; private trace: TraceTrack | null = null;
+  private motion: Motion | null = null; private readout: ReadoutTrack | null = null;
   private play: HTMLButtonElement; private scrub: HTMLInputElement; private speed: HTMLButtonElement;
   private kind: HTMLElement; private name: HTMLElement; private count: HTMLElement; private text: HTMLElement; private scale: HTMLElement; private note: HTMLElement; private list: HTMLElement; private legend: HTMLElement;
-  private graph: HTMLElement; private canvas: HTMLCanvasElement; private dots: HTMLElement[] = []; private cursor: HTMLElement; private title: HTMLElement;
-  private shownPhase = -1; private shownScrub = -1; private box = { x: 0, y: 0, w: 1, h: 1 };
+  private graphs: HTMLElement; private states: HTMLElement; private read: HTMLElement; private steady: HTMLElement; private readNote: HTMLElement;
+  private plots: Graph[] = []; private figures: { el: HTMLElement; r: Readout; shown: string }[] = [];
+  private shownPhase = -1; private shownScrub = -1;
 
   constructor(private el: HTMLElement) {
-    el.innerHTML = `<div class="pl-row"><button class="pl-play" aria-label="Play">${ICON.play}</button><button class="pl-step" data-step="-1" aria-label="Previous phase">‹</button><input class="pl-scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Moment in the sequence" /><button class="pl-step" data-step="1" aria-label="Next phase">›</button><button class="pl-speed" aria-label="Speed">1×</button></div>
+    el.innerHTML = `<div class="pl-states" hidden></div>
+      <div class="pl-row"><button class="pl-play" aria-label="Play">${ICON.play}</button><button class="pl-step" data-step="-1" aria-label="Previous phase">‹</button><input class="pl-scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Moment in the sequence" /><button class="pl-step" data-step="1" aria-label="Next phase">›</button><button class="pl-speed" aria-label="Speed">1×</button></div>
+      <div class="pl-read" hidden></div>
       <div class="pl-phase"><span class="pl-kind"></span><b class="pl-name"></b><span class="pl-count"></span></div>
       <p class="pl-text"></p>
-      <div class="pl-graph" hidden><div class="pl-title"></div><div class="pl-plot"><canvas></canvas><i class="pl-cursor"></i></div></div>
+      <div class="pl-graphs"></div>
+      <div class="pl-read pl-steady" hidden></div>
+      <p class="pl-readnote" hidden></p>
       <p class="pl-scale"></p>
       <div class="pl-legend"></div>
       <div class="pl-list"></div>
       <p class="pl-note"></p>`;
     const q = <T extends HTMLElement>(s: string) => el.querySelector(s) as T;
     this.play = q('.pl-play'); this.scrub = q('.pl-scrub'); this.speed = q('.pl-speed'); this.kind = q('.pl-kind'); this.name = q('.pl-name'); this.count = q('.pl-count'); this.text = q('.pl-text');
-    this.scale = q('.pl-scale'); this.note = q('.pl-note'); this.list = q('.pl-list'); this.legend = q('.pl-legend'); this.graph = q('.pl-graph'); this.canvas = q('canvas'); this.cursor = q('.pl-cursor'); this.title = q('.pl-title');
+    this.scale = q('.pl-scale'); this.note = q('.pl-note'); this.list = q('.pl-list'); this.legend = q('.pl-legend'); this.graphs = q('.pl-graphs'); this.states = q('.pl-states'); this.read = q('.pl-read'); this.steady = q('.pl-steady'); this.readNote = q('.pl-readnote');
     this.play.onclick = () => (this.engine.playing ? this.engine.pause() : this.engine.play());
     this.scrub.oninput = () => { this.engine.pause(); this.engine.follow = false; this.shownScrub = +this.scrub.value; this.engine.set(+this.scrub.value / 1000); };
     this.speed.onclick = () => { const s = SPEEDS[(SPEEDS.indexOf(this.engine.speed) + 1) % SPEEDS.length]; this.engine.speed = s; this.speed.textContent = `${s}×`; };
     for (const b of el.querySelectorAll<HTMLButtonElement>('.pl-step')) b.onclick = () => { this.engine.pause(); const at = this.motion!.phases[this.engine.phase].at; this.engine.step(+b.dataset.step! < 0 && this.engine.t - at > 0.02 ? this.engine.phase : this.engine.phase + +b.dataset.step!); };
-    new ResizeObserver(() => { if (this.trace && !this.el.hidden) { this.draw(); this.show(this.engine.t, this.engine.phase, true); } }).observe(this.graph);
+    new ResizeObserver(() => { if (this.plots.length && !this.el.hidden) { for (const g of this.plots) this.draw(g); this.show(this.engine.t, this.engine.phase, true); } }).observe(this.graphs);
   }
 
-  open(m: Motion, trace: TraceTrack | null, flows: { name: string; colors: Float32Array }[]) {
-    this.motion = m; this.trace = trace; this.shownPhase = -1; this.shownScrub = -1;
-    this.el.hidden = false;
+  open(m: Motion, traces: TraceTrack[], flows: { name: string; colors: Float32Array }[], readout: ReadoutTrack | null = null, states: AttachOpts['states'] | null = null, bare = false) {
+    this.motion = m; this.readout = readout; this.shownPhase = -1; this.shownScrub = -1;
+    this.el.hidden = false; this.el.classList.toggle('bare', bare); this.el.classList.toggle('of-states', !!states);
     this.kind.textContent = KIND_LABEL[m.kind]; this.kind.title = KIND_MEANS[m.kind]; this.kind.dataset.kind = m.kind;
     this.scale.textContent = `${timeScale(m)} ${KIND_MEANS[m.kind]}`;
     this.note.textContent = m.note;
     this.speed.textContent = '1×';
+    // the states this motion is one of: a row of numbered chips
+    this.states.hidden = !states;
+    if (states) {
+      this.states.innerHTML = states.names.map((n, i) => `<button data-s="${i}" class="${i === states.now ? 'on' : ''}" aria-pressed="${i === states.now}"><i>${String(i + 1).padStart(2, '0')}</i>${esc(n)}</button>`).join('');
+      for (const b of this.states.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => states.pick(+b.dataset.s!);
+      this.states.querySelector<HTMLElement>('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    // the numbers: those that follow t under the controls, the steady ones after the graphs
+    const live = readout?.items.filter((r) => r.values) ?? [], fixed = readout?.items.filter((r) => !r.values) ?? [];
+    const cell = (r: Readout) => `<div><small>${esc(r.label)}</small><b>${r.values ? '' : esc(r.text ?? '')}</b>${r.unit ? `<i>${esc(r.unit)}</i>` : ''}</div>`;
+    this.read.hidden = !live.length; this.steady.hidden = !fixed.length; this.readNote.hidden = !readout?.note;
+    this.read.innerHTML = live.map(cell).join(''); this.steady.innerHTML = fixed.map(cell).join('');
+    this.figures = live.map((r, i) => ({ el: this.read.children[i].querySelector('b') as HTMLElement, r, shown: '' }));
+    this.readNote.textContent = readout?.note ?? '';
     this.list.innerHTML = m.phases.map((p, i) => `<button data-i="${i}"><i>${i + 1}</i>${esc(p.name)}</button>`).join('');
     for (const b of this.list.querySelectorAll<HTMLButtonElement>('button')) b.onclick = () => { this.engine.pause(); this.engine.step(+b.dataset.i!); };
     const css = (c: Float32Array, k: number) => `rgb(${[0, 1, 2].map((a) => Math.round(255 * Math.min(1, Math.max(0, c[k * 3 + a])) ** (1 / 2.2))).join(',')})`;
-    const seen = new Set<string>();
+    const seen = new Set<string>(), lines = traces.flatMap((tr) => (tr.series.length > 1 ? tr.series : [])).filter((s) => !seen.has(`${s.name}|${s.color}`) && seen.add(`${s.name}|${s.color}`));
     this.legend.innerHTML = [...flows.filter((f) => !seen.has(f.name) && seen.add(f.name)).map((f) => `<span><i style="background:linear-gradient(90deg, ${css(f.colors, 0)}, ${css(f.colors, f.colors.length / 3 - 1)})"></i>${esc(f.name)}</span>`),
-      ...(trace && trace.series.length > 1 ? trace.series.map((s) => `<span><i class="line" style="background:${esc(s.color)}"></i>${esc(s.name)}</span>`) : [])].join('');
+      ...lines.map((s) => `<span><i class="line" style="background:${esc(s.color)}"></i>${esc(s.name)}</span>`)].join('');
     this.legend.hidden = !this.legend.innerHTML;
-    this.graph.hidden = !trace;
-    for (const d of this.dots) d.remove();
-    this.dots = [];
-    if (trace) {
-      this.title.textContent = `${trace.title} · ${trace.y.label}${trace.y.unit ? ` (${trace.y.unit})` : ''} against ${trace.x.label.toLowerCase()}${trace.x.unit ? ` (${trace.x.unit})` : ''}`;
-      for (const s of trace.series) { const d = document.createElement('i'); d.className = 'pl-dot'; d.style.background = s.color; this.canvas.parentElement!.appendChild(d); this.dots.push(d); }
-      this.cursor.hidden = trace.series.some((s) => s.xs);
-      this.draw();
+    // the graphs: one small plot for each trace
+    this.graphs.innerHTML = ''; this.plots = [];
+    for (const tr of traces) {
+      const g = document.createElement('div');
+      g.className = 'pl-graph';
+      g.innerHTML = `<div class="pl-title"></div><div class="pl-plot"${tr.height ? ` style="height:${Math.round(tr.height)}px"` : ''}><canvas></canvas>${tr.drawn ? '<canvas class="pl-over"></canvas>' : ''}<i class="pl-cursor"></i></div>`;
+      (g.querySelector('.pl-title') as HTMLElement).textContent = `${tr.title} · ${tr.y.label}${tr.y.unit ? ` (${tr.y.unit})` : ''} against ${tr.x.label.toLowerCase()}${tr.x.unit ? ` (${tr.x.unit})` : ''}`;
+      const plot = g.querySelector('.pl-plot') as HTMLElement, dots: HTMLElement[] = [];
+      for (const s of tr.series) { const d = document.createElement('i'); d.className = 'pl-dot'; d.style.background = s.color; plot.appendChild(d); dots.push(d); }
+      const cursor = g.querySelector('.pl-cursor') as HTMLElement;
+      cursor.hidden = tr.series.some((s) => s.xs);
+      this.graphs.appendChild(g);
+      const graph: Graph = { tr, plot, canvas: g.querySelector('canvas') as HTMLCanvasElement, over: g.querySelector('.pl-over'), dots, cursor, box: { x: 0, y: 0, w: 1, h: 1 }, w: 0 };
+      this.plots.push(graph); this.draw(graph);
     }
     this.playing(false);
   }
-  close() { this.motion = null; this.trace = null; this.el.hidden = true; }
+  close() { this.motion = null; this.readout = null; this.plots = []; this.figures = []; this.el.hidden = true; this.el.classList.remove('bare', 'of-states'); }
   playing(on: boolean) { this.play.innerHTML = on ? ICON.pause : ICON.play; this.play.setAttribute('aria-label', on ? 'Pause' : 'Play'); this.play.classList.toggle('on', on); }
 
-  /** the graph itself: drawn when the scene is opened and when the sheet changes width, not for every frame */
-  private draw() {
-    const tr = this.trace!, plot = this.canvas.parentElement!, w = plot.clientWidth, h = plot.clientHeight;
+  /** a graph itself: drawn when the scene is opened and when the sheet changes width, not for every frame */
+  private draw(gr: Graph) {
+    const tr = gr.tr, plot = gr.plot, w = plot.clientWidth, h = plot.clientHeight;
     if (w < 40 || h < 30) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2), g = this.canvas.getContext('2d')!;
-    this.canvas.width = Math.round(w * dpr); this.canvas.height = Math.round(h * dpr);
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-    const b = this.box = { x: 34, y: 6, w: w - 34 - 8, h: h - 6 - 16 };
+    gr.w = w;
+    const dpr = Math.min(devicePixelRatio || 1, 2), cols = (tr.spans ?? []).reduce((a, sp) => Math.max(a, (sp.col ?? 0) + 1), 0);
+    const b = gr.box = { x: 34, y: 6, w: w - 34 - 8 - cols * 27, h: h - 6 - 16 };
     const X = (v: number) => b.x + ((v - tr.x.min) / (tr.x.max - tr.x.min)) * b.w, Y = (v: number) => b.y + (1 - (v - tr.y.min) / (tr.y.max - tr.y.min)) * b.h;
+    const lines = (g: CanvasRenderingContext2D, alpha: number) => {
+      for (const s of tr.series) {
+        const n = s.values.length;
+        g.globalAlpha = alpha; g.strokeStyle = s.color; g.lineWidth = 1.6; g.lineJoin = 'round'; g.beginPath();
+        for (let k = 0; k < n; k++) { const x = X(s.xs ? s.xs[k] : tr.x.min + (k / (n - 1)) * (tr.x.max - tr.x.min)), y = Y(s.values[k]); if (k) g.lineTo(x, y); else g.moveTo(x, y); }
+        g.stroke(); g.globalAlpha = 1;
+      }
+    };
+    const g = gr.canvas.getContext('2d')!;
+    gr.canvas.width = Math.round(w * dpr); gr.canvas.height = Math.round(h * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
     g.font = '10px system-ui, sans-serif'; g.lineWidth = 1;
     g.strokeStyle = '#3a4049'; g.strokeRect(b.x + 0.5, b.y + 0.5, b.w, b.h);
     g.fillStyle = '#9aa0a8'; g.textAlign = 'right'; g.textBaseline = 'middle';
@@ -492,15 +696,26 @@ export class PlayerUi {
       g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = '#9aa0a8'; g.fillText(String(mk.y), b.x - 4, y);
       g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(mk.label, b.x + b.w - 3, y - 1);
     }
-    for (const s of tr.series) {
-      const n = s.values.length;
-      g.strokeStyle = s.color; g.lineWidth = 1.6; g.lineJoin = 'round'; g.beginPath();
-      for (let k = 0; k < n; k++) { const x = X(s.xs ? s.xs[k] : tr.x.min + (k / (n - 1)) * (tr.x.max - tr.x.min)), y = Y(s.values[k]); if (k) g.lineTo(x, y); else g.moveTo(x, y); }
-      g.stroke();
+    (tr.times ?? []).forEach((tm, k) => {
+      const x = Math.round(X(tm.x)) + 0.5;
+      g.setLineDash([3, 3]); g.strokeStyle = '#4a505a'; g.beginPath(); g.moveTo(x, b.y); g.lineTo(x, b.y + b.h); g.stroke(); g.setLineDash([]);
+      g.textAlign = 'left'; g.textBaseline = 'top'; g.fillStyle = '#9aa0a8'; g.fillText(tm.label, x + 3, b.y + 2 + (k % 2) * 11);
+    });
+    // stretches of the y axis, as brackets to the right of the plot, each with its word
+    for (const sp of tr.spans ?? []) {
+      const x = b.x + b.w + 6.5 + (sp.col ?? 0) * 27, y0 = Math.round(Y(Math.max(sp.from, sp.to))) + 1.5, y1 = Math.round(Y(Math.min(sp.from, sp.to))) - 0.5;
+      g.strokeStyle = '#7b828c'; g.beginPath(); g.moveTo(x - 2.5, y0); g.lineTo(x + 2.5, y0); g.moveTo(x, y0); g.lineTo(x, y1); g.moveTo(x - 2.5, y1); g.lineTo(x + 2.5, y1); g.stroke();
+      g.fillStyle = '#c9ced6'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = '9px system-ui, sans-serif'; g.fillText(sp.label, x + 4, (y0 + y1) / 2); g.font = '10px system-ui, sans-serif';
+    }
+    lines(g, gr.over ? 0.3 : 1);
+    if (gr.over) {                                                      // the same lines at full strength, uncovered as far as t has gone
+      const o = gr.over.getContext('2d')!;
+      gr.over.width = gr.canvas.width; gr.over.height = gr.canvas.height;
+      o.setTransform(dpr, 0, 0, dpr, 0, 0); o.clearRect(0, 0, w, h); lines(o, 1);
     }
   }
 
-  /** what follows t: the scrubber, the caption when the phase changes, the dot on the graph */
+  /** what follows t: the scrubber, the caption when the phase changes, the numbers, the dots on the graphs */
   show(t: number, phase: number, force = false) {
     const m = this.motion; if (!m) return;
     const v = Math.round(t * 1000);
@@ -511,14 +726,14 @@ export class PlayerUi {
       this.name.textContent = p.name; this.count.textContent = `${phase + 1} of ${m.phases.length}`; this.text.textContent = p.text;
       this.list.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === phase));
     }
-    const tr = this.trace;
-    if (tr) {
-      const b = this.box;
+    for (const f of this.figures) { const s = figure(read(f.r.values!, t), f.r); if (s !== f.shown) { f.shown = s; f.el.textContent = s; } }
+    for (const gr of this.plots) {
+      const tr = gr.tr, b = gr.box;
       for (let i = 0; i < tr.series.length; i++) {
         const s = tr.series[i], xv = s.xs ? read(s.xs, t) : tr.x.min + t * (tr.x.max - tr.x.min), yv = read(s.values, t);
         const x = b.x + ((xv - tr.x.min) / (tr.x.max - tr.x.min)) * b.w, y = b.y + (1 - (yv - tr.y.min) / (tr.y.max - tr.y.min)) * b.h;
-        this.dots[i].style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-        if (!i && !s.xs) this.cursor.style.transform = `translateX(${x.toFixed(1)}px)`;
+        gr.dots[i].style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        if (!i && !s.xs) { gr.cursor.style.transform = `translateX(${x.toFixed(1)}px)`; if (gr.over) gr.over.style.clipPath = `inset(0 ${Math.max(0, gr.w - x).toFixed(1)}px 0 0)`; }
       }
     }
   }
