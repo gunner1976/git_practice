@@ -1110,10 +1110,94 @@ On both bodies (the skin regions have the same names).
   or `fade`, and none colours a glass skin).
 - **Quiz.** "Immune response: a cut, the node, memory" (immune view).
 
+### Motion of the body: vision
+
+Open the organ **Eye** (Browse, or a double tap on an eye) and press play; or open **Visual pathway** for the two eyes
+with the stations of the brain they reach. Two motions, `vision` and `visualpath`, in `web/src/bodymotion/vision.ts`.
+Every state is labelled **schematic**: the shapes are the scanned eye (see "The eyes"), some movements and curves are
+measured, the light and the signals are drawn.
+
+- **What moves on the atlas's meshes.** The lens, the iris and the ciliary ring are moved by displacement fields worked
+  out from the eye's own meshes (its axis from the middle of the lens to the fovea, which lie on one line in this scan;
+  the lens's half-thicknesses and radius, the pupil's edge, the iris's root and the ciliary ring's inner and outer edges
+  are read off the vertices). For a near object (young eyes looking from 6 m to their near points at 14.5–20.9 cm, MRI:
+  Kasthurirangan et al. 2011) the lens is 0.33 mm thicker, its front 0.31 mm further forwards (the anterior chamber
+  shallower by that much), 0.32 mm narrower at its equator, and the ciliary ring 0.44 mm narrower; the per-dioptre
+  values by ultrasound (Ramasubramanian and Glasser 2015: +0.076 mm/D thickness, −0.055 mm/D chamber depth) agree and
+  are shown beside them. The front and back halves of the lens are stretched evenly to those amounts and the fluid
+  against them follows, fading out over about a millimetre; the zonular fibres follow the narrowing between the lens and
+  the ring. The iris (one tissue class with the ciliary body in this atlas, so it has a field of its own) is stretched
+  evenly between its edge, moved in, and its root, which stays; at near it rides forwards on the lens. The ciliary
+  muscle is lit green while it contracts. The scanned pupil is 3.2 mm across.
+- **The pupil's light reflex.** Its diameter over time is computed from measured means of 470 healthy eyes (Rattan et
+  al. 2024): 4.38 mm at rest, latency 0.23 s, constriction at 2.74 mm/s to 2.87 mm, redilation at 1.13 mm/s. The light's
+  timing and the start of redilation one latency after it goes off are drawn. Both pupils are drawn alike (the textbook:
+  light in one eye constricts both, OpenStax A&P 2e 16.3).
+- **Drawn.** The rays of light (straight segments bent at the cornea and the lens and aimed at the fovea: not traced
+  through real optics); the near object, drawn 4.5 cm from the eye; how much the pupil narrows at near (the near
+  response narrows it, Feil 2017, by an amount not taken from a source); the fibres over the retina; the paths through
+  the chiasm; the optic radiation with Meyer's loop; the pretectal nucleus, the ciliary ganglion and the short ciliary
+  nerves (the atlas has none of them); how each measured total time (0.23 s latency, the 100 ms P100 of the visual evoked
+  potential: Sharma et al. 2015) is shared out between the steps.
+- **The states.** Eye: **01 Focusing near and far** (far, a near object focused behind the retina, accommodation, near
+  in focus with the pupil narrowed, far again; the sclera, choroid and retina are taken away in this state so that the
+  lens can be seen from the side), **02 Pupillary light reflex** (this eye, with a graph of the diameter), **03 Light to
+  signal: the retina** (phototransduction in six steps; phases lead down to the retina and the real retinal neurons
+  under the microscope). Visual pathway: **01 Visual fields to the cortex** (an object on the left in blue, one on the
+  right in orange: each lands on the opposite half of both retinas, the nasal fibres cross at the chiasm, each optic tract
+  carries the opposite half-field to the lateral geniculate body and the calcarine cortex), **02 Light reflex, both
+  pupils** (light in the right eye: optic nerve, both optic tracts, both pretectal nuclei, both Edinger–Westphal nuclei,
+  both oculomotor nerves, ciliary ganglia, short ciliary nerves; both pupils narrow).
+- **Shader slots.** At most 8 (focus: two fields, one colour; fields: retina spots, geniculate bodies and calcarine
+  cortex; both pupils: two fields and five colours). The coats hidden in state 01 and every field are put back when the
+  organ is left (checked: positions, turns, scales, colours, visibility of every mesh before and after).
+- **Quiz.** "Vision: focusing near and far" and "Vision: the pathway to the cortex" (nervous view), asked on the phases
+  of states 01 of each.
+- **Organs added** (`ORGANS` in study.ts): **Visual pathway** (both eyeballs, optic nerves, chiasm, optic tracts, lateral
+  geniculate bodies, superior colliculi, oculomotor nerves and their accessory nuclei, calcarine sulcus, cuneus, lingual
+  gyrus). It is opened from the list (Browse, search) only: `noLadder: true` keeps it from becoming the first rung of the
+  zoom ladder for the structures it shares with Eye and Brain (a small check in `organOf`, main.ts).
+
+### Motion of the body: hearing
+
+Open the organ **Ear** and press play; or **Auditory pathway** for both inner ears with the stations of the brainstem
+and cortex. Two motions, `hearing` and `auditorypath`, in `web/src/bodymotion/hearing.ts`, labelled **schematic**.
+
+- **What moves on the atlas's meshes.** The malleus and incus are turned whole (a `rigid` track, no shader slot) about
+  the line through the malleus's anterior process and the incus's short process, both found on the meshes (the highest
+  half of the malleus's most forward point, the incus's most backward point); the stapes is moved whole along its own
+  axis (from the incus's long process, its nearest point, to the footplate) by what that turn gives the long process;
+  the eardrum follows the malleus by a displacement field (each point moved as if fixed to the malleus, less towards the
+  rim; only its tissue class). The two lever arms measured on these bones give 1.39 : 1 (the textbook says about 1.3 :
+  1: Young and Ng, StatPearls; eardrum 69 mm², about 20 times the footplate, ≈ 26 dB). The umbo is drawn to move 0.45
+  mm: real movements are nanometres (hair bundles respond to nanometre deflections, Fettiplace 2017), so every movement
+  is magnified enormously.
+- **Drawn.** The ear canal (straight out from the eardrum); the coil of the cochlea (2.5 turns inside the atlas's bony
+  shell about its axis of least spread, from the end by the vestibule: the atlas models the shell, not the duct); where
+  each pitch peaks along it (an exponential map between 20 Hz at the apex and 20 kHz at the base: the real map is almost
+  exponential, Greenwood 1990; Skinner et al. 2002 for the range and the length); the fluid ring in the lateral
+  semicircular canal, how far it lags and the vestibular firing rates; the superior olives, trapezoid body, lateral
+  lemnisci and acoustic radiation; how the 13 ms to the first cortical response (MEG, Parkkonen et al. 2009) is shared
+  out between the steps. Greenwood's constants, and the latencies of the auditory brainstem response, are not cited: the
+  full texts could not be read (Europe PMC's full-text service failed and the NCBI pages refused automated access).
+- **The states.** Ear: **01 Sound into the inner ear** (four cycles of a 1 kHz tone, each cycle shown in 4 s:
+  compressions down the canal, eardrum, malleus and incus as a lever, the stapes at the oval window, a wave up the coil,
+  the cochlear nerve; phases lead to the cochlea and the organ of Corti under the microscope), **02 Pitch: place along
+  the cochlea** (8 kHz near the base, 1 kHz about halfway, 125 Hz towards the apex), **03 Turning the head** (the picture
+  turns with the head, so the ear stands still: the endolymph of the lateral canal lags, the cupula in the ampulla bends,
+  green for a turn to the right, red back; a graph of the head's angle and velocity and the drawn firing). Auditory
+  pathway: **01 Ear to auditory cortex** (right cochlea, nerve VIII, cochlear nuclei, both superior olives, lateral
+  lemnisci, inferior colliculi, medial geniculate bodies, both transverse temporal gyri, more strongly the left).
+- **Shader slots.** At most 8 (sound: one field and one colour; pitch: three colours; pathway: eight colours).
+- **Quiz.** "Hearing: sound into the cochlea" and "Hearing: the auditory pathway" (nervous view), asked on the phases of
+  their first states.
+- **Organ added:** **Auditory pathway** (both ears' ossicles, eardrums and inner ears, the vestibulocochlear nerves, the
+  cochlear nuclei, inferior colliculi, medial geniculate bodies and transverse temporal gyri), from the list only.
+
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals, reproduction, hormones, urine, lymph, temperature, the immune response and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
+(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals, reproduction, hormones, urine, lymph, temperature, the immune response, vision, hearing and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
 
 ```ts
 export const heartbeat: BodyMotion = {

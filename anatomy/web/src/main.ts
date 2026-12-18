@@ -1162,7 +1162,7 @@ function spanOf(list: OrganEntry[]) {
 function organOf(o: OrganEntry): { title: string; refs: string[]; view?: View } | null {
   let best: { title: string; refs: string[]; view?: View; n: number } | null = null;
   for (const g of ORGANS) {
-    if (g.sex && g.sex !== sex) continue;
+    if ((g.sex && g.sex !== sex) || g.noLadder) continue;
     const list = g.refs.flatMap(entries);
     if (list.length < 2 || !list.includes(o) || (best && list.length >= best.n) || spanOf(list) > ORGAN_SPAN_MAX) continue;
     best = { title: g.label, refs: g.refs, view: g.view, n: list.length };

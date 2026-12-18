@@ -76,7 +76,7 @@ export const STUDY: StudySystem[] = [
     key: 'nervous', label: 'Nervous system', aamc: '3A',
     blurb: 'Central nervous system (brain, spinal cord) and peripheral nerves. Know what each brain region does, the sympathetic and parasympathetic divisions, and how the eye and ear turn a stimulus into a signal.',
     // the muscles that the nerve signals (bodymotion/nerves.ts) end in are shown faintly, so they can be seen to contract
-    layers: { nervous: 1, integumentary: GHOST, muscular: NERVE_TARGETS_OPACITY }, only: { muscular: NERVE_TARGETS }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear', 'nervesignals'],
+    layers: { nervous: 1, integumentary: GHOST, muscular: NERVE_TARGETS_OPACITY }, only: { muscular: NERVE_TARGETS }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear', 'nervesignals', 'vision', 'visualpath', 'hearing', 'auditorypath'],
   },
   {
     key: 'endocrine', label: 'Endocrine system', aamc: '3A',
@@ -161,7 +161,7 @@ export const STUDY: StudySystem[] = [
 ];
 
 /** organs worth opening on their own, for the Explore page */
-export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | 'f' }[] = [
+export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | 'f'; /** opened from the list only: never the first rung of the zoom ladder (a pathway that spans several organs) */ noLadder?: boolean }[] = [
   { label: 'Uterus and ovaries', refs: ['Female internal genitalia.g'], view: FRONT, sex: 'f' },
   { label: 'Female pelvis', refs: ['Hip bone', 'Sacrum', 'Coccyx', 'Female internal genitalia.g', 'Female external genitalia.g', 'Urinary bladder', 'Rectum', 'Female urethra', 'Pelvic autonomic nerves.g', 'Uterine artery', 'Uterine vein', 'Ovarian artery', 'Ovarian vein'], view: [0.25, 0.3, 1], sex: 'f' },
   { label: 'Vulva and clitoris', refs: ['Female external genitalia.g', 'Female urethra', 'Dorsal nerve of clitoris'], view: [0.3, -0.6, 1], sex: 'f' },
@@ -175,6 +175,9 @@ export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | '
   { label: 'Kidney', refs: ['Kidney+@l', 'Ureter@l', 'Left renal artery', 'Left renal vein', 'Intrarenal arteries of left kidney', 'Intrarenal veins of left kidney'], view: FRONT },
   { label: 'Eye', refs: ['Eye.g@r', 'Optic nerve (II)@r'], view: [-0.6, 0.2, 1] },
   { label: 'Ear', refs: ['Auditory ossicles.g@r', 'Ear.g@r', 'Inner ear.g@r', 'Vestibulocochlear nerve (VIII)@r'], view: [-1, 0.15, 0.6] },
+  // the two senses' pathways, for their motions (bodymotion/vision.ts, hearing.ts): the eyes or ears with the stations of the brain they reach
+  { label: 'Visual pathway', refs: ['Eyeball.g', 'Optic nerve (II)', 'Optic chiasm', 'Optic tract', 'Lateral geniculate body', 'Superior colliculus', 'Accessory nucleus of oculomotor nerve', 'Oculomotor nerve (III)', 'Calcarine sulcus', 'Cuneus', 'Lingual gyrus'], view: [0.1, 1, 0.35], noLadder: true },
+  { label: 'Auditory pathway', refs: ['Auditory ossicles.g', 'Tympanic membrane', 'Inner ear.g', 'Vestibulocochlear nerve (VIII)', 'Anterior cochlear nucleus', 'Posterior cochlear nucleus', 'Inferior colliculus', 'Medial geniculate body', 'Transverse temporal gyri'], view: [0.15, 0.45, -1], noLadder: true },
   { label: 'Spine', refs: ['Vertebral column.g', 'Intervertebral symphysis.g'], view: [-1, 0.05, 0.25] },
   { label: 'Knee joint', refs: ['Femur@r', 'Tibia@r', 'Fibula@r', 'Patella@r', 'Anterior cruciate ligament@r', 'Posterior cruciate ligament@r', 'Medial meniscus@r', 'Lateral meniscus@r', 'Fibular collateral ligament@r', 'Superficial part of tibial collateral ligament@r'], view: FRONT },
 ];
@@ -508,6 +511,58 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Auditory (Eustachian) tube', refs: ['Auditory tube@r'], fact: 'Joins the middle ear to the throat and evens out the air pressure on the two sides of the eardrum.' },
       { label: 'Vestibulocochlear nerve', refs: ['Vestibulocochlear nerve (VIII)@r'], fact: 'Cranial nerve VIII: carries hearing and balance signals from the inner ear to the brainstem.' },
     ],
+  },
+  // the motions of the senses (bodymotion/vision.ts, hearing.ts), asked on their phases
+  {
+    key: 'vision', label: 'Vision: focusing near and far', view: [-1, 0.15, 0.25],
+    scene: ['Eyeball.g@r', 'Optic nerve (II)@r'],
+    items: [
+      { label: 'Lens', refs: ['Lens@r'], fact: 'Rounds up when the eye looks at something near: about a third of a millimetre thicker at a young adult\'s near point, its front moving forwards into the anterior chamber.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r'], inside: true },
+      { label: 'Ciliary muscle', refs: ['Ciliary muscle@r'], fact: 'Smooth muscle under parasympathetic control (oculomotor nerve, through a ganglion behind the eye). Its contraction narrows the ring round the lens, which slackens the threads holding it.', hide: ['Sclera@r', 'Cornea@r', 'Ciliary body@r'], view: [-0.9, 0.3, 0.5], inside: true },
+      { label: 'Zonular fibres', refs: ['Zonular fibres@r'], fact: 'Taut when the eye looks far, pulling the lens flat; slack when the ring of muscle contracts, letting the elastic lens round up.', hide: ['Cornea@r', 'Iris@r', 'Aqueous humour@r', 'Sclera@r'], inside: true },
+      { label: 'Iris', refs: ['Iris@r'], fact: 'Its sphincter narrows the pupil both in bright light and when looking near (with convergence and accommodation: the near triad).', hide: ['Cornea@r', 'Aqueous humour@r'], inside: true },
+      { label: 'Cornea', refs: ['Cornea@r'], fact: 'Does about two thirds of the eye\'s focusing, but its power is fixed: it cannot change for near objects.' },
+      { label: 'Fovea', refs: ['Fovea centralis@r'], fact: 'Where the rays from the object looked at are brought together when the eye is in focus; a near image falls behind it until the lens rounds up.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r', 'Macula lutea@r'], view: [-0.5, 0.2, -1], inside: true },
+    ],
+    motion: { key: 'body:vision:focus', loop: true, phases: [] },
+  },
+  {
+    key: 'visualpath', label: 'Vision: the pathway to the cortex', view: [0.1, 1, 0.35],
+    scene: ['Eyeball.g', 'Optic nerve (II)', 'Optic chiasm', 'Optic tract', 'Lateral geniculate body', 'Accessory nucleus of oculomotor nerve', 'Oculomotor nerve (III)', 'Calcarine sulcus', 'Cuneus', 'Lingual gyrus'],
+    items: [
+      { label: 'Optic chiasm', refs: ['Optic chiasm'], fact: 'Where the fibres from the nasal half of each retina change sides; pressed from below by a pituitary tumour, both outer halves of the visual field are lost (bitemporal hemianopia).', view: [0, -1, 0.3] },
+      { label: 'Optic tract', refs: ['Optic tract'], fact: 'Behind the crossing, each one carries the opposite half of the visual field from both eyes; cut on one side, the same half of the field is lost in both eyes (homonymous hemianopia).', view: [0, -1, 0.3] },
+      { label: 'Lateral geniculate body', refs: ['Lateral geniculate body'], fact: 'The thalamic relay of vision: most fibres of the optic tract end here, and its neurons send the optic radiation to the occipital lobe.', view: [0.2, -0.8, -0.5] },
+      { label: 'Primary visual cortex (calcarine sulcus)', refs: ['Calcarine sulcus'], fact: 'On the medial face of the occipital lobe: each side sees the opposite half of what the eyes see, with the fovea given a disproportionately large area.', view: [0.9, 0.2, -0.5] },
+      { label: 'Edinger–Westphal nucleus', refs: ['Accessory nucleus of oculomotor nerve'], fact: 'Parasympathetic nucleus in the midbrain: driven from both sides by the pretectal nuclei, it narrows both pupils when one eye is lit, and contracts the ciliary muscle for near vision.', view: [0, 0.6, -1] },
+      { label: 'Oculomotor nerve (III)', refs: ['Oculomotor nerve (III)'], fact: 'The efferent limb of the pupillary light reflex and of accommodation: its parasympathetic fibres synapse in the ciliary ganglion behind the eye.', view: [0.3, -1, 0.3] },
+    ],
+    motion: { key: 'body:visualpath:fields', loop: true, phases: [] },
+  },
+  {
+    key: 'hearing', label: 'Hearing: sound into the cochlea', view: [-1, 0.25, 0.2],
+    scene: ['Auditory ossicles.g@r', 'Tympanic membrane@r', 'Auditory tube@r', 'Inner ear.g@r', 'Vestibulocochlear nerve (VIII)@r'],
+    items: [
+      { label: 'Tympanic membrane', refs: ['Tympanic membrane@r'], fact: 'About 69 mm² across, some twenty times the area of the footplate it drives: concentrating the force on the smaller area raises the pressure about twentyfold (≈ 26 dB).' },
+      { label: 'Malleus', refs: ['Malleus@r'], fact: 'Its handle is bound into the eardrum; it turns with the next bone as one lever, about an axis through its anterior process.' },
+      { label: 'Incus', refs: ['Incus@r'], fact: 'Its long process is shorter than the handle of the first bone, so the lever gains force (about 1.3 : 1, ≈ 2 dB).' },
+      { label: 'Stapes', refs: ['Stapes@r'], fact: 'Rocks in and out of the oval window, setting the perilymph of the scala vestibuli moving.', view: [0.2, 0.35, 1] },
+      { label: 'Cochlea', refs: ['Cochlea@r'], fact: 'A travelling wave runs along its basilar membrane from the base and peaks at a place set by the pitch: high near the base, low towards the apex.', view: [0.3, 0.5, 1] },
+      { label: 'Lateral semicircular canal', refs: ['Lateral semicircular canal@r'], fact: 'Nearly horizontal: turning the head makes its fluid lag and bend the cupula in its ampulla, and its nerve fires faster for a turn towards its own side.' },
+    ],
+    motion: { key: 'body:hearing:sound', loop: true, phases: [] },
+  },
+  {
+    key: 'auditorypath', label: 'Hearing: the auditory pathway', view: [0.15, 0.45, -1],
+    scene: ['Inner ear.g', 'Vestibulocochlear nerve (VIII)', 'Anterior cochlear nucleus', 'Posterior cochlear nucleus', 'Inferior colliculus', 'Medial geniculate body', 'Transverse temporal gyri'],
+    items: [
+      { label: 'Vestibulocochlear nerve (VIII)', refs: ['Vestibulocochlear nerve (VIII)'], fact: 'Carries the axons of the spiral ganglion into the brainstem at the junction of the pons and medulla; damaged, it deafens that ear alone.' },
+      { label: 'Cochlear nuclei', refs: ['Anterior cochlear nucleus', 'Posterior cochlear nucleus'], fact: 'The first synapse of the auditory pathway, on the same side as the ear; from here fibres go to the superior olives of both sides.', view: [0.2, 0.3, -1] },
+      { label: 'Inferior colliculus', refs: ['Inferior colliculus'], fact: 'Midbrain station of hearing, reached by the lateral lemniscus mostly from the opposite ear; it also drives reflex turns of the head towards a sound.', view: [0.1, 0.5, -1] },
+      { label: 'Medial geniculate body', refs: ['Medial geniculate body'], fact: 'The thalamic relay of hearing, beside the relay of vision; it projects through the acoustic radiation to the temporal lobe.', view: [0.4, -0.5, -0.8] },
+      { label: 'Primary auditory cortex (transverse temporal gyri)', refs: ['Transverse temporal gyri'], fact: 'Heschl\'s gyri on the upper surface of the temporal lobe: they keep the place map of pitch, and each receives both ears, so a lesion on one side deafens neither ear.', view: [0.3, 1, -0.2] },
+    ],
+    motion: { key: 'body:auditorypath:path', loop: true, phases: [] },
   },
   {
     key: 'endocrine', label: 'Endocrine glands', view: FRONT, ghost: ['integumentary'],
