@@ -504,7 +504,7 @@ export const TOPICS: QuizTopic[] = [
     key: 'gait', label: 'Walking: the gait cycle', view: [1, 0.08, 0.25],
     scene: ['Muscles of lower limb.g', 'Bones of lower limb.g'],
     items: [
-      { label: 'Gluteus medius', refs: ['Gluteus medius muscle'], fact: 'Abducts the hip. While one leg stands alone it holds the pelvis level over it; when it is weak the pelvis drops on the side of the swinging leg (Trendelenburg sign) and the walk waddles.', view: [0.8, 0.1, -0.6] },
+      { label: 'Gluteus medius', refs: ['Gluteus medius muscle'], fact: 'Abducts the hip. While one leg stands alone it holds the pelvis level over it; when it is weak the pelvis drops on the side of the swinging leg (Trendelenburg sign); when both sides are weak the walk waddles.', view: [0.8, 0.1, -0.6] },
       { label: 'Gluteus maximus', refs: ['Gluteus maximus muscle'], fact: 'The largest extensor of the hip. It steadies the hip as the heel strikes and weight comes onto the leg, and works hardest in climbing stairs and rising from a chair.', view: BACK },
       { label: 'Iliopsoas', refs: ['Iliopsoas muscle.g'], fact: 'The strongest flexor of the hip, from the lumbar spine and the inside of the pelvis to the lesser trochanter of the femur. After toe off it swings the thigh forwards.', inside: true },
       { label: 'Quadriceps femoris', refs: ['Vastus lateralis muscle', 'Vastus medialis muscle', 'Vastus intermedius muscle', 'Rectus femoris muscle'], fact: 'Straightens the knee. Just after heel strike it lets the knee bend about 15 degrees while lengthening under load (an eccentric contraction), absorbing the shock; when it is weak the knee is locked straight instead.' },

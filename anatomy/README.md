@@ -528,16 +528,16 @@ as graphs with the gait events marked, the eight gait phases as captions, and li
 - **What drives it: recorded data**, the means of young adults walking, in `web/src/bodymotion/gaitdata.ts`, written by
   `pipeline/gait/build.py` from what `pipeline/gait/fetch.py` downloads (only the files needed are read out of the
   archives). Hip, knee and ankle angles over the stride, and the gait events written into the trial files (heel strike
-  and toe off of each foot): 24 young adults walking overground at their comfortable and their fast speed (Fukuchi,
-  Fukuchi and Duarte 2018, PeerJ; data on figshare, CC BY 4.0). Shoulder and elbow angles (the Plug-in Gait full-body
+  and toe off of each foot): young adults walking overground (angles of 24 at comfortable and 23 at fast speed, events of 20 and 22) at their comfortable and their fast speed (Fukuchi,
+  Fukuchi and Duarte 2018, PeerJ, CC BY 4.0; data on figshare, which lists no licence of its own). Shoulder and elbow angles (the Plug-in Gait full-body
   model) of 10 young adults, and the EMG envelopes of tibialis anterior, gastrocnemius, vastus lateralis, rectus
   femoris, biceps femoris and semitendinosus of 13, at their preferred speed (Van Criekinge et al. 2023, Sci Data; data
-  CC0). The phases, their names and what the muscles do in them are textbook gait analysis (Pirker and Katzenschlager
+  CC0). The phases, their names and what the muscles do in them are textbook gait analysis (the phases as in Pirker and Katzenschlager
   2017, open access).
 - **The numbers it shows.** Comfortable speed: stride 1.05 s (114 steps a minute), 1.25 m/s, toe off at 62 % of the
   stride, the other foot off at 12 % and down at 50 %: double support 12 % + 12 %. Fast: 0.95 s (126 a minute),
   1.59 m/s, toe off at 60 %, double support 10 % + 10 %. Each is a mean over participants, from their own strides.
-- **The phases.** Initial contact (heel strike), loading response (to foot flat), mid-stance, terminal stance (heel
+- **The phases.** Initial contact (heel strike), loading response (to the other foot's toe off), mid-stance, terminal stance (heel
   off), pre-swing (toe off), initial swing, mid-swing, terminal swing. The moments between them are found in the curves:
   foot flat and heel off where the recorded angle of the foot to the floor passes ±2° (a drawn threshold), the other
   foot's toe off and heel strike and this foot's toe off from the recorded events, the feet side by side from this
