@@ -16,7 +16,7 @@
 import * as THREE from 'three';
 import type { OrganMesh } from './loader';
 import { CENTRE_LO, CENTRE_SPAN, N_CLASS, classId, organHash, sectionDepthMaterial, sssMaskMaterial } from './materials';
-import { KIND_LABEL, KIND_MEANS, MAX_FIELDS, MAX_SLOTS, at as read, centreLine, checkMotion, phaseAt, timeScale, tracksOf, type Curve, type DeformTrack, type Ease, type FieldTrack, type FlowTrack, type KeysTrack, type Motion, type Moving, type Readout, type ReadoutTrack, type RigidTrack, type TraceTrack, type Vec3 } from './motionspec';
+import { KIND_LABEL, KIND_MEANS, MAX_FIELDS, MAX_HINGES, MAX_LIMBS, MAX_SLOTS, at as read, centreLine, checkMotion, phaseAt, timeScale, tracksOf, type Curve, type DeformTrack, type Ease, type FieldTrack, type FlowTrack, type KeysTrack, type LimbsTrack, type Motion, type Moving, type Readout, type ReadoutTrack, type RigidTrack, type TraceTrack, type Vec3 } from './motionspec';
 
 // ---------------------------------------------------------------- the shader side
 /** samples in a row of the curve texture; each slot has two rows: its curve (or colours), and its delay along the axis
@@ -24,8 +24,14 @@ import { KIND_LABEL, KIND_MEANS, MAX_FIELDS, MAX_SLOTS, at as read, centreLine, 
 const W = 128;
 /** two more rows after the slots': the organs a field leaves alone (those a rigid track moves whole), each by the middle of its box and its hash; and, by hash (two hashes to a sample), whether any such organ has it, so that most vertices need not read the list */
 const SPARE_ROW = MAX_SLOTS * 2;
-const curveData = new Float32Array(W * (MAX_SLOTS * 2 + 2) * 4);
-const curveTex = new THREE.DataTexture(curveData, W, MAX_SLOTS * 2 + 2, THREE.RGBAFormat, THREE.FloatType);
+/** and the rows of a limbs track: one for each limb's numbers (see compileLimbs), then one for each hinge's angle over the cycle */
+const LIMB_ROW = MAX_SLOTS * 2 + 2, HINGE_ROW = LIMB_ROW + MAX_LIMBS;
+/** and a second row of the organs left alone (the first holds W of them): the bones of four limbs are some 120 organs */
+const SPARE2_ROW = HINGE_ROW + MAX_LIMBS * MAX_HINGES;
+/** and the skin that belongs to an arm (its named regions: where the hand lies against the hip, nothing else tells them apart), with its own row of hashes */
+const ARMSKIN_ROW = SPARE2_ROW + 1, ROWS = ARMSKIN_ROW + 2;
+const curveData = new Float32Array(W * ROWS * 4);
+const curveTex = new THREE.DataTexture(curveData, W, ROWS, THREE.RGBAFormat, THREE.FloatType);
 curveTex.minFilter = curveTex.magFilter = THREE.NearestFilter; curveTex.generateMipmaps = false;
 const arr = () => new Float32Array(MAX_SLOTS * 4);
 /** a field's lattice is a small 3D texture of half floats (which every WebGL 2 device can read between the points of); with no field, one empty point */
@@ -44,7 +50,7 @@ const fieldNone = lattice(new Uint16Array(4), 1, 1, 1);
  *  A field (Id.w below zero: it belongs to no one organ): Lo, Hi its box; A: 1 / the box's size, amount; B, C: where in its texture a place
  *  in the box is read (scale, offset); D: curve row, class row, nothing, which of the field textures. */
 const U = {
-  uMoN: { value: 0 }, uMoT: { value: 0 }, uMoTex: { value: curveTex }, uMoF0: { value: fieldNone }, uMoF1: { value: fieldNone }, uMoSpare: { value: 0 },
+  uMoN: { value: 0 }, uMoLimbs: { value: 0 }, uMoArmSkin: { value: 0 }, uMoLift: { value: 0 }, uMoT: { value: 0 }, uMoTex: { value: curveTex }, uMoF0: { value: fieldNone }, uMoF1: { value: fieldNone }, uMoSpare: { value: 0 },
   uMoId: { value: arr() }, uMoLo: { value: arr() }, uMoHi: { value: arr() }, uMoA: { value: arr() }, uMoB: { value: arr() }, uMoC: { value: arr() }, uMoD: { value: arr() }, uMoE: { value: arr() }, uMoF: { value: arr() },
 };
 const GLSL_READ = /* glsl */`
@@ -57,22 +63,59 @@ const GLSL_READ = /* glsl */`
     float f = (loop > 0.5 ? fract(x) : clamp(x, 0.0, 1.0)) * ${W - 1}.0; int i = int(floor(f)); if (i > ${W - 2}) i = ${W - 2};
     return mix(texelFetch(uMoTex, ivec2(i, int(row + 0.5)), 0), texelFetch(uMoTex, ivec2(i + 1, int(row + 0.5)), 0), f - float(i));
   }`;
+/** A limbs track: how much a place (in the body's frame) belongs to a leg or an arm, as the movement rig (motion.ts) weighs it.
+ *  A leg: below the oblique plane of the groin, on its own side of the midline (shared across it). An arm: within reach of
+ *  the line of its bones at that height (generous outwards, tight inwards, where the chest wall, the hip and the thigh are). */
+const GLSL_LIMBS = /* glsl */`
+  // is this vertex's organ one that a rigid or limbs track moves whole? (looked up only for the few whose hash is on the list)
+  bool moSparedOrgan() {
+    if (uMoSpare <= 0 || texelFetch(uMoTex, ivec2(int(organ.y * 255.0 + 0.5) / 2, ${SPARE_ROW + 1}), 0).r < 0.5) return false;
+    for (int j = 0; j < ${2 * W}; j++) { if (j >= uMoSpare) break; vec4 sp = texelFetch(uMoTex, j < ${W} ? ivec2(j, ${SPARE_ROW}) : ivec2(j - ${W}, ${SPARE2_ROW}), 0); if (abs(organ.y - sp.w) < 0.002 && all(lessThan(abs(ocentre - sp.xyz), vec3(0.000005)))) return true; }
+    return false;
+  }
+  bool moArmSkin() {
+    if (uMoArmSkin <= 0 || texelFetch(uMoTex, ivec2(int(organ.y * 255.0 + 0.5) / 2, ${ARMSKIN_ROW + 1}), 0).r < 0.5) return false;
+    for (int j = 0; j < ${W}; j++) { if (j >= uMoArmSkin) break; vec4 sp = texelFetch(uMoTex, ivec2(j, ${ARMSKIN_ROW}), 0); if (abs(organ.y - sp.w) < 0.002 && all(lessThan(abs(ocentre - sp.xyz), vec3(0.000005)))) return true; }
+    return false;
+  }
+  vec4 moLm(int L, int i) { return texelFetch(uMoTex, ivec2(i, ${LIMB_ROW} + L), 0); }
+  float moLegW(int L, vec3 p, float s) {
+    vec4 a = moLm(L, 1), b = moLm(L, 2);
+    if (p.x * s < -0.005 || p.y > a.y + 0.12) return 0.0;
+    return smoothstep(a.w, b.w, dot(p - a.xyz, b.xyz)) * smoothstep(-0.005, 0.025, p.x * s);
+  }
+  // own: the arm's own skin (all of it is the arm's, down its length); otherwise what lies within its reach, and below the
+  // armpit only what is part of the arm (\`below\`: 0 lets whatever is in reach follow only near the shoulder)
+  float moArmW(int L, vec3 p, float s, bool own, bool below) {
+    vec4 sh = moLm(L, 1), el = moLm(L, 2), wr = moLm(L, 3), tp = moLm(L, 4), e = moLm(L, 5);
+    if (own) return p.x * s < 0.02 || p.y > sh.y + 0.09 ? 0.0 : smoothstep(-0.04, 0.075, dot(p - sh.xyz, normalize(el.xyz - sh.xyz)));
+    if (p.x * s < 0.06 || p.y > sh.y + 0.09 || p.y < tp.y - 0.05 || (!below && sh.y - p.y > 0.16)) return 0.0;
+    vec3 a = wr.xyz, b = tp.xyz; float inner = wr.w, band = 0.018;
+    if (p.y > el.y) { a = sh.xyz; b = el.xyz; } else if (p.y > wr.y) { a = el.xyz; b = wr.xyz; }
+    if (p.y > el.y + 0.05) { inner = sh.w; band = 0.012; } else if (p.y > wr.y) { inner = el.w; band = 0.009; }
+    float t = clamp((a.y - p.y) / (a.y - b.y), -0.4, 1.2);
+    float dx = (p.x - mix(a.x, b.x, t)) * s, dz = p.z - mix(a.z, b.z, t);
+    float within = dx >= 0.0 ? 1.0 - smoothstep(e.x, e.x + 0.025, dx) : 1.0 - smoothstep(inner, inner + band, -dx);
+    return within * (1.0 - smoothstep(e.y, e.y + 0.02, abs(dz))) * smoothstep(-0.04, 0.075, dot(p - sh.xyz, normalize(el.xyz - sh.xyz))) * (below ? 1.0 : 1.0 - smoothstep(0.10, 0.16, sh.y - p.y));
+  }`;
 const pars = (vs: string, colour: boolean) => /* glsl */`
   ${vs.includes('attribute vec2 organ') ? '' : 'attribute vec2 organ;'} ${vs.includes('attribute vec3 ocentre') ? '' : 'attribute vec3 ocentre;'}
-  uniform int uMoN; uniform int uMoSpare; uniform float uMoT; uniform highp sampler2D uMoTex; uniform highp sampler3D uMoF0; uniform highp sampler3D uMoF1;
+  uniform int uMoN; uniform int uMoLimbs; uniform int uMoArmSkin; uniform float uMoLift; uniform int uMoSpare; uniform float uMoT; uniform highp sampler2D uMoTex; uniform highp sampler3D uMoF0; uniform highp sampler3D uMoF1;
   uniform vec4 uMoId[${MAX_SLOTS}]; uniform vec4 uMoLo[${MAX_SLOTS}]; uniform vec4 uMoHi[${MAX_SLOTS}]; uniform vec4 uMoA[${MAX_SLOTS}]; uniform vec4 uMoB[${MAX_SLOTS}];
   uniform vec4 uMoC[${MAX_SLOTS}]; uniform vec4 uMoD[${MAX_SLOTS}]; uniform vec4 uMoE[${MAX_SLOTS}]; uniform vec4 uMoF[${MAX_SLOTS}];
   ${colour ? 'flat varying vec4 vMoK; varying vec2 vMoU; varying vec4 vMoCol;' : ''}
   vec3 moRot(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
   ${GLSL_READ}
+  ${GLSL_LIMBS}
 `;
 const body = (normals: boolean, colour: boolean) => /* glsl */`
   vec3 moPos = position, moField = vec3(0.0);
   float moSpared = -1.0;
   ${normals ? 'vec3 moNrm = normal;' : ''}
   ${colour ? 'vMoK = vec4(-1.0, -1.0, 0.0, 0.0); vMoU = vec2(0.0); vMoCol = vec4(0.0);' : ''}
-  if (uMoN > 0) {
+  if (uMoN > 0 || uMoLimbs > 0) {
     vec3 moW = (modelMatrix * vec4(position, 1.0)).xyz;                 // where the vertex was built, in the frame the meshes hang in
+    moW.y -= uMoLift;                                                   // (less the lift of the whole body by a limbs track: its numbers are in the body as it stands)
     for (int i = 0; i < ${MAX_SLOTS}; i++) {
       if (i >= uMoN) break;
       vec4 id = uMoId[i];
@@ -81,10 +124,8 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
         vec3 ff = (moW - uMoLo[i].xyz) * uMoA[i].xyz;
         if (any(lessThan(ff, vec3(0.0))) || any(greaterThan(ff, vec3(1.0)))) continue;
         if (texelFetch(uMoTex, ivec2(int(organ.x * 255.0 + 0.5), int(uMoD[i].y + 0.5)), 0).r < 0.5) continue;
-        if (moSpared < -0.5) {                                          // (a part that a rigid track moves whole is carried by that alone: asked once for a vertex, and only of the few whose hash is on the list)
-          moSpared = 0.0;
-          if (uMoSpare > 0 && texelFetch(uMoTex, ivec2(int(organ.y * 255.0 + 0.5) / 2, ${SPARE_ROW + 1}), 0).r > 0.5)
-            for (int j = 0; j < ${W}; j++) { if (j >= uMoSpare) break; vec4 sp = texelFetch(uMoTex, ivec2(j, ${SPARE_ROW}), 0); if (abs(organ.y - sp.w) < 0.002 && all(lessThan(abs(ocentre - sp.xyz), vec3(0.000005)))) { moSpared = 1.0; break; } }
+        if (moSpared < -0.5) {                                          // (a part that a rigid track moves whole is carried by that alone: asked once for a vertex)
+          moSpared = moSparedOrgan() ? 1.0 : 0.0;
           if (moSpared > 0.5) continue;
         }
         vec3 fq = ff * uMoB[i].xyz + uMoC[i].xyz;
@@ -125,6 +166,49 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
       if (ws) { moPos = (inverse(modelMatrix) * vec4(moPos, 1.0)).xyz; ${normals ? 'moNrm = normalize(inverse(mat3(modelMatrix)) * moNrm);' : ''} }
     }
     if (moField != vec3(0.0)) moPos += inverse(mat3(modelMatrix)) * moField;   // (the fields' moves, in the frame the meshes hang in, brought into the mesh's own)
+    if (uMoLimbs > 0) {                                                 // limbs: soft tissue turned at the joints (bones are moved whole, by their meshes' places)
+      int cls = int(organ.x * 255.0 + 0.5);
+      // (a bone is moved whole, by its mesh; so is the articular cartilage that is part of the same organ: looked up for cartilage only, the list being long)
+      if (cls == ${classId('cartilage')} && moSpared < -0.5) moSpared = moSparedOrgan() ? 1.0 : 0.0;
+      if (cls != ${classId('bone')} && cls != ${classId('hair')} && moSpared < 0.5) {   // (hair hangs from the head, which a limb does not carry)
+        // the skin is one continuous surface, weighed point by point; anything else belongs to the part of the body its
+        // middle lies in (a muscle of the thigh does not follow the hand that hangs beside it; nor a sheet of fascia)
+        bool cont = cls == ${classId('skin')} || cls == ${classId('skin_in')};
+        vec3 oc = ocentre * ${CENTRE_SPAN.toFixed(1)} + vec3(${CENTRE_LO.x.toFixed(1)}, ${CENTRE_LO.y.toFixed(1)}, ${CENTRE_LO.z.toFixed(1)});
+        // (the skin: an arm's own regions go with the arm and not the leg; the rest of the skin follows an arm only near the shoulder)
+        bool own = cont && moArmSkin();
+        int zone = 0; float armHere = 0.0;
+        for (int L = 0; L < ${MAX_LIMBS}; L++) {
+          if (L >= uMoLimbs) break;
+          vec4 h = moLm(L, 0);
+          if (h.x < 0.5) continue;
+          if (own) armHere = max(armHere, moArmW(L, moW, h.w, true, true)); else if (!cont && moArmW(L, oc, h.w, false, true) > 0.5) zone = 1;
+        }
+        if (!cont && zone == 0) for (int L = 0; L < ${MAX_LIMBS}; L++) { if (L >= uMoLimbs) break; vec4 h = moLm(L, 0); if (h.x < 0.5 && moLegW(L, oc, h.w) > 0.5) zone = 2; }
+        vec3 q = moW;
+        ${normals ? 'vec3 qn = normalize(mat3(modelMatrix) * moNrm);' : ''}
+        for (int L = 0; L < ${MAX_LIMBS}; L++) {
+          if (L >= uMoLimbs) break;
+          vec4 h = moLm(L, 0);
+          int n = int(h.y + 0.5);
+          float m = 0.0;
+          if (h.x > 0.5) { if (cont || zone != 2) m = moArmW(L, moW, h.w, own, zone == 1); if (!cont && zone == 0) n = 1; }   // (what lies on the trunk follows the shoulder only, and only near it)
+          else if (cont || zone != 1) m = moLegW(L, moW, h.w) * (1.0 - armHere);
+          if (m <= 0.0) continue;
+          for (int k = ${MAX_HINGES - 1}; k >= 0; k--) {                // the farthest joint first, each by its weight at rest: forward kinematics in the rest frame
+            if (k >= n) continue;
+            vec4 c = moLm(L, 8 + 3 * k), x = moLm(L, 9 + 3 * k);
+            float w = k > 0 ? m * smoothstep(c.w, x.w, dot(moW - c.xyz, moLm(L, 10 + 3 * k).xyz)) : m;
+            if (w <= 0.0) continue;
+            float an = 0.5 * w * moCurve(float(${HINGE_ROW} + L * ${MAX_HINGES} + k), uMoT, h.z).r;
+            vec4 rq = vec4(x.xyz * sin(an), cos(an));
+            q = c.xyz + moRot(rq, q - c.xyz);
+            ${normals ? 'qn = moRot(rq, qn);' : ''}
+          }
+        }
+        if (q != moW) { moPos += inverse(mat3(modelMatrix)) * (q - moW); ${normals ? 'moNrm = normalize(inverse(mat3(modelMatrix)) * qn);' : ''} }
+      }
+    }
   }
 `;
 function patchVertex(vs: string, normals: boolean, colour: boolean): string {
@@ -179,6 +263,8 @@ export interface PlayerHost {
   changed(): void;
   /** move the view to these, or to this box */
   look(meshes: OrganMesh[], box: THREE.Box3 | null, from: Vec3 | null): void;
+  /** raise (+) or lower the whole body by this much, metres (a limbs track's `lift`; 0 puts it back) */
+  lift?(y: number): void;
 }
 /** How a motion is taken up, where it is not a microscopic scene's. */
 export interface AttachOpts {
@@ -199,6 +285,8 @@ interface KeyRun { mesh: OrganMesh; base: Kept; slot: number; /** a keyed piece:
 interface FlowRun { mesh: THREE.InstancedMesh; n: number; paths: { p: Float32Array; cum: Float32Array }[]; order: Float32Array; off: Float32Array; travel: Float32Array | null; laps: number; emit: [number, number] | null; life: number; hold: number; radius: number; colors: Float32Array; bright: number; name: string }
 interface SwapRun { meshes: OrganMesh[]; at: number[]; now: number }
 interface RigidRun { base: Kept[]; pivot: THREE.Vector3; axis: THREE.Vector3; angle: number; shift: THREE.Vector3 | null; curve: Curve }
+/** a limbs track as taken up: each limb's hinges (centre, axis, curve, and what each carries), its bones by depth, and how it tells what belongs to it */
+interface LimbRun { kind: 'leg' | 'arm'; s: number; hinges: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; along: THREE.Vector3; from: number; to: number }[]; bones: { base: Kept; depth: number }[]; p: Float32Array }
 interface FieldRun { lo: THREE.Vector3; size: THREE.Vector3; dims: [number, number, number]; values: Float32Array; curve: Curve; amount: number; mask: Uint8Array; tex: THREE.Data3DTexture }
 interface Kept { mesh: OrganMesh; position: THREE.Vector3; quaternion: THREE.Quaternion; scale: THREE.Vector3; color: THREE.Color; emissive: THREE.Color; culled: boolean }
 
@@ -214,6 +302,7 @@ function seg(c: { at: number[]; ease?: Ease[] }, t: number) {
 }
 const _v = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quaternion(), _c = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1);
 const _w = new THREE.Vector3(), _d = new THREE.Vector3(), _m4 = new THREE.Matrix4(), _m3 = new THREE.Matrix3();
+const _w2 = new THREE.Vector3(), _q2 = new THREE.Quaternion(), _Q = new THREE.Quaternion(), _V = new THREE.Vector3();
 const ball = new THREE.IcosahedronGeometry(1, 1);
 /** a lattice of moves read at a place (in the lattice's own frame), between its points: added to `out` times k */
 function readField(f: FieldRun, p: THREE.Vector3, k: number, out: THREE.Vector3) {
@@ -241,6 +330,7 @@ export class MotionEngine {
   private find: (ref: string) => OrganMesh[] = () => [];
   private world = false;
   private keys: KeyRun[] = []; private flowRuns: FlowRun[] = []; private swaps: SwapRun[] = []; private kept: Kept[] = []; private rigids: RigidRun[] = []; private fieldRuns: FieldRun[] = [];
+  private limbRuns: LimbRun[] = []; private lift: Curve | null = null; private limbBones = new Set<string>(); private armSkin = new Map<string, OrganMesh>();
   private slots = 0; private last = 0; private spared = new Set<string>();
   private ui: PlayerUi | null = null;
   /** the graphs of the motion (`trace`: the first of them), and its live numbers */
@@ -318,18 +408,29 @@ export class MotionEngine {
       else if (tr.kind === 'readout') this.readout = tr;
       else if (tr.kind === 'rigid') this.compileRigid(tr, P, per, keep);
       else if (tr.kind === 'field') { if (this.slots < MAX_SLOTS && this.fieldRuns.length < MAX_FIELDS) this.compileField(tr, P, per, meshes, keep, row, flags & 1); }
+      else if (tr.kind === 'limbs') this.compileLimbs(tr, P, per, meshes, keep, flags & 1);
     }
     this.trace = this.traces[0] ?? null;
     // what a rigid track moves whole, a field leaves alone (a rib's own cartilage facets go with the rib, not with the field as well)
     const spared = new Map<string, OrganMesh>();
     if (this.fieldRuns.length) for (const r of this.rigids) for (const k of r.base) spared.set(k.mesh.userData.zid, k.mesh);
+    for (const r of this.limbRuns) for (const b of r.bones) spared.set(b.base.mesh.userData.zid, b.base.mesh);
     let ns = 0;
     curveData.fill(0, (SPARE_ROW + 1) * W * 4, (SPARE_ROW + 2) * W * 4);
     for (const x of spared.values()) { curveData[((SPARE_ROW + 1) * W + (organHash(x.userData.organ.id) >> 1)) * 4] = 1; }
-    for (const x of spared.values()) { if (ns >= W) break; const c = x.userData.centre, q = (a: number) => Math.round(THREE.MathUtils.clamp((c.getComponent(a) - CENTRE_LO.getComponent(a)) / CENTRE_SPAN, 0, 1) * 65535) / 65535; curveData.set([q(0), q(1), q(2), organHash(x.userData.organ.id) / 255], (SPARE_ROW * W + ns++) * 4); }
+    for (const x of spared.values()) { if (ns >= 2 * W) { console.warn('motion: more organs moved whole than the shader can leave alone'); break; } const c = x.userData.centre, q = (a: number) => Math.round(THREE.MathUtils.clamp((c.getComponent(a) - CENTRE_LO.getComponent(a)) / CENTRE_SPAN, 0, 1) * 65535) / 65535; curveData.set([q(0), q(1), q(2), organHash(x.userData.organ.id) / 255], ((ns < W ? SPARE_ROW * W + ns : SPARE2_ROW * W + ns - W)) * 4); ns++; }
     U.uMoSpare.value = ns; this.spared = new Set(spared.keys());
+    curveData.fill(0, ARMSKIN_ROW * W * 4, (ARMSKIN_ROW + 2) * W * 4);
+    let na = 0;
+    for (const x of this.armSkin.values()) {
+      if (na >= W) break;
+      const c = x.userData.centre, q = (a: number) => Math.round(THREE.MathUtils.clamp((c.getComponent(a) - CENTRE_LO.getComponent(a)) / CENTRE_SPAN, 0, 1) * 65535) / 65535;
+      curveData.set([q(0), q(1), q(2), organHash(x.userData.organ.id) / 255], (ARMSKIN_ROW * W + na++) * 4);
+      curveData[((ARMSKIN_ROW + 1) * W + (organHash(x.userData.organ.id) >> 1)) * 4] = 1;
+    }
+    U.uMoArmSkin.value = na;
     curveTex.needsUpdate = true;
-    U.uMoN.value = this.slots;
+    U.uMoN.value = this.slots; U.uMoLimbs.value = this.limbRuns.length;
     this.t = Math.min(1, Math.max(0, opts.t ?? 0)); this.phase = -1; this.playing = false; this.speed = 1; this.follow = false;
     if (withUi) this.ui?.open(m, this.traces, this.flowRuns.map((f) => ({ name: f.name, colors: f.colors })), this.readout, this.states, !!opts.bare);
     this.apply();
@@ -393,6 +494,102 @@ export class MotionEngine {
     }
   }
 
+  /**
+   * Limbs: each limb's numbers into a row of the curve texture (texel 0: leg 0 or arm 1, hinges, whether it loops, the
+   * side's sign; a leg's texels 1, 2: a point of the groin's plane and where the leg begins, the way into it and where it
+   * is whole; an arm's texels 1 to 4: shoulder, elbow, wrist and fingertip with the inward reach below each, texel 5: its
+   * outward and forward reach; texels 8, 9, 10 and on, three to a hinge: centre and `from`, axis and `to`, `along`), each
+   * hinge's angle into a row of its own; every material that may be drawn in a limb learns to move.
+   */
+  private compileLimbs(tr: LimbsTrack, P: (p: Vec3, out?: THREE.Vector3) => THREE.Vector3, per: number, meshes: OrganMesh[], keep: (m: OrganMesh) => Kept, loop: number) {
+    const set = (r: number, i: number, v: [number, number, number, number]) => curveData.set(v, (r * W + i) * 4);
+    const region = new THREE.Box3();
+    tr.limbs.slice(0, MAX_LIMBS).forEach((l, L) => {
+      const r = LIMB_ROW + L, s = l.side === 'l' ? 1 : -1, hinges = l.hinges.slice(0, MAX_HINGES);
+      curveData.fill(0, r * W * 4, (r + 1) * W * 4);
+      set(r, 0, [l.kind === 'arm' ? 1 : 0, hinges.length, loop, s]);
+      const p = new Float32Array(16);
+      if (l.kind === 'leg' && l.groin) {
+        const a = P(l.groin.at), d = new THREE.Vector3(...l.groin.dir).normalize();
+        set(r, 1, [a.x, a.y, a.z, l.groin.from * per]); set(r, 2, [d.x, d.y, d.z, l.groin.to * per]);
+        p.set([a.x, a.y, a.z, l.groin.from * per, d.x, d.y, d.z, l.groin.to * per]);
+        region.union(new THREE.Box3(new THREE.Vector3(s > 0 ? -0.03 : -1, -1, -1), new THREE.Vector3(s > 0 ? 1 : 0.03, a.y + 0.12, 1)));
+      } else if (l.line && l.inner) {
+        const pts = l.line.map((q) => P(q));
+        pts.forEach((q, i) => { set(r, 1 + i, [q.x, q.y, q.z, i < 3 ? l.inner![i] * per : 0]); p.set([q.x, q.y, q.z, i < 3 ? l.inner![i] * per : 0], i * 4); });
+        set(r, 5, [(l.outer ?? 0.1) * per, (l.depth ?? 0.075) * per, 0, 0]);
+        region.union(new THREE.Box3().setFromPoints(pts).expandByScalar(0.16));
+      }
+      const run: LimbRun = { kind: l.kind, s, hinges: [], bones: [], p };
+      hinges.forEach((h, k) => {
+        const c = P(h.centre), axis = new THREE.Vector3(...h.axis).normalize(), along = new THREE.Vector3(...(h.along ?? [0, -1, 0])).normalize();
+        set(r, 8 + 3 * k, [c.x, c.y, c.z, (h.from ?? 0) * per]); set(r, 9 + 3 * k, [axis.x, axis.y, axis.z, (h.to ?? 0) * per]); set(r, 10 + 3 * k, [along.x, along.y, along.z, 0]);
+        const hr = HINGE_ROW + L * MAX_HINGES + k;
+        for (let i = 0; i < W; i++) curveData.set([read(h.curve, i / (W - 1)), 0, 0, 0], (hr * W + i) * 4);
+        run.hinges.push({ c, axis, curve: h.curve, along, from: (h.from ?? 0) * per, to: (h.to ?? 0) * per });
+      });
+      for (const ref of l.skin ?? []) for (const mesh of this.find(ref)) this.armSkin.set(mesh.userData.zid, mesh);
+      for (const b of l.bones) for (const ref of b.parts) for (const mesh of this.find(ref)) {
+        if (run.bones.some((x) => x.base.mesh === mesh)) continue;
+        run.bones.push({ base: keep(mesh), depth: Math.min(b.depth, hinges.length) }); this.limbBones.add(mesh.userData.zid);
+      }
+      this.limbRuns.push(run);
+    });
+    this.lift = tr.lift ?? null;
+    // what may be drawn in a limb learns to move; what lies in one may leave the box it was built in
+    const one = new THREE.Box3();
+    for (const x of meshes) {
+      if (!one.setFromCenterAndSize(x.userData.centre, _v.copy(x.userData.half).multiplyScalar(2)).intersectsBox(region)) continue;
+      teach(x.material, true, true); keep(x); x.frustumCulled = false;
+    }
+  }
+  /** Where a limbs track carries a point of the body (in the frame the meshes hang in), as the shader does it: `out` gets the move. */
+  limbMove(p: THREE.Vector3, centre: THREE.Vector3, cls: number, t: number, out: THREE.Vector3, zid?: string) {
+    out.set(0, 0, 0);
+    if (!this.limbRuns.length || cls === classId('bone') || cls === classId('hair')) return out;
+    const sm = (a: number, b: number, x: number) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+    const leg = (r: LimbRun, q: THREE.Vector3) => { const a = r.p; if (q.x * r.s < -0.005 || q.y > a[1] + 0.12) return 0; return sm(a[3], a[7], (q.x - a[0]) * a[4] + (q.y - a[1]) * a[5] + (q.z - a[2]) * a[6]) * sm(-0.005, 0.025, q.x * r.s); };
+    const arm = (r: LimbRun, q: THREE.Vector3, own: boolean, below: boolean) => {
+      const a = r.p, sh = [a[0], a[1], a[2]], el = [a[4], a[5], a[6]], wr = [a[8], a[9], a[10]], tp = [a[12], a[13], a[14]], s = r.s;
+      const hd = _d.set(el[0] - sh[0], el[1] - sh[1], el[2] - sh[2]).normalize(), down = sm(-0.04, 0.075, (q.x - sh[0]) * hd.x + (q.y - sh[1]) * hd.y + (q.z - sh[2]) * hd.z);
+      if (own) return q.x * s < 0.02 || q.y > sh[1] + 0.09 ? 0 : down;
+      if (q.x * s < 0.06 || q.y > sh[1] + 0.09 || q.y < tp[1] - 0.05 || (!below && sh[1] - q.y > 0.16)) return 0;
+      let A = wr, B = tp, inner = a[11], band = 0.018;
+      if (q.y > el[1]) { A = sh; B = el; } else if (q.y > wr[1]) { A = el; B = wr; }
+      if (q.y > el[1] + 0.05) { inner = a[3]; band = 0.012; } else if (q.y > wr[1]) { inner = a[7]; band = 0.009; }
+      const u = Math.min(1.2, Math.max(-0.4, (A[1] - q.y) / (A[1] - B[1]))), dx = (q.x - (A[0] + (B[0] - A[0]) * u)) * s, dz = q.z - (A[2] + (B[2] - A[2]) * u);
+      const e = curveData.subarray(((LIMB_ROW + this.limbRuns.indexOf(r)) * W + 5) * 4), within = dx >= 0 ? 1 - sm(e[0], e[0] + 0.025, dx) : 1 - sm(inner, inner + band, -dx);
+      return within * (1 - sm(e[1], e[1] + 0.02, Math.abs(dz))) * down * (below ? 1 : 1 - sm(0.10, 0.16, sh[1] - q.y));
+    };
+    const cont = cls === classId('skin') || cls === classId('skin_in');
+    let zone = 0, armHere = 0;
+    const own = cont && !!zid && this.armSkin.has(zid);
+    for (const r of this.limbRuns) if (r.kind === 'arm') { if (own) armHere = Math.max(armHere, arm(r, p, true, true)); else if (!cont && arm(r, centre, false, true) > 0.5) zone = 1; }
+    if (!cont && !zone) for (const r of this.limbRuns) if (r.kind === 'leg' && leg(r, centre) > 0.5) zone = 2;
+    const q = _w2.copy(p);
+    for (const r of this.limbRuns) {
+      let n = r.hinges.length, m = 0;
+      if (r.kind === 'arm') { if (cont || zone !== 2) m = arm(r, p, own, zone === 1); if (!cont && !zone) n = 1; } else if (cont || zone !== 1) m = leg(r, p) * (1 - armHere);
+      if (m <= 0) continue;
+      for (let k = n - 1; k >= 0; k--) {
+        const h = r.hinges[k], w = k ? m * sm(h.from, h.to, _v.copy(p).sub(h.c).dot(h.along)) : m;
+        if (w <= 0) continue;
+        _q2.setFromAxisAngle(h.axis, w * read(h.curve, t, this.motion?.loop));
+        q.sub(h.c).applyQuaternion(_q2).add(h.c);
+      }
+    }
+    return out.copy(q).sub(p);
+  }
+  /** how a limb's hinges above a bone place it at t: p' = Q p + V */
+  private limbPose(r: LimbRun, depth: number, t: number, Q: THREE.Quaternion, V: THREE.Vector3) {
+    Q.identity(); V.set(0, 0, 0);
+    for (let k = depth - 1; k >= 0; k--) {
+      const h = r.hinges[k];
+      _q2.setFromAxisAngle(h.axis, read(h.curve, t, this.motion?.loop));
+      Q.premultiply(_q2); V.sub(h.c).applyQuaternion(_q2).add(h.c);
+    }
+  }
+
   private compileFlow(tr: FlowTrack, P: (p: Vec3, out?: THREE.Vector3) => THREE.Vector3, per: number): FlowRun {
     const paths = tr.paths.map((src) => {
       const pts = Array.isArray(src) ? src.map((p) => P(p)) : centreLine(this.find(src.part)[0].geometry, src.axis, src.n).map((p) => new THREE.Vector3(...p));   // (a part's own line is already in metres)
@@ -430,6 +627,9 @@ export class MotionEngine {
     for (const f of this.flowRuns) { f.mesh.removeFromParent(); (f.mesh.material as THREE.Material).dispose(); f.mesh.dispose(); }
     for (const f of this.fieldRuns) f.tex.dispose();
     U.uMoF0.value = fieldNone; U.uMoF1.value = fieldNone;
+    if (this.lift) this.host.lift?.(0);
+    U.uMoLift.value = 0;
+    this.limbRuns = []; this.lift = null; this.limbBones.clear(); this.armSkin.clear(); U.uMoLimbs.value = 0; U.uMoArmSkin.value = 0;
     this.kept = []; this.keys = []; this.flowRuns = []; this.swaps = []; this.rigids = []; this.fieldRuns = []; this.flows.length = 0; this.meshes.clear(); this.find = () => [];
     this.slots = 0; U.uMoN.value = 0; U.uMoT.value = 0; U.uMoSpare.value = 0; this.spared.clear();
     this.scene = null; this.motion = null; this.trace = null; this.traces = []; this.readout = null; this.states = null; this.world = false; this.playing = false; this.t = 0; this.phase = 0;
@@ -454,6 +654,11 @@ export class MotionEngine {
       for (const f of this.fieldRuns) if (f.mask[cls]) readField(f, _w, f.amount * read(f.curve, this.t), _d);
       if (_d.lengthSq() > 0) p.add(_d.applyMatrix3(_m3.setFromMatrix4(mesh.matrixWorld).invert()));
     }
+    if (this.limbRuns.length && !this.limbBones.has(mesh.userData.zid)) {
+      _w.copy(p).applyMatrix4(mesh.matrixWorld); _w.y -= U.uMoLift.value;      // (the body's lift taken off: the limbs' numbers are in the body as it stands)
+      this.limbMove(_w, mesh.userData.centre, classId(mesh.material.userData.tissue), this.t, _d, mesh.userData.zid);
+      if (_d.lengthSq() > 0) p.add(_d.applyMatrix3(_m3.setFromMatrix4(mesh.matrixWorld).invert()));
+    }
     return true;
   }
   /** how far a point of the body (in the frame the meshes hang in) is moved by the fields at this moment: for measuring */
@@ -475,7 +680,7 @@ export class MotionEngine {
     this.follow = true; this.phase = -1;
     this.set(Math.min(1, this.motion.phases[k].at + 1e-4));
   }
-  state() { return { key: this.scene?.key ?? null, t: this.t, playing: this.playing, phase: this.motion ? this.motion.phases[this.phase]?.name ?? null : null, kind: this.motion?.kind ?? null, speed: this.speed, frames: this.frames, state: this.states ? this.states.names[this.states.now] : null, slots: this.slots, rigid: this.rigids.reduce((a, r) => a + r.base.length, 0), fields: this.fieldRuns.length }; }
+  state() { return { key: this.scene?.key ?? null, t: this.t, playing: this.playing, phase: this.motion ? this.motion.phases[this.phase]?.name ?? null : null, kind: this.motion?.kind ?? null, speed: this.speed, frames: this.frames, state: this.states ? this.states.names[this.states.now] : null, slots: this.slots, rigid: this.rigids.reduce((a, r) => a + r.base.length, 0), fields: this.fieldRuns.length, limbs: this.limbRuns.length, limbBones: this.limbRuns.reduce((a, r) => a + r.bones.length, 0) }; }
 
   /** Called for every frame the app draws. While playing, moves t on by the time that has passed; says whether another frame is wanted. */
   tick(now: number): boolean {
@@ -535,6 +740,13 @@ export class MotionEngine {
         if (r.shift) k.mesh.position.addScaledVector(r.shift, c);
       }
     }
+    for (const r of this.limbRuns) for (const b of r.bones) {
+      // every hinge above the bone, composed: p' = Q p + V, laid over the mesh's own place
+      this.limbPose(r, b.depth, t, _Q, _V);
+      b.base.mesh.quaternion.copy(_Q).multiply(b.base.quaternion);
+      b.base.mesh.position.copy(b.base.position).applyQuaternion(_Q).add(_V);
+    }
+    if (this.lift) { U.uMoLift.value = read(this.lift, t, m.loop); this.host.lift?.(U.uMoLift.value); }
     for (const s of this.swaps) {
       let now = 0; for (let i = 0; i < s.at.length; i++) if (t >= s.at[i]) now = i;
       if (now !== s.now) { s.now = now; for (let i = 0; i < s.meshes.length; i++) this.host.show(s.meshes[i], i === now); }

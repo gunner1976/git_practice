@@ -202,7 +202,48 @@ export interface ReadoutTrack {
   /** one sentence under the numbers: which are worked out and which are steady values from a source */
   note?: string;
 }
-export type Track = KeysTrack | DeformTrack | FlowTrack | SwapTrack | TraceTrack | RigidTrack | FieldTrack | ReadoutTrack;
+/**
+ * Limbs turned at their joints (a motion of the body: walking). Each limb is a chain of hinges from the trunk outwards,
+ * each hinge turning by its own curve. Its bones are moved whole, by their meshes' own places (every hinge above a bone
+ * composed, so a shank turns with the thigh and at the knee), and so are tapped where they are. Everything soft that
+ * belongs to the limb (muscle, skin, ligament, vessel, nerve) is turned in the vertex shader, each point by weights that
+ * depend only on where it lies at rest, as the movement rig weighs it (motion.ts): how much it belongs to the limb, and
+ * how far past each joint it lies. No shader slot. At most four limbs of three hinges each.
+ */
+export interface Hinge {
+  name: string;
+  /** the joint's centre, and the axis it turns about (a turn by +angle about it follows the right-hand rule), in the body's frame */
+  centre: Vec3; axis: Vec3;
+  /** its angle over the cycle, radians */
+  curve: Curve;
+  /** what it carries, beyond the first hinge of a limb (which carries all that belongs to the limb): the points past the
+   *  plane through `centre` across `along`, eased in from `from` to `to` metres along it */
+  along?: Vec3; from?: number; to?: number;
+}
+export interface Limb {
+  /** how what belongs to it is told: a leg is what lies below the line of the groin on its own side of the midline; an
+   *  arm is what lies within reach of the line of its bones */
+  kind: 'leg' | 'arm';
+  side: 'l' | 'r';
+  hinges: Hinge[];
+  /** a leg: the plane of the groin (a point on it, the way across it into the leg, and where the leg eases in, in metres along that way) */
+  groin?: { at: Vec3; dir: Vec3; from: number; to: number };
+  /** an arm: its line at rest (shoulder, elbow, wrist, fingertip); how far inwards of the line it reaches at the upper arm,
+   *  the forearm and the hand; how far outwards; and how far forwards or backwards */
+  line?: [Vec3, Vec3, Vec3, Vec3]; inner?: [number, number, number]; outer?: number; depth?: number;
+  /** an arm: its own skin, by the names of its regions (references). Where the hand lies against the hip no distance tells
+   *  the two apart: this skin goes with the arm and never the leg, and other skin follows the arm only near the shoulder */
+  skin?: string[];
+  /** the bones moved whole, each set with how many hinges of the chain carry it (1: the first alone) */
+  bones: { parts: string[]; depth: number }[];
+}
+export interface LimbsTrack {
+  kind: 'limbs';
+  limbs: Limb[];
+  /** the whole body raised (+) or lowered over the cycle, metres (so that a foot stays on the floor) */
+  lift?: Curve;
+}
+export type Track = KeysTrack | DeformTrack | FlowTrack | SwapTrack | TraceTrack | RigidTrack | FieldTrack | ReadoutTrack | LimbsTrack;
 /** What the engine plays: a microscopic scene, or one state of a motion of the body (bodymotion/). */
 export interface Moving { key: string; motion?: Motion; view?: [number, number, number] }
 
@@ -312,7 +353,7 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
   let tracks: Track[];
   try { tracks = tracksOf(m, (p) => parts.find((x) => x.name === p || x.id === p)?.geometry); } catch (e) { bad.push(`its tracks could not be made: ${(e as Error).message}`); return bad; }
   if (!Array.isArray(tracks) || !tracks.length) { bad.push('no tracks'); return bad; }
-  let slots = 0, traces = 0, fields = 0, readouts = 0;
+  let slots = 0, traces = 0, fields = 0, readouts = 0, limbs = 0;
   tracks.forEach((tr, i) => {
     const w = `track ${i + 1} (${tr.kind})`;
     const part = (p: string) => { if (!has(p)) bad.push(`${w}: no part named ${JSON.stringify(p)}`); };
@@ -369,6 +410,25 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
       else { let ok = true; for (let k = 0; k < tr.values.length; k++) if (!Number.isFinite(tr.values[k])) { ok = false; break; } if (!ok) bad.push(`${w}: a value that is not a number`); }
       if (!tr.curve || tr.curve.length < 2 || !tr.curve.every(num)) bad.push(`${w}: a curve of two or more numbers is needed`);
       if (tr.except && tr.only) bad.push(`${w}: except or only, not both`);
+    } else if (tr.kind === 'limbs') {
+      limbs++;
+      if (!tr.limbs?.length || tr.limbs.length > MAX_LIMBS) bad.push(`${w}: from 1 to ${MAX_LIMBS} limbs`);
+      if (tr.lift && (tr.lift.length < 2 || !tr.lift.every(num))) bad.push(`${w}: lift is a curve of numbers`);
+      tr.limbs?.forEach((l, j) => {
+        const lw = `${w}, limb ${j + 1}`;
+        if (l.kind !== 'leg' && l.kind !== 'arm') bad.push(`${lw}: a leg or an arm`);
+        if (l.side !== 'l' && l.side !== 'r') bad.push(`${lw}: side l or r`);
+        if (!l.hinges?.length || l.hinges.length > MAX_HINGES) bad.push(`${lw}: from 1 to ${MAX_HINGES} hinges`);
+        l.hinges?.forEach((h, k) => {
+          if (!vec(h.centre) || !vec(h.axis)) bad.push(`${lw}, hinge ${k + 1}: a centre and an axis`);
+          if (!h.curve || h.curve.length < 2 || !h.curve.every(num)) bad.push(`${lw}, hinge ${k + 1}: a curve of two or more numbers`);
+          if (k && !(vec(h.along) && num(h.from) && num(h.to))) bad.push(`${lw}, hinge ${k + 1}: along, from and to say what it carries`);
+        });
+        if (l.kind === 'leg' && !(l.groin && vec(l.groin.at) && vec(l.groin.dir) && num(l.groin.from) && num(l.groin.to))) bad.push(`${lw}: a leg needs the plane of its groin`);
+        if (l.kind === 'arm' && !(l.line?.length === 4 && l.line.every(vec) && l.inner?.length === 3 && l.inner.every(num) && num(l.outer) && num(l.depth))) bad.push(`${lw}: an arm needs its line and its reach`);
+        for (const p of l.skin ?? []) part(p);
+        for (const b of l.bones ?? []) { for (const p of b.parts) part(p); if (!(Number.isInteger(b.depth) && b.depth >= 1 && b.depth <= (l.hinges?.length ?? 0))) bad.push(`${lw}: bones carried by ${b.depth} hinges`); }
+      });
     } else if (tr.kind === 'readout') {
       readouts++;
       if (!tr.items?.length) bad.push(`${w}: no numbers`);
@@ -379,6 +439,7 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
   if (traces > MAX_TRACES) bad.push(`${traces} traces: at most ${MAX_TRACES}`);
   if (fields > MAX_FIELDS) bad.push(`${fields} fields: at most ${MAX_FIELDS}`);
   if (readouts > 1) bad.push('more than one readout track: put the numbers in one');
+  if (limbs > 1) bad.push('more than one limbs track: put the limbs in one');
   return bad;
 }
 /** How many deform tracks, keyed pieces and fields one motion may have. Each costs nine uniform vectors in every vertex
@@ -389,3 +450,5 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
 export const MAX_SLOTS = 16;
 /** graphs in the player, and displacement fields, to one motion (four graphs: the heartbeat's Wiggers diagram is three and its pressure-volume loop the fourth) */
 export const MAX_TRACES = 4, MAX_FIELDS = 2;
+/** limbs to one limbs track, and hinges to a limb (their numbers and curves are rows of the curve texture, not uniforms) */
+export const MAX_LIMBS = 4, MAX_HINGES = 3;

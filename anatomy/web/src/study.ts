@@ -118,18 +118,20 @@ export const STUDY: StudySystem[] = [
   {
     key: 'muscular', label: 'Muscular system', aamc: '3B',
     blurb: 'Skeletal muscle on the skeleton. Know the three muscle types, the sarcomere and sliding filaments, and that muscles work in antagonistic pairs because they can only pull.',
-    layers: { muscular: 1, skeletal: 1 }, topics: ['muscles'],
+    layers: { muscular: 1, skeletal: 1 }, topics: ['muscles', 'gait'],
+    gap: 'Press play to see it walk: the joint angles, the gait events and the muscle activity are the means of young adults recorded in gait laboratories, applied to this body\'s skeleton at joint centres measured on its bones; only the sagittal plane is moved, the pelvis is held still and the body does not travel. Three states: a stride at comfortable speed, a fast stride, and one stride phase by phase.',
   },
   {
     key: 'skeletal', label: 'Skeletal system', aamc: '3B',
     blurb: 'Bone and cartilage. Know the axial and appendicular skeleton, bone as a calcium store, red and yellow marrow, and the difference between ligaments and tendons.',
     layers: { skeletal: 1 }, topics: ['skeleton'],
+    gap: 'Press play to see the skeleton walk: recorded joint angles of young adults at the hip, knee, ankle, shoulder and elbow, turned about joint centres measured on these bones. Open Muscular system to see which muscles work in each phase.',
   },
   {
     key: 'skin', label: 'Skin', aamc: '3B',
     blurb: 'The largest organ. Know its layers (epidermis, dermis, hypodermis), and its part in temperature control, water balance and defence.',
     layers: { integumentary: 1 }, topics: [],
-    gap: 'On the body the skin is a surface. Its layers, glands and receptors are under the microscope, below.',
+    gap: 'On the body the skin is a surface. Its layers, glands and receptors are under the microscope, below. Press play to see the body walk: the skin follows the recorded joint angles of the skeleton beneath it (see Muscular system for the muscles at work).',
   },
 ];
 
@@ -496,6 +498,21 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Tibia', refs: ['Tibia'], fact: 'The shin bone: the larger, weight-bearing bone of the lower leg.' },
       { label: 'Fibula', refs: ['Fibula'], fact: 'The thin bone on the outer side of the lower leg. It bears little weight and anchors muscles.', view: [-0.8, 0, 0.6] },
     ],
+  },
+  {
+    // the phases of one stride are asked on the model as it walks (bodymotion/gait.ts, the state that stretches each phase alike)
+    key: 'gait', label: 'Walking: the gait cycle', view: [1, 0.08, 0.25],
+    scene: ['Muscles of lower limb.g', 'Bones of lower limb.g'],
+    items: [
+      { label: 'Gluteus medius', refs: ['Gluteus medius muscle'], fact: 'Abducts the hip. While one leg stands alone it holds the pelvis level over it; when it is weak the pelvis drops on the side of the swinging leg (Trendelenburg sign) and the walk waddles.', view: [0.8, 0.1, -0.6] },
+      { label: 'Gluteus maximus', refs: ['Gluteus maximus muscle'], fact: 'The largest extensor of the hip. It steadies the hip as the heel strikes and weight comes onto the leg, and works hardest in climbing stairs and rising from a chair.', view: BACK },
+      { label: 'Iliopsoas', refs: ['Iliopsoas muscle.g'], fact: 'The strongest flexor of the hip, from the lumbar spine and the inside of the pelvis to the lesser trochanter of the femur. After toe off it swings the thigh forwards.', inside: true },
+      { label: 'Quadriceps femoris', refs: ['Vastus lateralis muscle', 'Vastus medialis muscle', 'Vastus intermedius muscle', 'Rectus femoris muscle'], fact: 'Straightens the knee. Just after heel strike it lets the knee bend about 15 degrees while lengthening under load (an eccentric contraction), absorbing the shock; when it is weak the knee is locked straight instead.' },
+      { label: 'Hamstrings', refs: ['Long head of biceps femoris', 'Short head of biceps femoris', 'Semitendinosus muscle', 'Semimembranosus muscle'], fact: 'Cross the back of the hip and the knee. At the end of swing they contract while lengthening, braking the swinging leg before the heel lands.', view: BACK },
+      { label: 'Tibialis anterior', refs: ['Tibialis anterior muscle'], fact: 'Lifts the foot (dorsiflexion). It lowers the foot gently after heel strike and keeps the toes clear in swing; paralysed, as after a common fibular nerve injury, the foot drops and slaps and the knee is lifted high to clear it: steppage gait.' },
+      { label: 'Gastrocnemius and soleus', refs: ['Medial head of gastrocnemius', 'Lateral head of gastrocnemius', 'Soleus muscle'], fact: 'Point the foot down (plantarflexion) through the calcaneal (Achilles) tendon. They brake the forward roll of the tibia over the planted foot in mid-stance, and push off as the heel rises.', view: BACK },
+    ],
+    motion: { key: 'body:gait:phases', loop: true, phases: [] },
   },
   {
     key: 'muscles', label: 'Muscles', view: FRONT,

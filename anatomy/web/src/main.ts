@@ -197,6 +197,8 @@ const motion: MotionEngine = new MotionEngine({
   show: (m, on) => { m.userData.away = !on; m.visible = on && (m.userData.vis0 ?? true); },
   changed: () => { motionMoved = true; invalidate(2); },
   look: (meshes, box, from) => { const v = (from ?? motion.scene?.view) as View | undefined; if (box) frame(box.applyMatrix4((bodyNow ? body : systems.get('micro')!.group).matrixWorld), v, 1.15); else if (meshes.length) frameMeshes(meshes, v, 1.25); },
+  // (a walking body is raised and lowered so that a foot stays on the floor; 0 puts it back where the movement rig has it)
+  lift: (y) => { body.position.set(rig?.rootOffset.x ?? 0, (rig?.rootOffset.y ?? 0) + y, rig?.rootOffset.z ?? 0); },
 }, [{ material: (gtao as any).normalMaterial, normals: true }, { material: outline.depthMaterial, normals: false }, { material: outline.prepareMaskMaterial, normals: false }]);
 motion.bind(new PlayerUi($('player')));
 /** a moving scene stopped at one moment for a quiz question about its phases */

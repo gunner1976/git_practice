@@ -423,10 +423,11 @@ each phase's text matches what is on screen, and that the scene looks as it did 
 collision) has to be written as a function of t. A deformation is one of four simple shapes about one axis; a part
 cannot follow a curved centre line, and normals are not recomputed for `radial`, `shift` or a `field`. Picking and the
 labels' lines of sight use the part as built, so a tap on a piece that the shader has moved (a deform, a keyed piece, a
-field) lands where it was; a part moved whole (`keys` without `within`, `rigid`) is tapped where it is. A cut (the Cut
-tab) does not follow a deformation. Flows are balls only. The joints of the body are still posed by the rig
-(`web/src/motion.ts`, see Movement), on the processor: a motion of the body starts from the body at rest and puts a pose
-back to rest when it is taken up.
+field, the soft tissue of a limb) lands where it was; a part moved whole (`keys` without `within`, `rigid`, the bones of
+a `limbs` track) is tapped where it is. A cut (the Cut tab) does not follow a deformation. Flows are balls only. The
+Movement page still poses the joints with the rig (`web/src/motion.ts`, see Movement), on the processor; a motion of
+the body that moves the limbs (walking) uses the rig's way of weighing soft tissue, in the shader, with curves for the
+angles. A motion of the body starts from the body at rest and puts a pose back to rest when it is taken up.
 
 ### Motion of the body: breathing
 
@@ -516,10 +517,60 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
 - **Quiz.** "Heartbeat: the cardiac cycle" in the circulatory view asks which of the five phases is on screen and what
   happens next, on the phase-by-phase state.
 
+### Motion of the body: walking
+
+The third motion of the whole body is a walk: open **Muscular system** (`#muscular`) or **Skeletal system**
+(`#skeletal`), the **Skin** view, or the organ **Knee joint**, and press play (the first phase turns the view to the side). The skeleton
+turns at the hips, knees, ankles, shoulders and elbows, the muscles, skin and everything soft follow, and the six leg
+muscles whose activity was recorded glow with it; the sheet shows the joint angles, the recorded EMG and the arm swing
+as graphs with the gait events marked, the eight gait phases as captions, and live numbers. `web/src/bodymotion/gait.ts`.
+
+- **What drives it: recorded data**, the means of young adults walking, in `web/src/bodymotion/gaitdata.ts`, written by
+  `pipeline/gait/build.py` from what `pipeline/gait/fetch.py` downloads (only the files needed are read out of the
+  archives). Hip, knee and ankle angles over the stride, and the gait events written into the trial files (heel strike
+  and toe off of each foot): 24 young adults walking overground at their comfortable and their fast speed (Fukuchi,
+  Fukuchi and Duarte 2018, PeerJ; data on figshare, CC BY 4.0). Shoulder and elbow angles (the Plug-in Gait full-body
+  model) of 10 young adults, and the EMG envelopes of tibialis anterior, gastrocnemius, vastus lateralis, rectus
+  femoris, biceps femoris and semitendinosus of 13, at their preferred speed (Van Criekinge et al. 2023, Sci Data; data
+  CC0). The phases, their names and what the muscles do in them are textbook gait analysis (Pirker and Katzenschlager
+  2017, open access).
+- **The numbers it shows.** Comfortable speed: stride 1.05 s (114 steps a minute), 1.25 m/s, toe off at 62 % of the
+  stride, the other foot off at 12 % and down at 50 %: double support 12 % + 12 %. Fast: 0.95 s (126 a minute),
+  1.59 m/s, toe off at 60 %, double support 10 % + 10 %. Each is a mean over participants, from their own strides.
+- **The phases.** Initial contact (heel strike), loading response (to foot flat), mid-stance, terminal stance (heel
+  off), pre-swing (toe off), initial swing, mid-swing, terminal swing. The moments between them are found in the curves:
+  foot flat and heel off where the recorded angle of the foot to the floor passes ±2° (a drawn threshold), the other
+  foot's toe off and heel strike and this foot's toe off from the recorded events, the feet side by side from this
+  body's thigh and shank turned by the recorded angles, the tibia vertical where thigh angle less knee angle passes zero.
+  Each caption names the recorded muscles whose mean envelope is above half its range in that phase; the others
+  (gluteus medius and maximus, iliopsoas, soleus) are described by their action, not recorded here.
+- **How the body moves** (the `limbs` track, below). Joint centres are measured on this body's bones: a sphere fitted to
+  the femoral head (49 mm across on the male; the hip centres 169 mm apart), midway between the femoral epicondyles,
+  midway between the tips of the malleoli; a sphere on the humeral head, the humeral epicondyles, the styloid processes.
+  Bones turn whole, by their meshes' places: the femur at the hip; tibia, fibula and kneecap at hip and knee; the foot at
+  all three. Everything soft is turned in the vertex shader by the movement rig's weights (what belongs to a leg or an
+  arm, eased over a few centimetres across each joint). The thigh is turned by the hip angle less the pelvis's recorded
+  forward tilt (about 10°), so that it swings against the vertical as in life while the pelvis is held still. The body is
+  lowered or raised as a whole so that the lowest point of either foot's bones stays on the floor (worked out for this
+  body from the recorded angles): it rises and falls by about 3 cm in a stride.
+- **The three states.** 01 normal walking and 02 fast walking, each one stride played four times slower than life,
+  labelled **computed** (recorded means, applied to this body); 03 phase by phase, the comfortable stride with each of
+  its eight phases stretched to 2.5 s.
+- **What is simplified, said in the player's note.** The sagittal plane only: no pelvic rotation, tilt or drop, no
+  rotation or abduction at the hip, no turning of knee or foot; the pelvis and trunk are held still and the body does
+  not travel forwards (as on a treadmill); the foot is rigid and the toes do not bend; the forearm keeps the rest
+  pose's palm-forward turn; the left side copies the right half a stride later; the arms and the EMG are another group's,
+  at its own speed, fitted to the stride by its fraction; the female body is given the same angles. Soft tissue is
+  carried by weights, not simulated: it stretches at the groin, creases behind the bent knee and may pass a little into
+  its neighbour there, and a shortening muscle is not thickened.
+- **Quiz.** "Walking: the gait cycle" in the muscular view asks which of the eight phases is on screen and what comes
+  next, on the phase-by-phase state, and which muscle does what (gluteus medius and the Trendelenburg sign, tibialis
+  anterior and foot drop, the quadriceps absorbing the load, the hamstrings braking the swing).
+
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). Breathing and the heartbeat are built this way; the joints, peristalsis and the circulation are meant to be.
+(`bodymotion/index.ts`). Breathing, the heartbeat and walking are built this way; peristalsis and the circulation are meant to be.
 
 ```ts
 export const heartbeat: BodyMotion = {
@@ -547,7 +598,7 @@ arrives. The other pages (Dissect, Cut, Move) let it go, because they work on th
 which rebuilds it. Leaving the view puts every mesh back exactly as it was and stops the frames.
 
 On the body all the tracks' numbers are in the **body's frame**, whatever frame each mesh stores its vertices in (the
-atlas's are stored small, with a scale on the mesh). All eight kinds of track work:
+atlas's are stored small, with a scale on the mesh). All nine kinds of track work:
 
 - `keys`, `deform`, `flow`, `swap`, `trace`: as in a scene. A `deform` on a chamber of the heart or a stretch of gut is
   the scene's `radial` with a delay, given in metres.
@@ -569,6 +620,25 @@ atlas's are stored small, with a scale on the mesh). All eight kinds of track wo
 
   ```ts
   { kind: 'field', box: [lo, hi], dims: [36, 46, 30], values: Float32Array /* 3 a point, x fastest */, curve: share, except: ['bone', 'tooth'] }
+  ```
+
+- **limbs**: limbs turned at their joints (walking). Each limb is a leg or an arm, a side, and a chain of up to three
+  hinges from the trunk outwards, each a centre, an axis and its angle over the cycle (radians). Its bones are moved
+  whole, by their meshes' places, every hinge above them composed (`bones: [{ parts, depth }]`: depth 1 is carried by the
+  first hinge alone), so they are tapped where they are. Everything else is turned in the vertex shader by the movement
+  rig's weights: how much a point belongs to the limb (a leg below the plane of its groin, on its own side; an arm within
+  reach of the line of its bones), and, past the first hinge, how far past each joint it lies (`along`, `from`, `to`).
+  The skin is weighed point by point; anything else (a sheet of fascia too) first belongs to the leg, the arm or the trunk
+  where its middle lies, so a thigh muscle never follows the hand that hangs beside it. An arm also names its own skin (`skin`: the
+  regions of the upper limb), because on the female body the hand and forearm lie against the hip and no distance tells
+  the two skins apart: that skin goes with the arm and never the leg, and any other skin, or anything of the trunk,
+  follows an arm only near the shoulder. Hair is left alone. `lift` raises or lowers the whole body.
+  No shader slot: the numbers are rows of the curve texture. At most four limbs of three hinges, one limbs track.
+
+  ```ts
+  { kind: 'limbs', lift, limbs: [{ kind: 'leg', side: 'r', groin: { at: hip, dir: [-0.41, -0.91, 0], from: -0.035, to: 0.045 },
+    hinges: [{ name: 'hip', centre: hip, axis: [-1, 0, 0], curve: thigh }, { name: 'knee', centre: knee, axis: [1, 0, 0], curve: knee, along: [0, -1, 0], from: -0.045, to: 0.045 }],
+    bones: [{ parts: ['Femur@r'], depth: 1 }, { parts: ['Tibia@r', 'Fibula@r', 'Patella@r'], depth: 2 }] }] }
   ```
 
 - **readout**: the live numbers. Each item follows a curve (`values`, with `digits` and `sign`) or is a steady value
