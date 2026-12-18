@@ -830,6 +830,9 @@ export class PlayerUi {
   private graphs: HTMLElement; private states: HTMLElement; private read: HTMLElement; private steady: HTMLElement; private readNote: HTMLElement;
   private plots: Graph[] = []; private figures: { el: HTMLElement; r: Readout; shown: string }[] = [];
   private shownPhase = -1; private shownScrub = -1;
+  private deeperBtn!: HTMLButtonElement;
+  /** where a phase's way down the zoom ladder goes (set by the app): its words and the step, or null where there is none */
+  deeper: ((ref: string) => { label: string; go: () => void } | null) | null = null;
 
   constructor(private el: HTMLElement) {
     el.innerHTML = `<div class="pl-states" hidden></div>
@@ -837,6 +840,7 @@ export class PlayerUi {
       <div class="pl-read" hidden></div>
       <div class="pl-phase"><span class="pl-kind"></span><b class="pl-name"></b><span class="pl-count"></span></div>
       <p class="pl-text"></p>
+      <button class="pl-deeper" hidden></button>
       <div class="pl-graphs"></div>
       <div class="pl-read pl-steady" hidden></div>
       <p class="pl-readnote" hidden></p>
@@ -847,6 +851,7 @@ export class PlayerUi {
     const q = <T extends HTMLElement>(s: string) => el.querySelector(s) as T;
     this.play = q('.pl-play'); this.scrub = q('.pl-scrub'); this.speed = q('.pl-speed'); this.kind = q('.pl-kind'); this.name = q('.pl-name'); this.count = q('.pl-count'); this.text = q('.pl-text');
     this.scale = q('.pl-scale'); this.note = q('.pl-note'); this.list = q('.pl-list'); this.legend = q('.pl-legend'); this.graphs = q('.pl-graphs'); this.states = q('.pl-states'); this.read = q('.pl-read'); this.steady = q('.pl-steady'); this.readNote = q('.pl-readnote');
+    this.deeperBtn = q('.pl-deeper');
     this.play.onclick = () => (this.engine.playing ? this.engine.pause() : this.engine.play());
     this.scrub.oninput = () => { this.engine.pause(); this.engine.follow = false; this.shownScrub = +this.scrub.value; this.engine.set(+this.scrub.value / 1000); };
     this.speed.onclick = () => { const s = SPEEDS[(SPEEDS.indexOf(this.engine.speed) + 1) % SPEEDS.length]; this.engine.speed = s; this.speed.textContent = `${s}×`; };
@@ -964,6 +969,9 @@ export class PlayerUi {
       const p = m.phases[phase];
       this.name.textContent = p.name; this.count.textContent = `${phase + 1} of ${m.phases.length}`; this.text.textContent = p.text;
       this.list.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === phase));
+      const way = p.deeper && this.deeper ? this.deeper(p.deeper) : null;
+      this.deeperBtn.hidden = !way;
+      if (way) { this.deeperBtn.textContent = `${way.label} ›`; this.deeperBtn.onclick = way.go; }
     }
     for (const f of this.figures) { const s = figure(read(f.r.values!, t), f.r); if (s !== f.shown) { f.shown = s; f.el.textContent = s; } }
     for (const gr of this.plots) {

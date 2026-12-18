@@ -860,10 +860,55 @@ the thalamus and the sensory and motor cortex light as a signal arrives. The vie
 - **Quiz.** "Nerve signals: pathways and reflexes" (nervous view): the phases of the knee jerk, and the nerves, tracts and
   areas the signals use.
 
+### Motion of the body: reproduction
+
+Open **Reproductive system** (`#reproductive`) and press play. What it shows depends on the body: the female body has the
+menstrual cycle, the male body the hormone axis and the path of sperm. The view now also shows the hypothalamus and the
+pituitary, faint (below half opacity, so the view still frames the pelvis), which loads the nervous and endocrine files.
+`web/src/bodymotion/reproduction.ts`, on the path engine above. Every state is labelled **schematic**.
+
+- **Female: 01 Menstrual cycle, 28 days** (2 s a day). GnRH dots go from the hypothalamus to the anterior pituitary; FSH and
+  LH dots from the pituitary to both ovaries; oestradiol and progesterone dots from the right ovary back to the hypothalamus
+  and pituitary (the feedback) and to the uterus. The number of dots stands for the level. The hypothalamus, pituitary,
+  ovaries, tube and uterus are lit by what they are doing (the uterus red while bleeding, then by the thickness of its
+  lining; the right ovary pink with oestradiol, then yellow with the corpus luteum's progesterone). On day 14 the egg leaves
+  the right ovary, is taken up by the fimbriae, is held about 72 h in the ampulla and reaches the uterus about 80 h after
+  ovulation (Croxatto 1978), along the centre line of this body's uterine tube. Graphs: FSH, LH, oestradiol and progesterone
+  (textbook shapes, each scaled to its own peak, placed on cited days: ovulation day 14, the LH peak 16.5 h before it (WHO
+  1980), the corpus luteum's 10 to 12 days) and the functional layer of the lining (the endometrium scene's two thicknesses).
+  Seven phases: menses; follicular phase (negative feedback, atresia); high oestradiol switches to positive feedback; the
+  LH surge; ovulation; luteal phase; the corpus luteum fails.
+- **Female: 02 If the egg is fertilised** (days 12 to 31, 2 s a day): sperm reach the tube (30 min to 2 h, live 3 to 5 days),
+  fertilisation in the ampulla, cleavage on the way down (a morula in the uterus about 3 days after fertilisation), the
+  blastocyst free in the uterus, implantation 8 to 10 days after ovulation (Wilcox 1999) and hCG, which rescues the corpus
+  luteum: progesterone stays up and there is no menses.
+- **Male: 01 Hormones: one LH pulse** (119 min, the mean interval in men sampled every 10 minutes: Spratt 1988; shown in
+  24 s). GnRH, then LH to the Leydig cells (testosterone, peaking about 40 min after LH: Spratt) and FSH to the Sertoli cells
+  (inhibin); testosterone and inhibin feed back on the hypothalamus and pituitary.
+- **Male: 02 Sperm: made and carried** (uneven): spermatogenesis 64 days (OpenStax; 64 ± 8 by heavy-water labelling, Misell
+  2006) in 12 s, the epididymis 12 days in 8 s, emission and ejaculation (seconds, drawn) in 15 s. The line is the centre
+  lines of this body's ductus deferens, ejaculatory ducts and urethra; seminal vesicle fluid (about 60 %) and prostatic
+  fluid join it; the readout gives the shares (sperm 5 %, the rest by difference) and the WHO lower reference limits.
+- **Under the microscope.** Some phases carry a button under their caption ("Under the microscope: Ovary – follicle and
+  egg" and so on): it takes the first step down the zoom ladder from the structure the phase is about (`deeper` on a
+  `MotionPhase`, a reference; the scene comes from `entryFor` in `zoom.ts`, or a scene named as `µ:key`), with the ladder's
+  rungs and its Back, so the ovary goes to the follicle (whose own motion is ovulation), the uterus to the endometrium,
+  the testis to the seminiferous tubules, the epididymis to the sperm cell, the conceptus to the embryo and the placenta.
+  Any motion of the body can use it; `checkMotion` checks that the reference names something.
+- **What is drawn.** The hormones' lines through the blood (straight, bowed forwards, gland to target: in life they go by
+  the veins, the heart and the arteries, in about a minute) and their travel time on screen (1.3 s, not to the time scale);
+  the shapes of every hormone curve; GnRH in a woman (not measurable); the path through the testis and epididymis; when
+  the egg is taken up (minutes, not sourced); the ampullary–isthmic junction (62 % along the tube). The broad ligament and
+  mesovarium are hidden while the female states play, so that the ovary and tube can be seen. The atlas's ovaries are
+  small (an older woman's) and the bulbourethral glands are not modelled. The lining is inside the uterus and cannot be
+  seen: the uterus is coloured instead. The check script builds this motion for both bodies.
+- **Quiz.** "Menstrual cycle: hormones, ovary and uterus" (female) and "Sperm: made, matured and carried" (male), each
+  asking which phase is on screen and what comes next.
+
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
+(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals, reproduction and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
 
 ```ts
 export const heartbeat: BodyMotion = {

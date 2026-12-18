@@ -259,6 +259,8 @@ body[data-card=peek] #hint, body[data-card=open] #hint { opacity:0; }
 #player .pl-name { font-family:var(--serif); font-weight:400; font-size:16px; overflow:hidden; text-overflow:ellipsis; }
 #player .pl-count { margin-left:auto; flex:none; color:var(--muted); font-size:11.5px; font-variant-numeric:tabular-nums; }
 #player .pl-text { margin:5px 0 8px; font-size:13.5px; line-height:1.5; color:#d7d9dc; }
+#player .pl-deeper { display:inline-flex; align-items:center; min-height:32px; margin:0 0 8px; padding:0 12px; font-size:12.5px; border-radius:999px; color:var(--text); border:1px solid color-mix(in srgb, var(--accent) 55%, transparent); background:color-mix(in srgb, var(--accent) 10%, transparent); touch-action:manipulation; }
+#player .pl-deeper[hidden] { display:none; }
 #player .pl-scale, #player .pl-note { margin:6px 0; font-size:12.5px; color:var(--muted); border-left:2px solid var(--line); padding-left:10px; }
 #player .pl-title { font-size:11.5px; color:var(--muted); margin-bottom:3px; }
 #player .pl-plot { position:relative; height:104px; }
@@ -290,7 +292,7 @@ body[data-card=peek] #hint, body[data-card=open] #hint { opacity:0; }
 #player.of-states .pl-phase { flex-wrap:wrap; white-space:normal; row-gap:2px; }
 #player.of-states .pl-name { overflow:visible; }
 /* in a quiz question about a motion: its graphs and numbers only, nothing that names the answer */
-#player.bare .pl-states, #player.bare .pl-row, #player.bare .pl-phase, #player.bare .pl-text, #player.bare .pl-list, #player.bare .pl-note, #player.bare .pl-scale, #player.bare .pl-readnote { display:none; }
+#player.bare .pl-states, #player.bare .pl-row, #player.bare .pl-phase, #player.bare .pl-text, #player.bare .pl-deeper, #player.bare .pl-list, #player.bare .pl-note, #player.bare .pl-scale, #player.bare .pl-readnote { display:none; }
 #sheet #player.bare { border-bottom:0; margin-bottom:0; padding-bottom:0; }
 #selection:empty { display:none; }
 

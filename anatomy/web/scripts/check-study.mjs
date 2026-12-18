@@ -105,6 +105,13 @@ for (const bm of BODY_MOTIONS) {
   builtStates.set(bm.key, states);
   if (new Set(states.map((x) => x.key)).size !== states.length) { bad++; console.log(`  motion ${bm.key}: two states with one key`); }
   for (const st of states) { bodyStates++; for (const m of checkMotion(st.motion, [], (ref) => resolve(ref).length > 0)) { bad++; console.log(`  motion ${bm.key}, state ${st.key}: ${m}`); } }
+  // a motion whose states differ by body (reproduction): built for the female body too, and its own states checked
+  if (bm.key === 'reproduction') {
+    let fs = null;
+    try { fs = bm.build({ ...ctx, sex: 'f' }); } catch (e) { bad++; console.log(`  motion ${bm.key} (female): could not be built: ${e.message}`); }
+    if (!fs) { bad++; console.log(`  motion ${bm.key} (female): nothing built`); }
+    else for (const st of fs) { if (states.some((x) => x.key === st.key)) { bad++; console.log(`  motion ${bm.key}: state ${st.key} on both bodies`); } bodyStates++; states.push(st); for (const m of checkMotion(st.motion, [], (ref) => resolve(ref).length > 0)) { bad++; console.log(`  motion ${bm.key} (female), state ${st.key}: ${m}`); } }
+  }
   // a motion that shows what has been chosen (a muscle's action): built and checked for every choice
   if (bm.variants) {
     for (const v of bm.variants()) {
