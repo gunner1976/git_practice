@@ -563,7 +563,7 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
 ### Motion of the body: walking
 
 The third motion of the whole body is a walk: open **Muscular system** (`#muscular`) or **Skeletal system**
-(`#skeletal`), the **Skin** view, or the organ **Knee joint**, and press play (the first phase turns the view to the side). The skeleton
+(`#skeletal`), or the organ **Knee joint**, and press play (the **Skin** view now carries temperature regulation) (the first phase turns the view to the side). The skeleton
 turns at the hips, knees, ankles, shoulders and elbows, the muscles, skin and everything soft follow, and the six leg
 muscles whose activity was recorded glow with it; the sheet shows the joint angles, the recorded EMG and the arm swing
 as graphs with the gait events marked, the eight gait phases as captions, and live numbers. `web/src/bodymotion/gait.ts`.
@@ -1016,10 +1016,57 @@ jugular, subclavian and brachiocephalic veins, the superior vena cava and the ao
   from the left foot to the left venous angle, the inguinal nodes and the veins lit in turn; the quiz is asked on it).
 - **Quiz.** "Lymph: tissues back to the blood" (lymphatic view).
 
+### Motion of the body: temperature
+
+Open **Skin** (`#skin`) and press play: the hypothalamus as a thermostat, and what the skin, the sweat glands, the
+skeletal muscles and the thyroid do when the core is too warm, too cold, or when a fever moves the set point.
+`web/src/bodymotion/thermo.ts`, on the path engine above. Every state is labelled **schematic**; both bodies. (Walking,
+which the Skin view used to carry, is under Muscular and Skeletal.)
+
+- **01 Too hot (exercise)** (rest 5 min, exercise 55, recovery 30, all drawn: 90 min in 40 s). Warm-sensor signals
+  (orange) climb from the skin of the forearm and thigh to the preoptic hypothalamus; sympathetic cholinergic signals
+  (green) go to the sweat glands and the skin's vessels; sweat droplets leave the forehead, chest, belly and back and
+  vanish (evaporation); the whole skin flushes. Graphs: the core against the set point and the normal range, and the sweat
+  rate and skin blood flow. Readout includes the heat the sweat would carry off if it all evaporated (sweat rate × 2426 J/g,
+  worked out).
+- **02 Too cold** (45 min, then 3 weeks of the thyroid's part, uneven, both drawn). Cold-sensor signals; sympathetic
+  noradrenergic signals (violet): the skin pales (vasoconstriction) and the arrector pili contract; motor signals down
+  the cord and the femoral nerves (shivering, lime); brown fat in words only (the infant's, between the shoulder blades:
+  an adult keeps little, and this adult body has none drawn); then TRH, TSH and T3/T4 (gold) for the long term. Graphs:
+  core, skin blood flow, shivering (a drawn share of its peak).
+- **03 Fever** (11 h drawn, in 44 s). Pyrogens (yellow) from a drawn site in the chest to the hypothalamus; PGE2 raises
+  the set point to a drawn 39 °C; while the core is below it, pallor and shivering (the chills); the plateau; the crisis
+  when the set point falls (flushing and sweating); back to normal. The graph is the set point against the core, with
+  fever (38.3 °C) and danger (40 °C) marked. The quiz is asked on this state.
+- **Numbers and sources.** Core 36.5–37.5 °C, 60 % of metabolic energy as heat, heat lost at rest by radiation 60 %,
+  evaporation 20, convection 15, conduction 3, thermoneutral about 84 °F (OpenStax A&P 2e 24.6); insensible sweat 500 mL a
+  day, 0.7–1.5 L/h when active, the digits and nose pale most (5.3); arrector pili and insulation (5.2); TRH, TSH, the
+  calorigenic effect (17.4); NSAIDs and prostaglandins (21.2); pyrogens (LPS; IL-1, IL-6, IFN-γ, TNF), PGE2, pallor,
+  shivering, the crisis, superantigen fevers above 42 °C (OpenStax Microbiology 17.5); 2–4 million eccrine glands, the
+  preoptic area, acetylcholine from C fibres on M3 receptors, 2426 J per gram of sweat (Baker 2019); skin blood flow
+  250 mL/min at rest (about 5 % of cardiac output), near zero in severe cold, 5–7 L/min in severe heating, reflex
+  vasoconstriction 60 % by noradrenaline, active vasodilation by cholinergic co-transmission (Low et al. 2020); 37 °C
+  normal, fever 38.3 °C or more, high mortality above 40 °C, cell death about 41 °C, the OVLT and the preoptic area
+  (Walter et al. 2016); infant brown fat, UCP1 (Carpentier et al. 2018; Saito 2013).
+- **What is drawn, said in the notes.** Every time course between the cited levels (how high the core goes and how fast,
+  the sweat rate and skin blood flow reached in exercise, the fever's height and hours); the skin is tinted as one (all
+  its regions share one material, so the hands and nose cannot pale more than the trunk); the nerve lines (through the
+  atlas's hypothalamus, brainstem, central canal, lateral spinothalamic tract, sympathetic trunk and femoral nerves, with
+  drawn links to the skin; the brainstem relay of temperature signals is not drawn; one side only); the pyrogens' line;
+  the few dozen sweat places; every nerve dot takes 1.6 s on screen. Shivering is shown as motor signals, not as moving
+  muscle (too fast and small at this scale, and the muscles lie under the skin).
+- **Going deeper.** Phases offer the microscope: "Skin" (free nerve endings, sweat gland, arrector pili), "Artery,
+  capillaries and vein", "Skeletal muscle fibre", "Making ATP" (heat from metabolism; UCP1 lets protons back without
+  ATP), "White cells" (the cells that release pyrogens), "Pituitary and hypothalamus" and "Thyroid follicles".
+- **Shader slots**: none. The skin's colour is keyed on whole meshes (`keys`, no `within`), and the rest is dots.
+- **Quiz.** "Temperature: hot, cold and fever" (Skin view): the phases of a fever, and the hypothalamus, the lateral
+  spinothalamic tract, the sympathetic trunk, the thigh muscles, the thyroid, the skin of the digits and the skin over
+  an infant's brown fat by what they do.
+
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals, reproduction, hormones, urine, lymph and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
+(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals, reproduction, hormones, urine, lymph, temperature and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
 
 ```ts
 export const heartbeat: BodyMotion = {

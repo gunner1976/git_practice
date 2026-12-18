@@ -307,7 +307,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
 
 export const gait: BodyMotion = {
   key: 'gait', title: 'Walking',
-  study: ['muscular', 'skeletal', 'skin'], organs: ['Knee joint'],
+  study: ['muscular', 'skeletal'], organs: ['Knee joint'],   // (the Skin view carries temperature regulation: thermo.ts)
   needs: ['Bones of free part of lower limb.g', 'Bones of free part of upper limb.g'],
   build,
 };
