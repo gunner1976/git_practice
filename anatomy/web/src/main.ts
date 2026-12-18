@@ -194,7 +194,7 @@ const motion: MotionEngine = new MotionEngine({
   root: () => systems.get('micro')!.group,
   show: (m, on) => { m.userData.away = !on; m.visible = on && (m.userData.vis0 ?? true); },
   changed: () => { motionMoved = true; invalidate(2); },
-  look: (meshes, box, from) => { const v = (from ?? microNow()?.view) as View | undefined; if (box) frame(box.applyMatrix4(systems.get('micro')!.group.matrixWorld), v, 1.15); else if (meshes.length) frameMeshes(meshes, v, 1.25); },
+  look: (meshes, box, from) => { const v = (from ?? motion.scene?.view) as View | undefined; if (box) frame(box.applyMatrix4(systems.get('micro')!.group.matrixWorld), v, 1.15); else if (meshes.length) frameMeshes(meshes, v, 1.25); },
 }, [{ material: (gtao as any).normalMaterial, normals: true }, { material: outline.depthMaterial, normals: false }, { material: outline.prepareMaskMaterial, normals: false }]);
 motion.bind(new PlayerUi($('player')));
 /** a moving scene stopped at one moment for a quiz question about its phases */
@@ -203,7 +203,7 @@ let quizPose: { key: string; t: number } | null = null;
 function syncMotion() {
   const s = quizPose ? MICRO.find((x) => x.key === quizPose!.key) : microNow(), want = s?.motion ? s : null;
   if (want !== motion.scene) { if (want) motion.attach(want, meshesOf(byParent.get(microRef(want)) ?? []), !quizPose); else motion.detach(); }
-  if (want && quizPose && want === motion.scene) { motion.pause(); motion.set(quizPose.t); }
+  if (want && quizPose && want === motion.scene) { motion.pause(); motion.follow = true; motion.phase = -1; motion.set(quizPose.t); }   // (and the view goes where that phase looks)
 }
 
 
