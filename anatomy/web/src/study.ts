@@ -543,7 +543,7 @@ export const TOPICS: QuizTopic[] = [
     key: 'hearing', label: 'Hearing: sound into the cochlea', view: [-1, 0.25, 0.2],
     scene: ['Auditory ossicles.g@r', 'Tympanic membrane@r', 'Auditory tube@r', 'Inner ear.g@r', 'Vestibulocochlear nerve (VIII)@r'],
     items: [
-      { label: 'Tympanic membrane', refs: ['Tympanic membrane@r'], fact: 'About 69 mm² across, some twenty times the area of the footplate it drives: concentrating the force on the smaller area raises the pressure about twentyfold (≈ 26 dB).' },
+      { label: 'Tympanic membrane', refs: ['Tympanic membrane@r'], fact: 'About 69 mm² in area, some twenty times the area of the footplate it drives: concentrating the force on the smaller area raises the pressure about twentyfold (≈ 26 dB).' },
       { label: 'Malleus', refs: ['Malleus@r'], fact: 'Its handle is bound into the eardrum; it turns with the next bone as one lever, about an axis through its anterior process.' },
       { label: 'Incus', refs: ['Incus@r'], fact: 'Its long process is shorter than the handle of the first bone, so the lever gains force (about 1.3 : 1, ≈ 2 dB).' },
       { label: 'Stapes', refs: ['Stapes@r'], fact: 'Rocks in and out of the oval window, setting the perilymph of the scala vestibuli moving.', view: [0.2, 0.35, 1] },

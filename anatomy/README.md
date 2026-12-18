@@ -1123,7 +1123,7 @@ measured, the light and the signals are drawn.
   are read off the vertices). For a near object (young eyes looking from 6 m to their near points at 14.5–20.9 cm, MRI:
   Kasthurirangan et al. 2011) the lens is 0.33 mm thicker, its front 0.31 mm further forwards (the anterior chamber
   shallower by that much), 0.32 mm narrower at its equator, and the ciliary ring 0.44 mm narrower; the per-dioptre
-  values by ultrasound (Ramasubramanian and Glasser 2015: +0.076 mm/D thickness, −0.055 mm/D chamber depth) agree and
+  values by ultrasound (Ramasubramanian and Glasser 2015: +0.076 mm/D thickness, −0.055 mm/D chamber depth) are of the same order and
   are shown beside them. The front and back halves of the lens are stretched evenly to those amounts and the fluid
   against them follows, fading out over about a millimetre; the zonular fibres follow the narrowing between the lens and
   the ring. The iris (one tissue class with the ciliary body in this atlas, so it has a field of its own) is stretched
