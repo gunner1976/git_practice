@@ -624,9 +624,61 @@ OpenStax A&P 2e tables 22.2 and 22.3). `web/src/bodymotion/airflow.ts`.
   tongue to the oropharynx.
 - **Quiz.** "Airflow: nose and mouth to the alveoli" (respiratory view).
 
+### Motion of the body: digestion
+
+The fourth motion of the body follows a meal: open **Digestive system** (`#digestive`) and press play. The view now also
+shows the mandible, the teeth and the hyoid (half see-through, so the pharynx shows behind them) and the epiglottis, which the swallow moves. `web/src/bodymotion/digestion.ts`,
+its lines in `web/src/bodymotion/gutpath.ts`. Every state is labelled **schematic**; each note says what is measured.
+
+- **01 Chewing and swallowing** (15 s of life, shown slowed twice). The mandible and lower teeth turn as a hinge (a `rigid`
+  track) about the line through the two condyles, found on this mandible as the highest points of the back of each ramus,
+  by the angle that lowers this chin 12.4 mm, at 1.29 cycles a second (the chin marker's vertical range and the rate of
+  habitual chewing: Pasinato et al. 2017, CoDAS). A `field` worked out from the same turn carries what lies below the
+  occlusal plane and in front of the ramus (tongue, floor of the mouth, lower gums, chin and skin). The parotid and
+  submandibular glands glow while chewing. Four cycles are shown (people chew a median of 18 before the first swallow:
+  Fuentes et al. 2018). Then the oral phase (the tongue pressed up and back), the pharyngeal phase (the soft palate and
+  uvula turned up about their front edge to close the nasopharynx; the hyoid raised; the epiglottis turned down over the
+  laryngeal inlet about its base, and raised with the larynx: all drawn whole-part moves, `keys`), and the oesophageal
+  phase: a narrowing wave, the bolus widening the wall just ahead of it, runs down three straight pieces of the oesophagus
+  (`deform`, radial, with a delay along each piece), timed by the measured latencies from the opening of the upper
+  sphincter (6.0 s to the contractile deceleration point at about 20/31 of the length, 9.2 s to the closing of the lower
+  sphincter: Roman et al. 2010) applied to this body's oesophagus. The bolus rides the line just ahead of the wave.
+- **02 Stomach** (one wave, 20 s, shown in 10 s): a ring of narrowing runs along two straight pieces of the stomach (body,
+  then the stronger antrum) to the pylorus; the chyme is pushed forward, about 3 mL squirts into the duodenum, the rest is
+  thrown back. Readout: 3 waves a minute × 3 mL = 9 mL/min, which would empty a drawn 1 L meal in about 1.9 h, inside the
+  textbook's 2 to 4 h (OpenStax 23.4).
+- **03 Small intestine** (15 s, real time): segmentation drawn as alternating bands of colour at 12 a minute on the
+  duodenum and 8 a minute on the jejunum-ileum mass (OpenStax 23.5); the gallbladder contracts and glows, the pancreas
+  glows; bile and pancreatic juice ride the centre lines of the bile duct and the pancreatic duct; the chyme sloshes to and
+  fro. Its last phase sends her to the "Intestinal villi" scene under the microscope.
+- **04 Large intestine** (about 18 h, shown in 30 s, uneven): haustral narrowing in alternate stretches of the ascending,
+  transverse and descending colon, water taken out (the dots turn from amber to brown at the descending colon), a mass
+  movement (the haustra flatten and a long stretch narrows), the rectum and the defecation reflex.
+- **05 The meal, stage by stage** (nine stages of 4.5 s each; about 25 h of life): the whole journey for the quiz, with two
+  drawn graphs (the hormones gastrin, secretin, CCK and GIP; what is being digested: carbohydrate, protein, fat) and two
+  live numbers (the hours since the first bite and the pH where the meal is). The scale sentence states each stage's factor:
+  chewing slowed about 1.5 times, the stomach sped up about 1,200 times, the large intestine about 7,200 times.
+- **Lines** (`gutpath.ts`). Duodenum, colon, rectum (the female body only: the male atlas has no rectum, and the line ends
+  at the sigmoid colon), bile duct and pancreatic duct: `tubeLine` centre lines. The oesophagus: the middles of its slices
+  every 5 mm (`tubeLine` strayed where the mesh's rings have gaps). The stomach: drawn through the measured middles of its
+  body, the bottom of its greater curvature and its antrum. The mouth and pharynx: drawn through landmarks (on the tongue,
+  its back, the oropharynx and laryngopharynx, the top of the oesophagus). **The jejunum and ileum** are one solid mass in
+  the atlas, not a coiled tube, so no centre line exists: a serpentine line is drawn inside the mass in rows 1.8 cm apart
+  from the duodenojejunal flexure to the bottom of the ascending colon (about 1.6 m on the male body against 3.05 m in
+  life). There is no caecum mesh.
+- **Shader slots**: chewing and swallowing 8, stomach 2, small intestine 5, large intestine 3, the meal 15 (of 16).
+- **What is simplified, said in the notes.** The jaw is a pure hinge (in life the condyles also glide forward). The tongue,
+  palate, hyoid and epiglottis movements and every narrowing are drawn in size; their directions and order are the
+  textbook's. The stomach's wave speed is drawn; its interval is measured. Segmentation cannot narrow a wall that is a
+  solid mass, so it is colour. A whole-part key cannot colour one organ (materials are shared by tissue), so a gland that
+  secretes glows by a colour `deform`, one slot an organ. The pH of the intestine is Fallingborg 1999, seen in a search
+  result only. The hormone and digestion graphs are drawn.
+- **Quiz.** "Digestion: a meal, mouth to rectum" (digestive view) asks which of the nine stages is on screen and what comes
+  next, and about the glands and organs along the way.
+
 ### Motion of the body: things that flow along the body (how to add one)
 
-Blood and air are built on two pieces meant to be used again (nerve signals to and from the brain, food along the gut):
+Blood, air and food (digestion.ts) are built on two pieces meant to be used again (nerve signals to and from the brain next):
 
 1. **Lines** (`web/src/bodymotion/paths.ts`). `route(points, steps)` makes one line through the body from steps in
    order: `{ tube: 'Femoral artery@r' }` (the tube's centre line, between where the route enters and leaves it),
@@ -660,7 +712,7 @@ A stream track uses no shader slot, so it can be added to any motion, the heartb
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). Breathing, the heartbeat and walking are built this way, the circulation and the air as states of the heartbeat and of breathing; peristalsis is meant to be.
+(`bodymotion/index.ts`). Breathing, the heartbeat, walking and digestion are built this way, the circulation and the air as states of the heartbeat and of breathing.
 
 ```ts
 export const heartbeat: BodyMotion = {
