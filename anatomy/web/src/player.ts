@@ -110,7 +110,7 @@ const pars = (vs: string, colour: boolean) => /* glsl */`
   uniform int uMoN; uniform int uMoLimbs; uniform int uMoArmSkin; uniform float uMoLift; uniform int uMoSpare; uniform float uMoT; uniform highp sampler2D uMoTex; uniform highp sampler3D uMoF0; uniform highp sampler3D uMoF1;
   uniform vec4 uMoId[${MAX_SLOTS}]; uniform vec4 uMoLo[${MAX_SLOTS}]; uniform vec4 uMoHi[${MAX_SLOTS}]; uniform vec4 uMoA[${MAX_SLOTS}]; uniform vec4 uMoB[${MAX_SLOTS}];
   uniform vec4 uMoC[${MAX_SLOTS}]; uniform vec4 uMoD[${MAX_SLOTS}]; uniform vec4 uMoE[${MAX_SLOTS}]; uniform vec4 uMoF[${MAX_SLOTS}];
-  ${colour ? 'flat varying vec4 vMoK; varying vec2 vMoU; varying vec4 vMoCol;' : ''}
+  ${colour ? 'flat varying vec4 vMoK; flat varying vec2 vMoFd; varying vec2 vMoU; varying vec4 vMoCol;' : ''}
   vec3 moRot(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
   ${GLSL_READ}
   ${GLSL_LIMBS}
@@ -119,7 +119,7 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
   vec3 moPos = position, moField = vec3(0.0);
   float moSpared = -1.0;
   ${normals ? 'vec3 moNrm = normal;' : ''}
-  ${colour ? 'vMoK = vec4(-1.0, -1.0, 0.0, 0.0); vMoU = vec2(0.0); vMoCol = vec4(0.0);' : ''}
+  ${colour ? 'vMoK = vec4(-1.0, -1.0, 0.0, 0.0); vMoFd = vec2(2.0, 3.0); vMoU = vec2(0.0); vMoCol = vec4(0.0);' : ''}
   if (uMoN > 0 || uMoLimbs > 0) {
     vec3 moW = (modelMatrix * vec4(position, 1.0)).xyz;                 // where the vertex was built, in the frame the meshes hang in
     moW.y -= uMoLift;                                                   // (less the lift of the whole body by a limbs track: its numbers are in the body as it stands)
@@ -152,9 +152,9 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
         ${normals ? 'moNrm = moRot(uMoC[i], moNrm);' : ''}
         ${colour ? 'vMoCol = uMoF[i]; vMoU.y = uMoE[i].w;' : ''}
       } else {
-        float u = clamp(dot(p0 - o, uMoB[i].xyz) * uMoB[i].w, 0.0, 1.0);
+        float u = clamp((kind == 4 && uMoE[i].x > 0.5 ? length(p0 - o) : dot(p0 - o, uMoB[i].xyz)) * uMoB[i].w, 0.0, 1.0);   // (a colour about a point: u is the distance from it)
         if (kind == 4) {
-          ${colour ? 'vMoK = vec4(uMoD[i].xyz, lp); vMoU = vec2(u, uMoA[i].w);' : ''}
+          ${colour ? 'vMoK = vec4(uMoD[i].xyz, lp); vMoU = vec2(u, uMoA[i].w); vMoFd = uMoE[i].z > uMoE[i].y ? uMoE[i].yz : vec2(2.0, 3.0);' : ''}
         } else {
           float v = uMoA[i].w * moCurve(uMoD[i].x, uMoT - moDelay(uMoD[i].y, u) - uMoD[i].z * u, lp).r;
           float g = uMoC[i].w > 0.5 ? u : 1.0;
@@ -235,12 +235,17 @@ function patchVertex(vs: string, normals: boolean, colour: boolean): string {
 function patchFragment(fs: string): string {
   const main = /void\s+main\s*\(\s*\)\s*\{/.exec(fs);
   if (!main || !fs.includes('#include <roughnessmap_fragment>') || !fs.includes('#include <emissivemap_fragment>')) return fs;
-  return (fs.slice(0, main.index) + `uniform float uMoT; uniform highp sampler2D uMoTex; flat varying vec4 vMoK; varying vec2 vMoU; varying vec4 vMoCol; vec3 moGlow = vec3(0.0);\n${GLSL_READ}\n` + fs.slice(main.index))
+  return (fs.slice(0, main.index) + `uniform float uMoT; uniform highp sampler2D uMoTex; flat varying vec4 vMoK; flat varying vec2 vMoFd; varying vec2 vMoU; varying vec4 vMoCol; vec3 moGlow = vec3(0.0);\n${GLSL_READ}\n` + fs.slice(main.index))
     .replace('#include <roughnessmap_fragment>', `
-      if (vMoK.x > -0.5) { vec4 mc = moCurve(vMoK.x, uMoT - moDelay(vMoK.y, vMoU.x) - vMoK.z * vMoU.x, vMoK.w); diffuseColor.rgb = mix(diffuseColor.rgb, mc.rgb, mc.a); moGlow = mc.rgb * mc.a * vMoU.y; }
+      if (vMoK.x > -0.5) { vec4 mc = moCurve(vMoK.x, uMoT - moDelay(vMoK.y, vMoU.x) - vMoK.z * vMoU.x, vMoK.w); mc.a *= 1.0 - smoothstep(vMoFd.x, vMoFd.y, vMoU.x); diffuseColor.rgb = mix(diffuseColor.rgb, mc.rgb, mc.a); moGlow = mc.rgb * mc.a * vMoU.y; }
       else if (vMoCol.a > 0.0) { diffuseColor.rgb = mix(diffuseColor.rgb, vMoCol.rgb, vMoCol.a); moGlow = vMoCol.rgb * vMoCol.a * vMoU.y; }
       #include <roughnessmap_fragment>`)
-    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += moGlow;');
+    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += moGlow;')
+    // a see-through skin drawn as glass keeps little of its own colour: a colour laid on it (the redness of an inflamed
+    // patch, bodymotion/immune.ts) is laid over the glass instead, and makes it less see-through there
+    .replace('#include <opaque_fragment>', fs.includes('uGlass > 0.5') ? `
+      if (uGlass > 0.5 && moGlow != vec3(0.0)) { float ga = clamp(max(moGlow.r, max(moGlow.g, moGlow.b)), 0.0, 1.0); outgoingLight = mix(outgoingLight, moGlow / max(ga, 1e-3), 0.85 * ga); diffuseColor.a = max(diffuseColor.a, 0.75 * ga); }
+      #include <opaque_fragment>` : '#include <opaque_fragment>');
 }
 /** Teach a material to move what the slots say. Done once for each material; with no slot in use it costs one comparison a vertex. */
 function teach(m: THREE.Material, normals: boolean, colour: boolean) {
@@ -412,6 +417,7 @@ export class MotionEngine {
           U.uMoC.value.set([dir.x, dir.y, dir.z, tr.grow ? 1 : 0], k);
           U.uMoD.value.set([s * 2, Array.isArray(tr.delay) ? s * 2 + 1 : -1, typeof tr.delay === 'number' ? tr.delay : 0, 0], k);
           U.uMoE.value[k] = tr.about === 'point' ? 1 : 0;
+          if (tr.mode === 'colour' && tr.fade && len > 0) { U.uMoE.value[k + 1] = (tr.fade[0] * per) / len; U.uMoE.value[k + 2] = (tr.fade[1] * per) / len; }   // (where it fades out, as shares of u)
           if (tr.mode === 'colour') { const c = tr.colors!, n = c.length; row(s * 2, (x) => { const f = x * (n - 1), i = Math.min(n - 2, Math.floor(f)), e = f - i; return [0, 1, 2, 3].map((a) => c[i][a] + (c[i + 1][a] - c[i][a]) * e) as [number, number, number, number]; }); }
           else row(s * 2, (x) => [read(tr.curve!, x), 0, 0, 0]);
           if (Array.isArray(tr.delay)) { const d = tr.delay as Curve; row(s * 2 + 1, (x) => [read(d, x), 0, 0, 0]); }

@@ -57,7 +57,7 @@ const WHOLE_S_DRAWN = 60;
 
 // ---------------------------------------------------------------- drawn geometry
 /** How far the lymph line runs beside the vein it accompanies, metres (forwards). Drawn */
-const BESIDE_VEIN_DRAWN = 0.006;
+export const BESIDE_VEIN_DRAWN = 0.006;
 /** The cisterna chyli: this far below the top of the abdominal aorta, to its right (−x) and behind (−z), metres. Drawn (it lies at L1–L2, behind and right of the aorta) */
 const CISTERNA_DRAWN = { below: 0.03, right: 0.012, behind: 0.014 };
 /** Where the thoracic duct leaves the aorta's side and crosses to the left venous angle: this far below the top of the descending thoracic aorta, metres. Drawn */

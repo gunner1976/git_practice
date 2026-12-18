@@ -48,6 +48,8 @@ const BLADDER_NERVES_OPACITY = 0.35;
 /** the veins lymph returns to and the aorta the thoracic duct lies beside (bodymotion/lymph.ts), shown faintly in the Lymphatic view, and how faintly. Drawn */
 const LYMPH_VEINS = ['Internal jugular vein', 'Left subclavian vein', 'Right subclavian vein', 'Left brachiocephalic vein', 'Right brachiocephalic vein', 'Superior vena cava', 'Thoracic aorta', 'Abdominal aorta'];
 const LYMPH_VEINS_OPACITY = 0.3;
+/** the same, with the arm's vessels and skin the immune response runs along (bodymotion/immune.ts), shown faintly in the Immune view. Drawn */
+const IMMUNE_VESSELS = [...LYMPH_VEINS, 'Basilic vein@l', 'Brachial artery@l', 'Ulnar artery@l'];
 
 export interface StudySystem {
   /** the name after `#` in the address: letters only */
@@ -109,8 +111,9 @@ export const STUDY: StudySystem[] = [
   {
     key: 'immune', label: 'Immune system', aamc: '3B',
     blurb: 'Innate and adaptive immunity. Know where B and T cells are made and mature (bone marrow, thymus) and where they are activated (lymph nodes, spleen).',
-    layers: { lymphatic: 1, integumentary: GHOST }, topics: ['immune'],
-    gap: 'Bone marrow is inside the bones: open Red bone marrow under the microscope, below.',
+    // the veins lymph returns to, and the arm's vessels the immune response uses, drawn faintly (bodymotion/immune.ts)
+    layers: { lymphatic: 1, integumentary: GHOST, cardiovascular: LYMPH_VEINS_OPACITY }, only: { cardiovascular: IMMUNE_VESSELS }, topics: ['immune', 'immuneresponse'],
+    gap: 'Press play to see the immune response to a cut in the left forearm: inflammation and the innate cells in the first three days, a dendritic cell carrying antigen up the lymph to the cubital node, the adaptive response there over two weeks, and what comes back to the cut by efferent lymph and the blood; then antibody levels after a first and a second exposure, and a tour of the immune organs. The cut, the redness and every cell are drawn; the times of the landmarks are published values. Bone marrow is inside the bones: open Red bone marrow under the microscope, below.',
   },
   {
     key: 'digestive', label: 'Digestive system', aamc: '3B',
@@ -736,6 +739,21 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Achilles (calcaneal) tendon', refs: ['Calcaneal tendon'], fact: 'Joins the calf muscles to the heel bone. A tendon joins muscle to bone; a ligament joins bone to bone.', view: BACK },
       { label: 'Sternocleidomastoid', refs: ['Sternocleidomastoid muscle'], fact: 'Runs from behind the ear to the breastbone and collarbone: turns and tilts the head.', view: [-0.7, 0.1, 0.8] },
     ],
+  },
+  {
+    // the immune response to a cut, asked on the phase-by-phase state (bodymotion/immune.ts)
+    key: 'immuneresponse', label: 'Immune response: a cut, the node, memory', view: FRONT, ghost: ['integumentary'],
+    scene: ['sys:lymphatic', 'Basilic vein@l', 'Brachial artery@l', 'Ulnar artery@l'],
+    items: [
+      { label: 'Cubital (supratrochlear) lymph nodes', refs: ['Cubital nodes'], fact: 'Just above the elbow on the inner side: the first nodes to receive lymph from the inner side of the forearm and hand, where an infection there is first met by B and T cells.', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Axillary lymph nodes', refs: ['Axillary nodes.g'], fact: 'Receive lymph from the whole arm, directly or after the cubital nodes; effector cells and antibody made in the arm\'s nodes pass through them on the way to the blood.', inside: true },
+      { label: 'Thymus', refs: ['Thymus.g'], fact: 'A primary lymphoid organ: T cell precursors from the marrow mature here, and only about 2 percent leave as T cells; the rest fail positive or negative selection.' },
+      { label: 'Spleen', refs: ['Spleen'], fact: 'Filters the blood: its red pulp removes old red cells and microbes, and in its white pulp T and B cells respond to antigens carried in the blood.', view: [0.8, 0.1, -0.5] },
+      { label: 'Palatine tonsils', refs: ['Palatine tonsil'], fact: 'Lymphoid nodules under the mucosa of the throat, sampling what is breathed in and swallowed.', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Ulnar artery', refs: ['Ulnar artery@l'], fact: 'Brings blood to the forearm: neutrophils and monocytes it carries leave the blood at the inflamed venules beyond it, and later antibody and effector T cells arrive the same way.', view: [0.8, 0.1, 0.6] },
+      { label: 'Left subclavian vein', refs: ['Left subclavian vein'], fact: 'Lymph leaving the nodes of the left arm, with the cells and antibody made there, enters the blood near its junction with the internal jugular vein.' },
+    ],
+    motion: { key: 'body:immune:phases', loop: false, phases: [], ask: 4 },
   },
   {
     key: 'immune', label: 'Lymphatic and immune organs', view: FRONT, ghost: ['integumentary'],
