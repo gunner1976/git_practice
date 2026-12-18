@@ -1,8 +1,8 @@
 /**
  * Motions of the body itself: breathing (with the air in and out, airflow.ts), the heartbeat (with blood round the
- * body, circulation.ts), walking and a muscle's action (or a joint's range of motion); peristalsis is to be built the
- * same way. Things that flow along lines through the body use paths.ts and the `stream` track. A body motion is
- * carried by study views and opened organs (not by a microscopic scene), is
+ * body, circulation.ts), walking, digestion (digestion.ts, its lines in gutpath.ts) and a muscle's action (or a
+ * joint's range of motion). Things that flow along lines through the body use paths.ts and the `stream` track. A body
+ * motion is carried by study views and opened organs (not by a microscopic scene), is
  * built from the body as it is loaded (so it fits the male and the female alike), and is one or more states: each state
  * an ordinary `Motion` (../motionspec.ts) played by the same engine and the same player (../player.ts).
  *
@@ -21,6 +21,7 @@ import { breathing } from './breathing.ts';
 import { heartbeat } from './heartbeat.ts';
 import { gait } from './gait.ts';
 import { muscleAction } from './muscleaction.ts';
+import { digestion } from './digestion.ts';
 
 /** What a body motion is built from: the body as it stands at this moment. */
 export interface BodyCtx {
@@ -57,4 +58,4 @@ export interface BodyMotion {
   choose?(v: string | null): void;
 }
 
-export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat, gait, muscleAction];
+export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat, gait, digestion, muscleAction];

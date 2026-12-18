@@ -98,7 +98,9 @@ export const STUDY: StudySystem[] = [
     key: 'digestive', label: 'Digestive system', aamc: '3B',
     blurb: 'The canal from mouth to anus and the organs that empty into it. Know what is digested and absorbed where, the enzymes and hormones involved, and the roles of the liver, gallbladder and pancreas.',
     // (without the peritoneal sheets, which hang in front of the intestines like a curtain)
-    layers: { integumentary: GHOST }, only: { digestive: ['Digestive canal.g', 'Liver+', 'Gallbladder', 'Pancreas+', 'Extrahepatic bile ducts.g', 'Mouth.g', 'Pharynx.g'] }, topics: ['digestive'],
+    // (the jaw, the teeth and the hyoid, see-through so that the pharynx shows behind them, and the epiglottis: the digestion motion chews and swallows with them)
+    layers: { integumentary: GHOST, skeletal: 0.5 }, only: { digestive: ['Digestive canal.g', 'Liver+', 'Gallbladder', 'Pancreas+', 'Extrahepatic bile ducts.g', 'Mouth.g', 'Pharynx.g'], skeletal: ['Mandible', 'Teeth.g', 'Hyoid bone'], respiratory: ['Epiglottis'] }, topics: ['digestive', 'digestion'],
+    gap: 'Press play to follow a meal: chewing and swallowing, the stomach churning, the small intestine mixing with bile and pancreatic juice, the large intestine, and the whole journey stage by stage. It is schematic: the chewing rate and gape, the oesophageal wave, three gastric waves a minute, the segmentation rates and the transit times are published values; the shapes of the movements are drawn, and every stage but the swallow is sped up (each state says by how much). The jejunum and ileum are one solid mass in this atlas, so the line through them is drawn. The villi are microscopic: open Intestinal villi under the microscope, below.',
   },
   {
     key: 'excretory', label: 'Excretory system', aamc: '3B',
@@ -450,6 +452,23 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Salivary glands', refs: ['Major salivary glands.g'], fact: 'Release saliva with amylase, which starts the digestion of starch in the mouth, and lipase.', view: [-0.9, 0.1, 0.5] },
       { label: 'Pharynx', refs: ['Pharynx.g'], fact: 'The throat: the shared passage for air and food, behind the nose and mouth.', view: [-0.9, 0.1, -0.4] },
     ],
+  },
+  {
+    // a meal followed through the gut: the stage-by-stage state of the digestion motion (bodymotion/digestion.ts)
+    key: 'digestion', label: 'Digestion: a meal, mouth to rectum', view: FRONT, ghost: ['integumentary'],
+    scene: ['Digestive canal.g', 'Liver+', 'Gallbladder', 'Pancreas', 'Bile duct', 'Major salivary glands.g', 'Tongue', 'Soft palate', 'Pharynx.g', 'Epiglottis', 'Mandible'],
+    items: [
+      { label: 'Parotid gland', refs: ['Parotid gland'], fact: 'The largest gland that pours saliva into the mouth, in front of the ear. Its secretion carries amylase, which begins the breakdown of starch while food is chewed.', view: [-0.9, 0.1, 0.5] },
+      { label: 'Soft palate', refs: ['Soft palate'], fact: 'Rises in swallowing to seal off the nasopharynx, so that food and drink do not go up into the nose.', view: [-1, 0.1, 0.2], inside: true },
+      { label: 'Epiglottis', refs: ['Epiglottis'], fact: 'Folds down over the inlet of the larynx as the larynx rises in swallowing, so that the bolus goes into the oesophagus and not the airway.', view: [-1, 0.1, 0.2], inside: true },
+      { label: 'Oesophagus', refs: ['Oesophagus'], fact: 'A muscular tube that carries the bolus down by a wave of contraction behind it and relaxation ahead of it, in under ten seconds; skeletal muscle above, smooth muscle below. No digestion happens in it.', view: [0.5, 0.1, 0.9] },
+      { label: 'Stomach', refs: ['Stomach'], fact: 'Waves three times a minute churn its contents into chyme; acid (pH 1.5 to 3.5) turns pepsinogen into pepsin, which begins protein digestion. It empties a few millilitres at a time through the pylorus, in 2 to 4 hours.' },
+      { label: 'Gallbladder', refs: ['Gallbladder'], fact: 'Contracts when CCK arrives from the duodenum (fat and protein there) and sends stored, concentrated bile down the common bile duct; bile salts emulsify fat.', hide: ['Liver+'], view: [-0.3, -0.3, 1], inside: true },
+      { label: 'Pancreas', refs: ['Pancreas'], fact: 'Answers secretin with a juice rich in bicarbonate that neutralises acid chyme, and CCK with amylase, lipase and protease precursors, all poured into the duodenum.', hide: ['Stomach', 'Liver+', 'Colon.g', 'Jejunum', 'Gallbladder'], inside: true },
+      { label: 'Duodenum', refs: ['Duodenum'], fact: 'Receives chyme from the stomach, bile and pancreatic juice; its cells release secretin, CCK and GIP. Segmentation here is fastest, about 12 times a minute.', hide: ['Liver+', 'Gallbladder', 'Colon.g', 'Stomach'], inside: true },
+      { label: 'Large intestine (colon)', refs: ['Colon.g'], fact: 'Holds the residue for 12 to 24 hours: haustral churning every half hour, water and salts absorbed, and a few mass movements a day that push faeces on towards the rectum.' },
+    ],
+    motion: { key: 'body:digestion:meal', loop: false, phases: [] },
   },
   {
     key: 'excretory', label: 'Kidneys and urinary tract', view: FRONT, ghost: ['integumentary'],
