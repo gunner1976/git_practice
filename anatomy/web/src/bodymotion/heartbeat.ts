@@ -588,9 +588,9 @@ function build(ctx: BodyCtx): BodyState[] | null {
 
   // ---- 06, 07 around the body: blood leaving the heart, round the body and the lungs, and back (circulation.ts)
   const C = measureCirculation(ctx), female = ctx.sex === 'f';
-  const around = C ? state('circuit', 'Around the body', pr, { kind: 'computed', span: `Two heartbeats at ${HR_REST} a minute, blood round the body`, scale: '', note: note(), phases: () => [], beats: 2,
+  const around = C ? state('circuit', 'Around the body', pr, { kind: 'schematic', span: `Two heartbeats at ${HR_REST} a minute, blood round the body`, scale: '', note: note(), phases: () => [], beats: 2,
     circuit: (b) => circulationState(C, b, { hr: pr.hr, sv: pr.edv - pr.esv, edv: pr.edv, beats: 2, exercise: false, female }) }) : null;
-  const aroundEx = C ? state('circuitex', 'Around the body, exercise', pe, { kind: 'computed', span: `Four heartbeats at ${HR_EX} a minute, blood round the body in hard exercise`, scale: '', note: note(), phases: () => [], beats: 4,
+  const aroundEx = C ? state('circuitex', 'Around the body, exercise', pe, { kind: 'schematic', span: `Four heartbeats at ${HR_EX} a minute, blood round the body in hard exercise`, scale: '', note: note(), phases: () => [], beats: 4,
     circuit: (b) => circulationState(C, b, { hr: pe.hr, sv: pe.edv - pe.esv, edv: pe.edv, beats: 4, exercise: true, female }) }) : null;
   return [rest, exercise, stenosis, failure, walk, around, aroundEx].filter((x): x is BodyState => !!x);
 }

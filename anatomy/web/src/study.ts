@@ -315,7 +315,7 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Pulmonary trunk', refs: ['Pulmonary trunk'], fact: 'Carries oxygen-poor blood out of the right ventricle towards the lungs, at a much lower pressure than the aorta (about 25 against 120 mmHg).', inside: true },
       { label: 'Pulmonary veins', refs: ['Pulmonary veins.g'], fact: 'Bring oxygen-rich blood from the lungs to the left atrium: in the adult, the veins that carry the most oxygen.', inside: true },
       { label: 'Hepatic portal vein', refs: ['Hepatic portal vein'], fact: 'Takes blood that has already crossed the capillaries of the gut on to a second capillary bed, in the liver, before it returns to the heart.', inside: true },
-      { label: 'Superior vena cava', refs: ['Superior vena cava'], fact: 'Returns oxygen-poor blood from the head, neck and arms to the right atrium, at low pressure and with no pulse.', inside: true },
+      { label: 'Superior vena cava', refs: ['Superior vena cava'], fact: 'Returns oxygen-poor blood from the head, neck and arms to the right atrium, at low pressure; the small pulse it carries from the right atrium is what is seen in the neck as the jugular venous pulse.', inside: true },
       { label: 'Renal arteries', refs: ['Left renal artery', 'Right renal artery'], fact: 'Between them take about a fifth of the cardiac output at rest, for filtering; in hard exercise sympathetic nerves cut this share.', inside: true },
       { label: 'Femoral vein', refs: ['Femoral vein'], fact: 'Returns blood from the leg. The squeeze of the leg muscles on it, with its valves, pushes blood upwards in exercise (the skeletal muscle pump).' },
     ],

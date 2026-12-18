@@ -589,7 +589,7 @@ timed by the same left ventricular volume curve that moves the heart) and becaus
   2e table 20.3, at rest and in maximal exercise; the split of muscle and skin flow between limbs and trunk is drawn),
   and its mean speed is that flow over the vessel's own cross-section measured on the mesh (v = Q / πr², kept between 2 and
   60 cm/s where a mesh is drawn too thin or thick). In the aortic root the speed follows the ejection, beat by beat
-  (peak about 0.7 m/s and mean about 0.1 m/s through this body's 3 cm aorta); beyond the arch it keeps a drawn 45 % of
+  (peak about 0.7 m/s and mean about 0.1 m/s through this body's 3 cm aorta: lower than the about 1 m/s peak measured at the aortic valve and the textbook mean of about 33 cm/s, which are taken at the narrower root); beyond the arch it keeps a drawn 45 % of
   that surge; veins are steady (drawn). Through the heart a dot stays EDV/SV beats (computed); a capillary hop takes 1 s
   (drawn) and the lungs' 0.75 s (Nunn 1993, via BioNumbers; 0.5 s in exercise, from a search result only). Real speed:
   two beats at rest (four in exercise) play in 1.6 s; 0.5× and 0.25× slow it.

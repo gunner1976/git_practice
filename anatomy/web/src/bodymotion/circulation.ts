@@ -52,7 +52,7 @@ const DOT_RADIUS_DRAWN = 0.0045;
 const RED: Vec3 = [0.95, 0.1, 0.12], BLUE: Vec3 = [0.22, 0.38, 1];
 
 // ---------------------------------------------------------------- the routes
-type Leg = 'fill' | 'eject' | 'artery' | 'micro' | 'vein' | 'fillR' | 'ejectR' | 'partery' | 'pmicro' | 'pvein';
+type Leg = 'fill' | 'eject' | 'artery' | 'micro' | 'liver' | 'vein' | 'fillR' | 'ejectR' | 'partery' | 'pmicro' | 'pvein';
 type Piece = Step & { leg: Leg };
 const T = (tube: string, leg: Leg): Piece => ({ tube, leg }), M = (m: string, leg: Leg): Piece => ({ middle: m, leg }), HOP = (leg: Leg): Piece => ({ hop: true, leg });
 type Region = 'brain' | 'arm' | 'gut' | 'kidney' | 'leg';
@@ -77,7 +77,7 @@ const arm = (s: 'l' | 'r'): Piece[] => [
 const kidney = (s: 'l' | 'r'): Piece[] => { const S = s === 'r' ? 'Right' : 'Left'; return [...DOWN, T(`${S} renal artery`, 'artery'), HOP('micro'), T(`${S} renal vein`, 'vein'), T('Inferior vena cava (abdominal part)', 'vein'), T('Inferior vena cava (thoracic part)', 'vein')]; };
 const leg = (s: 'l' | 'r'): Piece[] => [...DOWN, T(`Common iliac artery@${s}`, 'artery'), T(`External iliac artery@${s}`, 'artery'), T(`Femoral artery@${s}`, 'artery'), T(`Popliteal artery@${s}`, 'artery'), T(`Posterior tibial artery@${s}`, 'artery'), HOP('micro'),
   T(`Posterior tibial veins@${s}`, 'vein'), T(`Popliteal vein@${s}`, 'vein'), T(`Femoral vein@${s}`, 'vein'), T(`External iliac vein@${s}`, 'vein'), T(`Common iliac vein@${s}`, 'vein'), T('Inferior vena cava (abdominal part)', 'vein'), T('Inferior vena cava (thoracic part)', 'vein')];
-const gut: Piece[] = [...DOWN, T('Superior mesenteric artery', 'artery'), HOP('micro'), T('Superior mesenteric vein', 'vein'), T('Hepatic portal vein', 'vein'), HOP('micro'), T('Hepatic veins', 'vein'), T('Inferior vena cava (thoracic part)', 'vein')];
+const gut: Piece[] = [...DOWN, T('Superior mesenteric artery', 'artery'), HOP('micro'), T('Superior mesenteric vein', 'vein'), T('Hepatic portal vein', 'vein'), HOP('liver'), T('Hepatic veins', 'vein'), T('Inferior vena cava (abdominal part)', 'vein'), T('Inferior vena cava (thoracic part)', 'vein')];
 const SYSTEMIC: Circuit[] = [
   { name: 'Brain, right', region: 'brain', steps: head('r') }, { name: 'Brain, left', region: 'brain', steps: head('l') },
   { name: 'Right arm', region: 'arm', steps: arm('r') }, { name: 'Left arm', region: 'arm', steps: arm('l') },
@@ -125,7 +125,7 @@ export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; s
   for (const r of ['Ascending aorta', 'Aortic arch', 'Thoracic aorta']) plus(r, undrawn);
   plus('Abdominal aorta', undrawn / 2); plus('Superior vena cava', undrawn / 2); plus('Inferior vena cava (thoracic part)', undrawn / 2); plus('Inferior vena cava (abdominal part)', undrawn / 4);
   // the whole output passes the lungs: the pulmonary vessels' flows scaled up to it
-  const lungScale = (co - co * share('heart')) / Math.max(1e-6, drawnTotal);
+  const lungScale = co / Math.max(1e-6, drawnTotal);
   const pulmonary = (leg: Leg) => leg === 'ejectR' || leg === 'partery' || leg === 'pvein';
 
   // the speed over the cycle of each kind of stretch: ejection (the aortic valve's flow), filling (the mitral valve's), the arteries (some of the surge), the rest steady
@@ -134,8 +134,8 @@ export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; s
   const norm = (c: number[]) => { const m = c.reduce((a, v) => a + v, 0) / c.length || 1; return c.map((v) => v / m); };
   const eject = norm(dV.map((v) => Math.max(0, -v))), fill = norm(dV.map((v) => Math.max(0, v)));
   const artery = eject.map((v) => 1 - ARTERY_PULSE_DRAWN + ARTERY_PULSE_DRAWN * v);
-  const speedOf: Record<Leg, Curve> = { fill, eject, artery, micro: [1, 1], vein: [1, 1], fillR: fill, ejectR: eject, partery: artery, pmicro: [1, 1], pvein: [1, 1] };
-  const colours: Record<Leg, Vec3[]> = { fill: [RED], eject: [RED], artery: [RED], micro: [RED, BLUE], vein: [BLUE], fillR: [BLUE], ejectR: [BLUE], partery: [BLUE], pmicro: [BLUE, RED], pvein: [RED] };
+  const speedOf: Record<Leg, Curve> = { fill, eject, artery, micro: [1, 1], liver: [1, 1], vein: [1, 1], fillR: fill, ejectR: eject, partery: artery, pmicro: [1, 1], pvein: [1, 1] };
+  const colours: Record<Leg, Vec3[]> = { fill: [RED], eject: [RED], artery: [RED], micro: [RED, BLUE], liver: [BLUE], vein: [BLUE], fillR: [BLUE], ejectR: [BLUE], partery: [BLUE], pmicro: [BLUE, RED], pvein: [RED] };
   // how long a dot stays in each ventricle and its atrium: the ventricle's volume over its stroke volume, in beats (computed), half before the valve and half after
   const residence = (o.edv / o.sv) * b.T;
   const pulmTransit = o.exercise ? PULM_TRANSIT_EX : PULM_TRANSIT;
@@ -158,7 +158,7 @@ export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; s
     }
     // stretches that are not tubes: through the heart (the residence time), across a capillary bed (its transit)
     for (const [leg, ks] of groups) {
-      const total = leg === 'fill' || leg === 'fillR' || leg === 'eject' || leg === 'ejectR' ? residence / 2 : leg === 'pmicro' ? pulmTransit : leg === 'micro' ? SYS_CAPILLARY_DRAWN * ks.reduce((a, k, i) => a + (i && k !== ks[i - 1] + 1 ? 1 : 0), 1) : 0;
+      const total = leg === 'fill' || leg === 'fillR' || leg === 'eject' || leg === 'ejectR' ? residence / 2 : leg === 'pmicro' ? pulmTransit : leg === 'micro' || leg === 'liver' ? SYS_CAPILLARY_DRAWN * ks.reduce((a, k, i) => a + (i && k !== ks[i - 1] + 1 ? 1 : 0), 1) : 0;
       const L = ks.reduce((a, k) => a + Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1], P[k][2] - P[k - 1][2]), 0) || 1;
       for (const k of ks) dt[k] = (total * Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1], P[k][2] - P[k - 1][2])) / L || 1e-4;
     }
@@ -182,7 +182,7 @@ export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; s
   const items: Readout[] = [
     { label: 'Aortic speed', unit: 'm/s', values: aorticV, digits: 2 },
     { label: 'Cardiac output', unit: 'L/min', text: co.toFixed(1) }, { label: 'Aortic speed, peak', unit: 'm/s', text: peakV.toFixed(1) }, { label: 'Aortic speed, mean', unit: 'm/s', text: meanV.toFixed(2) },
-    { label: 'Capillary speed', unit: 'mm/s', text: CAP_SPEED_MM_S }, { label: 'Lung capillary transit', unit: 's', text: String(pulmTransit) },
+    { label: 'Capillary speed (nailfold; textbook mean ≈ 0.3)', unit: 'mm/s', text: CAP_SPEED_MM_S }, { label: 'Lung capillary transit', unit: 's', text: String(pulmTransit) },
     { label: 'Blood volume', unit: 'L', text: String(volume) }, { label: 'Mean circulation time', unit: 's', text: circTime.toFixed(0) },
     ...(brainTrip ? [{ label: 'Round trip via the brain (drawn)', unit: 's', text: brainTrip.toFixed(0) }] : []), ...(legTrip ? [{ label: 'Round trip via a foot (drawn)', unit: 's', text: legTrip.toFixed(0) }] : []),
     { label: 'Brain', unit: 'of output', text: pct('brain') }, { label: 'Heart muscle', unit: 'of output', text: pct('heart') }, { label: 'Kidneys', unit: 'of output', text: pct('kidney') },
@@ -204,7 +204,7 @@ export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; s
     { at: u(b.s2), name: 'Where it goes in exercise', text: `Arterioles in working muscle open (local CO₂, H⁺, adenosine and low O₂ dilate them) while sympathetic nerves narrow those of the gut and kidneys: muscle now takes ${pct('muscle')} of the output (OpenStax table 20.3, maximal exercise), the brain still gets the same ${flows.brain} mL/min, and the skin more, to shed heat.` },
     { at: u(b.T + b.ao), name: 'Three more beats', text: `Blood crosses a lung capillary faster (about ${pulmTransit} s against ${PULM_TRANSIT} s at rest), yet oxygen still has time to equilibrate: at rest it does so in about a third of the transit time. Muscle extracts more oxygen, so the venous blood returning is darker (lower in O₂).` },
   ] : [
-    { at: 0, name: 'Filling: blood returns', text: `The atria fill from the veins: oxygen-poor blood (blue) from the venae cavae into the right atrium, oxygen-rich blood (red) from the four pulmonary veins into the left. The AV valves are open and the ventricles fill, topped up by atrial systole. Venous flow is steady: there is no pulse in the veins.`, frame, from },
+    { at: 0, name: 'Filling: blood returns', text: `The atria fill from the veins: oxygen-poor blood (blue) from the venae cavae into the right atrium, oxygen-rich blood (red) from the four pulmonary veins into the left. The AV valves are open and the ventricles fill, topped up by atrial systole. Flow in the peripheral veins is nearly steady; only the great veins next to the heart show a small pulse from the right atrium (the jugular venous pulse).`, frame, from },
     { at: u(b.ao), name: 'Ejection into the aorta', text: `The left ventricle ejects about ${o.sv} mL into the aorta: the blood there surges, to a peak of about ${peakV.toFixed(1)} m/s (computed here), and the elastic aorta stretches. The aorta carries the whole cardiac output, ${co.toFixed(1)} L/min, out to every organ: brain ${pct('brain')}, kidneys ${pct('kidney')}, gut ${pct('gut')}, skeletal muscle ${pct('muscle')}.` },
     { at: u(b.s2), name: 'Diastole: the arteries recoil', text: `The aortic valve shuts. The stretched elastic arteries recoil and keep blood moving through the arterioles, so flow further out is smoother than at the root (the arterioles, the main resistance, damp the pulse). In the capillaries flow is slowest (about ${CAP_SPEED_MM_S} mm/s), which gives time for exchange: red turns blue as oxygen leaves for the tissues.` },
     { at: u(b.T + b.ao), name: 'Ejection into the lungs', text: `At the same moment the right ventricle ejects the same volume into the pulmonary trunk, at a far lower pressure (about 25 mmHg against 120). In the alveolar capillaries a red cell spends about ${PULM_TRANSIT} s: blue turns red as it takes up oxygen and gives off carbon dioxide. Pulmonary arteries carry oxygen-poor blood; pulmonary veins carry oxygen-rich blood.` },
