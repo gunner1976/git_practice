@@ -20,6 +20,7 @@
  */
 import { sample, type Curve, type FieldTrack, type Motion, type MotionPhase, type Readout, type RigidTrack, type Track, type TraceTrack, type Vec3 } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
+import { AIR, SWITCH_LPM, airflowNote, airflowTrack, measureAirway, type Opening } from './airflow.ts';
 
 // ---------------------------------------------------------------- volumes (litres of air)
 /** Tidal volume. measured: about 500 mL, the air that enters the lungs in a quiet breath (OpenStax Anatomy and Physiology 2e, 22.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing). 0.5 L in OpenStax Biology 2e, table 39.1 */
@@ -306,7 +307,11 @@ function build(ctx: BodyCtx): BodyState[] | null {
   // what the atlas's own lungs do under these movements, said plainly
   const L = chest.lungs, drawnQuiet = L ? L.wall * ribShare_DRAWN(TV) + L.domePerMetre * DOME_QUIET : 0, drawnDeep = L ? L.wall + L.domePerMetre * DOME_DEEP : 0;
   const lungNote = L ? ` On this body the lungs as drawn enclose ${fmt(L.rest)} L (tissue and air together) and, moved this way, gain ${Math.round(drawnQuiet * 100) * 10} mL in the quiet breath and ${fmt(drawnDeep)} L from FRC to total lung capacity: the numbers and the spirogram are the textbook's ${TV * 1000} mL and ${fmt(IC)} L, which this one body does not match exactly.` : '';
-  const note = `Computed, not recorded. The shapes are the atlas's; the air in the lungs over time is drawn from textbook volumes (OpenStax), and from it each rib is turned about an axis through its head (angles measured between FRC and total lung capacity, Wilson 1987) and the dome of the diaphragm is lowered (ultrasound, Boussuges 2021); lungs, pleura, cartilages, muscle and skin follow those two.${lungNote}${female ? ` The volumes are the average man's; a woman's are smaller (total lung capacity about ${fmt(TLC_FEMALE)} L).` : ''} The belly wall is not moved.`;
+  // the air itself, in and out of the airway (airflow.ts), moved by the same volume curve
+  const airway = measureAirway(ctx);
+  const air = (V: Curve, open: Opening[]): Track[] => { const t = airway ? airflowTrack(airway, V, open) : null; return t ? [t] : []; };
+  const airNote = airway ? airflowNote(airway) : '';
+  const note = `Computed, not recorded. The shapes are the atlas's; the air in the lungs over time is drawn from textbook volumes (OpenStax), and from it each rib is turned about an axis through its head (angles measured between FRC and total lung capacity, Wilson 1987) and the dome of the diaphragm is lowered (ultrasound, Boussuges 2021); lungs, pleura, cartilages, muscle and skin follow those two.${lungNote}${airNote}${female ? ` The volumes are the average man's; a woman's are smaller (total lung capacity about ${fmt(TLC_FEMALE)} L).` : ''} The belly wall is not moved.`;
   const scaleNote = 'Between the measured volumes the turn of the ribs is drawn in proportion to the air above FRC.';
 
   /** everything that moves the body, for a volume of air over the cycle (litres, absolute) */
@@ -331,6 +336,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
   const gases: Readout[] = [
     { label: 'Alveolar PO₂', unit: 'mmHg', text: String(GAS.alveolarO2) }, { label: 'Alveolar PCO₂', unit: 'mmHg', text: String(GAS.alveolarCO2) },
     { label: 'Blood leaving, PO₂', unit: 'mmHg', text: String(GAS.leavingO2) }, { label: 'Blood arriving, PCO₂', unit: 'mmHg', text: String(GAS.arrivingCO2) },
+    { label: 'Air in, O₂', unit: '%', text: String(AIR.o2) }, { label: 'Air in, CO₂', unit: '%', text: String(AIR.co2) }, { label: 'Alveolar air, O₂', unit: '%', text: String(AIR.alvO2) }, { label: 'Alveolar air, CO₂', unit: '%', text: String(AIR.alvCO2) },
   ];
   const readNote = 'Volume, flow and pressures follow the curve. Diaphragm and chest are this body\'s, measured against its place at a normal FRC. Gas pressures are the textbook\'s steady values.';
   const spirogram = (title: string, seconds: number, series: TraceTrack['series'], v = NORMAL, extra: Partial<TraceTrack> = {}): TraceTrack => ({
@@ -350,12 +356,12 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const u = (s: number) => s / T;
     const phases: MotionPhase[] = [
       { at: 0, name: 'Inspiration begins', text: `The rhythm generators of the medulla fire. The phrenic nerve (C3 to C5) makes the diaphragm contract and flatten, and the external intercostal muscles lift the ribs up and out. Inspiration is the active half of a quiet breath.` },
-      { at: u(Ti * 0.22), name: 'Air flows in', text: `The chest is larger, so by Boyle's law the pressure in the alveoli falls: about 1 cmH₂O (under 1 mmHg) below the atmosphere, and air flows down that gradient. The lungs follow the chest wall because the pressure between the pleurae is lower still: about −4 mmHg at rest, falling to about −6 mmHg.` },
+      { at: u(Ti * 0.22), name: 'Air flows in', text: `The chest is larger, so by Boyle's law the pressure in the alveoli falls: about 1 cmH₂O (under 1 mmHg) below the atmosphere, and air flows down that gradient: in through the nostrils, where hairs and mucus trap particles and the conchae warm and moisten it, then the pharynx, the larynx, the trachea and the bronchi. The lungs follow the chest wall because the pressure between the pleurae is lower still: about −4 mmHg at rest, falling to about −6 mmHg.` },
       { at: u(Ti * 0.88), name: 'End of inspiration', text: `Flow stops when alveolar pressure is back at atmospheric. About ${TV * 1000} mL has come in, but ${DEAD_SPACE * 1000} mL of it stays in the airways (dead space) and exchanges no gas: alveolar ventilation is (${TV * 1000} − ${DEAD_SPACE * 1000}) mL × ${RATE} a minute = ${fmt(alveolar, 2)} L/min, of a minute ventilation of ${fmt(minute)} L/min.` },
       { at: u(Ti * 1.08), name: 'Expiration: passive recoil', text: `The muscles relax. The lungs recoil by their elastic fibres and by the surface tension of the alveoli (kept low enough by surfactant that they do not collapse), alveolar pressure rises a little above the atmosphere, and air flows out. A quiet expiration costs no muscle work.` },
       { at: u(Ti + 1.55), name: 'Pause at FRC', text: `The inward recoil of the lungs is balanced by the outward spring of the chest wall: ${fmt(FRC)} L stays in the lungs (the functional residual capacity). The next breath is set mainly by carbon dioxide: central chemoreceptors in the medulla sense it as a fall in pH; oxygen matters only when it falls very low (about 60 mmHg or less).` },
     ];
-    const tracks: Track[] = [...moves(V),
+    const tracks: Track[] = [...moves(V), ...air(V, ['nose']),
       spirogram('Spirogram', T, [{ name: 'Lung volume', color: SPIRO, values: V }]),
       { kind: 'trace', title: 'Pressures', x: { label: 'Time', unit: 's', min: 0, max: T }, y: { label: 'pressure against the atmosphere', unit: 'mmHg', min: -7, max: 1.5 }, height: 112,
         series: [{ name: 'Alveolar', color: WARM, values: mm(alv) }, { name: 'Intrapleural', color: ROSE, values: mm(pleural) }], marks: [{ y: 0, label: 'atmosphere' }, { y: Math.round(PLEURAL_REST_CMH2O * MMHG_PER_CMH2O * 10) / 10, label: 'pleural, at rest' }] },
@@ -365,6 +371,15 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { label: 'Minute ventilation', unit: 'L/min', text: fmt(minute) }, { label: 'Alveolar ventilation', unit: 'L/min', text: fmt(alveolar, 2) }, ...gases] }];
     const motion: Motion = { kind: 'computed', seconds: T, shown: T, loop: true, span: 'One quiet breath', note, scale: `${scaleNote} Inspiration takes a third of the breath (1 to 2); the shape of the passive expiration between its measured ends is drawn.`, phases, tracks };
     return { V, T, flow, motion };
+  })();
+
+  // ---- 01b the same quiet breath through the mouth
+  const quietMouth = (() => {
+    const t = airway ? airflowTrack(airway, quiet.V, ['mouth']) : null;
+    if (!t) return null;
+    const phases = quiet.motion.phases.map((p, i) => (i === 1 ? { ...p, text: p.text.replace(/in through the nostrils, where hairs and mucus trap particles and the conchae warm and moisten it, then/, 'in through the mouth, which bypasses the nose: the air reaches the trachea cooler, drier and less filtered. It joins the nasal route in') } : p));
+    const tracks = (quiet.motion.tracks as Track[]).map((x) => (x.kind === 'stream' ? t : x));
+    return { key: 'mouth', name: 'Quiet breath, mouth', motion: { ...quiet.motion, span: 'One quiet breath through the mouth', phases, tracks } as Motion };
   })();
 
   // ---- 02 a deep breath: to total lung capacity, then out to residual volume
@@ -381,7 +396,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: u(9), name: 'Residual volume', text: `About ${fmt(RV)} L cannot be breathed out: it keeps the alveoli open. Everything between here and total lung capacity is the vital capacity, ${fmt(VC)} L. A spirometer cannot measure residual volume, nor the capacities that include it (FRC, TLC).` },
       { at: u(10), name: 'Back to FRC', text: `The muscles of expiration let go, and the chest wall springs outwards to where its recoil and the lungs' recoil balance again: FRC. No muscle is needed to return here from either side.` },
     ];
-    const tracks: Track[] = [...moves(V), spirogram('Spirogram', T, [{ name: 'Lung volume', color: SPIRO, values: V }], NORMAL, { marks: [{ y: TLC, label: 'TLC' }, { y: FRC, label: 'FRC' }, { y: RV, label: 'RV' }] }),
+    const tracks: Track[] = [...moves(V), ...air(V, ['nose']), spirogram('Spirogram', T, [{ name: 'Lung volume', color: SPIRO, values: V }], NORMAL, { marks: [{ y: TLC, label: 'TLC' }, { y: FRC, label: 'FRC' }, { y: RV, label: 'RV' }] }),
       { kind: 'readout', note: readNote, items: [...live(V, FRC, flow), { label: 'Lung volume', unit: 'L', values: V, digits: 2 }, { label: 'Vital capacity', unit: 'L', text: fmt(VC) }, { label: 'Total lung capacity', unit: 'L', text: fmt(TLC) }, { label: 'Residual volume', unit: 'L', text: fmt(RV) }] }];
     const motion: Motion = { kind: 'computed', seconds: T, shown: T, loop: true, span: 'One deep breath in and out', note, scale: `${scaleNote} How long a person takes over a deliberate breath is their own choice: these twelve seconds are drawn.`, phases, tracks };
     return { motion };
@@ -406,7 +421,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const out = (x: ReturnType<typeof blast>, tlc: number) => x.V.map((q) => tlc - q), ex = (x: ReturnType<typeof blast>) => x.flow.map((q) => -q);
     const series = compare ? [{ name: 'Normal', color: FAINT, values: n.V }, { name, color: SPIRO, values: b.V }] : [{ name: 'Lung volume', color: SPIRO, values: b.V }];
     const loops = compare ? [{ name: 'Normal', color: FAINT, values: ex(n), xs: out(n, NORMAL.tlc) }, { name, color: SPIRO, values: ex(b), xs: out(b, v.tlc) }] : [{ name: 'Flow', color: SPIRO, values: ex(b), xs: out(b, v.tlc) }];
-    const tracks: Track[] = [...moves(b.V),
+    const tracks: Track[] = [...moves(b.V), ...air(b.V, ['mouth']),
       spirogram('Forced expiration', b.T, series, { ...v, tv: TV }, { times: [{ x: b.t0, label: 'blow' }, { x: b.t0 + 1, label: '1 s' }], marks: [{ y: v.tlc, label: 'TLC' }, { y: v.rv, label: 'RV' }] }),
       { kind: 'trace', title: 'Flow-volume loop', x: { label: 'Volume breathed out from full', unit: 'L', min: 0, max: 5 }, y: { label: 'flow out', unit: 'L/s', min: -5, max: 9 }, height: 118, series: loops, marks: [{ y: 0, label: 'out above, in below' }] },
       { kind: 'readout', note: readNote, items: [...live(b.V, v.frc, b.flow),
@@ -416,7 +431,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
   };
   const normalBlast = forced('forced', 'Forced expiration', NORMAL, FEV1_RATIO, {
     span: 'One forced expiration',
-    full: `Spirometry starts from full lungs: a maximal inspiration to total lung capacity, ${fmt(TLC)} L.`,
+    full: `Spirometry starts from full lungs: a maximal inspiration to total lung capacity, ${fmt(TLC)} L, breathed through a mouthpiece (the nose is clipped, so all the air goes by the mouth).`,
     first: `Then the hardest, fastest expiration possible. The volume blown out in the first second is the FEV1: about ${fmt(VC * FEV1_RATIO, 1)} L here. Flow is fastest at the start and falls as the lungs empty.`,
     rest: `The blow goes on until no more comes: the total is the forced vital capacity, FVC, ${fmt(VC)} L. In healthy lungs FEV1 is about 75 to 85 per cent of FVC (0.8 here); a ratio above 0.7 is read as normal.`,
     back: `What is left is the residual volume, ${fmt(RV)} L, which spirometry cannot see. The chest springs back to FRC when the muscles let go.`,
@@ -443,11 +458,11 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const flow = flowOf(V, T, true), minute = EXERCISE_TV_DRAWN * EXERCISE_RATE_DRAWN, alveolar = (EXERCISE_TV_DRAWN - DEAD_SPACE) * EXERCISE_RATE_DRAWN;
     const phases: MotionPhase[] = [
       { at: 0, name: 'Start of inspiration', text: `In exercise the muscles make more carbon dioxide and acid, and signals from the motor cortex and the moving limbs reach the respiratory centres: breathing becomes deeper and faster. Each breath now starts below FRC, because expiration has become active.` },
-      { at: 0.12, name: 'Inspiration, deep and fast', text: `The diaphragm, the external intercostals and the accessory muscles all work. Tidal volume rises several times over (${fmt(EXERCISE_TV_DRAWN)} L drawn here, against ${TV} L at rest), eating into both reserve volumes.` },
+      { at: 0.12, name: 'Inspiration, deep and fast', text: `The diaphragm, the external intercostals and the accessory muscles all work. Above a ventilation of about ${SWITCH_LPM} L/min most people breathe through the nose and mouth together. Tidal volume rises several times over (${fmt(EXERCISE_TV_DRAWN)} L drawn here, against ${TV} L at rest), eating into both reserve volumes.` },
       { at: 0.46, name: 'End of inspiration', text: `Minute ventilation is tidal volume × rate: ${fmt(EXERCISE_TV_DRAWN)} L × ${EXERCISE_RATE_DRAWN} = ${Math.round(minute)} L/min, against ${fmt(TV * RATE)} L/min at rest. Dead space is still about ${DEAD_SPACE * 1000} mL a breath, so deep breaths waste less: alveolar ventilation is ${Math.round(alveolar)} L/min.` },
       { at: 0.58, name: 'Active expiration', text: `There is no time to wait for recoil. The abdominal muscles and internal intercostals drive the air out and push the end of expiration below FRC. In moderate exercise this rise in ventilation holds arterial carbon dioxide and pH close to their resting values; in very hard exercise like this, lactic acid lowers the pH and ventilation rises further still, pushing arterial carbon dioxide below its resting value.` },
     ];
-    const tracks: Track[] = [...moves(V), spirogram('Spirogram', T, [{ name: 'Rest', color: FAINT, values: sample((t) => quiet.V[Math.round(((t * T) / quiet.T % 1) * (N - 1))], N) }, { name: 'Exercise', color: SPIRO, values: V }]),
+    const tracks: Track[] = [...moves(V), ...air(V, ['nose', 'mouth']), spirogram('Spirogram', T, [{ name: 'Rest', color: FAINT, values: sample((t) => quiet.V[Math.round(((t * T) / quiet.T % 1) * (N - 1))], N) }, { name: 'Exercise', color: SPIRO, values: V }]),
       { kind: 'readout', note: readNote, items: [...live(V, FRC, flow), { label: 'Breaths', unit: '/min', text: String(EXERCISE_RATE_DRAWN) }, { label: 'Tidal volume', unit: 'L', text: fmt(EXERCISE_TV_DRAWN) }, { label: 'Minute ventilation', unit: 'L/min', text: String(Math.round(minute)) }, { label: 'Alveolar ventilation', unit: 'L/min', text: String(Math.round(alveolar)) }] }];
     const motion: Motion = { kind: 'computed', seconds: T, shown: T, loop: true, span: 'One breath in hard exercise', note, scale: `${scaleNote} The total, 100 L/min, is from a source; its division into ${EXERCISE_RATE_DRAWN} breaths of ${fmt(EXERCISE_TV_DRAWN)} L is drawn.`, phases, tracks };
     return { motion };
@@ -473,6 +488,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
 
   return [
     { key: 'quiet', name: 'Quiet breath', motion: quiet.motion },
+    ...(quietMouth ? [quietMouth] : []),
     { key: 'deep', name: 'Deep breath', motion: deep.motion },
     normalBlast,
     { key: 'exercise', name: 'Exercise', motion: exercise.motion },

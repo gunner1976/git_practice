@@ -431,7 +431,7 @@ angles. A motion of the body starts from the body at rest and puts a pose back t
 
 ### Motion of the body: breathing
 
-The first motion of the whole body is on the real model: open **Respiratory system** (`#respiratory`) or the organ
+The first motion of the whole body is on the real model (the air itself: see "air in and out" below): open **Respiratory system** (`#respiratory`) or the organ
 **Lungs and airway** and press play. Ribs, sternum, costal cartilages, diaphragm and lungs breathe, the skin follows (in
 the study view the rib cage is drawn see-through and the pleura left out, so that the lungs themselves are seen
 filling; see-through ribs are not tapped or labelled there, but they are in the quiz), and the sheet shows a row of numbered states, live numbers, a spirogram that is drawn as the breath goes, and
@@ -465,6 +465,7 @@ are the atlas's (and the female body's, carried from it); nothing here was recor
 - **Quiz.** Two topics in the respiratory view: "Breathing: the chest wall and a quiet breath" (which phase is this, what
   happens next, on the breathing model with its graphs) and "Breathing: volumes and patterns" (which of the six patterns
   is this, read from the model and its spirogram).
+- **The air.** Every state now shows the air itself coming in and going out: see "air in and out" below.
 
 ### Motion of the body: the heartbeat
 
@@ -516,6 +517,7 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   fades at the T wave in the order of activation, which is not the order of repolarisation.
 - **Quiz.** "Heartbeat: the cardiac cycle" in the circulatory view asks which of the five phases is on screen and what
   happens next, on the phase-by-phase state.
+- **Blood round the body.** Two more states, 06 and 07: see "blood round the body" below.
 
 ### Motion of the body: walking
 
@@ -567,10 +569,98 @@ as graphs with the gait events marked, the eight gait phases as captions, and li
   next, on the phase-by-phase state, and which muscle does what (gluteus medius and the Trendelenburg sign, tibialis
   anterior and foot drop, the quadriceps absorbing the load, the hamstrings braking the swing).
 
+### Motion of the body: blood round the body
+
+Two more states of the heartbeat (**06 Around the body**, **07 Around the body, exercise**, in the circulatory view):
+the heart beats as before, and dots of blood ride the atlas's own vessels round the whole body, red while oxygen-rich and
+blue while oxygen-poor. `web/src/bodymotion/circulation.ts`, on the path engine below. It is a state of the heartbeat,
+not a motion of its own, because the flow is driven by the beat (the arterial dots surge while the aortic valve is open,
+timed by the same left ventricular volume curve that moves the heart) and because a view carries one motion of the body.
+
+- **Routes.** Nine circuits, each a closed loop: left atrium, mitral valve, left ventricle, aortic valve, aorta; then to
+  the brain (both carotids, internal carotid, a drawn capillary hop, sigmoid sinus, internal jugular, brachiocephalic vein,
+  superior vena cava), the arms (subclavian, axillary, brachial, ulnar arteries; basilic, axillary, subclavian veins),
+  the gut and liver (superior mesenteric artery, gut capillaries, superior mesenteric and hepatic portal veins, liver
+  sinusoids, hepatic veins: two capillary beds in a row), the kidneys (renal artery and vein) and the legs (iliac,
+  femoral, popliteal, posterior tibial arteries; posterior tibial, popliteal, femoral, iliac veins, inferior vena cava);
+  right atrium, tricuspid, right ventricle, pulmonary valve and trunk, one of four routes through the lungs (pulmonary
+  artery, alveolar capillaries, pulmonary veins), back to the left atrium.
+- **Speeds, computed.** The flow in each vessel is the sum of the shares of the cardiac output that pass it (OpenStax A&P
+  2e table 20.3, at rest and in maximal exercise; the split of muscle and skin flow between limbs and trunk is drawn),
+  and its mean speed is that flow over the vessel's own cross-section measured on the mesh (v = Q / πr², kept between 2 and
+  60 cm/s where a mesh is drawn too thin or thick). In the aortic root the speed follows the ejection, beat by beat
+  (peak about 0.7 m/s and mean about 0.1 m/s through this body's 3 cm aorta); beyond the arch it keeps a drawn 45 % of
+  that surge; veins are steady (drawn). Through the heart a dot stays EDV/SV beats (computed); a capillary hop takes 1 s
+  (drawn) and the lungs' 0.75 s (Nunn 1993, via BioNumbers; 0.5 s in exercise, from a search result only). Real speed:
+  two beats at rest (four in exercise) play in 1.6 s; 0.5× and 0.25× slow it.
+- **Readout.** Live aortic speed; cardiac output; peak and mean aortic speed; capillary speed (1 to 2 mm/s, not drawn to
+  scale); lung capillary transit; blood volume (5 L, OpenStax 18.1) and the mean circulation time it gives (volume ÷
+  output, about a minute at rest); the drawn round trips via the brain and via a foot (about 12 s and 23 s: shorter than
+  the mean because venules and small veins are not drawn); the share of the output to brain, heart, kidneys, gut,
+  muscle, skin and others, at rest or in exercise. A graph of the flow out of the left ventricle.
+- **Quiz.** "Circulation: blood round the body" (circulatory view): its phases, and the great vessels by what they carry.
+
+### Motion of the body: air in and out
+
+Every state of breathing now shows the air: dots come in at the nostrils (or the lips), through the nasal cavity, the
+pharynx, the larynx, the trachea and nine segmental bronchi into the lungs, and out again, moved by the spirogram's own
+volume curve. Cyan is fresh air (O₂ 20.9 %, CO₂ 0.04 %), amber air that has been in the alveoli (O₂ 13.7 %, CO₂ 5.2 %;
+OpenStax A&P 2e tables 22.2 and 22.3). `web/src/bodymotion/airflow.ts`.
+
+- **Nose or mouth.** 01 quiet breath: the nose; **02 quiet breath, mouth** (new): the same breath through the mouth; the
+  deep breath: the nose; forced expiration and its two patterns: the mouth (spirometry is breathed through a mouthpiece
+  with the nose clipped); exercise: nose and mouth (people switch at about 35 L/min, a figure seen in a search result
+  only: Niinimaa et al.).
+- **Schematic mapping.** Each dot is a parcel in a column of air moving as plug flow: its place is its place at the start
+  plus the volume breathed in since. The drawn airway, from the opening to the end of a segmental bronchus, holds the
+  150 mL dead space; a drawn 3.5 cm beyond each bronchus stands for 300 mL of alveolar air, and 5 cm outside the face
+  for 300 mL of air about to come in; the column runs on past both ends, so a dot leaving one end is the next parcel at
+  the other, and a big breath needs no more dots than a small one. So the stale air left in the airway at the end of a breath out is the first to go back in, and the last
+  150 mL breathed in never reaches the alveoli and comes out fresh: the dead space, as the MCAT asks it. Every line
+  carries the whole breath (real air divides among some 23 generations and mixes in the alveoli).
+- **Lines.** Nasal cavity (each side), trachea and bronchi: centre lines of this body's meshes. The pharynx: drawn
+  through landmarks of this body (the back of the nasal cavity, the epiglottis, the larynx), so that the line does not
+  depend on whether the digestive system happens to be loaded. The mouth: drawn from between the front teeth over the
+  tongue to the oropharynx.
+- **Quiz.** "Airflow: nose and mouth to the alveoli" (respiratory view).
+
+### Motion of the body: things that flow along the body (how to add one)
+
+Blood and air are built on two pieces meant to be used again (nerve signals to and from the brain, food along the gut):
+
+1. **Lines** (`web/src/bodymotion/paths.ts`). `route(points, steps)` makes one line through the body from steps in
+   order: `{ tube: 'Femoral artery@r' }` (the tube's centre line, between where the route enters and leaves it),
+   `{ middle: 'Left ventricle' }` (a structure's middle), `{ at: [x, y, z] }` (a point), `{ hop: true }` (a drawn straight
+   link, such as a capillary bed or a synapse). `tubeLine(P, from, to?)` finds a centre line in any tube's vertices:
+   cubes of 5 mm, their middles joined, the shortest chain from end to end (so it may curve and double back, or follow
+   one branch of a tree), each point then moved to the middle of the tube's slice there, which gives the radius too.
+   Where two tubes meet the line passes their closest pair of points, so it leaves a trunk exactly at the origin of
+   the branch it follows; a tube after a hop is entered at its far end. `pointsOf(ctx)` caches the body's points. With
+   only box corners (the check script) every function still returns a valid line.
+2. **Dots** (the `stream` track, `motionspec.ts`; played by `web/src/stream.ts`): one `THREE.Points` draw call per
+   track, drawn through the tissue (`xray`, the default) with a dark rim so they show on a vessel of their own colour,
+   and fewer of them as the frame-rate governor steps down (lite: all, all, 70 %, 50 %, 35 %). A track is lanes:
+   - a **stream** (`times`: when a dot passes each point, seconds of life at the mean speed; `speed`: a relative
+     speed over the cycle; `rate`: dots a second; `colors` along the lane). The engine fits the number of dots so that
+     after one cycle every dot stands where a neighbour stood, and the loop has no jump (`loopCount` in paths.ts; a
+     lane's time is changed by about 1 % at most, and `anatomy.motion.state().streams` reports the largest change).
+   - a **tide** (`shift`: the share of the lane the column has moved by, over the cycle; `count`, `span`; `marks`: the
+     share at each point where equal shares are not equal lengths; `turn` and `inside`: when a dot changes colour; `wrap`: the column runs on past both ends).
+
+```ts
+const pts = pointsOf(ctx);
+const line = route(pts, [{ middle: 'Spinal cord' }, { tube: 'Sciatic nerve@r' }, { tube: 'Tibial nerve@r' }]);   // a nerve, cord to foot
+const lane = { points: line.pts, times: line.pts.map((_, i) => i * 0.004 / 50), rate: 20, colors: [[1, 0.9, 0.3]] };   // 50 m/s
+tracks.push({ kind: 'stream', name: 'Nerve impulses', colors: [[1, 0.9, 0.3]], radius: 0.003, lanes: [lane] });
+```
+
+A stream at 50 m/s crosses a metre in 20 ms: say the time scale, slow the state down (`shown`), or label it schematic.
+A stream track uses no shader slot, so it can be added to any motion, the heartbeat's sixteen-slot states included.
+
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). Breathing, the heartbeat and walking are built this way; peristalsis and the circulation are meant to be.
+(`bodymotion/index.ts`). Breathing, the heartbeat and walking are built this way, the circulation and the air as states of the heartbeat and of breathing; peristalsis is meant to be.
 
 ```ts
 export const heartbeat: BodyMotion = {

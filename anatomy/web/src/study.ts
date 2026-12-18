@@ -74,14 +74,14 @@ export const STUDY: StudySystem[] = [
     key: 'respiratory', label: 'Respiratory system', aamc: '3B',
     blurb: 'Airway, lungs and the muscles of breathing. Know the path of air, negative-pressure breathing, gas exchange by diffusion at the alveoli, and how breathing controls blood pH.',
     // (the rib cage see-through, and the lungs without the pleura that wraps them in white: so that the lungs themselves are seen filling)
-    layers: { integumentary: GHOST, skeletal: 0.34 }, only: { respiratory: ['Respiratory system.g'], muscular: ['Diaphragm'], skeletal: ['Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g'] }, topics: ['airway', 'breathing', 'breathpatterns'],
-    gap: 'Press play to see it breathe: the motion is computed from published volumes, rib angles and diaphragm excursions, not recorded, and the belly wall is not moved. The lungs are shown as lobes. The alveoli and the lining of the airways are microscopic: open them under the microscope, below.',
+    layers: { integumentary: GHOST, skeletal: 0.34 }, only: { respiratory: ['Respiratory system.g'], muscular: ['Diaphragm'], skeletal: ['Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g'] }, topics: ['airway', 'airflow', 'breathing', 'breathpatterns'],
+    gap: 'Press play to see it breathe: the motion is computed from published volumes, rib angles and diaphragm excursions, not recorded, and the belly wall is not moved. Dots of air come in by the nose (or the mouth) and go out again, timed by the same volume curve; their mapping onto the airway is schematic. The lungs are shown as lobes. The alveoli and the lining of the airways are microscopic: open them under the microscope, below.',
   },
   {
     key: 'circulatory', label: 'Circulatory system', aamc: '3B',
     blurb: 'Heart, arteries, veins. Know the path of blood through the four chambers and valves, the pulmonary and systemic circuits, and how pressure and resistance change along the vessels.',
-    layers: { cardiovascular: 1, integumentary: GHOST }, topics: ['heart', 'conduction', 'heartbeat', 'vessels'],
-    gap: 'Press play to see the heart beat: the motion is worked out from published volumes and timings, with the curves between them drawn, and the measured descent of the base of the heart; it is not recorded. The valves are shown green while open, not moved, and the impulse is drawn as a colour at its published times. Five states: at rest, exercise, aortic stenosis, heart failure, and one beat phase by phase.',
+    layers: { cardiovascular: 1, integumentary: GHOST }, topics: ['heart', 'conduction', 'heartbeat', 'circulation', 'vessels'],
+    gap: 'Press play to see the heart beat: the motion is worked out from published volumes and timings, with the curves between them drawn, and the measured descent of the base of the heart; it is not recorded. The valves are shown green while open, not moved, and the impulse is drawn as a colour at its published times. Seven states: at rest, exercise, aortic stenosis, heart failure, one beat phase by phase, and blood round the whole body at rest and in exercise (dots along this body\'s own vessels at their computed speeds; the capillary beds are drawn as short hops).',
   },
   {
     key: 'lymphatic', label: 'Lymphatic system', aamc: '3B',
@@ -304,6 +304,34 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Diaphragm', refs: ['Diaphragm'], fact: 'The main muscle of breathing in. It contracts and flattens, the chest cavity grows, pressure inside falls below atmospheric, and air flows in.', view: [0, -0.5, 1] },
       { label: 'Epiglottis', refs: ['Epiglottis'], fact: 'A flap of cartilage that folds over the opening of the larynx during swallowing, so food goes down the oesophagus and not the airway.', view: [0.6, 0.3, -0.8] },
       { label: 'Larynx (thyroid cartilage)', refs: ['Thyroid cartilage'], fact: 'The largest cartilage of the voice box, which holds the vocal cords.' },
+    ],
+  },
+  {
+    // blood round the body: the "Around the body" state of the heartbeat (bodymotion/circulation.ts)
+    key: 'circulation', label: 'Circulation: blood round the body', view: FRONT, ghost: ['integumentary'],
+    scene: ['Heart.g', 'Aorta.g', 'Pulmonary trunk', 'Left pulmonary artery', 'Right pulmonary artery', 'Pulmonary veins.g', 'Superior vena cava', 'Inferior vena cava (thoracic part)', 'Inferior vena cava (abdominal part)', 'Hepatic portal vein', 'Left renal artery', 'Right renal artery', 'Internal jugular vein', 'Femoral artery', 'Femoral vein'],
+    items: [
+      { label: 'Ascending aorta', refs: ['Ascending aorta'], fact: 'Receives everything the left ventricle ejects. Blood moves fastest here: it surges while the aortic valve is open and nearly stops in diastole.', inside: true },
+      { label: 'Pulmonary trunk', refs: ['Pulmonary trunk'], fact: 'Carries oxygen-poor blood out of the right ventricle towards the lungs, at a much lower pressure than the aorta (about 25 against 120 mmHg).', inside: true },
+      { label: 'Pulmonary veins', refs: ['Pulmonary veins.g'], fact: 'Bring oxygen-rich blood from the lungs to the left atrium: in the adult, the veins that carry the most oxygen.', inside: true },
+      { label: 'Hepatic portal vein', refs: ['Hepatic portal vein'], fact: 'Takes blood that has already crossed the capillaries of the gut on to a second capillary bed, in the liver, before it returns to the heart.', inside: true },
+      { label: 'Superior vena cava', refs: ['Superior vena cava'], fact: 'Returns oxygen-poor blood from the head, neck and arms to the right atrium, at low pressure and with no pulse.', inside: true },
+      { label: 'Renal arteries', refs: ['Left renal artery', 'Right renal artery'], fact: 'Between them take about a fifth of the cardiac output at rest, for filtering; in hard exercise sympathetic nerves cut this share.', inside: true },
+      { label: 'Femoral vein', refs: ['Femoral vein'], fact: 'Returns blood from the leg. The squeeze of the leg muscles on it, with its valves, pushes blood upwards in exercise (the skeletal muscle pump).' },
+    ],
+    motion: { key: 'body:heartbeat:circuit', loop: true, phases: [] },
+  },
+  {
+    // the path of air: the airflow drawn on the breathing motion (bodymotion/airflow.ts)
+    key: 'airflow', label: 'Airflow: nose and mouth to the alveoli', view: LEFT, ghost: ['integumentary'],
+    scene: ['Respiratory system.g', 'Pharynx.g', 'Tongue', 'Soft palate', 'Thyroid cartilage', 'Cricoid cartilage'],
+    items: [
+      { label: 'Nasal cavity', refs: ['Mucosa of nasal cavity'], fact: 'Air breathed in through the nose is filtered by hairs and mucus here, and warmed and moistened as it passes over the conchae.', view: [0.8, 0.1, 0.6] },
+      { label: 'Nasopharynx', refs: ['Nasopharynx'], fact: 'The top of the throat, behind the nose: air passes here, but in swallowing the soft palate rises to close it so that food does not.', inside: true },
+      { label: 'Oropharynx', refs: ['Oropharynx'], fact: 'The part of the throat behind the mouth, shared by air and food; air breathed through the mouth joins the nasal route here.', inside: true },
+      { label: 'Larynx (thyroid cartilage)', refs: ['Thyroid cartilage'], fact: 'Air passes the vocal folds in the voice box, inside this cartilage, on its way from the throat to the windpipe.' },
+      { label: 'Trachea', refs: ['Trachea'], fact: 'At the end of a breath out it is full of air that has been in the alveoli; that stale air is the first to go back in with the next breath (part of the dead space, about 150 mL).' },
+      { label: 'Main bronchi', refs: ['Right main bronchus', 'Left main bronchus'], fact: 'The two airways the windpipe divides into, one to each lung; air reaches the alveoli only after many more divisions.', inside: true },
     ],
   },
   {

@@ -29,6 +29,7 @@
  */
 import { sample, type Curve, type DeformTrack, type FieldTrack, type Motion, type MotionPhase, type Readout, type Track, type TraceTrack, type Vec3 } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
+import { circulationState, measureCirculation, type CircState } from './circulation.ts';
 
 // ---------------------------------------------------------------- timing of one beat at rest (seconds)
 /** Heart rate at rest. measured: "An average resting HR would be approximately 75 bpm but could range from 60–100" (OpenStax Anatomy and Physiology 2e, 19.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology) */
@@ -448,8 +449,10 @@ function build(ctx: BodyCtx): BodyState[] | null {
    * One state: a beat (or the phase walk), sampled over t. `warp` gives the time in the beat at each t (identity for a
    * real beat); `compare` draws the resting curves grey behind.
    */
-  const state = (key: string, name: string, p: Params, o: { kind: Motion['kind']; phases: (b: Beat) => MotionPhase[]; span: string; scale: string; note: string; warp?: (t: number) => number; shown?: number; uneven?: boolean; marks?: (b: Beat) => { x: number; label: string }[]; compare?: boolean; yMax?: number; vMax?: number }): BodyState => {
-    const b = beat(p), T = b.T, warp = o.warp ?? ((t: number) => t * T), at = (f: (s: number) => number, n = N): Curve => sample((t) => f(warp(t)), n);
+  const state = (key: string, name: string, p: Params, o: { kind: Motion['kind']; phases: (b: Beat) => MotionPhase[]; span: string; scale: string; note: string; warp?: (t: number) => number; shown?: number; uneven?: boolean; marks?: (b: Beat) => { x: number; label: string }[]; compare?: boolean; yMax?: number; vMax?: number;
+    /** several beats to the cycle, and in place of the graphs and numbers of one beat, blood round the body (circulation.ts) */
+    beats?: number; circuit?: (b: Beat) => CircState | null }): BodyState | null => {
+    const beats = o.beats ?? 1, b = beat(p), T = b.T, warp = o.warp ?? ((t: number) => t * T * beats), at = (f: (s: number) => number, n = N): Curve => sample((t) => f(warp(t)), n);
     const sv = p.edv - p.esv, ef = sv / p.edv, co = (sv * p.hr) / 1000;
     // the field curves: the ventricles' share of a resting systole (each ejects its fraction of its own end-diastolic volume), and the atria's contraction
     const ventCurve = at((s) => (p.edv - b.V(s)) / (p.edv * EF_REST)), atriaCurve = at((s) => b.atrial(s));
@@ -457,7 +460,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const tOf = (s: number) => { let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (warp(m) < s) lo = m; else hi = m; } return (lo + hi) / 2; };
     const span = (s0: number, s1: number) => Math.max(1e-4, tOf(Math.min(T - 1e-6, s1)) - tOf(s0));
     const hold = p.qt - 0.06;
-    const colour = (f: (s: number) => Rgba) => Array.from({ length: N }, (_, k) => f(warp(k / (N - 1))));
+    const colour = (f: (s: number) => Rgba) => Array.from({ length: N }, (_, k) => f(beats > 1 ? wrap(warp(k / (N - 1)), T) : warp(k / (N - 1))));
     const sa = H.sa, his = H.his, lvF = H.lv.F, apex = lvF.o;
     const atrDelay = span(0, SA_TO_AV / H.avAt);         // (the far end of the atria is reached later than the AV node, in proportion to distance)
     const atrHold = 0.11, ventOn = p.pr, ventDelay = span(ventOn, ventOn + p.qrs);
@@ -498,6 +501,12 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { label: 'EDV', unit: 'mL', text: fmt(p.edv) }, { label: 'ESV', unit: 'mL', text: fmt(p.esv) }, { label: 'Cardiac output', unit: 'L/min', text: fmt(co, 1) },
       { label: 'Blood pressure', unit: 'mmHg', text: `${p.sbp}/${p.dbp}` }, { label: 'Systole', unit: 'ms', text: fmt(p.sys * 1000) }, { label: 'Diastole', unit: 'ms', text: fmt((T - p.sys) * 1000) },
     ];
+    if (o.circuit) {
+      const c = o.circuit(b);
+      if (!c) return null;
+      tracks.push(...c.tracks);
+      return { key, name, motion: { kind: o.kind, seconds: c.seconds, shown: c.seconds, loop: true, span: o.span, note: `${c.note} The heart: ${o.note}`, scale: c.scale, phases: c.phases, tracks } };
+    }
     tracks.push(...traces, { kind: 'readout', items, note: 'Volume and pressures follow the curves. Heart rate, volumes and blood pressure are the sources\' values (drawn in part in exercise: EDV and blood pressure; a drawn example in the two conditions); stroke volume, ejection fraction and cardiac output are worked out from them. Systole is S1 to S2.' });
     const motion: Motion = { kind: o.kind, seconds: T, shown: o.shown ?? +(T * 10).toFixed(2), loop: true, span: o.span, note: o.note, scale: o.scale, uneven: o.uneven, phases: o.phases(b), tracks };
     return { key, name, motion };
@@ -577,7 +586,13 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: 0.8, name: 'Ventricular filling', text: `Ventricular pressure falls below atrial: the AV valves open and the ventricles fill, fast at first (rapid filling), then slowly (diastasis), until the atria contract again.` },
     ] });
 
-  return [rest, exercise, stenosis, failure, walk];
+  // ---- 06, 07 around the body: blood leaving the heart, round the body and the lungs, and back (circulation.ts)
+  const C = measureCirculation(ctx), female = ctx.sex === 'f';
+  const around = C ? state('circuit', 'Around the body', pr, { kind: 'computed', span: `Two heartbeats at ${HR_REST} a minute, blood round the body`, scale: '', note: note(), phases: () => [], beats: 2,
+    circuit: (b) => circulationState(C, b, { hr: pr.hr, sv: pr.edv - pr.esv, edv: pr.edv, beats: 2, exercise: false, female }) }) : null;
+  const aroundEx = C ? state('circuitex', 'Around the body, exercise', pe, { kind: 'computed', span: `Four heartbeats at ${HR_EX} a minute, blood round the body in hard exercise`, scale: '', note: note(), phases: () => [], beats: 4,
+    circuit: (b) => circulationState(C, b, { hr: pe.hr, sv: pe.edv - pe.esv, edv: pe.edv, beats: 4, exercise: true, female }) }) : null;
+  return [rest, exercise, stenosis, failure, walk, around, aroundEx].filter((x): x is BodyState => !!x);
 }
 
 export const heartbeat: BodyMotion = {

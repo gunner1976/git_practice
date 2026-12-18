@@ -1579,6 +1579,7 @@ const lite = { level: 0, ms: 20, n: 0, last: 0 };
 function setLite(level: number) {
   if (level === lite.level) return;
   lite.level = level; lite.n = 0; lite.ms = 20;
+  motion.lite = level;                                 // (fewer of the dots of a stream are drawn)
   const on = (id: string) => $<HTMLInputElement>(id).checked;
   gtao.enabled = on('opt-ao') && level < 1;
   smaa.enabled = level < 2; bloom.enabled = on('opt-bloom') && level < 2;

@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import type { OrganMesh } from './loader';
 import { CENTRE_LO, CENTRE_SPAN, N_CLASS, classId, organHash, sectionDepthMaterial, sssMaskMaterial } from './materials';
 import { KIND_LABEL, KIND_MEANS, MAX_FIELDS, MAX_HINGES, MAX_LIMBS, MAX_SLOTS, at as read, centreLine, checkMotion, phaseAt, timeScale, tracksOf, type Curve, type DeformTrack, type Ease, type FieldTrack, type FlowTrack, type KeysTrack, type LimbsTrack, type Motion, type Moving, type Readout, type ReadoutTrack, type RigidTrack, type TraceTrack, type Vec3 } from './motionspec';
+import { StreamRun } from './stream';
 
 // ---------------------------------------------------------------- the shader side
 /** samples in a row of the curve texture; each slot has two rows: its curve (or colours), and its delay along the axis
@@ -332,6 +333,10 @@ export class MotionEngine {
   private keys: KeyRun[] = []; private flowRuns: FlowRun[] = []; private swaps: SwapRun[] = []; private kept: Kept[] = []; private rigids: RigidRun[] = []; private fieldRuns: FieldRun[] = [];
   private limbRuns: LimbRun[] = []; private lift: Curve | null = null; private limbBones = new Set<string>(); private armSkin = new Map<string, OrganMesh>();
   private slots = 0; private last = 0; private spared = new Set<string>();
+  /** dots along lines through the body (`stream` tracks, stream.ts) */
+  private streams: StreamRun[] = [];
+  /** the frame-rate governor's step (main.ts): fewer dots are drawn as it rises */
+  lite = 0;
   private ui: PlayerUi | null = null;
   /** the graphs of the motion (`trace`: the first of them), and its live numbers */
   trace: TraceTrack | null = null; traces: TraceTrack[] = []; readout: ReadoutTrack | null = null;
@@ -409,6 +414,7 @@ export class MotionEngine {
       else if (tr.kind === 'rigid') this.compileRigid(tr, P, per, keep);
       else if (tr.kind === 'field') { if (this.slots < MAX_SLOTS && this.fieldRuns.length < MAX_FIELDS) this.compileField(tr, P, per, meshes, keep, row, flags & 1); }
       else if (tr.kind === 'limbs') this.compileLimbs(tr, P, per, meshes, keep, flags & 1);
+      else if (tr.kind === 'stream') { const r = new StreamRun(tr, P, per, m.seconds); this.host.root().add(r.obj); this.flows.push(r.obj); this.streams.push(r); }
     }
     this.trace = this.traces[0] ?? null;
     // what a rigid track moves whole, a field leaves alone (a rib's own cartilage facets go with the rib, not with the field as well)
@@ -432,7 +438,7 @@ export class MotionEngine {
     curveTex.needsUpdate = true;
     U.uMoN.value = this.slots; U.uMoLimbs.value = this.limbRuns.length;
     this.t = Math.min(1, Math.max(0, opts.t ?? 0)); this.phase = -1; this.playing = false; this.speed = 1; this.follow = false;
-    if (withUi) this.ui?.open(m, this.traces, this.flowRuns.map((f) => ({ name: f.name, colors: f.colors })), this.readout, this.states, !!opts.bare);
+    if (withUi) this.ui?.open(m, this.traces, [...this.flowRuns, ...this.streams].map((f) => ({ name: f.name, colors: f.colors })), this.readout, this.states, !!opts.bare);
     this.apply();
     if (opts.playing) this.play();
   }
@@ -626,6 +632,8 @@ export class MotionEngine {
     for (const s of this.swaps) for (const m of s.meshes) this.host.show(m, true);
     for (const f of this.flowRuns) { f.mesh.removeFromParent(); (f.mesh.material as THREE.Material).dispose(); f.mesh.dispose(); }
     for (const f of this.fieldRuns) f.tex.dispose();
+    for (const r of this.streams) r.dispose();
+    this.streams = [];
     U.uMoF0.value = fieldNone; U.uMoF1.value = fieldNone;
     if (this.lift) this.host.lift?.(0);
     U.uMoLift.value = 0;
@@ -680,7 +688,7 @@ export class MotionEngine {
     this.follow = true; this.phase = -1;
     this.set(Math.min(1, this.motion.phases[k].at + 1e-4));
   }
-  state() { return { key: this.scene?.key ?? null, t: this.t, playing: this.playing, phase: this.motion ? this.motion.phases[this.phase]?.name ?? null : null, kind: this.motion?.kind ?? null, speed: this.speed, frames: this.frames, state: this.states ? this.states.names[this.states.now] : null, slots: this.slots, rigid: this.rigids.reduce((a, r) => a + r.base.length, 0), fields: this.fieldRuns.length, limbs: this.limbRuns.length, limbBones: this.limbRuns.reduce((a, r) => a + r.bones.length, 0) }; }
+  state() { return { key: this.scene?.key ?? null, t: this.t, playing: this.playing, phase: this.motion ? this.motion.phases[this.phase]?.name ?? null : null, kind: this.motion?.kind ?? null, speed: this.speed, frames: this.frames, state: this.states ? this.states.names[this.states.now] : null, slots: this.slots, rigid: this.rigids.reduce((a, r) => a + r.base.length, 0), fields: this.fieldRuns.length, limbs: this.limbRuns.length, limbBones: this.limbRuns.reduce((a, r) => a + r.bones.length, 0), streams: this.streams.map((r) => ({ name: r.name, dots: r.obj.geometry.attributes.position.count, fitted: r.fitted })) }; }
 
   /** Called for every frame the app draws. While playing, moves t on by the time that has passed; says whether another frame is wanted. */
   tick(now: number): boolean {
@@ -752,6 +760,7 @@ export class MotionEngine {
       if (now !== s.now) { s.now = now; for (let i = 0; i < s.meshes.length; i++) this.host.show(s.meshes[i], i === now); }
     }
     for (const f of this.flowRuns) this.flow(f, t);
+    for (const r of this.streams) r.update(t, this.lite);
     const ph = phaseAt(m, t);
     if (ph !== this.phase) {
       this.phase = ph;

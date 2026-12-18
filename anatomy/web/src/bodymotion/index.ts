@@ -1,6 +1,7 @@
 /**
- * Motions of the body itself: breathing, the heartbeat and walking; peristalsis and the circulation are to be
- * built the same way. A body motion is carried by study views and opened organs (not by a microscopic scene), is
+ * Motions of the body itself: breathing (with the air in and out, airflow.ts), the heartbeat (with blood round the
+ * body, circulation.ts) and walking; peristalsis is to be built the same way. Things that flow along lines through the
+ * body use paths.ts and the `stream` track. A body motion is carried by study views and opened organs (not by a microscopic scene), is
  * built from the body as it is loaded (so it fits the male and the female alike), and is one or more states: each state
  * an ordinary `Motion` (../motionspec.ts) played by the same engine and the same player (../player.ts).
  *

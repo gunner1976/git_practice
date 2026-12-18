@@ -243,7 +243,60 @@ export interface LimbsTrack {
   /** the whole body raised (+) or lowered over the cycle, metres (so that a foot stays on the floor) */
   lift?: Curve;
 }
-export type Track = KeysTrack | DeformTrack | FlowTrack | SwapTrack | TraceTrack | RigidTrack | FieldTrack | ReadoutTrack | LimbsTrack;
+/**
+ * Dots flowing along lines through the whole body (blood round the circulation, air in and out of the airway; nerve
+ * signals and food are meant to follow): one draw call for the whole track, drawn through the tissue (x-ray) so that
+ * what flows inside an organ is seen from outside. A track is lanes; each lane is a line (built with bodymotion/paths.ts)
+ * and one of two ways of moving:
+ *  - a stream (`times`): dots evenly spaced in time ride the lane over and over, each taking `times`' last value
+ *    (seconds of life) to run it at the mean speed, faster or slower over the cycle by `speed`; `times` places the dots
+ *    along it (slow where the times crowd: a capillary bed). The engine fits the number of dots so the cycle repeats
+ *    without a jump, changing the lane's time by under about 1 %.
+ *  - a tide (`shift`): `count` dots fixed in a column of fluid, spread over `span` of the lane at t = 0, carried to and
+ *    fro by `shift(t)` (a share of the lane); a dot off either end is not drawn. A dot that has passed `turn` since the
+ *    cycle began takes the last colour (air that has been in the alveoli), as does one that began beyond 0.
+ * Fewer dots are drawn when the frame rate governor steps down (lite).
+ */
+export interface StreamLane {
+  /** the line, in the motion's units (on the body: metres, the body's frame) */
+  points: Vec3[];
+  /** a stream: the time (seconds of life, at the mean speed) at which a dot passes each point: 0 first, rising */
+  times?: number[];
+  /** a stream: about how many dots a second pass a point (default 4) */
+  rate?: number;
+  /** a stream: its relative speed over the cycle (its mean is taken as 1) */
+  speed?: Curve;
+  /** a tide: the share of the lane the column has moved by, over the cycle (+ along the lane) */
+  shift?: Curve;
+  /** a tide: how many dots, and over what share of the lane they lie at t = 0 (may begin below 0: outside the body) */
+  count?: number; span?: [number, number];
+  /** a tide: past this share of the lane a dot has done its exchange, and keeps the last colour for the rest of the cycle */
+  turn?: number;
+  /** a tide: a dot that begins beyond this share of the lane begins in the last colour (air already in the body); default 0 */
+  inside?: number;
+  /** a tide: the column goes on beyond both ends of the lane, so a dot leaving one end is the next parcel coming in at the other (as many dots as fill the lane, whatever the size of the breath) */
+  wrap?: boolean;
+  /** a tide: the share of the lane at each point, rising from 0 to 1 (default: by length), where equal shares are not equal lengths (a volume of air outside the body, in the airway, in the alveoli) */
+  marks?: number[];
+  /** colours along the lane, start to end (a stream), or before and after the turn (a tide); default the track's */
+  colors?: Vec3[];
+  /** how far to either side of the line the dots are scattered (motion units) */
+  spread?: number;
+}
+export interface StreamTrack {
+  kind: 'stream';
+  /** what the dots are, for the legend */
+  name: string;
+  /** for the legend (and any lane that has none) */
+  colors: Vec3[];
+  /** the dots' radius (motion units), and the least size they are drawn at on screen (CSS pixels across, default 3) */
+  radius: number; minPx?: number;
+  lanes: StreamLane[];
+  /** drawn through the tissue in front (default true), or hidden behind it */
+  xray?: boolean;
+  brightness?: number;
+}
+export type Track = KeysTrack | DeformTrack | FlowTrack | SwapTrack | TraceTrack | RigidTrack | FieldTrack | ReadoutTrack | LimbsTrack | StreamTrack;
 /** What the engine plays: a microscopic scene, or one state of a motion of the body (bodymotion/). */
 export interface Moving { key: string; motion?: Motion; view?: [number, number, number] }
 
@@ -428,6 +481,22 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
         if (l.kind === 'arm' && !(l.line?.length === 4 && l.line.every(vec) && l.inner?.length === 3 && l.inner.every(num) && num(l.outer) && num(l.depth))) bad.push(`${lw}: an arm needs its line and its reach`);
         for (const p of l.skin ?? []) part(p);
         for (const b of l.bones ?? []) { for (const p of b.parts) part(p); if (!(Number.isInteger(b.depth) && b.depth >= 1 && b.depth <= (l.hinges?.length ?? 0))) bad.push(`${lw}: bones carried by ${b.depth} hinges`); }
+      });
+    } else if (tr.kind === 'stream') {
+      if (!tr.name?.trim()) bad.push(`${w}: no name for the legend`);
+      if (!tr.colors?.length || !tr.colors.every(vec)) bad.push(`${w}: no colours`);
+      if (!(tr.radius > 0)) bad.push(`${w}: no radius`);
+      if (!tr.lanes?.length) bad.push(`${w}: no lanes`);
+      tr.lanes?.forEach((l, j) => {
+        const lw = `${w}, lane ${j + 1}`;
+        if (!(l.points?.length >= 2) || !l.points.every(vec)) bad.push(`${lw}: a lane is two or more points`);
+        if (!!l.times === !!l.shift) bad.push(`${lw}: times (a stream) or shift (a tide), one of them`);
+        if (l.times && (l.times.length !== l.points?.length || l.times[0] !== 0 || l.times.some((v, k) => !num(v) || (k > 0 && v < l.times![k - 1])) || !(l.times[l.times.length - 1] > 0))) bad.push(`${lw}: times are one rising number for each point, from 0`);
+        if (l.shift && (l.shift.length < 2 || !l.shift.every(num))) bad.push(`${lw}: shift is a curve of numbers`);
+        if (l.shift && !(Number.isInteger(l.count) && l.count! >= 1 && l.count! <= 2000)) bad.push(`${lw}: a tide needs a count of dots`);
+        if (l.speed && (l.speed.length < 2 || !l.speed.every(num))) bad.push(`${lw}: speed is a curve of numbers`);
+        if (l.colors && !l.colors.every(vec)) bad.push(`${lw}: colours are three numbers each`);
+        if (l.marks && (l.marks.length !== l.points?.length || l.marks[0] !== 0 || Math.abs(l.marks[l.marks.length - 1] - 1) > 1e-6 || l.marks.some((v, k) => !num(v) || (k > 0 && v < l.marks![k - 1])))) bad.push(`${lw}: marks are one rising share for each point, 0 to 1`);
       });
     } else if (tr.kind === 'readout') {
       readouts++;
