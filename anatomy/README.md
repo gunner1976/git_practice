@@ -1534,6 +1534,82 @@ Limits of this rig: it is a kinematic warp, not a simulation of soft tissue, and
   hidden by drawing what lies under the skin slightly farther back while posed. Occlusion baked for the rest pose is
   mostly let go while posed, so that tissue a pose uncovers is not left dark.
 
+### Posing by dragging
+
+**Move › Pose by dragging** (or `anatomy.dragPose.setOn(true)`) lets the body be posed by hand: hold a limb and drag
+it. `web/src/dragpose.ts` does it, over the same rig as the sliders, so the skin, muscles, bones, vessels and nerves
+follow exactly as they do for a slider (one continuous warp; the seam-free skin rules above apply).
+
+- **What can be held.** A hand, forearm, upper arm, a finger or the thumb, a foot, lower leg, thigh, the toes, and the
+  head. Bone, muscle, skin, a vessel: whatever is hit, the part held is told by the rig's own weights at the rest-pose
+  position of the point hit (a bone by its centre), the weights that carry that tissue with the joints. The trunk is
+  not held: one finger on the trunk or on empty space turns the view as before, and two fingers anywhere turn and zoom
+  it (a second finger arriving during a drag puts the limb back where the drag found it and hands both fingers to the
+  view). When the switch is off nothing changes: a drag turns the view, a tap names, a double tap zooms.
+- **What a drag moves.** *Whole limb* (the default): a hand or a forearm moves the shoulder (flexion, abduction, and a
+  little rotation) and the elbow; a foot or a lower leg the hip and the knee; an upper arm or a thigh the shoulder or
+  the hip alone; a finger its three joints (the thumb its base, knuckle and end joint; its opposition is left to the
+  slider); the toes all five together; the head the neck. *One joint*: only the joint just above the part held (the
+  wrist for the hand, the elbow for the forearm, the ankle for the foot, the knee for the lower leg, the one finger
+  joint). The chip at the top while posing switches between the two, resets the pose and ends posing.
+- **How.** The grabbed point is pulled towards where the finger is on a plane through it facing the camera. The angles
+  that put it there are found by damped least squares (a Jacobian measured by turning each angle of the chain by one
+  degree, ten iterations a frame; the damping, the step limit, the 0.35 preference given to rotation and the 0.4 given
+  to moving a dragged leg sideways are chosen by trying, named `..._DRAWN` in the file). Pulled beyond its reach, a limb should stop stretched towards the finger,
+  not be twisted a fraction of a millimetre a frame to the ends of all its ranges: so the target is first brought back
+  within the limb's length from its root joint (shoulder to elbow to the point held, straight; onto the sphere round the
+  joint when one ball joint is moved alone), and a step is taken only if it brings the point at least half a millimetre
+  nearer (else half of it, a quarter, or nothing). An end of range is still named while the finger pulls beyond it. A view from the front or the back
+  leaves it open whether a lifted limb goes forwards or backwards; the target is set towards the body's front by about
+  a third of the drag along the line of sight (`FORWARD_SHARE_DRAWN`), none in a view from the side. Every angle goes in
+  through `Rig.set`, which clamps it to the joint's range of motion and to the stretch limits of the two-joint muscles:
+  no pose outside them can be reached by dragging.
+- **What is shown.** While dragging, a card names the part held and lists every angle of the chain, each with a bar of
+  its normal range (the rest angle marked) and the range in words. When a joint stops at the end of its range while
+  the drag still pulls on it, the row turns red and says *end of range* (or *held by the hamstrings*, the rectus
+  femoris or the gastrocnemius, for the two-joint limits), and the readout is outlined in red. At the hinge being bent
+  (elbow, knee, ankle, wrist, a finger joint, the toes) an arc is drawn over the body from one end of the range to the
+  other, about the joint's axis as the pose has turned it, with the segment's line now (gold, red at an end) and at rest
+  (dashed). The arc is exact for a joint's first degree of freedom, the only one drawn; the shoulder and hip get no arc
+  (their angles are those of the arm or thigh against the trunk, with the shoulder blade's share, and an arc in one plane
+  would mislead). Under the angles, the movement that changed most in the drag and the muscles that `muscledata.ts`
+  names as its prime movers (*Elbow flexion is made by biceps brachii, brachialis, brachioradialis*). That is the table's
+  concentric action: with gravity helping, lowering a limb is done by those muscles lengthening, which is not modelled.
+  The muscles are named, not coloured on the body (colouring them would take a motion's shader slots).
+- **What is measured and what is typical.** The angles are the rig's anatomical angles, computed from the pose: not
+  measured on a person. The ranges they are held to are the typical healthy adult values of the rig (AAOS / Kapandji,
+  the table under *Joints and ranges* above): real people differ with age, sex and training (Soucie et al. 2011). The
+  shoulder's 180° of raising includes the shoulder blade's share (2:1 rhythm after the first 30°).
+- **The pose stays.** While posing is on, no motion of the body is taken up (breathing, the heartbeat, walking, a
+  muscle's action all start from rest and would put the body back), so the pose stays while systems and views are
+  browsed; the Move page's sliders show the dragged angles. Turning posing off lets a view's motion of the body be taken
+  up again, which starts it from rest, as before. Reset (on the chip or the Move page) puts the body back exactly. A quiz,
+  a muscle's action and switching to the female body turn posing off; the rig, and so posing, is on the male body only.
+- **Checked** in headless Chromium (390 x 844 touch, 1280 x 800 mouse) with synthetic pointer events
+  (`anatomy.dragPose.screenOf(...)` gives where a joint is on the screen). The hand dragged far above the head: shoulder
+  abduction 165°, flexion 20°, external rotation 67°, the elbow nearly straight (11°); with the hand pulled on past its
+  reach, the straight elbow is named *end of range*. The forearm, one
+  joint, dragged on from a view from the side: the elbow stops at 150° flexion, *end of range*, the arc red. The lower
+  leg, one joint: the knee to 80°; dragged forwards instead, it stops at 5° of hyperextension, *end of range*. The foot,
+  whole limb, from the side: hip flexion 64° with the knee straight (the hamstrings' limit; see below). The index finger
+  close up: its three joints flex together. One finger on the left hand poses the arm (abduction 65°, elbow 52°); a
+  second finger then puts it back to rest and the pinch zooms the view. Posing off, a drag on the hand turns the view and
+  poses nothing. With posing on, the pose holds while Muscular, Skeletal and Respiratory are opened, and no breathing is
+  taken up; after Done, Respiratory takes up its breathing again. After Reset and Done, every mesh of the body (4137, a
+  vertex sample of each) is where it was before posing (largest difference 0.0001 mm), with the same visibility, colour
+  and drawn side. The seam test in dragged poses: no gaps at rest, with the finger or the elbow bent; 2.5 to 3.7 mm
+  between the shoulder blades with the arm raised, and 4 to 9 mm at the perineum and the gluteal fold with a hip flexed
+  or abducted: the known gaps of the new skin (above), not made by dragging. One solve takes 2 to 5 ms; bringing every
+  mesh into the pose (the same work as a slider) about 110 ms in software rendering.
+- **Weak points.** A foot pulled up with the knee straight stops where the hamstrings stop hip flexion (85° at most,
+  less with the hip turned in); the solve does not bend the knee by itself to go further, and pulled on past that it swings the
+  leg inwards (adduction, in the tests 23° to its 30° end) to win height: bend the knee first (the lower leg in *One joint*). A limb drawn in front of the trunk from the camera's side is hit before the trunk, as it should
+  be, but a press on skin that lies over the boundary of two segments (the elbow crease, the armpit) takes whichever
+  the weights give more than half. Dragging along the camera's line of sight cannot move a limb towards or away from
+  the camera: turn the view and drag again. Damped least squares chooses the smallest change of angles, which is not
+  always the posture a person would choose (with the elbow straight, a hand pulled across the body may turn the arm
+  more than bend it).
+
 ## The heart
 
 The atlas's heart was four chambers of about two thousand triangles each, with atria little more than boxes. It is

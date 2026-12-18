@@ -17,6 +17,7 @@ import { allTissueMaterials, poseUniforms, setClipPlane, setWholeClasses, sectio
 import { SectionCapPass } from './section';
 import type { Manifest } from './types';
 import { Rig, JOINTS } from './motion';
+import { DragPose } from './dragpose';
 import { ALIASES, FRONT, GHOST, LAYERS, ORGANS, STUDY, TOPICS, layerLabel, type QuizTopic, type StudySystem, type View } from './study';
 import { Quiz } from './quiz';
 import { MotionEngine, PlayerUi } from './player';
@@ -49,6 +50,8 @@ camera.position.set(0.0, 1.05, 2.6);
 const view = { always: false, owed: 12, /** pictures drawn so far: for measuring */ drawn: 0 };
 function invalidate(frames = 4) { view.owed = Math.max(view.owed, frames); }
 const controls = new OrbitControls(camera, canvas);
+/** pose by dragging (dragpose.ts): made once the movement rig is built; while it is on, no motion of the body is taken up */
+let dragPose: DragPose | null = null;
 controls.target.set(0, 0.95, 0);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
@@ -262,6 +265,7 @@ function bodyStates(bm: BodyMotion): BodyState[] | null {
 /** which motion of the body belongs on screen now, if any: that of a quiz question, of the opened organ, or of the study view */
 function bodyWanted(): { bm: BodyMotion; state?: string } | null {
   if (quizPose) { const [kind, key, state] = quizPose.key.split(':'), bm = kind === 'body' ? BODY_MOTIONS.find((b) => b.key === key) : undefined; return bm ? { bm, state } : null; }
+  if (dragPose?.on) return null;                                       // (posing by dragging: the pose stays while views are browsed)
   if (tab !== 'explore') return null;                                  // (the other pages cut, pose and take apart the body as built)
   if (actionTarget() && !microNow()) return { bm: muscleAction };      // a muscle's action, or a joint's range, chosen on its card
   if (focus) { const bm = focus.quiz || microNow() ? undefined : BODY_MOTIONS.find((b) => b.organs.includes(focus!.title)); return bm ? { bm } : null; }
@@ -307,6 +311,7 @@ actCard.id = 'action'; actCard.className = 'action-card'; actCard.hidden = true;
 $('player').before(actCard);
 /** Show a muscle's action (on its side), or a joint's range of motion; null to stop. */
 function startAction(t: ActionTarget | null) {
+  if (t) dragPose?.setOn(false);                          // (a muscle's action moves the body itself, from rest)
   setActionTarget(t);
   if (t) { bodyState.set('muscleaction', 0); if (tab !== 'explore') setTab('explore'); }
   renderAction();
@@ -656,6 +661,7 @@ let tapAnswer: ((m: OrganMesh | null) => void) | null = null;
 const TAB_NAME: Record<Tab, string> = { explore: 'Explore', dissect: 'Dissect', cut: 'Cut', move: 'Move', quiz: 'Quiz' };
 function setTab(next: Tab, state?: SheetState) {
   if (tab === 'quiz' && next !== 'quiz') quiz.stop();
+  if (next === 'quiz') dragPose?.setOn(false);
   if (next !== 'explore') motion.pause();                 // (its player is on the Explore page)
   if (next !== tab && next === 'quiz') { select(null); if (focus) leaveFocus(); quiz.home(study ? topicsOf(study) : null); }
   if (next === 'dissect' || next === 'cut' || next === 'move') select(null);
@@ -945,6 +951,7 @@ async function setSex(next: Sex) {
   try {
     if (next === 'f' && !warp) { say('loading the female body…'); warp = await loadWarp(manifest, (file) => loadBytes(ASSETS, file, manifest)); }
     await Promise.all([...loading.values()].map((p) => p.catch(() => {})));
+    dragPose?.setOn(false);
     if (rig?.posed) { rig.reset(); $<HTMLInputElement>('heel').value = '0'; poseChanged(); }
     if (tab === 'move' || tab === 'quiz') setTab('explore');
     if (focus) { focus = null; }
@@ -1831,7 +1838,7 @@ function initMovementUi() {
         for (const id of ids()) { v = r.set(id, d.key, +input.value); if (r.lastLimit) why = r.lastLimit; }
         show(v);
         if (why) { input.value = String(v); val.textContent += ` · held by the ${why}`; }
-        heel.value = '0'; heelShow(null); poseChanged();
+        heel.value = '0'; heelShow(null); dragPose?.hide(); poseChanged();
       };
       dofs.appendChild(row);
     }
@@ -1854,9 +1861,40 @@ function initMovementUi() {
       <tr><td>compression at each ankle</td><td>${bw(h.jointForce)}</td></tr>${calf}
     </table><span class="muted">70 kg standing on both feet, held still. The tendon must balance the ground force about the ankle: tension = ground force × its arm ÷ the tendon's arm.</span>`;
   };
-  heel.oninput = () => { heelShow(r.setHeelRaise(+heel.value)); build(); poseChanged(); };
-  $('pose-reset').onclick = () => { r.reset(); heel.value = '0'; heelShow(null); build(); poseChanged(); };
+  heel.oninput = () => { heelShow(r.setHeelRaise(+heel.value)); build(); dragPose?.hide(); poseChanged(); };
+  $('pose-reset').onclick = () => { r.reset(); heel.value = '0'; heelShow(null); build(); dragPose?.hide(); poseChanged(); };
   build();
+  initDragPose(() => { heel.value = '0'; heelShow(null); build(); });
+}
+/** Pose by dragging: the switch on the Move page, the chip while it is on, the readout. */
+function initDragPose(refresh: () => void) {
+  const chk = $<HTMLInputElement>('pose-drag'), chip = $('posechip'), chipMode = $('posechip-mode');
+  const showMode = () => {
+    for (const b of document.querySelectorAll<HTMLButtonElement>('#pose-mode button')) { const on = b.dataset.mode === dp.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
+    chipMode.textContent = dp.mode === 'limb' ? 'whole limb' : 'one joint';
+  };
+  const dp = dragPose = new DragPose({
+    canvas, camera, controls, body,
+    rig: () => rig,
+    // (everything of the body that is drawn, the see-through skin included: in the opening view the limbs are glass)
+    pickable: () => { const out: OrganMesh[] = []; for (const [name, sys] of systems) if (name !== 'micro' && sys.group.visible) for (const m of sys.meshes) if (m.visible && (!focus || focus.meshes.has(m))) out.push(m); return out; },
+    changed: () => poseChanged(),
+    blocked: () => (!rig || sex !== 'm' ? 'the movement rig is on the male body only' : focus?.quiz || tab === 'quiz' ? 'a quiz is on' : microNow() ? 'a microscope scene is open' : null),
+    onMode: (on) => {
+      chk.checked = on; chip.hidden = !on;
+      syncMotion();                                       // (a motion of the body is let go while posing, taken up again after)
+      if (on) { closeFloats(); if (phone.matches) setSheet('shut'); tell('Drag a hand, foot, limb, finger or the head'); }
+      invalidate();
+    },
+    onEnd: () => { refresh(); invalidate(); },
+  });
+  chk.onchange = () => dp.setOn(chk.checked);
+  for (const b of document.querySelectorAll<HTMLButtonElement>('#pose-mode button')) b.onclick = () => { dp.mode = b.dataset.mode as 'limb' | 'joint'; showMode(); };
+  chipMode.onclick = () => { dp.mode = dp.mode === 'limb' ? 'joint' : 'limb'; showMode(); tell(dp.mode === 'limb' ? 'A hand or foot moves the whole limb' : 'Only the joint above the part you hold'); };
+  $('posechip-reset').onclick = () => dp.reset();
+  $('posechip-done').onclick = () => dp.setOn(false);
+  $('posechip-label').onclick = () => setTab('move', 'open');
+  showMode();
 }
 
 // ---------------------------------------------------------------- boot
@@ -1967,7 +2005,7 @@ renderer.setAnimationLoop((t: number) => {
 });
 
 // debugging hooks
-(window as any).anatomy = { THREE, scene, camera, controls, renderer, composer, outline, smaa, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate, body, get rig() { return rig; }, poseChanged, seamTest: (limit?: number) => (rig && systems.get('integumentary') ? seamTest(rig, systems.get('integumentary')!.meshes, limit) : null),
+(window as any).anatomy = { THREE, scene, camera, controls, renderer, composer, outline, smaa, systems, materials: allTissueMaterials, sssPass, gtao, bloom, capPass, key, floor, frameAll, select, ensureLoaded, applyVisibility, setSection, setSectionMode, view, invalidate, body, get rig() { return rig; }, get dragPose() { return dragPose; }, poseChanged, seamTest: (limit?: number) => (rig && systems.get('integumentary') ? seamTest(rig, systems.get('integumentary')!.meshes, limit) : null),
   // the study tool
   setSex, get sex() { return sex; }, need, goTo, openGroup, applyStudy, wholeBody, setTab, setSheet, toggleLayer, takeAway, putAllBack, quiz, frame, frameMeshes, inset, STUDY, TOPICS, get focus() { return focus; }, get study() { return study; }, get tab() { return tab; }, openMicro, setLabels, get labels() { return labs; }, ui: { openSearch, closeSearch, browse, closeCard, toggleFloat, closeFloats, zoomBy, resetView, get card() { return sheetState; } }, get idle() { return !loading.size && !flight; },
   // motion: drive the player from a test or the console
