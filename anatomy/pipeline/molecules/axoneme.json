@@ -5,7 +5,7 @@
  "units": "nanometres; distances in the model are between atom centres; the file has y toward the tip of the cilium (the plus end) and the ring in the plane of x and z, its centre at the origin",
  "entries": {
   "8J07": {
-   "what": "one 96-nm repeat of a doublet microtubule of a human airway cilium: 285 alpha-tubulin (TUBA1A) and 289 beta-tubulin (TUBB4B) chains with their GTP and GDP; 30 kinds of microtubule inner protein; the inner junction (CFAP20, PACRG); four outer dynein arms (heavy chains DNAH5 and DNAH9) on their docking complex (ODAD1-4, calaxin); six single-headed inner dynein arms (DNAH12, DNAH7 twice, DNAH3, DNAH6, DNAH1) and the two-headed one (DNAH10, DNAH2); radial spokes 1 and 2 and the base of spoke 3; the nexin-dynein regulatory complex (DRC1-5, 7-11); CCDC39 and CCDC40 and other proteins on the outer surface",
+   "what": "one 96-nm repeat of a doublet microtubule of a human airway cilium: 285 alpha-tubulin (TUBA1A) and 289 beta-tubulin (TUBB4B) chains with their GTP and GDP; 30 kinds of microtubule inner protein; the inner junction (CFAP20, PACRG); three whole outer dynein arms (heavy chains DNAH5 and DNAH9) and the tails of a fourth, on four copies of their docking complex (ODAD1-4, calaxin); six single-headed inner dynein arms (DNAH12, DNAH7 twice, DNAH3, DNAH6, DNAH1) and the two-headed one (DNAH10, DNAH2); radial spokes 1 and 2 and the base of spoke 3; the nexin-dynein regulatory complex (DRC1-5, 7-11); CCDC39 and CCDC40 and other proteins on the outer surface",
    "title_on_the_record": "96nm repeat of human respiratory doublet microtubule and associated axonemal complexes",
    "species": "Homo sapiens (all 106 polymer entities); sample recorded as from a natural source",
    "sample_by_the_paper": "doublets from cilia of nasal epithelial cells of a healthy volunteer, grown at an air-liquid interface; the axonemes were splayed on the grid, so the dynein arms had lost their hold on the next doublet",
@@ -14,7 +14,7 @@
    "citation": "Walton T, Gui M, Velkova S, Fassad MR, Hirst RA, Haarman E, et al. (2023) Axonemal structures reveal mechanoregulatory and disease mechanisms. Nature 618:625-633. doi:10.1038/s41586-023-06140-2 (PMC10266980)",
    "ethics_by_the_paper": "\"respiratory epithelial cells, collected from the inferior nasal turbinate by nasal-scrape brushing, were obtained from affected individuals and healthy volunteers under ethical approval granted through the Health Research Authority London Bloomsbury Research Ethics Committee (REC 08/H0713/82; IRAS 103488) and Living Airway Biobank, administered through the UCL Great Ormond Street Institute of Child Health (REC 19/NW/0171, IRAS 261511, Health Research Authority North West Liverpool East Research Ethics Committee). Informed written consent was obtained from all participants before enrolment in the study.\"",
    "left_out": "285 magnesium ions",
-   "not_in_the_entry": "the head and most of the stalk of radial spoke 3; the membrane; the next doublet; ATP in the motors"
+   "not_in_the_entry": "the motor domains of the fourth outer arm of the repeat (only the first 836 and 718 residues of its two heavy chains are there); the head and most of the stalk of radial spoke 3; the membrane; the next doublet; nucleotide in the motors"
   },
   "EMD-27464 to EMD-27471 and EMD-27473": {
    "what": "doublets 1 to 9 of the axoneme of human sperm tails, one map each (\"96-nm repeating structure of microtubule doublet N from human sperm\"); EMD-27472 is withdrawn and doublet 9 is EMD-27473",
@@ -52,16 +52,16 @@
   "dimer_gdp": 2240,
   "sperm_doublet_1": 3600,
   "sperm_doublet_2": 3600,
-  "sperm_doublet_3": 3600,
-  "sperm_doublet_4": 3598,
-  "sperm_doublet_5": 3600,
+  "sperm_doublet_3": 3598,
+  "sperm_doublet_4": 3600,
+  "sperm_doublet_5": 3598,
   "sperm_doublet_6": 3600,
   "sperm_doublet_7": 3600,
   "sperm_doublet_8": 3600,
   "sperm_doublet_9": 3600,
   "central_pair": 9000
  },
- "triangles_in_all": 147198,
+ "triangles_in_all": 147196,
  "measured_nm": {
   "doublet_8J07": {
    "atoms_without_hydrogen": 3163608,
@@ -158,6 +158,8 @@
     "spoke2": 12.0,
     "spoke3_base": 33.1,
     "spoke1_to_spoke2": 34.6,
+    "head1_to_head2_RSPH1_RSPH4A_RSPH9_only": 34.8,
+    "head_across_along_axis": 24.4,
     "spoke2_to_spoke3_base": 21.0,
     "head_reaches_from_A_axis": 57.7,
     "direction_of_spokes_degrees_from_x": -97.9
@@ -346,7 +348,8 @@
    ],
    "median": 24.91,
    "four_of_them": 99.6,
-   "length_of_each_map_drawn": 98.0,
+   "length_of_each_map_drawn": 99.6,
+   "in_tubulin_dimers_of_the_model": 11.9,
    "angle_between_regulatory_complex_of_the_model_and_the_line_to_the_next_doublet_degrees": 17.4,
    "offset_to_next_doublet_in_each_map_x_y": [
     [
@@ -423,21 +426,21 @@
     "spoke_heads_come_within": 40.1
    },
    "maps_surface_from_centre_least_most": [
-    40.9,
-    120.6
+    40.8,
+    120.9
    ],
    "diameter_over_the_tubulin_of_nine_models": 233.7,
-   "diameter_over_the_map_surfaces": 241.1,
+   "diameter_over_the_map_surfaces": 241.7,
    "volume_drawn_for_each_doublet_nm3": [
-    52588,
-    59704,
-    59168,
-    59790,
-    54595,
-    53632,
-    60611,
-    61106,
-    55091
+    53429,
+    60562,
+    60107,
+    60563,
+    55355,
+    54388,
+    61490,
+    61914,
+    55885
    ],
    "fits": [
     {
@@ -476,11 +479,11 @@
       "above_median_in_sd": 6.1
      },
      "surface": {
-      "volume_above_contour_nm3": 57876,
-      "removed_as_neighbour_nm3": 3777,
-      "pieces": 200,
-      "removed_as_specks_nm3": 1511,
-      "triangles_before_thinning": 176652
+      "volume_above_contour_nm3": 58674,
+      "removed_as_neighbour_nm3": 3785,
+      "pieces": 201,
+      "removed_as_specks_nm3": 1460,
+      "triangles_before_thinning": 179376
      }
     },
     {
@@ -519,11 +522,11 @@
       "above_median_in_sd": 10.0
      },
      "surface": {
-      "volume_above_contour_nm3": 67118,
-      "removed_as_neighbour_nm3": 6227,
-      "pieces": 281,
-      "removed_as_specks_nm3": 1187,
-      "triangles_before_thinning": 206352
+      "volume_above_contour_nm3": 68059,
+      "removed_as_neighbour_nm3": 6260,
+      "pieces": 282,
+      "removed_as_specks_nm3": 1237,
+      "triangles_before_thinning": 209776
      }
     },
     {
@@ -562,11 +565,11 @@
       "above_median_in_sd": 6.8
      },
      "surface": {
-      "volume_above_contour_nm3": 65352,
-      "removed_as_neighbour_nm3": 4894,
-      "pieces": 161,
-      "removed_as_specks_nm3": 1290,
-      "triangles_before_thinning": 191924
+      "volume_above_contour_nm3": 66217,
+      "removed_as_neighbour_nm3": 4912,
+      "pieces": 168,
+      "removed_as_specks_nm3": 1198,
+      "triangles_before_thinning": 195304
      }
     },
     {
@@ -605,11 +608,11 @@
       "above_median_in_sd": 5.9
      },
      "surface": {
-      "volume_above_contour_nm3": 63659,
-      "removed_as_neighbour_nm3": 2985,
-      "pieces": 246,
-      "removed_as_specks_nm3": 884,
-      "triangles_before_thinning": 193440
+      "volume_above_contour_nm3": 64565,
+      "removed_as_neighbour_nm3": 2986,
+      "pieces": 255,
+      "removed_as_specks_nm3": 1016,
+      "triangles_before_thinning": 195810
      }
     },
     {
@@ -648,11 +651,11 @@
       "above_median_in_sd": 8.4
      },
      "surface": {
-      "volume_above_contour_nm3": 60670,
-      "removed_as_neighbour_nm3": 3620,
-      "pieces": 383,
-      "removed_as_specks_nm3": 2455,
-      "triangles_before_thinning": 183140
+      "volume_above_contour_nm3": 61554,
+      "removed_as_neighbour_nm3": 3643,
+      "pieces": 403,
+      "removed_as_specks_nm3": 2556,
+      "triangles_before_thinning": 185672
      }
     },
     {
@@ -691,11 +694,11 @@
       "above_median_in_sd": 6.5
      },
      "surface": {
-      "volume_above_contour_nm3": 59479,
-      "removed_as_neighbour_nm3": 4113,
+      "volume_above_contour_nm3": 60245,
+      "removed_as_neighbour_nm3": 4123,
       "pieces": 191,
       "removed_as_specks_nm3": 1734,
-      "triangles_before_thinning": 180608
+      "triangles_before_thinning": 183054
      }
     },
     {
@@ -734,11 +737,11 @@
       "above_median_in_sd": 7.7
      },
      "surface": {
-      "volume_above_contour_nm3": 65870,
-      "removed_as_neighbour_nm3": 4502,
-      "pieces": 145,
+      "volume_above_contour_nm3": 66768,
+      "removed_as_neighbour_nm3": 4521,
+      "pieces": 137,
       "removed_as_specks_nm3": 757,
-      "triangles_before_thinning": 200530
+      "triangles_before_thinning": 203890
      }
     },
     {
@@ -777,11 +780,11 @@
       "above_median_in_sd": 5.2
      },
      "surface": {
-      "volume_above_contour_nm3": 65770,
-      "removed_as_neighbour_nm3": 3340,
-      "pieces": 248,
-      "removed_as_specks_nm3": 1324,
-      "triangles_before_thinning": 192798
+      "volume_above_contour_nm3": 66742,
+      "removed_as_neighbour_nm3": 3356,
+      "pieces": 253,
+      "removed_as_specks_nm3": 1472,
+      "triangles_before_thinning": 195198
      }
     },
     {
@@ -820,11 +823,11 @@
       "above_median_in_sd": 8.7
      },
      "surface": {
-      "volume_above_contour_nm3": 60960,
-      "removed_as_neighbour_nm3": 4559,
-      "pieces": 199,
-      "removed_as_specks_nm3": 1310,
-      "triangles_before_thinning": 180280
+      "volume_above_contour_nm3": 61774,
+      "removed_as_neighbour_nm3": 4575,
+      "pieces": 197,
+      "removed_as_specks_nm3": 1314,
+      "triangles_before_thinning": 183292
      }
     }
    ]
@@ -867,18 +870,18 @@
    },
    "gap_to_spoke_heads_of_the_model_on_doublet_1": -2.8,
    "nearest_approach_of_each_doublet_map_surface_to_its_surface": [
-    2.0,
-    6.9,
-    1.7,
-    3.6,
-    6.6,
-    3.0,
-    3.0,
-    3.8,
-    5.5
+    2.1,
+    6.4,
+    1.5,
+    3.9,
+    7.1,
+    2.6,
+    2.6,
+    3.7,
+    4.9
    ]
   }
  },
- "peak_memory_MB": 782,
+ "peak_memory_MB": 791,
  "memory_cap_MB": 3072
 }

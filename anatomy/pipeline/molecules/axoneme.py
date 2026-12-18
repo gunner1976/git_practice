@@ -43,7 +43,8 @@ Frames (rigid motions only, nanometres):
             outer arms, the period being the lag at which the map best matches itself along its axis (24.9 nm). Which end of a map is
             the tip is therefore decided by the fit (and stands on the maps having been deposited with the right hand).
   ring      every doublet map also holds a piece of the next doublet round. The tubulin of the model, turned by 40
-            degrees, is slid over the projection of each map to find it (both senses of turn are tried); the mean of
+            degrees, is slid over the projection of each map to find it. Both senses of turn are tried, and the one kept
+            is the one for which the spokes of the fitted model point at the middle of the ring; the median of
             the nine offsets is the side of a regular nine-sided ring, which gives its radius and how each doublet is
             turned in it. The nine maps are set on that ring, doublet 1 at -x, numbers rising the way the arms point;
             the piece of the neighbour in each map (density within 3 nm of the model set where the neighbour is) and

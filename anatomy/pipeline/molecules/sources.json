@@ -201,6 +201,11 @@
    "what": "human T cell receptor, HLA-DR4 with a myelin basic protein peptide, and CD4 (Yin, Wang and Mariuzza 2012, PNAS 109:5405)",
    "method": "X-ray, 4.0 A",
    "used_in": "immunemol"
+  },
+  "8J07": {
+   "what": "96 nm repeat of a human respiratory cilium doublet microtubule with its dynein arms, radial spokes and regulatory complexes; an integrative model (Walton et al. 2023, Nature 618:625)",
+   "method": "cryo-EM, 4.1 A",
+   "used_in": "axoneme"
   }
  }
 }
