@@ -42,6 +42,12 @@ const HPG_OPACITY = 0.45;
 /** the heart and great vessels that the hormones of the Endocrine view travel through, and how faintly they, the kidneys and the liver, pancreas and duodenum are drawn there (see-through, so that the adrenals behind the liver show). Drawn */
 const ENDO_VESSELS = ['Heart.g', 'Ascending aorta', 'Aortic arch', 'Thoracic aorta', 'Abdominal aorta', 'Superior vena cava', 'Inferior vena cava (thoracic part)', 'Inferior vena cava (abdominal part)', 'Hepatic portal vein', 'Internal jugular vein', 'Right common carotid artery', 'Left common carotid artery'];
 const ENDO_VESSELS_OPACITY = 0.15, ENDO_TARGETS_OPACITY = 0.4, ENDO_GUT_OPACITY = 0.55;
+/** the nerves of the bladder's reflex (bodymotion/urinary.ts), shown faintly in the Excretory view, and how faintly. Drawn */
+const BLADDER_NERVES = ['Pelvic splanchnic nerves', 'Pudendal nerve', 'Hypogastric nerve', 'Inferior hypogastric plexus', 'Pons', 'Anterior horn of spinal cord', 'Central canal'];
+const BLADDER_NERVES_OPACITY = 0.35;
+/** the veins lymph returns to and the aorta the thoracic duct lies beside (bodymotion/lymph.ts), shown faintly in the Lymphatic view, and how faintly. Drawn */
+const LYMPH_VEINS = ['Internal jugular vein', 'Left subclavian vein', 'Right subclavian vein', 'Left brachiocephalic vein', 'Right brachiocephalic vein', 'Superior vena cava', 'Thoracic aorta', 'Abdominal aorta'];
+const LYMPH_VEINS_OPACITY = 0.3;
 
 export interface StudySystem {
   /** the name after `#` in the address: letters only */
@@ -96,7 +102,9 @@ export const STUDY: StudySystem[] = [
   {
     key: 'lymphatic', label: 'Lymphatic system', aamc: '3B',
     blurb: 'Lymph vessels, nodes, spleen and thymus. Know that lymph returns leaked fluid to the blood, carries absorbed fats from the gut, and passes through nodes where immune cells meet antigen.',
-    layers: { lymphatic: 1, integumentary: GHOST }, topics: ['immune'],
+    // the veins the lymph returns to, and the aorta the thoracic duct runs beside, drawn faintly (bodymotion/lymph.ts)
+    layers: { lymphatic: 1, integumentary: GHOST, cardiovascular: LYMPH_VEINS_OPACITY }, only: { cardiovascular: LYMPH_VEINS }, topics: ['immune', 'lymphflow'],
+    gap: 'Press play to see lymph return to the blood: up the limbs, through the nodes, up the thoracic duct to the left venous angle and by the right lymphatic duct to the right. The atlas has the nodes and veins but no lymph vessels, so every lymph line is drawn (beside the veins the vessels accompany, and between the node groups); the volumes and the speed in the limbs are published values. Four states: the whole body, the muscle pump and breathing, chyle after a fatty meal, and one packet phase by phase.',
   },
   {
     key: 'immune', label: 'Immune system', aamc: '3B',
@@ -115,10 +123,11 @@ export const STUDY: StudySystem[] = [
   {
     key: 'excretory', label: 'Excretory system', aamc: '3B',
     blurb: 'Kidneys, ureters, bladder, urethra. Know filtration, reabsorption and secretion along the nephron, and how the kidney controls blood pressure, osmolarity and pH.',
-    layers: { urinary: 1, integumentary: GHOST },
-    only: { cardiovascular: ['Left renal artery', 'Right renal artery', 'Left renal vein', 'Right renal vein', 'Abdominal aorta', 'Inferior vena cava (abdominal part)'], endocrine: ['Suprarenal gland'] },
-    topics: ['excretory'],
-    gap: 'The kidney can be cut or taken apart: cortex, pyramids, calyces, pelvis. The nephron is microscopic: open Nephron under the microscope.',
+    // the nerves of the bladder, the cord and the pons, drawn faintly: the micturition reflex runs along them (bodymotion/urinary.ts)
+    layers: { urinary: 1, integumentary: GHOST, nervous: BLADDER_NERVES_OPACITY },
+    only: { cardiovascular: ['Left renal artery', 'Right renal artery', 'Left renal vein', 'Right renal vein', 'Abdominal aorta', 'Inferior vena cava (abdominal part)'], endocrine: ['Suprarenal gland'], nervous: BLADDER_NERVES },
+    topics: ['excretory', 'urination'],
+    gap: 'Press play to see the kidneys at work: blood in, urine through the calyces, a peristaltic wave carrying each bolus down the ureter, the bladder filling and the micturition reflex emptying it, with plenty and short of water (ADH). It is schematic: the flows, the wave\'s rate and speed and the bladder volumes are published values; the shapes of the movements are drawn, and the nerve signals are drawn far slower than life. The kidney can be cut or taken apart: cortex, pyramids, calyces, pelvis. The nephron is microscopic: open Nephron under the microscope.',
   },
   {
     key: 'reproductive', label: 'Reproductive system', aamc: '3B',
@@ -364,6 +373,40 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Lateral spinothalamic tract', refs: ['Lateral spinothalamic tract'], fact: 'Carries pain and temperature up the cord on the side opposite the stimulus, its fibres having crossed within a segment or two of where they entered.', inside: true },
     ],
     motion: { key: 'body:nerves:kneephases', loop: true, phases: [] },
+  },
+  {
+    // urine from blood to voiding, asked on the phase-by-phase state (bodymotion/urinary.ts)
+    key: 'urination', label: 'Urine: kidneys, ureters, bladder, reflex', view: FRONT, ghost: ['integumentary'],
+    scene: ['Urinary system.g', 'Left renal artery', 'Right renal artery', 'Left renal vein', 'Right renal vein', 'Pelvic splanchnic nerves', 'Pudendal nerve', 'Hypogastric nerve', 'Pons'],
+    items: [
+      { label: 'Renal arteries', refs: ['Left renal artery', 'Right renal artery'], fact: 'Carry about a fifth of the cardiac output, about a litre a minute at rest, to be filtered: far more than the kidneys need for their own metabolism.' },
+      { label: 'Renal cortex', refs: ['Renal cortex', 'Renal columns'], fact: 'Holds every glomerulus: a net pressure of about 10 mmHg filters some 125 mL of plasma a minute (180 L a day) into the capsules here.', hide: ['Kidney'], inside: true },
+      { label: 'Renal papillae', refs: ['Renal papillae'], fact: 'The tips of the pyramids, where the collecting ducts open; how much water the ducts have let go under ADH decides how much urine drips from here into the calyces.', hide: KIDNEY_OFF.filter((x) => x !== 'Renal papillae'), inside: true },
+      { label: 'Renal pelvis', refs: ['Renal pelvis'], fact: 'The funnel where urine gathers; when it fills, a ring of smooth-muscle contraction starts at its outlet and runs down to the bladder.', hide: KIDNEY_OFF, inside: true },
+      { label: 'Ureter', refs: ['Ureter'], fact: 'Carries urine in boluses, each pushed by a peristaltic wave of about 4 cm/s, a few times a minute; it runs obliquely through the bladder wall, which presses it shut as the bladder fills.' },
+      { label: 'Urinary bladder (detrusor)', refs: ['Urinary bladder'], fact: 'Stores urine with little rise in pressure; the first urge comes at about 150 mL. In voiding its smooth muscle contracts to acetylcholine on M3 receptors from sacral parasympathetic nerves.' },
+      { label: 'Urethra', refs: ['Urethra', 'Female urethra'], fact: 'About 20 cm long in men and 4 cm in women; it has a smooth-muscle (internal) and a skeletal-muscle (external) sphincter, the second under voluntary control.' },
+      { label: 'Pelvic splanchnic nerves', refs: ['Pelvic splanchnic nerves'], fact: 'Parasympathetic outflow from S2–S4: they carry the stretch signals in and, in the micturition reflex, the command that contracts the detrusor.', inside: true, sex: 'f' },
+      { label: 'Pudendal nerve', refs: ['Pudendal nerve'], fact: 'Somatic motor nerve from Onuf\'s nucleus (S2–S4) that keeps the external urethral sphincter shut; it falls silent when one chooses to void.', inside: true },
+      { label: 'Hypogastric nerve', refs: ['Hypogastric nerve'], fact: 'Sympathetic fibres from T11–L2: during filling they relax the detrusor (β3) and close the bladder neck (α1), the guarding reflex.', inside: true, sex: 'f' },
+      { label: 'Pons', refs: ['Pons'], fact: 'Holds the micturition centre (Barrington\'s nucleus), which switches the bladder from storing to emptying through a spinobulbospinal reflex.', inside: true },
+    ],
+    motion: { key: 'body:urinary:phases', loop: true, phases: [] },
+  },
+  {
+    // lymph from the tissues back to the blood, asked on the phase-by-phase state (bodymotion/lymph.ts)
+    key: 'lymphflow', label: 'Lymph: tissues back to the blood', view: FRONT, ghost: ['integumentary'],
+    scene: ['sys:lymphatic', 'Internal jugular vein', 'Left subclavian vein', 'Right subclavian vein', 'Thoracic aorta'],
+    items: [
+      { label: 'Inguinal lymph nodes', refs: ['Inguinal nodes.g'], fact: 'Receive the lymph of the leg (and of the lower belly wall and the perineum) and filter it before it goes on to the iliac nodes.', inside: true },
+      { label: 'Axillary lymph nodes', refs: ['Axillary nodes.g'], fact: 'Filter the lymph of the arm and the chest wall, the breast included; their lymph goes on to the subclavian trunk.', inside: true },
+      { label: 'Cervical lymph nodes', refs: ['Lymph nodes of neck.g'], fact: 'Filter the lymph of the head and neck before it reaches the jugular trunk and the venous angle.', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Mesenteric lymph nodes', refs: ['Juxta-intestinal mesenteric nodes', 'Central superior mesenteric nodes'], fact: 'Filter the lymph of the small intestine: after a fatty meal it is milky chyle, carrying chylomicrons from the lacteals.', inside: true },
+      { label: 'Left subclavian vein', refs: ['Left subclavian vein'], fact: 'At its junction with the left internal jugular vein (the left venous angle) the thoracic duct pours in the lymph of the lower body and the left upper body.' },
+      { label: 'Right subclavian vein', refs: ['Right subclavian vein'], fact: 'At its junction with the right internal jugular vein the right lymphatic duct returns the lymph of the right arm, the right side of the head and the right chest.' },
+      { label: 'Thoracic aorta', refs: ['Thoracic aorta'], fact: 'The thoracic duct climbs the posterior mediastinum beside it, between it and the azygos vein, after leaving the cisterna chyli.' },
+    ],
+    motion: { key: 'body:lymph:phases', loop: true, phases: [] },
   },
   {
     key: 'lobes', label: 'Brain: lobes and surface', view: LEFT,

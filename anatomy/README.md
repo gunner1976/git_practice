@@ -942,10 +942,84 @@ Every state is labelled **schematic**.
 - **Quiz.** "Hormones: glands, targets and feedback" (endocrine view): the phases of the stress axis, and each gland and
   target by what it does.
 
+### Motion of the body: urine
+
+Open **Excretory system** (`#excretory`) and press play: blood into the kidneys, urine through the calyces and pelvis, a
+peristaltic wave carrying each bolus down the ureter, the bladder filling, and the micturition reflex emptying it.
+`web/src/bodymotion/urinary.ts`, on the path engine above. Every state is labelled **schematic**; each note says what is
+measured. The view now also shows, faintly, the pelvic splanchnic, hypogastric and pudendal nerves, the inferior
+hypogastric plexus, the cord's anterior horn and central canal, and the pons (`only` in study.ts), which loads the nervous file.
+
+- **01 Kidneys at work** (real time: one cycle is the interval between ureteral waves, 60 / 4.7 s). Blood rides the renal
+  arteries and their intrarenal branches in, and the intrarenal veins and renal veins out, at one kidney's flow over the
+  cross-section measured on each mesh (21 % of 5 L/min, OpenStax 25.5; kept between 2 and 60 cm/s). Urine trickles through
+  the minor and major calyces and the pelvis (a drawn 6 mm/s), then a ring of narrowing (`deform`, radial, on three straight
+  pieces of each ureter) runs down at 3.8 cm/s with a bolus (a pulse) just ahead of it into the bladder. Rate 4.7 a
+  minute and peak 19.8 mmHg measured in people, speed measured in dogs (Kondo 1969); the wave's shape is drawn; the two
+  ureters do not keep step (drawn). Readout: renal blood flow, GFR (125 mL/min male, 105 female, and their ranges), the
+  daily filtrate (180 / 150 L), urine, its concentration, the share reabsorbed, the wave, the bolus (urine flow ÷ waves ÷ 2,
+  worked out), this body's ureters, and the hours to the first urge.
+- **02 Filling and emptying** (about 4.8 h of life in 42 s, uneven; the scale sentence gives each stage). The bladder grows
+  from 50 to 350 mL and empties (its radius as the cube root of the volume over the volume measured on this mesh, kept
+  between drawn limits); the detrusor is blue while relaxed and orange while it contracts; the internal and external
+  sphincters, which have no mesh, are coloured patches on the urethra (orange shut, green open). Nerve signals as pulses
+  (one side only): stretch afferents in the pelvic splanchnic nerves into the sacral cord and up a drawn line in the
+  central canal to the periaqueductal grey and the pons; the guarding reflex (sympathetic T11–L2 by the hypogastric
+  nerve; somatic S2–S4 by the pudendal nerve); then the pontine micturition centre down the cord and the parasympathetic
+  outflow (S2–S4) to the detrusor, while the pudendal and sympathetic signals stop. The pons glows when the centre fires.
+  Volumes: first urge 150 mL, held to 300–400, capacity 500–600 (OpenStax 25.2); emptying 21 ± 13 s across mammals above
+  3 kg (Yang 2014, animals). Pathways and transmitters: Fowler, Griffiths and de Groat 2008. A graph of the volume.
+- **03 Plenty of water (low ADH)** and **04 Short of water (high ADH)**: state 01 at two flows. The day's solutes are taken
+  as OpenStax's least volume at the highest concentration (0.5 L × 1200 mOsmol/L = 600 mOsmol); after a large drink the
+  urine at 100 mOsmol/L (OpenStax: 50–100 at the dilute end) would carry them in 6 L a day (a rate, while it lasts); short
+  of water, 0.5 L a day at 1200 mOsmol/L. The bolus and the time to the first urge follow (worked out); the wave rate is
+  kept (in dogs it rises with flow, said in the note). The dots are pale with plenty of water and dark amber when short. Renin, angiotensin II and
+  aldosterone are given in words and as "up" only: no number for them was opened.
+- **05 Blood to urine, phase by phase** (ten phases of 4 s; the quiz is asked on it): renal artery; filtration (55 − (15 +
+  30) = 10 mmHg); proximal tubule (67 %); loop of Henle (300 to 1200 mOsmol/kg); distal tubule; collecting duct and ADH;
+  the ureter; filling and guarding; the pons; micturition. The kidney is lit gold in the cortex's phases and blue in the medulla's, since both lie under its capsule (the nephron itself
+  is microscopic: its phases send her to "Glomerulus: a real piece", "Nephron" and "Bladder wall, empty and full"); a
+  graph of the fluid still in the tubules, as litres a day (OpenStax's shares of the filtrate).
+- **What is drawn, said in the notes.** The wave's shape; the trickle speed in the calyces; the bladder's growth is uniform
+  (a real bladder changes shape) and it may touch its neighbours when full; where the sphincters sit (the external 3.5 cm
+  below the bladder neck in the male, halfway along the female urethra); the nerve paths inside the cord and brainstem,
+  the segment heights and the signal timing (every signal takes 1.6 s on screen); the pyramids cannot be lit (19 meshes,
+  more than the shader's slots) and lie under the capsule, so the whole kidney is lit instead. The nephron times are from rats (Hayslett 1967).
+- **Shader slots**: kidneys at work 6, filling and emptying 6 (the pons is two meshes), phase by phase 13.
+- **Quiz.** "Urine: kidneys, ureters, bladder, reflex" (excretory view).
+
+### Motion of the body: lymph
+
+Open **Lymphatic system** (`#lymphatic`) and press play: lymph from the limbs, the head, the chest and the gut through
+the atlas's node groups, up the thoracic duct to the left venous angle, and by the right lymphatic duct to the right.
+`web/src/bodymotion/lymph.ts`. Every state is labelled **schematic**. The view now also shows, faintly, the internal
+jugular, subclavian and brachiocephalic veins, the superior vena cava and the aorta (`only` in study.ts).
+
+- **The lines are drawn.** The atlas has 164 lymphatic structures (node groups, tonsils, spleen, thymus) but no lymph
+  vessels, no thoracic duct and no cisterna chyli. In the limbs the lymph runs beside the great saphenous and basilic
+  veins (their centre lines, moved 6 mm forwards: the superficial collecting vessels accompany them), then from node group
+  to node group in the textbook order (leg: superomedial superficial inguinal, proximal deep inguinal, medial external
+  iliac, intermediate common iliac, lateral aortic; arm: cubital, lateral, central and apical axillary; head:
+  submandibular, jugulodigastric, inferior deep lateral cervical; chest: tracheobronchial, paratracheal; gut:
+  juxta-intestinal and central superior mesenteric, pre-aortic). The cisterna chyli is a drawn point behind and right of
+  the top of the abdominal aorta; the thoracic duct is drawn halfway between the thoracic aorta and the azygos vein, then
+  over to the left venous angle. The venous angles are where the atlas's internal jugular and subclavian veins meet.
+- **Numbers.** 20 L of plasma leak out a day, 17 L are taken back, 3 L return as lymph (OpenStax 21.1; about 2 mL a
+  minute, worked out); 500–600 nodes. Lymph speed 0.9 cm/s in the legs and 0.8 in the arms, packets 0.4 and 1.3 a minute
+  (Rasmussen et al. 2010, near-infrared imaging of 24 healthy people lying still). In the trunks and duct the leg's speed
+  is used (drawn), and each node group holds the lymph a drawn 8 s.
+- **01 Lymph back to the blood** (a minute shown in 12 s: five times faster than life), **03 Chyle after a fatty meal**
+  (the same, the gut's lymph milky white, the mesenteric nodes lit; the phases send her to "Intestinal villi"), **02
+  Muscle pump and breathing** (real time: four strides of 1.05 s, Fukuchi 2018, and one breath, 14.3 a minute, inside
+  OpenStax's 12–18, breathing in for a third: the leg lymph moves while the calf squeezes and the duct's while the chest
+  breathes in; the timing of the pushes is drawn) and **04 Lymph, phase by phase** (eight phases of 3.5 s, one packet
+  from the left foot to the left venous angle, the inguinal nodes and the veins lit in turn; the quiz is asked on it).
+- **Quiz.** "Lymph: tissues back to the blood" (lymphatic view).
+
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals, reproduction, hormones and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
+(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals, reproduction, hormones, urine, lymph and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
 
 ```ts
 export const heartbeat: BodyMotion = {
