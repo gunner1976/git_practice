@@ -1016,10 +1016,57 @@ jugular, subclavian and brachiocephalic veins, the superior vena cava and the ao
   from the left foot to the left venous angle, the inguinal nodes and the veins lit in turn; the quiz is asked on it).
 - **Quiz.** "Lymph: tissues back to the blood" (lymphatic view).
 
+### Motion of the body: immune response
+
+Open **Immune system** (`#immune`) and press play: a cut in the skin of the left forearm, the innate response there, a
+dendritic cell carrying antigen up the lymph to the cubital node, the adaptive response in that node, and what comes
+back to the cut. `web/src/bodymotion/immune.ts`. Every state is labelled **schematic**. The view now also shows, faintly,
+the veins lymph returns to, the aorta, and the left arm's basilic vein, brachial and ulnar arteries (`only` in study.ts).
+On both bodies (the skin regions have the same names).
+
+- **What is the atlas's and what is drawn.** The forearm's skin, the nodes, spleen, thymus, tonsils and the arm's vessels
+  are the atlas's. The cut is a drawn place (the most forward point of the front of the left forearm, a third of the way
+  up from the wrist), drawn as a short line of dark dots. The redness is a colour on that skin region that spreads out
+  from the cut (a `colour` deform `about: 'point'`: its delay grows with the distance, so it reaches each distance
+  later); the swelling is a drawn `field` that pushes the skin out by 4 mm at most, following the same course. Every
+  cell is a dot drawn far larger than life. The lymph runs beside the basilic vein to the cubital node and on through
+  the axillary nodes to the left venous angle (as lymph.ts draws it); the blood route back to the arm is a drawn straight
+  link from the venous angle (standing for the heart and lungs), then the atlas's brachial and ulnar arteries; the small
+  vessels at the cut are a drawn hop. Cells are drawn travelling for hours along lines that blood crosses in seconds and
+  lymph in a minute or so.
+- **Numbers.** Inflammation: Motwani et al. 2016 (J Pathol Clin Res 2:154; killed E. coli injected into the forearm skin
+  of 24 healthy men, not a cut): red within 4 h, spreading until 24 h, faded by 72 h; blood flow up from 4 to 24 h;
+  neutrophils peak at 4 h, over 90 % gone by 48 h; monocytes and macrophages peak at 8 h and rise again from 24 h;
+  dendritic cells peak at 24 h and cells bound for the nodes (CCR7) appear from 24 to 48 h; lymphocytes the main cells at
+  48–72 h. Plasmablasts in the blood peak at day 6–7 (Fink 2012, Front Immunol 3:78; after rabies vaccine day 10 the first
+  time, day 7 after a booster). Antibody: a lag of about 10 days, IgM peaks at about day 14, IgG at about three weeks; the
+  second time a lag of a few days and mostly IgG (OpenStax Microbiology 18.4), tens to hundreds-fold more (OpenStax
+  Biology 2e 42.2). 2 % of thymocytes leave the thymus as T cells (OpenStax A&P 2e 21.3). When each cell divides and
+  leaves, the clone's size (16 T cells and 8 B cells drawn), the heights of the antibody curves (log scale; the second
+  IgG peak drawn 30 times the first) and the day of the second exposure (60) are drawn (`_DRAWN`). Janeway's
+  Immunobiology on the NCBI Bookshelf refused automated access and is not cited.
+- **01 A cut: the first three days** (72 h in 36 s: inflammation, bacteria, histamine, neutrophils from the ulnar
+  artery, monocytes becoming macrophages, a dendritic cell to the node; a graph of redness, neutrophils, macrophages and
+  lymphocytes at the cut), **02 In the node: two weeks** (14 days in 42 s: the node lights and swells, helper T cells are
+  activated and multiply, B cells become plasma cells in the medulla, effector T cells and antibody go out by efferent
+  lymph to the blood and back to the cut, memory cells stay; a graph of the clone, plasmablasts and IgM), **03 First and
+  second exposure** (100 days in 40 s: IgM and IgG on a log scale, antibody dots leaving the node as the level rises),
+  **04 Where immune cells come from** (a tour: bone marrow, thymus, lymph nodes, spleen, tonsils, recirculation; the
+  marrow is a drawn point, as it is inside the bones) and **05 The response, step by step** (nine phases of 3.6 s; the
+  quiz is asked on it). Phases lead down to the microscope (`deeper: 'µ:…'`): skin, vessels, blood, white cells, lymph
+  node, immune recognition, marrow, thymus, spleen.
+- **Engine.** Three small additions in `player.ts` (and `motionspec.ts`): a `colour` deform `about: 'point'` measures u
+  as the distance from its origin, so a delay that grows with u spreads the colour outwards; a colour may `fade` out
+  between two distances, worked out for each pixel (the forearm's skin has triangles several centimetres long, so a box
+  or a per-vertex edge comes out jagged); and on a see-through skin drawn as glass a laid colour now shows (glass
+  otherwise keeps little of the skin's own colour). Other motions are unchanged (none uses `about: 'point'` on a colour
+  or `fade`, and none colours a glass skin).
+- **Quiz.** "Immune response: a cut, the node, memory" (immune view).
+
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals, reproduction, hormones, urine, lymph and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
+(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals, reproduction, hormones, urine, lymph, the immune response and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
 
 ```ts
 export const heartbeat: BodyMotion = {

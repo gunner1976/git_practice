@@ -76,6 +76,8 @@ export interface DeformTrack {
   part: string;
   within?: [Vec3, Vec3];
   /** 'radial': swell and shrink about the axis (about the point `origin` alone if `about` is 'point').
+   *  'colour' with `about` 'point': u is the distance from `origin` over `length` instead of the way along the axis, so
+   *  a delay that grows with u makes a spot that spreads outwards (and a delay of a whole cycle keeps it from the rest).
    *  'shift': move along `dir` (with `grow`, by more the further along the axis: a shear).
    *  'bend': turn about the hinge through `origin` along `dir` (with `grow`, by more the further along the axis: a bend).
    *  'colour': lay `colors` over it (drawn for each pixel, so the band is sharp however coarse the mesh) */
@@ -91,6 +93,9 @@ export interface DeformTrack {
   amount?: number;
   /** 'colour': the colour over one cycle, as red, green, blue and how much of it (0: the part's own colour) */
   colors?: [number, number, number, number][];
+  /** 'colour': it fades out between these two distances along u (from `origin`; with `about` 'point', in any direction), in
+   *  the motion's units: a spot with a soft edge, worked out for each pixel however long the part's triangles are */
+  fade?: [number, number];
   glow?: number;
   /** how much later the far end follows than the near end, as a fraction of the cycle; or the lateness along the
    *  axis as samples (so a wave may dwell and jump: saltatory conduction) */
@@ -445,6 +450,7 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
       if (!vec(tr.origin)) bad.push(`${w}: no origin`);
       if (tr.mode === 'colour') { if (!tr.colors || tr.colors.length < 2 || !tr.colors.every((c) => c.length === 4 && c.every(num))) bad.push(`${w}: colours are needed, each red, green, blue and amount`); }
       else if (!tr.curve || tr.curve.length < 2 || !tr.curve.every(num)) bad.push(`${w}: a curve of two or more numbers is needed`);
+      if (tr.fade && !(tr.mode === 'colour' && tr.fade.length === 2 && tr.fade.every(num) && tr.fade[1] > tr.fade[0] && (tr.length ?? 0) > 0)) bad.push(`${w}: a fade is two rising distances, on a colour with a length`);
       if ((tr.mode === 'shift' || tr.mode === 'bend') && !vec(tr.dir)) bad.push(`${w}: ${tr.mode} needs dir`);
       if ((tr.delay !== undefined || tr.grow) && !(vec(tr.axis) && (tr.length ?? 0) > 0)) bad.push(`${w}: a delay or grow needs an axis and a length`);
       if (Array.isArray(tr.delay) && !tr.delay.every(num)) bad.push(`${w}: the delay has a value that is not a number`);
