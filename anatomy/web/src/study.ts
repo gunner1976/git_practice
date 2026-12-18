@@ -152,8 +152,8 @@ export const STUDY: StudySystem[] = [
   {
     key: 'skin', label: 'Skin', aamc: '3B',
     blurb: 'The largest organ. Know its layers (epidermis, dermis, hypodermis), and its part in temperature control, water balance and defence.',
-    layers: { integumentary: 1 }, topics: [],
-    gap: 'On the body the skin is a surface. Its layers, glands and receptors are under the microscope, below. Press play to see the body walk: the skin follows the recorded joint angles of the skeleton beneath it (see Muscular system for the muscles at work).',
+    layers: { integumentary: 1 }, topics: ['thermo'],
+    gap: 'On the body the skin is a surface. Its layers, glands and receptors are under the microscope, below. Press play to see the skin regulate temperature: too hot (sweating and flushing), too cold (pallor, goose bumps, shivering) and a fever (a raised set point, chills, the crisis). It is schematic: the levels on the graphs are published values, the curves between them are drawn, the whole skin is tinted as one, and the nerve signals and sweat are drawn as dots far slower than life. Walking is under Muscular system.',
   },
 ];
 
@@ -392,6 +392,21 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Pons', refs: ['Pons'], fact: 'Holds the micturition centre (Barrington\'s nucleus), which switches the bladder from storing to emptying through a spinobulbospinal reflex.', inside: true },
     ],
     motion: { key: 'body:urinary:phases', loop: true, phases: [] },
+  },
+  {
+    // temperature regulation, asked on the fever (bodymotion/thermo.ts): its phases follow one from another
+    key: 'thermo', label: 'Temperature: hot, cold and fever', view: FRONT, ghost: ['integumentary'],
+    scene: ['Hypothalamus', 'Thyroid gland', 'Sympathetic trunk', 'Lateral spinothalamic tract', 'Femoral nerve', 'Rectus femoris muscle', 'Vastus lateralis muscle'],
+    items: [
+      { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'The thermostat: its preoptic area compares the core temperature with a set point near 37 °C and drives sweating, the skin\'s vessels and shivering. Pyrogens act here, through prostaglandin E2, to raise the set point in a fever.', inside: true },
+      { label: 'Lateral spinothalamic tract', refs: ['Lateral spinothalamic tract'], fact: 'Carries pain and temperature from the skin up the cord, on the side opposite the skin it came from (its fibres cross near where they enter).', inside: true },
+      { label: 'Sympathetic trunk', refs: ['Sympathetic trunk'], fact: 'Its chain of ganglia sends fibres to the skin: cholinergic ones to the sweat glands (acetylcholine on M3 receptors) and for active vasodilation, noradrenergic ones that constrict the arterioles and raise the hairs.', inside: true },
+      { label: 'Thigh muscles (quadriceps)', refs: ['Rectus femoris muscle', 'Vastus lateralis muscle'], fact: 'Large skeletal muscles that shiver in the cold, or in the chills of a rising fever: involuntary rhythmic contractions that use more energy and so make more heat.', inside: true },
+      { label: 'Thyroid gland', refs: ['Thyroid gland'], fact: 'In a lasting cold, TRH and TSH make it release T3 and T4, which raise the basal metabolic rate and heat production in every cell (the calorigenic effect): slow, over weeks.', inside: true },
+      { label: 'Fingers and toes (skin)', refs: ['Regions of digits of hand.g', 'Regions of digits of foot.g'], fact: 'In the cold their arterioles constrict most, so they pale first (and freeze first); in the heat their blood flow rises and they give off heat.' },
+      { label: 'Skin between the shoulder blades', refs: ['Interscapular region'], fact: 'Under it a newborn keeps brown fat, whose UCP1 lets the mitochondria burn fuel without making ATP: non-shivering heat. It regresses with age; an adult keeps little.', view: [0, 0.1, -1] },
+    ],
+    motion: { key: 'body:thermo:fever', loop: true, phases: [] },
   },
   {
     // lymph from the tissues back to the blood, asked on the phase-by-phase state (bodymotion/lymph.ts)
