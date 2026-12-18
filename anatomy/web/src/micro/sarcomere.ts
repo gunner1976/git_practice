@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { rod, blob, merge, V, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { rod, blob, merge, V, stick, through, type MicroPart, type MicroScene, type Motion, type Vec3, type Key, type Track } from './kit.ts';
 
 /**
  * One sarcomere: the filaments. In nanometres, then enlarged by one factor. "measured": checked against the source
@@ -99,8 +99,69 @@ function sarcomere() {
   return { parts, facts };
 }
 
+/**
+ * The sliding of the filaments, as motion: a diagram. The lengths of the filaments are this scene's own and do not
+ * change; how far the sarcomere shortens here is a choice, and so is the shape of the curve.
+ */
+const S = {
+  /** the time for a twitch to reach its peak, seconds. measured: mean contraction time 100.0 +/- 10.8 ms in the human lateral gastrocnemius and 156.5 +/- 14.7 ms in the soleus, by stimulating the muscle belly (Vandervoort and McComas 1983, Eur J Appl Physiol 51:435; https://pubmed.ncbi.nlm.nih.gov/6685041/). Abstract read */
+  TO_PEAK_S: 0.1,
+  /** how far one stroke of a myosin head moves a thin filament. measured: steps averaging 11 nm at low load, and 3-4 pN of force, for single molecules of rabbit skeletal muscle myosin in a laser trap (Finer, Simmons and Spudich 1994, Nature 368:113; https://pubmed.ncbi.nlm.nih.gov/8139653/). Abstract read */
+  STROKE: 11,
+  /** how far each half of the sarcomere is drawn to shorten, nm: a choice (the thin filaments of this scene would meet in the middle at 100) */
+  SHORTEN_DRAWN: 90,
+};
+function sliding(): Motion {
+  const half = F.SL / 2, TL = F.THICK[0], NL = F.THIN[0], D = S.SHORTEN_DRAWN, big = 500, hz = half - NL, band = half - TL / 2;
+  const sl = (d: number) => (F.SL - 2 * d) / 1000, um = (v: number) => v.toFixed(2);
+  const hot: Vec3 = [1, 0.95, 0.35], red: Vec3 = [1, 0.35, 0.2];
+  /** when the filaments slide: in from 0.27 to 0.62, held, out again from 0.76 */
+  const T0 = 0.27, T1 = 0.62, T2 = 0.76;
+  const course = through([[0, 0], [T0, 0], [T1, 1], [T2, 1], [1, 0]]);
+  const tracks: Track[] = [];
+  for (const sgn of [-1, 1]) {
+    const box: [Vec3, Vec3] = [[sgn < 0 ? -half - 60 : 20, -big, -big], [sgn < 0 ? -20 : half + 60, big, big]];
+    const move: Key[] = [{ at: T0, pos: [0, 0, 0] }, { at: T1, pos: [-sgn * D, 0, 0] }, { at: T2, pos: [-sgn * D, 0, 0] }, { at: 1, pos: [0, 0, 0] }];
+    const squeeze: Key[] = [{ at: T0, scale: [1, 1, 1] }, { at: T1, scale: [(band - D) / band, 1, 1] }, { at: T2, scale: [(band - D) / band, 1, 1] }, { at: 1, scale: [1, 1, 1] }];
+    tracks.push({ kind: 'keys', part: 'Thin filament (actin)', within: box, keys: move }, { kind: 'keys', part: 'Z disc', within: box, keys: move });
+    // troponin rides the thin filament, and is lit while calcium is on it
+    tracks.push({ kind: 'keys', part: 'Troponin and tropomyosin', within: box, glow: 0.7, keys: [{ at: 0.1, color: hot, tint: 0 }, { at: 0.17, color: hot, tint: 0.8 }, { at: T0, pos: [0, 0, 0] }, { at: T1, pos: [-sgn * D, 0, 0] }, { at: 0.74, color: hot, tint: 0.8 }, { at: T2, pos: [-sgn * D, 0, 0] }, { at: 0.84, color: hot, tint: 0 }, { at: 1, pos: [0, 0, 0] }] });
+    // titin and the bracket of the I band are squeezed toward the end of the thick filament
+    tracks.push({ kind: 'keys', part: 'Titin', within: box, pivot: [sgn * TL / 2, 0, 0], keys: squeeze }, { kind: 'keys', part: 'I band (half)', within: box, pivot: [sgn * TL / 2, 0, 0], keys: squeeze });
+  }
+  tracks.push({ kind: 'keys', part: 'H zone', pivot: [0, 0, 0], keys: [{ at: T0, scale: [1, 1, 1] }, { at: T1, scale: [(hz - D) / hz, 1, 1] }, { at: T2, scale: [(hz - D) / hz, 1, 1] }, { at: 1, scale: [1, 1, 1] }] });
+  tracks.push({ kind: 'keys', part: 'Myosin heads (cross-bridges)', glow: 0.5, keys: [{ at: 0.22, color: red, tint: 0 }, { at: 0.3, color: red, tint: 0.7 }, { at: 0.74, color: red, tint: 0.7 }, { at: 0.84, color: red, tint: 0 }] });
+  tracks.push({ kind: 'trace', title: 'Lengths in the sarcomere', x: { label: 'Time (not to scale)', unit: '', min: 0, max: 1 }, y: { label: 'length', unit: 'µm', min: 0, max: 2.6 }, drawn: true,
+    series: [{ name: 'Sarcomere', color: '#e0a458', values: course.map((c) => sl(D * c)) }, { name: 'A band', color: '#e06a5a', values: course.map(() => TL / 1000) },
+      { name: 'I band (both halves)', color: '#e8cf6a', values: course.map((c) => sl(D * c) - TL / 1000) }, { name: 'H zone', color: '#7f8fe8', values: course.map((c) => sl(D * c) - (2 * NL) / 1000) }] });
+  const whole: [Vec3, Vec3] = [[-half - 40, -130, -120], [half + 40, 270, 120]];
+  /** one half, from the M line to the Z disc, seen from the side: the sliding is small beside the whole sarcomere */
+  const side: [Vec3, Vec3] = [[-120, -130, -120], [half + 60, 270, 120]], flat: Vec3 = [0.1, 0.22, 1];
+  return {
+    kind: 'schematic', seconds: S.TO_PEAK_S, shown: 20, loop: true, span: 'The rise of one twitch', uneven: true,
+    units: { per: F.U, origin: [0, 1.2, 0] },
+    note: `A diagram of the sliding filament model on this scene's drawn sarcomere. The filaments keep their lengths (thick ${TL / 1000} µm, thin ${NL / 1000} µm) and only overlap more: that is the model, and it is what is known. How far the sarcomere shortens here (from ${um(sl(0))} to ${um(sl(D))} µm), the shape of the curve and the timing are drawn, not measured. The heads are lit while they are cycling; single strokes are far too small and too many to show here (they are in the scene Muscle filaments).`,
+    scale: `A twitch of a human calf muscle reaches its peak in about ${Math.round(S.TO_PEAK_S * 1000)} ms (lateral gastrocnemius; about 157 ms in the slower soleus), and then relaxes. The steps before and after the shortening are stretched out here so that they can be read. One stroke of one head moves a thin filament about ${S.STROKE} nm, so the ${D} nm drawn for each half takes several strokes of every head.`,
+    phases: [
+      { at: 0, name: 'At rest', frame: whole,
+        text: 'No calcium in the cytoplasm: tropomyosin lies over the myosin-binding sites of actin, and the heads cannot attach. The thin filaments reach in from the Z discs and overlap the thick filaments only partly, leaving the H zone in the middle with thick filaments alone.' },
+      { at: 0.1, name: 'Calcium binds troponin', frame: whole,
+        text: 'An action potential runs down the T tubules and the sarcoplasmic reticulum releases Ca²⁺. Calcium binds troponin C; troponin shifts tropomyosin off the binding sites along the thin filament.' },
+      { at: 0.22, name: 'Cross-bridges pull the thin filaments inward', frame: side, from: flat,
+        text: 'Myosin heads bind actin, swing, let go and bind again further along, each stroke spending one ATP. The heads on the two halves of a thick filament point opposite ways, so both sets of thin filaments are pulled toward the M line, and the Z discs with them.' },
+      { at: 0.42, name: 'The bands: I and H narrow, A stays', frame: side, from: flat,
+        text: 'No filament changes length. The sarcomere shortens because the overlap grows: the I band (thin filaments alone) and the H zone (thick filaments alone) both narrow, while the A band, the length of the thick filaments, stays the same. Titin, the spring from the Z disc to the thick filament, is squeezed.' },
+      { at: 0.62, name: 'Shortened', frame: side, from: flat,
+        text: 'The cross-bridges keep cycling for as long as calcium and ATP are present, holding the tension. Without ATP the heads cannot let go of actin: that is rigor mortis.' },
+      { at: 0.76, name: 'Relaxation', frame: side, from: flat,
+        text: 'The calcium pump of the sarcoplasmic reticulum (SERCA) takes the Ca²⁺ back, using ATP. Troponin lets tropomyosin cover the binding sites again, the heads stay off, and the sarcomere is drawn back out by the load, by the opposing muscle and by the recoil of titin. Muscles only pull; they never push.' },
+    ],
+    tracks,
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'sarcomere', title: 'Sarcomere', view: [0.5, 0.35, 1], study: ['muscular'], build: sarcomere,
+  key: 'sarcomere', title: 'Sarcomere', view: [0.5, 0.35, 1], study: ['muscular'], build: sarcomere, motion: sliding(),
   names: ["Thick filament (myosin)", "Myosin heads (cross-bridges)", "Thin filament (actin)", "Troponin and tropomyosin", "Z disc", "M line", "Titin", "A band", "H zone", "I band (half)"],
   of: () => false,
   blurb: 'One sarcomere, down to its filaments: thick filaments with their heads, thin filaments with the calcium switch, between two Z discs.',

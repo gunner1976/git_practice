@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, box, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, box, type MicroPart, type MicroScene, type Motion, type Vec3, type Key } from './kit.ts';
 
 /**
  * The inner membrane of a mitochondrion: the electron transport chain and ATP synthase, from real structures (human, except complex IV: cattle chains fitted into the human supercomplex) in
@@ -91,8 +91,73 @@ function atp(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * Oxidative phosphorylation, as motion: a diagram of the order of events, drawn on the real structures. In life all of
+ * it goes on at once; here two electrons are followed down the chain, and then the synthase is turned once.
+ */
+const O = {
+  /** turns of the rotor in a second. measured: about 130 revolutions a second at saturating ATP, for the F1 head of a heat-loving bacterium (Bacillus PS3) alone, running backwards (splitting ATP), by high-speed imaging of single molecules; each 120 degree step is a 90 degree and a 30 degree substep (Yasuda, Noji, Yoshida, Kinosita and Itoh 2001, Nature 410:898; https://pubmed.ncbi.nlm.nih.gov/11309608/). Abstract read. Not the human enzyme and not in a membrane */
+  TURNS_PER_S: 130,
+  /** protons pumped out for two electrons from NADH, at complexes I, III and IV. reference: 4, 4 and 2, the figures of the textbooks (Berg, Tymoczko and Stryer, Biochemistry, ch. 18; https://www.ncbi.nlm.nih.gov/books/NBK22505/). Not re-opened for this motion */
+  PUMPED: [4, 4, 2] as [number, number, number],
+  /** ATP made in one turn: one at each of the three catalytic sites of the head. reference: the binding-change mechanism (same chapter) */
+  ATP_PER_TURN: 3,
+  /** which way the ring is turned here: clockwise seen from the intermembrane space, the direction of synthesis (the reverse of the counter-clockwise turn seen from the membrane side when F1 splits ATP: Noji, Yasuda, Yoshida and Kinosita 1997, Nature 386:299). From memory of that paper, not re-opened */
+  SENSE: -1,
+  /** the ring of the rotor: its axis (x, z) and the box round it (nm). The axis is that of the head, which stands on it (our measurement of this scene's surfaces); the box is a choice, and takes a little of the stator at its corners */
+  RING_DRAWN: [27.3, 0, 3.15] as [number, number, number],
+  /** how many times too large the moving balls are drawn: an electron has no size to draw, and a proton is a hundred thousand times smaller than a ball of 0.55 nm */
+  BALL_DRAWN: 0.55,
+};
+function oxphos(): Motion {
+  const [x0, x1] = T.STRIP_DRAWN, cx = (x0 + x1) / 2, cy = -4.4, [rx, rz, rr] = O.RING_DRAWN;
+  const hot: Vec3 = [1, 0.9, 0.25], e: Vec3 = [1, 0.95, 0.3], h: Vec3 = [1, 0.45, 0.35];
+  /** a part lit while the electrons are in it */
+  const lit = (part: string, from: number, to: number) => ({ kind: 'keys' as const, part, glow: 0.7, keys: [{ at: Math.max(0, from - 0.03), color: hot, tint: 0 }, { at: from + 0.02, color: hot, tint: 0.6 }, { at: to - 0.02, color: hot, tint: 0.6 }, { at: Math.min(1, to + 0.03), color: hot, tint: 0 }] as Key[] });
+  /** protons through a complex, from the matrix (below) to the intermembrane space (above), drawn in front of it */
+  const up = (n: number, x: number, z: number, wide: number): Vec3[][] => Array.from({ length: n }, (_, k) => { const dx = (k - (n - 1) / 2) * wide; return [[x + dx, -7.5, z + 1.5], [x + dx, -1, z], [x + dx, 2.5, z], [x + dx * 1.6, 8 + (k % 2) * 1.5, z + 1]] as Vec3[]; });
+  const turn = (O.SENSE * 2 * Math.PI) / 3, ms = (1000 / O.TURNS_PER_S).toFixed(1);
+  const chain: [Vec3, Vec3] = [[-27, -17, -9], [19, 11, 13]], synthase: [Vec3, Vec3] = [[18, -20, -7], [36, 10, 10]];
+  return {
+    kind: 'schematic', seconds: 1 / O.TURNS_PER_S, shown: 28, loop: true, span: 'One turn of ATP synthase', uneven: true,
+    units: { per: T.U, origin: [-cx * T.U, -cy * T.U + 1.2, 0] },
+    note: `A diagram of the order of events, drawn on the real structures. The shapes are real (PDB 5XTH, 8GS8, 8H9S, 3ZCF) and the movement is drawn. The balls are electrons and protons, which have no size that could be drawn at this scale (they are ${O.BALL_DRAWN} nm balls here), and they run in front of the proteins, not through them, so that they can be seen. Only the ring of the rotor is turned: the stalk that turns with it inside the head is part of the head's surface and stays still, and the box that picks out the ring takes a little of the stator with it. Cytochrome c is moved from complex III to complex IV by hand.`,
+    scale: `Only the turn of the rotor has a measured time here: about ${ms} ms, from ${O.TURNS_PER_S} turns a second measured on the head of a bacterial enzyme running backwards (Yasuda and others 2001), not on the human enzyme in its membrane. The steps of the electrons are shown one after another at equal length; in life they overlap and each takes far less than a millisecond.`,
+    phases: [
+      { at: 0, name: 'NADH gives two electrons to complex I', frame: chain,
+        text: 'NADH from the citric acid cycle is oxidized at the arm of complex I that reaches into the matrix. Its two electrons pass along a chain of iron–sulphur clusters to ubiquinone in the membrane, and the energy released pumps four protons out of the matrix. FADH₂ enters at complex II instead, which pumps none: that is why it yields less ATP.' },
+      { at: 0.15, name: 'Ubiquinone carries them to complex III', frame: chain,
+        text: 'Ubiquinone (coenzyme Q) is a small lipid-soluble carrier that moves within the membrane. Reduced to ubiquinol, it carries two electrons and two protons from complexes I and II to complex III, which pumps four more protons by the Q cycle.' },
+      { at: 0.3, name: 'Cytochrome c carries them to complex IV', frame: chain,
+        text: 'Complex III passes the electrons, one at a time, to cytochrome c: a small water-soluble protein on the outer face of the inner membrane, with a haem iron that switches between Fe³⁺ and Fe²⁺. It carries each electron to complex IV.' },
+      { at: 0.45, name: 'Complex IV gives them to oxygen', frame: chain,
+        text: 'Complex IV (cytochrome c oxidase) hands the electrons to O₂, the final acceptor, making water: four electrons and four protons for each O₂. It pumps two protons for each pair of electrons. Cyanide and carbon monoxide block this step. Ten protons in all have left the matrix for one NADH.' },
+      { at: 0.6, name: 'Protons return through ATP synthase', frame: synthase,
+        text: `The pumped protons make the intermembrane space more acid and more positive than the matrix: the proton-motive force. Their only way back is through ATP synthase. Each proton binds one subunit of the ring in the membrane and rides it round; the ring of ${T.RING} turns once for ${T.RING} protons. This coupling of a gradient to synthesis is chemiosmosis.` },
+      { at: 0.8, name: 'The turning stalk makes ATP', frame: synthase,
+        text: `The ring turns a stalk inside the head, which does not turn. Each third of a turn changes the shape of one of the head's three catalytic sites, which binds ADP and phosphate, joins them, and releases ATP: ${O.ATP_PER_TURN} ATP a turn (the binding-change mechanism). With the proton spent on bringing in phosphate, this comes to about 2.5 ATP for each NADH and 1.5 for each FADH₂. Uncouplers such as dinitrophenol let protons leak back, and the energy is lost as heat.` },
+    ],
+    tracks: [
+      lit('Complex I', 0.02, 0.17), lit('Ubiquinone (coenzyme Q)', 0.15, 0.31), lit('Complex II', 0.17, 0.26), lit('Complex III', 0.27, 0.36), lit('Complex IV', 0.45, 0.6),
+      { kind: 'flow', name: 'Electrons', count: 2, radius: O.BALL_DRAWN, colors: [e], emit: [0.02, 0.05], life: 0.12, spread: 0.3, paths: [[[-9.3, -15.5, 5.8], [-9.2, -11, 5.9], [-8.6, -5, 5.9], [-8, -0.6, 6.2]]] },
+      { kind: 'flow', name: 'Electrons', count: 2, radius: O.BALL_DRAWN, colors: [e], emit: [0.15, 0.18], life: 0.13, spread: 0.3, paths: [[[-8, -0.6, 6.2], [-6, -0.6, 10], [-2.5, -0.6, 12.6], [1, -0.4, 12.2]]] },
+      { kind: 'flow', name: 'Electrons', count: 2, radius: O.BALL_DRAWN, colors: [[0.75, 0.9, 0.3]], emit: [0.18, 0.2], life: 0.1, spread: 0.3, paths: [[[-21.5, -8.5, 4.2], [-21.5, -2, 4.4], [-19, -0.6, 6], [-15, -0.6, 8.5]]] },
+      { kind: 'flow', name: 'Electrons', count: 2, radius: O.BALL_DRAWN, colors: [e], emit: [0.3, 0.33], life: 0.06, spread: 0.2, paths: [[[1, -0.4, 12.2], [2.5, 4, 11.5], [4, 7.6, 7.4]]] },
+      { kind: 'keys', part: 'Cytochrome c', glow: 0.6, keys: [{ at: 0, pos: [0, 0, 0] }, { at: 0.26, pos: [0, 0, 0] }, { at: 0.32, pos: [-2.4, -0.2, 1.2], color: hot, tint: 0 }, { at: 0.36, pos: [-2.4, -0.2, 1.2], color: hot, tint: 0.6 }, { at: 0.44, pos: [3, -1.1, -0.6], color: hot, tint: 0.6 }, { at: 0.48, pos: [3, -1.1, -0.6], color: hot, tint: 0 }, { at: 0.58, pos: [0, 0, 0] }] },
+      { kind: 'flow', name: 'Electrons', count: 2, radius: O.BALL_DRAWN, colors: [e, [0.5, 0.8, 1]], emit: [0.46, 0.49], life: 0.1, spread: 0.2, paths: [[[10, 6, 6.2], [11.5, 2, 6.9], [12, -1, 6.9], [12.5, -8, 6.5], [13, -12, 7]]] },
+      { kind: 'flow', name: 'Protons (H⁺)', count: O.PUMPED[0], radius: O.BALL_DRAWN, colors: [h], emit: [0.05, 0.14], life: 0.1, paths: up(O.PUMPED[0], 2, 5.6, 2.6) },
+      { kind: 'flow', name: 'Protons (H⁺)', count: O.PUMPED[1], radius: O.BALL_DRAWN, colors: [h], emit: [0.24, 0.33], life: 0.1, paths: up(O.PUMPED[1], 1.7, 12.2, 1.6) },
+      { kind: 'flow', name: 'Protons (H⁺)', count: O.PUMPED[2], radius: O.BALL_DRAWN, colors: [h], emit: [0.48, 0.54], life: 0.1, paths: up(O.PUMPED[2], 14.5, 6.8, 1.6) },
+      // the ring: three thirds of a turn (a turn keyed as one step would be no turn at all)
+      { kind: 'keys', part: 'ATP synthase: rotor in the membrane', within: [[rx - rr, -8, rz - rr], [rx + rr, 7, rz + rr - 0.35]], pivot: [rx, 0, rz], keys: [{ at: 0.6, rot: [0, 0, 0] }, { at: 0.73, rot: [0, turn, 0], ease: 'linear' }, { at: 0.86, rot: [0, 2 * turn, 0], ease: 'linear' }, { at: 0.99, rot: [0, 3 * turn, 0], ease: 'linear' }] },
+      { kind: 'flow', name: 'Protons (H⁺)', count: T.RING, radius: O.BALL_DRAWN, colors: [h], emit: [0.6, 0.93], life: 0.06, paths: [[[21, 10, 6.5], [23, 4.5, 4.6], [24, 1.2, 3.9], [24, -1.4, 3.9], [22.5, -5, 5], [20.5, -9, 7]]] },
+      { kind: 'flow', name: 'ATP', count: O.ATP_PER_TURN, radius: 0.7, colors: [[0.3, 1, 0.45]], emit: [0.7, 0.96], life: 0.07, paths: [[[28, -13, 6.6], [31, -15, 8.5], [35, -18, 10]]] },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'atp', title: 'Making ATP: the electron transport chain', view: [0.15, 0.12, 1], build: atp,
+  key: 'atp', title: 'Making ATP: the electron transport chain', view: [0.15, 0.12, 1], build: atp, motion: oxphos(),
   names: ["Inner mitochondrial membrane", "Complex I", "Complex II", "Ubiquinone (coenzyme Q)", "Complex III", "Cytochrome c", "Complex IV", "ATP synthase: rotor in the membrane", "ATP synthase: head in the matrix", "Protons"],
   of: () => false,
   blurb: 'A strip of the inner mitochondrial membrane with the real machines in it, from atomic structures of the human ones (complex IV from cattle): the four complexes that pass electrons to oxygen, three of them pumping protons, and the ATP synthase that the protons turn.',

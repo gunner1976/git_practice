@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, coil as coilIn, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, coil as coilIn, type MicroPart, type MicroScene, type Motion, type Vec3, type Key } from './kit.ts';
 
 /**
  * A cell and its organelles. In micrometres, then enlarged by one factor. "reference": the usual value of cell
@@ -123,8 +123,63 @@ function cell() {
   return { parts, facts };
 }
 
+/**
+ * The secretory pathway, as motion: a diagram of the route of a protein that the cell exports, drawn on this scene's
+ * organelles. The route and its order are the textbook's; the times are measured ones, given below.
+ */
+const J = {
+  /** the share of a cargo protein that leaves the ER for the Golgi, and the Golgi for the plasma membrane, in each minute. measured: rate constants of 2.8% a minute and 3.0% a minute for a viral membrane protein tagged with GFP (VSVG-GFP), followed in single living COS cells; the carriers from the Golgi lived 3.8 minutes on average and moved along microtubules (Hirschberg, Miller, Ellenberg, Presley, Siggia, Phair and Lippincott-Schwartz 1998, J Cell Biol 143:1485; https://pmc.ncbi.nlm.nih.gov/articles/PMC2132993/). Abstract read. Animal: monkey kidney cells in culture */
+  RATE: [0.028, 0.03] as [number, number], CARRIER_MIN: 3.8,
+  /** the mean time a molecule waits in each compartment, minutes: our arithmetic, one over the rate constant */
+  get WAIT() { return this.RATE.map((r) => 1 / r) as [number, number]; },
+  /** the speed of kinesin-1 on a microtubule, micrometres a second. measured: 0.814 for single molecules in the laboratory (BioNumbers 105241, after Schnitzer, Visscher and Block 2000, Nat Cell Biol 2:718; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105241). Seen in a search-result snippet, page not opened */
+  KINESIN: 0.8,
+  /** the moving vesicles are drawn as balls of this radius, micrometres; a transport vesicle is about 0.05 to 0.1 across, so they are several times too large */
+  BALL_DRAWN: 0.3,
+};
+function secretion(): Motion {
+  const N: Vec3 = [-1.2, 0.4, -0.5], G: Vec3 = [2.9, 2.4, -1.6], d: Vec3 = [0.741, 0.593, 0.247];
+  const along = (s: number, lift = 0): Vec3 => [G[0] + d[0] * s, G[1] + d[1] * s + lift, G[2] + d[2] * s];
+  /** the rough ER where it comes round the side of the nucleus toward the Golgi; where the line from the Golgi meets the membrane (our arithmetic from this scene's sizes) */
+  const er: Vec3 = [2.6, 0.5, -1.7], out = 6.5;
+  const hot: Vec3 = [1, 0.9, 0.3], glow = (part: string, a: number, b: number): { kind: 'keys'; part: string; glow: number; keys: Key[] } => ({ kind: 'keys', part, glow: 0.6, keys: [{ at: Math.max(0, a - 0.04), color: hot, tint: 0 }, { at: a + 0.02, color: hot, tint: 0.45 }, { at: b - 0.02, color: hot, tint: 0.45 }, { at: Math.min(1, b + 0.04), color: hot, tint: 0 }] });
+  const near: [Vec3, Vec3] = [[0.8, -0.6, -3.5], [9, 7.6, 1.5]];
+  /** the way to the membrane lies behind the wall that is left standing: it is seen through the opening from the other side */
+  const way: [Vec3, Vec3] = [[1.5, 1, -3], [9.6, 8.6, 2]], through: Vec3 = [-1, 0.3, 1];
+  const [w1, w2] = J.WAIT, total = Math.round(w1 + w2);
+  return {
+    kind: 'schematic', seconds: (w1 + w2) * 60, shown: 24, loop: true, span: 'From the rough ER to the outside of the cell', uneven: true,
+    units: { per: E.U, origin: [0, 1.2, 0] },
+    note: `A diagram of the secretory pathway, drawn on this scene's organelles: the order of the stations is the textbook's, and the paths between them are drawn, not tracked. The vesicles are balls about ${Math.round(J.BALL_DRAWN / 0.04)} times too large. The times are from one protein followed in living monkey kidney cells (Hirschberg and others 1998).`,
+    scale: `The steps are shown at equal length, which they are not. A cargo protein waits about ${Math.round(w1)} minutes on average in the ER and about ${Math.round(w2)} in the Golgi (${(J.RATE[0] * 100).toFixed(1)}% and ${(J.RATE[1] * 100).toFixed(1)}% leave each minute), about ${total} minutes in all; the journey from the Golgi to the membrane takes only a few minutes (carriers lived ${J.CARRIER_MIN} minutes), and a motor on a microtubule covers the ${out} µm drawn here in under ten seconds at ${J.KINESIN} µm a second.`,
+    phases: [
+      { at: 0, name: 'mRNA leaves the nucleus', look: ['Nucleus (nuclear envelope)', 'Rough endoplasmic reticulum'],
+        text: 'A gene is transcribed in the nucleus and its mRNA, once processed, leaves through a nuclear pore. In the cytoplasm a ribosome begins to translate it.' },
+      { at: 0.16, name: 'The protein is made into the rough ER', frame: near,
+        text: 'A protein that is to be secreted, or to sit in a membrane or a lysosome, starts with a signal sequence. This brings the ribosome to the rough ER, and the growing chain is threaded into its lumen. There it folds, forms disulphide bonds and receives its first sugars.' },
+      { at: 0.34, name: 'Vesicles carry it to the Golgi', frame: near,
+        text: 'Correctly folded protein is packed into vesicles that bud from the ER and fuse with the near (cis) face of the Golgi apparatus. Misfolded protein is kept back and destroyed.' },
+      { at: 0.52, name: 'Through the Golgi: modified and sorted', frame: near,
+        text: 'Passing from the cis face to the trans face, the protein has its sugars trimmed and rebuilt, and is sorted by its tags: mannose 6-phosphate sends an enzyme to the lysosomes; others go to the plasma membrane or into secretory vesicles.' },
+      { at: 0.68, name: 'Carried along microtubules', frame: way, from: through,
+        text: 'Vesicles leave the trans face and are carried toward the edge of the cell by kinesin, a motor protein that walks along microtubules toward their plus ends, using ATP. Dynein carries cargo the other way, toward the centrosome.' },
+      { at: 0.86, name: 'Exocytosis', frame: way, from: through,
+        text: 'The vesicle fuses with the plasma membrane. Its contents are released outside the cell, and its own membrane, with any proteins set in it, becomes part of the plasma membrane. Some cells secrete all the time; others store vesicles and release them on a signal, such as calcium.' },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'mRNA', count: 3, radius: 0.22, colors: [[0.5, 0.75, 1]], emit: [0.02, 0.08], life: 0.1, spread: 0.12, paths: [[[N[0] + 0.5, N[1] - 0.3, N[2] + 0.4], [N[0] + 2.2, N[1], N[2]], [N[0] + 3.3, N[1], N[2] - 0.6], er]] },
+      glow('Ribosomes', 0.12, 0.34), glow('Rough endoplasmic reticulum', 0.16, 0.36),
+      { kind: 'flow', name: 'Transport vesicles', count: 5, radius: J.BALL_DRAWN, colors: [[1, 0.8, 0.25]], emit: [0.35, 0.44], life: 0.09, spread: 0.2, paths: [[er, [2.9, 1.3, -1.9], along(-0.45)]] },
+      glow('Golgi apparatus', 0.5, 0.7),
+      glow('Microtubules', 0.68, 0.86),
+      { kind: 'flow', name: 'Transport vesicles', count: 5, radius: J.BALL_DRAWN, colors: [[1, 0.8, 0.25]], emit: [0.68, 0.78], life: 0.11, spread: 0.15, hold: 0.9, paths: [[along(0.5), along(3.5, 0.2), along(out - 0.3)]] },
+      { kind: 'flow', name: 'Secreted protein', count: 30, radius: 0.13, colors: [[0.45, 1, 0.6]], emit: [0.88, 0.94], life: 0.06, spread: 0.5, paths: [[along(out - 0.2), along(out + 1), along(out + 2.4, 0.3)]] },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'cell', title: 'Cell', view: [0.3, 0.25, 1], build: cell,
+  key: 'cell', title: 'Cell', view: [0.3, 0.25, 1], build: cell, motion: secretion(),
   names: ["Plasma membrane", "Nucleus (nuclear envelope)", "Nuclear pores", "Nucleolus", "Chromatin", "Rough endoplasmic reticulum", "Ribosomes", "Smooth endoplasmic reticulum", "Golgi apparatus", "Mitochondria", "Lysosomes", "Peroxisomes", "Centrosome (centrioles)", "Microtubules", "Actin filaments"],
   of: () => false,
   blurb: 'An animal cell with a quarter cut away: nucleus, endoplasmic reticulum, Golgi, mitochondria and the rest, each at its true size.',

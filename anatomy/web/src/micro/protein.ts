@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, merge, V, tube, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, merge, V, tube, through, type MicroPart, type MicroScene, type Motion, type Vec3, type Track } from './kit.ts';
 
 /**
  * The four levels of protein structure, from real proteins. Everything but the string of beads at the top is made from
@@ -88,8 +88,68 @@ function protein(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * Haemoglobin taking up and giving up oxygen, as motion: a diagram of cooperative binding on the real molecule, with
+ * the oxygen dissociation curve computed from the Hill equation. The molecule shown is the deoxy form throughout.
+ */
+const H = {
+  /** the oxygen dissociation curve of normal adult blood as a Hill equation: the pressure at half saturation (mmHg) and the Hill coefficient. measured: n = 2.7 fits normal human blood between 20 and 98% saturation, with P50 about 26.8 mmHg; other sources give 26 to 28 mmHg and 2.6 to 3.0 (a review quoting the classic fit, usually credited to Severinghaus 1979, J Appl Physiol 46:599). Seen in a search-result snippet, page not opened */
+  P50: 26.8, N: 2.7,
+  /** how long a red cell spends in a capillary of the lung at rest, and how soon its haemoglobin is in balance with the air, seconds. measured: about 0.75 s (BioNumbers 101731, after Nunn 1993, Applied Respiratory Physiology; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101731) and within 0.25 s (Pulmonary Physiology for Pre-Clinical Students, Virginia Tech, ch. 8; https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=41). Both seen in search-result snippets, pages not opened */
+  TRANSIT_S: 0.75, LOAD_S: 0.25,
+  /** the pressure of oxygen in the air sacs and in resting tissue, mmHg. reference: 100 and 40, the round figures of physiology texts */
+  PO2: [100, 40] as [number, number],
+  /** how far one pair of chains (alpha-1 beta-1) turns against the other when oxygen binds, degrees. reference: about 15 (Berg, Tymoczko and Stryer, Biochemistry, ch. 7, after Perutz; https://www.ncbi.nlm.nih.gov/books/NBK22596/). From memory of the text, not re-opened for this motion */
+  TURN: 15,
+  /** an oxygen molecule is drawn as one ball of this radius, nm; the molecule is about 0.3 long, so it is about three times too large */
+  BALL_DRAWN: 0.45,
+};
+function oxygen(): Motion {
+  const { U } = Q, sat = (p: number) => 100 * p ** H.N / (p ** H.N + H.P50 ** H.N), at = (s: number) => H.P50 * (s / (1 - s)) ** (1 / H.N);
+  // the pressure of oxygen over the cycle: up in steps as the four sites fill, down again in the tissues (the points are chosen; the curve between pressure and saturation is the Hill equation)
+  const on = [0.2, 0.44, 0.5, 0.56], off = [0.72, 0.77, 0.82, 0.87];
+  const po2 = through([[0, 2], [0.14, 2], [0.26, at(0.25)], [0.4, at(0.25) + 2], [0.62, H.PO2[0]], [0.68, H.PO2[0]], [0.92, 2], [1, 2]]);
+  const rest = Math.round(sat(H.PO2[1])), full = Math.round(sat(H.PO2[0]));
+  return {
+    kind: 'schematic', seconds: H.LOAD_S, shown: 22, loop: true, span: 'Loading with oxygen in a capillary of the lung', uneven: true,
+    note: `A diagram of cooperative binding, drawn on the real molecule. The shape is real (human deoxyhaemoglobin, PDB 2HHB) and the movement is drawn: the molecule is shown in its deoxy form throughout, so the shift of the chains when oxygen binds is told, not shown. The oxygen molecules are balls about three times too large on drawn paths, binding in a drawn order. The graph is computed: the Hill equation with P50 = ${H.P50} mmHg and n = ${H.N}, published values for normal adult blood.`,
+    scale: `The steps are shown at equal length, which they are not. A red cell spends about ${H.TRANSIT_S} s in a capillary of the lung at rest and its haemoglobin is full within about ${H.LOAD_S} s; each binding takes far less than a millisecond. The unloading in the tissues is shown in the same cycle, though it happens later, at the other end of the circulation.`,
+    phases: [
+      { at: 0, name: 'Deoxyhaemoglobin: the tense form', look: ['Quaternary structure: alpha chains', 'Quaternary structure: beta chains'],
+        text: 'With no oxygen bound, the four chains are held tightly together by salt bridges: the tense (T) form. In it each iron sits a little out of the plane of its haem, and oxygen binds poorly.' },
+      { at: 0.14, name: 'The first oxygen binds with difficulty', look: ['Quaternary structure: alpha chains', 'Quaternary structure: beta chains'],
+        text: 'One O₂ binds the Fe²⁺ of one haem; the iron stays Fe²⁺ (it is oxygenated, not oxidized). Because the tense form holds oxygen weakly, the curve starts off shallow.' },
+      { at: 0.3, name: 'The chains shift: the relaxed form', look: ['Quaternary structure: alpha chains', 'Quaternary structure: beta chains'],
+        text: `Binding pulls the iron into the plane of the haem, and with it the histidine and the helix it hangs from. The strain breaks salt bridges between the chains, and one pair of chains turns against the other by about ${H.TURN}°: the relaxed (R) form, which binds oxygen far more tightly.` },
+      { at: 0.42, name: 'The other three bind easily', look: ['Quaternary structure: alpha chains', 'Quaternary structure: beta chains'],
+        text: `Each oxygen bound makes the next bind more readily: positive cooperativity, which is why the curve is S-shaped (a Hill coefficient near ${H.N}; myoglobin, with one chain, gives a plain hyperbola). In the lungs, at ${H.PO2[0]} mmHg, haemoglobin leaves about ${full}% full.` },
+      { at: 0.68, name: 'In the tissues: oxygen is unloaded', look: ['Quaternary structure: alpha chains', 'Quaternary structure: beta chains'],
+        text: `Where the pressure of oxygen is low, oxygen leaves, and each one lost makes the next leave more easily. CO₂, acid (the Bohr effect), warmth and 2,3-BPG all favour the tense form and shift the curve to the right, so working tissue gets more. At rest (${H.PO2[1]} mmHg) blood returns still about ${rest}% full; it is drawn here giving up all four, as it nearly does in hard-working muscle.` },
+    ],
+    // the four irons of the tetramer are found in the built part (the fifth, higher up, is the single chain's)
+    tracks: (geometry) => {
+      const g = geometry('Iron atoms'); if (!g) return [];
+      const p = g.attributes.position, c: { x: number; y: number; z: number; n: number }[] = [];
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); let hit = c.find((q) => Math.hypot(q.x / q.n - x, q.y / q.n - y, q.z / q.n - z) < 0.5 * U); if (!hit) { hit = { x: 0, y: 0, z: 0, n: 0 }; c.push(hit); } hit.x += x; hit.y += y; hit.z += z; hit.n++; }
+      const fe = c.map((q) => [q.x / q.n, q.y / q.n, q.z / q.n] as Vec3).sort((a, b) => a[1] - b[1]).slice(0, 4).sort((a, b) => b[2] - a[2]);
+      const mid: Vec3 = [0, 1, 2].map((k) => fe.reduce((s, f) => s + f[k], 0) / fe.length) as Vec3;
+      const away = (f: Vec3, far: number): Vec3 => { const d = [f[0] - mid[0], f[1] - mid[1], f[2] - mid[2] + 1.2 * U], l = Math.hypot(d[0], d[1], d[2]) || 1; return [f[0] + (d[0] / l) * far * U, f[1] + (d[1] / l) * far * U, f[2] + (d[2] / l) * far * U]; };
+      const red: Vec3 = [1, 0.12, 0.08], o2: Vec3 = [1, 0.3, 0.25], w = 0.8 * U;
+      const tracks: Track[] = [];
+      fe.forEach((f, k) => {
+        tracks.push({ kind: 'flow', name: 'Oxygen (O₂)', count: 1, radius: H.BALL_DRAWN * U, colors: [o2], emit: [on[k] - 0.06, on[k] - 0.055], life: 0.06, hold: off[k], paths: [[away(f, 5), away(f, 2.2), away(f, 0.9)]] });
+        tracks.push({ kind: 'flow', name: 'Oxygen (O₂)', count: 1, radius: H.BALL_DRAWN * U, colors: [o2, [0.6, 0.4, 0.9]], emit: [off[k], off[k] + 0.005], life: 0.07, paths: [[away(f, 0.9), away(f, 2.2), away(f, 5.5)]] });
+        tracks.push({ kind: 'keys', part: 'Haem groups', within: [[f[0] - w, f[1] - w, f[2] - w], [f[0] + w, f[1] + w, f[2] + w]], glow: 0.9, keys: [{ at: on[k] - 0.01, color: red, tint: 0 }, { at: on[k] + 0.02, color: red, tint: 1 }, { at: off[k], color: red, tint: 1 }, { at: off[k] + 0.03, color: red, tint: 0 }] });
+      });
+      tracks.push({ kind: 'trace', title: 'Oxygen dissociation curve (Hill equation)', x: { label: 'pressure of oxygen', unit: 'mmHg', min: 0, max: 100 }, y: { label: 'saturation', unit: '%', min: 0, max: 100 },
+        series: [{ name: 'Haemoglobin', color: '#e06a5a', xs: po2, values: po2.map(sat) }], marks: [{ y: 50, label: `half full at ${H.P50} mmHg` }], times: [{ x: H.PO2[1], label: 'tissue at rest' }] });
+      return tracks;
+    },
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'protein', title: 'Protein structure: haemoglobin', view: [0.1, 0.08, 1], build: protein,
+  key: 'protein', title: 'Protein structure: haemoglobin', view: [0.1, 0.08, 1], build: protein, motion: oxygen(),
   names: ["Primary structure", "Alpha helix", "Beta sheet", "Hydrogen bonds", "Tertiary structure (one globin chain)", "Quaternary structure: alpha chains", "Quaternary structure: beta chains", "Haem groups", "Iron atoms"],
   of: () => false,
   blurb: 'The four levels of protein structure in real proteins, at one scale: a chain of amino acids, a helix and a sheet, one folded globin chain, and the four chains of human haemoglobin with their haems, from their atomic structures.',

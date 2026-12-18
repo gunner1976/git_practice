@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { merge, type MicroPart, type MicroScene } from './kit.ts';
+import { merge, sample, type MicroPart, type MicroScene, type Motion, type Vec3, type Key, type Track } from './kit.ts';
 
 /**
  * The 9 + 2 axoneme, the core of a motile cilium and of the sperm tail, from real structures in the Protein Data Bank
@@ -158,8 +158,60 @@ function axoneme(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * The sliding of the doublets, as motion. Each of the nine doublet maps is moved whole along the axis, by the amount
+ * that plain geometry gives for a bend of a chosen size: a doublet at a distance x from the neutral plane of a bend of
+ * angle a is displaced by a times x against the doublet in that plane. The maps are real and do not change shape.
+ */
+const G = {
+  /** the nine doublets of the ring: the direction of each from the middle, as an angle in the plane of the slice (degrees, doublet 1 first), how far their middles lie from the middle (nm), and how far to either side each map reaches. measured: -179.0, 139.7, 99.8, 60.0, 20.3, -19.6, -60.1, -99.9 and -139.7 degrees; 92.2 to 94.9 nm; 22 degrees one way and 18.5 the other (our measurement of the surfaces of EMD-27464 to 27471 and 27473 as this scene sets them) */
+  ANGLES: [-179.0, 139.7, 99.8, 60.0, 20.3, -19.6, -60.1, -99.9, -139.7], RADIUS: 93.4, LEAN: -1.8,
+  /** how far out the central pair's map reaches, and how far in the doublets' maps reach (nm). measured: 42.8 and 40.8 (same measurement) */
+  INNER: [42.8, 40.8] as [number, number],
+  /** the bend drawn below the slice, radians: a choice. The bends of a beating tail are several times larger, and would slide these doublets further than the slice is thick */
+  BEND_DRAWN: 0.25,
+};
+function slidingDoublets(): Motion {
+  const { U } = A, n = 72, half = 126, tall = 64, rin = (G.INNER[0] + G.INNER[1]) / 2;
+  const hz = A.CILIUM.slice(1) as [number, number];
+  const hot: Vec3 = [1, 0.9, 0.3], lit = (part: string): Track => ({ kind: 'keys', part, glow: 0.6, keys: [{ at: 0, color: hot, tint: 0 }, { at: 0.04, color: hot, tint: 0.6 }, { at: 0.2, color: hot, tint: 0.6 }, { at: 0.3, color: hot, tint: 0 }, { at: 0.5, color: hot, tint: 0.6 }, { at: 0.7, color: hot, tint: 0.6 }, { at: 0.8, color: hot, tint: 0 }] as Key[] });
+  const most = Math.round(G.BEND_DRAWN * G.RADIUS);
+  return {
+    kind: 'schematic', seconds: 1 / hz[1], shown: 14, loop: true, span: 'One beat',
+    note: `The nine doublets of the ring are slid along the axis as plain geometry requires for a bend of ${G.BEND_DRAWN} radians (${Math.round(G.BEND_DRAWN * 180 / Math.PI)}°) in the plane through doublet 1: each by the bend times its distance from the neutral plane, up to ${most} nm. The maps are real (EMD-27464 to 27473, a human sperm tail) and are moved whole, without changing shape; the movement is drawn. The size of the bend is a choice, smaller than in life; the parts that join one doublet to the next are stretched a little where the maps meet. Nothing in the maps shows which arms are working: the arms of the atomic model at the left are lit in time with the two halves of the beat only as a reminder of where the force comes from.`,
+    scale: `One beat takes about a twentieth of a second at ${hz[1]} beats a second, the top of the range measured for human airway cilia (${hz[0]} to ${hz[1]} a second); human sperm tails beat at about the same rate.`,
+    phases: [
+      { at: 0, name: 'Dynein walks on the next doublet', look: ['Nine doublets of a sperm tail (maps)'],
+        text: 'Each dynein arm is fixed by its tail to the A tubule of one doublet and reaches across to the B tubule of the next. With ATP it walks along that neighbour toward the minus end, at the base of the cilium. Arms on one side of the ring are working.' },
+      { at: 0.25, name: 'The doublets slide', look: ['Nine doublets of a sperm tail (maps)'],
+        text: 'The walking pushes each doublet along its neighbour: the microtubules do not shorten, they slide. Loose doublets, with their links cut, slide right out of the bundle. The doublets furthest from the middle plane of the bend slide furthest.' },
+      { at: 0.5, name: 'Links turn sliding into bending', look: ['Nine doublets of a sperm tail (maps)'],
+        text: 'In the whole cilium the doublets are anchored at the basal body and tied to each other by nexin links and to the central pair by the radial spokes. They cannot slide freely, so the bundle bends. Now the arms on the opposite side take over.' },
+      { at: 0.75, name: 'The bend reverses', look: ['Nine doublets of a sperm tail (maps)'],
+        text: 'The doublets slide back the other way and the bend reverses. Switching between the two sides, many times a second, is the beat. Without working dynein arms (primary ciliary dyskinesia, Kartagener syndrome) cilia and sperm tails do not move: chest infections, infertility.' },
+    ],
+    // the lattice is measured from the built ring: where its middle is, in the scene's own metres
+    tracks: (geometry) => {
+      const g = geometry('Central pair of a sperm tail (map)');
+      if (!g) return [];
+      g.computeBoundingBox(); const b = g.boundingBox!, mx = (b.min.x + b.max.x) / 2, my = (b.min.y + b.max.y) / 2, mz = (b.min.z + b.max.z) / 2;
+      const values: number[] = [];
+      for (let k = 0; k < n; k++) for (let j = 0; j < 2; j++) for (let i = 0; i < n; i++) {
+        const x = (i / (n - 1) * 2 - 1) * half, z = (k / (n - 1) * 2 - 1) * half, r = Math.hypot(x, z);
+        let dy = 0;
+        if (r > rin) { let best = 0, far = 999; const a = Math.atan2(z, x) * 180 / Math.PI; G.ANGLES.forEach((c, q) => { let d = a - (c + G.LEAN); d -= Math.round(d / 360) * 360; if (Math.abs(d) < far) { far = Math.abs(d); best = q; } }); dy = G.BEND_DRAWN * G.RADIUS * Math.cos(G.ANGLES[best] * Math.PI / 180) * U; }
+        values.push(0, dy, 0);
+      }
+      return [
+        { kind: 'field', box: [[mx - half * U, my - tall * U, mz - half * U], [mx + half * U, my + tall * U, mz + half * U]], dims: [n, 2, n], values, curve: sample((t) => Math.sin(2 * Math.PI * t), 96) },
+        lit('Outer dynein arms'), lit('Inner dynein arms'),
+      ];
+    },
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'axoneme', title: 'Axoneme: the 9 + 2 core of cilia and the sperm tail', view: [0.25, 0.5, 1], study: ['respiratory', 'reproductive'], build: axoneme,
+  key: 'axoneme', title: 'Axoneme: the 9 + 2 core of cilia and the sperm tail', view: [0.25, 0.5, 1], study: ['respiratory', 'reproductive'], build: axoneme, motion: slidingDoublets(),
   names: ["A tubule (13 protofilaments)", "B tubule (10 protofilaments)", "Microtubule inner proteins", "Inner junction (CFAP20 and PACRG)", "Outer dynein arms", "Docking complex of the outer arms", "Inner dynein arms", "Radial spokes", "Nexin-dynein regulatory complex", "Molecular ruler and tethers (CCDC39, CCDC40 and others)", "Alpha-tubulin (one dimer set apart)", "Beta-tubulin (one dimer set apart)", "GTP and GDP (on the dimer set apart)", "Nine doublets of a sperm tail (maps)", "Central pair of a sperm tail (map)"],
   of: () => false,
   blurb: `The machine that bends a cilium, in real molecules, all human: one repeat of a doublet microtubule of an airway cilium at the scale of its atoms, with its 13 and 10 protofilaments, inner proteins, outer and inner dynein arms, radial spokes and nexin link (an integrative atomic model), beside the whole 9 + 2 ring of a sperm tail drawn from ten electron-microscope density maps, set on a radius measured from the maps themselves.`,

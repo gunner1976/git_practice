@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { rng, merge, V, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { rng, merge, V, stick, type MicroPart, type MicroScene, type Motion, type Vec3, type Track, type Key } from './kit.ts';
 
 /**
  * Meiosis: one cell followed through its two divisions. In micrometres, then enlarged by one factor. "reference":
@@ -80,8 +80,64 @@ function meiosis() {
   return { parts, facts };
 }
 
+/**
+ * Meiosis in order, as motion: the view goes from one drawn moment to the next, and in the two anaphases the
+ * chromosomes are drawn travelling from the equator to where this scene draws them. The cells are drawings.
+ */
+const W = {
+  /** how far the germ cells of a man have come at set times after their last copying of DNA, days. measured: labelled cells were preleptotene spermatocytes at 1 hour, midpachytene spermatocytes at 16 days and immature spermatids at 32 days after tritiated thymidine; one cycle of the epithelium lasts 16 days and the whole of spermatogenesis about 64 (Heller and Clermont 1963, Science 140:184; https://pubmed.ncbi.nlm.nih.gov/13953583/). Abstract read */
+  DAYS: [16, 32] as [number, number],
+  /** in the cell of anaphase I: where the chromosomes are drawn from the equator, where the motion starts them, and the poles (micrometres, as the scene draws them) */
+  FIRST_DRAWN: [4.2, 0.9, 7.8] as [number, number, number],
+};
+function divisions(): Motion {
+  const R = Y.CELL / 2, R2 = R / Math.cbrt(2), col = 20, row = 27;
+  const C: [number, number][] = [[-col, row], [col, row], [-col, 0], [col, 0], [-col, -row], [col, -row]], wide = [9.5, 9.5, 10.5, 14, 14, 11.5];
+  const at = [0, 0.2, 0.36, 0.54, 0.68, 0.86], box = (k: number): [Vec3, Vec3] => [[C[k][0] - wide[k], C[k][1] - 9.5, -8], [C[k][0] + wide[k], C[k][1] + 9.5, 8]];
+  const tracks: Track[] = [], chromosomes = ['Chromosomes from the mother', 'Chromosomes from the father'];
+  /** a piece that waits at the equator until its anaphase begins, then travels out to where it is drawn */
+  const travel = (from: Vec3, t0: number, t1: number, jump: number): Key[] => [{ at: 0, pos: [0, 0, 0] }, { at: jump - 0.01, pos: [0, 0, 0] }, { at: jump, pos: from, ease: 'step' }, { at: t0, pos: from }, { at: t1, pos: [0, 0, 0] }];
+  const shorten = (by: Vec3, t0: number, t1: number, jump: number): Key[] => [{ at: 0, scale: [1, 1, 1] }, { at: jump - 0.01, scale: [1, 1, 1] }, { at: jump, scale: by, ease: 'step' }, { at: t0, scale: by }, { at: t1, scale: [1, 1, 1] }];
+  // anaphase I: whole chromosomes, to the left and to the right
+  { const [cx, cy] = C[2], [out, start, pole] = W.FIRST_DRAWN, go = out - start, jump = at[2] - 0.02, t0 = at[2] + 0.02, t1 = at[3] - 0.04;
+    for (const s of [-1, 1]) {
+      const b: [Vec3, Vec3] = [[cx + Math.min(s * 1.8, s * 6.7), cy - 7, -3], [cx + Math.max(s * 1.8, s * 6.7), cy + 7, 3]];
+      for (const part of chromosomes) tracks.push({ kind: 'keys', part, within: b, keys: travel([-s * go, 0, 0], t0, t1, jump) });
+      tracks.push({ kind: 'keys', part: 'Spindle fibres', within: [[cx + Math.min(s * (out - 0.12), s * (pole + 0.15)), cy - 7, -3], [cx + Math.max(s * (out - 0.12), s * (pole + 0.15)), cy + 7, 3]], pivot: [cx + s * pole, cy, 0], keys: shorten([(pole - start) / (pole - out), 1, 1], t0, t1, jump) });
+    } }
+  // anaphase II: sister chromatids, up and down, in both cells at once
+  { const [cx, cy] = C[4], out = R2 * 0.38, start = 0.42, pole = R2 * 0.8, go = out - start, jump = at[4] - 0.02, t0 = at[4] + 0.02, t1 = at[5] - 0.05;
+    for (const s of [-1, 1]) {
+      const b: [Vec3, Vec3] = [[cx - 14, cy + Math.min(s * 1.6, s * 3.3), -3], [cx + 14, cy + Math.max(s * 1.6, s * 3.3), 3]];
+      for (const part of chromosomes) tracks.push({ kind: 'keys', part, within: b, keys: travel([0, -s * go, 0], t0, t1, jump) });
+      tracks.push({ kind: 'keys', part: 'Spindle fibres', within: [[cx - 14, cy + Math.min(s * (out - 0.12), s * (pole + 0.15)), -3], [cx + 14, cy + Math.max(s * (out - 0.12), s * (pole + 0.15)), 3]], pivot: [cx, cy + s * pole, 0], keys: shorten([1, (pole - start) / (pole - out), 1], t0, t1, jump) });
+    } }
+  const days = (W.DAYS[0] + W.DAYS[1]) / 2;
+  return {
+    kind: 'schematic', seconds: days * 86400, shown: 30, loop: true, span: 'Meiosis in the testis', uneven: true,
+    units: { per: Y.U, origin: [0, 1.2, 0] },
+    note: 'The cells are drawings of one cell and its descendants at six moments, and the view goes from each to the next. Between them only two things are drawn: in anaphase I the chromosomes, and in anaphase II the chromatids, start at the equator and travel to where the scene draws them, their fibres shortening. That movement is drawn, not measured. Two pairs of chromosomes stand for 23.',
+    scale: `The six steps are shown at equal length, which they are not. In a man, cells labelled as they last copy their DNA are in the middle of prophase I ${W.DAYS[0]} days later and are spermatids by day ${W.DAYS[1]} (Heller and Clermont 1963): prophase I takes weeks, and the two divisions themselves are much the shorter part. In a woman prophase I begins before birth and is finished only at ovulation, years or decades later.`,
+    phases: [
+      { at: at[0], name: 'Prophase I: pairing and crossing over', frame: box(0),
+        text: 'The DNA has already been copied, so each chromosome is two sister chromatids. Each finds its homologous partner, one from the mother and one from the father, and the two lie side by side (synapsis) as a tetrad. Non-sister chromatids exchange pieces at chiasmata: crossing over, the first source of variety.' },
+      { at: at[1], name: 'Metaphase I: pairs line up', frame: box(1),
+        text: 'The homologous pairs, not single chromosomes, line up on the equator. Which partner faces which pole is chance, and independent for every pair: independent assortment, the second source of variety (2²³ combinations in a human).' },
+      { at: at[2], name: 'Anaphase I: homologues part', frame: box(2),
+        text: 'Whole chromosomes are drawn to the poles; the sister chromatids stay joined at their centromeres. This is the reductional division: each side receives one chromosome of every pair, so the number is halved here, from diploid to haploid. A pair that fails to part (nondisjunction) gives a gamete with one too many or one too few, as in trisomy 21.' },
+      { at: at[3], name: 'Metaphase II: no copying in between', frame: box(3),
+        text: 'Two cells, each haploid but with every chromosome still made of two chromatids. There is no S phase between the two divisions. The chromosomes line up singly on the equator, as in mitosis.' },
+      { at: at[4], name: 'Anaphase II: sister chromatids part', frame: box(4),
+        text: 'Now the centromeres divide and the sister chromatids are drawn apart, as in mitosis. Because of crossing over the two sisters are no longer identical.' },
+      { at: at[5], name: 'Four haploid cells', frame: box(5),
+        text: 'Four cells, each with one chromatid of each chromosome, and no two alike. In a man all four become sperm. In a woman the divisions are unequal: one large egg and small polar bodies, and meiosis II is completed only if the egg is fertilized.' },
+    ],
+    tracks,
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'meiosis', title: 'Meiosis', view: [0.15, 0.1, 1], study: ['reproductive'], build: meiosis,
+  key: 'meiosis', title: 'Meiosis', view: [0.15, 0.1, 1], study: ['reproductive'], build: meiosis, motion: divisions(),
   names: ["Chromosomes from the mother", "Chromosomes from the father", "Chiasmata (crossing over)", "Spindle fibres", "Centrosomes", "Cell membrane"],
   of: () => false,
   blurb: 'One cell through the two divisions that make gametes: partner chromosomes pair and swap pieces, part from each other, and then their copies part, leaving four different haploid cells.',

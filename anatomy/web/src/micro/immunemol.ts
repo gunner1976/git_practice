@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { merge, V, stick, rng, ico, weld, type MicroPart, type MicroScene } from './kit.ts';
+import { merge, V, stick, rng, ico, weld, type MicroPart, type MicroScene, type Motion, type Vec3, type Key } from './kit.ts';
 
 /**
  * The molecules of immune recognition at one scale. The proteins are real: surfaces computed from structures in the
@@ -209,8 +209,50 @@ function immunemol(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * Recognition, as motion: a diagram that goes through the scene's molecules in the order in which they act. Every
+ * complex here is a real structure solved with its partner already bound, so nothing is seen to bind except the
+ * antigen, which is moved in by hand; the rest are lit in turn.
+ */
+const R = {
+  /** how long a T cell receptor holds a peptide on MHC, seconds. measured: half-lives of 2 to 12 s at 25 C (dissociation rates 0.3 to 0.06 a second), for a soluble mouse receptor and peptides on the class II molecule I-Ek, by surface plasmon resonance; the peptides that stimulate less let go sooner (Matsui, Boniface, Steffner, Reay and Davis 1994, PNAS 91:12862; https://pmc.ncbi.nlm.nih.gov/articles/PMC45540/). Abstract read. Animal: mouse */
+  HOLD_S: [2, 12] as [number, number],
+  /** how far off the antigen is drawn before it binds, nm: a choice */
+  FROM_DRAWN: [-7, 4, 3] as Vec3,
+};
+function recognition(): Motion {
+  const hot: Vec3 = [1, 0.9, 0.3];
+  const lit = (part: string, a: number, b: number): { kind: 'keys'; part: string; glow: number; keys: Key[] } => ({ kind: 'keys', part, glow: 0.6, keys: [{ at: Math.max(0, a - 0.03), color: hot, tint: 0 }, { at: a + 0.02, color: hot, tint: 0.6 }, { at: b - 0.02, color: hot, tint: 0.6 }, { at: Math.min(1, b + 0.03), color: hot, tint: 0 }] });
+  const [lo, hi] = R.HOLD_S;
+  return {
+    kind: 'schematic', seconds: (lo + hi) / 2, shown: 25, loop: true, span: 'One meeting of a T cell receptor with a peptide on MHC', uneven: true,
+    units: { per: Q.U, origin: [0, 0, 0] },
+    note: 'A diagram that goes through the molecules of this scene in the order in which they act. The shapes are real (structures of the Protein Data Bank, each solved with its partner already bound) and the movement is drawn: only the antigen moves, taken off and brought in again by hand to the place where its crystal structure has it; every other molecule stays as it was solved and is lit when its turn comes. Nothing here is a recording of binding.',
+    scale: `The steps are shown at equal length, and only one of them has a time here: a T cell receptor holds a peptide on MHC for seconds (half-lives of ${lo} to ${hi} s at 25 °C for one mouse receptor; Matsui and others 1994), very briefly and weakly beside an antibody's grip on its antigen.`,
+    phases: [
+      { at: 0, name: 'An antibody meets its antigen', look: ['Antigen: gp120 of HIV', 'Antigen-binding sites (hypervariable loops)', 'Antibody (IgG): light chains'],
+        text: 'An antibody binds a free, whole antigen directly: here a protein from the coat of a virus. The antigen fits the binding site at the tip of an arm, formed by the hypervariable loops of one heavy and one light chain. The fit is held by many weak bonds, not covalent ones. Each B cell makes antibody of one specificity.' },
+      { at: 0.2, name: 'The antibody marks its target', look: ['Antibody (IgG): heavy chains', 'Antigen: gp120 of HIV'],
+        text: 'The two arms (Fab) bind; the stem (Fc) tells the rest of the immune system what to do. A coated virus cannot enter a cell (neutralization); phagocytes carry receptors for the stem and engulf what is coated (opsonization); and bound antibody starts the complement cascade. The hinge lets the two arms reach two antigens at once.' },
+      { at: 0.4, name: 'A T cell receptor tests a peptide on MHC', look: ['T cell receptor (alpha and beta chains)', 'Peptides in MHC class I'],
+        text: `A T cell receptor cannot see a whole antigen. It recognizes only a short peptide, cut from a protein inside a cell and held in the groove of an MHC molecule on that cell's surface, and it touches both the peptide and the MHC. The hold is weak and lasts seconds (${lo} to ${hi} s in one measurement): long enough only if the peptide fits.` },
+      { at: 0.6, name: 'The co-receptor checks the class of MHC', look: ['CD8 (co-receptor of cytotoxic T cells)', 'CD4 (co-receptor of helper T cells)'],
+        text: 'CD8 binds the side of MHC class I, which every nucleated cell carries and which shows peptides made inside the cell (a virus, a tumour): the cytotoxic T cell kills that cell. CD4 binds MHC class II, found on antigen-presenting cells, which shows peptides from what the cell has swallowed: the helper T cell then directs B cells and macrophages. HIV enters helper T cells through CD4.' },
+      { at: 0.8, name: 'CD3 carries the signal into the T cell', look: ['CD3 chains (delta, epsilon, gamma, zeta)', 'T cell receptor (alpha and beta chains)'],
+        text: 'The receptor itself has almost nothing inside the cell. The CD3 chains round it carry the signal across the membrane: a kinase brought by the co-receptor phosphorylates their tails, and a cascade follows. A naive T cell also needs a second signal from the presenting cell (costimulation); without it, it is switched off.' },
+    ],
+    tracks: [
+      { kind: 'keys', part: 'Antigen: gp120 of HIV', keys: [{ at: 0, pos: [0, 0, 0] }, { at: 0.05, pos: R.FROM_DRAWN }, { at: 0.07, pos: R.FROM_DRAWN }, { at: 0.17, pos: [0, 0, 0] }] },
+      lit('Antigen-binding sites (hypervariable loops)', 0.1, 0.22), lit('Hinge', 0.22, 0.4), lit('Sugar chains of the Fc', 0.22, 0.4),
+      lit('T cell receptor (alpha and beta chains)', 0.4, 0.6), lit('Peptides in MHC class I', 0.4, 0.6), lit('Peptide in MHC class II', 0.4, 0.6),
+      lit('CD8 (co-receptor of cytotoxic T cells)', 0.6, 0.8), lit('CD4 (co-receptor of helper T cells)', 0.6, 0.8),
+      lit('CD3 chains (delta, epsilon, gamma, zeta)', 0.8, 0.97),
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'immunemol', title: 'Molecules of immune recognition', view: [0.12, 0.04, 1], study: ['immune', 'lymphatic'], build: immunemol,
+  key: 'immunemol', title: 'Molecules of immune recognition', view: [0.12, 0.04, 1], study: ['immune', 'lymphatic'], build: immunemol, motion: recognition(),
   names: ["Antibody (IgG): heavy chains", "Antibody (IgG): light chains", "Antigen-binding sites (hypervariable loops)", "Hinge", "Sugar chains of the Fc", "Antigen: gp120 of HIV", "MHC class I heavy chain (HLA-A2)", "Beta-2 microglobulin", "Peptides in MHC class I", "MHC class II alpha chain (HLA-DR)", "MHC class II beta chain (HLA-DR4)", "Peptide in MHC class II", "T cell receptor (alpha and beta chains)", "CD3 chains (delta, epsilon, gamma, zeta)", "CD8 (co-receptor of cytotoxic T cells)", "CD4 (co-receptor of helper T cells)", "Membrane of the presenting cell (drawn)", "Membrane of the T cell (drawn)"],
   of: () => false,
   blurb: `An antibody, the T cell receptor and the MHC proteins at the scale of their atoms, from real structures, all human but for the viral antigens: a whole IgG with gp120 of HIV set on one arm from a second crystal; a whole T cell receptor with its CD3 chains in its membrane, on MHC class I with its peptide; CD8 on MHC class I; and CD4 and a T cell receptor on MHC class II with its longer peptide, standing between two drawn membranes: the T cell's lies where the receptor's own membrane-spanning helices put it, and where the other lies is a choice, set just clear of the highest atom of the structures.`,

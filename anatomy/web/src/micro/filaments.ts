@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { type MicroPart, type MicroScene } from './kit.ts';
+import { type MicroPart, type MicroScene, type Motion, type Vec3, type Key, type Track } from './kit.ts';
 
 /**
  * The filaments of muscle up close, from real structures in the Protein Data Bank (CC0): a stretch of human cardiac
@@ -80,8 +80,71 @@ function filaments(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * The cross-bridge cycle, as motion: a diagram of the order of events, drawn with the real surfaces. The heads bound to
+ * actin are one real structure (the state after the stroke, with no nucleotide); every other pose in the cycle is that
+ * same shape moved or tilted by hand.
+ */
+const C = {
+  /** how far one stroke of a myosin head moves the thin filament, and the force of one head. measured: steps averaging 11 nm at low load and 3-4 pN held isometric, single molecules of rabbit skeletal muscle myosin in a laser trap (Finer, Simmons and Spudich 1994, Nature 368:113; https://pubmed.ncbi.nlm.nih.gov/8139653/). Abstract read */
+  STROKE: 11,
+  /** ATP split by a litre of human muscle fibre in a second, held isometric at 20 C: slow (type I) and fastest (type IIB) fibres. measured: 0.10 +/- 0.01 and 0.41 +/- 0.06 mmol per litre per second, skinned fibres of rectus abdominis and vastus lateralis; it rises 2.6 times for every 10 C (Stienen, Kiers, Bottinelli and Reggiani 1996, J Physiol 493:299; https://pubmed.ncbi.nlm.nih.gov/8782097/). Abstract read */
+  ATP_RATE: [0.1, 0.41] as [number, number],
+  /** myosin heads in a litre of muscle, mmol. reference: about 0.2, the round figure of muscle texts; not checked against a source for this motion */
+  HEADS_MM: 0.2,
+  /** the axis of the thin filament in this scene (y, z), and the middle of the bound heads along it (nm). measured: (our measurement of this scene's surfaces) */
+  AXIS: [-24.2, 0, 13.6] as [number, number, number],
+  /** how far the head is drawn tilted back when cocked, radians, and how far it is lifted off actin when free, nm: choices. In life the lever arm swings through about 70 degrees while the part on actin hardly turns; the structure shown has no separate lever to swing */
+  COCK_DRAWN: -0.55, LIFT_DRAWN: 3,
+};
+function crossBridge(): Motion {
+  const cx = -1.2, cy = -7.6, [ay, az, hx] = C.AXIS, n = 4, step = n * A.THIN[1];
+  /** the site four actins along is turned about the axis by four times the filament's twist (166.6 degrees a subunit, left-handed: PDB 9QEW as measured for the scene Cell membrane; the same helix) */
+  const twist = ((n * -166.6) % 360 + 360) % 360 * Math.PI / 180;
+  const A0 = 0.12, A1 = 0.26, B1 = 0.44, C1 = 0.6, D0 = 0.66, D1 = 0.82;
+  const heads: Key[] = [
+    { at: A0, pos: [0, 0, 0], rot: [0, 0, 0] }, { at: A1, pos: [0, 0, C.LIFT_DRAWN], rot: [0, 0, 0] },
+    { at: B1, pos: [step * 0.5, 0, C.LIFT_DRAWN], rot: [twist * 0.5, C.COCK_DRAWN, 0] },
+    { at: C1, pos: [step, 0, 0], rot: [twist, C.COCK_DRAWN, 0] }, { at: D0, pos: [step, 0, 0], rot: [twist, C.COCK_DRAWN, 0] },
+    { at: D1, pos: [0, 0, 0], rot: [twist, 0, 0] },
+  ];
+  const slide: Key[] = [{ at: D0, pos: [0, 0, 0] }, { at: D1, pos: [-step, 0, 0] }];
+  const thin = ['Actin (thin filament)', 'Tropomyosin', 'Troponin C', 'Troponin I', 'Troponin T'];
+  const where: Vec3[] = [[9.8, -22.6, 9], [18.4, -26.2, 9.5]], far = (p: Vec3, k: number): Vec3 => [p[0] + 4 + k * 3, p[1] - 9 - k * 2, p[2] + 9];
+  const view: [Vec3, Vec3] = [[-12, -37, -8], [30, -12, 14]];
+  const rate = C.ATP_RATE.map((v) => v / C.HEADS_MM);
+  const tracks: Track[] = [
+    { kind: 'keys', part: 'Myosin heads on actin (cross-bridges)', pivot: [hx, ay, az], keys: heads },
+    ...thin.map((part) => ({ kind: 'keys' as const, part, keys: slide })),
+    { kind: 'flow', name: 'ATP', count: 2, radius: 0.7, colors: [[0.3, 1, 0.45]], emit: [0.12, 0.14], life: 0.08, hold: 0.3, paths: where.map((p, k) => [far(p, k), [p[0] + 1, p[1] - 2, p[2] + 3], p]) },
+    { kind: 'flow', name: 'Phosphate', count: 2, radius: 0.45, colors: [[1, 0.6, 0.2]], emit: [0.56, 0.6], life: 0.09, paths: where.map((p, k) => [[p[0] + step, p[1] - 3, p[2] - 2], [p[0] + step + 2, p[1] - 7, p[2] + 4], far([p[0] + step, p[1], p[2]], k)]) },
+    { kind: 'flow', name: 'ADP', count: 2, radius: 0.6, colors: [[0.2, 0.6, 0.35]], emit: [0.86, 0.9], life: 0.09, paths: where.map((p, k) => [[p[0], p[1] - 3, p[2] - 2], [p[0] + 2, p[1] - 7, p[2] + 4], far(p, k)]) },
+  ];
+  return {
+    kind: 'schematic', seconds: 1, shown: 24, loop: false, span: 'One cycle of one myosin head', uneven: true,
+    units: { per: A.U, origin: [-cx * A.U, -cy * A.U + 1.2, 0] },
+    note: `A diagram of the cross-bridge cycle, drawn with real shapes. The shapes are real (PDB 7JH7 on 6KN8) and the movement is drawn: the heads are known here in one state only, gripping actin at the end of a stroke, and their other poses are that one shape lifted, tilted and set down again by hand. In life the head's lever arm swings while the part on actin stays put; here the whole head tilts. The length of the stroke is a measured one (${C.STROKE} nm: drawn as four actins, ${step.toFixed(1)} nm). Which end of this filament is which was judged from the lean of the heads and is not certain. ATP, ADP and phosphate are plain balls.`,
+    scale: `The steps are shown at equal length, which they are not: the stroke is a small part of the cycle, and a head spends most of it off actin. Held isometric at 20 °C, human fibres split ${C.ATP_RATE[0]} (slow) to ${C.ATP_RATE[1]} (fast) mmol of ATP in each litre each second (Stienen and others 1996); with about ${C.HEADS_MM} mmol of heads in a litre (a round textbook figure, not checked here) that is one cycle of each head every ${(1 / rate[1]).toFixed(1)} to ${(1 / rate[0]).toFixed(0)} s, and faster at body temperature.`,
+    phases: [
+      { at: 0, name: 'Attached, after a stroke', frame: view,
+        text: 'The head grips actin with nothing in its nucleotide pocket: the rigor state. This is where a stroke ends, and it lasts only until ATP arrives. Calcium is on troponin C, so tropomyosin lies clear of the binding sites.' },
+      { at: A0, name: 'ATP binds: the head lets go', frame: view,
+        text: 'ATP binds the head and lowers its affinity for actin, so the head detaches. ATP is needed to release the cross-bridge, not to make it: with no ATP the heads stay locked on, which is rigor mortis.' },
+      { at: 0.3, name: 'ATP is split: the head is cocked', frame: view,
+        text: 'The head hydrolyses ATP to ADP and phosphate, which stay bound, and the energy re-primes it: the lever arm swings back to its high-energy position. The cocked head now reaches a site further along the thin filament.' },
+      { at: 0.46, name: 'The head binds actin: phosphate leaves', frame: view,
+        text: 'The cocked head, carrying ADP and phosphate, binds a free site on actin: possible only while calcium holds tropomyosin aside. Binding lets the phosphate go, and that sets off the stroke.' },
+      { at: 0.64, name: 'The power stroke', frame: view,
+        text: `The lever arm swings and drags the thin filament about ${C.STROKE} nm toward the middle of the sarcomere, with a force of a few piconewtons. Chemical energy from ATP has become mechanical work. Many heads, out of step with one another, keep the filament moving smoothly.` },
+      { at: 0.84, name: 'ADP leaves', frame: view,
+        text: 'At the end of the stroke the head releases ADP and is back where the cycle began, still gripping actin, one step further along. It stays there until the next ATP binds. One ATP is spent for each cycle of each head.' },
+    ],
+    tracks,
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'filaments', title: 'Muscle filaments: actin, myosin, troponin', view: [0.15, 0.1, 1], study: ['muscular'], build: filaments,
+  key: 'filaments', title: 'Muscle filaments: actin, myosin, troponin', view: [0.15, 0.1, 1], study: ['muscular'], build: filaments, motion: crossBridge(),
   names: ["Actin (thin filament)", "Tropomyosin", "Troponin C", "Troponin I", "Troponin T", "Myosin heads on actin (cross-bridges)", "Myosin heads at rest (folded back)", "Myosin light chains", "Myosin tails (shaft of the thick filament)", "Titin", "Myosin-binding protein C"],
   of: () => false,
   blurb: 'The machinery of contraction from its real atomic structures: a stretch of thick filament with its heads folded at rest, a stretch of thin filament with tropomyosin and the three troponins, and myosin heads gripping actin.',

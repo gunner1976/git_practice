@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, merge, V, tube, stick, run, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, merge, V, tube, stick, run, sample, type MicroPart, type MicroScene, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * A sperm cell. In micrometres, then enlarged by one factor. "reference": the usual value of histology texts and of
@@ -63,8 +63,48 @@ function sperm() {
   return { parts, facts };
 }
 
+/**
+ * The beat of the tail, as motion: the wave that is drawn in the tail is made to travel from the midpiece to the tip.
+ * The frequency is a measured one; the shape of the wave is this scene's drawing.
+ */
+const B = {
+  /** beats of the tail in a second. measured: a fundamental frequency of about 20 Hz in human sperm held by the head, in a thin fluid at 37 C, with a second harmonic on top of it (Saggiorato, Alvarez, Jikeli, Kaupp, Gompper and Elgeti 2017, Nat Commun 8:1415; https://doi.org/10.1038/s41467-017-01462-y). Seen in a search-result snippet, page not opened */
+  HZ: 20,
+  /** beats shown in one cycle of the motion: a choice */
+  BEATS_DRAWN: 4,
+};
+function beat(): Motion {
+  const x1 = Z.HEAD[0] + 0.45 + Z.MID[0], reach = 42, amp = 2.6, waves = 1.5, cx = (x1 + reach) / 2, nx = 96, box: [Vec3, Vec3] = [[x1, -4.5, -1.5], [x1 + reach + 0.6, 4.5, 1.5]];
+  // a wave that travels is two waves that stand still, a quarter of a wavelength apart and a quarter of a beat out of step: so two lattices
+  // of moves, each with its own curve in time. At t = 0 they add up to nothing, and the tail is as it was built
+  const still = (shape: (s: number) => number) => { const v: number[] = []; for (let k = 0; k < 4; k++) for (let i = 0; i < nx; i++) { const s = Math.min(1, ((i / (nx - 1)) * (reach + 0.6)) / reach); v.push(0, amp * s * shape(s), 0); } return v; };
+  const w = 2 * Math.PI * B.BEATS_DRAWN;
+  const tailBox: [Vec3, Vec3] = [[0, -5, -3], [x1 + reach, 5, 3]];
+  return {
+    kind: 'schematic', seconds: B.BEATS_DRAWN / B.HZ, shown: 16, loop: true, span: `${B.BEATS_DRAWN} beats of the tail`,
+    units: { per: Z.U, origin: [-cx * Z.U, 1.2, 0] },
+    note: `The wave that this scene draws in the tail (one and a half wavelengths, growing toward the tip, in one plane) is made to travel from the midpiece to the tip at a measured frequency, about ${B.HZ} beats a second for human sperm (Saggiorato and others 2017). The shape and size of the wave are drawn, not measured. The cell is held still: in life the head swings a little from side to side, the whole cell rolls, and it moves forward.`,
+    scale: 'Only the rate of beating is from a measurement; the shape of the wave is a drawing.',
+    phases: [
+      { at: 0, name: 'ATP from the midpiece', look: ['Mitochondria (midpiece)', 'Nucleus'],
+        text: 'The mitochondria wound round the midpiece make ATP by oxidative phosphorylation; glycolysis along the tail makes more. The ATP feeds the dynein motors all along the axoneme, the 9 + 2 bundle of microtubules that runs the length of the tail.' },
+      { at: 0.25, name: 'A bend forms at the base', frame: tailBox,
+        text: 'Dynein arms on one side of the axoneme make neighbouring doublets slide past each other. The doublets are fixed at the base and linked to one another, so the sliding is turned into a bend. Then the other side takes over and the tail bends the other way.' },
+      { at: 0.5, name: 'The bend travels to the tip', frame: tailBox,
+        text: 'Each bend is passed along the tail from the midpiece to the tip, growing as it goes: a travelling wave. A flagellum beats like a whip in this way; a cilium of the airway instead makes a stiff stroke and a limp recovery, like an oar.' },
+      { at: 0.75, name: 'The cell is pushed head first', frame: tailBox,
+        text: 'The wave pushes the fluid backward, and the cell goes forward, head first. At this size water is as thick as syrup feels to us: the cell stops the instant the tail stops. The head carries only the nucleus and the acrosome, whose enzymes are needed at the egg.' },
+    ],
+    tracks: [
+      { kind: 'field', box, dims: [nx, 2, 2], values: still((s) => Math.sin(waves * 2 * Math.PI * s)), curve: sample((t) => Math.cos(w * t) - 1, 128) },
+      { kind: 'field', box, dims: [nx, 2, 2], values: still((s) => -Math.cos(waves * 2 * Math.PI * s)), curve: sample((t) => Math.sin(w * t), 128) },
+      { kind: 'keys', part: 'Mitochondria (midpiece)', glow: 0.6, keys: [{ at: 0, color: [1, 0.85, 0.3], tint: 0 }, { at: 0.04, color: [1, 0.85, 0.3], tint: 0.6 }, { at: 0.22, color: [1, 0.85, 0.3], tint: 0.6 }, { at: 0.3, color: [1, 0.85, 0.3], tint: 0 }] },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'sperm', title: 'Sperm cell', view: [0.15, 0.25, 1], study: ['reproductive'], build: sperm, first: 'Nucleus', wide: 4,
+  key: 'sperm', title: 'Sperm cell', view: [0.15, 0.25, 1], study: ['reproductive'], build: sperm, first: 'Nucleus', wide: 4, motion: beat(),
   names: ["Acrosome", "Nucleus", "Centrioles (neck)", "Mitochondria (midpiece)", "Tail (flagellum)"],
   of: () => false,
   blurb: 'One sperm: the acrosome and nucleus of the head, the centrioles of the neck, the spiral of mitochondria and the tail.',

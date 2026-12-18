@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, tube, stick, type MicroPart, type MicroScene, type Motion, type Vec3, type Track } from './kit.ts';
 
 /**
  * Mitosis: one cell at six moments. In micrometres, then enlarged by one factor. "reference": the usual value of
@@ -86,8 +86,55 @@ function mitosis() {
   return { parts, facts };
 }
 
+/**
+ * Mitosis in order, as motion: the view goes from one drawn moment to the next, and in anaphase the chromatids are
+ * drawn travelling from the equator to where this scene draws them. The six cells are drawings; the times are measured.
+ */
+const K = {
+  /** the phases of the cell cycle in HeLa cells, hours: G1, S, G2, mitosis, and the whole cycle. measured: 8.9, 9.5, 3.7 and 0.9 h, doubling time 22.6 h, by time-lapse imaging of living HeLa Kyoto cells (table 1 of an article in PMC; https://pmc.ncbi.nlm.nih.gov/articles/PMC4829660/table/t1). Seen in a search-result snippet, page not opened; BioNumbers 109226 gives about 50 minutes for mitosis */
+  CYCLE_H: [8.9, 9.5, 3.7, 0.9, 22.6] as number[],
+  /** where the six cells stand (micrometres), as the scene draws them, and how far each reaches to either side */
+  CELLS_DRAWN: [[-29, 15, 11.5], [0, 15, 11.5], [29, 15, 11.5], [-33, -15, 12.5], [-4, -15, 16], [32, -15, 18]] as [number, number, number][],
+  /** in the anaphase cell: where the chromatids are drawn (their kinetochores, from the equator), and how near the equator the motion starts them */
+  ANAPHASE_DRAWN: [4.4, 0.8, 8.6] as [number, number, number],
+};
+function division(): Motion {
+  const at = [0, 0.16, 0.33, 0.5, 0.67, 0.84], box = (k: number): [Vec3, Vec3] => { const [x, y, w] = K.CELLS_DRAWN[k]; return [[x - w, y - 11, -10], [x + w, y + 11, 10]]; };
+  const [ax, ay] = K.CELLS_DRAWN[3], [out, start, pole] = K.ANAPHASE_DRAWN, go = out - start, T0 = 0.52, T1 = 0.65;
+  const tracks: Track[] = [];
+  for (const s of [-1, 1]) {
+    const lo = Math.min(s * 2.2, s * 5.1), hi = Math.max(s * 2.2, s * 5.1), flo = Math.min(s * (out - 0.15), s * (pole + 0.2)), fhi = Math.max(s * (out - 0.15), s * (pole + 0.2));
+    // the chromatids of one side: at the equator until anaphase begins, then out to where they are drawn
+    tracks.push({ kind: 'keys', part: 'Chromosomes', within: [[ax + lo, ay - 7, -4], [ax + hi, ay + 7, 4]], keys: [{ at: 0, pos: [0, 0, 0] }, { at: at[3] - 0.03, pos: [0, 0, 0] }, { at: at[3] - 0.02, pos: [-s * go, 0, 0], ease: 'step' }, { at: T0, pos: [-s * go, 0, 0] }, { at: T1, pos: [0, 0, 0] }] });
+    // their fibres, from the pole: long at first, shortening as the chromatids come in
+    tracks.push({ kind: 'keys', part: 'Spindle fibres', within: [[ax + flo, ay - 7, -4], [ax + fhi, ay + 7, 4]], pivot: [ax + s * pole, ay, 0], keys: [{ at: 0, scale: [1, 1, 1] }, { at: at[3] - 0.03, scale: [1, 1, 1] }, { at: at[3] - 0.02, scale: [(pole - start) / (pole - out), 1, 1], ease: 'step' }, { at: T0, scale: [(pole - start) / (pole - out), 1, 1] }, { at: T1, scale: [1, 1, 1] }] });
+  }
+  const [g1, sPh, g2, m, whole] = K.CYCLE_H;
+  return {
+    kind: 'schematic', seconds: whole * 3600, shown: 30, loop: true, span: 'One cell cycle', uneven: true,
+    units: { per: X.U, origin: [0, 1.2, 0] },
+    note: 'The six cells are drawings of one cell at six moments, and the view goes from each to the next. Between them nothing is drawn but one thing: in the anaphase cell the chromatids start at the equator and travel to where the scene draws them, their fibres shortening. That movement is drawn, not measured, and the cell is not drawn growing longer as it does in life.',
+    scale: `The six steps are shown at equal length, which they are not. In HeLa cells, human cells in culture, the cycle takes about ${whole} hours: G1 ${g1} h, S ${sPh} h and G2 ${g2} h, which together are interphase, and mitosis only about ${Math.round(m * 60)} minutes, of which anaphase is a small part.`,
+    phases: [
+      { at: at[0], name: 'Interphase', frame: box(0),
+        text: 'Most of a cell\'s life. In G1 it grows; in S it copies its DNA, so that every chromosome becomes two identical sister chromatids joined at the centromere; in G2 it grows again and checks the copy. The centrosome is copied too. The chromatin is loose, and no chromosomes can be seen.' },
+      { at: at[1], name: 'Prophase', frame: box(1),
+        text: 'The chromatin condenses into visible chromosomes, each of two sister chromatids. The centrosomes move apart and the spindle of microtubules grows between them. The nuclear envelope breaks up (prometaphase), and spindle fibres attach to the kinetochores at the centromeres.' },
+      { at: at[2], name: 'Metaphase', frame: box(2),
+        text: 'The chromosomes line up on the equator of the cell, the metaphase plate, each attached to both poles: one sister to each. The cell waits here until every kinetochore is attached (the spindle checkpoint). Karyotypes are made from cells stopped at this stage.' },
+      { at: at[3], name: 'Anaphase', frame: box(3),
+        text: 'The protein holding the sisters together is cut, all at once. The sister chromatids part, and each, now a chromosome in its own right, is drawn to its pole as its fibres shorten; the poles also move apart. Each side gets one copy of every chromosome: 46 and 46 in a human cell.' },
+      { at: at[4], name: 'Telophase and cytokinesis', frame: box(4),
+        text: 'A nuclear envelope forms round each set of chromosomes, which loosen again, and the spindle is taken down. A contractile ring of actin and myosin tightens round the middle of the cell and pinches the cytoplasm in two.' },
+      { at: at[5], name: 'Two daughter cells', frame: box(5),
+        text: 'Two cells, genetically identical to each other and to the parent, each diploid (2n) and each back in G1. Mitosis is for growth, repair and replacement; cells that divide without their checkpoints are the beginning of cancer.' },
+    ],
+    tracks,
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'mitosis', title: 'Mitosis', view: [0.15, 0.15, 1], build: mitosis,
+  key: 'mitosis', title: 'Mitosis', view: [0.15, 0.15, 1], build: mitosis, motion: division(),
   names: ["Chromosomes", "Spindle fibres", "Centrosomes", "Nuclear envelope", "Contractile ring", "Cell membrane"],
   of: () => false,
   blurb: 'One cell at six moments of division: the chromosomes condense, line up, and are pulled apart by the spindle, and a ring pinches the cell in two.',

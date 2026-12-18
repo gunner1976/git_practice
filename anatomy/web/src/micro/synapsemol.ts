@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { merge, plate, V, type MicroPart, type MicroScene } from './kit.ts';
+import { merge, plate, V, type MicroPart, type MicroScene, type Motion, type Vec3, type Key } from './kit.ts';
 
 /**
  * The molecules of a chemical synapse, seen from the side at one scale. The proteins are real: surfaces computed from
@@ -208,8 +208,63 @@ function shell(cx: number, cy: number, R: number, T: number, deep: number, holes
   const welded = mergeVertices(g); welded.computeVertexNormals(); return welded;
 }
 
+/**
+ * Transmission at a glutamate synapse, as motion: a diagram of the order of events, drawn on the real molecules. Each
+ * protein is one fixed structure and none changes shape here; the ions and the transmitter are balls on drawn paths.
+ */
+const TM = {
+  /** from the start of the presynaptic action potential to the start of the postsynaptic current, and from the entry of calcium to the fusion of the vesicle, microseconds. measured: 150 and 60 at physiological temperature, at synapses of the rat cerebellum (Sabatini and Regehr 1996, Nature 384:170; https://pubmed.ncbi.nlm.nih.gov/8906792/), as in the scene Synapse */
+  DELAY_US: 150, FUSION_US: 60,
+  /** the time to diffuse straight across the cleft: under a microsecond, our arithmetic in the scene Synapse (width squared over twice the diffusion coefficient of glutamate in the cleft, 0.33 square micrometres a millisecond: Nielsen, DiGregorio and Silver 2004, Neuron 42:757) */
+  CROSS_US: 1,
+  /** the moving balls, radius in nm: an ion is about 0.1, a proton far less; glutamate (0.66 nm long) is drawn half as large again */
+  ION_DRAWN: 0.5, GLU: 0.5,
+};
+function molecules(): Motion {
+  const T = Q.THICK, yPre = Q.CLEFT / 2 + T / 2, yPost = -yPre, at = Q.PLACE_DRAWN, [vx, dock, pumpAt, loaderAt] = Q.VESICLE_DRAWN, R = Q.VESICLE / 2 - T / 2, vy = yPre + T / 2 + dock + Q.VESICLE / 2, rad = (d: number) => (d * Math.PI) / 180;
+  const on = (deg: number, r: number): Vec3 => [vx + r * Math.sin(rad(deg)), vy + r * Math.cos(rad(deg)), 1.5];
+  const lit = (part: string, c: Vec3, a: number, b: number): { kind: 'keys'; part: string; glow: number; keys: Key[] } => ({ kind: 'keys', part, glow: 0.7, keys: [{ at: Math.max(0, a - 0.03), color: c, tint: 0 }, { at: a + 0.02, color: c, tint: 0.7 }, { at: b - 0.02, color: c, tint: 0.7 }, { at: Math.min(1, b + 0.03), color: c, tint: 0 }] });
+  const blue: Vec3 = [0.45, 0.7, 1], hot: Vec3 = [1, 0.9, 0.3], red: Vec3 = [1, 0.5, 0.45], glu: Vec3 = [0.2, 0.95, 0.5];
+  const top: [Vec3, Vec3] = [[-34, 8, -8], [44, 66, 8]], cleft: [Vec3, Vec3] = [[-16, -32, -8], [46, 30, 8]];
+  const fan = (n: number, f: (k: number) => Vec3[]) => Array.from({ length: n }, (_, k) => f(k - (n - 1) / 2));
+  return {
+    kind: 'schematic', seconds: TM.DELAY_US * 1e-6, shown: 26, loop: true, span: 'From the impulse to the postsynaptic current', uneven: true,
+    units: { per: Q.U, origin: [0, 1.2 - 18 * Q.U, 0] },
+    note: 'A diagram of the order of events at a glutamate synapse, drawn on the real molecules. The shapes are real (structures of the Protein Data Bank) and the movement is drawn: every protein is one fixed structure, so no channel is seen to open and the vesicle is not seen to fuse; they are lit when they act. The ions and the transmitter are balls on drawn paths, the ions about five times too large and glutamate half as large again. The scene is a composite: only the parts of a glutamate synapse take part.',
+    scale: `The steps are shown at equal length, which they are not. From the impulse to the postsynaptic current takes about ${TM.DELAY_US} µs at a fast synapse of the rat cerebellum at body temperature, of which the fusion of the vesicle takes ${TM.FUSION_US} µs after calcium enters (Sabatini and Regehr 1996). Filling a vesicle, the first step here, is far slower, and so is clearing the transmitter.`,
+    phases: [
+      { at: 0, name: 'The vesicle is filled', frame: top,
+        text: 'The proton pump (V-ATPase) of the vesicle spends ATP to drive H⁺ into it, making the inside acid and positive. The vesicular glutamate transporter uses that gradient to load glutamate: secondary active transport. A full vesicle holds a few thousand molecules: one quantum.' },
+      { at: 0.2, name: 'Calcium enters', frame: cleft,
+        text: 'The action potential depolarizes the terminal and opens the voltage-gated calcium channels at the active zone. Ca²⁺ is about ten thousand times more concentrated outside than inside, so it rushes in, close to the docked vesicles.' },
+      { at: 0.36, name: 'Synaptotagmin and the SNAREs fuse the vesicle', frame: cleft,
+        text: `Ca²⁺ binds synaptotagmin, the calcium sensor on the vesicle. The SNARE proteins, one from the vesicle and two from the membrane, zip into a tight bundle of four helices that pulls the two membranes together until they fuse, about ${TM.FUSION_US} µs after calcium arrives. Botulinum and tetanus toxins cut SNAREs and so block release.` },
+      { at: 0.5, name: 'Glutamate crosses the cleft', frame: cleft,
+        text: `The transmitter spills into the cleft and crosses its ${Q.CLEFT} nm by diffusion alone, in about a microsecond. The whole synaptic delay is spent on the calcium channels and on fusion, not on the crossing.` },
+      { at: 0.64, name: 'The AMPA receptor opens', frame: cleft,
+        text: 'Glutamate binds the AMPA receptor, an ionotropic receptor: the receptor is itself the channel, and opens at once. Na⁺ flows in and depolarizes the membrane: an excitatory postsynaptic potential (EPSP). The GABA-A receptor beside it works the same way but passes Cl⁻, which inhibits. A metabotropic receptor, like the muscarinic one, has no pore: it signals through its G protein, more slowly and for longer.' },
+      { at: 0.82, name: 'The signal is ended', frame: cleft,
+        text: 'Transmission stops only when the transmitter is removed from the cleft. Glutamate is carried into nearby astrocytes and back into the terminal by transporters (not in this scene). Serotonin is taken back by its transporter, shown here blocked by an SSRI; acetylcholine is split by acetylcholinesterase, shown here blocked by donepezil. Blocking removal leaves more transmitter in the cleft for longer.' },
+    ],
+    tracks: [
+      lit('Vesicle proton pump (V-ATPase)', hot, 0.01, 0.12),
+      { kind: 'flow', name: 'Protons (H⁺)', count: 8, radius: 0.3, colors: [[1, 0.45, 0.35]], emit: [0.01, 0.1], life: 0.07, hold: 0.19, spread: 1.2, paths: [[on(pumpAt - 14, R + 22), on(pumpAt - 4, R + 9), on(pumpAt, R - 4), on(pumpAt + 20, R - 9)]] },
+      lit('Vesicular glutamate transporter (VGLUT2)', hot, 0.08, 0.19),
+      { kind: 'flow', name: 'Glutamate', count: 14, radius: TM.GLU, colors: [glu], emit: [0.08, 0.18], life: 0.07, hold: 0.5, spread: 2.5, paths: [[on(loaderAt + 10, R + 14), on(loaderAt, R + 5), on(loaderAt, R - 4), on(loaderAt - 60, R - 11)]] },
+      lit('Voltage-gated calcium channel (Cav2.2)', blue, 0.2, 0.36),
+      { kind: 'flow', name: 'Calcium ions (Ca²⁺)', count: 12, radius: TM.ION_DRAWN, colors: [[0.55, 0.8, 1]], emit: [0.21, 0.33], life: 0.09, hold: 0.48, spread: 0.8, paths: fan(3, (k) => [[at.cav + k * 3, 3, 3], [at.cav + k * 1.5, yPre - 5, 6.5], [at.cav - 3, yPre + 4, 6.5], [at.snare + 4 + k * 1.5, yPre + 9 + k, 4]]) },
+      lit('Synaptotagmin-1 (calcium sensor)', blue, 0.36, 0.48), lit('SNARE complex', hot, 0.4, 0.52),
+      { kind: 'flow', name: 'Glutamate', count: 26, radius: TM.GLU, colors: [glu], emit: [0.5, 0.6], life: 0.08, hold: 0.84, spread: 1.6, paths: fan(5, (k) => [[at.snare - 3, yPre - T / 2 - 0.5, 2.5], [at.snare - 6 + k * 2.5, 3, 3], [at.ampa + k * 3.2, yPost + 15.5 - Math.abs(k) * 1.2, 3.5]]) },
+      lit('AMPA receptor (glutamate-gated channel)', red, 0.62, 0.84),
+      { kind: 'flow', name: 'Sodium ions (Na⁺)', count: 14, radius: TM.ION_DRAWN, colors: [[1, 0.8, 0.15]], emit: [0.65, 0.8], life: 0.07, spread: 0.7, paths: fan(2, (k) => [[at.ampa + k * 7, -2, 5], [at.ampa + k * 3, yPost + 3, 5.2], [at.ampa + k * 2, yPost - 4, 4.5], [at.ampa + k * 5, yPost - 10, 4]]) },
+      { kind: 'flow', name: 'Glutamate', count: 26, radius: TM.GLU, colors: [glu, [0.5, 0.8, 0.3]], emit: [0.84, 0.9], life: 0.08, spread: 2, paths: fan(4, (k) => [[at.ampa + k * 3.5, yPost + 15, 3.5], [at.ampa + k * 9, 0, 5], [at.ampa + k * 16, 2 + k, 9]]) },
+      lit('Serotonin transporter (with an SSRI bound)', hot, 0.86, 0.97), lit('Acetylcholinesterase (with donepezil bound)', hot, 0.86, 0.97),
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'synapsemol', title: 'Molecules of the synapse', view: [0.25, 0.08, 1], study: ['nervous'], build: synapsemol,
+  key: 'synapsemol', title: 'Molecules of the synapse', view: [0.25, 0.08, 1], study: ['nervous'], build: synapsemol, motion: molecules(),
   names: ["Presynaptic membrane (drawn)", "Synaptic vesicle (membrane drawn)", "Postsynaptic membrane (drawn)", "Voltage-gated calcium channel (Cav2.2)", "SNARE complex", "Synaptotagmin-1 (calcium sensor)", "Serotonin transporter (with an SSRI bound)", "Vesicle proton pump (V-ATPase)", "Vesicular glutamate transporter (VGLUT2)", "Acetylcholinesterase (with donepezil bound)", "AMPA receptor (glutamate-gated channel)", "Nicotinic acetylcholine receptor", "GABA-A receptor (with a benzodiazepine)", "Muscarinic acetylcholine receptor (M2)", "G protein (Go)", "CaMKII (calcium–calmodulin kinase II)", "Glutamate, GABA and glycine", "Acetylcholine and the monoamines"],
   of: () => false,
   blurb: 'A chemical synapse at the scale of its molecules, from their real atomic structures (seven of the twelve are human, four rat, one mouse): the calcium channel, the SNARE complex and synaptotagmin, a vesicle\'s proton pump and glutamate transporter, the serotonin transporter with an SSRI in it, acetylcholinesterase, ionotropic and metabotropic receptors with their transmitters and drugs bound, and CaMKII, set in drawn membranes on either side of a cleft of true width, with the transmitters at true size.',

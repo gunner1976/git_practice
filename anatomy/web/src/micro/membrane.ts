@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { blob, rng, merge, V, stick, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, stick, type MicroPart, type MicroScene, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * A patch of plasma membrane. The proteins are real: surfaces computed from human structures in the Protein Data Bank
@@ -114,8 +114,63 @@ function membrane(scan?: Map<string, THREE.BufferGeometry>) {
   return { parts, facts };
 }
 
+/**
+ * The cycle of the sodium-potassium pump, as motion: a diagram of the order of events (the Post-Albers cycle), drawn on
+ * the real pump. The pump's shape is one real structure and does not change here; the ions are balls on drawn paths.
+ */
+const P = {
+  /** ions carried by one pump in a second. measured: rate of transport of the Na+/K+ ATPase 450 a second, in mammals (BioNumbers 103161, after Gennis 1989, Biomembranes, and Stein 1990, Channels, Carriers and Pumps; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103161). The entry gives no temperature and asks for a better reference; a table seen only as a search-result snippet gives a turnover nearer 30 a second for the enzyme from kidney at 37 C */
+  IONS_PER_S: 450,
+  /** ions carried in one cycle: three sodium out, two potassium in, for one ATP. reference: the stoichiometry of every text (OpenStax Biology 2e, 5.3 Active Transport; https://openstax.org/books/biology-2e/pages/5-3-active-transport) */
+  PER_CYCLE: [3, 2] as [number, number],
+  /** one cycle, seconds: our arithmetic, ions in a cycle over ions in a second */
+  get CYCLE_S() { return (this.PER_CYCLE[0] + this.PER_CYCLE[1]) / this.IONS_PER_S; },
+  /** how many times too large the moving ions are drawn, against sodium's radius */
+  BALL_DRAWN: 6,
+};
+function pumpCycle(): Motion {
+  const [px, pz] = M.PLACE_DRAWN.pump, r = M.ION[0] * P.BALL_DRAWN;
+  /** the binding sites, in the middle of the membrane inside the pump; its mouth on the inner face and on the outer face (drawn: the structure shown is closed) */
+  const site = (k: number): Vec3 => [px + 0.5 + (k - 1) * 0.5, -0.3, pz + 0.3], inner = (k: number): Vec3 => [px + 4.6 + k * 0.5, -3.2 - k * 0.4, pz + 3.6], outer = (k: number): Vec3 => [px - 0.4 + k * 0.6, 7.6, pz + 1.2];
+  const inside = (k: number): Vec3 => [px + 9 + k * 2.2, -6.5 - (k % 2) * 3, pz + 7 + k * 1.5], outside = (k: number): Vec3 => [px - 5 + k * 4.5, 10.5 + (k % 2) * 1.6, pz + 5 + k];
+  const na: Vec3 = [1, 0.85, 0.15], kc: Vec3 = [0.8, 0.4, 1], warm: Vec3 = [1, 0.55, 0.15];
+  const atp: Vec3[] = [[px + 15, -12, pz + 9], [px + 7, -8, pz + 6], [px + 3.4, -6.2, pz + 4.6]];
+  const view: [Vec3, Vec3] = [[px - 8, -11, pz - 3], [px + 13, 11, pz + 8]];
+  const ms = (P.CYCLE_S * 1000).toFixed(0);
+  return {
+    kind: 'schematic', seconds: P.CYCLE_S, shown: 24, loop: true, span: 'One cycle of the pump', uneven: true,
+    units: { per: M.U, origin: [0, 1.2, 0] },
+    note: `A diagram of the order of events in one cycle of the sodium–potassium pump, drawn on the real structure. The shape of the pump is real (PDB 7E20) and the movement is drawn: the pump is one fixed structure, so its opening to one side and then the other is not shown, only told. The ions are balls ${P.BALL_DRAWN} times too large on drawn paths, and ATP, ADP and phosphate are plain balls. The numbers three, two and one are the pump's real stoichiometry.`,
+    scale: `The six steps are shown at equal length; how long each takes in life is not given here. The whole cycle takes about ${ms} ms, from a published rate of ${P.IONS_PER_S} ions a second for mammalian pumps (no temperature is given with it; other measurements are several times slower).`,
+    phases: [
+      { at: 0, name: 'Three sodium ions bind inside', frame: view,
+        text: 'The pump begins open to the cytoplasm (the form called E1), where its binding sites hold Na⁺ tightly. Three Na⁺ bind, although sodium is scarce inside the cell: the sites have a high affinity for it in this form.' },
+      { at: 0.17, name: 'ATP phosphorylates the pump', frame: view,
+        text: 'With the sodium in place the pump splits one ATP and keeps the phosphate, bonded to an aspartate of its own chain; ADP leaves. This is primary active transport: the energy comes directly from ATP. The pump closes over the ions.' },
+      { at: 0.34, name: 'Sodium is released outside', frame: view,
+        text: 'Phosphorylation changes the pump\'s shape (to the form E2-P): it opens to the outside, and its sites now hold Na⁺ weakly. The three Na⁺ leave, against a gradient of more than ten to one.' },
+      { at: 0.5, name: 'Two potassium ions bind outside', frame: view,
+        text: 'In this form the sites hold K⁺ tightly instead. Two K⁺ bind from the fluid outside, where potassium is scarce.' },
+      { at: 0.66, name: 'The phosphate leaves', frame: view,
+        text: 'The binding of K⁺ makes the pump shed its phosphate. Without it the pump returns to its first shape, closing over the potassium and then opening to the cytoplasm again. Digoxin and ouabain block the pump by binding it from outside in the phosphorylated form.' },
+      { at: 0.83, name: 'Potassium is released inside', frame: view,
+        text: 'Open to the inside again, the sites hold K⁺ weakly, and the two K⁺ leave into the cytoplasm; ATP binding speeds this. Net for one ATP: three positive charges out and two in, so the pump is electrogenic and adds a few millivolts to the resting potential. Its main work is the gradients themselves.' },
+    ],
+    tracks: [
+      { kind: 'flow', name: 'Sodium ions (Na⁺)', count: 3, radius: r, colors: [na], emit: [0.02, 0.1], life: 0.08, hold: 0.36, paths: [0, 1, 2].map((k) => [inside(k), inner(k), site(k)]) },
+      { kind: 'flow', name: 'ATP, then ADP', count: 1, radius: 0.7, colors: [[0.3, 1, 0.45]], emit: [0.18, 0.19], life: 0.07, hold: 0.28, paths: [atp] },
+      { kind: 'flow', name: 'ATP, then ADP', count: 1, radius: 0.6, colors: [[0.3, 1, 0.45], [0.2, 0.55, 0.3]], emit: [0.28, 0.285], life: 0.07, paths: [[...atp].reverse()] },
+      { kind: 'keys', part: 'Sodium–potassium pump', glow: 0.5, keys: [{ at: 0.24, color: warm, tint: 0 }, { at: 0.3, color: warm, tint: 0.55 }, { at: 0.68, color: warm, tint: 0.55 }, { at: 0.76, color: warm, tint: 0 }] },
+      { kind: 'flow', name: 'Sodium ions (Na⁺)', count: 3, radius: r, colors: [na], emit: [0.36, 0.42], life: 0.09, paths: [0, 1, 2].map((k) => [site(k), outer(k), outside(k)]) },
+      { kind: 'flow', name: 'Potassium ions (K⁺)', count: 2, radius: r * 1.3, colors: [kc], emit: [0.52, 0.58], life: 0.08, hold: 0.85, paths: [0, 2].map((k) => [outside(k + 0.5), outer(k), site(k)]) },
+      { kind: 'flow', name: 'Phosphate', count: 1, radius: 0.45, colors: [[1, 0.6, 0.2]], emit: [0.7, 0.705], life: 0.09, paths: [[[px + 3, -5.4, pz + 4.4], [px + 8, -9, pz + 7], [px + 13, -13, pz + 9]]] },
+      { kind: 'flow', name: 'Potassium ions (K⁺)', count: 2, radius: r * 1.3, colors: [kc], emit: [0.85, 0.9], life: 0.09, paths: [0, 2].map((k) => [site(k), inner(k), inside(k + 0.5)]) },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'membrane', title: 'Cell membrane', view: [0.3, 0.25, 1], build: membrane,
+  key: 'membrane', title: 'Cell membrane', view: [0.3, 0.25, 1], build: membrane, motion: pumpCycle(),
   names: ["Phospholipid heads", "Fatty acid tails", "Cholesterol", "Potassium channel", "Sodium–potassium pump", "G protein-coupled receptor", "G protein", "Glycoprotein", "Sodium ions", "Potassium ions", "Actin filament (cytoskeleton)"],
   of: () => false,
   blurb: 'A patch of plasma membrane with real proteins in it (human, but for a G protein from cattle and rat), from their atomic structures: a potassium channel, the sodium pump, an adrenaline receptor and its G protein, a glycoprotein and actin, in a lipid bilayer with cholesterol and with sodium and potassium ions in their true numbers.',
