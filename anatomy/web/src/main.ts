@@ -13,7 +13,7 @@ import { SSSPass } from './sss';
 import { ATLAS_WINDOWS, customMesh, loadBytes, loadManifest, loadScan, loadSystem, type LoadedSystem, type OrganMesh } from './loader';
 import { MICRO, type MicroScene } from './micro';
 import { loadWarp, otherSex, shape, type Sex, type Warp } from './sex';
-import { allTissueMaterials, poseUniforms, setClipPlane, setWholeClasses, sectionRemoves, patchSectionClip, sssUniforms, section } from './materials';
+import { allTissueMaterials, poseUniforms, setClipPlane, setWholeClasses, sectionRemoves, patchSectionClip, sssUniforms, section, skinUniforms, setOnSkinDetail } from './materials';
 import { SectionCapPass } from './section';
 import type { Manifest } from './types';
 import { Rig, JOINTS } from './motion';
@@ -376,6 +376,8 @@ const systems = new Map<string, LoadedSystem>();
 /** every system hangs under this group: the movement rig lifts the whole body through it (heel raise) */
 const body = new THREE.Group();
 scene.add(body);
+skinUniforms.uRestOrigin.value = body.position;          // the skin's fine relief is laid in the body's own frame (materials.ts)
+setOnSkinDetail(() => invalidate(4));
 let rig: Rig | null = null;
 /** every mesh of the body (the microscopic scenes are not part of it: the movement rig must not carry them) */
 const allMeshes = () => { const out: OrganMesh[] = []; for (const s of systems.values()) if (s.name !== 'micro') out.push(...s.meshes); return out; };
@@ -1016,7 +1018,7 @@ function updateClip() {
 }
 clipAxis.onchange = updateClip;
 clipPos.oninput = updateClip;
-$<HTMLInputElement>('opt-sss').onchange = (e) => { const on = (e.target as HTMLInputElement).checked; sssPass.enabledSSS = on; sssUniforms.uSSS.value = on ? 1 : 0; };
+$<HTMLInputElement>('opt-sss').onchange = (e) => { const on = (e.target as HTMLInputElement).checked; sssPass.enabledSSS = on; sssUniforms.uSSS.value = on ? 1 : 0; skinUniforms.uSkinSoft.value = on ? 1 : 0; };
 $<HTMLInputElement>('opt-ao').onchange = (e) => { gtao.enabled = (e.target as HTMLInputElement).checked; };
 $<HTMLInputElement>('opt-bloom').onchange = (e) => { bloom.enabled = (e.target as HTMLInputElement).checked; };
 $<HTMLInputElement>('opt-attach').onchange = (e) => { showAttachments = (e.target as HTMLInputElement).checked; applyVisibility(); };
@@ -1922,6 +1924,7 @@ function setLite(level: number) {
   gtao.enabled = on('opt-ao') && level < 1;
   smaa.enabled = level < 2; bloom.enabled = on('opt-bloom') && level < 2;
   const sss = on('opt-sss') && level < 3; sssPass.enabledSSS = sss; sssUniforms.uSSS.value = sss ? 1 : 0;
+  skinUniforms.uSkinDetail.value = level < 2 ? 1 : 0;   // (the skin's fine relief goes with anti-aliasing and bloom; its soft light stays)
   renderer.shadowMap.autoUpdate = level < 4; if (level < 4) renderer.shadowMap.needsUpdate = true;   // (the last step: shadows stay as they fell)
   invalidate(3);
 }

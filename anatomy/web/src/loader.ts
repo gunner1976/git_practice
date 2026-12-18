@@ -424,6 +424,82 @@ function classifySkinWalls(meshes: OrganMesh[]) {
   }
 }
 
+/**
+ * What differs from one region of the skin to the next, for its shader (materials.ts): how oily it is (the T-zone of
+ * the face, the middle of the chest and back are rich in sebaceous glands; the limbs are drier), how thin (the ears,
+ * fingers and the wings of the nose let light through), and how deep its fine relief is (deeper creases over the
+ * knuckles, knees and elbows; finer on the face and lips). The values are chosen (drawn), on that order of things; they
+ * are written per vertex into the colour attribute's rgb (unused on skin: it carries fibre directions elsewhere) and
+ * blurred over about 3 cm, so that no border between regions shows.
+ */
+const SKIN_TRAITS_DRAWN: [RegExp, number, number, number][] = [   // [region, oil 0..1, thin 0..1, relief 0..2]
+  [/helix|antihelix|lobule-of-auricle|tragus|antitragus|concha|scapha|fossa-antihelica|triangular-fossa|crura-of-antihelix|eminentia|intertragic|notch-of-auricle|auricular-tubercle|apex-of-auricle/, 0.35, 1.0, 0.7],
+  [/^nasal-region/, 1.0, 0.35, 0.8],
+  [/^frontal-region|philtrum|nasolabial|mental-region|mentolabial/, 0.85, 0.0, 0.8],
+  [/oral-region|upper-lip|labial-commissure|angle-of-mouth/, 0.75, 0.15, 0.35],
+  [/^orbital-region/, 0.35, 0.25, 0.6],
+  [/infra-orbital|zygomatic|buccal|parotideomasseteric|temporal-region|auricular-region|mastoid/, 0.5, 0.0, 0.75],
+  [/parietal|occipital/, 0.45, 0.0, 0.8],
+  [/presternal|interscapular|vertebral-region|scapular-region|pectoral|mammary|deltopectoral|infraclavicular/, 0.42, 0.0, 1.0],
+  [/palmar-surfaces-of-digits-of-hand|dorsal-surfaces-of-digits-of-hand/, 0.15, 0.65, 1.3],
+  [/dorsum-of-hand/, 0.12, 0.0, 1.4],
+  [/^palm|^sole|plantar|heel|arch-of-foot|hallucial/, 0.2, 0.0, 1.2],
+  [/digits-of-foot/, 0.12, 0.35, 1.1],
+  [/nail-plate/, 0.6, 0.2, 0.2],
+  [/posterior-region-of-elbow|anterior-region-of-knee/, 0.05, 0.0, 1.8],
+  [/arm|forearm|elbow|wrist|thigh|leg|knee|ankle|malleol|foot|cubital|bicipital|popliteal|radial-foveola/, 0.12, 0.0, 1.0],
+];
+const SKIN_TRAIT_DEFAULT_DRAWN: [number, number, number] = [0.3, 0.0, 1.0];   // the rest of the trunk and the neck
+const SKIN_TRAIT_BLUR_M_DRAWN = 0.015;                                       // grid cell; the blur reaches about two cells
+function skinTraits(meshes: OrganMesh[]) {
+  const skins = meshes.filter((m) => (m.material as THREE.Material).userData?.tissue === 'skin');   // (not hair, eyes or the inner wall)
+  if (!skins.length) return;
+  const C = SKIN_TRAIT_BLUR_M_DRAWN, v = new THREE.Vector3();
+  const cells = new Map<string, number[]>();             // cell -> [oil, thin, relief, count]
+  const key = (x: number, y: number, z: number) => `${x},${y},${z}`;
+  const traitOf = (id: string) => { const base = id.replace(/-[lr]$/, ''); for (const [re, o, t, r] of SKIN_TRAITS_DRAWN) if (re.test(base)) return [o, t, r]; return SKIN_TRAIT_DEFAULT_DRAWN; };
+  const each = (fn: (m: OrganMesh, i: number, x: number, y: number, z: number) => void) => {
+    for (const m of skins) { const pos = m.geometry.attributes.position; for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); fn(m, i, v.x / C, v.y / C, v.z / C); } }
+  };
+  const own = new Map<OrganMesh, number[]>();
+  for (const m of skins) own.set(m, traitOf(m.userData.zid));
+  each((m, _i, x, y, z) => {
+    const k = key(Math.floor(x), Math.floor(y), Math.floor(z)), t = own.get(m)!;
+    const c = cells.get(k); if (c) { c[0] += t[0]; c[1] += t[1]; c[2] += t[2]; c[3]++; } else cells.set(k, [t[0], t[1], t[2], 1]);
+  });
+  // blur: each cell's value is the mean over its 3x3x3 neighbourhood; each vertex reads the eight nearest cell centres
+  const blurred = new Map<string, number[]>();
+  const blurAt = (cx: number, cy: number, cz: number) => {
+    const k = key(cx, cy, cz); let b = blurred.get(k);
+    if (b) return b;
+    b = [0, 0, 0, 0];
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) { const c = cells.get(key(cx + dx, cy + dy, cz + dz)); if (c) { b[0] += c[0]; b[1] += c[1]; b[2] += c[2]; b[3] += c[3]; } }
+    blurred.set(k, b);
+    return b;
+  };
+  for (const m of skins) {
+    const col = m.geometry.attributes.color as THREE.BufferAttribute;
+    if (!col) continue;
+    const arr = col.array as Uint8Array;
+    const pos = m.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+      const x = v.x / C - 0.5, y = v.y / C - 0.5, z = v.z / C - 0.5, x0 = Math.floor(x), y0 = Math.floor(y), z0 = Math.floor(z);
+      let o = 0, t = 0, r = 0, w = 0;
+      for (let c = 0; c < 8; c++) {
+        const cx = x0 + (c & 1), cy = y0 + ((c >> 1) & 1), cz = z0 + ((c >> 2) & 1);
+        const b = blurAt(cx, cy, cz); if (!b[3]) continue;
+        const wt = (c & 1 ? x - x0 : 1 - (x - x0)) * ((c >> 1) & 1 ? y - y0 : 1 - (y - y0)) * ((c >> 2) & 1 ? z - z0 : 1 - (z - z0));
+        o += wt * b[0] / b[3]; t += wt * b[1] / b[3]; r += wt * b[2] / b[3]; w += wt;
+      }
+      const own0 = own.get(m)!;
+      if (w > 1e-6) { o /= w; t /= w; r /= w; } else { o = own0[0]; t = own0[1]; r = own0[2]; }
+      arr[i * 4] = Math.round(o * 255); arr[i * 4 + 1] = Math.round(t * 255); arr[i * 4 + 2] = Math.round(Math.min(1, r / 2) * 255);
+    }
+    col.needsUpdate = true;
+  }
+}
+
 /** A mesh made in the app itself (a part of a microscopic scene), set up like one read from a model file. */
 export function customMesh(manifest: Manifest, system: string, organ: OrganEntry, geom: THREE.BufferGeometry, color: [number, number, number], variant: string, open = false): OrganMesh {
   if (!fibreModels) { fibreModels = buildFibreModels(manifest); initClassTables(manifest.tissue_classes); }
@@ -518,5 +594,6 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
   }
   group.updateMatrixWorld(true);
   classifySkinWalls(meshes);
+  skinTraits(meshes);
   return { name, group, meshes, tris: Math.round(tris) };
 }
