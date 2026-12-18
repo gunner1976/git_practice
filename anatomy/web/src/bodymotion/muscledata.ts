@@ -13,9 +13,11 @@
  *   ACTIONS    what each muscle does, its origin and insertion: OpenStax Anatomy and Physiology 2e, sections 11.3, 11.5 and
  *              11.6 (CC BY 4.0; https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs),
  *              and the atlas's own descriptions of the muscles (Z-Anatomy, from Wikipedia, CC BY-SA 4.0), written here in our words.
- *   NERVES     the nerve to each muscle and its root levels as the standard anatomy textbooks give them, written from their
- *              usual values and not checked against an opened source for this build (the atlas's own description, shown on
- *              the muscle's card, names the nerve for most of them). Root levels differ by a level between textbooks; the MCAT asks the nerve, rarely the roots.
+ *   NERVES     the nerve to each muscle and its root levels as the standard anatomy textbooks give them, cross-checked for this build against
+ *              the infoboxes of the English Wikipedia article on each muscle (which mostly cite Moore's Clinically Oriented Anatomy,
+ *              Gray's, or the MRC Aids to the Examination of the Peripheral Nervous System): every nerve agrees, and every root
+ *              range overlaps theirs, differing by a level at most (flexor hallucis longus S2–S3 in the MRC Aids, flexor pollicis
+ *              longus C8–T1 in Moore). Not checked against the printed textbooks themselves. Root levels differ by a level between textbooks; the MCAT asks the nerve, rarely the roots.
  *
  * A movement is one direction of one degree of freedom of a joint (elbow flexion). `prime` are the movements a muscle is a
  * prime mover of, `assist` those it helps with. The synergists and antagonists the player names are worked out from this
@@ -52,7 +54,7 @@ export interface Move {
  *  (2:1 after the first 30°, the classic rhythm, as the movement rig has it: ../motion.ts). Only the shoulder joint is
  *  turned here, so raising is shown to 120° */
 export const GLENOHUMERAL_SHARE = 120;
-const GH_WHY = `shown to ${GLENOHUMERAL_SHARE}°: the last 60° of the normal 180° come from the shoulder blade turning on the chest, which is not drawn`;
+const GH_WHY = `shown to ${GLENOHUMERAL_SHARE}°: about 60° of the normal 180° come from the shoulder blade turning on the chest, a little at a time all through the movement (about 1° to every 2° at the shoulder joint after the first 30°), which is not drawn`;
 
 export const MOVES: Move[] = [
   // shoulder (glenohumeral joint)
@@ -131,9 +133,9 @@ export interface MuscleEntry {
 export const MUSCLES: MuscleEntry[] = [
   // ---------------------------------------------------------------- shoulder
   { key: 'deltoid-front', name: 'Deltoid, front (clavicular) part', parts: ['Clavicular part of deltoid muscle'], prime: ['sh.flex'], assist: ['sh.ir', 'sh.abd'], nerve: 'Axillary nerve', roots: 'C5–C6', origin: 'Lateral third of the clavicle', insertion: 'Deltoid tuberosity of the humerus' },
-  { key: 'deltoid-middle', name: 'Deltoid, middle (acromial) part', parts: ['Acromial part of deltoid muscle'], prime: ['sh.abd'], other: 'The main abductor from about 15° on; the supraspinatus starts the movement.', nerve: 'Axillary nerve', roots: 'C5–C6', origin: 'Acromion of the scapula', insertion: 'Deltoid tuberosity of the humerus' },
+  { key: 'deltoid-middle', name: 'Deltoid, middle (acromial) part', parts: ['Acromial part of deltoid muscle'], prime: ['sh.abd'], other: 'The main abductor from about 15° on; the supraspinatus is the more effective in the first 15° or so (classically, it "starts" abduction), though both work throughout.', nerve: 'Axillary nerve', roots: 'C5–C6', origin: 'Acromion of the scapula', insertion: 'Deltoid tuberosity of the humerus' },
   { key: 'deltoid-back', name: 'Deltoid, back (spinal) part', parts: ['Scapular spinal part of deltoid muscle'], prime: ['sh.ext'], assist: ['sh.er'], nerve: 'Axillary nerve', roots: 'C5–C6', origin: 'Spine of the scapula', insertion: 'Deltoid tuberosity of the humerus' },
-  { key: 'supraspinatus', name: 'Supraspinatus (rotator cuff)', parts: ['Supraspinatus muscle'], prime: [], assist: ['sh.abd'], other: 'Starts abduction (the first 15° or so) and, with the other cuff muscles, holds the head of the humerus in its shallow socket. The cuff tendon most often torn or impinged.', nerve: 'Suprascapular nerve', roots: 'C5–C6', origin: 'Supraspinous fossa of the scapula', insertion: 'Greater tubercle of the humerus (top facet)' },
+  { key: 'supraspinatus', name: 'Supraspinatus (rotator cuff)', parts: ['Supraspinatus muscle'], prime: [], assist: ['sh.abd'], other: 'Is classically said to start abduction (the first 15° or so; in fact it works with the deltoid throughout, and is relatively more effective at the start) and, with the other cuff muscles, holds the head of the humerus in its shallow socket. The cuff tendon most often torn or impinged.', nerve: 'Suprascapular nerve', roots: 'C5–C6', origin: 'Supraspinous fossa of the scapula', insertion: 'Greater tubercle of the humerus (top facet)' },
   { key: 'infraspinatus', name: 'Infraspinatus (rotator cuff)', parts: ['Infraspinatus muscle'], prime: ['sh.er'], nerve: 'Suprascapular nerve', roots: 'C5–C6', origin: 'Infraspinous fossa of the scapula', insertion: 'Greater tubercle of the humerus (middle facet)' },
   { key: 'teres-minor', name: 'Teres minor (rotator cuff)', parts: ['Teres minor muscle'], prime: ['sh.er'], nerve: 'Axillary nerve', roots: 'C5–C6', origin: 'Lateral border of the scapula', insertion: 'Greater tubercle of the humerus (lowest facet)' },
   { key: 'subscapularis', name: 'Subscapularis (rotator cuff)', parts: ['Subscapularis muscle'], prime: ['sh.ir'], nerve: 'Upper and lower subscapular nerves', roots: 'C5–C6', origin: 'Subscapular fossa (front of the scapula)', insertion: 'Lesser tubercle of the humerus' },
@@ -230,7 +232,7 @@ export const MUSCLES: MuscleEntry[] = [
   { key: 'temporalis', name: 'Temporalis', parts: ['Temporalis muscle'], prime: [], other: 'Closes the jaw; its back fibres pull it back (retraction). The jaw cannot be moved here yet.', nerve: 'Deep temporal nerves, of the mandibular division of the trigeminal (V3)', roots: 'CN V3', origin: 'Temporal fossa', insertion: 'Coronoid process and front of the ramus of the mandible' },
   { key: 'medial-pterygoid', name: 'Medial pterygoid', parts: ['Medial pterygoid muscle'], prime: [], other: 'Closes the jaw and, with the lateral pterygoid, moves it from side to side in grinding. The jaw cannot be moved here yet.', nerve: 'Nerve to medial pterygoid, of the mandibular division of the trigeminal (V3)', roots: 'CN V3', origin: 'Medial surface of the lateral pterygoid plate; maxillary tuberosity', insertion: 'Inner surface of the ramus and angle of the mandible' },
   { key: 'lateral-pterygoid', name: 'Lateral pterygoid', parts: ['Superior head of lateral pterygoid muscle', 'Inferior head of lateral pterygoid muscle'], prime: [], other: 'Pulls the condyle of the mandible forwards: thrusts the jaw out and helps to open it; one side swings the jaw to the other in grinding. The jaw cannot be moved here yet.', nerve: 'Nerve to lateral pterygoid, of the mandibular division of the trigeminal (V3)', roots: 'CN V3', origin: 'Greater wing of the sphenoid; lateral surface of the lateral pterygoid plate', insertion: 'Neck of the mandible, and the disc of the jaw joint' },
-  { key: 'digastric', name: 'Digastric', parts: ['Digastric muscle.g'], prime: [], other: 'Opens the jaw (with the hyoid held) or lifts the hyoid in swallowing. Two bellies, two nerves: the front belly from the first arch (V3), the back belly from the second (VII). The jaw cannot be moved here yet.', nerve: 'Nerve to mylohyoid (V3) for the anterior belly; facial nerve (VII) for the posterior belly', roots: 'CN V3 and CN VII', origin: 'Mastoid notch of the temporal bone (posterior belly)', insertion: 'Digastric fossa of the mandible (anterior belly); the bellies joined by a tendon slung on the hyoid' },
+  { key: 'digastric', name: 'Digastric', parts: ['Digastric muscle.g'], prime: [], other: 'Opens the jaw (with the hyoid held) or lifts the hyoid in swallowing. Two bellies, two nerves: the front belly from the first arch (V3), the back belly from the second (VII). The jaw cannot be moved here yet.', nerve: 'Nerve to mylohyoid (V3) for the anterior belly; facial nerve (VII) for the posterior belly', roots: 'CN V3 and CN VII', origin: 'Digastric fossa of the mandible (anterior belly); mastoid notch of the temporal bone (posterior belly)', insertion: 'Intermediate tendon joining the two bellies, slung on the body and greater horn of the hyoid' },
 ];
 
 /** the entry for a structure of the atlas (by its name and the groups it is filed under), if there is one */

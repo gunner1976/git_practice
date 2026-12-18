@@ -686,8 +686,9 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
   movement rig's except hip extension 30°, knee flexion 135°, and the neck's 45/45/45/60°); not re-checked against an
   opened copy for this build, and a large measured sample (Soucie et al. 2011, abstract read) found real means differ
   from them with age and sex. Actions, origins and insertions: OpenStax A&P 2e (11.3, 11.5, 11.6) and the atlas's
-  descriptions, in our words. Nerves and root levels: standard textbook values, written in, not checked against an
-  opened source (roots differ by a level between textbooks).
+  descriptions, in our words. Nerves and root levels: standard textbook values, cross-checked against the Wikipedia article on each
+  muscle (which cite Moore, Gray's and the MRC Aids): every nerve agrees, every root range overlaps (roots differ by a
+  level between textbooks).
 - **How the body is moved.** The `limbs` track, with three additions to the engine: a hinge's axis may be any line
   through the joint (abduction about the front-to-back line, rotation about the bone's own line), several hinges may
   share one centre (a ball joint: up to six hinges to a limb now, rows of the curve texture, no shader slot); a limb
