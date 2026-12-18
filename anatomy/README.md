@@ -860,10 +860,47 @@ the thalamus and the sensory and motor cortex light as a signal arrives. The vie
 - **Quiz.** "Nerve signals: pathways and reflexes" (nervous view): the phases of the knee jerk, and the nerves, tracts and
   areas the signals use.
 
+### Motion of the body: hormones
+
+Open **Endocrine system** (`#endocrine`) and press play: a gland lights as it secretes, its hormone leaves as dots that
+ride this body's own vessels (the routes of "blood round the body": out by the gland's nearest vein, through the right
+heart, the lungs and the left heart, out by the artery nearest the target), the organ it acts on lights as it arrives,
+and the signal that closes the loop travels back (violet for negative feedback). The view now also shows the liver,
+the duodenum, the kidneys, the heart and the great vessels faintly (`only` in study.ts; the vessels and kidneys are
+already loaded by the opening view), and the uterus on the female body. Skeletal muscle, fat and bone are not drawn in
+this view: their places (the thigh, the belly, the femur) are marked by still grey dots. `web/src/bodymotion/endocrine.ts`.
+Every state is labelled **schematic**.
+
+- **The states.** 01 blood glucose after a meal (glucose absorbed by the portal vein; insulin from the beta cells to
+  the liver first, then muscle and fat; glucagon when fasting; with a link in the text to the islet under the
+  microscope); 02 stress (the sympathetic nerve to the adrenal medulla and adrenaline to heart, liver and muscle; CRH by
+  the portal vessels, ACTH, cortisol to liver, muscle and fat, cortisol's feedback on hypothalamus and pituitary);
+  03 the thyroid axis (iodide trapped; TRH, TSH, T4 and T3 to liver, heart and muscle; feedback); 04 calcium (PTH to bone
+  and kidneys, calcitriol from the kidney to the gut, feedback; calcitonin when calcium is high); 05 water (ADH carried
+  down the stalk by neurosecretion, to the collecting ducts; a drink ends it); 06, female body only, oxytocin (positive
+  feedback in labour; let-down).
+- **The graphs.** Glucose passes through healthy people's measured fasting level, peak and time to peak (Freckmann et
+  al. 2007, continuous monitors), with the fasting range 70–100 mg/dL (OpenStax 17.9); insulin secretion starts at the
+  measured basal 5.4 nmol/h and its drawn bump is scaled so that the 4 h after the meal secrete the measured 63 nmol
+  (Polonsky et al. 1988). The cortisol peak is placed inside the 21–40 min window of a meta-analysis (Dickerson and
+  Kemeny 2004). Calcium has the normal range 8.8–10.4 mg/dL; osmolality the ADH threshold 280 mOsm/kg and the normal
+  285–295 (MSD Manual; Armstrong and Johnson 2018, from Robertson 1973). Everything else on the graphs is drawn and the
+  axis says so; the thyroid, calcium and oxytocin states have a drawn time axis. Half-lives (adrenaline, TSH, ADH,
+  oxytocin), the iodine intake and the oxytocin pulses were seen in search results only, and say so.
+- **Time scale.** The graphs are speeded up hundreds of times (the meal: 3.5 h in 42 s), but a hormone reaches any organ
+  in about one circulation time (about a minute at rest), which at that speed would be instant: so each dot is drawn
+  crossing the body in a few seconds at one drawn speed, and stands for hormone secreted over a stretch of the graph.
+  Each state's note says this. The number of dots follows the graph (fewer while secretion is low).
+- **What is drawn.** The hypophyseal portal vessels, the pituitary stalk and the nerves (sympathetic to the adrenal;
+  from the cervix and the nipple) are drawn lines through landmarks; the last link from an artery into a target and from
+  a gland into its vein is a straight drawn link. The colour of a lit organ follows its curve, drawn.
+- **Quiz.** "Hormones: glands, targets and feedback" (endocrine view): the phases of the stress axis, and each gland and
+  target by what it does.
+
 ### Motion of the body: how to add one
 
 A motion of the body is a file in `web/src/bodymotion/` exporting a `BodyMotion`, listed in `BODY_MOTIONS`
-(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
+(`bodymotion/index.ts`). Breathing, the heartbeat, walking, digestion, nerve signals, hormones and a muscle's action are built this way, the circulation and the air as states of the heartbeat and of breathing.
 
 ```ts
 export const heartbeat: BodyMotion = {
