@@ -37,6 +37,8 @@ export const GHOST = 0.14;
 /** the muscles the nerve signals reach (biceps and brachialis, quadriceps, hamstrings), and how faintly they are drawn in the Nervous view. Drawn */
 const NERVE_TARGETS = ['Biceps brachii muscle.g', 'Brachialis muscle', 'Rectus femoris muscle', 'Vastus lateralis muscle', 'Vastus medialis muscle', 'Vastus intermedius muscle', 'Long head of biceps femoris', 'Short head of biceps femoris', 'Semitendinosus muscle', 'Semimembranosus muscle'];
 const NERVE_TARGETS_OPACITY = 0.2;
+/** how faintly the hypothalamus and the pituitary are drawn in the Reproductive view (below half, so the view still frames the pelvis). Drawn */
+const HPG_OPACITY = 0.45;
 
 export interface StudySystem {
   /** the name after `#` in the address: letters only */
@@ -117,9 +119,10 @@ export const STUDY: StudySystem[] = [
   {
     key: 'reproductive', label: 'Reproductive system', aamc: '3B',
     blurb: 'Gonads, ducts and glands. Know the path of sperm and what each gland adds to semen; the path of the egg from ovary to uterus; and the hormonal control of both (GnRH, FSH, LH, and the menstrual cycle).',
-    layers: { reproductive: 1, integumentary: GHOST }, only: { urinary: ['Urinary bladder', 'Urethra', 'Female urethra'] }, topics: ['reproductive', 'reproductivef'],
-    gap: 'This is the male body. Switch to Female for the ovaries, uterine tubes, uterus and vagina.',
-    gapFemale: 'The pelvis, uterus, ovaries, tubes, ligaments, uterine vessels and breast are from the Visible Human Female. The external genitalia, the urethra, the ovarian vessels and the nerves to the organs are modelled on that pelvis: each description says which. Switch to Male for the male organs.',
+    // (the hypothalamus and the anterior pituitary, faint, so that the reproduction motion can light them: bodymotion/reproduction.ts. Below half opacity they are not framed)
+    layers: { reproductive: 1, integumentary: GHOST, nervous: HPG_OPACITY, endocrine: HPG_OPACITY }, only: { urinary: ['Urinary bladder', 'Urethra', 'Female urethra'], nervous: ['Hypothalamus'], endocrine: ['Adenohypophysis', 'Neurohypophysis'] }, topics: ['reproductive', 'reproductivef', 'spermpath', 'menstrualcycle'],
+    gap: 'This is the male body. Switch to Female for the ovaries, uterine tubes, uterus and vagina. Press play to see the hormones of the hypothalamus, pituitary and testes over one LH pulse, and sperm made, matured and carried out (schematic: the days and the pulse interval are published values, the shapes of the curves and the hormones\' lines through the blood are drawn).',
+    gapFemale: 'The pelvis, uterus, ovaries, tubes, ligaments, uterine vessels and breast are from the Visible Human Female. The external genitalia, the urethra, the ovarian vessels and the nerves to the organs are modelled on that pelvis: each description says which. Press play to follow the menstrual cycle (28 days, 2 s a day: hormones, ovulation, the egg in the tube, the lining of the uterus) or a cycle in which the egg is fertilised; schematic, with cited days and textbook-shaped hormone curves. Switch to Male for the male organs.',
   },
   {
     key: 'muscular', label: 'Muscular system', aamc: '3B',
@@ -543,6 +546,37 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Uterine artery', refs: ['Uterine artery'], sex: 'f', fact: 'A branch of the internal iliac artery that crosses over the ureter beside the cervix ("water under the bridge") and climbs the side of the womb.', inside: true },
       { label: 'Clitoris', refs: ['Clitoris.g'], sex: 'f', fact: 'Erectile tissue homologous to the penis: a small visible glans, a body, and two long roots fixed along the pubic arch. It is supplied by the end branch of the pudendal nerve.', hide: ['Hip bone'], view: [0.3, -0.5, 1], inside: true },
     ],
+  },
+  {
+    // the path of sperm and the glands, asked on the sperm state of the reproduction motion (bodymotion/reproduction.ts)
+    key: 'spermpath', label: 'Sperm: made, matured and carried', sex: 'm', view: [0.85, 0.05, 0.55], ghost: ['integumentary'],
+    scene: ['Genital systems.g', 'Urinary bladder', 'Urethra', 'Adenohypophysis', 'Hypothalamus'],
+    items: [
+      { label: 'Testis', refs: ['Testis'], fact: 'Its seminiferous tubules turn spermatogonia into sperm in about 64 days; Leydig cells between them make testosterone under LH.' },
+      { label: 'Epididymis', refs: ['Epididymis'], fact: 'A single duct about 6 m long, coiled on the back of the gonad: sperm spend about 12 days in it, gain the ability to swim, and wait in its tail.' },
+      { label: 'Vas (ductus) deferens', refs: ['Ductus deferens'], fact: 'At emission its thick smooth muscle contracts in waves under sympathetic nerves, carrying sperm through the inguinal canal and over the bladder.' },
+      { label: 'Seminal vesicle', refs: ['Seminal gland'], fact: 'Adds about 60 % of the volume of semen: a fluid rich in fructose that fuels the sperm.', view: [0.4, 0.2, -0.9] },
+      { label: 'Prostate', refs: ['Prostate'], fact: 'A walnut-sized gland round the first part of the urethra; adds a thin, milky, alkaline fluid that makes semen clot and then liquefy.' },
+      { label: 'Ejaculatory duct', refs: ['Ejaculatory duct'], fact: 'Formed where the ampulla of the vas meets the duct of the gland that adds fructose; it opens into the prostatic urethra.', hide: ['Prostate'], view: [0.4, 0.2, -0.9], inside: true },
+      { label: 'Urethra', refs: ['Urethra'], fact: 'The last passage for semen, driven out by rhythmic contraction of the bulbospongiosus while the internal sphincter keeps it out of the bladder.', hide: ['Prostate', 'Corpus spongiosum of penis', 'Glans penis'], inside: true },
+      { label: 'Anterior pituitary', refs: ['Adenohypophysis'], fact: 'Answers pulses of GnRH with LH (to the Leydig cells) and FSH (to the Sertoli cells); held back by testosterone and inhibin.', view: [0.8, 0.1, 0.6], inside: true },
+    ],
+    motion: { key: 'body:reproduction:sperm', loop: true, phases: [] },
+  },
+  {
+    // the ovarian and uterine cycle, asked on the cycle state of the reproduction motion (bodymotion/reproduction.ts)
+    key: 'menstrualcycle', label: 'Menstrual cycle: hormones, ovary and uterus', sex: 'f', view: [0.35, 0.15, 1], ghost: ['integumentary'],
+    scene: ['Female internal genitalia.g', 'Urinary bladder', 'Hip bone', 'Sacrum', 'Adenohypophysis', 'Hypothalamus'],
+    items: [
+      { label: 'Ovary', refs: ['Ovary'], fact: 'Under FSH its follicles grow and make oestradiol; after the LH surge one releases its egg, and the emptied follicle becomes the corpus luteum, which makes progesterone.' },
+      { label: 'Uterine (fallopian) tube', refs: ['Uterine tube'], fact: 'Holds the egg in its ampulla for about three days, then passes it quickly through the isthmus; fertilisation usually happens in the ampulla.' },
+      { label: 'Fimbriae', refs: ['Fimbriae of uterine tube'], fact: 'Sweep the released egg into the tube; their cilia beat a little faster after ovulation.', inside: true },
+      { label: 'Uterus', refs: ['Uterus'], fact: 'Its lining is rebuilt under oestradiol, made secretory under progesterone, and shed when progesterone falls; a blastocyst implants in it 8 to 10 days after ovulation.' },
+      { label: 'Endometrium', refs: ['Endometrium'], fact: 'Its functional layer is shed in menses, thickens in the proliferative phase and secretes glycogen in the secretory phase; its basal layer stays.', hide: ['Uterus'], inside: true },
+      { label: 'Anterior pituitary', refs: ['Adenohypophysis'], fact: 'Releases FSH and LH under GnRH; held down by moderate oestradiol and by progesterone, but driven to the LH surge by high, sustained oestradiol (positive feedback).', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'Releases GnRH in pulses into the portal vessels that lead to the gland below it.', view: [0.8, 0.1, 0.6], inside: true },
+    ],
+    motion: { key: 'body:reproduction:cycle', loop: true, phases: [] },
   },
   {
     key: 'skeleton', label: 'Skeleton', view: FRONT,

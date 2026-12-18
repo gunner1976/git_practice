@@ -29,6 +29,9 @@ export interface MotionPhase {
   frame?: [Vec3, Vec3];
   /** the side it is looked at from (a direction from the subject to the eye), where the scene's own view does not show it */
   from?: Vec3;
+  /** a way down the zoom ladder from this phase (a motion of the body): a structure by reference, whose first step down
+   *  (zoom.ts, ENTRY) is offered under the caption; or `µ:<scene>` for a scene named directly */
+  deeper?: string;
 }
 
 /** One moment of a keyed part. Only what is given is keyed; each quantity runs between the keys that give it. */
@@ -415,6 +418,7 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
       for (const l of p.look ?? []) if (!has(l)) bad.push(`phase ${i + 1} looks at ${JSON.stringify(l)}, which the scene does not have`);
       if (p.frame && !(vec(p.frame[0]) && vec(p.frame[1]))) bad.push(`phase ${i + 1}: frame is two corners`);
       if (p.from && !vec(p.from)) bad.push(`phase ${i + 1}: from is a direction`);
+      if (p.deeper && !p.deeper.startsWith('µ:') && !has(p.deeper)) bad.push(`phase ${i + 1} goes deeper from ${JSON.stringify(p.deeper)}, which is not there`);
     });
     if (new Set(m.phases.map((p) => p.name)).size !== m.phases.length) bad.push('two phases with one name');
   }

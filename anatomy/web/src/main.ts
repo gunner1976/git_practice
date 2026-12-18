@@ -203,7 +203,16 @@ const motion: MotionEngine = new MotionEngine({
   // (a walking body is raised and lowered so that a foot stays on the floor; 0 puts it back where the movement rig has it)
   lift: (y) => { body.position.set(rig?.rootOffset.x ?? 0, (rig?.rootOffset.y ?? 0) + y, rig?.rootOffset.z ?? 0); },
 }, [{ material: (gtao as any).normalMaterial, normals: true }, { material: outline.depthMaterial, normals: false }, { material: outline.prepareMaskMaterial, normals: false }]);
-motion.bind(new PlayerUi($('player')));
+const playerUi = new PlayerUi($('player'));
+motion.bind(playerUi);
+// a phase of a motion of the body may offer the way down the zoom ladder from a structure it is about (the ovary to its follicle)
+playerUi.deeper = (ref) => {
+  let step: Step | undefined;
+  if (ref.startsWith('µ:')) step = { to: ref.slice(2), why: '' };
+  else { const m = meshesOf(entries(ref)).find((x) => !otherSex(x.userData.organ, sex)); step = m ? entryFor(m.userData.organ).to[0] : undefined; }
+  const s = step && MICRO.find((x) => x.key === step!.to);
+  return s && step ? { label: `Under the microscope: ${s.title.replace(': ', ' – ')}`, go: () => { motion.pause(); goDeeper(step!); } } : null;
+};
 /** a moving scene stopped at one moment for a quiz question about its phases */
 let quizPose: { key: string; t: number } | null = null;
 /** The motion on screen is that of the scene on screen: taken up when a scene that moves is opened, let go when it is left. */
