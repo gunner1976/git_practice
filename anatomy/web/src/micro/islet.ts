@@ -75,7 +75,7 @@ function islet() {
       description: 'The ductules that drain the acini, joining into ducts that lead to the main pancreatic duct and the duodenum. The duct cells add a bicarbonate-rich fluid, when secretin signals that acid has arrived, which neutralizes the stomach\'s acid so the enzymes can work.' },
   ];
   const facts = [
-    `Scale: ${Math.round(U * 1e6)} times life size in every direction. The islet is ${P.ISLET} µm across with ${cellsAt.length} cells of ${P.CELL} µm drawn (a quarter is cut away); the pancreas has about a million islets.`,
+    `Scale: ${Math.round(U * 1e6)} times life size in every direction. The islet is ${P.ISLET} µm across with ${cellsAt.length} cells of ${P.CELL} µm drawn (a quarter is cut away); textbooks give the pancreas about a million islets (measured estimates run from about 3 to 15 million).`,
     'Simplified: the cells are balls; which cell is of which kind is assigned at random in the stated proportions (in man the kinds are intermingled; in rodents the beta cells form the core).',
   ];
   return { parts, facts };
