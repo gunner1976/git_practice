@@ -113,7 +113,7 @@ function smelling(): Motion {
       { at: 0.64, name: 'Sorted in a glomerulus', look: ['Glomeruli', 'Mitral cells'],
         text: 'In the bulb the axons of all the neurons that carry the same receptor converge on the same glomerulus, where they synapse on the dendrites of mitral cells. Each glomerulus stands for one receptor type.' },
       { at: 0.8, name: 'Mitral cells carry it to the brain', look: ['Mitral cells', 'Glomeruli'],
-        text: 'The axons of the mitral cells form the olfactory tract. It runs to the olfactory cortex and the limbic system (amygdala, hippocampus) without first relaying in the thalamus, the only sense that does so: one reason smells call up memory and emotion so directly.' },
+        text: 'The axons of the mitral cells form the olfactory tract. It runs to the olfactory cortex and the limbic system (amygdala, and the entorhinal cortex that feeds the hippocampus) without first relaying in the thalamus, the only sense that does so: one reason smells call up memory and emotion so directly.' },
     ],
     tracks: [
       { kind: 'flow', name: 'Odorant molecules (drawn far too large)', paths: drift, count: 70, radius: 1.6, colors: [[0.5, 1, 0.55]], spread: 7, emit: [0.02, 0.22], life: 0.12, hold: 0.6 },

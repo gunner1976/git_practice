@@ -4,7 +4,7 @@
  * contraction waves run along. Built on paths.ts, like the lines of blood and air; nothing here is typed in for one body.
  *
  * What is a centre line of a scanned tube and what is drawn:
- *  - duodenum, the four parts of the colon, the rectum (the female body only: the male atlas has none), the bile duct and
+ *  - duodenum, the four parts of the colon, the rectum (both bodies; the male\'s is the atlas mesh it called the sigmoid colon), the bile duct and
  *    the pancreatic duct: centre lines of this body's meshes (paths.ts `tubeLine`);
  *  - the oesophagus: the middles of its slices across, every 5 mm from its top to the cardia (it runs down without
  *    doubling back, and `tubeLine` strayed where the mesh has gaps between its rings);

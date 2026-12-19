@@ -25,8 +25,8 @@ const S = {
   GTO: [1000, 120] as [number, number],
   /** how many working fibres end in one tendon organ. measured: the collagen bundle of a tendon organ is joined to a fascicle of about 5 to 25 muscle fibres, from several motor units, and one organ can signal the twitch of one of the 10 to 15 motor units that feed it (Jami 1988, Arch Int Physiol Biochim; https://pubmed.ncbi.nlm.nih.gov/2463816/; read as its abstract) */
   GTO_FIBRES: [5, 25] as [number, number],
-  /** the nerve fibres, across (µm), and how fast they conduct (m/s): Ia, II, Ib, gamma, alpha. reference: group Ia 12-20 µm at 72-120 m/s; group II 6-12 µm at 36-72 m/s; group Ib 13-20 µm at 80-120 m/s; gamma motor 2-8 µm at 12-48 m/s; alpha motor 12-20 µm at 72-120 m/s (the classical table of fibre groups, Kandel ch. 31 and Erlanger and Gasser's classes) */
-  IA: [15, 72, 120] as number[], II: [9, 36, 72] as number[], IB: [16, 80, 120] as number[], GAMMA: [5, 12, 48] as number[], ALPHA: [14, 72, 120] as number[],
+  /** the nerve fibres, across (µm), and how fast they conduct (m/s): Ia, II, Ib, gamma, alpha. reference: group Ia 12-20 µm at 72-120 m/s; group II 6-12 µm at 36-72 m/s; group Ib 13-20 µm at 80-120 m/s; gamma motor 2-8 µm at 12-48 m/s; alpha motor 12-20 µm at 72-120 m/s (the classical table of fibre groups, Kandel ch. 31 and Erlanger and Gasser's classes, measured in the cat). The alpha speed shown is the human one: healthy motor conduction velocities 50.1 (tibial) to 60.6 (ulnar) m/s (Alanazy et al. 2020, Table 2, the figures the Nerve signals motion uses; https://pmc.ncbi.nlm.nih.gov/articles/PMC8015621/) */
+  IA: [15, 72, 120] as number[], II: [9, 36, 72] as number[], IB: [16, 80, 120] as number[], GAMMA: [5, 12, 48] as number[], ALPHA: [14, 50, 61] as number[],
 };
 
 function spindle() {
@@ -201,7 +201,7 @@ function stretchReflex(): Motion {
       { at: 0.58, name: 'The spindle falls slack', look: ['Spindle capsule', 'Nuclear bag fibres'],
         text: 'As the muscle shortens the spindle, lying in parallel, is unloaded: its equator slackens and the Ia fibre falls silent. On its own the receptor would be blind for as long as the muscle was short.' },
       { at: 0.7, name: 'Alpha-gamma coactivation', look: ['Gamma motor endings', 'Nuclear bag fibres'],
-        text: 'The cord does not drive alpha motor neurons alone. Gamma motor neurons fire with them and make the poles of the intrafusal fibres contract, which pulls the sensory middle taut again. The spindle keeps reporting throughout the movement, An older idea, that the brain drives gamma first and lets the reflex move the muscle (the follow-up servo), was not borne out: in human recordings alpha and gamma fire together.' },
+        text: 'The cord does not drive alpha motor neurons alone. Gamma motor neurons fire with them and make the poles of the intrafusal fibres contract, which pulls the sensory middle taut again. The spindle keeps reporting throughout the movement. An older idea, that the brain drives gamma first and lets the reflex move the muscle (the follow-up servo), was not borne out: in human recordings alpha and gamma fire together.' },
       { at: 0.84, name: 'The tendon organ and autogenic inhibition', look: ['Golgi tendon organ', 'Ib ending', 'Collagen bundles'],
         text: 'Whatever the length, the force passes down the tendon through the Golgi tendon organ, which lies in series with the fibres. The braided collagen is pulled straight and pinches the Ib endings; the Ib fibre fires in step with the force. In the cord it excites an inhibitory interneuron onto the motor neurons of its own muscle: the inverse myotatic reflex. It reports force continuously; how the cord uses that signal depends on the task, and it is no longer thought of mainly as a safety reflex that makes the muscle let go.' },
     ],

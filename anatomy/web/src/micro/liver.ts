@@ -82,7 +82,7 @@ function liver() {
       description: 'Macrophages fixed in the sinusoids. They remove bacteria and debris arriving from the gut and take part in breaking down old red blood cells.' },
     { id: 'micro-li-limit', name: 'Edge of the lobule', kind: `${L.LOBULE / 1000} mm across`, cls: 'tendon', color: [0.6, 0.6, 0.65], geometry: fin(merge(ring)), label: at(V((c0.x + corner(1).x) / 2, HT + 2, (c0.z + corner(1).z) / 2)),
       clue: 'The six-sided outline of one unit, with a trio of vessels at each corner and the draining vein at its centre.',
-      description: 'The outline of one classic lobule: a hexagon about a millimetre across with a portal triad at each corner and the central vein in the middle. In the human liver there is no wall here: the line only marks the unit. The liver has about a million of them.' },
+      description: 'The outline of one classic lobule: a hexagon about a millimetre across with a portal triad at each corner and the central vein in the middle. In the human liver there is no wall here: the line only marks the unit. The human liver has some 50,000 to 100,000 of them (an estimate: their borders are not visible in human liver).' },
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. The lobule is ${L.LOBULE / 1000} mm across; a hepatocyte is ${L.CELL} µm; a slice ${HT} µm thick is drawn.`,

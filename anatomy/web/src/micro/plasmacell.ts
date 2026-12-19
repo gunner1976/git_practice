@@ -153,8 +153,8 @@ function plasmacell() {
  * is right; the timing is not to scale, so the motion is labelled schematic.
  */
 const SWITCH = {
-  /** how long the primary antibody response takes, days: the lag before antibody appears, and the peak. reference: antibody is detectable about 5 to 7 days after a first exposure and peaks at about 10 to 14 days; the secondary response is faster (1 to 3 days) and larger (Janeway's Immunobiology) */
-  PRIMARY_DAYS: [7, 14] as [number, number],
+  /** how long the primary antibody response takes, days: the lag before antibody appears, and the peak. measured: "a lag period, or latent period, of approximately 10 days"; IgM peaks "around 14 days" and IgG "about three weeks" into a primary response; on a second exposure "the lag period is decreased to only a few days" (OpenStax Microbiology 18.4, as in bodymotion/immune.ts; https://openstax.org/books/microbiology/pages/18-4-b-lymphocytes-and-humoral-immunity) */
+  PRIMARY_DAYS: [10, 14] as [number, number],
   /** how long the sequence plays for, seconds. A drawing choice */
   SHOWN_DRAWN: 20,
 };
@@ -167,7 +167,7 @@ function becomePlasma(): Motion {
     kind: 'schematic', seconds: SWITCH.PRIMARY_DAYS[1] * 86400, shown: SWITCH.SHOWN_DRAWN, loop: false, span: 'From meeting the antigen to the peak of the antibody response', uneven: true,
     units: { per: U, origin: [0, 1.2, 0] },
     note: 'A diagram of what a B cell becomes and what changes inside it, drawn on the two cells of this scene. The two cells are drawn side by side, which they are not in life: the one on the right is what the one on the left becomes. The beads leaving the right-hand cell are markers for antibody molecules, far larger than the real ones, and are not counted. Both cells are drawn throughout; what the motion changes is which part is lit as it is spoken about.',
-    scale: `A first antibody response takes days: antibody appears about ${SWITCH.PRIMARY_DAYS[0]} days after the antigen and peaks at about ${SWITCH.PRIMARY_DAYS[1]}. A second response to the same antigen is faster (one to three days), larger and mostly IgG, because memory cells are waiting. The steps here are not at their true shares of that time.`,
+    scale: `A first antibody response takes days: antibody appears about ${SWITCH.PRIMARY_DAYS[0]} days after the antigen and peaks at about ${SWITCH.PRIMARY_DAYS[1]}. A second response to the same antigen is faster (a lag of only a few days), larger and mostly IgG, because memory cells are waiting. The steps here are not at their true shares of that time.`,
     phases: [
       { at: 0, name: 'A resting B cell meets its antigen', look: ['B lymphocyte', 'B cell receptors'],
         text: 'The cell is small and quiet, nearly filled by its nucleus, carrying tens of thousands of copies of one antibody in its membrane as its receptor. Among the body\u2019s millions of different B cells, the antigen binds the few that already fit it: it selects, it does not instruct.' },

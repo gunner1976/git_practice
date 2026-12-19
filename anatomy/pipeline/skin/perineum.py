@@ -909,4 +909,4 @@ PARTS = {   # zid: (name, side, tissue, parents, sex, text)
 }
 CANAL_TEXT = ('The last 4 cm or so (3 to 5 cm) of the digestive tract, from the rectum through the pelvic floor to the anus. The internal anal sphincter (smooth muscle, involuntary) and the external anal sphincter (skeletal muscle, voluntary) close it; in the defecation reflex the internal one relaxes and the external one is opened at will. ')
 CANAL_F = CANAL_TEXT + 'Modelled in-house: a tube from the skin to the scanned rectum, its length set by them.'
-CANAL_M = CANAL_TEXT + 'Modelled in-house: the atlas has no rectum or anal canal, so this tube, 4.4 cm long (the published mean for men), runs from the skin up through the atlas\'s external anal sphincter and ends closed where the rectum would begin.'
+CANAL_M = CANAL_TEXT + 'Modelled in-house: the atlas has no anal canal, so this tube, 4.4 cm long (the published mean for men), runs from the skin up through the atlas\'s external anal sphincter towards the rectum (the atlas\'s mesh it called the sigmoid colon).'

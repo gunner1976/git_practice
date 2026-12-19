@@ -16,7 +16,7 @@ import { blob, merge, V, tube, rng, type MicroPart, type MicroScene, type Motion
 const P = {
   /** metres of the scene per nanometre: 4 million times life size */
   U: 0.004,
-  /** the double helix: across, and the rise of one base pair along it. measured: 2.0 nm wide with its atoms and a rise of 0.33 nm a base pair, measured in this project from the coordinates of PDB 7K5X; the scene uses the textbook rise of 0.34 nm (see the DNA scene); the textbook figures for B-DNA are 2 nm and 0.34 nm, with 10.5 base pairs a turn */
+  /** the double helix: across, and the rise of one base pair along it. measured: 2.0 nm wide with its atoms and a rise of 0.338 nm a base pair, measured in this project from the coordinates of PDB 7K5X; the scene uses the textbook rise of 0.34 nm (see the DNA scene); the textbook figures for B-DNA are 2 nm and 0.34 nm, with 10.5 base pairs a turn */
   DNA: 2.0, RISE: 0.34,
   /** base pairs in one turn of B-DNA. reference: 10.5 in solution (the DNA scene measures 10.2 on the nucleosome, where the helix is bent) */
   TURN: 10.5,
@@ -27,7 +27,7 @@ const P = {
   /** an Okazaki fragment, bases. reference: about 100 to 200 bases in eukaryotes, roughly the length of DNA on one nucleosome */
   OKAZAKI: [100, 200] as [number, number],
   /** how fast a replication fork moves in human cells, kilobases a minute. measured: about 1 to 3 kb/min by single-molecule work, depending on cell type and the stage of S phase; DNA combing of HeLa cells gives a mean of about 0.7 kb/min with a maximum of 2.0, and BioNumbers gives 2 to 3 kb/min for human forks in a review (Méchali 2010) (BioNumbers-indexed studies; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111770 (human 2-3 kb/min, Méchali 2010) and id=111200 (mean 1.46 kb/min in keratinocytes by DNA combing)) */
-  FORK_KB_MIN: [1, 3] as [number, number],
+  FORK_KB_MIN: [0.5, 2] as [number, number],
   /** how fast RNA polymerase II reads, kilobases a minute. measured: median 1.25 kb/min in three human cell lines and about 1.75 in two others by BruDRB-seq (BioNumbers 111271; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111271); median 3.13 kb/min in HEK293 cells by another assay (BioNumbers 111212) */
   POLII_KB_MIN: [1.25, 3.13] as [number, number],
   /** the ends of an intron, and the share of human genes that are spliced in more than one way. reference: almost every intron begins GU and ends AG, with a branch-point adenine about 20 to 50 bases before the end; about 95 per cent of human genes with more than one exon are alternatively spliced */
@@ -116,7 +116,7 @@ function replication() {
   const parts: MicroPart[] = [
     { id: 'micro-rp-parent', name: 'Parent DNA', kind: `${nm(P.DNA)} across · ${P.TURN} base pairs a turn`, cls: 'organ', color: [0.5, 0.5, 0.62], geometry: fin(merge([parent, topo])), label: at(V(FX - 30, FY + R, 0)),
       clue: 'The double helix that is about to be copied, with the enzyme ahead of it that cuts and rejoins one strand to let the twisting out.',
-      description: `The parent double helix, drawn at the width and pitch measured in this project from a real structure (${nm(P.DNA)} across, a rise of ${P.RISE} nm a base pair, about ${P.TURN} base pairs a turn). Ahead of the fork a topoisomerase, drawn as the ring on the left, cuts one strand or both, lets the helix turn, and seals it again: without it the DNA ahead would be wound ever tighter as the fork opens. Topoisomerase II is the target of etoposide and doxorubicin, and its bacterial counterparts (DNA gyrase and topoisomerase IV) are the target of the quinolone antibiotics.` },
+      description: `The parent double helix, drawn at the textbook width and pitch, which the DNA scene's measurement of a real structure confirms (${nm(P.DNA)} across, a rise of ${P.RISE} nm a base pair, about ${P.TURN} base pairs a turn). Ahead of the fork a topoisomerase, drawn as the ring on the left, cuts one strand or both, lets the helix turn, and seals it again: without it the DNA ahead would be wound ever tighter as the fork opens. Topoisomerase II is the target of etoposide and doxorubicin, and its bacterial counterparts (DNA gyrase and topoisomerase IV) are the target of the quinolone antibiotics.` },
     { id: 'micro-rp-helicase', name: 'Helicase', kind: `the ring that opens the helix · ${drawn}`, cls: 'organ', color: [0.64, 0.391, 0.178], geometry: fin(helicase), label: at(V(FX + 4, FY + P.HELICASE / 2, 0)),
       clue: 'A ring of protein that runs along one strand and prises the two apart, using ATP. Everything else at the fork follows it.',
       description: `The replicative helicase (MCM2-7, with its partners CDC45 and GINS, which together are called CMG): a ring of about ${nm(P.HELICASE)} that encircles the leading-strand template and pulls the duplex apart, one ATP at a time. It is loaded onto the origins of replication in G1 and is only allowed to open once, in S phase, which is how a cell copies its DNA exactly once a cycle. The fork it makes moves at about ${P.FORK_KB_MIN[0]} to ${P.FORK_KB_MIN[1]} kilobases a minute in human cells.` },

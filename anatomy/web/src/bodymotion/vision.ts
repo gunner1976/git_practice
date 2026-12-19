@@ -764,9 +764,9 @@ function buildMoves(ctx: BodyCtx): BodyState[] | null {
     const amp = CARDINAL_DEG_DRAWN, D = dur(amp) * 1000, vMs = VPEAK_MAX * (1 - Math.exp(-amp / VPEAK_A0)), vMj = (1.875 * amp) / dur(amp);
     const maxTors = Math.max(...cR.tors.map((v) => Math.abs(v))) / DEG;
     tracks.push({ kind: 'trace', title: 'Right eye: where it points', x: { label: 'On screen (each saccade drawn as long as a fixation)', unit: 's', min: 0, max: +C.shown.toFixed(1) }, y: { label: 'angle', unit: '°', min: -30, max: 30 }, height: 96, drawn: true, marks: [{ y: 0, label: '' }],
-      series: [{ name: 'To her right (+)', color: '#e0a458', values: deg(cR.yaw.map((v) => -v)) }, { name: 'Up (+)', color: '#7fc4ff', values: deg(cR.pitch) }, { name: 'Torsion, Listing (+ top to her right)', color: '#c9a3ff', values: deg(cR.tors) }] } as TraceTrack);
+      series: [{ name: 'To the right (+)', color: '#e0a458', values: deg(cR.yaw.map((v) => -v)) }, { name: 'Up (+)', color: '#7fc4ff', values: deg(cR.pitch) }, { name: 'Torsion, Listing (+ top to the right)', color: '#c9a3ff', values: deg(cR.tors) }] } as TraceTrack);
     tracks.push({ kind: 'readout', items: [
-      { label: 'Gaze, to her right', unit: '°', values: deg(cR.yaw.map((v) => -v)), digits: 0, sign: true },
+      { label: 'Gaze, to the right', unit: '°', values: deg(cR.yaw.map((v) => -v)), digits: 0, sign: true },
       { label: 'Gaze, up', unit: '°', values: deg(cR.pitch), digits: 0, sign: true },
       { label: 'Torsion (Listing)', unit: '°', values: deg(cR.tors), digits: 1, sign: true },
       { label: `A ${amp}° saccade lasts`, unit: 'ms', text: fmt(D) },
@@ -862,7 +862,7 @@ function buildMoves(ctx: BodyCtx): BodyState[] | null {
     const aR = arc('r'), aL = arc('l'), sR = spikes(1), sL = spikes(-1);
     tracks.push({ kind: 'stream', name: 'Vestibulo-ocular reflex: canal, vestibular and abducens nuclei, eye muscles', colors: [VEST], radius: 0.0008, minPx: 6, brightness: 1.4, lanes: lanes([pulseLane(aR.lr, sR, 4, 0.004), pulseLane(aR.mr, sR, 4, 0.004), pulseLane(aL.lr, sL, 4, 0.004), pulseLane(aL.mr, sL, 4, 0.004)]) });
     const headDeg = sample((x) => (-head(x * life) * 180) / Math.PI, NS);
-    tracks.push({ kind: 'trace', title: 'Head and eyes (in the head), turning to her right +', x: { label: 'Time', unit: 's', min: 0, max: life }, y: { label: 'angle', unit: '°', min: -40, max: 40 }, height: 84, drawn: true, marks: [{ y: 0, label: '' }],
+    tracks.push({ kind: 'trace', title: 'Head and eyes (in the head), turning to the right +', x: { label: 'Time', unit: 's', min: 0, max: life }, y: { label: 'angle', unit: '°', min: -40, max: 40 }, height: 84, drawn: true, marks: [{ y: 0, label: '' }],
       series: [{ name: 'Head', color: '#c8d0dc', values: headDeg }, { name: 'Eyes in the head', color: '#7fe08a', values: eye.map((v) => -(v * 180) / Math.PI) }, { name: 'Gaze in space (head + eyes)', color: '#f5e08a', values: headDeg.map((h, i) => h - (eye[i] * 180) / Math.PI) }] } as TraceTrack);
     tracks.push({ kind: 'readout', items: [
       { label: 'Head turned right', unit: '°', values: headDeg, digits: 0 },

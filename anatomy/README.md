@@ -811,16 +811,16 @@ its lines in `web/src/bodymotion/gutpath.ts`. Every state is labelled **schemati
   thrown back. Readout: 3 waves a minute × 3 mL = 9 mL/min, which would empty a drawn 1 L meal in about 1.9 h, just short of the
   textbook's 2 to 4 h (OpenStax 23.4).
 - **03 Small intestine** (15 s, real time): segmentation drawn as alternating bands of colour at 12 a minute on the
-  duodenum and 8 a minute on the jejunum-ileum mass (OpenStax 23.5); the gallbladder contracts and glows, the pancreas
+  duodenum and 8 a minute on the jejunum and on the ileum (both at the ileal rate: see the note) (OpenStax 23.5); the gallbladder contracts and glows, the pancreas
   glows; bile and pancreatic juice ride the centre lines of the bile duct and the pancreatic duct; the chyme sloshes to and
   fro. Its last phase sends her to the "Intestinal villi" scene under the microscope.
-- **04 Large intestine** (about 18 h, shown in 30 s, uneven): haustral narrowing in alternate stretches of the ascending,
+- **04 Large intestine** (about 35 h, the measured mean, shown in 30 s, uneven): haustral narrowing in alternate stretches of the ascending,
   transverse and descending colon, water taken out (the dots turn from amber to brown at the descending colon), a mass
   movement (the haustra flatten and a long stretch narrows), the rectum and the defecation reflex.
-- **05 The meal, stage by stage** (nine stages of 4.5 s each; about 25 h of life): the whole journey for the quiz, with two
+- **05 The meal, stage by stage** (nine stages of 4.5 s each; about 42 h of life): the whole journey for the quiz, with two
   drawn graphs (the hormones gastrin, secretin, CCK and GIP; what is being digested: carbohydrate, protein, fat) and two
   live numbers (the hours since the first bite and the pH where the meal is). The scale sentence states each stage's factor:
-  chewing slowed about 1.5 times, the stomach sped up about 1,200 times, the large intestine about 7,200 times.
+  chewing slowed about 1.5 times, the stomach sped up about 1,200 times, the large intestine about 14,000 times.
 - **Lines** (`gutpath.ts`). Duodenum, colon (from the bottom of the caecum), rectum (both bodies: the male's is the atlas
   mesh it called the sigmoid colon, see "Gut and male pelvis: parts added"), bile duct and pancreatic duct: `tubeLine` centre lines. The oesophagus: the middles of its slices
   every 5 mm (`tubeLine` strayed where the mesh's rings have gaps). The stomach: drawn through the measured middles of its
@@ -1038,8 +1038,7 @@ the thalamus and the sensory and motor cortex light as a signal arrives. The vie
   Aδ 5–30, C 0.5–2 m/s); the value used inside each range is a named `_DRAWN` choice. Motor axons: measured motor
   conduction velocities (median 57.8, tibial 50.1 m/s: Alanazy et al. 2020), used for the musculocutaneous and for the
   femoral and sciatic nerves as stand-ins. The corticospinal speed is worked out from the central motor conduction time
-  (7 ms to the arm, 14.5 ms to the leg: Jaiser et al. 2015) over this body's drawn path. Synaptic delay 0.5 ms (0.5–1 ms,
-  seen in a search result only). Speeds of second- and third-order neurons inside the cord and brain are drawn (30 m/s).
+  (7 ms to the arm, 14.5 ms to the leg: Jaiser et al. 2015) over this body's drawn path. Synaptic delay 0.5 ms at the Ia synapse and the neuromuscular junction, the textbook figure (a chemical synapse takes at least about 0.3 ms: Kandel, Principles of Neural Science, Table 8-1; the Synapse scenes give 0.15 ms for a fast cerebellar synapse at 37 °C, Sabatini and Regehr 1996). Speeds of second- and third-order neurons inside the cord and brain are drawn (30 m/s).
   Each time is a length measured on this body over a speed, plus the synapses; the readout lists them, and sets the
   computed knee-jerk latency beside the measured one (17.7 ± 3.7 ms in young adults: Khatun et al. 2025) and the
   computed withdrawal beside the measured RIII window (90–150 ms: Rhudy and France 2011).
@@ -1049,9 +1048,9 @@ the thalamus and the sensory and motor cortex light as a signal arrives. The vie
 - **Time scale.** Real signals are far too fast to see (an arm's length in about 15 ms), so every state is slowed by a
   stated factor: touch and reach about 200 times with each step held at least 2.2 s and the decision not to scale; the
   knee jerk 250 times; the withdrawal 100 times; fibre speeds 12 times (the C fibre still takes many seconds).
-- **What is not shown.** The limbs do not move (the nerves view has no bones); a contraction is a colour. One pulse
+- **What is not shown.** The limbs move only after the signals have passed (see above): the kick is timed and sized from measurements, the reach and the withdrawal are drawn; the lines stay where they lie at rest. One pulse
   stands for a volley in many axons; the dots are drawn far larger than axons. The spinal interneuron circuits are drawn as one or two synapses.
-  The withdrawal shows only the hamstrings flexing. The speeds inside the brain are not from a source.
+  In the withdrawal the leg bends at the hip, knee and ankle, but only the hamstrings are lit as the flexors (the hip flexors and tibialis anterior also act). The speeds inside the brain are not from a source.
 - **Quiz.** "Nerve signals: pathways and reflexes" (nervous view): the phases of the knee jerk, and the nerves, tracts and
   areas the signals use.
 
@@ -1214,7 +1213,7 @@ hypogastric plexus, the cord's anterior horn and central canal, and the pons (`o
 - **02 Filling and emptying** (about 4.8 h of life in 42 s, uneven; the scale sentence gives each stage). The bladder grows
   from 50 to 350 mL and empties (its radius as the cube root of the volume over the volume measured on this mesh, kept
   between drawn limits); the detrusor is blue while relaxed and orange while it contracts; the internal and external
-  sphincters, which have no mesh, are coloured patches on the urethra (orange shut, green open). Nerve signals as pulses
+  sphincters are coloured patches on the urethra (orange shut, green open; the male's modelled external sphincter is not yet used). Nerve signals as pulses
   (one side only): stretch afferents in the pelvic splanchnic nerves into the sacral cord and up a drawn line in the
   central canal to the periaqueductal grey and the pons; the guarding reflex (sympathetic T11–L2 by the hypogastric
   nerve; somatic S2–S4 by the pudendal nerve); then the pontine micturition centre down the cord and the parasympathetic
@@ -1447,12 +1446,10 @@ and cortex. Two motions, `hearing` and `auditorypath`, in `web/src/bodymotion/he
   mm: real movements are nanometres (hair bundles respond to nanometre deflections, Fettiplace 2017), so every movement
   is magnified enormously.
 - **Drawn.** The ear canal (straight out from the eardrum); the coil of the cochlea (2.5 turns inside the atlas's bony
-  shell about its axis of least spread, from the end by the vestibule: the atlas models the shell, not the duct); where
-  each pitch peaks along it (an exponential map between 20 Hz at the apex and 20 kHz at the base: the real map is almost
-  exponential, Greenwood 1990; Skinner et al. 2002 for the range and the length); the fluid ring in the lateral
+  shell about its axis of least spread, from the end by the vestibule: the atlas models the shell, not the duct); the fluid ring in the lateral
   semicircular canal, how far it lags and the vestibular firing rates; the superior olives, trapezoid body, lateral
   lemnisci and acoustic radiation; how the 13 ms to the first cortical response (MEG, Parkkonen et al. 2009) is shared
-  out between the steps. Greenwood's constants, and the latencies of the auditory brainstem response, are not cited: the
+  out between the steps. The latencies of the auditory brainstem response are not cited (Greenwood's constants are, through Sridhar et al. 2006): the
   full texts could not be read (Europe PMC's full-text service failed and the NCBI pages refused automated access).
 - **The states.** Ear: **01 Sound into the inner ear** (four cycles of a 1 kHz tone, each cycle shown in 4 s:
   compressions down the canal, eardrum, malleus and incus as a lever, the stapes at the oval window, a wave up the coil,
