@@ -160045,7 +160045,7 @@
    "optional": false,
    "tris_source": 660,
    "tris": 660,
-   "description": "The root of each corpus cavernosum, fixed along the inferior border of the ischiopubic ramus, under the ischiocavernosus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Drawn along this body's scanned ramus, 52 mm long and 8.7 mm wide at its root, the pooled means of 21 studies (Longhurst et al. 2023). Modelled in-house on the scanned pelvis: its course is approximate.",
+   "description": "The root of each corpus cavernosum, fixed along the inferior border of the ischiopubic ramus, under the ischiocavernosus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Drawn along this body's scanned ramus, 52 mm long, the pooled mean length of 21 studies (Longhurst et al. 2023); their pooled mean width, 8.7 mm, is used as its width at the root, tapering to 4 mm. Modelled in-house on the scanned pelvis: its course is approximate.",
    "sex": "f",
    "frame": "f",
    "bbox": {
@@ -160231,7 +160231,7 @@
    "optional": false,
    "tris_source": 660,
    "tris": 660,
-   "description": "The root of each corpus cavernosum, fixed along the inferior border of the ischiopubic ramus, under the ischiocavernosus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Drawn along this body's scanned ramus, 52 mm long and 8.7 mm wide at its root, the pooled means of 21 studies (Longhurst et al. 2023). Modelled in-house on the scanned pelvis: its course is approximate.",
+   "description": "The root of each corpus cavernosum, fixed along the inferior border of the ischiopubic ramus, under the ischiocavernosus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Drawn along this body's scanned ramus, 52 mm long, the pooled mean length of 21 studies (Longhurst et al. 2023); their pooled mean width, 8.7 mm, is used as its width at the root, tapering to 4 mm. Modelled in-house on the scanned pelvis: its course is approximate.",
    "sex": "f",
    "frame": "f",
    "bbox": {

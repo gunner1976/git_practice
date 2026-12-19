@@ -2350,8 +2350,8 @@ sphincter nearer the opening (spans and thicknesses drawn). Their cards and musc
 name episiotomy, obstetric anal sphincter injury and the pudendal block; the female perineum quiz topic asks the
 perineal body, the bulbospongiosus, the greater vestibular gland and the external anal sphincter.
 - **The crura of the clitoris** (`female_parts.py`, `crus_course`) run from the root of the body of the clitoris along the
-  inferior (inferomedial) border of each scanned ischiopubic ramus towards the ischial tuberosity, 52.4 mm long and 8.7 mm
-  wide at the root, tapering to 4 mm: the pooled means of 21 studies (Longhurst et al. 2023, Clin Anat, doi
+  inferior (inferomedial) border of each scanned ischiopubic ramus towards the ischial tuberosity, 52.4 mm long (the pooled mean length of 21 studies), and at the root as wide as their pooled mean width,
+  8.7 mm, tapering to 4 mm (Longhurst et al. 2023, Clin Anat, doi
   10.1002/ca.24113; abstract opened). The ramus's border is found in slices of the scanned hip bone; the crus's surface is
   drawn 1 mm off it (`CRUS_GAP_DRAWN`; measured on the export: 0.2 to 2.8 mm over its back four fifths) and at least 5.7 mm
   under the skin. Before, each crus was a straight chord 31 mm long standing 9 to 17 mm off the bone. The ischiocavernosus is
