@@ -157625,7 +157625,7 @@
    "optional": false,
    "tris_source": 2224,
    "tris": 2224,
-   "description": "The yellowish spot at the centre of the retina, on the line of sight, about 5 mm across: the part used for detailed, central vision. It is rich in cones. From a scan: the eye of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "description": "The yellowish spot at the centre of the retina, on the line of sight, about 5 mm across: the part used for detailed, central vision. Its centre, the fovea, holds the eye's densest cones; across the macula as a whole rods still outnumber them. From a scan: the eye of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
    "kind": "centre of the retina",
    "file": "eye.glb",
    "color": [
@@ -157666,7 +157666,7 @@
    "optional": false,
    "tris_source": 226,
    "tris": 226,
-   "description": "The pit in the middle of the macula: only cones, packed as tightly as they go, with the other layers of the retina swept aside. Vision is sharpest here. Each cone has nearly its own line to the brain. From a scan: the eye of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "description": "The pit in the middle of the macula: cones packed as tightly as they go, with no rods at all in its central floor (the foveola), with the other layers of the retina swept aside. Vision is sharpest here. Each cone has nearly its own line to the brain. From a scan: the eye of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
    "kind": "cones only",
    "file": "eye.glb",
    "color": [
@@ -157948,7 +157948,7 @@
    "optional": false,
    "tris_source": 2224,
    "tris": 2224,
-   "description": "The yellowish spot at the centre of the retina, on the line of sight, about 5 mm across: the part used for detailed, central vision. It is rich in cones. From a scan: the eye of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "description": "The yellowish spot at the centre of the retina, on the line of sight, about 5 mm across: the part used for detailed, central vision. Its centre, the fovea, holds the eye's densest cones; across the macula as a whole rods still outnumber them. From a scan: the eye of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
    "kind": "centre of the retina",
    "file": "eye.glb",
    "color": [
@@ -157989,7 +157989,7 @@
    "optional": false,
    "tris_source": 226,
    "tris": 226,
-   "description": "The pit in the middle of the macula: only cones, packed as tightly as they go, with the other layers of the retina swept aside. Vision is sharpest here. Each cone has nearly its own line to the brain. From a scan: the eye of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
+   "description": "The pit in the middle of the macula: cones packed as tightly as they go, with no rods at all in its central floor (the foveola), with the other layers of the retina swept aside. Vision is sharpest here. Each cone has nearly its own line to the brain. From a scan: the eye of the Visible Human Male (HuBMAP Human Reference Atlas, CC BY 4.0), placed in this body.",
    "kind": "cones only",
    "file": "eye.glb",
    "color": [
