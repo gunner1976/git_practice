@@ -708,8 +708,10 @@ numbers. `web/src/bodymotion/gait.ts`.
 - **The three states.** 01 normal walking and 02 fast walking, each one stride played four times slower than life,
   labelled **computed** (recorded means, applied to this body); 03 phase by phase, the comfortable stride with each of
   its eight phases stretched to 2.5 s.
-- **What is still simplified or drawn, said in the player's note.** The knee is a plain hinge (no screw-home turn, the
-  kneecap moves with the tibia) and the foot turns only at the ankle and the toes (no inversion or eversion); the trunk
+- **What is still simplified or drawn, said in the player's note.** The knee is a fixed hinge with no femoral rollback
+  (the tibia's screw-home turn is worked out from the recorded knee angle with Leszko's means, and the kneecap tilts
+  two thirds as far as the knee and glides on the femur, as in a muscle's action: `bodymotion/patella.ts`; the elbow
+  bends about its oblique axis) and the foot turns only at the ankle and the toes (no inversion or eversion); the trunk
   turns at two levels and its forward lean against the pelvis is not applied; the shoulder blade moves with the thorax;
   the forearm's mid-position (80° from the rest pose's full supination) and the fingers' curl (20° and 30°) are drawn,
   Plug-in Gait not measuring them; the shoulder's own rotation and the wrist are not applied; the left side copies the
@@ -880,12 +882,13 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
 - **A muscle's action.** The muscle is lit gold (a little even at rest, so it can be found); it contracts, glows and
   thickens as its joint moves through the movement's normal range; it holds at the end, and the joint comes back. How
   it comes back depends on gravity, standing in the anatomical position (`gravity` in the table): a limb raised against
-  gravity (shoulder flexion, extension and abduction, elbow flexion, hip flexion, extension and abduction, knee flexion,
-  and knee extension from sitting) is *lowered by the same muscle lengthening*: the third step is "Lowering
+  gravity, judged from the start position shown, standing (shoulder flexion, extension and abduction, elbow flexion,
+  wrist flexion, extension and deviation with the hand hanging, hip flexion, extension, abduction and adduction, knee
+  flexion, ankle dorsiflexion of the free foot) is *lowered by the same muscle lengthening*: the third step is "Lowering
   (eccentric)", the muscle stays gold at 0.6 of its lifting brightness (`ECCENTRIC_SHARE_DRAWN`: lengthening
   contractions need less activation and lower firing rates, Duchateau and Enoka 2016, J Exp Biol 219:197; the share is
   drawn) and only relaxes once the limb is back. A movement gravity makes by itself (shoulder adduction, elbow extension,
-  the neck's flexion, extension and side bend) says so: the muscle works as shown only against resistance, and the way
+  knee extension with the thigh upright, plantarflexion of the free foot, the neck's flexion, extension and side bend) says so: the muscle works as shown only against resistance, and the way
   back is made by the antagonists. Otherwise the muscle relaxes and the antagonists bring the joint back. Every movement
   follows the minimum-jerk profile of voluntary movement, 10u³ − 15u⁴ + 6u⁵ (Flash and Hogan 1985, J Neurosci 5:1688):
   a bell-shaped speed, not the smoothstep used before. The other muscles that make the same movement glow green, the antagonists blue as they are stretched. The
@@ -936,13 +939,22 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
 - **Joints as they move, measured on this body** (`web/src/bodymotion/patella.ts`, shared with the movement rig, and
   exported for walking to adopt):
   - *Raising the arm* goes to the full 180°. Past 30° the shoulder blade turns upwards on the chest, 2° for every 3° at
-    the shoulder joint (60° of blade and 120° of joint in all: the classic 2:1 rhythm over the whole movement, Inman
-    1944), about the movement rig's axis; the arm's limb track turns the blade
+    the shoulder joint (60° of blade and 120° of joint in all). Inman (1944) describes a variable "setting phase" (the
+    first 30° of abduction or 60° of flexion) and then a roughly constant 2:1 of joint to blade; the app simplifies the
+    setting phase to none of the blade in the first 30° for both movements. About the movement rig's axis; the arm's limb track turns the blade
     first and the shoulder joint then by the rest, so the arm's angle against the trunk is the one asked for. The
     region that rides with the blade (its muscles and the skin over it, behind a plane 35° forward of the frontal plane
     just in front of the blade, so the serratus on the ribs, the ribs and the lungs stay) is a new `girdle` region of
     an arm limb in the engine (`Limb.girdle`, carried by the first hinge only). The collar bone follows the acromion as
     a rigid track. Serratus anterior and trapezius, the blade's upward rotators, glow green with its turn.
+    The armpit follows the movement rig's rule for the folds (in the engine, for every arm, walking's too): the hinges
+    at the shoulder joint are taken together; tissue that belongs to the arm only in part turns by its share about its
+    own anchor on the humerus (at its level, at most 100 mm down) and is carried by that anchor as far, instead of
+    being twisted about the joint's centre; trunk tissue within 30 to 100 mm of the humerus's line (the tendons of
+    pectoralis major, latissimus dorsi and teres major) is drawn after its anchor without turning, the serratus on the
+    ribs staying. This removed the crumpled flap behind the shoulder at 150 to 180°; under a fully raised arm the
+    stretched sheets of latissimus and the armpit's skin still show their inner faces in places (no sliding of one
+    muscle over another).
   - *The knee.* The kneecap is no longer welded to the shank: it tilts two thirds as far as the knee bends (Hamai et
     al. 2013, Int Orthop 37:1477, nine knees), and it stays on the femur, its back square to the femur's surface (read
     round the centre of a circle fitted to the groove, in the kneecap's strip, on this body's mesh), so it glides down
@@ -954,7 +966,9 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
     fixed-hinge knee is from a real one. Solving for a ligament of fixed length instead was tried first: on this hinge it carried the
     kneecap round behind the groove, into the condyles. The tibia turns inwards
     about a vertical line through its medial condyle as the knee bends, 10° by 30° (drawn), then to 16.5° at 120° and
-    26.5° at 150° in men, 33.6° in women (Leszko et al. 2011, Clin Orthop 469:95, 72 knees, weight-bearing): read
+    23.7° at 146° in men and 29.4° at 152° in women, their net change from full extension to maximum flexion (Leszko et
+    al. 2011, Clin Orthop 469:95, Table 3, 72 knees, weight-bearing; their 26.5° and 33.6° are the absolute range over the
+    bend): read
     backwards, the screw-home mechanism that locks the straight knee.
   - *The elbow* bends about the line through the centres of the trochlea and the capitulum (spheres fitted to the
     lowest 30 mm of the humerus): oblique, so the forearm's angle out from the arm (the carrying angle) closes as it

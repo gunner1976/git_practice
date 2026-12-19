@@ -105,7 +105,7 @@ export const JOINTS: JointDef[] = [
     { key: 'flex', label: 'flexion', min: -5, max: 135, rest: 0, neg: 'hyperextension', pos: 'flexion' } ] },
   { key: 'ankle', label: 'Ankle', sided: true, dofs: [
     { key: 'flex', label: 'plantarflexion / dorsiflexion', min: -20, max: 50, rest: 0, neg: 'dorsiflexion', pos: 'plantarflexion' },
-    { key: 'inv', label: 'inversion / eversion (subtalar joint)', min: -15, max: 35, rest: 0, neg: 'eversion', pos: 'inversion' } ] },
+    { key: 'inv', label: 'inversion / eversion (foot, turned about the subtalar axis)', min: -15, max: 35, rest: 0, neg: 'eversion', pos: 'inversion' } ] },
   { key: 'toes', label: 'Toes (all five together)', sided: true, group: TOES.map((t) => t[0]), dofs: TOE_DOFS },
   ...TOES.map(([key, label]) => ({ key, label, sided: true, dofs: TOE_DOFS })),
 ];

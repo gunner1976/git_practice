@@ -18,8 +18,9 @@
  *              gender an influencing factor? Clin Orthop Relat Res 2011;469:95-106 (PMC3008894; full text opened): 72
  *              healthy knees, weight-bearing deep knee bend, fluoroscopy. "the tibia internally rotated with increasing
  *              flexion"; "The largest amounts of external rotation [of the femur on the tibia] were observed between full
- *              extension and 30 degrees of flexion"; range from full extension to maximum flexion 26.5 degrees (Caucasian
- *              men), 33.6 (Caucasian women); "the knee continues to rotate an additional 10 degrees externally when flexed
+ *              extension and 30 degrees of flexion"; femoral rotation on the tibia (their Table 3) +0.7 degrees (Caucasian men) and
+ *              +0.2 (Caucasian women) at full extension, -23.0 and -29.2 at maximum flexion (146.1 and 151.6 degrees): a net
+ *              tibial internal rotation of 23.7 (men) and 29.4 (women) (their 26.5 and 33.6 are the absolute range over the bend); "the knee continues to rotate an additional 10 degrees externally when flexed
  *              above 120 degrees". Per-angle values are only in a figure, not read.
  *   CARRYING   Shrestha SK et al. Comparison of carrying angle of elbow between patients with and without lateral
  *              epicondylitis. JNMA J Nepal Med Assoc 2025;63:52-56 (PMC11930043; abstract opened): normal group (radiographs,
@@ -163,18 +164,18 @@ export function patellaTravel(path: PatellaPath, flex: number): number {
 // ---------------------------------------------------------------- the tibia's turn with flexion (screw-home)
 /**
  * The tibia's internal rotation against the femur (degrees, from full extension) at a knee flexion (degrees). Anchors:
- * LESZKO's whole range, 26.5 degrees (men) or 33.6 (women) at maximum flexion (taken as 150 degrees), 10 degrees of it
- * above 120 degrees; most of the rest between 0 and 30 degrees: 10 degrees at 30 is drawn (LESZKO gives no number
+ * LESZKO's net rotation from full extension to maximum flexion, 23.7 degrees at 146.1 (men) or 29.4 at 151.6 (women), 10
+ * degrees of it above 120 degrees (their general statement, used for both); most of the rest between 0 and 30 degrees: 10 degrees at 30 is drawn (LESZKO gives no number
  * there). Read the other way, from flexion to full extension, it is the screw-home mechanism: the tibia turns outwards
  * in the last 30 degrees of extension and the knee locks; popliteus unlocks it.
  */
 export const SCREW_HOME_DRAWN = { at30: 10 };
-export const TIBIAL_ROTATION_LESZKO = { m: { total: 26.5, above120: 10 }, f: { total: 33.6, above120: 10 }, max: 150 };
+export const TIBIAL_ROTATION_LESZKO = { m: { total: 0.7 + 23.0, above120: 10, max: 146.1 }, f: { total: 0.2 + 29.2, above120: 10, max: 151.6 } };
 export function tibialRotation(flexDeg: number, sex: 'm' | 'f' = 'm'): number {
   const L = TIBIAL_ROTATION_LESZKO[sex], at120 = L.total - L.above120, a30 = SCREW_HOME_DRAWN.at30, x = Math.max(0, flexDeg);
   if (x <= 30) { const u = x / 30; return a30 * (2 * u - u * u); }   // steep at first, levelling at 30 (its slope there meets the next stretch's): drawn shape
   if (x <= 120) return a30 + (at120 - a30) * (x - 30) / 90;
-  return at120 + L.above120 * Math.min(1, (x - 120) / (TIBIAL_ROTATION_LESZKO.max - 120));
+  return at120 + L.above120 * Math.min(1, (x - 120) / (L.max - 120));
 }
 
 // ---------------------------------------------------------------- the elbow's flexion axis

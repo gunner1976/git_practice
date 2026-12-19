@@ -42,6 +42,7 @@
 import { sample, type Curve, type DeformTrack, type Limb, type LimbsTrack, type Motion, type MotionPhase, type Readout, type Track, type TraceTrack, type Vec3, type VectorTrack } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
 import { FUKUCHI, VAN_CRIEKINGE } from './gaitdata.ts';
+import { measureElbowAxis, measurePatella, patellaCurves, tibialRotation, type PatellaPath } from './patella.ts';
 
 // ---------------------------------------------------------------- the phases and how they are found
 /** The gait cycle. measured: "The stance phase constitutes approximately 60 % of the gait cycle and is subdivided into initial contact (heel strike), loading response, mid-stance, terminal stance and pre-swing. Both feet are on the ground at the beginning and end of the stance phase. Each of these two double support periods lasts for approximately 10–12 % of the gait cycle. The swing phase takes up about 40 % of the gait cycle and is subdivided into initial swing (toe-off), mid-swing (tibia vertical) and terminal swing"; "each arm swings in the direction opposite to that of its ipsilateral leg" (Pirker and Katzenschlager 2017, Wien Klin Wochenschr 129:81; https://pmc.ncbi.nlm.nih.gov/articles/PMC5318488/). The recorded events below (FUKUCHI) give 61–62 % and 11–12 % at comfortable speed, inside or near those */
@@ -191,7 +192,11 @@ export interface LimbGeo {
   radialHead: Vec3; ulnarHead: Vec3; mcp: Line; pip: Line;
   /** the arm at rest (this atlas's pose), degrees: shoulder flexion and abduction, elbow flexion, as Plug-in Gait would measure them */
   rest: { flex: number; abd: number; elbow: number };
+  /** the knee and the elbow as they really move (./patella.ts, measured on this body): the kneecap's path in the femoral groove, the elbow's oblique axis through the trochlea and the capitulum; and whose mean tibial rotation to use */
+  patella: PatellaPath | null; elbowAxis: { centre: Vec3; axis: Vec3 }; sex: 'm' | 'f';
 }
+/** the tibia turns about a vertical line through its medial condyle (the medial pivot): this far medial of the knee's centre, metres. Drawn (as in the muscle-action motion) */
+const MEDIAL_PIVOT_DRAWN = 0.019;
 function limbGeo(ctx: BodyCtx, S: Side): LimbGeo {
   const sd = S.s > 0 ? 'l' : 'r', s = S.s, P = (ref: string) => ctx.points(`${ref}@${sd}`);
   const cat = (refs: string[], max?: number) => { const parts = refs.map((r) => ctx.points(`${r}@${sd}`)); const n = parts.reduce((a, p) => a + p.length, 0), out = new Float32Array(n); let k = 0; for (const p of parts) { out.set(p, k); k += p.length; } if (!max || out.length / 3 <= max) return out; const step = Math.ceil(out.length / 3 / max); return only(out, (() => { let i = 0; return () => i++ % step === 0; })()); };
@@ -210,10 +215,15 @@ function limbGeo(ctx: BodyCtx, S: Side): LimbGeo {
   const radius = P('Radius'), ulna = P('Ulna');
   const v = sub(S.elbow, S.shoulder), w = sub(S.wrist, S.elbow);
   const sag = (a: Vec3) => Math.atan2(a[2], -a[1]) / DEG;
+  // the kneecap's path (on the patellar ligament's recorded footprints where they are loaded) and the elbow's axis
+  const fo = P('Patellar ligament origin'), fi = P('Patellar ligament insertion'), femur = P('Femur'), tibia = P('Tibia'), pat = P('Patella');
+  const patella = femur.length >= 9 && tibia.length >= 9 && pat.length >= 9 ? measurePatella(femur, tibia, pat, S.knee, fo.length >= 3 && fi.length >= 3 ? { origin: centroid(fo), insertion: centroid(fi) } : null) : null;
+  const ea = measureElbowAxis(P('Humerus'), s, S.elbow, S.shoulder, S.wrist);
   return {
     S, sd, mtp, fwd, rear: cat(FOOT_REAR, 700), toes: cat(TOES, 300),
     radialHead: least(radius, (_x, y) => -y), ulnarHead: least(ulna, (_x, y) => y), mcp, pip,
     rest: { flex: sag(v), abd: Math.atan2(s * v[0], -v[1]) / DEG, elbow: sag(w) - sag(v) },
+    patella, elbowAxis: { centre: ea.measured ? ea.centre : S.elbow, axis: ea.axis }, sex: ctx.sex,
   };
 }
 
@@ -320,7 +330,7 @@ function toeCurve(g: Stride, pitch: (u: number) => number) {
   const atOff = Math.max(0, -pitch(g.toeOff));
   return (u: number) => { u = wrap(u); if (u >= g.heelOff && u <= g.toeOff) return Math.max(0, -pitch(u)); if (u > g.toeOff) return atOff * (1 - smooth((u - g.toeOff) / TOE_BACK_DRAWN)); return 0; };
 }
-/** The leg's hinges at the fraction u (degrees), outermost first: hip flexion, adduction, rotation, knee, ankle, toes */
+/** The leg's hinges at the fraction u (degrees), outermost first: hip flexion, adduction, rotation, knee, the tibia's turn that goes with the knee's flexion (screw-home, ./patella.ts), ankle, toes */
 function legHinges(G0: LimbGeo) {
   const S = G0.S, s = S.s, thigh = unit(sub(S.knee, S.hip));
   return [
@@ -328,19 +338,24 @@ function legHinges(G0: LimbGeo) {
     { name: 'hip adduction', centre: S.hip, axis: [0, 0, -s] as Vec3, along: thigh, ...WHOLE },
     { name: 'hip rotation', centre: S.hip, axis: mul(thigh, s), along: thigh, ...WHOLE },
     { name: 'knee', centre: S.knee, axis: X, along: DOWN, from: -KNEE_EASE_DRAWN, to: KNEE_EASE_DRAWN },
+    { name: 'tibial rotation', centre: [S.knee[0] - s * MEDIAL_PIVOT_DRAWN, S.knee[1], S.knee[2]] as Vec3, axis: [0, -s, 0] as Vec3, along: DOWN, from: -KNEE_EASE_DRAWN, to: KNEE_EASE_DRAWN },
     { name: 'ankle', centre: S.ankle, axis: NX, along: DOWN, from: -ANKLE_EASE_DRAWN, to: ANKLE_EASE_DRAWN },
     { name: 'toes', centre: G0.mtp.c, axis: G0.mtp.axis, along: G0.fwd, ...TOE_EASE_DRAWN },
   ];
 }
-const legAngles = (g: Stride, toe: (u: number) => number) => [g.hipFlex, g.hipAdd, g.hipRot, g.knee, g.ankle, toe];
+/** the leg's angles (degrees) over the stride: the recorded ones, and the tibia's rotation worked out from the recorded knee flexion (LESZKO, ./patella.ts) */
+const legAngles = (g: Stride, toe: (u: number) => number, sex: 'm' | 'f') => [g.hipFlex, g.hipAdd, g.hipRot, g.knee, (u: number) => tibialRotation(g.knee(u), sex), g.ankle, toe];
 /** A leg: its six hinges with their curves (the left leg half a stride later: `shift`) */
 export function leg(G0: LimbGeo, g: Stride, toe: (u: number) => number, at: Sampler, shift: number): Limb {
-  const sd = G0.sd, f = legAngles(g, toe);
+  const sd = G0.sd, f = legAngles(g, toe, G0.sex), hinges = legHinges(G0).map((h, k) => ({ ...h, curve: at((u) => f[k](u) * DEG, shift) }));
+  // the kneecap: carried by the thigh, tilting two thirds as far as the knee bends and gliding on the femur (./patella.ts), not welded to the tibia
+  const pc = G0.patella ? patellaCurves(G0.patella, hinges[3].curve.map((v) => Math.max(0, v))) : null;
+  const kneecap = G0.patella && pc ? { parts: [`Patella@${sd}`], depth: 3, turn: { centre: G0.patella.middle, axis: X, curve: pc.turn, shift: pc.shift } } : { parts: [`Patella@${sd}`], depth: 5 };
   return {
     kind: 'leg', side: sd,
     groin: { at: G0.S.hip, dir: unit([G0.S.s * GROIN_DRAWN.out, -1, 0]), from: GROIN_DRAWN.from, to: GROIN_DRAWN.to },
-    hinges: legHinges(G0).map((h, k) => ({ ...h, curve: at((u) => f[k](u) * DEG, shift) })),
-    bones: [{ parts: [`Femur@${sd}`], depth: 3 }, { parts: ['Tibia', 'Fibula', 'Patella'].map((b) => `${b}@${sd}`), depth: 4 }, { parts: TOES.map((b) => `${b}@${sd}`), depth: 6 }, { parts: [`Bones of foot.g@${sd}`], depth: 5 }],
+    hinges,
+    bones: [{ parts: [`Femur@${sd}`], depth: 3 }, { parts: ['Tibia', 'Fibula'].map((b) => `${b}@${sd}`), depth: 5 }, kneecap, { parts: TOES.map((b) => `${b}@${sd}`), depth: 7 }, { parts: [`Bones of foot.g@${sd}`], depth: 6 }],
   };
 }
 /** An arm: the trunk's four hinges (if the trunk turns), then shoulder flexion and abduction (recorded, less this atlas's rest pose), elbow, the forearm held at mid-position, and the relaxed fingers */
@@ -351,7 +366,7 @@ export function arm(G0: LimbGeo, g: Stride, at: Sampler, shift: number, T: Trunk
   const own = [
     { name: 'shoulder flexion', centre: S.shoulder, axis: NX, curve: at((u) => (g.shoulder(u) - r.flex) * DEG, shift) },
     { name: 'shoulder abduction', centre: S.shoulder, axis: [0, 0, s] as Vec3, curve: at((u) => (g.shoulderAbd(u) - r.abd) * DEG, shift), along: upper, ...WHOLE },
-    { name: 'elbow', centre: S.elbow, axis: NX, curve: at((u) => (g.elbow(u) - r.elbow) * DEG, shift), along: fore, from: -ELBOW_EASE_DRAWN, to: ELBOW_EASE_DRAWN },
+    { name: 'elbow', centre: G0.elbowAxis.centre, axis: G0.elbowAxis.axis, curve: at((u) => (g.elbow(u) - r.elbow) * DEG, shift), along: fore, from: -ELBOW_EASE_DRAWN, to: ELBOW_EASE_DRAWN },   // (the oblique axis through the trochlea and the capitulum: ./patella.ts)
     { name: 'forearm pronation', centre: G0.radialHead, axis: mul(unit(sub(G0.ulnarHead, G0.radialHead)), s), curve: [PRONATION_DRAWN * DEG, PRONATION_DRAWN * DEG], along: fore, from: 0.01, to: PRO_TWIST_DRAWN * len(sub(S.wrist, G0.radialHead)) },
     { name: 'knuckles', centre: G0.mcp.c, axis: G0.mcp.axis, curve: [MCP_DRAWN * DEG, MCP_DRAWN * DEG], along: hand, from: -FINGER_EASE_DRAWN, to: FINGER_EASE_DRAWN },
     { name: 'finger joints', centre: G0.pip.c, axis: G0.pip.axis, curve: [PIP_DRAWN * DEG, PIP_DRAWN * DEG], along: hand, from: -FINGER_EASE_DRAWN, to: FINGER_EASE_DRAWN },
@@ -396,10 +411,10 @@ export function walker(ctx: BodyCtx, speed: 'comfortable' | 'fast'): Walker | nu
   const unturnRoot = (p: Vec3, u: number) => { p = turn(p, hips, X, -g.pelvisTilt(u) * DEG); p = turn(p, hips, Z, g.pelvisObl(u) * DEG); return turn(p, hips, Y, -g.pelvisRot(u) * DEG); };
   // a foot's points through its leg's chain (at the leg's own fraction of the stride) and the root's turn
   const chain = (sd: 'l' | 'r', P: Float32Array, u: number, toe: number | null) => {
-  const v = sd === 'r' ? u : u - opp, H = hinges[sd], a = [g.hipFlex(v), g.hipAdd(v), g.hipRot(v), g.knee(v), g.ankle(v), toe ?? 0].map((x) => x * DEG), out: Vec3[] = [];
+  const v = sd === 'r' ? u : u - opp, H = hinges[sd], a = [g.hipFlex(v), g.hipAdd(v), g.hipRot(v), g.knee(v), tibialRotation(g.knee(v), ctx.sex), g.ankle(v), toe ?? 0].map((x) => x * DEG), out: Vec3[] = [];
     for (let i = 0; i < P.length; i += 3) {
       let p: Vec3 = [P[i], P[i + 1], P[i + 2]];
-      for (let k = toe === null ? 4 : 5; k >= 0; k--) p = turn(p, H[k].centre, H[k].axis as Vec3, a[k]);
+      for (let k = toe === null ? 5 : 6; k >= 0; k--) p = turn(p, H[k].centre, H[k].axis as Vec3, a[k]);
       out.push(turnRoot(p, u));
     }
     return out;
@@ -605,7 +620,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: u(7), name: 'Terminal swing', text: `The hamstrings contract while they lengthen, braking the swinging leg before the heel lands; the quadriceps straighten the knee and tibialis anterior sets the foot for heel strike. The arms swing opposite the legs throughout, the hands hanging with the palms towards the thighs: this arm is furthest forward as this leg is furthest back. The trunk turns against the pelvis, so that the shoulders turn the other way from the hips, and the head stays nearly still. The erector spinae fire around each heel strike, holding the trunk upright as it is jolted.${emg(7)}${more(7)}` },
     ];
   };
-  const simplified = `Simplified: the knee is a plain hinge (no turning or sideways tilt of the knee, and the kneecap moves with the tibia) and the foot turns only at the ankle and the toes (no inversion or eversion); the trunk turns at two levels of the spine, the head at the atlas; the shoulder blade moves with the thorax; the left side copies the right half a stride later; the trunk, head, arms and EMG are another group's (mostly women), at its own speed, fitted to the stride by its fraction; the forearm's mid-position and the fingers' curl are drawn, not recorded; the body does not travel forwards (as on a treadmill). Bones turn whole; muscle, skin and everything soft follow by weights eased across each joint, so they stretch at the groin and fold behind the knee, may pass a little into one another there, and are not thickened as a muscle shortens; seven recorded muscles are lit (gluteus medius and maximus, iliopsoas and soleus were not recorded in these sets and stay unlit).`;
+  const simplified = `Simplified: the knee is a fixed hinge with no femoral rollback and no sideways tilt; the tibia's internal rotation with flexion (the screw-home mechanism, read backwards) is worked out from the recorded knee angle (Leszko 2011 means), not recorded; the kneecap tilts two thirds as far as the knee bends (Hamai 2013) and glides on this femur's surface; the elbow bends about its oblique axis measured on this body; and the foot turns only at the ankle and the toes (no inversion or eversion); the trunk turns at two levels of the spine, the head at the atlas; the shoulder blade moves with the thorax; the left side copies the right half a stride later; the trunk, head, arms and EMG are another group's (mostly women), at its own speed, fitted to the stride by its fraction; the forearm's mid-position and the fingers' curl are drawn, not recorded; the body does not travel forwards (as on a treadmill). Bones turn whole; muscle, skin and everything soft follow by weights eased across each joint, so they stretch at the groin and fold behind the knee, may pass a little into one another there, and are not thickened as a muscle shortens; seven recorded muscles are lit (gluteus medius and maximus, iliopsoas and soleus were not recorded in these sets and stay unlit).`;
   const note = (lead: string, W: Walker) => `${lead} The shapes are the atlas's; the joint angles are the means of young adults walking (pelvis, hip, knee, ankle: ${W.d.n} young ${who}, Fukuchi 2018; trunk, head, shoulder and elbow: ${V.nUpper} young adults, Van Criekinge 2023), applied at joint centres measured on this body's bones. The arrows are the recorded ground reaction force under each foot (${fmt(GRF_M_PER_BW_DRAWN * 100)} cm for the body's weight), drawn from where this body's foot touches the floor; the green dot is the centre of mass, its rise, sway and surge worked out from that force, placed at the recorded mean height above the hips (Van Criekinge). The lit muscles show their recorded EMG (${V.nEmg.TA} people, Van Criekinge 2023), each on its own scale, brighter for more. ${measured} ${simplified}`;
   const scaleText = (d: Speed) => `The stride time is the participants' mean (${fmt(d.stride[0], 2)} ± ${fmt(d.stride[1], 2)} s). The trunk, head and arm angles and the EMG were recorded in another group at its preferred speed (toe off at about 60 %) and are fitted to this stride by its fraction, not its seconds.`;
 
