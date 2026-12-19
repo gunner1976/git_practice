@@ -68,8 +68,10 @@ export const skinUniforms = {
  *  thin, darker and redder-brown than the thigh, rugose from the dartos under it, with a median raphe. `tint` multiplies the
  *  photograph's tone where the pigment is full; rugae of the order of `1000/rugaePerM` mm apart, running across the body, `rugaeDepthM`
  *  deep; the raphe a groove `rapheHalfM` wide either side of the midline and `rapheDepthM` deep; rougher by `matte` and with
- *  `sheenCut` less of the skin's sheen (its bright rim at grazing angles, which on this coarse, strongly curved surface read as a white edge) */
-export const SKIN_GENITAL_DRAWN = { tint: [0.74, 0.6, 0.56] as [number, number, number], rugaePerM: 380, rugaeAcross: 70, rugaeDepthM: 0.0005, rugaeDarken: 0.18, rapheHalfM: 0.0012, rapheDepthM: 0.0003, rapheDarken: 0.2, matte: 0.15, sheenCut: 0.75 };
+ *  `sheenCut` less of the skin's sheen (its bright rim at grazing angles, which on this coarse, strongly curved surface read as a white edge),
+ *  and `coatCut` less of its thin oily coat (the clearcoat's reflection at grazing angles gave the pale rim along the lower edge of the
+ *  scrotum: matt skin, as `matte` already makes it, has no film to reflect). The tint was 0.74, 0.60, 0.56, which barely showed (panel round 3) */
+export const SKIN_GENITAL_DRAWN = { tint: [0.6, 0.46, 0.42] as [number, number, number], coatCut: 0.85, rugaePerM: 380, rugaeAcross: 70, rugaeDepthM: 0.0005, rugaeDarken: 0.18, rapheHalfM: 0.0012, rapheDepthM: 0.0003, rapheDarken: 0.2, matte: 0.15, sheenCut: 0.75 };
 /** the relief map's tile, metres a side, and the slope at the ends of its range (pipeline/skin/detail_map.py, TILE_MM, SLOPE_MAX) */
 export const SKIN_DETAIL_TILE_M = 0.02, SKIN_DETAIL_SLOPE_MAX = 1.5;
 /** the relief is at full strength while a pixel covers less than this much skin (m), and gone above the second: the
@@ -157,11 +159,16 @@ const SHADOWS_SKIN = (() => {
   const chunk = THREE.ShaderChunk.lights_fragment_begin;
   const re = /directLight\.color \*= \( directLight\.visible && receiveShadow \) \? (getShadow\( directionalShadowMap\[ i \][^;]*) : 1\.0;/;
   if (!re.test(chunk)) return null;
+  const info = 'getDirectionalLightInfo( directionalLight, directLight );';
+  if (!chunk.includes(info)) return null;
   return chunk.replace(re, `
     #ifdef SKIN
     directLight.color *= skinShadow(( directLight.visible && receiveShadow ) ? $1 : 1.0, directLight.direction);
     #else
     $&
+    #endif`).replace(info, `${info}
+    #if defined( SKIN ) && ( UNROLLED_LOOP_INDEX >= NUM_DIR_LIGHT_SHADOWS )
+    directLight.color *= mix(vColor.a, 1.0, 0.7 * uPosed);   /* a light that casts no shadow (the rim light): kept out of the deep folds of the skin (skinfolds.ts) */
     #endif`);
 })();
 
@@ -471,7 +478,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
         #endif`)
       .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
         #if defined( SKIN ) && defined( USE_CLEARCOAT )
-        material.clearcoat *= 0.2 + 1.0 * gSkinTraits.r;                 /* the thin film of sebum: where the skin is oily */
+        material.clearcoat *= (0.2 + 1.0 * gSkinTraits.r) * (1.0 - ${SKIN_GENITAL_DRAWN.coatCut.toFixed(2)} * vPig.x);   /* the thin film of sebum: where the skin is oily; little on the matt genital skin */
         #endif
         #if defined( SKIN ) && defined( USE_SHEEN )
         material.sheenColor *= 1.0 - ${SKIN_GENITAL_DRAWN.sheenCut.toFixed(2)} * vPig.x;   /* the wrinkled genital skin is matt: little of the velvet rim at its edges */

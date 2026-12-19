@@ -177,7 +177,7 @@ export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | '
   { label: 'Vulva and clitoris', refs: ['Female external genitalia.g', 'Female urethra', 'Dorsal nerve of clitoris'], view: [0.3, -0.6, 1], sex: 'f' },
   { label: 'Vulva and perineum, from outside', refs: VULVA_SURFACE, view: FROM_BELOW, sex: 'f' },
   // the female perineal muscles and perineal body (pipeline/skin/perineal_muscles.py), on the scanned pelvis
-  { label: 'Female perineum and its muscles', refs: ['Hip bone', 'Perineal muscles.g', 'Female external genitalia.g', 'Female urethra', 'Vagina', 'Anal canal', 'Internal anal sphincter'], view: [0, -1, 0.35], sex: 'f' },
+  { label: 'Female perineum and its muscles', refs: ['Hip bone', 'Perineal muscles.g', 'Levator ani.g', 'Coccygeus muscle', 'Female external genitalia.g', 'Female urethra', 'Vagina', 'Anal canal', 'Internal anal sphincter'], view: [0, -1, 0.35], sex: 'f' },
   { label: 'Anus and anal canal', refs: ['Anus', 'Anal canal', 'External anal sphincter', 'Internal anal sphincter'], view: [0, -0.7, -1] },
   // the male pelvis and perineum: the atlas's organs and bones with the parts modelled on them (pipeline/male)
   { label: 'Male pelvis and perineum', refs: ['Hip bone', 'Sacrum', 'Coccyx', 'Male internal genitalia.g', 'Male external genitalia.g', 'Urinary bladder', 'Urethra', 'Rectum', 'Anal canal', 'Internal anal sphincter', 'External anal sphincter', 'Perineal muscles.g'], view: [0.3, -0.5, 1], sex: 'm' },
