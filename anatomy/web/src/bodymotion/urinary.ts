@@ -35,10 +35,17 @@
 import { sample, through, type Curve, type DeformTrack, type Motion, type MotionPhase, type Readout, type StreamLane, type Track, type Vec3 } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
 import { dist, farthest, junction, lengthOf, middle, nearest, pointsOf, resample, route, STEP_DRAWN, type Step } from './paths.ts';
+import { RENAL_FLOW_REST_ML_MIN, RENAL_SHARE_REST } from './circulation.ts';
 
 // ---------------------------------------------------------------- the kidneys: blood and filtrate
-/** Cardiac output at rest, and the share that flows through the kidneys. measured: "Cardiac output is about 5000 mL/minute, of which 21 percent flows through the kidney" (also "Approximately 20 percent or one liter enters the kidneys to be filtered") (OpenStax A&P 2e, 25.5 Physiology of Urine Formation; https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation) */
-const CARDIAC_OUTPUT_ML_MIN = 5000, RENAL_SHARE = 0.21;
+/** Cardiac output at rest, and the share that flows through the kidneys: one number across the app, taken from
+ *  circulation.ts (OpenStax A&P 2e table 20.3, 1100 of 5800 mL/min = 19.0 %, applied to the heartbeat's own resting output
+ *  of 5.25 L/min: 998 mL a minute). OpenStax 25.5 says instead "Cardiac output is about 5000 mL/minute, of which 21
+ *  percent flows through the kidney" (1050 mL/min), and "Approximately 20 percent or one liter enters the kidneys to be
+ *  filtered" (https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation): the three
+ *  agree to within 5 %, and the table's share is used here so that this motion, the blood round the body and the pressure
+ *  motion all show the same renal blood flow */
+const RENAL_SHARE = RENAL_SHARE_REST, RENAL_ML_MIN = RENAL_FLOW_REST_ML_MIN;
 /** Glomerular filtration rate, mL/min, and its range; and what it makes a day, L. measured: "about 125 mL/min filtrate produced in males (range of 90 to 140 mL/min) and 105 mL/min filtrate produced in females (range of 80 to 125 mL/min)"; "about 180 L/day in males and 150 L/day in females" (OpenStax A&P 2e, 25.5, as above) */
 const GFR = { m: { mlMin: 125, range: '90–140', lDay: 180 }, f: { mlMin: 105, range: '80–125', lDay: 150 } };
 /** The pressures across the glomerular filter, mmHg. measured: "NFP = 55 – [15 + 30] = 10 mm Hg" (glomerular blood hydrostatic pressure, capsular hydrostatic pressure, blood colloid osmotic pressure) (OpenStax A&P 2e, 25.5, as above) */
@@ -240,7 +247,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     : 'their path into the cord is the atlas\'s pudendal nerve; this atlas body has no pelvic splanchnic or hypogastric nerves (they are modelled for the female body only), so the way from the bladder to the sacral nerves, and from the thoracolumbar cord to the bladder, is drawn';
 
   // ---- shared pieces
-  const gfr = GFR[sexKey], renalMlMin = CARDIAC_OUTPUT_ML_MIN * RENAL_SHARE;
+  const gfr = GFR[sexKey], renalMlMin = RENAL_ML_MIN;
   /** blood: a stream along a line at flow over the cross-section; `scale` multiplies its times (so that on a warped state it moves at its real speed on screen) */
   /** the speed of blood where the vessel's radius is r (one kidney's flow over the cross-section measured on the mesh, kept between drawn limits) */
   const speedAt = (r: number) => clamp(((renalMlMin / 2) * 1e-6 / 60) / (Math.PI * Math.max(r, 1e-4) ** 2), BLOOD_V_DRAWN[0], BLOOD_V_DRAWN[1]);

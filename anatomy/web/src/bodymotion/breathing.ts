@@ -24,7 +24,7 @@ import { AIR, SWITCH_LPM, airflowNote, airflowTrack, measureAirway, type Opening
 
 // ---------------------------------------------------------------- volumes (litres of air)
 /** Tidal volume. measured: about 500 mL, the air that enters the lungs in a quiet breath (OpenStax Anatomy and Physiology 2e, 22.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing). 0.5 L in OpenStax Biology 2e, table 39.1 */
-const TV = 0.5;
+export const TV = 0.5;
 /** Inspiratory reserve volume. measured: 3.1 L, average adult male (OpenStax Biology 2e, table 39.1; https://openstax.org/books/biology-2e/pages/39-2-gas-exchange-across-respiratory-surfaces) */
 const IRV = 3.1;
 /** Expiratory reserve volume. measured: 1.2 L, average adult male (the same table); "up to 1200 milliliters for males" in OpenStax Anatomy and Physiology 2e, 22.3 */
@@ -32,7 +32,7 @@ const ERV = 1.2;
 /** Residual volume. measured: 1.2 L, average adult male (OpenStax Biology 2e, table 39.1; https://openstax.org/books/biology-2e/pages/39-2-gas-exchange-across-respiratory-surfaces) */
 const RV = 1.2;
 /** Functional residual capacity, ERV + RV. measured: 2.4 L (the same table) */
-const FRC = ERV + RV;
+export const FRC = ERV + RV;
 /** Total lung capacity. measured: 6.0 L (the same table); about 6000 mL for males and about 4200 mL for females in OpenStax Anatomy and Physiology 2e, 22.3 */
 const TLC = RV + ERV + TV + IRV;
 /** Vital capacity, ERV + TV + IRV. measured: 4.8 L (the same table); "between 4000 and 5000 milliliters" in OpenStax Anatomy and Physiology 2e, 22.3 */
@@ -42,15 +42,15 @@ const IC = TV + IRV;
 /** Total lung capacity of the average woman. measured: about 4200 mL (OpenStax Anatomy and Physiology 2e, 22.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing). Said in the note on the female body; the curves are the male table's */
 const TLC_FEMALE = 4.2;
 /** Anatomical dead space. measured: about 150 mL a breath, some 30 % of a normal tidal volume (Omole, Launico and Coppola, Physiology, Lung Dead Space, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK482501/) */
-const DEAD_SPACE = 0.15;
+export const DEAD_SPACE = 0.15;
 
 // ---------------------------------------------------------------- timing
 /** Breaths a minute at rest. measured: 12 to 18 in adults (OpenStax Anatomy and Physiology 2e, 22.3); 12 to 20 (Chourpiliadis and Bhardwaj, Physiology, Respiratory Rate, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK537306/). 15 is drawn here, inside both */
-const RATE = 15;
+export const RATE = 15;
 /** Inspiration to expiration in time. measured: 1 to 2 as the normal value for a person breathing spontaneously, lengthening to 1 to 4 or more where the airways are obstructed (Addison et al. 2024, IEEE J Transl Eng Health Med 12:721, quoting the textbook view; https://doi.org/10.1109/JTEHM.2024.3496196) */
-const I_TO_E = 2;
+export const I_TO_E = 2;
 /** How quickly a passive expiration dies away: the time constant of the shape drawn between the measured end points (start of expiration, FRC). Not measured: chosen so that the flow peaks near half a litre a second and the last second of the breath is the pause */
-const RECOIL_TAU_DRAWN = 0.35;
+export const RECOIL_TAU_DRAWN = 0.35;
 /** Ventilation in hard exercise. measured: from about 10 L/min at rest to more than 100 L/min at high intensity (Patel, Horenstein and Zwibel, Exercise Physiology, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK482280/) */
 const EXERCISE_VENTILATION = 100;
 /** How that 100 L/min is divided here: 40 breaths a minute of 2.5 L, begun 0.6 L below FRC, in and out in equal time. A drawing choice (the source gives the total only): about half the vital capacity a breath */
@@ -76,7 +76,7 @@ const PLEURAL_REST_CMH2O = -5, PLEURAL_INSPIRED_CMH2O = -8;
 /** Alveolar pressure in a quiet inspiration. measured: one cmH2O below atmospheric (Lutfi 2017, as above): 0.74 mmHg. Here it is put at the moment of fastest flow and made proportional to flow at every other moment, so it is as far above atmospheric in expiration as the flow out is fast: that shape is drawn */
 const ALVEOLAR_SWING_CMH2O = 1;
 /** Gas pressures. measured: oxygen about 104 mmHg in alveolar air and about 100 mmHg in the blood of the pulmonary veins; carbon dioxide about 40 mmHg in the alveoli and about 45 mmHg in the blood arriving in the capillaries; oxygen about 40 mmHg in blood returning from the tissues (OpenStax Anatomy and Physiology 2e, 22.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange). Steady values: the small swing with each breath is not drawn */
-const GAS = { alveolarO2: 104, leavingO2: 100, alveolarCO2: 40, arrivingCO2: 45, arrivingO2: 40 };
+export const GAS = { alveolarO2: 104, leavingO2: 100, alveolarCO2: 40, arrivingCO2: 45, arrivingO2: 40 };
 
 // ---------------------------------------------------------------- the chest wall and the diaphragm
 const DEG = Math.PI / 180;

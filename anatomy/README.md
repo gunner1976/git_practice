@@ -998,6 +998,62 @@ Every state is labelled **schematic**.
 - **Quiz.** "Hormones: glands, targets and feedback" (endocrine view): the phases of the stress axis, and each gland and
   target by what it does.
 
+### Motion of the body: blood pressure control
+
+Open **Blood pressure control** from the list of organs (Explore) — or reach it from the Circulatory view's quiz topic
+"Blood pressure: the baroreflex and RAAS" — and press play. `web/src/bodymotion/pressure.ts`. Three states, all labelled
+**schematic**:
+
+- **01 Standing up: the baroreflex** (30 s, real time). Blood pools in the legs, stroke volume falls, the pressure dips;
+  the carotid sinus (by the glossopharyngeal nerve, cell bodies in the petrosal ganglion) and the aortic arch (by the
+  vagus, nodose ganglion) fire less; the nucleus of the solitary tract lets go of its hold on the sympathetic drive and
+  stops exciting the cardiac vagal neurons of the nucleus ambiguus; the SA node speeds up, the ventricle contracts
+  harder and the arterioles narrow, and the pressure is back within the measured 15 s.
+- **02 A rise in pressure** (30 s, real time): the same machinery the other way, ending with baroreflex resetting.
+- **03 Low blood volume: renin, angiotensin, aldosterone, ADH** (3 h, speeded up about 230 times): the juxtaglomerular
+  cells of the afferent arteriole, the macula densa, β₁ drive; angiotensinogen from the liver; ACE on the endothelium of
+  the pulmonary circulation; angiotensin II's five actions; aldosterone from the zona glomerulosa (hours, through a
+  nuclear receptor) and ADH from the posterior pituitary.
+
+**Computed, not drawn:** mean arterial pressure (MAP = DP + ⅓(SP − DP)), cardiac output (rate × stroke volume) and total
+peripheral resistance (MAP = CO × TPR, in mmHg per L/min) are worked out live from the pressure, rate and stroke-volume
+curves and shown in the readout. Those curves themselves are a drawn example, kept inside published limits: the dip on
+standing stays inside the 20/10 mmHg that would make it orthostatic hypotension, the rate rises by 15 a minute, and
+300–800 mL pools in the legs (StatPearls, Orthostatic Hypotension). Half-lives (renin 10–15 min, angiotensin II under a
+minute) and the whole pathway are StatPearls (Physiology, Baroreceptors; Physiology, Renin Angiotensin System;
+Physiology, Mean Arterial Pressure; Physiology, Systemic Vascular Resistance). **Drawn or marked, because the atlas has
+them not:** the carotid sinus (drawn where the internal carotid leaves the common carotid), arterioles, the
+juxtaglomerular apparatus, the macula densa, and ACE on the pulmonary capillary endothelium. Nerve signals are drawn
+crossing the body in about a second; in life the loop closes within a beat.
+
+### Motion of the body: acid–base and the control of breathing
+
+Open **Acid–base and the control of breathing** from the list of organs — or the Respiratory view's quiz topic
+"Acid–base: buffer, chemoreceptors, compensation" — and press play. `web/src/bodymotion/acidbase.ts`. Six states, every
+one of them **one breath long and in real time**, with the air itself moving along the airway by the same stream the
+breathing motion uses (`airflowTrack`, airflow.ts) at that state's own rate and depth:
+
+- **01 The bicarbonate buffer:** CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻, carbonic anhydrase in the red cell, the chloride shift,
+  the Haldane and Bohr effects, and the shares carried each way (70 % bicarbonate, 20 % carbamino, 7–10 % dissolved:
+  OpenStax 22.5).
+- **02 The control of breathing:** the preBötzinger complex, the dorsal and ventral groups and the pontine groups, the
+  phrenic nerve (C3–C5) to the diaphragm, central chemoreceptors reading the CSF pH, the carotid bodies (cranial nerve
+  IX, about 15 % of the drive) and aortic bodies (cranial nerve X), oxygen's own drive below about 60 mmHg, and the
+  Hering–Breuer inflation reflex up the vagus.
+- **03–06 The four disorders:** respiratory acidosis (acute and chronic), respiratory alkalosis, metabolic acidosis with
+  Kussmaul breathing, and metabolic alkalosis after vomiting.
+
+**Computed, not typed in.** Every pH is Henderson–Hasselbalch, pH = 6.1 + log₁₀(HCO₃⁻ ÷ (0.03 × PaCO₂)), computed live
+and drawn as a whole curve of pH against PaCO₂ with the state's own point marked. Each state's PaCO₂ follows from its own
+breathing by the alveolar ventilation equation, PACO₂ = 713 × V̇CO₂ ÷ V̇A, with the body's CO₂ output fixed so that
+breathing.ts's resting breath (15 a minute, 0.5 L, 150 mL dead space) gives exactly the 40 mmHg the rest of the app
+shows; the rate of each state is the drawn choice and its **depth is then computed** from the PaCO₂ that disorder is
+defined by. The bicarbonates come from published compensation rules: +1 mmol/L per 10 mmHg acutely and +4 chronically
+(respiratory acidosis), Winter's formula 1.5 × HCO₃⁻ + 8 ± 2 (metabolic acidosis, with ketoacidosis as the example:
+pH < 7.3, HCO₃⁻ < 15), and 0.7 × HCO₃⁻ + 20 ± 5 (metabolic alkalosis). Time scales are stated throughout: buffers in
+seconds, the lungs in minutes to hours, the kidney in days. **Drawn or marked:** the carotid and aortic bodies, the
+central chemoreceptors on the ventral medulla, the preBötzinger complex, the phrenic nerve, and the red cell.
+
 ### Motion of the body: urine
 
 Open **Excretory system** (`#excretory`) and press play: blood into the kidneys, urine through the calyces and pelvis, a
@@ -1008,7 +1064,7 @@ hypogastric plexus, the cord's anterior horn and central canal, and the pons (`o
 
 - **01 Kidneys at work** (real time: one cycle is the interval between ureteral waves, 60 / 4.7 s). Blood rides the renal
   arteries and their intrarenal branches in, and the intrarenal veins and renal veins out, at one kidney's flow over the
-  cross-section measured on each mesh (21 % of 5 L/min, OpenStax 25.5; kept between 2 and 60 cm/s). Urine trickles through
+  cross-section measured on each mesh (19.0 % of the resting cardiac output of 5.25 L/min, 998 mL/min: OpenStax table 20.3's shares applied to the heartbeat's own output, the one number circulation.ts, urinary.ts and pressure.ts share; OpenStax 25.5's "21 percent" of 5 L/min gives 1,050, within 5 %; kept between 2 and 60 cm/s). Urine trickles through
   the minor and major calyces and the pelvis (a drawn 6 mm/s), then a ring of narrowing (`deform`, radial, on three straight
   pieces of each ureter) runs down at 3.8 cm/s with a bolus (a pulse) just ahead of it into the bladder. Rate 4.7 a
   minute and peak 19.8 mmHg measured in people, speed measured in dogs (Kondo 1969); the wave's shape is drawn; the two
