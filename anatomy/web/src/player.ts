@@ -120,6 +120,9 @@ const pars = (vs: string, colour: boolean) => /* glsl */`
   uniform vec4 uMoC[${MAX_SLOTS}]; uniform vec4 uMoD[${MAX_SLOTS}]; uniform vec4 uMoE[${MAX_SLOTS}]; uniform vec4 uMoF[${MAX_SLOTS}];
   ${colour ? 'flat varying vec4 vMoK; flat varying vec2 vMoFd; varying vec2 vMoU; varying vec4 vMoCol;' : ''}
   vec3 moRot(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+  vec4 moQmul(vec4 a, vec4 b) { return vec4(a.w * b.xyz + b.w * a.xyz + cross(a.xyz, b.xyz), a.w * b.w - dot(a.xyz, b.xyz)); }
+  // a share t of a turn (the same axis, t times the angle)
+  vec4 moQpow(vec4 q, float t) { if (q.w < 0.0) q = -q; float a = acos(clamp(q.w, -1.0, 1.0)), s = sin(a); return s < 1e-5 ? vec4(0.0, 0.0, 0.0, 1.0) : vec4(q.xyz / s * sin(a * t), cos(a * t)); }
   ${GLSL_READ}
   ${GLSL_LIMBS}
 `;
@@ -211,13 +214,38 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
           float m = 0.0, g = 0.0;
           if (h.x > 1.5) m = moPartW(L, moW) * (1.0 - armAcc);
           else if (hair) m = 0.0;
-          else if (h.x > 0.5) { if (cont || zone != 2) { m = moArmW(L, moW, h.w, own, zone == 1); g = moGirdleW(L, moW, h.w); } if (!cont && zone == 0) n = int(moLm(L, 7).x + 0.5) + 1; armAcc = max(armAcc, m); }   // (what lies on the trunk follows the shoulder only, and only near it; and the shoulder blade, if it turns: used only by arms with no inherited trunk hinges)
+          else if (h.x > 0.5) { if (cont || zone != 2) { m = moArmW(L, moW, h.w, own, zone == 1); g = moGirdleW(L, moW, h.w); } armAcc = max(armAcc, m); }   // (what lies on the trunk follows the shoulder only, and only near it; and the shoulder blade, if it turns: used only by arms with no inherited trunk hinges)
           else if (cont || zone != 1) m = moLegW(L, moW, h.w) * (1.0 - armHere);
           if (m <= 0.0 && g <= 0.0) continue;
+          // An arm's hinges at the shoulder joint (those centred on it, after any it inherits from the trunk) are taken
+          // together, as the movement rig takes the shoulder (motion.ts, the folds of the armpit): what belongs to the arm
+          // only in part turns by its share about its own anchor on the humerus (the point of the humerus's line at its
+          // level, at most 100 mm down) and is carried by that anchor's move as far; what lies on the trunk (the pectoral
+          // and back muscles round the armpit, off the shoulder blade) is not turned at all, only drawn after its anchor. Whole-arm tissue moves
+          // exactly as before.
+          bool armL = h.x > 0.5 && h.x < 1.5, trunkZ = armL && !cont && zone == 0;
+          int inh = armL ? int(moLm(L, 7).x + 0.5) : 0;
+          vec3 shc = moLm(L, 1).xyz, hd = normalize(moLm(L, 2).xyz - shc);
+          vec4 Qs = vec4(0.0, 0.0, 0.0, 1.0); float ws = 0.0;
           for (int k = ${MAX_HINGES - 1}; k >= 0; k--) {                // the farthest joint first, each by its weight at rest: forward kinematics in the rest frame
             if (k >= n) continue;
             vec4 c = moLm(L, 8 + 3 * k), x = moLm(L, 9 + 3 * k);
+            bool sk = armL && k >= inh && distance(c.xyz, shc) < 0.0005;
+            if (trunkZ && !sk && k > inh) continue;                     // (trunk tissue follows the shoulder only, and only near it)
             float w = k > 0 ? m * smoothstep(c.w, x.w, dot(moW - c.xyz, moLm(L, 10 + 3 * k).xyz)) : max(m, g);
+            if (sk) {
+              float af = 0.5 * moCurve(float(${HINGE_ROW} + L * ${MAX_HINGES} + k), uMoT, h.z).r;
+              Qs = moQmul(vec4(x.xyz * sin(af), cos(af)), Qs); ws = max(ws, w);
+              if (k == 0 || k - 1 < inh || distance(moLm(L, 8 + 3 * (k - 1)).xyz, shc) >= 0.0005) {
+                if (ws > 0.0) {
+                  vec3 A = shc + hd * clamp(dot(moW - shc, hd), 0.0, 0.10), A1 = shc + moRot(Qs, A - shc);
+                  if (trunkZ && g < 0.5) q += ws * (1.0 - smoothstep(${FOLD_NEAR_DRAWN[0]}, ${FOLD_NEAR_DRAWN[1]}, distance(moW, A))) * (A1 - A);   // (only near the humerus, where pectoralis, latissimus and teres insert: the serratus on the ribs stays; on the shoulder blade, the cuff and teres turn with the arm as the arm's own tissue does)
+                  else { vec4 Qp = moQpow(Qs, ws); q = A + ws * (A1 - A) + moRot(Qp, q - A); ${normals ? 'qn = moRot(Qp, qn);' : ''} }
+                }
+                Qs = vec4(0.0, 0.0, 0.0, 1.0); ws = 0.0;
+              }
+              continue;
+            }
             if (w <= 0.0) continue;
             float an = 0.5 * w * moCurve(float(${HINGE_ROW} + L * ${MAX_HINGES} + k), uMoT, h.z).r;
             vec4 rq = vec4(x.xyz * sin(an), cos(an));
@@ -329,6 +357,9 @@ function seg(c: { at: number[]; ease?: Ease[] }, t: number) {
 }
 const _v = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quaternion(), _c = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1);
 const _w = new THREE.Vector3(), _d = new THREE.Vector3(), _m4 = new THREE.Matrix4(), _m3 = new THREE.Matrix3();
+/** Trunk tissue at the armpit is drawn after the humerus only within this distance of its line (eased from the first to the second, metres): the tendons of pectoralis major, latissimus dorsi and teres major, not the serratus on the ribs. Drawn */
+const FOLD_NEAR_DRAWN = [0.03, 0.10];
+const _shc = new THREE.Vector3(), _hd = new THREE.Vector3(), _A = new THREE.Vector3(), _A1 = new THREE.Vector3(), _Qs = new THREE.Quaternion();
 const _w2 = new THREE.Vector3(), _q2 = new THREE.Quaternion(), _Q = new THREE.Quaternion(), _V = new THREE.Vector3();
 const ball = new THREE.IcosahedronGeometry(1, 1);
 /** a lattice of moves read at a place (in the lattice's own frame), between its points: added to `out` times k */
@@ -625,10 +656,29 @@ export class MotionEngine {
       let n = r.hinges.length, m = 0, g = 0;
       if (r.kind === 'part') m = part(r, p) * (1 - armAcc);
       else if (hair) m = 0;
-      else if (r.kind === 'arm') { if (cont || zone !== 2) { m = arm(r, p, own, zone === 1); g = girdle(r, p); } if (!cont && !zone) n = r.inherit + 1; armAcc = Math.max(armAcc, m); } else if (cont || zone !== 1) m = leg(r, p) * (1 - armHere);
+      else if (r.kind === 'arm') { if (cont || zone !== 2) { m = arm(r, p, own, zone === 1); g = girdle(r, p); } armAcc = Math.max(armAcc, m); } else if (cont || zone !== 1) m = leg(r, p) * (1 - armHere);
       if (m <= 0 && g <= 0) continue;
+      // (the shoulder's hinges taken together, as the shader does: see GLSL above)
+      const armL = r.kind === 'arm', trunkZ = armL && !cont && !zone, inh = armL ? r.inherit : 0;
+      const shc = _shc.set(r.p[0], r.p[1], r.p[2]), hd = _hd.set(r.p[4], r.p[5], r.p[6]).sub(shc).normalize();
+      const isSh = (k: number) => armL && k >= inh && r.hinges[k].c.distanceTo(shc) < 0.0005;
+      _Qs.identity(); let ws = 0;
       for (let k = n - 1; k >= 0; k--) {
-        const h = r.hinges[k], w = k ? m * sm(h.from, h.to, _v.copy(p).sub(h.c).dot(h.along)) : Math.max(m, g);
+        const h = r.hinges[k], sk = isSh(k);
+        if (trunkZ && !sk && k > inh) continue;
+        const w = k ? m * sm(h.from, h.to, _v.copy(p).sub(h.c).dot(h.along)) : Math.max(m, g);
+        if (sk) {
+          _Qs.premultiply(_q2.setFromAxisAngle(h.axis, read(h.curve, t, this.motion?.loop))); ws = Math.max(ws, w);
+          if (k === 0 || !isSh(k - 1)) {
+            if (ws > 0) {
+              const A = _A.copy(hd).multiplyScalar(Math.min(0.1, Math.max(0, _v.copy(p).sub(shc).dot(hd)))).add(shc), A1 = _A1.copy(A).sub(shc).applyQuaternion(_Qs).add(shc);
+              if (trunkZ && g < 0.5) q.addScaledVector(A1.sub(A), ws * (1 - sm(FOLD_NEAR_DRAWN[0], FOLD_NEAR_DRAWN[1], _v.copy(p).distanceTo(A))));
+              else { _q2.identity().slerp(_Qs, ws); q.sub(A).applyQuaternion(_q2).add(A).addScaledVector(A1.sub(A), ws); }
+            }
+            _Qs.identity(); ws = 0;
+          }
+          continue;
+        }
         if (w <= 0) continue;
         _q2.setFromAxisAngle(h.axis, w * read(h.curve, t, this.motion?.loop));
         q.sub(h.c).applyQuaternion(_q2).add(h.c);
