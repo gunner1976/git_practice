@@ -61,7 +61,7 @@ const EXPECT = [
   ['Cauda equina', 'neuron'], ['Hypoglossal nerve (XII)', 'neuron'], ['Optic nerve (II)', 'neuron', { beside: 'retina' }],
   ['Olfactory nerve (I)', 'olfactory'],
   // eye and tongue (M7-3)
-  ['Retina', 'retina'], ['Choroid', 'retina'], ['Flexor retinaculum of wrist', 'cartilage', { not: 'retina' }],
+  ['Retina', 'retina'], ['Choroid', 'vessels'], ['Iris', 'smooth'], ['Sclera', 'cartilage'], ['Optic chiasm', 'neuron'], ['Flexor retinaculum of wrist', 'cartilage', { not: 'retina' }],
   ['Lacrimal gland', 'cell', { not: 'retina' }], ['Nasolacrimal duct', 'airway'], ['Lacrimal sac', 'airway'], ['Ciliary muscle', 'smooth'],
   ['Genioglossus muscle', 'fascicle', { not: 'tastebud' }], ['Hyoglossus muscle', 'fascicle', { not: 'tastebud' }], ['Tongue', 'tastebud'],
   // airway, heart and pleura (cardiopulm M7-1, M7-3, M7-4)

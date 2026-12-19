@@ -236,7 +236,7 @@ page does both.
   six-layered neocortex only beside, to compare; brain white matter goes to the neuron (whose myelin is drawn from
   Schwann cells; in the brain it is made by oligodendrocytes, as the route says); the **lacrimal gland** and the
   **salivary and bulbourethral glands** go to the generic cell; the **tympanic membrane** to skin (its outer layer);
-  the **cornea, lens and sclera** to their own scene (round 8); the **vagina** and cervix to their own lining scene, and
+  the **cornea and lens** to their own scene (round 8), the sclera to dense connective tissue, the iris and ciliary body to smooth muscle, the choroid to vessels; the **vagina** and cervix to their own lining scene, and
   the **labia minora** to the generic cell.
 - **Under the microscope.** A hundred and twenty-four scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.

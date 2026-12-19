@@ -84,7 +84,7 @@ function cornea() {
   const lift = 1.2 - (K.CORNEA / 2) * U, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (x: number, y: number, z = 1) => new THREE.Vector3(x * U, y * U + lift, z * U);
   const parts: MicroPart[] = [
     { id: 'micro-co-epi', name: 'Corneal epithelium', kind: `${K.EPI} µm · ${K.EPI_LAYERS} layers of cells`, cls: 'organ', color: [0.66, 0.46, 0.46], geometry: fin(merge(epi)), label: at(x0 + 40, Y_EPI + K.EPI * 0.6),
-      clue: 'The outermost layer of the clear window of the eye: a few layers of cells, renewed every few days, very richly supplied with pain fibres.',
+      clue: 'The outermost layer of the clear window of the eye: a few layers of cells, renewed about every week (its cells live 7 to 10 days), very richly supplied with pain fibres.',
       description: `Non-keratinised stratified squamous epithelium, about ${K.EPI} µm and ${K.EPI_LAYERS - 1} to ${K.EPI_LAYERS + 1} cells thick at the centre (Sridhar 2018): columnar basal cells on a basement membrane, wing cells, then flat surface cells with microvilli that hold the tear film. It renews itself from stem cells at the limbus, the rim where cornea meets sclera, and heals a scratch within a day or two. It is the most densely innervated surface of the body (free endings of the ophthalmic nerve, V1): touching it starts the blink (corneal) reflex.` },
     { id: 'micro-co-bowman', name: "Bowman's layer", kind: `${K.BOWMAN} µm · acellular`, cls: 'organ', color: [0.66, 0.6, 0.46], geometry: fin(bow), label: at(x1 - 30, Y_BOW + K.BOWMAN / 2),
       clue: 'A thin layer without cells just under the outer covering: matted collagen that does not grow back, so a wound through it leaves a scar.',
@@ -117,7 +117,7 @@ function cornea() {
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. Left: the whole central cornea, ${K.CORNEA} µm (551–565 µm, Sridhar 2018), front at the top; right: the outer ${K.LENS_DEPTH_DRAWN} µm of the lens near its rim, cut across its fibres, capsule at the top. The two blocks are side by side for comparison; in the eye the lens lies a few millimetres behind the cornea, across the front chamber.`,
     `Drawn: ${K.LAMELLAE_DRAWN} lamellae for the ${K.LAMELLAE[0]}–${K.LAMELLAE[1]} of the stroma, so each is drawn about ten times too thick; the keratocytes' number; the epithelial cells' shapes; the size of a lens epithelial cell. The endothelial cell's width is worked out from its density (${K.ENDO_DENSITY} cells/mm²).`,
-    'Neither the cornea nor the lens has blood vessels: the cornea is fed by the tears, the aqueous humour and the vessels at its rim, the lens by the aqueous humour alone.',
+    'The sclera, the white of the eye, continues the stroma at the limbus. It is collagen too, but its fibrils are of mixed thickness and laid down haphazardly (Sridhar 2018), so it scatters light and is white. Neither the cornea nor the lens has blood vessels: the cornea is fed by the tears, the aqueous humour and the vessels at its rim, the lens by the aqueous humour alone.',
   ];
   return { parts, facts };
 }
@@ -153,7 +153,7 @@ function states(): Motion {
       { at: A.lens, name: 'Lens fibres: no organelles, full of crystallins', look: ['Young lens fibres', 'Mature lens fibres (no organelles)'],
         text: `Lens fibres grow from the epithelium at the rim and are laid over the older ones; as each matures it destroys its nucleus and organelles, which would scatter light, and is filled with crystallins (over ${K.CRYSTALLIN_PCT} % of the lens's protein), packed densely and evenly enough to bend light strongly (refractive index about ${K.N_LENS[0]}–${K.N_LENS[1]}) and stay clear. These cells cannot make new protein: the crystallins must last a lifetime.` },
       { at: A.cataract, name: 'Cataract', look: ['Mature lens fibres (no organelles)'],
-        text: 'Over decades crystallins are damaged (oxidation, glycation, ultraviolet light) and clump into aggregates large enough to scatter light: the lens clouds, from the centre (nuclear cataract) or the cortex. Age is the main cause; diabetes, smoking, steroids and ultraviolet light add to it. Vision dims and glares; the cloudy lens is removed and replaced by a plastic intraocular lens inside the capsule.' },
+        text: 'Over decades crystallins are damaged (oxidation, glycation, ultraviolet light) and clump into aggregates large enough to scatter light: the lens clouds, in the centre (nuclear cataract), in the cortex, or just under the back of the capsule (posterior subcapsular cataract, typical of long steroid use). Age is the main cause; diabetes, smoking, steroids and ultraviolet light add to it. Vision dims and glares; the cloudy lens is removed and replaced by a plastic intraocular lens inside the capsule.' },
     ],
     tracks: [
       { kind: 'keys', part: 'Stroma (collagen lamellae)', pivot: [0, mid, 0], keys: [...swell.map((k, i) => ({ ...k, ...haze([0.85, 0.85, 0.85], 0.55)[i] }))] },
