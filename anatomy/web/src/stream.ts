@@ -31,19 +31,30 @@ interface Lane {
 const VERT = /* glsl */ `
 attribute vec3 tint; attribute float size;
 uniform float uScale, uMin;
-varying vec3 vTint;
+varying vec3 vTint; varying float vPx;
 void main() {
   vTint = tint;
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   gl_Position = projectionMatrix * mv;
   float px = size * uScale / max(1e-4, -mv.z);
   gl_PointSize = size > 0.0 ? max(px, uMin) : 0.0;
+  vPx = gl_PointSize;
 }`;
 const FRAG = /* glsl */ `
-varying vec3 vTint;
+varying vec3 vTint; varying float vPx;
+uniform float uCells;
 void main() {
   vec2 d = gl_PointCoord - 0.5; float r = dot(d, d) * 4.0;
   if (r > 1.0) discard;
+  if (uCells > 0.5) {
+    // a red cell seen face on: a disc thicker at its rim than at its middle, so darker round the edge and paler in the
+    // middle (the central pallor), lit a little from above; the rim fades to nothing over about a pixel
+    float rr = sqrt(r), thick = 0.55 + 0.45 * smoothstep(0.15, 0.75, rr) - 0.25 * smoothstep(0.82, 1.0, rr);
+    vec3 c = vTint * (0.55 + 0.75 * thick) + vec3(0.10, 0.03, 0.03) * (1.0 - smoothstep(0.0, 0.5, length(d - vec2(-0.12, -0.14))));
+    float edge = 1.0 - smoothstep(1.0 - 2.0 / max(vPx, 2.0), 1.0, rr);
+    gl_FragColor = vec4(c, edge);
+    return;
+  }
   // a bright core and a dark rim, so that a red dot still shows against a red artery
   vec3 c = mix(vTint, vec3(1.0), 0.25 * (1.0 - r)) * (1.0 - 0.7 * smoothstep(0.55, 0.8, r));
   gl_FragColor = vec4(c, 1.0 - smoothstep(0.85, 1.0, r));
@@ -65,6 +76,8 @@ export class StreamRun {
   private p0: Float32Array; private p1: Float32Array; private pk: Float32Array;
   private pos: THREE.BufferAttribute; private tint: THREE.BufferAttribute; private size: THREE.BufferAttribute;
   private radius: number; private bright: number;
+  /** blood cells: each dot's own size and shade (a fixed scatter), or null */
+  private jit: Float32Array | null = null;
 
   constructor(tr: StreamTrack, P: (p: Vec3, out?: THREE.Vector3) => THREE.Vector3, per: number, cycle: number) {
     this.name = tr.name; this.colors = Float32Array.from(tr.colors.flat()); this.radius = tr.radius * per; this.bright = tr.brightness ?? 1.25;
@@ -108,13 +121,14 @@ export class StreamRun {
     this.off = new Float32Array(N * 3);
     let seed = 11 + N; const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     for (let i = 0; i < N; i++) { const s = this.lanes[this.lane[i]].spread, a = rand() * Math.PI * 2, z = rand() * 2 - 1, r = Math.sqrt(1 - z * z) * Math.cbrt(rand()) * s; this.off.set([Math.cos(a) * r, Math.sin(a) * r, z * Math.cbrt(rand()) * s], i * 3); }
+    if (tr.cells) { this.jit = new Float32Array(N * 2); for (let i = 0; i < N; i++) { this.jit[i * 2] = 0.72 + 0.56 * rand(); this.jit[i * 2 + 1] = 0.8 + 0.4 * rand(); } }
     const g = new THREE.BufferGeometry();
     this.pos = new THREE.BufferAttribute(new Float32Array(N * 3), 3).setUsage(THREE.DynamicDrawUsage);
     this.tint = new THREE.BufferAttribute(new Float32Array(N * 3), 3).setUsage(THREE.DynamicDrawUsage);
     this.size = new THREE.BufferAttribute(new Float32Array(N), 1).setUsage(THREE.DynamicDrawUsage);
     g.setAttribute('position', this.pos); g.setAttribute('tint', this.tint); g.setAttribute('size', this.size);
     const xray = tr.xray ?? true;
-    const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: !xray, uniforms: { uScale: { value: 400 }, uMin: { value: (tr.minPx ?? 3) } } });
+    const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: !xray, uniforms: { uScale: { value: 400 }, uMin: { value: (tr.minPx ?? 3) }, uCells: { value: tr.cells ? 1 : 0 } } });
     this.obj = new THREE.Points(g, mat);
     this.obj.name = `stream: ${tr.name}`; this.obj.frustumCulled = false; this.obj.renderOrder = 20;
     this.obj.raycast = () => {};                                       // never tapped, never in the way of a label's line of sight
@@ -157,9 +171,9 @@ export class StreamRun {
       let c0 = 0, c1 = 0, ce = 0;
       if (L.travel || pulse) { const cf = f * (nc - 1); c0 = Math.min(nc - 1, Math.floor(cf)); c1 = Math.min(nc - 1, c0 + 1); ce = cf - c0; }
       else { c0 = c1 = used ? nc - 1 : 0; }
-      const dim = pulse ? 0.45 + 0.55 * this.pk[i] : 1;
+      const dim = (pulse ? 0.45 + 0.55 * this.pk[i] : 1) * (this.jit ? this.jit[i * 2 + 1] : 1);
       for (let q = 0; q < 3; q++) C[i * 3 + q] = (L.colors[c0 * 3 + q] + (L.colors[c1 * 3 + q] - L.colors[c0 * 3 + q]) * ce) * this.bright * dim;
-      S[i] = this.radius * 2 * (pulse ? this.pk[i] : L.travel ? 1 : Math.min(1, f * 25, (1 - f) * 25));
+      S[i] = this.radius * 2 * (this.jit ? this.jit[i * 2] : 1) * (pulse ? this.pk[i] : L.travel ? 1 : Math.min(1, f * 25, (1 - f) * 25));
     }
     this.pos.needsUpdate = true; this.tint.needsUpdate = true; this.size.needsUpdate = true;
   }

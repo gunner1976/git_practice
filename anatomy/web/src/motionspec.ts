@@ -319,6 +319,8 @@ export interface StreamTrack {
   /** drawn through the tissue in front (default true), or hidden behind it */
   xray?: boolean;
   brightness?: number;
+  /** drawn as blood cells: each dot a little larger or smaller and lighter or darker than the next (a fixed scatter), shaded as a disc with a paler middle (a red cell's central pallor). Drawing only: the dots still stand for a stream, not for single cells */
+  cells?: boolean;
 }
 export type Track = KeysTrack | DeformTrack | FlowTrack | SwapTrack | TraceTrack | RigidTrack | FieldTrack | ReadoutTrack | LimbsTrack | StreamTrack;
 /** What the engine plays: a microscopic scene, or one state of a motion of the body (bodymotion/). */
@@ -326,6 +328,8 @@ export interface Moving { key: string; motion?: Motion; view?: [number, number, 
 
 export interface Motion {
   kind: 'recorded' | 'computed' | 'schematic';
+  /** tissue classes drawn with a wet, living surface while this motion is on screen (wetlook.ts): a glossy film with its fresnel, a little more light under the surface. Put back when it is let go */
+  wet?: string[];
   /** how long one cycle (or the whole sequence) lasts in life, in seconds */
   seconds: number;
   /** how long it plays for at 1× */
