@@ -416,7 +416,7 @@ export const TOPICS: QuizTopic[] = [
   {
     // Peyer's patch and secretory IgA, asked on its scene (micro/peyer.ts, whose facts these quote: OpenStax A&P 2e 21.5;
     // Wikipedia, Peyer's patch, Gut-associated lymphoid tissue, Immunoglobulin A, Polymeric immunoglobulin receptor) and its steps
-    key: 'peyer', label: 'Mucosal immunity: Peyer\'s patch and IgA', view: [0.15, 0.25, 1],
+    key: 'peyer', label: 'Mucosal immunity: Peyer\'s patch and IgA', view: [0.15, 0.45, 1],
     scene: ['µ:peyer'],
     items: [
       { label: 'M cell (microfold cell)', refs: ['µ:peyer:M cell (microfold cell)'], fact: 'Has folds instead of a brush border and no thick sugar coat, and carries particles and microbes from the gut lumen across itself to the immune cells in a pocket beneath: the way antigen enters a patch, which has no incoming lymph vessels.' },
