@@ -1709,7 +1709,7 @@ Open the organ **Neurotransmitter systems** (the brainstem, thalamus, hypothalam
 pallidus, septal nuclei, hippocampus, amygdala, and the superior frontal, precentral and superior temporal gyri) and press
 play: `web/src/bodymotion/modulators.ts`, one **schematic** state, five steps held 7 s; quiz "Neurotransmitter systems".
 Dopamine (nigrostriatal to the putamen and caudate, mesolimbic to the nucleus accumbens, mesocortical to the prefrontal
-cortex, tuberoinfundibular to the pituitary), serotonin (raphe nuclei to the forebrain and cord), noradrenaline (locus
+cortex, tuberoinfundibular from the arcuate nucleus to the median eminence, its dopamine carried to the pituitary in the portal blood), serotonin (raphe nuclei to the forebrain and cord), noradrenaline (locus
 coeruleus to the cortex, hippocampus, thalamus, cerebellum and cord), acetylcholine (nucleus basalis to the cortex, the
 medial septum to the hippocampus), then disease and drugs (Parkinson, schizophrenia and antipsychotics, SSRIs, Alzheimer).
 The atlas has none of the source nuclei: they are drawn white markers placed by rule on its parts (the front of the
