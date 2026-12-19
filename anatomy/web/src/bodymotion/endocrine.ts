@@ -34,6 +34,8 @@ const ISLET_PCT = { alpha: 30, beta: 60, delta: 10 };
 const GLU_FAST = 80, GLU_PEAK = 132.3, GLU_PEAK_MIN = 48, GLU_FALL_MIN = 120;
 /** Insulin secretion of normal subjects, by deconvolution of C-peptide over 24 h with three meals. measured: basal 5.4 ± 0.5 nmol/h; secreted in the 4 h after breakfast 63 ± 5 nmol (lunch 67, dinner 65); "insulin secretion returned to baseline between meals"; basal secretion "50 ± 2.1% of total 24-h insulin production" (Polonsky, Given and Van Cauter 1988, J Clin Invest 81:442, "Twenty-four-hour profiles and pulsatile patterns of insulin secretion in normal and obese subjects"; https://pmc.ncbi.nlm.nih.gov/articles/PMC329589) */
 const INS_BASAL = 5.4, INS_MEAL_4H = 63, INS_BASAL_SHARE = 50;
+/** The incretin effect. measured: GIP (K cells, upper gut) and GLP-1 (L cells, lower gut) "are responsible for the incretin effect: a two- to three-fold higher insulin secretory response to oral as compared to intravenous glucose administration" (Nauck and Meier 2018, Diabetes Obes Metab 20 Suppl 1:5, abstract; PMID 29364588, as in micro/islet.ts); GLP-1 "is extremely rapidly metabolized and inactivated by the enzyme dipeptidyl peptidase IV even before the hormone has left the gut" (Holst 2007, Physiol Rev 87:1409, abstract; PMID 17928588). The incretins' curve here is drawn: it rises with absorption, its level is not measured */
+const INCRETIN_FOLD = 'two to three';
 /** The shape of the insulin and glucose curves between the cited points, and the fall of glucagon after a carbohydrate meal. Drawn: the sources give the points, not the curves; glucagon's size is drawn (after a mixed meal rich in protein glucagon can rise instead, which is said in the text) */
 const INS_PEAK_MIN_DRAWN = 45, GLUCAGON_LOW_DRAWN = 0.65, GLU_LATE_DIP_DRAWN = 76;
 /** The cortisol response to an acute psychological stressor. measured: across 208 laboratory studies "a significant quadratic effect, with a peak 21–40 min from stressor onset"; tasks that were both uncontrollable and social-evaluative still raised cortisol 41–60 min after they ended (0.28 SD), other tasks "returned to baseline levels by 21–40 min poststressor" (Dickerson and Kemeny 2004, Psychol Bull 130:355, "Acute stressors and cortisol responses: a theoretical integration and synthesis of laboratory research"; https://pubmed.ncbi.nlm.nih.gov/15122924/) */
@@ -77,7 +79,7 @@ const N = 160;
 // ---------------------------------------------------------------- colours
 type RGB = Vec3;
 const C = {
-  glucose: [1, 1, 1] as RGB, insulin: [0.25, 1, 0.45] as RGB, glucagon: [1, 0.6, 0.15] as RGB,
+  glucose: [1, 1, 1] as RGB, insulin: [0.25, 1, 0.45] as RGB, glucagon: [1, 0.6, 0.15] as RGB, incretin: [1, 0.85, 0.2] as RGB,
   releasing: [1, 0.45, 0.85] as RGB, tropic: [0.3, 0.85, 1] as RGB, cortisol: [1, 0.9, 0.25] as RGB, adrenaline: [1, 0.25, 0.25] as RGB, nerve: [1, 0.62, 0.15] as RGB,
   feedback: [0.72, 0.45, 1] as RGB, thyroid: [0.55, 0.6, 1] as RGB, iodine: [0.85, 0.55, 0.25] as RGB,
   pth: [0.2, 0.95, 0.8] as RGB, calcitonin: [0.4, 0.55, 1] as RGB, calcium: [0.95, 0.95, 0.85] as RGB, calcitriol: [1, 0.75, 0.4] as RGB,
@@ -227,6 +229,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const ins = (m: number) => INS_BASAL + kIns * bump(m);
     const gcg = path([[-30, 1], [0, 1], [30, GLUCAGON_LOW_DRAWN], [100, GLUCAGON_LOW_DRAWN + 0.05], [150, 0.92], [175, 1.15], [180, 1.15]]);
     const absorb = path([[-30, 0], [5, 0], [25, 1], [70, 0.8], [130, 0.15], [160, 0]]);
+    const incretin = path([[-30, 0], [3, 0], [15, 1], [60, 0.75], [120, 0.25], [160, 0]]);
     const gluC = W.curve(glu), insC = W.curve(ins), gcgC = W.curve(gcg);
     const insN = norm(insC, INS_BASAL * 0.6), gcgN = W.curve((m) => Math.max(0, gcg(m) - 0.85) / 0.3);
     const peakIns = Math.max(...insC);
@@ -234,9 +237,10 @@ function build(ctx: BodyCtx): BodyState[] | null {
       key: 'glucose', name: 'Blood glucose after a meal', seconds: 210 * 60, shown,
       span: 'Half an hour fasting, then three hours after a carbohydrate meal',
       scale: `The dots are drawn crossing the body in a few seconds; in life a hormone reaches its targets within about a minute.`,
-      note: `Schematic. Glucose follows healthy people's measured fasting level (about ${GLU_FAST} mg/dL), peak (${GLU_PEAK} mg/dL after breakfast) and time to peak (46–50 min) (Freckmann et al. 2007); insulin secretion starts at the measured basal rate (${INS_BASAL} nmol/h) and secretes the measured ${INS_MEAL_4H} nmol in the 4 h after a meal (Polonsky et al. 1988); the shapes between those numbers, and glucagon's fall, are drawn. Skeletal muscle and fat are not drawn in this view: their places (the thigh, the belly) are marked. ${shared}`,
+      note: `Schematic. Glucose follows healthy people's measured fasting level (about ${GLU_FAST} mg/dL), peak (${GLU_PEAK} mg/dL after breakfast) and time to peak (46–50 min) (Freckmann et al. 2007); insulin secretion starts at the measured basal rate (${INS_BASAL} nmol/h) and secretes the measured ${INS_MEAL_4H} nmol in the 4 h after a meal (Polonsky et al. 1988); the shapes between those numbers, glucagon's fall and the incretins' (GIP and GLP-1) curve are drawn; the incretin effect, ${INCRETIN_FOLD} times the insulin by mouth as by vein, is Nauck and Meier 2018. Skeletal muscle and fat are not drawn in this view: their places (the thigh, the belly) are marked. ${shared}`,
       emits: [
         { name: 'Glucose absorbed from the gut', colour: C.glucose, level: W.curve(absorb), n: 24, lanes: [blood(duo, panc, { portal: true }), blood(duo, muscle, { portal: true }), blood(duo, liver, { portal: true, toLiver: true })] },
+        { name: 'GIP and GLP-1 (gut K and L cells): the incretins', colour: C.incretin, level: W.curve(incretin), n: 10, lanes: [blood(duo, panc, { portal: true })] },
         { name: 'Insulin (beta cells)', colour: C.insulin, level: insN, lanes: [blood(panc, liver, { portal: true, toLiver: true }), blood(panc, muscle, { portal: true }), blood(panc, belly, { portal: true })] },
         { name: 'Glucagon (alpha cells)', colour: C.glucagon, level: gcgN, n: 12, lanes: [blood(panc, liver, { portal: true, toLiver: true })] },
       ],
@@ -263,6 +267,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       phases: [
         { at: 0, name: 'Fasting: glucagon holds glucose up', text: `Before the meal glucose sits near ${GLU_FAST} mg/dL. Alpha cells (about ${ISLET_PCT.alpha} % of an islet) release glucagon, which reaches the liver first by the portal vein and makes it break down glycogen (glycogenolysis) and make new glucose from amino acids (gluconeogenesis). Beta cells keep up a low basal insulin secretion.`, frame: abdBox, from: fromFront },
         { at: W.t(5), name: 'Glucose absorbed into the portal vein', text: 'Glucose absorbed in the small intestine enters the superior mesenteric and hepatic portal veins and passes the liver before reaching the rest of the body (white dots). Rising glucose reaches the islets in their arterial blood.' },
+        { at: W.t(9), name: 'The gut warns the islets: incretins', text: `As the meal is absorbed, K cells of the duodenum and jejunum release GIP and L cells further down release GLP-1 (yellow dots, their curve drawn). At the beta cells they act through Gs and cAMP to amplify insulin release, but only while glucose is high: glucose by mouth releases ${INCRETIN_FOLD} times the insulin of the same glucose given into a vein (the incretin effect; Nauck and Meier 2018). GLP-1 also holds back glucagon, slows the stomach and curbs appetite; DPP-4 inactivates it extremely rapidly, much of it before it has left the gut (Holst 2007), so drugs use GLP-1 agonists that resist DPP-4 (semaglutide) or DPP-4 inhibitors (sitagliptin).`, frame: abdBox },
         { at: W.t(15), name: 'Beta cells release insulin', text: `Glucose enters beta cells (about ${ISLET_PCT.beta} % of an islet) by facilitated diffusion (GLUT1 and GLUT3 in human beta cells; GLUT2 in rodents and in the liver) and is burned: ATP rises, ATP-sensitive K⁺ channels close, the cell depolarises, Ca²⁺ enters and insulin granules are released by exocytosis. Insulin leaves by the portal vein, so the liver sees the highest level. Rising glucose also suppresses glucagon. Open "Pancreatic islet" under the microscope to see the cells.`, frame: abdBox },
         { at: W.t(GLU_PEAK_MIN - 10), name: 'Insulin acts: liver, muscle, fat', text: `Insulin lets skeletal muscle and fat take up glucose (GLUT4 moved to the membrane), tells the liver to store it as glycogen and to stop releasing it, and tells fat to store triglyceride. Glucose peaks about ${GLU_PEAK_MIN} min after the meal (about ${Math.round(GLU_PEAK)} mg/dL in healthy people) while insulin secretion is near its peak.`, frame: trunkBox },
         { at: W.t(GLU_FALL_MIN - 20), name: 'Negative feedback: glucose falls, insulin falls', text: 'As glucose falls back towards the fasting range, beta cells release less insulin: the stimulus switches off its own response. This is negative feedback.' },

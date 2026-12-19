@@ -15,8 +15,8 @@ const E = {
   CELL_H: 33,
   /** the cell, wide and deep. A drawing choice: real enterocytes are narrower columns; they are drawn wider so that the carriers of each can be seen side by side */
   CELL_W_DRAWN: 12,
-  /** microvilli, long. measured: ~100 nm diameter by ~1-3 um length depending on region (BioNumbers BNID 111734 citing Wheater's Functional Histology, snippet only; OpenStax A&P 2e 23.5, as in the villus scene; https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines) */
-  MICROVILLUS: 1.5,
+  /** microvilli, long. measured: "microvilli (singular = microvillus) are much smaller (1 µm) than villi" (OpenStax A&P 2e 23.5, opened; https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines); ~100 nm diameter by ~1-3 um length depending on region (BioNumbers BNID 111734 citing Wheater's Functional Histology, snippet only). OpenStax's 1 um is drawn, the same value the villus scene uses (it imports this one) */
+  MICROVILLUS: 1,
   /** a microvillus drawn across: three times too thick, so that the brush border shows at all */
   MICROVILLUS_DRAWN: 0.3,
   /** the nucleus, across. measured: a cell nucleus is about 6 um across (as in the generic cell and collecting duct scenes) */
@@ -32,6 +32,9 @@ const E = {
   /** the lacteal, drawn across. measured: lymphatic capillaries may reach 100 um in diameter (Histology Guide EM 357, as in the villus scene, which draws 30 um); drawn here at 10 um, a third of that, so that it fits under one cell */
   LACTEAL_DRAWN: 10,
 };
+
+/** the length of a microvillus, shared with the villus scene so that one structure has one length on the ladder */
+export const MICROVILLUS_UM = E.MICROVILLUS;
 
 /** Numbers said in the text and the readout */
 const F = {

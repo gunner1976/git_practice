@@ -160,7 +160,7 @@ function steroidogenesis() {
   const facts = [
     `Scale: the cell is drawn ${Math.round(U * 1e6)} times life size, ${C.CELL} µm across (measured in the rat); the chart beside it is a diagram, not part of the cell: its beads stand for kinds of molecule and are thousands of times too large.`,
     'The chart: three columns, from left to right the mineralocorticoid (salt), glucocorticoid (sugar) and androgen (sex) branches, which the three zones of the cortex favour from outside in; rows are the same step in each column. Orange arrows are steps in the mitochondrion, blue arrows steps in the smooth ER.',
-    'Simplified: one cell stands for all three zones (in life the glomerulosa lacks 17\u03b1-hydroxylase and the fasciculata lacks aldosterone synthase); the mitochondria and droplets are drawn larger and fewer than in life; DHEA sulfate, oestrogens and dihydrotestosterone are left off the chart.',
+    'Simplified: one cell stands for all three zones (in life the glomerulosa lacks 17\u03b1-hydroxylase and the fasciculata lacks aldosterone synthase); the mitochondria and droplets are drawn larger and fewer than in life; DHEA sulfate, oestrogens and dihydrotestosterone are left off the chart (oestrogens are made from these androgens by aromatase, CYP19: in the ovary the theca interna makes androstenedione under LH and the granulosa cells aromatise it under FSH, the two-cell model of the follicle scene; in the human ovary CYP17 lies in the theca and aromatase in the granulosa, Tamura et al. 1992).',
   ];
   return { parts, facts };
 }
