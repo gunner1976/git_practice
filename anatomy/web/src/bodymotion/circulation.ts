@@ -26,9 +26,18 @@ import type { BodyCtx } from './index.ts';
 import { lengthOf, pointsOf, route, type Line, type Step } from './paths.ts';
 
 // ---------------------------------------------------------------- where the blood goes (mL/min)
-/** Blood flow to each organ at rest and in maximal exercise. measured: skeletal muscle 1200 and 12,500; heart 250 and 750; brain 750 and 750; integument 500 and 1900; kidney 1100 and 600; gastrointestinal 1400 and 600; others (liver, spleen) 600 and 400; total 5800 and 17,500 (OpenStax Anatomy and Physiology 2e, 20.4, table 20.3, "Systemic Blood Flow During Rest, Mild Exercise, and Maximal Exercise in a Healthy Young Individual"; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system). Used as shares of the cardiac output of the heartbeat's own state */
+/** Blood flow to each organ at rest and in maximal exercise. measured: skeletal muscle 1200 and 12,500; heart 250 and 750; brain 750 and 750; integument 500 and 1900; kidney 1100 and 600; gastrointestinal 1400 and 600; others (liver, spleen) 600 and 400; total 5800 and 17,500 (OpenStax Anatomy and Physiology 2e, 20.4, table 20.3, "Systemic Blood Flow During Rest, Mild Exercise, and Maximal Exercise in a Healthy Young Individual"; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system). Each column sums to its total (checked: 1200 + 250 + 750 + 500 + 1100 + 1400 + 600 = 5800; 12,500 + 750 + 750 + 1900 + 600 + 600 + 400 = 17,500).
+ *  How they are used. At rest the table's total (5.8 L/min) is a little above the heartbeat's own output (5.25 L/min), so
+ *  each organ is given its share of that output (as urinary.ts and pressure.ts read the renal flow). In exercise the
+ *  heartbeat's output is OpenStax's own 150 a minute × 130 mL = 19.5 L/min (19.4), 2.0 L/min more than the table's
+ *  column: there each organ is given the table's own flow in mL/min (the brain its 750, as cerebral autoregulation
+ *  holds it), and the 2.0 L/min the table does not place is given to skeletal muscle (EXCESS_TO_MUSCLE_DRAWN): in hard
+ *  exercise nearly all of a rise in output goes to the working muscle, as the table's own rest-to-exercise column shows
+ *  (muscle takes 11.3 of the 11.7 L/min rise). The two columns come from one table; the two outputs from two sections */
 const FLOW_REST = { muscle: 1200, heart: 250, brain: 750, skin: 500, kidney: 1100, gut: 1400, other: 600 };
 const FLOW_MAX = { muscle: 12500, heart: 750, brain: 750, skin: 1900, kidney: 600, gut: 600, other: 400 };
+/** In exercise, the output above the table's total goes to skeletal muscle. Drawn (see above) */
+const EXCESS_TO_MUSCLE_DRAWN = true;
 /** How the flow to muscle and skin is divided between the limbs and the trunk: each leg 30 %, each arm 10 %, the trunk 20 % (not drawn: it leaves the aorta by small branches). Drawn: the source gives the totals only */
 const LEG_SHARE_DRAWN = 0.3, ARM_SHARE_DRAWN = 0.1;
 /** Cardiac output at rest, L/min: the heartbeat's own resting rate and stroke volume (75 a minute × 70 mL: heartbeat.ts, whose
@@ -43,6 +52,8 @@ export const CO_REST_L_MIN = 5.25;
 export const RENAL_SHARE_REST = FLOW_REST.kidney / Object.values(FLOW_REST).reduce((a, v) => a + v, 0);
 /** Renal blood flow at rest, mL/min, both kidneys: computed from the two above (19.0 % of 5.25 L/min) */
 export const RENAL_FLOW_REST_ML_MIN = CO_REST_L_MIN * 1000 * RENAL_SHARE_REST;
+/** Right atrial (central venous) pressure at rest, mmHg. measured: right atrium mean 3, range 0 to 8 (Merck Manual Professional, table "Normal Pressures in the Heart and Great Vessels", adapted from Fowler, Cardiac Diagnosis and Treatment, 3rd ed., 1980, p. 11; https://www.merckmanuals.com/professional/multimedia/table/normal-pressures-in-the-heart-and-great-vessels). Read by heartbeat.ts (the right heart and the jugular venous pulse) and pressure.ts (TPR = (MAP − RAP) / CO) */
+export const RAP_REST_MMHG = 3;
 /** Blood volume. measured: "Adult males typically average about 5 to 6 liters of blood. Females average 4–5 liters" (OpenStax A&P 2e, 18.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood). 5 L is used */
 const BLOOD_VOLUME_L = 5, BLOOD_VOLUME_F_L = 4.5;
 /** Systemic veins hold "approximately 64 percent of the total blood volume" (OpenStax A&P 2e, 20.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance) */
@@ -128,7 +139,11 @@ export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; s
   /** only the blood within `r` of `c` (the heart and the roots of its vessels), with `perLpm` dots a second for each litre a minute, of radius `radius` */
   near?: { c: Vec3; r: number; perLpm: number; radius: number } }): CircState {
   const cycle = b.T * o.beats, co = (o.hr * o.sv) / 1000, flows = o.exercise ? FLOW_MAX : FLOW_REST;
-  const tableTotal = Object.values(flows).reduce((a, v) => a + v, 0), share = (k: keyof typeof FLOW_REST) => flows[k] / tableTotal;
+  const tableTotal = Object.values(flows).reduce((a, v) => a + v, 0);
+  // each organ's flow, L/min: at rest its share of this output; in exercise the table's own flow, the rest to muscle
+  const absolute = o.exercise && co * 1000 >= tableTotal, excess = absolute ? co - tableTotal / 1000 : 0;
+  const flowOf = (k: keyof typeof FLOW_REST) => (absolute ? flows[k] / 1000 + (k === 'muscle' && EXCESS_TO_MUSCLE_DRAWN ? excess : 0) : (co * flows[k]) / tableTotal);
+  const share = (k: keyof typeof FLOW_REST) => flowOf(k) / co;
   // each circuit's flow (L/min), and what leaves the aorta without being drawn (the trunk's muscle and skin, "others"; the heart's own)
   const limbs = share('muscle') + share('skin');
   const regionShare: Record<Region, number> = { brain: share('brain') / 2, arm: limbs * ARM_SHARE_DRAWN, gut: share('gut'), kidney: share('kidney') / 2, leg: limbs * LEG_SHARE_DRAWN };
@@ -219,7 +234,7 @@ export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; s
   const tracks: Track[] = [
     { kind: 'stream', name: 'Blood: bright red oxygen-rich, dark red oxygen-poor', colors: [RED, BLUE], radius: DOT_RADIUS_DRAWN, minPx: 4.5, lanes, cells: true },
     trace,
-    { kind: 'readout', items, note: `Computed: aortic speed is the ejection curve's flow over this body's aorta (${(C.aortaR * 2000).toFixed(0)} mm across as measured); the mean circulation time is blood volume over cardiac output. The shares are OpenStax's table 20.3 (${o.exercise ? 'maximal exercise' : 'rest'}). The round trips are the drawn picture's own, shorter than the mean: the venules and small veins, which hold much of the ${Math.round(VEIN_SHARE * 100)} % of the blood in the veins, are not drawn.` },
+    { kind: 'readout', items, note: `Computed: aortic speed is the ejection curve's flow over this body's aorta (${(C.aortaR * 2000).toFixed(0)} mm across as measured); the mean circulation time is blood volume over cardiac output. ${absolute ? `The organ flows are OpenStax's table 20.3, maximal exercise, in mL/min as the table gives them (total ${(tableTotal / 1000).toFixed(1)} L/min); the ${excess.toFixed(1)} L/min by which this state's output exceeds it is drawn going to skeletal muscle, and the percentages are of this state's ${co.toFixed(1)} L/min.` : `The shares are OpenStax's table 20.3 (rest), applied to this output.`} The round trips are the drawn picture's own, shorter than the mean: the venules and small veins, which hold much of the ${Math.round(VEIN_SHARE * 100)} % of the blood in the veins, are not drawn.` },
   ];
 
   // ---- the phases: two beats (four in exercise), told as the blood's journey
@@ -227,7 +242,7 @@ export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; s
   const phases: MotionPhase[] = o.exercise ? [
     { at: 0, name: 'Exercise: filling, fast', text: `At ${o.hr} beats a minute each beat lasts ${Math.round(b.T * 1000)} ms, and diastole has shrunk most. Venous return is high: contracting leg muscles squeeze their deep veins (the skeletal muscle pump, with valves keeping the flow one way) and deep breathing pulls blood into the chest.`, frame, from },
     { at: u(b.ao), name: 'Ejection: more, and faster', text: `${o.sv} mL leaves each ventricle per beat: cardiac output ${co.toFixed(1)} L/min, against about 5 at rest. The aorta's peak speed rises to about ${peakV.toFixed(1)} m/s here.` },
-    { at: u(b.s2), name: 'Where it goes in exercise', text: `Arterioles in working muscle open (local CO₂, H⁺, adenosine and low O₂ dilate them) while sympathetic nerves narrow those of the gut and kidneys: muscle now takes ${pct('muscle')} of the output (OpenStax table 20.3, maximal exercise), the brain's share is unchanged (the table's ${flows.brain} mL/min of its 17.5 L/min total, applied here to this state's larger ${co.toFixed(1)} L/min), and the skin more, to shed heat.` },
+    { at: u(b.s2), name: 'Where it goes in exercise', text: `Arterioles in working muscle open (local CO₂, H⁺, adenosine and low O₂ dilate them) while sympathetic nerves narrow those of the gut and kidneys: muscle now takes ${pct('muscle')} of the output (OpenStax table 20.3, maximal exercise), the brain keeps the table's ${flows.brain} mL/min (its blood flow is held nearly constant by autoregulation), now only ${pct('brain')} of a larger output; the skin takes more, to shed heat. (The table's column sums to ${(tableTotal / 1000).toFixed(1)} L/min; this state's output is ${co.toFixed(1)}, and the ${excess.toFixed(1)} L/min between them is drawn going to muscle.)` },
     { at: u(b.T + b.ao), name: 'Three more beats', text: `Blood crosses a lung capillary faster (about ${pulmTransit} s against ${PULM_TRANSIT} s at rest), yet oxygen still has time to equilibrate: at rest it does so in about a third of the transit time. Muscle extracts more oxygen, so the venous blood returning is darker (lower in O₂).` },
   ] : [
     { at: 0, name: 'Filling: blood returns', text: `The atria fill from the veins: oxygen-poor blood (dark red) from the venae cavae into the right atrium, oxygen-rich blood (bright red) from the four pulmonary veins into the left. The AV valves are open and the ventricles fill, topped up by atrial systole. Flow in the peripheral veins is nearly steady; only the great veins next to the heart show a small pulse from the right atrium (the jugular venous pulse).`, frame, from },

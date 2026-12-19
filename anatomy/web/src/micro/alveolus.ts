@@ -20,19 +20,41 @@ const A = {
   VESSEL: 90,
   /** the barrier between air and blood (not drawn: thinner than a line at this scale). measured: air-blood tissue barrier harmonic mean thickness 0.62 +/- 0.04 um (arithmetic mean 2.2 um); respiratory membrane approximately 0.5 um thick (Hsia, Hyde and Weibel 2016, Compr Physiol (PMC5026132), Table 1; OpenStax Anatomy and Physiology 2e, section 22.1; https://pmc.ncbi.nlm.nih.gov/articles/PMC5026132/) */
   BARRIER: 0.5,
+  /** a type I cell. measured: "the type-1 cell has a volume of 1800 μm3 and covers 5000 μm2 of surface"; type I cells "cover 95% of the alveolar surface", and "there are twice as many type-2 cells" (Hsia, Hyde and Weibel 2016, Compr Physiol 6:827 (PMC5026132); https://pmc.ncbi.nlm.nih.gov/articles/PMC5026132/). Its mean thickness is computed from these: 1800 / 5000 = 0.36 µm */
+  /** club cells, across and standing up from the lining: drawn (a dome on a cuboidal cell of the bronchiolar lining, about the size of the type II cell above) */
+  CLUB_DRAWN: [12, 14] as [number, number],
+  TYPE1_AREA: 5000, TYPE1_VOLUME: 1800, TYPE1_COVER: 0.95,
+  /** where the pulmonary veins run. measured (as a place, not a number): "The pulmonary veins remain in a peripheral or interacinar position", in the septa between acini and lobules, while the arteries run with the airways (Hsia, Hyde and Weibel 2016, as above). The venule's path here is drawn to that rule */
 };
 
 function alveolus() {
   const { U } = A, rand = rng(31), R = A.ALVEOLUS / 2, BR = A.BRONCHIOLE / 2;
   // the bronchiole comes in from the left and narrows into the duct; the alveoli open off the duct all round and at its end
-  const bronch = new THREE.LatheGeometry([new THREE.Vector2(BR, 0), new THREE.Vector2(BR, 620), new THREE.Vector2(150, 780), new THREE.Vector2(135, 860)], 28).rotateZ(-Math.PI / 2).translate(-1000, 0, 0);
+  // (its near side is cut away along the first stretch, so the club cells of its lining can be seen)
+  const bronchPts = [new THREE.Vector2(BR, 0), new THREE.Vector2(BR, 620), new THREE.Vector2(150, 780), new THREE.Vector2(135, 860)];
+  const bronch = merge([
+    new THREE.LatheGeometry(bronchPts.slice(0, 2), 28, Math.PI / 2, Math.PI).rotateZ(-Math.PI / 2).translate(-1000, 0, 0),
+    new THREE.LatheGeometry(bronchPts.slice(1), 28).rotateZ(-Math.PI / 2).translate(-1000, 0, 0),
+  ]);
   const muscle: THREE.BufferGeometry[] = [];
-  for (let k = 0; k < 7; k++) { const pts: THREE.Vector3[] = []; for (let j = 0; j <= 20; j++) { const t = (j / 20) * Math.PI * 2 + k; pts.push(V(-960 + k * 85 + (j / 20) * 60, Math.cos(t) * (BR + 5), Math.sin(t) * (BR + 5))); } muscle.push(tube(pts, 9, 6, 2)); }
+  for (let k = 0; k < 7; k++) { const pts: THREE.Vector3[] = []; for (let j = 0; j <= 20; j++) { const t = (j / 20) * Math.PI * 2 + k, x = -960 + k * 85 + (j / 20) * 60, z = Math.sin(t) * (BR + 5); if (x < -380 && z > 0) { if (pts.length > 1) muscle.push(tube(pts.splice(0), 9, 6, 2)); else pts.length = 0; continue; } pts.push(V(x, Math.cos(t) * (BR + 5), z)); } if (pts.length > 1) muscle.push(tube(pts, 9, 6, 2)); }
+  // club cells: domes standing up from the lining of the far half, among its (undrawn) cuboidal cells
+  const club: THREE.BufferGeometry[] = [];
+  let clubAt = V(0, 0, 0);
+  const rc = rng(41);
+  for (let k = 0; k < 40; k++) {
+    const x = -940 + rc() * 520, a = Math.PI * (0.12 + rc() * 0.76), d = V(0, Math.cos(a), -Math.sin(a));
+    const p = V(x, d.y * (BR - A.CLUB_DRAWN[1] * 0.35), d.z * (BR - A.CLUB_DRAWN[1] * 0.35));
+    club.push(new THREE.SphereGeometry(1, 10, 7).scale(A.CLUB_DRAWN[0] / 2, A.CLUB_DRAWN[0] / 2, A.CLUB_DRAWN[1] / 2).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), d)).translate(p.x, p.y, p.z));
+    if (Math.abs(d.y) < 0.35 && (clubAt.lengthSq() === 0 || x > clubAt.x)) clubAt = p.clone().addScaledVector(d, -A.CLUB_DRAWN[1] * 0.4);
+  }
   // alveoli: centres on rings round the duct, and a few closing its end
   const centres: THREE.Vector3[] = [];
   for (let ring = 0; ring < 3; ring++) for (let k = 0; k < 6; k++) { const t = (k / 6) * Math.PI * 2 + ring * 0.5; centres.push(V(-60 + ring * 175, Math.cos(t) * 215, Math.sin(t) * 215)); }
   for (let k = 0; k < 4; k++) { const t = (k / 4) * Math.PI * 2 + 0.4; centres.push(V(470, Math.cos(t) * 105, Math.sin(t) * 105)); }
   const axisPoint = (c: THREE.Vector3) => V(Math.min(c.x, 330), 0, 0);
+  const type1: THREE.BufferGeometry[] = [];
+  let type1At = V(0, 0, 0);
   const walls: THREE.BufferGeometry[] = [], rings: THREE.BufferGeometry[] = [], caps: THREE.BufferGeometry[] = [], type2: THREE.BufferGeometry[] = [], mac: THREE.BufferGeometry[] = [];
   const up = V(0, 1, 0), arcs: THREE.Vector3[][] = [];
   let openAt = V(0, 0, 0), type2At = V(0, 0, 0), macAt = V(0, 0, 0);
@@ -53,28 +75,46 @@ function alveolus() {
     // type II cells in the wall, bulging inward
     for (let k = 0; k < 3; k++) { const d = V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize(); if (d.dot(toAxis) > 0.6) continue; const p = c.clone().addScaledVector(d, R - 3); type2.push(blob(A.TYPE2 / 2, A.TYPE2 / 2, A.TYPE2 / 2, p.x, p.y, p.z, 8)); if (opened && d.z < 0) type2At = p; }
     if (opened || i % 5 === 0) { const d = V(rand() - 0.5, -0.6, rand() - 0.5).normalize(), p = c.clone().addScaledVector(d, R - 14); mac.push(blob(A.MACROPHAGE / 2, A.MACROPHAGE * 0.36, A.MACROPHAGE / 2, p.x, p.y, p.z, 10)); if (opened) macAt = p; }
+    // type I cells: on the opened alveolus, its inner face tiled with thin cells of the measured area (each patch about
+    // 5000 µm² of the sphere), each with its flattened nucleus; a narrow gap stands for the junctions between them
+    if (opened) {
+      const side = Math.sqrt(A.TYPE1_AREA) / (R - 1.5), gap = 0.035;
+      for (let a = 0; a < 3; a++) for (let b = 0; b < 2; b++) {
+        const ph = Math.PI + 0.25 + a * (side + gap), th = Math.PI / 2 - side - gap / 2 + b * (side + gap);
+        type1.push(new THREE.SphereGeometry(R - 1.5, 8, 6, ph, side, th, side).applyQuaternion(q).translate(c.x, c.y, c.z));
+        // the nucleus: where the cell is thickest, a flat lens bulging into the air space (drawn: about 8 by 3 µm)
+        const pm = ph + side / 2, tm = th + side / 2, dir = V(-Math.cos(pm) * Math.sin(tm), Math.cos(tm), Math.sin(pm) * Math.sin(tm)).applyQuaternion(q);
+        const at = c.clone().addScaledVector(dir, R - 2.5);
+        type1.push(new THREE.SphereGeometry(1, 10, 6).scale(4, 4, 1.5).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), dir)).translate(at.x, at.y, at.z));
+        if (a === 1 && b === 0) type1At = at;
+      }
+    }
     if (opened) { openAt = c.clone(); sac = { c: c.clone(), toAxis: toAxis.clone(), arcs }; }   // kept for the motion
   });
   if (!type2At.lengthSq()) { type2At = openAt.clone().add(V(0, R - 3, -20)); type2.push(blob(5, 5, 5, type2At.x, type2At.y, type2At.z, 8)); }
-  // the blood: an arteriole in with the bronchiole (oxygen-poor), a venule out (oxygen-rich), each joined to the net
+  // the blood: an arteriole in with the bronchiole (oxygen-poor), and a venule out (oxygen-rich) that leaves the other
+  // way, out to the edge of the acinus, where the veins run in the septa between acini and lobules, away from the airway
   const art = tube([V(-1000, BR + 70, 40), V(-500, BR + 60, 60), V(-150, 300, 120), V(60, 330, 150)], A.VESSEL / 2, 12, 5);
-  const ven = tube([V(520, -260, 120), V(200, -360, 160), V(-300, -BR - 90, 90), V(-1000, -BR - 110, 60)], A.VESSEL / 2, 12, 5);
+  const ven = tube(VENULE.map((p) => V(...p)), A.VESSEL / 2, 12, 5);
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0.05, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U + 0.05, v.y * U + lift, v.z * U);
   const um = (v: number) => `${v} µm`;
   const parts: MicroPart[] = [
     { id: 'micro-al-bronchiole', name: 'Respiratory bronchiole', kind: `airway · ${A.BRONCHIOLE / 1000} mm across`, cls: 'mucosa', color: [0.72, 0.42, 0.4], geometry: fin(bronch), open: true, label: at(V(-760, BR * 0.7, BR * 0.7)),
       clue: 'The last of the airways with a wall of its own, and the first with air sacs opening off its wall: the airways that only carry air end just upstream of it. It has no cartilage to hold it open, only a wall of smooth muscle.',
-      description: 'The first airway of the respiratory zone, some seventeen to nineteen branchings down from the trachea: a few alveoli already open off its wall. The conducting airways end just upstream, at the terminal bronchiole. A bronchiole has no cartilage and no glands; its wall is smooth muscle, so its width is set by that muscle. The air in the airways above it, down to the terminal bronchiole, takes no part in gas exchange: the anatomical dead space, about 150 mL.' },
+      description: 'The first airway of the respiratory zone, some seventeen to nineteen branchings down from the trachea: a few alveoli already open off its wall. The conducting airways end just upstream, at the terminal bronchiole. A bronchiole has no cartilage, no glands and few goblet cells: its lining is low cuboidal, part ciliated, with club cells (named), and its wall is smooth muscle, so its width is set by that muscle. Its near side is cut away along the first stretch to show the lining. The air in the airways above it, down to the terminal bronchiole, takes no part in gas exchange: the anatomical dead space, about 150 mL.' },
+    { id: 'micro-al-club', name: 'Club cells', kind: 'domes in the bronchiolar lining', cls: 'gland', color: [0.95, 0.85, 0.55], geometry: fin(merge(club)), label: at(clubAt),
+      clue: 'Non-ciliated cells of the small airways whose rounded tops bulge into the lumen. They secrete a protective protein, detoxify inhaled chemicals, and can divide to repair the lining.',
+      description: 'The secretory cells of the bronchioles (formerly Clara cells), non-ciliated, with a dome-shaped top that bulges above the ciliated cells beside them. Where the airway loses its goblet cells and glands they take over: they secrete club cell secretory protein (CC16, a 16 kDa secretoglobin) and other parts of the lining fluid; they hold high levels of cytochrome P450 enzymes, which detoxify inhaled chemicals (and can turn some into toxins); and after injury some of them divide and replace the ciliated cells, as basal cells do higher up (Almuntashiri et al. 2020, J Clin Med 9:4039, PMC7764992). Their number and size are drawn; the cuboidal ciliated cells between them are not.' },
     { id: 'micro-al-muscle', name: 'Smooth muscle', kind: 'spiral bands', cls: 'muscle', color: [0.55, 0.2, 0.22], geometry: fin(merge(muscle)), label: at(V(-780, 0, BR + 9)),
       clue: 'Bands round the airway that narrow it when they contract. Epinephrine in the blood relaxes them (through beta-2 receptors); in asthma they tighten.',
       description: 'Bands of smooth muscle spiralling round the bronchiole. Contracting, they narrow it and raise the resistance to airflow (resistance varies inversely with the fourth power of the radius: halve the radius and it rises sixteen times). Parasympathetic nerves (acetylcholine) constrict; epinephrine acting on beta-2 receptors dilates, which is how an asthma inhaler works.' },
     { id: 'micro-al-alveoli', name: 'Alveoli', kind: `each ${um(A.ALVEOLUS)} across`, cls: 'lung', color: [0.78, 0.5, 0.5], geometry: fin(merge(walls)), open: true, label: at(centres[8].clone().add(V(0, 0, R))),
       clue: 'The air sacs where gas exchange happens: hundreds of millions of them, with a wall one flat cell thick and a total surface of some 70 to 130 square metres (half a tennis court at the larger figure).',
-      description: 'The air sacs, where gas is exchanged: about 480 million in the two lungs, with a surface usually given as some 70 square metres (modern measurements by electron-microscope stereology give about 130). Oxygen diffuses from the air into the blood and carbon dioxide the other way, each down its own gradient of partial pressure. The wall is a single layer of very flat type I cells; between the air and the blood there is only that cell, a fused basement membrane and the capillary wall, half a micrometre in all (too thin to draw here). One alveolus is drawn cut open.' },
+      description: 'The air sacs, where gas is exchanged: about 480 million in the two lungs, with a surface usually given as some 70 square metres (modern measurements by electron-microscope stereology give about 130). Oxygen diffuses from the air into the blood and carbon dioxide the other way, each down its own gradient of partial pressure. The wall is a single layer of very flat type I cells (named on the opened alveolus); between the air and the blood there is only that cell, a fused basement membrane and the capillary wall, half a micrometre in all (too thin to draw here). One alveolus is drawn cut open.' },
     { id: 'micro-al-capillary', name: 'Pulmonary capillaries', kind: `${um(A.CAP)} across`, cls: 'artery', color: [0.7, 0.12, 0.1], geometry: fin(merge(caps)), label: at(centres[2].clone().add(V(0, 0, R + 5))),
       clue: 'A net of the narrowest vessels wrapped over each air sac, so dense that the blood flows round the sac almost as a sheet. A red cell spends under a second here and is fully loaded in a third of that.',
       description: 'A dense net of capillaries over every alveolus: the blood flows round the air sac almost as a sheet. A red blood cell spends about three quarters of a second here at rest and is loaded with oxygen in a third of that, which leaves a reserve for exercise. Carbon dioxide leaves the blood at the same time: bicarbonate is turned back into CO2 by carbonic anhydrase in the red cells.' },
-    { id: 'micro-al-type2', name: 'Type II cells', kind: `${um(A.TYPE2)} across`, cls: 'gland', color: [0.9, 0.7, 0.25], geometry: fin(merge(type2)), label: at(type2At),
+    { id: 'micro-al-type2', name: 'Type II cells', kind: `${um(A.TYPE2)} across · about ${Math.round((1 - A.TYPE1_COVER) * 100)} % of the surface`, cls: 'gland', color: [0.9, 0.7, 0.25], geometry: fin(merge(type2)), label: at(type2At),
       clue: 'Rounded, cuboidal ones set in the wall of the air sac that secrete surfactant, the detergent that keeps the sacs from collapsing.',
       description: 'Cuboidal cells set into the alveolar wall that make surfactant: a mixture of lipids and proteins that lowers the surface tension of the fluid lining the alveolus. Without it small alveoli would collapse into large ones and the lung would be far stiffer; premature babies, who do not make it yet, struggle to breathe. Type II cells also divide to replace the type I cells.' },
     { id: 'micro-al-macrophage', name: 'Alveolar macrophage', kind: `${um(A.MACROPHAGE)} across`, cls: 'vein', color: [0.5, 0.45, 0.75], geometry: fin(merge(mac)), label: at(macAt),
@@ -86,9 +126,12 @@ function alveolus() {
     { id: 'micro-al-arteriole', name: 'Pulmonary arteriole', kind: `${um(A.VESSEL)} across · oxygen-poor blood`, cls: 'vein', color: [0.25, 0.3, 0.7], geometry: fin(art), label: at(V(-500, BR + 60, 60 + A.VESSEL / 2)),
       clue: 'It travels with the airway and brings blood from the right side of the heart: blood that is low in oxygen, though it is in an artery.',
       description: 'A branch of the pulmonary artery, travelling with the airway. It carries oxygen-poor blood from the right ventricle (it is an artery because it leaves the heart). Unlike systemic arterioles it constricts where oxygen is low, sending blood away from poorly ventilated alveoli so that ventilation and perfusion stay matched.' },
-    { id: 'micro-al-venule', name: 'Pulmonary venule', kind: `${um(A.VESSEL)} across · oxygen-rich blood`, cls: 'artery', color: [0.8, 0.15, 0.12], geometry: fin(ven), label: at(V(-300, -BR - 90, 90 + A.VESSEL / 2)),
-      clue: 'It collects the blood that has passed over the air sacs and starts it on its way to the left side of the heart: blood rich in oxygen, though it is in a vein.',
-      description: 'A tributary of the pulmonary veins. It carries the freshly oxygenated blood away, towards the left atrium.' },
+    { id: 'micro-al-venule', name: 'Pulmonary venule', kind: `${um(A.VESSEL)} across · oxygen-rich blood`, cls: 'artery', color: [0.8, 0.15, 0.12], geometry: fin(ven), label: at(V(...VENULE[2]).add(V(0, 0, A.VESSEL / 2))),
+      clue: 'It collects the blood that has passed over the air sacs and starts it on its way to the left side of the heart: blood rich in oxygen, though it is in a vein. It does not go back the way the artery came.',
+      description: 'A tributary of the pulmonary veins. It carries the freshly oxygenated blood away, towards the left atrium. Unlike the artery it does not follow the airway: it runs out to the edge of the acinus, and the veins it joins run in the connective-tissue septa between acini and lobules, apart from the bronchi and arteries, which travel together in the middle (the bronchovascular bundle). They meet the airways again only near the hilum. On a CT this is why disease of the small airways is centrilobular and disease spreading in the septa (oedema, lymphangitis) outlines the lobule.' },
+    { id: 'micro-al-type1', name: 'Type I cells', kind: `${(A.TYPE1_AREA / 1000).toFixed(0)},000 µm² each · ${(A.TYPE1_VOLUME / A.TYPE1_AREA).toFixed(2)} µm thick on average`, cls: 'lung', color: [0.93, 0.72, 0.74], geometry: fin(merge(type1)), label: at(type1At),
+      clue: 'The very flat cells that make the wall of the air sac: few in number, but they cover nearly all of its surface, and gas crosses through them.',
+      description: `The flat cells (squamous pneumocytes) that line the alveolus: each spreads a sheet of cytoplasm over about ${A.TYPE1_AREA.toLocaleString()} µm² from a volume of ${A.TYPE1_VOLUME.toLocaleString()} µm³, so it averages ${(A.TYPE1_VOLUME / A.TYPE1_AREA).toFixed(2)} µm thick, and thinner still away from its nucleus. There are half as many of them as of type II cells, yet they cover about ${Math.round(A.TYPE1_COVER * 100)} % of the surface. Oxygen and carbon dioxide diffuse through them, through the fused basement membrane and through the capillary's endothelium: about half a micrometre in all where it is thinnest. They cannot divide; when they are injured, type II cells divide and turn into new ones. Six are drawn on the opened alveolus (the gaps between them stand for their tight junctions); their thickness cannot be drawn at this scale.` },
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. An alveolus is ${A.ALVEOLUS} µm across, the bronchiole ${A.BRONCHIOLE / 1000} mm, a capillary ${A.CAP} µm.`,
@@ -118,26 +161,26 @@ const B = {
   TRANSIT: 0.75, LOADED: 0.25,
   /** how much wider an alveolus is drawn at the top of the breath, as a fraction: a drawing choice */
   STRETCH_DRAWN: 0.06,
-  /** the part of the breath spent breathing in, as drawn: a drawing choice */
-  IN_DRAWN: 0.4,
+  /** the share of the breath spent breathing in. measured: inspiration to expiration 1 to 2 in a person breathing spontaneously (Addison et al. 2024, IEEE J Transl Eng Health Med 12:721; https://doi.org/10.1109/JTEHM.2024.3496196), as in the whole body's quiet breath (breathing.ts, I_TO_E): a third */
+  IN_SHARE: 1 / 3,
 };
 function breath(): Motion {
   /** round the opened alveolus (the second of the first ring: its centre does not depend on chance) */
   const OPEN: [Vec3, Vec3] = [[-150, 20, 100], [30, 200, 275]];
-  const R = A.ALVEOLUS / 2, life = 60 / B.RATE, swell = through([[0, 0], [B.IN_DRAWN, 1], [1, 0]], 96);
+  const R = A.ALVEOLUS / 2, life = 60 / B.RATE, swell = through([[0, 0], [B.IN_SHARE, 1], [1, 0]], 96);
   return {
     kind: 'schematic', seconds: life, shown: 10, loop: true, span: 'One quiet breath',
     units: { per: A.U, origin: [0.05, 1.2, 0] },
-    note: `A diagram drawn on this scene's parts. One breath at ${B.RATE} a minute; the red cells take about the published ${B.TRANSIT} s through the capillary and have turned red a third of the way along, as the textbooks give it (OpenStax; Binks, Pulmonary Physiology). Drawn, not measured: the stretch of the alveoli (${Math.round(B.STRETCH_DRAWN * 100)}% wider), the share of the breath spent breathing in, and the paths of the dots. The dots of gas stand for molecules and are drawn enormously too large; blood is shown only on the opened alveolus and on the outside of the two larger vessels.`,
-    scale: 'Gas crosses the wall all through the breath, not in turns as the captions take it; and breathing out begins as soon as breathing in ends (two fifths of the way through, as the shrinking shows), not at the last caption.',
+    note: `A diagram drawn on this scene's parts. One breath at ${B.RATE} a minute; the red cells take about the published ${B.TRANSIT} s through the capillary and have turned red a third of the way along, as the textbooks give it (OpenStax; Binks, Pulmonary Physiology). Breathing in takes a third of the breath and breathing out two thirds (1 to 2, as in the whole body's breath). Drawn, not measured: the stretch of the alveoli (${Math.round(B.STRETCH_DRAWN * 100)}% wider) and the paths of the dots. The dots of gas stand for molecules and are drawn enormously too large; blood is shown only on the opened alveolus and on the outside of the two larger vessels.`,
+    scale: 'Gas crosses the wall all through the breath, not in turns as the captions take it; and breathing out begins as soon as breathing in ends (a third of the way through, as the shrinking shows), not at the last caption.',
     phases: [
       { at: 0, name: 'Breathing in: the alveoli stretch', look: ['Alveoli', 'Respiratory bronchiole'],
         text: `The diaphragm contracts and the chest widens. The lungs are held to the chest wall by the pleura, so they are pulled wider too; pressure in the alveoli falls just below that of the atmosphere, and air flows in down the pressure gradient (Boyle's law: more volume, less pressure). A quiet breath brings in about ${B.TIDAL} mL.` },
-      { at: 0.4, name: 'Oxygen crosses into the blood', frame: OPEN, from: [0.2, 0.75, 0.6],
+      { at: 0.33, name: 'Oxygen crosses into the blood', frame: OPEN, from: [0.2, 0.75, 0.6],
         text: `Oxygen diffuses from the air of the alveolus, where its partial pressure is about ${B.O2[0]} mm Hg, into blood arriving at about ${B.O2[1]}: through the thin type I cell, the fused basement membranes and the capillary wall, half a micrometre in all. A red cell spends about ${B.TRANSIT} s in the capillary and is fully loaded within the first ${B.LOADED} s, so there is time to spare, even in exercise.` },
-      { at: 0.6, name: 'Carbon dioxide crosses into the air', frame: OPEN, from: [0.2, 0.75, 0.6],
+      { at: 0.55, name: 'Carbon dioxide crosses into the air', frame: OPEN, from: [0.2, 0.75, 0.6],
         text: `Carbon dioxide goes the other way, from blood at about ${B.CO2[0]} mm Hg to alveolar air at about ${B.CO2[1]}. The gradient is small, but carbon dioxide is about 20 times more soluble than oxygen, so it crosses just as fast. Each gas follows its own partial pressure gradient; neither is pumped.` },
-      { at: 0.8, name: 'Breathing out: elastic recoil', look: ['Elastic fibres', 'Alveoli', 'Type II cells'],
+      { at: 0.78, name: 'Breathing out: elastic recoil', look: ['Elastic fibres', 'Alveoli', 'Type II cells'],
         text: 'Quiet breathing out takes no muscle work. The diaphragm relaxes, and the stretched elastic fibres and the surface tension of the film of water lining the alveoli pull the lung back; pressure in the alveoli rises just above atmospheric and the air leaves. Surfactant from the type II cells lowers that surface tension, so the alveoli do not collapse at the end of the breath.' },
     ],
     tracks: () => {
@@ -158,9 +201,9 @@ function breath(): Motion {
         grow('Alveoli'), grow('Pulmonary capillaries'), grow('Type II cells'), grow('Alveolar macrophage'), grow('Elastic fibres'),
         { kind: 'flow', name: 'Red cells', paths: beads, count: beads.length * 6, radius: 7.5, colors: [blue, red, red, red], laps: Math.round(life / B.TRANSIT) },
         { kind: 'flow', name: 'Red cells', paths: [[[-1000, BR() + 70, 40], [-500, BR() + 60, 60], [-150, 300, 120], [60, 330, 150]]], count: 70, radius: 8, spread: A.VESSEL / 2 + 4, colors: [blue], laps: 2 },
-        { kind: 'flow', name: 'Red cells', paths: [[[520, -260, 120], [200, -360, 160], [-300, -BR() - 90, 90], [-1000, -BR() - 110, 60]]], count: 80, radius: 8, spread: A.VESSEL / 2 + 4, colors: [red], laps: 2 },
-        { kind: 'flow', name: 'Air', paths: air, count: 70, radius: 4, spread: 14, colors: [[0.75, 0.9, 1]], emit: [0.02, B.IN_DRAWN - 0.08], life: 0.14 },
-        { kind: 'flow', name: 'Air', paths: air.map((p) => [...p].reverse()), count: 70, radius: 4, spread: 14, colors: [[0.75, 0.9, 1]], emit: [0.8, 0.94], life: 0.14 },
+        { kind: 'flow', name: 'Red cells', paths: [VENULE], count: 80, radius: 8, spread: A.VESSEL / 2 + 4, colors: [red], laps: 2 },
+        { kind: 'flow', name: 'Air', paths: air, count: 70, radius: 4, spread: 14, colors: [[0.75, 0.9, 1]], emit: [0.02, B.IN_SHARE - 0.08], life: 0.14 },
+        { kind: 'flow', name: 'Air', paths: air.map((p) => [...p].reverse()), count: 70, radius: 4, spread: 14, colors: [[0.75, 0.9, 1]], emit: [B.IN_SHARE + 0.02, 0.9], life: 0.14 },
         { kind: 'flow', name: 'Oxygen (O₂)', paths: o2, count: 90, radius: 3.6, spread: 4, colors: [[0.6, 0.95, 1], [1, 0.5, 0.45]], laps: 3 },
         { kind: 'flow', name: 'Carbon dioxide (CO₂)', paths: co2, count: 70, radius: 3.6, spread: 4, colors: [[0.75, 0.6, 1], [1, 0.9, 0.35]], laps: 3 },
       ];
@@ -168,10 +211,12 @@ function breath(): Motion {
   };
 }
 const BR = () => A.BRONCHIOLE / 2;
+/** the venule's path, µm: from the far side of the sac out and down to the edge of the acinus (where the septum would be), not back along the airway. Drawn to the rule in A above */
+const VENULE: Vec3[] = [[470, -230, 120], [560, -400, 170], [600, -640, 190], [620, -900, 170]];
 
 export const scene: MicroScene = {
   key: 'alveolus', title: 'Alveoli', view: [0.25, 0.3, 1], organ: ['Lungs and airway'], study: ['respiratory'], build: alveolus, motion: breath(),
-  names: ["Respiratory bronchiole", "Smooth muscle", "Alveoli", "Pulmonary capillaries", "Type II cells", "Alveolar macrophage", "Elastic fibres", "Pulmonary arteriole", "Pulmonary venule"],
+  names: ["Respiratory bronchiole", "Club cells", "Smooth muscle", "Alveoli", "Pulmonary capillaries", "Type II cells", "Alveolar macrophage", "Elastic fibres", "Pulmonary arteriole", "Pulmonary venule", "Type I cells"],
   of: (o) => o.system === 'respiratory' && o.tissue === 'lung',
   blurb: 'The end of the airway: a respiratory bronchiole opening into a sac of alveoli, each wrapped in capillaries.',
 };

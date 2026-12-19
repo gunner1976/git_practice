@@ -24,7 +24,21 @@ const D = {
   SHAPE: 'parachute',
   /** how far apart the cells in the capillary are, centre to centre, um. Drawn: in life the spacing is irregular, with plasma gaps of all lengths */
   SPACING_DRAWN: 12,
+  /** the haematocrit of blood as it leaves a vessel (the "discharge" haematocrit, what a blood count reports). measured: "Normal hematocrit values for females range from 37 to 47, with a mean value of 41", "for males, hematocrit ranges from 42 to 52, with a mean of 47"; males about 5.4 million red cells per µL, females 4.8 million (OpenStax Anatomy and Physiology 2e, 18.1 and 18.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood). The mean of the two means, 44 %, is used */
+  HCT_MALE: 0.47, HCT_FEMALE: 0.41, RBC_PER_UL_MALE: 5.4e6,
+  /** the Fåhræus effect: inside a narrow tube the red cells run faster than the plasma (they keep to the middle, leaving a cell-poor layer at the wall), so at any moment a small vessel holds fewer of them than the blood that flows out of it. Tube over discharge haematocrit, D in µm: HT/HD = HD + (1 − HD)(1 + 1.7 e^(−0.415 D) − 0.6 e^(−0.011 D)) (Pries, Secomb, Gaehtgens and Gross 1990, Circ Res 67:826, as given in the Wikipedia article "Fåhræus effect"; the paper itself not opened). Fåhræus saw it in tubes under 0.3 mm (same article). Computed below for this venule */
+  FAHRAEUS: [1.7, 0.415, 0.6, 0.011] as [number, number, number, number],
+  /** the red cells are packed into the far half of the venule only (the near half is left as plasma so the white cells can be seen). How hard the placing tries before it stops: drawn */
+  PACK_TRIES_DRAWN: 100000,
 };
+/** Mean cell volume, fL (= µm³): computed from OpenStax's male means, haematocrit over count: 0.47 / 5.4 million per µL = 87 fL. The disc drawn here (the profile in blood() below) holds 87 µm³, computed from its own shape */
+/** one platelet to about 20 red cells (as the facts line says: 150,000 to 450,000 per µL against about 5 million) */
+const PLATELET_PER_RED = 20;
+const MCV_FL = (D.HCT_MALE / D.RBC_PER_UL_MALE) * 1e9;
+/** the blood's haematocrit, and in this venule the tube haematocrit the Fåhræus effect leaves: computed */
+const HCT_BLOOD = (D.HCT_MALE + D.HCT_FEMALE) / 2;
+const fahraeus = (d: number, hd: number) => { const [a, b, c, e] = D.FAHRAEUS; return hd * (hd + (1 - hd) * (1 + a * Math.exp(-b * d) - c * Math.exp(-e * d))); };
+const HCT_TUBE = fahraeus(D.VESSEL, HCT_BLOOD);
 
 function blood() {
   const { U } = D, rand = rng(83), VR = D.VESSEL / 2, L = 78;
@@ -48,14 +62,30 @@ function blood() {
   // red cells and platelets, wherever there is room
   const reds: THREE.BufferGeometry[] = [], plates: THREE.BufferGeometry[] = [], taken: [THREE.Vector3, number][] = whites.map((w) => [w.at, w.r + 1]);
   let redAt = V(0, 0, 0), plAt = V(0, 0, 0);
-  for (let k = 0, n = 0; k < 6000 && n < 70; k++) {
-    const p = V((rand() - 0.5) * (L - 8), (rand() - 0.5) * 2 * VR, (rand() - 0.5) * 2 * VR);
-    if (Math.hypot(p.y, p.z) > VR - 3.2 || taken.some(([q, r]) => q.distanceTo(p) < r + 3.6)) continue;
-    taken.push([p, 3.4]); n++;
-    reds.push(rbc.clone().applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize())).translate(p.x, p.y, p.z));
-    if (p.z > redAt.z) redAt = p;
+  // Red cells packed into the far half of the venule to the tube haematocrit computed above: each cell, for the test of
+  // whether it touches another, is seven balls (one in the middle, six round the rim) 2.2 µm thick, a little thinner than
+  // the drawn rim; cells are put down one by one where they touch nothing (random sequential packing), turned so that
+  // they mostly stand edge-on to the flow, as they do in a moving stream. The packing jams at about a third of the
+  // volume, so the haematocrit drawn is counted afterwards and said.
+  const SR = 1.1, RING = rr - SR, half = (VR * VR * Math.PI / 2) * (L - 8), want = Math.round((HCT_TUBE * half) / MCV_FL);
+  const ballsOf = (c: THREE.Vector3, n: THREE.Vector3) => { const u = new THREE.Vector3().crossVectors(n, Math.abs(n.x) < 0.9 ? V(1, 0, 0) : V(0, 1, 0)).normalize(), w = new THREE.Vector3().crossVectors(n, u); const out = [c.clone()]; for (let k = 0; k < 6; k++) { const t = (k * Math.PI) / 3; out.push(c.clone().addScaledVector(u, Math.cos(t) * RING).addScaledVector(w, Math.sin(t) * RING)); } return out; };
+  const cells: THREE.Vector3[][] = [], bins = new Map<string, THREE.Vector3[][]>(), G = 8, bin = (x: number, y: number, z: number) => `${Math.floor(x / G)},${Math.floor(y / G)},${Math.floor(z / G)}`;
+  for (let k = 0; k < D.PACK_TRIES_DRAWN && cells.length < want; k++) {
+    const x = (rand() - 0.5) * (L - 8), a = Math.PI * (1 + rand()), rad = Math.sqrt(rand()) * (VR - 1.4), c = V(x, rad * Math.cos(a), Math.min(-0.5, rad * Math.sin(a)));
+    const phi = rand() * 2 * Math.PI, tilt = (rand() - 0.5), n = V(Math.sin(tilt), Math.cos(tilt) * Math.cos(phi), Math.cos(tilt) * Math.sin(phi));
+    const S = ballsOf(c, n);
+    if (S.some((p) => Math.hypot(p.y, p.z) > VR - 2.2 || p.z > 0.3 || whites.some((w) => w.at.distanceTo(p) < w.r + SR))) continue;
+    const gx = Math.floor(x / G), gy = Math.floor(c.y / G), gz = Math.floor(c.z / G);
+    let free = true;
+    for (let i = -1; i <= 1 && free; i++) for (let j = -1; j <= 1 && free; j++) for (let l = -1; l <= 1 && free; l++) for (const o of bins.get(`${gx + i},${gy + j},${gz + l}`) ?? []) { if (o[0].distanceToSquared(c) > 64) continue; if (S.some((p) => o.some((q) => p.distanceToSquared(q) < 4 * SR * SR))) { free = false; break; } }
+    if (!free) continue;
+    cells.push(S); const kb = bin(c.x, c.y, c.z); (bins.get(kb) ?? (bins.set(kb, []), bins.get(kb)!)).push(S);
+    reds.push(rbc.clone().applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), n)).translate(c.x, c.y, c.z));
+    taken.push([c, rr]);
+    if (c.z > redAt.z || redAt.lengthSq() === 0) redAt = c;
   }
-  for (let k = 0, n = 0; k < 3000 && n < 9; k++) {
+  const hctDrawn = (cells.length * MCV_FL) / half;
+  for (let k = 0, n = 0, np = Math.round(cells.length / PLATELET_PER_RED); k < 3000 && n < np; k++) {
     const p = V((rand() - 0.5) * (L - 6), (rand() - 0.5) * 2 * VR, (rand() - 0.5) * 2 * VR);
     if (Math.hypot(p.y, p.z) > VR - 1.6 || taken.some(([q, r]) => q.distanceTo(p) < r + 1.4)) continue;
     taken.push([p, 1.4]); n++;
@@ -74,7 +104,7 @@ function blood() {
   const parts: MicroPart[] = [
     { id: 'micro-bl-rbc', name: 'Red blood cells', kind: `${um(D.RBC[0])} across, ${um(D.RBC[1])} thick`, cls: 'artery', color: [0.7, 0.08, 0.07], geometry: fin(merge(reds)), label: at(redAt),
       clue: 'By far the most numerous. A disc dimpled on both faces, with no nucleus and no mitochondria, packed with the protein that carries oxygen.',
-      description: 'About five million per microlitre: nearly half the volume of blood (the haematocrit). A biconcave disc with no nucleus and no mitochondria, so it carries the most haemoglobin, has the most surface for its volume, and uses none of the oxygen it carries (it lives on glycolysis). Each haemoglobin binds four O2, cooperatively: the sigmoid curve, shifted right by acid and CO2 (the Bohr effect), and also by heat and 2,3-BPG. It lives about 120 days; old ones are removed in the spleen and liver.' },
+      description: 'About five million per microlitre: nearly half the volume of blood (the haematocrit), though a little less inside a small vessel like this one at any moment (the Fåhræus effect: see the facts). A biconcave disc with no nucleus and no mitochondria, so it carries the most haemoglobin, has the most surface for its volume, and uses none of the oxygen it carries (it lives on glycolysis). Each haemoglobin binds four O2, cooperatively: the sigmoid curve, shifted right by acid and CO2 (the Bohr effect), and also by heat and 2,3-BPG. It lives about 120 days; old ones are removed in the spleen and liver. New ones are made in the red marrow, driven by erythropoietin, which fibroblasts between the tubules of the kidney release when the oxygen reaching them falls (Haase 2013, Blood Rev 27:41).' },
     { id: 'micro-bl-platelet', name: 'Platelets', kind: `${um(D.PLATELET)} across`, cls: 'nerve', color: [0.85, 0.75, 0.4], geometry: fin(merge(plates)), label: at(plAt),
       clue: 'Not cells but fragments pinched off a giant cell in the marrow. They stick where a vessel is damaged and plug the leak, and the clotting cascade is built on them.',
       description: 'Fragments of megakaryocytes, without a nucleus: about 150,000 to 450,000 per microlitre. Where a vessel is damaged they stick to the exposed collagen, clump into a plug and release factors; the clotting cascade then turns fibrinogen into a mesh of fibrin (thrombin does it) that holds the plug.' },
@@ -108,7 +138,8 @@ function blood() {
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6).toLocaleString()} times life size in every direction. A red cell is ${D.RBC[0]} µm across; the vessel is ${D.VESSEL} µm.`,
-    'The numbers are not in proportion: one white cell of each kind is drawn among 70 red cells, where there is in life about one white cell to 700 red cells, and 1 platelet to about 20. Nor is the haematocrit: the red cells drawn fill about 5% of the vessel, where in life they fill 40 to 45% of blood (a little less in a small vessel). The rest of the volume is plasma: water, proteins (albumin, antibodies, clotting factors), salts, nutrients, hormones, wastes.',
+    `Haematocrit: the blood's is ${Math.round(D.HCT_FEMALE * 100)} % in women and ${Math.round(D.HCT_MALE * 100)} % in men on average (OpenStax). In a ${D.VESSEL} µm vessel fewer cells are present at any moment than in the blood that flows out of it (the Fåhræus effect: the cells crowd to the fast middle and leave a cell-poor layer of plasma at the wall), about ${Math.round(HCT_TUBE * 100)} % for a blood haematocrit of ${Math.round(HCT_BLOOD * 100)} % (computed by the formula of Pries et al. 1990). The far half of this venule is packed with ${cells.length} red cells of ${Math.round(MCV_FL)} µm³ each: ${Math.round(hctDrawn * 100)} % of its volume${hctDrawn < HCT_TUBE - 0.01 ? ' (the packing, done at random, jams a little short of the target)' : ''}. The near half is left as plasma, a cut-away, so the white cells can be seen. Plasma is the rest: water, proteins (albumin, antibodies, clotting factors), salts, nutrients, hormones, wastes.`,
+    `The white cells are not in proportion: one of each kind is drawn among ${cells.length} red cells, where in life there is about one white cell to 700 red cells. Platelets are: about 1 to 20 red cells.`,
     'Simplified: the white cells are balls with a quarter cut away; their granules are not drawn.',
     `The capillary below is ${D.CAPILLARY} µm across, narrower than a red cell: there the cells pass in single file, folded into parachutes (their shape is drawn; their spacing, ${D.SPACING_DRAWN} µm, is drawn, where in life the plasma gaps between them are irregular).`,
   ];
@@ -146,5 +177,5 @@ export const scene: MicroScene = {
   key: 'blood', title: 'Blood', view: [0.3, 0.3, 1], study: ['circulatory', 'immune'], build: blood, motion: flow(),
   names: ["Red blood cells", "Platelets", "Neutrophil", "Lymphocyte", "Monocyte", "Eosinophil", "Basophil", "Nuclei of the white cells", "Red cells in a capillary", "Capillary wall", "Vessel wall (endothelium)"],
   of: () => false,
-  blurb: 'Blood in a small vein: red cells, platelets, and one of each kind of white cell cut open to show its nucleus; below it a capillary, where red cells pass in single file.',
+  blurb: 'Blood in a small vein, its far half packed with red cells to a real haematocrit: red cells, platelets, and one of each kind of white cell cut open to show its nucleus; below it a capillary, where red cells pass in single file.',
 };

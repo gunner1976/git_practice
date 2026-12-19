@@ -23,7 +23,7 @@
  *    microscopic: each is a drawn mark at the organ it belongs to;
  *  - the numbers: blood pressure, heart rate and stroke volume over time are drawn examples that stay inside published
  *    limits; mean arterial pressure, cardiac output and total peripheral resistance are COMPUTED from them live, by
- *    MAP = DP + ⅓(SP − DP), CO = HR × SV and MAP = CO × TPR;
+ *    MAP = DP + ⅓(SP − DP), CO = HR × SV and MAP − RAP = CO × TPR (right atrial pressure RAP held at 3 mmHg);
  *  - the time scales are stated: the baroreflex works within one or two heartbeats (seconds), the renin–angiotensin
  *    system over minutes to hours. Nerve signals are drawn far slower than life, and say so.
  * Every number is a constant below with its source; a drawing choice ends in _DRAWN. Sources opened for this file:
@@ -36,7 +36,7 @@
  */
 import type { Curve, DeformTrack, Motion, MotionPhase, Readout, StreamLane, Track, TraceTrack, Vec3 } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
-import { CO_REST_L_MIN, RENAL_FLOW_REST_ML_MIN, RENAL_SHARE_REST } from './circulation.ts';
+import { CO_REST_L_MIN, RAP_REST_MMHG, RENAL_FLOW_REST_ML_MIN, RENAL_SHARE_REST } from './circulation.ts';
 import { dist, junction, lengthOf, middle, nearest, pointsOf, resample, route, STEP_DRAWN, type Step } from './paths.ts';
 
 // ---------------------------------------------------------------- pressure, output and resistance
@@ -44,8 +44,8 @@ import { dist, junction, lengthOf, middle, nearest, pointsOf, resample, route, S
 const SBP_REST = 120, DBP_REST = 80;
 /** Mean arterial pressure from a cuff reading. measured: "MAP = DP + 1/3(SP – DP)"; "To perfuse vital organs requires the maintenance of a minimum MAP of 60 mmHg" (DeMers, Wachs and Berlin, Physiology, Mean Arterial Pressure, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK538226/) */
 const mapOf = (sbp: number, dbp: number) => dbp + (sbp - dbp) / 3, MAP_MIN = 60;
-/** How pressure, flow and resistance hang together. measured: "This relationship is expressed mathematically as MAP = CO x TPR, where CO stands for cardiac output, and MAP stands for mean arterial pressure" (Trammel, Sapra and Hill, Physiology, Systemic Vascular Resistance, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK556075/). TPR is given here in mmHg per litre a minute (Wood units), which is what MAP ÷ CO is */
-const tprOf = (map: number, co: number) => map / Math.max(0.1, co);
+/** How pressure, flow and resistance hang together. measured: "This relationship is expressed mathematically as MAP = CO x TPR, where CO stands for cardiac output, and MAP stands for mean arterial pressure" (Trammel, Sapra and Hill, Physiology, Systemic Vascular Resistance, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK556075/). TPR is given here in mmHg per litre a minute (Wood units). Strictly the pressure that drives blood through the systemic vessels is the fall from the aorta to the right atrium, so TPR = (MAP − RAP) / CO; the right atrial pressure is taken here as the resting 3 mmHg (RAP_REST_MMHG, circulation.ts, Merck table) and held there. (Before this change TPR was MAP / CO, about 3 % higher at rest: 17.8 against 17.2 mmHg per L/min.) In life the right atrial pressure falls a little on standing and rises with a fluid load: that is not drawn */
+const tprOf = (map: number, co: number) => (map - RAP_REST_MMHG) / Math.max(0.1, co);
 /** Heart rate and stroke volume at rest. measured: 75 a minute and 70 mL, as in heartbeat.ts (OpenStax A&P 2e, 19.4; Klabunde, Cardiovascular Physiology Concepts, hd002e): a cardiac output of 5.25 L/min, the number circulation.ts shares */
 const HR_REST = 75, SV_REST = 70;
 /** Standing up. measured: "approximately 300 to 800 mL of blood pools in the lower extremities"; orthostatic hypotension is "a sustained drop in systolic blood pressure (SBP) of at least 20 mm Hg or diastolic blood pressure of 10 mm Hg within 3 minutes of standing"; in people without it "transient changes in blood pressure return to the values before postural change within 15 seconds"; a rise of more than 15 beats a minute on standing points away from a neurogenic cause (Ringer, Hashmi and Lappin, Orthostatic Hypotension, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK448192/) */
@@ -276,10 +276,10 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { label: 'Heart rate', unit: '/min', values: hrC, digits: 0 },
         { label: 'Stroke volume', unit: 'mL', values: svC, digits: 0 },
         { label: 'Cardiac output (computed)', unit: 'L/min', values: coC, digits: 2 },
-        { label: 'TPR = MAP ÷ CO (computed)', unit: 'mmHg per L/min', values: tprC, digits: 1 },
+        { label: 'TPR = (MAP − RAP) ÷ CO (computed)', unit: 'mmHg per L/min', values: tprC, digits: 1 },
         { label: 'Baroreceptor firing (drawn scale)', unit: '× resting', values: fire, digits: 2 },
       ],
-      readNote: `Pressure, rate and stroke volume are the drawn example; MAP, cardiac output and TPR are computed from them (MAP = DP + ⅓(SP − DP) and MAP = CO × TPR: StatPearls NBK538226 and NBK556075). Baroreceptor firing is drawn: it rises and falls with the mean pressure, as measured ("increases in arterial blood pressure increase vessel-wall stretch and raise their firing rate": NBK538172), but no rate in impulses a second is claimed.`,
+      readNote: `Pressure, rate and stroke volume are the drawn example; MAP, cardiac output and TPR are computed from them (MAP = DP + ⅓(SP − DP) and MAP = CO × TPR: StatPearls NBK538226 and NBK556075; strictly the pressure across the systemic circulation is MAP minus right atrial pressure, so TPR = (MAP − RAP) ÷ CO with RAP held at the normal ${RAP_REST_MMHG} mmHg). Baroreceptor firing is drawn: it rises and falls with the mean pressure, as measured ("increases in arterial blood pressure increase vessel-wall stretch and raise their firing rate": NBK538172), but no rate in impulses a second is claimed.`,
       phases: o.phases(W, { map: mapC, co: coC, tpr: tprC }),
     });
   };
