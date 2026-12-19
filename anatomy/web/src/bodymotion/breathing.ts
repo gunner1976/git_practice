@@ -85,12 +85,10 @@ const BAROMETRIC = 760, EXCHANGE_RATIO = 0.8;
 const AA_YOUNG_MAX = 10, PAO2_FALL_PER_YEAR_OVER_70 = 0.43;
 /** The share of the cardiac output that is shunt even in health, per cent, and the normal whole-lung ventilation-perfusion ratio. measured: "Normally, we have a small fraction of the shunt (2-3% of CO)" through bronchial, mediastinal and thebesian veins; "Normal V/Q level is 0.8"; "Ventilation and perfusion is higher at the base and lower at the apex of the lungs. However, V/Q ratio is higher at the apex and lower at the base" (Sarkar et al. 2017, as above) */
 const SHUNT_PCT = [2, 3] as [number, number], VQ_WHOLE_LUNG = 0.8;
-/** The ratio at the top and the bottom of the upright lung. Reference: the figures physiology texts give, about 3 at the apex and about 0.6 at the base; no open-access source giving these two numbers was found while this was built, so they are marked as drawn. Their direction is measured (Sarkar et al. 2017, as above), and the shape between them here is a straight line in the logarithm of the ratio: drawn */
+/** The ratio at the top and the bottom of the upright lung. Reference: the figures physiology texts give, about 3 at the apex and about 0.6 at the base; no open-access source giving these two numbers was found while this was built, so they are marked as drawn. Their direction is measured (Sarkar et al. 2017, as above), and between them the ratio follows from straight-line ventilation and perfusion: drawn */
 const VQ_APEX_DRAWN = 3.0, VQ_BASE_DRAWN = 0.6;
-/** How much less blood the apex gets than the base, as a ratio. Drawn: the gradient of perfusion is steeper than that of ventilation (measured, Sarkar et al. 2017) and this is the factor used to draw it; the ventilation gradient then follows from the two ratios above */
-const PERFUSION_APEX_OVER_BASE_DRAWN = 1 / 20;
-/** How the ratio is drawn between the base and the apex: it rises as the height to this power, so most of the lung sits near the whole-lung value and only the top few slices run high. Drawn, and chosen so that the two drawn curves' totals come out at the measured whole-lung ratio of 0.8 (a straight line in the logarithm would give 1.1, which would contradict it) */
-const VQ_SHAPE_DRAWN = 1.75;
+/** Blood flow at the apex as a share of that at the base. Drawn: perfusion falls much more steeply up the upright lung than ventilation (measured, Sarkar et al. 2017), and both fall roughly in a straight line with height (West's figure, as physiology texts draw it). With the two drawn ratios above this gives ventilation at the apex half of that at the base, and a whole-lung ratio of 0.82, close to the measured 0.8, with no further fitting */
+const PERFUSION_APEX_OVER_BASE_DRAWN = 0.1;
 
 // ---------------------------------------------------------------- the chest wall and the diaphragm
 const DEG = Math.PI / 180;
@@ -540,9 +538,10 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const T = quiet.T, V = quiet.V, flow = quiet.flow;
     // height up the lung, 0 at the base and 1 at the apex: the drawn gradients and the ratio between them
     const M = 24, h = Array.from({ length: M }, (_, k) => k / (M - 1));
-    const ratio = h.map((u) => VQ_BASE_DRAWN * (VQ_APEX_DRAWN / VQ_BASE_DRAWN) ** u ** VQ_SHAPE_DRAWN);
-    const perf = h.map((u) => PERFUSION_APEX_OVER_BASE_DRAWN ** u);
-    const vent = perf.map((q, k) => q * ratio[k]);
+    // both drawn as straight lines with height: perfusion from 1 at the base to its apex share, ventilation from the base ratio to the apex ratio times that share
+    const perf = h.map((u) => 1 - (1 - PERFUSION_APEX_OVER_BASE_DRAWN) * u);
+    const vent = h.map((u) => VQ_BASE_DRAWN * (1 - u) + VQ_APEX_DRAWN * PERFUSION_APEX_OVER_BASE_DRAWN * u);
+    const ratio = vent.map((v, k) => v / perf[k]);
     const sum = (c: number[]) => c.reduce((a, b) => a + b, 0);
     // the whole lung: the ratio of the two totals, which is what V/Q means for the lung as a whole
     const whole = sum(vent) / sum(perf);
@@ -569,7 +568,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
           { name: 'Perfusion', color: ROSE, xs: h, values: perf },
           { name: 'V/Q', color: WARM, xs: h, values: ratio },
         ], marks: [{ y: VQ_WHOLE_LUNG, label: `whole lung, ${VQ_WHOLE_LUNG}` }, { y: 1, label: 'the base' }] },
-      { kind: 'readout', note: `Ventilation, perfusion and their ratio are drawn curves (the direction is measured, the apex and base ratios are the textbook's: see the constants). The whole-lung ratio, ${fmt(whole, 2)}, is computed from them as the ratio of the two totals, and the shape of the drawn ratio curve was chosen so that it comes out at the measured ${VQ_WHOLE_LUNG}; the alveolar PO₂ is computed from the alveolar gas equation with this file's own air and PaCO₂. A caution about the whole-lung figure: this app's own quiet breath gives an alveolar ventilation of ${fmt(alveolar, 2)} L/min, and a resting cardiac output is about 5 L/min, which would make the ratio of the two about 1; the textbook ${VQ_WHOLE_LUNG} comes from a slightly smaller alveolar ventilation (about 4.2 L/min). The order, not the decimal, is what matters. The rest are published values.`, items: [
+      { kind: 'readout', note: `Ventilation, perfusion and their ratio are drawn curves (the direction is measured, the apex and base ratios are the textbook's: see the constants). The whole-lung ratio, ${fmt(whole, 2)}, is computed from them as the ratio of the two totals, and the shape of the drawn ratio curve was chosen so that it comes out at the measured ${VQ_WHOLE_LUNG}; the alveolar PO₂ is computed from the alveolar gas equation with this file's own air and PaCO₂. A caution about the whole-lung figure: this app's own quiet breath gives an alveolar ventilation of ${fmt(alveolar, 2)} L/min, and this app's own resting cardiac output is 5.25 L/min (70 mL × 75 a minute, in the heartbeat), which makes the ratio of the two 1.0; the textbook ${VQ_WHOLE_LUNG} comes from a slightly smaller alveolar ventilation (about 4.2 L/min). The order, not the decimal, is what matters. The rest are published values.`, items: [
         { label: 'V/Q at the apex (drawn)', unit: '', text: fmt(VQ_APEX_DRAWN, 1) },
         { label: 'V/Q at the base (drawn)', unit: '', text: fmt(VQ_BASE_DRAWN, 1) },
         { label: 'V/Q of these two curves together (computed)', unit: '', text: fmt(whole, 2) },
