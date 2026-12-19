@@ -157,7 +157,7 @@ function flow(): Motion {
   return {
     kind: 'computed', seconds: T, shown: 6, loop: true, span: `The time a cell takes to move one place on (${D.SPACING_DRAWN} µm)`,
     units: { per: D.U, origin: [0, 1.2, 0] },
-    note: `The red cells in the capillary move at ${D.CELL_SPEED / 1000} mm/s, the low end of what is measured in human nailfold capillaries (1 to 2 mm/s). They pass in single file, each folded into a parachute (the shape seen in capillaries; its proportions are drawn), ${D.SPACING_DRAWN} µm apart (drawn: in life the gaps are irregular). The cells in the venule above, the white cells and the platelets are shown still.`,
+    note: `The red cells in the capillary move at ${D.CELL_SPEED / 1000} mm/s, the low end of what is measured in human nailfold capillaries (1 to 2 mm/s). The artery, capillaries and vein scene uses the textbook's mean over all capillaries, about 0.3 mm/s (flow over the whole capillary cross-section): speeds differ several-fold between beds and from moment to moment, and both figures are of that order. They pass in single file, each folded into a parachute (the shape seen in capillaries; its proportions are drawn), ${D.SPACING_DRAWN} µm apart (drawn: in life the gaps are irregular). The cells in the venule above, the white cells and the platelets are shown still.`,
     scale: `At this speed a cell crosses a capillary about a millimetre long in about a second, the time there is for oxygen to leave it.`,
     phases: [
       { at: 0, name: 'Single file through a capillary', frame: cap,

@@ -583,8 +583,8 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
 - **The impulse and the valves.** `deform` tracks in colour mode: the SA node flashes; a front crosses both atria from
   it, at the speed that brings it to the AV node in 50 ms; the AV node glows for its delay; then the bundle of His, the
   bundle branches (from His to the apex), the Purkinje fibres, and the ventricles during the QRS as a front spreading
-  outwards from the left side of the middle of the septum (where activation begins: Durrer et al. 1970), so the apex
-  and the walls beside the septum go first, the apex and free walls next and the base (posterobasal) last, staying faintly tinted while depolarised and fading at the T wave. Each scanned valve is one mesh (ring and cusps
+  outwards from the left side of the middle of the septum (where activation begins: Durrer et al. 1970), so the walls
+  beside the septum go first, the apex and free walls next and the base (posterobasal) last, staying faintly tinted while depolarised and fading at the T wave. Each scanned valve is one mesh (ring and cusps
   together), so the leaflets cannot be moved: a valve is drawn green while open. Sixteen shader slots exactly: two
   fields, four chambers, four valves, six parts of the conducting system (the septum is its own mesh and is not
   coloured: no slot is left; the front in the two ventricles starts at its left face).
