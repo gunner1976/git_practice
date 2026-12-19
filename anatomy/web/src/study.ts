@@ -82,7 +82,7 @@ export const STUDY: StudySystem[] = [
     key: 'nervous', label: 'Nervous system', aamc: '3A',
     blurb: 'Central nervous system (brain, spinal cord) and peripheral nerves. Know what each brain region does, the sympathetic and parasympathetic divisions, and how the eye and ear turn a stimulus into a signal.',
     // the muscles that the nerve signals (bodymotion/nerves.ts) end in are shown faintly, so they can be seen to contract
-    layers: { nervous: 1, integumentary: GHOST, muscular: NERVE_TARGETS_OPACITY }, only: { muscular: NERVE_TARGETS }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear', 'nervesignals', 'vision', 'visualpath', 'hearing', 'auditorypath'],
+    layers: { nervous: 1, integumentary: GHOST, muscular: NERVE_TARGETS_OPACITY }, only: { muscular: NERVE_TARGETS }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear', 'cranialnerves', 'nervesignals', 'motorlesions', 'autonomic', 'vision', 'visualpath', 'eyemoves', 'hearing', 'auditorypath'],
   },
   {
     key: 'endocrine', label: 'Endocrine system', aamc: '3A',
@@ -199,6 +199,10 @@ export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | '
   // and the organs that answer, shown together, since neither lives in one organ
   { label: 'Blood pressure control', refs: ['Heart.g', 'Ascending aorta', 'Aortic arch', 'Thoracic aorta', 'Abdominal aorta', 'Brachiocephalic trunk', 'Right common carotid artery', 'Left common carotid artery', 'Internal carotid artery', 'Glossopharyngeal nerve (IX)', 'Vagus nerve (X)', 'Medulla oblongata', 'Pons', 'Spinal cord.g', 'Sympathetic trunk', 'Kidney', 'Liver', 'Suprarenal gland', 'Lungs.g', 'Neurohypophysis', 'Hypothalamus', 'Left renal artery', 'Right renal artery', 'Common iliac artery', 'External iliac artery', 'Femoral artery'], view: FRONT, noLadder: true },
   { label: 'Acid–base and the control of breathing', refs: ['Respiratory system.g', 'Diaphragm', 'Medulla oblongata', 'Pons', 'Fourth ventricle', 'Spinal cord.g', 'Vagus nerve (X)', 'Glossopharyngeal nerve (IX)', 'Internal carotid artery', 'Right common carotid artery', 'Left common carotid artery', 'Aortic arch', 'Kidney', 'Stomach', 'Liver'], view: FRONT, noLadder: true },
+  // the autonomic nervous system, for its motion (bodymotion/autonomic.ts): the centres, the chains, the cranial and sacral outflow, and the organs they reach
+  { label: 'Autonomic nervous system', refs: ['Hypothalamus', 'Midbrain', 'Pons', 'Medulla oblongata', 'Spinal cord.g', 'Autonomic division of peripheral nervous system.g', 'Pelvic autonomic nerves.g', 'Oculomotor nerve (III)', 'Facial nerve (VII)', 'Glossopharyngeal nerve (IX)', 'Vagus nerve (X)', 'Ophthalmic nerve', 'Eyeball.g', 'Lacrimal gland', 'Parotid gland', 'Submandibular gland', 'Internal carotid artery', 'Heart.g', 'Trachea', 'Right main bronchus', 'Left main bronchus', 'Stomach', 'Suprarenal gland', 'Urinary bladder', 'Rectum', 'Abdominal aorta', 'Coeliac trunk', 'Superior mesenteric artery', 'Cervical vertebrae.g', 'Thoracic vertebrae.g', 'Lumbar vertebrae.g'], view: [0.55, 0.12, 1], noLadder: true },
+  // the ventricles and the venous sinuses, for the flow of cerebrospinal fluid (bodymotion/csf.ts): the brain itself is left out so that its cavities can be seen
+  { label: 'Ventricles and CSF', refs: ['Lateral ventricle', 'Third ventricle', 'Aqueduct of midbrain', 'Fourth ventricle', 'Choroid plexus', "Central canal'", 'Septum pellucidum', 'Thalamus', 'Midbrain', 'Pons', 'Medulla oblongata', 'Superior sagittal sinus', 'Straight sinus', 'Transverse sinus', 'Sigmoid sinus', 'Internal jugular vein'], view: [0.8, 0.35, 0.6], noLadder: true },
   { label: 'Spine', refs: ['Vertebral column.g', 'Intervertebral symphysis.g'], view: [-1, 0.05, 0.25] },
   { label: 'Knee joint', refs: ['Femur@r', 'Tibia@r', 'Fibula@r', 'Patella@r', 'Anterior cruciate ligament@r', 'Posterior cruciate ligament@r', 'Medial meniscus@r', 'Lateral meniscus@r', 'Fibular collateral ligament@r', 'Superficial part of tibial collateral ligament@r'], view: FRONT },
 ];
@@ -439,6 +443,72 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Lateral spinothalamic tract', refs: ['Lateral spinothalamic tract'], fact: 'Carries pain and temperature up the cord on the side opposite the stimulus, its fibres having crossed within a segment or two of where they entered.', inside: true },
     ],
     motion: { key: 'body:nerves:kneephases', loop: true, phases: [] },
+  },
+  {
+    // the twelve cranial nerves: what each does, where it leaves the skull, and what a lesion shows (standard anatomy: Moore, Clinically Oriented Anatomy, ch. 9; OpenStax A&P 2e 13.4)
+    key: 'cranialnerves', label: 'Cranial nerves: function, foramen, lesion', view: [0.25, -0.85, 0.6],
+    scene: ['Brainstem.g', 'Cranial nerves.g', 'Eyeball.g'],
+    items: [
+      { label: 'Olfactory nerve (I)', refs: ['Olfactory nerve (I)'], fact: 'Smell: its fibres pass through the cribriform plate of the ethmoid bone, so a fracture of the front of the skull base can take away smell (anosmia) and leak cerebrospinal fluid from the nose. The only sense that does not relay in the thalamus first.' },
+      { label: 'Optic nerve (II)', refs: ['Optic nerve (II)'], fact: 'Vision, and the afferent limb of the light reflex: it leaves the orbit by its own canal in the lesser wing of the sphenoid. Damaged on one side, light in that eye narrows neither pupil while light in the other narrows both.' },
+      { label: 'Oculomotor nerve (III)', refs: ['Oculomotor nerve (III)'], fact: 'Through the superior orbital fissure to four of the six eye muscles and the levator of the lid, with parasympathetic fibres to the pupil and ciliary muscle. Cut: the eye rests down and out, the lid droops, the pupil is wide (an aneurysm pressing on it takes the pupil first).' },
+      { label: 'Trochlear nerve (IV)', refs: ['Trochlear nerve (IV)'], fact: 'The only nerve to leave the back of the brainstem, and the thinnest; through the superior orbital fissure to the superior oblique alone. Cut: double vision looking down and in (reading, stairs), with the head tilted away from the bad side.' },
+      { label: 'Trigeminal nerve (V)', refs: ['Trigeminal nerve (V)'], fact: 'Feeling from the face, cornea, mouth and teeth, and the muscles of chewing. Its three divisions leave by the superior orbital fissure, the foramen rotundum and the foramen ovale; its first division is the afferent limb of the corneal reflex.' },
+      { label: 'Abducens nerve (VI)', refs: ['Abducens nerve (VI)'], fact: 'Through the superior orbital fissure to the lateral rectus alone. Its long course over the skull base makes it the nerve most often stretched when pressure inside the skull rises: the eye cannot turn out, and images double side by side.' },
+      { label: 'Facial nerve (VII)', refs: ['Facial nerve (VII)'], fact: 'The muscles of expression of the face, taste from the front two thirds of the tongue (chorda tympani), the lacrimal, submandibular and sublingual glands, and the stapedius. Enters the internal acoustic meatus, leaves by the stylomastoid foramen. A lesion of the nerve itself (Bell palsy) weakens the whole of one side of the face, the forehead included.' },
+      { label: 'Vestibulocochlear nerve (VIII)', refs: ['Vestibulocochlear nerve (VIII)'], fact: 'Hearing and balance, from the cochlea and the vestibular organs, by the internal acoustic meatus. A tumour of its Schwann cells (vestibular schwannoma) causes one-sided hearing loss and tinnitus.' },
+      { label: 'Glossopharyngeal nerve (IX)', refs: ['Glossopharyngeal nerve (IX)'], fact: 'Leaves by the jugular foramen: taste and feeling from the back third of the tongue and the pharynx (the afferent limb of the gag reflex), the carotid sinus and carotid body, and parasympathetic fibres to the parotid gland.' },
+      { label: 'Vagus nerve (X)', refs: ['Vagus nerve (X)'], fact: 'Leaves by the jugular foramen: the muscles of the palate, pharynx and larynx (the efferent limb of the gag reflex; a lesion lets the uvula deviate away from the weak side and makes the voice hoarse), and most of the parasympathetic supply of the heart, lungs and gut.' },
+      { label: 'Accessory nerve (XI)', refs: ['Accessory nerve (XI)'], fact: 'Motor to sternocleidomastoid and trapezius, from the upper cervical cord; climbs through the foramen magnum and leaves by the jugular foramen. Cut in the neck: the shoulder droops and cannot be shrugged on that side.' },
+      { label: 'Hypoglossal nerve (XII)', refs: ['Hypoglossal nerve (XII)'], fact: 'Leaves by its own canal to the muscles of the tongue. A lesion makes the tongue, when put out, deviate towards the weak side, which wastes and fasciculates.' },
+    ],
+  },
+  {
+    // the eyes moving (bodymotion/vision.ts, eyeMoves): asked on the H test's phases
+    key: 'eyemoves', label: 'Eye movements: muscles and nerves', view: [0, 0.35, 1],
+    scene: ['Eyeball.g', 'Extra-ocular muscles.g', 'Oculomotor nerve (III)', 'Trochlear nerve (IV)', 'Abducens nerve (VI)', 'Nucleus of oculomotor nerve', 'Nucleus of trochlear nerve', 'Nucleus of abducens nerve'],
+    items: [
+      { label: 'Lateral rectus', refs: ['Lateral rectus muscle'], fact: 'Turns the eye out (abduction); supplied by the abducens nerve (VI) alone. Weak, the eye cannot look to that side and images double side by side.' },
+      { label: 'Medial rectus', refs: ['Medial rectus muscle'], fact: 'Turns the eye in (adduction), the yoke partner of the other eye\'s abductor in side-to-side gaze; its oculomotor neurons are driven in side-to-side gaze by the opposite abducens nucleus through the medial longitudinal fasciculus, so an MLF lesion stops it in gaze but not in convergence.', view: [0, 1, 0.3] },
+      { label: 'Superior rectus', refs: ['Superior rectus muscle'], fact: 'Lifts the eye, best when the eye is turned out; tested by looking up and out. Oculomotor nerve (III).', view: [0, 1, 0.3] },
+      { label: 'Inferior rectus', refs: ['Inferior rectus muscle'], fact: 'Lowers the eye, best when the eye is turned out; tested by looking down and out. Oculomotor nerve (III).' },
+      { label: 'Superior oblique', refs: ['Superior oblique muscle'], fact: 'Its tendon runs through a pulley at the front of the orbit, so it lowers the eye best when the eye is turned in, and twists it inwards; its nerve (IV) leaves the back of the brainstem.', view: [0, 1, 0.3] },
+      { label: 'Inferior oblique', refs: ['Inferior oblique muscle'], fact: 'Lifts the eye best when the eye is turned in, and twists it outwards; the only extraocular muscle that does not arise at the apex of the orbit. Oculomotor nerve (III).' },
+      { label: 'Abducens nucleus', refs: ['Nucleus of abducens nerve'], fact: 'The centre for side-to-side gaze in the pons: its motor neurons drive the lateral rectus of the same side, and its internuclear neurons cross and climb to the medial rectus neurons of the other eye.', inside: true, view: [0.6, 0.3, -0.8] },
+      { label: 'Trochlear nerve (IV)', refs: ['Trochlear nerve (IV)'], fact: 'The only cranial nerve that crosses before it leaves the brainstem, and the only one to leave from its back; it supplies one muscle.', view: [0.3, 0.6, -0.8] },
+    ],
+    motion: { key: 'body:eyemove:saccades', loop: true, phases: [] },
+  },
+  {
+    // upper against lower motor neuron lesions (bodymotion/nerves.ts, state 06), asked on its phases
+    key: 'motorlesions', label: 'Upper and lower motor neuron lesions', view: FRONT, ghost: ['integumentary'],
+    scene: ['Brain.g', 'Spinal cord.g', 'Lumbar plexus.g', 'Femoral nerve'],
+    items: [
+      { label: 'Precentral gyrus (upper motor neurons)', refs: ['Precentral gyrus'], fact: 'Holds the cell bodies of the upper motor neurons of the corticospinal tract; a stroke here gives weakness of the opposite side with, after some days, spasticity and brisk reflexes.' },
+      { label: 'Lateral corticospinal tract', refs: ['Lateral corticospinal tract'], fact: 'Cut in the cord: weakness below the lesion on the same side, with brisk reflexes, clonus and an up-going big toe on stroking the sole (Babinski), because its fibres have already crossed at the pyramids.', inside: true },
+      { label: 'Anterior horn (lower motor neurons)', refs: ['Anterior horn of spinal cord'], fact: 'Its α motor neurons are the final common path to skeletal muscle. Lost (poliomyelitis, spinal muscular atrophy), the muscle is flaccid, its reflex is gone, it wastes and its surviving motor units twitch (fasciculations).', inside: true },
+      { label: 'Femoral nerve', refs: ['Femoral nerve'], fact: 'Cut, the quadriceps is flaccid and wastes and the knee jerk is lost: a lower motor neuron lesion, even though the cell bodies are in the cord and not touched.' },
+      { label: 'Pyramid of the medulla', refs: ['Pyramid of medulla oblongata'], fact: 'Where most corticospinal fibres cross: an upper motor neuron lesion above it weakens the opposite side of the body, one below it the same side.', inside: true, view: [0.3, -0.6, 1] },
+    ],
+    motion: { key: 'body:nerves:lesions', loop: true, phases: [] },
+  },
+  {
+    // the autonomic nervous system (bodymotion/autonomic.ts), asked on the sympathetic state's steps
+    key: 'autonomic', label: 'Autonomic nervous system: sympathetic and parasympathetic', view: [0.55, 0.12, 1], ghost: ['integumentary'],
+    scene: ['Hypothalamus', 'Brainstem.g', 'Spinal cord.g', 'Sympathetic trunk', 'Vagus nerve (X)', 'Oculomotor nerve (III)', 'Facial nerve (VII)', 'Glossopharyngeal nerve (IX)', 'Heart.g', 'Stomach', 'Liver', 'Suprarenal gland', 'Urinary bladder', 'Eyeball.g', 'Parotid gland', 'Lacrimal gland'],
+    items: [
+      { label: 'Sympathetic trunk', refs: ['Sympathetic trunk'], fact: 'A chain of about 23 ganglia on each side of the vertebral column; preganglionic fibres from T1–L2 enter it by white rami and synapse, climb, descend or pass through, releasing acetylcholine onto nicotinic receptors.', view: BACK, inside: true },
+      { label: 'Intermediolateral nucleus (lateral horn)', refs: ['Intermediolateral nucleus'], fact: 'Holds the sympathetic preganglionic cell bodies, from segment T1 to L2 only: the thoracolumbar outflow. Its sacral part (S2–S4) is parasympathetic instead.', inside: true },
+      { label: 'Adrenal medulla', refs: ['Suprarenal gland'], fact: 'A modified sympathetic ganglion: preganglionic fibres end on its chromaffin cells, which release mostly epinephrine straight into the blood.', inside: true },
+      { label: 'Vagus nerve (X)', refs: ['Vagus nerve (X)'], fact: 'Carries most of the parasympathetic outflow: to the heart (acetylcholine on M₂, slower), the airways and the gut down to about the splenic flexure.', view: [0.7, 0.2, 0.7] },
+      { label: 'Oculomotor nerve (III)', refs: ['Oculomotor nerve (III)'], fact: 'Carries parasympathetic fibres from the Edinger–Westphal nucleus to the ciliary ganglion: the pupil narrows and the lens focuses near.' },
+      { label: 'Glossopharyngeal nerve (IX)', refs: ['Glossopharyngeal nerve (IX)'], fact: 'Its parasympathetic fibres reach the otic ganglion, which drives the parotid gland.' },
+      { label: 'Facial nerve (VII)', refs: ['Facial nerve (VII)'], fact: 'Its parasympathetic fibres drive the lacrimal, submandibular and sublingual glands, by the pterygopalatine and submandibular ganglia.' },
+      { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'The head of the autonomic system: it drives the sympathetic outflow in fright and cold, and its posterolateral part starts the three-neuron pathway that widens the pupil.', inside: true },
+      { label: 'Sinoatrial (SA) node', refs: ['Sinoatrial (SA) node'], fact: 'Sped up by noradrenaline on β₁ receptors, slowed by acetylcholine on M₂ receptors: the target of both divisions at once.', inside: true },
+      { label: 'Urinary bladder', refs: ['Urinary bladder'], fact: 'Its wall contracts by pelvic splanchnic nerves (S2–S4, muscarinic) to void; sympathetic fibres from the upper lumbar cord relax the wall (β₃) and close the internal sphincter (α₁) to hold urine.', inside: true },
+    ],
+    motion: { key: 'body:autonomic:flight', loop: true, phases: [] },
   },
   {
     // urine from blood to voiding, asked on the phase-by-phase state (bodymotion/urinary.ts)

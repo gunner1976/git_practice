@@ -98,6 +98,7 @@ export const SCENE_SCALE: Record<string, { u: number; unit: number; says: string
   touch: { u: 0.004, unit: 0.000001, says: "4,000 times life size" },
   tubules: { u: 0.0006, unit: 0.000001, says: "600 times life size" },
   vessels: { u: 2e-4, unit: 0.000001, says: "200 times life size" },
+  vestibular: { u: 2.5e-3, unit: 0.000001, says: "2,500 times life size" },
   villi: { u: 0.0017, unit: 0.000001, says: "1,700 times life size" },
   villus: { u: 2.5e-4, unit: 0.000001, says: "250 times life size" },
   whitecells: { u: 0.02, unit: 0.000001, says: "20,000 times life size" },

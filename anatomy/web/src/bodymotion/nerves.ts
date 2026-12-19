@@ -12,7 +12,7 @@
  *  - drawn: the paths inside the brainstem and brain (the medial lemniscus, the internal capsule and corona radiata, both
  *    decussations), which the atlas does not model as tracts, are straight or bowed hops through landmarks it has
  *    (medulla, pons, midbrain, thalamus, base of the peduncle, pyramid, the pre- and postcentral gyri); the lumbar and
- *    sacral roots between the cord and the femoral and sciatic nerves; the heights of the cord segments L3 and S1;
+ *    sacral roots between the cord and the femoral and sciatic nerves; the heights of the cord segments L4 and S1;
  *    the hand and leg areas of the cortex (picked on the gyri by a drawn rule); the link from a nerve into its muscle;
  *  - the limbs move after the signals: the right arm reaches (elbow and shoulder flexed), the right leg kicks in the knee jerk
  *    (posed as if seated; the kick timed and sized by measured values) and lifts in the withdrawal reflex, each turned at its
@@ -70,12 +70,14 @@ const TWITCH_MS_DRAWN = 20, FADE_MS_DRAWN = 12;
 const TAP_SHOWN_MS_DRAWN = 2;
 /** Where the hammer strikes, when the patellar ligament is not loaded: this far below the lowest point of rectus femoris (the top of the kneecap), metres. Drawn */
 const TAP_BELOW_RECTUS_DRAWN = 0.06;
-/** Clarke's nucleus (C8 to L2), where the leg's spindle afferents relay to the posterior spinocerebellar tract: drawn this far above the L3 segment, metres (the atlas does not mark it) */
-const CLARKE_ABOVE_L3_DRAWN = 0.03;
+/** Clarke's nucleus (C8 to L2), where the leg's spindle afferents relay to the posterior spinocerebellar tract: drawn this far above the L4 segment, metres (the atlas does not mark it) */
+const CLARKE_ABOVE_L4_DRAWN = 0.04;
 /** the right cerebellar hemisphere's lobules lit when the spinocerebellar signal arrives */
 const CEREBELLUM_R = ['Anterior quadrangular lobule@r', 'Wing of central lobule@r', 'Biventral lobule@r'];
 /** How long a lit region of the brain stays lit after a signal arrives, ms of life. Drawn */
 const BRAIN_LIT_MS_DRAWN = 12;
+/** Upper against lower motor neuron lesions: each case (normal, upper, lower) is given this much life, ms; the command leaves the cortex at its start and the tendon is tapped this far into it; in clonus the reflex repeats at this interval, this many times. Drawn: a schematic comparison (clonus beats at a few a second; its rate is not taken from a source here) */
+const LESION_WINDOW_MS_DRAWN = 700, LESION_TAP_MS_DRAWN = 60, CLONUS_MS_DRAWN = 170, CLONUS_BEATS_DRAWN = 3, LESION_SHOWN_DRAWN = 13;
 /** How much slower than life each state plays. Drawn, so that a pulse can be followed by eye */
 const SLOW_REACH_DRAWN = 200, SLOW_KNEE_DRAWN = 250, SLOW_WITHDRAW_DRAWN = 100, SLOW_SPEEDS_DRAWN = 12;
 /** In touch and reach: the time between the touch reaching the cortex and the command leaving it, as shown (seconds on screen). Drawn and not to scale: the deciding is not drawn */
@@ -90,8 +92,8 @@ const PHASE_SHOWN_DRAWN = 3.5;
 const REST_SHARE_DRAWN = 0.12;
 
 // ---------------------------------------------------------------- where on the cord and the cortex (drawn rules)
-/** The heights of cord segments above the lowest point of the cord's grey matter (the conus), metres: L3 (the knee jerk, the femoral nerve) and S1 (the sciatic nerve to the hamstrings; the sole of the foot). Drawn: the lumbar and sacral segments lie in the last few centimetres of the cord, above the conus; the atlas does not mark them */
-const L3_ABOVE_CONUS_DRAWN = 0.05, S1_ABOVE_CONUS_DRAWN = 0.03;
+/** The heights of cord segments above the lowest point of the cord's grey matter (the conus), metres: L4 (the knee jerk: L2–L4, chiefly L3–L4, L4 the root tested clinically, as the cord scene draws it; the femoral nerve) and S1 (the sciatic nerve to the hamstrings; the sole of the foot). Drawn: the lumbar and sacral segments lie in the last few centimetres of the cord, above the conus; the atlas does not mark them */
+const L4_ABOVE_CONUS_DRAWN = 0.04, S1_ABOVE_CONUS_DRAWN = 0.03;
 /** The hand area of the pre- and postcentral gyri: the most lateral point of the gyrus within this band of its height (share from its lowest to its highest point). The leg area: the highest point within this distance of the midline. Drawn: the homunculus puts the hand on the lateral convexity, about halfway, and the leg at the top and on the medial surface */
 const HAND_BAND_DRAWN: [number, number] = [0.45, 0.65], LEG_MIDLINE_DRAWN = 0.015;
 
@@ -211,7 +213,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
   const needed = ['Median nerve@r', 'Femoral nerve@r', 'Sciatic nerve@r', 'Thalamus@l', 'Postcentral gyrus@l', 'Precentral gyrus@l', 'Cuneate fasciculus', 'Lateral corticospinal tract', 'Anterior horn of spinal cord'];
   if (!needed.every(has)) return null;
   const horn = bounds(P('Anterior horn of spinal cord')), conus = horn.lo[1];
-  const yL3 = conus + L3_ABOVE_CONUS_DRAWN, yS1 = conus + S1_ABOVE_CONUS_DRAWN;
+  const yL4 = conus + L4_ABOVE_CONUS_DRAWN, yS1 = conus + S1_ABOVE_CONUS_DRAWN;
   const cortex = (ref: string, where: 'hand' | 'leg'): Vec3 => {
     const Q = P(ref), b = bounds(Q);
     let best = -Infinity, k = 0;
@@ -258,14 +260,14 @@ function build(ctx: BodyCtx): BodyState[] | null {
   const legSide = (s: Side) => {
     const fTop = highest(P(`Femoral nerve@${s}`)), sTop = highest(P(`Sciatic nerve@${s}`));
     const quad = [`Rectus femoris muscle@${s}`, `Vastus medialis muscle@${s}`].find(has), ham = [`Semitendinosus muscle@${s}`, `Long head of biceps femoris@${s}`].find(has);
-    const dorsalL3 = atHeight(`Posterior horn of spinal cord#${s}`, yL3), ventralL3 = atHeight(`Anterior horn of spinal cord#${s}`, yL3);
+    const dorsalL4 = atHeight(`Posterior horn of spinal cord#${s}`, yL4), ventralL4 = atHeight(`Anterior horn of spinal cord#${s}`, yL4);
     const dorsalS1 = atHeight(`Posterior horn of spinal cord#${s}`, yS1), ventralS1 = atHeight(`Anterior horn of spinal cord#${s}`, yS1);
     const cauda = has(`Cauda equina#${s}`) ? atHeight(`Cauda equina#${s}`, (sTop[1] + yS1) / 2) : [(sTop[0] + dorsalS1[0]) / 2, (sTop[1] + dorsalS1[1]) / 2, (sTop[2] + dorsalS1[2]) / 2] as Vec3;
     const femoral = (out: boolean) => line(out ? [{ at: fTop }, { tube: `Femoral nerve@${s}` }, ...(quad ? [{ middle: quad }] : [])] : [...(quad ? [{ middle: quad }] : [{ at: lowest(P(`Femoral nerve@${s}`)) }]), { tube: `Femoral nerve@${s}` }, { at: fTop }]);
     const sciaticToHam = line([{ at: sTop }, { tube: `Sciatic nerve@${s}` }, ...(ham ? [{ middle: ham }] : [])]);
     const plantar = P(`Medial plantar nerve@${s}`), sole = plantar.length >= 6 ? farthest(plantar, mid(`Tibial nerve@${s}`)) : lowest(P(`Tibial nerve@${s}`));
     const soleUp = line([{ at: sole }, { tube: `Medial plantar nerve@${s}` }, { tube: `Tibial nerve@${s}` }, { tube: `Sciatic nerve@${s}` }, { at: sTop }]);
-    return { fTop, sTop, quad, ham, dorsalL3, ventralL3, dorsalS1, ventralS1, cauda, femoral, sciaticToHam, soleUp, sole };
+    return { fTop, sTop, quad, ham, dorsalL4, ventralL4, dorsalS1, ventralS1, cauda, femoral, sciaticToHam, soleUp, sole };
   };
   const R = legSide('r'), L = legSide('l');
   const gracTop = has('Gracile fasciculus#r') ? highest(P('Gracile fasciculus#r')) : cuneTop;
@@ -279,7 +281,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
   // ---- the corticospinal speed, from the central motor conduction time over this body's drawn path
   const csArmPath = [...corticospinalBrain(handM1, 'l'), ...lcsDown(ventralArm).slice(1)];
   const vCsArm = lengthOf(csArmPath) / ((CMCT_ARM_MS - SYNAPSE_MS) / 1000);
-  const csLegPath = [...corticospinalBrain(legM1, 'l'), ...lcsDown(R.ventralL3).slice(1)];
+  const csLegPath = [...corticospinalBrain(legM1, 'l'), ...lcsDown(R.ventralL4).slice(1)];
   const vCsLeg = lengthOf(csLegPath) / ((CMCT_LEG_MS - SYNAPSE_MS) / 1000);
 
   // ---- tracks shared by every state
@@ -307,6 +309,8 @@ function build(ctx: BodyCtx): BodyState[] | null {
       if (lanes.length) tracks.push({ kind: 'stream', name: NAMES[kind], colors: [COLOURS[kind]], radius: kind === 'stim' ? DOT_DRAWN * 2.2 : DOT_DRAWN, minPx: kind === 'stim' ? 12 : 7, lanes, brightness: 1.4 });
     }
     // lit muscles and brain regions: on at the arrival, held, then fading (a colour over the part, as walking lights its muscles)
+    // (one track a part: where a part is lit more than once, the strongest colour of the moment wins)
+    const byRef = new Map<string, [number, number, number, number][]>();
     for (const l of o.lit) {
       const hold = l.hold ?? TWITCH_MS_DRAWN;
       const colors = Array.from({ length: N }, (_, k) => {
@@ -314,8 +318,9 @@ function build(ctx: BodyCtx): BodyState[] | null {
         const a = m < 0 ? 0 : m < hold ? 1 : Math.max(0, 1 - (m - hold) / FADE_MS_DRAWN);
         return [...l.colour, 0.85 * a] as [number, number, number, number];
       });
-      for (const ref of l.refs) tracks.push({ kind: 'deform', part: ref, mode: 'colour', origin: [0, 0, 0], colors, glow: 0.45 } as DeformTrack);
+      for (const ref of l.refs) { const c = byRef.get(ref); if (!c) byRef.set(ref, colors.map((x) => [...x] as [number, number, number, number])); else colors.forEach((x, k) => { if (x[3] > c[k][3]) c[k] = [...x] as [number, number, number, number]; }); }
     }
+    for (const [ref, colors] of byRef) tracks.push({ kind: 'deform', part: ref, mode: 'colour', origin: [0, 0, 0], colors, glow: 0.45 } as DeformTrack);
     const lifeCurve: Curve = Array.from({ length: 128 }, (_, k) => +o.w.ms(k / 127).toFixed(2));
     tracks.push({ kind: 'readout', items: [{ label: 'Real time', unit: 'ms', values: lifeCurve, digits: 1 }, ...o.items], note: o.readNote });
     // the phases in order, each a little after the one before (a phase that would begin at the same moment is nudged)
@@ -402,20 +407,20 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const tendon = R.quad ? add(lowest(P(R.quad)), [0, -TAP_BELOW_RECTUS_DRAWN, 0.01]) : add(tap, [0, -0.15, 0.03]);
     const aff = timeOf({ kind: 'sens', start: 0, legs: [
       { pts: R.femoral(false), v: V_IA_DRAWN, what: 'Quadriceps spindle up the femoral nerve (Ia)' },
-      { pts: drawn(R.fTop, R.dorsalL3), v: V_IA_DRAWN, what: 'Lumbar root into the cord at L3 (drawn)' },
-      { pts: drawn(R.dorsalL3, R.ventralL3), v: V_IA_DRAWN, what: 'Into the anterior horn' },
-      { pts: [R.ventralL3], ms: SYNAPSE_MS, what: 'One synapse on the α motor neuron' },
+      { pts: drawn(R.fTop, R.dorsalL4), v: V_IA_DRAWN, what: 'Lumbar root into the cord at L4 (drawn)' },
+      { pts: drawn(R.dorsalL4, R.ventralL4), v: V_IA_DRAWN, what: 'Into the anterior horn' },
+      { pts: [R.ventralL4], ms: SYNAPSE_MS, what: 'One synapse on the α motor neuron' },
     ] });
     const synAt = aff.legs[3].at, monoEnd = aff.end;
     const eff = timeOf({ kind: 'motor', start: monoEnd, legs: [
-      { pts: drawn(R.ventralL3, R.fTop), v: V_MOTOR_LEG, what: 'Ventral root (drawn)' },
+      { pts: drawn(R.ventralL4, R.fTop), v: V_MOTOR_LEG, what: 'Ventral root (drawn)' },
       { pts: R.femoral(true), v: V_MOTOR_LEG, what: 'Down the femoral nerve to the quadriceps' },
       { pts: [R.femoral(true).slice(-1)[0] ?? R.fTop], ms: SYNAPSE_MS, what: 'Neuromuscular junction' },
     ] });
-    const inter: Vec3 = [(R.dorsalL3[0] + R.ventralS1[0]) / 2 + 0.0015, (R.dorsalL3[1] + R.ventralS1[1]) / 2, (R.dorsalL3[2] + R.ventralS1[2]) / 2];
-    const inh1 = timeOf({ kind: 'inhib', start: synAt, legs: [{ pts: drawn(R.ventralL3, inter), v: V_IA_DRAWN, what: 'Ia collateral' }, { pts: [inter], ms: SYNAPSE_MS, what: 'Synapse on an inhibitory interneuron' }, { pts: drawn(inter, R.ventralS1), v: V_CENTRAL_DRAWN, what: 'Interneuron to the hamstring motor neurons' }, { pts: [R.ventralS1], ms: SYNAPSE_MS, what: 'Inhibitory synapse' }] });
+    const inter: Vec3 = [(R.dorsalL4[0] + R.ventralS1[0]) / 2 + 0.0015, (R.dorsalL4[1] + R.ventralS1[1]) / 2, (R.dorsalL4[2] + R.ventralS1[2]) / 2];
+    const inh1 = timeOf({ kind: 'inhib', start: synAt, legs: [{ pts: drawn(R.ventralL4, inter), v: V_IA_DRAWN, what: 'Ia collateral' }, { pts: [inter], ms: SYNAPSE_MS, what: 'Synapse on an inhibitory interneuron' }, { pts: drawn(inter, R.ventralS1), v: V_CENTRAL_DRAWN, what: 'Interneuron to the hamstring motor neurons' }, { pts: [R.ventralS1], ms: SYNAPSE_MS, what: 'Inhibitory synapse' }] });
     const up = timeOf({ kind: 'sens', start: aff.legs[2].at, legs: [
-      { pts: gracileUp(R.dorsalL3), v: V_IA_DRAWN, what: 'Up the gracile fasciculus' },
+      { pts: gracileUp(R.dorsalL4), v: V_IA_DRAWN, what: 'Up the gracile fasciculus' },
       { pts: [gracTop], ms: SYNAPSE_MS, what: 'Synapse, nucleus gracilis' },
       { pts: lemniscus(gracTop, 'l'), v: V_CENTRAL_DRAWN, what: 'Medial lemniscus (drawn)' },
       { pts: [thal('l')], ms: SYNAPSE_MS, what: 'Synapse, thalamus' },
@@ -440,23 +445,23 @@ function build(ctx: BodyCtx): BodyState[] | null {
       const wk = m * sm(-KNEE_EASE_DRAWN, KNEE_EASE_DRAWN, -(p[1] - S.knee[1]));
       return rotX(rotX(p, S.knee, wk * SEAT_KNEE_DRAWN * DEG), S.hip, -m * SEAT_HIP_DRAWN * DEG);
     };
-    // most of the spindle's report goes, uncrossed, to the cerebellum: up to Clarke's nucleus (drawn, above L3), the posterior spinocerebellar tract (the atlas's), the inferior cerebellar peduncle (drawn) to the cerebellum of the same side
-    const clarke = atHeight('Posterior horn of spinal cord#r', R.dorsalL3[1] + CLARKE_ABOVE_L3_DRAWN), DSCT = 'Posterior spinocerebellar tract#r';
-    const dsctTop = has(DSCT) ? highest(P(DSCT)) : clarke, cereb = has('Tonsil of cerebellum@r') ? mid('Tonsil of cerebellum@r') : thal('r');
+    // most of the spindle's report goes, uncrossed, to the cerebellum: up to Clarke's nucleus (drawn, above L4), the posterior spinocerebellar tract (the atlas's), the inferior cerebellar peduncle (drawn) to the cerebellum of the same side
+    const clarke = atHeight('Posterior horn of spinal cord#r', R.dorsalL4[1] + CLARKE_ABOVE_L4_DRAWN), DSCT = 'Posterior spinocerebellar tract#r';
+    const dsctTop = has(DSCT) ? highest(P(DSCT)) : clarke, cereb = has('Anterior quadrangular lobule@r') ? mid('Anterior quadrangular lobule@r') : has('Biventral lobule@r') ? mid('Biventral lobule@r') : thal('r');   // (the posterior spinocerebellar tract ends as mossy fibres in the anterior lobe and the paramedian (biventral) lobule of its own side, not in the tonsil)
     const cer = timeOf({ kind: 'sens', start: aff.legs[2].at, legs: [
-      { pts: drawn(R.dorsalL3, clarke), v: V_IA_DRAWN, what: 'Up to Clarke\'s nucleus (drawn)' }, { pts: [clarke], ms: SYNAPSE_MS, what: 'Synapse, Clarke\'s nucleus' },
+      { pts: drawn(R.dorsalL4, clarke), v: V_IA_DRAWN, what: 'Up to Clarke\'s nucleus (drawn)' }, { pts: [clarke], ms: SYNAPSE_MS, what: 'Synapse, Clarke\'s nucleus' },
       { pts: [clarke, ...line([{ at: clarke }, { tube: DSCT }, { at: dsctTop }])], v: V_IA_DRAWN, what: 'Up the posterior spinocerebellar tract, same side' },
       { pts: drawn(dsctTop, cereb), v: V_IA_DRAWN, what: 'Inferior cerebellar peduncle to the cerebellum (drawn)' },
     ] });
     for (const x of [aff, eff, inh1, up, stim, cer]) x.pts = x.pts.map(seat);
-    const legBox = box([...R.femoral(true).map(seat), R.dorsalL3, seat(tendon)], 0.05);
+    const legBox = box([...R.femoral(true).map(seat), R.dorsalL4, seat(tendon)], 0.05);
     const computed = kickAt;
     const lit = [{ refs: CEREBELLUM_R.filter(has), at: cer.end, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: quads('r'), at: kickAt, colour: LIT, hold: EMD_MS + KNEE_RISE_MS }, { refs: hams('r'), at: quietAt, colour: CALM }, { refs: ['Postcentral gyrus@l'], at: brainAt, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: ['Thalamus@l'], at: up.legs[3]?.at ?? brainAt, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }];
     const tText = (a: number) => `${fmt(a, 1)} ms`;
     const phases: MotionPhase[] = [
       { at: 0, name: 'Tap: the muscle is stretched', text: 'The hammer strikes the patellar ligament below the kneecap. That pulls on the quadriceps tendon and stretches the quadriceps a little, and its muscle spindles (stretch receptors lying among the muscle fibres) fire.', frame: legBox, from: [0.6, 0.1, 1] },
       { at: w.t(TAP_SHOWN_MS_DRAWN), name: 'Ia afferent to the cord', text: `The spindles' Ia axons, the largest and fastest sensory fibres (${RANGE.Aa[0]}–${RANGE.Aa[1]} m/s), carry the signal up the femoral nerve and in by the dorsal root at L2–L4. Their cell bodies are in the dorsal root ganglia.` },
-      { at: w.t(synAt), name: 'One synapse in the cord', text: `In the anterior horn each Ia axon synapses directly on α motor neurons of the same muscle: a monosynaptic reflex, one synaptic delay (about ${SYNAPSE_MS} ms, the textbook figure; a fast central synapse at body temperature can take as little as 0.15 ms, see the Synapse scene). A collateral excites an inhibitory interneuron that silences the motor neurons of the antagonist, the hamstrings (reciprocal inhibition).`, frame: box([R.dorsalL3, R.ventralS1, R.fTop], 0.12) },
+      { at: w.t(synAt), name: 'One synapse in the cord', text: `In the anterior horn each Ia axon synapses directly on α motor neurons of the same muscle: a monosynaptic reflex, one synaptic delay (about ${SYNAPSE_MS} ms, the textbook figure; a fast central synapse at body temperature can take as little as 0.15 ms, see the Synapse scene). A collateral excites an inhibitory interneuron that silences the motor neurons of the antagonist, the hamstrings (reciprocal inhibition).`, frame: box([R.dorsalL4, R.ventralS1, R.fTop], 0.12) },
       { at: w.t(monoEnd), name: 'Motor signal back to the quadriceps', text: `The α motor neurons fire down the ventral root and the femoral nerve at about ${V_MOTOR_LEG} m/s. Meanwhile the hamstrings are told to relax (blue), so the knee can straighten unopposed.`, frame: legBox },
       { at: w.t(kickAt), name: 'Kick; the brain hears afterwards', text: `The quadriceps contracts. Worked out on this body: ${tText(computed)} from tap to the muscle, against ${KNEE_JERK_MS[0]} ± ${KNEE_JERK_MS[1]} ms measured in young adults. Much of the spindle's report also goes, uncrossed, up the posterior spinocerebellar tract to the cerebellum of the same side (unconscious proprioception, ${tText(cer.end)} here); a branch rises in the dorsal column to the cortex (${tText(brainAt)}). The reflex was already under way: even an instant answer from the cortex would need about ${CMCT_LEG_MS} ms more just to reach the lumbar cord.`, frame: box([...R.femoral(true).map(seat), thal('l'), legS1], 0.05) },
       { at: w.t(endLife), name: 'The leg swings up', text: `Force comes about ${fmt(KNEE_FORCE_MS, 0)} ms after the tap and peaks ${fmt(KNEE_RISE_MS, 0)} ms later (measured), the knee extending about ${fmt(amp, 0)}° for a firm tap (worked out from the measured relation of kick to hammer speed); then the leg falls back and swings a little, like a pendulum, before it settles (drawn). A brisk, spreading or repeated (clonic) jerk points to an upper motor neuron lesion; an absent one to damage of the arc: the femoral nerve or the roots L2–L4.`, frame: legBox, from: [1, 0.1, 0.3] },
@@ -502,11 +507,11 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { pts: R.sciaticToHam, v: V_MOTOR_LEG, what: 'Sciatic nerve to the hamstrings' }, { pts: [R.sciaticToHam.slice(-1)[0] ?? R.sTop], ms: SYNAPSE_MS, what: 'Neuromuscular junction' },
     ] });
     const inhQ = timeOf({ kind: 'inhib', start: inAt, legs: [
-      { pts: drawn(R.dorsalS1, R.ventralL3), v: V_CENTRAL_DRAWN, what: 'Inhibitory interneurons to the quadriceps motor neurons' }, { pts: [R.ventralL3], ms: 2 * SYNAPSE_MS, what: 'Two synapses' },
+      { pts: drawn(R.dorsalS1, R.ventralL4), v: V_CENTRAL_DRAWN, what: 'Inhibitory interneurons to the quadriceps motor neurons' }, { pts: [R.ventralL4], ms: 2 * SYNAPSE_MS, what: 'Two synapses' },
     ] });
     const crossed = timeOf({ kind: 'motor', start: inAt, legs: [
-      { pts: across(R.dorsalS1, L.ventralL3), v: V_CENTRAL_DRAWN, what: 'Commissural interneurons cross the cord' }, { pts: [L.ventralL3], ms: 2 * SYNAPSE_MS, what: 'Synapses, left anterior horn' },
-      { pts: drawn(L.ventralL3, L.fTop), v: V_MOTOR_LEG, what: 'Left ventral root (drawn)' }, { pts: L.femoral(true), v: V_MOTOR_LEG, what: 'Left femoral nerve to the quadriceps' }, { pts: [L.femoral(true).slice(-1)[0] ?? L.fTop], ms: SYNAPSE_MS, what: 'Neuromuscular junction' },
+      { pts: across(R.dorsalS1, L.ventralL4), v: V_CENTRAL_DRAWN, what: 'Commissural interneurons cross the cord' }, { pts: [L.ventralL4], ms: 2 * SYNAPSE_MS, what: 'Synapses, left anterior horn' },
+      { pts: drawn(L.ventralL4, L.fTop), v: V_MOTOR_LEG, what: 'Left ventral root (drawn)' }, { pts: L.femoral(true), v: V_MOTOR_LEG, what: 'Left femoral nerve to the quadriceps' }, { pts: [L.femoral(true).slice(-1)[0] ?? L.fTop], ms: SYNAPSE_MS, what: 'Neuromuscular junction' },
     ] });
     const crossPt: Vec3 = [cx, R.dorsalS1[1] + 0.002, Math.max(R.dorsalS1[2], R.ventralS1[2]) + 0.002];
     const stLeft = atHeight('Lateral spinothalamic tract#l', R.dorsalS1[1] + 0.004);
@@ -599,6 +604,59 @@ function build(ctx: BodyCtx): BodyState[] | null {
     }));
   }
   states.push({ ...kneeStates[1] });
+  // ================================================================ 06 upper against lower motor neuron lesions
+  {
+    const W = LESION_WINDOW_MS_DRAWN;
+    const brainPart = corticospinalBrain(legM1, 'l'), capsule = brainPart[Math.max(1, Math.round(brainPart.length * 0.25))] ?? brainPart[0];
+    const cmd = (start: number, cut: 'none' | 'umn' | 'lmn') => cut === 'umn'
+      ? timeOf({ kind: 'motor', start, legs: [{ pts: brainPart.slice(0, Math.max(2, brainPart.indexOf(capsule) + 1)), v: lengthOf(csLegPath) / ((CMCT_LEG_MS - SYNAPSE_MS) / 1000), what: 'Corticospinal fibres, stopped at the lesion' }] })
+      : timeOf({ kind: 'motor', start, legs: [
+        { pts: csLegPath, v: lengthOf(csLegPath) / ((CMCT_LEG_MS - SYNAPSE_MS) / 1000), what: 'Upper motor neuron: cortex to the anterior horn' },
+        { pts: [R.ventralL4], ms: SYNAPSE_MS, what: 'Synapse on the lower motor neuron' },
+        ...(cut === 'lmn' ? [] : [{ pts: drawn(R.ventralL4, R.fTop), v: V_MOTOR_LEG, what: 'Ventral root (drawn)' }, { pts: R.femoral(true), v: V_MOTOR_LEG, what: 'Lower motor neuron: femoral nerve to the quadriceps' }]),
+      ] });
+    const tendon = R.quad ? add(lowest(P(R.quad)), [0, -TAP_BELOW_RECTUS_DRAWN, 0.01]) : R.femoral(false)[0];
+    const ia = (start: number) => timeOf({ kind: 'sens', start, legs: [{ pts: R.femoral(false), v: V_IA_DRAWN, what: 'Ia afferent' }, { pts: drawn(R.fTop, R.dorsalL4, R.ventralL4), v: V_IA_DRAWN, what: 'Into the cord at L4 (drawn)' }, { pts: [R.ventralL4], ms: SYNAPSE_MS, what: 'Synapse' }] });
+    const out = (start: number) => timeOf({ kind: 'motor', start, legs: [{ pts: drawn(R.ventralL4, R.fTop), v: V_MOTOR_LEG, what: 'Ventral root (drawn)' }, { pts: R.femoral(true), v: V_MOTOR_LEG, what: 'Femoral nerve to the quadriceps' }] });
+    const tapAt = (k: number) => k * W + LESION_TAP_MS_DRAWN + 200;
+    const signals: Timed[] = [], lit: { refs: string[]; at: number; colour: [number, number, number]; hold?: number }[] = [];
+    // 0 normal
+    const c0 = cmd(0, 'none'); signals.push(c0); lit.push({ refs: quads('r'), at: c0.end, colour: LIT, hold: 60 });
+    const a0 = ia(tapAt(0)); signals.push(timeOf({ kind: 'stim', start: tapAt(0), legs: [{ pts: [tendon], ms: 5, what: 'Tap' }] }), a0, out(a0.end));
+    lit.push({ refs: quads('r'), at: out(a0.end).end, colour: LIT, hold: 50 });
+    // 1 upper motor neuron lesion: the command stops in the internal capsule; the reflex is released and repeats (clonus)
+    signals.push(cmd(W, 'umn'), timeOf({ kind: 'stim', start: W, legs: [{ pts: [capsule], ms: W - 20, what: 'Lesion' }] }));
+    const a1 = ia(tapAt(1)); signals.push(timeOf({ kind: 'stim', start: tapAt(1), legs: [{ pts: [tendon], ms: 5, what: 'Tap' }] }), a1);
+    for (let b = 0; b < CLONUS_BEATS_DRAWN; b++) { const o = out(a1.end + b * CLONUS_MS_DRAWN); signals.push(o); lit.push({ refs: quads('r'), at: o.end, colour: LIT, hold: 70 }); if (b) signals.push(ia(a1.end + b * CLONUS_MS_DRAWN - (a1.end - tapAt(1)))); }
+    // 2 lower motor neuron lesion: the anterior horn cell (or its axon) is lost; the command and the Ia volley arrive, nothing leaves
+    signals.push(cmd(2 * W, 'lmn'), timeOf({ kind: 'stim', start: 2 * W, legs: [{ pts: [R.ventralL4], ms: W - 20, what: 'Lesion' }] }));
+    const a2 = ia(tapAt(2)); signals.push(timeOf({ kind: 'stim', start: tapAt(2), legs: [{ pts: [tendon], ms: 5, what: 'Tap' }] }), a2);
+    lit.push({ refs: quads('r'), at: 2 * W, colour: CALM, hold: W - 40 });
+    lit.push({ refs: ['Precentral gyrus@l'], at: 0, colour: BRAIN, hold: 30 }, { refs: ['Precentral gyrus@l'], at: W, colour: BRAIN, hold: 30 }, { refs: ['Precentral gyrus@l'], at: 2 * W, colour: BRAIN, hold: 30 });
+    const endLife = 3 * W, shown = (3 * LESION_SHOWN_DRAWN) / (1 - REST_SHARE_DRAWN);
+    const w = warp([[0, 0], [endLife, (3 * LESION_SHOWN_DRAWN) / shown], [endLife + 1e-3, 1]]);
+    const whole = box([legM1, capsule, R.ventralL4, ...R.femoral(true)], 0.05), cordBox = box([R.ventralL4, R.fTop, tendon], 0.06);
+    states.push(state({
+      key: 'lesions', name: 'Upper against lower motor neuron lesions', kind: 'schematic', signals, w, seconds: endLife / 1000 / (1 - REST_SHARE_DRAWN), shown,
+      lit, span: 'The same command and the same tap three times: normal, after an upper motor neuron lesion, after a lower motor neuron lesion',
+      scale: `Each case is ${W} ms of life shown in ${LESION_SHOWN_DRAWN} s (about ${fmt((LESION_SHOWN_DRAWN * 1000) / W)} times slower). The repeated reflex of clonus and its rate are drawn.`,
+      note: `Schematic: the two neurons and the reflex arc are the knee jerk's (state 02); the lesions are marked by white dots, in the internal capsule (drawn on the corticospinal path) and in the anterior horn at L4. The signs are the textbook's (Kandel, Principles of Neural Science; standard neurology); the leg is not moved. ${shared}`,
+      items: [
+        { label: 'Upper motor neuron', unit: '', text: 'cortex → corticospinal tract' },
+        { label: 'Lower motor neuron', unit: '', text: 'anterior horn → nerve → muscle' },
+        { label: 'UMN signs', unit: '', text: 'spastic, reflexes up, clonus, Babinski +' },
+        { label: 'LMN signs', unit: '', text: 'flaccid, reflexes absent, wasting, fasciculation' },
+      ],
+      readNote: 'Upper motor neuron signs: weakness with spasticity (velocity-dependent, clasp-knife), brisk reflexes and clonus, an extensor plantar response (Babinski), little wasting. Lower motor neuron signs: flaccid weakness, reduced or absent reflexes, marked wasting, fasciculations, a flexor (down-going) plantar response. Standard neurology; the timings shown are this body\'s lengths over the cited speeds, the clonus drawn.',
+      phases: [
+        { at: 0, name: 'Normal: two neurons to every muscle', text: 'A voluntary command uses two motor neurons: the upper motor neuron, from the precentral gyrus down the corticospinal tract (crossing at the pyramids), and the lower motor neuron, from the anterior horn out along the nerve to the muscle: the final common path. The tap, a little later, fires one normal knee jerk.', frame: whole, from: [0.6, 0.1, 1] },
+        { at: w.t(W), name: 'Upper motor neuron lesion: the command is cut', text: 'A lesion of the internal capsule (a stroke), the brainstem or the cord above the segment stops the command: the muscle is weak. Above the pyramidal decussation the weakness is on the opposite side; in the cord, on the same side. The lower motor neuron and the muscle are intact, so there is little wasting and no fasciculation.', frame: whole, from: [0.6, 0.1, 1] },
+        { at: w.t(tapAt(1)), name: 'The reflex is released: hyperreflexia, clonus', text: 'The descending pathways normally hold the spinal reflexes down (much of that through the reticulospinal tracts that travel with the corticospinal fibres). Released, the knee jerk is brisk and may repeat by itself (clonus); tone rises with the speed of a stretch (spasticity). Stroking the sole lifts the big toe and fans the others (the Babinski sign), as in infants before the corticospinal tract is myelinated.', frame: cordBox, from: [0.6, 0.1, 1] },
+        { at: w.t(2 * W), name: 'Lower motor neuron lesion: the final common path is cut', text: 'Loss of the anterior horn cells (poliomyelitis, spinal muscular atrophy), the ventral root (a disc pressing on it) or the nerve (a cut): the command reaches the horn, and nothing leaves it.', frame: whole, from: [0.6, 0.1, 1] },
+        { at: w.t(tapAt(2)), name: 'No reflex: flaccid, wasted, fasciculating', text: 'The tap still fires the Ia afferents, but no motor neuron answers: the reflex is lost. Tone is low (flaccid), the muscle wastes within weeks without its nerve, and surviving motor units twitch on their own (fasciculations). Amyotrophic lateral sclerosis kills both neurons, so it mixes the two sets of signs.', frame: cordBox, from: [0.6, 0.1, 1] },
+      ],
+    }));
+  }
   return states;
 }
 

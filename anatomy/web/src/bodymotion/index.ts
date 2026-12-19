@@ -1,6 +1,6 @@
 /**
  * Motions of the body itself: breathing (with the air in and out, airflow.ts), the heartbeat (with blood round the
- * body, circulation.ts), walking, digestion (digestion.ts, its lines in gutpath.ts), nerve signals (nerves.ts), hormones (endocrine.ts), blood-pressure control (pressure.ts), acid–base balance and the control of breathing (acidbase.ts), urine (urinary.ts), lymph (lymph.ts), temperature (thermo.ts), the immune response (immune.ts),
+ * body, circulation.ts), walking, digestion (digestion.ts, its lines in gutpath.ts), nerve signals (nerves.ts), hormones (endocrine.ts), blood-pressure control (pressure.ts), acid–base balance and the control of breathing (acidbase.ts), urine (urinary.ts), lymph (lymph.ts), temperature (thermo.ts), the immune response (immune.ts), the autonomic nervous system (autonomic.ts), cerebrospinal fluid (csf.ts),
  * reproduction (reproduction.ts: the menstrual cycle, or the male axis and the path of sperm), vision and hearing (vision.ts,
  * hearing.ts: on the opened eye and ear, and on their pathways) and a muscle's action (or a joint's range of motion). Things that flow along lines through the body use paths.ts and the
  * `stream` track. A body motion is carried by study views and opened organs (not by a microscopic scene), is
@@ -34,6 +34,8 @@ import { eyeMoves, vision, visualPath } from './vision.ts';
 import { pressure } from './pressure.ts';
 import { acidbase } from './acidbase.ts';
 import { hearing, auditoryPath } from './hearing.ts';
+import { autonomic } from './autonomic.ts';
+import { csf } from './csf.ts';
 
 /** What a body motion is built from: the body as it stands at this moment. */
 export interface BodyCtx {
@@ -70,4 +72,4 @@ export interface BodyMotion {
   choose?(v: string | null): void;
 }
 
-export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat, gait, digestion, nerves, reproduction, endocrine, urinary, lymph, muscleAction, thermo, immune, vision, visualPath, eyeMoves, hearing, auditoryPath, pressure, acidbase];
+export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat, gait, digestion, nerves, reproduction, endocrine, urinary, lymph, muscleAction, thermo, immune, vision, visualPath, eyeMoves, hearing, auditoryPath, pressure, acidbase, autonomic, csf];

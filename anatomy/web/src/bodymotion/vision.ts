@@ -41,6 +41,8 @@ const ACD_PER_D = 0.055, LT_PER_D = 0.076;
 const CORNEA_SHARE = 2 / 3;
 /** The pupillary light reflex, healthy adults (470 eyes, NPi-200 pupillometer): resting size 4.38 ± 0.80 mm, minimum 2.87 ± 0.49 mm, constriction 34.67 %, constriction velocity 2.74 ± 0.68 mm/s (maximum 4.16 ± 0.98), latency 0.23 ± 0.02 s, dilation velocity 1.13 ± 0.25 mm/s. measured (Rattan, Girgla, Mahajan and Prasher 2024, Indian J Ophthalmol 72:1611, "Measurement of dynamic pupillometry parameters in adult Indian population", abstract; https://pmc.ncbi.nlm.nih.gov/articles/PMC11668190/) */
 const PUPIL_REST_MM = 4.38, PUPIL_MIN_MM = 2.87, PLR_LAT_S = 0.23, PLR_CV_MM_S = 2.74, PLR_DV_MM_S = 1.13;
+/** The pupil in the dark: scotopic pupil diameter 5.63 ± 0.459 mm in healthy adults aged 19–40 (6.43 at 6–18, 4.95 at 41–75), automatic pupillometry after dark adaptation, 30 people per group. measured (Biçer, Zor and Küçük 2022, Indian J Ophthalmol, "Do static and dynamic pupillary parameters differ according to childhood, adulthood, and old age?", table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC9789821/). The widening runs at the dilation velocity of Rattan 2024 (above), measured after a light goes off */
+const PUPIL_DARK_MM = 5.63;
 /** The pattern-reversal visual evoked potential: "a positive mid occipital peak that occurs at a mean latency of 100 ms" (Sharma, Joshi, Singh and Kumar 2015, J Clin Diagn Res 9:CC12, abstract; https://pmc.ncbi.nlm.nih.gov/articles/PMC4572953/). Taken as the time by which the signal is in the primary visual cortex */
 const P100_MS = 100;
 /** The pathway facts (OpenStax Anatomy and Physiology 2e, 14.2 Central Processing, CC BY-NC-SA 4.0, cited for facts only: "the axons projecting from the medial side of the retina decussate at the optic chiasm ... the left field of view of each eye is processed on the right side of the brain"; https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing); the light reflex: optic nerve to the pretectal nucleus, to "the Edinger–Westphal nuclei in the oculomotor complex in both sides of the midbrain", oculomotor nerve, ciliary ganglion, acetylcholine onto the circular fibres; "Shining light in one eye will elicit constriction of both pupils" (OpenStax A&P 2e, 16.3 The Cranial Nerve Exam; https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam). The near reflex: convergence, contraction of the ciliary muscle and pupillary constriction, efferent limb the Edinger–Westphal nucleus and the oculomotor nerve (Motlagh and Geetha, Physiology, Accommodation, StatPearls 2022, abstract, read through Europe PMC; https://www.ncbi.nlm.nih.gov/books/NBK542189/). The narrowing of the pupil at near is driven by convergence more than by accommodation (Feil, Moser and Abegg 2017, Graefes Arch Clin Exp Ophthalmol 255:2247, abstract; https://doi.org/10.1007/s00417-017-3770-2) */
@@ -69,13 +71,17 @@ const FIELD_AHEAD_DRAWN = 0.11, FIELD_SIDE_DRAWN = 0.07;
 const RADIATION_BOW_DRAWN = 0.012;
 /** Light kept on, and the whole record, in the light reflex, seconds of life. Drawn (a stimulus of our choosing); the redilation is taken to start one latency after the light goes off (drawn: the latency to dilation is not in the source) */
 const LIGHT_ON_S_DRAWN = 0.4, LIGHT_OFF_S_DRAWN = 2.6, LIGHT_END_S_DRAWN = 5.2;
+/** The dark state: the light goes off at this moment, the dark is held till this one, and the record ends here, seconds of life. Drawn (a stimulus of our choosing; the latency of the widening is taken equal to the light reflex's, as in the light reflex's redilation) */
+const DARK_OFF_S_DRAWN = 0.5, DARK_ON_S_DRAWN = 3.4, DARK_END_S_DRAWN = 5.6;
+/** The long ciliary nerves are drawn on the medial side of the globe (they run forwards between the sclera and the choroid, nasally and temporally), this far out from the sclera as a share of the globe's radius. Drawn */
+const LONG_CILIARY_OUT_DRAWN = 1.04;
 /** How much slower than life the light reflex is shown, and the least time each step of its latency is held on screen (seconds). Drawn */
 const SLOW_LIGHT_DRAWN = 3, LAT_STEP_SHOWN_DRAWN = 2;
 /** Each step of a schematic state held on screen, seconds. Drawn */
 const STEP_SHOWN_DRAWN = 3.2;
 
 // ---------------------------------------------------------------- colours
-const LIGHT: Vec3 = [1, 0.93, 0.55], BLUR: Vec3 = [1, 0.45, 0.3], AFF: Vec3 = [0.3, 0.85, 1], PARA: Vec3 = [0.45, 1, 0.55];
+const LIGHT: Vec3 = [1, 0.93, 0.55], BLUR: Vec3 = [1, 0.45, 0.3], AFF: Vec3 = [0.3, 0.85, 1], PARA: Vec3 = [0.45, 1, 0.55], SYMP: Vec3 = [1, 0.5, 0.18];
 const LEFT_FIELD: Vec3 = [0.35, 0.7, 1], RIGHT_FIELD: Vec3 = [1, 0.62, 0.2];
 type Rgba = [number, number, number, number];
 const N = 160;
@@ -392,6 +398,56 @@ function buildEye(ctx: BodyCtx): BodyState[] | null {
     } });
   }
 
+  // ---------------------------------------------------------------- 02b the dark: the pupil widens (sympathetic, the dilator pupillae)
+  {
+    const off = DARK_OFF_S_DRAWN, on = DARK_ON_S_DRAWN, life = DARK_END_S_DRAWN;
+    const rise = (PUPIL_DARK_MM - PUPIL_REST_MM) / PLR_DV_MM_S, drop = (PUPIL_DARK_MM - PUPIL_REST_MM) / PLR_CV_MM_S;
+    const w0 = off + PLR_LAT_S, w1 = w0 + rise, n0 = on + PLR_LAT_S, n1 = n0 + drop;
+    const diam = (x: number) => (x < w0 ? PUPIL_REST_MM : x < w1 ? PUPIL_REST_MM + PLR_DV_MM_S * (x - w0) : x < n0 ? PUPIL_DARK_MM : x < n1 ? PUPIL_DARK_MM - PLR_CV_MM_S * (x - n0) : PUPIL_REST_MM);
+    const shown = life * SLOW_LIGHT_DRAWN, tOf = (x: number) => x / life, lifeAt = (t: number) => t * life;
+    const D = sample((t) => diam(lifeAt(t)), N);
+    const iris = irisField(E, false);
+    iris.curve = D.map((d) => E.r0 - d / 2000);                      // (the pupil's edge moved from where it was scanned, metres: outwards in the dark)
+    // the long ciliary nerves (drawn): from behind the globe beside the optic nerve, forwards round its medial side to the iris
+    const medial = mul(lateralOf(E), -1), arc: Vec3[] = [];
+    for (let i = 0; i <= 24; i++) { const u = i / 24, ang = Math.PI * (0.9 - 0.6 * u), d = add(mul(E.a, Math.cos(ang)), mul(medial, Math.sin(ang))); arc.push(add(E.globe, mul(d, E.Rg * LONG_CILIARY_OUT_DRAWN))); }
+    const irisEdge = add(E.at(E.uf * 0.8, 0), mul(medial, E.r0 + 0.0012));
+    const longCiliary = resample([...arc, irisEdge], STEP_DRAWN / 2);
+    const dark = (t: number) => { const x = lifeAt(t); return x >= off && x < on ? 1 : 0; };
+    const dil = (t: number) => { const x = lifeAt(t); return x >= w0 - 0.05 && x < n0 ? 1 : 0; };
+    const front: Vec3 = [-0.35, 0.15, 1], eyeBox: [Vec3, Vec3] = cylBox(E, -0.02, E.corneaU + 0.003, 0.013);
+    const tracks: Track[] = [
+      iris, ...TEAR.map((part): KeysTrack => ({ kind: 'keys', part, keys: [{ at: 0, show: false }] })),
+      { kind: 'deform', part: `Iris@${E.side}`, mode: 'colour', origin: E.c, colors: litColours(dil, SYMP, 0.7), glow: 0.35 } as DeformTrack,
+      { kind: 'stream', name: 'Sympathetic: long ciliary nerves (noradrenaline on α₁)', colors: [SYMP], radius: 0.0006, minPx: 7, brightness: 1.4, lanes: lanes([pulseLane(longCiliary, [[tOf(off + PLR_LAT_S * 0.4), tOf(w0)], [tOf(w0 + 0.3), tOf(w0 + 0.3 + PLR_LAT_S * 0.6)]], 5, 0.004)]) },
+      { kind: 'stream', name: 'Light shone into the eye', colors: [LIGHT], radius: 0.0002, minPx: 5, brightness: 1.5, lanes: lanes([-0.7, 0, 0.7].map((h) => { const r: [number, number][] = []; for (let x = 0; x + 0.1 < life; x += 0.15) if (x + 0.1 < off || x >= on) r.push([tOf(x), tOf(x + 0.1)]); return pulseLane(ray(E, E.at(E.corneaU + RAY_START_DRAWN, h * E.r0), h * E.r0, 0, fovea), r, 2, 0.002); })) },
+      { kind: 'trace', title: 'Pupil diameter (this eye)', x: { label: 'Life', unit: 's', min: 0, max: life }, y: { label: 'diameter', unit: 'mm', min: 3.5, max: 6.2 }, height: 84, drawn: true,
+        series: [{ name: 'Pupil', color: '#ffa060', values: D }, { name: 'Light', color: '#f5e08a', values: sample((t) => (dark(t) ? 3.6 : 6.05), N) }],
+        marks: [{ y: PUPIL_REST_MM, label: `${PUPIL_REST_MM} lit` }, { y: PUPIL_DARK_MM, label: `${PUPIL_DARK_MM} dark` }], times: [{ x: off, label: 'dark' }, { x: on, label: 'light' }] } as TraceTrack,
+      { kind: 'readout', items: [
+        { label: 'Pupil', unit: 'mm', values: D, digits: 2 },
+        { label: 'Time', unit: 's', values: sample((t) => lifeAt(t), N), digits: 2 },
+        { label: 'In the dark, age 19–40', unit: 'mm', text: String(PUPIL_DARK_MM) },
+        { label: 'Widening speed', unit: 'mm/s', text: String(PLR_DV_MM_S) },
+        { label: 'Dilator', unit: '', text: 'sympathetic, NA on α₁' },
+        { label: 'Sphincter', unit: '', text: 'parasympathetic, ACh on M₃' },
+      ], note: `The lit and dark sizes and the speeds are measured means (lit ${PUPIL_REST_MM} mm and both speeds: Rattan et al. 2024; dark ${PUPIL_DARK_MM} mm at 19–40 years: Biçer et al. 2022, two different groups). The curve runs straight between them; the moments the light goes and comes back, and the latency of the widening, are drawn.` },
+    ];
+    states.push({ key: 'dark', name: 'Dark: the pupil widens (sympathetic)', motion: {
+      kind: 'schematic', seconds: life, shown, loop: true, span: 'The room goes dark for about three seconds, then the light comes back',
+      scale: `Shown ${SLOW_LIGHT_DRAWN} times slower than life.`,
+      note: `The iris is the scanned one, stretched evenly between its edge and its root to the size of the moment. The scanned eye has no separate dilator (the older atlas marks only a point for it), so the whole iris is lit orange while the dilator pulls: in life the dilator pupillae is a thin sheet of radial myoepithelial fibres on the back of the iris, from its root to the sphincter. The sphincter's narrowing at the end is not lit here (one colour can lie on a part at a time; its band is lit in the light reflex). The long ciliary nerves are drawn (the atlas has none); the rest of the pathway (hypothalamus, C8–T2, the superior cervical ganglion, the internal carotid artery) is in the organ Autonomic nervous system, state 03. ${SOURCES}.`,
+      phases: [
+        { at: 0, name: 'Lit: two muscles in balance', text: `In ordinary light the pupil is about ${PUPIL_REST_MM} mm across: the sphincter pupillae (a ring at the pupil's edge, parasympathetic: acetylcholine on M₃) and the dilator pupillae (radial fibres behind the rest of the iris, sympathetic: noradrenaline on α₁) pull against each other.`, frame: eyeBox, from: front },
+        { at: tOf(off), name: 'Dark: the parasympathetic drive falls', text: 'With less light on the retina, the pretectal nuclei drive the Edinger–Westphal nuclei less: the sphincter relaxes. That alone widens the pupil a little.', frame: eyeBox, from: front },
+        { at: tOf(off + PLR_LAT_S * 0.4), name: 'The dilator contracts (sympathetic, α₁)', text: `At the same time the sympathetic pathway fires: the third neuron, from the superior cervical ganglion, reaches the eye in the long ciliary nerves (orange dots) and releases noradrenaline on α₁ receptors of the dilator, which pulls the pupil's edge outwards (the iris lit orange). The pupil widens at about ${PLR_DV_MM_S} mm/s.`, frame: eyeBox, from: [-0.8, 0.3, 0.6] },
+        { at: tOf(w1 - 0.2), name: 'Wide in the dark', text: `Adapted to the dark, a young adult's pupil is about ${PUPIL_DARK_MM} mm across (larger in children, smaller with age), letting in about ${fmt((PUPIL_DARK_MM / PUPIL_REST_MM) ** 2, 1)} times the light of the lit pupil (area goes with the diameter squared). In Horner syndrome, with the sympathetic pathway cut, the pupil stays small and widens late: the difference between the eyes is greatest in the dark.`, frame: eyeBox, from: front },
+        { at: tOf(on), name: 'Light again: back to the sphincter', text: `The light comes back: the light reflex narrows the pupil again at about ${PLR_CV_MM_S} mm/s (the sphincter: see the light reflex), and the dilator's drive falls. Phenylephrine (an α₁ agonist) widens the pupil by the dilator; tropicamide and atropine widen it by blocking the sphincter's muscarinic receptors; pilocarpine narrows it.`, frame: eyeBox, from: front },
+      ],
+      tracks,
+    } });
+  }
+
   // ---------------------------------------------------------------- 03 light to signal: the retina
   {
     const NP = 6, step = (1 - 0.06) / NP, tAt = (i: number) => i * step;
@@ -598,8 +654,8 @@ function buildPath(ctx: BodyCtx): BodyState[] | null {
 
 // ================================================================ the eyes moving (organ: Eye movements)
 // ---------------------------------------------------------------- measured values
-/** Saccades follow the main sequence. measured: duration "MT = 37 + 2.7A" ms for an amplitude of A degrees, and peak velocity v = v_a (1 − e^(−A/A_0)) with "v_a = 551 degrees/second and A_0 = 14 degrees as fit by Baloh et al." (Baloh et al. 1975, as quoted by Duchowski et al. 2017, J Eye Mov Res 10(3), "An Inverse-Linear Logistic Model of The Main Sequence", CC BY 4.0; https://pmc.ncbi.nlm.nih.gov/articles/PMC7166123/) */
-const SACC_MS0 = 37, SACC_MS_PER_DEG = 2.7, VPEAK_MAX = 551, VPEAK_A0 = 14;
+/** Saccades follow the main sequence. measured: duration 23 + 2.7A ms for an amplitude of A degrees (Collewijn et al. 1988, search-coil recordings, as quoted by Duchowski et al. 2017); the same review quotes Baloh et al. 1975's "MT = 37 + 2.7A", whose longer intercept comes from its onset and offset criterion, and is shown beside it as the upper end of the measured range. Peak velocity v = v_a (1 − e^(−A/A_0)) with "v_a = 551 degrees/second and A_0 = 14 degrees as fit by Baloh et al." (Duchowski et al. 2017, J Eye Mov Res 10(3), "An Inverse-Linear Logistic Model of The Main Sequence", CC BY 4.0; https://pmc.ncbi.nlm.nih.gov/articles/PMC7166123/) */
+const SACC_MS0 = 23, SACC_MS0_BALOH = 37, SACC_MS_PER_DEG = 2.7, VPEAK_MAX = 551, VPEAK_A0 = 14;
 /** The vestibulo-ocular reflex's gain (eye velocity over head velocity). measured: "horizontal VOR gain is tightly clustered around a gain of 1.0 at low velocities" (McGarvie et al. 2015, Front Neurol 6:154, video head impulse test in 91 healthy people, CC BY; https://pmc.ncbi.nlm.nih.gov/articles/PMC4495346/) */
 const VOR_GAIN = 1.0;
 /** Listing's law, by which the eye's torsion is computed: "eye torsion in any gaze direction is that reached by a single rotation from primary eye position" (Demer 2006, Curr Opin Neurol 19:4, "Current concepts of mechanical and neural factors in ocular motility", author manuscript; https://pmc.ncbi.nlm.nih.gov/articles/PMC1847330/) */
@@ -622,8 +678,8 @@ const EOM_EASE_DRAWN = 0.02;
 const VERGE_S_DRAWN = 0.8, FAR_HOLD_S_DRAWN = 0.8, NEAR_HOLD_S_DRAWN = 1.2, SLOW_VERGE_DRAWN = 3;
 /** The blink: its down phase (inside the measured 75–100 ms), how long the lids stay shut, the rest after it, seconds of life. Drawn */
 const BLINK_DOWN_S_DRAWN = 0.09, BLINK_SHUT_S_DRAWN = 0.05, BLINK_REST_S_DRAWN = 0.25, BLINK_TOUCH_S_DRAWN = 0.1;
-/** The corneal reflex's latency, touch to the orbicularis oculi, seconds. Drawn: near the R2 component of the electrically evoked blink reflex (about 31–33 ms in search results whose sources could not be opened) */
-const CORNEAL_LAT_S_DRAWN = 0.035;
+/** The corneal reflex's latency, touch to the orbicularis oculi, seconds. Drawn: a mechanically evoked corneal reflex has no early R1 and is slower than the R2 of the electrically evoked blink reflex ("The corneal reflex and the R2 component of the blink reflex", Neurology 1985, abstract summary: the corneal responses had a longer latency and duration than R2), and R2 itself is about 31–35 ms in healthy controls (electrical supraorbital stimulation; Cureus 2023, search summary). The value is a choice a little beyond R2; the normal corneal latencies (Ongerboer de Visser 1977) were not opened */
+const CORNEAL_LAT_S_DRAWN = 0.042, R2_MS = [31, 35] as const;
 /** The upper lid is turned this much further than the gap at its lowest point, so that it meets the lower lid along its whole curved margin, not only in the middle. Drawn */
 const LID_OVERLAP_DRAWN = 1.12;
 /** The share of the globe's radius in front of its centre where the lid's turn eases in (behind it the levator's belly and the superior rectus stay). Drawn */
@@ -773,7 +829,7 @@ function buildMoves(ctx: BodyCtx): BodyState[] | null {
       { label: 'Its peak speed, main sequence', unit: '°/s', text: fmt(vMs) },
       { label: 'Peak speed of the drawn profile', unit: '°/s', text: fmt(vMj) },
       { label: 'Life, whole test', unit: 's', text: fmt(C.life, 1) },
-    ], note: `Saccade durations follow the main sequence, ${SACC_MS0} + ${SACC_MS_PER_DEG} ms per degree (Baloh et al. 1975, via Duchowski et al. 2017); the shape within each is drawn as a minimum-jerk curve, whose peak speed (${fmt(vMj)}°/s) comes out close to the measured main sequence's (${fmt(vMs)}°/s). The torsion in oblique gaze (up to ${fmt(maxTors, 1)}° here) is computed by Listing's law (${LISTING_SOURCE}) about each eye's line of sight as scanned, taken as its primary position.` } as Track);
+    ], note: `Saccade durations follow the main sequence, ${SACC_MS0} + ${SACC_MS_PER_DEG} ms per degree (Collewijn et al. 1988, search coils, via Duchowski et al. 2017; Baloh et al. 1975 fitted ${SACC_MS0_BALOH} + ${SACC_MS_PER_DEG} ms, so a ${amp}° saccade measures ${fmt(D)}–${fmt(SACC_MS0_BALOH + SACC_MS_PER_DEG * amp)} ms by the two criteria); the shape within each is drawn as a minimum-jerk curve, whose peak speed (${fmt(vMj)}°/s) comes out close to the measured main sequence's (${fmt(vMs)}°/s). The torsion in oblique gaze (up to ${fmt(maxTors, 1)}° here) is computed by Listing's law (${LISTING_SOURCE}) about each eye's line of sight as scanned, taken as its primary position.` } as Track);
     const phT = (i: number) => C.tOf(seg[i] ? seg[i].s0 - 0.12 : 0);
     const mus = (m: Mk, s: 'l' | 'r') => `${MUSCLES[m]}@${s}`;
     states.push({ key: 'saccades', name: 'Moving the eyes: the six cardinal positions', motion: {
@@ -930,7 +986,7 @@ function buildMoves(ctx: BodyCtx): BodyState[] | null {
         { label: 'Closing (measured)', unit: 'ms', text: `${BLINK_DOWN_MS[0]}–${BLINK_DOWN_MS[1]}` },
         { label: 'Opening', unit: '', text: `about ${BLINK_UP_RATIO}× slower` },
         { label: 'Blinks at rest', unit: 'a minute', text: `about ${BLINK_PER_MIN}` },
-      ], note: `The closing time (${fmt(BLINK_DOWN_S_DRAWN * 1000)} ms used), the slower opening and the resting rate are measured (Willett et al. 2023). The lid's turn is computed on this body: from the upper lid's margin down to the lower lid's. The reflex's latency (${fmt(CORNEAL_LAT_S_DRAWN * 1000)} ms) and its split between the nerves are drawn.` });
+      ], note: `The closing time (${fmt(BLINK_DOWN_S_DRAWN * 1000)} ms used), the slower opening and the resting rate are measured (Willett et al. 2023). The lid's turn is computed on this body: from the upper lid's margin down to the lower lid's. The reflex's latency (${fmt(CORNEAL_LAT_S_DRAWN * 1000)} ms) and its split between the nerves are drawn: a touch on the cornea is answered somewhat later than the R2 of the electrically evoked blink reflex (about ${R2_MS[0]}–${R2_MS[1]} ms).` });
       const lidsBox: [Vec3, Vec3] = [[cx - 0.05, R.globe[1] - 0.02, R.globe[2] - 0.005], [cx + 0.05, R.globe[1] + 0.02, R.globe[2] + 0.03]];
       const wide: [Vec3, Vec3] = [[cx - 0.06, fm('r')[1] - 0.02, fm('r')[2] - 0.01], [cx + 0.06, R.globe[1] + 0.03, R.globe[2] + 0.03]];
       states.push({ key: 'blink', name: 'Corneal reflex: both eyes blink', motion: {
