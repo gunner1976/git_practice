@@ -3,7 +3,8 @@
     python3 install.py <work dir>
     cd ../../web && node scripts/remove-organs.mjs reproductive $(cat <work>/male_remove_reproductive.txt)
                  && node scripts/remove-organs.mjs cardiovascular $(cat <work>/male_remove_cardiovascular.txt)
-                 && node scripts/set-positions.mjs integumentary <work>/skin.json && node scripts/optimize.mjs male
+                 && node scripts/set-positions.mjs integumentary <work>/skin.json && node scripts/set-positions.mjs urinary <work>/urinary.json
+                 && node scripts/optimize.mjs male
 
 The atlas's testes, epididymides, ductus deferentes and testicular vessels move to male.glb with their new shapes; the
 scrotal skin keeps its place in the skin's file and only its points move (set-positions.mjs). Run set-positions.mjs on
@@ -25,6 +26,8 @@ for zid, change in built['moved'].items():
     o = man['organs'][zid]
     if not o.get('file'): out.setdefault(o['system'], []).append(zid)
     o.update(change)
+if os.path.exists(os.path.join(S, 'male_positions.json')):                    # atlas meshes moved in place (set-positions.mjs): their boxes
+    for zid, change in json.load(open(os.path.join(S, 'male_positions.json'))).items(): man['organs'][zid].update(change)
 for name, sysm in man['systems'].items():
     mine = [o for o in man['organs'].values() if o['system'] == name]
     sysm['meshes'], sysm['tris'] = len(mine), sum(o['tris'] for o in mine)

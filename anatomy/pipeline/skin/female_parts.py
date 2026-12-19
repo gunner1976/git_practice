@@ -58,7 +58,7 @@ OWN_TEXT = {
     'Glans of clitoris': ('The visible tip of the clitoris, under its hood where the labia minora meet in front. It is densely supplied by the dorsal nerves of the clitoris; it develops from the same tissue as the glans of the penis.', OWN),
     'Body of clitoris': ('Two fused columns of erectile tissue (corpora cavernosa), about 2 to 3 cm long, hanging from the pubic symphysis by a suspensory ligament and bent back on itself to end in the glans.', OWN),
     'Crus of clitoris': ('The root of each corpus cavernosum, fixed along the inferior border of the ischiopubic ramus, under the ischiocavernosus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Drawn along this body\'s scanned ramus, 52 mm long, the pooled mean length of 21 studies (Longhurst et al. 2023); their pooled mean width, 8.7 mm, is used as its width at the root, tapering to 4 mm.', OWN),
-    'Bulb of vestibule': ('A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum.', OWN),
+    'Bulb of vestibule': ('A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum. Its thin front end joins the body of the clitoris where it bends down to the glans; its back end touches the greater vestibular gland. Drawn 52 mm long and 10.3 mm wide, the pooled means of 21 studies (Longhurst et al. 2023).', OWN),
     'Labium minus': ('One of the two thin, hairless folds of skin that border the vestibule, into which the urethra and vagina open. In front they split to form the hood and the frenulum of the clitoris. Their size varies widely between women (from base to free edge 7 to 50 mm; Lloyd et al. 2005); drawn here 15 mm, the free edges hanging in towards each other.', ' Modelled, not scanned: drawn in-house on the scanned pelvis.'),
     'Greater vestibular gland': ("Bartholin's gland: a pea-sized gland behind each bulb that secretes mucus into the vestibule; it corresponds to the bulbo-urethral gland of the male.", OWN),
     'Ovarian artery': ('Arises from the aorta below the renal artery, crosses the ureter, and reaches the ovary through the suspensory ligament; it joins the uterine artery along the tube. The ovary descended from here, taking its blood supply with it.', OWN),
@@ -148,6 +148,42 @@ def crus_course(hip, root, tuber, sign, sym, glans, report=print):
     return ctrl, r, np.array(dn)
 
 
+# The bulb of the vestibule: 52.00 mm long and 10.33 mm wide (pooled means of 21 studies; Longhurst et al. 2023, Clin Anat,
+# doi 10.1002/ca.24113, CC BY; abstract opened on Europe PMC, as for the crus). It lies along the side of the vestibule,
+# deep to the labium minus: its thin front end joins the underside of the body of the clitoris where the body bends
+# down to the glans (the pars intermedia; Moore, Clinically Oriented Anatomy, ch. 3; O'Connell et al. 2005, J Urol
+# 174:1189, not opened), it runs back beside the urethra, is widest beside the vaginal opening, and its back end touches
+# the greater vestibular gland. Its front end is set at that bend (as drawn for the body below), BULB_FRONT_SIDE_DRAWN to
+# the side, and its back end is moved back until its middle line is BULB_LEN long, measured as the crus's is; the gland
+# goes back with it. (On this body the glans lies 43 mm in front of the back of the vaginal opening, Longhurst's clitoris
+# to vagina is 43.1 mm, so a bulb laid straight along the vestibule from just behind the glans, as before, was 37 mm.)
+# Its width is its larger dimension across (out of the body), the other (side to side) BULB_FLAT_SHARE_DRAWN of it.
+BULB_LEN = 0.0520
+BULB_WIDTH = 0.01033
+BULB_FRONT_SIDE_DRAWN = 0.005                 # its front end this far to the side of the midline (on the side of the body of the clitoris)
+BULB_FLAT_SHARE_DRAWN = 0.68                  # side to side, as a share of the width (as drawn before: 8.4 of 12.4 mm)
+BULB_GLAND_OVERLAP_DRAWN = 0.002              # the gland's middle this far behind the bulb's back end (they touch)
+
+
+def bulb_course(bend, ure, v0, fwd, down, sign):
+    """The bulb of the vestibule of one side and its greater vestibular gland, before the group is seated under the skin.
+    bend: where the body of the clitoris bends down to the glans.
+    -> (the bulb's control points, its radius (out of the body) and its flat radius (side to side) at its 25 path points,
+    the gland's centre, how far behind the middle of the vaginal opening the bulb's back end lies)"""
+    side = np.array([sign, 0.0, 0.0])
+    shape = np.concatenate([np.linspace(0.002, 0.0055, 12), np.linspace(0.0055, 0.0062, 8), np.linspace(0.006, 0.003, 5)]) / 0.0062   # (the profile drawn before, widest beside the vaginal opening)
+    def ctrl(back):
+        return np.array([bend + side * BULB_FRONT_SIDE_DRAWN, ure + side * 0.010 - down * 0.007,
+                         v0 + side * 0.014 - down * 0.006, v0 - fwd * back + side * 0.013 - down * 0.004])
+    length = lambda b: np.linalg.norm(np.diff(spline(ctrl(b)), axis=0), axis=1).sum()
+    lo, hi = -0.01, 0.04
+    for _ in range(40):                                                                    # (bisection: it lengthens as the back end moves back)
+        b = (lo + hi) / 2
+        lo, hi = (b, hi) if length(b) < BULB_LEN else (lo, b)
+    r = shape * BULB_WIDTH / 2
+    return ctrl(b), r, r * BULB_FLAT_SHARE_DRAWN, v0 - fwd * (b + BULB_GLAND_OVERLAP_DRAWN) + side * 0.014 - down * 0.006, b
+
+
 # the labia minora: from base to free edge 15 mm (drawn, inside the published range of 7 to 50 mm; Lloyd et al. 2005,
 # BJOG 112:643), hanging 25 degrees in from straight out of the body, so that their free edges meet near the midline;
 # 3.8 mm thick at most
@@ -194,12 +230,13 @@ def modelled(vh, aorta, skin, report=print):
     ext.append(('female-urethra', 'Female urethra', None, 'urinary', 'mucosa', ['Urinary system.g'], tube(spline([neck, (neck + ure) / 2 + np.array([0, 0, 0.002]), ure]), 0.003)))
     root = sym + np.array([0, -0.011, -0.004])                                                     # where the two crura meet under the symphysis
     ext.append(('glans-of-clitoris', 'Glans of clitoris', None, 'reproductive', 'organ', ['Clitoris.g'] + EXT, blob(glans, [0.0034, 0.0036, 0.0042])))
-    ext.append(('body-of-clitoris', 'Body of clitoris', None, 'reproductive', 'organ', ['Clitoris.g'] + EXT, tube(spline([root, sym + np.array([0, -0.006, 0.008]), sym + np.array([0, -0.012, 0.013]), glans + np.array([0, 0.003, -0.001])]), [0.0042] * 17 + [0.0036] * 8)))
+    bend = sym + np.array([0, -0.012, 0.013])                                                    # where the body bends down to the glans
+    ext.append(('body-of-clitoris', 'Body of clitoris', None, 'reproductive', 'organ', ['Clitoris.g'] + EXT, tube(spline([root, sym + np.array([0, -0.006, 0.008]), bend, glans + np.array([0, 0.003, -0.001])]), [0.0042] * 17 + [0.0036] * 8)))
     for s, sign in (('l', 1), ('r', -1)):
         side = np.array([sign, 0.0, 0.0])
-        bulb = [glans - fwd * 0.008 + side * 0.004 - down * 0.004, ure + side * 0.010 - down * 0.006, v0 + side * 0.014 - down * 0.006, v0 - fwd * 0.006 + side * 0.013 - down * 0.004]
-        ext.append((f'bulb-of-vestibule-{s}', 'Bulb of vestibule', s, 'reproductive', 'organ', EXT, tube(spline(bulb), np.concatenate([np.linspace(0.002, 0.0055, 12), np.linspace(0.0055, 0.0062, 8), np.linspace(0.006, 0.003, 5)]), 12, up=down, flat=np.concatenate([np.linspace(0.0015, 0.0038, 12), np.linspace(0.0038, 0.0042, 8), np.linspace(0.004, 0.002, 5)]))))
-        ext.append((f'greater-vestibular-gland-{s}', 'Greater vestibular gland', s, 'reproductive', 'gland', EXT, blob(v0 - fwd * 0.008 + side * 0.014 - down * 0.006, [0.004, 0.003, 0.0045])))
+        bulb, br, bf, gland_c, _ = bulb_course(bend, ure, v0, fwd, down, sign)
+        ext.append((f'bulb-of-vestibule-{s}', 'Bulb of vestibule', s, 'reproductive', 'organ', EXT, tube(spline(bulb), br, 12, up=down, flat=bf)))
+        ext.append((f'greater-vestibular-gland-{s}', 'Greater vestibular gland', s, 'reproductive', 'gland', EXT, blob(gland_c, [0.004, 0.003, 0.0045])))
         # the labium minus: a thin fold from its base on the floor of the vestibule (Hart's line), its free edge hanging
         # out of the body and in towards the midline, as far as LABIUM_MINUS_DRAWN
         base = spline([glans + side * 0.003 + down * 0.001, ure + side * 0.0085 + down * 0.0025, v0 + side * 0.009 + down * 0.0025, v0 - fwd * 0.010 + side * 0.006 + down * 0.002])
