@@ -328,11 +328,18 @@ def main(work):
     BP = ' From BodyParts3D (DBCLS, CC BY 4.0), the model the atlas was made from, laid on the scanned heart; drawn as in the larger share of people.'
     CA = ['Arteries of heart.g', 'Arterial system.g']; RC = ['Right coronary artery'] + CA
     PM, CS, CT = ['Papillary muscles.g', 'Heart.g'], ['Conducting system of heart.g', 'Heart.g'], ['Chordae tendineae.g', 'Heart.g']
+    # the four chambers in house style (Gray's 42e; Guyton and Hall ch. 9; pressures and volumes as in the heartbeat motion)
+    CHAMBER = {
+        "right-atrium": "Receives the superior and inferior venae cavae and the coronary sinus, and empties through the tricuspid valve. The SA node lies in its wall at the junction with the superior vena cava; the crista terminalis divides its smooth back part (the sinus venarum) from the pectinate muscles of its appendage, and the fossa ovalis, the closed fetal foramen ovale, marks its septal wall. Its pressure is 2 to 6 mmHg, and its a, c and v waves are what is seen in the neck as the jugular venous pulse.",
+        "left-atrium": "Receives the four pulmonary veins and empties through the mitral valve. It is the most posterior chamber, lying against the oesophagus, which is why it is imaged from behind by transoesophageal echo. Its mean pressure is about 8 mmHg; raised, it backs up into the lungs. Clots form in its appendage in atrial fibrillation.",
+        "right-ventricle": "Pumps the same stroke volume as the left against a fifth of the pressure (about 25/4 mmHg against 120/10), so its wall is thin: 3 to 5 mm against the left's 10. Crescentic in cross-section, with coarse trabeculae carneae, the moderator band carrying the right bundle branch to its anterior papillary muscle, and the smooth infundibulum leading to the pulmonary valve.",
+        "left-ventricle": "The thickest chamber, about 10 mm at the end of filling, conical, with two papillary muscles. It holds about 120 mL at the end of filling and ejects about 70 mL (an ejection fraction near 58 %) at a peak pressure of 120 mmHg, into the aorta."
+}
     E_ = [
-        ('left-ventricle', 'Left ventricle', H, 'heart', P['VH_M_heart_left_ventricle'], text('left-ventricle', SCAN)),
-        ('right-ventricle', 'Right ventricle', H, 'heart', P['VH_M_heart_right_ventricle'], text('right-ventricle', SCAN)),
-        ('left-atrium', 'Left atrium', H, 'heart', P['VH_M_left_cardiac_atrium'], text('left-atrium', SCAN)),
-        ('right-atrium', 'Right atrium', H, 'heart', P['VH_M_right_cardiac_atrium'], text('right-atrium', SCAN)),
+        ('left-ventricle', 'Left ventricle', H, 'heart', P['VH_M_heart_left_ventricle'], CHAMBER['left-ventricle'] + SCAN),
+        ('right-ventricle', 'Right ventricle', H, 'heart', P['VH_M_heart_right_ventricle'], CHAMBER['right-ventricle'] + SCAN),
+        ('left-atrium', 'Left atrium', H, 'heart', P['VH_M_left_cardiac_atrium'], CHAMBER['left-atrium'] + SCAN),
+        ('right-atrium', 'Right atrium', H, 'heart', P['VH_M_right_cardiac_atrium'], CHAMBER['right-atrium'] + SCAN),
         ('interventricular-septum', 'Interventricular septum', H, 'heart', P['VH_M_interventricular_septum'],
          'The wall between the two ventricles: thick and muscular for most of its height, thin and membranous just under the valves. The bundle of His reaches the ventricles through it and its two branches run down its faces. A hole in it (a ventricular septal defect) lets blood pass from the left ventricle to the right.' + SCAN),
         ('mitral-valve', 'Mitral valve', ['Left atrioventricular valve.g'] + V, 'ligament', P['VH_M_mitral_valve'],

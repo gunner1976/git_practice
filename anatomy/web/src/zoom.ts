@@ -38,7 +38,7 @@ export const ENTRY: Row[] = [
   { organ: ['Eye'], name: /eye|cornea|lens|sclera|iris|choroid|ciliary|vitreous|optic nerve/i, system: ['nervous', 'integumentary'], to: [{ to: 'retina', why: 'the retina, where light is caught' }] },
   { name: /cochlea|organ of corti|spiral (ganglion|lamina|organ)/i, to: [{ to: 'cochlea', why: 'a whole cochlea: its real hair cells and ganglion' }, { to: 'corti', why: 'the organ of Corti' }] },
   { organ: ['Ear'], name: /\bear\b|labyrinth|semicircular|vestibul|ossicle|malleus|incus|stapes|tympanic|auditory/i, to: [{ to: 'cochlea', why: 'the cochlea: hair cells along the spiral' }, { to: 'corti', why: 'the organ of Corti' }] },
-  { name: /olfactory|nasal (cavity|mucosa)|nose/i, to: [{ to: 'olfactory', why: 'the smell lining and the olfactory bulb' }] },
+  { name: /olfactory|nasal (cavity|mucosa)|nose/i, to: [{ to: 'airway', why: 'most of the nasal lining: respiratory epithelium, cilia and mucus' }, { to: 'olfactory', why: 'the smell lining in the roof of the nose, and the olfactory bulb' }] },
   { name: /tongue|lingual papill/i, system: ['digestive', 'muscular', 'nervous'], to: [{ to: 'tastebud', why: 'a taste bud' }, { to: 'muscle', why: 'one skeletal muscle fibre' }] },
   { system: ['nervous'], tissue: /^(nerve|organ)$/, to: [{ to: 'neuron', why: 'one neuron: its axon, myelin and terminals' }, { to: 'neurons', why: 'real neurons, traced' }] },
   // endocrine
@@ -52,7 +52,8 @@ export const ENTRY: Row[] = [
   { system: ['lymphatic'], to: [{ to: 'lymphnode', why: 'a lymph node: follicles and cortex' }, { to: 'whitecells', why: 'real white cells' }] },
   // respiratory
   { organ: ['Lungs and airway'], system: ['respiratory'], tissue: /^lung$/, to: [{ to: 'lungblock', why: 'a real block of lung, 0.75 mm across' }, { to: 'alveolus', why: 'alveoli and their capillaries' }] },
-  { name: /trachea|bronch|larynx|laryngeal|glottis|epiglottis/i, system: ['respiratory', 'skeletal', 'joints'], to: [{ to: 'airway', why: 'the airway wall: cilia and mucus' }] },
+  { name: /epiglottis/i, system: ['respiratory', 'skeletal', 'joints'], to: [{ to: 'cartilage', why: 'cartilage: the epiglottis is elastic cartilage (this scene draws hyaline cartilage and tendon, and names elastic cartilage)' }] },
+  { name: /trachea|bronch|larynx|laryngeal/i, system: ['respiratory', 'skeletal', 'joints'], to: [{ to: 'airway', why: 'the airway wall: cilia and mucus' }] },
   // digestive
   { name: /tooth|teeth|incisor|canine|molar|premolar/i, to: [{ to: 'tooth', why: 'a tooth in its socket' }] },
   { name: /stomach|pylor|fundus|cardia/i, system: ['digestive'], to: [{ to: 'gastric', why: 'the stomach lining: pits and glands' }] },
@@ -143,7 +144,7 @@ export const DEEPER: Record<string, { to: Step[]; beside?: Step[] }> = {
   // respiratory and circulatory
   airway: { to: [{ to: 'axoneme', part: /cilia/i, why: 'inside a cilium: the axoneme' }, { to: 'cell', part: /ciliated|goblet|basal|mucus|mucous gland/i, why: 'a cell, its organelles' }, { to: 'cartilage', part: /cartilage|chondrocyte/i, why: 'cartilage' }, { to: 'smooth', part: /smooth muscle/i, why: 'smooth muscle' }, { to: 'blood', part: /capillar/i, why: 'the blood inside' }] },
   lungblock: { to: [{ to: 'alveolus', why: 'alveoli and their capillaries, every cell named' }, { to: 'vessels', part: /vessel/i, why: 'a vessel wall' }] },
-  alveolus: { to: [{ to: 'blood', part: /capillar|arteriole|venule/i, why: 'the red cells that take up oxygen' }, { to: 'whitecells', part: /macrophage/i, why: 'a real macrophage' }, { to: 'cell', part: /type ii/i, why: 'a type II cell, its organelles' }, { to: 'smooth', part: /smooth muscle/i, why: 'smooth muscle' }, { to: 'cartilage', part: /elastic/i, why: 'connective tissue' }], beside: [{ to: 'lungblock', why: 'a real block of lung' }] },
+  alveolus: { to: [{ to: 'blood', part: /capillar|arteriole|venule/i, why: 'the red cells that take up oxygen' }, { to: 'whitecells', part: /macrophage/i, why: 'a real macrophage' }, { to: 'cell', part: /type ii/i, why: 'a type II cell, its organelles' }, { to: 'smooth', part: /smooth muscle/i, why: 'smooth muscle' }], beside: [{ to: 'lungblock', why: 'a real block of lung' }] },
   vessels: { to: [{ to: 'blood', part: /capillar|vein|venule|arteriole|lining/i, why: 'the blood inside' }, { to: 'smooth', part: /muscle coat|sphincter/i, why: 'smooth muscle of the wall' }, { to: 'cell', part: /endothelium/i, why: 'an endothelial cell' }] },
   blood: { to: [{ to: 'protein', part: /red blood/i, why: 'haemoglobin, the protein a red cell is full of' }, { to: 'whitecells', part: /neutrophil|lymphocyte|monocyte|eosinophil|basophil|nuclei/i, why: 'three real white cells' }, { to: 'cell', part: /endothelium|platelet/i, why: 'a cell, its organelles' }] },
   whitecells: { to: [{ to: 'immunemol', part: /lymphocyte|killer|macrophage|cancer/i, why: 'the molecules of immune recognition' }, NUC, MITO, { to: 'ribosome', part: /endoplasmic/i, why: 'a ribosome making protein' }] },
