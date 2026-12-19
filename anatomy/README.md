@@ -534,9 +534,11 @@ are the atlas's (and the female body's, carried from it); nothing here was recor
   once from the loaded body: the chest wall's motion carried into what lies against and between the ribs (cartilages,
   intercostal muscles, pleura, lung, skin), and the dome's descent carried into the lung above it and the organs under
   it. Both fall to nothing at the spine, the trachea and the main bronchi.
-- **The six states.** 01 quiet breath; 02 deep breath (to total lung capacity and out to residual volume); 03 forced
+- **The seven states.** 01 quiet breath; 02 deep breath (to total lung capacity and out to residual volume); 03 forced
   expiration (FEV1, FVC, their ratio, with a flow-volume loop); 04 exercise; 05 obstructive pattern; 06 restrictive
-  pattern. The last two are the forced expiration again with other volumes and another ratio, the normal curve drawn
+  pattern; 07 ventilation and perfusion (the quiet breath again, read region by region: the gradients of ventilation and
+  perfusion down the upright lung and their ratio, shunt against dead space, and the alveolar gas equation with the A-a
+  difference worked out from this file's own air). The last two are the forced expiration again with other volumes and another ratio, the normal curve drawn
   grey behind them. Their volumes are examples, named `_DRAWN`; the direction of each change is from a source.
 - **The numbers.** Volume above FRC, flow, alveolar and intrapleural pressure follow the curve (the two pressures between
   measured values: Lutfi 2017). Diaphragm descent and the chest's widening and deepening are this body's, by the cited
@@ -1675,7 +1677,7 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 | Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; real neurons: five traced cells (real); synapse; molecules of the synapse (real); cerebral cortex and glia (real); cerebellar cortex; spinal cord and a reflex; retina; real retinal neurons: seven traced cells (real, macaque and human); organ of Corti; cochlea, whole: real hair cells and ganglion (real, mouse); taste bud; smell (nose lining and olfactory bulb) |
 | Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
 | Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli; lung, a real block of alveoli (real) |
-| Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; heart muscle cells: a real block (real); blood; white cells: three real cells (real, cell lines); artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow; bone marrow: a real block with its vessels (real) |
+| Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; heart muscle cells: a real block (real); blood; white cells: three real cells (real, cell lines); artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow; bone marrow: a real block with its vessels (real); blood groups (ABO and Rh antigens, transfusion, agglutination); haemostasis (platelet plug, the cascade, fibrin) |
 | Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); tonsil (MALT: crypt, M cells, follicles, no afferent lymph; drawn); spleen; spleen, real vessels of the red and white pulp (real); thymus; molecules of immune recognition (real: antibody, MHC, T cell receptor); red bone marrow; bone marrow: a real block with its vessels (real); blood (the white cells) |
 | Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; large intestine lining; liver lobule; liver cells: a real block (real, mouse); pancreatic islet and acini |
 | Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; glomerulus: a real piece (real, mouse); bladder wall, empty and full |

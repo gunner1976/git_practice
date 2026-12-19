@@ -1,5 +1,5 @@
 /**
- * Breathing, on the body itself: ribs, sternum, diaphragm and lungs, with a spirogram and live numbers, in six states.
+ * Breathing, on the body itself: ribs, sternum, diaphragm and lungs, with a spirogram and live numbers, in seven states.
  *
  * COMPUTED, not recorded. The shapes are the atlas's (and the female body's, carried from it). What moves them is
  * worked out here from published physiology: a volume of air over time (the spirogram), and from that volume the turn
@@ -77,6 +77,20 @@ const PLEURAL_REST_CMH2O = -5, PLEURAL_INSPIRED_CMH2O = -8;
 const ALVEOLAR_SWING_CMH2O = 1;
 /** Gas pressures. measured: oxygen about 104 mmHg in alveolar air and about 100 mmHg in the blood of the pulmonary veins; carbon dioxide about 40 mmHg in the alveoli and about 45 mmHg in the blood arriving in the capillaries; oxygen about 40 mmHg in blood returning from the tissues (OpenStax Anatomy and Physiology 2e, 22.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange). Steady values: the small swing with each breath is not drawn */
 export const GAS = { alveolarO2: 104, leavingO2: 100, alveolarCO2: 40, arrivingCO2: 45, arrivingO2: 40 };
+
+// ---------------------------------------------------------------- ventilation and perfusion
+/** Barometric pressure at sea level (mmHg) and the respiratory exchange ratio of the alveolar gas equation. measured: "Pb is the barometric pressure (760 mmHg at sea level)"; "R is the respiratory quotient and is approximately 0.8 at steady state on standard diet"; the worked example given there is PAO2 = 0.21 × (760 − 47) − (40/0.8) = 100 mmHg (Sarkar, Niranjan and Banyal 2017, Lung India 34:47; https://pmc.ncbi.nlm.nih.gov/articles/PMC5234199/). The water vapour pressure, 47 mmHg, is airflow.ts's own alvH2O, from OpenStax 22.4 */
+const BAROMETRIC = 760, EXCHANGE_RATIO = 0.8;
+/** The alveolar-arterial difference in oxygen in health, and how it changes with age (mmHg). measured: "In young person, the A-a oxygen difference is <10 mmHg"; "The A-a oxygen difference increases with age ... The drop in PaO2 after 70 years is about 0.43 mmHg per year"; a widened difference means a shunt, a diffusion problem or V/Q mismatch, while hypoventilation alone leaves it normal (Sarkar et al. 2017, as above) */
+const AA_YOUNG_MAX = 10, PAO2_FALL_PER_YEAR_OVER_70 = 0.43;
+/** The share of the cardiac output that is shunt even in health, per cent, and the normal whole-lung ventilation-perfusion ratio. measured: "Normally, we have a small fraction of the shunt (2-3% of CO)" through bronchial, mediastinal and thebesian veins; "Normal V/Q level is 0.8"; "Ventilation and perfusion is higher at the base and lower at the apex of the lungs. However, V/Q ratio is higher at the apex and lower at the base" (Sarkar et al. 2017, as above) */
+const SHUNT_PCT = [2, 3] as [number, number], VQ_WHOLE_LUNG = 0.8;
+/** The ratio at the top and the bottom of the upright lung. Reference: the figures physiology texts give, about 3 at the apex and about 0.6 at the base; no open-access source giving these two numbers was found while this was built, so they are marked as drawn. Their direction is measured (Sarkar et al. 2017, as above), and the shape between them here is a straight line in the logarithm of the ratio: drawn */
+const VQ_APEX_DRAWN = 3.0, VQ_BASE_DRAWN = 0.6;
+/** How much less blood the apex gets than the base, as a ratio. Drawn: the gradient of perfusion is steeper than that of ventilation (measured, Sarkar et al. 2017) and this is the factor used to draw it; the ventilation gradient then follows from the two ratios above */
+const PERFUSION_APEX_OVER_BASE_DRAWN = 1 / 8;
+/** How the ratio is drawn between the base and the apex: it rises as the height to this power, so most of the lung sits near the whole-lung value and only the top few slices run high. Drawn, and chosen so that the two drawn curves' totals come out at the measured whole-lung ratio of 0.8 (a straight line in the logarithm would give 1.1, which would contradict it) */
+const VQ_SHAPE_DRAWN = 2.5;
 
 // ---------------------------------------------------------------- the chest wall and the diaphragm
 const DEG = Math.PI / 180;
@@ -521,6 +535,66 @@ function build(ctx: BodyCtx): BodyState[] | null {
     return { motion };
   })();
 
+  // ---- 05 ventilation and perfusion down the lung, and the A-a gradient: the quiet breath, read region by region
+  const vq = (() => {
+    const T = quiet.T, V = quiet.V, flow = quiet.flow;
+    // height up the lung, 0 at the base and 1 at the apex: the drawn gradients and the ratio between them
+    const M = 24, h = Array.from({ length: M }, (_, k) => k / (M - 1));
+    const ratio = h.map((u) => VQ_BASE_DRAWN * (VQ_APEX_DRAWN / VQ_BASE_DRAWN) ** u ** VQ_SHAPE_DRAWN);
+    const perf = h.map((u) => PERFUSION_APEX_OVER_BASE_DRAWN ** u);
+    const vent = perf.map((q, k) => q * ratio[k]);
+    const sum = (c: number[]) => c.reduce((a, b) => a + b, 0);
+    // the whole lung: the ratio of the two totals, which is what V/Q means for the lung as a whole
+    const whole = sum(vent) / sum(perf);
+    // the alveolar gas equation, with this app's own air and the measured exchange ratio
+    const fio2 = AIR.o2 / 100, inspired = fio2 * (BAROMETRIC - AIR.alvH2O), pAO2 = inspired - GAS.alveolarCO2 / EXCHANGE_RATIO;
+    const aaTable = GAS.alveolarO2 - GAS.leavingO2;
+    const minute = TV * RATE, alveolar = (TV - DEAD_SPACE) * RATE;
+    const phases: MotionPhase[] = [
+      { at: 0, name: 'Both are greater at the base', look: ['Lungs.g'],
+        text: `Stand up and gravity shares the lung out unevenly. The base is perfused better than the apex, because the blood has to be lifted to the top and the pressure in the pulmonary artery is low (about 25/9 mmHg). The base is also ventilated better, because the weight of the lung above it leaves the pleural pressure less negative there, so the alveoli at the base start smaller and sit on the steep part of their own pressure-volume curve, with more room to expand. Both gradients run the same way (Sarkar et al. 2017).` },
+      { at: 0.22, name: 'Perfusion falls off faster: V/Q rises up the lung', look: ['Lungs.g'],
+        text: `The two gradients are not equally steep: perfusion falls from base to apex much more steeply than ventilation does. So their ratio runs the other way — high at the apex, low at the base. The textbook figures are about ${VQ_APEX_DRAWN} at the apex and ${VQ_BASE_DRAWN} at the base (drawn here; the direction is measured), while the whole lung together sits near ${VQ_WHOLE_LUNG}. This is the single most common reason that arterial blood is never quite as rich in oxygen as alveolar air.` },
+      { at: 0.42, name: 'What that does to each region, and why the apex matters', look: ['Lungs.g'],
+        text: `A high ratio means air in excess of blood: the alveoli of the apex are nearer inspired air, with a higher PO₂ and a lower PCO₂, and the little blood leaving them is well saturated — but there is little of it, so it cannot make up for the rest. A low ratio at the base means blood in excess of air: its PO₂ is lower, and because the saturation curve is flat at the top, the extra saturation from the apex cannot cancel the shortfall from the base. The apex being dry, airy and poorly perfused is also why reactivated tuberculosis settles there, and why the base, with the most blood, is where a pulmonary embolus does the most harm.` },
+      { at: 0.62, name: 'The two extremes: shunt and dead space', look: ['Lungs.g', 'Trachea'],
+        text: `Push the ratio to its limits. V/Q = 0 is a shunt: blood passes alveoli that get no air at all (collapse, consolidation, a right-to-left heart defect), so it leaves with mixed venous blood's oxygen. Giving oxygen barely helps, because the shunted blood never meets the oxygen — the test that distinguishes a shunt from ordinary mismatch. Even healthy lungs have a small one, ${SHUNT_PCT[0]} to ${SHUNT_PCT[1]} % of the cardiac output, through bronchial, mediastinal and thebesian veins. V/Q = ∞ is dead space: alveoli that get air but no blood (an embolus, or simply the apex at the top of its range) and the ${DEAD_SPACE * 1000} mL of conducting airway in every breath, which never exchanges anything. The lung answers low V/Q by hypoxic vasoconstriction — the pulmonary artery narrows where oxygen is low, which is the opposite of what systemic arteries do — and so moves blood towards better-ventilated parts.` },
+      { at: 0.8, name: 'The alveolar gas equation and the A–a gradient', look: ['Lungs.g'],
+        text: `To see whether the lung itself is at fault, work out what the alveolar PO₂ ought to be and compare it with the arterial blood: PAO₂ = FiO₂ × (Patm − PH₂O) − PaCO₂/R. With this app's own air (${AIR.o2} % oxygen, water vapour ${AIR.alvH2O} mmHg at ${BAROMETRIC} mmHg, PaCO₂ ${GAS.alveolarCO2} mmHg, R ${EXCHANGE_RATIO}) that is ${fmt(inspired, 0)} − ${fmt(GAS.alveolarCO2 / EXCHANGE_RATIO, 0)} = ${fmt(pAO2, 0)} mmHg — close to, but not the same as, the ${GAS.alveolarO2} mmHg of the measured table this app shows elsewhere, which is why a gradient must be worked out from one person's own blood gas and not from mixed sources. The difference PAO₂ − PaO₂ is under ${AA_YOUNG_MAX} mmHg in a young adult and widens with age (after 70, PaO₂ falls about ${PAO2_FALL_PER_YEAR_OVER_70} mmHg a year). A wide gradient points at the lung: V/Q mismatch, shunt or a diffusion barrier. A normal gradient with a low PaO₂ means the person is simply not breathing enough — hypoventilation — or the air itself is thin, as at altitude.` },
+    ];
+    const tracks: Track[] = [...moves(V), ...air(V, ['nose']),
+      { kind: 'trace', title: 'Down the upright lung (apex at the right)', x: { label: 'height up the lung', unit: '', min: 0, max: 1 }, y: { label: 'share of the base\'s value, and the ratio', unit: '×', min: 0, max: 3.2 }, height: 130,
+        series: [
+          { name: 'Ventilation', color: SPIRO, xs: h, values: vent },
+          { name: 'Perfusion', color: ROSE, xs: h, values: perf },
+          { name: 'V/Q', color: WARM, xs: h, values: ratio },
+        ], marks: [{ y: VQ_WHOLE_LUNG, label: `whole lung, ${VQ_WHOLE_LUNG}` }, { y: 1, label: 'the base' }] },
+      { kind: 'readout', note: `Ventilation, perfusion and their ratio are drawn curves (the direction is measured, the apex and base ratios are the textbook's: see the constants). The whole-lung ratio, ${fmt(whole, 2)}, is computed from them as the ratio of the two totals, and the shape of the drawn ratio curve was chosen so that it comes out at the measured ${VQ_WHOLE_LUNG}; the alveolar PO₂ is computed from the alveolar gas equation with this file's own air and PaCO₂. A caution about the whole-lung figure: this app's own quiet breath gives an alveolar ventilation of ${fmt(alveolar, 2)} L/min, and a resting cardiac output is about 5 L/min, which would make the ratio of the two about 1; the textbook ${VQ_WHOLE_LUNG} comes from a slightly smaller alveolar ventilation (about 4.2 L/min). The order, not the decimal, is what matters. The rest are published values.`, items: [
+        { label: 'V/Q at the apex (drawn)', unit: '', text: fmt(VQ_APEX_DRAWN, 1) },
+        { label: 'V/Q at the base (drawn)', unit: '', text: fmt(VQ_BASE_DRAWN, 1) },
+        { label: 'V/Q of these two curves together (computed)', unit: '', text: fmt(whole, 2) },
+        { label: 'V/Q of the whole lung, textbook', unit: '', text: String(VQ_WHOLE_LUNG) },
+        { label: 'Alveolar ventilation', unit: 'L/min', text: fmt(alveolar, 2) },
+        { label: 'Minute ventilation', unit: 'L/min', text: fmt(minute) },
+        { label: 'Inspired PO₂, dry gas corrected (computed)', unit: 'mmHg', text: fmt(inspired, 0) },
+        { label: 'Alveolar PO₂ by the gas equation (computed)', unit: 'mmHg', text: fmt(pAO2, 0) },
+        { label: 'Alveolar PO₂, measured table', unit: 'mmHg', text: String(GAS.alveolarO2) },
+        { label: 'Arterial PO₂, measured table', unit: 'mmHg', text: String(GAS.leavingO2) },
+        { label: 'A–a difference from those two', unit: 'mmHg', text: String(aaTable) },
+        { label: 'A–a difference, upper limit in the young', unit: 'mmHg', text: `<${AA_YOUNG_MAX}` },
+        { label: 'Shunt in health', unit: '% of output', text: `${SHUNT_PCT[0]}–${SHUNT_PCT[1]}` },
+      ] },
+      spirogram('Spirogram', T, [{ name: 'Lung volume', color: SPIRO, values: V }]),
+    ];
+    const motion: Motion = {
+      wet: WET, kind: 'computed', seconds: T, shown: T, loop: true, span: 'One quiet breath, read region by region',
+      note: `${note} The body moves as in the quiet breath. What is added here is read, not moved: the graph's ventilation and perfusion curves are drawn (their direction is measured and the apex and base ratios are the textbook's), the whole-lung ratio and the alveolar PO₂ are computed from them and from the alveolar gas equation, and every other number is a published one (Sarkar et al. 2017, Lung India 34:47; OpenStax 22.3 and 22.4).`,
+      scale: `${scaleNote} The breath is at its real speed; the regional differences shown in the graph do not change within a breath and are not animated.`,
+      phases, tracks,
+    };
+    return { motion };
+  })();
+
   // ---- for the quiz: the six one after another, each named only by what it is
   const tour = (() => {
     const bN = blast(NORMAL, FEV1_RATIO).V, bO = blast(OBSTRUCTIVE_DRAWN, FEV1_RATIO_OBSTRUCTIVE_DRAWN).V, bR = blast(RESTRICTIVE_DRAWN, FEV1_RATIO_RESTRICTIVE).V;
@@ -545,6 +619,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     { key: 'deep', name: 'Deep breath', motion: deep.motion },
     normalBlast,
     { key: 'exercise', name: 'Exercise', motion: exercise.motion },
+    { key: 'vq', name: 'Ventilation and perfusion', motion: vq.motion },
     obstructive, restrictive,
     { key: 'tour', name: 'Six patterns', motion: tour.motion, hidden: true },
   ];
