@@ -142,10 +142,11 @@ const SPLIT_DRAWN: { name: string; out: [number, number]; in: [number, number] }
  * Regurgitation, StatPearls, NBK557428); mitral stenosis, "An opening snap occurring shortly after the A2 component", whose
  * interval from A2 "shortens as stenosis becomes more severe", then "a low-pitched, middiastolic rumbling murmur with
  * presystolic accentuation" (Alahmadi et al., Mitral Stenosis, StatPearls, NBK430742); "S1 is loud in mitral stenosis"
- * and diastolic murmurs "are always abnormal" (Merck). The opening snap's interval from A2 (ms) and the loudness of each
- * murmur are drawn
+ * and diastolic murmurs "are always abnormal" (Merck). The loudness of each murmur is drawn. The opening snap is not
+ * placed by a drawn interval: it is the stenosed valve opening, so it falls where the left ventricle's pressure drops
+ * below the left atrium's on the mitral-stenosis beat's own curves (worked out below, `snapAt`), and the rumble starts there
+ * (the valve opens when ventricular pressure falls below atrial pressure: Guyton and Hall, ch. 9 and 23)
  */
-const OS_DRAWN = 70;
 /** The two lesions' pressures on the pressure graph: the left atrial v wave in mitral regurgitation, and the aortic pressure in chronic aortic regurgitation (a widened pulse pressure: Heaton et al., as above), mmHg. Drawn */
 const MR_V_DRAWN = 35, AR_DRAWN = { sbp: 150, dbp: 50 };
 /** Mitral stenosis in the five-beat murmur tour. measured (as directions and bedside thresholds, not this example's values): "Left atrial (LA) size and pressure increase progressively to compensate for mitral stenosis", "pulmonary venous and capillary pressures also increase"; severe is a "valve area ≤ 1.5 cm2"; balloon commissurotomy is considered with an "exercise-induced mean transmitral gradient > 15 mm Hg or pulmonary capillary occlusion pressure > 25 mm Hg" (Merck Manual Professional, Mitral Stenosis; https://www.merckmanuals.com/professional/cardiovascular-disorders/valvular-disorders/mitral-stenosis); the diastolic gradient between a high left atrial and a normal left ventricular pressure (Guyton and Hall, ch. 23). Drawn: the left atrial waves lifted 15 mmHg (a mean of about 23 over the beat, worked out from the curve; 27 at the v wave), the ventricle held below the atrium in filling by up to 12 mmHg, the left ventricle's own filling pressure normal */
@@ -948,12 +949,17 @@ function build(ctx: BodyCtx): BodyState[] | null {
     ]; } });
   const la = (p: Partial<Params>) => beat({ ...pr, ...p });
   const laMR = la({ la: { ...LA_DRAWN, x: 10, v: MR_V_DRAWN, y: 8 } }), aoAR = la({ sbp: AR_DRAWN.sbp, dbp: AR_DRAWN.dbp });
-  /** the drawn sound of each murmur over one beat (seconds into the beat): normal first, then the four lesions */
+  /** the mitral-stenosis beat: the atrium lifted, the ventricle held below it in filling (MS_LIFT_DRAWN, MS_GRADIENT_DRAWN) */
+  const msBeat = la({ la: lift(LA_DRAWN, MS_LIFT_DRAWN), mitral: MS_GRADIENT_DRAWN });
+  /** the opening snap: the first moment after A2 at which the left ventricle has fallen to the left atrium on that beat's curves (the stenosed valve opens), searched in 0.5 ms steps */
+  const snapAt = (b: Beat) => { for (let t = b.s2; t < b.s2 + 0.3; t += 0.0005) if (b.LV(t) <= b.LA(t)) return t; return b.mo; };
+  const msSnap = snapAt(msBeat), osMs = Math.round((msSnap - msBeat.s2) * 1000);
+  /** the drawn sound of each murmur over one beat (seconds into the beat): normal first, then the four lesions; the snap and the rumble's start at the mitral-stenosis beat's crossover, as many ms after A2 as there */
   const murmurRows = (b: Beat): { label: string; f: (t: number) => number }[] => {
     const ej = (t: number) => (t > b.ao && t < b.s2 ? Math.sin(Math.PI * (t - b.ao) / (b.s2 - b.ao)) ** 1.5 : 0);
     const holo = (t: number) => (t > b.s1 && t < b.s2 ? smooth(b.s1, b.s1 + 0.015, t) * (1 - smooth(b.s2 - 0.01, b.s2 + 0.005, t)) : 0);
     const dia = (t: number) => (t > b.s2 ? Math.max(0, 1 - (t - b.s2) / (0.75 * (b.T - b.s2))) ** 1.5 : 0);
-    const os = b.s2 + OS_DRAWN / 1000, rumble = (t: number) => (t > os + 0.02 ? 0.8 * Math.exp(-(t - os - 0.02) / 0.12) : 0) + (t > b.atrOn && t < b.s1 ? smooth(b.atrOn, b.s1, t) : 0);
+    const os = b.s2 + (msSnap - msBeat.s2), rumble = (t: number) => (t > os ? 0.8 * smooth(os, os + 0.015, t) * Math.exp(-(t - os) / 0.12) : 0) + (t > b.atrOn && t < b.s1 ? smooth(b.atrOn, b.s1, t) : 0);
     return [
       { label: 'Normal', f: (t) => s1(b, t) + s2(b, t, 0, 10) },
       { label: 'Aortic stenosis', f: (t) => s1(b, t) + hiss(t, 0.55 * ej(t)) + s2(b, t, 0, 10, 0.25, 0.4) + burst(t, b.atrOn + 0.06, 0.05, 0.3) },
@@ -970,14 +976,14 @@ function build(ctx: BodyCtx): BodyState[] | null {
           series: [{ name: 'Aorta', color: AORTA, values: at(b.Ao, NG) }, { name: 'Aorta, aortic regurgitation', color: '#f2a0a6', values: at(aoAR.Ao, NG) }, { name: 'Left atrium', color: LACOL, values: at(b.LA, NG) }, { name: 'Left atrium, mitral regurgitation', color: '#b9e0ff', values: at(laMR.LA, NG) }] },
       ];
     },
-    scale: `Played ten times slower than life. Each murmur is drawn on the resting beat's timing; the loudness of each, the opening snap ${OS_DRAWN} ms after A2, and the pressures of the two lesions (a v wave of ${MR_V_DRAWN} mmHg, an aortic pressure of ${AR_DRAWN.sbp}/${AR_DRAWN.dbp}) are drawn.`,
+    scale: `Played ten times slower than life. Each murmur is drawn on the resting beat's timing; the loudness of each and the pressures of the two lesions (a v wave of ${MR_V_DRAWN} mmHg, an aortic pressure of ${AR_DRAWN.sbp}/${AR_DRAWN.dbp}) are drawn. The opening snap, ${osMs} ms after A2, is placed where the left ventricle falls below the left atrium on the mitral-stenosis beat of the "Five beats" tour.`,
     note: note(` ${soundNote} In this state the heart itself beats as at rest: the lesions are in the sounds and the graphs only.`, 'Schematic: drawn murmurs and pressures on the computed resting beat.'),
     phases: (b) => { const u = (x: number) => wrap(x, b.T) / b.T; return [
       { at: 0, name: 'Murmurs are turbulence', text: 'A murmur is the sound of blood flowing fast and turbulently: through a narrowed valve forwards, or backwards through one that does not close. When it falls in the beat (systole, between S1 and S2, or diastole, after S2) and its shape name the lesion. Systolic murmurs can be innocent; diastolic murmurs are always abnormal.', look: ['Heart.g'], from: VIEW_DRAWN },
       { at: u(b.s1 + 0.01), name: 'Holosystolic: mitral regurgitation', text: 'The mitral valve leaks while the ventricle contracts, from S1 right up to S2, so the murmur is holosystolic (pansystolic) and keeps the same loudness throughout; it is heard best at the apex and spreads to the left axilla. The regurgitant jet adds to the blood returning from the lungs while the atrium cannot empty forwards (the ventricle is in systole): a large v wave in the left atrial pressure (light blue). Tricuspid regurgitation is also holosystolic, at the lower left sternal border, louder on breathing in (more blood returns to the right heart).' },
       { at: u(b.ao + 0.04), name: 'Crescendo–decrescendo: aortic stenosis', text: 'Ejection through a narrowed aortic valve begins after the isovolumetric phase, so the murmur starts a little after S1, swells and fades with the ejected flow (midsystolic, crescendo–decrescendo) and radiates to the neck; A2 is soft, and an S4 may come before S1 as the atrium fills a stiff ventricle. See also the "Aortic stenosis" state.' },
       { at: u(b.s2 + 0.005), name: 'Early diastolic decrescendo: aortic regurgitation', text: 'The aortic valve leaks back into the ventricle as soon as it shuts: a high-pitched, blowing murmur that starts right after S2 and fades as aorta and ventricle come closer in pressure, heard best at the left sternal border with the patient leaning forward. The leak drains the aorta in diastole: a wide pulse pressure (the aortic trace of aortic regurgitation: high in systole, low in diastole). The backward jet can shake the mitral leaflet: a mid-diastolic rumble at the apex, the Austin Flint murmur.' },
-      { at: u(b.s2 + OS_DRAWN / 1000), name: 'Opening snap and rumble: mitral stenosis', text: `A stiff, narrowed mitral valve snaps open under a high left atrial pressure shortly after A2 (the opening snap; the more severe the stenosis, the sooner), then blood forced through it makes a low-pitched mid-diastolic rumble, heard with the bell at the apex, which swells again just before S1 as the atrium contracts (presystolic accentuation; lost in atrial fibrillation). S1 is loud. The snap is drawn ${OS_DRAWN} ms after A2.` },
+      { at: u(b.s2 + osMs / 1000), name: 'Opening snap and rumble: mitral stenosis', text: `A stiff, narrowed mitral valve snaps open under a high left atrial pressure shortly after A2 (the opening snap; the more severe the stenosis, the sooner), then blood forced through it makes a low-pitched mid-diastolic rumble, heard with the bell at the apex, which swells again just before S1 as the atrium contracts (presystolic accentuation; lost in atrial fibrillation). S1 is loud. The snap is placed ${osMs} ms after A2, where the left ventricle falls below the high left atrium on this model's mitral-stenosis beat, and the rumble starts there.` },
     ]; } });
 
   // ---- the manoeuvres that change a murmur at the bedside, as the murmurs state's numbers (MANOEUVRES_MERCK above)
@@ -1047,7 +1053,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
   // each beat with its own pressures, in the order of the rows: normal, aortic stenosis (the "Aortic stenosis" state's beat:
   // a slow, small aortic upstroke over a much higher ventricle), mitral regurgitation (the v wave), aortic regurgitation
   // (the wide pulse pressure) and mitral stenosis (a high atrium over a normal ventricle through diastole)
-  const mr = murmurRows(b00), mB = [b00, beat(pas), laMR, aoAR, la({ la: lift(LA_DRAWN, MS_LIFT_DRAWN), mitral: MS_GRADIENT_DRAWN })];
+  const mr = murmurRows(b00), mB = [b00, beat(pas), laMR, aoAR, msBeat];
   /** the gradients behind each murmur, worked out from its beat's curves: the ventricle's peak over the aorta in ejection, and the atrium's mean over the ventricle while the mitral valve is open */
   const peakOver = (b: Beat) => { let m = 0; for (let k = 0; k <= 200; k++) { const t = b.ao + ((b.s2 - b.ao) * k) / 200; m = Math.max(m, b.LV(t) - b.Ao(t)); } return m; };
   const meanFill = (b: Beat) => { const span = wrap(b.s1 - b.mo, b.T); let m = 0; for (let k = 0; k < 200; k++) { const t = b.mo + (span * (k + 0.5)) / 200; m += b.LA(t) - b.LV(t); } return m / 200; };

@@ -113,7 +113,7 @@ export class Quiz {
   /** a motion of the body has its phases from the body it is built on: fetched once the model is there */
   private learn(topic: QuizTopic) { const m = topic.motion, live = m ? this.host.motion?.(m.key) : null; if (m && live) { m.loop = live.loop; m.phases = live.phases; } }
   /** the moment a phase is shown at: its middle */
-  private middle(topic: QuizTopic, i: number) { const ph = topic.motion!.phases, w = topic.motion!.within ?? 0.5; return ph[i].at + ((ph[i + 1]?.at ?? 1) - ph[i].at) * w; }
+  private middle(topic: QuizTopic, i: number) { const ph = topic.motion!.phases, w = topic.motion!.within ?? 0.5; return ph[i].at + ((ph[i + 1]?.at ?? topic.motion!.end ?? 1) - ph[i].at) * w; }
   /** put the whole scene on screen, stopped in a phase */
   private stagePhase(i: number) {
     const topic = this.topic!;

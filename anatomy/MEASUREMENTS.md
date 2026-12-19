@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (845 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (863 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (26 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (312)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (333)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -502,6 +502,26 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | human wide-field ganglion cell: cell body across and high as recorded; tree across (the circle of equal area) and deep as recorded; length of all dendrite (mm); forks; ends; stems | `WIDE: [23.9, 15.5, 200, 8, 2.2, 58, 61, 3] as number[]` | 23.9 by 15.5 um; 200.5 um and 8.0 um; 2.2 mm; 58; 61; 3 (our measurement of NeuroMorpho.Org cell NMO_110421, a ganglion cell of a human retina; Kántor et al. 2018, Front Cell Neurosci 12:409; https://neuromorpho.org/neuron_info.jsp?neuron_name=151109_B13_2) | measured |
 | how many times wider a parasol cell's tree is than a midget cell's in the human retina: in the periphery, and 3 degrees from the centre | `PARASOL: [3, 10] as number[]` | about 3 to 1, and about 10 to 1 (Dacey and Petersen 1992, Proc Natl Acad Sci USA 89:9666, abstract; https://pubmed.ncbi.nlm.nih.gov/1409680/) | measured |
 
+## Cornea and lens
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 500 times life size | `U: 5e-4` |  | choice |
+| the whole cornea at its centre | `CORNEA: 556` | "central corneal thickness in normal eyes is found to range from 551 to 565" um (Sridhar 2018, PMC5819093) | measured |
+| the epithelium | `EPI: 50, EPI_LAYERS: 6` | about 50 um, "composed fairly uniformly of 5–7 layers of cells" at the centre (Sridhar 2018) | measured |
+| Bowman's layer | `BOWMAN: 12` | "a 12 μ structure", which does not regenerate (Sridhar 2018) | measured |
+| Descemet's membrane | `DESCEMET: 7` | "a 7 μ structure", up to about 10 um with age (Sridhar 2018) | measured |
+| the endothelium | `ENDO: 5, ENDO_DENSITY: 3500, ENDO_LOSS_PCT: 0.6` | "a single layer, 5 μ thick structure"; 3500 cells/mm2 at birth, falling about 0.6 % a year in the centre (Sridhar 2018) | measured |
+| the stroma's lamellae | `LAMELLAE: [200, 250], LAMELLAE_DRAWN: 24` | "200–250 distinct lamellae", each up to 2 um thick; the stroma is about 80-85 % of the thickness (Sridhar 2018). Drawn: 24 lamellae, each standing for about ten | measured |
+| the spacing of the stroma's collagen fibrils that keeps it clear | `FIBRIL_SPACING_NM: 200` | under 200 nm (Wikipedia, Cornea, last resort, attributed there to Goldman and Benedek) | measured |
+| the cornea's refractive index, and the lens's | `N_CORNEA: 1.376, N_LENS: [1.386, 1.406]` | cornea 1.376; lens about 1.406 in the centre to 1.386 in the less dense layers (Wikipedia, Cornea; Lens (vertebrate anatomy); last resort) | measured |
+| the lens capsule | `CAPSULE: 10` | 10 um thick where imaged near the equator (Costello et al. 2013); 2-28 um over the lens, thickest near the equator (Wikipedia, Lens) | measured |
+| a lens fibre in cross-section | `FIBRE: [10, 2]` | "classical flattened hexagonal cross-sections with dimensions about 2 µm × 10 µm" (Costello et al. 2013, human lenses) | measured |
+| crystallins, as a share of the lens's protein | `CRYSTALLIN_PCT: 90` | "over 90%" (Wikipedia, Lens, last resort) | measured |
+| a cell of the lens epithelium, tall and wide (um). Drawn: a single cuboidal layer; no size was found in the sources opened | `LENS_EPI_DRAWN: [12, 10]` |  | choice |
+| the blocks: widths and slice (um). Drawn; the lens block is the outer 150 um of a lens about 4 mm thick and 10 mm across (Wikipedia, Lens) | `CORNEA_W_DRAWN: 300, LENS_W_DRAWN: 220, LENS_DEPTH_DRAWN: 150, SLICE_DRAWN: 60` |  | choice |
+| how much the stroma is drawn swelling when the endothelial pump fails, as a share of its thickness. Drawn | `OEDEMA_DRAWN: 0.15` |  | choice |
+
 ## Organ of Corti (hearing)
 
 | Size | In the model | Published | Status |
@@ -914,7 +934,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | a lymphocyte, across | `LYMPHOCYTE: 8` | small lymphocytes 6-9 um (Histology Guide (Sorenson and Brelje), blood smear MH 033hr; https://histologyguide.com/slideview/MH-033hr-blood-smear/07-slide-1.html), as in the blood scene | measured |
 | a plasma cell, long and across | `PLASMA: [14, 10]` | about 14 by 10 um (Junqueira, Basic Histology), as in the plasma cell scene | reference |
 | a dendritic cell's body, across. A drawing choice, as in the hypersensitivity scene | `DENDRITIC_DRAWN: 9` |  | choice |
-| the follicle under the dome: its radius, how far below the lining its top lies, and how deep the section of it is drawn. A drawing choice: a follicle is hundreds of micrometres across (the tonsil scene draws 500 um), so only the top of a section through it is drawn | `FOLLICLE_R_DRAWN: 230, FOLLICLE_TOP_DRAWN: 22, SECTION_DEPTH_DRAWN: 112` |  | choice |
+| the follicle under the dome: its radius, how far below the lining its top lies, and how deep the section of it is drawn. A drawing choice: a follicle is hundreds of micrometres across (the tonsil scene draws 500 um); this one is drawn 300 um across, and only the top of a section through it, deep enough to reach the top of its germinal centre, so that it does not swamp the cells above it | `FOLLICLE_R_DRAWN: 150, FOLLICLE_TOP_DRAWN: 22, SECTION_DEPTH_DRAWN: 80` |  | choice |
 | the germinal centre's share of the follicle's width. A drawing choice, as in the tonsil scene (0.6) | `GC_SHARE_DRAWN: 0.6` |  | choice |
 | how high the dome rises over its span. A drawing choice | `DOME_DRAWN: 5` |  | choice |
 | a bacterium of the gut, long and across. A drawing choice: rods of 1-3 um are typical (as in the bilirubin scene) | `BACTERIUM_DRAWN: [2.6, 0.9]` |  | choice |
@@ -1454,6 +1474,21 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | triangles in the file of real structures | `TRIANGLES: 147196` | 147,196 in 24 meshes (pipeline/molecules/axoneme.json) | measured |
 | how far the model is moved straight out from where its fit puts it on doublet 1 of the ring, and how far the dimer set apart is moved on beyond it (nm): a choice | `OUT_DRAWN: [110, 35]` |  | choice |
 
+## In the corpus (drawn shapes, not measurements)
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 160 times life size | `U: 1.6e-4` |  | choice |
+| the tunica albuginea of the corpora cavernosa | `TUNICA: 800` | 0.8 +/- 0.1 mm at 7 o'clock, 1.2 +/- 0.2 mm at 9 o'clock and 2.2 +/- 0.4 mm at 11 o'clock, in seven cadavers; its thickness and strength are mostly the outer longitudinal layer, which is missing in the ventral groove (Hsu et al. 1994, J Urol 151:1205; abstract read at Europe PMC; https://europepmc.org/article/MED/8158761). Drawn at the thinnest value measured, 800 um | measured |
+| how that thickness is shared between the inner circular and outer longitudinal layers (um). Drawn: Hsu et al. give no split, only that the outer layer sets the thickness | `INNER_DRAWN: 300, OUTER_DRAWN: 500` |  | choice |
+| the cavernous tissue below the tunica that is shown, and the block's width and slice (um). Drawn | `CAVERNOUS_DRAWN: 1400, WIDTH_DRAWN: 1600, SLICE_DRAWN: 120` |  | choice |
+| the sinusoids when full, half-widths across and deep (um): small under the tunica, larger towards the middle (as Boston University's page describes). Drawn; no size was found in the sources opened | `SINUS_OUTER_DRAWN: [55, 42], SINUS_MIDDLE_DRAWN: [115, 95], SINUS_INNER_DRAWN: [145, 120]` |  | choice |
+| how deep a full sinusoid is when the tissue is flaccid, as a share of its full depth: slit-like. Drawn | `SLIT_DRAWN: 0.25` |  | choice |
+| a subtunical venule, half-widths (um). Drawn | `VENULE_DRAWN: [30, 18]` |  | choice |
+| an emissary vein through the tunica, and a helicine artery, across (um). Drawn | `EMISSARY_DRAWN: 40, HELICINE_DRAWN: 24` |  | choice |
+| the cavernous (deep) artery, outer radius and wall (um). Drawn: it is cut across in the middle of the corpus | `ARTERY_DRAWN: 150, ARTERY_WALL_DRAWN: 40` |  | choice |
+| a varicosity of a cavernous nerve ending, across (um) | `VARICOSITY_DRAWN: 12` | for autonomic varicosities in general: 0.5-2.0 um (Goyal and Chaudhury 2013, as in smooth.ts); drawn here 12 um, eight times too large, so that it shows at this enlargement | measured |
+
 ## Ovary: follicle and egg
 
 | Size | In the model | Published | Status |
@@ -1476,6 +1511,19 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | a gland, across: straight and narrow, then wide and coiled | `GLAND: [0.06, 0.13]` | Diameter of glands 126.5 +/- 17.6 um in control cycles, biopsy on day 6 after ovulation (Sirayapiwat et al. 2007, J Assist Reprod Genet 24:579 (PMC3455003); https://pmc.ncbi.nlm.nih.gov/articles/PMC3455003/) | measured |
 | a spiral artery | `ARTERY: 0.025` | mean 0.023 mm in the late secretory phase, in three women, the only direct measurement found; the 0.2 mm often quoted is for pregnancy (Huang, Chen and Chen 1996, Zhonghua Fu Chan Ke Za Zhi 31:523, abstract; https://pubmed.ncbi.nlm.nih.gov/9275437/) | measured |
 | depth of muscle drawn; the muscle coat is 12-15 mm thick in all | `MUSCLE: 2.2` |  | choice |
+
+## Vaginal and cervical epithelium
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 1000 times life size | `U: 1e-3` |  | choice |
+| the squamous epithelium's thickness (um). Drawn: no measurement was found in the sources opened; it thickens and fills with glycogen under oestrogen and thins after the menopause | `SQUAMOUS_DRAWN: 180` |  | choice |
+| a basal cell, and a superficial cell, across (um). Drawn | `BASAL_DRAWN: 10, SUPERFICIAL_DRAWN: 40` |  | choice |
+| a columnar cell of the endocervix, tall and wide (um). Drawn | `COLUMNAR_DRAWN: [32, 8]` |  | choice |
+| a lactobacillus, long and wide (um). Drawn, about twice life size so that it shows: no size was taken from a source | `LACTO_DRAWN: [5, 1.4]` |  | choice |
+| vaginal pH in the reproductive years | `PH: [3.8, 4.5]` | below 4.5 (OpenStax 27.2); "normally ranging between 3.8 and 4.5" (Wikipedia, Vagina) | measured |
+| cervical cancers caused by HPV types 16 and 18, % | `HPV1618_PCT: 70` | 70 (Wikipedia, Vagina, last resort) | measured |
+| the block: width, depth of lamina propria shown, slice (um). Drawn | `WIDTH_DRAWN: 520, LP_DRAWN: 90, SLICE_DRAWN: 40` |  | choice |
 
 ## The first week: egg to blastocyst
 
@@ -1754,6 +1802,17 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | fibrous capsule; ligament; tendon | `CAPSULE: 2, LIGAMENT: 2.4, TENDON: 3.6` | Patellar tendon (ultrasound, no tendinopathy): midpoint 3.6 +/- 0.7 mm, proximal 5.1 +/- 1.0 mm. Normal MCL attachment thickness: tibial 2.3 mm (1.3-3.2), femoral 4.3 mm (3.3-5.6). Hip capsule 4.4 +/- 0.4 mm (Nishida et al. 2021, J Clin Med (PMC8471213); Meyer et al. 2021, Arch Orthop Trauma Surg (PMC9596543) citing Lee 1996; Tsutsumi et al. 2020, J Anat 236:946 (PMC7163583); https://pmc.ncbi.nlm.nih.gov/articles/PMC8471213/) | measured |
 | how thick the synovial membrane is drawn: about ten times thicker than life (it is under 0.1 mm) | `MEMBRANE_DRAWN: 0.8` |  | choice |
 | thickness of the slice drawn | `SLICE: 6` |  | choice |
+
+## Gout and pseudogout: crystals in joint fluid
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 2000 times life size | `U: 2e-3` |  | choice |
+| a crystal's length | `MSU_LEN: [5, 14], CPP_LEN: [4, 9]` | monosodium urate "Needle- or rod-like", 2–15 um, strong birefringence, negative elongation; calcium pyrophosphate dihydrate "Rhomboid- or rod-like", 2–15 um, "Weak, or often none", positive (MSD Manual Professional, Microscopic Examination of Crystals in Joints, table; https://www.msdmanuals.com/professional/multimedia/table/microscopic-examination-of-crystals-in-joints). Drawn within that range | measured |
+| how thick a needle and how wide a rhomboid are drawn (um). Drawn: no width is given in the table | `MSU_WIDTH_DRAWN: 0.8, CPP_WIDTH_DRAWN: 2.6` |  | choice |
+| a neutrophil, across | `NEUTROPHIL: 12` | 12-15 um (as in blood.ts, Histology Guide, University of Minnesota) | measured |
+| each drop of fluid on the slide, the part of it in view (um). Drawn | `FIELD_DRAWN: 34` |  | choice |
+| the joint fluid in a flare of gout | `WBC_PER_UL: [2000, 100000], PMN_PCT: 80, URATE_HIGH_MG_DL: 6.8, URATE_TARGET_MG_DL: 6, COLCHICINE_MG: [1.2, 0.6]` | "usually 2,000 to 100,000 white blood cells/mcL, with > 80% polymorphonuclear white blood cells"; "needle-shaped, strongly negatively birefringent urate crystals"; hyperuricaemia, "serum urate > 6.8 mg/dL [> 0.4 mmol/L]", "is almost always present"; decreased renal excretion "is by far the most common cause of hyperuricemia"; triggers include trauma, infection, surgery, thiazide diuretics and purine-rich food or alcohol; the first flare "is usually monoarticular and often involves the first metatarsophalangeal joint"; "Tophi are MSU crystal aggregates that most often develop in joint and cutaneous tissue"; flares: NSAIDs in high doses, colchicine 1.2 mg then 0.6 mg an hour later, best within 12 to 24 hours, or prednisone about 0.5 mg/kg; long term "Blocking urate production with xanthine oxidase inhibitors (XOI) (allopurinol or febuxostat)" to "< 6 mg/dL (< 0.35 mmol/L)" (Merck Manual Professional, Gout, opened; https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/crystal-induced-arthritides/gout) | measured |
 
 ## Cartilage and tendon
 

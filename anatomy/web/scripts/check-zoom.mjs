@@ -47,7 +47,7 @@ const total = [...used.values()].reduce((a, b) => a + b, 0);
 // offered beside; `not`: a scene that must not be offered at all. Every entry of the atlas with that name must agree.
 const EXPECT = [
   // ear and the vulval vestibule (M7-1)
-  ['Vestibule of vagina', 'skin'], ['Bulb of vestibule', 'smooth'], ['Greater vestibular gland', 'cell', { not: 'cochlea' }],
+  ['Vestibule of vagina', 'skin'], ['Bulb of vestibule', 'cavernosum'], ['Greater vestibular gland', 'cell', { not: 'cochlea' }],
   ['Vestibule', 'vestibular'], ['Anterior semicircular canal', 'vestibular'], ['Cochlea', 'cochlea'],
   ['Malleus', 'bone', { not: 'growthplate' }], ['Incus', 'bone'], ['Stapes', 'bone'], ['Auditory tube', 'elastic', { beside: 'airway' }],
   ['Tympanic membrane', 'skin'], ['Anterior cochlear nucleus', 'neurons', { not: 'corti' }], ['Vestibular nuclei', 'neurons'],
@@ -72,8 +72,8 @@ const EXPECT = [
   ['Aortic valve', 'vessels'], ['Tricuspid valve', 'vessels'], ['Pulmonary valve', 'vessels'], ['Chordae tendineae of mitral valve', 'cartilage', { not: 'spindle' }],
   ['Sinoatrial (SA) node', 'sanode'], ['Sinoatrial nodal artery', 'vessels'], ['Left ventricle', 'myocytes'],
   // pelvis, urinary, skin
-  ['External urethral sphincter', 'fascicle', { beside: 'bladder' }], ['Urinary bladder', 'bladder'], ['Corpus cavernosum of penis', 'smooth'],
-  ['Glans of clitoris', 'smooth'], ['Scrotum', 'smooth'], ['Internal anal sphincter', 'smooth'], ['Perineal body', 'cartilage', { not: 'spindle' }],
+  ['External urethral sphincter', 'fascicle', { beside: 'bladder' }], ['Urinary bladder', 'bladder'], ['Corpus cavernosum of penis', 'cavernosum'],
+  ['Glans of clitoris', 'cavernosum'], ['Scrotum', 'smooth'], ['Internal anal sphincter', 'smooth'], ['Perineal body', 'cartilage', { not: 'spindle' }],
   ['Round ligament of uterus', 'smooth', { not: 'follicle' }], ['Ovary', 'follicle'], ['Palm', 'thickskin'], ['Sole', 'thickskin'],
   ['Distal transverse arch of foot', 'thickskin'], ['Free taenia', 'smooth'], ['Greater omentum', 'fat'], ['Stomach', 'gastric'],
   // joints, muscle, bone (MX7-A to F)
