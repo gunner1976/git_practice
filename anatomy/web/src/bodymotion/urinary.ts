@@ -92,9 +92,9 @@ const CALYX_M_S_DRAWN = 0.006;
 const BLOOD_V_DRAWN: [number, number] = [0.02, 0.6];
 /** Where the sphincters sit on the urethra: the internal at the bladder neck; the external at the middle of its modelled
  *  mesh. Male: metres down the atlas's urethra from its top, measured on it by pipeline/male/build.py (the sphincter's
- *  centre, at the apex of the prostate). Female: the share of her urethra halfway through the sphincter urethrae as
+ *  centre, round the membranous urethra just below the apex of the prostate). Female: the share of her urethra halfway through the sphincter urethrae as
  *  pipeline/skin/perineal_muscles.py draws it (25 to 60 % of its length, SU_SPAN_DRAWN) */
-const EXT_SPHINCTER_M = 0.0272, EXT_SPHINCTER_F_SHARE = 0.425;
+const EXT_SPHINCTER_M = 0.0248, EXT_SPHINCTER_F_SHARE = 0.425;
 /** How big a sphincter's coloured patch is, metres across. Drawn */
 const SPHINCTER_BOX_DRAWN = 0.018;
 

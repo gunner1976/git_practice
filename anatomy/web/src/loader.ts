@@ -426,6 +426,70 @@ function classifySkinWalls(meshes: OrganMesh[]) {
 }
 
 /**
+ * The source files carry each patch of skin as two primitives: its outer face (the skin material, with the body's
+ * photograph) and its inner wall (the "Skin-in" material, pale, untextured). That marking is wrong for whole chunks of
+ * some patches (classifySkinWalls, step 2), and there a stretch of the outer face was drawn in the inner wall's pale
+ * colour: the two pale blades in the cleft behind the scrotum seen from below (specialist panels rounds 3 and 4, M3-C and
+ * M4-B; found by casting rays through those pixels: the first surface hit was the urogenital region's "Skin-in"
+ * primitive, its points classed as outer and facing the camera). Here, once, after the walls are classed: the triangles of
+ * an inner-wall primitive with at least INNER_TO_OUTER_MIN of their points on the outer face are moved into a mesh of their own, drawn with
+ * the same patch's skin material, each point taking the photograph's coordinate (uv) of the nearest point of that
+ * patch's outer face.
+ */
+/** a triangle of the inner-wall primitive with at least this many of its points on the outer face is drawn as outer skin (1: the rim triangles too, which in the cleft stood in front of the outer face, as the ray test above found; with 3, only the long blades went, with 2 short stubs stayed) */
+const INNER_TO_OUTER_MIN = 1;
+function outerOnInnerWall(meshes: OrganMesh[], group: THREE.Group) {
+  const skinId = classId('skin');
+  const added: OrganMesh[] = [];
+  const a = new THREE.Vector3(), b = new THREE.Vector3();
+  for (const m of meshes) {
+    if ((m.material as THREE.Material).userData?.tissue !== 'skin_in' || !m.geometry.index) continue;
+    const twin = meshes.find((x) => x !== m && x.userData.zid === m.userData.zid && (x.material as THREE.Material).userData?.tissue === 'skin' && x.geometry.attributes.uv);
+    if (!twin) continue;
+    const g = m.geometry, idx = g.index!, org = g.attributes.organ as THREE.BufferAttribute;
+    const outer = (i: number) => Math.round(org.getX(i) * 255) === skinId;
+    const keep: number[] = [], move: number[] = [];
+    for (let t = 0; t < idx.count; t += 3) { const i0 = idx.getX(t), i1 = idx.getX(t + 1), i2 = idx.getX(t + 2); (+outer(i0) + +outer(i1) + +outer(i2) >= INNER_TO_OUTER_MIN ? move : keep).push(i0, i1, i2); }
+    if (!move.length) continue;
+    // the photograph's coordinates: from the nearest point of the patch's own outer face
+    const tp = twin.geometry.attributes.position, tuv = twin.geometry.attributes.uv, pos = g.attributes.position;
+    const tw: THREE.Vector3[] = []; for (let j = 0; j < tp.count; j++) tw.push(new THREE.Vector3().fromBufferAttribute(tp, j).applyMatrix4(twin.matrixWorld));
+    const uv = new Float32Array(pos.count * 2), used = new Set(move);
+    for (const i of used) {
+      a.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+      let best = Infinity, k = 0; for (let j = 0; j < tw.length; j++) { const d = b.copy(tw[j]).sub(a).lengthSq(); if (d < best) { best = d; k = j; } }
+      uv[i * 2] = tuv.getX(k); uv[i * 2 + 1] = tuv.getY(k);
+    }
+    // its own, compact copy of the points it uses (so the passes after this one do not walk the whole inner wall again)
+    const list = [...used], remap = new Map(list.map((i, k) => [i, k]));
+    const ng = new THREE.BufferGeometry();
+    for (const [name, attr] of Object.entries(g.attributes) as [string, THREE.BufferAttribute | THREE.InterleavedBufferAttribute][]) {
+      // (read through the attribute, not its array: a decoded attribute may be interleaved, and a normalised one is copied as stored)
+      const Arr = attr.array.constructor as any, w = attr.itemSize, get = [attr.getX, attr.getY, attr.getZ, attr.getW];
+      const na = new THREE.BufferAttribute(new Arr(list.length * w), w, attr.normalized);
+      list.forEach((i, k) => { for (let c = 0; c < w; c++) na.setComponent(k, c, get[c].call(attr, i)); });   // (values as read, stored again as the attribute stores them)
+      ng.setAttribute(name, na);
+    }
+    const uvc = new Float32Array(list.length * 2); list.forEach((i, k) => { uvc[k * 2] = uv[i * 2]; uvc[k * 2 + 1] = uv[i * 2 + 1]; });
+    ng.setAttribute('uv', new THREE.BufferAttribute(uvc, 2));
+    ng.setIndex(move.map((i) => remap.get(i)!));
+    const hang = g.userData.hang as Uint32Array | undefined;              // (the refined rim's hanging points, renumbered: only those it keeps)
+    if (hang) { const h: number[] = []; for (let k = 0; k < hang.length; k += 3) if (remap.has(hang[k]) && remap.has(hang[k + 1]) && remap.has(hang[k + 2])) h.push(remap.get(hang[k])!, remap.get(hang[k + 1])!, remap.get(hang[k + 2])!); ng.userData.hang = Uint32Array.from(h); }
+    g.setIndex(keep);
+    (g as any).computeBoundsTree?.({ targetLeafSize: 8 });
+    const nm = new THREE.Mesh(ng, twin.material) as unknown as OrganMesh;
+    nm.position.copy(m.position); nm.quaternion.copy(m.quaternion); nm.scale.copy(m.scale);
+    nm.name = m.name; nm.userData = { ...m.userData };
+    nm.customDepthMaterial = m.customDepthMaterial; nm.castShadow = m.castShadow; nm.receiveShadow = m.receiveShadow; nm.frustumCulled = m.frustumCulled;
+    (ng as any).computeBoundsTree({ targetLeafSize: 8 });
+    (m.parent ?? group).add(nm); nm.updateMatrixWorld(true);
+    added.push(nm);
+  }
+  meshes.push(...added);
+  if (added.length) console.info(`skin: outer face drawn from the inner-wall primitive of ${added.length} patches (${added.map((x) => x.userData.zid).join(', ')})`);
+}
+
+/**
  * What differs from one region of the skin to the next, for its shader (materials.ts): how oily it is (the T-zone of
  * the face, the middle of the chest and back are rich in sebaceous glands; the limbs are drier), how thin (the ears,
  * fingers and the wings of the nose let light through), and how deep its fine relief is (deeper creases over the
@@ -508,35 +572,56 @@ function skinTraits(meshes: OrganMesh[]) {
  * The skin of the external genitalia is darker than the thigh's, and the scrotum's is wrinkled (rugae, from the dartos
  * under it) with a median raphe down its middle that runs on under the penis and back over the perineum (Gray's; Moore).
  * The atlas's skin there takes one tone of the body's photograph, so the shader is told, per vertex (attribute
- * `skinPig`: pigment, rugae, raphe; materials.ts, SKIN_GENITAL_DRAWN), where: within the boxes of the scrotum and of the
- * glans and corpus spongiosum (manifest), fading out over SKIN_GENITAL_FADE_DRAWN, on the male body; and, more faintly,
- * over the labia majora on the female (also pigmented after puberty). Amounts and fades are drawn.
+ * `skinPig`: pigment, rugae, raphe, and the genital and anal region; materials.ts, SKIN_GENITAL_DRAWN), where: within the
+ * boxes of the scrotum and of the glans and corpus spongiosum (manifest), fading out over SKIN_GENITAL_FADE_DRAWN, on the
+ * male body; and, more faintly, over the labia majora on the female (also pigmented after puberty): there by an
+ * ellipsoid round the two labia majora, fading out smoothly across whatever patch of skin it falls on. (It was the
+ * labium majus patch itself, at one level: the edge of that patch, cut from the skin's grid, showed as a dark sawtooth
+ * along the side of each labium and over the mons; specialist panel round 4, M4-A.) The fourth channel is (one less) the region of
+ * the external genitalia, the perineum and the anus of either body, fading out over SKIN_REGION_FADE_DRAWN, where the skin
+ * is drawn matt (materials.ts: less sheen, clearcoat and grazing reflection): the pale strips of the cleft behind the
+ * scrotum and from the fourchette back to the anus were the environment's reflection at grazing angles on the cleft's
+ * walls (an id-free test: they went when the skin's specular reflection was turned off, and stayed without the key or
+ * rim light, shadows, clearcoat, sheen or the screen-space occlusion; panel M4-A, M4-B). Amounts and fades are drawn.
  */
 const SKIN_GENITAL_FADE_DRAWN = { pigment: 0.014, rugae: 0.006, labia: 0.45 };
+/** the labia's pigment: full inside this share of the ellipsoid round the labia majora, none beyond the second (drawn) */
+const LABIA_PIG_EDGE_DRAWN: [number, number] = [0.7, 1.15];
+/** the matt region: the boxes of these patches of skin, fading out over this distance (metres) outside them (drawn) */
+const SKIN_REGION = /^(urogenital-region|anal-region|labium-majus|mons-pubis|prepuce-of-clitoris|scrotum)/;
+const SKIN_REGION_FADE_DRAWN = 0.025;
 function skinPigment(meshes: OrganMesh[], manifest: Manifest) {
   const skins = meshes.filter((m) => (m.material as THREE.Material).userData?.tissue === 'skin');
   if (!skins.length) return;
   const female = meshes.some((m) => /^labium-majus/.test(m.userData.zid));
   const box = (ids: string[]) => { const b = new THREE.Box3(); for (const id of ids) { const o = manifest.organs[id]; if (o) { const c = organCentre(o), h = organHalf(o); b.expandByPoint(c.clone().sub(h)); b.expandByPoint(c.clone().add(h)); } } return b.isEmpty() ? null : b; };
   const scrotum = female ? null : box(['scrotum']), penis = female ? null : box(['glans-penis', 'corpus-spongiosum-of-penis', 'scrotum']);
-  const v = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3();
+  const meshBox = (re: RegExp) => { const b = new THREE.Box3(); for (const m of skins) if (re.test(m.userData.zid)) { m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox!.clone().applyMatrix4(m.matrixWorld)); } return b.isEmpty() ? null : b; };
+  const labiaBox = female ? meshBox(/^labium-majus/) : null, region = meshBox(SKIN_REGION);
+  const lc = labiaBox?.getCenter(new THREE.Vector3()), lh = labiaBox?.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+  const near = region?.clone().expandByScalar(SKIN_REGION_FADE_DRAWN);
+  const v = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3(), e = new THREE.Vector3();
   for (const m of skins) {
-    const pos = m.geometry.attributes.position, nor = m.geometry.attributes.normal, out = new Uint8Array(pos.count * 3);
-    const genital = /^urogenital-region/.test(m.userData.zid), labia = female && /^labium-majus/.test(m.userData.zid);
+    const pos = m.geometry.attributes.position, nor = m.geometry.attributes.normal, out = new Uint8Array(pos.count * 4);
+    for (let i = 3; i < out.length; i += 4) out[i] = 255;
+    const genital = /^urogenital-region/.test(m.userData.zid);
+    m.geometry.computeBoundingBox();
+    const wb = m.geometry.boundingBox!.clone().applyMatrix4(m.matrixWorld);
     nm.getNormalMatrix(m.matrixWorld);
-    if (genital || labia || (!female && scrotum)) for (let i = 0; i < pos.count; i++) {
+    if (near && wb.intersectsBox(near)) for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
       let pig = 0, rug = 0, raphe = 0;
-      if (labia) pig = SKIN_GENITAL_FADE_DRAWN.labia;
+      if (lc && lh) { e.copy(v).sub(lc).divide(lh); pig = SKIN_GENITAL_FADE_DRAWN.labia * (1 - THREE.MathUtils.smoothstep(e.length(), LABIA_PIG_EDGE_DRAWN[0], LABIA_PIG_EDGE_DRAWN[1])); }
       else if (scrotum && penis) {
         const dS = scrotum.distanceToPoint(v), dP = penis.distanceToPoint(v);
         pig = 1 - THREE.MathUtils.smoothstep(dP, 0, SKIN_GENITAL_FADE_DRAWN.pigment);
         rug = 1 - THREE.MathUtils.smoothstep(dS, 0, SKIN_GENITAL_FADE_DRAWN.rugae);
         if (genital && nor) { n.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize(); raphe = Math.max(rug, 1 - THREE.MathUtils.smoothstep(n.z, -0.1, 0.35)) * pig; }   // (the scrotum, and the underside of the penis and the perineum, which face back or down; not the top of the penis)
       }
-      out[i * 3] = Math.round(pig * 255); out[i * 3 + 1] = Math.round(rug * 255); out[i * 3 + 2] = Math.round(raphe * 255);
+      const w = 1 - THREE.MathUtils.smoothstep(region!.distanceToPoint(v), 0, SKIN_REGION_FADE_DRAWN);
+      out[i * 4] = Math.round(pig * 255); out[i * 4 + 1] = Math.round(rug * 255); out[i * 4 + 2] = Math.round(raphe * 255); out[i * 4 + 3] = Math.round((1 - w) * 255);   // (stored as 1 - weight: a mesh without the attribute reads 1 there, outside the region)
     }
-    m.geometry.setAttribute('skinPig', new THREE.BufferAttribute(out, 3, true));
+    m.geometry.setAttribute('skinPig', new THREE.BufferAttribute(out, 4, true));
   }
 }
 
@@ -643,6 +728,7 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
   }
   group.updateMatrixWorld(true);
   classifySkinWalls(meshes);
+  outerOnInnerWall(meshes, group);
   skinTraits(meshes);
   skinPigment(meshes, manifest);
   skinFolds(meshes);

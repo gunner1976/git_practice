@@ -16407,7 +16407,7 @@
    "budget": 520000,
    "source": "MuscularSystem100.fbx",
    "meshes": 627,
-   "tris": 542826,
+   "tris": 544874,
    "bytes": 51643080,
    "excluded": [
     {
@@ -148181,7 +148181,7 @@
     ],
     "max": [
      0.01,
-     0.0231,
+     0.0279,
      0.8187
     ]
    },
@@ -160077,19 +160077,19 @@
    "optional": false,
    "tris_source": 600,
    "tris": 600,
-   "description": "A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "description": "A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum. Its thin front end joins the body of the clitoris where it bends down to the glans; its back end touches the greater vestibular gland. Drawn 52 mm long and 10.3 mm wide, the pooled means of 21 studies (Longhurst et al. 2023). Modelled in-house on the scanned pelvis: its course is approximate.",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
-     0.0026,
-     -0.0323,
-     0.7319
+     0.0039,
+     -0.0426,
+     0.7321
     ],
     "max": [
-     0.0182,
-     0.0047,
-     0.7444
+     0.0175,
+     0.0083,
+     0.747
     ]
    }
   },
@@ -160119,13 +160119,13 @@
    "bbox": {
     "min": [
      0.01,
-     0.0008,
-     0.7347
+     0.0052,
+     0.7342
     ],
     "max": [
      0.018,
-     0.0098,
-     0.7407
+     0.0142,
+     0.7402
     ]
    }
   },
@@ -160263,19 +160263,19 @@
    "optional": false,
    "tris_source": 600,
    "tris": 600,
-   "description": "A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "description": "A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum. Its thin front end joins the body of the clitoris where it bends down to the glans; its back end touches the greater vestibular gland. Drawn 52 mm long and 10.3 mm wide, the pooled means of 21 studies (Longhurst et al. 2023). Modelled in-house on the scanned pelvis: its course is approximate.",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0182,
-     -0.0323,
-     0.7319
+     -0.0175,
+     -0.0426,
+     0.7321
     ],
     "max": [
-     -0.0026,
-     0.0047,
-     0.7444
+     -0.0039,
+     0.0083,
+     0.747
     ]
    }
   },
@@ -160305,13 +160305,13 @@
    "bbox": {
     "min": [
      -0.018,
-     0.0008,
-     0.7347
+     0.0052,
+     0.7342
     ],
     "max": [
      -0.01,
-     0.0098,
-     0.7407
+     0.0142,
+     0.7402
     ]
    }
   },
@@ -161903,14 +161903,14 @@
    "sex": "m",
    "bbox": {
     "min": [
-     -0.0184,
-     -0.0088,
-     0.7864
+     -0.0191,
+     -0.0059,
+     0.7793
     ],
     "max": [
-     0.0117,
-     0.0239,
-     0.8158
+     0.0124,
+     0.0289,
+     0.8107
     ]
    }
   },
@@ -162004,21 +162004,21 @@
    ],
    "source_material": "male",
    "optional": false,
-   "tris_source": 704,
-   "tris": 704,
-   "description": "Skeletal muscle (the rhabdosphincter) round the membranous urethra, between the apex of the prostate and the bulb of the penis, in the deep perineal pouch; its fibres climb onto the front of the prostate. It is under voluntary control (pudendal nerve, S2 to S4): it keeps urine in when the bladder contracts unbidden, and it relaxes to let voiding begin. Damage to it, as in surgery on the prostate, causes incontinence. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. About 3 mm thick. In the atlas the apex of the prostate sits almost on the bulb, so the membranous urethra it surrounds is shorter here than the 1 to 2 cm of life.",
+   "tris_source": 2752,
+   "tris": 2752,
+   "description": "Skeletal muscle (the rhabdosphincter) round the membranous urethra, between the apex of the prostate and the bulb of the penis, in the deep perineal pouch; its fibres climb onto the front of the prostate. It is under voluntary control (pudendal nerve, S2 to S4): it keeps urine in when the bladder contracts unbidden, and it relaxes to let voiding begin. Damage to it, as in surgery on the prostate, causes incontinence. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. About 3 mm thick. The membranous urethra it surrounds is 15 mm long here (on MRI the median is 15 mm, Simonato et al. 2025; Gray's: 1 to 2 cm): the atlas's bulb, which lay almost against the apex of the prostate, is moved 8 mm down and back to make room for it.",
    "file": "male.glb",
    "sex": "m",
    "bbox": {
     "min": [
-     -0.005,
-     -0.0063,
-     0.8035
+     -0.0054,
+     -0.0053,
+     0.7973
     ],
     "max": [
-     0.005,
-     0.0083,
-     0.8158
+     0.0054,
+     0.016,
+     0.8193
     ]
    }
   },
@@ -162047,14 +162047,14 @@
    "sex": "m",
    "bbox": {
     "min": [
-     0.0026,
-     -0.0053,
-     0.8031
+     0.0028,
+     0.0015,
+     0.8026
     ],
     "max": [
-     0.0116,
-     0.0037,
-     0.8107
+     0.0118,
+     0.0105,
+     0.8102
     ]
    }
   },
@@ -162083,14 +162083,14 @@
    "sex": "m",
    "bbox": {
     "min": [
-     -0.0116,
-     -0.0053,
-     0.8031
+     -0.0118,
+     0.0015,
+     0.8026
     ],
     "max": [
-     -0.0026,
-     0.0037,
-     0.8107
+     -0.0028,
+     0.0105,
+     0.8102
     ]
    }
   },
@@ -162114,14 +162114,14 @@
    "optional": false,
    "tris_source": 440,
    "tris": 440,
-   "description": "The central tendon of the perineum: a wedge of fibrous tissue and muscle between the vaginal opening and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet. It supports the back wall of the vagina and the pelvic floor. It is stretched and often torn in childbirth: a tear into it is second degree, one into the external anal sphincter third degree (obstetric anal sphincter injury, OASI), and an episiotomy is a cut made to widen the outlet, in the UK and Europe usually mediolateral (cut at 60 degrees from the midline at crowning) so that it runs away from the sphincter, while in the United States the midline cut has been the more common. A short or torn perineal body goes with prolapse of the back wall of the vagina. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Its height is the mean measured by ultrasound in nulliparous women (22.5 mm, Asfour et al. 2020). Front to back it is drawn 22 mm at its base, from the front of the external anal sphincter to just behind the greater vestibular glands on this body (Asfour: 17.4 mm), narrowing upwards; its width is drawn.",
+   "description": "The central tendon of the perineum: a wedge of fibrous tissue and muscle between the vaginal opening and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet. It supports the back wall of the vagina and the pelvic floor. It is stretched and often torn in childbirth: a tear into it is second degree, one into the external anal sphincter third degree (obstetric anal sphincter injury, OASI), and an episiotomy is a cut made to widen the outlet, in the UK and Europe usually mediolateral (cut at 60 degrees from the midline at crowning) so that it runs away from the sphincter, while in the United States the midline cut has been the more common. A short or torn perineal body goes with prolapse of the back wall of the vagina. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Its height is the mean measured by ultrasound in nulliparous women (22.5 mm, Asfour et al. 2020). Front to back it is drawn 17 mm at its base, from the front of the external anal sphincter to just behind the greater vestibular glands on this body (Asfour: 17.4 mm), narrowing upwards; its width is drawn.",
    "file": "perineal_f.glb",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
      -0.008,
-     0.0128,
+     0.0172,
      0.7318
     ],
     "max": [
@@ -162157,14 +162157,14 @@
    "frame": "f",
    "bbox": {
     "min": [
-     0.0,
-     -0.0316,
-     0.7285
+     -0.0005,
+     -0.0413,
+     0.7275
     ],
     "max": [
-     0.0223,
-     0.021,
-     0.7503
+     0.0217,
+     0.0246,
+     0.75
     ]
    }
   },
@@ -162231,13 +162231,13 @@
    "frame": "f",
    "bbox": {
     "min": [
-     0.0042,
-     0.0069,
+     0.0041,
+     0.007,
      0.7367
     ],
     "max": [
      0.0456,
-     0.0306,
+     0.032,
      0.7418
     ]
    }
@@ -162268,13 +162268,13 @@
    "frame": "f",
    "bbox": {
     "min": [
-     0.002,
+     0.0019,
      -0.0054,
      0.7454
     ],
     "max": [
-     0.0357,
-     0.0301,
+     0.0358,
+     0.0315,
      0.7529
     ]
    }
@@ -162305,14 +162305,14 @@
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0246,
-     -0.0316,
-     0.7285
+     -0.0219,
+     -0.0413,
+     0.7275
     ],
     "max": [
-     -0.0,
-     0.021,
-     0.7503
+     0.0005,
+     0.0246,
+     0.75
     ]
    }
   },
@@ -162373,20 +162373,20 @@
    "optional": false,
    "tris_source": 208,
    "tris": 208,
-   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane. With its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Its fibres are cut in a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 42 mm long on this body.",
+   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane. With its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Its fibres are cut in a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 43 mm long on this body.",
    "file": "perineal_f.glb",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0451,
-     0.0064,
-     0.737
+     -0.0461,
+     0.0116,
+     0.7376
     ],
     "max": [
-     -0.0041,
-     0.0306,
-     0.7425
+     -0.0045,
+     0.0321,
+     0.7479
     ]
    }
   },
@@ -162416,14 +162416,14 @@
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0378,
-     -0.0027,
-     0.7454
+     -0.034,
+     -0.0057,
+     0.7452
     ],
     "max": [
-     -0.0022,
-     0.0304,
-     0.7541
+     -0.0019,
+     0.0314,
+     0.7548
     ]
    }
   },
@@ -162558,19 +162558,19 @@
    "optional": false,
    "tris_source": 320,
    "tris": 320,
-   "description": "The central tendon of the perineum: a knot of fibrous tissue and muscle in the midline between the bulb of the penis and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet; it anchors the muscles of the perineum. In the female it lies between the vagina and the anus and is larger; it is the part torn or cut (episiotomy) in childbirth. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Its size is drawn (15 mm high, 24 mm front to back, 14 mm wide), to fill the 22 mm this atlas leaves between the back of the bulb and the front of the external anal sphincter; no measurement in men was found.",
+   "description": "The central tendon of the perineum: a knot of fibrous tissue and muscle in the midline between the bulb of the penis and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet; it anchors the muscles of the perineum. In the female it lies between the vagina and the anus and is larger; it is the part torn or cut (episiotomy) in childbirth. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Its size is drawn (15 mm high, 19 mm front to back, 14 mm wide), to fill the 17 mm this atlas leaves between the back of the bulb and the front of the external anal sphincter; no measurement in men was found.",
    "file": "male.glb",
    "sex": "m",
    "bbox": {
     "min": [
      -0.0058,
-     0.0241,
-     0.7957
+     0.0284,
+     0.7922
     ],
     "max": [
      0.0058,
-     0.0442,
-     0.8107
+     0.0445,
+     0.8072
     ]
    }
   },
@@ -162594,18 +162594,18 @@
    "optional": false,
    "tris_source": 208,
    "tris": 208,
-   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane; with its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 29 mm long on this body.",
+   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane; with its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 30 mm long on this body.",
    "file": "male.glb",
    "sex": "m",
    "bbox": {
     "min": [
-     0.0041,
-     0.0238,
-     0.797
+     0.0038,
+     0.0239,
+     0.7949
     ],
     "max": [
-     0.0332,
-     0.0375,
+     0.0334,
+     0.0398,
      0.8012
     ]
    }
@@ -162630,18 +162630,18 @@
    "optional": false,
    "tris_source": 208,
    "tris": 208,
-   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane; with its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 29 mm long on this body.",
+   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane; with its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 30 mm long on this body.",
    "file": "male.glb",
    "sex": "m",
    "bbox": {
     "min": [
-     -0.0332,
-     0.0238,
-     0.797
+     -0.0334,
+     0.0239,
+     0.7949
     ],
     "max": [
-     -0.0041,
-     0.0375,
+     -0.0038,
+     0.0398,
      0.8012
     ]
    }

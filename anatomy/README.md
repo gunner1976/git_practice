@@ -1291,6 +1291,18 @@ pituitary, faint (below half opacity, so the view still frames the pelvis), whic
   meiosis to the ejaculate, a shorter span), the epididymis 12 days in 8 s, emission and ejaculation (seconds, drawn) in 15 s. The line is the centre
   lines of this body's ductus deferens, ejaculatory ducts and urethra; seminal vesicle fluid (about 60 %) and prostatic
   fluid join it; the readout gives the shares (sperm 5 %, the rest by difference) and the WHO lower reference limits.
+- **Male: 03 Erection and ejaculation (schematic)**: a diagram by colour only, not to time scale (30 s); the penis does
+  not change shape. In order: sympathetic tone at rest (noradrenaline, α1, T11–L2); the parasympathetic signal (S2–S4,
+  pelvic splanchnic and cavernous nerves, green dots on a drawn path beside the prostate: this atlas body has no such
+  nerves) releasing nitric oxide; NO → soluble guanylyl cyclase → cGMP → protein kinase G, the smooth muscle relaxes, the
+  deep arteries light and the corpora fill (red; the corpus spongiosum less); veno-occlusion, the venules pressed against
+  the tunica albuginea (the deep dorsal vein dims; the ischiocavernosus squeezes the crura); PDE5 and its inhibitors (they
+  need the nerve's NO; never with nitrates); emission (sympathetic, T11–L2: ductus, seminal vesicles, prostate, the
+  bladder neck shut); ejaculation (pudendal, S2–S4: the bulbospongiosus pulsing about 0.8 s apart, as in the sperm
+  state); detumescence (noradrenaline, PDE5). A plot gives three drawn shapes (NO and cGMP, blood held, venous outflow),
+  and the readout the chain in words. Mechanism: OpenStax A&P 2e, 27.1 (quoted in `reproduction.ts`); segments: Fowler,
+  Griffiths and de Groat 2008 (as `urinary.ts`); it agrees with the corpus cavernosum's description and the receptors
+  scene's cGMP chain, which the "cGMP relaxes the smooth muscle" phase opens under the microscope. Ten glows (shader slots).
 - **Under the microscope.** Some phases carry a button under their caption ("Under the microscope: Ovary – follicle and
   egg" and so on): it takes the first step down the zoom ladder from the structure the phase is about (`deeper` on a
   `MotionPhase`, a reference; the scene comes from `entryFor` in `zoom.ts`, or a scene named as `µ:key`), with the ladder's
@@ -2620,11 +2632,23 @@ The male pelvis (`pipeline/male/build.py`):
   pampiniform plexus (8 veins 1.6 mm across round the testicular artery, up to the superficial ring, where the atlas's
   testicular vein now begins), the cremaster (loops on the cord), the bulbospongiosus (over the back 28 mm of the corpus
   spongiosum), the ischiocavernosus (over each crus), the external urethral sphincter and the bulbourethral glands
-  (pea-sized), the perineal body (drawn 15 mm high, filling the 22 mm the atlas leaves between the bulb and the external
-  anal sphincter: no measurement in men was found) and the superficial transverse perineal muscles (from each ischial
-  tuberosity to it). In the atlas the apex of the prostate sits 4 mm from the bulb, so its membranous urethra is shorter than
-  the 1 to 2 cm of life; the sphincter is drawn over 13 mm from up the apex of the prostate, and its card says so. Its
-  middle is 27 mm down the urethra from the bladder neck, where the urine motion now puts its patch.
+  (pea-sized), the perineal body (drawn 15 mm high, filling the 17 mm the atlas leaves between the bulb, as moved, and the
+  external anal sphincter: no measurement in men was found) and the superficial transverse perineal muscles (from each
+  ischial tuberosity to it).
+- **The membranous urethra** (`lower_bulb`): in the atlas the urethra leaves the apex of the prostate 5 mm above the bulb
+  of the penis and runs forwards over it, its middle line 0 to 5.4 mm off the bulb's surface (its wall touching it), for
+  15.8 mm before it enters it: there was no room for the sphincter round it (the earlier log's "4.4 mm" was this gap at
+  the apex). The bulb is now moved 8.4 mm down and back (6.9 mm down, 4.7 mm back; the direction drawn,
+  `BULB_SHIFT_ANGLE_DRAWN`), fading out forwards along the corpus spongiosum between z 12 and 45 mm (`BULB_FADE_DRAWN`, the
+  part between the crura; the root of the penis under the symphysis stays), by as much as makes the membranous urethra,
+  measured from where its middle line leaves the prostate to where it enters the corpus spongiosum, 15.0 mm: the median on
+  MRI of 95 men, 15 mm (IQR 13 to 16; Simonato et al. 2025, Cancers 17:3004, CC BY; Gray's: 1 to 2 cm). The spongy urethra
+  moves with the bulb, and the membranous part is stretched between the two (the atlas's urethra keeps its place in the
+  urinary file; only its points move, by `set-positions.mjs`). It now runs down and forwards (44° from straight down), up
+  to 11.9 mm off the bulb (5.3 mm at its middle), and the sphincter, 3 mm thick, is drawn round it from 6 mm up the apex
+  (`EUS_UP_DRAWN`) to the bulb, 20 mm in all; its middle is 25 mm down the urethra from the bladder neck, where the urine
+  motion puts its patch (`EXT_SPHINCTER_M`). The bulb is still 14 mm from the hip bones and 17 mm in front of the anal
+  sphincter, and the skin of the penis, smoothed against the corpora, follows it (up to 3 mm).
 - **The skin over them** (`shape_skin`): after the testes are enlarged, the scrotal skin is pushed out wherever its inner
   face lies closer to a testis than the layers between need (the tunica vaginalis 1.2 mm, the spermatic fasciae and
   cremaster 1 mm, the dartos 0.6 mm; drawn), checked on a grid over each of its coarse faces, not only at its corners (up
@@ -2654,10 +2678,33 @@ The male pelvis (`pipeline/male/build.py`):
   sends 12 rays over its hemisphere against the skin around it; the share that meets no skin within 4 cm (drawn: the
   cleft is 1.5 to 2 cm wide) is its occlusion, fading out over 2 cm outside those regions so no edge shows on the thigh, which the shader already applies to the environment's light (diffuse and specular) and now also to the light
   that casts no shadow (the rim light). About 2,500 points on the male and 5,000 on the female, 0.2 to 0.35 s once
-  (desktop, software rendering). Not fully cured: from below, two pale strips remain in the cleft behind the scrotum. They
-  are facets of the skin up to 3 cm across (MakeHuman's thigh and the atlas's genital patch) that run from the open groin
-  into the cleft and are seen at a grazing angle; the occlusion, held at their corners, cannot darken their middles. A finer
-  skin there would.
+  (desktop, software rendering). The two pale strips that remained in the cleft behind the scrotum were not facets of the
+  outer face (as this paragraph said before): a ray cast through those pixels hits first the urogenital region's
+  inner-wall primitive (the source's "Skin-in" material, drawn pale and untextured), in front of the outer face by
+  3 mm, its points classed as outer by `classifySkinWalls`. The source's marking of the inner wall is wrong in chunks, and
+  there a stretch of the outer face and of the rim was drawn in the inner wall's colour. `outerOnInnerWall` (loader.ts)
+  now moves every triangle of an inner-wall primitive that has a point on the outer face into a mesh of its own, drawn with
+  the patch's skin material, each point taking the photograph's coordinate of the nearest point of the patch's outer face
+  (so it is lit, pigmented and occluded as skin; each new mesh keeps only the points it uses). With only the triangles whose three points are outer, the long blades went but
+  short stubs stayed; with any point outer, they go.
+- **Matt skin over the whole region** (panel round 4, M4-A): the two white bands from the back of the vulva past the anus
+  into the natal cleft and the folds of the groin were the environment's reflection at grazing angles off the cleft's
+  walls. They stayed with the key and rim lights, shadows, clearcoat, sheen and the screen-space occlusion turned off in
+  turn, and went when the skin's specular reflection was turned off. The clearcoat and sheen cuts were scaled by the
+  genital pigment, which over the labia is faint and over the perineum and anus none. The skin's attribute `skinPig` now
+  has a fourth channel: the region of the external genitalia, the perineum and the anus of either body (the boxes of those
+  patches of skin, fading out over 2.5 cm, `SKIN_REGION_FADE_DRAWN`), over which the skin is drawn matt: the sheen and
+  clearcoat cut as on the scrotum, and the specular reflection's grazing term (F90) cut by 0.85 and its colour by 0.5
+  (`grazeCut`, `specCut`; drawn): matt, keratinised skin with no specular bands (Gray's). The bands are fainter, most
+  round the anus; pale streaks remain along the folds of the groin at that angle (not cured). The labia's pigment is now laid by an ellipsoid round the two labia
+  majora, fading out smoothly over whatever patch it falls on, instead of over the labium majus patch alone.
+- **Not cured: the stair-steps along the sides of the labia majora and over the mons** (M4-A). They are in the shape of
+  the in-house patches (`pipeline/skin/perineum.py`): they stay in renders with every light, shadow, reflection, the
+  photograph and every screen-space pass turned off in turn, the borders between the patches share their points and
+  normals (the normals at shared border points differ by 0° at the median), and 12 % of the pairs of neighbouring outer
+  triangles of each labium majus meet at more than 20° (1 % at more than 90°, folded over), in rows where the steps show.
+  A trial smoothing of those patches (Taubin, borders held, moves up to 1.5 to 6 mm) did not lower that share, so the creases
+  are in how the patches were divided and lifted, and need the skin pipeline rebuilt; the trial was not shipped.
 
 The female perineum (`pipeline/skin/perineal_muscles.py`): BodyParts3D, whose part lists were checked, has no perineal
 muscles of either sex (only the external anal sphincter), and the atlas none for the female, so they are modelled on the
@@ -2682,9 +2729,22 @@ perineal body, the bulbospongiosus, the greater vestibular gland and the externa
   (the mean on ultrasound of nulliparous women, Asfour et al. 2020, Int Urogynecol J 31:1197). Its back face is set
   0.5 mm into the front of the external anal sphincter (the atlas's, carried to the female body by the same warp as the
   app's; measured: 0.4 mm of overlap at most), whose anterior fibres insert into it; the bulbospongiosus runs on into its
-  sides, and the superficial and deep transverse perinei end in it. Front to back it is 21.6 mm at its base, the room
-  this body leaves between the sphincter and the greater vestibular glands, against Asfour's mean of 17.4 mm (± 2.7 mm, a 95% confidence interval): 4.2 mm longer than
-  that mean, because this body's fourchette lies 42 mm in front of the anus.
+  sides, and the superficial and deep transverse perinei end in it. Front to back it is 17.2 mm at its base, the room
+  this body leaves between the sphincter and the greater vestibular glands, against Asfour's mean of 17.4 mm (± 2.7 mm, a
+  95% confidence interval). (It was 21.6 mm while the bulbs were short and the glands sat 5 mm farther forward.)
+- **The bulbs of the vestibule** (`female_parts.py`, `bulb_course`) are 52.0 mm long along their middle line (measured on
+  the export, as the crus is) and 10.3 mm wide at the widest (out of the body; 7.0 mm side to side, drawn), the pooled
+  means of Longhurst et al. 2023 (52.00 and 10.33 mm; abstract opened). Each runs from the bend of the body of the
+  clitoris above the glans (where the two bulbs join it, the pars intermedia), back beside the urethra and the vaginal
+  opening, where it is widest, to its back end 10.4 mm behind the middle of the vaginal opening, where the greater
+  vestibular gland touches it. Before, each was laid straight from 8 mm behind the glans, 37 mm front to back
+  (41.7 mm along its middle line) and 12.4 mm across: on this body the glans lies only 43 mm in front of the back of the
+  vaginal opening, so a bulb of the published length has to climb at its front, as in life. The glands moved back 5 mm
+  with them. Measured on the export: each bulb lies at least 2.7 mm under the skin and mucosa of the vulva and 4.0 mm
+  from the vagina; its front end meets the body of the clitoris (1 point of 302 inside it) and passes 1.8 mm from the crus.
+  The bulbospongiosus, rebuilt over them, is 66 mm long (54 before). The shipped bulbs and glands were replaced in
+  `female.opt.glb` with `set-positions.mjs` (same triangles), from the same function the pipeline uses, the landmarks
+  (glans, the urethral and vaginal openings) recovered from the shipped meshes to 0.003 mm.
 - The view "Female perineum and its muscles" now shows the levator ani (the atlas's pubococcygeus, pubo-analis and
   iliococcygeus) and the coccygeus with the perineal muscles, so the pelvic floor is seen from below with them.
 - New organ views: "Male pelvis and perineum", "Scrotum and spermatic cord", "Bile ducts and ampulla", "Caecum and

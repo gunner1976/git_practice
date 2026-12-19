@@ -6,6 +6,7 @@ atlas leaves out, modelled to published sizes.
         node scripts/remove-organs.mjs reproductive $(cat <work>/male_remove_reproductive.txt)
         node scripts/remove-organs.mjs cardiovascular $(cat <work>/male_remove_cardiovascular.txt)
         node scripts/set-positions.mjs integumentary <work>/skin.json
+        node scripts/set-positions.mjs urinary <work>/urinary.json
         node scripts/optimize.mjs male
 
 The atlas's testes (BodyParts3D's) hold about 7 mL each, a boy's. Each is enlarged about its upper pole (it hangs from
@@ -58,7 +59,17 @@ EUS_THICK_DRAWN = 0.003          # the external urethral sphincter round the mem
 BU_GLAND_R = 0.0045              # bulbourethral glands, pea-sized (about 1 cm; Gray's)
 OUTSIDE_DRAWN = 0.0004
 CRUS_APART_DRAWN = 0.009         # the crus: where the middle of each corpus cavernosum is this far off the midline (they have parted)
-EUS_SPAN_DRAWN = (0.008, 0.006)  # the external urethral sphincter: this far up the apex of the prostate, and this far beyond it
+EUS_UP_DRAWN = 0.006             # the external urethral sphincter: from this far up the apex of the prostate (its fibres climb onto it) down to the bulb
+# The membranous urethra, from the apex of the prostate to where it enters the bulb of the penis, on MRI: median 15 mm
+# (IQR 13 to 16) in 95 men before prostatectomy (Simonato et al. 2025, Cancers 17:3004, doi 10.3390/cancers17183004,
+# CC BY; abstract opened on Europe PMC); Gray's gives 1 to 2 cm. In the atlas its urethra leaves the apex 5 mm above the
+# bulb and runs forwards over it, its wall 0 to 3 mm off the bulb's surface, for 15.8 mm before it enters it: no room for
+# the sphincter round it. The bulb is moved down and back (fading out forwards along the corpus spongiosum) by as much as
+# makes that run, measured the same way, MUL_PUBLISHED long; the urethra's spongy part goes with it, and its membranous
+# part is stretched between the apex and the bulb.
+MUL_PUBLISHED = 0.015
+BULB_SHIFT_ANGLE_DRAWN = 0.6     # the bulb moved down and this many radians backwards from straight down (the membranous urethra runs down and forwards)
+BULB_FADE_DRAWN = (0.012, 0.045) # ... in full behind this z (the bulb, between the crura), not at all in front of this (the root of the penis, under the symphysis)
 PB_M_HEIGHT_DRAWN, PB_M_WIDTH_DRAWN = 0.015, 0.014   # the male perineal body: no measurement found; drawn smaller than the female's (Asfour 2020: 22.5 mm high); front to back it fills the gap between the bulb and the sphincter
 PB_M_OVERLAP_DRAWN = 0.001       # ... reaching this far onto the bulb and the sphincter it joins
 STP_WIDTH_DRAWN, STP_THICK_DRAWN = 0.007, 0.0018   # the superficial transverse perineal muscle: a narrow, thin strap (Moore), drawn
@@ -301,6 +312,47 @@ def shape_skin(skin_out, A, moved, penis, report=print):
     return need.max()
 
 
+def lower_bulb(A, report=print):
+    """Move the bulb of the penis down and back so that the membranous urethra is MUL_PUBLISHED long (see there). Changes
+    A['corpus-spongiosum-of-penis'] and A['urethra'] in place; -> (the shift, metres; the urethra's centre line, finely
+    sampled, as moved; the indices on it of the exit from the prostate and the entry to the bulb)"""
+    def solid(k, v=None):
+        m = trimesh.Trimesh(*weld(A[k][0] if v is None else v, A[k][1]), process=False); return m
+    uv, uf, up = A['urethra']; spv, spf, spp = A['corpus-spongiosum-of-penis']; glans = A['glans-penis'][0].mean(0)
+    ucl = centreline(uv, uf, uv[uv[:, 1].argmax()], uv[np.argmin(np.linalg.norm(uv - glans, axis=1))], 0.0025)
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(ucl, axis=0), axis=1))])
+    sf = np.arange(0, s[-1], 0.0002); fine = np.array([np.interp(sf, s, ucl[:, k]) for k in range(3)]).T
+    inp = solid('prostate').contains(fine)
+    ia = int(np.nonzero(inp)[0].max())                                           # where it leaves the prostate (the apex)
+    entry = lambda line, sp: ia + int(np.argmax(solid('corpus-spongiosum-of-penis', sp).contains(line[ia:])))
+    ie = entry(fine, spv); sa, se = sf[ia], sf[ie]
+    fade = lambda p: (lambda t: t * t * (3 - 2 * t))(np.clip((BULB_FADE_DRAWN[1] - p[:, 2]) / (BULB_FADE_DRAWN[1] - BULB_FADE_DRAWN[0]), 0, 1))
+    direction = np.array([0.0, -np.cos(BULB_SHIFT_ANGLE_DRAWN), -np.sin(BULB_SHIFT_ANGLE_DRAWN)])
+    w_entry = fade(fine[ie:ie + 1])[0]
+    def along(p, sp_):                                                             # the urethra's share of the move: none in the prostate, stretched across the membranous part
+        return np.where(sp_ <= sa, 0.0, np.where(sp_ >= se, fade(p), np.clip((sp_ - sa) / (se - sa), 0, 1) * w_entry))
+    su = sf[cKDTree(fine).query(uv)[1]]
+    def moved_by(mag):
+        T = direction * mag
+        sp2 = spv + T * fade(spv)[:, None]; line = fine + T * along(fine, sf)[:, None]
+        k = entry(line, sp2)
+        return sp2, line, k, np.linalg.norm(np.diff(line[ia:k + 1], axis=0), axis=1).sum()
+    before = moved_by(0.0)[3]; clear0 = trimesh.proximity.closest_point(solid('corpus-spongiosum-of-penis'), fine[ia:ie])[1]
+    lo, hi = 0.0, 0.02
+    for _ in range(24):                                                            # (bisection: the run lengthens as the bulb moves)
+        mid = (lo + hi) / 2
+        if moved_by(mid)[3] < MUL_PUBLISHED: lo = mid
+        else: hi = mid
+    mag = (lo + hi) / 2; sp2, line, k, L = moved_by(mag)
+    A['corpus-spongiosum-of-penis'] = (sp2, spf, spp)
+    A['urethra'] = (uv + direction * mag * along(uv, su)[:, None], uf, up)
+    clear = trimesh.proximity.closest_point(solid('corpus-spongiosum-of-penis'), line[ia:k])[1]
+    report(f'membranous urethra: {before * 1000:.1f} mm from the apex of the prostate to the bulb in the atlas, its middle line {clear0.min() * 1000:.1f} to {clear0.max() * 1000:.1f} mm off the bulb; '
+           f'the bulb moved {mag * 1000:.1f} mm ({mag * np.cos(BULB_SHIFT_ANGLE_DRAWN) * 1000:.1f} down, {mag * np.sin(BULB_SHIFT_ANGLE_DRAWN) * 1000:.1f} back): now {L * 1000:.1f} mm (published median {MUL_PUBLISHED * 1000:.0f}), '
+           f'{np.degrees(np.arctan2(line[k, 2] - line[ia, 2], line[ia, 1] - line[k, 1])):.0f} degrees forwards of straight down, its middle line up to {clear.max() * 1000:.1f} mm off the bulb (the middle {clear[len(clear) // 2] * 1000:.1f})')
+    return mag, line, ia, k
+
+
 def main(work, report=print):
     data = json.load(open(os.path.join(HERE, '..', 'data', 'atlas_male.json')))   # (skin-neighbours: the points of the skin's patches round the urogenital region)
     A = {k: (np.array(o['v'], float).reshape(-1, 3), np.array(o['t']).reshape(-1, 3), o.get('prims')) for k, o in data.items()}
@@ -308,6 +360,7 @@ def main(work, report=print):
     new, moved, skin_out = {}, {}, {}
     PERI, ABD = old['external-anal-sphincter-l']['parents'], old['internal-abdominal-oblique-muscle-l']['parents']   # (filed as the atlas files its perineal and abdominal muscles)
     T = {}
+    bulb_shift, uline, i_apex_line, i_bulb_line = lower_bulb(A, report)
 
     # ---------------- the testes: to adult size about the upper pole; the left lower
     for s in 'lr':
@@ -490,27 +543,20 @@ def main(work, report=print):
         report(f'ischiocavernosus {s}: {run_length(path) * 1000:.0f} mm along the crus, {tb.query(path)[0].mean() * 1000:.0f} mm from the bone (mean)')
 
     # ---------------- the external urethral sphincter and the bulbourethral glands, at the membranous urethra
-    uv, uf, _ = A['urethra']; pv = A['prostate'][0]
-    ucl = centreline(uv, uf, uv[uv[:, 1].argmax()], uv[np.argmin(np.linalg.norm(uv - glans, axis=1))], 0.0025)
-    lo_p, hi_p = pv.min(0) - 0.001, pv.max(0) + 0.001
-    inside_p = np.all((ucl >= lo_p) & (ucl <= hi_p), axis=1) & (cKDTree(pv).query(ucl)[0] < 0.012)   # (in the prostate's box and near its middle)
-    run_end = 0
-    while run_end < len(ucl) and inside_p[run_end]: run_end += 1          # the first stretch from the bladder, in the prostate
-    i_apex = max(run_end - 1, 0)
-    dsp = cKDTree(spv).query(ucl)[0]
-    # the atlas's prostate sits right on the bulb, so its membranous urethra is short; the sphincter is drawn from up the
-    # apex of the prostate (the rhabdosphincter climbs onto it) to a little past it: EUS_SPAN_DRAWN
-    su = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(ucl, axis=0), axis=1))]); sa = su[i_apex]
-    seg = ucl[(su >= sa - EUS_SPAN_DRAWN[0]) & (su <= sa + EUS_SPAN_DRAWN[1])]
-    i_bulb = i_apex + int(np.argmax(cKDTree(spv).query(ucl[i_apex:])[0] < 0.005))
+    uv, uf, _ = A['urethra']
+    # the sphincter round the membranous urethra (as lower_bulb left it), from a little up the apex of the prostate to the bulb
+    su = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(uline, axis=0), axis=1))]); sa = su[i_apex_line]
+    seg = uline[(su >= sa - EUS_UP_DRAWN) & (su <= su[i_bulb_line])][::5]
+    ucl = uline
     ru = local_radius(uv, seg, pct=90)
     eus = sleeve(spline(seg, per=2), np.interp(np.linspace(0, 1, (len(seg) - 1) * 2 + 1), np.linspace(0, 1, len(seg)), ru) + OUTSIDE_DRAWN,
                  np.interp(np.linspace(0, 1, (len(seg) - 1) * 2 + 1), np.linspace(0, 1, len(seg)), ru) + OUTSIDE_DRAWN + EUS_THICK_DRAWN)
-    report(f'membranous urethra: the atlas\'s urethra leaves the prostate {cKDTree(spv).query(ucl[i_apex])[0] * 1000:.1f} mm from the corpus spongiosum (published: 1 to 2 cm of membranous urethra); the sphincter drawn over {run_length(seg) * 1000:.0f} mm')
+    mul = su[i_bulb_line] - sa
+    report(f'external urethral sphincter: drawn over {run_length(seg) * 1000:.0f} mm, round the {mul * 1000:.1f} mm membranous urethra and {EUS_UP_DRAWN * 1000:.0f} mm up the apex')
     cen = eus[0].mean(0); k_ = np.argmin(np.linalg.norm(ucl - cen, axis=1))
     report(f'external urethral sphincter: its middle is {su[k_] * 1000:.1f} mm down the urethra from its top (the bladder neck); urinary.ts EXT_SPHINCTER_M')
     new['external-urethral-sphincter'] = ('External urethral sphincter', PERI, 'muscle', eus,
-                                          'Skeletal muscle (the rhabdosphincter) round the membranous urethra, between the apex of the prostate and the bulb of the penis, in the deep perineal pouch; its fibres climb onto the front of the prostate. It is under voluntary control (pudendal nerve, S2 to S4): it keeps urine in when the bladder contracts unbidden, and it relaxes to let voiding begin. Damage to it, as in surgery on the prostate, causes incontinence.' + MODELLED + f' About {EUS_THICK_DRAWN * 1000:.0f} mm thick. In the atlas the apex of the prostate sits almost on the bulb, so the membranous urethra it surrounds is shorter here than the 1 to 2 cm of life.', {})
+                                          'Skeletal muscle (the rhabdosphincter) round the membranous urethra, between the apex of the prostate and the bulb of the penis, in the deep perineal pouch; its fibres climb onto the front of the prostate. It is under voluntary control (pudendal nerve, S2 to S4): it keeps urine in when the bladder contracts unbidden, and it relaxes to let voiding begin. Damage to it, as in surgery on the prostate, causes incontinence.' + MODELLED + f' About {EUS_THICK_DRAWN * 1000:.0f} mm thick. The membranous urethra it surrounds is {mul * 1000:.0f} mm long here (on MRI the median is 15 mm, Simonato et al. 2025; Gray\'s: 1 to 2 cm): the atlas\'s bulb, which lay almost against the apex of the prostate, is moved {bulb_shift * 1000:.0f} mm down and back to make room for it.', {})
     mid = seg[len(seg) // 2]; tng = unit(seg[-1] - seg[0]); lat = np.array([1.0, 0, 0]); lat = unit(lat - tng * (lat @ tng)); back_ = unit(np.cross(tng, lat))
     if back_[2] > 0: back_ = -back_
     for s, sign in (('l', 1), ('r', -1)):
@@ -566,6 +612,12 @@ def main(work, report=print):
     w.save(os.path.join(work, 'male.glb'))
     json.dump({'organs': organs, 'moved': changed}, open(os.path.join(work, 'male_organs.json'), 'w'))
     json.dump({z: {'v': np.round(sk['v'], 6).reshape(-1).tolist(), 'n': np.round(sk['n'], 4).reshape(-1).tolist()} for z, sk in skin_out.items()}, open(os.path.join(work, 'skin.json'), 'w'))
+    # the atlas's urethra keeps its place in the urinary file; only its points move (set-positions.mjs), its normals taken
+    # over the welded surface (the atlas's vertices are split along its seams)
+    uv, uf, _ = A['urethra']; wu, wi = np.unique(np.round(uv, 7), axis=0, return_inverse=True); wi = wi.reshape(-1)
+    un = vertex_normals(wu, wi[uf])[wi]
+    json.dump({'urethra': {'v': np.round(uv, 6).reshape(-1).tolist(), 'n': np.round(un, 4).reshape(-1).tolist()}}, open(os.path.join(work, 'urinary.json'), 'w'))
+    json.dump({'urethra': {'bbox': bbox(uv)}}, open(os.path.join(work, 'male_positions.json'), 'w'))
     report(f'male: {len(organs)} new structures, {len(changed)} atlas meshes changed, {os.path.getsize(os.path.join(work, "male.glb")) / 1e6:.1f} MB')
 
     # pictures

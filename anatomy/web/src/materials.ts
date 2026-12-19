@@ -70,8 +70,12 @@ export const skinUniforms = {
  *  deep; the raphe a groove `rapheHalfM` wide either side of the midline and `rapheDepthM` deep; rougher by `matte` and with
  *  `sheenCut` less of the skin's sheen (its bright rim at grazing angles, which on this coarse, strongly curved surface read as a white edge),
  *  and `coatCut` less of its thin oily coat (the clearcoat's reflection at grazing angles gave the pale rim along the lower edge of the
- *  scrotum: matt skin, as `matte` already makes it, has no film to reflect). The tint was 0.74, 0.60, 0.56, which barely showed (panel round 3) */
-export const SKIN_GENITAL_DRAWN = { tint: [0.6, 0.46, 0.42] as [number, number, number], coatCut: 0.85, rugaePerM: 380, rugaeAcross: 70, rugaeDepthM: 0.0005, rugaeDarken: 0.18, rapheHalfM: 0.0012, rapheDepthM: 0.0003, rapheDarken: 0.2, matte: 0.15, sheenCut: 0.75 };
+ *  scrotum: matt skin, as `matte` already makes it, has no film to reflect). The tint was 0.74, 0.60, 0.56, which barely showed (panel round 3).
+ *  Over the whole region of the external genitalia, the perineum and the anus of either body (the fourth channel of
+ *  `skinPig`), the sheen and coat are cut as on the pigmented skin, and its grazing reflection (`grazeCut`, of the
+ *  Fresnel term's F90) and its specular colour (`specCut`) too: matt, keratinised skin with no specular bands (Gray's), where
+ *  the environment's reflection off the cleft walls at grazing angles read as white strips (panel round 4, M4-A, M4-B) */
+export const SKIN_GENITAL_DRAWN = { tint: [0.6, 0.46, 0.42] as [number, number, number], coatCut: 0.85, rugaePerM: 380, rugaeAcross: 70, rugaeDepthM: 0.0005, rugaeDarken: 0.18, rapheHalfM: 0.0012, rapheDepthM: 0.0003, rapheDarken: 0.2, matte: 0.15, sheenCut: 0.75, grazeCut: 0.85, specCut: 0.5 };
 /** the relief map's tile, metres a side, and the slope at the ends of its range (pipeline/skin/detail_map.py, TILE_MM, SLOPE_MAX) */
 export const SKIN_DETAIL_TILE_M = 0.02, SKIN_DETAIL_SLOPE_MAX = 1.5;
 /** the relief is at full strength while a pixel covers less than this much skin (m), and gone above the second: the
@@ -336,7 +340,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nattribute vec2 organ;\nvarying vec3 vWorldPos;\nvarying vec2 vOrgan;\nuniform float uSink;\n${SECTION_VS_PARS}\n#ifdef SKIN\nuniform vec3 uRestOrigin; uniform vec4 uRestQ; varying vec3 vRest; varying vec3 vRestN; attribute vec3 skinPig; varying vec3 vPig;\n#endif\n#ifdef SCLERA\nvarying vec3 vScl;\n#endif`)
+      .replace('#include <common>', `#include <common>\nattribute vec2 organ;\nvarying vec3 vWorldPos;\nvarying vec2 vOrgan;\nuniform float uSink;\n${SECTION_VS_PARS}\n#ifdef SKIN\nuniform vec3 uRestOrigin; uniform vec4 uRestQ; varying vec3 vRest; varying vec3 vRestN; attribute vec4 skinPig; varying vec4 vPig;\n#endif\n#ifdef SCLERA\nvarying vec3 vScl;\n#endif`)
       // In a crease the pose folds tissue over itself and muscle would show through the skin. With the skin shown,
       // what lies under it is drawn a centimetre farther along the line of sight, so the skin stays on top.
       .replace('#include <project_vertex>', `#include <project_vertex>\nif (uSink > 0.0) gl_Position = projectionMatrix * vec4(mvPosition.xyz + normalize(mvPosition.xyz) * uSink, 1.0);`)
@@ -357,7 +361,7 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
         float gFibH = 0.5; float gFibAmp = 0.0; float gSkinOil = 0.5;
         vec3 gSkinSmoothN = vec3(0.0, 0.0, 1.0); float gSkinThin = 0.0;
         #ifdef SKIN
-        uniform float uSkinDetail; uniform float uSkinSoft; uniform sampler2D tSkinDetail; varying vec3 vRest; varying vec3 vRestN; varying vec3 vPig;
+        uniform float uSkinDetail; uniform float uSkinSoft; uniform sampler2D tSkinDetail; varying vec3 vRest; varying vec3 vRestN; varying vec4 vPig;
         vec3 gSkinGrad = vec3(0.0); float gSkinDet = 0.0; float gSkinCav = 0.0; vec3 gSkinTraits = vec3(0.0, 0.0, 0.5);
         /* one projection of the relief map: slope along the tile's two axes (rise over run) and height (-1..1) */
         vec3 skinTap(vec2 uv, vec2 gx, vec2 gy) { vec3 t = textureGrad(tSkinDetail, uv, gx, gy).rgb; return vec3((t.rg * 2.0 - 1.0) * ${SKIN_DETAIL_SLOPE_MAX.toFixed(2)}, t.b * 2.0 - 1.0); }
@@ -472,16 +476,22 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
         if (uFibrous > 0.0) roughnessFactor = clamp(roughnessFactor * mix(1.18, 0.86, gFibH), 0.05, 1.0);
         #ifdef SKIN
         /* oily (forehead, nose, chin) to dry (limbs), patchy, and rougher in the furrows */
-        roughnessFactor = clamp(mix(${SKIN_ROUGHNESS_DRY_DRAWN.toFixed(2)}, ${SKIN_ROUGHNESS_OILY_DRAWN.toFixed(2)}, gSkinTraits.r) + (0.5 - gSkinOil) * 0.10 - 0.15 * min(gSkinCav, 0.0) + ${SKIN_GENITAL_DRAWN.matte.toFixed(2)} * vPig.x, 0.3, 0.9);
+        roughnessFactor = clamp(mix(${SKIN_ROUGHNESS_DRY_DRAWN.toFixed(2)}, ${SKIN_ROUGHNESS_OILY_DRAWN.toFixed(2)}, gSkinTraits.r) + (0.5 - gSkinOil) * 0.10 - 0.15 * min(gSkinCav, 0.0) + ${SKIN_GENITAL_DRAWN.matte.toFixed(2)} * max(vPig.x, 1.0 - vPig.w), 0.3, 0.9);
         #else
         if (uSkin > 0.5) roughnessFactor = clamp(roughnessFactor + (0.5 - gSkinOil) * 0.20 + (0.5 - gFibH) * 0.18, 0.32, 0.9);
         #endif`)
       .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
         #if defined( SKIN ) && defined( USE_CLEARCOAT )
-        material.clearcoat *= (0.2 + 1.0 * gSkinTraits.r) * (1.0 - ${SKIN_GENITAL_DRAWN.coatCut.toFixed(2)} * vPig.x);   /* the thin film of sebum: where the skin is oily; little on the matt genital skin */
+        material.clearcoat *= (0.2 + 1.0 * gSkinTraits.r) * (1.0 - ${SKIN_GENITAL_DRAWN.coatCut.toFixed(2)} * max(vPig.x, 1.0 - vPig.w));   /* the thin film of sebum: where the skin is oily; little on the matt genital and perineal skin */
         #endif
         #if defined( SKIN ) && defined( USE_SHEEN )
-        material.sheenColor *= 1.0 - ${SKIN_GENITAL_DRAWN.sheenCut.toFixed(2)} * vPig.x;   /* the wrinkled genital skin is matt: little of the velvet rim at its edges */
+        material.sheenColor *= 1.0 - ${SKIN_GENITAL_DRAWN.sheenCut.toFixed(2)} * max(vPig.x, 1.0 - vPig.w);   /* the wrinkled genital skin is matt: little of the velvet rim at its edges */
+        #endif
+        #ifdef SKIN
+        /* the matt skin of the genital, perineal and anal region (1 - vPig.w): less of the environment's reflection at grazing angles, which on the walls of its clefts read as white strips */
+        material.specularF90 *= 1.0 - ${SKIN_GENITAL_DRAWN.grazeCut.toFixed(2)} * (1.0 - vPig.w);
+        material.specularColor *= 1.0 - ${SKIN_GENITAL_DRAWN.specCut.toFixed(2)} * (1.0 - vPig.w);
+        material.specularColorBlended *= 1.0 - ${SKIN_GENITAL_DRAWN.specCut.toFixed(2)} * (1.0 - vPig.w);
         #endif`)
       // fibres as relief: bump from the screen-space derivatives of the fibre height
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>

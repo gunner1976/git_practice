@@ -100,6 +100,23 @@ const EMISSION_S_DRAWN = 5, EJACULATION_S_DRAWN = 5;
  *  life, on the stage's time scale. Each pulse's share of the interval is drawn */
 const EJ_CONTRACTION_S = 0.8, EJ_PULSE_SHARE_DRAWN = 0.45;
 
+// ---------------------------------------------------------------- erection and ejaculation (a schematic state on the male body)
+/** the mechanism, in words. quoted: "nitric oxide (NO) is released from nerve endings near blood vessels within the corpora
+ *  cavernosa and spongiosum. Release of NO activates a signaling pathway that results in relaxation of the smooth muscles
+ *  that surround the penile arteries, causing them to dilate"; "the increased pressure of the filled chambers compresses
+ *  the thin-walled penile venules, preventing venous drainage of the penis"; "an enzyme called phosphodiesterase (PDE)
+ *  degrades a key component of the NO signaling pathway called cGMP"; "PDE type 5 is the type of PDE found in the tissues
+ *  of the penis"; "men with health problems—especially those with cardiac disease taking nitrates—should avoid Viagra"
+ *  (OpenStax A&P 2e, 27.1). The spinal segments are those of the pelvic nerves in Fowler, Griffiths and de Groat 2008
+ *  (parasympathetic S2–S4, sympathetic T11–L2, somatic S2–S4 through the pudendal nerves; as urinary.ts), and the same as
+ *  the corpus cavernosum's description (description_overrides.json). The levels drawn are shapes, not measurements */
+const PARASYMP = 'S2–S4', SYMP = 'T11–L2', SOMATIC = 'S2–S4';
+/** how long the state plays, seconds, and its parts as shares of it. Drawn: no time is given; the order is the textbooks' */
+const ERECTION_SHOWN_DRAWN = 30;
+const ER_AT_DRAWN = { signal: 0.07, relax: 0.2, occlude: 0.36, pde5: 0.5, emission: 0.62, ejaculation: 0.72, detumescence: 0.84 };
+/** colours of the signals and of the blood held. Drawn */
+const ER_COL = { para: [0.35, 1, 0.55] as Vec3, symp: [1, 0.65, 0.2] as Vec3, soma: [0.55, 0.75, 1] as Vec3, held: [0.8, 0.08, 0.1] as Vec3, vein: [0.25, 0.35, 1] as Vec3 };
+
 // ---------------------------------------------------------------- colours (linear RGB for the dots and glows; CSS for the graphs)
 const COL = {
   gnrh: [0.35, 1, 0.8] as Vec3, fsh: [0.72, 0.5, 1] as Vec3, lh: [0.3, 0.62, 1] as Vec3, e2: [1, 0.45, 0.65] as Vec3, p4: [1, 0.82, 0.25] as Vec3,
@@ -594,6 +611,87 @@ function build(ctx: BodyCtx): BodyState[] | null {
         kind: 'schematic', seconds: life[4] * 86400, shown, loop: true, uneven: true, span: 'From spermatogonium to ejaculation',
         scale: `Each stage has its own pace: spermatogenesis, about ${TESTIS_D} days in the testis, is shown in ${shownSec(0)} s; the epididymis, ${EPIDIDYMIS_D} days, in ${shownSec(1)} s; emission and ejaculation, seconds in life (about ${EMISSION_S_DRAWN} s and ${EJACULATION_S_DRAWN} s are drawn: no source opened gives them), in ${shownSec(2)} s and ${shownSec(3)} s.`,
         note: `Schematic. The path is the atlas's: the centre lines of this body's ductus deferens, ejaculatory ducts and urethra; through the testis and epididymis it is drawn (the epididymis is a coiled duct about ${EPIDIDYMIS_M} m long, drawn here as a line down the organ). The days are cited; the glands' shares are OpenStax's (the prostate's by difference). Each dot stands for many millions of sperm or a share of a gland's fluid; the order in which the glands empty is not drawn. The bulbourethral glands are modelled (in-house, to published sizes) but not lit.`,
+        phases: ordered(phases), tracks,
+      } });
+    }
+
+    // ================================================ 03 erection, emission and ejaculation (schematic: colour only, nothing moves)
+    if (has('Corpus cavernosum of penis') && has('Corpus spongiosum of penis')) {
+      const A = ER_AT_DRAWN, pro = mid('Prostate'), cav = mid('Corpus cavernosum of penis'), spo = mid('Corpus spongiosum of penis');
+      const root = nearest(P('Corpus cavernosum of penis'), pro), bulb = nearest(P('Corpus spongiosum of penis'), pro);
+      const step = (a: number, b: number, rise = 0.03, fall = 0.03) => (t: number) => Math.min(1, Math.max(0, (t - a) / rise)) * (1 - Math.min(1, Math.max(0, (t - b) / fall)));
+      // the levels over the state: drawn shapes, in the textbook order
+      const no = colourOver((t) => [0, 0, 0, step(A.signal, A.detumescence, 0.05, 0.05)(t)]).map((c) => c[3]);
+      const cgmp = colourOver((t) => [0, 0, 0, Math.min(step(A.signal + 0.05, A.detumescence, 0.1, 0.08)(t), 1)]).map((c) => c[3]);
+      const filled = colourOver((t) => [0, 0, 0, step(A.relax, A.detumescence + 0.03, 0.14, 0.12)(t)]).map((c) => c[3]);
+      const outflow = filled.map((f, k) => { const t = k / (N - 1); return Math.max(0.12, 0.6 - 0.48 * step(A.occlude, A.detumescence + 0.03, 0.06, 0.08)(t)) + (t > A.detumescence ? 0.4 * step(A.detumescence + 0.03, 1.2, 0.04)(t) : 0); });
+      // the signals' paths, all drawn: the cavernous nerves (from the pelvic plexus beside the prostate to the roots of the
+      // corpora: S2–S4, pelvic splanchnic), the hypogastric (sympathetic, T11–L2) to the glands, the pudendal to the muscles
+      const side: Vec3 = [0.016, 0, 0];
+      const cavernous = (sg: 1 | -1) => drawn(add(pro, [sg * 0.02, 0.01, -0.012]), add(pro, [sg * 0.014, -0.014, 0.004]), add(root, [sg * 0.004, 0, 0]), add(lerp(root, cav, 0.4), [sg * 0.006, 0, 0]));
+      const hypogastric = has('Seminal gland') ? drawn(add(mid('Seminal gland'), [0.02, 0.07, -0.02]), add(mid('Seminal gland'), [0.01, 0.02, 0]), mid('Seminal gland'), pro) : drawn(add(pro, [0.02, 0.08, -0.03]), pro);
+      const pudendal = drawn(add(bulb, [0.05, 0.03, -0.06]), add(bulb, [0.03, 0, -0.02]), add(bulb, side));
+      const every = (a: number, b: number, gap: number) => { const o: number[] = []; for (let t = a; t < b; t += gap) o.push(t); return o; };
+      const lane = (pts: Vec3[], at: number[], travel = 0.05): StreamLane | null => pulseLane(pts, at, travel);
+      const lanes = (arr: (StreamLane | null)[]) => arr.filter((x): x is StreamLane => !!x);
+      const contraction = (k: number) => colourOver((t) => {
+        if (t < A.ejaculation || t > A.detumescence) return [1, 0.35, 0.25, 0];
+        const ph = ((t - A.ejaculation) * ERECTION_SHOWN_DRAWN / EJ_CONTRACTION_S) % 1;
+        return [1, 0.35, 0.25, (k ? 0.45 : 0.85) * (ph < EJ_PULSE_SHARE_DRAWN ? Math.sin(Math.PI * ph / EJ_PULSE_SHARE_DRAWN) : 0)];
+      });
+      const tracks: Track[] = [
+        { kind: 'stream', name: `Parasympathetic (${PARASYMP}, cavernous nerves): nitric oxide`, colors: [ER_COL.para], radius: 0.0018, minPx: 5, brightness: 1.4,
+          lanes: lanes([lane(cavernous(1), every(A.signal, A.detumescence - 0.04, 0.035)), lane(cavernous(-1), every(A.signal + 0.017, A.detumescence - 0.04, 0.035))]) },
+        { kind: 'stream', name: `Sympathetic (${SYMP}, hypogastric): emission, then detumescence`, colors: [ER_COL.symp], radius: 0.0018, minPx: 5, brightness: 1.4,
+          lanes: lanes([lane(hypogastric, [...every(0, A.signal, 0.03), ...every(A.emission - 0.03, A.ejaculation, 0.025), ...every(A.detumescence, 0.97, 0.03)])]) },
+        { kind: 'stream', name: `Somatic (pudendal, ${SOMATIC}): bulbospongiosus and ischiocavernosus`, colors: [ER_COL.soma], radius: 0.0018, minPx: 5, brightness: 1.4,
+          lanes: lanes([lane(pudendal, [A.occlude + 0.04, ...every(A.ejaculation - 0.02, A.detumescence - 0.03, EJ_CONTRACTION_S / ERECTION_SHOWN_DRAWN)], 0.03)]) },
+        glow('Corpus cavernosum of penis', colourOver((t) => [...ER_COL.held, 0.08 + 0.72 * read(filled, t)]), 0.6),
+        glow('Corpus spongiosum of penis', colourOver((t) => [...ER_COL.held, 0.06 + 0.5 * read(filled, t)]), 0.5),
+        glow('Glans penis', colourOver((t) => [...ER_COL.held, 0.05 + 0.35 * read(filled, t)]), 0.4),
+        glow('Deep artery of penis', colourOver((t) => [1, 0.2, 0.15, 0.15 + 0.75 * step(A.relax - 0.04, A.occlude + 0.06, 0.05, 0.08)(t)]), 0.7),
+        glow('Deep dorsal vein of penis', colourOver((t) => [...ER_COL.vein, 0.75 * read(outflow, t)]), 0.6),
+        glow('Ductus deferens', colourOver((t) => [1, 0.8, 0.5, 0.65 * step(A.emission, A.ejaculation + 0.04)(t)]), 0.5),
+        ...(has('Seminal gland') ? [glow('Seminal gland', colourOver((t) => [...COL.seminal, 0.7 * step(A.emission + 0.02, A.ejaculation + 0.04)(t)]), 0.6)] : []),
+        glow('Prostate', colourOver((t) => [...COL.prostate, 0.6 * step(A.emission + 0.04, A.ejaculation + 0.04)(t)]), 0.5),
+        // (the perineal muscles are in the muscular system: lit when it is shown, as in the sperm state)
+        glow('Bulbospongiosus muscle', contraction(0), 0.7),
+        glow('Ischiocavernosus muscle', colourOver((t) => { const c = contraction(1)[Math.round(t * (N - 1))]; return [1, 0.35, 0.25, Math.max(c[3], 0.4 * step(A.occlude + 0.04, A.ejaculation - 0.02, 0.03, 0.03)(t))]; }), 0.7),
+        { kind: 'trace', title: 'In the corpora (drawn shapes, not measured)', x: { label: 'Through the sequence', unit: '', min: 0, max: 1 }, y: { label: 'level, each to its own peak', unit: '', min: 0, max: 1 },
+          series: [{ name: 'NO and cGMP', color: '#5ff08a', values: cgmp }, { name: 'Blood held', color: '#e04848', values: filled }, { name: 'Venous outflow', color: '#6a86ff', values: outflow }],
+          times: [{ x: A.occlude, label: 'veins pressed shut' }, { x: A.ejaculation, label: 'ejaculation' }, { x: A.detumescence, label: 'PDE5, sympathetic' }], drawn: true, height: 110 },
+        { kind: 'readout', items: [
+          { label: 'Erection', unit: '', text: `parasympathetic, ${PARASYMP}: pelvic splanchnic and cavernous nerves`, wide: true },
+          { label: 'Chain', unit: '', text: 'NO → soluble guanylyl cyclase → cGMP → protein kinase G → less Ca²⁺ → smooth muscle relaxes', wide: true },
+          { label: 'Held by', unit: '', text: 'venules pressed against the tunica albuginea (veno-occlusion)', wide: true },
+          { label: 'Ended by', unit: '', text: 'PDE5 (cGMP → GMP) and sympathetic noradrenaline (α1)', wide: true },
+          { label: 'Emission', unit: '', text: `sympathetic, ${SYMP}: ductus, seminal vesicles, prostate; bladder neck shut`, wide: true },
+          { label: 'Ejaculation', unit: '', text: `somatic, pudendal ${SOMATIC}: bulbospongiosus, about ${EJ_CONTRACTION_S} s apart`, wide: true },
+        ], note: 'The mechanism and the PDE5 inhibitors: OpenStax A&P 2e, 27.1; the spinal segments: Fowler, Griffiths and de Groat 2008. Nothing is measured on screen: the three curves are drawn shapes in the textbook order, and the penis is not drawn changing shape.' },
+      ];
+      const box = boxOf([pro, cav, spo, root], 0.05);
+      const phases: MotionPhase[] = [
+        { at: 0, name: 'Flaccid: sympathetic tone', frame: box, from: [0.9, -0.1, 0.5],
+          text: `At rest the smooth muscle of the penile arteries and of the trabeculae between the blood spaces of the corpora is kept contracted by sympathetic fibres (noradrenaline on α1 receptors, ${SYMP}): little arterial blood enters, and it drains freely through the veins.` },
+        { at: A.signal, name: 'Parasympathetic signal: nitric oxide', frame: box, from: [0.9, -0.1, 0.5],
+          text: `Arousal, or a reflex from touch of the genitals (in through the pudendal nerve), drives the sacral parasympathetic neurons (${PARASYMP}): their fibres leave in the pelvic splanchnic nerves and reach the corpora as the cavernous nerves, which run beside the prostate (green dots, drawn). Their endings release nitric oxide (NO), and the endothelium of the blood spaces adds more.` },
+        { at: A.relax, name: 'cGMP relaxes the smooth muscle: blood flows in', frame: box, from: [0.9, -0.1, 0.5], deeper: 'µ:receptors',
+          text: 'NO crosses into the smooth muscle and switches on soluble guanylyl cyclase, which makes cGMP from GTP; cGMP activates protein kinase G, calcium falls and the muscle relaxes. The deep (cavernous) arteries widen and the blood spaces of the corpora cavernosa, and less so the corpus spongiosum, fill with arterial blood (red).' },
+        { at: A.occlude, name: 'Veno-occlusion: the blood is held', frame: box, from: [0.9, -0.1, 0.5],
+          text: 'The swelling spaces press the thin-walled venules that drain them against the tough tunica albuginea round each corpus cavernosum, so blood cannot leave (the vein, blue, dims): inflow exceeds outflow and the corpora become rigid. The ischiocavernosus (pudendal nerve) squeezes the crura for more rigidity. The corpus spongiosum, with a thinner tunica, stays softer, so the urethra stays open.' },
+        { at: A.pde5, name: 'PDE5 and its inhibitors', frame: box, from: [0.9, -0.1, 0.5],
+          text: 'Phosphodiesterase type 5 (PDE5), the form in the penis, breaks cGMP down to GMP all the time; erection lasts while NO makes cGMP faster than PDE5 removes it. PDE5 inhibitors (sildenafil and others) slow the breakdown, so the cGMP that NO makes lasts longer: they need the nerve signal to work. Nitrates also raise cGMP (by giving NO), so the two together can drop the blood pressure dangerously.' },
+        { at: A.emission, name: `Emission: sympathetic (${SYMP})`, frame: boxOf([pro, ...(has('Seminal gland') ? [mid('Seminal gland')] : []), bulb], 0.05), from: [0.7, 0.1, -0.7],
+          text: `Sympathetic fibres from ${SYMP} (hypogastric nerves, orange) make the smooth muscle of the ductus deferens, seminal vesicles and prostate contract, so sperm and the glands\' fluids are carried into the prostatic urethra. The internal urethral sphincter at the bladder neck closes, so that semen does not go back into the bladder.` },
+        { at: A.ejaculation, name: `Ejaculation: somatic (pudendal, ${SOMATIC})`, frame: boxOf([pro, bulb, spo], 0.05), from: [0.9, -0.3, 0.4],
+          text: `Expulsion is by skeletal muscle: rhythmic contractions of the bulbospongiosus round the bulb (and of the ischiocavernosus), driven through the pudendal nerve (${SOMATIC}, blue), the first about ${EJ_CONTRACTION_S} s apart, drive the semen down the urethra (they pulse red when the muscular system is shown). Emission and ejaculation together are a spinal reflex, with control from the brain.` },
+        { at: A.detumescence, name: 'Detumescence', frame: box, from: [0.9, -0.1, 0.5],
+          text: 'Sympathetic noradrenaline contracts the smooth muscle again and PDE5 clears the cGMP: the arteries narrow, the blood spaces shrink, the venules open and blood drains out by the deep dorsal vein. An erection lasting more than 4 hours (priapism) is an emergency: the trapped blood loses its oxygen.' },
+      ];
+      states.push({ key: 'erection', name: 'Erection and ejaculation (schematic)', motion: {
+        kind: 'schematic', seconds: 600, shown: ERECTION_SHOWN_DRAWN, loop: true, uneven: true, span: 'From arousal to detumescence',
+        scale: 'Not to time scale: the steps are shown in their textbook order, each for a few seconds; in life an erection develops over seconds to a minute and can last many minutes, while emission and ejaculation take seconds.',
+        note: 'Schematic, by colour only: the atlas\'s corpora, glans, deep arteries, deep dorsal vein, glands and the modelled perineal muscles are lit in turn; the shape of the penis does not change. The nerves\' paths are drawn (this atlas body has no pelvic splanchnic or cavernous nerves), and the curves are drawn shapes, not measurements. Mechanism: OpenStax A&P 2e, 27.1; spinal segments: Fowler, Griffiths and de Groat 2008.',
         phases: ordered(phases), tracks,
       } });
     }
