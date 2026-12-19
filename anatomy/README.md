@@ -1081,7 +1081,7 @@ jugular, subclavian and brachiocephalic veins, the superior vena cava and the ao
   is used (drawn), and each node group holds the lymph a drawn 8 s.
 - **01 Lymph back to the blood** (a minute shown in 12 s: five times faster than life), **03 Chyle after a fatty meal**
   (the same, the gut's lymph milky white, the mesenteric nodes lit; the phases send her to "Intestinal villi"), **02
-  Muscle pump and breathing** (real time: four strides of the young men's or women's comfortable stride, 1.07 or 1.03 s, Fukuchi 2018, and one breath, 14.3 a minute, inside
+  Muscle pump and breathing** (real time: four strides of the young men's or women's comfortable stride, 1.07 or 1.03 s, Fukuchi 2018, and one breath, 14.0 (men) or 14.6 (women) a minute, inside
   OpenStax's 12–18, breathing in for a third: the leg lymph moves while the calf squeezes and the duct's while the chest
   breathes in. The body walks, as in walking (the limb bones are loaded faintly in the Lymphatic view, the joints being
   measured on them), the leg lymph is carried with the legs, and the calf's push follows its recorded EMG (gastrocnemius,

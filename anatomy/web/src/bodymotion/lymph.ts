@@ -40,7 +40,7 @@ const V_ARM = 0.008, V_LEG = 0.009, PULSES_ARM = 1.3, PULSES_LEG = 0.4;
 const V_TRUNK_DRAWN = V_LEG;
 /** How long lymph is held in each node group as it percolates through the sinuses, s of life. Drawn: no measurement was found */
 const NODE_S_DRAWN = 8;
-/** Breaths a minute at rest. measured: 12 to 18 in adults (OpenStax A&P 2e, 22.3; as in breathing.ts). Here one breath is four strides long, 14.3 a minute, inside that range */
+/** Breaths a minute at rest. measured: 12 to 18 in adults (OpenStax A&P 2e, 22.3; as in breathing.ts). Here one breath is four strides long, 14.0 a minute (men) or 14.6 (women), inside that range */
 const BREATH_RANGE = '12–18';
 /** Inspiration to expiration in time, 1 to 2 (as in breathing.ts: Addison et al. 2024) */
 const I_SHARE = 1 / 3;
