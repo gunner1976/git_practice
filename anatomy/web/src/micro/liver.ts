@@ -212,6 +212,6 @@ function lobuleFlow(): Motion {
 export const scene: MicroScene = {
   key: 'liver', title: 'Liver lobule', view: [0.3, 0.75, 1], organ: ['Liver'], study: ['digestive'], build: liver, motion: lobuleFlow(),
   names: ["Hepatocytes, zone 1 (by the portal triads)", "Hepatocytes, zone 2 (midzone)", "Hepatocytes, zone 3 (by the central vein)", "Sinusoids", "Central vein", "Portal venule", "Hepatic arteriole", "Bile ductule", "Bile canaliculi", "Kupffer cells", "Stellate (Ito) cells, in the space of Disse", "Vitamin A droplets (in the stellate cells)", "Edge of the lobule"],
-  of: (o) => o.tissue === 'liver',
+  of: (o) => o.tissue === 'liver' && !/ampulla/i.test(o.name),
   blurb: 'One lobule of the liver in slice: plates of hepatocytes round the central vein, shaded by the zones of the acinus, with a portal triad at each corner and stellate cells in the space of Disse.',
 };

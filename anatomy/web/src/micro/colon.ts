@@ -135,6 +135,6 @@ function renewal(): Motion {
 export const scene: MicroScene = {
   key: 'colon', title: 'Large intestine lining', view: [0.25, 0.15, 1], study: ['digestive'], organ: ['Digestive canal'], build: colon, motion: renewal(),
   names: ["Absorptive cells (colonocytes)", "Goblet cells", "Stem cells", "Gut bacteria", "Capillaries", "Lymphoid nodule", "Muscularis mucosae"],
-  of: (o) => /colon|caecum|rectum/i.test(o.name),
+  of: (o) => /colon|caecum|rectum/i.test(o.name) && !/^meso/i.test(o.name),
   blurb: 'The lining of the colon: straight crypts with no villi, absorptive and goblet cells, stem cells at the base, and the bacteria held off by mucus.',
 };

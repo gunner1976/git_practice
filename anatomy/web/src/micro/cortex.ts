@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { box, type MicroPart, type MicroScene } from './kit.ts';
+import { cortical } from './parts.ts';
 
 /**
  * The cerebral cortex, surface to white matter, on real data: a column cut from "H01", a piece of human temporal
@@ -106,6 +107,6 @@ function cortex(scan?: Map<string, THREE.BufferGeometry>) {
 export const scene: MicroScene = {
   key: 'cortex', title: 'Cerebral cortex and glia', view: [0.25, 0.1, 1], study: ['nervous'], organ: ['Brain'], build: cortex,
   names: ["Pyramidal neurons", "Interneurons", "Astrocytes", "Oligodendrocytes", "Microglia", "Capillaries and small vessels", "Pia mater", "Borders of the six layers", "Cell bodies: all pyramidal neurons", "Cell bodies: all interneurons", "Cell bodies: other neurons", "Cell bodies: all astrocytes", "Cell bodies: all oligodendrocytes", "Cell bodies: all microglia and precursor cells"],
-  of: (o) => /gyrus|lobe$/i.test(o.name),
+  of: (o) => cortical(o),
   blurb: 'A real column of human cerebral cortex from the surface to the white matter: pyramidal cells and interneurons, astrocytes, oligodendrocytes and microglia, and every capillary, where they really lie.',
 };

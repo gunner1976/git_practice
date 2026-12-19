@@ -23,24 +23,70 @@ interface Row {
   beside?: Step[];
 }
 
-/** Where a structure of the body goes first, at the scale of tissue. The first row that matches is used; the first step is
+/** Where a structure of the body goes first, at the scale of tissue. The first row that matches is used (an opened organ: the row that names it); the first step is
  *  the one "Go deeper" takes, the others are offered beside it. */
 export const ENTRY: Row[] = [
+  // the attachment footprints of the muscles (origins and insertions, filed under the skeleton): each is an enthesis, where
+  // the tendon's collagen passes through a zone of fibrocartilage into the bone (MX7-F; Gray's, the musculoskeletal system)
+  { system: ['skeletal'], tissue: /^muscle$/, to: [{ to: 'cartilage', why: 'where tendon meets bone: the enthesis (its collagen fibres and tenocytes)' }, { to: 'fibrocartilage', why: 'the fibrocartilage of the enthesis, between tendon and bone' }], beside: [{ to: 'fascicle', why: 'the muscle that pulls on it' }] },
   // circulatory
-  { name: /sinoatrial|sinuatrial/i, to: [{ to: 'sanode', why: 'one pacemaker cell, and the pacemaker potential' }], beside: [{ to: 'cardiac', why: 'a working heart muscle cell, opened' }] },
+  { name: /sinoatrial|sinuatrial/i, tissue: /^heart$/, to: [{ to: 'sanode', why: 'one pacemaker cell, and the pacemaker potential' }], beside: [{ to: 'cardiac', why: 'a working heart muscle cell, opened' }] },
   { organ: ['Heart'], system: ['cardiovascular'], tissue: /^heart$/, to: [{ to: 'myocytes', why: 'heart muscle: a real block of its cells' }, { to: 'cardiac', why: 'one heart muscle cell, opened' }, { to: 'sanode', why: 'the pacemaker cell that sets the rate' }], beside: [{ to: 'fetal', why: 'the heart before birth: fetal circulation' }] },
+  // a valve cusp is a fold of connective tissue in three layers (the collagen fibrosa, the proteoglycan spongiosa, the elastic
+  // ventricularis or atrialis) with valvular interstitial cells, covered on both faces by endothelium, and normally without vessels
+  // (M7-4; Junqueira's Basic Histology, ch. 11). There is no scene of the cusp itself: the closest drawn is its endothelium
+  { name: /^(aortic|mitral|pulmonary|tricuspid) valve$/i, system: ['cardiovascular'], to: [{ to: 'vessels', why: 'endothelium, which covers both faces of each cusp (the cusp itself, a collagen fibrosa, a spongy spongiosa and an elastic ventricularis with their own cells and no vessels, has no scene of its own)' }], beside: [{ to: 'cartilage', why: 'dense collagen, like the fibrosa at the core of a cusp (a cusp is not tendon)' }] },
+  { name: /chordae tendineae/i, system: ['cardiovascular'], to: [{ to: 'cartilage', why: 'dense collagen cords, as in tendon, covered by endothelium' }], beside: [{ to: 'myocytes', why: 'the papillary muscle that pulls on them' }] },
+  // the fibrous pericardium is dense connective tissue; the serous pericardium inside it (and the sinuses between its layers) is
+  // mesothelium, one layer of flat cells on thin connective tissue, which has no scene of its own (M7-3; Junqueira ch. 11)
+  { name: /pericardi/i, system: ['cardiovascular'], tissue: /^fascia$/, to: [{ to: 'cartilage', why: 'dense connective tissue: the fibrous pericardium (its serous lining, one layer of mesothelium, has no scene of its own)' }], beside: [{ to: 'myocytes', why: 'the heart muscle it wraps' }] },
   { system: ['cardiovascular'], tissue: /^(artery|vein)$/, to: [{ to: 'vessels', why: 'the wall of an artery, capillaries and a vein' }, { to: 'blood', why: 'what flows in it: the cells of blood' }] },
   // nervous
-  { name: /cerebell|vermis|flocculus|tonsil of cerebellum/i, system: ['nervous'], to: [{ to: 'cerebellum', why: 'the cerebellar cortex and its Purkinje cells' }, { to: 'neurons', why: 'a real Purkinje cell, traced' }] },
+  // the choroid plexus: a cuboidal epithelium (modified ependyma) over leaky capillaries, which makes CSF; its tight junctions are
+  // the blood–CSF barrier (M7-2; Ross and Pawlina ch. 12). No scene of its own: the blood–brain barrier scene says how they differ
+  { name: /choroid plexus/i, system: ['nervous'], to: [{ to: 'bbb', why: 'the blood–brain barrier; the blood–CSF barrier of the choroid plexus (leaky capillaries, the seal in its epithelium) is told beside it' }] },
+  // the cerebellum, but not the spinocerebellar tracts (in the cord) or the tentorium cerebelli (a fold of dura, class fascia)
+  { name: /(?<!spino)cerebell|vermis|flocculus|tonsil of cerebellum/i, system: ['nervous'], tissue: /^(brain|white_matter|organ|nerve)$/, to: [{ to: 'cerebellum', why: 'the cerebellar cortex and its Purkinje cells' }, { to: 'neurons', why: 'a real Purkinje cell, traced' }] },
+  { name: /^cauda equina$/i, system: ['nervous'], to: [{ to: 'neuron', why: 'nerve roots: axons in their myelin' }, { to: 'neurons', why: 'real neurons, traced' }], beside: [{ to: 'cord', why: 'the spinal cord they leave' }] },
+  // before the brain row, so the cord's own tracts, horns and nuclei (tissue "brain" in the atlas) do not open cerebral cortex
+  { organ: ['Spine'], name: /spinal cord|conus medullaris|horn|funiculus/i, system: ['nervous'], to: [{ to: 'cord', why: 'the spinal cord in section, and a reflex' }] },
+  // the hippocampus is archicortex, three layers (molecular, pyramidal, polymorphic), not the six of the neocortex (M7-2; Kandel,
+  // Principles of Neural Science, the hippocampus; Junqueira ch. 9)
+  { name: /^hippocampus$/i, system: ['nervous'], to: [{ to: 'neurons', why: 'real neurons, traced: a pyramidal cell like those of the hippocampus, which is three-layered archicortex, not six-layered neocortex' }, { to: 'neuron', why: 'one neuron and its parts' }], beside: [{ to: 'cortex', why: 'six-layered neocortex, to compare: the hippocampus has only three layers' }] },
+  { name: /^hypothalamus$/i, system: ['nervous'], to: [{ to: 'pituitary', why: 'the hypothalamus and the pituitary it controls' }, { to: 'neurons', why: 'real neurons, traced (its nuclei are clusters of neurons, not layered cortex)' }, { to: 'neuron', why: 'one neuron and its parts' }] },
+  // white matter: bundles of myelinated axons; in the brain their myelin is made by oligodendrocytes
+  { name: /^(corpus callosum|white matter of telencephalon|pyramid of medulla oblongata|base of peduncle|septum pellucidum|anterior commissure|hippocampal commissure|fornix)$/i, system: ['nervous'], to: [{ to: 'neuron', why: 'white matter: axons in their myelin (in the brain the myelin is made by oligodendrocytes, not the Schwann cells drawn here)' }, { to: 'neurons', why: 'real neurons, traced, with their axons' }], beside: [{ to: 'cortex', why: 'the oligodendrocytes of the cortex, at its edge with the white matter' }] },
+  // the ventricles and the aqueduct: spaces of CSF, lined by ependyma, which has no scene of its own
+  { name: /^(lateral|third|fourth) ventricle$|^aqueduct of midbrain$/i, system: ['nervous'], to: [{ to: 'bbb', why: 'no scene of the ventricle\'s lining (ependyma); the barriers between blood and brain, and the blood–CSF barrier of the choroid plexus that makes the CSF here' }] },
+  // the brainstem and the deep grey nuclei: clusters of neurons among tracts, with no laminated cortex (M7-2)
+  { name: /^(midbrain|pons|medulla oblongata|interpeduncular fossa|thalamus|caudate nucleus|putamen|globus pallidus|lentiform nucleus)$/i, system: ['nervous'], tissue: /^(brain|white_matter)$/, to: [{ to: 'neurons', why: 'real neurons, traced (this is nuclei and tracts, not layered cortex)' }, { to: 'neuron', why: 'one neuron and its parts' }], beside: [{ to: 'synapse', why: 'where its neurons meet: one synapse' }] },
   { organ: ['Brain'], system: ['nervous'], tissue: /^(brain|white_matter)$/, to: [{ to: 'cortex', why: 'a real column of cerebral cortex with its glia' }, { to: 'neurons', why: 'five real neurons, traced' }, { to: 'neuron', why: 'one neuron and its parts' }] },
-  { organ: ['Spine'], name: /spinal cord|cauda equina|conus medullaris|horn|funiculus/i, system: ['nervous'], to: [{ to: 'cord', why: 'the spinal cord in section, and a reflex' }] },
+  // the cranial nerves of the special senses are nerves (CN II a tract of the brain), not the organ they come from
+  { name: /^optic nerve/i, system: ['nervous'], tissue: /^nerve$/, to: [{ to: 'neuron', why: 'a tract of the brain: axons, myelinated by oligodendrocytes' }, { to: 'neurons', why: 'a real retinal ganglion cell, whose axons these are' }], beside: [{ to: 'retina', why: 'the retina its axons come from' }] },
+  { name: /^vestibulocochlear nerve/i, system: ['nervous'], tissue: /^nerve$/, to: [{ to: 'neuron', why: 'a nerve: axons in their myelin' }, { to: 'neurons', why: 'real neurons, traced' }], beside: [{ to: 'cochlea', why: 'the hair cells and ganglion its cochlear part comes from' }, { to: 'vestibular', why: 'the sensors of balance its vestibular part comes from' }] },
+  { name: /^olfactory nerve/i, system: ['nervous'], tissue: /^nerve$/, to: [{ to: 'olfactory', why: 'the smell neurons in the roof of the nose, whose axons make this nerve' }, { to: 'neuron', why: 'a nerve: axons and their sheath' }] },
+  // the lacrimal apparatus (M7-3; Ross and Pawlina ch. 24): the gland is serous tubuloacinar, as the salivary glands; the sac and the
+  // nasolacrimal duct have a pseudostratified columnar lining; the canaliculi a stratified squamous one. None has a scene of its own
+  { name: /^lacrimal gland$/i, system: ['nervous'], to: [{ to: 'cell', why: 'a secretory cell (the lacrimal gland, a serous gland like the salivary glands, has no scene of its own)' }, { to: 'realcell', why: 'a real human cell' }] },
+  { name: /^lacrimal sac$|^nasolacrimal duct$/i, system: ['nervous'], to: [{ to: 'airway', why: 'a lining like the airway\'s: pseudostratified columnar epithelium' }] },
+  { name: /^lacrimal canaliculus$/i, system: ['nervous'], to: [{ to: 'skin', why: 'stratified squamous epithelium, as in the epidermis (but not keratinised)' }] },
+  { name: /^ciliary muscle$/i, to: [{ to: 'smooth', why: 'smooth muscle: it contracts to round the lens for near vision' }], beside: [{ to: 'retina', why: 'the retina, where light is caught' }] },
   { name: /retina(?!cul)|macula|fovea|optic disc/i, to: [{ to: 'retina', why: 'the layers of the retina' }, { to: 'retinacells', why: 'real retinal neurons, traced' }] },
-  { organ: ['Eye'], name: /\beye\b|eyeball|cornea|lens|sclera|iris|choroid(?! plexus)|ciliary|vitreous|optic nerve/i, system: ['nervous', 'integumentary'], to: [{ to: 'retina', why: 'the retina, where light is caught' }] },
+  { organ: ['Eye'], name: /\beye\b|eyeball|cornea|lens|sclera|iris|choroid(?! plexus)|ciliary|vitreous/i, system: ['nervous', 'integumentary'], to: [{ to: 'retina', why: 'the retina, where light is caught' }] },
+  // the brainstem nuclei of the eighth nerve are neurons, not hair cells (M7-1)
+  { name: /cochlear nucle/i, system: ['nervous'], to: [{ to: 'neurons', why: 'real neurons, traced' }, { to: 'neuron', why: 'one neuron and its parts' }], beside: [{ to: 'cochlea', why: 'the hair cells that feed them' }] },
+  { name: /vestibular nucle/i, system: ['nervous'], to: [{ to: 'neurons', why: 'real neurons, traced' }, { to: 'neuron', why: 'one neuron and its parts' }], beside: [{ to: 'vestibular', why: 'the hair cells that feed them' }] },
   { name: /cochlea|organ of corti|spiral (ganglion|lamina|organ)/i, to: [{ to: 'cochlea', why: 'a whole cochlea: its real hair cells and ganglion' }, { to: 'corti', why: 'the organ of Corti' }] },
   { name: /semicircular|ampull|^vestibule$|utric|saccul/i, system: ['nervous'], to: [{ to: 'vestibular', why: 'the sensors of balance: crista and macula' }], beside: [{ to: 'corti', why: 'the same hair cells, in the cochlea' }] },
-  { organ: ['Ear'], name: /\bear\b|labyrinth|semicircular|vestibul|ossicle|malleus|incus|stapes|tympanic|auditory/i, system: ['nervous', 'skeletal'], to: [{ to: 'cochlea', why: 'the cochlea: hair cells along the spiral' }, { to: 'corti', why: 'the organ of Corti' }] },
+  // the middle and outer ear (M7-1). The ossicles fall through to bone, below. The auditory tube: elastic cartilage, lined by
+  // ciliated respiratory epithelium (Ross and Pawlina ch. 7). The tympanic membrane: thin skin outside, a fibrous middle layer, a
+  // mucosa inside (Gray's, the tympanic membrane)
+  { name: /^auditory tube$/i, to: [{ to: 'elastic', why: 'its cartilage is elastic cartilage' }], beside: [{ to: 'airway', why: 'its lining: ciliated epithelium, as in the airway' }] },
+  { name: /^tympanic membrane$/i, to: [{ to: 'skin', why: 'its outer layer is thin skin (a fibrous layer and a mucosa lie inside it)' }], beside: [{ to: 'cochlea', why: 'where the sound goes next' }] },
+  { organ: ['Ear'], to: [{ to: 'cochlea', why: 'the cochlea: hair cells along the spiral' }, { to: 'corti', why: 'the organ of Corti' }] },
   { name: /olfactory|nasal (cavity|mucosa)|nose/i, to: [{ to: 'airway', why: 'most of the nasal lining: respiratory epithelium, cilia and mucus' }, { to: 'olfactory', why: 'the smell lining in the roof of the nose, and the olfactory bulb' }] },
-  { name: /tongue|lingual papill/i, system: ['digestive', 'muscular', 'nervous'], to: [{ to: 'tastebud', why: 'a taste bud' }, { to: 'muscle', why: 'one skeletal muscle fibre' }] },
+  // the tongue's mucosa has the taste buds; its muscles (genioglossus, hyoglossus and the rest) are skeletal muscle (M7-3)
+  { name: /tongue|lingual papill/i, system: ['digestive', 'muscular', 'nervous'], tissue: /^(organ|mucosa|gland)$/, to: [{ to: 'tastebud', why: 'a taste bud' }, { to: 'muscle', why: 'one skeletal muscle fibre' }] },
   { system: ['nervous'], tissue: /^(nerve|organ)$/, to: [{ to: 'neuron', why: 'one neuron: its axon, myelin and terminals' }, { to: 'neurons', why: 'real neurons, traced' }] },
   // endocrine
   { name: /hypophysis|pituitary|hypothalamus|infundibulum/i, to: [{ to: 'pituitary', why: 'the pituitary and the hypothalamus' }] },
@@ -55,10 +101,24 @@ export const ENTRY: Row[] = [
   // respiratory
   // elastic cartilage: the epiglottis and the small corniculate and cuneiform cartilages of the larynx (Gray's, the larynx)
   { name: /epiglottis|corniculate|cuneiform cartilage/i, system: ['respiratory', 'skeletal', 'joints'], to: [{ to: 'elastic', why: 'elastic cartilage: chondrocytes in a mesh of elastic fibres' }], beside: [{ to: 'cartilage', why: 'hyaline cartilage, to compare' }, { to: 'airway', why: 'the airway lining over it' }] },
+  // the thyroid, cricoid and arytenoid cartilages: hyaline cartilage (MX7-D; Gray's, the larynx)
+  { name: /^(thyroid|cricoid|arytenoid) cartilage$/i, tissue: /^cartilage$/, to: [{ to: 'cartilage', why: 'hyaline cartilage, the tissue of the laryngeal skeleton' }], beside: [{ to: 'airway', why: 'the airway lining over it' }] },
   { name: /trachea|bronch|larynx|laryngeal/i, system: ['respiratory', 'skeletal', 'joints'], to: [{ to: 'airway', why: 'the airway wall: cilia and mucus' }], beside: [{ to: 'lungblock', why: 'where the airways end: a real block of lung' }] },
+  // the pleura is a serous membrane: one layer of mesothelium on thin connective tissue, which has no scene of its own (M7-3;
+  // Junqueira ch. 17; OpenStax A&P 2e 4.4). The closest drawn: the alveoli under the visceral pleura, walled by flat type I cells
+  { name: /^pleura$/i, to: [{ to: 'alveolus', why: 'no scene of the pleura itself (one layer of flat mesothelial cells on thin connective tissue); the closest drawn: the alveoli just under it, also walled by one layer of flat cells' }], beside: [{ to: 'lungblock', why: 'a real block of the lung it covers' }] },
   { organ: ['Lungs and airway'], system: ['respiratory'], tissue: /^lung$/, to: [{ to: 'lungblock', why: 'a real block of lung, 0.75 mm across' }, { to: 'alveolus', why: 'alveoli and their capillaries' }] },
   // digestive
   { name: /tooth|teeth|incisor|canine|molar|premolar/i, to: [{ to: 'tooth', why: 'a tooth in its socket' }] },
+  // sphincters of the gut: thickened circular smooth muscle (MX7-E; Gray's)
+  { name: /^internal anal sphincter$/i, to: [{ to: 'smooth', why: 'the thickened circular smooth muscle of the anal canal' }], beside: [{ to: 'crypts', why: 'the lining of the canal above it' }] },
+  { name: /^pyloric sphincter$/i, to: [{ to: 'smooth', why: 'the thickened circular smooth muscle of the pylorus' }], beside: [{ to: 'gastric', why: 'the stomach lining over it' }] },
+  { name: /^sphincter of oddi$/i, to: [{ to: 'smooth', why: 'smooth muscle around the end of the bile and pancreatic ducts' }], beside: [{ to: 'bilirubin', why: 'the bile it lets through' }] },
+  { name: /hepatopancreatic ampulla/i, to: [{ to: 'bilirubin', why: 'where bile (and pancreatic juice) enter the duodenum' }, { to: 'villus', why: 'the duodenal lining around it' }] },
+  // the taeniae coli: the colon's outer longitudinal smooth muscle, gathered into three bands
+  { name: /taenia/i, system: ['digestive'], to: [{ to: 'smooth', why: 'the colon\'s longitudinal smooth muscle, gathered into a band' }], beside: [{ to: 'crypts', why: 'the colon wall it runs on' }] },
+  // the omenta and mesenteries: folds of peritoneum (mesothelium, which has no scene of its own) carrying fat and vessels
+  { name: /omentum|mesocolon|meso-appendix|mesentery/i, system: ['digestive'], to: [{ to: 'fat', why: 'the fat it carries (the peritoneum over it, one layer of mesothelium, has no scene of its own)' }], beside: [{ to: 'vessels', why: 'the vessels that run in it' }] },
   { name: /stomach|pylor|fundus|cardia/i, system: ['digestive'], to: [{ to: 'gastric', why: 'the stomach lining: pits and glands' }] },
   { name: /duodenum|jejunum|ileum|small intestine/i, to: [{ to: 'villus', why: 'the villi that absorb food' }, { to: 'enterocyte', why: 'the absorptive cell, carrier by carrier' }, { to: 'peyer', why: "a Peyer's patch of the ileum: M cells, and secretory IgA" }] },
   { name: /colon|caecum|cecum|rectum|append|large intestine|anal canal|sigmoid/i, to: [{ to: 'crypts', why: 'a real block of colon wall' }, { to: 'colon', why: 'the cells of the colon lining' }] },
@@ -68,6 +128,7 @@ export const ENTRY: Row[] = [
   // urinary
   { organ: ['Kidney', 'Kidneys and bladder'], name: /kidney|renal|calyx|calyces|nephron/i, system: ['urinary', 'cardiovascular'], to: [{ to: 'cortexkidney', why: 'a real block of kidney cortex' }, { to: 'nephron', why: 'one nephron, start to end' }, { to: 'ductcell', why: 'the collecting duct cell: ADH, aquaporin-2, ENaC' }, { to: 'tubulecells', why: 'the tubule cells, segment by segment, and the diuretics' }] },
   { name: /urethral sphincter|compressor urethrae|urethrovaginal sphincter/i, tissue: /^muscle$/, to: [{ to: 'fascicle', why: 'skeletal muscle under voluntary control: its fibres in bundles' }, { to: 'muscle', why: 'one skeletal muscle fibre' }], beside: [{ to: 'bladder', why: 'the bladder it keeps shut: the smooth detrusor and the internal sphincter' }] },
+  { name: /^bulbourethral gland$/i, to: [{ to: 'cell', why: 'a mucous gland cell (the gland has no scene of its own)' }, { to: 'realcell', why: 'a real human cell' }], beside: [{ to: 'bladder', why: 'the urethra it opens into' }] },
   { name: /bladder|ureter|urethra/i, to: [{ to: 'bladder', why: 'the bladder wall, empty and full' }] },
   // reproductive
   // erectile tissue: endothelium-lined blood spaces between trabeculae of smooth muscle, in a fibrous tunica albuginea
@@ -76,17 +137,32 @@ export const ENTRY: Row[] = [
   { name: /^scrotum$/i, to: [{ to: 'smooth', why: 'the dartos: smooth muscle that wrinkles the skin in the cold' }, { to: 'skin', why: 'the skin over it' }] },
   { name: /^testis|testes|seminiferous/i, to: [{ to: 'tubules', why: 'a real block of seminiferous tubules' }, { to: 'testis', why: 'where sperm are made' }] },
   { name: /epididym|ductus deferens|vas deferens|seminal|ejaculat|prostat/i, to: [{ to: 'sperm', why: 'a sperm cell' }] },
+  // the ligaments of the uterus and ovary (Gray's): the round ligament and the ligament of the ovary are fibromuscular (smooth
+  // muscle in dense connective tissue), as are the cardinal and uterosacral ligaments; the broad ligament and mesovarium are folds
+  // of peritoneum, and the suspensory ligament of the ovary carries the ovarian vessels
+  { name: /^(round ligament of uterus|ligament of ovary|cardinal ligament|uterosacral ligament)$/i, system: ['reproductive'], to: [{ to: 'smooth', why: 'smooth muscle, in dense connective tissue' }], beside: [{ to: 'cartilage', why: 'dense connective tissue: collagen and its cells' }] },
+  { name: /^(broad ligament of uterus|mesovarium|suspensory ligament of ovary)$/i, system: ['reproductive'], to: [{ to: 'vessels', why: 'the vessels it carries to the ovary and uterus (the peritoneum it is made of, one layer of mesothelium, has no scene of its own)' }], beside: [{ to: 'follicle', why: 'the ovary it holds' }] },
   { name: /ovary|ovaries/i, to: [{ to: 'follicle', why: 'a follicle and its egg' }] },
   { organ: ['Uterus and ovaries'], name: /uter|endometri|myometri|cervix|fallopian|tube/i, system: ['reproductive'], to: [{ to: 'endometrium', why: 'the lining of the uterus' }], beside: [{ to: 'embryo', why: 'the first week: egg to blastocyst' }, { to: 'placenta', why: 'the placenta' }] },
+  { name: /^suspensory ligaments of breast$/i, to: [{ to: 'cartilage', why: 'dense connective tissue: collagen bands through the breast' }], beside: [{ to: 'fat', why: 'the fat between them' }] },
+  { name: /^lactiferous ducts$/i, to: [{ to: 'cell', why: 'a cell of the duct lining (the duct has no scene of its own)' }], beside: [{ to: 'fat', why: 'the fat around it' }] },
   { name: /breast|mammary/i, system: ['reproductive'], to: [{ to: 'fat', why: 'the fat it is mostly made of: burning fat' }, { to: 'cell', why: 'a cell' }] },
   // musculoskeletal and skin
   // fibrocartilage: the intervertebral discs, the interpubic disc, the menisci, the labra and the articular discs
   { name: /intervertebral disc|nucleus pulposus|interpubic disc|symphysis|^(medial|lateral) meniscus$|labrum|articular disc/i, tissue: /^(cartilage|ligament)$/, to: [{ to: 'fibrocartilage', why: 'fibrocartilage: collagen in crossed layers, and the cells between them' }, { to: 'cartilage', why: 'hyaline cartilage and tendon, to compare' }], beside: [{ to: 'joint', why: 'a synovial joint' }] },
+  // bursae and synovial tendon sheaths: closed sacs lined by synovial membrane, with a fibrous layer outside (MX7-E; Gray's)
+  { name: /fibrous sheath/i, system: ['muscular'], to: [{ to: 'cartilage', why: 'dense connective tissue: the fibrous sheath that holds the flexor tendons to the bone' }], beside: [{ to: 'joint', why: 'the synovial sheath inside it: a synovial lining, as in a joint' }] },
+  { name: /bursa|tendon sheath|synovial sheath/i, system: ['muscular', 'joints', 'fascia', 'skeletal'], to: [{ to: 'joint', why: 'a synovial lining, as in a joint: a closed sac with a film of fluid' }, { to: 'cartilage', why: 'the fibrous layer outside it' }] },
   { organ: ['Knee joint'], name: /meniscus|articular|synovial|joint capsule/i, to: [{ to: 'joint', why: 'a synovial joint' }, { to: 'cartilage', why: 'cartilage and tendon' }] },
   { system: ['muscular'], tissue: /^muscle$/, to: [{ to: 'fascicle', why: 'its fibres in bundles, in their three sheaths' }, { to: 'muscle', why: 'one skeletal muscle fibre' }, { to: 'sarcomere', why: 'one sarcomere' }], beside: [{ to: 'spindle', why: 'the stretch and force receptors in it: spindle and tendon organ' }, { to: 'muscletypes', why: 'skeletal, cardiac and smooth muscle compared' }] },
   // the tarsal plates of the eyelids: dense fibrous tissue, not cartilage (MX6-D; Gray's, the eyelids)
   { name: /^(superior|inferior) tarsus$/i, to: [{ to: 'cartilage', why: 'dense connective tissue, as in tendon (the tarsal plate is not cartilage, though it was long called the tarsal cartilage and feels as firm)' }] },
+  // the perineal body: a fibromuscular node where the perineal muscles meet, with no muscle–tendon junction of its own (MX7-E)
+  { name: /^perineal body$/i, to: [{ to: 'cartilage', why: 'dense connective tissue, as in tendon, with smooth and skeletal muscle fibres in it' }], beside: [{ to: 'fascicle', why: 'the perineal muscles that meet in it' }] },
   { tissue: /^(tendon|ligament)$/, to: [{ to: 'cartilage', why: 'tendon: collagen fibres and tenocytes' }], beside: [{ to: 'spindle', why: 'the force sensor where muscle meets tendon: the Golgi tendon organ' }] },
+  // the triradiate cartilage: the Y-shaped growth cartilage where the ilium, ischium and pubis meet in the acetabulum, closing at
+  // about 14 to 16 years (MX7-D; Gray's, the ossification of the hip bone)
+  { name: /^triradiate cartilage$/i, to: [{ to: 'cartilage', why: 'hyaline cartilage: chondrocytes in their matrix' }], beside: [{ to: 'growthplate', why: 'a growth cartilage: how bone grows from it' }] },
   { tissue: /^cartilage$/, to: [{ to: 'cartilage', why: 'cartilage: chondrocytes in their matrix' }] },
   // bone. Only bones that grow from a cartilage model offer the growth plate (M5-B). The bones of the skull vault and face
   // and most of the clavicle form by intramembranous ossification, with no cartilage model and no epiphyseal plate
@@ -100,8 +176,12 @@ export const ENTRY: Row[] = [
   // short and sesamoid bones (the carpals, the talus and the other tarsals but the calcaneus, the patella, the sesamoids) and
   // the hyoid: each ossifies from a central centre that grows outward, with no epiphyseal plate (MX6-E; Gray's, the ossification
   // of the skeleton). The fracture scene is a long-bone shaft (its own `of`), so it is not offered either
-  { name: /^patella$|^talus$|^(scaphoid|lunate|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate|navicular|cuboid) bone$|cuneiform bone$|sesamoid|hyoid/i, tissue: /^bone$/, to: [{ to: 'bone', why: 'compact and spongy bone, with marrow' }, { to: 'osteocytes', why: 'the real osteocyte network' }], beside: [{ to: 'remodel', why: 'how bone is renewed: osteoclasts and osteoblasts' }] },
-  { tissue: /^bone$/, to: [{ to: 'bone', why: 'compact and spongy bone, with marrow' }, { to: 'osteocytes', why: 'the real osteocyte network' }], beside: [{ to: 'remodel', why: 'how bone is renewed: osteoclasts and osteoblasts' }, { to: 'growthplate', why: 'how a long bone grows in length from a cartilage plate' }, { to: 'fracture', why: 'how a broken bone heals' }] },
+  { name: /^patella$|^talus$|^(scaphoid|lunate|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate|navicular|cuboid) bone$|cuneiform bone$|sesamoid|hyoid|^manubrium of sternum$|^body of sternum$|^xiphoid process$|^coccyx$/i, tissue: /^bone$/, to: [{ to: 'bone', why: 'compact and spongy bone, with marrow' }, { to: 'osteocytes', why: 'the real osteocyte network' }], beside: [{ to: 'remodel', why: 'how bone is renewed: osteoclasts and osteoblasts' }] },
+  // the long bones (and the small long bones of the hand and foot): the growth plate and the fracture scene, a long-bone shaft
+  { name: /femur|tibia|fibula|humerus|radius|ulna|metacarpal|metatarsal|phalan/i, tissue: /^bone$/, to: [{ to: 'bone', why: 'compact and spongy bone, with marrow' }, { to: 'osteocytes', why: 'the real osteocyte network' }], beside: [{ to: 'remodel', why: 'how bone is renewed: osteoclasts and osteoblasts' }, { to: 'growthplate', why: 'how a long bone grows in length from a cartilage plate' }, { to: 'fracture', why: 'how a broken bone heals' }] },
+  // the other bones that grow from a cartilage model (vertebrae, ribs, the hip bone, the scapula, the sacrum): they have growth
+  // plates of their own, but the fracture scene draws a long-bone shaft, so it is not offered from them (MX7-C)
+  { tissue: /^bone$/, to: [{ to: 'bone', why: 'compact and spongy bone, with marrow' }, { to: 'osteocytes', why: 'the real osteocyte network' }], beside: [{ to: 'remodel', why: 'how bone is renewed: osteoclasts and osteoblasts' }, { to: 'growthplate', why: 'how bone grows from a cartilage plate (drawn on a long bone; this bone has plates of its own)' }] },
   // the auricle, but its lobule (fat and skin, no cartilage): skin over a plate of elastic cartilage
   { name: /^(helix|antihelix|crura of antihelix|tragus|antitragus|concha of auricle|cavity of concha|cymba conchae|eminentia conchae|eminentia scaphae|eminentia fossae triangularis|fossa antihelica|triangular fossa|anterior notch of auricle|intertragic incisure)$/i, system: ['integumentary'], to: [{ to: 'elastic', why: 'the elastic cartilage that shapes the ear' }, { to: 'skin', why: 'the skin over it' }] },
   { name: /^(palm|sole|heel region|palmar surfaces of digits of hand|plantar surfaces of digits of foot)$/i, system: ['integumentary'], to: [{ to: 'thickskin', why: 'thick skin: the stratum lucidum, friction ridges and no hair' }, { to: 'touch', why: 'real nerve endings of touch' }], beside: [{ to: 'skin', why: 'thin skin, with hair, to compare' }] },
@@ -256,8 +336,10 @@ export const DEEPER: Record<string, { to: Step[]; beside?: Step[] }> = {
 
 /** the first row of ENTRY that a structure (or the opened organ it is in) matches */
 export function entryFor(o: Structure | null, organ?: string): Row {
+  // an opened organ goes by its own row, whatever its first part is (the part rows above it are for parts picked out)
+  const own = organ ? ENTRY.find((r) => r.organ?.includes(organ)) : undefined;
+  if (own) return own;
   for (const r of ENTRY) {
-    if (organ && r.organ?.includes(organ)) return r;
     if (!o) continue;
     const any = r.name || r.system || r.tissue;
     if (any && (!r.name || r.name.test(o.name) || o.parents.some((p) => r.name!.test(p))) && (!r.system || r.system.includes(o.system)) && (!r.tissue || r.tissue.test(o.tissue))) return r;

@@ -154,6 +154,6 @@ function inToOut(): Motion {
 export const scene: MicroScene = {
   key: 'neurons', title: 'Real neurons: five traced cells', view: [0.15, 0.05, 1], organ: ['Brain'], study: ['nervous'], first: 'Pyramidal cell: basal dendrites', wide: 1.25, build: neurons, motion: inToOut(),
   names: ["Pyramidal cell: cell body", "Pyramidal cell: apical dendrite", "Pyramidal cell: basal dendrites", "Pyramidal cell: axon", "Purkinje cell: cell body", "Purkinje cell: dendritic fan", "Motor neuron: cell body", "Motor neuron: dendrites", "Motor neuron: axon", "Retinal ganglion cell: cell body", "Retinal ganglion cell: dendrites", "Mitral cell: cell body", "Mitral cell: primary dendrite and tuft", "Mitral cell: lateral dendrites", "Mitral cell: axon"],
-  of: (o) => o.system === 'nervous' && (o.tissue === 'brain' || /spinal cord|retina|olfactory/i.test(o.name)),
+  of: () => false,                 // real cells from five regions: offered on the routes (zoom.ts), not as what one structure is made of
   blurb: 'Five real nerve cells, traced branch by branch under the microscope and shown at one scale: a pyramidal cell, a Purkinje cell, a motor neuron, a retinal ganglion cell and a mitral cell.',
 };

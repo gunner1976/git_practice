@@ -560,7 +560,14 @@ def classify(obj, rules, default, cfg=None, system=None):
         dominant = 'skin'
     if by_name in (cfg or {}).get('name_dominant', []) and by_name in classes:
         dominant = by_name                            # a carpal named as a bone is bone, though its cartilage facets have more faces
+    if system == 'muscular' and dominant == 'tendon' and 'muscle' in classes and not MUSCLE_NOT_TENDON.search(name):
+        dominant = 'muscle'                           # a muscle whose long tendon has more faces than its belly is still a muscle (MX7-A)
     return dominant, slots, classes
+
+
+# names of muscular-system structures that are a tendon or a fibrous band themselves, not a muscle with a tendon (MX7-A):
+# the calcaneal tendon, the common tendinous ring, the epicranial aponeurosis, the iliotibial tract, the trochlea, sheaths
+MUSCLE_NOT_TENDON = re.compile(r'\btendon\b|tendinous|aponeurosis|\btract\b|\bring\b|trochlea|sheath', re.I)
 
 
 def build_system(sysname, spec, cfg, args, descriptions, manifest, out_dir, tiles_dir):

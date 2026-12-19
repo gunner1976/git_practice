@@ -151,6 +151,6 @@ function cycle(): Motion {
 export const scene: MicroScene = {
   key: 'corti', title: 'Organ of Corti (hearing)', view: [0.25, 0.3, 1], study: ['nervous'], organ: ['Ear'], build: corti, first: 'Outer hair cells', wide: 7, motion: cycle(),
   names: ["Inner hair cells", "Outer hair cells", "Stereocilia (hair bundles)", "Tectorial membrane", "Basilar membrane", "Pillar cells (tunnel of Corti)", "Supporting cells", "Cochlear nerve fibres and spiral ganglion", "Bony spiral lamina", "Spiral limbus"],
-  of: (o) => /cochlea/i.test(o.name),
+  of: (o) => /cochlea/i.test(o.name) && !/nucle|nerve/i.test(o.name),
   blurb: 'A slice of the hearing organ in the cochlea: hair cells on the basilar membrane, under the tectorial membrane, and the nerve fibres that leave them.',
 };

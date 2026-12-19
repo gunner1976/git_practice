@@ -87,6 +87,17 @@ on those slots; the loader treats a slot class that the manifest no longer lists
 for the organ as stale and gives it the organ's class and that class's own texture
 from the same file (`loader.ts`). A later re-export makes that path unused.
 
+Round 8: a fourth slip. Eighteen skeletal muscles (36 meshes: the semitendinosus, plantaris, palmaris longus,
+tibialis posterior, the long and short digital flexors and extensor digitorum, fibularis tertius, abductor hallucis,
+adductor magnus, two parts of trapezius and four small muscles of the face) have a white tendon slot with more faces
+than the red belly, so the organ came out as `tendon`. `classify()` now keeps such a mesh a muscle when it is in the
+muscular system and has a muscle slot, unless its name says it is itself a tendon or a band (tendon, tendinous,
+aponeurosis, tract, ring, trochlea, sheath: the calcaneal tendon, the iliotibial tract and the common tendinous ring
+stay tendon). The rule was replayed over the manifest in the same way: only those 36 `tissue` fields changed (the
+slot classes, and so the models and the loader, are unchanged). The semitendinosus's description is replaced (in
+`pipeline/data/description_overrides.json`, mirrored into its six manifest entries): the atlas's said the sciatic
+nerve branches into the deep fibular and tibial nerves; it divides into the tibial and common fibular nerves.
+
 Textures: the tissue materials are authored procedurally in Blender nodes
 (fibres, cavities, colour variation, bump) and baked to tileable albedo /
 normal / roughness maps per tissue class. Per-organ maps are the AO bake. Full
@@ -205,7 +216,28 @@ page does both.
   the other way. Back, the card's ×, a rung of the list or a double tap on empty space go back up; the body comes back
   exactly as it was. Two fingers on the screen (a pinch) never count as a tap, and the page does not zoom itself on a
   double tap. `node scripts/check-zoom.mjs` checks both tables: every scene named exists, every part pattern names a
-  part of its scene, every scene has a scale and can be reached from the body.
+  part of its scene, every scene has a scale and can be reached from the body. It also checks that about a hundred
+  names that a loose pattern, a parent group or a tissue class once sent astray go first where they should (the
+  vestibule of the vagina to skin, not the cochlea; the ossicles to bone; the trachea to the airway wall, not alveoli;
+  the pleura and the heart valves not to tendon; a muscle with a long tendon, such as the semitendinosus, to its muscle
+  fibres), and that the scene a structure is "made of" (the card's **Under the microscope** button: a scene's `of`) is
+  always one of the scenes its row goes down to. An opened organ goes by its own row, whatever its first part is.
+  Shared tests for "made of" (the cerebral cortex, the cerebellum, the spinal cord, the CSF spaces, thick skin) are in
+  `web/src/micro/parts.ts`, so the scenes do not claim each other's structures.
+
+  **What has no scene of its own**, and where it goes instead, with the reason said on the route: the **pleura**, the
+  **serous pericardium** and the **peritoneum** of the omenta, mesenteries and broad ligament (mesothelium, one layer of
+  flat cells on thin connective tissue) go to the alveoli under the pleura, to dense connective tissue for the
+  fibrous pericardium, and to fat or vessels for the peritoneal folds; a **heart valve cusp** (endothelium over a
+  collagen fibrosa, a spongiosa and an elastic ventricularis, with valvular interstitial cells and no vessels) goes to
+  the endothelium of the vessels scene, with dense connective tissue beside it; the **ependyma** of the ventricles and
+  the **choroid plexus** go to the blood–brain barrier scene, which tells the blood–CSF barrier beside it; the
+  **hippocampus** (three-layered archicortex) and the brainstem and deep nuclei go to real traced neurons, with the
+  six-layered neocortex only beside, to compare; brain white matter goes to the neuron (whose myelin is drawn from
+  Schwann cells; in the brain it is made by oligodendrocytes, as the route says); the **lacrimal gland** and the
+  **salivary and bulbourethral glands** go to the generic cell; the **tympanic membrane** to skin (its outer layer);
+  the **cornea, lens and sclera** still to the retina (a known gap); and the **vagina and labia minora** to the
+  generic cell.
 - **Under the microscope.** A hundred and twenty scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of three kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple

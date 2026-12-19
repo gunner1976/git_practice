@@ -339,6 +339,6 @@ function beat(): Motion {
 export const scene: MicroScene = {
   key: 'cardiac', title: 'Cardiac muscle', view: [0.7, 0.55, 1], organ: 'Heart', study: ['circulatory', 'muscular'], first: 'Sarcolemma', build: cardiac, motion: beat(),
   names: ["Cardiac muscle cell (myocyte)", "Intercalated disc", "Intercalated disc (face)", "Desmosome", "Gap junction", "Sarcolemma", "T tubule", "Sarcoplasmic reticulum", "Myofibril", "Z line", "Mitochondrion", "Nucleus", "Capillary"],
-  of: (o) => o.system === 'cardiovascular' && o.tissue === 'heart',
+  of: (o) => o.system === 'cardiovascular' && o.tissue === 'heart' && !/sinoatrial|sinuatrial/i.test(o.name),
   blurb: 'The muscle of the heart wall, built to measured sizes. One cell is opened, and around its nucleus the near half of its contents is taken out as well.',
 };

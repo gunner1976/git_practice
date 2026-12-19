@@ -46532,7 +46532,7 @@
    "source_material": "Origin-Flexion",
    "optional": false,
    "tris_source": 796,
-   "description": "The semitendinosus is a long superficial muscle in the back of the thigh. It is so named because it has a very long tendon of insertion. It lies posteromedially in the thigh, superficial to the semimembranosus. == Structure == The semitendinosus, remarkable for the great length of its tendon of insertion, is situated at the posterior and medial aspect of the thigh. It arises from the lower and medial impression on the upper part of the tuberosity of the ischium, by a tendon common to it and the long head of the biceps femoris; it also arises from an aponeurosis which connects the adjacent surfaces of the two muscles to the extent of about 7.5 cm. from their origin. The muscle is fusiform and ends a little below the middle of the thigh in a long round tendon which lies along the medial side of the popliteal fossa; it then curves around the medial condyle of the tibia and passes over the medial collateral ligament of the knee-joint, from which it is separated by a bursa, and is inserted into the upper part of the medial surface of the body of the tibia, nearly as far forward as its anterior crest. The semitendinosus is more superficial than the semimembranosus (with which it shares very close insertion and attachment points). However, because the semimembranosus is wider and flatter than the semitendinosus, it is still possible to palpate the semimembranosus directly. At its insertion it gives off from its lower border a prolongation to the deep fascia of the leg and lies behind the tendon of the sartorius, and below that of the gracilis, to which it is united. These three tendons form what is known as the pes anserinus, so named because it looks like the foot of a goose. === Innervation === A lower motor neuron exits to the sacral plexus exiting through the spinal levels L5-S2. From the sacral plexus, the lower motor neuron travels down the sciatic nerve. The sciatic nerve branches into the deep fibular nerve and the tibial nerve. The tibial nerve innervates the semitendinosus as well as the other hamstring muscles, the semimembranosus and biceps femoris. == Function == The semitendinosus muscle is one of three hamstring muscles that are located at the back of the thigh. The other two are the semimembranosus muscle and the biceps femoris. The semitendinosus muscle lies between the other two. These three muscles work collectively to flex the knee and extend the hip. The muscle also helps to medially rotate the tibia on the femur when the knee is flexed and medially rotate the femur when the hip is extended. It counteracts forward bending at the hips as well. == Clinical significance == Along with patellar ligament and quadriceps femoris, semitendinosus/gracilis (STG) tendon autografts has been used commonly and successfully for anterior cruciate ligament reconstruction. Sufficient graft size could typically be obtained using either a semitendinosus/gracilis tendon double-bundle technique, or a quadruple-bundle technique using a single tendon. https://en.wikipedia.org/wiki/Semitendinosus_muscle",
+   "description": "The most superficial of the medial hamstrings, behind the semimembranosus. It arises from the ischial tuberosity by a tendon shared with the long head of the biceps femoris and ends below mid-thigh in a long, round tendon (hence its name), which curves behind the medial condyle of the tibia to insert on the upper medial surface of the tibia behind sartorius and below gracilis: the pes anserinus. It extends the hip and flexes the knee, and turns the flexed leg inwards. Nerve: the tibial part of the sciatic nerve (L5 to S2); the sciatic divides into the tibial and common fibular nerves, usually at the top of the popliteal fossa. Its tendon, often with gracilis, is a common graft for reconstructing the anterior cruciate ligament.",
    "bbox": {
     "min": [
      -0.0598,
@@ -48029,7 +48029,7 @@
    "source_material": "Origin-Flexion",
    "optional": false,
    "tris_source": 796,
-   "description": "The semitendinosus is a long superficial muscle in the back of the thigh. It is so named because it has a very long tendon of insertion. It lies posteromedially in the thigh, superficial to the semimembranosus. == Structure == The semitendinosus, remarkable for the great length of its tendon of insertion, is situated at the posterior and medial aspect of the thigh. It arises from the lower and medial impression on the upper part of the tuberosity of the ischium, by a tendon common to it and the long head of the biceps femoris; it also arises from an aponeurosis which connects the adjacent surfaces of the two muscles to the extent of about 7.5 cm. from their origin. The muscle is fusiform and ends a little below the middle of the thigh in a long round tendon which lies along the medial side of the popliteal fossa; it then curves around the medial condyle of the tibia and passes over the medial collateral ligament of the knee-joint, from which it is separated by a bursa, and is inserted into the upper part of the medial surface of the body of the tibia, nearly as far forward as its anterior crest. The semitendinosus is more superficial than the semimembranosus (with which it shares very close insertion and attachment points). However, because the semimembranosus is wider and flatter than the semitendinosus, it is still possible to palpate the semimembranosus directly. At its insertion it gives off from its lower border a prolongation to the deep fascia of the leg and lies behind the tendon of the sartorius, and below that of the gracilis, to which it is united. These three tendons form what is known as the pes anserinus, so named because it looks like the foot of a goose. === Innervation === A lower motor neuron exits to the sacral plexus exiting through the spinal levels L5-S2. From the sacral plexus, the lower motor neuron travels down the sciatic nerve. The sciatic nerve branches into the deep fibular nerve and the tibial nerve. The tibial nerve innervates the semitendinosus as well as the other hamstring muscles, the semimembranosus and biceps femoris. == Function == The semitendinosus muscle is one of three hamstring muscles that are located at the back of the thigh. The other two are the semimembranosus muscle and the biceps femoris. The semitendinosus muscle lies between the other two. These three muscles work collectively to flex the knee and extend the hip. The muscle also helps to medially rotate the tibia on the femur when the knee is flexed and medially rotate the femur when the hip is extended. It counteracts forward bending at the hips as well. == Clinical significance == Along with patellar ligament and quadriceps femoris, semitendinosus/gracilis (STG) tendon autografts has been used commonly and successfully for anterior cruciate ligament reconstruction. Sufficient graft size could typically be obtained using either a semitendinosus/gracilis tendon double-bundle technique, or a quadruple-bundle technique using a single tendon. https://en.wikipedia.org/wiki/Semitendinosus_muscle",
+   "description": "The most superficial of the medial hamstrings, behind the semimembranosus. It arises from the ischial tuberosity by a tendon shared with the long head of the biceps femoris and ends below mid-thigh in a long, round tendon (hence its name), which curves behind the medial condyle of the tibia to insert on the upper medial surface of the tibia behind sartorius and below gracilis: the pes anserinus. It extends the hip and flexes the knee, and turns the flexed leg inwards. Nerve: the tibial part of the sciatic nerve (L5 to S2); the sciatic divides into the tibial and common fibular nerves, usually at the top of the popliteal fossa. Its tendon, often with gracilis, is a common graft for reconstructing the anterior cruciate ligament.",
    "bbox": {
     "min": [
      0.0405,
@@ -49322,7 +49322,7 @@
    "source_material": "End-Flexion",
    "optional": false,
    "tris_source": 464,
-   "description": "The semitendinosus is a long superficial muscle in the back of the thigh. It is so named because it has a very long tendon of insertion. It lies posteromedially in the thigh, superficial to the semimembranosus. == Structure == The semitendinosus, remarkable for the great length of its tendon of insertion, is situated at the posterior and medial aspect of the thigh. It arises from the lower and medial impression on the upper part of the tuberosity of the ischium, by a tendon common to it and the long head of the biceps femoris; it also arises from an aponeurosis which connects the adjacent surfaces of the two muscles to the extent of about 7.5 cm. from their origin. The muscle is fusiform and ends a little below the middle of the thigh in a long round tendon which lies along the medial side of the popliteal fossa; it then curves around the medial condyle of the tibia and passes over the medial collateral ligament of the knee-joint, from which it is separated by a bursa, and is inserted into the upper part of the medial surface of the body of the tibia, nearly as far forward as its anterior crest. The semitendinosus is more superficial than the semimembranosus (with which it shares very close insertion and attachment points). However, because the semimembranosus is wider and flatter than the semitendinosus, it is still possible to palpate the semimembranosus directly. At its insertion it gives off from its lower border a prolongation to the deep fascia of the leg and lies behind the tendon of the sartorius, and below that of the gracilis, to which it is united. These three tendons form what is known as the pes anserinus, so named because it looks like the foot of a goose. === Innervation === A lower motor neuron exits to the sacral plexus exiting through the spinal levels L5-S2. From the sacral plexus, the lower motor neuron travels down the sciatic nerve. The sciatic nerve branches into the deep fibular nerve and the tibial nerve. The tibial nerve innervates the semitendinosus as well as the other hamstring muscles, the semimembranosus and biceps femoris. == Function == The semitendinosus muscle is one of three hamstring muscles that are located at the back of the thigh. The other two are the semimembranosus muscle and the biceps femoris. The semitendinosus muscle lies between the other two. These three muscles work collectively to flex the knee and extend the hip. The muscle also helps to medially rotate the tibia on the femur when the knee is flexed and medially rotate the femur when the hip is extended. It counteracts forward bending at the hips as well. == Clinical significance == Along with patellar ligament and quadriceps femoris, semitendinosus/gracilis (STG) tendon autografts has been used commonly and successfully for anterior cruciate ligament reconstruction. Sufficient graft size could typically be obtained using either a semitendinosus/gracilis tendon double-bundle technique, or a quadruple-bundle technique using a single tendon. https://en.wikipedia.org/wiki/Semitendinosus_muscle",
+   "description": "The most superficial of the medial hamstrings, behind the semimembranosus. It arises from the ischial tuberosity by a tendon shared with the long head of the biceps femoris and ends below mid-thigh in a long, round tendon (hence its name), which curves behind the medial condyle of the tibia to insert on the upper medial surface of the tibia behind sartorius and below gracilis: the pes anserinus. It extends the hip and flexes the knee, and turns the flexed leg inwards. Nerve: the tibial part of the sciatic nerve (L5 to S2); the sciatic divides into the tibial and common fibular nerves, usually at the top of the popliteal fossa. Its tendon, often with gracilis, is a common graft for reconstructing the anterior cruciate ligament.",
    "bbox": {
     "min": [
      -0.0636,
@@ -50682,7 +50682,7 @@
    "source_material": "End-Flexion",
    "optional": false,
    "tris_source": 464,
-   "description": "The semitendinosus is a long superficial muscle in the back of the thigh. It is so named because it has a very long tendon of insertion. It lies posteromedially in the thigh, superficial to the semimembranosus. == Structure == The semitendinosus, remarkable for the great length of its tendon of insertion, is situated at the posterior and medial aspect of the thigh. It arises from the lower and medial impression on the upper part of the tuberosity of the ischium, by a tendon common to it and the long head of the biceps femoris; it also arises from an aponeurosis which connects the adjacent surfaces of the two muscles to the extent of about 7.5 cm. from their origin. The muscle is fusiform and ends a little below the middle of the thigh in a long round tendon which lies along the medial side of the popliteal fossa; it then curves around the medial condyle of the tibia and passes over the medial collateral ligament of the knee-joint, from which it is separated by a bursa, and is inserted into the upper part of the medial surface of the body of the tibia, nearly as far forward as its anterior crest. The semitendinosus is more superficial than the semimembranosus (with which it shares very close insertion and attachment points). However, because the semimembranosus is wider and flatter than the semitendinosus, it is still possible to palpate the semimembranosus directly. At its insertion it gives off from its lower border a prolongation to the deep fascia of the leg and lies behind the tendon of the sartorius, and below that of the gracilis, to which it is united. These three tendons form what is known as the pes anserinus, so named because it looks like the foot of a goose. === Innervation === A lower motor neuron exits to the sacral plexus exiting through the spinal levels L5-S2. From the sacral plexus, the lower motor neuron travels down the sciatic nerve. The sciatic nerve branches into the deep fibular nerve and the tibial nerve. The tibial nerve innervates the semitendinosus as well as the other hamstring muscles, the semimembranosus and biceps femoris. == Function == The semitendinosus muscle is one of three hamstring muscles that are located at the back of the thigh. The other two are the semimembranosus muscle and the biceps femoris. The semitendinosus muscle lies between the other two. These three muscles work collectively to flex the knee and extend the hip. The muscle also helps to medially rotate the tibia on the femur when the knee is flexed and medially rotate the femur when the hip is extended. It counteracts forward bending at the hips as well. == Clinical significance == Along with patellar ligament and quadriceps femoris, semitendinosus/gracilis (STG) tendon autografts has been used commonly and successfully for anterior cruciate ligament reconstruction. Sufficient graft size could typically be obtained using either a semitendinosus/gracilis tendon double-bundle technique, or a quadruple-bundle technique using a single tendon. https://en.wikipedia.org/wiki/Semitendinosus_muscle",
+   "description": "The most superficial of the medial hamstrings, behind the semimembranosus. It arises from the ischial tuberosity by a tendon shared with the long head of the biceps femoris and ends below mid-thigh in a long, round tendon (hence its name), which curves behind the medial condyle of the tibia to insert on the upper medial surface of the tibia behind sartorius and below gracilis: the pes anserinus. It extends the hip and flexes the knee, and turns the flexed leg inwards. Nerve: the tibial part of the sciatic nerve (L5 to S2); the sciatic divides into the tibial and common fibular nerves, usually at the top of the popliteal fossa. Its tendon, often with gracilis, is a common graft for reconstructing the anterior cruciate ligament.",
    "bbox": {
     "min": [
      0.044,
@@ -66190,7 +66190,7 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -66298,7 +66298,7 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -66334,7 +66334,7 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -66514,7 +66514,7 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -66658,7 +66658,7 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -66766,7 +66766,7 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -66802,7 +66802,7 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -66982,7 +66982,7 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -70350,7 +70350,7 @@
     "Hypaxial muscles of back.g",
     "Dorsal part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -70420,7 +70420,7 @@
     "Hypaxial muscles of back.g",
     "Dorsal part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -70455,7 +70455,7 @@
     "Hypaxial muscles of back.g",
     "Dorsal part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -70525,7 +70525,7 @@
     "Hypaxial muscles of back.g",
     "Dorsal part of muscular system.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -76263,7 +76263,7 @@
     "Muscles of upper limb.g",
     "Muscular system of upper limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -76299,7 +76299,7 @@
     "Muscles of upper limb.g",
     "Muscular system of upper limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -76371,7 +76371,7 @@
     "Muscles of upper limb.g",
     "Muscular system of upper limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -76443,7 +76443,7 @@
     "Muscles of upper limb.g",
     "Muscular system of upper limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -76551,7 +76551,7 @@
     "Muscles of upper limb.g",
     "Muscular system of upper limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -76659,7 +76659,7 @@
     "Muscles of upper limb.g",
     "Muscular system of upper limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -76767,7 +76767,7 @@
     "Muscles of upper limb.g",
     "Muscular system of upper limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -76803,7 +76803,7 @@
     "Muscles of upper limb.g",
     "Muscular system of upper limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -79797,7 +79797,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -79805,7 +79805,7 @@
    "source_material": "Tendon, Flexion",
    "optional": false,
    "tris_source": 4316,
-   "description": "The semitendinosus is a long superficial muscle in the back of the thigh. It is so named because it has a very long tendon of insertion. It lies posteromedially in the thigh, superficial to the semimembranosus. == Structure == The semitendinosus, remarkable for the great length of its tendon of insertion, is situated at the posterior and medial aspect of the thigh. It arises from the lower and medial impression on the upper part of the tuberosity of the ischium, by a tendon common to it and the long head of the biceps femoris; it also arises from an aponeurosis which connects the adjacent surfaces of the two muscles to the extent of about 7.5 cm. from their origin. The muscle is fusiform and ends a little below the middle of the thigh in a long round tendon which lies along the medial side of the popliteal fossa; it then curves around the medial condyle of the tibia and passes over the medial collateral ligament of the knee-joint, from which it is separated by a bursa, and is inserted into the upper part of the medial surface of the body of the tibia, nearly as far forward as its anterior crest. The semitendinosus is more superficial than the semimembranosus (with which it shares very close insertion and attachment points). However, because the semimembranosus is wider and flatter than the semitendinosus, it is still possible to palpate the semimembranosus directly. At its insertion it gives off from its lower border a prolongation to the deep fascia of the leg and lies behind the tendon of the sartorius, and below that of the gracilis, to which it is united. These three tendons form what is known as the pes anserinus, so named because it looks like the foot of a goose. === Innervation === A lower motor neuron exits to the sacral plexus exiting through the spinal levels L5-S2. From the sacral plexus, the lower motor neuron travels down the sciatic nerve. The sciatic nerve branches into the deep fibular nerve and the tibial nerve. The tibial nerve innervates the semitendinosus as well as the other hamstring muscles, the semimembranosus and biceps femoris. == Function == The semitendinosus muscle is one of three hamstring muscles that are located at the back of the thigh. The other two are the semimembranosus muscle and the biceps femoris. The semitendinosus muscle lies between the other two. These three muscles work collectively to flex the knee and extend the hip. The muscle also helps to medially rotate the tibia on the femur when the knee is flexed and medially rotate the femur when the hip is extended. It counteracts forward bending at the hips as well. == Clinical significance == Along with patellar ligament and quadriceps femoris, semitendinosus/gracilis (STG) tendon autografts has been used commonly and successfully for anterior cruciate ligament reconstruction. Sufficient graft size could typically be obtained using either a semitendinosus/gracilis tendon double-bundle technique, or a quadruple-bundle technique using a single tendon. https://en.wikipedia.org/wiki/Semitendinosus_muscle",
+   "description": "The most superficial of the medial hamstrings, behind the semimembranosus. It arises from the ischial tuberosity by a tendon shared with the long head of the biceps femoris and ends below mid-thigh in a long, round tendon (hence its name), which curves behind the medial condyle of the tibia to insert on the upper medial surface of the tibia behind sartorius and below gracilis: the pes anserinus. It extends the hip and flexes the knee, and turns the flexed leg inwards. Nerve: the tibial part of the sciatic nerve (L5 to S2); the sciatic divides into the tibial and common fibular nerves, usually at the top of the popliteal fossa. Its tendon, often with gracilis, is a common graft for reconstructing the anterior cruciate ligament.",
    "bbox": {
     "min": [
      -0.0689,
@@ -79867,7 +79867,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -79875,7 +79875,7 @@
    "source_material": "Tendon, Flexion",
    "optional": false,
    "tris_source": 4316,
-   "description": "The semitendinosus is a long superficial muscle in the back of the thigh. It is so named because it has a very long tendon of insertion. It lies posteromedially in the thigh, superficial to the semimembranosus. == Structure == The semitendinosus, remarkable for the great length of its tendon of insertion, is situated at the posterior and medial aspect of the thigh. It arises from the lower and medial impression on the upper part of the tuberosity of the ischium, by a tendon common to it and the long head of the biceps femoris; it also arises from an aponeurosis which connects the adjacent surfaces of the two muscles to the extent of about 7.5 cm. from their origin. The muscle is fusiform and ends a little below the middle of the thigh in a long round tendon which lies along the medial side of the popliteal fossa; it then curves around the medial condyle of the tibia and passes over the medial collateral ligament of the knee-joint, from which it is separated by a bursa, and is inserted into the upper part of the medial surface of the body of the tibia, nearly as far forward as its anterior crest. The semitendinosus is more superficial than the semimembranosus (with which it shares very close insertion and attachment points). However, because the semimembranosus is wider and flatter than the semitendinosus, it is still possible to palpate the semimembranosus directly. At its insertion it gives off from its lower border a prolongation to the deep fascia of the leg and lies behind the tendon of the sartorius, and below that of the gracilis, to which it is united. These three tendons form what is known as the pes anserinus, so named because it looks like the foot of a goose. === Innervation === A lower motor neuron exits to the sacral plexus exiting through the spinal levels L5-S2. From the sacral plexus, the lower motor neuron travels down the sciatic nerve. The sciatic nerve branches into the deep fibular nerve and the tibial nerve. The tibial nerve innervates the semitendinosus as well as the other hamstring muscles, the semimembranosus and biceps femoris. == Function == The semitendinosus muscle is one of three hamstring muscles that are located at the back of the thigh. The other two are the semimembranosus muscle and the biceps femoris. The semitendinosus muscle lies between the other two. These three muscles work collectively to flex the knee and extend the hip. The muscle also helps to medially rotate the tibia on the femur when the knee is flexed and medially rotate the femur when the hip is extended. It counteracts forward bending at the hips as well. == Clinical significance == Along with patellar ligament and quadriceps femoris, semitendinosus/gracilis (STG) tendon autografts has been used commonly and successfully for anterior cruciate ligament reconstruction. Sufficient graft size could typically be obtained using either a semitendinosus/gracilis tendon double-bundle technique, or a quadruple-bundle technique using a single tendon. https://en.wikipedia.org/wiki/Semitendinosus_muscle",
+   "description": "The most superficial of the medial hamstrings, behind the semimembranosus. It arises from the ischial tuberosity by a tendon shared with the long head of the biceps femoris and ends below mid-thigh in a long, round tendon (hence its name), which curves behind the medial condyle of the tibia to insert on the upper medial surface of the tibia behind sartorius and below gracilis: the pes anserinus. It extends the hip and flexes the knee, and turns the flexed leg inwards. Nerve: the tibial part of the sciatic nerve (L5 to S2); the sciatic divides into the tibial and common fibular nerves, usually at the top of the popliteal fossa. Its tendon, often with gracilis, is a common graft for reconstructing the anterior cruciate ligament.",
    "bbox": {
     "min": [
      0.0326,
@@ -79938,7 +79938,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -80184,7 +80184,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -80569,7 +80569,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -80674,7 +80674,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -81171,7 +81171,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -81207,7 +81207,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -81243,7 +81243,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -81315,7 +81315,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -81387,7 +81387,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -81459,7 +81459,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -81600,7 +81600,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -81740,7 +81740,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -81950,7 +81950,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"
@@ -82090,7 +82090,7 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "tendon",
+   "tissue": "muscle",
    "tissues": [
     "muscle",
     "tendon"

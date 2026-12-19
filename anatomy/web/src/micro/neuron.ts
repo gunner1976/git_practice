@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { blob, rng, merge, V, tube, stick, sample, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
+import { cerebellar, cortical, csfSpace, ofCord } from './parts.ts';
 import { HH, hhAt, hhRun, pulse, spikes, threshold } from './hh.ts';
 
 /**
@@ -264,6 +265,6 @@ function actionPotential(): Motion {
 export const scene: MicroScene = {
   key: 'neuron', title: 'Neuron', view: [0.3, 0.1, 1], organ: ['Spine'], study: ['nervous'], first: 'Cell body (soma)', wide: 9, build: neuron, motion: actionPotential(),
   names: ["Cell body (soma)", "Nucleus", "Dendrites", "Incoming synapses", "Axon hillock", "Axon", "Myelin sheath", "Node of Ranvier", "Schwann cell", "Axon terminals", "Muscle fibre (the cell it signals to)"],
-  of: (o) => o.system === 'nervous' && (o.tissue === 'nerve' || o.tissue === 'brain' || o.tissue === 'white_matter'),
+  of: (o) => o.system === 'nervous' && (o.tissue === 'nerve' || ((o.tissue === 'brain' || o.tissue === 'white_matter') && !cerebellar(o) && !ofCord(o) && !cortical(o) && !csfSpace(o))),
   blurb: 'A motor neuron: cell body and dendrites, and the first three millimetres of its myelinated axon, down to its terminals on a muscle fibre.',
 };

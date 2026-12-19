@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { blob, merge, V as Vraw, tube, loop, plate, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
+import { ofCord } from './parts.ts';
 
 /**
  * A segment of the spinal cord with its roots, and a reflex arc. The segment is L4, in the lumbar enlargement: the
@@ -201,6 +202,6 @@ function reflexArc(): Motion {
 export const scene: MicroScene = {
   key: 'cord', title: 'Spinal cord (L4) and the knee jerk', view: [0.2, 0.3, 1], study: ['nervous'], organ: ['Spine'], build: cord, motion: reflexArc(),
   names: ["Dorsal horn", "Ventral horn", "Intermediate grey matter", "White matter", "Gracile fasciculus (dorsal column)", "Lateral corticospinal tract", "Lateral spinothalamic tract", "Central canal", "Dorsal root", "Dorsal root ganglion", "Ventral root", "Spinal nerve", "Break: roots cut short", "Dura mater", "Sensory neuron", "Motor neuron", "Interneuron"],
-  of: (o) => /^spinal cord/i.test(o.name),
+  of: (o) => ofCord(o),
   blurb: 'A lumbar segment of the spinal cord (L4, the level of the knee jerk) cut across: grey and white matter with three long tracts marked, the two roots and the ganglion of its spinal nerve, and the three neurons of the reflex.',
 };

@@ -217,6 +217,6 @@ function bending(): Motion {
 export const scene: MicroScene = {
   key: 'joint', title: 'Synovial joint', view: [0.15, 0.1, 1], study: ['skeletal', 'muscular'], organ: ['Knee joint'], build: joint, motion: bending(),
   names: ["Bone ends", "Articular cartilage", "Synovial fluid", "Synovial membrane", "Fibrous capsule", "Ligament", "Tendon", "Muscle", "Epiphyseal line", "Worn cartilage (osteoarthritis)", "Osteophytes", "Subchondral sclerosis", "Inflamed synovium (synovitis)", "Pannus", "Marginal erosions"],
-  of: (o) => /meniscotibial|cruciate|collateral ligament|articular/i.test(o.name) && !/articular disc/i.test(o.name),
+  of: (o) => /meniscotibial|cruciate|collateral ligament|articular/i.test(o.name) && !/articular disc|articularis/i.test(o.name),
   blurb: 'A slice through a movable joint: bone ends capped with cartilage, the fluid-filled cavity and its lining, the capsule, a ligament, and a tendon crossing from its muscle. Its motion bends it, then shows the same joint with osteoarthritis (worn cartilage, osteophytes, subchondral sclerosis) and with rheumatoid arthritis (synovitis, pannus, marginal erosions).',
 };

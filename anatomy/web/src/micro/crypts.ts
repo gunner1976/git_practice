@@ -94,6 +94,6 @@ export const scene: MicroScene = {
   key: 'crypts', title: 'Colon wall: a real block with its crypts', view: [0.3, 0.25, 1], study: ['digestive'], organ: ['Digestive canal'], build: crypts,
   first: 'Crypts of Lieberkühn (whole, as casts of their dark inside)', wide: 2.4,
   names: ["Crypts of Lieberkühn (whole, as casts of their dark inside)", "Mucosa (cut open: the crypts are the holes)", "Muscularis mucosae (the smooth sheet where it lies)", "Submucosa (cut open)", "Vessels of the submucosa (the larger ones)", "Circular muscle (the first of the muscle coat)"],
-  of: (o) => /colon|caecum|rectum/i.test(o.name),
+  of: (o) => /colon|caecum|rectum/i.test(o.name) && !/^meso/i.test(o.name),
   blurb: 'A block 1.2 mm across of a real human colon wall, from synchrotron X-ray tomography: the crypts standing side by side as straight tubes, 85 to the square millimetre, the mucosa cut open, the thin smooth sheet under it, the submucosa with its larger vessels, and the first of the muscle coat.',
 };

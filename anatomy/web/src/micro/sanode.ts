@@ -265,6 +265,6 @@ function pacemaker(): Motion {
 export const scene: MicroScene = {
   key: 'sanode', title: 'Pacemaker cell of the SA node', view: [0.1, 0.35, 1], study: ['circulatory'], organ: ['Heart'], build: sanode, motion: pacemaker(), first: 'Pacemaker cell', wide: 2.1,
   names: ["Pacemaker cell", "Funny channels (HCN4)", "T-type calcium channels", "L-type calcium channels", "Potassium channels (Kv11.1)", "Acetylcholine-gated channels (M2 and GIRK)", "Beta-1 receptors", "Sodium-calcium exchanger", "Sarcoplasmic reticulum", "Mitochondria", "Myofibrils", "Nucleus", "Gap junction to the atrium", "Neighbouring atrial cell"],
-  of: (o) => /sinoatrial|sinuatrial|crista terminalis/i.test(o.name),
+  of: (o) => o.tissue === 'heart' && /sinoatrial|sinuatrial|crista terminalis/i.test(o.name),
   blurb: 'One cell of the heart\u2019s pacemaker, and the pacemaker potential computed from a published human model: the funny current, T- and L-type calcium, the potassium that brings it back down, and what the vagus and the sympathetic nerves do to the slope.',
 };

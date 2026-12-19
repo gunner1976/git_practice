@@ -175,6 +175,6 @@ function excitation(): Motion {
 export const scene: MicroScene = {
   key: 'myocytes', title: 'Heart muscle cells: a real block', view: [0.2, 0.15, 1], organ: 'Heart', study: ['circulatory', 'muscular'], build: myocytes, motion: excitation(),
   names: ["Myocyte A (upper cell of a row of two)", "Myocyte B (lower cell of that row)", "Myocyte C (behind A, upper cell of a deeper row)", "Myocyte D (lower cell of the deeper row)", "Myocyte E (upper cell of a second row)", "Myocyte F (lower cell of the second row)", "Myocyte G (long and slender, at the left)", "Myocyte H (the longest, at the right)", "Myocyte J (branched, lying across the others)", "End contacts (where intercalated discs would lie)", "Side contacts (cells lying flank to flank)", "Rest of the block (cut open)"],
-  of: (o) => o.system === 'cardiovascular' && o.tissue === 'heart',
+  of: (o) => o.system === 'cardiovascular' && o.tissue === 'heart' && !/sinoatrial|sinuatrial/i.test(o.name),
   blurb: 'A block of real human ventricular muscle imaged by confocal microscopy: nine whole heart muscle cells, each its own stepped and ridged shape, lying end to end and side by side, one of them branched and running across the others, with the rest of the block cut open behind them.',
 };

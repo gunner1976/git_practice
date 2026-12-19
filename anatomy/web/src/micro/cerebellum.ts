@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { blob, rng, merge, V, tube, stick, box, ico, weld, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
+import { cerebellar } from './parts.ts';
 
 /**
  * The cortex of the cerebellum. In micrometres, then enlarged by one factor. "reference": the usual value of
@@ -159,6 +160,6 @@ function circuit(): Motion {
 export const scene: MicroScene = {
   key: 'cerebellum', title: 'Cerebellar cortex', view: [0.2, 0.2, 1], study: ['nervous'], organ: ['Brain'], build: cerebellum, motion: circuit(),
   names: ["Purkinje cells", "Axons of the Purkinje cells", "Granule cells", "Parallel fibres", "Climbing fibre", "Mossy fibres", "Basket and stellate cells", "Golgi cells", "Deep cerebellar nuclei (marker)", "Pia mater and white matter"],
-  of: (o) => /cerebell/i.test(o.name),
+  of: (o) => cerebellar(o),
   blurb: 'The three layers of the cerebellar cortex: Purkinje cells with their flat fans of dendrites, the granule cells and their parallel fibres, and the fibres that climb in from the brainstem.',
 };
