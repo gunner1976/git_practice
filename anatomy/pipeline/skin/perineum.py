@@ -20,8 +20,10 @@ How the skin is changed, without a seam in its photograph:
      take the new points on their shared edges (no T-junctions).
   2. Female only: the floor of the perineum is lifted to where the Visible Human Female's own skin is, measured
      against her own organs (MakeHuman's female is about 3 cm lower there than the scanned body whose pelvis she
-     carries, which left the anus 7 cm below the rectum). The photograph is then spread evenly over the grid again
-     (Topo.relax_uv): divided with the base quads, it had been drawn out in streaks along the lift.
+     carries, which left the anus 7 cm below the rectum). The lift is one smooth field over the ground plan applied
+     as a vertical shear, which cannot fold the skin (lift_floor), and the grid is then smoothed where it lies
+     (Topo.fair_grid, a thin-plate fit held at the coarse mesh). The photograph is then spread evenly over the grid
+     again (Topo.relax_uv): divided with the base quads, it had been drawn out in streaks along the lift.
   3. Openings are cut in that grid and their rims stitched to the canals: the anal canal (modelled), the urethra
      (in-house) and the vagina (scanned). The female's pudendal cleft is cut out and rebuilt as one smooth surface per
      cross-section: the rounded labia majora, their medial faces, the interlabial sulci and the floor of the
@@ -29,6 +31,14 @@ How the skin is changed, without a seam in its photograph:
      (in-house, in female.glb) rise from that floor. Every new polygon takes its photograph from one island of the
      image (class Photo): on the back the image is cut down the midline, and a polygon across that cut smears the
      whole image over itself (which is what had made the anus look spiky and streaked).
+  4. Female only: the skin of the vulva and round it is smoothed once more as one surface, everything joined
+     (fair_vulva), the drawn profiles kept closely, the band from the cut and the grid loosely; the seams to the coarse
+     mesh, the mucosa and the anus's drawn margin are held, so they stay closed and share their normals.
+  (Round 9: before, the patches had stair-steps along the labia majora and over the mons, 12 % of neighbouring
+  triangles of each labium majus meeting at more than 20 degrees. Their causes were the lift, which pressed all the
+  skin under her scanned skin at one (x, z) onto one height and folded the grid; the cut for the cleft, which
+  meandered up the steep wall beside it and left tongues of skin; the fold beside the thigh, taken from the cut's
+  steps station by station; and profiles that kept nearly full width to the very ends of the cleft, ending in caps.)
 Everything chosen rather than measured is named ..._DRAWN.
 """
 import numpy as np, trimesh
@@ -51,6 +61,13 @@ ANORECTAL_BACK_DRAWN = 0.003      # the canal runs down and back from the anorec
 PUCKER_DRAWN = (9,)              # radial folds of the anal margin (corrugator cutis ani): count (their depth: ANUS_RINGS_DRAWN)
 REFINE = 5                        # each quad of the base mesh around the perineum becomes REFINE x REFINE (about 4 mm)
 REFINE_M = 5
+# the female's perineal floor, lifted to the Visible Human Female's skin (lift_floor)
+LIFT_SIDE_DRAWN = (0.014, 0.026)  # the lift fades out between these distances from the midline: the arch between the thighs, not the thighs
+LIFT_FRONT_DRAWN = (0.004, 0.024) # and between these distances in front of the anterior commissure
+LIFT_GRID_DRAWN = 0.001           # the female's lift of the perineal floor is measured on a grid of the ground plan this fine (m)
+LIFT_SMOOTH_DRAWN = 0.003         # and smoothed over this distance (m, a Gaussian's sigma): the scanned skin's own facets and the masks' edges go
+GRID_FAIR_DRAWN = 0.03            # the fine grid is then smoothed (Topo.fair_grid), keeping to where it is with this weight per point against the
+                                  # thin-plate energy (about 2 grid steps of smoothing; points move 0.5 mm at the median, 2 mm at the 95th percentile)
 CLEFT_OPEN_DRAWN = 0.0065         # half the gap between the labia majora at their lips: drawn a little parted, to show the vestibule
 CLEFT_FLOOR_DRAWN = 0.0118       # half the width of the floor of the cleft, from interlabial sulcus to sulcus (the labia minora stand at +-8 mm)
 CLEFT_DEPTH_DRAWN = 0.016         # the lips of the labia majora this far below (out of the body from) the edges of the floor of the vestibule
@@ -59,6 +76,17 @@ LABIUM_MAJUS_DRAWN = (0.0080, 0.0040)  # each labium majus: from its lip to the 
                                   # of the straight line from fold to lip
 VESTIBULE_DRAWN = (0.0085, 0.0025)  # the vestibule proper, inside Hart's line (the base of the labia minora): half its width, and how far
                                   # its middle is recessed into the body; outside the line, to the sulcus, the floor is skin
+# the pudendal cleft (vulva) and the last pass over it (fair_vulva)
+STATION_EVEN_DRAWN = 1.0          # stations along the cleft: evenly spaced in z (1) or at even angles round an ellipse (0, as before)
+PROFILE_RINGS_DRAWN = (12, 14, 4) # points across each station's profile: the convex face of the labium majus, its medial face, the skin of the sulcus (were 8, 9, 3)
+PROFILE_ROUND_DRAWN = 3           # rounds of 1-2-1 smoothing along each profile, rounding its turns at the lip and the interlabial sulcus
+END_TAPER_DRAWN = 0.6             # the cleft's sizes run out smoothly to nothing where the half-ellipse of the cleft falls below this (taper): the last 8 mm
+CUT_LEAN_DRAWN = 0.5              # the cut for the cleft leans out this much in width per height above the fold beside the thigh (and in below it)
+OUT_SMOOTH_DRAWN = 12             # rounds of 1-2-1 smoothing of the fold beside the thigh, station to station
+FAIR_KEEP_DRAWN = (1.0, 0.1, 0.005)  # fair_vulva: how closely the smoothed skin keeps to what was built (weight per point against the thin-plate
+                                  # energy): the labia's medial faces; their convex faces and the sulci; the band from the cut and the grid
+FAIR_ENDS_DRAWN = 0.25            # ... less towards the commissures, over this share of the cleft's half-length
+FAIR_UNFOLD_ROUNDS = 6            # at most this many passes of fair_vulva, each letting the fit go round folds left by the one before
 OUT_IN_DRAWN = 0.12               # the fold beside the thigh starts this share of the way in from the cut towards the lip
 HYMENAL_RING_DRAWN = (0.0010, 0.0016)    # the low rim round the vaginal opening (the hymen or its remnants): height, width
 URETHRAL_PAPILLA_DRAWN = (0.0008, 0.0022)  # the urethral opening stands on a slight mound: height, radius
@@ -72,6 +100,27 @@ URETHRAL_ORIFICE_DRAWN = 0.0032   # radius of the cut around the urethra's end (
 
 def smooth(a, b, x):
     t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+
+
+def fair(X, edges, free, w=None, x0=None):
+    """the smoothest field over a mesh: minimise the sum of the squared umbrella Laplacians (each point's offset from the
+    mean of its neighbours; a thin-plate energy) plus, where w > 0, w * the squared distance to x0. Only the `free`
+    points move; the others are held, and because the energy counts their Laplacians too, the surface meets them with
+    its slope as well as its position (no crease where the free part ends). X: (n,) or (n, d)."""
+    import scipy.sparse as sp, scipy.sparse.linalg as sla
+    X = np.array(X, float); one = X.ndim == 1; X = X[:, None] if one else X
+    n = len(X); e = np.asarray(edges)
+    A = sp.coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(n, n)).tocsr()
+    deg = np.asarray(A.sum(1)).ravel(); used = deg > 0
+    L = (sp.identity(n) - sp.diags(1 / np.maximum(deg, 1)) @ A).tocsr()[used]
+    Q = (L.T @ L).tocsr()
+    if w is not None: Q = Q + sp.diags(np.asarray(w, float))
+    fi = np.nonzero(np.asarray(free) & used)[0]; xi = np.setdiff1d(np.arange(n), fi)
+    rhs = -(Q[fi][:, xi] @ X[xi])
+    if w is not None: rhs = rhs + np.asarray(w, float)[fi, None] * np.asarray(x0 if x0 is not None else X, float).reshape(n, -1)[fi]
+    lu = sla.splu(Q[fi][:, fi].tocsc())
+    X[fi] = np.stack([lu.solve(rhs[:, k]) for k in range(X.shape[1])], 1)
+    return X[:, 0] if one else X
 
 
 def normals(v, f):
@@ -105,6 +154,11 @@ class Topo:
             out.append(ids[:3])
             if len(ids) == 4: out.append([ids[0], ids[2], ids[3]])      # (as build.py's own `tris`: the normals stay as they were)
         return np.array(out, int).reshape(-1, 3)
+
+    def edges(self):
+        """every edge of the skin's polygons, once"""
+        e = np.array([(p[k][0], p[(k + 1) % len(p)][0]) for p in self.polys for k in range(len(p))])
+        return np.unique(np.sort(e, 1), axis=0)
 
     def centroids(self):
         return np.array([self.V[[c[0] for c in p]].mean(0) for p in self.polys])
@@ -173,6 +227,15 @@ class Topo:
         for p, f in zip(self.polys, self.fine): (fine_v if f else coarse)[[c[0] for c in p]] = True
         self.thick[fine_v & ~coarse] = 0.0003
         return fanned
+
+    def fair_grid(self, w):
+        """smooth the fine grid where it is (thin-plate, `fair`), keeping close to it with weight w per point: what
+        is left of the coarse mesh's facets and the steps of the lift go; the coarse mesh and the ring of the grid
+        next to it are held, so the grid still meets the skin round it with its slope. -> how far the points moved"""
+        hops = self.hops_from_coarse(); fine_v, _ = _fine_graph(self)
+        before = self.V.copy()
+        self.V = fair(self.V, self.edges(), fine_v & (hops > 1), w=np.where(fine_v, w, 0.0), x0=before)
+        return np.linalg.norm(self.V - before, axis=1)[fine_v & (hops > 1)]
 
     def hops_from_coarse(self, limit=40):
         """for each vertex of the fine grid, how many edges it is from a vertex of the coarse mesh"""
@@ -260,7 +323,7 @@ class Topo:
             out[r] = loc[ri == r, 1].min()
         return out
 
-    def cut(self, inside, near, radius):
+    def cut(self, inside, near, radius, regular=False):
         """remove the polygons whose centre is inside; return the rim left behind as one loop of (vertex, uv), ordered
         as the remaining skin runs along it, with the region of the polygon on its other side"""
         c = self.centroids()
@@ -286,6 +349,34 @@ class Topo:
             for j in nb[i]:
                 if not gone[j] and not reach[j]: reach[j] = True; todo.append(j)
         gone |= ~reach
+        if regular:
+            # a cut along the grid leaves notches (a kept polygon with most of its edges on the hole) and pinches (two
+            # removed polygons that meet only at a corner); both make the rim zigzag and the band joined to it fold.
+            # They are taken out too, until none is left, so the rim is one simple loop that turns at most once per polygon.
+            pv = [[c_[0] for c_ in p] for p in self.polys]
+            for _ in range(40):
+                bnd = {}
+                for i, p in enumerate(pv):
+                    if not gone[i]: continue
+                    for k in range(len(p)):
+                        for j in owner[(min(p[k], p[(k + 1) % len(p)]), max(p[k], p[(k + 1) % len(p)]))]:
+                            if not gone[j]: bnd[j] = bnd.get(j, 0) + 1
+                add = [j for j, k in bnd.items() if self.fine[j] and k >= 3]
+                deg = np.zeros(len(self.V), int)                     # boundary edges at each vertex: 2 on a simple loop
+                for key, l in owner.items():
+                    if len(l) == 2 and gone[l[0]] != gone[l[1]]: deg[list(key)] += 1
+                pinch = np.nonzero(deg > 2)[0]
+                if len(pinch):
+                    ps = set(pinch.tolist())
+                    add += [i for i, p in enumerate(pv) if not gone[i] and self.fine[i] and ps.intersection(p)]
+                if not add: break
+                gone[add] = True
+            reach = np.zeros(len(self.polys), bool); reach[start] = True; todo = [start]
+            while todo:
+                i = todo.pop()
+                for j in nb[i]:
+                    if not gone[j] and not reach[j]: reach[j] = True; todo.append(j)
+            gone |= ~reach
         lost_regions = [r for r, g in zip(self.region, gone) if g]
         around = np.zeros(len(self.V), bool)
         for p, g in zip(self.polys, gone):
@@ -542,6 +633,7 @@ def anus(topo, A, axis, zid, report):
     rev = np.sign(turn) != np.sign(turn2)
     order = np.arange(k)[::-1] if rev else np.arange(k)
     lid = lid[order]; where = {}
+    topo.drawn = np.r_[getattr(topo, 'drawn', np.zeros(0, int)), lid]
     topo.strip(L, list(lid), zid, LT, [luv0[i] for i in order], angle=own_angle(axis))
     # the rings inside the margin: (radius, depth along the canal, fold amplitude), the folds as cos waves round the ring
     prev = lid
@@ -553,6 +645,7 @@ def anus(topo, A, axis, zid, report):
         for v, i in zip(nid, order): where[v] = lip[i]          # (the skin turning in shows the photograph of the margin)
         topo.strip(list(prev), list(nid), zid, [luv0[i] for i in order], [luv0[i] for i in order], angle=own_angle(axis))
         prev = nid
+        topo.drawn = np.r_[getattr(topo, 'drawn', np.zeros(0, int)), nid]       # (the drawn rings of the margin: fair_vulva keeps them)
     photo.mend(first, where)                                         # each polygon from one island of the photograph
     flipped, loose = propagate(topo, first)
     # the opening: mucosa from the last ring of skin to a near-closed loop, then the canal
@@ -575,32 +668,46 @@ def _fine_graph(topo):
     return fine_v, np.unique(np.sort(e, 1), axis=0)
 
 
-def _relax(field, edges, fixed, rounds):
-    """smooth a field over the mesh (each point towards the mean of its neighbours), the fixed points held"""
-    for _ in range(rounds):
-        tot = np.zeros_like(field); cnt = np.zeros(len(field))
-        np.add.at(tot, edges[:, 0], field[edges[:, 1]]); np.add.at(tot, edges[:, 1], field[edges[:, 0]]); np.add.at(cnt, edges[:, 0], 1); np.add.at(cnt, edges[:, 1], 1)
-        new = 0.5 * field + 0.5 * tot / np.maximum(cnt, 1)[:, None] if field.ndim == 2 else 0.5 * field + 0.5 * tot / np.maximum(cnt, 1)
-        field = np.where((fixed | (cnt == 0))[:, None] if field.ndim == 2 else (fixed | (cnt == 0)), field, new)
-    return field
-
-
 def lift_floor(topo, vh_height, zA, z_pc, z_ac, report):
-    """female: lift the floor of the perineum to the Visible Human Female's own skin (her organs are where they are),
-"""
+    """female: lift the floor of the perineum to the Visible Human Female's own skin (her organs are where they are).
+
+    The lift is one smooth field over the ground plan, L(x, z): how far her scanned skin lies above MakeHuman's floor
+    (the first skin met going up from below, on the fine grid), inside the arch between the thighs and fading out in
+    front of the vulva and towards the anus (masks drawn), smoothed (LIFT_SMOOTH_DRAWN). Every point of the fine grid
+    is moved up by L at its own (x, z): a shear of space, which cannot fold a surface. (Before, each point was lifted to
+    her skin from its own height, so all the skin under hers at one (x, z), the walls of the thighs and of the mons
+    with the floor, was pressed onto one height: that folded the grid in rows, the steps along the labia majora and
+    over the mons, and relaxing the lift afterwards could not undo it.)"""
+    from scipy.ndimage import gaussian_filter
+    from scipy.interpolate import RegularGridInterpolator
     hops = topo.hops_from_coarse()
     fine_v, edges = _fine_graph(topo)
-    idx = np.nonzero(fine_v & (hops > 0))[0]
-    p = topo.V[idx]
-    vh = vh_height(p[:, 0], p[:, 2])
-    lift = np.maximum(np.nan_to_num(vh, nan=-1) - p[:, 1], 0)
-    lift *= 1 - smooth(0.014, 0.026, np.abs(p[:, 0]))                      # the arch between the thighs, not the thighs
-    lift *= smooth(-0.13, zA - 0.005, p[:, 2]) * (1 - smooth(z_ac + 0.004, z_ac + 0.024, p[:, 2]))
-    full = np.zeros(len(topo.V)); full[idx] = lift
-    full = _relax(full, edges, hops == 0, 12)                               # no creases where the lift fades
+    P = topo.V[fine_v]
+    st = LIFT_GRID_DRAWN
+    gx = np.arange(P[:, 0].min() - 2 * st, P[:, 0].max() + 2 * st, st); gz = np.arange(P[:, 2].min() - 2 * st, P[:, 2].max() + 2 * st, st)
+    X, Z = np.meshgrid(gx, gz, indexing='ij')
+    vh = vh_height(X.ravel(), Z.ravel()).reshape(X.shape)
+    mh = topo.height(X.ravel(), Z.ravel()).reshape(X.shape)
+    raw = np.maximum(np.nan_to_num(vh - mh, nan=0.0), 0)
+    raw *= 1 - smooth(*LIFT_SIDE_DRAWN, np.abs(X))                          # the arch between the thighs, not the thighs
+    raw *= smooth(-0.13, zA - 0.005, Z) * (1 - smooth(z_ac + LIFT_FRONT_DRAWN[0], z_ac + LIFT_FRONT_DRAWN[1], Z))
+    L = gaussian_filter(raw, LIFT_SMOOTH_DRAWN / st, mode='nearest')
+    at = RegularGridInterpolator((gx, gz), L, bounds_error=False, fill_value=0.0)
     w = smooth(0, REFINE, hops)                                             # nothing moves where the fine grid meets the coarse mesh
-    topo.V[:, 1] += full * w * fine_v
-    report('  floor of the perineum lifted to the Visible Human Female\'s skin: by up to %.0f mm (median %.0f mm where lifted)' % ((full * w).max() * 1000, np.median((full * w)[full * w > 0.001]) * 1000))
+    lift = at(topo.V[:, [0, 2]]) * w * fine_v
+    topo.V[:, 1] += lift
+    floor = (raw > 0.001)
+    off = np.abs(L - raw)[floor]
+    report('  floor of the perineum lifted to the Visible Human Female\'s skin: by up to %.0f mm (median %.0f mm where lifted); the smoothed lift is %.1f mm off the measured one at the median, %.1f mm at the 95th percentile' % (
+        lift.max() * 1000, np.median(lift[lift > 0.001]) * 1000, np.median(off) * 1000, np.percentile(off, 95) * 1000))
+
+
+def taper(e, p):
+    """how the cleft's sizes narrow towards the commissures: e ** p (e: the half-ellipse of the cleft, 1 in the middle,
+    0 at its ends), and over the last of it (e < END_TAPER_DRAWN, the last 8 mm or so at either end) a smooth run-out to
+    nothing. With e ** p alone (p < 1) the profiles stayed nearly full width to within a millimetre of each end: the
+    labia majora ended in a flat cap, a shelf across the cleft, in front and behind."""
+    e = np.asarray(e, float); return e ** p * smooth(0, END_TAPER_DRAWN, e)
 
 
 def _bezier(P0, P1, P2, P3, t):
@@ -630,14 +737,17 @@ def vulva(topo, LM, vag, report):
     L = z_ac - z_pc; zc = (z_ac + z_pc) / 2
     K = 96                                                                    # points round the cleft (even)
     phi = 2 * np.pi * np.arange(K) / K                                         # 0 at the back, pi at the front
-    zz = zc - np.cos(phi) * L / 2
+    # stations evenly along the cleft (they were at even angles round an ellipse, crowded at the ends, where the
+    # profiles now run out smoothly: taper)
+    sfrac = 1 - np.abs(1 - phi / np.pi)                                        # 0 at the back, 1 at the front, both sides
+    zz = z_pc + L * (STATION_EVEN_DRAWN * sfrac + (1 - STATION_EVEN_DRAWN) * (1 - np.cos(np.pi * sfrac)) / 2)
     side = np.sin(phi)                                                         # + left, - right
     sg = np.where(side >= 0, 1.0, -1.0)
     ends = np.sqrt(np.clip(1 - ((zz - zc) / (L / 2)) ** 2, 0, 1))
-    g = CLEFT_OPEN_DRAWN * ends ** 0.7                                         # half the gap at the lips
-    W = LABIUM_MAJUS_DRAWN[0] * ends ** 0.5                                    # lip to the fold beside the thigh
-    a = CLEFT_FLOOR_DRAWN * ends ** 0.5                                        # half the floor, sulcus to sulcus
-    h = VESTIBULE_DRAWN[0] * ends ** 0.5                                       # half the vestibule proper (Hart's line)
+    g = CLEFT_OPEN_DRAWN * taper(ends, 0.7)                                        # half the gap at the lips
+    W = LABIUM_MAJUS_DRAWN[0] * taper(ends, 0.5)                                   # lip to the fold beside the thigh
+    a = CLEFT_FLOOR_DRAWN * taper(ends, 0.5)                                       # half the floor, sulcus to sulcus
+    h = VESTIBULE_DRAWN[0] * taper(ends, 0.5)                                      # half the vestibule proper (Hart's line)
     # the floor of the vestibule at its edges (the sulci), back to front, through the landmarks
     zs = [z_pc, LM['lab_back'][2], v0[2], ure[2], glans[2], z_ac]
     hl = topo.height(np.zeros(2), np.array([z_pc, z_ac]))
@@ -649,7 +759,7 @@ def vulva(topo, LM, vag, report):
         """the floor of the vestibule: recessed in the middle, the rim of the vaginal opening and the mound of the
         urethral opening standing out of it (out of the body is down, -y)"""
         x, z = np.asarray(x, float), np.asarray(z, float)
-        e = np.sqrt(np.clip(1 - ((z - zc) / (L / 2)) ** 2, 0, 1)); aa = np.maximum(CLEFT_FLOOR_DRAWN * e ** 0.5, 1e-6)
+        e = np.sqrt(np.clip(1 - ((z - zc) / (L / 2)) ** 2, 0, 1)); aa = np.maximum(CLEFT_FLOOR_DRAWN * taper(e, 0.5), 1e-6)
         y = yF(z) + VESTIBULE_DRAWN[1] * e * np.clip(1 - (x / aa) ** 2, 0, 1)
         r_el = np.sqrt((x / vo_x) ** 2 + ((z - v0[2]) / vo_z) ** 2)            # 1 on the edge of the vaginal opening
         y -= HYMENAL_RING_DRAWN[0] * np.exp(-(((r_el - 1) * min(vo_x, vo_z) - HYMENAL_RING_DRAWN[1] * 0.5) / (HYMENAL_RING_DRAWN[1] * 0.6)) ** 2)
@@ -662,13 +772,19 @@ def vulva(topo, LM, vag, report):
     height0, photo = topo.height_now(), Photo(topo)                            # (the skin and its photograph before the cut)
     margin = 0.0010
 
-    def inside(q):                                     # everything out to the loop `out`, at any height (the skin is steep there)
+    zo = zz[:K // 2 + 1]
+    out_y = {1.0: out[:K // 2 + 1, 1], -1.0: out[np.r_[0, K - 1:K // 2 - 1:-1], 1]}
+
+    def inside(q):
+        """everything out to the loop `out`. Beside the cleft the skin rises almost straight up into the arch between
+        the thighs, so a cut at one width meandered up and down that wall and left tongues of it (each a step along
+        the labium majus): the cut leans out (CUT_LEAN_DRAWN, width per height) above the height of `out` on its
+        side, and in below it, so it crosses the wall once, along it."""
         if q[2] < z_pc - margin or q[2] > z_ac + margin: return False
         e = np.sqrt(max(0.0, 1 - ((q[2] - zc) / (L / 2 + margin)) ** 2))
-        return abs(q[0]) < CLEFT_OPEN_DRAWN * e ** 0.7 + LABIUM_MAJUS_DRAWN[0] * e ** 0.5 - margin and q[1] > out_low(q[2]) - 0.003
-    zo = zz[:K // 2 + 1]; yo = np.minimum(out[:K // 2 + 1, 1], out[np.r_[0, K - 1:K // 2 - 1:-1], 1])
-    out_low = lambda z: np.interp(z, zo, yo)
-    loop, lost = topo.cut(inside, np.array([0, np.nanmean(mid_y), zc]), 0.06)
+        lean = CUT_LEAN_DRAWN * (q[1] - np.interp(q[2], zo, out_y[1.0 if q[0] >= 0 else -1.0]))
+        return abs(q[0]) < CLEFT_OPEN_DRAWN * taper(e, 0.7) + LABIUM_MAJUS_DRAWN[0] * taper(e, 0.5) - margin + lean
+    loop, lost = topo.cut(inside, np.array([0, np.nanmean(mid_y), zc]), 0.1, regular=True)
     topo.smooth_loop(loop)
     # the fold beside the thigh starts where the cut left the skin: in each station's plane, the crossing of the cut's
     # loop on that side nearest the planned point, then a little in towards the lip (so the strip that joins them
@@ -683,8 +799,15 @@ def vulva(topo, LM, vag, report):
         X = X[X[:, 0] * sg[i] > 0]
         if not len(X): continue
         out[i] = X[np.argmin(np.linalg.norm(X - out[i], axis=1))]
+    # the crossings follow the cut's steps along the grid: station to station they jump, and the labium majus built
+    # on them showed those jumps as steps along its side. They are smoothed along each side (the ends held).
+    for side in (np.arange(1, K // 2), np.arange(K // 2 + 1, K)):
+        q = out[side, :2].copy()
+        for _ in range(OUT_SMOOTH_DRAWN):
+            q[1:-1] = 0.5 * q[1:-1] + 0.25 * (q[:-2] + q[2:])
+        out[side, :2] = q
     yS = yF(zz)
-    lip_y = np.minimum(yS - CLEFT_DEPTH_DRAWN * ends ** 1.2, mid_y)            # the lips: this far below the floor's edge
+    lip_y = np.minimum(yS - CLEFT_DEPTH_DRAWN * taper(ends, 1.2), mid_y)            # the lips: this far below the floor's edge
     lip_y = np.where(ends > 0, lip_y, mid_y)
     Lp0 = np.stack([sg * g, lip_y], 1)
     out[:, :2] = out[:, :2] + (Lp0 - out[:, :2]) * (OUT_IN_DRAWN * ends)[:, None]
@@ -695,7 +818,7 @@ def vulva(topo, LM, vag, report):
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
     bulge = LABIUM_MAJUS_DRAWN[1] * ends / 0.75                                # (a cubic's middle stands 0.75 of its controls' offset)
     P1 = O + c / 3 + n * bulge[:, None]; P2 = O + 2 * c / 3 + n * bulge[:, None]
-    NB, NW, NS = 8, 9, 3
+    NB, NW, NS = PROFILE_RINGS_DRAWN
     band = _bezier(O, P1, P2, Lp, np.linspace(0, 1, NB + 1))                    # (NB+1, K, 2)
     tan = Lp - P2; tan /= np.maximum(np.linalg.norm(tan, axis=1, keepdims=True), 1e-9)
     reach = np.minimum(np.abs(yS - lip_y) * 0.3, np.maximum(g * 0.35, 1e-6))
@@ -705,6 +828,11 @@ def vulva(topo, LM, vag, report):
     sx = S[:, 0] + (sg * h - S[:, 0]) * np.linspace(0, 1, NS + 1)[1:, None]
     sul = np.stack([sx, np.stack([floor_y(sx[j], zz) for j in range(NS)])], 2)
     prof = np.concatenate([band, wall, sul])                                   # (rings, K, 2)
+    # the turns of the profile at the interlabial sulcus (from the medial face of the labium majus to the floor) and
+    # at the lip are rounded a little (PROFILE_ROUND_DRAWN rounds of 1-2-1 along it; its two ends held): each was
+    # a corner between one ring and the next
+    for _ in range(PROFILE_ROUND_DRAWN):
+        prof[1:-1] = 0.5 * prof[1:-1] + 0.25 * (prof[:-2] + prof[2:])
     kinds = ['band'] * (NB + 1) + ['wall'] * NW + ['sulcus'] * NS
     rings = [np.stack([p[:, 0], p[:, 1], zz], 1) for p in prof]
     # the photograph: each point shows the skin it replaces, unrolled along the curve from `out` (0) to Hart's line
@@ -750,8 +878,8 @@ def vulva(topo, LM, vag, report):
     i_v0 = int(np.argmin(np.abs(zz[:K // 2 + 1] - v0[2])))
     report('  pudendal cleft: %.0f mm long (commissure to commissure), lips %.0f mm apart (drawn), each labium majus %.0f mm from lip to fold, rounded %.0f mm proud of its chord, floor %.0f mm wide sulcus to sulcus, vestibule proper %.0f mm wide and recessed %.1f mm, %.0f mm deep at the vaginal opening' % (
         L * 1000, CLEFT_OPEN_DRAWN * 2000, LABIUM_MAJUS_DRAWN[0] * 1000, LABIUM_MAJUS_DRAWN[1] * 1000, CLEFT_FLOOR_DRAWN * 2000, VESTIBULE_DRAWN[0] * 2000, VESTIBULE_DRAWN[1] * 1000, (yF(v0[2]) - lip_y[i_v0]) * 1000))
-    return dict(z_pc=z_pc, z_ac=z_ac, yF=yF, floor_y=floor_y, a=lambda z: CLEFT_FLOOR_DRAWN * np.sqrt(np.clip(1 - ((z - zc) / (L / 2)) ** 2, 0, 1)) ** 0.5,
-                hart=lambda z: VESTIBULE_DRAWN[0] * np.sqrt(np.clip(1 - ((z - zc) / (L / 2)) ** 2, 0, 1)) ** 0.5, lip_y=lambda z: np.interp(z, zz[:K // 2 + 1], lip_y[:K // 2 + 1]))
+    return dict(z_pc=z_pc, z_ac=z_ac, yF=yF, floor_y=floor_y, a=lambda z: CLEFT_FLOOR_DRAWN * taper(np.sqrt(np.clip(1 - ((z - zc) / (L / 2)) ** 2, 0, 1)), 0.5),
+                hart=lambda z: VESTIBULE_DRAWN[0] * taper(np.sqrt(np.clip(1 - ((z - zc) / (L / 2)) ** 2, 0, 1)), 0.5), lip_y=lambda z: np.interp(z, zz[:K // 2 + 1], lip_y[:K // 2 + 1]))
 
 
 def orifice(topo, centre, half, zid, target, cap_at, report, name, beyond=None):
@@ -789,6 +917,52 @@ def orifice(topo, centre, half, zid, target, cap_at, report, name, beyond=None):
     report('  %s: %.0f x %.0f mm in the floor, %d points on the cut, %.1f mm to the canal' % (name, ex * 2000, ez * 2000, len(L), np.linalg.norm(T.mean(0) - P.mean(0)) * 1000))
 
 
+def fair_vulva(topo, kind, info, report):
+    """female: the last pass over the skin of the vulva and the perineum round it, once everything is joined. The
+    cleft's surfaces are built station by station and joined to the grid by a band of triangles from the cut, and
+    what is left of the creases of the base mesh runs into them; here the skin is made the smoothest surface (`fair`)
+    that keeps close to what was built: closely on the labia's medial faces and the skin of the sulci (their drawn
+    profile: FAIR_KEEP_DRAWN[0]), less on the convex faces of the labia majora (FAIR_KEEP_DRAWN[1]), least on the band
+    from the cut and the grid (FAIR_KEEP_DRAWN[2]). Held: the coarse mesh and the ring of the grid next to it, the
+    drawn margin of the anus and its folds, and every point the mucosa uses (the floor of the vestibule, the openings), so the seams stay closed and
+    the skin still meets its neighbours with its slope. -> how far the points moved"""
+    hops = topo.hops_from_coarse(); fine_v, _ = _fine_graph(topo)
+    held = np.zeros(len(topo.V), bool); keepw = np.zeros(len(topo.V))
+    for p, r, k, f in zip(topo.polys, topo.region, kind, topo.fine):
+        ids = [c[0] for c in p]
+        if r in ('vestibule-of-vagina', 'prepuce-of-clitoris') or not f: held[ids] = True; continue
+        wk = FAIR_KEEP_DRAWN[0] if k == 'wall' else FAIR_KEEP_DRAWN[1] if k in ('band', 'sulcus') else FAIR_KEEP_DRAWN[2]
+        keepw[ids] = np.maximum(keepw[ids], wk)
+    for fs in topo.extra.values():
+        for f_ in fs: held[np.asarray(f_).ravel()] = True
+    held[getattr(topo, 'drawn', np.zeros(0, int))] = True                   # the margin of the anus and its folds, as drawn
+    # towards the commissures every profile shrinks to nothing within a few stations: there the drawn profile is
+    # kept less (FAIR_ENDS_DRAWN, as a share of the cleft's half-length), so the labia majora meet in front and behind
+    # in a rounded end, not a cap
+    zc, hl = (info['z_pc'] + info['z_ac']) / 2, (info['z_ac'] - info['z_pc']) / 2
+    endw = smooth(0, FAIR_ENDS_DRAWN, 1 - np.abs(topo.V[:, 2] - zc) / hl)
+    keepw = np.where(keepw > FAIR_KEEP_DRAWN[2], FAIR_KEEP_DRAWN[2] + (keepw - FAIR_KEEP_DRAWN[2]) * endw, keepw)
+    free = fine_v & ~held & (hops > 1)
+    before = topo.V.copy(); E = topo.edges()
+    tri = topo.tris(); w = np.where(free, keepw, 0.0)
+    for k in range(FAIR_UNFOLD_ROUNDS):
+        topo.V = fair(before, E, free, w=w, x0=before)
+        # where a triangle is still turned against its corners' normals (a fold the fit holds on to), the fit is let
+        # go there and a ring round it, and the pass is made again
+        fn = np.cross(topo.V[tri[:, 1]] - topo.V[tri[:, 0]], topo.V[tri[:, 2]] - topo.V[tri[:, 0]])
+        N = np.zeros_like(topo.V)
+        for j in range(3): np.add.at(N, tri[:, j], fn)
+        bad = (np.einsum('ij,ikj->ik', fn, N[tri]).min(1) < 0) & free[tri].any(1)
+        loose = np.zeros(len(topo.V), bool); loose[tri[bad].ravel()] = True; loose &= free
+        if not loose.any(): break
+        for _ in range(2): loose[E[loose[E[:, 0]], 1]] = True; loose[E[loose[E[:, 1]], 0]] = True
+        w = np.where(loose, 0.0, w)
+    folds = int(bad.sum())
+    mv = np.linalg.norm(topo.V - before, axis=1)[free]
+    report('  the skin of the vulva and round it smoothed as one surface: %d points, moved by %.1f mm at the median, %.1f mm at the 95th percentile; %d triangles still turned against their neighbours (%d passes)' % (free.sum(), np.median(mv) * 1000, np.percentile(mv, 95) * 1000, folds, k + 1))
+    return mv
+
+
 def _wind(r, axis):
     c = r.mean(0); return np.sign(np.cross(r - c, np.roll(r, -1, axis=0) - c).sum(0) @ axis)
 
@@ -820,6 +994,8 @@ def female(polys, V, VT, region0, thick, vh, LM, urethra, report=print):
     rb = rect[rect[:, 1] < rect[:, 1].min() + 0.004].mean(0)                 # the lowest point of the scanned rectum
     zA = rb[2] - ANORECTAL_BACK_DRAWN
     lift_floor(t, _vh_height(vh), zA, LM['lab_back'][2] - COMMISSURE_DRAWN[0], LM['glans'][2] + COMMISSURE_DRAWN[1], report)
+    mv = t.fair_grid(GRID_FAIR_DRAWN)
+    report('  the fine grid smoothed (thin-plate, held at the coarse mesh): points moved by %.1f mm at the median, %.1f mm at the 95th percentile' % (np.median(mv) * 1000, np.percentile(mv, 95) * 1000))
     s0 = t.stretch(); n_ = t.relax_uv(); s1 = t.stretch()
     report('  the photograph spread evenly over the fine grid (%d coordinates moved): mm of skin per texel, worst direction, 95th percentile %.1f -> %.1f; stretched more than 2:1 %.0f%% -> %.0f%% of triangles' % (n_, np.percentile(s0[:, 0], 95), np.percentile(s1[:, 0], 95), (s0[:, 0] > 2 * s0[:, 1]).mean() * 100, (s1[:, 0] > 2 * s1[:, 1]).mean() * 100))
     A = np.array([0.0, t.height(np.array([0.0]), np.array([zA]))[0], zA])
@@ -845,6 +1021,7 @@ def female(polys, V, VT, region0, thick, vh, LM, urethra, report=print):
     # the patches
     glans = LM['glans']; sym = LM['sym']
     c = t.centroids()
+    kind_of = list(t.region)                                                # (what each polygon was built as, for fair_vulva)
     for i, r in enumerate(t.region):
         q = c[i]
         if r == 'floor': t.region[i] = 'prepuce-of-clitoris' if q[2] > glans[2] - 0.0045 else 'vestibule-of-vagina'
@@ -854,6 +1031,7 @@ def female(polys, V, VT, region0, thick, vh, LM, urethra, report=print):
         elif t.fine[i] and info['z_pc'] - 0.004 < q[2] < info['z_ac'] + 0.004 and abs(q[0]) < 0.017: t.region[i] = 'labium-majus-' + ('l' if q[0] > 0 else 'r')
         elif q[2] > info['z_ac'] - 0.002 and abs(q[0]) < 0.045 and q[1] < sym[1] + 0.045 and q[2] > sym[2] - 0.01 and t.region[i] in ('urogenital-region-l', 'urogenital-region-r', 'hypogastric-region-l', 'hypogastric-region-r', 'inguinal-region-l', 'inguinal-region-r'):
             t.region[i] = 'mons-pubis'
+    mv = fair_vulva(t, kind_of, info, report)
     # the floor of the vestibule is mucosa (non-keratinised, moist), not skin, and so is the inner face of the prepuce
     # here: off the photograph
     keep = []

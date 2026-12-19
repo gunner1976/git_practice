@@ -574,7 +574,7 @@ def main(work, report=print):
     bv = np.c_[bv[:, 0] * PB_M_WIDTH_DRAWN / 2 * taper, bv[:, 1] * PB_M_HEIGHT_DRAWN / 2, bv[:, 2] * pb_len / 2 * taper] + pb_c
     new['perineal-body'] = ('Perineal body', PERI, 'tendon', (bv, bf),
         'The central tendon of the perineum: a knot of fibrous tissue and muscle in the midline between the bulb of the penis and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet; it anchors the muscles of the perineum. In the female it lies between the vagina and the anus and is larger; it is the part torn or cut (episiotomy) in childbirth.'
-        + MODELLED + f' Its size is drawn ({PB_M_HEIGHT_DRAWN * 1000:.0f} mm high, {pb_len * 1000:.0f} mm front to back, {PB_M_WIDTH_DRAWN * 1000:.0f} mm wide), to fill the {gap * 1000:.0f} mm this atlas leaves between the back of the bulb and the front of the external anal sphincter; no measurement in men was found.', {})
+        + MODELLED + f' Its size is drawn ({PB_M_HEIGHT_DRAWN * 1000:.0f} mm high, {pb_len * 1000:.0f} mm front to back, {PB_M_WIDTH_DRAWN * 1000:.0f} mm wide), to fill the {gap * 1000:.0f} mm this atlas leaves between the back of the bulb and the front of the external anal sphincter; no measurement in men was found.', {'system': 'muscular'})   # (filed with the perineal muscles, as on the female body: it was under reproductive by the default for what is not muscle)
     report(f'perineal body (male): {gap * 1000:.0f} mm between the bulb and the external anal sphincter; drawn {pb_len * 1000:.0f} mm front to back')
     for s, sign in (('l', 1), ('r', -1)):
         bone = A[f'hip-bone-{s}'][0]

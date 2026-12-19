@@ -16406,8 +16406,8 @@
    "order": 3,
    "budget": 520000,
    "source": "MuscularSystem100.fbx",
-   "meshes": 627,
-   "tris": 544874,
+   "meshes": 628,
+   "tris": 545194,
    "bytes": 51643080,
    "excluded": [
     {
@@ -21816,8 +21816,8 @@
    "order": 9,
    "budget": 40000,
    "source": "VisceralSystem100.fbx",
-   "meshes": 56,
-   "tris": 306386,
+   "meshes": 55,
+   "tris": 306066,
    "bytes": 7161476,
    "excluded": [],
    "landmarks": [
@@ -22004,7 +22004,7 @@
    "budget": 60000,
    "source": "MakeHuman base mesh (CC0), fitted to the atlas skin",
    "meshes": 250,
-   "tris": 80082,
+   "tris": 81824,
    "bytes": 8357108,
    "excluded": [
     {
@@ -158477,7 +158477,7 @@
     "min": [
      -0.0528,
      -0.1096,
-     0.725
+     0.7252
     ],
     "max": [
      0.052,
@@ -158500,22 +158500,22 @@
    "tissue": "skin",
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 2640,
+   "tris_source": 3591,
    "description": "One of the two outer folds of the vulva: skin over fat, hair-bearing on its outer face, smooth on its inner face. They meet in front (anterior commissure) and behind (posterior commissure); the pudendal cleft between them leads to the vestibule, and the interlabial sulcus separates each from the labium minus. Drawn here a little parted, to show the vestibule; standing, they usually meet. It corresponds to the scrotum of the male; the round ligament of the uterus ends in it. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
    "bbox": {
     "min": [
-     -0.0008,
+     -0.0011,
      -0.0647,
-     0.6565
+     0.6581
     ],
     "max": [
-     0.0191,
-     0.0295,
+     0.0206,
+     0.0289,
      0.7382
     ]
    },
-   "tris": 2640
+   "tris": 3591
   },
   "labium-majus-r": {
    "id": "labium-majus-r",
@@ -158530,22 +158530,22 @@
    "tissue": "skin",
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 2716,
+   "tris_source": 3533,
    "description": "One of the two outer folds of the vulva: skin over fat, hair-bearing on its outer face, smooth on its inner face. They meet in front (anterior commissure) and behind (posterior commissure); the pudendal cleft between them leads to the vestibule, and the interlabial sulcus separates each from the labium minus. Drawn here a little parted, to show the vestibule; standing, they usually meet. It corresponds to the scrotum of the male; the round ligament of the uterus ends in it. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
    "bbox": {
     "min": [
-     -0.0188,
+     -0.021,
      -0.0647,
-     0.67
+     0.6715
     ],
     "max": [
      0.0002,
-     0.0296,
+     0.0282,
      0.7382
     ]
    },
-   "tris": 2716
+   "tris": 3533
   },
   "vestibule-of-vagina": {
    "id": "vestibule-of-vagina",
@@ -158560,7 +158560,7 @@
    "tissue": "mucosa",
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 542,
+   "tris_source": 590,
    "description": "The space between the labia minora into which the urethra (in front) and the vagina (behind) open; the greater vestibular glands open into it beside the vaginal orifice. Its lining is moist mucosa as far as Hart's line on the inner face of each labium minus, skin beyond it. Drawn here as a shallow recess, the urethral opening on a slight mound and the vaginal opening ringed by the low rim of the hymen or its remnants. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
    "color": [
@@ -158571,16 +158571,16 @@
    "bbox": {
     "min": [
      -0.0085,
-     -0.0356,
-     0.7214
+     -0.0363,
+     0.7206
     ],
     "max": [
      0.0085,
      0.0227,
-     0.7388
+     0.7389
     ]
    },
-   "tris": 542
+   "tris": 590
   },
   "prepuce-of-clitoris": {
    "id": "prepuce-of-clitoris",
@@ -158595,7 +158595,7 @@
    "tissue": "mucosa",
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 330,
+   "tris_source": 250,
    "description": "The hood over the glans of the clitoris, formed where the labia minora meet in front of it; it corresponds to the foreskin of the penis. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
    "color": [
@@ -158607,15 +158607,15 @@
     "min": [
      -0.008,
      -0.0582,
-     0.7239
+     0.725
     ],
     "max": [
      0.008,
-     -0.0356,
+     -0.0363,
      0.739
     ]
    },
-   "tris": 330
+   "tris": 250
   },
   "vaginal-orifice": {
    "id": "vaginal-orifice",
@@ -158630,7 +158630,7 @@
    "tissue": "mucosa",
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 222,
+   "tris_source": 226,
    "description": "The opening of the vagina into the back of the vestibule, behind the urethral opening. Its rim is the hymen or its remnants. Here it leads into the scanned vagina of the Visible Human Female; drawn a little open (in life its walls touch). Its size, 11 x 13 mm, is drawn; the opening in the MRI model checked measures about 11 x 14 mm. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
    "color": [
@@ -158645,12 +158645,12 @@
      0.7264
     ],
     "max": [
-     0.0054,
+     0.0055,
      0.0033,
      0.7463
     ]
    },
-   "tris": 222
+   "tris": 226
   },
   "external-urethral-orifice": {
    "id": "external-urethral-orifice",
@@ -158665,7 +158665,7 @@
    "tissue": "mucosa",
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 114,
+   "tris_source": 116,
    "description": "The opening of the urethra in the vestibule, about 2.5 to 3 cm behind the clitoris (mean 28.5 mm, range 16 to 45; Lloyd et al. 2005) and just in front of the vaginal orifice, on a slight mound. The female urethra is short (about 4 cm), which is why bladder infections are commoner in women. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
    "color": [
@@ -158675,17 +158675,17 @@
    ],
    "bbox": {
     "min": [
-     -0.003,
+     -0.0032,
      -0.0195,
      0.732
     ],
     "max": [
-     0.003,
+     0.0032,
      -0.0131,
      0.7394
     ]
    },
-   "tris": 114
+   "tris": 116
   },
   "anus": {
    "id": "anus",
@@ -161055,7 +161055,7 @@
     "min": [
      -0.0032,
      0.0442,
-     0.7399
+     0.7393
     ],
     "max": [
      0.0125,
@@ -162544,7 +162544,7 @@
    "source_name": "Perineal body",
    "side": null,
    "role": "organ",
-   "system": "reproductive",
+   "system": "muscular",
    "parents": [
     "Perineal muscles.g",
     "Muscles of pelvis.g",
