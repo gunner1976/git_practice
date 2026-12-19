@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (725 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (728 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (4 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (186)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (187)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -306,14 +306,14 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | chromosomes drawn: a long pair and a short pair | `CHROMOSOME: [5, 3, 0.7]` | single chromatid width 0.68 +/- 0.04 um, paired chromosome 1.23 um, 66 Mb per um of length (so about 0.7-4 um long) by volume EM; largest human chromatid about 0.6 um by about 7 um (Daban) (Cisneros-Soberanis F et al., J Cell Biol 2024 (PMC11346515); Daban JR, Sci Rep 2015 (PMC4597206); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11346515&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4597206&rettype=xml). Lengths of 5 and 3 um fall inside the published span (about 0.7 to 7 um for mitotic metaphase chromosomes); the upper end of the assumed 2-10 um was not confirmed (10 um is seen only in spread preparations, not checked) | measured |
 | how many times too thick the spindle fibres are drawn (a microtubule is 25 nm) | `FIBRE_DRAWN: 5` |  | choice |
 
-## Membrane potential at the trigger zone
+## Membrane potential at the trigger zone (Hodgkin-Huxley, computed)
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 400 times life size | `U: 4e-4` |  | choice |
-| cell body, across | `SOMA: 55` | large (alpha) motoneuron cell bodies 33-59 um, intermediate 24-33 um, human L5 (Kawamura, O'Brien, Okazaki and Dyck 1977 J Neuropathol Exp Neurol 36:861; https://mayoclinic.elsevierpure.com/en/publications/lumbar-motoneurons-of-man-ii-the-number-and-diameter-distribution) | measured |
+| cell body, across | `SOMA: 40` | large (alpha) motoneuron cell bodies 33-59 um, intermediate 24-33 um, human L5 (Kawamura, O'Brien, Okazaki and Dyck 1977 J Neuropathol Exp Neurol 36:861; https://mayoclinic.elsevierpure.com/en/publications/lumbar-motoneurons-of-man-ii-the-number-and-diameter-distribution); 40 um is taken, inside that human range and the size of the traced (rat) lumbar motor neuron of the scene Real neurons (neurons.ts R.MOTOR) | measured |
 | nucleus | `NUCLEUS: 15` | motor cell bodies 67-135 um with a nucleus of 11-18 um (classic description) (Ferrucci et al. 2018 Histol Histopathol 33:1021 (review, quoting an older description); https://air.unimi.it/retrieve/ac8ba2d2-f917-47af-9b47-46b2ac2127af/Ferrucci-33-1021-1046-2018_compressed.pdf). Weak support: figure seen only in a search-result snippet, the PDF could not be read as text, and the species of the quoted description was not confirmed. Pale nucleus with a single prominent nucleolus is confirmed by several university histology pages (snippets) | measured |
-| axon, and the outside of its myelin | `AXON: 6, FIBRE: 10` | optimal g-ratio (axon/fibre) 0.6, matches some peripheral fibres; large human ventral-root motor axons are over 7 um (Chomiak and Hu 2009 PLoS One (PMC2771903), after Rushton 1951; https://pmc.ncbi.nlm.nih.gov/articles/PMC2771903/). Absolute sizes only loosely checked: a human post-mortem study classes ventral-root fibres over 7 um as motor (snippet); the human alpha-fibre peak diameter (Kawamura 1977 part I) could not be read | measured |
+| axon, and the outside of its myelin | `AXON: 6, FIBRE: 10` | optimal g-ratio (axon/fibre) 0.6, matches some peripheral fibres; large human ventral-root motor axons are over 7 um (Chomiak and Hu 2009 PLoS One (PMC2771903), after Rushton 1951; https://pmc.ncbi.nlm.nih.gov/articles/PMC2771903/). Absolute sizes only loosely checked: a human post-mortem study classes ventral-root fibres over 7 um as motor (snippet); the human alpha-fibre peak diameter (Kawamura 1977 part I) could not be read. The fibre, 10 um, also lies within the 8-11 um the traced motor neuron's axon measures beyond its first 0.8 mm (neurons.ts R.MOTOR_AXON) | measured |
 | internode: the stretch of myelin made by one Schwann cell | `INTERNODE: 1000` | about 100 times the outer diameter of the fibre (Nat Commun 2015, 10.1038/ncomms9073) | measured |
 | node of Ranvier, the bare gap | `NODE: 1.2` | 1-1.5 um (eLife 2017;6:e23329, in rat) | measured |
 | a dendrite where it leaves the cell body | `DENDRITE: 8` | 8 um in a spinal alpha-motoneuron (SynapseWeb table after Fiala and Harris 1999; https://synapseweb.clm.utexas.edu/tutorials/morphology-dendrites/some-typical-dimensions-dendrites-few-types-neurons). Animal: cat; no human figure found | measured |
@@ -522,14 +522,14 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | mitochondrion | `MITO: [1.0, 0.5]` | intermyofibrillar mitochondria cross-sectional size 0.27 +/- 0.20 um2; mainly in the I band on each side of the Z line (J Appl Physiol 2013, Mitochondrial morphology, topology and membrane interactions in skeletal muscle (PMC3544498); https://pmc.ncbi.nlm.nih.gov/articles/PMC3544498/). Animal: mouse soleus. Paired position beside the Z line is confirmed by human and mouse EM figure legends (snippets) | measured |
 | capillary | `CAP: 6` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, 20.1 Structure and Function of Blood Vessels; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
-## Lengths in the sarcomere
+## Force-length relation (computed from filament overlap)
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per nanometre: 200,000 times life size | `U: 2e-4` |  | choice |
-| sarcomere at rest | `SL: 2400` | each sarcomere approximately 2 um; human vastus lateralis in vivo 2.84 +/- 0.16 um at rest (knee 50 deg); human optimal length about 2.64 um (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; Chen et al. 2016 J Biomech (snippet); https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle). 2400 nm lies between the textbook 2 um (20% lower, page read) and direct in-vivo human measurements of 2.6-2.85 um (snippets) | measured |
+| sarcomere at rest | `SL: 2400` | each sarcomere approximately 2 um; human vastus lateralis in vivo 2.84 +/- 0.16 um at rest (knee 50 deg) (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; Chen et al. 2016 J Biomech, seen in a snippet only; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle). 2400 nm is taken, the same as the muscle fibre scene: between the textbook figure and the in-vivo one, and on the plateau of these filaments (2.38-2.54 um, computed below) | measured |
 | thick filament: length, diameter | `THICK: [1650, 15]` | 1.65 um long, the same in every vertebrate muscle (PMC5034364); reference: 15 nm thick | measured |
-| thin filament: length, diameter | `THIN: [1100, 8]` | variable, about 1.0-1.3 um in human muscle (same review); reference: 7-8 nm thick | measured |
+| thin filament: length, diameter | `THIN: [1190, 8]` | 1.19 +/- 0.08 to 1.37 +/- 0.04 um in human deltoid and pectoralis major biopsies, by tropomodulin's place from the Z line (Gokhin et al. 2012, Am J Physiol Cell Physiol 302:C555, abstract read; PMC3287155); the shortest of those means, 1.19 um, is taken, the one with which a 2.4 um resting sarcomere lies on the plateau. reference: 7-8 nm thick | measured |
 | thick filaments stand in a hexagonal array | `LATTICE: 42` | the arrangement (NBK28204); reference: about 42 nm apart | measured |
 | myosin heads: one crown of three pairs every 14.3 nm, none in the middle 160 nm | `CROWN: 14.3, BARE: 160` | crowns of heads separated by 14.3 nm, repeat 42.9 nm, three myosin molecules per crown; bare zone about 160 nm wide (Luther and Squire 2014 Biology (PMC4280514); Taylor et al. 2015 PNAS 112:E3806 (PMC4517226); https://pmc.ncbi.nlm.nih.gov/articles/PMC4280514/) | measured |
 | tropomyosin spans seven actins, with one troponin: every 38.5 nm along the thin filament | `TROPONIN: 38.5` | 38.5 nm long tropomyosin coiled coil spanning seven successive actins; one troponin for every seven actins (Tobacman 2021, Biophys J (PMC7820733); https://pmc.ncbi.nlm.nih.gov/articles/PMC7820733/) | measured |
@@ -547,7 +547,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | how well the actins under the bound heads fit the actins of the thin filament they are set on | `FIT: 0.12` | 0.12 nm root-mean-square over the alpha carbons of five actins (our fit of PDB 7JH7 on PDB 6KN8) | measured |
 | from the axis of a thick filament to the axis of a thin filament beside it | `APART: 24.2` | thick filaments stand about 42 nm apart in a hexagonal array with a thin filament at the centre of each triangle, which is 42 / 1.73 = 24 nm from each | reference |
 
-## Membrane potential of a ventricular cell
+## Membrane currents of the endocardial cell
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
@@ -651,10 +651,14 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 5000 times life size | `U: 5e-3` |  | choice |
-| red blood cell: across, and thick at the rim (thinner in the middle) | `RBC: [7.8, 2.5]` | 7.5 to 8.7 um in diameter and 1.7 to 2.2 um in thickness (Diez-Silva et al. 2010, MRS Bull (PMC2998922); https://pmc.ncbi.nlm.nih.gov/articles/PMC2998922/) | measured |
+| red blood cell: across, and thick at the rim (thinner in the middle) | `RBC: [7.8, 2.5]` | 7.5 to 8.7 um in diameter and 1.7 to 2.2 um in thickness; at the rim up to about 2.6 um and about 0.8 um at the centre (Evans and Fung 1972, Microvasc Res 4:335; the standard reference, cited by the reviewing panel, not opened here). The 2.5 um drawn is the rim (Diez-Silva et al. 2010, MRS Bull (PMC2998922); https://pmc.ncbi.nlm.nih.gov/articles/PMC2998922/) | measured |
 | white cells, across | `NEUTROPHIL: 12, EOSINOPHIL: 13, BASOPHIL: 11, LYMPHOCYTE: 8, MONOCYTE: 17` | neutrophils 12-15 um, eosinophils 12-15 um, basophils 10-12 um, small lymphocytes 6-9 um, monocytes 12-20 um (Histology Guide (Sorenson and Brelje, Univ. of Minnesota), blood smear MH 033hr; https://histologyguide.com/slideview/MH-033hr-blood-smear/07-slide-1.html) | measured |
 | platelet | `PLATELET: 2.5` | platelets 2-4 um in diameter (OpenStax Anatomy and Physiology 2e, section 18.4; same range in Histology Guide blood smear page; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets) | measured |
 | the venule they are in | `VESSEL: 44` | a venule is generally 8-100 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
+| a capillary's lumen, um | `CAPILLARY: 6` | "The diameter of a capillary lumen ranges from 5-10 micrometers; the smallest are just barely wide enough for an erythrocyte to squeeze through" (OpenStax Anatomy and Physiology 2e, section 20.1); 6 is chosen near the narrow end, narrower than a red cell | measured |
+| how fast red cells move through a capillary, um/s | `CELL_SPEED: 1000` | in the arteriolar limb of human nailfold capillaries "in most cases the values were of the order 1-2 mm/sec", at most about 2.5 (Butti et al. 1975, Microvasc Res 10:220, as quoted in BioNumbers 115132; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=115132); the low end is taken | measured |
+| the shape a red cell takes in single file | `SHAPE: 'parachute'` | (as a shape, not in numbers): red cells take "bullet/parachute and slipper shapes, and single-file flow in capillary vessels and multi-file flow in larger vessels" (Ebrahimi and Bagchi 2022, Sci Rep 12:4304, CC BY; https://doi.org/10.1038/s41598-022-08357-z). The parachute's proportions here are drawn | measured |
+| how far apart the cells in the capillary are, centre to centre, um. Drawn: in life the spacing is irregular, with plasma gaps of all lengths | `SPACING_DRAWN: 12` |  | choice |
 
 ## White cells: three real cells
 

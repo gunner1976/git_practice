@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { blob, rng, merge, V, tube, stick, sample, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
+import { HH, hhAt, hhRun, pulse, spikes, threshold } from './hh.ts';
 
 /**
  * A motor neuron. In micrometres, then enlarged by one factor. "measured": checked against the source named;
@@ -8,11 +9,11 @@ import { blob, rng, merge, V, tube, stick, sample, type MicroPart, type MicroSce
 const S = {
   /** metres of the scene per micrometre: 400 times life size */
   U: 4e-4,
-  /** cell body, across. measured: large (alpha) motoneuron cell bodies 33-59 um, intermediate 24-33 um, human L5 (Kawamura, O'Brien, Okazaki and Dyck 1977 J Neuropathol Exp Neurol 36:861; https://mayoclinic.elsevierpure.com/en/publications/lumbar-motoneurons-of-man-ii-the-number-and-diameter-distribution) */
-  SOMA: 55,
+  /** cell body, across. measured: large (alpha) motoneuron cell bodies 33-59 um, intermediate 24-33 um, human L5 (Kawamura, O'Brien, Okazaki and Dyck 1977 J Neuropathol Exp Neurol 36:861; https://mayoclinic.elsevierpure.com/en/publications/lumbar-motoneurons-of-man-ii-the-number-and-diameter-distribution); 40 um is taken, inside that human range and the size of the traced (rat) lumbar motor neuron of the scene Real neurons (neurons.ts R.MOTOR) */
+  SOMA: 40,
   /** nucleus. measured: motor cell bodies 67-135 um with a nucleus of 11-18 um (classic description) (Ferrucci et al. 2018 Histol Histopathol 33:1021 (review, quoting an older description); https://air.unimi.it/retrieve/ac8ba2d2-f917-47af-9b47-46b2ac2127af/Ferrucci-33-1021-1046-2018_compressed.pdf). Weak support: figure seen only in a search-result snippet, the PDF could not be read as text, and the species of the quoted description was not confirmed. Pale nucleus with a single prominent nucleolus is confirmed by several university histology pages (snippets) */
   NUCLEUS: 15,
-  /** axon, and the outside of its myelin. measured: optimal g-ratio (axon/fibre) 0.6, matches some peripheral fibres; large human ventral-root motor axons are over 7 um (Chomiak and Hu 2009 PLoS One (PMC2771903), after Rushton 1951; https://pmc.ncbi.nlm.nih.gov/articles/PMC2771903/). Absolute sizes only loosely checked: a human post-mortem study classes ventral-root fibres over 7 um as motor (snippet); the human alpha-fibre peak diameter (Kawamura 1977 part I) could not be read */
+  /** axon, and the outside of its myelin. measured: optimal g-ratio (axon/fibre) 0.6, matches some peripheral fibres; large human ventral-root motor axons are over 7 um (Chomiak and Hu 2009 PLoS One (PMC2771903), after Rushton 1951; https://pmc.ncbi.nlm.nih.gov/articles/PMC2771903/). Absolute sizes only loosely checked: a human post-mortem study classes ventral-root fibres over 7 um as motor (snippet); the human alpha-fibre peak diameter (Kawamura 1977 part I) could not be read. The fibre, 10 um, also lies within the 8-11 um the traced motor neuron's axon measures beyond its first 0.8 mm (neurons.ts R.MOTOR_AXON) */
   AXON: 6, FIBRE: 10,
   /** internode: the stretch of myelin made by one Schwann cell. measured: about 100 times the outer diameter of the fibre (Nat Commun 2015, 10.1038/ncomms9073) */
   INTERNODE: 1000,
@@ -99,13 +100,13 @@ function neuron() {
       description: 'The one process that sends. It carries action potentials away from the cell body: sodium channels open and sodium enters (depolarization), then potassium channels open and potassium leaves (repolarization), and the sodium-potassium pump restores the gradients. The refractory period behind the impulse keeps it travelling one way. Only its first three millimetres are drawn: at this scale an axon to the foot would be 400 metres long.' },
     { id: 'micro-myelin', name: 'Myelin sheath', kind: `fibre ${um(S.FIBRE)} across; each stretch ${S.INTERNODE / 1000} mm`, cls: 'fascia', color: [0.66, 0.63, 0.55], geometry: fin(merge(myelin)), label: at(V(FR, y0 - 50 - S.INTERNODE * 0.3, 0)),
       clue: 'Layers of membrane, mostly lipid, wrapped round and round the fibre. It insulates, so the impulse does not have to be renewed along the wrapped stretches.',
-      description: 'Many layers of cell membrane wrapped around the axon: an insulator, mostly lipid, which is why white matter is white. It stops current leaking out and lowers the membrane\'s capacitance, so the depolarization at one node reaches the next quickly and the impulse jumps from node to node (saltatory conduction): up to 100 m/s and more, against about 1 m/s in a bare fibre of this size. Each stretch (internode) is about a hundred times as long as the fibre is thick. In multiple sclerosis the myelin of the central nervous system is lost.' },
+      description: 'Many layers of cell membrane wrapped around the axon: an insulator, mostly lipid, which is why white matter is white. It stops current leaking out and lowers the membrane\'s capacitance, so the depolarization at one node reaches the next quickly and the impulse jumps from node to node (saltatory conduction): up to 100 m/s and more, against a few metres a second in a bare fibre of this size (a bare fibre speeds up only with the square root of its diameter). Each stretch (internode) is about a hundred times as long as the fibre is thick. In multiple sclerosis the myelin of the central nervous system is lost.' },
     { id: 'micro-node', name: 'Node of Ranvier', kind: `gap · ${um(S.NODE)}`, cls: 'artery', color: [0.9, 0.25, 0.2], geometry: fin(merge(nodes)), label: at(nodeAt[0]),
       clue: 'A gap of about a micrometre where the fibre is bare. The channels are crowded here: the only places along the wrapped fibre where the impulse is renewed.',
       description: 'The short bare gap between two stretches of myelin. The voltage-gated sodium channels of a myelinated axon are concentrated here, so this is where the action potential is regenerated, node after node. Marked with a red ring: the gap itself is a thousandth of the length of the myelin either side of it.' },
     { id: 'micro-schwann', name: 'Schwann cell', kind: 'glial cell · one to each stretch of myelin', cls: 'vein', color: [0.5, 0.42, 0.7], geometry: fin(merge(schwann)), label: at(V(FR + 2.6, y0 - 50 - S.INTERNODE / 2, 0)),
       clue: 'The supporting cell that makes the wrapping in a peripheral nerve: one of these for each wrapped stretch. In the brain and spinal cord another cell does this, for many fibres at once.',
-      description: 'The glial cell that makes myelin in the peripheral nervous system. Each one wraps a single stretch of a single axon; its nucleus (drawn) lies on the outside of the sheath. In the central nervous system the oligodendrocyte does the same, each for many axons. Schwann cells also help a cut peripheral axon to regrow, which central axons do not.' },
+      description: 'The glial cell that makes myelin in the peripheral nervous system. Each one wraps a single stretch of a single axon; its nucleus (drawn) lies on the outside of the sheath. In the central nervous system the oligodendrocyte does the same, each for many axons. Schwann cells also help a cut peripheral axon to regrow; central axons, among oligodendrocytes and glial scar that inhibit growth, regrow very poorly.' },
     { id: 'micro-terminal', name: 'Axon terminals', kind: `boutons · ${um(S.BOUTON)}`, cls: 'artery', color: [0.8, 0.3, 0.55], geometry: fin(merge(boutons)), label: at(ends[1]),
       clue: 'The swollen ends. When the impulse arrives, calcium enters and vesicles of transmitter fuse with the membrane.',
       description: 'The swollen ends of the axon\'s branches, each pressed to the cell it signals to. The arriving action potential opens voltage-gated calcium channels; calcium enters; vesicles fuse with the membrane and release their transmitter into the cleft (here acetylcholine, on a muscle fibre: the neuromuscular junction). See the Synapse scene for what is inside one.' },
@@ -122,30 +123,25 @@ function neuron() {
 }
 
 /**
- * The action potential, as motion. What is from a source and what is drawn:
- * the three levels of the trace and the length of the spike are published values; the exact shape of the curve between
- * them, the colours, the size of the ion dots and above all the speed at which the impulse is shown travelling are
- * drawing choices, said in the player. So the motion is labelled 'schematic'.
+ * The action potential, as motion, computed: the membrane potential and the sodium and potassium conductances are the
+ * Hodgkin-Huxley equations integrated in hh.ts (the squid giant axon's membrane at 6.3 °C, the only complete set of
+ * measured equations for an axon, and the one every textbook diagram is drawn from). The threshold and the two
+ * refractory periods are found by stimulating the same model again. What is drawn: the synaptic input that brings it to
+ * threshold, the colours, and the ion dots and their paths.
  */
 const AP = {
-  /** resting membrane potential, mV. measured: -70 mV is the value most commonly used; it varies between cells (OpenStax Anatomy and Physiology 2e, section 12.4 The Action Potential; https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential) */
-  REST: -70,
-  /** threshold, mV. measured: the voltage-gated sodium channels open once the membrane reaches -55 mV (same section; https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential) */
-  THRESHOLD: -55,
-  /** peak, mV. measured: the membrane potential reaches +30 mV by the time sodium has entered (same section; https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential) */
-  PEAK: 30,
-  /** how long the spike lasts, ms. measured: depolarization and repolarization take place "within approximately 2 milliseconds"; the inactivation gate closes after "a fraction of a millisecond" (same section; https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential). Drawn: threshold at 1.0 ms, peak at 1.4 ms, back through the resting level at about 2.4 ms */
-  SPIKE: 2,
-  /** the lowest point of the undershoot, mV. Drawn, not measured: the source says only that the potential falls below -70 mV while the potassium channels are still open */
-  UNDERSHOOT_DRAWN: -80,
+  /** the textbook resting potential and threshold of a neuron, mV. measured: rest about -70 mV; the voltage-gated sodium channels open at -55 mV (OpenStax Anatomy and Physiology 2e, section 12.4 The Action Potential; https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential). The model's rest is put at -70; its threshold is computed */
+  REST: HH.REST_DRAWN, TEXTBOOK_THRESHOLD: -55,
   /** conduction speed of a myelinated fibre, metres a second for each micrometre of its outer diameter (the "Hursh factor"). quoted, not measured there: "around 6" for large axons of peripheral nerves and the central nervous system, assumed by the authors for macaque pyramidal tract axons; the values in the literature run from 4.24 to 8.48 (Firmin et al. 2014, J Neurophysiol 112:1229, after Hursh 1939 and Swadlow and Waxman 1975; https://pmc.ncbi.nlm.nih.gov/articles/PMC4137254/). So this 10 um fibre conducts at about 60 m/s */
   HURSH: 6,
+  /** the synaptic input: three excitatory postsynaptic currents, each an alpha function (peak µA/cm², time to peak ms), at these times (ms). Drawn: chosen so that one or two alone stay below threshold and the third, summed with them, fires the model */
+  EPSC_DRAWN: { amp: 3, tau: 0.5, at: [1, 2, 3] },
+  /** the test pulse used to find threshold and the refractory periods: its width, ms, and the strongest tried, as a multiple of the resting threshold. Drawn: a choice of method; "absolute" is taken to mean that no pulse up to that strength fires */
+  TEST_MS_DRAWN: 0.5, STRONGEST_DRAWN: 10,
   /** the window of time the trace covers, ms, and the seconds it plays in */
-  WINDOW: 6, SHOWN: 18,
-  /** when the impulse is drawn reaching each place, ms after threshold at the trigger zone: the end of the bare first stretch, then each node of Ranvier, then the terminals. Drawn, not to scale: at 60 m/s the 3 mm take 0.05 ms */
-  ARRIVE_DRAWN: [0.2, 0.55, 1.05, 1.55, 1.75] as [number, number, number, number, number],
-  /** how much later the far end of a stretch of myelin is drawn than its near end, ms: the current under the myelin is fast, the wait is at the node. Drawn */
-  UNDER_MYELIN_DRAWN: 0.15,
+  WINDOW: 25, SHOWN: 36,
+  /** integration step, ms (fourth-order Runge-Kutta: halving it changes the peak by under 0.1 mV) */
+  DT: 0.02, DT_TEST: 0.02,
 };
 /** where things are along the axon, in micrometres: the same arithmetic as in neuron() */
 function layout() {
@@ -155,81 +151,118 @@ function layout() {
   const endY = y - 60;
   return { R, y0, top, bare, nodes, endY, last: endY - 100 };
 }
-function actionPotential(): Motion {
-  const L = layout(), W = AP.WINDOW, s = (u: number) => { const x = Math.min(1, Math.max(0, u)); return x * x * (3 - 2 * x); };
-  const T0 = 1.0, TP = 1.4, TU = 2.6, TR = 4.0;                        // threshold, peak, the bottom of the undershoot, back at rest (ms)
-  /** the membrane potential at the trigger zone, mV, at a time in ms */
-  const vm = (ms: number) => (ms < 0.5 ? AP.REST : ms < T0 ? AP.REST + (AP.THRESHOLD - AP.REST) * ((ms - 0.5) / 0.5) ** 2 : ms < TP ? AP.THRESHOLD + (AP.PEAK - AP.THRESHOLD) * s((ms - T0) / (TP - T0))
-    : ms < TU ? AP.PEAK + (AP.UNDERSHOOT_DRAWN - AP.PEAK) * s((ms - TP) / (TU - TP)) : ms < TR ? AP.UNDERSHOOT_DRAWN + (AP.REST - AP.UNDERSHOOT_DRAWN) * s((ms - TU) / (TR - TU)) : AP.REST);
-  /** the colour laid over the membrane at that time: warm while it is depolarized, violet as it falls, blue through the undershoot. `ramp`: with the slow rise to threshold shown (the trigger zone) */
-  const mix = (a: number[], b: number[], u: number) => a.map((v, i) => v + (b[i] - v) * u) as [number, number, number, number];
-  const colour = (ms: number, ramp: boolean): [number, number, number, number] => (ms < T0 ? [1, 0.8, 0.25, ramp && ms > 0.5 ? 0.35 * ((ms - 0.5) / 0.5) : 0]
-    : ms < TP ? mix([1, 0.7, 0.1, 0.5], [1, 0.22, 0.03, 1], s((ms - T0) / (TP - T0))) : ms < 2.36 ? mix([1, 0.22, 0.03, 1], [0.45, 0.15, 0.8, 0.9], (ms - TP) / (2.36 - TP))
-    : ms < TR ? mix([0.2, 0.42, 1, 0.8], [0.2, 0.42, 1, 0], s((ms - 2.36) / (TR - 2.36))) : [0.2, 0.42, 1, 0]);
-  const colours = (ramp: boolean, strength = 1) => Array.from({ length: 128 }, (_, k) => { const c = colour((k / 127) * W, ramp); return [c[0], c[1], c[2], c[3] * strength] as [number, number, number, number]; });
-  /** how much a node swells as it fires: up with the spike, gone as it falls */
-  const swell = sample((x) => { const ms = x * W; return ms < T0 ? 0 : ms < TP ? s((ms - T0) / (TP - T0)) : ms < 2.36 ? 1 - s((ms - TP) / (2.36 - TP)) : 0; }, 128);
-  /** when the impulse is drawn reaching a height of the axon, ms after threshold */
-  const [aBare, a1, a2, a3, aEnd] = AP.ARRIVE_DRAWN, at = [aBare, a1, a2, a3], um = AP.UNDER_MYELIN_DRAWN;
-  const arrive = (y: number) => {
-    if (y >= L.top) return 0;
-    if (y >= L.bare) return aBare * ((L.top - y) / (L.top - L.bare));
-    for (let k = 0; k < 3; k++) { const from = k ? L.nodes[k - 1] : L.bare; if (y > L.nodes[k] + 2) return at[k] + um * ((from - y) / (from - L.nodes[k])); }
-    return y > L.nodes[2] - 2 ? a3 : a3 + (aEnd - a3) * Math.min(1, (L.nodes[2] - y) / (L.nodes[2] - L.last));
+/** Everything the motion needs from the model, worked out once. */
+function computeAP() {
+  const E = AP.EPSC_DRAWN, epsc = (t: number) => E.at.reduce((a, t0) => (t < t0 ? a : a + E.amp * ((t - t0) / E.tau) * Math.exp(1 - (t - t0) / E.tau)), 0);
+  const run = hhRun(epsc, AP.WINDOW, AP.DT), n = run.v.length;
+  const iPk = run.v.indexOf(Math.max(...run.v)), tPk = run.t[iPk];
+  const first = (from: number, ok: (i: number) => boolean) => { for (let i = from; i < n; i++) if (ok(i)) return i; return n - 1; };
+  // the resting threshold: the weakest brief pulse that fires the model at rest, and how far it takes the membrane
+  const fires = (I: (t: number) => number, tmax: number) => spikes(hhRun(I, tmax, AP.DT_TEST)).length > 0;
+  const W = AP.TEST_MS_DRAWN, thr = threshold((a) => fires(pulse(1, W, a), 6), 100, 12);
+  const atThr = hhRun(pulse(1, W, thr), 1 + W, AP.DT_TEST), vThr = atThr.v[atThr.v.length - 1];
+  // the refractory periods: a test pulse d ms after the peak, on top of the same input; does a second spike follow?
+  // (each test starts from the trace itself at the moment of the pulse: the run before it is the same)
+  const tBack = run.t[first(iPk, (i) => run.v[i] < 0)];
+  const second = (d: number, amp: number) => {
+    const t1 = Math.max(tPk + d, tBack), r = hhRun((t) => epsc(t) + pulse(tPk + d, W, amp)(t), tPk + d + 8, AP.DT_TEST, undefined, hhAt(run, tPk + d));
+    return spikes(r, t1).length > 0;
   };
-  const span = L.top - L.last, delay = sample((u) => arrive(L.top - u * span) / W, 128);
-  const along = { origin: [0, L.top, 0] as Vec3, axis: [0, -1, 0] as Vec3, length: span, delay };
-  // ions at the trigger zone and at each node: sodium in while the spike rises, potassium out while it falls
-  const sites = [{ y: (L.top + L.bare) / 2, t: T0 + 0.05 }, ...L.nodes.map((y, k) => ({ y, t: T0 + at[k + 1] }))], ions: Track[] = [];
-  const ray = (y: number, a: number, inward: boolean): Vec3[] => { const far: Vec3 = [Math.cos(a) * 26, y, Math.sin(a) * 26], near: Vec3 = [Math.cos(a) * (S.AXON / 2 + 0.6), y, Math.sin(a) * (S.AXON / 2 + 0.6)]; return inward ? [far, near] : [near, far]; };
-  for (const site of sites) {
-    ions.push({ kind: 'flow', name: 'Sodium ions (Na⁺) going in', count: 24, radius: 1.0, colors: [[1, 0.78, 0.1]], paths: Array.from({ length: 8 }, (_, k) => ray(site.y, (k / 8) * Math.PI * 2, true)), emit: [site.t / W, (site.t + 0.4) / W], life: 0.3 / W });
-    ions.push({ kind: 'flow', name: 'Potassium ions (K⁺) going out', count: 24, radius: 1.0, colors: [[0.35, 0.6, 1]], paths: Array.from({ length: 8 }, (_, k) => ray(site.y, ((k + 0.5) / 8) * Math.PI * 2, false)), emit: [(site.t + 0.45) / W, (site.t + 1.35) / W], life: 0.3 / W });
-  }
-  const ms = (v: number) => v / W;
-  /** the cell body, the hillock and the bare first stretch of the axon: where the view is while the trace is drawn */
-  const trigger: [Vec3, Vec3] = [[-42, L.bare - 12, -30], [42, L.R, 30]];
+  const halve = (ok: (d: number) => boolean, lo: number, hi: number) => { for (let k = 0; k < 10; k++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m; } return hi; };
+  const absolute = halve((d) => second(d, thr * AP.STRONGEST_DRAWN), 0, 15), relative = halve((d) => second(d, thr), absolute, 30);
   return {
-    kind: 'schematic', seconds: AP.WINDOW / 1000, shown: AP.SHOWN, loop: false, span: 'The window of the trace, with one action potential at the trigger zone',
+    run, thr, vThr, tPk, vPk: run.v[iPk],
+    /** upstroke: where it passes the computed threshold for good; repolarized: back through rest; lowest point of the undershoot; back within 0.5 mV of rest */
+    tUp: run.t[first(0, (i) => run.v[i] > vThr && run.v[i + 1] > run.v[i] && run.v[Math.min(n - 1, i + 20)] > 0)],
+    tZero: run.t[first(0, (i) => run.v[i] > 0)],
+    tDown: run.t[first(iPk, (i) => run.v[i] < AP.REST)],
+    ...(() => { let k = iPk; for (let i = iPk; i < n; i++) if (run.v[i] < run.v[k]) k = i; return { tLow: run.t[k], vLow: run.v[k] }; })(),
+    gNaMax: Math.max(...run.gNa), gKMax: Math.max(...run.gK),
+    absolute, relative,
+  };
+}
+function actionPotential(): Motion {
+  const L = layout(), W = AP.WINDOW, A = computeAP(), run = A.run, ms = (v: number) => v / W;
+  const at = (series: number[], t: number) => { const f = Math.min(run.t.length - 1, Math.max(0, t / AP.DT)), i = Math.floor(f), j = Math.min(run.t.length - 1, i + 1); return series[i] + (series[j] - series[i]) * (f - i); };
+  /** the colour of the membrane at a potential: warm while depolarized, blue below rest, nothing at rest */
+  const tone = (v: number): [number, number, number, number] => {
+    const stops: [number, number, number, number, number][] = [[A.vLow, 0.2, 0.42, 1, 0.85], [AP.REST - 0.6, 0.2, 0.42, 1, 0], [AP.REST + 0.6, 1, 0.8, 0.25, 0], [A.vThr, 1, 0.8, 0.25, 0.35], [0, 1, 0.5, 0.1, 0.8], [A.vPk, 1, 0.22, 0.03, 1]];
+    let k = 0; while (k < stops.length - 2 && v > stops[k + 1][0]) k++;
+    const a = stops[k], b = stops[k + 1], u = Math.min(1, Math.max(0, (v - a[0]) / (b[0] - a[0])));
+    return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u, a[4] + (b[4] - a[4]) * u];
+  };
+  const colours = (strength = 1) => Array.from({ length: 160 }, (_, k) => { const c = tone(at(run.v, (k / 159) * W)); return [c[0], c[1], c[2], c[3] * strength] as [number, number, number, number]; });
+  /** how much a node swells as it fires: with its depolarization above threshold (a marker, not a change of size) */
+  const swell = sample((x) => Math.max(0, (at(run.v, x * W) - A.vThr) / (A.vPk - A.vThr)), 160);
+  // conduction: from the trigger zone (the bare first stretch) down the fibre at the Hursh speed (µm per ms)
+  const speed = AP.HURSH * S.FIBRE * 1000, from = (L.top + L.bare) / 2, span = L.top - L.last;
+  const late = (y: number) => Math.max(0, from - y) / speed;                       // ms after the trigger zone
+  const delay = sample((u) => ms(late(L.top - u * span)), 128), along = { origin: [0, L.top, 0] as Vec3, axis: [0, -1, 0] as Vec3, length: span, delay };
+  const across = late(L.last);
+  // the ions: sodium in while gNa is above a fifth of its peak, potassium out while gK is
+  const window = (g: number[], max: number) => { const i0 = g.findIndex((v) => v > 0.2 * max); let i1 = i0; while (i1 < g.length - 1 && g[i1 + 1] > 0.2 * max) i1++; return [run.t[i0], run.t[i1]]; };
+  const [na0, na1] = window(run.gNa, A.gNaMax), [k0, k1] = window(run.gK, A.gKMax);
+  const sites = [from, ...L.nodes], ions: Track[] = [];
+  const ray = (y: number, a: number, inward: boolean): Vec3[] => { const far: Vec3 = [Math.cos(a) * 26, y, Math.sin(a) * 26], near: Vec3 = [Math.cos(a) * (S.AXON / 2 + 0.6), y, Math.sin(a) * (S.AXON / 2 + 0.6)]; return inward ? [far, near] : [near, far]; };
+  for (const y of sites) {
+    const d = late(y);
+    ions.push({ kind: 'flow', name: 'Sodium ions (Na⁺) going in', count: 24, radius: 1.0, colors: [[1, 0.78, 0.1]], paths: Array.from({ length: 8 }, (_, k) => ray(y, (k / 8) * Math.PI * 2, true)), emit: [ms(na0 + d), ms(na1 + d)], life: 0.3 / W });
+    ions.push({ kind: 'flow', name: 'Potassium ions (K⁺) going out', count: 24, radius: 1.0, colors: [[0.35, 0.6, 1]], paths: Array.from({ length: 8 }, (_, k) => ray(y, ((k + 0.5) / 8) * Math.PI * 2, false)), emit: [ms(k0 + d), ms(k1 + d)], life: 0.3 / W });
+  }
+  // the cell body follows the potential part of the way; the incoming synapses light as each fires
+  const soma = Array.from({ length: 49 }, (_, k) => { const t = (k / 48) * W, c = tone(at(run.v, t)); return { at: k / 48, color: [c[0], c[1], c[2]] as Vec3, tint: c[3] * 0.4 }; });
+  const syn = AP.EPSC_DRAWN.at.flatMap((t0) => [{ at: ms(t0), color: [1, 0.8, 0.25] as Vec3, tint: 0 }, { at: ms(t0 + 0.3), color: [1, 0.8, 0.25] as Vec3, tint: 0.9 }, { at: ms(t0 + 0.9), color: [1, 0.8, 0.25] as Vec3, tint: 0 }]);
+  const trigger: [Vec3, Vec3] = [[-42, L.bare - 12, -30], [42, L.R, 30]];
+  const r1 = (v: number) => v.toFixed(1), r0 = (v: number) => Math.round(v);
+  const absEnd = A.tPk + A.absolute, relEnd = A.tPk + A.relative;
+  return {
+    kind: 'computed', seconds: W / 1000, shown: AP.SHOWN, loop: false, span: 'The window of the trace, with one action potential at the trigger zone',
     units: { per: S.U, origin: [0, 1.5, 0] },
-    note: `The trace is the membrane potential at the trigger zone: its levels (${AP.REST}, ${AP.THRESHOLD} and +${AP.PEAK} mV) and its length (about ${AP.SPIKE} ms) are from OpenStax Anatomy and Physiology; the shape between them, the depth of the undershoot (drawn at ${AP.UNDERSHOOT_DRAWN} mV) and how long it lasts are drawn. Every point of the axon is coloured by the same curve, each a little later: warm while depolarized, violet as it repolarizes, blue through the undershoot. The dots are ions, drawn thousands of times too large, on paths that are drawn. The swelling of a node as it fires is a marker, not a change of size.`,
-    scale: `The journey down the axon is not to that scale. A myelinated fibre ${S.FIBRE} µm across conducts at about ${AP.HURSH * S.FIBRE} m/s by the usual rule of ${AP.HURSH} m/s for each micrometre of its diameter (published values of that factor run from about 4 to 8), so in life the impulse covers the 3 mm drawn here in 0.05 ms, while the trigger zone has barely begun to depolarize, and the nodes fire almost together. Here it is shown taking ${aEnd} ms, about ${Math.round(aEnd / 0.05)} times too long, so that the jump from node to node can be seen.`,
+    note: `The trace is computed: the Hodgkin-Huxley equations of 1952, integrated step by step. They are the measured equations of the squid giant axon's membrane at 6.3 °C, not of a human neuron, with rest put at ${AP.REST} mV; everything else (the overshoot to ${A.vPk > 0 ? '+' : ''}${r1(A.vPk)} mV, the undershoot to ${r1(A.vLow)} mV, the sodium and potassium conductances, the threshold and the refractory periods) comes out of the equations. The three synaptic inputs are drawn. Every point of the axon is coloured by the computed potential, warm above rest and blue below, a little later the further it is from the trigger zone. The dots are ions, drawn thousands of times too large; they flow while each conductance is above a fifth of its peak.`,
+    scale: `The model's time scale is the squid axon's at 6.3 °C. A mammalian axon at 37 °C is faster, but the squid equations cannot simply be warmed: warmed to 37 °C with the usual temperature factor (Q10 = 3) they no longer fire at all (computed with hh.ts: the peak stays below -40 mV), so they are shown as measured. The impulse runs down the drawn 3 mm of myelinated fibre at about ${AP.HURSH * S.FIBRE} m/s (${AP.HURSH} m/s for each micrometre of its ${S.FIBRE} µm diameter), so it reaches the terminals ${(across * 1000).toFixed(0)} µs after the trigger zone fires: in this window the nodes fire almost together, as they do in life.`,
     phases: [
       { at: 0, name: 'Resting potential', frame: trigger,
-        text: `At rest the inside of the membrane is at about ${AP.REST} mV. Potassium leak channels let K⁺ out, which leaves the inside negative, and the sodium-potassium pump (3 Na⁺ out, 2 K⁺ in for each ATP) keeps the two gradients in place. The voltage-gated sodium and potassium channels are closed.` },
-      { at: ms(0.5), name: 'Summation to threshold', frame: trigger,
-        text: `Excitatory synapses on the dendrites and the cell body each depolarize the membrane a little (graded potentials). They add up in space and in time, and are summed at the axon hillock. If the total reaches threshold there, about ${AP.THRESHOLD} mV, the cell fires; if not, nothing is sent.` },
-      { at: ms(T0), name: 'Depolarization: sodium rushes in', frame: trigger,
-        text: `At threshold the voltage-gated Na⁺ channels open. Na⁺ flows in down its gradient, which depolarizes the membrane further and opens more channels: positive feedback. Within about half a millisecond the potential swings to about +${AP.PEAK} mV. The size of this spike is always the same: all or none.` },
-      { at: ms(TP), name: 'Repolarization: potassium leaves', frame: trigger,
-        text: 'At the peak the Na⁺ channels inactivate (a second gate closes them) and the slower voltage-gated K⁺ channels are open. K⁺ flows out and the potential falls back towards rest. While the Na⁺ channels are inactivated no stimulus, however strong, can fire the membrane again: the absolute refractory period. The impulse is already on its way down the axon.' },
-      { at: ms(1.9), name: 'Saltatory conduction', frame: [[-45, L.nodes[1] - 75, -20], [45, L.nodes[1] + 75, 20]],
-        text: `Under the myelin almost no current leaks out, so the depolarization spreads quickly inside the axon to the next node of Ranvier, where the Na⁺ channels are crowded and the action potential is made afresh. The impulse jumps from node to node (the view is at the second node: its red ring swells as it fires, a millimetre below the first and above the third): about ${AP.HURSH * S.FIBRE} m/s in a fibre this size, far faster than in a bare one, and at less cost to the pumps.` },
-      { at: ms(2.4), name: 'Undershoot and refractory period', look: ['Axon terminals', 'Muscle fibre (the cell it signals to)'],
-        text: 'The K⁺ channels are slow to close, so the potential dips below rest (hyperpolarization). During this relative refractory period only a stronger stimulus than usual can fire the membrane. Because the stretch just behind the impulse is refractory, the impulse cannot turn back: it travels one way, to the terminals, where it opens calcium channels and transmitter is released.' },
-      { at: ms(TR), name: 'Back to rest',
-        text: `The K⁺ channels close and the membrane is back at about ${AP.REST} mV, ready to fire again. Only a tiny fraction of the cell's ions crossed, so the gradients are hardly changed; the sodium-potassium pump restores them over time. A stronger stimulus does not make a bigger action potential: it makes more of them each second.` },
+        text: `At rest the inside of the membrane is at about ${AP.REST} mV. Potassium leaks out through open channels, which leaves the inside negative, and the sodium-potassium pump (3 Na⁺ out, 2 K⁺ in for each ATP) keeps the two gradients in place. The voltage-gated Na⁺ channels are closed (gNa near zero); a few K⁺ channels are open.` },
+      { at: ms(AP.EPSC_DRAWN.at[0]), name: 'Summation to threshold', frame: trigger,
+        text: `Three excitatory synapses fire a millisecond apart. Each alone depolarizes the membrane by only a few millivolts and fades (a graded potential); added together in time they reach threshold. Computed for this model, threshold is about ${r0(A.vThr)} mV: a brief pulse that takes the membrane ${r1(A.vThr - AP.REST)} mV above rest fires it, one a hair weaker does not. (Textbooks give about ${AP.TEXTBOOK_THRESHOLD} mV for a mammalian neuron.)` },
+      { at: ms(A.tUp), name: 'Depolarization: sodium rushes in', frame: trigger,
+        text: `Past threshold the voltage-gated Na⁺ channels open (the m gates), Na⁺ flows in down its gradient, the membrane depolarizes further and more channels open: positive feedback. gNa climbs to ${r0(A.gNaMax)} mS/cm² and the potential overshoots to +${r1(A.vPk)} mV, near the sodium equilibrium potential. The size is always the same: all or none.` },
+      { at: ms(A.tZero), name: 'Saltatory conduction', frame: [[-45, L.nodes[1] - 75, -20], [45, L.nodes[1] + 75, 20]],
+        text: `The depolarization spreads inside the axon. Under the myelin almost no current leaks out, so it reaches the next node of Ranvier, where the Na⁺ channels are crowded, and the action potential is made afresh there: it jumps from node to node at about ${AP.HURSH * S.FIBRE} m/s in a fibre this size. That is so fast that all three nodes in view (a millimetre apart) fire within ${(late(L.nodes[2]) * 1000).toFixed(0)} µs of each other: in life the "jump" is far too quick to see.` },
+      { at: ms(A.tPk), name: 'Repolarization: potassium leaves', frame: trigger,
+        text: `At the peak the Na⁺ channels inactivate (the h gates close) and the slower voltage-gated K⁺ channels open (the n gates): gK rises to ${r1(A.gKMax)} mS/cm² while gNa falls. K⁺ flows out and the potential falls back towards rest. From the start of the spike until ${r1(A.absolute)} ms after its peak no stimulus, however strong (none up to ${AP.STRONGEST_DRAWN} times the usual threshold, computed), fires the membrane again: the absolute refractory period, while the Na⁺ channels are inactivated.` },
+      { at: ms(A.tDown), name: 'Undershoot', look: ['Axon terminals', 'Muscle fibre (the cell it signals to)'],
+        text: `The K⁺ channels are slow to close, so the potential dips below rest, to ${r1(A.vLow)} mV (hyperpolarization), towards the potassium equilibrium potential. At the terminals the arriving impulse has opened voltage-gated Ca²⁺ channels and transmitter is released. Because the stretch just behind the impulse is refractory, the impulse cannot turn back: it travels one way.` },
+      { at: ms(absEnd), name: 'Relative refractory period', frame: trigger,
+        text: `From ${r1(A.absolute)} to ${r1(A.relative)} ms after the peak (computed) the membrane can fire again, but only to a stronger stimulus than usual: just after the absolute period only a pulse close to ${AP.STRONGEST_DRAWN} times the usual one fires it, and the threshold falls back to the usual as the Na⁺ channels recover from inactivation and the extra K⁺ channels close. This limits how often a neuron can fire.` },
+      { at: ms(relEnd), name: 'Back to rest',
+        text: `The membrane is back near ${AP.REST} mV and fires to the usual stimulus again. Only a tiny fraction of the cell's ions crossed, so the gradients are hardly changed; the sodium-potassium pump restores them over time. A stronger stimulus does not make a bigger action potential: it makes more of them each second.` },
     ],
     tracks: [
-      { kind: 'trace', title: 'Membrane potential at the trigger zone', x: { label: 'Time', unit: 'ms', min: 0, max: W }, y: { label: 'potential', unit: 'mV', min: -90, max: 40 },
-        series: [{ name: 'Membrane potential', color: '#e0a458', values: sample((x) => vm(x * W), 240) }], marks: [{ y: AP.THRESHOLD, label: 'threshold' }, { y: AP.REST, label: 'rest' }] },
-      // the incoming synapses fire, and the cell body follows them part of the way to threshold
-      { kind: 'keys', part: 'Incoming synapses', glow: 0.5, keys: [{ at: 0, color: [1, 0.8, 0.25], tint: 0 }, { at: ms(0.3), color: [1, 0.8, 0.25], tint: 0 }, { at: ms(0.6), color: [1, 0.8, 0.25], tint: 0.9 }, { at: ms(1.1), color: [1, 0.8, 0.25], tint: 0.5 }, { at: ms(1.8), color: [1, 0.8, 0.25], tint: 0 }] },
-      { kind: 'keys', part: 'Cell body (soma)', keys: [{ at: 0, color: [1, 0.8, 0.25], tint: 0 }, { at: ms(0.5), color: [1, 0.8, 0.25], tint: 0 }, { at: ms(1.0), color: [1, 0.8, 0.25], tint: 0.3 }, { at: ms(2.4), color: [1, 0.8, 0.25], tint: 0 }] },
-      { kind: 'deform', part: 'Axon hillock', mode: 'colour', origin: [0, L.y0 + 2, 0], colors: colours(true), glow: 0.5 },
-      { kind: 'deform', part: 'Axon', mode: 'colour', ...along, colors: colours(false), glow: 0.6 },
-      // (the myelin itself does not fire: the pale band on it marks the current passing along the axon inside)
-      { kind: 'deform', part: 'Myelin sheath', mode: 'colour', ...along, colors: colours(false, 0.3), glow: 0.2 },
-      { kind: 'deform', part: 'Node of Ranvier', mode: 'colour', ...along, colors: colours(false), glow: 1.2 },
+      { kind: 'trace', title: 'Membrane potential at the trigger zone (Hodgkin-Huxley, computed)', x: { label: 'Time', unit: 'ms', min: 0, max: W }, y: { label: 'potential', unit: 'mV', min: -90, max: 40 },
+        series: [{ name: 'Membrane potential', color: '#e0a458', values: sample((x) => at(run.v, x * W), 240) }],
+        marks: [{ y: r0(A.vThr), label: 'threshold (computed)' }],
+        times: [{ x: +absEnd.toFixed(1), label: 'absolute refractory ends' }, { x: +relEnd.toFixed(1), label: 'relative ends' }] },
+      { kind: 'trace', title: 'Conductances', x: { label: 'Time', unit: 'ms', min: 0, max: W }, y: { label: 'conductance', unit: 'mS/cm²', min: 0, max: 35 },
+        series: [{ name: 'gNa (sodium)', color: '#e8cf6a', values: sample((x) => at(run.gNa, x * W), 240) }, { name: 'gK (potassium)', color: '#6f9cf0', values: sample((x) => at(run.gK, x * W), 240) }] },
+      { kind: 'readout', items: [{ label: 'Potential', unit: 'mV', values: sample((x) => at(run.v, x * W), 240), digits: 1, sign: true }, { label: 'gNa', unit: 'mS/cm²', values: sample((x) => at(run.gNa, x * W), 240), digits: 1 }, { label: 'gK', unit: 'mS/cm²', values: sample((x) => at(run.gK, x * W), 240), digits: 1 }],
+        note: 'All three are computed by the Hodgkin-Huxley equations (squid axon, 6.3 °C), at the trigger zone.' },
+      { kind: 'keys', part: 'Incoming synapses', glow: 0.5, keys: [{ at: 0, color: [1, 0.8, 0.25], tint: 0 }, ...syn] },
+      { kind: 'keys', part: 'Cell body (soma)', keys: soma },
+      { kind: 'deform', part: 'Axon hillock', mode: 'colour', origin: [0, L.y0 + 2, 0], colors: colours(), glow: 0.5 },
+      { kind: 'deform', part: 'Axon', mode: 'colour', ...along, colors: colours(), glow: 0.6 },
+      // (the myelin itself does not fire: the pale band on it marks the axon inside)
+      { kind: 'deform', part: 'Myelin sheath', mode: 'colour', ...along, colors: colours(0.3), glow: 0.2 },
+      { kind: 'deform', part: 'Node of Ranvier', mode: 'colour', ...along, colors: colours(), glow: 1.2 },
       { kind: 'deform', part: 'Node of Ranvier', mode: 'radial', ...along, curve: swell, amount: 9 },
-      { kind: 'deform', part: 'Axon terminals', mode: 'colour', origin: [0, L.last, 0], axis: [0, -1, 0], length: 1, delay: [aEnd / W, aEnd / W], colors: colours(false), glow: 0.8 },
+      { kind: 'deform', part: 'Axon terminals', mode: 'colour', origin: [0, L.last, 0], axis: [0, -1, 0], length: 1, delay: [ms(across), ms(across)], colors: colours(), glow: 0.8 },
       ...ions,
     ],
   };
 }
 
 export const scene: MicroScene = {
-  key: 'neuron', title: 'Neuron', view: [0.3, 0.1, 1], organ: ['Brain'], study: ['nervous'], first: 'Cell body (soma)', wide: 9, build: neuron, motion: actionPotential(),
+  key: 'neuron', title: 'Neuron', view: [0.3, 0.1, 1], organ: ['Spine'], study: ['nervous'], first: 'Cell body (soma)', wide: 9, build: neuron, motion: actionPotential(),
   names: ["Cell body (soma)", "Nucleus", "Dendrites", "Incoming synapses", "Axon hillock", "Axon", "Myelin sheath", "Node of Ranvier", "Schwann cell", "Axon terminals", "Muscle fibre (the cell it signals to)"],
   of: (o) => o.system === 'nervous' && (o.tissue === 'nerve' || o.tissue === 'brain' || o.tissue === 'white_matter'),
   blurb: 'A motor neuron: cell body and dendrites, and the first three millimetres of its myelinated axon, down to its terminals on a muscle fibre.',

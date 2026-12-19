@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, type MicroPart, type MicroScene, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * Blood, in a small vein. In micrometres, then enlarged by one factor. "reference": the usual value of haematology
@@ -8,7 +8,7 @@ import { blob, rng, merge, V, type MicroPart, type MicroScene } from './kit.ts';
 const D = {
   /** metres of the scene per micrometre: 5000 times life size */
   U: 5e-3,
-  /** red blood cell: across, and thick at the rim (thinner in the middle). measured: 7.5 to 8.7 um in diameter and 1.7 to 2.2 um in thickness (Diez-Silva et al. 2010, MRS Bull (PMC2998922); https://pmc.ncbi.nlm.nih.gov/articles/PMC2998922/) */
+  /** red blood cell: across, and thick at the rim (thinner in the middle). measured: 7.5 to 8.7 um in diameter and 1.7 to 2.2 um in thickness; at the rim up to about 2.6 um and about 0.8 um at the centre (Evans and Fung 1972, Microvasc Res 4:335; the standard reference, cited by the reviewing panel, not opened here). The 2.5 um drawn is the rim (Diez-Silva et al. 2010, MRS Bull (PMC2998922); https://pmc.ncbi.nlm.nih.gov/articles/PMC2998922/) */
   RBC: [7.8, 2.5] as [number, number],
   /** white cells, across. measured: neutrophils 12-15 um, eosinophils 12-15 um, basophils 10-12 um, small lymphocytes 6-9 um, monocytes 12-20 um (Histology Guide (Sorenson and Brelje, Univ. of Minnesota), blood smear MH 033hr; https://histologyguide.com/slideview/MH-033hr-blood-smear/07-slide-1.html) */
   NEUTROPHIL: 12, EOSINOPHIL: 13, BASOPHIL: 11, LYMPHOCYTE: 8, MONOCYTE: 17,
@@ -16,6 +16,14 @@ const D = {
   PLATELET: 2.5,
   /** the venule they are in. measured: a venule is generally 8-100 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   VESSEL: 44,
+  /** a capillary's lumen, um. measured: "The diameter of a capillary lumen ranges from 5-10 micrometers; the smallest are just barely wide enough for an erythrocyte to squeeze through" (OpenStax Anatomy and Physiology 2e, section 20.1); 6 is chosen near the narrow end, narrower than a red cell */
+  CAPILLARY: 6,
+  /** how fast red cells move through a capillary, um/s. measured: in the arteriolar limb of human nailfold capillaries "in most cases the values were of the order 1-2 mm/sec", at most about 2.5 (Butti et al. 1975, Microvasc Res 10:220, as quoted in BioNumbers 115132; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=115132); the low end is taken */
+  CELL_SPEED: 1000,
+  /** the shape a red cell takes in single file. measured (as a shape, not in numbers): red cells take "bullet/parachute and slipper shapes, and single-file flow in capillary vessels and multi-file flow in larger vessels" (Ebrahimi and Bagchi 2022, Sci Rep 12:4304, CC BY; https://doi.org/10.1038/s41598-022-08357-z). The parachute's proportions here are drawn */
+  SHAPE: 'parachute',
+  /** how far apart the cells in the capillary are, centre to centre, um. Drawn: in life the spacing is irregular, with plasma gaps of all lengths */
+  SPACING_DRAWN: 12,
 };
 
 function blood() {
@@ -54,6 +62,12 @@ function blood() {
     plates.push(blob(D.PLATELET / 2, 0.45, D.PLATELET / 2, 0, 0, 0, 8).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize())).translate(p.x, p.y, p.z));
     if (p.z > plAt.z) plAt = p;
   }
+  // a capillary below the venule, its far half drawn, with red cells in single file folded into parachutes, nose downstream (+x)
+  const CR = D.CAPILLARY / 2, CY = -VR - 10, CZ = 6;
+  const capWall = new THREE.CylinderGeometry(CR + 0.5, CR + 0.5, L, 24, 4, true, Math.PI * 0.5, Math.PI).rotateZ(Math.PI / 2).translate(0, CY, CZ);
+  const chute = new THREE.LatheGeometry([[0, 2.2], [1.1, 2.0], [2.0, 1.3], [2.55, 0], [2.6, -1.6], [2.35, -2.2], [2.05, -1.6], [1.6, -0.2], [0.9, 0.7], [0, 1.0]].map(([r, y]) => new THREE.Vector2(Math.max(1e-3, r), y)), 16).rotateZ(-Math.PI / 2);
+  const inCap: THREE.BufferGeometry[] = [];
+  for (let x = -L / 2 + 2.5; x <= L / 2 - D.SPACING_DRAWN - 2; x += D.SPACING_DRAWN) inCap.push(chute.clone().translate(x, CY, CZ));
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
   const um = (v: number) => `${v} µm`, W = Object.fromEntries(whites.map((w) => [w.key, w]));
   const lab = (k: string) => at(W[k].at.clone().add(V(-W[k].r * 0.75, W[k].r * 0.4, W[k].r * 0.5)));
@@ -63,7 +77,7 @@ function blood() {
       description: 'About five million per microlitre: nearly half the volume of blood (the haematocrit). A biconcave disc with no nucleus and no mitochondria, so it carries the most haemoglobin, has the most surface for its volume, and uses none of the oxygen it carries (it lives on glycolysis). Each haemoglobin binds four O2, cooperatively: the sigmoid curve, shifted right by acid and CO2 (the Bohr effect), and also by heat and 2,3-BPG. It lives about 120 days; old ones are removed in the spleen and liver.' },
     { id: 'micro-bl-platelet', name: 'Platelets', kind: `${um(D.PLATELET)} across`, cls: 'nerve', color: [0.85, 0.75, 0.4], geometry: fin(merge(plates)), label: at(plAt),
       clue: 'Not cells but fragments pinched off a giant cell in the marrow. They stick where a vessel is damaged and plug the leak, and the clotting cascade is built on them.',
-      description: 'Fragments of megakaryocytes, without a nucleus: 150,000 to 400,000 per microlitre. Where a vessel is damaged they stick to the exposed collagen, clump into a plug and release factors; the clotting cascade then turns fibrinogen into a mesh of fibrin (thrombin does it) that holds the plug.' },
+      description: 'Fragments of megakaryocytes, without a nucleus: about 150,000 to 450,000 per microlitre. Where a vessel is damaged they stick to the exposed collagen, clump into a plug and release factors; the clotting cascade then turns fibrinogen into a mesh of fibrin (thrombin does it) that holds the plug.' },
     { id: 'micro-bl-neutrophil', name: 'Neutrophil', kind: `${um(D.NEUTROPHIL)} · 50–70% of white cells`, cls: 'organ', color: [0.72, 0.6, 0.7], geometry: fin(body.neutrophil), open: true, label: lab('neutrophil'),
       clue: 'The commonest white cell and the first to reach an infection. A phagocyte with a nucleus of three to five lobes; it dies in the act, and pus is mostly these.',
       description: 'The most common white cell, with a nucleus of three to five lobes. A phagocyte of the innate immune system: first to arrive at a bacterial infection, it engulfs and kills with enzymes and reactive oxygen, and lives only hours to days. A granulocyte.' },
@@ -82,21 +96,55 @@ function blood() {
     { id: 'micro-bl-nuclei', name: 'Nuclei of the white cells', kind: 'their shapes tell the cells apart', cls: 'vein', color: [0.3, 0.15, 0.5], geometry: fin(merge(nuclei)), label: at(W.neutrophil.at.clone().add(V(0.4, 2.3, 2.4))),
       clue: 'Red cells and platelets have none. In the cells that do have one, its shape is the quickest way to tell the kinds apart: many-lobed, two-lobed, round, kidney-shaped.',
       description: 'Only the white cells have a nucleus, and its shape names the cell: three to five lobes in a neutrophil, two in an eosinophil or basophil, round and filling the cell in a lymphocyte, kidney-shaped in a monocyte. (A way to remember the white cells in order of number: never let monkeys eat bananas.)' },
+    { id: 'micro-bl-capcells', name: 'Red cells in a capillary', kind: `single file · ${D.CELL_SPEED / 1000} mm/s`, cls: 'artery', color: [0.66, 0.1, 0.08], geometry: fin(merge(inCap)), label: at(V(-L * 0.2, CY + CR, CZ + CR)),
+      clue: 'In the narrowest vessels these pass one at a time, folded into a cup shape, with no room to spare: the flexibility of a cell without a nucleus is what lets them through.',
+      description: `A capillary is often narrower than a red cell (${D.CAPILLARY} µm here against ${D.RBC[0]} µm), so the cells go through one at a time (single file), each folded by the flow into a parachute or slipper shape, and spring back to discs on the far side. Its lack of a nucleus and its flexible membrane skeleton (spectrin) let it bend; a stiff cell (as in sickle cell disease) can block the capillary. The narrow passage brings the haemoglobin within a few micrometres of the tissue, and the slow speed, about ${D.CELL_SPEED / 1000} mm/s, gives the second or so a cell takes to cross a capillary for oxygen to leave it.` },
+    { id: 'micro-bl-capillary', name: 'Capillary wall', kind: `lumen ${um(D.CAPILLARY)} across`, cls: 'vein', color: [0.5, 0.3, 0.42], geometry: fin(capWall), open: true, label: at(V(L * 0.3, CY + CR * 0.4, CZ - CR)),
+      clue: 'The narrowest vessel, its wall a single layer of cells and their basement membrane: where gases, nutrients and wastes cross between blood and tissue.',
+      description: `The smallest blood vessel, 5 to 10 µm across: a single layer of endothelial cells on a basement membrane, with no muscle. Its thin wall and the slow flow make it the place of exchange: oxygen, carbon dioxide, glucose and wastes diffuse across it, and fluid is filtered out at its arterial end and partly drawn back at its venous end (the Starling forces). Capillaries drain into venules like the one above. Half of it is drawn.` },
     { id: 'micro-bl-wall', name: 'Vessel wall (endothelium)', kind: `a venule ${um(D.VESSEL)} across`, cls: 'vein', color: [0.45, 0.25, 0.4], geometry: fin(wall), open: true, label: at(V(-L * 0.3, VR * 0.7, -VR * 0.7)),
       clue: 'A single layer of flat cells lining the heart and every tube that carries blood. White cells squeeze out between these cells to reach an infection.',
       description: 'The single layer of flat cells that lines every vessel. Here, in the small veins just after the capillaries, white cells leave the blood: they roll, stick and squeeze between the endothelial cells (diapedesis), drawn by chemical signals from the infected tissue. Half of the vessel is drawn.' },
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6).toLocaleString()} times life size in every direction. A red cell is ${D.RBC[0]} µm across; the vessel is ${D.VESSEL} µm.`,
-    'The numbers are not in proportion: one white cell of each kind is drawn among 70 red cells, where there is in life about one white cell to 700 red cells, and 1 platelet to about 20. The rest of the volume is plasma: water, proteins (albumin, antibodies, clotting factors), salts, nutrients, hormones, wastes.',
+    'The numbers are not in proportion: one white cell of each kind is drawn among 70 red cells, where there is in life about one white cell to 700 red cells, and 1 platelet to about 20. Nor is the haematocrit: the red cells drawn fill about 5% of the vessel, where in life they fill 40 to 45% of blood (a little less in a small vessel). The rest of the volume is plasma: water, proteins (albumin, antibodies, clotting factors), salts, nutrients, hormones, wastes.',
     'Simplified: the white cells are balls with a quarter cut away; their granules are not drawn.',
+    `The capillary below is ${D.CAPILLARY} µm across, narrower than a red cell: there the cells pass in single file, folded into parachutes (their shape is drawn; their spacing, ${D.SPACING_DRAWN} µm, is drawn, where in life the plasma gaps between them are irregular).`,
   ];
   return { parts, facts };
 }
 
+/**
+ * The red cells in the capillary, moving: every cell moves on by one spacing over the cycle, at the measured speed, so
+ * the cycle repeats without a jump (a cell leaving the cut end at the right is replaced by one coming in at the left).
+ * The venule's cells are shown still.
+ */
+function flow(): Motion {
+  const T = D.SPACING_DRAWN / D.CELL_SPEED, VR = D.VESSEL / 2;
+  const cap: [Vec3, Vec3] = [[-30, -VR - 22, -10], [30, -VR + 2, 16]];
+  return {
+    kind: 'computed', seconds: T, shown: 6, loop: true, span: `The time a cell takes to move one place on (${D.SPACING_DRAWN} µm)`,
+    units: { per: D.U, origin: [0, 1.2, 0] },
+    note: `The red cells in the capillary move at ${D.CELL_SPEED / 1000} mm/s, the low end of what is measured in human nailfold capillaries (1 to 2 mm/s). They pass in single file, each folded into a parachute (the shape seen in capillaries; its proportions are drawn), ${D.SPACING_DRAWN} µm apart (drawn: in life the gaps are irregular). The cells in the venule above, the white cells and the platelets are shown still.`,
+    scale: `At this speed a cell crosses a capillary about a millimetre long in about a second, the time there is for oxygen to leave it.`,
+    phases: [
+      { at: 0, name: 'Single file through a capillary', frame: cap,
+        text: `The capillary (${D.CAPILLARY} µm) is narrower than a red cell (${D.RBC[0]} µm), so the cells go through one at a time, each folded by the flow into a cup or parachute shape with its rounded nose forward, at about ${D.CELL_SPEED / 1000} mm/s. A cell without a nucleus, with a flexible membrane skeleton, can do this; a stiff one (a sickled cell) can stick and block the vessel.` },
+      { at: 0.5, name: 'Exchange with the tissue', frame: cap,
+        text: 'Squeezed against the thin wall, the haemoglobin passes within a micrometre or two of the tissue; plasma trapped between the cells is stirred as they move. Oxygen diffuses out down its gradient and carbon dioxide in. Beyond the capillary bed the cells spring back into biconcave discs and the capillaries drain into venules like the one above.' },
+    ],
+    tracks: [
+      { kind: 'keys', part: 'Red cells in a capillary', keys: [{ at: 0, pos: [0, 0, 0] }, { at: 1, pos: [D.SPACING_DRAWN, 0, 0], ease: 'linear' }] },
+      { kind: 'readout', items: [{ label: 'Red cell speed', unit: 'mm/s', text: String(D.CELL_SPEED / 1000) }, { label: 'Capillary lumen', unit: 'µm', text: String(D.CAPILLARY) }, { label: 'Red cell', unit: 'µm', text: String(D.RBC[0]) }],
+        note: 'Measured values (OpenStax; human nailfold capillaries); the spacing and the cells\' shapes are drawn.' },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'blood', title: 'Blood', view: [0.3, 0.3, 1], study: ['circulatory', 'immune'], build: blood,
-  names: ["Red blood cells", "Platelets", "Neutrophil", "Lymphocyte", "Monocyte", "Eosinophil", "Basophil", "Nuclei of the white cells", "Vessel wall (endothelium)"],
+  key: 'blood', title: 'Blood', view: [0.3, 0.3, 1], study: ['circulatory', 'immune'], build: blood, motion: flow(),
+  names: ["Red blood cells", "Platelets", "Neutrophil", "Lymphocyte", "Monocyte", "Eosinophil", "Basophil", "Nuclei of the white cells", "Red cells in a capillary", "Capillary wall", "Vessel wall (endothelium)"],
   of: () => false,
-  blurb: 'Blood in a small vein: red cells, platelets, and one of each kind of white cell cut open to show its nucleus.',
+  blurb: 'Blood in a small vein: red cells, platelets, and one of each kind of white cell cut open to show its nucleus; below it a capillary, where red cells pass in single file.',
 };

@@ -332,6 +332,16 @@ band down the axon and the ions at the nodes), **Synapse** (arrival, calcium, fu
 postsynaptic potential, clearance, recycling) and **Ribosomes and translation** (one round of elongation, stepping the
 real tRNAs between the sites they were found in). All three are labelled schematic, with their published numbers cited.
 
+Four microscope motions are computed from published models rather than drawn between landmarks:
+**Neuron**: the Hodgkin-Huxley equations (1952; the squid axon at 6.3 °C, said so in the scene) integrated in
+`web/src/micro/hh.ts`, giving the membrane potential, gNa and gK, and, by stimulating the model again, its threshold and
+its absolute and relative refractory periods; conduction at the Hursh speed. **Cardiac muscle**: the O'Hara-Rudy human
+ventricular model (2011) integrated in `web/src/micro/ord.ts` for one beat at 75 a minute from its paced steady state,
+endocardial and epicardial cells, with the currents and the cytosolic calcium. **Sarcomere**: the force-length relation
+from the overlap of the scene's filaments (Gordon, Huxley and Julian 1966; human thin filaments 1.19 µm), traced by the
+sarcomere itself, after a twitch with a measured contraction time. **Blood**: red cells in single file through a 6 µm
+capillary at 1 mm/s. DNA has a drawn replication fork with a schematic motion at the measured fork speed.
+
 ### Motion: how to add it to a scene
 
 A scene gets a `motion` on its `MicroScene`. The type (`Motion` in `web/src/motionspec.ts`, exported through `kit.ts`):
