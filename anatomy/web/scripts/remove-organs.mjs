@@ -30,5 +30,7 @@ for (const node of doc.getRoot().listNodes()) {
   node.dispose(); removed++;
 }
 await doc.transform(prune());
+// keep the compression optimize.mjs gave the file (filtered), which the default would not
+for (const ext of doc.getRoot().listExtensionsUsed()) if (ext.extensionName === 'EXT_meshopt_compression') (ext).setEncoderOptions?.({ method: 'filter' });
 await io.write(file, doc);
 console.log(JSON.stringify({ system, removed, tris, bytes: statSync(file).size }));
