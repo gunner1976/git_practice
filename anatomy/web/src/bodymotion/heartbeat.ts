@@ -29,7 +29,7 @@
  */
 import { sample, type Curve, type DeformTrack, type FieldTrack, type Motion, type MotionPhase, type Readout, type Track, type TraceTrack, type Vec3 } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
-import { circulationState, heartBloodTrack, measureCirculation, type CircState } from './circulation.ts';
+import { circulationState, heartBloodTrack, measureCirculation, RAP_REST_MMHG, type CircState } from './circulation.ts';
 
 // ---------------------------------------------------------------- timing of one beat at rest (seconds)
 /** Heart rate at rest. measured: "An average resting HR would be approximately 75 bpm but could range from 60–100" (OpenStax Anatomy and Physiology 2e, 19.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology) */
@@ -42,6 +42,8 @@ const V_SYSTOLE = 0.315; // S1 to S2 at rest measured by phonocardiography, 315 
 const SA_TO_AV = 0.05, AV_DELAY = 0.1, HIS_TO_PURKINJE = 0.025, VENTRICLES_REACHED = 0.075;
 /** The ECG's normal limits. measured: PR interval 0.12 to 0.20 s, QRS 0.06 to 0.10 s, P wave shorter than 0.12 s, QT at most 0.40 s at 70 a minute, QTc at most 0.40 s (University of Utah ECG tutorial, lesson 3; https://ecg.utah.edu/lesson/3). The PR interval here (175 ms) and QRS (75 ms) come from the conduction times above and fall inside these limits; the QT of 355 ms is drawn inside its limit (QTc by Bazett 0.355/sqrt(0.8) = 0.397 s) */
 const QT_REST_DRAWN = 0.355, P_DURATION_DRAWN = 0.09;
+/** Where ventricular activation begins. measured: in isolated human hearts, "the earliest" endocardial activation was on the left side of the septum, at its middle and at the anterior and posterior paraseptal walls about a third of the way from apex to base; the septum is crossed from left to right, the apical and free walls are reached from the inside out, and "the posterobasal area" of the left ventricle and the base of the septum are excited last (Durrer, van Dam, Freud, Janse, Meijler and Arzbaecher 1970, Total excitation of the isolated human heart, Circulation 41:899; not opened here: as the reviewing panel cites it, and the standard account). The band of the septum the front is started from, as shares of the left ventricle's length from apex to base: drawn to that */
+const SEPTUM_FIRST: [number, number] = [0.3, 0.55];
 /** Bazett's correction, QTc = QT / √RR, used to shorten the QT at a faster rate (the Utah tutorial uses QTc; the formula is the standard one) */
 const qtAt = (rr: number) => QT_REST_DRAWN * Math.sqrt(rr / (60 / HR_REST));
 /** From the start of the QRS to the closing of the mitral valve (S1), and the two isovolumetric phases. Not measured here: Klabunde (https://cvphysiology.com/heart-disease/hd002b, hd002e) describes both phases without durations; 30, 50 and 80 ms are drawn to the usual textbook figures */
@@ -68,6 +70,17 @@ const LA_DRAWN = { base: 7, a: 10, c: 11, x: 4, v: 12, y: 5 };
 const EJECT_GRADIENT_DRAWN = 3;
 /** The lowest pressure of the left ventricle, early in filling, and the dip and rise at the aortic valve's closing (the incisura and the dicrotic wave, Klabunde hd002e). Drawn */
 const LV_MIN_DRAWN = 3, NOTCH_DRAWN = 6, DICROTIC_DRAWN = 3;
+/** While the mitral or tricuspid valve is open the ventricle is never more than this below its atrium, so that the atrial a wave shows in the ventricle too, as it does in recorded tracings (a normal open valve holds only a small gradient). Drawn: 1 mmHg */
+const AV_GRADIENT_DRAWN = 1;
+
+// ---------------------------------------------------------------- the right heart and the veins at rest
+/** Right ventricle, pulmonary artery and right atrium, mmHg. measured: right atrium mean 3 (0 to 8); right ventricle peak-systolic 25 (15 to 30), end-diastolic 4 (0 to 8); pulmonary artery peak-systolic 25 (15 to 30), end-diastolic 9 (4 to 14), mean 15 (9 to 16); left atrium mean 8, a wave 10, v wave 13 (Merck Manual Professional, table "Normal Pressures in the Heart and Great Vessels", adapted from Fowler, Cardiac Diagnosis and Treatment, 3rd ed., 1980, p. 11; https://www.merckmanuals.com/professional/multimedia/table/normal-pressures-in-the-heart-and-great-vessels). The right atrial mean is RAP_REST_MMHG in circulation.ts, which pressure.ts also reads */
+const RV_SYS = 25, RV_EDP = 4, PA_SYS = 25, PA_DIA = 9, PA_MEAN_TABLE = 15;
+/** The right atrial (central venous) waves: a, atrial contraction; c, the tricuspid valve closing and bulging back; x, atrial relaxation and the tricuspid ring pulled down as the ventricle contracts; v, the atrium filling from the venae cavae while the tricuspid valve is shut; y, the valve opening and the ventricle filling (LITFL, CVP measurement; https://litfl.com/cvp-measurement/, where normal is "0-6mmHg in a spontaneously breathing non-ventilated patient"). The a wave comes "just before the first heart sound or the carotid impulse" and the v wave "just after the carotid pulse" (Stanford Medicine 25, Neck vein examination; https://med.stanford.edu/stanfordmedicine25/the25/neck-exam-jugular-venous-pressure-measurement.html). Their heights are drawn inside the range above so that the mean over the beat comes out near 3 (it is computed and shown); the a wave is drawn above the v, as it usually is on the right (on the left the v is the larger, as Merck's left atrial numbers above say) */
+const RA_DRAWN = { base: 2, a: 6, c: 5, x: 1, v: 5, y: 1.5 };
+/** The right ventricle's lowest pressure, early in filling. Drawn */
+const RV_MIN_DRAWN = 1;
+/* The bedside signs named in the right heart's phases (cannon a waves in complete heart block and ventricular tachycardia, absent a waves in atrial fibrillation, a large a wave in tricuspid stenosis and pulmonary hypertension, a large v wave with a pulsatile liver in tricuspid regurgitation, the neck veins falling on inspiration and Kussmaul's sign) are from Stanford Medicine 25 (as above). Pulmonary hypertension: mean pulmonary arterial pressure > 20 mmHg at rest by right heart catheterisation (2022 ESC/ERS guidelines, DOI 10.1093/eurheartj/ehac237; read in reviews that quote its table, e.g. PMC10492255, not the guideline itself) */
 
 // ---------------------------------------------------------------- exercise
 /** Heart rate and stroke volume in exercise. measured: "In healthy young individuals, HR may increase to 150 bpm during exercise. SV can also increase from 70 to approximately 130 mL" (OpenStax A&P 2e, 19.4) */
@@ -295,6 +308,8 @@ interface Heart {
   vent: Float32Array; atria: Float32Array;
   /** landmarks for the colour of the impulse: the SA node, the AV node, the bundle of His, and the axis of the atria's spread */
   sa: Vec3; av: Vec3; his: Vec3; atrAxis: Vec3; atrLen: number; avAt: number;
+  /** where the ventricles' front starts: the left side of the septum, a third to a half of the way from apex to base; and the distance from there to the farthest point of the ventricles, which it reaches last */
+  sep: Vec3; actLen: number;
   /** the left atrium's cavity as measured (mL), and how much larger the ventricles' field alone makes it at the end of a resting systole (its base pulled down): a ratio, or null where it cannot be measured */
   laVol: number | null; atrGain: number | null;
 }
@@ -370,12 +385,24 @@ function measure(ctx: BodyCtx): Heart | null {
   const SA = pts('Sinoatrial (SA) node'), AVN = pts('Atrioventricular (AV) node'), HIS = pts('Bundle of His (atrioventricular bundle)');
   const sa = SA.length >= 9 ? mean(SA) : mean(RA), avn = AVN.length >= 9 ? mean(AVN) : tv, his = HIS.length >= 9 ? mean(HIS) : avn;
   const far = farthest(cat(LA, RA), sa), atrAxis = unit(sub(far, sa)), atrLen = Math.max(0.01, dot(sub(far, sa), atrAxis)), avAt = clamp(dot(sub(avn, sa), atrAxis) / atrLen, 0.05, 1);
-  return { lv, rv, box: [lo, hi], dims, vent, atria, sa, av: avn, his, atrAxis, atrLen, avAt, laVol, atrGain };
+  // the first ventricular muscle to be excited: the left septal surface about a third to a half of the way up (Durrer et
+  // al. 1970, below). The septum's points in that band, the quarter of them nearest the middle of the left ventricle's
+  // cavity (its left face); the front spreads from there, and the farthest point of either ventricle is reached last
+  let sep: Vec3 = his;
+  if (SEP.length >= 9) {
+    const band: [number, Vec3][] = [];
+    for (let i = 0; i < SEP.length; i += 3) { const [x, y, z] = local(lvF, SEP[i], SEP[i + 1], SEP[i + 2]); if (z < SEPTUM_FIRST[0] * lvF.L || z > SEPTUM_FIRST[1] * lvF.L) continue; band.push([Math.hypot(x - profile(lvC, lvC.cx, z), y - profile(lvC, lvC.cy, z)), [SEP[i], SEP[i + 1], SEP[i + 2]]]); }
+    if (band.length >= 4) { band.sort((a, b) => a[0] - b[0]); sep = mean(Float32Array.from(band.slice(0, Math.max(3, Math.floor(band.length / 4))).flatMap((x) => x[1]))); }
+  }
+  const actLen = Math.max(0.02, len(sub(farthest(cat(thin(LV, 8000), thin(RV, 8000)), sep), sep)));
+  return { lv, rv, box: [lo, hi], dims, vent, atria, sa, av: avn, his, atrAxis, atrLen, avAt, laVol, atrGain, sep, actLen };
 }
 
 // ---------------------------------------------------------------- one beat, as functions of time in it (seconds)
 interface Params {
   key: string; hr: number; edv: number; esv: number; kick: number; sbp: number; dbp: number; edp: number; la: typeof LA_DRAWN;
+  /** the right side: ventricle systolic and end-diastolic, pulmonary artery systolic and diastolic, the right atrial waves */
+  rvs: number; rvedp: number; pas: number; pad: number; ra: typeof RA_DRAWN;
   /** P wave onset to QRS onset; the AV node's share of it; QRS; QT; ventricular systole (S1 to S2); IVC; IVR */
   pr: number; avDelay: number; qrs: number; qt: number; sys: number; ivc: number; ivr: number;
   /** LV pressure above aortic in ejection: a few mmHg normally; the stenosis' gradient */
@@ -384,6 +411,8 @@ interface Params {
 interface Beat {
   T: number; s1: number; ao: number; s2: number; mo: number; qrsOn: number; atrOn: number; atrOff: number;
   V(t: number): number; LV(t: number): number; Ao(t: number): number; LA(t: number): number; ECG(t: number): number;
+  /** the right ventricle, the pulmonary artery and the right atrium (= the central venous pressure), mmHg; and where the right atrium's waves peak and bottom out */
+  RV(t: number): number; PA(t: number): number; RA(t: number): number; raAt: { a: number; c: number; x: number; v: number; y: number };
   /** how far the atria are contracted, 0 to 1 */ atrial(t: number): number;
   /** the left atrium's volume over its smallest (after atrial systole): 1 at its smallest, 1 / (1 − total emptying fraction) at its largest */ la(t: number): number;
   mitralOpen(t: number): number; aorticOpen(t: number): number;
@@ -427,6 +456,25 @@ function beat(p: Params): Beat {
   // ---- left atrial pressure: a wave (atrial systole), c wave (the valve bulging back), x descent (the base pulled down), v wave, y descent
   const L = p.la;
   const LA = (t: number) => { t = wrap(t, T); return landmarks([[0, L.base], [atrOn + ATRIAL_SYSTOLE * 0.55, L.a], [s1 - 0.005, p.edp], [s1 + 0.03, L.c], [ao + 0.09, L.x], [mo, L.v], [mo + 0.07, L.y], [T, L.base]], t); };
+  // ---- the right side. The pulmonary artery: the aortic curve scaled to its own diastolic and systolic pressures (the
+  // same shape, drawn); the right atrium: the same five landmarks as the left, at its own heights; the right ventricle:
+  // as the left, a little above the pulmonary artery in ejection and on its own stiffness in filling. The right side's
+  // valves are drawn opening and closing with the left's: in life the pulmonary valve opens a little earlier and shuts
+  // a little later (the split of S2), which is not drawn
+  const PA = (t: number) => p.pad + (Ao(t) - p.dbp) * ((p.pas - p.pad) / (p.sbp - p.dbp));
+  const R = p.ra, raAt = { a: atrOn + ATRIAL_SYSTOLE * 0.55, c: s1 + 0.03, x: ao + 0.09, v: mo, y: mo + 0.07 };
+  const RA = (t: number) => { t = wrap(t, T); return landmarks([[0, R.base], [raAt.a, R.a], [s1 - 0.005, p.rvedp], [raAt.c, R.c], [raAt.x, R.x], [raAt.v, R.v], [raAt.y, R.y], [T, R.base]], t); };
+  const rvDiastolic = (v: number) => RV_MIN_DRAWN + (p.rvedp - RV_MIN_DRAWN) * Math.max(0, (v - p.esv) / sv) ** 4;
+  const RVp = (t: number) => {
+    t = wrap(t, T);
+    if (t >= s1 && t < ao) return landmarks([[s1, p.rvedp], [ao, p.pad + 1]], t);
+    if (t >= ao && t < s2) { const u = (t - ao) / (s2 - ao); return PA(t) + EJECT_GRADIENT_DRAWN * ((p.pas - p.pad) / (p.sbp - p.dbp)) * Math.cos(Math.PI * u); }
+    if (t >= s2 && t < mo) return landmarks([[s2, PA(s2)], [mo, RA(mo)]], t);
+    const u = wrap(t - mo, T);
+    const fillR = (x: number) => Math.max(rvDiastolic(V(x)), RA(x) - AV_GRADIENT_DRAWN);
+    if (u < 0.05) return landmarks([[0, RA(mo)], [0.05, fillR(mo + 0.05)]], u);
+    return fillR(t);
+  };
   // ---- left ventricular pressure
   /** the stiffness of the filling ventricle: pressure rises with the fourth power of the share of filling, from its lowest to the end-diastolic pressure (drawn); the lowest is raised with the end-diastolic pressure */
   const lvMin = LV_MIN_DRAWN + Math.max(0, p.edp - EDP_REST) * 0.5;
@@ -440,8 +488,9 @@ function beat(p: Params): Beat {
     if (t >= s2 && t < mo) return landmarks([[s2, atS2 + push(1)], [mo, LA(mo)]], t);
     // filling: the pressure the volume holds at, reaching the end-diastolic pressure at the mitral valve's closing; just after the valve opens the ventricle is still relaxing
     const u = wrap(t - mo, T);
-    if (u < 0.05) return landmarks([[0, LA(mo)], [0.05, diastolic(V(mo + 0.05))]], u);
-    return diastolic(V(t));
+    const fillL = (x: number) => Math.max(diastolic(V(x)), LA(x) - AV_GRADIENT_DRAWN);
+    if (u < 0.05) return landmarks([[0, LA(mo)], [0.05, fillL(mo + 0.05)]], u);
+    return fillL(t);
   };
   // ---- the ECG (lead II), millivolts. Amplitudes drawn: P 0.15, Q −0.1, R 1.1, S −0.25, T 0.3
   const tEnd = qrsOn + p.qt, tPeak = tEnd - 0.07;
@@ -461,11 +510,11 @@ function beat(p: Params): Beat {
   };
   const mitralOpen = (t: number) => { t = wrap(t, T); return t >= mo || t < s1 ? 1 : 0; };
   const aorticOpen = (t: number) => { t = wrap(t, T); return t >= ao && t < s2 ? 1 : 0; };
-  return { T, s1, ao, s2, mo, qrsOn, atrOn, atrOff, V, LV: LVp, Ao, LA, ECG, atrial, la, mitralOpen, aorticOpen };
+  return { T, s1, ao, s2, mo, qrsOn, atrOn, atrOff, V, LV: LVp, Ao, LA, ECG, RV: RVp, PA, RA, raAt, atrial, la, mitralOpen, aorticOpen };
 }
 function paramsRest(): Params {
   const T = 60 / HR_REST;
-  return { key: 'rest', hr: HR_REST, edv: EDV_REST, esv: ESV_REST, kick: KICK_REST, sbp: SBP_REST, dbp: DBP_REST, edp: EDP_REST, la: LA_DRAWN, pr: SA_TO_AV + AV_DELAY + HIS_TO_PURKINJE, avDelay: AV_DELAY, qrs: VENTRICLES_REACHED, qt: qtAt(T), sys: V_SYSTOLE, ivc: IVC_DRAWN, ivr: IVR_DRAWN, gradient: EJECT_GRADIENT_DRAWN, stenosis: false };
+  return { key: 'rest', hr: HR_REST, edv: EDV_REST, esv: ESV_REST, kick: KICK_REST, sbp: SBP_REST, dbp: DBP_REST, edp: EDP_REST, la: LA_DRAWN, rvs: RV_SYS, rvedp: RV_EDP, pas: PA_SYS, pad: PA_DIA, ra: RA_DRAWN, pr: SA_TO_AV + AV_DELAY + HIS_TO_PURKINJE, avDelay: AV_DELAY, qrs: VENTRICLES_REACHED, qt: qtAt(T), sys: V_SYSTOLE, ivc: IVC_DRAWN, ivr: IVR_DRAWN, gradient: EJECT_GRADIENT_DRAWN, stenosis: false };
 }
 function paramsExercise(): Params {
   const T = 60 / HR_EX, rest = paramsRest(), sys = EX_SYSTOLE_SHARE * T;
@@ -496,7 +545,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
   const meshNote = measured ? ` The scanned left ventricle holds about ${Math.round(lvVol)} mL as measured here (slice by slice, from the apex to the mitral ring, papillary muscles counted as space), against the textbook's ${EDV_REST} mL at the end of filling: the picture ejects the textbook's fraction of its own volume${lost !== null ? ` (measured on the moved meshes at the end of a resting systole: ${Math.round(lost * 100)} %, about ${Math.round(lvVol * lost)} mL)` : ''}; the curves and numbers are the textbook's.` : '';
   const atrNote = H.atrGain !== null && H.laVol !== null ? `; the scanned left atrium holds about ${Math.round(H.laVol)} mL as measured here, and the base's descent alone enlarges it ${Math.round((H.atrGain - 1) * 100)} %: its own field adds the rest` : '; the base\'s descent could not be measured on the atrium here, so its own field carries the whole change';
   const bloodNote = ' Blood: dots in the heart and the roots of its vessels, bright red oxygen-rich and dark red oxygen-poor, at speeds computed as in "Around the body" (flow over each vessel\'s measured section; in the aorta and the pulmonary trunk only while the valves are open; the venae cavae and pulmonary veins steady, drawn); each dot stands for a stream and is drawn far larger than a red cell, shaded like one.';
-  const note = (extra = '', lead = 'Computed, not recorded.') => `${lead} The shapes are the scanned heart's (Visible Human Male, fitted to this body), taken to be at the end of filling: the moment it was fixed in is not known. The left ventricle's volume over the beat is drawn between textbook landmarks (OpenStax, Klabunde); each ventricle's base comes down towards its apex by the measured excursion (MRI, Andre 2012) and every slice of its cavity loses the ejected fraction while its wall keeps its volume, so the wall thickens; the ventricles also twist, the apex counterclockwise and the base clockwise seen from the apex (tagged MRI, Tavakoli 2014: about ${TWIST.apexEndo}° and ${-TWIST.baseEndo}° at the inner layer, less at the outer), following the same curve as the volume (in life the untwisting runs a little ahead of the filling, from isovolumetric relaxation).${meshNote} The atria fill while the ventricles contract and empty in two steps, passively and then by atrial systole, so that the left atrium's volume follows the measured fractions (MRI, Maceira 2016: ${Math.round(LA_TEF * 100)} % in all, ${Math.round(LA_PEF * 100)} % passively, ${Math.round(LA_AEF * 100)} % of what is left by its contraction${atrNote}); the right atrium is given the same. In diastole the ventricles are tinted a little darker red, as their coronary vessels fill (the direction is sourced, the tint drawn). The impulse is a colour at the published times (OpenStax), not a simulation; the fading at the T wave follows the order of activation, which is not the order of repolarisation. Each valve is one scanned piece (ring and cusps), so it is drawn green while open, not opened. The right ventricle's own volumes and the pericardium are not modelled.${extra}`;
+  const note = (extra = '', lead = 'Computed, not recorded.') => `${lead} The shapes are the scanned heart's (Visible Human Male, fitted to this body), taken to be at the end of filling: the moment it was fixed in is not known. The left ventricle's volume over the beat is drawn between textbook landmarks (OpenStax, Klabunde); each ventricle's base comes down towards its apex by the measured excursion (MRI, Andre 2012) and every slice of its cavity loses the ejected fraction while its wall keeps its volume, so the wall thickens; the ventricles also twist, the apex counterclockwise and the base clockwise seen from the apex (tagged MRI, Tavakoli 2014: about ${TWIST.apexEndo}° and ${-TWIST.baseEndo}° at the inner layer, less at the outer), following the same curve as the volume (in life the untwisting runs a little ahead of the filling, from isovolumetric relaxation).${meshNote} The atria fill while the ventricles contract and empty in two steps, passively and then by atrial systole, so that the left atrium's volume follows the measured fractions (MRI, Maceira 2016: ${Math.round(LA_TEF * 100)} % in all, ${Math.round(LA_PEF * 100)} % passively, ${Math.round(LA_AEF * 100)} % of what is left by its contraction${atrNote}); the right atrium is given the same. In diastole the ventricles are tinted a little darker red, as their coronary vessels fill (the direction is sourced, the tint drawn). The impulse is a colour at the published times (OpenStax), not a simulation; in the ventricles it spreads outwards from the left side of the middle of the septum, where activation begins (Durrer 1970), so the apex and the walls beside the septum go before the base, which is last; the septum is its own mesh and has no colour of its own (every colour slot of the shader is in use), so its own left-to-right crossing is told, not shown; the fading at the T wave follows the order of activation, which is not the order of repolarisation. Each valve is one scanned piece (ring and cusps), so it is drawn green while open, not opened. The right ventricle's own volumes and the pericardium are not modelled.${extra}`;
   // blood round the body (states 06, 07) and in the heart (01, 02, 04), from the vessels' centre lines (circulation.ts)
   const C = measureCirculation(ctx), female = ctx.sex === 'f';
   const heartAll = ctx.points('Heart.g', 20000), heartMid = heartAll.length >= 9 ? mean(heartAll) : H.lv.F.o;
@@ -510,7 +559,9 @@ function build(ctx: BodyCtx): BodyState[] | null {
     /** several beats to the cycle, and in place of the graphs and numbers of one beat, blood round the body (circulation.ts) */
     beats?: number; circuit?: (b: Beat) => CircState | null;
     /** blood in and around the heart (circulation.ts), moving with this beat */
-    blood?: boolean }): BodyState | null => {
+    blood?: boolean;
+    /** the right heart and the jugular venous pulse in place of the left heart's graphs and numbers */
+    right?: boolean }): BodyState | null => {
     const beats = o.beats ?? 1, b = beat(p), T = b.T, warp = o.warp ?? ((t: number) => t * T * beats), at = (f: (s: number) => number, n = N): Curve => sample((t) => f(warp(t)), n);
     const sv = p.edv - p.esv, ef = sv / p.edv, co = (sv * p.hr) / 1000;
     // the field curves: the ventricles' share of a resting systole (each ejects its fraction of its own end-diastolic volume), and the atria's contraction
@@ -537,14 +588,15 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const tracks: Track[] = [
       { kind: 'field', box: H.box, dims: H.dims, values: H.vent, curve: ventCurve, only: ['heart', 'ligament', 'tendon', 'nerve', 'artery', 'vein'] },
       { kind: 'field', box: H.box, dims: H.dims, values: H.atria, curve: atriaCurve, only: ['heart', 'ligament', 'tendon', 'nerve', 'artery', 'vein'] },
-      // the impulse: the SA node fires, the atria take it up from there, the AV node holds it, His, the branches, the Purkinje fibres, the ventricles from the apex up
+      // the impulse: the SA node fires, the atria take it up from there, the AV node holds it, His, the branches, the
+      // Purkinje fibres, then the ventricles: from the left side of the middle of the septum outwards, the base last
       { kind: 'deform', part: parts.sa, mode: 'colour', origin: sa, colors: colour((s) => carrier(s, 0, 0.02)), glow: 0.8 },
       ...(['Right atrium', 'Left atrium'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: sa, axis: H.atrAxis, length: H.atrLen, colors: colour((s) => muscle(s, atrHold)), glow: 0.35, delay: atrDelay })),
       { kind: 'deform', part: parts.av, mode: 'colour', origin: H.av, colors: colour((s) => carrier(s, SA_TO_AV, SA_TO_AV + p.avDelay)), glow: 0.8 },
       { kind: 'deform', part: parts.his, mode: 'colour', origin: his, colors: colour((s) => carrier(s, SA_TO_AV + p.avDelay, SA_TO_AV + p.avDelay + 0.012)), glow: 0.8 },
       ...[parts.lbb, parts.rbb].map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: his, axis: unit(sub(apex, his)), length: len(sub(apex, his)), colors: colour((s) => carrier(s, SA_TO_AV + p.avDelay + 0.005, SA_TO_AV + p.avDelay + 0.03)), glow: 0.8, delay: span(SA_TO_AV + p.avDelay, p.pr - 0.005) })),
       { kind: 'deform', part: parts.purk, mode: 'colour', origin: apex, axis: lvF.a, length: lvF.L, colors: colour((s) => carrier(s, p.pr - 0.008, p.pr + 0.02)), glow: 0.8, delay: span(p.pr - 0.008, p.pr + 0.012) },
-      ...(['Left ventricle', 'Right ventricle'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: apex, axis: lvF.a, length: lvF.L, colors: colour((s) => blushed(muscle(s - ventOn, hold), s)), glow: 0.3, delay: ventDelay })),
+      ...(['Left ventricle', 'Right ventricle'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', about: 'point', origin: H.sep, axis: lvF.a, length: H.actLen, colors: colour((s) => blushed(muscle(s - ventOn, hold), s)), glow: 0.3, delay: ventDelay })),
       // the valves: green while open (the right side's taken to move with the left's)
       ...(['Mitral valve', 'Tricuspid valve'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: [0, 0, 0], colors: colour((s) => (b.mitralOpen(s) ? OPEN : NONE)), glow: 0.25 })),
       ...(['Aortic valve', 'Pulmonary valve'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: [0, 0, 0], colors: colour((s) => (b.aorticOpen(s) ? OPEN : NONE)), glow: 0.25 })),
@@ -577,6 +629,32 @@ function build(ctx: BodyCtx): BodyState[] | null {
       tracks.push(...c.tracks);
       return { key, name, motion: { wet: WET, kind: o.kind, seconds: c.seconds, shown: c.seconds, loop: true, span: o.span, note: `${c.note} The heart: ${o.note}`, scale: c.scale, phases: c.phases, tracks } };
     }
+    if (o.right) {
+      // the right heart: its pressures, the central venous pressure with its waves named where they peak, the ECG, and the two ventricles side by side
+      const mean = (f: (s: number) => number) => { let a = 0; const n = 400; for (let k = 0; k < n; k++) a += f(((k + 0.5) / n) * T); return a / n; };
+      const raMean = mean(b.RA), paMean = mean(b.PA), laMean = mean(b.LA), pvr = (paMean - laMean) / co;
+      const waves = [{ x: xs(b.raAt.a), label: 'a' }, { x: xs(b.raAt.c), label: 'c' }, { x: xs(b.raAt.x), label: 'x' }, { x: xs(b.raAt.v), label: 'v' }, { x: xs(b.raAt.y), label: 'y' }];
+      traces.length = 0;
+      traces.push(
+        { kind: 'trace', title: 'Right heart pressures', x, y: { label: 'pressure', unit: 'mmHg', min: 0, max: 30 }, height: 120, times: sounds,
+          series: [{ name: 'Pulmonary artery', color: '#b58cff', values: at(b.PA, NG) }, { name: 'Right ventricle', color: LVCOL, values: at(b.RV, NG) }, { name: 'Right atrium', color: LACOL, values: at(b.RA, NG) }] },
+        { kind: 'trace', title: 'Central venous pressure (jugular venous pulse)', x, y: { label: 'pressure', unit: 'mmHg', min: 0, max: 8 }, height: 96, times: waves, marks: [{ y: +raMean.toFixed(1), label: 'mean' }],
+          series: [{ name: 'Right atrium = CVP', color: LACOL, values: at(b.RA, NG) }] },
+        { kind: 'trace', title: 'ECG', x, y: { label: 'lead II', unit: 'mV', min: -0.4, max: 1.2 }, height: 72, times: sounds, series: [{ name: 'ECG', color: ECGCOL, values: at(b.ECG, NG) }] },
+        { kind: 'trace', title: 'Left and right ventricle', x, y: { label: 'pressure', unit: 'mmHg', min: 0, max: yMax }, height: 96, times: sounds,
+          series: [{ name: 'Left ventricle', color: FAINT, values: at(b.LV, NG) }, { name: 'Right ventricle', color: LVCOL, values: at(b.RV, NG) }] },
+      );
+      items.length = 0;
+      items.push(
+        { label: 'RA (CVP) now', unit: 'mmHg', values: at(b.RA) }, { label: 'RV now', unit: 'mmHg', values: at(b.RV) }, { label: 'PA now', unit: 'mmHg', values: at(b.PA) },
+        { label: 'RA mean', unit: 'mmHg', text: fmt(raMean, 1) }, { label: 'RV', unit: 'mmHg', text: `${p.rvs}/${p.rvedp}` }, { label: 'PA', unit: 'mmHg', text: `${p.pas}/${p.pad}` },
+        { label: 'PA mean', unit: 'mmHg', text: fmt(paMean, 0) }, { label: 'LA mean', unit: 'mmHg', text: fmt(laMean, 0) }, { label: 'Cardiac output', unit: 'L/min', text: fmt(co, 2) },
+        { label: 'PVR', unit: 'mmHg per L/min', text: fmt(pvr, 1) }, { label: 'Heart rate', unit: '/min', text: String(p.hr) }, { label: 'Stroke volume', unit: 'mL', text: fmt(sv) },
+      );
+      tracks.push(...traces, { kind: 'readout', items, note: `The right heart's pressures are Merck's table of normal values (right ventricle ${p.rvs}/${p.rvedp}, pulmonary artery ${p.pas}/${p.pad} with a mean of ${PA_MEAN_TABLE}, right atrium a mean of ${RAP_REST_MMHG}); the shapes between them, and the heights of the a, c and v waves, are drawn; the means (RA, PA, LA: Merck's are 3, 15 and 8) and the pulmonary vascular resistance, PVR = (PA mean − LA mean) ÷ cardiac output, are computed from the curves; each side ejects the same stroke volume. The central venous pressure is the right atrium's: no valve lies between the atrium and the great veins of the neck.` });
+      const motion: Motion = { wet: WET, kind: o.kind, seconds: T, shown: o.shown ?? +(T * 10).toFixed(2), loop: true, span: o.span, note: o.note, scale: o.scale, phases: o.phases(b), tracks };
+      return { key, name, motion };
+    }
     let withBlood = false;
     if (o.blood && C) { const bt = heartBloodTrack(C, b, { hr: p.hr, sv: p.edv - p.esv, edv: p.edv, beats: 1, exercise: p.hr > HR_REST, female: ctx.sex === 'f' }, heartMid); if (bt) { tracks.push(bt); withBlood = true; } }
     tracks.push(...traces, { kind: 'readout', items, note: 'Volume and pressures follow the curves. Heart rate, volumes and blood pressure are the sources\' values (drawn in part in exercise: EDV and blood pressure; a drawn example in the two conditions); stroke volume, ejection fraction and cardiac output are worked out from them. Systole is S1 to S2.' });
@@ -592,7 +670,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: u(SA_TO_AV), name: 'AV node delay; atrial systole', text: `The impulse is held in the AV node (about ${Math.round(p.avDelay * 1000)} ms here), the only electrical path from atria to ventricles, so the atria contract while the ventricles are still relaxed. Atrial systole tops up the ventricles: about ${Math.round(p.kick * 100)} % of their filling (the "atrial kick"); the a wave in the atrial pressure. Mitral and tricuspid valves are open (green).${add('avnode')}` },
       { at: u(SA_TO_AV + p.avDelay), name: 'His–Purkinje: QRS', text: `The bundle of His carries the impulse through the fibrous skeleton into the septum, the bundle branches run down it to the apex, and the Purkinje fibres spread it under the endocardium (about ${Math.round(HIS_TO_PURKINJE * 1000)} ms). The ventricular muscle is reached in about ${Math.round(p.qrs * 1000)} ms: the QRS complex. The septum is excited first, from its left side to its right (the small q wave), then the apex and the free walls from the inner layer outwards, and the base last. The PR interval (${Math.round(p.pr * 1000)} ms) is mostly the AV node's delay.${add('qrs')}` },
       { at: u(b.s1), name: 'Isovolumetric contraction', text: `Ventricular pressure rises above atrial pressure and the AV valves close: the first heart sound, S1 ("lub"). The aortic valve is still shut because ventricular pressure is below aortic, so all four valves are closed and the volume cannot change while pressure climbs fast. The papillary muscles pull the chordae tight so the cusps do not turn back into the atria; they bulge back only a little (the c wave).${add('ivc')}` },
-      { at: u(b.ao), name: 'Ejection', text: `Left ventricular pressure passes aortic diastolic pressure (${p.dbp} mmHg), and right ventricular pressure passes pulmonary arterial diastolic pressure (about 10 mmHg; systolic about 25): the semilunar valves open. Blood is ejected fast at first, then more slowly as the T wave (repolarisation) begins; aortic pressure peaks at the systolic ${p.sbp} mmHg. The base of the heart comes down towards the apex and the walls thicken. Meanwhile the atria fill (x descent, then rising to the v wave).${add('eject')}` },
+      { at: u(b.ao), name: 'Ejection', text: `Left ventricular pressure passes aortic diastolic pressure (${p.dbp} mmHg), and right ventricular pressure passes pulmonary arterial diastolic pressure (about ${PA_DIA} mmHg; systolic about ${PA_SYS}: see "Right heart and JVP"): the semilunar valves open. Blood is ejected fast at first, then more slowly as the T wave (repolarisation) begins; aortic pressure peaks at the systolic ${p.sbp} mmHg. The base of the heart comes down towards the apex and the walls thicken. Meanwhile the atria fill (x descent, then rising to the v wave).${add('eject')}` },
       { at: u(b.s2), name: 'Isovolumetric relaxation', text: `The ventricles relax, their pressure falls below aortic and the aortic and pulmonary valves snap shut: the second heart sound, S2 ("dub"), and the notch in the aortic trace (incisura). All valves are closed again; ${p.esv} mL stays in the left ventricle (end-systolic volume).${add('ivr')}` },
       { at: u(b.mo), name: 'Rapid filling', text: `Ventricular pressure falls below atrial pressure, the AV valves open and blood that collected in the atria during systole rushes in (y descent). Most filling is passive.${add('rapid')}` },
       { at: u(b.mo + Math.min(0.12, (b.T - b.mo) * 0.55)), name: 'Slow filling (diastasis)', text: `As the ventricle fills it becomes stiffer and inflow slows. Aortic pressure runs down towards its diastolic value as blood leaves the arteries for the tissues; the coronary arteries fill mostly now, in diastole.${add('slow')}` },
@@ -653,17 +731,33 @@ function build(ctx: BodyCtx): BodyState[] | null {
     phases: (b) => [
       { at: 0, name: 'Atrial systole', text: `The SA node fires (P wave) and the atria contract, topping up ventricles that are already about ${100 - Math.round(KICK_REST * 100)} % full. The impulse is held in the AV node, then crosses to the ventricles (QRS). AV valves open, semilunar valves shut. End-diastolic volume is reached: ${EDV_REST} mL, at ${EDP_REST} mmHg.`, look: ['Heart.g'], from: VIEW_DRAWN },
       { at: 0.2, name: 'Isovolumetric contraction', text: `The ventricles contract; the AV valves shut (S1). All four valves are closed: pressure rises steeply, volume stays at ${EDV_REST} mL.` },
-      { at: 0.4, name: 'Ejection', text: `Left ventricular pressure exceeds aortic pressure (${DBP_REST} mmHg), and the right ventricle's exceeds pulmonary arterial diastolic pressure (about 10 mmHg): the aortic and pulmonary valves open and ${EDV_REST - ESV_REST} mL is ejected; aortic pressure peaks at ${SBP_REST} mmHg. The T wave comes near its end.` },
+      { at: 0.4, name: 'Ejection', text: `Left ventricular pressure exceeds aortic pressure (${DBP_REST} mmHg), and the right ventricle's exceeds pulmonary arterial diastolic pressure (about ${PA_DIA} mmHg): the aortic and pulmonary valves open and ${EDV_REST - ESV_REST} mL is ejected; aortic pressure peaks at ${SBP_REST} mmHg. The T wave comes near its end.` },
       { at: 0.6, name: 'Isovolumetric relaxation', text: `The ventricles relax; the semilunar valves shut (S2, the incisura). All valves closed again: pressure falls steeply, volume stays at the end-systolic ${ESV_REST} mL.` },
       { at: 0.8, name: 'Ventricular filling', text: `Ventricular pressure falls below atrial: the AV valves open and the ventricles fill, fast at first (rapid filling), then slowly (diastasis), until the atria contract again.` },
     ] });
 
-  // ---- 06, 07 around the body: blood leaving the heart, round the body and the lungs, and back (circulation.ts)
+  // ---- 06 the right heart and the neck veins: the resting beat, its right-sided pressures and the jugular venous pulse
+  const right = state('right', 'Right heart and JVP', pr, { right: true, kind: 'computed', span: `One heartbeat at ${HR_REST} a minute: the right side`,
+    scale: `Played ten times slower than life. The right heart's systolic and diastolic pressures and the right atrium's mean are Merck's normal values; the shapes between them and the heights of the a, c and v waves are drawn. The right side's valves are drawn opening and closing with the left's.`,
+    note: note(' This state shows the right side of the same beat: the heart moves as at rest.'),
+    phases: (b) => {
+      const u = (x: number) => wrap(x, b.T) / b.T, avg = (f: (s: number) => number) => { let a = 0; for (let k = 0; k < 400; k++) a += f(((k + 0.5) / 400) * b.T); return a / 400; };
+      const co = (HR_REST * (EDV_REST - ESV_REST)) / 1000, pam = avg(b.PA), lam = avg(b.LA), pvr = (pam - lam) / co, svr = (DBP_REST + (SBP_REST - DBP_REST) / 3 - RAP_REST_MMHG) / co;
+      return [
+      { at: 0, name: 'a wave: the right atrium contracts', text: `The SA node fires (P wave) and the right atrium contracts, pushing the last of the filling into the right ventricle and, since no valve guards the great veins, a small wave back up them: the a wave, the highest point of the central venous pressure (about ${RA_DRAWN.a} mmHg here, around a mean of ${RAP_REST_MMHG}). In the neck it comes just before S1 and the carotid pulse. It is missing in atrial fibrillation; it is large where the atrium pushes against resistance (tricuspid stenosis, pulmonary hypertension), and a giant "cannon" a wave appears when the atrium contracts against a closed tricuspid valve (complete heart block, ventricular tachycardia).`, look: ['Heart.g'], from: VIEW_DRAWN },
+      { at: u(b.s1), name: 'c wave: the tricuspid valve closes', text: `The ventricle contracts and the tricuspid valve shuts (S1) and bulges back into the atrium: the small c wave. Right ventricular pressure climbs from its end-diastolic ${RV_EDP} mmHg with every valve shut, until it passes the pulmonary artery's diastolic ${PA_DIA} mmHg and the pulmonary valve opens.` },
+      { at: u(b.ao + 0.02), name: 'x descent: the base moves down', text: `The right ventricle ejects the same stroke volume as the left (${EDV_REST - ESV_REST} mL) at a fifth of the pressure: ${RV_SYS} mmHg at its peak against 120, because the lungs' vessels offer far less resistance. As it contracts the tricuspid ring is pulled down towards the apex and the relaxed atrium is stretched: atrial pressure falls, the x descent, the main fall of the neck veins, in systole.` },
+      { at: u(b.s2 - 0.06), name: 'v wave: the atrium fills', text: `With the tricuspid valve shut, blood from the venae cavae fills the right atrium and its pressure rises to the v wave, which peaks at the end of systole, just after the carotid pulse. The pulmonary valve shuts (S2). A large v wave (with a pulsatile liver) means blood is leaking back through the tricuspid valve in systole: tricuspid regurgitation.` },
+      { at: u(b.mo), name: 'y descent: the tricuspid valve opens', text: `Right ventricular pressure falls below atrial, the tricuspid valve opens and the atrium empties into the ventricle: the y descent. Normally the neck veins also sink on breathing in, as the falling pressure in the chest draws blood in; a rise instead (Kussmaul's sign) means the right heart cannot take more filling.` },
+      { at: u(b.mo + 0.1), name: 'Reading the numbers', text: `The pressure that drives blood through the lungs is the pulmonary artery's mean less the left atrium's, ${fmt(pam, 0)} − ${fmt(lam, 0)} mmHg here (computed from the curves), for a cardiac output of ${fmt(co, 2)} L/min: the pulmonary vascular resistance is ${fmt(pvr, 1)} mmHg per L/min (Wood units), about a ${Math.round(svr / pvr)}th of the systemic resistance, (MAP − right atrial pressure) ÷ CO = ${fmt(svr, 1)}. Pulmonary hypertension is a mean pulmonary artery pressure above 20 mmHg at rest, measured by right heart catheterisation (2022 ESC/ERS guidelines).` },
+    ]; } });
+
+  // ---- 07, 08 around the body: blood leaving the heart, round the body and the lungs, and back (circulation.ts)
   const around = C ? state('circuit', 'Around the body', pr, { kind: 'schematic', span: `Two heartbeats at ${HR_REST} a minute, blood round the body`, scale: '', note: note(), phases: () => [], beats: 2,
     circuit: (b) => circulationState(C, b, { hr: pr.hr, sv: pr.edv - pr.esv, edv: pr.edv, beats: 2, exercise: false, female }) }) : null;
   const aroundEx = C ? state('circuitex', 'Around the body, exercise', pe, { kind: 'schematic', span: `Four heartbeats at ${HR_EX} a minute, blood round the body in hard exercise`, scale: '', note: note(), phases: () => [], beats: 4,
     circuit: (b) => circulationState(C, b, { hr: pe.hr, sv: pe.edv - pe.esv, edv: pe.edv, beats: 4, exercise: true, female }) }) : null;
-  return [rest, exercise, stenosis, failure, walk, around, aroundEx].filter((x): x is BodyState => !!x);
+  return [rest, exercise, stenosis, failure, walk, right, around, aroundEx].filter((x): x is BodyState => !!x);
 }
 
 export const heartbeat: BodyMotion = {

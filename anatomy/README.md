@@ -582,17 +582,24 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   further in exercise and less in heart failure.
 - **The impulse and the valves.** `deform` tracks in colour mode: the SA node flashes; a front crosses both atria from
   it, at the speed that brings it to the AV node in 50 ms; the AV node glows for its delay; then the bundle of His, the
-  bundle branches (from His to the apex), the Purkinje fibres, and the ventricles from the apex to the base during the
-  QRS, staying faintly tinted while depolarised and fading at the T wave. Each scanned valve is one mesh (ring and cusps
+  bundle branches (from His to the apex), the Purkinje fibres, and the ventricles during the QRS as a front spreading
+  outwards from the left side of the middle of the septum (where activation begins: Durrer et al. 1970), so the apex
+  and the walls beside the septum go first and the base last, staying faintly tinted while depolarised and fading at the T wave. Each scanned valve is one mesh (ring and cusps
   together), so the leaflets cannot be moved: a valve is drawn green while open. Sixteen shader slots exactly: two
-  fields, four chambers, four valves, six parts of the conducting system (the septum is not coloured).
+  fields, four chambers, four valves, six parts of the conducting system (the septum is its own mesh and is not
+  coloured: no slot is left; the front in the two ventricles starts at its left face).
 - **The five states.** 01 at rest (75 a minute); 02 exercise (150 a minute and a stroke volume of 130 mL, OpenStax;
   systole and diastole share the beat as measured at peak exercise by Bombardini et al. 2008, so diastole shortens far
   more than systole; EDV, blood pressure and PR drawn); 03 aortic stenosis and 04 heart failure with reduced ejection
   fraction, both labelled **schematic**: examples whose thresholds are StatPearls' (severe stenosis a mean gradient of
   40 mmHg or more; HFrEF an ejection fraction of 40 % or less) and whose numbers are drawn, with the resting curves grey
   behind them, an ejection murmur and S4, or S3, marked; 05 phase by phase, the resting beat with its five phases
-  (atrial systole, isovolumetric contraction, ejection, isovolumetric relaxation, filling) stretched to 4 s each.
+  (atrial systole, isovolumetric contraction, ejection, isovolumetric relaxation, filling) stretched to 4 s each;
+  06 right heart and JVP, the resting beat's right side: right ventricle 25/4, pulmonary artery 25/9 (mean 15) and the
+  right atrium's mean of 3 mmHg (Merck's table of normal pressures, after Fowler 1980), the central venous pressure
+  with its a, c, x, v and y named where they fall (LITFL; Stanford Medicine 25 for their timing and the bedside signs),
+  and the pulmonary vascular resistance computed from the curves; the wave heights are drawn. The right atrial mean is
+  `RAP_REST_MMHG` in circulation.ts, which pressure.ts also uses for TPR = (MAP − RAP) / CO.
 - **What does not match, said in the player's note.** The scanned left ventricle holds about 79 mL by these slices,
   against the textbook's 120 mL: the picture ejects the textbook's fraction of its own volume, and the curves and numbers
   are the textbook's. The moment the heart was fixed in is unknown; it is taken as the end of filling. The right
@@ -728,7 +735,7 @@ numbers. `web/src/bodymotion/gait.ts`.
 
 ### Motion of the body: blood round the body
 
-Two more states of the heartbeat (**06 Around the body**, **07 Around the body, exercise**, in the circulatory view):
+Two more states of the heartbeat (**07 Around the body**, **08 Around the body, exercise**, in the circulatory view):
 the heart beats as before, and dots of blood ride the atlas's own vessels round the whole body, bright red while oxygen-rich and
 dark red while oxygen-poor (deoxyhaemoglobin is a darker red: OpenStax A&P 2e, 18.3; they were blue until the living-motion pilot). `web/src/bodymotion/circulation.ts`, on the path engine below. It is a state of the heartbeat,
 not a motion of its own, because the flow is driven by the beat (the arterial dots surge while the aortic valve is open,
@@ -742,8 +749,11 @@ timed by the same left ventricular volume curve that moves the heart) and becaus
   femoral, popliteal, posterior tibial arteries; posterior tibial, popliteal, femoral, iliac veins, inferior vena cava);
   right atrium, tricuspid, right ventricle, pulmonary valve and trunk, one of four routes through the lungs (pulmonary
   artery, alveolar capillaries, pulmonary veins), back to the left atrium.
-- **Speeds, computed.** The flow in each vessel is the sum of the shares of the cardiac output that pass it (OpenStax A&P
-  2e table 20.3, at rest and in maximal exercise; the split of muscle and skin flow between limbs and trunk is drawn),
+- **Speeds, computed.** The flow in each vessel is the sum of the flows of the circuits that pass it (OpenStax A&P
+  2e table 20.3; the split of muscle and skin flow between limbs and trunk is drawn). At rest each organ gets its share of
+  the heartbeat's 5.25 L/min (the table's column sums to 5.8). In exercise the heartbeat's output, 150 × 130 mL = 19.5
+  L/min, is 2.0 L/min above the table's maximal-exercise column (17.5): each organ gets the table's own mL/min (the brain
+  its 750) and the 2.0 L/min the table does not place is drawn going to skeletal muscle,
   and its mean speed is that flow over the vessel's own cross-section measured on the mesh (v = Q / πr², kept between 2 and
   60 cm/s where a mesh is drawn too thin or thick). In the aortic root the speed follows the ejection, beat by beat
   (peak about 0.7 m/s and mean about 0.1 m/s through this body's 3 cm aorta: lower than the about 1 m/s peak measured at the aortic valve and the textbook mean of about 27 cm/s (OpenStax College Physics 2e, example 12.3, as in the vessels scene), which are taken at the narrower root); beyond the arch it keeps a drawn 45 % of
@@ -1166,7 +1176,8 @@ Open **Blood pressure control** from the list of organs (Explore) — or reach i
   nuclear receptor) and ADH from the posterior pituitary.
 
 **Computed, not drawn:** mean arterial pressure (MAP = DP + ⅓(SP − DP)), cardiac output (rate × stroke volume) and total
-peripheral resistance (MAP = CO × TPR, in mmHg per L/min) are worked out live from the pressure, rate and stroke-volume
+peripheral resistance (MAP − RAP = CO × TPR, in mmHg per L/min, with the right atrial pressure RAP held at 3 mmHg;
+before this was MAP / CO, about 3 % higher) are worked out live from the pressure, rate and stroke-volume
 curves and shown in the readout. Those curves themselves are a drawn example, kept inside published limits: the dip on
 standing stays inside the 20/10 mmHg that would make it orthostatic hypotension, the rate rises by 15 a minute, and
 300–800 mL pools in the legs (StatPearls, Orthostatic Hypotension). Half-lives (renin 10–15 min, angiotensin II under a
