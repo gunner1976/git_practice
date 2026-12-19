@@ -147705,7 +147705,7 @@
    "source_material": "Mucosa",
    "optional": false,
    "tris_source": 1356,
-   "description": "The male gonad, in the scrotum: its seminiferous tubules make sperm (about 64 days from spermatogonium to sperm), and the Leydig cells between them make testosterone under LH; Sertoli cells, under FSH, nurse the germ cells and make inhibin. An adult testis is about 4 to 5 cm long and holds 15 to 25 mL. It lies outside the body because sperm form best 2 to 3 \u00b0C below core temperature; the left usually hangs lower than the right. Atlas model (Z-Anatomy, from BodyParts3D). The atlas's testis holds about 7 mL; it is enlarged here about its upper pole to the mean adult volume (18.6 mL, Condorelli et al. 2013, the figure the microscope scene of the tubules uses) and 45 mm long.",
+   "description": "The male gonad, in the scrotum: its seminiferous tubules make sperm (about 64 days from spermatogonium to sperm), and the Leydig cells between them make testosterone under LH; Sertoli cells, under FSH, nurse the germ cells and make inhibin. An adult testis is about 4 to 5 cm long and holds 15 to 25 mL. It lies outside the body because sperm form best 2 to 4 \u00b0C below core temperature; the left usually hangs lower than the right. Atlas model (Z-Anatomy, from BodyParts3D). The atlas's testis holds about 7 mL; it is enlarged here about its upper pole to the mean adult volume (18.6 mL, Condorelli et al. 2013, the figure the microscope scene of the tubules uses) and 45 mm long.",
    "bbox": {
     "min": [
      -0.0341,
@@ -147745,7 +147745,7 @@
    "source_material": "Mucosa",
    "optional": false,
    "tris_source": 1356,
-   "description": "The male gonad, in the scrotum: its seminiferous tubules make sperm (about 64 days from spermatogonium to sperm), and the Leydig cells between them make testosterone under LH; Sertoli cells, under FSH, nurse the germ cells and make inhibin. An adult testis is about 4 to 5 cm long and holds 15 to 25 mL. It lies outside the body because sperm form best 2 to 3 \u00b0C below core temperature; the left usually hangs lower than the right. Atlas model (Z-Anatomy, from BodyParts3D). The atlas's testis holds about 7 mL; it is enlarged here about its upper pole to the mean adult volume (18.6 mL, Condorelli et al. 2013, the figure the microscope scene of the tubules uses) and 45 mm long, and hung 10 mm lower than the right.",
+   "description": "The male gonad, in the scrotum: its seminiferous tubules make sperm (about 64 days from spermatogonium to sperm), and the Leydig cells between them make testosterone under LH; Sertoli cells, under FSH, nurse the germ cells and make inhibin. An adult testis is about 4 to 5 cm long and holds 15 to 25 mL. It lies outside the body because sperm form best 2 to 4 \u00b0C below core temperature; the left usually hangs lower than the right. Atlas model (Z-Anatomy, from BodyParts3D). The atlas's testis holds about 7 mL; it is enlarged here about its upper pole to the mean adult volume (18.6 mL, Condorelli et al. 2013, the figure the microscope scene of the tubules uses) and 45 mm long, and hung 10 mm lower than the right.",
    "bbox": {
     "min": [
      0.0066,
@@ -161650,7 +161650,7 @@
    "optional": false,
    "tris_source": 152,
    "tris": 152,
-   "description": "The pouch of skin and smooth muscle (the dartos) that holds the testes outside the body, divided in two by a septum. Kept 2 to 3 \u00b0C below core temperature, as sperm need: the dartos wrinkles the skin and the cremaster lifts the testes in the cold, and the pampiniform plexus cools the incoming arterial blood. Drawn here as its dartos layer just inside the skin (the skin itself is the atlas's, carried with the enlarged testes), filed with the fasciae so that it does not hide the testes in the views of the reproductive system. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate.",
+   "description": "The pouch of skin and smooth muscle (the dartos) that holds the testes outside the body, divided in two by a septum. Kept 2 to 4 \u00b0C below core temperature, as sperm need: the dartos wrinkles the skin and the cremaster lifts the testes in the cold, and the pampiniform plexus cools the incoming arterial blood. Drawn here as its dartos layer just inside the skin (the skin itself is the atlas's, carried with the enlarged testes), filed with the fasciae so that it does not hide the testes in the views of the reproductive system. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate.",
    "file": "male.glb",
    "sex": "m",
    "bbox": {
@@ -161754,7 +161754,7 @@
    "optional": false,
    "tris_source": 8160,
    "tris": 8160,
-   "description": "A net of 8 to 12 veins from the testis that wind round the testicular artery in the spermatic cord; in the inguinal canal they merge into three or four veins, which form the testicular vein above the deep inguinal ring. The cooler venous blood takes heat from the arterial blood running down beside it (countercurrent exchange), so the testis is about 2 to 3 \u00b0C below core temperature. Dilated, twisted veins here are a varicocele, far commoner on the left, whose testicular vein enters the left renal vein at a right angle. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Each vein about 1.6 mm across.",
+   "description": "A net of 8 to 12 veins from the testis that wind round the testicular artery in the spermatic cord; in the inguinal canal they merge into three or four veins, which form the testicular vein above the deep inguinal ring. The cooler venous blood takes heat from the arterial blood running down beside it (countercurrent exchange), so the testis is about 2 to 4 \u00b0C below core temperature. Dilated, twisted veins here are a varicocele, far commoner on the left, whose testicular vein enters the left renal vein at a right angle. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Each vein about 1.6 mm across.",
    "file": "male.glb",
    "sex": "m",
    "bbox": {
@@ -161826,7 +161826,7 @@
    "optional": false,
    "tris_source": 8160,
    "tris": 8160,
-   "description": "A net of 8 to 12 veins from the testis that wind round the testicular artery in the spermatic cord; in the inguinal canal they merge into three or four veins, which form the testicular vein above the deep inguinal ring. The cooler venous blood takes heat from the arterial blood running down beside it (countercurrent exchange), so the testis is about 2 to 3 \u00b0C below core temperature. Dilated, twisted veins here are a varicocele, far commoner on the left, whose testicular vein enters the left renal vein at a right angle. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Each vein about 1.6 mm across.",
+   "description": "A net of 8 to 12 veins from the testis that wind round the testicular artery in the spermatic cord; in the inguinal canal they merge into three or four veins, which form the testicular vein above the deep inguinal ring. The cooler venous blood takes heat from the arterial blood running down beside it (countercurrent exchange), so the testis is about 2 to 4 \u00b0C below core temperature. Dilated, twisted veins here are a varicocele, far commoner on the left, whose testicular vein enters the left renal vein at a right angle. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Each vein about 1.6 mm across.",
    "file": "male.glb",
    "sex": "m",
    "bbox": {

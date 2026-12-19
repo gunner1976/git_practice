@@ -120,6 +120,6 @@ function thickskin() {
 export const scene: MicroScene = {
   key: 'thickskin', title: 'Thick skin (palm) and thin skin', view: [0.3, 0.2, 1], study: ['skin'], build: thickskin,
   names: ["Stratum corneum (thick skin)", "Stratum lucidum", "Stratum granulosum (thick skin)", "Stratum spinosum (thick skin)", "Stratum basale (thick skin)", "Dermis and its papillae", "Sweat ducts and pores", "Meissner corpuscles", "Merkel cells", "Capillary loops", "Thin skin: stratum corneum", "Thin skin: living layers", "Thin skin: dermis", "Hair follicle (thin skin only)"],
-  of: (o) => o.system === 'integumentary',
+  of: (o) => o.system === 'integumentary' && /^(palm|sole|heel region|palmar surfaces of digits of hand|plantar surfaces of digits of foot)$/i.test(o.name),
   blurb: 'The skin of the palm beside thin skin at the same scale: the thick stratum corneum and the stratum lucidum found only in thick skin, friction ridges with their sweat pores, dermal papillae with Meissner corpuscles, and Merkel cells.',
 };

@@ -35,10 +35,10 @@ export const ENTRY: Row[] = [
   { organ: ['Brain'], system: ['nervous'], tissue: /^(brain|white_matter)$/, to: [{ to: 'cortex', why: 'a real column of cerebral cortex with its glia' }, { to: 'neurons', why: 'five real neurons, traced' }, { to: 'neuron', why: 'one neuron and its parts' }] },
   { organ: ['Spine'], name: /spinal cord|cauda equina|conus medullaris|horn|funiculus/i, system: ['nervous'], to: [{ to: 'cord', why: 'the spinal cord in section, and a reflex' }] },
   { name: /retina(?!cul)|macula|fovea|optic disc/i, to: [{ to: 'retina', why: 'the layers of the retina' }, { to: 'retinacells', why: 'real retinal neurons, traced' }] },
-  { organ: ['Eye'], name: /eye|cornea|lens|sclera|iris|choroid(?! plexus)|ciliary|vitreous|optic nerve/i, system: ['nervous', 'integumentary'], to: [{ to: 'retina', why: 'the retina, where light is caught' }] },
+  { organ: ['Eye'], name: /\beye\b|eyeball|cornea|lens|sclera|iris|choroid(?! plexus)|ciliary|vitreous|optic nerve/i, system: ['nervous', 'integumentary'], to: [{ to: 'retina', why: 'the retina, where light is caught' }] },
   { name: /cochlea|organ of corti|spiral (ganglion|lamina|organ)/i, to: [{ to: 'cochlea', why: 'a whole cochlea: its real hair cells and ganglion' }, { to: 'corti', why: 'the organ of Corti' }] },
   { name: /semicircular|ampull|^vestibule$|utric|saccul/i, system: ['nervous'], to: [{ to: 'vestibular', why: 'the sensors of balance: crista and macula' }], beside: [{ to: 'corti', why: 'the same hair cells, in the cochlea' }] },
-  { organ: ['Ear'], name: /\bear\b|labyrinth|semicircular|vestibul|ossicle|malleus|incus|stapes|tympanic|auditory/i, to: [{ to: 'cochlea', why: 'the cochlea: hair cells along the spiral' }, { to: 'corti', why: 'the organ of Corti' }] },
+  { organ: ['Ear'], name: /\bear\b|labyrinth|semicircular|vestibul|ossicle|malleus|incus|stapes|tympanic|auditory/i, system: ['nervous', 'skeletal'], to: [{ to: 'cochlea', why: 'the cochlea: hair cells along the spiral' }, { to: 'corti', why: 'the organ of Corti' }] },
   { name: /olfactory|nasal (cavity|mucosa)|nose/i, to: [{ to: 'airway', why: 'most of the nasal lining: respiratory epithelium, cilia and mucus' }, { to: 'olfactory', why: 'the smell lining in the roof of the nose, and the olfactory bulb' }] },
   { name: /tongue|lingual papill/i, system: ['digestive', 'muscular', 'nervous'], to: [{ to: 'tastebud', why: 'a taste bud' }, { to: 'muscle', why: 'one skeletal muscle fibre' }] },
   { system: ['nervous'], tissue: /^(nerve|organ)$/, to: [{ to: 'neuron', why: 'one neuron: its axon, myelin and terminals' }, { to: 'neurons', why: 'real neurons, traced' }] },
@@ -67,13 +67,18 @@ export const ENTRY: Row[] = [
   { name: /oesophag|esophag|pharynx/i, system: ['digestive'], to: [{ to: 'smooth', why: 'smooth muscle of the gut wall' }, { to: 'cell', why: 'a cell of its lining' }] },
   // urinary
   { organ: ['Kidney', 'Kidneys and bladder'], name: /kidney|renal|calyx|calyces|nephron/i, system: ['urinary', 'cardiovascular'], to: [{ to: 'cortexkidney', why: 'a real block of kidney cortex' }, { to: 'nephron', why: 'one nephron, start to end' }, { to: 'ductcell', why: 'the collecting duct cell: ADH, aquaporin-2, ENaC' }, { to: 'tubulecells', why: 'the tubule cells, segment by segment, and the diuretics' }] },
+  { name: /urethral sphincter|compressor urethrae|urethrovaginal sphincter/i, tissue: /^muscle$/, to: [{ to: 'fascicle', why: 'skeletal muscle under voluntary control: its fibres in bundles' }, { to: 'muscle', why: 'one skeletal muscle fibre' }], beside: [{ to: 'bladder', why: 'the bladder it keeps shut: the smooth detrusor and the internal sphincter' }] },
   { name: /bladder|ureter|urethra/i, to: [{ to: 'bladder', why: 'the bladder wall, empty and full' }] },
   // reproductive
+  // erectile tissue: endothelium-lined blood spaces between trabeculae of smooth muscle, in a fibrous tunica albuginea
+  { name: /corpus cavernosum|corpus spongiosum|glans penis|bulb of (penis|vestibule)|(body|crus|glans) of clitoris/i, system: ['reproductive'], to: [{ to: 'smooth', why: 'the smooth muscle of its trabeculae, which relaxes in erection' }, { to: 'vessels', why: 'the arteries that widen to fill its blood spaces' }], beside: [{ to: 'receptors', why: 'nitric oxide, cGMP and PDE5' }] },
+  // the scrotum: thin pigmented skin over the dartos, a layer of smooth muscle
+  { name: /^scrotum$/i, to: [{ to: 'smooth', why: 'the dartos: smooth muscle that wrinkles the skin in the cold' }, { to: 'skin', why: 'the skin over it' }] },
   { name: /^testis|testes|seminiferous/i, to: [{ to: 'tubules', why: 'a real block of seminiferous tubules' }, { to: 'testis', why: 'where sperm are made' }] },
   { name: /epididym|ductus deferens|vas deferens|seminal|ejaculat|prostat/i, to: [{ to: 'sperm', why: 'a sperm cell' }] },
   { name: /ovary|ovaries/i, to: [{ to: 'follicle', why: 'a follicle and its egg' }] },
   { organ: ['Uterus and ovaries'], name: /uter|endometri|myometri|cervix|fallopian|tube/i, system: ['reproductive'], to: [{ to: 'endometrium', why: 'the lining of the uterus' }], beside: [{ to: 'embryo', why: 'the first week: egg to blastocyst' }, { to: 'placenta', why: 'the placenta' }] },
-  { name: /breast|mammary/i, to: [{ to: 'fat', why: 'the fat it is mostly made of: burning fat' }, { to: 'cell', why: 'a cell' }] },
+  { name: /breast|mammary/i, system: ['reproductive'], to: [{ to: 'fat', why: 'the fat it is mostly made of: burning fat' }, { to: 'cell', why: 'a cell' }] },
   // musculoskeletal and skin
   // fibrocartilage: the intervertebral discs, the interpubic disc, the menisci, the labra and the articular discs
   { name: /intervertebral disc|nucleus pulposus|interpubic disc|symphysis|^(medial|lateral) meniscus$|labrum|articular disc/i, tissue: /^(cartilage|ligament)$/, to: [{ to: 'fibrocartilage', why: 'fibrocartilage: collagen in crossed layers, and the cells between them' }, { to: 'cartilage', why: 'hyaline cartilage and tendon, to compare' }], beside: [{ to: 'joint', why: 'a synovial joint' }] },
@@ -99,6 +104,7 @@ export const ENTRY: Row[] = [
   { tissue: /^bone$/, to: [{ to: 'bone', why: 'compact and spongy bone, with marrow' }, { to: 'osteocytes', why: 'the real osteocyte network' }], beside: [{ to: 'remodel', why: 'how bone is renewed: osteoclasts and osteoblasts' }, { to: 'growthplate', why: 'how a long bone grows in length from a cartilage plate' }, { to: 'fracture', why: 'how a broken bone heals' }] },
   // the auricle, but its lobule (fat and skin, no cartilage): skin over a plate of elastic cartilage
   { name: /^(helix|antihelix|crura of antihelix|tragus|antitragus|concha of auricle|cavity of concha|cymba conchae|eminentia conchae|eminentia scaphae|eminentia fossae triangularis|fossa antihelica|triangular fossa|anterior notch of auricle|intertragic incisure)$/i, system: ['integumentary'], to: [{ to: 'elastic', why: 'the elastic cartilage that shapes the ear' }, { to: 'skin', why: 'the skin over it' }] },
+  { name: /^(palm|sole|heel region|palmar surfaces of digits of hand|plantar surfaces of digits of foot)$/i, system: ['integumentary'], to: [{ to: 'thickskin', why: 'thick skin: the stratum lucidum, friction ridges and no hair' }, { to: 'touch', why: 'real nerve endings of touch' }], beside: [{ to: 'skin', why: 'thin skin, with hair, to compare' }] },
   { system: ['integumentary'], to: [{ to: 'skin', why: 'the layers of the skin' }, { to: 'touch', why: 'real nerve endings of touch' }], beside: [{ to: 'thickskin', why: 'thick skin of the palm and sole, with the stratum lucidum' }] },
   { tissue: /^fascia$/, to: [{ to: 'cartilage', why: 'dense connective tissue: collagen and its cells' }] },
   // anything else is made of cells

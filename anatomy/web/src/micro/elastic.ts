@@ -94,6 +94,6 @@ function elastic() {
 export const scene: MicroScene = {
   key: 'elastic', title: 'Elastic cartilage', view: [0.25, 0.2, 1], study: ['skeletal', 'respiratory'], build: elastic,
   names: ["Matrix", "Elastic fibres", "Chondrocytes", "Lacunae", "Perichondrium", "Capillary of the perichondrium"],
-  of: (o) => /epiglottis|corniculate|cuneiform cartilage|^(helix|antihelix|tragus|antitragus|concha of auricle)$/i.test(o.name),
+  of: (o) => /epiglottis|corniculate|cuneiform cartilage|auditory tube|^(helix|antihelix|crura of antihelix|tragus|antitragus|concha of auricle|cavity of concha|cymba conchae|eminentia conchae|eminentia scaphae|eminentia fossae triangularis|fossa antihelica|triangular fossa|anterior notch of auricle|intertragic incisure)$/i.test(o.name),
   blurb: 'Elastic cartilage, the tissue of the external ear and the epiglottis: chondrocytes in lacunae as in hyaline cartilage, in a matrix threaded with a dense network of elastic fibres, under a perichondrium.',
 };

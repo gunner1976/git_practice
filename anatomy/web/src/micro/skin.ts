@@ -128,6 +128,6 @@ function skin() {
 export const scene: MicroScene = {
   key: 'skin', title: 'Skin', view: [0.35, 0.2, 1], study: ['skin'], build: skin,
   names: ["Stratum corneum", "Stratum granulosum", "Stratum spinosum", "Stratum basale", "Melanocytes", "Dermis", "Hypodermis", "Fat cells (adipocytes)", "Hair", "Hair follicle", "Sebaceous gland", "Arrector pili muscle", "Sweat gland", "Blood vessels", "Free nerve endings", "Meissner corpuscle", "Pacinian corpuscle"],
-  of: (o) => o.system === 'integumentary' && o.tissue === 'skin',
+  of: (o) => o.system === 'integumentary' && (o.tissue === 'skin' || o.tissue === 'hair') && !/^(palm|sole|heel region|palmar surfaces of digits of hand|plantar surfaces of digits of foot)$/i.test(o.name),
   blurb: 'A block of thin skin three millimetres wide: the layers of the epidermis, the dermis and the fat under it, with a hair, glands, vessels and receptors.',
 };

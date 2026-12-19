@@ -126,6 +126,6 @@ function makingHormone(): Motion {
 export const scene: MicroScene = {
   key: 'thyroid', title: 'Thyroid follicles', view: [0.3, 0.2, 1], study: ['endocrine'], build: thyroid, motion: makingHormone(),
   names: ["Follicular cells", "Colloid", "Parafollicular (C) cells", "Capillaries", "Parathyroid gland (edge)"],
-  of: (o) => /thyroid/i.test(o.name),
+  of: (o) => /thyroid/i.test(o.name) && !/cartilage|ligament|membrane/i.test(o.name),
   blurb: 'Follicles of the thyroid: a wall of hormone-making cells round a store of colloid, with C cells between them and the edge of a parathyroid gland.',
 };
