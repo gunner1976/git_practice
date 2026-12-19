@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (794 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks; no source was found for it in up to three searches (25 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (254)
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (826 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **reference**: the usual value of textbooks; no source was found for it in up to three searches (26 sizes)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (296)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -238,7 +238,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | how fast RNA polymerase II reads, kilobases a minute | `POLII_KB_MIN: [1.25, 3.13]` | median 1.25 kb/min in three human cell lines and about 1.75 in two others by BruDRB-seq (BioNumbers 111271; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111271); median 3.13 kb/min in HEK293 cells by another assay (BioNumbers 111212) | measured |
 | the ends of an intron, and the share of human genes that are spliced in more than one way | `ALT_SPLICED: 95` | almost every intron begins GU and ends AG, with a branch-point adenine about 20 to 50 bases before the end; about 95 per cent of human genes with more than one exon are alternatively spliced | reference |
 
-## Gene regulation: operons, enhancers and chromatin
+## Gene regulation: operons, enhancers, chromatin and microRNA
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
@@ -569,6 +569,22 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | mitral cell body | `MITRAL: 26` | mitral cells have large cell bodies (over 20 um) (Nagayama, Homma and Imamura 2014, Front Neural Circuits (PMC4153298); https://pmc.ncbi.nlm.nih.gov/articles/PMC4153298/) | measured |
 | how many times too thick the axons and cilia are drawn | `FIBRE_DRAWN: 3` |  | choice |
 
+## Muscle fascicles and their sheaths
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 200 times life size | `U: 2e-4` |  | choice |
+| a muscle fibre, across | `FIBRE: 80` | fibres "with diameters up to 100 μm" (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle); median cross-sectional area of type IIA fibres in the vastus lateralis of young men 5232 um2 (10th-90th percentile 2917-7286), a circle 82 um across (Svensson et al. 2026, Nutrients 18:2307, results read on the publisher's page; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle ; https://www.mdpi.com/2072-6643/18/14/2307). Type I fibres are drawn the same size | measured |
+| the endomysium round each fibre | `ENDO: 0.6` | the endomysial network 0.2-1.0 um thick (Schmalbruch 1974, as quoted by Purslow 2020, Front Physiol 11:495, CC BY; https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2020.00495/full). Drawn 3 um thick (ENDO_DRAWN) so that it can be seen | measured |
+| capillary | `CAP: 6` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
+| myonucleus, length and width | `NUCLEUS: [12, 4]` | myonuclear length 11-25 um, elongated, just under the sarcolemma (as in the Skeletal muscle fibre scene, muscle.ts, which gives the source and its weakness) | measured |
+| how thick the endomysium is drawn (five times life, so that it shows) | `ENDO_DRAWN: 3` |  | choice |
+| perimysium and epimysium as drawn. No measurement of either was found in the sources opened (Purslow 2020 says only that the perimysium varies greatly between muscles); chosen so that the layers read as thin, thicker, thickest | `PERI_DRAWN: 12, EPI_DRAWN: 30` |  | choice |
+| fibres to a fascicle as drawn: 37 (three rings round one). Real fascicles hold many more; no count for a human muscle was found in the sources opened | `RINGS_DRAWN: 3` |  | choice |
+| the length of muscle drawn, and the share of slow (type I) fibres in the mosaic. Chosen; in the human vastus lateralis about half the fibres are type I (a usual textbook value, not checked here) | `LENGTH_DRAWN: 1300, SLOW_SHARE_DRAWN: 0.5` |  | choice |
+| arteriole and venule in the perimysium, across. Chosen (a terminal arteriole is a few tens of micrometres) | `ARTERIOLE_DRAWN: 24, VENULE_DRAWN: 34` |  | choice |
+| the nerve branch in the perimysium, and one motor axon, across. Chosen | `NERVE_DRAWN: 40, AXON_DRAWN: 5` |  | choice |
+
 ## Tension of one twitch (shape drawn)
 
 | Size | In the model | Published | Status |
@@ -579,7 +595,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | sarcomere at rest, and its A band (the length of the thick filaments) | `SL: 2.4, A: 1.65` | thick filaments 1.65 um (PMC5034364); sarcomere 2.0-2.5 um is the usual range; drawn 2.4 um, the length the Sarcomere scene uses (the cardiac scene's is 2.0 um) | measured |
 | T tubule, across; in skeletal muscle they lie where A and I bands meet, two to a sarcomere | `TT: 0.09` | mean 86 nm (rat), 91 nm (toad), 96 nm (zebrafish) (Hall et al. 2020 Nat Commun; https://pmc.ncbi.nlm.nih.gov/articles/PMC7381618/). Animals: no human figure found | measured |
 | tubes of the sarcoplasmic reticulum | `SR: 0.06` | 0.03 um (frog sartorius, longitudinal tubules); 30-60 nm (tubular SR/ER, review); 98% of free-SR tubule profiles 70 nm or less (mouse EDL) (Peachey 1965, J Cell Biol 25:209 (PMC2106683); Al-Qusairi and Laporte 2011, Skelet Muscle (PMC3156648); Boncompagni et al. 2010, Aging Cell (PMC2980556), Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC2106683/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3156648/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC2980556/) | measured |
-| nucleus: length and width | `NUCLEUS: [10, 3]` | myonuclear length 11-25 um, elongated, lying just under the sarcolemma; over 100 myonuclei per mm of human fibre (Van der Meer et al., review Is the myonuclear domain size fixed (MMU e-space); https://e-space.mmu.ac.uk/595925/2/nucleardomainreview.pdf). Weak: seen in a search-result snippet; species of the 11-25 um range not stated (the review's own measurements are rat). Width 3 was not found | measured |
+| nucleus: length and width | `NUCLEUS: [12, 4]` | myonuclear length 11-25 um, elongated, lying just under the sarcolemma; over 100 myonuclei per mm of human fibre (Van der Meer et al., review Is the myonuclear domain size fixed (MMU e-space); https://e-space.mmu.ac.uk/595925/2/nucleardomainreview.pdf). Weak: seen in a search-result snippet; species of the 11-25 um range not stated (the review's own measurements are rat). Width 3 was not found | measured |
 | mitochondrion | `MITO: [1.0, 0.5]` | intermyofibrillar mitochondria cross-sectional size 0.27 +/- 0.20 um2; mainly in the I band on each side of the Z line (J Appl Physiol 2013, Mitochondrial morphology, topology and membrane interactions in skeletal muscle (PMC3544498); https://pmc.ncbi.nlm.nih.gov/articles/PMC3544498/). Animal: mouse soleus. Paired position beside the Z line is confirmed by human and mouse EM figure legends (snippets) | measured |
 | capillary | `CAP: 6` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, 20.1 Structure and Function of Blood Vessels; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
@@ -620,7 +636,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | a working (extrafusal) muscle fibre, across | `EXTRA: 55` | human muscle fibres are commonly 40 to 80 µm across (as in the skeletal muscle fibre scene) | measured |
 | the Golgi tendon organ: long, and across | `GTO: [1000, 120]` | about 1 mm long and about 100 to 120 µm across (Kandel ch. 31) | reference |
 | how many working fibres end in one tendon organ | `GTO_FIBRES: [5, 25]` | the collagen bundle of a tendon organ is joined to a fascicle of about 5 to 25 muscle fibres, from several motor units, and one organ can signal the twitch of one of the 10 to 15 motor units that feed it (Jami 1988, Arch Int Physiol Biochim; https://pubmed.ncbi.nlm.nih.gov/2463816/; read as its abstract) | measured |
-| the nerve fibres, across (µm), and how fast they conduct (m/s): Ia, II, Ib, gamma, alpha. The afferent speeds are the shared table (../bodymotion/fibres.ts: Henley, Foundations of Neuroscience, Table 21.1, opened: group I 80-120 m/s at 13-20 µm, group II 35-75 m/s at 6-12 µm; the classical cat values), the same the Nerve signals motion shows; the diameters drawn (15 and 9 µm, 16 for Ib) lie inside those ranges | `IA: [15, ...GROUP.I.v] as number[], II: [9, ...GROUP.II.v] as number[], IB: [16, ...GROUP.I.v] as number[], GAMMA: [5, 12, 48] as number[], ALPHA: [14, 50, 61] as number[]` | gamma motor 2-8 µm at 12-48 m/s (the classical table of fibre groups, Kandel ch. 31, not opened here; measured in the cat). The alpha speed shown is the human one: healthy motor conduction velocities 50.1 (tibial) to 60.6 (ulnar) m/s (Alanazy et al. 2020, Table 2, the figures the Nerve signals motion uses; https://pmc.ncbi.nlm.nih.gov/articles/PMC8015621/) | reference |
+| the nerve fibres, across (µm), and how fast they conduct (m/s): Ia, II, Ib, gamma, alpha. The afferent speeds are the shared table (../bodymotion/fibres.ts: Henley, Foundations of Neuroscience, Table 21.1, opened: group I 80-120 m/s at 13-20 µm, group II 35-75 m/s at 6-12 µm; the classical cat values), the same the Nerve signals motion shows; the diameters drawn (15 and 9 µm, 16 for Ib) lie inside those ranges | `IA: [15, ...HUMAN_GROUP_I.v] as number[], II: [9, ...GROUP.II.v] as number[], IB: [16, ...HUMAN_GROUP_I.v] as number[], GAMMA: [5, 12, 48] as number[], ALPHA: [14, 50, 61] as number[]` | gamma motor 2-8 µm at 12-48 m/s (the classical table of fibre groups, Kandel ch. 31, not opened here; measured in the cat). The alpha speed shown is the human one: healthy motor conduction velocities 50.1 (tibial) to 60.6 (ulnar) m/s (Alanazy et al. 2020, Table 2, the figures the Nerve signals motion uses; https://pmc.ncbi.nlm.nih.gov/articles/PMC8015621/).  So that the speeds beside that human α value are human too, Ia and Ib are shown with the human group I speeds (HUMAN_GROUP_I in ../bodymotion/fibres.ts: Macefield et al. 1989, the fastest muscle afferents of the tibial to the median nerve); the cat's classical 80–120 m/s is named beside them. Group II and gamma have no human figure here and stay the cat's, labelled so | reference |
+| the classical (cat) group I speeds, named beside the human ones | `IA_CAT: [...GROUP.I.v] as number[]` |  | choice |
 
 ## Membrane currents of the endocardial cell
 
@@ -686,6 +703,18 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | a swelling (varicosity) of the nerve fibre | `VARICOSITY: 1.6` | Varicosities 0.5-2.0 um in diameter and 1 to 3 um in length (Goyal & Chaudhury 2013, Auton Neurosci 176:11 (PMC3677731); https://pmc.ncbi.nlm.nih.gov/articles/PMC3677731/) | measured |
 | how many times too thick the filaments are drawn | `FILAMENT_DRAWN: 6` |  | choice |
 
+## Skeletal, cardiac and smooth muscle compared
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 2000 times life size | `U: 2e-3` |  | choice |
+| a skeletal fibre as drawn, across: a slender one | `SK_FIBRE: 40` | fibres up to 100 um across (OpenStax Anatomy and Physiology 2e, 10.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle). Drawn 40 so that it sits beside the other two | measured |
+| skeletal sarcomere at rest, its A band; a skeletal nucleus (length, width) | `SK_SL: 2.4, A: 1.65, SK_NUC: [12, 4]` | as in the Skeletal muscle fibre and Sarcomere scenes: 2.4 um (within 2.0-2.5; human vastus lateralis 2.84 at rest in vivo), thick filaments 1.65 um (PMC5034364); myonuclei 11-25 um long, under the sarcolemma | measured |
+| cardiac sarcomere; a cardiac cell, width and thickness, and length; its nucleus | `CA_SL: 2.0, CA_CELL: [20, 13, 75], CA_NUC: [14, 5]` | as in the Cardiac muscle scene: sarcomere 2.0-2.3 um, cells about 20 um wide and 141-148 um long in human ventricle (PMC2833295; PMC4295200); nuclei 15-16 by 4-5 um (Zach et al. 2016, PMC4978441) | measured |
+| a smooth muscle cell, length and width; its nucleus; a dense body | `SM_CELL: [130, 7], SM_NUC: [15, 3], DENSE: 0.7` | as in the Smooth muscle scene: cells about 30 to 200 um long (OpenStax 10.8), a few um wide; nucleus cigar-shaped; dense bodies up to 1.5 um (rabbit, Bond and Somlyo 1982) | measured |
+| share of the calcium for a heartbeat that enters from outside, per cent | `CA_OUTSIDE: 20` | "Approximately 20 percent of the calcium required for contraction is supplied by the influx of Ca2+ during the plateau phase" (OpenStax Anatomy and Physiology 2e, 19.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity) | measured |
+| gap junctions and the intercalated disc as drawn: three times larger than life (plaques up to about 1 um) so that they show; the disc's thickness. Drawn | `GAP_DRAWN: 2.4, DISC_DRAWN: 1.2` |  | choice |
+
 ## Airway wall: cilia and mucus
 
 | Size | In the model | Published | Status |
@@ -700,6 +729,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | how much of the cartilage plate is drawn: only its top. In the main bronchi of living people a plate is 0.9-1.25 mm thick by optical coherence tomography (Front Cell Infect Microbiol 2023, PMC10720589, Table 2) | `CART_DRAWN: 260` |  | choice |
 | the smooth muscle layer | `MUSCLE: 40` | median 36 um (24-42) in 69 people without asthma, airways of all sizes together (James et al. 2009, Eur Respir J; https://pubmed.ncbi.nlm.nih.gov/19282340/) | measured |
 | capillary, and an acinus of the gland | `CAP: 8, ACINUS: 40` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
+| pulmonary neuroendocrine cells | `PNEC_PCT: 0.41, NEB_CELLS_DRAWN: 5` | "0.41% of all epithelial cells in the conducting airway, but are absent from the alveoli" (Boers et al. 1996, as reviewed by Noguchi, Furukawa and Morimoto 2020, Dis Model Mech 13:dmm046920; https://pmc.ncbi.nlm.nih.gov/articles/PMC7774893/); solitary, or clustered as neuroepithelial bodies (NEBs) near branch points, with dense-core vesicles of serotonin, CGRP and other peptides, innervated by vagal afferent fibres that lose their myelin and enter the cluster; they sense O2, CO2 and stretch; aberrant clusters in small-cell lung cancer (same review). Drawn: one neuroepithelial body of NEB_CELLS_DRAWN cells and one solitary cell, where a patch this size would hold one or two solitary cells; each drawn as a flask on the basement membrane with a thin neck to the surface | measured |
 
 ## Alveoli
 
@@ -752,6 +782,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the haematocrit of blood as it leaves a vessel (the "discharge" haematocrit, what a blood count reports) | `HCT_MALE: 0.47, HCT_FEMALE: 0.41, RBC_PER_UL_MALE: 5.4e6` | "Normal hematocrit values for females range from 37 to 47, with a mean value of 41", "for males, hematocrit ranges from 42 to 52, with a mean of 47"; males about 5.4 million red cells per µL, females 4.8 million (OpenStax Anatomy and Physiology 2e, 18.1 and 18.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood). The mean of the two means, 44 %, is used | measured |
 | the Fåhræus effect: inside a narrow tube the red cells run faster than the plasma (they keep to the middle, leaving a cell-poor layer at the wall), so at any moment a small vessel holds fewer of them than the blood that flows out of it. Tube over discharge haematocrit, D in µm: HT/HD = HD + (1 − HD)(1 + 1.7 e^(−0.415 D) − 0.6 e^(−0.011 D)) (Pries, Secomb, Gaehtgens and Gross 1990, Circ Res 67:826, as given in the Wikipedia article "Fåhræus effect"; the paper itself not opened). Fåhræus saw it in tubes under 0.3 mm (same article). Computed below for this venule | `FAHRAEUS: [1.7, 0.415, 0.6, 0.011]` |  | choice |
 | the red cells are packed into the far half of the venule only (the near half is left as plasma so the white cells can be seen). How hard the placing tries before it stops: drawn | `PACK_TRIES_DRAWN: 100000` |  | choice |
+| anaemia | `HB_MEN: 13, HB_WOMEN: 12, MCV_MICRO: 80, MCV_MACRO: 100, MICROCYTE_FL_DRAWN: 70` | haemoglobin below 13.0 g/dL in adult men and 12.0 in non-pregnant women (2024 WHO cutoffs); by mean cell volume, microcytic below 80 fL, normocytic 80 to 100; iron deficiency is the commonest cause worldwide, its cells "microcytic, hypochromic ... characterized by increased central pallor" (Regalla, Killeen and Khurana, Anemia, StatPearls 2026, NBK499994). The iron-deficient cell drawn holds MICROCYTE_FL_DRAWN fL, its central pallor drawn wider | measured |
+| sickle cell disease | `RBC_DAYS: 120, SICKLE_LENGTH_DRAWN: 11, FIBRES_DRAWN: 7` | hemoglobin S results from "a single nucleotide substitution in HBB that replaces glutamic acid with valine at position 6 of the β-globin chain"; "Under conditions of reduced oxygen tension, deoxygenated HbS polymerizes, causing erythrocyte deformation, increased rigidity, hemolysis, and vaso-occlusion"; fetal haemoglobin "inhibits HbS polymerization"; dehydrated cells sickle more readily; the carrier state gives partial protection against falciparum malaria (Mangla, Agarwal and Penney, Sickle Cell Disease, StatPearls 2026, NBK482164); "Erythrocytes live up to 120 days" (OpenStax Anatomy and Physiology 2e, 18.3). The sickled cell's length and the number of fibres are drawn | measured |
 
 ## Blood groups: ABO and Rh
 
@@ -774,7 +806,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 3000 times life size | `U: 3e-3` |  | choice |
-| the vessel: across | `VESSEL: 44` | a venule is generally 8-100 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels); 44 um is the figure the Blood scene uses, so the two agree | measured |
+| the vessel: an arteriole, its lumen across | `VESSEL: 30` | "With a lumen averaging 30 micrometers or less in diameter, arterioles are critical in slowing down—or resisting—blood flow"; "The tunica media is restricted to one or two smooth muscle cell layers in thickness" (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels). An arteriole, not a venule, because vascular spasm is the response of a muscular vessel and von Willebrand factor is needed where the flow is fast, above about 1,000 per second (Bryckaert et al. 2015, as the vWF part says). The Blood scene's vessel is a 44 um venule | measured |
+| the arteriole's wall | `LINING: 0.5, MUSCLE_LAYERS: 2, MUSCLE_LAYER_DRAWN: 2, ADVENTITIA_DRAWN: 1.5` | endothelial cells "have an overall thickness of 0.2 to 0.5 µm, except at the area of the cell nucleus"; "Smooth muscle in feeding arterioles is arranged in 1 to 2 layers, which appear to wrap around the vascular circumference"; the adventitia holds fibroblasts and longitudinal collagen, with nerve endings about 5 µm out from the smooth muscle (Rahman, Siddik and Christensen, Anatomy, Arterioles, StatPearls, NBK555921). Drawn: the lining 0.5 um, each layer of muscle 2 um thick, the adventitia 1.5 um (no thickness for these was found in the sources opened) | measured |
 | platelet: across | `PLATELET: 2.5` | platelets are 2-4 um in diameter (OpenStax Anatomy and Physiology 2e, section 18.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets) | measured |
 | how many platelets in a microlitre of blood, and how long one lives | `PER_UL: [150000, 450000], LIFE_DAYS: 10` | "about 150,000 to 450,000 per microlitre" (OpenStax 18.4, as above); "their average lifespan in humans is about 10 days" (Paez Espinosa et al. 2012, Thrombosis 2012:173124; https://pmc.ncbi.nlm.nih.gov/articles/PMC3236360/) | measured |
 | red blood cell: across, and thick at the rim, for the cells caught in the clot | `RBC: [7.8, 2.5]` | 7.5 to 8.7 um across, about 2.6 um at the rim (Diez-Silva et al. 2010, MRS Bull; https://pmc.ncbi.nlm.nih.gov/articles/PMC2998922/), as in the Blood scene | measured |
@@ -870,6 +903,23 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the follicle, across, and its germinal centre. Drawn: 500 um (no human tonsil figure opened; splenic follicles measure about 220 um, see spleen.ts). The germinal centre is drawn at 0.6 of the follicle's width: the mantle "may account for up to 65.5% of the mean total follicle size in reactive lymph nodes and tonsils" (Crocker, Jones and Curran 1983, J Clin Pathol 36:1055, abstract; https://pmc.ncbi.nlm.nih.gov/articles/PMC498469/), so the centre is at least 34.5 % of the area, at least 0.59 of the width | `FOLLICLE_DRAWN: 500, GC_SHARE: 0.6` |  | choice |
 | the surface epithelium (non-keratinised stratified squamous), the reticulated epithelium of the crypt, the crypt's lumen and depth, the capsule. All drawn | `SURFACE_DRAWN: 150, RETIC_DRAWN: 60, LUMEN_DRAWN: 90, DEPTH_DRAWN: 1250, CAPSULE_DRAWN: 50` |  | choice |
 | an M cell, and a high endothelial venule, across. Drawn | `MCELL_DRAWN: 14, HEV_DRAWN: 30` |  | choice |
+
+## Peyer's patch and secretory IgA
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 2000 times life size | `U: 2e-3` |  | choice |
+| the lining cells, tall | `CELL_H: 33` | surface epithelium 35 +/- 1.9 um high in normal duodenal biopsies (Das et al. 2019, Intest Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC6667359/), 33 um as in the villus scene | measured |
+| a lining cell drawn wide. A drawing choice: real enterocytes are narrower columns | `CELL_W_DRAWN: 9` |  | choice |
+| a lymphocyte, across | `LYMPHOCYTE: 8` | small lymphocytes 6-9 um (Histology Guide (Sorenson and Brelje), blood smear MH 033hr; https://histologyguide.com/slideview/MH-033hr-blood-smear/07-slide-1.html), as in the blood scene | measured |
+| a plasma cell, long and across | `PLASMA: [14, 10]` | about 14 by 10 um (Junqueira, Basic Histology), as in the plasma cell scene | reference |
+| a dendritic cell's body, across. A drawing choice, as in the hypersensitivity scene | `DENDRITIC_DRAWN: 9` |  | choice |
+| the follicle under the dome: its radius, how far below the lining its top lies, and how deep the section of it is drawn. A drawing choice: a follicle is hundreds of micrometres across (the tonsil scene draws 500 um), so only the top of a section through it is drawn | `FOLLICLE_R_DRAWN: 230, FOLLICLE_TOP_DRAWN: 22, SECTION_DEPTH_DRAWN: 112` |  | choice |
+| the germinal centre's share of the follicle's width. A drawing choice, as in the tonsil scene (0.6) | `GC_SHARE_DRAWN: 0.6` |  | choice |
+| how high the dome rises over its span. A drawing choice | `DOME_DRAWN: 5` |  | choice |
+| a bacterium of the gut, long and across. A drawing choice: rods of 1-3 um are typical (as in the bilirubin scene) | `BACTERIUM_DRAWN: [2.6, 0.9]` |  | choice |
+| an antibody or receptor drawn across. A drawing: an antibody is about 10 nm, so these are about a hundred times too large | `BEAD_DRAWN: 1.0` |  | choice |
+| the lymph vessel leaving the patch, across. A drawing choice | `LYMPH_DRAWN: 14` |  | choice |
 
 ## Spleen: white and red pulp
 
@@ -973,6 +1023,19 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the strip of membrane drawn: from, to (x), and how far it runs back from the plane it is cut along: a choice | `STRIP_DRAWN: [-23, 17.6, 5]` |  | choice |
 | a lipid as drawn (as in the scene "Cell membrane"): radius of its head, of a tail, and of a rod that stands for a missing stretch of chain (nm): a choice | `LIPID_DRAWN: [0.38, 0.1, 0.16]` |  | choice |
 
+## Hypersensitivity: types I to IV
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 3000 times life size | `U: 3e-3` |  | choice |
+| a red blood cell: across, and thick at the rim | `RBC: [7.8, 2.5]` | 7.5 to 8.7 um across (Evans and Fung 1972), as in the blood scene | measured |
+| white cells, across | `NEUTROPHIL: 12, LYMPHOCYTE: 8` | neutrophils 12-15 um, small lymphocytes 6-9 um, monocytes 12-20 um (Histology Guide (Sorenson and Brelje), blood smear MH 033hr; https://histologyguide.com/slideview/MH-033hr-blood-smear/07-slide-1.html), as in the blood scene | measured |
+| a mast cell, a natural killer cell, a macrophage and a dendritic cell's body, across. A drawing choice: no size of these was opened in this pass (the basophil, the mast cell's cousin in the blood, is 10-12 um in the same source) | `MAST_DRAWN: 14, NK_DRAWN: 10, MACROPHAGE_DRAWN: 18, DENDRITIC_DRAWN: 9` |  | choice |
+| the small vessel of type III: its lumen across, and the wall (endothelium and basement membrane). A drawing choice within a venule's 8-100 um (OpenStax A&P 2e 20.1, as in the blood scene) | `VESSEL_DRAWN: 26, WALL_DRAWN: 1.6` |  | choice |
+| an antibody drawn tall, and a bead (allergen, complement, histamine, a cytokine) across. A drawing: an antibody is about 10 nm across, so these are about a hundred times too large; the small molecules far more | `ANTIBODY_DRAWN: 1.8, BEAD_DRAWN: 0.5` |  | choice |
+| a mast cell granule drawn across. A drawing choice | `GRANULE_DRAWN: 0.9` |  | choice |
+| how far apart the four stages are set, centre to centre, side to side and up and down (two rows of two). A drawing choice: in the body the four never meet | `STAGE_DRAWN: 46, ROW_DRAWN: 40` |  | choice |
+
 ## Tooth in its socket
 
 | Size | In the model | Published | Status |
@@ -1073,6 +1136,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | bile canaliculus | `CANALICULUS: 1` | bile canaliculi with a diameter of about 1 um (average approximately 1-2 um); canaliculi about 1.4 um wide (Godoy et al. 2013, Arch Toxicol (PMC3753504); Donoghue et al. 2021, Micromachines (PMC7911320); https://pmc.ncbi.nlm.nih.gov/articles/PMC3753504/) | measured |
 | the borders of the three zones, as shares of the way out from the central vein to the edge of the lobule (zone 3 inside the first, zone 1 outside the second). A drawing choice: the zones are gradients, and no source gives their borders (in mice a sharp midzonal border separates cells with periportal and pericentral markers: Savoca et al. 2024) | `ZONES_DRAWN: [0.36, 0.68]` |  | choice |
 | a stellate (Ito) cell drawn: long, thick, wide | `STELLATE: [9, 4, 7]` | the small flat nuclei at the sinusoids of real mouse liver are about 9 by 7 by 4 um (the real liver scene's own measurement, LINING; endothelial, Kupffer and stellate together) | measured |
+| a stellate cell's processes: how many, how thick and how far each reaches along the sinusoid, um. Drawn: "Each cell has several long cytoplasmic protrusions that extend from the cell body and wrap around the sinusoids" (Wikipedia, Hepatic stellate cell, opened, CC BY-SA); no length or thickness was opened, so these are a drawing (real processes are far thinner) | `PROCESS_DRAWN: [4, 0.6, 16]` |  | choice |
+| its vitamin A droplets: how many, and how wide, um. Drawn: lipid droplets that hold vitamin A as retinyl palmitate (Wikipedia, Hepatic stellate cell, as above); their number and size here are a choice | `DROPLET_DRAWN: [6, 1.4]` |  | choice |
 | the space of Disse, with the sinusoid's lining, from blood to hepatocyte, um (not drawn: a quarter of a millimetre here) | `DISSE: 0.86` | median 0.86 um, 10th to 90th percentile 0.33 to 1.95 (the real liver scene's own measurement of mouse liver, WALL) | measured |
 
 ## Liver cells: a real block
@@ -1519,6 +1584,21 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | Meissner corpuscle; Pacinian corpuscle | `MEISSNER: [100, 50], PACINIAN: [1000, 600]` | Meissner 80-150 um long and 20-40 um in diameter; finger corpuscles 108 +/- 24 by 64 +/- 9 um, toes 87 by 34 um; Pacinian about 1 mm, reaching up to 3-4 mm in adult hands (StatPearls: Meissner corpuscle (NBK518980, search snippet); Transl Res Anat 2023 finger and toe study (snippet); BioNumbers 112606 citing Zimmerman et al. 2014, Science; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112606). Only the BioNumbers page was opened; NCBI Bookshelf, DOAJ and Radiopaedia were blocked, so the Meissner figures and the 1 mm Pacinian length (Radiopaedia) come from search snippets. Pacinian length 1000 is supported; its width of 600 was not found for humans (macaque hand: 88-1240 um wide, PMC1259863 snippet) | measured |
 | a fat cell | `ADIPOCYTE: 100` | adipocyte diameter from 20 um to several hundred um; mean 75-80 um in lean people, about 120 um in severe obesity (Li, Spalding et al. 2022, The regulation of adipocyte growth in white adipose tissue, Front Cell Dev Biol (PMC9723158); https://pmc.ncbi.nlm.nih.gov/articles/PMC9723158) | measured |
 
+## Thick skin (palm) and thin skin
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 300 times life size | `U: 3e-4` |  | choice |
+| thick skin of the hand: stratum corneum, and the living (viable) epidermis under it | `CORNEUM: 210, VIABLE: 107` | by optical coherence tomography in 27 people, the stratum corneum of the hand averaged 210 um at every site tested (thicker on the heel and sole); the viable epidermis was about 107 um at every site of hand and foot (Hall, Gonzalez Salas Duhne, Wallis, Howarth and Saal 2026, J Neurophysiol 136:1640, CC BY 4.0, read in the deposited PDF; https://eprints.whiterose.ac.uk/id/eprint/245953/) | measured |
+| the width of a friction ridge (a fingerprint ridge), from one furrow to the next | `RIDGE: 411` | 411 um on the fingertip, rising to 560 um on the thumb pad (same study) | measured |
+| thin skin, as in the Skin scene: corneum, granulosum, spinosum, basale | `THIN: [20, 10, 55, 15]` | stratum corneum 11-18 um, cellular epidermis 57-82 um, basal layer 15 um (forearm, shoulder, buttock; Sandby-Moller et al. 2003; Burgher et al. 2011, as in skin.ts) | measured |
+| Meissner corpuscle, length and width | `MEISSNER: [100, 50]` | 80-150 by 20-40 um; finger corpuscles 108 +/- 24 by 64 +/- 9 um (as in the Skin scene, skin.ts, which gives the sources and their weakness) | measured |
+| the sweat duct, across | `DUCT: 50` | 50-80 um outside (Sonner et al. 2015, as in skin.ts) | measured |
+| capillary | `CAP: 8` | capillary lumen 5-10 um (OpenStax Anatomy and Physiology 2e, 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
+| the stratum lucidum, the granular and basal layers of thick skin as drawn. No thickness of the lucidum was found in the sources opened; the granular layer is drawn a little thicker than in thin skin, and the basal layer is one cell, as in thin skin | `LUCIDUM_DRAWN: 14, GRANULOSUM_DRAWN: 15, BASALE_DRAWN: 15` |  | choice |
+| how high the surface ridges stand, and how deep the epidermal (rete) ridge under each runs. Drawn | `RELIEF_DRAWN: 30, RETE_DRAWN: 45` |  | choice |
+| a Merkel cell as drawn; the depth of dermis drawn; the hair follicle of thin skin as drawn. Drawn | `MERKEL_DRAWN: 10, DERMIS_DRAWN: 520, FOLLICLE_DRAWN: 120` |  | choice |
+
 ## A rapidly adapting fibre (diagram)
 
 | Size | In the model | Published | Status |
@@ -1571,6 +1651,36 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | share of the stack marked as space: all of it, and the canaliculi alone; share of the marked network that is one connected piece; the void fraction its makers found with their own, stricter threshold | `SPACE: [0.16, 0.12, 0.86, 0.05] as number[]` | 16% and 12%; 86%; 0.05 +/- 0.01 (our measurement of the same stack; the last from Kollmannsberger et al. 2017, New J Phys 19:073019, https://doi.org/10.1088/1367-2630/aa764b) | measured |
 | the large space along the top edge: the width of the strip of it that is in the image; its length in the block and in the image (um) | `CANAL: [2.7, 60, 87]` | 2.7 um (14 pixels); 60 and 87 um; it runs through the whole depth of the slab (our measurement of the same stack) | measured |
 | an osteon of human compact bone, across (um) | `OSTEON: 220` | osteons 170-250 um in diameter (Shah, Thomsen and Palmquist 2018, J Dent Res (PMC6055115); https://pmc.ncbi.nlm.nih.gov/articles/PMC6055115/) | measured |
+
+## Bone remodelling unit
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 500 times life size | `U: 5e-4` |  | choice |
+| how long each phase of the cycle lasts, days: resorption, reversal, formation (a range), quiescence (a range) | `RESORB: 24, REVERSAL: 8.5, FORMATION: [64, 174], QUIESCENCE: [560, 600]` | literature values gathered for a model of trabecular remodelling: resorption 24 days (Hazelwood et al. 2001); reversal 8-9 days (Eriksen et al. 1984; Hazelwood et al. 2001); formation from 64 (Hazelwood et al. 2001) to 174 days (Eriksen et al. 1990); quiescence 560-600 days (Calvo-Gallego, Manchado-Morales, Pivonka and Martinez-Reina 2023, Front Bioeng Biotechnol 11:1060158, read on the publisher's page; https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2023.1060158/full) | measured |
+| how fast a unit tunnels through compact bone, um a day | `SPEED: [20, 40]` | a BMU progresses at between 20 um/day (Parfitt 2002) and 40 um/day (Martin et al. 2015), as quoted by Calvo-Gallego et al. 2023 (as above) | measured |
+| an osteon and its canal, across | `OSTEON: 220, CANAL: 70` | as in the Bone scene (bone.ts): osteons 170-250 um across, canal 60-90 um (Shah et al. 2018; Repp et al. 2017) | measured |
+| a trabecula, thick | `TRABECULA: 150` | as in the Bone scene: 144.5 +/- 17.1 um (iliac crest; Hatano et al. 2020) | measured |
+| osteoclast, across | `OSTEOCLAST: 100` | as in the Bone scene: up to 100 um, many nuclei (UNSW Embryology); Wikipedia gives 150-200 um for human osteoclasts on bone and typically four nuclei in a section (last resort; https://en.wikipedia.org/wiki/Osteoclast) | measured |
+| capillary | `CAP: 8` | capillary lumen 5-10 um (OpenStax Anatomy and Physiology 2e, 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
+| the resorption pit on the trabecula: its depth and radius. Drawn, narrower than the osteoclast so that its sealing zone rings it: no depth was found in the sources opened | `PIT_DRAWN: [35, 44]` |  | choice |
+| formation as played: a value inside the published range. Chosen | `FORMATION_DRAWN: 90` |  | choice |
+| the osteoid seam, thick; an osteoblast. Drawn | `OSTEOID_DRAWN: 10, OSTEOBLAST_DRAWN: 12` |  | choice |
+| the unit in compact bone is drawn this many times shorter along its length than in life (its width is to scale): at 30 um a day it would be several millimetres long | `SQUEEZE_DRAWN: 3` |  | choice |
+
+## Growth plate (epiphyseal plate)
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 500 times life size | `U: 5e-4` |  | choice |
+| a hypertrophic chondrocyte: width, height and depth, drawn so that its volume (4/3 pi abc) is the published one | `HYPER: [22, 25, 20]` | average hypertrophic cell volume 5,900 um3 in a human distal tibial growth plate (one adolescent, during closure) (White, Wilsman, Leiferman and Noonan 2008, J Child Orthop 2:175, abstract read via Europe PMC; https://doi.org/10.1007/s11832-008-0121-1). The shape (a little taller than wide) is drawn | measured |
+| how fast the plate adds length | `GROWTH_CM_YEAR: 1.3` | from age seven to maturity the distal femur contributes approximately 1.3 cm per year to femoral growth, except in the last two years, when it contributes half that (Pritchett 1992, Clin Orthop Relat Res 275:274, 244 children, abstract read via Europe PMC; https://doi.org/10.1097/00003086-199202000-00041) | measured |
+| capillary | `CAP: 8` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
+| heights of the zones as drawn (resting, proliferative, hypertrophic, calcified) and of the new bone below. No human zone heights were found in the sources opened; chosen in the proportions of textbook drawings | `ZONES_DRAWN: [90, 260, 180, 50], SPONGIOSA_DRAWN: 240` |  | choice |
+| a proliferative chondrocyte as drawn: a flat disc (width, height, depth) stacked like coins, and the spacing of the stack. Drawn | `FLAT_DRAWN: [22, 7, 18], STACK_DRAWN: 9.5` |  | choice |
+| a resting chondrocyte as drawn. Drawn (adult articular chondrocytes average 13 um across, Hunziker 2002, as in the Cartilage scene) | `REST_DRAWN: 12` |  | choice |
+| columns across the slab, and their spacing. Drawn | `COLUMNS_DRAWN: 11, PITCH_DRAWN: 36` |  | choice |
+| an osteoblast and an osteoclast as drawn (the Bone scene gives the osteoclast's published size, up to 100 um) | `OSTEOBLAST_DRAWN: 9, OSTEOCLAST_DRAWN: 60` |  | choice |
 
 ## Red bone marrow
 

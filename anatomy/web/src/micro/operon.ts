@@ -43,9 +43,11 @@ const F = {
   ZRS_BP: 1e6,
   /** base pairs of DNA wound on one nucleosome. measured: 147 (Cutter and Hayes 2015, as for NUCLEOSOME) */
   WOUND: 147,
+  /** microRNA: length of the mature strand, nucleotides; share of human genes targeted, per cent. measured: mature miRNAs "containing 21–23 nucleotides"; made by RNA polymerase II as a pri-miRNA, cut in the nucleus by Drosha with DGCR8 (the Microprocessor), exported by Exportin-5, cut by Dicer to a duplex of about 22 nucleotides, one strand loaded into RISC; silencing "either via mRNA degradation or preventing mRNA from being translated"; miRNAs appear to target about 60% of human genes (Wikipedia, MicroRNA, opened, CC BY-SA; https://en.wikipedia.org/wiki/MicroRNA). "Argonaute 2 is an RNase and is the catalytic centre of RISC"; the passenger strand "is degraded by RISC"; cleavage needs "a near-perfect complementary match", "Translational repression only requires a partial sequence match" (Wikipedia, RNA-induced silencing complex, opened) */
+  MIR_NT: [21, 23] as [number, number], MIR_GENES_PCT: 60,
 };
 
-const ROW = { lac: G.ROW_DRAWN, trp: 0, euk: -G.ROW_DRAWN };
+const ROW = { lac: G.ROW_DRAWN, trp: 0, euk: -G.ROW_DRAWN, mir: -2 * G.ROW_DRAWN };
 
 function operon() {
   const { U } = G, rand = rng(17), r = G.DNA / 2, L = G.GENE_DRAWN, PR = G.PROTEIN_DRAWN / 2, SM = G.SMALL_DRAWN / 2;
@@ -84,6 +86,19 @@ function operon() {
   const mediator = merge([ball((enhAt.x + promAt.x) / 2 + 4, (enhAt.y + promAt.y) / 2 + 2, 6, 1.1), ball((enhAt.x + promAt.x) / 2 + 9, (enhAt.y + promAt.y) / 2 - 4, 6, 0.9)]);
   const gtf = merge([ball(promAt.x + 3, promAt.y - PR - r, 0, 1.4), ball(promAt.x - 6, promAt.y - PR * 0.7 - r, 2, 0.6)]);
   const eMrna = tube([V(promAt.x + 14, ye - 10, 3), V(promAt.x + 50, ye - 14, 4), V(promAt.x + 90, ye - 11, 3)], 0.6, 6, 6);
+  // ---- a microRNA, from its gene to its target: the hairpin cut by Drosha in the nucleus, out through a pore, cut by Dicer, one strand in RISC on an mRNA
+  const ym = ROW.mir, xm = -120, NE = -55;
+  const hairpin = (cx: number, cy: number, h: number, tail: number) => merge([tube([V(cx - 1.4 - tail, cy, 2), V(cx - 1.4, cy, 2), V(cx - 1.4, cy + h * 0.5, 2), V(cx - 1.4, cy + h, 2), V(cx, cy + h + 2, 2), V(cx + 1.4, cy + h, 2), V(cx + 1.4, cy + h * 0.5, 2), V(cx + 1.4, cy, 2), V(cx + 1.4 + tail, cy, 2)], 0.5, 6, 4)]);
+  const priMir = merge([seg(xm, xm + 20, ym), hairpin(xm + 30, ym + r, 14, 10)]);
+  const drosha = merge([ball(xm + 30 - PR * 0.9, ym + 6, 2, 0.8), ball(xm + 30 + PR * 0.9, ym + 6, 2, 0.6)]);
+  const envelope = merge([new THREE.BoxGeometry(2, 34, 18).translate(NE, ym + 26, 0), new THREE.BoxGeometry(2, 34, 18).translate(NE, ym - 24, 0)]);
+  const exportin = merge([ball(NE, ym + 2, 0, 0.7), hairpin(NE - 1, ym + 6, 10, 0)]);
+  const dicer = merge([ball(-22, ym + 4, 0, 1.2), hairpin(-22 + PR * 1.3, ym + 2, 10, 0)]);
+  const duplex = merge([tube([V(-2, ym + 10, 2), V(8, ym + 10, 2)], 0.5, 6, 3), tube([V(-2, ym + 11.4, 2), V(8, ym + 11.4, 2)], 0.5, 6, 3)]);
+  const risc = ball(40, ym + PR * 0.9 + 1, 0, 1.0);
+  const guide = tube([V(34, ym + 1.6, 3.5), V(46, ym + 1.6, 3.5)], 0.5, 6, 3);
+  const target = tube([V(18, ym, 0), V(50, ym, 0), V(80, ym - 2, 0), V(110, ym, 0)], 0.6, 6, 6);
+  const tRibo = merge([ball(88, ym - PR - 1, 2, 0.9), ball(88, ym - PR - 1 - PR * 0.9, 2, 0.6)]);
 
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
   const dr = 'drawn: a plain shape';
@@ -172,11 +187,36 @@ function operon() {
     { id: 'micro-op-emrna', name: 'pre-mRNA', kind: 'one gene, one message', cls: 'organ', color: [0.45, 0.85, 1], geometry: fin(eMrna), label: at(V(promAt.x + 80, ye - 13, 5)),
       clue: 'The first copy of the human gene, which must be processed in the nucleus before it can be translated.',
       description: 'The primary transcript of RNA polymerase II, which is capped, spliced and given a poly(A) tail before it leaves the nucleus. Translation cannot start until it reaches the cytoplasm, so the attenuation trick of bacteria is impossible here.' },
+    // microRNA
+    { id: 'micro-op-primir', name: 'pri-miRNA (a hairpin)', kind: 'made by RNA polymerase II · drawn short', cls: 'organ', color: [0.95, 0.55, 0.75], geometry: fin(priMir), label: at(V(xm + 30, ym + 22, 3)),
+      clue: 'A transcript of a gene that codes no protein: it folds back on itself into a stem and loop, the first form of a tiny regulator.',
+      description: 'A microRNA gene is transcribed by RNA polymerase II into a long primary transcript (pri-miRNA) that folds back on itself into a hairpin: a stem of paired bases and a loop (Wikipedia, MicroRNA). It is capped and tailed like an mRNA, but it codes no protein.' },
+    { id: 'micro-op-drosha', name: 'Drosha and DGCR8 (the Microprocessor)', kind: `in the nucleus · ${dr}`, cls: 'organ', color: [0.75, 0.4, 0.6], geometry: fin(drosha), label: at(V(xm + 18, ym - 6, 4)),
+      clue: 'A pair of proteins in the nucleus that crop the folded transcript, freeing the short stem-loop that will be exported.',
+      description: 'Drosha, an RNase III enzyme, with its partner DGCR8: "DGCR8 orients the catalytic RNase III domain of Drosha to liberate hairpins from pri-miRNAs" (Wikipedia). The freed hairpin, the pre-miRNA, has a 2-nucleotide overhang at its 3\u2032 end that the exporter recognises.' },
+    { id: 'micro-op-envelope', name: 'Nuclear envelope (a pore)', kind: 'drawn as two blocks with a gap', cls: 'organ', color: [0.5, 0.5, 0.6], geometry: fin(envelope), label: at(V(NE + 2, ym + 44, 4)),
+      clue: 'The double wall that keeps the genes apart from the protein-making machinery, crossed only at its pores.',
+      description: 'The nuclear envelope, drawn as a wall with one pore. Processing of microRNA is split between nucleus and cytoplasm: Drosha acts inside, Dicer outside.' },
+    { id: 'micro-op-exportin', name: 'Exportin-5 (carries the pre-miRNA out)', kind: `at the pore · ${dr}`, cls: 'organ', color: [0.55, 0.75, 0.9], geometry: fin(exportin), label: at(V(NE - 4, ym - 8, 4)),
+      clue: 'A transport protein that recognises the short stem-loop by its overhanging end and takes it through the pore into the cytoplasm.',
+      description: 'Exportin-5, with Ran-GTP, carries the pre-miRNA through a nuclear pore into the cytoplasm, recognising its two-nucleotide 3\u2032 overhang (Wikipedia, MicroRNA).' },
+    { id: 'micro-op-dicer', name: 'Dicer', kind: `in the cytoplasm · ${dr}`, cls: 'organ', color: [0.9, 0.45, 0.3], geometry: fin(dicer), label: at(V(-26, ym + 16, 4)),
+      clue: 'An enzyme of the cytoplasm that cuts the loop off the short hairpin, leaving a short double strand; the same enzyme makes small interfering RNAs.',
+      description: `Dicer, another RNase III enzyme, cuts the loop away, leaving a duplex of about 22 nucleotides (Wikipedia, MicroRNA). It also cuts long double-stranded RNA into siRNAs, the tool of RNA interference in the laboratory.` },
+    { id: 'micro-op-mirna', name: 'miRNA duplex', kind: `about 22 nucleotides · mature strand ${F.MIR_NT[0]}-${F.MIR_NT[1]}`, cls: 'organ', color: [1, 0.75, 0.85], geometry: fin(duplex), label: at(V(3, ym + 18, 4)),
+      clue: 'A very short double strand of RNA: one strand will guide, the other is thrown away.',
+      description: `The short duplex left by Dicer. One strand, the guide (the mature microRNA, ${F.MIR_NT[0]} to ${F.MIR_NT[1]} nucleotides), is loaded into RISC; "The other strand, known as the passenger strand, is degraded by RISC" (Wikipedia, RNA-induced silencing complex).` },
+    { id: 'micro-op-risc', name: 'RISC: Argonaute with the guide strand', kind: `${dr}`, cls: 'organ', color: [0.85, 0.3, 0.55], geometry: fin(merge([risc, guide])), label: at(V(40, ym + PR * 2 + 4, 3)),
+      clue: 'A protein complex holding a tiny piece of RNA, one chain only, that pairs with a message and silences it, by blocking its translation or by cutting it.',
+      description: `The RNA-induced silencing complex. Its core is an Argonaute protein ("Argonaute 2 is an RNase and is the catalytic centre of RISC", Wikipedia) holding the guide strand, which pairs with a target mRNA, usually in its 3\u2032 untranslated region, by its "seed" near the 5\u2032 end. In animals the pairing is usually partial, and the message is kept from being translated and decays; a near-perfect match lets Argonaute cut it, as with siRNA. One microRNA can damp hundreds of messages: they appear to target about ${F.MIR_GENES_PCT} per cent of human genes (Wikipedia, MicroRNA).` },
+    { id: 'micro-op-target', name: 'Target mRNA (silenced)', kind: 'in the cytoplasm · drawn short', cls: 'organ', color: [0.45, 0.85, 1], geometry: fin(merge([target, tRibo])), label: at(V(95, ym + 8, 3)),
+      clue: 'A finished message in the cytoplasm whose translation is turned down after it is made, by a short RNA paired with it.',
+      description: 'A mature mRNA in the cytoplasm, with a ribosome on it. With RISC bound to its 3\u2032 untranslated region, fewer ribosomes translate it and it is broken down sooner: gene regulation after transcription, which operons, enhancers and chromatin do not touch.' },
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e9 / 1e6)} million times life size. The DNA is drawn at its ${G.DNA} nm width and the nucleosomes at their ${G.NUCLEOSOME[0]} nm, but every length along the DNA is compressed: each gene is drawn about ${G.GENE_DRAWN} nm long where it is about a micrometre, roughly thirty times too short.`,
     `Drawn, not structural: every protein is a ball about ${G.PROTEIN_DRAWN} nm across, near the size of the real one but not its shape; Mediator is in truth larger and many-lobed. The small molecules are beads a few times too large.`,
-    'Three rows, three systems: the lac and trp operons are of the bacterium E. coli; the bottom row is a gene of a human cell. They are drawn side by side to compare, not because they meet.',
+    'Four rows: the lac and trp operons are of the bacterium E. coli; the third row is a gene of a human cell, and the bottom row a human microRNA from its gene to its target, across the nuclear envelope. They are drawn side by side to compare, not because they meet. The RNA hairpins and the 22-nucleotide duplex are drawn, not to scale along their length.',
   ];
   return { parts, facts };
 }
@@ -189,7 +229,7 @@ const SEQ = {
 };
 function regulation(): Motion {
   const { U } = G, PR = G.PROTEIN_DRAWN / 2, L = G.GENE_DRAWN;
-  const P = [0, 0.14, 0.28, 0.43, 0.57, 0.71, 0.85];
+  const P = [0, 0.12, 0.24, 0.37, 0.49, 0.61, 0.74, 0.87];
   const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.7, glow = 0.55): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
   const show = (part: string, from: number, to = 1): Track => ({ kind: 'keys', part, keys: [{ at: 0, show: false }, { at: from, show: true }, ...(to < 1 ? [{ at: to, show: false }] : [])] });
   const xl = -110, z0 = xl + L * 0.8 + 48, yl = ROW.lac;
@@ -217,15 +257,23 @@ function regulation(): Motion {
     show('Activator (transcription factor)', P[6]),
     show('Mediator', P[6] + 0.03),
     show('pre-mRNA', P[6] + 0.08),
-    lit('Enhancer', [1, 0.6, 0.3], P[6], P[6] + 0.02, 0.98, 1, 0.8),
-    lit('TATA box and promoter', [0.5, 1, 0.55], P[6] + 0.03, P[6] + 0.05, 0.98, 1, 0.8),
+    lit('Enhancer', [1, 0.6, 0.3], P[6], P[6] + 0.02, P[7] - 0.01, P[7] + 0.01, 0.8),
+    lit('TATA box and promoter', [0.5, 1, 0.55], P[6] + 0.03, P[6] + 0.05, P[7] - 0.01, P[7] + 0.01, 0.8),
+    // microRNA: Drosha, out through the pore, Dicer, RISC on its target
+    lit('Drosha and DGCR8 (the Microprocessor)', [1, 0.5, 0.75], P[7], P[7] + 0.015, P[7] + 0.04, P[7] + 0.05, 0.8),
+    lit('Exportin-5 (carries the pre-miRNA out)', [0.6, 0.85, 1], P[7] + 0.04, P[7] + 0.05, P[7] + 0.07, P[7] + 0.08, 0.8),
+    lit('Dicer', [1, 0.55, 0.35], P[7] + 0.07, P[7] + 0.08, P[7] + 0.09, P[7] + 0.1, 0.8),
+    show('miRNA duplex', P[7] + 0.08),
+    lit('RISC: Argonaute with the guide strand', [1, 0.4, 0.65], P[7] + 0.09, P[7] + 0.1, 0.99, 1, 0.8),
+    lit('Target mRNA (silenced)', [0.35, 0.45, 0.6], P[7] + 0.1, P[7] + 0.115, 0.99, 1, 0.7, 0.2),
+    { kind: 'flow', name: 'The hairpin, out of the nucleus to Dicer and RISC (a marker)', paths: [[[-90, ROW.mir + 16, 3], [-70, ROW.mir + 8, 2], [-55, ROW.mir + 2, 2], [-35, ROW.mir + 6, 2], [-22, ROW.mir + 8, 3], [3, ROW.mir + 12, 3], [25, ROW.mir + 6, 3], [40, ROW.mir + 3, 3]]], count: 6, radius: 1.0 * U, colors: [[1, 0.6, 0.8]], emit: [P[7] + 0.005, P[7] + 0.08], life: 0.05, brightness: 1.4 },
     { kind: 'flow', name: 'cAMP rising as glucose runs out (a marker)', paths: [[[xl + L * 0.8 + 22 - 20, yl + 30, 4], [xl + L * 0.8 + 22, yl + PR * 2 + 2, 2]]], count: 6, radius: 0.9 * U, colors: [[1, 0.7, 0.3]], emit: [P[2], P[2] + 0.06], life: 0.05, brightness: 1.4 },
   ];
   return {
-    kind: 'schematic', seconds: SEQ.MINUTES_DRAWN * 60, shown: SEQ.SHOWN_DRAWN, loop: false, span: 'Three switches, one after another', uneven: true,
+    kind: 'schematic', seconds: SEQ.MINUTES_DRAWN * 60, shown: SEQ.SHOWN_DRAWN, loop: false, span: 'Four switches, one after another', uneven: true,
     units: { per: U, origin: [0, 1.2, 0] },
-    note: 'A diagram of how genes are switched on and off, drawn on the parts of this scene (OpenStax Biology 2e 16.2-16.4; Yanofsky 2007 for attenuation). The proteins move between drawn places; nothing is computed or timed.',
-    scale: `An operon turns on within minutes of its inducer, and a human gene over minutes to hours; ${SEQ.MINUTES_DRAWN} minutes are taken here (a drawing choice). The three systems are shown one after another; no step is shown at its true speed.`,
+    note: 'A diagram of how genes are switched on and off, drawn on the parts of this scene (OpenStax Biology 2e 16.2-16.4; Yanofsky 2007 for attenuation; Wikipedia, MicroRNA, for the last step). The proteins move between drawn places; nothing is computed or timed.',
+    scale: `An operon turns on within minutes of its inducer, and a human gene over minutes to hours; ${SEQ.MINUTES_DRAWN} minutes are taken here (a drawing choice). The four systems are shown one after another; no step is shown at its true speed.`,
     phases: [
       { at: P[0], name: 'lac: no lactose, the repressor blocks', look: ['Lac repressor', 'lac operator', 'lacI gene (makes the repressor)'],
         text: 'The lac repressor, made all the time from lacI, sits on the operator, and RNA polymerase cannot transcribe lacZ, lacY and lacA. With no lactose there is nothing to digest, so the cell does not waste energy making the enzymes: negative control.' },
@@ -241,14 +289,16 @@ function regulation(): Motion {
         text: 'In a human cell, DNA is wound on nucleosomes, and a tightly packed gene cannot be read. Histone acetyltransferases add acetyl groups to lysines of the histone tails; their positive charge falls, the DNA is held less tightly and the chromatin opens. Deacetylases close it again, and methylation of CpG islands in a promoter silences a gene.' },
       { at: P[6], name: 'Enhancer, activator, Mediator, polymerase', look: ['Enhancer', 'Activator (transcription factor)', 'Mediator', 'TATA box and promoter'],
         text: `An activator binds an enhancer that may be thousands of bases away (about a million for the limb enhancer of Sonic hedgehog); the DNA loops, and Mediator bridges the activator to the general transcription factors and RNA polymerase II assembled on the TATA box, ${F.TATA_UPSTREAM[0]} to ${F.TATA_UPSTREAM[1]} bases upstream of the start. Each human gene has its own promoter; human genes are not grouped in operons.` },
+      { at: P[7], name: 'After transcription: a microRNA silences a message', look: ['pri-miRNA (a hairpin)', 'Drosha and DGCR8 (the Microprocessor)', 'Dicer', 'RISC: Argonaute with the guide strand'],
+        text: `Genes are also turned down after they are read. A microRNA gene is transcribed by RNA polymerase II into a hairpin (pri-miRNA). In the nucleus Drosha with DGCR8 crops out the stem-loop; Exportin-5 takes it through a pore; in the cytoplasm Dicer cuts off the loop, leaving a duplex of about 22 nucleotides. One strand, the guide, is loaded into RISC on an Argonaute protein; the other is destroyed. The guide pairs with the 3\u2032 untranslated region of target mRNAs: partial pairing blocks their translation and speeds their decay, a perfect match lets Argonaute cut them (as with siRNA). MicroRNAs appear to target about ${F.MIR_GENES_PCT} per cent of human genes (Wikipedia, MicroRNA).` },
     ],
     tracks,
   };
 }
 
 export const scene: MicroScene = {
-  key: 'operon', title: 'Gene regulation: operons, enhancers and chromatin', view: [0.05, 0.15, 1], build: operon, motion: regulation(), first: 'lac operator', wide: 30,
-  names: ["lacI gene (makes the repressor)", "CAP site", "lac promoter", "lac operator", "lacZ, lacY, lacA", "Lac repressor", "Allolactose (the inducer)", "CAP with cAMP", "RNA polymerase (bacterial)", "lac mRNA", "trp promoter and operator", "trpL leader and attenuator", "trpE to trpA", "Trp repressor", "Tryptophan (the corepressor)", "Ribosome on the leader", "Leader RNA hairpins", "Nucleosomes (closed chromatin)", "Acetyl groups on histones", "Enhancer", "Activator (transcription factor)", "Mediator", "TATA box and promoter", "General factors and RNA polymerase II", "A eukaryotic gene", "DNA (compressed)", "pre-mRNA"],
+  key: 'operon', title: 'Gene regulation: operons, enhancers, chromatin and microRNA', view: [0.05, 0.15, 1], build: operon, motion: regulation(), first: 'lac operator', wide: 30,
+  names: ["lacI gene (makes the repressor)", "CAP site", "lac promoter", "lac operator", "lacZ, lacY, lacA", "Lac repressor", "Allolactose (the inducer)", "CAP with cAMP", "RNA polymerase (bacterial)", "lac mRNA", "trp promoter and operator", "trpL leader and attenuator", "trpE to trpA", "Trp repressor", "Tryptophan (the corepressor)", "Ribosome on the leader", "Leader RNA hairpins", "Nucleosomes (closed chromatin)", "Acetyl groups on histones", "Enhancer", "Activator (transcription factor)", "Mediator", "TATA box and promoter", "General factors and RNA polymerase II", "A eukaryotic gene", "DNA (compressed)", "pre-mRNA", "pri-miRNA (a hairpin)", "Drosha and DGCR8 (the Microprocessor)", "Nuclear envelope (a pore)", "Exportin-5 (carries the pre-miRNA out)", "Dicer", "miRNA duplex", "RISC: Argonaute with the guide strand", "Target mRNA (silenced)"],
   of: () => false,
-  blurb: 'How genes are switched: the lac operon (repressor, inducer, CAP-cAMP), the trp operon (corepressor and attenuation), and a human gene with its enhancer, activator, Mediator, TATA box and histone acetylation. Drawn, not structural.',
+  blurb: 'How genes are switched: the lac operon (repressor, inducer, CAP-cAMP), the trp operon (corepressor and attenuation), a human gene with its enhancer, activator, Mediator, TATA box and histone acetylation, and a microRNA (Drosha, Dicer, RISC) silencing a message. Drawn, not structural.',
 };

@@ -173,7 +173,7 @@ page does both.
   tissue, cells, organelles and molecules: the microscopic scenes, chained coarse to fine by two tables in
   `web/src/zoom.ts`. `ENTRY` says which scene each structure of the body goes to first, by what it is made of (heart
   muscle → a real block of heart muscle cells; a renal pyramid → a real block of kidney cortex; a skeletal muscle → its
-  fascicles, then one muscle fibre). `DEEPER` says, for each of the 114 scenes, which finer scenes show a part of it: a double tap on the
+  fascicles, then one muscle fibre). `DEEPER` says, for each of the 116 scenes, which finer scenes show a part of it: a double tap on the
   mitochondrion of a heart muscle cell goes to the electron transport chain, on a myofibril to the sarcomere, on the
   nucleus to DNA. Go deeper lists them all, with the views "at about this scale" beside (the drawing beside the real
   data, the next step of development). Every rung has a true scale bar, worked out from the view: on the body and its
@@ -186,7 +186,7 @@ page does both.
   exactly as it was. Two fingers on the screen (a pinch) never count as a tap, and the page does not zoom itself on a
   double tap. `node scripts/check-zoom.mjs` checks both tables: every scene named exists, every part pattern names a
   part of its scene, every scene has a scale and can be reached from the body.
-- **Under the microscope.** Ninety-two scenes, from tissue at the scale of cells down to single molecules
+- **Under the microscope.** A hundred and sixteen scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of three kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
   shapes to published sizes. Forty-five are made from **real data**: atomic structures from the Protein Data Bank,
@@ -245,8 +245,8 @@ disc is not from data. Filaments, channels and anything else under about 0.02 µ
 Most molecular scenes in this app are built from deposited coordinates (the DNA, ribosome, cell membrane, muscle
 filament, immune, axoneme, kinome and pathway scenes; see [LICENSES.md](LICENSES.md)). Three are not, and say so on every
 part, in their notes and in their blurb: **Hormone receptors: the main kinds** (`web/src/micro/receptors.ts`),
-**Replication, transcription and splicing** (`web/src/micro/replication.ts`) and **Gene regulation: operons, enhancers and
-chromatin** (`web/src/micro/operon.ts`, whose DNA is drawn at its width but with its length compressed about thirtyfold). In all three, each protein is a simple shape
+**Replication, transcription and splicing** (`web/src/micro/replication.ts`) and **Gene regulation: operons, enhancers,
+chromatin and microRNA** (`web/src/micro/operon.ts`, whose DNA is drawn at its width but with its length compressed about thirtyfold). In all three, each protein is a simple shape
 about the size of the real machine but not its shape, and each small messenger is a bead several times too large. They
 were drawn because the content is needed and no structural build was possible in this pass, not because the structures
 do not exist. These entries were checked against RCSB on 2026-12-19 and are CC0 like the rest of the archive, and
@@ -300,6 +300,24 @@ rules: every size a named constant with its source (all in [MEASUREMENTS.md](MEA
 Not done in this round: fibrocartilage (the intervertebral disc's annulus and nucleus, the meniscus, the enthesis)
 is still one sentence in the Cartilage scene. NCBI pages showed a bot check and were not used; abstracts were read
 through Europe PMC, and full texts only where the publisher serves them openly.
+
+### Immunity in the gut, and hypersensitivity
+
+Two drawn scenes added in round 6, by the same house rules:
+
+| Scene (file) | What it shows | Motion | From sources | Drawn |
+|---|---|---|---|---|
+| Hypersensitivity: types I to IV (`hypersensitivity.ts`) | four stages side by side: a mast cell with IgE on its Fc receptors, an allergen cross-linking them and degranulation; a red cell with IgG and IgM, membrane attack complexes and a natural killer cell (ADCC); a small vessel with immune complexes and neutrophils; a dendritic cell, a memory TH1 cell, IFN-γ and an activated macrophage | 7 phases, schematic; readout of the onset of each type | OpenStax Microbiology 19.1 and A&P 2e 21.6: the mechanisms, the examples (anaphylaxis, transfusion reaction and haemolytic disease of the newborn, Arthus reaction, serum sickness and post-streptococcal glomerulonephritis, tuberculin test and contact dermatitis) and every time (minutes; 1-24 h; 3-10 h; 24-72 h) | the sizes of the mast cell, NK cell, macrophage and dendritic cell; every molecule (beads about a hundred times too large); the four stages set side by side |
+| Peyer's patch and secretory IgA (`peyer.ts`) | the dome's follicle-associated epithelium with an M (microfold) cell and the lymphocytes in its pocket, dendritic cells, the top of a follicle and its germinal centre, the efferent lymph vessel; beside it a villus lining with IgA plasma cells, dimeric IgA with J chain, the polymeric Ig receptor, transcytotic vesicles and secretory IgA coating bacteria | 6 phases, schematic | Wikipedia (Peyer's patch, GALT, Immunoglobulin A, Polymeric immunoglobulin receptor) and OpenStax A&P 2e 21.5: M cells' folds and thin glycocalyx, about 100 patches, 3-5 g of IgA a day, J chain binding pIgR, cleavage to the secretory component, homing back through the thoracic duct | the follicle (only its top), the dome's height, the width of the lining cells, every molecule |
+
+The M (microfold) cells here are not the Mo cells of the villus scene, which make motilin (renamed in round 5 for this
+reason). The same round drew the stellate cells of the liver lobule with their processes round the sinusoid and their
+vitamin A droplets, named the sodium-iodide symporter (2 Na⁺ per I⁻), its blockers perchlorate and thiocyanate,
+pendrin and the thionamides in the thyroid's motion, added the jaundice of the newborn (UGT1A1 under 1 % of the adult
+level, red cells of about 80 days, β-glucuronidase in a sterile gut, phototherapy at 460-490 nm, kernicterus) as the last
+step of the bilirubin motion, and added a microRNA row (Drosha and DGCR8, Exportin-5, Dicer, RISC with Argonaute, a
+target mRNA) to the gene regulation scene. PubMed Central and the NCBI Bookshelf showed a bot check to plain downloads and
+were not used that way.
 
 ### Scenes on real data
 
@@ -1849,11 +1867,11 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 | System | The body | Opened or cut | Under the microscope |
 |---|---|---|---|
 | Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; real neurons: five traced cells (real); synapse; molecules of the synapse (real); cerebral cortex and glia (real); cerebellar cortex; spinal cord and a reflex; retina; real retinal neurons: seven traced cells (real, macaque and human); organ of Corti; cochlea, whole: real hair cells and ganglion (real, mouse); taste bud; smell (nose lining and olfactory bulb) |
-| Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; adrenal cortex: making steroids, and congenital adrenal hyperplasia (21-, 11β- and 17α-hydroxylase; drawn); thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
+| Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; adrenal cortex: making steroids, and congenital adrenal hyperplasia (21-, 11β- and 17α-hydroxylase; drawn); thyroid follicles (with C cells and the edge of a parathyroid; its motion names the sodium-iodide symporter and its blockers, pendrin, thyroid peroxidase and the thionamides); pancreatic islet |
 | Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, pulmonary neuroendocrine cells, muscle, cartilage); alveoli (with Laplace's law and surfactant); lung, a real block of alveoli (real) |
 | Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; heart muscle cells: a real block (real); blood; white cells: three real cells (real, cell lines); artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow; bone marrow: a real block with its vessels (real); blood groups (ABO and Rh antigens, transfusion, agglutination); haemostasis in a torn arteriole (spasm, platelet plug, the cascade, fibrin); in the blood scene, a sickled cell with its HbS fibres and an iron-deficient cell |
-| Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); tonsil (MALT: crypt, M cells, follicles, no afferent lymph; drawn); spleen; spleen, real vessels of the red and white pulp (real); thymus; molecules of immune recognition (real: antibody, MHC, T cell receptor); red bone marrow; bone marrow: a real block with its vessels (real); blood (the white cells) |
-| Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi (with the enteroendocrine cells: secretin, CCK, GIP, motilin, GLP-1); the absorptive cell, carrier by carrier (SGLT1, GLUT5, GLUT2, PepT1, chylomicrons, iron under hepcidin, B12 and intrinsic factor; drawn); large intestine lining; liver lobule (zones 1 to 3 of the acinus, stellate cells in the space of Disse); liver cells: a real block (real, mouse); bilirubin and bile acids: the enterohepatic circulation and the three jaundices (drawn); pancreatic islet and acini (with the incretins GIP and GLP-1 on the beta cell) |
+| Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); Peyer's patch and secretory IgA (M cells over the dome, the follicle's switch to IgA, plasma cells making dimeric IgA with its J chain, the polymeric Ig receptor and the secretory component; drawn); hypersensitivity, types I to IV (IgE on a mast cell; antibody, complement and ADCC on a red cell; immune complexes in a vessel wall; a memory TH1 cell and a macrophage; drawn); tonsil (MALT: crypt, M cells, follicles, no afferent lymph; drawn); spleen; spleen, real vessels of the red and white pulp (real); thymus; molecules of immune recognition (real: antibody, MHC, T cell receptor); red bone marrow; bone marrow: a real block with its vessels (real); blood (the white cells) |
+| Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi (with the enteroendocrine cells: secretin, CCK, GIP, motilin, GLP-1); the absorptive cell, carrier by carrier (SGLT1, GLUT5, GLUT2, PepT1, chylomicrons, iron under hepcidin, B12 and intrinsic factor; drawn); large intestine lining; liver lobule (zones 1 to 3 of the acinus, stellate cells in the space of Disse with their processes and vitamin A droplets); liver cells: a real block (real, mouse); bilirubin and bile acids: the enterohepatic circulation, the three jaundices and the jaundice of the newborn (drawn); Peyer's patch and secretory IgA (drawn); pancreatic islet and acini (with the incretins GIP and GLP-1 on the beta cell) |
 | Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; nephron cells, segment by segment (SGLT2, NHE3, NKCC2, NCC in the early distal tubule, TRPV5 and the first ENaC in the late distal and connecting tubule, ENaC and aquaporin-2 in the collecting duct, the diuretics; drawn); collecting duct principal cell; glomerulus: a real piece (real, mouse); bladder wall, empty and full |
 | Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); testis: a real block of seminiferous tubules (real); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; germ layers in real embryos (real, mouse); the embryo from four to eight weeks (real: six embryos); the fetus, 20 to 36 weeks: trunk organs, brain and head (real, averaged MRI); placental villi; placental villi, a real block (real) |
 | Muscular | every muscle, with its attachments; movement | by muscle | muscle fascicles and their sheaths (epimysium, perimysium, endomysium; slow and fast fibres; recruitment); skeletal muscle fibre; sarcomere; skeletal, cardiac and smooth muscle compared; thick and thin filaments (real); smooth muscle; cardiac muscle (with the heart) |
