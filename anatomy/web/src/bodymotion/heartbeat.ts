@@ -526,7 +526,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     // first cell's upstroke to the last cell's repolarisation, so a patch holds the QT less the spread of activation (the QRS)
     // and the 60 ms the repolarisation front takes to cross the wall (drawn). At rest this is about 220 ms; the cardiac cell
     // scene's single action potential is longer (about 250 ms) because repolarisation also spreads, which this does not draw
-    const hold = p.qt - VENTRICLES_REACHED - 0.06;
+    const hold = p.qt - p.qrs - 0.06;
     // the muscle a little darker red while the coronary arteries fill (from the aortic valve's closing to the next contraction), where the impulse's colour is not shown
     const blushOf = (s: number) => { s = wrap(s, T); return s >= b.s2 ? smooth(b.s2, b.mo + 0.05, s) : 1 - smooth(b.s1 - 0.02, b.ao + 0.02, s); };
     const blushed = (c: Rgba, s: number): Rgba => (c[3] > 0.01 ? c : [BLUSH_DRAWN[0], BLUSH_DRAWN[1], BLUSH_DRAWN[2], BLUSH_DRAWN[3] * blushOf(s)]);
