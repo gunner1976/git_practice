@@ -686,7 +686,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { at: A.ejaculation, name: `Ejaculation: somatic (pudendal, ${SOMATIC})`, frame: boxOf([pro, bulb, spo], 0.05), from: [0.9, -0.3, 0.4],
           text: `Expulsion is by skeletal muscle: rhythmic contractions of the bulbospongiosus round the bulb (and of the ischiocavernosus), driven through the pudendal nerve (${SOMATIC}, blue), the first about ${EJ_CONTRACTION_S} s apart, drive the semen down the urethra (they pulse red when the muscular system is shown). Emission and ejaculation together are a spinal reflex, with control from the brain.` },
         { at: A.detumescence, name: 'Detumescence', frame: box, from: [0.9, -0.1, 0.5],
-          text: 'Sympathetic noradrenaline contracts the smooth muscle again and PDE5 clears the cGMP: the arteries narrow, the blood spaces shrink, the venules open and blood drains out by the deep dorsal vein. An erection lasting more than 4 hours (priapism) is an emergency: the trapped blood loses its oxygen.' },
+          text: 'Sympathetic noradrenaline contracts the smooth muscle again and PDE5 clears the cGMP: the arteries narrow, the blood spaces shrink, the venules open and blood drains out by the deep dorsal vein. An erection lasting more than 4 hours (priapism) needs urgent care: in the common ischaemic (low-flow) form the trapped blood loses its oxygen and the corpora can scar (the rarer high-flow form, after injury to an artery, is not an emergency).' },
       ];
       states.push({ key: 'erection', name: 'Erection and ejaculation (schematic)', motion: {
         kind: 'schematic', seconds: 600, shown: ERECTION_SHOWN_DRAWN, loop: true, uneven: true, span: 'From arousal to detumescence',

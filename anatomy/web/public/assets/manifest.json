@@ -148172,7 +148172,7 @@
    "source_material": "Mucosa",
    "optional": false,
    "tris_source": 560,
-   "description": "The single erectile cylinder along the underside of the penis, below the two corpora cavernosa, round the spongy (penile) urethra; on the erect penis it can be felt as a ridge. Its back end widens into the bulb of the penis, fixed to the perineal membrane and covered by the bulbospongiosus; its front end expands into the glans. Like the corpora cavernosa it is a sponge of endothelium-lined spaces in a fibrous tunica albuginea, and it fills in erection by the same nitric oxide and cGMP signalling (parasympathetic, S2 to S4), but the corpora cavernosa hold most of the blood. The bulbospongiosus over its bulb empties the urethra after voiding and, contracting rhythmically through the pudendal nerve (S2 to S4), expels semen in ejaculation. Atlas model (Z-Anatomy, from BodyParts3D); this text is ours, replacing the atlas's (Wikipedia, about mammals in general).",
+   "description": "The single erectile cylinder along the underside of the penis, below the two corpora cavernosa, round the spongy (penile) urethra; on the erect penis it can be felt as a ridge. Its back end widens into the bulb of the penis, fixed to the perineal membrane and covered by the bulbospongiosus; its front end expands into the glans. Like the corpora cavernosa it is a sponge of endothelium-lined spaces in a fibrous tunica albuginea, and it fills in erection by the same nitric oxide and cGMP signalling (parasympathetic, S2 to S4), but the corpora cavernosa hold most of the blood. The bulbospongiosus over its bulb empties the urethra after voiding and, contracting rhythmically through the pudendal nerve (S2 to S4), expels semen in ejaculation. Atlas model (Z-Anatomy, from BodyParts3D), its bulb moved 8 mm down and back from the atlas's place to give the membranous urethra its measured length (15 mm); this text is ours, replacing the atlas's (Wikipedia, about mammals in general).",
    "bbox": {
     "min": [
      -0.0113,
@@ -160077,7 +160077,7 @@
    "optional": false,
    "tris_source": 600,
    "tris": 600,
-   "description": "A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum. Its thin front end joins the body of the clitoris where it bends down to the glans; its back end touches the greater vestibular gland. Drawn 52 mm long and 10.3 mm wide, the pooled means of 21 studies (Longhurst et al. 2023). Modelled in-house on the scanned pelvis: its course is approximate.",
+   "description": "A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum. Its thin front end joins the body of the clitoris where it bends down to the glans; its back end touches the greater vestibular gland. Drawn 52 mm long and 10.3 mm wide, the pooled means of a review of 21 studies (Longhurst et al. 2023). Modelled in-house on the scanned pelvis: its course is approximate.",
    "sex": "f",
    "frame": "f",
    "bbox": {
@@ -160263,7 +160263,7 @@
    "optional": false,
    "tris_source": 600,
    "tris": 600,
-   "description": "A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum. Its thin front end joins the body of the clitoris where it bends down to the glans; its back end touches the greater vestibular gland. Drawn 52 mm long and 10.3 mm wide, the pooled means of 21 studies (Longhurst et al. 2023). Modelled in-house on the scanned pelvis: its course is approximate.",
+   "description": "A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum. Its thin front end joins the body of the clitoris where it bends down to the glans; its back end touches the greater vestibular gland. Drawn 52 mm long and 10.3 mm wide, the pooled means of a review of 21 studies (Longhurst et al. 2023). Modelled in-house on the scanned pelvis: its course is approximate.",
    "sex": "f",
    "frame": "f",
    "bbox": {
