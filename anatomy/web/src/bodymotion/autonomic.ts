@@ -18,7 +18,7 @@
  *                                     state "Dark: the pupil widens" (vision.ts).
  *
  * What is the atlas's and what is drawn, said in every state:
- *  - the atlas's: the hypothalamus, brainstem nuclei (Edinger–Westphal, facial motor, dorsal vagal, ambiguus), the
+ *  - the atlas's: the hypothalamus, brainstem nuclei (Edinger–Westphal, dorsal vagal, ambiguus; the facial motor nucleus only as the landmark for the drawn superior salivatory nucleus), the
  *    intermediolateral nucleus (one mesh the whole length of the cord: it is lit only over the segments named), the
  *    sympathetic trunks and their ganglia, nerves III, V1, VII, IX and X, the pelvic splanchnic nerves and inferior
  *    hypogastric plexus (modelled on the female pelvis only), the internal carotid artery and every organ lit;
@@ -45,7 +45,7 @@ const PARA_SACRAL = 'S2–S4';
 /** The splanchnic nerves: greater "T5–T9", to the coeliac ganglia; lesser "T9–T12" (often given as T10–T11), to the superior mesenteric or aorticorenal ganglion; least "T12", to the renal plexus; the greater splanchnic also reaches the adrenal medulla (Wikipedia, Greater splanchnic nerve, CC BY-SA 4.0; https://en.wikipedia.org/wiki/Greater_splanchnic_nerve) */
 const GREATER_SPL = 'T5–T9', LESSER_SPL = 'T10–T11', LEAST_SPL = 'T12';
 /** What the adrenal medulla releases: "Adrenaline composes about 85% of the released catecholamines, and noradrenaline the other 15%"; its chromaffin cells are "modified postganglionic sympathetic neurons" without axons or dendrites (Wikipedia, Adrenal medulla, CC BY-SA 4.0; https://en.wikipedia.org/wiki/Adrenal_medulla) */
-const ADRENALINE_PCT = 85;
+const ADRENALINE_PCT = 80;   // the textbook round figure (Guyton and Hall 14e, ch. 61: about 80 per cent of the medulla\'s secretion is epinephrine), as the adrenal micro scene gives it; Wikipedia\'s 85 % lies within the measured spread
 /** The oculosympathetic pathway: first-order neurons from "the posterolateral side of the hypothalamus" through the brainstem to the cord at C8, T1 and T2; second-order up the cervical chain, ending "in the superior cervical ganglion"; third-order "travels with the internal carotid artery" to the long ciliary nerves, the dilator pupillae and the superior tarsal (Müller's) muscle; in Horner syndrome ptosis, miosis and anhidrosis, with a normal light reflex; cocaine drops fail to dilate the affected pupil, apraclonidine reverses the anisocoria, hydroxyamphetamine fails to dilate it when the third neuron is the one damaged (Wikipedia, Horner's syndrome, CC BY-SA 4.0; https://en.wikipedia.org/wiki/Horner%27s_syndrome) */
 const CILIOSPINAL = 'C8–T2';
 /** Fibre speeds. Preganglionic autonomic axons are group B: "a medium conduction velocity of 3 to 14 m/s" (Wikipedia, Group B nerve fiber, after Erlanger and Gasser; https://en.wikipedia.org/wiki/Group_B_nerve_fiber). Postganglionic axons are unmyelinated C fibres, 0.5–2 m/s (Henley, Foundations of Neuroscience, Table 21.1, as nerves.ts cites it) */

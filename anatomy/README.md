@@ -1513,7 +1513,7 @@ line gives the real fibre speeds: preganglionic group B 3–14 m/s, postganglion
   the internal carotid artery to the eye; the cardiac nerves to the SA node and ventricle (β₁), the bronchi (β₂); the
   greater (T5–T9) and lesser (T10–T11) splanchnic nerves through the chain to the coeliac and superior mesenteric
   ganglia (drawn beside their arteries' roots): the stomach slowed, the liver making glucose; straight to the adrenal
-  medulla, a modified ganglion, whose adrenaline (about 85 % of what it releases) reaches the organs by the blood; grey
+  medulla, a modified ganglion, whose adrenaline (about 80 % of what it releases) reaches the organs by the blood; grey
   rami to a sweat gland (sympathetic but cholinergic, muscarinic) and the bladder (detrusor relaxed β₃, internal
   sphincter closed α₁). A readout lists the transmitter and receptor at each synapse.
 - **02 Rest and digest: parasympathetic.** III (Edinger–Westphal → ciliary ganglion → sphincter and ciliary muscle), VII
@@ -1526,7 +1526,7 @@ line gives the real fibre speeds: preganglionic group B 3–14 m/s, postganglion
   salivatory nuclei, a sweat gland of the back (a mark), and the heights of the cord segments (`SEGMENT_AT_DRAWN`: the
   textbook offsets between segments and vertebrae, e.g. L1–L2 opposite T11–T12). Only the right side's pathways are drawn.
 - **Sources.** OpenStax A&P 2e 15.1 (transmitters, receptors, chain, prevertebral ganglia, adrenal medulla, terminal
-  ganglia); Wikipedia: Sympathetic nervous system (T1–L2, sweat glands), Greater splanchnic nerve, Adrenal medulla (85 %),
+  ganglia); Wikipedia: Sympathetic nervous system (T1–L2, sweat glands), Greater splanchnic nerve, Adrenal medulla (85 %; 80 % used, the textbook figure of Guyton and Hall and of the adrenal scene),
   Horner's syndrome, Group B nerve fiber; Henley Table 21.1 (C fibres); Moore (S2–S4, segment offsets).
 - **Shader slots.** At most 14 (13, 14 and 6). Leaving the organ puts every mesh back (checked: position, turn, scale,
   colour and visibility of all 3,333 meshes the same before and after).
