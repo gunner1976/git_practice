@@ -53,7 +53,7 @@ CHD_LENGTH_DRAWN = 0.030        # the common hepatic duct, from the porta to the
 PYLORUS_WALL_DRAWN = 0.004      # the thickened circular muscle of the pylorus, 4 mm deep (adult pyloric muscle is a few mm; in
                                 # infants over 3 to 4 mm is pyloric stenosis, Hernanz-Schulman 2003, Radiology 227:319)
 PYLORUS_WIDTH_DRAWN = 0.008     # and 8 mm along the gut
-IAS_THICK = 0.0025              # internal anal sphincter about 2 to 3 mm thick on endoanal ultrasound (Sultan et al. 1994, Br J Surg 81:463)
+IAS_THICK = 0.0025              # internal anal sphincter: mean maximum thickness 1.8 (women) to 1.9 mm (men) on endoanal ultrasound (Sultan et al. 1994, Clin Radiol 49:368); drawn 2.5 mm (it thickens with age)
 IAS_LENGTH = 0.030              # and about 3 cm long: the upper three quarters of the anal canal
 OUTSIDE_DRAWN = 0.0004          # how far a sphincter's inner face is kept outside the wall it wraps
 AMPULLA_R_DRAWN = 0.0025        # the common channel of the bile and pancreatic ducts, 5 mm across, dilated
@@ -215,7 +215,7 @@ def main(work, report=print):
     report(f'small intestine split: ileum {il_area(lab_f == 1) / il_area(lab_f >= 0) * 100:.0f} % of the atlas mesh\'s surface (published: about three fifths of the length)')
     renamed['jejunum'] = submesh(jv, jf, lab_f == 0)
     built['ileum'] = ('Ileum', ['Small intestine.g', 'Digestive canal.g', 'Digestive system.g'], 'mucosa', submesh(jv, jf, lab_f == 1),
-                      'The last and longest part of the small intestine, about three fifths of the 6 m or so after the duodenum, mostly low in the abdomen and in the pelvis. Compared with the jejunum its wall is thinner, its folds fewer, and it has Peyer\'s patches (lymphoid tissue). It absorbs what the jejunum leaves, and it alone takes up vitamin B12 (bound to intrinsic factor) and the bile salts, which return to the liver.' + ATLAS + ' The atlas runs the jejunum and ileum together as one mesh; they are parted here where BodyParts3D\'s pieces of each lie, so the boundary is approximate (in life there is no sharp one).', {})
+                      'The last and longest part of the small intestine, about three fifths of the small intestine after the duodenum (about 3 m in life; 6 m or more measured after death), mostly low in the abdomen and in the pelvis. Compared with the jejunum its wall is thinner, its folds fewer, and it has Peyer\'s patches (lymphoid tissue). It absorbs what the jejunum leaves, and it alone takes up vitamin B12 (bound to intrinsic factor) and the bile salts, which return to the liver.' + ATLAS + ' The atlas runs the jejunum and ileum together as one mesh; they are parted here where BodyParts3D\'s pieces of each lie, so the boundary is approximate (in life there is no sharp one).', {})
     gap_ti = cKDTree(jv[np.unique(jf[lab_f == 1])]).query(far)[0]
     report(f'terminal ileum: {run_length(centreline(ti_v, ti_f, far, end_c, 0.01)) * 1000:.0f} mm long; its free end {gap_ti * 1000:.1f} mm from the atlas\'s ileum')
     built['terminal-ileum'] = ('Terminal ileum', ['Ileum', 'Small intestine.g', 'Digestive canal.g', 'Digestive system.g'], 'mucosa', (ti_v, ti_f),
@@ -259,7 +259,7 @@ def main(work, report=print):
         path, radii = np.array(path), np.array(radii)
         built[zid] = ('Internal anal sphincter', ['Anal canal', 'Large intestine.g', 'Digestive canal.g', 'Digestive system.g'], 'muscle',
                       sleeve(path, radii + OUTSIDE_DRAWN, radii + OUTSIDE_DRAWN + IAS_THICK),
-                      'The thickened end of the circular smooth muscle of the gut, round the upper three quarters of the anal canal, inside the external sphincter. It is involuntary and keeps the canal closed at rest (most of the resting pressure). When faeces stretch the rectum it relaxes by reflex (the rectoanal inhibitory reflex), and the voluntary external sphincter then decides.' + MODELLED + f' About {IAS_THICK * 1000:.1f} mm thick and {IAS_LENGTH * 100:.0f} cm long (Sultan et al. 1994).',
+                      'The thickened end of the circular smooth muscle of the gut, round the upper three quarters of the anal canal, inside the external sphincter. It is involuntary and keeps the canal closed at rest (most of the resting pressure). When faeces stretch the rectum it relaxes by reflex (the rectoanal inhibitory reflex), and the voluntary external sphincter then decides.' + MODELLED + f' Drawn {IAS_THICK * 1000:.1f} mm thick and {IAS_LENGTH * 100:.0f} cm long (on endoanal ultrasound it is about 2 mm thick in healthy adults, Sultan et al. 1994, and thickens with age).',
                       {'sex': sex, **({'frame': 'f'} if sex == 'f' else {})})
         report(f'{zid}: round the {canal}, {2 * radii.mean() * 1000:.0f} mm across on average')
 
@@ -345,7 +345,7 @@ def main(work, report=print):
         moved[zid] = {'file': 'gut.glb', 'tris': int(len(f)), 'bbox': bbox(v)}
     moved['sigmoid-colon']['description'] = sig_text
     moved['ascending-colon']['description'] = (old['ascending-colon']['description'] or '').split(' Atlas model')[0] + ATLAS + ' The caecum, below the ileocaecal valve, is cut off as its own part.'
-    moved['jejunum']['description'] = 'The middle part of the small intestine, about two fifths of the 6 m or so after the duodenum, mostly high on the left. Its wall is thick, with tall circular folds and long villi: most nutrients are absorbed here. It runs on into the ileum without a sharp boundary.' + ATLAS + ' The atlas\'s one mesh for the whole small intestine after the duodenum is parted here into jejunum and ileum where BodyParts3D\'s pieces of each lie.'
+    moved['jejunum']['description'] = 'The middle part of the small intestine, about two fifths of the small intestine after the duodenum (about 3 m in life; 6 m or more measured after death), mostly high on the left. Its wall is thick, with tall circular folds and long villi: most nutrients are absorbed here. It runs on into the ileum without a sharp boundary.' + ATLAS + ' The atlas\'s one mesh for the whole small intestine after the duodenum is parted here into jejunum and ileum where BodyParts3D\'s pieces of each lie.'
     moved['bile-duct']['description'] = 'The (common) bile duct: from where the cystic duct joins the common hepatic duct, behind the first part of the duodenum and through the head of the pancreas, to the descending duodenum, where it meets the pancreatic duct in the hepatopancreatic ampulla. About 7 cm long and up to 6 mm across. When CCK makes the gallbladder contract and the sphincter of Oddi relax, bile flows down it into the duodenum. A stone in it causes jaundice.' + ATLAS + ' Cut from the atlas\'s duct where the cystic duct is drawn to join.'
     moved['sigmoid-colon']['name'] = 'Sigmoid colon'
     w.save(os.path.join(work, 'gut.glb'))

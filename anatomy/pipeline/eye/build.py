@@ -48,9 +48,9 @@ PARTS = [
 ]
 
 
-# Insertion of the recti, from the limbus to the front edge of the tendon, mm (Apt L 1980, "An anatomical reevaluation of
-# rectus muscle insertions", Trans Am Ophthalmol Soc 78:365, 100 eyes; the figures of Gray's Anatomy 42e): medial 5.5,
-# inferior 6.5, lateral 6.9, superior 7.7. The obliques insert behind the equator and are only laid on the globe.
+# Insertion of the recti, from the limbus to the front edge of the tendon, mm: the classic spiral of Tillaux figures (as in
+# Gray's Anatomy and AAO EyeWiki): medial 5.5, inferior 6.5, lateral 6.9, superior 7.7. (Apt L 1980, Trans Am Ophthalmol Soc
+# 78:365, 100 autopsy eyes, found 5.3, 6.8, 6.9 and 7.9.) The obliques insert behind the equator and are only laid on the globe.
 TILLAUX_MM = {'medial-rectus-muscle': 5.5, 'inferior-rectus-muscle': 6.5, 'lateral-rectus-muscle': 6.9, 'superior-rectus-muscle': 7.7}
 EOM = ['lateral-rectus-muscle', 'medial-rectus-muscle', 'superior-rectus-muscle', 'inferior-rectus-muscle', 'superior-oblique-muscle', 'inferior-oblique-muscle']
 # a muscle's point this close over the old globe is laid on the new one in full, and from here out not at all, metres. Drawn
@@ -193,7 +193,7 @@ def main(work):
             w.node(z, [(w.material('tissue_' + old[z]['tissue']), mv, vertex_normals(mv, mf), None, mf)])
             lo, hi = src(mv.min(0)), src(mv.max(0))
             desc = old[z]['description'].split(EOM_NOTE)[0].rstrip()
-            ins = f' {TILLAUX_MM[z[:-2]]} mm behind the edge of the cornea, as measured in people (Apt 1980)' if z[:-2] in TILLAUX_MM else ''
+            ins = f' {TILLAUX_MM[z[:-2]]} mm behind the edge of the cornea (the classic spiral of Tillaux figures; Apt 1980, measuring 100 eyes, found 5.3, 6.8, 6.9 and 7.9 mm for the medial, inferior, lateral and superior recti)' if z[:-2] in TILLAUX_MM else ''
             changed[z] = {'file': 'eye.glb', 'description': desc + EOM_NOTE + (f', its tendon inserting{ins}' if ins else '') + '.',
                           'bbox': {'min': [round(min(lo[k], hi[k]), 4) for k in range(3)], 'max': [round(max(lo[k], hi[k]), 4) for k in range(3)]}}
             if side == 'l': pics.append((mv, mf, (0.85, 0.3, 0.3)))

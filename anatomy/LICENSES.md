@@ -102,7 +102,7 @@ repository history.
 Required attribution, shown in the app's About panel and in this file:
 
 > "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan"
-> "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International" (the parts taken directly from its 2025 release)
+> "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International" (the parts taken directly from its Release 4.0 data, under the licence as updated on 2025/02/27)
 > "Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0"
 > "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0"
 > "Brain for Blender - by Anderson Winkler, brainder.org - CC-BY-SA 3.0"

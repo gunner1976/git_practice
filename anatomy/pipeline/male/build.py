@@ -45,7 +45,7 @@ SKIN_HOLD_DRAWN = 0.012          # ... and it moves in full only this far from w
 TUNICA_GAP_DRAWN = 0.0012        # the tunica vaginalis (its parietal layer) drawn this far round the testis
 DARTOS_IN_DRAWN = 0.0006         # the dartos layer drawn this far inside the skin's inner face
 SCROTUM_REACH_DRAWN = 0.016      # ... over the skin's inner face this close to the testes and epididymides
-PLEXUS_VEINS = 8                 # the pampiniform plexus: 8 to 10 veins round the testicular artery (Gray's)
+PLEXUS_VEINS = 8                 # the pampiniform plexus: 8 to 12 veins round the testicular artery (Moore; Kenhub)
 PLEXUS_R = 0.0008                # each under 2 mm across: wider than 2 to 3 mm, on ultrasound, is a varicocele
 PLEXUS_SPREAD_DRAWN = 0.0035     # how far from the middle of the cord the veins wind
 CREMASTER_LOOPS_DRAWN = 6        # loops of the cremaster round the cord between the superficial ring and the testis
@@ -247,7 +247,7 @@ def main(work, report=print):
             path = np.vstack([start, p[1:], vend])
             veins.append(tube(spline(path[::2], per=4), PLEXUS_R, 6))
         new[f'pampiniform-plexus-{s}'] = ('Pampiniform plexus', ['Left testicular vein' if s == 'l' else 'Right testicular vein', 'Systemic veins.g', 'Venous system.g'], 'vein', join(veins),
-                                          f'A net of {PLEXUS_VEINS} to 10 veins from the testis that wind round the testicular artery in the spermatic cord and join, near the inguinal ring, into the testicular vein. The cooler venous blood takes heat from the arterial blood running down beside it (countercurrent exchange), so the testis is about 2 to 3 °C below core temperature. Dilated, twisted veins here are a varicocele, far commoner on the left, whose testicular vein enters the left renal vein at a right angle.' + MODELLED + f' Each vein about {2 * PLEXUS_R * 1000:.1f} mm across.', {'side': s, 'system': 'cardiovascular'})
+                                          f'A net of {PLEXUS_VEINS} to 12 veins from the testis that wind round the testicular artery in the spermatic cord; in the inguinal canal they merge into three or four veins, which form the testicular vein above the deep inguinal ring. The cooler venous blood takes heat from the arterial blood running down beside it (countercurrent exchange), so the testis is about 2 to 3 °C below core temperature. Dilated, twisted veins here are a varicocele, far commoner on the left, whose testicular vein enters the left renal vein at a right angle.' + MODELLED + f' Each vein about {2 * PLEXUS_R * 1000:.1f} mm across.', {'side': s, 'system': 'cardiovascular'})
         # the cremaster: loops round the cord
         hel = []
         for i in range(n):
@@ -329,7 +329,7 @@ def main(work, report=print):
     for s in 'lr':
         changed[f'testis-{s}']['description'] = ('The male gonad, in the scrotum: its seminiferous tubules make sperm (about 64 days from spermatogonium to sperm), and the Leydig cells between them make testosterone under LH; Sertoli cells, under FSH, nurse the germ cells and make inhibin. An adult testis is about 4 to 5 cm long and holds 15 to 25 mL. It lies outside the body because sperm form best 2 to 3 °C below core temperature; the left usually hangs lower than the right.'
                                                  + ATLAS + f' The atlas\'s testis holds about 7 mL; it is enlarged here about its upper pole to the mean adult volume ({TESTIS_ML} mL, Condorelli et al. 2013, the figure the microscope scene of the tubules uses) and {TESTIS_LENGTH * 1000:.0f} mm long' + (f', and hung {LEFT_LOWER_DRAWN * 1000:.0f} mm lower than the right.' if s == 'l' else '.'))
-        changed[f'epididymis-{s}']['description'] = ('A single coiled duct, about 6 m long, packed into a comma-shaped body on the back of the testis: head, body and tail. Sperm take about 12 days to pass through it, gain the ability to swim, and are stored in its tail until ejaculation, when they go on up the ductus deferens.' + ATLAS + ' Enlarged and moved with its testis.')
+        changed[f'epididymis-{s}']['description'] = ('A single coiled duct, about 6 m long, packed into a comma-shaped body on the back of the testis: head, body and tail. Sperm take from a few days to about 2 weeks to pass through it (estimates vary), gain the ability to swim, and are stored in its tail until ejaculation, when they go on up the ductus deferens.' + ATLAS + ' Enlarged and moved with its testis.')
     for z in ('left-testicular-vein', 'right-testicular-vein'):
         changed[z]['description'] = (old[z]['description'] or '').split(' Atlas model')[0] + ATLAS + ' Below the superficial inguinal ring it is drawn as the pampiniform plexus.'
     w.save(os.path.join(work, 'male.glb'))

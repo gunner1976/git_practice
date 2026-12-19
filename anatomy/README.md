@@ -2089,7 +2089,7 @@ ciliary body, ciliary muscle, ciliary processes, zonular fibres and aqueous humo
   within 3 mm of the old globe now keeps its height over the old sclera as height over the scanned one (fading out by
   8 mm, so the bellies in the orbit are unchanged); each rectus is then turned about the globe's centre so that its
   insertion lies at the published distance behind the limbus (medial 5.5, inferior 6.5, lateral 6.9, superior 7.7 mm:
-  Apt 1980, the spiral of Tillaux), and the front 6 mm of every muscle is let down onto the sclera. Its face on the
+  the classic spiral of Tillaux; Apt 1980 measured 5.3, 6.8, 6.9 and 7.9 mm), and the front 6 mm of every muscle is let down onto the sclera. Its face on the
   globe now lies 0.15 to 0.2 mm off it over those 6 mm. Because the insertions are on the globe, they turn with it in
   the eye-movement motion (`vision.ts`), which turns everything in front of a plane behind the globe. The muscles moved
   to `eye.glb`.
@@ -2102,8 +2102,7 @@ ciliary body, ciliary muscle, ciliary processes, zonular fibres and aqueous humo
 
 ## Gut and male pelvis: parts added
 
-The atlas (Z-Anatomy) was made from BodyParts3D (Database Center for Life Science, Japan; CC BY 4.0 since its 2025
-release), and its meshes are BodyParts3D's, smoothed and a little moved. Where the atlas ran two organs into one
+The atlas (Z-Anatomy) was made from BodyParts3D (Database Center for Life Science, Japan; CC BY 4.0 since its licence update of 2025/02/27; the data are Release 4.0, of 2013), and its meshes are BodyParts3D's, smoothed and a little moved. Where the atlas ran two organs into one
 mesh, or named a mesh differently, BodyParts3D's own pieces say where one ends (`pipeline/gut/build.py`):
 
 - **Caecum**: cut from the atlas's ascending colon (which includes it, as BodyParts3D's does) at the upper lip of the
@@ -2123,15 +2122,15 @@ mesh, or named a mesh differently, BodyParts3D's own pieces say where one ends (
 - **Modelled** to published sizes (each card says so): the cystic duct (27 mm, 3 mm across; BodyParts3D's does not
   meet this gallbladder), the ileocaecal valve (two lips round the opening), the pyloric sphincter (4 mm thick, 8 mm
   long, round the narrow canal where the atlas's stomach meets its duodenum), the internal anal sphincters of both
-  bodies (2.5 mm thick, 3 cm long; Sultan et al. 1994), the hepatopancreatic ampulla (the two ducts run on 17 and
+  bodies (drawn 2.5 mm thick and 3 cm long; about 2 mm on endoanal ultrasound, Sultan et al. 1994, Clin Radiol 49:368), the hepatopancreatic ampulla (the two ducts run on 17 and
   4 mm into the duodenal wall and meet 3 mm inside the papilla) and the sphincter of Oddi (10 mm long).
 
 The male pelvis (`pipeline/male/build.py`):
 
 - **Testes**: the atlas's held 7.4 mL each, 30 mm long (a boy's). Each is enlarged about its upper pole (it hangs from
-  the cord, so it grows downwards) to 18.6 mL, the mean adult volume of Condorelli et al. 2013 that the microscope
+  the cord, so it grows downwards) to 18.6 mL, the mean adult volume quoted by Condorelli et al. 2013 (18.6 ± 4.8 mL) that the microscope
   scene of the tubules also uses, and 45 mm long (Gray's: 4 to 5 cm; 15 to 25 mL): now 45 x 29 x 27 mm. The left hangs
-  10 mm lower (`LEFT_LOWER_DRAWN`; its vein drains to the renal vein). The epididymis goes with its testis; the lower
+  10 mm lower (`LEFT_LOWER_DRAWN`; usually so in life, for no settled reason). The epididymis goes with its testis; the lower
   ends of the ductus deferens and testicular vessels, and the scrotal skin round each testis (the atlas's, in the
   skin's file, moved by `web/scripts/set-positions.mjs`), follow, fading out over 4 cm up the cord and 1.2 to 3 cm
   from the testis. The testes are 14 mm apart and 19 to 22 mm from the penis; each is 0.7 mm inside the inner face of
