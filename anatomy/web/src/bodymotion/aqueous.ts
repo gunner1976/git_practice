@@ -43,6 +43,8 @@ const MERIDIANS_DRAWN = [-Math.PI / 2, -Math.PI / 4, 0, Math.PI / 4, Math.PI / 2
 const BOMBE_DRAWN = 0.0008;
 /** Each step held on screen, seconds; how often a dot leaves (share of the cycle), and fewer in a step that drains less. Drawn */
 const STEP_SHOWN_DRAWN = 6, EVERY_DRAWN = 0.012, SLOW_DRAWN = 3;
+/** Open-angle glaucoma: aqueous flow is normal and only the outflow resistance is raised, so the pressure rises until the gradient pushes the same flow out: F = C(IOP − Pev) + U (Goldmann's equation). measured: aqueous flow in untreated primary open-angle glaucoma was "not different from normal" (Levene, Bloom and Kimura 1976, Arch Ophthalmol 94:444, abstract read through Europe PMC; PMID 1267926). Drawn: the share of the step by which the pressure has reached its new level and the meshwork drains at the full rate again (the pressure trace's plateau, smooth(u / 0.6)) */
+const OPEN_PLATEAU_DRAWN = 0.6;
 
 type Rgba = [number, number, number, number];
 const N = 160;
@@ -76,12 +78,16 @@ export function aqueousState(E: Eye, hideParts: string[], cutHalf: string[]): Bo
   const ok = (l: (StreamLane | null)[]) => l.filter((x): x is StreamLane => !!x);
   // when each leg runs: 0 made; 1 through the pupil; 2 out by both routes; 3 open angle (less out); 4 angle closure (trapped behind the iris); 5 drugs (all again)
   const M = MERIDIANS_DRAWN;
-  const backRuns = [...runs([0, 1, 2, 5], 0, 0.5), ...runs([3], 0, 0.5, EVERY_DRAWN * SLOW_DRAWN), ...runs([4], 0, 0.9)];
-  const frontRuns = [...runs([1, 2, 5], 0.25, 0.8), ...runs([3], 0.25, 0.8, EVERY_DRAWN * SLOW_DRAWN)];
-  const outRuns = [...runs([2, 5], 0.55, 1), ...runs([3], 0.55, 1, EVERY_DRAWN * SLOW_DRAWN)];
+  // open angle (step 3): the fluid is made and crosses the pupil at the normal rate (measured flow in untreated open-angle
+  // glaucoma is not different from normal: Levene et al. 1976, above); only the meshwork drains it slowly at first, while
+  // the pressure climbs, and once the pressure has risen (the trace's plateau) it pushes the same flow out again
+  const backRuns = [...runs([0, 1, 2, 3, 5], 0, 0.5), ...runs([4], 0, 0.9)];
+  const frontRuns = runs([1, 2, 3, 5], 0.25, 0.8);
+  const outRuns = [...runs([2, 5], 0.55, 1), ...runs([3], 0.35, OPEN_PLATEAU_DRAWN, EVERY_DRAWN * SLOW_DRAWN), ...runs([3], OPEN_PLATEAU_DRAWN, 1)];
+  const uveoRuns = runs([2, 3, 5], 0.55, 1);
   // the trabecular meshwork and the canal of Schlemm: a ring of marks round the iris's root, on the uncut (medial) half
   const ring: Vec3[] = []; for (let k = 0; k <= 24; k++) ring.push(P(uAngle + 0.0003, E.R1 + CANAL_OUT_DRAWN, -Math.PI / 2 + (Math.PI * k) / 24));
-  const ringLanes: StreamLane[] = ring.map((p) => ({ points: [p, add(p, [0, 1e-5, 0])], times: [0, 1], pulses: [[ph(2), 1 - rest]], train: 1, trail: 0 }));
+  const ringLanes = (pulses: [number, number][]): StreamLane[] => ring.map((p) => ({ points: [p, add(p, [0, 1e-5, 0])], times: [0, 1], pulses, train: 1, trail: 0 }));
   // angle closure: the pupil widens to the dark pupil's size and the peripheral iris bows forwards (a field on the iris only)
   const span = Math.max(1e-6, E.R1 - E.r0), widen = Math.max(0, PUPIL_DARK_MM / 2000 - E.r0);
   const fieldF = (p: Vec3): Vec3 => {
@@ -109,8 +115,9 @@ export function aqueousState(E: Eye, hideParts: string[], cutHalf: string[]): Bo
     { kind: 'stream', name: 'Aqueous humour, behind the iris (drawn)', colors: [FLUID], radius: 0.00012, minPx: 4, brightness: 1.5, lanes: ok(M.map((th) => lane(back(th), backRuns))) },
     { kind: 'stream', name: 'Through the pupil, across the anterior chamber (drawn)', colors: [FLUID], radius: 0.00012, minPx: 4, brightness: 1.5, lanes: ok(M.map((th) => lane(front(th), frontRuns))) },
     { kind: 'stream', name: 'Trabecular meshwork, canal of Schlemm, episcleral veins (drawn)', colors: [OUT], radius: 0.00012, minPx: 4, brightness: 1.5, lanes: ok(M.map((th) => lane(trab(th), outRuns))) },
-    { kind: 'stream', name: 'Uveoscleral route, through the ciliary body (drawn)', colors: [UVEO], radius: 0.00012, minPx: 4, brightness: 1.4, lanes: ok(M.filter((_, k) => k % 2 === 0).map((th) => lane(uveo(th), outRuns))) },
-    { kind: 'stream', name: 'Canal of Schlemm (drawn: not in the atlas)', colors: [RING], radius: 0.00016, minPx: 4, brightness: 1.1, lanes: ringLanes },
+    { kind: 'stream', name: 'Uveoscleral route, through the ciliary body (drawn)', colors: [UVEO], radius: 0.00012, minPx: 4, brightness: 1.4, lanes: ok(M.filter((_, k) => k % 2 === 0).map((th) => lane(uveo(th), uveoRuns))) },
+    { kind: 'stream', name: 'Canal of Schlemm (drawn: not in the atlas)', colors: [RING], radius: 0.00016, minPx: 4, brightness: 1.1, lanes: ringLanes([[ph(2), ph(3)], [ph(4), 1 - rest]]) },
+    { kind: 'stream', name: 'Trabecular meshwork: raised resistance (drawn)', colors: [BAD], radius: 0.00018, minPx: 5, brightness: 1.3, lanes: ringLanes([[ph(3), ph(4)]]) },
     { kind: 'trace', title: 'Eye pressure (drawn example)', x: { label: 'The six steps', unit: '', min: 0, max: NPH }, y: { label: 'pressure', unit: 'mm Hg', min: 0, max: 70 }, height: 80, drawn: true,
       series: [{ name: 'Intraocular pressure', color: '#7fd6ff', values: IOP }], marks: [{ y: IOP_NORMAL[1], label: `${IOP_NORMAL[1]}: top of normal` }] } as TraceTrack,
     { kind: 'readout', items: [
@@ -128,7 +135,7 @@ export function aqueousState(E: Eye, hideParts: string[], cutHalf: string[]): Bo
     { at: 0, name: 'Made by the ciliary processes', text: `Aqueous humour, a clear watery fluid, is made all the time by the epithelium of the ciliary processes (green), two layers of cells behind the iris: about ${SECRETION_SHARE} % of it by active secretion (ions pumped, water following), the rest by ultrafiltration and diffusion from the blood. It fills the posterior chamber, the narrow space between the iris and the lens.`, frame: anterior, from: side, look: [`Ciliary processes@${E.side}`] },
     { at: ph(1), name: 'Through the pupil into the anterior chamber', text: 'The fluid flows forwards between the back of the iris and the front of the lens, through the pupil, into the anterior chamber between the iris and the cornea. It feeds the lens and the cornea, which have no blood vessels, and its pressure keeps the eye in shape.', frame: anterior, from: side },
     { at: ph(2), name: 'Out at the angle: two routes', text: `It leaves at the angle between the iris and the cornea. Most goes through the trabecular meshwork into the canal of Schlemm (the ring, drawn: the atlas has neither), a circular vein that drains to the episcleral veins (green): the main route, especially in older adults. The rest seeps back through the ciliary muscle into the tissues round the eye (the uveoscleral route, yellow), up to ${UVEO_YOUNG_SHARE} % under the age of ${UVEO_YOUNG_AGE}. The balance of inflow and outflow sets the eye pressure: ${IOP_NORMAL[0]}–${IOP_NORMAL[1]} mm Hg, on average about ${IOP_MEAN}.`, frame: anterior, from: side },
-    { at: ph(3), name: 'Open-angle glaucoma: the drain is slow', text: 'In primary open-angle glaucoma, the most common kind, the angle is open but the trabecular meshwork lets too little through: the pressure rises slowly (here to an example of 28 mm Hg) until, at that higher pressure, as much fluid is pushed out as is made: the flow itself stays about normal, and only the resistance has risen. It is painless. Over years the optic nerve head is damaged (the optic disc, lit red, becomes cupped) and the visual field shrinks from the edges inwards, unnoticed until late. Not everyone with a high pressure gets it, and some get it at a normal pressure.', frame: whole, from: side, look: [`Optic disc@${E.side}`] },
+    { at: ph(3), name: 'Open-angle glaucoma: the drain is slow', text: 'In primary open-angle glaucoma, the most common kind, the angle is open but the trabecular meshwork lets too little through (the ring at the angle, red): the fluid is still made and crosses the pupil at the normal rate, the drain lags behind, and the pressure rises slowly (here to an example of 28 mm Hg) until, at that higher pressure, as much fluid is pushed out as is made: the flow itself stays about normal, and only the resistance has risen. It is painless. Over years the optic nerve head is damaged (the optic disc, lit red, becomes cupped) and the visual field shrinks from the edges inwards, unnoticed until late. Not everyone with a high pressure gets it, and some get it at a normal pressure.', frame: whole, from: side, look: [`Optic disc@${E.side}`] },
     { at: ph(4), name: 'Angle closure: the iris blocks the drain', text: `In an eye with a narrow angle (often long-sighted and older, as the lens grows), a pupil that widens to mid-size presses the iris against the lens: fluid can no longer pass through the pupil (pupillary block). It builds up behind the iris and bows it forwards (iris bombé, lit red), and the peripheral iris closes the angle over the meshwork. The pressure rises within hours to ${IOP_ACUTE[0]}–${IOP_ACUTE[1]} mm Hg: a painful red eye, blurred vision, haloes round lights, headache, nausea and vomiting, a fixed mid-dilated pupil. Dim light, dilating drops (phenylephrine, cyclopentolate) and anticholinergic drugs can set it off. It is an emergency; a laser hole in the peripheral iris (iridotomy) gives the fluid another way through.`, frame: anterior, from: side, look: [`Iris@${E.side}`] },
     { at: ph(5), name: 'Drugs: make less, or drain more', text: 'Glaucoma drugs lower the pressure in one of two ways. Less fluid made (ciliary processes, lit blue): β-blockers (timolol), carbonic anhydrase inhibitors (acetazolamide by mouth, dorzolamide drops) and α₂ agonists (brimonidine, which may also raise uveoscleral outflow). More fluid drained: prostaglandin analogues (latanoprost), the most used, through the uveoscleral route; rho kinase inhibitors (netarsudil) through the meshwork; and pilocarpine, a muscarinic agonist that narrows the pupil, pulls the iris out of the angle and opens the meshwork. In an acute attack, osmotic agents (mannitol) also draw fluid out of the eye.', frame: anterior, from: side, look: [`Ciliary processes@${E.side}`] },
   ];

@@ -113,7 +113,7 @@ export class Quiz {
   /** a motion of the body has its phases from the body it is built on: fetched once the model is there */
   private learn(topic: QuizTopic) { const m = topic.motion, live = m ? this.host.motion?.(m.key) : null; if (m && live) { m.loop = live.loop; m.phases = live.phases; } }
   /** the moment a phase is shown at: its middle */
-  private middle(topic: QuizTopic, i: number) { const ph = topic.motion!.phases; return (ph[i].at + (ph[i + 1]?.at ?? 1)) / 2; }
+  private middle(topic: QuizTopic, i: number) { const ph = topic.motion!.phases, w = topic.motion!.within ?? 0.5; return ph[i].at + ((ph[i + 1]?.at ?? 1) - ph[i].at) * w; }
   /** put the whole scene on screen, stopped in a phase */
   private stagePhase(i: number) {
     const topic = this.topic!;
@@ -156,11 +156,11 @@ export class Quiz {
     const target = moving ? [] : await this.stage(q.item, q.kind === 'name');
     if (turn !== this.turn) return;
     const options = `<div class="opts">${q.options.map((o) => `<button data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
-    const what = this.topic!.motion?.what ?? 'phase';
+    const what = this.topic!.motion?.what ?? 'phase', thing = this.topic!.itemWhat;
     if (q.kind === 'phase') this.el.innerHTML = `${this.header()}<p class="ask"><small>Which ${what} is this?</small>The motion is stopped at one moment${this.topic!.motion?.key.startsWith('body:') ? ', marked on the graph' : ''}. Which ${what === 'phase' ? 'phase of it' : what} is on screen?</p>${options}`;
     else if (q.kind === 'next') this.el.innerHTML = `${this.header()}<p class="ask"><small>What happens next?</small>On screen: <b>${esc(this.topic!.motion!.phases[q.phase!].name)}</b>. Which phase follows it?</p>${options}`;
-    else if (q.kind === 'name') this.el.innerHTML = `${this.header()}<p class="ask"><small>Name it</small>What is the outlined structure?</p>${options}`;
-    else if (q.kind === 'clue') this.el.innerHTML = `${this.header()}<p class="ask"><small>Which structure?</small>${esc(q.item.fact)}</p>${options}`;
+    else if (q.kind === 'name') this.el.innerHTML = `${this.header()}<p class="ask"><small>Name it</small>${thing ? `Which ${esc(thing)} does the outlined part belong to?` : 'What is the outlined structure?'}</p>${options}`;
+    else if (q.kind === 'clue') this.el.innerHTML = `${this.header()}<p class="ask"><small>Which ${esc(thing ?? 'structure')}?</small>${esc(q.item.fact)}</p>${options}`;
     else this.el.innerHTML = `${this.header()}<p class="ask"><small>Find it</small>Tap the <b>${esc(q.item.label.toLowerCase().replace(/^(.)/, (c) => c))}</b> on the model. Turn it if you need to.</p><div class="acts"><button data-show>Show me</button></div>`;
     for (const b of this.el.querySelectorAll<HTMLButtonElement>('[data-opt]')) b.onclick = () => this.answer(b.dataset.opt === q.item.label, b.dataset.opt!);
     const show = this.el.querySelector<HTMLButtonElement>('[data-show]'); if (show) show.onclick = () => this.answer(false, null);

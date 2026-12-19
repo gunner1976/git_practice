@@ -251,8 +251,13 @@ export interface QuizTopic {
   /** a scene that moves: the phases of its motion, asked as "which phase is this" and "what happens next" (`key`: the scene's).
    *  A motion of the body: `key` is `body:<motion>:<state>` (bodymotion/), and its phases are filled in when the body is loaded.
    *  `ask`: how many of the ten questions are about it (default three). `unordered`: its phases do not follow from one
-   *  another, so "what happens next" is not asked. `what`: what a phase is called in the question (default "phase") */
-  motion?: { key: string; loop: boolean; phases: { at: number; name: string; text: string }[]; ask?: number; unordered?: boolean; what?: string };
+   *  another, so "what happens next" is not asked. `what`: what a phase is called in the question (default "phase").
+   *  A microscopic scene's motion: `key` is the scene's key, and its phases are filled in from the scene in the same way.
+   *  `within`: where in a phase the picture is stopped, as a share of it (default a half: a graph drawn as it goes is
+   *  stopped at its end to show the whole case) */
+  motion?: { key: string; loop: boolean; phases: { at: number; name: string; text: string }[]; ask?: number; unordered?: boolean; what?: string; within?: number };
+  /** what an item is called in the questions (default "structure"): a topic whose items are kinds of a thing ("type") */
+  itemWhat?: string;
 }
 
 const ATRIA_OFF = ['Pericardium.g', 'Left atrium', 'Right atrium', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Arteries of heart.g', 'Left pulmonary artery', 'Right pulmonary artery', 'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Coronary sinus', 'Inferior vena cava (thoracic part)'];
@@ -394,6 +399,35 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Chordae tendineae (mitral)', refs: ['Chordae tendineae of mitral valve'], fact: 'Tether the leaflets so that they do not turn back into the atrium in systole. Where the leaflets are myxomatous and bulge back (prolapse), a mid-systolic click is heard, which moves towards S1 when the ventricle fills less (standing, Valsalva); torn, the leaflet flails and leaks.', hide: ATRIA_OFF, view: VALVES, inside: true },
     ],
     motion: { key: 'body:heartbeat:murmurtour', loop: true, phases: [], ask: 4, unordered: true, what: 'murmur' },
+  },
+  {
+    // "which type is this?": the four kinds of hypersensitivity, asked on the Hypersensitivity scene (micro/hypersensitivity.ts,
+    // whose facts these quote: OpenStax A&P 2e 21 and Microbiology 19; Merck for the transfusion reaction's onset), and on its steps
+    key: 'hypersensitivity', label: 'Hypersensitivity: which type is this?', view: [0.15, 0.2, 1], itemWhat: 'type',
+    scene: ['µ:hypersensitivity'],
+    items: [
+      { label: 'Type I: immediate (IgE, mast cells)', refs: ['µ:hypersensitivity:Mast cell', 'µ:hypersensitivity:IgE on its Fc receptors'], fact: 'A bee sting or a peanut, met before: within minutes hives, wheeze and a falling blood pressure (anaphylaxis, treated with adrenaline). Antibody made at the first meeting waits on tissue cells, and the returning allergen cross-links it so that they release histamine from their granules. Hay fever and allergic asthma work the same way.' },
+      { label: 'Type II: antibody against a cell', refs: ['µ:hypersensitivity:IgG and IgM on the cell surface', 'µ:hypersensitivity:Red cell carrying a foreign antigen'], fact: 'Blood of the wrong ABO group: fever, chills and red urine, usually within the first hour, as antibody binds the donor red cells and complement bursts them. Haemolytic disease of the newborn is the same, and so, with antibody against a receptor, are Graves disease and myasthenia gravis.' },
+      { label: 'Type III: immune complexes', refs: ['µ:hypersensitivity:Immune complexes (antigen and antibody)', 'µ:hypersensitivity:Small vessel wall'], fact: 'Days after foreign serum or some drugs: fever, rash and aching joints (serum sickness); or a kidney inflamed after a streptococcal throat. Antigen and antibody form small clumps in the blood that lodge in vessel walls and glomeruli and draw in complement and neutrophils.' },
+      { label: 'Type IV: delayed (T cells)', refs: ['µ:hypersensitivity:Memory T helper 1 cell', 'µ:hypersensitivity:Activated macrophage'], fact: 'A tuberculin skin test read one to three days later as a hard red bump, or the rash of poison ivy or a nickel buckle: no antibody at all, but memory T cells that release cytokines and call in macrophages. Granulomas are made this way.' },
+    ],
+    motion: { key: 'hypersensitivity', loop: false, phases: [], ask: 3, what: 'step' },
+  },
+  {
+    // Peyer's patch and secretory IgA, asked on its scene (micro/peyer.ts, whose facts these quote: OpenStax A&P 2e 21.5;
+    // Wikipedia, Peyer's patch, Gut-associated lymphoid tissue, Immunoglobulin A, Polymeric immunoglobulin receptor) and its steps
+    key: 'peyer', label: 'Mucosal immunity: Peyer\'s patch and IgA', view: [0.15, 0.25, 1],
+    scene: ['µ:peyer'],
+    items: [
+      { label: 'M cell (microfold cell)', refs: ['µ:peyer:M cell (microfold cell)'], fact: 'Has folds instead of a brush border and no thick sugar coat, and carries particles and microbes from the gut lumen across itself to the immune cells in a pocket beneath: the way antigen enters a patch, which has no incoming lymph vessels.' },
+      { label: 'Dendritic cells of the dome', refs: ['µ:peyer:Dendritic cells of the dome'], fact: 'Take the antigen delivered from the lumen and present it to T helper cells; their retinoic acid and IL-6 push B cells towards the antibody class of the mucosae and give them molecules that bring them home to the gut.' },
+      { label: 'Germinal centre (switch to IgA)', refs: ['µ:peyer:Germinal centre (switch to IgA)'], fact: 'Where B cells activated by antigen from the lumen multiply and change their antibody class from IgM to the one secreted onto linings, under TGF-β.' },
+      { label: 'Efferent lymph vessel', refs: ['µ:peyer:Efferent lymph vessel (to the mesenteric nodes)'], fact: 'The way the newly switched B cells leave the patch: through the mesenteric nodes, the thoracic duct and the blood, back to the lamina propria all along the gut.' },
+      { label: 'IgA plasma cells', refs: ['µ:peyer:IgA plasma cells (lamina propria)'], fact: 'Antibody factories under the gut lining, more of them than in the spleen, lymph nodes and bone marrow together, each secreting antibody pairs held by a J chain into the tissue below the epithelium.' },
+      { label: 'Polymeric Ig receptor (pIgR)', refs: ['µ:peyer:Polymeric Ig receptor (pIgR)'], fact: 'Made by the absorptive cells, on their basolateral face: it binds antibody pairs by their J chain and carries them across the cell in vesicles (transcytosis); at the top it is cut, and a piece of it stays on the antibody.' },
+      { label: 'Secretory IgA', refs: ['µ:peyer:Secretory IgA (with secretory component)'], fact: 'Three to five grams a day reach the gut lumen; it coats bacteria and toxins in the mucus and keeps them off the lining without inflammation (immune exclusion), shielded from digestion by the piece of receptor it keeps. It is also in tears, saliva and breast milk.' },
+    ],
+    motion: { key: 'peyer', loop: false, phases: [] },
   },
   {
     // sickle cell disease and anaemia, asked on the Blood scene (micro/blood.ts, whose numbers these facts quote: MCV 87 fL
@@ -892,6 +926,20 @@ export const TOPICS: QuizTopic[] = [
     motion: { key: 'body:auditorypath:tests', loop: true, phases: [] },
   },
   {
+    // the audiogram (bodymotion/audiogram.ts, auditorypath state audiogram): "which hearing loss is this?" on its five ears,
+    // each stopped at the end of its panel so that its whole audiogram is drawn; the facts quote the state's rules (Merck,
+    // Hearing Loss; Salmon et al., Audiogram Interpretation; Carhart 1971)
+    key: 'audiogram', label: 'Hearing loss: reading an audiogram', view: [0, 0.25, 1],
+    scene: ['Auditory ossicles.g', 'Tympanic membrane', 'Inner ear.g', 'Vestibulocochlear nerve (VIII)'],
+    items: [
+      { label: 'Cochlea (its base)', refs: ['Cochlea@r'], fact: 'Where the high pitches are heard, at the end nearest the middle ear: lost first with age and with noise, so both air and bone thresholds fall at the right of the audiogram (a slope down after 2 kHz with age, a notch at 4 kHz with noise) with no gap between them.', view: [0.3, 0.5, 1] },
+      { label: 'Stapes', refs: ['Stapes@r'], fact: 'Fixed in the oval window, it blocks sound through the air but not through bone: air thresholds fall and bone stays near normal, an air–bone gap, with a small dip of bone around 2 kHz (the Carhart notch).', view: [0.2, 0.35, 1] },
+      { label: 'Tympanic membrane', refs: ['Tympanic membrane@r'], fact: 'With fluid behind it, the air thresholds fall across the pitches while bone, which bypasses the middle ear, stays normal: an air–bone gap, the mark of a conductive loss.' },
+      { label: 'Vestibulocochlear nerve (VIII)', refs: ['Vestibulocochlear nerve (VIII)@r'], fact: 'Damaged (as by a tumour on it), it gives a sensorineural loss: air and bone thresholds fall together, with no gap between them.' },
+    ],
+    motion: { key: 'body:auditorypath:audiogram', loop: true, phases: [], ask: 4, unordered: true, what: 'hearing loss', within: 0.97 },
+  },
+  {
     // a lumbar puncture and what the fluid shows (bodymotion/csf.ts, lumbar), asked on its phases
     key: 'lumbarpuncture', label: 'Lumbar puncture: where, and reading the CSF', view: [1, 0.15, -0.35],
     scene: ['Vertebra T12', 'Vertebra L1', 'Vertebra L2', 'Vertebra L3', 'Vertebra L4', 'Vertebra L5', 'Intervertebral disc L3-L4', 'Intervertebral disc L4-L5', 'Cauda equina', 'Central canal', 'Anterior horn of spinal cord', 'Posterior horn of spinal cord'],
@@ -917,6 +965,20 @@ export const TOPICS: QuizTopic[] = [
     motion: { key: 'body:sleep:stages', loop: true, phases: [] },
   },
   {
+    // obstructive and central sleep apnoea (bodymotion/sleep.ts, state apnoea), asked on its phases; the facts quote its
+    // sources (Slowik et al. and Rana and Sankari, StatPearls; Merck, Obstructive Sleep Apnea)
+    key: 'apnoea', label: 'Sleep apnoea: obstructive or central', view: [1, 0.1, 0.25],
+    scene: ['Soft palate', 'Uvula of palate', 'Oropharynx', 'Tongue', 'Medulla oblongata', 'Pons'],
+    items: [
+      { label: 'Soft palate', refs: ['Soft palate'], fact: 'Loses its tone in sleep and falls back against the throat: airflow stops while the chest and belly keep heaving against the blockage, an obstructive apnoea, until the sleeper rouses with a snort.' },
+      { label: 'Oropharynx', refs: ['Oropharynx'], fact: 'The stretch of throat behind the mouth, one of the two places (with the one behind the nose) where the airway collapses in obstructive sleep apnoea; air under pressure through a mask (CPAP) splints it open.', inside: true },
+      { label: 'Medulla oblongata', refs: ['Medulla oblongata'], fact: 'With the pons it holds the rhythm generator of breathing; when its drive fades in sleep (heart failure, opioids, a stroke) there is no effort and no airflow: a central apnoea.' },
+      { label: 'Tongue', refs: ['Tongue'], fact: 'Slack in sleep, it can sag back towards the throat and narrow the airway, worse lying on the back; an oral appliance that brings the jaw forward pulls it clear.' },
+      { label: 'Pons', refs: ['Pons'], fact: 'Shares with the medulla the brainstem\'s drive to breathe: in central apnoea that drive waxes and wanes, and in heart failure the breaths grow and shrink in cycles (Cheyne–Stokes breathing).' },
+    ],
+    motion: { key: 'body:sleep:apnoea', loop: true, phases: [] },
+  },
+  {
     // the diffuse neurotransmitter systems (bodymotion/modulators.ts), asked on its phases
     key: 'neurotransmitters', label: 'Neurotransmitter systems: dopamine, serotonin, noradrenaline, ACh', view: [0.85, 0.3, 0.6],
     scene: ['Brainstem.g', 'Thalamus', 'Hypothalamus', 'Hypophysis.g', 'Caudate nucleus', 'Putamen', 'Globus pallidus', 'Septal nuclei', 'Hippocampus', 'Superior frontal gyrus'],
@@ -937,7 +999,8 @@ export const TOPICS: QuizTopic[] = [
     scene: ['Opercular part of inferior frontal gyrus@l', 'Triangular part of inferior frontal gyrus@l', 'Precentral gyrus@l', 'Supramarginal gyrus@l', 'Angular gyrus@l', 'Superior temporal gyrus (Lateral part)@l', 'Temporal plane@l', 'Transverse temporal gyri@l', 'Middle temporal gyrus@l', 'Middle frontal gyrus@l'],
     items: [
       { label: 'Broca\'s area (opercular and triangular parts of the inferior frontal gyrus)', refs: ['Opercular part of inferior frontal gyrus@l', 'Triangular part of inferior frontal gyrus@l'], fact: 'Brodmann areas 44 and 45 of the dominant hemisphere: damaged, speech becomes slow, effortful and telegraphic while comprehension is kept (an expressive, non-fluent aphasia).' },
-      { label: 'Wernicke\'s area (posterior superior temporal gyrus)', refs: ['Superior temporal gyrus (Lateral part)@l'], fact: 'Brodmann area 22, at the back of a temporal gyrus: damaged, speech stays fluent but makes little sense, comprehension and repetition fail, and the patient often does not notice the errors.' },
+      // (the atlas has the gyrus as one mesh, so the quiz can light only the whole of it: the label says which part is the area, as the state's spot on its hindmost part shows)
+      { label: 'Superior temporal gyrus (its back end is Wernicke\'s area)', refs: ['Superior temporal gyrus (Lateral part)@l'], fact: 'Only the back end of this gyrus, in Brodmann area 22 behind the primary auditory cortex, is the receptive language area, not the whole gyrus: damaged there, speech stays fluent but makes little sense, comprehension and repetition fail, and the patient often does not notice the errors.' },
       { label: 'Supramarginal gyrus', refs: ['Supramarginal gyrus@l'], fact: 'Curves round the end of the lateral fissure; under it runs the tract joining the receptive and expressive language areas, and a lesion here leaves speech fluent and comprehension good but repetition poor (conduction aphasia).' },
       { label: 'Angular gyrus', refs: ['Angular gyrus@l'], fact: 'Relays written language from the visual cortex towards the receptive language area: reading passes through it.' },
       { label: 'Primary auditory cortex (transverse temporal gyri)', refs: ['Transverse temporal gyri@l'], fact: 'Receives spoken language first, hidden in the lateral fissure, and passes it back to the receptive language area beside it.', view: [0.3, 1, -0.2] },

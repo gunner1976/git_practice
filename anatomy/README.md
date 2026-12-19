@@ -329,7 +329,16 @@ vitamin A droplets, named the sodium-iodide symporter (2 Na⁺ per I⁻), its bl
 pendrin and the thionamides in the thyroid's motion, added the jaundice of the newborn (UGT1A1 under 1 % of the adult
 level, red cells of about 80 days, β-glucuronidase in a sterile gut, phototherapy at 460-490 nm, kernicterus) as the last
 step of the bilirubin motion, and added a microRNA row (Drosha and DGCR8, Exportin-5, Dicer, RISC with Argonaute, a
-target mRNA) to the gene regulation scene. PubMed Central and the NCBI Bookshelf showed a bot check to plain downloads and
+target mRNA) to the gene regulation scene. Round 7 added to the newborn's step breastfeeding jaundice (too little milk,
+first week) and breast milk jaundice (after day 5 to 7, for weeks; Wikipedia, Neonatal jaundice), and a last step,
+conjugated jaundice in the newborn (biliary atresia: dark urine, pale stools, the Kasai operation best before 30 days;
+Wikipedia, Biliary atresia; Merck, Biliary Atresia); a last step of the adrenal scene's motion on Cushing's syndrome
+(steroid drugs, pituitary 70 % of the rest, ectopic ACTH, adrenal tumours, and the dexamethasone and ACTH tests;
+Wikipedia and Merck); quizzes on the Hypersensitivity scene ("which type is this?", a topic's items may be named
+something other than a structure with `itemWhat`) and on the Peyer's patch scene (a topic's motion may be a microscopic
+scene's, its phases taken from the scene); and a smaller follicle (300 µm across, the section 80 µm deep, darker), a
+lymph vessel running from the follicle under the lamina propria, and a view from higher, so that the opening view of
+the Peyer's patch scene reads on a phone. PubMed Central and the NCBI Bookshelf showed a bot check to plain downloads and
 were not used that way.
 
 ### Scenes on real data
@@ -708,7 +717,15 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   shows several cases one after another so that the quiz can ask "which one is this": three hidden states (not offered
   as chips), **Five loops** (rest, raised preload, raised afterload, raised contractility alone at the exercise state's
   ESPVR slope of 5.0 mmHg/mL, and heart failure), **Four splits** and **Five beats to listen to** (normal and the four
-  murmurs, beside a normal row, with the left atrial and aortic pressures). The heart beats as at rest, once a case; only
+  murmurs, beside a normal row, with the left ventricular, aortic and left atrial pressures of each: round 7 gave each
+  case its own beat, so that the gradient behind each murmur shows: aortic stenosis is the "Aortic stenosis" state's
+  beat (a small, late aortic peak under a ventricle some 70 mmHg higher), mitral regurgitation its 35 mmHg v wave,
+  aortic regurgitation its 150/50 pulse pressure, and mitral stenosis an atrium lifted 15 mmHg (a mean of about 23)
+  over a ventricle of normal filling pressure, the beat model holding the ventricle up to 12 mmHg below the atrium
+  while the valve is open (a new `mitral` parameter; a normal valve holds 1 mmHg). Four numbers, worked out from each
+  beat's curves, name the gradients: the ventricle's peak over the aorta in systole (3 normally, 71 in AS), the
+  atrium's mean over the ventricle in diastole (about 1 normally, 11 in MS), the highest atrial pressure and the aortic
+  pulse pressure (drawn values: Merck, Mitral Stenosis, for the direction and the bedside thresholds). The heart beats as at rest, once a case; only
   the graphs and the numbers change, and only the case playing is drawn (a trace series may now carry `during`, the
   stretch of the cycle it is drawn in). Contractility raised alone is worked out like afterload: the end-systolic volume
   is where the steeper line meets the resting end-systolic pressure (24 mL: a stroke volume of 96 mL, an ejection
@@ -1280,7 +1297,9 @@ Every state is labelled **schematic**.
   microscope); 02 stress (the sympathetic nerve to the adrenal medulla and adrenaline to heart, liver and muscle; CRH by
   the portal vessels, ACTH, cortisol to liver, muscle and fat, cortisol's feedback on hypothalamus and pituitary);
   03 the thyroid axis (iodide trapped; TRH, TSH, T4 and T3 to liver, heart and muscle; feedback); 04 calcium (PTH to bone
-  and kidneys, calcitriol from the kidney to the gut, feedback; calcitonin when calcium is high); 05 water (ADH carried
+  and kidneys, calcitriol from the kidney to the gut, feedback; calcitonin when calcium is high; and, in words only, a
+  calcium that stays high: primary hyperparathyroidism with PTH high, or a cancer's PTH-related peptide with PTH
+  suppressed, and bone metastases, from Merck, Hypercalcemia); 05 water (ADH carried
   down the stalk by neurosecretion, to the collecting ducts; a drink ends it); 06, female body only, oxytocin (positive
   feedback in labour; let-down).
 - **The graphs.** Glucose passes through healthy people's measured fasting level, peak and time to peak (Freckmann et
@@ -1621,7 +1640,7 @@ measured, the light and the signals are drawn.
   away): made by the epithelium of the ciliary processes (lit; about 80 % by active secretion, Göbel et al. 2011; two
   cell layers, Jacob and Civan 1996); through the pupil into the anterior chamber; out at the angle by the trabecular
   meshwork and the canal of Schlemm to the episcleral veins, and by the uveoscleral route (up to 50 % under 30: Merck);
-  open-angle glaucoma (the meshwork resists outflow, so the pressure rises until as much drains as is made; the optic disc lit red, peripheral field lost); angle closure (pupillary block: the
+  open-angle glaucoma (the meshwork resists outflow, so the pressure rises until as much drains as is made; the optic disc lit red, peripheral field lost; round 7: the fluid is still made and crosses the pupil at the normal rate, measured flow in untreated open-angle glaucoma being normal (Levene et al. 1976), only the drain through the meshwork runs slow while the pressure climbs and at the full rate again once it has risen, and the meshwork ring is lit red); angle closure (pupillary block: the
   pupil widened to the measured dark pupil, the peripheral iris bowed forwards by a drawn 0.8 mm field, iris bombé, the
   angle shut; dilating drops and anticholinergics as triggers; iridotomy); the drugs by mechanism (less made: β-blockers,
   carbonic anhydrase inhibitors, α₂ agonists; more drained: prostaglandin analogues, rho kinase inhibitors, pilocarpine).
@@ -1704,14 +1723,18 @@ and cortex. Two motions, `hearing` and `auditorypath`, in `web/src/bodymotion/he
   held (the skull is not in this organ), the routes through the air and the bone, the losses of the examples (30 and 45
   dB) and the loudness each ear hears (the cochleae's glow and a small graph). 3 shader slots.
 - **The audiogram: kinds of hearing loss** (Auditory pathway, state 03, `web/src/bodymotion/audiogram.ts`). Five example
-  right ears held 7 s each, each drawn from 250 Hz to 8 kHz as t goes: normal, conductive (an air–bone gap of about
-  30 dB, the stapes lit red), sensorineural (air and bone down together, the cochlea greyed), noise (the notch at 4 kHz,
+  right ears held 7 s each, each drawn from 250 Hz to 8 kHz as t goes: normal, conductive (otosclerosis: an air–bone gap of
+  about 20 to 45 dB, the stapes lit red, and bone dipping by Carhart's average around 2 kHz, the Carhart notch: 5, 10, 15
+  and 5 dB at 0.5, 1, 2 and 4 kHz, Carhart 1971 as quoted by AudiologyOnline), sensorineural (air and bone down together, the cochlea greyed), noise (the notch at 4 kHz,
   better again at 8 kHz) and presbycusis (sloping down at the high pitches). Cited: a loss above 20 dB HL, normal 0 ± 10,
   bone conduction tested to 4 kHz, the 4 kHz notch and its recovery at 8 kHz, noise above 85 dB, presbycusis at the high
   pitches and significant once it reaches 2–4 kHz (Merck Manual Professional, Hearing Loss, opened); the air–bone gap
   (Salmon et al., Audiogram Interpretation) and presbycusis (Cheslock and De Jesus), StatPearls abstracts. Every
   threshold is drawn to those rules. The graph's y axis is drawn downwards as on a clinical audiogram, so the levels carry
-  a minus sign (the trace engine wants its minimum below its maximum). 2 shader slots.
+  a minus sign (the trace engine wants its minimum below its maximum). Bone conduction stops at 4 kHz (round 7: a trace
+  series may carry `gaps`, stretches of t where its line is not drawn; before, the 4 kHz value was held to 8 kHz and made
+  false air–bone gaps). Quiz "Hearing loss: reading an audiogram" asks which of the five ears is on screen, each stopped
+  at the end of its panel (a topic's motion may carry `within`, where in a phase the quiz stops). 2 shader slots.
 
 ### Motion of the body: the autonomic nervous system
 
@@ -1796,7 +1819,9 @@ list) and press play: `web/src/bodymotion/sleep.ts`, two **schematic** states; q
   ≥ 30 % fall for 10 s with a desaturation or an arousal, AHI 5/15/30, 7 times more common with obesity, CPAP (Merck Manual Professional, Obstructive
   Sleep Apnea, opened); collapse of the upper airway and its symptoms (Slowik et al., StatPearls); the pontomedullary
   rhythm generator, waxing and waning, Cheyne–Stokes, opioids (Rana and Sankari, StatPearls). The airway's collapse
-  itself is not drawn. The organ now also holds the soft palate, uvula, nasopharynx, oropharynx and tongue.
+  itself is not drawn. The organ now also holds the soft palate, uvula, nasopharynx, oropharynx and tongue. The readout
+  "Apnoea now" says in words what the traces show (normal, obstructive, central) (a readout may carry `words`, picked by its value); quiz "Sleep apnoea:
+  obstructive or central" is asked on the state's phases.
 - **Shader slots.** 4 (the thalamus and pons, each side; the apnoea state: the medulla's two halves, the throat by keys).
 
 ### Motion of the body: neurotransmitter systems
@@ -1837,7 +1862,8 @@ that sorts them by fluency, comprehension and repetition, with the transcortical
 Neuroanatomy, Broca Area; Acharya and Wroten, Broca Aphasia; Acharya et al., Conduction Aphasia; and OpenStax A&P 2e 16.2
 (opened). Drawn: the arcuate fasciculus (a curve placed by rule and laid just outside the cortex so it can be seen; in
 life it runs in the white matter), the signal's dots and every lesion (a colour on the gyri, not a scan). 8 shader
-slots.
+slots. The quiz can light only whole meshes, so its item for the gyrus is named "Superior temporal gyrus (its back end
+is Wernicke's area)" and its fact says the back end, not the whole gyrus (round 7).
 
 ### Motion of the body: how to add one
 

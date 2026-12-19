@@ -225,12 +225,12 @@ function build(ctx: BodyCtx): BodyState[] | null {
         series: [{ name: 'Airflow at the nose and mouth', color: '#8fe3ff', values: AF }, { name: 'Effort of the chest and belly', color: '#ffb36b', values: EF }],
         times: [{ x: 0, label: 'normal' }, { x: span + AP_START_S_DRAWN, label: 'obstructive' }, { x: 2 * span + AP_START_S_DRAWN, label: 'central' }] } as TraceTrack,
       { kind: 'readout', items: [
-        { label: 'Now', unit: '', values: sample((t) => (obstructed(t) ? 2 : central(t) ? 3 : 1), N) , digits: 0 },
+        { label: 'Apnoea now', unit: '', values: sample((t) => (obstructed(t) ? 1 : central(t) ? 2 : 0), N), words: ['normal', 'obstructive', 'central'] },
         { label: 'Apnoea: no airflow for', unit: 's', text: `${APNOEA_S} or more` },
         { label: 'Hypopnoea (with a desaturation or an arousal): airflow down', unit: '%', text: `≥ ${APNOEA_S} s, a fall of ≥ ${HYPOPNOEA_DROP}` },
         { label: 'AHI, mild / moderate / severe', unit: '/h', text: `${AHI.mild}–${AHI.moderate} / ${AHI.moderate}–${AHI.severe} / over ${AHI.severe}` },
         { label: 'OSA with obesity', unit: '×', text: String(OSA_OBESITY_X) },
-      ], note: `"Now": 1 normal breathing, 2 an obstructive apnoea, 3 a central apnoea. Definitions, thresholds and causes: ${APNOEA_SOURCE}. The traces are drawn (a sine for each breath; the lengths of the pauses are drawn a little over the ${APNOEA_S} s that define an apnoea), not a recording; oxygen saturation is not drawn.` },
+      ], note: `"Apnoea now": whether the traces show normal breathing, an obstructive or a central apnoea at this moment. Definitions, thresholds and causes: ${APNOEA_SOURCE}. The traces are drawn (a sine for each breath; the lengths of the pauses are drawn a little over the ${APNOEA_S} s that define an apnoea), not a recording; oxygen saturation is not drawn.` },
     ];
     const head = box([...upper.map(mid), mid(med), mid('Pons'), ...(has('Nasopharynx') ? [mid('Nasopharynx')] : [])], 0.025);
     const fromSide: Vec3 = [1, 0.1, 0.15];

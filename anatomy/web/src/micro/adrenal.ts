@@ -82,7 +82,9 @@ const STRESS = {
   /** epinephrine to norepinephrine as the medulla releases them. quoted: "approximately a 4 to 1 ratio with norepinephrine"; and "Blood flows to each adrenal gland at the adrenal cortex and then drains into the adrenal medulla" (OpenStax Anatomy and Physiology 2e, section 17.6; https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands) */
   EPI_TO_NOR: 4,
   /** how long the sequence plays for, seconds. A drawing choice */
-  SHOWN_DRAWN: 20,
+  SHOWN_DRAWN: 24,
+  /** Cushing's syndrome (too much cortisol). measured: "The most common cause of Cushing's syndrome is the use of prescribed glucocorticoids"; a pituitary adenoma (Cushing's disease) "is responsible for 70% of endogenous Cushing's syndrome" (Wikipedia, Cushing's syndrome, opened, CC BY-SA; https://en.wikipedia.org/wiki/Cushing%27s_syndrome). ACTH-dependent: "Hypersecretion of ACTH by the pituitary gland (Cushing disease)", "Secretion of ACTH by a nonpituitary tumor, such as small cell carcinoma of the lung"; ACTH-independent: "Therapeutic administration of glucocorticoids", "Adrenal adenomas or carcinomas"; features: "moon face", "Truncal obesity with prominent supraclavicular and dorsal cervical fat pads (buffalo hump)", "Striae", glucose intolerance, hypertension; overnight dexamethasone 1 mg: "Patients with Cushing syndrome virtually always have a higher level"; ACTH: "Undetectable levels suggest a primary adrenal cause", "High levels suggest a pituitary cause or an ectopic source"; high-dose dexamethasone: "Suppression of cortisol on high-dose testing suggests Cushing disease", "lack of suppression suggests an adrenal gland tumor or ectopic ACTH secretion" (Merck Manual Professional, Cushing Syndrome, opened; https://www.merckmanuals.com/professional/endocrine-and-metabolic-disorders/adrenal-disorders/cushing-syndrome) */
+  CUSHING_PITUITARY_PCT: 70, DEX_LOW_MG: 1,
 };
 function stress(): Motion {
   const y1 = -D.CAPSULE, y2 = y1 - D.GLOM, y3 = y2 - D.FASC, y4 = y3 - D.RETIC, y5 = y4 - D.MEDULLA, zf = [-80, -20, 60, 120, 180], vy = y4 - 320, o = 9;
@@ -94,7 +96,7 @@ function stress(): Motion {
   const acth: Vec3[][] = sx.map((x) => [[x, y1, zs], [x, y2 - 200, zs + 24]] as Vec3[]);
   const cortisol: Vec3[][] = sx.map((x) => [[x, y2 - 200, zs + 24], [x, y3, zs + 24], [x, y4, zs + 84], [x + 20, vy + 40, 150], [400, vy, 140]] as Vec3[]);
   const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.7, glow = 0.5): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
-  const [f0, f1] = STRESS.CORTISOL_FOLD;
+  const [f0, f1] = STRESS.CORTISOL_FOLD, CUSHING_AT = 0.88;
   return {
     kind: 'schematic', seconds: STRESS.TEST_MIN * 60, shown: STRESS.SHOWN_DRAWN, loop: false, span: 'A 20-minute stress', uneven: true,
     units: { per: D.U, origin: [0, 1.2 - (y5 / 2) * D.U, 0] },
@@ -111,6 +113,8 @@ function stress(): Motion {
         text: `ACTH makes the cells of the middle zone turn cholesterol into cortisol. A steroid is not stored: it is made when called for, which is one reason this arm is slow. In a standard ${STRESS.TEST_MIN}-minute stress test cortisol in saliva rises ${f0}- to ${f1}-fold. The outer zone makes aldosterone (driven by angiotensin II and K⁺, not ACTH), the inner zone androgens: salt, sugar, sex, from outside in.` },
       { at: 0.78, name: 'Cortisol flows through the medulla', look: ['Sinusoids', 'Medulla (chromaffin cells)', 'Medullary veins'],
         text: 'Blood runs from the cortex inward, so the medulla is bathed in cortisol before the blood leaves by the veins. Cortisol raises blood glucose (gluconeogenesis), breaks down protein and damps inflammation and immunity; it also keeps up the enzyme that turns norepinephrine into epinephrine. It shuts off its own drive by holding back CRH and ACTH.' },
+      { at: CUSHING_AT, name: 'Too much cortisol: Cushing\'s syndrome', look: ['Zona fasciculata', 'Sinusoids'],
+        text: `Not drawn as a time course: cortisol that stays high, whatever its source, gives Cushing's syndrome: a round "moon" face, fat on the trunk and the back of the neck (buffalo hump), stretch marks (striae), high blood glucose and high blood pressure. The commonest cause is steroid drugs (prednisone); by the same feedback they switch the body's own CRH and ACTH off. Of the rest, about ${STRESS.CUSHING_PITUITARY_PCT} % is a pituitary adenoma making ACTH (Cushing's disease); others are an ACTH-making tumour elsewhere (ectopic: small cell lung cancer) or an adrenal tumour making cortisol itself (ACTH low). Testing follows the feedback: ${STRESS.DEX_LOW_MG} mg of dexamethasone at night fails to suppress the morning cortisol; then ACTH low points to the adrenal, ACTH high to the pituitary or an ectopic source, and a high dose of dexamethasone still suppresses a pituitary adenoma (it keeps some feedback) but not an ectopic tumour.` },
     ],
     tracks: [
       { kind: 'flow', name: 'Nerve impulse (a marker, drawn large)', paths: nerve, count: 8, radius: 9, colors: [[1, 0.9, 0.3]], emit: [0.03, 0.06], life: 0.16, brightness: 1.6 },
@@ -118,7 +122,7 @@ function stress(): Motion {
       lit('Medulla (chromaffin cells)', [1, 0.5, 0.25], 0.18, 0.24, 0.4, 0.5, 0.5, 0.4),
       { kind: 'flow', name: 'Epinephrine (drawn far too large)', paths: epi, count: 60, radius: 8, colors: [[1, 0.4, 0.2]], spread: 18, emit: [0.22, 0.4], life: 0.14 },
       { kind: 'flow', name: 'ACTH (drawn far too large)', paths: acth, count: 40, radius: 7, colors: [[0.45, 0.7, 1]], spread: 6, emit: [0.46, 0.6], life: 0.12 },
-      lit('Zona fasciculata', [1, 0.85, 0.35], 0.56, 0.64, 0.9, 1, 0.5, 0.35),
+      { kind: 'keys', part: 'Zona fasciculata', glow: 0.35, keys: [{ at: 0.56, color: [1, 0.85, 0.35], tint: 0 }, { at: 0.64, color: [1, 0.85, 0.35], tint: 0.5 }, { at: CUSHING_AT - 0.02, color: [1, 0.85, 0.35], tint: 0.5 }, { at: CUSHING_AT + 0.02, color: [1, 0.4, 0.3], tint: 0.6 }, { at: 0.99, color: [1, 0.4, 0.3], tint: 0.6 }, { at: 1, color: [1, 0.4, 0.3], tint: 0 }] },
       { kind: 'flow', name: 'Cortisol (drawn far too large)', paths: cortisol, count: 60, radius: 7, colors: [[1, 0.9, 0.35]], spread: 6, emit: [0.64, 0.86], life: 0.14 },
     ],
   };

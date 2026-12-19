@@ -659,7 +659,8 @@ const quiz = new Quiz($('quiz'), {
   sex: () => sex,
   extra: () => microTopics,
   pose: (key, t = 0) => { quizPose = key ? { key, t } : null; syncMotion(); },
-  motion: (key) => { const [kind, k, st] = key.split(':'), bm = kind === 'body' ? BODY_MOTIONS.find((b) => b.key === k) : undefined, m = bm ? bodyStates(bm)?.find((x) => x.key === st)?.motion : undefined; return m ? { loop: m.loop, phases: m.phases } : null; },
+  // (a microscopic scene's motion has its phases in the scene itself: a topic names the scene's key)
+  motion: (key) => { const [kind, k, st] = key.split(':'), bm = kind === 'body' ? BODY_MOTIONS.find((b) => b.key === k) : undefined, m = bm ? bodyStates(bm)?.find((x) => x.key === st)?.motion : kind === 'body' ? undefined : MICRO.find((x) => x.key === key)?.motion; return m ? { loop: m.loop, phases: m.phases } : null; },
   open: () => { if (tab === 'quiz') setSheet('open'); },
 });
 let tapAnswer: ((m: OrganMesh | null) => void) | null = null;

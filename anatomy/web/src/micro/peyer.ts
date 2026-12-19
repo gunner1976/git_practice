@@ -26,8 +26,8 @@ const K = {
   PLASMA: [14, 10] as [number, number],
   /** a dendritic cell's body, across. A drawing choice, as in the hypersensitivity scene */
   DENDRITIC_DRAWN: 9,
-  /** the follicle under the dome: its radius, how far below the lining its top lies, and how deep the section of it is drawn. A drawing choice: a follicle is hundreds of micrometres across (the tonsil scene draws 500 um), so only the top of a section through it is drawn */
-  FOLLICLE_R_DRAWN: 230, FOLLICLE_TOP_DRAWN: 22, SECTION_DEPTH_DRAWN: 112,
+  /** the follicle under the dome: its radius, how far below the lining its top lies, and how deep the section of it is drawn. A drawing choice: a follicle is hundreds of micrometres across (the tonsil scene draws 500 um); this one is drawn 300 um across, and only the top of a section through it, deep enough to reach the top of its germinal centre, so that it does not swamp the cells above it */
+  FOLLICLE_R_DRAWN: 150, FOLLICLE_TOP_DRAWN: 22, SECTION_DEPTH_DRAWN: 80,
   /** the germinal centre's share of the follicle's width. A drawing choice, as in the tonsil scene (0.6) */
   GC_SHARE_DRAWN: 0.6,
   /** how high the dome rises over its span. A drawing choice */
@@ -56,7 +56,8 @@ const H = K.CELL_H, W = K.CELL_W_DRAWN;
 /** the dome: its cells from x = DOME_X0 to DOME_X1; the M cell at MX; the villus lining from VX0 */
 const DOME_X0 = -80, DOME_X1 = -8, MX = -44, VX0 = 6, NV = 6;
 const domeY = (x: number) => K.DOME_DRAWN * (1 - ((x - MX) / ((DOME_X1 - DOME_X0) / 2)) ** 2);
-const PLASMA_AT = [V(VX0 + W * 1.6, -14, 2), V(VX0 + W * 4.2, -17, -2)], LYMPH_AT = V(VX0 + 16, -70, -6);
+/** the lymph vessel: drawn running from the follicle's flank under the lamina propria, away towards the mesentery (from LYMPH_A to LYMPH_B) */
+const PLASMA_AT = [V(VX0 + W * 1.6, -14, 2), V(VX0 + W * 4.2, -17, -2)], LYMPH_A = V(DOME_X1 + 4, -44, -6), LYMPH_B = V(VX0 + NV * W + 4, -44, -6);
 
 function peyer() {
   const { U } = K, rand = rng(73), b = K.BEAD_DRAWN / 2;
@@ -95,12 +96,20 @@ function peyer() {
     pts.push(new THREE.Vector2(SX1, SY0), new THREE.Vector2(SX0, SY0));
     return new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth, bevelEnabled: false, curveSegments: 1 }).translate(0, 0, z);
   };
-  const follicle = section(FR, -12, 3), gc = section(FR * K.GC_SHARE_DRAWN, -9.5, 0.6);
+  // the follicle's face is studded with the small lymphocytes it is packed with (B cells; drawn as low bumps, a few of
+  // its many), so that it reads as a mass of cells rather than a plain slab
+  const packed: THREE.BufferGeometry[] = [], rp = rng(91);
+  for (let k = 0; k < 400 && packed.length < 44; k++) {
+    const x = SX0 + 4 + rp() * (SX1 - SX0 - 8), y = SY0 + 4 + rp() * (K.SECTION_DEPTH_DRAWN - 4);
+    if ((x - fc.x) ** 2 + (y - fc.y) ** 2 > (FR - 4) ** 2) continue;
+    const r = (K.LYMPHOCYTE / 2) * 0.8; packed.push(blob(r, r, r * 0.35, x, y, -9, 8).toNonIndexed());
+  }
+  const follicle = merge([section(FR, -12, 3), ...packed]), gc = section(FR * K.GC_SHARE_DRAWN, -9.5, 0.6);
   // lymphocytes scattered in the dome, between follicle and lining (B cells, T cells)
   const lymphs: THREE.BufferGeometry[] = [];
   for (let k = 0; k < 40 && lymphs.length < 14; k++) { const x = DOME_X0 + 6 + rand() * (DOME_X1 - DOME_X0 - 12), y = -K.FOLLICLE_TOP_DRAWN + 4 + rand() * 14, z = -5 + rand() * 9; if (Math.abs(x - MX) < 9 && y > -6) continue; const r = K.LYMPHOCYTE / 2 * 0.8; lymphs.push(blob(r, r, r, x, y, z, 10)); }
   // the lymph vessel leaving the patch, running back into the depth
-  const lymph = new THREE.CylinderGeometry(K.LYMPH_DRAWN / 2, K.LYMPH_DRAWN / 2, 40, 18, 1, true).rotateX(Math.PI / 2).translate(LYMPH_AT.x, LYMPH_AT.y, LYMPH_AT.z);
+  const lymph = new THREE.CylinderGeometry(K.LYMPH_DRAWN / 2, K.LYMPH_DRAWN / 2, LYMPH_B.x - LYMPH_A.x, 18, 1, true).rotateZ(Math.PI / 2).translate((LYMPH_A.x + LYMPH_B.x) / 2, LYMPH_A.y, LYMPH_A.z);
   // ---- the villus lining at the right: cells, plasma cells below, dIgA, pIgR, vesicles, sIgA
   const vil: THREE.BufferGeometry[] = [], pigr: THREE.BufferGeometry[] = [], vesic: THREE.BufferGeometry[] = [], diga: THREE.BufferGeometry[] = [], siga: THREE.BufferGeometry[] = [];
   const dimer = (p: THREE.Vector3, s = 1) => { const out = [blob(b * s, b * 0.7 * s, b * 0.7 * s, p.x - b * 0.9 * s, p.y, p.z, 7), blob(b * s, b * 0.7 * s, b * 0.7 * s, p.x + b * 0.9 * s, p.y, p.z, 7), blob(b * 0.35 * s, b * 0.35 * s, b * 0.35 * s, p.x, p.y - b * 0.6 * s, p.z, 6)]; return out; };
@@ -141,13 +150,13 @@ function peyer() {
     { id: 'micro-pp-lymphs', name: 'B and T cells of the dome', kind: `${K.LYMPHOCYTE} µm`, cls: 'organ', color: [0.55, 0.6, 0.9], geometry: fin(merge(lymphs)), label: c(DOME_X1 - 12, -K.FOLLICLE_TOP_DRAWN + 18, 6),
       clue: 'Small round cells crowding between the lining and the follicle below: those that meet their antigen here start the gut\u2019s antibody response.',
       description: 'Lymphocytes of the dome and of the T-cell zones between follicles. Activated B cells move to the subepithelial dome to meet dendritic cells, then into the follicle (Wikipedia, Peyer\u2019s patch).' },
-    { id: 'micro-pp-follicle', name: 'Lymphoid follicle (its top)', kind: 'hundreds of µm across · the top of a section', cls: 'organ', color: [0.24, 0.26, 0.48], geometry: fin(follicle), label: c(DOME_X0 + 2, -K.FOLLICLE_TOP_DRAWN - 30, -8),
+    { id: 'micro-pp-follicle', name: 'Lymphoid follicle (its top)', kind: 'hundreds of µm across · the top of a section', cls: 'organ', color: [0.09, 0.09, 0.24], geometry: fin(follicle), label: c(DOME_X0 + 2, -K.FOLLICLE_TOP_DRAWN - 30, -8),
       clue: 'A ball of B cells in the wall of the last part of the small intestine, under a bulge of the lining: the inductive site of the gut\u2019s own antibody.',
       description: 'A B-cell follicle of the Peyer\u2019s patch, in the mucosa and extending into the submucosa. Peyer\u2019s patches are "primary inductive sites for antibody production in the gut, specifically IgA" (Wikipedia). Unlike a lymph node, a patch has no afferent lymph vessels: antigen comes in from the lumen, through the M cells, as in the tonsil. Only the top of a section through one follicle is drawn, as on a slide: it is hundreds of micrometres across, and its germinal centre lies deep in it.' },
     { id: 'micro-pp-gc', name: 'Germinal centre (switch to IgA)', kind: `drawn ${K.GC_SHARE_DRAWN} of the follicle's width · its top`, cls: 'organ', color: [0.46, 0.34, 0.66], geometry: fin(gc), label: c(MX + 6, fc.y + FR * K.GC_SHARE_DRAWN + 8, -8),
       clue: 'The core of the follicle where activated B cells multiply, sharpen their antibody and change its class to the one secreted onto linings.',
       description: 'In the germinal centre activated B cells, with T helper cells, multiply and refine their antibody, and switch class from IgM to IgA under TGF-β (Wikipedia, Peyer\u2019s patch). In adults B cells dominate the germinal centres.' },
-    { id: 'micro-pp-lymph', name: 'Efferent lymph vessel (to the mesenteric nodes)', kind: `drawn ${K.LYMPH_DRAWN} µm`, cls: 'vein', color: [0.85, 0.85, 0.7], geometry: fin(lymph), open: true, label: c(LYMPH_AT.x + 4, LYMPH_AT.y - K.LYMPH_DRAWN / 2 - 2, 8),
+    { id: 'micro-pp-lymph', name: 'Efferent lymph vessel (to the mesenteric nodes)', kind: `drawn ${K.LYMPH_DRAWN} µm`, cls: 'vein', color: [0.22, 0.23, 0.17], geometry: fin(lymph), open: true, label: c((LYMPH_A.x + LYMPH_B.x) / 2 + 10, LYMPH_A.y - K.LYMPH_DRAWN / 2 - 2, 8),
       clue: 'The channel by which newly switched B cells leave the patch: through the nodes of the mesentery, the thoracic duct and the blood, they come back to the lining of the gut.',
       description: 'Lymph leaves the patch to the mesenteric lymph nodes, where the response is amplified; the activated lymphocytes "return through the thoracic duct and blood to the gut" (Wikipedia, Peyer\u2019s patch) and settle in the lamina propria of the whole gut as IgA plasma cells. Drawn as a short piece.' },
     { id: 'micro-pp-villus', name: 'Villus lining (makes the receptor)', kind: `${H} µm tall · drawn ${W} µm wide`, cls: 'organ', color: [0.5, 0.42, 0.32], geometry: fin(merge(vil)), label: c(VX0 + NV * W - 4, H + 5, 7),
@@ -177,7 +186,7 @@ function peyer() {
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size. The lining cells are ${H} µm tall, as in the villus scene, but drawn ${W} µm wide, wider than life, so that each can be seen; a lymphocyte is ${K.LYMPHOCYTE} µm and a plasma cell ${K.PLASMA[0]} × ${K.PLASMA[1]} µm.`,
-    `Off scale: the antibodies and receptors are beads about ${K.BEAD_DRAWN} µm across, about a hundred times too large; the follicle is drawn as the top of a section, a flat slab behind the cells, and the dome is lower and the lining flatter than in life. The villus beside the dome stands for the villi round a patch; its height is not drawn. The microvilli are ${MICROVILLUS_UM} µm long, as in the absorptive cell scene, but drawn about four times too thick and far fewer.`,
+    `Off scale: the antibodies and receptors are beads about ${K.BEAD_DRAWN} µm across, about a hundred times too large; the follicle is drawn as the top of a section, a flat slab behind the cells studded with a few of its lymphocytes, and the dome is lower and the lining flatter than in life. The villus beside the dome stands for the villi round a patch; its height is not drawn. The microvilli are ${MICROVILLUS_UM} µm long, as in the absorptive cell scene, but drawn about four times too thick and far fewer.`,
     'Simplified: one M cell, a few dendritic cells and lymphocytes stand for many; the T-cell zones between follicles, the high endothelial venules and the mucus layer are not drawn.',
   ];
   return { parts, facts };
@@ -193,7 +202,7 @@ function induction(): Motion {
   const antigen: Vec3[] = [throughM, [MX, my + H - 2, 3], [MX - 0.5, pocketY + 10, 3], [MX - 1, pocketY + 2, 3], [MX - 1, -2, 3]];
   const gcTop = -K.FOLLICLE_TOP_DRAWN - K.FOLLICLE_R_DRAWN * (1 - K.GC_SHARE_DRAWN);
   const toFollicle: Vec3[][] = [[[MX - 1, -2, 3], [MX - 8, -14, 3], [MX - 4, -K.FOLLICLE_TOP_DRAWN - 30, -6], [MX + 2, gcTop - 6, -8]]];
-  const leave: Vec3[] = [[MX + 2, gcTop - 6, -8], [MX + 24, gcTop + 8, -6], [LYMPH_AT.x, LYMPH_AT.y + 2, -6], [LYMPH_AT.x, LYMPH_AT.y, -26]];
+  const leave: Vec3[] = [[MX + 2, gcTop - 6, -8], [MX + 24, gcTop + 8, -6], [LYMPH_A.x, LYMPH_A.y, LYMPH_A.z], [LYMPH_B.x, LYMPH_B.y, LYMPH_B.z]];
   const secrete: Vec3[][] = PLASMA_AT.map((p, k) => [[p.x + 3, p.y + 4, p.z], [p.x + 2 + k * 6, -5, 3], [VX0 + W * (1.5 + k * 2.5), -0.5, 3]]);
   const across: Vec3[][] = [0, 1, 2, 3].map((k) => { const x = VX0 + W / 2 + (k + 1) * W - W * 0.25; return [[x, 1, 3], [x - 0.5, 12, 3.2], [x + 0.5, 24, 3.2], [x, H + 0.5, 3]]; });
   const coat: Vec3[][] = [0, 1, 2].map((k) => [[VX0 + W * (1 + k * 2), H + 1, 3], [VX0 + 6 + k * 16, H + 5, 3.4], [VX0 + 10 + k * 16, H + 8.6, 3.6]]);
@@ -249,7 +258,7 @@ function induction(): Motion {
 }
 
 export const scene: MicroScene = {
-  key: 'peyer', title: 'Peyer\'s patch and secretory IgA', view: [0.15, 0.25, 1], build: peyer, motion: induction(), study: ['immune', 'digestive'],
+  key: 'peyer', title: 'Peyer\'s patch and secretory IgA', view: [0.15, 0.45, 1], build: peyer, motion: induction(), study: ['immune', 'digestive'],
   names: ["Follicle-associated epithelium (the dome)", "M cell (microfold cell)", "Lymphocytes in the M-cell pocket", "Dendritic cells of the dome", "B and T cells of the dome", "Lymphoid follicle (its top)", "Germinal centre (switch to IgA)", "Efferent lymph vessel (to the mesenteric nodes)", "Villus lining (makes the receptor)", "Lamina propria", "IgA plasma cells (lamina propria)", "Dimeric IgA with J chain", "Polymeric Ig receptor (pIgR)", "Transcytotic vesicles", "Secretory IgA (with secretory component)", "Bacteria in the lumen"],
   of: () => false,
   blurb: "A Peyer's patch of the ileum: the dome with its M (microfold) cell, the dendritic cells and the follicle where B cells switch to IgA; and beside it plasma cells making dimeric IgA with its J chain, the polymeric Ig receptor carrying it across the lining, and secretory IgA coating bacteria in the lumen.",
