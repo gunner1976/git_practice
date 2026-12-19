@@ -1009,7 +1009,14 @@ is posed as if seated (drawn) and its lines carried into that pose, and knee-ext
 149.8 ms later (Dixon and Howe 2005), about 8° for a drawn 2 m/s tap (Tham 2013); in the withdrawal reflex the right leg
 lifts at hip, knee and ankle (drawn angles). The electromechanical delay, about 45 ms, is worked out from two groups'
 latencies. The knee jerk also sends the spindle's report up the posterior spinocerebellar tract to the right cerebellum,
-and the biceps' motor neurons sit at C5–C6.
+ending in its anterior lobe (the anterior quadrangular lobule; the paramedian, biventral lobule is lit too), not the tonsil,
+and the biceps' motor neurons sit at C5–C6. The knee jerk's synapse is now drawn at L4 (as the cord and spindle scenes
+draw it; the reflex is L2–L4, chiefly L3–L4). A sixth state, **06 Upper against lower motor neuron lesions**, sends the same
+command and the same tap three times: normal; with a lesion in the internal capsule (the command stops, the reflex is
+released and repeats: hyperreflexia and a drawn clonus, with spasticity and the Babinski sign in the text); and with a
+lesion of the anterior horn at L4 (nothing leaves: flaccid, areflexic, wasting, fasciculation). Its quiz is "Upper and
+lower motor neuron lesions". Where one part is lit more than once in a state, its colours are now merged into one track
+(one shader slot a part).
 
 Open **Nervous system** (`#nervous`) and press play: signals travel as pulses along the atlas's own nerves and spinal
 tracts, sensory (afferent, cyan) up to the brain and motor (efferent, orange) down from it, inhibitory (violet) inside
@@ -1021,7 +1028,7 @@ the thalamus and the sensory and motor cortex light as a signal arrives. The vie
 - **The five states.** 01 touch and reach (right middle fingertip, median nerve, Aβ, dorsal column–medial lemniscus,
   crossing in the medulla, left thalamus and postcentral gyrus; then left precentral gyrus, corticospinal tract crossing
   at the pyramids, anterior horn at C5–C6, musculocutaneous nerve, biceps); 02 the knee jerk (Ia afferent up the femoral
-  nerve, one synapse in the anterior horn at L3, back to the quadriceps; a collateral through an inhibitory interneuron to
+  nerve, one synapse in the anterior horn at L4, back to the quadriceps; a collateral through an inhibitory interneuron to
   the hamstrings; the dorsal column to the cortex, which hears of it after the reflex has been sent); 03 the withdrawal
   reflex (a tack under the right sole: Aδ up the tibial and sciatic nerves, interneurons, right hamstrings contract and
   quadriceps relax, the left quadriceps contracts: crossed extensor; pain crosses in the cord and climbs the left
@@ -1032,7 +1039,7 @@ the thalamus and the sensory and motor cortex light as a signal arrives. The vie
   fasciculi, lateral spinothalamic and lateral corticospinal tracts and its grey horns (each modelled as one mesh for
   both sides, so each side is taken from its own half). Drawn: everything inside the brainstem and brain (the atlas has
   the nuclei and gyri but not the medial lemniscus, internal capsule or decussations as tracts), the lumbar and sacral
-  roots in the canal, the heights of segments L3 and S1 above the conus, the hand and leg areas of the gyri (by a stated
+  roots in the canal, the heights of segments L4 and S1 above the conus, the hand and leg areas of the gyri (by a stated
   rule), and the last link from a nerve into its muscle.
 - **Speeds and times.** Fibre ranges from Henley, *Foundations of Neuroscience*, Table 21.1 (Aα/Ia 80–120, Aβ 35–75,
   Aδ 5–30, C 0.5–2 m/s); the value used inside each range is a named `_DRAWN` choice. Motor axons: measured motor
@@ -1366,18 +1373,26 @@ On both bodies (the skin regions have the same names).
 ### Motion of the body: vision
 
 **Eye movements** (opened organ *Eye movements*: both eyes with their six muscles, lids, nerves III, IV, V1, VI, VII
-and the brainstem nuclei). Four states: (01) the H test by saccades, each lasting 37 + 2.7 ms per degree (the main
-sequence, Baloh et al. via Duchowski 2017), the torsion in oblique gaze computed by Listing's law, the yoke muscles lit with
+and the brainstem nuclei). Four states: (01) the H test by saccades, each lasting 23 + 2.7 ms per degree (the main
+sequence by search coils, Collewijn et al. 1988, via Duchowski 2017; Baloh's 37 + 2.7 ms is shown beside it as the upper
+end of the measured range), the torsion in oblique gaze computed by Listing's law, the yoke muscles lit with
 a burst then a steady firing, the abducens–MLF–oculomotor pathway for horizontal gaze; (02) convergence for near, each eye
 turned by the angle computed from this body's eyes for the measured near point (about 9.4° at 18 cm here; 63 mm between
 the pupils), with the pupils narrowing (drawn share); (03) the vestibulo-ocular reflex, gain 1 (McGarvie 2015), on the
-hearing state's drawn head turn; (04) the corneal reflex: V1 in, both facial nuclei, VII out, both upper lids closing in
+hearing state's drawn head turn; (04) the corneal reflex: V1 in, both facial nuclei, VII out (latency drawn at 42 ms, a
+little longer than the 31–35 ms R2 of the electrical blink reflex, as a 1985 comparison found), both upper lids closing in
 90 ms (inside the measured 75–100 ms, Willett 2023) and opening twice as slowly. Each globe is turned whole at its centre
 by a `limbs` track of kind `part`; the muscles and nerves behind it are eased out over 20 mm, so they stretch (a drawn
 rule; the muscles' front ends are laid on the scanned globe, see "The eyes", so they turn with it). The lids are a drawn turn
 about a point found so the margin clears the cornea. The light reflexes now light only a drawn sphincter band at the
 pupil's edge, and place the ciliary ganglion by one rule in every state. The sclera has drawn conjunctival vessels and an
-uneven tone (materials.ts, `SCLERA_DRAWN`).
+uneven tone (materials.ts, `SCLERA_DRAWN`). The Eye has a state **Dark: the pupil widens (sympathetic)**: the light goes
+off, the sphincter lets go and the dilator pulls (the whole iris lit orange, since the scanned iris has no separate
+dilator; the older atlas has only a labelled point for it), the drawn long ciliary nerves carry the sympathetic signal,
+and the pupil widens from 4.38 mm (Rattan 2024) to 5.63 mm, the dark-adapted mean at 19–40 years (Biçer et al. 2022,
+PMC9789821), at the measured 1.13 mm/s; then the light returns. Its text covers Horner syndrome and the drugs of the pupil.
+The three-neuron pathway itself is in the organ **Autonomic nervous system** (below). The H test is asked in the quiz
+"Eye movements: muscles and nerves", and the twelve cranial nerves (function, foramen, lesion) in "Cranial nerves".
 
 Open the organ **Eye** (Browse, or a double tap on an eye) and press play; or open **Visual pathway** for the two eyes
 with the stations of the brain they reach. Two motions, `vision` and `visualpath`, in `web/src/bodymotion/vision.ts`.
@@ -1431,7 +1446,13 @@ The pitch state now places each tone by Greenwood's human function, F = 165.4 (1
 (via Sridhar et al. 2006): 8 kHz at 19 %, 1 kHz at 60 % and 125 Hz at 90 % of the length from the base. A fourth state
 shows the acoustic (stapedius) reflex: the stapedius is drawn (the atlas has neither it nor the tensor tympani), its latency
 and the cut in the ossicles' swing are drawn. The head-turn state's graph shows the eyes turning back as the head turns
-(the VOR); the eyes themselves move in the *Eye movements* organ.
+(the VOR); the eyes themselves move in the *Eye movements* organ. A tap on a semicircular canal, an ampulla or the
+vestibule now goes down to a microscope scene of its own, **Balance: crista and macula** (micro/vestibular.ts, schematic):
+a crista ampullaris with its cupula, and a patch of utricular macula with its otolithic membrane, otoconia and striola,
+type I (calyx) and type II (bouton) hair cells and the vestibular nerve; its motion bends the cupula with a head turn and
+slides the membrane with a tilt (the bends drawn thousands of times larger than life). Sizes: the human utricular macula
+4.30 mm² (Tribukait and Rosenhall 2001), 40–70 stereocilia a bundle and otoconia 1–50 µm (vertebrates; Wikipedia,
+Otolith); the cell heights are drawn. The head-turn phase of the Ear offers the scene. The cochlea is still offered beside it.
 
 Open the organ **Ear** and press play; or **Auditory pathway** for both inner ears with the stations of the brainstem
 and cortex. Two motions, `hearing` and `auditorypath`, in `web/src/bodymotion/hearing.ts`, labelled **schematic**.
@@ -1464,6 +1485,49 @@ and cortex. Two motions, `hearing` and `auditorypath`, in `web/src/bodymotion/he
   their first states.
 - **Organ added:** **Auditory pathway** (both ears' ossicles, eardrums and inner ears, the vestibulocochlear nerves, the
   cochlear nuclei, inferior colliculi, medial geniculate bodies and transverse temporal gyri), from the list only.
+
+### Motion of the body: the autonomic nervous system
+
+Open the organ **Autonomic nervous system** (from the list) and press play. `web/src/bodymotion/autonomic.ts`, three
+states, each a **schematic** sequence of steps held 4.2 s (the order is right; the timing is not to scale, and the scale
+line gives the real fibre speeds: preganglionic group B 3–14 m/s, postganglionic C 0.5–2 m/s).
+
+- **01 Fight or flight: sympathetic.** Hypothalamus and brainstem → the intermediolateral nucleus over T1–L2 (the atlas's
+  mesh runs the whole cord, so only that stretch is lit) → ventral roots and white rami (drawn) → the chain (the atlas's
+  trunk and ganglia; about 23 ganglia a side) → the superior cervical ganglion (drawn at the top of the trunk) and along
+  the internal carotid artery to the eye; the cardiac nerves to the SA node and ventricle (β₁), the bronchi (β₂); the
+  greater (T5–T9) and lesser (T10–T11) splanchnic nerves through the chain to the coeliac and superior mesenteric
+  ganglia (drawn beside their arteries' roots): the stomach slowed, the liver making glucose; straight to the adrenal
+  medulla, a modified ganglion, whose adrenaline (about 85 % of what it releases) reaches the organs by the blood; grey
+  rami to a sweat gland (sympathetic but cholinergic, muscarinic) and the bladder (detrusor relaxed β₃, internal
+  sphincter closed α₁). A readout lists the transmitter and receptor at each synapse.
+- **02 Rest and digest: parasympathetic.** III (Edinger–Westphal → ciliary ganglion → sphincter and ciliary muscle), VII
+  (superior salivatory → pterygopalatine and submandibular ganglia → lacrimal and submandibular glands), IX (inferior
+  salivatory → otic ganglion → parotid), X (dorsal motor nucleus and nucleus ambiguus → heart M₂, airways M₃, stomach),
+  S2–S4 (pelvic splanchnic nerves, the atlas's on the female pelvis, drawn on the male → bladder and rectum).
+- **03 The pupil widens: three neurons (Horner).** Hypothalamus → ciliospinal centre at C8–T2 → up the chain to the
+  superior cervical ganglion → on the internal carotid artery and V1 to the dilator; Horner syndrome and the drugs.
+- **Drawn.** The central descending path, the rami, the splanchnic and cardiac nerves, the ganglia the atlas lacks, the
+  salivatory nuclei, a sweat gland of the back (a mark), and the heights of the cord segments (`SEGMENT_AT_DRAWN`: the
+  textbook offsets between segments and vertebrae, e.g. L1–L2 opposite T11–T12). Only the right side's pathways are drawn.
+- **Sources.** OpenStax A&P 2e 15.1 (transmitters, receptors, chain, prevertebral ganglia, adrenal medulla, terminal
+  ganglia); Wikipedia: Sympathetic nervous system (T1–L2, sweat glands), Greater splanchnic nerve, Adrenal medulla (85 %),
+  Horner's syndrome, Group B nerve fiber; Henley Table 21.1 (C fibres); Moore (S2–S4, segment offsets).
+- **Shader slots.** At most 14 (13, 14 and 6). Leaving the organ puts every mesh back (checked: position, turn, scale,
+  colour and visibility of all 3,333 meshes the same before and after).
+- **Quiz.** "Autonomic nervous system: sympathetic and parasympathetic" (nervous view), asked on state 01's steps.
+
+### Motion of the body: cerebrospinal fluid
+
+Open the organ **Ventricles and CSF** (the ventricles, choroid plexuses, brainstem and venous sinuses, without the rest of
+the brain) and press play: `web/src/bodymotion/csf.ts`, one **schematic** state in seven steps: made by the choroid
+plexus of the lateral ventricles → the interventricular foramina (drawn where each lateral ventricle comes closest to
+the third) → the third ventricle → the aqueduct → the fourth ventricle → the median and lateral apertures (drawn on its
+mesh; a little goes down the central canal) → the subarachnoid space (a drawn bow: the atlas has no arachnoid) → the
+arachnoid granulations (marks on the superior sagittal sinus) → the transverse and sigmoid sinuses → the internal
+jugular vein. Numbers: about 500 mL made a day (OpenStax A&P 2e 13.3); 125–150 mL present, 67–80 % from the plexus, an
+opening pressure of 10–18 cmH₂O (Wikipedia, Cerebrospinal fluid); turnover 3.3–4 times a day, computed. The text covers
+communicating and non-communicating hydrocephalus and normal-pressure hydrocephalus. 8 shader slots.
 
 ### Motion of the body: how to add one
 

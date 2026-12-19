@@ -55,6 +55,18 @@ function cord() {
     vr.push(tube([V(3.2, -3.3, zr), V(6.5, -3.6, zr), V(12.5, -2.1, zr), J].map(m), S.VROOT / 2, 10, 5));
     nerve.push(tube([J, V(20.5, 0.5, zr), V(E, 0.2, zr)].map(m), S.NERVE / 2, 12, 5), tube([V(20.3, 0.5, zr), V(21.8, 3.2, zr - 1), V(22.4, 5.4, zr - 2.6)].map(m), 0.8, 8, 5));
   }
+  // a break mark across both roots of each side, before the ganglion: the roots of the L4 segment (at about the T11-T12
+  // vertebrae) run more than ten centimetres down the cauda equina to the L4-L5 foramen, left out here (two thin discs
+  // across each root, the usual drawn sign of a part cut short)
+  const brk: THREE.BufferGeometry[] = [];
+  const disc = (p: THREE.Vector3, q: THREE.Vector3, r: number, off: number) => {
+    const d = q.clone().sub(p).normalize(), c = p.clone().lerp(q, 0.5).addScaledVector(d, off);
+    return new THREE.CylinderGeometry(r, r, 0.14, 20).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d)).translate(c.x, c.y, c.z);
+  };
+  for (const s of [1, -1]) {
+    const m = (v: THREE.Vector3) => new THREE.Vector3(v.x * s, v.y, v.z);
+    for (const off of [-0.3, 0.3]) brk.push(disc(m(V(5.2, 4.3, zr)), m(V(7.8, 3.9, zr)), S.DROOT / 2 + 0.45, off), disc(m(V(6.5, -3.6, zr)), m(V(12.5, -2.1, zr)), S.VROOT / 2 + 0.45, off));
+  }
   const dura = new THREE.CylinderGeometry(1, 1, 3, 48, 1, true).scale(a + 2.2, 1, b + 2).rotateX(Math.PI / 2).translate(0, 0, z0 + 1.5);
   // one reflex arc, on the right, drawn on the cut face: far thicker than life
   const zf = z1 + 0.12, zd = zr + S.DROOT / 2 + 0.1, zv = zr + S.VROOT / 2 + 0.1, zn = zr + S.NERVE / 2 + 0.1, zg = zr + S.DRG[1] / 2 + 0.1, r = 0.09;
@@ -92,6 +104,8 @@ function cord() {
     { id: 'micro-sc-nerve', name: 'Spinal nerve', kind: `${mm(S.NERVE)} · mixed`, cls: 'organ', color: [0.62, 0.55, 0.2], geometry: fin(merge(nerve)), label: at(V(-21, 0.4, zr + S.NERVE / 2)),
       clue: 'Formed where the two roots join, so it carries fibres going both ways. There are 31 pairs.',
       description: 'The two roots join into a mixed nerve, sensory and motor, which leaves between two vertebrae and at once divides into a small dorsal ramus (to the back) and a large ventral ramus (to the limbs and the front of the trunk). 31 pairs: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral, 1 coccygeal.' },
+    { id: 'micro-sc-break', name: 'Break: roots cut short', kind: 'more than 10 cm left out', cls: 'organ', color: [0.85, 0.85, 0.82], geometry: fin(merge(brk)), label: at(V(-6.5, 5.6, zr + S.DROOT / 2)),
+      description: 'The cord ends at about the L1-L2 vertebrae, so this L4 segment lies at about the T11-T12 vertebrae. Its dorsal and ventral roots run down more than ten centimetres in the cauda equina, in the subarachnoid space, to the L4 dorsal root ganglion and spinal nerve in the L4-L5 intervertebral foramen (Moore, Clinically Oriented Anatomy, ch. 4). Here they are cut short at these marks and the ganglion is drawn beside the segment. That is why a disc that bulges at L4-L5 presses on roots far below the segment they come from, and why damage in the lower canal (cauda equina syndrome) affects many roots at once.' },
     { id: 'micro-sc-dura', name: 'Dura mater', kind: 'outer covering, cut back', cls: 'organ', color: [0.36, 0.34, 0.4], geometry: fin(dura), open: true, label: at(V(-(a + 2.2) * 0.7, (b + 2) * 0.72, z0 + 3)),
       clue: 'The tough outermost of the three coverings of the cord and brain.',
       description: 'The outermost and toughest of the three meninges: dura mater, arachnoid mater, pia mater. The cerebrospinal fluid is in the subarachnoid space, between the arachnoid and the pia, which clings to the cord. Outside the dura, in the spinal canal, is the epidural space. Only the dura is drawn, cut back.' },
@@ -169,7 +183,7 @@ function reflexArc(): Motion {
 
 export const scene: MicroScene = {
   key: 'cord', title: 'Spinal cord (L4) and the knee jerk', view: [0.2, 0.3, 1], study: ['nervous'], organ: ['Spine'], build: cord, motion: reflexArc(),
-  names: ["Dorsal horn", "Ventral horn", "Intermediate grey matter", "White matter", "Central canal", "Dorsal root", "Dorsal root ganglion", "Ventral root", "Spinal nerve", "Dura mater", "Sensory neuron", "Motor neuron", "Interneuron"],
+  names: ["Dorsal horn", "Ventral horn", "Intermediate grey matter", "White matter", "Central canal", "Dorsal root", "Dorsal root ganglion", "Ventral root", "Spinal nerve", "Break: roots cut short", "Dura mater", "Sensory neuron", "Motor neuron", "Interneuron"],
   of: (o) => /^spinal cord/i.test(o.name),
   blurb: 'A lumbar segment of the spinal cord (L4, the level of the knee jerk) cut across: grey and white matter, the two roots and the ganglion of its spinal nerve, and the three neurons of the reflex.',
 };

@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (748 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (750 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (22 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (201)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (203)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -229,12 +229,12 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per nanometre: 4 million times life size | `U: 0.004` |  | choice |
-| the double helix: across, and the rise of one base pair along it | `DNA: 2.0, RISE: 0.34` | 2.0 nm wide with its atoms and a rise of 0.33 nm a base pair, measured in this project from the coordinates of PDB 7K5X; the scene uses the textbook rise of 0.34 nm (see the DNA scene); the textbook figures for B-DNA are 2 nm and 0.34 nm, with 10.5 base pairs a turn | measured |
+| the double helix: across, and the rise of one base pair along it | `DNA: 2.0, RISE: 0.34` | 2.0 nm wide with its atoms and a rise of 0.338 nm a base pair, measured in this project from the coordinates of PDB 7K5X; the scene uses the textbook rise of 0.34 nm (see the DNA scene); the textbook figures for B-DNA are 2 nm and 0.34 nm, with 10.5 base pairs a turn | measured |
 | base pairs in one turn of B-DNA | `TURN: 10.5` | 10.5 in solution (the DNA scene measures 10.2 on the nucleosome, where the helix is bent) | reference |
 | a single strand drawn, across. A drawing: a single strand is about 1 nm across | `STRAND_DRAWN: 0.8` |  | choice |
 | the enzymes drawn, across: the helicase ring, a DNA polymerase, primase, the clamp, ligase, RNA polymerase II, and one spliceosome subunit | `HELICASE: 13, POL: 10, PRIMASE: 8, CLAMP: 8, LIGASE: 7, POLII: 14, SNRNP: 9` | in the sense that each is drawn near the size of the real machine: the MCM2-7 helicase ring is about 13 nm across, a DNA polymerase about 10 nm, the sliding clamp about 8 nm with a 3.5 nm hole, RNA polymerase II about 14 nm, the whole spliceosome about 25 nm. Their shapes are not measured | measured |
 | an Okazaki fragment, bases | `OKAZAKI: [100, 200]` | about 100 to 200 bases in eukaryotes, roughly the length of DNA on one nucleosome | reference |
-| how fast a replication fork moves in human cells, kilobases a minute | `FORK_KB_MIN: [1, 3]` | about 1 to 3 kb/min by single-molecule work, depending on cell type and the stage of S phase; DNA combing of HeLa cells gives a mean of about 0.7 kb/min with a maximum of 2.0, and BioNumbers gives 2 to 3 kb/min for human forks in a review (Méchali 2010) (BioNumbers-indexed studies; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111770 (human 2-3 kb/min, Méchali 2010) and id=111200 (mean 1.46 kb/min in keratinocytes by DNA combing)) | measured |
+| how fast a replication fork moves in human cells, kilobases a minute | `FORK_KB_MIN: [0.5, 2]` | about 1 to 3 kb/min by single-molecule work, depending on cell type and the stage of S phase; DNA combing of HeLa cells gives a mean of about 0.7 kb/min with a maximum of 2.0, and BioNumbers gives 2 to 3 kb/min for human forks in a review (Méchali 2010) (BioNumbers-indexed studies; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111770 (human 2-3 kb/min, Méchali 2010) and id=111200 (mean 1.46 kb/min in keratinocytes by DNA combing)) | measured |
 | how fast RNA polymerase II reads, kilobases a minute | `POLII_KB_MIN: [1.25, 3.13]` | median 1.25 kb/min in three human cell lines and about 1.75 in two others by BruDRB-seq (BioNumbers 111271; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111271); median 3.13 kb/min in HEK293 cells by another assay (BioNumbers 111212) | measured |
 | the ends of an intron, and the share of human genes that are spliced in more than one way | `ALT_SPLICED: 95` | almost every intron begins GU and ends AG, with a branch-point adenine about 20 to 50 bases before the end; about 95 per cent of human genes with more than one exon are alternatively spliced | reference |
 
@@ -500,6 +500,15 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | a human cochlea, for comparison: turns, the mean and the range of 15; inner hair cells, from and to; length of the row (mm) | `HUMAN: [2.63, 2.4, 2.9, 3000, 3500, 35] as number[]` | 2.63 turns, 876 to 1,051 degrees (Danielian et al. 2020, Hear Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC7100312/); 3,000 to 3,500 (Pujol, Journey into the World of Hearing: Inner hair cells; https://www.cochlea.eu/en/hair-cells/inner-hair-cells-ihcs); about 35 mm, as in the scene "Organ of Corti (hearing)" | measured |
 | the row of inner hair cells of other mice, long (mm) | `MICE: [5.23, 0.24, 23]` | 5.23, standard deviation 0.24, n = 23, CBA/J strain (Muniak et al. 2013, J Comp Neurol; https://pmc.ncbi.nlm.nih.gov/articles/PMC3992438/) | measured |
 
+## Balance: crista and macula
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 2,500 times life size | `U: 2.5e-3` |  | choice |
+| the human utricular macula, its area in mm2 (only a patch of it is drawn; its width across, if it were round, is computed below) | `MACULA_MM2: 4.3` | "The mean area of 39 maculae from adults and children was 4.30 ± 0.30 (SD) mm2" (Tribukait and Rosenhall 2001, Audiol Neurootol 6:98, abstract; https://karger.com/aud/article/6/2/98/44594/) | measured |
+| a hair cell's bundle (stereocilia, with one kinocilium), and the otoconia across, um | `STEREO: [40, 70], OTOCONIA_UM: [1, 50]` | "40 to 70 stereocilia and one kinocilium"; otoconia "between 1 and 50" µm across, of calcium carbonate in a gelatinous matrix (Wikipedia, Otolith, CC BY-SA 4.0; https://en.wikipedia.org/wiki/Otolith). Drawn: 7 stereocilia a bundle, otoconia 4–12 µm | measured |
+| the width of the patch of each organ drawn, the hair cells' height, the bundle's tallest stereocilium and the kinocilium, the gel and crystal layers of the otolithic membrane, the height of the cupula drawn (cut short: it spans the whole ampulla), µm. Drawn | `PATCH_DRAWN: 110, CELL_H_DRAWN: 30, STEREO_MAX_DRAWN: 8, KINO_DRAWN: 12, GEL_DRAWN: [10, 20], CRYSTAL_DRAWN: [20, 30], CUPULA_DRAWN: 85` |  | choice |
+
 ## Taste bud
 
 | Size | In the model | Published | Status |
@@ -573,7 +582,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | a working (extrafusal) muscle fibre, across | `EXTRA: 55` | human muscle fibres are commonly 40 to 80 µm across (as in the skeletal muscle fibre scene) | measured |
 | the Golgi tendon organ: long, and across | `GTO: [1000, 120]` | about 1 mm long and about 100 to 120 µm across (Kandel ch. 31) | reference |
 | how many working fibres end in one tendon organ | `GTO_FIBRES: [5, 25]` | the collagen bundle of a tendon organ is joined to a fascicle of about 5 to 25 muscle fibres, from several motor units, and one organ can signal the twitch of one of the 10 to 15 motor units that feed it (Jami 1988, Arch Int Physiol Biochim; https://pubmed.ncbi.nlm.nih.gov/2463816/; read as its abstract) | measured |
-| the nerve fibres, across (µm), and how fast they conduct (m/s): Ia, II, Ib, gamma, alpha | `IA: [15, 72, 120] as number[], II: [9, 36, 72] as number[], IB: [16, 80, 120] as number[], GAMMA: [5, 12, 48] as number[], ALPHA: [14, 72, 120] as number[]` | group Ia 12-20 µm at 72-120 m/s; group II 6-12 µm at 36-72 m/s; group Ib 13-20 µm at 80-120 m/s; gamma motor 2-8 µm at 12-48 m/s; alpha motor 12-20 µm at 72-120 m/s (the classical table of fibre groups, Kandel ch. 31 and Erlanger and Gasser's classes) | reference |
+| the nerve fibres, across (µm), and how fast they conduct (m/s): Ia, II, Ib, gamma, alpha | `IA: [15, 72, 120] as number[], II: [9, 36, 72] as number[], IB: [16, 80, 120] as number[], GAMMA: [5, 12, 48] as number[], ALPHA: [14, 50, 61] as number[]` | group Ia 12-20 µm at 72-120 m/s; group II 6-12 µm at 36-72 m/s; group Ib 13-20 µm at 80-120 m/s; gamma motor 2-8 µm at 12-48 m/s; alpha motor 12-20 µm at 72-120 m/s (the classical table of fibre groups, Kandel ch. 31 and Erlanger and Gasser's classes, measured in the cat). The alpha speed shown is the human one: healthy motor conduction velocities 50.1 (tibial) to 60.6 (ulnar) m/s (Alanazy et al. 2020, Table 2, the figures the Nerve signals motion uses; https://pmc.ncbi.nlm.nih.gov/articles/PMC8015621/) | reference |
 
 ## Membrane currents of the endocardial cell
 
