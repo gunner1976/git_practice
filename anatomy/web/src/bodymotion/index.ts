@@ -30,7 +30,7 @@ import { urinary } from './urinary.ts';
 import { lymph } from './lymph.ts';
 import { thermo } from './thermo.ts';
 import { immune } from './immune.ts';
-import { vision, visualPath } from './vision.ts';
+import { eyeMoves, vision, visualPath } from './vision.ts';
 import { hearing, auditoryPath } from './hearing.ts';
 
 /** What a body motion is built from: the body as it stands at this moment. */
@@ -68,4 +68,4 @@ export interface BodyMotion {
   choose?(v: string | null): void;
 }
 
-export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat, gait, digestion, nerves, reproduction, endocrine, urinary, lymph, muscleAction, thermo, immune, vision, visualPath, hearing, auditoryPath];
+export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat, gait, digestion, nerves, reproduction, endocrine, urinary, lymph, muscleAction, thermo, immune, vision, visualPath, eyeMoves, hearing, auditoryPath];

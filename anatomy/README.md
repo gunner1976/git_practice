@@ -748,6 +748,12 @@ OpenStax A&P 2e tables 22.2 and 22.3). `web/src/bodymotion/airflow.ts`.
 
 ### Motion of the body: digestion
 
+Chewing and swallowing now has the jaw's forward glide (drawn 2 mm) and its swing to the working side (9.49 mm chin range,
+Pasinato 2017), alternating every two strokes; the larynx (thyroid, cricoid, arytenoids) rises with the hyoid; the
+arytenoids swing in to show the vocal folds closing first; the epiglottis folds last; the tongue presses tip first, then
+back; and breathing pauses for 0.78 s within an exhalation (Valenzano 2020), shown in a graph. Colonic transit is the
+measured mean, 35 h (Metcalf 1987).
+
 The fourth motion of the body follows a meal: open **Digestive system** (`#digestive`) and press play. The view now also
 shows the mandible, the teeth and the hyoid (half see-through, so the pharynx shows behind them) and the epiglottis, which the swallow moves. `web/src/bodymotion/digestion.ts`,
 its lines in `web/src/bodymotion/gutpath.ts`. Every state is labelled **schematic**; each note says what is measured.
@@ -896,6 +902,14 @@ a synapse), so a lane may be timed in any units, the warped time of a phase-by-p
 only between leaving and arriving, and always (the lite governor thins only steady streams).
 
 ### Motion of the body: nerve signals
+
+The limbs now move after the signals (a `limbs` track, joint centres from gait.ts's `side`; the limb bones are fetched,
+not drawn): the right arm reaches in touch-and-reach (drawn 60° at the elbow, minimum jerk); in the knee jerk the right leg
+is posed as if seated (drawn) and its lines carried into that pose, and the kick begins 62.6 ms after the tap and peaks
+149.8 ms later (Dixon and Howe 2005), about 8° for a drawn 2 m/s tap (Tham 2013); in the withdrawal reflex the right leg
+lifts at hip, knee and ankle (drawn angles). The electromechanical delay, about 45 ms, is worked out from two groups'
+latencies. The knee jerk also sends the spindle's report up the posterior spinocerebellar tract to the right cerebellum,
+and the biceps' motor neurons sit at C5–C6.
 
 Open **Nervous system** (`#nervous`) and press play: signals travel as pulses along the atlas's own nerves and spinal
 tracts, sensory (afferent, cyan) up to the brain and motor (efferent, orange) down from it, inhibitory (violet) inside
@@ -1195,6 +1209,20 @@ On both bodies (the skin regions have the same names).
 
 ### Motion of the body: vision
 
+**Eye movements** (opened organ *Eye movements*: both eyes with their six muscles, lids, nerves III, IV, V1, VI, VII
+and the brainstem nuclei). Four states: (01) the H test by saccades, each lasting 37 + 2.7 ms per degree (the main
+sequence, Baloh et al. via Duchowski 2017), the torsion in oblique gaze computed by Listing's law, the yoke muscles lit with
+a burst then a steady firing, the abducens–MLF–oculomotor pathway for horizontal gaze; (02) convergence for near, each eye
+turned by the angle computed from this body's eyes for the measured near point (about 9.4° at 18 cm here; 63 mm between
+the pupils), with the pupils narrowing (drawn share); (03) the vestibulo-ocular reflex, gain 1 (McGarvie 2015), on the
+hearing state's drawn head turn; (04) the corneal reflex: V1 in, both facial nuclei, VII out, both upper lids closing in
+90 ms (inside the measured 75–100 ms, Willett 2023) and opening twice as slowly. Each globe is turned whole at its centre
+by a `limbs` track of kind `part`; the muscles and nerves behind it are eased out over 20 mm, so they stretch (a drawn
+rule; the atlas's muscles still end up to about 3 mm off the scanned globe, see "The eyes"). The lids are a drawn turn
+about a point found so the margin clears the cornea. The light reflexes now light only a drawn sphincter band at the
+pupil's edge, and place the ciliary ganglion by one rule in every state. The sclera has drawn conjunctival vessels and an
+uneven tone (materials.ts, `SCLERA_DRAWN`).
+
 Open the organ **Eye** (Browse, or a double tap on an eye) and press play; or open **Visual pathway** for the two eyes
 with the stations of the brain they reach. Two motions, `vision` and `visualpath`, in `web/src/bodymotion/vision.ts`.
 Every state is labelled **schematic**: the shapes are the scanned eye (see "The eyes"), some movements and curves are
@@ -1242,6 +1270,12 @@ measured, the light and the signals are drawn.
   zoom ladder for the structures it shares with Eye and Brain (a small check in `organOf`, main.ts).
 
 ### Motion of the body: hearing
+
+The pitch state now places each tone by Greenwood's human function, F = 165.4 (10^(2.1x) − 0.88) with x from the apex
+(via Sridhar et al. 2006): 8 kHz at 19 %, 1 kHz at 60 % and 125 Hz at 90 % of the length from the base. A fourth state
+shows the acoustic (stapedius) reflex: the stapedius is drawn (the atlas has neither it nor the tensor tympani), its latency
+and the cut in the ossicles' swing are drawn. The head-turn state's graph shows the eyes turning back as the head turns
+(the VOR); the eyes themselves move in the *Eye movements* organ.
 
 Open the organ **Ear** and press play; or **Auditory pathway** for both inner ears with the stations of the brainstem
 and cortex. Two motions, `hearing` and `auditorypath`, in `web/src/bodymotion/hearing.ts`, labelled **schematic**.

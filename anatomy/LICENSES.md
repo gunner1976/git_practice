@@ -115,6 +115,24 @@ Numbers averaged from open datasets and stored as code (`web/src/bodymotion/gait
 | What each muscle does, its origin and insertion (`web/src/bodymotion/muscledata.ts`, written in our own words) | OpenStax Anatomy and Physiology 2e, sections 11.3, 11.5, 11.6 (https://openstax.org/books/anatomy-and-physiology-2e); the atlas's own muscle descriptions (Z-Anatomy, from Wikipedia) | CC BY 4.0; CC BY-SA 4.0 (the atlas, already credited) | Yes (credited in the file and the README) | The muscle-action motion's table and texts |
 | Normal ranges of joint motion; the nerve to each muscle and its root levels | AAOS normal values (American Academy of Orthopaedic Surgeons 1965, as reproduced in goniometry texts) and standard anatomy textbook values: facts, written in from those usual values and not copied from any one table; not checked against an opened copy for this build (said in the file, the README and the player) | Facts carry no licence | Yes | The ranges and the nerves the muscle-action motion shows |
 
+### Published measurements quoted as numbers (head, senses and reflexes)
+
+Single numbers, quoted in code comments with their source and used as named constants; no table, figure or text of these
+papers is reproduced. Licences were read on each paper's page on 2026-12-18.
+
+| Number(s) | Source | License | Use |
+|---|---|---|---|
+| Saccade main sequence: duration 37 + 2.7 ms per degree; peak velocity 551 (1 − e^(−A/14)) °/s (Baloh et al. 1975, as quoted) | Duchowski et al. 2017, J Eye Mov Res 10(3), https://pmc.ncbi.nlm.nih.gov/articles/PMC7166123/ | CC BY 4.0 | `vision.ts`, Eye movements: saccade timing |
+| VOR gain about 1.0 | McGarvie et al. 2015, Front Neurol 6:154, https://pmc.ncbi.nlm.nih.gov/articles/PMC4495346/ | CC BY | `vision.ts`: the vestibulo-ocular reflex |
+| Listing's law (a rule, no number) | Demer 2006, Curr Opin Neurol 19:4 (author manuscript), https://pmc.ncbi.nlm.nih.gov/articles/PMC1847330/ | Fact only; licence not stated | `vision.ts`: ocular torsion |
+| Blink: down phase 75–100 ms, about twice as fast as the up phase; about 15 blinks a minute; the circuit | Willett, Maenner and Mayo 2023, Front Syst Neurosci 17:1242654, https://doi.org/10.3389/fnsys.2023.1242654 | CC BY | `vision.ts`: the corneal reflex |
+| Knee jerk: force latency 62.6 ms, contraction time 149.8 ms | Dixon and Howe 2005, BMC Musculoskelet Disord 6:46, https://pmc.ncbi.nlm.nih.gov/articles/PMC1232853/ | CC BY 2.0 | `nerves.ts`: the kick's timing |
+| Knee jerk: amplitude = 4.9 × hammer speed − 1.8 degrees | Tham et al. 2013, PLoS One 8:e55702, https://pmc.ncbi.nlm.nih.gov/articles/PMC3567131/ | CC BY | `nerves.ts`: the kick's size |
+| Chewing: medial-lateral chin range 9.49 mm | Pasinato et al. 2017, CoDAS 29(2) (already cited for the vertical range), https://doi.org/10.1590/2317-1782/20172016074 | CC BY 4.0 | `digestion.ts`: side-to-side grinding |
+| Hyoid displacement spread (2–28 mm up, 6–19 mm forwards) | Smaoui, Peladeau-Pigeon and Steele 2021, J Speech Lang Hear Res 64:51, https://pmc.ncbi.nlm.nih.gov/articles/PMC8608144/ | CC BY 4.0 | `digestion.ts`: the larynx's rise (drawn inside it) |
+| Swallow apnoea 0.78 s; expiration–swallow–expiration in 92.7 % | Valenzano et al. 2020, J Speech Lang Hear Res 63:702, https://pmc.ncbi.nlm.nih.gov/articles/PMC7229706/ | CC BY 4.0 | `digestion.ts`: the breathing pause |
+| Laryngeal closure 0.31–1.07 s; UES opening 0.21–0.67 s (ranges of study means) | Molfenter and Steele 2012, Dysphagia 27:162, https://pmc.ncbi.nlm.nih.gov/articles/PMC3775714/ | Fact only; licence not stated on the page read | `digestion.ts`: readout and text |
+
 ## Textbooks cited as sources of facts
 
 OpenStax *Anatomy and Physiology 2e* and OpenStax *Microbiology* (Rice University) are cited throughout the code comments,

@@ -5,7 +5,9 @@
  *    vestibulocochlear nerve): 01 sound into the inner ear (compressions down the ear canal, the eardrum and the three
  *    ossicles vibrating as one lever, the stapes pushing at the oval window, a wave up the cochlea, the nerve); 02 pitch:
  *    three tones, each peaking at its own place along the cochlea (tonotopy); 03 turning the head: the lateral
- *    semicircular canal turns, its fluid lags, the cupula bends and the vestibular nerve fires faster.
+ *    semicircular canal turns, its fluid lags, the cupula bends and the vestibular nerve fires faster (the eyes' counter-turn is
+ *    in its graph; the eyes themselves turn in vision.ts, Eye movements); 04 a loud sound: the acoustic (stapedius) reflex
+ *    cuts the ossicles' swing (the stapedius is drawn: the atlas has none).
  *  - `auditorypath`, carried by the opened organ **Auditory pathway** (both inner ears and nerves, the cochlear nuclei,
  *    inferior colliculi, medial geniculate bodies and transverse temporal gyri): 04 from one ear to both auditory cortices.
  *
@@ -14,7 +16,7 @@
  *    process and the incus's short process (both found on the meshes), the stapes is moved whole along its own axis by
  *    what the incus's long process gives it, and the eardrum follows the malleus by a displacement field;
  *  - drawn: the size of every movement (real ones are far too small to see), the ear canal, the coil of the cochlea
- *    inside its bony shell (the atlas has the shell, not the duct), where each pitch peaks along it (a drawn exponential
+ *    inside its bony shell (the atlas has the shell, not the duct), where each pitch peaks along it (computed by Greenwood's function, along a drawn
  *    map between the ends of the hearing range), the superior olives and lateral lemnisci, the acoustic radiation, and
  *    every speed of a signal.
  * The guide is in the README ("Motion of the body: hearing").
@@ -50,13 +52,22 @@ const TURNS_DRAWN = 2.5, COIL_BASE_DRAWN = 0.62, COIL_APEX_DRAWN = 0.16;
 /** The three tones of the pitch state, Hz. Drawn */
 const TONES_DRAWN = [8000, 1000, 125];
 /** The head turn of the balance state: angle (radians), and the timeline in seconds of life: turn, hold, turn back, hold. Drawn */
-const TURN_RAD_DRAWN = 0.6, TURN_S_DRAWN = [0.3, 0.6, 1.1, 1.4, 2.2] as const;
+export const TURN_RAD_DRAWN = 0.6, TURN_S_DRAWN = [0.3, 0.6, 1.1, 1.4, 2.2] as const;
+/** The head's angle over the turn (radians about "up": negative is to the right), seconds of life: shared with the vestibulo-ocular reflex (vision.ts, Eye movements) */
+export function headTurn(s: number): number {
+  const [t0, t1, t2, t3] = TURN_S_DRAWN, sm = (x: number) => { const u = Math.min(1, Math.max(0, x)); return u * u * (3 - 2 * u); };
+  return -TURN_RAD_DRAWN * (s < t0 ? 0 : s < t1 ? sm((s - t0) / (t1 - t0)) : s < t2 ? 1 : s < t3 ? 1 - sm((s - t2) / (t3 - t2)) : 0);
+}
 /** How far the fluid in the canal is drawn to lag behind the canal for a given head velocity (radians per rad/s), and the vestibular nerve's firing, at rest and its change per rad/s, spikes a second of the drawing (not measured). Drawn */
 const LAG_GAIN_DRAWN = 0.22, FIRE_REST_DRAWN = 6, FIRE_GAIN_DRAWN = 3.2;
 /** Where a superior olive is drawn: this far from the midline, above and in front of the anterior cochlear nucleus, metres. Drawn (the atlas has none) */
 const OLIVE_SIDE_DRAWN = 0.006, OLIVE_UP_DRAWN = 0.003, OLIVE_FORWARD_DRAWN = 0.005;
 /** Each step of a schematic state held on screen, seconds. Drawn */
 const STEP_SHOWN_DRAWN = 3.2;
+/** The acoustic reflex: its latency (s), how much it cuts the ossicles' swing (a share), the loud tone's length (s). Drawn: latencies of tens of milliseconds and thresholds of about 70–100 dB SPL are reported in search results whose primary sources were not opened; the atlas has neither the stapedius nor the tensor tympani */
+const REFLEX_LAT_S_DRAWN = 0.025, REFLEX_CUT_DRAWN = 0.5, LOUD_S_DRAWN = 0.3;
+/** Where the stapedius is drawn: its pyramidal eminence this far behind the head of the stapes, metres */
+const PYRAMID_BACK_DRAWN = 0.0032;
 /** The lattice spacing of the eardrum's field, metres. Drawn */
 const LATTICE_DRAWN = 0.0004;
 
@@ -98,8 +109,10 @@ const pulseLane = (pts: Vec3[], runs: [number, number][], train = 4, trail = 0.0
 const lanes = (l: (StreamLane | null)[]) => l.filter((x): x is StreamLane => !!x);
 const litColours = (on: (t: number) => number, c: Vec3, a = 0.85): Rgba[] => Array.from({ length: N }, (_, k) => [c[0], c[1], c[2], a * clamp(on(k / (N - 1)))] as Rgba);
 const window_ = (t0: number, t1: number, ramp = 0.02) => (t: number) => smooth((t - t0) / ramp) * (1 - smooth((t - t1) / ramp));
-/** the share of the cochlea's length from the base at which a pitch peaks: drawn, an exponential map between the ends of the hearing range */
-const place = (hz: number) => clamp(Math.log(F_HI / hz) / Math.log(F_HI / F_LO));
+/** Greenwood's place–frequency function for the human cochlea: "F=A*(10^ax −k)", with A = 165.4, a = 2.1, k = 0.88 for x "expressed in proportion of the total basilar membrane length" from the apex (Greenwood 1990, as quoted by Sridhar, Stakhovskaya and Leake 2006, Audiol Neurootol 11 Suppl 1:16, https://pmc.ncbi.nlm.nih.gov/articles/PMC2432090/) */
+const GW_A = 165.4, GW_a = 2.1, GW_k = 0.88;
+/** the share of the cochlea's length from the base at which a pitch peaks: computed by Greenwood's function (x from the apex, so 1 − x from the base) */
+const place = (hz: number) => clamp(1 - Math.log10(hz / GW_A + GW_k) / GW_a);
 const box = (pts: Vec3[], pad: number): [Vec3, Vec3] => { const lo: Vec3 = [Infinity, Infinity, Infinity], hi: Vec3 = [-Infinity, -Infinity, -Infinity]; for (const p of pts) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], p[a] - pad); hi[a] = Math.max(hi[a], p[a] + pad); } return [lo, hi]; };
 
 // ---------------------------------------------------------------- one ear, measured from its meshes
@@ -226,7 +239,7 @@ function buildEar(ctx: BodyCtx): BodyState[] | null {
       { at: per * 0.25, name: 'The eardrum vibrates', text: 'Each compression pushes the eardrum (tympanic membrane) in, each rarefaction lets it out, at the frequency of the sound. At low pitches the whole drum moves in phase.', frame: middleEar, from: [-1, 0.25, 0.2], look: ['Tympanic membrane@r'] },
       { at: per * 1.0, name: 'Malleus and incus swing as a lever', text: `The handle of the malleus is bound into the eardrum; the malleus and incus turn together about a line through the malleus's anterior process and the incus's short process. The incus's long process is shorter than the malleus's handle (about ${LEVER_RATIO} : 1 in the textbook, ${fmt(E.armUmbo / E.armLent, 1)} : 1 on these bones), so the force grows.`, frame: middleEar, from: [-1, 0.25, 0.2], look: ['Malleus@r', 'Incus@r'] },
       { at: per * 2.0, name: 'The stapes pushes on the oval window', text: `The stapes rocks in and out of the oval window. The eardrum (${TM_MM2} mm²) is about ${AREA_RATIO} times the area of the footplate, so the pressure grows about ${AREA_RATIO}-fold (≈ ${AREA_DB} dB): this matches air to the fluid of the inner ear, which would otherwise reflect most of the sound.`, frame: middleEar, from: [0.2, 0.35, 1], look: ['Stapes@r'] },
-      { at: per * 2.6, name: 'A wave up the cochlea', text: 'The push moves the perilymph of the scala vestibuli; a travelling wave runs along the basilar membrane from the base, grows to a peak at the place tuned to the tone (here 1 kHz, about halfway up), and dies away. The round window bulges out to let the fluid move.', frame: inner, from: [0.3, 0.5, 1], deeper: 'µ:cochlea' },
+      { at: per * 2.6, name: 'A wave up the cochlea', text: 'The push moves the perilymph of the scala vestibuli; a travelling wave runs along the basilar membrane from the base, grows to a peak at the place tuned to the tone (here 1 kHz, a little past halfway up), and dies away. The round window bulges out to let the fluid move.', frame: inner, from: [0.3, 0.5, 1], deeper: 'µ:cochlea' },
       { at: per * 3.1, name: 'Hair cells fire the cochlear nerve', text: 'At the peak the hair bundles of the inner hair cells are bent; their channels open, the cells depolarise and release glutamate onto spiral ganglion neurons, whose axons carry the signal in the cochlear part of the vestibulocochlear nerve (VIII) to the brainstem.', frame: all, from, deeper: 'µ:corti' },
     ];
     states.push({ key: 'sound', name: 'Sound into the inner ear', motion: {
@@ -261,15 +274,15 @@ function buildEar(ctx: BodyCtx): BodyState[] | null {
       { label: 'That is about', unit: 'mm', values: sample((t) => place(TONES_DRAWN[Math.min(NT - 1, Math.floor(t / per))]) * Lmid, N) },
       { label: 'Hearing range', unit: 'Hz', text: `${F_LO}–${F_HI.toLocaleString('en-GB')}` },
       { label: 'Cochlea length', unit: 'mm', text: `${COCHLEA_MM[0]}–${COCHLEA_MM[1]}` },
-    ], note: `Where each tone peaks is drawn by an exponential map between ${F_LO} Hz at the apex and ${F_HI.toLocaleString('en-GB')} Hz at the base (the real map is almost exponential: ${PLACE_SOURCE}); the length in mm uses the middle of the measured range (Skinner et al. 2002).` });
+    ], note: `Where each tone peaks is computed by Greenwood's function for the human cochlea (F = ${GW_A} (10^(${GW_a} x) − ${GW_k}), x from the apex: Greenwood 1990, via Sridhar et al. 2006), which runs from about ${F_LO} Hz at the apex to ${F_HI.toLocaleString('en-GB')} Hz at the base; the length in mm uses the middle of the measured range (Skinner et al. 2002).` });
     states.push({ key: 'pitch', name: 'Pitch: place along the cochlea', motion: {
       kind: 'schematic', seconds: 3, shown: NT * 6 / (1 - rest), loop: true, uneven: true, span: 'Three tones, one after another',
       scale: 'Each tone is shown for 6 s; the vibrations are drawn far slower than the tones (8,000, 1,000 and 125 cycles a second), and the waves and nerve signals are not timed.',
-      note: `Schematic: the place of each tone along the drawn coil follows a drawn exponential map (${PLACE_SOURCE}); the coil itself is drawn inside the atlas's bony cochlea, which models the shell, not the duct and the basilar membrane. Sources: ${SOURCES}.`,
+      note: `Schematic: the place of each tone along the drawn coil follows Greenwood's measured function for the human cochlea (${PLACE_SOURCE}); the coil itself is drawn inside the atlas's bony cochlea, which models the shell, not the duct and the basilar membrane. Sources: ${SOURCES}.`,
       phases: TONES_DRAWN.map((f, i) => ({
-        at: i * per, name: `${f.toLocaleString('en-GB')} Hz: ${i === 0 ? 'near the base' : i === 1 ? 'about halfway' : 'towards the apex'}`,
+        at: i * per, name: `${f.toLocaleString('en-GB')} Hz: ${i === 0 ? 'near the base' : i === 1 ? 'a little past halfway' : 'towards the apex'}`,
         text: i === 0 ? `A high tone (${f.toLocaleString('en-GB')} Hz) peaks near the base of the cochlea, by the oval window, where the basilar membrane is narrow and stiff. Only the hair cells there are bent enough to fire their nerve fibres.`
-          : i === 1 ? `A middle tone (${f.toLocaleString('en-GB')} Hz) travels further before it peaks, about halfway along. Which fibres fire tells the brain the pitch: a place code (tonotopy), kept all the way to the auditory cortex.`
+          : i === 1 ? `A middle tone (${f.toLocaleString('en-GB')} Hz) travels further before it peaks, a little past halfway (about ${Math.round(place(f) * 100)} % of the way from the base). Which fibres fire tells the brain the pitch: a place code (tonotopy), kept all the way to the auditory cortex.`
           : `A low tone (${f} Hz) peaks near the apex, where the membrane is wide and floppy. Loud sounds damage the base first, so high pitches are usually the first to be lost.`,
         frame: inner, from: [0.3, 0.5, 1], ...(i === 1 ? { deeper: 'µ:cochlea' } : {}),
       })),
@@ -290,7 +303,7 @@ function buildEar(ctx: BodyCtx): BodyState[] | null {
       const amp = V3(P, 'Vestibule@r', lc), ampulla = ring.reduce((b, p) => (dist(p, amp) < dist(b, amp) ? p : b), ring[0]);
       const [t0, t1, t2, t3, life] = TURN_S_DRAWN;
       // the head: turn to the right (a turn about "up" by −angle), hold, back
-      const head = (s: number) => -TURN_RAD_DRAWN * (s < t0 ? 0 : s < t1 ? smooth((s - t0) / (t1 - t0)) : s < t2 ? 1 : s < t3 ? 1 - smooth((s - t2) / (t3 - t2)) : 0);
+      const head = headTurn;
       const vel = (s: number) => (head(s + 0.005) - head(s - 0.005)) / 0.01;
       const lag = (s: number) => -LAG_GAIN_DRAWN * vel(s);           // (the fluid lags behind: opposite to the head's velocity)
       // the picture is held still with the head: the fluid is shown moving relative to the canal, by its lag
@@ -305,7 +318,7 @@ function buildEar(ctx: BodyCtx): BodyState[] | null {
         { kind: 'stream', name: 'Vestibular nerve signal', colors: [NERVE], radius: 0.0004, minPx: 7, brightness: 1.4, lanes: lanes([pulseLane(toVestNerve, spikes.filter((s) => s[1] <= 1), 3, 0.004)]) },
         { kind: 'deform', part: 'Lateral semicircular canal@r', mode: 'colour', origin: ampulla, about: 'point', length: 0.002, fade: [0.0006, 0.0018], colors: Array.from({ length: N }, (_, k) => { const v = vel((k / (N - 1)) * life); return (v < 0 ? [0.45, 1, 0.55, clamp(-v * 0.5)] : [1, 0.45, 0.4, clamp(v * 0.5)]) as Rgba; }), glow: 0.8 } as DeformTrack,
         { kind: 'trace', title: 'Head turning, and the nerve of the right lateral canal', x: { label: 'Time', unit: 's', min: 0, max: life }, y: { label: 'relative', unit: '', min: -1.2, max: 1.2 }, height: 84, drawn: true,
-          series: [{ name: 'Head angle (to the right)', color: '#c8d0dc', values: headCurve.map((v) => -v / TURN_RAD_DRAWN) }, { name: 'Head velocity', color: '#f5e08a', values: sample((t) => -vel(t * life) / 3.2, N) }, { name: 'Firing (drawn)', color: '#7fd8ff', values: sample((t) => (rate(t * life) - FIRE_REST_DRAWN) / (FIRE_GAIN_DRAWN * 3.2), N) }] } as TraceTrack,
+          series: [{ name: 'Head angle (to the right)', color: '#c8d0dc', values: headCurve.map((v) => -v / TURN_RAD_DRAWN) }, { name: 'Eyes in the head (VOR: the other way)', color: '#7fe08a', values: headCurve.map((v) => v / TURN_RAD_DRAWN) }, { name: 'Head velocity', color: '#f5e08a', values: sample((t) => -vel(t * life) / 3.2, N) }, { name: 'Firing (drawn)', color: '#7fd8ff', values: sample((t) => (rate(t * life) - FIRE_REST_DRAWN) / (FIRE_GAIN_DRAWN * 3.2), N) }] } as TraceTrack,
         { kind: 'readout', items: [
           { label: 'Head turned right', unit: '°', values: headCurve.map((v) => (-v * 180) / Math.PI) },
           { label: 'Fluid, relative to the canal', unit: '°', values: sample((t) => (lag(t * life) * 180) / Math.PI, N), sign: true },
@@ -321,13 +334,52 @@ function buildEar(ctx: BodyCtx): BodyState[] | null {
         phases: [
           { at: 0, name: 'Still: the canals at rest', text: 'The three semicircular canals lie at right angles to each other; the lateral canal is nearly horizontal. Each is filled with endolymph and has a swelling, the ampulla, where hair cells stand in a jelly flap, the cupula. Their nerve fibres fire steadily even at rest.', frame: canalBox, from: top },
           { at: T(t0), name: 'The head turns: the fluid lags', text: 'As the head starts to turn to the right, the canal turns with it but the endolymph, by its inertia, lags behind: relative to the canal (the picture turns with the head) it flows the opposite way. It pushes the cupula over and bends the hair bundles (green spot).', frame: canalBox, from: top },
-          { at: T((t0 + t1) / 2), name: 'Faster firing on the side turned towards', text: 'In the right lateral canal, a turn to the right bends the bundles towards the tallest stereocilium: the hair cells depolarise and the vestibular nerve fires faster. The left canal fires slower. The brain reads the difference as rotation, and the vestibulo-ocular reflex turns the eyes the other way to keep the gaze steady.', frame: wide, from },
+          { at: T((t0 + t1) / 2), name: 'Faster firing on the side turned towards', text: 'In the right lateral canal, a turn to the right bends the bundles towards the tallest stereocilium: the hair cells depolarise and the vestibular nerve fires faster. The left canal fires slower. The brain reads the difference as rotation, and the vestibulo-ocular reflex turns both eyes the other way, by as much as the head turns (its measured gain is about 1), so the gaze stays on its target (green line in the graph; open Eye movements to see the eyes turn).', frame: wide, from },
           { at: T(t1), name: 'Constant position: the cupula returns', text: 'Once the head stops, the fluid catches up and the cupula springs back: the canals signal turning (angular acceleration and velocity), not where the head is. The position of the head and straight-line movement are sensed by the utricle and saccule of the vestibule.', frame: canalBox, from: top },
           { at: T(t2), name: 'Turning back: the other way', text: 'Turning back to the left bends the cupula the other way (red spot): the right canal\'s firing falls below its resting rate while the left\'s rises.', frame: canalBox, from: top },
         ],
         tracks,
       } });
     }
+  }
+  // ---------------------------------------------------------------- 04 a loud sound: the acoustic (stapedius) reflex
+  {
+    const life = LOUD_S_DRAWN + 0.15, NS = 480, on = 0.02, off = on + LOUD_S_DRAWN, react = on + REFLEX_LAT_S_DRAWN;
+    const cyc = 14;                                                        // (vibrations drawn on screen, far fewer than the tone's)
+    const gain = (s: number) => (s < on || s > off ? 0 : 1 - REFLEX_CUT_DRAWN * smooth((s - react) / 0.03) * (1 - smooth((s - off) / 0.05)));
+    const pull = (s: number) => smooth((s - react) / 0.03) * (1 - smooth((s - off - 0.03) / 0.06));
+    const curve = sample((t) => Math.sin(2 * Math.PI * cyc * t) * gain(t * life), NS), pulled = sample((t) => pull(t * life), NS);
+    const pyramid = add(E.lent, [0, 0.0006, -PYRAMID_BACK_DRAWN]), tendon = resample([pyramid, E.lent], STEP_DRAWN / 8);
+    const VII = 'Facial nerve (VII)@r', Q = P(VII), nIn = E.nerve[E.nerve.length - 1];
+    const seventh = Q.length >= 6 ? (() => { const a = nearest(Q, nIn), b = nearest(Q, pyramid), r = route(P, [{ at: a }, { tube: VII }, { at: b }, { at: pyramid }]); return r ? r.pts : resample([a, b, pyramid], STEP_DRAWN / 2); })() : resample([nIn, pyramid], STEP_DRAWN / 2);
+    const T = (s: number) => s / life, runs: [number, number][] = []; for (let s = on; s < off; s += 0.03) runs.push([T(s), Math.min(1, T(s + 0.05))]);
+    const motorRuns: [number, number][] = []; for (let s = react - 0.012; s < off; s += 0.03) motorRuns.push([T(s), Math.min(1, T(s + 0.05))]);
+    const tracks: Track[] = [
+      { kind: 'rigid', parts: ossicles, pivot: E.pivot, turn: mul(E.axis, E.turn), curve },
+      { kind: 'rigid', parts: ['Stapes@r'], pivot: E.foot, turn: [0, 0, 0], shift: mul(E.stapesAxis, E.push), curve },
+      drumField(P, E, curve),
+      { kind: 'stream', name: 'Stapedius (drawn: not in the atlas)', colors: [[1, 0.4, 0.08]], radius: 0.00025, minPx: 5, brightness: 1.3, lanes: [{ points: tendon, shift: pulled.map((v) => -0.12 * v), count: 10, span: [0.02, 0.98], colors: [[0.85, 0.45, 0.35], [1, 0.4, 0.08]] }] },
+      { kind: 'stream', name: 'Cochlear nerve: the loud sound', colors: [NERVE], radius: 0.0004, minPx: 7, brightness: 1.4, lanes: lanes([pulseLane(E.nerve, runs, 4, 0.006)]) },
+      { kind: 'stream', name: 'Facial nerve (VII) to the stapedius', colors: [[1, 0.62, 0.15]], radius: 0.0004, minPx: 7, brightness: 1.4, lanes: lanes([pulseLane(seventh, motorRuns, 4, 0.006)]) },
+      { kind: 'readout', items: [
+        { label: 'Ossicles\' swing (drawn)', unit: '%', values: sample((t) => gain(t * life) * 100, NS), digits: 0 },
+        { label: 'Stapedius', unit: '', values: pulled.map((v) => +(v > 0.5 ? 1 : 0)) },
+        { label: 'Time', unit: 'ms', values: sample((t) => t * life * 1000, NS), digits: 0 },
+      ], note: '"Stapedius" reads 1 while it is contracted. Every number here is drawn: the latency, the cut in the swing and the vibrations shown; the stapedius and the facial nerve\'s path to it are drawn (the atlas has no stapedius, and the facial nerve is not shown in this view).' },
+    ];
+    states.push({ key: 'loud', name: 'Loud sound: the acoustic reflex', motion: {
+      kind: 'schematic', seconds: life, shown: 18, loop: true, uneven: true, span: `A loud sound of ${LOUD_S_DRAWN * 1000} ms, and the reflex that stiffens the ossicles`,
+      scale: 'The tone\'s vibrations are drawn far slower and fewer than life; the times in the readout are drawn, not measured.',
+      note: `Schematic. The ossicles move as in "Sound into the inner ear"; when the reflex starts their swing is cut (drawn share). The stapedius is drawn as a short band from the pyramidal eminence (drawn ${PYRAMID_BACK_DRAWN * 1000} mm behind the head of the stapes) to the stapes; the signal to it follows the facial nerve, which is not drawn in this view. Sources for the facts: ${SOURCES}.`,
+      phases: [
+        { at: 0, name: 'A loud sound arrives', text: 'A loud sound sets the eardrum and the ossicles swinging hard, and the cochlear nerve fires fast.', frame: middleEar, from: [-1, 0.25, 0.2] },
+        { at: T(on + 0.01), name: 'The reflex arc, both sides', text: 'The cochlear nerve (VIII) reaches the cochlear nucleus; from the superior olivary complex the signal goes to the facial motor nuclei of both sides, so a loud sound in one ear contracts the stapedius in both ears (as the tensor tympani, supplied by the trigeminal nerve, V3, also tightens).', frame: inner, from: [0.3, 0.5, 1] },
+        { at: T(react), name: 'Stapedius contracts (VII)', text: 'The facial nerve (VII) fires the stapedius, the smallest skeletal muscle in the body. It pulls the neck of the stapes backwards, tilting the footplate in the oval window and stiffening the chain: less sound reaches the cochlea, mainly at low pitches.', frame: middleEar, from: [-1, 0.25, 0.2], look: ['Stapes@r'] },
+        { at: T(react + 0.06), name: 'Smaller swing: the inner ear protected', text: 'With the chain stiffened the ossicles swing less (drawn here as half). The reflex is too slow to guard against a sudden blast like a gunshot, but it damps long loud sounds, and one\'s own voice. A facial nerve palsy above the branch to the stapedius makes ordinary sounds painfully loud (hyperacusis).', frame: middleEar, from: [-1, 0.25, 0.2] },
+        { at: T(off), name: 'The sound stops: the muscle relaxes', text: 'When the sound ends the stapedius relaxes and the ossicles are free again. Audiologists test the reflex (tympanometry with a loud tone) to check the cochlea, VIII, the brainstem and VII together.', frame: middleEar, from: [-1, 0.25, 0.2] },
+      ],
+      tracks,
+    } });
   }
   return states;
 }
