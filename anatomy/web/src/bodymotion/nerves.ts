@@ -14,12 +14,18 @@
  *    (medulla, pons, midbrain, thalamus, base of the peduncle, pyramid, the pre- and postcentral gyri); the lumbar and
  *    sacral roots between the cord and the femoral and sciatic nerves; the heights of the cord segments L3 and S1;
  *    the hand and leg areas of the cortex (picked on the gyri by a drawn rule); the link from a nerve into its muscle;
+ *  - the limbs move after the signals: the right arm reaches (elbow and shoulder flexed), the right leg kicks in the knee jerk
+ *    (posed as if seated; the kick timed and sized by measured values) and lifts in the withdrawal reflex, each turned at its
+ *    joints by a `limbs` track with the movement rig's weights (joint centres measured on the bones by gait.ts's `side`);
+ *    the electromechanical delay is worked out from two measured latencies; the movements' sizes are drawn;
  *  - the speeds are cited ranges (Henley, Table 21.1) and measured nerve conduction velocities; where a value inside a
  *    range is chosen, it is named _DRAWN. Times are path lengths measured on this body over those speeds, plus synaptic
  *    delays (cited). Everything is shown slowed, by a stated factor.
  * The guide is in the README ("Motion of the body: nerve signals").
  */
-import type { Curve, DeformTrack, Motion, MotionPhase, Readout, StreamLane, Track, Vec3 } from '../motionspec.ts';
+import type { Curve, DeformTrack, Limb, LimbsTrack, Motion, MotionPhase, Readout, StreamLane, Track, Vec3 } from '../motionspec.ts';
+import { sample } from '../motionspec.ts';
+import { ANKLE_EASE_DRAWN, ARM_REACH, ELBOW_EASE_DRAWN, GROIN_DRAWN, HAND_BONES, KNEE_EASE_DRAWN, side as jointsOf, type Side as Joints } from './gait.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
 import { dist, farthest, lengthOf, middle, nearest, pointsOf, resample, route, STEP_DRAWN, type Step } from './paths.ts';
 
@@ -32,12 +38,30 @@ const V_IA_DRAWN = 80, V_AB_DRAWN = 55, V_AD_DRAWN = 15, V_C_DRAWN = 1;
 const V_MOTOR_ARM = 57.8, V_MOTOR_LEG = 50.1;
 /** Central motor conduction time (motor cortex to the spinal motor neuron, by transcranial magnetic stimulation), ms. measured: "5.2–8 ms (±0.56–1.7 ms, SD) in the upper limb and 13.4–18.2 ms (±0.9–3.9 ms, SD) in the lower limb" (review of earlier studies), and in their own 91 volunteers 6.7 to 7.7 ms to hand and forearm muscles, 14.5 ± 2.7 ms to tibialis anterior (Jaiser et al. 2015, Muscle Nerve 51:706, "A multiple regression model of normal central and peripheral motor conduction times"; https://pmc.ncbi.nlm.nih.gov/articles/PMC4858813). The speed down the corticospinal tract is worked out from it over this body's drawn path */
 const CMCT_ARM_MS = 7, CMCT_LEG_MS = 14.5;
-/** Synaptic delay at a chemical synapse, ms. seen in a search result only: about 0.5 to 1 ms (StatPearls, Physiology, Synapse; https://www.ncbi.nlm.nih.gov/books/NBK526047/). 0.5 ms is used at every synapse, the neuromuscular junction included */
+/** Synaptic delay at a chemical synapse, ms: 0.5, the textbook figure, used at the spinal Ia synapse and the neuromuscular junction (a fast central synapse at body temperature can take as little as 0.15 ms: Sabatini and Regehr 1996, as the Synapse scene says). seen in a search result only: about 0.5 to 1 ms (StatPearls, Physiology, Synapse; https://www.ncbi.nlm.nih.gov/books/NBK526047/). 0.5 ms is used at every synapse, the neuromuscular junction included */
 const SYNAPSE_MS = 0.5;
 /** Patellar tendon reflex, tap to the onset of quadriceps EMG, ms. measured: young adults 17.68 ± 3.708, elderly 20.92 ± 3.013 (25 young and 15 elderly healthy people; Khatun et al. 2025, Front Neurol 15:1522121, CC BY; https://www.frontiersin.org/articles/10.3389/fneur.2024.1522121/full). Shown beside the latency computed here */
 const KNEE_JERK_MS = [17.68, 3.708] as const;
 /** Nociceptive flexion (withdrawal) reflex, the RIII response: EMG in "the 90–150 ms post-stimulation interval", a stimulus "strong enough to drive A-delta fibers" (Rhudy and France 2011, J Pain 12:782, "Reliability and validity of a brief method to assess nociceptive flexion reflex (NFR) threshold"; https://pmc.ncbi.nlm.nih.gov/articles/PMC3130810) */
 const RIII_MS = [90, 150] as const;
+/** The patellar reflex's force: tap to the onset of knee-extension force (force latency) median 62.6 ms, onset to peak force (contraction time) median 149.8 ms, in 17 asymptomatic adults (mean age 56.7). measured (Dixon and Howe 2005, BMC Musculoskelet Disord 6:46, table 2, CC BY 2.0; https://pmc.ncbi.nlm.nih.gov/articles/PMC1232853/) */
+const KNEE_FORCE_MS = 62.6, KNEE_RISE_MS = 149.8;
+/** The size of the kick: the knee swings y = 4.9 x − 1.8 degrees from rest for a hammer moving at x m/s (Tham, Abu Osman, Wan Abas and Lim 2013, PLoS One 8:e55702, regression in healthy adults, CC BY; https://doi.org/10.1371/journal.pone.0055702) */
+const KICK_SLOPE = 4.9, KICK_OFFSET = 1.8;
+/** The hammer's speed. Drawn (a firm clinical tap; the source's taps are not summarised in its text) */
+const TAP_V_DRAWN = 2;
+/** The time from the muscle's electrical activity to its force (electromechanical delay), ms: worked out as the measured force latency less the measured EMG latency (Dixon and Howe 2005 less Khatun 2025: two different groups, so only roughly) and used for every reflex here */
+const EMD_MS = KNEE_FORCE_MS - 17.68;
+/** The knee jerk is tested seated, the leg hanging: the right thigh is shown raised to the horizontal and the knee bent to a right angle, degrees. Drawn (the body stands; only the tested leg is posed as if seated) */
+const SEAT_HIP_DRAWN = 90, SEAT_KNEE_DRAWN = 90;
+/** After the kick the leg swings back and forth like a pendulum before it settles: this period and damping, ms and share lost a swing. Drawn */
+const SWING_MS_DRAWN = 600, SWING_DAMP_DRAWN = 0.55;
+/** Withdrawal: the right hip and knee flexed and the ankle dorsiflexed by these angles, degrees, reached in this time, ms, and held this long. Drawn (the reflex's EMG onset is measured, its movement's size is not taken from a source) */
+const WD_HIP_DRAWN = 35, WD_KNEE_DRAWN = 70, WD_ANKLE_DRAWN = 15, WD_RISE_MS_DRAWN = 250, WD_HOLD_MS_DRAWN = 600;
+/** Reach: the elbow flexed and the shoulder raised forwards by these angles, degrees, over this time, ms (minimum-jerk shape). Drawn */
+const REACH_ELBOW_DRAWN = 60, REACH_SHOULDER_DRAWN = 20, REACH_MS_DRAWN = 500;
+/** The movements are shown slower than life by this much (the signals are slowed far more). Drawn */
+const SLOW_MOVE_DRAWN = 10;
 /** Second- and third-order sensory axons inside the brain and cord (the medial lemniscus, thalamus to cortex, the spinothalamic tract), m/s. Drawn: no source opened gives their speed */
 const V_CENTRAL_DRAWN = 30;
 /** How long a contracting muscle is drawn lit after the signal arrives, and how long it takes to fade, ms of life. Drawn */
@@ -46,6 +70,10 @@ const TWITCH_MS_DRAWN = 20, FADE_MS_DRAWN = 12;
 const TAP_SHOWN_MS_DRAWN = 2;
 /** Where the hammer strikes, when the patellar ligament is not loaded: this far below the lowest point of rectus femoris (the top of the kneecap), metres. Drawn */
 const TAP_BELOW_RECTUS_DRAWN = 0.06;
+/** Clarke's nucleus (C8 to L2), where the leg's spindle afferents relay to the posterior spinocerebellar tract: drawn this far above the L3 segment, metres (the atlas does not mark it) */
+const CLARKE_ABOVE_L3_DRAWN = 0.03;
+/** the right cerebellar hemisphere's lobules lit when the spinocerebellar signal arrives */
+const CEREBELLUM_R = ['Tonsil of cerebellum@r', 'Biventral lobule@r', 'Inferior semilunar lobule@r'];
 /** How long a lit region of the brain stays lit after a signal arrives, ms of life. Drawn */
 const BRAIN_LIT_MS_DRAWN = 12;
 /** How much slower than life each state plays. Drawn, so that a pulse can be followed by eye */
@@ -112,8 +140,35 @@ function timeOf(sig: Signal): Timed {
   return { sig, pts, ms, end: now, legs };
 }
 
+const DEG = Math.PI / 180;
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+const minJerk = (u: number) => { const x = clamp01(u); return x * x * x * (10 - 15 * x + 6 * x * x); };
+/** a leg turned at hip, knee and ankle (the movement rig's weights, as walking turns it: gait.ts), curves in radians, flexion + */
+function legLimb(S: Joints, hip: Curve, knee: Curve, ankle: Curve): Limb {
+  const sd = S.s > 0 ? 'l' : 'r', l = Math.hypot(S.s * GROIN_DRAWN.out, 1);
+  return { kind: 'leg', side: sd, groin: { at: S.hip, dir: [(S.s * GROIN_DRAWN.out) / l, -1 / l, 0], from: GROIN_DRAWN.from, to: GROIN_DRAWN.to },
+    hinges: [{ name: 'hip', centre: S.hip, axis: [-1, 0, 0], curve: hip }, { name: 'knee', centre: S.knee, axis: [1, 0, 0], curve: knee, along: [0, -1, 0], from: -KNEE_EASE_DRAWN, to: KNEE_EASE_DRAWN }, { name: 'ankle', centre: S.ankle, axis: [-1, 0, 0], curve: ankle, along: [0, -1, 0], from: -ANKLE_EASE_DRAWN, to: ANKLE_EASE_DRAWN }],
+    bones: [{ parts: [`Femur@${sd}`], depth: 1 }, { parts: ['Tibia', 'Fibula', 'Patella'].map((b) => `${b}@${sd}`), depth: 2 }, { parts: [`Bones of foot.g@${sd}`], depth: 3 }] };
+}
+/** an arm turned at shoulder and elbow (as walking turns it), curves in radians, forwards and flexion + */
+function armLimb(S: Joints, shoulder: Curve, elbow: Curve): Limb {
+  const sd = S.s > 0 ? 'l' : 'r', f = [S.wrist[0] - S.elbow[0], S.wrist[1] - S.elbow[1], S.wrist[2] - S.elbow[2]], l = Math.hypot(f[0], f[1], f[2]) || 1;
+  return { kind: 'arm', side: sd, line: [S.shoulder, S.elbow, S.wrist, S.tip], inner: ARM_REACH.inner, outer: ARM_REACH.outer, depth: ARM_REACH.depth, skin: [`Regions of upper limb.g@${sd}`],
+    hinges: [{ name: 'shoulder', centre: S.shoulder, axis: [-1, 0, 0], curve: shoulder }, { name: 'elbow', centre: S.elbow, axis: [-1, 0, 0], curve: elbow, along: [f[0] / l, f[1] / l, f[2] / l], from: -ELBOW_EASE_DRAWN, to: ELBOW_EASE_DRAWN }],
+    bones: [{ parts: [`Humerus@${sd}`], depth: 1 }, { parts: ['Radius', 'Ulna', ...HAND_BONES].map((b) => `${b}@${sd}`), depth: 2 }] };
+}
+/** the knee's extension in a knee jerk at ms after the tap: none until the force begins, a smooth rise to the kick at peak force, then a damped swing (degrees, + extension) */
+function kickAt_(ms: number, amp: number): number {
+  const a = KNEE_FORCE_MS, b = a + KNEE_RISE_MS;
+  if (ms < a) return 0;
+  if (ms < b) return amp * minJerk((ms - a) / KNEE_RISE_MS);
+  const x = (ms - b) / SWING_MS_DRAWN;
+  return amp * Math.cos(Math.PI * x) * Math.pow(1 - SWING_DAMP_DRAWN, x) * Math.max(0, 1 - x / 2);   // (settled by two half-swings, so the loop starts over from rest)
+}
+
 function build(ctx: BodyCtx): BodyState[] | null {
   const raw = pointsOf(ctx, 6000);
+  const jR = jointsOf(ctx, 'r');
   // the midline: the middle of the cord's central canal
   const canal = raw('Central canal');
   if (canal.length < 6) return null;
@@ -180,7 +235,9 @@ function build(ctx: BodyCtx): BodyState[] | null {
   const plexusRoots = has('Roots of brachial plexus@r') ? P('Roots of brachial plexus@r') : P('Median nerve@r');
   const armLevel = highest(P('Median nerve@r'))[1] + (bounds(plexusRoots).hi[1] - highest(P('Median nerve@r'))[1]) * 0.6;
   const dorsalEntryArm = atHeight('Cuneate fasciculus#r', Math.min(armLevel, bounds(P('Cuneate fasciculus#r')).hi[1] - 0.01));
-  const ventralArm = atHeight('Anterior horn of spinal cord#r', dorsalEntryArm[1]);
+  // the biceps' lower motor neurons lie at C5–C6: the anterior horn at the height where those roots leave (the top of the superior trunk of the plexus, which they form)
+  const c56 = has('Superior trunk of brachial plexus@r') ? highest(P('Superior trunk of brachial plexus@r'))[1] : dorsalEntryArm[1], hornB = bounds(P('Anterior horn of spinal cord#r'));
+  const ventralArm = atHeight('Anterior horn of spinal cord#r', Math.min(hornB.hi[1] - 0.005, Math.max(hornB.lo[1] + 0.005, c56)));
   const ganglionArm = has('Spinal ganglion@r') ? nearest(P('Spinal ganglion@r'), dorsalEntryArm) : dorsalEntryArm;
   const armNerve = line([{ at: tip }, { tube: 'Proper palmar digital branches of median nerve@r' }, { tube: 'Common palmar digital branches of median nerve@r' }, { tube: 'Median nerve@r' }, { tube: 'Middle trunk of brachial plexus@r' }, { tube: 'Roots of brachial plexus@r' }, { at: ganglionArm }]);
   const armRoot = drawn(ganglionArm, dorsalEntryArm);
@@ -234,9 +291,11 @@ function build(ctx: BodyCtx): BodyState[] | null {
   const state = (o: {
     key: string; name: string; signals: Timed[]; w: Warp; seconds: number; shown: number; uneven?: boolean; kind: Motion['kind'];
     lit: { refs: string[]; at: number; colour: [number, number, number]; hold?: number }[]; phases: MotionPhase[]; items: Readout[]; readNote: string; span: string; scale: string; note: string;
+    limbs?: Limb[];
   }): BodyState => {
     const timed = o.signals;
     const trail = TRAIL_SHOWN_DRAWN / o.shown, tracks: Track[] = [];
+    if (o.limbs?.length) tracks.push({ kind: 'limbs', limbs: o.limbs } as LimbsTrack);
     for (const kind of Object.keys(COLOURS) as Signal['kind'][]) {
       const lanes: StreamLane[] = [];
       for (const s of timed) {
@@ -293,21 +352,24 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { pts: [armMotor[armMotor.length - 1] ?? ventralArm], ms: SYNAPSE_MS, what: 'Neuromuscular junction' },
     ] });
     const stim = timeOf({ kind: 'stim', start: 0, legs: [{ pts: [tip], ms: 3, what: 'Touch' }] });
-    const endLife = mot.end + TWITCH_MS_DRAWN + FADE_MS_DRAWN;
+    const moveAt = mot.end + EMD_MS, endLife = Math.max(mot.end + TWITCH_MS_DRAWN + FADE_MS_DRAWN, moveAt + REACH_MS_DRAWN + 100);
     // the phases' bounds in life; each phase is slowed SLOW_REACH_DRAWN times but shown for at least MIN_PHASE_SHOWN_DRAWN, and the decision for DECIDE_SHOWN_DRAWN
     const bounds = [0, TAP_SHOWN_MS_DRAWN, sens.legs[2].at, sens.legs[3].at, sens.legs[6].at, arrive, motorStart, mot.legs[2].at, mot.end, endLife];
     const knots: [number, number][] = [[0, 0]];
-    for (let i = 1; i < bounds.length; i++) knots.push([bounds[i], knots[i - 1][1] + (i === 6 ? DECIDE_SHOWN_DRAWN : i === bounds.length - 1 ? TWITCH_SHOWN_DRAWN : Math.max(MIN_PHASE_SHOWN_DRAWN, ((bounds[i] - bounds[i - 1]) / 1000) * SLOW_REACH_DRAWN))]);
+    for (let i = 1; i < bounds.length; i++) knots.push([bounds[i], knots[i - 1][1] + (i === 6 ? DECIDE_SHOWN_DRAWN : i === bounds.length - 1 ? Math.max(TWITCH_SHOWN_DRAWN, ((endLife - mot.end) / 1000) * SLOW_MOVE_DRAWN) : Math.max(MIN_PHASE_SHOWN_DRAWN, ((bounds[i] - bounds[i - 1]) / 1000) * SLOW_REACH_DRAWN))]);
     const body = knots[knots.length - 1][1], shown = body / (1 - REST_SHARE_DRAWN);
     const w = warp([...knots.map(([a, b]) => [a, b / shown] as [number, number]), [endLife + 1e-3, 1]]);
     const phaseLife = bounds.slice(1).map((b, i) => b - bounds[i]);
+    // the reach, and the arm let down again in the quiet stretch at the end of the loop (drawn)
+    const reach = (t: number) => minJerk((w.ms(t) - moveAt) / REACH_MS_DRAWN) * (1 - minJerk((t - (1 - REST_SHARE_DRAWN)) / REST_SHARE_DRAWN));
     const brainBox = box([thal('l'), handS1, handM1, cuneTop], 0.05), armBox = box([...armNerve, dorsalEntryArm], 0.05);
     const csMs = mot.legs.slice(0, 2).reduce((a, l) => a + l.ms, 0), periphMs = mot.legs[3]?.ms ?? 0;
     states.push(state({
       key: 'reach', name: 'Touch and reach', kind: 'schematic', signals: [stim, sens, mot], w, seconds: endLife / 1000, shown, uneven: true,
-      lit: [{ refs: ['Thalamus@l'], at: sens.legs[5]?.at ?? arrive, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: ['Postcentral gyrus@l'], at: arrive, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: ['Precentral gyrus@l'], at: motorStart - 1e-3, colour: LIT, hold: 8 }, { refs: bicepsParts, at: mot.end, colour: LIT }],
+      lit: [{ refs: ['Thalamus@l'], at: sens.legs[5]?.at ?? arrive, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: ['Postcentral gyrus@l'], at: arrive, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: ['Precentral gyrus@l'], at: motorStart - 1e-3, colour: LIT, hold: 8 }, { refs: bicepsParts, at: mot.end, colour: LIT, hold: EMD_MS + REACH_MS_DRAWN }],
+      limbs: jR ? [armLimb(jR, sample((t) => REACH_SHOULDER_DRAWN * DEG * reach(t), N), sample((t) => REACH_ELBOW_DRAWN * DEG * reach(t), N))] : undefined,
       span: 'A touch on the right middle fingertip, and the reach that answers it',
-      scale: `Slowed about ${SLOW_REACH_DRAWN} times, but each step is held on screen for at least ${MIN_PHASE_SHOWN_DRAWN} s, so short steps are slowed more: in life the touch takes ${fmt(arrive, 1)} ms to reach the cortex and the command ${fmt(mot.end - motorStart, 1)} ms to reach the biceps. Step by step in life: ${['touch', 'up the arm', 'dorsal column', 'medulla to thalamus', 'to the cortex'].map((n, i) => `${n} ${fmt(phaseLife[i], 1)} ms`).join(', ')}; deciding: not to scale (shown as ${DECIDE_SHOWN_DRAWN} s; it takes far longer than either signal); ${['down the corticospinal tract', 'anterior horn to biceps', 'contraction (drawn)'].map((n, i) => `${n} ${fmt(phaseLife[i + 6], 1)} ms`).join(', ')}, the last shown in ${TWITCH_SHOWN_DRAWN} s.`,
+      scale: `Slowed about ${SLOW_REACH_DRAWN} times, but each step is held on screen for at least ${MIN_PHASE_SHOWN_DRAWN} s, so short steps are slowed more: in life the touch takes ${fmt(arrive, 1)} ms to reach the cortex and the command ${fmt(mot.end - motorStart, 1)} ms to reach the biceps. Step by step in life: ${['touch', 'up the arm', 'dorsal column', 'medulla to thalamus', 'to the cortex'].map((n, i) => `${n} ${fmt(phaseLife[i], 1)} ms`).join(', ')}; deciding: not to scale (shown as ${DECIDE_SHOWN_DRAWN} s; it takes far longer than either signal); ${['down the corticospinal tract', 'anterior horn to biceps'].map((n, i) => `${n} ${fmt(phaseLife[i + 6], 1)} ms`).join(', ')}; then the movement, ${fmt(EMD_MS)} ms before force (electromechanical delay) and a ${REACH_MS_DRAWN} ms reach (drawn), shown ${SLOW_MOVE_DRAWN} times slower than life.`,
       note: `Schematic: the path is anatomical and each stretch is timed by a cited speed over its length measured on this body, but the speeds inside the brain are drawn and so is the pause to decide. ${shared}`,
       items: [
         { label: 'Touch: path', unit: 'mm', text: fmt(lengthOf(sens.pts) * 1000) },
@@ -329,7 +391,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { at: w.t(arrive) + 1e-4, name: 'Deciding to reach (not to scale)', text: 'Association areas and the premotor cortex plan a movement; this takes much longer than either signal and is not drawn to scale. Then upper motor neurons in the hand and arm area of the left precentral gyrus (primary motor cortex) fire.' },
         { at: w.t(motorStart), name: 'Down the corticospinal tract', text: `The command runs down through the internal capsule, the cerebral peduncle and the pons to the pyramids. At the pyramidal decussation most fibres cross, and descend in the right lateral corticospinal tract. Cortex to cervical cord takes about ${CMCT_ARM_MS} ms (central motor conduction time, measured with magnetic stimulation).`, frame: box([handM1, lcsTop, ventralArm], 0.06) },
         { at: w.t(mot.legs[2]?.at ?? motorStart), name: 'Anterior horn to biceps', text: `The upper motor neuron synapses on a lower (α) motor neuron in the anterior horn at C5–C6. Its axon leaves by the ventral root, through the brachial plexus and the musculocutaneous nerve, at about ${V_MOTOR_ARM} m/s.`, frame: box([ventralArm, ...armMotor], 0.06) },
-        { at: w.t(mot.end), name: 'Contraction', text: 'At the neuromuscular junction acetylcholine is released onto nicotinic receptors; the muscle fibres depolarise and contract. Biceps and brachialis flex the elbow (the arm itself is not moved in this picture).' },
+        { at: w.t(mot.end), name: 'Contraction', text: `At the neuromuscular junction acetylcholine is released onto nicotinic receptors; the muscle fibres depolarise and contract. Biceps and brachialis flex the elbow: about ${fmt(EMD_MS)} ms after the signal arrives force begins (the electromechanical delay: calcium release and cross-bridges taking up the slack), and the forearm rises. The movement's size and speed are drawn (a smooth, minimum-jerk reach of ${REACH_ELBOW_DRAWN}° at the elbow).` },
       ],
     }));
   }
@@ -361,27 +423,50 @@ function build(ctx: BodyCtx): BodyState[] | null {
     ] });
     const stim = timeOf({ kind: 'stim', start: 0, legs: [{ pts: [tendon], ms: 3, what: 'Tap' }] });
     const kickAt = eff.end, brainAt = up.end, quietAt = inh1.end;
-    const endLife = Math.max(kickAt, brainAt) + TWITCH_MS_DRAWN + FADE_MS_DRAWN;
+    const endLife = Math.max(kickAt, brainAt) + TWITCH_MS_DRAWN + FADE_MS_DRAWN, moveAt = kickAt + EMD_MS, moveEnd = Math.max(endLife + 1, KNEE_FORCE_MS + KNEE_RISE_MS + 2 * SWING_MS_DRAWN);
+    const amp = KICK_SLOPE * TAP_V_DRAWN - KICK_OFFSET;
     let w: Warp, shown: number;
-    const cuts = [0, TAP_SHOWN_MS_DRAWN, synAt, monoEnd, kickAt, endLife];
-    if (phased) { const np = cuts.length - 1; shown = PHASE_SHOWN_DRAWN * np / (1 - REST_SHARE_DRAWN); w = warp([...cuts.map((c, i) => [c, (i * PHASE_SHOWN_DRAWN) / shown] as [number, number]), [endLife + 1e-3, 1]]); }
-    else { const body = (endLife / 1000) * SLOW_KNEE_DRAWN; shown = body / (1 - REST_SHARE_DRAWN); w = warp([[0, 0], [endLife, body / shown], [endLife + 1e-3, 1]]); }
-    const legBox = box([...R.femoral(true), R.dorsalL3, tendon], 0.05);
+    const cuts = [0, TAP_SHOWN_MS_DRAWN, synAt, monoEnd, kickAt, endLife, moveEnd];
+    if (phased) { const np = cuts.length - 1; shown = PHASE_SHOWN_DRAWN * np / (1 - REST_SHARE_DRAWN); w = warp([...cuts.map((c, i) => [c, (i * PHASE_SHOWN_DRAWN) / shown] as [number, number]), [moveEnd + 1e-3, 1]]); }
+    else { const b1 = (endLife / 1000) * SLOW_KNEE_DRAWN, b2 = ((moveEnd - endLife) / 1000) * SLOW_MOVE_DRAWN; shown = (b1 + b2) / (1 - REST_SHARE_DRAWN); w = warp([[0, 0], [endLife, b1 / shown], [moveEnd, (b1 + b2) / shown], [moveEnd + 1e-3, 1]]); }
+    // the leg posed as if seated throughout: the lines through it, and the tap, carried into that pose by the movement rig's weights (as the shader carries the nerves)
+    const seat = (p: Vec3): Vec3 => {
+      if (!jR) return p;
+      const sm = (a: number, b: number, x: number) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+      const S = jR, gl = Math.hypot(GROIN_DRAWN.out, 1), gd: Vec3 = [(S.s * GROIN_DRAWN.out) / gl, -1 / gl, 0];
+      const m = p[0] * S.s < -0.005 || p[1] > S.hip[1] + 0.12 ? 0 : sm(GROIN_DRAWN.from, GROIN_DRAWN.to, (p[0] - S.hip[0]) * gd[0] + (p[1] - S.hip[1]) * gd[1] + (p[2] - S.hip[2]) * gd[2]) * sm(-0.005, 0.025, p[0] * S.s);
+      if (m <= 0) return p;
+      const rotX = (q: Vec3, c: Vec3, a: number): Vec3 => { const y = q[1] - c[1], z = q[2] - c[2], co = Math.cos(a), si = Math.sin(a); return [q[0], c[1] + y * co - z * si, c[2] + y * si + z * co]; };
+      const wk = m * sm(-KNEE_EASE_DRAWN, KNEE_EASE_DRAWN, -(p[1] - S.knee[1]));
+      return rotX(rotX(p, S.knee, wk * SEAT_KNEE_DRAWN * DEG), S.hip, -m * SEAT_HIP_DRAWN * DEG);
+    };
+    // most of the spindle's report goes, uncrossed, to the cerebellum: up to Clarke's nucleus (drawn, above L3), the posterior spinocerebellar tract (the atlas's), the inferior cerebellar peduncle (drawn) to the cerebellum of the same side
+    const clarke = atHeight('Posterior horn of spinal cord#r', R.dorsalL3[1] + CLARKE_ABOVE_L3_DRAWN), DSCT = 'Posterior spinocerebellar tract#r';
+    const dsctTop = has(DSCT) ? highest(P(DSCT)) : clarke, cereb = has('Tonsil of cerebellum@r') ? mid('Tonsil of cerebellum@r') : thal('r');
+    const cer = timeOf({ kind: 'sens', start: aff.legs[2].at, legs: [
+      { pts: drawn(R.dorsalL3, clarke), v: V_IA_DRAWN, what: 'Up to Clarke\'s nucleus (drawn)' }, { pts: [clarke], ms: SYNAPSE_MS, what: 'Synapse, Clarke\'s nucleus' },
+      { pts: [clarke, ...line([{ at: clarke }, { tube: DSCT }, { at: dsctTop }])], v: V_IA_DRAWN, what: 'Up the posterior spinocerebellar tract, same side' },
+      { pts: drawn(dsctTop, cereb), v: V_IA_DRAWN, what: 'Inferior cerebellar peduncle to the cerebellum (drawn)' },
+    ] });
+    for (const x of [aff, eff, inh1, up, stim, cer]) x.pts = x.pts.map(seat);
+    const legBox = box([...R.femoral(true).map(seat), R.dorsalL3, seat(tendon)], 0.05);
     const computed = kickAt;
-    const lit = [{ refs: quads('r'), at: kickAt, colour: LIT }, { refs: hams('r'), at: quietAt, colour: CALM }, { refs: ['Postcentral gyrus@l'], at: brainAt, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: ['Thalamus@l'], at: up.legs[3]?.at ?? brainAt, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }];
+    const lit = [{ refs: CEREBELLUM_R.filter(has), at: cer.end, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: quads('r'), at: kickAt, colour: LIT, hold: EMD_MS + KNEE_RISE_MS }, { refs: hams('r'), at: quietAt, colour: CALM }, { refs: ['Postcentral gyrus@l'], at: brainAt, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: ['Thalamus@l'], at: up.legs[3]?.at ?? brainAt, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }];
     const tText = (a: number) => `${fmt(a, 1)} ms`;
     const phases: MotionPhase[] = [
       { at: 0, name: 'Tap: the muscle is stretched', text: 'The hammer strikes the patellar ligament below the kneecap. That pulls on the quadriceps tendon and stretches the quadriceps a little, and its muscle spindles (stretch receptors lying among the muscle fibres) fire.', frame: legBox, from: [0.6, 0.1, 1] },
       { at: w.t(TAP_SHOWN_MS_DRAWN), name: 'Ia afferent to the cord', text: `The spindles' Ia axons, the largest and fastest sensory fibres (${RANGE.Aa[0]}–${RANGE.Aa[1]} m/s), carry the signal up the femoral nerve and in by the dorsal root at L2–L4. Their cell bodies are in the dorsal root ganglia.` },
-      { at: w.t(synAt), name: 'One synapse in the cord', text: `In the anterior horn each Ia axon synapses directly on α motor neurons of the same muscle: a monosynaptic reflex, one synaptic delay (about ${SYNAPSE_MS} ms). A collateral excites an inhibitory interneuron that silences the motor neurons of the antagonist, the hamstrings (reciprocal inhibition).`, frame: box([R.dorsalL3, R.ventralS1, R.fTop], 0.12) },
+      { at: w.t(synAt), name: 'One synapse in the cord', text: `In the anterior horn each Ia axon synapses directly on α motor neurons of the same muscle: a monosynaptic reflex, one synaptic delay (about ${SYNAPSE_MS} ms, the textbook figure; a fast central synapse at body temperature can take as little as 0.15 ms, see the Synapse scene). A collateral excites an inhibitory interneuron that silences the motor neurons of the antagonist, the hamstrings (reciprocal inhibition).`, frame: box([R.dorsalL3, R.ventralS1, R.fTop], 0.12) },
       { at: w.t(monoEnd), name: 'Motor signal back to the quadriceps', text: `The α motor neurons fire down the ventral root and the femoral nerve at about ${V_MOTOR_LEG} m/s. Meanwhile the hamstrings are told to relax (blue), so the knee can straighten unopposed.`, frame: legBox },
-      { at: w.t(kickAt), name: 'Kick; the brain hears afterwards', text: `The quadriceps contracts and the leg kicks (the leg itself is not moved here). Worked out on this body: ${tText(computed)} from tap to the muscle, against ${KNEE_JERK_MS[0]} ± ${KNEE_JERK_MS[1]} ms measured in young adults. A branch of the signal rises in the dorsal column to the cortex (${tText(brainAt)}), but the reflex was already under way: even an instant answer from the cortex would need about ${CMCT_LEG_MS} ms more just to reach the lumbar cord.`, frame: box([...R.femoral(true), thal('l'), legS1], 0.05) },
+      { at: w.t(kickAt), name: 'Kick; the brain hears afterwards', text: `The quadriceps contracts. Worked out on this body: ${tText(computed)} from tap to the muscle, against ${KNEE_JERK_MS[0]} ± ${KNEE_JERK_MS[1]} ms measured in young adults. Most of the spindle's report goes, uncrossed, up the posterior spinocerebellar tract to the cerebellum of the same side (unconscious proprioception, ${tText(cer.end)} here); a branch rises in the dorsal column to the cortex (${tText(brainAt)}). The reflex was already under way: even an instant answer from the cortex would need about ${CMCT_LEG_MS} ms more just to reach the lumbar cord.`, frame: box([...R.femoral(true).map(seat), thal('l'), legS1], 0.05) },
+      { at: w.t(endLife), name: 'The leg swings up', text: `Force comes about ${fmt(KNEE_FORCE_MS, 0)} ms after the tap and peaks ${fmt(KNEE_RISE_MS, 0)} ms later (measured), the knee extending about ${fmt(amp, 0)}° for a firm tap (worked out from the measured relation of kick to hammer speed); then the leg falls back and swings a little, like a pendulum, before it settles (drawn). A brisk, spreading or repeated (clonic) jerk points to an upper motor neuron lesion; an absent one to damage of the arc: the femoral nerve or the roots L2–L4.`, frame: legBox, from: [1, 0.1, 0.3] },
     ];
     return state({
-      key: phased ? 'kneephases' : 'kneejerk', name: phased ? 'Knee jerk, phase by phase' : 'Knee-jerk reflex', kind: 'schematic', signals: [stim, aff, eff, inh1, up], w, seconds: endLife / 1000 / (1 - REST_SHARE_DRAWN), shown, uneven: phased || undefined, lit,
+      key: phased ? 'kneephases' : 'kneejerk', name: phased ? 'Knee jerk, phase by phase' : 'Knee-jerk reflex', kind: 'schematic', signals: [stim, aff, eff, inh1, up, cer], w, seconds: moveEnd / 1000 / (1 - REST_SHARE_DRAWN), shown, uneven: true, lit,
+      limbs: jR ? [legLimb(jR, sample(() => SEAT_HIP_DRAWN * DEG, 2), sample((t) => (SEAT_KNEE_DRAWN - kickAt_(w.ms(t), amp)) * DEG, N), [0, 0])] : undefined,
       span: 'One knee-jerk (patellar) reflex, right leg',
-      scale: phased ? `Each of the ${cuts.length - 1} phases is shown for ${PHASE_SHOWN_DRAWN} s whatever its length in life: ${phases.map((p, i) => `${p.name} ${fmt(cuts[i + 1] - cuts[i], 1)} ms`).join('; ')}.` : `Tap to contraction takes ${fmt(kickAt, 1)} ms in life here, ${fmt((kickAt / 1000) * SLOW_KNEE_DRAWN, 1)} s on screen; the rest of the loop is the muscle relaxing and a quiet pause.`,
-      note: `Schematic: the path is anatomical and each stretch is timed by a cited speed over its length on this body; the spinal circuit is drawn inside the atlas's grey matter at drawn segment heights. ${shared}`,
+      scale: phased ? `Each of the ${cuts.length - 1} phases is shown for ${PHASE_SHOWN_DRAWN} s whatever its length in life: ${phases.map((p, i) => `${p.name} ${fmt(cuts[i + 1] - cuts[i], 1)} ms`).join('; ')}.` : `The signals are slowed ${SLOW_KNEE_DRAWN} times: tap to contraction takes ${fmt(kickAt, 1)} ms in life here, ${fmt((kickAt / 1000) * SLOW_KNEE_DRAWN, 1)} s on screen. The leg's movement (${fmt(moveEnd - endLife, 0)} ms in life) is slowed ${SLOW_MOVE_DRAWN} times.`,
+      note: `Schematic: the path is anatomical and each stretch is timed by a cited speed over its length on this body; the spinal circuit is drawn inside the atlas's grey matter at drawn segment heights. The right leg is posed as if seated (thigh level, knee at a right angle: drawn; the rest of the body stands), and its lines are carried into that pose. The kick's timing and size are measured (force latency and contraction time, Dixon and Howe 2005; size from a ${TAP_V_DRAWN} m/s tap, drawn, by Tham et al. 2013); the swing after it is drawn. The leg is turned at the hip and knee by the movement rig's weights, as walking turns it. ${shared}`,
       items: [
         { label: 'Ia afferent', unit: 'mm', text: fmt(aff.legs[0].mm + aff.legs[1].mm + aff.legs[2].mm) },
         { label: 'Ia time', unit: 'ms', text: fmt(aff.legs[0].ms + aff.legs[1].ms + aff.legs[2].ms, 1) },
@@ -389,8 +474,10 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { label: 'Motor time', unit: 'ms', text: fmt(eff.legs[0].ms + eff.legs[1].ms, 1) },
         { label: 'Tap to muscle, here', unit: 'ms', text: fmt(kickAt, 1) },
         { label: 'Measured (EMG)', unit: 'ms', text: `${KNEE_JERK_MS[0]} ± ${fmt(KNEE_JERK_MS[1], 1)}` },
-        { label: 'Reaches left cortex', unit: 'ms', text: fmt(brainAt, 1) },
+        { label: 'Reaches left cortex', unit: 'ms', text: fmt(brainAt, 1) }, { label: 'Reaches right cerebellum', unit: 'ms', text: fmt(cer.end, 1) },
         { label: 'Ia speed', unit: 'm/s', text: String(V_IA_DRAWN) },
+        { label: 'Knee extended by', unit: '°', values: sample((t) => kickAt_(w.ms(t), amp), N), digits: 0, sign: true },
+        { label: 'Force begins (measured)', unit: 'ms', text: fmt(KNEE_FORCE_MS, 1) },
       ],
       readNote: `Fibres: Ia (Aα), ${RANGE.Aa[0]}–${RANGE.Aa[1]} m/s, ${V_IA_DRAWN} used; α motor axon ${V_MOTOR_LEG} m/s; two synapses (${fmt(2 * SYNAPSE_MS, 1)} ms: one in the cord, one at the muscle). The reflex stays on the right; the left hemisphere is informed (contralateral). Computed: lengths measured along the drawn path on this body, over the cited speeds, plus ${SYNAPSE_MS} ms a synapse. The measured latency (Khatun 2025) also contains the spindle's own response and the time for EMG to show; the computed one does not. The speed of the lemniscus and thalamocortical fibres is drawn.`,
       phases: phases.map((p, i) => (phased ? { ...p, at: i / (cuts.length - 1) * (1 - REST_SHARE_DRAWN) } : p)),
@@ -429,17 +516,20 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { pts: [thal('l')], ms: SYNAPSE_MS, what: 'Synapse, thalamus' }, { pts: toCortex('l', legS1), v: V_CENTRAL_DRAWN, what: 'To the cortex' },
     ] });
     const stim = timeOf({ kind: 'stim', start: 0, legs: [{ pts: [R.sole], ms: 4, what: 'Tack' }] });
-    const endLife = Math.max(flex.end, crossed.end, pain.end) + TWITCH_MS_DRAWN + FADE_MS_DRAWN;
-    const body = (endLife / 1000) * SLOW_WITHDRAW_DRAWN, shown = body / (1 - REST_SHARE_DRAWN);
-    const w = warp([[0, 0], [endLife, body / shown], [endLife + 1e-3, 1]]);
+    const sigEnd = Math.max(flex.end, crossed.end, pain.end) + TWITCH_MS_DRAWN + FADE_MS_DRAWN, moveAt = flex.end + EMD_MS, endLife = Math.max(sigEnd + 1, moveAt + WD_RISE_MS_DRAWN + WD_HOLD_MS_DRAWN);
+    const b1 = (sigEnd / 1000) * SLOW_WITHDRAW_DRAWN, b2 = ((endLife - sigEnd) / 1000) * SLOW_MOVE_DRAWN, body = b1 + b2, shown = body / (1 - REST_SHARE_DRAWN);
+    const w = warp([[0, 0], [sigEnd, b1 / shown], [endLife, body / shown], [endLife + 1e-3, 1]]);
+    const lift = (t: number) => { const ms = w.ms(t); return minJerk((ms - moveAt) / WD_RISE_MS_DRAWN) * (1 - minJerk((ms - (endLife - WD_HOLD_MS_DRAWN / 2)) / (WD_HOLD_MS_DRAWN / 2))); };   // (lifted, held, and put down again before the loop starts over)
     const legsBox = box([...R.soleUp, L.fTop, R.dorsalS1, ...L.femoral(true)], 0.05);
     const affMm = aff.legs[0].mm + aff.legs[1].mm, affMs = aff.legs[0].ms + aff.legs[1].ms;
     states.push(state({
       key: 'withdrawal', name: 'Withdrawal reflex', kind: 'schematic', signals: [stim, aff, flex, inhQ, crossed, pain], w, seconds: endLife / 1000 / (1 - REST_SHARE_DRAWN), shown,
-      lit: [{ refs: hams('r'), at: flex.end, colour: LIT, hold: 40 }, { refs: quads('r'), at: inhQ.end, colour: CALM, hold: 40 }, { refs: quads('l'), at: crossed.end, colour: LIT, hold: 40 }, { refs: ['Thalamus@l'], at: pain.legs[2]?.at ?? pain.end, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: ['Postcentral gyrus@l'], at: pain.end, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }],
+      lit: [{ refs: hams('r'), at: flex.end, colour: LIT, hold: endLife - flex.end - FADE_MS_DRAWN }, { refs: quads('r'), at: inhQ.end, colour: CALM, hold: endLife - inhQ.end - FADE_MS_DRAWN }, { refs: quads('l'), at: crossed.end, colour: LIT, hold: endLife - crossed.end - FADE_MS_DRAWN }, { refs: ['Thalamus@l'], at: pain.legs[2]?.at ?? pain.end, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: ['Postcentral gyrus@l'], at: pain.end, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }],
+      limbs: jR ? [legLimb(jR, sample((t) => WD_HIP_DRAWN * DEG * lift(t), N), sample((t) => WD_KNEE_DRAWN * DEG * lift(t), N), sample((t) => WD_ANKLE_DRAWN * DEG * lift(t), N))] : undefined,
       span: 'Stepping on a tack with the right foot',
-      scale: `The slow part is the Aδ fibre: ${fmt(affMs, 0)} ms from sole to cord.`,
-      note: `Schematic: the path is anatomical and the peripheral stretches are timed by cited speeds over this body's lengths; the spinal circuit (several interneurons, drawn as one or two synapses) and the speeds inside the cord and brain are drawn. Only the hamstrings are shown flexing; in life the hip and ankle flexors join them. ${shared}`,
+      uneven: true,
+      scale: `The signals are slowed ${SLOW_WITHDRAW_DRAWN} times (the slow part is the Aδ fibre: ${fmt(affMs, 0)} ms from sole to cord); the leg's movement, ${fmt(endLife - sigEnd, 0)} ms in life, ${SLOW_MOVE_DRAWN} times.`,
+      note: `Schematic: the path is anatomical and the peripheral stretches are timed by cited speeds over this body's lengths; the spinal circuit (several interneurons, drawn as one or two synapses) and the speeds inside the cord and brain are drawn. The right leg is drawn lifting at the hip, knee and ankle (the hip and ankle flexors join the hamstrings; only the hamstrings are lit). The left leg, already straight, is not moved: its quadriceps light as they stiffen to take the weight. The lines stay where they lie at rest: the leg moves after the signals have passed. ${shared}`,
       items: [
         { label: 'Aδ afferent', unit: 'mm', text: fmt(affMm) },
         { label: 'Aδ time', unit: 'ms', text: fmt(affMs, 0) },
@@ -447,8 +537,9 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { label: 'Tack to hamstrings, here', unit: 'ms', text: fmt(flex.end, 0) },
         { label: 'Measured (RIII)', unit: 'ms', text: `${RIII_MS[0]}–${RIII_MS[1]}` },
         { label: 'Felt, left cortex', unit: 'ms', text: fmt(pain.end, 0) },
+        { label: 'Right knee bent', unit: '°', values: sample((t) => WD_KNEE_DRAWN * lift(t), N), digits: 0 },
       ],
-      readNote: `Fibre: Aδ, thinly myelinated, ${RANGE.Ad[0]}–${RANGE.Ad[1]} m/s. Spinothalamic fibres cross in the cord, so the right foot's pain is felt by the left hemisphere. Cord to right hamstrings ${fmt(flex.end - inAt, 1)} ms. Computed: lengths on this body over the cited speeds plus ${SYNAPSE_MS} ms a synapse. The measured window is for EMG in biceps femoris after an electric shock to the sural nerve (Rhudy and France 2011). Speeds of interneurons and spinothalamic fibres are drawn (${V_CENTRAL_DRAWN} m/s).`,
+      readNote: `Fibre: Aδ, thinly myelinated, ${RANGE.Ad[0]}–${RANGE.Ad[1]} m/s. Spinothalamic fibres cross in the cord, so the right foot's pain is felt by the left hemisphere. Cord to right hamstrings ${fmt(flex.end - inAt, 1)} ms. Computed: lengths on this body over the cited speeds plus ${SYNAPSE_MS} ms a synapse. The measured window is for EMG in biceps femoris after an electric shock to the sural nerve (Rhudy and France 2011). The leg starts to move ${fmt(EMD_MS)} ms after the hamstrings' signal arrives (the electromechanical delay worked out for the knee jerk); its flexion (hip ${WD_HIP_DRAWN}°, knee ${WD_KNEE_DRAWN}°, ankle ${WD_ANKLE_DRAWN}° in ${WD_RISE_MS_DRAWN} ms) is drawn. Speeds of interneurons and spinothalamic fibres are drawn (${V_CENTRAL_DRAWN} m/s).`,
       phases: [
         { at: 0, name: 'Tack: nociceptors fire', text: 'A sharp point excites free nerve endings (nociceptors) in the sole. The first, sharp pain travels in thinly myelinated Aδ fibres of the medial plantar, tibial and sciatic nerves.', frame: legsBox, from: [0.5, 0.1, 1] },
         { at: w.t(aff.legs[1].at), name: 'Into the cord', text: 'The afferent enters by a dorsal root of the lower lumbar or sacral cord (L4 to S1; drawn here at one height) and synapses in the posterior horn. No single synapse links it to a motor neuron: the withdrawal reflex is polysynaptic, through interneurons.' },
@@ -515,6 +606,7 @@ export const nerves: BodyMotion = {
   key: 'nerves', title: 'Nerve signals',
   study: ['nervous'], organs: [],
   // (the target muscles too: the Nervous view shows them, see study.ts, and the lines end in them)
-  needs: ['Spinal nerves.g', 'Spinal cord.g', 'Brain.g', 'Short head of biceps brachii', 'Rectus femoris muscle', 'Semitendinosus muscle'],
+  needs: ['Spinal nerves.g', 'Spinal cord.g', 'Brain.g', 'Short head of biceps brachii', 'Rectus femoris muscle', 'Semitendinosus muscle', 'Bones of free part of lower limb.g', 'Bones of free part of upper limb.g'],
+  // (the limb bones are fetched, though the Nervous view does not draw them: the joint centres are measured on them, and the limbs turn about them)
   build,
 };

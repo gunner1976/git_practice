@@ -7,7 +7,7 @@
  *                              squirted into the duodenum, the rest thrown back (retropulsion).
  *   03 Small intestine         segmentation at its measured rates; bile from the gallbladder and pancreatic juice down
  *                              their ducts; chyme mixed to and fro over the villi. Real time.
- *   04 Large intestine         about a day: haustral churning, water absorbed, a mass movement, the rectum filling.
+ *   04 Large intestine         about 35 hours: haustral churning, water absorbed, a mass movement, the rectum filling.
  *   05 The meal, stage by stage the whole journey, each of nine stages given the same time on screen (for the quiz),
  *                              with the hormones and what is being digested drawn as graphs and the pH where the meal is.
  *
@@ -27,9 +27,12 @@
  *   Fallingborg 1999, Dan Med Bull 46:183 (pH along the gut): its abstract seen in a search result only.
  *
  * How the picture is made (see ../player.ts):
- *   jaw            a `rigid` track turns the mandible and the lower teeth about the line through the two condyles; a
- *                  `field` carries the soft tissue below the occlusal plane with it (tongue, floor of the mouth, gums of
- *                  the lower jaw, chin, skin), worked out from the same turn;
+ *   jaw            `keys` (whole parts, keyed quaternions) turn the mandible and the lower teeth about the line through the
+ *                  two condyles, glide them forward, and swing them about the working side's condyle; two `field`s carry the
+ *                  soft tissue below the occlusal plane with it (tongue, floor of the mouth, gums, chin, skin): the turn with
+ *                  the glide, and the swing;
+ *   larynx         `keys` raise the thyroid, cricoid and arytenoid cartilages with the hyoid, and swing the arytenoids in
+ *                  (the vocal folds closing);
  *   soft palate,   `keys` on the whole part (no shader slot): turned about its front edge, about its base, and raised
  *   epiglottis,
  *   tongue, hyoid
@@ -46,6 +49,14 @@ import { measureGut, type Gut } from './gutpath.ts';
 const CHEW_HZ = 1.29;
 /** How far the chin goes down in a chewing cycle. measured: vertical range 12.43 ± 3.11 mm, a chin marker against a forehead marker (Pasinato et al. 2017, table 2, as above) */
 const GAPE_M = 0.01243;
+/** How far the chin goes from side to side. measured: medial-lateral range 9.49 ± 0.87 mm in habitual chewing, the same chin marker (Pasinato et al. 2017, table 2, as above; CC BY 4.0) */
+const SIDE_M = 0.00949;
+/** How far the condyles glide forward onto the articular eminence at the full chewing gape, metres. Drawn: opening combines rotation with this forward translation; its size in chewing is not taken from a source here */
+const GLIDE_DRAWN = 0.002;
+/** Chewing cycles on one side before the food is moved to the other (the working side alternates). Drawn */
+const SIDE_CYCLES_DRAWN = 2;
+/** Where in a chewing cycle the chin is furthest to the working side: a share of the cycle from the jaw starting to open (it opens to the middle, goes over to the working side, and closes back to the midline: the teardrop). Drawn */
+const SIDE_PEAK_DRAWN = 0.62;
 /** Cycles before the first swallow. measured: mean 21.6, median 18, range 10 to 49, for 3.5 g of peanuts (Fuentes et al. 2018, as above). Said in the text; four are shown */
 const CYCLES_MEDIAN = 18;
 /** Chewing cycles shown before the swallow. Drawn: four of the median eighteen, to keep the state short */
@@ -74,10 +85,20 @@ const SQUEEZE_DRAWN = -0.55, BULGE_DRAWN = 0.25;
 const LEAD_DRAWN = 0.02;
 /** After the bolus enters the stomach: receptive relaxation, shown for this long. Drawn */
 const AFTER_DRAWN = 1.6;
-/** The soft palate's turn up and back about its front edge, the epiglottis's turn down over the laryngeal inlet about its base (radians), and the rise of the hyoid and larynx (metres, up and forwards). Drawn: the directions are the textbook's, the sizes are not measured here */
-const PALATE_TURN_DRAWN = 0.55, EPIGLOTTIS_TURN_DRAWN = -1.35, HYOID_RISE_DRAWN: Vec3 = [0, 0.015, 0.008];
-/** The tongue pressed up and back against the palate in the oral phase: metres. Drawn */
-const TONGUE_PUSH_DRAWN: Vec3 = [0, 0.004, -0.005];
+/** The soft palate's turn up and back about its front edge, the epiglottis's turn down over the laryngeal inlet about its base (radians). Drawn: the directions are the textbook's, the sizes are not measured here */
+const PALATE_TURN_DRAWN = 0.55, EPIGLOTTIS_TURN_DRAWN = -1.35;
+/** The rise of the hyoid, and with it the larynx (thyroid, cricoid and arytenoid cartilages), metres, up and forwards. Drawn inside the measured spread: videofluoroscopy studies give "95% confidence intervals ranging from 2 to 28 mm for superior displacement and from 6 to 19 mm for anterior displacement" of the hyoid (Molfenter and Steele 2011, as quoted by Smaoui, Peladeau-Pigeon and Steele 2021, J Speech Lang Hear Res 64:51, CC BY 4.0; https://pmc.ncbi.nlm.nih.gov/articles/PMC8608144/) */
+const HYOID_RISE_DRAWN: Vec3 = [0, 0.015, 0.008];
+/** How far each arytenoid cartilage swings in towards the midline as the vocal folds close, metres. Drawn (the atlas has no vocal fold: the arytenoids, to which the folds are fixed, stand for them) */
+const ARYTENOID_IN_DRAWN = 0.0018;
+/** The airway's closure in the pharyngeal swallow. measured: laryngeal vestibule closure lasts on average 0.31 to 1.07 s across studies; the upper oesophageal sphincter opens for 0.21 to 0.67 s (Molfenter and Steele 2012, Dysphagia 27:162, "Temporal variability in the deglutition literature", review of means; https://pmc.ncbi.nlm.nih.gov/articles/PMC3775714/) */
+const CLOSURE_S = [0.31, 1.07] as const, UES_OPEN_S = [0.21, 0.67] as const;
+/** Swallow apnoea. measured: the respiratory pause lasted 0.78 s with ordinary (non-barium) liquids, and "an expiration–swallow–expiration pattern was the dominant respiratory phase pattern, observed in 92.7% of the trials" (Valenzano, Guida, Peladeau-Pigeon and Steele 2020, J Speech Lang Hear Res 63:702, CC BY 4.0; https://pmc.ncbi.nlm.nih.gov/articles/PMC7229706/) */
+const APNOEA_S = 0.78, ESE_PCT = 92.7;
+/** The pause begins this long before the pharyngeal phase does, seconds. Drawn */
+const APNOEA_LEAD_DRAWN = 0.1;
+/** The tongue in the oral phase: first its tip pressed up against the hard palate (a turn, radians, tip up), then its body squeezed back against the palate (metres up and back, and a turn the other way), the wave from tip to base. Drawn */
+const TONGUE_TIP_DRAWN = -0.12, TONGUE_PUSH_DRAWN: Vec3 = [0, 0.004, -0.005], TONGUE_BASE_DRAWN = 0.08;
 
 // ---------------------------------------------------------------- stomach
 /** Mixing waves. measured: "at intervals of approximately 20 seconds"; the pylorus "holds around 30 mL"; "about 3 mL of chyme at a time" through the pyloric sphincter; emptied "within 2 to 4 hours", "6 hours or longer" for fatty chyme; capacity "as much as 4 liters"; HCl gives pH 1.5 to 3.5; the gastric phase of secretion "lasts 3 to 4 hours" (OpenStax A&P 2e, 23.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach) */
@@ -103,15 +124,17 @@ const SLOSH_M_DRAWN = 0.008;
 
 // ---------------------------------------------------------------- large intestine
 /** The large intestine. measured: residue lingers "typically for 12 to 24 hours"; haustral contractions "about every 30 minutes, and each last about 1 minute"; mass movements "three or four times per day"; of 500 mL of residue entering the caecum a day about 150 mL become faeces; the rectum is the final 20.3 cm (OpenStax A&P 2e, 23.5, as above) */
-const LARGE_H = '12–24', HAUSTRA_MIN = 30, MASS_PER_DAY = '3–4', RESIDUE_ML = 500, FAECES_ML = 150;
+const HAUSTRA_MIN = 30, MASS_PER_DAY = '3–4', RESIDUE_ML = 500, FAECES_ML = 150;
 /** pH along the gut. seen in a search result only (the abstract of Fallingborg 1999, Dan Med Bull 46:183, PubMed 10421978, which could not be opened): about 6 in the duodenum, rising to about 7.4 in the terminal ileum, 5.7 in the caecum, 6.7 in the rectum. The stomach's is OpenStax's 1.5 to 3.5 (2.5 drawn); the mouth's is saliva's 6.35 to 6.85 (6.6 drawn) */
 const PH = { mouth: 6.6, stomach: 2.5, duodenum: 6, ileum: 7.4, caecum: 5.7, rectum: 6.7 };
 /** How much the haustra narrow and swell (a share of the radius). Drawn */
 const HAUSTRA_DRAWN = -0.16;
 
 // ---------------------------------------------------------------- the whole meal
-/** How long each stage lasts in life, for the stage-by-stage state: mid values of the ranges above (stomach 3 h of 2 to 4; small intestine 4 h of 3 to 5; large intestine 18 h of 12 to 24). Drawn as mid values */
-const STOMACH_S_DRAWN = 3 * 3600, SMALL_S_DRAWN = 4 * 3600, LARGE_S_DRAWN = 18 * 3600;
+/** Time in the large intestine. measured: "Total colonic transit was 35.0 +/- 2.1 h (mean +/- SE)"; right colon 11.3, left colon 11.4, rectosigmoid 12.4 h, radio-opaque markers in 73 healthy people (Metcalf et al. 1987, Gastroenterology 92:40, "Simplified assessment of segmental colonic transit", abstract read through Europe PMC, PMID 3023168). OpenStax's "12 to 24 hours" is shorter; the measured mean is used */
+const LARGE_H = '35 (mean)', COLON_H = 35;
+/** How long each stage lasts in life, for the stage-by-stage state: mid values of the ranges above (stomach 3 h of 2 to 4; small intestine 4 h of 3 to 5; large intestine the measured mean, 35 h). Drawn as mid values, except the colon's */
+const STOMACH_S_DRAWN = 3 * 3600, SMALL_S_DRAWN = 4 * 3600, LARGE_S_DRAWN = COLON_H * 3600;
 /** How long each of the nine stages is shown: seconds. Drawn */
 const STAGE_SHOWN_DRAWN = 4.5;
 
@@ -125,6 +148,24 @@ const DOT_DRAWN = 0.0032, DOT_PX_DRAWN = 4;
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ss = (a: number, b: number, x: number) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const scale = (a: Vec3, k: number): Vec3 => [a[0] * k, a[1] * k, a[2] * k];
+const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = (a: Vec3): Vec3 => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+type Q4 = [number, number, number, number];
+const qAxis = (a: Vec3, ang: number): Q4 => { const k = Math.sin(ang / 2); return [a[0] * k, a[1] * k, a[2] * k, Math.cos(ang / 2)]; };
+const qMul = (a: Q4, b: Q4): Q4 => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qRot = (q: Q4, v: Vec3): Vec3 => { const u: Vec3 = [q[0], q[1], q[2]], t = add(cross(u, v), scale(v, q[3])); return add(v, scale(cross(u, t), 2)); };
+/** the lower jaw and its teeth, moved whole */
+const JAW_PARTS = ['Mandible', 'Lower medial incisor', 'Lower lateral incisor', 'Lower canine', 'Lower first premolar', 'Lower second premolar', 'Lower first molar tooth', 'Lower second molar tooth'];
+/** the chin's swing to the working side (+1 the body's left, −1 its right) at a moment of life: the sides alternate every SIDE_CYCLES_DRAWN cycles; within a cycle it opens near the midline, goes over to the working side and closes back to the midline (the teardrop) */
+function sideAt(l: number, S: { chewEnd: number }): number {
+  if (l <= 0 || l >= S.chewEnd) return 0;
+  const c = l * CHEW_HZ, n = Math.floor(c), ph = c - n, a = 2 * SIDE_PEAK_DRAWN - 1;
+  const bump = ph < a ? 0 : Math.sin((Math.PI * (ph - a)) / (1 - a));
+  return (Math.floor(n / SIDE_CYCLES_DRAWN) % 2 === 0 ? -1 : 1) * bump;
+}
 /** a piecewise-linear map from life (seconds) to the state's t: each stretch of life [l0, l1] to [u0, u1] */
 interface Clock { u(life: number): number; life(u: number): number }
 function clock(map: [number, number, number, number][]): Clock {
@@ -157,28 +198,63 @@ function swallowTimeline(g: Gut, cycles: number): Swallow {
 }
 
 /** the tracks of chewing and swallowing, timed by `c` (life seconds to t) over the stretch of t from u0 to u1; `glands`: which salivary glands glow */
-function swallowTracks(g: Gut, S: Swallow, c: Clock, glands: string[]): Track[] {
+function swallowTracks(g: Gut, S: Swallow, c: Clock, glands: string[], tintFolds = true): Track[] {
   const tracks: Track[] = [], lifeAt = (u: number) => c.life(u);
   const inSwallow = (u: number) => lifeAt(u) <= S.end;
   // ---- the jaw: open and shut, a smooth cycle at the measured rate, only while chewing
-  const open = sample((u) => { const l = lifeAt(u); return l < S.chewEnd && inSwallow(u) ? 0.5 * (1 - Math.cos(2 * Math.PI * CHEW_HZ * l)) : 0; }, N);
+  const openAt = (l: number) => (l < S.chewEnd && l <= S.end ? 0.5 * (1 - Math.cos(2 * Math.PI * CHEW_HZ * l)) : 0);
+  const open = sample((u) => openAt(lifeAt(u)), N), side = sample((u) => sideAt(lifeAt(u), S), N);
   if (g.jaw) {
     const j = g.jaw;
-    tracks.push({ kind: 'rigid', parts: ['Mandible', 'Lower medial incisor', 'Lower lateral incisor', 'Lower canine', 'Lower first premolar', 'Lower second premolar', 'Lower first molar tooth', 'Lower second molar tooth'], pivot: j.pivot, turn: [j.axis[0] * j.angle, j.axis[1] * j.angle, j.axis[2] * j.angle], curve: open });
-    tracks.push({ kind: 'field', box: j.box, dims: j.dims, values: j.weight, curve: open, except: ['bone', 'tooth', 'cartilage'] });
+    // the jaw as one rigid piece: the turn about the condyles' hinge, the condyles' glide forward with it, and a turn about the
+    // working side's condyle that swings the chin to that side; keyed through the chewing (a turn about two centres and a glide)
+    const fwd = unit(cross(j.axis, [0, 1, 0])), chinSide = Math.max(0.05, Math.hypot(j.chin[2] - j.pivot[2], j.chin[0] - j.pivot[0])), yawMax = SIDE_M / 2 / chinSide;
+    const pose = (l: number) => {
+      const a = j.angle * openAt(l), sd = sideAt(l, S), c2 = sd >= 0 ? j.condyles[0] : j.condyles[1];
+      const q1 = qAxis(j.axis, a), q2 = qAxis([0, 1, 0], yawMax * sd), q = qMul(q2, q1);   // (a turn about "up" by + swings the chin to the body's left)
+      // p' = R2 (R1 (p − c1) + c1 − c2) + c2 + glide; keyed about c1: v = R2 (c1 − c2) + c2 − c1 + glide
+      const v = add(sub(add(qRot(q2, sub(j.pivot, c2)), c2), j.pivot), scale(fwd, GLIDE_DRAWN * openAt(l)));
+      return { q, v };
+    };
+    const keys: { at: number; quat: [number, number, number, number]; pos: Vec3 }[] = [];
+    const u0 = c.u(0), u1 = c.u(Math.min(S.chewEnd, S.end)), nk = Math.max(8, Math.round((S.chewEnd * CHEW_HZ) * 24));
+    for (let i = 0; i <= nk; i++) { const u = u0 + ((u1 - u0) * i) / nk, p = pose(lifeAt(u)); keys.push({ at: clamp(u), quat: p.q, pos: p.v }); }
+    keys.push({ at: clamp(u1 + 1e-4), quat: [0, 0, 0, 1], pos: [0, 0, 0] });
+    for (const part of JAW_PARTS) tracks.push({ kind: 'keys', part, pivot: j.pivot, keys: keys.map((k) => ({ at: k.at, quat: k.quat, pos: k.pos, ease: 'linear' as const })) });
+    // the soft tissue that goes with the jaw: the lattice of its turn, with the glide added by the same weights; and a second lattice for the swing to the side
+    const glided = new Float32Array(j.weight.length), swing = new Float32Array(j.weight.length), [nx, ny, nz] = j.dims, b0 = j.box[0], b1 = j.box[1];
+    const ca = Math.cos(j.angle), sa = Math.sin(j.angle);
+    for (let k = 0; k < nz; k++) for (let jj = 0; jj < ny; jj++) for (let i = 0; i < nx; i++) {
+      const o = (i + nx * (jj + ny * k)) * 3, p: Vec3 = [b0[0] + ((b1[0] - b0[0]) * i) / (nx - 1), b0[1] + ((b1[1] - b0[1]) * jj) / (ny - 1), b0[2] + ((b1[2] - b0[2]) * k) / (nz - 1)];
+      const d = sub(p, j.pivot), rot = Math.hypot(d[1] * ca - d[2] * sa - d[1], d[1] * sa + d[2] * ca - d[2]);
+      const w = rot > 1e-9 ? Math.hypot(j.weight[o], j.weight[o + 1], j.weight[o + 2]) / rot : 0;
+      glided[o] = j.weight[o] + w * fwd[0] * GLIDE_DRAWN; glided[o + 1] = j.weight[o + 1] + w * fwd[1] * GLIDE_DRAWN; glided[o + 2] = j.weight[o + 2] + w * fwd[2] * GLIDE_DRAWN;
+      const sw = sub(qRot(qAxis([0, 1, 0], yawMax), d), d);                // (about the hinge's middle: drawn, the bone turns about the working condyle)
+      swing[o] = sw[0] * w; swing[o + 1] = sw[1] * w; swing[o + 2] = sw[2] * w;
+    }
+    tracks.push({ kind: 'field', box: j.box, dims: j.dims, values: glided, curve: open, except: ['bone', 'tooth', 'cartilage'] });
+    tracks.push({ kind: 'field', box: j.box, dims: j.dims, values: swing, curve: side, except: ['bone', 'tooth', 'cartilage'] });
   }
   // ---- salivary glands: glow while chewing (saliva, with amylase and lipase)
   const glow = sample((u) => { const l = lifeAt(u); return ss(-0.2, 0.6, l) * (1 - ss(S.oralEnd, S.oralEnd + 1, l)); }, N);
   for (const gl of glands) tracks.push({ kind: 'deform', part: gl, mode: 'colour', origin: [0, 0, 0], colors: glow.map((v) => [0.25, 0.85, 1, 0.75 * v]), glow: 0.6 });
   // ---- oral phase: the tongue presses up and back
   const k = (l: number) => clamp(c.u(l));
-  tracks.push({ kind: 'keys', part: 'Tongue', keys: [{ at: 0, pos: [0, 0, 0] }, { at: k(S.chewEnd), pos: [0, 0, 0] }, { at: k(S.chewEnd + ORAL_DRAWN * 0.6), pos: TONGUE_PUSH_DRAWN }, { at: k(S.pharynxEnd + 0.3), pos: [0, 0, 0] }] });
+  tracks.push({ kind: 'keys', part: 'Tongue', keys: [{ at: 0, pos: [0, 0, 0], rot: [0, 0, 0] }, { at: k(S.chewEnd), pos: [0, 0, 0], rot: [0, 0, 0] }, { at: k(S.chewEnd + ORAL_DRAWN * 0.3), pos: scale(TONGUE_PUSH_DRAWN, 0.3), rot: [TONGUE_TIP_DRAWN, 0, 0] }, { at: k(S.chewEnd + ORAL_DRAWN * 0.75), pos: TONGUE_PUSH_DRAWN, rot: [TONGUE_BASE_DRAWN, 0, 0] }, { at: k(S.pharynxEnd + 0.3), pos: [0, 0, 0], rot: [0, 0, 0] }] });
   // ---- pharyngeal phase: the soft palate rises, the larynx rises, the epiglottis folds down over its inlet
   const up = (a: number, b: number) => [{ at: 0, rot: [0, 0, 0] as Vec3 }, { at: k(a), rot: [0, 0, 0] as Vec3 }, { at: k(a + 0.25), rot: [1, 0, 0] as Vec3 }, { at: k(b), rot: [1, 0, 0] as Vec3 }, { at: k(b + 0.4), rot: [0, 0, 0] as Vec3 }];
   if (g.palate) for (const part of ['Soft palate', 'Uvula of palate']) tracks.push({ kind: 'keys', part, pivot: g.palate, keys: up(S.oralEnd - 0.15, S.pharynxEnd).map((x) => ({ at: x.at, rot: [x.rot[0] * PALATE_TURN_DRAWN, 0, 0] as Vec3 })) });
   const rise = up(S.oralEnd, S.pharynxEnd + 0.1);
   if (g.hyoid) tracks.push({ kind: 'keys', part: 'Hyoid bone', keys: rise.map((x) => ({ at: x.at, pos: [HYOID_RISE_DRAWN[0] * x.rot[0], HYOID_RISE_DRAWN[1] * x.rot[0], HYOID_RISE_DRAWN[2] * x.rot[0]] as Vec3 })) });
-  if (g.epiglottis) tracks.push({ kind: 'keys', part: 'Epiglottis', pivot: g.epiglottis, keys: rise.map((x) => ({ at: x.at, rot: [EPIGLOTTIS_TURN_DRAWN * x.rot[0], 0, 0] as Vec3, pos: [HYOID_RISE_DRAWN[0] * x.rot[0], HYOID_RISE_DRAWN[1] * x.rot[0], HYOID_RISE_DRAWN[2] * x.rot[0]] as Vec3 })) });
+  // the epiglottis folds down last of the three tiers, a little after the larynx has begun to rise
+  const tip = up(S.oralEnd + 0.12, S.pharynxEnd + 0.1), riseAt = (u: number) => { const r = rise; let v = 0; for (let i = 1; i < r.length; i++) if (u >= r[i - 1].at && u <= r[i].at) { const e = r[i].at > r[i - 1].at ? (u - r[i - 1].at) / (r[i].at - r[i - 1].at) : 1, sm = e * e * (3 - 2 * e); v = r[i - 1].rot[0] + (r[i].rot[0] - r[i - 1].rot[0]) * sm; } return v; };
+  if (g.epiglottis) tracks.push({ kind: 'keys', part: 'Epiglottis', pivot: g.epiglottis, keys: tip.map((x) => ({ at: x.at, rot: [EPIGLOTTIS_TURN_DRAWN * x.rot[0], 0, 0] as Vec3, pos: scale(HYOID_RISE_DRAWN, riseAt(x.at)) })) });
+  // the larynx rises with the hyoid; the vocal folds close first (drawn by the arytenoids swinging in, tinted), so the airway is shut from below upwards
+  for (const part of ['Thyroid cartilage', 'Cricoid cartilage']) tracks.push({ kind: 'keys', part, keys: rise.map((x) => ({ at: x.at, pos: scale(HYOID_RISE_DRAWN, x.rot[0]) })) });
+  const shut = up(S.oralEnd - 0.05, S.pharynxEnd + 0.05);
+  for (const [sd, sg] of [['l', 1], ['r', -1]] as const) tracks.push({ kind: 'keys', part: `Arytenoid cartilage@${sd}`, glow: 0.5, keys: shut.map((x) => ({ at: x.at, pos: add(scale(HYOID_RISE_DRAWN, riseAt(x.at)), [-sg * ARYTENOID_IN_DRAWN * x.rot[0], 0, 0]) })) });
+  // (tinted red while shut, in the shader: a keyed colour would tint every cartilage that shares the material; two slots, so only where there is room)
+  if (tintFolds) { const closed = sample((u) => { let v = 0; for (let i = 1; i < shut.length; i++) if (u >= shut[i - 1].at && u <= shut[i].at) { const e = shut[i].at > shut[i - 1].at ? (u - shut[i - 1].at) / (shut[i].at - shut[i - 1].at) : 1; v = shut[i - 1].rot[0] + (shut[i].rot[0] - shut[i - 1].rot[0]) * e * e * (3 - 2 * e); } return v; }, N); tracks.push({ kind: 'deform', part: 'Arytenoid cartilage', mode: 'colour', origin: [0, 0, 0], colors: closed.map((v) => [0.95, 0.35, 0.3, 0.85 * v]), glow: 0.5 }); }
   // ---- the oesophageal wave: a narrowing that runs down each straight piece, the bolus widening the wall just ahead of it
   // the wall at the top of the oesophagus, over the state's t: widened as the bolus arrives, then squeezed
   const life0 = S.ues;
@@ -235,26 +311,34 @@ function build(ctx: BodyCtx): BodyState[] | null {
     tracks.push({ kind: 'trace', title: 'The bolus: how far it has gone from the mouth', x: { label: 'Time', unit: 's', min: 0, max: +S.end.toFixed(1) }, y: { label: 'distance', unit: 'cm', min: 0, max: Math.ceil(Lmo * 10) * 10 }, height: 80, drawn: true,
       series: [{ name: 'Bolus', color: '#f0c070', values: along }], marks: [{ y: S.Lm * 100, label: 'upper sphincter' }, { y: Lmo * 100, label: 'lower sphincter' }] });
     const upper = (S.L * CDP_SHARE) / CDP_LATENCY;
+    // breathing round the swallow: breathing out, the pause, breathing out again (the measured pattern and pause; the flow's size and shape drawn)
+    const a0 = S.oralEnd - APNOEA_LEAD_DRAWN, a1 = a0 + APNOEA_S;
+    const flow = (l: number) => (l >= a0 && l < a1 ? 0 : l < a0 ? -0.6 * Math.sin(Math.PI * clamp((l - (a0 - 2.4)) / 2.4)) : -0.6 * Math.sin(Math.PI * clamp((l - a1) / 2.4)) + (l > a1 + 2.4 ? 0.6 * Math.sin(Math.PI * clamp((l - a1 - 2.4) / 2)) : 0));
+    tracks.push({ kind: 'trace', title: 'Breathing round the swallow (flow drawn)', x: { label: 'Time', unit: 's', min: 0, max: +S.end.toFixed(1) }, y: { label: 'in (+), out (−)', unit: '', min: -1, max: 1 }, height: 60, drawn: true,
+      series: [{ name: 'Airflow', color: '#9ad7ff', values: sample((x) => flow(c.life(x)), N) }], marks: [{ y: 0, label: '' }], times: [{ x: +a0.toFixed(2), label: 'pause' }, { x: +a1.toFixed(2), label: `${APNOEA_S} s` }] });
     tracks.push({ kind: 'readout', items: [
+      { label: 'Breathing', unit: '', values: sample((x) => { const l = c.life(x); return l >= a0 && l < a1 ? 0 : 1; }, N) },
+      { label: 'Chin to the side', unit: 'mm', values: sample((x) => sideAt(c.life(x), S) * SIDE_M * 500, N), digits: 1, sign: true },
       { label: 'Bolus from the lips', unit: 'cm', values: along, digits: 0 },
       { label: 'Chewing rate', unit: 'Hz', text: String(CHEW_HZ) }, { label: 'Chin travel a cycle', unit: 'mm', text: (GAPE_M * 1000).toFixed(1) },
       { label: 'Jaw turn for it (this body)', unit: '°', text: g.jaw ? ((g.jaw.angle * 180) / Math.PI).toFixed(0) : '–' },
       { label: 'Saliva a day', unit: 'L', text: SALIVA.lPerDay }, { label: 'Saliva pH', unit: '', text: SALIVA.ph },
       { label: 'Oesophagus here', unit: 'cm', text: cm(S.L) }, { label: 'Oesophagus (textbook)', unit: 'cm', text: String(OESOPHAGUS_CM) },
       { label: 'Wave, upper part (this body)', unit: 'cm/s', text: (upper * 100).toFixed(1) }, { label: 'Lower sphincter shuts after', unit: 's', text: String(LES_LATENCY) },
-    ], note: `Measured: the chewing rate and the chin's travel (Pasinato et al. 2017), the latencies of the oesophageal wave (Roman et al. 2010), saliva (OpenStax 23.3). Computed for this body: the jaw's turn that gives that travel at its chin, and the wave's speed down its own oesophagus (${cm(S.L)} cm here). Everything else is drawn.` });
+          { label: 'Swallow apnoea', unit: 's', text: String(APNOEA_S) }, { label: 'Airway shut (studies)', unit: 's', text: `${CLOSURE_S[0]}–${CLOSURE_S[1]}` },
+    ], note: `"Breathing" reads 1 while air moves and 0 during the swallow's pause. Measured: the pause (${APNOEA_S} s) and its usual place inside breathing out (Valenzano et al. 2020), how long the airway stays shut and the upper sphincter open across studies (Molfenter and Steele 2012), the chewing rate and the chin's travel down and to the side (Pasinato et al. 2017), the latencies of the oesophageal wave (Roman et al. 2010), saliva (OpenStax 23.3). Computed for this body: the jaw's turn that gives that travel at its chin, and the wave's speed down its own oesophagus (${cm(S.L)} cm here). Everything else is drawn.` });
     const side: Vec3 = [1, 0.05, 0.25], front: Vec3 = [0.25, 0.05, 1];
     const phases: MotionPhase[] = [
-      { at: 0, name: 'Chewing (mastication)', text: `The jaw opens and closes about ${CHEW_HZ} times a second, hinged at the temporomandibular joints; the chin travels about ${(GAPE_M * 1000).toFixed(0)} mm a cycle. Masseter, temporalis and the medial pterygoids close it. Teeth and tongue break and mix the food with saliva (1 to 1.5 L a day): salivary amylase starts on starch; lingual lipase is mixed in too, but only begins working once activated in the stomach. For 3.5 g of peanuts, people chewed a median of ${CYCLES_MEDIAN} times (10 to 49) before the first swallow; ${CHEW_SHOWN_DRAWN} are shown.`, look: ['Mandible', 'Tongue'], from: side },
-      { at: u(S.chewEnd), name: 'Oral phase (voluntary)', text: 'The tongue presses up against the hard palate and pushes the bolus back into the oropharynx. This is the only voluntary part of swallowing; from here on it is a reflex.', look: ['Tongue', 'Soft palate'], from: side },
-      { at: u(S.oralEnd), name: 'Pharyngeal phase (reflex)', text: 'Touch receptors in the pharynx trigger the swallowing centre in the medulla. The soft palate and uvula rise to seal off the nasopharynx; the larynx and hyoid rise; the epiglottis folds down over the laryngeal inlet, so food does not enter the airway; breathing stops for a moment. The upper oesophageal sphincter opens.', look: ['Epiglottis', 'Soft palate', 'Pharynx.g'], from: side },
+      { at: 0, name: 'Chewing (mastication)', text: `The jaw opens and closes about ${CHEW_HZ} times a second, hinged at the temporomandibular joints; the chin travels about ${(GAPE_M * 1000).toFixed(0)} mm a cycle. Masseter, temporalis and the medial pterygoids close it. The chin also swings about ${(SIDE_M * 500).toFixed(1)} mm towards the side that is chewing (the working side), closing back to the midline in a teardrop, and the condyles glide forward a little onto the articular eminence as it opens: the lateral pterygoids pull them. The working side changes every few strokes. Teeth and tongue break and mix the food with saliva (1 to 1.5 L a day): salivary amylase starts on starch; lingual lipase, from small glands of the tongue (von Ebner's glands), is mixed in too, but works best in the acid of the stomach. For 3.5 g of peanuts, people chewed a median of ${CYCLES_MEDIAN} times (10 to 49) before the first swallow; ${CHEW_SHOWN_DRAWN} are shown.`, look: ['Mandible', 'Tongue'], from: side },
+      { at: u(S.chewEnd), name: 'Oral phase (voluntary)', text: 'The tip of the tongue presses up against the hard palate, then the press runs back along it, squeezing the bolus back into the oropharynx. This is the only voluntary part of swallowing; from here on it is a reflex.', look: ['Tongue', 'Soft palate'], from: side },
+      { at: u(S.oralEnd), name: 'Pharyngeal phase (reflex)', text: `Touch receptors in the pharynx trigger the swallowing centre in the medulla. The soft palate and uvula rise to seal off the nasopharynx. Breathing stops (swallow apnoea, about ${APNOEA_S} s, usually in the middle of breathing out, which resumes afterwards: ${ESE_PCT} % of swallows measured). The airway shuts from below upwards: the vocal folds close first (the arytenoids swing in, red), then the vestibular folds, and the epiglottis folds down over the inlet as the hyoid and larynx rise up and forwards (here ${(HYOID_RISE_DRAWN[1] * 1000).toFixed(0)} mm up, ${(HYOID_RISE_DRAWN[2] * 1000).toFixed(0)} mm forwards). The rise also pulls the upper oesophageal sphincter open (for ${UES_OPEN_S[0]}–${UES_OPEN_S[1]} s in measured swallows). If the larynx does not close in time, food is aspirated into the trachea.`, look: ['Epiglottis', 'Soft palate', 'Pharynx.g'], from: side },
       { at: u(S.pharynxEnd), name: 'Oesophageal phase: peristalsis', text: `A wave of contraction runs down the oesophagus behind the bolus, relaxation ahead of it: about ${(upper * 100).toFixed(1)} cm/s in its upper part here (in measured swallows it slows to about ${SLOW_CM_S} cm/s near the end; fast segments run at about ${FAST_CM_S}). Skeletal muscle in the upper third, both kinds in the middle third, smooth muscle in the lower third. Nothing is digested here; mucus eases the way.`, look: ['Oesophagus'], from: front },
       { at: u(S.ues + LES_LATENCY - 2.2), name: 'Lower oesophageal sphincter', text: `The lower oesophageal sphincter relaxed early in the swallow and lets the bolus into the stomach; it closes again about ${LES_LATENCY} s after the swallow began, so acid does not reflux (when it fails: heartburn, GERD). The stomach relaxes to receive the food (receptive relaxation, a vagal reflex), so its pressure hardly rises as it fills.`, look: ['Oesophagus', 'Stomach'], from: front },
     ];
     states.push({ key: 'swallow', name: 'Chewing and swallowing', motion: {
       kind: 'schematic', seconds: +S.end.toFixed(2), shown: +(S.end * 2).toFixed(1), loop: false, span: `${CHEW_SHOWN_DRAWN} chewing cycles and one swallow`,
       scale: `Real timing slowed twice: the chewing rate and the oesophageal wave are measured; the oral and pharyngeal phases are given drawn durations (${ORAL_DRAWN} s and ${PHARYNX_DRAWN} s; the whole swallow takes ${DEGLUTITION_S} s for solid food, OpenStax).`,
-      note: `Schematic in its shapes, measured in its timing. The jaw turns as a hinge about the line through its two condyles, measured on this mandible, by the angle that lowers its chin ${(GAPE_M * 1000).toFixed(1)} mm (the measured travel of a chin marker in chewing); in life the condyles also slide forward, which is not drawn. The tongue, the floor of the mouth, the lower gums and the skin of the chin follow the jaw by a lattice worked out from the same turn. The movements of the tongue, soft palate, hyoid and epiglottis are drawn (their directions are the textbook's). The oesophageal wave keeps the measured latencies applied to this body's oesophagus; the narrowing is drawn on three straight pieces of it. ${lineNote}`,
+      note: `Schematic in its shapes, measured in its timing. The jaw turns about the line through its two condyles, measured on this mandible, by the angle that lowers its chin ${(GAPE_M * 1000).toFixed(1)} mm, and about the working side's condyle by the angle that swings it ${(SIDE_M * 500).toFixed(1)} mm to that side (the measured travels of a chin marker in chewing, the side-to-side range shared between the two sides); the condyles' forward glide (${GLIDE_DRAWN * 1000} mm at full gape), the teardrop's shape and when the side changes are drawn. The tongue, the floor of the mouth, the lower gums and the skin of the chin follow the jaw by a lattice worked out from the same turn. The movements of the tongue, soft palate, hyoid, larynx and epiglottis are drawn (their directions are the textbook's; the hyoid's travel lies inside the measured spread); the atlas has no vocal folds, so the arytenoid cartilages that carry them swing in to show the glottis closing. The breathing pause has its measured length; the airflow around it is drawn. The oesophageal wave keeps the measured latencies applied to this body's oesophagus; the narrowing is drawn on three straight pieces of it. ${lineNote}`,
       phases, tracks } });
   }
 
@@ -332,7 +416,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const front: Vec3 = [0, 0.05, 1];
     const phases: MotionPhase[] = [
       { at: 0, name: 'Acid chyme arrives: secretin', text: `Acid chyme entering the duodenum makes its S cells release secretin: the pancreas answers with a watery juice rich in bicarbonate (pH ${PANCREATIC.ph}), which neutralises the acid so that the pancreatic and brush border enzymes can work (they need a pH near neutral).`, look: ['Duodenum', 'Pancreas'], from: front },
-      { at: 0.2, name: 'Fat and protein: CCK and bile', text: `Fat and protein in the duodenum make its I cells release CCK: the gallbladder contracts and the sphincter of the hepatopancreatic ampulla relaxes, so bile runs down the common bile duct into the duodenum (the liver makes about ${BILE_L} L a day). Bile salts emulsify fat into small droplets: bile is not an enzyme. GIP, from K cells of the duodenum and jejunum in response to glucose and fat, slows the stomach and boosts insulin.`, look: ['Gallbladder', 'Bile duct', 'Duodenum'], from: front },
+      { at: 0.2, name: 'Fat and protein: CCK and bile', text: `Fat and protein in the duodenum make its I cells release CCK: the gallbladder contracts and the sphincter of the hepatopancreatic ampulla relaxes, so bile runs out by the cystic duct into the common bile duct and on into the duodenum (the liver makes about ${BILE_L} L a day; the atlas models the bile duct but not the cystic or common hepatic duct, or the ampulla's sphincter). Bile salts emulsify fat into small droplets: bile is not an enzyme. GIP, from K cells of the duodenum and jejunum in response to glucose and fat, slows the stomach and boosts insulin.`, look: ['Gallbladder', 'Bile duct', 'Duodenum'], from: front },
       { at: 0.42, name: 'Pancreatic enzymes', text: 'CCK also drives the pancreas\'s enzymes: amylase (starch), lipase (fat, with bile), nucleases, and the proteases as inactive precursors. Enteropeptidase on the brush border turns trypsinogen into trypsin, which activates the rest (chymotrypsin, carboxypeptidase).', look: ['Pancreas', 'Duodenum'], from: front },
       { at: 0.62, name: 'Segmentation: mixing', text: `Rings of circular muscle contract and relax in turn, neighbour against neighbour (drawn as alternating bands): about ${SEG_DUODENUM} times a minute in the duodenum and ${SEG_ILEUM} in the ileum, shown at that real rate. Chyme is mixed to and fro with the juices over the mucosa, with little net movement; between meals the migrating motility complex sweeps the remains on (${MMC_MIN} min to reach the end of the ileum).`, look: ['Jejunum', 'Duodenum'], from: front },
       { at: 0.82, name: 'Absorption at the villi', text: 'Brush border enzymes finish the job: disaccharidases make monosaccharides, peptidases make amino acids and di- and tripeptides; fatty acids and monoglycerides are carried by micelles to the cells, which absorb them, rebuild triglycerides and pack them into chylomicrons that leave by lacteals. Most carbohydrate and protein is absorbed in the jejunum; bile salts and vitamin B12 in the terminal ileum. Open "Intestinal villi" under the microscope, below, to see the villi and their microvilli.', look: ['Jejunum'], from: front },
@@ -344,7 +428,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       phases, tracks } });
   }
 
-  // ================================================================ 04 large intestine: about a day
+  // ================================================================ 04 large intestine: about 35 hours
   {
     const parts = ['Ascending colon', 'Transverse colon', 'Descending colon'];
     const P = [0, 0.16, 0.48, 0.66, 0.82];                             // the phases' starts
@@ -375,11 +459,11 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: P[1], name: 'Haustral churning', text: `When a pouch (haustrum) fills, its wall contracts and squeezes the residue into the next: about every ${HAUSTRA_MIN} minutes, each contraction lasting about a minute (drawn as the colon narrowing and widening in alternate stretches). Peristalsis here is slow.`, look: ['Colon.g'], from: front },
       { at: P[2], name: 'Water absorbed; bacteria at work', text: `Water and salts are taken back, so the residue thickens (amber to brown): of ${RESIDUE_ML} mL entering a day, about ${FAECES_ML} mL becomes faeces. Trillions of bacteria ferment fibre, making gas and short-chain fatty acids, and vitamin K and some B vitamins.`, look: ['Colon.g'], from: front },
       { at: P[3], name: 'Mass movement', text: `${MASS_PER_DAY} times a day, usually during or just after a meal (the gastrocolic reflex), a long stretch of colon contracts as one, its haustra flattening, and drives the contents from the transverse colon into the descending and sigmoid colon${g.hasRectum ? ' and on into the rectum' : ''}.`, look: ['Transverse colon', 'Descending colon', 'Sigmoid colon'], from: front },
-      { at: P[4], name: 'Rectum: the defecation reflex', text: `Faeces stretch the wall of the rectum; stretch receptors start the defecation reflex (parasympathetic, through the sacral spinal cord): the rectum contracts and the internal anal sphincter (smooth muscle, involuntary) relaxes. The external anal sphincter is skeletal muscle and voluntary, so defecation can be put off.${g.hasRectum ? '' : ' This atlas body has no rectum: the line ends at the sigmoid colon.'}`, look: g.hasRectum ? ['Sigmoid colon', 'Rectum'] : ['Sigmoid colon'], from: front },
+      { at: P[4], name: 'Rectum: the defecation reflex', text: `Faeces stretch the wall of the rectum; stretch receptors start the defecation reflex (parasympathetic, through the sacral spinal cord): the rectum contracts and the internal anal sphincter (smooth muscle, involuntary) relaxes (neither anal sphincter is modelled in the atlas). The external anal sphincter is skeletal muscle and voluntary, so defecation can be put off.${g.hasRectum ? '' : ' This atlas body has no rectum: the line ends at the sigmoid colon.'}`, look: g.hasRectum ? ['Sigmoid colon', 'Rectum'] : ['Sigmoid colon'], from: front },
     ];
     states.push({ key: 'large', name: 'Large intestine', motion: {
-      kind: 'schematic', seconds: 18 * 3600, shown: 30, loop: false, uneven: true, span: 'About a day in the large intestine',
-      scale: `Not one time scale: the residue stays ${LARGE_H} hours (18 h is used), haustral contractions come every ${HAUSTRA_MIN} minutes and last one (six are shown in ${Math.round((P[3] - P[1]) * 30)} s), a mass movement takes moments and comes ${MASS_PER_DAY} times a day.`,
+      kind: 'schematic', seconds: COLON_H * 3600, shown: 30, loop: false, uneven: true, span: 'About a day and a half in the large intestine',
+      scale: `Not one time scale: the residue stays ${LARGE_H} hours (the measured mean), haustral contractions come every ${HAUSTRA_MIN} minutes and last one (six are shown in ${Math.round((P[3] - P[1]) * 30)} s), a mass movement takes moments and comes ${MASS_PER_DAY} times a day.`,
       note: `Schematic. The haustral contractions and the mass movement are drawn as narrowing of straight pieces of this body's ascending, transverse and descending colon; how much is drawn. The dots stand for the residue, coloured by how much water has been taken out. ${lineNote}`,
       phases, tracks } });
   }
@@ -390,7 +474,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const S = swallowTimeline(g, CHEW_SHOWN_DRAWN);
     // the clock of the first three stages: chewing, mouth and pharynx, oesophagus (life seconds to t)
     const c = clock([[0, S.chewEnd, 0, at(1)], [S.chewEnd, S.ues, at(1), at(2)], [S.ues, S.end, at(2), at(3)], [S.end, S.end + 1e6, at(3), 1]]);       // (the oesophageal stage from the opening of the upper sphincter, so that its clock is linear)
-    const tracks = swallowTracks(g, S, c, ['Parotid gland']);
+    const tracks = swallowTracks(g, S, c, ['Parotid gland'], false);   // (no shader slot left for the arytenoids' tint)
     const Lmo = S.Lm + S.L;
     const st = (k: number, u: number) => clamp((u - at(k)) * K);       // how far through stage k, 0 to 1
     // ---- the stomach: waves while the meal is in it (stages 3 and 4), drawn quicker than life
@@ -449,13 +533,13 @@ function build(ctx: BodyCtx): BodyState[] | null {
     ], note: `Times: the swallow's measured, the rest the mid values of OpenStax's ranges (stomach ${EMPTY_H} h, small intestine ${SMALL_H} h, large intestine ${LARGE_H} h). pH: saliva and stomach OpenStax; the intestine Fallingborg 1999 (a search result only). The hormone and digestion graphs are drawn: their order and where they act are the textbook's, their levels are not measured.` });
     const front: Vec3 = [0.15, 0.05, 1], side: Vec3 = [1, 0.05, 0.25], belly: Vec3 = [0.75, -0.3, 0.65];
     const phases: MotionPhase[] = [
-      { at: at(0), name: 'Mouth: chewing and saliva', text: `Mechanical digestion: the teeth grind, the tongue mixes. Chemical digestion begins: salivary amylase on starch (carbohydrate); lingual lipase is secreted here but only acts once activated in the stomach. The sight, smell and taste of food start the cephalic phase: the vagus nerve already drives gastric secretion and gastrin.`, look: ['Mandible', 'Tongue'], from: side },
+      { at: at(0), name: 'Mouth: chewing and saliva', text: `Mechanical digestion: the teeth grind, the tongue mixes. Chemical digestion begins: salivary amylase on starch (carbohydrate); lingual lipase is secreted here (by glands of the tongue) but works mainly in the acid of the stomach. The sight, smell and taste of food start the cephalic phase: the vagus nerve already drives gastric secretion and gastrin.`, look: ['Mandible', 'Tongue'], from: side },
       { at: at(1), name: 'Swallowing: oral and pharyngeal phases', text: 'The tongue pushes the bolus back (voluntary); then a reflex: the soft palate closes the nasopharynx, the larynx rises and the epiglottis covers it, the upper oesophageal sphincter opens.', look: ['Epiglottis', 'Soft palate', 'Pharynx.g'], from: side },
       { at: at(2), name: 'Oesophagus: peristalsis', text: `A wave of contraction carries the bolus down, about ${OESOPHAGUS_CM} cm in under ten seconds; the lower oesophageal sphincter opens to let it into the stomach and shuts behind it. Nothing is digested in the oesophagus.`, look: ['Oesophagus'], from: front },
       { at: at(3), name: 'Stomach: filling and acid', text: `Receptive relaxation lets the stomach fill without its pressure rising. Food stretches the wall and raises the pH; G cells release gastrin, parietal cells HCl (pH ${STOMACH_PH}), chief cells pepsinogen, which acid turns into pepsin: protein digestion begins. Parietal cells also release intrinsic factor, needed to absorb vitamin B12.`, look: ['Stomach'], from: belly },
       { at: at(4), name: 'Stomach: churning and emptying', text: `Three waves a minute churn the food into chyme and push about ${SQUIRT_ML} mL at a time through the pylorus; the stomach is empty in ${EMPTY_H} hours (longer after a fatty meal).`, look: ['Stomach', 'Duodenum'], from: belly },
       { at: at(5), name: 'Duodenum: bile, pancreatic juice, secretin, CCK', text: 'Acid makes the duodenum release secretin (bicarbonate from the pancreas neutralises it); fat and protein make it release CCK (the gallbladder empties bile down the common bile duct; the pancreas sends amylase, lipase and proteases); glucose and fat make its K cells release GIP (slows the stomach, boosts insulin). Most chemical digestion happens here.', look: ['Duodenum', 'Gallbladder', 'Pancreas'], from: front },
-      { at: at(6), name: 'Jejunum and ileum: absorption', text: `Segmentation mixes; brush border enzymes finish carbohydrate and protein; micelles carry fat to the cells, which send it out as chylomicrons into the lacteals. Nearly everything is absorbed here (most carbohydrate and protein in the jejunum; bile salts and B12 in the terminal ileum), with about 90 % of the water. ${SMALL_H} hours.`, look: ['Jejunum'], from: front },
+      { at: at(6), name: 'Jejunum and ileum: absorption', text: `Segmentation mixes; brush border enzymes finish carbohydrate and protein; micelles carry fat to the cells, which send it out as chylomicrons into the lacteals. Nearly everything is absorbed by the end of the small intestine (iron and calcium mostly in the duodenum; most carbohydrate, protein and fat in the jejunum; bile salts and B12 in the terminal ileum), with about 90 % of the water. ${SMALL_H} hours.`, look: ['Jejunum'], from: front },
       { at: at(7), name: 'Large intestine: water and bacteria', text: `Haustral churning and slow peristalsis; water and salts are absorbed, bacteria ferment what is left and make vitamin K. The residue stays ${LARGE_H} hours.`, look: ['Colon.g'], from: front },
       { at: at(8), name: 'Mass movement and rectum', text: `A mass movement (${MASS_PER_DAY} a day, often after a meal: the gastrocolic reflex) drives faeces into the ${g.hasRectum ? 'rectum' : 'sigmoid colon and rectum'}; stretch starts the defecation reflex: the internal anal sphincter relaxes by reflex, the external one is under voluntary control.`, look: g.hasRectum ? ['Sigmoid colon', 'Rectum'] : ['Descending colon', 'Sigmoid colon'], from: front },
     ];
@@ -463,7 +547,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const lifeTotal = S.end + STOMACH_S_DRAWN + SMALL_S_DRAWN + LARGE_S_DRAWN;
     states.push({ key: 'meal', name: 'The meal, stage by stage', motion: {
       kind: 'schematic', seconds: +lifeTotal.toFixed(0), shown: K * STAGE_SHOWN_DRAWN, loop: false, uneven: true, span: 'A meal, from the first bite to the rectum',
-      scale: `Each of the nine stages is shown for ${STAGE_SHOWN_DRAWN} s whatever it takes in life: chewing (${CHEW_SHOWN_DRAWN} cycles, ${S.chewEnd.toFixed(1)} s) ${factor(S.chewEnd)}, the swallow up to the opening of the upper sphincter (${(S.ues - S.chewEnd).toFixed(1)} s) ${factor(S.ues - S.chewEnd)}, the oesophagus (${(S.end - S.ues).toFixed(0)} s) ${factor(S.end - S.ues)}; the stomach (3 h, shown in two stages) is sped up about ${Math.round(STOMACH_S_DRAWN / (2 * STAGE_SHOWN_DRAWN))} times, the small intestine (4 h, two stages) about ${Math.round(SMALL_S_DRAWN / (2 * STAGE_SHOWN_DRAWN))} times, the large intestine (18 h, two stages) about ${Math.round(LARGE_S_DRAWN / (2 * STAGE_SHOWN_DRAWN)).toLocaleString('en-GB')} times. The stomach's waves are drawn ${waves} times in its two stages, not the ${Math.round(STOMACH_S_DRAWN / WAVE_S)} of life.`,
+      scale: `Each of the nine stages is shown for ${STAGE_SHOWN_DRAWN} s whatever it takes in life: chewing (${CHEW_SHOWN_DRAWN} cycles, ${S.chewEnd.toFixed(1)} s) ${factor(S.chewEnd)}, the swallow up to the opening of the upper sphincter (${(S.ues - S.chewEnd).toFixed(1)} s) ${factor(S.ues - S.chewEnd)}, the oesophagus (${(S.end - S.ues).toFixed(0)} s) ${factor(S.end - S.ues)}; the stomach (3 h, shown in two stages) is sped up about ${Math.round(STOMACH_S_DRAWN / (2 * STAGE_SHOWN_DRAWN))} times, the small intestine (4 h, two stages) about ${Math.round(SMALL_S_DRAWN / (2 * STAGE_SHOWN_DRAWN))} times, the large intestine (${COLON_H} h, two stages) about ${Math.round(LARGE_S_DRAWN / (2 * STAGE_SHOWN_DRAWN)).toLocaleString('en-GB')} times. The stomach's waves are drawn ${waves} times in its two stages, not the ${Math.round(STOMACH_S_DRAWN / WAVE_S)} of life.`,
       note: `Schematic: the order of events and where each happens are the textbook's; each stage is given the same time. One mouthful is followed down the oesophagus; in the stomach the dots stand for the whole meal filling it and leaving through the pylorus; then the chyme through the intestines. The jaw, the swallow and the oesophageal wave are those of the first state; the stomach's waves, the segmentation and the colon's movements are drawn. ${lineNote}`,
       phases, tracks } });
   }

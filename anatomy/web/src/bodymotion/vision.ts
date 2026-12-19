@@ -10,6 +10,11 @@
  *    cortex round the calcarine sulcus): 04 each half of the visual field to the opposite cortex; 05 the light reflex of
  *    both pupils, direct and consensual.
  *
+ *  - `eyeMoves`, carried by the opened organ **Eye movements** (both eyes with their six muscles, lids and nerves, and the
+ *    brainstem nuclei): the H test by saccades timed by the main sequence, with Listing's law; convergence for near, by the
+ *    angle computed from this body's eyes; the vestibulo-ocular reflex (gain 1); the corneal reflex and the blink. The globes
+ *    are turned at their centres by a `limbs` track of kind 'part', their muscles stretched behind them.
+ *
  * What is the atlas's and what is drawn:
  *  - every shape is the scan's; the lens, the iris and the ciliary ring are moved by displacement fields worked out
  *    here from the measured changes (a rule of this file stretches the tissue between the measured points);
@@ -19,10 +24,11 @@
  *    drawn far slower than life, and the split of a measured total between the steps is drawn).
  * The guide is in the README ("Motion of the body: vision").
  */
-import type { Curve, DeformTrack, FieldTrack, KeysTrack, Motion, MotionPhase, Readout, StreamLane, StreamTrack, Track, TraceTrack, Vec3 } from '../motionspec.ts';
+import type { Curve, DeformTrack, FieldTrack, KeysTrack, Limb, LimbsTrack, Motion, MotionPhase, Readout, StreamLane, StreamTrack, Track, TraceTrack, Vec3 } from '../motionspec.ts';
 import { sample, through } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
-import { dist, farthest, middle, nearest, pointsOf, resample, route, STEP_DRAWN } from './paths.ts';
+import { dist, farthest, middle, nearest, pointsOf, resample, route, STEP_DRAWN, type Step } from './paths.ts';
+import { headTurn, TURN_S_DRAWN } from './hearing.ts';
 
 // ---------------------------------------------------------------- measured values
 /** Accommodation, from far (6 m) to each young subject's own near point (14.5 to 20.9 cm): lens thickness increased 0.33 mm, anterior chamber depth decreased 0.31 mm, equatorial diameter decreased 0.32 mm, ciliary ring diameter decreased 0.44 mm, "with no ... forward ciliary body movement". measured: MRI, 15 emmetropes aged 19-29 (Kasthurirangan, Markwell, Atchison and Pope 2011, J Vis 11(3):19, "MRI study of the changes in crystalline lens shape with accommodation and aging in humans", abstract; https://doi.org/10.1167/11.3.19) */
@@ -159,6 +165,12 @@ function measureEye(P: (ref: string) => Float32Array, side: 'l' | 'r'): Eye | nu
   };
 }
 
+/** The sphincter pupillae: a ring of smooth muscle round the pupil's edge, about 0.75 to 1 mm wide (textbook anatomy, as given by the neurology review of this model; the scanned iris has no separate sphincter or dilator). Drawn: its width, and its place as a band on the scanned iris */
+const SPHINCTER_W_DRAWN = 0.0009;
+/** the sphincter, lit on the scanned iris: everything of the iris within SPHINCTER_W_DRAWN of the pupil's edge as built (a colour about a point on the axis in the iris's plane, fading out just beyond) */
+const sphincter = (E: Eye, on: (t: number) => number): DeformTrack => ({ kind: 'deform', part: `Iris@${E.side}`, mode: 'colour', origin: E.at(E.uf * 0.85, 0), about: 'point', length: 0.008, fade: [E.r0 + SPHINCTER_W_DRAWN * 0.8, E.r0 + SPHINCTER_W_DRAWN * 1.3], colors: litColours(on, PARA, 0.75), glow: 0.35 });
+/** an eye's lateral side, across its own axis (e1 is towards the body's left: the right eye's lateral side is the other way): the one rule by which the ciliary ganglion and the short ciliary nerves are placed, in every state */
+const lateralOf = (E: Eye): Vec3 => mul(E.e1, E.side === 'r' ? -1 : 1);
 /** The light reflex's clock: life (seconds) to t, with each step of the latency held on screen for at least LAT_STEP_SHOWN_DRAWN, and the pupil's diameter over t */
 function lightClock() {
   const life = LIGHT_END_S_DRAWN, on = LIGHT_ON_S_DRAWN, off = LIGHT_OFF_S_DRAWN;
@@ -334,7 +346,7 @@ function buildEye(ctx: BodyCtx): BodyState[] | null {
     const back = sub(E.globe, mul(E.a, E.Rg));
     // the ciliary ganglion (drawn) beside the nerve behind the eye, and the short ciliary nerves forwards round the globe to the iris
     const behindPt = nervePts.find((q) => dist(q, back) > GANGLION_BEHIND_DRAWN) ?? nervePts[nervePts.length - 1];
-    const lateral = mul(E.e1, E.side === 'r' ? -1 : 1);                 // (e1 is towards the body's left: the right eye's lateral side is the other way)
+    const lateral = lateralOf(E);
     const ganglion = add(behindPt, mul(lateral, GANGLION_LATERAL_DRAWN));
     const arc: Vec3[] = [];
     for (let i = 0; i <= 24; i++) { const s = i / 24, ang = Math.PI * (0.92 - 0.62 * s), d = add(mul(E.a, Math.cos(ang)), mul(lateral, Math.sin(ang))); arc.push(add(E.globe, mul(d, E.Rg * 1.04))); }
@@ -349,7 +361,7 @@ function buildEye(ctx: BodyCtx): BodyState[] | null {
       { kind: 'stream', name: 'Afferent: retina, optic nerve (II)', colors: [AFF], radius: 0.0006, minPx: 7, brightness: 1.4, lanes: lanes([pulseLane(resample([fovea, disc], STEP_DRAWN / 4), [[at(0), at(cum[1])]]), pulseLane(nervePts, [[at(cum[1]), at(cum[2])]], 5, 0.004)]) },
       { kind: 'stream', name: 'Efferent: short ciliary nerves (parasympathetic)', colors: [PARA], radius: 0.0006, minPx: 7, brightness: 1.4, lanes: lanes([pulseLane(shortCiliary, [[at(cum[4]), at(cum[5])]], 5, 0.004)]) },
       { kind: 'deform', part: 'Retina@r', mode: 'colour', origin: fovea, about: 'point', length: 0.004, fade: [0.0015, 0.004], colors: litColours((t) => (t >= tOf(on) && t < tOf(off) ? 1 : 0), LIGHT, 0.9), glow: 0.9 } as DeformTrack,
-      { kind: 'deform', part: 'Iris@r', mode: 'colour', origin: E.c, colors: litColours((t) => { const s = lifeAt(t); return s >= c0 - 0.05 && s < d0 ? 1 : 0; }, PARA, 0.22), glow: 0.15 } as DeformTrack,
+      sphincter(E, (t) => { const s = lifeAt(t); return s >= c0 - 0.05 && s < d0 ? 1 : 0; }),
       { kind: 'trace', title: 'Pupil diameter (this eye)', x: { label: 'On screen (the latency drawn longer)', unit: 's', min: 0, max: +K.shown.toFixed(1) }, y: { label: 'diameter', unit: 'mm', min: 2, max: 5 }, height: 84, drawn: true,
         series: [{ name: 'Pupil', color: '#7fe08a', values: D }, { name: 'Light', color: '#f5e08a', values: sample((t) => (lifeAt(t) >= on && lifeAt(t) < off ? 4.85 : 2.05), N) }],
         marks: [{ y: PUPIL_REST_MM, label: `${PUPIL_REST_MM} rest` }, { y: PUPIL_MIN_MM, label: `${PUPIL_MIN_MM} min` }], times: [{ x: +(tOf(on) * K.shown).toFixed(2), label: 'light on' }, { x: +(tOf(c0) * K.shown).toFixed(2), label: 'starts' }, { x: +(tOf(off) * K.shown).toFixed(2), label: 'off' }] } as TraceTrack,
@@ -365,7 +377,7 @@ function buildEye(ctx: BodyCtx): BodyState[] | null {
     const front: Vec3 = [-0.35, 0.15, 1];
     const eyeBox: [Vec3, Vec3] = cylBox(E, -0.02, E.corneaU + 0.003, 0.013);
     const phases: MotionPhase[] = [
-      { at: 0, name: 'Dim: the pupil at rest', text: `In ordinary light the pupil is about ${PUPIL_REST_MM} mm across: a balance between the sphincter pupillae (circular fibres, parasympathetic) and the dilator pupillae (radial fibres, sympathetic).`, from: front },
+      { at: 0, name: 'Dim: the pupil at rest', text: `In ordinary light the pupil is about ${PUPIL_REST_MM} mm across: a balance between the sphincter pupillae (a ring of circular fibres at the pupil's edge, parasympathetic, acetylcholine on M3 receptors; drawn as a green band when it contracts) and the dilator pupillae (radial fibres behind it, sympathetic, noradrenaline on α1 receptors). So atropine-like drugs and α1 agonists both widen the pupil, and a broken sympathetic chain (Horner syndrome) leaves a small pupil.`, from: front },
       { at: tOf(on), name: 'Light on: the afferent limb', text: 'Light reaches the retina. Photoreceptors and the light-sensitive (melanopsin) ganglion cells send the signal out through the optic disc along the optic nerve (II): the afferent limb.', frame: eyeBox, from: [-0.8, 0.3, 0.6] },
       { at: at(cum[2]), name: 'Midbrain: pretectal and Edinger–Westphal nuclei', text: 'Out of view here (open Visual pathway to see it): the fibres reach the pretectal nucleus of the midbrain, which signals the Edinger–Westphal nuclei on both sides. Their preganglionic parasympathetic fibres run in the oculomotor nerve (III) to the ciliary ganglion behind the eye.' },
       { at: at(cum[4]), name: 'Efferent: short ciliary nerves to the iris', text: 'From the ciliary ganglion the short ciliary nerves run forwards round the globe to the iris and release acetylcholine onto the muscarinic receptors of the sphincter pupillae.', frame: eyeBox, from: [-0.8, 0.3, 0.6] },
@@ -412,8 +424,8 @@ function buildEye(ctx: BodyCtx): BodyState[] | null {
       phases: [
         { at: 0, name: 'Light reaches the fovea', text: 'Light focused by the cornea and the lens passes through the inner layers of the retina to the rods and cones at the back of it. At the fovea those layers are pushed aside and only cones are packed there, so it sees most sharply.', frame: box, from, deeper: 'µ:retina' },
         { at: tAt(1), name: 'A photon isomerises retinal', text: 'In a photoreceptor\'s outer segment a photon changes 11-cis-retinal, bound to its opsin, into all-trans-retinal. Rods use rhodopsin (most sensitive at 498 nm); the three cones peak at 420, 534 and 564 nm.', deeper: 'µ:retina' },
-        { at: tAt(2), name: 'A G protein closes sodium channels', text: 'The activated opsin turns on the G protein transducin, which activates phosphodiesterase. cGMP falls, the cGMP-gated sodium channels close, and the photoreceptor hyperpolarises: light makes it release less glutamate.', deeper: 'µ:retina' },
-        { at: tAt(3), name: 'Bipolar and ganglion cells', text: 'Less glutamate changes the bipolar cells (ON cells depolarise, OFF cells hyperpolarise); they pass the signal to the ganglion cells, the first cells in the chain to fire action potentials. At the fovea one cone feeds one ganglion cell; in the periphery many rods converge on one.', deeper: 'µ:retinacells' },
+        { at: tAt(2), name: 'A G protein closes cation channels', text: 'The activated opsin turns on the G protein transducin, which activates phosphodiesterase. cGMP falls, the cGMP-gated cation channels (Na⁺ and Ca²⁺) close, and the photoreceptor hyperpolarises: light makes it release less glutamate.', deeper: 'µ:retina' },
+        { at: tAt(3), name: 'Bipolar and ganglion cells', text: 'Less glutamate changes the bipolar cells (ON cells depolarise, OFF cells hyperpolarise); they pass the signal to the ganglion cells, the first cells in the chain to fire action potentials. At the fovea each midget ganglion cell is fed by a single cone (and each cone drives one ON and one OFF ganglion cell); in the periphery many rods converge on one.', deeper: 'µ:retinacells' },
         { at: tAt(4), name: 'Across the retina to the optic disc', text: 'The ganglion cell axons run over the inner surface of the retina to the optic disc. There are no photoreceptors on the disc: it is the blind spot.' },
         { at: tAt(5), name: 'Out along the optic nerve', text: `About a million axons leave as the optic nerve (II), on their way to the chiasm, the lateral geniculate body and the visual cortex, which they reach about ${P100_MS} ms after the flash.` },
       ],
@@ -517,11 +529,10 @@ function buildPath(ctx: BodyCtx): BodyState[] | null {
     const ew = (s: 'l' | 'r') => (has(`Accessory nucleus of oculomotor nerve@${s}`) ? mid(`Accessory nucleus of oculomotor nerve@${s}`) : add(sc(s), [0, -0.005, 0.006]));
     const ganglion = (E: Eye) => {
       const nerve = nerveTo(E), back = sub(E.globe, mul(E.a, E.Rg)), p = nerve.find((q) => dist(q, back) > GANGLION_BEHIND_DRAWN) ?? nerve[Math.floor(nerve.length / 3)];
-      const lat: Vec3 = [E.side === 'l' ? 1 : -1, 0, 0];
-      return add(p, mul(lat, GANGLION_LATERAL_DRAWN));
+      return add(p, mul(lateralOf(E), GANGLION_LATERAL_DRAWN));
     };
     const shortCiliary = (E: Eye) => {
-      const g = ganglion(E), lat: Vec3 = unit([E.side === 'l' ? 1 : -1, 0, 0]), arc: Vec3[] = [];
+      const g = ganglion(E), lat = lateralOf(E), arc: Vec3[] = [];
       for (let i = 0; i <= 18; i++) { const s = i / 18, ang = Math.PI * (0.92 - 0.62 * s), d = unit(add(mul(E.a, Math.cos(ang)), mul(lat, Math.sin(ang)))); arc.push(add(E.globe, mul(d, E.Rg * 1.04))); }
       return resample([g, ...arc, add(E.at(E.uf * 0.8, 0), mul(lat, E.r0 + 0.0008))], STEP_DRAWN / 2);
     };
@@ -552,7 +563,7 @@ function buildPath(ctx: BodyCtx): BodyState[] | null {
       { kind: 'stream', name: 'Afferent: optic nerve and tract to the pretectal nuclei', colors: [AFF], radius: 0.0009, minPx: 7, brightness: 1.4, lanes: lanes(aff) },
       { kind: 'stream', name: 'Efferent: oculomotor nerve (III), ciliary ganglion, short ciliary nerves', colors: [PARA], radius: 0.0009, minPx: 7, brightness: 1.4, lanes: lanes(eff) },
       ...(['l', 'r'] as const).filter((s) => has(`Accessory nucleus of oculomotor nerve@${s}`)).map((s): DeformTrack => ({ kind: 'deform', part: `Accessory nucleus of oculomotor nerve@${s}`, mode: 'colour', origin: ew(s), colors: litColours(window_(at(cum[3]) - 0.005, at(cum[3]) + 0.12), PARA, 0.9), glow: 0.8 })),
-      ...(['l', 'r'] as const).map((s): DeformTrack => ({ kind: 'deform', part: `Iris@${s}`, mode: 'colour', origin: (s === 'l' ? L : R).c, colors: litColours((t) => { const x = lifeAt(t); return x >= c0 - 0.05 && x < d0 ? 1 : 0; }, PARA, 0.22), glow: 0.15 })),
+      ...[L, R].map((E) => sphincter(E, (t) => { const x = lifeAt(t); return x >= c0 - 0.05 && x < d0 ? 1 : 0; })),
       { kind: 'deform', part: 'Retina@r', mode: 'colour', origin: lit.fovea, about: 'point', length: 0.004, fade: [0.0015, 0.004], colors: litColours((t) => (t >= tOf(on) && t < tOf(off) ? 1 : 0), LIGHT, 0.9), glow: 0.9 } as DeformTrack,
       { kind: 'trace', title: 'Pupil diameter', x: { label: 'On screen (the latency drawn longer)', unit: 's', min: 0, max: +K.shown.toFixed(1) }, y: { label: 'diameter', unit: 'mm', min: 2, max: 5 }, height: 84, drawn: true,
         series: [{ name: 'Both pupils', color: '#7fe08a', values: D }, { name: 'Light (right eye)', color: '#f5e08a', values: sample((t) => (lifeAt(t) >= on && lifeAt(t) < off ? 4.85 : 2.05), N) }],
@@ -583,6 +594,368 @@ function buildPath(ctx: BodyCtx): BodyState[] | null {
   }
   return states;
 }
+
+
+// ================================================================ the eyes moving (organ: Eye movements)
+// ---------------------------------------------------------------- measured values
+/** Saccades follow the main sequence. measured: duration "MT = 37 + 2.7A" ms for an amplitude of A degrees, and peak velocity v = v_a (1 − e^(−A/A_0)) with "v_a = 551 degrees/second and A_0 = 14 degrees as fit by Baloh et al." (Baloh et al. 1975, as quoted by Duchowski et al. 2017, J Eye Mov Res 10(3), "An Inverse-Linear Logistic Model of The Main Sequence", CC BY 4.0; https://pmc.ncbi.nlm.nih.gov/articles/PMC7166123/) */
+const SACC_MS0 = 37, SACC_MS_PER_DEG = 2.7, VPEAK_MAX = 551, VPEAK_A0 = 14;
+/** The vestibulo-ocular reflex's gain (eye velocity over head velocity). measured: "horizontal VOR gain is tightly clustered around a gain of 1.0 at low velocities" (McGarvie et al. 2015, Front Neurol 6:154, video head impulse test in 91 healthy people, CC BY; https://pmc.ncbi.nlm.nih.gov/articles/PMC4495346/) */
+const VOR_GAIN = 1.0;
+/** Listing's law, by which the eye's torsion is computed: "eye torsion in any gaze direction is that reached by a single rotation from primary eye position" (Demer 2006, Curr Opin Neurol 19:4, "Current concepts of mechanical and neural factors in ocular motility", author manuscript; https://pmc.ncbi.nlm.nih.gov/articles/PMC1847330/) */
+const LISTING_SOURCE = 'Demer 2006';
+/** The muscles and their nerves: "The superior oblique is innervated by the trochlear nerve. The lateral rectus ... is innervated by the abducens nerve. All of the other muscles are innervated by the oculomotor nerve, as is the levator palpebrae superioris"; "when each of these muscles contract, the eye moves toward the contracting muscle" (OpenStax A&P 2e, 14.1, cited for facts only; https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception) */
+const EOM_SOURCE = 'OpenStax A&P 2e 14.1';
+/** The blink: "The down phase is roughly twice as fast as the up phase, lasting roughly 75–100 milliseconds"; blinks come "roughly 15 times per minute"; a blink "begins with inhibition of the levator palpebrae", then "the orbicularis oculi (OO) muscle contracts"; reflex blinks "occur when trigeminal afferents from the cornea or eyelid are activated"; the motor neurons of OO lie "in the facial nucleus", those of the levator "in the oculomotor nucleus" (Willett, Maenner and Mayo 2023, Front Syst Neurosci 17:1242654, CC BY; https://doi.org/10.3389/fnsys.2023.1242654) */
+const BLINK_DOWN_MS = [75, 100] as const, BLINK_UP_RATIO = 2, BLINK_PER_MIN = 15;
+
+// ---------------------------------------------------------------- drawn choices
+/** The six cardinal positions of the H test, degrees from straight ahead. Drawn (a usual clinical excursion; the eye's own range is larger) */
+const CARDINAL_DEG_DRAWN = 25;
+/** Each fixation held, seconds of life; each saccade and each fixation as shown on screen, seconds. Drawn */
+const FIX_S_DRAWN = 0.4, SACC_SHOWN_DRAWN = 1.6, FIX_SHOWN_DRAWN = 2.4;
+/** The steady firing that holds a position, as a share of the burst that moved the eye there. Drawn (the pulse-step pattern of eye motor neurons; its sizes are not measured here) */
+const STEP_SHARE_DRAWN = 0.5;
+/** How far behind the back of the globe the extraocular muscles and nerves are eased out of the eye's turn, metres: further back they stay put (they arise at the apex of the orbit). Drawn */
+const EOM_EASE_DRAWN = 0.02;
+/** Vergence: the time to converge or diverge, the holds far and near, seconds of life; shown slowed this many times. Drawn (vergence is far slower than a saccade; its speed is not from a source here) */
+const VERGE_S_DRAWN = 0.8, FAR_HOLD_S_DRAWN = 0.8, NEAR_HOLD_S_DRAWN = 1.2, SLOW_VERGE_DRAWN = 3;
+/** The blink: its down phase (inside the measured 75–100 ms), how long the lids stay shut, the rest after it, seconds of life. Drawn */
+const BLINK_DOWN_S_DRAWN = 0.09, BLINK_SHUT_S_DRAWN = 0.05, BLINK_REST_S_DRAWN = 0.25, BLINK_TOUCH_S_DRAWN = 0.1;
+/** The corneal reflex's latency, touch to the orbicularis oculi, seconds. Drawn: near the R2 component of the electrically evoked blink reflex (about 31–33 ms in search results whose sources could not be opened) */
+const CORNEAL_LAT_S_DRAWN = 0.035;
+/** The upper lid is turned this much further than the gap at its lowest point, so that it meets the lower lid along its whole curved margin, not only in the middle. Drawn */
+const LID_OVERLAP_DRAWN = 1.12;
+/** The share of the globe's radius in front of its centre where the lid's turn eases in (behind it the levator's belly and the superior rectus stay). Drawn */
+const LID_FRONT_DRAWN: [number, number] = [0.5, 0.7];
+/** The blink shown this many times slower than life, and the latency held this long on screen, seconds. Drawn */
+const SLOW_BLINK_DRAWN = 25, LAT_SHOWN_DRAWN = 5;
+/** The spinal trigeminal nucleus (not in the atlas), drawn this far below the facial motor nucleus, metres */
+const TRIG_BELOW_DRAWN = 0.008;
+/** A head turn shown this many times slower (as the hearing state shows it) */
+const SLOW_VOR_DRAWN = 6;
+const MOTOR: Vec3 = [1, 0.62, 0.15], VEST: Vec3 = [0.6, 1, 0.75], TOUCH: Vec3 = [1, 1, 1], ACT: Vec3 = [1, 0.4, 0.08], CALM: Vec3 = [0.25, 0.45, 1];
+const DEG = Math.PI / 180;
+
+// ---------------------------------------------------------------- an eye's own frame, and turns of it
+type Q4 = [number, number, number, number];
+const qAxis = (a: Vec3, ang: number): Q4 => { const k = Math.sin(ang / 2); return [a[0] * k, a[1] * k, a[2] * k, Math.cos(ang / 2)]; };
+const qMul = (a: Q4, b: Q4): Q4 => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+/** the least turn that takes the unit vector a to the unit vector b */
+const qFrom = (a: Vec3, b: Vec3): Q4 => { const c = cross(a, b), q: Q4 = [c[0], c[1], c[2], 1 + dot(a, b)], l = Math.hypot(...q) || 1; return [q[0] / l, q[1] / l, q[2] / l, q[3] / l]; };
+/** an eye, and its frame: f its line of sight as scanned (taken as the primary position), u up, s towards the body's left */
+interface EyeFrame { E: Eye; g: Vec3; f: Vec3; u: Vec3; s: Vec3 }
+const frameOf = (E: Eye): EyeFrame => { const f = E.a, u = unit(sub([0, 1, 0], mul(f, f[1])), [0, 1, 0]); return { E, g: E.globe, f, u, s: cross(u, f) }; };
+/** the line of sight for Fick angles: θ about the vertical (+ towards the body's left), then φ about the horizontal (+ up) */
+const gazeDir = (F: EyeFrame, th: number, ph: number): Vec3 => add(add(mul(F.s, Math.sin(th) * Math.cos(ph)), mul(F.u, Math.sin(ph))), mul(F.f, Math.cos(th) * Math.cos(ph)));
+/** Listing's law: the torsion about the line of sight that, laid under the Fick turns, makes the eye's turn one single rotation from the primary position. Computed */
+function listing(F: EyeFrame, th: number, ph: number): number {
+  const qF = qMul(qAxis(F.u, th), qAxis(mul(F.s, -1), ph)), qL = qFrom(F.f, gazeDir(F, th, ph)), r = qMul([-qF[0], -qF[1], -qF[2], qF[3]], qL);
+  return fin(2 * Math.atan2(r[0] * F.f[0] + r[1] * F.f[1] + r[2] * F.f[2], r[3]), 0);
+}
+/** the Fick angles of a line of sight */
+const fick = (F: EyeFrame, d: Vec3): [number, number] => [Math.atan2(dot(d, F.s), dot(d, F.f)), Math.asin(clamp(dot(d, F.u), -1, 1))];
+/** an eye as a part of the body turned at its centre: yaw, then pitch, then Listing's torsion, whatever lies in front of a plane behind the globe; the
+ *  muscles and nerves behind are eased out over EOM_EASE_DRAWN, so they stretch and bend as the globe turns */
+function eyeLimb(F: EyeFrame, yaw: Curve, pitch: Curve, tors: Curve): Limb {
+  const all = { along: F.f, from: -1, to: -0.99 };
+  return {
+    kind: 'part', side: F.E.side, region: { at: F.g, dir: F.f, from: -(F.E.Rg + EOM_EASE_DRAWN), to: -(F.E.Rg + 0.001), half: 0.02, band: 0.006, below: F.g[1] - 0.03 },
+    hinges: [{ name: 'about the vertical', centre: F.g, axis: F.u, curve: yaw }, { name: 'about the horizontal', centre: F.g, axis: mul(F.s, -1), curve: pitch, ...all }, { name: 'torsion', centre: F.g, axis: F.f, curve: tors, ...all }],
+    bones: [],
+  };
+}
+/** minimum jerk from 0 to 1. Drawn as the saccade's shape: its duration is the main sequence's */
+const minJerk = (u: number) => { const x = clamp(u); return x * x * x * (10 - 15 * x + 6 * x * x); };
+/** a clock from knots [life (s), shown (s)]: t of a moment of life, and life at t */
+function clockOf(k: [number, number][]) {
+  const shown = k[k.length - 1][1];
+  const map = (x: number, a: 0 | 1, b: 0 | 1) => { for (let i = 1; i < k.length; i++) if (x <= k[i][a] || i === k.length - 1) { const p = k[i - 1], q = k[i], w = q[a] - p[a]; return p[b] + (w > 0 ? clamp((x - p[a]) / w) : 0) * (q[b] - p[b]); } return x; };
+  return { shown, life: k[k.length - 1][0], tOf: (s: number) => map(s, 0, 1) / shown, lifeAt: (t: number) => map(t * shown, 1, 0) };
+}
+const MUSCLES = { LR: 'Lateral rectus muscle', MR: 'Medial rectus muscle', SR: 'Superior rectus muscle', IR: 'Inferior rectus muscle', SO: 'Superior oblique muscle', IO: 'Inferior oblique muscle' } as const;
+type Mk = keyof typeof MUSCLES;
+const NERVE: Record<Mk, string> = { LR: 'abducens nerve (VI)', MR: 'oculomotor nerve (III)', SR: 'oculomotor nerve (III)', IR: 'oculomotor nerve (III)', SO: 'trochlear nerve (IV)', IO: 'oculomotor nerve (III)' };
+/** the lids and the levator, filed among the eye's muscles: taken away while the eyes move (the levator would be carried with the globe) */
+const LIDS = ['Superior tarsus', 'Inferior tarsus', 'Palpebral part of orbicularis oculi', 'Levator palpebrae superioris'];
+
+function buildMoves(ctx: BodyCtx): BodyState[] | null {
+  const P = pointsOf(ctx, 6000);
+  const R = measureEye(P, 'r'), L = measureEye(P, 'l');
+  if (!R || !L) return null;
+  const has = (ref: string) => P(ref).length >= 6, mid = (ref: string) => middle(P(ref));
+  const FR = frameOf(R), FL = frameOf(L), eyes = [FR, FL] as const, other = (s: 'l' | 'r'): 'l' | 'r' => (s === 'l' ? 'r' : 'l');
+  const cx = (R.globe[0] + L.globe[0]) / 2;
+  const states: BodyState[] = [];
+  const nuc = (k: 'III' | 'IV' | 'VI', s: 'l' | 'r'): Vec3 => { const ref = `Nucleus of ${k === 'III' ? 'oculomotor' : k === 'IV' ? 'trochlear' : 'abducens'} nerve@${s}`; return has(ref) ? mid(ref) : add([cx, (R.globe[1] + L.globe[1]) / 2 + 0.01, R.globe[2] - 0.07], [s === 'l' ? 0.004 : -0.004, k === 'VI' ? -0.012 : 0, k === 'VI' ? -0.01 : -0.004]); };
+  const muscleAt = (m: Mk, s: 'l' | 'r') => (has(`${MUSCLES[m]}@${s}`) ? mid(`${MUSCLES[m]}@${s}`) : (s === 'l' ? L : R).globe);
+  /** a line through steps, or a straight one through the given points where a structure is missing */
+  const line = (steps: Step[], ...fb: Vec3[]) => { const kept = steps.filter((x) => ('tube' in x ? has(x.tube) : 'middle' in x ? has(x.middle) : true)); const r = kept.length >= 2 ? route(P, kept) : null; return r && r.pts.length >= 2 ? r.pts : resample(fb, STEP_DRAWN); };
+  const nerveRef = (m: Mk, s: 'l' | 'r') => (m === 'LR' ? `Abducens nerve (VI)@${s}` : m === 'SO' ? `Trochlear nerve (IV)@${s}` : `Oculomotor nerve (III)@${s}`);
+  /** the motor nerve from its nucleus to a muscle: the trochlear nerve from the opposite nucleus (it crosses), the superior rectus from the opposite oculomotor subnucleus */
+  const motorLine = (m: Mk, s: 'l' | 'r') => {
+    const ref = nerveRef(m, s), from = m === 'LR' ? nuc('VI', s) : m === 'SO' ? nuc('IV', other(s)) : m === 'SR' ? nuc('III', other(s)) : nuc('III', s);
+    const enter = has(ref) ? nearest(P(ref), from) : from, to = muscleAt(m, s);
+    return line([{ at: from }, ...(m === 'SR' ? [{ at: nuc('III', s) }] : []), { at: enter }, { tube: ref }, { at: to }], from, to);
+  };
+  /** the internuclear neurons of the abducens nucleus: across the midline and up the medial longitudinal fasciculus to the oculomotor nucleus (drawn) */
+  const mlf = (from: 'l' | 'r') => resample([nuc('VI', from), [cx, (nuc('VI', from)[1] + nuc('III', other(from))[1]) / 2, (nuc('VI', from)[2] + nuc('III', other(from))[2]) / 2 + 0.002], nuc('III', other(from))], STEP_DRAWN / 2);
+  const lidsAway: KeysTrack[] = LIDS.flatMap((p) => (['l', 'r'] as const).map((sd): KeysTrack => ({ kind: 'keys', part: `${p}@${sd}`, keys: [{ at: 0, show: false }] })));
+  const eyesBox: [Vec3, Vec3] = [[cx - 0.055, Math.min(R.globe[1], L.globe[1]) - 0.03, R.globe[2] - 0.05], [cx + 0.055, Math.max(R.globe[1], L.globe[1]) + 0.03, R.globe[2] + 0.025]];
+  const front: Vec3 = [0, 0.15, 1], above: Vec3 = [0, 1, 0.45];
+  const ipd = dist(add(R.globe, mul(R.a, R.corneaU)), add(L.globe, mul(L.a, L.corneaU)));
+  const litTrack = (part: string, level: (t: number) => number, c: Vec3 = ACT, a = 0.85): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: [0, 0, 0], colors: litColours(level, c, a), glow: 0.4 });
+
+  // ---------------------------------------------------------------- 01 the six cardinal positions (the H test), by saccades
+  {
+    const A = CARDINAL_DEG_DRAWN * DEG;
+    const T: { name: string; th: number; ph: number }[] = [
+      { name: 'Straight ahead', th: 0, ph: 0 }, { name: 'Right', th: -A, ph: 0 }, { name: 'Right and up', th: -A, ph: A }, { name: 'Right', th: -A, ph: 0 }, { name: 'Right and down', th: -A, ph: -A }, { name: 'Right', th: -A, ph: 0 },
+      { name: 'Straight ahead', th: 0, ph: 0 }, { name: 'Left', th: A, ph: 0 }, { name: 'Left and up', th: A, ph: A }, { name: 'Left', th: A, ph: 0 }, { name: 'Left and down', th: A, ph: -A }, { name: 'Left', th: A, ph: 0 }, { name: 'Straight ahead', th: 0, ph: 0 },
+    ];
+    // each segment: a fixation, then a saccade to the next position, timed by the main sequence
+    const ampDeg = (a: (typeof T)[number], b: (typeof T)[number]) => Math.acos(clamp(dot(gazeDir(FR, a.th, a.ph), gazeDir(FR, b.th, b.ph)), -1, 1)) / DEG;
+    const dur = (a: number) => (SACC_MS0 + SACC_MS_PER_DEG * a) / 1000;
+    const k: [number, number][] = [[0, 0]], seg: { s0: number; s1: number; from: number; to: number }[] = [];
+    let life = 0, shown = 0;
+    for (let i = 0; i < T.length; i++) {
+      life += FIX_S_DRAWN; shown += FIX_SHOWN_DRAWN; k.push([life, shown]);
+      if (i === T.length - 1) break;
+      const d = dur(ampDeg(T[i], T[i + 1]));
+      seg.push({ s0: life, s1: life + d, from: i, to: i + 1 });
+      life += d; shown += SACC_SHOWN_DRAWN; k.push([life, shown]);
+    }
+    const C = clockOf(k), NS = 720;
+    const at = (s: number) => { for (const g of seg) { if (s < g.s0) return { th: T[g.from].th, ph: T[g.from].ph, moving: -1, i: g.from }; if (s < g.s1) { const e = minJerk((s - g.s0) / (g.s1 - g.s0)); return { th: T[g.from].th + (T[g.to].th - T[g.from].th) * e, ph: T[g.from].ph + (T[g.to].ph - T[g.from].ph) * e, moving: seg.indexOf(g), i: g.to }; } } const z = T[T.length - 1]; return { th: z.th, ph: z.ph, moving: -1, i: T.length - 1 }; };
+    const curves = (F: EyeFrame) => {
+      const yaw: number[] = [], pitch: number[] = [], tors: number[] = [];
+      for (let j = 0; j < NS; j++) { const g = at(C.lifeAt(j / (NS - 1))); yaw.push(g.th); pitch.push(g.ph); tors.push(listing(F, g.th, g.ph)); }
+      return { yaw, pitch, tors };
+    };
+    const cR = curves(FR), cL = curves(FL);
+    // which muscles hold a position: a horizontal one (abducting: lateral rectus; adducting: medial), and in abduction the vertical recti, in adduction the obliques
+    const holds = (s: 'l' | 'r', th: number, ph: number): Partial<Record<Mk, number>> => {
+      const o: Partial<Record<Mk, number>> = {}, abd = s === 'r' ? th < 0 : th > 0;
+      if (Math.abs(th) > 1e-6) o[abd ? 'LR' : 'MR'] = Math.abs(th) / A;
+      if (ph > 1e-6) o[abd ? 'SR' : 'IO'] = ph / A; else if (ph < -1e-6) o[abd ? 'IR' : 'SO'] = -ph / A;
+      return o;
+    };
+    const level = (m: Mk, s: 'l' | 'r') => (t: number) => {
+      const lf = C.lifeAt(t), g = at(lf);
+      if (g.moving >= 0) { const sg = seg[g.moving], a = holds(s, T[sg.from].th, T[sg.from].ph)[m] ?? 0, b = holds(s, T[sg.to].th, T[sg.to].ph)[m] ?? 0; return b > a + 1e-6 ? 1 : STEP_SHARE_DRAWN * Math.min(a, b); }
+      return STEP_SHARE_DRAWN * (holds(s, T[g.i].th, T[g.i].ph)[m] ?? 0);
+    };
+    const tracks: Track[] = [{ kind: 'limbs', limbs: [eyeLimb(FR, cR.yaw, cR.pitch, cR.tors), eyeLimb(FL, cL.yaw, cL.pitch, cL.tors)] } as LimbsTrack, ...lidsAway];
+    for (const s of ['r', 'l'] as const) for (const m of Object.keys(MUSCLES) as Mk[]) tracks.push(litTrack(`${MUSCLES[m]}@${s}`, level(m, s)));
+    // the bursts: a pulse down the nerve of each muscle that pulls harder for the next position, as the saccade starts
+    const lanesM: StreamLane[] = [], lanesI: StreamLane[] = [];
+    const lineCache = new Map<string, Vec3[]>(), cached = (key: string, f: () => Vec3[]) => { let v = lineCache.get(key); if (!v) lineCache.set(key, v = f()); return v; };
+    for (const sg of seg) for (const s of ['r', 'l'] as const) for (const m of Object.keys(MUSCLES) as Mk[]) {
+      const a = holds(s, T[sg.from].th, T[sg.from].ph)[m] ?? 0, b = holds(s, T[sg.to].th, T[sg.to].ph)[m] ?? 0;
+      if (!(b > a + 1e-6)) continue;
+      const t0 = C.tOf(sg.s0), t1 = C.tOf(sg.s1), run: [number, number] = [Math.max(0, t0 - (t1 - t0) * 0.7), t0 + (t1 - t0) * 0.5];
+      // a medial rectus in a sideways saccade: driven from the opposite abducens nucleus up the medial longitudinal fasciculus
+      if (m === 'MR' && Math.abs(T[sg.to].th) > Math.abs(T[sg.from].th) + 1e-6) { const l = pulseLane(cached(`mlf${s}`, () => mlf(other(s))), [[Math.max(0, run[0] - 0.012), run[0] + 0.006]], 4, 0.003); if (l) lanesI.push(l); }
+      const l = pulseLane(cached(`${m}${s}`, () => motorLine(m, s)), [run], 4, 0.003); if (l) lanesM.push(l);
+    }
+    if (lanesM.length) tracks.push({ kind: 'stream', name: 'Burst of the motor neurons (III, IV, VI)', colors: [MOTOR], radius: 0.0008, minPx: 6, brightness: 1.4, lanes: lanesM });
+    if (lanesI.length) tracks.push({ kind: 'stream', name: 'Internuclear neurons (medial longitudinal fasciculus)', colors: [VEST], radius: 0.0008, minPx: 6, brightness: 1.4, lanes: lanesI });
+    const deg = (c: number[]) => c.map((v) => +(v / DEG).toFixed(2));
+    const amp = CARDINAL_DEG_DRAWN, D = dur(amp) * 1000, vMs = VPEAK_MAX * (1 - Math.exp(-amp / VPEAK_A0)), vMj = (1.875 * amp) / dur(amp);
+    const maxTors = Math.max(...cR.tors.map((v) => Math.abs(v))) / DEG;
+    tracks.push({ kind: 'trace', title: 'Right eye: where it points', x: { label: 'On screen (each saccade drawn as long as a fixation)', unit: 's', min: 0, max: +C.shown.toFixed(1) }, y: { label: 'angle', unit: '°', min: -30, max: 30 }, height: 96, drawn: true, marks: [{ y: 0, label: '' }],
+      series: [{ name: 'To her right (+)', color: '#e0a458', values: deg(cR.yaw.map((v) => -v)) }, { name: 'Up (+)', color: '#7fc4ff', values: deg(cR.pitch) }, { name: 'Torsion, Listing (+ top to her right)', color: '#c9a3ff', values: deg(cR.tors) }] } as TraceTrack);
+    tracks.push({ kind: 'readout', items: [
+      { label: 'Gaze, to her right', unit: '°', values: deg(cR.yaw.map((v) => -v)), digits: 0, sign: true },
+      { label: 'Gaze, up', unit: '°', values: deg(cR.pitch), digits: 0, sign: true },
+      { label: 'Torsion (Listing)', unit: '°', values: deg(cR.tors), digits: 1, sign: true },
+      { label: `A ${amp}° saccade lasts`, unit: 'ms', text: fmt(D) },
+      { label: 'Its peak speed, main sequence', unit: '°/s', text: fmt(vMs) },
+      { label: 'Peak speed of the drawn profile', unit: '°/s', text: fmt(vMj) },
+      { label: 'Life, whole test', unit: 's', text: fmt(C.life, 1) },
+    ], note: `Saccade durations follow the main sequence, ${SACC_MS0} + ${SACC_MS_PER_DEG} ms per degree (Baloh et al. 1975, via Duchowski et al. 2017); the shape within each is drawn as a minimum-jerk curve, whose peak speed (${fmt(vMj)}°/s) comes out close to the measured main sequence's (${fmt(vMs)}°/s). The torsion in oblique gaze (up to ${fmt(maxTors, 1)}° here) is computed by Listing's law (${LISTING_SOURCE}) about each eye's line of sight as scanned, taken as its primary position.` } as Track);
+    const phT = (i: number) => C.tOf(seg[i] ? seg[i].s0 - 0.12 : 0);
+    const mus = (m: Mk, s: 'l' | 'r') => `${MUSCLES[m]}@${s}`;
+    states.push({ key: 'saccades', name: 'Moving the eyes: the six cardinal positions', motion: {
+      kind: 'computed', seconds: +C.life.toFixed(2), shown: +C.shown.toFixed(1), loop: true, uneven: true, span: 'The H test: both eyes to the six cardinal positions and back, by saccades',
+      scale: `Each saccade (${fmt(D)} ms in life for ${amp}°) is shown in ${SACC_SHOWN_DRAWN} s, about ${fmt(SACC_SHOWN_DRAWN / dur(amp))} times slower than life; each fixation (${FIX_S_DRAWN} s in life, drawn) in ${FIX_SHOWN_DRAWN} s.`,
+      note: `The eyes, their six muscles and their nerves are the atlas's. Each globe is turned whole about its own centre (the middle of its sclera) by the angles of the moment, in the order of a Fick gimbal (about the vertical, then the horizontal, then the line of sight), so that the eye obeys Listing's law; the muscles and nerves behind it are carried less and less over ${EOM_EASE_DRAWN * 1000} mm behind the globe, so they stretch and bend rather than slide (a drawn rule; the trochlea, a pulley fixed to the bone, is carried a little too). The excursion (${amp}°) and the fixations are drawn; the saccades' durations are the measured main sequence. Which muscle lifts or lowers the eye in each position, and their nerves, are the textbook's (${EOM_SOURCE}). The lids are taken away. The nuclei are the atlas's; the paths between them (the medial longitudinal fasciculus) are drawn.`,
+      phases: [
+        { at: 0, name: 'Straight ahead: the primary position', text: 'Six muscles move each eye: four recti (superior, inferior, medial, lateral) from a ring of tendon at the back of the orbit, and two obliques. An eye turns towards the muscle that pulls it. Here the eyes look straight ahead, every muscle holding a little tone.', frame: eyesBox, from: front },
+        { at: phT(0), name: 'Right: lateral rectus (VI) and medial rectus (III)', text: `A saccade to the right: the right lateral rectus (abducens nerve, VI) and the left medial rectus (oculomotor nerve, III) pull together, the yoke muscles. The right abducens nucleus drives both: its own motor neurons, and internuclear neurons that cross the midline and climb the medial longitudinal fasciculus (MLF) to the left oculomotor nucleus. A lesion of the MLF stops the adducting eye (internuclear ophthalmoplegia). A burst moves the eye (${fmt(D)} ms for ${amp}°); a steadier firing holds it there.`, frame: eyesBox, from: above, look: [mus('LR', 'r'), mus('MR', 'l')] },
+        { at: phT(1), name: 'Right and up: superior rectus and inferior oblique', text: 'Looking up and to the right, the right eye is abducted: in abduction its superior rectus lifts it (III). The left eye is adducted: in adduction its inferior oblique lifts it (III). This is the logic of the H test: each cardinal position isolates one muscle of each eye.', frame: eyesBox, from: front, look: [mus('SR', 'r'), mus('IO', 'l')] },
+        { at: phT(3), name: 'Right and down: inferior rectus and superior oblique (IV)', text: 'Down and to the right: the abducted right eye is lowered by its inferior rectus (III); the adducted left eye by its superior oblique, the only muscle of the trochlear nerve (IV). Its tendon runs through the trochlea, a pulley at the front of the orbit, so it pulls the eye down when the eye looks in. A trochlear palsy shows when reading or going downstairs, and the head tilts away from the bad side.', frame: eyesBox, from: front, look: [mus('IR', 'r'), mus('SO', 'l')] },
+        { at: phT(6), name: 'Left: the mirror image', text: 'To the left, the left lateral rectus (VI) and the right medial rectus (III, by the MLF from the left abducens nucleus) pull. An abducens palsy leaves that eye unable to look out: double vision side by side, worse towards the weak side.', frame: eyesBox, from: above, look: [mus('LR', 'l'), mus('MR', 'r')] },
+        { at: phT(7), name: 'Left and up, left and down', text: 'Up and to the left: left superior rectus, right inferior oblique; down and to the left: left inferior rectus, right superior oblique. Every muscle except the lateral rectus and the superior oblique is the oculomotor nerve\'s: in a complete oculomotor palsy the eye rests down and out, the lid droops (levator palpebrae) and the pupil is wide.', frame: eyesBox, from: front },
+        { at: phT(11), name: 'Saccades: fast, ballistic, timed by size', text: `Saccades are the fastest movements of the body: ${fmt(D)} ms for ${amp}°, peaking near ${fmt(vMs)}°/s. Their duration grows with their size (${SACC_MS0} + ${SACC_MS_PER_DEG} ms per degree, the main sequence), and vision is suppressed while they last. In an oblique position each eye is also twisted a little about its line of sight (${fmt(maxTors, 1)}° here), by Listing's law.`, frame: eyesBox, from: front },
+      ],
+      tracks,
+    } });
+  }
+
+  // ---------------------------------------------------------------- 02 the near response: convergence, with the pupils
+  {
+    const nearD = (NEAR_M[0] + NEAR_M[1]) / 2, readD = 0.25;
+    const fwd = unit(add(R.a, L.a)), corneas = mul(add(add(R.globe, mul(R.a, R.corneaU)), add(L.globe, mul(L.a, L.corneaU))), 0.5);
+    const aim = (F: EyeFrame, d: number) => fick(F, unit(sub(add(corneas, mul(fwd, d)), F.g)));
+    const [thR, phR] = aim(FR, nearD), [thL, phL] = aim(FL, nearD), [thR25] = aim(FR, readD), [thL25] = aim(FL, readD);
+    const [thR0, phR0] = aim(FR, FAR_M), [thL0, phL0] = aim(FL, FAR_M);
+    const s1 = FAR_HOLD_S_DRAWN, s2 = s1 + VERGE_S_DRAWN, s3 = s2 + NEAR_HOLD_S_DRAWN, s4 = s3 + VERGE_S_DRAWN, life = s4 + FAR_HOLD_S_DRAWN;
+    const c = (s: number) => (s < s1 ? 0 : s < s2 ? smooth((s - s1) / VERGE_S_DRAWN) : s < s3 ? 1 : s < s4 ? 1 - smooth((s - s3) / VERGE_S_DRAWN) : 0);
+    const NS = 240, conv = sample((t) => c(t * life), NS);
+    const curves = (F: EyeFrame, th0: number, ph0: number, th1: number, ph1: number) => { const yaw = conv.map((v) => th0 + (th1 - th0) * v), pitch = conv.map((v) => ph0 + (ph1 - ph0) * v); return { yaw, pitch, tors: yaw.map((y, i) => listing(F, y, pitch[i])) }; };
+    const cR = curves(FR, thR0, phR0, thR, phR), cL = curves(FL, thL0, phL0, thL, phL);
+    const per = (a: number, b: number) => Math.abs(a - b) / DEG;
+    const convR = per(thR, thR0), convL = per(thL, thL0), conv25 = (per(thR25, thR0) + per(thL25, thL0)) / 2, textbook = Math.atan(ipd / 2 / nearD) / DEG;
+    const irises = [R, L].map((E) => { const f = irisField(E, false); f.curve = conv.map((v) => E.r0 * (1 - PUPIL_NEAR_SHARE_DRAWN) * v); return f; });
+    const t = (s: number) => s / life;
+    const tracks: Track[] = [{ kind: 'limbs', limbs: [eyeLimb(FR, cR.yaw, cR.pitch, cR.tors), eyeLimb(FL, cL.yaw, cL.pitch, cL.tors)] } as LimbsTrack, ...irises, ...lidsAway,
+      litTrack('Medial rectus muscle@r', (x) => c(x * life)), litTrack('Medial rectus muscle@l', (x) => c(x * life)),
+      ...(['l', 'r'] as const).filter((s) => has(`Accessory nucleus of oculomotor nerve@${s}`)).map((s) => litTrack(`Accessory nucleus of oculomotor nerve@${s}`, (x) => c(x * life), PARA)),
+    ];
+    const runs: [number, number][] = []; for (let s = s1 - 0.25; s < s2 - 0.1; s += 0.12) runs.push([t(s), t(s + 0.35)]);
+    tracks.push({ kind: 'stream', name: 'Motor signal to both medial recti (III)', colors: [MOTOR], radius: 0.0008, minPx: 6, brightness: 1.4, lanes: lanes([pulseLane(motorLine('MR', 'r'), runs, 4, 0.004), pulseLane(motorLine('MR', 'l'), runs, 4, 0.004)]) });
+    tracks.push({ kind: 'readout', items: [
+      { label: 'Looking at', unit: 'cm', values: sample((x) => (c(x * life) > 0.5 ? nearD * 100 : FAR_M * 100), NS), digits: 0 },
+      { label: 'Each eye turned in', unit: '°', values: sample((x) => c(x * life) * (convR + convL) / 2, NS), digits: 1 },
+      { label: 'Pupil', unit: 'mm', values: conv.map((v) => R.r0 * 2000 * (1 - (1 - PUPIL_NEAR_SHARE_DRAWN) * v)), digits: 1 },
+      { label: 'Between the pupils, this body', unit: 'mm', text: fmt(ipd * 1000, 1) },
+      { label: `At ${fmt(nearD * 100)} cm: right, left`, unit: '°', text: `${fmt(convR, 1)}, ${fmt(convL, 1)}` },
+      { label: 'atan(half that ÷ distance)', unit: '°', text: fmt(textbook, 1) },
+      { label: `At ${readD * 100} cm (reading)`, unit: '°', text: fmt(conv25, 1) },
+    ], note: `Computed on this body: the near object is put on the midline ${fmt(nearD * 100)} cm in front of the corneas (the middle of the measured near points, Kasthurirangan 2011), and each eye is turned so that its line of sight, as scanned, passes through it; the turn differs a little from atan(half the distance between the pupils ÷ the distance) because the eyes turn about their centres, behind the corneas. The pupils' narrowing is drawn (${Math.round((1 - PUPIL_NEAR_SHARE_DRAWN) * 100)} %). The lens's own change is shown on the opened Eye.` });
+    states.push({ key: 'near', name: 'Looking near: convergence', motion: {
+      kind: 'computed', seconds: +life.toFixed(2), shown: +(life * SLOW_VERGE_DRAWN).toFixed(1), loop: true, span: 'Looking from far away to something near, and back',
+      note: `The angle each eye turns in is computed from this body's eyes (their centres and corneas as scanned) and the measured near point; the globe is turned whole about its centre, its muscles stretching behind it (drawn rule), and the medial recti light as they contract. How fast the eyes converge (${VERGE_S_DRAWN} s) is drawn, and so is the pupils' narrowing. The lids are taken away.`,
+      phases: [
+        { at: 0, name: 'Far: the lines of sight nearly parallel', text: `Looking at something far away, the two lines of sight are nearly parallel. The eyes of this body are ${fmt(ipd * 1000)} mm apart (pupil to pupil).`, frame: eyesBox, from: above },
+        { at: t(s1), name: 'Near: both eyes turn in', text: `To fuse the image of something near, both medial recti contract (oculomotor nerve, III) and the eyes turn in towards the nose: a vergence movement, the two eyes turning in opposite directions, unlike a saccade. At ${fmt(nearD * 100)} cm each eye turns in about ${fmt((convR + convL) / 2, 1)}° here; at a reading distance of ${readD * 100} cm, ${fmt(conv25, 1)}°.`, frame: eyesBox, from: above, look: ['Medial rectus muscle'] },
+        { at: t(s2), name: 'The near triad', text: 'Convergence comes with the other two parts of the near response: the pupils narrow (sharper depth of focus) and the ciliary muscle contracts so the lens rounds up (accommodation; see the opened Eye). All three are driven from the midbrain through the oculomotor nerve: convergence by its motor fibres, the pupil and the lens by parasympathetic fibres from the Edinger–Westphal nucleus.', frame: eyesBox, from: front },
+        { at: t(s3), name: 'Far again: divergence', text: 'Looking away, the medial recti relax and the eyes diverge; the pupils widen. A pupil that narrows for near but not to light (light–near dissociation, the Argyll Robertson pupil) shows that the two pathways part in the midbrain.', frame: eyesBox, from: above },
+      ],
+      tracks,
+    } });
+  }
+
+  // ---------------------------------------------------------------- 03 the vestibulo-ocular reflex: the head turns, the eyes turn back
+  {
+    const life = TURN_S_DRAWN[4], NS = 240;
+    const head = (s: number) => headTurn(s), hv = (s: number) => (head(s + 0.005) - head(s - 0.005)) / 0.01;
+    const eye = sample((x) => -VOR_GAIN * head(x * life), NS);
+    const cR = { yaw: eye, pitch: eye.map(() => 0), tors: eye.map(() => 0) };
+    const peakV = Math.max(...sample((x) => Math.abs(hv(x * life)), 400));
+    const tracks: Track[] = [{ kind: 'limbs', limbs: [eyeLimb(FR, cR.yaw, cR.pitch, cR.tors), eyeLimb(FL, cR.yaw, cR.pitch, cR.tors)] } as LimbsTrack, ...lidsAway];
+    // eyes held to the body's left (after a turn of the head to the right): the left lateral and the right medial rectus; and the mirror image
+    const left = (x: number) => clamp(eye[Math.round(clamp(x) * (NS - 1))] / Math.max(1e-6, Math.max(...eye))), push = (x: number, sg: number) => clamp((sg * -hv(x * life)) / peakV);
+    tracks.push(litTrack('Lateral rectus muscle@l', (x) => Math.max(STEP_SHARE_DRAWN * left(x), push(x, 1))), litTrack('Medial rectus muscle@r', (x) => Math.max(STEP_SHARE_DRAWN * left(x), push(x, 1))));
+    tracks.push(litTrack('Lateral rectus muscle@r', (x) => push(x, -1)), litTrack('Medial rectus muscle@l', (x) => push(x, -1)));
+    // the three-neuron arc from each lateral canal: vestibular nerve, vestibular nucleus, across to the opposite abducens nucleus; on to its lateral rectus, and up the MLF to the other oculomotor nucleus and its medial rectus
+    const arc = (s: 'l' | 'r') => {
+      const canal = has(`Lateral semicircular canal@${s}`) ? mid(`Lateral semicircular canal@${s}`) : add((s === 'l' ? L : R).globe, [0, 0, -0.08]);
+      const vn = has(`Vestibular nuclei@${s}`) ? mid(`Vestibular nuclei@${s}`) : nuc('VI', s);
+      const VIII = `Vestibulocochlear nerve (VIII)@${s}`;
+      const toNuc = line([{ at: canal }, ...(has(VIII) ? [{ at: nearest(P(VIII), canal) }, { tube: VIII }, { at: nearest(P(VIII), vn) }] : []), { at: vn }], canal, vn);
+      const cross_ = resample([vn, [cx, (vn[1] + nuc('VI', other(s))[1]) / 2, (vn[2] + nuc('VI', other(s))[2]) / 2] as Vec3, nuc('VI', other(s))], STEP_DRAWN / 2);
+      return { lr: [...toNuc, ...cross_.slice(1), ...motorLine('LR', other(s)).slice(1)], mr: [...toNuc, ...cross_.slice(1), ...mlf(other(s)).slice(1), ...motorLine('MR', s).slice(1)] };
+    };
+    const spikes = (sg: number): [number, number][] => { const out: [number, number][] = []; let acc = 0; for (let k = 0; k < 2000; k++) { const s = (k / 2000) * life, r = Math.max(0, sg * -hv(s)) * 3.5; acc += r * (life / 2000); if (acc >= 1) { acc -= 1; const tt = s / life; if (tt + 0.12 <= 1) out.push([tt, tt + 0.12]); } } return out; };
+    const aR = arc('r'), aL = arc('l'), sR = spikes(1), sL = spikes(-1);
+    tracks.push({ kind: 'stream', name: 'Vestibulo-ocular reflex: canal, vestibular and abducens nuclei, eye muscles', colors: [VEST], radius: 0.0008, minPx: 6, brightness: 1.4, lanes: lanes([pulseLane(aR.lr, sR, 4, 0.004), pulseLane(aR.mr, sR, 4, 0.004), pulseLane(aL.lr, sL, 4, 0.004), pulseLane(aL.mr, sL, 4, 0.004)]) });
+    const headDeg = sample((x) => (-head(x * life) * 180) / Math.PI, NS);
+    tracks.push({ kind: 'trace', title: 'Head and eyes (in the head), turning to her right +', x: { label: 'Time', unit: 's', min: 0, max: life }, y: { label: 'angle', unit: '°', min: -40, max: 40 }, height: 84, drawn: true, marks: [{ y: 0, label: '' }],
+      series: [{ name: 'Head', color: '#c8d0dc', values: headDeg }, { name: 'Eyes in the head', color: '#7fe08a', values: eye.map((v) => -(v * 180) / Math.PI) }, { name: 'Gaze in space (head + eyes)', color: '#f5e08a', values: headDeg.map((h, i) => h - (eye[i] * 180) / Math.PI) }] } as TraceTrack);
+    tracks.push({ kind: 'readout', items: [
+      { label: 'Head turned right', unit: '°', values: headDeg, digits: 0 },
+      { label: 'Eyes turned left in the head', unit: '°', values: eye.map((v) => (v * 180) / Math.PI), digits: 0 },
+      { label: 'VOR gain (measured)', unit: '', text: `about ${VOR_GAIN.toFixed(1)}` },
+    ], note: 'The eyes turn by the head\'s angle times the measured gain of the reflex (about 1: McGarvie et al. 2015), so the gaze stays on the target. The head\'s turn is the drawn one of the hearing state "Turning the head"; the reflex\'s few milliseconds of delay are not shown.' });
+    states.push({ key: 'vor', name: 'Head turns, eyes stay on target (VOR)', motion: {
+      kind: 'schematic', seconds: life, shown: life * SLOW_VOR_DRAWN, loop: true, span: 'A turn of the head to the right and back, looking at something straight ahead',
+      scale: `Shown ${SLOW_VOR_DRAWN} times slower than life, as the turn of the head is in the hearing state; the signals are not timed (the reflex takes a few milliseconds, too short to see at this speed).`,
+      note: `The picture turns with the head, so the head stands still on screen and the eyes turn the other way in their orbits; the head's own turn is in the graph. The eyes' angle is the head's times the measured gain (about 1), turning the atlas's globes about their centres; the turn of the head and the pulses' rate are drawn. The canals, vestibulocochlear nerves, vestibular, abducens and oculomotor nuclei, and the eye nerves are the atlas's; the links between the nuclei (across the midline, the medial longitudinal fasciculus) are drawn. The lids are taken away.`,
+      phases: [
+        { at: 0, name: 'Looking at a target', text: 'The eyes fix on something straight ahead. To keep its image still on the fovea while the head moves, the eyes must turn exactly as much as the head, the other way: the vestibulo-ocular reflex (VOR).', frame: eyesBox, from: above },
+        { at: TURN_S_DRAWN[0] / life, name: 'The head turns right: the right canal fires', text: 'Turning the head to the right excites the right lateral semicircular canal (see the Ear). Its vestibular nerve (VIII) drives the right vestibular nuclei, which excite the opposite (left) abducens nucleus: the left lateral rectus (VI) and, by the medial longitudinal fasciculus, the right medial rectus (III). Both eyes turn left. Three neurons, a few milliseconds: one of the fastest reflexes in the body.', frame: eyesBox, from: above, look: ['Lateral rectus muscle@l', 'Medial rectus muscle@r'] },
+        { at: TURN_S_DRAWN[1] / life, name: 'Head still: the eyes hold', text: `The head stops; the canal's signal fades and a steady firing holds the eyes where they are. The eyes have turned ${fmt(-headTurn(TURN_S_DRAWN[1]) / DEG)}° in the head while the gaze stayed on the target (the measured gain of the reflex is about ${VOR_GAIN.toFixed(1)}).`, frame: eyesBox, from: above },
+        { at: TURN_S_DRAWN[2] / life, name: 'Turning back: the left canal drives', text: 'Turning back to the left excites the left canal: the right lateral rectus and the left medial rectus bring the eyes back. Testing it at the bedside: a quick head turn while the patient looks at the examiner\'s nose; if the eyes slip with the head and need a catch-up saccade, the vestibular side of that ear is weak (the head impulse test). Cold water in one ear (caloric test) drives the same reflex.', frame: eyesBox, from: above, look: ['Lateral rectus muscle@r', 'Medial rectus muscle@l'] },
+      ],
+      tracks,
+    } });
+  }
+
+  // ---------------------------------------------------------------- 04 the corneal reflex: touch one cornea, both eyes blink
+  {
+    const lidOf = (F: EyeFrame) => {
+      const s = F.E.side, U = P(`Superior tarsus@${s}`), Lo = P(`Inferior tarsus@${s}`);
+      if (U.length < 6 || Lo.length < 6) return null;
+      const h = (p: Vec3) => dot(sub(p, F.g), F.u);
+      let pu = [U[0], U[1], U[2]] as Vec3, pl = [Lo[0], Lo[1], Lo[2]] as Vec3;
+      for (let i = 0; i < U.length; i += 3) { const p: Vec3 = [U[i], U[i + 1], U[i + 2]]; if (h(p) < h(pu)) pu = p; }
+      for (let i = 0; i < Lo.length; i += 3) { const p: Vec3 = [Lo[i], Lo[i + 1], Lo[i + 2]]; if (h(p) > h(pl)) pl = p; }
+      // the lid turns about a point a little in front of the globe's centre, found so that its margin clears the front of the cornea (a drawn rule)
+      const apex = dot(sub(add(F.E.globe, mul(F.E.a, F.E.corneaU)), F.g), F.f) + 0.0006;
+      let k = 0; for (; k < 0.008; k += 0.0002) { const cpt = add(F.g, mul(F.f, k)), r = len(sub(pu, cpt)); if (k + r >= apex) break; }
+      const c = add(F.g, mul(F.f, k)), ang = (p: Vec3) => Math.atan2(dot(sub(p, c), F.u), dot(sub(p, c), F.f));
+      return { c, k, close: Math.max(0.1, ang(pu) - ang(pl)) * LID_OVERLAP_DRAWN, fissure: mul(add(pu, pl), 0.5), gap: h(pu) - h(pl) };
+    };
+    const lR = lidOf(FR), lL = lidOf(FL);
+    if (lR && lL) {
+      const up = BLINK_DOWN_S_DRAWN * BLINK_UP_RATIO;
+      const sT = BLINK_TOUCH_S_DRAWN, sA = sT + CORNEAL_LAT_S_DRAWN, sB = sA + BLINK_DOWN_S_DRAWN, sC = sB + BLINK_SHUT_S_DRAWN, sD = sC + up, life = sD + BLINK_REST_S_DRAWN;
+      const C = clockOf([[0, 0], [sT, sT * SLOW_BLINK_DRAWN], [sA, sT * SLOW_BLINK_DRAWN + LAT_SHOWN_DRAWN], [life, sT * SLOW_BLINK_DRAWN + LAT_SHOWN_DRAWN + (life - sA) * SLOW_BLINK_DRAWN]]);
+      const shut = (s: number) => (s < sA ? 0 : s < sB ? smooth((s - sA) / BLINK_DOWN_S_DRAWN) : s < sC ? 1 : s < sD ? 1 - smooth((s - sC) / up) : 0);
+      const NS = 360, lidCurve = (l: NonNullable<typeof lR>) => sample((x) => l.close * shut(C.lifeAt(x)), NS);
+      const lidLimb = (F: EyeFrame, l: NonNullable<typeof lR>): Limb => ({ kind: 'part', side: F.E.side, region: { at: l.fissure, dir: F.u, from: -0.0008, to: 0.0022, half: 0.022, band: 0.006 },
+        hinges: [{ name: 'hold', centre: l.c, axis: F.s, curve: [0, 0] }, { name: 'upper lid', centre: l.c, axis: F.s, curve: lidCurve(l), along: F.f, from: F.E.Rg * LID_FRONT_DRAWN[0] - l.k, to: F.E.Rg * LID_FRONT_DRAWN[1] - l.k }], bones: [] });
+      const tracks: Track[] = [{ kind: 'limbs', limbs: [lidLimb(FR, lR), lidLimb(FL, lL)] } as LimbsTrack];
+      const oo = (s: 'l' | 'r') => `Palpebral part of orbicularis oculi@${s}`;
+      for (const s of ['l', 'r'] as const) { tracks.push(litTrack(oo(s), (x) => { const lf = C.lifeAt(x); return lf >= sA - 0.004 && lf < sC ? 1 : 0; })); tracks.push(litTrack(`Levator palpebrae superioris@${s}`, (x) => { const lf = C.lifeAt(x); return lf >= sA - 0.012 && lf < sC + 0.02 ? 1 : 0; }, CALM, 0.35)); }
+      // the arc: the right cornea, the ophthalmic nerve (V1) to the trigeminal root, the spinal trigeminal nucleus (drawn), both facial motor nuclei, both facial nerves to the orbicularis oculi
+      const cornea = add(R.globe, mul(R.a, R.corneaU)), fm = (s: 'l' | 'r'): Vec3 => (has(`Motor nucleus of facial nerve@${s}`) ? mid(`Motor nucleus of facial nerve@${s}`) : add(nuc('VI', s), [0, -0.004, 0.002]));
+      const trig: Vec3 = [cx - 0.004, fm('r')[1] - TRIG_BELOW_DRAWN, fm('r')[2]];
+      const V1 = 'Ophthalmic nerve@r', root = 'Sensory root of trigeminal nerve@r';
+      const aff = line([{ at: cornea }, ...(has(V1) ? [{ at: nearest(P(V1), cornea) }, { tube: V1 }] : []), ...(has(root) ? [{ tube: root }] : []), { at: trig }], cornea, trig);
+      const toNuc = (s: 'l' | 'r') => resample(([trig, [cx, trig[1] + 0.002, trig[2] + 0.002], fm(s)] as Vec3[]).filter((_, i) => s === 'l' || i !== 1), STEP_DRAWN / 4);
+      const VII = (s: 'l' | 'r') => `Facial nerve (VII)@${s}`;
+      const eff = (s: 'l' | 'r') => { const to = mid(oo(s)); return line([{ at: fm(s) }, ...(has(VII(s)) ? [{ at: nearest(P(VII(s)), fm(s)) }, { tube: VII(s) }, { at: nearest(P(VII(s)), to) }] : []), { at: to }], fm(s), to); };
+      const t = (s: number) => C.tOf(s), split = [sT, sT + CORNEAL_LAT_S_DRAWN * 0.4, sT + CORNEAL_LAT_S_DRAWN * 0.55, sA];
+      tracks.push({ kind: 'stream', name: 'Touch on the right cornea', colors: [TOUCH], radius: 0.0012, minPx: 10, brightness: 1.6, lanes: lanes([pulseLane([add(cornea, mul(R.a, 0.008)), cornea], [[t(sT) - 0.02, t(sT) + 0.005]], 1, 0)]) });
+      tracks.push({ kind: 'stream', name: 'Afferent: ophthalmic nerve (V1), trigeminal nucleus', colors: [AFF], radius: 0.0008, minPx: 6, brightness: 1.4, lanes: lanes([pulseLane(aff, [[t(split[0]), t(split[1])]], 5, 0.004), pulseLane(toNuc('r'), [[t(split[1]), t(split[2])]], 3, 0.003), pulseLane(toNuc('l'), [[t(split[1]), t(split[2])]], 3, 0.003)]) });
+      tracks.push({ kind: 'stream', name: 'Efferent: facial nerves (VII), both sides', colors: [MOTOR], radius: 0.0008, minPx: 6, brightness: 1.4, lanes: lanes([pulseLane(eff('r'), [[t(split[2]), t(split[3])]], 5, 0.004), pulseLane(eff('l'), [[t(split[2]), t(split[3])]], 5, 0.004)]) });
+      tracks.push({ kind: 'readout', items: [
+        { label: 'Time', unit: 'ms', values: sample((x) => C.lifeAt(x) * 1000, NS), digits: 0 },
+        { label: 'Upper lids closed', unit: '%', values: sample((x) => shut(C.lifeAt(x)) * 100, NS), digits: 0 },
+        { label: 'Lid turn to shut, right', unit: '°', text: fmt(lR.close / DEG) },
+        { label: 'Lid gap, this body', unit: 'mm', text: fmt(lR.gap * 1000, 1) },
+        { label: 'Closing (measured)', unit: 'ms', text: `${BLINK_DOWN_MS[0]}–${BLINK_DOWN_MS[1]}` },
+        { label: 'Opening', unit: '', text: `about ${BLINK_UP_RATIO}× slower` },
+        { label: 'Blinks at rest', unit: 'a minute', text: `about ${BLINK_PER_MIN}` },
+      ], note: `The closing time (${fmt(BLINK_DOWN_S_DRAWN * 1000)} ms used), the slower opening and the resting rate are measured (Willett et al. 2023). The lid's turn is computed on this body: from the upper lid's margin down to the lower lid's. The reflex's latency (${fmt(CORNEAL_LAT_S_DRAWN * 1000)} ms) and its split between the nerves are drawn.` });
+      const lidsBox: [Vec3, Vec3] = [[cx - 0.05, R.globe[1] - 0.02, R.globe[2] - 0.005], [cx + 0.05, R.globe[1] + 0.02, R.globe[2] + 0.03]];
+      const wide: [Vec3, Vec3] = [[cx - 0.06, fm('r')[1] - 0.02, fm('r')[2] - 0.01], [cx + 0.06, R.globe[1] + 0.03, R.globe[2] + 0.03]];
+      states.push({ key: 'blink', name: 'Corneal reflex: both eyes blink', motion: {
+        kind: 'schematic', seconds: +life.toFixed(3), shown: +C.shown.toFixed(1), loop: true, uneven: true, span: 'A touch on the right cornea, and the blink of both eyes',
+        scale: `Shown ${SLOW_BLINK_DRAWN} times slower than life, except the ${fmt(CORNEAL_LAT_S_DRAWN * 1000)} ms latency (drawn), held ${LAT_SHOWN_DRAWN} s on screen so its path can be followed.`,
+        note: `The lids, the orbicularis oculi, the levator, the ophthalmic and facial nerves and the facial motor nuclei are the atlas's; the spinal trigeminal nucleus and the links between the nuclei are drawn. Each upper lid is turned down over the eye, about a point found so that its margin clears the cornea, until it meets the lower lid along its margin (a drawn rule: in life the lid slides over the eye and changes shape); the lower lid is left still.`,
+        phases: [
+          { at: 0, name: 'The cornea is touched', text: 'A wisp of cotton touches the right cornea. Its free nerve endings belong to the ophthalmic division of the trigeminal nerve (V1): the afferent limb.', frame: lidsBox, from: front },
+          { at: t(sT) + 0.005, name: 'V1 to the trigeminal nucleus, then both facial nuclei', text: 'The signal runs back in the ophthalmic nerve and the trigeminal root to the spinal trigeminal nucleus of the brainstem, whose neurons reach the facial motor nuclei of both sides. That is why touching one cornea makes both eyes blink: a direct and a consensual response.', frame: wide, from: above },
+          { at: t(split[2]), name: 'Facial nerve (VII) to the orbicularis oculi', text: 'The facial nerves carry the command to the orbicularis oculi of both eyes (the efferent limb). At the same moment the levator palpebrae (oculomotor nerve) is switched off (blue), so the lid can fall.', frame: wide, from: front },
+          { at: t(sA), name: 'Both lids close', text: `The upper lids sweep down in about ${BLINK_DOWN_MS[0]}–${BLINK_DOWN_MS[1]} ms, wiping the cornea and spreading the tear film. If the right cornea is touched and only the left eye blinks, the right facial nerve is weak; if neither blinks, but both do when the left cornea is touched, the right V1 is damaged.`, frame: lidsBox, from: front },
+          { at: t(sC), name: 'The lids open again, more slowly', text: `The orbicularis relaxes and the levator lifts the lid again, about ${BLINK_UP_RATIO} times more slowly than it closed. Without a touch, we blink about ${BLINK_PER_MIN} times a minute.`, frame: lidsBox, from: front },
+        ],
+        tracks,
+      } });
+    }
+  }
+  return states;
+}
+export const eyeMoves: BodyMotion = {
+  key: 'eyemove', title: 'Moving the eyes',
+  study: [], organs: ['Eye movements'],
+  needs: ['Eyeball.g', 'Extra-ocular muscles.g', 'Oculomotor nerve (III)', 'Abducens nerve (VI)', 'Trochlear nerve (IV)'],
+  build: buildMoves,
+};
 
 export const vision: BodyMotion = {
   key: 'vision', title: 'Vision: the eye',

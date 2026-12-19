@@ -255,6 +255,10 @@ const NOISE3 = /* glsl */`
  *  the lining to read as the inside of the wall on a phone, not so much that it looks lit from within) */
 export const INSIDE_LIGHT_DRAWN = 0.3;
 
+/** The white of the eye. Drawn: a uniform glossy white looks like porcelain; real sclera under its conjunctiva is a little blue-white, warmer
+ *  in patches, with fine red vessels (EYE-4 of the motion audit; no measured texture is used). Vessels about a millimetre apart
+ *  (`vesselsPerM` cycles a metre), their colour (linear) and how strongly they show; the overall tone and the warm patches' tint */
+const SCLERA_DRAWN = { vesselsPerM: 700, vessel: [0.55, 0.1, 0.08], amount: 0.5, tone: [0.97, 0.985, 1.02], warm: [1.0, 0.96, 0.86] };
 /** the parts of the eye (visible through the lids, so never drawn farther back in a pose) */
 const EYE = new Set(['eye', 'iris', 'cornea', 'retina']);
 
@@ -311,12 +315,13 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
   };
   const outerSkin = cls === 'skin' && !!base?.map;
   if (outerSkin) { m.defines = { ...m.defines, SKIN: '' }; loadSkinDetail(); }
+  if (cls === 'eye') m.defines = { ...m.defines, SCLERA: '' };   // the white of the eye: fine conjunctival vessels and an uneven tone (see SCLERA_DRAWN)
   m.userData.uniforms = uniforms;
 
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nattribute vec2 organ;\nvarying vec3 vWorldPos;\nvarying vec2 vOrgan;\nuniform float uSink;\n${SECTION_VS_PARS}\n#ifdef SKIN\nuniform vec3 uRestOrigin; varying vec3 vRest; varying vec3 vRestN;\n#endif`)
+      .replace('#include <common>', `#include <common>\nattribute vec2 organ;\nvarying vec3 vWorldPos;\nvarying vec2 vOrgan;\nuniform float uSink;\n${SECTION_VS_PARS}\n#ifdef SKIN\nuniform vec3 uRestOrigin; varying vec3 vRest; varying vec3 vRestN;\n#endif\n#ifdef SCLERA\nvarying vec3 vScl;\n#endif`)
       // In a crease the pose folds tissue over itself and muscle would show through the skin. With the skin shown,
       // what lies under it is drawn a centimetre farther along the line of sight, so the skin stays on top.
       .replace('#include <project_vertex>', `#include <project_vertex>\nif (uSink > 0.0) gl_Position = projectionMatrix * vec4(mvPosition.xyz + normalize(mvPosition.xyz) * uSink, 1.0);`)
@@ -324,6 +329,9 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
         #ifdef SKIN
         /* the rest position and normal, before any motion moves the vertex: the relief is laid on these, so it stays put on the skin */
         vRest = (modelMatrix * vec4(position, 1.0)).xyz - uRestOrigin; vRestN = normalize(mat3(modelMatrix) * normal);
+        #endif
+        #ifdef SCLERA
+        vScl = (modelMatrix * vec4(position, 1.0)).xyz;   /* where it was built: the vessels stay on the eye as a motion turns it */
         #endif`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
@@ -345,13 +353,28 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
           return vec4(tw.x * vec3(0.0, ta.y, ta.x) + tw.y * vec3(tb.x, 0.0, tb.y) + tw.z * vec3(tc.x, tc.y, 0.0), tw.x * ta.z + tw.y * tb.z + tw.z * tc.z);
         }
         #endif
-        ${NOISE3}`)
+        ${NOISE3}
+        #ifdef SCLERA
+        varying vec3 vScl;
+        #endif`)
       // the colour attribute is not an albedo: apply the per-organ tint and the fibre structure instead
       .replace('#include <color_fragment>', `
         {
           float oh = vOrgan.y;
           float tv = 0.9 + 0.18 * oh, tw = (fract(oh * 7.31) - 0.5) * 0.08;
           diffuseColor.rgb *= mix(vec3(1.0), vec3(tv * (1.0 + tw), tv, tv * (1.0 - tw)), uTintAmt);
+          #ifdef SCLERA
+          {
+            /* the white of the eye (SCLERA_DRAWN): a faint blue-white tone, warmer in patches, and fine conjunctival vessels: the thin valleys of two noises, in patches */
+            vec3 q = vScl * ${SCLERA_DRAWN.vesselsPerM.toFixed(1)};
+            float v1 = abs(tNoise(q) - 0.5), v2 = abs(tNoise(q * 2.6 + 7.0) - 0.5);
+            float ves = (1.0 - smoothstep(0.0, 0.03, v1)) * 0.6 + (1.0 - smoothstep(0.0, 0.022, v2)) * 0.35;
+            float patchy = smoothstep(0.3, 0.75, tNoise(vScl * ${(SCLERA_DRAWN.vesselsPerM / 5).toFixed(1)} + 2.0));
+            diffuseColor.rgb *= vec3(${SCLERA_DRAWN.tone.map((v) => v.toFixed(3)).join(', ')});
+            diffuseColor.rgb *= mix(vec3(1.0), vec3(${SCLERA_DRAWN.warm.map((v) => v.toFixed(3)).join(', ')}), smoothstep(0.45, 0.85, tNoise(vScl * 70.0 + 5.0)));
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${SCLERA_DRAWN.vessel.map((v) => v.toFixed(3)).join(', ')}), clamp(ves * patchy * ${SCLERA_DRAWN.amount.toFixed(2)}, 0.0, 1.0));
+          }
+          #endif
           if (uSkin > 0.5) {
             /* Patches a centimetre or two wide that are oilier or drier, redder or paler (faded with distance by their size). */
             #ifdef SKIN
