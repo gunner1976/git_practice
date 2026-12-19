@@ -26,6 +26,7 @@
 import type { DeformTrack, FieldTrack, MotionPhase, StreamLane, Track, TraceTrack, Vec3 } from '../motionspec.ts';
 import { sample } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
+import { audiogramState } from './audiogram.ts';
 import { dist, farthest, middle, nearest, pointsOf, resample, route, STEP_DRAWN } from './paths.ts';
 
 // ---------------------------------------------------------------- measured values
@@ -456,6 +457,8 @@ function buildPath(ctx: BodyCtx): BodyState[] | null {
   } }];
   const tests = forkTests(P, cx);
   if (tests) states.push(tests);
+  const audiogram = audiogramState(P);
+  if (audiogram) states.push(audiogram);
   return states;
 }
 

@@ -38,6 +38,7 @@ import { autonomic } from './autonomic.ts';
 import { csf, lumbar } from './csf.ts';
 import { sleep } from './sleep.ts';
 import { modulators } from './modulators.ts';
+import { language } from './language.ts';
 
 /** What a body motion is built from: the body as it stands at this moment. */
 export interface BodyCtx {
@@ -74,4 +75,4 @@ export interface BodyMotion {
   choose?(v: string | null): void;
 }
 
-export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat, gait, digestion, nerves, reproduction, endocrine, urinary, lymph, muscleAction, thermo, immune, vision, visualPath, eyeMoves, hearing, auditoryPath, pressure, acidbase, autonomic, csf, lumbar, sleep, modulators];
+export const BODY_MOTIONS: BodyMotion[] = [breathing, heartbeat, gait, digestion, nerves, reproduction, endocrine, urinary, lymph, muscleAction, thermo, immune, vision, visualPath, eyeMoves, hearing, auditoryPath, pressure, acidbase, autonomic, csf, lumbar, sleep, modulators, language];
