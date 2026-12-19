@@ -9,6 +9,15 @@ Sizes of what is modelled (see the README for which were checked against a sourc
   AV node             about 6 x 3 x 2 mm, in the floor of the right atrium by the septal cusp of the tricuspid valve
   bundle of His       about 2 mm thick, from the AV node to the crest of the muscular septum
   bundle branches     about 1 mm, down the two faces of the septum; Purkinje fibres about 0.5 mm, under the lining
+  SA nodal artery     from the first part of the right coronary artery up the right atrium to the SA node, round the
+                      end of the superior vena cava; AV nodal artery from the right coronary artery at the crux into the
+                      floor of the right atrium to the AV node (both drawn about 1 mm across: NODAL_ARTERY_R_DRAWN)
+
+The posterior interventricular (posterior descending) artery is not in the atlas's file. It is taken from BodyParts3D
+(DBCLS, CC BY 4.0: the model the atlas itself was made from), whose OBJ files for it (FJ2692-FJ2700, with its two
+septal branches FJ2735-FJ2736, and the trunk of the right coronary artery FJ2723 to place them) go in <work>/bp3d/.
+They are moved onto the atlas's heart by the shift that lays BodyParts3D's right coronary trunk on the atlas's, and
+then laid on the scanned heart like the atlas's own vessels.
 """
 import json, os, sys
 import numpy as np, trimesh
@@ -90,6 +99,65 @@ class Lining:
                     ang = sgn * spread * (0.6 + 0.8 * rng.random())
                     todo.append((p, unit(d * np.cos(ang) + np.cross(n, d) * np.sin(ang)), g + 1))
         return twigs
+
+
+# the nodal arteries: radius, metres. Drawn: about 1 mm across, the order of the published calibre of the SA nodal artery
+# at its origin (about 1 to 2 mm in angiographic and cadaver series; not checked against one source here)
+NODAL_ARTERY_R_DRAWN = 0.0005
+# where the SA nodal artery leaves the right coronary artery: this far along it from the aortic root, metres. Drawn
+# (it arises from the first 1 to 2 cm of the right coronary artery in about 60 % of hearts, Gray's Anatomy)
+SA_ARTERY_ORIGIN_DRAWN = 0.012
+BP3D = {'posterior-interventricular-artery': ['FJ2692', 'FJ2693', 'FJ2694', 'FJ2695', 'FJ2696', 'FJ2697', 'FJ2698', 'FJ2699', 'FJ2700'],
+        'septal-branches-of-posterior-interventricular-artery': ['FJ2735', 'FJ2736']}
+
+
+def read_obj(path):
+    v, f = [], []
+    for line in open(path):
+        if line.startswith('v '): v.append([float(x) for x in line.split()[1:4]])
+        elif line.startswith('f '): f.append([int(x.split('/')[0]) - 1 for x in line.split()[1:4]])
+    return np.array(v), np.array(f)
+
+
+def bodyparts3d(work, atlas, report=print):
+    """BodyParts3D's posterior interventricular artery on the atlas's heart: BodyParts3D is in millimetres, z up, y to the
+    back; the atlas is the same body, moved and a little reshaped, so a shift found from the trunk of the right coronary
+    artery (nearest points, repeated) carries it over"""
+    d = os.path.join(work, 'bp3d')
+    if not os.path.isdir(d): return {}
+    to_app = lambda m: np.c_[m[:, 0], m[:, 2], -m[:, 1]] / 1000.0
+    trunk = to_app(read_obj(os.path.join(d, 'FJ2723.obj'))[0])
+    rca = atlas['right-coronary-artery'][0]; tree = cKDTree(rca); off = rca.mean(0) - trunk.mean(0)
+    for _ in range(40): off += (rca[tree.query(trunk + off)[1]] - (trunk + off)).mean(0)
+    report(f'BodyParts3D right coronary trunk on the atlas\'s: shift {np.round(off * 1000, 1).tolist()} mm, then {tree.query(trunk + off)[0].mean() * 1000:.1f} mm apart (mean)')
+    out = {}
+    for zid, ids in BP3D.items():
+        out[zid] = join([(to_app(v) + off, f) for v, f in (read_obj(os.path.join(d, i + '.obj')) for i in ids)])
+    return out
+
+
+def nodal_arteries(vessels, P, atlas, cond_pts, epi_ra, report=print):
+    """The SA nodal and AV nodal arteries, from the right coronary artery as laid on the scanned heart (right dominant)"""
+    rca = vessels['right-coronary-artery'][0]
+    aorta = atlas['ascending-aorta'][0]
+    root = rca[np.argmin(cKDTree(aorta).query(rca)[0])]                 # where it leaves the aorta
+    # along the artery: a chain of its points from the root, by nearest steps
+    order = np.argsort(np.linalg.norm(rca - root, axis=1))
+    o = rca[order[np.argmin(np.abs(np.linalg.norm(rca[order] - root, axis=1) - SA_ARTERY_ORIGIN_DRAWN))]]
+    sa, p_av = cond_pts['sa'], cond_pts['av']
+    lining = Lining(epi_ra[0], epi_ra[1], np.zeros(len(epi_ra[0]), bool))
+    w = lining.path(o, sa[0], lift=0.0008)
+    w = np.vstack([o, w, sa[len(sa) // 2]])
+    sa_art = tube(spline(w, per=3), NODAL_ARTERY_R_DRAWN, 7)
+    run = lambda q: np.linalg.norm(np.diff(q, axis=0), axis=1).sum() * 1000
+    report(f'SA nodal artery: {run(w):.0f} mm, from {np.linalg.norm(o - root) * 1000:.0f} mm along the right coronary artery to the middle of the SA node')
+    pda = vessels['posterior-interventricular-artery'][0]
+    crux = rca[np.argmin(cKDTree(pda).query(rca)[0])]
+    gap = cKDTree(pda).query(crux)[0]
+    mid = (crux + p_av) / 2 + unit(P['VH_M_right_cardiac_atrium'][0].mean(0) - (crux + p_av) / 2) * 0.002
+    av_line = spline([crux, mid, p_av], per=8)
+    report(f'AV nodal artery: {run(av_line):.0f} mm from the right coronary artery at the crux (where the posterior interventricular artery starts, {gap * 1000:.1f} mm from it) to the AV node')
+    return sa_art, tube(av_line, NODAL_ARTERY_R_DRAWN, 7)
 
 
 def lay_vessels(atlas, names, walls, E, En, report=print):
@@ -206,6 +274,7 @@ def conduction(P, atlas, lining, epi_ra, rng, report=print):
     for t in R.tree_of(R.at(goal_r), unit(apex_r - goal_r), rng, gens=4): purk.append(tube(spline(t, per=2), 0.00025, 5))
     out['purkinje'] = join(purk)
     report(f'Purkinje fibres: {len(purk)} twigs')
+    out['_points'] = {'sa': sa, 'av': p_av}
     return out
 
 
@@ -241,6 +310,7 @@ def main(work):
     epi_ra = (rp[near], rn[near])
 
     walls = merge([atlas[n] for n in ('left-ventricle', 'right-ventricle', 'left-atrium', 'right-atrium')])
+    atlas.update(bodyparts3d(work, atlas))
     on_heart = [n for n in atlas if any(k in n for k in ('coronary-artery', 'interventricular', 'circumflex', 'cardiac-vein', 'coronary-sinus'))]
     vessels = lay_vessels(atlas, on_heart, walls, E, En)
 
@@ -248,11 +318,15 @@ def main(work):
     cords_m = chordae(P['VH_M_mitral_valve'], pap('anterolateral', 'posteromedial'), rng, name=' of the mitral valve')
     cords_t = chordae(P['VH_M_tricuspid_valve'], pap('anterior', 'medial', 'posterior'), rng, name=' of the tricuspid valve')
     cond = conduction(P, atlas, lining, epi_ra, rng)
+    sa_artery, av_artery = nodal_arteries(vessels, P, atlas, cond.pop('_points'), epi_ra)
+    bp = {z: vessels.pop(z) for z in BP3D if z in vessels}
 
     # ---- what ships: (id, name, parents, tissue, mesh, description)
     old = json.load(open(os.path.join(HERE, '..', '..', 'web', 'public', 'assets', 'manifest.json')))['organs']
     text = lambda zid, more='': ((old.get(zid, {}).get('description') or '').replace(SCAN, '').strip() + more).strip()
     H, V = ['Heart.g', 'Arterial system.g'], ['Valvular complex of heart.g', 'Heart.g']
+    BP = ' From BodyParts3D (DBCLS, CC BY 4.0), the model the atlas was made from, laid on the scanned heart; drawn as in the larger share of people.'
+    CA = ['Arteries of heart.g', 'Arterial system.g']; RC = ['Right coronary artery'] + CA
     PM, CS, CT = ['Papillary muscles.g', 'Heart.g'], ['Conducting system of heart.g', 'Heart.g'], ['Chordae tendineae.g', 'Heart.g']
     E_ = [
         ('left-ventricle', 'Left ventricle', H, 'heart', P['VH_M_heart_left_ventricle'], text('left-ventricle', SCAN)),
@@ -290,6 +364,14 @@ def main(work):
          'A single cord down the right face of the septum to the anterior papillary muscle of the right ventricle.' + DRAWN),
         ('purkinje-fibres', 'Purkinje fibres', CS, 'nerve', cond['purkinje'],
          'The last part of the conducting system: large, fast-conducting cardiac muscle cells in a net under the inner lining of both ventricles. They carry the impulse from the bundle branches to the working muscle (after the septum, the apex and the free walls first, the base last), so the ventricles contract from the bottom upward and push the blood towards the valves at the top. The real net is far denser than the one drawn.' + DRAWN),
+        ('posterior-interventricular-artery', 'Posterior interventricular artery (posterior descending artery)', RC, 'artery', bp['posterior-interventricular-artery'],
+         'Runs down the posterior (inferior) interventricular groove from the crux of the heart towards the apex, beside the middle cardiac vein, and sends septal branches into the back third of the septum. The artery that gives it off makes the heart "right dominant" or "left dominant": in about 70 to 80 % of people it comes from the right coronary artery, as drawn here; in about 10 % from the circumflex (left dominant), and in the rest from both (codominant). It supplies the inferior wall of the left ventricle and the posteromedial papillary muscle, which depends on it alone, so a blocked right coronary artery causes an inferior heart attack (leads II, III and aVF) and can tear that muscle.' + BP),
+        ('septal-branches-of-posterior-interventricular-artery', 'Septal branches of posterior interventricular artery', ['Posterior interventricular artery (posterior descending artery)'] + RC, 'artery', bp['septal-branches-of-posterior-interventricular-artery'],
+         'Short branches from the posterior interventricular artery into the back third of the interventricular septum. The front two thirds are fed by the septal branches of the anterior interventricular artery.' + BP),
+        ('sa-nodal-artery', 'Sinoatrial nodal artery', RC, 'artery', sa_artery,
+         'A small artery to the SA node. It comes from the first part of the right coronary artery in about 60 % of hearts (as drawn) and from the circumflex in about 40 %, runs up the right atrium and circles the end of the superior vena cava to the node. When it is blocked the node can fail: a slow heart (sinus bradycardia) or sinus arrest.' + DRAWN),
+        ('av-nodal-artery', 'Atrioventricular nodal artery', RC, 'artery', av_artery,
+         'A small artery to the AV node, from the artery that crosses the crux of the heart: the right coronary artery in about 80 to 90 % of people (as drawn), the circumflex in the rest. It runs forward into the floor of the right atrium to the node. This is why an inferior heart attack (a blocked right coronary artery) often slows conduction through the AV node: first-degree or Wenckebach heart block, usually passing.' + DRAWN),
     ]
     w = Writer(); organs = {}
     for zid, name, parents, tissue, (v, f), desc in E_:
@@ -309,7 +391,7 @@ def main(work):
     w.save(os.path.join(work, 'heart.glb'))
     gone = [z for z in atlas if z not in organs and z not in vessels and ('leaflet' in z or 'papillary' in z)]
     json.dump({'organs': organs, 'moved': moved, 'gone': gone}, open(os.path.join(work, 'heart_organs.json'), 'w'))
-    print(f'heart: {len(organs)} structures ({sum(1 for e in E_ if e[5].endswith(SCAN))} scanned, {sum(1 for e in E_ if e[5].endswith(DRAWN))} modelled), {sum(o["tris"] for o in organs.values()):,} triangles; {len(moved)} vessels laid on it; {len(gone)} atlas parts replaced; {os.path.getsize(os.path.join(work, "heart.glb")) / 1e6:.1f} MB')
+    print(f'heart: {len(organs)} structures ({sum(1 for e in E_ if e[5].endswith(SCAN))} scanned, {sum(1 for e in E_ if e[5].endswith(DRAWN))} modelled, {sum(1 for e in E_ if e[5].endswith(BP))} from BodyParts3D), {sum(o["tris"] for o in organs.values()):,} triangles; {len(moved)} vessels laid on it; {len(gone)} atlas parts replaced; {os.path.getsize(os.path.join(work, "heart.glb")) / 1e6:.1f} MB')
 
     # pictures: the inside, without the walls
     allv = hv; lo, hi = allv.min(0) - 0.004, allv.max(0) + 0.004
@@ -320,6 +402,7 @@ def main(work):
     inside += [(*get(z), (0.3, 0.75, 0.35)) for z in organs if 'papillary' in z]
     preview(os.path.join(work, 'inside.png'), inside, views=('front', 'side', 'back'), box=(lo, hi), height=760)
     preview(os.path.join(work, 'outside.png'), [(hv, hf, (0.75, 0.33, 0.3)), (*merge(list(vessels.values())), (0.3, 0.5, 0.95)), (*get('sinoatrial-node'), (1, 0.9, 0.1)),
+                                                 *[(*get(z), (1, 0.2, 0.9)) for z in ('posterior-interventricular-artery', 'septal-branches-of-posterior-interventricular-artery', 'sa-nodal-artery', 'av-nodal-artery')], (*get('atrioventricular-node'), (1, 0.6, 0.1)),
                                                  (*merge([atlas[n] for n in ('superior-vena-cava', 'ascending-aorta', 'pulmonary-trunk')]), (0.5, 0.6, 0.8))], views=('front', 'side', 'back', 'left'), box=(lo, hi + np.array([0, 0.02, 0])), height=760)
 
 

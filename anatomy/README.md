@@ -786,15 +786,14 @@ its lines in `web/src/bodymotion/gutpath.ts`. Every state is labelled **schemati
   drawn graphs (the hormones gastrin, secretin, CCK and GIP; what is being digested: carbohydrate, protein, fat) and two
   live numbers (the hours since the first bite and the pH where the meal is). The scale sentence states each stage's factor:
   chewing slowed about 1.5 times, the stomach sped up about 1,200 times, the large intestine about 7,200 times.
-- **Lines** (`gutpath.ts`). Duodenum, colon, rectum (the female body only: the male atlas has no rectum, and the line ends
-  at the sigmoid colon), bile duct and pancreatic duct: `tubeLine` centre lines. The oesophagus: the middles of its slices
+- **Lines** (`gutpath.ts`). Duodenum, colon (from the bottom of the caecum), rectum (both bodies: the male's is the atlas
+  mesh it called the sigmoid colon, see "Gut and male pelvis: parts added"), bile duct and pancreatic duct: `tubeLine` centre lines. The oesophagus: the middles of its slices
   every 5 mm (`tubeLine` strayed where the mesh's rings have gaps). The stomach: drawn through the measured middles of its
   body, the bottom of its greater curvature and its antrum. The mouth and pharynx: drawn through landmarks (on the tongue,
-  its back, the oropharynx and laryngopharynx, the top of the oesophagus). **The jejunum and ileum** are one solid mass in
-  the atlas, not a coiled tube, so no centre line exists: a serpentine line is drawn inside the mass in rows 1.8 cm apart
-  from the duodenojejunal flexure to the bottom of the ascending colon (about 1.6 m on the male body against 3.05 m in
-  life). There is no caecum mesh.
-- **Shader slots**: chewing and swallowing 8, stomach 2, small intestine 5, large intestine 3, the meal 15 (of 16).
+  its back, the oropharynx and laryngopharynx, the top of the oesophagus). **The jejunum and ileum**: their coils are packed
+  too tightly for a centre line, so a serpentine line is drawn inside the two together in rows 1.8 cm apart from the
+  duodenojejunal flexure to the bottom of the caecum (about 1.6 m on the male body against 3.05 m in life).
+- **Shader slots**: chewing and swallowing 8, stomach 2, small intestine 6 (segmentation on the jejunum and on the ileum), large intestine 3, the meal 15 (of 16).
 - **What is simplified, said in the notes.** The jaw is a pure hinge (in life the condyles also glide forward). The tongue,
   palate, hyoid and epiglottis movements and every narrowing are drawn in size; their directions and order are the
   textbook's. The stomach's wave speed is drawn; its interval is measured. Segmentation cannot narrow a wall that is a
@@ -995,7 +994,8 @@ pituitary, faint (below half opacity, so the view still frames the pelvis), whic
   the shapes of every hormone curve; GnRH in a woman (not measurable); the path through the testis and epididymis; when
   the egg is taken up (minutes, not sourced); the ampullary–isthmic junction (62 % along the tube). The broad ligament and
   mesovarium are hidden while the female states play, so that the ovary and tube can be seen. The atlas's ovaries are
-  small (an older woman's) and the bulbourethral glands are not modelled. The lining is inside the uterus and cannot be
+  small (an older woman's). The bulbourethral glands are modelled (see "Gut and male pelvis: parts added") but take no
+  part in the motion. The lining is inside the uterus and cannot be
   seen: the uterus is coloured instead. The check script builds this motion for both bodies.
 - **Quiz.** "Menstrual cycle: hormones, ovary and uterus" (female) and "Sperm: made, matured and carried" (male), each
   asking which phase is on screen and what comes next.
@@ -1218,7 +1218,7 @@ the pupils), with the pupils narrowing (drawn share); (03) the vestibulo-ocular 
 hearing state's drawn head turn; (04) the corneal reflex: V1 in, both facial nuclei, VII out, both upper lids closing in
 90 ms (inside the measured 75–100 ms, Willett 2023) and opening twice as slowly. Each globe is turned whole at its centre
 by a `limbs` track of kind `part`; the muscles and nerves behind it are eased out over 20 mm, so they stretch (a drawn
-rule; the atlas's muscles still end up to about 3 mm off the scanned globe, see "The eyes"). The lids are a drawn turn
+rule; the muscles' front ends are laid on the scanned globe, see "The eyes", so they turn with it). The lids are a drawn turn
 about a point found so the margin clears the cornea. The light reflexes now light only a drawn sphincter band at the
 pupil's edge, and place the ciliary ganglion by one rule in every state. The sclera has drawn conjunctival vessels and an
 uneven tone (materials.ts, `SCLERA_DRAWN`).
@@ -1594,8 +1594,8 @@ the outer surface of the vulva and the anus is modelled, not scanned; what is sc
   vestibule and the two orifices are named, tappable parts, in the Skin view, the "Vulva and perineum, from outside"
   organ view and the quiz "External genitalia and perineum (female)"; each card says it is modelled.
 - Male: the anus is cut under the centre of the atlas's external anal sphincter, with the same margin, and an anal
-  canal (in-house, 44 mm, the published length in men) runs up through the sphincter and ends closed where the rectum
-  would begin (the atlas has no rectum). It is in a file of its own (`perineum.glb`).
+  canal (in-house, 44 mm, the published length in men) runs up through the sphincter to the rectum (the atlas's mesh
+  it calls the sigmoid colon, which BodyParts3D calls the rectum; see "Gut and male pelvis: parts added"). It is in a file of its own (`perineum.glb`).
 - In the app the skin of these regions is drawn smoother and less oily than the trunk's (`loader.ts`, skin traits: relief
   0.35, oil 0.1): at the grazing angles between the thighs the full relief had read as white streaks. The lining of
   the vestibule and the labia minora is a little redder than the gut's mucosa (`VESTIBULE_COLOUR_DRAWN`).
@@ -1834,6 +1834,15 @@ with their auricles and the stubs of the veins, the four valves, and five papill
 - **`build.py`** lays the atlas's coronary arteries and cardiac veins on the scanned surface (each point keeps its
   height over the heart; they end 0.9 mm from it on average, as on the atlas heart), and builds what no open scan
   has, to published sizes: the chordae tendineae and the conducting system.
+- **Coronary dominance.** The atlas has no posterior interventricular (posterior descending) artery. It comes from
+  BodyParts3D (DBCLS, CC BY 4.0; the model the atlas itself was made from: its pieces FJ2692-FJ2700 and the two septal
+  branches FJ2735-FJ2736), moved onto the atlas's heart by the shift that lays BodyParts3D's right coronary trunk
+  (FJ2723) on the atlas's (4.1 mm apart on average after it), then laid on the scanned heart like the atlas's own
+  vessels. It runs from the crux, 0.3 mm from the end of the right coronary artery, beside the middle cardiac vein:
+  a right-dominant heart, as in about 70 to 80 % of people (said on its card). The SA nodal artery (48 mm, from 12 mm
+  along the right coronary artery up the right atrium to the SA node; from the RCA in about 60 %) and the AV nodal
+  artery (35 mm, from the crux to the AV node; from the RCA in 80 to 90 %) are modelled, about 1 mm across
+  (`NODAL_ARTERY_R_DRAWN`); their courses are approximate and their cards say so. Quiz items ask all three.
 - **`install.py`** writes `heart.glb` and the manifest, and names what `scripts/remove-organs.mjs` then takes out of
   the atlas's vessel file. The atlas meshes the fit needs are kept in `pipeline/data/atlas_heart.json`.
 
@@ -1917,14 +1926,66 @@ ciliary body, ciliary muscle, ciliary processes, zonular fibres and aqueous humo
   Nothing is reshaped. The scan's vertices are welded before it is thinned (thinning it as published tears it).
 - **Optic nerve.** The smaller globe leaves the atlas's optic nerve short of it, so the last 22 mm of the nerve
   are bent to meet the scanned optic disc (its end moves 6.8 mm).
-- **What does not fit.** The six muscles that move the eye still end where the atlas's larger globe was: up to
-  about 3 mm off the scanned sclera at the back, less at the front.
+- **The muscles.** The six muscles that move each eye are the atlas's (kept in `pipeline/data/atlas_eom.json`); they
+  ended where the atlas's larger globe was, 1 to 1.6 mm off the scanned sclera on average and up to 5 mm. Each point
+  within 3 mm of the old globe now keeps its height over the old sclera as height over the scanned one (fading out by
+  8 mm, so the bellies in the orbit are unchanged); each rectus is then turned about the globe's centre so that its
+  insertion lies at the published distance behind the limbus (medial 5.5, inferior 6.5, lateral 6.9, superior 7.7 mm:
+  Apt 1980, the spiral of Tillaux), and the front 6 mm of every muscle is let down onto the sclera. Its face on the
+  globe now lies 0.15 to 0.2 mm off it over those 6 mm. Because the insertions are on the globe, they turn with it in
+  the eye-movement motion (`vision.ts`), which turns everything in front of a plane behind the globe. The muscles moved
+  to `eye.glb`.
 - **`install.py`** writes `eye.glb` and the manifest. Three atlas meshes that only marked out regions of the old
   globe (the anterior chamber and the anterior and posterior segments) are dropped.
 - **The cut.** The shells are closed, so a section through the eye shows the three coats, the lens and the
   ciliary body; the clear media, the retina with the choroid, and the iris with the ciliary body each have their
   own cut surface.
 - **Quiz.** The eye topic went from eight structures to fifteen.
+
+## Gut and male pelvis: parts added
+
+The atlas (Z-Anatomy) was made from BodyParts3D (Database Center for Life Science, Japan; CC BY 4.0 since its 2025
+release), and its meshes are BodyParts3D's, smoothed and a little moved. Where the atlas ran two organs into one
+mesh, or named a mesh differently, BodyParts3D's own pieces say where one ends (`pipeline/gut/build.py`):
+
+- **Caecum**: cut from the atlas's ascending colon (which includes it, as BodyParts3D's does) at the upper lip of the
+  ileocaecal junction, 56 mm above its lowest point (published: about 6 cm long).
+- **Jejunum and ileum**: the atlas's "Jejunum" is the whole small intestine after the duodenum. Each point goes with
+  the nearer of BodyParts3D's 23 pieces of jejunum or 31 of ileum (laid on it 4 mm apart on average), so the mesh
+  parts into jejunum and ileum (51 % of the surface; published: three fifths of the length). The boundary is
+  approximate; in life there is no sharp one.
+- **Terminal ileum**: BodyParts3D's piece "ileocecal junction" (FJ2599), which the atlas left out, moved onto the
+  atlas's colon as BodyParts3D's ascending colon is (3.9 mm apart on average after the shift). Its free end lies
+  7 mm from the atlas's ileum.
+- **Rectum (male)**: the atlas's "Sigmoid colon" is BodyParts3D's "Rectum" (FJ2571, FMA14544) and is named so. The
+  sigmoid loop, which BodyParts3D and the atlas keep at the end of the descending colon, is cut from it where the colon
+  has turned 10 mm in from its most lateral course over the pelvic brim.
+- **Bile ducts**: the atlas's "Bile duct" runs from the porta (96 mm); it is cut 30 mm down (`CHD_LENGTH_DRAWN`) into
+  the common hepatic duct and the (common) bile duct.
+- **Modelled** to published sizes (each card says so): the cystic duct (27 mm, 3 mm across; BodyParts3D's does not
+  meet this gallbladder), the ileocaecal valve (two lips round the opening), the pyloric sphincter (4 mm thick, 8 mm
+  long, round the narrow canal where the atlas's stomach meets its duodenum), the internal anal sphincters of both
+  bodies (2.5 mm thick, 3 cm long; Sultan et al. 1994), the hepatopancreatic ampulla (the two ducts run on 17 and
+  4 mm into the duodenal wall and meet 3 mm inside the papilla) and the sphincter of Oddi (10 mm long).
+
+The male pelvis (`pipeline/male/build.py`):
+
+- **Testes**: the atlas's held 7.4 mL each, 30 mm long (a boy's). Each is enlarged about its upper pole (it hangs from
+  the cord, so it grows downwards) to 18.6 mL, the mean adult volume of Condorelli et al. 2013 that the microscope
+  scene of the tubules also uses, and 45 mm long (Gray's: 4 to 5 cm; 15 to 25 mL): now 45 x 29 x 27 mm. The left hangs
+  10 mm lower (`LEFT_LOWER_DRAWN`; its vein drains to the renal vein). The epididymis goes with its testis; the lower
+  ends of the ductus deferens and testicular vessels, and the scrotal skin round each testis (the atlas's, in the
+  skin's file, moved by `web/scripts/set-positions.mjs`), follow, fading out over 4 cm up the cord and 1.2 to 3 cm
+  from the testis. The testes are 14 mm apart and 19 to 22 mm from the penis; each is 0.7 mm inside the inner face of
+  the scrotal skin at the closest.
+- **Modelled** (each card says so): the scrotum's dartos layer (just inside the skin), the tunica vaginalis, the
+  pampiniform plexus (8 veins 1.6 mm across round the testicular artery, up to the superficial ring, where the atlas's
+  testicular vein now begins), the cremaster (loops on the cord), the bulbospongiosus (over the back 28 mm of the corpus
+  spongiosum), the ischiocavernosus (over each crus), the external urethral sphincter and the bulbourethral glands
+  (pea-sized). In the atlas the apex of the prostate sits 4 mm from the bulb, so its membranous urethra is shorter than
+  the 1 to 2 cm of life; the sphincter is drawn over 13 mm from up the apex of the prostate, and its card says so.
+- New organ views: "Male pelvis and perineum", "Scrotum and spermatic cord", "Bile ducts and ampulla", "Caecum and
+  ileocaecal valve". Quiz items for each of these structures are in the digestive and male reproductive topics.
 
 ## In-house organs
 

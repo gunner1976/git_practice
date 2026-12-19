@@ -16,7 +16,7 @@
  * body's oesophagus), three gastric waves a minute and 3 mL a wave, segmentation 12 and 8 times a minute, haustral
  * contractions every 30 minutes, the transit times of each stage. Drawn: the movement of the soft palate, the epiglottis,
  * the tongue and the hyoid; how far the stomach and gut walls narrow; the line through the small intestine (the atlas
- * models jejunum and ileum as one mass: see gutpath.ts); the levels of the hormones. Every number is a constant below
+ * has the coils of the jejunum and ileum packed too tightly for a centre line: see gutpath.ts); the levels of the hormones. Every number is a constant below
  * with its source; a drawing choice ends in _DRAWN. Sources opened for this file:
  *   OpenStax Anatomy and Physiology 2e, 23.2 to 23.7 (https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system);
  *   Pasinato et al. 2017, CoDAS 29(2), doi 10.1590/2317-1782/20172016074 (chewing: rate and vertical range, full text);
@@ -294,7 +294,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
   if (!g) return null;
   const female = ctx.sex === 'f';
   const cm = (m: number) => (m * 100).toFixed(0);
-  const lineNote = `Lines: the oesophagus, duodenum, colon${g.hasRectum ? ', rectum' : ''} and the bile and pancreatic ducts are centre lines of this body's meshes; the stomach's is drawn through the middles of its body and antrum; the mouth and pharynx are drawn through landmarks; the jejunum and ileum are one solid mass in the atlas, so a serpentine line of ${(g.small.length).toFixed(1)} m is drawn inside it (${SMALL_M} m in life); there is no caecum, so the line passes from the ileum into the bottom of the ascending colon${g.hasRectum ? '' : '; this atlas body has no rectum, so the line ends at the sigmoid colon'}.`;
+  const lineNote = `Lines: the oesophagus, duodenum, colon${g.hasRectum ? ', rectum' : ''} and the bile and pancreatic ducts are centre lines of this body's meshes; the stomach's is drawn through the middles of its body and antrum; the mouth and pharynx are drawn through landmarks; the coils of the jejunum and ileum are packed too tightly for a centre line, so a serpentine line of ${(g.small.length).toFixed(1)} m is drawn inside them (${SMALL_M} m in life), from which the colon's line starts at the bottom of the caecum${g.hasRectum ? '' : '; this body has no rectum, so the line ends at the sigmoid colon'}.`;
   const states: BodyState[] = [];
 
   // ================================================================ 01 chewing and swallowing
@@ -390,6 +390,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     tracks.push(segmentation('Duodenum', D.origin, D.axis, D.length, dpc, 8, () => 1, [1, 0.45, 0.5]));
     const jTop: Vec3 = [g.small.pts[0][0], Math.max(...g.small.pts.map((p) => p[1])), g.small.pts[0][2]], jLow = Math.min(...g.small.pts.map((p) => p[1]));
     tracks.push(segmentation('Jejunum', jTop, [0, -1, 0], Math.max(0.02, jTop[1] - jLow), ipc, 10, () => 1, [1, 0.45, 0.5]));
+    tracks.push(segmentation('Ileum', jTop, [0, -1, 0], Math.max(0.02, jTop[1] - jLow), ipc, 10, () => 1, [1, 0.45, 0.5]));
     void J;
     // the gallbladder contracts (CCK) and glows; the pancreas glows (secretin, CCK)
     const gb = sample((u) => ss(0, 0.25, u) * (1 - ss(0.85, 1, u)), N);
@@ -424,7 +425,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     states.push({ key: 'small', name: 'Small intestine', motion: {
       kind: 'schematic', seconds: sec, shown: sec, loop: true, span: `${sec} s of the small intestine at work`,
       scale: `Segmentation at its measured rates (${SEG_DUODENUM} and ${SEG_ILEUM} a minute), in real time; the hormones and the flow of bile and juice are drawn in the order the text gives, not timed. Chyme spends ${SMALL_H} hours in the small intestine.`,
-      note: `Schematic. Segmentation is drawn as alternating bands of colour on the duodenum and on the atlas's mass of jejunum and ileum (the atlas does not model the coils as a tube, so no wall can be narrowed), contracting at the measured rates; the dots of chyme slosh to and fro along drawn lines. The gallbladder's squeeze and the glow of gallbladder and pancreas stand for CCK and secretin at work; their size and timing are drawn. Bile and pancreatic juice ride the centre lines of this body's bile duct and pancreatic duct. ${lineNote}`,
+      note: `Schematic. Segmentation is drawn as alternating bands of colour on the duodenum and on the atlas's jejunum and ileum (their coils are not modelled with a wall that could be narrowed), contracting at the measured rates; the dots of chyme slosh to and fro along drawn lines. The gallbladder's squeeze and the glow of gallbladder and pancreas stand for CCK and secretin at work; their size and timing are drawn. Bile and pancreatic juice ride the centre lines of this body's bile duct and pancreatic duct. ${lineNote}`,
       phases, tracks } });
   }
 

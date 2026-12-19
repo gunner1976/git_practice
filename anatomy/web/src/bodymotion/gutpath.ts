@@ -13,11 +13,12 @@
  *    duodenum leaves it), all measured on its mesh, and smoothed;
  *  - the mouth and pharynx: drawn through landmarks of this body (between the molars over the tongue, the back of the
  *    tongue, the middle of the oropharynx and laryngopharynx, the top of the oesophagus), as the air's line is;
- *  - the jejunum and ileum: the atlas models them as one solid mass, not as a coiled tube, so no centre line can be found.
- *    A serpentine line is DRAWN inside that mass instead: rows across it from the duodenojejunal flexure (upper left) down
- *    to the ileocaecal junction (lower right, where the ascending colon begins), each row at the middle depth of the mass.
- *    Its length is reported; it is far shorter than the 3 m of a living small intestine;
- *  - there is no caecum mesh: the line passes from the end of the drawn ileum into the bottom of the ascending colon.
+ *  - the jejunum and ileum: the atlas's coils are packed too tightly for a centre line to be found along them, so a
+ *    serpentine line is DRAWN inside the two together instead: rows across them from the duodenojejunal flexure (upper
+ *    left) down to the ileocaecal junction (lower right), each row at the middle depth of the mass. Its length is
+ *    reported; it is far shorter than the 3 m of a living small intestine;
+ *  - the colon line starts at the bottom of the caecum (pipeline/gut cuts it from the atlas's ascending colon; without
+ *    it, the bottom of the ascending colon).
  */
 import type { Vec3 } from '../motionspec.ts';
 import type { BodyCtx } from './index.ts';
@@ -205,10 +206,10 @@ export function measureGut(ctx: BodyCtx, gape: number): Gut | null {
   const dl = tubeLine(D, pylorus, flexure);
   const duod = [pylorus, ...(dl ? dl.pts : []), flexure];
   // ---- the colon: ascending (from its bottom), transverse, descending, sigmoid, and the rectum where there is one
-  const colonSteps = ['Ascending colon', 'Transverse colon', 'Descending colon', 'Sigmoid colon'].filter(has);
+  const colonSteps = ['Caecum', 'Ascending colon', 'Transverse colon', 'Descending colon', 'Sigmoid colon'].filter(has);
   const hasRectum = has('Rectum'); if (hasRectum) colonSteps.push('Rectum');
-  const A = has('Ascending colon') ? pts('Ascending colon') : J;
-  const ileocaecal = extreme(A.length >= 9 ? A : D, (p) => p[1], 0.06);            // the bottom of the ascending colon (no caecum is modelled)
+  const A = has('Caecum') ? pts('Caecum') : has('Ascending colon') ? pts('Ascending colon') : J;
+  const ileocaecal = extreme(A.length >= 9 ? A : D, (p) => p[1], 0.06);            // the bottom of the caecum (or of the ascending colon)
   let colon: Vec3[] = [ileocaecal], parts: { name: string; at: number }[] = [];
   if (colonSteps.length) {
     const few = pointsOf(ctx, 1200), r = route(few, [{ at: ileocaecal }, ...colonSteps.map((tube) => ({ tube }))]);         // (fewer points: the colon is wide, and its line is found in cubes)
@@ -222,7 +223,8 @@ export function measureGut(ctx: BodyCtx, gape: number): Gut | null {
   if (colon.length < 2) colon = [ileocaecal, add(ileocaecal, [0, 0.1, 0])];
   else for (let pass = 0; pass < 6; pass++) colon = colon.map((p, i) => (i === 0 || i === colon.length - 1 ? p : mul(add(add(colon[i - 1], mul(p, 2)), colon[i + 1]), 0.25)));
   // ---- the small intestine: a drawn serpentine inside the atlas's mass, from the flexure to the ileocaecal junction
-  const small = J.length >= 30 ? serpentine(thin(J, 6000), flexure, ileocaecal) : resample([flexure, ileocaecal], STEP_DRAWN);
+  const JI = has('Ileum') ? Float32Array.from([...J, ...pts('Ileum')]) : J;        // (the atlas's one mesh, parted into jejunum and ileum by pipeline/gut)
+  const small = JI.length >= 30 ? serpentine(thin(JI, 6000), flexure, ileocaecal) : resample([flexure, ileocaecal], STEP_DRAWN);
   // ---- the mouth and pharynx, drawn through landmarks: between the molars over the tongue, the back of the tongue, the pharynx, the top of the oesophagus
   const T = pts('Tongue');
   const tongueTop = T.length >= 9 ? extreme(T, (p) => -p[1], 0.06) : add(oTop, [0, 0.06, 0.05]);
