@@ -6,6 +6,7 @@ export const SCENE_SCALE: Record<string, { u: number; unit: number; says: string
   airway: { u: 9e-4, unit: 0.000001, says: "900 times life size" },
   alveolus: { u: 3e-4, unit: 0.000001, says: "300 times life size" },
   aminoacids: { u: 0.065, unit: 1e-9, says: "65 million times life size" },
+  analcanal: { u: 0.02, unit: 0.001, says: "20 times life size" },
   apoptosis: { u: 6e-3, unit: 0.000001, says: "6000 times life size" },
   atp: { u: 0.006, unit: 1e-9, says: "6 million times life size" },
   axoneme: { u: 0.003, unit: 1e-9, says: "3 million times life size" },

@@ -204,7 +204,7 @@ page does both.
   tissue, cells, organelles and molecules: the microscopic scenes, chained coarse to fine by two tables in
   `web/src/zoom.ts`. `ENTRY` says which scene each structure of the body goes to first, by what it is made of (heart
   muscle → a real block of heart muscle cells; a renal pyramid → a real block of kidney cortex; a skeletal muscle → its
-  fascicles, then one muscle fibre). `DEEPER` says, for each of the 124 scenes, which finer scenes show a part of it: a double tap on the
+  fascicles, then one muscle fibre). `DEEPER` says, for each of the 125 scenes, which finer scenes show a part of it: a double tap on the
   mitochondrion of a heart muscle cell goes to the electron transport chain, on a myofibril to the sarcomere, on the
   nucleus to DNA. Go deeper lists them all, with the views "at about this scale" beside (the drawing beside the real
   data, the next step of development). Every rung has a true scale bar, worked out from the view: on the body and its
@@ -237,8 +237,8 @@ page does both.
   Schwann cells; in the brain it is made by oligodendrocytes, as the route says); the **lacrimal gland** and the
   **salivary and bulbourethral glands** go to the generic cell; the **tympanic membrane** to skin (its outer layer);
   the **cornea and lens** to their own scene (round 8), the sclera to dense connective tissue, the iris and ciliary body to smooth muscle, the choroid to vessels; the **vagina** and cervix to their own lining scene, and
-  the **labia minora** to skin (thin, keratinised and hairless), with the vaginal lining beside for the vestibule inside Hart's line.
-- **Under the microscope.** A hundred and twenty-four scenes, from tissue at the scale of cells down to single molecules
+  the **labia minora** to skin (thin, keratinised and hairless), with the vaginal lining beside for the vestibule inside Hart's line; the **infrapatellar fat pad** to fat (the fat-burning scene, with the fat cells of the skin's hypodermis beside), as adipose tissue has no scene of its own; the **soft palate and uvula** to skeletal muscle, with their two linings beside; the **anal canal** to its own scene (round 9).
+- **Under the microscope.** A hundred and twenty-five scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of three kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
   shapes to published sizes. Forty-five are made from **real data**: atomic structures from the Protein Data Bank,
@@ -390,9 +390,40 @@ to the epithelium scene (the cervix went to the endometrium, the vagina to the g
 crystals beside it. The AV node now goes to the pacemaker cell with its conduction speed (about 0.05 m/s, held about 100 ms),
 and the bundle of His, its branches and the Purkinje fibres to the cardiac cell with theirs (about 2 and 4 m/s; Klabunde, CV
 Physiology; OpenStax 19.2). Two corrections: on the murmur tour and in the Murmurs state the opening snap of mitral stenosis
-now falls where the left ventricle drops below the raised left atrium on the stenosis beat's own curves (80 ms after A2,
-worked out, not drawn), and the rumble starts there; and the audiogram quiz stops its last ear inside the motion, not in
+now falls where the left ventricle drops below the raised left atrium on the stenosis beat's own curves (worked out, not
+drawn; since round 9 about 50 ms after A2, see the heartbeat section), and the rumble starts there; and the audiogram quiz stops its last ear inside the motion, not in
 its rest (a quiz topic's motion may say where its last phase ends, `end`).
+
+Round 9 added one drawn scene, three quizzes, a fluid table and some routes:
+
+| Scene (file) | What it shows | Motion | From sources | Drawn |
+|---|---|---|---|---|
+| Anal canal: the pectinate line (`analcanal.ts`) | a slice along one side of the canal's wall: columnar lining with crypts above the pectinate line, the anal columns and valves, non-keratinised stratified squamous lining below it, then keratinised skin with hair; the internal (smooth) and external (skeletal) sphincters; the internal and external venous plexuses (internal and external haemorrhoids) and the superior and inferior rectal veins; the two lymph drainages; visceral and somatic nerves | none | the canal 3.8–5 cm, anal columns and sinuses, the two sphincters, squamous mucosa meeting the skin, the colon's simple columnar lining (OpenStax 23.5); the comparison across the line: lining, arteries, veins to the portal system above, lymph to internal iliac and superficial inguinal nodes, hypogastric plexus and pudendal nerve, painless internal and painful external haemorrhoids, endoderm and ectoderm (Wikipedia, Pectinate line, last resort) | every size but the canal's 40 mm; the line drawn halfway down; the systemic route of the inferior rectal vein, visceral against somatic sensation and the keratinised verge are usual textbook statements, not checked against a further source |
+
+- **Quizzes:** "Adrenal disorders: which one is this?" on the adrenal scene (Cushing's syndrome, Addison's disease, secondary adrenal
+  insufficiency and primary aldosteronism, told apart by ACTH, renin, potassium and pigmentation, with three questions on the scene's
+  steps); "Vagina and cervix: lining, flora and HPV" on the vaginal scene (the squamous lining, glycogen, lactobacilli and the pH,
+  bacterial vaginosis by Amsel's criteria and its treatment, from the CDC's 2021 guidelines; the transformation zone; the koilocyte,
+  with E6 (with E6AP) destroying p53 and E7 freeing E2F from Rb, from Yeo-Teh, Ito and Jha 2018, Int J Mol Sci, PMC6032416; the
+  endocervix); "Anal canal: above and below the pectinate line" on the new scene.
+- **Joint fluid:** the crystals scene gains a last step, "Reading the fluid: five groups", and its readout a row for each: normal,
+  non-inflammatory, inflammatory, septic and haemorrhagic, with appearance, white cells per µL and neutrophils from Merck's table
+  "Classification of Synovial Effusions", and viscosity from Wikipedia's synovial fluid table (last resort). The two draw the
+  bands differently, which the step says.
+- **Trachea and iris:** the airway scene's cartilage and smooth muscle now name the trachea's 16 to 20 C-shaped hyaline rings and the
+  trachealis, its only smooth muscle, across their open backs (OpenStax 22.1; Wikipedia, Trachealis muscle), with a last step on
+  them; the trachea has its own route saying so, with smooth muscle and cartilage beside. The smooth muscle scene names the iris
+  sphincter (parasympathetic, CN III, acetylcholine on M3) and dilator (myoepithelial; sympathetic, noradrenaline on alpha-1)
+  (Wikipedia, Iris sphincter muscle and Iris dilator muscle).
+- **Routes:** the anal canal goes to the new scene, then the colon crypts, with the vaginal scene (the squamous lining) and skin
+  beside; the infrapatellar fat pad to fat, with fat cells and the joint beside; the soft palate and uvula to skeletal muscle,
+  with their oral (squamous) and nasal (respiratory) linings beside; the tarsal plates' route names the meibomian glands, with
+  the sebaceous gland of skin beside. The intermediate tendon of the digastric is now classed `tendon` (it joins two bellies;
+  `pipeline/config.json` `tissue_overrides`, and the manifest edited to match), so it goes to tendon with the Golgi tendon organ
+  beside. Each is pinned in `check-zoom.mjs`'s expected routes.
+- **Heartbeat:** isovolumetric relaxation is now one exponential on every beat and the mitral valve opens where it meets the
+  atrium (see the heartbeat section): the opening snap of mitral stenosis falls about 50 ms after A2, earlier than the normal
+  opening (about 80 ms), as a raised left atrium should make it.
 
 ### Immunity in the gut, and hypersensitivity
 
@@ -712,8 +743,13 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   to the AV node, 100 ms in the AV node, 25 ms to the Purkinje fibres and 75 ms through the ventricular muscle (OpenStax
   A&P 2e, 19.2 to 19.4); EDV 120 mL, ESV 50 mL, LVEDP 8 to 12 mmHg (Klabunde, cvphysiology.com); 120/80 (OpenStax
   20.2); left atrial pressure inside the wedge pressure's 4 to 12 mmHg (StatPearls); PR, QRS and QT inside their normal
-  limits (Utah ECG tutorial). The two isovolumetric phases are given drawn durations (50 and 80 ms): the sources opened
-  describe them without numbers. Every value is a constant with its source in the file; drawing choices end in `_DRAWN`.
+  limits (Utah ECG tutorial). Isovolumetric contraction is given a drawn 50 ms (the sources opened describe it without a
+  number). Isovolumetric relaxation is worked out on every beat: the left ventricle's pressure falls from its value at S2 as
+  one exponential, P(S2)·e^(−t/τ), with τ drawn at 37 ms (normal is under about 48 ms, zero-asymptote fit; Fukuta et al.
+  2012, PMC3332169), and the mitral valve opens where that curve meets the left atrium's (Guyton and Hall, ch. 9). At rest
+  that takes about 80 ms, the textbook figure; a higher atrial pressure is met sooner (mitral stenosis about 50 ms, the
+  v wave of mitral regurgitation about 40 ms, heart failure about 45 ms, raised preload about 63 ms), a higher aortic
+  pressure later (raised afterload about 88 ms). In exercise τ is drawn shorter in proportion to diastole. Every value is a constant with its source in the file; drawing choices end in `_DRAWN`.
 - **How the heart moves.** One `field` for the ventricles: each has a frame from its apex to the middle of its inflow
   valve, and its cavity is measured slice by slice across that axis from the meshes themselves (the cubes inside the
   wall, septum and valves are found by counting crossings; each slice's enclosed free space gives an area and a middle).
@@ -786,7 +822,8 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   holosystolic murmur of mitral regurgitation, the early diastolic decrescendo of aortic regurgitation, and the opening
   snap and mid-diastolic rumble with presystolic accentuation of mitral stenosis (loud S1), each placed where it falls
   in the resting beat (the snap, and the start of the rumble, where the left ventricle falls below the raised left
-  atrium on the mitral-stenosis beat's own curves, worked out: 80 ms after A2) (StatPearls chapters on mitral regurgitation, aortic regurgitation and mitral stenosis; Merck); and
+  atrium on the mitral-stenosis beat's own curves, worked out: about 50 ms after A2, against about 80 ms for the normal
+  valve's opening, because the relaxing ventricle meets the raised atrium sooner) (StatPearls chapters on mitral regurgitation, aortic regurgitation and mitral stenosis; Merck); and
   a pressure graph with a large left atrial v wave of mitral regurgitation and the wide pulse pressure of aortic
   regurgitation (both drawn). The sounds are drawn, not recorded: bursts and bands of noise, their cycles at about the pitch of
   real heart sounds (some 30 to 250 Hz), played ten times slower with the beat, their loudness drawn. In both states the heart beats as at rest. A trace's

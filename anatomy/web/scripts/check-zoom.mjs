@@ -65,7 +65,7 @@ const EXPECT = [
   ['Lacrimal gland', 'cell', { not: 'retina' }], ['Nasolacrimal duct', 'airway'], ['Lacrimal sac', 'airway'], ['Ciliary muscle', 'smooth'],
   ['Genioglossus muscle', 'fascicle', { not: 'tastebud' }], ['Hyoglossus muscle', 'fascicle', { not: 'tastebud' }], ['Tongue', 'tastebud'],
   // airway, heart and pleura (cardiopulm M7-1, M7-3, M7-4)
-  ['Trachea', 'airway'], ['Right main bronchus', 'airway'], ['Left main bronchus', 'airway'], ['Superior lobe of left lung', 'lungblock'],
+  ['Trachea', 'airway', { beside: 'smooth' }], ['Right main bronchus', 'airway'], ['Left main bronchus', 'airway'], ['Superior lobe of left lung', 'lungblock'],
   ['Epiglottis', 'elastic'], ['Corniculate cartilage', 'elastic'], ['Thyroid cartilage', 'cartilage', { beside: 'airway' }],
   ['Cricoid cartilage', 'cartilage'], ['Arytenoid cartilage', 'cartilage'],
   ['Pleura', 'alveolus', { not: 'spindle' }], ['Pericardium', 'cartilage'], ['Mitral valve', 'vessels', { not: 'spindle' }],
@@ -73,7 +73,7 @@ const EXPECT = [
   ['Sinoatrial (SA) node', 'sanode'], ['Sinoatrial nodal artery', 'vessels'], ['Left ventricle', 'myocytes'],
   // pelvis, urinary, skin
   ['External urethral sphincter', 'fascicle', { beside: 'bladder' }], ['Urinary bladder', 'bladder'], ['Corpus cavernosum of penis', 'cavernosum'],
-  ['Glans of clitoris', 'cavernosum'], ['Scrotum', 'smooth'], ['Internal anal sphincter', 'smooth'], ['Perineal body', 'cartilage', { not: 'spindle' }],
+  ['Glans of clitoris', 'cavernosum'], ['Scrotum', 'smooth'], ['Internal anal sphincter', 'smooth', { beside: 'analcanal' }], ['Perineal body', 'cartilage', { not: 'spindle' }],
   ['Round ligament of uterus', 'smooth', { not: 'follicle' }], ['Ovary', 'follicle'], ['Palm', 'thickskin'], ['Sole', 'thickskin'],
   ['Distal transverse arch of foot', 'thickskin'], ['Free taenia', 'smooth'], ['Greater omentum', 'fat'], ['Stomach', 'gastric'],
   // joints, muscle, bone (MX7-A to F)
@@ -84,6 +84,10 @@ const EXPECT = [
   ['Scaphoid bone', 'bone', { not: 'growthplate' }], ['Coccyx', 'bone', { not: 'growthplate' }], ['Xiphoid process', 'bone', { not: 'fracture' }],
   ['Seventh rib', 'bone', { not: 'fracture' }], ['Hip bone', 'bone', { not: 'fracture' }], ['Femur', 'bone', { beside: 'fracture' }],
   ['Parietal bone', 'bone', { beside: 'intramembranous' }], ['Triradiate cartilage', 'cartilage', { beside: 'growthplate' }],
+  // round 9: the anal canal and its pectinate line, the knee's fat pad, the digastric's tendon, the palate, the eyelid's plate
+  ['Anal canal', 'analcanal', { beside: 'vagina' }],
+  ['Infrapatellar fat pad', 'fat', { beside: 'joint', not: 'cartilage' }], ['Intermediate tendon of digastric muscle', 'cartilage', { beside: 'spindle' }],
+  ['Soft palate', 'fascicle', { beside: 'vagina' }], ['Uvula of palate', 'fascicle', { beside: 'airway' }], ['Superior tarsus', 'cartilage', { beside: 'skin' }],
 ];
 const byName = new Map();
 for (const o of Object.values(manifest.organs)) { const l = byName.get(o.name); if (l) l.push(o); else byName.set(o.name, [o]); }

@@ -26,6 +26,26 @@ const G = {
   WBC_PER_UL: [2000, 100000] as [number, number], PMN_PCT: 80, URATE_HIGH_MG_DL: 6.8, URATE_TARGET_MG_DL: 6, COLCHICINE_MG: [1.2, 0.6] as [number, number],
 };
 
+/**
+ * Joint fluid read by group, as the readout's table and the last step. measured: the Merck Manual Professional table
+ * "Classification of Synovial Effusions" (https://www.merckmanuals.com/professional/multimedia/table/classification-of-synovial-effusions):
+ * appearance "Clear", "Straw-colored, clear", "Yellow, cloudy", "Turbid or purulent", "Bloody"; white cells /µL "<200",
+ * "200–1,000", "1,000–50,000", "5,000–>100,000", "Affected by amount of blood"; neutrophils "<25", "<25", ">50", "Usually
+ * >85" %; culture "Often positive" only when infected; infected counts are lower with less virulent organisms (gonococcal,
+ * Lyme, tuberculous, fungal) or partial treatment; noninfectious effusions "rarely" reach 100,000. Viscosity (high in normal
+ * and osteoarthritic fluid, low in inflammatory and septic, variable when bloody): Wikipedia, Template:Synovial fluid
+ * analysis (last resort; it cites Flynn et al., Oxford American Handbook of Clinical Medicine 2013, and Seidman and Limaiem,
+ * Synovial Fluid Analysis, StatPearls), which draws the lines elsewhere (osteoarthritis under 5,000, inflammatory
+ * 2,000–50,000, septic over 50,000 with over 75 % neutrophils): the cut-offs differ between sources and overlap in life
+ */
+const FLUID_GROUPS = [
+  { name: 'Normal', look: 'clear', viscosity: 'high', wbc: '< 200 white cells/µL', pmn: '< 25 %' },
+  { name: 'Non-inflammatory (osteoarthritis, trauma)', look: 'straw-coloured, clear', viscosity: 'high', wbc: '200–1,000 white cells/µL', pmn: '< 25 %' },
+  { name: 'Inflammatory (rheumatoid, gout, CPP)', look: 'yellow, cloudy', viscosity: 'low', wbc: '1,000–50,000 white cells/µL', pmn: '> 50 %' },
+  { name: 'Septic (infected)', look: 'turbid, purulent', viscosity: 'low', wbc: '5,000 to > 100,000 white cells/µL', pmn: 'usually > 85 %' },
+  { name: 'Haemorrhagic (trauma, haemophilia, anticoagulants)', look: 'bloody', viscosity: 'variable', wbc: 'white cells set by the blood in it', pmn: 'not graded' },
+];
+
 /** the two drops (um): gout on the left, pseudogout on the right */
 const GOUT: Vec3 = [-40, 0, 0], PSEUDO: Vec3 = [40, 0, 0], AXIS: Vec3 = [0, 44, 2];
 const C = { field: [0.5, 0.5, 0.47] as Vec3, magenta: [0.72, 0.24, 0.55] as Vec3, plain: [0.85, 0.85, 0.82] as Vec3, yellow: [1, 0.86, 0.15] as Vec3, blue: [0.25, 0.5, 1] as Vec3, paleYellow: [0.95, 0.82, 0.35] as Vec3, paleBlue: [0.42, 0.5, 0.95] as Vec3 };
@@ -97,7 +117,7 @@ function crystals() {
 /** The polarising microscope: bright field, then the red compensator on, turned and turned back; then the disease. Schematic */
 const SHOW = {
   /** where each step begins, and how long the whole plays (s). Drawn */
-  AT_DRAWN: { red: 0.16, turn: 0.34, cpp: 0.5, urate: 0.66, flare: 0.83 }, SHOWN_DRAWN: 30,
+  AT_DRAWN: { red: 0.14, turn: 0.3, cpp: 0.44, urate: 0.58, flare: 0.72, groups: 0.86 }, SHOWN_DRAWN: 34,
 };
 function microscope(): Motion {
   const A = SHOW.AT_DRAWN, t1 = A.turn + 0.04, t2 = A.cpp - 0.04, on = A.red + 0.02;
@@ -109,7 +129,7 @@ function microscope(): Motion {
   return {
     kind: 'schematic', seconds: 60, shown: SHOW.SHOWN_DRAWN, loop: true, uneven: true, span: 'Looking at joint fluid under a polarising microscope',
     units: { per: G.U, origin: [0, 1.2, 0] },
-    note: 'A diagram of what the microscopist sees and does, not a recording: the colours are the textbook rule laid on drawn crystals; the compensator is drawn turning (in practice the stage is turned), and the last two steps add no change to the picture.',
+    note: 'A diagram of what the microscopist sees and does, not a recording: the colours are the textbook rule laid on drawn crystals; the compensator is drawn turning (in practice the stage is turned), and the last three steps add no change to the picture.',
     scale: 'Not a time course: each step is shown for a few seconds. Turning the compensator takes a moment; a gout flare builds over hours, and urate builds up over years.',
     phases: [
       { at: 0, name: 'Joint fluid in a flare', look: ['Neutrophils', 'Joint fluid on the slide'],
@@ -124,6 +144,8 @@ function microscope(): Motion {
         text: `Uric acid is the end of purine breakdown: xanthine oxidase turns hypoxanthine into xanthine and xanthine into uric acid, and humans have no uricase to break it down further. In the body's fluids it is mostly monosodium urate, barely soluble: above about ${G.URATE_HIGH_MG_DL} mg/dL, present in almost everyone with gout, it can crystallise, more readily in cool joints at the ends of the limbs. Too little excretion by the kidney is by far the commonest cause; making too much is the cause in only about one case in ten. Flares are set off by alcohol, purine-rich food, thiazide diuretics, surgery, injury or illness.` },
       { at: A.flare, name: 'The flare, tophi and the drugs', look: ['Neutrophils'],
         text: `The first flare is usually in one joint, often the base of the big toe (the first metatarsophalangeal joint; podagra): red, hot, swollen and exquisitely tender within hours. Years of high urate leave tophi, chalky lumps of urate in and round joints and in the skin. A flare is treated with a high-dose NSAID, colchicine (${G.COLCHICINE_MG[0]} mg, then ${G.COLCHICINE_MG[1]} mg an hour later, best within a day) or a corticosteroid. Long term, xanthine oxidase inhibitors, allopurinol or febuxostat, cut urate production, aiming at a urate under ${G.URATE_TARGET_MG_DL} mg/dL.` },
+      { at: A.groups, name: 'Reading the fluid: five groups', look: ['Joint fluid on the slide', 'Neutrophils'],
+        text: `Fluid from any swollen joint is sorted by its look, how stringy it is, and its white cells (the table below, from Merck): normal fluid is clear and viscous with under 200 cells per µL; non-inflammatory fluid (osteoarthritis, trauma) is straw-coloured and still viscous with 200 to 1,000, mostly not neutrophils; inflammatory fluid (rheumatoid arthritis, gout, pseudogout) is yellow and cloudy, its hyaluronan broken down so it is thin, with 1,000 to 50,000 cells, over half neutrophils; septic fluid is turbid or purulent with 5,000 to over 100,000, usually over 85 % neutrophils, and its culture is often positive; haemorrhagic fluid is bloody (trauma, haemophilia, anticoagulants). The bands overlap and sources draw them differently, so crystals do not rule out infection: the fluid is always cultured too.` },
     ],
     tracks: [
       { kind: 'keys', part: 'Joint fluid on the slide', keys: [{ at: 0, color: C.field, tint: 1 }, { at: A.red, color: C.field, tint: 1 }, { at: on, color: C.field, tint: 0 }, { at: 0.985, color: C.field, tint: 0 }, { at: 1, color: C.field, tint: 1 }] },
@@ -137,10 +159,11 @@ function microscope(): Motion {
       { kind: 'readout', items: [
         { label: 'Urate (gout)', unit: '', text: 'needles, 2–15 µm, strong, negative: yellow along the axis', wide: true },
         { label: 'CPP (pseudogout)', unit: '', text: 'rhomboids or rods, 2–15 µm, weak or none, positive: blue along the axis', wide: true },
-        { label: 'Fluid in a flare', unit: 'white cells/µL', text: `${G.WBC_PER_UL[0].toLocaleString()}–${G.WBC_PER_UL[1].toLocaleString()}, > ${G.PMN_PCT} % neutrophils` },
+        { label: 'Gout flare fluid', unit: 'white cells/µL', text: `${G.WBC_PER_UL[0].toLocaleString()}–${G.WBC_PER_UL[1].toLocaleString()}, > ${G.PMN_PCT} % neutrophils`, wide: true },
+        ...FLUID_GROUPS.map((f) => ({ label: f.name, unit: '', text: `${f.look} · viscosity ${f.viscosity} · ${f.wbc} · neutrophils ${f.pmn}`, wide: true })),
         { label: 'Urate in gout', unit: 'mg/dL', text: `> ${G.URATE_HIGH_MG_DL}` },
         { label: 'Target on treatment', unit: 'mg/dL', text: `< ${G.URATE_TARGET_MG_DL}` },
-      ], note: 'Steady values from the MSD table and the Merck chapters on gout and CPP disease, not worked out.' },
+      ], note: 'Steady values from the MSD table, the Merck chapters on gout and CPP disease and Merck\'s table "Classification of Synovial Effusions" (viscosity from Wikipedia\'s synovial fluid table), not worked out; sources draw the bands differently.' },
     ],
   };
 }

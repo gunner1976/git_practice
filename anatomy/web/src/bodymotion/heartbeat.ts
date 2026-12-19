@@ -50,8 +50,22 @@ const QT_REST_DRAWN = 0.355, P_DURATION_DRAWN = 0.09;
 const SEPTUM_FIRST: [number, number] = [0.3, 0.55];
 /** Bazett's correction, QTc = QT / √RR, used to shorten the QT at a faster rate (the Utah tutorial uses QTc; the formula is the standard one) */
 const qtAt = (rr: number) => QT_REST_DRAWN * Math.sqrt(rr / (60 / HR_REST));
-/** From the start of the QRS to the closing of the mitral valve (S1), and the two isovolumetric phases. Not measured here: Klabunde (https://cvphysiology.com/heart-disease/hd002b, hd002e) describes both phases without durations; 30, 50 and 80 ms are drawn to the usual textbook figures */
+/** From the start of the QRS to the closing of the mitral valve (S1), and isovolumetric contraction. Not measured here: Klabunde (https://cvphysiology.com/heart-disease/hd002b, hd002e) describes the phase without a duration; 30 and 50 ms are drawn to the usual textbook figures. IVR_DRAWN (80 ms, the usual textbook figure) is now only where the search for the mitral valve's opening starts and the exercise beat's scale: isovolumetric relaxation itself ends where the relaxing ventricle meets the atrium (TAU_DRAWN below) */
 const S1_AFTER_QRS_DRAWN = 0.03, IVC_DRAWN = 0.05, IVR_DRAWN = 0.08;
+/**
+ * Isovolumetric relaxation: the left ventricle's pressure falls from its value at S2 as one exponential, P = P(S2) e^(−t/τ),
+ * the same intrinsic curve on every beat, and the mitral valve opens where it meets the left atrium's pressure (the AV
+ * valves open when ventricular pressure falls below atrial: Guyton and Hall, ch. 9). So a raised atrium is met sooner: the
+ * A2 to opening-snap interval shortens as left atrial (v wave) pressure rises (Ebringer, Pitt and Anderson 1970, Br Heart J
+ * 32:350, PMC487332, as the reviewing panel opened it). measured: τ is the time constant of "a monoexponential fitting
+ * with zero asymptote to the LV pressure decay", and "Tau of 48 ms" is an "established threshold" between normal and
+ * abnormal relaxation; patients below it averaged 40.2 ± 5.1 ms (Fukuta et al. 2012, Cardiol Res Pract, PMC3332169).
+ * Drawn: 37 ms, inside that normal range, which brings this model's resting ventricle from its pressure at S2 to its
+ * atrium's v wave in about the textbook 80 ms. In exercise τ is drawn shorter by the share the isovolumetric phases were
+ * shortened before (sympathetic drive speeds relaxation: noradrenaline shortened τ in the isolated dog heart, Weiss et al.
+ * 1976, J Clin Invest 58:751, abstract)
+ */
+const TAU_DRAWN = 0.037;
 /** How long rapid filling lasts before diastasis, and the share of passive filling it brings. Drawn: Klabunde (https://cvphysiology.com/heart-disease/hd002f, hd002g) describes the two phases without durations */
 const RAPID_FILL_TAU_DRAWN = 0.06;
 /** T wave: Klabunde puts repolarisation "Approximately 200 msec after the QRS" (https://cvphysiology.com/heart-disease/hd002d); the T is drawn peaking 70 ms before the end of the QT */
@@ -560,6 +574,8 @@ interface Params {
   rvs: number; rvedp: number; pas: number; pad: number; ra: typeof RA_DRAWN;
   /** P wave onset to QRS onset; the AV node's share of it; QRS; QT; ventricular systole (S1 to S2); IVC; IVR */
   pr: number; avDelay: number; qrs: number; qt: number; sys: number; ivc: number; ivr: number;
+  /** the time constant of isovolumetric relaxation (s): the left ventricle's pressure after S2 is P(S2) e^(−t/τ) until it meets the atrium */
+  tau: number;
   /** LV pressure above aortic in ejection: a few mmHg normally; the stenosis' gradient */
   gradient: number; stenosis: boolean;
   /** a stenosed mitral valve: while it is open the ventricle is held this far below the atrium (mmHg; a normal valve holds AV_GRADIENT_DRAWN), and the atrium does not fall to the ventricle's end-diastolic pressure before S1 */
@@ -583,8 +599,25 @@ const bump = (a: number, b: number, t: number) => (t <= a || t >= b ? 0 : Math.s
 function landmarks(pts: [number, number][], t: number) { let k = 0; while (k < pts.length - 2 && t > pts[k + 1][0]) k++; const [x0, y0] = pts[k], [x1, y1] = pts[k + 1]; return y0 + (y1 - y0) * smooth(x0, x1, t); }
 
 function beat(p: Params): Beat {
-  const T = 60 / p.hr, qrsOn = p.pr, s1 = qrsOn + S1_AFTER_QRS_DRAWN, ao = s1 + p.ivc, s2 = s1 + p.sys, mo = s2 + p.ivr;
+  const T = 60 / p.hr, qrsOn = p.pr, s1 = qrsOn + S1_AFTER_QRS_DRAWN, ao = s1 + p.ivc, s2 = s1 + p.sys;
   const atrOn = ATRIA_AFTER_P, atrOff = ATRIA_AFTER_P + ATRIAL_SYSTOLE, sv = p.edv - p.esv;
+  // ---- the aortic pressure at S2 and the ventricle's push over the aorta in ejection (a few mmHg early, slightly below
+  // late; with a stenosis, a gradient whose mean over ejection is the stated one)
+  const atS2 = p.dbp + (p.sbp - p.dbp) * 0.62;
+  const push = (u: number) => (p.stenosis ? p.gradient * (Math.PI / 2) * Math.sin(Math.PI * u) : EJECT_GRADIENT_DRAWN * Math.cos(Math.PI * u));
+  // ---- isovolumetric relaxation: one exponential from the pressure at S2 (TAU_DRAWN), the same on every beat
+  const pS2 = atS2 + push(1), relax = (t: number) => pS2 * Math.exp(-(t - s2) / p.tau);
+  // ---- left atrial pressure: a wave (atrial systole), c wave (the valve bulging back), x descent (the base pulled down),
+  // v wave, y descent. The v wave peaks as the mitral valve opens, and the valve opens where the relaxing ventricle meets
+  // the atrium: so the opening is found from the atrium's curve with its v wave at the opening found, a few times over
+  // (it settles to well under a millisecond), starting from the textbook 80 ms
+  const L = p.la;
+  // the y descent's trough: 70 ms after the AV valves open (drawn), kept inside the beat so a fast beat's curve ends where the next begins
+  const laCurve = (m: number) => { const yA = m + Math.min(0.07, 0.4 * (T - m)); return (t: number) => { t = wrap(t, T); return landmarks([[0, L.base], [atrOn + ATRIAL_SYSTOLE * 0.55, L.a], [s1 - 0.005, p.edp + (p.mitral ?? 0)], [s1 + 0.03, L.c], [ao + 0.09, L.x], [m, L.v], [yA, L.y], [T, L.base]], t); }; };
+  const meets = (m: number) => { const la0 = laCurve(m); let t = s2; while (t < s2 + 0.3 && relax(t) > la0(t)) t += 0.0001; return t; };
+  let mo = s2 + p.ivr;
+  for (let k = 0; k < 8; k++) { const m = meets(mo); if (Math.abs(m - mo) < 0.0001) { mo = m; break; } mo = m; }
+  const yAt = mo + Math.min(0.07, 0.4 * (T - mo)), LA = laCurve(mo);
   // ---- volume: ejection (rapid, then reduced), then filling: passive from the mitral valve's opening, the atrial kick on top
   const fillSpan = wrap(s1 - mo, T);
   const passive = (t: number) => { const u = wrap(t - mo, T); if (u >= fillSpan) return 1; return (1 - Math.exp(-u / RAPID_FILL_TAU_DRAWN)) / (1 - Math.exp(-fillSpan / RAPID_FILL_TAU_DRAWN)); };
@@ -600,7 +633,7 @@ function beat(p: Params): Beat {
     return p.esv + sv * Math.min(1, fill);
   };
   // ---- aortic pressure: up with ejection to its peak, the incisura at S2, then running off towards diastolic
-  const peakAt = ao + (s2 - ao) * (p.stenosis ? 0.55 : 0.35), atS2 = p.dbp + (p.sbp - p.dbp) * 0.62;
+  const peakAt = ao + (s2 - ao) * (p.stenosis ? 0.55 : 0.35);
   // (after the notch and the dicrotic wave the pressure falls away exponentially, reaching the diastolic value exactly when the valve opens again)
   const Ao = (t: number) => {
     t = wrap(t, T);
@@ -610,11 +643,6 @@ function beat(p: Params): Beat {
     if (u < u0) return atS2 - NOTCH_DRAWN + DICROTIC_DRAWN * smooth(0.012, u0, u);
     return p0 * (p.dbp / p0) ** ((u - u0) / (span - u0));
   };
-  // ---- left atrial pressure: a wave (atrial systole), c wave (the valve bulging back), x descent (the base pulled down), v wave, y descent
-  const L = p.la;
-  // the y descent's trough: 70 ms after the AV valves open (drawn), kept inside the beat so a fast beat's curve ends where the next begins
-  const yAt = mo + Math.min(0.07, 0.4 * (T - mo));
-  const LA = (t: number) => { t = wrap(t, T); return landmarks([[0, L.base], [atrOn + ATRIAL_SYSTOLE * 0.55, L.a], [s1 - 0.005, p.edp + (p.mitral ?? 0)], [s1 + 0.03, L.c], [ao + 0.09, L.x], [mo, L.v], [yAt, L.y], [T, L.base]], t); };
   // ---- the right side. The pulmonary artery: the aortic curve scaled to its own diastolic and systolic pressures (the
   // same shape, drawn); the right atrium: the same five landmarks as the left, at its own heights; the right ventricle:
   // as the left, a little above the pulmonary artery in ejection and on its own stiffness in filling. The right side's
@@ -638,13 +666,11 @@ function beat(p: Params): Beat {
   /** the stiffness of the filling ventricle: pressure rises with the fourth power of the share of filling, from its lowest to the end-diastolic pressure (drawn); the lowest is raised with the end-diastolic pressure */
   const lvMin = LV_MIN_DRAWN + Math.max(0, p.edp - EDP_REST) * 0.5;
   const diastolic = (v: number) => lvMin + (p.edp - lvMin) * Math.max(0, (v - p.esv) / sv) ** 4;
-  /** the ventricle's push over the aorta in ejection: a few mmHg early, slightly below late; with a stenosis, a gradient whose mean over ejection is the stated one */
-  const push = (u: number) => (p.stenosis ? p.gradient * (Math.PI / 2) * Math.sin(Math.PI * u) : EJECT_GRADIENT_DRAWN * Math.cos(Math.PI * u));
   const LVp = (t: number) => {
     t = wrap(t, T);
     if (t >= s1 && t < ao) return landmarks([[s1, p.edp], [ao, p.dbp + push(0)]], t);
     if (t >= ao && t < s2) { const u = (t - ao) / (s2 - ao); return Ao(t) + push(u); }
-    if (t >= s2 && t < mo) return landmarks([[s2, atS2 + push(1)], [mo, LA(mo)]], t);
+    if (t >= s2 && t < mo) return Math.max(LA(t), relax(t));
     // filling: the pressure the volume holds at, reaching the end-diastolic pressure at the mitral valve's closing; just after the valve opens the ventricle is still relaxing
     const u = wrap(t - mo, T);
     const fillL = (x: number) => Math.max(diastolic(V(x)), LA(x) - Math.max(AV_GRADIENT_DRAWN, p.mitral ?? 0));
@@ -674,12 +700,12 @@ function beat(p: Params): Beat {
 }
 function paramsRest(): Params {
   const T = 60 / HR_REST;
-  return { key: 'rest', hr: HR_REST, edv: EDV_REST, esv: ESV_REST, kick: KICK_REST, sbp: SBP_REST, dbp: DBP_REST, edp: EDP_REST, la: LA_DRAWN, rvs: RV_SYS, rvedp: RV_EDP, pas: PA_SYS, pad: PA_DIA, ra: RA_DRAWN, pr: SA_TO_AV + AV_DELAY + HIS_TO_PURKINJE, avDelay: AV_DELAY, qrs: VENTRICLES_REACHED, qt: qtAt(T), sys: V_SYSTOLE, ivc: IVC_DRAWN, ivr: IVR_DRAWN, gradient: EJECT_GRADIENT_DRAWN, stenosis: false };
+  return { key: 'rest', hr: HR_REST, edv: EDV_REST, esv: ESV_REST, kick: KICK_REST, sbp: SBP_REST, dbp: DBP_REST, edp: EDP_REST, la: LA_DRAWN, rvs: RV_SYS, rvedp: RV_EDP, pas: PA_SYS, pad: PA_DIA, ra: RA_DRAWN, pr: SA_TO_AV + AV_DELAY + HIS_TO_PURKINJE, avDelay: AV_DELAY, qrs: VENTRICLES_REACHED, qt: qtAt(T), sys: V_SYSTOLE, ivc: IVC_DRAWN, ivr: IVR_DRAWN, tau: TAU_DRAWN, gradient: EJECT_GRADIENT_DRAWN, stenosis: false };
 }
 function paramsExercise(): Params {
   const T = 60 / HR_EX, rest = paramsRest(), sys = EX_SYSTOLE_SHARE * T;
   // the isovolumetric phases shortened as systole and diastole are (drawn)
-  return { ...rest, key: 'exercise', hr: HR_EX, edv: EDV_EX_DRAWN, esv: EDV_EX_DRAWN - SV_EX, kick: KICK_FAST, sbp: SBP_EX_DRAWN, dbp: DBP_EX_DRAWN, pr: PR_EX_DRAWN, avDelay: PR_EX_DRAWN - SA_TO_AV - HIS_TO_PURKINJE, qt: qtAt(T), sys, ivc: IVC_DRAWN * (sys / V_SYSTOLE), ivr: IVR_DRAWN * ((T - sys) / (60 / HR_REST - V_SYSTOLE)) };
+  return { ...rest, key: 'exercise', hr: HR_EX, edv: EDV_EX_DRAWN, esv: EDV_EX_DRAWN - SV_EX, kick: KICK_FAST, sbp: SBP_EX_DRAWN, dbp: DBP_EX_DRAWN, pr: PR_EX_DRAWN, avDelay: PR_EX_DRAWN - SA_TO_AV - HIS_TO_PURKINJE, qt: qtAt(T), sys, ivc: IVC_DRAWN * (sys / V_SYSTOLE), ivr: IVR_DRAWN * ((T - sys) / (60 / HR_REST - V_SYSTOLE)), tau: TAU_DRAWN * ((T - sys) / (60 / HR_REST - V_SYSTOLE)) };
 }
 
 // ---------------------------------------------------------------- the colours of the impulse and of the valves
@@ -848,12 +874,12 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: u(SA_TO_AV + p.avDelay), name: 'His–Purkinje: QRS', text: `The bundle of His carries the impulse through the fibrous skeleton into the septum, the bundle branches run down it to the apex, and the Purkinje fibres spread it under the endocardium (about ${Math.round(HIS_TO_PURKINJE * 1000)} ms). The ventricular muscle is reached in about ${Math.round(p.qrs * 1000)} ms: the QRS complex. The septum is excited first, from its left side to its right (the small q wave), then the apex and the free walls from the inner layer outwards, and the base last. The PR interval (${Math.round(p.pr * 1000)} ms) is mostly the AV node's delay.${add('qrs')}` },
       { at: u(b.s1), name: 'Isovolumetric contraction', text: `Ventricular pressure rises above atrial pressure and the AV valves close: the first heart sound, S1 ("lub"). The aortic valve is still shut because ventricular pressure is below aortic, so all four valves are closed and the volume cannot change while pressure climbs fast. The papillary muscles pull the chordae tight so the cusps do not turn back into the atria; they bulge back only a little (the c wave).${add('ivc')}` },
       { at: u(b.ao), name: 'Ejection', text: `Left ventricular pressure passes aortic diastolic pressure (${p.dbp} mmHg), and right ventricular pressure passes pulmonary arterial diastolic pressure (about ${PA_DIA} mmHg; systolic about ${PA_SYS}: see "Right heart and JVP"): the semilunar valves open. Blood is ejected fast at first, then more slowly as the T wave (repolarisation) begins; aortic pressure peaks at the systolic ${p.sbp} mmHg. The base of the heart comes down towards the apex and the walls thicken. Meanwhile the atria fill (x descent, then rising to the v wave).${add('eject')}` },
-      { at: u(b.s2), name: 'Isovolumetric relaxation', text: `The ventricles relax, their pressure falls below aortic and the aortic and pulmonary valves snap shut: the second heart sound, S2 ("dub"), and the notch in the aortic trace (incisura). All valves are closed again; ${p.esv} mL stays in the left ventricle (end-systolic volume).${add('ivr')}` },
+      { at: u(b.s2), name: 'Isovolumetric relaxation', text: `The ventricles relax, their pressure falls below aortic and the aortic and pulmonary valves snap shut: the second heart sound, S2 ("dub"), and the notch in the aortic trace (incisura). All valves are closed again; ${p.esv} mL stays in the left ventricle (end-systolic volume). Its pressure falls away as an exponential (time constant τ ${Math.round(p.tau * 1000)} ms here; above about 48 ms relaxation is called impaired) until it drops below the atrium's: here after ${Math.round((b.mo - b.s2) * 1000)} ms. The higher the atrial pressure, the sooner it is met.${add('ivr')}` },
       { at: u(b.mo), name: 'Rapid filling', text: `Ventricular pressure falls below atrial pressure, the AV valves open and blood that collected in the atria during systole rushes in (y descent). Most filling is passive.${add('rapid')}` },
       { at: u(b.mo + Math.min(0.12, (b.T - b.mo) * 0.55)), name: 'Slow filling (diastasis)', text: `As the ventricle fills it becomes stiffer and inflow slows. Aortic pressure runs down towards its diastolic value as blood leaves the arteries for the tissues; the coronary arteries fill mostly now, in diastole.${add('slow')}` },
     ];
   };
-  const restScale = 'Between the published landmarks the curves are drawn; the main heights (volumes, 120/80, end-diastolic pressure) are the sources\' values; the atrial waves, the notch and the lowest ventricular pressure are drawn, the shapes between them are not. The isovolumetric phases are given drawn durations (50 and 80 ms).';
+  const restScale = 'Between the published landmarks the curves are drawn; the main heights (volumes, 120/80, end-diastolic pressure) are the sources\' values; the atrial waves, the notch and the lowest ventricular pressure are drawn, the shapes between them are not. Isovolumetric contraction is given a drawn 50 ms; isovolumetric relaxation is worked out: the ventricle\'s pressure falls as one exponential (a drawn time constant of 37 ms, inside the normal range) until it meets the atrium\'s, which takes about 80 ms at rest.';
 
   // ---- 01 at rest
   const pr = paramsRest();

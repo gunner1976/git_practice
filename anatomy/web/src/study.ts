@@ -417,6 +417,53 @@ export const TOPICS: QuizTopic[] = [
     motion: { key: 'hypersensitivity', loop: false, phases: [], ask: 3, what: 'step', unordered: true },
   },
   {
+    // "which disorder is this?": the adrenal cortex too active or failing, told by its discriminators (ACTH, renin, potassium,
+    // pigmentation), asked on the Adrenal scene (micro/adrenal.ts, whose numbers and sources these quote: Merck, Addison
+    // Disease, Primary Aldosteronism, Cushing Syndrome; StatPearls) and on its steps
+    key: 'adrenaldisorders', label: 'Adrenal disorders: which one is this?', view: [0.15, 0.3, 1], itemWhat: 'disorder',
+    scene: ['µ:adrenal'],
+    items: [
+      { label: "Cushing's syndrome", refs: ['µ:adrenal:Zona fasciculata'], fact: 'A round face, fat over the trunk and the back of the neck, purple stretch marks, high blood glucose and blood pressure: too much of the middle zone\'s hormone, most often from steroid drugs. A night-time dose of dexamethasone fails to lower the morning level; then ACTH high points to the pituitary (about 70 % of the rest) or a tumour elsewhere, ACTH low to the gland itself.' },
+      { label: "Addison's disease (primary insufficiency)", refs: ['µ:adrenal:Zona glomerulosa', 'µ:adrenal:Zona fasciculata', 'µ:adrenal:Zona reticularis'], fact: 'Tired, thin, low blood pressure, low sodium and HIGH potassium, and the skin darkening in creases, gums and scars: all three zones of the cortex destroyed, about 90 % autoimmune in Europe and North America. ACTH is very high, and the POMC it is cut from also gives the melanocyte-stimulating hormones; cosyntropin fails to raise cortisol.' },
+      { label: 'Secondary adrenal insufficiency', refs: ['µ:adrenal:Sinusoids'], fact: 'Weak, with low blood pressure and low glucose after stopping long-term prednisone, or with a pituitary tumour: ACTH is LOW, so there is no darkening of the skin, and the outer zone, run by renin and angiotensin II rather than ACTH, still makes its salt hormone, so potassium stays near normal.' },
+      { label: "Primary aldosteronism (Conn's)", refs: ['µ:adrenal:Zona glomerulosa'], fact: 'High blood pressure in a young adult with LOW potassium (cramps, weakness), a metabolic alkalosis and a normal or slightly high sodium; renin is suppressed and the aldosterone to renin ratio is high (above about 20). An adenoma on one side, or hyperplasia of both; spironolactone or eplerenone block it.' },
+    ],
+    motion: { key: 'adrenal', loop: false, phases: [], ask: 3, what: 'step', unordered: true },
+  },
+  {
+    // the anal canal and its pectinate line, asked on its scene (micro/analcanal.ts, whose facts these quote: OpenStax A&P 2e
+    // 23.5; Wikipedia, Pectinate line, last resort)
+    key: 'analcanal', label: 'Anal canal: above and below the pectinate line', view: [0.2, 0.05, 1],
+    scene: ['µ:analcanal'],
+    items: [
+      { label: 'Pectinate line', refs: ['µ:analcanal:Anal columns and valves (pectinate line)'], fact: 'The wavy ring halfway down the canal where gut (endoderm) met skin (ectoderm): the lining, veins, lymph and nerve supply all change across it.' },
+      { label: 'Internal haemorrhoids', refs: ['µ:analcanal:Internal venous plexus (internal haemorrhoids)'], fact: 'Swollen venous cushions under the columnar lining of the upper canal: they bleed bright red but are painless, because that lining has only visceral nerves.' },
+      { label: 'External haemorrhoids', refs: ['µ:analcanal:External venous plexus (external haemorrhoids)'], fact: 'Swollen veins under the squamous lining and skin of the lower canal: clotted, a tense, bluish and very painful lump, because the area has somatic nerves from the pudendal nerve.' },
+      { label: 'Superior rectal vein (portal)', refs: ['µ:analcanal:Superior rectal vein (to the portal system)'], fact: 'Drains the upper canal through the inferior mesenteric vein to the liver; where it meets the systemic veins below is a portosystemic anastomosis that dilates in portal hypertension.' },
+      { label: 'Inferior rectal vein (systemic)', refs: ['µ:analcanal:Inferior rectal vein (to the systemic veins)'], fact: 'Drains the lower canal through the internal pudendal and internal iliac veins to the vena cava, bypassing the liver.' },
+      { label: 'Lymph: internal iliac above, superficial inguinal below', refs: ['µ:analcanal:Lymph vessels (internal iliac above, superficial inguinal below)'], fact: 'Why a cancer of the lower canal may first show as a lump in the groin, while one of the upper canal spreads deep into the pelvis.' },
+      { label: 'Stratified squamous lining (below the line)', refs: ['µ:analcanal:Non-keratinised squamous lining (below the line)'], fact: 'Many layers of flat cells with no horny layer, from the ectoderm; a tear in it (a fissure) is sharply painful, and its cancer, often from HPV, is of the same flat-cell kind as the cervix\'s.' },
+      { label: 'Columnar lining (above the line)', refs: ['µ:analcanal:Columnar lining (above the pectinate line)'], fact: 'One row of tall cells with mucus-filled crypts, as in the colon, from the hindgut\'s endoderm; its cancer is an adenocarcinoma.' },
+    ],
+  },
+  {
+    // the vaginal and cervical lining, its flora and HPV, asked on its scene (micro/vagina.ts, whose facts these quote:
+    // OpenStax A&P 2e 27.2; Spear et al. 2014 for glycogen cut by host amylase; CDC STI Treatment Guidelines 2021, Bacterial
+    // Vaginosis (Amsel criteria, three of four; metronidazole); Yeo-Teh, Ito and Jha 2018, Int J Mol Sci 19:1706, PMC6032416
+    // (E6 with E6AP degrades p53; E7 binds Rb and frees E2F; HPV 16 and 18 the commonest in invasive cervical cancer))
+    key: 'vaginacervix', label: 'Vagina and cervix: lining, flora and HPV', view: [0.15, 0.3, 1], sex: 'f',
+    scene: ['µ:vagina'],
+    items: [
+      { label: 'Non-keratinised stratified squamous epithelium', refs: ['µ:vagina:Intermediate and superficial cells'], fact: 'Many layers of flat cells that keep their nuclei to the surface and have no horny layer: a wet lining that resists friction, like the mouth and oesophagus. It has no glands; it is moistened by fluid seeping from the vessels beneath and by cervical mucus.' },
+      { label: 'Glycogen (under oestrogen)', refs: ['µ:vagina:Glycogen'], fact: 'Stored in the upper cells when oestrogen is high, so they stain dark brown with iodine (the Schiller test: an unstained patch is suspect). Shed into the fluid, it is cut into sugars by the host\'s amylase and fermented by the resident bacteria; low before puberty and after the menopause.' },
+      { label: 'Lactobacilli (acid pH)', refs: ['µ:vagina:Lactobacilli'], fact: 'Gram-positive rods that ferment sugars to lactic acid, holding the pH at about 3.8 to 4.5 and keeping other microbes out. Antibiotics or a rising pH lose them.' },
+      { label: 'Bacterial vaginosis (clue cells)', refs: ['µ:vagina:Shed superficial cells'], fact: 'The protective rods replaced by anaerobes such as Gardnerella: a thin grey discharge, a pH above 4.5, a fishy odour with KOH (whiff test) and shed squamous cells studded with bacteria; three of these four (Amsel) make the diagnosis. Treated with metronidazole (500 mg twice a day for 7 days); partners are not routinely treated.' },
+      { label: 'Transformation zone', refs: ['µ:vagina:Squamous metaplasia (transformation zone)'], fact: 'The band on the cervix between the original and the new squamocolumnar junction, where glandular lining turned out by puberty or pregnancy meets the acid of the vagina and is replaced by flat cells (squamous metaplasia). Its young, dividing cells are where HPV gets in and where most cervical cancers start: the place a smear must sample.' },
+      { label: 'Koilocyte (HPV)', refs: ['µ:vagina:Koilocyte (HPV-infected cell)'], fact: 'A cell with a clear halo round a dark, wrinkled nucleus: the mark of infection by the virus that causes most cervical cancer (types 16 and 18 in about 70 %). Its E6 protein, with the cell\'s E6AP, has p53 destroyed; its E7 binds Rb and frees E2F, so the cell keeps dividing without the brake or the apoptosis that would stop it. Vaccination prevents it.' },
+      { label: 'Endocervical columnar epithelium', refs: ['µ:vagina:Columnar epithelium of the endocervix'], fact: 'One row of tall mucus-secreting cells lining the canal of the cervix in clefts: thin, stretchy mucus under oestrogen at ovulation lets sperm through, thick mucus under progesterone (and the progestin pill) keeps them out.' },
+    ],
+  },
+  {
     // Peyer's patch and secretory IgA, asked on its scene (micro/peyer.ts, whose facts these quote: OpenStax A&P 2e 21.5;
     // Wikipedia, Peyer's patch, Gut-associated lymphoid tissue, Immunoglobulin A, Polymeric immunoglobulin receptor) and its steps
     key: 'peyer', label: 'Mucosal immunity: Peyer\'s patch and IgA', view: [0.15, 0.45, 1],

@@ -267,6 +267,12 @@
    "replace": "all"
   },
   {
+   "why": "MX8-B: the intermediate tendon of the digastric joins its two bellies (muscle to muscle), a tendon, not a ligament (bone to bone); its source materials say Tendon and Ligament",
+   "name": "^intermediate tendon of digastric",
+   "class": "tendon",
+   "replace": "all"
+  },
+  {
    "why": "the falx and tentorium are folds of dura mater (dense fibrous tissue, as the spinal dura is classed), not cartilage",
    "name": "^(falx cerebri|falx cerebelli|tentorium cerebelli|diaphragma sellae)$",
    "class": "fascia",
