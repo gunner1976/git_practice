@@ -1753,7 +1753,7 @@ What the female body is not:
   the pelvic floor are the atlas's, carried.
 - Above the pelvis the skeleton is still the male one reshaped.
 - The head keeps the form it has on the male, at the female's size.
-- Movement is on the male body only (the joint rig is built on the atlas's own joint centres).
+- Posing and the Move tab's rig are on the male body only (the joint rig is built on the atlas's own joint centres); a muscle's action is also played on the female body, with the same angles.
 
 **What the skin is made of: photographed, drawn and computed.**
 - **Photographed:** the skin's colour everywhere is MakeHuman's photograph (`young_lightskinned_male/female_diffuse`,
