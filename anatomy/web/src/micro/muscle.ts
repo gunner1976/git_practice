@@ -126,16 +126,16 @@ function muscle() {
  * the paths, the colours, how fast the impulse is shown spreading, and how far the fibre shortens.
  */
 const TW = {
-  /** how long a twitch lasts, ms. measured: "A twitch can last for a few milliseconds or 100 milliseconds, depending on the muscle type" (OpenStax Anatomy and Physiology 2e, 10.4 Nervous System Control of Muscle Tension; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension). Here the long kind is drawn */
+  /** contraction time (from the start of tension to its peak), ms. measured: about 100 ms in human lateral gastrocnemius, about 157 ms in soleus (Vandervoort & McComas 1983, abstract read); the same 100 ms the sarcomere scene uses. The curve's shape is Fuglevand's twitch, f(t) = (t/T)·e^(1−t/T) with T this contraction time (Fuglevand et al. 1993; PMC7971898), so tension is still falling when the window ends: a slow twitch outlasts 100 ms. OpenStax's "a few milliseconds or 100 milliseconds, depending on the muscle type" (10.4) is the range across muscles */
   TWITCH: 100,
   /** how long an action potential lasts, ms. measured: depolarization and repolarization "within approximately 2 milliseconds", said of a neuron (OpenStax Anatomy and Physiology 2e, 12.4 The Action Potential; https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential) */
   SPIKE: 2,
   /** tension at the peak of summation (what the source calls incomplete tetanus) against one twitch. measured: "about three to four times greater than the tension of a single twitch" (OpenStax 10.4, as above) */
   TETANUS: [3, 4] as [number, number],
-  /** when the tension begins to rise and when it is greatest, ms after the impulse reaches the end plate. Drawn, not measured: the source names the latent period, the contraction phase and the relaxation phase without timing them */
-  LATENT_DRAWN: 8, PEAK_DRAWN: 38,
+  /** the latent period, ms after the impulse reaches the end plate before tension begins. Drawn, not measured */
+  LATENT_DRAWN: 8,
   /** when the nerve impulse reaches the end plate, ms into the window; the window, ms; the seconds it plays in */
-  START: 10, WINDOW: 120, SHOWN: 24,
+  START: 10, WINDOW: 420, SHOWN: 24,
   /** how long the impulse is drawn taking to run from the end plate to the far end of the piece of fibre, ms. Drawn, not to scale */
   SPREAD_DRAWN: 6,
   /** how much the fibre is drawn shortening. Drawn, not measured */
@@ -143,8 +143,10 @@ const TW = {
 };
 function coupling(): Motion {
   const W = TW.WINDOW, ms = (v: number) => v / W, T0 = TW.START, R = M.FIBRE / 2, L = 20 * M.SL, X0 = -L / 2, ex = L * 0.3, s = TW.SHORTENING_DRAWN, fat = 1 / Math.sqrt(1 - s);
-  const TL = T0 + TW.LATENT_DRAWN, TP = T0 + TW.PEAK_DRAWN, TE = T0 + TW.TWITCH;
-  const tension = through([[0, 0], [ms(TL), 0], [ms(TP), 100], [ms(TE), 0], [1, 0]], 240);
+  const TL = T0 + TW.LATENT_DRAWN, TP = TL + TW.TWITCH, TE = TL + 4 * TW.TWITCH;
+  // Fuglevand's twitch: zero before the latent period, peak 100% at one contraction time, about 20% left at four
+  const twitchAt = (t: number) => (t <= TL ? 0 : ((t - TL) / TW.TWITCH) * Math.exp(1 - (t - TL) / TW.TWITCH));
+  const tension = sample((u) => 100 * twitchAt(u * W), 240);
   const pulse = (start: number, c: [number, number, number], a: number, len = 5) => Array.from({ length: 256 }, (_, k) => { const t = (k / 255) * W - start, u = t < 0 ? 0 : t < 1 ? t : t < len ? 1 - (t - 1) / (len - 1) : 0; return [c[0], c[1], c[2], a * u] as [number, number, number, number]; });
   // down the axon to the end plate, then along the fibre both ways from the end plate
   const a0: Vec3 = [ex - 30, R + 46, -20], a1: Vec3 = [ex, R + 2.5, -2], al = Math.hypot(a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2]);
@@ -159,7 +161,7 @@ function coupling(): Motion {
   return {
     kind: 'schematic', seconds: W / 1000, shown: TW.SHOWN, loop: false, span: 'The window of the trace, with one twitch',
     units: { per: M.U, origin: [0, 1.2, 0] },
-    note: `A diagram of the sequence: the order of the steps is the textbook one. A twitch of up to about ${TW.TWITCH} ms is from OpenStax Anatomy and Physiology; the shape of the tension curve, its latent period (drawn as ${TW.LATENT_DRAWN} ms) and the moment of its peak are drawn. The bands of colour mark the action potential passing; the dots are acetylcholine and calcium ions, drawn thousands of times too large, on paths that are drawn. How far the fibre shortens (${Math.round(s * 100)}%) is drawn: a fibre held at both ends would build tension without shortening.`,
+    note: `A diagram of the sequence: the order of the steps is the textbook one. The twitch is that of a human calf muscle: tension peaks ${TW.TWITCH} ms after it starts (lateral gastrocnemius; Vandervoort & McComas 1983) and falls off more slowly, on Fuglevand's curve; its latent period (${TW.LATENT_DRAWN} ms) is drawn. The bands of colour mark the action potential passing; the dots are acetylcholine and calcium ions, drawn thousands of times too large, on paths that are drawn. How far the fibre shortens (${Math.round(s * 100)}%) is drawn: a fibre held at both ends would build tension without shortening.`,
     scale: `The spread of the impulse along the fibre is drawn slowly enough to be seen (${TW.SPREAD_DRAWN} ms for this short piece) and is not to scale; the action potential of the muscle fibre itself lasts only a few milliseconds (about 2 to 5 ms), so it is over before the tension has risen far.`,
     phases: [
       { at: 0, name: 'The motor neuron fires', look: ['Motor axon', 'Motor end plate'],
