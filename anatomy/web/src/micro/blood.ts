@@ -190,9 +190,9 @@ function flow(): Motion {
         text: `The capillary (${D.CAPILLARY} µm) is narrower than a red cell (${D.RBC[0]} µm), so the cells go through one at a time, each folded by the flow into a cup or parachute shape with its rounded nose forward, at about ${D.CELL_SPEED / 1000} mm/s. A cell without a nucleus, with a flexible membrane skeleton, can do this; a stiff one (a sickled cell) can stick and block the vessel.` },
       { at: 0.4, name: 'Exchange with the tissue', frame: cap,
         text: 'Squeezed against the thin wall, the haemoglobin passes within a micrometre or two of the tissue; plasma trapped between the cells is stirred as they move. Oxygen diffuses out down its gradient and carbon dioxide in. Beyond the capillary bed the cells spring back into biconcave discs and the capillaries drain into venules like the one above.' },
-      { at: 0.65, name: 'Sickle cell disease', look: ['Sickled red cell (HbS)', 'HbS polymer fibres'],
+      { at: 0.65, name: 'Sickle cell disease', look: ['Sickled red cell (HbS)', 'HbS polymer fibres'], deeper: 'µ:protein',
         text: 'One changed amino acid (valine for glutamic acid at position 6 of β-globin) makes haemoglobin S. Where oxygen is low, as in a capillary like this one, deoxygenated HbS polymerises into fibres that bend the cell into a stiff crescent. Stiff cells jam the narrow vessels (vaso-occlusion) and are destroyed early (haemolytic anaemia). Fetal haemoglobin stops the polymer: hydroxyurea works by raising it.' },
-      { at: 0.82, name: 'Anaemia: too little haemoglobin', look: ['Iron-deficient red cell', 'Red blood cells'],
+      { at: 0.82, name: 'Anaemia: too little haemoglobin', look: ['Iron-deficient red cell', 'Red blood cells'], deeper: 'µ:protein',
         text: `Anaemia is haemoglobin below ${D.HB_MEN} g/dL in men or ${D.HB_WOMEN} in non-pregnant women (11 in pregnancy). Sort it by cell size (mean cell volume): small and pale cells (below ${D.MCV_MICRO} fL) in iron deficiency, the commonest cause, and in thalassaemia; large cells in B12 or folate lack. The blood holds less haemoglobin, so it carries less oxygen though the saturation of what haemoglobin there is stays normal; the heart beats faster to make up.` },
     ],
     tracks: [

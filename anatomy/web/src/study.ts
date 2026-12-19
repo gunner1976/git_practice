@@ -100,13 +100,13 @@ export const STUDY: StudySystem[] = [
     key: 'respiratory', label: 'Respiratory system', aamc: '3B',
     blurb: 'Airway, lungs and the muscles of breathing. Know the path of air, negative-pressure breathing, gas exchange by diffusion at the alveoli, and how breathing controls blood pH.',
     // (the rib cage see-through, and the lungs without the pleura that wraps them in white: so that the lungs themselves are seen filling)
-    layers: { integumentary: GHOST, skeletal: 0.34 }, only: { respiratory: ['Respiratory system.g'], muscular: ['Diaphragm'], skeletal: ['Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g'] }, topics: ['airway', 'airflow', 'breathing', 'breathpatterns', 'vqmatch', 'acidbase'],
+    layers: { integumentary: GHOST, skeletal: 0.34 }, only: { respiratory: ['Respiratory system.g'], muscular: ['Diaphragm'], skeletal: ['Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g'] }, topics: ['airway', 'airflow', 'breathing', 'breathpatterns', 'vqmatch', 'surfactant', 'acidbase'],
     gap: 'Press play to see it breathe: the motion is computed from published volumes, rib angles and diaphragm excursions, not recorded, and the belly wall is pushed out by a computed amount as the diaphragm descends. Dots of air come in by the nose (or the mouth) and go out again, timed by the same volume curve; their mapping onto the airway is schematic. The lungs are shown as lobes. How breathing sets blood pH (CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻) has a motion of its own: open "Acid–base and the control of breathing" under Explore for the bicarbonate buffer, the chemoreceptors and the medullary centres, and the four acid–base disorders with their blood gases computed live. The alveoli and the lining of the airways are microscopic: open them under the microscope, below.',
   },
   {
     key: 'circulatory', label: 'Circulatory system', aamc: '3B',
     blurb: 'Heart, arteries, veins. Know the path of blood through the four chambers and valves, the pulmonary and systemic circuits, and how pressure and resistance change along the vessels.',
-    layers: { cardiovascular: 1, integumentary: GHOST }, topics: ['heart', 'conduction', 'heartbeat', 'rightheart', 'circulation', 'vessels', 'pressure'],
+    layers: { cardiovascular: 1, integumentary: GHOST }, topics: ['heart', 'conduction', 'heartbeat', 'rightheart', 'pvloop', 'splitting', 'murmurs', 'redcells', 'circulation', 'vessels', 'pressure'],
     gap: 'Press play to see the heart beat: the motion is worked out from published volumes and timings, with the curves between them drawn, and the measured descent of the base of the heart; it is not recorded. The valves are shown green while open, not moved, and the impulse is drawn as a colour at its published times. Seven states: at rest, exercise, aortic stenosis, heart failure, one beat phase by phase, and blood round the whole body at rest and in exercise (dots along this body\'s own vessels at their computed speeds; the capillary beds are drawn as short hops). How the pressure itself is held is a motion of its own: open "Blood pressure control" under Explore for the baroreceptor reflex, MAP = CO × TPR live, and renin, angiotensin, aldosterone and ADH.',
   },
   {
@@ -348,6 +348,65 @@ export const TOPICS: QuizTopic[] = [
     motion: { key: 'body:heartbeat:right', loop: true, phases: [] },
   },
   {
+    // preload, afterload and contractility: asked on the five loops one after another (bodymotion/heartbeat.ts, the hidden
+    // "Five loops" state), whose numbers these facts quote: rest 120/50 mL and 120/80 mmHg, preload 150 mL filled (end-diastolic
+    // pressure 16.8 mmHg), afterload 150/100 (end-systolic 128 mmHg and 62 mL), ESPVR 2.2 mmHg/mL at rest and 5.0 in exercise
+    key: 'pvloop', label: 'Preload, afterload and contractility: the PV loop', view: FRONT,
+    scene: ['Heart.g', 'Arteries of heart.g', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Inferior vena cava (thoracic part)', 'Left pulmonary artery', 'Right pulmonary artery', 'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein'],
+    items: [
+      { label: 'Left ventricle', refs: ['Left ventricle'], fact: 'Stretched further before it contracts, it contracts harder (Frank–Starling): filled to 150 mL instead of 120, with the pressure it ejects against and its contractility held, it still empties to 50 mL, so it ejects 100 mL instead of 70 and its ejection fraction rises from 58 to 67 %.', view: [0.9, 0, 0.5] },
+      { label: 'Aortic valve', refs: ['Aortic valve'], fact: 'Opens only once the pressure below it passes the diastolic pressure above it. Raise that pressure to 150/100 mmHg, with filling and contractility held, and the corner of the loop where it shuts slides up the same end-systolic line, to about 128 mmHg and 62 mL left behind: a stroke volume of 58 mL and an ejection fraction of 48 %.', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Ascending aorta', refs: ['Ascending aorta'], fact: 'The pressure in it is the afterload the ventricle pushes against. Held high for years (hypertension), the wall stress, which grows with the chamber\'s radius and falls with its wall thickness (Laplace), is brought back down by concentric hypertrophy.', inside: true },
+      { label: 'Mitral valve', refs: ['Mitral valve'], fact: 'While it is open the relaxed ventricle fills along its end-diastolic pressure–volume line; the steeper that line, the stiffer (less compliant) the chamber. Filled 30 mL further, the pressure at the end of filling climbs that line from 10 to about 17 mmHg.', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Left atrium', refs: ['Left atrium'], fact: 'Its pressure, read through a catheter wedged in a branch of the pulmonary artery, follows the ventricle\'s filling pressure: it rises when the ventricle is filled further, and is high in heart failure with a reduced ejection fraction (30 % in the example: 200 mL filled, 140 left), backing fluid up into the lungs.', view: [0.3, 0.2, -1] },
+      { label: 'Sympathetic trunk', refs: ['Sympathetic trunk'], fact: 'Noradrenaline from its fibres on β₁ receptors of the ventricular muscle raises contractility: the end-systolic pressure–volume line steepens (from 2.2 to about 5 mmHg/mL), so at the same filling and pressure the ventricle empties further and the stroke volume rises; the loop widens to the left.', view: BACK, inside: true },
+    ],
+    motion: { key: 'body:heartbeat:pvtour', loop: true, phases: [], ask: 4, unordered: true, what: 'condition' },
+  },
+  {
+    // the splitting of S2: asked on the four patterns one after another (bodymotion/heartbeat.ts, the hidden "Four splits"
+    // state; the patterns are Merck's, Cardiac Auscultation)
+    key: 'splitting', label: 'Heart sounds: the splitting of S2', view: FRONT,
+    scene: ['Heart.g', 'Arteries of heart.g', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Inferior vena cava (thoracic part)', 'Left pulmonary artery', 'Right pulmonary artery', 'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein'],
+    items: [
+      { label: 'Aortic valve', refs: ['Aortic valve'], fact: 'Closes first at the second heart sound and is the louder part of it, because the pressure it shuts against is the higher. When the left ventricle is late (block of the left branch of the conduction system, severe narrowing of this valve) it closes after its partner, and the split goes the wrong way with breathing.', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Pulmonary valve', refs: ['Pulmonary valve'], fact: 'Closes second, as P2. Breathing in lowers the pressure in the chest, draws more blood into the right ventricle and delays its closing, so the second sound is heard as two on inspiration and as one on expiration.', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Right bundle branch', refs: ['Right bundle branch'], fact: 'Blocked, it delays the right ventricle on every beat: the second sound is split even breathing out, and wider breathing in. The split is wide but still varies with breathing.', view: [-0.5, 0.1, 1], inside: true },
+      { label: 'Left bundle branch', refs: ['Left bundle branch'], fact: 'Blocked, it makes the left ventricle late, so its outflow valve shuts after the pulmonary one: the second sound is split breathing out and single breathing in, a paradoxical split.', view: [0.5, 0.1, 1], inside: true },
+      { label: 'Right atrium', refs: ['Right atrium'], fact: 'Through a secundum defect in the wall it shares with its partner, blood crosses into it from the left, and the right ventricle carries a large volume whatever the breath: the second sound is widely split and the split does not change with breathing.', view: [-0.8, 0.1, 0.7] },
+      { label: 'Mitral valve', refs: ['Mitral valve'], fact: 'Closes at the start of ventricular systole and makes the louder part of the first heart sound; the second sound, not this one, is the sound whose split is listened for.', hide: ATRIA_OFF, view: VALVES, inside: true },
+    ],
+    motion: { key: 'body:heartbeat:splittour', loop: true, phases: [], ask: 4, unordered: true, what: 'pattern' },
+  },
+  {
+    // murmurs: asked on the five drawn beats one after another (bodymotion/heartbeat.ts, the hidden "Five beats to listen
+    // to" state); the bedside manoeuvres are Merck's (Cardiac Auscultation; Hypertrophic Cardiomyopathy)
+    key: 'murmurs', label: 'Heart murmurs and the bedside manoeuvres', view: FRONT,
+    scene: ['Heart.g', 'Arteries of heart.g', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Inferior vena cava (thoracic part)', 'Left pulmonary artery', 'Right pulmonary artery', 'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein'],
+    items: [
+      { label: 'Aortic valve', refs: ['Aortic valve'], fact: 'Narrowed, it makes a harsh midsystolic crescendo–decrescendo murmur that starts just after S1 and spreads to the neck, with a soft second sound; squatting makes it louder, straining (Valsalva) and handgrip softer. Leaking, it makes an early diastolic decrescendo murmur right after S2, with a wide pulse pressure.', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Mitral valve', refs: ['Mitral valve'], fact: 'Leaking, it makes a holosystolic murmur at the apex that spreads to the axilla; narrowed, an opening snap after S2 and a low mid-diastolic rumble, with a loud S1. Handgrip makes both louder.', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Tricuspid valve', refs: ['Tricuspid valve'], fact: 'Leaking, it makes a holosystolic murmur at the lower left sternal border that grows louder on breathing in, when more blood returns to the right heart, and giant v waves in the neck veins.', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Interventricular septum', refs: ['Interventricular septum'], fact: 'Thickened at its base (the commonest pattern of hypertrophic cardiomyopathy), it narrows the outflow of the left ventricle in systole: a late-peaking systolic murmur that, unlike that of a narrowed outflow valve, grows louder on straining (Valsalva) or squat-to-stand, which fill the heart less, and softer on squatting or handgrip.', hide: ['Right ventricle', 'Right atrium', 'Pulmonary trunk'], view: [-0.6, 0.1, 0.8], inside: true },
+      { label: 'Left atrium', refs: ['Left atrium'], fact: 'Behind a leaking valve its pressure rises to a tall v wave in systole (35 mmHg in the drawn example); behind a narrowed one it stays high through diastole and forces blood across with a low rumble, swelling just before S1 as it contracts (lost in atrial fibrillation).', view: [0.3, 0.2, -1] },
+      { label: 'Chordae tendineae (mitral)', refs: ['Chordae tendineae of mitral valve'], fact: 'Tether the leaflets so that they do not turn back into the atrium in systole. Where the leaflets are myxomatous and bulge back (prolapse), a mid-systolic click is heard, which moves towards S1 when the ventricle fills less (standing, Valsalva); torn, the leaflet flails and leaks.', hide: ATRIA_OFF, view: VALVES, inside: true },
+    ],
+    motion: { key: 'body:heartbeat:murmurtour', loop: true, phases: [], ask: 4, unordered: true, what: 'murmur' },
+  },
+  {
+    // sickle cell disease and anaemia, asked on the Blood scene (micro/blood.ts, whose numbers these facts quote: MCV 87 fL
+    // computed, microcytic below 80 and macrocytic above 100 fL, anaemia below 13 / 12 g/dL)
+    key: 'redcells', label: 'Red cells: sickle cell disease and anaemia', view: [0.3, 0.3, 1],
+    scene: ['µ:blood'],
+    items: [
+      { label: 'Sickled red cell (HbS)', refs: ['µ:blood:Sickled red cell (HbS)'], fact: 'Valine in place of glutamic acid at position 6 of β-globin (Glu6Val), from one changed base, makes this cell\'s haemoglobin. Stiff and bent, it sticks in small vessels (vaso-occlusion, the painful crises) and is destroyed early (a haemolytic anaemia).' },
+      { label: 'HbS polymer fibres', refs: ['µ:blood:HbS polymer fibres'], fact: 'Long rods that the altered haemoglobin builds only once it has given up its oxygen, so low oxygen favours them. Fetal haemoglobin does not join them: hydroxyurea helps by raising it.' },
+      { label: 'Iron-deficient red cell', refs: ['µ:blood:Iron-deficient red cell'], fact: 'Small (a mean cell volume below 80 fL: microcytic) and pale (hypochromic): the commonest cause of anaemia. Thalassaemia gives small cells too; lack of B12 or folate gives large ones, above 100 fL.' },
+      { label: 'Red blood cells', refs: ['µ:blood:Red blood cells'], fact: 'Normal-sized discs: their mean volume, 87 fL, is worked out from the haematocrit (0.47) over the count (5.4 million per µL), between the 80 and 100 fL that divide small from large. Less than 13 g/dL of their haemoglobin in a man, or 12 in a woman, is anaemia.' },
+      { label: 'Red cells in a capillary', refs: ['µ:blood:Red cells in a capillary'], fact: 'Here they pass in single file, folded, with no room to spare, and here oxygen is lowest: the place where a stiffened, oxygen-poor cell gets stuck and blockage begins.' },
+    ],
+  },
+  {
     // the phases of a quiet breath are asked on the model as it breathes (bodymotion/breathing.ts)
     key: 'breathing', label: 'Breathing: the chest wall and a quiet breath', view: FRONT,
     scene: ['Lungs.g', 'Trachea', 'Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g', 'Diaphragm'], ghost: ['integumentary'],
@@ -387,6 +446,19 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Diaphragm', refs: ['Diaphragm'], fact: 'Its descent delivers most of a quiet breath, and the base gets more of it mainly because the pleural pressure there is less negative, so its alveoli start smaller and expand more. Blood is greater at the base because of gravity.', view: [0, -0.5, 1] },
     ],
     motion: { key: 'body:breathing:vq', loop: true, phases: [] },
+  },
+  {
+    // surfactant, Laplace and compliance, asked on the Alveoli scene (micro/alveolus.ts, whose numbers these facts quote:
+    // water 70 mN/m, under 1 mN/m in a small alveolus, made from 24 weeks and mature at 35, L/S 2)
+    key: 'surfactant', label: 'Surfactant, compliance and NRDS', view: [0.25, 0.3, 1],
+    scene: ['µ:alveolus'],
+    items: [
+      { label: 'Type II cells', refs: ['µ:alveolus:Type II cells'], fact: 'Rounded, cuboidal ones in the wall of the air sac that make surfactant, about half of it DPPC: from about 24 weeks of gestation, mature at about 35. A lecithin/sphingomyelin ratio in amniotic fluid below 2 to 1 warns that a newborn will lack it; corticosteroids given to the mother before birth hasten it.' },
+      { label: 'Alveoli', refs: ['µ:alveolus:Alveoli'], fact: 'Each air sac is pulled smaller by its wet lining with a pressure P = 2T/r (Laplace): with plain water (T about 70 mN/m) small sacs would empty into large ones. Surfactant lowers T most as a sac shrinks (under 1 mN/m when small), so small and large stay open together.' },
+      { label: 'Elastic fibres', refs: ['µ:alveolus:Elastic fibres'], fact: 'With the surface tension of the wet lining, they pull the lung back after each breath. Lost in emphysema, the lung becomes too easy to stretch (high compliance, C = ΔV/ΔP) and empties poorly; in fibrosis it is stiff and compliance is low.' },
+      { label: 'Pulmonary capillaries', refs: ['µ:alveolus:Pulmonary capillaries'], fact: 'A red cell spends about 0.75 s in them and is loaded within the first 0.25 s. In a premature newborn without surfactant (neonatal respiratory distress syndrome) the sacs collapse at each breath out, and blood passing collapsed sacs leaves without taking up oxygen.' },
+      { label: 'Type I cells', refs: ['µ:alveolus:Type I cells'], fact: 'Very flat ones that cover about 95 % of the surface of the air sac, on average 0.36 µm thick: gas crosses through them. They make no surfactant: that is their neighbours\' work.' },
+    ],
   },
   {
     key: 'airway', label: 'Lungs and airway', view: FRONT,

@@ -15,7 +15,9 @@ export function resolve(ref) {
   return side ? hit.filter((o) => (side === 'm' ? o.side === null : o.side === side)) : hit;
 }
 let bad = 0, refs = 0;
-const check = (where, list) => { for (const ref of list ?? []) { refs++; if (!resolve(ref).length) { bad++; console.log(`  nothing named ${JSON.stringify(ref)} (${where})`); } } };
+// a part of a microscopic scene (`µ:scene` or `µ:scene:part`): checked once the scenes are built, below
+const microRefs = [];
+const check = (where, list) => { for (const ref of list ?? []) { refs++; if (ref.startsWith('µ:')) { microRefs.push([where, ref]); continue; } if (!resolve(ref).length) { bad++; console.log(`  nothing named ${JSON.stringify(ref)} (${where})`); } } };
 for (const s of study.STUDY) {
   for (const [sys, list] of Object.entries(s.only ?? {})) { check(`#${s.key}`, list); for (const ref of list) for (const o of resolve(ref)) if (o.system !== sys) { bad++; console.log(`  ${ref} is in ${o.system}, not ${sys} (#${s.key})`); } }
   for (const sys of [...Object.keys(s.layers), ...Object.keys(s.only ?? {})]) if (!manifest.systems[sys]) { bad++; console.log(`  no system ${sys} (#${s.key})`); }
@@ -99,6 +101,11 @@ for (const s of MICRO) {
   shown(`scene ${s.key}`, { ...s, build: undefined, parts: built.parts.map((p) => ({ name: p.name, description: p.description, clue: p.clue, facts: p.facts })), motion: s.motion });
   if (s.first && !names.includes(s.first)) { bad++; console.log(`  scene ${s.key}: opens on ${s.first}, which it does not have`); }
   if (ms > 400) console.log(`  note: scene ${s.key} takes ${ms.toFixed(0)} ms to build`);
+}
+for (const [where, ref] of microRefs) {
+  const [scene, ...rest] = ref.slice(2).split(':'), part = rest.join(':'), sc = MICRO.find((m) => m.key === scene);
+  if (!sc) { bad++; console.log(`  no microscopic scene ${scene} (${where})`); }
+  else if (part && !sc.names.includes(part)) { bad++; console.log(`  scene ${scene} has no part ${JSON.stringify(part)} (${where})`); }
 }
 console.log(`${MICRO.length} microscopic scenes, ${parts} parts, ${Math.round(tris).toLocaleString()} triangles, ${moving} with motion`);
 // the motions of the body (src/bodymotion/): each is built here from the manifest's boxes (the corners of a structure's

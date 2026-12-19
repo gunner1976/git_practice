@@ -101,7 +101,7 @@ export const DEEPER: Record<string, { to: Step[]; beside?: Step[] }> = {
   kinome: { to: [{ to: 'nucleotide', part: /ATP/i, why: 'ATP, which every kinase uses' }] },
   dna: { to: [{ to: 'nucleotide', part: /pairs|backbone/i, why: 'the bases and the sugar–phosphate' }, { to: 'protein', part: /histone/i, why: 'how a protein chain folds' }], beside: [{ to: 'replication', why: 'what reads and copies it: the fork, RNA polymerase II and the spliceosome' }, { to: 'operon', why: 'how genes are switched on and off' }] },
   replication: { to: [{ to: 'nucleotide', part: /DNA|strand|RNA|mRNA|primer/i, why: 'the bases, the sugar\u2013phosphate backbone and ATP' }, { to: 'dna', part: /parent|gene/i, why: 'the real structure of DNA on a nucleosome' }, { to: 'ribosome', part: /mature mRNA|pre-mRNA/i, why: 'what reads the message: a real ribosome' }], beside: [{ to: 'protein', why: 'how the chain it codes for folds' }] },
-  protein: { to: [] },
+  protein: { to: [], beside: [{ to: 'blood', why: 'the red cells it fills: a sickled cell, an iron-deficient one' }] },
   ribosome: { to: [{ to: 'protein', part: /peptid|tRNA|subunit proteins/i, why: 'the chain it makes, folded' }, { to: 'nucleotide', part: /mRNA|rRNA|anticodon/i, why: 'the bases of RNA' }], beside: [{ to: 'replication', why: 'where the message came from: transcription and splicing' }] },
   mitosis: { to: [{ to: 'dna', part: /chromosom/i, why: 'the DNA a chromosome is packed from' }], beside: [{ to: 'mitosisreal', why: 'a real cell dividing' }, { to: 'meiosis', why: 'meiosis' }] },
   mitosisreal: { to: [{ to: 'dna', part: /chromatin|chromosom|nuclei/i, why: 'the DNA a chromosome is packed from' }], beside: [{ to: 'mitosis', why: 'the drawing, every part named' }] },

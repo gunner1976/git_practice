@@ -673,8 +673,39 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   hypertrophy and the dilation of failure are not drawn (the last two are in the numbers and the loop only). The pericardium (see "The pericardium" under "The heart") stays still while the heart beats inside it. The colour
   fades at the T wave in the order of activation, which is not the order of repolarisation.
 - **Quiz.** "Heartbeat: the cardiac cycle" in the circulatory view asks which of the five phases is on screen and what
-  happens next, on the phase-by-phase state.
+  happens next, on the phase-by-phase state. Round 6 added four topics asked on the model, and a topic type that
+  shows several cases one after another so that the quiz can ask "which one is this": three hidden states (not offered
+  as chips), **Five loops** (rest, raised preload, raised afterload, raised contractility alone at the exercise state's
+  ESPVR slope of 5.0 mmHg/mL, and heart failure), **Four splits** and **Five beats to listen to** (normal and the four
+  murmurs, beside a normal row, with the left atrial and aortic pressures). The heart beats as at rest, once a case; only
+  the graphs and the numbers change, and only the case playing is drawn (a trace series may now carry `during`, the
+  stretch of the cycle it is drawn in). Contractility raised alone is worked out like afterload: the end-systolic volume
+  is where the steeper line meets the resting end-systolic pressure (24 mL: a stroke volume of 96 mL, an ejection
+  fraction of 80 %); it is labelled schematic. The topics: "Preload, afterload and contractility: the PV loop", "Heart
+  sounds: the splitting of S2", "Heart murmurs and the bedside manoeuvres" (circulatory view), and "Red cells: sickle cell
+  disease and anaemia" (asked on the Blood scene) and "Surfactant, compliance and NRDS" (respiratory view, on the Alveoli
+  scene). A study topic may now name parts of a microscopic scene (`µ:scene:part`); `check-study` checks them against
+  the scene's parts. The murmurs state's numbers are now the bedside manoeuvres, as Merck's table "Maneuvers That Aid in
+  Diagnosis of Murmurs" gives them (Valsalva, its release, squatting, handgrip: which murmurs grow louder or softer; HOCM
+  and mitral valve prolapse named, not drawn); read, not computed.
 - **Blood round the body.** Two more states, 11 and 12: see "blood round the body" below.
+
+- **Anaemia on the oxygen curve, and the thrombin feedback (round 6).** The haemoglobin scene's motion (micro/protein.ts)
+  has a seventh phase, "Anaemia: less oxygen, the same saturation", and a second graph, oxygen content against PO₂,
+  computed as 1.31 × Hb × saturation + 0.003 × PO₂ (the figures OpenAnesthesia puts in the content equation) for
+  haemoglobin of 15 and 8 g/dL (drawn examples) and for the anaemic blood with 2,3-BPG raised by half (the rise reported
+  in the anaemia of renal failure, Jaafar et al. 2025, Br J Nutr), its P50 worked out by Dash's equation already in the
+  scene (28.5 mmHg). Arterial content falls from 19.4 to 10.5 mL/dL at an unchanged saturation of 97 %; the oxygen given
+  up between 100 and 40 mmHg is 4.6, 2.5 and, with the BPG, 2.8 mL/dL. Oski et al. (1970) measured a steeper relation
+  of P50 to 2,3-BPG (1 mmHg per 0.43 mmol/L), which would put P50 at 32.2: the readout shows both, because the size of
+  the shift is uncertain and its direction is not. The Blood scene's sickle-cell and anaemia phases now lead down to the
+  haemoglobin scene (`deeper: 'µ:protein'`), and the haemoglobin scene offers the Blood scene beside it. In the
+  haemostasis scene, the cascade's phase now shows thrombin's positive feedback: pink dots (drawn) go from the
+  tissue-factor side of the tear back onto the plug and the platelets coming in, and the plug's platelets glow pink as
+  they arrive (Palta et al. 2014: thrombin activates V, VIII and platelets in the amplification phase; that paper does
+  not mention XI, which the caption also names). Chamber landmarks (fossa ovalis, crista terminalis, pectinate muscles,
+  moderator band) are still text only: the scanned heart has no mesh for the interatrial septum or the septomarginal
+  trabecula, and nothing in it would place them honestly.
 
 ### Motion of the body: living motion (heartbeat, breathing, blood)
 

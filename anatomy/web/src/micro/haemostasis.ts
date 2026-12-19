@@ -37,6 +37,8 @@ const H = {
 
 /** the tear: the stretch of wall that is missing, in micrometres along the vessel */
 const TEAR: [number, number] = [-9, 9];
+/** THROMBIN_DRAWN: when, in the cascade's phase (0.56 to 0.72 of the motion), the first thrombin is shown going back onto the platelets, and the colour it is drawn in (and laid over the plug's platelets as they glow). The feedback is the caption's. measured, in part: in the amplification phase "numerous positive feedback loops are present that bind thrombin with platelets", and "Thrombin that is generated in the initiation phase further activates factor V and factor VIII" (Palta, Saroa and Palta 2014, Overview of the coagulation system, Indian J Anaesth 58:515, re-opened for this cue; https://pmc.ncbi.nlm.nih.gov/articles/PMC4260295/). That paper does not say thrombin activates factor XI; the caption's XI is not checked here. Only the platelets are drawn being reached: V, VIII and XI are molecules the scene does not draw. Its timing and colour are drawn */
+const TB = { from: 0.6, to: 0.7, color: [1, 0.25, 0.7] as Vec3, tint: 0.9 };
 const LEN = 84;
 
 function haemostasis() {
@@ -155,7 +157,8 @@ function clotting(): Motion {
       { kind: 'deform', part: 'Smooth muscle (tunica media)', mode: 'radial', about: 'axis', origin: [-LEN / 2, 0, 0], axis: [1, 0, 0], length: LEN, curve: narrow, amount: 0.16 },
       // what appears, in order: the bridge, the plug, the bridges between platelets, the fibrin
       { kind: 'keys', part: 'Von Willebrand factor', keys: [{ at: 0, show: false }, { at: 0.14, show: true, ease: 'step' }] },
-      { kind: 'keys', part: 'Activated platelets (the plug)', keys: [{ at: 0, show: false }, { at: 0.2, show: true, ease: 'step' }] },
+      // thrombin's positive feedback, in the cascade's phase: the plug's platelets glow as the first thrombin reaches them (THROMBIN_DRAWN)
+      { kind: 'keys', part: 'Activated platelets (the plug)', glow: 1, keys: [{ at: 0, show: false }, { at: 0.2, show: true, ease: 'step' }, { at: TB.from, color: TB.color, tint: 0 }, { at: TB.from + 0.03, color: TB.color, tint: TB.tint }, { at: TB.to, color: TB.color, tint: TB.tint }, { at: TB.to + 0.03, color: TB.color, tint: 0 }] },
       { kind: 'keys', part: 'Fibrinogen bridges (GPIIb/IIIa)', keys: [{ at: 0, show: false }, { at: 0.42, show: true, ease: 'step' }] },
       { kind: 'keys', part: 'Red cells caught in the clot', keys: [{ at: 0, show: false }, { at: 0.56, show: true, ease: 'step' }] },
       // the fibrin: laid down, then pulled tighter as the platelets contract, then broken up by plasmin
@@ -164,6 +167,12 @@ function clotting(): Motion {
       { kind: 'keys', part: 'Platelets (resting discs)', keys: [{ at: 0, pos: [0, 0, 0] }, { at: 0.26, pos: [0, 0, 0] }, { at: 0.46, pos: [18, 0, 6] }, { at: 1, pos: [22, 0, 8] }] },
       // ADP and thromboxane going out from the plug, and plasmin coming in at the end
       { kind: 'flow', name: 'ADP and thromboxane A₂ from the granules', paths: [[[TEAR[0] + 4, -VR * 0.6, 2], [TEAR[0] - 6, -VR * 0.2, 6], [-24, 0, 8]], [[TEAR[1] - 2, -VR * 0.6, 2], [TEAR[1] + 8, 0, 6], [26, 4, 8]]], count: 26, radius: 0.5, colors: [[1, 0.75, 0.3]], emit: [0.26, 0.5], life: 0.12, spread: 1.6 },
+      // thrombin going back from where it is made (the tissue-factor side of the tear) onto the plug and the platelets coming in
+      { kind: 'flow', name: 'Thrombin, fed back (positive feedback)', paths: [
+        [[TEAR[0] + 1, -VR - 3, 1], [TEAR[0] + 2, -VR * 0.75, 3], [TEAR[0] - 8, -VR * 0.35, 6], [-22, -1, 8]],
+        [[TEAR[1] - 1, -VR - 3, 1], [TEAR[1] - 2, -VR * 0.75, 3], [TEAR[1] + 8, -VR * 0.35, 6], [24, 2, 8]],
+        [[0, -VR - 3, 1], [0, -VR * 0.8, 2.5], [2, -VR * 0.6, VR * 0.4]],
+      ], count: 30, radius: 0.8, colors: [TB.color], emit: [TB.from, TB.to - 0.04], life: 0.05, spread: 1.4 },
       { kind: 'flow', name: 'Plasmin', paths: [[[-30, VR * 0.5, 10], [-10, VR * 0.4, 6], [TEAR[0] + 6, VR * 0.3, 3]]], count: 10, radius: 0.55, colors: [[0.55, 0.85, 0.95]], emit: [0.86, 0.98], life: 0.12, spread: 2 },
       { kind: 'readout', items: [
         { label: 'Platelets', unit: 'thousand/µL', text: `${H.PER_UL[0] / 1000}–${H.PER_UL[1] / 1000}` },
@@ -190,7 +199,7 @@ function clotting(): Motion {
       { at: 0.42, name: 'Aggregation: GPIIb/IIIa and fibrinogen', look: ['Fibrinogen bridges (GPIIb/IIIa)', 'Activated platelets (the plug)'], frame: plug,
         text: 'Activation makes the receptor GPIIb/IIIa (integrin αIIbβ3) able to bind fibrinogen, and fibrinogen, with a site at each end, ties platelet to platelet. The platelets pile into a plug that seals a small hole within minutes. Every route to aggregation passes through this receptor, so blocking it stops them all.' },
       { at: 0.56, name: 'The cascade: tissue factor to thrombin to fibrin', look: ['Tissue factor (factor III)', 'Fibrin mesh'], frame: plug,
-        text: `Meanwhile the cascade runs. Tissue factor outside the vessel binds factor VII: VIIa with calcium activates factor X — the extrinsic arm, finished in ${H.EXTRINSIC} — and also factor IX, so the arms are joined from the start. The intrinsic arm (XII → XI → IX, with VIII as cofactor) takes ${H.INTRINSIC} and amplifies it. In the body it is set going less by XII (people who lack factor XII do not bleed, though their aPTT is long) than by the first traces of thrombin, which activate XI, the cofactors V and VIII, and more platelets: a positive feedback that multiplies the thrombin made. Both reach factor X; Xa with V, calcium and the platelet surface makes prothrombin (II) into thrombin, and thrombin cuts fibrinogen (I) into fibrin. Factors II, VII, IX and X need vitamin K: the liver puts an extra carboxyl group on their glutamates so they can bind calcium. The arms are what the two laboratory tests measure: the PT (as INR) the extrinsic and common arms, the aPTT (${H.APTT_S[0]}–${H.APTT_S[1]} s) the intrinsic and common ones.` },
+        text: `Meanwhile the cascade runs. Tissue factor outside the vessel binds factor VII: VIIa with calcium activates factor X — the extrinsic arm, finished in ${H.EXTRINSIC} — and also factor IX, so the arms are joined from the start. The intrinsic arm (XII → XI → IX, with VIII as cofactor) takes ${H.INTRINSIC} and amplifies it. In the body it is set going less by XII (people who lack factor XII do not bleed, though their aPTT is long) than by the first traces of thrombin, which activate XI, the cofactors V and VIII, and more platelets: a positive feedback that multiplies the thrombin made (the pink dots, drawn: thrombin going back onto the plug, whose platelets glow as it reaches them). Both reach factor X; Xa with V, calcium and the platelet surface makes prothrombin (II) into thrombin, and thrombin cuts fibrinogen (I) into fibrin. Factors II, VII, IX and X need vitamin K: the liver puts an extra carboxyl group on their glutamates so they can bind calcium. The arms are what the two laboratory tests measure: the PT (as INR) the extrinsic and common arms, the aPTT (${H.APTT_S[0]}–${H.APTT_S[1]} s) the intrinsic and common ones.` },
       { at: 0.72, name: 'Cross-linking and retraction', look: ['Fibrin mesh', 'Red cells caught in the clot'], frame: plug,
         text: 'Thrombin also activates factor XIII, which welds the fibrin strands to one another: a clot that is stable, resists plasmin better and can take a pull. Actin and myosin in the trapped platelets then contract, drawing the edges of the wound together and squeezing out serum — plasma with its clotting factors used up. Thrombin at the same time limits itself: bound to thrombomodulin on healthy endothelium it switches on protein C, which with protein S destroys factors Va and VIIIa.' },
       { at: 0.86, name: 'Fibrinolysis, and the drugs', look: ['Fibrin mesh'], frame: plug,

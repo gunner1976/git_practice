@@ -285,6 +285,8 @@ body[data-card=peek] #hint, body[data-card=open] #hint { opacity:0; }
 #player .pl-read > div { background:var(--raised); border-radius:12px; padding:4px 9px 5px; min-width:0; white-space:nowrap; overflow:hidden; }
 #player .pl-read small { display:block; font-size:10.5px; line-height:1.25; color:var(--muted); overflow:hidden; text-overflow:ellipsis; }
 #player .pl-read b { font-size:15px; line-height:1.25; font-weight:600; font-variant-numeric:tabular-nums; }
+#player .pl-read > div.wide { grid-column:1 / -1; white-space:normal; }
+#player .pl-read > div.wide b { font-size:13px; font-weight:500; }
 #player .pl-read i { font-style:normal; font-size:10.5px; color:var(--muted); margin-left:3px; }
 #player .pl-graph { margin:10px 0; }
 #player .pl-over { pointer-events:none; }

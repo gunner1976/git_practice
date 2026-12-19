@@ -148,6 +148,13 @@ const SPLIT_DRAWN: { name: string; out: [number, number]; in: [number, number] }
 const OS_DRAWN = 70;
 /** The two lesions' pressures on the pressure graph: the left atrial v wave in mitral regurgitation, and the aortic pressure in chronic aortic regurgitation (a widened pulse pressure: Heaton et al., as above), mmHg. Drawn */
 const MR_V_DRAWN = 35, AR_DRAWN = { sbp: 150, dbp: 50 };
+/** How bedside manoeuvres change murmurs. measured (as directions, not sizes), from the table "Maneuvers That Aid in Diagnosis of Murmurs" of the Merck Manual Professional, Cardiac Auscultation (https://www.merckmanuals.com/professional/cardiovascular-disorders/approach-to-the-cardiac-patient/cardiac-auscultation): Valsalva "Augments murmur of hypertrophic obstructive cardiomyopathy and mitral valve prolapse" and "Reduces murmurs of aortic stenosis, mitral regurgitation, and tricuspid stenosis"; release of Valsalva "Augments murmurs of aortic stenosis, aortic regurgitation (after 4 or 5 beats)"; squatting "Augments murmurs of aortic regurgitation, aortic stenosis, mitral regurgitation and diastolic murmur of mitral stenosis" and "Reduces murmur of hypertrophic obstructive cardiomyopathy and mitral valve prolapse"; isometric handgrip "Augments murmurs of mitral regurgitation and aortic regurgitation and diastolic murmur of mitral stenosis" and "Reduces murmurs of aortic stenosis, hypertrophic obstructive cardiomyopathy, mitral valve prolapse" */
+const MANOEUVRES_MERCK = [
+  { name: 'Valsalva (straining)', effect: 'louder: HOCM, MVP · softer: AS, MR' },
+  { name: 'Release of Valsalva', effect: 'louder after 4–5 beats: AS, AR' },
+  { name: 'Squatting', effect: 'louder: AS, MR, AR, MS · softer: HOCM, MVP' },
+  { name: 'Handgrip', effect: 'louder: MR, AR, MS · softer: AS, HOCM, MVP' },
+];
 /** How a drawn sound is made: a burst of a few cycles, or a murmur's noise under its envelope; the cycles are at about the pitch of life (heart sounds are mostly 20 to a few hundred hertz; these are about 30 to 250), and show because the state is played ten times slower. Drawn */
 const burst = (t: number, at: number, dur: number, amp: number) => { const u = (t - at) / dur; return u <= -0.5 || u >= 0.5 ? 0 : amp * Math.cos(Math.PI * u) ** 2 * Math.sin(2 * Math.PI * 3.5 * u); };
 const hiss = (t: number, env: number, pitch = 1) => (env <= 0 ? 0 : env * (0.5 * Math.sin(2 * Math.PI * 61 * pitch * t) + 0.3 * Math.sin(2 * Math.PI * 97 * pitch * t + 1.3) + 0.2 * Math.sin(2 * Math.PI * 143 * pitch * t + 2.1)));
@@ -937,20 +944,24 @@ function build(ctx: BodyCtx): BodyState[] | null {
     ]; } });
   const la = (p: Partial<Params>) => beat({ ...pr, ...p });
   const laMR = la({ la: { ...LA_DRAWN, x: 10, v: MR_V_DRAWN, y: 8 } }), aoAR = la({ sbp: AR_DRAWN.sbp, dbp: AR_DRAWN.dbp });
+  /** the drawn sound of each murmur over one beat (seconds into the beat): normal first, then the four lesions */
+  const murmurRows = (b: Beat): { label: string; f: (t: number) => number }[] => {
+    const ej = (t: number) => (t > b.ao && t < b.s2 ? Math.sin(Math.PI * (t - b.ao) / (b.s2 - b.ao)) ** 1.5 : 0);
+    const holo = (t: number) => (t > b.s1 && t < b.s2 ? smooth(b.s1, b.s1 + 0.015, t) * (1 - smooth(b.s2 - 0.01, b.s2 + 0.005, t)) : 0);
+    const dia = (t: number) => (t > b.s2 ? Math.max(0, 1 - (t - b.s2) / (0.75 * (b.T - b.s2))) ** 1.5 : 0);
+    const os = b.s2 + OS_DRAWN / 1000, rumble = (t: number) => (t > os + 0.02 ? 0.8 * Math.exp(-(t - os - 0.02) / 0.12) : 0) + (t > b.atrOn && t < b.s1 ? smooth(b.atrOn, b.s1, t) : 0);
+    return [
+      { label: 'Normal', f: (t) => s1(b, t) + s2(b, t, 0, 10) },
+      { label: 'Aortic stenosis', f: (t) => s1(b, t) + hiss(t, 0.55 * ej(t)) + s2(b, t, 0, 10, 0.25, 0.4) + burst(t, b.atrOn + 0.06, 0.05, 0.3) },
+      { label: 'Mitral regurgitation', f: (t) => s1(b, t, 0.5) + hiss(t, 0.45 * holo(t), 1.3) + s2(b, t, 0, 10) },
+      { label: 'Aortic regurgitation', f: (t) => s1(b, t, 0.5) + s2(b, t, 0, 10) + hiss(t, 0.45 * dia(t), 1.7) },
+      { label: 'Mitral stenosis', f: (t) => s1(b, t, 1) + s2(b, t, 0, 10) + burst(t, os, 0.02, 0.6) + hiss(t, 0.35 * rumble(t), 0.45) },
+    ];
+  };
   const murmurs = state('murmurs', 'Murmurs', pr, { kind: 'schematic', span: `One heartbeat at ${HR_REST} a minute, the main murmurs`, extraOnly: true,
     extra: (b, x, xs, at) => {
-      const ej = (t: number) => (t > b.ao && t < b.s2 ? Math.sin(Math.PI * (t - b.ao) / (b.s2 - b.ao)) ** 1.5 : 0);
-      const holo = (t: number) => (t > b.s1 && t < b.s2 ? smooth(b.s1, b.s1 + 0.015, t) * (1 - smooth(b.s2 - 0.01, b.s2 + 0.005, t)) : 0);
-      const dia = (t: number) => (t > b.s2 ? Math.max(0, 1 - (t - b.s2) / (0.75 * (b.T - b.s2))) ** 1.5 : 0);
-      const os = b.s2 + OS_DRAWN / 1000, rumble = (t: number) => (t > os + 0.02 ? 0.8 * Math.exp(-(t - os - 0.02) / 0.12) : 0) + (t > b.atrOn && t < b.s1 ? smooth(b.atrOn, b.s1, t) : 0);
       return [
-        phono(b, x, xs, at, 'Murmurs, where they fall in the beat', [
-          { label: 'Normal', f: (t) => s1(b, t) + s2(b, t, 0, 10) },
-          { label: 'Aortic stenosis', f: (t) => s1(b, t) + hiss(t, 0.55 * ej(t)) + s2(b, t, 0, 10, 0.25, 0.4) + burst(t, b.atrOn + 0.06, 0.05, 0.3) },
-          { label: 'Mitral regurgitation', f: (t) => s1(b, t, 0.5) + hiss(t, 0.45 * holo(t), 1.3) + s2(b, t, 0, 10) },
-          { label: 'Aortic regurgitation', f: (t) => s1(b, t, 0.5) + s2(b, t, 0, 10) + hiss(t, 0.45 * dia(t), 1.7) },
-          { label: 'Mitral stenosis', f: (t) => s1(b, t, 1) + s2(b, t, 0, 10) + burst(t, os, 0.02, 0.6) + hiss(t, 0.35 * rumble(t), 0.45) },
-        ]),
+        phono(b, x, xs, at, 'Murmurs, where they fall in the beat', murmurRows(b)),
         { kind: 'trace', title: 'Left atrium and aorta in two of them (drawn)', x, y: { label: 'pressure', unit: 'mmHg', min: 0, max: 160 }, height: 110, times: [{ x: xs(b.s1), label: 'S1' }, { x: xs(b.s2), label: 'S2' }],
           series: [{ name: 'Aorta', color: AORTA, values: at(b.Ao, NG) }, { name: 'Aorta, aortic regurgitation', color: '#f2a0a6', values: at(aoAR.Ao, NG) }, { name: 'Left atrium', color: LACOL, values: at(b.LA, NG) }, { name: 'Left atrium, mitral regurgitation', color: '#b9e0ff', values: at(laMR.LA, NG) }] },
       ];
@@ -964,6 +975,86 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: u(b.s2 + 0.005), name: 'Early diastolic decrescendo: aortic regurgitation', text: 'The aortic valve leaks back into the ventricle as soon as it shuts: a high-pitched, blowing murmur that starts right after S2 and fades as aorta and ventricle come closer in pressure, heard best at the left sternal border with the patient leaning forward. The leak drains the aorta in diastole: a wide pulse pressure (the pink trace). The backward jet can shake the mitral leaflet: a mid-diastolic rumble at the apex, the Austin Flint murmur.' },
       { at: u(b.s2 + OS_DRAWN / 1000), name: 'Opening snap and rumble: mitral stenosis', text: `A stiff, narrowed mitral valve snaps open under a high left atrial pressure shortly after A2 (the opening snap; the more severe the stenosis, the sooner), then blood forced through it makes a low-pitched mid-diastolic rumble, heard with the bell at the apex, which swells again just before S1 as the atrium contracts (presystolic accentuation; lost in atrial fibrillation). S1 is loud. The snap is drawn ${OS_DRAWN} ms after A2.` },
     ]; } });
+
+  // ---- the manoeuvres that change a murmur at the bedside, as the murmurs state's numbers (MANOEUVRES_MERCK above)
+  if (murmurs) {
+    const ro = (murmurs.motion.tracks as Track[]).find((k): k is Extract<Track, { kind: 'readout' }> => k.kind === 'readout');
+    if (ro) { ro.items = [...ro.items.filter((r) => r.values), ...MANOEUVRES_MERCK.map((m) => ({ label: m.name, unit: '', text: m.effect, wide: true }))]; ro.note = `Volume and pressures follow the resting beat's curves. How four bedside manoeuvres change the murmurs, as Merck's table "Maneuvers That Aid in Diagnosis of Murmurs" gives them (Cardiac Auscultation, Merck Manual Professional), read, not computed; HOCM is hypertrophic obstructive cardiomyopathy and MVP mitral valve prolapse, neither drawn here. The same table: inspiration "reduces left heart sounds" (the right-sided ones grow, as the phases say).`; }
+  }
+
+  // ---- for the quiz: several cases one after another, each named only by what it is (the quiz's bare player hides the
+  // names), on the resting heart beating once for each. Not offered as chips: the states above teach the same cases
+  const tour = (key: string, name: string, cases: { name: string; text: string }[], o: { span: string; scale: string; note: string; traces: (n: number, at: (f: (s: number) => number, k?: number) => Curve) => TraceTrack[]; items?: (n: number, at: (f: (s: number) => number, k?: number) => Curve) => Readout[]; itemsNote?: string }): BodyState | null => {
+    const n = cases.length, T = 60 / pr.hr;
+    const st = state(key, name, pr, { kind: 'schematic', beats: n, span: o.span, scale: o.scale, note: o.note, phases: () => cases.map((c, i) => ({ at: i / n, name: c.name, text: c.text, ...(i ? {} : { look: ['Heart.g'], from: VIEW_DRAWN }) })) });
+    if (!st) return null;
+    const at = (f: (s: number) => number, k = NG * n): Curve => sample((t) => f(t * T * n), k);
+    const kept = (st.motion.tracks as Track[]).filter((k) => k.kind !== 'trace' && k.kind !== 'readout');
+    const items = o.items?.(n, at);
+    st.motion = { ...st.motion, seconds: T * n, shown: +(T * n * 10).toFixed(2), tracks: [...kept, ...o.traces(n, at), ...(items ? [{ kind: 'readout' as const, items, note: o.itemsNote }] : [])] };
+    return { ...st, hidden: true };
+  };
+  /** which case is playing at a moment of the tour (s: seconds into it) */
+  const caseAt = (s: number, n: number) => Math.min(n - 1, Math.floor(s / (60 / pr.hr)));
+  const during = (i: number, n: number): [number, number] => [i / n, (i + 1) / n];
+
+  // the loop under five conditions: at rest, and preload, afterload and contractility each changed alone, and heart failure
+  const pcon: Params = { ...pr, key: 'contractility', esv: V0 + PES_REST / eesOf(pe) };
+  const loops = [
+    { name: 'At rest', p: pr, text: `The resting loop: filled to ${EDV_REST} mL, emptied to ${ESV_REST} mL, a stroke volume of ${sv(pr)} mL and an ejection fraction of ${ef(pr)} %, its end-systolic corner on the ESPVR of slope ${EES_REST} mmHg/mL.` },
+    { name: 'Raised preload', p: ppre, text: `Filled further (${EDV_PRE_DRAWN} mL) with pressure and contractility held: the loop widens to the right, its end-systolic corner stays on the same line at the same volume, and the stroke volume rises to ${sv(ppre)} mL (Frank–Starling); the end-diastolic pressure climbs the EDPVR to ${edpPre} mmHg.` },
+    { name: 'Raised afterload', p: paft, text: `A higher aortic pressure (${SBP_AFTER_DRAWN}/${DBP_AFTER_DRAWN}) with filling and contractility held: the loop is taller and narrower, its corner slides up the same ESPVR to a larger end-systolic volume (${Math.round(paft.esv)} mL), and the stroke volume falls to ${Math.round(sv(paft))} mL.` },
+    { name: 'Raised contractility', p: pcon, text: `Contractility alone raised (a steeper ESPVR, ${fmt(eesOf(pe), 1)} mmHg/mL, the exercise state's slope, as with sympathetic drive or an inotrope) at the resting filling and pressure: the ventricle empties further, to ${Math.round(pcon.esv)} mL, and the stroke volume rises to ${Math.round(sv(pcon))} mL; the loop widens to the left.` },
+    { name: 'Heart failure (reduced ejection fraction)', p: phf, text: `Contractility low (ESPVR slope ${fmt(eesOf(phf), 2)} mmHg/mL) in a dilated ventricle: the loop sits far to the right and is narrow, ${HF_DRAWN.edv} mL filled and ${HF_DRAWN.esv} left, an ejection fraction of ${ef(phf)} %, at a raised filling pressure.` },
+  ];
+  const lb = loops.map((l) => beat(l.p));
+  const pvTour = tour('pvtour', 'Five loops', loops.map((l) => ({ name: l.name, text: l.text })), {
+    span: `Five heartbeats at ${HR_REST} a minute, one loop each`,
+    scale: 'Played ten times slower than life. The loops are those of the states above (rest, raised preload, raised afterload, heart failure) and one more change alone, contractility raised to the exercise state\'s slope with the resting filling and pressure; the heart itself beats as at rest in all five.',
+    note: note(' In this state the heart beats as at rest: the five conditions are in the loop and the numbers only.', 'Schematic: the computed loops of the states above, one after another, for the quiz.'),
+    traces: (n, at) => [{ kind: 'trace', title: 'Pressure-volume loop', x: { label: 'LV volume', unit: 'mL', min: 0, max: 240 }, y: { label: 'LV pressure', unit: 'mmHg', min: 0, max: 200 }, height: 150,
+      series: [
+        { name: 'At rest (for comparison)', color: FAINT, values: at(b00.LV, NG), xs: at(b00.V, NG), still: true },
+        ...lb.map((b, i) => ({ name: 'This beat', color: LVCOL, values: at(b.LV), xs: at(b.V), during: during(i, n) })),
+        ...loops.map((l, i) => { const k = eesOf(l.p), v1 = Math.min(240, V0 + 200 / k); return { name: 'Its ESPVR', color: ESPVR_COL, values: [0, k * (v1 - V0)], xs: [V0, v1], still: true, during: during(i, n) }; }),
+      ] }],
+    items: (n, at) => [
+      { label: 'EDV', unit: 'mL', values: at((s) => loops[caseAt(s, n)].p.edv, n * 8) }, { label: 'ESV', unit: 'mL', values: at((s) => loops[caseAt(s, n)].p.esv, n * 8) },
+      { label: 'Stroke volume', unit: 'mL', values: at((s) => sv(loops[caseAt(s, n)].p), n * 8) }, { label: 'Ejection fraction', unit: '%', values: at((s) => (sv(loops[caseAt(s, n)].p) / loops[caseAt(s, n)].p.edv) * 100, n * 8) },
+      { label: 'Aortic systolic', unit: 'mmHg', values: at((s) => loops[caseAt(s, n)].p.sbp, n * 8) }, { label: 'ESPVR slope', unit: 'mmHg/mL', values: at((s) => eesOf(loops[caseAt(s, n)].p), n * 8), digits: 2 },
+    ],
+    itemsNote: 'Worked out from each loop\'s volumes and pressures, as in the states above (the ESPVR slope through each loop\'s end-systolic corner from V0).',
+  });
+
+  // the splitting of S2, one pattern a beat: breathing out and breathing in
+  const splitTour = tour('splittour', 'Four splits', SPLIT_DRAWN.map((c, i) => ({ name: sounds?.motion.phases[i + 1]?.name ?? c.name, text: sounds?.motion.phases[i + 1]?.text ?? c.name })), {
+    span: `Four heartbeats at ${HR_REST} a minute, one pattern of S2 each`,
+    scale: `Played ten times slower than life; the A2–P2 intervals are drawn, as in "S2 splitting".`,
+    note: note(` ${soundNote}`, 'Schematic: drawn heart sounds on the computed resting beat, one pattern a beat, for the quiz.'),
+    traces: (n, at) => { const b = b00, T = b.T, tIn = at((s) => wrap(s, T), NS * n); return [{ kind: 'trace', title: 'Second heart sound, breathing out and in', x: { label: 'Time in the beat', unit: 's', min: 0, max: +T.toFixed(2) }, y: { label: 'sound, drawn', unit: '', min: -1, max: ROW * 2 - 1 }, height: 70, times: [{ x: +b.s1.toFixed(3), label: 'S1' }, { x: +b.s2.toFixed(3), label: 'S2' }],
+      marks: [{ y: ROW, label: 'out' }, { y: 0, label: 'in' }],
+      series: SPLIT_DRAWN.flatMap((c, i) => [
+        { name: 'Drawn sound', color: ECGCOL, values: at((s) => ROW + s1(b, wrap(s, T)) + s2(b, wrap(s, T), c.out[0], c.out[1]), NS * n), xs: tIn, during: during(i, n) },
+        { name: 'Drawn sound', color: ECGCOL, values: at((s) => s1(b, wrap(s, T)) + s2(b, wrap(s, T), c.in[0], c.in[1]), NS * n), xs: tIn, during: during(i, n) },
+      ]) }]; },
+  });
+
+  // the murmurs, one a beat, beside a normal beat, with the pressures that go with them
+  const mr = murmurRows(b00), mLA = [b00, b00, laMR, b00, b00], mAo = [b00, b00, b00, aoAR, b00];
+  const murmurTour = tour('murmurtour', 'Five beats to listen to', mr.map((r, i) => ({ name: r.label === 'Normal' ? 'Normal: S1 and S2 only' : murmurs?.motion.phases.find((p) => p.name.endsWith(r.label.toLowerCase()))?.name ?? r.label, text: r.label === 'Normal' ? 'Two sounds and silence between them: the closing of the AV valves (S1) and of the semilunar valves (S2), with no murmur in systole or diastole.' : murmurs?.motion.phases.find((p) => p.name.endsWith(r.label.toLowerCase()))?.text ?? r.label })), {
+    span: `Five heartbeats at ${HR_REST} a minute, one murmur each`,
+    scale: `Played ten times slower than life. Each murmur and the two lesions' pressures are drawn, as in "Murmurs".`,
+    note: note(` ${soundNote}`, 'Schematic: drawn murmurs and pressures on the computed resting beat, one a beat, for the quiz.'),
+    traces: (n, at) => { const b = b00, T = b.T, tIn = at((s) => wrap(s, T), NS * n), tG = at((s) => wrap(s, T)); return [
+      { kind: 'trace', title: 'This heart against a normal one', x: { label: 'Time in the beat', unit: 's', min: 0, max: +T.toFixed(2) }, y: { label: 'sound, drawn', unit: '', min: -1, max: ROW * 2 - 1 }, height: 70, times: [{ x: +b.s1.toFixed(3), label: 'S1' }, { x: +b.s2.toFixed(3), label: 'S2' }],
+        marks: [{ y: ROW, label: 'normal' }, { y: 0, label: 'this heart' }],
+        series: [{ name: 'Normal heart, drawn', color: FAINT, values: at((s) => ROW + mr[0].f(wrap(s, T)), NS * n), xs: tIn },
+          ...mr.map((r, i) => ({ name: 'Drawn sound', color: ECGCOL, values: at((s) => r.f(wrap(s, T)), NS * n), xs: tIn, during: during(i, n) }))] },
+      { kind: 'trace', title: 'Left atrium and aorta (drawn)', x: { label: 'Time in the beat', unit: 's', min: 0, max: +T.toFixed(2) }, y: { label: 'pressure', unit: 'mmHg', min: 0, max: 160 }, height: 100, times: [{ x: +b.s1.toFixed(3), label: 'S1' }, { x: +b.s2.toFixed(3), label: 'S2' }],
+        series: [...mAo.map((x, i) => ({ name: 'Aorta', color: AORTA, values: at((s) => x.Ao(wrap(s, T))), xs: tG, during: during(i, n) })),
+          ...mLA.map((x, i) => ({ name: 'Left atrium', color: LACOL, values: at((s) => x.LA(wrap(s, T))), xs: tG, during: during(i, n) }))] },
+    ]; },
+  });
 
   // ---- 05 phase by phase: the resting beat with each of the five phases stretched to a fifth of the time
   const b0 = beat(pr), cuts = [0, b0.s1, b0.ao, b0.s2, b0.mo, b0.T], each = 4;
@@ -1001,7 +1092,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     circuit: (b) => circulationState(C, b, { hr: pr.hr, sv: pr.edv - pr.esv, edv: pr.edv, beats: 2, exercise: false, female }) }) : null;
   const aroundEx = C ? state('circuitex', 'Around the body, exercise', pe, { kind: 'schematic', span: `Four heartbeats at ${HR_EX} a minute, blood round the body in hard exercise`, scale: '', note: note(), phases: () => [], beats: 4,
     circuit: (b) => circulationState(C, b, { hr: pe.hr, sv: pe.edv - pe.esv, edv: pe.edv, beats: 4, exercise: true, female }) }) : null;
-  return [rest, exercise, stenosis, failure, preload, afterload, walk, right, sounds, murmurs, around, aroundEx].filter((x): x is BodyState => !!x);
+  return [rest, exercise, stenosis, failure, preload, afterload, walk, right, sounds, murmurs, around, aroundEx, pvTour, splitTour, murmurTour].filter((x): x is BodyState => !!x);
 }
 
 export const heartbeat: BodyMotion = {

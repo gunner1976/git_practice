@@ -141,7 +141,8 @@ export interface TraceTrack {
   y: { label: string; unit: string; min: number; max: number };
   /** each line: its values over t, evenly spaced; with `xs` it is a loop of points instead (pressure against volume) */
   /** `still`: a fixed line drawn dashed, with no dot moving along it (a relationship drawn beside a loop: the ESPVR) */
-  series: { name: string; color: string; values: Curve; xs?: Curve; still?: boolean }[];
+  /** `during`: drawn only while t lies in [from, to) (several cases shown one after another on one plot, so that only the one playing is seen) */
+  series: { name: string; color: string; values: Curve; xs?: Curve; still?: boolean; during?: [number, number] }[];
   /** levels worth a dashed line and a word (threshold, resting potential) */
   marks?: { y: number; label: string }[];
   /** stretches of the y axis worth a bracket and a word (the volumes of a spirogram), drawn to the right of the plot in
@@ -204,6 +205,8 @@ export interface Readout {
   text?: string;
   /** decimal places (default 0), and whether a plus sign is printed */
   digits?: number; sign?: boolean;
+  /** a line of words rather than a number (a bedside manoeuvre and what it does): given the whole row, and wrapped */
+  wide?: boolean;
 }
 export interface ReadoutTrack {
   kind: 'readout';

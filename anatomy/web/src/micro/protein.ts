@@ -113,6 +113,14 @@ const H = {
   TURN: 15,
   /** an oxygen molecule is drawn as one ball of this radius, nm; the molecule is about 0.3 long, so it is about three times too large */
   BALL_DRAWN: 0.45,
+  /** oxygen carried in blood, mL O2 per dL: CaO2 = 1.31 × Hb × SaO2 + 0.003 × PaO2. measured: "the oxygen-carrying capacity of hemoglobin (1.31 mL O₂/g)" as used in the content equation, and "the solubility of oxygen in plasma (0.003 mL O₂/dL/mmHg)"; "Most oxygen is carried by hemoglobin, with less than 2% dissolved in the plasma" (Ghan and Chatterjee, Oxygen Physiology, OpenAnesthesia, updated 2024; https://www.openanesthesia.org/o2_delivery_vs-_pao2/). The same page gives 1.39 mL/g as hemoglobin's theoretical maximum; 1.31 is the figure it puts in the equation */
+  O2_PER_G: 1.31, O2_SOLUBILITY: 0.003,
+  /** the haemoglobin of the two bloods compared, g/dL. Drawn: 15, inside normal and above the WHO cutoffs (13 in men, 12 in non-pregnant women, as the Blood scene gives them), and 8, a moderate-to-severe anaemia */
+  HB_DRAWN: 15, HB_ANAEMIA_DRAWN: 8,
+  /** how much 2,3-BPG rises in a chronic anaemia. measured: "an elevation in 2,3-DPG levels is expected during anaemic states", "a rise of around 50 % was seen in cases of end-stage renal disease" (anaemic patients on haemodialysis), and a normal concentration "similar to that of Hb (4–5 mmol/l)" (Jaafar, Kourie, El-Mallah and Obeid 2025, 2,3-Diphosphoglycerate: the forgotten metabolic regulator of oxygen affinity, Br J Nutr 134:803; https://pmc.ncbi.nlm.nih.gov/articles/PMC12795640/); "Increased concentration of 2,3-DPG is commonly seen as a physiological adaptation in chronic anemia" (OpenAnesthesia, as above). That 50 % is applied here to Dash's standard 4.65 mmol/L: an example, not a measurement of every anaemia (the same review says the rise differs between kinds, smaller in aplastic anaemia) */
+  BPG_RISE_ANAEMIA: 0.5,
+  /** a second way to size the same shift, as a check on the first: "a change of 430 mμmoles of 2,3-DPG/ml of red blood corpuscles (RBC) resulting in a change of the P50 of 1 mm Hg", linear "throughout a wide range" (Oski, Gottlieb, Miller and Delivoria-Papadopoulos 1970, J Clin Invest 49:400; https://pmc.ncbi.nlm.nih.gov/articles/PMC322482/). nmol per mL of red cells, per mmHg; mmol/L of red cells is µmol/mL, so 1 mmol/L is 1000 of these */
+  BPG_PER_MMHG_OSKI: 430,
 };
 /**
  * Where the curve sits, for conditions that differ from the standard ones: Dash, Korman and Bassingthwaighte's
@@ -142,6 +150,10 @@ function oxygen(): Motion {
   const on = [0.2, 0.44, 0.5, 0.56], off = [0.72, 0.77, 0.82, 0.87];
   const po2 = through([[0, 2], [0.14, 2], [0.26, at(0.25)], [0.4, at(0.25) + 2], [0.62, H.PO2[0]], [0.68, H.PO2[0]], [0.92, 2], [1, 2]]);
   const rest = Math.round(sat(H.PO2[1])), full = Math.round(sat(H.PO2[0]));
+  // anaemia: the same curve of saturation, less haemoglobin to fill, and in a chronic anaemia more 2,3-BPG (H.BPG_RISE_ANAEMIA)
+  const dpgAn = H.STD.DPG * (1 + H.BPG_RISE_ANAEMIA), p50An = p50At({ DPG: dpgAn }), p50Oski = H.P50 + ((dpgAn - H.STD.DPG) * 1000) / H.BPG_PER_MMHG_OSKI;
+  const content = (p: number, hb: number, p50 = H.P50) => H.O2_PER_G * hb * satAt(p, p50) / 100 + H.O2_SOLUBILITY * p;
+  const [pa, pv] = H.PO2, giveUp = (hb: number, p50 = H.P50) => content(pa, hb, p50) - content(pv, hb, p50);
   return {
     kind: 'schematic', seconds: H.LOAD_S, shown: 22, loop: true, span: 'Loading with oxygen in a capillary of the lung', uneven: true,
     note: `A diagram of cooperative binding, drawn on the real molecule. The shape is real (human deoxyhaemoglobin, PDB 2HHB) and the movement is drawn: the molecule is shown in its deoxy form throughout, so the shift of the chains when oxygen binds is told, not shown. The oxygen molecules are balls about three times too large on drawn paths, binding in a drawn order. The graph is computed: the Hill equation with P50 = ${H.P50} mmHg and n = ${H.N}, published values for normal adult blood, and the two shifted curves from the same paper's equation of state for P50 (working muscle: warmer, more CO₂, more acid; fetal blood: its measured P50). Each curve carries a dot that follows the pressure of oxygen over the cycle, so at any moment the three dots compare the three bloods at the same pressure.`,
@@ -159,6 +171,8 @@ function oxygen(): Motion {
         text: `Where the pressure of oxygen is low, oxygen leaves, and each one lost makes the next leave more easily. CO₂, acid (the Bohr effect), warmth and 2,3-BPG all favour the tense form and shift the curve to the right, so working tissue gets more. At rest (${H.PO2[1]} mmHg) blood returns still about ${rest}% full; it is drawn here giving up all four, as it nearly does in hard-working muscle.` },
       { at: 0.84, name: 'What shifts the curve, right and left', look: ['Quaternary structure: beta chains', 'Haem groups'],
         text: `The whole curve slides. To the right — oxygen given up more readily, P50 higher — by more CO₂, more H⁺ (the Bohr effect), warmth and 2,3-BPG, which the beta chains bind between them: all the marks of working tissue, so the muscle that needs oxygen is the muscle that gets it. Put the measured exercise changes into the published equation for P50 (1 °C warmer, ${H.WORK.dCO2} mmHg more CO₂, ${Math.abs(H.WORK.dpH)} of a pH unit more acid) and P50 moves from ${H.P50} to ${fmt(work)} mmHg: the orange curve. To the left — oxygen held more tightly — by the opposite of each, and by two things worth knowing: fetal haemoglobin, whose gamma chains bind 2,3-BPG poorly, so cord blood has a P50 near ${H.P50_FETAL} mmHg (the blue curve) and can take oxygen from the mother's blood across the placenta; and carbon monoxide, which binds ${H.CO_AFFINITY[0]} to ${H.CO_AFFINITY[1]} times more tightly than oxygen, so it both fills the sites and holds the remaining oxygen on, shifting the curve left exactly where the tissue needs it released. That is why carbon monoxide poisoning starves the tissues while the measured PO₂, and a standard pulse oximeter, look normal. Stored blood loses 2,3-BPG, which shifts it left in the same way; myoglobin, with one chain and no cooperativity, is further left still, which is how it takes oxygen from the blood at the muscle.` },
+      { at: 0.93, name: 'Anaemia: less oxygen, the same saturation', look: ['Quaternary structure: beta chains', 'Haem groups'],
+        text: `In anaemia each haemoglobin still fills as fully at the same pressure (the saturation reads normal: about ${full} % at ${pa} mmHg), but there is less of it. Oxygen content, ${H.O2_PER_G} × Hb × saturation + ${H.O2_SOLUBILITY} × PO₂ (the lower graph, computed), falls with the haemoglobin: about ${content(pa, H.HB_DRAWN).toFixed(1)} mL per dL of arterial blood at ${H.HB_DRAWN} g/dL, ${content(pa, H.HB_ANAEMIA_DRAWN).toFixed(1)} at ${H.HB_ANAEMIA_DRAWN}. The PaO₂ is normal too: it measures dissolved oxygen, not what haemoglobin holds. In a chronic anaemia the red cells make more 2,3-BPG, which moves the curve right so that more of what is carried is given up: with half as much again (an example: a rise of about 50 % is reported), the published equation puts P50 at ${p50An.toFixed(1)} mmHg, and the blood gives up ${giveUp(H.HB_ANAEMIA_DRAWN, p50An).toFixed(1)} instead of ${giveUp(H.HB_ANAEMIA_DRAWN).toFixed(1)} mL per dL between ${pa} and ${pv} mmHg (against ${giveUp(H.HB_DRAWN).toFixed(1)} with normal haemoglobin). A higher cardiac output does the rest. Polycythaemia is the opposite: more content at the same saturation.` },
     ],
     // the four irons of the tetramer are found in the built part (the fifth, higher up, is the single chain's)
     tracks: (geometry) => {
@@ -182,13 +196,24 @@ function oxygen(): Motion {
           { name: `Fetal blood (left: P50 ${fmt(H.P50_FETAL)})`, color: '#7aa6e0', xs: po2, values: po2.map((p) => satAt(p, H.P50_FETAL)) },
         ],
         marks: [{ y: 50, label: `half full at ${H.P50} mmHg` }], times: [{ x: H.PO2[1], label: 'tissue at rest' }] });
+      tracks.push({ kind: 'trace', title: 'Oxygen content: anaemia (computed)', x: { label: 'pressure of oxygen', unit: 'mmHg', min: 0, max: 100 }, y: { label: 'content', unit: 'mL O₂/dL', min: 0, max: 22 },
+        series: [
+          { name: `Haemoglobin ${H.HB_DRAWN} g/dL`, color: '#e06a5a', xs: po2, values: po2.map((p) => content(p, H.HB_DRAWN)) },
+          { name: `Anaemia, ${H.HB_ANAEMIA_DRAWN} g/dL`, color: '#c9a0a0', xs: po2, values: po2.map((p) => content(p, H.HB_ANAEMIA_DRAWN)) },
+          { name: `Anaemia, 2,3-BPG up (P50 ${fmt(p50An)})`, color: '#b58cff', xs: po2, values: po2.map((p) => content(p, H.HB_ANAEMIA_DRAWN, p50An)) },
+        ],
+        times: [{ x: H.PO2[1], label: 'tissue at rest' }] });
       tracks.push({ kind: 'readout', items: [
         { label: 'P50, normal adult blood', unit: 'mmHg', text: String(H.P50) },
         { label: 'P50 in working muscle (computed)', unit: 'mmHg', text: fmt(work) },
         { label: 'P50 of cord blood (mostly HbF)', unit: 'mmHg', text: `${H.P50_FETAL} ± ${H.P50_FETAL_SD}` },
         { label: 'Hill coefficient', unit: '', text: String(H.N) },
         { label: 'Carbon monoxide binds more tightly than O₂ by', unit: '×', text: `${H.CO_AFFINITY[0]}–${H.CO_AFFINITY[1]}` },
-      ], note: `P50 in working muscle is computed from the published equation of state (Dash et al. 2016) for 1 °C warmer, 10 mmHg more CO₂ and 0.1 of a pH unit more acid than arterial blood: ${fmt(work)} mmHg against ${H.P50}. The other numbers are measured ones from the sources listed with the sizes.` });
+        { label: `Arterial O₂ content, Hb ${H.HB_DRAWN} / ${H.HB_ANAEMIA_DRAWN} g/dL`, unit: 'mL/dL', text: `${content(pa, H.HB_DRAWN).toFixed(1)} / ${content(pa, H.HB_ANAEMIA_DRAWN).toFixed(1)}`, wide: true },
+        { label: `Saturation at ${pa} mmHg, normal and anaemic alike`, unit: '%', text: fmt(sat(pa)), wide: true },
+        { label: 'P50 in chronic anaemia, 2,3-BPG up 50 % (Dash; by Oski\'s relation)', unit: 'mmHg', text: `${fmt(p50An)} (${fmt(p50Oski)})`, wide: true },
+        { label: `O₂ given up, ${pa} to ${pv} mmHg: normal / anaemia / anaemia + BPG`, unit: 'mL/dL', text: `${giveUp(H.HB_DRAWN).toFixed(1)} / ${giveUp(H.HB_ANAEMIA_DRAWN).toFixed(1)} / ${giveUp(H.HB_ANAEMIA_DRAWN, p50An).toFixed(1)}`, wide: true },
+      ], note: `Anaemia, computed: oxygen content is ${H.O2_PER_G} mL per g of haemoglobin times the saturation, plus ${H.O2_SOLUBILITY} mL/dL per mmHg dissolved (OpenAnesthesia); the haemoglobins ${H.HB_DRAWN} and ${H.HB_ANAEMIA_DRAWN} g/dL are drawn examples; the 2,3-BPG of a chronic anaemia is taken 50 % above Dash's standard ${H.STD.DPG} mmol/L (the rise reported in the anaemia of renal failure: Jaafar et al. 2025), and P50 is worked out from it by Dash's equation (${fmt(p50An)} mmHg). Oski et al. (1970) measured a steeper relation, 1 mmHg of P50 for each 0.43 mmol/L of 2,3-BPG in the red cells, which would give ${fmt(p50Oski)}: how far the curve moves is uncertain, its direction is not. P50 in working muscle is computed from the published equation of state (Dash et al. 2016) for 1 °C warmer, 10 mmHg more CO₂ and 0.1 of a pH unit more acid than arterial blood: ${fmt(work)} mmHg against ${H.P50}. The other numbers are measured ones from the sources listed with the sizes.` });
       return tracks;
     },
   };
