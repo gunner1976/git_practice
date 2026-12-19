@@ -332,7 +332,7 @@ band down the axon and the ions at the nodes), **Synapse** (arrival, calcium, fu
 postsynaptic potential, clearance, recycling) and **Ribosomes and translation** (one round of elongation, stepping the
 real tRNAs between the sites they were found in). All three are labelled schematic, with their published numbers cited.
 
-Four microscope motions are computed from published models rather than drawn between landmarks:
+Four microscope motions are computed rather than drawn between landmarks (three from published models, the blood from a measured speed):
 **Neuron**: the Hodgkin-Huxley equations (1952; the squid axon at 6.3 °C, said so in the scene) integrated in
 `web/src/micro/hh.ts`, giving the membrane potential, gNa and gK, and, by stimulating the model again, its threshold and
 its absolute and relative refractory periods; conduction at the Hursh speed. **Cardiac muscle**: the O'Hara-Rudy human

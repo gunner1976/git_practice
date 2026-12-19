@@ -210,7 +210,7 @@ function cardiac() {
 }
 
 /**
- * One beat of a ventricular cell at 60 beats a minute, as motion. Computed: the membrane potential, the ionic currents
+ * One beat of a ventricular cell at 75 beats a minute, as motion. Computed: the membrane potential, the ionic currents
  * and the cytosolic calcium are the O'Hara-Rudy model of an undiseased human ventricular cell (ord.ts), integrated for
  * one beat of 800 ms (75 a minute) from its paced steady state, for an endocardial cell (which drives the colours) and an
  * epicardial one (on the graph). The landmarks the captions start at are that model's, written here as numbers so that
@@ -292,7 +292,7 @@ function beat(): Motion {
       { at: up(BEAT.CA_PEAK + 20), name: 'Contraction',
         text: 'Ca²⁺ binds troponin C, tropomyosin moves off the binding sites on actin, and the myosin heads pull: the Z lines move closer together and every cell shortens and thickens. Desmosomes hold the cells together against the pull. Because the cells were excited almost together, they contract together: systole.' },
       { at: up(BEAT.ZERO_DOWN), name: 'Phase 3: repolarization',
-        text: `The L-type channels inactivate while the delayed-rectifier K⁺ currents (IKr, then IK1) grow, and the potential falls back to rest: ${BEAT.APD90} ms after the upstroke it is 90% of the way (APD90, computed; ${BEAT.EPI_APD90} ms in the epicardial cell, whose shorter action potential is why the T wave of the ECG is upright). The ECG's QT interval is longer than any one cell's action potential (about 355 ms at this rate in the body's heartbeat): it runs from the upstroke of the first ventricular cell to excite to the repolarization of the last. Until about ${BEAT.REFRACTORY[0]} ms from the upstroke no stimulus can fire the cell again (absolute refractory period), and for about ${BEAT.REFRACTORY[1]} ms after that only a stronger one can (relative): heart muscle cannot be held in tetanus.` },
+        text: `The L-type channels inactivate while the delayed-rectifier K⁺ currents (IKr, IKs) and then the inward rectifier (IK1) grow, and the potential falls back to rest: ${BEAT.APD90} ms after the upstroke it is 90% of the way (APD90, computed; ${BEAT.EPI_APD90} ms in the epicardial cell, whose shorter action potential is why the T wave of the ECG is upright). The ECG's QT interval is longer than any one cell's action potential (about 355 ms at this rate in the body's heartbeat): it runs from the upstroke of the first ventricular cell to excite to the repolarization of the last. Until about ${BEAT.REFRACTORY[0]} ms from the upstroke no stimulus can fire the cell again (absolute refractory period), and for about ${BEAT.REFRACTORY[1]} ms after that only a stronger one can (relative): heart muscle cannot be held in tetanus.` },
       { at: up(BEAT.APD90), name: 'Phase 4: relaxation and diastole',
         text: 'Ca²⁺ is pumped back into the sarcoplasmic reticulum (SERCA, using ATP) and out of the cell (the Na⁺/Ca²⁺ exchanger); it leaves troponin, tropomyosin covers the binding sites again, and the cell lengthens as the chamber fills: diastole, the longer part of a beat at 75 a minute.' },
     ],

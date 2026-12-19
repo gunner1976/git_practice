@@ -124,8 +124,8 @@ function neuron() {
 
 /**
  * The action potential, as motion, computed: the membrane potential and the sodium and potassium conductances are the
- * Hodgkin-Huxley equations integrated in hh.ts (the squid giant axon's membrane at 6.3 °C, the only complete set of
- * measured equations for an axon, and the one every textbook diagram is drawn from). The threshold and the two
+ * Hodgkin-Huxley equations integrated in hh.ts (the squid giant axon's membrane at 6.3 °C, the first complete set of
+ * measured equations for an axon, and the basis of the classic textbook diagram). The threshold and the two
  * refractory periods are found by stimulating the same model again. What is drawn: the synaptic input that brings it to
  * threshold, the colours, and the ion dots and their paths.
  */
@@ -219,7 +219,7 @@ function actionPotential(): Motion {
     kind: 'computed', seconds: W / 1000, shown: AP.SHOWN, loop: false, span: 'The window of the trace, with one action potential at the trigger zone',
     units: { per: S.U, origin: [0, 1.5, 0] },
     note: `The trace is computed: the Hodgkin-Huxley equations of 1952, integrated step by step. They are the measured equations of the squid giant axon's membrane at 6.3 °C, not of a human neuron, with rest put at ${AP.REST} mV; everything else (the overshoot to ${A.vPk > 0 ? '+' : ''}${r1(A.vPk)} mV, the undershoot to ${r1(A.vLow)} mV, the sodium and potassium conductances, the threshold and the refractory periods) comes out of the equations. The three synaptic inputs are drawn. Every point of the axon is coloured by the computed potential, warm above rest and blue below, a little later the further it is from the trigger zone. The dots are ions, drawn thousands of times too large; they flow while each conductance is above a fifth of its peak.`,
-    scale: `The model's time scale is the squid axon's at 6.3 °C. A mammalian axon at 37 °C is faster, but the squid equations cannot simply be warmed: warmed to 37 °C with the usual temperature factor (Q10 = 3) they no longer fire at all (computed with hh.ts: the peak stays below -40 mV), so they are shown as measured. The impulse runs down the drawn 3 mm of myelinated fibre at about ${AP.HURSH * S.FIBRE} m/s (${AP.HURSH} m/s for each micrometre of its ${S.FIBRE} µm diameter), so it reaches the terminals ${(across * 1000).toFixed(0)} µs after the trigger zone fires: in this window the nodes fire almost together, as they do in life.`,
+    scale: `The model's time scale is the squid axon's at 6.3 °C. A mammalian axon at 37 °C is faster, but the squid equations cannot simply be warmed: warmed to 37 °C with the usual temperature factor (Q10 = 3) they no longer fire at all (computed with hh.ts for a 40 µA/cm², 0.5 ms pulse: the peak stays below -40 mV; the model already stops firing below 30 °C), so they are shown as measured. The impulse runs down the drawn 3 mm of myelinated fibre at about ${AP.HURSH * S.FIBRE} m/s (${AP.HURSH} m/s for each micrometre of its ${S.FIBRE} µm diameter), so it reaches the terminals ${(across * 1000).toFixed(0)} µs after the trigger zone fires: in this window the nodes fire almost together, as they do in life.`,
     phases: [
       { at: 0, name: 'Resting potential', frame: trigger,
         text: `At rest the inside of the membrane is at about ${AP.REST} mV. Potassium leaks out through open channels, which leaves the inside negative, and the sodium-potassium pump (3 Na⁺ out, 2 K⁺ in for each ATP) keeps the two gradients in place. The voltage-gated Na⁺ channels are closed (gNa near zero); a few K⁺ channels are open.` },

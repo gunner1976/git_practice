@@ -14,7 +14,7 @@
  * everything else by forward Euler; the step is 0.005 ms for the first 10 ms of a beat and longer after (see `beat`).
  * The model has to be paced for many beats before a beat no longer changes (its sodium and potassium drift for
  * hundreds); `ORD_PACED_75` (and `_EPI`) is the state reached after 1,000 beats at 75 a minute by this same code, so that one
- * beat is enough when the scene is opened (`ordBeat` with `ORD_FAST_STEP`: 7,300 steps, which changes APD90 by under
+ * beat is enough when the scene is opened (`ordBeat` with `ORD_FAST_STEP`: 6,500 steps for a beat of 800 ms, which changes APD90 by under
  * 0.5 ms and the peak by under 0.5 mV against steps five times shorter).
  */
 

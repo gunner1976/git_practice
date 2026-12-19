@@ -5,7 +5,7 @@
  * (https://doi.org/10.1113/jphysiol.1952.sp004764); checked against the curated CellML encoding of the paper in the
  * Physiome Model Repository, licensed CC BY 3.0 (https://models.physiomeproject.org/exposure/5d116522c3b43ccaeb87a1ed10139016/hodgkin_huxley_1952.cellml).
  *
- * The paper writes everything as the displacement u from the resting potential (mV, depolarization positive, in the
+ * The paper writes everything as the displacement from the resting potential (it took depolarization as negative; here u has depolarization positive, in the
  * modern sign convention), so where rest lies is a choice: `REST` puts it at the textbook's -70 mV. The rates are those
  * of the squid axon at 6.3 °C, the temperature of the experiments; they are not scaled to a human axon at 37 °C (the
  * squid model warmed that far with the usual Q10 of 3 no longer fires: see `hhFiresAt`).
@@ -13,7 +13,7 @@
 export const HH = {
   /** maximum conductances, mS/cm². measured: gNa 120, gK 36, gL 0.3 (Hodgkin and Huxley 1952, Table 3; CellML encoding, CC BY 3.0) */
   G_NA: 120, G_K: 36, G_L: 0.3,
-  /** equilibrium potentials as displacements from rest, mV. measured: Na +115, K -12, leak +10.613 (same) */
+  /** equilibrium potentials as displacements from rest, mV. measured: Na +115, K -12 (measured, representative values); leak +10.613 (chosen by HH so that the resting ionic current is zero) (same) */
   E_NA: 115, E_K: -12, E_L: 10.613,
   /** membrane capacitance, µF/cm². measured: 1 (same) */
   CM: 1,

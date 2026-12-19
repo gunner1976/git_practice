@@ -126,7 +126,7 @@ function muscle() {
  * the paths, the colours, how fast the impulse is shown spreading, and how far the fibre shortens.
  */
 const TW = {
-  /** contraction time (from the start of tension to its peak), ms. measured: about 100 ms in human lateral gastrocnemius, about 157 ms in soleus (Vandervoort & McComas 1983, abstract read); the same 100 ms the sarcomere scene uses. The curve's shape is Fuglevand's twitch, f(t) = (t/T)·e^(1−t/T) with T this contraction time (Fuglevand et al. 1993; PMC7971898), so tension is still falling when the window ends: a slow twitch outlasts 100 ms. OpenStax's "a few milliseconds or 100 milliseconds, depending on the muscle type" (10.4) is the range across muscles */
+  /** contraction time (from the start of tension to its peak), ms. measured: about 100 ms in human lateral gastrocnemius, about 157 ms in soleus (Vandervoort & McComas 1983, abstract read); the same 100 ms the sarcomere scene uses. The curve's shape is Fuglevand's twitch, f(t) = (t/T)·e^(1−t/T) with T this contraction time (Fuglevand, Winter and Patla 1993, J Neurophysiol 70:2470, as restated in Nagamori et al. 2021, PLoS Comput Biol 17:e1008707, PMC7971898), so tension is still falling when the window ends: a slow twitch outlasts 100 ms. OpenStax's "a few milliseconds or 100 milliseconds, depending on the muscle type" (10.4) is the range across muscles */
   TWITCH: 100,
   /** how long an action potential lasts, ms. measured: depolarization and repolarization "within approximately 2 milliseconds", said of a neuron (OpenStax Anatomy and Physiology 2e, 12.4 The Action Potential; https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential) */
   SPIKE: 2,

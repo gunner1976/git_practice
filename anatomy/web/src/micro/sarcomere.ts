@@ -110,7 +110,7 @@ function sarcomere() {
 const S = {
   /** the time for a twitch to reach its peak, ms. measured: mean contraction time 100.0 +/- 10.8 ms in the human lateral gastrocnemius and 156.5 +/- 14.7 ms in the soleus, by stimulating the muscle belly (Vandervoort and McComas 1983, Eur J Appl Physiol 51:435; https://pubmed.ncbi.nlm.nih.gov/6685041/). Abstract read */
   TO_PEAK: 100,
-  /** the shape of a twitch: f(t) = (t/T)·e^(1 - t/T), T the contraction time. measured: "the impulse response of a second-order critically damped system" (Fuglevand, Winter and Patla 1993, as restated in Caillet et al. 2021, PLoS Comput Biol 17:e1008707, CC BY; https://doi.org/10.1371/journal.pcbi.1008707) */
+  /** the shape of a twitch: f(t) = (t/T)·e^(1 - t/T), T the contraction time. measured: "the impulse response of a second-order critically damped system" (Fuglevand, Winter and Patla 1993, as restated in Nagamori, Laine, Loeb and Valero-Cuevas 2021, PLoS Comput Biol 17:e1008707, CC BY; https://doi.org/10.1371/journal.pcbi.1008707) */
   TWITCH: (t: number, T: number) => (t <= 0 ? 0 : (t / T) * Math.exp(1 - t / T)),
   /** how far one stroke of a myosin head moves a thin filament. measured: steps averaging 11 nm at low load, and 3-4 pN of force, for single molecules of rabbit skeletal muscle myosin in a laser trap (Finer, Simmons and Spudich 1994, Nature 368:113; https://pubmed.ncbi.nlm.nih.gov/8139653/). Abstract read */
   STROKE: 11,
