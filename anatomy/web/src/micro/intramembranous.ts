@@ -118,7 +118,7 @@ function intramembranous() {
       description: 'Osteoblasts on the surfaces of the new spongy bone become the inner, osteogenic layer of the periosteum. They lay down a protective layer of compact bone on each face (the outer and inner tables), and later make the bone thicker (appositional growth) and repair it after a fracture.' },
     { id: 'micro-im-peri', name: 'Periosteum (fibrous layer)', kind: `drawn ${IM.PERIOSTEUM_DRAWN} µm`, cls: 'ligament', color: [0.45, 0.36, 0.3], geometry: fin(peri), label: at(V(-W / 2 + 70, yPo + IM.PERIOSTEUM_DRAWN, D)),
       clue: 'The tough covering that forms on each face of the new bone, from mesenchyme condensed round it.',
-      description: 'The mesenchyme on each face of the new bone condenses into the periosteum: an outer fibrous layer of dense connective tissue and the inner osteogenic layer. In the skull, the inner periosteum lies against the dura.' },
+      description: 'The mesenchyme on each face of the new bone condenses into the periosteum: an outer fibrous layer of dense connective tissue and the inner osteogenic layer. In the skull, the periosteum of the inner surface is the outer (periosteal) layer of the dura mater, and that of the outer surface is the pericranium.' },
     { id: 'micro-im-tables', name: 'Compact bone (outer and inner tables)', kind: `later · drawn ${IM.TABLE_DRAWN} µm`, cls: 'bone', color: [0.5, 0.42, 0.3], geometry: fin(tables), label: at(V(W / 2 - 60, -yPo + 8 + IM.TABLE_DRAWN, D)),
       clue: 'Plates of dense bone laid on both faces of the spongy lattice, giving a skull bone its sandwich structure.',
       description: 'Compact bone laid by the periosteum superficial to the trabecular bone on both faces: the outer and inner tables of a skull bone. The spongy bone with red marrow between them is the diploë. At birth this is not finished: the skull is not fully ossified and the fontanelles and sutures are open, so the skull can deform during birth.' },
@@ -158,7 +158,7 @@ function steps(): Motion {
       { at: 0.58, name: 'Trabeculae and periosteum form', look: ['Periosteum (fibrous layer)', 'Osteogenic layer of the periosteum'],
         text: 'The lattice of trabeculae grows, and the mesenchyme on its two faces condenses into the periosteum; the osteoblasts on the surface of the spongy bone become its inner, osteogenic layer.' },
       { at: 0.76, name: 'Compact plates and red marrow', look: ['Compact bone (outer and inner tables)', 'Capillaries'],
-        text: 'The periosteum lays compact bone superficial to the trabecular bone on both faces: the outer and inner tables of a skull bone. The trabecular bone crowds the vessels between its struts, which condense into red marrow (the diploë). At birth the vault is still incomplete: fontanelles and open sutures let the skull deform in the birth canal.' },
+        text: 'The periosteum lays compact bone superficial to the trabecular bone on both faces: the outer and inner tables of a skull bone. The trabecular bone crowds the vessels between its struts, which condense into red marrow, in the spongy bone between the plates (the diploë). At birth the vault is still incomplete: fontanelles and open sutures let the skull deform in the birth canal.' },
     ],
     tracks: [
       { kind: 'keys', part: 'Ossification centre', glow: 0.6, keys: [{ at: 0, show: true, color: [1, 0.85, 0.4], tint: 0 }, { at: 0.06, tint: 0.7 }, { at: 0.2, tint: 0.2 }, { at: 0.3, show: false }] },

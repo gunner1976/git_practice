@@ -306,7 +306,7 @@ Three more followed in the next round, with two corrections to the scenes above:
 | Fracture healing (`fracture.ts`) | the shaft of a long bone broken across and cut along its length: cortex, marrow cavity, periosteum, dead bone at the ends, the fracture haematoma, granulation tissue, the internal (fibrocartilage) and external (cartilage and bone) calli, the hard callus of woven bone, and the remodelled bone | schematic, steps not to one time scale (said so): haematoma, inflammation and granulation tissue, soft callus, hard callus, remodelling, with the times in the captions and a readout | OpenStax 6.5 (haematoma by 6–8 h, calli from about 48 h, cartilage replaced over several weeks); Wikipedia, Bone healing, a last resort (inflammation peaks by 24 h and ends by 7 days, granulation tissue 7–14 days, remodelling from 3–4 weeks for up to 3–5 years) | the size of the shaft (22 mm, cortex 4 mm), the shapes of the clot and the calli |
 
 The corrections: the growth plate is no longer offered from bones that have none (the skull vault and face, most of the
-clavicle, the skull base, the ethmoid and the ossicles; the clavicle still offers it, for its sternal end), and the
+clavicle, the skull base (whose synchondroses are growth cartilages but not epiphyseal plates of a long bone), the ethmoid and the ossicles; the clavicle still offers it, for its sternal end), and the
 osteoclast is one size in the Bone, Growth plate and Bone remodelling scenes (drawn 80 µm, up to 100 µm in life), from
 one constant in `bone.ts`. Scrotal thermoregulation (the cremaster and dartos, the pampiniform plexus, the testes 2–4 °C
 below the core, OpenStax 27.1) is told in the captions of the hot and cold states of the temperature motion.
