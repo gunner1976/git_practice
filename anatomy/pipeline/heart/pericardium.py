@@ -22,7 +22,9 @@ How the sac is made (all in the app's frame, metres; every number is a constant 
   2. The heartbeat (web/src/bodymotion/heartbeat.ts) moves the heart and the roots of the great vessels and leaves the
      sac where it is (the fibrous pericardium is anchored). So the sac is drawn round everything the beating heart
      sweeps through, at every moment of every state of the heartbeat (exercise moves furthest), read from the
-     heartbeat's own fields (pipeline/data/heart_sweep.npz, made once from the app: see `sweep()`).
+     heartbeat's own fields (pipeline/data/heart_sweep.npz, made once from the app: see `sweep()`). The heartbeat in
+     turn reads this sac (its floor and its rims) and holds the heart inside it, so the two are worked out in turn
+     until the beat no longer crosses the sac (README, "The pericardium").
   3. Out from that by the layer of fluid (FLUID_ML over the heart's surface), smoothed.
   4. Cut where it is fused: the ascending aorta and the pulmonary trunk at the plane of the sternal angle (the floor
      of the superior mediastinum), the superior vena cava where the azygos vein joins it, the pulmonary veins a little
@@ -64,11 +66,11 @@ PV_SLEEVE_DRAWN = 0.010
 TAPER_DRAWN, EDGE_IN_DRAWN = 0.010, 0.0006
 #: The ball rolled over everything the beating heart sweeps through, to make the bag smooth (it bridges hollows
 #: narrower than twice this): metres. Drawn
-SAC_ROLL_DRAWN = 0.010
+SAC_ROLL_DRAWN = 0.006
 #: How much the surface is smoothed (a Gaussian of this width on the distance field), and how many triangles it keeps. Drawn
 SMOOTH_DRAWN, SAC_TRIS_DRAWN = 0.002, 24000
 #: Clearance kept between the sac and everything the beating heart sweeps through, on top of the fluid layer. Drawn
-CLEAR_DRAWN = 0.0015
+CLEAR_DRAWN = 0.0008
 #: Transverse sinus: the radius of the tube drawn along it at most, and how far from the walls it keeps. Drawn
 TS_RADIUS_DRAWN, TS_CLEAR_DRAWN = 0.003, 0.0008
 #: Where the transverse sinus is looked for: within the first of these behind the arteries (preferred) and the second
@@ -78,6 +80,9 @@ TS_REACH_DRAWN, TS_LOW = (0.007, 0.015), 1.325
 #: In the check of the beating heart against the sac: how close above the top of the diaphragm a crossing counts as
 #: through the floor (the base descent carries the heart's underside into the diaphragm itself). Drawn
 FLOOR_BAND_DRAWN = 0.004
+#: How far the heart's underside slides along the floor over the beat, at most (heartbeat.ts holds it off the floor and
+#: lets it slide): where the heart at rest dips into the diaphragm, the floor is taken down under it this far round. Drawn
+FLOOR_SLIDE_DRAWN = 0.008
 #: Measured volumes of the sinuses, for the cards: transverse 14.8 mL (median; IQR 6.5), length 52.8 mm; oblique
 #: 8.4 mL, entrance 33.0 mm, depth 38.2 mm; CT of 121 patients with atrial fibrillation (Burysz et al. 2023, J Clin Med
 #: 12:4320, PMC10342817; opened)
@@ -130,8 +135,10 @@ PERICARDIUM_TEXT = (
     'calcified sac stops the ventricles filling late in diastole; Kussmaul\'s sign (the neck veins rise instead of fall '
     'on breathing in) and a pericardial knock, an early diastolic sound, earlier than a third heart sound would be.\n\n'
     'In this model the sac is one see-through surface drawn round everything the beating heart passes through, a layer '
-    'of fluid out from it: {gap}. So it stands further from the heart than in life where the base of the heart moves '
-    'most. It does not move with the heartbeat (the real fibrous pericardium is anchored) and moves with breathing. The '
+    'of fluid out from it: {gap}. So it stands further from the heart than in life where the heart moves most: on an '
+    'echocardiogram a space this wide would be read as an effusion, where normally the two layers are separated only by a '
+    'film of fluid. It does not move with the heartbeat (the real fibrous pericardium is anchored) and moves with '
+    'breathing; the beating heart is held inside it (never below its floor, still where it is fused to the vessels). The '
     'atlas has no phrenic nerves or pericardiacophrenic vessels, so they are not shown on it.')
 TRANSVERSE_TEXT = (
     'A passage through the pericardial cavity, open at both ends, behind the ascending aorta and the pulmonary trunk '
@@ -356,7 +363,9 @@ def sac_field(G, H, V, D, S, AZ, body, heart, tubes, swept, report=print):
     top = ndimage.grey_closing(top, size=(31, 31))                    # pits narrower than 3 cm (the caval opening) closed over
     # where the heart at rest already dips into the diaphragm (the atlas and the fitted scan overlap by a few mm) the
     # floor goes down under it, inside the diaphragm, so the heart at rest is inside the sac everywhere
+    # (and as far round it as the beat slides its underside along the floor, FLOOR_SLIDE_DRAWN)
     has = heart.any(1); low = np.where(has, G.lo[1] + heart.argmax(1) * G.h, np.inf) - gap
+    low = ndimage.minimum_filter(low, size=2 * int(round(FLOOR_SLIDE_DRAWN / G.h)) + 1)
     floor = np.minimum(top + EDGE_IN_DRAWN, low)[:, None, :]
     phi = np.maximum(phi, floor - y)
     phi = ndimage.gaussian_filter(phi, SMOOTH_DRAWN / G.h)
@@ -468,7 +477,6 @@ def checks(G, phi, beat, H, V, D, info, report=print):
         at = {k: P[owner == i][np.argmax(w2[owner == i])] for i, k in enumerate(keys)}
         report(f'  of which away from the floor (more than {FLOOR_BAND_DRAWN * 1000:.0f} mm above the top of the diaphragm): ' + (', '.join(f'{k} {x * 1000:.1f} mm (at rest at {np.round(at[k] * 1000).astype(int).tolist()} mm)' for k, x in sorted(bad2.items(), key=lambda x: -x[1])) or 'none'))
         out['side'] = side
-        np.save('/tmp/claude-0/-home-user-git-practice/dbad85e5-b8e8-571a-8a48-531bbb2b7f3f/scratchpad/r4peri/work/worst.npy', np.c_[P, w, owner])
         bad = {k: w for k, w in worst.items() if w > 0}
         report(f'over the beat ({len(beat.pairs)} moments, all states): {len(bad)} of {len(worst)} structures cross the sac at some moment: ' + (', '.join(f'{k} {w * 1000:.1f} mm' for k, w in sorted(bad.items(), key=lambda x: -x[1])) or 'none'))
         out['beat'] = worst
@@ -482,7 +490,7 @@ def checks(G, phi, beat, H, V, D, info, report=print):
 
 def main(work, install=False):
     G, H, V, D, S, AZ, body, heart, tubes = build_sac(work, cache=os.path.join(work, 'body.npz'))
-    cache = os.path.join(HERE, '..', 'data', 'heart_sweep.npz')
+    cache = os.environ.get('HEART_SWEEP') or os.path.join(HERE, '..', 'data', 'heart_sweep.npz')   # (another file, to try a changed beat)
     fields = os.path.join(work, 'fields.json')
     beat = Beat(json.load(open(fields))) if os.path.exists(fields) else None
     if beat and not os.path.exists(cache):

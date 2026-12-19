@@ -26,15 +26,24 @@ const W = {
   MUSCLE: 40,
   /** capillary, and an acinus of the gland. measured: capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 8, ACINUS: 40,
+  /** pulmonary neuroendocrine cells. measured: "0.41% of all epithelial cells in the conducting airway, but are absent from the alveoli" (Boers et al. 1996, as reviewed by Noguchi, Furukawa and Morimoto 2020, Dis Model Mech 13:dmm046920; https://pmc.ncbi.nlm.nih.gov/articles/PMC7774893/); solitary, or clustered as neuroepithelial bodies (NEBs) near branch points, with dense-core vesicles of serotonin, CGRP and other peptides, innervated by vagal afferent fibres that lose their myelin and enter the cluster; they sense O2, CO2 and stretch; aberrant clusters in small-cell lung cancer (same review). Drawn: one neuroepithelial body of NEB_CELLS_DRAWN cells and one solitary cell, where a patch this size would hold one or two solitary cells; each drawn as a flask on the basement membrane with a thin neck to the surface */
+  PNEC_PCT: 0.41, NEB_CELLS_DRAWN: 5,
 };
 
 function airway() {
   const { U } = W, rand = rng(37), X = 150, Z = 50, yb = -W.EPI, ym = yb - (W.TO_CART - W.EPI - W.MUSCLE - W.GLANDS_DRAWN), yg = ym - W.MUSCLE, yc = yg - W.GLANDS_DRAWN;
   const cil: THREE.BufferGeometry[] = [], cells: THREE.BufferGeometry[] = [], gob: THREE.BufferGeometry[] = [], basal: THREE.BufferGeometry[] = [];
   let gAt = V(0, 0, -99), bAt = V(0, 0, -99);
-  const duct = V(96, 0, 12);
+  const duct = V(96, 0, 12), neb = V(-34, 0, 43), lone = V(52, 0, 45);
+  // the neuroendocrine cells: a cluster (a neuroepithelial body) and one alone, each a flask on the basement membrane with
+  // a thin neck to the surface and its dense-core vesicles gathered at the base; a sensory nerve fibre climbing into the cluster
+  const pnec: THREE.BufferGeometry[] = [], dcv: THREE.BufferGeometry[] = [];
+  const flask = (c: THREE.Vector3) => { pnec.push(blob(3.4, 7, 3.4, c.x, yb + 7.5, c.z, 8), stick(V(c.x, yb + 12, c.z), V(c.x, 0, c.z), 0.9, 5)); for (let k = 0; k < 6; k++) dcv.push(blob(0.7, 0.7, 0.7, c.x + (rand() - 0.5) * 4, yb + 2.5 + rand() * 3, c.z + (rand() - 0.5) * 4, 5)); };
+  for (let k = 0; k < W.NEB_CELLS_DRAWN; k++) { const a = (k / W.NEB_CELLS_DRAWN) * 2 * Math.PI; flask(V(neb.x + (k ? 5.5 * Math.cos(a) : 0), 0, neb.z + (k ? 5.5 * Math.sin(a) : 0))); }
+  flask(lone);
+  const nerve = tube([V(neb.x - 30, yb - 46, neb.z + 6), V(neb.x - 14, yb - 26, neb.z + 2), V(neb.x - 3, yb - 6, neb.z), V(neb.x, yb + 4, neb.z)], 0.9, 6, 4);
   for (let i = 0, x = -X + 4.2; x < X; x += W.CELL, i++) for (let j = 0, z = -Z + 4.2; z < Z; z += W.CELL, j++) {
-    if (Math.hypot(x - duct.x, z - duct.z) < 9) continue;
+    if (Math.hypot(x - duct.x, z - duct.z) < 9 || Math.hypot(x - neb.x, z - neb.z) < 10 || Math.hypot(x - lone.x, z - lone.z) < 4.5) continue;
     if (rand() < 1 / W.GOBLET_IN) { gob.push(stick(V(x, yb, z), V(x, -20, z), 1.8, 6, true, 4), blob(4.1, 10, 4.1, x, -10, z, 8)); if (z > gAt.z) gAt = V(x, -12, z + 4.1); }
     else {
       cells.push(stick(V(x, yb, z), V(x, 0, z), 2.4, 6, true, 4));
@@ -66,6 +75,15 @@ function airway() {
     { id: 'micro-aw-basal', name: 'Basal cells', kind: 'stem cells', cls: 'organ', color: [0.5, 0.35, 0.65], geometry: fin(merge(basal)), label: at(bAt.x, bAt.y, bAt.z),
       clue: 'Small cells sitting on the basement membrane that do not reach the surface: the stem cells that replace the others.',
       description: 'Small cells on the basement membrane that do not reach the surface. They are the stem cells of the lining and replace the ciliated and goblet cells.' },
+    { id: 'micro-aw-pnec', name: 'Pulmonary neuroendocrine cells', kind: `${W.PNEC_PCT} % of the lining's cells`, cls: 'nerve', color: [0.95, 0.8, 0.25], geometry: fin(merge(pnec)), label: at(neb.x, yb + 10, neb.z + 6),
+      clue: 'Rare flask-shaped cells on the basement membrane, alone or in small clusters near where airways branch, full of granules of serotonin and peptides at their base and touched by sensory nerves. They sense oxygen in the air.',
+      description: `Pulmonary neuroendocrine cells (PNECs): about ${W.PNEC_PCT} % of the cells lining the conducting airways, absent from the alveoli. They lie on the basement membrane, alone or clustered as neuroepithelial bodies (NEBs), often near branch points, with a thin neck reaching the air. Their dense-core vesicles hold serotonin, calcitonin gene-related peptide (CGRP) and other peptides, released from the base. They sense the air: low oxygen, carbon dioxide and acid, stretch, nicotine; and they signal to nerves, to the immune cells of the airway and to nearby smooth muscle and vessels. Vagal sensory fibres lose their myelin and branch into the bodies. They are the cell type of origin proposed for small-cell lung cancer and carcinoid tumours, and large clusters are seen in those tumours (Noguchi et al. 2020, Dis Model Mech). Drawn: one body of ${W.NEB_CELLS_DRAWN} cells and one solitary cell, more than a patch this size would usually hold.` },
+    { id: 'micro-aw-dcv', name: 'Dense-core vesicles (serotonin, CGRP)', kind: 'at the base of the neuroendocrine cells', cls: 'endocrine', color: [0.9, 0.45, 0.2], geometry: fin(merge(dcv)), label: at(lone.x + 3, yb + 4, lone.z + 3),
+      clue: 'Granules gathered at the base of the oxygen-sensing cells, released towards the nerves and vessels beneath, not into the air.',
+      description: 'Dense-core vesicles: the secretory granules of neuroendocrine cells, stained by chromogranin A. In PNECs they hold serotonin (5-HT), CGRP and other peptides and are released from the base of the cell, towards the sensory nerves, the vessels and the immune cells beneath, when the cell senses hypoxia or a chemical. Drawn hugely too large: they are a fraction of a micrometre.' },
+    { id: 'micro-aw-nebnerve', name: 'Sensory nerve fibre (vagal)', kind: 'into the neuroepithelial body', cls: 'nerve', color: [0.95, 0.9, 0.55], geometry: fin(nerve), label: at(neb.x - 14, yb - 26, neb.z + 3),
+      clue: 'An axon of the vagus, carrying signals towards the brainstem, that climbs through the loose tissue and branches into the cluster of neuroendocrine cells.',
+      description: 'A vagal afferent fibre (its cell body in the nodose ganglion). Near the neuroepithelial body it loses its myelin sheath and branches into the epithelium, so that what the cells sense reaches the brainstem. Spinal sensory fibres containing CGRP touch the base of the same bodies (Noguchi et al. 2020). Drawn as one plain tube.' },
     { id: 'micro-aw-mucus', name: 'Mucus', kind: 'rafts on the tips of the cilia', cls: 'organ', color: [0.45, 0.6, 0.4], geometry: fin(merge(mucus)), label: at(20, W.CILIA[0] + 4.6, -18 + 20),
       clue: 'A sticky layer riding on the tips of the cilia, over a thin watery layer in which they beat. It traps dust and microbes, and holds antibodies and enzymes that attack them.',
       description: 'A sticky gel of mucins and water floating on a thin watery layer in which the cilia beat. It traps particles and holds lysozyme and IgA. If the watery layer is lost, as in cystic fibrosis (a faulty chloride channel, CFTR), the mucus is too thick to move and infections follow. In life it is a nearly continuous sheet; patches are drawn so that the cilia can be seen.' },
@@ -89,6 +107,7 @@ function airway() {
     `Scale: ${Math.round(U * 1e6)} times life size in every direction, except the width of the cilia. The lining is ${W.EPI} µm tall; a cilium is ${W.CILIA[0]} µm long.`,
     `Not to scale: the cilia are drawn ${W.CILIA_DRAWN} times too thick (they are ${W.CILIA[1]} µm), and nine on each cell where there are 200 to 300. Only the top of the cartilage plate is drawn: in a main bronchus a plate is about 1 mm thick.`,
     'From the air inwards: mucus, cilia, the lining, loose tissue with capillaries, smooth muscle, glands, cartilage. Simplified: the cells are plain columns, and the loose tissue between the layers is not drawn.',
+    `Not in proportion: neuroendocrine cells are about ${W.PNEC_PCT} % of the lining's cells, so a patch this size would usually hold one or two alone; a cluster (a neuroepithelial body) of ${W.NEB_CELLS_DRAWN} is drawn as well, and their granules hugely too large.`,
   ];
   return { parts, facts };
 }
@@ -147,7 +166,7 @@ function clearance(): Motion {
 
 export const scene: MicroScene = {
   key: 'airway', title: 'Airway wall: cilia and mucus', view: [0.3, 0.3, 1], study: ['respiratory'], organ: ['Lungs and airway'], build: airway, motion: clearance(),
-  names: ["Cilia", "Ciliated cells", "Goblet cells", "Basal cells", "Mucus", "Capillaries", "Smooth muscle", "Mucous gland", "Cartilage", "Chondrocytes"],
+  names: ["Cilia", "Ciliated cells", "Goblet cells", "Basal cells", "Pulmonary neuroendocrine cells", "Dense-core vesicles (serotonin, CGRP)", "Sensory nerve fibre (vagal)", "Mucus", "Capillaries", "Smooth muscle", "Mucous gland", "Cartilage", "Chondrocytes"],
   of: (o) => /^trachea|bronch/i.test(o.name),
-  blurb: 'A block of the wall of a bronchus: the ciliated lining with its goblet cells and mucus, and the muscle, gland and cartilage beneath.',
+  blurb: 'A block of the wall of a bronchus: the ciliated lining with its goblet cells and mucus, its rare oxygen-sensing neuroendocrine cells, and the muscle, gland and cartilage beneath.',
 };

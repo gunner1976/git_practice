@@ -1,8 +1,8 @@
-// What the heartbeat does, for pericardium.py: for every state of the heartbeat, the lattice of each of its two
-// fields and the factor each is applied with at 201 moments of the beat. Open the app at #circulatory, wait until it
-// has loaded, paste this into the browser's console, and save what it downloads as <work>/fields.json. Run
-// pericardium.py with it once: it then keeps what the beat sweeps through as pipeline/data/heart_sweep.npz (delete that
-// file to work it out again, e.g. after the heartbeat or the heart changes).
+// What the heartbeat does, for pericardium.py, from the running app: for every state of the heartbeat, the lattice of each
+// of its two fields and the factor each is applied with at 201 moments of the beat. Open the app at #circulatory, wait until
+// it has loaded, paste this into the browser's console, and save what it downloads as <work>/fields.json. (fields.ts does the
+// same in node, without a browser.) Run pericardium.py with it once: it then keeps what the beat sweeps through as
+// pipeline/data/heart_sweep.npz (delete that file to work it out again, e.g. after the heartbeat or the heart changes).
 (async () => {
   const A = window.anatomy, m = A.motion, e = m.engine, out = {};
   const b64 = (F) => { let s = ''; const b = new Uint8Array(F.buffer, F.byteOffset, F.byteLength); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };

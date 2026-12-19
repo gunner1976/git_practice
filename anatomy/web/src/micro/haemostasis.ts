@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { blob, rng, merge, stick, tube, V, type MicroPart, type MicroScene, type Motion, type Vec3, type Track } from './kit.ts';
 
 /**
- * Haemostasis: how a hole in a small vessel is stopped. A cut-away of a small vein, torn in the middle, with the
+ * Haemostasis: how a hole in a small vessel is stopped. A cut-away of an arteriole, torn in the middle, with the
  * platelets that stick to the exposed collagen, the plug they make, and the fibrin that holds it. In micrometres, then
  * enlarged by one factor. The cells and the vessel are built to measured sizes; the molecules named in the captions
  * (von Willebrand factor, fibrinogen, fibrin, the clotting factors) are far smaller than the cells and are drawn as
@@ -11,8 +11,10 @@ import { blob, rng, merge, stick, tube, V, type MicroPart, type MicroScene, type
 const H = {
   /** metres of the scene per micrometre: 3000 times life size */
   U: 3e-3,
-  /** the vessel: across. measured: a venule is generally 8-100 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels); 44 um is the figure the Blood scene uses, so the two agree */
-  VESSEL: 44,
+  /** the vessel: an arteriole, its lumen across. measured: "With a lumen averaging 30 micrometers or less in diameter, arterioles are critical in slowing down—or resisting—blood flow"; "The tunica media is restricted to one or two smooth muscle cell layers in thickness" (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels). An arteriole, not a venule, because vascular spasm is the response of a muscular vessel and von Willebrand factor is needed where the flow is fast, above about 1,000 per second (Bryckaert et al. 2015, as the vWF part says). The Blood scene's vessel is a 44 um venule */
+  VESSEL: 30,
+  /** the arteriole's wall. measured: endothelial cells "have an overall thickness of 0.2 to 0.5 µm, except at the area of the cell nucleus"; "Smooth muscle in feeding arterioles is arranged in 1 to 2 layers, which appear to wrap around the vascular circumference"; the adventitia holds fibroblasts and longitudinal collagen, with nerve endings about 5 µm out from the smooth muscle (Rahman, Siddik and Christensen, Anatomy, Arterioles, StatPearls, NBK555921). Drawn: the lining 0.5 um, each layer of muscle 2 um thick, the adventitia 1.5 um (no thickness for these was found in the sources opened) */
+  LINING: 0.5, MUSCLE_LAYERS: 2, MUSCLE_LAYER_DRAWN: 2, ADVENTITIA_DRAWN: 1.5,
   /** platelet: across. measured: platelets are 2-4 um in diameter (OpenStax Anatomy and Physiology 2e, section 18.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets) */
   PLATELET: 2.5,
   /** how many platelets in a microlitre of blood, and how long one lives. measured: "about 150,000 to 450,000 per microlitre" (OpenStax 18.4, as above); "their average lifespan in humans is about 10 days" (Paez Espinosa et al. 2012, Thrombosis 2012:173124; https://pmc.ncbi.nlm.nih.gov/articles/PMC3236360/) */
@@ -39,12 +41,17 @@ const LEN = 84;
 
 function haemostasis() {
   const { U } = H, rand = rng(29), VR = H.VESSEL / 2, pr = H.PLATELET / 2;
-  // the far half of the vessel, in two pieces with the tear between them; the lining inside it, and muscle rings outside
+  // the far half of the vessel, in two pieces with the tear between them: the lining, then the media's smooth muscle cells
+  // wrapped round it side by side in two continuous layers, then the adventitia outside
   const wallPiece = (x0: number, x1: number, r: number) => new THREE.CylinderGeometry(r, r, x1 - x0, 32, 2, true, Math.PI * 0.5, Math.PI).rotateZ(Math.PI / 2).translate((x0 + x1) / 2, 0, 0);
-  const wall = merge([wallPiece(-LEN / 2, TEAR[0], VR + 2.2), wallPiece(TEAR[1], LEN / 2, VR + 2.2)]);
+  const media = H.MUSCLE_LAYERS * H.MUSCLE_LAYER_DRAWN, outer = VR + H.LINING + media + H.ADVENTITIA_DRAWN;
+  const wall = merge([wallPiece(-LEN / 2, TEAR[0], outer), wallPiece(TEAR[1], LEN / 2, outer)]);
   const lining = merge([wallPiece(-LEN / 2, TEAR[0], VR), wallPiece(TEAR[1], LEN / 2, VR)]);
-  const rings: THREE.BufferGeometry[] = [];
-  for (let x = -LEN / 2 + 5; x < LEN / 2 - 3; x += 9) { if (x > TEAR[0] - 3 && x < TEAR[1] + 3) continue; rings.push(new THREE.TorusGeometry(VR + 3.0, 0.9, 6, 36).rotateY(Math.PI / 2).translate(x, 0, 0)); }
+  const rings: THREE.BufferGeometry[] = [], mr = H.MUSCLE_LAYER_DRAWN / 2;
+  for (let layer = 0; layer < H.MUSCLE_LAYERS; layer++) for (let x = -LEN / 2 + mr; x < LEN / 2 - mr / 2; x += 2 * mr) {
+    if (x > TEAR[0] - mr && x < TEAR[1] + mr) continue;
+    rings.push(new THREE.TorusGeometry(VR + H.LINING + mr * (1 + 2 * layer), mr * 0.98, 5, 20, Math.PI).rotateZ(-Math.PI / 2).rotateY(Math.PI / 2).translate(x + layer * mr, 0, 0));
+  }
   // the collagen under the lining, laid bare in the tear: wavy fibres across the gap, a little outside the lumen
   const collagen: THREE.BufferGeometry[] = [];
   for (let k = 0; k < 7; k++) {
@@ -54,7 +61,7 @@ function haemostasis() {
   }
   // tissue factor: on the cells outside the torn wall
   const tf: THREE.BufferGeometry[] = [];
-  for (let k = 0; k < 14; k++) { const a = Math.PI * (1 + rand()), r = VR + 3 + rand() * 2, x = TEAR[0] - 6 + rand() * (TEAR[1] - TEAR[0] + 12); tf.push(blob(0.5, 0.5, 0.5, x, r * Math.cos(a), r * Math.sin(a), 8)); }
+  for (let k = 0; k < 14; k++) { const a = Math.PI * (1 + rand()), r = outer + 0.6 + rand() * 2, x = TEAR[0] - 6 + rand() * (TEAR[1] - TEAR[0] + 12); tf.push(blob(0.5, 0.5, 0.5, x, r * Math.cos(a), r * Math.sin(a), 8)); }
   // von Willebrand factor: long strands unrolled from the collagen into the lumen
   const vwf: THREE.BufferGeometry[] = [];
   for (let k = 0; k < 5; k++) {
@@ -89,13 +96,13 @@ function haemostasis() {
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
   const um = (v: number) => `${v} µm`;
   const parts: MicroPart[] = [
-    { id: 'micro-hs-wall', name: 'Vessel wall', kind: `a small vein ${um(H.VESSEL)} across, torn`, cls: 'vein', color: [0.45, 0.25, 0.4], geometry: fin(wall), open: true, label: at(V(-LEN * 0.35, VR * 0.7, -VR * 0.8)),
-      clue: 'The tube that has been torn. Half of it is drawn, cut away lengthwise, with a gap in the middle where it is open to the tissue.',
-      description: `A small vein, ${H.VESSEL} µm across, with a stretch of its wall missing: the injury. Half the vessel is drawn so that the inside can be seen. Everything that follows happens at the edge of this hole, where blood meets what normally lies under the lining.` },
-    { id: 'micro-hs-muscle', name: 'Smooth muscle of the wall', kind: `spasm lasts up to ${H.SPASM_MIN} minutes`, cls: 'muscle', color: [0.55, 0.2, 0.25], geometry: fin(merge(rings)), label: at(V(-LEN * 0.25, VR + 3.4, -1)),
-      clue: 'Rings of muscle in the wall. Their sudden, hard contraction is the first answer to an injury: it narrows the vessel and cuts the flow at once.',
-      description: `The smooth muscle of the vessel wall. Vascular spasm is the first of the three steps of haemostasis: the muscle contracts hard, narrowing the vessel and slowing the loss of blood. It is set off by endothelins released by the damaged lining, by pain endings, and by thromboxane A₂ from the platelets themselves, and lasts up to about ${H.SPASM_MIN} minutes, sometimes hours (OpenStax 18.5; Palta et al. 2014, Indian J Anaesth 58:515).` },
-    { id: 'micro-hs-lining', name: 'Endothelium (the lining)', kind: 'one layer of flat cells', cls: 'vein', color: [0.5, 0.33, 0.5], geometry: fin(lining), open: true, label: at(V(LEN * 0.3, VR * 0.5, -VR * 0.7)),
+    { id: 'micro-hs-wall', name: 'Vessel wall', kind: `an arteriole, lumen ${um(H.VESSEL)} across, torn`, cls: 'artery', color: [0.62, 0.3, 0.3], geometry: fin(wall), open: true, label: at(V(-LEN * 0.35, VR * 0.7, -VR * 0.8)),
+      clue: 'The tube that has been torn: a small artery that leads on to capillaries, its wall mostly muscle. Half of it is drawn, cut away lengthwise, with a gap in the middle where it is open to the tissue.',
+      description: `An arteriole, its lumen ${H.VESSEL} µm across (arterioles average 30 µm or less: OpenStax 20.1), with a stretch of its wall missing: the injury. Its wall has the three coats of every artery, thinned: the endothelium (${H.LINING} µm or less), a media of ${H.MUSCLE_LAYERS} layers of smooth muscle cells wrapped round the lumen, and an adventitia of collagen and fibroblasts, drawn here as the outer skin. Half the vessel is drawn so that the inside can be seen. An arteriole is drawn because two steps of haemostasis belong to it: the muscle's spasm, and platelets caught by von Willebrand factor in fast flow. Everything that follows happens at the edge of this hole, where blood meets what normally lies under the lining.` },
+    { id: 'micro-hs-muscle', name: 'Smooth muscle (tunica media)', kind: `${H.MUSCLE_LAYERS} layers · spasm lasts up to ${H.SPASM_MIN} minutes`, cls: 'muscle', color: [0.55, 0.2, 0.25], geometry: fin(merge(rings)), label: at(V(-LEN * 0.25, VR + 3.4, -1)),
+      clue: 'One or two layers of contractile cells wrapped round the lumen. Their sudden, hard contraction is the first answer to an injury: it narrows the vessel and cuts the flow at once.',
+      description: `The media of the arteriole: ${H.MUSCLE_LAYERS} layers of smooth muscle cells wrapped round its circumference (Rahman et al., StatPearls), drawn as rings side by side, each layer ${H.MUSCLE_LAYER_DRAWN} µm thick (drawn). Arterioles are where the body's vascular resistance is set, by this muscle's tone. Vascular spasm is the first of the three steps of haemostasis: the muscle contracts hard, narrowing the vessel and slowing the loss of blood. It is set off by endothelins released by the damaged lining, by pain endings, and by thromboxane A₂ from the platelets themselves, and lasts up to about ${H.SPASM_MIN} minutes, sometimes hours (OpenStax 18.5; Palta et al. 2014, Indian J Anaesth 58:515). The wall of a venule has only "a thin middle layer with a few muscle cells" (OpenStax 20.1), which is why the spasm is drawn on an arteriole.` },
+    { id: 'micro-hs-lining', name: 'Endothelium (the lining)', kind: `one layer of flat cells, ${H.LINING} µm or thinner`, cls: 'artery', color: [0.5, 0.33, 0.5], geometry: fin(lining), open: true, label: at(V(LEN * 0.3, VR * 0.5, -VR * 0.7)),
       clue: 'While it is whole, nothing clots on it: it releases nitric oxide and prostacyclin, carries heparin-like sugars, and hides what lies beneath. The clotting story begins where it is broken.',
       description: 'The single layer of flat cells that lines every vessel. An intact endothelium is actively anti-thrombotic: it releases prostacyclin and nitric oxide (which keep platelets apart and vessels open), carries heparan sulphate that switches on antithrombin, and separates the blood from the collagen and tissue factor beneath. Haemostasis starts because that barrier is broken, which is also why a clot inside an intact vessel (thrombosis) needs some other trigger: stasis, damage to the lining, or a tendency of the blood to clot (Virchow\'s triad).' },
     { id: 'micro-hs-collagen', name: 'Exposed collagen (subendothelium)', kind: 'what platelets stick to', cls: 'fascia', color: [0.72, 0.6, 0.38], geometry: fin(merge(collagen)), label: at(V(TEAR[0] - 2, -(VR + 2), 1)),
@@ -121,10 +128,10 @@ function haemostasis() {
       description: `Tissue factor (thromboplastin, factor III): a membrane protein of the cells around the vessel and of damaged cells, which binds factor VII and turns it into VIIa. That complex, with calcium, activates factor X — and also factor IX, which is why the two classical arms are not really separate. The extrinsic (tissue factor) arm is the quick one, finished in ${H.EXTRINSIC}; the intrinsic (contact) arm, XII → XI → IX, with VIII as cofactor, takes ${H.INTRINSIC} and mainly amplifies what tissue factor started (OpenStax 18.5; Thiruvenkatarajan et al. 2014).` },
     { id: 'micro-hs-trapped', name: 'Red cells caught in the clot', kind: `${um(H.RBC[0])} across`, cls: 'artery', color: [0.68, 0.1, 0.08], geometry: fin(merge(caught)), label: at(V(TEAR[0] + 3, VR * 0.45 + 2, 2)),
       clue: 'They take no active part: the net simply catches them, which is what makes the clot red.',
-      description: 'Red cells caught in the fibrin. They play no part in making the clot, but they are most of its bulk and all of its colour (a clot formed in still blood, as in a vein, is red; one formed in fast arterial flow is mostly platelets and fibrin, and looks pale).' },
+      description: 'Red cells caught in the fibrin. They play no part in making the clot, but they are most of its bulk and all of its colour (a clot formed in still blood, as in a vein, is red; one formed in fast arterial flow, as here, is mostly platelets and fibrin, and looks pale: few red cells are drawn in it).' },
   ];
   const facts = [
-    `Scale: ${Math.round(U * 1e6).toLocaleString()} times life size in every direction. The vessel is ${H.VESSEL} µm across, a platelet ${H.PLATELET} µm, a red cell ${H.RBC[0]} µm.`,
+    `Scale: ${Math.round(U * 1e6).toLocaleString()} times life size in every direction. The vessel is an arteriole with a lumen ${H.VESSEL} µm across (OpenStax: 30 µm or less on average), a platelet ${H.PLATELET} µm, a red cell ${H.RBC[0]} µm. The lining's thickness and the number of muscle layers are sourced (StatPearls, Anatomy, Arterioles); the thickness of each muscle layer and of the adventitia is drawn.`,
     `Off scale, said plainly: von Willebrand factor, fibrinogen and fibrin are molecules, tens of nanometres long, far thinner than anything that can be drawn beside a cell. The strands here are ${H.STRAND_DRAWN} and ${H.FIBRIN_DRAWN} µm thick — hundreds of times too thick — and how many there are, and where each runs, is drawn. The clotting factors themselves are not drawn at all: they are named in the captions.`,
     `Not in proportion: ${H.PLUG_DRAWN} platelets are drawn in the plug and ${H.FREE_DRAWN} floating free, where a plug over a hole this size holds many more; the spikes of an activated platelet are drawn as plain rods.`,
     `Half the vessel is drawn, cut away lengthwise, and the missing stretch of wall (${TEAR[1] - TEAR[0]} µm) is the injury.`,
@@ -145,7 +152,7 @@ function clotting(): Motion {
     const out: Track[] = [
       // the spasm: the wall and its muscle draw in, then slowly let go
       { kind: 'deform', part: 'Vessel wall', mode: 'radial', about: 'axis', origin: [-LEN / 2, 0, 0], axis: [1, 0, 0], length: LEN, curve: narrow, amount: 0.16 },
-      { kind: 'deform', part: 'Smooth muscle of the wall', mode: 'radial', about: 'axis', origin: [-LEN / 2, 0, 0], axis: [1, 0, 0], length: LEN, curve: narrow, amount: 0.16 },
+      { kind: 'deform', part: 'Smooth muscle (tunica media)', mode: 'radial', about: 'axis', origin: [-LEN / 2, 0, 0], axis: [1, 0, 0], length: LEN, curve: narrow, amount: 0.16 },
       // what appears, in order: the bridge, the plug, the bridges between platelets, the fibrin
       { kind: 'keys', part: 'Von Willebrand factor', keys: [{ at: 0, show: false }, { at: 0.14, show: true, ease: 'step' }] },
       { kind: 'keys', part: 'Activated platelets (the plug)', keys: [{ at: 0, show: false }, { at: 0.2, show: true, ease: 'step' }] },
@@ -174,8 +181,8 @@ function clotting(): Motion {
     note: 'A diagram of the sequence, drawn on a vessel and cells built to measured sizes. Nothing here is filmed or computed: the spasm, the movement of the platelets, the strands and the mesh are drawn, and the molecules named in the captions are far too small to show beside the cells. Every time and every range shown is a published one (OpenStax 18.5; Palta et al. 2014; Thiruvenkatarajan et al. 2014; Paez Espinosa et al. 2012).',
     scale: `The steps are shown at equal length and are nothing like equal in life: spasm begins at once and lasts up to ${H.SPASM_MIN} minutes; platelets stick and the plug forms within seconds to minutes; the extrinsic arm of the cascade is finished in ${H.EXTRINSIC} and the intrinsic arm in ${H.INTRINSIC}; cross-linking and retraction take minutes to hours; and the clot is dissolved over days as the vessel heals.`,
     phases: [
-      { at: 0, name: 'Vessel spasm', look: ['Smooth muscle of the wall', 'Vessel wall'], frame: [[-LEN / 2, -VR - 8, -VR - 8], [LEN / 2, VR + 8, VR + 8]],
-        text: `The torn vessel's smooth muscle contracts hard and narrows it, which slows the bleeding at once: the first of the three steps. Endothelins from the damaged lining, signals from pain endings and thromboxane A₂ from the platelets keep it going for up to about ${H.SPASM_MIN} minutes.` },
+      { at: 0, name: 'Vessel spasm', look: ['Smooth muscle (tunica media)', 'Vessel wall'], frame: [[-LEN / 2, -VR - 8, -VR - 8], [LEN / 2, VR + 8, VR + 8]],
+        text: `The torn arteriole's smooth muscle contracts hard and narrows it, which slows the bleeding at once: the first of the three steps, and one that only a vessel with a muscular wall can make. Endothelins from the damaged lining, signals from pain endings and thromboxane A₂ from the platelets keep it going for up to about ${H.SPASM_MIN} minutes.` },
       { at: 0.14, name: 'Platelet adhesion: von Willebrand factor and GPIb', look: ['Exposed collagen (subendothelium)', 'Von Willebrand factor'], frame: plug,
         text: 'Blood now touches the collagen under the lining. Von Willebrand factor unrolls on it in the fast flow and holds platelets by their glycoprotein Ib receptor, while the platelets also grip the collagen directly. This is adhesion: the platelets stop and stick, and that is enough to switch them on.' },
       { at: 0.26, name: 'Activation: shape change and the granules', look: ['Activated platelets (the plug)', 'Platelets (resting discs)'], frame: plug,
@@ -195,7 +202,7 @@ function clotting(): Motion {
 
 export const scene: MicroScene = {
   key: 'haemostasis', title: 'Haemostasis: stopping a bleed', view: [0.15, 0.45, 1], study: ['circulatory'], build: haemostasis, motion: clotting(),
-  names: ["Vessel wall", "Smooth muscle of the wall", "Endothelium (the lining)", "Exposed collagen (subendothelium)", "Von Willebrand factor", "Platelets (resting discs)", "Activated platelets (the plug)", "Fibrinogen bridges (GPIIb/IIIa)", "Fibrin mesh", "Tissue factor (factor III)", "Red cells caught in the clot"],
+  names: ["Vessel wall", "Smooth muscle (tunica media)", "Endothelium (the lining)", "Exposed collagen (subendothelium)", "Von Willebrand factor", "Platelets (resting discs)", "Activated platelets (the plug)", "Fibrinogen bridges (GPIIb/IIIa)", "Fibrin mesh", "Tissue factor (factor III)", "Red cells caught in the clot"],
   of: () => false,
-  blurb: 'A torn small vein and the three steps that stop it: spasm, platelets sticking to the bared collagen through von Willebrand factor and piling into a plug, and the cascade that lays a cross-linked fibrin mesh over it — with the tests and the drugs that act at each step.',
+  blurb: 'A torn arteriole and the three steps that stop it: spasm, platelets sticking to the bared collagen through von Willebrand factor and piling into a plug, and the cascade that lays a cross-linked fibrin mesh over it — with the tests and the drugs that act at each step.',
 };

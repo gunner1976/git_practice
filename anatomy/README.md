@@ -604,6 +604,20 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   volumes change by 1 to 6 %, and the atria are stretched as the base pulls them down, as they are in life). The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
   ventricles' field is the share of the end-diastolic volume ejected, over the resting fraction, so the picture moves
   further in exercise and less in heart failure.
+- **Held by the pericardium.** The fibrous pericardium is fused to the central tendon of the diaphragm and to the great
+  vessels, and does not move with the beat (StatPearls, Anatomy, Thorax, Pericardium). So both fields are worked out
+  against the modelled sac (see "The pericardium" under "The heart"), read from the loaded `Pericardium` mesh: its floor
+  (its lowest point over each column of the lattice) and its rims (where it is open round a vessel). No point of either
+  field is moved below the floor, less 1.5 mm, at the largest share any state applies it with (exercise for the
+  ventricles; the atria at their fullest and emptiest); the downward part of the move is taken away smoothly as a point
+  nears the floor and the slide along it is kept, following the floor's slope where it lies within 6 mm of it, so the
+  inferior wall slides on the diaphragm and the apex hardly moves, as in life; the two fields are at their largest
+  together (the base down, the atria full) and share the height. Within 8 mm of a rim nothing moves, rising to the
+  whole move 30 mm away. And within 10 mm of the pulmonary valve the right ventricle's move is drawn at half, rising to
+  the whole of it by 30 mm: in the right ventricle's frame (apex to tricuspid valve) the outflow tract would otherwise
+  come down as far as the tricuspid ring and leave its walls behind (drawn). All these distances are drawn
+  (`PIN_NEAR_DRAWN`, `PIN_FAR_DRAWN`, `FLOOR_MARGIN_DRAWN`, `OUTFLOW_DRAWN`). When the sac is not loaded the fields are not
+  held (and the beat is built again when it loads, since `Pericardium` is in what the heartbeat waits for).
 - **The impulse and the valves.** `deform` tracks in colour mode: the SA node flashes; a front crosses both atria from
   it, at the speed that brings it to the AV node in 50 ms; the AV node glows for its delay; then the bundle of His, the
   bundle branches (from His to the apex), the Purkinje fibres, and the ventricles during the QRS as a front spreading
@@ -612,18 +626,46 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   together), so the leaflets cannot be moved: a valve is drawn green while open. Sixteen shader slots exactly: two
   fields, four chambers, four valves, six parts of the conducting system (the septum is its own mesh and is not
   coloured: no slot is left; the front in the two ventricles starts at its left face).
-- **The five states.** 01 at rest (75 a minute); 02 exercise (150 a minute and a stroke volume of 130 mL, OpenStax;
+- **The states.** 01 at rest (75 a minute); 02 exercise (150 a minute and a stroke volume of 130 mL, OpenStax;
   systole and diastole share the beat as measured at peak exercise by Bombardini et al. 2008, so diastole shortens far
   more than systole; EDV, blood pressure and PR drawn); 03 aortic stenosis and 04 heart failure with reduced ejection
   fraction, both labelled **schematic**: examples whose thresholds are StatPearls' (severe stenosis a mean gradient of
   40 mmHg or more; HFrEF an ejection fraction of 40 % or less) and whose numbers are drawn, with the resting curves grey
-  behind them, an ejection murmur and S4, or S3, marked; 05 phase by phase, the resting beat with its five phases
+  behind them, an ejection murmur and S4, or S3, marked; 05 raised preload and 06 raised afterload (below); 07 phase by
+  phase, the resting beat with its five phases
   (atrial systole, isovolumetric contraction, ejection, isovolumetric relaxation, filling) stretched to 4 s each;
-  06 right heart and JVP, the resting beat's right side: right ventricle 25/4, pulmonary artery 25/9 (mean 15) and the
+  08 right heart and JVP, the resting beat's right side: right ventricle 25/4, pulmonary artery 25/9 (mean 15) and the
   right atrium's mean of 3 mmHg (Merck's table of normal pressures, after Fowler 1980), the central venous pressure
   with its a, c, x, v and y named where they fall (LITFL; Stanford Medicine 25 for their timing and the bedside signs),
   and the pulmonary vascular resistance computed from the curves; the wave heights are drawn. The right atrial mean is
-  `RAP_REST_MMHG` in circulation.ts, which pressure.ts also uses for TPR = (MAP − RAP) / CO.
+  `RAP_REST_MMHG` in circulation.ts, which pressure.ts also uses for TPR = (MAP − RAP) / CO; 09 S2 splitting and
+  10 murmurs (below); 11 and 12 blood round the body.
+- **Preload, afterload and contractility on the loop.** The loop at rest, in exercise, in heart failure and in the two
+  new states carries its ESPVR (a dashed line of slope 2.2 mmHg/mL, the end-systolic elastance measured by cardiac MRI in
+  20 healthy volunteers: Zhankorazova et al. 2026, Sci Rep, PMC12932827; drawn through the resting loop's end-systolic
+  corner, which puts its volume intercept V0 at about 4 mL) and its EDPVR (an exponential drawn through the resting
+  loop's lowest diastolic pressure at its end-systolic volume and its end-diastolic point; its shape is drawn). In
+  exercise and failure the state's own line from V0 through its end-systolic corner is drawn beside the resting one
+  (about 5.0 and 0.65 mmHg/mL: contractility up and down). **05 raised preload**: the end-diastolic volume 30 mL higher
+  (150 mL), its end-diastolic pressure read off the EDPVR (16.8 mmHg), aortic pressure, rate and contractility held, so
+  the ventricle ejects to the same end-systolic volume and the stroke volume rises from 70 to 100 mL (Klabunde,
+  cvphysiology.com cf025, the independent effect: the Frank–Starling mechanism); the left atrial pressures are drawn
+  raised as much as the end-diastolic pressure. **06 raised afterload**: aortic pressure drawn at 150/100, filling and
+  contractility held; the end-systolic volume is worked out where the ESPVR meets the new end-systolic pressure
+  (128 mmHg: 62 mL), so the stroke volume falls to 58 mL and the ejection fraction to 48 %. Both are labelled
+  **schematic**; the phases say what changes in the body afterwards (Klabunde cf007, cf008), and Laplace's wall stress.
+- **Heart sounds.** **09 S2 splitting**: a drawn phonocardiogram (each row on its own labelled baseline, breathing out
+  and breathing in) for normal physiological splitting, the wide split of right bundle branch block, the wide fixed
+  split of an atrial septal defect and the paradoxical split of left bundle branch block (the patterns from Merck
+  Manual Professional, Cardiac Auscultation, and StatPearls, Physiology, Heart Sounds; the A2–P2 intervals are drawn).
+  **10 murmurs**: the same for the midsystolic crescendo–decrescendo of aortic stenosis (with a soft A2 and an S4), the
+  holosystolic murmur of mitral regurgitation, the early diastolic decrescendo of aortic regurgitation, and the opening
+  snap and mid-diastolic rumble with presystolic accentuation of mitral stenosis (loud S1), each placed where it falls
+  in the resting beat (StatPearls chapters on mitral regurgitation, aortic regurgitation and mitral stenosis; Merck); and
+  a pressure graph with a large left atrial v wave of mitral regurgitation and the wide pulse pressure of aortic
+  regurgitation (both drawn). The sounds are drawn, not recorded: bursts and bands of noise, their cycles far slower than
+  real heart sounds so that they show, their loudness drawn. In both states the heart beats as at rest. A trace's
+  `series` may now be `still` (a fixed dashed line with no moving dot: the ESPVR, the EDPVR).
 - **What does not match, said in the player's note.** The scanned left ventricle holds about 79 mL by these slices,
   against the textbook's 120 mL: the picture ejects the textbook's fraction of its own volume, and the curves and numbers
   are the textbook's. The moment the heart was fixed in is unknown; it is taken as the end of filling. The right
@@ -632,7 +674,7 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   fades at the T wave in the order of activation, which is not the order of repolarisation.
 - **Quiz.** "Heartbeat: the cardiac cycle" in the circulatory view asks which of the five phases is on screen and what
   happens next, on the phase-by-phase state.
-- **Blood round the body.** Two more states, 06 and 07: see "blood round the body" below.
+- **Blood round the body.** Two more states, 11 and 12: see "blood round the body" below.
 
 ### Motion of the body: living motion (heartbeat, breathing, blood)
 
@@ -1808,8 +1850,8 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 |---|---|---|---|
 | Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; real neurons: five traced cells (real); synapse; molecules of the synapse (real); cerebral cortex and glia (real); cerebellar cortex; spinal cord and a reflex; retina; real retinal neurons: seven traced cells (real, macaque and human); organ of Corti; cochlea, whole: real hair cells and ganglion (real, mouse); taste bud; smell (nose lining and olfactory bulb) |
 | Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; adrenal cortex: making steroids, and congenital adrenal hyperplasia (21-, 11β- and 17α-hydroxylase; drawn); thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
-| Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli; lung, a real block of alveoli (real) |
-| Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; heart muscle cells: a real block (real); blood; white cells: three real cells (real, cell lines); artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow; bone marrow: a real block with its vessels (real); blood groups (ABO and Rh antigens, transfusion, agglutination); haemostasis (platelet plug, the cascade, fibrin) |
+| Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, pulmonary neuroendocrine cells, muscle, cartilage); alveoli (with Laplace's law and surfactant); lung, a real block of alveoli (real) |
+| Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; heart muscle cells: a real block (real); blood; white cells: three real cells (real, cell lines); artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow; bone marrow: a real block with its vessels (real); blood groups (ABO and Rh antigens, transfusion, agglutination); haemostasis in a torn arteriole (spasm, platelet plug, the cascade, fibrin); in the blood scene, a sickled cell with its HbS fibres and an iron-deficient cell |
 | Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); tonsil (MALT: crypt, M cells, follicles, no afferent lymph; drawn); spleen; spleen, real vessels of the red and white pulp (real); thymus; molecules of immune recognition (real: antibody, MHC, T cell receptor); red bone marrow; bone marrow: a real block with its vessels (real); blood (the white cells) |
 | Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi (with the enteroendocrine cells: secretin, CCK, GIP, motilin, GLP-1); the absorptive cell, carrier by carrier (SGLT1, GLUT5, GLUT2, PepT1, chylomicrons, iron under hepcidin, B12 and intrinsic factor; drawn); large intestine lining; liver lobule (zones 1 to 3 of the acinus, stellate cells in the space of Disse); liver cells: a real block (real, mouse); bilirubin and bile acids: the enterohepatic circulation and the three jaundices (drawn); pancreatic islet and acini (with the incretins GIP and GLP-1 on the beta cell) |
 | Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; nephron cells, segment by segment (SGLT2, NHE3, NKCC2, NCC in the early distal tubule, TRPV5 and the first ENaC in the late distal and connecting tubule, ENaC and aquaporin-2 in the collecting duct, the diuretics; drawn); collecting duct principal cell; glomerulus: a real piece (real, mouse); bladder wall, empty and full |
@@ -2230,14 +2272,19 @@ Neither the Z-Anatomy atlas nor BodyParts3D 4.0 has a pericardium, so it is mode
   the passage behind the ascending aorta and pulmonary trunk and in front of the atria and superior vena cava (found as
   the widest way through the free space between this body's vessels and the scanned atria; 37 mm long, against a
   measured median of 52.8 mm), and the oblique sinus as the space behind the left atrium between the pulmonary veins and
-  above the inferior vena cava (6.6 mL, measured median 8.4 mL; CT, Burysz et al. 2023, PMC10342817).
+  above the inferior vena cava (8.8 mL, measured median 8.4 mL; CT, Burysz et al. 2023, PMC10342817).
 - **How it is made.** The scanned heart and the atlas's vessel stubs on a 1 mm grid, the chambers filled and grooves
   narrower than 12 mm bridged (in life they hold fat; the fibrous sac does not dip into them). The heartbeat moves the
   heart inside a still sac, so the sac is drawn round everything the beat sweeps through in every state of the heartbeat
   (read from the app's own fields once and kept as `pipeline/data/heart_sweep.npz`; exercise moves furthest, 33 mm at the
-  base), smoothed by a 10 mm ball, then out by a layer of fluid: 50 mL (the upper normal, StatPearls) over the heart's
-  417 cm2 is 1.2 mm, plus 1.5 mm drawn for the smoothing. It stands 3 mm off the heart and vessels at the median and
-  11 mm at the 90th percentile: further than in life where the base moves most.
+  base), smoothed by a 6 mm ball, then out by a layer of fluid: 50 mL (the upper normal, StatPearls) over the heart's
+  419 cm2 is 1.2 mm, plus 0.8 mm drawn for the smoothing. The heartbeat in turn holds the heart inside this sac (see
+  "Held by the pericardium" under the heartbeat), so the two are worked out in turn: the beat against the sac, the sac
+  round the beat, until neither changes what the other needs (three rounds here, with the offline copy of the app's
+  build described below). It stands 4 mm off the heart and vessels at the median and 9 mm at the 90th percentile:
+  further than in life where the heart moves most (the atria swell by a third across in the reservoir phase, and the
+  base comes down 20 to 30 mm in exercise); on an echocardiogram a space this wide would be read as an effusion, and
+  its card says so.
 - **Where it is fused.** On the ascending aorta and the pulmonary trunk at the plane of the sternal angle (the floor of
   the superior mediastinum, StatPearls), below the arch, the brachiocephalic trunk and the bifurcation; on the superior
   vena cava where the azygos vein joins it (StatPearls: the vena cava enters the fibrous pericardium there); 10 mm out
@@ -2245,11 +2292,18 @@ Neither the Z-Anatomy atlas nor BodyParts3D 4.0 has a pericardium, so it is mode
   vena cava comes through. At each vessel the sac closes onto the wall and its edge lies just inside it. Where the heart
   at rest already dips 3 mm into the diaphragm (the atlas and the fitted scan overlap) the floor goes under it.
 - **The beat, checked.** Every vertex of the heart and of the vessel stubs inside the sac, moved as the app moves it at
-  each of 726 moments of the seven states: at rest all lie inside (0.5 mm at the closest). Over the beat the heart's
-  underside goes through the floor, by up to 14 mm in exercise, where the base descent, drawn as a straight line towards
-  the apex, also carries it into the diaphragm itself; elsewhere only near the fused ends (left atrium beside the left
-  pulmonary artery 5 mm, left superior pulmonary vein 3.5 mm, pulmonary trunk at its top 3 mm), where the motion drags
-  the roots of the great vessels and the sac is fixed. The ventricles' sides and front never reach it.
+  each moment of every state of the heartbeat (about a thousand moments over its ten states with a moving heart; the
+  two states of blood round the body repeat the resting and the exercise beat): none crosses the sac, in any state; the
+  closest any comes is 0.5 mm inside it. The fields are made by `pipeline/heart/fields.ts`, which builds the app's own
+  `heartbeat.ts` in node from the exported meshes (the same code the app runs; its lattices matched those
+  `sweep_probe.js` took from the running app), and the check is `checks()` in `pericardium.py`. Before this round the same check, on the beat
+  as it then was against the sac as it then was, found 23 of 43 structures crossing: the pulmonary trunk by 37 mm, the
+  left atrium 25 mm, the right atrium and right superior pulmonary vein 15 mm, the inferior vena cava 13 mm, the right
+  ventricle's underside 13 mm (through the floor and into the diaphragm, where the base's descent along the long axis
+  carried it), and others. Most of that was because the sac had been built round an older beat in which the atria did
+  not yet swell in the reservoir phase; the rest was the floor and the fused vessels. The heart at rest still dips up
+  to 5.5 mm into the atlas's diaphragm (the atlas and the fitted scan overlap); there, and 8 mm round it, the floor goes
+  under the heart (`FLOOR_SLIDE_DRAWN`).
 - **How it is drawn.** In the class of enclosing membranes (`MEMBRANE` in `loader.ts`: clipped, never capped), at 12 %
   opacity (manifest `opacity`), casting no shadow. A tap in Explore goes through it to what is behind (tapped where
   nothing is behind, it is named); in Dissect it is the first thing a tap takes away. It does not move with the
