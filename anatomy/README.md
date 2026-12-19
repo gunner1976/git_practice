@@ -1621,7 +1621,7 @@ measured, the light and the signals are drawn.
   away): made by the epithelium of the ciliary processes (lit; about 80 % by active secretion, Göbel et al. 2011; two
   cell layers, Jacob and Civan 1996); through the pupil into the anterior chamber; out at the angle by the trabecular
   meshwork and the canal of Schlemm to the episcleral veins, and by the uveoscleral route (up to 50 % under 30: Merck);
-  open-angle glaucoma (less drained, the optic disc lit red, peripheral field lost); angle closure (pupillary block: the
+  open-angle glaucoma (the meshwork resists outflow, so the pressure rises until as much drains as is made; the optic disc lit red, peripheral field lost); angle closure (pupillary block: the
   pupil widened to the measured dark pupil, the peripheral iris bowed forwards by a drawn 0.8 mm field, iris bombé, the
   angle shut; dilating drops and anticholinergics as triggers; iridotomy); the drugs by mechanism (less made: β-blockers,
   carbonic anhydrase inhibitors, α₂ agonists; more drained: prostaglandin analogues, rho kinase inhibitors, pilocarpine).
@@ -1793,7 +1793,7 @@ list) and press play: `web/src/bodymotion/sleep.ts`, two **schematic** states; q
   apnoea (airflow stops for a drawn 20 s while the effort grows; the soft palate, uvula and oropharynx recoloured red by
   keys, the tongue lighter; then an arousal and big breaths); a central apnoea (effort and flow wax and wane and stop
   together, the medulla lit). A drawn trace of airflow and of chest and belly effort. Cited: apnoea ≥ 10 s, hypopnoea a
-  ≥ 30 % fall for 10 s, AHI 5/15/30, 7 times more common with obesity, CPAP (Merck Manual Professional, Obstructive
+  ≥ 30 % fall for 10 s with a desaturation or an arousal, AHI 5/15/30, 7 times more common with obesity, CPAP (Merck Manual Professional, Obstructive
   Sleep Apnea, opened); collapse of the upper airway and its symptoms (Slowik et al., StatPearls); the pontomedullary
   rhythm generator, waxing and waning, Cheyne–Stokes, opioids (Rana and Sankari, StatPearls). The airway's collapse
   itself is not drawn. The organ now also holds the soft palate, uvula, nasopharynx, oropharynx and tongue.
