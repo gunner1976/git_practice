@@ -2224,8 +2224,11 @@ the outer surface of the vulva and the anus is modelled, not scanned; what is sc
   so the texture runs on without a seam; the coarse quads beside it take the new points.
 - Female: the floor of her perineum is lifted (up to 3 cm) to where the Visible Human Female's own skin is, measured
   under her own scanned rectum and vagina. MakeHuman's female was lower there, which had left the rectum 7 cm above
-  the skin. The photograph is then spread evenly over the finer grid (a harmonic map held at its edges and seams):
-  divided with the base quads, it had been drawn out into streaks along the lift.
+  the skin. The lift is one smooth field over the ground plan, how far her skin lies above MakeHuman's floor (masked to
+  the arch between the thighs, smoothed over 3 mm), applied to every point of the fine grid as a vertical shear, which
+  cannot fold the skin; the grid is then smoothed where it lies (a thin-plate fit held at the coarse mesh: 0.5 mm moved
+  at the median, 2 mm at the 95th percentile). The photograph is then spread evenly over the finer grid (a harmonic map
+  held at its edges and seams): divided with the base quads, it had been drawn out into streaks along the lift.
 - The anus is cut below the scanned rectum, and its margin turns in, in four rings, to a near-closed opening, with
   nine radial folds (corrugator cutis ani) as smooth waves that deepen towards the middle; an anal canal (in-house,
   40 mm, the published length in women; Nivatvongs et al. 1981) joins it to the rectum. On the back the skin's
@@ -2691,7 +2694,9 @@ The male pelvis (`pipeline/male/build.py`):
   spongiosum), the ischiocavernosus (over each crus), the external urethral sphincter and the bulbourethral glands
   (pea-sized), the perineal body (drawn 15 mm high, filling the 17 mm the atlas leaves between the bulb, as moved, and the
   external anal sphincter: no measurement in men was found) and the superficial transverse perineal muscles (from each
-  ischial tuberosity to it).
+  ischial tuberosity to it). The perineal body is filed with the muscles (the Muscles layer), as the atlas files the
+  perineal muscles and as on the female body; it had been under the reproductive system by the build's default for a
+  part that is not muscle (round 9).
 - **The membranous urethra** (`lower_bulb`): in the atlas the urethra leaves the apex of the prostate 5 mm above the bulb
   of the penis and runs forwards over it, its middle line 0 to 5.4 mm off the bulb's surface (its wall touching it), for
   15.8 mm before it enters it: there was no room for the sphincter round it (the earlier log's "4.4 mm" was this gap at
@@ -2753,15 +2758,42 @@ The male pelvis (`pipeline/male/build.py`):
   patches of skin, fading out over 2.5 cm, `SKIN_REGION_FADE_DRAWN`), over which the skin is drawn matt: the sheen and
   clearcoat cut as on the scrotum, and the specular reflection's grazing term (F90) cut by 0.85 and its colour by 0.5
   (`grazeCut`, `specCut`; drawn): matt, keratinised skin with no specular bands (Gray's). The bands are fainter, most
-  round the anus; pale streaks remain along the folds of the groin at that angle (not cured). The labia's pigment is now laid by an ellipsoid round the two labia
+  round the anus. The pale streaks that remained along the folds of the groin (round 9) were the same reflection on the
+  inner faces of the thighs, which face each other across the gap between the legs, below that region: those faces are
+  now in the matt region too, by how far their normal faces the midline (from 0.3 to 0.6 of it), down to 12 cm below the
+  region and within 7 cm of the midline, fading out over 2.5 cm (`SKIN_THIGH_GAP_DRAWN`); the rest of the thigh keeps
+  its sheen. (Occlusion by the other thigh, tried first in `skinfolds.ts` with a 10 cm reach, cut them by a third at
+  most: most directions over the hemisphere stay open.) The labia's pigment is now laid by an ellipsoid round the two labia
   majora, fading out smoothly over whatever patch it falls on, instead of over the labium majus patch alone.
-- **Not cured: the stair-steps along the sides of the labia majora and over the mons** (M4-A). They are in the shape of
-  the in-house patches (`pipeline/skin/perineum.py`): they stay in renders with every light, shadow, reflection, the
-  photograph and every screen-space pass turned off in turn, the borders between the patches share their points and
-  normals (the normals at shared border points differ by 0° at the median), and 12 % of the pairs of neighbouring outer
-  triangles of each labium majus meet at more than 20° (1 % at more than 90°, folded over), in rows where the steps show.
-  A trial smoothing of those patches (Taubin, borders held, moves up to 1.5 to 6 mm) did not lower that share, so the creases
-  are in how the patches were divided and lifted, and need the skin pipeline rebuilt; the trial was not shipped.
+- **The stair-steps along the sides of the labia majora and over the mons** (M4-A; rebuilt at the source in round 9,
+  `pipeline/skin/perineum.py`). They were in the shape of the in-house patches: 12 % of the pairs of neighbouring outer
+  triangles of each labium majus met at more than 20 degrees (1.5 % at more than 90, folded over), and a smoothing of the
+  shipped mesh had not helped. The causes, found in the build: (1) the lift of the female's perineal floor took each
+  point up to her scanned skin from its own height, so all the skin under hers at one point of the ground plan (the
+  walls of the thighs and of the mons as well as the floor) was pressed onto one height, folding the grid in rows;
+  (2) the cut for the cleft, at one width, meandered up and down the steep wall of skin beside it and left tongues of
+  it, and the band of triangles joined to that rim folded over them; (3) the fold beside the thigh, where each
+  labium's profile starts, was taken from the cut's grid steps station by station; (4) the profiles kept nearly full
+  width to within a millimetre of each end of the cleft, so the labia ended in flat caps, a shelf across the cleft in
+  front and behind. Now: the lift is a smooth shear of space (it cannot fold a surface), the grid is smoothed where it
+  lies, the cut leans out above the fold so it crosses that wall once and its notches and pinches are taken out, the
+  fold beside the thigh is smoothed along the cleft, the stations are spaced evenly with denser profiles (12, 14 and 4
+  points across instead of 8, 9 and 3) whose turns are rounded, the sizes run out smoothly over the last 8 mm at each
+  end (`taper`), and the whole skin of the vulva and round it is smoothed once more as one surface after everything is
+  joined (`fair_vulva`: a thin-plate fit that keeps closely to the drawn medial faces of the labia and loosely to the
+  band and the grid, the coarse mesh, the mucosa and the anus's drawn margin held). Measured on the built skin, outer
+  triangles meeting at more than 20 degrees: labium majus 11.5 / 11.2 % (left / right) before, 5.5 / 5.5 % after;
+  more than 90 degrees 1.6 / 1.5 % before, 0.2 / 0.2 % after; mons 4.5 to 2.3 %; the urogenital patches round them
+  12.7 / 14.7 % to 2.6 / 3.3 %. Triangles of the perineum's skin turned against their own corners' normals: 171 before,
+  30 after, all at the two ends of the cleft and under 0.5 mm square. The normals at points shared by two patches still
+  agree (0 degrees at most; before, 177 degrees at most, where the ends of the profiles had collapsed onto one point).
+  Kept: the cleft 81 mm long, the lips 13 mm apart, each labium majus 8 mm from lip to fold and 4 mm proud of its chord,
+  the floor 24 mm wide, the vestibule 17 mm wide and 2.5 mm deep, 15 mm deep at the vaginal opening, the openings' sizes,
+  perineum 37 mm (posterior commissure to anus), lift up to 31 mm. The female's anal canal (`female.glb`) was moved with
+  the opening, 0.6 mm at most, with `set-positions.mjs` (same triangles), so the two still meet. The male's skin is
+  unchanged (its build is the same to the bit). What remains: a soft crease where the posterior commissure meets the
+  perineum, and a shallow pocket at each interlabial sulcus (the medial face of the labium turns back into the floor
+  there, as drawn), where 17 % of the pairs of that skin still meet at more than 20 degrees.
 
 The female perineum (`pipeline/skin/perineal_muscles.py`): BodyParts3D, whose part lists were checked, has no perineal
 muscles of either sex (only the external anal sphincter), and the atlas none for the female, so they are modelled on the

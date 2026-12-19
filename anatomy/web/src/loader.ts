@@ -590,6 +590,14 @@ const LABIA_PIG_EDGE_DRAWN: [number, number] = [0.7, 1.15];
 /** the matt region: the boxes of these patches of skin, fading out over this distance (metres) outside them (drawn) */
 const SKIN_REGION = /^(urogenital-region|anal-region|labium-majus|mons-pubis|prepuce-of-clitoris|scrotum)/;
 const SKIN_REGION_FADE_DRAWN = 0.025;
+/** Also matt: the inner faces of the thighs below that region, which face each other across the gap between the legs.
+ *  Seen from below or in front at a grazing angle they reflected the environment as pale streaks along the folds of the
+ *  groin (round 9: they stayed after the perineal skin was rebuilt smooth; occlusion against the other thigh, tried in
+ *  skinfolds.ts, cut them by a third at most, since most directions over the hemisphere stay open). Points within
+ *  SKIN_THIGH_GAP_DRAWN.side of the midline and down to .depth below the region's lowest point, by how far their normal
+ *  faces the midline (from .facing[0], none, to [1], full), fading out over SKIN_REGION_FADE_DRAWN at the zone's edges.
+ *  The rest of the thigh keeps its sheen. Drawn. */
+const SKIN_THIGH_GAP_DRAWN = { side: 0.07, depth: 0.12, facing: [0.3, 0.6] as [number, number] };
 function skinPigment(meshes: OrganMesh[], manifest: Manifest) {
   const skins = meshes.filter((m) => (m.material as THREE.Material).userData?.tissue === 'skin');
   if (!skins.length) return;
@@ -600,6 +608,9 @@ function skinPigment(meshes: OrganMesh[], manifest: Manifest) {
   const labiaBox = female ? meshBox(/^labium-majus/) : null, region = meshBox(SKIN_REGION);
   const lc = labiaBox?.getCenter(new THREE.Vector3()), lh = labiaBox?.getSize(new THREE.Vector3()).multiplyScalar(0.5);
   const near = region?.clone().expandByScalar(SKIN_REGION_FADE_DRAWN);
+  // the gap between the thighs below the region (the body's midline is x = 0)
+  const gap = region ? new THREE.Box3(new THREE.Vector3(-SKIN_THIGH_GAP_DRAWN.side, region.min.y - SKIN_THIGH_GAP_DRAWN.depth, region.min.z), new THREE.Vector3(SKIN_THIGH_GAP_DRAWN.side, region.min.y + SKIN_REGION_FADE_DRAWN, region.max.z)) : null;
+  const { smoothstep } = THREE.MathUtils;
   const v = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3(), e = new THREE.Vector3();
   for (const m of skins) {
     const pos = m.geometry.attributes.position, nor = m.geometry.attributes.normal, out = new Uint8Array(pos.count * 4);
@@ -608,7 +619,7 @@ function skinPigment(meshes: OrganMesh[], manifest: Manifest) {
     m.geometry.computeBoundingBox();
     const wb = m.geometry.boundingBox!.clone().applyMatrix4(m.matrixWorld);
     nm.getNormalMatrix(m.matrixWorld);
-    if (near && wb.intersectsBox(near)) for (let i = 0; i < pos.count; i++) {
+    if (near && (wb.intersectsBox(near) || wb.intersectsBox(gap!))) for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
       let pig = 0, rug = 0, raphe = 0;
       if (lc && lh) { e.copy(v).sub(lc).divide(lh); pig = SKIN_GENITAL_FADE_DRAWN.labia * (1 - THREE.MathUtils.smoothstep(e.length(), LABIA_PIG_EDGE_DRAWN[0], LABIA_PIG_EDGE_DRAWN[1])); }
@@ -618,7 +629,13 @@ function skinPigment(meshes: OrganMesh[], manifest: Manifest) {
         rug = 1 - THREE.MathUtils.smoothstep(dS, 0, SKIN_GENITAL_FADE_DRAWN.rugae);
         if (genital && nor) { n.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize(); raphe = Math.max(rug, 1 - THREE.MathUtils.smoothstep(n.z, -0.1, 0.35)) * pig; }   // (the scrotum, and the underside of the penis and the perineum, which face back or down; not the top of the penis)
       }
-      const w = 1 - THREE.MathUtils.smoothstep(region!.distanceToPoint(v), 0, SKIN_REGION_FADE_DRAWN);
+      let w = 1 - THREE.MathUtils.smoothstep(region!.distanceToPoint(v), 0, SKIN_REGION_FADE_DRAWN);
+      if (nor && gap!.containsPoint(v)) {
+        n.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
+        const f = SKIN_REGION_FADE_DRAWN, facing = -n.x * Math.sign(v.x || 1);
+        w = Math.max(w, smoothstep(facing, SKIN_THIGH_GAP_DRAWN.facing[0], SKIN_THIGH_GAP_DRAWN.facing[1]) * smoothstep(v.y - gap!.min.y, 0, f)
+          * (1 - smoothstep(Math.abs(v.x), SKIN_THIGH_GAP_DRAWN.side - f, SKIN_THIGH_GAP_DRAWN.side)) * smoothstep(v.z - gap!.min.z, 0, f) * smoothstep(gap!.max.z - v.z, 0, f));
+      }
       out[i * 4] = Math.round(pig * 255); out[i * 4 + 1] = Math.round(rug * 255); out[i * 4 + 2] = Math.round(raphe * 255); out[i * 4 + 3] = Math.round((1 - w) * 255);   // (stored as 1 - weight: a mesh without the attribute reads 1 there, outside the region)
     }
     m.geometry.setAttribute('skinPig', new THREE.BufferAttribute(out, 4, true));
