@@ -12,8 +12,8 @@ const M = {
   FIBRE: 24,
   /** myofibril diameter. measured: myofibrils approximately 1.2 um in diameter (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle) */
   FIBRIL: 1.2,
-  /** sarcomere at rest, and its A band (the length of the thick filaments). measured: thick filaments 1.65 um (PMC5034364); sarcomere 2.0-2.5 um is the usual range */
-  SL: 2.5, A: 1.65,
+  /** sarcomere at rest, and its A band (the length of the thick filaments). measured: thick filaments 1.65 um (PMC5034364); sarcomere 2.0-2.5 um is the usual range; drawn 2.4 um, the length the Sarcomere scene uses (the cardiac scene's is 2.0 um) */
+  SL: 2.4, A: 1.65,
   /** T tubule, across; in skeletal muscle they lie where A and I bands meet, two to a sarcomere. measured: mean 86 nm (rat), 91 nm (toad), 96 nm (zebrafish) (Hall et al. 2020 Nat Commun; https://pmc.ncbi.nlm.nih.gov/articles/PMC7381618/). Animals: no human figure found */
   TT: 0.09,
   /** tubes of the sarcoplasmic reticulum. measured: 0.03 um (frog sartorius, longitudinal tubules); 30-60 nm (tubular SR/ER, review); 98% of free-SR tubule profiles 70 nm or less (mouse EDL) (Peachey 1965, J Cell Biol 25:209 (PMC2106683); Al-Qusairi and Laporte 2011, Skelet Muscle (PMC3156648); Boncompagni et al. 2010, Aging Cell (PMC2980556), Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC2106683/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3156648/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC2980556/) */
@@ -102,7 +102,7 @@ function muscle() {
       description: 'A skeletal muscle fibre has many nuclei, flattened against the inside of its membrane. (Cardiac muscle cells have one or two, in the middle; smooth muscle cells one.) The fibre cannot divide; it is repaired and enlarged by satellite cells that lie on its surface and fuse with it.' },
     { id: 'micro-sk-mito', name: 'Mitochondria', kind: `about ${M.MITO[0]} by ${um(M.MITO[1])}`, cls: 'liver', color: [0.8, 0.45, 0.16], geometry: fin(merge(mito)), label: at(V(zAt[9] + 0.32, face[Math.floor(face.length / 2)].y, face[Math.floor(face.length / 2)].z + RF + 0.5)),
       clue: 'They make ATP with oxygen. Fibres built for endurance have many, with much myoglobin, and are red; fibres built for brief power have few and are pale.',
-      description: 'In pairs beside the Z lines and in a layer under the membrane. Slow, oxidative (type I, red) fibres have many, with much myoglobin and a rich blood supply, and resist fatigue; fast, glycolytic (type II, white) fibres have few, rely on glycolysis and tire quickly.' },
+      description: 'In pairs beside the Z lines and in a layer under the membrane. Slow, oxidative (type I, red) fibres have many, with much myoglobin and a rich blood supply, and resist fatigue; fast, glycolytic (type IIx, white) fibres have few, rely on glycolysis and tire quickly. Between them, fast oxidative-glycolytic (type IIa) fibres contract fast yet have many mitochondria and resist fatigue fairly well. All the fibres of one motor unit are of one type.' },
     { id: 'micro-sk-endplate', name: 'Motor end plate', kind: 'neuromuscular junction', cls: 'artery', color: [0.75, 0.3, 0.5], geometry: fin(merge(plate)), label: at(V(ex + 6, R + 1.6, -1)),
       clue: 'Where the nerve meets the muscle cell. Acetylcholine released here opens channels in the cell\'s membrane, and every impulse in the nerve gives one in the muscle.',
       description: 'The synapse between a motor neuron and the fibre: the neuromuscular junction. The terminal releases acetylcholine, which opens nicotinic receptors (ligand-gated cation channels) in the membrane beneath; the end plate depolarizes far past threshold, so one nerve impulse always gives one muscle impulse. Acetylcholinesterase in the cleft ends it. Curare blocks the receptors; in myasthenia gravis antibodies destroy them.' },

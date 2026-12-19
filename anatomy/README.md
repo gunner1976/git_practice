@@ -832,7 +832,7 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
   with their actions in words and "cannot be moved here yet". Synergists and antagonists are worked out from the
   table (who makes the same movement, who makes the opposite one), not typed in per muscle.
 - **Sources, said in the file.** Normal ranges: the AAOS values (1965, as goniometry texts reproduce them; the same as the
-  movement rig's except hip extension 30°, knee flexion 135°, and the neck's 45/45/45/60°); not re-checked against an
+  movement rig's except hip extension 30°, hip internal rotation 45°, knee flexion 135°, and the neck's 45/45/45/60°); not re-checked against an
   opened copy for this build, and a large measured sample (Soucie et al. 2011, abstract read) found real means differ
   from them with age and sex. Actions, origins and insertions: OpenStax A&P 2e (11.3, 11.5, 11.6) and the atlas's
   descriptions, in our words. Nerves and root levels: standard textbook values, cross-checked against the Wikipedia article on each
@@ -1565,7 +1565,7 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
   (typical healthy adult values, AAOS / Kapandji). The four fingers and the five toes can also be moved as a set. A pose can only hold values inside the range: asking the knee
   for 400° gives 140°.
 - **Shoulder girdle.** The shoulder's angles are those of the arm against the trunk. Past the first 30° of raising
-  the arm, the shoulder blade supplies two fifths of the movement, up to 60° of the full 180° (the classic 2:1
+  the arm, the shoulder blade supplies two fifths of the movement, up to 60° of the full 180° (over the whole movement the classic 2:1
   rhythm), and the shoulder joint itself the rest (120°). The blade turns upwards about a point on its spine, on an
   axis set 50° forward of the frontal plane (the chord of its curved path round the ribs), so its lower angle travels
   outwards and forwards to the side of the chest; the collar bone turns at the breastbone to keep its outer end on
