@@ -705,6 +705,10 @@ def main():
         return
 
     descriptions = read_descriptions(cfg.get('descriptions_dir'))
+    # the atlas's texts corrected where a specialist review found them wrong or garbled (by display name; see the file)
+    over = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'description_overrides.json')
+    if os.path.exists(over):
+        with open(over) as f: descriptions.update({k.lower(): v for k, v in json.load(f).items() if not k.startswith('_')})
     log('descriptions:', len(descriptions))
     manifest_path = os.path.join(out_dir, 'manifest.json')
     manifest = {'systems': {}, 'organs': {}}

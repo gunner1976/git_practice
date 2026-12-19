@@ -59,6 +59,25 @@ BU_GLAND_R = 0.0045              # bulbourethral glands, pea-sized (about 1 cm; 
 OUTSIDE_DRAWN = 0.0004
 CRUS_APART_DRAWN = 0.009         # the crus: where the middle of each corpus cavernosum is this far off the midline (they have parted)
 EUS_SPAN_DRAWN = (0.008, 0.006)  # the external urethral sphincter: this far up the apex of the prostate, and this far beyond it
+PB_M_HEIGHT_DRAWN, PB_M_WIDTH_DRAWN = 0.015, 0.014   # the male perineal body: no measurement found; drawn smaller than the female's (Asfour 2020: 22.5 mm high); front to back it fills the gap between the bulb and the sphincter
+PB_M_OVERLAP_DRAWN = 0.001       # ... reaching this far onto the bulb and the sphincter it joins
+STP_WIDTH_DRAWN, STP_THICK_DRAWN = 0.007, 0.0018   # the superficial transverse perineal muscle: a narrow, thin strap (Moore), drawn
+# what must lie between a testis and the inner face of the scrotal skin: the tunica vaginalis (TUNICA_GAP_DRAWN), the
+# internal spermatic fascia, the cremaster and the external spermatic fascia (drawn together as 1 mm), and the dartos
+# (DARTOS_IN_DRAWN); between an epididymis (not covered by the tunica) and the skin, the dartos
+# and 1 mm. The layers are those of Gray's and Moore; their thicknesses are drawn
+LAYERS_FASCIAE_DRAWN = 0.001
+LAYERS_TESTIS_DRAWN = TUNICA_GAP_DRAWN + LAYERS_FASCIAE_DRAWN + DARTOS_IN_DRAWN
+LAYERS_EPI_DRAWN = LAYERS_FASCIAE_DRAWN + DARTOS_IN_DRAWN
+PUSH_MAX_DRAWN = 0.015           # no point of the skin pushed farther than this
+MIDLINE_DRAWN, SEAM_SNAP_DRAWN = 0.003, 0.005   # the patches' edge points this near the midline are joined to the other side's edge, if within the second
+BARY_GRID = 6                    # each face of the skin checked at a grid of points this many to a side
+# the surface of the testis is the tunica albuginea, a dense, bluish-white fibrous capsule (Gray's; Moore): drawn in the
+# fascia class, a little bluer than it (colour drawn)
+TUNICA_ALBUGINEA = ('fascia', [0.80, 0.82, 0.86])
+SKIN_THICK = 0.0028              # the skin's inner wall lies this far under its outer face (pipeline/skin/build.py THICK)
+PENILE_BLEND_DRAWN = 0.008       # the penile skin: where it is this much nearer the penis than the testes, smoothed in full
+PENILE_SPREAD_DRAWN = 0.006     # ... its distance from the corpora averaged over about this radius (Gaussian)
 
 
 def weld(v, f):
@@ -113,6 +132,154 @@ def local_radius(v, path, axis_pts=None, pct=80, reach=0.006):
         out.append(np.percentile(np.linalg.norm((q - p) - np.outer((q - p) @ t, t), axis=1), pct) if len(q) > 3 else np.nan)
     out = np.array(out); good = np.isfinite(out)
     return np.interp(np.arange(len(out)), np.nonzero(good)[0], out[good]) if good.any() else np.full(len(out), 0.004)
+
+
+def shape_skin(skin_out, A, moved, penis, report=print):
+    """The atlas's skin of the external genitalia, after the testes have been enlarged (in place, on skin_out):
+    1. the skin of the penis smoothed (the atlas's mesh is coarse, with a lump at mid-shaft), held where it meets the
+       scrotum and the other patches;
+    2. the skin pushed out wherever its inner face lies closer to a testis than the layers between them need (the
+       tunica vaginalis, the spermatic fasciae and cremaster, the dartos: LAYERS_* below), or closer to an epididymis or
+       the corpora than the dartos and a little room, so that nothing inside shows through the dartos or the skin;
+    3. the two sides' patches made to meet exactly along the median raphe, with one set of normals across it (each
+       side's own normals made a crease, seen as a light line down the penis and the scrotum)."""
+    zs = list(skin_out)
+    V = np.vstack([skin_out[z]['v'] for z in zs]); at = np.cumsum([0] + [len(skin_out[z]['v']) for z in zs])
+    kind = np.zeros(len(V), int)                                       # 1 outer face, 2 inner face, 3 the rim (the wall round the patch's edge)
+    F_out, F_in, F_rim = [], [], []
+    for k, z in enumerate(zs):
+        sk = skin_out[z]
+        walls = [p for p in sk['prims'] if p['material'] != 'tissue_skin']; rim = min(walls, key=lambda p: p['count']) if len(walls) > 1 else None
+        for p in sk['prims']:
+            ff = sk['f'][p['first']:p['first'] + p['count']] + at[k]
+            if p['material'] == 'tissue_skin': kind[np.unique(ff)] = 1; F_out.append(ff)
+            elif p is rim: kind[np.unique(ff)] = 3; F_rim.append(ff)
+            else: kind[np.unique(ff)] = 2; F_in.append(ff)
+    V_start = V.copy()
+    F_out, F_in = np.vstack(F_out), np.vstack(F_in)
+    hold = np.clip(cKDTree(A['skin-neighbours'][0]).query(V)[0] / SKIN_HOLD_DRAWN, 0, 1); hold = hold * hold * (3 - 2 * hold)
+    t_pen = cKDTree(np.vstack(list(penis.values())))
+    tes = np.vstack([moved['testis-l'][0], moved['testis-r'][0]]); t_tes = cKDTree(tes)
+    dp, dt = t_pen.query(V)[0], t_tes.query(V)[0]
+    # the two sides' outer faces along the midline: the atlas's two patches do not share their points there (they are up
+    # to 4 mm apart, so a crack showed as a light line down the penis, and the app, which shares normals between patches
+    # only where their points coincide, shaded the two edges apart). Each side's edge point and its nearest on the other
+    # side, where each is the other's nearest, become one point; a point left over is laid on the other side's edge
+    V = V.copy()
+    def rim_edges(F):
+        e = np.sort(np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1); u, c = np.unique(e, axis=0, return_counts=True); return u[c == 1]
+    side_F = [F_out[(F_out >= at[k]).all(1) & (F_out < at[k + 1]).all(1)] for k in (0, 1)]
+    edge = [rim_edges(F) for F in side_F]
+    bpts = [np.unique(e)[np.abs(V[np.unique(e), 0]) < MIDLINE_DRAWN] for e in edge]
+    paired = set()
+    if len(bpts[0]) and len(bpts[1]):
+        d01, i01 = cKDTree(V[bpts[1]]).query(V[bpts[0]]); d10, i10 = cKDTree(V[bpts[0]]).query(V[bpts[1]])
+        for a_i, (dd, j) in enumerate(zip(d01, i01)):
+            if dd < SEAM_SNAP_DRAWN and i10[j] == a_i:
+                pa_, pb_ = bpts[0][a_i], bpts[1][j]; m = (V[pa_] + V[pb_]) / 2; m[0] = 0.0; V[pa_] = m; V[pb_] = m; paired |= {pa_, pb_}
+    def lay_leftovers():
+        for a_, b_ in ((0, 1), (1, 0)):
+            eb = edge[b_][(np.abs(V_mid0[edge[b_]][:, :, 0]) < MIDLINE_DRAWN).all(1)]
+            if not len(eb): continue
+            P0, P1 = V[eb[:, 0]], V[eb[:, 1]]
+            for i in bpts[a_]:
+                if i in paired: continue
+                d = P1 - P0; t = np.clip(((V[i] - P0) * d).sum(1) / np.maximum((d * d).sum(1), 1e-12), 0, 1); q = P0 + d * t[:, None]
+                k = np.argmin(np.linalg.norm(q - V[i], axis=1))
+                if np.linalg.norm(q[k] - V[i]) < SEAM_SNAP_DRAWN: V[i] = q[k]
+    V_mid0 = V.copy()
+    lay_leftovers()
+    report(f'midline: {len(paired) // 2} pairs of edge points made one; {len(bpts[0]) + len(bpts[1]) - len(paired)} left over, laid on the other side\'s edge')
+    rep_ = np.arange(len(V)); tree = cKDTree(V)
+    for i, j in tree.query_pairs(0.0004):
+        if kind[i] == kind[j] and (i < at[1]) != (j < at[1]): rep_[max(i, j)] = rep_[min(i, j)]
+    for j in np.nonzero(rep_ != np.arange(len(V)))[0]: m = (V[j] + V[rep_[j]]) / 2; V[j] = m; V[rep_[j]] = m
+    # 1. the penile skin: its distance from the corpora smoothed over the shaft (the atlas's triangles are up to 3 cm
+    #    long, too coarse to smooth the points themselves), each point kept on its line from the corpora
+    pw = np.clip((dt - dp) / PENILE_BLEND_DRAWN, 0, 1) * (dp < 0.015) * hold
+    outer = np.nonzero(kind == 1)[0]
+    W0 = V.copy()
+    pen_pts = np.vstack(list(penis.values()))
+    sel = outer[pw[outer] > 0]
+    if len(sel):
+        d_, i_ = t_pen.query(V[sel]); q_ = pen_pts[i_]; dirn = (V[sel] - q_) / np.maximum(d_, 1e-9)[:, None]
+        g = np.exp(-((V[sel][:, None] - V[sel][None]) ** 2).sum(2) / (2 * PENILE_SPREAD_DRAWN ** 2)) * pw[sel][None]
+        ds = (g @ d_) / g.sum(1)
+        V[sel] = q_ + dirn * (d_ + (ds - d_) * pw[sel])[:, None]
+        V[rep_ != np.arange(len(V))] = V[rep_[rep_ != np.arange(len(V))]]
+    d_out = V - W0
+    # the inner face goes with the outer face nearest it
+    inner = np.nonzero(kind == 2)[0]
+    if len(outer) and len(inner):
+        dd, ii = cKDTree(W0[outer]).query(W0[inner], k=3); wgt = 1 / np.maximum(dd, 1e-5); wgt /= wgt.sum(1, keepdims=True)
+        V[inner] += (d_out[outer][ii] * wgt[..., None]).sum(1)
+    report(f'penile skin smoothed: {int((pw > 0.5).sum())} points, moved up to {np.linalg.norm(V - W0, axis=1).max() * 1000:.1f} mm; its outer face {np.percentile(t_pen.query(V[sel])[0], 5) * 1000:.1f} to {np.percentile(t_pen.query(V[sel])[0], 95) * 1000:.1f} mm from the corpora (5th to 95th centile; {np.percentile(dp[sel], 5) * 1000:.1f} to {np.percentile(dp[sel], 95) * 1000:.1f} before)')
+    # 2. pushed clear of what lies inside
+    def surf(vs, fs):
+        v_, f_ = weld(np.vstack(vs), np.vstack([f + sum(len(x) for x in vs[:i]) for i, f in enumerate(fs)])); return v_, vertex_normals(v_, f_)
+    obst = [surf([moved['testis-l'][0], moved['testis-r'][0]], [A['testis-l'][1], A['testis-r'][1]]) + (LAYERS_TESTIS_DRAWN,),
+            surf([moved['epididymis-l'][0], moved['epididymis-r'][0]], [A['epididymis-l'][1], A['epididymis-r'][1]]) + (LAYERS_EPI_DRAWN,),
+]   # (not the corpora: at the root of the penis the atlas's corpora run on into the body, under skin that is not the penis's)
+    trees = [cKDTree(o[0]) for o in obst]
+    # the faces are flat and coarse (the app divides them without rounding): what is checked is a grid of points over
+    # each face, not only its corners; a point short of room pushes its face's corners by their barycentric shares
+    g_ = BARY_GRID; bary = np.array([(i, j, g_ - i - j) for i in range(g_ + 1) for j in range(g_ + 1 - i)], float) / g_
+    def deficits(P, F, extra):
+        """for each point of the grid on each face: how far short of room it is, and the push (along the face's outward
+        normal). Only what lies behind the face counts: in the fold between the penis and the scrotum, the skin under the
+        penis faces the scrotum, and is not pushed by the testis it faces"""
+        T = P[rep_[F]]; fn = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
+        S = np.einsum('kb,fbc->fkc', bary, T).reshape(-1, 3); N_ = np.repeat(fn, len(bary), 0)
+        t0 = cKDTree(obst[0][0]); d0, i0 = t0.query(S); near = d0 < 0.02
+        if near.any() and ((S[near] - obst[0][0][i0[near]]) * N_[near]).sum(1).mean() < 0: N_ = -N_      # (the inner face's triangles face inwards)
+        best = np.zeros(len(S)); vec = np.zeros((len(S), 3))
+        for (ov, on, req), t in zip(obst, trees):
+            d, i = t.query(S); q = ov[i]; n_ = on[i]
+            inside = ((S - q) * n_).sum(1) < 0
+            behind = np.where(inside, (n_ * N_).sum(1) > 0, ((S - q) * N_).sum(1) > 0)
+            need = np.where(inside, req + extra + d, req + extra - d) * behind
+            take = need > best; best[take] = need[take]; vec[take] = N_[take] * need[take, None]
+        return best, vec
+    U = np.zeros_like(V); worst0 = deficits(V, F_in, 0)[0].max(); left = {}
+    for F, extra, name in ((F_in, 0.0, 'inner'), (F_out, SKIN_THICK, 'outer')):
+        Fw = rep_[F]
+        for it in range(60):
+            need, vec = deficits(V + U, F, extra)
+            if need.max() < 5e-5: break
+            share = np.tile(bary, (len(F), 1)) * (need > 0)[:, None]
+            num = np.zeros_like(V); den = np.zeros(len(V))
+            for k in range(3):
+                np.add.at(num, Fw.repeat(len(bary), 0)[:, k], vec * share[:, k:k + 1] ** 2)
+                np.add.at(den, Fw.repeat(len(bary), 0)[:, k], share[:, k] ** 2)
+            step = num / np.maximum(den, 1e-12)[:, None] * hold[:, None]
+            U += 1.2 * step; U[rep_ != np.arange(len(V))] = U[rep_[rep_ != np.arange(len(V))]]
+            n_u = np.linalg.norm(U, axis=1, keepdims=True); U *= np.minimum(1, PUSH_MAX_DRAWN / np.maximum(n_u, 1e-12))
+        left[name] = deficits(V + U, F, extra)[0].max()
+    V = V + U
+    need = np.array([max(left.values())])
+    report(f'skin pushed out by up to {np.linalg.norm(U, axis=1).max() * 1000:.1f} mm (inner face short of the layers inside by {worst0 * 1000:.1f} mm at worst before, {left["inner"] * 1000:.2f} mm after; the outer face, {SKIN_THICK * 1000:.1f} mm farther out, short by {left["outer"] * 1000:.2f} mm)')
+    # 3. normals: one set across both patches (the welded points share them)
+    for F in (F_out, F_in):
+        Fw = rep_[F]; n_ = vertex_normals(V, Fw)
+        used = np.unique(F); src = rep_[used]
+        for k, z in enumerate(zs):
+            mine = used[(used >= at[k]) & (used < at[k + 1])]
+            skin_out[z]['n'][mine - at[k]] = n_[rep_[mine]]
+    lay_leftovers()                                                       # (again: the smoothing and the push moved the edges)
+    # the rim follows the faces it joins: each of its points moves as the nearest point of the faces did
+    rim = np.nonzero(kind == 3)[0]; face = np.nonzero((kind == 1) | (kind == 2))[0]
+    if len(rim): V[rim] = V_start[rim] + (V - V_start)[face[cKDTree(V_start[face]).query(V_start[rim])[1]]]
+    # ... except along the midline, where the two patches meet: there the wall is not needed (the other side covers the
+    # edge) and, standing a fraction of a millimetre proud where the two sides' edges differ, it showed as a light line;
+    # it is folded flat onto its own top edge (each of its points onto the nearest point of the same patch's edge, so
+    # that its triangles have no area)
+    for k in (0, 1):
+        mine = np.arange(at[k], at[k + 1]); mr = mine[(kind[mine] == 3) & (np.abs(V_start[mine, 0]) < MIDLINE_DRAWN)]; mo = bpts[k]   # (onto the edge's own points, so that its triangles lie along the edge)
+        if len(mr):                                                       # (and every point of a wall triangle that touches them)
+            Fr = np.vstack(F_rim); touch = np.isin(Fr, mr).any(1); mr = np.union1d(mr, np.unique(Fr[touch]))
+        if len(mr) and len(mo): V[mr] = V[mo[cKDTree(V_start[mo]).query(V_start[mr])[1]]]
+    for k, z in enumerate(zs): skin_out[z]['v'] = V[at[k]:at[k + 1]]
+    return need.max()
 
 
 def main(work, report=print):
@@ -177,6 +344,7 @@ def main(work, report=print):
             nn[used] = vertex_normals(v2, ff)[used]
         skin_out[z] = {'v': v2, 'n': nn, 'f': f, 'w': w, 'prims': prims}
         report(f'{z}: {int((w > 0.5).sum())} of {len(v)} points carried with the testes')
+    shape_skin(skin_out, A, moved, others, report)
     # the testes inside it?
     inner = [(sk['v'], sk['f'][p['first']:p['first'] + p['count']]) for sk in skin_out.values() for p in sk['prims'] if p['material'] == 'tissue_skin_in']
     iv, iff = merge(inner)
@@ -206,6 +374,19 @@ def main(work, report=print):
         tv2 = v + n * TUNICA_GAP_DRAWN
         new[f'tunica-vaginalis-{s}'] = ('Tunica vaginalis', ['Coverings of testis.g'], 'fascia', (tv2, f[keep]),
                                         'A closed sac of serous membrane, a pinched-off piece of the peritoneum (the processus vaginalis) that came down with the testis: it covers the front and sides of the testis, so the testis can slide inside the scrotum. Fluid gathering in it is a hydrocele; if the processus stays open, an indirect inguinal hernia can follow the same path.' + MODELLED + ' Drawn as its outer (parietal) layer, filed with the fasciae so that it does not hide the testis in the views of the reproductive system.', {'side': s, 'system': 'fascia'})
+
+    # does anything inside show through the dartos? Rays from the middle of each testis through the points of its tunica
+    # and of its epididymis: the dartos must be met farther out than the point itself
+    from trimesh.ray.ray_triangle import RayMeshIntersector
+    dart = RayMeshIntersector(trimesh.Trimesh(*new['scrotum'][3], process=False))
+    for s in 'lr':
+        pts = np.vstack([new[f'tunica-vaginalis-{s}'][3][0], moved[f'epididymis-{s}'][0], moved[f'testis-{s}'][0]]); c = moved[f'testis-{s}'][0].mean(0)
+        dirs = (pts - c) / np.linalg.norm(pts - c, axis=1, keepdims=True)
+        loc, ri, _ = dart.intersects_location(np.tile(c, (len(pts), 1)), dirs, multiple_hits=True)
+        reach = np.full(len(pts), np.inf); along = ((loc - c) * dirs[ri]).sum(1)
+        np.minimum.at(reach, ri[along > 0], along[along > 0])
+        margin = reach - np.linalg.norm(pts - c, axis=1)
+        report(f'testis {s}: tunica, testis and epididymis inside the dartos by {np.nanmin(margin[np.isfinite(margin)]) * 1000:.1f} mm at the closest; {int((margin < 0).sum())} of {len(pts)} points outside')
 
     # ---------------- the spermatic cord: pampiniform plexus and cremaster, round the ductus deferens and testicular artery
     hip = np.vstack([A['hip-bone-l'][0], A['hip-bone-r'][0]])
@@ -305,6 +486,8 @@ def main(work, report=print):
     eus = sleeve(spline(seg, per=2), np.interp(np.linspace(0, 1, (len(seg) - 1) * 2 + 1), np.linspace(0, 1, len(seg)), ru) + OUTSIDE_DRAWN,
                  np.interp(np.linspace(0, 1, (len(seg) - 1) * 2 + 1), np.linspace(0, 1, len(seg)), ru) + OUTSIDE_DRAWN + EUS_THICK_DRAWN)
     report(f'membranous urethra: the atlas\'s urethra leaves the prostate {cKDTree(spv).query(ucl[i_apex])[0] * 1000:.1f} mm from the corpus spongiosum (published: 1 to 2 cm of membranous urethra); the sphincter drawn over {run_length(seg) * 1000:.0f} mm')
+    cen = eus[0].mean(0); k_ = np.argmin(np.linalg.norm(ucl - cen, axis=1))
+    report(f'external urethral sphincter: its middle is {su[k_] * 1000:.1f} mm down the urethra from its top (the bladder neck); urinary.ts EXT_SPHINCTER_M')
     new['external-urethral-sphincter'] = ('External urethral sphincter', PERI, 'muscle', eus,
                                           'Skeletal muscle (the rhabdosphincter) round the membranous urethra, between the apex of the prostate and the bulb of the penis, in the deep perineal pouch; its fibres climb onto the front of the prostate. It is under voluntary control (pudendal nerve, S2 to S4): it keeps urine in when the bladder contracts unbidden, and it relaxes to let voiding begin. Damage to it, as in surgery on the prostate, causes incontinence.' + MODELLED + f' About {EUS_THICK_DRAWN * 1000:.0f} mm thick. In the atlas the apex of the prostate sits almost on the bulb, so the membranous urethra it surrounds is shorter here than the 1 to 2 cm of life.', {})
     mid = seg[len(seg) // 2]; tng = unit(seg[-1] - seg[0]); lat = np.array([1.0, 0, 0]); lat = unit(lat - tng * (lat @ tng)); back_ = unit(np.cross(tng, lat))
@@ -313,6 +496,30 @@ def main(work, report=print):
         c = mid + lat * sign * (ru.mean() + EUS_THICK_DRAWN + BU_GLAND_R * 0.6) + back_ * 0.002
         new[f'bulbourethral-gland-{s}'] = ('Bulbourethral gland', ['Male internal genitalia.g', 'Male genital system.g', 'Genital systems.g'], 'gland', blob(c, [BU_GLAND_R, BU_GLAND_R * 0.85, BU_GLAND_R]),
                                            'A pea-sized gland (Cowper\'s gland) beside the membranous urethra, in the deep perineal pouch. On arousal its duct, which opens into the spongy urethra, releases a clear mucus (pre-ejaculate) that lubricates and neutralises traces of acid urine in the urethra before ejaculation.' + MODELLED + ' Its duct is not drawn.', {'side': s})
+
+    # ---------------- the perineal body and the superficial transverse perineal muscles: between the bulb and the anus
+    eas = np.vstack([np.array(o['v'], float).reshape(-1, 3) for o in json.load(open(os.path.join(HERE, '..', 'data', 'atlas_eas_m.json'))).values()])   # the atlas's external anal sphincter (muscular.opt.glb, by export-meshes.mjs)
+    bulb_back = spv[spv[:, 2].argmin()]; eas_front = eas[eas[:, 2].argmax()]
+    gap = bulb_back[2] - eas_front[2]
+    pb_len = max(0.004, gap + 2 * PB_M_OVERLAP_DRAWN)
+    pb_c = np.array([0.0, (bulb_back[1] + eas_front[1]) / 2 + PB_M_HEIGHT_DRAWN * 0.15, (bulb_back[2] + eas_front[2]) / 2])
+    bv, bf = blob(np.zeros(3), [1, 1, 1], 14); taper = 1 - 0.35 * (bv[:, 1] + 1) / 2
+    bv = np.c_[bv[:, 0] * PB_M_WIDTH_DRAWN / 2 * taper, bv[:, 1] * PB_M_HEIGHT_DRAWN / 2, bv[:, 2] * pb_len / 2 * taper] + pb_c
+    new['perineal-body'] = ('Perineal body', PERI, 'tendon', (bv, bf),
+        'The central tendon of the perineum: a knot of fibrous tissue and muscle in the midline between the bulb of the penis and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet; it anchors the muscles of the perineum. In the female it lies between the vagina and the anus and is larger; it is the part torn or cut (episiotomy) in childbirth.'
+        + MODELLED + f' Its size is drawn ({PB_M_HEIGHT_DRAWN * 1000:.0f} mm high, {pb_len * 1000:.0f} mm front to back, {PB_M_WIDTH_DRAWN * 1000:.0f} mm wide), to fill the {gap * 1000:.0f} mm this atlas leaves between the back of the bulb and the front of the external anal sphincter; no measurement in men was found.', {})
+    report(f'perineal body (male): {gap * 1000:.0f} mm between the bulb and the external anal sphincter; drawn {pb_len * 1000:.0f} mm front to back')
+    for s, sign in (('l', 1), ('r', -1)):
+        bone = A[f'hip-bone-{s}'][0]
+        q = bone[(bone[:, 0] * sign > 0.03) & (bone[:, 2] < bulb_back[2] + 0.02)]
+        tub = q[q[:, 1] < q[:, 1].min() + 0.004].mean(0)
+        end = pb_c + np.array([sign * PB_M_WIDTH_DRAWN * 0.35, -PB_M_HEIGHT_DRAWN * 0.25, 0])
+        near = bone[np.linalg.norm(bone - tub, axis=1) < 0.015]; origin = near[np.argmin(np.linalg.norm(near - end, axis=1))]
+        path = spline(np.array([origin, (origin + end) / 2 + np.array([0, -0.002, 0]), end]), per=6)
+        new[f'superficial-transverse-perineal-muscle-{s}'] = ('Superficial transverse perineal muscle', PERI, 'muscle', tube(path, STP_WIDTH_DRAWN / 2, 8, up=[0, 0, 1], flat=STP_THICK_DRAWN / 2),
+            'A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane; with its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4.'
+            + MODELLED + f' Drawn {STP_WIDTH_DRAWN * 1000:.0f} mm wide and {STP_THICK_DRAWN * 1000:.1f} mm thick; {run_length(path) * 1000:.0f} mm long on this body.', {'side': s})
+        report(f'superficial transverse perineal {s}: {run_length(path) * 1000:.0f} mm from the ischial tuberosity')
 
     # ---------------- write
     w = Writer(); organs, changed = {}, {}
@@ -324,8 +531,10 @@ def main(work, report=print):
         organs[zid] = {'id': zid, 'name': name, 'source_name': name, 'side': extra.pop('side', None), 'role': 'organ', 'system': system, 'parents': parents, 'tissue': tissue, 'tissues': [tissue],
                        'source_material': 'male', 'optional': False, 'tris_source': int(len(f)), 'tris': int(len(f)), 'description': desc, 'file': 'male.glb', 'sex': 'm', **extra, 'bbox': bbox(v)}
     for zid, (v, f, sysm, _) in moved.items():
-        w.node(zid, [(w.material('tissue_' + old[zid]['tissue']), v, vertex_normals(v, f), None, f)])
+        tissue = TUNICA_ALBUGINEA[0] if zid.startswith('testis-') else old[zid]['tissue']
+        w.node(zid, [(w.material('tissue_' + tissue), v, vertex_normals(v, f), None, f)])
         changed[zid] = {'file': 'male.glb', 'tris': int(len(f)), 'bbox': bbox(v)}
+        if zid.startswith('testis-'): changed[zid].update({'tissue': tissue, 'tissues': [tissue], 'color': TUNICA_ALBUGINEA[1]})
     for s in 'lr':
         changed[f'testis-{s}']['description'] = ('The male gonad, in the scrotum: its seminiferous tubules make sperm (about 64 days from spermatogonium to sperm), and the Leydig cells between them make testosterone under LH; Sertoli cells, under FSH, nurse the germ cells and make inhibin. An adult testis is about 4 to 5 cm long and holds 15 to 25 mL. It lies outside the body because sperm form best 2 to 3 °C below core temperature; the left usually hangs lower than the right.'
                                                  + ATLAS + f' The atlas\'s testis holds about 7 mL; it is enlarged here about its upper pole to the mean adult volume ({TESTIS_ML} mL, Condorelli et al. 2013, the figure the microscope scene of the tubules uses) and {TESTIS_LENGTH * 1000:.0f} mm long' + (f', and hung {LEFT_LOWER_DRAWN * 1000:.0f} mm lower than the right.' if s == 'l' else '.'))

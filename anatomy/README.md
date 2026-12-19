@@ -893,12 +893,12 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
   it comes back depends on gravity, standing in the anatomical position (`gravity` in the table): a limb raised against
   gravity, judged from the start position shown, standing (shoulder flexion, extension and abduction, elbow flexion,
   wrist flexion, extension and deviation with the hand hanging, hip flexion, extension, abduction and adduction, knee
-  flexion, ankle dorsiflexion of the free foot) is *lowered by the same muscle lengthening*: the third step is "Lowering
+  flexion, ankle dorsiflexion of the free foot, and ankle plantarflexion, which is shown standing as a heel raise) is *lowered by the same muscle lengthening*: the third step is "Lowering
   (eccentric)", the muscle stays gold at 0.6 of its lifting brightness (`ECCENTRIC_SHARE_DRAWN`: lengthening
   contractions need less activation and lower firing rates, Duchateau and Enoka 2016, J Exp Biol 219:197; the share is
   drawn) and only relaxes once the limb is back. A movement gravity makes by itself (shoulder adduction, elbow extension,
-  knee extension with the thigh upright, plantarflexion of the free foot, the neck's flexion, extension and side bend) says so: the muscle works as shown only against resistance, and the way
-  back is made by the antagonists. Otherwise the muscle relaxes and the antagonists bring the joint back. Every movement
+  knee extension with the thigh upright, the neck's flexion and side bend) says so, with an everyday example for that movement (`resist` in muscledata.ts: a pull-down, a push-up, rising from a chair, lifting the head from a pillow): the muscle works as shown only against a load, and the way
+  back is made by the antagonists. Neck extension from upright is not classed either way: the head's centre of mass lies in front of the joints of the neck, so its extensors already hold it up and keep working over the first degrees (Neumann, ch. 10). Plantarflexion (`stance: 'heel-raise'`) is shown standing on both feet: both ankles turn to 35° (drawn) about the talocrural axis, the toes bend back at their bases so that they stay flat, and the whole body is lifted (the limbs track's `lift`) by as much as keeps the balls of the feet on the floor; both calves glow, concentric up and eccentric down, and the readout gives the rise and each calcaneal tendon's tension, the Move tab's statics, on its own points, for 70 kg held still at each angle (up to 1.0 times body weight in each tendon as the heel leaves the floor, falling to 0.4 at 35° as the ball of the foot comes back under the ankle; the body rises 55 mm). The range-of-motion state still shows the free foot's 50°. Otherwise the muscle relaxes and the antagonists bring the joint back. Every movement
   follows the minimum-jerk profile of voluntary movement, 10u³ − 15u⁴ + 6u⁵ (Flash and Hogan 1985, J Neurosci 5:1688):
   a bell-shaped speed, not the smoothstep used before. The other muscles that make the same movement glow green, the antagonists blue as they are stretched. The
   card above the player names what it moves (each movement with its normal range), what else it does, the muscles with
@@ -2220,8 +2220,37 @@ The male pelvis (`pipeline/male/build.py`):
   pampiniform plexus (8 veins 1.6 mm across round the testicular artery, up to the superficial ring, where the atlas's
   testicular vein now begins), the cremaster (loops on the cord), the bulbospongiosus (over the back 28 mm of the corpus
   spongiosum), the ischiocavernosus (over each crus), the external urethral sphincter and the bulbourethral glands
-  (pea-sized). In the atlas the apex of the prostate sits 4 mm from the bulb, so its membranous urethra is shorter than
-  the 1 to 2 cm of life; the sphincter is drawn over 13 mm from up the apex of the prostate, and its card says so.
+  (pea-sized), the perineal body (drawn 15 mm high, filling the 22 mm the atlas leaves between the bulb and the external
+  anal sphincter: no measurement in men was found) and the superficial transverse perineal muscles (from each ischial
+  tuberosity to it). In the atlas the apex of the prostate sits 4 mm from the bulb, so its membranous urethra is shorter than
+  the 1 to 2 cm of life; the sphincter is drawn over 13 mm from up the apex of the prostate, and its card says so. Its
+  middle is 27 mm down the urethra from the bladder neck, where the urine motion now puts its patch.
+- **The skin over them** (`shape_skin`): after the testes are enlarged, the scrotal skin is pushed out wherever its inner
+  face lies closer to a testis than the layers between need (the tunica vaginalis 1.2 mm, the spermatic fasciae and
+  cremaster 1 mm, the dartos 0.6 mm; drawn), checked on a grid over each of its coarse faces, not only at its corners (up
+  to 6.2 mm; no point of the tunica, testis or epididymis now lies outside the dartos, which a ray test reports). The
+  skin of the penis has its distance from the corpora averaged over 6 mm (the atlas's mesh had a lump at mid-shaft). The
+  two sides' patches did not share their points along the midline (up to 4 mm apart): each edge point and its nearest
+  on the other side are made one point (44 pairs; one left over is laid on the other edge), so the app shares their
+  normals, and the wall along that edge is folded flat; this removes the light line down the penis. The testis is drawn
+  bluish-white, as its capsule (the tunica albuginea) is.
+- **Its colour** (`web/src/loader.ts` `skinPigment`, `web/src/materials.ts` `SKIN_GENITAL_DRAWN`): the atlas's genital skin
+  takes one tone of the body's photograph. Over the scrotum and penis it is now darker and redder-brown, the scrotum has
+  rugae (ridges of a stretched noise running across, a few millimetres apart, as a bump), and a median raphe runs down the
+  scrotum, under the penis and back over the perineum as a shallow, darker groove. The labia majora are tinted a little
+  too. All drawn, to the textbook description (Gray's; Moore).
+
+The female perineum (`pipeline/skin/perineal_muscles.py`): BodyParts3D, whose part lists were checked, has no perineal
+muscles of either sex (only the external anal sphincter), and the atlas none for the female, so they are modelled on the
+female body's own structures: the bulbospongiosus over each bulb of the vestibule and the greater vestibular gland
+(`arc_sleeve` of the male build, open towards the vestibule), the ischiocavernosus over each crus of the clitoris, the
+superficial and deep transverse perineal muscles from the ischial tuberosity and ramus of the scanned pelvis, the
+perineal body between the vaginal opening and the anal canal (22.5 mm high and 17.4 mm front to back, the means on
+ultrasound of nulliparous women, Asfour et al. 2020, Int Urogynecol J 31:1197), and the striated urethral sphincter in
+three parts: the sphincter urethrae round 25 to 60 % of the urethra, the compressor urethrae and the urethrovaginal
+sphincter nearer the opening (spans and thicknesses drawn). Their cards and muscle-table entries (shared with the male)
+name episiotomy, obstetric anal sphincter injury and the pudendal block; the female perineum quiz topic asks the
+perineal body, the bulbospongiosus, the greater vestibular gland and the external anal sphincter.
 - New organ views: "Male pelvis and perineum", "Scrotum and spermatic cord", "Bile ducts and ampulla", "Caecum and
   ileocaecal valve". Quiz items for each of these structures are in the digestive and male reproductive topics.
 

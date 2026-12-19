@@ -56,6 +56,8 @@ const VULVA_IN_SKIN = ['Labium minus', 'Glans of clitoris'];
 /** the external genitalia and perineum on the skin, from below and in front (pipeline/skin/perineum.py) */
 const VULVA_SURFACE = ['Mons pubis', 'Labium majus', 'Prepuce of clitoris', 'Vestibule of vagina', 'External urethral orifice', 'Vaginal orifice', 'Anus', ...VULVA_IN_SKIN];
 const FROM_BELOW: View = [0, -1, 0.45];
+/** the skin of the vulva and perineum, taken away to show what lies under it */
+const PERINEUM_SKIN = ['Mons pubis', 'Labium majus', 'Labium minus', 'Prepuce of clitoris', 'Vestibule of vagina', 'Urogenital region', 'Anal region', 'Anus', 'Glans of clitoris'];
 
 export interface StudySystem {
   /** the name after `#` in the address: letters only */
@@ -174,6 +176,8 @@ export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | '
   { label: 'Female pelvis', refs: ['Hip bone', 'Sacrum', 'Coccyx', 'Female internal genitalia.g', 'Female external genitalia.g', 'Urinary bladder', 'Rectum', 'Female urethra', 'Pelvic autonomic nerves.g', 'Uterine artery', 'Uterine vein', 'Ovarian artery', 'Ovarian vein'], view: [0.25, 0.3, 1], sex: 'f' },
   { label: 'Vulva and clitoris', refs: ['Female external genitalia.g', 'Female urethra', 'Dorsal nerve of clitoris'], view: [0.3, -0.6, 1], sex: 'f' },
   { label: 'Vulva and perineum, from outside', refs: VULVA_SURFACE, view: FROM_BELOW, sex: 'f' },
+  // the female perineal muscles and perineal body (pipeline/skin/perineal_muscles.py), on the scanned pelvis
+  { label: 'Female perineum and its muscles', refs: ['Hip bone', 'Perineal muscles.g', 'Female external genitalia.g', 'Female urethra', 'Vagina', 'Anal canal', 'Internal anal sphincter'], view: [0, -1, 0.35], sex: 'f' },
   { label: 'Anus and anal canal', refs: ['Anus', 'Anal canal', 'External anal sphincter', 'Internal anal sphincter'], view: [0, -0.7, -1] },
   // the male pelvis and perineum: the atlas's organs and bones with the parts modelled on them (pipeline/male)
   { label: 'Male pelvis and perineum', refs: ['Hip bone', 'Sacrum', 'Coccyx', 'Male internal genitalia.g', 'Male external genitalia.g', 'Urinary bladder', 'Urethra', 'Rectum', 'Anal canal', 'Internal anal sphincter', 'External anal sphincter', 'Perineal muscles.g'], view: [0.3, -0.5, 1], sex: 'm' },
@@ -833,7 +837,7 @@ export const TOPICS: QuizTopic[] = [
   {
     // the vulva and the anus on the skin (pipeline/skin/perineum.py): modelled in-house on this body's scanned organs
     key: 'perineum', label: 'External genitalia and perineum (female)', sex: 'f', view: FROM_BELOW,
-    scene: [...VULVA_SURFACE, 'Urogenital region', 'Anal region'],
+    scene: [...VULVA_SURFACE, 'Urogenital region', 'Anal region', 'Perineal body', 'Bulbospongiosus muscle', 'Greater vestibular gland', 'External anal sphincter'],
     items: [
       { label: 'Mons pubis', refs: ['Mons pubis'], sex: 'f', fact: 'The rounded pad of fat over the pubic symphysis, in front of the vulva; it carries the pubic hair after puberty.', view: [0, -0.35, 1] },
       { label: 'Labium majus', refs: ['Labium majus'], sex: 'f', fact: 'The outer fold of skin and fat on each side of the vulva. It develops from the same tissue as the scrotum, and the round ligament of the uterus ends in it.' },
@@ -843,6 +847,11 @@ export const TOPICS: QuizTopic[] = [
       { label: 'External urethral orifice', refs: ['External urethral orifice'], sex: 'f', fact: 'The opening that carries urine only in the female, just in front of the opening of the birth canal; the tube behind it is about 4 cm long.' },
       { label: 'Vaginal orifice', refs: ['Vaginal orifice'], sex: 'f', fact: 'The opening of the birth canal into the back of the vestibule, behind the urinary opening; the greater vestibular glands open beside it.' },
       { label: 'Anus', refs: ['Anus'], fact: 'The opening at the end of the digestive tract, closed by an involuntary (smooth) and a voluntary (skeletal) sphincter.', view: [0, -0.7, -1] },
+      // under the skin (pipeline/skin/perineal_muscles.py): the skin of the vulva and perineum is taken away to show them
+      { label: 'Perineal body', refs: ['Perineal body'], sex: 'f', fact: 'The fibromuscular knot between the vaginal opening and the anus where the perineal muscles and the anal sphincter meet. It is stretched and often torn in childbirth (a second-degree tear), and an episiotomy, a cut to widen the outlet, is angled away from it towards the side.', hide: PERINEUM_SKIN, inside: true },
+      { label: 'Bulbospongiosus', refs: ['Bulbospongiosus muscle'], sex: 'f', fact: 'Skeletal muscle over each bulb of the vestibule, from the perineal body forwards to the clitoris: it narrows the vaginal opening. A mediolateral episiotomy cuts it; a pudendal nerve block (S2 to S4, injected beside the ischial spine) numbs it.', hide: PERINEUM_SKIN, inside: true },
+      { label: "Greater vestibular (Bartholin's) gland", refs: ['Greater vestibular gland'], sex: 'f', fact: 'A pea-sized gland behind each bulb of the vestibule whose duct opens beside the vaginal orifice and moistens it in arousal; a blocked duct gives a cyst or abscess at the back of the labium majus.', hide: PERINEUM_SKIN, inside: true },
+      { label: 'External anal sphincter', refs: ['External anal sphincter'], fact: 'The voluntary ring of skeletal muscle round the anal canal (pudendal nerve). A tear into it in childbirth is third degree, an obstetric anal sphincter injury, repaired at once to prevent faecal incontinence.', hide: PERINEUM_SKIN, inside: true, view: [0, -0.7, -1] },
     ],
   },
   {
