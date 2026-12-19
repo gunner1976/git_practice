@@ -384,7 +384,7 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Postcentral gyrus (primary somatosensory cortex)', refs: ['Postcentral gyrus'], fact: 'Where touch and pain from the opposite side of the body are first registered in the cortex, mapped with large hands and lips.' },
       { label: 'Precentral gyrus (primary motor cortex)', refs: ['Precentral gyrus'], fact: 'Upper motor neurons here begin the pathway that crosses at the pyramids and commands the opposite side of the body.' },
       { label: 'Lateral corticospinal tract', refs: ['Lateral corticospinal tract'], fact: 'Carries voluntary motor commands down the cord after they have crossed at the pyramids, to synapse on anterior horn motor neurons.', inside: true },
-      { label: 'Cuneate fasciculus', refs: ['Cuneate fasciculus'], fact: 'The part of the dorsal column that carries fine touch and position from the arm up to the medulla, on the same side; it crosses only after its synapse there.', inside: true },
+      { label: 'Cuneate fasciculus', refs: ['Cuneate fasciculus'], fact: 'The part of the dorsal column that carries fine touch and position from the arm and upper trunk (above about T6) up to the medulla, on the same side; it crosses only after its synapse there.', inside: true },
       { label: 'Lateral spinothalamic tract', refs: ['Lateral spinothalamic tract'], fact: 'Carries pain and temperature up the cord on the side opposite the stimulus, its fibres having crossed within a segment or two of where they entered.', inside: true },
     ],
     motion: { key: 'body:nerves:kneephases', loop: true, phases: [] },
@@ -450,7 +450,7 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Precentral gyrus (primary motor cortex)', refs: ['Precentral gyrus'], fact: 'The strip of frontal cortex just in front of the central sulcus. It sends the commands for voluntary movement, laid out as a map of the body.' },
       { label: 'Postcentral gyrus (primary somatosensory cortex)', refs: ['Postcentral gyrus'], fact: 'The strip of parietal cortex just behind the central sulcus. It receives touch from the body, laid out as a map in which the hands and lips take the most room.' },
       { label: 'Pons', refs: ['Pons'], fact: 'The bulge of the brainstem between the midbrain and the medulla. It relays between the cortex and the cerebellum and takes part in sleep and breathing.', view: [0.5, -0.5, 0.7] },
-      { label: 'Medulla oblongata', refs: ['Medulla oblongata+'], fact: 'The lowest part of the brainstem, continuous with the spinal cord. It runs breathing, heart rate and blood pressure: damage here is fatal.', view: [0.5, -0.5, 0.7] },
+      { label: 'Medulla oblongata', refs: ['Medulla oblongata+'], fact: 'The lowest part of the brainstem, continuous with the spinal cord. It runs breathing, heart rate and blood pressure: damage to these centres on both sides can be fatal.', view: [0.5, -0.5, 0.7] },
     ],
   },
   {
@@ -476,7 +476,7 @@ export const TOPICS: QuizTopic[] = [
     scene: ['Diencephalon.g', 'Brainstem.g', 'Corpus striatum.g', 'Hippocampus', 'Amygdaloid body', 'Fornix', 'Mamillary body', 'Cerebellum.g'],
     items: [
       { label: 'Hippocampus', refs: ['Hippocampus'], fact: 'Turns short-term memories into long-term ones. Damage leaves old memories intact but stops new ones forming (anterograde amnesia).' },
-      { label: 'Amygdala', refs: ['Amygdaloid body'], fact: 'Fear, aggression and the emotional weight of memories. It sits at the tip of the hippocampus.' },
+      { label: 'Amygdala', refs: ['Amygdaloid body'], fact: 'Fear, aggression and the emotional weight of memories. It lies deep in the front of the temporal lobe, just in front of the hippocampus.' },
       { label: 'Thalamus', refs: ['Thalamus'], fact: 'The paired relay station at the centre of the brain: sensory signals, except smell, are sorted here and sent on to the cortex.' },
       { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'Below the thalamus. It drives feeding, fighting, fleeing and sexual behaviour, and releases the hormones that control the pituitary.', view: [0.6, -0.4, 0.8] },
       { label: 'Basal ganglia', refs: ['Corpus striatum.g'], fact: 'A group of nuclei that make movement smooth and help start it. The loss of dopamine input to them causes Parkinson\'s disease.' },
