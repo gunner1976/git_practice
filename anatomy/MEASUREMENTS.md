@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (842 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (845 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (26 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (308)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (312)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -1781,3 +1781,15 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the block: width (round the disc), height (up the spine), and the depth of nucleus behind the lamellae; how much of the endplate is shown. Drawn | `BLOCK_DRAWN: [760, 420, 170], ENDPLATE_SHOWN_DRAWN: 90` |  | choice |
 | a fibroblast-like cell of the outer annulus, length and width. Drawn: no human size was found in the sources opened | `FIBROBLAST_DRAWN: [24, 6]` |  | choice |
 | the spacing of the bundles across a lamella, and the depth of the layer of nucleus whose cells are drawn (the cells are counted from the density for that layer). Drawn | `SPACING_DRAWN: 20, CELL_LAYER_DRAWN: 20` |  | choice |
+
+## Elastic cartilage
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 800 times life size, as the Cartilage and tendon scene | `U: 8e-4` |  | choice |
+| a chondrocyte | `CHONDROCYTE: 15` | in hyaline cartilage, mean cell diameter 13 um in adult human articular cartilage (Hunziker et al. 2002), 10 to 30 um (Scholten et al. 2011), as in cartilage.ts; reused here for elastic cartilage, whose own cells were not measured in the sources opened | measured |
+| the perichondrium | `PERICHONDRIUM: 100` | on human nasal (hyaline) cartilage, 186 +/- 146 um, range 90-596 um (Karacalar et al. 2005, as in cartilage.ts); reused here. No measurement on the auricle was found | measured |
+| capillary | `CAP: 8` | 5-10 um (OpenStax A&P 2e 20.1, as in cartilage.ts) | measured |
+| an elastic fibre, across. Drawn: fine fibres, drawn this thick so that they show at this enlargement; no size was taken from a source | `FIBRE_DRAWN: 2` |  | choice |
+| how many fibres the network is drawn with, and how far each runs (um). Drawn | `FIBRES_DRAWN: 140, FIBRE_RUN_DRAWN: 160` |  | choice |
+| the block: width, depth from the perichondrium in, and thickness of the slice (um). Drawn; the plate of the auricle is  much thicker than the depth shown, and its far face, with a second perichondrium, is not drawn | `BLOCK_DRAWN: [300, 420, 60]` |  | choice |

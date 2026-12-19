@@ -126,6 +126,6 @@ function fibrocartilage() {
 export const scene: MicroScene = {
   key: 'fibrocartilage', title: 'Fibrocartilage: the intervertebral disc', view: [0.35, 0.5, 1], study: ['skeletal'], build: fibrocartilage,
   names: ["Outer annulus lamellae", "Inner annulus lamellae", "Collagen bundles (tilted one way)", "Collagen bundles (tilted the other way)", "Fibroblast-like cells", "Chondrocyte-like cells", "Lacunae", "Nucleus pulposus", "Nucleus pulposus cells", "Cartilage endplate"],
-  of: (o) => /intervertebral disc|nucleus pulposus|interpubic disc|^(medial|lateral) meniscus$|labrum|articular disc/i.test(o.name),
+  of: (o) => /intervertebral disc|nucleus pulposus|interpubic disc|symphysis|^(medial|lateral) meniscus$|labrum|articular disc/i.test(o.name),
   blurb: 'Fibrocartilage, the tissue of the intervertebral disc, the menisci and the pubic symphysis: crossed lamellae of collagen in the annulus fibrosus, slanting one way then the other, with cells in rows between the bundles; the gel of the nucleus pulposus; and the cartilage endplate. Type I collagen as in tendon, with type II as in hyaline cartilage.',
 };

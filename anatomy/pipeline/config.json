@@ -184,8 +184,8 @@
   },
   {
    "class": "muscle",
-   "material": "^(Abductor|Adductor|Biarticular|Depressor|Diaphragm|Extension|Extensor|External rotation|Flexion|Flexor|Internal rotation|Elevator|Levator|Rotator|Supinator|Pronator|Muscle|Trapezius)",
-   "name": "(muscle|muscular|head of|belly of|diaphragm|sphincter)"
+   "material": "^(Abductor|Adductor|Biarticular|Depressor|Diaphragm|Extension|Extensor|External rotation|Flexion|Flexor|Internal rotation|Internal rotator|Elevator|Levator|Rotator|Supinator|Pronator|Muscle|Trapezius|Orbicular|Constrictor)",
+   "name": "(muscle|muscular|head of|belly of|diaphragm|sphincter|constrictor|orbicularis)"
   },
   {
    "class": "heart",
@@ -235,7 +235,7 @@
   {
    "class": "gland",
    "material": "^(Gland|Pancreas|Thyroid|Adrenal|Spleen|Thymus|Lymph)",
-   "name": "(gland|pancrea|thyroid|adrenal|suprarenal|spleen|thymus|lymph|tonsil|\\bnode|pituitary|pineal|ovary|testis|prostate|kidney|renal)"
+   "name": "(gland|pancrea|thyroid|adrenal|suprarenal|spleen|thymus|lymph|tonsil|\\bnode|pituitary|hypophysis|pineal|ovary|testis|prostate|kidney|renal)"
   },
   {
    "class": "organ",
@@ -252,6 +252,42 @@
    "name": "(\\bskin|region|\\bnail|\\bhair|eyebrow|eyelash|areola|nipple|umbilicus|\\blip\\b)"
   }
  ],
+ "tissue_overrides": [
+  {
+   "why": "MX6-C: the source gives the hypoglossal nerve a bone material (Bone-4); a nerve of the nervous system is never bone, cartilage or tooth (a nucleus of a nerve keeps its brain class)",
+   "name": "^(?!nucleus\\b).*\\bnerve\\b",
+   "system": ["nervous"],
+   "class": "nerve",
+   "replace": ["bone", "cartilage", "tooth"]
+  },
+  {
+   "why": "MX6-D: the tarsal plates of the eyelids are dense fibrous connective tissue, not cartilage (Gray's Anatomy, the eyelids)",
+   "name": "^(superior|inferior) tarsus$",
+   "class": "ligament",
+   "replace": "all"
+  },
+  {
+   "why": "the falx and tentorium are folds of dura mater (dense fibrous tissue, as the spinal dura is classed), not cartilage",
+   "name": "^(falx cerebri|falx cerebelli|tentorium cerebelli|diaphragma sellae)$",
+   "class": "fascia",
+   "replace": ["cartilage"]
+  },
+  {
+   "why": "tensor fasciae latae is a muscle: the fascia name rule matched the word 'fasciae'",
+   "name": "^tensor fasciae latae",
+   "class": "muscle",
+   "replace": ["fascia", "organ"]
+  },
+  {
+   "why": "a muscle's origin or insertion footprint whose name does not say 'muscle' (Masseter, Pronator teres, Flexor digitorum profundus) is the same kind of footprint as one that does: muscle, not the default",
+   "name": ".",
+   "roles": ["origin", "insertion"],
+   "class": "muscle",
+   "replace": ["organ"]
+  }
+ ],
+ "name_dominant": ["bone"],
+ "name_dominant_why": "MX6-A: a mesh named as a bone (the scaphoid, lunate, capitate and trapezoid) is bone overall when any of its slots is bone, even if its articular-cartilage slot has more faces; the slots keep their own classes, so the facets keep the cartilage material",
  "default_class": "organ",
  "tissue_classes": {
   "bone": {

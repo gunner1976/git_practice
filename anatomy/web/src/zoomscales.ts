@@ -29,6 +29,7 @@ export const SCENE_SCALE: Record<string, { u: number; unit: number; says: string
   crypts: { u: 0.0004, unit: 0.000001, says: "400 times life size" },
   dna: { u: 0.025, unit: 1e-9, says: "25 million times life size" },
   ductcell: { u: 0.006, unit: 0.000001, says: "6000 times life size" },
+  elastic: { u: 8e-4, unit: 0.000001, says: "800 times life size, as the Cartilage and tendon scene" },
   embryo: { u: 9e-4, unit: 0.000001, says: "900 times life size" },
   embryo8: { u: 0.02, unit: 0.001, says: "20 times life size" },
   endometrium: { u: 0.045, unit: 0.001, says: "45 times life size" },

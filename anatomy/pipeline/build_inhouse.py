@@ -452,10 +452,10 @@ def main():
     names = {'vestibule': 'Vestibule', 'cochlea': 'Cochlea', 'anterior-semicircular-canal': 'Anterior semicircular canal',
              'posterior-semicircular-canal': 'Posterior semicircular canal', 'lateral-semicircular-canal': 'Lateral semicircular canal'}
     for key, m in right.items():
-        built.append((f'{key}-r', names[key], 'r', 'nervous', 'cartilage', ['Bony labyrinth.g', 'Inner ear.g'], m))
+        built.append((f'{key}-r', names[key], 'r', 'nervous', 'bone', ['Bony labyrinth.g', 'Inner ear.g'], m))
         left = m.mirrored_x()
         left.v = [(x + 2 * mid, y, z) for x, y, z in left.v]
-        built.append((f'{key}-l', names[key], 'l', 'nervous', 'cartilage', ['Bony labyrinth.g', 'Inner ear.g'], left))
+        built.append((f'{key}-l', names[key], 'l', 'nervous', 'bone', ['Bony labyrinth.g', 'Inner ear.g'], left))
 
     # (the female organs are no longer drawn here: the female body takes them from the Visible Human Female, pipeline/skin/vhf.py.
     #  female_organs() and mammary() are kept as the fallback for a build without that data.)

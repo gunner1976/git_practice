@@ -23929,9 +23929,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion",
    "optional": false,
@@ -24435,9 +24435,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -24469,9 +24469,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Depressor",
    "optional": false,
@@ -24503,9 +24503,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -24537,9 +24537,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Orbicular/Constrictor",
    "optional": false,
@@ -24571,9 +24571,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -24605,9 +24605,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Adduction",
    "optional": false,
@@ -24773,9 +24773,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion",
    "optional": false,
@@ -24942,9 +24942,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion",
    "optional": false,
@@ -25210,9 +25210,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -25244,9 +25244,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Depressor",
    "optional": false,
@@ -25278,9 +25278,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -25312,9 +25312,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Orbicular/Constrictor",
    "optional": false,
@@ -25346,9 +25346,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -25380,9 +25380,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Adduction",
    "optional": false,
@@ -25548,9 +25548,9 @@
     "Bones of cranium.g",
     "Cranium.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion",
    "optional": false,
@@ -25682,9 +25682,9 @@
     "Mandible",
     "Extracranial bones of head.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion",
    "optional": false,
@@ -25814,9 +25814,9 @@
     "Mandible",
     "Extracranial bones of head.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Depressor",
    "optional": false,
@@ -25847,9 +25847,9 @@
     "Mandible",
     "Extracranial bones of head.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Depressor",
    "optional": false,
@@ -26012,9 +26012,9 @@
     "Mandible",
     "Extracranial bones of head.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Adduction",
    "optional": false,
@@ -26045,9 +26045,9 @@
     "Mandible",
     "Extracranial bones of head.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion",
    "optional": false,
@@ -26111,9 +26111,9 @@
     "Mandible",
     "Extracranial bones of head.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Depressor",
    "optional": false,
@@ -26144,9 +26144,9 @@
     "Mandible",
     "Extracranial bones of head.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Depressor",
    "optional": false,
@@ -26375,9 +26375,9 @@
     "Mandible",
     "Extracranial bones of head.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Adduction",
    "optional": false,
@@ -28514,9 +28514,9 @@
     "Cervical vertebrae.g",
     "Vertebral column.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -28684,9 +28684,9 @@
     "Cervical vertebrae.g",
     "Vertebral column.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -28956,9 +28956,9 @@
     "Cervical vertebrae.g",
     "Vertebral column.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -28990,9 +28990,9 @@
     "Cervical vertebrae.g",
     "Vertebral column.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -29400,9 +29400,9 @@
     "Cervical vertebrae.g",
     "Vertebral column.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -29502,9 +29502,9 @@
     "Cervical vertebrae.g",
     "Vertebral column.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -29672,9 +29672,9 @@
     "Cervical vertebrae.g",
     "Vertebral column.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -29808,9 +29808,9 @@
     "Cervical vertebrae.g",
     "Vertebral column.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Levator",
    "optional": false,
@@ -31752,9 +31752,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -32148,9 +32148,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -32364,9 +32364,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -32544,9 +32544,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -32724,9 +32724,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -32904,9 +32904,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -33120,9 +33120,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -33480,9 +33480,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -33660,9 +33660,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -33804,9 +33804,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -33984,9 +33984,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -34128,9 +34128,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -34308,9 +34308,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -34524,9 +34524,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -34740,9 +34740,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -34848,9 +34848,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -34992,9 +34992,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -35100,9 +35100,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -35392,9 +35392,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -35614,9 +35614,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -35799,9 +35799,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -35984,9 +35984,9 @@
     "Bones of thorax.g",
     "Thoracic skeleton.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -38431,9 +38431,9 @@
     "Bones of pectoral girdle.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -39214,9 +39214,9 @@
     "Bones of pectoral girdle.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Levator",
    "optional": false,
@@ -39589,9 +39589,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Internal rotation",
    "optional": false,
@@ -39759,9 +39759,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension hand/foot",
    "optional": false,
@@ -40031,9 +40031,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -40065,9 +40065,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -40133,9 +40133,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -40167,9 +40167,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -40235,9 +40235,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -40303,9 +40303,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -40371,9 +40371,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -40439,9 +40439,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -40473,9 +40473,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -40541,9 +40541,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -40575,9 +40575,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -40643,9 +40643,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -40677,9 +40677,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -40745,9 +40745,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -40779,9 +40779,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -40847,9 +40847,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Adduction",
    "optional": false,
@@ -40881,9 +40881,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -40949,9 +40949,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -41017,9 +41017,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -41085,9 +41085,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -41153,9 +41153,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -41187,9 +41187,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Abduction",
    "optional": false,
@@ -41221,9 +41221,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -41289,9 +41289,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Abduction",
    "optional": false,
@@ -41425,9 +41425,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -41527,9 +41527,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -41765,9 +41765,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Adduction",
    "optional": false,
@@ -41798,7 +41798,7 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
     "bone",
     "cartilage"
@@ -41867,9 +41867,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -41934,7 +41934,7 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
     "bone",
     "cartilage"
@@ -41969,9 +41969,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion hand/foot",
    "optional": false,
@@ -42003,9 +42003,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Abduction",
    "optional": false,
@@ -42070,7 +42070,7 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
     "bone",
     "cartilage"
@@ -42172,7 +42172,7 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
     "bone",
     "cartilage"
@@ -42207,9 +42207,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension hand-foot",
    "optional": false,
@@ -42275,9 +42275,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-External rotation",
    "optional": false,
@@ -42309,9 +42309,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Internal rotation",
    "optional": false,
@@ -42343,9 +42343,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Internal rotation",
    "optional": false,
@@ -42377,9 +42377,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -42411,9 +42411,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -42445,9 +42445,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -42547,9 +42547,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Abduction",
    "optional": false,
@@ -42649,9 +42649,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-External rotation",
    "optional": false,
@@ -42683,9 +42683,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Internal rotation",
    "optional": false,
@@ -42717,9 +42717,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -42751,9 +42751,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -42785,9 +42785,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -42819,9 +42819,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension hand/foot",
    "optional": false,
@@ -43193,9 +43193,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension hand/foot",
    "optional": false,
@@ -43431,9 +43431,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Internal rotation",
    "optional": false,
@@ -43533,9 +43533,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -43567,9 +43567,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -43635,9 +43635,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -43669,9 +43669,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -43737,9 +43737,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -43805,9 +43805,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -43873,9 +43873,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -43941,9 +43941,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -43975,9 +43975,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -44043,9 +44043,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -44077,9 +44077,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -44145,9 +44145,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -44179,9 +44179,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -44247,9 +44247,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -44281,9 +44281,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -44349,9 +44349,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Adduction",
    "optional": false,
@@ -44383,9 +44383,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -44451,9 +44451,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -44519,9 +44519,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -44587,9 +44587,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -44655,9 +44655,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -44689,9 +44689,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Abduction",
    "optional": false,
@@ -44723,9 +44723,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -44791,9 +44791,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Abduction",
    "optional": false,
@@ -44927,9 +44927,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -45029,9 +45029,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -45267,9 +45267,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Adduction",
    "optional": false,
@@ -45300,7 +45300,7 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
     "bone",
     "cartilage"
@@ -45369,9 +45369,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -45436,7 +45436,7 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
     "bone",
     "cartilage"
@@ -45471,9 +45471,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion hand/foot",
    "optional": false,
@@ -45505,9 +45505,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Abduction",
    "optional": false,
@@ -45572,7 +45572,7 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
     "bone",
     "cartilage"
@@ -45674,7 +45674,7 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
     "bone",
     "cartilage"
@@ -45709,9 +45709,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension hand-foot",
    "optional": false,
@@ -45777,9 +45777,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-External rotation",
    "optional": false,
@@ -45811,9 +45811,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -45845,9 +45845,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -45879,9 +45879,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -45981,9 +45981,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Abduction",
    "optional": false,
@@ -46015,9 +46015,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Internal rotation",
    "optional": false,
@@ -46117,9 +46117,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-External rotation",
    "optional": false,
@@ -46151,9 +46151,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -46185,9 +46185,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -46219,9 +46219,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -46253,9 +46253,9 @@
     "Bones of free part of upper limb.g",
     "Bones of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension hand/foot",
    "optional": false,
@@ -46491,9 +46491,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "fascia",
+   "tissue": "muscle",
    "tissues": [
-    "fascia"
+    "muscle"
    ],
    "source_material": "Origin-Abduction",
    "optional": false,
@@ -46763,9 +46763,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Adduction",
    "optional": false,
@@ -46831,9 +46831,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Adduction",
    "optional": false,
@@ -46899,9 +46899,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-External rotation",
    "optional": false,
@@ -47001,9 +47001,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Orbicular/Constrictor",
    "optional": false,
@@ -47035,9 +47035,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension",
    "optional": false,
@@ -47239,9 +47239,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Internal rotation",
    "optional": false,
@@ -47376,9 +47376,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "fascia",
+   "tissue": "muscle",
    "tissues": [
-    "fascia"
+    "muscle"
    ],
    "source_material": "Origin-Abduction",
    "optional": false,
@@ -47546,9 +47546,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Adduction",
    "optional": false,
@@ -47614,9 +47614,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Adduction",
    "optional": false,
@@ -47682,9 +47682,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-External rotation",
    "optional": false,
@@ -47716,9 +47716,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Orbicular/Constrictor",
    "optional": false,
@@ -47750,9 +47750,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension",
    "optional": false,
@@ -47954,9 +47954,9 @@
     "Bones of pelvic girdle.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Internal rotation",
    "optional": false,
@@ -48669,9 +48669,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Adduction",
    "optional": false,
@@ -48737,9 +48737,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Adduction",
    "optional": false,
@@ -48975,9 +48975,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-External rotation",
    "optional": false,
@@ -49145,9 +49145,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -49383,9 +49383,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -49553,9 +49553,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -49587,9 +49587,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -49655,9 +49655,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -50063,9 +50063,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Adduction",
    "optional": false,
@@ -50097,9 +50097,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Adduction",
    "optional": false,
@@ -50301,9 +50301,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-External rotation",
    "optional": false,
@@ -50471,9 +50471,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -50539,9 +50539,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -50879,9 +50879,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -50913,9 +50913,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -50981,9 +50981,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -51331,9 +51331,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -51367,9 +51367,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Muscular origin",
    "optional": false,
@@ -51475,9 +51475,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -51871,9 +51871,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Flexion fingers",
    "optional": false,
@@ -51907,9 +51907,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Muscular origin",
    "optional": false,
@@ -52015,9 +52015,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "Origin-Extension fingers",
    "optional": false,
@@ -53779,9 +53779,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -53815,9 +53815,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -53887,9 +53887,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -53959,9 +53959,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -53995,9 +53995,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -54067,9 +54067,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -54103,9 +54103,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -54175,9 +54175,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -54211,9 +54211,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -54283,9 +54283,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -54319,9 +54319,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -54391,9 +54391,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -54427,9 +54427,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -54499,9 +54499,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -54571,9 +54571,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -54607,10 +54607,10 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
     "cartilage",
-    "organ"
+    "muscle"
    ],
    "source_material": "Cartilage, End-Extension fingers",
    "optional": false,
@@ -54680,9 +54680,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -54752,9 +54752,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Abduction",
    "optional": false,
@@ -55076,9 +55076,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Abduction",
    "optional": false,
@@ -55112,9 +55112,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -55184,9 +55184,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -55220,9 +55220,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -55292,9 +55292,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -55364,9 +55364,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -55400,9 +55400,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -55472,9 +55472,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -55508,9 +55508,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -55580,9 +55580,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -55616,9 +55616,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -55688,9 +55688,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -55724,9 +55724,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -55796,9 +55796,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -55832,9 +55832,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -55904,9 +55904,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -55976,9 +55976,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -56012,10 +56012,10 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
     "cartilage",
-    "organ"
+    "muscle"
    ],
    "source_material": "Cartilage, End-Extension fingers",
    "optional": false,
@@ -56085,9 +56085,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Extension fingers",
    "optional": false,
@@ -56157,9 +56157,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Abduction",
    "optional": false,
@@ -56373,9 +56373,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Abduction",
    "optional": false,
@@ -56409,9 +56409,9 @@
     "Bones of free part of lower limb.g",
     "Bones of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ"
+    "muscle"
    ],
    "source_material": "End-Flexion fingers",
    "optional": false,
@@ -65019,10 +65019,9 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "ligament",
    "tissues": [
-    "cartilage",
-    "tendon"
+    "ligament"
    ],
    "source_material": "Tendon, Cartilage",
    "optional": false,
@@ -65161,10 +65160,9 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "ligament",
    "tissues": [
-    "cartilage",
-    "tendon"
+    "ligament"
    ],
    "source_material": "Tendon, Cartilage",
    "optional": false,
@@ -65336,10 +65334,9 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "ligament",
    "tissues": [
-    "cartilage",
-    "tendon"
+    "ligament"
    ],
    "source_material": "Tendon, Cartilage",
    "optional": false,
@@ -65478,10 +65475,9 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "ligament",
    "tissues": [
-    "cartilage",
-    "tendon"
+    "ligament"
    ],
    "source_material": "Tendon, Cartilage",
    "optional": false,
@@ -65906,9 +65902,9 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Orbicularis/Constrictor",
@@ -65942,9 +65938,9 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Orbicularis/Constrictor",
@@ -65978,9 +65974,9 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Orbicularis/Constrictor",
@@ -66014,9 +66010,9 @@
     "Muscles of head.g",
     "Cranial part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Orbicularis/Constrictor",
@@ -69005,9 +69001,9 @@
     "Muscles of neck.g",
     "Cervical part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Orbicularis/Constrictor",
@@ -69040,9 +69036,9 @@
     "Muscles of neck.g",
     "Cervical part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Orbicularis/Constrictor",
@@ -69075,9 +69071,9 @@
     "Muscles of neck.g",
     "Cervical part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Orbicularis/Constrictor",
@@ -69110,9 +69106,9 @@
     "Muscles of neck.g",
     "Cervical part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Orbicularis/Constrictor",
@@ -69145,9 +69141,9 @@
     "Muscles of neck.g",
     "Cervical part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Orbicularis/Constrictor",
@@ -69180,9 +69176,9 @@
     "Muscles of neck.g",
     "Cervical part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Orbicularis/Constrictor",
@@ -71997,9 +71993,9 @@
     "Epaxial muscles.g",
     "Dorsal part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Internal rotator",
@@ -72033,9 +72029,9 @@
     "Epaxial muscles.g",
     "Dorsal part of muscular system.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Internal rotator",
@@ -76627,9 +76623,9 @@
     "Muscles of upper limb.g",
     "Muscular system of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Internal rotator",
@@ -76735,9 +76731,9 @@
     "Muscles of upper limb.g",
     "Muscular system of upper limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Internal rotator",
@@ -83189,9 +83185,9 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Internal rotator",
@@ -83364,9 +83360,9 @@
     "Muscles of lower limb.g",
     "Muscular system of lower limb.g"
    ],
-   "tissue": "organ",
+   "tissue": "muscle",
    "tissues": [
-    "organ",
+    "muscle",
     "tendon"
    ],
    "source_material": "Tendon, Internal rotator",
@@ -125197,9 +125193,9 @@
     "Meninges.g",
     "Central nervous system.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "fascia",
    "tissues": [
-    "cartilage"
+    "fascia"
    ],
    "source_material": "Cartilage",
    "optional": false,
@@ -125232,9 +125228,9 @@
     "Meninges.g",
     "Central nervous system.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "fascia",
    "tissues": [
-    "cartilage"
+    "fascia"
    ],
    "source_material": "Cartilage",
    "optional": false,
@@ -125267,9 +125263,9 @@
     "Meninges.g",
     "Central nervous system.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "fascia",
    "tissues": [
-    "cartilage"
+    "fascia"
    ],
    "source_material": "Cartilage",
    "optional": false,
@@ -136720,9 +136716,9 @@
     "Cranial nerves.g",
     "Peripheral nervous system.g"
    ],
-   "tissue": "bone",
+   "tissue": "nerve",
    "tissues": [
-    "bone"
+    "nerve"
    ],
    "source_material": "Bone-4",
    "optional": false,
@@ -136753,9 +136749,9 @@
     "Cranial nerves.g",
     "Peripheral nervous system.g"
    ],
-   "tissue": "bone",
+   "tissue": "nerve",
    "tissues": [
-    "bone"
+    "nerve"
    ],
    "source_material": "Bone-4",
    "optional": false,
@@ -147635,9 +147631,9 @@
     "Hypophysis.g",
     "Endocrine glands.g"
    ],
-   "tissue": "organ",
+   "tissue": "gland",
    "tissues": [
-    "organ"
+    "gland"
    ],
    "source_material": "Nucleus",
    "optional": false,
@@ -147668,9 +147664,9 @@
     "Hypophysis.g",
     "Endocrine glands.g"
    ],
-   "tissue": "organ",
+   "tissue": "gland",
    "tissues": [
-    "organ"
+    "gland"
    ],
    "source_material": "Nucleus",
    "optional": false,
@@ -155297,9 +155293,9 @@
     "Bony labyrinth.g",
     "Inner ear.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
-    "cartilage"
+    "bone"
    ],
    "source_material": "in-house",
    "optional": false,
@@ -155331,9 +155327,9 @@
     "Bony labyrinth.g",
     "Inner ear.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
-    "cartilage"
+    "bone"
    ],
    "source_material": "in-house",
    "optional": false,
@@ -155365,9 +155361,9 @@
     "Bony labyrinth.g",
     "Inner ear.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
-    "cartilage"
+    "bone"
    ],
    "source_material": "in-house",
    "optional": false,
@@ -155399,9 +155395,9 @@
     "Bony labyrinth.g",
     "Inner ear.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
-    "cartilage"
+    "bone"
    ],
    "source_material": "in-house",
    "optional": false,
@@ -155433,9 +155429,9 @@
     "Bony labyrinth.g",
     "Inner ear.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
-    "cartilage"
+    "bone"
    ],
    "source_material": "in-house",
    "optional": false,
@@ -155467,9 +155463,9 @@
     "Bony labyrinth.g",
     "Inner ear.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
-    "cartilage"
+    "bone"
    ],
    "source_material": "in-house",
    "optional": false,
@@ -155501,9 +155497,9 @@
     "Bony labyrinth.g",
     "Inner ear.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
-    "cartilage"
+    "bone"
    ],
    "source_material": "in-house",
    "optional": false,
@@ -155535,9 +155531,9 @@
     "Bony labyrinth.g",
     "Inner ear.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
-    "cartilage"
+    "bone"
    ],
    "source_material": "in-house",
    "optional": false,
@@ -155569,9 +155565,9 @@
     "Bony labyrinth.g",
     "Inner ear.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
-    "cartilage"
+    "bone"
    ],
    "source_material": "in-house",
    "optional": false,
@@ -155603,9 +155599,9 @@
     "Bony labyrinth.g",
     "Inner ear.g"
    ],
-   "tissue": "cartilage",
+   "tissue": "bone",
    "tissues": [
-    "cartilage"
+    "bone"
    ],
    "source_material": "in-house",
    "optional": false,
@@ -156152,9 +156148,9 @@
     "Conducting system of heart.g",
     "Heart.g"
    ],
-   "tissue": "nerve",
+   "tissue": "heart",
    "tissues": [
-    "nerve"
+    "heart"
    ],
    "source_material": "heart",
    "optional": false,
@@ -156191,9 +156187,9 @@
     "Conducting system of heart.g",
     "Heart.g"
    ],
-   "tissue": "nerve",
+   "tissue": "heart",
    "tissues": [
-    "nerve"
+    "heart"
    ],
    "source_material": "heart",
    "optional": false,
@@ -156230,9 +156226,9 @@
     "Conducting system of heart.g",
     "Heart.g"
    ],
-   "tissue": "nerve",
+   "tissue": "heart",
    "tissues": [
-    "nerve"
+    "heart"
    ],
    "source_material": "heart",
    "optional": false,
@@ -156269,9 +156265,9 @@
     "Conducting system of heart.g",
     "Heart.g"
    ],
-   "tissue": "nerve",
+   "tissue": "heart",
    "tissues": [
-    "nerve"
+    "heart"
    ],
    "source_material": "heart",
    "optional": false,
@@ -156308,9 +156304,9 @@
     "Conducting system of heart.g",
     "Heart.g"
    ],
-   "tissue": "nerve",
+   "tissue": "heart",
    "tissues": [
-    "nerve"
+    "heart"
    ],
    "source_material": "heart",
    "optional": false,
@@ -156347,9 +156343,9 @@
     "Conducting system of heart.g",
     "Heart.g"
    ],
-   "tissue": "nerve",
+   "tissue": "heart",
    "tissues": [
-    "nerve"
+    "heart"
    ],
    "source_material": "heart",
    "optional": false,

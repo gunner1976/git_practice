@@ -515,14 +515,37 @@ def classify_material(matname, rules):
     return None
 
 
-def classify(obj, rules, default):
+def tissue_override(name, system, role, overrides):
+    """The first explicit override (config.json `tissue_overrides`) for an organ, or None. Each corrects a known slip of the
+    source materials or of the name rules, and says why."""
+    for ov in overrides or []:
+        if ov.get('system') and system not in ov['system']:
+            continue
+        if ov.get('roles') and role not in ov['roles']:
+            continue
+        if re.search(ov['name'], name, re.I):
+            return ov
+    return None
+
+
+def apply_override(classes, ov):
+    """Per-slot classes after an override: every slot (replace "all") or the slots of the listed classes take its class."""
+    if not ov:
+        return classes
+    rep = ov.get('replace', 'all')
+    return [ov['class'] if rep == 'all' or c in rep else c for c in classes]
+
+
+def classify(obj, rules, default, cfg=None, system=None):
     """Per-slot classes for a mesh (Z-Anatomy meshes mix e.g. a red belly slot and a white tendon slot),
-    plus the organ's dominant class (by face count). Slots that say nothing inherit the name-based class."""
-    name, _, _ = strip_suffix(obj.name)
+    plus the organ's dominant class (by face count). Slots that say nothing inherit the name-based class.
+    `cfg` (config.json) adds the explicit overrides and the classes a name wins for (MX6-A to C)."""
+    name, _, role = strip_suffix(obj.name)
     name = display_name(name)
     by_name = classify_name(name, rules, default)
     slots = [(m.name if m else '') for m in obj.data.materials] or ['']
     classes = [classify_material(mn, rules) or by_name for mn in slots]
+    classes = apply_override(classes, tissue_override(name, system, role, (cfg or {}).get('tissue_overrides')))
     # the muscle belly is the reference class when a muscle-named organ has muscle slots; tendon slots stay tendon
     counts = [0] * len(slots)
     if len(slots) > 1:
@@ -535,6 +558,8 @@ def classify(obj, rules, default):
     dominant = classes[max(range(len(slots)), key=lambda i: counts[i])] if slots else by_name
     if dominant == 'skin_in':                         # the inner wall of a skin patch (Skin-in slot) is still skin
         dominant = 'skin'
+    if by_name in (cfg or {}).get('name_dominant', []) and by_name in classes:
+        dominant = by_name                            # a carpal named as a bone is bone, though its cartilage facets have more faces
     return dominant, slots, classes
 
 
@@ -599,7 +624,7 @@ def build_system(sysname, spec, cfg, args, descriptions, manifest, out_dir, tile
         chain = ancestors(o)
         bare, side, role = strip_suffix(o.name)
         disp = display_name(bare)
-        cls, slot_names, slot_classes = classify(o, cfg['tissue_rules'], cfg['default_class'])
+        cls, slot_names, slot_classes = classify(o, cfg['tissue_rules'], cfg['default_class'], cfg, sysname)
         base_id = slug(disp) + (('-' + role) if role != 'organ' else '') + (('-' + side) if side else '')
         oid = base_id
         k = 2
@@ -640,7 +665,7 @@ def build_system(sysname, spec, cfg, args, descriptions, manifest, out_dir, tile
     matcache = {}
     for o in keep:
         box_uv(o.data, float(cfg['tile_scale_m']))
-        _, _, slot_classes = classify(o, cfg['tissue_rules'], cfg['default_class'])
+        _, _, slot_classes = classify(o, cfg['tissue_rules'], cfg['default_class'], cfg, sysname)
         # one exportable material per slot, keeping the per-face slot assignment (belly vs tendon, bone vs cartilage cap)
         for i, c in enumerate(slot_classes):
             mat = make_export_material(c, cfg['tissue_classes'][c], tiles_dir, matcache)

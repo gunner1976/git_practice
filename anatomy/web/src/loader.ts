@@ -571,6 +571,9 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
   const meshes: OrganMesh[] = [];
   let tris = 0;
   gltf.scene.updateMatrixWorld(true);
+  // the file's own material for each tissue class (its baked texture), for a slot whose class was corrected after the bake
+  const classMat = new Map<string, THREE.MeshStandardMaterial>();
+  gltf.scene.traverse((o) => { const mt = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if ((o as THREE.Mesh).isMesh && mt?.name) { const c = mt.name.replace(/^tissue_/, '').replace(/\.\d+$/, ''); if (!classMat.has(c)) classMat.set(c, mt); } });
   const addNode = (o: THREE.Object3D) => {
     if (!(o as THREE.Mesh).isMesh) return;
     const src = o as THREE.Mesh;
@@ -583,6 +586,11 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
     const srcMat = src.material as THREE.MeshStandardMaterial;
     const matCls = (srcMat?.name || '').replace(/^tissue_/, '').replace(/\.\d+$/, '');
     let cls = matCls in manifest.tissue_classes ? matCls : organ.tissue;
+    // A slot class the manifest no longer lists for this organ was baked into the model before the class was corrected
+    // (pipeline/config.json tissue_overrides: the hypoglossal nerve's bone slot, eight muscles' "organ" slot, the tarsal
+    // plates' cartilage). The manifest is the record: the slot takes the organ's class and that class's own texture.
+    const stale = !!organ.tissues && matCls in manifest.tissue_classes && !organ.tissues.includes(matCls);
+    if (stale) cls = organ.tissue;
     const eyePart = organ.tissue === 'iris' || organ.tissue === 'cornea' || organ.tissue === 'retina';   // set apart from the eye's one source material by the pipeline
     if (eyePart) cls = organ.tissue;
     if (MEMBRANE.test(organ.name)) cls = 'fascia';
@@ -599,7 +607,7 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
     const eyeShell = zid!.startsWith('eye-surface') ? { ...params, roughness: 0.3, clearcoat: 0.35, coat_rough: 0.15, specular: 0.5 } : null;
     const windowed = zid! in ATLAS_WINDOWS;
     const veil = organ.opacity !== undefined && organ.opacity < 1;   // a membrane drawn see-through round its organ (the pericardium)
-    const mat = tissueMaterial(organ.color || windowed || veil ? `${name}.${zid}` : name, cls, veil ? { ...params, ...(organ.color ? { color: organ.color } : {}), opacity: organ.opacity } : organ.color ? { ...params, color: organ.color } : eyeShell ? eyeShell : hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : plain, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
+    const mat = tissueMaterial(organ.color || windowed || veil ? `${name}.${zid}` : name, cls, veil ? { ...params, ...(organ.color ? { color: organ.color } : {}), opacity: organ.opacity } : organ.color ? { ...params, color: organ.color } : eyeShell ? eyeShell : hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : plain, (hair && !cards) || organ.inhouse || eyePart ? undefined : stale ? classMat.get(cls) : srcMat);
     if (windowed) { mat.side = THREE.DoubleSide; mat.defines = { ...mat.defines, ATLAS_WINDOW: '' }; }   // (its own material: see ATLAS_WINDOWS)
     const mesh = new THREE.Mesh(geom, mat) as unknown as OrganMesh;
     // keep the node transform on the object: quantized (normalized int16) positions cannot hold metres if baked into the attribute
