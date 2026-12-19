@@ -702,8 +702,8 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   haemoglobin scene (`deeper: 'µ:protein'`), and the haemoglobin scene offers the Blood scene beside it. In the
   haemostasis scene, the cascade's phase now shows thrombin's positive feedback: pink dots (drawn) go from the
   tissue-factor side of the tear back onto the plug and the platelets coming in, and the plug's platelets glow pink as
-  they arrive (Palta et al. 2014: thrombin activates V, VIII and platelets in the amplification phase; that paper does
-  not mention XI, which the caption also names). Chamber landmarks (fossa ovalis, crista terminalis, pectinate muscles,
+  they arrive (Palta et al. 2014: thrombin activates V, VIII and platelets in the amplification phase; thrombin's activation of
+  XI, which the caption also names, is from Gailani and Broze 1991, Science 253:909). Chamber landmarks (fossa ovalis, crista terminalis, pectinate muscles,
   moderator band) are still text only: the scanned heart has no mesh for the interatrial septum or the septomarginal
   trabecula, and nothing in it would place them honestly.
 

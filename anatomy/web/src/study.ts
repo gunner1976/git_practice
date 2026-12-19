@@ -403,7 +403,7 @@ export const TOPICS: QuizTopic[] = [
       { label: 'HbS polymer fibres', refs: ['µ:blood:HbS polymer fibres'], fact: 'Long rods that the altered haemoglobin builds only once it has given up its oxygen, so low oxygen favours them. Fetal haemoglobin does not join them: hydroxyurea helps by raising it.' },
       { label: 'Iron-deficient red cell', refs: ['µ:blood:Iron-deficient red cell'], fact: 'Small (a mean cell volume below 80 fL: microcytic) and pale (hypochromic): the commonest cause of anaemia. Thalassaemia gives small cells too; lack of B12 or folate gives large ones, above 100 fL.' },
       { label: 'Red blood cells', refs: ['µ:blood:Red blood cells'], fact: 'Normal-sized discs: their mean volume, 87 fL, is worked out from the haematocrit (0.47) over the count (5.4 million per µL), between the 80 and 100 fL that divide small from large. Less than 13 g/dL of their haemoglobin in a man, or 12 in a woman, is anaemia.' },
-      { label: 'Red cells in a capillary', refs: ['µ:blood:Red cells in a capillary'], fact: 'Here they pass in single file, folded, with no room to spare, and here oxygen is lowest: the place where a stiffened, oxygen-poor cell gets stuck and blockage begins.' },
+      { label: 'Red cells in a capillary', refs: ['µ:blood:Red cells in a capillary'], fact: 'Here they pass in single file, folded, with no room to spare, and here they give up their oxygen: a stiffened, oxygen-poor cell can stick here or in the small venules just beyond, where blockage usually begins.' },
     ],
   },
   {
