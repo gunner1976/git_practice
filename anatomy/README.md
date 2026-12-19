@@ -663,8 +663,8 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   snap and mid-diastolic rumble with presystolic accentuation of mitral stenosis (loud S1), each placed where it falls
   in the resting beat (StatPearls chapters on mitral regurgitation, aortic regurgitation and mitral stenosis; Merck); and
   a pressure graph with a large left atrial v wave of mitral regurgitation and the wide pulse pressure of aortic
-  regurgitation (both drawn). The sounds are drawn, not recorded: bursts and bands of noise, their cycles far slower than
-  real heart sounds so that they show, their loudness drawn. In both states the heart beats as at rest. A trace's
+  regurgitation (both drawn). The sounds are drawn, not recorded: bursts and bands of noise, their cycles at about the pitch of
+  real heart sounds (some 30 to 250 Hz), played ten times slower with the beat, their loudness drawn. In both states the heart beats as at rest. A trace's
   `series` may now be `still` (a fixed dashed line with no moving dot: the ESPVR, the EDPVR).
 - **What does not match, said in the player's note.** The scanned left ventricle holds about 79 mL by these slices,
   against the textbook's 120 mL: the picture ejects the textbook's fraction of its own volume, and the curves and numbers

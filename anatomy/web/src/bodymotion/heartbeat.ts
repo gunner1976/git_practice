@@ -148,7 +148,7 @@ const SPLIT_DRAWN: { name: string; out: [number, number]; in: [number, number] }
 const OS_DRAWN = 70;
 /** The two lesions' pressures on the pressure graph: the left atrial v wave in mitral regurgitation, and the aortic pressure in chronic aortic regurgitation (a widened pulse pressure: Heaton et al., as above), mmHg. Drawn */
 const MR_V_DRAWN = 35, AR_DRAWN = { sbp: 150, dbp: 50 };
-/** How a drawn sound is made: a burst of a few cycles, or a murmur's noise under its envelope; the cycles are far slower than life (heart sounds are mostly 20 to a few hundred hertz) so that they show at this scale. Drawn */
+/** How a drawn sound is made: a burst of a few cycles, or a murmur's noise under its envelope; the cycles are at about the pitch of life (heart sounds are mostly 20 to a few hundred hertz; these are about 30 to 250), and show because the state is played ten times slower. Drawn */
 const burst = (t: number, at: number, dur: number, amp: number) => { const u = (t - at) / dur; return u <= -0.5 || u >= 0.5 ? 0 : amp * Math.cos(Math.PI * u) ** 2 * Math.sin(2 * Math.PI * 3.5 * u); };
 const hiss = (t: number, env: number, pitch = 1) => (env <= 0 ? 0 : env * (0.5 * Math.sin(2 * Math.PI * 61 * pitch * t) + 0.3 * Math.sin(2 * Math.PI * 97 * pitch * t + 1.3) + 0.2 * Math.sin(2 * Math.PI * 143 * pitch * t + 2.1)));
 
@@ -920,7 +920,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       marks: rows.map((r, i) => ({ y: base(i), label: r.label })), series: rows.map((r, i) => ({ name: 'Drawn sound', color: ECGCOL, values: at((s) => base(i) + r.f(wrap(s, b.T)), NS) })) };
   };
   const s1 = (b: Beat, t: number, amp = 0.7) => burst(t, b.s1 + 0.01, 0.06, amp), s2 = (b: Beat, t: number, a2: number, p2: number, aAmp = 0.8, pAmp = 0.5) => burst(t, b.s2 + a2 / 1000, 0.03, aAmp) + burst(t, b.s2 + p2 / 1000, 0.03, pAmp);
-  const soundNote = 'Drawn, not recorded: each sound is a short burst and each murmur a band of noise under its envelope, placed where it falls in this model\'s resting beat; the cycles are drawn far slower than real heart sounds so that they show, and the loudness of each is drawn. What is sourced is the timing and the shape (Merck Manual, Cardiac Auscultation; StatPearls chapters on heart sounds, mitral and aortic valve disease).';
+  const soundNote = 'Drawn, not recorded: each sound is a short burst and each murmur a band of noise under its envelope, placed where it falls in this model\'s resting beat; the cycles are drawn at about the pitch of real heart sounds (some 30 to 250 hertz: lowest for the rumble of mitral stenosis, highest for aortic regurgitation), played ten times slower with the beat, and the loudness of each is drawn. What is sourced is the timing and the shape (Merck Manual, Cardiac Auscultation; StatPearls chapters on heart sounds, mitral and aortic valve disease).';
   const sounds = state('sounds', 'S2 splitting', pr, { kind: 'schematic', span: `One heartbeat at ${HR_REST} a minute, the second heart sound`, extraOnly: true,
     extra: (b, x, xs, at) => [phono(b, x, xs, at, 'Second heart sound, breathing out and in', SPLIT_DRAWN.flatMap((c) => [
       { label: `${c.name.split(' (')[0]}, out`, f: (t: number) => s1(b, t) + s2(b, t, c.out[0], c.out[1]) },

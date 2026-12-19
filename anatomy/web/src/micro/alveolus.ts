@@ -171,14 +171,14 @@ const B = {
  * the table in that article: water at 25 °C 70; surfactant at equilibrium at 36 °C 25; a healthy lung at total lung
  * capacity 30, between 40 and 60 % of it 1 to 6 (3.5 used), below 40 % under 1 (0.5 used)
  * (https://en.wikipedia.org/wiki/Pulmonary_surfactant). Surfactant is about half dipalmitoylphosphatidylcholine (DPPC),
- * with SP-A to SP-D; it is made from about 26 weeks of gestation and reaches mature levels at about 35; a
+ * with SP-A to SP-D; it is made from about 24 weeks of gestation (lamellar bodies at 22 to 24 weeks: StatPearls, Lecithin Sphingomyelin Ratio; the fetal scenes say 24) and reaches mature levels at about 35; a
  * lecithin/sphingomyelin ratio below 2 to 1 is evidence of deficiency (Khawar, Marwaha and Griese, Surfactant, StatPearls,
  * NBK546600). Compliance is the change of volume for a change of pressure, C = ΔV/ΔP; it is higher on the way out than on
  * the way in at the same pressure (hysteresis); surfactant raises it, fibrosis lowers it (Edwards et al., Physiology,
  * Pulmonary Compliance, StatPearls, NBK554517). Drawn: the alveolus is taken to be 100 µm in radius at total lung
  * capacity (this scene's 200 µm across), so that its share of total lung capacity is (r / 100 µm)³
  */
-const L = { WATER: 70, EQUILIBRIUM: 25, TLC: 30, MID: 3.5, LOW: 0.5, R_TLC_DRAWN: 100, DPPC_PCT: 50, MADE_WEEKS: 26, MATURE_WEEKS: 35, LS_RATIO: 2 };
+const L = { WATER: 70, EQUILIBRIUM: 25, TLC: 30, MID: 3.5, LOW: 0.5, R_TLC_DRAWN: 100, DPPC_PCT: 50, MADE_WEEKS: 24, MATURE_WEEKS: 35, LS_RATIO: 2 };
 /** cm of water per pascal (1 cmH2O = 98.0665 Pa, by definition) */
 const CMH2O = 98.0665;
 function breath(): Motion {
@@ -200,7 +200,7 @@ function breath(): Motion {
       { at: 0.66, name: 'Breathing out: elastic recoil', look: ['Elastic fibres', 'Alveoli', 'Type II cells'],
         text: 'Quiet breathing out takes no muscle work. The diaphragm relaxes, and the stretched elastic fibres and the surface tension of the film of water lining the alveoli pull the lung back; pressure in the alveoli rises just above atmospheric and the air leaves. Surfactant from the type II cells lowers that surface tension, so the alveoli do not collapse at the end of the breath.' },
       { at: 0.84, name: 'Surface tension, Laplace and surfactant', look: ['Type II cells', 'Alveoli'],
-        text: `The film of water lining each alveolus pulls it smaller, with a pressure P = 2T / r (Laplace's law, the graph): the smaller the alveolus, the higher the pressure, so with plain water (T about ${L.WATER} mN/m) small alveoli would empty into large ones and collapse. Surfactant, made by the type II cells (about half of it the phospholipid DPPC, with the proteins SP-A to SP-D), lowers T, and lowers it most as the alveolus shrinks and its molecules crowd together: about ${L.TLC} mN/m at full inflation, ${L.MID - 2.5} to ${L.MID + 2.5} at half, under 1 below that. So P falls as r falls, small and large alveoli stay open together, and the lungs are easier to stretch: higher compliance (C = ΔV/ΔP). At the same pressure the lung holds more air breathing out than breathing in (hysteresis); it is low in fibrosis (stiff lungs) and high in emphysema (lost elastic recoil). Babies born before surfactant is mature (it is made from about ${L.MADE_WEEKS} weeks and mature at about ${L.MATURE_WEEKS}) get neonatal respiratory distress syndrome: a lecithin/sphingomyelin ratio in amniotic fluid below ${L.LS_RATIO} to 1 warns of it; corticosteroids given to the mother before birth hasten surfactant and help prevent it; surfactant put into the airway treats it.` },
+        text: `The film of water lining each alveolus pulls it smaller, with a pressure P = 2T / r (Laplace's law, the graph): the smaller the alveolus, the higher the pressure, so with plain water (T about ${L.WATER} mN/m) small alveoli would empty into large ones and collapse. Surfactant, made by the type II cells (about half of it the phospholipid DPPC, with the proteins SP-A to SP-D), lowers T, and lowers it most as the alveolus shrinks and its molecules crowd together: about ${L.TLC} mN/m at full inflation, ${L.MID - 2.5} to ${L.MID + 2.5} at half, under 1 below that. So P falls as r falls, small and large alveoli stay open together, and the lungs are easier to stretch: higher compliance (C = ΔV/ΔP). At the same pressure the lung holds more air breathing out than breathing in (hysteresis). Compliance is low in fibrosis (stiff lungs) and high in emphysema (lost elastic recoil). Babies born before surfactant is mature (it is made from about ${L.MADE_WEEKS} weeks and mature at about ${L.MATURE_WEEKS}) get neonatal respiratory distress syndrome: a lecithin/sphingomyelin ratio in amniotic fluid below ${L.LS_RATIO} to 1 warns of it; corticosteroids given to the mother before birth hasten surfactant and help prevent it; surfactant put into the airway treats it.` },
     ],
     tracks: () => {
       if (!sac) alveolus();

@@ -410,7 +410,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { at: Tf(implantD), name: 'Implantation and hCG', frame: pelvis, from: front, deeper: 'Endometrium',
           text: `About ${ATTACH_AFTER_FERT_D_DRAWN} days after fertilisation (the end of the first week) the blastocyst attaches and begins to burrow in, usually in the fundus or the back wall of the uterus. Its trophoblast starts to secrete hCG (green dots), which is first found in the mother's urine a day or more later, ${IMPLANT_D[0]} to ${IMPLANT_D[1]} days after ovulation (${IMPLANT_RANGE_D[0]}–${IMPLANT_RANGE_D[1]} in all), which acts like LH on the corpus luteum: within a few days enough hCG reaches the urine for a pregnancy test to read positive.` },
         { at: Tf(luteolysis + 0.5), name: 'The corpus luteum is rescued', frame: axisBox, from: front, deeper: 'µ:placenta',
-          text: 'hCG keeps the corpus luteum alive past the day it would have failed, so progesterone and oestradiol stay high, the lining is kept, and there is no menstruation. Their negative feedback keeps FSH and LH low. Later in the first trimester the placenta takes over making progesterone.' },
+          text: 'hCG keeps the corpus luteum alive past the day it would have failed, so progesterone and oestradiol stay high, the lining is kept, and there is no menstruation. Their negative feedback keeps FSH and LH low. By about 7 to 9 weeks the placenta takes over making progesterone (the luteal–placental shift).' },
       ];
       states.push({ key: 'fertilised', name: 'If the egg is fertilised', motion: {
         kind: 'schematic', seconds: span * 86400, shown: shownF, loop: true, span: `Days ${d0} to ${d1} of the cycle, with a pregnancy`,
