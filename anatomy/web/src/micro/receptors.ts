@@ -2,14 +2,15 @@ import * as THREE from 'three';
 import { blob, box, merge, V, tube, rng, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
- * The five ways a hormone gives its message to a cell, side by side in one patch of membrane and one nucleus: a
- * receptor tyrosine kinase (insulin), Gs to cAMP (glucagon and adrenaline on a beta receptor), Gq to IP3, DAG and
- * calcium (TRH, GnRH, alpha-1 and angiotensin II), JAK-STAT (growth hormone and prolactin), and the receptors inside
- * the cell that steroid and thyroid hormones use.
+ * The main ways a hormone gives its message to a cell, side by side in one patch of membrane and one nucleus: a
+ * receptor tyrosine kinase (insulin), Gs to cAMP (glucagon and adrenaline on a beta receptor), Gi, the brake on the
+ * same cyclase (noradrenaline on alpha-2, acetylcholine on M2), Gq to IP3, DAG and calcium (TRH, GnRH, alpha-1 and
+ * angiotensin II), JAK-STAT (growth hormone and prolactin), guanylyl cyclase to cGMP (ANP on its receptor, nitric oxide
+ * inside the cell), and the receptors inside the cell that steroid and thyroid hormones use.
  *
  * DRAWN, NOT STRUCTURAL. Unlike the cell membrane, synapse, immune and kinome scenes, nothing here is computed from
  * deposited coordinates: every receptor and messenger is a simple shape standing for a molecule, at a size chosen so
- * that the five chains can be read side by side. The real shapes of a G protein-coupled receptor with its G protein,
+ * that the seven chains can be read side by side. The real shapes of a G protein-coupled receptor with its G protein,
  * of a channel and of a pump are in the cell membrane scene, and of a kinase domain in the kinome scene; the real
  * nucleosome is in the DNA scene. Lengths are in nanometres, then enlarged by one factor.
  */
@@ -18,24 +19,28 @@ const R = {
   U: 0.003,
   /** thickness of the membrane. measured: bilayer thickness 3.56 to 4.25 nm by X-ray scattering of cell membranes (Mitra et al. 2004 PNAS 101:4083, as used by the synapse and immune scenes; https://pmc.ncbi.nlm.nih.gov/articles/PMC384699/) */
   THICK: 4,
-  /** the width of the patch drawn, and how far the nucleus lies below it. A drawing: the five chains are set side by side to be read */
-  WIDE_DRAWN: 108, DEEP_DRAWN: 34,
+  /** the width of the patch drawn, and how far the nucleus lies below it. A drawing: the seven chains are set side by side to be read */
+  WIDE_DRAWN: 160, DEEP_DRAWN: 34,
   /** a receptor drawn: how far it reaches above the membrane and below it, and how wide. A drawing, in the proportions real receptors have: the insulin receptor ectodomain stands about 12 nm above the membrane and a G protein-coupled receptor only 2 to 3 nm (the membrane scene measures 2.9 nm for the beta-3 adrenergic receptor from PDB 9IJE) */
   RTK_DRAWN: [12, 7, 5] as number[], GPCR_DRAWN: [3, 8, 4] as number[], CYTOKINE_DRAWN: [9, 10, 4] as number[],
   /** the nucleus drawn: how thick its envelope is, and the pore across. measured: the nuclear envelope is two membranes about 40 to 50 nm apart, and a nuclear pore complex is about 120 nm across (standard cell-biology figures, as in the generic cell scene) */
   ENVELOPE: 45, PORE: 120,
   /** a small messenger drawn as a bead, across. A drawing: cAMP is about 1 nm across, Ca2+ 0.2 nm, so the beads are a few times too large and all of one size */
   BEAD_DRAWN: 1.6,
+  /** how long aldosterone lasts in the blood, minutes. reference: "circulating aldosterone has a plasma half-life of less than 20 minutes" (Fountain and Lappin, Physiology, Renin Angiotensin System, StatPearls, NCBI Bookshelf NBK470410; https://www.ncbi.nlm.nih.gov/books/NBK470410/): it binds plasma proteins only weakly. Cortisol about an hour and thyroxine about a week are the usual textbook figures (T4's 8 days is cited in bodymotion/endocrine.ts) */
+  ALDO_HALF_MIN: 20,
 };
+/** where each chain stands along the patch, left to right (a drawing). Gi stands just right of Gs, sharing its adenylate cyclase */
+const XS = (W: number) => { const gs = -W * 0.3; return { rtk: -W * 0.44, gs, gi: gs + 21, gq: W * 0.04, jak: W * 0.2, gc: W * 0.325, nuc: W * 0.47 }; };
 
 function receptors() {
   const { U } = R, rand = rng(83), W = R.WIDE_DRAWN, T = R.THICK, D = R.DEEP_DRAWN;
-  /** the five chains, left to right: where each stands along the patch */
-  const X = { rtk: -W * 0.40, gs: -W * 0.17, gq: W * 0.06, jak: W * 0.29, nuc: W * 0.46 };
+  /** the chains, left to right: where each stands along the patch */
+  const X = XS(W);
   const lipid: THREE.BufferGeometry[] = [];
-  for (let i = 0; i < 2; i++) for (let k = -46; k <= 46; k++) {
-    const x = (k / 46) * (W / 2), z = (rand() - 0.5) * 16, y = i ? T / 2 - 0.55 : -T / 2 + 0.55;
-    if (Math.abs(x - X.rtk) < 3 || Math.abs(x - X.gs) < 3 || Math.abs(x - X.gq) < 3 || Math.abs(x - X.jak) < 3) continue;
+  for (let i = 0; i < 2; i++) for (let k = -68; k <= 68; k++) {
+    const x = (k / 68) * (W / 2), z = (rand() - 0.5) * 16, y = i ? T / 2 - 0.55 : -T / 2 + 0.55;
+    if ([X.rtk, X.gs, X.gi, X.gq, X.jak, X.gc - 2.2, X.gc + 2.2].some((c) => Math.abs(x - c) < 3)) continue;
     lipid.push(blob(0.55, 0.55, 0.55, x, y, z, 6), tube([V(x, y, z), V(x + 0.2, i ? -T / 2 + 0.3 : T / 2 - 0.3, z)], 0.16, 4, 2));
   }
   /** a receptor crossing the membrane: a pair of stalks with a head above and a tail below */
@@ -53,16 +58,22 @@ function receptors() {
   const gsR = receptor(X.gs, R.GPCR_DRAWN[0], 1.5, R.GPCR_DRAWN[2], false);
   const gqR = receptor(X.gq, R.GPCR_DRAWN[0], 1.5, R.GPCR_DRAWN[2], false);
   const jakR = receptor(X.jak, R.CYTOKINE_DRAWN[0], R.CYTOKINE_DRAWN[1], R.CYTOKINE_DRAWN[2], true);
+  const giR = receptor(X.gi, R.GPCR_DRAWN[0], 1.5, R.GPCR_DRAWN[2], false);
+  /** the natriuretic peptide receptor (NPR-A): a pair of single-pass chains whose inner ends are the guanylyl cyclase itself */
+  const gcR = merge([receptor(X.gc, 6, 1.5, 4, true), blob(2.4, 2.0, 2.4, X.gc - 2.2, -T / 2 - 4.2, 0.5, 9), blob(2.4, 2.0, 2.4, X.gc + 2.2, -T / 2 - 4.2, -0.5, 9)]);
   /** a hormone: a small body above its receptor */
   const horm = (x: number, y: number, r: number) => blob(r, r * 0.8, r, x, y, 0, 10);
   const insulin = horm(X.rtk, T / 2 + R.RTK_DRAWN[0] + 2.6, 2.4);
   const amine = horm(X.gs, T / 2 + R.GPCR_DRAWN[0] + 1.8, 1.4);
   const peptide = horm(X.gq, T / 2 + R.GPCR_DRAWN[0] + 1.8, 1.6);
   const gh = horm(X.jak, T / 2 + R.CYTOKINE_DRAWN[0] + 2.4, 2.2);
+  const giH = horm(X.gi, T / 2 + R.GPCR_DRAWN[0] + 1.8, 1.4);
+  const anp = horm(X.gc, T / 2 + 6 + 2.0, 1.8);
   // the G proteins, under their receptors: three subunits each
   const gprot: THREE.BufferGeometry[] = [];
-  for (const [x, s] of [[X.gs, 1], [X.gq, -1]] as [number, number][]) {
-    gprot.push(blob(2.2, 1.8, 2.2, x + s * 2.4, -T / 2 - 3.4, 1.2, 9), blob(1.7, 1.5, 1.7, x + s * 5.2, -T / 2 - 3.0, -0.4, 8), blob(1.1, 1.0, 1.1, x + s * 7.2, -T / 2 - 3.2, 1.0, 7));
+  const giProt: THREE.BufferGeometry[] = [];
+  for (const [x, s, into] of [[X.gs, 1, gprot], [X.gq, -1, gprot], [X.gi, -1, giProt]] as [number, number, THREE.BufferGeometry[]][]) {
+    into.push(blob(2.2, 1.8, 2.2, x + s * 2.4, -T / 2 - 3.4, 1.2, 9), blob(1.7, 1.5, 1.7, x + s * 5.2, -T / 2 - 3.0, -0.4, 8), blob(1.1, 1.0, 1.1, x + s * 7.2, -T / 2 - 3.2, 1.0, 7));
   }
   // the enzymes under the membrane: adenylate cyclase (Gs) and phospholipase C (Gq)
   const cyclase = merge([blob(2.6, 2.2, 2.6, X.gs + 9.5, -T / 2 - 3.6, -2.0, 10), new THREE.CylinderGeometry(1.1, 1.1, T + 1.2, 8).translate(X.gs + 9.5, 0, -2.0)]);
@@ -91,6 +102,12 @@ function receptors() {
     dna.push(tube(pts, 0.9, 6, 3));
   }
   const steroid = merge([horm(X.nuc + 6, T / 2 + 7, 1.3), horm(X.nuc + 2, -T / 2 - 12, 1.3), blob(2.6, 2.2, 2.6, X.nuc, -T / 2 - 20, 0, 10), blob(2.6, 2.2, 2.6, X.nuc - 4, -D - 26, 1.5, 10)]);
+  // the cGMP chain: cGMP beads and protein kinase G under the NPR-A, and the soluble guanylyl cyclase that nitric oxide (crossing the membrane) switches on
+  const cgmp: THREE.BufferGeometry[] = [], no: THREE.BufferGeometry[] = [];
+  for (let k = 0; k < 10; k++) cgmp.push(blob(b, b, b, X.gc - 4 + rand() * 12, -T / 2 - 9 - rand() * 12, (rand() - 0.5) * 12, 6));
+  const pkg = merge([blob(2.3, 1.9, 2.3, X.gc + 2, -T / 2 - 24, 1.5, 10), blob(1.7, 1.5, 1.7, X.gc + 6, -T / 2 - 26, -1.0, 9)]);
+  const sgc = blob(2.6, 2.2, 2.6, X.gc + 8.5, -T / 2 - 13, -4, 10);
+  for (const [dx, dy] of [[9.5, T / 2 + 5], [8.5, T / 2 + 1.5], [8, -T / 2 - 4], [9, -T / 2 - 8.5]] as [number, number][]) no.push(blob(b * 0.7, b * 0.7, b * 0.7, X.gc + dx, dy, -4, 6));
   const thyroid = merge([horm(X.nuc - 16, T / 2 + 7, 1.1), blob(2.4, 2.0, 2.4, X.nuc - 20, -D - 31, -1.5, 10)]);
 
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
@@ -120,6 +137,12 @@ function receptors() {
     { id: 'micro-rc-camp', name: 'cAMP and protein kinase A', kind: `the second messenger · ${drawn}`, cls: 'organ', color: [0.64, 0.512, 0.224], geometry: fin(merge([...camp, pka])), label: at(V(X.gs + 12, -T / 2 - 20, 2)),
       clue: 'The small ring-shaped molecule the enzyme makes, and the kinase it frees. One hormone molecule makes many of them: the signal is amplified.',
       description: 'Cyclic AMP, made from ATP, binds the regulatory subunits of protein kinase A and frees its catalytic subunits, which phosphorylate enzymes (phosphorylase kinase in the liver, hormone-sensitive lipase in fat) and, in the nucleus, the transcription factor CREB. Phosphodiesterase destroys cAMP and ends the signal: caffeine blocks it, and so do the drugs used for heart failure and for erectile dysfunction (which act on the cGMP form). The amplification is large: one bound hormone molecule leads to thousands of phosphorylations, which is why hormones work at nanomolar concentrations.' },
+    { id: 'micro-rc-gihorm', name: 'A Gi hormone (noradrenaline on alpha-2, ACh on M2)', kind: 'an amine or transmitter', cls: 'gland', color: [0.3, 0.55, 0.64], geometry: fin(giH), label: at(V(X.gi, T / 2 + R.GPCR_DRAWN[0] + 4, 0)),
+      clue: 'Messengers that work on receptors coupled to the inhibitory G protein: they turn the cyclic messenger down instead of up.',
+      description: 'A hormone or transmitter on a Gi-coupled receptor: noradrenaline on alpha-2 receptors (on the nerve ending itself, cutting its own release; clonidine works here), acetylcholine on M2 receptors of the heart, dopamine on D2 receptors of the pituitary lactotrophs (the dopamine brake on prolactin), somatostatin, and opioids. All lower cAMP in their target.' },
+    { id: 'micro-rc-gi', name: 'Gi: the brake on adenylate cyclase', kind: `the inhibitory G protein · ${drawn}`, cls: 'organ', color: [0.3, 0.5, 0.64], geometry: fin(merge([giR, ...giProt])), label: at(V(X.gi - 5, -T / 2 - 6, 0)),
+      clue: 'The same kind of seven-pass receptor and three-part switch, but its active subunit holds the cAMP-making enzyme back, so the cell makes less of its cyclic messenger.',
+      description: 'The Gi chain. The receptor makes the alpha-i subunit swap GDP for GTP, as with Gs, but alpha-i inhibits adenylate cyclase, so cAMP falls and protein kinase A goes quiet. Its beta-gamma pair has work of its own: in the sinoatrial node, acetylcholine on M2 frees beta-gamma to open GIRK potassium channels, which slows the pacemaker (the vagal brake on the heart). Pertussis toxin locks Gi off (it ADP-ribosylates alpha-i), so the brake fails and cAMP rises. Gs and Gi act on the same enzyme from opposite sides; a cell weighs the two.' },
     { id: 'micro-rc-peptide', name: 'A Gq hormone (TRH, GnRH, angiotensin II)', kind: 'a peptide hormone', cls: 'gland', color: [0.64, 0.339, 0.64], geometry: fin(peptide), label: at(V(X.gq, T / 2 + R.GPCR_DRAWN[0] + 4, 0)),
       clue: 'Hormones that use the other main G protein: the hypothalamic releasing hormones, angiotensin II, and noradrenaline on alpha-1 receptors.',
       description: 'A hormone of the Gq family: TRH and GnRH from the hypothalamus, angiotensin II on the adrenal and the arteriole, noradrenaline on alpha-1, oxytocin on the uterus, ADH on V1. All raise calcium inside their target cell.' },
@@ -138,83 +161,106 @@ function receptors() {
     { id: 'micro-rc-jak', name: 'JAK and STAT', kind: `a borrowed kinase · ${drawn}`, cls: 'organ', color: [0.341, 0.64, 0.299], geometry: fin(merge([jakR, jak, stat])), label: at(V(X.jak + 7.5, -T / 2 - 18, 2)),
       clue: 'The third way: the receptor has no enzyme, so a kinase bound to its tail does the phosphorylating, and the protein it phosphorylates goes straight to the DNA.',
       description: 'The JAK-STAT chain. The hormone brings two receptor chains together; the Janus kinases already bound to their tails phosphorylate each other and the receptor; STAT proteins dock on those sites, are phosphorylated in turn, pair up and travel to the nucleus, where they act directly as transcription factors. It is the shortest route from the surface to the gene. Growth hormone acting this way makes the liver release IGF-1, which does most of the growing; erythropoietin uses the same chain in the marrow. JAK inhibitors are used in rheumatoid arthritis and in myeloproliferative disease, where a JAK2 mutation drives the marrow.' },
+    { id: 'micro-rc-anp', name: 'ANP (atrial natriuretic peptide)', kind: 'a peptide hormone of the heart', cls: 'gland', color: [0.64, 0.25, 0.3], geometry: fin(anp), label: at(V(X.gc, T / 2 + 10.5, 0)),
+      clue: 'A hormone made by the stretched atria of the heart: it tells the kidney to lose salt and water and the arterioles to relax.',
+      description: 'Atrial natriuretic peptide, released by atrial muscle cells when they are stretched by too much blood volume (BNP, from the ventricles, acts the same way and is measured in heart failure). It makes the kidney excrete sodium and water, relaxes arterioles and holds back renin, aldosterone and ADH: the counterweight of the renin-angiotensin-aldosterone system.' },
+    { id: 'micro-rc-gc', name: 'Guanylyl cyclase receptor (NPR-A)', kind: `the receptor is the enzyme · ${drawn}`, cls: 'organ', color: [0.64, 0.3, 0.36], geometry: fin(gcR), label: at(V(X.gc - 4, -T / 2 - 4, 2)),
+      clue: 'A single-pass binding site for a heart hormone whose inner end is itself the enzyme that makes the other cyclic messenger, the one made from GTP instead of ATP.',
+      description: 'The natriuretic peptide receptor A: a pair of single-pass chains whose inner ends are a guanylyl cyclase. ANP binding switches the cyclase on and it makes cGMP from GTP. Like the insulin receptor, the receptor is its own enzyme, but the enzyme makes a second messenger instead of phosphorylating. (The guanylin receptor of the gut, which heat-stable E. coli toxin switches on, is another of this kind.)' },
+    { id: 'micro-rc-no', name: 'Nitric oxide and soluble guanylyl cyclase', kind: `the enzyme inside the cell · ${drawn}`, cls: 'organ', color: [0.5, 0.36, 0.64], geometry: fin(merge([sgc, ...no])), label: at(V(X.gc + 8.5, -T / 2 - 13, -1.4)),
+      clue: 'A gas made by the lining of the vessel crosses straight into the muscle cell and switches on an enzyme floating in its cytoplasm that makes a cyclic messenger.',
+      description: 'Nitric oxide, made from arginine by endothelial NO synthase when shear stress or acetylcholine acts on the vessel lining, is a gas: it diffuses across the membrane of the smooth muscle cell beneath and binds the haem of soluble guanylyl cyclase, which makes cGMP. Nitroglycerin and the other nitrates release NO, which is why they relax veins and coronary arteries. (NO is not a hormone in the usual sense: it acts within micrometres and lasts seconds.)' },
+    { id: 'micro-rc-cgmp', name: 'cGMP and protein kinase G', kind: `the other cyclic messenger · ${drawn}`, cls: 'organ', color: [0.64, 0.45, 0.5], geometry: fin(merge([...cgmp, pkg])), label: at(V(X.gc + 3, -T / 2 - 22, 2)),
+      clue: 'The cyclic messenger made from GTP; the enzyme it switches on relaxes smooth muscle. A family of drugs for impotence and for pulmonary hypertension keeps it from being broken down.',
+      description: 'Cyclic GMP switches on protein kinase G, which lowers calcium in smooth muscle and activates myosin light-chain phosphatase, so the muscle relaxes: vasodilation, and in the kidney less sodium taken back. Phosphodiesterase 5 breaks cGMP down; sildenafil blocks PDE5, keeping cGMP high in the corpus cavernosum and the pulmonary arteries. The chain ends at enzymes, so it acts in seconds to minutes.' },
     { id: 'micro-rc-steroid', name: 'Steroid hormone and its receptor', kind: `it crosses the membrane · ${drawn}`, cls: 'organ', color: [0.64, 0.533, 0.284], geometry: fin(steroid), label: at(V(X.nuc, -T / 2 - 20, 3)),
       clue: 'A fat-soluble messenger from the adrenal cortex or the gonads goes straight through the membrane, is caught by a partner waiting in the cytoplasm, and the pair acts on the DNA itself.',
-      description: 'The fourth way. Cortisol, aldosterone, oestrogen, progesterone, testosterone and vitamin D are made from cholesterol (or, for vitamin D, from it in the skin) and cross the membrane freely. The receptors for cortisol, aldosterone and testosterone wait in the cytoplasm held by chaperone proteins; the hormone frees the receptor, two of them pair up, enter the nucleus and bind a hormone response element in the DNA, turning genes on or off. Because the answer is new protein, it takes hours and lasts, unlike the seconds of cAMP. Being fat-soluble, most travel on carrier proteins in the blood, which lengthens their half-lives (cortisol about an hour; thyroxine about a week), though loosely bound aldosterone lasts under 20 minutes. The oestrogen and progesterone receptors sit mostly in the nucleus already, and the vitamin D receptor pairs with RXR as the thyroid receptor does; some steroids also act in seconds through membrane receptors.' },
+      description: `The last way. Cortisol, aldosterone, oestrogen, progesterone, testosterone and vitamin D are made from cholesterol (or, for vitamin D, from it in the skin) and cross the membrane freely. The receptors for cortisol, aldosterone and testosterone wait in the cytoplasm held by chaperone proteins; the hormone frees the receptor, two of them pair up, enter the nucleus and bind a hormone response element in the DNA, turning genes on or off. Because the answer is new protein, it takes hours and lasts, unlike the seconds of cAMP. Being fat-soluble, most travel on carrier proteins in the blood, which lengthens their half-lives (cortisol about an hour; thyroxine about a week); but this is not a rule for the class: aldosterone, only loosely bound, has a half-life under ${R.ALDO_HALF_MIN} minutes, shorter than many peptides. What is slow about a steroid is its action (new protein), not its stay in the blood. The oestrogen and progesterone receptors sit mostly in the nucleus already, and the vitamin D receptor pairs with RXR as the thyroid receptor does; some steroids also act in seconds through membrane receptors.` },
     { id: 'micro-rc-thyroid', name: 'Thyroid hormone receptor', kind: `already on the DNA · ${drawn}`, cls: 'organ', color: [0.64, 0.376, 0.264], geometry: fin(thyroid), label: at(V(X.nuc - 20, -D - 31 - 2.4, 0)),
       clue: 'T3 is not a steroid, but it works the same way: it crosses into the nucleus and binds a partner sitting on the gene already, which was holding that gene off.',
       description: 'T3 is an iodinated amino acid, not a steroid, but it joins the same family. Its receptor sits on the DNA with a partner (RXR) even without hormone, holding the gene down; T3 arriving swaps the repressor for a coactivator and the gene is read. This is why thyroid hormone acts slowly and broadly (metabolic rate, growth, brain development in the fetus), and why thyroxine takes weeks to change the blood tests. T4 is the main hormone released and is turned into T3 in the tissues by deiodinases.' },
     { id: 'micro-rc-nucleus', name: 'Nucleus and its DNA', kind: `envelope ${R.ENVELOPE} nm across · pore ${R.PORE} nm`, cls: 'organ', color: [0.45, 0.38, 0.55], geometry: fin(merge([envelope, ...dna])), label: at(V(-W * 0.3, -D - 16, 12)),
-      clue: 'Where the slow hormones end. Two of the five routes bring a protein here to switch genes on; the other three stop at enzymes in the cytoplasm, which is why they act in seconds.',
+      clue: 'Where the slow hormones end. Two of these routes bring a protein here to switch genes on; the others stop at enzymes in the cytoplasm, which is why they act in seconds.',
       description: 'The nuclear envelope and the DNA inside it, drawn as smooth strands. The difference between fast and slow hormones is where their chain ends: phosphorylating an enzyme that is already there takes seconds (cAMP, calcium), while making new protein takes hours (steroid and thyroid receptors, STATs, CREB). The real nucleosome, and how DNA is wound on it, are in the DNA scene.' },
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e9).toLocaleString('en-GB')} times life size in every direction. The membrane is ${R.THICK} nm thick, which is measured; the patch drawn is about ${R.WIDE_DRAWN} nm wide.`,
     'DRAWN, NOT STRUCTURAL: every molecule here is a simple shape standing for a protein, not a surface computed from deposited coordinates. Their relative heights follow real ones (an insulin receptor stands far above the membrane, a G protein-coupled receptor barely at all), but no shape here should be taken as the shape of the molecule. The real shapes are in the cell membrane scene (a receptor with its G protein, a channel, a pump), the kinome scene (kinase domains) and the DNA scene.',
     'Off scale: the small messengers are beads about 1.6 nm across, a few times larger than cAMP and ten times larger than a calcium ion, and all are drawn the same size. A cell holds thousands of each protein and millions of the messengers; a handful of each is drawn.',
-    'A diagram, not a cell: no one cell carries all five chains at once, and the nucleus is drawn far closer to the membrane than it lies. The five are set side by side so that they can be compared.',
+    'A diagram, not a cell: no one cell carries all seven chains at once, and the nucleus is drawn far closer to the membrane than it lies. The seven are set side by side so that they can be compared.',
   ];
   return { parts, facts };
 }
 
-/** The five chains in turn, as motion: the order of the steps within each is right, the timing is not to scale. */
+/** The seven chains in turn, as motion: the order of the steps within each is right, the timing is not to scale. */
 const SIG = {
   /** how long the sequence plays for, seconds. A drawing choice */
   SHOWN_DRAWN: 24,
-  /** how long the five answers take in life: the fast ones in seconds, the slow in hours. reference: cAMP and calcium answers within seconds; new protein from a steroid or thyroid receptor in hours (every endocrine text; the collecting-duct scene cites minutes for the ADH answer and an hour or more for aldosterone) */
+  /** how long the answers take in life: the fast ones in seconds, the slow in hours. reference: cAMP and calcium answers within seconds; new protein from a steroid or thyroid receptor in hours (every endocrine text; the collecting-duct scene cites minutes for the ADH answer and an hour or more for aldosterone) */
   FAST_S: 10, SLOW_H: 2,
 };
 function signalling(): Motion {
   const { U } = R, T = R.THICK, W = R.WIDE_DRAWN, D = R.DEEP_DRAWN;
-  const X = { rtk: -W * 0.40, gs: -W * 0.17, gq: W * 0.06, jak: W * 0.29, nuc: W * 0.46 };
+  const X = XS(W);
   const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.75, glow = 0.55): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
   const down = (x: number, from: number, to: number, z = 0): Vec3[] => [[x, from, z], [x, (from + to) / 2, z * 1.4], [x, to, z]];
   return {
-    kind: 'schematic', seconds: SIG.SLOW_H * 3600, shown: SIG.SHOWN_DRAWN, loop: false, span: 'The five chains in turn', uneven: true,
+    kind: 'schematic', seconds: SIG.SLOW_H * 3600, shown: SIG.SHOWN_DRAWN, loop: false, span: 'The seven chains in turn', uneven: true,
     units: { per: U, origin: [0, 1.2, 0] },
-    note: 'A diagram of the five ways a hormone gives its message to a cell, drawn on the shapes of this scene. Nothing is computed and no shape is measured: the beads that move are markers for hormone and messenger molecules, far larger than the real ones. The order of the steps within each chain is right; the five are shown one after another, which in life they are not.',
+    note: 'A diagram of the main ways a hormone (and nitric oxide) gives its message to a cell, drawn on the shapes of this scene. Nothing is computed and no shape is measured: the beads that move are markers for hormone and messenger molecules, far larger than the real ones. The order of the steps within each chain is right; the seven are shown one after another, which in life they are not.',
     scale: `The answers differ by orders of magnitude: cAMP and calcium change the cell within seconds (about ${SIG.FAST_S} s), while a steroid or thyroid receptor, or a STAT, must have new protein made, which takes hours (about ${SIG.SLOW_H} h). The sequence is stretched over the slower of the two and the steps are not at their true shares of it.`,
     phases: [
       { at: 0, name: 'Which side of the membrane?', look: ['Cell membrane', 'Steroid hormone and its receptor'],
-        text: 'One question decides everything: can the hormone cross the membrane? Peptides (insulin, growth hormone, ADH, the releasing hormones) and amines on their usual receptors cannot, so they must act on a receptor in the membrane and send a second messenger inward. Steroids and thyroid hormone can, so they act on receptors inside and work on the DNA.' },
-      { at: 0.14, name: 'A receptor that is its own enzyme', look: ['Insulin', 'Receptor tyrosine kinase (insulin receptor)', 'IRS, PI3K and Akt'], deeper: 'µ:kinome',
+        text: 'One question decides everything: can the hormone cross the membrane? Peptides (insulin, growth hormone, ADH, ANP, the releasing hormones) and amines on their usual receptors cannot, so they must act on a receptor in the membrane and send a second messenger inward. Steroids and thyroid hormone can, so they act on receptors inside and work on the DNA. (Nitric oxide, a gas, crosses too, but acts on an enzyme, not on the DNA.)' },
+      { at: 0.1, name: 'A receptor that is its own enzyme', look: ['Insulin', 'Receptor tyrosine kinase (insulin receptor)', 'IRS, PI3K and Akt'], deeper: 'µ:kinome',
         text: 'Insulin binds the two halves of its receptor together; each kinase domain phosphorylates the other on tyrosines. IRS docks there, PI3 kinase makes PIP3, Akt is switched on, and GLUT4 goes to the surface: glucose enters muscle and fat. The growth factor receptors of cancer belong to this class.' },
-      { at: 0.3, name: 'Gs: the cyclic messenger', look: ['Adrenaline (on a beta receptor)', 'Gs and adenylate cyclase', 'cAMP and protein kinase A'], deeper: 'µ:membrane',
+      { at: 0.22, name: 'Gs: the cyclic messenger', look: ['Adrenaline (on a beta receptor)', 'Gs and adenylate cyclase', 'cAMP and protein kinase A'], deeper: 'µ:membrane',
         text: 'A seven-pass receptor makes its G protein swap GDP for GTP; the alpha subunit switches on adenylate cyclase; cAMP frees protein kinase A, which phosphorylates enzymes that are already in the cell. Glucagon, adrenaline on beta receptors, ADH on V2, TSH, LH, FSH, ACTH and PTH all work this way, and the answer comes in seconds.' },
-      { at: 0.48, name: 'Gq: two messengers at once', look: ['A Gq hormone (TRH, GnRH, angiotensin II)', 'Gq and phospholipase C', 'IP\u2083, calcium and the store', 'DAG and protein kinase C'],
+      { at: 0.34, name: 'Gi: the brake on the same enzyme', look: ['A Gi hormone (noradrenaline on alpha-2, ACh on M2)', 'Gi: the brake on adenylate cyclase', 'Gs and adenylate cyclase'],
+        text: 'The same kind of receptor on the inhibitory G protein: alpha-i holds adenylate cyclase back and cAMP falls. Noradrenaline on alpha-2 (cutting its own release), acetylcholine on M2 in the heart (whose beta-gamma also opens potassium channels and slows the pacemaker), dopamine on D2 (holding prolactin down), somatostatin and opioids use it. Pertussis toxin locks Gi off.' },
+      { at: 0.46, name: 'Gq: two messengers at once', look: ['A Gq hormone (TRH, GnRH, angiotensin II)', 'Gq and phospholipase C', 'IP\u2083, calcium and the store', 'DAG and protein kinase C'],
         text: 'The same kind of receptor on a different G protein switches on phospholipase C, which cuts a membrane lipid into IP\u2083 and DAG. IP\u2083 opens the calcium store; DAG stays in the membrane and, with that calcium, switches on protein kinase C. This is how TRH, GnRH, angiotensin II, oxytocin and alpha-1 receptors act.' },
-      { at: 0.66, name: 'JAK-STAT: the shortest way to the gene', look: ['Growth hormone (or prolactin)', 'JAK and STAT'],
+      { at: 0.58, name: 'JAK-STAT: the shortest way to the gene', look: ['Growth hormone (or prolactin)', 'JAK and STAT'],
         text: 'The receptor has no kinase of its own: Janus kinases bound to its tails do the work, and the STAT proteins they phosphorylate go straight to the nucleus and act as transcription factors. Growth hormone, prolactin, erythropoietin, leptin and the interleukins use it.' },
-      { at: 0.82, name: 'Receptors inside the cell', look: ['Steroid hormone and its receptor', 'Thyroid hormone receptor', 'Nucleus and its DNA'], deeper: 'µ:dna',
-        text: 'A steroid crosses the membrane, frees its receptor from the chaperones that hold it, and the pair enters the nucleus and binds its response element. Thyroid hormone\u2019s receptor is on the DNA already, holding the gene off until the hormone arrives. Both make new protein, so they act over hours and their effects outlast the hormone.' },
+      { at: 0.7, name: 'Guanylyl cyclase: cGMP', look: ['ANP (atrial natriuretic peptide)', 'Guanylyl cyclase receptor (NPR-A)', 'Nitric oxide and soluble guanylyl cyclase', 'cGMP and protein kinase G'],
+        text: 'ANP from the stretched atria binds a receptor whose inner end is itself a guanylyl cyclase; nitric oxide from the vessel lining crosses the membrane and switches on a soluble guanylyl cyclase inside. Both make cGMP, which switches on protein kinase G: smooth muscle relaxes and the kidney loses salt. Nitrates give NO; sildenafil keeps cGMP from being broken down (PDE5).' },
+      { at: 0.83, name: 'Receptors inside the cell', look: ['Steroid hormone and its receptor', 'Thyroid hormone receptor', 'Nucleus and its DNA'], deeper: 'µ:dna',
+        text: `A steroid crosses the membrane, frees its receptor from the chaperones that hold it, and the pair enters the nucleus and binds its response element. Thyroid hormone\u2019s receptor is on the DNA already, holding the gene off until the hormone arrives. Both make new protein, so they act over hours and their effects outlast the hormone, even when, like aldosterone (half-life under ${R.ALDO_HALF_MIN} minutes), the hormone itself is soon gone from the blood.` },
     ],
     tracks: [
-      lit('Receptor tyrosine kinase (insulin receptor)', [0.4, 0.8, 1], 0.1, 0.16, 0.26, 0.32),
-      lit('IRS, PI3K and Akt', [0.45, 0.85, 1], 0.16, 0.2, 0.28, 0.34),
-      lit('GLUT4 carriers', [0.5, 1, 0.7], 0.2, 0.24, 0.3, 0.36),
-      lit('Gs and adenylate cyclase', [1, 0.7, 0.3], 0.28, 0.33, 0.44, 0.5),
-      lit('cAMP and protein kinase A', [1, 0.85, 0.4], 0.33, 0.38, 0.46, 0.52),
-      lit('Gq and phospholipase C', [1, 0.45, 1], 0.46, 0.51, 0.62, 0.68),
-      lit('IP\u2083, calcium and the store', [0.5, 0.85, 1], 0.5, 0.55, 0.64, 0.7),
-      lit('DAG and protein kinase C', [1, 0.7, 0.55], 0.52, 0.57, 0.64, 0.7),
-      lit('JAK and STAT', [0.5, 1, 0.45], 0.64, 0.7, 0.8, 0.86),
-      lit('Steroid hormone and its receptor', [1, 0.85, 0.45], 0.8, 0.85, 0.97, 1),
-      lit('Thyroid hormone receptor', [1, 0.6, 0.4], 0.84, 0.88, 0.97, 1),
-      lit('Nucleus and its DNA', [0.7, 0.6, 1], 0.86, 0.9, 0.97, 1, 0.5),
-      { kind: 'flow', name: 'Insulin arriving (a marker)', paths: [down(X.rtk, T / 2 + R.RTK_DRAWN[0] + 14, T / 2 + R.RTK_DRAWN[0] + 3)], count: 2, radius: 1.6 * U, colors: [[0.35, 0.9, 1]], emit: [0.1, 0.14], life: 0.06, brightness: 1.4 },
-      { kind: 'flow', name: 'cAMP spreading through the cell (a marker)', paths: [down(X.gs + 9.5, -T / 2 - 6, -T / 2 - 26, 2)], count: 8, radius: 1 * U, colors: [[1, 0.85, 0.35]], emit: [0.33, 0.48], life: 0.1, spread: 4 * U, brightness: 1.4 },
-      { kind: 'flow', name: 'IP\u2083 going to the store (a marker)', paths: [[[X.gq - 9.5, -T / 2 - 6, -2], [X.gq - 13, -T / 2 - 16, 0], [X.gq - 16, -T / 2 - 24, 0]]], count: 6, radius: 1 * U, colors: [[0.5, 0.85, 1]], emit: [0.5, 0.62], life: 0.1, brightness: 1.4 },
-      { kind: 'flow', name: 'Calcium leaving the store (a marker)', paths: [[[X.gq - 16, -T / 2 - 24, 0], [X.gq - 10, -T / 2 - 16, 4], [X.gq - 5, -T / 2 - 8, 4]]], count: 8, radius: 0.8 * U, colors: [[0.6, 0.95, 1]], emit: [0.54, 0.66], life: 0.1, spread: 3 * U, brightness: 1.5 },
-      { kind: 'flow', name: 'STAT going to the nucleus (a marker)', paths: [[[X.jak + 9, -T / 2 - 22, 1], [X.jak + 4, -D - 10, 3], [X.jak, -D - 26, 2]]], count: 3, radius: 1.8 * U, colors: [[0.5, 1, 0.45]], emit: [0.68, 0.8], life: 0.12, brightness: 1.4 },
-      { kind: 'flow', name: 'A steroid crossing to the nucleus (a marker)', paths: [[[X.nuc + 6, T / 2 + 12, 0], [X.nuc + 2, -T / 2 - 12, 0], [X.nuc, -T / 2 - 20, 0], [X.nuc - 4, -D - 26, 1.5]]], count: 3, radius: 1.3 * U, colors: [[1, 0.85, 0.45]], emit: [0.8, 0.94], life: 0.14, brightness: 1.4 },
+      lit('Receptor tyrosine kinase (insulin receptor)', [0.4, 0.8, 1], 0.07, 0.12, 0.18, 0.23),
+      lit('IRS, PI3K and Akt', [0.45, 0.85, 1], 0.12, 0.15, 0.2, 0.24),
+      lit('GLUT4 carriers', [0.5, 1, 0.7], 0.15, 0.18, 0.21, 0.25),
+      lit('Gs and adenylate cyclase', [1, 0.7, 0.3], 0.2, 0.24, 0.31, 0.35),
+      lit('cAMP and protein kinase A', [1, 0.85, 0.4], 0.24, 0.27, 0.33, 0.36),
+      lit('Gi: the brake on adenylate cyclase', [0.45, 0.75, 1], 0.32, 0.36, 0.43, 0.47),
+      lit('Gq and phospholipase C', [1, 0.45, 1], 0.44, 0.48, 0.55, 0.59),
+      lit('IP\u2083, calcium and the store', [0.5, 0.85, 1], 0.47, 0.5, 0.56, 0.6),
+      lit('DAG and protein kinase C', [1, 0.7, 0.55], 0.48, 0.51, 0.56, 0.6),
+      lit('JAK and STAT', [0.5, 1, 0.45], 0.56, 0.6, 0.68, 0.72),
+      lit('Guanylyl cyclase receptor (NPR-A)', [1, 0.5, 0.55], 0.68, 0.72, 0.8, 0.84),
+      lit('Nitric oxide and soluble guanylyl cyclase', [0.75, 0.55, 1], 0.7, 0.74, 0.8, 0.84),
+      lit('cGMP and protein kinase G', [1, 0.7, 0.75], 0.72, 0.75, 0.81, 0.85),
+      lit('Steroid hormone and its receptor', [1, 0.85, 0.45], 0.81, 0.86, 0.97, 1),
+      lit('Thyroid hormone receptor', [1, 0.6, 0.4], 0.85, 0.89, 0.97, 1),
+      lit('Nucleus and its DNA', [0.7, 0.6, 1], 0.87, 0.9, 0.97, 1, 0.5),
+      { kind: 'flow', name: 'Insulin arriving (a marker)', paths: [down(X.rtk, T / 2 + R.RTK_DRAWN[0] + 14, T / 2 + R.RTK_DRAWN[0] + 3)], count: 2, radius: 1.6 * U, colors: [[0.35, 0.9, 1]], emit: [0.07, 0.1], life: 0.05, brightness: 1.4 },
+      { kind: 'flow', name: 'cAMP spreading through the cell (a marker)', paths: [down(X.gs + 9.5, -T / 2 - 6, -T / 2 - 26, 2)], count: 8, radius: 1 * U, colors: [[1, 0.85, 0.35]], emit: [0.24, 0.32], life: 0.08, spread: 4 * U, brightness: 1.4 },
+      { kind: 'flow', name: 'IP\u2083 going to the store (a marker)', paths: [[[X.gq - 9.5, -T / 2 - 6, -2], [X.gq - 13, -T / 2 - 16, 0], [X.gq - 16, -T / 2 - 24, 0]]], count: 6, radius: 1 * U, colors: [[0.5, 0.85, 1]], emit: [0.48, 0.56], life: 0.08, brightness: 1.4 },
+      { kind: 'flow', name: 'Calcium leaving the store (a marker)', paths: [[[X.gq - 16, -T / 2 - 24, 0], [X.gq - 10, -T / 2 - 16, 4], [X.gq - 5, -T / 2 - 8, 4]]], count: 8, radius: 0.8 * U, colors: [[0.6, 0.95, 1]], emit: [0.5, 0.58], life: 0.08, spread: 3 * U, brightness: 1.5 },
+      { kind: 'flow', name: 'Nitric oxide crossing the membrane (a marker)', paths: [[[X.gc + 9.5, T / 2 + 9, -4], [X.gc + 8.5, 0, -4], [X.gc + 8.5, -T / 2 - 11, -4]]], count: 6, radius: 0.8 * U, colors: [[0.8, 0.6, 1]], emit: [0.7, 0.78], life: 0.07, brightness: 1.5 },
+      { kind: 'flow', name: 'cGMP spreading (a marker)', paths: [down(X.gc, -T / 2 - 6, -T / 2 - 24, 2)], count: 8, radius: 1 * U, colors: [[1, 0.6, 0.65]], emit: [0.72, 0.8], life: 0.08, spread: 4 * U, brightness: 1.4 },
+      { kind: 'flow', name: 'STAT going to the nucleus (a marker)', paths: [[[X.jak + 9, -T / 2 - 22, 1], [X.jak + 4, -D - 10, 3], [X.jak, -D - 26, 2]]], count: 3, radius: 1.8 * U, colors: [[0.5, 1, 0.45]], emit: [0.6, 0.7], life: 0.1, brightness: 1.4 },
+      { kind: 'flow', name: 'A steroid crossing to the nucleus (a marker)', paths: [[[X.nuc + 6, T / 2 + 12, 0], [X.nuc + 2, -T / 2 - 12, 0], [X.nuc, -T / 2 - 20, 0], [X.nuc - 4, -D - 26, 1.5]]], count: 3, radius: 1.3 * U, colors: [[1, 0.85, 0.45]], emit: [0.83, 0.95], life: 0.12, brightness: 1.4 },
       {
         kind: 'readout', note: 'Steady values from endocrine texts; nothing here is computed, and no shape in this scene is measured.',
         items: [
-          { label: 'Chains shown', unit: '', text: 'five' },
+          { label: 'Chains shown', unit: '', text: 'seven' },
+          { label: 'Aldosterone half-life', unit: 'min', text: `under ${R.ALDO_HALF_MIN}` },
           { label: 'cAMP or calcium answer', unit: 's', text: `about ${SIG.FAST_S}` },
           { label: 'New-protein answer', unit: 'h', text: `about ${SIG.SLOW_H}` },
           { label: 'Membrane', unit: 'nm', text: String(R.THICK) },
-          { label: 'Which hormones cross it', unit: '', text: 'steroid, thyroid, vitamin D' },
+          { label: 'Which hormones cross it', unit: '', text: 'steroid, thyroid, vitamin D (and NO)' },
         ],
       },
     ],
@@ -222,8 +268,8 @@ function signalling(): Motion {
 }
 
 export const scene: MicroScene = {
-  key: 'receptors', title: 'Hormone receptors: five kinds', view: [0.05, 0.25, 1], study: ['endocrine'], build: receptors, motion: signalling(), first: 'Cell membrane', wide: 1.1,
-  names: ["Cell membrane", "Insulin", "Receptor tyrosine kinase (insulin receptor)", "IRS, PI3K and Akt", "GLUT4 carriers", "Adrenaline (on a beta receptor)", "Gs and adenylate cyclase", "cAMP and protein kinase A", "A Gq hormone (TRH, GnRH, angiotensin II)", "Gq and phospholipase C", "IP\u2083, calcium and the store", "DAG and protein kinase C", "Growth hormone (or prolactin)", "JAK and STAT", "Steroid hormone and its receptor", "Thyroid hormone receptor", "Nucleus and its DNA"],
+  key: 'receptors', title: 'Hormone receptors: the main kinds', view: [0.05, 0.25, 1], study: ['endocrine'], build: receptors, motion: signalling(), first: 'Cell membrane', wide: 1.1,
+  names: ["Cell membrane", "Insulin", "Receptor tyrosine kinase (insulin receptor)", "IRS, PI3K and Akt", "GLUT4 carriers", "Adrenaline (on a beta receptor)", "Gs and adenylate cyclase", "cAMP and protein kinase A", "A Gi hormone (noradrenaline on alpha-2, ACh on M2)", "Gi: the brake on adenylate cyclase", "A Gq hormone (TRH, GnRH, angiotensin II)", "Gq and phospholipase C", "IP\u2083, calcium and the store", "DAG and protein kinase C", "Growth hormone (or prolactin)", "JAK and STAT", "ANP (atrial natriuretic peptide)", "Guanylyl cyclase receptor (NPR-A)", "Nitric oxide and soluble guanylyl cyclase", "cGMP and protein kinase G", "Steroid hormone and its receptor", "Thyroid hormone receptor", "Nucleus and its DNA"],
   of: () => false,
-  blurb: 'Why one hormone acts in seconds and another in hours: the receptor tyrosine kinase of insulin, Gs to cAMP, Gq to IP\u2083, DAG and calcium, JAK-STAT, and the steroid and thyroid receptors that work on the DNA. Drawn as a diagram, not from measured structures.',
+  blurb: 'Why one hormone acts in seconds and another in hours: the receptor tyrosine kinase of insulin, Gs to cAMP and Gi against it, Gq to IP\u2083, DAG and calcium, JAK-STAT, guanylyl cyclase to cGMP (ANP, nitric oxide), and the steroid and thyroid receptors that work on the DNA. Drawn as a diagram, not from measured structures.',
 };

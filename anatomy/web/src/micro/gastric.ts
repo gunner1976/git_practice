@@ -16,11 +16,13 @@ const Q = {
   PARIETAL: 22, CHIEF: 13, MUCOUS: 12, ENDO: 9,
   /** capillary; muscle layer under the glands (muscularis mucosae). measured: muscularis mucosae 0.08 mm (0.05-0.12) in the body of the stomach (Lin et al. 2022, Medicine; https://pmc.ncbi.nlm.nih.gov/articles/PMC10082242/); capillary lumen 5-10 um (OpenStax Anatomy and Physiology 2e, 20.1) */
   CAP: 8, MUSCLE: 80,
+  /** the isthmus: the narrow stretch between the bottom of the pit and the neck, where the stem cells of the corpus gland sit. reference: a gastric unit "consists of a pit, isthmus, neck and the base"; in the corpus, stem cells in the isthmus give rise to surface mucous cells, mucous neck cells, parietal cells, tuft cells and ECL cells, their clones spreading both up and down (Xiao and Zhou 2020, Front Cell Dev Biol 8:571536, review, mostly of lineage tracing in mice; https://pmc.ncbi.nlm.nih.gov/articles/PMC7527738/). Its length here, 40 um, is drawn (no measurement in man was found); the neck below it keeps the rest of the 90 um drawn before; the stem cells, about 8 um, are drawn */
+  ISTHMUS_DRAWN: 40, STEM_DRAWN: 8,
 };
 
 function gastric() {
   const { U } = Q, rand = rng(53);
-  const surf: THREE.BufferGeometry[] = [], neck: THREE.BufferGeometry[] = [], par: THREE.BufferGeometry[] = [], chief: THREE.BufferGeometry[] = [], endo: THREE.BufferGeometry[] = [], caps: THREE.BufferGeometry[] = [];
+  const surf: THREE.BufferGeometry[] = [], isth: THREE.BufferGeometry[] = [], neck: THREE.BufferGeometry[] = [], par: THREE.BufferGeometry[] = [], chief: THREE.BufferGeometry[] = [], endo: THREE.BufferGeometry[] = [], caps: THREE.BufferGeometry[] = [];
   const best: Record<string, THREE.Vector3> = {}, note = (k: string, p: THREE.Vector3, gi: number) => { const s = p.z + (gi === 1 ? 40 - Math.abs(p.z) * 3 : 0); if (!best[k] || s > (best[k] as THREE.Vector3 & { s?: number }).s!) { best[k] = Object.assign(p.clone(), { s }); } };
   const xs = [-Q.EVERY, 0, Q.EVERY];
   xs.forEach((gx, gi) => {
@@ -32,6 +34,7 @@ function gastric() {
         if (gi === 1 && Math.sin(a) > 0.25) continue;
         const at = (r: number) => V(gx + r * Math.cos(a), y, r * Math.sin(a)), h = rand();
         if (y > -Q.PIT) { const p = at(rc); surf.push(blob(Q.MUCOUS / 2, Q.MUCOUS / 2, Q.MUCOUS / 2, p.x, p.y, p.z, 6)); }
+        else if (y > -Q.PIT - Q.ISTHMUS_DRAWN) { const p = at(rc - 1); isth.push(blob(Q.STEM_DRAWN / 2, Q.STEM_DRAWN / 2, Q.STEM_DRAWN / 2, p.x, p.y, p.z, 6)); note('isth', p, gi); }
         else if (y > -Q.PIT - 90) { const p = at(rc); neck.push(blob(Q.MUCOUS / 2, Q.MUCOUS / 2, Q.MUCOUS / 2, p.x, p.y, p.z, 6)); note('neck', p, gi); }
         else {
           const t = (-y - Q.PIT - 90) / (Q.MUCOSA - Q.PIT - 90);
@@ -54,9 +57,12 @@ function gastric() {
     { id: 'micro-ga-surface', name: 'Surface mucous cells', kind: `line the surface and the pits · ${um(Q.MUCOUS)}`, cls: 'organ', color: [0.75, 0.5, 0.45], geometry: fin(merge(surf)), label: at(V(-Q.EVERY - 30, -60, 12), 6),
       clue: 'They cover the whole inner face of the stomach and line its pits, and secrete the alkaline mucus that keeps the acid from digesting the stomach itself.',
       description: 'A single layer of tall cells covering the surface and lining the pits. They secrete thick mucus and bicarbonate, which hold a neutral layer against the wall while the lumen is at pH 1.5 to 3.5. They are replaced every few days. When this defence fails (often with the bacterium H. pylori, or NSAIDs) the result is an ulcer.' },
-    { id: 'micro-ga-neck', name: 'Mucous neck cells', kind: 'with the stem cells', cls: 'organ', color: [0.6, 0.55, 0.3], geometry: fin(merge(neck)), label: at(best.neck, Q.MUCOUS / 2),
-      clue: 'In the narrow part of the gland just below the pit, among the stem cells that renew the whole lining, upward and downward.',
-      description: 'Cells in the neck of the gland that secrete a thinner mucus. Among them are the stem cells: their daughters move up to renew the surface cells and down to renew the gland.' },
+    { id: 'micro-ga-isthmus', name: 'Isthmus: the stem cells', kind: `between pit and neck · ${um(Q.ISTHMUS_DRAWN)} drawn`, cls: 'gland', color: [0.3, 0.75, 0.4], geometry: fin(merge(isth)), label: at(best.isth, Q.STEM_DRAWN / 2),
+      clue: 'The narrow stretch where the pit meets the gland: home of the small, unspecialised cells that divide and renew the lining in both directions.',
+      description: 'The isthmus, where the bottom of the pit opens into the gland. Here sit the stem cells of the corpus gland: small, unspecialised, dividing cells whose daughters move up to become surface mucous cells (replaced every few days) and down to become mucous neck cells, parietal cells and enteroendocrine cells (replaced far more slowly). Chief cells come from the neck cells as they move down, and a few chief cells at the base can act as a reserve of stem cells after injury. Most of this was worked out by lineage tracing in mice; the human gland has the same zones. Its length here is drawn.' },
+    { id: 'micro-ga-neck', name: 'Mucous neck cells', kind: 'below the isthmus', cls: 'organ', color: [0.6, 0.55, 0.3], geometry: fin(merge(neck)), label: at(best.neck, Q.MUCOUS / 2),
+      clue: 'In the narrow part of the gland just below the isthmus; as they move down the gland they turn into the enzyme-making cells of its base.',
+      description: 'Cells in the neck of the gland, below the isthmus, that secrete a thinner, acidic mucus. They come from the stem cells of the isthmus, and as they move down the gland they become chief cells.' },
     { id: 'micro-ga-parietal', name: 'Parietal cells', kind: `${um(Q.PARIETAL)} · acid`, cls: 'organ', color: [0.8, 0.3, 0.3], geometry: fin(merge(par)), label: at(best.par, Q.PARIETAL / 2),
       clue: 'Large cells bulging from the upper part of the gland. They pump out hydrochloric acid, and make the factor needed to absorb vitamin B12.',
       description: 'Large cells packed with mitochondria. They secrete hydrochloric acid: a proton pump (H+/K+ ATPase) drives H+ into the lumen, and chloride follows; the bicarbonate left over goes into the blood. The acid kills microbes, unfolds proteins and turns pepsinogen into pepsin. They also secrete intrinsic factor, needed to absorb vitamin B12 in the ileum. Switched on by gastrin, histamine and acetylcholine (the vagus).' },
@@ -76,6 +82,7 @@ function gastric() {
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. The lining is ${Q.MUCOSA} µm thick; the pit is the top ${Q.PIT} µm; a parietal cell is ${Q.PARIETAL} µm.`,
     'Three glands, each opening into the bottom of a pit; the middle one is cut in half to show its narrow lumen. The stomach has millions.',
+    'From the top down each gland is pit, isthmus (the stem cells), neck and base; the isthmus is drawn green and smaller-celled, at a drawn length.',
     'Simplified: the cells are balls; each pit in life receives several glands, and the glands branch; the mucus itself is not drawn.',
   ];
   return { parts, facts };
@@ -138,7 +145,7 @@ function secretion(): Motion {
 
 export const scene: MicroScene = {
   key: 'gastric', title: 'Stomach lining: pits and glands', view: [0.25, 0.15, 1], study: ['digestive'], organ: ['Digestive canal'], build: gastric, motion: secretion(),
-  names: ["Surface mucous cells", "Mucous neck cells", "Parietal cells", "Chief cells", "Enteroendocrine cells", "Capillaries", "Muscularis mucosae"],
+  names: ["Surface mucous cells", "Isthmus: the stem cells", "Mucous neck cells", "Parietal cells", "Chief cells", "Enteroendocrine cells", "Capillaries", "Muscularis mucosae"],
   of: (o) => /^stomach/i.test(o.name),
   blurb: 'Three gastric glands: mucous cells at the top, acid-making parietal cells, enzyme-making chief cells at the bottom.',
 };

@@ -10,6 +10,8 @@ const L = {
   U: 2.5e-4,
   /** the lobule: across (flat to flat). measured: liver lobule approximately 1.1 mm in diameter and 1.7 mm in length; elsewhere 1 to 1.3 mm (Deng et al. 2019, Micromachines (PMC6843249); Otumala et al. 2023, Lab Chip (PMC13062817); https://pmc.ncbi.nlm.nih.gov/articles/PMC6843249/) */
   LOBULE: 1000,
+  /** classic lobules in the human liver. reference: "The human liver contains 50,000 to 100,000 individual lobules" (Guyton and Hall, Textbook of Medical Physiology, 14th ed., ch. 71, standard textbook, not opened here); an estimate, since the borders of a lobule are not visible in human liver (unlike the pig's) */
+  LOBULES: [50000, 100000] as [number, number],
   /** hepatocyte. measured: hepatocytes 20-30 um; also reported 30 um and 30-40 um (Deng et al. 2019, Micromachines (PMC6843249); Hall et al. 2017, Sci Rep (PMC5247698); https://pmc.ncbi.nlm.nih.gov/articles/PMC6843249/) */
   CELL: 25,
   /** central vein; sinusoid. measured: hepatic sinusoids diameter ~5-10 um, length ~250-300 um (Usta et al. 2015, Technology (PMC4494128); https://pmc.ncbi.nlm.nih.gov/articles/PMC4494128/) */
@@ -82,7 +84,7 @@ function liver() {
       description: 'Macrophages fixed in the sinusoids. They remove bacteria and debris arriving from the gut and take part in breaking down old red blood cells.' },
     { id: 'micro-li-limit', name: 'Edge of the lobule', kind: `${L.LOBULE / 1000} mm across`, cls: 'tendon', color: [0.6, 0.6, 0.65], geometry: fin(merge(ring)), label: at(V((c0.x + corner(1).x) / 2, HT + 2, (c0.z + corner(1).z) / 2)),
       clue: 'The six-sided outline of one unit, with a trio of vessels at each corner and the draining vein at its centre.',
-      description: 'The outline of one classic lobule: a hexagon about a millimetre across with a portal triad at each corner and the central vein in the middle. In the human liver there is no wall here: the line only marks the unit. The human liver has some 50,000 to 100,000 of them (an estimate: their borders are not visible in human liver).' },
+      description: `The outline of one classic lobule: a hexagon about a millimetre across with a portal triad at each corner and the central vein in the middle. In the human liver there is no wall here: the line only marks the unit. The human liver has some ${L.LOBULES[0].toLocaleString('en-GB')} to ${L.LOBULES[1].toLocaleString('en-GB')} of them (an estimate: their borders are not visible in human liver).` },
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. The lobule is ${L.LOBULE / 1000} mm across; a hepatocyte is ${L.CELL} µm; a slice ${HT} µm thick is drawn.`,

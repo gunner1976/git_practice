@@ -244,7 +244,7 @@ disc is not from data. Filaments, channels and anything else under about 0.02 µ
 
 Most molecular scenes in this app are built from deposited coordinates (the DNA, ribosome, cell membrane, muscle
 filament, immune, axoneme, kinome and pathway scenes; see [LICENSES.md](LICENSES.md)). Two are not, and say so on every
-part, in their notes and in their blurb: **Hormone receptors: five kinds** (`web/src/micro/receptors.ts`) and
+part, in their notes and in their blurb: **Hormone receptors: the main kinds** (`web/src/micro/receptors.ts`) and
 **Replication, transcription and splicing** (`web/src/micro/replication.ts`). In both, each protein is a simple shape
 about the size of the real machine but not its shape, and each small messenger is a bead several times too large. They
 were drawn because the content is needed and no structural build was possible in this pass, not because the structures
@@ -1081,13 +1081,16 @@ pituitary, faint (below half opacity, so the view still frames the pelvis), whic
   LH surge; ovulation; luteal phase; the corpus luteum fails.
 - **Female: 02 If the egg is fertilised** (days 12 to 31, 2 s a day): sperm reach the tube (30 min to 2 h, live 3 to 5 days),
   fertilisation in the ampulla, cleavage on the way down (a morula in the uterus about 3 days after fertilisation), the
-  blastocyst free in the uterus, implantation 8 to 10 days after ovulation (Wilcox 1999) and hCG, which rescues the corpus
-  luteum: progesterone stays up and there is no menses.
+  blastocyst free in the uterus, attachment about 6 days after fertilisation (drawn, between Carnegie stage 4's 5 to 6
+  days and the scenes' 6 to 7) with hCG rising from then, first in the urine 8 to 10 days after ovulation (Wilcox 1999,
+  marked on the graph), which rescues the corpus luteum: progesterone stays up and there is no menses. In both female
+  states the scanned ovaries (an older woman's) are enlarged to the measured mean at 20 (7.7 mL, Kelsey 2013), and the
+  right one grows with its dominant follicle to about 16 mL at ovulation (worked out: ovary plus a 25 mm sphere).
 - **Male: 01 Hormones: one LH pulse** (119 min, the mean interval in men sampled every 10 minutes: Spratt 1988; shown in
   24 s). GnRH, then LH to the Leydig cells (testosterone, peaking about 40 min after LH: Spratt) and FSH to the Sertoli cells
   (inhibin); testosterone and inhibin feed back on the hypothalamus and pituitary.
-- **Male: 02 Sperm: made and carried** (uneven): spermatogenesis 64 days (OpenStax; labelled sperm in the ejaculate after 64 ± 8 days, epididymis included, by heavy-water labelling, Misell
-  2006) in 12 s, the epididymis 12 days in 8 s, emission and ejaculation (seconds, drawn) in 15 s. The line is the centre
+- **Male: 02 Sperm: made and carried** (uneven): spermatogonium to ejaculate 64 ± 8 days (labelled sperm in the ejaculate, epididymis included, by heavy-water labelling, Misell
+  2006), so the testis about 52 days (64 less the epididymis's 12: worked out) in 12 s, the epididymis 12 days in 8 s, emission and ejaculation (seconds, drawn) in 15 s. The line is the centre
   lines of this body's ductus deferens, ejaculatory ducts and urethra; seminal vesicle fluid (about 60 %) and prostatic
   fluid join it; the readout gives the shares (sperm 5 %, the rest by difference) and the WHO lower reference limits.
 - **Under the microscope.** Some phases carry a button under their caption ("Under the microscope: Ovary – follicle and
@@ -1101,7 +1104,7 @@ pituitary, faint (below half opacity, so the view still frames the pelvis), whic
   the shapes of every hormone curve; GnRH in a woman (not measurable); the path through the testis and epididymis; when
   the egg is taken up (minutes, not sourced); the ampullary–isthmic junction (62 % along the tube). The broad ligament and
   mesovarium are hidden while the female states play, so that the ovary and tube can be seen. The atlas's ovaries are
-  small (an older woman's). The bulbourethral glands are modelled (see "Gut and male pelvis: parts added") but take no
+  small (an older woman's): while a female state plays they are enlarged (keys, put back after) to a young woman's size. The bulbourethral glands are modelled (see "Gut and male pelvis: parts added") but take no
   part in the motion. The lining is inside the uterus and cannot be
   seen: the uterus is coloured instead. The check script builds this motion for both bodies.
 - **Quiz.** "Menstrual cycle: hormones, ovary and uterus" (female) and "Sperm: made, matured and carried" (male), each
@@ -1661,7 +1664,7 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 | Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
 | Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli; lung, a real block of alveoli (real) |
 | Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; heart muscle cells: a real block (real); blood; white cells: three real cells (real, cell lines); artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow; bone marrow: a real block with its vessels (real) |
-| Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); spleen; spleen, real vessels of the red and white pulp (real); thymus; molecules of immune recognition (real: antibody, MHC, T cell receptor); red bone marrow; bone marrow: a real block with its vessels (real); blood (the white cells) |
+| Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); tonsil (MALT: crypt, M cells, follicles, no afferent lymph; drawn); spleen; spleen, real vessels of the red and white pulp (real); thymus; molecules of immune recognition (real: antibody, MHC, T cell receptor); red bone marrow; bone marrow: a real block with its vessels (real); blood (the white cells) |
 | Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; large intestine lining; liver lobule; liver cells: a real block (real, mouse); pancreatic islet and acini |
 | Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; glomerulus: a real piece (real, mouse); bladder wall, empty and full |
 | Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); testis: a real block of seminiferous tubules (real); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; germ layers in real embryos (real, mouse); the embryo from four to eight weeks (real: six embryos); the fetus, 20 to 36 weeks: trunk organs, brain and head (real, averaged MRI); placental villi; placental villi, a real block (real) |

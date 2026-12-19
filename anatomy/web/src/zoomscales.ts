@@ -94,6 +94,7 @@ export const SCENE_SCALE: Record<string, { u: number; unit: number; says: string
   testis: { u: 1.6e-3, unit: 0.000001, says: "1600 times life size" },
   thymus: { u: 2.8e-4, unit: 0.000001, says: "280 times life size" },
   thyroid: { u: 7e-4, unit: 0.000001, says: "700 times life size" },
+  tonsil: { u: 2.5e-4, unit: 0.000001, says: "250 times life size" },
   tooth: { u: 0.02, unit: 0.001, says: "20 times life size" },
   touch: { u: 0.004, unit: 0.000001, says: "4,000 times life size" },
   tubules: { u: 0.0006, unit: 0.000001, says: "600 times life size" },

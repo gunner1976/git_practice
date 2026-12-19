@@ -10,8 +10,8 @@ const I = {
   U: 2.5e-4,
   /** villus: height and width. measured: villi 0.5-1 mm long; duodenal controls villus height 900 um (IQR 667-1112); jejunal villus 350-600 um high, 110-135 um in diameter (OpenStax Anatomy and Physiology 2e, section 23.5; Rostami et al. 2022, Nutrients (PMC9230100); Encyclopaedia Britannica: Absorption (snippet only); https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines). Width 120 rests on a Britannica search snippet (110-135 um, page returned 403 when opened) */
   VILLUS: [800, 120] as [number, number],
-  /** crypt: depth and width. measured: duodenal controls: crypt depth 222 um (IQR 158-294); another series 255 +/- 124 um (range 108-865) (Rostami et al. 2022, Nutrients (PMC9230100); Das et al. 2019, Intest Res (PMC6667359); https://pmc.ncbi.nlm.nih.gov/articles/PMC9230100/) */
-  CRYPT: [320, 50] as [number, number],
+  /** crypt: depth and width. measured: duodenal controls: crypt depth 222 um (IQR 158-294); another series 255 +/- 124 um (range 108-865) (Rostami et al. 2022, Nutrients (PMC9230100); Das et al. 2019, Intest Res (PMC6667359); https://pmc.ncbi.nlm.nih.gov/articles/PMC9230100/). The median, 222, is drawn: with the villus height above it the villus-to-crypt ratio is about 3.6 to 1 (the same source's controls, 900 and 222 um, give about 4 to 1; a shallow crypt under a tall villus is the normal mucosa, and the ratio falls as the villi blunt and the crypts deepen in coeliac disease). The width, 50, is drawn */
+  CRYPT: [222, 50] as [number, number],
   /** the cells of the lining: tall columnar cells, and goblet cells across. measured: surface epithelium 35 +/- 1.9 um high in normal duodenal biopsies (Das et al. 2019, Intest Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC6667359/). The goblet cell, about 10 um, was not found in a source */
   ENTEROCYTE: 33, GOBLET: 10,
   /** lacteal, capillaries. measured: lacteals: lymphatic capillaries may reach 100 um in diameter; blood capillary lumen 5-10 um (Histology Guide (Sorenson and Brelje), EM 357 Lacteals; OpenStax A&P 2e section 20.1; https://histologyguide.com/EM-view/EM-357-lacteals/14-photo-1.html) */
@@ -91,7 +91,7 @@ function villus() {
       description: 'The arteriole, venule and lymph vessel that supply and drain the villi. The venous blood goes to the hepatic portal vein; the lymph to the thoracic duct.' },
   ];
   const facts = [
-    `Scale: ${Math.round(U * 1e6)} times life size in every direction. A villus is ${H / 1000} mm tall and ${I.VILLUS[1] / 1000} mm wide; a crypt is ${D / 1000} mm deep.`,
+    `Scale: ${Math.round(U * 1e6)} times life size in every direction. A villus is ${H / 1000} mm tall and ${I.VILLUS[1] / 1000} mm wide; a crypt is ${D / 1000} mm deep (the measured median), so villus to crypt is about ${(H / D).toFixed(1)} to 1, as in a normal small intestine.`,
     `Not drawn because they are too fine at this scale: the microvilli of the brush border, ${I.MICROVILLUS} µm tall (a quarter of a millimetre here) and a tenth of that across.`,
     'Simplified: the epithelium is one surface, its cells not drawn one by one; the villi are regular fingers (real ones are leaf-shaped in the duodenum); nerves and immune cells are left out.',
   ];
