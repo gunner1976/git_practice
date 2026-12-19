@@ -1045,7 +1045,7 @@ spinothalamic tract and stops) and a command to each leg (the right one stops in
 then the legs' skin is coloured for what is lost (purple: vibration and position, right; red: pain and temperature,
 left). Sources opened: Moskowitz and Schroeppel 2018, patient.info. Its quiz is "Cord hemisection (Brown-Séquard) and
 the long tracts". The afferent fibre speeds now come from one shared table, `bodymotion/fibres.ts` (Henley Table 21.1:
-group I 80–120 m/s, group II 35–75 m/s), used by this motion and the muscle spindle scene alike. Where one part is lit more than once in a state, its colours are now merged into one track
+group I 80–120 m/s, group II 35–75 m/s: the classical cat values), used by this motion and the muscle spindle scene alike. The spindle scene sets its Ia and Ib beside the human α motor speed, so it shows them with the human group I speeds instead (the fastest muscle afferents, 54.7 m/s in the tibial to 74.7 m/s in the median nerve: Macefield, Gandevia and Burke 1989, `HUMAN_GROUP_I` in the same file), naming the cat's 80–120 beside them and marking group II and gamma as cat values. Where one part is lit more than once in a state, its colours are now merged into one track
 (one shader slot a part).
 
 Open **Nervous system** (`#nervous`) and press play: signals travel as pulses along the atlas's own nerves and spinal
@@ -1431,7 +1431,10 @@ The three-neuron pathway itself is in the organ **Autonomic nervous system** (be
 also has a state **Dark adaptation: cones, then rods**: about 45 minutes in the dark in 36 s, a trace of the threshold
 with a cone branch and a rod branch (the rod–cone break at 7 min, inside the measured 5–8, and the floor, about
 10⁻⁵ cd/m², at about 40 min: Kalloniatis and Luu, Webvision, opened; the curve's height in log units is drawn), the
-macula lit yellow while cones set the threshold and the rest of the retina blue once rods take over, and a last phase on
+rod-free centre of the fovea lit yellow while cones set the threshold (a soft disc 0.5 mm across, fading out by 0.9 mm,
+inside the measured rod-free zone of 250–750 µm; it keeps a faint yellow afterwards) and the rest of the retina, the macula
+round the fovea included, blue once rods take over (1.5 mm from the centre there are already about 100,000 rods per mm²:
+Kolb, Facts and Figures Concerning the Human Retina, Webvision, opened), and a last phase on
 colour vision: three cone opsins, OPN1LW and OPN1MW on the X chromosome, red–green deficiency in about 1 in 12 men and 1
 in 200 women of Northern European ancestry (MedlinePlus Genetics, opened). Its quiz is "Vision: dark adaptation and
 colour blindness". The Nervous view also has a quiz without motion, "Hypothalamus: what it controls" (Neuroscience
@@ -1478,6 +1481,18 @@ measured, the light and the signals are drawn.
   organ is left (checked: positions, turns, scales, colours, visibility of every mesh before and after).
 - **Quiz.** "Vision: focusing near and far" and "Vision: the pathway to the cortex" (nervous view), asked on the phases
   of states 01 of each.
+- **Short sight, long sight and their lenses** (Eye, the last state; quiz "Vision: short and long sight, presbyopia,
+  astigmatism"). Seven cases held 4.5 s each: normal sight; myopia (far light meets in front of the retina); corrected by a
+  −3.51 D lens; hyperopia (a book's light meets behind it); corrected by +3.24 D; presbyopia, then reading glasses; and
+  astigmatism, one meridian focused in front, then a cylindrical lens. The examples and lens powers are OpenStax College
+  Physics 2e 26.2 (a myope with a far point of 30 cm, a hyperope with a near point of 1.00 m, spectacles 1.5 cm from the
+  eye); every focus distance (1.25 mm in front, 1.28 and 1.69 mm behind, 0.58 mm for the drawn 1.5 D astigmatism) and the
+  +4.26 D reading lens are computed by the same thin-lens rule in the textbook's eye (2.00 cm lens to retina, 50 D), then
+  drawn scaled to this eye's lens-to-fovea length. Accommodation by age is measured: 3.8 D at 30–39, 0.1 D over 50,
+  objectively (Hammer et al. 2023); the amplitude falls below what reading needs at about 40 (Charman 2008). The scanned
+  eye is not reshaped (a myopic eye is usually too long, and the text says so); the rays meet where the focus is computed,
+  the spectacle lenses are drawn in section as dots. 6 shader slots (five cut-away pieces and the fovea's colour, red when
+  the image there is a blur).
 - **Organs added** (`ORGANS` in study.ts): **Visual pathway** (both eyeballs, optic nerves, chiasm, optic tracts, lateral
   geniculate bodies, superior colliculi, oculomotor nerves and their accessory nuclei, calcarine sulcus, cuneus, lingual
   gyrus). It is opened from the list (Browse, search) only: `noLadder: true` keeps it from becoming the first rung of the
@@ -1541,6 +1556,16 @@ and cortex. Two motions, `hearing` and `auditorypath`, in `web/src/bodymotion/he
   their first states.
 - **Organ added:** **Auditory pathway** (both ears' ossicles, eardrums and inner ears, the vestibulocochlear nerves, the
   cochlear nuclei, inferior colliculi, medial geniculate bodies and transverse temporal gyri), from the list only.
+- **Hearing loss: Rinne and Weber tests** (Auditory pathway, state 02; quiz "Hearing loss: conductive or sensorineural").
+  Seven steps held 6 s each, on both ears: air and bone conduction; Rinne and Weber in a normal ear; a conductive loss on
+  the right (the stapes lit red as if fixed by otosclerosis, the air's dots stop at it: Rinne negative, Weber to the bad
+  ear); a sensorineural loss on the right (its cochlea greyed: Rinne positive but faint, Weber to the good ear). The tests
+  and their meaning: OpenStax A&P 2e 16.3 (opened). Thresholds: the Rinne turns at 13–40 dB of conductive loss and the
+  Weber at 2.5–4 dB of asymmetry (Kelly et al. 2018, a review of 17 studies); half of 512 Hz Rinne tests are negative at
+  a 13.9 dB gap, and it found otosclerosis with 97.3 % sensitivity (da Silva et al. 2026); in children with fluid behind
+  the drum the tests were poor (Behn et al. 2007). Drawn: the fork, the mastoid and the top of the skull where it is
+  held (the skull is not in this organ), the routes through the air and the bone, the losses of the examples (30 and 45
+  dB) and the loudness each ear hears (the cochleae's glow and a small graph). 3 shader slots.
 
 ### Motion of the body: the autonomic nervous system
 
@@ -1584,6 +1609,55 @@ arachnoid granulations (marks on the superior sagittal sinus) → the transverse
 jugular vein. Numbers: about 500 mL made a day (OpenStax A&P 2e 13.3); 125–150 mL present, 67–80 % from the plexus, an
 opening pressure of 10–18 cmH₂O (Wikipedia, Cerebrospinal fluid); turnover 3.3–4 times a day, computed. The text covers
 communicating and non-communicating hydrocephalus and normal-pressure hydrocephalus. 8 shader slots.
+
+**Lumbar puncture: reading the fluid** (the organ **Lumbar puncture**, from the list: T12 to L5, the L3–L4 and L4–L5 discs,
+the cauda equina, the spinal dura and the lower cord; motion `lumbar` in the same file; quiz "Lumbar puncture: where, and
+reading the CSF"). Seven steps held 6 s: where (the atlas's cord ends at a vertebra found on this body and marked; the
+needle is drawn between the spinous processes of L3 and L4 into the middle of the cauda equina at that level, aimed a
+little upwards); the opening pressure (the same 10–18 cmH₂O as the flow state, and 100–200 mm H₂O from the manual) and four
+tubes; normal fluid (clear, 0–3 lymphocytes/µL, glucose 50–100 mg/dL or about 0.6 of the blood's, protein 20–45 mg/dL);
+bacterial meningitis (cloudy, 100–10,000 neutrophils/µL, glucose low, protein over 100 mg/dL); viral (100–2,000
+lymphocytes, glucose normal); blood (a subarachnoid haemorrhage, xanthochromia, against a traumatic tap that clears from
+tube 1 to 4); Guillain–Barré (high protein, few cells) and the oligoclonal bands of MS. Sources: Merck Manual
+Professional, Lumbar Puncture (opened); Spanos et al. 1989 (single findings that mark bacterial meningitis with 99 %
+certainty: ratio < 0.23, protein > 2.2 g/L, > 2,000 cells/µL); Hwang et al. 2015 (the 60 % ratio measured); Hegen et al.
+2016 (newer, higher protein limits, mentioned). The needle, the drops and their colours are drawn. 3 shader slots
+(the cauda equina and L3 and L4, lit in the first step).
+
+### Motion of the body: sleep
+
+Open the organ **Sleep and the EEG** (the brainstem, thalamus, hypothalamus, pineal gland, optic chiasm and eyes, from the
+list) and press play: `web/src/bodymotion/sleep.ts`, two **schematic** states; quiz "Sleep: stages, EEG waves and REM".
+
+- **01 Sleep stages and their EEG.** Awake with the eyes open (beta), relaxed with them shut (alpha), N1 (theta), N2
+  (spindles and a K-complex), N3 (delta), REM; each stage's 2 s of EEG drawn over 6 s, with a second graph of eye
+  movements and chin muscle tone. The thalamus is lit in N2 (spindles come from a loop between its reticular nucleus and
+  the cortex: Thankachan et al. 2019), the pons in REM (REM atonia from the sublaterodorsal nucleus of the dorsal pons:
+  Ramaligam et al. 2013), and the eyes turn left and right in REM (a rigid track, no slot). Bands: beta 13–30, alpha 8–12,
+  theta 4–7, delta below 3 Hz (OpenStax Psychology 2e 4.3), spindles 10–15 Hz (Thankachan), the K-complex over 0.5 s
+  (Gandhi and Emmady, StatPearls). Drawn: every waveform (a sum of sines at a frequency inside the band; only the order of
+  the amplitudes is from the source), the eye and muscle traces.
+- **02 A night: the hypnogram.** A drawn night of about eight hours in 60 s: five cycles of about 90 minutes (4–6 cycles
+  averaging 90 min: Patel et al., StatPearls), N3 in the first half and REM periods lengthening into the morning (Wagner
+  and Born 2008). The minutes are drawn to those rules, not recorded.
+- **Shader slots.** 4 (the thalamus and pons, each side).
+
+### Motion of the body: neurotransmitter systems
+
+Open the organ **Neurotransmitter systems** (the brainstem, thalamus, hypothalamus, pituitary, caudate, putamen, globus
+pallidus, septal nuclei, hippocampus, amygdala, and the superior frontal, precentral and superior temporal gyri) and press
+play: `web/src/bodymotion/modulators.ts`, one **schematic** state, five steps held 7 s; quiz "Neurotransmitter systems".
+Dopamine (nigrostriatal to the putamen and caudate, mesolimbic to the nucleus accumbens, mesocortical to the prefrontal
+cortex, tuberoinfundibular to the pituitary), serotonin (raphe nuclei to the forebrain and cord), noradrenaline (locus
+coeruleus to the cortex, hippocampus, thalamus, cerebellum and cord), acetylcholine (nucleus basalis to the cortex, the
+medial septum to the hippocampus), then disease and drugs (Parkinson, schizophrenia and antipsychotics, SSRIs, Alzheimer).
+The atlas has none of the source nuclei: they are drawn white markers placed by rule on its parts (the front of the
+midbrain, the brainstem's midline, the top of the fourth ventricle's floor, below the globus pallidus), and so is the
+nucleus accumbens; every projection is a drawn line. Sources (abstracts, read through Europe PMC): Mercuri et al. 1997,
+Sonne et al. (StatPearls, substantia nigra), Vincent and Solt 2023, Plaisance et al. 2024, Lieberman 2004, Bamalan et al.
+(StatPearls, serotonin), Khroud et al. (StatPearls, locus coeruleus), Cummings and Benson 1987, Schliebs and Arendt 2011.
+10 shader slots (the caudate, putamen, superior frontal gyrus and hippocampus of each side, the hypothalamus and the
+septal nuclei).
 
 ### Motion of the body: how to add one
 

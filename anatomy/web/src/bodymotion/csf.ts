@@ -147,3 +147,103 @@ export const csf: BodyMotion = {
   needs: ['Lateral ventricle', 'Third ventricle', 'Fourth ventricle', 'Aqueduct of midbrain', 'Choroid plexus'],
   build,
 };
+
+// ================================================================ a lumbar puncture: where, and what the fluid shows (organ: Lumbar puncture)
+/** The procedure and the readings (Merck Manual Professional Edition, Lumbar Puncture, cited for facts; https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-tests-and-procedures/lumbar-puncture, opened): the needle "is inserted into the L3-to-L4 or L4-to-L5 interspace (the L4 spinous process is typically on a line between the posterior-superior iliac crests)", aimed "rostrally toward the patient's umbilicus"; "a discernible pop"; "4 tubes are each filled with about 2 to 10 mL"; "A post–lumbar puncture headache occurs in about 10% of patients". Normal: pressure 100–200 mm H₂O, white cells 0–3 /µL (lymphocytes), glucose 50–100 mg/dL, "CSF:blood glucose ratio is about 0.6", protein 20–45 mg/dL; "Normal CSF is clear and colorless; ≥ 300 cells/microL produces cloudiness". Acute bacterial meningitis: pressure ↑, 100–10,000 /µL neutrophils (PMN), glucose ↓, protein > 100 mg/dL. Viral infections: pressure normal or ↑, 100–2,000 lymphocytes, glucose normal, protein normal or ↑. Cerebral haemorrhage: bloody; in a subarachnoid haemorrhage the fluid stays "uniformly bloody throughout collection; xanthochromia is often present if several hours have passed", while a traumatic tap shows "Gradual clearing of the CSF between the first and fourth tubes". Guillain–Barré syndrome: 0–100 cells, protein > 100 mg/dL; oligoclonal bands "aid in diagnosing a demyelinating disorder such as multiple sclerosis" */
+const LP = {
+  PRESSURE_MMH2O: [100, 200], CELLS: [0, 3], GLUCOSE_MGDL: [50, 100], RATIO: 0.6, PROTEIN_MGDL: [20, 45], CLOUDY_CELLS: 300, TUBE_ML: [2, 10], HEADACHE_PCT: 10,
+  BACT_CELLS: [100, 10000], BACT_PROTEIN: 100, VIRAL_CELLS: [100, 2000], GBS_CELLS: [0, 100], GBS_PROTEIN: 100,
+} as const;
+/** Single findings that each mark bacterial rather than viral meningitis "with 99% certainty or better": CSF glucose below 1.9 mmol/L, CSF-to-blood glucose ratio below 0.23, protein above 2.2 g/L, more than 2,000 × 10⁶/L leukocytes, more than 1,180 × 10⁶/L neutrophils; "none could rule it out". measured: 422 patients (Spanos, Harrell and Durack 1989, JAMA 262:2700, abstract read through Europe PMC; https://doi.org/10.1001/jama.1989.03430190084036) */
+const SPANOS = { GLUCOSE_MMOL: 1.9, RATIO: 0.23, PROTEIN_GL: 2.2, CELLS: 2000, PMN: 1180 } as const;
+/** Glucose in the fluid is about 60 % of the plasma's, as measured: "As expected, CSF glucose was ~ 60% of plasma glucose levels" (25 women at spinal anaesthesia: Hwang et al. 2015, PLoS One 10:e0128582, abstract; https://doi.org/10.1371/journal.pone.0128582). Newer age-related limits for protein are higher than the classical ones: median 320–460 mg/L at 18–70 years, 95th centile 530–690 mg/L, 332 people without neurological disease (Hegen et al. 2016, Clin Chem Lab Med 54:285, abstract; https://doi.org/10.1515/cclm-2015-0253) */
+const RATIO_MEASURED = 0.6, HEGEN_MEDIAN_MGL = [320, 460] as const;
+
+/** The needle, drawn: how far behind the canal the skin is drawn, how far lower the needle enters than it ends (aimed up towards the navel), how many dots draw it; the share of the way from the back of the disc to the spinous processes at which the canal's middle is taken where the cauda equina gives none. Drawn */
+const SKIN_BACK_DRAWN = 0.055, NEEDLE_RISE_DRAWN = 0.008, NEEDLE_DOTS_DRAWN = 22, CANAL_SHARE_DRAWN = 0.22;
+/** Each step held, seconds. Drawn */
+const LP_STEP_SHOWN_DRAWN = 6;
+const CLEAR: Vec3 = [0.65, 0.9, 1], CLOUDY: Vec3 = [0.95, 0.9, 0.62], BLOODY: Vec3 = [0.95, 0.15, 0.12], NEEDLE: Vec3 = [0.85, 0.88, 0.95], CORD_END: Vec3 = [1, 0.85, 0.3];
+
+function buildTap(ctx: BodyCtx): BodyState[] | null {
+  const P = pointsOf(ctx, 6000);
+  const has = (ref: string) => P(ref).length >= 6;
+  if (!['Vertebra L3', 'Vertebra L4'].every(has)) return null;
+  const L3 = P('Vertebra L3'), L4 = P('Vertebra L4');
+  const pick = (Q: Float32Array, f: (p: Vec3) => number): Vec3 => { let best = -Infinity, k = 0; for (let i = 0; i < Q.length; i += 3) { const v = f([Q[i], Q[i + 1], Q[i + 2]]); if (v > best) { best = v; k = i; } } return [Q[k], Q[k + 1], Q[k + 2]]; };
+  const cx = (middle(L3)[0] + middle(L4)[0]) / 2;
+  // the spinous processes' tips (furthest back near the midline), the interspace between them, and the back of the disc
+  const tip = (Q: Float32Array) => pick(Q, (p) => -p[2] - 4 * Math.abs(p[0] - cx));
+  const t3 = tip(L3), t4 = tip(L4), gap: Vec3 = [cx, (t3[1] + t4[1]) / 2, (t3[2] + t4[2]) / 2];
+  const disc = has('Intervertebral disc L3-L4') ? pick(P('Intervertebral disc L3-L4'), (p) => -p[2] - 4 * Math.abs(p[0] - cx)) : [cx, gap[1], gap[2] + 0.045] as Vec3;
+  // the canal's middle at the interspace: the middle of the cauda equina there (measured), or a share of the way back from the disc (drawn)
+  let canal: Vec3 = [cx, (disc[1] + gap[1]) / 2, disc[2] + (gap[2] - disc[2]) * CANAL_SHARE_DRAWN];
+  if (has('Cauda equina')) { const C = P('Cauda equina'), near: number[] = []; for (let i = 0; i < C.length; i += 3) if (Math.abs(C[i + 1] - canal[1]) < 0.006 && Math.abs(C[i] - cx) < 0.012 && C[i + 2] < disc[2] && C[i + 2] > gap[2]) near.push(C[i], C[i + 1], C[i + 2]); if (near.length >= 9) canal = middle(Float32Array.from(near)); }
+  const skin: Vec3 = [cx, canal[1] - NEEDLE_RISE_DRAWN, canal[2] - SKIN_BACK_DRAWN];
+  // where the atlas's cord ends (its lowest point), and at which vertebra that lies (measured on this body)
+  const cordRef = ['Central canal', 'Anterior horn of spinal cord'].find(has);
+  const conus: Vec3 | null = cordRef ? pick(P(cordRef), (p) => -p[1]) : null;
+  const levels = ['T12', 'L1', 'L2', 'L3'].filter((v) => has(`Vertebra ${v}`)).map((v) => { const Q = P(`Vertebra ${v}`); let lo = Infinity, hi = -Infinity; for (let i = 1; i < Q.length; i += 3) { lo = Math.min(lo, Q[i]); hi = Math.max(hi, Q[i]); } return { v, lo, hi }; });
+  const conusAt = conus ? levels.filter((l) => conus[1] >= l.lo - 0.004 && conus[1] <= l.hi + 0.004).map((l) => l.v).join('/') : '';
+  const NPH = 7, rest = 0.04, per = (1 - rest) / NPH, ph = (i: number) => i * per;
+  const needlePts = Array.from({ length: NEEDLE_DOTS_DRAWN }, (_, i) => { const u = i / (NEEDLE_DOTS_DRAWN - 1); return [skin[0] + (canal[0] - skin[0]) * u, skin[1] + (canal[1] - skin[1]) * u, skin[2] + (canal[2] - skin[2]) * u] as Vec3; });
+  const out = add(skin, [0, -0.004, -0.02]);
+  const stay = (p: Vec3, on: [number, number]): StreamLane => ({ points: [p, add(p, [0, 1e-5, 0])], times: [0, 1], pulses: [on], train: 1, trail: 0 });
+  // the needle goes in during step 2 (each dot appears as the tip passes it) and stays to the end
+  const inAt = (i: number) => ph(1) + per * 0.5 * (i / (NEEDLE_DOTS_DRAWN - 1));
+  const drip = (t0: number, t1: number): [number, number][] => { const r: [number, number][] = []; for (let x = t0 + 0.003; x + per * 0.18 <= t1 - 0.003; x += per * 0.12) r.push([x, x + per * 0.18]); return r; };
+  const dripLane = (runs: [number, number][]): StreamLane | null => { const pts = resample([canal, skin, out], STEP_DRAWN / 2); if (!runs.length) return null; const times = [0]; for (let k = 1; k < pts.length; k++) times.push(times[k - 1] + Math.max(1e-6, dist(pts[k], pts[k - 1]))); return { points: pts, times, pulses: runs, train: 3, trail: 0.004 }; };
+  const tracks: Track[] = [
+    { kind: 'stream', name: 'Spinal needle (drawn)', colors: [NEEDLE], radius: 0.0009, minPx: 4, brightness: 1.1, lanes: needlePts.map((p, i) => stay(p, [inAt(i), 1 - rest])) },
+    ...([['Clear fluid', CLEAR, [...drip(ph(1) + per * 0.6, ph(3)), ...drip(ph(4), ph(5)), ...drip(ph(6), 1 - rest)]], ['Cloudy fluid (many white cells)', CLOUDY, drip(ph(3), ph(4))], ['Bloody fluid', BLOODY, drip(ph(5), ph(6))]] as [string, Vec3, [number, number][]][])
+      .map(([name, c, runs]): Track => ({ kind: 'stream', name, colors: [c], radius: 0.0012, minPx: 6, brightness: 1.4, lanes: [dripLane(runs)].filter((x): x is StreamLane => !!x) })),
+  ];
+  if (conus) tracks.push({ kind: 'stream', name: 'End of the spinal cord (the conus), marked', colors: [CORD_END], radius: 0.0028, minPx: 10, brightness: 1.8, lanes: [stay(conus, [0.002, ph(2)])] });
+  const lit = (ref: string, c: Vec3, on: (t: number) => number, a = 0.7) => { if (has(ref)) tracks.push({ kind: 'deform', part: ref, mode: 'colour', origin: middle(P(ref)), colors: Array.from({ length: N }, (_, k) => { const v = on(k / (N - 1)); return [c[0], c[1], c[2], a * v] as [number, number, number, number]; }), glow: 0.4 } as DeformTrack); };
+  const first = (t: number) => smooth(t / 0.01) * (1 - smooth((t - ph(2)) / 0.01));
+  lit('Cauda equina', [0.95, 0.85, 0.35], first, 0.6);
+  lit('Vertebra L3', [0.6, 0.85, 1], first, 0.45); lit('Vertebra L4', [0.6, 0.85, 1], first, 0.45);
+  const r = (a: readonly number[]) => `${a[0].toLocaleString('en-GB')}–${a[1].toLocaleString('en-GB')}`;
+  tracks.push({ kind: 'readout', items: [
+    { label: 'Normal: pressure', unit: 'cmH₂O', text: r(LP.PRESSURE_MMH2O.map((v) => v / 10)) },
+    { label: 'Normal: white cells', unit: '/µL', text: r(LP.CELLS) },
+    { label: 'Normal: glucose', unit: 'mg/dL', text: r(LP.GLUCOSE_MGDL) },
+    { label: 'Glucose, CSF : blood', unit: '', text: `≈ ${LP.RATIO}` },
+    { label: 'Normal: protein', unit: 'mg/dL', text: r(LP.PROTEIN_MGDL) },
+    { label: 'Bacterial: neutrophils', unit: '/µL', text: r(LP.BACT_CELLS) },
+    { label: 'Bacterial: protein', unit: 'mg/dL', text: `> ${LP.BACT_PROTEIN}` },
+    { label: 'Bacterial: glucose', unit: '', text: 'low' },
+    { label: 'Viral: lymphocytes', unit: '/µL', text: r(LP.VIRAL_CELLS) },
+    { label: 'Viral: glucose', unit: '', text: 'normal' },
+    { label: 'Bacterial, ~99 %, if ratio', unit: '', text: `< ${SPANOS.RATIO}` },
+    { label: '… or protein', unit: 'g/L', text: `> ${SPANOS.PROTEIN_GL}` },
+    { label: 'Guillain–Barré: protein', unit: 'mg/dL', text: `> ${LP.GBS_PROTEIN}` },
+  ], note: `Normal values and the patterns: Merck Manual Professional, Lumbar Puncture (approximations; "exceptions are common"). The single findings that mark bacterial meningitis: Spanos et al. 1989 (422 patients). The glucose ratio of about ${RATIO_MEASURED}: also measured by Hwang et al. 2015. Where the cord ends is measured on this body; the needle, its depth and the drops are drawn.` });
+  const view = box3([t3, t4, disc, skin, ...(conus ? [conus] : [])], 0.03);
+  const close = box3([t3, t4, disc, skin, canal], 0.015);
+  const side: Vec3 = [1, 0.15, -0.35];
+  const motion: Motion = {
+    kind: 'schematic', seconds: 1, shown: (NPH * LP_STEP_SHOWN_DRAWN) / (1 - rest), loop: true, uneven: true, span: 'A lumbar puncture, then what the fluid shows in health and in five conditions',
+    scale: `Not a time course: each step is held ${LP_STEP_SHOWN_DRAWN} s. The procedure takes minutes; the drops are drawn.`,
+    note: `Schematic. The vertebrae, the cauda equina and the end of the cord are the atlas's (the cord's lowest point is marked${conusAt ? `, here at the level of ${conusAt}` : ''}); the needle, its path between the spinous processes of L3 and L4 and the drops of fluid are drawn, and the colours of the fluid stand for what the tubes look like. The values are a clinical manual's approximations, cited in the readout.`,
+    phases: [
+      { at: 0, name: 'Where: below the end of the cord', text: `In adults the spinal cord ends at about the level of L1–L2${conusAt ? ` (in this body the atlas's cord ends at ${conusAt}, marked)` : ''}; below it the dural sac holds only the roots of the cauda equina, floating in cerebrospinal fluid. So the needle goes in between L3 and L4 or L4 and L5, where it can push the roots aside but cannot reach the cord. The L4 spinous process lies on the line between the iliac crests.`, frame: view, from: side, look: ['Cauda equina'] },
+      { at: ph(1), name: 'Into the subarachnoid space', text: `Lying on the side, curled up, the needle passes between the spinous processes, aimed up towards the navel, through the ligaments, the dura and the arachnoid: often with a felt "pop". The pressure is read on a manometer: about ${r(LP.PRESSURE_MMH2O)} mm H₂O (${OPENING_CMH2O[0]}–${OPENING_CMH2O[1]} cm H₂O). Four tubes of ${r(LP.TUBE_ML)} mL are filled. About ${LP.HEADACHE_PCT} % of patients have a headache afterwards.`, frame: close, from: side },
+      { at: ph(2), name: 'Normal fluid', text: `Clear and colourless, almost free of cells (${r(LP.CELLS)} lymphocytes per µL), glucose ${r(LP.GLUCOSE_MGDL)} mg/dL (about ${LP.RATIO} of the blood's, so it is always read against a blood glucose), protein ${r(LP.PROTEIN_MGDL)} mg/dL: far less than plasma, because the blood–CSF barrier keeps most proteins out. (Newer age-adjusted limits are higher: a median ${HEGEN_MEDIAN_MGL[0]}–${HEGEN_MEDIAN_MGL[1]} mg/L at 18–70 years.)`, frame: close, from: side },
+      { at: ph(3), name: 'Bacterial meningitis', text: `Cloudy (${LP.CLOUDY_CELLS} or more cells per µL turn it turbid), under raised pressure, with ${r(LP.BACT_CELLS)} white cells per µL, mostly neutrophils; glucose low (used up by the bacteria and the white cells) and protein high (over ${LP.BACT_PROTEIN} mg/dL, the barrier leaking). A glucose ratio below ${SPANOS.RATIO}, protein above ${SPANOS.PROTEIN_GL} g/L or more than ${SPANOS.CELLS.toLocaleString('en-GB')} white cells per µL each point to bacteria with about 99 % certainty, but none rules them out. Gram stain and culture name the organism.`, frame: close, from: side },
+      { at: ph(4), name: 'Viral meningitis', text: `Clear or slightly hazy, pressure normal or a little raised, ${r(LP.VIRAL_CELLS)} white cells per µL but mostly lymphocytes, glucose normal, protein normal or a little raised. The normal glucose is the key difference from bacterial meningitis.`, frame: close, from: side },
+      { at: ph(5), name: 'Blood: a bleed or a traumatic tap', text: 'Blood in the fluid. In a subarachnoid haemorrhage it is equally bloody in all four tubes, and after several hours the spun fluid is yellow (xanthochromia, from broken-down red cells). If the needle itself nicked a vein (a traumatic tap), the blood clears from the first tube to the fourth.', frame: close, from: side },
+      { at: ph(6), name: 'High protein, few cells: Guillain–Barré; bands: MS', text: `In Guillain–Barré syndrome the protein is high (over ${LP.GBS_PROTEIN} mg/dL) with few cells (${r(LP.GBS_CELLS)} per µL): a high protein without many cells. In multiple sclerosis the fluid may look normal but its immunoglobulin shows oligoclonal bands, antibodies made within the nervous system.`, frame: close, from: side },
+    ],
+    tracks,
+  };
+  return [{ key: 'tap', name: 'Lumbar puncture: reading the fluid', motion }];
+}
+const box3 = (pts: Vec3[], pad: number): [Vec3, Vec3] => { const lo: Vec3 = [Infinity, Infinity, Infinity], hi: Vec3 = [-Infinity, -Infinity, -Infinity]; for (const p of pts) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], p[a] - pad); hi[a] = Math.max(hi[a], p[a] + pad); } return [lo, hi]; };
+
+export const lumbar: BodyMotion = {
+  key: 'lumbar', title: 'Lumbar puncture',
+  study: [], organs: ['Lumbar puncture'],
+  needs: ['Vertebra L3', 'Vertebra L4', 'Cauda equina'],
+  build: buildTap,
+};

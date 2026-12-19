@@ -84,7 +84,7 @@ export const STUDY: StudySystem[] = [
     key: 'nervous', label: 'Nervous system', aamc: '3A',
     blurb: 'Central nervous system (brain, spinal cord) and peripheral nerves. Know what each brain region does, the sympathetic and parasympathetic divisions, and how the eye and ear turn a stimulus into a signal.',
     // the muscles that the nerve signals (bodymotion/nerves.ts) end in are shown faintly, so they can be seen to contract
-    layers: { nervous: 1, integumentary: GHOST, muscular: NERVE_TARGETS_OPACITY }, only: { muscular: NERVE_TARGETS }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear', 'cranialnerves', 'nervesignals', 'motorlesions', 'hemisection', 'autonomic', 'hypothalamus', 'vision', 'darkadapt', 'visualpath', 'eyemoves', 'hearing', 'auditorypath'],
+    layers: { nervous: 1, integumentary: GHOST, muscular: NERVE_TARGETS_OPACITY }, only: { muscular: NERVE_TARGETS }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear', 'cranialnerves', 'nervesignals', 'motorlesions', 'hemisection', 'autonomic', 'hypothalamus', 'vision', 'darkadapt', 'refraction', 'visualpath', 'eyemoves', 'hearing', 'auditorypath', 'hearingloss', 'lumbarpuncture', 'sleep', 'neurotransmitters'],
   },
   {
     key: 'endocrine', label: 'Endocrine system', aamc: '3A',
@@ -207,6 +207,12 @@ export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | '
   { label: 'Autonomic nervous system', refs: ['Hypothalamus', 'Midbrain', 'Pons', 'Medulla oblongata', 'Spinal cord.g', 'Autonomic division of peripheral nervous system.g', 'Pelvic autonomic nerves.g', 'Oculomotor nerve (III)', 'Facial nerve (VII)', 'Glossopharyngeal nerve (IX)', 'Vagus nerve (X)', 'Ophthalmic nerve', 'Eyeball.g', 'Lacrimal gland', 'Parotid gland', 'Submandibular gland', 'Internal carotid artery', 'Heart.g', 'Trachea', 'Right main bronchus', 'Left main bronchus', 'Stomach', 'Suprarenal gland', 'Urinary bladder', 'Rectum', 'Abdominal aorta', 'Coeliac trunk', 'Superior mesenteric artery', 'Cervical vertebrae.g', 'Thoracic vertebrae.g', 'Lumbar vertebrae.g'], view: [0.55, 0.12, 1], noLadder: true },
   // the ventricles and the venous sinuses, for the flow of cerebrospinal fluid (bodymotion/csf.ts): the brain itself is left out so that its cavities can be seen
   { label: 'Ventricles and CSF', refs: ['Lateral ventricle', 'Third ventricle', 'Aqueduct of midbrain', 'Fourth ventricle', 'Choroid plexus', "Central canal'", 'Septum pellucidum', 'Thalamus', 'Midbrain', 'Pons', 'Medulla oblongata', 'Superior sagittal sinus', 'Straight sinus', 'Transverse sinus', 'Sigmoid sinus', 'Internal jugular vein'], view: [0.8, 0.35, 0.6], noLadder: true },
+  // the brainstem, thalamus, pineal and eyes, for sleep and the EEG (bodymotion/sleep.ts)
+  { label: 'Sleep and the EEG', refs: ['Thalamus', 'Hypothalamus', 'Pineal gland', 'Brainstem.g', 'Optic chiasm', 'Eyeball.g', 'Corpus callosum'], view: [1, 0.25, 0.45], noLadder: true },
+  // the brainstem, basal ganglia, septum, hippocampus and cortex, for the neurotransmitter systems (bodymotion/modulators.ts)
+  { label: 'Neurotransmitter systems', refs: ['Brainstem.g', 'Thalamus', 'Hypothalamus', 'Hypophysis.g', 'Caudate nucleus', 'Putamen', 'Globus pallidus', 'Septal nuclei', 'Hippocampus', 'Amygdaloid body', 'Superior frontal gyrus', 'Precentral gyrus', 'Superior temporal gyrus (Lateral part)'], view: [0.85, 0.3, 0.6], noLadder: true },
+  // the lumbar spine with the end of the cord and the cauda equina, for a lumbar puncture (bodymotion/csf.ts, lumbar)
+  { label: 'Lumbar puncture', refs: ['Vertebra T12', 'Vertebra L1', 'Vertebra L2', 'Vertebra L3', 'Vertebra L4', 'Vertebra L5', 'Intervertebral disc L3-L4', 'Intervertebral disc L4-L5', 'Cauda equina', 'Spinal dura', 'Central canal', 'Anterior horn of spinal cord', 'Posterior horn of spinal cord'], view: [1, 0.15, -0.35], noLadder: true },
   { label: 'Spine', refs: ['Vertebral column.g', 'Intervertebral symphysis.g'], view: [-1, 0.05, 0.25] },
   { label: 'Knee joint', refs: ['Femur@r', 'Tibia@r', 'Fibula@r', 'Patella@r', 'Anterior cruciate ligament@r', 'Posterior cruciate ligament@r', 'Medial meniscus@r', 'Lateral meniscus@r', 'Fibular collateral ligament@r', 'Superficial part of tibial collateral ligament@r'], view: FRONT },
 ];
@@ -523,7 +529,7 @@ export const TOPICS: QuizTopic[] = [
     scene: ['Brain.g', 'Spinal cord.g', 'Lumbar plexus.g', 'Femoral nerve'],
     items: [
       { label: 'Precentral gyrus (upper motor neurons)', refs: ['Precentral gyrus'], fact: 'Holds the cell bodies of the upper motor neurons of the corticospinal tract; a stroke here gives weakness of the opposite side with, after some days, spasticity and brisk reflexes.' },
-      { label: 'Lateral corticospinal tract', refs: ['Lateral corticospinal tract'], fact: 'Cut in the cord: weakness below the lesion on the same side, with brisk reflexes, clonus and an up-going big toe on stroking the sole (Babinski), because its fibres have already crossed at the pyramids.', inside: true },
+      { label: 'Lateral corticospinal tract', refs: ['Lateral corticospinal tract'], fact: 'Cut in the cord: weakness below the lesion on the same side, flaccid at first (spinal shock), then with brisk reflexes, clonus and an up-going big toe on stroking the sole (Babinski), because its fibres have already crossed at the pyramids.', inside: true },
       { label: 'Anterior horn (lower motor neurons)', refs: ['Anterior horn of spinal cord'], fact: 'Its α motor neurons are the final common path to skeletal muscle. Lost (poliomyelitis, spinal muscular atrophy), the muscle is flaccid, its reflex is gone, it wastes and its surviving motor units twitch (fasciculations).', inside: true },
       { label: 'Femoral nerve', refs: ['Femoral nerve'], fact: 'Cut, the quadriceps is flaccid and wastes and the knee jerk is lost: a lower motor neuron lesion, even though the cell bodies are in the cord and not touched.' },
       { label: 'Pyramid of the medulla', refs: ['Pyramid of medulla oblongata'], fact: 'Where most corticospinal fibres cross: an upper motor neuron lesion above it weakens the opposite side of the body, one below it the same side.', inside: true, view: [0.3, -0.6, 1] },
@@ -550,11 +556,24 @@ export const TOPICS: QuizTopic[] = [
     scene: ['Eyeball.g@r', 'Optic nerve (II)@r'],
     items: [
       { label: 'Retina', refs: ['Retina@r'], fact: 'Its rods recover slowly in the dark as rhodopsin is rebuilt from vitamin A: their threshold drops below the cones\' after 5 to 8 minutes (the rod–cone break) and reaches its floor after about forty.', inside: true },
-      { label: 'Fovea', refs: ['Fovea centralis@r'], fact: 'Only cones: it sees colour and fine detail in daylight but is blind to the dimmest lights, so a faint star is seen better a little off-centre.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r', 'Macula lutea@r'], view: [-0.5, 0.2, -1], inside: true },
-      { label: 'Macula lutea', refs: ['Macula lutea@r'], fact: 'Packed with cones, whose three opsins (S, M, L) make colour vision; the genes for the M and L opsins are on the X chromosome, so red–green colour deficiency affects about 1 in 12 men and 1 in 200 women of Northern European ancestry.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r'], view: [-0.5, 0.2, -1], inside: true },
+      { label: 'Fovea', refs: ['Fovea centralis@r'], fact: 'Cones only at its centre (the foveola, a few hundred µm across, is rod-free): it sees colour and fine detail in daylight but is blind to the dimmest lights, so a faint star is seen better a little off-centre.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r', 'Macula lutea@r'], view: [-0.5, 0.2, -1], inside: true },
+      { label: 'Macula lutea', refs: ['Macula lutea@r'], fact: 'Holds the eye\'s densest cones in its centre, the fovea (around the fovea, still inside the macula, rods already outnumber cones). The cones\' three opsins (S, M, L) make colour vision; the genes for the M and L opsins are on the X chromosome, so red–green colour deficiency affects about 1 in 12 men and 1 in 200 women of Northern European ancestry.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r'], view: [-0.5, 0.2, -1], inside: true },
       { label: 'Iris', refs: ['Iris@r'], fact: 'Widens the pupil in the dark, from about 4.4 to 5.6 mm in young adults: about 1.7 times the light. The rest of the eye\'s great gain in sensitivity in the dark is in the retina.', hide: ['Cornea@r', 'Aqueous humour@r'], inside: true },
     ],
     motion: { key: 'body:vision:darkadapt', loop: true, phases: [] },
+  },
+  {
+    // refractive errors and their lenses (bodymotion/vision.ts, state refraction), asked on its phases
+    key: 'refraction', label: 'Vision: short and long sight, presbyopia, astigmatism', view: [-1, 0.15, 0.25],
+    scene: ['Eyeball.g@r', 'Optic nerve (II)@r'],
+    items: [
+      { label: 'Cornea', refs: ['Cornea@r'], fact: 'Does most of the eye\'s focusing; curved more in one direction than the other, it focuses two meridians at two depths (astigmatism), corrected by a cylindrical lens.' },
+      { label: 'Lens', refs: ['Lens@r'], fact: 'Stiffens with age: from about 40 it can no longer round up enough for reading (presbyopia), and a plus lens in reading glasses does the focusing it no longer does.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r'], inside: true },
+      { label: 'Ciliary muscle', refs: ['Ciliary muscle@r'], fact: 'Still contracts in an older eye looking near, but the stiffened lens it should round up no longer follows.', hide: ['Sclera@r', 'Cornea@r', 'Ciliary body@r'], view: [-0.9, 0.3, 0.5], inside: true },
+      { label: 'Fovea', refs: ['Fovea centralis@r'], fact: 'Where a far object\'s light should meet: in a short-sighted eye it meets in front of this spot and is spread again on arrival, so a diverging (minus) lens is needed.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r', 'Macula lutea@r'], view: [-0.5, 0.2, -1], inside: true },
+      { label: 'Retina', refs: ['Retina@r'], fact: 'Too close to the lens in a long-sighted (often short) eye, so near objects focus behind it; a converging (plus) lens brings the image forward onto it.', hide: ['Sclera@r', 'Choroid@r'], view: [-0.7, 0.3, -0.8], inside: true },
+    ],
+    motion: { key: 'body:vision:refraction', loop: true, phases: [] },
   },
   {
     // what the hypothalamus does (no motion): a card for each structure it drives. Nuclei and their roles: Neuroscience Online (UTHealth Houston),
@@ -772,6 +791,57 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Primary auditory cortex (transverse temporal gyri)', refs: ['Transverse temporal gyri'], fact: 'Heschl\'s gyri on the upper surface of the temporal lobe: they keep the place map of pitch, and each receives both ears, so a lesion on one side deafens neither ear.', view: [0.3, 1, -0.2] },
     ],
     motion: { key: 'body:auditorypath:path', loop: true, phases: [] },
+  },
+  {
+    // hearing loss and the tuning-fork tests (bodymotion/hearing.ts, auditorypath state tests), asked on its phases
+    key: 'hearingloss', label: 'Hearing loss: conductive or sensorineural (Rinne, Weber)', view: [0, 0.25, 1],
+    scene: ['Auditory ossicles.g', 'Tympanic membrane', 'Inner ear.g', 'Vestibulocochlear nerve (VIII)'],
+    items: [
+      { label: 'Stapes', refs: ['Stapes@r'], fact: 'Fixed in the oval window by otosclerosis, it stops sound carried through the air: a fork on the mastoid is then heard longer than beside the ear (a negative Rinne).', view: [0.2, 0.35, 1] },
+      { label: 'Cochlea', refs: ['Cochlea@r'], fact: 'Damaged, it gives a sensorineural loss: air conduction still beats bone (a positive Rinne), but a fork on top of the head sounds louder in the other ear.', view: [0.3, 0.5, 1] },
+      { label: 'Tympanic membrane', refs: ['Tympanic membrane@r'], fact: 'With fluid behind it (otitis media with effusion) the ear has a conductive loss, and a fork on top of the head sounds louder on that side (Weber).' },
+      { label: 'Vestibulocochlear nerve (VIII)', refs: ['Vestibulocochlear nerve (VIII)@r'], fact: 'Its damage, like the inner ear\'s, is a sensorineural loss: the Weber test is heard on the other side, and the Rinne stays positive.' },
+    ],
+    motion: { key: 'body:auditorypath:tests', loop: true, phases: [] },
+  },
+  {
+    // a lumbar puncture and what the fluid shows (bodymotion/csf.ts, lumbar), asked on its phases
+    key: 'lumbarpuncture', label: 'Lumbar puncture: where, and reading the CSF', view: [1, 0.15, -0.35],
+    scene: ['Vertebra T12', 'Vertebra L1', 'Vertebra L2', 'Vertebra L3', 'Vertebra L4', 'Vertebra L5', 'Intervertebral disc L3-L4', 'Intervertebral disc L4-L5', 'Cauda equina', 'Central canal', 'Anterior horn of spinal cord', 'Posterior horn of spinal cord'],
+    items: [
+      { label: 'Cauda equina', refs: ['Cauda equina'], fact: 'Roots floating in the fluid below the end of the cord: the needle between L3 and L4 pushes them aside instead of piercing the cord.' },
+      { label: 'Spinal cord', refs: ['Anterior horn of spinal cord', 'Posterior horn of spinal cord', 'Central canal'], fact: 'Ends at about the level of L1–L2 in adults, which is why the needle goes in lower down.', inside: true },
+      { label: 'Fourth lumbar vertebra (L4)', refs: ['Vertebra L4'], fact: 'Its spinous process lies on the line between the iliac crests: the landmark for the level of the needle, which goes in just above or just below it.' },
+      { label: 'Intervertebral disc L3–L4', refs: ['Intervertebral disc L3-L4'], fact: 'Lies in front of the canal at the usual level of the tap: the needle passes between the spinous processes behind it and stops in the fluid well short of it.', inside: true },
+    ],
+    motion: { key: 'body:lumbar:tap', loop: true, phases: [] },
+  },
+  {
+    // sleep stages and the EEG (bodymotion/sleep.ts, state stages), asked on its phases
+    key: 'sleep', label: 'Sleep: stages, EEG waves and REM', view: [1, 0.25, 0.45],
+    scene: ['Thalamus', 'Hypothalamus', 'Pineal gland', 'Brainstem.g', 'Optic chiasm', 'Eyeball.g'],
+    items: [
+      { label: 'Thalamus', refs: ['Thalamus'], fact: 'Its reticular nucleus, in a loop with the cortex, makes the 10–15 Hz bursts (sleep spindles) of stage N2.', inside: true },
+      { label: 'Pons', refs: ['Pons'], fact: 'Its dorsal part drives REM sleep and the slack muscles of REM, inhibiting the cord\'s motor neurons through the medulla.' },
+      { label: 'Pineal gland', refs: ['Pineal gland'], fact: 'Makes melatonin in the dark, driven by the master clock that sits above the optic chiasm.', inside: true },
+      { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'Holds the master clock, the suprachiasmatic nucleus, set each day by light from the retina: it times sleep and waking.' },
+      { label: 'Eyes', refs: ['Eyeball.g'], fact: 'Dart under the closed lids in the stage whose EEG looks most like waking, while the rest of the body\'s muscles are slack.' },
+    ],
+    motion: { key: 'body:sleep:stages', loop: true, phases: [] },
+  },
+  {
+    // the diffuse neurotransmitter systems (bodymotion/modulators.ts), asked on its phases
+    key: 'neurotransmitters', label: 'Neurotransmitter systems: dopamine, serotonin, noradrenaline, ACh', view: [0.85, 0.3, 0.6],
+    scene: ['Brainstem.g', 'Thalamus', 'Hypothalamus', 'Hypophysis.g', 'Caudate nucleus', 'Putamen', 'Globus pallidus', 'Septal nuclei', 'Hippocampus', 'Superior frontal gyrus'],
+    items: [
+      { label: 'Putamen', refs: ['Putamen'], fact: 'Main target of the nigrostriatal dopamine pathway: when the substantia nigra\'s neurons die, the motor deficits of Parkinson disease follow.' },
+      { label: 'Caudate nucleus', refs: ['Caudate nucleus'], fact: 'Part of the striatum; where its head meets the putamen lies the nucleus accumbens, the target of mesolimbic dopamine (reward, addiction).' },
+      { label: 'Prefrontal cortex', refs: ['Superior frontal gyrus'], fact: 'Reached by mesocortical dopamine from the ventral tegmental area; too little of it goes with the negative symptoms and poor working memory of schizophrenia.' },
+      { label: 'Pons', refs: ['Pons'], fact: 'Holds the locus coeruleus, the source of the brain\'s noradrenaline: arousal, wakefulness and attention.' },
+      { label: 'Septal nuclei', refs: ['Septal nuclei'], fact: 'The medial septum here sends acetylcholine to the hippocampus; with the nucleus basalis (to the cortex) it is the basal forebrain cholinergic system that wastes in Alzheimer disease.', inside: true },
+      { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'Its tuberoinfundibular dopamine, carried to the pituitary, holds prolactin down: so drugs that block D2 receptors raise prolactin.' },
+    ],
+    motion: { key: 'body:modulators:systems', loop: true, phases: [] },
   },
   {
     key: 'endocrine', label: 'Endocrine glands', view: FRONT, ghost: ['integumentary'],
