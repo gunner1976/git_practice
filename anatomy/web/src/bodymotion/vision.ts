@@ -48,6 +48,11 @@ const P100_MS = 100;
 /** The pathway facts (OpenStax Anatomy and Physiology 2e, 14.2 Central Processing, CC BY-NC-SA 4.0, cited for facts only: "the axons projecting from the medial side of the retina decussate at the optic chiasm ... the left field of view of each eye is processed on the right side of the brain"; https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing); the light reflex: optic nerve to the pretectal nucleus, to "the Edinger–Westphal nuclei in the oculomotor complex in both sides of the midbrain", oculomotor nerve, ciliary ganglion, acetylcholine onto the circular fibres; "Shining light in one eye will elicit constriction of both pupils" (OpenStax A&P 2e, 16.3 The Cranial Nerve Exam; https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam). The near reflex: convergence, contraction of the ciliary muscle and pupillary constriction, efferent limb the Edinger–Westphal nucleus and the oculomotor nerve (Motlagh and Geetha, Physiology, Accommodation, StatPearls 2022, abstract, read through Europe PMC; https://www.ncbi.nlm.nih.gov/books/NBK542189/). The narrowing of the pupil at near is driven by convergence more than by accommodation (Feil, Moser and Abegg 2017, Graefes Arch Clin Exp Ophthalmol 255:2247, abstract; https://doi.org/10.1007/s00417-017-3770-2) */
 const SOURCES = 'OpenStax A&P 2e 14.2 and 16.3; Motlagh and Geetha (StatPearls); Feil et al. 2017';
 
+/** Dark adaptation (Kalloniatis and Luu, Light and Dark Adaptation, Webvision, University of Utah, opened; https://webvision.med.utah.edu/book/part-viii-psychophysics-of-vision/light-and-dark-adaptation/). measured: "After 5 to 8 minutes, a second mechanism of vision comes into play" (the rod–cone break; 7 min is used, inside that range); "The curve asymptotes to a minimum (absolute threshold) at about 10 -5 cd/m 2 after about forty minutes in the dark"; the cones mediate vision "above a certain luminance level (about 0.03 cd/m2)". The curve is shown over 45 minutes */
+const DARK_BREAK_MIN = 7, DARK_FULL_MIN = 40, DARK_TOTAL_MIN = 45;
+/** The threshold curve's shape: its start and the cones' plateau in log units above the final threshold, the time constants of the cone and rod branches (minutes), how long it plays on screen (seconds), and the quiet share at the end of the loop. Drawn: shaped to the measured times, not fitted to data */
+const DARK_START_DRAWN = 4, DARK_CONE_PLATEAU_DRAWN = 2.6, DARK_CONE_TAU_DRAWN = 1.5, DARK_ROD_TAU_DRAWN = 8.5, DARK_SHOWN_DRAWN = 36, DARK_REST_DRAWN = 0.1;
+
 // ---------------------------------------------------------------- drawn choices
 /** How much the pupil narrows at the near point, as a share of its diameter as scanned. Drawn: the near response narrows it (Feil 2017) by an amount not taken from a source */
 const PUPIL_NEAR_SHARE_DRAWN = 0.8;
@@ -484,6 +489,48 @@ function buildEye(ctx: BodyCtx): BodyState[] | null {
         { at: tAt(3), name: 'Bipolar and ganglion cells', text: 'Less glutamate changes the bipolar cells (ON cells depolarise, OFF cells hyperpolarise); they pass the signal to the ganglion cells, the first cells in the chain to fire action potentials. At the fovea each midget ganglion cell is fed by a single cone (and each cone drives one ON and one OFF ganglion cell); in the periphery many rods converge on one.', deeper: 'µ:retinacells' },
         { at: tAt(4), name: 'Across the retina to the optic disc', text: 'The ganglion cell axons run over the inner surface of the retina to the optic disc. There are no photoreceptors on the disc: it is the blind spot.' },
         { at: tAt(5), name: 'Out along the optic nerve', text: `About a million axons leave as the optic nerve (II), on their way to the chiasm, the lateral geniculate body and the visual cortex, which they reach about ${P100_MS} ms after the flash.` },
+      ],
+      tracks,
+    } });
+  }
+
+  // ---------------------------------------------------------------- 03b dark adaptation: cones, then rods
+  {
+    const MIN = DARK_TOTAL_MIN, tOf = (min: number) => (min / MIN) * (1 - DARK_REST_DRAWN);
+    /** the two branches of the threshold over the minutes in the dark (log units above the final, rod-adapted threshold): a drawn shape, timed by the measured break and the measured end */
+    const cone = (m: number) => DARK_CONE_PLATEAU_DRAWN + (DARK_START_DRAWN - DARK_CONE_PLATEAU_DRAWN) * Math.exp(-m / DARK_CONE_TAU_DRAWN);
+    const rodA = cone(DARK_BREAK_MIN) * Math.exp(DARK_BREAK_MIN / DARK_ROD_TAU_DRAWN), rod = (m: number) => Math.min(DARK_START_DRAWN + 0.4, rodA * Math.exp(-m / DARK_ROD_TAU_DRAWN));
+    const minAt = (t: number) => Math.min(MIN, (t / (1 - DARK_REST_DRAWN)) * MIN);
+    const rodsLead = (t: number) => smooth((minAt(t) - DARK_BREAK_MIN + 1) / 3);
+    const box: [Vec3, Vec3] = cylBox(E, -0.021, E.corneaU + 0.003, 0.013);
+    const from: Vec3 = add(mul(E.e1, E.side === 'r' ? -1 : 1), [0, 0.2, -0.25]);
+    const tracks: Track[] = [
+      { kind: 'trace', title: 'Dark adaptation: the faintest light seen', x: { label: 'Time in the dark', unit: 'min', min: 0, max: MIN }, y: { label: 'log threshold above the final (shape drawn)', unit: 'log', min: 0, max: DARK_START_DRAWN + 0.5 },
+        series: [{ name: 'Cones', color: '#f2c94c', values: sample((t) => cone(minAt(t)), N) }, { name: 'Rods', color: '#6fa8ff', values: sample((t) => rod(minAt(t)), N) }],
+        times: [{ x: DARK_BREAK_MIN, label: 'rod–cone break' }, { x: DARK_FULL_MIN, label: '40 min' }], drawn: true, height: 120 },
+      // the macula (cones) lit while the cones set the threshold, the rest of the retina (rods) once they take over
+      { kind: 'deform', part: 'Macula lutea@r', mode: 'colour', origin: fovea, colors: sample((t) => 0, N).map((_, k) => { const t = k / (N - 1), a = t > 1 - DARK_REST_DRAWN ? 0 : 0.85 * (1 - rodsLead(t)) * smooth(t / 0.02); return [0.95, 0.8, 0.3, a] as Rgba; }), glow: 0.6 } as DeformTrack,
+      { kind: 'deform', part: 'Retina@r', mode: 'colour', origin: fovea, colors: sample((t) => 0, N).map((_, k) => { const t = k / (N - 1), a = t > 1 - DARK_REST_DRAWN ? 0 : 0.75 * rodsLead(t) * (0.4 + 0.6 * minAt(t) / MIN); return [0.35, 0.55, 1, a] as Rgba; }), glow: 0.5 } as DeformTrack,
+      ...[...TEAR, 'Vitreous body@r'].map((part): KeysTrack => ({ kind: 'keys', part, keys: [{ at: 0, show: false }] })),
+      ...sclera.map((part): KeysTrack => ({ kind: 'keys', part, within: [[E.c[0] + Math.min(0, (E.side === 'r' ? -1 : 1) * 0.03), E.c[1] - 0.03, E.c[2] - 0.04], [E.c[0] + Math.max(0, (E.side === 'r' ? -1 : 1) * 0.03), E.c[1] + 0.03, E.c[2] + 0.02]], keys: [{ at: 0, show: false }] })),
+      { kind: 'readout', items: [
+        { label: 'Minutes in the dark', unit: 'min', values: sample((t) => minAt(t), N), digits: 0 },
+        { label: 'Rod–cone break', unit: 'min', text: '5–8' }, { label: 'Fully dark-adapted', unit: 'min', text: 'about 40' },
+        { label: 'Absolute threshold', unit: 'cd/m²', text: 'about 10⁻⁵' }, { label: 'Cones work above', unit: 'cd/m²', text: 'about 0.03' },
+        { label: 'Rhodopsin peak', unit: 'nm', text: '498' }, { label: 'Red–green deficiency', unit: '', text: '1 in 12 men, 1 in 200 women' },
+      ], note: 'Times and levels: Kalloniatis and Luu, Light and Dark Adaptation (Webvision, opened): the break after 5 to 8 minutes, the curve reaching its floor, about 10⁻⁵ cd/m², after about forty minutes; cones mediate vision above about 0.03 cd/m². The curve\'s shape and its height in log units are drawn. Colour vision deficiency: MedlinePlus Genetics (opened), among people of Northern European ancestry. Rhodopsin: OpenStax A&P 2e, 14.1.' },
+    ];
+    states.push({ key: 'darkadapt', name: 'Dark adaptation: cones, then rods', motion: {
+      kind: 'schematic', seconds: MIN * 60 / (1 - DARK_REST_DRAWN), shown: DARK_SHOWN_DRAWN / (1 - DARK_REST_DRAWN), loop: true, span: 'From bright light into the dark, about forty minutes',
+      scale: `About ${MIN} minutes in the dark shown in ${DARK_SHOWN_DRAWN} s (about ${Math.round((MIN * 60) / DARK_SHOWN_DRAWN)} times faster than life).`,
+      note: 'Schematic: the threshold curve is drawn in the measured shape and to the measured times (Webvision), its height in log units drawn. The macula is lit yellow while the cones set the threshold and the rest of the retina blue once the rods take over: a picture of which cells see, not a measurement. The cutaway is the retina state\'s (the lateral half of the coats and the vitreous body taken away). The pupil\'s widening in the dark is the "Dark" state.',
+      phases: [
+        { at: 0, name: 'Out of bright light: the pigments are bleached', text: 'Bright light has bleached much of the photopigment: in rhodopsin, light turned 11-cis-retinal into all-trans-retinal, which leaves the opsin. In the dark the pigment must be rebuilt, the all-trans-retinal carried to the pigment epithelium, turned back into 11-cis and returned. Until then the eye is insensitive: step from sunlight into a cinema and you see almost nothing.', frame: box, from },
+        { at: tOf(0.6), name: 'Cones recover first', text: 'The cones regain their sensitivity quickly: the faintest light that can be seen falls steeply for a few minutes, then levels off. The cones alone cannot do better: in the dark they are far less sensitive than rods (bleaching half the cone pigment raises the cone threshold by about 1.5 log units, half the rhodopsin raises the rod threshold by about 10).' },
+        { at: tOf(DARK_BREAK_MIN), name: 'The rod–cone break', text: 'After 5 to 8 minutes the slowly recovering rods become more sensitive than the cones, and the curve drops again: the rod–cone break. From here the dimmest lights are seen by rods, which have one pigment and so give no colour: a dim coloured spot looks grey. The fovea has no rods, so a dim star is seen better a little off-centre.' },
+        { at: tOf(20), name: 'Rods keep gaining sensitivity', text: 'The rod threshold keeps falling as rhodopsin regenerates; the time course of dark adaptation and of rhodopsin regeneration are the same. Vitamin A (retinol) is the source of retinal: lacking it, rhodopsin cannot be rebuilt and night blindness follows.' },
+        { at: tOf(DARK_FULL_MIN - 2), name: 'Fully dark-adapted, about 40 minutes', text: 'After about forty minutes the curve reaches its floor, an absolute threshold near 10⁻⁵ cd/m², vastly more sensitive than at the start. This is scotopic (rod) vision; above about 0.03 cd/m² the cones take over (photopic), with a mesopic range between where both work.' },
+        { at: tOf(MIN) + 0.01, name: 'Colour needs cones: colour blindness', text: 'Colour comes from comparing three cones: S (short, blue; opsin gene OPN1SW), M (middle, green; OPN1MW) and L (long, red; OPN1LW), peaking near 420, 534 and 564 nm. OPN1LW and OPN1MW lie on the X chromosome, so red–green colour deficiency is X-linked recessive: about 1 in 12 men and 1 in 200 women of Northern European ancestry. A man needs one altered X; a woman, two. Blue–yellow deficiency (OPN1SW) is rarer.' },
       ],
       tracks,
     } });

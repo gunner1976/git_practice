@@ -18,6 +18,8 @@ const C = {
   BASKET: 10,
   /** how many times too thick the fibres are drawn */
   FIBRE_DRAWN: 3,
+  /** Golgi cell: its cell body, and how many granule cells there are to each Golgi cell in humans. measured: "an irregular soma (10–30 μm major diameter ...)", basal dendrites in the granular layer, "two or three apical dendrites" into the molecular layer, and "one Golgi cell to every several hundred or thousand granule cells (~6000 in cats ...; ~1200 in humans ...)" (D'Angelo et al. 2013, Front Neural Circuits 7:93, "The cerebellar Golgi cell and spatiotemporal organization of granular layer activity", opened at Europe PMC; https://europepmc.org/article/PMC/PMC3656346). Drawn: 20 µm, three cells */
+  GOLGI: 20, GRANULE_PER_GOLGI: 1200,
 };
 
 function cerebellum() {
@@ -41,6 +43,19 @@ function cerebellum() {
   for (let k = 0; k < 9; k++) { const c = V(-W + 50 + k * 90 + rand() * 20, k % 3 === 0 ? 45 + rand() * 30 : 120 + rand() * 190, -D + 30 + rand() * (2 * D - 60)); baskAt.push(c); bask.push(blob(C.BASKET / 2, C.BASKET / 2, C.BASKET / 2, c.x, c.y, c.z, 8)); for (let j = 0; j < 4; j++) bask.push(stick(c, c.clone().add(V((rand() - 0.5) * 90, (rand() - 0.5) * 50, (rand() - 0.5) * 20)), 0.3 * f, 3)); }
   const b0 = baskAt[0], pc = cells.reduce((a, b) => (Math.abs(b.x - b0.x) < Math.abs(a.x - b0.x) ? b : a));
   bask.push(tube([b0, V((b0.x + pc.x) / 2, b0.y - 10, (b0.z + pc.z) / 2), V(pc.x + 20, 40, pc.z)], 0.4 * f, 4, 4), new THREE.TorusGeometry(C.PURKINJE[0] / 2 + 2, 0.45 * f, 4, 16).rotateX(Math.PI / 2).translate(pc.x, 22, pc.z), new THREE.TorusGeometry(C.PURKINJE[0] / 2 + 1, 0.45 * f, 4, 16).rotateX(Math.PI / 2).translate(pc.x, 36, pc.z));
+  // Golgi cells: in the granular layer just under the Purkinje cells; basal dendrites among the granule cells (mossy fibre input), two or three apical
+  // dendrites up into the molecular layer (parallel fibre input), and an axon that branches widely in the granular layer onto the granule cells' dendrites
+  const golgi: THREE.BufferGeometry[] = [], golgiAt: THREE.Vector3[] = [];
+  for (const [x, z] of [[-180, -40], [40, 30], [230, 60]] as [number, number][]) {
+    const c = V(x, yG * 0.22 - rand() * 30, z); golgiAt.push(c);
+    golgi.push(blob(C.GOLGI / 2, C.GOLGI / 2 * 0.8, C.GOLGI / 2, c.x, c.y, c.z, 10));
+    for (const a of [-0.35, 0.1, 0.45]) golgi.push(tube([c, V(c.x + Math.sin(a) * 40, 60, c.z + 4), V(c.x + Math.sin(a) * 90, 150 + rand() * 120, c.z + 6)], 0.5 * f, 4, 4));   // apical dendrites
+    for (let j = 0; j < 3; j++) golgi.push(stick(c, c.clone().add(V((rand() - 0.5) * 70, -20 - rand() * 50, (rand() - 0.5) * 30)), 0.5 * f, 3));   // basal dendrites
+    const ax = c.clone().add(V(0, -30, 0)); golgi.push(stick(c, ax, 0.3 * f, 3));
+    for (let j = 0; j < 7; j++) golgi.push(stick(ax, ax.clone().add(V((rand() - 0.5) * 220, (rand() - 0.5) * 120, (rand() - 0.5) * 80)), 0.22 * f, 3));   // the axon's plexus among the granule cells
+  }
+  // the deep cerebellar nuclei: a marker below the white matter where the Purkinje axons run on to it (not to scale: the nuclei lie deep in the white matter, far from this patch)
+  const nucY = yG - WM - 60, nuclei = merge([blob(170, 26, 60, 0, nucY, 0, 18), ...cells.map((c) => tube([V(c.x + 4, yG - WM, c.z), V(c.x * 0.6, nucY + 40, c.z * 0.6), V(c.x * 0.25, nucY + 10, c.z * 0.3)], 0.6 * f, 5, 4))]);
   const white = box(-W, yG - WM, -D, W, yG - WM + 8, D), pia = box(-W, yTop, -D, W, yTop + 8, D);
 
   const mid = (yTop + yG - WM) / 2, lift = 1.2, fin = (gm: THREE.BufferGeometry) => gm.translate(0, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3, dz = 0) => new THREE.Vector3(v.x * U, (v.y - mid) * U + lift, (v.z + dz) * U);
@@ -66,7 +81,13 @@ function cerebellum() {
       description: 'Most of the input to the cerebellum: from the spinal cord (where the limbs are), the vestibular system (balance) and, by way of the pons, the cerebral cortex (the movement intended). They end in swellings among the granule cells. The cerebellum compares what was intended with what is happening and smooths the difference: damage to it gives clumsy, overshooting movement (ataxia) on the same side of the body as the damage, not paralysis.' },
     { id: 'micro-cb-basket', name: 'Basket and stellate cells', kind: `${um(C.BASKET)} · interneurons`, cls: 'organ', color: [0.65, 0.35, 0.65], geometry: fin(merge(bask)), label: at(baskAt[4], C.BASKET / 2),
       clue: 'Small inhibitory cells of the top layer. One kind wraps the body of a large cell in a cage of endings.',
-      description: 'Inhibitory interneurons (GABA) of the molecular layer, excited by the parallel fibres. A basket cell wraps the body of a Purkinje cell in a basket of endings; stellate cells end on its dendrites. They narrow the patch of Purkinje cells that a beam of parallel fibres excites.' },
+      description: 'Inhibitory interneurons (GABA) of the molecular layer, excited by the parallel fibres (the granular layer\'s own inhibitory cells are the Golgi cells). A basket cell wraps the body of a Purkinje cell in a basket of endings; stellate cells end on its dendrites. They narrow the patch of Purkinje cells that a beam of parallel fibres excites.' },
+    { id: 'micro-cb-golgi', name: 'Golgi cells', kind: `body ${um(C.GOLGI)} (10–30 µm) · inhibitory interneurons`, cls: 'organ', color: [0.3, 0.7, 0.45], geometry: fin(merge(golgi)), label: at(golgiAt[1], C.GOLGI / 2),
+      clue: 'Inhibitory interneurons of the deep layer, excited by the incoming fibres and by the axons of the tiny cells they then hold back: a brake on the input layer itself.',
+      description: `Large inhibitory interneurons (GABA, some also glycine) of the granular layer, about one to every ${C.GRANULE_PER_GOLGI.toLocaleString('en')} granule cells in humans. Their basal dendrites in the granular layer are excited by mossy fibres, their two or three apical dendrites in the molecular layer by parallel fibres; their widely branching axon inhibits the granule cells' dendrites in the glomeruli (the knots where mossy fibres end). So they inhibit the granule cells both ahead of the input (feedforward) and after it (feedback), keeping the granule layer's activity brief and sparse. Drawn: three cells, their branches ${f} times too thick.` },
+    { id: 'micro-cb-nuclei', name: 'Deep cerebellar nuclei (marker)', kind: 'not to scale · far deeper in the white matter', cls: 'organ', color: [0.55, 0.5, 0.6], geometry: fin(nuclei), label: at(V(120, nucY, 60)),
+      clue: 'The only way out of the cerebellum: grey masses deep in its white matter, held back by the large cells of the cortex and driven by the incoming fibres.',
+      description: 'All output of the cerebellum leaves from the deep nuclei, so a lesion of them is like losing the whole cerebellum. From medial to lateral: fastigial (from the vermis; to the vestibular nuclei and the reticular formation), interposed (emboliform and globose; from the intermediate zone; to the opposite red nucleus) and dentate, the largest (from the lateral hemisphere; to the opposite red nucleus and the ventrolateral thalamus, and so to the motor cortex). The Purkinje axons inhibit them (GABA); the mossy and climbing fibres excite them on the way in (Neuroscience Online, UTHealth Houston, Section 3 ch. 5, opened). A marker only: the real nuclei lie deep in the white matter, far from any one patch of cortex, and are drawn here just below it with the Purkinje axons bent towards them.' },
     { id: 'micro-cb-edge', name: 'Pia mater and white matter', kind: 'top and bottom of the cortex', cls: 'organ', color: [0.4, 0.36, 0.38], geometry: fin(merge([pia, white])), label: at(V(-250, yTop + 8, D)),
       description: 'Above, the pia mater on the surface of the folium; below, the white matter, by which every fibre enters and leaves. Between them, three layers: molecular (fibres and dendrites, few cells), the single row of Purkinje cells, and granular.' },
   ];
@@ -74,6 +95,7 @@ function cerebellum() {
     `Scale: ${Math.round(U * 1e6)} times life size in every direction, except the thickness of the fibres. The molecular layer is ${C.MOLECULAR} µm, the granular layer ${C.GRANULAR} µm.`,
     `Not to scale: axons and dendrites are drawn ${f} times too thick. The granule cells are thinned out about twenty times, and each Purkinje cell's fan has in life many more branches, studded with spines.`,
     'The cerebellum coordinates movement, balance and posture and learns motor skills; it does not start movements.',
+    `The deep cerebellar nuclei are a marker, not to scale: they lie deep in the white matter, far below this patch. The Golgi cells are drawn three, with a body of ${C.GOLGI} µm (measured 10 to 30 µm).`,
     'A real one: the Purkinje cells here are drawn. The traced shape of a real human Purkinje cell, with all 925 of its branch points, is in the scene "Real neurons: five traced cells".',
   ];
   return { parts, facts };
@@ -106,11 +128,11 @@ function circuit(): Motion {
       { at: 0, name: 'Mossy fibres bring the input', look: ['Mossy fibres', 'Granule cells'],
         text: 'Most of what the cerebellum is told arrives by mossy fibres: copies of the motor commands from the cortex (by way of the pons), and reports of position and balance from the spinal cord and the inner ear. They end in the granular layer and excite the granule cells.' },
       { at: 0.16, name: 'Granule cells relay it upward', look: ['Granule cells', 'Parallel fibres'],
-        text: 'Granule cells are the most numerous neurons in the brain. Each sends its axon up into the molecular layer, where it splits like a T into a parallel fibre running along the folium.' },
+        text: 'Granule cells are the most numerous neurons in the brain. Each sends its axon up into the molecular layer, where it splits like a T into a parallel fibre running along the folium. Golgi cells, excited by the same mossy fibres and then by the parallel fibres, inhibit the granule cells in turn (blue), keeping the volley brief.' },
       { at: 0.3, name: 'Parallel fibres excite the Purkinje cells', look: ['Parallel fibres', 'Purkinje cells'],
         text: 'Each parallel fibre passes through the flat fans of many Purkinje cells, at right angles to them, and makes a weak excitatory synapse on each. A Purkinje cell adds up a vast number of such inputs and answers with ordinary action potentials, called simple spikes.' },
       { at: 0.46, name: 'Purkinje cells inhibit', look: ['Purkinje cells', 'Axons of the Purkinje cells'],
-        text: 'The axon of the Purkinje cell is the only way out of the cerebellar cortex, and it is inhibitory (GABA). It ends on the deep cerebellar nuclei, which carry the cerebellum\'s output onward. The cortex works by sculpting, braking those nuclei more or less.' },
+        text: 'The axon of the Purkinje cell is the only way out of the cerebellar cortex, and it is inhibitory (GABA). It ends on the deep cerebellar nuclei (marked below, not to scale), which carry the cerebellum\'s output onward: the dentate to the thalamus and so the motor cortex, the interposed to the red nucleus, the fastigial to the vestibular nuclei and the reticular formation. The cortex works by sculpting, braking those nuclei more or less.' },
       { at: 0.6, name: 'Interneurons sharpen the picture', look: ['Basket and stellate cells', 'Purkinje cells'],
         text: 'Basket and stellate cells are excited by the same parallel fibres and inhibit the Purkinje cells to either side, so that a narrow strip of them stands out.' },
       { at: 0.72, name: 'The climbing fibre: an error signal', look: ['Climbing fibre', 'Purkinje cells'],
@@ -125,6 +147,8 @@ function circuit(): Motion {
       { kind: 'flow', name: 'Impulse in the Purkinje axons, inhibitory (a marker)', paths: out, count: 16, radius: 5, colors: [stop], emit: [0.46, 0.6], life: 0.1, brightness: 1.5 },
       lit('Axons of the Purkinje cells', stop, 0.44, 0.48, 0.62, 0.7, 0.9, 0.8),
       lit('Basket and stellate cells', stop, 0.56, 0.62, 0.7, 0.76, 0.8, 0.6),
+      lit('Golgi cells', stop, 0.2, 0.25, 0.32, 0.4, 0.8, 0.6),
+      lit('Deep cerebellar nuclei (marker)', stop, 0.5, 0.56, 0.66, 0.74, 0.6, 0.4),
       { kind: 'flow', name: 'Impulse in the climbing fibre (a marker)', paths: [climb], count: 4, radius: 5, colors: [go], emit: [0.73, 0.75], life: 0.1, brightness: 1.6 },
       lit('Climbing fibre', go, 0.7, 0.74, 0.86, 0.92, 0.9, 0.8),
       { kind: 'keys', part: 'Purkinje cells', within: [[-262, -8, -47], [118, C.MOLECULAR + 2, -13]], glow: 1, keys: [{ at: 0.8, color: [1, 0.95, 0.6], tint: 0 }, { at: 0.84, color: [1, 0.95, 0.6], tint: 1 }, { at: 0.9, color: [1, 0.95, 0.6], tint: 1 }, { at: 0.97, color: [1, 0.95, 0.6], tint: 0 }] },
@@ -134,7 +158,7 @@ function circuit(): Motion {
 
 export const scene: MicroScene = {
   key: 'cerebellum', title: 'Cerebellar cortex', view: [0.2, 0.2, 1], study: ['nervous'], organ: ['Brain'], build: cerebellum, motion: circuit(),
-  names: ["Purkinje cells", "Axons of the Purkinje cells", "Granule cells", "Parallel fibres", "Climbing fibre", "Mossy fibres", "Basket and stellate cells", "Pia mater and white matter"],
+  names: ["Purkinje cells", "Axons of the Purkinje cells", "Granule cells", "Parallel fibres", "Climbing fibre", "Mossy fibres", "Basket and stellate cells", "Golgi cells", "Deep cerebellar nuclei (marker)", "Pia mater and white matter"],
   of: (o) => /cerebell/i.test(o.name),
   blurb: 'The three layers of the cerebellar cortex: Purkinje cells with their flat fans of dendrites, the granule cells and their parallel fibres, and the fibres that climb in from the brainstem.',
 };

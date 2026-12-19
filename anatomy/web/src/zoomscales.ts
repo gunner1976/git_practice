@@ -8,6 +8,7 @@ export const SCENE_SCALE: Record<string, { u: number; unit: number; says: string
   aminoacids: { u: 0.065, unit: 1e-9, says: "65 million times life size" },
   atp: { u: 0.006, unit: 1e-9, says: "6 million times life size" },
   axoneme: { u: 0.003, unit: 1e-9, says: "3 million times life size" },
+  bbb: { u: 8e-3, unit: 0.000001, says: "8,000 times life size" },
   bladder: { u: 9e-4, unit: 0.000001, says: "900 times life size" },
   blood: { u: 5e-3, unit: 0.000001, says: "5000 times life size" },
   bone: { u: 3e-4, unit: 0.000001, says: "300 times life size" },

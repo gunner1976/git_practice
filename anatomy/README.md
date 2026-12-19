@@ -1022,10 +1022,24 @@ latencies. The knee jerk also sends the spindle's report up the posterior spinoc
 ending in its anterior lobe (the anterior quadrangular lobule; the paramedian, biventral lobule is lit too), not the tonsil,
 and the biceps' motor neurons sit at C5–C6. The knee jerk's synapse is now drawn at L4 (as the cord and spindle scenes
 draw it; the reflex is L2–L4, chiefly L3–L4). A sixth state, **06 Upper against lower motor neuron lesions**, sends the same
-command and the same tap three times: normal; with a lesion in the internal capsule (the command stops, the reflex is
-released and repeats: hyperreflexia and a drawn clonus, with spasticity and the Babinski sign in the text); and with a
-lesion of the anterior horn at L4 (nothing leaves: flaccid, areflexic, wasting, fasciculation). Its quiz is "Upper and
-lower motor neuron lesions". Where one part is lit more than once in a state, its colours are now merged into one track
+command, tap and stroke of the sole four times: normal (one knee jerk; the big toe flexes, down-going); an upper motor
+neuron lesion in the internal capsule in its first hours to days (shock: the command stops, the Ia volley arrives and no
+motor neuron answers, the limb flaccid, the toe still); the same lesion days to months later (the reflex released and
+repeating: hyperreflexia and a drawn clonus; the big toe goes up, the Babinski sign); and a lower motor neuron lesion, the
+femoral nerve cut in the thigh (command and Ia volley both stop at the cut: no knee jerk; the plantar response stays
+flexor). The big toe is turned at its metatarsophalangeal joint by a `part` limb whose region is the toe alone (its angle,
+40° up or 10° down, and its timing are drawn); the readout shows its angle. Text: an anterior horn or root lesion at one
+segment only weakens the knee jerk, since the quadriceps pool spans L2–L4. Sources opened: Gong et al. 2025 (spinal
+shock resolving over days to months), Qu et al. 2020 (the Babinski sign in 33% of 351 people in the first week after
+stroke, not always present in the first hours). Its quiz is "Upper and lower motor neuron lesions". A seventh state,
+**07 Cord hemisection (Brown-Séquard)**, cuts the right half of the cord at a drawn height (about T10): a tuning fork on
+both soles (the right leg's signal stops in the right gracile fasciculus, the left one's reaches the right cortex), a
+pinprick on both soles (the right foot's crosses below the cut and is felt; the left foot's crosses into the right
+spinothalamic tract and stops) and a command to each leg (the right one stops in the right lateral corticospinal tract),
+then the legs' skin is coloured for what is lost (purple: vibration and position, right; red: pain and temperature,
+left). Sources opened: Moskowitz and Schroeppel 2018, patient.info. Its quiz is "Cord hemisection (Brown-Séquard) and
+the long tracts". The afferent fibre speeds now come from one shared table, `bodymotion/fibres.ts` (Henley Table 21.1:
+group I 80–120 m/s, group II 35–75 m/s), used by this motion and the muscle spindle scene alike. Where one part is lit more than once in a state, its colours are now merged into one track
 (one shader slot a part).
 
 Open **Nervous system** (`#nervous`) and press play: signals travel as pulses along the atlas's own nerves and spinal
@@ -1407,7 +1421,15 @@ dilator; the older atlas has only a labelled point for it), the drawn long cilia
 and the pupil widens from 4.38 mm (Rattan 2024) to 5.63 mm, the dark-adapted mean at 19–40 years (Biçer et al. 2022,
 PMC9789821), at the measured 1.13 mm/s; then the light returns. Its text covers Horner syndrome and the drugs of the pupil.
 The three-neuron pathway itself is in the organ **Autonomic nervous system** (below). The H test is asked in the quiz
-"Eye movements: muscles and nerves", and the twelve cranial nerves (function, foramen, lesion) in "Cranial nerves".
+"Eye movements: muscles and nerves", and the twelve cranial nerves (function, foramen, lesion) in "Cranial nerves". The Eye
+also has a state **Dark adaptation: cones, then rods**: about 45 minutes in the dark in 36 s, a trace of the threshold
+with a cone branch and a rod branch (the rod–cone break at 7 min, inside the measured 5–8, and the floor, about
+10⁻⁵ cd/m², at about 40 min: Kalloniatis and Luu, Webvision, opened; the curve's height in log units is drawn), the
+macula lit yellow while cones set the threshold and the rest of the retina blue once rods take over, and a last phase on
+colour vision: three cone opsins, OPN1LW and OPN1MW on the X chromosome, red–green deficiency in about 1 in 12 men and 1
+in 200 women of Northern European ancestry (MedlinePlus Genetics, opened). Its quiz is "Vision: dark adaptation and
+colour blindness". The Nervous view also has a quiz without motion, "Hypothalamus: what it controls" (Neuroscience
+Online, UTHealth Houston, Section 4 ch. 1, opened).
 
 Open the organ **Eye** (Browse, or a double tap on an eye) and press play; or open **Visual pathway** for the two eyes
 with the stations of the brain they reach. Two motions, `vision` and `visualpath`, in `web/src/bodymotion/vision.ts`.
@@ -1467,7 +1489,20 @@ a crista ampullaris with its cupula, and a patch of utricular macula with its ot
 type I (calyx) and type II (bouton) hair cells and the vestibular nerve; its motion bends the cupula with a head turn and
 slides the membrane with a tilt (the bends drawn thousands of times larger than life). Sizes: the human utricular macula
 4.30 mm² (Tribukait and Rosenhall 2001), 40–70 stereocilia a bundle and otoconia 1–50 µm (vertebrates; Wikipedia,
-Otolith); the cell heights are drawn. The head-turn phase of the Ear offers the scene. The cochlea is still offered beside it.
+Otolith); the cell heights are drawn. The head-turn phase of the Ear offers the scene. The cochlea is still offered beside it. The
+crista is now drawn as the top of its saddle-shaped ridge across the ampulla: the hair cells stand square to an arched
+surface (crest 28 µm above the patch's edges, drawn), three type I cells at the crest and type II on the slopes, the
+connective tissue arched across and rising towards the ampulla's wall along its length, and the cupula's base follows the
+crest. Other new microscope content in the nervous system: the **cord** scene marks three long tracts on each side
+(gracile fasciculus, lateral corticospinal, lateral spinothalamic; outlines drawn after Neuroscience Online, UTHealth
+Houston, with a fact on hemisection); the **cerebellar cortex** has Golgi cells (soma 20 µm, measured 10–30; about one
+to 1,200 granule cells in humans: D'Angelo et al. 2013, opened) lit as inhibitors in its motion, and a marker, not to
+scale, for the deep cerebellar nuclei, which the Purkinje axons inhibit (fastigial, interposed, dentate: Neuroscience
+Online); and a new scene, **Blood–brain barrier** (micro/bbb.ts, schematic, no motion; from the cortex scene's
+capillaries): a brain capillary 5.0 µm across (the cortex scene's H01 median) with two endothelial cells sealed by tight
+junctions, the basement membrane, a pericyte, astrocyte end-feet over about 99% of the surface and an astrocyte; beside
+it the fenestrated capillary of a circumventricular organ (Kadry et al. 2020 for the endothelium, end-feet, the 400 Da
+rule and the potassium gradient; Neuroscience Online for the circumventricular organs; both opened).
 
 Open the organ **Ear** and press play; or **Auditory pathway** for both inner ears with the stations of the brainstem
 and cortex. Two motions, `hearing` and `auditorypath`, in `web/src/bodymotion/hearing.ts`, labelled **schematic**.

@@ -27,11 +27,12 @@ import type { Curve, DeformTrack, Limb, LimbsTrack, Motion, MotionPhase, Readout
 import { sample } from '../motionspec.ts';
 import { ANKLE_EASE_DRAWN, ARM_REACH, ELBOW_EASE_DRAWN, GROIN_DRAWN, HAND_BONES, KNEE_EASE_DRAWN, side as jointsOf, type Side as Joints } from './gait.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
+import { FIBRE } from './fibres.ts';
 import { dist, farthest, lengthOf, middle, nearest, pointsOf, resample, route, STEP_DRAWN, type Step } from './paths.ts';
 
 // ---------------------------------------------------------------- speeds and delays
-/** Conduction speed of primary afferent axons, m/s. measured: Group I / Aα "80-120 (Fastest)", Group II / Aβ "35-75", Group III / Aδ "5-30", Group IV / C "0.5-2 (Slowest)"; diameters 13-20, 6-12, 1-5 and 0.2-1.5 µm (Henley, Foundations of Neuroscience, Michigan State University Libraries, CC BY-NC-SA 4.0, 4.4 Somatosensory Systems, Table 21.1 "Diameter and conduction speed of primary afferent axons"; https://med.libretexts.org/Bookshelves/Neuroscience/Foundations_of_Neuroscience_(Henley)/04%3A_Sensory_Systems/4.04%3A_Somatosensory_Systems) */
-const RANGE = { Aa: [80, 120], Ab: [35, 75], Ad: [5, 30], C: [0.5, 2] } as const;
+/** Conduction speed of primary afferent axons, m/s: the shared table (./fibres.ts: Henley, Foundations of Neuroscience, Table 21.1), so that this motion and the muscle spindle scene show one range for each fibre */
+const RANGE = { Aa: FIBRE.Aa.v, Ab: FIBRE.Ab.v, Ad: FIBRE.Ad.v, C: FIBRE.C.v } as const;
 /** The speeds used for each kind of fibre, inside the cited ranges: Ia (muscle spindle) at the bottom of its range, Aβ (touch), Aδ (sharp pain) and C (dull pain) near the middle of theirs. Drawn: a choice inside each range */
 const V_IA_DRAWN = 80, V_AB_DRAWN = 55, V_AD_DRAWN = 15, V_C_DRAWN = 1;
 /** Motor conduction velocity of healthy adults, m/s. measured: median 57.8 ± 4.1, ulnar 60.6 ± 4.6, tibial 50.1 ± 5.7, fibular 49.5 ± 4.9 (Alanazy et al. 2020, Neurosciences (Riyadh) 25:25, "Electrodiagnostic reference data for motor nerve conduction studies in Saudi Arabia", Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC8015621/). The median value is used for the musculocutaneous nerve and the tibial for the femoral and sciatic nerves (stand-ins: those nerves were not measured there) */
@@ -76,8 +77,18 @@ const CLARKE_ABOVE_L4_DRAWN = 0.04;
 const CEREBELLUM_R = ['Anterior quadrangular lobule@r', 'Wing of central lobule@r', 'Biventral lobule@r'];
 /** How long a lit region of the brain stays lit after a signal arrives, ms of life. Drawn */
 const BRAIN_LIT_MS_DRAWN = 12;
-/** Upper against lower motor neuron lesions: each case (normal, upper, lower) is given this much life, ms; the command leaves the cortex at its start and the tendon is tapped this far into it; in clonus the reflex repeats at this interval, this many times. Drawn: a schematic comparison (clonus beats at a few a second; its rate is not taken from a source here) */
-const LESION_WINDOW_MS_DRAWN = 700, LESION_TAP_MS_DRAWN = 60, CLONUS_MS_DRAWN = 170, CLONUS_BEATS_DRAWN = 3, LESION_SHOWN_DRAWN = 13;
+/** Upper against lower motor neuron lesions: each of the four cases (normal; upper motor neuron lesion in shock; the same lesion later, spastic; lower motor neuron lesion) is given this much life, ms; the command leaves the cortex at its start and the tendon is tapped this far into it (plus 200 ms); in clonus the reflex repeats at this interval, this many times; each case is shown for this many seconds. Drawn: a schematic comparison (clonus beats at a few a second; its rate is not taken from a source here) */
+const LESION_WINDOW_MS_DRAWN = 1500, LESION_TAP_MS_DRAWN = 60, CLONUS_MS_DRAWN = 170, CLONUS_BEATS_DRAWN = 3, LESION_SHOWN_DRAWN = 12;
+/** The lower motor neuron lesion: the femoral nerve cut this share of the way along it from the inguinal ligament to the quadriceps. Drawn */
+const FEMORAL_CUT_DRAWN = 0.3;
+/** The plantar response: the lateral sole is stroked this far into each case, for this long, ms of life. Drawn */
+const PLANTAR_AT_DRAWN = 900, PLANTAR_STROKE_MS_DRAWN = 120;
+/** The big toe's answer at its metatarsophalangeal joint, degrees: extension (up-going, Babinski) and flexion (down-going, normal); the toe reaches it in this time, holds it this long, and returns in the same time, ms of life. Drawn: no source opened gives the angle or the time course */
+const TOE_EXTEND_DRAWN = 40, TOE_FLEX_DRAWN = 10, TOE_RISE_MS_DRAWN = 150, TOE_HOLD_MS_DRAWN = 120;
+/** What the big toe's hinge carries: from this far behind the head of the first metatarsal to this far in front of it (eased), along the foot, metres; within this half-width of the big toe's middle, eased over the band. Drawn (as gait.ts eases the toes) */
+const TOE_EASE_DRAWN: [number, number] = [-0.004, 0.01], TOE_HALF_DRAWN = 0.009, TOE_BAND_DRAWN = 0.004;
+/** The hemisection (Brown-Séquard): the cut this far above the lowest point of the cord's grey matter (the conus), metres, about the tenth thoracic segment; each test (vibration, pain, command) is given this much life and shown this long; the map of losses is held for this much life and shown this long. Drawn: the atlas does not mark the segments (from about T10 down, roughly two thoracic segments of about 2 cm, five lumbar and five sacral of 1 cm or less; not from a source opened here) */
+const HEMI_ABOVE_CONUS_DRAWN = 0.12, HEMI_STEP_MS_DRAWN = 260, HEMI_STEP_SHOWN_DRAWN = 9, HEMI_MAP_MS_DRAWN = 400, HEMI_MAP_SHOWN_DRAWN = 8;
 /** How much slower than life each state plays. Drawn, so that a pulse can be followed by eye */
 const SLOW_REACH_DRAWN = 200, SLOW_KNEE_DRAWN = 250, SLOW_WITHDRAW_DRAWN = 100, SLOW_SPEEDS_DRAWN = 12;
 /** In touch and reach: the time between the touch reaching the cortex and the command leaving it, as shown (seconds on screen). Drawn and not to scale: the deciding is not drawn */
@@ -100,6 +111,10 @@ const HAND_BAND_DRAWN: [number, number] = [0.45, 0.65], LEG_MIDLINE_DRAWN = 0.01
 // ---------------------------------------------------------------- colours
 const SENS: Vec3 = [0.3, 0.85, 1], MOTOR: Vec3 = [1, 0.62, 0.15], INHIB: Vec3 = [0.72, 0.45, 1], STIM: Vec3 = [1, 1, 1];
 const PAIN_D: Vec3 = [1, 0.35, 0.5], PAIN_C: Vec3 = [0.95, 0.85, 0.3];
+/** skin where vibration and position are lost (the hemisection's map) */
+const LOST_DC: [number, number, number] = [0.6, 0.35, 1];
+/** the skin regions on the front of each leg coloured in the hemisection's map (each costs a shader slot, so the front of the leg only) */
+const HEMI_SKIN = ['Anterior region of thigh', 'Anterior region of knee', 'Anterior region of leg', 'Dorsum of foot'];
 /** a contracting muscle (as walking lights its muscles), a muscle told to relax, a lit region of the brain */
 const LIT: [number, number, number] = [1, 0.4, 0.08], CALM: [number, number, number] = [0.25, 0.45, 1], BRAIN: [number, number, number] = [0.3, 0.85, 1];
 /** The dots' radius, metres; their train, in seconds on screen between dots. Drawn: a signal is far smaller than this */
@@ -171,6 +186,17 @@ function kickAt_(ms: number, amp: number): number {
 function build(ctx: BodyCtx): BodyState[] | null {
   const raw = pointsOf(ctx, 6000);
   const jR = jointsOf(ctx, 'r');
+  /** the big toe of a side, measured on its bones: the head of the first metatarsal (its foremost 15 mm), the toe's middle and tip, and the way forwards along it; null if the bones are not loaded */
+  const hallux = (sd: Side) => {
+    const m1 = raw(`First metatarsal bone@${sd}`), bones = [`Proximal phalanx of first finger of foot@${sd}`, `Distal phalanx of first finger of foot@${sd}`], ph = bones.map((b) => raw(b));
+    if (m1.length < 9 || ph.some((q) => q.length < 9)) return null;
+    let zMax = -Infinity; for (let i = 2; i < m1.length; i += 3) zMax = Math.max(zMax, m1[i]);
+    const head: Vec3 = [0, 0, 0]; let n = 0;
+    for (let i = 0; i < m1.length; i += 3) if (m1[i + 2] > zMax - 0.015) { head[0] += m1[i]; head[1] += m1[i + 1]; head[2] += m1[i + 2]; n++; }
+    const mtp: Vec3 = [head[0] / n, head[1] / n, head[2] / n], toeMid = middle(ph[0]), tip = farthest(ph[1], mtp);
+    const f: Vec3 = [tip[0] - mtp[0], 0, tip[2] - mtp[2]], l = Math.hypot(f[0], f[2]) || 1;
+    return { mtp, tip, at: [toeMid[0], mtp[1], mtp[2]] as Vec3, fwd: [f[0] / l, 0, f[2] / l] as Vec3, bones };
+  };
   // the midline: the middle of the cord's central canal
   const canal = raw('Central canal');
   if (canal.length < 6) return null;
@@ -294,6 +320,8 @@ function build(ctx: BodyCtx): BodyState[] | null {
     key: string; name: string; signals: Timed[]; w: Warp; seconds: number; shown: number; uneven?: boolean; kind: Motion['kind'];
     lit: { refs: string[]; at: number; colour: [number, number, number]; hold?: number }[]; phases: MotionPhase[]; items: Readout[]; readNote: string; span: string; scale: string; note: string;
     limbs?: Limb[];
+    /** more tracks (parts shown) */
+    extra?: Track[];
   }): BodyState => {
     const timed = o.signals;
     const trail = TRAIL_SHOWN_DRAWN / o.shown, tracks: Track[] = [];
@@ -321,6 +349,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       for (const ref of l.refs) { const c = byRef.get(ref); if (!c) byRef.set(ref, colors.map((x) => [...x] as [number, number, number, number])); else colors.forEach((x, k) => { if (x[3] > c[k][3]) c[k] = [...x] as [number, number, number, number]; }); }
     }
     for (const [ref, colors] of byRef) tracks.push({ kind: 'deform', part: ref, mode: 'colour', origin: [0, 0, 0], colors, glow: 0.45 } as DeformTrack);
+    if (o.extra) tracks.push(...o.extra);
     const lifeCurve: Curve = Array.from({ length: 128 }, (_, k) => +o.w.ms(k / 127).toFixed(2));
     tracks.push({ kind: 'readout', items: [{ label: 'Real time', unit: 'ms', values: lifeCurve, digits: 1 }, ...o.items], note: o.readNote });
     // the phases in order, each a little after the one before (a phase that would begin at the same moment is nudged)
@@ -608,52 +637,148 @@ function build(ctx: BodyCtx): BodyState[] | null {
   {
     const W = LESION_WINDOW_MS_DRAWN;
     const brainPart = corticospinalBrain(legM1, 'l'), capsule = brainPart[Math.max(1, Math.round(brainPart.length * 0.25))] ?? brainPart[0];
+    const vCs = lengthOf(csLegPath) / ((CMCT_LEG_MS - SYNAPSE_MS) / 1000);
+    // the lower motor neuron lesion: the femoral nerve cut in the thigh (it carries the quadriceps' motor axons and its Ia afferents both)
+    const femOut = R.femoral(true), cutK = Math.max(1, Math.round(femOut.length * FEMORAL_CUT_DRAWN)), femCut = femOut[cutK] ?? R.fTop;
+    const femInAll = R.femoral(false), inK = femInAll.reduce((b, p, i) => (dist(p, femCut) < dist(femInAll[b], femCut) ? i : b), 0);
     const cmd = (start: number, cut: 'none' | 'umn' | 'lmn') => cut === 'umn'
-      ? timeOf({ kind: 'motor', start, legs: [{ pts: brainPart.slice(0, Math.max(2, brainPart.indexOf(capsule) + 1)), v: lengthOf(csLegPath) / ((CMCT_LEG_MS - SYNAPSE_MS) / 1000), what: 'Corticospinal fibres, stopped at the lesion' }] })
+      ? timeOf({ kind: 'motor', start, legs: [{ pts: brainPart.slice(0, Math.max(2, brainPart.indexOf(capsule) + 1)), v: vCs, what: 'Corticospinal fibres, stopped at the lesion' }] })
       : timeOf({ kind: 'motor', start, legs: [
-        { pts: csLegPath, v: lengthOf(csLegPath) / ((CMCT_LEG_MS - SYNAPSE_MS) / 1000), what: 'Upper motor neuron: cortex to the anterior horn' },
+        { pts: csLegPath, v: vCs, what: 'Upper motor neuron: cortex to the anterior horn' },
         { pts: [R.ventralL4], ms: SYNAPSE_MS, what: 'Synapse on the lower motor neuron' },
-        ...(cut === 'lmn' ? [] : [{ pts: drawn(R.ventralL4, R.fTop), v: V_MOTOR_LEG, what: 'Ventral root (drawn)' }, { pts: R.femoral(true), v: V_MOTOR_LEG, what: 'Lower motor neuron: femoral nerve to the quadriceps' }]),
+        { pts: drawn(R.ventralL4, R.fTop), v: V_MOTOR_LEG, what: 'Ventral root (drawn)' },
+        { pts: cut === 'lmn' ? femOut.slice(0, cutK + 1) : femOut, v: V_MOTOR_LEG, what: cut === 'lmn' ? 'Femoral nerve, stopped at the cut' : 'Lower motor neuron: femoral nerve to the quadriceps' },
       ] });
     const tendon = R.quad ? add(lowest(P(R.quad)), [0, -TAP_BELOW_RECTUS_DRAWN, 0.01]) : R.femoral(false)[0];
-    const ia = (start: number) => timeOf({ kind: 'sens', start, legs: [{ pts: R.femoral(false), v: V_IA_DRAWN, what: 'Ia afferent' }, { pts: drawn(R.fTop, R.dorsalL4, R.ventralL4), v: V_IA_DRAWN, what: 'Into the cord at L4 (drawn)' }, { pts: [R.ventralL4], ms: SYNAPSE_MS, what: 'Synapse' }] });
-    const out = (start: number) => timeOf({ kind: 'motor', start, legs: [{ pts: drawn(R.ventralL4, R.fTop), v: V_MOTOR_LEG, what: 'Ventral root (drawn)' }, { pts: R.femoral(true), v: V_MOTOR_LEG, what: 'Femoral nerve to the quadriceps' }] });
-    const tapAt = (k: number) => k * W + LESION_TAP_MS_DRAWN + 200;
+    const ia = (start: number, cut = false) => timeOf({ kind: 'sens', start, legs: cut ? [{ pts: femInAll.slice(0, Math.max(2, inK + 1)), v: V_IA_DRAWN, what: 'Ia afferent, stopped at the cut' }]
+      : [{ pts: femInAll, v: V_IA_DRAWN, what: 'Ia afferent' }, { pts: drawn(R.fTop, R.dorsalL4, R.ventralL4), v: V_IA_DRAWN, what: 'Into the cord at L4 (drawn)' }, { pts: [R.ventralL4], ms: SYNAPSE_MS, what: 'Synapse' }] });
+    const out = (start: number) => timeOf({ kind: 'motor', start, legs: [{ pts: drawn(R.ventralL4, R.fTop), v: V_MOTOR_LEG, what: 'Ventral root (drawn)' }, { pts: femOut, v: V_MOTOR_LEG, what: 'Femoral nerve to the quadriceps' }] });
+    // the plantar response: the lateral sole stroked; the cutaneous afferent up the tibial and sciatic nerves to S1 (drawn as the withdrawal state's, at the Aδ speed used there)
+    const plantar = (start: number) => timeOf({ kind: 'painD', start, legs: [{ pts: R.soleUp, v: V_AD_DRAWN, what: 'Sole up the tibial and sciatic nerves' }, { pts: drawn(R.sTop, R.cauda, R.dorsalS1), v: V_AD_DRAWN, what: 'Sacral root into the cord at S1 (drawn)' }] });
+    const tapAt = (k: number) => k * W + LESION_TAP_MS_DRAWN + 200, strokeAt = (k: number) => k * W + PLANTAR_AT_DRAWN;
     const signals: Timed[] = [], lit: { refs: string[]; at: number; colour: [number, number, number]; hold?: number }[] = [];
+    const tap = (k: number) => timeOf({ kind: 'stim', start: tapAt(k), legs: [{ pts: [tendon], ms: 5, what: 'Tap' }] });
+    const stroke = (k: number) => timeOf({ kind: 'stim', start: strokeAt(k), legs: [{ pts: [R.sole], ms: PLANTAR_STROKE_MS_DRAWN, what: 'Stroke on the sole' }] });
+    const mark = (k: number, at: Vec3) => timeOf({ kind: 'stim', start: k * W, legs: [{ pts: [at], ms: W - 20, what: 'Lesion' }] });
+    // the big toe's answer in each case (degrees at the metatarsophalangeal joint, + extension, up-going): normal flexor, mute in shock, extensor later, flexor after a femoral nerve cut
+    const toeAnswer = [-TOE_FLEX_DRAWN, 0, TOE_EXTEND_DRAWN, -TOE_FLEX_DRAWN];
+    const toeStart: number[] = [];
     // 0 normal
     const c0 = cmd(0, 'none'); signals.push(c0); lit.push({ refs: quads('r'), at: c0.end, colour: LIT, hold: 60 });
-    const a0 = ia(tapAt(0)); signals.push(timeOf({ kind: 'stim', start: tapAt(0), legs: [{ pts: [tendon], ms: 5, what: 'Tap' }] }), a0, out(a0.end));
+    const a0 = ia(tapAt(0)); signals.push(tap(0), a0, out(a0.end));
     lit.push({ refs: quads('r'), at: out(a0.end).end, colour: LIT, hold: 50 });
-    // 1 upper motor neuron lesion: the command stops in the internal capsule; the reflex is released and repeats (clonus)
-    signals.push(cmd(W, 'umn'), timeOf({ kind: 'stim', start: W, legs: [{ pts: [capsule], ms: W - 20, what: 'Lesion' }] }));
-    const a1 = ia(tapAt(1)); signals.push(timeOf({ kind: 'stim', start: tapAt(1), legs: [{ pts: [tendon], ms: 5, what: 'Tap' }] }), a1);
-    for (let b = 0; b < CLONUS_BEATS_DRAWN; b++) { const o = out(a1.end + b * CLONUS_MS_DRAWN); signals.push(o); lit.push({ refs: quads('r'), at: o.end, colour: LIT, hold: 70 }); if (b) signals.push(ia(a1.end + b * CLONUS_MS_DRAWN - (a1.end - tapAt(1)))); }
-    // 2 lower motor neuron lesion: the anterior horn cell (or its axon) is lost; the command and the Ia volley arrive, nothing leaves
-    signals.push(cmd(2 * W, 'lmn'), timeOf({ kind: 'stim', start: 2 * W, legs: [{ pts: [R.ventralL4], ms: W - 20, what: 'Lesion' }] }));
-    const a2 = ia(tapAt(2)); signals.push(timeOf({ kind: 'stim', start: tapAt(2), legs: [{ pts: [tendon], ms: 5, what: 'Tap' }] }), a2);
-    lit.push({ refs: quads('r'), at: 2 * W, colour: CALM, hold: W - 40 });
-    lit.push({ refs: ['Precentral gyrus@l'], at: 0, colour: BRAIN, hold: 30 }, { refs: ['Precentral gyrus@l'], at: W, colour: BRAIN, hold: 30 }, { refs: ['Precentral gyrus@l'], at: 2 * W, colour: BRAIN, hold: 30 });
-    const endLife = 3 * W, shown = (3 * LESION_SHOWN_DRAWN) / (1 - REST_SHARE_DRAWN);
-    const w = warp([[0, 0], [endLife, (3 * LESION_SHOWN_DRAWN) / shown], [endLife + 1e-3, 1]]);
-    const whole = box([legM1, capsule, R.ventralL4, ...R.femoral(true)], 0.05), cordBox = box([R.ventralL4, R.fTop, tendon], 0.06);
+    // 1 upper motor neuron lesion, the first hours to days: shock. The command stops in the internal capsule; the Ia volley arrives and no motor neuron answers
+    signals.push(cmd(W, 'umn'), mark(1, capsule));
+    signals.push(tap(1), ia(tapAt(1)));
+    lit.push({ refs: quads('r'), at: W, colour: CALM, hold: W - 40 });
+    // 2 the same lesion days to months later: the reflex released and repeating (clonus)
+    signals.push(cmd(2 * W, 'umn'), mark(2, capsule));
+    const a2 = ia(tapAt(2)); signals.push(tap(2), a2);
+    for (let b = 0; b < CLONUS_BEATS_DRAWN; b++) { const o = out(a2.end + b * CLONUS_MS_DRAWN); signals.push(o); lit.push({ refs: quads('r'), at: o.end, colour: LIT, hold: 70 }); if (b) signals.push(ia(a2.end + b * CLONUS_MS_DRAWN - (a2.end - tapAt(2)))); }
+    // 3 lower motor neuron lesion: the femoral nerve cut; the command reaches the cut, and so does nothing from the spindle
+    signals.push(cmd(3 * W, 'lmn'), mark(3, femCut));
+    signals.push(tap(3), ia(tapAt(3), true));
+    lit.push({ refs: quads('r'), at: 3 * W, colour: CALM, hold: W - 40 });
+    for (let k = 0; k < 4; k++) { const pl = plantar(strokeAt(k)); signals.push(stroke(k), pl); toeStart.push(pl.end + EMD_MS); }
+    for (let k = 0; k < 4; k++) lit.push({ refs: ['Precentral gyrus@l'], at: k * W, colour: BRAIN, hold: 30 });
+    const endLife = 4 * W, shown = (4 * LESION_SHOWN_DRAWN) / (1 - REST_SHARE_DRAWN);
+    const w = warp([[0, 0], [endLife, (4 * LESION_SHOWN_DRAWN) / shown], [endLife + 1e-3, 1]]);
+    /** the big toe's angle at ms of life: in each case it moves after its stroke, is held, and returns before the next case (degrees) */
+    const toeAt = (ms: number) => { const k = Math.min(3, Math.max(0, Math.floor(ms / W))), a = toeAnswer[k], s = toeStart[k] ?? 0; return a * minJerk((ms - s) / TOE_RISE_MS_DRAWN) * (1 - minJerk((ms - s - TOE_RISE_MS_DRAWN - TOE_HOLD_MS_DRAWN) / TOE_RISE_MS_DRAWN)); };
+    const toe = hallux('r');
+    const limbs: Limb[] = toe ? [{ kind: 'part', side: 'r', hinges: [{ name: 'big toe', centre: toe.mtp, axis: [-1, 0, 0], curve: sample((t) => toeAt(w.ms(t)) * DEG, N) }], region: { at: toe.at, dir: toe.fwd, from: TOE_EASE_DRAWN[0], to: TOE_EASE_DRAWN[1], half: TOE_HALF_DRAWN, band: TOE_BAND_DRAWN, above: toe.at[1] + 1, below: toe.at[1] - 0.06 }, reach: 0.05, bones: [{ parts: toe.bones, depth: 1 }] }] : [];
+    const whole = box([legM1, capsule, R.ventralL4, ...femOut], 0.05), cordBox = box([R.ventralL4, R.fTop, tendon], 0.06), footBox = box([R.sole, ...(toe ? [toe.mtp, toe.tip] : [])], 0.03);
+    const life = (ms: number) => `${fmt(ms, 0)} ms`;
     states.push(state({
       key: 'lesions', name: 'Upper against lower motor neuron lesions', kind: 'schematic', signals, w, seconds: endLife / 1000 / (1 - REST_SHARE_DRAWN), shown,
-      lit, span: 'The same command and the same tap three times: normal, after an upper motor neuron lesion, after a lower motor neuron lesion',
-      scale: `Each case is ${W} ms of life shown in ${LESION_SHOWN_DRAWN} s (about ${fmt((LESION_SHOWN_DRAWN * 1000) / W)} times slower). The repeated reflex of clonus and its rate are drawn.`,
-      note: `Schematic: the two neurons and the reflex arc are the knee jerk's (state 02); the lesions are marked by white dots, in the internal capsule (drawn on the corticospinal path) and in the anterior horn at L4. The signs are the textbook's (Kandel, Principles of Neural Science; standard neurology); the leg is not moved. ${shared}`,
+      lit, limbs: limbs.length ? limbs : undefined,
+      span: 'The same command, tap and stroke of the sole four times: normal; an upper motor neuron lesion in its first hours to days (shock); the same lesion days to months later (spastic); a lower motor neuron lesion (the femoral nerve cut)',
+      scale: `Each case is ${W} ms of life shown in ${LESION_SHOWN_DRAWN} s (about ${fmt((LESION_SHOWN_DRAWN * 1000) / W)} times slower). The four cases are not one patient's minutes: the second is hours to days after the lesion, the third days to months after it (the time between them is not shown). The repeated reflex of clonus and its rate, the toe's movement and its size are drawn.`,
+      note: `Schematic: the two neurons and the reflex arc are the knee jerk's (state 02); the lesions are marked by white dots, in the internal capsule (drawn on the corticospinal path) and on the femoral nerve in the thigh. The leg is not moved; only the big toe is turned, at its metatarsophalangeal joint, to show the plantar response; the toe is seen in the ghosted skin and its nerves (the other toes stay still: in the Babinski sign they also fan, not drawn). Signs: Moskowitz and Schroeppel 2018 and Qu et al. 2020 (opened); spinal shock and its resolution: Gong et al. 2025 review (opened); the textbook pattern (Kandel, Principles of Neural Science, not opened). ${shared}`,
       items: [
         { label: 'Upper motor neuron', unit: '', text: 'cortex → corticospinal tract' },
         { label: 'Lower motor neuron', unit: '', text: 'anterior horn → nerve → muscle' },
-        { label: 'UMN signs', unit: '', text: 'spastic, reflexes up, clonus, Babinski +' },
-        { label: 'LMN signs', unit: '', text: 'flaccid, reflexes absent, wasting, fasciculation' },
+        { label: 'UMN, hours–days', unit: '', text: 'flaccid, areflexic' },
+        { label: 'UMN, days–months', unit: '', text: 'spastic, Babinski +' },
+        { label: 'LMN, femoral cut', unit: '', text: 'flaccid, no jerk' },
+        ...(toe ? [{ label: 'Big toe (+ up-going)', unit: '°', values: sample((t) => toeAt(w.ms(t)), N), digits: 0, sign: true }] : []),
       ],
-      readNote: 'Upper motor neuron signs: weakness with spasticity (velocity-dependent, clasp-knife), brisk reflexes and clonus, an extensor plantar response (Babinski), little wasting. Lower motor neuron signs: flaccid weakness, reduced or absent reflexes, marked wasting, fasciculations, a flexor (down-going) plantar response. Standard neurology; the timings shown are this body\'s lengths over the cited speeds, the clonus drawn.',
+      readNote: `Upper motor neuron signs once established: weakness with spasticity (velocity-dependent, clasp-knife), brisk reflexes and clonus, an extensor plantar response (Babinski: the big toe goes up, the others fan), little wasting. Just after a sudden lesion (stroke: cerebral shock; cord injury: spinal shock) tone and reflexes are lost first. Lower motor neuron signs: flaccid weakness, reduced or absent reflexes, marked wasting, fasciculations when the cell bodies are dying, a flexor (down-going) plantar response. Timings are this body's lengths over the cited speeds; clonus, the toe's angle (${TOE_EXTEND_DRAWN}° up, ${TOE_FLEX_DRAWN}° down) and its timing are drawn.`,
       phases: [
         { at: 0, name: 'Normal: two neurons to every muscle', text: 'A voluntary command uses two motor neurons: the upper motor neuron, from the precentral gyrus down the corticospinal tract (crossing at the pyramids), and the lower motor neuron, from the anterior horn out along the nerve to the muscle: the final common path. The tap, a little later, fires one normal knee jerk.', frame: whole, from: [0.6, 0.1, 1] },
-        { at: w.t(W), name: 'Upper motor neuron lesion: the command is cut', text: 'A lesion of the internal capsule (a stroke), the brainstem or the cord above the segment stops the command: the muscle is weak. Above the pyramidal decussation the weakness is on the opposite side; in the cord, on the same side. The lower motor neuron and the muscle are intact, so there is little wasting and no fasciculation.', frame: whole, from: [0.6, 0.1, 1] },
-        { at: w.t(tapAt(1)), name: 'The reflex is released: hyperreflexia, clonus', text: 'The descending pathways normally hold the spinal reflexes down (much of that through the reticulospinal tracts that travel with the corticospinal fibres). Released (over days to weeks: just after a sudden lesion the limb is often flaccid with reflexes lost, cerebral or spinal shock), the knee jerk becomes brisk and may repeat by itself (clonus); tone rises with the speed of a stretch (spasticity). Stroking the sole lifts the big toe and fans the others (the Babinski sign), as in infants before the corticospinal tract is myelinated.', frame: cordBox, from: [0.6, 0.1, 1] },
-        { at: w.t(2 * W), name: 'Lower motor neuron lesion: the final common path is cut', text: 'Loss of the anterior horn cells (poliomyelitis, spinal muscular atrophy), the ventral root (a disc pressing on it) or the nerve (a cut): the command reaches the horn, and nothing reaches the muscle.', frame: whole, from: [0.6, 0.1, 1] },
-        { at: w.t(tapAt(2)), name: 'No reflex: flaccid, wasted, fasciculating', text: 'The tap still fires the Ia afferents, but no motor neuron answers: the reflex is lost. Tone is low (flaccid), the muscle wastes within weeks without its nerve, and, when the anterior horn cells are the ones dying, surviving motor units twitch on their own (fasciculations; a cut nerve\'s fibres fibrillate, seen only on EMG). Amyotrophic lateral sclerosis kills both neurons, so it mixes the two sets of signs.', frame: cordBox, from: [0.6, 0.1, 1] },
+        { at: w.t(strokeAt(0)), name: 'Normal plantar response: the toe goes down', text: `A firm stroke up the outer edge of the sole (S1, through the tibial nerve) makes the big toe flex, down-going: the normal flexor plantar response in an adult. Here the toe moves about ${life(toeStart[0])} into the case (drawn).`, frame: footBox, from: [0.45, 0.12, 1] },
+        { at: w.t(W), name: 'Upper motor neuron lesion: hours to days (shock)', text: 'A sudden lesion of the internal capsule (a stroke), the brainstem or the cord above the segment stops the command: the muscle is weak. Above the pyramidal decussation the weakness is on the opposite side; in the cord, on the same side. At first the limb is flaccid, with tendon reflexes reduced or absent below the lesion: shock (cerebral shock after a stroke; spinal shock after a cord injury, where tone and tendon reflexes are lost below the level of injury).', frame: whole, from: [0.6, 0.1, 1] },
+        { at: w.t(tapAt(1)), name: 'Shock: the tap brings no reflex', text: 'The spindle still fires and the Ia volley reaches the cord, but the motor neurons, suddenly deprived of their descending drive, do not answer: no knee jerk. The plantar response may be absent too; the Babinski sign is not always present in the first hours after a stroke and can appear later (Qu et al. 2020, citing Louis et al. 1995). Drawn here as no movement of the toe.', frame: cordBox, from: [0.6, 0.1, 1] },
+        { at: w.t(2 * W), name: 'Days to months later: spastic', text: 'Over the following days to months the shock resolves: reflexes return and tone rises, and then exceed normal (Gong et al. 2025, after spinal cord injury). The descending pathways normally hold the spinal reflexes down, much of that through the reticulospinal tracts that travel with the corticospinal fibres; without them the motor neurons become hyperexcitable.', frame: whole, from: [0.6, 0.1, 1] },
+        { at: w.t(tapAt(2)), name: 'The reflex released: hyperreflexia, clonus', text: 'The knee jerk is now brisk and may repeat by itself (clonus); tone rises with the speed of a stretch (spasticity, clasp-knife). The lower motor neuron and the muscle are intact, so there is little wasting and no fasciculation.', frame: cordBox, from: [0.6, 0.1, 1] },
+        { at: w.t(strokeAt(2)), name: 'Babinski sign: the big toe goes up', text: 'The same stroke now makes the big toe extend (up-going) and, in life, the other toes extend and fan: the Babinski sign, the extensor plantar response of a corticospinal lesion (Qu et al. 2020 found it in 33% of 351 people in the first week after an ischaemic stroke). Infants show it normally until the corticospinal tract matures. The toe is lifted by extensor hallucis longus (L5, deep fibular nerve; not drawn).', frame: footBox, from: [0.45, 0.12, 1] },
+        { at: w.t(3 * W), name: 'Lower motor neuron lesion: the femoral nerve cut', text: 'The final common path is cut: here the femoral nerve in the thigh. The command passes the cortex, the tract and the anterior horn, and stops at the cut: nothing reaches the quadriceps. The same signs come from losing the anterior horn cells (poliomyelitis, spinal muscular atrophy) or the roots, but the quadriceps pool spans L2 to L4, so a lesion of one segment or one root only weakens the knee jerk; it takes the nerve, or all three, to abolish it.', frame: whole, from: [0.6, 0.1, 1] },
+        { at: w.t(tapAt(3)), name: 'No reflex: flaccid and wasting', text: 'The femoral nerve carries the spindle afferents too, so the Ia volley also stops at the cut: no knee jerk. Tone is low (flaccid), and the muscle wastes within weeks without its nerve; a cut nerve\'s muscle fibres fibrillate, seen only on EMG (visible twitches, fasciculations, come when the anterior horn cells themselves are dying, as in amyotrophic lateral sclerosis, which kills both neurons and mixes the two sets of signs). The sole is supplied by the tibial nerve, untouched: the plantar response stays flexor.', frame: cordBox, from: [0.6, 0.1, 1] },
+      ],
+    }));
+  }
+  // ================================================================ 07 hemisection of the cord (Brown-Séquard)
+  {
+    const yLes = conus + HEMI_ABOVE_CONUS_DRAWN;
+    /** a path cut where it first passes the lesion's height (going up, or going down) */
+    const upTo = (pts: Vec3[]) => { const k = pts.findIndex((p) => p[1] >= yLes); return k < 0 ? pts : pts.slice(0, Math.max(2, k + 1)); };
+    const downTo = (pts: Vec3[]) => { const k = pts.findIndex((p) => p[1] <= yLes); return k < 0 ? pts : pts.slice(0, Math.max(2, k + 1)); };
+    const top = (ref: string, fallback: Vec3) => (has(ref) ? highest(P(ref)) : fallback);
+    const gracTopL = top('Gracile fasciculus#l', gracTop), lcsTopL = top('Lateral corticospinal tract#l', lcsTop);
+    const legS1R = cortex('Postcentral gyrus@r', 'leg'), legM1R = cortex('Precentral gyrus@r', 'leg');
+    /** the corticospinal path from a leg area of the motor cortex (side s), crossing at the pyramids, to the top of the other side's lateral corticospinal tract */
+    const csTo = (from: Vec3, s: Side, to: Vec3): Vec3[] => [...bow(from, stem('Base of peduncle', s, 0.008), outward(s, 0.01)), ...drawn(stem('Base of peduncle', s, 0.008), stem('Pons', s, 0.006), has(`Pyramid of medulla oblongata@${s}`) ? mid(`Pyramid of medulla oblongata@${s}`) : stem('Medulla oblongata', s, 0.003), [cx, to[1] + 0.004, to[2]], to).slice(1)];
+    const S_ = (s: Side) => (s === 'r' ? R : L);
+    /** a foot's afferent to its S1 segment: up the plantar, tibial and sciatic nerves and the cauda equina */
+    const footIn = (s: Side, v: number) => [{ pts: S_(s).soleUp, v, what: 'Sole up the tibial and sciatic nerves' }, { pts: drawn(S_(s).sTop, S_(s).cauda, S_(s).dorsalS1), v, what: 'Sacral root into the cord (drawn)' }];
+    const dcUp = (s: Side) => line([{ at: S_(s).dorsalS1 }, { tube: `Gracile fasciculus#${s}` }, { at: s === 'r' ? gracTop : gracTopL }]);
+    const stUp = (s: Side, at: Vec3) => line([{ at }, { tube: `Lateral spinothalamic tract#${s}` }, { at: top(`Lateral spinothalamic tract#${s}`, cuneTop) }]);
+    const stEntry = (s: Side) => atHeight(`Lateral spinothalamic tract#${other(s)}`, S_(s).dorsalS1[1] + 0.004);
+    const crossAt = (s: Side): Vec3 => [cx, S_(s).dorsalS1[1] + 0.002, Math.max(S_(s).dorsalS1[2], S_(s).ventralS1[2]) + 0.002];
+    const T1 = 0, T2 = HEMI_STEP_MS_DRAWN, T3 = 2 * HEMI_STEP_MS_DRAWN;
+    // 1 vibration and position from both feet (Aβ, dorsal columns): the right one stops at the lesion, the left one reaches the right cortex
+    const dcR = timeOf({ kind: 'sens', start: T1, legs: [...footIn('r', V_AB_DRAWN), { pts: upTo(dcUp('r')), v: V_AB_DRAWN, what: 'Up the right gracile fasciculus: cut' }] });
+    const dcL = timeOf({ kind: 'sens', start: T1, legs: [...footIn('l', V_AB_DRAWN), { pts: dcUp('l'), v: V_AB_DRAWN, what: 'Up the left gracile fasciculus, below and past the lesion (on the other side)' }, { pts: [gracTopL], ms: SYNAPSE_MS, what: 'Nucleus gracilis' }, { pts: lemniscus(gracTopL, 'r'), v: V_CENTRAL_DRAWN, what: 'Medial lemniscus' }, { pts: [thal('r')], ms: SYNAPSE_MS, what: 'Thalamus' }, { pts: toCortex('r', legS1R), v: V_CENTRAL_DRAWN, what: 'Cortex' }] });
+    // 2 pain and temperature from both feet (Aδ, spinothalamic, crossing at once): the right foot's crosses below the lesion and is felt; the left foot's crosses into the right tract and stops
+    const stR = timeOf({ kind: 'painD', start: T2, legs: [...footIn('r', V_AD_DRAWN), { pts: [S_('r').dorsalS1], ms: SYNAPSE_MS, what: 'Synapse, posterior horn' }, { pts: drawn(S_('r').dorsalS1, crossAt('r'), stEntry('r')), v: V_CENTRAL_DRAWN, what: 'Crosses in the anterior white commissure' }, { pts: spinothalamicUp(stEntry('r'), 'l'), v: V_CENTRAL_DRAWN, what: 'Up the left spinothalamic tract, past the lesion' }, { pts: [thal('l')], ms: SYNAPSE_MS, what: 'Thalamus' }, { pts: toCortex('l', legS1), v: V_CENTRAL_DRAWN, what: 'Cortex' }] });
+    const stL = timeOf({ kind: 'painD', start: T2, legs: [...footIn('l', V_AD_DRAWN), { pts: [S_('l').dorsalS1], ms: SYNAPSE_MS, what: 'Synapse, posterior horn' }, { pts: drawn(S_('l').dorsalS1, crossAt('l'), stEntry('l')), v: V_CENTRAL_DRAWN, what: 'Crosses in the anterior white commissure' }, { pts: upTo(stUp('r', stEntry('l'))), v: V_CENTRAL_DRAWN, what: 'Up the right spinothalamic tract: cut' }] });
+    // 3 commands to both legs: the left cortex's (to the right leg) crosses at the pyramids and is cut in the right lateral corticospinal tract; the right cortex's reaches the left leg
+    const lcsDownL = (to: Vec3) => line([{ at: lcsTopL }, { tube: 'Lateral corticospinal tract#l' }, { at: atHeight('Lateral corticospinal tract#l', to[1]) }]);
+    const mR = timeOf({ kind: 'motor', start: T3, legs: [{ pts: corticospinalBrain(legM1, 'l'), v: vCsLeg, what: 'Left motor cortex to the pyramidal decussation' }, { pts: downTo(lcsDown(R.ventralL4)), v: vCsLeg, what: 'Down the right lateral corticospinal tract: cut' }] });
+    const mL = timeOf({ kind: 'motor', start: T3, legs: [{ pts: csTo(legM1R, 'r', lcsTopL), v: vCsLeg, what: 'Right motor cortex to the pyramidal decussation' }, { pts: lcsDownL(L.ventralL4), v: vCsLeg, what: 'Down the left lateral corticospinal tract' }, { pts: [L.ventralL4], ms: SYNAPSE_MS, what: 'Anterior horn' }, { pts: drawn(L.ventralL4, L.fTop), v: V_MOTOR_LEG, what: 'Ventral root (drawn)' }, { pts: L.femoral(true), v: V_MOTOR_LEG, what: 'Left femoral nerve to the quadriceps' }] });
+    const stims = (['r', 'l'] as Side[]).flatMap((s) => [T1, T2].map((t) => timeOf({ kind: 'stim', start: t, legs: [{ pts: [S_(s).sole], ms: 6, what: t === T1 ? 'Tuning fork' : 'Pinprick' }] })));
+    const lesionAt = (ref: string) => atHeight(ref, yLes);
+    const endLife = T3 + HEMI_STEP_MS_DRAWN, mapLife = endLife + HEMI_MAP_MS_DRAWN;
+    const marks = ['Gracile fasciculus#r', 'Lateral corticospinal tract#r', 'Lateral spinothalamic tract#r'].filter(has).map((ref) => timeOf({ kind: 'stim', start: 0, legs: [{ pts: [lesionAt(ref)], ms: mapLife - 1, what: 'Lesion' }] }));
+    const shownBody = 3 * HEMI_STEP_SHOWN_DRAWN + HEMI_MAP_SHOWN_DRAWN, shown = shownBody / (1 - REST_SHARE_DRAWN);
+    const w = warp([[0, 0], [T2, HEMI_STEP_SHOWN_DRAWN / shown], [T3, (2 * HEMI_STEP_SHOWN_DRAWN) / shown], [endLife, (3 * HEMI_STEP_SHOWN_DRAWN) / shown], [mapLife, shownBody / shown], [mapLife + 1e-3, 1]]);
+    const cord = box([lesionAt('Lateral corticospinal tract#r'), R.dorsalS1, L.dorsalS1], 0.05), whole = box([legM1, R.dorsalS1, L.dorsalS1, R.sole, L.sole], 0.05);
+    const legsBox = box([R.sole, L.sole, R.fTop, L.fTop, lesionAt('Lateral corticospinal tract#r')], 0.06);
+    states.push(state({
+      key: 'hemisection', name: 'Cord hemisection (Brown-Séquard)', kind: 'schematic', signals: [...marks, ...stims, dcR, dcL, stR, stL, mR, mL], w, seconds: mapLife / 1000 / (1 - REST_SHARE_DRAWN), shown, uneven: true,
+      lit: [
+        { refs: ['Postcentral gyrus@r'], at: dcL.end, colour: BRAIN, hold: BRAIN_LIT_MS_DRAWN }, { refs: ['Postcentral gyrus@l'], at: stR.end, colour: [PAIN_D[0], PAIN_D[1], PAIN_D[2]], hold: BRAIN_LIT_MS_DRAWN },
+        { refs: ['Rectus femoris muscle@l'], at: mL.end, colour: LIT, hold: mapLife - mL.end }, { refs: ['Rectus femoris muscle@r'], at: mR.end, colour: CALM, hold: mapLife - mR.end },
+        { refs: HEMI_SKIN.map((r) => `${r}@r`), at: endLife, colour: LOST_DC, hold: HEMI_MAP_MS_DRAWN - FADE_MS_DRAWN }, { refs: HEMI_SKIN.map((r) => `${r}@l`), at: endLife, colour: [PAIN_D[0], PAIN_D[1], PAIN_D[2]], hold: HEMI_MAP_MS_DRAWN - FADE_MS_DRAWN },
+      ],
+      span: 'One half of the cord (the right) cut in the lower thoracic cord: vibration, pain and a command tested on both legs, then the map of what is lost',
+      scale: `Each test is ${HEMI_STEP_MS_DRAWN} ms of life shown in ${HEMI_STEP_SHOWN_DRAWN} s; the map at the end is held. The signals' times are this body's lengths over the cited speeds (Aβ ${V_AB_DRAWN} m/s, Aδ ${V_AD_DRAWN} m/s, inside the cord and brain ${V_CENTRAL_DRAWN} m/s, drawn).`,
+      note: `Schematic: the tracts are the atlas's own (gracile fasciculus, lateral corticospinal and lateral spinothalamic tracts, each half taken from its side); the lesion's height, about the tenth thoracic segment, is drawn (${fmt(HEMI_ABOVE_CONUS_DRAWN * 100)} cm above the lowest point of the grey matter; the atlas does not mark segments), and so are the sacral roots and the paths in the brain. White dots mark the cut in the three tracts. The skin of the front of the legs is coloured at the end for what is lost: purple, vibration and position (and strength) on the right; red, pain and temperature on the left. The skin of the trunk below the lesion is not coloured, though it shares the losses. Deficits: Moskowitz and Schroeppel 2018 (Trauma Surg Acute Care Open) and patient.info (Brown-Séquard syndrome), both opened; tract positions: Neuroscience Online (UTHealth Houston), opened. ${shared}`,
+      items: [
+        { label: 'Cut (drawn level)', unit: '', text: 'right half, T10' },
+        { label: 'Right leg', unit: '', text: 'weak; no vibration' },
+        { label: 'Left leg', unit: '', text: 'no pain or heat' },
+        { label: 'Pain loss begins', unit: '', text: '1–2 segments lower' },
+        { label: 'Right, at the level', unit: '', text: 'all lost; LMN' },
+        { label: 'BSS among cord injuries', unit: '%', text: '1–4' },
+      ],
+      readNote: 'The rule: a tract that has already crossed is cut on the side it now runs; one that crosses higher up is cut on the side it entered. The dorsal columns (vibration, position, fine touch) and the lateral corticospinal tract (the leg\'s upper motor neurons, crossed at the pyramids) run on the same side as the leg they serve, so their loss is ipsilateral. The spinothalamic fibres cross within a segment or two of entering, so pain and temperature from the other leg are lost. Share of traumatic cord injuries: estimated 1–4% (Moskowitz and Schroeppel 2018, citing McKinley 2007). Times: this body\'s lengths over the cited speeds; the lesion\'s height and the speeds inside the cord and brain are drawn.',
+      phases: [
+        { at: 0, name: 'One half of the cord is cut', text: 'A hemisection, from a stab wound or a tumour, cuts one half of the cord: here the right, in the lower thoracic cord (drawn). The white dots mark three tracts in that half: the gracile fasciculus (dorsal column: vibration, position and fine touch, from the same side), the lateral corticospinal tract (the command to the same side\'s leg, already crossed at the pyramids) and the lateral spinothalamic tract (pain and temperature from the other side, crossed in the cord). A tuning fork is set on both soles.', frame: cord, from: [0.3, 0.2, -1] },
+        { at: w.t(dcL.legs[2]?.at ?? T1 + 1), name: 'Vibration: the right leg\'s is stopped', text: 'Vibration and position travel up the dorsal column of their own side without crossing, until the medulla. The right leg\'s signal runs up the right gracile fasciculus into the cut and stops: vibration and position are lost in the right leg. The left leg\'s runs up the intact left column, crosses in the medulla and reaches the right cortex.', frame: whole, from: [0.3, 0.2, -1] },
+        { at: w.t(T2), name: 'Pain: the left leg\'s is stopped', text: 'A pinprick on both soles. Pain and temperature fibres synapse in the posterior horn, and the second neuron crosses in the anterior white commissure within a segment or two, then climbs the spinothalamic tract of the other side. The right foot\'s pain crosses below the cut and climbs the intact left tract: felt. The left foot\'s crosses into the right tract and runs into the cut: pain and temperature are lost in the left leg.', frame: whole, from: [0.3, 0.2, 1] },
+        { at: w.t(T3), name: 'The command: the right leg is weak', text: 'The left motor cortex sends a command to the right leg; its fibres crossed at the pyramids and descend in the right lateral corticospinal tract, which is cut: the right leg is weak. Below the cut it is an upper motor neuron weakness, flaccid at first (spinal shock) and later spastic with brisk reflexes and an up-going toe. The right cortex\'s command to the left leg passes untouched (its rectus femoris lit; the right one blue, silent).', frame: whole, from: [0.6, 0.1, 1] },
+        { at: w.t(endLife), name: 'The map: what is lost, and where', text: 'Ipsilateral (right): weakness and loss of vibration and position below the lesion. Contralateral (left): loss of pain and temperature beginning a segment or two below it, because the fibres entering just below the cut rise a little before crossing and are caught in it. At the level of the cut, on the right, a narrow band loses all sensation and its muscles show lower motor neuron signs (the horn and the entering roots are destroyed). Pure hemisection is rare: most patients have a partial form (Brown-Séquard-plus), and it has the best outlook of the incomplete cord syndromes: more than 75% walk without aids after rehabilitation (Moskowitz and Schroeppel 2018).', frame: legsBox, from: [0, 0.1, 1] },
       ],
     }));
   }
