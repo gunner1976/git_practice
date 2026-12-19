@@ -952,9 +952,14 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
     own anchor on the humerus (at its level, at most 100 mm down) and is carried by that anchor as far, instead of
     being twisted about the joint's centre; trunk tissue within 30 to 100 mm of the humerus's line (the tendons of
     pectoralis major, latissimus dorsi and teres major) is drawn after its anchor without turning, the serratus on the
-    ribs staying. This removed the crumpled flap behind the shoulder at 150 to 180°; under a fully raised arm the
-    stretched sheets of latissimus and the armpit's skin still show their inner faces in places (no sliding of one
-    muscle over another).
+    ribs staying. This removed the crumpled flap behind the shoulder at 150 to 180°.
+    The structures of the armpit then each follow a rule of their own (`Limb.folds`, a list in the curve texture beside
+    the arm's skin: no shader slot; `ARMPIT` in `bodymotion/gait.ts`, used by walking and a muscle's action):
+    pectoralis major and latissimus dorsi are drawn after the humerus near their insertion, less the farther from it
+    (to their own reach, 60 to 190 mm, as the movement rig's folds), and not turned; teres major the same, and turned
+    with the shoulder blade; serratus anterior stays on the ribs; subscapularis, coracobrachialis and the short head of
+    biceps turn with the blade and with the arm by where they lie; pectoralis minor with the blade alone; the axillary
+    artery and vein, the posterior cord and the axillary nerve with the arm by how far down the humerus they lie.
   - *The knee.* The kneecap is no longer welded to the shank: it tilts two thirds as far as the knee bends (Hamai et
     al. 2013, Int Orthop 37:1477, nine knees), and it stays on the femur, its back square to the femur's surface (read
     round the centre of a circle fitted to the groove, in the kneecap's strip, on this body's mesh), so it glides down
