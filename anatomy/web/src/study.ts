@@ -408,10 +408,10 @@ export const TOPICS: QuizTopic[] = [
     items: [
       { label: 'Type I: immediate (IgE, mast cells)', refs: ['µ:hypersensitivity:Mast cell', 'µ:hypersensitivity:IgE on its Fc receptors'], fact: 'A bee sting or a peanut, met before: within minutes hives, wheeze and a falling blood pressure (anaphylaxis, treated with adrenaline). Antibody made at the first meeting waits on tissue cells, and the returning allergen cross-links it so that they release histamine from their granules. Hay fever and allergic asthma work the same way.' },
       { label: 'Type II: antibody against a cell', refs: ['µ:hypersensitivity:IgG and IgM on the cell surface', 'µ:hypersensitivity:Red cell carrying a foreign antigen'], fact: 'Blood of the wrong ABO group: fever, chills and red urine, usually within the first hour, as antibody binds the donor red cells and complement bursts them. Haemolytic disease of the newborn is the same, and so, with antibody against a receptor, are Graves disease and myasthenia gravis.' },
-      { label: 'Type III: immune complexes', refs: ['µ:hypersensitivity:Immune complexes (antigen and antibody)', 'µ:hypersensitivity:Small vessel wall'], fact: 'Days after foreign serum or some drugs: fever, rash and aching joints (serum sickness); or a kidney inflamed after a streptococcal throat. Antigen and antibody form small clumps in the blood that lodge in vessel walls and glomeruli and draw in complement and neutrophils.' },
+      { label: 'Type III: immune complexes', refs: ['µ:hypersensitivity:Immune complexes (antigen and antibody)', 'µ:hypersensitivity:Small vessel wall'], fact: 'A week or two after foreign serum or some drugs: fever, rash and aching joints (serum sickness); or a kidney inflamed after a streptococcal throat. Antigen and antibody form small clumps in the blood that lodge in vessel walls and glomeruli and draw in complement and neutrophils.' },
       { label: 'Type IV: delayed (T cells)', refs: ['µ:hypersensitivity:Memory T helper 1 cell', 'µ:hypersensitivity:Activated macrophage'], fact: 'A tuberculin skin test read one to three days later as a hard red bump, or the rash of poison ivy or a nickel buckle: no antibody at all, but memory T cells that release cytokines and call in macrophages. Granulomas are made this way.' },
     ],
-    motion: { key: 'hypersensitivity', loop: false, phases: [], ask: 3, what: 'step' },
+    motion: { key: 'hypersensitivity', loop: false, phases: [], ask: 3, what: 'step', unordered: true },
   },
   {
     // Peyer's patch and secretory IgA, asked on its scene (micro/peyer.ts, whose facts these quote: OpenStax A&P 2e 21.5;
@@ -932,7 +932,7 @@ export const TOPICS: QuizTopic[] = [
     key: 'audiogram', label: 'Hearing loss: reading an audiogram', view: [0, 0.25, 1],
     scene: ['Auditory ossicles.g', 'Tympanic membrane', 'Inner ear.g', 'Vestibulocochlear nerve (VIII)'],
     items: [
-      { label: 'Cochlea (its base)', refs: ['Cochlea@r'], fact: 'Where the high pitches are heard, at the end nearest the middle ear: lost first with age and with noise, so both air and bone thresholds fall at the right of the audiogram (a slope down after 2 kHz with age, a notch at 4 kHz with noise) with no gap between them.', view: [0.3, 0.5, 1] },
+      { label: 'Cochlea (high pitches at its base)', refs: ['Cochlea@r'], fact: 'Where the high pitches are heard, at the end nearest the middle ear: lost first with age and with noise, so both air and bone thresholds fall at the right of the audiogram (a slope down after 2 kHz with age, a notch at 4 kHz with noise) with no gap between them.', view: [0.3, 0.5, 1] },
       { label: 'Stapes', refs: ['Stapes@r'], fact: 'Fixed in the oval window, it blocks sound through the air but not through bone: air thresholds fall and bone stays near normal, an air–bone gap, with a small dip of bone around 2 kHz (the Carhart notch).', view: [0.2, 0.35, 1] },
       { label: 'Tympanic membrane', refs: ['Tympanic membrane@r'], fact: 'With fluid behind it, the air thresholds fall across the pitches while bone, which bypasses the middle ear, stays normal: an air–bone gap, the mark of a conductive loss.' },
       { label: 'Vestibulocochlear nerve (VIII)', refs: ['Vestibulocochlear nerve (VIII)@r'], fact: 'Damaged (as by a tumour on it), it gives a sensorineural loss: air and bone thresholds fall together, with no gap between them.' },
