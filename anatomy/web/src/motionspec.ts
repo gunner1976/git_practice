@@ -250,8 +250,14 @@ export interface Limb {
    *  it), within `half` metres of the plane's point side to side (eased over `band`) up to the height `above`, all of its
    *  width above that, and nothing below the height `below` (eased over `band`); heights in the body's frame, metres */
   region?: { at: Vec3; dir: Vec3; from: number; to: number; half: number; band: number; above?: number; below?: number };
-  /** the bones moved whole, each set with how many hinges of the chain carry it (1: the first alone) */
-  bones: { parts: string[]; depth: number }[];
+  /** the bones moved whole, each set with how many hinges of the chain carry it (1: the first alone); a set may also turn
+   *  by its own `turn` before the chain carries it (the kneecap gliding round the femoral groove: bodymotion/patella.ts) */
+  bones: { parts: string[]; depth: number; turn?: { centre: Vec3; axis: Vec3; curve: Curve; /** and a move after the turn, x, y and z over the cycle (metres) */ shift?: [Curve, Curve, Curve] } }[];
+  /** an arm: the region that rides with the shoulder blade (soft tissue and skin over and on it, behind a plane square to
+   *  `dir` through `at`, eased in from `from` to `to` metres along it; outwards of `inner` metres from the midline, eased over
+   *  `band`; between the heights `below` and `above`, eased over `band`). It is carried by the first hinge only (the blade's
+   *  upward turn), as the arm itself is */
+  girdle?: { at: Vec3; dir: Vec3; from: number; to: number; inner: number; band: number; below: number; above: number };
 }
 export interface LimbsTrack {
   kind: 'limbs';

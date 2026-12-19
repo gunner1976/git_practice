@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Manifest, OrganEntry } from './types';
 import type { OrganMesh } from './loader';
 import { TISSUE_CLASSES } from './materials';
+import { measureElbowAxis, measurePatella, patellaPose, patellaTravel, tibialRotation, carryingAngle, type PatellaPath, type ElbowAxis, type V3 } from './bodymotion/patella';
 
 /**
  * Movement: a joint rig over the rest pose.
@@ -31,7 +32,7 @@ export type Side = 'l' | 'r';
  */
 const STRETCH_LIMITS: { muscle: string; label: string; at: [string, string, number][] }[] = [
   { muscle: 'Semimembranosus muscle', label: 'hamstrings', at: [['hip', 'flex', 85], ['knee', 'flex', 0]] },                 // straight-leg raise
-  { muscle: 'Rectus femoris muscle', label: 'rectus femoris', at: [['hip', 'flex', 0], ['knee', 'flex', 140]] },             // full knee flexion at a neutral hip
+  { muscle: 'Rectus femoris muscle', label: 'rectus femoris', at: [['hip', 'flex', 0], ['knee', 'flex', 135]] },             // full knee flexion at a neutral hip
   { muscle: 'Medial head of gastrocnemius', label: 'gastrocnemius', at: [['knee', 'flex', 0], ['ankle', 'flex', -10]] },     // dorsiflexion with the knee straight
 ];
 
@@ -63,12 +64,12 @@ const FINGER_DOFS: Dof[] = [
 const TOE_DOFS: Dof[] = [{ key: 'flex', label: 'extension / flexion (metatarsophalangeal joint)', min: -40, max: 70, rest: 0, neg: 'flexion', pos: 'extension' }];
 const TOES: [string, string, string][] = [['toe1', 'Great toe', 'First'], ['toe2', 'Second toe', 'Second'], ['toe3', 'Third toe', 'Third'], ['toe4', 'Fourth toe', 'Fourth'], ['toe5', 'Little toe', 'Fifth']];
 
-/** Ranges of motion: typical healthy adult values (AAOS / Kapandji), in degrees. `rest` is the anatomical angle of the rest pose. */
+/** Ranges of motion: the AAOS normal values, the same as the muscle-action table (./bodymotion/muscledata.ts), in degrees; the trunk, the girdle, the fingers' and toes' joints after Kapandji. `rest` is the anatomical angle of the rest pose. */
 export const JOINTS: JointDef[] = [
   { key: 'neck', label: 'Neck', sided: false, dofs: [
-    { key: 'flex', label: 'flexion / extension', min: -60, max: 50, rest: 0, neg: 'extension', pos: 'flexion' },
+    { key: 'flex', label: 'flexion / extension', min: -45, max: 45, rest: 0, neg: 'extension', pos: 'flexion' },
     { key: 'side', label: 'lateral flexion', min: -45, max: 45, rest: 0, neg: 'left', pos: 'right' },
-    { key: 'rot', label: 'rotation', min: -80, max: 80, rest: 0, neg: 'right', pos: 'left' } ] },
+    { key: 'rot', label: 'rotation', min: -60, max: 60, rest: 0, neg: 'right', pos: 'left' } ] },
   { key: 'trunk', label: 'Trunk (thoracolumbar spine)', sided: false, note: 'spread over the lumbar and lower thoracic vertebrae', dofs: [
     { key: 'flex', label: 'flexion / extension', min: -30, max: 80, rest: 0, neg: 'extension', pos: 'flexion' },
     { key: 'side', label: 'lateral flexion', min: -35, max: 35, rest: 0, neg: 'left', pos: 'right' },
@@ -97,13 +98,14 @@ export const JOINTS: JointDef[] = [
     { key: 'mcp', label: 'knuckle (metacarpophalangeal)', min: 0, max: 50, rest: 0, neg: 'extension', pos: 'flexion' },
     { key: 'ip', label: 'end joint (interphalangeal)', min: 0, max: 80, rest: 0, neg: 'extension', pos: 'flexion' } ] },
   { key: 'hip', label: 'Hip', sided: true, dofs: [
-    { key: 'flex', label: 'flexion / extension', min: -20, max: 120, rest: 0, neg: 'extension', pos: 'flexion' },
+    { key: 'flex', label: 'flexion / extension', min: -30, max: 120, rest: 0, neg: 'extension', pos: 'flexion' },
     { key: 'abd', label: 'abduction / adduction', min: -30, max: 45, rest: 0, neg: 'adduction', pos: 'abduction' },
-    { key: 'rot', label: 'rotation', min: -45, max: 40, rest: 0, neg: 'external', pos: 'internal' } ] },
+    { key: 'rot', label: 'rotation', min: -45, max: 45, rest: 0, neg: 'external', pos: 'internal' } ] },
   { key: 'knee', label: 'Knee', sided: true, dofs: [
-    { key: 'flex', label: 'flexion', min: -5, max: 140, rest: 0, neg: 'hyperextension', pos: 'flexion' } ] },
+    { key: 'flex', label: 'flexion', min: -5, max: 135, rest: 0, neg: 'hyperextension', pos: 'flexion' } ] },
   { key: 'ankle', label: 'Ankle', sided: true, dofs: [
-    { key: 'flex', label: 'plantarflexion / dorsiflexion', min: -20, max: 50, rest: 0, neg: 'dorsiflexion', pos: 'plantarflexion' } ] },
+    { key: 'flex', label: 'plantarflexion / dorsiflexion', min: -20, max: 50, rest: 0, neg: 'dorsiflexion', pos: 'plantarflexion' },
+    { key: 'inv', label: 'inversion / eversion (subtalar joint)', min: -15, max: 35, rest: 0, neg: 'eversion', pos: 'inversion' } ] },
   { key: 'toes', label: 'Toes (all five together)', sided: true, group: TOES.map((t) => t[0]), dofs: TOE_DOFS },
   ...TOES.map(([key, label]) => ({ key, label, sided: true, dofs: TOE_DOFS })),
 ];
@@ -128,6 +130,8 @@ interface Joint {
    * rising at the breastbone in a shrug, carrying everything; 'level' the blade keeping upright as it is lifted
    */
   girdle?: 'clavicle' | 'scapula' | 'follow' | 'level';
+  /** knee only: the tibia's turn about its own long axis that goes with flexion (screw-home), driven by the knee's flexion */
+  screw?: boolean;
   /** 'follow' only: the collar bone's angle (radians) for a given upward rotation of the shoulder blade (radians) */
   followAngle?: (blade: number) => number;
   /** can any point of this box follow the joint? (conservative: saves weighing meshes far from it) */
@@ -149,6 +153,17 @@ const TO_GIRDLE = /trapezius|pectoralis|latissimus|rhomboid|levator scapulae|sub
 /** Share of raising the arm that comes from the shoulder girdle: nothing over the first 30 degrees, then 2 in 5, up to 60 degrees. */
 const girdleShare = (raised: number) => Math.min(60, Math.max(0, (raised - 30) * 0.4));
 
+/** The tibia turns about a vertical line through its medial condyle (the medial condyle hardly moves, the lateral rolls back): set this share of the tibia's width medial of the knee's centre. Drawn */
+const MEDIAL_PIVOT_DRAWN = 0.25;
+/**
+ * The ankle's two axes, measured in 14 people (van den Bogert, Smith and Nigg 1994, J Biomech 27:1477, abstract opened;
+ * https://doi.org/10.1016/0021-9290(94)90197-x): the talocrural axis, its lateral end 6.8 degrees back and 7.0 degrees
+ * down; the subtalar axis, rising 37.4 degrees from the horizontal and running 18.0 degrees medial of the foot's long
+ * axis as it goes forwards. Inversion and eversion are turned about the subtalar axis, the talus staying in the ankle.
+ */
+const ANKLE_AXES_VDB = { talocruralBack: 6.8, talocruralDown: 7.0, subtalarRise: 37.4, subtalarMedial: 18.0 };
+/** The subtalar axis passes this share of the talus's height up from its lowest point (through the sinus tarsi). Drawn */
+const SUBTALAR_HEIGHT_DRAWN = 0.25;
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const toGl = (v: number[]) => new THREE.Vector3(v[0], v[2], -v[1]);
 
@@ -234,6 +249,12 @@ export class Rig {
   /** attachment footprints per muscle ('name|side'): where they are, and the centre of the bone each sits on */
   private attach = new Map<string, { origin: { p: THREE.Vector3; bone: THREE.Vector3; name: string; side: Side | null }[]; insertion: { p: THREE.Vector3; bone: THREE.Vector3; name: string; side: Side | null }[] }>();
   private kneecap: Partial<Record<Side, { p: THREE.Vector3; thigh: THREE.Vector3; radius: number }>> = {};
+  /** measured on the bones' meshes the first time the body is posed (./bodymotion/patella.ts): the kneecap's path and the elbow's flexion axis, per side */
+  private patella: Partial<Record<Side, PatellaPath>> = {};
+  private patellaQ: Record<Side, { q: THREE.Quaternion; centre: THREE.Vector3; turn: number }> = { l: { q: new THREE.Quaternion(), centre: new THREE.Vector3(), turn: 0 }, r: { q: new THREE.Quaternion(), centre: new THREE.Vector3(), turn: 0 } };
+  /** what was measured, for the panel and the checks */
+  readonly measured: { patella: Partial<Record<Side, PatellaPath>>; elbow: Partial<Record<Side, ElbowAxis & { carrying: number }>> } = { patella: {}, elbow: {} };
+  private measuredOnce = false;
   private limits: { muscle: string; label: string; max: number }[] = [];
   /** why the last set() stopped short of what was asked, if a muscle did it */
   lastLimit = '';
@@ -499,8 +520,18 @@ export class Rig {
           j.key = 'toes';
           return [key, j];
         })),
-        ankle: J('ankle', ankle, { flex: new THREE.Vector3(1, 0, 0) }, ['flex'], ankleW, legReach(ankle.y + 0.025)),
+        ankle: J('ankle', ankle, { flex: new THREE.Vector3(1, -s * Math.tan(THREE.MathUtils.degToRad(ANKLE_AXES_VDB.talocruralDown)), -s * Math.tan(THREE.MathUtils.degToRad(ANKLE_AXES_VDB.talocruralBack))).normalize() }, ['flex'], ankleW, legReach(ankle.y + 0.025)),
+        // inversion and eversion: the foot below the talus turns about the subtalar axis
+        subtalar: (() => {
+          const r = THREE.MathUtils.degToRad, rise = r(ANKLE_AXES_VDB.subtalarRise), med = r(ANKLE_AXES_VDB.subtalarMedial);
+          const c = new THREE.Vector3(talus.c.x, talus.lo.y + SUBTALAR_HEIGHT_DRAWN * (talus.hi.y - talus.lo.y), talus.c.z);
+          const axis = mirror(new THREE.Vector3(Math.sin(med) * Math.cos(rise), Math.sin(rise), Math.cos(med) * Math.cos(rise)));
+          const w = (p: THREE.Vector3) => { if (p.y > c.y + 0.02) return 0; const h = hipW(p); return h > 0 ? h * along(p, c, down, -0.012, 0.012) : 0; };
+          return { ...J('ankle', c, { inv: axis }, ['inv'], w, legReach(ankle.y + 0.025)), id: `subtalar-${side}` };
+        })(),
         knee: J('knee', knee, { flex: new THREE.Vector3(1, 0, 0) }, ['flex'], kneeW, legReach(knee.y + 0.05)),
+        // the tibia's turn about its long axis with flexion, about a vertical line through the medial condyle (the medial pivot)
+        tibrot: { ...J('knee', new THREE.Vector3(knee.x - s * MEDIAL_PIVOT_DRAWN * (tibia.hi.x - tibia.lo.x), knee.y, knee.z), { rot: mirror(new THREE.Vector3(0, 1, 0)) }, ['rot'], kneeW, legReach(knee.y + 0.05)), id: `tibrot-${side}`, owner: `knee-${side}`, screw: true },
         hip: J('hip', hip, { flex: new THREE.Vector3(-1, 0, 0), abd: mirror(new THREE.Vector3(0, 0, -1)), rot: mirror(new THREE.Vector3(0, 1, 0)) }, ['abd', 'flex', 'rot'], hipW, legReach(hip.y + 0.12)),
         wrist: J('wrist', wrist, { flex: wristAxis, dev: mirror(new THREE.Vector3(0, 0, -1)) }, ['flex', 'dev'],
           (p) => { const a = shoulderW(p); return a > 0 ? a * along(p, wrist, handDir, -0.015, 0.02) : 0; }, armReach(wrist, 0.10)),
@@ -520,7 +551,7 @@ export class Rig {
     const trunk: Joint = { id: 'trunk', owner: 'trunk', key: 'trunk', side: null, centre: trunkC, axes: midAxes, order: ['rot', 'side', 'flex'], weight: trunkW,
       reach: (b) => b.max.y > trunkLo || b.intersectsBox(armBox.l) || b.intersectsBox(armBox.r), q: new THREE.Quaternion(), active: false };
     // periphery first, then inwards
-    for (const k of [...TOES.map((t) => t[0]), 'ankle', 'knee', 'hip']) for (const side of ['r', 'l'] as Side[]) this.joints.push(sideJoints[side][k]);
+    for (const k of [...TOES.map((t) => t[0]), 'subtalar', 'ankle', 'tibrot', 'knee', 'hip']) for (const side of ['r', 'l'] as Side[]) this.joints.push(sideJoints[side][k]);
     this.joints.push(...fingerJoints);
     for (const k of ['wrist', 'forearm', 'elbow', 'shoulder', 'scapula', 'follow', 'level', 'clavicle']) for (const side of ['r', 'l'] as Side[]) this.joints.push(sideJoints[side][k]);
     this.joints.push(neck, trunk);
@@ -605,6 +636,25 @@ export class Rig {
       j.active = Math.abs(angle) > 1e-4;
       return;
     }
+    if (j.screw) {
+      // internal rotation of the tibia that goes with flexion (none in hyperextension); measured: ./bodymotion/patella.ts (LESZKO)
+      const flex = this.angles.get(`${j.owner}.flex`) ?? 0, angle = tibialRotation(flex);
+      j.q.setFromAxisAngle(j.axes.rot, THREE.MathUtils.degToRad(angle));
+      j.active = Math.abs(angle) > 1e-4;
+      // the kneecap: turned round its path in the femoral groove by the angle that keeps the patellar ligament's length
+      const path = this.patella[j.side!], pq = this.patellaQ[j.side!];
+      // (its tilt about its middle and the glide of its middle, as one turn about the point that does both)
+      const rad = THREE.MathUtils.degToRad(flex);
+      if (path) {
+        const pose = patellaPose(path, rad), [, my, mz] = path.middle, c = Math.cos(pose.turn), sn = Math.sin(pose.turn);
+        // (I - R) c' = (I - R) m + shift, in the plane square to x
+        const a = 1 - c, b = sn, det = a * a + b * b, ry = a * my + b * mz + pose.shift[1], rz = -b * my + a * mz + pose.shift[2];
+        if (det > 1e-10) pq.centre.set(path.middle[0], (a * ry - b * rz) / det, (b * ry + a * rz) / det); else pq.centre.set(...path.middle);
+        pq.turn = pose.turn;
+      } else { pq.centre.copy(this.P[`knee-${j.side}`]); pq.turn = rad * 2 / 3; }
+      pq.q.setFromAxisAngle(new THREE.Vector3(1, 0, 0), pq.turn);
+      return;
+    }
     for (const key of j.order) {
       const d = def.dofs.find((x) => x.key === key)!;
       const delta = (this.angles.get(`${j.owner}.${key}`) ?? d.rest) - d.rest;
@@ -671,12 +721,59 @@ export class Rig {
     if (j.girdle === 'follow') return name === 'Clavicle' && j.side === side ? 1 : 0;         // only the collar bone itself
     if (j.key === 'shoulder' && j.side === side && (name === 'Scapula' || name === 'Clavicle')) return j.girdle === 'clavicle' || (j.girdle && name === 'Scapula') ? 1 : 0;
     if (j.girdle) return this.armW[j.side!](centre) > 0.5 ? 1 : 0;                  // of the other bones only those of the arm follow the girdle
+    if (j.id === `subtalar-${j.side}`) return side !== j.side || name === 'Talus' ? 0 : this.byId.get(`ankle-${j.side}`)!.weight(centre) > 0.5 ? 1 : 0;
     let w = j.weight(centre);
-    if (name === 'Patella' && j.key === 'knee' && j.side === side) w = 1;       // the kneecap rides with the shank
+    if (name === 'Patella' && j.key === 'knee' && j.side === side) w = j.screw ? 0 : 1;   // (the kneecap's own path replaces the knee's turn: see patellaOf)
     // pronation: the radius turns about the ulna, which stays with the humerus
     if (j.key === 'forearm' && j.side === side) { if (name === 'Ulna') w = 0; else if (name === 'Radius') w = 1; }
     if (j.key !== 'neck' && j.key !== 'trunk') w = w > 0.5 ? 1 : 0;              // limb bones belong to one segment
     return w;
+  }
+
+  /** The knee's turn as it applies to a bone: for its own kneecap, the kneecap's turn round its path in the femoral groove instead. */
+  private patellaOf(j: Joint, name: string, side: Side | null): { q: THREE.Quaternion; centre: THREE.Vector3 } {
+    return name === 'Patella' && j.key === 'knee' && !j.screw && j.side === side && side ? this.patellaQ[side] : j;
+  }
+
+  /**
+   * Measure, once, on the bones' own meshes (rest pose): the path of each kneecap in its femoral groove and the elbow's
+   * oblique flexion axis (./bodymotion/patella.ts). Until then the kneecap turns by two thirds of the knee's flexion about
+   * the knee's centre and the elbow about the line square to the humerus.
+   */
+  private measure(meshes: OrganMesh[]) {
+    if (this.measuredOnce) return;
+    const bone = (name: string, side: Side) => meshes.filter((m) => { const o: OrganEntry = m.userData.organ; return o.system === 'skeletal' && o.name === name && o.side === side && (o.role ?? 'organ') === 'organ'; });
+    const pts = (name: string, side: Side) => { const l = bone(name, side); if (!l.length) return null; const out: number[] = []; for (const m of l) out.push(...this.prepare(m).rest); return out; };
+    const v = (p: THREE.Vector3): V3 => [p.x, p.y, p.z];
+    let any = false;
+    for (const side of ['l', 'r'] as Side[]) {
+      const femur = pts('Femur', side), tibia = pts('Tibia', side), pat = pts('Patella', side), hum = pts('Humerus', side);
+      // the patellar ligament's recorded footprints on the kneecap and on the tibial tuberosity
+      const foot = (k: 'origin' | 'insertion') => { for (const [key, e] of this.attach) if (key.startsWith('Patellar ligament') && key.endsWith(`|${side}`) && e[k].length) return v(e[k].reduce((a, f) => a.add(f.p), new THREE.Vector3()).multiplyScalar(1 / e[k].length)); return null; };
+      const o = foot('origin'), ins = foot('insertion');
+      if (femur && tibia && pat) { this.patella[side] = this.measured.patella[side] = measurePatella(femur, tibia, pat, v(this.P[`knee-${side}`]), o && ins ? { origin: o, insertion: ins } : null); any = true; }
+      if (hum) {
+        const e = measureElbowAxis(hum, side === 'l' ? 1 : -1, v(this.P[`elbow-${side}`]), v(this.P[`shoulder-${side}`]), v(this.P[`wrist-${side}`]));
+        this.measured.elbow[side] = { ...e, carrying: carryingAngle(v(this.P[`shoulder-${side}`]), v(this.P[`elbow-${side}`]), v(this.P[`wrist-${side}`])) };
+        const j = this.byId.get(`elbow-${side}`)!;
+        j.axes.flex = new THREE.Vector3(...e.axis); if (e.measured) j.centre = new THREE.Vector3(...e.centre);
+        any = true;
+      }
+    }
+    if (!any) return;
+    this.measuredOnce = true;
+    // the rectus femoris' stretch limit depends on the kneecap's path: measured again, at the reference posture
+    const keep = new Map(this.angles), heel = this.heel, root = this.rootOffset.clone();
+    this.limits = [];
+    for (const l of STRETCH_LIMITS) {
+      for (const [j, d, val] of l.at) this.setRaw(`${j}-r`, d, val);
+      const len = this.muscleLength({ name: l.muscle, side: 'r' });
+      if (len) this.limits.push({ muscle: l.muscle, label: l.label, max: len.now });
+      this.reset();
+    }
+    for (const [k, val] of keep) this.angles.set(k, val);
+    for (const j of this.joints) this.updateJoint(j);
+    this.heel = heel; this.rootOffset.copy(root);
   }
 
   /** Where a point fixed to a bone is in the current pose (body frame, without the root offset). */
@@ -686,8 +783,9 @@ export class Rig {
       if (!j.active) continue;
       const w = this.boneWeight(j, name, side, boneCentre);
       if (w <= 1e-4) continue;
-      if (w >= 0.9999) q.copy(j.q); else q.copy(ident).slerp(j.q, w);
-      out.sub(j.centre).applyQuaternion(q).add(j.centre);
+      const k = this.patellaOf(j, name, side);
+      if (w >= 0.9999) q.copy(k.q); else q.copy(ident).slerp(k.q, w);
+      out.sub(k.centre).applyQuaternion(q).add(k.centre);
     }
     return out;
   }
@@ -709,7 +807,10 @@ export class Rig {
     const knee = this.kneecap[side as Side];
     if (knee && (COMMON[1][0].test(organ.name) || organ.name === COMMON[1][1])) {
       insertion = [{ p: knee.p, bone: knee.thigh, name: 'Femur', side: side as Side }];
-      wrap = knee.radius * THREE.MathUtils.degToRad(Math.max(0, this.get(`knee-${side}`, 'flex')));
+      // (the quadriceps' excursion is the kneecap's travel along its path: its turn round the groove times its distance from the groove's centre)
+      const path = this.patella[side as Side];
+      wrap = path ? patellaTravel(path, Math.max(0, THREE.MathUtils.degToRad(this.get(`knee-${side}`, 'flex'))))
+        : knee.radius * THREE.MathUtils.degToRad(Math.max(0, this.get(`knee-${side}`, 'flex')));
     }
     if (!origin.length || !insertion.length) return null;
     const mean = (l: typeof origin, posed: boolean) => { const c = new THREE.Vector3(); for (const f of l) c.add(posed ? this.carried(f.p, f.name, f.side, f.bone) : f.p); return c.multiplyScalar(1 / l.length); };
@@ -849,6 +950,7 @@ export class Rig {
   /** Put meshes into the current pose. Meshes no joint touches are left alone (and cost one check). */
   apply(meshes: OrganMesh[]) {
     if (meshes.length !== this.all.length) { this.all = meshes; this.armSkin = null; this.legSkin = null; }
+    this.measure(meshes);
     const active = this.joints.map((j, i) => (j.active ? i : -1)).filter((i) => i >= 0);
     const p = new THREE.Vector3(), nv = new THREE.Vector3(), q = new THREE.Quaternion(), ident = new THREE.Quaternion();
     const anchor = [new THREE.Vector3(), new THREE.Vector3()], anchored = [false, false], nv2 = new THREE.Vector3();
@@ -873,7 +975,8 @@ export class Rig {
         const j = this.joints[ji], gh = j.fold ? j : j.girdle ? this.byId.get(`shoulder-${j.side}`)! : null;
         const fold = gh ? d.fold[this.joints.indexOf(gh)] : undefined;
         // how far a point one metre down the humerus is carried by the shoulder joint
-        used.push({ j, w, fold, pull: fold && j.fold ? j.fold.dir.clone().applyQuaternion(j.q).sub(j.fold.dir) : new THREE.Vector3() });
+        const org: OrganEntry = mesh.userData.organ, pj = org.system === 'skeletal' ? this.patellaOf(j, org.name, org.side) : j;
+        used.push({ j: pj === j ? j : { ...j, centre: pj.centre, q: pj.q }, w, fold, pull: fold && j.fold ? j.fold.dir.clone().applyQuaternion(j.q).sub(j.fold.dir) : new THREE.Vector3() });
       }
       // A muscle that is shorter than at rest is thicker: its volume stays the same, so its girth grows with the
       // square root of the shortening (and shrinks when it is stretched), most at the middle of the belly.
@@ -1010,6 +1113,9 @@ export class Rig {
    * The joints' own clamps apply; this only reads the pose. Used to drag the body into a pose (dragpose.ts).
    */
   carryWith(p: THREE.Vector3, ref: THREE.Vector3) { return this.carried(p, '', null, ref); }
+
+  /** The kneecap's pose at a knee flexion (degrees), as measured on this body: for the checks and the console. */
+  kneecapAt(side: Side, flexDeg: number) { const p = this.patella[side]; if (!p) return null; const q = patellaPose(p, THREE.MathUtils.degToRad(flexDeg)); return { tilt: THREE.MathUtils.radToDeg(q.turn), shift: q.shift, travel: patellaTravel(p, THREE.MathUtils.degToRad(flexDeg)), stretch: q.stretch }; }
 
   /** Joint centres and reference points, for drawing or measuring. */
   point(name: string) { return this.P[name]; }
