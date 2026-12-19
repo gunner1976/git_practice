@@ -31,6 +31,18 @@ const FLOW_REST = { muscle: 1200, heart: 250, brain: 750, skin: 500, kidney: 110
 const FLOW_MAX = { muscle: 12500, heart: 750, brain: 750, skin: 1900, kidney: 600, gut: 600, other: 400 };
 /** How the flow to muscle and skin is divided between the limbs and the trunk: each leg 30 %, each arm 10 %, the trunk 20 % (not drawn: it leaves the aorta by small branches). Drawn: the source gives the totals only */
 const LEG_SHARE_DRAWN = 0.3, ARM_SHARE_DRAWN = 0.1;
+/** Cardiac output at rest, L/min: the heartbeat's own resting rate and stroke volume (75 a minute × 70 mL: heartbeat.ts, whose
+ *  sources are OpenStax A&P 2e 19.4 and Klabunde). Written here as well so that every file that needs a resting output
+ *  reads one number; heartbeat.ts computes it from its own HR_REST and stroke volume, which are these */
+export const CO_REST_L_MIN = 5.25;
+/** The share of the cardiac output that passes the two kidneys at rest: computed from the table above, 1100 of 5800 mL/min
+ *  = 19.0 %. OpenStax 25.5 says instead "Cardiac output is about 5000 mL/minute, of which 21 percent flows through the
+ *  kidney" (1050 mL/min); the two differ because they are different textbook tables, and the table above is used
+ *  throughout this app, because the shares of every other organ are taken from it. Applied to the resting output above it
+ *  gives the renal blood flow below, which is the one number used in circulation.ts, urinary.ts and pressure.ts */
+export const RENAL_SHARE_REST = FLOW_REST.kidney / Object.values(FLOW_REST).reduce((a, v) => a + v, 0);
+/** Renal blood flow at rest, mL/min, both kidneys: computed from the two above (19.0 % of 5.25 L/min) */
+export const RENAL_FLOW_REST_ML_MIN = CO_REST_L_MIN * 1000 * RENAL_SHARE_REST;
 /** Blood volume. measured: "Adult males typically average about 5 to 6 liters of blood. Females average 4–5 liters" (OpenStax A&P 2e, 18.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood). 5 L is used */
 const BLOOD_VOLUME_L = 5, BLOOD_VOLUME_F_L = 4.5;
 /** Systemic veins hold "approximately 64 percent of the total blood volume" (OpenStax A&P 2e, 20.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance) */

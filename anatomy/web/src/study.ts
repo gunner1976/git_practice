@@ -98,14 +98,14 @@ export const STUDY: StudySystem[] = [
     key: 'respiratory', label: 'Respiratory system', aamc: '3B',
     blurb: 'Airway, lungs and the muscles of breathing. Know the path of air, negative-pressure breathing, gas exchange by diffusion at the alveoli, and how breathing controls blood pH.',
     // (the rib cage see-through, and the lungs without the pleura that wraps them in white: so that the lungs themselves are seen filling)
-    layers: { integumentary: GHOST, skeletal: 0.34 }, only: { respiratory: ['Respiratory system.g'], muscular: ['Diaphragm'], skeletal: ['Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g'] }, topics: ['airway', 'airflow', 'breathing', 'breathpatterns'],
-    gap: 'Press play to see it breathe: the motion is computed from published volumes, rib angles and diaphragm excursions, not recorded, and the belly wall is pushed out by a computed amount as the diaphragm descends. Dots of air come in by the nose (or the mouth) and go out again, timed by the same volume curve; their mapping onto the airway is schematic. The lungs are shown as lobes. How breathing sets blood pH (CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻: breathing faster blows off CO₂ and raises pH; breathing too little lowers it) is told in the captions, not modelled. The alveoli and the lining of the airways are microscopic: open them under the microscope, below.',
+    layers: { integumentary: GHOST, skeletal: 0.34 }, only: { respiratory: ['Respiratory system.g'], muscular: ['Diaphragm'], skeletal: ['Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g'] }, topics: ['airway', 'airflow', 'breathing', 'breathpatterns', 'acidbase'],
+    gap: 'Press play to see it breathe: the motion is computed from published volumes, rib angles and diaphragm excursions, not recorded, and the belly wall is pushed out by a computed amount as the diaphragm descends. Dots of air come in by the nose (or the mouth) and go out again, timed by the same volume curve; their mapping onto the airway is schematic. The lungs are shown as lobes. How breathing sets blood pH (CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻) has a motion of its own: open "Acid–base and the control of breathing" under Explore for the bicarbonate buffer, the chemoreceptors and the medullary centres, and the four acid–base disorders with their blood gases computed live. The alveoli and the lining of the airways are microscopic: open them under the microscope, below.',
   },
   {
     key: 'circulatory', label: 'Circulatory system', aamc: '3B',
     blurb: 'Heart, arteries, veins. Know the path of blood through the four chambers and valves, the pulmonary and systemic circuits, and how pressure and resistance change along the vessels.',
-    layers: { cardiovascular: 1, integumentary: GHOST }, topics: ['heart', 'conduction', 'heartbeat', 'circulation', 'vessels'],
-    gap: 'Press play to see the heart beat: the motion is worked out from published volumes and timings, with the curves between them drawn, and the measured descent of the base of the heart; it is not recorded. The valves are shown green while open, not moved, and the impulse is drawn as a colour at its published times. Seven states: at rest, exercise, aortic stenosis, heart failure, one beat phase by phase, and blood round the whole body at rest and in exercise (dots along this body\'s own vessels at their computed speeds; the capillary beds are drawn as short hops).',
+    layers: { cardiovascular: 1, integumentary: GHOST }, topics: ['heart', 'conduction', 'heartbeat', 'circulation', 'vessels', 'pressure'],
+    gap: 'Press play to see the heart beat: the motion is worked out from published volumes and timings, with the curves between them drawn, and the measured descent of the base of the heart; it is not recorded. The valves are shown green while open, not moved, and the impulse is drawn as a colour at its published times. Seven states: at rest, exercise, aortic stenosis, heart failure, one beat phase by phase, and blood round the whole body at rest and in exercise (dots along this body\'s own vessels at their computed speeds; the capillary beds are drawn as short hops). How the pressure itself is held is a motion of its own: open "Blood pressure control" under Explore for the baroreceptor reflex, MAP = CO × TPR live, and renin, angiotensin, aldosterone and ADH.',
   },
   {
     key: 'lymphatic', label: 'Lymphatic system', aamc: '3B',
@@ -190,6 +190,10 @@ export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | '
   // the eyes with their six muscles, lids, nerves and brainstem nuclei, for the motions that move them (bodymotion/vision.ts, eyeMoves)
   { label: 'Eye movements', refs: ['Eyeball.g', 'Extra-ocular muscles.g', 'Palpebral part of orbicularis oculi', 'Optic nerve (II)', 'Oculomotor nerve (III)', 'Trochlear nerve (IV)', 'Abducens nerve (VI)', 'Ophthalmic nerve', 'Nucleus of oculomotor nerve', 'Accessory nucleus of oculomotor nerve', 'Nucleus of trochlear nerve', 'Nucleus of abducens nerve', 'Vestibular nuclei', 'Motor nucleus of facial nerve', 'Lateral semicircular canal', 'Vestibulocochlear nerve (VIII)'], view: [0, 0.35, 1], noLadder: true },
   { label: 'Auditory pathway', refs: ['Auditory ossicles.g', 'Tympanic membrane', 'Inner ear.g', 'Vestibulocochlear nerve (VIII)', 'Anterior cochlear nucleus', 'Posterior cochlear nucleus', 'Inferior colliculus', 'Medial geniculate body', 'Transverse temporal gyri'], view: [0.15, 0.45, -1], noLadder: true },
+  // the two control systems, for their motions (bodymotion/pressure.ts, acidbase.ts): the sensors, the medulla, the nerves
+  // and the organs that answer, shown together, since neither lives in one organ
+  { label: 'Blood pressure control', refs: ['Heart.g', 'Ascending aorta', 'Aortic arch', 'Thoracic aorta', 'Abdominal aorta', 'Brachiocephalic trunk', 'Right common carotid artery', 'Left common carotid artery', 'Internal carotid artery', 'Glossopharyngeal nerve (IX)', 'Vagus nerve (X)', 'Medulla oblongata', 'Pons', 'Spinal cord.g', 'Sympathetic trunk', 'Kidney', 'Liver', 'Suprarenal gland', 'Lungs.g', 'Neurohypophysis', 'Hypothalamus', 'Left renal artery', 'Right renal artery', 'Common iliac artery', 'External iliac artery', 'Femoral artery'], view: FRONT, noLadder: true },
+  { label: 'Acid–base and the control of breathing', refs: ['Respiratory system.g', 'Diaphragm', 'Medulla oblongata', 'Pons', 'Fourth ventricle', 'Spinal cord.g', 'Vagus nerve (X)', 'Glossopharyngeal nerve (IX)', 'Internal carotid artery', 'Right common carotid artery', 'Left common carotid artery', 'Aortic arch', 'Kidney', 'Stomach', 'Liver'], view: FRONT, noLadder: true },
   { label: 'Spine', refs: ['Vertebral column.g', 'Intervertebral symphysis.g'], view: [-1, 0.05, 0.25] },
   { label: 'Knee joint', refs: ['Femur@r', 'Tibia@r', 'Fibula@r', 'Patella@r', 'Anterior cruciate ligament@r', 'Posterior cruciate ligament@r', 'Medial meniscus@r', 'Lateral meniscus@r', 'Fibular collateral ligament@r', 'Superficial part of tibial collateral ligament@r'], view: FRONT },
 ];
@@ -360,6 +364,42 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Femoral vein', refs: ['Femoral vein'], fact: 'Returns blood from the leg. The squeeze of the leg muscles on it, with its valves, pushes blood upwards in exercise (the skeletal muscle pump).' },
     ],
     motion: { key: 'body:heartbeat:circuit', loop: true, phases: [] },
+  },
+  {
+    // how blood pressure is held: asked on the baroreflex of standing up (bodymotion/pressure.ts)
+    key: 'pressure', label: 'Blood pressure: the baroreflex and RAAS', view: FRONT, ghost: ['integumentary'],
+    scene: ['Heart.g', 'Aorta.g', 'Right common carotid artery', 'Left common carotid artery', 'Internal carotid artery', 'Glossopharyngeal nerve (IX)', 'Vagus nerve (X)', 'Medulla oblongata', 'Sympathetic trunk', 'Kidney', 'Liver', 'Suprarenal gland', 'Neurohypophysis'],
+    items: [
+      { label: 'Carotid sinus', refs: ['Internal carotid artery'], fact: 'A widening at the start of this vessel whose wall holds stretch-gated endings (PIEZO1 and PIEZO2). They fire faster the more the wall is stretched, and report up cranial nerve IX to the medulla.', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Aortic arch', refs: ['Aortic arch'], fact: 'Its wall holds the other set of high-pressure stretch receptors, which report up cranial nerve X; its cells of origin lie in the nodose ganglion.', inside: true },
+      { label: 'Nucleus of the solitary tract', refs: ['Nucleus of solitary tract'], fact: 'Where both sets of pressure afferents end in the medulla, releasing glutamate. From here the pathway inhibits the sympathetic drive of the rostral ventrolateral medulla and excites the cardiac vagal neurons.', view: [0.6, 0.3, -0.8], inside: true },
+      { label: 'Nucleus ambiguus', refs: ['Nucleus ambiguus'], fact: 'Holds the cardiac parasympathetic neurons: when pressure rises, these fire and slow the heart through acetylcholine on M₂ receptors of the pacemaker.', view: [0.6, 0.3, -0.8], inside: true },
+      { label: 'Vagus nerve (X)', refs: ['Vagus nerve (X)'], fact: 'Carries the aortic pressure signal in and the parasympathetic command to the pacemaker out: cut both of them on each side and the heart speeds up.', view: [0.7, 0.2, 0.7] },
+      { label: 'Sympathetic trunk', refs: ['Sympathetic trunk'], fact: 'The chain the fast pressure answer leaves by: noradrenaline on β₁ receptors of the pacemaker and the ventricle, and on α₁ receptors of the arterioles and veins.', view: BACK, inside: true },
+      { label: 'Sinoatrial (SA) node', refs: ['Sinoatrial (SA) node'], fact: 'The target of both arms of the reflex, and the reason the heart rate answers within a beat or two of a change in pressure.', view: [-0.8, 0.1, 0.7], inside: true },
+      { label: 'Kidney', refs: ['Kidney'], fact: 'Holds the juxtaglomerular cells, which release renin when its afferent arteriole is stretched less, when the macula densa sees less salt, or when β₁ receptors are driven; the long-term controller of blood pressure.', inside: true },
+      { label: 'Liver', refs: ['Liver'], fact: 'Makes and pours out angiotensinogen all the time: the substrate renin cuts to angiotensin I.', inside: true },
+      { label: 'Adrenal glands', refs: ['Suprarenal gland'], fact: 'Angiotensin II drives the zona glomerulosa of the cortex to make aldosterone, which puts more ENaC channels in the collecting duct and so keeps sodium and water.', inside: true },
+      { label: 'Posterior pituitary', refs: ['Neurohypophysis'], fact: 'Releases vasopressin when angiotensin II or a rise in plasma osmolality tells it to: water is kept in the collecting ducts, and in large amounts the arterioles narrow.', view: [0.8, 0.1, 0.6], inside: true },
+    ],
+    motion: { key: 'body:pressure:stand', loop: true, phases: [] },
+  },
+  {
+    // acid–base and the control of breathing: asked on the breathing-control state (bodymotion/acidbase.ts)
+    key: 'acidbase', label: 'Acid–base: buffer, chemoreceptors, compensation', view: FRONT, ghost: ['integumentary'],
+    scene: ['Respiratory system.g', 'Diaphragm', 'Medulla oblongata', 'Pons', 'Fourth ventricle', 'Vagus nerve (X)', 'Glossopharyngeal nerve (IX)', 'Internal carotid artery', 'Aortic arch', 'Kidney', 'Stomach'],
+    items: [
+      { label: 'Medulla oblongata', refs: ['Medulla oblongata'], fact: 'Holds the rhythm generator of breathing (the preBötzinger complex) and, on its ventral surface, the chemoreceptors that sense the hydrogen ions made there when CO₂ crosses into the cerebrospinal fluid.', view: [0.8, 0.1, -0.6], inside: true },
+      { label: 'Fourth ventricle', refs: ['Fourth ventricle'], fact: 'The fluid-filled space whose pH the central chemoreceptors read: CO₂ crosses the blood–brain barrier freely, H⁺ and HCO₃⁻ do not, so a rise in CO₂ acidifies this fluid and breathing speeds up.', view: [0.8, 0.1, -0.6], inside: true },
+      { label: 'Pons', refs: ['Pons'], fact: 'Holds the apneustic and pneumotaxic groups, which shape the pattern of breathing set by the rhythm generator below them.', view: [0.8, 0.1, -0.6], inside: true },
+      { label: 'Carotid body', refs: ['Internal carotid artery'], fact: 'A peripheral sensor at the fork of the common artery of the neck. It senses H⁺, CO₂ and, unlike the central ones, dissolved oxygen, answering strongly when PaO₂ falls to about 60 mmHg; it is about 15 % of the drive to breathe, and reports up cranial nerve IX.', view: [0.8, 0.1, 0.6], inside: true },
+      { label: 'Aortic bodies', refs: ['Aortic arch'], fact: 'The peripheral chemoreceptors of the chest, which report up cranial nerve X instead of cranial nerve IX.', inside: true },
+      { label: 'Vagus nerve (X)', refs: ['Vagus nerve (X)'], fact: 'Carries the lung stretch receptors\' signal that ends a large breath (the Hering–Breuer inflation reflex), as well as the chemoreceptor signal from the chest.', view: [0.7, 0.2, 0.7] },
+      { label: 'Diaphragm', refs: ['Diaphragm'], fact: 'What the rhythm finally reaches, by a nerve from the third to the fifth cervical segments; its contraction is the active part of a quiet breath, and blowing off CO₂ is how most of the body\'s acid leaves.', view: [0, -0.5, 1] },
+      { label: 'Kidney', refs: ['Kidney'], fact: 'Secretes H⁺ (as ammonium and on phosphate) and reclaims or sheds bicarbonate: the slow arm of pH control, taking days rather than minutes, and the only one that can remove a fixed acid.', inside: true },
+      { label: 'Stomach', refs: ['Stomach'], fact: 'Its parietal cells put a bicarbonate ion into the blood for every H⁺ they pump into the lumen, which is why prolonged vomiting leaves a metabolic alkalosis.', inside: true },
+    ],
+    motion: { key: 'body:acidbase:control', loop: true, phases: [] },
   },
   {
     // the path of air: the airflow drawn on the breathing motion (bodymotion/airflow.ts)
