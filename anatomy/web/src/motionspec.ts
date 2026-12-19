@@ -140,7 +140,8 @@ export interface TraceTrack {
   x: { label: string; unit: string; min: number; max: number };
   y: { label: string; unit: string; min: number; max: number };
   /** each line: its values over t, evenly spaced; with `xs` it is a loop of points instead (pressure against volume) */
-  series: { name: string; color: string; values: Curve; xs?: Curve }[];
+  /** `still`: a fixed line drawn dashed, with no dot moving along it (a relationship drawn beside a loop: the ESPVR) */
+  series: { name: string; color: string; values: Curve; xs?: Curve; still?: boolean }[];
   /** levels worth a dashed line and a word (threshold, resting potential) */
   marks?: { y: number; label: string }[];
   /** stretches of the y axis worth a bracket and a word (the volumes of a spirogram), drawn to the right of the plot in

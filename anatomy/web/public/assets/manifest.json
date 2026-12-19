@@ -16466,7 +16466,7 @@
    "budget": 360000,
    "source": "CardioVascular41.fbx",
    "meshes": 695,
-   "tris": 622726,
+   "tris": 624107,
    "bytes": 50285396,
    "excluded": [
     {
@@ -162668,9 +162668,9 @@
    ],
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 13768,
-   "tris": 13768,
-   "description": "A blind recess of the pericardial cavity behind the left atrium, open only downwards: the serous pericardium reflects round the four pulmonary veins and the inferior vena cava in one continuous line, and the pocket inside that line, between the right and left pulmonary veins and above the inferior vena cava, is the oblique sinus. Its front wall is the back of the left atrium; behind it lie the fibrous pericardium and then the oesophagus. It gives the left atrium room to swell. On CT it holds about 8 mL and is about 38 mm deep (medians, adults with atrial fibrillation). Drawn here as the space between the scanned left atrium and the sac, between the pulmonary veins and above the inferior vena cava: 7 mL in this model. Modelled in-house round the scanned heart and the atlas's vessels and diaphragm (pipeline/heart/pericardium.py); no open scan has a pericardium.",
+   "tris_source": 15148,
+   "tris": 15148,
+   "description": "A blind recess of the pericardial cavity behind the left atrium, open only downwards: the serous pericardium reflects round the four pulmonary veins and the inferior vena cava in one continuous line, and the pocket inside that line, between the right and left pulmonary veins and above the inferior vena cava, is the oblique sinus. Its front wall is the back of the left atrium; behind it lie the fibrous pericardium and then the oesophagus. It gives the left atrium room to swell. On CT it holds about 8 mL and is about 38 mm deep (medians, adults with atrial fibrillation). Drawn here as the space between the scanned left atrium and the sac, between the pulmonary veins and above the inferior vena cava: 9 mL in this model. Modelled in-house round the scanned heart and the atlas's vessels and diaphragm (pipeline/heart/pericardium.py); no open scan has a pericardium.",
    "file": "pericardium.glb",
    "color": [
     0.45,
@@ -162685,7 +162685,7 @@
     ],
     "max": [
      0.0365,
-     0.0251,
+     0.0305,
      1.3245
     ]
    }
@@ -162707,21 +162707,21 @@
    ],
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 23999,
-   "tris": 23999,
-   "description": "The sac round the heart and the roots of the great vessels. Two layers make up its wall: the tough outer fibrous pericardium and, lining it, the parietal layer of the serous pericardium, a smooth sheet of mesothelium; both are this one part. Round the roots of the great vessels the serous layer turns back on itself and covers the heart as the visceral layer, which is the epicardium: the heart's own glistening surface, not a separate part here. Between the two serous layers lies the pericardial cavity, a slit that normally holds 15 to 50 mL of serous fluid, so the heart can slide as it beats. The pericardium is 1 to 2 mm thick on CT.\n\nAttachments. Above, it is fused with the outer coat (adventitia) of the great vessels: here it ends on the ascending aorta and the pulmonary trunk at the level of the sternal angle, before the trunk divides and below the arch with its brachiocephalic trunk; on the superior vena cava where the azygos vein joins it; and on the four pulmonary veins and the inferior vena cava close to the heart. Its broad base is fused with the central tendon of the diaphragm. Weak sternopericardial ligaments tie its front to the back of the sternum (not drawn). It keeps the heart in place and stops it from overfilling.\n\nNerves. The fibrous and parietal layers are supplied by the phrenic nerves (C3 to C5), which run down its sides to the diaphragm; so pain from them can be felt at the top of the shoulder (the trapezius ridge), the skin of the same spinal segments. The visceral layer, the epicardium, is insensitive to pain.\n\nClinical. Pericarditis: sharp chest pain that is worse on breathing in and lying flat and eased by sitting up and leaning forward; a scratchy friction rub, often in three parts, at the left sternal edge; on the ECG, diffuse concave ST elevation with PR depression. Effusion and tamponade: fluid that gathers faster than the fibrous sac can stretch squeezes the heart so that it cannot fill. Beck's triad (low blood pressure, distended neck veins, muffled heart sounds), pulsus paradoxus (systolic pressure falling by more than 10 mmHg on breathing in) and electrical alternans (QRS complexes alternating in size); it is drained by pericardiocentesis, most often by a needle under the xiphoid process aimed at the left shoulder. Constrictive pericarditis: a thick, scarred, often calcified sac stops the ventricles filling late in diastole; Kussmaul's sign (the neck veins rise instead of fall on breathing in) and a pericardial knock, an early diastolic sound, earlier than a third heart sound would be.\n\nIn this model the sac is one see-through surface drawn round everything the beating heart passes through, a layer of fluid out from it: 3 mm from the heart and vessels at rest at the median, 11 mm at the 90th percentile. So it stands further from the heart than in life where the base of the heart moves most. It does not move with the heartbeat (the real fibrous pericardium is anchored) and moves with breathing. The atlas has no phrenic nerves or pericardiacophrenic vessels, so they are not shown on it. Modelled in-house round the scanned heart and the atlas's vessels and diaphragm (pipeline/heart/pericardium.py); no open scan has a pericardium.",
+   "tris_source": 24000,
+   "tris": 24000,
+   "description": "The sac round the heart and the roots of the great vessels. Two layers make up its wall: the tough outer fibrous pericardium and, lining it, the parietal layer of the serous pericardium, a smooth sheet of mesothelium; both are this one part. Round the roots of the great vessels the serous layer turns back on itself and covers the heart as the visceral layer, which is the epicardium: the heart's own glistening surface, not a separate part here. Between the two serous layers lies the pericardial cavity, a slit that normally holds 15 to 50 mL of serous fluid, so the heart can slide as it beats. The pericardium is 1 to 2 mm thick on CT.\n\nAttachments. Above, it is fused with the outer coat (adventitia) of the great vessels: here it ends on the ascending aorta and the pulmonary trunk at the level of the sternal angle, before the trunk divides and below the arch with its brachiocephalic trunk; on the superior vena cava where the azygos vein joins it; and on the four pulmonary veins and the inferior vena cava close to the heart. Its broad base is fused with the central tendon of the diaphragm. Weak sternopericardial ligaments tie its front to the back of the sternum (not drawn). It keeps the heart in place and stops it from overfilling.\n\nNerves. The fibrous and parietal layers are supplied by the phrenic nerves (C3 to C5), which run down its sides to the diaphragm; so pain from them can be felt at the top of the shoulder (the trapezius ridge), the skin of the same spinal segments. The visceral layer, the epicardium, is insensitive to pain.\n\nClinical. Pericarditis: sharp chest pain that is worse on breathing in and lying flat and eased by sitting up and leaning forward; a scratchy friction rub, often in three parts, at the left sternal edge; on the ECG, diffuse concave ST elevation with PR depression. Effusion and tamponade: fluid that gathers faster than the fibrous sac can stretch squeezes the heart so that it cannot fill. Beck's triad (low blood pressure, distended neck veins, muffled heart sounds), pulsus paradoxus (systolic pressure falling by more than 10 mmHg on breathing in) and electrical alternans (QRS complexes alternating in size); it is drained by pericardiocentesis, most often by a needle under the xiphoid process aimed at the left shoulder. Constrictive pericarditis: a thick, scarred, often calcified sac stops the ventricles filling late in diastole; Kussmaul's sign (the neck veins rise instead of fall on breathing in) and a pericardial knock, an early diastolic sound, earlier than a third heart sound would be.\n\nIn this model the sac is one see-through surface drawn round everything the beating heart passes through, a layer of fluid out from it: 4 mm from the heart and vessels at rest at the median, 9 mm at the 90th percentile. So it stands further from the heart than in life where the heart moves most: on an echocardiogram a space this wide would be read as an effusion, where normally the two layers are separated only by a film of fluid. It does not move with the heartbeat (the real fibrous pericardium is anchored) and moves with breathing; the beating heart is held inside it (never below its floor, still where it is fused to the vessels). The atlas has no phrenic nerves or pericardiacophrenic vessels, so they are not shown on it. Modelled in-house round the scanned heart and the atlas's vessels and diaphragm (pipeline/heart/pericardium.py); no open scan has a pericardium.",
    "file": "pericardium.glb",
    "opacity": 0.12,
    "bbox": {
     "min": [
-     -0.0418,
-     -0.0914,
-     1.2344
+     -0.0477,
+     -0.0904,
+     1.2318
     ],
     "max": [
-     0.0884,
-     0.0264,
-     1.3617
+     0.0877,
+     0.0311,
+     1.3611
     ]
    }
   },
@@ -163350,9 +163350,9 @@
   "heart.glb",
   "kidney.glb",
   "male.glb",
+  "pericardium.glb",
   "perineal_f.glb",
-  "perineum.glb",
-  "pericardium.glb"
+  "perineum.glb"
  ],
  "scans": {
   "protein": "micro-protein.glb",

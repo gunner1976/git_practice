@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { blob, rng, merge, V, tube, type MicroPart, type MicroScene, type Motion, type Vec3, through } from './kit.ts';
+import type { TraceTrack } from '../motionspec.ts';
 
 /**
  * The end of the airway: a respiratory bronchiole and an alveolar sac. In micrometres, then enlarged by one factor.
@@ -164,6 +165,22 @@ const B = {
   /** the share of the breath spent breathing in. measured: inspiration to expiration 1 to 2 in a person breathing spontaneously (Addison et al. 2024, IEEE J Transl Eng Health Med 12:721; https://doi.org/10.1109/JTEHM.2024.3496196), as in the whole body's quiet breath (breathing.ts, I_TO_E): a third */
   IN_SHARE: 1 / 3,
 };
+/**
+ * Surface tension, Laplace's law and surfactant. The pressure that holds a wet sphere of radius r open against a surface
+ * tension γ is P = 2γ / r (the Young–Laplace equation, as in Wikipedia, Pulmonary surfactant). Surface tension, mN/m, from
+ * the table in that article: water at 25 °C 70; surfactant at equilibrium at 36 °C 25; a healthy lung at total lung
+ * capacity 30, between 40 and 60 % of it 1 to 6 (3.5 used), below 40 % under 1 (0.5 used)
+ * (https://en.wikipedia.org/wiki/Pulmonary_surfactant). Surfactant is about half dipalmitoylphosphatidylcholine (DPPC),
+ * with SP-A to SP-D; it is made from about 26 weeks of gestation and reaches mature levels at about 35; a
+ * lecithin/sphingomyelin ratio below 2 to 1 is evidence of deficiency (Khawar, Marwaha and Griese, Surfactant, StatPearls,
+ * NBK546600). Compliance is the change of volume for a change of pressure, C = ΔV/ΔP; it is higher on the way out than on
+ * the way in at the same pressure (hysteresis); surfactant raises it, fibrosis lowers it (Edwards et al., Physiology,
+ * Pulmonary Compliance, StatPearls, NBK554517). Drawn: the alveolus is taken to be 100 µm in radius at total lung
+ * capacity (this scene's 200 µm across), so that its share of total lung capacity is (r / 100 µm)³
+ */
+const L = { WATER: 70, EQUILIBRIUM: 25, TLC: 30, MID: 3.5, LOW: 0.5, R_TLC_DRAWN: 100, DPPC_PCT: 50, MADE_WEEKS: 26, MATURE_WEEKS: 35, LS_RATIO: 2 };
+/** cm of water per pascal (1 cmH2O = 98.0665 Pa, by definition) */
+const CMH2O = 98.0665;
 function breath(): Motion {
   /** round the opened alveolus (the second of the first ring: its centre does not depend on chance) */
   const OPEN: [Vec3, Vec3] = [[-150, 20, 100], [30, 200, 275]];
@@ -180,8 +197,10 @@ function breath(): Motion {
         text: `Oxygen diffuses from the air of the alveolus, where its partial pressure is about ${B.O2[0]} mm Hg, into blood arriving at about ${B.O2[1]}: through the thin type I cell, the fused basement membranes and the capillary wall, half a micrometre in all. A red cell spends about ${B.TRANSIT} s in the capillary and is fully loaded within the first ${B.LOADED} s, so there is time to spare, even in exercise.` },
       { at: 0.55, name: 'Carbon dioxide crosses into the air', frame: OPEN, from: [0.2, 0.75, 0.6],
         text: `Carbon dioxide goes the other way, from blood at about ${B.CO2[0]} mm Hg to alveolar air at about ${B.CO2[1]}. The gradient is small, but carbon dioxide is about 20 times more soluble than oxygen, so it crosses just as fast. Each gas follows its own partial pressure gradient; neither is pumped.` },
-      { at: 0.78, name: 'Breathing out: elastic recoil', look: ['Elastic fibres', 'Alveoli', 'Type II cells'],
+      { at: 0.66, name: 'Breathing out: elastic recoil', look: ['Elastic fibres', 'Alveoli', 'Type II cells'],
         text: 'Quiet breathing out takes no muscle work. The diaphragm relaxes, and the stretched elastic fibres and the surface tension of the film of water lining the alveoli pull the lung back; pressure in the alveoli rises just above atmospheric and the air leaves. Surfactant from the type II cells lowers that surface tension, so the alveoli do not collapse at the end of the breath.' },
+      { at: 0.84, name: 'Surface tension, Laplace and surfactant', look: ['Type II cells', 'Alveoli'],
+        text: `The film of water lining each alveolus pulls it smaller, with a pressure P = 2T / r (Laplace's law, the graph): the smaller the alveolus, the higher the pressure, so with plain water (T about ${L.WATER} mN/m) small alveoli would empty into large ones and collapse. Surfactant, made by the type II cells (about half of it the phospholipid DPPC, with the proteins SP-A to SP-D), lowers T, and lowers it most as the alveolus shrinks and its molecules crowd together: about ${L.TLC} mN/m at full inflation, ${L.MID - 2.5} to ${L.MID + 2.5} at half, under 1 below that. So P falls as r falls, small and large alveoli stay open together, and the lungs are easier to stretch: higher compliance (C = ΔV/ΔP). Compliance is higher breathing out than breathing in at the same pressure (hysteresis); it is low in fibrosis (stiff lungs) and high in emphysema (lost elastic recoil). Babies born before surfactant is mature (it is made from about ${L.MADE_WEEKS} weeks and mature at about ${L.MATURE_WEEKS}) get neonatal respiratory distress syndrome: a lecithin/sphingomyelin ratio in amniotic fluid below ${L.LS_RATIO} to 1 warns of it; steroids before birth and surfactant into the airway treat it.` },
     ],
     tracks: () => {
       if (!sac) alveolus();
@@ -206,11 +225,24 @@ function breath(): Motion {
         { kind: 'flow', name: 'Air', paths: air.map((p) => [...p].reverse()), count: 70, radius: 4, spread: 14, colors: [[0.75, 0.9, 1]], emit: [B.IN_SHARE + 0.02, 0.9], life: 0.14 },
         { kind: 'flow', name: 'Oxygen (O₂)', paths: o2, count: 90, radius: 3.6, spread: 4, colors: [[0.6, 0.95, 1], [1, 0.5, 0.45]], laps: 3 },
         { kind: 'flow', name: 'Carbon dioxide (CO₂)', paths: co2, count: 70, radius: 3.6, spread: 4, colors: [[0.75, 0.6, 1], [1, 0.9, 0.35]], laps: 3 },
+        laplace(),
       ];
     },
   };
 }
 const BR = () => A.BRONCHIOLE / 2;
+/** Laplace's law for one alveolus, P = 2T / r, against its radius: with water, with surfactant at equilibrium, and with surfactant as the alveolus shrinks (T falling with the share of total lung capacity, as in L above); cm of water */
+function laplace(): TraceTrack {
+  const rs = Array.from({ length: 29 }, (_, k) => 30 + k * 2.5), P = (T: number, r: number) => (2 * T * 1e-3) / (r * 1e-6) / CMH2O;
+  const share = (r: number) => (r / L.R_TLC_DRAWN) ** 3, Tlung = (r: number) => { const f = share(r); return f >= 1 ? L.TLC : f >= 0.6 ? L.MID + (L.TLC - L.MID) * (f - 0.6) / 0.4 : f >= 0.4 ? L.LOW + (L.MID - L.LOW) * (f - 0.4) / 0.2 : L.LOW; };
+  return { kind: 'trace', title: "Laplace's law in one alveolus (P = 2T/r)", x: { label: 'Radius (full lung at 100)', unit: 'µm', min: 30, max: 100 }, y: { label: 'pressure to keep it open', unit: 'cmH₂O', min: 0, max: 50 }, height: 112,
+    marks: [{ y: +P(L.WATER, L.R_TLC_DRAWN).toFixed(1), label: 'water, r 100 µm' }],
+    series: [
+      { name: `Water (${L.WATER} mN/m)`, color: '#7fb8ff', values: rs.map((r) => P(L.WATER, r)), xs: rs, still: true },
+      { name: `Surfactant at equilibrium (${L.EQUILIBRIUM} mN/m)`, color: '#e0c060', values: rs.map((r) => P(L.EQUILIBRIUM, r)), xs: rs, still: true },
+      { name: 'Surfactant in a breathing lung', color: '#8fe08a', values: rs.map((r) => P(Tlung(r), r)), xs: rs, still: true },
+    ] };
+}
 /** the venule's path, µm: from the far side of the sac out and down to the edge of the acinus (where the septum would be), not back along the airway. Drawn to the rule in A above */
 const VENULE: Vec3[] = [[470, -230, 120], [560, -400, 170], [600, -640, 190], [620, -900, 170]];
 

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, type MicroPart, type MicroScene, type Motion, type Vec3 } from './kit.ts';
+import { blob, rng, merge, V, tube, type MicroPart, type MicroScene, type Motion, type Vec3 } from './kit.ts';
 
 /**
  * Blood, in a small vein. In micrometres, then enlarged by one factor. "reference": the usual value of haematology
@@ -30,6 +30,10 @@ const D = {
   FAHRAEUS: [1.7, 0.415, 0.6, 0.011] as [number, number, number, number],
   /** the red cells are packed into the far half of the venule only (the near half is left as plasma so the white cells can be seen). How hard the placing tries before it stops: drawn */
   PACK_TRIES_DRAWN: 100000,
+  /** anaemia. measured: haemoglobin below 13.0 g/dL in adult men and 12.0 in non-pregnant women (2024 WHO cutoffs); by mean cell volume, microcytic below 80 fL, normocytic 80 to 100; iron deficiency is the commonest cause worldwide, its cells "microcytic, hypochromic ... characterized by increased central pallor" (Regalla, Killeen and Khurana, Anemia, StatPearls 2026, NBK499994). The iron-deficient cell drawn holds MICROCYTE_FL_DRAWN fL, its central pallor drawn wider */
+  HB_MEN: 13, HB_WOMEN: 12, MCV_MICRO: 80, MCV_MACRO: 100, MICROCYTE_FL_DRAWN: 70,
+  /** sickle cell disease. measured: hemoglobin S results from "a single nucleotide substitution in HBB that replaces glutamic acid with valine at position 6 of the β-globin chain"; "Under conditions of reduced oxygen tension, deoxygenated HbS polymerizes, causing erythrocyte deformation, increased rigidity, hemolysis, and vaso-occlusion"; fetal haemoglobin "inhibits HbS polymerization"; dehydrated cells sickle more readily; the carrier state gives partial protection against falciparum malaria (Mangla, Agarwal and Penney, Sickle Cell Disease, StatPearls 2026, NBK482164); "Erythrocytes live up to 120 days" (OpenStax Anatomy and Physiology 2e, 18.3). The sickled cell's length and the number of fibres are drawn */
+  RBC_DAYS: 120, SICKLE_LENGTH_DRAWN: 11, FIBRES_DRAWN: 7,
 };
 /** Mean cell volume, fL (= µm³): computed from OpenStax's male means, haematocrit over count: 0.47 / 5.4 million per µL = 87 fL. The disc drawn here (the profile in blood() below) holds 87 µm³, computed from its own shape */
 /** one platelet to about 20 red cells (as the facts line says: 150,000 to 450,000 per µL against about 5 million) */
@@ -98,6 +102,18 @@ function blood() {
   const chute = new THREE.LatheGeometry([[0, 2.2], [1.1, 2.0], [2.0, 1.3], [2.55, 0], [2.6, -1.6], [2.35, -2.2], [2.05, -1.6], [1.6, -0.2], [0.9, 0.7], [0, 1.0]].map(([r, y]) => new THREE.Vector2(Math.max(1e-3, r), y)), 16).rotateZ(-Math.PI / 2);
   const inCap: THREE.BufferGeometry[] = [];
   for (let x = -L / 2 + 2.5; x <= L / 2 - D.SPACING_DRAWN - 2; x += D.SPACING_DRAWN) inCap.push(chute.clone().translate(x, CY, CZ));
+  // a sickled cell floating in the plasma of the near half, its front cut away to show the fibres of polymerised HbS lying
+  // along it; and an iron-deficient red cell beside it, smaller and paler, with a wider central pallor
+  const sickleAt = V(14, -12, 9), Rc = D.SICKLE_LENGTH_DRAWN * 0.75, th = (D.SICKLE_LENGTH_DRAWN / 2) / Rc, rMax = D.RBC[1] * 0.75;
+  const arc = (s: number, off = 0, a = 0): THREE.Vector3 => { const t = -th + 2 * th * s, rr2 = Rc + off * Math.cos(a); return V(sickleAt.x + rr2 * Math.sin(t), sickleAt.y - Rc + rr2 * Math.cos(t), sickleAt.z + off * Math.sin(a)); };
+  const thick = (s: number) => rMax * Math.sin(Math.PI * s) ** 0.7 + 0.08;
+  const sickle = (() => { const pos: number[] = [], idx: number[] = [], NS = 28, NA = 12; for (let i = 0; i <= NS; i++) for (let j = 0; j <= NA; j++) { const a = Math.PI + (j / NA) * Math.PI, p = arc(i / NS, thick(i / NS), a); pos.push(p.x, p.y, p.z); } for (let i = 0; i < NS; i++) for (let j = 0; j < NA; j++) { const a = i * (NA + 1) + j, b = a + NA + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; })();
+  const fibres: THREE.BufferGeometry[] = [];
+  for (let k = 0; k < D.FIBRES_DRAWN; k++) { const a = Math.PI * (1.1 + 0.8 * (k / (D.FIBRES_DRAWN - 1))), f = 0.55 * ((k % 3) / 2 + 0.3); fibres.push(tube(Array.from({ length: 9 }, (_, i) => { const s = 0.12 + (0.76 * i) / 8; return arc(s, thick(s) * f, a); }), 0.16, 5, 2)); }
+  const microAt = V(16, 12, 12), mScale = Math.cbrt(D.MICROCYTE_FL_DRAWN / MCV_FL), mprof: THREE.Vector2[] = [];
+  for (let k = 0; k <= 12; k++) { const x = (k / 12) * rr * mScale, t = x / (rr * mScale), h = (D.RBC[1] / 2) * mScale * (0.2 + 0.8 * Math.sin(Math.min(1, t * 1.15) * Math.PI / 2) ** 3) * Math.sqrt(Math.max(0, 1 - t ** 6)); mprof.push(new THREE.Vector2(Math.max(1e-3, x), h)); }
+  for (let k = 12; k >= 0; k--) mprof.push(new THREE.Vector2(mprof[k].x, -mprof[k].y));
+  const microcyte = new THREE.LatheGeometry(mprof, 16).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), V(0.3, 0.2, 1).normalize())).translate(microAt.x, microAt.y, microAt.z);
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
   const um = (v: number) => `${v} µm`, W = Object.fromEntries(whites.map((w) => [w.key, w]));
   const lab = (k: string) => at(W[k].at.clone().add(V(-W[k].r * 0.75, W[k].r * 0.4, W[k].r * 0.5)));
@@ -132,6 +148,15 @@ function blood() {
     { id: 'micro-bl-capillary', name: 'Capillary wall', kind: `lumen ${um(D.CAPILLARY)} across`, cls: 'vein', color: [0.5, 0.3, 0.42], geometry: fin(capWall), open: true, label: at(V(L * 0.3, CY + CR * 0.4, CZ - CR)),
       clue: 'The narrowest vessel, its wall a single layer of cells and their basement membrane: where gases, nutrients and wastes cross between blood and tissue.',
       description: `The smallest blood vessel, 5 to 10 µm across: a single layer of endothelial cells on a basement membrane, with no muscle. Its thin wall and the slow flow make it the place of exchange: oxygen, carbon dioxide, glucose and wastes diffuse across it, and fluid is filtered out at its arterial end and partly drawn back at its venous end (the Starling forces). Capillaries drain into venules like the one above. Half of it is drawn.` },
+    { id: 'micro-bl-sickle', name: 'Sickled red cell (HbS)', kind: 'β-globin Glu6Val · cut open', cls: 'artery', color: [0.55, 0.06, 0.1], geometry: fin(sickle), open: true, label: at(arc(0.5, rMax, Math.PI * 1.5)),
+      clue: 'A red cell bent into a stiff crescent: one changed amino acid in its haemoglobin lets the molecules stack into long fibres when they give up their oxygen.',
+      description: `Sickle cell disease: a single base change in the β-globin gene (HBB) puts valine in place of glutamic acid at position 6, making haemoglobin S. When HbS gives up its oxygen the molecules stick to one another and polymerise into long fibres that stretch the cell into a stiff crescent (the sickle). The rigid cells block small vessels (vaso-occlusion: pain crises, acute chest syndrome, stroke, a spleen destroyed by infarcts in childhood) and break up early (haemolysis: a red cell normally lives up to ${D.RBC_DAYS} days). It is inherited recessively: with one copy (sickle trait) a person is usually well, and partly protected against falciparum malaria, which is why the gene is common in sub-Saharan Africa. Low oxygen, dehydration and acidosis make it sickle; fetal haemoglobin (HbF) blocks the polymer, which is why symptoms begin as HbF falls after birth and why hydroxyurea, which raises HbF, helps (Mangla et al., StatPearls; OpenStax 18.3). Its front is cut away to show the fibres; its length is drawn.` },
+    { id: 'micro-bl-hbs', name: 'HbS polymer fibres', kind: 'deoxygenated HbS · drawn far too thick', cls: 'nerve', color: [0.95, 0.75, 0.55], geometry: fin(merge(fibres)), label: at(arc(0.3, 0, Math.PI)),
+      clue: 'Long rods built of the altered haemoglobin, stacked molecule on molecule once it has let go of its oxygen. They are what bends the cell.',
+      description: 'Fibres of polymerised deoxy-haemoglobin S lying along the cell. The valine at position 6 of each β chain sits on the surface of the molecule and, when the molecule is deoxygenated, fits into a pocket on its neighbour, so the molecules line up into long fibres; they lie side by side and force the cell into its crescent. Given oxygen again they can melt, but repeated sickling damages the membrane until the cell stays sickled. Each fibre is a strand of haemoglobin molecules, far thinner than can be drawn beside a cell: drawn hugely too thick, and only a few of them.' },
+    { id: 'micro-bl-microcyte', name: 'Iron-deficient red cell', kind: `microcytic, hypochromic · about ${D.MICROCYTE_FL_DRAWN} fL`, cls: 'artery', color: [0.86, 0.45, 0.42], geometry: fin(microcyte), label: at(microAt.clone().add(V(0, 3.2, 1))),
+      clue: 'A red cell from a body short of iron: smaller than its neighbours, with less of its oxygen-carrying protein, so it looks pale with a wide pale centre.',
+      description: `Anaemia is too little haemoglobin: below ${D.HB_MEN} g/dL in men and ${D.HB_WOMEN} g/dL in non-pregnant women (2024 WHO cutoffs). It is sorted by the size of the cells, the mean cell volume: microcytic below ${D.MCV_MICRO} fL, normocytic ${D.MCV_MICRO} to ${D.MCV_MACRO}, macrocytic above. The commonest cause in the world is lack of iron (blood loss, poor intake or absorption): without iron too little haem is made, so the cells are small (microcytic) and pale (hypochromic), with a wider central pallor, as drawn here (${D.MICROCYTE_FL_DRAWN} fL against ${Math.round(MCV_FL)} fL for the normal cells round it). Lack of vitamin B12 or folate gives large cells instead (megaloblastic, macrocytic). Less haemoglobin carries less oxygen however well each molecule binds it: the oxygen saturation stays normal while the oxygen content falls (Regalla et al., StatPearls; OpenStax 18.3).` },
     { id: 'micro-bl-wall', name: 'Vessel wall (endothelium)', kind: `a venule ${um(D.VESSEL)} across`, cls: 'vein', color: [0.45, 0.25, 0.4], geometry: fin(wall), open: true, label: at(V(-L * 0.3, VR * 0.7, -VR * 0.7)),
       clue: 'A single layer of flat cells lining the heart and every tube that carries blood. White cells squeeze out between these cells to reach an infection.',
       description: 'The single layer of flat cells that lines every vessel. Here, in the small veins just after the capillaries, white cells leave the blood: they roll, stick and squeeze between the endothelial cells (diapedesis), drawn by chemical signals from the infected tissue. Half of the vessel is drawn.' },
@@ -141,6 +166,7 @@ function blood() {
     `Haematocrit: the blood's is ${Math.round(D.HCT_FEMALE * 100)} % in women and ${Math.round(D.HCT_MALE * 100)} % in men on average (OpenStax). In a ${D.VESSEL} µm vessel fewer cells are present at any moment than in the blood that flows out of it (the Fåhræus effect: the cells crowd to the fast middle and leave a cell-poor layer of plasma at the wall), about ${Math.round(HCT_TUBE * 100)} % for a blood haematocrit of ${Math.round(HCT_BLOOD * 100)} % (computed by the formula of Pries et al. 1990). The far half of this venule is packed with ${cells.length} red cells of ${Math.round(MCV_FL)} µm³ each: ${Math.round(hctDrawn * 100)} % of its volume${hctDrawn < HCT_TUBE - 0.01 ? ' (the packing, done at random, jams a little short of the target)' : ''}. The near half is left as plasma, a cut-away, so the white cells can be seen. Plasma is the rest: water, proteins (albumin, antibodies, clotting factors), salts, nutrients, hormones, wastes.`,
     `The white cells are not in proportion: one of each kind is drawn among ${cells.length} red cells, where in life there is about one white cell to 700 red cells. Platelets are: about 1 to 20 red cells.`,
     'Simplified: the white cells are balls with a quarter cut away; their granules are not drawn.',
+    `Two cells are not from healthy blood: a sickled cell (cut open to show its HbS fibres, which are drawn hugely too thick) and an iron-deficient cell (${D.MICROCYTE_FL_DRAWN} fL, against ${Math.round(MCV_FL)} fL): they would not be found in the same blood, and are put here to compare with the normal discs.`,
     `The capillary below is ${D.CAPILLARY} µm across, narrower than a red cell: there the cells pass in single file, folded into parachutes (their shape is drawn; their spacing, ${D.SPACING_DRAWN} µm, is drawn, where in life the plasma gaps between them are irregular).`,
   ];
   return { parts, facts };
@@ -162,20 +188,25 @@ function flow(): Motion {
     phases: [
       { at: 0, name: 'Single file through a capillary', frame: cap,
         text: `The capillary (${D.CAPILLARY} µm) is narrower than a red cell (${D.RBC[0]} µm), so the cells go through one at a time, each folded by the flow into a cup or parachute shape with its rounded nose forward, at about ${D.CELL_SPEED / 1000} mm/s. A cell without a nucleus, with a flexible membrane skeleton, can do this; a stiff one (a sickled cell) can stick and block the vessel.` },
-      { at: 0.5, name: 'Exchange with the tissue', frame: cap,
+      { at: 0.4, name: 'Exchange with the tissue', frame: cap,
         text: 'Squeezed against the thin wall, the haemoglobin passes within a micrometre or two of the tissue; plasma trapped between the cells is stirred as they move. Oxygen diffuses out down its gradient and carbon dioxide in. Beyond the capillary bed the cells spring back into biconcave discs and the capillaries drain into venules like the one above.' },
+      { at: 0.65, name: 'Sickle cell disease', look: ['Sickled red cell (HbS)', 'HbS polymer fibres'],
+        text: 'One changed amino acid (valine for glutamic acid at position 6 of β-globin) makes haemoglobin S. Where oxygen is low, as in a capillary like this one, deoxygenated HbS polymerises into fibres that bend the cell into a stiff crescent. Stiff cells jam the narrow vessels (vaso-occlusion) and are destroyed early (haemolytic anaemia). Fetal haemoglobin stops the polymer: hydroxyurea works by raising it.' },
+      { at: 0.82, name: 'Anaemia: too little haemoglobin', look: ['Iron-deficient red cell', 'Red blood cells'],
+        text: `Anaemia is haemoglobin below ${D.HB_MEN} g/dL in men or ${D.HB_WOMEN} in women. Sort it by cell size (mean cell volume): small and pale cells (below ${D.MCV_MICRO} fL) in iron deficiency, the commonest cause, and in thalassaemia; large cells in B12 or folate lack. Each cell carries less, so the blood carries less oxygen though the saturation of what haemoglobin there is stays normal; the heart beats faster to make up.` },
     ],
     tracks: [
       { kind: 'keys', part: 'Red cells in a capillary', keys: [{ at: 0, pos: [0, 0, 0] }, { at: 1, pos: [D.SPACING_DRAWN, 0, 0], ease: 'linear' }] },
-      { kind: 'readout', items: [{ label: 'Red cell speed', unit: 'mm/s', text: String(D.CELL_SPEED / 1000) }, { label: 'Capillary lumen', unit: 'µm', text: String(D.CAPILLARY) }, { label: 'Red cell', unit: 'µm', text: String(D.RBC[0]) }],
-        note: 'Measured values (OpenStax; human nailfold capillaries); the spacing and the cells\' shapes are drawn.' },
+      { kind: 'readout', items: [{ label: 'Red cell speed', unit: 'mm/s', text: String(D.CELL_SPEED / 1000) }, { label: 'Capillary lumen', unit: 'µm', text: String(D.CAPILLARY) }, { label: 'Red cell', unit: 'µm', text: String(D.RBC[0]) },
+        { label: 'Mean cell volume', unit: 'fL', text: String(Math.round(MCV_FL)) }, { label: 'Anaemia below (men / women)', unit: 'g/dL', text: `${D.HB_MEN} / ${D.HB_WOMEN}` }, { label: 'Microcytic below', unit: 'fL', text: String(D.MCV_MICRO) }],
+        note: 'Measured values (OpenStax; human nailfold capillaries; the WHO cutoffs as given in StatPearls); the mean cell volume is computed from OpenStax\'s haematocrit and count; the spacing and the cells\' shapes are drawn.' },
     ],
   };
 }
 
 export const scene: MicroScene = {
   key: 'blood', title: 'Blood', view: [0.3, 0.3, 1], study: ['circulatory', 'immune'], build: blood, motion: flow(),
-  names: ["Red blood cells", "Platelets", "Neutrophil", "Lymphocyte", "Monocyte", "Eosinophil", "Basophil", "Nuclei of the white cells", "Red cells in a capillary", "Capillary wall", "Vessel wall (endothelium)"],
+  names: ["Red blood cells", "Platelets", "Neutrophil", "Lymphocyte", "Monocyte", "Eosinophil", "Basophil", "Nuclei of the white cells", "Red cells in a capillary", "Capillary wall", "Sickled red cell (HbS)", "HbS polymer fibres", "Iron-deficient red cell", "Vessel wall (endothelium)"],
   of: () => false,
-  blurb: 'Blood in a small vein, its far half packed with red cells to a real haematocrit: red cells, platelets, and one of each kind of white cell cut open to show its nucleus; below it a capillary, where red cells pass in single file.',
+  blurb: 'Blood in a small vein, its far half packed with red cells to a real haematocrit: red cells, platelets, and one of each kind of white cell cut open to show its nucleus; a sickled cell and an iron-deficient one to compare; below it a capillary, where red cells pass in single file.',
 };

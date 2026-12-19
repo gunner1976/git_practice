@@ -1060,7 +1060,7 @@ export class PlayerUi {
       g.innerHTML = `<div class="pl-title"></div><div class="pl-plot"${tr.height ? ` style="height:${Math.round(tr.height)}px"` : ''}><canvas></canvas>${tr.drawn ? '<canvas class="pl-over"></canvas>' : ''}<i class="pl-cursor"></i></div>`;
       (g.querySelector('.pl-title') as HTMLElement).textContent = `${tr.title} · ${tr.y.label}${tr.y.unit ? ` (${tr.y.unit})` : ''} against ${tr.x.label.toLowerCase()}${tr.x.unit ? ` (${tr.x.unit})` : ''}`;
       const plot = g.querySelector('.pl-plot') as HTMLElement, dots: HTMLElement[] = [];
-      for (const s of tr.series) { const d = document.createElement('i'); d.className = 'pl-dot'; d.style.background = s.color; plot.appendChild(d); dots.push(d); }
+      for (const s of tr.series) { const d = document.createElement('i'); d.className = 'pl-dot'; d.style.background = s.color; d.hidden = !!s.still; plot.appendChild(d); dots.push(d); }
       const cursor = g.querySelector('.pl-cursor') as HTMLElement;
       cursor.hidden = tr.series.some((s) => s.xs);
       this.graphs.appendChild(g);
@@ -1083,9 +1083,9 @@ export class PlayerUi {
     const lines = (g: CanvasRenderingContext2D, alpha: number) => {
       for (const s of tr.series) {
         const n = s.values.length;
-        g.globalAlpha = alpha; g.strokeStyle = s.color; g.lineWidth = 1.6; g.lineJoin = 'round'; g.beginPath();
+        g.globalAlpha = alpha; g.strokeStyle = s.color; g.lineWidth = s.still ? 1.2 : 1.6; g.lineJoin = 'round'; g.setLineDash(s.still ? [4, 3] : []); g.beginPath();
         for (let k = 0; k < n; k++) { const x = X(s.xs ? s.xs[k] : tr.x.min + (k / (n - 1)) * (tr.x.max - tr.x.min)), y = Y(s.values[k]); if (k) g.lineTo(x, y); else g.moveTo(x, y); }
-        g.stroke(); g.globalAlpha = 1;
+        g.stroke(); g.globalAlpha = 1; g.setLineDash([]);
       }
     };
     const g = gr.canvas.getContext('2d')!;
