@@ -110,7 +110,7 @@ PERICARDIUM_TEXT = (
     'this one part. Round the roots of the great vessels the serous layer turns back on itself and covers the heart as '
     'the visceral layer, which is the epicardium: the heart\'s own glistening surface, not a separate part here. Between '
     'the two serous layers lies the pericardial cavity, a slit that normally holds ' + f'{FLUID_ML[0]} to {FLUID_ML[1]}' + ' mL of serous '
-    'fluid, so the heart can slide as it beats. The fibrous layer is ' + f'{THICK_MM[0]} to {THICK_MM[1]}' + ' mm thick on CT.\n\n'
+    'fluid, so the heart can slide as it beats. The pericardium is ' + f'{THICK_MM[0]} to {THICK_MM[1]}' + ' mm thick on CT.\n\n'
     'Attachments. Above, it is fused with the outer coat (adventitia) of the great vessels: here it ends on the ascending '
     'aorta and the pulmonary trunk at the level of the sternal angle, before the trunk divides and below the arch with '
     'its brachiocephalic trunk; on the superior vena cava where the azygos vein joins it; and on the four pulmonary veins '
