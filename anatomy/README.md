@@ -1140,9 +1140,9 @@ Open **Blood pressure control** from the list of organs (Explore) — or reach i
   stops exciting the cardiac vagal neurons of the nucleus ambiguus; the SA node speeds up, the ventricle contracts
   harder and the arterioles narrow, and the pressure is back within the measured 15 s.
 - **02 A rise in pressure** (30 s, real time): the same machinery the other way, ending with baroreflex resetting.
-- **03 Low blood volume: renin, angiotensin, aldosterone, ADH** (3 h, speeded up about 230 times): the juxtaglomerular
+- **03 Low blood volume: renin, angiotensin, aldosterone, ADH** (3 h 20 min, speeded up about 250 times): the juxtaglomerular
   cells of the afferent arteriole, the macula densa, β₁ drive; angiotensinogen from the liver; ACE on the endothelium of
-  the pulmonary circulation; angiotensin II's five actions; aldosterone from the zona glomerulosa (hours, through a
+  the pulmonary circulation; angiotensin II's six actions; aldosterone from the zona glomerulosa (hours, through a
   nuclear receptor) and ADH from the posterior pituitary.
 
 **Computed, not drawn:** mean arterial pressure (MAP = DP + ⅓(SP − DP)), cardiac output (rate × stroke volume) and total
@@ -1180,7 +1180,7 @@ breathing.ts's resting breath (15 a minute, 0.5 L, 150 mL dead space) gives exac
 shows; the rate of each state is the drawn choice and its **depth is then computed** from the PaCO₂ that disorder is
 defined by. The bicarbonates come from published compensation rules: +1 mmol/L per 10 mmHg acutely and +4 chronically
 (respiratory acidosis), Winter's formula 1.5 × HCO₃⁻ + 8 ± 2 (metabolic acidosis, with ketoacidosis as the example:
-pH < 7.3, HCO₃⁻ < 15), and 0.7 × HCO₃⁻ + 20 ± 5 (metabolic alkalosis). Time scales are stated throughout: buffers in
+pH < 7.3, HCO₃⁻ < 18), and 0.7 × HCO₃⁻ + 20 ± 5 (metabolic alkalosis). Time scales are stated throughout: buffers in
 seconds, the lungs in minutes to hours, the kidney in days. **Drawn or marked:** the carotid and aortic bodies, the
 central chemoreceptors on the ventral medulla, the preBötzinger complex, the phrenic nerve, and the red cell.
 
@@ -1194,7 +1194,7 @@ hypogastric plexus, the cord's anterior horn and central canal, and the pons (`o
 
 - **01 Kidneys at work** (real time: one cycle is the interval between ureteral waves, 60 / 4.7 s). Blood rides the renal
   arteries and their intrarenal branches in, and the intrarenal veins and renal veins out, at one kidney's flow over the
-  cross-section measured on each mesh (19.0 % of the resting cardiac output of 5.25 L/min, 998 mL/min: OpenStax table 20.3's shares applied to the heartbeat's own output, the one number circulation.ts, urinary.ts and pressure.ts share; OpenStax 25.5's "21 percent" of 5 L/min gives 1,050, within 5 %; kept between 2 and 60 cm/s). Urine trickles through
+  cross-section measured on each mesh (19.0 % of the resting cardiac output of 5.25 L/min, 996 mL/min: OpenStax table 20.3's shares applied to the heartbeat's own output, the one number circulation.ts, urinary.ts and pressure.ts share; OpenStax 25.5's "21 percent" of 5 L/min gives 1,050, about 5 % more; kept between 2 and 60 cm/s). Urine trickles through
   the minor and major calyces and the pelvis (a drawn 6 mm/s), then a ring of narrowing (`deform`, radial, on three straight
   pieces of each ureter) runs down at 3.8 cm/s with a bolus (a pulse) just ahead of it into the bladder. Rate 4.7 a
   minute and peak 19.8 mmHg measured in people, speed measured in dogs (Kondo 1969); the wave's shape is drawn; the two

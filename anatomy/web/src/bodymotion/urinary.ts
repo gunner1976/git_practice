@@ -40,10 +40,10 @@ import { RENAL_FLOW_REST_ML_MIN, RENAL_SHARE_REST } from './circulation.ts';
 // ---------------------------------------------------------------- the kidneys: blood and filtrate
 /** Cardiac output at rest, and the share that flows through the kidneys: one number across the app, taken from
  *  circulation.ts (OpenStax A&P 2e table 20.3, 1100 of 5800 mL/min = 19.0 %, applied to the heartbeat's own resting output
- *  of 5.25 L/min: 998 mL a minute). OpenStax 25.5 says instead "Cardiac output is about 5000 mL/minute, of which 21
+ *  of 5.25 L/min: 996 mL a minute). OpenStax 25.5 says instead "Cardiac output is about 5000 mL/minute, of which 21
  *  percent flows through the kidney" (1050 mL/min), and "Approximately 20 percent or one liter enters the kidneys to be
  *  filtered" (https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation): the three
- *  agree to within 5 %, and the table's share is used here so that this motion, the blood round the body and the pressure
+ *  agree to within about 5 %, and the table's share is used here so that this motion, the blood round the body and the pressure
  *  motion all show the same renal blood flow */
 const RENAL_SHARE = RENAL_SHARE_REST, RENAL_ML_MIN = RENAL_FLOW_REST_ML_MIN;
 /** Glomerular filtration rate, mL/min, and its range; and what it makes a day, L. measured: "about 125 mL/min filtrate produced in males (range of 90 to 140 mL/min) and 105 mL/min filtrate produced in females (range of 80 to 125 mL/min)"; "about 180 L/day in males and 150 L/day in females" (OpenStax A&P 2e, 25.5, as above) */
