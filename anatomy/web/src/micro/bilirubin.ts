@@ -50,6 +50,10 @@ const F = {
   BILE_L_DAY: 1,
   /** the bile-acid pool, g; how many times a day it goes round; share reabsorbed in the terminal ileum, per cent; lost in faeces and made anew from cholesterol, g a day. measured: "A bile acid pool of ~3 g", "recycled 4 to 12 times a day", "Most bile acids (95%) are reabsorbed in the brush border membrane of the terminal ileum", "Bile acids lost in the feces (~0.5 g/day) are replenished by de novo synthesis in the liver" (Chiang 2013, Compr Physiol 3:1191; https://pmc.ncbi.nlm.nih.gov/articles/PMC4422175/); "only about 5% of intestinal bile acids escaping reabsorption" (Dawson and Karpen 2015, J Lipid Res 56:1085; https://pmc.ncbi.nlm.nih.gov/articles/PMC4442867/) */
   POOL_G: 3, CYCLES_DAY: [4, 12] as [number, number], REABSORBED_PCT: 95, LOST_G_DAY: 0.5,
+  /** jaundice of the newborn: share of term and preterm babies, per cent; red cell life in the newborn, days; peak day; gone by, days; phototherapy light, nm. measured: "approximately 60% of term and 80% preterm newborns within the first week of life"; red cell lifespan "~80 days vs. ~120 days in adults"; "peaks between days 3 and 5"; resolves within two weeks in term infants; "The gut is essentially sterile in neonates at birth", so beta-glucuronidase deconjugates bilirubin, which is reabsorbed; phototherapy uses "blue-green light (wavelength 460–490 nm)", turning bilirubin into isomers excreted in bile and urine without conjugation (Wikipedia, Neonatal jaundice, opened, CC BY-SA; https://en.wikipedia.org/wiki/Neonatal_jaundice). "Lumirubin is a structural isomer of bilirubin, which is formed during phototherapy" (Wikipedia, Lumirubin, opened) */
+  NEWBORN_PCT: [60, 80] as [number, number], NEWBORN_RBC_DAYS: 80, PEAK_DAY: [3, 5] as [number, number], GONE_DAYS: 14, LIGHT_NM: [460, 490] as [number, number],
+  /** UGT1A1 in the newborn. measured: "newborn UGT1A1 enzyme activity remains less than 1% of adult activity" and "does not reach adult activity until 3 months of age" (Memon, Weinberger, Hegyi and Aleksunes 2016, Pediatr Res 79:378, "Inherited disorders of bilirubin clearance", full text opened; https://pmc.ncbi.nlm.nih.gov/articles/PMC4821713/) */
+  NEWBORN_UGT_PCT: 1, UGT_ADULT_MONTHS: 3,
 };
 
 /** the stations, x and y in micrometres (z is depth) */
@@ -117,7 +121,7 @@ function bilirubin() {
       description: 'Bilirubin leaves albumin at the sinusoidal membrane and enters the hepatocyte, helped by the organic anion transporting polypeptides OATP1B1 and OATP1B3, the same carriers that take up statins. Inside, it is held by binding proteins (ligandin) until it is conjugated. A failure of both OATPs (Rotor syndrome) gives a mild, harmless conjugated jaundice, because conjugated bilirubin that leaks back cannot be taken up again.' },
     { id: 'micro-bil-ugt', name: 'UGT1A1 (in the smooth ER)', kind: 'adds glucuronic acid: conjugation', cls: 'organ', color: [0.85, 0.75, 0.35], geometry: fin(merge(ser)), label: at(V(7, S.hep.y + 3, 4.5)),
       clue: 'An enzyme of the smooth endoplasmic reticulum that attaches two sugar acids to the pigment, so that it dissolves in water and can be excreted.',
-      description: `UDP-glucuronosyltransferase 1A1, in the endoplasmic reticulum, joins glucuronic acid to bilirubin (to a mono- and then a diglucuronide). "Conjugated" ("direct") bilirubin dissolves in water, so it can go into bile and, if it backs up into the blood, through the glomerulus into the urine (Vitek et al. 2023; Sticova and Jirsa 2013). Too little of it: Gilbert syndrome (a promoter variant, about ${F.GILBERT_PCT} per cent of Caucasians; mild unconjugated jaundice with fasting or illness, harmless); Crigler-Najjar syndrome (type I, no activity: severe, kernicterus; type II, low activity, helped by phenobarbital); and the physiological jaundice of newborns, whose enzyme is still immature.` },
+      description: `UDP-glucuronosyltransferase 1A1, in the endoplasmic reticulum, joins glucuronic acid to bilirubin (to a mono- and then a diglucuronide). "Conjugated" ("direct") bilirubin dissolves in water, so it can go into bile and, if it backs up into the blood, through the glomerulus into the urine (Vitek et al. 2023; Sticova and Jirsa 2013). In the newborn its activity is under ${F.NEWBORN_UGT_PCT} per cent of the adult\u2019s, reaching adult levels only at about ${F.UGT_ADULT_MONTHS} months (Memon et al. 2016): one cause of the jaundice of the newborn. Too little of it: Gilbert syndrome (a promoter variant, about ${F.GILBERT_PCT} per cent of Caucasians; mild unconjugated jaundice with fasting or illness, harmless); Crigler-Najjar syndrome (type I, no activity: severe, kernicterus; type II, low activity, helped by phenobarbital); and the physiological jaundice of newborns, whose enzyme is still immature.` },
     { id: 'micro-bil-mrp2', name: 'MRP2 (into bile)', kind: `conjugated bilirubin out · ${dr}`, cls: 'organ', color: [0.8, 0.85, 0.3], geometry: fin(mrp2), label: at(V(h1.x + 2, S.hep.y + 4, 6.5)),
       clue: 'An ATP-driven pump in the bile-facing membrane of the liver cell that sends the water-soluble pigment out into the smallest bile channel.',
       description: 'MRP2 (ABCC2), an ATP-binding cassette pump of the canalicular membrane, secretes conjugated bilirubin into bile, against a gradient; this is the slowest step of bilirubin\u2019s passage through the liver. When it is faulty (Dubin-Johnson syndrome) conjugated bilirubin backs up into the blood: a mild conjugated jaundice, with a characteristically black liver.' },
@@ -159,6 +163,7 @@ function bilirubin() {
     `Scale: the cells are drawn at about their own size, ${Math.round(U * 1e6)} times life size (the red cell ${B.RBC[0]} µm, the hepatocyte ${B.HEPATOCYTE} µm); the spleen, liver, gut and kidney are stations set close together, and the veins and ducts between them are drawn short and far too thin. In the body they are centimetres to a metre apart.`,
     'Off scale: haem, bilirubin, albumin, the bile acids and the carriers are beads and patches hundreds of times too large; the canaliculus is drawn twice as wide as it is; the kidney is a token and the gut a plain tube.',
     'Drawn, not scanned. The hepatocyte is opened at the front so that its inside shows.',
+    `The newborn: jaundice in about ${F.NEWBORN_PCT[0]} per cent of term and ${F.NEWBORN_PCT[1]} per cent of preterm babies in the first week, peaking on days ${F.PEAK_DAY[0]} to ${F.PEAK_DAY[1]} (Wikipedia, Neonatal jaundice); see the last step of the motion.`,
     `Bilirubin made a day: about ${F.MG_PER_KG_DAY} mg per kg (Roche and Kobos 2004), so about ${day} mg for a ${F.BODY_KG_DRAWN} kg adult (the weight is a choice); jaundice shows above about ${F.JAUNDICE_MG_DL[0]} to ${F.JAUNDICE_MG_DL[1]} mg/dL.`,
   ];
   return { parts, facts };
@@ -173,7 +178,9 @@ const SEQ = {
 function pigmentRoute(): Motion {
   const { U } = B, HC = B.HEPATOCYTE / 2, hx0 = S.hep.x - HC, hx1 = S.hep.x + HC, y = S.hep.y, g = S.gut;
   const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.75, glow = 0.55): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
-  const P = [0, 0.14, 0.28, 0.42, 0.58, 0.72, 0.86];
+  const P = [0, 0.13, 0.26, 0.39, 0.53, 0.66, 0.78], NB = 0.89;
+  // the same part lit a second time, in the newborn's step (more red cells broken, little UGT1A1, bilirubin free in the plasma)
+  const again = (t: Track): Track => { if (t.kind === 'keys') { const c = t.keys[1].color!, a = t.keys[1].tint!; t.keys.push({ at: NB, color: c, tint: 0 }, { at: NB + 0.015, color: c, tint: a }, { at: 0.99, color: c, tint: a }, { at: 1, color: c, tint: 0 }); } return t; };
   // the route of the pigment: macrophage, blood, hepatocyte, canaliculus, duct, gut, colon, out
   const blood: Vec3[] = [[S.mac.x + 3, S.mac.y - 3, 6], [S.mac.x + 10, S.mac.y - 2, 2], [-35, S.mac.y - 6, 1.5], [-20, S.mac.y - 4, 1.5], [hx0 - 2, y + 2, 4]];
   const liverPath: Vec3[] = [[hx0 - 2, y + 2, 4], [hx0 + 1, y + 4, 6], [-2, y + 2, 5], [3, y, 4.5], [hx1 - 1, y + 2, 5.5], [hx1 + 1.2, y, 4]];
@@ -182,11 +189,11 @@ function pigmentRoute(): Motion {
   const bileAcids: Vec3[] = [[hx1 + 1.2, y - 4, 4], [20, 0, 3], [14, g + 6, 2], [6, g + 1, 1], [S.ileum, g + B.DUCT_DRAWN * 0.9, 1.5], [S.ileum - 6, -6, -6], [-14, 0, -6], [-20, S.mac.y - 4, -3], [hx0 - 1, y - 8, 7.5], [0, y - 7, 5], [hx1 - 1, y - 3, 5.5], [hx1 + 1.2, y - 4, 4]];
   const bead = 1.1 * U;
   const tracks: Track[] = [
-    lit('Old red cell', [1, 0.3, 0.2], 0, 0.02, P[1] - 0.02, P[1] + 0.02),
+    again(lit('Old red cell', [1, 0.3, 0.2], 0, 0.02, P[1] - 0.02, P[1] + 0.02)),
     lit('Haem to biliverdin to bilirubin', [0.5, 1, 0.4], 0.04, 0.07, P[1] - 0.01, P[1] + 0.02),
-    lit('Albumin carrying bilirubin', [1, 0.85, 0.2], P[1] - 0.04, P[1], P[2] - 0.01, P[2] + 0.02),
+    again(lit('Albumin carrying bilirubin', [1, 0.85, 0.2], P[1] - 0.04, P[1], P[2] - 0.01, P[2] + 0.02)),
     lit('OATP uptake carriers', [1, 0.7, 0.3], P[2], P[2] + 0.02, P[2] + 0.07, P[2] + 0.1),
-    lit('UGT1A1 (in the smooth ER)', [1, 0.95, 0.4], P[2] + 0.03, P[2] + 0.06, P[3] - 0.01, P[3] + 0.02),
+    again(lit('UGT1A1 (in the smooth ER)', [1, 0.95, 0.4], P[2] + 0.03, P[2] + 0.06, P[3] - 0.01, P[3] + 0.02)),
     lit('MRP2 (into bile)', [0.9, 1, 0.35], P[3], P[3] + 0.02, P[3] + 0.07, P[3] + 0.1),
     lit('Colonic bacteria', [0.75, 1, 0.5], P[3] + 0.07, P[3] + 0.1, P[4] - 0.01, P[4] + 0.02),
     lit('Faeces: stercobilin', [0.6, 0.38, 0.18], P[3] + 0.1, P[3] + 0.12, P[4] - 0.01, P[4] + 0.02, 0.6),
@@ -196,7 +203,7 @@ function pigmentRoute(): Motion {
     // the three jaundices: the station at fault glows red
     lit('Macrophage (spleen)', [1, 0.35, 0.3], P[5], P[5] + 0.02, P[6] - 0.02, P[6]),
     lit('Hepatocyte', [1, 0.35, 0.3], P[6], P[6] + 0.015, P[6] + 0.06, P[6] + 0.07),
-    lit('Bile ducts (drawn short)', [1, 0.25, 0.2], P[6] + 0.07, P[6] + 0.085, 0.98, 1, 0.85),
+    lit('Bile ducts (drawn short)', [1, 0.25, 0.2], P[6] + 0.03, P[6] + 0.045, NB - 0.01, NB, 0.85),
     { kind: 'flow', name: 'Haem to bilirubin, on albumin (a marker)', paths: [blood], count: 10, radius: bead, colors: [[1, 0.2, 0.15], [0.45, 0.95, 0.35], [1, 0.8, 0.2], [1, 0.8, 0.2]], emit: [0.01, P[2] - 0.04], life: 0.1, brightness: 1.3 },
     { kind: 'flow', name: 'Bilirubin through the hepatocyte, conjugated (a marker)', paths: [liverPath], count: 8, radius: bead, colors: [[1, 0.8, 0.2], [1, 0.8, 0.2], [0.85, 1, 0.3]], emit: [P[2] + 0.01, P[3] - 0.02], life: 0.08, brightness: 1.3 },
     { kind: 'flow', name: 'Bilirubin to the gut, then stercobilin (a marker)', paths: [toGut], count: 10, radius: bead, colors: [[0.85, 1, 0.3], [0.85, 1, 0.3], [0.85, 0.85, 0.85], [0.55, 0.35, 0.15]], emit: [P[3] + 0.01, P[4] - 0.04], life: 0.08, brightness: 1.3 },
@@ -234,6 +241,8 @@ function pigmentRoute(): Motion {
         text: `Haemolysis (sickle cell disease, spherocytosis, G6PD deficiency, a transfusion reaction) makes more bilirubin than the liver can take up. Unconjugated bilirubin rises; there is no bilirubin in the urine (it is on albumin), but more urobilinogen is made, so urine urobilinogen is high and stools are dark. Jaundice shows above about ${F.JAUNDICE_MG_DL[0]} to ${F.JAUNDICE_MG_DL[1]} mg/dL.` },
       { at: P[6], name: 'Hepatic and post-hepatic jaundice', look: ['Hepatocyte', 'Bile ducts (drawn short)'],
         text: 'Hepatic: damaged hepatocytes (hepatitis, cirrhosis, drugs) take up, conjugate and secrete less, so both kinds of bilirubin rise and some bilirubin reaches the urine. Post-hepatic (obstructive): a gallstone in the common bile duct or a cancer of the head of the pancreas blocks bile; conjugated bilirubin backs up into the blood and the urine (dark urine), none reaches the gut (pale stools, little urobilinogen), and retained bile salts cause itching.' },
+      { at: NB, name: 'The newborn: physiological jaundice and blue light', look: ['Old red cell', 'UGT1A1 (in the smooth ER)', 'Albumin carrying bilirubin'],
+        text: `About ${F.NEWBORN_PCT[0]} per cent of term and ${F.NEWBORN_PCT[1]} per cent of preterm babies turn yellow in the first week. Unconjugated bilirubin rises for three reasons: more is made (a newborn has more red cells, and they live about ${F.NEWBORN_RBC_DAYS} days, not ${F.RBC_DAYS}); less is conjugated (UGT1A1 is under ${F.NEWBORN_UGT_PCT} per cent of the adult level, adult only at about ${F.UGT_ADULT_MONTHS} months); and more comes back from the gut (with few bacteria yet, β-glucuronidase strips conjugated bilirubin, which is reabsorbed). It appears after the first day, peaks on days ${F.PEAK_DAY[0]} to ${F.PEAK_DAY[1]} and is gone within about two weeks; jaundice in the first 24 hours is not physiological (think of haemolysis). Phototherapy: blue-green light of ${F.LIGHT_NM[0]} to ${F.LIGHT_NM[1]} nm, absorbed in the skin, turns bilirubin into isomers (lumirubin among them) that are excreted in bile and urine without conjugation. Too high, and bilirubin free of albumin crosses the immature blood-brain barrier into the basal ganglia and brainstem nuclei: kernicterus, with a dyskinetic cerebral palsy and deafness.` },
     ],
     tracks,
   };

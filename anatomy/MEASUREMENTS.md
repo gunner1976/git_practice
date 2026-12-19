@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (838 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks; no source was found for it in up to three searches (25 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (291)
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (842 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **reference**: the usual value of textbooks; no source was found for it in up to three searches (26 sizes)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (308)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -238,7 +238,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | how fast RNA polymerase II reads, kilobases a minute | `POLII_KB_MIN: [1.25, 3.13]` | median 1.25 kb/min in three human cell lines and about 1.75 in two others by BruDRB-seq (BioNumbers 111271; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111271); median 3.13 kb/min in HEK293 cells by another assay (BioNumbers 111212) | measured |
 | the ends of an intron, and the share of human genes that are spliced in more than one way | `ALT_SPLICED: 95` | almost every intron begins GU and ends AG, with a branch-point adenine about 20 to 50 bases before the end; about 95 per cent of human genes with more than one exon are alternatively spliced | reference |
 
-## Gene regulation: operons, enhancers and chromatin
+## Gene regulation: operons, enhancers, chromatin and microRNA
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
@@ -904,6 +904,23 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the surface epithelium (non-keratinised stratified squamous), the reticulated epithelium of the crypt, the crypt's lumen and depth, the capsule. All drawn | `SURFACE_DRAWN: 150, RETIC_DRAWN: 60, LUMEN_DRAWN: 90, DEPTH_DRAWN: 1250, CAPSULE_DRAWN: 50` |  | choice |
 | an M cell, and a high endothelial venule, across. Drawn | `MCELL_DRAWN: 14, HEV_DRAWN: 30` |  | choice |
 
+## Peyer's patch and secretory IgA
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 2000 times life size | `U: 2e-3` |  | choice |
+| the lining cells, tall | `CELL_H: 33` | surface epithelium 35 +/- 1.9 um high in normal duodenal biopsies (Das et al. 2019, Intest Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC6667359/), 33 um as in the villus scene | measured |
+| a lining cell drawn wide. A drawing choice: real enterocytes are narrower columns | `CELL_W_DRAWN: 9` |  | choice |
+| a lymphocyte, across | `LYMPHOCYTE: 8` | small lymphocytes 6-9 um (Histology Guide (Sorenson and Brelje), blood smear MH 033hr; https://histologyguide.com/slideview/MH-033hr-blood-smear/07-slide-1.html), as in the blood scene | measured |
+| a plasma cell, long and across | `PLASMA: [14, 10]` | about 14 by 10 um (Junqueira, Basic Histology), as in the plasma cell scene | reference |
+| a dendritic cell's body, across. A drawing choice, as in the hypersensitivity scene | `DENDRITIC_DRAWN: 9` |  | choice |
+| the follicle under the dome: its radius, how far below the lining its top lies, and how deep the section of it is drawn. A drawing choice: a follicle is hundreds of micrometres across (the tonsil scene draws 500 um), so only the top of a section through it is drawn | `FOLLICLE_R_DRAWN: 230, FOLLICLE_TOP_DRAWN: 22, SECTION_DEPTH_DRAWN: 112` |  | choice |
+| the germinal centre's share of the follicle's width. A drawing choice, as in the tonsil scene (0.6) | `GC_SHARE_DRAWN: 0.6` |  | choice |
+| how high the dome rises over its span. A drawing choice | `DOME_DRAWN: 5` |  | choice |
+| a bacterium of the gut, long and across. A drawing choice: rods of 1-3 um are typical (as in the bilirubin scene) | `BACTERIUM_DRAWN: [2.6, 0.9]` |  | choice |
+| an antibody or receptor drawn across. A drawing: an antibody is about 10 nm, so these are about a hundred times too large | `BEAD_DRAWN: 1.0` |  | choice |
+| the lymph vessel leaving the patch, across. A drawing choice | `LYMPH_DRAWN: 14` |  | choice |
+
 ## Spleen: white and red pulp
 
 | Size | In the model | Published | Status |
@@ -1006,6 +1023,19 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the strip of membrane drawn: from, to (x), and how far it runs back from the plane it is cut along: a choice | `STRIP_DRAWN: [-23, 17.6, 5]` |  | choice |
 | a lipid as drawn (as in the scene "Cell membrane"): radius of its head, of a tail, and of a rod that stands for a missing stretch of chain (nm): a choice | `LIPID_DRAWN: [0.38, 0.1, 0.16]` |  | choice |
 
+## Hypersensitivity: types I to IV
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 3000 times life size | `U: 3e-3` |  | choice |
+| a red blood cell: across, and thick at the rim | `RBC: [7.8, 2.5]` | 7.5 to 8.7 um across (Evans and Fung 1972), as in the blood scene | measured |
+| white cells, across | `NEUTROPHIL: 12, LYMPHOCYTE: 8` | neutrophils 12-15 um, small lymphocytes 6-9 um, monocytes 12-20 um (Histology Guide (Sorenson and Brelje), blood smear MH 033hr; https://histologyguide.com/slideview/MH-033hr-blood-smear/07-slide-1.html), as in the blood scene | measured |
+| a mast cell, a natural killer cell, a macrophage and a dendritic cell's body, across. A drawing choice: no size of these was opened in this pass (the basophil, the mast cell's cousin in the blood, is 10-12 um in the same source) | `MAST_DRAWN: 14, NK_DRAWN: 10, MACROPHAGE_DRAWN: 18, DENDRITIC_DRAWN: 9` |  | choice |
+| the small vessel of type III: its lumen across, and the wall (endothelium and basement membrane). A drawing choice within a venule's 8-100 um (OpenStax A&P 2e 20.1, as in the blood scene) | `VESSEL_DRAWN: 26, WALL_DRAWN: 1.6` |  | choice |
+| an antibody drawn tall, and a bead (allergen, complement, histamine, a cytokine) across. A drawing: an antibody is about 10 nm across, so these are about a hundred times too large; the small molecules far more | `ANTIBODY_DRAWN: 1.8, BEAD_DRAWN: 0.5` |  | choice |
+| a mast cell granule drawn across. A drawing choice | `GRANULE_DRAWN: 0.9` |  | choice |
+| how far apart the four stages are set, centre to centre, side to side and up and down (two rows of two). A drawing choice: in the body the four never meet | `STAGE_DRAWN: 46, ROW_DRAWN: 40` |  | choice |
+
 ## Tooth in its socket
 
 | Size | In the model | Published | Status |
@@ -1106,6 +1136,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | bile canaliculus | `CANALICULUS: 1` | bile canaliculi with a diameter of about 1 um (average approximately 1-2 um); canaliculi about 1.4 um wide (Godoy et al. 2013, Arch Toxicol (PMC3753504); Donoghue et al. 2021, Micromachines (PMC7911320); https://pmc.ncbi.nlm.nih.gov/articles/PMC3753504/) | measured |
 | the borders of the three zones, as shares of the way out from the central vein to the edge of the lobule (zone 3 inside the first, zone 1 outside the second). A drawing choice: the zones are gradients, and no source gives their borders (in mice a sharp midzonal border separates cells with periportal and pericentral markers: Savoca et al. 2024) | `ZONES_DRAWN: [0.36, 0.68]` |  | choice |
 | a stellate (Ito) cell drawn: long, thick, wide | `STELLATE: [9, 4, 7]` | the small flat nuclei at the sinusoids of real mouse liver are about 9 by 7 by 4 um (the real liver scene's own measurement, LINING; endothelial, Kupffer and stellate together) | measured |
+| a stellate cell's processes: how many, how thick and how far each reaches along the sinusoid, um. Drawn: "Each cell has several long cytoplasmic protrusions that extend from the cell body and wrap around the sinusoids" (Wikipedia, Hepatic stellate cell, opened, CC BY-SA); no length or thickness was opened, so these are a drawing (real processes are far thinner) | `PROCESS_DRAWN: [4, 0.6, 16]` |  | choice |
+| its vitamin A droplets: how many, and how wide, um. Drawn: lipid droplets that hold vitamin A as retinyl palmitate (Wikipedia, Hepatic stellate cell, as above); their number and size here are a choice | `DROPLET_DRAWN: [6, 1.4]` |  | choice |
 | the space of Disse, with the sinusoid's lining, from blood to hepatocyte, um (not drawn: a quarter of a millimetre here) | `DISSE: 0.86` | median 0.86 um, 10th to 90th percentile 0.33 to 1.95 (the real liver scene's own measurement of mouse liver, WALL) | measured |
 
 ## Liver cells: a real block
