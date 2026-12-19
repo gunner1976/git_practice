@@ -218,7 +218,7 @@ export interface QuizTopic {
   motion?: { key: string; loop: boolean; phases: { at: number; name: string; text: string }[]; ask?: number; unordered?: boolean; what?: string };
 }
 
-const ATRIA_OFF = ['Left atrium', 'Right atrium', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Arteries of heart.g', 'Left pulmonary artery', 'Right pulmonary artery', 'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Coronary sinus', 'Inferior vena cava (thoracic part)'];
+const ATRIA_OFF = ['Pericardium.g', 'Left atrium', 'Right atrium', 'Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Arteries of heart.g', 'Left pulmonary artery', 'Right pulmonary artery', 'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Coronary sinus', 'Inferior vena cava (thoracic part)'];
 const VALVES: View = [0.15, 1, -0.45];
 const HALF_OFF = ['Brain.g@l'];
 
@@ -246,6 +246,10 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Papillary muscles', refs: ['Papillary muscles.g'], fact: 'Pull on the chordae tendineae when the ventricles contract, so the cusps of the atrioventricular valves are not pushed back into the atria.', hide: [...ATRIA_OFF, 'Left ventricle', 'Right ventricle'], view: [0.2, 0.3, 1], inside: true },
       { label: 'Chordae tendineae', refs: ['Chordae tendineae.g'], fact: 'Thin cords of collagen from the papillary muscles to the cusps of the mitral and tricuspid valves: the "heart strings". They stop the cusps from being turned inside out into the atria when the ventricles contract.', hide: [...ATRIA_OFF, 'Left ventricle', 'Right ventricle'], view: [0.2, 0.3, 1], inside: true },
       { label: 'Interventricular septum', refs: ['Interventricular septum'], fact: 'The muscular wall between the two lower chambers. A hole in it lets blood pass from the left side of the heart to the right.', hide: [...ATRIA_OFF, 'Left ventricle', 'Right ventricle'], view: [0.2, 0.3, 1], inside: true },
+      // the pericardium (modelled in-house, see-through: a tap goes through it, so it is asked by its clue only)
+      { label: 'Pericardium', refs: ['Pericardium'], fact: 'The double-walled sac round the heart: a tough fibrous layer outside, lined by a serous layer that turns back over the heart as its outer surface (the epicardium). Its sensory nerve is the phrenic (C3 to C5), so its pain can be felt at the top of the shoulder (the trapezius ridge); fluid that gathers in it quickly squeezes the heart (tamponade: low blood pressure, distended neck veins, muffled heart sounds).', inside: true },
+      { label: 'Transverse pericardial sinus', refs: ['Transverse pericardial sinus'], fact: 'A passage inside the sac behind the ascending aorta and pulmonary trunk and in front of the superior vena cava and atria. A surgeon passes a finger, tape or clamp through it to get round both great arteries at once.', hide: ['Pericardium'], inside: true },
+      { label: 'Oblique pericardial sinus', refs: ['Oblique pericardial sinus'], fact: 'A blind pocket of the cavity round the heart, behind the left atrium, walled in by the reflections round the four pulmonary veins and the inferior vena cava.', hide: ['Pericardium'], view: [0.2, 0.25, -1], inside: true },
     ],
   },
   {
