@@ -125,6 +125,6 @@ function filling(): Motion {
 export const scene: MicroScene = {
   key: 'bladder', title: 'Bladder wall, empty and full', view: [0.2, 0.25, 1], study: ['excretory'], organ: ['Kidneys and bladder'], build: bladder, motion: filling(),
   names: ["Umbrella cells", "Intermediate cells", "Basal cells", "Lamina propria", "Capillaries", "Detrusor muscle"],
-  of: (o) => /bladder|^ureter|(?<!bulbo)urethra/i.test(o.name),
+  of: (o) => /bladder|^ureter|(?<!bulbo)urethra|^(major|minor) calyces$|^renal pelvis$/i.test(o.name),
   blurb: 'The lining of the bladder twice over: relaxed and many-layered when empty, and the same cells stretched thin when full, over the detrusor muscle.',
 };

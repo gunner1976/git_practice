@@ -260,6 +260,6 @@ function pigmentRoute(): Motion {
 export const scene: MicroScene = {
   key: 'bilirubin', title: 'Bilirubin and bile acids: the enterohepatic circulation', view: [0.1, 0.2, 1], organ: ['Liver', 'Bile ducts and ampulla'], study: ['digestive'], build: bilirubin, motion: pigmentRoute(), first: 'Hepatocyte', wide: 4.2,
   names: ["Macrophage (spleen)", "Old red cell", "Haem to biliverdin to bilirubin", "Albumin carrying bilirubin", "Sinusoid (blood to the liver)", "Hepatocyte", "OATP uptake carriers", "UGT1A1 (in the smooth ER)", "MRP2 (into bile)", "NTCP and BSEP (bile acid carriers)", "Bile canaliculus", "Bile ducts (drawn short)", "Gut lumen", "Terminal ileum: ASBT", "Colonic bacteria", "Faeces: stercobilin", "Portal vein (the way back)", "Blood to the kidney", "Kidney: urobilin in urine", "Urine: urobilin"],
-  of: (o) => /bile duct|gallbladder|hepatic duct|ampulla/i.test(o.name),
+  of: (o) => /bile duct|cystic duct|gallbladder|hepatic duct|ampulla/i.test(o.name),
   blurb: 'From an old red cell to the faeces: haem to biliverdin to bilirubin, albumin, UGT1A1 conjugation, MRP2 into bile, urobilinogen, stercobilin and urobilin; bile acids reclaimed in the terminal ileum; and the three kinds of jaundice.',
 };

@@ -107,7 +107,8 @@ export const ENTRY: Row[] = [
   { name: /hypophysis|pituitary|hypothalamus|infundibulum/i, to: [{ to: 'pituitary', why: 'the pituitary and the hypothalamus' }] },
   { name: /pineal/i, to: [{ to: 'pineal', why: 'pinealocytes, which make melatonin' }] },
   { name: /suprarenal|adrenal/i, to: [{ to: 'adrenal', why: 'the cortex and medulla of the adrenal' }, { to: 'steroidogenesis', why: 'making steroids in the cortex, and CAH' }] },
-  { name: /thyroid gland|parathyroid/i, to: [{ to: 'thyroid', why: 'thyroid follicles' }] },
+  { name: /parathyroid/i, to: [{ to: 'thyroid', why: 'the parathyroid at the thyroid\'s edge: chief cells that make PTH (not follicles)' }] },
+  { name: /thyroid gland/i, to: [{ to: 'thyroid', why: 'thyroid follicles' }] },
   { name: /thymus/i, to: [{ to: 'thymus', why: 'the thymus, where T cells mature and are selected' }] },
   // lymphatic
   { name: /spleen/i, to: [{ to: 'spleen', why: 'white and red pulp' }, { to: 'spleenreal', why: 'the real vessels of the spleen' }] },
@@ -137,10 +138,14 @@ export const ENTRY: Row[] = [
   { name: /stomach|pylor|fundus|cardia/i, system: ['digestive'], to: [{ to: 'gastric', why: 'the stomach lining: pits and glands' }] },
   { name: /duodenum|jejunum|ileum|small intestine/i, to: [{ to: 'villus', why: 'the villi that absorb food' }, { to: 'enterocyte', why: 'the absorptive cell, carrier by carrier' }, { to: 'peyer', why: "a Peyer's patch of the ileum: M cells, and secretory IgA" }] },
   { name: /colon|caecum|cecum|rectum|append|large intestine|anal canal|sigmoid/i, to: [{ to: 'crypts', why: 'a real block of colon wall' }, { to: 'colon', why: 'the cells of the colon lining' }] },
+  { name: /^(gallbladder|cystic duct|bile duct|common hepatic duct)$/i, system: ['digestive'], to: [{ to: 'bilirubin', why: 'the bile it stores or carries: bilirubin and bile acids (its own lining, one row of tall columnar cells that take back salt and water to concentrate bile, has no scene of its own)' }], beside: [{ to: 'liver', why: 'the lobule whose canaliculi and ductules feed it' }] },
   { organ: ['Liver'], name: /liver|hepat|gallbladder|bile duct/i, to: [{ to: 'liver', why: 'a liver lobule' }, { to: 'liverreal', why: 'real liver cells' }, { to: 'bilirubin', why: 'bilirubin, bile acids and jaundice' }] },
   { name: /pancrea/i, to: [{ to: 'isletreal', why: 'a real block of pancreas with its islets' }, { to: 'islet', why: 'an islet: beta, alpha and delta cells' }] },
-  { name: /oesophag|esophag|pharynx/i, system: ['digestive'], to: [{ to: 'smooth', why: 'smooth muscle of the gut wall' }, { to: 'cell', why: 'a cell of its lining' }] },
+  { name: /^nasopharynx$/i, system: ['digestive'], to: [{ to: 'airway', why: 'its lining: ciliated pseudostratified epithelium, as in the airway' }], beside: [{ to: 'fascicle', why: 'the constrictor muscles: skeletal muscle' }] },
+  { name: /oropharynx|laryngopharynx/i, system: ['digestive'], to: [{ to: 'fascicle', why: 'the constrictor muscles: skeletal muscle, which swallows by reflex' }], beside: [{ to: 'vagina', why: 'its lining: non-keratinised stratified squamous epithelium, the same kind as drawn in the vaginal scene' }] },
+  { name: /oesophag|esophag/i, system: ['digestive'], to: [{ to: 'smooth', why: 'the muscularis: smooth muscle in the lower part (the upper third is skeletal)' }, { to: 'fascicle', why: 'the skeletal muscle of its upper third' }], beside: [{ to: 'vagina', why: 'its lining: non-keratinised stratified squamous epithelium, the same kind as drawn in the vaginal scene' }] },
   // urinary
+  { name: /^(major calyces|minor calyces|renal pelvis)$/i, system: ['urinary'], to: [{ to: 'bladder', why: 'urothelium over smooth muscle, the same wall as the ureter and bladder' }], beside: [{ to: 'nephron', why: 'the nephrons, whose collecting ducts open at the papillae into it' }] },
   { organ: ['Kidney', 'Kidneys and bladder'], name: /kidney|renal|calyx|calyces|nephron/i, system: ['urinary', 'cardiovascular'], to: [{ to: 'cortexkidney', why: 'a real block of kidney cortex' }, { to: 'nephron', why: 'one nephron, start to end' }, { to: 'ductcell', why: 'the collecting duct cell: ADH, aquaporin-2, ENaC' }, { to: 'tubulecells', why: 'the tubule cells, segment by segment, and the diuretics' }] },
   { name: /urethral sphincter|compressor urethrae|urethrovaginal sphincter/i, tissue: /^muscle$/, to: [{ to: 'fascicle', why: 'skeletal muscle under voluntary control: its fibres in bundles' }, { to: 'muscle', why: 'one skeletal muscle fibre' }], beside: [{ to: 'bladder', why: 'the bladder it keeps shut: the smooth detrusor and the internal sphincter' }] },
   { name: /^bulbourethral gland$/i, to: [{ to: 'cell', why: 'a mucous gland cell (the gland has no scene of its own)' }, { to: 'realcell', why: 'a real human cell' }], beside: [{ to: 'bladder', why: 'the urethra it opens into' }] },
@@ -151,7 +156,9 @@ export const ENTRY: Row[] = [
   // the scrotum: thin pigmented skin over the dartos, a layer of smooth muscle
   { name: /^scrotum$/i, to: [{ to: 'smooth', why: 'the dartos: smooth muscle that wrinkles the skin in the cold' }, { to: 'skin', why: 'the skin over it' }] },
   { name: /^testis|testes|seminiferous/i, to: [{ to: 'tubules', why: 'a real block of seminiferous tubules' }, { to: 'testis', why: 'where sperm are made' }] },
-  { name: /epididym|ductus deferens|vas deferens|seminal|ejaculat|prostat/i, to: [{ to: 'sperm', why: 'a sperm cell' }] },
+  { name: /epididym/i, to: [{ to: 'sperm', why: 'a sperm cell: here it matures and gains its motility' }] },
+  { name: /ductus deferens|vas deferens|ejaculat/i, to: [{ to: 'smooth', why: 'its thick wall of smooth muscle in three layers, which squeezes sperm on at emission' }, { to: 'sperm', why: 'the sperm it carries' }] },
+  { name: /seminal|prostat/i, to: [{ to: 'smooth', why: 'the smooth muscle of its fibromuscular stroma, which expels its fluid at emission (its glandular lining has no scene of its own)' }, { to: 'cell', why: 'a secretory cell' }], beside: [{ to: 'sperm', why: 'the sperm its fluid carries' }] },
   // the ligaments of the uterus and ovary (Gray's): the round ligament and the ligament of the ovary are fibromuscular (smooth
   // muscle in dense connective tissue), as are the cardinal and uterosacral ligaments; the broad ligament and mesovarium are folds
   // of peritoneum, and the suspensory ligament of the ovary carries the ovarian vessels
@@ -163,6 +170,7 @@ export const ENTRY: Row[] = [
   { name: /^vestibule of vagina$/i, system: ['reproductive', 'integumentary'], to: [{ to: 'vagina', why: 'its lining: non-keratinised squamous epithelium, like the vagina\'s' }], beside: [{ to: 'skin', why: 'keratinised skin, which it meets at Hart\'s line on the labia minora' }] },
   { name: /^labium minus$/i, system: ['reproductive', 'integumentary'], to: [{ to: 'skin', why: 'thin keratinised skin with no hair, sebaceous glands near its edge' }], beside: [{ to: 'vagina', why: 'the non-keratinised lining of the vestibule, inside Hart\'s line' }] },
   { name: /^vagina$|^vaginal orifice$|^cervix of uterus$/i, system: ['reproductive', 'integumentary'], to: [{ to: 'vagina', why: 'its lining: glycogen, lactobacilli, and the transformation zone of the cervix' }], beside: [{ to: 'endometrium', why: 'the lining of the uterus above it' }] },
+  { name: /^uterine tube$|^fimbriae of uterine tube$|fallopian/i, system: ['reproductive'], to: [{ to: 'airway', why: 'a ciliated lining like the tube\'s, whose ciliated cells (with secretory peg cells) sweep the egg towards the uterus; the tube has no scene of its own' }, { to: 'axoneme', why: 'the motile cilium and the dynein that beats it' }], beside: [{ to: 'embryo', why: 'fertilisation in the ampulla, and the first week on the way down' }, { to: 'endometrium', why: 'the lining of the uterus it opens into' }] },
   { organ: ['Uterus and ovaries'], name: /uter|endometri|myometri|cervix|fallopian|tube/i, system: ['reproductive'], to: [{ to: 'endometrium', why: 'the lining of the uterus' }], beside: [{ to: 'embryo', why: 'the first week: egg to blastocyst' }, { to: 'placenta', why: 'the placenta' }] },
   { name: /^suspensory ligaments of breast$/i, to: [{ to: 'cartilage', why: 'dense connective tissue: collagen bands through the breast' }], beside: [{ to: 'fat', why: 'the fat between them' }] },
   { name: /^lactiferous ducts$/i, to: [{ to: 'cell', why: 'a cell of the duct lining (the duct has no scene of its own)' }], beside: [{ to: 'fat', why: 'the fat around it' }] },
