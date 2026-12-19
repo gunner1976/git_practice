@@ -132,6 +132,8 @@ papers is reproduced. Licences were read on each paper's page on 2026-12-18.
 | Hyoid displacement spread (2–28 mm up, 6–19 mm forwards) | Smaoui, Peladeau-Pigeon and Steele 2021, J Speech Lang Hear Res 64:51, https://pmc.ncbi.nlm.nih.gov/articles/PMC8608144/ | CC BY 4.0 | `digestion.ts`: the larynx's rise (drawn inside it) |
 | Swallow apnoea 0.78 s; expiration–swallow–expiration in 92.7 % | Valenzano et al. 2020, J Speech Lang Hear Res 63:702, https://pmc.ncbi.nlm.nih.gov/articles/PMC7229706/ | CC BY 4.0 | `digestion.ts`: the breathing pause |
 | Laryngeal closure 0.31–1.07 s; UES opening 0.21–0.67 s (ranges of study means) | Molfenter and Steele 2012, Dysphagia 27:162, https://pmc.ncbi.nlm.nih.gov/articles/PMC3775714/ | Fact only; licence not stated on the page read | `digestion.ts`: readout and text |
+| Greenwood's human place–frequency constants A 165.4, a 2.1, k 0.88 (Greenwood 1990, as quoted) | Sridhar, Stakhovskaya and Leake 2006, Audiol Neurootol 11 Suppl 1:16 (author manuscript), https://pmc.ncbi.nlm.nih.gov/articles/PMC2432090/ | Fact only; licence not stated | `hearing.ts`: where each pitch peaks |
+| Total colonic transit 35.0 h (mean) | Metcalf et al. 1987, Gastroenterology 92:40 (abstract, PMID 3023168) | Fact only; abstract read through Europe PMC | `digestion.ts`: time in the large intestine |
 
 ## Textbooks cited as sources of facts
 

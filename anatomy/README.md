@@ -905,7 +905,7 @@ only between leaving and arriving, and always (the lite governor thins only stea
 
 The limbs now move after the signals (a `limbs` track, joint centres from gait.ts's `side`; the limb bones are fetched,
 not drawn): the right arm reaches in touch-and-reach (drawn 60° at the elbow, minimum jerk); in the knee jerk the right leg
-is posed as if seated (drawn) and its lines carried into that pose, and the kick begins 62.6 ms after the tap and peaks
+is posed as if seated (drawn) and its lines carried into that pose, and knee-extension force begins 62.6 ms after the tap and peaks
 149.8 ms later (Dixon and Howe 2005), about 8° for a drawn 2 m/s tap (Tham 2013); in the withdrawal reflex the right leg
 lifts at hip, knee and ankle (drawn angles). The electromechanical delay, about 45 ms, is worked out from two groups'
 latencies. The knee jerk also sends the spindle's report up the posterior spinocerebellar tract to the right cerebellum,
