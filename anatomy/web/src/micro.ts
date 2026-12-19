@@ -2,6 +2,12 @@
 export * from './micro/kit.ts';
 import type { MicroScene } from './micro/kit.ts';
 import { scene as cardiac } from './micro/cardiac.ts';
+import { scene as sanode } from './micro/sanode.ts';
+import { scene as spindle } from './micro/spindle.ts';
+import { scene as ductcell } from './micro/ductcell.ts';
+import { scene as receptors } from './micro/receptors.ts';
+import { scene as plasmacell } from './micro/plasmacell.ts';
+import { scene as replication } from './micro/replication.ts';
 import { scene as nephron } from './micro/nephron.ts';
 import { scene as neuron } from './micro/neuron.ts';
 import { scene as glycogen } from './micro/glycogen.ts';
@@ -94,4 +100,4 @@ import { scene as nucleotide } from './micro/nucleotide.ts';
 import { scene as filaments } from './micro/filaments.ts';
 import { scene as gluconeogenesis } from './micro/gluconeogenesis.ts';
 
-export const MICRO: MicroScene[] = [cell, realcell, membrane, kinome, metabolism, atp, gluconeogenesis, glycogen, pentose, fat, lipogenesis, cholesterol, nitrogen, aminoacids, nucleotide, nucleotidesynthesis, dna, protein, ribosome, mitosis, mitosisreal, meiosis, neuron, neurons, synapse, synapsemol, cortex, cerebellum, cord, retina, retinacells, corti, cochlea, tastebud, olfactory, muscle, sarcomere, filaments, cardiac, myocytes, smooth, airway, alveolus, lungblock, blood, whitecells, vessels, fetal, fetalheart, lymphnode, spleen, spleenreal, thymus, immunemol, tooth, gastric, villus, colon, crypts, liver, liverreal, islet, isletreal, pituitary, pineal, adrenal, thyroid, nephron, cortexkidney, glomerulus, bladder, testis, tubules, sperm, axoneme, follicle, endometrium, embryo, germlayers, mouseembryo, embryo8, fetusreal, placenta, villi, skin, touch, bone, osteocytes, marrow, marrowreal, joint, cartilage];
+export const MICRO: MicroScene[] = [cell, realcell, membrane, kinome, metabolism, atp, gluconeogenesis, glycogen, pentose, fat, lipogenesis, cholesterol, nitrogen, aminoacids, nucleotide, nucleotidesynthesis, dna, replication, protein, ribosome, mitosis, mitosisreal, meiosis, neuron, neurons, synapse, synapsemol, cortex, cerebellum, cord, retina, retinacells, corti, cochlea, tastebud, olfactory, muscle, sarcomere, filaments, spindle, cardiac, sanode, myocytes, smooth, airway, alveolus, lungblock, blood, whitecells, vessels, fetal, fetalheart, lymphnode, spleen, spleenreal, thymus, plasmacell, immunemol, tooth, gastric, villus, colon, crypts, liver, liverreal, islet, isletreal, pituitary, pineal, adrenal, thyroid, receptors, nephron, cortexkidney, glomerulus, ductcell, bladder, testis, tubules, sperm, axoneme, follicle, endometrium, embryo, germlayers, mouseembryo, embryo8, fetusreal, placenta, villi, skin, touch, bone, osteocytes, marrow, marrowreal, joint, cartilage];

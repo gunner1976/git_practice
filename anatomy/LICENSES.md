@@ -136,6 +136,12 @@ papers is reproduced. Licences were read on each paper's page on 2026-12-18.
 | Greenwood's human place–frequency constants A 165.4, a 2.1, k 0.88 (Greenwood 1990, as quoted) | Sridhar, Stakhovskaya and Leake 2006, Audiol Neurootol 11 Suppl 1:16 (author manuscript), https://pmc.ncbi.nlm.nih.gov/articles/PMC2432090/ | Fact only; licence not stated | `hearing.ts`: where each pitch peaks |
 | Total colonic transit 35.0 h (mean) | Metcalf et al. 1987, Gastroenterology 92:40 (abstract, PMID 3023168) | Fact only; abstract read through Europe PMC | `digestion.ts`: time in the large intestine |
 
+## Published models run to compute a motion
+
+| Model | Source | License | Compatible | Use |
+|---|---|---|---|---|
+| The human sinus node cell model of Fabbri, Fantini, Wilders and Severi (equations and parameters), run here to compute the voltage and currents of the pacemaker scene (`web/src/micro/sanode.ts`) | Fabbri, Fantini, Wilders and Severi 2017, "Computational analysis of the human sinus node action potential: model development and effects of mutations", *J Physiol* 595:2365, doi:10.1113/JP273259 (readable at https://pmc.ncbi.nlm.nih.gov/articles/PMC5374121/). The equations were taken from the CellML encoding of the model in the Physiome Model Repository, workspace 486 / exposure `e/60e` (`HumanSAN_Fabbri_Fantini_Wilders_Severi_2017.cellml`, owner Alan Fabbri) | **The CellML file states no licence**: neither the exposure page, the workspace page nor the file itself carries one, and Europe PMC records the article as not open access (checked 2026-12-19). A secondary page (the Oxford in-silico cardiotoxicity list) describes the model as CC BY 3.0, which could not be confirmed at the source | Treated as unresolved, and handled so: **no part of the CellML file, and no text or figure of the article, is shipped or reproduced.** What is shipped is our own computed output — 81 samples of voltage and of five currents over one cycle in each of three conditions — which are numbers, and numbers are facts (the article's own Table 5 publishes the same headline values). If the owner would rather the app used only clearly licensed inputs, this trace is the one thing to replace | The computed trace, readouts and phase texts of the pacemaker scene. The method, and the agreement with the paper's table, are in the README under "Scenes whose motion is computed from a published model" |
+
 ## Textbooks cited as sources of facts
 
 OpenStax *Anatomy and Physiology 2e* and OpenStax *Microbiology* (Rice University) are cited throughout the code comments,

@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (728 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks; no source was found for it in up to three searches (4 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (187)
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (748 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **reference**: the usual value of textbooks; no source was found for it in up to three searches (22 sizes)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (201)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -224,6 +224,20 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the wound part as it is in the structure, between atom centres: across and thick | `DISC_HERE: [11.0, 5.1]` | 11.0 nm (10.4 to 11.5, by the direction it is measured in) and 5.1 nm (our measurement of the coordinates of PDB 7K5X) | measured |
 | share of G-C pairs in the piece shown, a laboratory sequence that holds a nucleosome firmly | `GC_HERE: 0.59` | 59% (PDB 7K5X, chain I) | measured |
 
+## Replication, transcription and splicing
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per nanometre: 4 million times life size | `U: 0.004` |  | choice |
+| the double helix: across, and the rise of one base pair along it | `DNA: 2.0, RISE: 0.34` | 2.0 nm wide with its atoms and a rise of 0.33 nm a base pair, measured in this project from the coordinates of PDB 7K5X (see the DNA scene); the textbook figures for B-DNA are 2 nm and 0.34 nm, with 10.5 base pairs a turn | measured |
+| base pairs in one turn of B-DNA | `TURN: 10.5` | 10.5 in solution (the DNA scene measures 10.2 on the nucleosome, where the helix is bent) | reference |
+| a single strand drawn, across. A drawing: a single strand is about 1 nm across | `STRAND_DRAWN: 0.8` |  | choice |
+| the enzymes drawn, across: the helicase ring, a DNA polymerase, primase, the clamp, ligase, RNA polymerase II, and one spliceosome subunit | `HELICASE: 13, POL: 10, PRIMASE: 8, CLAMP: 8, LIGASE: 7, POLII: 14, SNRNP: 9` | in the sense that each is drawn near the size of the real machine: the MCM2-7 helicase ring is about 13 nm across, a DNA polymerase about 10 nm, the sliding clamp about 8 nm with a 3.5 nm hole, RNA polymerase II about 14 nm, the whole spliceosome about 25 nm. Their shapes are not measured | measured |
+| an Okazaki fragment, bases | `OKAZAKI: [100, 200]` | about 100 to 200 bases in eukaryotes, roughly the length of DNA on one nucleosome | reference |
+| how fast a replication fork moves in human cells, kilobases a minute | `FORK_KB_MIN: [1, 3]` | about 1 to 3 kb/min by single-molecule work, depending on cell type and the stage of S phase; DNA combing of HeLa cells gives a mean of about 0.7 kb/min with a maximum of 2.0, and another combing study an average of 2.8 kb/min over 355 forks (BioNumbers-indexed studies; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111212 and the DNA-combing papers it indexes) | measured |
+| how fast RNA polymerase II reads, kilobases a minute | `POLII_KB_MIN: [1.25, 3.13]` | median 1.25 kb/min in three human cell lines and about 1.75 in two others by BruDRB-seq (BioNumbers 111271; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111271); median 3.13 kb/min in HEK293 cells by another assay (BioNumbers 111212) | measured |
+| the ends of an intron, and the share of human genes that are spliced in more than one way | `ALT_SPLICED: 95` | almost every intron begins GU and ends AG, with a branch-point adenine about 20 to 50 bases before the end; about 95 per cent of human genes with more than one exon are alternatively spliced | reference |
+
 ## Oxygen dissociation curve (Hill equation)
 
 | Size | In the model | Published | Status |
@@ -407,15 +421,15 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | basket or stellate cell | `BASKET: 10` | human basket cells soma radius Q1/median/Q3 4.6/5.2/5.4 um (diameter about 10.4 um, n=11); rodent 5.9 um (diameter 11.8) (Aird-Rossiter et al. 2025, Decoding Gray Matter, arXiv 2501.02100 (Table 2, NeuroMorpho reconstructions); https://arxiv.org/html/2501.02100v4) | measured |
 | how many times too thick the fibres are drawn | `FIBRE_DRAWN: 3` |  | choice |
 
-## Spinal cord and a reflex
+## Spinal cord (L4) and the knee jerk
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per millimetre: 12 times life size | `U: 0.012` |  | choice |
-| the cord, side to side and front to back | `CORD: [13, 8]` | C5: transverse 13.3 +/- 2.2 mm, anteroposterior 7.4 +/- 1.6 mm; T8: 8.3 by 6.3 mm; MRI at C4 14 by 8.7 mm (Frostell et al. 2016 Front Neurol (PMC5179522); Sherman et al. 1990 AJNR; https://pmc.ncbi.nlm.nih.gov/articles/PMC5179522/). Front to back 9 is at the upper edge: pooled estimate 7.4 mm (+/- 2 SD 1.6), single MRI series 8.7 mm (snippet) | measured |
-| dorsal root ganglion: long and across | `DRG: [10, 5]` | the C7 ganglion is 10.4 +/- 0.8 by 4.8 +/- 0.9 mm in the cadaver, 9.9 by 4.9 mm on MRI (Zhao et al. 2024; https://pmc.ncbi.nlm.nih.gov/articles/PMC11226549/). C7 and C8 are the largest in the neck | measured |
-| the roots, across: dorsal and ventral | `DROOT: 4.6, VROOT: 2.5` | dorsal root 4.61 +/- 0.87 mm at C7, ventral root 2.50 +/- 0.55 mm at C5 (Liu et al. 2015 J Spinal Cord Med 38:532; https://pmc.ncbi.nlm.nih.gov/articles/PMC4612209/) | measured |
-| the spinal nerve they form | `NERVE: 3.5` | cervical nerve roots 2.4-3.5 mm across by ultrasound in 100 healthy adults (Kido et al. 2019 Data Brief; https://pmc.ncbi.nlm.nih.gov/articles/PMC6864130/) | measured |
+| the cord, side to side and front to back, at L4 (the lumbar enlargement, the level of the knee jerk) | `CORD: [9.3, 7.5]` | L4 transverse 9.3 +/- 1.5 mm and anteroposterior 7.5 +/- 1.6 mm, the widest lumbar level being L3 (9.4 mm); C5 transverse 13.3 +/- 2.2 mm; T8 8.3 by 6.3 mm; all as means +/- 2 SD (Frostell et al. 2016, Front Neurol (PMC5179522), Table 5; https://pmc.ncbi.nlm.nih.gov/articles/PMC5179522/). The lumbar enlargement is narrower than the cervical: this scene is lumbar, because the reflex it runs is the knee jerk | measured |
+| dorsal root ganglion at L4: long and across | `DRG: [8.6, 5.8]` | the L4 ganglion is 8.6 +/- 1.5 mm long and 5.8 +/- 0.9 mm wide on 3D MRI of healthy volunteers, the ganglia growing in size from L1 to L5 (Shen et al. 2021, Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC7977207/) | measured |
+| the roots at L4, across: dorsal and ventral. computed: no measurement of the two roots apart at L4 was found. These keep the ratio | `DROOT: 3.1, VROOT: 1.7` | in the neck (dorsal root 4.61 +/- 0.87 mm at C7, ventral root 2.50 +/- 0.55 mm at C5; Liu et al. 2015 J Spinal Cord Med 38:532, https://pmc.ncbi.nlm.nih.gov/articles/PMC4612209/) and are scaled so that the two together have the cross-section measured for the whole L4 root, 9.8 mm2 (see NERVE): 3.1 and 1.7 mm | measured |
+| the spinal nerve they form, across. computed: 3.5 mm, the circle of the median cross-section of the L4 root in 15 healthy volunteers by high-resolution ultrasound, 9.8 mm2 (interquartile range 8.3-12.1) (Ravikanth 2021, J Neurosci Rural Pract 12:792; https://pmc.ncbi.nlm.nih.gov/articles/PMC8559074/) | `NERVE: 3.5` |  | choice |
 | length of cord drawn | `LEN: 8` |  | choice |
 
 ## Retina
@@ -515,7 +529,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | metres of the scene per micrometre: 3000 times life size | `U: 3e-3` |  | choice |
 | fibre diameter | `FIBRE: 24` | skeletal muscle fibres up to 100 um in diameter and up to 30 cm long (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle) | measured |
 | myofibril diameter | `FIBRIL: 1.2` | myofibrils approximately 1.2 um in diameter (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle) | measured |
-| sarcomere at rest, and its A band (the length of the thick filaments) | `SL: 2.5, A: 1.65` | thick filaments 1.65 um (PMC5034364); sarcomere 2.0-2.5 um is the usual range | measured |
+| sarcomere at rest, and its A band (the length of the thick filaments) | `SL: 2.4, A: 1.65` | thick filaments 1.65 um (PMC5034364); sarcomere 2.0-2.5 um is the usual range; drawn 2.4 um, the length the Sarcomere scene uses (the cardiac scene's is 2.0 um) | measured |
 | T tubule, across; in skeletal muscle they lie where A and I bands meet, two to a sarcomere | `TT: 0.09` | mean 86 nm (rat), 91 nm (toad), 96 nm (zebrafish) (Hall et al. 2020 Nat Commun; https://pmc.ncbi.nlm.nih.gov/articles/PMC7381618/). Animals: no human figure found | measured |
 | tubes of the sarcoplasmic reticulum | `SR: 0.06` | 0.03 um (frog sartorius, longitudinal tubules); 30-60 nm (tubular SR/ER, review); 98% of free-SR tubule profiles 70 nm or less (mouse EDL) (Peachey 1965, J Cell Biol 25:209 (PMC2106683); Al-Qusairi and Laporte 2011, Skelet Muscle (PMC3156648); Boncompagni et al. 2010, Aging Cell (PMC2980556), Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC2106683/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3156648/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC2980556/) | measured |
 | nucleus: length and width | `NUCLEUS: [10, 3]` | myonuclear length 11-25 um, elongated, lying just under the sarcolemma; over 100 myonuclei per mm of human fibre (Van der Meer et al., review Is the myonuclear domain size fixed (MMU e-space); https://e-space.mmu.ac.uk/595925/2/nucleardomainreview.pdf). Weak: seen in a search-result snippet; species of the 11-25 um range not stated (the review's own measurements are rat). Width 3 was not found | measured |
@@ -547,6 +561,20 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | how well the actins under the bound heads fit the actins of the thin filament they are set on | `FIT: 0.12` | 0.12 nm root-mean-square over the alpha carbons of five actins (our fit of PDB 7JH7 on PDB 6KN8) | measured |
 | from the axis of a thick filament to the axis of a thin filament beside it | `APART: 24.2` | thick filaments stand about 42 nm apart in a hexagonal array with a thin filament at the centre of each triangle, which is 42 / 1.73 = 24 nm from each | reference |
 
+## Muscle spindle and Golgi tendon organ
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 60 times life size | `U: 6e-5` |  | choice |
+| the spindle, with its capsule: long, and across at the equator | `SPINDLE: [6000, 180]` | 4 to 10 mm long and about 80 to 200 µm across in limb muscles (Kandel, Principles of Neural Science, ch. 31). A measured human figure for one muscle: the encapsulated part of platysma spindles ran from 1.3 to 5.4 mm (median 2.5 mm) | reference |
+| the intrafusal fibres: nuclear bag across, nuclear chain across | `BAG: 24, CHAIN: 11` | bag fibres about 20 to 25 µm, chain fibres about 10 to 12 µm at the equator (Kandel ch. 31) | reference |
+| how many intrafusal fibres one human spindle holds | `FIBRES: [8.0, 10.2]` | 434 intrafusal fibres in 54 sectioned spindles of human biceps brachii, which is 8.0 a spindle, and 2,455 in 241 sectioned spindles of masseter, 10.2 a spindle (Österlund's counts, as given by Thornell and others 2015, J Anat 227:242; https://pmc.ncbi.nlm.nih.gov/articles/PMC4523317/). Texts give four to eight, two or three of them bag fibres | measured |
+| how much thicker across than life everything is drawn. A choice: a spindle is 33 times longer than it is wide and a muscle fibre a thousand times, so at true proportions the whole scene is a few hairs on a phone. Lengths along the muscle are true (and so is the scale bar, which measures across the screen); every thickness across the muscle is drawn four times too thick, and the scene says so | `THICK_DRAWN: 4` |  | choice |
+| a working (extrafusal) muscle fibre, across | `EXTRA: 55` | human muscle fibres are commonly 40 to 80 µm across (as in the skeletal muscle fibre scene) | measured |
+| the Golgi tendon organ: long, and across | `GTO: [1000, 120]` | about 1 mm long and about 100 to 120 µm across (Kandel ch. 31) | reference |
+| how many working fibres end in one tendon organ | `GTO_FIBRES: [5, 25]` | the collagen bundle of a tendon organ is joined to a fascicle of about 5 to 25 muscle fibres, from several motor units, and one organ can signal the twitch of one of the 10 to 15 motor units that feed it (Jami 1988, Arch Int Physiol Biochim; https://pubmed.ncbi.nlm.nih.gov/2463816/; read as its abstract) | measured |
+| the nerve fibres, across (µm), and how fast they conduct (m/s): Ia, II, Ib, gamma, alpha | `IA: [15, 72, 120] as number[], II: [9, 36, 72] as number[], IB: [16, 80, 120] as number[], GAMMA: [5, 12, 48] as number[], ALPHA: [14, 72, 120] as number[]` | group Ia 12-20 µm at 72-120 m/s; group II 6-12 µm at 36-72 m/s; group Ib 13-20 µm at 80-120 m/s; gamma motor 2-8 µm at 12-48 m/s; alpha motor 12-20 µm at 72-120 m/s (the classical table of fibre groups, Kandel ch. 31 and Erlanger and Gasser's classes) | reference |
+
 ## Membrane currents of the endocardial cell
 
 | Size | In the model | Published | Status |
@@ -563,6 +591,19 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | nucleus, length and width | `NUCLEUS: [14, 5]` | nuclei of human cardiac myocytes: average length 15-16 um, width approximately 4-5 um (Zach et al. 2016, PLoS One (PMC4978441); https://pmc.ncbi.nlm.nih.gov/articles/PMC4978441/) | measured |
 | capillary, outer diameter | `CAP: 6` | blood capillary diameter 6.2 +/- 1.9 (newborn), 6.2 +/- 1.6 (children), 6.5 +/- 1.5 um (adults), human atrial myocardium (Popescu et al. 2015, J Cell Mol Med (PMC4288347), Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC4288347/). The usual-value remark about one capillary per myocyte was not checked | measured |
 | gap junction plaque and desmosome, across | `GAP: 0.6, DESMO: 0.36` | gap junction length by TEM 0.51 +/- 0.034 um (IQR 0.26-0.63) in interplicate region, 0.21 +/- 0.022 um in plicate region; desmosomes typically 0.2-0.5 um in diameter (Moise et al. 2021, J Gen Physiol (PMC8287520), Table 1; Yeruva and Waschke 2023, J Anat (PMC9773171); https://pmc.ncbi.nlm.nih.gov/articles/PMC8287520/) | measured |
+
+## Membrane voltage: on its own, with acetylcholine, with noradrenaline (isoprenaline)
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 4000 times life size | `U: 0.004` |  | choice |
+| the cell: long, and across | `LEN: 67, RAD: 3.9` | the model's own cell is a cylinder of length 67 µm and radius 3.9 µm, with a membrane capacitance of 57 pF, taken by its authors from isolated human sinus node cells (Fabbri et al. 2017, J Physiol 595:2365, model parameters L_cell, R_cell, C; https://pmc.ncbi.nlm.nih.gov/articles/PMC5374121/). Its true shape is spindle-like, which the cylinder of the model is not: drawn spindle-shaped | measured |
+| membrane capacitance, picofarads: the currents are divided by it to give the densities in the graph | `CAP_PF: 57` | C = 5.7e-5 µF (Fabbri et al. 2017, model parameter C) | measured |
+| nucleus: long and across | `NUCLEUS: [11, 3.4]` | a single central oval nucleus in a nodal cell; the proportions here are drawn to fit the cell | reference |
+| a mitochondrion: across and long | `MITO: [0.7, 1.6]` | 0.5-1 µm by 1-2 µm in heart muscle (as in the cardiac muscle scene, PMC4295200) | measured |
+| a myofibril, across | `FIBRIL: 0.5` | myofibrils 1-2 µm across in striated muscle (Al-Khayat 2013, PMC3963759). A nodal cell has few, thin and scattered, not in register: drawn at half the lower figure | measured |
+| a patch of channels drawn on the surface: across. A drawing: a real channel is about 10 nm, so these are about a hundred times too large | `PATCH_DRAWN: 1.1` |  | choice |
+| the neighbouring atrial cell, across: it is a working cell, wider than the nodal one | `ATRIAL: 11` | human ventricular cells about 20 µm wide (PMC2833295, as in the cardiac muscle scene); atrial cells are narrower, about 10-12 µm: drawn at 11 | measured |
 
 ## Membrane potential of a ventricular cell
 
@@ -778,6 +819,22 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | thymocyte; epithelial reticular cell; macrophage | `THYMOCYTE: 8, EPITHELIAL: 18, MACROPHAGE: 18` | largest cortical lymphocytes about 9 um; human alveolar macrophages 21.2 +/- 0.3 um (Bergman, Afifi and Heidger, Atlas of Microscopic Anatomy, Plate 9.169; BioNumbers 103565 (Krombach 1997); https://anatomyatlases.org/MicroscopicAnatomy/Section09/Plate09169.shtml). MACROPHAGE 18 um is at the edge of 15% below the 21.2 um alveolar macrophage figure (snippet only, not thymic). EPITHELIAL 18 um not covered: no size for epithelial reticular cells found | measured |
 | how many times too large the cells are drawn | `CELL_DRAWN: 2` |  | choice |
 | thickness of the slice drawn | `SLICE: 200` |  | choice |
+
+## B cell and plasma cell
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 5000 times life size | `U: 5e-3` |  | choice |
+| the resting B cell, across | `BCELL: 8` | small lymphocytes 6-9 µm (Histology Guide, blood smear MH 033hr, the same source the blood and white cell scenes use; https://histologyguide.com/slideview/MH-033hr-blood-smear/07-slide-1.html) | measured |
+| its nucleus, across | `BNUCLEUS: 7` | a small lymphocyte is nearly filled by its nucleus, which leaves only a thin rim of cytoplasm (as the blood scene says): drawn at seven eighths of the cell | reference |
+| the plasma cell, long and across | `PLASMA: [14, 10]` | plasma cells are oval, about 14 by 10 µm, larger than the lymphocyte they come from (Junqueira, Basic Histology; the range given in texts is about 10 to 20 µm) | reference |
+| its nucleus, across, and how far off centre it sits | `PNUCLEUS: 5.5, OFFSET: 3.4` | an eccentric nucleus with its heterochromatin in coarse blocks against the envelope, the "clock face" or "cartwheel" of the texts | reference |
+| the pale area beside the nucleus (the Golgi), across | `HOF: 3.4` | the perinuclear "hof" of the texts: the Golgi and the centrioles, pale because they hold no ribosomes | reference |
+| a cistern of rough endoplasmic reticulum: how far apart two of its membranes lie, and the ribosome on it, across | `CISTERN_DRAWN: 0.25, RIBOSOME_DRAWN: 0.1` | the rough ER cisternal space is about 20 to 60 nm wide and a ribosome is about 25 nm across (the ribosome scene measures the human ribosome from PDB 9SPI). Drawn at 0.25 µm apart with ribosomes of 0.1 µm: both several times too large, so that they can be seen | measured |
+| how much of the plasma cell is rough ER | `CISTERNS_DRAWN: 18` | texts describe the cytoplasm as filled by it; drawn as 18 cisterns in concentric sheets, which is a drawing | reference |
+| how many antibody molecules a plasma cell secretes each second | `PER_SECOND: 2000` | "a single plasma cell can secrete more than 1000 antibody molecules per second" (Janeway's Immunobiology; the figure usually quoted is 2,000 a second) | measured |
+| how long a plasma cell lives | `LIFE_DAYS: [3, 5]` | most die in a few days; long-lived plasma cells in the marrow persist for years, which is why vaccines protect for years | reference |
+| an antibody drawn, across | `IGG_DRAWN: 0.45` | a whole IgG antibody is 14.9 by 15.0 by 6.7 nm (the molecules of immune recognition scene, from PDB 1HZH), so 0.45 µm here is about thirty times too large | measured |
 
 ## Molecules of immune recognition
 
@@ -995,6 +1052,17 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | a parafollicular (C) cell | `C_CELL: 18` | described as two or three times larger than the follicular cells, and up to 40 um; a statement of relative size, no mean was found (Borda et al., The C-cells: current concepts, Rom J Morphol Embryol 45:53; https://rjme.ro/RJME/resources/files/53_61_BordaAngela%20C%20cells.pdf) | measured |
 | capillary | `CAP: 8` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
+## Hormone receptors: five kinds
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per nanometre: 3 million times life size | `U: 0.003` |  | choice |
+| thickness of the membrane | `THICK: 4` | bilayer thickness 3.56 to 4.25 nm by X-ray scattering of cell membranes (Mitra et al. 2004 PNAS 101:4083, as used by the synapse and immune scenes; https://pmc.ncbi.nlm.nih.gov/articles/PMC384699/) | measured |
+| the width of the patch drawn, and how far the nucleus lies below it. A drawing: the five chains are set side by side to be read | `WIDE_DRAWN: 108, DEEP_DRAWN: 34` |  | choice |
+| a receptor drawn: how far it reaches above the membrane and below it, and how wide. A drawing, in the proportions real receptors have: the insulin receptor ectodomain stands about 12 nm above the membrane and a G protein-coupled receptor only 2 to 3 nm (the membrane scene measures 2.9 nm for the beta-3 adrenergic receptor from PDB 9IJE) | `RTK_DRAWN: [12, 7, 5] as number[], GPCR_DRAWN: [3, 8, 4] as number[], CYTOKINE_DRAWN: [9, 10, 4] as number[]` |  | choice |
+| the nucleus drawn: how thick its envelope is, and the pore across | `ENVELOPE: 45, PORE: 120` | the nuclear envelope is two membranes about 40 to 50 nm apart, and a nuclear pore complex is about 120 nm across (standard cell-biology figures, as in the generic cell scene) | measured |
+| a small messenger drawn as a bead, across. A drawing: cAMP is about 1 nm across, Ca2+ 0.2 nm, so the beads are a few times too large and all of one size | `BEAD_DRAWN: 1.6` |  | choice |
+
 ## Nephron
 
 | Size | In the model | Published | Status |
@@ -1055,6 +1123,20 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the drawn scale bar: its length, and half its thickness (um). A drawing choice | `BAR: 5, BAR_R: 0.07` |  | choice |
 | a renal corpuscle across, in a person | `CORPUSCLE: 200` | average diameter of 200 um (Histology Guide, slide MH-141b kidney; https://www.histologyguide.com/slideview/MH-141b-kidney/16-slide-1.html?page=4), as in the scene "Nephron" | measured |
 | the lumen of a capillary, the usual figure | `CAPILLARY: [5, 10]` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels), as in the scene "Nephron" | measured |
+
+## Collecting duct: principal cell
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 6000 times life size | `U: 0.006` |  | choice |
+| a principal cell: tall, and wide | `CELL: [12, 13]` | the cuboidal cells of a cortical collecting duct stand about 10 to 15 µm tall and about as wide (Junqueira, Basic Histology). The duct itself is 40 µm across in the cortex and up to 200 µm at the papilla (as in the nephron scene) | reference |
+| share of the cells of the cortical collecting duct that are principal cells | `SHARE: [0.66, 0.34]` | about two thirds principal, one third intercalated, the intercalated cells growing fewer towards the papilla | reference |
+| the nucleus, across | `NUCLEUS: 6` | a cell nucleus is about 6 µm across (as in the generic cell scene) | measured |
+| a vesicle carrying water channels, across | `VESICLE_DRAWN: 0.4` | transport vesicles are about 50 to 100 nm; drawn at 0.4 µm so that they can be seen, which is four times too large | reference |
+| a patch of channels or carriers drawn in a membrane, across. A drawing: a real channel is about 10 nm, so these are about fifty times too large | `PATCH_DRAWN: 0.9` |  | choice |
+| the concentration of the fluid, mOsmol/kg: plasma, the most dilute urine, the most concentrated | `OSM: [300, 50, 1200]` | about 300 in plasma; urine from about 50 to about 1200, the deepest medulla about 1200 (the same figures as the nephron scene, OpenStax A&P 2e 25.5) | reference |
+| the peritubular capillary, across | `CAPILLARY: 8` | capillary lumen 5-10 µm (OpenStax A&P 2e 20.1), 8 µm as in the nephron scene | measured |
+| the primary cilium of a principal cell, long | `CILIUM: 3` | primary cilia of 2 to 3 µm on the cells of the collecting duct (the usual figure of reviews of flow sensing); drawn at 3 µm | measured |
 
 ## Bladder wall, empty and full
 

@@ -240,6 +240,40 @@ reticulum is drawn on one row of myofibrils (every myofibril has it); myofibrils
 pills in regular rows, where the real ones are irregular; where the gap junctions and desmosomes sit on the
 disc is not from data. Filaments, channels and anything else under about 0.02 µm are not drawn.
 
+### Molecular scenes that are drawn, not structural
+
+Most molecular scenes in this app are built from deposited coordinates (the DNA, ribosome, cell membrane, muscle
+filament, immune, axoneme, kinome and pathway scenes; see [LICENSES.md](LICENSES.md)). Two are not, and say so on every
+part, in their notes and in their blurb: **Hormone receptors: five kinds** (`web/src/micro/receptors.ts`) and
+**Replication, transcription and splicing** (`web/src/micro/replication.ts`). In both, each protein is a simple shape
+about the size of the real machine but not its shape, and each small messenger is a bead several times too large. They
+were drawn because the content is needed and no structural build was possible in this pass, not because the structures
+do not exist. These entries were checked against RCSB on 2026-12-19 and are CC0 like the rest of the archive, and
+would serve: **7PFO** core human replisome (cryo-EM, 3.2 Å), **5FLM** transcribing mammalian RNA polymerase II (3.4 Å,
+pig), **6FF4** human B-act spliceosome core (3.4 Å) and **5Z56** the same step at 5.1 Å, **4ZXB** human insulin
+receptor ectodomain (X-ray, 3.3 Å), **3SN6** β2 adrenergic receptor with Gs (3.2 Å) and **1A28** the progesterone
+receptor ligand-binding domain with hormone (1.8 Å). For the collecting-duct cell, **4NEF** human aquaporin-2 (2.75 Å),
+**6BQN** ENaC (3.9 Å), **7UZE** human aquaporin-1 and **7WMV** human SGLT1 would do the same there. Rebuilding these
+scenes from such entries, by a script under `pipeline/molecules/` as the others were, is the clearest next improvement
+to the molecular end of the ladder.
+
+### Scenes whose motion is computed from a published model
+
+Most microscopic motions are schematic: the order of the steps is right and the timing is not to scale. One is not.
+The pacemaker cell of the SA node (`web/src/micro/sanode.ts`) carries the voltage and every current of a real
+published model of the human sinus node cell, run here and sampled: Fabbri, Fantini, Wilders and Severi 2017
+(*J Physiol* 595:2365), whose CellML file is in the Physiome Model Repository. How it was run is set out at the top of
+that file and in [LICENSES.md](LICENSES.md): the file was read, two things that stopped a parser were repaired without
+touching any equation or parameter (duplicate connections merged, the units namespace of numbers corrected), it was
+exported to C, stepped forward by forward Euler at 1 µs for 46 s in each of three conditions (on its own, with 10
+nmol/L acetylcholine, with 1 µmol/L isoprenaline), and the last complete cycle, maximum diastolic potential to maximum
+diastolic potential, was sampled 81 times. The run reproduces the paper's own table: cycle length 813 ms against 814,
+maximum diastolic potential −58.9 mV, overshoot +26.4 mV, diastolic depolarisation rate 48.0 mV/s against 48.1,
+(dV/dt)max 7.5 V/s against 7.4; acetylcholine slows the rate by 20.3 % (the paper says 20.8 %) and isoprenaline raises
+it by 27.2 % (27.9 %). The model's own rate, 73.8 a minute, agrees within 2 % with the 75 a minute the heartbeat
+motion uses for the resting heart (OpenStax A&P 2e 19.4). No numbers in such a scene are drawn by hand, and the scene
+says which are computed and which are drawn.
+
 `npm run check:study` resolves every structure reference in `study.ts` against the manifest and fails on one that
 names nothing; it also notes any clue that contains its own answer.
 
