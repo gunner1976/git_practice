@@ -159,7 +159,7 @@ written in-house, and code comments carry only short quotations to show what a c
 are not themselves licensed; this project is non-commercial in any case.
 
 The Wikipedia article *Apoptosis* (text CC BY-SA 4.0, opened 2026-12-19) is cited in `web/src/micro/apoptosis.ts` for the
-cells lost each day, the caspase classes, phosphatidylserine and DNA laddering; the scene quotes a few short sentences
+cells lost each day, the caspase classes, phosphatidylserine, DNA laddering, the DISC, Bax and Bak, the Bcl-2 family, apoptotic bodies and their removal by phagocytes; the scene quotes a few short sentences
 from it, each attributed in the text where it is shown, and its explanations are otherwise written in-house. Abstracts
 read on PubMed (the NCBI E-utilities) are cited by PMID in the code comments; only short quotations are carried.
 

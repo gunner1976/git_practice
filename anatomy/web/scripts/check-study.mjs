@@ -59,6 +59,18 @@ async function readScan(file) {
   }
   return out;
 }
+// text shown on screen must not carry an unfilled template placeholder or a broken number (a `${...}` inside a plain quoted string, NaN, undefined)
+const shown = (where, root) => {
+  const seen = new Set();
+  const walk = (v, path, depth) => {
+    if (v == null || depth > 12) return;
+    if (typeof v === 'string') { if (/\$\{|\bNaN\b|\bundefined\b/.test(v)) { bad++; console.log(`  ${where}${path}: shown text has ${v.match(/\$\{[^}]*\}?|\bNaN\b|\bundefined\b/)[0]}: ${JSON.stringify(v.slice(0, 90))}`); } return; }
+    if (typeof v !== 'object' || seen.has(v) || ArrayBuffer.isView(v) || v.isObject3D || v.isBufferGeometry || v.isMaterial || v.isVector3 || v.isColor) return;
+    seen.add(v);
+    for (const [k, x] of Object.entries(v)) if (k !== 'geometry' && k !== 'mesh') walk(x, `.${k}`, depth + 1);
+  };
+  walk(root, '', 0);
+};
 let parts = 0, tris = 0, moving = 0;
 for (const s of MICRO) {
   const scan = scanFiles[s.key] ? await readScan(scanFiles[s.key]) : undefined;
@@ -84,6 +96,7 @@ for (const s of MICRO) {
   // a scene that moves: its motion must name parts the scene has, carry its label (recorded, computed or schematic) and a
   // note, and have phases that cover 0 to 1 in order, each with its text (the rules are in src/motionspec.ts)
   if (s.motion) { moving++; for (const m of checkMotion(s.motion, built.parts)) { bad++; console.log(`  scene ${s.key}: motion: ${m}`); } }
+  shown(`scene ${s.key}`, { ...s, build: undefined, parts: built.parts.map((p) => ({ name: p.name, description: p.description, clue: p.clue, facts: p.facts })), motion: s.motion });
   if (s.first && !names.includes(s.first)) { bad++; console.log(`  scene ${s.key}: opens on ${s.first}, which it does not have`); }
   if (ms > 400) console.log(`  note: scene ${s.key} takes ${ms.toFixed(0)} ms to build`);
 }
@@ -103,6 +116,7 @@ for (const bm of BODY_MOTIONS) {
   try { states = bm.build(ctx); } catch (e) { bad++; console.log(`  motion ${bm.key}: could not be built: ${e.message}`); }
   if (!states) { bad++; console.log(`  motion ${bm.key}: nothing built`); continue; }
   builtStates.set(bm.key, states);
+  for (const st of states) shown(`motion ${bm.key}, state ${st.key}`, { name: st.name, motion: st.motion && { name: st.motion.name, note: st.motion.note, scale: st.motion.scale, phases: st.motion.phases, readouts: st.motion.readouts, legend: st.motion.legend } });
   if (new Set(states.map((x) => x.key)).size !== states.length) { bad++; console.log(`  motion ${bm.key}: two states with one key`); }
   for (const st of states) { bodyStates++; for (const m of checkMotion(st.motion, [], (ref) => resolve(ref).length > 0)) { bad++; console.log(`  motion ${bm.key}, state ${st.key}: ${m}`); } }
   // a motion whose states differ by body (reproduction): built for the female body too, and its own states checked
@@ -130,6 +144,8 @@ for (const t of study.TOPICS) {
   if (!state) { bad++; console.log(`  topic ${t.key}: no motion of the body ${t.motion.key}`); }
   else if (state.motion.phases.length < 4) { bad++; console.log(`  topic ${t.key}: ${t.motion.key} has fewer than four phases, no multiple choice`); }
 }
+shown('body motions', BODY_MOTIONS);
+shown('study', { STUDY: study.STUDY, TOPICS: study.TOPICS, ORGANS: study.ORGANS });
 console.log(`${BODY_MOTIONS.length} motions of the body, ${bodyStates} states`);
 console.log(`${study.STUDY.length} systems, ${study.TOPICS.length} topics, ${items} quiz items, ${refs} references, ${bad} problems`);
 process.exit(bad ? 1 : 0);
