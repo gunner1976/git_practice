@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { rod, blob, merge, V, stick, through, type MicroPart, type MicroScene, type Motion, type Vec3, type Key, type Track } from './kit.ts';
+import { rod, blob, merge, V, stick, through, sample, at, type MicroPart, type MicroScene, type Motion, type Vec3, type Key, type Track } from './kit.ts';
 
 /**
  * One sarcomere: the filaments. In nanometres, then enlarged by one factor. "measured": checked against the source
@@ -8,12 +8,12 @@ import { rod, blob, merge, V, stick, through, type MicroPart, type MicroScene, t
 const F = {
   /** metres of the scene per nanometre: 200,000 times life size */
   U: 2e-4,
-  /** sarcomere at rest. measured: each sarcomere approximately 2 um; human vastus lateralis in vivo 2.84 +/- 0.16 um at rest (knee 50 deg); human optimal length about 2.64 um (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; Chen et al. 2016 J Biomech (snippet); https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle). 2400 nm lies between the textbook 2 um (20% lower, page read) and direct in-vivo human measurements of 2.6-2.85 um (snippets) */
+  /** sarcomere at rest. measured: each sarcomere approximately 2 um; human vastus lateralis in vivo 2.84 +/- 0.16 um at rest (knee 50 deg) (OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle; Chen et al. 2016 J Biomech, seen in a snippet only; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle). 2400 nm is taken, the same as the muscle fibre scene: between the textbook figure and the in-vivo one, and on the plateau of these filaments (2.38-2.54 um, computed below) */
   SL: 2400,
   /** thick filament: length, diameter. measured: 1.65 um long, the same in every vertebrate muscle (PMC5034364); reference: 15 nm thick */
   THICK: [1650, 15] as [number, number],
-  /** thin filament: length, diameter. measured: variable, about 1.0-1.3 um in human muscle (same review); reference: 7-8 nm thick */
-  THIN: [1100, 8] as [number, number],
+  /** thin filament: length, diameter. measured: 1.19 +/- 0.08 to 1.37 +/- 0.04 um in human deltoid and pectoralis major biopsies, by tropomodulin's place from the Z line (Gokhin et al. 2012, Am J Physiol Cell Physiol 302:C555, abstract read; PMC3287155); the shortest of those means, 1.19 um, is taken, the one with which a 2.4 um resting sarcomere lies on the plateau. reference: 7-8 nm thick */
+  THIN: [1190, 8] as [number, number],
   /** thick filaments stand in a hexagonal array. measured: the arrangement (NBK28204); reference: about 42 nm apart */
   LATTICE: 42,
   /** myosin heads: one crown of three pairs every 14.3 nm, none in the middle 160 nm. measured: crowns of heads separated by 14.3 nm, repeat 42.9 nm, three myosin molecules per crown; bare zone about 160 nm wide (Luther and Squire 2014 Biology (PMC4280514); Taylor et al. 2015 PNAS 112:E3806 (PMC4517226); https://pmc.ncbi.nlm.nih.gov/articles/PMC4280514/) */
@@ -92,7 +92,7 @@ function sarcomere() {
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e9).toLocaleString()} times life size in every direction. The sarcomere is ${F.SL / 1000} µm long; the thick filaments are ${TL / 1000} µm and ${F.THICK[1]} nm thick, ${F.LATTICE} nm apart, each among six thin filaments.`,
-    `Only a patch is drawn: ${thickAt.length} thick filaments and ${thinAt.length} thin, of the fifteen hundred or so thick filaments across one myofibril.`,
+    `Only a patch is drawn: ${thickAt.length} thick filaments and ${thinAt.length} thin, of the ${Math.round((Math.PI * 600 ** 2) / (0.866 * F.LATTICE ** 2) / 10) * 10} or so thick filaments across one myofibril 1.2 µm wide (textbooks give about 1,500 for a wider one).`,
     'Simplified: the filaments are plain rods (actin is a double helix of beads, the myosin shaft a bundle of tails); the heads are fixed in one pose, not at their different stages of the cycle; nebulin, myosin-binding protein C and the detail of the Z disc are left out.',
     'This scene is a drawing of the whole arrangement. The filaments themselves, from their real atomic structures, are in the scene Muscle filaments: actin, myosin, troponin.',
   ];
@@ -100,61 +100,112 @@ function sarcomere() {
 }
 
 /**
- * The sliding of the filaments, as motion: a diagram. The lengths of the filaments are this scene's own and do not
- * change; how far the sarcomere shortens here is a choice, and so is the shape of the curve.
+ * The sliding of the filaments, as motion, in two parts. First a twitch in real time: the filaments keep their lengths
+ * and slide, so the Z discs, the I bands and the H zone follow the sarcomere's length exactly (geometry); its time course
+ * is a published curve for a twitch with the measured contraction time of a human calf muscle; how far it shortens is
+ * drawn. Then the force-length relation of Gordon, Huxley and Julian (1966): the same sarcomere taken through a range of
+ * lengths, each to be thought of as held while the fibre is tetanized, with the force each can make computed from the
+ * overlap of this scene's own filaments.
  */
 const S = {
-  /** the time for a twitch to reach its peak, seconds. measured: mean contraction time 100.0 +/- 10.8 ms in the human lateral gastrocnemius and 156.5 +/- 14.7 ms in the soleus, by stimulating the muscle belly (Vandervoort and McComas 1983, Eur J Appl Physiol 51:435; https://pubmed.ncbi.nlm.nih.gov/6685041/). Abstract read */
-  TO_PEAK_S: 0.1,
+  /** the time for a twitch to reach its peak, ms. measured: mean contraction time 100.0 +/- 10.8 ms in the human lateral gastrocnemius and 156.5 +/- 14.7 ms in the soleus, by stimulating the muscle belly (Vandervoort and McComas 1983, Eur J Appl Physiol 51:435; https://pubmed.ncbi.nlm.nih.gov/6685041/). Abstract read */
+  TO_PEAK: 100,
+  /** the shape of a twitch: f(t) = (t/T)·e^(1 - t/T), T the contraction time. measured: "the impulse response of a second-order critically damped system" (Fuglevand, Winter and Patla 1993, as restated in Caillet et al. 2021, PLoS Comput Biol 17:e1008707, CC BY; https://doi.org/10.1371/journal.pcbi.1008707) */
+  TWITCH: (t: number, T: number) => (t <= 0 ? 0 : (t / T) * Math.exp(1 - t / T)),
   /** how far one stroke of a myosin head moves a thin filament. measured: steps averaging 11 nm at low load, and 3-4 pN of force, for single molecules of rabbit skeletal muscle myosin in a laser trap (Finer, Simmons and Spudich 1994, Nature 368:113; https://pubmed.ncbi.nlm.nih.gov/8139653/). Abstract read */
   STROKE: 11,
-  /** how far each half of the sarcomere is drawn to shorten, nm: a choice (the thin filaments of this scene would meet in the middle at 100) */
-  SHORTEN_DRAWN: 90,
+  /** how far each half of the sarcomere shortens at the peak of the twitch, nm. Drawn: it brings the sarcomere from 2.40 to 2.20 µm, a shortening of 8%, onto the shallow ascending limb */
+  SHORTEN_DRAWN: 100,
+  /** the twitch part: its length in life, ms, and when the stimulus comes. Drawn: long enough for the twitch to be over */
+  TWITCH_MS_DRAWN: 500, STIMULUS_DRAWN: 20,
+  /** the force-length part: the longest and the shortest lengths it is taken to, nm. Chosen: just past where overlap ends, and just above the length of the thick filament (shorter, the drawing's filaments would pass through the Z discs) */
+  LONGEST_DRAWN: 4300, SHORTEST_DRAWN: 1700,
+  /** the ascending limb, which overlap alone does not explain (thin filaments overlap each other, then the thick filaments press on the Z discs): the force left where the thick filaments reach the Z discs, as a share of the maximum, and how much shorter the force reaches zero, nm. Drawn after the shape of Gordon, Huxley and Julian's frog curve (about 80% at 1.67 um, zero near 1.27 um), not computed */
+  ASCENT_DRAWN: 0.8, STEEP_DRAWN: 400,
+  /** the human thin filaments measured shortest and longest, nm (the range of F.THIN) */
+  THIN_RANGE: [1190, 1370] as [number, number],
 };
+/** The force a sarcomere of length `sl` (nm) can make in a tetanus, as a share of the most, from the overlap of thin
+ *  filaments of length `nl` with the part of the thick filament that carries heads (Gordon, Huxley and Julian 1966). */
+export function forceAt(sl: number, nl = F.THIN[0]): number {
+  const TL = F.THICK[0], tip = sl / 2 - nl, bare = F.BARE / 2, reach = TL / 2 - bare;
+  if (tip >= TL / 2) return 0;                                         // the thin filaments have left the thick: no overlap
+  if (tip >= bare) return (TL / 2 - tip) / reach;                      // descending limb: overlap with the heads, shrinking
+  if (tip >= 0) return 1;                                              // plateau: every head is overlapped
+  if (sl >= TL) return 1 - (1 - S.ASCENT_DRAWN) * ((2 * nl - sl) / (2 * nl - TL));   // ascending limb, shallow (drawn)
+  return Math.max(0, S.ASCENT_DRAWN * (1 - (TL - sl) / S.STEEP_DRAWN));               // and steep (drawn)
+}
 function sliding(): Motion {
-  const half = F.SL / 2, TL = F.THICK[0], NL = F.THIN[0], D = S.SHORTEN_DRAWN, big = 500, hz = half - NL, band = half - TL / 2;
-  const sl = (d: number) => (F.SL - 2 * d) / 1000, um = (v: number) => v.toFixed(2);
+  const half = F.SL / 2, TL = F.THICK[0], NL = F.THIN[0], big = 500, hz = half - NL, band = half - TL / 2;
   const hot: Vec3 = [1, 0.95, 0.35], red: Vec3 = [1, 0.35, 0.2];
-  /** when the filaments slide: in from 0.27 to 0.62, held, out again from 0.76 */
-  const T0 = 0.27, T1 = 0.62, T2 = 0.76;
-  const course = through([[0, 0], [T0, 0], [T1, 1], [T2, 1], [1, 0]]);
+  /** the cycle: the twitch over the first half, the force-length sweep over the second */
+  const SPLIT = 0.4, P1 = S.TWITCH_MS_DRAWN, twitchAt = (t: number) => S.TWITCH(Math.min(t, SPLIT) / SPLIT * P1 - S.STIMULUS_DRAWN, S.TO_PEAK);
+  const end1 = F.SL - 2 * S.SHORTEN_DRAWN * twitchAt(SPLIT);
+  const mid = F.THIN[0] * 2 + F.BARE / 2;                                       // the middle of the plateau
+  const sweep = through([[0, end1], [0.22, S.LONGEST_DRAWN], [0.34, S.LONGEST_DRAWN], [0.52, mid], [0.62, mid], [0.8, S.SHORTEST_DRAWN], [0.86, S.SHORTEST_DRAWN], [1, F.SL]], 400);
+  const u2 = (t: number) => (t - SPLIT) / (1 - SPLIT), t2 = (u: number) => SPLIT + u * (1 - SPLIT);
+  /** the sarcomere's length (nm) over the cycle */
+  const slAt = (t: number) => (t < SPLIT ? F.SL - 2 * S.SHORTEN_DRAWN * twitchAt(t) : at(sweep, u2(t)));
+  const N = 160, ts = Array.from({ length: N + 1 }, (_, k) => k / N), ms1 = (v: number) => (v / P1) * SPLIT;
+  /** keys that follow the length: each half moves in by d = (SL0 - SL)/2 */
+  const follow = (f: (d: number) => Key): Key[] => ts.map((t) => ({ ...f((F.SL - slAt(t)) / 2), at: t, ease: 'linear' as const }));
   const tracks: Track[] = [];
   for (const sgn of [-1, 1]) {
     const box: [Vec3, Vec3] = [[sgn < 0 ? -half - 60 : 20, -big, -big], [sgn < 0 ? -20 : half + 60, big, big]];
-    const move: Key[] = [{ at: T0, pos: [0, 0, 0] }, { at: T1, pos: [-sgn * D, 0, 0] }, { at: T2, pos: [-sgn * D, 0, 0] }, { at: 1, pos: [0, 0, 0] }];
-    const squeeze: Key[] = [{ at: T0, scale: [1, 1, 1] }, { at: T1, scale: [(band - D) / band, 1, 1] }, { at: T2, scale: [(band - D) / band, 1, 1] }, { at: 1, scale: [1, 1, 1] }];
+    const move = follow((d) => ({ at: 0, pos: [-sgn * d, 0, 0] }));
+    const squeeze = follow((d) => ({ at: 0, scale: [Math.max(0.02, (band - d) / band), 1, 1] }));
     tracks.push({ kind: 'keys', part: 'Thin filament (actin)', within: box, keys: move }, { kind: 'keys', part: 'Z disc', within: box, keys: move });
-    // troponin rides the thin filament, and is lit while calcium is on it
-    tracks.push({ kind: 'keys', part: 'Troponin and tropomyosin', within: box, glow: 0.7, keys: [{ at: 0.1, color: hot, tint: 0 }, { at: 0.17, color: hot, tint: 0.8 }, { at: T0, pos: [0, 0, 0] }, { at: T1, pos: [-sgn * D, 0, 0] }, { at: 0.74, color: hot, tint: 0.8 }, { at: T2, pos: [-sgn * D, 0, 0] }, { at: 0.84, color: hot, tint: 0 }, { at: 1, pos: [0, 0, 0] }] });
-    // titin and the bracket of the I band are squeezed toward the end of the thick filament
+    // troponin rides the thin filament, and is lit while calcium is on it: through the twitch, and through every tetanus of the second part
+    const lit = (t: number) => (t < SPLIT ? Math.min(1, Math.max(0, twitchAt(t) * 1.6 - 0.05)) * 0.8 : 0.8 * Math.min(1, u2(t) / 0.04, (1 - u2(t)) / 0.04));
+    tracks.push({ kind: 'keys', part: 'Troponin and tropomyosin', within: box, glow: 0.7, keys: follow((d) => ({ at: 0, pos: [-sgn * d, 0, 0] })).map((k) => ({ ...k, color: hot, tint: lit(k.at) })) });
+    // titin and the bracket of the I band are squeezed toward (or stretched away from) the end of the thick filament
     tracks.push({ kind: 'keys', part: 'Titin', within: box, pivot: [sgn * TL / 2, 0, 0], keys: squeeze }, { kind: 'keys', part: 'I band (half)', within: box, pivot: [sgn * TL / 2, 0, 0], keys: squeeze });
   }
-  tracks.push({ kind: 'keys', part: 'H zone', pivot: [0, 0, 0], keys: [{ at: T0, scale: [1, 1, 1] }, { at: T1, scale: [(hz - D) / hz, 1, 1] }, { at: T2, scale: [(hz - D) / hz, 1, 1] }, { at: 1, scale: [1, 1, 1] }] });
-  tracks.push({ kind: 'keys', part: 'Myosin heads (cross-bridges)', glow: 0.5, keys: [{ at: 0.22, color: red, tint: 0 }, { at: 0.3, color: red, tint: 0.7 }, { at: 0.74, color: red, tint: 0.7 }, { at: 0.84, color: red, tint: 0 }] });
-  tracks.push({ kind: 'trace', title: 'Lengths in the sarcomere', x: { label: 'Time (not to scale)', unit: '', min: 0, max: 1 }, y: { label: 'length', unit: 'µm', min: 0, max: 2.6 }, drawn: true,
-    series: [{ name: 'Sarcomere', color: '#e0a458', values: course.map((c) => sl(D * c)) }, { name: 'A band', color: '#e06a5a', values: course.map(() => TL / 1000) },
-      { name: 'I band (both halves)', color: '#e8cf6a', values: course.map((c) => sl(D * c) - TL / 1000) }, { name: 'H zone', color: '#7f8fe8', values: course.map((c) => sl(D * c) - (2 * NL) / 1000) }] });
-  const whole: [Vec3, Vec3] = [[-half - 40, -130, -120], [half + 40, 270, 120]];
+  tracks.push({ kind: 'keys', part: 'H zone', pivot: [0, 0, 0], keys: follow((d) => ({ at: 0, scale: [Math.max(0.02, (hz - d) / hz), 1, 1] })) });
+  // the heads are lit while they cycle: with the twitch, and through the second part where they overlap at all
+  tracks.push({ kind: 'keys', part: 'Myosin heads (cross-bridges)', glow: 0.5, keys: ts.map((t) => ({ at: t, color: red, tint: t < SPLIT ? Math.min(0.7, twitchAt(t) * 1.2) : 0.7 * forceAt(slAt(t)) * Math.min(1, u2(t) / 0.04, (1 - u2(t)) / 0.04), ease: 'linear' as const })) });
+  // the force-length relation, traced by the sarcomere itself: its length and the force it could make there
+  const SLs = sample((t) => slAt(t) / 1000, 400), Fs = sample((t) => forceAt(slAt(t)) * 100, 400);
+  const p0 = 2 * NL, p1 = 2 * NL + F.BARE, zero = TL + 2 * NL;
+  tracks.push({ kind: 'trace', title: 'Force-length relation (computed from filament overlap)', x: { label: 'Sarcomere length', unit: 'µm', min: 1.4, max: 4.8 }, y: { label: 'tetanic force', unit: '% of maximum', min: 0, max: 110 },
+    series: [{ name: 'This sarcomere', color: '#e0a458', values: Fs, xs: SLs }],
+    times: [{ x: +(TL / 1000).toFixed(2), label: (TL / 1000).toFixed(2) }, { x: +(p0 / 1000).toFixed(2), label: 'plateau' }, { x: +(p1 / 1000).toFixed(2), label: '' + (p1 / 1000).toFixed(2) }, { x: +(zero / 1000).toFixed(2), label: 'no overlap' }] });
+  tracks.push({ kind: 'readout', items: [
+    { label: 'Sarcomere', unit: 'µm', values: SLs, digits: 2 }, { label: 'A band', unit: 'µm', text: (TL / 1000).toFixed(2) },
+    { label: 'I band', unit: 'µm', values: sample((t) => Math.max(0, slAt(t) - TL) / 1000, 400), digits: 2 }, { label: 'H zone', unit: 'µm', values: sample((t) => Math.max(0, slAt(t) - 2 * NL) / 1000, 400), digits: 2 },
+    { label: 'Force it could make', unit: '%', values: Fs, digits: 0 }],
+    note: 'The lengths follow from the filaments, which keep their lengths; the force is computed from how much the thin filaments overlap the heads of the thick, as a share of the most.' });
+  const whole: [Vec3, Vec3] = [[-half - 40, -130, -120], [half + 40, 270, 120]], wide: [Vec3, Vec3] = [[-S.LONGEST_DRAWN / 2 - 60, -130, -120], [S.LONGEST_DRAWN / 2 + 60, 270, 120]];
   /** one half, from the M line to the Z disc, seen from the side: the sliding is small beside the whole sarcomere */
   const side: [Vec3, Vec3] = [[-120, -130, -120], [half + 60, 270, 120]], flat: Vec3 = [0.1, 0.22, 1];
+  const um = (v: number) => (v / 1000).toFixed(2), pct = (v: number) => Math.round(v * 100);
+  const peak = F.SL - 2 * S.SHORTEN_DRAWN, slow = [S.THIN_RANGE[0], S.THIN_RANGE[1]].map((n) => `${um(2 * n)}–${um(2 * n + F.BARE)}`);
   return {
-    kind: 'schematic', seconds: S.TO_PEAK_S, shown: 20, loop: true, span: 'The rise of one twitch', uneven: true,
+    kind: 'computed', seconds: (P1 / 1000) * 2, shown: 30, loop: true, span: 'A twitch, then the force-length relation', uneven: true,
     units: { per: F.U, origin: [0, 1.2, 0] },
-    note: `A diagram of the sliding filament model on this scene's drawn sarcomere. The filaments keep their lengths (thick ${TL / 1000} µm, thin ${NL / 1000} µm) and only overlap more: that is the model, and it is what is known. How far the sarcomere shortens here (from ${um(sl(0))} to ${um(sl(D))} µm), the shape of the curve and the timing are drawn, not measured. The heads are lit while they are cycling; single strokes are far too small and too many to show here (they are in the scene Muscle filaments).`,
-    scale: `A twitch of a human calf muscle reaches its peak in about ${Math.round(S.TO_PEAK_S * 1000)} ms (lateral gastrocnemius; about 157 ms in the slower soleus), and then relaxes. The steps before and after the shortening are stretched out here so that they can be read. One stroke of one head moves a thin filament about ${S.STROKE} nm, so the ${D} nm drawn for each half takes several strokes of every head.`,
+    note: `Computed from this scene's filaments, which keep their lengths (thick ${um(TL)} µm with a bare zone of ${F.BARE} nm, thin ${um(NL)} µm, the shortest of the means measured in human muscle): as they slide, the Z discs, the I bands and the H zone follow by geometry, and the force the sarcomere could make at each length is the overlap of thin filaments with myosin heads (Gordon, Huxley and Julian 1966). Its plateau comes out at ${um(p0)}–${um(p1)} µm and overlap ends at ${um(zero)} µm; the ascending limb below ${um(p0)} µm is drawn after their curve, not computed. The twitch follows a published curve with the measured contraction time; how far it shortens (to ${um(peak)} µm) is drawn. The heads are lit while they cycle.`,
+    scale: `First half: one twitch in real time, ${P1} ms in life (its peak ${S.TO_PEAK} ms after the stimulus, as in the human lateral gastrocnemius). Second half: not a time course but a series of lengths, as in the experiment: each would be held while the fibre is tetanized and its force measured; it is shown in about the same time. One stroke of one head moves a thin filament about ${S.STROKE} nm, so the ${S.SHORTEN_DRAWN} nm of each half's shortening takes many strokes of every head.`,
     phases: [
       { at: 0, name: 'At rest', frame: whole,
-        text: 'No calcium in the cytoplasm: tropomyosin lies over the myosin-binding sites of actin, and the heads cannot attach. The thin filaments reach in from the Z discs and overlap the thick filaments only partly, leaving the H zone in the middle with thick filaments alone.' },
-      { at: 0.1, name: 'Calcium binds troponin', frame: whole,
+        text: `No calcium in the cytoplasm: tropomyosin lies over the myosin-binding sites of actin, and the heads cannot attach. At rest the sarcomere is ${um(F.SL)} µm, on the plateau of its force-length curve: the thin filaments reach almost to the middle, leaving only a narrow H zone with thick filaments alone.` },
+      { at: ms1(S.STIMULUS_DRAWN), name: 'Calcium binds troponin', frame: whole,
         text: 'An action potential runs down the T tubules and the sarcoplasmic reticulum releases Ca²⁺. Calcium binds troponin C; troponin shifts tropomyosin off the binding sites along the thin filament.' },
-      { at: 0.22, name: 'Cross-bridges pull the thin filaments inward', frame: side, from: flat,
+      { at: ms1(S.STIMULUS_DRAWN + 15), name: 'Cross-bridges pull the thin filaments inward', frame: side, from: flat,
         text: 'Myosin heads bind actin, swing, let go and bind again further along, each stroke spending one ATP. The heads on the two halves of a thick filament point opposite ways, so both sets of thin filaments are pulled toward the M line, and the Z discs with them.' },
-      { at: 0.42, name: 'The bands: I and H narrow, A stays', frame: side, from: flat,
-        text: 'No filament changes length. The sarcomere shortens because the overlap grows: the I band (thin filaments alone) and the H zone (thick filaments alone) both narrow, while the A band, the length of the thick filaments, stays the same. Titin, the spring from the Z disc to the thick filament, is squeezed.' },
-      { at: 0.62, name: 'Shortened', frame: side, from: flat,
-        text: 'The cross-bridges keep cycling for as long as calcium and ATP are present, holding the tension. Without ATP the heads cannot let go of actin: that is rigor mortis.' },
-      { at: 0.76, name: 'Relaxation', frame: side, from: flat,
-        text: 'The calcium pump of the sarcoplasmic reticulum (SERCA) takes the Ca²⁺ back, using ATP. Troponin lets tropomyosin cover the binding sites again, the heads stay off, and the sarcomere is drawn back out by the load, by the opposing muscle and by the recoil of titin. Muscles only pull; they never push.' },
+      { at: ms1(S.STIMULUS_DRAWN + 55), name: 'The bands: I and H narrow, A stays', frame: side, from: flat,
+        text: `No filament changes length. The sarcomere shortens because the overlap grows: the I band (thin filaments alone) and the H zone (thick filaments alone) both narrow, while the A band, the length of the thick filaments, stays ${um(TL)} µm. At the peak of the twitch, ${S.TO_PEAK} ms after the stimulus, the sarcomere is ${um(peak)} µm: the H zone has gone and the thin filaments from the two ends have begun to overlap each other, just onto the ascending limb of the curve.` },
+      { at: ms1(S.STIMULUS_DRAWN + S.TO_PEAK + 30), name: 'Relaxation', frame: whole,
+        text: 'The calcium pump of the sarcoplasmic reticulum (SERCA) takes the Ca²⁺ back, using ATP. Troponin lets tropomyosin cover the binding sites again, the heads let go, and the sarcomere is drawn back out by the load, by the opposing muscle and by the recoil of titin. Muscles only pull; they never push. Without ATP the heads could not let go: rigor mortis.' },
+      { at: t2(0.02), name: 'Force-length: the descending limb', frame: wide,
+        text: `Now the same sarcomere at other lengths, each held while the fibre is tetanized (the experiment of Gordon, Huxley and Julian). Stretched beyond ${um(p1)} µm, the thin filaments are pulled out and overlap fewer heads, so the force falls in a straight line with the overlap.` },
+      { at: t2(0.2), name: 'No overlap, no force', frame: wide,
+        text: `At ${um(zero)} µm (the thick filament plus two thin filaments) the thin filaments no longer reach the heads at all: no cross-bridges, no active force. Titin, stretched, holds the thick filament in the middle and resists the stretch (passive tension).` },
+      { at: t2(0.5), name: 'The plateau: the optimal length', frame: whole,
+        text: `Between ${um(p0)} and ${um(p1)} µm the thin filaments overlap every head of the thick and their tips lie in the bare zone in the middle, which has no heads: the force is the greatest it can be. These lengths follow from the human filaments; with the shortest and the longest thin filaments measured in human muscle the plateau would lie at ${slow[0]} or ${slow[1]} µm.` },
+      { at: t2(0.68), name: 'The ascending limb', frame: whole,
+        text: `Shorter than ${um(p0)} µm the thin filaments from the two ends meet and overlap each other, and below ${um(TL)} µm the thick filaments press on the Z discs: force falls, slowly and then steeply. This part of the curve is drawn after the measured one; overlap alone does not explain it.` },
+      { at: t2(0.88), name: 'Back to the resting length', frame: whole,
+        text: `Back to ${um(F.SL)} µm. Muscles work over a short stretch of this curve, near the plateau: so a muscle that is overstretched, or shortened far past it, is weak.` },
     ],
     tracks,
   };

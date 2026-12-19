@@ -8,7 +8,9 @@ const dir = new URL('../src/micro/', import.meta.url), order = readFileSync(new 
 const scenes = [];
 for (const f of readdirSync(dir)) {
   if (f === 'kit.ts') continue;
-  const src = readFileSync(new URL(f, dir), 'utf8'), key = src.match(/export const scene[\s\S]*?key: '([^']+)'/)[1], title = src.match(/title: '((?:[^'\\]|\\.)+)'/)[1].replace(/\\'/g, "'");
+  const src = readFileSync(new URL(f, dir), 'utf8');
+  if (!/export const scene/.test(src)) continue;                      // (a helper of the scenes: a model, not a scene)
+  const key = src.match(/export const scene[\s\S]*?key: '([^']+)'/)[1], title = src.match(/title: '((?:[^'\\]|\\.)+)'/)[1].replace(/\\'/g, "'");
   if (!order.includes(key)) continue;                                // (a scene file that is not in the list of scenes yet)
   const block = src.match(/\nconst \w+ = \{\n([\s\S]*?)\n\};/)[1], rows = [];
   const re = /\/\*\*([\s\S]*?)\*\/\n((?:\s+[A-Z_0-9]+: [^\n]+\n?)+)/g; let m;
