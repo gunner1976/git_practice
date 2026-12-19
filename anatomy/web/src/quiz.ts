@@ -157,7 +157,7 @@ export class Quiz {
     if (turn !== this.turn) return;
     const options = `<div class="opts">${q.options.map((o) => `<button data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
     const what = this.topic!.motion?.what ?? 'phase';
-    if (q.kind === 'phase') this.el.innerHTML = `${this.header()}<p class="ask"><small>Which ${what} is this?</small>The motion is stopped at one moment${this.topic!.motion?.key.startsWith('body:') ? ', marked on the graph' : ''}. Which ${what} of it is on screen?</p>${options}`;
+    if (q.kind === 'phase') this.el.innerHTML = `${this.header()}<p class="ask"><small>Which ${what} is this?</small>The motion is stopped at one moment${this.topic!.motion?.key.startsWith('body:') ? ', marked on the graph' : ''}. Which ${what === 'phase' ? 'phase of it' : what} is on screen?</p>${options}`;
     else if (q.kind === 'next') this.el.innerHTML = `${this.header()}<p class="ask"><small>What happens next?</small>On screen: <b>${esc(this.topic!.motion!.phases[q.phase!].name)}</b>. Which phase follows it?</p>${options}`;
     else if (q.kind === 'name') this.el.innerHTML = `${this.header()}<p class="ask"><small>Name it</small>What is the outlined structure?</p>${options}`;
     else if (q.kind === 'clue') this.el.innerHTML = `${this.header()}<p class="ask"><small>Which structure?</small>${esc(q.item.fact)}</p>${options}`;
