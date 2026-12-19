@@ -19962,7 +19962,7 @@
    "budget": 130000,
    "source": "VisceralSystem100.fbx",
    "meshes": 52,
-   "tris": 133099,
+   "tris": 135403,
    "bytes": 21432172,
    "excluded": [
     {
@@ -21817,7 +21817,7 @@
    "budget": 40000,
    "source": "VisceralSystem100.fbx",
    "meshes": 53,
-   "tris": 305026,
+   "tris": 305426,
    "bytes": 7161476,
    "excluded": [],
    "landmarks": [
@@ -22004,8 +22004,8 @@
    "budget": 60000,
    "source": "MakeHuman base mesh (CC0), fitted to the atlas skin",
    "meshes": 250,
-   "tris": 78564,
-   "bytes": 8317492,
+   "tris": 80082,
+   "bytes": 8357108,
    "excluded": [
     {
      "name": "Cross Section X.004",
@@ -152311,7 +152311,7 @@
      0.8195
     ]
    },
-   "tris": 3524
+   "tris": 3516
   },
   "cubital-fossa-r": {
    "id": "cubital-fossa-r",
@@ -158161,6 +158161,39 @@
     ]
    }
   },
+  "anal-canal": {
+   "id": "anal-canal",
+   "name": "Anal canal",
+   "source_name": "Anal canal (in-house)",
+   "side": null,
+   "role": "organ",
+   "system": "digestive",
+   "parents": [
+    "Large intestine.g",
+    "Digestive canal.g",
+    "Digestive system.g"
+   ],
+   "tissue": "mucosa",
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 1728,
+   "tris": 1728,
+   "description": "The last 3 to 4 cm of the digestive tract, from the rectum through the pelvic floor to the anus. The internal anal sphincter (smooth muscle, involuntary) and the external anal sphincter (skeletal muscle, voluntary) close it; in the defecation reflex the internal one relaxes and the external one is opened at will. Modelled in-house: the atlas has no rectum or anal canal, so this tube, 4.4 cm long (the published mean for men), runs from the skin up through the atlas's external anal sphincter and ends closed where the rectum would begin.",
+   "sex": "m",
+   "file": "perineum.glb",
+   "bbox": {
+    "min": [
+     -0.0076,
+     0.0485,
+     0.7827
+    ],
+    "max": [
+     0.0081,
+     0.0646,
+     0.8209
+    ]
+   }
+  },
   "hairs-of-head": {
    "id": "hairs-of-head",
    "name": "Hairs of head",
@@ -158393,7 +158426,7 @@
    "source_material": "inhouse",
    "optional": false,
    "tris_source": 270,
-   "description": "The rounded pad of fat over the pubic symphysis, in front of the vulva; after puberty it carries the pubic hair. Below, it divides into the two labia majora. Modelled in-house on this body (no open model of it was found): its shape is drawn, its place measured from the organs under it.",
+   "description": "The rounded pad of fat over the pubic symphysis, in front of the vulva; after puberty it carries the pubic hair. Below, it divides into the two labia majora. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
    "bbox": {
     "min": [
@@ -158422,8 +158455,8 @@
    "tissue": "skin",
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 2215,
-   "description": "One of the two outer folds of the vulva: skin over fat, hair-bearing on its outer face. They meet in front (anterior commissure) and behind (posterior commissure), and the pudendal cleft between them leads to the vestibule. Drawn here a little parted, as in an atlas figure. It corresponds to the scrotum of the male; the round ligament of the uterus ends in it. Modelled in-house on this body (no open model of it was found): its shape is drawn, its place measured from the organs under it.",
+   "tris_source": 2640,
+   "description": "One of the two outer folds of the vulva: skin over fat, hair-bearing on its outer face, smooth on its inner face. They meet in front (anterior commissure) and behind (posterior commissure); the pudendal cleft between them leads to the vestibule, and the interlabial sulcus separates each from the labium minus. Drawn here a little parted, to show the vestibule; standing, they usually meet. It corresponds to the scrotum of the male; the round ligament of the uterus ends in it. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
    "bbox": {
     "min": [
@@ -158433,11 +158466,11 @@
     ],
     "max": [
      0.0191,
-     0.0305,
-     0.7369
+     0.0295,
+     0.7382
     ]
    },
-   "tris": 2215
+   "tris": 2640
   },
   "labium-majus-r": {
    "id": "labium-majus-r",
@@ -158452,8 +158485,8 @@
    "tissue": "skin",
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 2243,
-   "description": "One of the two outer folds of the vulva: skin over fat, hair-bearing on its outer face. They meet in front (anterior commissure) and behind (posterior commissure), and the pudendal cleft between them leads to the vestibule. Drawn here a little parted, as in an atlas figure. It corresponds to the scrotum of the male; the round ligament of the uterus ends in it. Modelled in-house on this body (no open model of it was found): its shape is drawn, its place measured from the organs under it.",
+   "tris_source": 2716,
+   "description": "One of the two outer folds of the vulva: skin over fat, hair-bearing on its outer face, smooth on its inner face. They meet in front (anterior commissure) and behind (posterior commissure); the pudendal cleft between them leads to the vestibule, and the interlabial sulcus separates each from the labium minus. Drawn here a little parted, to show the vestibule; standing, they usually meet. It corresponds to the scrotum of the male; the round ligament of the uterus ends in it. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
    "bbox": {
     "min": [
@@ -158462,12 +158495,12 @@
      0.67
     ],
     "max": [
-     0.0011,
+     0.0002,
      0.0296,
-     0.7369
+     0.7382
     ]
    },
-   "tris": 2243
+   "tris": 2716
   },
   "vestibule-of-vagina": {
    "id": "vestibule-of-vagina",
@@ -158482,22 +158515,27 @@
    "tissue": "mucosa",
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 664,
-   "description": "The space between the labia minora into which the urethra (in front) and the vagina (behind) open; the greater vestibular glands open into it beside the vaginal orifice. Drawn here as the floor of the cleft, between the labia minora. Modelled in-house on this body (no open model of it was found): its shape is drawn, its place measured from the organs under it.",
+   "tris_source": 542,
+   "description": "The space between the labia minora into which the urethra (in front) and the vagina (behind) open; the greater vestibular glands open into it beside the vaginal orifice. Its lining is moist mucosa as far as Hart's line on the inner face of each labium minus, skin beyond it. Drawn here as a shallow recess, the urethral opening on a slight mound and the vaginal opening ringed by the low rim of the hymen or its remnants. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
+   "color": [
+    0.82,
+    0.34,
+    0.36
+   ],
    "bbox": {
     "min": [
-     -0.0118,
+     -0.0085,
      -0.0356,
      0.7214
     ],
     "max": [
-     0.0118,
+     0.0085,
      0.0227,
-     0.7366
+     0.7388
     ]
    },
-   "tris": 664
+   "tris": 542
   },
   "prepuce-of-clitoris": {
    "id": "prepuce-of-clitoris",
@@ -158512,22 +158550,27 @@
    "tissue": "mucosa",
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 396,
-   "description": "The hood over the glans of the clitoris, formed where the labia minora meet in front of it; it corresponds to the foreskin of the penis. Modelled in-house on this body (no open model of it was found): its shape is drawn, its place measured from the organs under it.",
+   "tris_source": 330,
+   "description": "The hood over the glans of the clitoris, formed where the labia minora meet in front of it; it corresponds to the foreskin of the penis. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
+   "color": [
+    0.82,
+    0.34,
+    0.36
+   ],
    "bbox": {
     "min": [
-     -0.01,
+     -0.008,
      -0.0582,
      0.7239
     ],
     "max": [
-     0.01,
+     0.008,
      -0.0356,
-     0.7369
+     0.739
     ]
    },
-   "tris": 396
+   "tris": 330
   },
   "vaginal-orifice": {
    "id": "vaginal-orifice",
@@ -158543,13 +158586,18 @@
    "source_material": "inhouse",
    "optional": false,
    "tris_source": 222,
-   "description": "The opening of the vagina into the back of the vestibule, behind the urethral opening. Its rim is the hymen or its remnants. Here it leads into the scanned vagina of the Visible Human Female; drawn a little open. Modelled in-house on this body (no open model of it was found): its shape is drawn, its place measured from the organs under it.",
+   "description": "The opening of the vagina into the back of the vestibule, behind the urethral opening. Its rim is the hymen or its remnants. Here it leads into the scanned vagina of the Visible Human Female; drawn a little open (in life its walls touch). Its size, 11 x 13 mm, is drawn; the opening in the MRI model checked measures about 11 x 14 mm. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
+   "color": [
+    0.82,
+    0.34,
+    0.36
+   ],
    "bbox": {
     "min": [
      -0.0121,
      -0.0097,
-     0.7251
+     0.7264
     ],
     "max": [
      0.0054,
@@ -158573,16 +158621,21 @@
    "source_material": "inhouse",
    "optional": false,
    "tris_source": 114,
-   "description": "The opening of the urethra in the vestibule, about 2 cm behind the clitoris and just in front of the vaginal orifice. The female urethra is short (about 4 cm), which is why bladder infections are commoner in women. Modelled in-house on this body (no open model of it was found): its shape is drawn, its place measured from the organs under it.",
+   "description": "The opening of the urethra in the vestibule, about 2.5 to 3 cm behind the clitoris (mean 28.5 mm, range 16 to 45; Lloyd et al. 2005) and just in front of the vaginal orifice, on a slight mound. The female urethra is short (about 4 cm), which is why bladder infections are commoner in women. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it. An open model of a living woman's pelvis made from MRI (\"Pelvic Organs from MRI\", audreybyrd, CC BY 4.0) was checked first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.",
    "sex": "f",
+   "color": [
+    0.82,
+    0.34,
+    0.36
+   ],
    "bbox": {
     "min": [
-     -0.0031,
+     -0.003,
      -0.0195,
-     0.7306
+     0.732
     ],
     "max": [
-     0.0031,
+     0.003,
      -0.0131,
      0.7394
     ]
@@ -158602,8 +158655,8 @@
    "tissue": "skin",
    "source_material": "inhouse",
    "optional": false,
-   "tris_source": 1112,
-   "description": "The opening of the anal canal at the end of the digestive tract, in the anal region of the perineum. Closed at rest by the internal (smooth, involuntary) and external (skeletal, voluntary) anal sphincters; the skin around it is drawn into radial folds. Drawn a little open here. Modelled in-house on this body (no open model of it was found): its shape is drawn, its place measured from the organs under it.",
+   "tris_source": 1928,
+   "description": "The opening of the anal canal at the end of the digestive tract, in the anal region of the perineum. Closed at rest by the internal (smooth, involuntary) and external (skeletal, voluntary) anal sphincters; the skin around it is drawn into radial folds by the corrugator cutis ani. Drawn a little open here. Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it.",
    "bbox": {
     "min": [
      -0.0117,
@@ -158613,10 +158666,10 @@
     "max": [
      0.0119,
      0.0686,
-     0.7844
+     0.7837
     ]
    },
-   "tris": 1112
+   "tris": 1928
   },
   "hip-bone-l-f": {
    "id": "hip-bone-l-f",
@@ -160049,23 +160102,28 @@
    ],
    "source_material": "female",
    "optional": false,
-   "tris_source": 500,
-   "tris": 500,
-   "description": "One of the two thin, hairless folds of skin that border the vestibule, into which the urethra and vagina open. In front they split to form the hood and the frenulum of the clitoris. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "tris_source": 700,
+   "tris": 700,
+   "description": "One of the two thin, hairless folds of skin that border the vestibule, into which the urethra and vagina open. In front they split to form the hood and the frenulum of the clitoris. Their size varies widely between women (from base to free edge 7 to 50 mm; Lloyd et al. 2005); drawn here 15 mm, the free edges hanging in towards each other. Modelled, not scanned: drawn in-house on the scanned pelvis.",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
-     0.0018,
-     -0.0409,
-     0.7227
+     0.0008,
+     -0.0412,
+     0.7173
     ],
     "max": [
-     0.0113,
-     0.0072,
-     0.7373
+     0.0102,
+     0.0078,
+     0.7363
     ]
-   }
+   },
+   "color": [
+    0.82,
+    0.34,
+    0.36
+   ]
   },
   "dorsal-nerve-of-clitoris-l": {
    "id": "dorsal-nerve-of-clitoris-l",
@@ -160230,23 +160288,28 @@
    ],
    "source_material": "female",
    "optional": false,
-   "tris_source": 500,
-   "tris": 500,
-   "description": "One of the two thin, hairless folds of skin that border the vestibule, into which the urethra and vagina open. In front they split to form the hood and the frenulum of the clitoris. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "tris_source": 700,
+   "tris": 700,
+   "description": "One of the two thin, hairless folds of skin that border the vestibule, into which the urethra and vagina open. In front they split to form the hood and the frenulum of the clitoris. Their size varies widely between women (from base to free edge 7 to 50 mm; Lloyd et al. 2005); drawn here 15 mm, the free edges hanging in towards each other. Modelled, not scanned: drawn in-house on the scanned pelvis.",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0113,
-     -0.0409,
-     0.7227
+     -0.0102,
+     -0.0412,
+     0.7173
     ],
     "max": [
-     -0.0018,
-     0.0072,
-     0.7373
+     -0.0008,
+     0.0078,
+     0.7363
     ]
-   }
+   },
+   "color": [
+    0.82,
+    0.34,
+    0.36
+   ]
   },
   "dorsal-nerve-of-clitoris-r": {
    "id": "dorsal-nerve-of-clitoris-r",
@@ -160938,8 +161001,8 @@
    ],
    "source_material": "female",
    "optional": false,
-   "tris_source": 576,
-   "tris": 576,
+   "tris_source": 1728,
+   "tris": 1728,
    "description": "The last 3 to 4 cm of the digestive tract, from the rectum through the pelvic floor to the anus. The internal anal sphincter (smooth muscle, involuntary) and the external anal sphincter (skeletal muscle, voluntary) close it; in the defecation reflex the internal one relaxes and the external one is opened at will. Modelled in-house: a tube from the skin to the scanned rectum, its length set by them.",
    "sex": "f",
    "frame": "f",
@@ -160947,45 +161010,12 @@
     "min": [
      -0.0032,
      0.0442,
-     0.74
+     0.7399
     ],
     "max": [
-     0.0127,
-     0.0619,
+     0.0125,
+     0.0621,
      0.7746
-    ]
-   }
-  },
-  "anal-canal": {
-   "id": "anal-canal",
-   "name": "Anal canal",
-   "source_name": "Anal canal (in-house)",
-   "side": null,
-   "role": "organ",
-   "system": "digestive",
-   "parents": [
-    "Large intestine.g",
-    "Digestive canal.g",
-    "Digestive system.g"
-   ],
-   "tissue": "mucosa",
-   "source_material": "inhouse",
-   "optional": false,
-   "tris_source": 576,
-   "tris": 576,
-   "description": "The last 3 to 4 cm of the digestive tract, from the rectum through the pelvic floor to the anus. The internal anal sphincter (smooth muscle, involuntary) and the external anal sphincter (skeletal muscle, voluntary) close it; in the defecation reflex the internal one relaxes and the external one is opened at will. Modelled in-house: the atlas has no rectum or anal canal, so this tube, 4.4 cm long (the published mean for men), runs from the skin up through the atlas's external anal sphincter and ends closed where the rectum would begin.",
-   "sex": "m",
-   "file": "perineum.glb",
-   "bbox": {
-    "min": [
-     -0.0074,
-     0.0492,
-     0.7827
-    ],
-    "max": [
-     0.0081,
-     0.0639,
-     0.8235
     ]
    }
   }
