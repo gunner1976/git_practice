@@ -100,13 +100,13 @@ export const STUDY: StudySystem[] = [
     key: 'respiratory', label: 'Respiratory system', aamc: '3B',
     blurb: 'Airway, lungs and the muscles of breathing. Know the path of air, negative-pressure breathing, gas exchange by diffusion at the alveoli, and how breathing controls blood pH.',
     // (the rib cage see-through, and the lungs without the pleura that wraps them in white: so that the lungs themselves are seen filling)
-    layers: { integumentary: GHOST, skeletal: 0.34 }, only: { respiratory: ['Respiratory system.g'], muscular: ['Diaphragm'], skeletal: ['Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g'] }, topics: ['airway', 'airflow', 'breathing', 'breathpatterns', 'acidbase'],
+    layers: { integumentary: GHOST, skeletal: 0.34 }, only: { respiratory: ['Respiratory system.g'], muscular: ['Diaphragm'], skeletal: ['Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g'] }, topics: ['airway', 'airflow', 'breathing', 'breathpatterns', 'vqmatch', 'acidbase'],
     gap: 'Press play to see it breathe: the motion is computed from published volumes, rib angles and diaphragm excursions, not recorded, and the belly wall is pushed out by a computed amount as the diaphragm descends. Dots of air come in by the nose (or the mouth) and go out again, timed by the same volume curve; their mapping onto the airway is schematic. The lungs are shown as lobes. How breathing sets blood pH (CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻) has a motion of its own: open "Acid–base and the control of breathing" under Explore for the bicarbonate buffer, the chemoreceptors and the medullary centres, and the four acid–base disorders with their blood gases computed live. The alveoli and the lining of the airways are microscopic: open them under the microscope, below.',
   },
   {
     key: 'circulatory', label: 'Circulatory system', aamc: '3B',
     blurb: 'Heart, arteries, veins. Know the path of blood through the four chambers and valves, the pulmonary and systemic circuits, and how pressure and resistance change along the vessels.',
-    layers: { cardiovascular: 1, integumentary: GHOST }, topics: ['heart', 'conduction', 'heartbeat', 'circulation', 'vessels', 'pressure'],
+    layers: { cardiovascular: 1, integumentary: GHOST }, topics: ['heart', 'conduction', 'heartbeat', 'rightheart', 'circulation', 'vessels', 'pressure'],
     gap: 'Press play to see the heart beat: the motion is worked out from published volumes and timings, with the curves between them drawn, and the measured descent of the base of the heart; it is not recorded. The valves are shown green while open, not moved, and the impulse is drawn as a colour at its published times. Seven states: at rest, exercise, aortic stenosis, heart failure, one beat phase by phase, and blood round the whole body at rest and in exercise (dots along this body\'s own vessels at their computed speeds; the capillary beds are drawn as short hops). How the pressure itself is held is a motion of its own: open "Blood pressure control" under Explore for the baroreceptor reflex, MAP = CO × TPR live, and renin, angiotensin, aldosterone and ADH.',
   },
   {
@@ -325,6 +325,23 @@ export const TOPICS: QuizTopic[] = [
     motion: { key: 'body:heartbeat:walk', loop: true, phases: [] },
   },
   {
+    // the right side of the same beat and the neck veins: asked on the "Right heart and JVP" state (bodymotion/heartbeat.ts,
+    // whose numbers these facts quote: right ventricle 25/4, pulmonary artery 25/9 with a mean of 15, right atrium a mean of 3)
+    key: 'rightheart', label: 'Right heart, pulmonary circuit and the JVP', view: [-0.65, 0.15, 0.75],
+    scene: ['Heart.g', 'Pulmonary trunk', 'Left pulmonary artery', 'Right pulmonary artery', 'Superior vena cava', 'Inferior vena cava (thoracic part)', 'Internal jugular vein', 'Left brachiocephalic vein', 'Right brachiocephalic vein', 'Ascending aorta', 'Aortic arch', 'Left superior pulmonary vein', 'Right superior pulmonary vein'],
+    items: [
+      { label: 'Right atrium', refs: ['Right atrium'], fact: 'Its pressure is the central venous pressure: a mean of about 3 mmHg, with an a wave of about 6 when it contracts and a v wave of about 5 as it fills against a shut valve. Because no valve guards the great veins of the neck, that pressure is what is read in the neck.', view: [-0.8, 0.1, 0.7] },
+      { label: 'Right ventricle', refs: ['Right ventricle'], fact: 'Ejects the same stroke volume as its partner, about 70 mL, at a fifth of the pressure: about 25 mmHg at its peak against 120, with an end-diastolic pressure near 4. Its wall is thin and crescent-shaped for that reason, and it fails first when the lungs\' vessels are diseased (cor pulmonale).' },
+      { label: 'Pulmonary trunk', refs: ['Pulmonary trunk'], fact: 'Carries the whole output of the right side. Its pressure is about 25/9 mmHg with a mean near 15; a resting mean above 20 mmHg, measured by catheter, defines pulmonary hypertension.', inside: true },
+      { label: 'Pulmonary arteries', refs: ['Left pulmonary artery', 'Right pulmonary artery'], fact: 'The only arteries of the adult that carry oxygen-poor blood, and the only ones that narrow rather than widen when the oxygen around them falls: that response sends blood away from badly ventilated lung, and in a lung that is badly ventilated throughout it raises the pressure the right heart must work against.', inside: true },
+      { label: 'Internal jugular vein', refs: ['Internal jugular vein'], fact: 'The vein whose pulsation is read at the neck with the patient at 45 degrees: a wave before the first heart sound, v wave at the end of systole, and a fall with inspiration. A rise with inspiration instead (Kussmaul\'s sign) means the right heart cannot take more filling; giant waves appear in tricuspid regurgitation and complete heart block.', view: [0.6, 0.25, 0.75] },
+      { label: 'Tricuspid valve', refs: ['Tricuspid valve'], fact: 'Shutting, it bulges back into the atrium and makes the small c wave; opening, it lets the atrium empty and makes the y descent. Leaking, it sends a giant wave up the neck veins in systole and makes the liver pulsate.', hide: ATRIA_OFF, view: VALVES, inside: true },
+      { label: 'Superior vena cava', refs: ['Superior vena cava'], fact: 'Brings blood from head, neck and arms at a pressure of a few mmHg, and carries the atrial pressure waves back up towards the neck. Blocked by a tumour, the face and arms swell and the neck veins fill without pulsating.', inside: true },
+      { label: 'Pulmonary veins', refs: ['Left superior pulmonary vein', 'Right superior pulmonary vein'], fact: 'Where the pressure downstream of the lungs is read from: the difference between the mean pressure before the lungs and the mean here, divided by the cardiac output, is the resistance of the pulmonary circuit, about a twelfth of the systemic one.', view: [0.2, 0.25, -1], inside: true },
+    ],
+    motion: { key: 'body:heartbeat:right', loop: true, phases: [] },
+  },
+  {
     // the phases of a quiet breath are asked on the model as it breathes (bodymotion/breathing.ts)
     key: 'breathing', label: 'Breathing: the chest wall and a quiet breath', view: FRONT,
     scene: ['Lungs.g', 'Trachea', 'Ribs.g', 'Sternum.g', 'Costal cartilages.g', 'Thoracic vertebrae.g', 'Diaphragm'], ghost: ['integumentary'],
@@ -351,6 +368,19 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Lungs', refs: ['Lungs.g'], fact: 'They hold about 6 litres when full (total lung capacity) and about 1.2 litres that can never be breathed out (residual volume). In fibrosis they are stiff and hold less; in COPD they trap air and hold more.' },
     ],
     motion: { key: 'body:breathing:tour', loop: false, phases: [], ask: 5, unordered: true, what: 'pattern' },
+  },
+  {
+    // ventilation and perfusion down the upright lung: asked on the breathing model's V/Q state (bodymotion/breathing.ts)
+    key: 'vqmatch', label: 'Ventilation, perfusion and the A–a gradient', view: FRONT,
+    scene: ['Lungs.g', 'Trachea', 'Pulmonary trunk', 'Left pulmonary artery', 'Right pulmonary artery', 'Diaphragm'], ghost: ['integumentary'],
+    items: [
+      { label: 'Apex of the lung (upper lobes)', refs: ['Superior lobe of right lung', 'Superior lobe of left lung'], fact: 'Gets less air and much less blood than the bottom of the lung, and because blood falls away faster than air does, its ratio of the two is the highest: nearer inspired air, with a high PO₂ and a low PCO₂, and little blood leaving it. Dry and airy, it is where reactivated tuberculosis settles.', view: [0.2, 0.4, 1] },
+      { label: 'Base of the lung (lower lobes)', refs: ['Inferior lobe of right lung', 'Inferior lobe of left lung'], fact: 'Gets the most air and by far the most blood, so its ratio of the two is the lowest, about a fifth of the top\'s. Most of the blood leaving the lungs comes from here, which is why its lower ratio, and not the top\'s higher one, decides the arterial oxygen: the saturation curve is flat at the top, so well-ventilated regions cannot make up the difference.', view: [0.2, -0.4, 1] },
+      { label: 'Trachea and bronchi (anatomical dead space)', refs: ['Trachea'], fact: 'About 150 mL of every breath stays here and exchanges nothing: ventilation with no perfusion at all, the reason deep slow breaths move more fresh air than quick shallow ones of the same minute volume.' },
+      { label: 'Pulmonary arteries (hypoxic vasoconstriction)', refs: ['Left pulmonary artery', 'Right pulmonary artery', 'Pulmonary trunk'], fact: 'These narrow where the oxygen around them is low, the opposite of systemic arteries, and so divert blood from badly ventilated lung towards better: the body\'s own correction of a low ventilation-perfusion ratio.', inside: true },
+      { label: 'Diaphragm', refs: ['Diaphragm'], fact: 'Its descent delivers most of a quiet breath, and delivers more of it to the bottom of the lung than the top: one half of why both air and blood are greater at the base of the upright lung.', view: [0, -0.5, 1] },
+    ],
+    motion: { key: 'body:breathing:vq', loop: true, phases: [] },
   },
   {
     key: 'airway', label: 'Lungs and airway', view: FRONT,

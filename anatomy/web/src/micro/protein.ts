@@ -93,8 +93,18 @@ function protein(scan?: Map<string, THREE.BufferGeometry>) {
  * the oxygen dissociation curve computed from the Hill equation. The molecule shown is the deoxy form throughout.
  */
 const H = {
-  /** the oxygen dissociation curve of normal adult blood as a Hill equation: the pressure at half saturation (mmHg) and the Hill coefficient. measured: n = 2.7 fits normal human blood between 20 and 98% saturation, with P50 about 26.8 mmHg; other sources give 26 to 28 mmHg and 2.6 to 3.0 (a review quoting the classic fit, usually credited to Severinghaus 1979, J Appl Physiol 46:599). Seen in a search-result snippet, page not opened */
+  /** the oxygen dissociation curve of normal adult blood as a Hill equation: the pressure at half saturation (mmHg) and the Hill coefficient. measured: "S(HbO2) = (PO2/P50)^n / (1 + (PO2/P50)^n). Here n = nH, the Hill coefficient, is approximately 2.7 for normal human blood; P50 is the value of PO2 at which Hb is 50 percent saturated by O2", with the standard P50 of the fit put at 26.8 mmHg (Dash, Korman and Bassingthwaighte 2016, Eur J Appl Physiol 116:97, equations 6 and 9 and Table 1; https://pmc.ncbi.nlm.nih.gov/articles/PMC4699875/). The same paper notes that with nH fixed at 2.7 the equation is inaccurate below 30 % and above 98 % saturation */
   P50: 26.8, N: 2.7,
+  /** the standard conditions that P50 belongs to: pH inside the red cell, PCO2 (mmHg), 2,3-BPG inside the red cell (mmol/L) and temperature (°C). measured: pH(rbc) 7.24 (which is the plasma pH of 7.4 by pH(rbc) = 0.795 pH(pl) + 1.357), PCO2 40 mmHg, [DPG] 4.65 mM, 37 °C (Dash et al. 2016, Table 1, as above) */
+  STD: { pH: 7.24, CO2: 40, DPG: 4.65, T: 37 },
+  /** how P50 moves with each of them, one at a time: the polynomials fitted to the measurements, in the paper's own order (pH, PCO2, 2,3-BPG, temperature). measured: P50,dpH = P50,S − 25.535 (pH − pHs) + 10.646 (pH − pHs)² − 1.764 (pH − pHs)³; P50,dCO2 = P50,S + 1.273e−1 (PCO2 − PCO2,s) + 1.083e−4 (PCO2 − PCO2,s)²; P50,dDPG = P50,S + 795.63 ([DPG] − [DPG]s) − 19660.89 ([DPG] − [DPG]s)² with [DPG] in molar; P50,dT = P50,S + 1.435 (T − Ts) + 4.163e−2 (T − Ts)² + 6.86e−4 (T − Ts)³; and the four are combined by multiplying the normalized shifts, P50 = P50,S (P50,dH/P50,S)(P50,dCO2/P50,S)(P50,dDPG/P50,S)(P50,dT/P50,S) (Dash et al. 2016, equations 9a–9d and 10, as above) */
+  SHIFT: { pH: [-25.535, 10.646, -1.764] as [number, number, number], CO2: [1.273e-1, 1.083e-4] as [number, number], DPG: [795.63, -19660.89] as [number, number], T: [1.435, 4.163e-2, 6.86e-4] as [number, number, number] },
+  /** what hard-working muscle does to the blood around it, against arterial blood: temperature, PCO2 and plasma pH. measured: "arterio-venous (AV) temperature increases of 1 °C or so, PCO2 increases of nearly 10 mmHg, and pH decreases of about 0.1 pH unit, all combine to push the HbO2 dissociation curve to the right" in heart and skeletal muscle during exercise (Dash et al. 2016, after von Restorff et al. 1977, as above) */
+  WORK: { dT: 1, dCO2: 10, dpH: -0.1 },
+  /** the P50 of blood that is mostly fetal haemoglobin, and of an adult, mmHg. measured: cord blood of extremely preterm infants (70-90 % HbF) has a P50 of 18.3 ± 1.9 mmHg; in preterm infants later in life it had risen to 25.1 ± 2.7, "similar to an adult value of 26-27 mmHg" (Lakshminrusimha, Manja, Mathew and Suresh 2015, J Perinatol 35:8, quoting Emond et al. and De Halleux et al.; https://pmc.ncbi.nlm.nih.gov/articles/PMC4281291/) */
+  P50_FETAL: 18.3, P50_FETAL_SD: 1.9,
+  /** how much more tightly carbon monoxide binds haemoglobin than oxygen does. measured: "CO has an affinity for hemoglobin 200 to 250 times greater than oxygen" (Walker et al. 2015, Crit Care 19:351; https://pmc.ncbi.nlm.nih.gov/articles/PMC4624587/); another review gives 230 to 270 times and says CO "shifts the oxygen-hemoglobin dissociation curve to the left, inhibiting oxygen dissociation in the low-oxygen region" (Kinoshita et al. 2020, Toxicol Rep 7:169; https://pmc.ncbi.nlm.nih.gov/articles/PMC6992844/) */
+  CO_AFFINITY: [200, 250] as [number, number],
   /** how long a red cell spends in a capillary of the lung at rest, and how soon its haemoglobin is in balance with the air, seconds. measured: about 0.75 s (BioNumbers 101731, after Nunn 1993, Applied Respiratory Physiology; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101731) and within 0.25 s (Pulmonary Physiology for Pre-Clinical Students, Virginia Tech, ch. 8; https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=41). Both seen in search-result snippets, pages not opened */
   TRANSIT_S: 0.75, LOAD_S: 0.25,
   /** the pressure of oxygen in the air sacs and in resting tissue, mmHg. reference: 100 and 40, the round figures of physiology texts */
@@ -104,15 +114,37 @@ const H = {
   /** an oxygen molecule is drawn as one ball of this radius, nm; the molecule is about 0.3 long, so it is about three times too large */
   BALL_DRAWN: 0.45,
 };
+/**
+ * Where the curve sits, for conditions that differ from the standard ones: Dash, Korman and Bassingthwaighte's
+ * equation of state for P50 (equations 9a-9d and 10 of the paper, constants in H.SHIFT above). Each variable's own
+ * polynomial is worked out with the other three held at their standard values, and the four normalized shifts are
+ * multiplied, as the paper requires when several change at once. pH is the pH inside the red cell and 2,3-BPG its
+ * concentration there (given here in mmol/L and converted to the molar units the polynomial is fitted in).
+ */
+function p50At(o: { pH?: number; CO2?: number; DPG?: number; T?: number }): number {
+  const s = H.STD, P = H.P50, d = (v: number | undefined, std: number) => (v ?? std) - std;
+  const h = d(o.pH, s.pH), c = d(o.CO2, s.CO2), g = d(o.DPG, s.DPG) / 1000, t = d(o.T, s.T);
+  const pH = P + H.SHIFT.pH[0] * h + H.SHIFT.pH[1] * h ** 2 + H.SHIFT.pH[2] * h ** 3;
+  const co2 = P + H.SHIFT.CO2[0] * c + H.SHIFT.CO2[1] * c ** 2;
+  const dpg = P + H.SHIFT.DPG[0] * g + H.SHIFT.DPG[1] * g ** 2;
+  const temp = P + H.SHIFT.T[0] * t + H.SHIFT.T[1] * t ** 2 + H.SHIFT.T[2] * t ** 3;
+  return P * (pH / P) * (co2 / P) * (dpg / P) * (temp / P);
+}
+/** the saturation (%) at a pressure of oxygen (mmHg), for a curve with this P50: the Hill equation */
+const satAt = (p: number, p50: number) => 100 * p ** H.N / (p ** H.N + p50 ** H.N);
+
 function oxygen(): Motion {
-  const { U } = Q, sat = (p: number) => 100 * p ** H.N / (p ** H.N + H.P50 ** H.N), at = (s: number) => H.P50 * (s / (1 - s)) ** (1 / H.N);
+  const { U } = Q, sat = (p: number) => satAt(p, H.P50), at = (s: number) => H.P50 * (s / (1 - s)) ** (1 / H.N);
+  // the same curve for working muscle (warmer, more CO2, more acid) and for blood that is mostly fetal haemoglobin
+  const work = p50At({ T: H.STD.T + H.WORK.dT, CO2: H.STD.CO2 + H.WORK.dCO2, pH: H.STD.pH + 0.795 * H.WORK.dpH });
+  const fmt = (v: number) => v.toFixed(1);
   // the pressure of oxygen over the cycle: up in steps as the four sites fill, down again in the tissues (the points are chosen; the curve between pressure and saturation is the Hill equation)
   const on = [0.2, 0.44, 0.5, 0.56], off = [0.72, 0.77, 0.82, 0.87];
   const po2 = through([[0, 2], [0.14, 2], [0.26, at(0.25)], [0.4, at(0.25) + 2], [0.62, H.PO2[0]], [0.68, H.PO2[0]], [0.92, 2], [1, 2]]);
   const rest = Math.round(sat(H.PO2[1])), full = Math.round(sat(H.PO2[0]));
   return {
     kind: 'schematic', seconds: H.LOAD_S, shown: 22, loop: true, span: 'Loading with oxygen in a capillary of the lung', uneven: true,
-    note: `A diagram of cooperative binding, drawn on the real molecule. The shape is real (human deoxyhaemoglobin, PDB 2HHB) and the movement is drawn: the molecule is shown in its deoxy form throughout, so the shift of the chains when oxygen binds is told, not shown. The oxygen molecules are balls about three times too large on drawn paths, binding in a drawn order. The graph is computed: the Hill equation with P50 = ${H.P50} mmHg and n = ${H.N}, published values for normal adult blood.`,
+    note: `A diagram of cooperative binding, drawn on the real molecule. The shape is real (human deoxyhaemoglobin, PDB 2HHB) and the movement is drawn: the molecule is shown in its deoxy form throughout, so the shift of the chains when oxygen binds is told, not shown. The oxygen molecules are balls about three times too large on drawn paths, binding in a drawn order. The graph is computed: the Hill equation with P50 = ${H.P50} mmHg and n = ${H.N}, published values for normal adult blood, and the two shifted curves from the same paper's equation of state for P50 (working muscle: warmer, more CO₂, more acid; fetal blood: its measured P50). Each curve carries a dot that follows the pressure of oxygen over the cycle, so at any moment the three dots compare the three bloods at the same pressure.`,
     scale: `The steps are shown at equal length, which they are not. A red cell spends about ${H.TRANSIT_S} s in a capillary of the lung at rest and its haemoglobin is full within about ${H.LOAD_S} s; each binding takes far less than a millisecond. The unloading in the tissues is shown in the same cycle, though it happens later, at the other end of the circulation.`,
     phases: [
       { at: 0, name: 'Deoxyhaemoglobin: the tense form', look: ['Quaternary structure: alpha chains', 'Quaternary structure: beta chains'],
@@ -125,6 +157,8 @@ function oxygen(): Motion {
         text: `Each oxygen bound makes the next bind more readily: positive cooperativity, which is why the curve is S-shaped (a Hill coefficient near ${H.N}; myoglobin, with one chain, gives a plain hyperbola). In the lungs, at ${H.PO2[0]} mmHg, haemoglobin leaves about ${full}% full.` },
       { at: 0.68, name: 'In the tissues: oxygen is unloaded', look: ['Quaternary structure: alpha chains', 'Quaternary structure: beta chains'],
         text: `Where the pressure of oxygen is low, oxygen leaves, and each one lost makes the next leave more easily. CO₂, acid (the Bohr effect), warmth and 2,3-BPG all favour the tense form and shift the curve to the right, so working tissue gets more. At rest (${H.PO2[1]} mmHg) blood returns still about ${rest}% full; it is drawn here giving up all four, as it nearly does in hard-working muscle.` },
+      { at: 0.84, name: 'What shifts the curve, right and left', look: ['Quaternary structure: beta chains', 'Haem groups'],
+        text: `The whole curve slides. To the right — oxygen given up more readily, P50 higher — by more CO₂, more H⁺ (the Bohr effect), warmth and 2,3-BPG, which the beta chains bind between them: all the marks of working tissue, so the muscle that needs oxygen is the muscle that gets it. Put the measured exercise changes into the published equation for P50 (1 °C warmer, ${H.WORK.dCO2} mmHg more CO₂, ${Math.abs(H.WORK.dpH)} of a pH unit more acid) and P50 moves from ${H.P50} to ${fmt(work)} mmHg: the orange curve. To the left — oxygen held more tightly — by the opposite of each, and by two things worth knowing: fetal haemoglobin, whose gamma chains bind 2,3-BPG poorly, so cord blood has a P50 near ${H.P50_FETAL} mmHg (the blue curve) and can take oxygen from the mother's blood across the placenta; and carbon monoxide, which binds ${H.CO_AFFINITY[0]} to ${H.CO_AFFINITY[1]} times more tightly than oxygen, so it both fills the sites and holds the remaining oxygen on, shifting the curve left exactly where the tissue needs it released. That is why carbon monoxide poisoning starves the tissues while the measured PO₂, and a standard pulse oximeter, look normal. Stored blood loses 2,3-BPG, which shifts it left in the same way; myoglobin, with one chain and no cooperativity, is further left still, which is how it takes oxygen from the blood at the muscle.` },
     ],
     // the four irons of the tetramer are found in the built part (the fifth, higher up, is the single chain's)
     tracks: (geometry) => {
@@ -142,7 +176,19 @@ function oxygen(): Motion {
         tracks.push({ kind: 'keys', part: 'Haem groups', within: [[f[0] - w, f[1] - w, f[2] - w], [f[0] + w, f[1] + w, f[2] + w]], glow: 0.9, keys: [{ at: on[k] - 0.01, color: red, tint: 0 }, { at: on[k] + 0.02, color: red, tint: 1 }, { at: off[k], color: red, tint: 1 }, { at: off[k] + 0.03, color: red, tint: 0 }] });
       });
       tracks.push({ kind: 'trace', title: 'Oxygen dissociation curve (Hill equation)', x: { label: 'pressure of oxygen', unit: 'mmHg', min: 0, max: 100 }, y: { label: 'saturation', unit: '%', min: 0, max: 100 },
-        series: [{ name: 'Haemoglobin', color: '#e06a5a', xs: po2, values: po2.map(sat) }], marks: [{ y: 50, label: `half full at ${H.P50} mmHg` }], times: [{ x: H.PO2[1], label: 'tissue at rest' }] });
+        series: [
+          { name: 'Haemoglobin', color: '#e06a5a', xs: po2, values: po2.map(sat) },
+          { name: `In working muscle (right: P50 ${fmt(work)})`, color: '#f0a05a', xs: po2, values: po2.map((p) => satAt(p, work)) },
+          { name: `Fetal blood (left: P50 ${fmt(H.P50_FETAL)})`, color: '#7aa6e0', xs: po2, values: po2.map((p) => satAt(p, H.P50_FETAL)) },
+        ],
+        marks: [{ y: 50, label: `half full at ${H.P50} mmHg` }], times: [{ x: H.PO2[1], label: 'tissue at rest' }] });
+      tracks.push({ kind: 'readout', items: [
+        { label: 'P50, normal adult blood', unit: 'mmHg', text: String(H.P50) },
+        { label: 'P50 in working muscle (computed)', unit: 'mmHg', text: fmt(work) },
+        { label: 'P50 of cord blood (mostly HbF)', unit: 'mmHg', text: `${H.P50_FETAL} ± ${H.P50_FETAL_SD}` },
+        { label: 'Hill coefficient', unit: '', text: String(H.N) },
+        { label: 'Carbon monoxide binds more tightly than O₂ by', unit: '×', text: `${H.CO_AFFINITY[0]}–${H.CO_AFFINITY[1]}` },
+      ], note: `P50 in working muscle is computed from the published equation of state (Dash et al. 2016) for 1 °C warmer, 10 mmHg more CO₂ and 0.1 of a pH unit more acid than arterial blood: ${fmt(work)} mmHg against ${H.P50}. The other numbers are measured ones from the sources listed with the sizes.` });
       return tracks;
     },
   };
