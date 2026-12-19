@@ -53,10 +53,10 @@ export const ENTRY: Row[] = [
   { name: /tonsil|lymphoid ring|adenoid/i, system: ['lymphatic'], to: [{ to: 'tonsil', why: 'a tonsil: crypts, M cells and follicles; no lymph flows in' }], beside: [{ to: 'lymphnode', why: 'a lymph node, to compare: lymph flows in' }] },
   { system: ['lymphatic'], to: [{ to: 'lymphnode', why: 'a lymph node: follicles and cortex' }, { to: 'whitecells', why: 'real white cells' }], beside: [{ to: 'hypersensitivity', why: 'when immunity does harm: hypersensitivity, types I to IV' }] },
   // respiratory
-  { organ: ['Lungs and airway'], system: ['respiratory'], tissue: /^lung$/, to: [{ to: 'lungblock', why: 'a real block of lung, 0.75 mm across' }, { to: 'alveolus', why: 'alveoli and their capillaries' }] },
   // elastic cartilage: the epiglottis and the small corniculate and cuneiform cartilages of the larynx (Gray's, the larynx)
   { name: /epiglottis|corniculate|cuneiform cartilage/i, system: ['respiratory', 'skeletal', 'joints'], to: [{ to: 'elastic', why: 'elastic cartilage: chondrocytes in a mesh of elastic fibres' }], beside: [{ to: 'cartilage', why: 'hyaline cartilage, to compare' }, { to: 'airway', why: 'the airway lining over it' }] },
-  { name: /trachea|bronch|larynx|laryngeal/i, system: ['respiratory', 'skeletal', 'joints'], to: [{ to: 'airway', why: 'the airway wall: cilia and mucus' }] },
+  { name: /trachea|bronch|larynx|laryngeal/i, system: ['respiratory', 'skeletal', 'joints'], to: [{ to: 'airway', why: 'the airway wall: cilia and mucus' }], beside: [{ to: 'lungblock', why: 'where the airways end: a real block of lung' }] },
+  { organ: ['Lungs and airway'], system: ['respiratory'], tissue: /^lung$/, to: [{ to: 'lungblock', why: 'a real block of lung, 0.75 mm across' }, { to: 'alveolus', why: 'alveoli and their capillaries' }] },
   // digestive
   { name: /tooth|teeth|incisor|canine|molar|premolar/i, to: [{ to: 'tooth', why: 'a tooth in its socket' }] },
   { name: /stomach|pylor|fundus|cardia/i, system: ['digestive'], to: [{ to: 'gastric', why: 'the stomach lining: pits and glands' }] },

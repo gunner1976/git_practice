@@ -748,7 +748,7 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   murmurs, beside a normal row, with the left ventricular, aortic and left atrial pressures of each: round 7 gave each
   case its own beat, so that the gradient behind each murmur shows: aortic stenosis is the "Aortic stenosis" state's
   beat (a small, late aortic peak under a ventricle some 70 mmHg higher), mitral regurgitation its 35 mmHg v wave,
-  aortic regurgitation its 150/50 pulse pressure, and mitral stenosis an atrium lifted 15 mmHg (a mean of about 23)
+  aortic regurgitation its aortic pressure of 150/50 (a pulse pressure of 100 mmHg), and mitral stenosis an atrium lifted 15 mmHg (a mean of about 23)
   over a ventricle of normal filling pressure, the beat model holding the ventricle up to 12 mmHg below the atrium
   while the valve is open (a new `mitral` parameter; a normal valve holds 1 mmHg). Four numbers, worked out from each
   beat's curves, name the gradients: the ventricle's peak over the aorta in systole (3 normally, 71 in AS), the
