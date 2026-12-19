@@ -12,7 +12,7 @@ const T = {
   /** a skeletal fibre as drawn, across: a slender one. measured: fibres up to 100 um across (OpenStax Anatomy and Physiology 2e, 10.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle). Drawn 40 so that it sits beside the other two */
   SK_FIBRE: 40,
   /** skeletal sarcomere at rest, its A band; a skeletal nucleus (length, width). measured: as in the Skeletal muscle fibre and Sarcomere scenes: 2.4 um (within 2.0-2.5; human vastus lateralis 2.84 at rest in vivo), thick filaments 1.65 um (PMC5034364); myonuclei 11-25 um long, under the sarcolemma */
-  SK_SL: 2.4, A: 1.65, SK_NUC: [10, 3] as [number, number],
+  SK_SL: 2.4, A: 1.65, SK_NUC: [12, 4] as [number, number],
   /** cardiac sarcomere; a cardiac cell, width and thickness, and length; its nucleus. measured: as in the Cardiac muscle scene: sarcomere 2.0-2.3 um, cells about 20 um wide and 141-148 um long in human ventricle (PMC2833295; PMC4295200); nuclei 15-16 by 4-5 um (Zach et al. 2016, PMC4978441) */
   CA_SL: 2.0, CA_CELL: [20, 13, 75] as [number, number, number], CA_NUC: [14, 5] as [number, number],
   /** a smooth muscle cell, length and width; its nucleus; a dense body. measured: as in the Smooth muscle scene: cells about 30 to 200 um long (OpenStax 10.8), a few um wide; nucleus cigar-shaped; dense bodies up to 1.5 um (rabbit, Bond and Somlyo 1982) */
