@@ -60,6 +60,8 @@ export const skinUniforms = {
   uSkinSoft: { value: 1 },
   /** the body's own position in the world (main.ts points this at the body group's position): the relief is laid in the body's frame */
   uRestOrigin: { value: new THREE.Vector3() },
+  /** and its turn (main.ts points this at the body group's quaternion: walking turns the whole body with the pelvis) */
+  uRestQ: { value: new THREE.Quaternion() as unknown as THREE.Vector4 },
   tSkinDetail: { value: flatDetail() as THREE.Texture },
 };
 /** the relief map's tile, metres a side, and the slope at the ends of its range (pipeline/skin/detail_map.py, TILE_MM, SLOPE_MAX) */
@@ -316,14 +318,15 @@ export function tissueMaterial(system: string, cls: string, p: TissueParams, bas
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nattribute vec2 organ;\nvarying vec3 vWorldPos;\nvarying vec2 vOrgan;\nuniform float uSink;\n${SECTION_VS_PARS}\n#ifdef SKIN\nuniform vec3 uRestOrigin; varying vec3 vRest; varying vec3 vRestN;\n#endif`)
+      .replace('#include <common>', `#include <common>\nattribute vec2 organ;\nvarying vec3 vWorldPos;\nvarying vec2 vOrgan;\nuniform float uSink;\n${SECTION_VS_PARS}\n#ifdef SKIN\nuniform vec3 uRestOrigin; uniform vec4 uRestQ; varying vec3 vRest; varying vec3 vRestN;\n#endif`)
       // In a crease the pose folds tissue over itself and muscle would show through the skin. With the skin shown,
       // what lies under it is drawn a centimetre farther along the line of sight, so the skin stays on top.
       .replace('#include <project_vertex>', `#include <project_vertex>\nif (uSink > 0.0) gl_Position = projectionMatrix * vec4(mvPosition.xyz + normalize(mvPosition.xyz) * uSink, 1.0);`)
       .replace('#include <worldpos_vertex>', `#include <worldpos_vertex>\nvWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvOrgan = organ;\n${SECTION_VS}
         #ifdef SKIN
         /* the rest position and normal, before any motion moves the vertex: the relief is laid on these, so it stays put on the skin */
-        vRest = (modelMatrix * vec4(position, 1.0)).xyz - uRestOrigin; vRestN = normalize(mat3(modelMatrix) * normal);
+        vec4 rq = vec4(-uRestQ.xyz, uRestQ.w); vec3 rv = (modelMatrix * vec4(position, 1.0)).xyz - uRestOrigin, rn = mat3(modelMatrix) * normal;
+        vRest = rv + 2.0 * cross(rq.xyz, cross(rq.xyz, rv) + rq.w * rv); vRestN = normalize(rn + 2.0 * cross(rq.xyz, cross(rq.xyz, rn) + rq.w * rn));
         #endif`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>

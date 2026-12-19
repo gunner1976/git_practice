@@ -1,17 +1,27 @@
 """The recorded walking data that web/src/bodymotion/gait.ts plays, averaged here from the files fetch.py downloads, and
 written to web/src/bodymotion/gaitdata.ts. Run from the same work directory: `python3 -I <this folder>/build.py <repo>/anatomy`.
 
-Young adults only. From Fukuchi et al. 2018 (overground, comfortable and fast speed): each participant's own ensemble
-average of the sagittal pelvis, hip, knee, ankle and foot angles (the left and right sides averaged, each from its own
-heel strike), then the mean over participants; the gait events Visual3D wrote into the c3d files, stride by stride
-(a stride is used where it holds exactly one toe off of its own foot and one toe off and one heel strike of the other,
-in that order), averaged per participant and then over participants. From Van Criekinge et al. 2023 (preferred speed):
-the shoulder and elbow flexion of the Plug-in Gait full-body model in each participant's first walking trial, stride by
-stride from the foot strike of the same side (both sides together), averaged per participant and then over
-participants; and the EMG linear envelopes of the workbook (each muscle normalised to its maximum over that
-participant's strides, the two sides averaged), the mean over participants. A participant counts as young in the
-second set if born in 1983 or later (the year of birth is the start of the subject name in the c3d files); one name
-that appears twice is counted once.
+Young adults only, men and women averaged apart where the group is large enough.
+
+From Fukuchi et al. 2018 (overground, comfortable and fast speed; 14 young men, 10 young women): each participant's own
+ensemble average of the pelvis angles in all three planes (tilt, obliquity, rotation), the hip in all three (flexion,
+adduction, internal rotation), the sagittal knee, ankle and foot angles, and the ground reaction force under the foot
+(fore-aft, vertical, side to side; N/kg) — the left and right sides averaged, each from its own heel strike — then the
+mean over participants of one sex; the gait events Visual3D wrote into the c3d files, stride by stride (a stride is used
+where it holds exactly one toe off of its own foot and one toe off and one heel strike of the other, in that order),
+averaged per participant and then over participants of that sex.
+
+From Van Criekinge et al. 2023 (preferred speed): in each young participant's first walking trial, stride by stride from
+the foot strike of the same side (both sides together), the Plug-in Gait full-body model's pelvis, thorax and head angles
+in the room (all three planes each), shoulder flexion and abduction and elbow flexion; averaged per participant and
+then over the participants who have all of them (too few men for a mean of their own: one mean for both sexes); the
+model's centre of mass over the stride (its rise and fall, and its sway towards the side of the stride, each less its
+straight-line trend over the stride and its mean), and where it lies at the mean of a stride (its height, and its place
+above and ahead of the model's pelvis origin, each as a share of the height of that origin above the floor); and the EMG linear
+envelopes of the workbook (each muscle normalised to its maximum over that participant's strides, the two sides
+averaged), the mean over participants. A participant counts as young in the second set if born in 1983 or later (the
+year of birth is the start of the subject name in the c3d files; the letter after it is m for a man and v, vrouw, for a
+woman); one name that appears twice is counted once.
 """
 import csv, glob, json, os, re, statistics as st, struct, sys, zipfile
 import xml.etree.ElementTree as ET
@@ -41,8 +51,8 @@ def c3d_params(b):
         i = nxt
     return {f'{groups.get(g, g)}:{n}': v for (g, n), v in ps.items()}
 
-def c3d_point(b, p, label):
-    """the first coordinate (the sagittal angle, for an angle channel) of a point over the trial"""
+def c3d_points(b, p, label):
+    """the three coordinates of a point over the trial (for an angle channel: sagittal, frontal, transverse), or None"""
     n = p['POINT:USED'][0]; scale = p['POINT:SCALE'][0]; start = (p['POINT:DATA_START'][0] - 1) * 512
     labels = [l.strip() for l in list(p.get('POINT:LABELS', [])) + list(p.get('POINT:LABELS2', []))][:n]
     frames = p['POINT:FRAMES'][0] % 65536; na = p.get('ANALOG:USED', [0])[0]
@@ -50,11 +60,17 @@ def c3d_point(b, p, label):
     fl = scale < 0; sz = 4 if fl else 2; fb = (n * 4 + na * per) * sz
     if label not in labels: return None
     i = labels.index(label)
-    out = []
+    out = [[], [], []]
     for k in range(frames):
         o = start + k * fb + i * 4 * sz
-        out.append(struct.unpack('<f', b[o:o + 4])[0] if fl else struct.unpack('<h', b[o:o + 2])[0] * abs(scale))
+        v = struct.unpack('<3f', b[o:o + 12]) if fl else [x * abs(scale) for x in struct.unpack('<3h', b[o:o + 6])]
+        for c in range(3): out[c].append(v[c])
     return out
+
+def c3d_point(b, p, label):
+    """the first coordinate (the sagittal angle, for an angle channel) of a point over the trial"""
+    v = c3d_points(b, p, label)
+    return v[0] if v else None
 
 def events(p):
     L = p.get('EVENT:LABELS', []); T = p.get('EVENT:TIMES', []); C = p.get('EVENT:CONTEXTS', [''] * len(L))
@@ -87,23 +103,41 @@ def resample(v, a, b, n=101):
         x = a + (b - a) * j / (n - 1); i0 = int(x); e = x - i0; i1 = min(len(v) - 1, i0 + 1)
         out.append(v[i0] * (1 - e) + v[i1] * e)
     return out
+def detrend(v):
+    """less the straight line from its first to its last value, and then less its mean (a stride's excursion)"""
+    n = len(v) - 1; d = [x - (v[0] + (v[-1] - v[0]) * k / n) for k, x in enumerate(v)]; m = st.mean(d)
+    return [x - m for x in d]
 
-# ---------------------------------------------------------------- 1. Fukuchi et al.: angles and events
-def fukuchi(cond):
+# ---------------------------------------------------------------- 1. Fukuchi et al.: angles, ground reaction force and events
+WBDS_ANGLES = {   # our name: (file column without the side letter)
+    'pelvis': 'PelvisAngleZ', 'pelvisObl': 'PelvisAngleX', 'pelvisRot': 'PelvisAngleY',
+    'hip': 'HipAngleZ', 'hipAdd': 'HipAngleX', 'hipRot': 'HipAngleY',
+    'knee': 'KneeAngleZ', 'ankle': 'AnkleAngleZ', 'foot': 'FootAngleZ'}
+WBDS_GRF = {'grfAP': 'GRFX', 'grfV': 'GRFY', 'grfML': 'GRFZ'}
+def table(f):
+    lines = [l.split('\t') for l in open(f).read().strip().split('\n')]
+    head = [h.strip() for h in lines[0]]; rows = [[float(x) for x in l] for l in lines[1:]]
+    return lambda h: [r[head.index(h)] for r in rows]
+
+def fukuchi(cond, sex):
     info = list(csv.DictReader(open('dl/wbds/WBDSinfo.csv')))
-    young = {int(r['Subject']) for r in info if r['AgeGroup'] == 'Young'}
+    young = {int(r['Subject']) for r in info if r['AgeGroup'] == 'Young' and r['Gender'] == sex}
     speed = {r['FileName'][:-4]: float(r['GaitSpeed(m/s)']) for r in info if r['GaitSpeed(m/s)'] not in ('--', '')}
     per = []
     for f in sorted(glob.glob(f'dl/wbds/WBDS*walkO{cond}ang.txt')):
-        if int(os.path.basename(f)[4:6]) not in young: continue
-        lines = [l.split('\t') for l in open(f).read().strip().split('\n')]
-        head = [h.strip() for h in lines[0]]; rows = [[float(x) for x in l] for l in lines[1:]]
-        col = lambda h: [r[head.index(h)] for r in rows]
+        subj = int(os.path.basename(f)[4:6])
+        if subj not in young: continue
+        col = table(f); c = {}
         both = lambda name: [(a + b) / 2 for a, b in zip(col('R' + name), col('L' + name))]
-        c = {k: both(k + 'AngleZ') for k in ('Pelvis', 'Hip', 'Knee', 'Ankle', 'Foot')}
+        for k, h in WBDS_ANGLES.items(): c[k] = both(h)
+        kf = f.replace('/wbds/', '/wbdsknt/').replace('ang.txt', 'knt.txt')
+        if os.path.exists(kf):
+            kc = table(kf)
+            for k, h in WBDS_GRF.items(): c[k] = [(a + b) / 2 for a, b in zip(kc('R' + h), kc('L' + h))]
         per.append({k: v for k, v in c.items() if all(x == x for x in v)})          # (a curve with a gap in it is left out of that mean)
-    angles = {k: mean_curves([p[k] for p in per if k in p]) for k in ('Pelvis', 'Hip', 'Knee', 'Ankle', 'Foot')}
-    missing = {k: sum(1 for p in per if k not in p) for k in angles}
+    keys = list(WBDS_ANGLES) + list(WBDS_GRF)
+    curves = {k: mean_curves([p[k] for p in per if k in p]) for k in keys}
+    counts = {k: sum(1 for p in per if k in p) for k in keys}
     strides = {}
     for f in sorted(glob.glob(f'dl/wbdsev/WBDS*walkO0[123]{cond}.c3d')):
         subj = int(os.path.basename(f)[4:6])
@@ -122,63 +156,100 @@ def fukuchi(cond):
         subj = [st.mean(x[k] for x in v if x[k] is not None) for v in strides.values()]
         return round(st.mean(subj), 4), round(st.stdev(subj), 4)
     ev = {k: avg(k) for k in ('T', 'toeOff', 'oppToeOff', 'oppHeelStrike', 'speed')}
-    return {'n': len(per) - max(missing.values()), 'missing': missing, 'nEvents': len(strides), 'strides': sum(len(v) for v in strides.values()), 'angles': angles, 'events': ev}
+    body = [r for r in info if r['AgeGroup'] == 'Young' and r['Gender'] == sex and int(r['Subject']) in young]
+    hm = {}
+    for r in body: hm[int(r['Subject'])] = (float(r['Height']), float(r['Mass']))
+    return {'n': len(per), 'counts': counts, 'nEvents': len(strides), 'strides': sum(len(v) for v in strides.values()), 'curves': curves, 'events': ev,
+            'height': round(st.mean(h for h, _ in hm.values()), 1), 'mass': round(st.mean(m for _, m in hm.values()), 1)}
 
-# ---------------------------------------------------------------- 2. Van Criekinge et al.: arms and EMG
+# ---------------------------------------------------------------- 2. Van Criekinge et al.: trunk, head, arms, centre of mass, EMG
+VC_CHANNELS = {   # our name: (c3d label without the side letter, coordinate: 0 sagittal, 1 frontal, 2 transverse)
+    'pelvisTilt': ('PelvisAngles', 0), 'pelvisObl': ('PelvisAngles', 1), 'pelvisRot': ('PelvisAngles', 2),
+    'thoraxTilt': ('ThoraxAngles', 0), 'thoraxObl': ('ThoraxAngles', 1), 'thoraxRot': ('ThoraxAngles', 2),
+    'headTilt': ('HeadAngles', 0), 'headObl': ('HeadAngles', 1), 'headRot': ('HeadAngles', 2),
+    'shoulder': ('ShoulderAngles', 0), 'shoulderAbd': ('ShoulderAngles', 1), 'elbow': ('ElbowAngles', 0)}
 def vancriekinge():
-    names = {}; arms = {}
+    names = {}; upper = {}; com = {}; place = []
     for f in sorted(glob.glob('dl/vc/SUBJ* (1).c3d'), key=lambda f: int(re.search(r'SUBJ(\d+)', f).group(1))):
         b = open(f, 'rb').read(); p = c3d_params(b); name = p.get('SUBJECTS:NAMES', ['?'])[0]
-        m = re.findall(r'(\d{8})[mv]', name)
-        if not m or int(m[-1][:4]) < 1983 or name in names.values(): continue
+        m = re.findall(r'(\d{8})([mv])', name)
+        if not m or int(m[-1][0][:4]) < 1983 or name in names.values(): continue
         names[int(re.search(r'SUBJ(\d+)', f).group(1))] = name
         rate = p['POINT:RATE'][0]; first = p['TRIAL:ACTUAL_START_FIELD']; first = first[0] + first[1] * 65536
-        curves = {'Shoulder': [], 'Elbow': []}
+        curves = {k: [] for k in VC_CHANNELS}; cl, cv = [], []
+        C = c3d_points(b, p, 'CentreOfMass'); O = c3d_points(b, p, 'PELO')
         for side, ctx in (('L', 'Left'), ('R', 'Right')):
             fs = sorted(t for c, l, t in events(p) if c == ctx and l == 'Foot Strike')
-            for joint in curves:
-                v = c3d_point(b, p, f'{side}{joint}Angles')
-                if not v: continue
-                for a, c in zip(fs, fs[1:]):
-                    ia, ic = a * rate - first, c * rate - first
-                    if ia >= 0 and ic <= len(v) - 1: curves[joint].append(resample(v, ia, ic))
-        if curves['Shoulder'] and curves['Elbow']: arms[name] = {k: mean_curves(c) for k, c in curves.items()}
-    arm = {k: mean_curves([a[k] for a in arms.values()]) for k in ('Shoulder', 'Elbow')}
+            pts = {lab: c3d_points(b, p, side + lab) for lab in {v[0] for v in VC_CHANNELS.values()}}
+            for a, c in zip(fs, fs[1:]):
+                ia, ic = a * rate - first, c * rate - first
+                if ia < 0 or ic > p['POINT:FRAMES'][0] % 65536 - 1: continue
+                for k, (lab, j) in VC_CHANNELS.items():
+                    v = pts[lab]
+                    if v and all(abs(x) < 1e4 for x in v[j][int(ia):int(ic) + 1]): curves[k].append(resample(v[j], ia, ic))
+                if C and all(abs(x) < 1e5 for q in C for x in q[int(ia):int(ic) + 1]):
+                    x, y, z = (resample(C[j], ia, ic) for j in range(3))
+                    fwd = 1 if x[-1] > x[0] else -1                     # walking along +x or -x (z is up: then +y is to the left for +x)
+                    toward = -1 if side == 'R' else 1                    # towards this stride's own side: the right is -left
+                    cl.append([v * fwd * toward for v in detrend(y)]); cv.append(detrend(z))
+                    if O and all(abs(x) < 1e5 for q in O for x in q[int(ia):int(ic) + 1]):
+                        ox, _, oz = (resample(O[j], ia, ic) for j in (0, 1, 2)); height = st.mean(oz)   # (the height of the hip centres over the stride)
+                        place.append({'name': name, 'height': st.mean(z) / height, 'above': st.mean(a - o for a, o in zip(z, oz)) / height, 'ahead': st.mean((a - o) * fwd for a, o in zip(x, ox)) / height})
+        if all(curves[k] for k in VC_CHANNELS): upper[name] = {k: mean_curves(v) for k, v in curves.items()}
+        if cl: com[name] = {'lat': mean_curves(cl), 'vert': mean_curves(cv)}
+    up = {k: mean_curves([u[k] for u in upper.values()]) for k in VC_CHANNELS}
+    sexes = [re.findall(r'(\d{8})([mv])', n)[-1][1] for n in upper]
+    per = {}
+    for q in place: per.setdefault(q['name'], []).append(q)
+    pl = {k: st.mean(st.mean(x[k] for x in v) for v in per.values()) for k in ('height', 'above', 'ahead')}
     sheets, rows = xlsx_sheets('dl/vc/VC_normalized.xlsx')
-    emg, ang = {}, {}
-    cols = ['TAnorm', 'GASnorm', 'VLnorm', 'RFnorm', 'BFnorm', 'STnorm']
+    emg = {}
+    cols = ['TAnorm', 'GASnorm', 'VLnorm', 'RFnorm', 'BFnorm', 'STnorm', 'ERSnorm']
     for s in names:
         R = rows(f'Sub{s:02d}'); head = R[0]; data = [r for r in R[1:] if r and r[0] != '']
         for c in cols:
             i = head.index(c); v = [data[k * 10][i] if i < len(data[k * 10]) else '' for k in range(101)]
             if all(x not in ('', 'NaN', 'nan') for x in v): emg.setdefault(c, []).append([float(x) for x in v])
-    return {'nArms': len(arms), 'arms': arm, 'nEmg': {c: len(v) for c, v in emg.items()}, 'emg': {c[:-4]: mean_curves(v) for c, v in emg.items()}, 'young': len(names)}
+    return {'young': len(names), 'nUpper': len(upper), 'women': sexes.count('v'), 'men': sexes.count('m'), 'upper': up,
+            'nCom': len(com), 'comLat': mean_curves([c['lat'] for c in com.values()]), 'comVert': mean_curves([c['vert'] for c in com.values()]), 'nPlace': len(per), 'place': pl,
+            'nEmg': {c: len(v) for c, v in emg.items()}, 'emg': {c[:-4]: mean_curves(v) for c, v in emg.items()}}
 
 if __name__ == '__main__':
     out = os.path.join(sys.argv[1], 'web/src/bodymotion/gaitdata.ts')
-    C, F, V = fukuchi('C'), fukuchi('F'), vancriekinge()
+    F = {sx: {cond: fukuchi(cond, sx) for cond in 'CF'} for sx in 'MF'}
+    V = vancriekinge()
     r1 = lambda v: '[' + ', '.join(f'{x:.1f}' for x in v) + ']'
     r2 = lambda v: '[' + ', '.join(f'{x:.2f}' for x in v) + ']'
     def speed(d, key):
-        a = d['angles']; e = d['events']
-        gaps = ', '.join(f'{k.lower()} {v}' for k, v in d['missing'].items() if v)
-        return (f"  {key}: {{\n    /** participants averaged for the angles, and for the events (strides){f'; left out of one curve for a gap in it: {gaps}' if gaps else ''} */\n    n: {d['n']}, nEvents: {d['nEvents']}, strides: {d['strides']},\n"
-                f"    /** stride time (s) and walking speed (m/s): mean and SD over participants */\n    stride: {list(e['T'])}, speed: {list(e['speed'])},\n"
-                f"    /** toe off of the same foot, toe off and heel strike of the other foot: fractions of the stride from heel strike, mean and SD */\n    toeOff: {list(e['toeOff'])}, oppToeOff: {list(e['oppToeOff'])}, oppHeelStrike: {list(e['oppHeelStrike'])},\n"
-                f"    /** sagittal angles over the stride from heel strike, degrees, 101 points: pelvis (anterior tilt +, in the room), hip (flexion +, thigh against pelvis), knee (flexion +), ankle (dorsiflexion +), foot (toe up +, against the floor) */\n"
-                + ''.join(f"    {k.lower()}: {r1(a[k])},\n" for k in ('Pelvis', 'Hip', 'Knee', 'Ankle', 'Foot')) + '  },\n')
+        a = d['curves']; e = d['events']
+        gaps = ', '.join(f'{k} {d["n"] - v}' for k, v in d['counts'].items() if v < d['n'])
+        return (f"    {key}: {{\n      /** participants averaged for the curves, and for the events (strides){f'; left out of a curve for a gap in it: {gaps}' if gaps else ''}; their mean height (cm) and mass (kg) */\n      n: {d['n']}, nEvents: {d['nEvents']}, strides: {d['strides']}, height: {d['height']}, mass: {d['mass']},\n"
+                f"      /** stride time (s) and walking speed (m/s): mean and SD over participants */\n      stride: {list(e['T'])}, speed: {list(e['speed'])},\n"
+                f"      /** toe off of the same foot, toe off and heel strike of the other foot: fractions of the stride from heel strike, mean and SD */\n      toeOff: {list(e['toeOff'])}, oppToeOff: {list(e['oppToeOff'])}, oppHeelStrike: {list(e['oppHeelStrike'])},\n"
+                f"      /** angles over the stride from this foot's heel strike, degrees, 101 points, each side from its own heel strike (Visual3D, as published): pelvis in the room: tilt (anterior +), obliquity (this side up +), rotation (this side forwards +); hip, thigh against pelvis: flexion +, adduction +, internal rotation +; knee flexion +; ankle dorsiflexion +; foot against the floor (toe up +) */\n"
+                + ''.join(f"      {k}: {r1(a[k])},\n" for k in WBDS_ANGLES)
+                + f"      /** ground reaction force under this foot, N per kg of body mass, 101 points: fore-aft (forwards +), vertical (up +), side to side (towards the midline +) */\n"
+                + ''.join(f"      {k}: {r2(a[k])},\n" for k in WBDS_GRF) + '    },\n')
+    def sex(sx, key, word):
+        return f"  /** young {word} */\n  {key}: {{\n" + speed(F[sx]['C'], 'comfortable') + speed(F[sx]['F'], 'fast') + '  },\n'
     text = ('/**\n * Recorded walking data, averaged by pipeline/gait/build.py from the files pipeline/gait/fetch.py downloads (see there\n'
             ' * for what is averaged how). Do not edit by hand: run the two scripts again.\n *\n'
             ' * FUKUCHI: Fukuchi, Fukuchi and Duarte 2018, PeerJ 6:e4640 (CC BY 4.0; https://doi.org/10.7717/peerj.4640); data\n'
-            ' *   https://doi.org/10.6084/m9.figshare.5722711. Young adults walking overground at their comfortable and their fast speed.\n'
+            ' *   https://doi.org/10.6084/m9.figshare.5722711. Young adults walking overground at their comfortable and their fast speed,\n'
+            ' *   men (m) and women (f) averaged apart.\n'
             ' * VAN_CRIEKINGE: Van Criekinge et al. 2023, Sci Data 10:852 (CC BY 4.0; https://doi.org/10.1038/s41597-023-02767-y); data\n'
-            ' *   https://doi.org/10.6084/m9.figshare.c.6503791 (CC0 1.0). Young adults, barefoot, at their preferred speed.\n */\n'
-            'export const FUKUCHI = {\n' + speed(C, 'comfortable') + speed(F, 'fast') + '};\n'
+            ' *   https://doi.org/10.6084/m9.figshare.c.6503791 (CC0 1.0). Young adults, barefoot, at their preferred speed; one mean for both sexes.\n */\n'
+            'export const FUKUCHI = {\n' + sex('M', 'm', 'men') + sex('F', 'f', 'women') + '};\n'
             'export const VAN_CRIEKINGE = {\n'
             f"  /** participants born in 1983 or later in the files read (aged 21 to 36 at recording) */\n  young: {V['young']},\n"
-            f"  /** participants averaged for the arms; shoulder flexion (+, arm forwards of the trunk) and elbow flexion (+), degrees, over the stride from the foot strike of the same side, 101 points (Plug-in Gait) */\n  nArms: {V['nArms']},\n"
-            f"  shoulder: {r1(V['arms']['Shoulder'])},\n  elbow: {r1(V['arms']['Elbow'])},\n"
-            f"  /** participants averaged for each muscle, and the EMG linear envelopes over the stride from heel strike (each normalised to its own maximum over that participant's strides, both sides averaged), 101 points */\n  nEmg: {json.dumps({k[:-4]: v for k, v in V['nEmg'].items()})},\n"
+            f"  /** participants with every one of the angles below ({V['women']} women, {V['men']} men) */\n  nUpper: {V['nUpper']}, women: {V['women']}, men: {V['men']},\n"
+            f"  /** Plug-in Gait angles over the stride from the foot strike of the same side, degrees, 101 points: pelvis, thorax and head in the room (tilt, obliquity: this side up +, rotation: this side forwards +); shoulder flexion (+, arm forwards of the trunk) and abduction (+), against the thorax; elbow flexion (+) */\n"
+            + ''.join(f"  {k}: {r1(V['upper'][k])},\n" for k in VC_CHANNELS)
+            + f"  /** the model's centre of mass over the stride, mm, each less its trend over the stride and its mean: sway towards this side (+) and rise (+); participants */\n  nCom: {V['nCom']},\n  comLat: {r1(V['comLat'])},\n  comVert: {r1(V['comVert'])},\n"
+            + f"  /** where the centre of mass lies, the mean over a stride, as shares of the height above the floor of the model's pelvis origin (midway between the hip centres): its height, and how far it lies above and ahead of that origin; participants */\n  nPlace: {V['nPlace']}, comHeight: {V['place']['height']:.4f}, comAbovePelvis: {V['place']['above']:.4f}, comAheadOfPelvis: {V['place']['ahead']:.4f},\n"
+            + f"  /** participants averaged for each muscle, and the EMG linear envelopes over the stride from heel strike (each normalised to its own maximum over that participant's strides, both sides averaged), 101 points. ERS: erector spinae */\n  nEmg: {json.dumps({k[:-4]: v for k, v in V['nEmg'].items()})},\n"
             + ''.join(f"  {k}: {r2(v)},\n" for k, v in V['emg'].items()) + '};\n')
     open(out, 'w').write(text)
-    print(out, C['n'], C['missing'], C['nEvents'], F['n'], F['missing'], F['nEvents'], V['nArms'], V['nEmg'])
+    for sx in 'MF':
+        for c in 'CF': print(sx, c, F[sx][c]['n'], F[sx][c]['counts'], F[sx][c]['nEvents'], F[sx][c]['strides'], F[sx][c]['events'], F[sx][c]['height'], F[sx][c]['mass'])
+    print('VC', V['young'], V['nUpper'], V['women'], V['men'], V['nCom'], V['nPlace'], V['place'], V['nEmg'])

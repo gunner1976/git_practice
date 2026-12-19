@@ -5,16 +5,20 @@ members needed are read out of each archive, by HTTP range requests against figs
 1. Fukuchi, Fukuchi and Duarte 2018, "A public dataset of overground and treadmill walking kinematics and kinetics in
    healthy individuals", PeerJ 6:e4640 (CC BY 4.0; https://doi.org/10.7717/peerj.4640); data at figshare,
    https://doi.org/10.6084/m9.figshare.5722711 (the paper: "All data are available at Figshare").
-   - WBDSascii.zip: the processed angles, *walkO[CF]ang.txt (overground, comfortable and fast: each participant's
-     ensemble average over the gait cycle, 101 points);
+   - WBDSascii.zip: the processed angles, *walkO[CF]ang.txt, and kinetics, *walkO[CF]knt.txt (overground, comfortable
+     and fast: each participant's ensemble average over the gait cycle, 101 points; the kinetics hold the ground
+     reaction force of each foot, N/kg);
    - WBDSc3dWithGaitEvents.zip: the first three overground trials at each speed, for their gait events;
    - WBDSinfo.csv: age group, sex, speed of each trial.
 2. Van Criekinge, Saeys, Truijen, Vereeck, Sloot and Hallemans 2023, "A full-body motion capture gait dataset of 138
    able-bodied adults across the life span and 50 stroke survivors", Sci Data 10:852 (CC BY 4.0;
    https://doi.org/10.1038/s41597-023-02767-y); data at figshare, collection https://doi.org/10.6084/m9.figshare.c.6503791,
    each item CC0 1.0 (the workbook asks that the paper be cited).
-   - 138_HealthyPiG.zip: the first walking trial (1) of each participant, for the arm angles of the full-body model;
+   - 138_HealthyPiG.zip: the first walking trial (1) of each participant, for the pelvis, thorax, head, shoulder and
+     elbow angles of the full-body model and its centre of mass;
    - MAT_normalizedData_AbleBodiedAdults_v06-03-23.xlsx: stride-normalised sagittal angles and EMG envelopes.
+Licences read again 2026-12-18 from the figshare API: items 24192480 (the c3d files) and 24192489 (the workbook) CC0;
+article 5722711 (Fukuchi) lists none of its own (the paper says all data are there; read as the paper's CC BY 4.0).
 """
 import io, os, re, struct, sys, urllib.request, zipfile, zlib
 
@@ -60,6 +64,7 @@ def file(url, dst):
 if __name__ == '__main__':
     F = 'https://ndownloader.figshare.com/files/'
     members(F + '68194516', 'dl/wbds', r'walkO[CF]ang\.txt$')            # WBDSascii.zip
+    members(F + '68194516', 'dl/wbdsknt', r'walkO[CF]knt\.txt$')         # (the same archive: kinetics)
     members(F + '12403928', 'dl/wbdsev', r'walkO0[123][CF]\.c3d$')       # WBDSc3dWithGaitEvents.zip
     file(F + '68504641', 'dl/wbds/WBDSinfo.csv')
     members(F + '42450060', 'dl/vc', r'SUBJ[0-9]+ \(1\)\.c3d$')           # 138_HealthyPiG.zip

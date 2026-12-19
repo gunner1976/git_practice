@@ -111,7 +111,8 @@ export const STUDY: StudySystem[] = [
     key: 'lymphatic', label: 'Lymphatic system', aamc: '3B',
     blurb: 'Lymph vessels, nodes, spleen and thymus. Know that lymph returns leaked fluid to the blood, carries absorbed fats from the gut, and passes through nodes where immune cells meet antigen.',
     // the veins the lymph returns to, and the aorta the thoracic duct runs beside, drawn faintly (bodymotion/lymph.ts)
-    layers: { lymphatic: 1, integumentary: GHOST, cardiovascular: LYMPH_VEINS_OPACITY }, only: { cardiovascular: LYMPH_VEINS }, topics: ['immune', 'lymphflow'],
+    // (and the limb bones, faintly: the muscle-pump state walks, and its joints are measured on them)
+    layers: { lymphatic: 1, integumentary: GHOST, cardiovascular: LYMPH_VEINS_OPACITY, skeletal: GHOST }, only: { cardiovascular: LYMPH_VEINS, skeletal: ['Bones of free part of lower limb.g', 'Bones of free part of upper limb.g'] }, topics: ['immune', 'lymphflow'],
     gap: 'Press play to see lymph return to the blood: up the limbs, through the nodes, up the thoracic duct to the left venous angle and by the right lymphatic duct to the right. The atlas has the nodes and veins but no lymph vessels, so every lymph line is drawn (beside the veins the vessels accompany, and between the node groups); the volumes and the speed in the limbs are published values. Four states: the whole body, the muscle pump and breathing, chyle after a fatty meal, and one packet phase by phase.',
   },
   {
@@ -150,13 +151,13 @@ export const STUDY: StudySystem[] = [
     key: 'muscular', label: 'Muscular system', aamc: '3B',
     blurb: 'Skeletal muscle on the skeleton. Know the three muscle types, the sarcomere and sliding filaments, and that muscles work in antagonistic pairs because they can only pull.',
     layers: { muscular: 1, skeletal: 1 }, topics: ['muscles', 'gait', 'muscleactions'],
-    gap: 'Press play to see it walk: the joint angles, the gait events and the muscle activity are the means of young adults recorded in gait laboratories, applied to this body\'s skeleton at joint centres measured on its bones; only the sagittal plane is moved, the pelvis is held still and the body does not travel. Three states: a stride at comfortable speed, a fast stride, and one stride phase by phase. Tap a muscle and choose Show action to see it move its joint through its range, or choose a joint under Range of motion.',
+    gap: 'Press play to see it walk in three dimensions: the joint angles (pelvis, hips, knees, ankles, trunk, head, arms), the gait events, the ground reaction force and the muscle activity are the means of young adults recorded in gait laboratories, applied to this body\'s skeleton at joint centres measured on its bones; the toes\' bend, the centre of mass and the body\'s lift and sway are worked out from them; the body does not travel (as on a treadmill). Three states: a stride at comfortable speed, a fast stride, and one stride phase by phase. Tap a muscle and choose Show action to see it move its joint through its range, or choose a joint under Range of motion.',
   },
   {
     key: 'skeletal', label: 'Skeletal system', aamc: '3B',
     blurb: 'Bone and cartilage. Know the axial and appendicular skeleton, bone as a calcium store, red and yellow marrow, and the difference between ligaments and tendons.',
     layers: { skeletal: 1 }, topics: ['skeleton'],
-    gap: 'Press play to see the skeleton walk: recorded joint angles of young adults at the hip, knee, ankle, shoulder and elbow, turned about joint centres measured on these bones. Open Muscular system to see which muscles work in each phase.',
+    gap: 'Press play to see the skeleton walk: recorded joint angles of young adults at the pelvis, hip, knee, ankle, trunk, head, shoulder and elbow, turned about joint centres measured on these bones, with the force under each foot and the centre of mass. Open Muscular system to see which muscles work in each phase.',
   },
   {
     key: 'skin', label: 'Skin', aamc: '3B',
