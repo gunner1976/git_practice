@@ -568,7 +568,7 @@ A pilot to make the three motions seen most often move and look like living tiss
 - **The ventricles twist.** The ventricles' field now also turns each slice of the left ventricle about the middle of
   its cavity: seen from the apex, the apex counterclockwise and the base clockwise, in proportion to height between them,
   by the peak rotations measured with tagged MRI in young adults (apex 8.3° at the endocardium and 5.5° at the
-  epicardium, base −5.2° and −4.2°: twist about 12° and 10°; Tavakoli and Sahba 2014, Cardiovasc Diagn Ther; a 3D
+  epicardium, base −5.2° and −4.2°: the paper's peak twist 12.1° and 10.4°, while adding the two peaks, as drawn here, gives 13.5° and 9.7°; Tavakoli and Sahba 2014, Cardiovasc Diagn Ther; a 3D
   speckle-tracking study gives a twist of 11.7°: Nemes et al. 2021). Between the two layers the turn is drawn in
   proportion to the distance across the wall (the wall taken as 0.8 of the cavity's radius, drawn). It costs no slot: it
   is in the same lattice, so it follows the same curve as the volume; in life the untwisting runs a little ahead of the
@@ -596,13 +596,17 @@ A pilot to make the three motions seen most often move and look like living tiss
   when oxygen-rich and dark red when oxygen-poor (given a little blue, drawn, to show against the heart).
 - **The belly wall.** The dome's field now also pushes the front of the belly forwards: what lies under the dome is taken
   as incompressible, so the volume the dome sweeps down (the lungs' gain from the dome, measured on this body) comes out
-  at the belly wall, spread over its front between the xiphoid and the pubic symphysis by a drawn profile. The player's
+  at the belly wall, spread over its front between the xiphoid and the pubic symphysis by a drawn profile (in life the lower ribs and the flanks take part of it, so the front moves less than drawn here). The player's
   note gives the result for this body (millimetres at the most, in the quiet and the deep breath), and the share of the
   lungs' gain that comes from the dome, at their bases.
-- **Air slows as the airways divide.** Along the airway each dot's place is laid out by volume, not length: each stretch's
-  length times the total cross-section there (this body's measured branch, times 1 trachea, 2 main, 5 lobar or 18
-  segmental bronchi: StatPearls, seen in a search result), so the air goes as fast as the flow over that section. The
-  nose, pharynx and larynx are given the trachea's section (drawn).
+- **Air speed follows the total cross-section.** Along the airway each dot's place is laid out by volume, not length: each stretch's
+  length times the total cross-section of all the airways of that generation, from Weibel's symmetric model (Weibel 1963, as
+  tabulated in Zarei et al. 2013, J Non-Equilib Thermodyn 38:119: 2.54 cm² at the trachea, 1.97 cm² at generation 3; the
+  main and lobar bronchi interpolated between, drawn). So the air goes as fast as the flow over that section, and, as in
+  life, hardly slows down to the segmental bronchi; it slows sharply only in the small airways, which are not drawn. An
+  earlier build used this body's mesh radii times the branch count (1, 2, 5, 18), which wrongly showed the air slowing
+  several-fold by the segmental bronchi, because the meshes' small bronchi are narrow. The nose, pharynx and larynx are given
+  the trachea's section (drawn).
 - **A wet surface.** While the heart beats (or the lungs breathe) its tissue class is drawn wet (`Motion.wet`,
   `wetlook.ts`): a full, smooth clear coat (dim head-on, bright at grazing angles), a slightly smoother base and a
   little more light under the surface, standing for the serous film over the epicardium and the visceral pleura. Only
@@ -705,7 +709,7 @@ OpenStax A&P 2e tables 22.2 and 22.3). `web/src/bodymotion/airflow.ts`.
   with the nose clipped); exercise: nose and mouth (people switch at about 35 L/min, a figure seen in a search result
   only: Niinimaa et al.).
 - **Schematic mapping.** Each dot is a parcel in a column of air moving as plug flow: its place is its place at the start
-  plus the volume breathed in since (along the airway the volume is laid out by the total cross-section, so the air slows as the bronchi divide: see "Living motion" below). The drawn airway, from the opening to the end of a segmental bronchus, holds the
+  plus the volume breathed in since (along the airway the volume is laid out by the total cross-section, so the air's speed follows the total cross-section, which in life widens only beyond the segmental bronchi: see "Living motion" below). The drawn airway, from the opening to the end of a segmental bronchus, holds the
   150 mL dead space; a drawn 3.5 cm beyond each bronchus stands for 300 mL of alveolar air, and 5 cm outside the face
   for 300 mL of air about to come in; the column runs on past both ends, so a dot leaving one end is the next parcel at
   the other, and a big breath needs no more dots than a small one. So the stale air left in the airway at the end of a breath out is the first to go back in, and the last

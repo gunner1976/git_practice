@@ -39,6 +39,16 @@ const FRESH: Vec3 = [0.5, 0.92, 1], USED: Vec3 = [1, 0.62, 0.16];
  *  The speed of the air along a line is then the flow over that total section: v = Q / A, as for the blood */
 const AIRWAYS = (tube: string) => /segmental/i.test(tube) ? 18 : /lobar/i.test(tube) ? 5 : /main bronchus|Intermediate/i.test(tube) ? 2 : 1;
 
+/** Total cross-section of all the airways of one generation, m²: Weibel's symmetric model (Weibel 1963, "Morphometry of the
+ *  Human Lung"), as tabulated in Zarei et al. 2013, J Non-Equilib Thermodyn 38:119: trachea (generation 0) 2.54 cm²,
+ *  generation 3 1.97 cm². Main (1) and lobar (2) bronchi are interpolated between those two (_DRAWN). The section hardly
+ *  changes down to the segmental bronchi, so the air hardly slows there; it slows sharply only in the small airways beyond */
+const WEIBEL_G0_CM2 = 2.54, WEIBEL_G3_CM2 = 1.97;
+const WEIBEL_TOTAL_M2 = (tube: string) => {
+  const g = AIRWAYS(tube) === 18 ? 3 : AIRWAYS(tube) === 5 ? 2 : AIRWAYS(tube) === 2 ? 1 : 0;
+  return (WEIBEL_G0_CM2 + (WEIBEL_G3_CM2 - WEIBEL_G0_CM2) * g / 3) * 1e-4;
+};
+
 /** the bronchi followed, trachea outwards: one line for each, to the tip of a segmental bronchus */
 const BRANCHES: string[][] = [
   ['Right main bronchus', 'Right superior lobar bronchus', 'Apical segmental bronchus of right lung (BI)'],
@@ -130,7 +140,9 @@ export function measureAirway(ctx: BodyCtx): Airway | null {
     const p = r.pts, end = p[p.length - 1], dir = unit(sub(end, p[Math.max(0, p.length - 6)]));
     const beyond = resample([end, add(end, mul(dir, ALV_DRAWN))], 0.004).slice(1);
     // the total cross-section the breath passes at each point (m²): the branch's measured radius, times how many such branches
-    const area = r.pts.map((_, i) => (r.r[i] > 0 ? Math.PI * r.r[i] ** 2 * AIRWAYS(steps[r.step[i]] ?? 'Trachea') : 0));
+    // (the total section by airway generation from Weibel's model, not this body's mesh radii times the count: the meshes'
+    // segmental bronchi are too narrow for that product to be right, and in life the total section hardly changes to here)
+    const area = r.pts.map((_, i) => WEIBEL_TOTAL_M2(steps[r.step[i]] ?? 'Trachea'));
     for (let i = 0; i < area.length; i++) if (!(area[i] > 0)) { let j = i; while (j < area.length && !(area[j] > 0)) j++; area[i] = j < area.length ? area[j] : i ? area[i - 1] : 0; }
     const sm = area.map((_, i) => { let a = 0, n = 0; for (let k = Math.max(0, i - 3); k <= Math.min(area.length - 1, i + 3); k++) { a += area[k]; n++; } return a / n; });
     lower.push({ pts: [...p, ...beyond], alv: beyond.length, area: [...sm, ...beyond.map(() => sm[sm.length - 1] || 0)] });
@@ -174,6 +186,6 @@ export function airflowNote(A: Airway) {
 function speedNote(A: Airway) {
   const r = A.lower.map((l) => { const a0 = l.area[0], a1 = l.area[l.area.length - 1 - l.alv]; return a0 > 0 && a1 > 0 ? a1 / a0 : NaN; }).filter(Number.isFinite);
   const m = r.length ? r.reduce((a, v) => a + v, 0) / r.length : NaN;
-  return ` Along the airway the air goes as fast as the flow over the total cross-section there: this body's measured branch times their number (1 trachea, 2 main, 5 lobar, 18 segmental bronchi)${Number.isFinite(m) ? `, so at the segmental bronchi it moves about ${m.toFixed(1)} times slower than in the trachea` : ''}; the nose, pharynx and larynx are given the trachea's section (drawn), though the nose is narrower and its air faster.`;
+  return ` Along the airway the air goes as fast as the flow over the total cross-section of all the airways of that generation (Weibel's model: 2.54 cm² at the trachea, about 2.0 cm² at the segmental bronchi${Number.isFinite(m) ? `, so the air there moves at about ${(1 / m).toFixed(1)} times its tracheal speed` : ''}); it slows sharply only in the small airways beyond, where the total section grows to hundreds of cm², and it is near standstill in the alveoli. The nose, pharynx and larynx are given the trachea's section (drawn), though the nose is narrower and its air faster.`;
 }
 void len;

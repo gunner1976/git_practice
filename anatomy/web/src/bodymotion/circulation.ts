@@ -3,7 +3,7 @@
  * The heart beats as in the other states, and dots of blood ride the real vessels of the atlas: out of the left
  * ventricle into the aorta, to the head, the arms, the gut and liver, the kidneys and the legs, across a drawn capillary
  * bed, back by the veins to the right atrium, through the right ventricle and the pulmonary arteries into the lungs,
- * and back by the pulmonary veins to the left atrium. Bright red is oxygen-rich, dark purplish red oxygen-poor (as blood
+ * and back by the pulmonary veins to the left atrium. Bright red is oxygen-rich, dark red oxygen-poor (as blood
  * is: deoxyhaemoglobin is a darker red): the colour changes in the
  * capillaries of the tissues and of the lungs.
  *
