@@ -16407,7 +16407,7 @@
    "budget": 520000,
    "source": "MuscularSystem100.fbx",
    "meshes": 627,
-   "tris": 541554,
+   "tris": 542826,
    "bytes": 51643080,
    "excluded": [
     {
@@ -148100,7 +148100,7 @@
    "source_material": "Mucosa",
    "optional": false,
    "tris_source": 1391,
-   "description": "The glans penis, commonly referred to as the glans, is a structure at the distal end of the penis in male mammals. It is the sensitive bulbous structure at the end of the human penis, and is anatomically homologous to the clitoral glans of the human female. The glans penis may be smooth, spiny, elongated, or divided in other mammals. Typically, the glans is completely or partially covered by the foreskin in humans, except in those who have been circumcised. The foreskin can generally be retracted over and past the glans, and may automatically retract during an erection. The glans is more commonly known as the \"head\" or the \"tip\" of the penis. The medical name comes from the Latin words glans (\"acorn\") and penis (\"of the penis\"). == In humans == === Structure === The glans penis is the expanded cap of the corpus spongiosum. It is moulded on the rounded ends of the corpora cavernosa penis, extending farther on their upper than on their lower surfaces. At the summit of the glans is the slit-like vertical external urethral orifice. The circumference of the base of the glans forms a rounded projecting border, the corona glandis, overhanging a deep retroglandular groove known as the coronal sulcus, behind which is the neck of the penis. The proportional size of the glans penis can vary greatly. On some penises it is much wider in circumference than the shaft, giving the penis a mushroom-like appearance, and on others it is narrower and more akin to a probe in shape. The soft cushiony texture of the glans absorbs impact during rigorous instances of copulation.The foreskin maintains the mucosa in a moist environment. Circumcised penises have a glans which is permanently exposed and dry. Several studies have suggested the glans is equally sensitive in both circumcised and uncircumcised penises, while others have reported it is more sensitive in people who are not circumcised. Halata & Munger (1986) report that the density of genital corpuscles is greatest in the corona glandis, while Yang & Bradley's (1998) report \"showed no areas in the glans to be more densely innervated than others. \"Halata & Spathe (1997) reported; \"the glans penis contains a predominance of free nerve endings, numerous genital end bulbs and rarely Pacinian and Ruffinian corpuscles. Merkel nerve endings and Meissner's corpuscles are not present.\"Yang & Bradley argue; \"the distinct pattern of innervation of the glans emphasizes the role of the glans as a sensory structure\". Some researchers have suggested that the glans has evolved to become acorn, mushroom or cone shaped so that during copulation it acts to remove any semen still there from previous sex partners, but this is not supported when looking at primate relatives who have different mating behaviors. === Clinical significance === The meatus (opening) of the urethra is located at the tip of the glans penis. The epithelium of the glans penis is mucocutaneous tissue. Birley et al. report that excessive washing with soap may dry the mucous membrane which covers the glans penis and cause non-specific dermatitis. Inflammation of the glans penis is known as balanitis, and, occurs in 3\u201311% of males (up to 35% of diabetic males). Edwards reported that it is generally more common in males who have poor hygiene habits or have not been circumcised. It has many causes, including irritation, or infection with a wide variety of pathogens. Careful identification of the cause with the aid of patient history, physical examination, swabs and cultures, and biopsy are essential in order to determine the proper treatment. Meatal stenosis is a late complication of circumcision, which occurs in about 2 to 20 percent of circumcised boys. == Other animals == Male felids are able to urinate backwards by curving the tip of the glans penis backward. In cats, the glans penis is covered with spines, but in dogs, the glans is smooth. Penile spines also occur on the glans of male and female spotted hyenas.In male dogs, the glans penis consists of two parts called the bulbus glandis and pars longa glandis. The glans of a fossa's penis extends about halfway down the shaft and is spiny except at the tip. In comparison, the glans of felids is short and spiny, while that of viverrids is smooth and long. The shape of the glans varies among different marsupial species. In most marsupials, the glans is divided, but male macropods have an undivided glans penis. The glans penis is also divided into two parts in platypuses and echidnas. The glans penis of the marsh rice rat is long and robust, averaging 7.3 mm (0.29 in) long and 4.6 mm (0.18 in) broad. In Thomasomys ucucha the glans penis is rounded, short, and small and is superficially divided into left and right halves by a trough at the top and a ridge at the bottom. Most of the glans is covered with spines, except for an area near the tip. Winkelmann's mouse can most readily be distinguished from its close relatives by its partially corrugated glans penis. When erect, the glans of a horse's penis increases by 3 to 4 times. The urethra opens within the urethral fossa, a small pouch at the distal end of the glans. Unlike the human glans, the glans of a horse's penis extends backwards on its shaft. Males of Racey's pipistrelle bat have a narrow, egg-shaped glans penis. The glans penis of a male cape ground squirrel is large with a prominent baculum. https://en.wikipedia.org/wiki/Glans_penis",
+   "description": "The expanded front end of the corpus spongiosum, capping the blunt ends of the two corpora cavernosa. At its tip is the slit-like external urethral orifice; its raised rim, the corona, overhangs the neck of the penis, and the prepuce (foreskin) covers it unless drawn back or removed by circumcision. It is the most densely innervated part of the penis, through the dorsal nerve of the penis, the end branch of the pudendal nerve (S2 to S4), and its stimulation drives the reflexes of erection and ejaculation. It develops from the genital tubercle, as the glans of the clitoris does. Its surface is a thin mucosa-like skin, not the white tunica albuginea of the shafts behind it. Atlas model (Z-Anatomy, from BodyParts3D); this text is ours, replacing the atlas's (Wikipedia, about mammals in general).",
    "bbox": {
     "min": [
      -0.0154,
@@ -148128,14 +148128,14 @@
     "Male genital system.g",
     "Genital systems.g"
    ],
-   "tissue": "mucosa",
+   "tissue": "fascia",
    "tissues": [
-    "mucosa"
+    "fascia"
    ],
    "source_material": "Mucosa",
    "optional": false,
    "tris_source": 1288,
-   "description": "A corpus cavernosum penis (singular) (literally \"cave-like body\" of the penis, plural corpora cavernosa) is one of a pair of sponge-like regions of erectile tissue, which contain most of the blood in the penis during an erection. Such a corpus is homologous to the corpus cavernosum clitoridis in the female; the body of the clitoris that contains erectile tissue in a pair of corpora cavernosa with a recognisably similar structure. == Anatomy == The two corpora cavernosa and corpus spongiosum (also known as the corpus cavernosum urethrae in older texts and in the adjacent diagram) are three expandable erectile tissues along the length of the penis, which fill with blood during penile erection. The two corpora cavernosa lie along the penis shaft, from the pubic bones to the head of the penis, where they join. These formations are made of a sponge-like tissue containing trabeculae, irregular blood-filled spaces lined by endothelium and separated by septum of the penis. The male anatomy has no vestibular bulbs, but instead a corpus spongiosum, a smaller region along the bottom of the penis, which contains the urethra and forms the glans penis. == Physiology == In some circumstances, release of nitric oxide precedes relaxation of muscles in the corpora cavernosa and corpus spongiosum, in a process similar to female arousal. The spongy tissue fills with blood, from arteries down the length of the penis. A little blood enters the corpus spongiosum; the remainder engorges the corpora cavernosa, which expand to hold 90% of the blood involved in an erection, increasing both in length and in diameter. The function of the corpus spongiosum is to prevent compression of the urethra during erection. Blood can leave the erectile tissue only through a drainage system of veins around the outside wall of the corpus cavernosum. The expanding spongy tissue presses against a surrounding dense tissue (tunica albuginea) constricting these veins, preventing blood from leaving. The penis becomes rigid as a result. The glans penis, the expanded cap of the corpus spongiosum, remains more malleable during erection because its tunica albuginea is much thinner than elsewhere in the penis. https://en.wikipedia.org/wiki/Corpus_cavernosum_penis",
+   "description": "One of the two erectile cylinders that make up most of the penis. Each begins as a crus fixed along the ischiopubic ramus under the ischiocavernosus muscle; the two then run side by side along the top of the shaft, parted by an incomplete septum, and end under the glans. Each is wrapped in a thick, white, fibrous tunica albuginea and is a sponge of blood spaces (sinusoids) lined by endothelium between bars of smooth muscle, fed by the deep (cavernous) artery in its middle, a branch of the internal pudendal artery. Erection: parasympathetic fibres of the pelvic splanchnic nerves (S2 to S4) and the endothelium release nitric oxide (NO); in the smooth muscle NO binds soluble guanylyl cyclase, which makes cGMP from GTP; cGMP relaxes the smooth muscle of the arteries and of the sinusoids, arterial blood fills the spaces, and the swelling presses the thin-walled venules against the tunica albuginea so that blood cannot leave (veno-occlusion). Phosphodiesterase type 5 (PDE5) ends it by breaking cGMP down; PDE5 inhibitors (sildenafil and others) prolong it, and must not be taken with nitrates, which also raise cGMP (a dangerous fall in blood pressure). Emission, the semen carried into the urethra by smooth muscle, is sympathetic (T11 to L2); ejaculation, its expulsion, is somatic: rhythmic contractions of the bulbospongiosus and ischiocavernosus through the pudendal nerve (S2 to S4). Atlas model (Z-Anatomy, from BodyParts3D); this text is ours, replacing the atlas's (Wikipedia, about mammals in general).",
    "bbox": {
     "min": [
      -0.0325,
@@ -148148,7 +148148,13 @@
      0.8283
     ]
    },
-   "tris": 1288
+   "tris": 1288,
+   "file": "male.glb",
+   "color": [
+    0.8,
+    0.82,
+    0.86
+   ]
   },
   "corpus-spongiosum-of-penis": {
    "id": "corpus-spongiosum-of-penis",
@@ -148163,14 +148169,14 @@
     "Male genital system.g",
     "Genital systems.g"
    ],
-   "tissue": "mucosa",
+   "tissue": "fascia",
    "tissues": [
-    "mucosa"
+    "fascia"
    ],
    "source_material": "Mucosa",
    "optional": false,
    "tris_source": 560,
-   "description": "The corpus spongiosum is the mass of spongy tissue surrounding the male urethra within the penis. It is also called the corpus cavernosum urethrae in older texts. == Anatomy == Posterior part of the corpus spongiosum is expanded to form the urethral bulb, and lies in apposition with the inferior fascia of the urogenital diaphragm, from which it receives a fibrous investment. The urethra enters the bulb nearer to the superior than to the inferior surface. On the latter there is a median sulcus (groove), from which a thin fibrous septum (wall) projects into the substance of the bulb and divides it imperfectly into two lateral lobes or hemispheres. The portion of the corpus spongiosum in front of the bulb lies in a groove on the under surface of the conjoined corpora cavernosa penis. It is cylindrical in form and tapers slightly from behind forward. Its anterior end is expanded in the form of an obtuse cone, flattened from above downward. This expansion, termed the glans penis, is moulded on the rounded ends of the corpus cavernosum penis, extending farther on their upper than on their lower surfaces. At the summit of the glans is the slit-like vertical opening known as the external urethral orifice, or the urinary meatus. The circumference of the base of the glans forms a rounded projecting border, the corona of glans penis, overhanging a deep retroglandular sulcus, behind which is the neck of the penis. == Function == The function of the corpus spongiosum in erection is to prevent the urethra from pinching closed, thereby maintaining the urethra as a viable channel for ejaculation. To do this, the corpus spongiosum remains pliable during erection while the corpora cavernosa penis become engorged with blood. https://en.wikipedia.org/wiki/Corpus_spongiosum_penis",
+   "description": "The single erectile cylinder along the underside of the penis, below the two corpora cavernosa, round the spongy (penile) urethra; on the erect penis it can be felt as a ridge. Its back end widens into the bulb of the penis, fixed to the perineal membrane and covered by the bulbospongiosus; its front end expands into the glans. Like the corpora cavernosa it is a sponge of endothelium-lined spaces in a fibrous tunica albuginea, and it fills in erection by the same nitric oxide and cGMP signalling (parasympathetic, S2 to S4), but the corpora cavernosa hold most of the blood. The bulbospongiosus over its bulb empties the urethra after voiding and, contracting rhythmically through the pudendal nerve (S2 to S4), expels semen in ejaculation. Atlas model (Z-Anatomy, from BodyParts3D); this text is ours, replacing the atlas's (Wikipedia, about mammals in general).",
    "bbox": {
     "min": [
      -0.0113,
@@ -148183,7 +148189,13 @@
      0.8187
     ]
    },
-   "tris": 560
+   "tris": 560,
+   "file": "male.glb",
+   "color": [
+    0.8,
+    0.82,
+    0.86
+   ]
   },
   "frontal-region-r": {
    "id": "frontal-region-r",
@@ -160033,19 +160045,19 @@
    "optional": false,
    "tris_source": 660,
    "tris": 660,
-   "description": "The root of each corpus cavernosum, fixed along the ischiopubic ramus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "description": "The root of each corpus cavernosum, fixed along the inferior border of the ischiopubic ramus, under the ischiocavernosus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Drawn along this body's scanned ramus, 52 mm long and 8.7 mm wide at its root, the pooled means of 21 studies (Longhurst et al. 2023). Modelled in-house on the scanned pelvis: its course is approximate.",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0053,
-     -0.0287,
-     0.7385
+     -0.0027,
+     -0.029,
+     0.7331
     ],
     "max": [
-     0.0237,
-     -0.0063,
-     0.7484
+     0.0416,
+     -0.0007,
+     0.7545
     ]
    }
   },
@@ -160192,9 +160204,9 @@
      0.7403
     ],
     "max": [
-     0.0461,
-     0.0223,
-     0.7609
+     0.0464,
+     0.0229,
+     0.7605
     ]
    }
   },
@@ -160219,19 +160231,19 @@
    "optional": false,
    "tris_source": 660,
    "tris": 660,
-   "description": "The root of each corpus cavernosum, fixed along the ischiopubic ramus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Modelled in-house on the scanned pelvis: its course is approximate.",
+   "description": "The root of each corpus cavernosum, fixed along the inferior border of the ischiopubic ramus, under the ischiocavernosus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Drawn along this body's scanned ramus, 52 mm long and 8.7 mm wide at its root, the pooled means of 21 studies (Longhurst et al. 2023). Modelled in-house on the scanned pelvis: its course is approximate.",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0241,
-     -0.0286,
-     0.7392
+     -0.0418,
+     -0.029,
+     0.7352
     ],
     "max": [
-     0.0054,
-     -0.0051,
-     0.7484
+     0.003,
+     0.0,
+     0.7556
     ]
    }
   },
@@ -160373,14 +160385,14 @@
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0468,
-     -0.0421,
+     -0.0473,
+     -0.0422,
      0.7403
     ],
     "max": [
      -0.0012,
-     0.0247,
-     0.7624
+     0.025,
+     0.7622
     ]
    }
   },
@@ -162104,22 +162116,22 @@
    ],
    "source_material": "female",
    "optional": false,
-   "tris_source": 320,
-   "tris": 320,
-   "description": "The central tendon of the perineum: a knot of fibrous tissue and muscle between the vaginal opening and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet. It supports the back wall of the vagina and the pelvic floor. It is stretched and often torn in childbirth: a tear into it is second degree, one into the external anal sphincter third degree (obstetric anal sphincter injury, OASI), and an episiotomy is a cut made to widen the outlet, in the UK and Europe usually mediolateral (cut at 60 degrees from the midline at crowning) so that it runs away from the sphincter, while in the United States the midline cut has been the more common. A short or torn perineal body goes with prolapse of the back wall of the vagina. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Its height and front-to-back length are the means measured by ultrasound in nulliparous women (22.5 and 17.4 mm, Asfour et al. 2020); its width is drawn.",
+   "tris_source": 440,
+   "tris": 440,
+   "description": "The central tendon of the perineum: a wedge of fibrous tissue and muscle between the vaginal opening and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet. It supports the back wall of the vagina and the pelvic floor. It is stretched and often torn in childbirth: a tear into it is second degree, one into the external anal sphincter third degree (obstetric anal sphincter injury, OASI), and an episiotomy is a cut made to widen the outlet, in the UK and Europe usually mediolateral (cut at 60 degrees from the midline at crowning) so that it runs away from the sphincter, while in the United States the midline cut has been the more common. A short or torn perineal body goes with prolapse of the back wall of the vagina. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Its height is the mean measured by ultrasound in nulliparous women (22.5 mm, Asfour et al. 2020). Front to back it is drawn 22 mm at its base, from the front of the external anal sphincter to just behind the greater vestibular glands on this body (Asfour: 17.4 mm), narrowing upwards; its width is drawn.",
    "file": "perineal_f.glb",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0066,
-     0.0167,
-     0.7328
+     -0.008,
+     0.0128,
+     0.7318
     ],
     "max": [
-     0.0066,
-     0.0313,
-     0.7553
+     0.008,
+     0.0407,
+     0.7563
     ]
    }
   },
@@ -162141,21 +162153,21 @@
    ],
    "source_material": "female",
    "optional": false,
-   "tris_source": 2012,
-   "tris": 2012,
+   "tris_source": 2588,
+   "tris": 2588,
    "description": "In the female the bulbospongiosus is in two halves, one each side of the vaginal opening (the halves meet in the male under the bulb of the penis). Each runs from the perineal body forwards over the bulb of the vestibule and the greater vestibular (Bartholin's) gland to the body of the clitoris. It narrows the vaginal opening (a weak sphincter of the vagina), presses blood from the bulb into the clitoris in arousal, and contracts rhythmically in orgasm. Pudendal nerve (perineal branch), S2 to S4. It is cut by a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 2.5 mm thick over this body's modelled bulb.",
    "file": "perineal_f.glb",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
-     0.0003,
+     0.0,
      -0.0316,
      0.7285
     ],
     "max": [
-     0.0224,
-     0.0085,
+     0.0223,
+     0.021,
      0.7503
     ]
    }
@@ -162186,14 +162198,14 @@
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0006,
-     -0.0249,
-     0.7356
+     0.0024,
+     -0.0281,
+     0.731
     ],
     "max": [
-     0.0244,
-     -0.0042,
-     0.7484
+     0.0427,
+     -0.0006,
+     0.7544
     ]
    }
   },
@@ -162217,19 +162229,19 @@
    "optional": false,
    "tris_source": 208,
    "tris": 208,
-   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane. With its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Its fibres are cut in a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 41 mm long on this body.",
+   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane. With its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Its fibres are cut in a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 43 mm long on this body.",
    "file": "perineal_f.glb",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
-     0.0044,
-     0.0068,
+     0.0042,
+     0.0069,
      0.7367
     ],
     "max": [
-     0.0453,
-     0.0273,
+     0.0456,
+     0.0306,
      0.7418
     ]
    }
@@ -162260,13 +162272,13 @@
    "frame": "f",
    "bbox": {
     "min": [
-     0.0021,
-     -0.0056,
+     0.002,
+     -0.0054,
      0.7454
     ],
     "max": [
-     0.0356,
-     0.0269,
+     0.0357,
+     0.0301,
      0.7529
     ]
    }
@@ -162289,8 +162301,8 @@
    ],
    "source_material": "female",
    "optional": false,
-   "tris_source": 2012,
-   "tris": 2012,
+   "tris_source": 2588,
+   "tris": 2588,
    "description": "In the female the bulbospongiosus is in two halves, one each side of the vaginal opening (the halves meet in the male under the bulb of the penis). Each runs from the perineal body forwards over the bulb of the vestibule and the greater vestibular (Bartholin's) gland to the body of the clitoris. It narrows the vaginal opening (a weak sphincter of the vagina), presses blood from the bulb into the clitoris in arousal, and contracts rhythmically in orgasm. Pudendal nerve (perineal branch), S2 to S4. It is cut by a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 2.5 mm thick over this body's modelled bulb.",
    "file": "perineal_f.glb",
    "sex": "f",
@@ -162302,8 +162314,8 @@
      0.7285
     ],
     "max": [
-     -0.0003,
-     0.0085,
+     -0.0,
+     0.021,
      0.7503
     ]
    }
@@ -162334,14 +162346,14 @@
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0248,
-     -0.0243,
-     0.7363
+     -0.0426,
+     -0.0271,
+     0.7332
     ],
     "max": [
-     0.0006,
-     -0.0031,
-     0.7484
+     -0.0014,
+     0.0005,
+     0.7555
     ]
    }
   },
@@ -162365,19 +162377,19 @@
    "optional": false,
    "tris_source": 208,
    "tris": 208,
-   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane. With its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Its fibres are cut in a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 41 mm long on this body.",
+   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane. With its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Its fibres are cut in a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 42 mm long on this body.",
    "file": "perineal_f.glb",
    "sex": "f",
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0449,
-     0.0063,
+     -0.0451,
+     0.0064,
      0.737
     ],
     "max": [
-     -0.0044,
-     0.0273,
+     -0.0041,
+     0.0306,
      0.7425
     ]
    }
@@ -162408,14 +162420,14 @@
    "frame": "f",
    "bbox": {
     "min": [
-     -0.0314,
-     -0.009,
-     0.7453
+     -0.0378,
+     -0.0027,
+     0.7454
     ],
     "max": [
-     -0.0018,
-     0.0265,
-     0.7538
+     -0.0022,
+     0.0304,
+     0.7541
     ]
    }
   },

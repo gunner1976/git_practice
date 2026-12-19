@@ -900,7 +900,7 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
   knee extension with the thigh upright, the neck's flexion and side bend) says so, with an everyday example for that movement (`resist` in muscledata.ts: a pull-down, a push-up, rising from a chair, lifting the head from a pillow): the muscle works as shown only against a load, and the way
   back is made by the antagonists. Neck extension from upright is not classed either way: the head's centre of mass lies in front of the joints of the neck, so its extensors already hold it up and keep working over the first degrees (Neumann, ch. 10). Plantarflexion (`stance: 'heel-raise'`) is shown standing on both feet: both ankles turn to 35° (drawn) about the talocrural axis, the toes bend back at their bases so that they stay flat, and the whole body is lifted (the limbs track's `lift`) by as much as keeps the balls of the feet on the floor; both calves glow, concentric up and eccentric down, and the readout gives the rise and each calcaneal tendon's tension, the Move tab's statics, on its own points, for 70 kg held still at each angle (up to 1.0 times body weight in each tendon as the heel leaves the floor, falling to 0.4 at 35° as the ball of the foot comes back under the ankle; the body rises 55 mm). The range-of-motion state still shows the free foot's 50°. Otherwise the muscle relaxes and the antagonists bring the joint back. Every movement
   follows the minimum-jerk profile of voluntary movement, 10u³ − 15u⁴ + 6u⁵ (Flash and Hogan 1985, J Neurosci 5:1688):
-  a bell-shaped speed, not the smoothstep used before. The other muscles that make the same movement glow green, the antagonists blue as they are stretched. The
+  a bell-shaped speed, not the smoothstep used before. The other muscles that make the same movement glow green, the antagonists blue as they are stretched. The helpers named are up to six besides the other prime movers (`MAX_SYN`): the prime movers are taken out before the list is cut, so the heel raise names all six of its helpers (plantaris, tibialis posterior, fibularis longus and brevis, flexor hallucis longus and flexor digitorum longus). The
   card above the player names what it moves (each movement with its normal range), what else it does, the muscles with
   it and against it, its nerve and root levels, origin and insertion. The chips are each movement it makes, then the
   range of motion of each joint it moves. The readout: the joint's angle, how much the muscle's ends come together (mm),
@@ -2232,25 +2232,61 @@ The male pelvis (`pipeline/male/build.py`):
   skin of the penis has its distance from the corpora averaged over 6 mm (the atlas's mesh had a lump at mid-shaft). The
   two sides' patches did not share their points along the midline (up to 4 mm apart): each edge point and its nearest
   on the other side are made one point (44 pairs; one left over is laid on the other edge), so the app shares their
-  normals, and the wall along that edge is folded flat; this removes the light line down the penis. The testis is drawn
-  bluish-white, as its capsule (the tunica albuginea) is.
+  normals. The wall that runs down that edge (each patch has a sheet 2.8 mm deep in the median plane, facing the other
+  side) is filed in the atlas with the inner face, not in the short rim primitive that the first version folded flat, so
+  it stayed: where one side's edge stood a fraction of a millimetre proud of the other's face, the top of the other
+  side's wall showed edge-on, its normal across the view, and the Fresnel term at that grazing angle drew it white (the
+  sliver at the tip and the specks down the shaft; found by an id render of the white pixels). It is now found by its
+  shape (all its points within 1.5 mm of the median plane, facing across it) and folded onto its lower edge, so its
+  triangles have no area (49 and 57 triangles). The testis is drawn bluish-white, as its capsule (the tunica albuginea)
+  is, and so are the corpora cavernosa and the corpus spongiosum, whose surface is the same thick white coat (moved into
+  `male.glb` unchanged in shape, drawn as fascia); the glans stays mucosa.
 - **Its colour** (`web/src/loader.ts` `skinPigment`, `web/src/materials.ts` `SKIN_GENITAL_DRAWN`): the atlas's genital skin
   takes one tone of the body's photograph. Over the scrotum and penis it is now darker and redder-brown, the scrotum has
   rugae (ridges of a stretched noise running across, a few millimetres apart, as a bump), and a median raphe runs down the
   scrotum, under the penis and back over the perineum as a shallow, darker groove. The labia majora are tinted a little
-  too. All drawn, to the textbook description (Gray's; Moore).
+  too. All drawn, to the textbook description (Gray's; Moore). The tint was raised (0.60, 0.46, 0.42 of the photograph's tone, from 0.74, 0.60, 0.56, which
+  barely showed). The pale rim along the lower edge of the scrotum was the skin's thin oily coat (clearcoat) reflecting at
+  grazing angles: the genital skin, drawn matt, now has little of it (`coatCut`).
+- **Its folds** (`web/src/skinfolds.ts`): the skin's ambient occlusion is flat (its patches were baked one by one), so the
+  walls of the cleft under the scrotum and between the labia, seen from below at a grazing angle, were lit by the
+  environment as if open, and read as pale strips. At load, each point of the outer skin of the genital and anal regions
+  sends 12 rays over its hemisphere against the skin around it; the share that meets no skin within 4 cm (drawn: the
+  cleft is 1.5 to 2 cm wide) is its occlusion, fading out over 2 cm outside those regions so no edge shows on the thigh, which the shader already applies to the environment's light (diffuse and specular) and now also to the light
+  that casts no shadow (the rim light). About 2,500 points on the male and 5,000 on the female, 0.2 to 0.35 s once
+  (desktop, software rendering). Not fully cured: from below, two pale strips remain in the cleft behind the scrotum. They
+  are facets of the skin up to 3 cm across (MakeHuman's thigh and the atlas's genital patch) that run from the open groin
+  into the cleft and are seen at a grazing angle; the occlusion, held at their corners, cannot darken their middles. A finer
+  skin there would.
 
 The female perineum (`pipeline/skin/perineal_muscles.py`): BodyParts3D, whose part lists were checked, has no perineal
 muscles of either sex (only the external anal sphincter), and the atlas none for the female, so they are modelled on the
 female body's own structures: the bulbospongiosus over each bulb of the vestibule and the greater vestibular gland
 (`arc_sleeve` of the male build, open towards the vestibule), the ischiocavernosus over each crus of the clitoris, the
 superficial and deep transverse perineal muscles from the ischial tuberosity and ramus of the scanned pelvis, the
-perineal body between the vaginal opening and the anal canal (22.5 mm high and 17.4 mm front to back, the means on
-ultrasound of nulliparous women, Asfour et al. 2020, Int Urogynecol J 31:1197), and the striated urethral sphincter in
+perineal body between the vaginal opening and the anal canal, and the striated urethral sphincter in
 three parts: the sphincter urethrae round 25 to 60 % of the urethra, the compressor urethrae and the urethrovaginal
 sphincter nearer the opening (spans and thicknesses drawn). Their cards and muscle-table entries (shared with the male)
 name episiotomy, obstetric anal sphincter injury and the pudendal block; the female perineum quiz topic asks the
 perineal body, the bulbospongiosus, the greater vestibular gland and the external anal sphincter.
+- **The crura of the clitoris** (`female_parts.py`, `crus_course`) run from the root of the body of the clitoris along the
+  inferior (inferomedial) border of each scanned ischiopubic ramus towards the ischial tuberosity, 52.4 mm long and 8.7 mm
+  wide at the root, tapering to 4 mm: the pooled means of 21 studies (Longhurst et al. 2023, Clin Anat, doi
+  10.1002/ca.24113; abstract opened). The ramus's border is found in slices of the scanned hip bone; the crus's surface is
+  drawn 1 mm off it (`CRUS_GAP_DRAWN`; measured on the export: 0.2 to 2.8 mm over its back four fifths) and at least 5.7 mm
+  under the skin. Before, each crus was a straight chord 31 mm long standing 9 to 17 mm off the bone. The ischiocavernosus is
+  rebuilt over it and now lies along the ramus (1.5 to 2.3 mm from the bone at the nearest), and the dorsal nerve of the
+  clitoris runs above the crus on the medial face of the ramus. The shipped crura were replaced in `female.opt.glb` with
+  `set-positions.mjs` (same triangles), from the same function the pipeline uses.
+- **The perineal body** is a wedge, triangular in a sagittal section (blunted at the top, `PB_APEX_DRAWN`), 22.5 mm high
+  (the mean on ultrasound of nulliparous women, Asfour et al. 2020, Int Urogynecol J 31:1197). Its back face is set
+  0.5 mm into the front of the external anal sphincter (the atlas's, carried to the female body by the same warp as the
+  app's; measured: 0.4 mm of overlap at most), whose anterior fibres insert into it; the bulbospongiosus runs on into its
+  sides, and the superficial and deep transverse perinei end in it. Front to back it is 21.6 mm at its base, the room
+  this body leaves between the sphincter and the greater vestibular glands, against Asfour's 17.4 ± 2.7 mm: longer than
+  the mean by 1.6 standard deviations, because this body's fourchette lies 42 mm in front of the anus.
+- The view "Female perineum and its muscles" now shows the levator ani (the atlas's pubococcygeus, pubo-analis and
+  iliococcygeus) and the coccygeus with the perineal muscles, so the pelvic floor is seen from below with them.
 - New organ views: "Male pelvis and perineum", "Scrotum and spermatic cord", "Bile ducts and ampulla", "Caecum and
   ileocaecal valve". Quiz items for each of these structures are in the digestive and male reproductive topics.
 

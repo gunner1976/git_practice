@@ -57,7 +57,7 @@ OWN_TEXT = {
     'Female urethra': ('The tube from the bladder to the outside. In the female it is short (about 4 cm) and carries urine only, opening in front of the vagina; its shortness is why urinary infections are commoner in women.', OWN),
     'Glans of clitoris': ('The visible tip of the clitoris, under its hood where the labia minora meet in front. It is densely supplied by the dorsal nerves of the clitoris; it develops from the same tissue as the glans of the penis.', OWN),
     'Body of clitoris': ('Two fused columns of erectile tissue (corpora cavernosa), about 2 to 3 cm long, hanging from the pubic symphysis by a suspensory ligament and bent back on itself to end in the glans.', OWN),
-    'Crus of clitoris': ('The root of each corpus cavernosum, fixed along the ischiopubic ramus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans.', OWN),
+    'Crus of clitoris': ('The root of each corpus cavernosum, fixed along the inferior border of the ischiopubic ramus, under the ischiocavernosus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans. Drawn along this body\'s scanned ramus, 52 mm long and 8.7 mm wide at its root, the pooled means of 21 studies (Longhurst et al. 2023).', OWN),
     'Bulb of vestibule': ('A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum.', OWN),
     'Labium minus': ('One of the two thin, hairless folds of skin that border the vestibule, into which the urethra and vagina open. In front they split to form the hood and the frenulum of the clitoris. Their size varies widely between women (from base to free edge 7 to 50 mm; Lloyd et al. 2005); drawn here 15 mm, the free edges hanging in towards each other.', ' Modelled, not scanned: drawn in-house on the scanned pelvis.'),
     'Greater vestibular gland': ("Bartholin's gland: a pea-sized gland behind each bulb that secretes mucus into the vestibule; it corresponds to the bulbo-urethral gland of the male.", OWN),
@@ -92,6 +92,60 @@ def tube(path, radius, sides=10, up=None, flat=None):
     for k in range(sides):
         f += [[s, (k + 1) % sides, k], [e, (n - 1) * sides + k, (n - 1) * sides + (k + 1) % sides]]
     return np.array(v), np.array(f)
+
+
+# The crus of the clitoris: 52.41 mm long and 8.71 mm wide (pooled means of 21 studies; Longhurst et al. 2023, Clin Anat,
+# doi 10.1002/ca.24113, CC BY; abstract opened on Europe PMC). It follows the inferior border of the ischiopubic
+# ramus, deep to the ischiocavernosus (Longhurst 2023, full text as quoted by the specialist panel; Moore, Clinically
+# Oriented Anatomy, ch. 3). Its radius tapers from about half that width at the root to CRUS_TIP_R_DRAWN at its end.
+CRUS_LEN = 0.0524
+CRUS_ROOT_R = 0.00871 / 2
+CRUS_TIP_R_DRAWN = 0.002
+CRUS_GAP_DRAWN = 0.001            # its surface drawn this far off the bone (it is bound to the periosteum; the gap keeps the two apart on screen)
+CRUS_SLANT_DRAWN = 0.6            # which side of the ramus it lies on: below, and this much towards the midline (the inferomedial border)
+DN_ABOVE_DRAWN = 0.003            # the dorsal nerve of the clitoris drawn this far above the crus, on the medial face of the ramus
+DN_OFF_BONE_DRAWN = 0.0015
+
+
+def crus_course(hip, root, tuber, sign, sym, glans, report=print):
+    """The crus of one side along the scanned ischiopubic ramus, and the dorsal nerve of the clitoris above it.
+    hip: the hip bone's vertices; root: where the two crura meet the body of the clitoris; tuber: the ischial
+    tuberosity; sym, glans: the lower border of the symphysis and the glans (both as finally placed).
+    -> (crus control points, the crus's radius at its 33 path points, the dorsal nerve's control points)"""
+    from scipy.spatial import cKDTree
+    tb = cKDTree(hip)
+    along = tuber - root; u = along / np.linalg.norm(along)
+    d = np.array([-sign * CRUS_SLANT_DRAWN, -1.0, 0.0]); d /= np.linalg.norm(d)         # off the bone: down and towards the midline
+    radius = lambda f: CRUS_ROOT_R + (CRUS_TIP_R_DRAWN - CRUS_ROOT_R) * np.clip(f, 0, 1)
+    def border(t):                                                                         # the ramus's inferomedial border, in a slice across the chord
+        c = root + along * t; rel = hip - c; ax = rel @ u
+        sl = hip[(np.abs(ax) < 0.003) & (np.linalg.norm(rel - np.outer(ax, u), axis=1) < 0.03)]
+        return sl[np.argmax(sl @ d)] if len(sl) else None
+    ts = np.linspace(0.12, 1.0, 45); pts = [b for b in (border(t) for t in ts) if b is not None]
+    pts = np.array(pts)
+    pts = np.array([np.mean(pts[max(0, i - 2):i + 3], axis=0) for i in range(len(pts))])   # (a scanned surface is rough: smoothed over a few slices)
+    # the crus's middle line: off the border by its radius and the gap, from the root, cut where it is CRUS_LEN long
+    line = [root]; s = 0.0
+    for p in pts:
+        q = p + d * (radius(s / CRUS_LEN) + CRUS_GAP_DRAWN)
+        s += np.linalg.norm(q - line[-1]); line.append(q)
+    line = np.array(line); cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+    cut = CRUS_LEN
+    for _ in range(4):                                                                     # (the smooth curve through 5 points runs a little shorter than the polyline)
+        ctrl = np.array([[np.interp(x, cum, line[:, k]) for k in range(3)] for x in np.linspace(0, min(cut, cum[-1]), 5)])
+        path = spline(ctrl); got = np.linalg.norm(np.diff(path, axis=0), axis=1).sum()
+        cut *= CRUS_LEN / got
+    r = radius(np.linspace(0, 1, len(path)))
+    gap = tb.query(path)[0] - r
+    report('  crus %s: %.1f mm long along the ramus (published 52.4); its surface %.1f to %.1f mm off the bone over its back four fifths' % ('lr'[sign < 0], got * 1000, gap[len(gap) // 5:].min() * 1000, gap[len(gap) // 5:].max() * 1000))
+    # the dorsal nerve: from the pudendal canal above the tuberosity, forwards along the medial face of the ramus above the crus
+    def above(p, rr):
+        y = p[1] + rr + DN_ABOVE_DRAWN
+        q = hip[(np.abs(hip[:, 1] - y) < 0.002) & (np.linalg.norm((hip - p)[:, [0, 2]], axis=1) < 0.02)]
+        x = (q[np.argmin(q[:, 0] * sign), 0] if len(q) else p[0]) - sign * DN_OFF_BONE_DRAWN
+        return np.array([x, y, p[2]])
+    dn = [tuber + np.array([-sign * 0.006, 0.022, -0.012]), above(path[-4], r[-4]), above(path[len(path) // 2], r[len(path) // 2]), sym + np.array([sign * 0.003, -0.004, 0.010]), glans + np.array([sign * 0.002, 0.004, 0])]
+    return ctrl, r, np.array(dn)
 
 
 # the labia minora: from base to free edge 15 mm (drawn, inside the published range of 7 to 50 mm; Lloyd et al. 2005,
@@ -142,9 +196,6 @@ def modelled(vh, aorta, skin, report=print):
     ext.append(('glans-of-clitoris', 'Glans of clitoris', None, 'reproductive', 'organ', ['Clitoris.g'] + EXT, blob(glans, [0.0034, 0.0036, 0.0042])))
     ext.append(('body-of-clitoris', 'Body of clitoris', None, 'reproductive', 'organ', ['Clitoris.g'] + EXT, tube(spline([root, sym + np.array([0, -0.006, 0.008]), sym + np.array([0, -0.012, 0.013]), glans + np.array([0, 0.003, -0.001])]), [0.0042] * 17 + [0.0036] * 8)))
     for s, sign in (('l', 1), ('r', -1)):
-        along = tuber[s] - root; reach = 0.5
-        crus = [root + along * t + np.array([-sign * 0.003, -0.002, 0]) for t in (0, 0.12, 0.25, 0.38, reach)]
-        ext.append((f'crus-of-clitoris-{s}', 'Crus of clitoris', s, 'reproductive', 'organ', ['Clitoris.g'] + EXT, tube(spline(crus), np.linspace(0.0042, 0.0018, 33))))
         side = np.array([sign, 0.0, 0.0])
         bulb = [glans - fwd * 0.008 + side * 0.004 - down * 0.004, ure + side * 0.010 - down * 0.006, v0 + side * 0.014 - down * 0.006, v0 - fwd * 0.006 + side * 0.013 - down * 0.004]
         ext.append((f'bulb-of-vestibule-{s}', 'Bulb of vestibule', s, 'reproductive', 'organ', EXT, tube(spline(bulb), np.concatenate([np.linspace(0.002, 0.0055, 12), np.linspace(0.0055, 0.0062, 8), np.linspace(0.006, 0.003, 5)]), 12, up=down, flat=np.concatenate([np.linspace(0.0015, 0.0038, 12), np.linspace(0.0038, 0.0042, 8), np.linspace(0.004, 0.002, 5)]))))
@@ -155,16 +206,22 @@ def modelled(vh, aorta, skin, report=print):
         hang = down * np.cos(LABIUM_MINUS_DRAWN[1]) - side * np.sin(LABIUM_MINUS_DRAWN[1])
         r_ = np.concatenate([np.linspace(0.25, 1, 10), np.ones(9), np.linspace(1, 0.25, 6)]) * LABIUM_MINUS_DRAWN[0] / 2
         ext.append((f'labium-minus-{s}', 'Labium minus', s, 'reproductive', 'mucosa', EXT, tube(base + hang * (r_ - 0.001)[:, None], r_, 14, up=hang, flat=LABIUM_MINUS_DRAWN[2])))
-        # the dorsal nerve of the clitoris: along the ramus, above the crus, to the back of the body of the clitoris
-        dn = [tuber[s] + np.array([-sign * 0.006, 0.022, -0.012]), root + along * 0.55 + np.array([-sign * 0.002, 0.006, 0]), root + along * 0.25 + np.array([-sign * 0.002, 0.006, 0.001]), sym + np.array([sign * 0.003, -0.004, 0.010]), glans + np.array([sign * 0.002, 0.004, 0])]
-        ext.append((f'dorsal-nerve-of-clitoris-{s}', 'Dorsal nerve of clitoris', s, 'nervous', 'nerve', ['Pudendal nerve', 'Sacral plexus.g', 'Peripheral nervous system.g'], tube(spline(dn), 0.0009, 6)))
     # what shows at the surface must not stand outside the skin we have: the whole group is seated as one
     allv = np.concatenate([e[6][0] for e in ext if e[3] == 'reproductive' and not e[0].startswith('labium-minus')])   # (the labia minora hang out of the cleft)
     _, dist, _ = trimesh.proximity.closest_point(skin, allv)
     outside = ~skin.contains(allv)
     lift = float(np.clip((dist * outside).max() + 0.0015, 0, 0.02)) if outside.any() else 0.0
     report('  external genitalia: %.0f%% of the modelled surface stood outside the skin by up to %.1f mm; the group is set %.1f mm deeper' % (outside.mean() * 100, (dist * outside).max() * 1000, lift * 1000))
-    for e in ext: out.append(e[:6] + ((e[6][0] - down * lift if e[3] == 'reproductive' or e[0].startswith('dorsal') else e[6][0], e[6][1]),))
+    for e in ext: out.append(e[:6] + ((e[6][0] - down * lift if e[3] == 'reproductive' else e[6][0], e[6][1]),))
+    # the crura (and the dorsal nerves above them) run from the root, as set, along the scanned ischiopubic rami: they are
+    # deep, on the bone, so they are not part of the group seated under the skin
+    for s, sign in (('l', 1), ('r', -1)):
+        ctrl, r, dn = crus_course(hip[s], root - down * lift, tuber[s], sign, sym - down * lift, glans - down * lift, report)
+        crus = tube(spline(ctrl), r)
+        inside = skin.contains(crus[0])
+        report('  crus %s: %d of %d points outside the skin' % (s, (~inside).sum(), len(inside)))
+        out.append((f'crus-of-clitoris-{s}', 'Crus of clitoris', s, 'reproductive', 'organ', ['Clitoris.g'] + EXT, crus))
+        out.append((f'dorsal-nerve-of-clitoris-{s}', 'Dorsal nerve of clitoris', s, 'nervous', 'nerve', ['Pudendal nerve', 'Sacral plexus.g', 'Peripheral nervous system.g'], tube(spline(dn), 0.0009, 6)))
     LM.update(sym=sym, v0=v0 - down * lift, glans=glans - down * lift, ure=ure, fwd=fwd, down=down, lab_back=v0 - fwd * 0.010 - down * lift)
     # ---- the ovarian vessels, down the suspensory ligament the scan has
     origin, cava, renal = aorta

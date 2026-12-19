@@ -71,10 +71,13 @@ LAYERS_TESTIS_DRAWN = TUNICA_GAP_DRAWN + LAYERS_FASCIAE_DRAWN + DARTOS_IN_DRAWN
 LAYERS_EPI_DRAWN = LAYERS_FASCIAE_DRAWN + DARTOS_IN_DRAWN
 PUSH_MAX_DRAWN = 0.015           # no point of the skin pushed farther than this
 MIDLINE_DRAWN, SEAM_SNAP_DRAWN = 0.003, 0.005   # the patches' edge points this near the midline are joined to the other side's edge, if within the second
+MIDLINE_WALL_DRAWN = 0.0015      # a triangle of the inner primitives with all its points this near the median plane, facing across it, is the midline wall
 BARY_GRID = 6                    # each face of the skin checked at a grid of points this many to a side
 # the surface of the testis is the tunica albuginea, a dense, bluish-white fibrous capsule (Gray's; Moore): drawn in the
 # fascia class, a little bluer than it (colour drawn)
 TUNICA_ALBUGINEA = ('fascia', [0.80, 0.82, 0.86])
+# ... and so is the surface of the corpora cavernosa and the corpus spongiosum (Gray's): drawn the same; the glans stays mucosa
+CORPORA = ('corpus-cavernosum-of-penis', 'corpus-spongiosum-of-penis')
 SKIN_THICK = 0.0028              # the skin's inner wall lies this far under its outer face (pipeline/skin/build.py THICK)
 PENILE_BLEND_DRAWN = 0.008       # the penile skin: where it is this much nearer the penis than the testes, smoothed in full
 PENILE_SPREAD_DRAWN = 0.006     # ... its distance from the corpora averaged over about this radius (Gaussian)
@@ -278,6 +281,22 @@ def shape_skin(skin_out, A, moved, penis, report=print):
         if len(mr):                                                       # (and every point of a wall triangle that touches them)
             Fr = np.vstack(F_rim); touch = np.isin(Fr, mr).any(1); mr = np.union1d(mr, np.unique(Fr[touch]))
         if len(mr) and len(mo): V[mr] = V[mo[cKDTree(V_start[mo]).query(V_start[mr])[1]]]
+    # The wall that actually runs down the midline is not in the rim primitive (that one is the short wall where the patch
+    # meets its other neighbours, off the midline): it is filed with the inner face. Each side's midline wall is a
+    # sheet 2.8 mm deep in the median plane, facing the other side. Where one side's outer edge stands a fraction of a
+    # millimetre proud of the other's outer face, the top of the other side's wall showed through: an inner surface,
+    # drawn in the pale class of the skin's inner wall (the white sliver at the tip and the pale specks down the shaft;
+    # found by an id render of the white pixels). Along the penis it is folded flat onto its own lower edge, where it
+    # meets the inner face: each of its points that the inner face does not use goes onto the nearest that it does, so
+    # its triangles have no area.
+    for k in (0, 1):
+        Fk = [F[(F >= at[k]).all(1) & (F < at[k + 1]).all(1)] for F in (F_in,)][0]
+        T = V[Fk]; fn = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
+        wall = (np.abs(T[:, :, 0]).max(1) < MIDLINE_WALL_DRAWN) & (np.abs(fn[:, 0]) > 0.8) & (pw[Fk] > 0.5).all(1)   # (on the penis only: over the scrotum it showed nothing, and folding it there opened a line to the inner face)
+        if not wall.any(): continue
+        wv = np.unique(Fk[wall]); keep = np.isin(wv, Fk[~wall]); top, bottom = wv[~keep], wv[keep]
+        if len(top) and len(bottom): V[top] = V[bottom[cKDTree(V[bottom]).query(V[top])[1]]]
+        report(f'midline wall {"lr"[k]}: {int(wall.sum())} triangles folded onto the inner face ({len(top)} points moved)')
     for k, z in enumerate(zs): skin_out[z]['v'] = V[at[k]:at[k + 1]]
     return need.max()
 
@@ -323,6 +342,8 @@ def main(work, report=print):
         ref = np.vstack([A[f'testis-{s}'][0], A[f'epididymis-{s}'][0]])
         for z, sysm in ((dd, 'reproductive'), (art, 'cardiovascular'), (vein, 'cardiovascular')):
             v, f, _ = A[z]; moved[z] = (carry(v, s, ref), f, sysm, None)
+    # the corpora: unchanged in shape, but their surface is the tunica albuginea, so they are drawn as the testis's is
+    for z in CORPORA: v, f, _ = A[z]; moved[z] = (v, f, 'reproductive', None)
 
     # ---------------- the scrotal skin (the atlas's, in the skin's file): carried with the testes, fading out
     pen = cKDTree(np.vstack(list(others.values())))
@@ -531,10 +552,11 @@ def main(work, report=print):
         organs[zid] = {'id': zid, 'name': name, 'source_name': name, 'side': extra.pop('side', None), 'role': 'organ', 'system': system, 'parents': parents, 'tissue': tissue, 'tissues': [tissue],
                        'source_material': 'male', 'optional': False, 'tris_source': int(len(f)), 'tris': int(len(f)), 'description': desc, 'file': 'male.glb', 'sex': 'm', **extra, 'bbox': bbox(v)}
     for zid, (v, f, sysm, _) in moved.items():
-        tissue = TUNICA_ALBUGINEA[0] if zid.startswith('testis-') else old[zid]['tissue']
+        albuginea = zid.startswith('testis-') or zid in CORPORA
+        tissue = TUNICA_ALBUGINEA[0] if albuginea else old[zid]['tissue']
         w.node(zid, [(w.material('tissue_' + tissue), v, vertex_normals(v, f), None, f)])
         changed[zid] = {'file': 'male.glb', 'tris': int(len(f)), 'bbox': bbox(v)}
-        if zid.startswith('testis-'): changed[zid].update({'tissue': tissue, 'tissues': [tissue], 'color': TUNICA_ALBUGINEA[1]})
+        if albuginea: changed[zid].update({'tissue': tissue, 'tissues': [tissue], 'color': TUNICA_ALBUGINEA[1]})
     for s in 'lr':
         changed[f'testis-{s}']['description'] = ('The male gonad, in the scrotum: its seminiferous tubules make sperm (about 64 days from spermatogonium to sperm), and the Leydig cells between them make testosterone under LH; Sertoli cells, under FSH, nurse the germ cells and make inhibin. An adult testis is about 4 to 5 cm long and holds 15 to 25 mL. It lies outside the body because sperm form best 2 to 3 °C below core temperature; the left usually hangs lower than the right.'
                                                  + ATLAS + f' The atlas\'s testis holds about 7 mL; it is enlarged here about its upper pole to the mean adult volume ({TESTIS_ML} mL, Condorelli et al. 2013, the figure the microscope scene of the tubules uses) and {TESTIS_LENGTH * 1000:.0f} mm long' + (f', and hung {LEFT_LOWER_DRAWN * 1000:.0f} mm lower than the right.' if s == 'l' else '.'))

@@ -6,7 +6,10 @@ the Visible Human Female and the in-house clitoris, bulbs, glands and urethra of
         crus-of-clitoris-l crus-of-clitoris-r body-of-clitoris glans-of-clitoris greater-vestibular-gland-l greater-vestibular-gland-r \
         female-urethra vagina-f anal-canal-f rectum-f coccyx-f labium-minus-l labium-minus-r
     node scripts/export-meshes.mjs integumentary.f <work>/f_skin.json vaginal-orifice anus vestibule-of-vagina external-urethral-orifice \
-        labium-majus-l labium-majus-r urogenital-region-l urogenital-region-r anal-region-l anal-region-r mons-pubis
+        labium-majus-l labium-majus-r urogenital-region-l urogenital-region-r anal-region-l anal-region-r mons-pubis \
+        prepuce-of-clitoris anterior-region-of-thigh-l anterior-region-of-thigh-r posterior-region-of-thigh-l \
+        posterior-region-of-thigh-r gluteal-region-l gluteal-region-r
+    node scripts/export-meshes.mjs muscular <work>/f_eas.json external-anal-sphincter-l external-anal-sphincter-r
     python3 perineal_muscles.py <work>          writes <work>/perineal_f.glb, perineal_f_organs.json and pictures
     python3 perineal_muscles.py <work> --install  ... and puts them in the app's assets and manifest; then
         node scripts/optimize.mjs perineal_f
@@ -42,6 +45,9 @@ MODELLED = ' Modelled in-house on this body\'s structures to published sizes; no
 PB_HEIGHT, PB_LENGTH = 0.0225, 0.0174
 PB_WIDTH_DRAWN = 0.016            # side to side: not measured there; drawn a little less than its height
 PB_BELOW_SKIN_DRAWN = 0.004       # its lower end this far above the skin between the vagina and the anus (the subcutaneous fat)
+PB_INTO_EAS_DRAWN = 0.0005        # its back face set this far into the front of the external anal sphincter (they are continuous)
+PB_INTO_BS_DRAWN = 0.001          # its lower front edge this far in front of where the bulbospongiosus leaves the gland
+PB_APEX_DRAWN, PB_APEX_W_DRAWN = 0.3, 0.55   # front-to-back length and width at its top, as shares of those at its base (a wedge, blunted)
 CLEAR_DRAWN = 0.0008              # each muscle drawn this far off the organ it covers
 BS_SPAN_DRAWN = 250             # degrees of the bulb's circumference the bulbospongiosus covers
 BS_THICK_DRAWN = 0.0025           # bulbospongiosus; no published thickness found (an MRI study of its volume, Int Urogynecol J 2026, gives no thickness in its abstract)
@@ -51,6 +57,7 @@ DTP_WIDTH_DRAWN, DTP_THICK_DRAWN = 0.008, 0.0015   # deep transverse perineal: t
 DTP_ABOVE_DRAWN = 0.008           # the deep transverse perineal drawn this far above the superficial one (the perineal membrane between them)
 SKIN_CLEAR_DRAWN = 0.0006        # every muscle kept at least this far under the skin and the mucosa of the vulva (where the sleeve round a bulb would reach through it)
 GLAND_REACH_DRAWN = 0.004         # the bulbospongiosus drawn this far past the back of the bulb, over the greater vestibular gland
+BS_INTO_PB_DRAWN, BS_END_SHARE_DRAWN = 0.002, 0.6   # ... then on into the perineal body, this far past its front face, narrowing to this share of its width
 # The striated urogenital sphincter of the female: the sphincter urethrae round the middle of the urethra, then, nearer the
 # orifice, the compressor urethrae (an arch over the front of the urethra from each ischiopubic ramus) and the
 # urethrovaginal sphincter (round the urethra and the front and sides of the vagina). The female urethra is about 4 cm
@@ -79,6 +86,48 @@ def surface(path):
     return np.vstack(P), np.vstack(N)
 
 
+def wedge(ys, back, front, width, m=20, power=3.0):
+    """a closed body from rings at heights ys: each ring a rounded rectangle (superellipse) in the horizontal plane, from
+    z = back to z = front and `width` across; the top and bottom are closed by a slightly inset ring and a centre point"""
+    ang = np.linspace(0, 2 * np.pi, m, endpoint=False)
+    cx, sz = np.cos(ang), np.sin(ang)
+    sx = np.sign(cx) * np.abs(cx) ** (2 / power); sy = np.sign(sz) * np.abs(sz) ** (2 / power)
+    rings = []
+    for y, b, f, w in zip(ys, back, front, width):
+        rings.append(np.c_[sx * w / 2, np.full(m, y), (b + f) / 2 + sy * (f - b) / 2])
+    # rounded ends: an inset ring a millimetre beyond each end
+    def inset(r, dy, k=0.6):
+        c = r.mean(0); return c + (r - c) * k + np.array([0, dy, 0])
+    rings = [inset(rings[0], -0.001)] + rings + [inset(rings[-1], 0.001)]
+    v = np.vstack(rings); n = len(rings); f = []
+    for i in range(n - 1):
+        for k in range(m):
+            p, q = i * m + k, i * m + (k + 1) % m
+            f += [[p, q, q + m], [p, q + m, p + m]]
+    s_, e_ = len(v), len(v) + 1
+    v = np.vstack([v, rings[0].mean(0), rings[-1].mean(0)])
+    for k in range(m):
+        f += [[s_, (k + 1) % m, k], [e_, (n - 1) * m + k, (n - 1) * m + (k + 1) % m]]
+    return v, np.array(f)
+
+
+def female_eas(work):
+    """the atlas's external anal sphincter (exported from muscular.opt.glb to <work>/f_eas.json), carried to the female
+    body by the same map of space the app applies (web/src/sex.ts, Warp.move)"""
+    assets = os.path.join(HERE, '..', '..', 'web', 'public', 'assets')
+    meta = json.load(open(os.path.join(assets, 'manifest.json')))['female']
+    nx, ny, nz = meta['dims']
+    grid = np.fromfile(os.path.join(assets, meta['warp']), dtype=np.int16).reshape(nz, ny, nx, 3)
+    p = np.vstack([o[0] for o in load(os.path.join(work, 'f_eas.json')).values()])
+    g = np.clip((p - np.array(meta['origin'])) / meta['step'], 0, np.array([nx, ny, nz]) - 1.001); i = np.floor(g).astype(int); fr = g - i
+    out = np.zeros_like(p)
+    for c in range(8):
+        ax, ay, az = c & 1, (c >> 1) & 1, c >> 2
+        w = (fr[:, 0] if ax else 1 - fr[:, 0]) * (fr[:, 1] if ay else 1 - fr[:, 1]) * (fr[:, 2] if az else 1 - fr[:, 2])
+        out += w[:, None] * grid[i[:, 2] + az, i[:, 1] + ay, i[:, 0] + ax]
+    return p + out * meta['unit']
+
+
 def long_path(v, n=8, ends=0.04):
     """a line down the middle of an elongated mesh: the centroids of slices along its main axis"""
     c = v.mean(0); _, _, vt = np.linalg.svd(v - c); ax = vt[0]
@@ -103,34 +152,39 @@ def main(work, install=False, report=print):
     ts = cKDTree(sp)
     t_vag, t_anal = cKDTree(vag), cKDTree(anal)
 
-    # ---------------- the perineal body: between the back of the vaginal opening and the front of the anal canal
+    # ---------------- the perineal body: a fibromuscular wedge between the vestibule and the anal canal. Its back face is
+    # set on the front of the external anal sphincter (the atlas's, carried to the female body), whose anterior fibres
+    # insert into it; its lower front edge reaches just behind the greater vestibular glands, and the bulbospongiosus
+    # (built below over the bulb and the gland) runs on into its sides, as the transverse perinei do. In a sagittal section it is a triangle: long at its base, above the skin between
+    # the vagina and the anus, and narrowing upwards into the rectovaginal septum.
     orif, anus = P['vaginal-orifice'][0], P['anus'][0]
     fourchette = orif[orif[:, 2].argmin()]                                   # the back of the vaginal opening
     anus_front = anus[anus[:, 2].argmax()]
     skin_y = max(fourchette[1], anus_front[1])
-    zc = (fourchette[2] + anus_front[2]) / 2
     bottom = skin_y + PB_BELOW_SKIN_DRAWN
-    # how much room there is front to back between the vagina and the anal canal at each height: the body is fitted in
-    room = []
-    for y in np.linspace(bottom, bottom + PB_HEIGHT, 6):
-        vz = vag[np.abs(vag[:, 1] - y) < 0.003]; az = anal[np.abs(anal[:, 1] - y) < 0.003]
-        front = vz[:, 2].min() if len(vz) else fourchette[2]; back = az[:, 2].max() if len(az) else anus_front[2]
-        room.append(front - back)
-    length = min(PB_LENGTH, max(0.006, min(room) - 2 * CLEAR_DRAWN))
-    pb_c = np.array([0.0, bottom + PB_HEIGHT / 2, zc])
-    # a rounded wedge, wider below (where the superficial muscles meet it) than above: a sphere scaled and tapered upwards
-    bv, bf = blob(np.zeros(3), [1, 1, 1], 14)
-    taper = 1 - 0.35 * (bv[:, 1] + 1) / 2
-    bv = np.c_[bv[:, 0] * PB_WIDTH_DRAWN / 2 * taper, bv[:, 1] * PB_HEIGHT / 2, bv[:, 2] * length / 2 * taper] + pb_c
-    # kept off the vagina and the anal canal
-    for _ in range(3):
-        for t in (t_vag, t_anal):
-            d, i = t.query(bv); src = (vag if t is t_vag else anal)[i]
-            bv = bv + (d < CLEAR_DRAWN)[:, None] * (bv - src) / np.maximum(d, 1e-9)[:, None] * (CLEAR_DRAWN - d)[:, None]
+    eas = female_eas(work)
+    ys = np.linspace(bottom, bottom + PB_HEIGHT, 9)
+    def eas_front(y):                                                        # the front of the sphincter near the midline at a height (below its lower edge: its lowest front)
+        e = eas[np.abs(eas[:, 0]) < 0.006]
+        lo = e[:, 1].min()
+        band = e[np.abs(e[:, 1] - max(y, lo + 0.0015)) < 0.0015]
+        return band[:, 2].max()
+    back = np.array([eas_front(y) for y in ys]) - PB_INTO_EAS_DRAWN
+    gland_back = min(P[f'greater-vestibular-gland-{s}'][0][:, 2].min() for s in 'lr') - GLAND_REACH_DRAWN   # where the bulbospongiosus leaves the gland behind
+    base_len = gland_back + PB_INTO_BS_DRAWN - back[0]
+    h = (ys - bottom) / PB_HEIGHT
+    front = back + base_len * (1 - (1 - PB_APEX_DRAWN) * h)                  # a triangle in the sagittal plane (blunted at the apex)
+    width = PB_WIDTH_DRAWN * (1 - (1 - PB_APEX_W_DRAWN) * h)
+    bv, bf = wedge(ys, back, front, width)
+    pb_c = np.array([0.0, bottom + PB_HEIGHT / 2, (back[4] + front[4]) / 2])
+    pb_front_low = front[1]                                                  # (the bulbospongiosus runs into it here, below)
+    length = base_len
+    pb_eas = cKDTree(eas).query(bv)[0].min()
     new['perineal-body-f'] = ('Perineal body', 'tendon', (bv, bf),
-        'The central tendon of the perineum: a knot of fibrous tissue and muscle between the vaginal opening and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet. It supports the back wall of the vagina and the pelvic floor. It is stretched and often torn in childbirth: a tear into it is second degree, one into the external anal sphincter third degree (obstetric anal sphincter injury, OASI), and an episiotomy is a cut made to widen the outlet, in the UK and Europe usually mediolateral (cut at 60 degrees from the midline at crowning) so that it runs away from the sphincter, while in the United States the midline cut has been the more common. A short or torn perineal body goes with prolapse of the back wall of the vagina.'
-        + MODELLED + f' Its height and front-to-back length are the means measured by ultrasound in nulliparous women ({PB_HEIGHT * 1000:.1f} and {PB_LENGTH * 1000:.1f} mm, Asfour et al. 2020){"" if length >= PB_LENGTH - 1e-6 else f"; front to back it is drawn {length * 1000:.0f} mm, the room this body leaves between the vagina and the anal canal"}; its width is drawn.', {})
-    report(f'perineal body: centre {np.round(pb_c, 4)}, {PB_HEIGHT * 1000:.1f} mm high, {length * 1000:.1f} mm front to back (room between vagina and anal canal {min(room) * 1000:.1f} mm), from {PB_BELOW_SKIN_DRAWN * 1000:.0f} mm above the skin')
+        'The central tendon of the perineum: a wedge of fibrous tissue and muscle between the vaginal opening and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet. It supports the back wall of the vagina and the pelvic floor. It is stretched and often torn in childbirth: a tear into it is second degree, one into the external anal sphincter third degree (obstetric anal sphincter injury, OASI), and an episiotomy is a cut made to widen the outlet, in the UK and Europe usually mediolateral (cut at 60 degrees from the midline at crowning) so that it runs away from the sphincter, while in the United States the midline cut has been the more common. A short or torn perineal body goes with prolapse of the back wall of the vagina.'
+        + MODELLED + f' Its height is the mean measured by ultrasound in nulliparous women ({PB_HEIGHT * 1000:.1f} mm, Asfour et al. 2020). Front to back it is drawn {length * 1000:.0f} mm at its base, from the front of the external anal sphincter to just behind the greater vestibular glands on this body (Asfour: {PB_LENGTH * 1000:.1f} mm), narrowing upwards; its width is drawn.', {})
+    report(f'perineal body: a wedge {PB_HEIGHT * 1000:.1f} mm high, {length * 1000:.1f} mm front to back at its base (Asfour 2020: {PB_LENGTH * 1000:.1f} +/- 2.7), '
+           f'{(front[-1] - back[-1]) * 1000:.1f} mm at its top; back face {PB_INTO_EAS_DRAWN * 1000:.1f} mm into the external anal sphincter (nearest surface gap {pb_eas * 1000:.1f} mm); from {PB_BELOW_SKIN_DRAWN * 1000:.0f} mm above the skin')
     pb_side = lambda s: pb_c + np.array([s * PB_WIDTH_DRAWN * 0.35, -PB_HEIGHT * 0.25, 0.0])
 
     hip = {s: P[f'hip-bone-{s}-f'][0] for s in 'lr'}
@@ -144,6 +198,12 @@ def main(work, install=False, report=print):
         path = spline(path, per=3)
         both = np.vstack([bulb, gland])
         r = local_radius(both, path, pct=85, reach=0.008); r = np.convolve(np.pad(r, 2, mode='edge'), np.ones(5) / 5, mode='valid')
+        # ... and on, narrowing, into the side of the perineal body, from which its fibres arise
+        into = np.array([sign * PB_WIDTH_DRAWN * 0.25, path[-1][1], pb_front_low - BS_INTO_PB_DRAWN])
+        if into[2] < path[-1][2] - 0.001:
+            k = max(2, int(np.ceil(np.linalg.norm(into - path[-1]) / 0.002)))
+            ext = path[-1] + np.outer(np.linspace(0, 1, k + 1)[1:], into - path[-1])
+            path = np.vstack([path, ext]); r = np.concatenate([r, r[-1] * np.linspace(1, BS_END_SHARE_DRAWN, k)])
         open_dir = unit(np.array([-sign, 0.6, 0.0]))                     # the deep (medial, upper) side faces the vagina and the vestibule
         new[f'bulbospongiosus-muscle-{s}-f'] = ('Bulbospongiosus muscle', 'muscle', arc_sleeve(path, r + CLEAR_DRAWN, r + CLEAR_DRAWN + BS_THICK_DRAWN, open_dir, BS_SPAN_DRAWN),
             'In the female the bulbospongiosus is in two halves, one each side of the vaginal opening (the halves meet in the male under the bulb of the penis). Each runs from the perineal body forwards over the bulb of the vestibule and the greater vestibular (Bartholin\'s) gland to the body of the clitoris. It narrows the vaginal opening (a weak sphincter of the vagina), presses blood from the bulb into the clitoris in arousal, and contracts rhythmically in orgasm. Pudendal nerve (perineal branch), S2 to S4. It is cut by a mediolateral episiotomy and torn in second-degree tears.'

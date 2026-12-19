@@ -81,8 +81,9 @@ const GIRTH_MIN = 0.88, GIRTH_MAX = 1.3;
 const THICK_SHARE_DRAWN = 0.75;
 /** the lattice of the thickening field: about this spacing, metres, and at most this many points a side. Drawn */
 const FIELD_STEP_DRAWN = 0.012, FIELD_MAX_DIM = 36;
-/** at most this many muscles coloured besides the one chosen, of each kind (shader slots: 16 in all, two for the fields) */
-const MAX_SYN = 5, MAX_ANT = 5;
+/** at most this many helpers (besides the other prime movers) and antagonists named and coloured (shader slots: 16 in all,
+ *  two for the fields; the helpers are lit last, as the slots allow). Six: the heel raise has six helpers */
+const MAX_SYN = 6, MAX_ANT = 5;
 
 // ---------------------------------------------------------------- what is shown
 export interface ActionTarget { muscle?: string; move?: string; joint?: JointKey; side: 'l' | 'r' }
@@ -543,7 +544,10 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
   const opp = opposite(mv, sd), ant = movers(opp.mv, opp.sd, true);
   const antagonists = (ant.length ? ant : movers(opp.mv, opp.sd, false)).filter((w) => w.m !== entry || w.sd !== sd);
   const rotators = raise ? BLADE_ROTATORS.map((k) => MUSCLES.find((m) => m.key === k)!).filter((m) => m && m !== entry).map((m) => ({ m, sd })) : [];
-  const syn = dedupe(same).filter((w) => !rotators.some((r) => r.m === w.m)).slice(0, MAX_SYN), antL = dedupe(antagonists).slice(0, MAX_ANT);
+  // the other prime movers first (lit, not listed as helpers), then up to MAX_SYN helpers: the prime movers are taken out
+  // before the helpers are cut short, so that a helper is not lost to a prime mover's place (the heel raise's six)
+  const pool = dedupe(same).filter((w) => !rotators.some((r) => r.m === w.m)), primeOf = (w: Who) => w.m.prime.includes(mv.key);
+  const syn = [...pool.filter(primeOf), ...pool.filter((w) => !primeOf(w)).slice(0, MAX_SYN)], antL = dedupe(antagonists).slice(0, MAX_ANT);
   const lvl = ts.map(progress);
   // the muscle chosen: concentric while it lifts, held, then (against gravity) still working as it lengthens to lower the limb
   const ecc = mv.gravity === 'against', [, , kc, kd] = KEYS_DRAWN;

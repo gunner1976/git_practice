@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast, MeshBVH } from 'three-mesh-bvh';
 import type { Manifest, OrganEntry, TissueParams } from './types';
+import { skinFolds } from './skinfolds';
 import { tissueMaterial, classId, organHash, initClassTables, FIBROUS, CENTRE_LO, CENTRE_SPAN, EXTENT_SPAN, sectionDepthMaterial, type TissueMaterial } from './materials';
 
 // three-mesh-bvh: fast raycasts over thousands of organ meshes
@@ -635,5 +636,6 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
   classifySkinWalls(meshes);
   skinTraits(meshes);
   skinPigment(meshes, manifest);
+  skinFolds(meshes);
   return { name, group, meshes, tris: Math.round(tris) };
 }
