@@ -82,14 +82,19 @@ function islet() {
 }
 
 /**
- * Glucose-stimulated insulin release, as motion: a diagram of the order of events in the beta cells of the islet. One
- * time is from a source (the peak of the first burst of insulin, in the mouse); the rest is a drawing choice.
+ * The islet answering a meal, as motion: a diagram of the order of events in the beta cells when glucose rises, then, when it
+ * has fallen again, in the alpha cells. Two times are from sources (the first burst of insulin in man; glucose back down
+ * after a meal); the rest is a drawing choice.
  */
 const RELEASE = {
-  /** how long after glucose is raised the first burst of insulin peaks, minutes. measured: "A first-phase insulin response consistently peaked at 1 min, and a slowly ascending second phase occurred" at the higher glucose levels; mice: the 1-minute peak is from hyperglycaemic clamps in the living animal (perifused islets gave a similar biphasic pattern) (Henquin, Nenquin, Stiernet and Ahren 2006, Diabetes 55:441; abstract read at Europe PMC; https://europepmc.org/article/MED/16443779). Animal: mouse; no human figure was opened */
-  FIRST_PEAK_MIN: 1,
+  /** when the first spike of insulin release comes after glucose is raised, minutes, in man. measured: "A first spike of insulin release (107 +/- 12 mU/min) occurred in all the subjects at 2.2 +/- 0.2 min", followed in 16 of 17 by a second spike at 11.3 +/- 0.9 min, "the initial, oscillatory phase" lasting "from 0 to 25 min, on average" (17 healthy volunteers, an intravenous glucose bolus, insulin delivery reconstructed from plasma insulin; Ferrannini and Pilo 1979, J Clin Invest 64:243, abstract; https://www.jci.org/articles/view/109445). (In mice the first burst peaks at about 1 min: Henquin et al. 2006, Diabetes 55:441) */
+  FIRST_PEAK_MIN: 2.2,
+  /** how long the first phase lasts, minutes. reference: "Within 10 min of a rapid elevation in plasma glucose levels, beta cells start first-phase insulin secretion followed by a sustained second phase"; the first phase is "a switch from a rapid increase to a rapid decrease in the insulin secretion rate during the first 10-20 min following a hyperglycemic stimulus"; a clear first phase is seen only with a rapid intravenous rise, not after a meal; "In most individuals with impaired glucose tolerance (IGT) or overt diabetes we observe a reduction in the early insulin" response (Di Giuseppe et al. 2023, Trends Endocrinol Metab 34(4), review; https://doi.org/10.1016/j.tem.2023.02.001) */
+  FIRST_PHASE_MIN: 10,
+  /** when glucose is back down after a meal, minutes. measured: after the fast-absorbed meals "a rapid decline after 2 hours", fasting glucose about 80 mg/dL (healthy people on continuous monitors; Freckmann et al. 2007, as cited in bodymotion/endocrine.ts) */
+  FALL_MIN: 120,
   /** how long the sequence plays for, seconds. A drawing choice */
-  SHOWN_DRAWN: 20,
+  SHOWN_DRAWN: 30,
 };
 /** the centre lines of tubes that were made ring by ring and merged into one part (each ring has `ring` vertices): one path for each tube, in metres as built */
 function tubeLines(g: THREE.BufferGeometry | undefined, ring: number): Vec3[][] {
@@ -103,35 +108,45 @@ function tubeLines(g: THREE.BufferGeometry | undefined, ring: number): Vec3[][] 
 }
 function insulinRelease(): Motion {
   const U = P.U, lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.7, glow = 0.5): Track => ({ kind: 'keys', part, glow, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
+  /** where each part of the story begins: the insulin branch takes the first 0.6 of the playing time, the glucagon branch the rest */
+  const G = 0.62;
   return {
-    kind: 'schematic', seconds: RELEASE.FIRST_PEAK_MIN * 60, shown: RELEASE.SHOWN_DRAWN, loop: false, span: 'From the rise in glucose to the peak of the first burst of insulin', uneven: true,
-    note: 'A diagram of the order of events when glucose makes the beta cells release insulin, drawn on this scene\'s parts. The dots are glucose and insulin in the islet\'s own capillaries, drawn thousands of times too large (wider than the capillary itself, so that they show through its wall) and not tracked; the changes inside a beta cell (ATP, channels, calcium) cannot be drawn at this size and are shown as colour over all the beta cells. The time is that of the first burst of insulin in mice (Henquin and others 2006).',
-    scale: `In mice the first burst of insulin peaks about ${RELEASE.FIRST_PEAK_MIN} minute after glucose is raised; a second, slower phase then lasts for as long as glucose stays high. The steps before the burst are shown at equal length, which they are not.`,
+    kind: 'schematic', seconds: (RELEASE.FALL_MIN + 30) * 60, shown: RELEASE.SHOWN_DRAWN, loop: false, uneven: true, span: 'A meal: glucose rises and insulin is released; two hours later glucose has fallen and glucagon takes over',
+    note: `A diagram of the order of events when glucose makes the beta cells release insulin, and when falling glucose makes the alpha cells release glucagon, drawn on this scene's parts. The dots are glucose, insulin and glucagon in the islet's own capillaries, drawn thousands of times too large (wider than the capillary itself, so that they show through its wall) and not tracked; the changes inside a cell (ATP, channels, calcium) cannot be drawn at this size and are shown as colour over all the cells of a kind (the beta cells darkened while the alpha cells, lit red-orange, are at work). Times from sources: the first spike of insulin in man (${RELEASE.FIRST_PEAK_MIN} min after an intravenous glucose bolus, Ferrannini and Pilo 1979) and glucose falling about ${RELEASE.FALL_MIN / 60} h after a meal (Freckmann et al. 2007).`,
+    scale: `Not one time scale. The insulin branch covers minutes: in man the first spike of insulin release comes about ${RELEASE.FIRST_PEAK_MIN} min after glucose is raised quickly (into a vein), and the first phase is over within about ${RELEASE.FIRST_PHASE_MIN} min; a slower second phase then lasts as long as glucose stays high. After a meal glucose rises more slowly and the two phases blur. The glucagon branch begins about ${RELEASE.FALL_MIN / 60} h later, when glucose has come back down; the steps within each branch are shown at equal length, which they are not.`,
     phases: [
       { at: 0, name: 'Blood glucose rises', look: ['Capillaries', 'Beta cells'],
         text: 'After a meal glucose from the gut arrives in the blood. An islet has a rich supply of leaky capillaries, so its cells sample the blood directly: the beta cell is its own glucose sensor.' },
-      { at: 0.16, name: 'Glucose enters the beta cell', look: ['Beta cells', 'Capillaries'],
-        text: 'Glucose enters through a GLUT transporter by facilitated diffusion, which needs no insulin, and is phosphorylated by glucokinase. Both keep pace with the blood level, so the more glucose outside, the more is burnt inside (glycolysis, then the mitochondria) and the more ATP the cell holds.' },
-      { at: 0.32, name: 'ATP closes K⁺ channels', look: ['Beta cells'],
+      { at: 0.09, name: 'Glucose enters the beta cell', look: ['Beta cells', 'Capillaries'],
+        text: 'Glucose enters through a GLUT transporter by facilitated diffusion, which needs no insulin (GLUT1 and GLUT3 in human beta cells, GLUT2 in rodents), and is phosphorylated by glucokinase. Both keep pace with the blood level, so the more glucose outside, the more is burnt inside (glycolysis, then the mitochondria) and the more ATP the cell holds.' },
+      { at: 0.18, name: 'ATP closes K⁺ channels', look: ['Beta cells'],
         text: 'The beta cell has K⁺ channels that ATP closes. With ATP up, they shut, K⁺ stops leaking out and the cell depolarises. Sulfonylurea drugs close the same channel, which is how they release insulin.' },
-      { at: 0.46, name: 'Calcium enters', look: ['Beta cells'],
+      { at: 0.26, name: 'Calcium enters', look: ['Beta cells'],
         text: 'Depolarisation opens voltage-gated Ca²⁺ channels and Ca²⁺ flows in: the same signal that releases transmitter at a synapse.' },
-      { at: 0.58, name: 'Insulin granules fuse', look: ['Beta cells', 'Capillaries'],
-        text: `Ca²⁺ makes the stored granules fuse with the membrane and release insulin, together with the C-peptide cut from it when it was made. Granules already docked give a first burst (peaking about ${RELEASE.FIRST_PEAK_MIN} minute after the rise in glucose, in mice); a slower second phase follows for as long as glucose stays high.` },
-      { at: 0.74, name: 'Insulin leaves by the capillaries', look: ['Capillaries', 'Alpha cells'],
-        text: 'Insulin goes by the portal vein to the liver first, then to muscle and fat, which take up glucose and store it (glycogen, fat). As blood glucose falls, so does release: negative feedback. Inside the islet insulin also holds back the alpha cells, so glucagon falls as insulin rises; delta cells (somatostatin) damp both.' },
+      { at: 0.34, name: 'Insulin granules fuse: two phases', look: ['Beta cells', 'Capillaries'],
+        text: `Ca²⁺ makes the stored granules fuse with the membrane and release insulin, together with the C-peptide cut from it when it was made. Granules already docked give a first burst: in man its first spike comes about ${RELEASE.FIRST_PEAK_MIN} minutes after a quick rise in glucose and the first phase is over within about ${RELEASE.FIRST_PHASE_MIN}. A slower second phase follows for as long as glucose stays high. Loss of the first phase is one of the earliest signs of type 2 diabetes.` },
+      { at: 0.47, name: 'Insulin leaves; glucagon is held down', look: ['Capillaries', 'Alpha cells'],
+        text: 'Insulin goes by the portal vein to the liver first, then to muscle and fat, which take up glucose and store it (glycogen, fat). As blood glucose falls, so does release: negative feedback. Inside the islet insulin (with the zinc released beside it) holds back the alpha cells, so glucagon falls as insulin rises; delta cells (somatostatin) damp both.' },
+      { at: G, name: 'Hours later: glucose falls, alpha cells wake', look: ['Alpha cells', 'Capillaries'],
+        text: `About ${RELEASE.FALL_MIN / 60} hours after the meal glucose is back near its fasting level. The beta cells go quiet, and with their insulin and zinc gone, and less somatostatin from the delta cells, the brake on the alpha cells is lifted; low glucose also acts on the alpha cells directly (how is still debated). Protein in the meal (amino acids) and the sympathetic nerves and adrenaline also drive glucagon release; that is why glucagon can rise after a meal rich in protein.` },
+      { at: 0.76, name: 'Glucagon to the liver', look: ['Capillaries', 'Alpha cells'],
+        text: 'Glucagon leaves by the same capillaries and the portal vein, so the liver gets it first and strongest. On the hepatocyte it binds a Gs-coupled receptor: cAMP and protein kinase A switch glycogen breakdown on and glycogen synthesis off, start gluconeogenesis (from amino acids, lactate and glycerol) and, in a long fast, ketone bodies. Glucose released by the liver brings blood glucose back up: the other half of the feedback loop. Glucagon has little direct effect on muscle, which lacks its receptor.' },
+      { at: 0.9, name: 'Balance: the ratio counts', look: ['Alpha cells', 'Beta cells', 'Delta cells'],
+        text: 'Blood glucose is held between the two: the liver answers the ratio of insulin to glucagon in the portal blood more than either alone. In type 1 diabetes the beta cells are gone, the brake on the alpha cells goes with them, and too much glucagon adds to the high glucose and the ketones.' },
     ],
     tracks: (geometry) => {
       const lines = tubeLines(geometry('Capillaries'), 7), late = lines.map((l) => l.slice(Math.floor(l.length * 0.45)));
       const flows: Track[] = lines.length ? [
-        { kind: 'flow', name: 'Glucose (drawn far too large)', paths: lines, count: 70, radius: (P.CAP / 2 + 1.6) * U, colors: [[0.55, 1, 0.35]], spread: 1.2 * U, emit: [0.01, 0.34], life: 0.3 },
-        { kind: 'flow', name: 'Insulin (drawn far too large)', paths: late, count: 80, radius: (P.CAP / 2 + 1.6) * U, colors: [[0.3, 0.95, 1]], spread: 1.2 * U, emit: [0.6, 0.86], life: 0.14, brightness: 1.6 },
+        { kind: 'flow', name: 'Glucose (drawn far too large)', paths: lines, count: 70, radius: (P.CAP / 2 + 1.6) * U, colors: [[0.55, 1, 0.35]], spread: 1.2 * U, emit: [0.01, 0.2], life: 0.18 },
+        { kind: 'flow', name: 'Insulin (drawn far too large)', paths: late, count: 80, radius: (P.CAP / 2 + 1.6) * U, colors: [[0.3, 0.95, 1]], spread: 1.2 * U, emit: [0.36, 0.56], life: 0.09, brightness: 1.6 },
+        { kind: 'flow', name: 'Glucagon (drawn far too large)', paths: late, count: 60, radius: (P.CAP / 2 + 1.6) * U, colors: [[1, 0.35, 0.1]], spread: 1.2 * U, emit: [0.7, 0.94], life: 0.09, brightness: 1.6 },
       ] : [];
       return [
         ...flows,
-        lit('Capillaries', [1, 0.95, 0.8], 0, 0.06, 0.36, 0.46, 0.15, 0.2),
-        { kind: 'keys', part: 'Beta cells', glow: 0.5, keys: [{ at: 0.2, color: [1, 0.85, 0.4], tint: 0 }, { at: 0.32, color: [1, 0.85, 0.4], tint: 0.3 }, { at: 0.4, color: [1, 0.6, 0.2], tint: 0.6 }, { at: 0.52, color: [1, 0.45, 0.25], tint: 0.8 }, { at: 0.74, color: [1, 0.45, 0.25], tint: 0.8 }, { at: 0.9, color: [1, 0.6, 0.2], tint: 0.25 }] },
-        { kind: 'keys', part: 'Alpha cells', keys: [{ at: 0.74, color: [0.2, 0.25, 0.4], tint: 0 }, { at: 0.86, color: [0.2, 0.25, 0.4], tint: 0.55 }] },
+        lit('Capillaries', [1, 0.95, 0.8], 0, 0.04, 0.22, 0.3, 0.15, 0.2),
+        { kind: 'keys', part: 'Beta cells', glow: 0.5, keys: [{ at: 0.1, color: [1, 0.85, 0.4], tint: 0 }, { at: 0.18, color: [1, 0.85, 0.4], tint: 0.3 }, { at: 0.24, color: [1, 0.6, 0.2], tint: 0.6 }, { at: 0.32, color: [1, 0.45, 0.25], tint: 0.8 }, { at: 0.5, color: [1, 0.45, 0.25], tint: 0.8 }, { at: 0.58, color: [1, 0.6, 0.2], tint: 0.25 }, { at: G, color: [0.3, 0.25, 0.15], tint: 0.45 }, { at: 0.97, color: [0.3, 0.25, 0.15], tint: 0.45 }, { at: 1, color: [0.3, 0.25, 0.15], tint: 0.2 }] },
+        { kind: 'keys', part: 'Alpha cells', glow: 0.5, keys: [{ at: 0.47, color: [0.2, 0.25, 0.4], tint: 0 }, { at: 0.54, color: [0.2, 0.25, 0.4], tint: 0.55 }, { at: G - 0.01, color: [0.2, 0.25, 0.4], tint: 0.55 }, { at: G + 0.05, color: [1, 0.3, 0.08], tint: 0.9 }, { at: 0.95, color: [1, 0.3, 0.08], tint: 0.9 }, { at: 1, color: [1, 0.3, 0.08], tint: 0.4 }] },
+        lit('Delta cells', [0.55, 0.8, 1], 0.47, 0.52, 0.58, G, 0.5, 0.3),
       ];
     },
   };

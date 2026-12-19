@@ -5,7 +5,9 @@
  *
  * What is a centre line of a scanned tube and what is drawn:
  *  - duodenum, the four parts of the colon, the rectum (both bodies; the male\'s is the atlas mesh it called the sigmoid colon), the bile duct and
- *    the pancreatic duct: centre lines of this body's meshes (paths.ts `tubeLine`);
+ *    the pancreatic duct: centre lines of this body's meshes (paths.ts `tubeLine`); the cystic duct and the common hepatic
+ *    duct (modelled by pipeline/gut to published sizes) likewise, so that bile from the gallbladder runs down the cystic
+ *    duct to its junction with the common hepatic duct, then down the bile duct to the hepatopancreatic ampulla;
  *  - the oesophagus: the middles of its slices across, every 5 mm from its top to the cardia (it runs down without
  *    doubling back, and `tubeLine` strayed where the mesh has gaps between its rings);
  *  - the stomach: a sac, not a tube, so its line is drawn from the cardia (where the oesophagus meets it) through the middle
@@ -85,7 +87,8 @@ export interface Gut {
   oesophagus: GutLine; stomach: GutLine; duodenum: GutLine; small: GutLine; colon: GutLine;
   /** where the colon's parts begin along its line (shares), by name */
   colonParts: { name: string; at: number }[];
-  bile: GutLine | null; pancreatic: GutLine | null;
+  /** bile from the gallbladder: down the cystic duct, then the bile duct to the ampulla; and from the liver: down the common hepatic duct to the same junction and on */
+  bile: GutLine | null; hepatic: GutLine | null; pancreatic: GutLine | null;
   /** straight pieces of the oesophagus (three) and of the stomach (two: body and antrum), for the contraction waves */
   oesoPieces: Piece[]; stomachPieces: Piece[];
   /** the epiglottis's base and the front of the soft palate (where each turns), and the hyoid's middle */
@@ -235,8 +238,20 @@ export function measureGut(ctx: BodyCtx, gape: number): Gut | null {
   const laryM = has('Laryngopharynx') ? middle(pts('Laryngopharynx')) : mul(add(oroM, oTop), 0.5);
   const mouth = resample([oral, [0, tongueBack[1] + 0.006, tongueBack[2] - 0.004], [0, oroM[1], oroM[2] - 0.004], [0, laryM[1], laryM[2] - 0.004], oTop], STEP_DRAWN);
   // ---- the ducts: bile from the gallbladder down the bile duct to the duodenum, pancreatic juice along its duct from the tail
-  let bile: GutLine | null = null, pancreatic: GutLine | null = null;
-  if (has('Bile duct') && has('Gallbladder')) { const B = pts('Bile duct'), top = extreme(B, (p) => -p[1], 0.04), bl = tubeLine(B, top, extreme(B, (p) => p[1], 0.04)); if (bl) bile = lineOf('bile', [middle(pts('Gallbladder')), ...bl.pts], false); }
+  let bile: GutLine | null = null, hepatic: GutLine | null = null, pancreatic: GutLine | null = null;
+  if (has('Bile duct') && has('Gallbladder')) {
+    const B = pts('Bile duct'), GB = pts('Gallbladder'), gb = middle(GB);
+    /** a duct's centre line between two points, or the straight line if none is found */
+    const duct = (P: Float32Array, a: Vec3, b: Vec3): Vec3[] => { const l = tubeLine(P, a, b); return l && l.pts.length >= 2 ? [a, ...l.pts, b] : [a, b]; };
+    const amp = has('Hepatopancreatic ampulla (of Vater)') ? middle(pts('Hepatopancreatic ampulla (of Vater)')) : null;
+    const bottom = amp ? nearest(B, amp) : extreme(B, (p) => p[1], 0.04);
+    if (has('Cystic duct')) {
+      const C = pts('Cystic duct'), top = junction(C, B), cysStart = nearest(C, gb);
+      const cbd = duct(B, nearest(B, top), bottom);
+      bile = lineOf('bile', resample([gb, ...duct(C, cysStart, top), ...cbd, ...(amp ? [amp] : [])], STEP_DRAWN / 4), false);
+      if (has('Common hepatic duct')) { const H = pts('Common hepatic duct'), hTop = farthest(H, top); hepatic = lineOf('hepatic bile', resample([...duct(H, hTop, nearest(H, top)), ...cbd, ...(amp ? [amp] : [])], STEP_DRAWN / 4), false); }
+    } else { const top = extreme(B, (p) => -p[1], 0.04), bl = tubeLine(B, top, bottom); if (bl) bile = lineOf('bile', [gb, ...bl.pts], false); }
+  }
   if (has('Pancreatic duct')) { const P = pts('Pancreatic duct'), tail = extreme(P, (p) => -p[0], 0.05), end = nearest(P, junction(P, D)), pl = tubeLine(P, tail, end); if (pl) pancreatic = lineOf('pancreatic', pl.pts, false); }
   // ---- the pieces the waves run along
   const oesoPieces = pieces(resample(oeso, STEP_DRAWN), 3, 1);
@@ -250,6 +265,6 @@ export function measureGut(ctx: BodyCtx, gape: number): Gut | null {
     mouth: lineOf('mouth and pharynx', mouth, true),
     oesophagus: lineOf('oesophagus', resample(oeso, STEP_DRAWN), false), stomach: lineOf('stomach', resample(stomach, STEP_DRAWN), false), duodenum: lineOf('duodenum', resample(duod, STEP_DRAWN), false),
     small: lineOf('jejunum and ileum', small, true), colon: lineOf('large intestine', colon, false), colonParts: parts,
-    bile, pancreatic, oesoPieces, stomachPieces, epiglottis, palate, hyoid, hasRectum,
+    bile, hepatic, pancreatic, oesoPieces, stomachPieces, epiglottis, palate, hyoid, hasRectum,
   };
 }

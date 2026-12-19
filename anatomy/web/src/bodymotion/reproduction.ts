@@ -6,9 +6,9 @@
  *    uterus built, readied and shed; and, as a second state, what changes if the egg is fertilised (the conceptus carried to
  *    the uterus, implantation, hCG rescuing the corpus luteum);
  *  - the male body: the hypothalamic–pituitary–testis axis over one LH pulse (GnRH, LH to the Leydig cells and
- *    testosterone, FSH to the Sertoli cells and inhibin, negative feedback), and the making and path of sperm (64 days in
- *    the seminiferous tubules, 12 in the epididymis, then the ductus deferens, ejaculatory duct and urethra, with what the
- *    glands add).
+ *    testosterone, FSH to the Sertoli cells and inhibin, negative feedback), and the making and path of sperm (about 64
+ *    days from spermatogonium to the ejaculate, measured, of which about 12 in the epididymis, so about 52 in the
+ *    seminiferous tubules, worked out; then the ductus deferens, ejaculatory duct and urethra, with what the glands add).
  *
  * What is the atlas's and what is drawn:
  *  - the uterine tube, the ductus deferens, the ejaculatory ducts and the urethra are followed along the centre lines of
@@ -40,8 +40,16 @@ const AMPULLA_H = 72, UTERUS_H = 80;
 const OOCYTE_LIFE_H = 24, SPERM_LIFE_D = [3, 5] as const, SPERM_TRIP_H = [0.5, 2] as const;
 /** the conceptus on its way. quoted: "Approximately 3 days after fertilization, a 16-cell conceptus reaches the uterus"; "Once inside the uterus, the conceptus floats freely for several more days"; "The blastocyst typically implants in the fundus of the uterus or on the posterior wall"; "Just a few days after implantation, the trophoblast has secreted enough hCG for an at-home urine pregnancy test to give a positive result" (OpenStax A&P 2e, 28.2; https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development) */
 const MORULA_IN_UTERUS_D = 3;
-/** implantation, days after ovulation (the first chorionic gonadotropin in the urine). measured: 6 to 12 days; "118 women (84 percent) had implantation on day 8, 9, or 10" (141 pregnancies that lasted at least six weeks; Wilcox, Baird and Weinberg 1999, N Engl J Med 340:1796, abstract; https://pubmed.ncbi.nlm.nih.gov/10362823/) */
+/** hCG first in the urine, days after ovulation (the authors used it to date implantation). measured: 6 to 12 days; "118 women (84 percent) had implantation on day 8, 9, or 10" (141 pregnancies that lasted at least six weeks; Wilcox, Baird and Weinberg 1999, N Engl J Med 340:1796, abstract; https://pubmed.ncbi.nlm.nih.gov/10362823/) */
 const IMPLANT_D = [8, 10] as const, IMPLANT_RANGE_D = [6, 12] as const;
+/** when the blastocyst attaches to the lining, days after fertilisation. reference: Carnegie stage 4, "the attaching blastocyst, which is probably 5-6 days old", "approximately 5-6 postovulatory days" (O'Rahilly and Müller, Developmental Stages in Human Embryos, Carnegie Institution 1987, stage 4; https://medicalmuseum.health.mil/assets/documents/collections/hdac/stage04.pdf); "At the end of the first week, the blastocyst comes in contact with the uterine wall and adheres to it" (OpenStax A&P 2e, 28.2); the embryo and endometrium scenes say 6 to 7 days. Drawn: 6, where those meet. The hCG it begins to make is first found in the urine 8 to 10 days after ovulation (Wilcox 1999, IMPLANT_D above), a day or more after attachment */
+const ATTACH_AFTER_FERT_D_DRAWN = 6;
+/** the ovary. measured: ovarian volume "rises from 0.7 mL ... at 2 years of age to a peak of 7.7 mL (95% CI 6.5-9.2 mL) at 20 years of age with a subsequent decline to about 2.8 mL ... at the menopause" (normative model from 59,994 measurements; Kelsey et al. 2013, PLoS One 8:e71465, abstract; https://pmc.ncbi.nlm.nih.gov/articles/PMC3760857/). The dominant ovary swells as its follicle grows, shrinks when the follicle ruptures and swells again with the corpus luteum (Jokubkiene et al. 2006, Hum Reprod 21:2661, abstract, 3D ultrasound in 14 women; no volumes in the abstract) */
+const OVARY_ML = 7.7;
+/** the ovary's length, mm. quoted: "Paired ovals, they are each about 2 to 3 cm in length, about the size of an almond" (OpenStax A&P 2e, 27.2). The upper value is kept for the long axis while the ovary is drawn larger, so that the growth goes into its width and thickness, as a follicle bulging from it does */
+const OVARY_LONG_MM = 30;
+/** the dominant follicle's diameter on the day the others die back, mm, and the corpus luteum's volume as a share of the follicle's at ovulation. Drawn: the follicle is drawn growing evenly from this size on day 7 to FOLLICLE_MM at ovulation (in life it grows about 1 to 2 mm a day: not sourced here) */
+const FOLLICLE_START_MM_DRAWN = 10, START_DAY_DRAWN = 7, LUTEUM_SHARE_DRAWN = 0.6;
 /** beats of the cilia of the uterine tube. measured: mean 5.3 ± 0.2 Hz; at the fimbriae 5.8 ± 0.3 Hz in the secretory phase, 4.9 ± 0.2 Hz in the proliferative (tubes of 26 women; Lyons et al. 2002, Hum Reprod 17:584, abstract; https://pubmed.ncbi.nlm.nih.gov/11870107/) */
 const CILIA_HZ = 5.3;
 /** the dominant follicle at ovulation, mm. measured: about 25 mm (NICHD Ovarian Nomenclature Workshop 2021; https://www.nichd.nih.gov/research/atNICHD/Investigators/gomez-lobo/research/nomenclature-workshop-2021; as cited in micro/follicle.ts) */
@@ -58,8 +66,11 @@ const LH_INTERVAL_MIN = 119, LH_INTERVAL_SD = 32, LH_INTERVAL_RANGE = [30, 480] 
 const T_MG_DAY = [6, 7] as const, T_TESTIS_FOLD = 100;
 /** spermatogenesis, days. quoted: "One production cycle, from spermatogonia through formed sperm, takes approximately 64 days. A new cycle starts approximately every 16 days"; "Approximately 100 to 300 million sperm are produced each day" (OpenStax A&P 2e, 27.1). measured: labelled sperm first in the ejaculate after "a mean +/- SD of 64 +/- 8 days (range 42 to 76)" (11 men drinking heavy water; Misell et al. 2006, J Urol 175:242, abstract; https://pubmed.ncbi.nlm.nih.gov/16406920/) */
 const SPERMATOGENESIS_D = 64, SPERMATOGENESIS_SD = 8, SPERMATOGENESIS_RANGE = [42, 76] as const, NEW_CYCLE_D = 16, SPERM_PER_DAY_M = [100, 300] as const;
+/** the measured whole, spermatogonium to ejaculate (Misell 2006, above: "making and epididymis together"), and so the time in the testis, worked out: that whole less the epididymis's 12 days (OpenStax, below). OpenStax's 64 days for the testis alone and Misell's 64 for the whole cannot both hold; the measured whole is kept */
+const TO_EJACULATE_D = SPERMATOGENESIS_D;
 /** the epididymis. quoted: "it would be approximately 6 m (20 feet) long if straightened. It takes an average of 12 days for sperm to move through the coils of the epididymis, with the shortest recorded transit time in humans being one day" (OpenStax A&P 2e, 27.1) */
 const EPIDIDYMIS_M = 6, EPIDIDYMIS_D = 12, EPIDIDYMIS_MIN_D = 1;
+const TESTIS_D_COMPUTED = TO_EJACULATE_D - EPIDIDYMIS_D;
 /** semen. quoted: the seminal vesicles "contribute approximately 60 percent of the semen volume"; "Sperm make up only 5 percent of the final volume of semen" (OpenStax A&P 2e, 27.1). The rest (35 %), mostly the prostate's, is worked out by subtraction: OpenStax gives no share for the prostate or the bulbourethral glands */
 const SEMINAL_SHARE = 60, SPERM_SHARE = 5;
 /** semen, lower reference limits (5th centiles of men whose partners conceived within 12 months). measured: volume 1.4 mL, 39 million sperm an ejaculate, 16 million a mL (WHO laboratory manual for the examination and processing of human semen, 6th ed., 2021, table 8.1, lower 5th centiles; Cooper et al. 2010 gave 1.5 mL and 15 million/mL) */
@@ -127,6 +138,16 @@ const glow = (part: string, colors: [number, number, number, number][], strength
 const colourOver = (f: (t: number) => [number, number, number, number]) => Array.from({ length: N }, (_, k) => f(k / (N - 1)));
 /** a box round some points */
 const boxOf = (pts: Vec3[], pad = 0.04): [Vec3, Vec3] => { const lo: Vec3 = [Infinity, Infinity, Infinity], hi: Vec3 = [-Infinity, -Infinity, -Infinity]; for (const p of pts) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], p[a] - pad); hi[a] = Math.max(hi[a], p[a] + pad); } return [lo, hi]; };
+/** the volume enclosed by a structure's surfaces, cubic metres (the sum of signed tetrahedra from the origin); null in the check script, which has no surfaces */
+function volumeOf(ctx: BodyCtx, ref: string): number | null {
+  const S = ctx.surfaces?.(ref); if (!S?.length) return null;
+  let v = 0;
+  for (const { positions: p, index: ix } of S) for (let i = 0; i + 2 < ix.length; i += 3) {
+    const a = ix[i] * 3, b = ix[i + 1] * 3, c = ix[i + 2] * 3;
+    v += (p[a] * (p[b + 1] * p[c + 2] - p[b + 2] * p[c + 1]) - p[a + 1] * (p[b] * p[c + 2] - p[b + 2] * p[c]) + p[a + 2] * (p[b] * p[c + 1] - p[b + 1] * p[c])) / 6;
+  }
+  return Math.abs(v) > 1e-9 ? Math.abs(v) : null;
+}
 /** the phases in order, each a little after the one before */
 function ordered(phases: MotionPhase[]): MotionPhase[] {
   const out = phases.map((p) => ({ ...p }));
@@ -163,7 +184,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const ovR = mid('Ovary@r'), ovL = mid('Ovary@l'), uterus = mid('Uterus');
     const endo = has('Endometrium') ? mid('Endometrium') : uterus;
     const fimR = has('Fimbriae of uterine tube@r') ? mid('Fimbriae of uterine tube@r') : nearest(P('Uterine tube@r'), ovR);
-    const follicle = nearest(P('Ovary@r'), fimR);            // the dominant follicle: on the face of the right ovary towards the fimbriae (drawn: either ovary may ovulate)
+    const follicle0 = nearest(P('Ovary@r'), fimR);           // the dominant follicle: on the face of the right ovary towards the fimbriae (drawn: either ovary may ovulate)
     const tube = line([{ at: fimR }, { tube: 'Uterine tube@r' }, { at: endo }]);
     if (tube.length < 3) return null;
     const tubeCum = along(tube), tubeLen = tubeCum[tubeCum.length - 1];
@@ -171,6 +192,40 @@ function build(ctx: BodyCtx): BodyState[] | null {
     const pelvis = boxOf([ovR, ovL, uterus, fimR], 0.05), axisBox = boxOf([hyp, pit, ovR, ovL, uterus], 0.06), adnexa = boxOf([ovR, fimR, aij, endo], 0.035);
     const front: Vec3 = [0, 0.1, 1];
     const T = (day: number) => day / CYCLE_DAYS;              // the female cycle: t from the day (day 1 begins at 0)
+
+    // ---- the ovaries at a young woman's size: the scanned ones are an older woman's, so both are enlarged to the measured
+    // mean at 20 (keys, put back after), and the right one swells with its dominant follicle up to ovulation and with the
+    // corpus luteum after (each as a sphere added to the ovary's own volume, an upper estimate: the follicle bulges out)
+    const scanMl = (volumeOf(ctx, 'Ovary@r') ?? 0) * 1e6, luteolysisDay = OVULATION_DAY + LUTEUM_DAYS[0];
+    const sphereMl = (dMm: number) => (Math.PI / 6) * (dMm / 10) ** 3;
+    const follicleMl = (day: number) => {
+      if (day < START_DAY_DRAWN) return 0;
+      if (day <= OVULATION_DAY) return sphereMl(FOLLICLE_START_MM_DRAWN + ((FOLLICLE_MM - FOLLICLE_START_MM_DRAWN) * (day - START_DAY_DRAWN)) / (OVULATION_DAY - START_DAY_DRAWN));
+      const cl = LUTEUM_SHARE_DRAWN * sphereMl(FOLLICLE_MM);
+      if (day < OVULATION_DAY + 0.5) return sphereMl(FOLLICLE_MM) + (cl * 0.3 - sphereMl(FOLLICLE_MM)) * ((day - OVULATION_DAY) / 0.5);    // the follicle empties
+      if (day < OVULATION_DAY + 3) return cl * (0.3 + (0.7 * (day - OVULATION_DAY - 0.5)) / 2.5);                                           // the corpus luteum forms
+      return day < luteolysisDay ? cl : day < CYCLE_DAYS ? cl * Math.max(0.15, 1 - (day - luteolysisDay) / 3) : cl * 0.15;
+    };
+    /** keys that grow an ovary about its middle, over the days given (day for each t), the dominant one with its follicle:
+     *  its longest extent (along the body's x, y or z, whichever is longest: an approximation of its long axis) is set to
+     *  OVARY_LONG_MM, and the other two grow alike to give the volume */
+    const ovaryKeys = (part: string, pivot: Vec3, dayAt: (t: number) => number, dominant: boolean, held = false): Track | null => {
+      const ml0 = (volumeOf(ctx, part) ?? 0) * 1e6, Q = P(part);
+      if (!(ml0 > 0.1) || Q.length < 9) return null;
+      const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < Q.length; i += 3) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], Q[i + a]); hi[a] = Math.max(hi[a], Q[i + a]); }
+      const ext = [0, 1, 2].map((a) => hi[a] - lo[a]), long = ext.indexOf(Math.max(...ext)), kLong = OVARY_LONG_MM / 1000 / ext[long];
+      const keys = Array.from({ length: 113 }, (_, k) => {
+        const t = k / 112, d = dayAt(t), ml = OVARY_ML + (dominant ? (held && d > OVULATION_DAY + 3 ? LUTEUM_SHARE_DRAWN * sphereMl(FOLLICLE_MM) : follicleMl(d)) : 0);
+        const kShort = Math.sqrt(ml / ml0 / kLong), sc: Vec3 = [kShort, kShort, kShort]; sc[long] = kLong;
+        return { at: t, scale: sc, ease: 'linear' as const };
+      });
+      return { kind: 'keys', part, pivot, keys };
+    };
+    const atOvulationMl = OVARY_ML + sphereMl(FOLLICLE_MM);
+    // the egg leaves from the face of the right ovary as it is drawn at ovulation (grown about its middle)
+    // (an even growth to the volume at ovulation, close enough for where the egg leaves: the long axis grows less, the others more)
+    const kOv = scanMl > 0.1 ? Math.cbrt(atOvulationMl / scanMl) : 1, follicle: Vec3 = lerp(ovR, follicle0, kOv);
 
     // ---- the hormones over the cycle: textbook shapes, each scaled to its own peak; the days they turn on are cited above
     const lhPeak = OVULATION_DAY - LH_PEAK_TO_OVULATION_H / 24, lhRise = OVULATION_DAY - LH_RISE_TO_OVULATION_H / 24;
@@ -252,6 +307,8 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { label: 'Bleeding', unit: 'days', text: `${MENSES_RANGE[0]}–${MENSES_RANGE[1]}` },
         { label: 'Ovulation lag', unit: 'h after LH peak', text: `${LH_PEAK_TO_OVULATION_H}` },
         { label: 'Follicle, ovulating', unit: 'mm', text: `${FOLLICLE_MM}` },
+        ...(scanMl > 0.1 ? [{ label: 'Ovary (right) shown', unit: 'mL', values: Array.from({ length: 113 }, (_, k) => OVARY_ML + follicleMl((k / 112) * CYCLE_DAYS)), digits: 1 } as Readout,
+          { label: 'Ovary as scanned', unit: 'mL', text: scanMl.toFixed(1) }, { label: 'Ovary at 20 (measured mean)', unit: 'mL', text: `${OVARY_ML}` }] : []),
         { label: 'Egg lives', unit: 'h', text: `${OOCYTE_LIFE_H}` },
         { label: 'Egg in ampulla', unit: 'h', text: `${AMPULLA_H}` },
         { label: 'Egg in uterus at', unit: 'h', text: `${UTERUS_H}` },
@@ -277,11 +334,12 @@ function build(ctx: BodyCtx): BodyState[] | null {
       states.push({ key: 'cycle', name: 'Menstrual cycle, 28 days', motion: {
         kind: 'schematic', seconds: CYCLE_DAYS * 86400, shown, loop: true, span: 'One menstrual cycle, with no pregnancy',
         scale: `${SHOWN_PER_DAY_DRAWN} s for each day. The dots of a hormone take ${TRAVEL_SHOWN_DRAWN} s to reach their target here; in life a hormone reaches any tissue in the blood within about a minute, so their travel is not to the time scale. A cycle of ${CYCLE_DAYS} days is the average; ${CYCLE_RANGE[0]} to ${CYCLE_RANGE[1]} is usual, and the first half varies more than the second.`,
-        note: `Schematic. The days are cited (ovulation on day ${OVULATION_DAY}, the LH peak ${LH_PEAK_TO_OVULATION_H} h before it, the corpus luteum's ${LUTEUM_DAYS[0]}–${LUTEUM_DAYS[1]} days, the egg ${AMPULLA_H} h in the ampulla and in the uterus at ${UTERUS_H} h); the shapes of the hormone curves between them are the textbook's, drawn, each scaled to its own peak (their units and sizes differ by a thousandfold). The hypothalamus, pituitary, ovaries, tube and uterus are the atlas's; the egg follows the centre line of this body's right uterine tube; the hormones' lines through the blood are drawn straight from gland to target, and the number of dots stands for the level. The lining of the uterus is inside the uterus and cannot be seen here: the uterus is coloured by its phase. This atlas's ovaries are small (an older woman's); a follicle of ${FOLLICLE_MM} mm would bulge from them. Either ovary may ovulate; the right is shown.`,
+        note: `Schematic. The days are cited (ovulation on day ${OVULATION_DAY}, the LH peak ${LH_PEAK_TO_OVULATION_H} h before it, the corpus luteum's ${LUTEUM_DAYS[0]}–${LUTEUM_DAYS[1]} days, the egg ${AMPULLA_H} h in the ampulla and in the uterus at ${UTERUS_H} h); the shapes of the hormone curves between them are the textbook's, drawn, each scaled to its own peak (their units and sizes differ by a thousandfold). The hypothalamus, pituitary, ovaries, tube and uterus are the atlas's; the egg follows the centre line of this body's right uterine tube; the hormones' lines through the blood are drawn straight from gland to target, and the number of dots stands for the level. The lining of the uterus is inside the uterus and cannot be seen here: the uterus is coloured by its phase. The scanned ovaries are an older woman's (${scanMl > 0.1 ? scanMl.toFixed(1) + ' mL' : 'small'}), so while this plays both are enlarged about their middles to the measured mean volume at 20 (${OVARY_ML} mL, Kelsey et al. 2013), their long axis to ${OVARY_LONG_MM} mm (OpenStax: 2 to 3 cm) and the other two alike, and the right one grows further with its dominant follicle, from ${FOLLICLE_START_MM_DRAWN} mm on day ${START_DAY_DRAWN} (drawn) to ${FOLLICLE_MM} mm at ovulation, when it is drawn at about ${atOvulationMl.toFixed(0)} mL (worked out: the ovary plus a sphere of ${FOLLICLE_MM} mm, an upper estimate, since part of the follicle takes the place of ovarian tissue); it shrinks when the follicle ruptures and swells again with the corpus luteum (drawn at ${Math.round(LUTEUM_SHARE_DRAWN * 100)} % of the follicle). Their shape is the scan's; they are put back to the scanned size afterwards. Either ovary may ovulate; the right is shown.`,
         phases: ordered(phases),
         tracks: [
           ...hormoneTracks(levels, shown, ovR, eggTrack),
           ...glowTracks(levels, day, menses, tubeOn),
+          ...[ovaryKeys('Ovary@r', ovR, day, true), ovaryKeys('Ovary@l', ovL, () => 0, false)].filter((x): x is Track => !!x),
           ...traces,
           { kind: 'readout', items, note: `Steady values are typical: the cycle is ${CYCLE_DAYS} days on average (${CYCLE_RANGE[0]}–${CYCLE_RANGE[1]} usual), bleeding about ${MENSES_DAYS}; the egg's hours count from ovulation. The day and the thickness of the functional layer follow the cycle (thickness: the endometrium scene's two values on the textbook's days, the curve between drawn). Days and hours: OpenStax 27.2 and 28.1; LH peak to ovulation, WHO 1980; the egg in the tube, Croxatto 1978; cilia, Lyons 2002; follicle size, NICHD 2021.` },
         ],
@@ -293,7 +351,8 @@ function build(ctx: BodyCtx): BodyState[] | null {
       const d0 = FERT_FROM_DAY_DRAWN, d1 = FERT_TO_DAY_DRAWN, span = d1 - d0, shownF = span * FERT_SHOWN_PER_DAY_DRAWN;
       const Tf = (d: number) => (d - d0) / span, dayF = (t: number) => d0 + t * span;
       const tOv = Tf(OVULATION_DAY), hF = (hours: number) => Tf(OVULATION_DAY + hours / 24);
-      const fertH = FERTILISE_AFTER_H_DRAWN, implantD = OVULATION_DAY + (IMPLANT_D[0] + IMPLANT_D[1]) / 2;
+      // attachment (and the start of hCG) a drawn 6 days after fertilisation; hCG first in the urine 8 to 10 days after ovulation (Wilcox)
+      const fertH = FERTILISE_AFTER_H_DRAWN, implantD = OVULATION_DAY + fertH / 24 + ATTACH_AFTER_FERT_D_DRAWN, urineD = OVULATION_DAY + (IMPLANT_D[0] + IMPLANT_D[1]) / 2;
       // hormones over these days: the cycle's until ovulation; then progesterone and oestradiol held up by hCG (drawn shapes)
       const fromCycle = (c: Curve) => (d: number) => read(c, (d % CYCLE_DAYS) / CYCLE_DAYS);
       const rescue = (d: number) => Math.min(1, Math.max(0, (d - implantD) / 3));
@@ -301,7 +360,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       const p4f = levelOf((d) => (d <= 21 ? fromCycle(P4)(d) : Math.max(d < CYCLE_DAYS ? fromCycle(P4)(d) : 0, 0.9 + 0.1 * rescue(d))));
       const e2f = levelOf((d) => (d <= 21 ? fromCycle(E2)(d) : Math.max(d < CYCLE_DAYS ? fromCycle(E2)(d) : 0, 0.62 + 0.2 * rescue(d))));
       const lhf = levelOf((d) => (d > 21 ? Math.min(0.12, fromCycle(LH)(d)) : fromCycle(LH)(d))), fshf = levelOf((d) => (d > 21 ? Math.min(0.15, fromCycle(FSH)(d)) : fromCycle(FSH)(d)));
-      /** hCG: none before implantation; a rising curve after it. Drawn shape */
+      /** hCG: none before attachment; a rising curve after it (it reaches the urine about two days later, Wilcox's day 9). Drawn shape */
       const hcg = levelOf((d) => (d < implantD ? 0 : Math.min(1, ((d - implantD) / (d1 - implantD)) ** 1.6)));
       const gn = fshf.map((f, k) => Math.max(f, lhf[k]) * 0.85 + 0.1);
       const levels = { gnrh: gn, fsh: fshf, lh: lhf, e2: e2f, p4: p4f, hcg };
@@ -345,21 +404,22 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { at: Tf(OVULATION_DAY + MORULA_IN_UTERUS_D + 1), name: 'Blastocyst, free in the uterus', frame: pelvis, from: front,
           text: 'For several more days it floats free, fed by the secretions of the lining, and becomes a blastocyst: an inner cell mass (the future embryo) and a trophoblast round a fluid-filled cavity. It hatches from the zona pellucida, ready to implant.' },
         { at: Tf(implantD), name: 'Implantation and hCG', frame: pelvis, from: front, deeper: 'Endometrium',
-          text: `About a week after fertilisation the blastocyst attaches and begins to burrow in, usually in the fundus or the back wall of the uterus. Its trophoblast secretes hCG (green dots), first found in the mother's urine ${IMPLANT_D[0]} to ${IMPLANT_D[1]} days after ovulation (${IMPLANT_RANGE_D[0]}–${IMPLANT_RANGE_D[1]} in all), which acts like LH on the corpus luteum: within a few days enough hCG reaches the urine for a pregnancy test to read positive.` },
+          text: `About ${ATTACH_AFTER_FERT_D_DRAWN} days after fertilisation (the end of the first week) the blastocyst attaches and begins to burrow in, usually in the fundus or the back wall of the uterus. Its trophoblast starts to secrete hCG (green dots), which is first found in the mother's urine a day or more later, ${IMPLANT_D[0]} to ${IMPLANT_D[1]} days after ovulation (${IMPLANT_RANGE_D[0]}–${IMPLANT_RANGE_D[1]} in all), which acts like LH on the corpus luteum: within a few days enough hCG reaches the urine for a pregnancy test to read positive.` },
         { at: Tf(luteolysis + 0.5), name: 'The corpus luteum is rescued', frame: axisBox, from: front, deeper: 'µ:placenta',
           text: 'hCG keeps the corpus luteum alive past the day it would have failed, so progesterone and oestradiol stay high, the lining is kept, and there is no menstruation. Their negative feedback keeps FSH and LH low. Later in the first trimester the placenta takes over making progesterone.' },
       ];
       states.push({ key: 'fertilised', name: 'If the egg is fertilised', motion: {
         kind: 'schematic', seconds: span * 86400, shown: shownF, loop: true, span: `Days ${d0} to ${d1} of the cycle, with a pregnancy`,
         scale: `${FERT_SHOWN_PER_DAY_DRAWN} s for each day; the sperm's trip of ${SPERM_TRIP_H[0] * 60} min to ${SPERM_TRIP_H[1]} h and the hormones' travel are shown longer than they last. Intercourse is drawn ${INTERCOURSE_BEFORE_D_DRAWN} day before ovulation and fertilisation ${FERTILISE_AFTER_H_DRAWN} h after it.`,
-        note: `Schematic. The days are cited (the morula in the uterus ${MORULA_IN_UTERUS_D} days after fertilisation; implantation ${IMPLANT_D[0]}–${IMPLANT_D[1]} days after ovulation, Wilcox 1999); the hormone curves after ovulation, and hCG, are drawn shapes. The sperm's line through the cervix and uterus is drawn; the tube is the centre line of this body's right uterine tube. In life most sperm never reach the tube, and the conceptus is about 0.1 mm across: the dots are far larger than what they stand for.`,
+        note: `Schematic. The days are cited (the morula in the uterus ${MORULA_IN_UTERUS_D} days after fertilisation; attachment at the end of the first week, drawn at ${ATTACH_AFTER_FERT_D_DRAWN} days; hCG in the urine ${IMPLANT_D[0]}–${IMPLANT_D[1]} days after ovulation, Wilcox 1999); the hormone curves after ovulation, and hCG, are drawn shapes. The sperm's line through the cervix and uterus is drawn; the tube is the centre line of this body's right uterine tube. In life most sperm never reach the tube, and the conceptus is about 0.1 mm across: the dots are far larger than what they stand for.`,
         phases: ordered(phases),
         tracks: [
           ...hormoneTracks(levels, shownF, ovR, extra),
           ...glowTracks({ gnrh: gn, fsh: fshf, lh: lhf, e2: e2f, p4: p4f }, dayN, menses, tubeOn),
+          ...[ovaryKeys('Ovary@r', ovR, dayN, true, true), ovaryKeys('Ovary@l', ovL, () => 0, false)].filter((x): x is Track => !!x),
           { kind: 'trace', title: 'Hormones (drawn shapes)', x: { label: 'Day of the cycle', unit: 'days', min: d0, max: d1 }, y: { label: 'level, each to its own peak', unit: '', min: 0, max: 1 },
             series: [{ name: 'LH', color: CSS.lh, values: lhf }, { name: 'Oestradiol', color: CSS.e2, values: e2f }, { name: 'Progesterone', color: CSS.p4, values: p4f }, { name: 'hCG', color: CSS.hcg, values: hcg }],
-            times: [{ x: OVULATION_DAY, label: 'ovulation' }, { x: implantD, label: 'implantation' }, { x: CYCLE_DAYS, label: 'no menses' }], drawn: true, height: 120 },
+            times: [{ x: OVULATION_DAY, label: 'ovulation' }, { x: implantD, label: 'attaches' }, { x: urineD, label: 'hCG in urine' }, { x: CYCLE_DAYS, label: 'no menses' }], drawn: true, height: 120 },
           { kind: 'readout', items: [
             { label: 'Day of the cycle', unit: '', values: Array.from({ length: 129 }, (_, k) => Math.floor(d0 + (k / 128) * span) % CYCLE_DAYS + 1) },
             { label: 'Days after ovulation', unit: '', values: Array.from({ length: 129 }, (_, k) => Math.max(0, Math.floor(d0 + (k / 128) * span - OVULATION_DAY))) },
@@ -367,8 +427,9 @@ function build(ctx: BodyCtx): BodyState[] | null {
             { label: 'Sperm live', unit: 'days', text: `${SPERM_LIFE_D[0]}–${SPERM_LIFE_D[1]}` },
             { label: 'Egg lives', unit: 'h', text: `${OOCYTE_LIFE_H}` },
             { label: 'Morula in uterus', unit: 'days', text: `${MORULA_IN_UTERUS_D}` },
-            { label: 'Implantation', unit: 'days', text: `${IMPLANT_D[0]}–${IMPLANT_D[1]}` },
-          ], note: `The morula reaches the uterus about ${MORULA_IN_UTERUS_D} days after fertilisation (OpenStax 28.1 and 28.2); implantation ${IMPLANT_D[0]} to ${IMPLANT_D[1]} days after ovulation in 84 % of pregnancies that lasted (${IMPLANT_RANGE_D[0]} to ${IMPLANT_RANGE_D[1]} in all), dated by the first hCG in the urine (Wilcox et al. 1999).` },
+            { label: 'Attaches, after fertilisation', unit: 'days', text: `about ${ATTACH_AFTER_FERT_D_DRAWN}` },
+            { label: 'hCG in urine, after ovulation', unit: 'days', text: `${IMPLANT_D[0]}–${IMPLANT_D[1]}` },
+          ], note: `The morula reaches the uterus about ${MORULA_IN_UTERUS_D} days after fertilisation (OpenStax 28.1 and 28.2); the blastocyst attaches at the end of the first week (OpenStax 28.2; Carnegie stage 4, about 5 to 6 days, O'Rahilly and Müller 1987), drawn at ${ATTACH_AFTER_FERT_D_DRAWN} days; hCG is first found in the urine ${IMPLANT_D[0]} to ${IMPLANT_D[1]} days after ovulation in 84 % of pregnancies that lasted (${IMPLANT_RANGE_D[0]} to ${IMPLANT_RANGE_D[1]} in all; Wilcox et al. 1999, who used it to date implantation).` },
         ],
       } });
     }
@@ -455,7 +516,8 @@ function build(ctx: BodyCtx): BodyState[] | null {
       const tip = R.tip;
       const pro = line([{ middle: 'Prostate' }, { tube: 'Urethra' }, { at: tip }]);
       // the timetable: life (days) to shown (s), piece by piece
-      const life = [0, SPERMATOGENESIS_D, SPERMATOGENESIS_D + EPIDIDYMIS_D, SPERMATOGENESIS_D + EPIDIDYMIS_D + EMISSION_S_DRAWN / 86400, SPERMATOGENESIS_D + EPIDIDYMIS_D + (EMISSION_S_DRAWN + EJACULATION_S_DRAWN) / 86400];
+      // (testis, then epididymis: together the measured whole, so no stretch is counted twice)
+      const life = [0, TESTIS_D_COMPUTED, TO_EJACULATE_D, TO_EJACULATE_D + EMISSION_S_DRAWN / 86400, TO_EJACULATE_D + (EMISSION_S_DRAWN + EJACULATION_S_DRAWN) / 86400];
       const shownAt = [0, SHOWN_SPERMATOGENESIS_DRAWN, SHOWN_SPERMATOGENESIS_DRAWN + SHOWN_EPIDIDYMIS_DRAWN, SHOWN_SPERMATOGENESIS_DRAWN + SHOWN_EPIDIDYMIS_DRAWN + SHOWN_EMISSION_DRAWN, SHOWN_SPERMATOGENESIS_DRAWN + SHOWN_EPIDIDYMIS_DRAWN + SHOWN_EMISSION_DRAWN + SHOWN_EJACULATION_DRAWN];
       const shown = shownAt[4] + SHOWN_REST_DRAWN, at = (k: number) => shownAt[k] / shown;
       // the shared emission line, and where along it the ejaculatory duct begins (the seminal fluid joins) and the urethra (the prostate's)
@@ -491,7 +553,8 @@ function build(ctx: BodyCtx): BodyState[] | null {
         glow('Urethra', colourOver((t) => [1, 0.8, 0.5, 0.6 * pulse(at(3) - 0.01, at(4), 1)(t)]), 0.5),
         { kind: 'readout', items: [
           { label: 'Days', unit: '', values: Array.from({ length: 161 }, (_, k) => { const s = (k / 160) * shown; let i = 0; while (i < 3 && s > shownAt[i + 1]) i++; const u = Math.min(1, (s - shownAt[i]) / (shownAt[i + 1] - shownAt[i])); return Math.round(life[i] + (life[i + 1] - life[i]) * u); }) },
-          { label: 'Spermatogenesis', unit: 'days', text: `${SPERMATOGENESIS_D}` },
+          { label: 'To the ejaculate (measured)', unit: 'days', text: `${TO_EJACULATE_D} ± ${SPERMATOGENESIS_SD}` },
+          { label: 'In the testis (worked out)', unit: 'days', text: `${TESTIS_D_COMPUTED}` },
           { label: 'New round every', unit: 'days', text: `${NEW_CYCLE_D}` },
           { label: 'In epididymis', unit: 'days', text: `${EPIDIDYMIS_D}` },
           { label: 'Epididymal duct', unit: 'm', text: `${EPIDIDYMIS_M}` },
@@ -500,12 +563,12 @@ function build(ctx: BodyCtx): BodyState[] | null {
           { label: 'Prostate, others', unit: '% of semen', text: `${100 - SEMINAL_SHARE - SPERM_SHARE}` },
           { label: 'Semen, at least', unit: 'mL', text: `${SEMEN_ML}` },
           { label: 'Sperm, at least', unit: 'million', text: `${SPERM_EJ_M}` },
-        ], note: `Days follow the stages (OpenStax 27.1: about ${SPERMATOGENESIS_D} days to make a sperm, about ${EPIDIDYMIS_D} in the epididymis, as little as ${EPIDIDYMIS_MIN_D}; labelled sperm first in the ejaculate after ${SPERMATOGENESIS_D} ± ${SPERMATOGENESIS_SD} days, ${SPERMATOGENESIS_RANGE[0]} to ${SPERMATOGENESIS_RANGE[1]}, making and epididymis together, by heavy-water labelling, Misell 2006). Shares of semen: OpenStax (seminal vesicles, sperm); the rest by difference, mostly the prostate's. The bulbourethral glands are modelled (pea-sized, to published sizes) but take no part in this motion. Lower limits of semen (an ejaculate of at least ${SEMEN_ML} mL with at least ${SPERM_EJ_M} million sperm, ${SPERM_ML_M} million a mL): WHO laboratory manual, 6th edition 2021 (Campbell et al. 2021), Table 8.3.` },
+        ], note: `Days follow the stages. Measured: labelled sperm first in the ejaculate after ${TO_EJACULATE_D} ± ${SPERMATOGENESIS_SD} days (${SPERMATOGENESIS_RANGE[0]} to ${SPERMATOGENESIS_RANGE[1]}), making and epididymis together, by heavy-water labelling (Misell 2006); about ${EPIDIDYMIS_D} days in the epididymis, as little as ${EPIDIDYMIS_MIN_D} (OpenStax 27.1). Worked out: ${TO_EJACULATE_D} − ${EPIDIDYMIS_D} = ${TESTIS_D_COMPUTED} days in the testis (OpenStax gives ${SPERMATOGENESIS_D} for the testis alone, which with the epididymis would overshoot the measured whole). Shares of semen: OpenStax (seminal vesicles, sperm); the rest by difference, mostly the prostate's. The bulbourethral glands are modelled (pea-sized, to published sizes) but take no part in this motion. Lower limits of semen (an ejaculate of at least ${SEMEN_ML} mL with at least ${SPERM_EJ_M} million sperm, ${SPERM_ML_M} million a mL): WHO laboratory manual, 6th edition 2021 (Campbell et al. 2021), Table 8.3.` },
       ];
       const shownSec = (k: number) => shownAt[k + 1] - shownAt[k];
       const phases: MotionPhase[] = [
         { at: 0, name: 'Spermatogenesis in the seminiferous tubules', frame: scrotum, from: front, deeper: 'Testis@r',
-          text: `From puberty on, spermatogonia at the edge of each tubule divide by mitosis; some become primary spermatocytes, which go through meiosis (secondary spermatocytes, then haploid spermatids) and are remodelled into sperm (spermiogenesis), moving towards the lumen, held all the way by Sertoli cells. One round takes about ${SPERMATOGENESIS_D} days, and a new one starts about every ${NEW_CYCLE_D} days: ${SPERM_PER_DAY_M[0]} to ${SPERM_PER_DAY_M[1]} million sperm a day.` },
+          text: `From puberty on, spermatogonia at the edge of each tubule divide by mitosis; some become primary spermatocytes, which go through meiosis (secondary spermatocytes, then haploid spermatids) and are remodelled into sperm (spermiogenesis), moving towards the lumen, held all the way by Sertoli cells. From spermatogonium to the ejaculate takes about ${TO_EJACULATE_D} days (measured, ${TO_EJACULATE_D} ± ${SPERMATOGENESIS_SD}), so, less the epididymis, about ${TESTIS_D_COMPUTED} in the testis; a new round starts about every ${NEW_CYCLE_D} days: ${SPERM_PER_DAY_M[0]} to ${SPERM_PER_DAY_M[1]} million sperm a day.` },
         { at: at(1), name: 'Into the epididymis: maturing', frame: scrotum, from: front, deeper: 'Epididymis@r',
           text: `Sperm leave the tubules unable to swim. In the epididymis, a single coiled duct about ${EPIDIDYMIS_M} m long, they are moved along by its smooth muscle over about ${EPIDIDYMIS_D} days and gain the ability to swim; they are stored in its tail until ejaculation.` },
         { at: at(2), name: 'Emission: the ductus deferens', frame: boxOf([...R.out.slice(0, Math.max(2, Math.floor(R.out.length * 0.7)))], 0.04), from: [0.7, 0.1, 0.7],
@@ -517,7 +580,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       ];
       states.push({ key: 'sperm', name: 'Sperm: made and carried', motion: {
         kind: 'schematic', seconds: life[4] * 86400, shown, loop: true, uneven: true, span: 'From spermatogonium to ejaculation',
-        scale: `Each stage has its own pace: spermatogenesis, ${SPERMATOGENESIS_D} days in life, is shown in ${shownSec(0)} s; the epididymis, ${EPIDIDYMIS_D} days, in ${shownSec(1)} s; emission and ejaculation, seconds in life (about ${EMISSION_S_DRAWN} s and ${EJACULATION_S_DRAWN} s are drawn: no source opened gives them), in ${shownSec(2)} s and ${shownSec(3)} s.`,
+        scale: `Each stage has its own pace: spermatogenesis, about ${TESTIS_D_COMPUTED} days in the testis, is shown in ${shownSec(0)} s; the epididymis, ${EPIDIDYMIS_D} days, in ${shownSec(1)} s; emission and ejaculation, seconds in life (about ${EMISSION_S_DRAWN} s and ${EJACULATION_S_DRAWN} s are drawn: no source opened gives them), in ${shownSec(2)} s and ${shownSec(3)} s.`,
         note: `Schematic. The path is the atlas's: the centre lines of this body's ductus deferens, ejaculatory ducts and urethra; through the testis and epididymis it is drawn (the epididymis is a coiled duct about ${EPIDIDYMIS_M} m long, drawn here as a line down the organ). The days are cited; the glands' shares are OpenStax's (the prostate's by difference). Each dot stands for many millions of sperm or a share of a gland's fluid; the order in which the glands empty is not drawn. The bulbourethral glands are not in this atlas.`,
         phases: ordered(phases), tracks,
       } });
