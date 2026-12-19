@@ -698,7 +698,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       items: [
         { label: 'Upper motor neuron', unit: '', text: 'cortex → corticospinal tract' },
         { label: 'Lower motor neuron', unit: '', text: 'anterior horn → nerve → muscle' },
-        { label: 'UMN, hours–days', unit: '', text: 'flaccid, areflexic' },
+        { label: 'UMN, hours–days', unit: '', text: 'flaccid, reflexes ↓ or lost' },
         { label: 'UMN, days–months', unit: '', text: 'spastic, Babinski +' },
         { label: 'LMN, femoral cut', unit: '', text: 'flaccid, no jerk' },
         ...(toe ? [{ label: 'Big toe (+ up-going)', unit: '°', values: sample((t) => toeAt(w.ms(t)), N), digits: 0, sign: true }] : []),
@@ -713,7 +713,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { at: w.t(tapAt(2)), name: 'The reflex released: hyperreflexia, clonus', text: 'The knee jerk is now brisk and may repeat by itself (clonus); tone rises with the speed of a stretch (spasticity, clasp-knife). The lower motor neuron and the muscle are intact, so there is little wasting and no fasciculation.', frame: cordBox, from: [0.6, 0.1, 1] },
         { at: w.t(strokeAt(2)), name: 'Babinski sign: the big toe goes up', text: 'The same stroke now makes the big toe extend (up-going) and, in life, the other toes extend and fan: the Babinski sign, the extensor plantar response of a corticospinal lesion (Qu et al. 2020 found it in 33% of 351 people in the first week after an ischaemic stroke). Infants show it normally until the corticospinal tract matures. The toe is lifted by extensor hallucis longus (L5, deep fibular nerve; not drawn).', frame: footBox, from: [0.45, 0.12, 1] },
         { at: w.t(3 * W), name: 'Lower motor neuron lesion: the femoral nerve cut', text: 'The final common path is cut: here the femoral nerve in the thigh. The command passes the cortex, the tract and the anterior horn, and stops at the cut: nothing reaches the quadriceps. The same signs come from losing the anterior horn cells (poliomyelitis, spinal muscular atrophy) or the roots, but the quadriceps pool spans L2 to L4, so a lesion of one segment or one root only weakens the knee jerk; it takes the nerve, or all three, to abolish it.', frame: whole, from: [0.6, 0.1, 1] },
-        { at: w.t(tapAt(3)), name: 'No reflex: flaccid and wasting', text: 'The femoral nerve carries the spindle afferents too, so the Ia volley also stops at the cut: no knee jerk. Tone is low (flaccid), and the muscle wastes within weeks without its nerve; a cut nerve\'s muscle fibres fibrillate, seen only on EMG (visible twitches, fasciculations, come when the anterior horn cells themselves are dying, as in amyotrophic lateral sclerosis, which kills both neurons and mixes the two sets of signs). The sole is supplied by the tibial nerve, untouched: the plantar response stays flexor.', frame: cordBox, from: [0.6, 0.1, 1] },
+        { at: w.t(tapAt(3)), name: 'No reflex: flaccid and wasting', text: 'The femoral nerve carries the spindle afferents too, so the Ia volley also stops at the cut: no knee jerk. Tone is low (flaccid), and the muscle wastes within weeks without its nerve; a cut nerve\'s muscle fibres fibrillate, seen only on EMG (visible twitches, fasciculations, are most typical when the anterior horn cells themselves are dying, as in amyotrophic lateral sclerosis, which kills both neurons and mixes the two sets of signs). The sole is supplied by the tibial nerve, untouched: the plantar response stays flexor.', frame: cordBox, from: [0.6, 0.1, 1] },
       ],
     }));
   }
@@ -767,7 +767,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       items: [
         { label: 'Cut (drawn level)', unit: '', text: 'right half, T10' },
         { label: 'Right leg', unit: '', text: 'weak; no vibration' },
-        { label: 'Left leg', unit: '', text: 'no pain or heat' },
+        { label: 'Left leg', unit: '', text: 'no pain or temperature' },
         { label: 'Pain loss begins', unit: '', text: '1–2 segments lower' },
         { label: 'Right, at the level', unit: '', text: 'all lost; LMN' },
         { label: 'BSS among cord injuries', unit: '%', text: '1–4' },
