@@ -32,6 +32,7 @@ import { sample, through } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
 import { dist, farthest, middle, nearest, pointsOf, resample, route, STEP_DRAWN, type Step } from './paths.ts';
 import { headTurn, TURN_S_DRAWN } from './hearing.ts';
+import { aqueousState } from './aqueous.ts';
 
 // ---------------------------------------------------------------- measured values
 /** Accommodation, from far (6 m) to each young subject's own near point (14.5 to 20.9 cm): lens thickness increased 0.33 mm, anterior chamber depth decreased 0.31 mm, equatorial diameter decreased 0.32 mm, ciliary ring diameter decreased 0.44 mm, "with no ... forward ciliary body movement". measured: MRI, 15 emmetropes aged 19-29 (Kasthurirangan, Markwell, Atchison and Pope 2011, J Vis 11(3):19, "MRI study of the changes in crystalline lens shape with accommodation and aging in humans", abstract; https://doi.org/10.1167/11.3.19) */
@@ -45,7 +46,7 @@ const CORNEA_SHARE = 2 / 3;
 /** The pupillary light reflex, healthy adults (470 eyes, NPi-200 pupillometer): resting size 4.38 ± 0.80 mm, minimum 2.87 ± 0.49 mm, constriction 34.67 %, constriction velocity 2.74 ± 0.68 mm/s (maximum 4.16 ± 0.98), latency 0.23 ± 0.02 s, dilation velocity 1.13 ± 0.25 mm/s. measured (Rattan, Girgla, Mahajan and Prasher 2024, Indian J Ophthalmol 72:1611, "Measurement of dynamic pupillometry parameters in adult Indian population", abstract; https://pmc.ncbi.nlm.nih.gov/articles/PMC11668190/) */
 const PUPIL_REST_MM = 4.38, PUPIL_MIN_MM = 2.87, PLR_LAT_S = 0.23, PLR_CV_MM_S = 2.74, PLR_DV_MM_S = 1.13;
 /** The pupil in the dark: scotopic pupil diameter 5.63 ± 0.459 mm in healthy adults aged 19–40 (6.43 at 6–18, 4.95 at 41–75), automatic pupillometry after dark adaptation, 30 people per group. measured (Biçer, Zor and Küçük 2022, Indian J Ophthalmol, "Do static and dynamic pupillary parameters differ according to childhood, adulthood, and old age?", table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC9789821/). The widening runs at the dilation velocity of Rattan 2024 (above), measured after a light goes off */
-const PUPIL_DARK_MM = 5.63;
+export const PUPIL_DARK_MM = 5.63;
 /** The pattern-reversal visual evoked potential: "a positive mid occipital peak that occurs at a mean latency of 100 ms" (Sharma, Joshi, Singh and Kumar 2015, J Clin Diagn Res 9:CC12, abstract; https://pmc.ncbi.nlm.nih.gov/articles/PMC4572953/). Taken as the time by which the signal is in the primary visual cortex */
 const P100_MS = 100;
 /** The pathway facts (OpenStax Anatomy and Physiology 2e, 14.2 Central Processing, CC BY-NC-SA 4.0, cited for facts only: "the axons projecting from the medial side of the retina decussate at the optic chiasm ... the left field of view of each eye is processed on the right side of the brain"; https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing); the light reflex: optic nerve to the pretectal nucleus, to "the Edinger–Westphal nuclei in the oculomotor complex in both sides of the midbrain", oculomotor nerve, ciliary ganglion, acetylcholine onto the circular fibres; "Shining light in one eye will elicit constriction of both pupils" (OpenStax A&P 2e, 16.3 The Cranial Nerve Exam; https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam). The near reflex: convergence, contraction of the ciliary muscle and pupillary constriction, efferent limb the Edinger–Westphal nucleus and the oculomotor nerve (Motlagh and Geetha, Physiology, Accommodation, StatPearls 2022, abstract, read through Europe PMC; https://www.ncbi.nlm.nih.gov/books/NBK542189/). The narrowing of the pupil at near is driven by convergence more than by accommodation (Feil, Moser and Abegg 2017, Graefes Arch Clin Exp Ophthalmol 255:2247, abstract; https://doi.org/10.1007/s00417-017-3770-2) */
@@ -125,7 +126,7 @@ const fmt = (v: number, d = 0) => v.toFixed(d);
 const fin = (v: number, fb: number) => (Number.isFinite(v) ? v : fb);
 
 /** a lattice over a box, the move of each point worked out by `f` (x fastest, then y, then z) */
-function lattice(box: [Vec3, Vec3], f: (p: Vec3) => Vec3): { box: [Vec3, Vec3]; dims: [number, number, number]; values: Float32Array } {
+export function lattice(box: [Vec3, Vec3], f: (p: Vec3) => Vec3): { box: [Vec3, Vec3]; dims: [number, number, number]; values: Float32Array } {
   const size = sub(box[1], box[0]);
   const dims = size.map((s) => Math.max(4, Math.min(64, Math.round(s / LATTICE_DRAWN) + 1))) as [number, number, number];
   const values = new Float32Array(dims[0] * dims[1] * dims[2] * 3);
@@ -151,7 +152,7 @@ const litColours = (on: (t: number) => number, c: Vec3, a = 0.85): Rgba[] => Arr
 const window_ = (t0: number, t1: number, ramp = 0.02) => (t: number) => smooth((t - t0) / ramp) * (1 - smooth((t - t1) / ramp));
 
 // ---------------------------------------------------------------- one eye, measured from its meshes
-interface Eye {
+export interface Eye {
   side: 'l' | 'r';
   /** the middle of the lens, the optical axis (towards the cornea), two directions across it (e1 towards the body's left) */
   c: Vec3; a: Vec3; e1: Vec3; e2: Vec3;
@@ -217,7 +218,7 @@ function lightClock() {
   return { life, on, off, c0, d0, cum, shown, tOf, lifeAt, D: sample((t) => diam(lifeAt(t)), N) };
 }
 /** the box (body frame) of a stretch of an eye's axis, as wide as `rMax` all round */
-function cylBox(E: Eye, u0: number, u1: number, rMax: number): [Vec3, Vec3] {
+export function cylBox(E: Eye, u0: number, u1: number, rMax: number): [Vec3, Vec3] {
   const p0 = E.at(u0, 0), p1 = E.at(u1, 0), lo: Vec3 = [0, 0, 0], hi: Vec3 = [0, 0, 0];
   for (let i = 0; i < 3; i++) { const w = rMax * Math.sqrt(Math.max(0, 1 - E.a[i] ** 2)) + 0.0002; lo[i] = Math.min(p0[i], p1[i]) - w; hi[i] = Math.max(p0[i], p1[i]) + w; }
   return [lo, hi];
@@ -470,7 +471,7 @@ function buildEye(ctx: BodyCtx): BodyState[] | null {
         { at: tOf(off), name: 'Dark: the parasympathetic drive falls', text: 'With less light on the retina, the pretectal nuclei drive the Edinger–Westphal nuclei less: the sphincter relaxes. This relaxation does much of the widening in darkness; the sympathetic pull of the dilator adds to it.', frame: eyeBox, from: front },
         { at: tOf(off + PLR_LAT_S * 0.4), name: 'The dilator contracts (sympathetic, α₁)', text: `At the same time the sympathetic pathway fires: the third neuron, from the superior cervical ganglion, reaches the eye in the long ciliary nerves (orange dots) and releases noradrenaline on α₁ receptors of the dilator, which pulls the pupil's edge outwards (the iris lit orange). The pupil widens at about ${PLR_DV_MM_S} mm/s.`, frame: eyeBox, from: [-0.8, 0.3, 0.6] },
         { at: tOf(w1 - 0.2), name: 'Wide in the dark', text: `Adapted to the dark, a young adult's pupil is about ${PUPIL_DARK_MM} mm across (larger in children, smaller with age), letting in about ${fmt((PUPIL_DARK_MM / PUPIL_REST_MM) ** 2, 1)} times the light of the lit pupil (area goes with the diameter squared). In Horner syndrome, with the sympathetic pathway cut, the pupil stays small and widens late: the difference between the eyes is greatest in the dark.`, frame: eyeBox, from: front },
-        { at: tOf(on), name: 'Light again: back to the sphincter', text: `The light comes back: the light reflex narrows the pupil again at about ${PLR_CV_MM_S} mm/s (the sphincter: see the light reflex), and the dilator's drive falls. Phenylephrine (an α₁ agonist) widens the pupil by the dilator; tropicamide and atropine widen it by blocking the sphincter's muscarinic receptors; pilocarpine narrows it.`, frame: eyeBox, from: front },
+        { at: tOf(on), name: 'Light again: back to the sphincter', text: `The light comes back: the light reflex narrows the pupil again at about ${PLR_CV_MM_S} mm/s (the sphincter: see the light reflex), and the dilator's drive falls. Phenylephrine (an α₁ agonist) widens the pupil by the dilator; tropicamide and atropine widen it by blocking the sphincter's muscarinic receptors; pilocarpine narrows it. In an eye with a narrow angle, a widening pupil can close the drainage angle (angle-closure glaucoma: see the state Aqueous humour and glaucoma).`, frame: eyeBox, from: front },
       ],
       tracks,
     } });
@@ -673,6 +674,8 @@ function buildEye(ctx: BodyCtx): BodyState[] | null {
       tracks,
     } });
   }
+  // ---------------------------------------------------------------- 07 aqueous humour and glaucoma (aqueous.ts)
+  states.push(aqueousState(E, [...sclera, ...TEAR], CUT_HALF));
   return states;
 }
 

@@ -1616,6 +1616,20 @@ measured, the light and the signals are drawn.
   eye is not reshaped (a myopic eye is usually too long, and the text says so); the rays meet where the focus is computed,
   the spectacle lenses are drawn in section as dots. 6 shader slots (five cut-away pieces and the fovea's colour, red when
   the image there is a blur).
+- **Aqueous humour and glaucoma** (Eye, state 07, `web/src/bodymotion/aqueous.ts`; quiz "Vision: aqueous humour and
+  glaucoma"). Six **schematic** steps held 6 s, in a cutaway like the focusing state's (the vitreous body also taken
+  away): made by the epithelium of the ciliary processes (lit; about 80 % by active secretion, Göbel et al. 2011; two
+  cell layers, Jacob and Civan 1996); through the pupil into the anterior chamber; out at the angle by the trabecular
+  meshwork and the canal of Schlemm to the episcleral veins, and by the uveoscleral route (up to 50 % under 30: Merck);
+  open-angle glaucoma (less drained, the optic disc lit red, peripheral field lost); angle closure (pupillary block: the
+  pupil widened to the measured dark pupil, the peripheral iris bowed forwards by a drawn 0.8 mm field, iris bombé, the
+  angle shut; dilating drops and anticholinergics as triggers; iridotomy); the drugs by mechanism (less made: β-blockers,
+  carbonic anhydrase inhibitors, α₂ agonists; more drained: prostaglandin analogues, rho kinase inhibitors, pilocarpine).
+  Pressures: normal 10–21 mm Hg and acute closure 50–80 (Khazaeni et al., StatPearls), 15 ± 3 (Göbel); the example
+  pressures 28 and 60 mm Hg are drawn. Sources opened: Merck Manual Professional (Overview of Glaucoma, Angle-Closure
+  Glaucoma, the table of glaucoma drugs), OpenStax Pharmacology 38.4; StatPearls abstracts (Khazaeni et al., Tripathy and
+  Zeppieri) through Europe PMC. Drawn: every route of the fluid, the meshwork and the canal (a ring of marks: the atlas
+  has neither), the veins and the uveoscleral path, the iris's bow. 8 shader slots and one field.
 - **Organs added** (`ORGANS` in study.ts): **Visual pathway** (both eyeballs, optic nerves, chiasm, optic tracts, lateral
   geniculate bodies, superior colliculi, oculomotor nerves and their accessory nuclei, calcarine sulcus, cuneus, lingual
   gyrus). It is opened from the list (Browse, search) only: `noLadder: true` keeps it from becoming the first rung of the
@@ -1689,6 +1703,15 @@ and cortex. Two motions, `hearing` and `auditorypath`, in `web/src/bodymotion/he
   the drum the tests were poor (Behn et al. 2007). Drawn: the fork, the mastoid and the top of the skull where it is
   held (the skull is not in this organ), the routes through the air and the bone, the losses of the examples (30 and 45
   dB) and the loudness each ear hears (the cochleae's glow and a small graph). 3 shader slots.
+- **The audiogram: kinds of hearing loss** (Auditory pathway, state 03, `web/src/bodymotion/audiogram.ts`). Five example
+  right ears held 7 s each, each drawn from 250 Hz to 8 kHz as t goes: normal, conductive (an air–bone gap of about
+  30 dB, the stapes lit red), sensorineural (air and bone down together, the cochlea greyed), noise (the notch at 4 kHz,
+  better again at 8 kHz) and presbycusis (sloping down at the high pitches). Cited: a loss above 20 dB HL, normal 0 ± 10,
+  bone conduction tested to 4 kHz, the 4 kHz notch and its recovery at 8 kHz, noise above 85 dB, presbycusis at the high
+  pitches and significant once it reaches 2–4 kHz (Merck Manual Professional, Hearing Loss, opened); the air–bone gap
+  (Salmon et al., Audiogram Interpretation) and presbycusis (Cheslock and De Jesus), StatPearls abstracts. Every
+  threshold is drawn to those rules. The graph's y axis is drawn downwards as on a clinical audiogram, so the levels carry
+  a minus sign (the trace engine wants its minimum below its maximum). 2 shader slots.
 
 ### Motion of the body: the autonomic nervous system
 
@@ -1763,7 +1786,18 @@ list) and press play: `web/src/bodymotion/sleep.ts`, two **schematic** states; q
 - **02 A night: the hypnogram.** A drawn night of about eight hours in 60 s: five cycles of about 90 minutes (4–6 cycles
   averaging 90 min: Patel et al., StatPearls), N3 in the first half and REM periods lengthening into the morning (Wagner
   and Born 2008). The minutes are drawn to those rules, not recorded.
-- **Shader slots.** 4 (the thalamus and pons, each side).
+- **N1's slow eye movements.** In N1 the eyes swing slowly (a drawn 0.5 Hz sine at half a rapid eye movement's size,
+  on the EOG and turning the eyes): slow eye movements fill about 54 % of N1 (Pizza et al. 2011). REM's text adds the
+  cholinergic REM-on neurons of the upper pons (Yeomans 2012), drawn in the organ Neurotransmitter systems.
+- **03 Breathing in sleep: obstructive and central apnoea.** 120 s of life in 48 s: normal breathing; an obstructive
+  apnoea (airflow stops for a drawn 20 s while the effort grows; the soft palate, uvula and oropharynx recoloured red by
+  keys, the tongue lighter; then an arousal and big breaths); a central apnoea (effort and flow wax and wane and stop
+  together, the medulla lit). A drawn trace of airflow and of chest and belly effort. Cited: apnoea ≥ 10 s, hypopnoea a
+  ≥ 30 % fall for 10 s, AHI 5/15/30, 7 times more common with obesity, CPAP (Merck Manual Professional, Obstructive
+  Sleep Apnea, opened); collapse of the upper airway and its symptoms (Slowik et al., StatPearls); the pontomedullary
+  rhythm generator, waxing and waning, Cheyne–Stokes, opioids (Rana and Sankari, StatPearls). The airway's collapse
+  itself is not drawn. The organ now also holds the soft palate, uvula, nasopharynx, oropharynx and tongue.
+- **Shader slots.** 4 (the thalamus and pons, each side; the apnoea state: the medulla's two halves, the throat by keys).
 
 ### Motion of the body: neurotransmitter systems
 
@@ -1771,16 +1805,39 @@ Open the organ **Neurotransmitter systems** (the brainstem, thalamus, hypothalam
 pallidus, septal nuclei, hippocampus, amygdala, and the superior frontal, precentral and superior temporal gyri) and press
 play: `web/src/bodymotion/modulators.ts`, one **schematic** state, five steps held 7 s; quiz "Neurotransmitter systems".
 Dopamine (nigrostriatal to the putamen and caudate, mesolimbic to the nucleus accumbens, mesocortical to the prefrontal
-cortex, tuberoinfundibular from the arcuate nucleus to the median eminence, its dopamine carried to the pituitary in the portal blood), serotonin (raphe nuclei to the forebrain and cord), noradrenaline (locus
+cortex, tuberoinfundibular from the arcuate nucleus ending at the median eminence, a marker at the top of the pituitary's
+stalk, with a separate pink lane for the dopamine carried down the stalk in the portal blood to the anterior pituitary,
+lit; Guyton and Hall), serotonin (raphe nuclei to the forebrain and cord), noradrenaline (locus
 coeruleus to the cortex, hippocampus, thalamus, cerebellum and cord), acetylcholine (nucleus basalis to the cortex, the
-medial septum to the hippocampus), then disease and drugs (Parkinson, schizophrenia and antipsychotics, SSRIs, Alzheimer).
+medial septum to the hippocampus; the pedunculopontine and laterodorsal tegmental nuclei, Ch5–6, to the thalamus, REM-on:
+Yeomans 2012, Rahman and Tadi), then disease and drugs (Parkinson, schizophrenia and antipsychotics, SSRIs, Alzheimer).
 The atlas has none of the source nuclei: they are drawn white markers placed by rule on its parts (the front of the
-midbrain, the brainstem's midline, the top of the fourth ventricle's floor, below the globus pallidus), and so is the
+midbrain; the locus coeruleus 1.5 mm in front of the floor of the fourth ventricle, found on the atlas's ventricle at that
+height; the pontine raphe on the midline a quarter of the way from that floor to the middle of the pons, in the
+tegmentum rather than the basilar pons; the pedunculopontine and laterodorsal nuclei in front of the floor at the top of
+the ventricle; below the globus pallidus), and so is the
 nucleus accumbens; every projection is a drawn line. Sources (abstracts, read through Europe PMC): Mercuri et al. 1997,
 Sonne et al. (StatPearls, substantia nigra), Vincent and Solt 2023, Plaisance et al. 2024, Lieberman 2004, Bamalan et al.
 (StatPearls, serotonin), Khroud et al. (StatPearls, locus coeruleus), Cummings and Benson 1987, Schliebs and Arendt 2011.
-10 shader slots (the caudate, putamen, superior frontal gyrus and hippocampus of each side, the hypothalamus and the
-septal nuclei).
+11 shader slots (the caudate, putamen, superior frontal gyrus and hippocampus of each side, the hypothalamus, the
+anterior pituitary and the septal nuclei).
+
+### Motion of the body: language and the aphasias
+
+Open the organ **Language areas** (the lateral gyri of the left hemisphere, from the list) and press play:
+`web/src/bodymotion/language.ts`, one **schematic** state, seven steps held 7 s; quiz "Language: Broca, Wernicke and the
+aphasias". A heard word: the transverse temporal gyri (primary auditory cortex) → Wernicke's area (a spot on the hindmost
+35 % of the atlas's superior temporal gyrus, which is one mesh, and the temporal plane) → the arcuate fasciculus → Broca's
+area (the opercular and triangular parts of the inferior frontal gyrus, Brodmann 44 and 45) → the face area (a spot on
+the lowest 30 % of the precentral gyrus); a read word by the angular gyrus. Then Broca aphasia (non-fluent, understands,
+cannot repeat), Wernicke (fluent and empty, does not understand, cannot repeat; the lower division of the left middle
+cerebral artery), conduction (the supramarginal gyrus lit, the tract cut: cannot repeat; area Spt), global, and a step
+that sorts them by fluency, comprehension and repetition, with the transcortical aphasias (repetition kept). Sources
+(StatPearls abstracts read through Europe PMC): Le et al., Aphasia; Lui and Wroten, Wernicke Aphasia; Stinnett et al.,
+Neuroanatomy, Broca Area; Acharya and Wroten, Broca Aphasia; Acharya et al., Conduction Aphasia; and OpenStax A&P 2e 16.2
+(opened). Drawn: the arcuate fasciculus (a curve placed by rule and laid just outside the cortex so it can be seen; in
+life it runs in the white matter), the signal's dots and every lesion (a colour on the gyri, not a scan). 8 shader
+slots.
 
 ### Motion of the body: how to add one
 

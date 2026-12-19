@@ -84,7 +84,7 @@ export const STUDY: StudySystem[] = [
     key: 'nervous', label: 'Nervous system', aamc: '3A',
     blurb: 'Central nervous system (brain, spinal cord) and peripheral nerves. Know what each brain region does, the sympathetic and parasympathetic divisions, and how the eye and ear turn a stimulus into a signal.',
     // the muscles that the nerve signals (bodymotion/nerves.ts) end in are shown faintly, so they can be seen to contract
-    layers: { nervous: 1, integumentary: GHOST, muscular: NERVE_TARGETS_OPACITY }, only: { muscular: NERVE_TARGETS }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear', 'cranialnerves', 'nervesignals', 'motorlesions', 'hemisection', 'autonomic', 'hypothalamus', 'vision', 'darkadapt', 'refraction', 'visualpath', 'eyemoves', 'hearing', 'auditorypath', 'hearingloss', 'lumbarpuncture', 'sleep', 'neurotransmitters'],
+    layers: { nervous: 1, integumentary: GHOST, muscular: NERVE_TARGETS_OPACITY }, only: { muscular: NERVE_TARGETS }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear', 'cranialnerves', 'nervesignals', 'motorlesions', 'hemisection', 'autonomic', 'hypothalamus', 'vision', 'darkadapt', 'refraction', 'glaucoma', 'visualpath', 'eyemoves', 'hearing', 'auditorypath', 'hearingloss', 'lumbarpuncture', 'sleep', 'neurotransmitters', 'language'],
   },
   {
     key: 'endocrine', label: 'Endocrine system', aamc: '3A',
@@ -208,9 +208,11 @@ export const ORGANS: { label: string; refs: string[]; view?: View; sex?: 'm' | '
   // the ventricles and the venous sinuses, for the flow of cerebrospinal fluid (bodymotion/csf.ts): the brain itself is left out so that its cavities can be seen
   { label: 'Ventricles and CSF', refs: ['Lateral ventricle', 'Third ventricle', 'Aqueduct of midbrain', 'Fourth ventricle', 'Choroid plexus', "Central canal'", 'Septum pellucidum', 'Thalamus', 'Midbrain', 'Pons', 'Medulla oblongata', 'Superior sagittal sinus', 'Straight sinus', 'Transverse sinus', 'Sigmoid sinus', 'Internal jugular vein'], view: [0.8, 0.35, 0.6], noLadder: true },
   // the brainstem, thalamus, pineal and eyes, for sleep and the EEG (bodymotion/sleep.ts)
-  { label: 'Sleep and the EEG', refs: ['Thalamus', 'Hypothalamus', 'Pineal gland', 'Brainstem.g', 'Optic chiasm', 'Eyeball.g', 'Corpus callosum'], view: [1, 0.25, 0.45], noLadder: true },
+  { label: 'Sleep and the EEG', refs: ['Thalamus', 'Hypothalamus', 'Pineal gland', 'Brainstem.g', 'Optic chiasm', 'Eyeball.g', 'Corpus callosum', 'Soft palate', 'Uvula of palate', 'Oropharynx', 'Nasopharynx', 'Tongue'], view: [1, 0.25, 0.45], noLadder: true },
   // the brainstem, basal ganglia, septum, hippocampus and cortex, for the neurotransmitter systems (bodymotion/modulators.ts)
   { label: 'Neurotransmitter systems', refs: ['Brainstem.g', 'Thalamus', 'Hypothalamus', 'Hypophysis.g', 'Caudate nucleus', 'Putamen', 'Globus pallidus', 'Septal nuclei', 'Hippocampus', 'Amygdaloid body', 'Superior frontal gyrus', 'Precentral gyrus', 'Superior temporal gyrus (Lateral part)'], view: [0.85, 0.3, 0.6], noLadder: true },
+  // the left hemisphere's lateral gyri, for language and the aphasias (bodymotion/language.ts)
+  { label: 'Language areas', refs: ['Opercular part of inferior frontal gyrus@l', 'Triangular part of inferior frontal gyrus@l', 'Orbital part of  inferior frontal gyrus@l', 'Middle frontal gyrus@l', 'Superior frontal gyrus@l', 'Precentral gyrus@l', 'Postcentral gyrus@l', 'Supramarginal gyrus@l', 'Angular gyrus@l', 'Superior parietal lobule@l', 'Superior temporal gyrus (Lateral part)@l', 'Temporal plane@l', 'Transverse temporal gyri@l', 'Middle temporal gyrus@l', 'Inferior temporal gyrus@l', 'Temporal pole@l', 'Lateral occipital gyrus (Middle occipital gyrus*)@l', 'Insula (Subcentral gyrus and ant. and post. sulci*)@l'], view: [1, 0.15, 0.05], noLadder: true },
   // the lumbar spine with the end of the cord and the cauda equina, for a lumbar puncture (bodymotion/csf.ts, lumbar)
   { label: 'Lumbar puncture', refs: ['Vertebra T12', 'Vertebra L1', 'Vertebra L2', 'Vertebra L3', 'Vertebra L4', 'Vertebra L5', 'Intervertebral disc L3-L4', 'Intervertebral disc L4-L5', 'Cauda equina', 'Spinal dura', 'Central canal', 'Anterior horn of spinal cord', 'Posterior horn of spinal cord'], view: [1, 0.15, -0.35], noLadder: true },
   { label: 'Spine', refs: ['Vertebral column.g', 'Intervertebral symphysis.g'], view: [-1, 0.05, 0.25] },
@@ -648,6 +650,19 @@ export const TOPICS: QuizTopic[] = [
     motion: { key: 'body:vision:refraction', loop: true, phases: [] },
   },
   {
+    // aqueous humour and glaucoma (bodymotion/aqueous.ts, the eye's state glaucoma), asked on its phases. Göbel et al. 2011; Khazaeni et al. and
+    // Tripathy and Zeppieri (StatPearls); Merck Manual Professional, glaucoma pages and drug table (opened)
+    key: 'glaucoma', label: 'Vision: aqueous humour and glaucoma', view: [-1, 0.15, 0.25],
+    scene: ['Eyeball.g@r', 'Optic nerve (II)@r'],
+    items: [
+      { label: 'Ciliary processes', refs: ['Ciliary processes@r'], fact: 'Their two-layered epithelium secretes the fluid of the front of the eye into the posterior chamber; β-blockers, carbonic anhydrase inhibitors and α₂ agonists lower eye pressure by making it secrete less.', hide: ['Sclera@r', 'Cornea@r', 'Iris@r'], view: [-0.9, 0.3, 0.5], inside: true },
+      { label: 'Iris', refs: ['Iris@r'], fact: 'Pressed against the lens by a mid-dilated pupil, it traps fluid behind it, bows forwards and closes the drainage angle: an acute rise of pressure to 50–80 mm Hg that dilating drops can set off.' },
+      { label: 'Optic disc', refs: ['Optic disc@r'], fact: 'Becomes cupped as its nerve fibres are lost when eye pressure stays high for years in the open-angle kind of this disease, while the visual field shrinks from the edges unnoticed.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r'], view: [-0.5, 0.2, -1], inside: true },
+      { label: 'Cornea', refs: ['Cornea@r'], fact: 'Its back surface and the root of the iris form the angle where the fluid of the anterior chamber drains, through the trabecular meshwork into the canal of Schlemm.' },
+    ],
+    motion: { key: 'body:vision:glaucoma', loop: true, phases: [] },
+  },
+  {
     // what the hypothalamus does (no motion): a card for each structure it drives. Nuclei and their roles: Neuroscience Online (UTHealth Houston),
     // Section 4 ch. 1, opened (paraventricular, arcuate and supraoptic: neuroendocrine; suprachiasmatic: circadian timing, set by the retinohypothalamic
     // tract; ventromedial: appetite, body weight and insulin secretion; preoptic and anterior: autonomic). The lateral area as a feeding centre, leptin on
@@ -914,6 +929,20 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'Its tuberoinfundibular dopamine, carried to the pituitary, holds prolactin down: so drugs that block D2 receptors raise prolactin.' },
     ],
     motion: { key: 'body:modulators:systems', loop: true, phases: [] },
+  },
+  {
+    // language areas and the aphasias (bodymotion/language.ts), asked on its phases. Areas and aphasias: Le et al., Aphasia; Lui and Wroten, Wernicke
+    // Aphasia; Stinnett et al., Neuroanatomy, Broca Area; Acharya et al., Conduction Aphasia (StatPearls abstracts, read through Europe PMC)
+    key: 'language', label: 'Language: Broca, Wernicke and the aphasias', view: [1, 0.15, 0.05],
+    scene: ['Opercular part of inferior frontal gyrus@l', 'Triangular part of inferior frontal gyrus@l', 'Precentral gyrus@l', 'Supramarginal gyrus@l', 'Angular gyrus@l', 'Superior temporal gyrus (Lateral part)@l', 'Temporal plane@l', 'Transverse temporal gyri@l', 'Middle temporal gyrus@l', 'Middle frontal gyrus@l'],
+    items: [
+      { label: 'Broca\'s area (opercular and triangular parts of the inferior frontal gyrus)', refs: ['Opercular part of inferior frontal gyrus@l', 'Triangular part of inferior frontal gyrus@l'], fact: 'Brodmann areas 44 and 45 of the dominant hemisphere: damaged, speech becomes slow, effortful and telegraphic while comprehension is kept (an expressive, non-fluent aphasia).' },
+      { label: 'Wernicke\'s area (posterior superior temporal gyrus)', refs: ['Superior temporal gyrus (Lateral part)@l'], fact: 'Brodmann area 22, at the back of a temporal gyrus: damaged, speech stays fluent but makes little sense, comprehension and repetition fail, and the patient often does not notice the errors.' },
+      { label: 'Supramarginal gyrus', refs: ['Supramarginal gyrus@l'], fact: 'Curves round the end of the lateral fissure; under it runs the tract joining the receptive and expressive language areas, and a lesion here leaves speech fluent and comprehension good but repetition poor (conduction aphasia).' },
+      { label: 'Angular gyrus', refs: ['Angular gyrus@l'], fact: 'Relays written language from the visual cortex towards the receptive language area: reading passes through it.' },
+      { label: 'Primary auditory cortex (transverse temporal gyri)', refs: ['Transverse temporal gyri@l'], fact: 'Receives spoken language first, hidden in the lateral fissure, and passes it back to the receptive language area beside it.', view: [0.3, 1, -0.2] },
+    ],
+    motion: { key: 'body:language:areas', loop: true, phases: [] },
   },
   {
     key: 'endocrine', label: 'Endocrine glands', view: FRONT, ghost: ['integumentary'],
