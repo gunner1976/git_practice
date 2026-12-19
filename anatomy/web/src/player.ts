@@ -101,6 +101,12 @@ const GLSL_LIMBS = /* glsl */`
     float within = dx >= 0.0 ? 1.0 - smoothstep(e.x, e.x + 0.025, dx) : 1.0 - smoothstep(inner, inner + band, -dx);
     return within * (1.0 - smoothstep(e.y, e.y + 0.02, abs(dz))) * smoothstep(-0.04, 0.075, dot(p - sh.xyz, normalize(el.xyz - sh.xyz))) * (below ? 1.0 : 1.0 - smoothstep(0.10, 0.16, sh.y - p.y));
   }
+  // an arm's shoulder blade region (if it has one): behind its plane, outwards of the midline, between two heights
+  float moGirdleW(int L, vec3 p, float s) {
+    vec4 f = moLm(L, 43); if (f.x < 0.5) return 0.0;
+    vec4 a = moLm(L, 40), b = moLm(L, 41), c = moLm(L, 42);
+    return smoothstep(a.w, b.w, dot(p - a.xyz, b.xyz)) * smoothstep(c.x, c.x + c.y, p.x * s) * smoothstep(c.z - c.y, c.z, p.y) * (1.0 - smoothstep(c.w, c.w + c.y, p.y));
+  }
   // a part (the head and neck, the lower jaw): past its plane, within a width of its point side to side below a height, between heights
   float moPartW(int L, vec3 p) {
     vec4 a = moLm(L, 1), b = moLm(L, 2), c = moLm(L, 3);
@@ -202,16 +208,16 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
           if (L >= uMoLimbs) break;
           vec4 h = moLm(L, 0);
           int n = int(h.y + 0.5);
-          float m = 0.0;
+          float m = 0.0, g = 0.0;
           if (h.x > 1.5) m = moPartW(L, moW) * (1.0 - armAcc);
           else if (hair) m = 0.0;
-          else if (h.x > 0.5) { if (cont || zone != 2) m = moArmW(L, moW, h.w, own, zone == 1); if (!cont && zone == 0) n = int(moLm(L, 7).x + 0.5) + 1; armAcc = max(armAcc, m); }   // (what lies on the trunk follows the shoulder only, and only near it)
+          else if (h.x > 0.5) { if (cont || zone != 2) { m = moArmW(L, moW, h.w, own, zone == 1); g = moGirdleW(L, moW, h.w); } if (!cont && zone == 0) n = int(moLm(L, 7).x + 0.5) + 1; armAcc = max(armAcc, m); }   // (what lies on the trunk follows the shoulder only, and only near it; and the shoulder blade, if it turns: used only by arms with no inherited trunk hinges)
           else if (cont || zone != 1) m = moLegW(L, moW, h.w) * (1.0 - armHere);
-          if (m <= 0.0) continue;
+          if (m <= 0.0 && g <= 0.0) continue;
           for (int k = ${MAX_HINGES - 1}; k >= 0; k--) {                // the farthest joint first, each by its weight at rest: forward kinematics in the rest frame
             if (k >= n) continue;
             vec4 c = moLm(L, 8 + 3 * k), x = moLm(L, 9 + 3 * k);
-            float w = k > 0 ? m * smoothstep(c.w, x.w, dot(moW - c.xyz, moLm(L, 10 + 3 * k).xyz)) : m;
+            float w = k > 0 ? m * smoothstep(c.w, x.w, dot(moW - c.xyz, moLm(L, 10 + 3 * k).xyz)) : max(m, g);
             if (w <= 0.0) continue;
             float an = 0.5 * w * moCurve(float(${HINGE_ROW} + L * ${MAX_HINGES} + k), uMoT, h.z).r;
             vec4 rq = vec4(x.xyz * sin(an), cos(an));
@@ -307,7 +313,7 @@ interface FlowRun { mesh: THREE.InstancedMesh; n: number; paths: { p: Float32Arr
 interface SwapRun { meshes: OrganMesh[]; at: number[]; now: number }
 interface RigidRun { base: Kept[]; pivot: THREE.Vector3; axis: THREE.Vector3; angle: number; shift: THREE.Vector3 | null; curve: Curve }
 /** a limbs track as taken up: each limb's hinges (centre, axis, curve, and what each carries), its bones by depth, and how it tells what belongs to it */
-interface LimbRun { kind: 'leg' | 'arm' | 'part'; s: number; inherit: number; hinges: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; along: THREE.Vector3; from: number; to: number }[]; bones: { base: Kept; depth: number }[]; p: Float32Array }
+interface LimbRun { kind: 'leg' | 'arm' | 'part'; s: number; inherit: number; hinges: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; along: THREE.Vector3; from: number; to: number }[]; bones: { base: Kept; depth: number; turn?: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; shift?: [Curve, Curve, Curve]; per: number } }[]; p: Float32Array; girdle: boolean }
 interface FieldRun { lo: THREE.Vector3; size: THREE.Vector3; dims: [number, number, number]; values: Float32Array; curve: Curve; amount: number; mask: Uint8Array; tex: THREE.Data3DTexture }
 interface Kept { mesh: OrganMesh; position: THREE.Vector3; quaternion: THREE.Quaternion; scale: THREE.Vector3; color: THREE.Color; emissive: THREE.Color; culled: boolean }
 
@@ -540,7 +546,7 @@ export class MotionEngine {
       curveData.fill(0, r * W * 4, (r + 1) * W * 4);
       set(r, 0, [l.kind === 'arm' ? 1 : l.kind === 'part' ? 2 : 0, hinges.length, loop, s]);
       set(r, 7, [l.inherit ?? 0, 0, 0, 0]);
-      const p = new Float32Array(16);
+      const p = new Float32Array(28);
       if (l.kind === 'leg' && l.groin) {
         const a = P(l.groin.at), d = new THREE.Vector3(...l.groin.dir).normalize();
         set(r, 1, [a.x, a.y, a.z, l.groin.from * per]); set(r, 2, [d.x, d.y, d.z, l.groin.to * per]);
@@ -557,8 +563,14 @@ export class MotionEngine {
         pts.forEach((q, i) => { set(r, 1 + i, [q.x, q.y, q.z, i < 3 ? l.inner![i] * per : 0]); p.set([q.x, q.y, q.z, i < 3 ? l.inner![i] * per : 0], i * 4); });
         set(r, 5, [(l.outer ?? 0.1) * per, (l.depth ?? 0.075) * per, 0, 0]);
         region.union(new THREE.Box3().setFromPoints(pts).expandByScalar(0.16));
+        if (l.girdle) {
+          const g = l.girdle, a = P(g.at), d = new THREE.Vector3(...g.dir).normalize();
+          set(r, 40, [a.x, a.y, a.z, g.from * per]); set(r, 41, [d.x, d.y, d.z, g.to * per]); set(r, 42, [g.inner * per, g.band * per, g.below, g.above]); set(r, 43, [1, 0, 0, 0]);   // (after the hinges' texels, 8 to 8 + 3 × MAX_HINGES; texel 7 holds the inherited hinge count)
+          p.set([a.x, a.y, a.z, g.from * per, d.x, d.y, d.z, g.to * per, g.inner * per, g.band * per, g.below, g.above], 16);
+          region.union(new THREE.Box3(new THREE.Vector3(s > 0 ? 0 : -0.3, g.below - g.band, -0.3), new THREE.Vector3(s > 0 ? 0.3 : 0, g.above + g.band, 0.3)));
+        }
       }
-      const run: LimbRun = { kind: l.kind, s, inherit: l.inherit ?? 0, hinges: [], bones: [], p };
+      const run: LimbRun = { kind: l.kind, s, inherit: l.inherit ?? 0, hinges: [], bones: [], p, girdle: !!(l.girdle && l.kind === 'arm') };
       hinges.forEach((h, k) => {
         const c = P(h.centre), axis = new THREE.Vector3(...h.axis).normalize(), along = new THREE.Vector3(...(h.along ?? [0, -1, 0])).normalize();
         set(r, 8 + 3 * k, [c.x, c.y, c.z, (h.from ?? 0) * per]); set(r, 9 + 3 * k, [axis.x, axis.y, axis.z, (h.to ?? 0) * per]); set(r, 10 + 3 * k, [along.x, along.y, along.z, 0]);
@@ -569,7 +581,7 @@ export class MotionEngine {
       for (const ref of l.skin ?? []) for (const mesh of this.find(ref)) this.armSkin.set(mesh.userData.zid, mesh);
       for (const b of l.bones) for (const ref of b.parts) for (const mesh of this.find(ref)) {
         if (run.bones.some((x) => x.base.mesh === mesh)) continue;
-        run.bones.push({ base: keep(mesh), depth: Math.min(b.depth, hinges.length) }); this.limbBones.add(mesh.userData.zid);
+        run.bones.push({ base: keep(mesh), depth: Math.min(b.depth, hinges.length), turn: b.turn ? { c: P(b.turn.centre), axis: new THREE.Vector3(...b.turn.axis).normalize(), curve: b.turn.curve, shift: b.turn.shift, per } : undefined }); this.limbBones.add(mesh.userData.zid);
       }
       this.limbRuns.push(run);
     });
@@ -602,6 +614,7 @@ export class MotionEngine {
       return within * (1 - sm(e[1], e[1] + 0.02, Math.abs(dz))) * down * (below ? 1 : 1 - sm(0.10, 0.16, sh[1] - q.y));
     };
     const part = (r: LimbRun, q: THREE.Vector3) => { const a = r.p, lat = Math.max(1 - sm(a[8], a[8] + a[9], Math.abs(q.x - a[0])), sm(a[10] - a[9], a[10], q.y)); return sm(a[3], a[7], (q.x - a[0]) * a[4] + (q.y - a[1]) * a[5] + (q.z - a[2]) * a[6]) * lat * sm(a[11] - a[9], a[11], q.y); };
+    const girdle = (r: LimbRun, q: THREE.Vector3) => { if (!r.girdle) return 0; const a = r.p; return sm(a[19], a[23], (q.x - a[16]) * a[20] + (q.y - a[17]) * a[21] + (q.z - a[18]) * a[22]) * sm(a[24], a[24] + a[25], q.x * r.s) * sm(a[26] - a[25], a[26], q.y) * (1 - sm(a[27], a[27] + a[25], q.y)); };
     const cont = cls === classId('skin') || cls === classId('skin_in');
     let zone = 0, armHere = 0, armAcc = 0;
     const own = cont && !!zid && this.armSkin.has(zid);
@@ -609,13 +622,13 @@ export class MotionEngine {
     if (!cont && !zone) for (const r of this.limbRuns) if (r.kind === 'leg' && leg(r, centre) > 0.5) zone = 2;
     const q = _w2.copy(p);
     for (const r of this.limbRuns) {
-      let n = r.hinges.length, m = 0;
+      let n = r.hinges.length, m = 0, g = 0;
       if (r.kind === 'part') m = part(r, p) * (1 - armAcc);
       else if (hair) m = 0;
-      else if (r.kind === 'arm') { if (cont || zone !== 2) m = arm(r, p, own, zone === 1); if (!cont && !zone) n = r.inherit + 1; armAcc = Math.max(armAcc, m); } else if (cont || zone !== 1) m = leg(r, p) * (1 - armHere);
-      if (m <= 0) continue;
+      else if (r.kind === 'arm') { if (cont || zone !== 2) { m = arm(r, p, own, zone === 1); g = girdle(r, p); } if (!cont && !zone) n = r.inherit + 1; armAcc = Math.max(armAcc, m); } else if (cont || zone !== 1) m = leg(r, p) * (1 - armHere);
+      if (m <= 0 && g <= 0) continue;
       for (let k = n - 1; k >= 0; k--) {
-        const h = r.hinges[k], w = k ? m * sm(h.from, h.to, _v.copy(p).sub(h.c).dot(h.along)) : m;
+        const h = r.hinges[k], w = k ? m * sm(h.from, h.to, _v.copy(p).sub(h.c).dot(h.along)) : Math.max(m, g);
         if (w <= 0) continue;
         _q2.setFromAxisAngle(h.axis, w * read(h.curve, t, this.motion?.loop));
         q.sub(h.c).applyQuaternion(_q2).add(h.c);
@@ -793,6 +806,14 @@ export class MotionEngine {
     for (const r of this.limbRuns) for (const b of r.bones) {
       // every hinge above the bone, composed: p' = Q p + V, laid over the mesh's own place
       this.limbPose(r, b.depth, t, _Q, _V);
+      if (b.turn) {
+        // its own turn first (about a centre in the rest pose) and its own move, then the chain: p' = Q (R (p - c) + c + d) + V
+        _q2.setFromAxisAngle(b.turn.axis, read(b.turn.curve, t, m.loop));
+        _v.copy(b.turn.c).sub(_w2.copy(b.turn.c).applyQuaternion(_q2));
+        if (b.turn.shift) _v.add(_w2.set(read(b.turn.shift[0], t, m.loop), read(b.turn.shift[1], t, m.loop), read(b.turn.shift[2], t, m.loop)).multiplyScalar(b.turn.per));
+        _V.add(_v.applyQuaternion(_Q));
+        _Q.multiply(_q2);
+      }
       b.base.mesh.quaternion.copy(_Q).multiply(b.base.quaternion);
       b.base.mesh.position.copy(b.base.position).applyQuaternion(_Q).add(_V);
     }

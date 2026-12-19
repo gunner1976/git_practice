@@ -845,8 +845,17 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
 `web/src/bodymotion/muscleaction.ts` builds it; `web/src/bodymotion/muscledata.ts` is the table.
 
 - **A muscle's action.** The muscle is lit gold (a little even at rest, so it can be found); it contracts, glows and
-  thickens as its joint moves through the movement's normal range; it holds at the end and relaxes, and the joint comes
-  back. The other muscles that make the same movement glow green, the antagonists blue as they are stretched. The
+  thickens as its joint moves through the movement's normal range; it holds at the end, and the joint comes back. How
+  it comes back depends on gravity, standing in the anatomical position (`gravity` in the table): a limb raised against
+  gravity (shoulder flexion, extension and abduction, elbow flexion, hip flexion, extension and abduction, knee flexion,
+  and knee extension from sitting) is *lowered by the same muscle lengthening*: the third step is "Lowering
+  (eccentric)", the muscle stays gold at 0.6 of its lifting brightness (`ECCENTRIC_SHARE_DRAWN`: lengthening
+  contractions need less activation and lower firing rates, Duchateau and Enoka 2016, J Exp Biol 219:197; the share is
+  drawn) and only relaxes once the limb is back. A movement gravity makes by itself (shoulder adduction, elbow extension,
+  the neck's flexion, extension and side bend) says so: the muscle works as shown only against resistance, and the way
+  back is made by the antagonists. Otherwise the muscle relaxes and the antagonists bring the joint back. Every movement
+  follows the minimum-jerk profile of voluntary movement, 10u³ − 15u⁴ + 6u⁵ (Flash and Hogan 1985, J Neurosci 5:1688):
+  a bell-shaped speed, not the smoothstep used before. The other muscles that make the same movement glow green, the antagonists blue as they are stretched. The
   card above the player names what it moves (each movement with its normal range), what else it does, the muscles with
   it and against it, its nerve and root levels, origin and insertion. The chips are each movement it makes, then the
   range of motion of each joint it moves. The readout: the joint's angle, how much the muscle's ends come together (mm),
@@ -858,12 +867,14 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
   knee; ankle and foot: dorsiflexion, plantarflexion, inversion, eversion; neck: flexion, extension, side bend and turn
   each way), with every angle live and graphed. Labelled **computed**: the end angles are the published normal values;
   the way between them and the tempo are drawn.
-- **Coverage.** 92 muscles (or groups) in the table. 72 of them can be shown moving a joint (shoulder, elbow, forearm, wrist, hip, knee,
-  ankle and foot, neck); the others (fingers and thumb, toes, the shoulder blade, the trunk, the jaw) have their card,
-  with their actions in words and "cannot be moved here yet". Synergists and antagonists are worked out from the
+- **Coverage.** 112 muscles (or groups) in the table. 73 of them can be shown moving a joint (shoulder, elbow, forearm, wrist, hip, knee,
+  ankle and foot, neck; serratus anterior and trapezius as they turn the shoulder blade while the arm is raised); the
+  others (fingers and thumb, toes, the trunk, the jaw; the diaphragm and intercostals, moved by the breathing motion;
+  the muscles of the face, VII; the extraocular muscles, III, IV and VI; the tongue, XII; the pelvic floor and the
+  external anal sphincter, S2 to S4) have their card, with their actions and nerves in words. Synergists and antagonists are worked out from the
   table (who makes the same movement, who makes the opposite one), not typed in per muscle.
 - **Sources, said in the file.** Normal ranges: the AAOS values (1965, as goniometry texts reproduce them; the same as the
-  movement rig's except hip extension 30°, hip internal rotation 45°, knee flexion 135°, and the neck's 45/45/45/60°); not re-checked against an
+  movement rig's, which now uses the same AAOS values); not re-checked against an
   opened copy for this build, and a large measured sample (Soucie et al. 2011, abstract read) found real means differ
   from them with age and sex. Actions, origins and insertions: OpenStax A&P 2e (11.3, 11.5, 11.6) and the atlas's
   descriptions, in our words. Nerves and root levels: standard textbook values, cross-checked against the Wikipedia article on each
@@ -883,12 +894,45 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
   quadriceps from 90°, as from sitting).
 - **The thickening, computed roughly.** A muscle's ends are the two ends of its mesh along its long axis; the end beyond
   the joint is turned with the joint; its girth goes with √(length at rest ÷ length now), kept between 0.88 and 1.3, as
-  the movement rig does. That girth is a `field` (one for the muscle chosen, one for the first two antagonists), a smooth
+  the movement rig does. The change in cross-section is not spread evenly round the muscle: its deep side stays on the
+  bone, and three quarters of the change (on a log scale, `THICK_SHARE_DRAWN`) goes into its thickness away from the
+  bone, a quarter into its width (the direction, thicker more than wider, as ultrasound of a contracting biceps shows;
+  the share is drawn). That girth is a `field` (one for the muscle chosen, one for the first two antagonists), a smooth
   bulge at the middle of the belly that carries the skin with it. Shader slots: two fields and at most fourteen coloured
   structures (the chosen muscle first, then the antagonists, then the synergists).
-- **What is simplified, said in the player's note.** One joint at a time; bones turn whole about a fixed centre (no
-  gliding of joint surfaces); the shoulder blade does not turn, so raising the arm is shown to 120°, the shoulder joint's
-  own share of 180°; inversion and eversion turn the whole foot, talus too, about the ankle's centre; tendons and
+- **Joints as they move, measured on this body** (`web/src/bodymotion/patella.ts`, shared with the movement rig, and
+  exported for walking to adopt):
+  - *Raising the arm* goes to the full 180°. Past 30° the shoulder blade turns upwards on the chest, 2° for every 3° at
+    the shoulder joint (60° of blade and 120° of joint in all: the classic 2:1 rhythm over the whole movement, Inman
+    1944), about the movement rig's axis; the arm's limb track turns the blade
+    first and the shoulder joint then by the rest, so the arm's angle against the trunk is the one asked for. The
+    region that rides with the blade (its muscles and the skin over it, behind a plane 35° forward of the frontal plane
+    just in front of the blade, so the serratus on the ribs, the ribs and the lungs stay) is a new `girdle` region of
+    an arm limb in the engine (`Limb.girdle`, carried by the first hinge only). The collar bone follows the acromion as
+    a rigid track. Serratus anterior and trapezius, the blade's upward rotators, glow green with its turn.
+  - *The knee.* The kneecap is no longer welded to the shank: it tilts two thirds as far as the knee bends (Hamai et
+    al. 2013, Int Orthop 37:1477, nine knees), and it stays on the femur, its back square to the femur's surface (read
+    round the centre of a circle fitted to the groove, in the kneecap's strip, on this body's mesh), so it glides down
+    the groove and round under the end of the femur; a limbs track's bone may now have its own `turn` and `shift`
+    (`Limb.bones[].turn`). The patellar ligament (between its recorded footprints, 38 mm) is not held at its length:
+    with no femoral rollback in a fixed hinge the two cannot both hold, and the rig reports how far it would stretch
+    (`rig.kneecapAt`: 10 mm at 30°, 23 mm at 90°, 28 mm at 140° on this body; the kneecap's middle travels 11, 34 and
+    53 mm). The ligament is not a mesh in the atlas, so nothing on screen stretches; the number says how far this
+    fixed-hinge knee is from a real one. Solving for a ligament of fixed length instead was tried first: on this hinge it carried the
+    kneecap round behind the groove, into the condyles. The tibia turns inwards
+    about a vertical line through its medial condyle as the knee bends, 10° by 30° (drawn), then to 16.5° at 120° and
+    26.5° at 150° in men, 33.6° in women (Leszko et al. 2011, Clin Orthop 469:95, 72 knees, weight-bearing): read
+    backwards, the screw-home mechanism that locks the straight knee.
+  - *The elbow* bends about the line through the centres of the trochlea and the capitulum (spheres fitted to the
+    lowest 30 mm of the humerus): oblique, so the forearm's angle out from the arm (the carrying angle) closes as it
+    bends. On this body the straight forearm angles out only about 2° (radiographic normal 12.4 ± 1.3°, Shrestha et al.
+    2025): the scan's own posture, not changed.
+  - *The ankle and foot.* Dorsiflexion and plantarflexion turn about the talocrural axis, its lateral end 6.8° back and
+    7.0° down; inversion and eversion about the subtalar axis, 37.4° up from the horizontal and 18.0° medial (van den
+    Bogert et al. 1994, J Biomech 27:1477, 14 people), with the talus staying in the ankle.
+- **What is simplified, said in the player's note.** One joint at a time; bones turn whole about fixed centres (the
+  knee's condyles do not roll and slide; the shoulder blade follows one fixed axis, not the curve of the ribs); the
+  midfoot's share of inversion is not separated from the subtalar joint's; tendons and
   muscles do not slide over each other, so at the ends of a range soft tissue may pass into its neighbour (the armpit,
   behind the bent knee); the muscle's length is a straight line between its ends, not its path round the bone; the
   female body is given the same angles.
@@ -1659,8 +1703,8 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
 
 - **Joints and ranges.** Neck, trunk, and on each side shoulder, shoulder girdle, elbow, forearm, wrist, each finger,
   thumb, hip, knee, ankle and each toe, each with its anatomical degrees of freedom and range of motion in degrees
-  (typical healthy adult values, AAOS / Kapandji). The four fingers and the five toes can also be moved as a set. A pose can only hold values inside the range: asking the knee
-  for 400° gives 140°.
+  (the AAOS normal values, the same as the muscle-action table; the trunk, the girdle, the fingers and toes after Kapandji). The four fingers and the five toes can also be moved as a set. A pose can only hold values inside the range: asking the knee
+  for 400° gives 135°.
 - **Shoulder girdle.** The shoulder's angles are those of the arm against the trunk. Past the first 30° of raising
   the arm, the shoulder blade supplies two fifths of the movement, up to 60° of the full 180° (over the whole movement the classic 2:1
   rhythm), and the shoulder joint itself the rest (120°). The blade turns upwards about a point on its spine, on an
@@ -1702,7 +1746,12 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
   metatarsal heads, and so on. Pronation turns the radius about the line from its head to the head of the ulna.
 - **Tissue.** Every vertex follows a joint by a weight that depends only on where it lies in the rest pose; the
   joint's rotation is applied scaled by that weight, so tissue crossing a joint bends, and the spine's rotation is
-  spread over its vertebrae. Bones are rigid (one weight per bone; the kneecap rides with the shank). All soft
+  spread over its vertebrae. Bones are rigid (one weight per bone). The kneecap glides in the femoral groove on its
+  ligament and the tibia turns inwards as the knee bends (the screw-home mechanism read backwards); the elbow bends
+  about its oblique axis through the trochlea and the capitulum; the ankle bends about its oblique talocrural axis and
+  the foot inverts and everts about the subtalar axis (a new degree of freedom of the ankle, −15° to 35°, AAOS), the
+  talus staying in the ankle. These are measured on the bones' meshes the first time the body is posed, the same
+  rules as a muscle's action (see *Joints as they move*, under the muscle's action above). All soft
   tissue uses the same weights, so the pose is one continuous warp of space.
 - **Heel raise.** Ankle plantarflexion with equal toe extension; the body is moved so the forefoot stays planted, so
   the foot turns about the ball and the body rises. The panel reports the angle, how far the heel and the body rise,
@@ -1712,13 +1761,14 @@ what every shader needs: fibre direction and baked AO (`color`), tissue class an
 
 - **Muscle lengths.** For a muscle with recorded attachments, the origin-to-insertion distance is followed through
   the pose, each footprint carried by the bone it sits on (a head that inserts through a common tendon uses that
-  tendon's insertion; the quadriceps is measured over the kneecap with the arc it wraps round the femur). Select a
-  muscle to see its length at rest and now: bending the knee to 90° shortens semimembranosus by about 60 mm and
-  stretches rectus femoris by about 45 mm.
+  tendon's insertion; the quadriceps is measured to the kneecap at rest plus the way the kneecap glides down the
+  femoral groove, its excursion). Select a muscle to see its length at rest and now: bending the knee to 90° shortens
+  semimembranosus by about 62 mm and stretches rectus femoris by about 34 mm, the kneecap's glide down the femur on
+  this body (45 mm before the kneecap was given its own path, as an arc round the knee).
 - **Interactions.** Muscles that cross two joints limit one by the other: no pose may stretch the hamstrings, the
   rectus femoris or the gastrocnemius beyond the length they reach in a clinical reference posture (straight-leg
   raise to 85°, full knee flexion at a neutral hip, 10° of dorsiflexion with the knee straight). So hip flexion
-  stops at 85° with a straight knee and reaches 120° with a bent one; knee flexion stops near 130° with the hip
+  stops at 85° with a straight knee and reaches 120° with a bent one; knee flexion stops short of its 135° with the hip
   extended; dorsiflexion is 10° with a straight knee and 20° with a bent one. The slider says which muscle held it.
 
 Limits of this rig: it is a kinematic warp, not a simulation of soft tissue, and the armpit is where that shows.
@@ -1785,7 +1835,7 @@ follow exactly as they do for a slider (one continuous warp; the seam-free skin 
   concentric action: with gravity helping, lowering a limb is done by those muscles lengthening, which is not modelled.
   The muscles are named, not coloured on the body (colouring them would take a motion's shader slots).
 - **What is measured and what is typical.** The angles are the rig's anatomical angles, computed from the pose: not
-  measured on a person. The ranges they are held to are the typical healthy adult values of the rig (AAOS / Kapandji,
+  measured on a person. The ranges they are held to are the typical healthy adult values of the rig (AAOS, Kapandji where AAOS gives none,
   the table under *Joints and ranges* above): real people differ with age, sex and training (Soucie et al. 2011). The
   shoulder's 180° of raising includes the shoulder blade's share (2:1 rhythm after the first 30°).
 - **The pose stays.** While posing is on, no motion of the body is taken up (breathing, the heartbeat, walking, a

@@ -253,10 +253,17 @@ export interface Limb {
   /** a part: how far above its plane's point it may reach (metres; default 0.45), so that a whole trunk can be one part.
    *  What belongs to an arm of the same track is left to the arm (the arm's own chain should then begin with the part's hinges) */
   reach?: number;
-  /** the bones moved whole, each set with how many hinges of the chain carry it (1: the first alone) */
-  bones: { parts: string[]; depth: number }[];
+  /** the bones moved whole, each set with how many hinges of the chain carry it (1: the first alone); a set may also turn
+   *  by its own `turn` before the chain carries it (the kneecap gliding round the femoral groove: bodymotion/patella.ts) */
+  bones: { parts: string[]; depth: number; turn?: { centre: Vec3; axis: Vec3; curve: Curve; /** and a move after the turn, x, y and z over the cycle (metres) */ shift?: [Curve, Curve, Curve] } }[];
+  /** an arm: the region that rides with the shoulder blade (soft tissue and skin over and on it, behind a plane square to
+   *  `dir` through `at`, eased in from `from` to `to` metres along it; outwards of `inner` metres from the midline, eased over
+   *  `band`; between the heights `below` and `above`, eased over `band`). It is carried by the first hinge only (the blade's
+   *  upward turn), as the arm itself is */
+  girdle?: { at: Vec3; dir: Vec3; from: number; to: number; inner: number; band: number; below: number; above: number };
   /** an arm: how many of its first hinges are the trunk's (a `part` of the same track, listed after it), so that what
-   *  lies on the trunk near the shoulder is carried by those and the shoulder's first hinge only */
+   *  lies on the trunk near the shoulder is carried by those and the shoulder's first hinge only. (Not with `girdle`,
+   *  whose region rides the chain's first hinge) */
   inherit?: number;
 }
 export interface LimbsTrack {

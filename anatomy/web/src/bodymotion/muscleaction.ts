@@ -1,6 +1,7 @@
 /**
  * A muscle's action, and a joint's range of motion, on the whole body. Choose a muscle (its card: "Show action"): it
- * glows gold and thickens as it shortens and moves its joint through the normal range, then relaxes and the joint comes back;
+ * glows gold and thickens as it shortens and moves its joint through the normal range, holds, and the joint comes back
+ * (lowered by the same muscle lengthening, an eccentric contraction, where gravity opposed the lift; else by its antagonists);
  * the muscles that make the same movement glow green, those that make the opposite one (the antagonists) are
  * drawn blue as they are stretched. Or choose a joint: it is moved through each of its movements in turn, with the angle.
  *
@@ -25,8 +26,9 @@
  */
 import { sample, type Curve, type DeformTrack, type FieldTrack, type Hinge, type Limb, type LimbsTrack, type Motion, type MotionPhase, type Readout, type Track, type TraceTrack, type Vec3 } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
-import { ARM_REACH, GROIN_DRAWN, HAND_BONES, bounds, least, side as measureSide, type Side } from './gait.ts';
+import { ARM_REACH, GROIN_DRAWN, HAND_BONES, bounds, least, only, side as measureSide, type Side } from './gait.ts';
 import { GLENOHUMERAL_SHARE, JOINT_ROM, MOVES, MUSCLES, moveOf, movesOf, type DofKey, type JointKey, type Move, type MuscleEntry } from './muscledata.ts';
+import { carryingAngle, measureElbowAxis, measurePatella, patellaCurves, patellaTravel, tibialRotation, type PatellaPath } from './patella.ts';
 
 // ---------------------------------------------------------------- drawing choices
 /** where the joint eases from the part before it to the part after, metres either side of its centre (as walking: ./gait.ts) */
@@ -46,8 +48,27 @@ const ROM_SECONDS_DRAWN = 2, ROM_SHOWN_DRAWN = 4.5;
 /** the colours laid over the muscles (all of them red): the one chosen gold (a little lit before it contracts, so that it can be found), the others that make the movement green, the antagonists blue. Drawn */
 const PRIME_DRAWN: [number, number, number] = [1, 0.8, 0.12], SYN_DRAWN: [number, number, number] = [0.45, 0.95, 0.4], ANT_DRAWN: [number, number, number] = [0.2, 0.5, 1];
 const PRIME_REST_DRAWN = 0.3, PRIME_MAX_DRAWN = 0.85, SYN_MAX_DRAWN = 0.55, ANT_MAX_DRAWN = 0.6, GLOW_DRAWN = 0.35;
+/**
+ * Lowering a limb against gravity is the same muscle working while it lengthens (eccentric). It is drawn at this share of
+ * its brightness while lifting: for the same load a lengthening contraction needs less activation, "discharge rate is
+ * systematically lower during lengthening actions" and spinal and corticospinal excitability are reduced (Duchateau and
+ * Enoka 2016, J Exp Biol 219:197, abstract opened; https://doi.org/10.1242/jeb.123158). The share itself is drawn
+ */
+const ECCENTRIC_SHARE_DRAWN = 0.6;
+/** after the limb is back, the eccentric glow fades to rest over this share of the cycle. Drawn */
+const ECC_FADE_DRAWN = 0.05;
+/** the quadriceps, which pull on the kneecap */
+const QUADRICEPS = /^(Rectus femoris|Vastus (lateralis|medialis|intermedius)) muscle$/;
+/** the muscles that turn the shoulder blade upwards (lit with its turn when the arm is raised overhead) */
+const BLADE_ROTATORS = ['serratus-anterior', 'trapezius'];
 /** girth: kept between these (as the movement rig keeps it) */
 const GIRTH_MIN = 0.88, GIRTH_MAX = 1.3;
+/**
+ * The bulge is not the same all round: the muscle's deep side lies on the bone and stays there, and of the change in its
+ * cross-section (kept as its length changes) this share goes into its thickness away from the bone, the rest into its
+ * width. The direction (thicker more than wider) is what ultrasound of a contracting biceps shows; the share is drawn
+ */
+const THICK_SHARE_DRAWN = 0.75;
 /** the lattice of the thickening field: about this spacing, metres, and at most this many points a side. Drawn */
 const FIELD_STEP_DRAWN = 0.012, FIELD_MAX_DIM = 36;
 /** at most this many muscles coloured besides the one chosen, of each kind (shader slots: 16 in all, two for the fields) */
@@ -70,6 +91,14 @@ const len = (a: Vec3) => Math.hypot(a[0], a[1], a[2]);
 const unit = (a: Vec3): Vec3 => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const mid = (a: Vec3, b: Vec3): Vec3 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
 const smooth = (u: number) => { const x = Math.min(1, Math.max(0, u)); return x * x * (3 - 2 * x); };
+/**
+ * The way a joint goes from one angle to the next: the minimum-jerk profile, 10u^3 - 15u^4 + 6u^5. Flash and Hogan (1985,
+ * J Neurosci 5:1688, PMC6565116; abstract opened) showed that voluntary point-to-point arm movements are those that make
+ * the integrated squared jerk least, "unconstrained point-to-point motions are approximately straight with bell-shaped
+ * tangential velocity profiles"; this quintic is that least for a movement that starts and ends at rest (worked out here,
+ * for one joint's angle; their model is written for the hand in space). Computed
+ */
+const mj = (u: number) => { const x = Math.min(1, Math.max(0, u)); return x * x * x * (10 - 15 * x + 6 * x * x); };
 function turn(p: Vec3, c: Vec3, a: Vec3, angle: number): Vec3 {
   const v = sub(p, c), co = Math.cos(angle), si = Math.sin(angle), d = dot(a, v);
   const x: Vec3 = [a[1] * v[2] - a[2] * v[1], a[2] * v[0] - a[0] * v[2], a[0] * v[1] - a[1] * v[0]];
@@ -104,10 +133,28 @@ function axisOf(P: Float32Array): { a: Vec3; b: Vec3; r: number } | null {
 
 // ---------------------------------------------------------------- the joints, measured on this body
 interface Geo {
-  S: Side; sd: 'l' | 'r'; s: number;
+  S: Side; sd: 'l' | 'r'; s: number; sex: 'm' | 'f';
   radialHead: Vec3; ulnarHead: Vec3; heel: Vec3; toe: Vec3;
   neck: { low: Vec3; up: Vec3 } | null;
+  /** the elbow's oblique flexion axis through the trochlea and the capitulum (./patella.ts), and the carrying angle at rest, degrees */
+  elbow: { centre: Vec3; axis: Vec3; measured: boolean; carrying: number };
+  /** the kneecap's path in the femoral groove (./patella.ts), or null where the bones are not loaded */
+  patella: PatellaPath | null;
+  /** the shoulder girdle, measured on the clavicle and the scapula (as the movement rig sets it up: ../motion.ts) */
+  girdle: { sc: Vec3; ac: Vec3; blade: Vec3; axis: Vec3; plane: { at: Vec3; dir: Vec3; d0: number }; low: number; top: number } | null;
+  /** where the subtalar axis passes (through the sinus tarsi, below the middle of the talus) */
+  subtalar: Vec3;
 }
+/** The ankle's two axes (van den Bogert, Smith and Nigg 1994, J Biomech 27:1477, abstract opened; as the movement rig, ../motion.ts): the talocrural axis, its lateral end 6.8 degrees back and 7.0 down; the subtalar axis rising 37.4 degrees and running 18.0 degrees medial of the foot's long axis */
+const ANKLE_AXES_VDB = { talocruralBack: 6.8, talocruralDown: 7.0, subtalarRise: 37.4, subtalarMedial: 18.0 };
+/** the subtalar axis passes this share of the talus's height up from its lowest point. Drawn (as the movement rig) */
+const SUBTALAR_HEIGHT_DRAWN = 0.25;
+/** The shoulder blade's upward turn: about a fixed axis set this many degrees forward of the front-to-back line (the chord of its curved path round the ribs), as the movement rig has it (../motion.ts). Drawn there */
+const BLADE_AXIS_DRAWN = 50;
+/** The blade lies on the back of the ribs in a plane about this many degrees forward of the frontal plane; what lies behind a plane so turned, just in front of the blade (by `margin`, to take the subscapularis), rides with it. Drawn */
+const BLADE_PLANE_DRAWN = { deg: 35, margin: 0.022, ease: 0.015, inner: 0.05, band: 0.05, below: 0.06, above: 0.07 };
+/** Share of raising the arm that the shoulder blade makes: none over the first 30 degrees, then two fifths of the rest (2 of blade to every 3 at the shoulder joint), to 60 of 180 degrees: 2:1 of joint to blade over the whole movement, the classic rhythm (Inman 1944), as the movement rig has it (../motion.ts `girdleShare`) */
+const bladeShare = (raised: number) => Math.min(60, Math.max(0, (raised - 30) * 0.4));
 function geometry(ctx: BodyCtx, sd: 'l' | 'r'): Geo | null {
   const S = measureSide(ctx, sd);
   if (!S) return null;
@@ -121,7 +168,30 @@ function geometry(ctx: BodyCtx, sd: 'l' | 'r'): Geo | null {
   const body = (ref: string) => { const V = ctx.points(ref); if (V.length < 9) return null; const b = bounds(V), cut = b.lo[2] + 0.65 * (b.hi[2] - b.lo[2]); const F: number[] = []; for (let i = 0; i < V.length; i += 3) if (V[i + 2] >= cut) F.push(V[i], V[i + 1], V[i + 2]); return centroid(Float32Array.from(F)); };
   const c6 = body('Vertebra C6'), c7 = body('Vertebra C7'), atlas = ctx.points('Atlas (C1)');
   const neck = c6 && c7 && atlas.length >= 9 ? { low: mid(c6, c7), up: centroid(atlas) } : null;
-  return { S, sd, s: S.s, radialHead, ulnarHead, heel, toe, neck };
+  const s = S.s;
+  const ea = measureElbowAxis(P('Humerus'), s, S.elbow, S.shoulder, S.wrist);
+  const elbow = { centre: ea.measured ? ea.centre : S.elbow, axis: ea.axis, measured: ea.measured, carrying: carryingAngle(S.shoulder, S.elbow, S.wrist) };
+  const femur = P('Femur'), tibia = P('Tibia'), pat = P('Patella');
+  // the patellar ligament's recorded footprints (on the kneecap, on the tibial tuberosity), where they are loaded
+  const fo = P('Patellar ligament origin'), fi = P('Patellar ligament insertion');
+  const patella = femur.length >= 9 && tibia.length >= 9 && pat.length >= 9 ? measurePatella(femur, tibia, pat, S.knee, fo.length >= 3 && fi.length >= 3 ? { origin: centroid(fo), insertion: centroid(fi) } : null) : null;
+  // the girdle: the ends of the collar bone; the blade's centre midway between the acromioclavicular joint and the root of its spine
+  let girdle: Geo['girdle'] = null;
+  const clav = P('Clavicle'), scap = P('Scapula');
+  if (clav.length >= 9 && scap.length >= 9) {
+    const ac = least(clav, (x) => -x * s), sc = least(clav, (x) => x * s), sb = bounds(scap);
+    const upper = only(scap, (_x, y) => y > sb.lo[1] + 0.7 * (sb.hi[1] - sb.lo[1]) && y < sb.lo[1] + 0.85 * (sb.hi[1] - sb.lo[1]));
+    const root = upper.length >= 3 ? least(upper, (x) => x * s) : mid(ac, [s * 0.06, ac[1] - 0.05, ac[2]]);
+    const blade = mid(ac, root), r = (side: 'l' | 'r') => (side === 'r' ? 1 : -1) * BLADE_AXIS_DRAWN * DEG;
+    const a0: Vec3 = [0, 0, s], ang = r(sd), axis: Vec3 = [a0[0] * Math.cos(ang) + a0[2] * Math.sin(ang), 0, -a0[0] * Math.sin(ang) + a0[2] * Math.cos(ang)];
+    const pa = BLADE_PLANE_DRAWN.deg * DEG, dir: Vec3 = [s * Math.sin(pa), 0, -Math.cos(pa)];
+    // how far the blade's body (below its spine and the coracoid) reaches forwards along that plane's normal
+    let d0 = Infinity; for (let i = 0; i < scap.length; i += 3) if (scap[i + 1] < ac[1] - 0.04) d0 = Math.min(d0, scap[i] * dir[0] + scap[i + 2] * dir[2]);
+    girdle = { sc, ac, blade, axis, plane: { at: [0, 0, 0], dir, d0 }, low: sb.lo[1], top: ac[1] };
+  }
+  const talus = P('Talus'), tb = talus.length >= 9 ? bounds(talus) : null;
+  const subtalar: Vec3 = tb ? [(tb.lo[0] + tb.hi[0]) / 2, tb.lo[1] + SUBTALAR_HEIGHT_DRAWN * (tb.hi[1] - tb.lo[1]), (tb.lo[2] + tb.hi[2]) / 2] : S.ankle;
+  return { S, sd, s, sex: ctx.sex, radialHead, ulnarHead, heel, toe, neck, elbow, patella, girdle, subtalar };
 }
 
 /** which limb a degree of freedom belongs to, and its hinge (centre, axis, what it carries) on this body. `ref` is the side whose direction a neck movement counts as positive */
@@ -132,6 +202,8 @@ const LEG_ORDER: DofKey[] = ['hip.flex', 'hip.abd', 'hip.rot', 'kn.flex', 'an.df
 const NECK_ORDER: DofKey[] = ['nk.flex', 'nk.lat', 'nk.rot'];
 const X: Vec3 = [1, 0, 0], NX: Vec3 = [-1, 0, 0], DOWN: Vec3 = [0, -1, 0];
 const WHOLE = { from: -1, to: -0.99 };
+/** the tibia turns about a vertical line through its medial condyle (the medial pivot): this far medial of the knee's centre, metres. Drawn (the movement rig puts it a quarter of the tibia's width in) */
+const MEDIAL_PIVOT_DRAWN = 0.019;
 function hingeFor(dof: DofKey, g: Geo, curve: Curve, neckRef: number, level?: 'low' | 'up'): Hinge {
   const S = g.S, s = g.s, arm = unit(sub(S.elbow, S.shoulder)), fore = unit(sub(S.wrist, S.elbow)), hand = unit(sub(S.tip, S.wrist)), thigh = unit(sub(S.knee, S.hip));
   const h = (centre: Vec3, axis: Vec3, along?: Vec3, from?: number, to?: number): Hinge => ({ name: dof, centre, axis: unit(axis), curve, ...(along ? { along, from, to } : {}) });
@@ -139,7 +211,7 @@ function hingeFor(dof: DofKey, g: Geo, curve: Curve, neckRef: number, level?: 'l
     case 'sh.flex': return h(S.shoulder, NX);
     case 'sh.abd': return h(S.shoulder, [0, 0, s], arm, WHOLE.from, WHOLE.to);
     case 'sh.rot': return h(S.shoulder, mul(arm, s), arm, WHOLE.from, WHOLE.to);
-    case 'el.flex': return h(S.elbow, NX, fore, -ELBOW_EASE_DRAWN, ELBOW_EASE_DRAWN);
+    case 'el.flex': return h(g.elbow.centre, g.elbow.axis, fore, -ELBOW_EASE_DRAWN, ELBOW_EASE_DRAWN);   // (oblique: the carrying angle)
     case 'fa.pro': return h(g.radialHead, mul(unit(sub(g.ulnarHead, g.radialHead)), s), fore, 0.01, TWIST_DRAWN * len(sub(S.wrist, g.radialHead)));
     case 'wr.flex': return h(S.wrist, NX, hand, -WRIST_EASE_DRAWN, WRIST_EASE_DRAWN);
     case 'wr.dev': return h(S.wrist, [0, 0, s], hand, -WRIST_EASE_DRAWN, WRIST_EASE_DRAWN);
@@ -147,8 +219,12 @@ function hingeFor(dof: DofKey, g: Geo, curve: Curve, neckRef: number, level?: 'l
     case 'hip.abd': return h(S.hip, [0, 0, s], thigh, WHOLE.from, WHOLE.to);
     case 'hip.rot': return h(S.hip, mul(thigh, s), thigh, WHOLE.from, WHOLE.to);
     case 'kn.flex': return h(S.knee, X, DOWN, -KNEE_EASE_DRAWN, KNEE_EASE_DRAWN);
-    case 'an.df': return h(S.ankle, NX, DOWN, -ANKLE_EASE_DRAWN, ANKLE_EASE_DRAWN);
-    case 'an.inv': return h(S.ankle, mul(unit(sub(g.toe, g.heel)), -s), DOWN, -ANKLE_EASE_DRAWN, ANKLE_EASE_DRAWN);
+    case 'an.df': { const r = (d: number) => Math.tan(d * DEG); return h(S.ankle, [-1, s * r(ANKLE_AXES_VDB.talocruralDown), s * r(ANKLE_AXES_VDB.talocruralBack)], DOWN, -ANKLE_EASE_DRAWN, ANKLE_EASE_DRAWN); }   // (the talocrural axis, oblique)
+    case 'an.inv': {
+      // the subtalar axis: forwards, medially and up; inversion is a positive turn for the right foot (mirrored for the left)
+      const rise = ANKLE_AXES_VDB.subtalarRise * DEG, med = ANKLE_AXES_VDB.subtalarMedial * DEG, a: Vec3 = [-s * Math.sin(med) * Math.cos(rise), Math.sin(rise), Math.cos(med) * Math.cos(rise)];
+      return h(g.subtalar, s < 0 ? a : mul(a, -1), DOWN, -0.012, 0.012);
+    }
     default: {
       const n = g.neck!, axisUp = unit(sub(n.up, n.low)), c = level === 'up' ? n.up : n.low;
       const axis: Vec3 = dof === 'nk.flex' ? X : dof === 'nk.lat' ? [0, 0, -neckRef] : mul(axisUp, neckRef);
@@ -159,12 +235,19 @@ function hingeFor(dof: DofKey, g: Geo, curve: Curve, neckRef: number, level?: 'l
 
 /** the bones of each part of a limb, by side */
 const ARM_BONES = (sd: string) => ({ humerus: [`Humerus@${sd}`], ulna: [`Ulna@${sd}`], radius: [`Radius@${sd}`], hand: HAND_BONES.map((b) => `${b}@${sd}`) });
-const LEG_BONES = (sd: string) => ({ femur: [`Femur@${sd}`], shank: ['Tibia', 'Fibula', 'Patella'].map((b) => `${b}@${sd}`), foot: [`Bones of foot.g@${sd}`] });
+const LEG_BONES = (sd: string) => ({ femur: [`Femur@${sd}`], shank: ['Tibia', 'Fibula'].map((b) => `${b}@${sd}`), patella: [`Patella@${sd}`], talus: [`Talus@${sd}`], foot: [`Bones of foot.g@${sd}`] });
 const NECK_LOW_BONES = ['Axis (C2)', 'Vertebra C3', 'Vertebra C4', 'Vertebra C5', 'Vertebra C6', 'Hyoid bone'];
 const NECK_UP_BONES = ['Atlas (C1)', 'Cranium.g', 'Auditory ossicles.g', 'Mandible', 'Teeth.g'];
 
-/** A chain of hinges for one limb, from the trunk outwards, with the curve of each degree of freedom it needs (radians over the cycle). */
-function limbFor(kind: LimbKind, g: Geo, curves: Partial<Record<DofKey, Curve>>, neckRef: number): Limb {
+/** what a limb needs besides its own hinges: the shoulder blade's upward turn over the cycle (radians), when the arm is raised; and the clavicle's track to go with it */
+interface Extra { blade?: Curve }
+/**
+ * A chain of hinges for one limb, from the trunk outwards, with the curve of each degree of freedom it needs (radians over
+ * the cycle). The knee carries the tibia's turn about its own axis that goes with flexion (./patella.ts, the screw-home
+ * mechanism) and the kneecap glides round the femoral groove on its ligament; the elbow bends about its oblique axis; an
+ * arm that is raised turns the shoulder blade first (and the shoulder joint then supplies only the rest of the angle).
+ */
+function limbFor(kind: LimbKind, g: Geo, curves: Partial<Record<DofKey, Curve>>, neckRef: number, extra: Extra = {}): Limb {
   const zero = [0, 0];
   if (kind === 'neck') {
     const n = g.neck!, need = NECK_ORDER.filter((d) => curves[d]);
@@ -176,17 +259,52 @@ function limbFor(kind: LimbKind, g: Geo, curves: Partial<Record<DofKey, Curve>>,
       bones: [{ parts: NECK_LOW_BONES, depth: low.length }, { parts: NECK_UP_BONES, depth: low.length + up.length }] };
   }
   const order = kind === 'arm' ? ARM_ORDER : LEG_ORDER, need = order.filter((d, i) => i === 0 || curves[d]);
-  const hinges = need.map((d) => hingeFor(d, g, curves[d] ?? zero, neckRef));
-  const depth = (ds: DofKey[], before: number) => { let k = before; need.forEach((d, i) => { if (ds.includes(d)) k = Math.max(k, i + 1); }); return k; };
-  const sd = g.sd, S = g.S;
+  const chain: { key: string; h: Hinge }[] = [];
+  const S = g.S, sd = g.sd;
+  const blade = kind === 'arm' && extra.blade && g.girdle ? extra.blade : null;
+  if (blade && g.girdle) {
+    // the blade turns upwards about its own axis, carrying the arm; the shoulder joint turns back by as much about the same
+    // direction, so that the arm's angle against the trunk is the one asked for (the joint gives only the rest of it)
+    chain.push({ key: 'blade', h: { name: 'blade', centre: g.girdle.blade, axis: g.girdle.axis, curve: blade } });
+    chain.push({ key: 'unblade', h: { name: 'unblade', centre: S.shoulder, axis: g.girdle.axis, curve: blade.map((v) => -v), along: unit(sub(S.elbow, S.shoulder)), from: WHOLE.from, to: WHOLE.to } });
+  }
+  for (const d of need) {
+    const hg = hingeFor(d, g, curves[d] ?? zero, neckRef);
+    if (chain.length && !hg.along) { hg.along = unit(sub(S.elbow, S.shoulder)); hg.from = WHOLE.from; hg.to = WHOLE.to; }   // (after the blade's turn the shoulder joint carries the whole arm)
+    chain.push({ key: d, h: hg });
+    if (d === 'kn.flex') {
+      // the tibia's internal rotation with flexion (LESZKO, ./patella.ts), turned in the tibia's own frame before the knee bends it
+      const kc = curves['kn.flex']!, s = g.s;
+      chain.push({ key: 'kn.rot', h: { name: 'kn.rot', centre: [S.knee[0] - s * MEDIAL_PIVOT_DRAWN, S.knee[1], S.knee[2]], axis: [0, -s, 0], curve: kc.map((v) => tibialRotation(v / DEG, g.sex) * DEG), along: DOWN, from: -KNEE_EASE_DRAWN, to: KNEE_EASE_DRAWN } });
+    }
+  }
+  const hinges = chain.map((c) => c.h);
+  const depth = (ks: string[], before: number) => { let k = before; chain.forEach((c, i) => { if (ks.includes(c.key)) k = Math.max(k, i + 1); }); return k; };
   if (kind === 'arm') {
     const B = ARM_BONES(sd), dh = depth(['sh.flex', 'sh.abd', 'sh.rot'], 1), du = depth(['el.flex'], dh), dr = depth(['fa.pro'], du), dw = depth(['wr.flex', 'wr.dev'], dr);
-    return { kind: 'arm', side: sd, line: [S.shoulder, S.elbow, S.wrist, S.tip], inner: ARM_REACH.inner, outer: ARM_REACH.outer, depth: ARM_REACH.depth, skin: [`Regions of upper limb.g@${sd}`], hinges,
+    const limb: Limb = { kind: 'arm', side: sd, line: [S.shoulder, S.elbow, S.wrist, S.tip], inner: ARM_REACH.inner, outer: ARM_REACH.outer, depth: ARM_REACH.depth, skin: [`Regions of upper limb.g@${sd}`], hinges,
       bones: [{ parts: B.humerus, depth: dh }, { parts: B.ulna, depth: du }, { parts: B.radius, depth: dr }, { parts: B.hand, depth: dw }] };
+    if (blade && g.girdle) {
+      const G = g.girdle, P0 = BLADE_PLANE_DRAWN;
+      limb.bones.unshift({ parts: [`Scapula@${sd}`], depth: 1 });
+      limb.girdle = { at: [0, 0, 0], dir: G.plane.dir, from: G.plane.d0 - P0.margin - P0.ease, to: G.plane.d0 - P0.margin, inner: P0.inner, band: P0.band, below: G.low - P0.below, above: G.top + P0.above };
+    }
+    return limb;
   }
-  const B = LEG_BONES(sd), df = depth(['hip.flex', 'hip.abd', 'hip.rot'], 1), dk = depth(['kn.flex'], df), da = depth(['an.df', 'an.inv'], dk);
+  const B = LEG_BONES(sd), df = depth(['hip.flex', 'hip.abd', 'hip.rot'], 1), dk = depth(['kn.flex', 'kn.rot'], df), dt = depth(['an.df'], dk), da = depth(['an.df', 'an.inv'], dk);
+  // the kneecap: carried by the thigh, and turned round the femoral groove by the angle that keeps its ligament's length
+  const pc = g.patella && curves['kn.flex'] ? patellaCurves(g.patella, curves['kn.flex']) : null;
+  const pat = g.patella && pc ? { parts: B.patella, depth: df, turn: { centre: g.patella.middle, axis: X, curve: pc.turn, shift: pc.shift } } : { parts: B.patella, depth: dk };
   return { kind: 'leg', side: sd, groin: { at: S.hip, dir: unit([g.s * GROIN_DRAWN.out, -1, 0]), from: GROIN_DRAWN.from, to: GROIN_DRAWN.to }, hinges,
-    bones: [{ parts: B.femur, depth: df }, { parts: B.shank, depth: dk }, { parts: B.foot, depth: da }] };
+    bones: [{ parts: B.femur, depth: df }, { parts: B.shank, depth: dk }, pat, { parts: B.talus, depth: dt }, { parts: B.foot, depth: da }] };   // (the talus stays above the subtalar joint: listed before the rest of the foot, it keeps its own depth)
+}
+/** The clavicle turning at the sternoclavicular joint so that its outer end stays on the acromion as the blade turns (as the movement rig's `followAngle`): a rigid track. */
+function clavicleTrack(g: Geo, blade: Curve): Track | null {
+  const G = g.girdle; if (!G) return null;
+  const a0: Vec3 = [0, 0, g.s], u = sub(G.ac, G.sc), flat = (v: Vec3) => sub(v, mul(a0, dot(v, a0)));
+  const follow = (b: number) => { const v = sub(turn(G.ac, G.blade, G.axis, b), G.sc), A = flat(u), Bv = flat(v); const c: Vec3 = [A[1] * Bv[2] - A[2] * Bv[1], A[2] * Bv[0] - A[0] * Bv[2], A[0] * Bv[1] - A[1] * Bv[0]]; return Math.atan2(dot(a0, c), dot(A, Bv)); };
+  const ang = blade.map(follow), peak = ang.reduce((p, x) => (Math.abs(x) > Math.abs(p) ? x : p), 0) || 1;
+  return { kind: 'rigid', parts: [`Clavicle@${g.sd}`], pivot: G.sc, turn: mul(a0, peak), curve: ang.map((x) => x / peak) };
 }
 
 // ---------------------------------------------------------------- one repetition, and one movement of a range of motion
@@ -194,16 +312,16 @@ const N = 128;
 /** the angle (degrees) over one repetition: to the start, through the range, held, back, to rest */
 function rep(u: number, from: number, to: number) {
   const [a, b, c, d] = KEYS_DRAWN;
-  if (u < a) return from * smooth(u / a);
-  if (u < b) return from + (to - from) * smooth((u - a) / (b - a));
+  if (u < a) return from * mj(u / a);
+  if (u < b) return from + (to - from) * mj((u - a) / (b - a));
   if (u < c) return to;
-  if (u < d) return to + (from - to) * smooth((u - c) / (d - c));
-  return from * (1 - smooth((u - d) / (1 - d)));
+  if (u < d) return to + (from - to) * mj((u - c) / (d - c));
+  return from * (1 - mj((u - d) / (1 - d)));
 }
 /** how far through the movement: 0 at its start, 1 at its end */
-function progress(u: number) { const [a, b, c, d] = KEYS_DRAWN; return u < a ? 0 : u < b ? smooth((u - a) / (b - a)) : u < c ? 1 : u < d ? 1 - smooth((u - c) / (d - c)) : 0; }
+function progress(u: number) { const [a, b, c, d] = KEYS_DRAWN; return u < a ? 0 : u < b ? mj((u - a) / (b - a)) : u < c ? 1 : u < d ? 1 - mj((u - c) / (d - c)) : 0; }
 /** a helper set first and taken away last */
-function helperOn(u: number) { const [a, , , d] = KEYS_DRAWN; return u < a ? smooth(u / a) : u < d ? 1 : 1 - smooth((u - d) / (1 - d)); }
+function helperOn(u: number) { const [a, , , d] = KEYS_DRAWN; return u < a ? mj(u / a) : u < d ? 1 : 1 - mj((u - d) / (1 - d)); }
 const endsOf = (m: Move) => ({ from: m.from ?? 0, to: m.to ?? m.sign * m.range });
 
 /** where a movement is seen best from: the side for flexion and extension, the front for the rest */
@@ -257,17 +375,26 @@ const named = (w: Who[]) => [...new Set(w.map((x) => x.m.name.replace(/ \(.*\)$/
 // ---------------------------------------------------------------- the thickening of the muscles that change length
 interface Belly { a: Vec3; ax: Vec3; L: number; r: number }
 /** a field that swells (or thins) each muscle by its girth at each moment; one curve, that of the first muscle (the others scaled to it) */
-function thicken(ctx: BodyCtx, who: Who[], lengthAt: (a: Vec3, b: Vec3, u: number) => [Vec3, Vec3], ts: number[]): { field: FieldTrack | null; lens: number[][] } {
-  const bellies: { b: Belly; k: number[] }[] = [], lens: number[][] = [];
+function thicken(ctx: BodyCtx, who: Who[], lengthAt: (a: Vec3, b: Vec3, u: number, w?: Who) => [Vec3, Vec3], ts: number[], bones: [Vec3, Vec3][] = []): { field: FieldTrack | null; lens: number[][] } {
+  const bellies: { b: Belly; k: number[]; out: Vec3 | null }[] = [], lens: number[][] = [];
+  /** which way is away from the bone, square to the muscle's axis, at its middle: from the nearest of the limb's bone lines */
+  const outward = (m: Vec3, ax: Vec3): Vec3 | null => {
+    let best: Vec3 | null = null, bd = Infinity;
+    for (const [a, b] of bones) { const ab = sub(b, a), t = Math.min(1, Math.max(0, dot(sub(m, a), ab) / dot(ab, ab))), q = add(a, mul(ab, t)), d = len(sub(m, q)); if (d < bd) { bd = d; best = sub(m, q); } }
+    if (!best) return null;
+    const o = sub(best, mul(ax, dot(best, ax)));
+    return len(o) > 0.004 ? unit(o) : null;
+  };
   for (const w of who) {
     const P = new Float32Array(w.m.parts.flatMap((p) => Array.from(ctx.points(`${p}@${w.sd}`, 1500))));
     const A = axisOf(P);
     if (!A) { lens.push([]); continue; }
-    const L0 = len(sub(A.b, A.a)), ls = ts.map((u) => { const [p, q] = lengthAt(A.a, A.b, u); return len(sub(q, p)); });
+    const L0 = len(sub(A.b, A.a)), ls = ts.map((u) => { const [p, q] = lengthAt(A.a, A.b, u, w); return len(sub(q, p)); });
     lens.push(ls.map((l) => l - L0));
     const k = ls.map((l) => Math.min(GIRTH_MAX, Math.max(GIRTH_MIN, Math.sqrt(L0 / l))) - 1);
     if (k.every((x) => Math.abs(x) < 0.01)) continue;
-    bellies.push({ b: { a: A.a, ax: unit(sub(A.b, A.a)), L: L0, r: A.r }, k });
+    const ax = unit(sub(A.b, A.a));
+    bellies.push({ b: { a: A.a, ax, L: L0, r: A.r }, k, out: outward(add(A.a, mul(ax, L0 / 2)), ax) });
   }
   if (!bellies.length) return { field: null, lens };
   // one curve for the whole field: the largest change; each muscle's own size goes into the lattice at that muscle's share of it
@@ -281,15 +408,19 @@ function thicken(ctx: BodyCtx, who: Who[], lengthAt: (a: Vec3, b: Vec3, u: numbe
   for (let z = 0, i = 0; z < dims[2]; z++) for (let y = 0; y < dims[1]; y++) for (let x = 0; x < dims[0]; x++, i++) {
     const p: Vec3 = [lo[0] + ((hi[0] - lo[0]) * x) / (dims[0] - 1), lo[1] + ((hi[1] - lo[1]) * y) / (dims[1] - 1), lo[2] + ((hi[2] - lo[2]) * z) / (dims[2] - 1)];
     const d: Vec3 = [0, 0, 0];
-    for (const { b, k } of bellies) {
+    for (const { b, k, out } of bellies) {
       const share = k.reduce((p2, x2) => (Math.abs(x2) > Math.abs(p2) ? x2 : p2), 0) / peak;   // this muscle's largest change, against the lead's
       const v = sub(p, b.a), t = dot(v, b.ax) / b.L;
       if (t <= 0 || t >= 1) continue;
       const rv = sub(v, mul(b.ax, t * b.L)), dist = len(rv);
       if (dist < 1e-5 || dist >= b.r + 0.03) continue;
       // as the movement rig swells a muscle: most at the middle of the belly, carried out to the surface, fading just beyond it
-      const gain = peak * share * 4 * t * (1 - t) * Math.min(dist, b.r) * (1 - sm(b.r + 0.012, b.r + 0.03, dist)) / dist;
-      d[0] += rv[0] * gain; d[1] += rv[1] * gain; d[2] += rv[2] * gain;
+      const along = 4 * t * (1 - t) * (1 - sm(b.r + 0.012, b.r + 0.03, dist)), rc = mul(rv, Math.min(dist, b.r) / dist);
+      if (!out) { const gain = peak * share * along; d[0] += rc[0] * gain; d[1] += rc[1] * gain; d[2] += rc[2] * gain; continue; }
+      // away from the bone: the cross-section's area changes by (1 + k)^2, its thickness by that to THICK_SHARE_DRAWN, its width by the rest; the deep side stays on the bone
+      const area = (1 + peak * share) ** 2, ft = area ** THICK_SHARE_DRAWN - 1, fw = area ** (1 - THICK_SHARE_DRAWN) - 1;
+      const u = dot(rc, out), w = sub(rc, mul(out, u)), mv = add(mul(out, (u + b.r) * ft), mul(w, fw));
+      d[0] += mv[0] * along; d[1] += mv[1] * along; d[2] += mv[2] * along;
     }
     values.set(d, i * 3);
   }
@@ -318,7 +449,11 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
     helperText = ` ${hp.why.charAt(0).toUpperCase()}${hp.why.slice(1)}.`;
   }
   const kind = LIMB_OF[mv.dof];
-  limbs.push(limbFor(kind, g, curves, s));
+  // raising the arm: the shoulder blade turns upwards for its share (the 2:1 rhythm), the shoulder joint for the rest
+  const raise = (mv.dof === 'sh.flex' || mv.dof === 'sh.abd') && Math.max(from, to) > 30 && !!g.girdle;
+  const bladeDeg = (u: number) => (raise ? bladeShare(Math.max(0, angle(u))) : 0);
+  const blade = raise ? ts.map((u) => bladeDeg(u) * DEG) : undefined;
+  limbs.push(limbFor(kind, g, curves, s, { blade }));
   if (mv.helper?.other) {
     const hp = mv.helper, og = geo[other(sd)];
     limbs.push(limbFor(LIMB_OF[hp.dof], og, { [hp.dof]: ts.map((u) => helperOn(u) * hp.deg * DEG) }, og.s));
@@ -327,8 +462,13 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
   // the length of a muscle at each moment: the end past the joint turned with it (the joint's own hinge only)
   const hinge = limbs[0].hinges.find((h) => h.name === mv.dof)!;
   const distalDir: Vec3 = hinge.along ?? (kind === 'arm' ? unit(sub(g.S.elbow, g.S.shoulder)) : kind === 'leg' ? unit(sub(g.S.knee, g.S.hip)) : [0, 1, 0]);
-  const lengthAt = (a: Vec3, b: Vec3, u: number): [Vec3, Vec3] => {
-    const th = angle(u) * DEG, c = hinge.centre, ax = unit(hinge.axis);
+  const lengthAt = (a: Vec3, b: Vec3, u: number, w?: Who): [Vec3, Vec3] => {
+    const th = (angle(u) - bladeDeg(u)) * DEG, c = hinge.centre, ax = unit(hinge.axis);   // (raising the arm: the muscles on the blade shorten by the shoulder joint's share only)
+    // (the quadriceps pull on the kneecap: as the knee bends they lengthen by the way the kneecap glides down the femur, not by the turn of the shank)
+    if (hinge.name === 'kn.flex' && g.patella && w && w.m.parts.some((p) => QUADRICEPS.test(p))) {
+      const lower = a[1] < b[1], d = unit(lower ? sub(a, b) : sub(b, a)), t = patellaTravel(g.patella, Math.max(0, th));
+      return lower ? [add(a, mul(d, t)), b] : [a, add(b, mul(d, t))];
+    }
     const pa = dot(sub(a, c), distalDir), pb = dot(sub(b, c), distalDir), off = (hinge.from ?? 0) < -0.5 ? 0 : hinge.from ?? 0;   // (a hinge that carries the whole limb: what lies past its centre)
     const ta = pa > off + 0.005 ? turn(a, c, ax, th) : a, tb = pb > off + 0.005 ? turn(b, c, ax, th) : b;
     return [ta, tb];
@@ -338,31 +478,46 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
   const same = [...movers(mv, sd, true), ...movers(mv, sd, false)].filter((w) => !(w.m === entry && (w.sd === sd || both.length)));
   const opp = opposite(mv, sd), ant = movers(opp.mv, opp.sd, true);
   const antagonists = (ant.length ? ant : movers(opp.mv, opp.sd, false)).filter((w) => w.m !== entry || w.sd !== sd);
-  const syn = dedupe(same).slice(0, MAX_SYN), antL = dedupe(antagonists).slice(0, MAX_ANT);
+  const rotators = raise ? BLADE_ROTATORS.map((k) => MUSCLES.find((m) => m.key === k)!).filter((m) => m && m !== entry).map((m) => ({ m, sd })) : [];
+  const syn = dedupe(same).filter((w) => !rotators.some((r) => r.m === w.m)).slice(0, MAX_SYN), antL = dedupe(antagonists).slice(0, MAX_ANT);
   const lvl = ts.map(progress);
+  // the muscle chosen: concentric while it lifts, held, then (against gravity) still working as it lengthens to lower the limb
+  const ecc = mv.gravity === 'against', [, , kc, kd] = KEYS_DRAWN;
+  const act = (u: number) => (!ecc || u < kc ? progress(u) : u < kd ? ECCENTRIC_SHARE_DRAWN + (1 - ECCENTRIC_SHARE_DRAWN) * (1 - mj((u - kc) / (ECC_FADE_DRAWN))) : ECCENTRIC_SHARE_DRAWN * (1 - mj((u - kd) / ECC_FADE_DRAWN)));
   const tracks: Track[] = [{ kind: 'limbs', limbs } as LimbsTrack];
-  const thickPrime = thicken(ctx, [self, ...both], lengthAt, ts), thickAnt = thicken(ctx, antL.slice(0, 2), lengthAt, ts);
+  if (blade) { const c = clavicleTrack(g, blade); if (c) tracks.push(c); }
+  const boneLines: [Vec3, Vec3][] = kind === 'arm' ? [[g.S.shoulder, g.S.elbow], [g.S.elbow, g.S.wrist]] : kind === 'leg' ? [[g.S.hip, g.S.knee], [g.S.knee, g.S.ankle]] : [];
+  // (a muscle that turns the blade does not cross the shoulder joint: its change of length is not the joint's, and is not drawn)
+  const onBlade = BLADE_ROTATORS.includes(entry.key);
+  const thickPrime = onBlade ? { field: null, lens: [] as number[][] } : thicken(ctx, [self, ...both], lengthAt, ts, boneLines), thickAnt = thicken(ctx, antL.slice(0, 2), lengthAt, ts, boneLines);
   if (thickPrime.field) tracks.push(thickPrime.field);
   if (thickAnt.field) tracks.push(thickAnt.field);
-  for (const w of [self, ...both]) for (const p of w.m.parts) tracks.push(colourTrack(`${p}@${w.sd}`, PRIME_DRAWN, lvl.map((l) => PRIME_REST_DRAWN + (PRIME_MAX_DRAWN - PRIME_REST_DRAWN) * l)));
+  for (const w of [self, ...both]) for (const p of w.m.parts) tracks.push(colourTrack(`${p}@${w.sd}`, PRIME_DRAWN, ts.map((u) => PRIME_REST_DRAWN + (PRIME_MAX_DRAWN - PRIME_REST_DRAWN) * act(u))));
+  // the blade's rotators glow with its turn (and, lowering, at the eccentric share)
+  for (const w of rotators) for (const p of w.m.parts.slice(0, 1)) tracks.push(colourTrack(`${p}@${w.sd}`, SYN_DRAWN, ts.map((u) => SYN_MAX_DRAWN * (bladeDeg(u) / 60) * (u > kc ? ECCENTRIC_SHARE_DRAWN : 1))));
   for (const w of antL) for (const p of w.m.parts.slice(0, 2)) tracks.push(colourTrack(`${p}@${w.sd}`, ANT_DRAWN, lvl.map((l) => ANT_MAX_DRAWN * l)));
-  for (const w of syn) for (const p of w.m.parts.slice(0, 2)) tracks.push(colourTrack(`${p}@${w.sd}`, SYN_DRAWN, lvl.map((l) => SYN_MAX_DRAWN * l)));
-  // keep within the shader's slots: the fields first, then the muscle chosen, the antagonists, the synergists
+  for (const w of syn) for (const p of w.m.parts.slice(0, 2)) tracks.push(colourTrack(`${p}@${w.sd}`, SYN_DRAWN, ts.map((u) => SYN_MAX_DRAWN * (ecc ? act(u) : progress(u)))));
+  // keep within the shader's slots: the fields first, then the muscle chosen, the blade's rotators, the antagonists, the synergists
   let slots = 0; const kept = tracks.filter((t) => (t.kind === 'deform' || t.kind === 'field' ? ++slots <= 16 : true));
   const dL = thickPrime.lens[0] ?? [];
   const sideName = sideWord(mv.joint === 'neck' && mv.toward ? (mv.toward === 'same' ? sd : other(sd)) : sd);
+  const knee = kind === 'leg' && curves['kn.flex'] ? curves['kn.flex'] : null;
   const items: Readout[] = [
     { label: DOF_LABEL(mv.dof, sideWord(sd)), unit: '°', values: ts.map(angle), sign: true },
+    ...(raise ? [{ label: 'of it, shoulder blade (upward turn)', unit: '°', values: ts.map(bladeDeg) }, { label: 'of it, shoulder joint', unit: '°', values: ts.map((u) => angle(u) - bladeDeg(u)) }] as Readout[] : []),
+    ...(knee && g.patella ? [{ label: 'Kneecap, glide down the femur', unit: 'mm', values: knee.map((v) => patellaTravel(g.patella!, v) * 1000) }] as Readout[] : []),
+    ...(knee ? [{ label: 'Tibia, internal rotation', unit: '°', values: knee.map((v) => tibialRotation(v / DEG, g.sex)), digits: 1 }] as Readout[] : []),
+    ...(mv.joint === 'elbow' ? [{ label: 'Carrying angle at rest (this body)', unit: '°', text: g.elbow.carrying.toFixed(0) }] as Readout[] : []),
     ...(dL.length ? [{ label: `${entry.name.replace(/ \(.*\)$/, '').replace(/,.*$/, '')}, end to end`, unit: 'mm', values: dL.map((v) => v * 1000), sign: true } as Readout] : []),
     { label: `Normal range (${lower(mv.name.replace(/^(Shoulder|Elbow|Forearm|Wrist|Hip|Knee|Ankle|Foot|Neck) /, ''))})`, unit: '', text: rangeText(mv) },
     { label: 'Shown', unit: '°', text: `${Math.abs(from)} → ${Math.abs(to)}` },
   ];
   tracks.length = 0; tracks.push(...kept);
-  tracks.push({ kind: 'readout', items, note: `The angle is the joint's, as shown (${Math.abs(from)}° to ${Math.abs(to)}°); the normal range is the AAOS value. The change in length is computed on this body between the two ends of the muscle's mesh as the joint turns (a straight line, not the path round the bone): it drives how much the muscle thickens.` } as Track);
+  tracks.push({ kind: 'readout', items, note: `The angle is the joint's, as shown (${Math.abs(from)}° to ${Math.abs(to)}°); the normal range is the AAOS value.${raise ? ' The shoulder blade\'s share follows the 2:1 rhythm.' : ''}${knee ? ' The kneecap\'s glide is computed on this body (its tilt from Hamai 2013; it stays on this femur\'s surface); the tibia\'s rotation is from in-vivo measurements (Leszko 2011).' : ''} The change in length is computed on this body between the two ends of the muscle's mesh as the joint turns (a straight line, not the path round the bone): it drives how much the muscle thickens.` } as Track);
   tracks.push({ kind: 'trace', title: JOINT_LABEL[mv.joint], x: { label: 'Repetition', unit: '%', min: 0, max: 100 }, y: { label: 'angle', unit: '°', min: Math.min(0, from * sgn, to * sgn) - 10, max: Math.max(0, from * sgn, to * sgn) + 10 }, height: 84,
     marks: [{ y: 0, label: '' }, ...(mv.range ? [{ y: mv.sign * mv.range * sgn, label: `normal ${mv.sign * mv.range > 0 ? '' : '−'}${mv.range}°` }] : [])],
-    series: [{ name: mv.name, color: COLS[0], values: ts.map(angle) }] } as TraceTrack);
-  const primeN = named(movers(mv, sd, true)), synN = named(syn).filter((n) => n !== entry.name.replace(/ \(.*\)$/, '')), antN = named(antL);
+    series: [{ name: mv.name, color: COLS[0], values: ts.map(angle) }, ...(raise ? [{ name: 'shoulder blade', color: COLS[1], values: ts.map(bladeDeg) }] : [])] } as TraceTrack);
+  const primeN = named(movers(mv, sd, true)), synN = named([...syn, ...rotators]).filter((n) => n !== entry.name.replace(/ \(.*\)$/, '')), antN = named(antL);
   const isPrime = entry.prime.includes(mv.key);
   const toWord = mv.joint === 'neck' && mv.toward ? ` to the ${sideName}` : '';
   const shown = mv.why ? ` (${mv.why})` : '';
@@ -370,17 +525,25 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
   const own = centroid(new Float32Array(entry.parts.flatMap((p) => Array.from(ctx.points(`${p}@${sd}`, 400)))));
   const jc = kind === 'neck' ? g.neck!.low : { shoulder: g.S.shoulder, elbow: g.S.elbow, forearm: g.S.elbow, wrist: g.S.wrist, hip: g.S.hip, knee: g.S.knee, ankle: g.S.ankle, neck: g.S.shoulder }[mv.joint];
   const view = viewOf(mv, s, own[2] < jc[2] - 0.005);
+  const short = entry.name.replace(/ \(.*\)$/, '');
+  const antWords = antN.length ? `the antagonist${antN.length > 1 ? 's' : ''} (${list(antN)})` : 'the opposing muscles';
+  const gravityNote = mv.gravity === 'with' ? ` As shown, standing, gravity makes this movement: ${antWords} lengthen${antN.length > 1 ? '' : 's'} under control (eccentric) and ${short} is quiet. ${short} makes it concentrically, as lit here, only against resistance: pushing up from a chair, a press, a pull-down, or lying face down.` : '';
+  const kneeNote = knee ? ` The tibia also turns inwards on the femur as the knee bends (most in the first 30°; ${tibialRotation(Math.abs(to), g.sex).toFixed(0)}° by ${Math.abs(to)}°): read the other way, as the knee straightens, it turns outwards and locks (the screw-home mechanism; popliteus unlocks it). The kneecap glides down the femoral groove on its ligament${g.patella ? ` (${(patellaTravel(g.patella, Math.abs(to) * DEG) * 1000).toFixed(0)} mm by ${Math.abs(to)}°)` : ''}, tilting two thirds as far as the knee bends (Hamai 2013).` : '';
+  const elbowNote = mv.joint === 'elbow' && g.elbow.measured ? ` The elbow bends about the line through the trochlea and the capitulum, which is not square to the humerus: straight, the forearm angles out (${g.elbow.carrying.toFixed(0)}° on this body, the carrying angle); bent, it comes up onto the arm.` : '';
+  const bladeNote = raise ? ` Past 30°, the shoulder blade turns upwards on the chest (serratus anterior and trapezius), 2° for every 3° at the shoulder joint (2:1 of joint to blade over the whole 180°): ${bladeShare(Math.abs(to)).toFixed(0)}° of the ${Math.abs(to)}°.` : '';
   const phases: MotionPhase[] = [
     { at: 0, name: from || mv.helper ? 'Getting into position' : 'Ready', look: [...LOOK[mv.joint](sd), ...entry.parts.map((p) => `${p}@${sd}`)], from: view,
       text: `${entry.name} (${sideWord(sd)}), ${isPrime ? 'a prime mover' : 'a helper (synergist)'} of ${lower(mv.name)}${toWord}. ${from ? `The joint is first placed at ${Math.abs(from)}°, passively, so that the movement has room.` : 'The joint starts at rest, in the anatomical position.'}${helperText} Gold: this muscle; green: the others that make the same movement; blue: the antagonists.` },
-    { at: KEYS_DRAWN[0], name: 'Contraction (concentric)',
-      text: `${entry.name.replace(/ \(.*\)$/, '')} contracts and shortens, pulling its insertion (${lower(entry.insertion)}) towards its origin (${lower(entry.origin)}): ${lower(mv.name)}${toWord} from ${Math.abs(from)}° to ${Math.abs(to)}°${shown}. ${primeN.length ? `Prime mover${primeN.length > 1 ? 's' : ''}: ${list(primeN)}.` : ''}${synN.length ? ` Helping: ${list(synN)}.` : ''} ${antN.length ? `The antagonist${antN.length > 1 ? 's' : ''}, ${list(antN)}, relax${antN.length > 1 ? '' : 'es'} and ${antN.length > 1 ? 'are' : 'is'} stretched (reciprocal inhibition: the spinal cord damps them as the prime mover fires).` : ''}` },
-    { at: KEYS_DRAWN[1], name: 'End of the range',
-      text: `The joint is at ${Math.abs(to)}°. The normal range of ${lower(mv.name)} is ${rangeText(mv)} (AAOS); a real person's varies with age, sex and training. The muscle is at its shortest and thickest: its volume is kept, so its girth grows as it shortens.` },
-    { at: KEYS_DRAWN[2], name: 'Relaxation',
-      text: `The muscle relaxes and the joint comes back. In life a limb lowered against gravity is controlled by this same muscle lengthening while it still works (an eccentric contraction); here it is simply shown relaxing.` },
+    { at: KEYS_DRAWN[0], name: mv.gravity === 'with' ? 'Contraction against resistance (concentric)' : 'Contraction (concentric)',
+      text: `${short} contracts and shortens, pulling its insertion (${lower(entry.insertion)}) towards its origin (${lower(entry.origin)}): ${lower(mv.name)}${toWord} from ${Math.abs(from)}° to ${Math.abs(to)}°${shown}. ${primeN.length ? `Prime mover${primeN.length > 1 ? 's' : ''}: ${list(primeN)}.` : ''}${synN.length ? ` Helping: ${list(synN)}.` : ''} ${antN.length ? `The antagonist${antN.length > 1 ? 's' : ''}, ${list(antN)}, relax${antN.length > 1 ? '' : 'es'} and ${antN.length > 1 ? 'are' : 'is'} stretched (reciprocal inhibition: the spinal cord damps them as the prime mover fires).` : ''}${bladeNote}${kneeNote}${elbowNote}${gravityNote}` },
+    { at: KEYS_DRAWN[1], name: ecc ? 'Holding (isometric)' : 'End of the range',
+      text: `The joint is at ${Math.abs(to)}°. The normal range of ${lower(mv.name)} is ${rangeText(mv)} (AAOS); a real person's varies with age, sex and training. ${onBlade ? '' : 'The muscle is at its shortest and thickest: its volume is kept, so its girth grows as it shortens.'}${ecc ? ' Holding the limb up against gravity, it still works, without changing length (isometric).' : ''}` },
+    ecc ? { at: KEYS_DRAWN[2], name: 'Lowering (eccentric)',
+      text: `Gravity now brings the limb back, and ${short} keeps working while it lengthens, so that the joint returns slowly: an eccentric contraction (gold, dimmer, and thinning as it lengthens). For the same load a lengthening muscle needs less activation, with lower firing rates (Duchateau and Enoka 2016); how much dimmer is drawn. ${antN.length ? `${list(antN)} stay${antN.length > 1 ? '' : 's'} quiet.` : ''} Only when the limb is back at rest does it relax.` }
+      : { at: KEYS_DRAWN[2], name: 'Relaxation',
+      text: mv.gravity === 'with' ? `${short} relaxes. Standing, the way back is against gravity, so ${antWords} shorten${antN.length > 1 ? '' : 's'} to bring the joint back (concentric).` : `${short} relaxes, and ${antWords} bring${antN.length > 1 ? '' : 's'} the joint back; in the standing position gravity neither makes nor resists this movement much.` },
   ];
-  const note = `Schematic: the joint's end angles are the normal ranges of motion (AAOS), applied at joint centres measured on this body; the tempo, the glow and the shape of the bulge are drawn, the size of the bulge computed from the change in the muscle's length. Simplified: one joint at a time${mv.helper ? ' (with the helper position named in the first step)' : ''}; bones turn whole about a fixed centre (no gliding of joint surfaces${mv.joint === 'shoulder' ? ', and the shoulder blade does not turn on the chest' : ''}${mv.joint === 'ankle' && mv.dof === 'an.inv' ? ', and inversion and eversion are turned about the ankle\'s centre with the whole foot, talus included, where in life the talus stays in the ankle and the foot turns under it' : ''}${mv.joint === 'neck' ? '; the neck turns at two levels, each by half' : ''}); tendons do not slide and muscles do not slide over one another, so near the end of a range soft tissue may pass into its neighbour; the muscle's change of length is a straight line between its ends. ${ctx.sex === 'f' ? 'The female body is given the same angles.' : ''}`;
+  const note = `Schematic: the joint's end angles are the normal ranges of motion (AAOS), applied at joint centres measured on this body; the way between them follows the minimum-jerk profile of voluntary movement (Flash and Hogan 1985); the tempo, the glow and the shape of the bulge are drawn, the size of the bulge computed from the change in the muscle's length. Simplified: one joint at a time${mv.helper ? ' (with the helper position named in the first step)' : ''}; bones turn whole about fixed centres${raise ? '; the shoulder blade turns about one fixed axis, not along the curve of the ribs, and the collar bone follows it' : ''}${knee ? '; the knee bends about one fixed axis, with the tibia\'s turn and the kneecap\'s glide added, not the condyles\' rolling and sliding' : ''}${mv.joint === 'ankle' && mv.dof === 'an.inv' ? '; inversion and eversion are one turn about the subtalar axis (van den Bogert 1994), the talus staying in the ankle; the midfoot joints\' share is not separated' : ''}${mv.joint === 'neck' ? '; the neck turns at two levels, each by half' : ''}; tendons do not slide and muscles do not slide over one another, so near the end of a range soft tissue may pass into its neighbour; the muscle's change of length is a straight line between its ends. ${ctx.sex === 'f' ? 'The female body is given the same angles (the tibia\'s rotation is the women\'s mean).' : ''}`;
   const motion: Motion = { kind: 'schematic', seconds: REP_SECONDS_DRAWN, shown: REP_SHOWN_DRAWN, loop: true, span: `One slow repetition of ${lower(mv.name)}`, scale: 'The tempo is drawn: a muscle can move the joint much faster (a throw) or more slowly.', note, phases, tracks };
   return { key: `act-${mv.key}`, name: mv.joint === 'neck' && mv.toward ? `${mv.name.replace(/ to the (same|opposite) side$/, '')}${toWord}` : mv.name, motion };
 }
@@ -411,7 +574,10 @@ function romState(joint: JointKey, sd: 'l' | 'r', geo: Record<'l' | 'r', Geo>, s
     if (hp.other) { const og = geo[other(sd)], prev = limbs.find((l) => l.side === og.sd); if (!prev) limbs.push(limbFor(LIMB_OF[hp.dof], og, { [hp.dof]: ts.map((t) => on(t) * DEG) }, og.s)); }
     else { const c = curves[hp.dof]; curves[hp.dof] = ts.map((t, k) => (c ? c[k] : 0) + on(t) * DEG); }
   }
-  limbs.unshift(limbFor(LIMB_OF[steps[0].mv.dof], g, curves, s));
+  // raising the arm overhead: the shoulder blade's share (2:1 rhythm), turned first
+  const raiseDeg = (t: number) => Math.max(0, angleOf('sh.flex')(t)) + Math.max(0, angleOf('sh.abd')(t));
+  const blade = joint === 'shoulder' && g.girdle ? ts.map((t) => bladeShare(raiseDeg(t)) * DEG) : undefined;
+  limbs.unshift(limbFor(LIMB_OF[steps[0].mv.dof], g, curves, s, { blade }));
   const phases: MotionPhase[] = steps.map((st, i) => {
     const e = endsOf(st.mv), pr = named(movers(st.sgn < 0 ? { ...st.mv, toward: 'other' } : st.mv, sd, true));
     const shownTo = st.mv.why ?? `shown to its end, ${st.mv.range}°`;
@@ -424,15 +590,18 @@ function romState(joint: JointKey, sd: 'l' | 'r', geo: Record<'l' | 'r', Geo>, s
     phases.push({ at: KEYS_DRAWN[2], name: back.name, text: `${back.name}: back to ${back.from !== undefined ? endsOf(back).to : 0}°, the rest position.${pr.length ? ` Prime mover${pr.length > 1 ? 's' : ''}: ${list(pr)}.` : ''}` });
   }
   const items: Readout[] = dofs.map((d) => ({ label: DOF_LABEL(d, sideWord(sd)), unit: '°', values: ts.map(angleOf(d)), sign: true }));
+  if (blade) items.push({ label: 'Shoulder blade (upward turn, of the above)', unit: '°', values: blade.map((v) => v / DEG) });
+  if (curves['kn.flex']) { const k = curves['kn.flex']; items.push({ label: 'Tibia, internal rotation', unit: '°', values: k.map((v) => tibialRotation(v / DEG, sex)), digits: 1 }); if (g.patella) items.push({ label: 'Kneecap, glide down the femur', unit: 'mm', values: k.map((v) => patellaTravel(g.patella!, v) * 1000) }); }
   for (const st of steps) items.push({ label: st.label.replace(/^(Shoulder|Elbow|Forearm|Wrist|Hip|Knee|Ankle|Foot|Neck) /, ''), unit: '°', text: rangeText(st.mv).replace('°', '') });
-  const tracks: Track[] = [{ kind: 'limbs', limbs } as LimbsTrack,
+  const clav = blade ? clavicleTrack(g, blade) : null;
+  const tracks: Track[] = [{ kind: 'limbs', limbs } as LimbsTrack, ...(clav ? [clav] : []),
     { kind: 'readout', items, note: 'Live: the joint\'s angle as shown. Steady: the normal range of each movement (AAOS, from neutral).' },
     { kind: 'trace', title: rom.label, x: { label: 'Cycle', unit: '%', min: 0, max: 100 }, y: { label: 'angle', unit: '°', min: -100, max: 170 }, height: 96, marks: [{ y: 0, label: '' }],
       times: steps.map((_, i) => ({ x: Math.round((i / n) * 1000) / 10, label: String(i + 1) })),
       series: dofs.map((d, k) => ({ name: DOF_LABEL(d, sideWord(sd)), color: COLS[k % COLS.length], values: ts.map(angleOf(d)) })) }];
   const motion: Motion = { kind: 'computed', seconds: ROM_SECONDS_DRAWN * n, shown: ROM_SHOWN_DRAWN * n, loop: true, span: `The ${lower(rom.label)}, each movement in turn`,
-    scale: 'The tempo is drawn: each movement out and back in about two seconds of life.', phases, tracks,
-    note: `Computed from published ranges: each movement goes from the neutral position to the end of its normal range (AAOS) and back, at joint centres measured on this body; the way there and the tempo are drawn. Simplified: each movement is a turn about one fixed axis through the joint's centre; bones turn whole, soft tissue follows by weights, so it may stretch or pass into its neighbour at the ends of a range${joint === 'shoulder' ? '; the shoulder blade does not move, so raising the arm is shown to 120°' : ''}${joint === 'neck' ? '; the neck turns at two levels, each by half' : ''}. ${sex === 'f' ? 'The female body is given the same angles.' : ''}` };
+    scale: 'The tempo is drawn: each movement out and back in about two seconds of life, each way along the minimum-jerk profile of voluntary movement (Flash and Hogan 1985).', phases, tracks,
+    note: `Computed from published ranges: each movement goes from the neutral position to the end of its normal range (AAOS) and back, at joint centres measured on this body; the way there and the tempo are drawn. Simplified: each movement is a turn about one fixed axis through the joint's centre; bones turn whole, soft tissue follows by weights, so it may stretch or pass into its neighbour at the ends of a range${joint === 'shoulder' ? '; raising the arm to 180° includes the shoulder blade\'s turn (none over the first 30°, then 2° to every 3° at the shoulder joint, 2:1 overall), about one fixed axis' : ''}${joint === 'knee' ? '; the tibia turns inwards as the knee bends (Leszko 2011, women\'s or men\'s mean) and the kneecap glides in the femoral groove on a ligament of fixed length (computed on this body)' : ''}${joint === 'elbow' ? '; the elbow bends about the oblique line through the trochlea and the capitulum, measured on this body (the carrying angle)' : ''}${joint === 'neck' ? '; the neck turns at two levels, each by half' : ''}. ${sex === 'f' ? 'The female body is given the same angles.' : ''}` };
   return { key: `rom-${joint}`, name: `Range of motion: ${lower(rom.label)}`, motion };
 }
 
