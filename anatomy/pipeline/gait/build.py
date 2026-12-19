@@ -52,7 +52,9 @@ def c3d_params(b):
     return {f'{groups.get(g, g)}:{n}': v for (g, n), v in ps.items()}
 
 def c3d_points(b, p, label):
-    """the three coordinates of a point over the trial (for an angle channel: sagittal, frontal, transverse), or None"""
+    """the three coordinates of a point over the trial (for an angle channel: sagittal, frontal, transverse), or None.
+    A frame the c3d marks invalid (its fourth word, the residual, below zero: the file then holds zeros there) is NaN,
+    so that a stride that runs into a gap is left out rather than averaged with zeros"""
     n = p['POINT:USED'][0]; scale = p['POINT:SCALE'][0]; start = (p['POINT:DATA_START'][0] - 1) * 512
     labels = [l.strip() for l in list(p.get('POINT:LABELS', [])) + list(p.get('POINT:LABELS2', []))][:n]
     frames = p['POINT:FRAMES'][0] % 65536; na = p.get('ANALOG:USED', [0])[0]
@@ -63,7 +65,9 @@ def c3d_points(b, p, label):
     out = [[], [], []]
     for k in range(frames):
         o = start + k * fb + i * 4 * sz
-        v = struct.unpack('<3f', b[o:o + 12]) if fl else [x * abs(scale) for x in struct.unpack('<3h', b[o:o + 6])]
+        if fl: x, y, z, r = struct.unpack('<4f', b[o:o + 16]); v = (x, y, z)
+        else: q = struct.unpack('<4h', b[o:o + 8]); v = [w * abs(scale) for w in q[:3]]; r = q[3]
+        if r < 0: v = (float('nan'),) * 3
         for c in range(3): out[c].append(v[c])
     return out
 
@@ -168,6 +172,10 @@ VC_CHANNELS = {   # our name: (c3d label without the side letter, coordinate: 0 
     'thoraxTilt': ('ThoraxAngles', 0), 'thoraxObl': ('ThoraxAngles', 1), 'thoraxRot': ('ThoraxAngles', 2),
     'headTilt': ('HeadAngles', 0), 'headObl': ('HeadAngles', 1), 'headRot': ('HeadAngles', 2),
     'shoulder': ('ShoulderAngles', 0), 'shoulderAbd': ('ShoulderAngles', 1), 'elbow': ('ElbowAngles', 0)}
+def ok(v):
+    """a stretch of samples with no gap (no invalid frame) and nothing absurd in it"""
+    return all(x == x and abs(x) < 1e5 for x in v)
+
 def vancriekinge():
     names = {}; upper = {}; com = {}; place = []
     for f in sorted(glob.glob('dl/vc/SUBJ* (1).c3d'), key=lambda f: int(re.search(r'SUBJ(\d+)', f).group(1))):
@@ -186,13 +194,13 @@ def vancriekinge():
                 if ia < 0 or ic > p['POINT:FRAMES'][0] % 65536 - 1: continue
                 for k, (lab, j) in VC_CHANNELS.items():
                     v = pts[lab]
-                    if v and all(abs(x) < 1e4 for x in v[j][int(ia):int(ic) + 1]): curves[k].append(resample(v[j], ia, ic))
-                if C and all(abs(x) < 1e5 for q in C for x in q[int(ia):int(ic) + 1]):
+                    if v and ok(v[j][int(ia):int(ic) + 2]): curves[k].append(resample(v[j], ia, ic))
+                if C and all(ok(q[int(ia):int(ic) + 2]) for q in C):
                     x, y, z = (resample(C[j], ia, ic) for j in range(3))
                     fwd = 1 if x[-1] > x[0] else -1                     # walking along +x or -x (z is up: then +y is to the left for +x)
                     toward = -1 if side == 'R' else 1                    # towards this stride's own side: the right is -left
                     cl.append([v * fwd * toward for v in detrend(y)]); cv.append(detrend(z))
-                    if O and all(abs(x) < 1e5 for q in O for x in q[int(ia):int(ic) + 1]):
+                    if O and all(ok(q[int(ia):int(ic) + 2]) for q in O):
                         ox, _, oz = (resample(O[j], ia, ic) for j in (0, 1, 2)); height = st.mean(oz)   # (the height of the hip centres over the stride)
                         place.append({'name': name, 'height': st.mean(z) / height, 'above': st.mean(a - o for a, o in zip(z, oz)) / height, 'ahead': st.mean((a - o) * fwd for a, o in zip(x, ox)) / height})
         if all(curves[k] for k in VC_CHANNELS): upper[name] = {k: mean_curves(v) for k, v in curves.items()}
@@ -245,7 +253,7 @@ if __name__ == '__main__':
             f"  /** participants with every one of the angles below ({V['women']} women, {V['men']} men) */\n  nUpper: {V['nUpper']}, women: {V['women']}, men: {V['men']},\n"
             f"  /** Plug-in Gait angles over the stride from the foot strike of the same side, degrees, 101 points: pelvis, thorax and head in the room (tilt, obliquity: this side up +, rotation: this side forwards +); shoulder flexion (+, arm forwards of the trunk) and abduction (+), against the thorax; elbow flexion (+) */\n"
             + ''.join(f"  {k}: {r1(V['upper'][k])},\n" for k in VC_CHANNELS)
-            + f"  /** the model's centre of mass over the stride, mm, each less its trend over the stride and its mean: sway towards this side (+) and rise (+); not used by the app (the mean holds an unexplained step at 15–16 % of the stride, a processing artefact; the centre of mass shown is worked out from the force); participants */\n  nCom: {V['nCom']},\n  comLat: {r1(V['comLat'])},\n  comVert: {r1(V['comVert'])},\n"
+            + f"  /** the model's centre of mass over the stride, mm, each less its trend over the stride and its mean: sway towards this side (+) and rise (+); strides that run into a gap in the recording (frames the c3d marks invalid) are left out; not used by the app (the centre of mass shown is worked out from the force; this one is the model's, kept for comparison); participants */\n  nCom: {V['nCom']},\n  comLat: {r1(V['comLat'])},\n  comVert: {r1(V['comVert'])},\n"
             + f"  /** where the centre of mass lies, the mean over a stride, as shares of the height above the floor of the model's pelvis origin (midway between the hip centres): its height, and how far it lies above and ahead of that origin; participants */\n  nPlace: {V['nPlace']}, comHeight: {V['place']['height']:.4f}, comAbovePelvis: {V['place']['above']:.4f}, comAheadOfPelvis: {V['place']['ahead']:.4f},\n"
             + f"  /** participants averaged for each muscle, and the EMG linear envelopes over the stride from heel strike (each normalised to its own maximum over that participant's strides, both sides averaged), 101 points. ERS: erector spinae */\n  nEmg: {json.dumps({k[:-4]: v for k, v in V['nEmg'].items()})},\n"
             + ''.join(f"  {k}: {r2(v)},\n" for k, v in V['emg'].items()) + '};\n')
