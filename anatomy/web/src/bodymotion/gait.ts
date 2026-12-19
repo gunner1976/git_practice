@@ -59,6 +59,18 @@ const G = 9.80665;
 // ---------------------------------------------------------------- how the body is moved (the movement rig's numbers, ../motion.ts)
 /** The leg begins below an oblique plane through the hip joint (the line of the groin), tilted 0.45 outwards per unit down, and is eased in from 35 mm above it to 45 mm below; the knee carries what lies from 45 mm above its centre (eased) to 45 mm below; the ankle from 20 mm above to 20 mm below; the elbow from 35 mm before to 35 mm past its centre, along the forearm. Drawn, as in the movement rig */
 export const GROIN_DRAWN = { out: 0.45, from: -0.035, to: 0.045 }, KNEE_EASE_DRAWN = 0.045, ANKLE_EASE_DRAWN = 0.02, ELBOW_EASE_DRAWN = 0.035;
+/** How the structures round the armpit follow the arm (Limb.folds, ../motionspec.ts), as the movement rig treats them (../motion.ts): the muscles that insert on the upper humerus drawn after it near their insertion (teres major also turned with the shoulder blade); the serratus on the ribs; what lies on the blade and runs into the arm (the cuff, the deltoid, coracobrachialis, the heads of biceps and triceps that arise from the blade) with the blade whole, and with the arm by where it lies; pectoralis minor with the blade alone; the vessels and the nerves of the armpit with the arm by how far down the humerus they lie */
+export const ARMPIT = (sd: 'l' | 'r') => {
+  const r = (names: string[]) => names.map((n) => `${n}@${sd}`);
+  return [
+    { parts: r(['Clavicular head of pectoralis major muscle', 'Sternocostal head of pectoralis major muscle', 'Abdominal part of pectoralis major muscle', 'Latissimus dorsi muscle']), mode: 'insertion' as const },
+    { parts: r(['Teres major muscle']), mode: 'insertion' as const, blade: true },
+    { parts: r(['Serratus anterior muscle']), mode: 'ribs' as const },
+    { parts: r(['Subscapularis muscle', 'Coracobrachialis muscle', 'Short head of biceps brachii', 'Clavicular part of deltoid muscle', 'Acromial part of deltoid muscle', 'Scapular spinal part of deltoid muscle', 'Supraspinatus muscle', 'Infraspinatus muscle', 'Teres minor muscle', 'Long head of triceps brachii', 'Long head of biceps brachii']), mode: 'blade+arm' as const },
+    { parts: r(['Pectoralis minor muscle']), mode: 'blade' as const },
+    { parts: r(['Axillary artery', 'Axillary vein', 'Posterior cord of brachial plexus', 'Axillary nerve']), mode: 'cord' as const },
+  ];
+};
 /** What belongs to an arm: within 62, 51 and 62 mm inwards of the line of its bones at the upper arm, forearm and hand, 100 mm outwards and 75 mm forwards or backwards. Measured on the male atlas's skin for the movement rig ("the arm's inner surface lies within 45 mm of the axis all the way down, the chest wall and the hip no closer than 65 mm; the hand's inner edge reaches 60 mm, the thigh beside it is 90 mm away": ../motion.ts); used here for both bodies */
 export const ARM_REACH = { inner: [0.062, 0.051, 0.062] as [number, number, number], outer: 0.10, depth: 0.075 };
 /** A hinge that carries all of its limb that the hinges before it carry: the plane it would ease across lies a metre behind its centre. (As in ./muscleaction.ts) */
@@ -374,7 +386,7 @@ export function arm(G0: LimbGeo, g: Stride, at: Sampler, shift: number, T: Trunk
   if (inh.length) own[0] = { ...own[0], along: upper, ...WHOLE } as typeof own[0];   // (after the trunk's hinges the shoulder carries the whole arm too)
   const n = inh.length;
   return {
-    kind: 'arm', side: sd, line: [S.shoulder, S.elbow, S.wrist, S.tip], inner: ARM_REACH.inner, outer: ARM_REACH.outer, depth: ARM_REACH.depth, skin: [`Regions of upper limb.g@${sd}`], inherit: n,
+    kind: 'arm', side: sd, line: [S.shoulder, S.elbow, S.wrist, S.tip], inner: ARM_REACH.inner, outer: ARM_REACH.outer, depth: ARM_REACH.depth, skin: [`Regions of upper limb.g@${sd}`], inherit: n, folds: ARMPIT(sd),
     hinges: [...inh, ...own],
     bones: [{ parts: [`Humerus@${sd}`], depth: n + 2 }, { parts: [`Ulna@${sd}`], depth: n + 3 }, { parts: HAND_DISTAL.map((b) => `${b}@${sd}`), depth: n + 6 }, { parts: HAND_PROXIMAL.map((b) => `${b}@${sd}`), depth: n + 5 }, { parts: [`Radius@${sd}`, ...HAND_PALM.map((b) => `${b}@${sd}`)], depth: n + 4 }],
   };

@@ -261,6 +261,13 @@ export interface Limb {
    *  `band`; between the heights `below` and `above`, eased over `band`). It is carried by the first hinge only (the blade's
    *  upward turn), as the arm itself is */
   girdle?: { at: Vec3; dir: Vec3; from: number; to: number; inner: number; band: number; below: number; above: number };
+  /** an arm: how the structures round the armpit follow it, each set by references (no shader slot: a list in the curve
+   *  texture). 'insertion': drawn after the humerus near where it inserts, less the farther from it (pectoralis major,
+   *  latissimus dorsi, teres major; `blade`: and turned with the shoulder blade, teres major); 'ribs': stays on the chest
+   *  wall (serratus anterior); 'blade+arm': with the shoulder blade, and with the arm by where it lies (subscapularis,
+   *  coracobrachialis, short head of biceps); 'blade': with the shoulder blade alone (pectoralis minor); 'cord': with the
+   *  arm by how far down it lies along the humerus (the axillary vessels, the cords and nerves of the brachial plexus) */
+  folds?: { parts: string[]; mode: 'insertion' | 'ribs' | 'blade+arm' | 'blade' | 'cord'; blade?: boolean }[];
   /** an arm: how many of its first hinges are the trunk's (a `part` of the same track, listed after it), so that what
    *  lies on the trunk near the shoulder is carried by those and the shoulder's first hinge only. (Not with `girdle`,
    *  whose region rides the chain's first hinge) */

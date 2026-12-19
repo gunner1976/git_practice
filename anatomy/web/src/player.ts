@@ -32,7 +32,10 @@ const LIMB_ROW = MAX_SLOTS * 2 + 2, HINGE_ROW = LIMB_ROW + MAX_LIMBS;
 /** and a second row of the organs left alone (the first holds W of them): the bones of four limbs are some 120 organs */
 const SPARE2_ROW = HINGE_ROW + MAX_LIMBS * MAX_HINGES;
 /** and the skin that belongs to an arm (its named regions: where the hand lies against the hip, nothing else tells them apart), with its own row of hashes */
-const ARMSKIN_ROW = SPARE2_ROW + 1, ROWS = ARMSKIN_ROW + 2;
+const ARMSKIN_ROW = SPARE2_ROW + 1;
+/** and the structures round the armpit (Limb.folds): a row of organs, a row of their hashes, a row of how each follows the arm */
+const FOLD_ROW = ARMSKIN_ROW + 2, ROWS = FOLD_ROW + 3;
+const FOLD_MODES = { insertion: 1, ribs: 2, 'blade+arm': 3, blade: 4, cord: 5 } as const;
 const curveData = new Float32Array(W * ROWS * 4);
 const curveTex = new THREE.DataTexture(curveData, W, ROWS, THREE.RGBAFormat, THREE.FloatType);
 curveTex.minFilter = curveTex.magFilter = THREE.NearestFilter; curveTex.generateMipmaps = false;
@@ -53,7 +56,7 @@ const fieldNone = lattice(new Uint16Array(4), 1, 1, 1);
  *  A field (Id.w below zero: it belongs to no one organ): Lo, Hi its box; A: 1 / the box's size, amount; B, C: where in its texture a place
  *  in the box is read (scale, offset); D: curve row, class row, nothing, which of the field textures. */
 const U = {
-  uMoN: { value: 0 }, uMoLimbs: { value: 0 }, uMoArmSkin: { value: 0 }, uMoRootQ: { value: new THREE.Vector4(0, 0, 0, 1) }, uMoRootT: { value: new THREE.Vector3() }, uMoT: { value: 0 }, uMoTex: { value: curveTex }, uMoF0: { value: fieldNone }, uMoF1: { value: fieldNone }, uMoSpare: { value: 0 },
+  uMoN: { value: 0 }, uMoLimbs: { value: 0 }, uMoArmSkin: { value: 0 }, uMoFold: { value: 0 }, uMoRootQ: { value: new THREE.Vector4(0, 0, 0, 1) }, uMoRootT: { value: new THREE.Vector3() }, uMoT: { value: 0 }, uMoTex: { value: curveTex }, uMoF0: { value: fieldNone }, uMoF1: { value: fieldNone }, uMoSpare: { value: 0 },
   uMoId: { value: arr() }, uMoLo: { value: arr() }, uMoHi: { value: arr() }, uMoA: { value: arr() }, uMoB: { value: arr() }, uMoC: { value: arr() }, uMoD: { value: arr() }, uMoE: { value: arr() }, uMoF: { value: arr() },
 };
 const GLSL_READ = /* glsl */`
@@ -80,6 +83,12 @@ const GLSL_LIMBS = /* glsl */`
     if (uMoArmSkin <= 0 || texelFetch(uMoTex, ivec2(int(organ.y * 255.0 + 0.5) / 2, ${ARMSKIN_ROW + 1}), 0).r < 0.5) return false;
     for (int j = 0; j < ${W}; j++) { if (j >= uMoArmSkin) break; vec4 sp = texelFetch(uMoTex, ivec2(j, ${ARMSKIN_ROW}), 0); if (abs(organ.y - sp.w) < 0.002 && all(lessThan(abs(ocentre - sp.xyz), vec3(0.000005)))) return true; }
     return false;
+  }
+  // how this vertex's organ follows an arm at the armpit, if it is listed (Limb.folds): mode, side's sign, reach, on the blade
+  vec4 moFold() {
+    if (uMoFold <= 0 || texelFetch(uMoTex, ivec2(int(organ.y * 255.0 + 0.5) / 2, ${FOLD_ROW + 1}), 0).r < 0.5) return vec4(0.0);
+    for (int j = 0; j < ${W}; j++) { if (j >= uMoFold) break; vec4 sp = texelFetch(uMoTex, ivec2(j, ${FOLD_ROW}), 0); if (abs(organ.y - sp.w) < 0.002 && all(lessThan(abs(ocentre - sp.xyz), vec3(0.000005)))) return texelFetch(uMoTex, ivec2(j, ${FOLD_ROW + 2}), 0); }
+    return vec4(0.0);
   }
   vec4 moLm(int L, int i) { return texelFetch(uMoTex, ivec2(i, ${LIMB_ROW} + L), 0); }
   float moLegW(int L, vec3 p, float s) {
@@ -115,7 +124,7 @@ const GLSL_LIMBS = /* glsl */`
   }`;
 const pars = (vs: string, colour: boolean) => /* glsl */`
   ${vs.includes('attribute vec2 organ') ? '' : 'attribute vec2 organ;'} ${vs.includes('attribute vec3 ocentre') ? '' : 'attribute vec3 ocentre;'}
-  uniform int uMoN; uniform int uMoLimbs; uniform int uMoArmSkin; uniform vec4 uMoRootQ; uniform vec3 uMoRootT; uniform int uMoSpare; uniform float uMoT; uniform highp sampler2D uMoTex; uniform highp sampler3D uMoF0; uniform highp sampler3D uMoF1;
+  uniform int uMoN; uniform int uMoLimbs; uniform int uMoArmSkin; uniform int uMoFold; uniform vec4 uMoRootQ; uniform vec3 uMoRootT; uniform int uMoSpare; uniform float uMoT; uniform highp sampler2D uMoTex; uniform highp sampler3D uMoF0; uniform highp sampler3D uMoF1;
   uniform vec4 uMoId[${MAX_SLOTS}]; uniform vec4 uMoLo[${MAX_SLOTS}]; uniform vec4 uMoHi[${MAX_SLOTS}]; uniform vec4 uMoA[${MAX_SLOTS}]; uniform vec4 uMoB[${MAX_SLOTS}];
   uniform vec4 uMoC[${MAX_SLOTS}]; uniform vec4 uMoD[${MAX_SLOTS}]; uniform vec4 uMoE[${MAX_SLOTS}]; uniform vec4 uMoF[${MAX_SLOTS}];
   ${colour ? 'flat varying vec4 vMoK; flat varying vec2 vMoFd; varying vec2 vMoU; varying vec4 vMoCol;' : ''}
@@ -207,6 +216,7 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
         vec3 q = moW + moField;                                         // (a field's move, made at rest, is carried round with the limb)
         ${normals ? 'vec3 qn = normalize(moRot(vec4(-uMoRootQ.xyz, uMoRootQ.w), mat3(modelMatrix) * moNrm));' : ''}
         float armAcc = 0.0;                                             // (what an arm carries, a part of the same track leaves to it: the arm's chain begins with the part's hinges)
+        vec4 fo = hair || cont ? vec4(0.0) : moFold();                  // (a structure of the armpit with a rule of its own: Limb.folds)
         for (int L = 0; L < ${MAX_LIMBS}; L++) {
           if (L >= uMoLimbs) break;
           vec4 h = moLm(L, 0);
@@ -216,16 +226,27 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
           else if (hair) m = 0.0;
           else if (h.x > 0.5) { if (cont || zone != 2) { m = moArmW(L, moW, h.w, own, zone == 1); g = moGirdleW(L, moW, h.w); } armAcc = max(armAcc, m); }   // (what lies on the trunk follows the shoulder only, and only near it; and the shoulder blade, if it turns: used only by arms with no inherited trunk hinges)
           else if (cont || zone != 1) m = moLegW(L, moW, h.w) * (1.0 - armHere);
-          if (m <= 0.0 && g <= 0.0) continue;
+          // the structures round the armpit, each by its own rule (only for the arm on its own side)
+          int fm = h.x > 0.5 && h.x < 1.5 && fo.x > 0.5 && abs(fo.y - h.w) < 0.5 ? int(fo.x + 0.5) : 0;
+          float blade = moLm(L, 43).x;                                   // (1 if this arm turns its shoulder blade)
+          if (fm == 2) continue;                                          // the serratus stays on the ribs
+          if (fm == 4) { m = 0.0; g = blade; }                            // pectoralis minor: with the blade alone
+          if (fm == 3) g = blade;                                         // on the blade, and the arm's by where it lies
+          if (fm == 1) { m = 0.0; if (fo.w > 0.5) g = blade; }            // the insertions: drawn after the humerus below
+          vec3 shc = moLm(L, 1).xyz, hd = normalize(moLm(L, 2).xyz - shc);
+          if (fm == 5) m = smoothstep(-0.02, 0.06, dot(moW - shc, hd));   // the cords: the arm's by how far down the humerus
+          // (an insertion's share: 1 at the humerus's line between 30 and 100 mm down it, easing to 0 at its reach)
+          float fi = 0.0;
+          if (fm == 1) { vec3 sa = shc + hd * 0.03, sb = shc + hd * 0.10; float u = clamp(dot(moW - sa, sb - sa) / dot(sb - sa, sb - sa), 0.0, 1.0); fi = 1.0 - smoothstep(0.03, fo.z, distance(moW, sa + (sb - sa) * u)); }
+          if (m <= 0.0 && g <= 0.0 && fi <= 0.0) continue;
           // An arm's hinges at the shoulder joint (those centred on it, after any it inherits from the trunk) are taken
           // together, as the movement rig takes the shoulder (motion.ts, the folds of the armpit): what belongs to the arm
           // only in part turns by its share about its own anchor on the humerus (the point of the humerus's line at its
           // level, at most 100 mm down) and is carried by that anchor's move as far; what lies on the trunk (the pectoral
           // and back muscles round the armpit, off the shoulder blade) is not turned at all, only drawn after its anchor. Whole-arm tissue moves
           // exactly as before.
-          bool armL = h.x > 0.5 && h.x < 1.5, trunkZ = armL && !cont && zone == 0;
+          bool armL = h.x > 0.5 && h.x < 1.5, trunkZ = fm == 1 || (fm == 0 && armL && !cont && zone == 0);
           int inh = armL ? int(moLm(L, 7).x + 0.5) : 0;
-          vec3 shc = moLm(L, 1).xyz, hd = normalize(moLm(L, 2).xyz - shc);
           vec4 Qs = vec4(0.0, 0.0, 0.0, 1.0); float ws = 0.0;
           for (int k = ${MAX_HINGES - 1}; k >= 0; k--) {                // the farthest joint first, each by its weight at rest: forward kinematics in the rest frame
             if (k >= n) continue;
@@ -237,9 +258,10 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
               float af = 0.5 * moCurve(float(${HINGE_ROW} + L * ${MAX_HINGES} + k), uMoT, h.z).r;
               Qs = moQmul(vec4(x.xyz * sin(af), cos(af)), Qs); ws = max(ws, w);
               if (k == 0 || k - 1 < inh || distance(moLm(L, 8 + 3 * (k - 1)).xyz, shc) >= 0.0005) {
-                if (ws > 0.0) {
+                if (ws > 0.0 || fi > 0.0) {
                   vec3 A = shc + hd * clamp(dot(moW - shc, hd), 0.0, 0.10), A1 = shc + moRot(Qs, A - shc);
-                  if (trunkZ && g < 0.5) q += ws * (1.0 - smoothstep(${FOLD_NEAR_DRAWN[0]}, ${FOLD_NEAR_DRAWN[1]}, distance(moW, A))) * (A1 - A);   // (only near the humerus, where pectoralis, latissimus and teres insert: the serratus on the ribs stays; on the shoulder blade, the cuff and teres turn with the arm as the arm's own tissue does)
+                  if (fm == 1) q += fi * (A1 - A);
+                  else if (trunkZ && g < 0.5) q += ws * (1.0 - smoothstep(${FOLD_NEAR_DRAWN[0]}, ${FOLD_NEAR_DRAWN[1]}, distance(moW, A))) * (A1 - A);   // (only near the humerus, where pectoralis, latissimus and teres insert: the serratus on the ribs stays; on the shoulder blade, the cuff and teres turn with the arm as the arm's own tissue does)
                   else { vec4 Qp = moQpow(Qs, ws); q = A + ws * (A1 - A) + moRot(Qp, q - A); ${normals ? 'qn = moRot(Qp, qn);' : ''} }
                 }
                 Qs = vec4(0.0, 0.0, 0.0, 1.0); ws = 0.0;
@@ -390,7 +412,7 @@ export class MotionEngine {
   private keys: KeyRun[] = []; private flowRuns: FlowRun[] = []; private swaps: SwapRun[] = []; private kept: Kept[] = []; private rigids: RigidRun[] = []; private fieldRuns: FieldRun[] = [];
   private limbRuns: LimbRun[] = []; private lift: Curve | null = null; private sway: Curve | null = null; private turnRun: { c: THREE.Vector3; axes: { axis: THREE.Vector3; curve: Curve }[] } | null = null;
   /** arrows and dots (`vector` tracks, vector.ts) */
-  private vectors: VectorRun[] = []; private limbBones = new Set<string>(); private armSkin = new Map<string, OrganMesh>();
+  private vectors: VectorRun[] = []; private limbBones = new Set<string>(); private armSkin = new Map<string, OrganMesh>(); private folds = new Map<OrganMesh, [number, number, number, number]>(); private foldOf = new Map<string, [number, number, number, number]>();
   private slots = 0; private last = 0; private spared = new Set<string>();
   /** dots along lines through the body (`stream` tracks, stream.ts) */
   private streams: StreamRun[] = [];
@@ -497,6 +519,17 @@ export class MotionEngine {
       curveData[((ARMSKIN_ROW + 1) * W + (organHash(x.userData.organ.id) >> 1)) * 4] = 1;
     }
     U.uMoArmSkin.value = na;
+    curveData.fill(0, FOLD_ROW * W * 4, (FOLD_ROW + 3) * W * 4);
+    let nf = 0;
+    for (const [x, prm] of this.folds) {
+      if (nf >= W) { console.warn('motion: more structures of the armpit than the list holds'); break; }
+      const c = x.userData.centre, q = (a: number) => Math.round(THREE.MathUtils.clamp((c.getComponent(a) - CENTRE_LO.getComponent(a)) / CENTRE_SPAN, 0, 1) * 65535) / 65535;
+      curveData.set([q(0), q(1), q(2), organHash(x.userData.organ.id) / 255], (FOLD_ROW * W + nf) * 4);
+      curveData.set(prm, ((FOLD_ROW + 2) * W + nf) * 4);
+      curveData[((FOLD_ROW + 1) * W + (organHash(x.userData.organ.id) >> 1)) * 4] = 1;
+      nf++;
+    }
+    U.uMoFold.value = nf;
     curveTex.needsUpdate = true;
     U.uMoN.value = this.slots; U.uMoLimbs.value = this.limbRuns.length;
     this.t = Math.min(1, Math.max(0, opts.t ?? 0)); this.phase = -1; this.playing = false; this.speed = 1; this.follow = false;
@@ -610,6 +643,18 @@ export class MotionEngine {
         run.hinges.push({ c, axis, curve: h.curve, along, from: (h.from ?? 0) * per, to: (h.to ?? 0) * per });
       });
       for (const ref of l.skin ?? []) for (const mesh of this.find(ref)) this.armSkin.set(mesh.userData.zid, mesh);
+      if (l.kind === 'arm' && l.line) for (const f of l.folds ?? []) for (const ref of f.parts) for (const mesh of this.find(ref)) {
+        // an insertion's reach: as far as the muscle's farthest point from the humerus's line near the shoulder, between 60 and 190 mm (as the movement rig's folds)
+        let far = 0;
+        if (f.mode === 'insertion') {
+          const sh = P(l.line[0]), el = P(l.line[1]), hd = el.clone().sub(sh).normalize(), sa = sh.clone().addScaledVector(hd, 0.03), sb = sh.clone().addScaledVector(hd, 0.10), ab = sb.clone().sub(sa), pos = mesh.geometry.attributes.position;
+          mesh.updateMatrix(); mesh.updateMatrixWorld(true);
+          for (let i = 0; i < pos.count; i += 3) { _v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld); const u = Math.min(1, Math.max(0, _w2.copy(_v).sub(sa).dot(ab) / ab.lengthSq())); far = Math.max(far, _v.distanceTo(_w2.copy(sa).addScaledVector(ab, u))); }
+          far = Math.min(0.19, Math.max(0.06, far)) * per;
+        }
+        const prm: [number, number, number, number] = [FOLD_MODES[f.mode], s, far, f.blade ? 1 : 0];
+        this.folds.set(mesh, prm); this.foldOf.set(mesh.userData.zid, prm);
+      }
       for (const b of l.bones) for (const ref of b.parts) for (const mesh of this.find(ref)) {
         if (run.bones.some((x) => x.base.mesh === mesh)) continue;
         run.bones.push({ base: keep(mesh), depth: Math.min(b.depth, hinges.length), turn: b.turn ? { c: P(b.turn.centre), axis: new THREE.Vector3(...b.turn.axis).normalize(), curve: b.turn.curve, shift: b.turn.shift, per } : undefined }); this.limbBones.add(mesh.userData.zid);
@@ -657,10 +702,18 @@ export class MotionEngine {
       if (r.kind === 'part') m = part(r, p) * (1 - armAcc);
       else if (hair) m = 0;
       else if (r.kind === 'arm') { if (cont || zone !== 2) { m = arm(r, p, own, zone === 1); g = girdle(r, p); } armAcc = Math.max(armAcc, m); } else if (cont || zone !== 1) m = leg(r, p) * (1 - armHere);
-      if (m <= 0 && g <= 0) continue;
-      // (the shoulder's hinges taken together, as the shader does: see GLSL above)
-      const armL = r.kind === 'arm', trunkZ = armL && !cont && !zone, inh = armL ? r.inherit : 0;
+      // (the structures round the armpit, each by its own rule: as the shader does)
       const shc = _shc.set(r.p[0], r.p[1], r.p[2]), hd = _hd.set(r.p[4], r.p[5], r.p[6]).sub(shc).normalize();
+      const fo = !hair && !cont && zid ? this.foldOf.get(zid) : undefined, fm = r.kind === 'arm' && fo && Math.abs(fo[1] - r.s) < 0.5 ? fo[0] : 0, blade = r.girdle ? 1 : 0;
+      if (fm === 2) continue;
+      if (fm === 4) { m = 0; g = blade; }
+      if (fm === 3) g = blade;
+      if (fm === 1) { m = 0; if (fo![3] > 0.5) g = blade; }
+      if (fm === 5) m = sm(-0.02, 0.06, _v.copy(p).sub(shc).dot(hd));
+      let fi = 0;
+      if (fm === 1) { const sa = _A.copy(shc).addScaledVector(hd, 0.03), ab = _A1.copy(hd).multiplyScalar(0.07), u = Math.min(1, Math.max(0, _v.copy(p).sub(sa).dot(ab) / ab.lengthSq())); fi = 1 - sm(0.03, fo![2], p.distanceTo(sa.addScaledVector(ab, u))); }
+      if (m <= 0 && g <= 0 && fi <= 0) continue;
+      const armL = r.kind === 'arm', trunkZ = fm === 1 || (!fm && armL && !cont && !zone), inh = armL ? r.inherit : 0;
       const isSh = (k: number) => armL && k >= inh && r.hinges[k].c.distanceTo(shc) < 0.0005;
       _Qs.identity(); let ws = 0;
       for (let k = n - 1; k >= 0; k--) {
@@ -670,9 +723,10 @@ export class MotionEngine {
         if (sk) {
           _Qs.premultiply(_q2.setFromAxisAngle(h.axis, read(h.curve, t, this.motion?.loop))); ws = Math.max(ws, w);
           if (k === 0 || !isSh(k - 1)) {
-            if (ws > 0) {
+            if (ws > 0 || fi > 0) {
               const A = _A.copy(hd).multiplyScalar(Math.min(0.1, Math.max(0, _v.copy(p).sub(shc).dot(hd)))).add(shc), A1 = _A1.copy(A).sub(shc).applyQuaternion(_Qs).add(shc);
-              if (trunkZ && g < 0.5) q.addScaledVector(A1.sub(A), ws * (1 - sm(FOLD_NEAR_DRAWN[0], FOLD_NEAR_DRAWN[1], _v.copy(p).distanceTo(A))));
+              if (fm === 1) q.addScaledVector(A1.sub(A), fi);
+              else if (trunkZ && g < 0.5) q.addScaledVector(A1.sub(A), ws * (1 - sm(FOLD_NEAR_DRAWN[0], FOLD_NEAR_DRAWN[1], _v.copy(p).distanceTo(A))));
               else { _q2.identity().slerp(_Qs, ws); q.sub(A).applyQuaternion(_q2).add(A).addScaledVector(A1.sub(A), ws); }
             }
             _Qs.identity(); ws = 0;
@@ -742,7 +796,7 @@ export class MotionEngine {
     U.uMoRootQ.value.set(0, 0, 0, 1); U.uMoRootT.value.set(0, 0, 0);
     for (const r of this.vectors) r.dispose();
     this.vectors = [];
-    this.limbRuns = []; this.lift = null; this.sway = null; this.turnRun = null; this.limbBones.clear(); this.armSkin.clear(); U.uMoLimbs.value = 0; U.uMoArmSkin.value = 0;
+    this.limbRuns = []; this.lift = null; this.sway = null; this.turnRun = null; this.limbBones.clear(); this.armSkin.clear(); this.folds.clear(); this.foldOf.clear(); U.uMoLimbs.value = 0; U.uMoArmSkin.value = 0; U.uMoFold.value = 0;
     this.kept = []; this.keys = []; this.flowRuns = []; this.swaps = []; this.rigids = []; this.fieldRuns = []; this.flows.length = 0; this.meshes.clear(); this.find = () => [];
     this.slots = 0; U.uMoN.value = 0; U.uMoT.value = 0; U.uMoSpare.value = 0; this.spared.clear();
     this.scene = null; this.motion = null; this.trace = null; this.traces = []; this.readout = null; this.states = null; this.world = false; this.playing = false; this.t = 0; this.phase = 0;

@@ -26,7 +26,7 @@
  */
 import { sample, type Curve, type DeformTrack, type FieldTrack, type Hinge, type Limb, type LimbsTrack, type Motion, type MotionPhase, type Readout, type Track, type TraceTrack, type Vec3 } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
-import { ARM_REACH, GROIN_DRAWN, HAND_BONES, bounds, least, only, side as measureSide, type Side } from './gait.ts';
+import { ARMPIT, ARM_REACH, GROIN_DRAWN, HAND_BONES, bounds, least, only, side as measureSide, type Side } from './gait.ts';
 import { GLENOHUMERAL_SHARE, JOINT_ROM, MOVES, MUSCLES, moveOf, movesOf, type DofKey, type JointKey, type Move, type MuscleEntry } from './muscledata.ts';
 import { carryingAngle, measureElbowAxis, measurePatella, patellaCurves, patellaTravel, tibialRotation, type PatellaPath } from './patella.ts';
 
@@ -282,7 +282,7 @@ function limbFor(kind: LimbKind, g: Geo, curves: Partial<Record<DofKey, Curve>>,
   const depth = (ks: string[], before: number) => { let k = before; chain.forEach((c, i) => { if (ks.includes(c.key)) k = Math.max(k, i + 1); }); return k; };
   if (kind === 'arm') {
     const B = ARM_BONES(sd), dh = depth(['sh.flex', 'sh.abd', 'sh.rot'], 1), du = depth(['el.flex'], dh), dr = depth(['fa.pro'], du), dw = depth(['wr.flex', 'wr.dev'], dr);
-    const limb: Limb = { kind: 'arm', side: sd, line: [S.shoulder, S.elbow, S.wrist, S.tip], inner: ARM_REACH.inner, outer: ARM_REACH.outer, depth: ARM_REACH.depth, skin: [`Regions of upper limb.g@${sd}`], hinges,
+    const limb: Limb = { kind: 'arm', side: sd, line: [S.shoulder, S.elbow, S.wrist, S.tip], inner: ARM_REACH.inner, outer: ARM_REACH.outer, depth: ARM_REACH.depth, skin: [`Regions of upper limb.g@${sd}`], folds: ARMPIT(sd), hinges,
       bones: [{ parts: B.humerus, depth: dh }, { parts: B.ulna, depth: du }, { parts: B.radius, depth: dr }, { parts: B.hand, depth: dw }] };
     if (blade && g.girdle) {
       const G = g.girdle, P0 = BLADE_PLANE_DRAWN;
