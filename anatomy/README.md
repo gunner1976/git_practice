@@ -1435,27 +1435,55 @@ Eyebrows and eyelashes are blended at their soft edges, not cut out. The head ke
 as one piece; only the nose is fitted to the atlas, over its cartilages.
 
 **The perineum** (`perineum.py`). MakeHuman's body is smooth and closed between the legs, and no open model of the
-vulva or the anus was found to put on it, so they are modelled on this body (in-house, CC0), from real-body data:
-- The skin around the perineum is divided finer (each quad into 5 x 5, about 4 mm), its
-  photograph divided with it, so the texture runs on without a seam; the coarse quads beside it take the new points.
+vulva or the anus could be put on it, so they are modelled on this body (in-house, CC0), from real-body data. All of
+the outer surface of the vulva and the anus is modelled, not scanned; what is scanned is the organs it opens into.
+- Checked and not used: "Pelvic Organs from MRI" (audreybyrd, Sketchfab, CC BY 4.0), a 3D model made from a
+  high-resolution MRI of a 25-year-old woman (2022). Downloaded, welded and fitted to this body's scanned bladder,
+  rectum, uterus and vagina (one scale, 0.89 of its millimetres; 4 to 8 mm median off; `pipeline/skin/mri_check.py`),
+  its "vulva" turned out to be a smooth convex pad (75 x 40 x 27 mm) with three round tunnels through it, for the
+  urethra, the vagina and the anus: no labia majora or minora, no cleft, clitoris, prepuce or vestibule. Its surface
+  is no better than the drawn one, so nothing of it is used. Its openings agree with ours (vaginal 11 x 14 mm there,
+  11 x 13 mm here).
+- The skin around the perineum is divided finer (each quad into 5 x 5, about 4 mm), its photograph divided with it,
+  so the texture runs on without a seam; the coarse quads beside it take the new points.
 - Female: the floor of her perineum is lifted (up to 3 cm) to where the Visible Human Female's own skin is, measured
   under her own scanned rectum and vagina. MakeHuman's female was lower there, which had left the rectum 7 cm above
-  the skin. The anus is cut below the scanned rectum, its margin puckered, and an anal canal (in-house, 40 mm, the
-  published length in women; Nivatvongs et al. 1981) joins it to the rectum. The pudendal cleft runs 80 mm between the labia majora (the
-  measured mean, Lloyd et al. 2005), drawn parted (20 mm) as in an atlas figure, down to the floor of the vestibule:
-  mucosa, with the vaginal orifice (joined to the scanned vagina) and the external urethral orifice (joined to the
-  in-house urethra) in it. The in-house labia minora and the glans of the clitoris (Reproductive layer) stand in the
-  cleft; the Skin view shows them with the skin on the female body. Mons pubis, labium majus, prepuce of the
-  clitoris, vestibule and the two orifices are named, tappable parts, in the Skin view, the "Vulva and perineum,
-  from outside" organ view and the quiz "External genitalia and perineum (female)".
-- Male: the anus is cut under the centre of the atlas's external anal sphincter, and an anal canal (in-house, 44
-  mm, the published length in men) runs up through the sphincter and ends closed where the rectum would begin (the
-  atlas has no rectum). It is in a file of its own (`perineum.glb`).
-- What is drawn, not measured: how far the labia are parted, the width of the vestibule, the openings' sizes (the
-  orifices and the anus are drawn a little open; in life they are closed), the folds round the anus.
-- Measured against real bodies: anal canal 41 mm on the female (40 mm published), cleft 81 mm (labia majora 80 mm,
+  the skin. The photograph is then spread evenly over the finer grid (a harmonic map held at its edges and seams):
+  divided with the base quads, it had been drawn out into streaks along the lift.
+- The anus is cut below the scanned rectum, and its margin turns in, in four rings, to a near-closed opening, with
+  nine radial folds (corrugator cutis ani) as smooth waves that deepen towards the middle; an anal canal (in-house,
+  40 mm, the published length in women; Nivatvongs et al. 1981) joins it to the rectum. On the back the skin's
+  photograph is cut down the midline, its two halves at opposite edges of the image: every new polygon now takes its
+  texture from one side (before, polygons across that cut smeared the whole image into spikes).
+- The pudendal cleft runs 81 mm between the labia majora (labia majora 93 mm long on average, SD 13, range 70 to 120,
+  in the 50 women measured by Lloyd et al. 2005), drawn a little parted (lips 13 mm apart). Each cross-section is one
+  smooth curve: from the fold beside the thigh round the convex labium majus (as wide as the arch between this
+  body's thighs allows, which is the Visible Human Female's measured skin) to its lip, up its medial face to the
+  interlabial sulcus, then across the floor of the vestibule: skin as far as Hart's line at the base of the labia
+  minora, moist mucosa inside it, recessed 2.5 mm in the middle. The vaginal orifice (joined to the scanned vagina)
+  has the low rim of the hymen or its remnants; the external urethral orifice (joined to the in-house urethra) stands
+  on a slight mound. The in-house labia minora (15 mm from base to free edge, inside the published range of 7 to 50 mm;
+  Lloyd et al. 2005; their free edges hanging in towards each other) and the glans of the clitoris (Reproductive
+  layer) stand in the cleft;
+  the Skin view shows them with the skin on the female body. Mons pubis, labium majus, prepuce of the clitoris,
+  vestibule and the two orifices are named, tappable parts, in the Skin view, the "Vulva and perineum, from outside"
+  organ view and the quiz "External genitalia and perineum (female)"; each card says it is modelled.
+- Male: the anus is cut under the centre of the atlas's external anal sphincter, with the same margin, and an anal
+  canal (in-house, 44 mm, the published length in men) runs up through the sphincter and ends closed where the rectum
+  would begin (the atlas has no rectum). It is in a file of its own (`perineum.glb`).
+- In the app the skin of these regions is drawn smoother and less oily than the trunk's (`loader.ts`, skin traits: relief
+  0.35, oil 0.1): at the grazing angles between the thighs the full relief had read as white streaks. The lining of
+  the vestibule and the labia minora is a little redder than the gut's mucosa (`VESTIBULE_COLOUR_DRAWN`).
+- What is drawn, not measured: how far the labia are parted and how deep the cleft is (15 mm at the vaginal
+  opening), the width and roundness of the labia majora, the size of the labia minora, the width and recess of the vestibule, the hymenal rim and
+  the urethral mound, the openings' sizes (the orifices and the anus are drawn a little open; in life they are
+  closed), the folds round the anus.
+- Measured against real bodies: anal canal 41 mm on the female (40 mm published), cleft 81 mm (labia majora 93 mm,
   range 70 to 120, Lloyd et al. 2005), clitoris to urethral opening 24 mm (28.5 mm, range 16 to 45), posterior
   commissure to anus 37 mm (31 mm, range 15 to 55). The last is set by the scanned vagina and rectum.
+- The arch between the thighs is narrow (the Visible Human Female's thighs lie together; her skin there is followed),
+  so the labia majora cannot be drawn wider than about 8 mm each from lip to the fold beside the thigh without
+  reshaping the thighs (a wider cut no longer leaves one clean rim on that grid).
 - No inner wall under the finer grid (as at the lips and eyelids): a section through the perineum shows the skin
   as a sheet.
 

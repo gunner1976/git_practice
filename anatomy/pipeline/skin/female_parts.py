@@ -59,7 +59,7 @@ OWN_TEXT = {
     'Body of clitoris': ('Two fused columns of erectile tissue (corpora cavernosa), about 2 to 3 cm long, hanging from the pubic symphysis by a suspensory ligament and bent back on itself to end in the glans.', OWN),
     'Crus of clitoris': ('The root of each corpus cavernosum, fixed along the ischiopubic ramus. Most of the clitoris is internal: the two crura and the bulbs are several times the size of the glans.', OWN),
     'Bulb of vestibule': ('A mass of erectile tissue on each side of the opening of the vagina, under the labia; it fills with blood in arousal. It corresponds to the bulb of the penis and corpus spongiosum.', OWN),
-    'Labium minus': ('One of the two thin, hairless folds of skin that border the vestibule, into which the urethra and vagina open. In front they split to form the hood and the frenulum of the clitoris.', OWN),
+    'Labium minus': ('One of the two thin, hairless folds of skin that border the vestibule, into which the urethra and vagina open. In front they split to form the hood and the frenulum of the clitoris. Their size varies widely between women (from base to free edge 7 to 50 mm; Lloyd et al. 2005); drawn here 15 mm, the free edges hanging in towards each other.', ' Modelled, not scanned: drawn in-house on the scanned pelvis.'),
     'Greater vestibular gland': ("Bartholin's gland: a pea-sized gland behind each bulb that secretes mucus into the vestibule; it corresponds to the bulbo-urethral gland of the male.", OWN),
     'Ovarian artery': ('Arises from the aorta below the renal artery, crosses the ureter, and reaches the ovary through the suspensory ligament; it joins the uterine artery along the tube. The ovary descended from here, taking its blood supply with it.', OWN),
     'Ovarian vein': ('Leaves the ovary through the suspensory ligament. The right one drains into the inferior vena cava, the left one into the left renal vein.', OWN),
@@ -92,6 +92,12 @@ def tube(path, radius, sides=10, up=None, flat=None):
     for k in range(sides):
         f += [[s, (k + 1) % sides, k], [e, (n - 1) * sides + k, (n - 1) * sides + (k + 1) % sides]]
     return np.array(v), np.array(f)
+
+
+# the labia minora: from base to free edge 15 mm (drawn, inside the published range of 7 to 50 mm; Lloyd et al. 2005,
+# BJOG 112:643), hanging 25 degrees in from straight out of the body, so that their free edges meet near the midline;
+# 3.8 mm thick at most
+LABIUM_MINUS_DRAWN = (0.015, np.radians(25), 0.0019)
 
 
 def spline(points, per=8):
@@ -143,13 +149,17 @@ def modelled(vh, aorta, skin, report=print):
         bulb = [glans - fwd * 0.008 + side * 0.004 - down * 0.004, ure + side * 0.010 - down * 0.006, v0 + side * 0.014 - down * 0.006, v0 - fwd * 0.006 + side * 0.013 - down * 0.004]
         ext.append((f'bulb-of-vestibule-{s}', 'Bulb of vestibule', s, 'reproductive', 'organ', EXT, tube(spline(bulb), np.concatenate([np.linspace(0.002, 0.0055, 12), np.linspace(0.0055, 0.0062, 8), np.linspace(0.006, 0.003, 5)]), 12, up=down, flat=np.concatenate([np.linspace(0.0015, 0.0038, 12), np.linspace(0.0038, 0.0042, 8), np.linspace(0.004, 0.002, 5)]))))
         ext.append((f'greater-vestibular-gland-{s}', 'Greater vestibular gland', s, 'reproductive', 'gland', EXT, blob(v0 - fwd * 0.008 + side * 0.014 - down * 0.006, [0.004, 0.003, 0.0045])))
-        lab = [glans + down * 0.001 + side * 0.003, ure + side * 0.008 + down * 0.004, v0 + side * 0.010 + down * 0.004, v0 - fwd * 0.010 + side * 0.006 + down * 0.001]
-        ext.append((f'labium-minus-{s}', 'Labium minus', s, 'reproductive', 'mucosa', EXT, tube(spline(lab), np.concatenate([np.linspace(0.002, 0.0055, 10), np.full(9, 0.0055), np.linspace(0.0055, 0.002, 6)]), 10, up=down, flat=0.0013)))
+        # the labium minus: a thin fold from its base on the floor of the vestibule (Hart's line), its free edge hanging
+        # out of the body and in towards the midline, as far as LABIUM_MINUS_DRAWN
+        base = spline([glans + side * 0.003 + down * 0.001, ure + side * 0.0085 + down * 0.0025, v0 + side * 0.009 + down * 0.0025, v0 - fwd * 0.010 + side * 0.006 + down * 0.002])
+        hang = down * np.cos(LABIUM_MINUS_DRAWN[1]) - side * np.sin(LABIUM_MINUS_DRAWN[1])
+        r_ = np.concatenate([np.linspace(0.25, 1, 10), np.ones(9), np.linspace(1, 0.25, 6)]) * LABIUM_MINUS_DRAWN[0] / 2
+        ext.append((f'labium-minus-{s}', 'Labium minus', s, 'reproductive', 'mucosa', EXT, tube(base + hang * (r_ - 0.001)[:, None], r_, 14, up=hang, flat=LABIUM_MINUS_DRAWN[2])))
         # the dorsal nerve of the clitoris: along the ramus, above the crus, to the back of the body of the clitoris
         dn = [tuber[s] + np.array([-sign * 0.006, 0.022, -0.012]), root + along * 0.55 + np.array([-sign * 0.002, 0.006, 0]), root + along * 0.25 + np.array([-sign * 0.002, 0.006, 0.001]), sym + np.array([sign * 0.003, -0.004, 0.010]), glans + np.array([sign * 0.002, 0.004, 0])]
         ext.append((f'dorsal-nerve-of-clitoris-{s}', 'Dorsal nerve of clitoris', s, 'nervous', 'nerve', ['Pudendal nerve', 'Sacral plexus.g', 'Peripheral nervous system.g'], tube(spline(dn), 0.0009, 6)))
     # what shows at the surface must not stand outside the skin we have: the whole group is seated as one
-    allv = np.concatenate([e[6][0] for e in ext if e[3] == 'reproductive'])
+    allv = np.concatenate([e[6][0] for e in ext if e[3] == 'reproductive' and not e[0].startswith('labium-minus')])   # (the labia minora hang out of the cleft)
     _, dist, _ = trimesh.proximity.closest_point(skin, allv)
     outside = ~skin.contains(allv)
     lift = float(np.clip((dist * outside).max() + 0.0015, 0, 0.02)) if outside.any() else 0.0

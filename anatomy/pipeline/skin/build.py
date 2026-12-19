@@ -242,6 +242,7 @@ for zid, name, side, system, tissue, parents, (v_, f_), text in entries:
     female_organs[zid] = {'id': zid, 'name': name, 'source_name': f'{name} (female)', 'side': side, 'role': 'organ', 'system': system, 'parents': parents, 'tissue': tissue, 'tissues': [tissue],
                           'source_material': 'female', 'optional': False, 'tris_source': int(len(f_)), 'tris': int(len(f_)), 'description': text, 'sex': 'f', 'frame': 'f',
                           'bbox': {'min': [round(min(a_[k], c_[k]), 4) for k in range(3)], 'max': [round(max(a_[k], c_[k]), 4) for k in range(3)]}}
+for zid in ('labium-minus-l', 'labium-minus-r'): female_organs[zid]['color'] = PR.VESTIBULE_COLOUR_DRAWN   # (the same lining as the vestibule)
 w_f.save(os.path.join(S, 'female.glb'))
 json.dump(female_organs, open(os.path.join(S, 'female_organs.json'), 'w'))
 print('female parts: %d structures (%d scanned, %d modelled), %s triangles, %.1f MB' % (len(entries), sum(1 for e in entries if e[7].endswith(FP.VH)), sum(1 for e in entries if not e[7].endswith(FP.VH)), f'{sum(len(e[6][1]) for e in entries):,}', os.path.getsize(os.path.join(S, 'female.glb')) / 1e6))
@@ -369,7 +370,7 @@ for zid in organs_m:
                       'description': 'The eye as it shows between the eyelids. Its parts (cornea, iris, lens, retina) are in the Nerves layer.'}
 for zid, (name, side, tissue, parents, sex, text) in PR.PARTS.items():         # the parts of the perineum (perineum.py)
     extra[zid] = {'id': zid, 'name': name, 'source_name': f'{name} (in-house)', 'side': side, 'role': 'organ', 'system': 'integumentary', 'parents': parents, 'tissue': tissue, 'source_material': 'inhouse', 'optional': False,
-                  'tris_source': (organs_m.get(zid) or organs_f[zid])['tris'], 'description': text + PR.OWN_SKIN, **({'sex': sex} if sex else {})}
+                  'tris_source': (organs_m.get(zid) or organs_f[zid])['tris'], 'description': text + PR.OWN_SKIN + (PR.MRI_NOTE if sex == 'f' else ''), **({'sex': sex} if sex else {}), **({'color': PR.VESTIBULE_COLOUR_DRAWN} if tissue == 'mucosa' else {})}
 for zid, o in extra.items():
     b = organs_m.get(zid) or organs_f[zid]; a, c = src(b['min']), src(b['max'])
     o['bbox'] = {'min': [round(min(a[k], c[k]), 4) for k in range(3)], 'max': [round(max(a[k], c[k]), 4) for k in range(3)]}; o['tris'] = b['tris']

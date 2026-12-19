@@ -446,6 +446,9 @@ const SKIN_TRAITS_DRAWN: [RegExp, number, number, number][] = [   // [region, oi
   [/^palm|^sole|plantar|heel|arch-of-foot|hallucial/, 0.2, 0.0, 1.2],
   [/digits-of-foot/, 0.12, 0.35, 1.1],
   [/nail-plate/, 0.6, 0.2, 0.2],
+  // the skin of the vulva and round the anus: smooth and fine-grained (the inner face of the labia majora is hairless),
+  // and seen at grazing angles between the thighs, where full relief and oil read as white streaks (drawn)
+  [/labium-majus|mons-pubis|anus|anal-region|urogenital-region/, 0.1, 0.0, 0.35],
   [/posterior-region-of-elbow|anterior-region-of-knee/, 0.05, 0.0, 1.8],
   [/arm|forearm|elbow|wrist|thigh|leg|knee|ankle|malleol|foot|cubital|bicipital|popliteal|radial-foveola/, 0.12, 0.0, 1.0],
 ];

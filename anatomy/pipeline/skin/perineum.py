@@ -1,10 +1,18 @@
 """The perineum on the skin: the anus on both bodies, and the vulva on the female.
 
 MakeHuman's body is smooth and closed between the legs. No open-licensed model of the external genitalia or the anus
-was found to fit to it (MakeHuman's own asset mirror has an empty genitals folder; Z-Anatomy and BodyParts3D are of
-a male body and carry no anus or vulva on their skin), so they are modelled here, in-house, on landmarks measured in
-this body: the Visible Human Female's own vagina, rectum and skin (registered with her pelvis, vhf.py), the in-house
-clitoris, labia minora and urethra (female_parts.py), and the atlas's external anal sphincter (male).
+was found that could be fitted to it, so they are modelled here, in-house, on landmarks measured in this body: the
+Visible Human Female's own vagina, rectum and skin (registered with her pelvis, vhf.py), the in-house clitoris, labia
+minora and urethra (female_parts.py), and the atlas's external anal sphincter (male).
+
+Checked and not used: MakeHuman's asset mirror (an empty genitals folder); Z-Anatomy and BodyParts3D (a male body,
+no anus or vulva on the skin); and "Pelvic Organs from MRI" (audreybyrd on Sketchfab, CC BY 4.0, from a high-resolution
+MRI of a 25-year-old woman, 2022). That model was downloaded, welded and fitted to this body's scanned organs (bladder,
+rectum, uterus with cervix and vagina; one scale, 0.89 of its millimetres, a 10 degree turn; 4 to 8 mm median off).
+Its "vulva" is a smooth convex pad, 75 x 40 x 27 mm at that scale, its top cut flat, with three round tunnels through
+it (urethra, vagina, anus): no labia majora or minora, no cleft, clitoris or prepuce, no vestibule. Nothing of its
+surface is better than what is drawn here, so none of it is used. Its openings agree with the sizes drawn here
+(vaginal 11 x 14 mm there, 11 x 13 mm here).
 
 How the skin is changed, without a seam in its photograph:
   1. The quads of MakeHuman's mesh around the perineum are divided into a fine grid (each into REFINE x REFINE). The
@@ -12,11 +20,15 @@ How the skin is changed, without a seam in its photograph:
      take the new points on their shared edges (no T-junctions).
   2. Female only: the floor of the perineum is lifted to where the Visible Human Female's own skin is, measured
      against her own organs (MakeHuman's female is about 3 cm lower there than the scanned body whose pelvis she
-     carries, which left the anus 7 cm below the rectum).
+     carries, which left the anus 7 cm below the rectum). The photograph is then spread evenly over the grid again
+     (Topo.relax_uv): divided with the base quads, it had been drawn out in streaks along the lift.
   3. Openings are cut in that grid and their rims stitched to the canals: the anal canal (modelled), the urethra
-     (in-house) and the vagina (scanned). The female's pudendal cleft is a trough between the labia majora down to the
-     vestibule, with the vaginal and urethral openings in its floor; the labia minora and the glans of the clitoris
-     (in-house, in female.glb) rise from that floor.
+     (in-house) and the vagina (scanned). The female's pudendal cleft is cut out and rebuilt as one smooth surface per
+     cross-section: the rounded labia majora, their medial faces, the interlabial sulci and the floor of the
+     vestibule, recessed, with the vaginal and urethral openings in it; the labia minora and the glans of the clitoris
+     (in-house, in female.glb) rise from that floor. Every new polygon takes its photograph from one island of the
+     image (class Photo): on the back the image is cut down the midline, and a polygon across that cut smears the
+     whole image over itself (which is what had made the anus look spiky and streaked).
 Everything chosen rather than measured is named ..._DRAWN.
 """
 import numpy as np, trimesh
@@ -28,20 +40,33 @@ from scipy.interpolate import PchipInterpolator
 ANAL_CANAL_M = 0.044
 ANAL_CANAL_F = 0.040
 ANUS_OPEN_DRAWN = 0.0018          # radius of the opening as drawn: a living anus is closed and puckered; drawn just open
-ANUS_FOLD_DRAWN = 0.0034          # radius where the puckered skin of the margin has turned in, before the opening
+ANUS_RINGS_DRAWN = ((0.0047, 0.0006, 0.00015), (0.0036, 0.0015, 0.00035), (0.0027, 0.0027, 0.0005), (0.0020, 0.0040, 0.0005))
+                                  # the skin turning in from the margin: rings of (radius, depth up the canal, depth of the folds);
+                                  # the folds fade out at the margin and are deepest where the skin turns into the canal
+ANUS_OPEN_DEPTH_DRAWN = 0.0058    # how far up the canal the skin ends and the mucosa of the near-closed opening begins
+ANUS_POINTS_DRAWN = 72            # points round each ring (8 to a fold: the folds are drawn as smooth waves, not spikes)
 ANUS_MARGIN_DRAWN = 0.0060        # radius of the anal margin, where the puckered skin turns in
 ANAL_LUMEN_TOP_DRAWN = 0.0065     # the canal widens towards the rectum (the male's: no rectum in the atlas to meet)
 ANORECTAL_BACK_DRAWN = 0.003      # the canal runs down and back from the anorectal junction (anorectal angle): the anus lies this far behind
-PUCKER_DRAWN = (9, 0.0007)        # radial folds of the anal margin (corrugator cutis ani): count, depth
+PUCKER_DRAWN = (9,)              # radial folds of the anal margin (corrugator cutis ani): count (their depth: ANUS_RINGS_DRAWN)
 REFINE = 5                        # each quad of the base mesh around the perineum becomes REFINE x REFINE (about 4 mm)
 REFINE_M = 5
-CLEFT_OPEN_DRAWN = 0.0100         # half the gap between the labia majora at their lips: drawn parted, as in an atlas figure, to show the vestibule
-CLEFT_FLOOR_DRAWN = 0.0118       # half the width of the vestibule's floor, from interlabial sulcus to sulcus (the labia minora stand at +-8 mm)
+CLEFT_OPEN_DRAWN = 0.0065         # half the gap between the labia majora at their lips: drawn a little parted, to show the vestibule
+CLEFT_FLOOR_DRAWN = 0.0118       # half the width of the floor of the cleft, from interlabial sulcus to sulcus (the labia minora stand at +-8 mm)
+CLEFT_DEPTH_DRAWN = 0.016         # the lips of the labia majora this far below (out of the body from) the edges of the floor of the vestibule
+LABIUM_MAJUS_DRAWN = (0.0080, 0.0040)  # each labium majus: from its lip to the fold beside the thigh (as wide as the arch between the
+                                  # thighs allows: the Visible Human Female's measured skin), and how far its rounded face stands out
+                                  # of the straight line from fold to lip
+VESTIBULE_DRAWN = (0.0085, 0.0025)  # the vestibule proper, inside Hart's line (the base of the labia minora): half its width, and how far
+                                  # its middle is recessed into the body; outside the line, to the sulcus, the floor is skin
+OUT_IN_DRAWN = 0.12               # the fold beside the thigh starts this share of the way in from the cut towards the lip
+HYMENAL_RING_DRAWN = (0.0010, 0.0016)    # the low rim round the vaginal opening (the hymen or its remnants): height, width
+URETHRAL_PAPILLA_DRAWN = (0.0008, 0.0022)  # the urethral opening stands on a slight mound: height, radius
 COMMISSURE_DRAWN = (0.016, 0.018) # posterior commissure this far behind the end of the labia minora, anterior commissure this far in front of the glans:
-                                  # labia majora 80 mm long, the mean of 50 women measured by Lloyd et al. 2005 (BJOG 112:643; range 70-120 mm)
+                                  # the cleft comes out 81 mm long; labia majora 93 mm (SD 13, range 70-120 mm) in the 50 women measured by
+                                  # Lloyd et al. 2005 (BJOG 112:643)
 GLANS_SHOWS_DRAWN = 0.0005        # the floor meets the glans this far below its centre: about half of it shows below the prepuce
 VAGINAL_ORIFICE_DRAWN = (0.0055, 0.0065)   # half-width, half-length of the vaginal opening in the floor of the vestibule
-LIPS_DRAWN = (0.007, 0.003, 0.0035, 0.0012)  # lips of the labia majora: below the top of the closed cleft; how far below the lip their rounding bows; how far out from the lip they are rebuilt; their roll towards the midline
 URETHRAL_ORIFICE_DRAWN = 0.0032   # radius of the cut around the urethra's end (the urethra itself is 3 mm in radius, in-house)
 
 
@@ -161,6 +186,70 @@ class Topo:
             hops[nb & (hops == limit)] = k
         return hops
 
+    def stretch(self, which=None):
+        """the photograph's stretch on the fine grid: per triangle, millimetres of skin per texel along its most and
+        least stretched directions (2048-texel photograph)"""
+        out = []
+        for i, p in enumerate(self.polys):
+            if not self.fine[i] or (which is not None and not which[i]): continue
+            for a, b, c in ([(0, 1, 2), (0, 2, 3)] if len(p) == 4 else [(0, 1, 2)]):
+                P = self.V[[p[a][0], p[b][0], p[c][0]]]; T = self.VT[[p[a][1], p[b][1], p[c][1]]]
+                E = np.array([T[1] - T[0], T[2] - T[0]]).T
+                if abs(np.linalg.det(E)) < 1e-14: continue
+                s = np.linalg.svd(np.array([P[1] - P[0], P[2] - P[0]]).T @ np.linalg.inv(E), compute_uv=False)
+                out.append(s / 2048 * 1000)
+        return np.array(out)
+
+    def relax_uv(self, rounds=400):
+        """spread the photograph evenly over the fine grid. The grid's texture coordinates were divided with the base
+        quads, so where the skin was then moved (the floor of the perineum, lifted up to 3 cm), the photograph is drawn
+        out in streaks along the lift. Here each inner texture coordinate of the grid is put where its neighbours
+        pull it, weighted by how near they are on the body (a harmonic map, 1/edge length): the photograph then runs
+        evenly over the skin as it now is. Held: every coordinate on the coarse mesh's edge of the grid, and on a seam
+        of the photograph (a point with two coordinates), so it still meets its neighbours exactly."""
+        import scipy.sparse as sp, scipy.sparse.linalg as sla
+        on_coarse, uses = set(), {}
+        for p, f in zip(self.polys, self.fine):
+            for v, t in p:
+                if not f: on_coarse.add(t)
+                uses.setdefault(v, set()).add(t)
+        seam = {t for ts in uses.values() if len(ts) > 1 for t in ts}
+        edges = set()
+        for p, f in zip(self.polys, self.fine):
+            if not f: continue
+            for k in range(len(p)):
+                (va, ta), (vb, tb) = p[k], p[(k + 1) % len(p)]
+                edges.add((min(ta, tb), max(ta, tb), va, vb))
+        ids = sorted({t for p, f in zip(self.polys, self.fine) if f for _, t in p})
+        free = [t for t in ids if t not in on_coarse and t not in seam]
+        if not free: return 0
+        col = {t: i for i, t in enumerate(free)}
+        rows, cols, vals = [], [], []
+        rhs = np.zeros((len(free), 2)); diag = np.zeros(len(free))
+        for ta, tb, va, vb in edges:
+            w = 1.0 / max(np.linalg.norm(self.V[va] - self.V[vb]), 1e-5)
+            for a, b in ((ta, tb), (tb, ta)):
+                if a not in col: continue
+                diag[col[a]] += w
+                if b in col: rows.append(col[a]); cols.append(col[b]); vals.append(-w)
+                else: rhs[col[a]] += w * self.VT[b]
+        A = sp.csr_matrix((np.r_[vals, diag], (np.r_[rows, np.arange(len(free))], np.r_[cols, np.arange(len(free))])), shape=(len(free),) * 2)
+        sol = np.stack([sla.spsolve(A.tocsc(), rhs[:, k]) for k in range(2)], 1)
+        self.VT[free] = sol
+        return len(free)
+
+    def height_now(self):
+        """the skin's height as it is now, kept for after a cut: (x, z) -> y"""
+        m = trimesh.Trimesh(self.V.copy(), self.tris(self.fine), process=False)
+
+        def h(x, z, start=0.4):
+            o = np.stack([x, np.full_like(x, start), z], 1)
+            loc, ri, _ = m.ray.intersects_location(o, np.tile([0, 1.0, 0], (len(o), 1)), multiple_hits=True)
+            out = np.full(len(o), np.nan)
+            for r in np.unique(ri): out[r] = loc[ri == r, 1].min()
+            return out
+        return h
+
     def height(self, x, z, start=0.4):
         """the skin's height (y) at (x, z), from below: the first surface met going up (on the fine grid)"""
         m = trimesh.Trimesh(self.V, self.tris(self.fine), process=False)
@@ -170,19 +259,6 @@ class Topo:
         for r in np.unique(ri):
             out[r] = loc[ri == r, 1].min()
         return out
-
-    def uv_at(self, p):
-        """texture coordinates of the skin at the points p (the nearest point of the fine grid)"""
-        tri, tuv = [], []
-        for i, poly in enumerate(self.polys):
-            if not self.fine[i] or self.region[i] in ('wall', 'floor', 'lip', 'band'): continue
-            for a, b, c in ([(0, 1, 2), (0, 2, 3)] if len(poly) == 4 else [(0, 1, 2)]):
-                tri.append([poly[a][0], poly[b][0], poly[c][0]]); tuv.append([poly[a][1], poly[b][1], poly[c][1]])
-        tri, tuv = np.array(tri), np.array(tuv)
-        m = trimesh.Trimesh(self.V, tri, process=False)
-        cp, _, ti = trimesh.proximity.closest_point(m, p)
-        bc = trimesh.triangles.points_to_barycentric(self.V[tri[ti]], cp)
-        return np.einsum('ij,ijk->ik', bc, self.VT[tuv[ti]])
 
     def cut(self, inside, near, radius):
         """remove the polygons whose centre is inside; return the rim left behind as one loop of (vertex, uv), ordered
@@ -287,6 +363,63 @@ class Topo:
         self.extra.setdefault(zid, []).append(np.array([t[::-1] for t in tri] if flip else tri))
 
 
+class Photo:
+    """the skin's photograph on the fine grid as it is now (before a cut), in its islands: the pieces of the
+    photograph that run on without a seam. A new polygon takes its texture coordinates from ONE island, the one
+    under its middle, so no polygon spans a seam (on the back, the photograph is cut down the midline and its two
+    halves lie at opposite edges of the image: a polygon across that seam smears the whole image over itself)."""
+
+    def __init__(self, topo):
+        tri, tuv = [], []
+        for i, poly in enumerate(topo.polys):
+            if not topo.fine[i] or topo.region[i] in ('wall', 'floor', 'lip', 'band', 'sulcus'): continue
+            for a, b, c in ([(0, 1, 2), (0, 2, 3)] if len(poly) == 4 else [(0, 1, 2)]):
+                tri.append([poly[a][0], poly[b][0], poly[c][0]]); tuv.append([poly[a][1], poly[b][1], poly[c][1]])
+        tri, tuv = np.array(tri), np.array(tuv)
+        parent = list(range(len(tri)))
+        def root(x):
+            while parent[x] != x: parent[x] = parent[parent[x]]; x = parent[x]
+            return x
+        seen = {}
+        for i in range(len(tri)):
+            for a, b in ((0, 1), (1, 2), (2, 0)):
+                key = (min(tri[i, a], tri[i, b]), max(tri[i, a], tri[i, b]), min(tuv[i, a], tuv[i, b]), max(tuv[i, a], tuv[i, b]))
+                if key in seen: parent[root(i)] = root(seen[key])
+                else: seen[key] = i
+        self.island = np.array([root(i) for i in range(len(tri))])
+        self.P, self.T = topo.V[tri].copy(), topo.VT[tuv].copy()
+        self.c = self.P.mean(1)
+        self.topo = topo
+
+    def island_at(self, q):
+        return self.island[np.argmin(np.linalg.norm(self.c - q, axis=1))]
+
+    def uv(self, p, island):
+        m = self.island == island
+        mesh = trimesh.Trimesh(self.P[m].reshape(-1, 3), np.arange(m.sum() * 3).reshape(-1, 3), process=False)
+        cp, _, ti = trimesh.proximity.closest_point(mesh, np.atleast_2d(p))
+        bc = trimesh.triangles.points_to_barycentric(self.P[m][ti], cp)
+        return np.einsum('ij,ijk->ik', bc, self.T[m][ti])
+
+    def mend(self, first, where=None, skip=()):
+        """give each polygon from `first` on (skin, not in `skip`) texture coordinates from the one island under its
+        middle; where: vertex -> the point of the skin whose photograph it shows (default: itself)"""
+        topo, where = self.topo, where or {}
+        jobs = {}
+        for i in range(first, len(topo.polys)):
+            if topo.region[i] in skip: continue
+            poly = topo.polys[i]
+            q = np.mean([where.get(v, topo.V[v]) for v, _ in poly], 0)
+            jobs.setdefault(self.island_at(q), []).append(i)
+        moved = 0
+        for isl, idx in jobs.items():
+            vs = sorted({v for i in idx for v, _ in topo.polys[i]})
+            uv = self.uv(np.array([where.get(v, topo.V[v]) for v in vs]), isl)
+            tid = dict(zip(vs, topo.addt(uv)))
+            for i in idx: topo.polys[i] = [(v, tid[v]) for v, _ in topo.polys[i]]; moved += 1
+        return moved, len(jobs)
+
+
 def own_angle(axis=(0, 1.0, 0)):
     """angle of points round their own centre, seen along axis"""
     axis = np.asarray(axis, float) / np.linalg.norm(axis); a = np.cross(axis, [0, 0, 1.0])
@@ -386,44 +519,51 @@ def propagate(topo, first_poly):
 
 
 def anus(topo, A, axis, zid, report):
-    """cut the anal opening at A (on the skin), its margin puckered; axis: up the canal. -> the loop where the canal starts"""
+    """cut the anal opening at A (on the skin), its margin puckered; axis: up the canal. -> the loop where the canal starts.
+    The margin is a loop on the skin; inside it the skin turns in, in rings, to a near-closed opening, its radial folds
+    (corrugator cutis ani) deepening towards the middle as smooth waves, then mucosa. Each skin polygon takes its
+    texture coordinates from one island of the photograph (it is cut down the midline behind: see Photo)."""
     axis = np.asarray(axis, float) / np.linalg.norm(axis)
-    k = 24
-    # the margin: a loop on the skin, its folds running in to the opening
+    k = ANUS_POINTS_DRAWN
+    n_f = PUCKER_DRAWN[0]
+    ang = 2 * np.pi * np.arange(k) / k
     lip = ring_around(A, axis, ANUS_MARGIN_DRAWN, k, ref=(1.0, 0, 0))
     hy = topo.height(lip[:, 0], lip[:, 2])
     lip[:, 1] = np.where(np.isnan(hy), lip[:, 1], hy)
-    uv_lip = topo.uv_at(lip)
-    n_f, depth = PUCKER_DRAWN
-    ang = 2 * np.pi * np.arange(k) / k
-    lip = lip + axis * (depth * np.cos(n_f * ang))[:, None]
+    photo = Photo(topo)
+    luv0 = topo.addt(photo.uv(lip, photo.island_at(lip.mean(0))))
     loop, _ = topo.cut(lambda q: np.hypot(q[0] - A[0], q[2] - A[2]) < ANUS_MARGIN_DRAWN + 0.0016, A, 0.02)
     topo.smooth_loop(loop, 3)
     first = len(topo.polys)
     lid = topo.addv(lip)
-    luv = topo.addt(uv_lip)
-    # (the loop the cut left, and the margin, run the same way round: the cut's loop has the hole on its left)
     L = [x for x, _, _ in loop]; LT = [t for _, t, _ in loop]
     P = topo.V[L] - A; turn = np.cross(P[:-1], P[1:]).sum(0) @ axis
     Q = lip - A; turn2 = np.cross(Q[:-1], Q[1:]).sum(0) @ axis
-    if np.sign(turn) != np.sign(turn2): lid, luv = lid[::-1], luv[::-1]
-    topo.strip(L, list(lid), zid, LT, list(luv), angle=own_angle(axis))
-    # the margin turns in: puckered skin (the same photograph) folding down to a near-closed opening, then mucosa
     rev = np.sign(turn) != np.sign(turn2)
-    def ring(r, deep, fold):
-        q = ring_around(A + axis * deep, axis, r * (1 + fold * np.cos(n_f * ang)), k, ref=(1.0, 0, 0)) + axis * (depth * np.cos(n_f * ang))[:, None]
-        return q[::-1] if rev else q
-    inner = topo.addv(ring(ANUS_FOLD_DRAWN, 0.0028, 0.3))
-    topo.strip(list(lid), list(inner), zid, list(luv), list(luv), angle=own_angle(axis))
-    propagate(topo, first)
-    mid_ = topo.addv(ring(ANUS_OPEN_DRAWN, 0.0065, 0.25))
-    topo.strip(list(inner), list(mid_), zid)
+    order = np.arange(k)[::-1] if rev else np.arange(k)
+    lid = lid[order]; where = {}
+    topo.strip(L, list(lid), zid, LT, [luv0[i] for i in order], angle=own_angle(axis))
+    # the rings inside the margin: (radius, depth along the canal, fold amplitude), the folds as cos waves round the ring
+    prev = lid
+    for r_, deep, amp in ANUS_RINGS_DRAWN:
+        # (each ring is the margin drawn in towards the middle, so it keeps the slope of the skin there, then sunk)
+        q = A + (lip - A) * (r_ / ANUS_MARGIN_DRAWN) + axis * (deep + amp * np.cos(n_f * ang))[:, None]
+        q = q[order]
+        nid = topo.addv(q)
+        for v, i in zip(nid, order): where[v] = lip[i]          # (the skin turning in shows the photograph of the margin)
+        topo.strip(list(prev), list(nid), zid, [luv0[i] for i in order], [luv0[i] for i in order], angle=own_angle(axis))
+        prev = nid
+    photo.mend(first, where)                                         # each polygon from one island of the photograph
+    flipped, loose = propagate(topo, first)
+    # the opening: mucosa from the last ring of skin to a near-closed loop, then the canal
+    mid_ = topo.addv(ring_around(A + axis * ANUS_OPEN_DEPTH_DRAWN, axis, ANUS_OPEN_DRAWN * (1 + 0.25 * np.cos(n_f * ang)), k, ref=(1.0, 0, 0))[order])
+    topo.strip(list(prev), list(mid_), zid)
     tri = topo.extra[zid][-1]; q = topo.V[tri]; n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
     if (np.einsum('ij,ij->i', n, (A + axis * 0.005) - q.mean(1)) < 0).mean() > 0.5: topo.extra[zid][-1] = tri[:, ::-1]   # facing into the opening
-    topo.cap(list(mid_), A + axis * 0.0075, zid, flip=False)
+    topo.cap(list(mid_), A + axis * (ANUS_OPEN_DEPTH_DRAWN + 0.001), zid, flip=False)
     tri = topo.extra[zid][-1]; q = topo.V[tri]; n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
     if (n @ -axis < 0).mean() > 0.5: topo.extra[zid][-1] = tri[:, ::-1]
-    report('  anus: margin %.0f mm across, opening %.0f mm (drawn), %d points on the cut' % (ANUS_MARGIN_DRAWN * 2000, ANUS_OPEN_DRAWN * 2000, len(L)))
+    report('  anus: margin %.0f mm across, %d radial folds as smooth waves on %d points a ring, %d rings of skin turning in, opening %.0f mm (drawn), %d points on the cut' % (ANUS_MARGIN_DRAWN * 2000, n_f, k, len(ANUS_RINGS_DRAWN), ANUS_OPEN_DRAWN * 2000, len(L)))
     return topo.V[mid_].copy()
 
 
@@ -463,10 +603,27 @@ def lift_floor(topo, vh_height, zA, z_pc, z_ac, report):
     report('  floor of the perineum lifted to the Visible Human Female\'s skin: by up to %.0f mm (median %.0f mm where lifted)' % ((full * w).max() * 1000, np.median((full * w)[full * w > 0.001]) * 1000))
 
 
+def _bezier(P0, P1, P2, P3, t):
+    t = np.asarray(t, float)[:, None, None]
+    return (1 - t) ** 3 * P0 + 3 * (1 - t) ** 2 * t * P1 + 3 * (1 - t) * t * t * P2 + t ** 3 * P3
+
+
+def _arc(pts):
+    """cumulative length along each column of points (n, K, 2)"""
+    d = np.linalg.norm(np.diff(pts, axis=0), axis=2)
+    return np.concatenate([np.zeros((1, pts.shape[1])), np.cumsum(d, 0)])
+
+
 def vulva(topo, LM, vag, report):
     """female: the pudendal cleft between the labia majora, down to the floor of the vestibule, with the vaginal and
-    urethral openings in it. LM: landmarks of the in-house parts; vag: the scanned vagina's vertices; ure_ring: the
-    last loop of the in-house urethra"""
+    urethral openings in it. LM: landmarks of the in-house parts; vag: the scanned vagina's vertices.
+
+    Each cross-section of the cleft (one per station along it, both sides) is one smooth curve: from the fold beside
+    the thigh (`out`, on the skin) round the convex labium majus to its lip, up its medial face to the interlabial
+    sulcus, then across the floor of the vestibule, recessed in the middle, to the midline. Skin as far as the base of
+    the labia minora (Hart's line); mucosa inside it. The opening of the vagina has a low rim (the hymen or its
+    remnants), the urethral opening a slight mound. The skin takes its photograph from the skin it replaces, unrolled
+    along the curve, from one island of the photograph per polygon."""
     glans, v0, ure = LM['glans'], LM['v0'], LM['ure']
     vag_low = vag[:, 1].min()
     z_pc = LM['lab_back'][2] - COMMISSURE_DRAWN[0]; z_ac = glans[2] + COMMISSURE_DRAWN[1]
@@ -475,82 +632,126 @@ def vulva(topo, LM, vag, report):
     phi = 2 * np.pi * np.arange(K) / K                                         # 0 at the back, pi at the front
     zz = zc - np.cos(phi) * L / 2
     side = np.sin(phi)                                                         # + left, - right
+    sg = np.where(side >= 0, 1.0, -1.0)
     ends = np.sqrt(np.clip(1 - ((zz - zc) / (L / 2)) ** 2, 0, 1))
-    g = CLEFT_OPEN_DRAWN * ends ** 0.7
-    # the floor of the vestibule: through the landmarks, back to front
+    g = CLEFT_OPEN_DRAWN * ends ** 0.7                                         # half the gap at the lips
+    W = LABIUM_MAJUS_DRAWN[0] * ends ** 0.5                                    # lip to the fold beside the thigh
+    a = CLEFT_FLOOR_DRAWN * ends ** 0.5                                        # half the floor, sulcus to sulcus
+    h = VESTIBULE_DRAWN[0] * ends ** 0.5                                       # half the vestibule proper (Hart's line)
+    # the floor of the vestibule at its edges (the sulci), back to front, through the landmarks
     zs = [z_pc, LM['lab_back'][2], v0[2], ure[2], glans[2], z_ac]
     hl = topo.height(np.zeros(2), np.array([z_pc, z_ac]))
     ys = [hl[0], vag_low - 0.0045, vag_low - 0.0015, ure[1] - 0.001, glans[1] + GLANS_SHOWS_DRAWN, hl[1]]
     yF = PchipInterpolator(zs, ys)
-    a = CLEFT_FLOOR_DRAWN * ends ** 0.5
-    # The labia majora: from a loop on the skin beside the cleft (`out`, where the skin is cut away), each rounds up
-    # and in to its lip, which stands where the closed cleft was (the Visible Human's arch, just below its top), and
-    # its medial face runs up to the floor of the vestibule. One surface, in loops: out -> lip -> floor.
-    mid_y = topo.height(np.zeros(K), zz)
-    mid_uv = topo.uv_at(np.stack([np.zeros(K), mid_y, zz], 1))
-    W_ = LIPS_DRAWN[2] * ends ** 0.5
-    out = np.stack([side * (g + W_), np.zeros(K), zz], 1)
+    vo_x, vo_z = VAGINAL_ORIFICE_DRAWN
+
+    def floor_y(x, z):
+        """the floor of the vestibule: recessed in the middle, the rim of the vaginal opening and the mound of the
+        urethral opening standing out of it (out of the body is down, -y)"""
+        x, z = np.asarray(x, float), np.asarray(z, float)
+        e = np.sqrt(np.clip(1 - ((z - zc) / (L / 2)) ** 2, 0, 1)); aa = np.maximum(CLEFT_FLOOR_DRAWN * e ** 0.5, 1e-6)
+        y = yF(z) + VESTIBULE_DRAWN[1] * e * np.clip(1 - (x / aa) ** 2, 0, 1)
+        r_el = np.sqrt((x / vo_x) ** 2 + ((z - v0[2]) / vo_z) ** 2)            # 1 on the edge of the vaginal opening
+        y -= HYMENAL_RING_DRAWN[0] * np.exp(-(((r_el - 1) * min(vo_x, vo_z) - HYMENAL_RING_DRAWN[1] * 0.5) / (HYMENAL_RING_DRAWN[1] * 0.6)) ** 2)
+        y -= URETHRAL_PAPILLA_DRAWN[0] * np.exp(-((x - ure[0]) ** 2 + (z - ure[2]) ** 2) / URETHRAL_PAPILLA_DRAWN[1] ** 2)
+        return y
+
+    mid_y = topo.height(np.zeros(K), zz)                                       # the top of the closed cleft (the skin as it was)
+    out = np.stack([sg * (g + W), np.zeros(K), zz], 1)
     out[:, 1] = topo.height(out[:, 0], out[:, 2]); assert not np.isnan(out[:, 1]).any(), 'the labia majora are off the skin'
-    ouv = topo.uv_at(out)
-    lip = np.stack([side * g, mid_y - LIPS_DRAWN[0] * ends, zz], 1)
-    lip[:, 1] = np.maximum(lip[:, 1], out[:, 1])
-    luv = topo.uv_at(np.stack([lip[:, 0], topo.height(lip[:, 0], lip[:, 2]), zz], 1))
+    height0, photo = topo.height_now(), Photo(topo)                            # (the skin and its photograph before the cut)
     margin = 0.0010
 
     def inside(q):                                     # everything out to the loop `out`, at any height (the skin is steep there)
         if q[2] < z_pc - margin or q[2] > z_ac + margin: return False
         e = np.sqrt(max(0.0, 1 - ((q[2] - zc) / (L / 2 + margin)) ** 2))
-        return abs(q[0]) < CLEFT_OPEN_DRAWN * e ** 0.7 + LIPS_DRAWN[2] * e ** 0.5 - margin and q[1] > out_low(q[2]) - 0.003
+        return abs(q[0]) < CLEFT_OPEN_DRAWN * e ** 0.7 + LABIUM_MAJUS_DRAWN[0] * e ** 0.5 - margin and q[1] > out_low(q[2]) - 0.003
     zo = zz[:K // 2 + 1]; yo = np.minimum(out[:K // 2 + 1, 1], out[np.r_[0, K - 1:K // 2 - 1:-1], 1])
     out_low = lambda z: np.interp(z, zo, yo)
     loop, lost = topo.cut(inside, np.array([0, np.nanmean(mid_y), zc]), 0.06)
     topo.smooth_loop(loop)
+    # the fold beside the thigh starts where the cut left the skin: in each station's plane, the crossing of the cut's
+    # loop on that side nearest the planned point, then a little in towards the lip (so the strip that joins them
+    # does not fold over itself where the cut follows the grid in steps)
+    LP = topo.V[[x for x, _, _ in loop]]; LQ = np.roll(LP, -1, 0)
+    for i in range(K):
+        if ends[i] < 0.05: continue
+        t_ = (zz[i] - LP[:, 2]) / np.where(np.abs(LQ[:, 2] - LP[:, 2]) < 1e-12, np.nan, LQ[:, 2] - LP[:, 2])
+        ok = (t_ >= 0) & (t_ <= 1)
+        if not ok.any(): continue
+        X = LP[ok] + (LQ[ok] - LP[ok]) * t_[ok, None]
+        X = X[X[:, 0] * sg[i] > 0]
+        if not len(X): continue
+        out[i] = X[np.argmin(np.linalg.norm(X - out[i], axis=1))]
+    yS = yF(zz)
+    lip_y = np.minimum(yS - CLEFT_DEPTH_DRAWN * ends ** 1.2, mid_y)            # the lips: this far below the floor's edge
+    lip_y = np.where(ends > 0, lip_y, mid_y)
+    Lp0 = np.stack([sg * g, lip_y], 1)
+    out[:, :2] = out[:, :2] + (Lp0 - out[:, :2]) * (OUT_IN_DRAWN * ends)[:, None]
+    # ---- the profile, in (x, y) per station: band (out -> lip), wall (lip -> sulcus), sulcus skin (sulcus -> Hart)
+    O = np.stack([out[:, 0], out[:, 1]], 1); Lp = Lp0; S = np.stack([sg * a, yS], 1)
+    c = Lp - O
+    n = np.stack([c[:, 1], -c[:, 0]], 1); n *= np.where(n[:, 1:2] > 0, -1.0, 1.0)   # across the chord, out of the body (down)
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+    bulge = LABIUM_MAJUS_DRAWN[1] * ends / 0.75                                # (a cubic's middle stands 0.75 of its controls' offset)
+    P1 = O + c / 3 + n * bulge[:, None]; P2 = O + 2 * c / 3 + n * bulge[:, None]
+    NB, NW, NS = 8, 9, 3
+    band = _bezier(O, P1, P2, Lp, np.linspace(0, 1, NB + 1))                    # (NB+1, K, 2)
+    tan = Lp - P2; tan /= np.maximum(np.linalg.norm(tan, axis=1, keepdims=True), 1e-9)
+    reach = np.minimum(np.abs(yS - lip_y) * 0.3, np.maximum(g * 0.35, 1e-6))
+    Q1 = Lp + tan * reach[:, None]                                             # the lip rounds over (its tangent carries on)
+    Q2 = S - np.stack([np.zeros(K), (yS - lip_y) * 0.35], 1)                    # and the medial face runs up into the sulcus
+    wall = _bezier(Lp, Q1, Q2, S, np.linspace(0, 1, NW + 1))[1:]
+    sx = S[:, 0] + (sg * h - S[:, 0]) * np.linspace(0, 1, NS + 1)[1:, None]
+    sul = np.stack([sx, np.stack([floor_y(sx[j], zz) for j in range(NS)])], 2)
+    prof = np.concatenate([band, wall, sul])                                   # (rings, K, 2)
+    kinds = ['band'] * (NB + 1) + ['wall'] * NW + ['sulcus'] * NS
+    rings = [np.stack([p[:, 0], p[:, 1], zz], 1) for p in prof]
+    # the photograph: each point shows the skin it replaces, unrolled along the curve from `out` (0) to Hart's line
+    arc = _arc(prof); frac = arc / np.maximum(arc[-1], 1e-9)
+    ux = (sg * (g + W))[None] * (1 - frac)
+    unrolled = [np.stack([ux[j], height0(ux[j], zz), zz], 1) for j in range(len(prof))]
+    for u_ in unrolled: u_[:, 1] = np.where(np.isnan(u_[:, 1]), mid_y, u_[:, 1])
     first = len(topo.polys)
-    rings, ring_uv, kinds = [], [], []
-    NB, H = 6, 9                                                              # loops round the lip, and from the lip up to the floor
-    ctrl = np.stack([out[:, 0], lip[:, 1] - LIPS_DRAWN[1] * ends, zz], 1)      # (a quadratic curve bowed outwards: the rounded labium)
-    for h in range(NB):
-        t = h / NB
-        rings.append((1 - t) ** 2 * out + 2 * t * (1 - t) * ctrl + t * t * lip); ring_uv.append(ouv * (1 - t) + luv * t); kinds.append('band')
-    floor_pt = np.stack([side * a, yF(zz), zz], 1)
-    for h in range(H + 1):
-        t = h / H
-        s_ = t ** 0.8
-        p = lip * (1 - s_) + floor_pt * s_
-        p[:, 0] -= side * LIPS_DRAWN[3] * np.sin(np.pi * min(1.0, s_ * 2.2)) * (s_ < 0.45)   # the medial face rounds over at the lip
-        rings.append(p); ring_uv.append(luv * (1 - 0.6 * t) + mid_uv * 0.6 * t); kinds.append('wall')
-    ids = [topo.addv(r) for r in rings]; tids = [topo.addt(u) for u in ring_uv]
+    ids = [topo.addv(r) for r in rings]
+    tids = [topo.addt(np.zeros((K, 2))) for _ in rings]                        # (set below, per island)
+    where = {int(v): u_[i] for r_, u_ in zip(ids, unrolled) for i, v in enumerate(r_)}
     L_ = [x for x, _, _ in loop]; LT = [t for _, t, _ in loop]
     P = topo.V[L_]; turn = np.cross(P[:-1] - P.mean(0), P[1:] - P.mean(0)).sum(0)[1]
     Q = out; turn2 = np.cross(Q[:-1] - Q.mean(0), Q[1:] - Q.mean(0)).sum(0)[1]
     order = np.arange(K) if np.sign(turn) == np.sign(turn2) else np.arange(K)[::-1]
     topo.strip(L_, list(ids[0][order]), 'lip', LT, list(tids[0][order]), angle=lambda P: np.arctan2((P[:, 2] - zc) / (L / 2), P[:, 0] / CLEFT_OPEN_DRAWN))
     H = len(rings) - 1
-    for h in range(H):
+    for k_ in range(H):
         for i in range(K):
             j = (i + 1) % K
-            topo.polys.append([(ids[h][i], tids[h][i]), (ids[h][j], tids[h][j]), (ids[h + 1][j], tids[h + 1][j]), (ids[h + 1][i], tids[h + 1][i])])
-            topo.region.append(kinds[h + 1] if kinds[h] == 'wall' else 'band'); topo.fine = np.append(topo.fine, True)
-    # the floor: across from the left edge to the right one
-    C = 12
+            topo.polys.append([(ids[k_][i], tids[k_][i]), (ids[k_][j], tids[k_][j]), (ids[k_ + 1][j], tids[k_ + 1][j]), (ids[k_ + 1][i], tids[k_ + 1][i])])
+            topo.region.append(kinds[k_ + 1]); topo.fine = np.append(topo.fine, True)
+    # the floor of the vestibule proper: across from Hart's line on the left to the right, recessed in the middle
+    C = 10
     top, ttop = ids[H], tids[H]
     left = [i for i in range(1, K // 2)]; right = [K - i for i in range(1, K // 2)]
     cols, cuv = [], []
     for li, ri in zip(left, right):
-        pl, pr = topo.V[top[li]], topo.V[top[ri]]; ul, ur = topo.VT[ttop[li]], topo.VT[ttop[ri]]
-        inner = [pl + (pr - pl) * c / C for c in range(1, C)]; iuv = [ul + (ur - ul) * c / C for c in range(1, C)]
-        cols.append([top[li]] + list(topo.addv(np.array(inner))) + [top[ri]]); cuv.append([ttop[li]] + list(topo.addt(np.array(iuv))) + [ttop[ri]])
+        pl, pr = topo.V[top[li]], topo.V[top[ri]]
+        inner = np.array([pl + (pr - pl) * c_ / C for c_ in range(1, C)]); inner[:, 1] = floor_y(inner[:, 0], inner[:, 2])
+        cols.append([top[li]] + list(topo.addv(inner)) + [top[ri]]); cuv.append([ttop[li]] + list(topo.addt(np.zeros((C - 1, 2)))) + [ttop[ri]])
     for r in range(len(cols) - 1):
-        for c in range(C):
-            topo.polys.append([(cols[r][c], cuv[r][c]), (cols[r][c + 1], cuv[r][c + 1]), (cols[r + 1][c + 1], cuv[r + 1][c + 1]), (cols[r + 1][c], cuv[r + 1][c])])
+        for c_ in range(C):
+            topo.polys.append([(cols[r][c_], cuv[r][c_]), (cols[r][c_ + 1], cuv[r][c_ + 1]), (cols[r + 1][c_ + 1], cuv[r + 1][c_ + 1]), (cols[r + 1][c_], cuv[r + 1][c_])])
             topo.region.append('floor'); topo.fine = np.append(topo.fine, True)
     for end, row in ((0, cols[0]), (K // 2, cols[-1])):                        # the two ends: a fan from the end point of the loop
         e = (top[end], ttop[end]); rr = list(zip(row, cuv[0] if end == 0 else cuv[-1]))
-        for c in range(C):
-            topo.polys.append([e, rr[c + 1], rr[c]] if end == 0 else [e, rr[c], rr[c + 1]]); topo.region.append('floor'); topo.fine = np.append(topo.fine, True)
+        for c_ in range(C):
+            topo.polys.append([e, rr[c_ + 1], rr[c_]] if end == 0 else [e, rr[c_], rr[c_ + 1]]); topo.region.append('floor'); topo.fine = np.append(topo.fine, True)
     flipped, loose = propagate(topo, first); assert loose == 0, f'{loose} polygons of the cleft are not joined to the skin'
-    report('  pudendal cleft: %.0f mm long (commissure to commissure), lips %.0f mm apart (drawn), floor %.0f mm wide, %.0f mm deep at the vaginal opening' % (L * 1000, CLEFT_OPEN_DRAWN * 2000, CLEFT_FLOOR_DRAWN * 2000, (yF(v0[2]) - np.interp(v0[2], zz[:K // 2 + 1], lip[:K // 2 + 1, 1])) * 1000))
-    return dict(z_pc=z_pc, z_ac=z_ac, yF=yF, a=lambda z: CLEFT_FLOOR_DRAWN * np.sqrt(np.clip(1 - ((z - zc) / (L / 2)) ** 2, 0, 1)) ** 0.5, lip_y=lambda z: np.interp(z, zz[:K // 2 + 1], lip[:K // 2 + 1, 1]))
+    photo.mend(first, where, skip=('floor',))
+    # the strip from the cut to `out` keeps the photograph of the skin it lies on
+    i_v0 = int(np.argmin(np.abs(zz[:K // 2 + 1] - v0[2])))
+    report('  pudendal cleft: %.0f mm long (commissure to commissure), lips %.0f mm apart (drawn), each labium majus %.0f mm from lip to fold, rounded %.0f mm proud of its chord, floor %.0f mm wide sulcus to sulcus, vestibule proper %.0f mm wide and recessed %.1f mm, %.0f mm deep at the vaginal opening' % (
+        L * 1000, CLEFT_OPEN_DRAWN * 2000, LABIUM_MAJUS_DRAWN[0] * 1000, LABIUM_MAJUS_DRAWN[1] * 1000, CLEFT_FLOOR_DRAWN * 2000, VESTIBULE_DRAWN[0] * 2000, VESTIBULE_DRAWN[1] * 1000, (yF(v0[2]) - lip_y[i_v0]) * 1000))
+    return dict(z_pc=z_pc, z_ac=z_ac, yF=yF, floor_y=floor_y, a=lambda z: CLEFT_FLOOR_DRAWN * np.sqrt(np.clip(1 - ((z - zc) / (L / 2)) ** 2, 0, 1)) ** 0.5,
+                hart=lambda z: VESTIBULE_DRAWN[0] * np.sqrt(np.clip(1 - ((z - zc) / (L / 2)) ** 2, 0, 1)) ** 0.5, lip_y=lambda z: np.interp(z, zz[:K // 2 + 1], lip_y[:K // 2 + 1]))
 
 
 def orifice(topo, centre, half, zid, target, cap_at, report, name, beyond=None):
@@ -619,8 +820,10 @@ def female(polys, V, VT, region0, thick, vh, LM, urethra, report=print):
     rb = rect[rect[:, 1] < rect[:, 1].min() + 0.004].mean(0)                 # the lowest point of the scanned rectum
     zA = rb[2] - ANORECTAL_BACK_DRAWN
     lift_floor(t, _vh_height(vh), zA, LM['lab_back'][2] - COMMISSURE_DRAWN[0], LM['glans'][2] + COMMISSURE_DRAWN[1], report)
+    s0 = t.stretch(); n_ = t.relax_uv(); s1 = t.stretch()
+    report('  the photograph spread evenly over the fine grid (%d coordinates moved): mm of skin per texel, worst direction, 95th percentile %.1f -> %.1f; stretched more than 2:1 %.0f%% -> %.0f%% of triangles' % (n_, np.percentile(s0[:, 0], 95), np.percentile(s1[:, 0], 95), (s0[:, 0] > 2 * s0[:, 1]).mean() * 100, (s1[:, 0] > 2 * s1[:, 1]).mean() * 100))
     A = np.array([0.0, t.height(np.array([0.0]), np.array([zA]))[0], zA])
-    top, top_c = section_ring(rect, rb[1] + 0.006, 24)
+    top, top_c = section_ring(rect, rb[1] + 0.006, ANUS_POINTS_DRAWN)
     axis = top_c - A
     mouth = anus(t, A, axis, 'anus', report)
     if _wind(top, axis) != _wind(mouth, axis): top = top[::-1]
@@ -634,18 +837,18 @@ def female(polys, V, VT, region0, thick, vh, LM, urethra, report=print):
     vring, vc = section_ring(vag, vag_low + 0.003, 20)
     v0 = LM['v0']
     up_c = section_ring(vag, vag_low + 0.02, 20)[1]
-    orifice(t, np.array([0.0, float(info['yF'](v0[2])), v0[2]]), VAGINAL_ORIFICE_DRAWN, 'vaginal-orifice', vring, None, report, 'vaginal opening', beyond=(up_c - vc, 0.014, 0.0015))
+    orifice(t, np.array([0.0, float(info['floor_y'](0.0, v0[2])), v0[2]]), VAGINAL_ORIFICE_DRAWN, 'vaginal-orifice', vring, None, report, 'vaginal opening', beyond=(up_c - vc, 0.014, 0.0015))
     uv_, _ = urethra
     ring = uv_[-12:-2]; prev = uv_[-22:-12].mean(0); tan = ring.mean(0) - prev; tan /= np.linalg.norm(tan)
     ure = LM['ure']
-    orifice(t, np.array([ure[0], float(info['yF'](ure[2])), ure[2]]), (URETHRAL_ORIFICE_DRAWN, URETHRAL_ORIFICE_DRAWN), 'external-urethral-orifice', ring, None, report, 'urethral opening', beyond=(-tan, 0.006, 0.0008))
+    orifice(t, np.array([ure[0], float(info['floor_y'](ure[0], ure[2])), ure[2]]), (URETHRAL_ORIFICE_DRAWN, URETHRAL_ORIFICE_DRAWN), 'external-urethral-orifice', ring, None, report, 'urethral opening', beyond=(-tan, 0.006, 0.0008))
     # the patches
     glans = LM['glans']; sym = LM['sym']
     c = t.centroids()
     for i, r in enumerate(t.region):
         q = c[i]
         if r == 'floor': t.region[i] = 'prepuce-of-clitoris' if q[2] > glans[2] - 0.0045 else 'vestibule-of-vagina'
-        elif r in ('wall', 'lip', 'band'): t.region[i] = 'labium-majus-' + ('l' if q[0] > 0 else 'r')
+        elif r in ('wall', 'lip', 'band', 'sulcus'): t.region[i] = 'labium-majus-' + ('l' if q[0] > 0 else 'r')
         elif r == 'anus': pass
         elif t.fine[i] and np.hypot(q[0] - A[0], q[2] - A[2]) < 0.011: t.region[i] = 'anus'
         elif t.fine[i] and info['z_pc'] - 0.004 < q[2] < info['z_ac'] + 0.004 and abs(q[0]) < 0.017: t.region[i] = 'labium-majus-' + ('l' if q[0] > 0 else 'r')
@@ -688,16 +891,21 @@ def male(polys, V, VT, region0, thick, sphincter, report=print):
 
 
 VULVA = ['Regions of perineum.g']
-OWN_SKIN = ' Modelled in-house on this body (no open model of it was found): its shape is drawn, its place measured from the organs under it.'
+OWN_SKIN = ' Modelled, not scanned: drawn in-house on this body, its place set by the scanned organs under it.'
+# the moist lining of the vestibule, the openings in it and the labia minora, a little redder than the app's general mucosa
+# (which is drawn for the gut): drawn, linear RGB
+VESTIBULE_COLOUR_DRAWN = [0.82, 0.34, 0.36]
+MRI_NOTE = (' An open model of a living woman\'s pelvis made from MRI ("Pelvic Organs from MRI", audreybyrd, CC BY 4.0) was checked'
+            ' first: its vulva is a smooth pad with three openings and no labia, so its surface is not used.')
 PARTS = {   # zid: (name, side, tissue, parents, sex, text)
     'mons-pubis': ('Mons pubis', None, 'skin', VULVA, 'f', 'The rounded pad of fat over the pubic symphysis, in front of the vulva; after puberty it carries the pubic hair. Below, it divides into the two labia majora.'),
-    'labium-majus-l': ('Labium majus', 'l', 'skin', VULVA, 'f', 'One of the two outer folds of the vulva: skin over fat, hair-bearing on its outer face. They meet in front (anterior commissure) and behind (posterior commissure), and the pudendal cleft between them leads to the vestibule. Drawn here a little parted, as in an atlas figure. It corresponds to the scrotum of the male; the round ligament of the uterus ends in it.'),
-    'labium-majus-r': ('Labium majus', 'r', 'skin', VULVA, 'f', 'One of the two outer folds of the vulva: skin over fat, hair-bearing on its outer face. They meet in front (anterior commissure) and behind (posterior commissure), and the pudendal cleft between them leads to the vestibule. Drawn here a little parted, as in an atlas figure. It corresponds to the scrotum of the male; the round ligament of the uterus ends in it.'),
-    'vestibule-of-vagina': ('Vestibule of vagina', None, 'mucosa', VULVA, 'f', 'The space between the labia minora into which the urethra (in front) and the vagina (behind) open; the greater vestibular glands open into it beside the vaginal orifice. Drawn here as the floor of the cleft, between the labia minora.'),
+    'labium-majus-l': ('Labium majus', 'l', 'skin', VULVA, 'f', 'One of the two outer folds of the vulva: skin over fat, hair-bearing on its outer face, smooth on its inner face. They meet in front (anterior commissure) and behind (posterior commissure); the pudendal cleft between them leads to the vestibule, and the interlabial sulcus separates each from the labium minus. Drawn here a little parted, to show the vestibule; standing, they usually meet. It corresponds to the scrotum of the male; the round ligament of the uterus ends in it.'),
+    'labium-majus-r': ('Labium majus', 'r', 'skin', VULVA, 'f', 'One of the two outer folds of the vulva: skin over fat, hair-bearing on its outer face, smooth on its inner face. They meet in front (anterior commissure) and behind (posterior commissure); the pudendal cleft between them leads to the vestibule, and the interlabial sulcus separates each from the labium minus. Drawn here a little parted, to show the vestibule; standing, they usually meet. It corresponds to the scrotum of the male; the round ligament of the uterus ends in it.'),
+    'vestibule-of-vagina': ('Vestibule of vagina', None, 'mucosa', VULVA, 'f', 'The space between the labia minora into which the urethra (in front) and the vagina (behind) open; the greater vestibular glands open into it beside the vaginal orifice. Its lining is moist mucosa as far as Hart\'s line on the inner face of each labium minus, skin beyond it. Drawn here as a shallow recess, the urethral opening on a slight mound and the vaginal opening ringed by the low rim of the hymen or its remnants.'),
     'prepuce-of-clitoris': ('Prepuce of clitoris', None, 'mucosa', VULVA, 'f', 'The hood over the glans of the clitoris, formed where the labia minora meet in front of it; it corresponds to the foreskin of the penis.'),
-    'vaginal-orifice': ('Vaginal orifice', None, 'mucosa', VULVA, 'f', 'The opening of the vagina into the back of the vestibule, behind the urethral opening. Its rim is the hymen or its remnants. Here it leads into the scanned vagina of the Visible Human Female; drawn a little open.'),
-    'external-urethral-orifice': ('External urethral orifice', None, 'mucosa', VULVA, 'f', 'The opening of the urethra in the vestibule, about 2 cm behind the clitoris and just in front of the vaginal orifice. The female urethra is short (about 4 cm), which is why bladder infections are commoner in women.'),
-    'anus': ('Anus', None, 'skin', ['Regions of perineum.g'], None, 'The opening of the anal canal at the end of the digestive tract, in the anal region of the perineum. Closed at rest by the internal (smooth, involuntary) and external (skeletal, voluntary) anal sphincters; the skin around it is drawn into radial folds. Drawn a little open here.'),
+    'vaginal-orifice': ('Vaginal orifice', None, 'mucosa', VULVA, 'f', 'The opening of the vagina into the back of the vestibule, behind the urethral opening. Its rim is the hymen or its remnants. Here it leads into the scanned vagina of the Visible Human Female; drawn a little open (in life its walls touch). Its size, 11 x 13 mm, is drawn; the opening in the MRI model checked measures about 11 x 14 mm.'),
+    'external-urethral-orifice': ('External urethral orifice', None, 'mucosa', VULVA, 'f', 'The opening of the urethra in the vestibule, about 2 cm behind the clitoris and just in front of the vaginal orifice, on a slight mound. The female urethra is short (about 4 cm), which is why bladder infections are commoner in women.'),
+    'anus': ('Anus', None, 'skin', ['Regions of perineum.g'], None, 'The opening of the anal canal at the end of the digestive tract, in the anal region of the perineum. Closed at rest by the internal (smooth, involuntary) and external (skeletal, voluntary) anal sphincters; the skin around it is drawn into radial folds by the corrugator cutis ani. Drawn a little open here.'),
 }
 CANAL_TEXT = ('The last 3 to 4 cm of the digestive tract, from the rectum through the pelvic floor to the anus. The internal anal sphincter (smooth muscle, involuntary) and the external anal sphincter (skeletal muscle, voluntary) close it; in the defecation reflex the internal one relaxes and the external one is opened at will. ')
 CANAL_F = CANAL_TEXT + 'Modelled in-house: a tube from the skin to the scanned rectum, its length set by them.'
