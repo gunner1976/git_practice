@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#060709" />
   <title>Anatomy Explorer</title>
-  <script type="module" crossorigin src="./assets/index-Cpg4vkyO.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CAJhtVHb.css">
+  <script type="module" crossorigin src="./assets/index-Bi3k62-3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DAOjzU84.css">
 </head>
 <body>
   <canvas id="view"></canvas>
@@ -73,6 +73,7 @@
         <li><b>Systems</b> shows one system of the body at a time, with what the MCAT expects of it. Layers turn whole layers on and off.</li>
         <li><b>Tools</b>: browse organs and microscope scenes, dissect, cut, move a joint, or take a quiz.</li>
         <li><b>Labels</b> names the parts of an open system, organ or scene.</li>
+        <li><b>Pose by dragging</b> (Tools › Move): hold a hand, foot or other limb and drag it; each joint stops at the end of its normal range, and its angles are shown against that range.</li>
       </ul>
       <label class="switch"><input id="labels-chk" type="checkbox" /> Labels on the model</label>
       <details id="more">
@@ -143,6 +144,11 @@
 
       <div class="pane" data-tab="move" hidden>
         <section id="move-section">
+          <div class="posing">
+            <label class="switch"><input id="pose-drag" type="checkbox" /> Pose by dragging</label>
+            <div id="pose-mode" class="seg" role="group" aria-label="What a drag moves"><button data-mode="limb" class="on" aria-pressed="true">whole limb</button><button data-mode="joint" aria-pressed="false">one joint</button></div>
+            <p class="muted">Hold a hand, foot, forearm, lower leg, upper arm, thigh, finger, toes or the head and drag: every joint stops at the end of its normal range. <b>Whole limb</b>: a hand moves the shoulder and elbow, a foot the hip and knee. <b>One joint</b>: only the joint above the part held. One finger on the trunk, or two fingers anywhere, still turn and zoom the view.</p>
+          </div>
           <div class="row"><label for="heel">heel raise</label><input id="heel" type="range" min="0" max="1" step="0.005" value="0" /><span id="heel-label" class="val"></span></div>
           <div id="heel-readout" class="readout" hidden></div>
           <div class="row">
@@ -166,6 +172,11 @@
     <div id="zoom" role="group" aria-label="Zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button></div>
     <button id="reset-view" aria-label="Reset the view" title="Reset the view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12a6.5 6.5 0 1 0 2-4.7" /><path d="M5 4v4h4" /></svg></button>
   </div>
+
+  <!-- pose by dragging: the chip while it is on, the readout of the joint being moved, its range drawn at the joint -->
+  <div id="posechip" hidden><button id="posechip-label" title="Open the Move page"><i class="dot"></i>Posing</button><button id="posechip-mode" title="What a drag moves">whole limb</button><button id="posechip-reset">Reset</button><button id="posechip-done">Done</button></div>
+  <svg id="posearc" aria-hidden="true"></svg>
+  <div id="posebox" hidden aria-live="polite"></div>
 
   <div id="labels" hidden><svg id="label-lines" aria-hidden="true"></svg></div>
   <div id="callout" hidden><b id="callout-name"></b><span id="callout-meta"></span></div>
