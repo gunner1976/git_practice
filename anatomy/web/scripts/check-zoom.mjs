@@ -47,7 +47,7 @@ const total = [...used.values()].reduce((a, b) => a + b, 0);
 // offered beside; `not`: a scene that must not be offered at all. Every entry of the atlas with that name must agree.
 const EXPECT = [
   // ear and the vulval vestibule (M7-1)
-  ['Vestibule of vagina', 'skin'], ['Bulb of vestibule', 'cavernosum'], ['Greater vestibular gland', 'cell', { not: 'cochlea' }],
+  ['Vestibule of vagina', 'vagina', { not: 'cochlea' }], ['Labium minus', 'skin'], ['Bulb of vestibule', 'cavernosum'], ['Greater vestibular gland', 'cell', { not: 'cochlea' }],
   ['Vestibule', 'vestibular'], ['Anterior semicircular canal', 'vestibular'], ['Cochlea', 'cochlea'],
   ['Malleus', 'bone', { not: 'growthplate' }], ['Incus', 'bone'], ['Stapes', 'bone'], ['Auditory tube', 'elastic', { beside: 'airway' }],
   ['Tympanic membrane', 'skin'], ['Anterior cochlear nucleus', 'neurons', { not: 'corti' }], ['Vestibular nuclei', 'neurons'],

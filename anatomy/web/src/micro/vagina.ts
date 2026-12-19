@@ -113,6 +113,6 @@ function vagina() {
 export const scene: MicroScene = {
   key: 'vagina', title: 'Vaginal and cervical epithelium', view: [0, 0.05, 1], study: ['reproductive'], build: vagina,
   names: ["Basal and parabasal cells", "Intermediate and superficial cells", "Glycogen", "Nuclei", "Shed superficial cells", "Lactobacilli", "Lamina propria", "Capillaries", "Squamous metaplasia (transformation zone)", "Koilocyte (HPV-infected cell)", "Columnar epithelium of the endocervix"],
-  of: (o) => /^vagina$|^vaginal orifice$|^cervix of uterus$/i.test(o.name),
+  of: (o) => /^vagina$|^vaginal orifice$|^cervix of uterus$|^vestibule of vagina$/i.test(o.name),
   blurb: 'The non-keratinised stratified squamous lining of the vagina and ectocervix, its upper cells full of glycogen under oestrogen and lactobacilli at its surface holding the pH near 4, then the transformation zone of the cervix, where HPV acts, and the columnar lining of the cervical canal.',
 };

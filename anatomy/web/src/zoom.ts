@@ -159,6 +159,9 @@ export const ENTRY: Row[] = [
   { name: /^(broad ligament of uterus|mesovarium|suspensory ligament of ovary)$/i, system: ['reproductive'], to: [{ to: 'vessels', why: 'the vessels it carries to the ovary and uterus (the peritoneum it is made of, one layer of mesothelium, has no scene of its own)' }], beside: [{ to: 'follicle', why: 'the ovary it holds' }] },
   { name: /ovary|ovaries/i, to: [{ to: 'follicle', why: 'a follicle and its egg' }] },
   // the vagina and the cervix: non-keratinised stratified squamous epithelium, and the transformation zone
+  // the vestibule of the vulva: non-keratinised, glycogenated squamous mucosa like the vagina's; the labium minus: thin keratinised hairless skin, which meets it at Hart's line (PathologyOutlines, Vulva and vagina anatomy)
+  { name: /^vestibule of vagina$/i, system: ['reproductive', 'integumentary'], to: [{ to: 'vagina', why: 'its lining: non-keratinised squamous epithelium, like the vagina\'s' }], beside: [{ to: 'skin', why: 'keratinised skin, which it meets at Hart\'s line on the labia minora' }] },
+  { name: /^labium minus$/i, system: ['reproductive', 'integumentary'], to: [{ to: 'skin', why: 'thin keratinised skin with no hair, sebaceous glands near its edge' }], beside: [{ to: 'vagina', why: 'the non-keratinised lining of the vestibule, inside Hart\'s line' }] },
   { name: /^vagina$|^vaginal orifice$|^cervix of uterus$/i, system: ['reproductive', 'integumentary'], to: [{ to: 'vagina', why: 'its lining: glycogen, lactobacilli, and the transformation zone of the cervix' }], beside: [{ to: 'endometrium', why: 'the lining of the uterus above it' }] },
   { organ: ['Uterus and ovaries'], name: /uter|endometri|myometri|cervix|fallopian|tube/i, system: ['reproductive'], to: [{ to: 'endometrium', why: 'the lining of the uterus' }], beside: [{ to: 'embryo', why: 'the first week: egg to blastocyst' }, { to: 'placenta', why: 'the placenta' }] },
   { name: /^suspensory ligaments of breast$/i, to: [{ to: 'cartilage', why: 'dense connective tissue: collagen bands through the breast' }], beside: [{ to: 'fat', why: 'the fat between them' }] },
@@ -174,9 +177,12 @@ export const ENTRY: Row[] = [
   { system: ['muscular'], tissue: /^muscle$/, to: [{ to: 'fascicle', why: 'its fibres in bundles, in their three sheaths' }, { to: 'muscle', why: 'one skeletal muscle fibre' }, { to: 'sarcomere', why: 'one sarcomere' }], beside: [{ to: 'spindle', why: 'the stretch and force receptors in it: spindle and tendon organ' }, { to: 'muscletypes', why: 'skeletal, cardiac and smooth muscle compared' }] },
   // the tarsal plates of the eyelids: dense fibrous tissue, not cartilage (MX6-D; Gray's, the eyelids)
   { name: /^(superior|inferior) tarsus$/i, to: [{ to: 'cartilage', why: 'dense connective tissue, as in tendon (the tarsal plate is not cartilage, though it was long called the tarsal cartilage and feels as firm)' }] },
+  // the tunica vaginalis: the serous sac round the testis, pinched off from the processus vaginalis (Gray\'s): mesothelium, like the pleura
+  { name: /^tunica vaginalis$/i, to: [{ to: 'cartilage', why: 'the thin connective tissue under its lining (a serous sac: one layer of mesothelium, which has no scene of its own; fluid in the sac is a hydrocele)' }], beside: [{ to: 'testis', why: 'the testis it wraps' }] },
   // the perineal body: a fibromuscular node where the perineal muscles meet, with no muscle–tendon junction of its own (MX7-E)
   { name: /^perineal body$/i, to: [{ to: 'cartilage', why: 'dense connective tissue, as in tendon, with smooth and skeletal muscle fibres in it' }], beside: [{ to: 'fascicle', why: 'the perineal muscles that meet in it' }] },
-  { tissue: /^(tendon|ligament)$/, to: [{ to: 'cartilage', why: 'tendon: collagen fibres and tenocytes' }], beside: [{ to: 'spindle', why: 'the force sensor where muscle meets tendon: the Golgi tendon organ' }] },
+  { tissue: /^tendon$/, to: [{ to: 'cartilage', why: 'tendon: collagen fibres and tenocytes' }], beside: [{ to: 'spindle', why: 'the force sensor where muscle meets tendon: the Golgi tendon organ' }] },
+  { tissue: /^ligament$/, to: [{ to: 'cartilage', why: 'dense regular connective tissue, as in tendon: collagen fibres and fibroblasts' }] },
   // the triradiate cartilage: the Y-shaped growth cartilage where the ilium, ischium and pubis meet in the acetabulum, closing at
   // about 14 to 16 years (MX7-D; Gray's, the ossification of the hip bone)
   { name: /^triradiate cartilage$/i, to: [{ to: 'cartilage', why: 'hyaline cartilage: chondrocytes in their matrix' }], beside: [{ to: 'growthplate', why: 'a growth cartilage: how bone grows from it' }] },

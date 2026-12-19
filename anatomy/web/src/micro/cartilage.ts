@@ -71,6 +71,6 @@ function cartilage() {
 export const scene: MicroScene = {
   key: 'cartilage', title: 'Cartilage and tendon', view: [0.25, 0.2, 1], study: ['skeletal', 'muscular'], build: cartilage,
   names: ["Cartilage matrix", "Chondrocytes", "Perichondrium", "Collagen fibres of tendon", "Tendon cells (tenocytes)", "Sheath and its capillary"],
-  of: (o) => /cartilage|tendon/i.test(o.name) && !/corniculate|cuneiform cartilage/i.test(o.name),
+  of: (o) => /cartilage|tendon/i.test(o.name) && !/corniculate|cuneiform cartilage|tendon sheath/i.test(o.name),
   blurb: 'Two connective tissues side by side: hyaline cartilage with its cells in lacunae under the perichondrium, and tendon with its parallel collagen fibres and rows of flat cells.',
 };

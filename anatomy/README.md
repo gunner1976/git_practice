@@ -218,7 +218,7 @@ page does both.
   double tap. `node scripts/check-zoom.mjs` checks both tables: every scene named exists, every part pattern names a
   part of its scene, every scene has a scale and can be reached from the body. It also checks that about a hundred
   names that a loose pattern, a parent group or a tissue class once sent astray go first where they should (the
-  vestibule of the vagina to skin, not the cochlea; the ossicles to bone; the trachea to the airway wall, not alveoli;
+  vestibule of the vagina to the vaginal lining (non-keratinised), not the cochlea; the ossicles to bone; the trachea to the airway wall, not alveoli;
   the pleura and the heart valves not to tendon; a muscle with a long tendon, such as the semitendinosus, to its muscle
   fibres), and that the scene a structure is "made of" (the card's **Under the microscope** button: a scene's `of`) is
   always one of the scenes its row goes down to. An opened organ goes by its own row, whatever its first part is.
@@ -237,7 +237,7 @@ page does both.
   Schwann cells; in the brain it is made by oligodendrocytes, as the route says); the **lacrimal gland** and the
   **salivary and bulbourethral glands** go to the generic cell; the **tympanic membrane** to skin (its outer layer);
   the **cornea and lens** to their own scene (round 8), the sclera to dense connective tissue, the iris and ciliary body to smooth muscle, the choroid to vessels; the **vagina** and cervix to their own lining scene, and
-  the **labia minora** to the generic cell.
+  the **labia minora** to skin (thin, keratinised and hairless), with the vaginal lining beside for the vestibule inside Hart's line.
 - **Under the microscope.** A hundred and twenty-four scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of three kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
