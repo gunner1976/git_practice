@@ -213,7 +213,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     ({ kind: 'trace', title, x, y, series, marks, times, drawn: true, height });
   const fmt = (v: number, d = 0) => v.toFixed(d);
 
-  const shared = `The vessels, nerves and nuclei are this body's own meshes (Z-Anatomy), followed along their centre lines. The carotid sinus is not a mesh: its place is drawn where the internal carotid artery leaves the common carotid. Arterioles, the juxtaglomerular apparatus and ACE on the pulmonary capillary endothelium are microscopic: each is a drawn mark on the organ it belongs to. Mean arterial pressure is computed from the drawn pressures as MAP = DP + ⅓(SP − DP) (StatPearls), cardiac output as rate × stroke volume, and total peripheral resistance from MAP = CO × TPR (StatPearls), in mmHg per litre a minute.`;
+  const shared = `The vessels, nerves and nuclei are this body's own meshes (Z-Anatomy), followed along their centre lines. The carotid sinus is not a mesh: its place is drawn where the internal carotid artery leaves the common carotid. Arterioles, the juxtaglomerular apparatus and ACE on the pulmonary capillary endothelium are microscopic: each is a drawn mark on the organ it belongs to. Mean arterial pressure is computed from the drawn pressures as MAP = DP + ⅓(SP − DP) (StatPearls), cardiac output as rate × stroke volume, and total peripheral resistance from MAP − RAP = CO × TPR (StatPearls gives MAP = CO × TPR; the right atrial pressure RAP is held at the normal 3 mmHg), in mmHg per litre a minute.`;
   const states: BodyState[] = [];
   const fromFront: Vec3 = [0, 0.08, 1], fromSide: Vec3 = [0.9, 0.1, 0.4];
   const headBox = box([medulla, nts, ...(sinusR ? [sinusR] : []), ...(sinusL ? [sinusL] : [])], 0.05);
