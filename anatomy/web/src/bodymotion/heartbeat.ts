@@ -455,14 +455,16 @@ function beat(p: Params): Beat {
   };
   // ---- left atrial pressure: a wave (atrial systole), c wave (the valve bulging back), x descent (the base pulled down), v wave, y descent
   const L = p.la;
-  const LA = (t: number) => { t = wrap(t, T); return landmarks([[0, L.base], [atrOn + ATRIAL_SYSTOLE * 0.55, L.a], [s1 - 0.005, p.edp], [s1 + 0.03, L.c], [ao + 0.09, L.x], [mo, L.v], [mo + 0.07, L.y], [T, L.base]], t); };
+  // the y descent's trough: 70 ms after the AV valves open (drawn), kept inside the beat so a fast beat's curve ends where the next begins
+  const yAt = mo + Math.min(0.07, 0.4 * (T - mo));
+  const LA = (t: number) => { t = wrap(t, T); return landmarks([[0, L.base], [atrOn + ATRIAL_SYSTOLE * 0.55, L.a], [s1 - 0.005, p.edp], [s1 + 0.03, L.c], [ao + 0.09, L.x], [mo, L.v], [yAt, L.y], [T, L.base]], t); };
   // ---- the right side. The pulmonary artery: the aortic curve scaled to its own diastolic and systolic pressures (the
   // same shape, drawn); the right atrium: the same five landmarks as the left, at its own heights; the right ventricle:
   // as the left, a little above the pulmonary artery in ejection and on its own stiffness in filling. The right side's
   // valves are drawn opening and closing with the left's: in life the pulmonary valve opens a little earlier and shuts
   // a little later (the split of S2), which is not drawn
   const PA = (t: number) => p.pad + (Ao(t) - p.dbp) * ((p.pas - p.pad) / (p.sbp - p.dbp));
-  const R = p.ra, raAt = { a: atrOn + ATRIAL_SYSTOLE * 0.55, c: s1 + 0.03, x: ao + 0.09, v: mo, y: mo + 0.07 };
+  const R = p.ra, raAt = { a: atrOn + ATRIAL_SYSTOLE * 0.55, c: s1 + 0.03, x: ao + 0.09, v: mo, y: yAt };
   const RA = (t: number) => { t = wrap(t, T); return landmarks([[0, R.base], [raAt.a, R.a], [s1 - 0.005, p.rvedp], [raAt.c, R.c], [raAt.x, R.x], [raAt.v, R.v], [raAt.y, R.y], [T, R.base]], t); };
   const rvDiastolic = (v: number) => RV_MIN_DRAWN + (p.rvedp - RV_MIN_DRAWN) * Math.max(0, (v - p.esv) / sv) ** 4;
   const RVp = (t: number) => {
@@ -472,8 +474,8 @@ function beat(p: Params): Beat {
     if (t >= s2 && t < mo) return landmarks([[s2, PA(s2)], [mo, RA(mo)]], t);
     const u = wrap(t - mo, T);
     const fillR = (x: number) => Math.max(rvDiastolic(V(x)), RA(x) - AV_GRADIENT_DRAWN);
-    if (u < 0.05) return landmarks([[0, RA(mo)], [0.05, fillR(mo + 0.05)]], u);
-    return fillR(t);
+    if (u < 0.05) return Math.min(RA(t), landmarks([[0, RA(mo)], [0.05, fillR(mo + 0.05)]], u));
+    return Math.min(RA(t), fillR(t));
   };
   // ---- left ventricular pressure
   /** the stiffness of the filling ventricle: pressure rises with the fourth power of the share of filling, from its lowest to the end-diastolic pressure (drawn); the lowest is raised with the end-diastolic pressure */
@@ -489,8 +491,9 @@ function beat(p: Params): Beat {
     // filling: the pressure the volume holds at, reaching the end-diastolic pressure at the mitral valve's closing; just after the valve opens the ventricle is still relaxing
     const u = wrap(t - mo, T);
     const fillL = (x: number) => Math.max(diastolic(V(x)), LA(x) - AV_GRADIENT_DRAWN);
-    if (u < 0.05) return landmarks([[0, LA(mo)], [0.05, fillL(mo + 0.05)]], u);
-    return fillL(t);
+    // while the valve is open the ventricle never sits above the atrium (blood flows in, not back): capped at the atrial pressure
+    if (u < 0.05) return Math.min(LA(t), landmarks([[0, LA(mo)], [0.05, fillL(mo + 0.05)]], u));
+    return Math.min(LA(t), fillL(t));
   };
   // ---- the ECG (lead II), millivolts. Amplitudes drawn: P 0.15, Q −0.1, R 1.1, S −0.25, T 0.3
   const tEnd = qrsOn + p.qt, tPeak = tEnd - 0.07;
