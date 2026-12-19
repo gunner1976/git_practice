@@ -56,6 +56,8 @@ const VULVA_IN_SKIN = ['Labium minus', 'Glans of clitoris'];
 /** the external genitalia and perineum on the skin, from below and in front (pipeline/skin/perineum.py) */
 const VULVA_SURFACE = ['Mons pubis', 'Labium majus', 'Prepuce of clitoris', 'Vestibule of vagina', 'External urethral orifice', 'Vaginal orifice', 'Anus', ...VULVA_IN_SKIN];
 const FROM_BELOW: View = [0, -1, 0.45];
+/** where the audiogram state's last ear ends: it rests through the last 3 % of its loop (`rest = 0.03` in bodymotion/audiogram.ts), so the last ear is stopped inside 0 to 0.97 */
+const AUDIOGRAM_END = 0.97;
 /** the skin of the vulva and perineum, taken away to show what lies under it */
 const PERINEUM_SKIN = ['Mons pubis', 'Labium majus', 'Labium minus', 'Prepuce of clitoris', 'Vestibule of vagina', 'Urogenital region', 'Anal region', 'Anus', 'Glans of clitoris'];
 
@@ -254,8 +256,9 @@ export interface QuizTopic {
    *  another, so "what happens next" is not asked. `what`: what a phase is called in the question (default "phase").
    *  A microscopic scene's motion: `key` is the scene's key, and its phases are filled in from the scene in the same way.
    *  `within`: where in a phase the picture is stopped, as a share of it (default a half: a graph drawn as it goes is
-   *  stopped at its end to show the whole case) */
-  motion?: { key: string; loop: boolean; phases: { at: number; name: string; text: string }[]; ask?: number; unordered?: boolean; what?: string; within?: number };
+   *  stopped at its end to show the whole case). `end`: where the last phase ends (default 1), for a motion that rests
+   *  after its last phase, so that the last phase is stopped inside it and not in the rest */
+  motion?: { key: string; loop: boolean; phases: { at: number; name: string; text: string }[]; ask?: number; unordered?: boolean; what?: string; within?: number; end?: number };
   /** what an item is called in the questions (default "structure"): a topic whose items are kinds of a thing ("type") */
   itemWhat?: string;
 }
@@ -937,7 +940,7 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Tympanic membrane', refs: ['Tympanic membrane@r'], fact: 'With fluid behind it, the air thresholds fall across the pitches while bone, which bypasses the middle ear, stays normal: an air–bone gap, the mark of a conductive loss.' },
       { label: 'Vestibulocochlear nerve (VIII)', refs: ['Vestibulocochlear nerve (VIII)@r'], fact: 'Damaged (as by a tumour on it), it gives a sensorineural loss: air and bone thresholds fall together, with no gap between them.' },
     ],
-    motion: { key: 'body:auditorypath:audiogram', loop: true, phases: [], ask: 4, unordered: true, what: 'hearing loss', within: 0.97 },
+    motion: { key: 'body:auditorypath:audiogram', loop: true, phases: [], ask: 4, unordered: true, what: 'hearing loss', within: 0.97, end: AUDIOGRAM_END },
   },
   {
     // a lumbar puncture and what the fluid shows (bodymotion/csf.ts, lumbar), asked on its phases
