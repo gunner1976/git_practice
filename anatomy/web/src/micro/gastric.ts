@@ -53,7 +53,7 @@ function gastric() {
   const parts: MicroPart[] = [
     { id: 'micro-ga-surface', name: 'Surface mucous cells', kind: `line the surface and the pits · ${um(Q.MUCOUS)}`, cls: 'organ', color: [0.75, 0.5, 0.45], geometry: fin(merge(surf)), label: at(V(-Q.EVERY - 30, -60, 12), 6),
       clue: 'They cover the whole inner face of the stomach and line its pits, and secrete the alkaline mucus that keeps the acid from digesting the stomach itself.',
-      description: 'A single layer of tall cells covering the surface and lining the pits. They secrete thick mucus and bicarbonate, which hold a neutral layer against the wall while the lumen is at pH 1 to 2. They are replaced every few days. When this defence fails (often with the bacterium H. pylori, or NSAIDs) the result is an ulcer.' },
+      description: 'A single layer of tall cells covering the surface and lining the pits. They secrete thick mucus and bicarbonate, which hold a neutral layer against the wall while the lumen is at pH 1.5 to 3.5. They are replaced every few days. When this defence fails (often with the bacterium H. pylori, or NSAIDs) the result is an ulcer.' },
     { id: 'micro-ga-neck', name: 'Mucous neck cells', kind: 'with the stem cells', cls: 'organ', color: [0.6, 0.55, 0.3], geometry: fin(merge(neck)), label: at(best.neck, Q.MUCOUS / 2),
       clue: 'In the narrow part of the gland just below the pit, among the stem cells that renew the whole lining, upward and downward.',
       description: 'Cells in the neck of the gland that secrete a thinner mucus. Among them are the stem cells: their daughters move up to renew the surface cells and down to renew the gland.' },

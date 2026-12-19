@@ -60,14 +60,14 @@ function villus() {
   const um = (v: number) => `${v} µm`, O = spots[3];
   const parts: MicroPart[] = [
     { id: 'micro-vi-epithelium', name: 'Villus (absorptive epithelium)', kind: `${H / 1000} mm tall; cells ${um(I.ENTEROCYTE)} high`, cls: 'mucosa', color: [0.72, 0.42, 0.38], geometry: fin(merge([...epi, floor])), open: true, label: at(V(spots[2][0] - W * 0.2, H * 0.72, spots[2][1] + W)),
-      clue: 'A finger of the lining covered by one layer of tall absorptive cells. Folds, these fingers and the cells\' own brush border together multiply the surface about six hundred times.',
-      description: `A finger of the mucosa, covered by a single layer of tall columnar cells (enterocytes) joined by tight junctions. Each cell carries about 3000 microvilli, the brush border, where the last digestive enzymes sit (disaccharidases such as lactase, peptidases) and where absorption happens. Glucose and amino acids enter with sodium (secondary active transport) and go on to the capillaries; fats are rebuilt into triglycerides, packed as chylomicrons and go to the lacteal. Circular folds, villi and microvilli together give the small intestine some 200 square metres. (A microvillus is ${I.MICROVILLUS} µm tall: far too fine to draw at this scale.) One villus is drawn cut open.` },
+      clue: 'A finger of the lining covered by one layer of tall absorptive cells. Folds, these fingers and the cells\' own brush border together multiply the surface about a hundred times.',
+      description: `A finger of the mucosa, covered by a single layer of tall columnar cells (enterocytes) joined by tight junctions. Each cell carries about 3000 microvilli, the brush border, where the last digestive enzymes sit (disaccharidases such as lactase, peptidases) and where absorption happens. Glucose and amino acids enter with sodium (secondary active transport) and go on to the capillaries; fats are rebuilt into triglycerides, packed as chylomicrons and go to the lacteal. Circular folds, villi and microvilli together give the small intestine about 30 square metres (measured: Helander and Fändriks 2014; the old textbook figure of about 200 was an overestimate). (A microvillus is ${I.MICROVILLUS} µm tall: far too fine to draw at this scale.) One villus is drawn cut open.` },
     { id: 'micro-vi-goblet', name: 'Goblet cells', kind: `${um(I.GOBLET)} across`, cls: 'gland', color: [0.5, 0.7, 0.85], geometry: fin(merge(goblet)), label: at(gobAt),
       clue: 'Scattered among the absorptive cells; each is a single-celled gland that secretes mucus to protect and lubricate the lining.',
       description: 'Single-celled glands scattered among the enterocytes. They secrete mucus, which lubricates the contents and protects the lining. They become more numerous towards the colon.' },
     { id: 'micro-vi-lacteal', name: 'Lacteal', kind: `lymph capillary · ${um(I.LACTEAL)} across`, cls: 'nerve', color: [0.85, 0.85, 0.45], geometry: fin(merge(lact)), label: at(V(O[0], H * 0.55, O[1] + I.LACTEAL / 2)),
       clue: 'A blind-ended lymph vessel up the middle of the finger. Absorbed fat goes into this, not into the blood, and so reaches the bloodstream without first passing through the liver.',
-      description: 'A blind-ended lymph capillary in the core of each villus. Chylomicrons are too large to enter blood capillaries; they enter the lacteal, travel in the lymph (milky after a fatty meal: chyle) up the thoracic duct and join the blood at the left subclavian vein, bypassing the liver. Fat-soluble vitamins (A, D, E, K) go the same way.' },
+      description: 'A blind-ended lymph capillary in the core of each villus. Chylomicrons are too large to enter blood capillaries; they enter the lacteal, travel in the lymph (milky after a fatty meal: chyle) up the thoracic duct and join the blood at the left venous angle, where the left subclavian and internal jugular veins meet, bypassing the liver. Fat-soluble vitamins (A, D, E, K) go the same way.' },
     { id: 'micro-vi-capillary', name: 'Capillaries', kind: `${um(I.CAP)} across`, cls: 'artery', color: [0.75, 0.12, 0.1], geometry: fin(merge([...caps, ...feeders])), label: at(V(O[0] - (W - 31) * 0.7, H * 0.35, O[1] - (W - 31) * 0.7)),
       clue: 'A net of the smallest blood vessels just under the absorptive cells. Sugars and amino acids go into these and are carried straight to the liver.',
       description: 'A net of capillaries just under the epithelium. Absorbed monosaccharides, amino acids, water-soluble vitamins, salts and water enter them, and all of this blood drains into the hepatic portal vein: the liver sees what was absorbed before the rest of the body does (first-pass metabolism).' },
@@ -104,7 +104,7 @@ function villus() {
  */
 const ABS = {
   /** the absorbing surface of the small intestine, square metres. reference: approximately 200, the folds, villi and microvilli together increasing it more than 600-fold (OpenStax Anatomy and Physiology 2e, section 23.5; https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines) */
-  SURFACE: 200, FOLD: 600,
+  SURFACE: 30, FOLD: 85,
   /** how long the loop is said to stand for: a drawing choice (a steady flow has no beginning or end) */
   LOOP_S_DRAWN: 60,
 };
@@ -137,7 +137,7 @@ function absorption(): Motion {
     scale: 'The dots show the routes, not the speed: no rate for a single villus was found, so nothing here is timed, and the two routes run at once though the captions take them in turn.',
     phases: [
       { at: 0, name: 'Digested food reaches the lining', look: ['Villus (absorptive epithelium)'],
-        text: `By the time food reaches the villi it has been cut down by pancreatic enzymes; enzymes fixed in the brush border finish the job, giving single sugars and amino acids. The folds, the villi and the microvilli multiply the surface more than ${ABS.FOLD} times, to about ${ABS.SURFACE} m², and most absorption happens in the duodenum and jejunum.` },
+        text: `By the time food reaches the villi it has been cut down by pancreatic enzymes; enzymes fixed in the brush border finish the job, giving single sugars and amino acids. The villi and the microvilli multiply the surface about ${ABS.FOLD} times (the circular folds add a little more), to about ${ABS.SURFACE} m² (measured; the textbook 200 m² is an old overestimate), and most absorption happens in the duodenum and jejunum.` },
       { at: 0.2, name: 'Sugars and amino acids: in with sodium', frame: middle,
         text: 'Glucose, galactose and most amino acids enter the absorptive cell by cotransport with sodium: the sodium-potassium pump on the other side of the cell keeps sodium low inside, and that gradient drags them in against their own (secondary active transport). Fructose enters by facilitated diffusion. They leave the far side of the cell by carriers and diffuse into the capillaries.' },
       { at: 0.4, name: 'By the blood to the liver', frame: base,
@@ -145,7 +145,7 @@ function absorption(): Motion {
       { at: 0.6, name: 'Fats: rebuilt, and packed as chylomicrons', frame: middle,
         text: 'Fats take another route. Bile salts hold fatty acids and monoglycerides in micelles, from which they diffuse straight through the cell membrane. Inside the cell they are rebuilt into triglycerides, coated with protein and released as chylomicrons. These are too big to enter a blood capillary, so they go into the lacteal, the lymph capillary in the middle of the villus.' },
       { at: 0.8, name: 'By the lymph, past the liver', frame: base,
-        text: 'The lacteal drains to the lymph vessels of the gut, and these to the thoracic duct, which empties into the veins at the root of the neck (left subclavian). So absorbed fat reaches the blood without passing the liver first. Short-chain fatty acids are the exception: they are small enough to go by the blood.' },
+        text: 'The lacteal drains to the lymph vessels of the gut, and these to the thoracic duct, which empties into the veins at the root of the neck (the left venous angle, where the left subclavian and internal jugular veins meet). So absorbed fat reaches the blood without passing the liver first. Short- and medium-chain fatty acids are the exception: they are not packed into chylomicrons and go straight into the portal blood.' },
     ],
     tracks,
   };

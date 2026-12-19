@@ -73,7 +73,7 @@ function spleen() {
       description: 'The macrophages of the cords engulf worn-out red cells (after about 120 days) and platelets. The haemoglobin is broken down: the iron is kept and returned to the marrow, and the haem becomes bilirubin, which the liver excretes in bile.' },
     { id: 'micro-sp-sinus', name: 'Venous sinusoids', kind: `${um(S.SINUS)} across`, cls: 'vein', color: [0.35, 0.3, 0.65], geometry: fin(merge([...sinus, vein])), label: at(sp[4], S.SINUS / 2),
       clue: 'Wide veins whose walls are like a barrel of staves with slits between. Blood re-enters the circulation by squeezing through the slits.',
-      description: 'Wide, thin-walled veins of the red pulp, lined by long cells with slits between them. They drain to the trabecular veins and the splenic vein, which joins the portal vein to the liver. The red pulp also holds a reserve of blood and of platelets.' },
+      description: 'Wide, thin-walled veins of the red pulp, lined by long cells with slits between them. They drain to the trabecular veins and the splenic vein, which joins the superior mesenteric vein to form the hepatic portal vein, to the liver. The red pulp also holds a reserve of blood and of platelets.' },
     { id: 'micro-sp-capsule', name: 'Capsule and trabecula', kind: `${um(S.CAPSULE)} thick`, cls: 'organ', color: [0.5, 0.42, 0.4], geometry: fin(merge(capsule)), label: at(V(-400, Y + S.CAPSULE, Z)),
       clue: 'The coat of the organ and the partitions that run in from it carrying the larger vessels. It is thin, which is why the organ ruptures easily in an injury.',
       description: 'A coat of connective tissue with partitions (trabeculae) running inward, carrying the arteries and veins. It is thin, and the organ is soft and full of blood: a blow to the left side can rupture it.' },
@@ -113,7 +113,7 @@ function filtering(): Motion {
       { at: 0.5, name: 'The test: squeezing back into a sinusoid', look: ['Macrophages', 'Venous sinusoids'],
         text: `To get back into the circulation a red cell must squeeze through narrow slits in the wall of a venous sinusoid. A young, supple cell folds and passes. A cell near the end of its ${SPL.RBC_DAYS} days is stiff, sticks in the cords and is eaten by a macrophage: its iron is kept and reused, and its haem becomes bilirubin, which the liver puts into bile.` },
       { at: 0.75, name: 'Out by the vein, to the liver', look: ['Venous sinusoids', 'Capsule and trabecula'],
-        text: 'The sinusoids join into veins that run in the trabeculae and leave as the splenic vein, which joins the hepatic portal vein. So the blood the spleen has filtered, and the bilirubin it has made, go to the liver next. The red pulp also holds a reserve of platelets.' },
+        text: 'The sinusoids join into veins that run in the trabeculae and leave as the splenic vein, which joins the superior mesenteric vein to form the hepatic portal vein. So the blood the spleen has filtered, and the bilirubin it has made, go to the liver next. The red pulp also holds a reserve of platelets.' },
     ],
     tracks: () => {
       if (!pulp) spleen();

@@ -123,7 +123,7 @@ function twoLobes(): Motion {
       { at: 0.52, name: 'Out to the body', look: ['Hypophyseal veins', 'Anterior pituitary'],
         text: 'The pituitary hormones leave by the hypophyseal veins for their targets: gonads, adrenal cortex, thyroid, breast, liver and bone. The hormones those targets make then hold back both the hypothalamus and the pituitary: negative feedback.' },
       { at: 0.7, name: 'The posterior lobe: a nerve impulse', look: ['ADH and oxytocin neurons', 'Posterior pituitary', 'Infundibulum (stalk)'],
-        text: 'The posterior lobe makes nothing. ADH (supraoptic nucleus) and oxytocin (paraventricular nucleus) are made in the cell bodies of large neurons in the hypothalamus, carried down their axons through the stalk and stored in the endings. Release needs an action potential down the same axon.' },
+        text: 'The posterior lobe makes nothing. ADH (mainly the supraoptic nucleus) and oxytocin (mainly the paraventricular nucleus; each nucleus makes some of both) are made in the cell bodies of large neurons in the hypothalamus, carried down their axons through the stalk and stored in the endings. Release needs an action potential down the same axon.' },
       { at: 0.84, name: 'Released straight into the blood', look: ['Posterior pituitary', 'Hypophyseal veins'],
         text: 'The endings release their hormone into the capillaries of the posterior lobe and it leaves by the veins: no portal vessels and no second hormone. ADH is released when the blood is too concentrated and makes the collecting ducts take back water; oxytocin, released on suckling, ejects milk within seconds (the textbook\'s words), and contracts the uterus in labour.' },
     ],

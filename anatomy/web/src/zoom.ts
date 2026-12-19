@@ -45,7 +45,7 @@ export const ENTRY: Row[] = [
   { name: /pineal/i, to: [{ to: 'pineal', why: 'pinealocytes, which make melatonin' }] },
   { name: /suprarenal|adrenal/i, to: [{ to: 'adrenal', why: 'the cortex and medulla of the adrenal' }] },
   { name: /thyroid gland|parathyroid/i, to: [{ to: 'thyroid', why: 'thyroid follicles' }] },
-  { name: /thymus/i, to: [{ to: 'thymus', why: 'the thymus, where T cells are made' }] },
+  { name: /thymus/i, to: [{ to: 'thymus', why: 'the thymus, where T cells mature and are selected' }] },
   // lymphatic
   { name: /spleen/i, to: [{ to: 'spleen', why: 'white and red pulp' }, { to: 'spleenreal', why: 'the real vessels of the spleen' }] },
   { system: ['lymphatic'], to: [{ to: 'lymphnode', why: 'a lymph node: follicles and cortex' }, { to: 'whitecells', why: 'real white cells' }] },

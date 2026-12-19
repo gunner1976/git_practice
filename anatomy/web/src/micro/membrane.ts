@@ -108,7 +108,7 @@ function membrane(scan?: Map<string, THREE.BufferGeometry>) {
   const facts = [
     `Scale: ${(U * 1e9 / 1e6).toFixed(0)} million times life size in every direction, except the ions. The patch is ${2 * X} by ${2 * Z} nm; the bilayer is ${M.THICK} nm thick. Outside the cell is up.`,
     `Not to scale: the ions are drawn ${M.ION_DRAWN} times too large (Na+ is ${M.ION[0]} nm in radius, K+ ${M.ION[1]} nm). Their numbers are true for the ${M.FLUID} nm of fluid drawn on each side.`,
-    'Not drawn: water (about 33 molecules in every cubic nanometre: 200,000 in this view), chloride and the other ions, and the proteins dissolved on both sides.',
+    'Not drawn: water (about 33 molecules in every cubic nanometre: nearly 600,000 in the fluid drawn on the two sides), chloride and the other ions, and the proteins dissolved on both sides.',
     'Real, not drawn: every protein here is the surface of a structure from the Protein Data Bank (the channel, the pump, the receptor with adrenaline and its G protein, band 3 with glycophorin, and actin), and the cholesterol molecules beside band 3 were found there in a real red cell membrane. Drawn: the lipids, the rest of the cholesterol, and the free ions. Where each protein stands in the patch is a choice.',
   ];
   return { parts, facts };

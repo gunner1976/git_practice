@@ -113,7 +113,7 @@ function renewal(): Motion {
     note: `The bright band is one batch of cells, followed as if it had been labelled when it was born: a way of showing that the cells of a crypt are all on their way up. The lining of the colon being replaced every ${RENEW.DAYS[0]} to ${RENEW.DAYS[1]} days is from a published review; the band, its even speed and where each step falls along the crypt are drawn. The cells themselves are not redrawn moving: the colour passes over them. Shed cells are shown as dots of about a cell's size.`,
     phases: [
       { at: 0, name: 'Stem cells divide at the base', look: ['Stem cells'],
-        text: 'At the bottom of every crypt sit a few stem cells. Each division keeps one daughter as a stem cell and sends the other upward, so the crypt is renewed for life from its base. (In the small intestine Paneth cells sit beside them; the colon has none.)' },
+        text: 'At the bottom of every crypt sit a few stem cells. Each division keeps one daughter as a stem cell and sends the other upward, so the crypt is renewed for life from its base. (In the small intestine Paneth cells sit beside them; the colon has a few only in its first part, the caecum and ascending colon, and none beyond.)' },
       { at: 0.14, name: 'Transit-amplifying cells multiply', frame: [[-140, -470, -45], [140, -200, 45]],
         text: 'In the lower part of the crypt the daughters divide several times more as they are pushed upward by the cells born beneath them. This zone of rapid division is why the gut lining is hit hard by radiation and by drugs that kill dividing cells.' },
       { at: 0.38, name: 'Differentiation on the way up', frame: [[-140, -370, -45], [140, -70, 45]],
