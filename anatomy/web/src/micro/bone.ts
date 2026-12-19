@@ -18,9 +18,13 @@ const B = {
   CANALICULUS: 0.3,
   /** a trabecula of spongy bone. measured: normal reference trabecular thickness 144.5 +/- 17.1 um (iliac crest) (Hatano et al. 2020, Arch Osteoporos (PMC7661412), reference value in a bone biopsy case report; https://pmc.ncbi.nlm.nih.gov/articles/PMC7661412/). Other human iliac crest series seen in search snippets: 131.3 +/- 28.1 um and 105 +/- 15 um (range 71-162 um) */
   TRABECULA: 150,
-  /** osteoclast. measured: very large (up to 100 um), multinucleated: about 5-10 nuclei visible in a section, up to 50 in the cell (UNSW Embryology: Osteoclast histology image page; https://embryology.med.unsw.edu.au/embryology/index.php/File:Osteoclast.jpg). Wikipedia (snippet) gives a larger 150-200 um for human osteoclasts on bone */
+  /** osteoclast, across: drawn at 80 um, inside the published size, and the one size used by every bone scene (the Growth plate and Bone remodelling scenes import it as OSTEOCLAST_UM). measured: very large (up to 100 um), multinucleated: about 5-10 nuclei visible in a section, up to 50 in the cell (UNSW Embryology: Osteoclast histology image page; https://embryology.med.unsw.edu.au/embryology/index.php/File:Osteoclast.jpg). Wikipedia (snippet) gives a larger 150-200 um for human osteoclasts on bone */
   OSTEOCLAST: 80,
 };
+/** the osteoclast's size, shared with the other bone scenes so that all of them draw and label one value */
+export const OSTEOCLAST_UM = B.OSTEOCLAST;
+/** its label, the same in every bone scene */
+export const OSTEOCLAST_SAYS = `drawn ${B.OSTEOCLAST} µm; up to 100 µm in life`;
 
 function bone() {
   const { U } = B, rand = rng(29), R = B.OSTEON / 2, H = 700;
@@ -103,7 +107,7 @@ function bone() {
     { id: 'micro-bo-marrow', name: 'Red bone marrow', kind: 'blood-forming cells', cls: 'artery', color: [0.6, 0.08, 0.1], geometry: fin(merge(marrow)), label: at(V(X0 + 300, 400, Z0 - 300)),
       clue: 'It fills the spaces of the lattice. All the blood cells are made here, from one kind of stem cell.',
       description: 'The tissue in the spaces of spongy bone where blood cells are made (haematopoiesis): red cells, platelets and all the white cells come from one kind of stem cell. Erythropoietin from the kidney drives the making of red cells. In adults the marrow of the long bones\' shafts turns to fat (yellow marrow).' },
-    { id: 'micro-bo-osteoclast', name: 'Osteoclast', kind: `${um(B.OSTEOCLAST)} across, many nuclei`, cls: 'vein', color: [0.55, 0.35, 0.7], geometry: fin(clast), label: at(ocAt.clone().add(V(0, 20, 0))),
+    { id: 'micro-bo-osteoclast', name: 'Osteoclast', kind: `${OSTEOCLAST_SAYS} · many nuclei`, cls: 'vein', color: [0.55, 0.35, 0.7], geometry: fin(clast), label: at(ocAt.clone().add(V(0, 20, 0))),
       clue: 'The demolisher: a giant cell with many nuclei that dissolves bone with acid and enzymes, releasing its calcium to the blood. Parathyroid hormone increases its work.',
       description: 'A large cell with many nuclei, of the same family as macrophages, that resorbs bone: it seals onto the surface and secretes acid and enzymes, freeing calcium and phosphate into the blood. Parathyroid hormone (through the osteoblasts) raises its activity and so raises blood calcium; calcitonin inhibits it; vitamin D raises calcium by absorption from the gut.' },
   ];
