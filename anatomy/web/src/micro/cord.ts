@@ -1,24 +1,40 @@
 import * as THREE from 'three';
-import { blob, merge, V, tube, loop, plate, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
+import { blob, merge, V as Vraw, tube, loop, plate, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
 
 /**
- * A segment of the spinal cord with its roots, and a reflex arc. In millimetres, then enlarged by one factor.
+ * A segment of the spinal cord with its roots, and a reflex arc. The segment is L4, in the lumbar enlargement: the
+ * reflex drawn on it is the knee jerk, which runs through L2 to L4, so the cross-section is the lumbar one and not the
+ * cervical (its sizes are measured at L4 below). In millimetres, then enlarged by one factor.
  * "reference": the usual value of anatomy texts (see the README for which were checked against a source).
  */
 const S = {
   /** metres of the scene per millimetre: 12 times life size */
   U: 0.012,
-  /** the cord, side to side and front to back. measured: C5: transverse 13.3 +/- 2.2 mm, anteroposterior 7.4 +/- 1.6 mm; T8: 8.3 by 6.3 mm; MRI at C4 14 by 8.7 mm (Frostell et al. 2016 Front Neurol (PMC5179522); Sherman et al. 1990 AJNR; https://pmc.ncbi.nlm.nih.gov/articles/PMC5179522/). Front to back 9 is at the upper edge: pooled estimate 7.4 mm (+/- 2 SD 1.6), single MRI series 8.7 mm (snippet) */
-  CORD: [13, 8] as [number, number],
-  /** dorsal root ganglion: long and across. measured: the C7 ganglion is 10.4 +/- 0.8 by 4.8 +/- 0.9 mm in the cadaver, 9.9 by 4.9 mm on MRI (Zhao et al. 2024; https://pmc.ncbi.nlm.nih.gov/articles/PMC11226549/). C7 and C8 are the largest in the neck */
-  DRG: [10, 5] as [number, number],
-  /** the roots, across: dorsal and ventral. measured: dorsal root 4.61 +/- 0.87 mm at C7, ventral root 2.50 +/- 0.55 mm at C5 (Liu et al. 2015 J Spinal Cord Med 38:532; https://pmc.ncbi.nlm.nih.gov/articles/PMC4612209/) */
-  DROOT: 4.6, VROOT: 2.5,
-  /** the spinal nerve they form. measured: cervical nerve roots 2.4-3.5 mm across by ultrasound in 100 healthy adults (Kido et al. 2019 Data Brief; https://pmc.ncbi.nlm.nih.gov/articles/PMC6864130/) */
+  /** the cord, side to side and front to back, at L4 (the lumbar enlargement, the level of the knee jerk). measured: L4 transverse 9.3 +/- 1.5 mm and anteroposterior 7.5 +/- 1.6 mm, the widest lumbar level being L3 (9.4 mm); C5 transverse 13.3 +/- 2.2 mm; T8 8.3 by 6.3 mm; all as means +/- 2 SD (Frostell et al. 2016, Front Neurol (PMC5179522), Table 5; https://pmc.ncbi.nlm.nih.gov/articles/PMC5179522/). The lumbar enlargement is narrower than the cervical: this scene is lumbar, because the reflex it runs is the knee jerk */
+  CORD: [9.3, 7.5] as [number, number],
+  /** dorsal root ganglion at L4: long and across. measured: the L4 ganglion is 8.6 +/- 1.5 mm long and 5.8 +/- 0.9 mm wide on 3D MRI of healthy volunteers, the ganglia growing in size from L1 to L5 (Shen et al. 2021, Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC7977207/) */
+  DRG: [8.6, 5.8] as [number, number],
+  /** the roots at L4, across: dorsal and ventral. computed: no measurement of the two roots apart at L4 was found. These keep the ratio measured in the neck (dorsal root 4.61 +/- 0.87 mm at C7, ventral root 2.50 +/- 0.55 mm at C5; Liu et al. 2015 J Spinal Cord Med 38:532, https://pmc.ncbi.nlm.nih.gov/articles/PMC4612209/) and are scaled so that the two together have the cross-section measured for the whole L4 root, 9.8 mm2 (see NERVE): 3.1 and 1.7 mm */
+  DROOT: 3.1, VROOT: 1.7,
+  /** the spinal nerve they form, across. computed: 3.5 mm, the circle of the median cross-section of the L4 root in 15 healthy volunteers by high-resolution ultrasound, 9.8 mm2 (interquartile range 8.3-12.1) (Ravikanth 2021, J Neurosci Rural Pract 12:792; https://pmc.ncbi.nlm.nih.gov/articles/PMC8559074/) */
   NERVE: 3.5,
   /** length of cord drawn */
   LEN: 8,
 };
+
+/**
+ * This scene's cross-section, its roots and its three neurons were first laid out on a cord 13 by 8 mm (C5). The
+ * segment is now L4, which is smaller, so everything inside the cord is scaled with it and everything outside is
+ * moved in by the difference; thicknesses are not scaled, since each is measured. The ventral horns are then drawn
+ * `VENTRAL_WIDE` times wider than that scaling gives, because the lumbar enlargement holds the large motor pools of
+ * the leg (a drawing choice). The motion is laid out through the same mapping, so its markers stay on the neurons.
+ */
+const WAS: [number, number] = [6.5, 4];
+const VENTRAL_WIDE_DRAWN = 1.14;
+const mx = (x: number) => (Math.abs(x) <= WAS[0] ? x * (S.CORD[0] / 2 / WAS[0]) : x - Math.sign(x) * (WAS[0] - S.CORD[0] / 2));
+const my = (y: number) => y * (S.CORD[1] / 2 / WAS[1]);
+const V = (x: number, y: number, z = 0) => Vraw(mx(x), my(y), z);
+const mp = (p: [number, number][], wide = 1): [number, number][] => p.map(([x, y]) => [mx(x * wide), my(y)]);
 
 function cord() {
   const { U } = S, a = S.CORD[0] / 2, b = S.CORD[1] / 2, z0 = -S.LEN / 2, z1 = S.LEN / 2, zr = z1 - S.DROOT / 2 - 0.15;
@@ -28,7 +44,7 @@ function cord() {
   const vh: [number, number][] = [[2.3, 0.4], [3.5, -1.2], [3.3, -2.8], [2.0, -3.2], [1.0, -2.4], [0.8, -0.9]];
   const im: [number, number][] = [[-0.9, 0.7], [0, 0.45], [0.9, 0.7], [2.3, 0.4], [0.8, -0.9], [0, -0.45], [-0.8, -0.9], [-2.3, 0.4]];
   const horn = (p: [number, number][], z: number) => merge([plate(loop(p, 40), z0, z, []), plate(loop(mirror(p), 40), z0, z, [])]);
-  const whiteG = plate(white, z0, z1 - 0.3), dorsal = horn(dh, z1), ventral = horn(vh, z1), inter = plate(im.map(([x, y]) => new THREE.Vector2(x, y)), z0, z1 - 0.04);
+  const whiteG = plate(white, z0, z1 - 0.3), dorsal = horn(mp(dh), z1), ventral = horn(mp(vh, VENTRAL_WIDE_DRAWN), z1), inter = plate(mp(im).map(([x, y]) => new THREE.Vector2(x, y)), z0, z1 - 0.04);
   const canal = new THREE.CylinderGeometry(0.16, 0.16, S.LEN + 0.1, 12).rotateX(Math.PI / 2).translate(0, 0, 0.06);
   const dr: THREE.BufferGeometry[] = [], vr: THREE.BufferGeometry[] = [], drg: THREE.BufferGeometry[] = [], nerve: THREE.BufferGeometry[] = [];
   const G = V(11.4, 2.9, zr), J = V(18, 0.8, zr), E = 23;
@@ -42,9 +58,9 @@ function cord() {
   const dura = new THREE.CylinderGeometry(1, 1, 3, 48, 1, true).scale(a + 2.2, 1, b + 2).rotateX(Math.PI / 2).translate(0, 0, z0 + 1.5);
   // one reflex arc, on the right, drawn on the cut face: far thicker than life
   const zf = z1 + 0.12, zd = zr + S.DROOT / 2 + 0.1, zv = zr + S.VROOT / 2 + 0.1, zn = zr + S.NERVE / 2 + 0.1, zg = zr + S.DRG[1] / 2 + 0.1, r = 0.09;
-  const sens = [tube([V(E, 0.6, zn), V(20, 0.9, zn), V(17.2, 1.3, zd - 0.3), V(14.2, 2.2, zg - 0.3), V(8.6, 3.8, zg - 0.3), V(5.4, 4.3, zd), V(3.4, 3.9, zd - 0.6), V(2.7, 3.2, zf), V(2.2, 1.6, zf), V(2.3, -0.6, zf), V(2.45, -1.55, zf)], r, 6, 6), blob(0.38, 0.38, 0.3, 11.2, 4.2, zg - 0.5, 10), tube([V(11.4, 3.1, zg - 0.05), V(11.3, 3.7, zg - 0.2), V(11.2, 4.2, zg - 0.5)], r, 6, 3), tube([V(2.2, 1.6, zf), V(1.7, 0.9, zf), V(1.45, 0.45, zf)], r * 0.8, 6, 3)];
-  const mot = [blob(0.42, 0.42, 0.3, 2.5, -1.95, zf, 10), tube([V(2.5, -1.95, zf), V(2.9, -2.8, zf), V(3.6, -3.4, zv), V(6.5, -3.6, zv), V(12.5, -2.1, zv), V(17.6, 0.5, zv + 0.3), V(20, 0.2, zn), V(E, -0.1, zn)], r, 6, 6), tube([V(2.5, -1.95, zf), V(2.9, -1.6, zf), V(3.1, -1.2, zf)], r * 0.7, 5, 3), tube([V(2.5, -1.95, zf), V(2.0, -2.3, zf), V(1.7, -2.7, zf)], r * 0.7, 5, 3)];
-  const intn = [blob(0.3, 0.3, 0.25, 1.4, 0.2, zf, 10), tube([V(1.4, 0.2, zf), V(1.3, -0.8, zf), V(1.5, -1.9, zf), V(1.75, -2.35, zf)], r * 0.8, 6, 4), blob(0.36, 0.36, 0.28, 1.85, -2.55, zf, 10)];
+  const sens = [tube([V(E, 0.6, zn), V(20, 0.9, zn), V(17.2, 1.3, zd - 0.3), V(14.2, 2.2, zg - 0.3), V(8.6, 3.8, zg - 0.3), V(5.4, 4.3, zd), V(3.4, 3.9, zd - 0.6), V(2.7, 3.2, zf), V(2.2, 1.6, zf), V(2.3, -0.6, zf), V(2.45, -1.55, zf)], r, 6, 6), blob(0.38, 0.38, 0.3, mx(11.2), my(4.2), zg - 0.5, 10), tube([V(11.4, 3.1, zg - 0.05), V(11.3, 3.7, zg - 0.2), V(11.2, 4.2, zg - 0.5)], r, 6, 3), tube([V(2.2, 1.6, zf), V(1.7, 0.9, zf), V(1.45, 0.45, zf)], r * 0.8, 6, 3)];
+  const mot = [blob(0.42, 0.42, 0.3, mx(2.5), my(-1.95), zf, 10), tube([V(2.5, -1.95, zf), V(2.9, -2.8, zf), V(3.6, -3.4, zv), V(6.5, -3.6, zv), V(12.5, -2.1, zv), V(17.6, 0.5, zv + 0.3), V(20, 0.2, zn), V(E, -0.1, zn)], r, 6, 6), tube([V(2.5, -1.95, zf), V(2.9, -1.6, zf), V(3.1, -1.2, zf)], r * 0.7, 5, 3), tube([V(2.5, -1.95, zf), V(2.0, -2.3, zf), V(1.7, -2.7, zf)], r * 0.7, 5, 3)];
+  const intn = [blob(0.3, 0.3, 0.25, mx(1.4), my(0.2), zf, 10), tube([V(1.4, 0.2, zf), V(1.3, -0.8, zf), V(1.5, -1.9, zf), V(1.75, -2.35, zf)], r * 0.8, 6, 4), blob(0.36, 0.36, 0.28, mx(1.85), my(-2.55), zf, 10)];
 
   const lift = 1.2, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
   const mm = (v: number) => `${v} mm`;
@@ -57,7 +73,7 @@ function cord() {
       description: 'The anterior part of the grey matter: the cell bodies of the lower motor neurons, whose axons leave by the ventral root to the skeletal muscles. It is larger at the levels that serve the limbs. Damage to these cells gives a limp (flaccid) paralysis.' },
     { id: 'micro-sc-inter', name: 'Intermediate grey matter', kind: 'interneurons · autonomic cells', cls: 'organ', color: [0.5, 0.4, 0.3], geometry: fin(inter), label: at(V(-1.2, 0.1, z1 - 0.04)),
       clue: 'The middle of the grey butterfly, joining its two sides round the central canal. In the chest levels it holds the first neurons of the sympathetic system.',
-      description: 'The grey matter between the horns, with the commissure that joins the two sides. It is mostly interneurons. From T1 to L2 it bulges into a small lateral horn holding the preganglionic neurons of the sympathetic system (thoracolumbar outflow); at S2 to S4, those of the parasympathetic.' },
+      description: 'The grey matter between the horns, with the commissure that joins the two sides. It is mostly interneurons. From T1 to L2 it bulges into a small lateral horn holding the preganglionic neurons of the sympathetic system (thoracolumbar outflow), and at S2 to S4 it holds those of the parasympathetic. This segment is L4, below both, so no lateral horn is drawn: there is none to draw here.' },
     { id: 'micro-sc-white', name: 'White matter', kind: `cord ${mm(S.CORD[0])} × ${mm(S.CORD[1])}`, cls: 'organ', color: [0.45, 0.42, 0.33], geometry: fin(whiteG), label: at(V(-5.2, -1.5, z1 - 0.3)),
       clue: 'The outer part of the cord: bundles of myelinated axons running up to the brain and down from it. The myelin gives it its colour.',
       description: 'Myelinated axons in tracts running the length of the cord: ascending (sensory) tracts to the brain, such as the dorsal columns (fine touch, vibration, position) and the spinothalamic tract (pain, temperature), and descending (motor) tracts from it, such as the corticospinal tract. In the cord the myelin is made by oligodendrocytes; in the roots and nerves, by Schwann cells.' },
@@ -90,9 +106,9 @@ function cord() {
       description: 'A neuron that lies wholly within the grey matter. In this reflex an inhibitory interneuron, excited by the sensory fibre, silences the motor neuron of the antagonist muscle (the hamstrings) so that it relaxes as the quadriceps contracts: reciprocal inhibition. Withdrawal reflexes (from pain) always pass through interneurons: they are polysynaptic.' },
   ];
   const facts = [
-    `Scale: ${Math.round(U * 1000)} times life size in every direction. ${S.LEN} mm of a cord ${S.CORD[0]} mm wide, as in the neck; back (dorsal) is up.`,
+    `Scale: ${Math.round(U * 1000)} times life size in every direction. ${S.LEN} mm of cord at L4, ${S.CORD[0]} mm wide and ${S.CORD[1]} mm front to back: the lumbar enlargement, the level of the knee jerk this scene runs. Back (dorsal) is up. The cervical enlargement is wider (about 13 mm at C5) and the thoracic cord narrower (8.3 by 6.3 mm at T8).`,
     'The three neurons of the reflex are not to scale: their fibres are drawn about a hundred times too thick, and one of each stands for thousands. Everything else is to scale.',
-    'Simplified: the grey matter is divided into horns by straight lines; the many rootlets by which each root joins the cord, the arachnoid and pia, and the vessels are not drawn.',
+    `Simplified: the grey matter is divided into horns by smooth outlines; the many rootlets by which each root joins the cord, the arachnoid and pia, and the vessels are not drawn. The outlines were first drawn for a cord 13 by 8 mm and are scaled with this one; the ventral horns are then drawn ${Math.round((VENTRAL_WIDE_DRAWN - 1) * 100)} per cent wider still, because the lumbar enlargement holds the large motor pools of the leg (a drawing choice, not a measurement). There is proportionally more grey matter and less white matter here than in the neck, since fewer long tracts are passing.`,
     'A real one: the motor neuron here is drawn. The traced shape of a real motor neuron (of a rat\'s cord) is in the scene "Real neurons: five traced cells".',
   ];
   return { parts, facts };
@@ -112,12 +128,13 @@ const REFLEX = {
 function reflexArc(): Motion {
   const zr = S.LEN / 2 - S.DROOT / 2 - 0.15, zf = S.LEN / 2 + 0.12, zd = zr + S.DROOT / 2 + 0.1, zv = zr + S.VROOT / 2 + 0.1, zn = zr + S.NERVE / 2 + 0.1, zg = zr + S.DRG[1] / 2 + 0.1, E = 23, o = 0.12;
   // the same points the three neurons are built through, a little in front of them
-  const inPath: Vec3[] = [[E, 0.6, zn + o], [20, 0.9, zn + o], [17.2, 1.3, zd - 0.3 + o], [14.2, 2.2, zg - 0.3 + o], [8.6, 3.8, zg - 0.3 + o], [5.4, 4.3, zd + o], [3.4, 3.9, zd - 0.6 + o], [2.7, 3.2, zf + o], [2.2, 1.6, zf + o], [2.3, -0.6, zf + o], [2.45, -1.55, zf + o]];
-  const side: Vec3[] = [[2.2, 1.6, zf + o], [1.7, 0.9, zf + o], [1.45, 0.45, zf + o]];
-  const inter: Vec3[] = [[1.4, 0.2, zf + o], [1.3, -0.8, zf + o], [1.5, -1.9, zf + o], [1.75, -2.35, zf + o]];
-  const outPath: Vec3[] = [[2.5, -1.95, zf + o], [2.9, -2.8, zf + o], [3.6, -3.4, zv + o], [6.5, -3.6, zv + o], [12.5, -2.1, zv + o], [17.6, 0.5, zv + 0.3 + o], [20, 0.2, zn + o], [E, -0.1, zn + o]];
+  const M = (p: Vec3[]): Vec3[] => p.map(([x, y, z]) => [mx(x), my(y), z]);
+  const inPath: Vec3[] = M([[E, 0.6, zn + o], [20, 0.9, zn + o], [17.2, 1.3, zd - 0.3 + o], [14.2, 2.2, zg - 0.3 + o], [8.6, 3.8, zg - 0.3 + o], [5.4, 4.3, zd + o], [3.4, 3.9, zd - 0.6 + o], [2.7, 3.2, zf + o], [2.2, 1.6, zf + o], [2.3, -0.6, zf + o], [2.45, -1.55, zf + o]]);
+  const side: Vec3[] = M([[2.2, 1.6, zf + o], [1.7, 0.9, zf + o], [1.45, 0.45, zf + o]]);
+  const inter: Vec3[] = M([[1.4, 0.2, zf + o], [1.3, -0.8, zf + o], [1.5, -1.9, zf + o], [1.75, -2.35, zf + o]]);
+  const outPath: Vec3[] = M([[2.5, -1.95, zf + o], [2.9, -2.8, zf + o], [3.6, -3.4, zv + o], [6.5, -3.6, zv + o], [12.5, -2.1, zv + o], [17.6, 0.5, zv + 0.3 + o], [20, 0.2, zn + o], [E, -0.1, zn + o]]);
   const lit = (part: string, c: Vec3, a: number, b: number, c2: number, d: number, amount = 0.8): Track => ({ kind: 'keys', part, glow: 0.7, keys: [{ at: a, color: c, tint: 0 }, { at: b, color: c, tint: amount }, { at: c2, color: c, tint: amount }, { at: d, color: c, tint: 0 }] });
-  const arc: [Vec3, Vec3] = [[-1, -5.5, 0], [24.5, 6.5, 5]], horn: [Vec3, Vec3] = [[0, -4, 3], [7, 4.8, 5]];
+  const arc: [Vec3, Vec3] = [[mx(-1), my(-5.5), 0], [mx(24.5), my(6.5), 5]], horn: [Vec3, Vec3] = [[0, my(-4), 3], [mx(7), my(4.8), 5]];
   const ms = REFLEX.LATENCY_MS;
   return {
     kind: 'schematic', seconds: ms / 1000, shown: REFLEX.SHOWN_DRAWN, loop: true, span: 'From the tap on the tendon to the start of the kick', uneven: true,
@@ -136,7 +153,7 @@ function reflexArc(): Motion {
       { at: 0.66, name: 'Out by the ventral root', frame: arc,
         text: 'The motor (efferent) neuron fires. Its axon leaves the cord by the ventral root: motor out at the front. The two roots join into the spinal nerve, which is why a spinal nerve is mixed and each root is not.' },
       { at: 0.88, name: 'The muscle contracts', frame: arc,
-        text: `At the neuromuscular junction the motor neuron releases acetylcholine, the quadriceps contracts and the leg kicks. The muscle's first electrical answer comes about ${ms} ms after the tap. A reflex is tested because it needs every link: receptor, sensory fibre, cord segment (L2 to L4 for the knee), motor fibre and muscle.` },
+        text: `At the neuromuscular junction the motor neuron releases acetylcholine, the quadriceps contracts and the leg kicks. The muscle's first electrical answer comes about ${ms} ms after the tap. A reflex is tested because it needs every link: receptor, sensory fibre, cord segment (L2 to L4 for the knee, chiefly L4, the segment drawn here), motor fibre and muscle.` },
     ],
     tracks: [
       { kind: 'flow', name: 'Impulse in the sensory neuron (a marker)', paths: [inPath], count: 4, radius: 0.24, colors: [[1, 0.85, 0.2]], emit: [0.12, 0.15], life: 0.3, brightness: 1.6 },
@@ -151,8 +168,8 @@ function reflexArc(): Motion {
 }
 
 export const scene: MicroScene = {
-  key: 'cord', title: 'Spinal cord and a reflex', view: [0.2, 0.3, 1], study: ['nervous'], organ: ['Spine'], build: cord, motion: reflexArc(),
+  key: 'cord', title: 'Spinal cord (L4) and the knee jerk', view: [0.2, 0.3, 1], study: ['nervous'], organ: ['Spine'], build: cord, motion: reflexArc(),
   names: ["Dorsal horn", "Ventral horn", "Intermediate grey matter", "White matter", "Central canal", "Dorsal root", "Dorsal root ganglion", "Ventral root", "Spinal nerve", "Dura mater", "Sensory neuron", "Motor neuron", "Interneuron"],
   of: (o) => /^spinal cord/i.test(o.name),
-  blurb: 'A segment of spinal cord cut across: grey and white matter, the two roots and the ganglion of each spinal nerve, and the three neurons of the knee-jerk reflex.',
+  blurb: 'A lumbar segment of the spinal cord (L4, the level of the knee jerk) cut across: grey and white matter, the two roots and the ganglion of its spinal nerve, and the three neurons of the reflex.',
 };
