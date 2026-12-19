@@ -3,7 +3,8 @@
  * The heart beats as in the other states, and dots of blood ride the real vessels of the atlas: out of the left
  * ventricle into the aorta, to the head, the arms, the gut and liver, the kidneys and the legs, across a drawn capillary
  * bed, back by the veins to the right atrium, through the right ventricle and the pulmonary arteries into the lungs,
- * and back by the pulmonary veins to the left atrium. Red is oxygen-rich, blue oxygen-poor: the colour changes in the
+ * and back by the pulmonary veins to the left atrium. Bright red is oxygen-rich, dark purplish red oxygen-poor (as blood
+ * is: deoxyhaemoglobin is a darker red): the colour changes in the
  * capillaries of the tissues and of the lungs.
  *
  * Why in the heartbeat and not a motion of its own: the flow is driven by the beat. Arterial dots surge while the
@@ -45,11 +46,12 @@ const ARTERY_PULSE_DRAWN = 0.45;
 /** The speeds computed as flow over area are kept between these, metres a second, where a mesh's radius is not to be trusted (a vessel drawn too thin or too thick). Drawn */
 const SPEED_MIN_DRAWN = 0.02, SPEED_MAX_DRAWN = 0.6;
 /** How many dots pass a point each second for each litre a minute of flow. Drawn: enough to see the stream, few enough for a phone */
-const DOTS_PER_LPM_DRAWN = 14;
+const DOTS_PER_LPM_DRAWN = 20;
 /** The dots' radius: metres. Drawn: red cells are 7.5 µm across; each dot stands for a stream, not a cell */
-const DOT_RADIUS_DRAWN = 0.0045;
+const DOT_RADIUS_DRAWN = 0.0026;
 
-const RED: Vec3 = [0.95, 0.1, 0.12], BLUE: Vec3 = [0.22, 0.38, 1];
+/** The colours of the dots. Oxygen-rich blood is bright red and oxygen-poor blood a darker red, not blue (OpenStax A&P 2e, 18.3: "The bright red, oxygenated hemoglobin travels to the body tissues", releasing oxygen and "becoming darker red deoxyhemoglobin"; red cells are "biconcave disks ... plump at their periphery and very thin in the center", "about 7–8 micrometers" across; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes). The shades are drawn: the dark red is given a little blue so that it shows against the heart's own colour */
+const RED: Vec3 = [0.95, 0.07, 0.08], BLUE: Vec3 = [0.3, 0.035, 0.12];
 
 // ---------------------------------------------------------------- the routes
 type Leg = 'fill' | 'eject' | 'artery' | 'micro' | 'liver' | 'vein' | 'fillR' | 'ejectR' | 'partery' | 'pmicro' | 'pvein';
@@ -110,7 +112,9 @@ export function measureCirculation(ctx: BodyCtx): Circulation | null {
 export interface BeatLike { T: number; ao: number; s2: number; mo: number; V(t: number): number }
 export interface CircState { tracks: Track[]; phases: MotionPhase[]; note: string; scale: string; seconds: number }
 
-export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; sv: number; edv: number; beats: number; exercise: boolean; female: boolean }): CircState {
+export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; sv: number; edv: number; beats: number; exercise: boolean; female: boolean;
+  /** only the blood within `r` of `c` (the heart and the roots of its vessels), with `perLpm` dots a second for each litre a minute, of radius `radius` */
+  near?: { c: Vec3; r: number; perLpm: number; radius: number } }): CircState {
   const cycle = b.T * o.beats, co = (o.hr * o.sv) / 1000, flows = o.exercise ? FLOW_MAX : FLOW_REST;
   const tableTotal = Object.values(flows).reduce((a, v) => a + v, 0), share = (k: keyof typeof FLOW_REST) => flows[k] / tableTotal;
   // each circuit's flow (L/min), and what leaves the aorta without being drawn (the trunk's muscle and skin, "others"; the heart's own)
@@ -168,7 +172,17 @@ export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; s
       let e = k; while (e + 1 < n && l.legs[e + 1] === l.legs[k]) e++;
       const s0 = k > 0 ? k - 1 : k, leg = l.legs[k], pts = P.slice(s0, e + 1), times = [0];
       for (let j = s0 + 1; j <= e; j++) times.push(times[times.length - 1] + Math.max(1e-4, dt[j]));
-      if (pts.length >= 2) lanes.push({ points: pts, times, speed: speedOf[leg], colors: colours[leg], rate: Math.max(0.5, DOTS_PER_LPM_DRAWN * q * (pulmonary(leg) ? lungScale : 1)), spread: 0.0015 });
+      const rate = Math.max(0.5, (o.near?.perLpm ?? DOTS_PER_LPM_DRAWN) * q * (pulmonary(leg) ? lungScale : 1));
+      if (o.near) {
+        // only the stretches near the heart: each run of points within reach, its times from its own start
+        const { c, r } = o.near, inside = pts.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]) <= r);
+        for (let i = 0; i < pts.length;) {
+          if (!inside[i]) { i++; continue; }
+          let j = i; while (j + 1 < pts.length && inside[j + 1]) j++;
+          if (j > i) { const t0 = times[i], tt = times.slice(i, j + 1).map((x) => x - t0); if (tt[tt.length - 1] > 0.02) lanes.push({ points: pts.slice(i, j + 1), times: tt, speed: speedOf[leg], colors: colours[leg].length > 1 ? [colours[leg][0], colours[leg][colours[leg].length - 1]] : colours[leg], rate, spread: 0.002 }); }
+          i = j + 1;
+        }
+      } else if (pts.length >= 2) lanes.push({ points: pts, times, speed: speedOf[leg], colors: colours[leg], rate, spread: 0.0015 });
       k = e + 1;
     }
   }
@@ -191,7 +205,7 @@ export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; s
   const trace: TraceTrack = { kind: 'trace', title: 'Flow out of the left ventricle', x: { label: 'Time', unit: 's', min: 0, max: +cycle.toFixed(2) }, y: { label: 'flow', unit: 'mL/s', min: 0, max: Math.ceil((Math.max(...ejectML) * 1.1) / 50) * 50 }, height: 96,
     series: [{ name: 'Into the aorta', color: '#e0626b', values: ejectML }], marks: [{ y: (co * 1000) / 60, label: 'mean (cardiac output)' }] };
   const tracks: Track[] = [
-    { kind: 'stream', name: 'Blood: red oxygen-rich, blue oxygen-poor', colors: [RED, BLUE], radius: DOT_RADIUS_DRAWN, minPx: 4.5, lanes },
+    { kind: 'stream', name: 'Blood: bright red oxygen-rich, dark red oxygen-poor', colors: [RED, BLUE], radius: DOT_RADIUS_DRAWN, minPx: 4.5, lanes, cells: true },
     trace,
     { kind: 'readout', items, note: `Computed: aortic speed is the ejection curve's flow over this body's aorta (${(C.aortaR * 2000).toFixed(0)} mm across as measured); the mean circulation time is blood volume over cardiac output. The shares are OpenStax's table 20.3 (${o.exercise ? 'maximal exercise' : 'rest'}). The round trips are the drawn picture's own, shorter than the mean: the venules and small veins, which hold much of the ${Math.round(VEIN_SHARE * 100)} % of the blood in the veins, are not drawn.` },
   ];
@@ -204,15 +218,33 @@ export function circulationState(C: Circulation, b: BeatLike, o: { hr: number; s
     { at: u(b.s2), name: 'Where it goes in exercise', text: `Arterioles in working muscle open (local CO₂, H⁺, adenosine and low O₂ dilate them) while sympathetic nerves narrow those of the gut and kidneys: muscle now takes ${pct('muscle')} of the output (OpenStax table 20.3, maximal exercise), the brain still gets the same ${flows.brain} mL/min, and the skin more, to shed heat.` },
     { at: u(b.T + b.ao), name: 'Three more beats', text: `Blood crosses a lung capillary faster (about ${pulmTransit} s against ${PULM_TRANSIT} s at rest), yet oxygen still has time to equilibrate: at rest it does so in about a third of the transit time. Muscle extracts more oxygen, so the venous blood returning is darker (lower in O₂).` },
   ] : [
-    { at: 0, name: 'Filling: blood returns', text: `The atria fill from the veins: oxygen-poor blood (blue) from the venae cavae into the right atrium, oxygen-rich blood (red) from the four pulmonary veins into the left. The AV valves are open and the ventricles fill, topped up by atrial systole. Flow in the peripheral veins is nearly steady; only the great veins next to the heart show a small pulse from the right atrium (the jugular venous pulse).`, frame, from },
+    { at: 0, name: 'Filling: blood returns', text: `The atria fill from the veins: oxygen-poor blood (dark red) from the venae cavae into the right atrium, oxygen-rich blood (bright red) from the four pulmonary veins into the left. The AV valves are open and the ventricles fill, topped up by atrial systole. Flow in the peripheral veins is nearly steady; only the great veins next to the heart show a small pulse from the right atrium (the jugular venous pulse).`, frame, from },
     { at: u(b.ao), name: 'Ejection into the aorta', text: `The left ventricle ejects about ${o.sv} mL into the aorta: the blood there surges, to a peak of about ${peakV.toFixed(1)} m/s (computed here), and the elastic aorta stretches. The aorta carries the whole cardiac output, ${co.toFixed(1)} L/min, out to every organ: brain ${pct('brain')}, kidneys ${pct('kidney')}, gut ${pct('gut')}, skeletal muscle ${pct('muscle')}.` },
-    { at: u(b.s2), name: 'Diastole: the arteries recoil', text: `The aortic valve shuts. The stretched elastic arteries recoil and keep blood moving through the arterioles, so flow further out is smoother than at the root (the arterioles, the main resistance, damp the pulse). In the capillaries flow is slowest (about ${CAP_SPEED_MM_S} mm/s), which gives time for exchange: red turns blue as oxygen leaves for the tissues.` },
-    { at: u(b.T + b.ao), name: 'Ejection into the lungs', text: `At the same moment the right ventricle ejects the same volume into the pulmonary trunk, at a far lower pressure (about 25 mmHg against 120). In the alveolar capillaries a red cell spends about ${PULM_TRANSIT} s: blue turns red as it takes up oxygen and gives off carbon dioxide. Pulmonary arteries carry oxygen-poor blood; pulmonary veins carry oxygen-rich blood.` },
+    { at: u(b.s2), name: 'Diastole: the arteries recoil', text: `The aortic valve shuts. The stretched elastic arteries recoil and keep blood moving through the arterioles, so flow further out is smoother than at the root (the arterioles, the main resistance, damp the pulse). In the capillaries flow is slowest (about ${CAP_SPEED_MM_S} mm/s), which gives time for exchange: bright red turns dark as oxygen leaves for the tissues.` },
+    { at: u(b.T + b.ao), name: 'Ejection into the lungs', text: `At the same moment the right ventricle ejects the same volume into the pulmonary trunk, at a far lower pressure (about 25 mmHg against 120). In the alveolar capillaries a red cell spends about ${PULM_TRANSIT} s: dark red turns bright red as it takes up oxygen and gives off carbon dioxide. Pulmonary arteries carry oxygen-poor blood; pulmonary veins carry oxygen-rich blood.` },
     { at: u(b.T + b.s2), name: 'Two capillary beds in a row', text: `Blood from the gut passes a second capillary bed before returning: the hepatic portal vein takes it to the liver's sinusoids, where nutrients and toxins are handled. The whole blood volume (about ${volume} L) passes the heart about once a minute at rest: ${volume} L ÷ ${co.toFixed(1)} L/min ≈ ${circTime.toFixed(0)} s.` },
   ];
 
   const scale = `${o.beats} heartbeats at ${o.hr} a minute play in ${cycle.toFixed(1)} s, as in life (use 0.5× or 0.25× to follow a dot). The capillary beds are drawn as short hops crossed in ${SYS_CAPILLARY_DRAWN} s (lungs: ${pulmTransit} s); real capillaries are about a millimetre long and far too small to see here.`;
-  const note = `Computed from measurements where it could be, schematic where it could not. The lines are the centre lines of this body's own vessels (Z-Anatomy), chained in anatomical order: one route each to the brain (both sides), the arms, the gut and liver (with the portal vein), the kidneys and the legs, joined to one of four routes through the lungs. The flow in each vessel is the share of the cardiac output that passes it (OpenStax table 20.3; the split of muscle and skin flow between limbs and trunk is drawn), and its mean speed is that flow over the vessel's own cross-section, kept between ${SPEED_MIN_DRAWN} and ${SPEED_MAX_DRAWN} m/s where a mesh is drawn too thin or too thick. In the aortic root the speed follows the ejection beat by beat; further out it keeps ${Math.round(ARTERY_PULSE_DRAWN * 100)} % of that surge (drawn), and in the veins it is steady (drawn). The pulse is drawn reaching every artery at once (the pulse wave travels at several metres a second). Each dot stands for a stream, drawn far larger than a cell, and is seen through the tissue. To make the picture repeat without a jump each stretch's time is rounded by about 1 % or less. Only some vessels are drawn; the coronary, trunk and other circulations are counted in the flows but not drawn.`;
+  const note = `Computed from measurements where it could be, schematic where it could not. The lines are the centre lines of this body's own vessels (Z-Anatomy), chained in anatomical order: one route each to the brain (both sides), the arms, the gut and liver (with the portal vein), the kidneys and the legs, joined to one of four routes through the lungs. The flow in each vessel is the share of the cardiac output that passes it (OpenStax table 20.3; the split of muscle and skin flow between limbs and trunk is drawn), and its mean speed is that flow over the vessel's own cross-section, kept between ${SPEED_MIN_DRAWN} and ${SPEED_MAX_DRAWN} m/s where a mesh is drawn too thin or too thick. In the aortic root the speed follows the ejection beat by beat; further out it keeps ${Math.round(ARTERY_PULSE_DRAWN * 100)} % of that surge (drawn), and in the veins it is steady (drawn). The pulse is drawn reaching every artery at once (the pulse wave travels at several metres a second). Each dot stands for a stream, drawn far larger than a cell (shaded like one, with a paler middle, and a little larger or smaller than the next), and is seen through the tissue. To make the picture repeat without a jump each stretch's time is rounded by about 1 % or less. Only some vessels are drawn; the coronary, trunk and other circulations are counted in the flows but not drawn.`;
   void fastest; void lengthOf;
   return { tracks, phases, note, scale, seconds: cycle };
 }
+
+/**
+ * Blood in and around the beating heart, for the heartbeat's own states (heartbeat.ts): the same lanes, speeds and colours as
+ * blood round the body, kept only within reach of the heart (the venae cavae and pulmonary veins as they arrive, the
+ * chambers, the aorta and the pulmonary trunk as they leave), and denser and smaller so that it reads as blood. The aortic
+ * dots surge only while the aortic valve is open and stand still while all four valves are shut; the dots through the
+ * mitral and tricuspid valves follow the ventricle's filling: fast early (rapid filling), slow (diastasis), and again with
+ * the atrial kick. Every speed is circulationState's (computed); the reach and the number of dots are drawn.
+ */
+export function heartBloodTrack(C: Circulation, b: BeatLike, o: { hr: number; sv: number; edv: number; beats: number; exercise: boolean; female: boolean }, centre: Vec3) {
+  const st = circulationState(C, b, { ...o, near: { c: centre, r: HEART_REACH_DRAWN, perLpm: HEART_DOTS_PER_LPM_DRAWN, radius: HEART_DOT_DRAWN } });
+  const tr = st.tracks.find((t) => t.kind === 'stream');
+  if (!tr || tr.kind !== 'stream' || !tr.lanes.length) return null;
+  return { ...tr, radius: HEART_DOT_DRAWN, minPx: 2.2, name: 'Blood: bright red oxygen-rich, dark red oxygen-poor' };
+}
+/** How far from the middle of the heart its blood is drawn: metres; how many dots a second for each litre a minute of flow; their radius: metres. Drawn */
+const HEART_REACH_DRAWN = 0.085, HEART_DOTS_PER_LPM_DRAWN = 60, HEART_DOT_DRAWN = 0.0016;
+

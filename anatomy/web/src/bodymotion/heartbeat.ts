@@ -29,7 +29,7 @@
  */
 import { sample, type Curve, type DeformTrack, type FieldTrack, type Motion, type MotionPhase, type Readout, type Track, type TraceTrack, type Vec3 } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
-import { circulationState, measureCirculation, type CircState } from './circulation.ts';
+import { circulationState, heartBloodTrack, measureCirculation, type CircState } from './circulation.ts';
 
 // ---------------------------------------------------------------- timing of one beat at rest (seconds)
 /** Heart rate at rest. measured: "An average resting HR would be approximately 75 bpm but could range from 60–100" (OpenStax Anatomy and Physiology 2e, 19.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology) */
@@ -91,8 +91,14 @@ const HF_DRAWN = { edv: 200, esv: 140, sbp: 104, dbp: 70, edp: 22, la: { base: 1
 /** How far the base of each ventricle comes down towards its apex in systole. measured by cardiac MRI in healthy volunteers: mitral annular plane systolic excursion 14.4 mm and tricuspid annular plane systolic excursion 20.7 mm, men (Andre et al. 2012, J Cardiovasc Magn Reson 14(Suppl 1):M3, tables 1 and 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC3305022/). "the apex is relatively stationary" (Wang et al. 2023, Eur Heart J Cardiovasc Imaging 24(10):1384-1393, M-mode MAPSE 14.0 mm septal and 15.5 mm lateral; https://pmc.ncbi.nlm.nih.gov/articles/PMC10531139/). They are the values at the resting ejection fraction; the excursion is drawn in proportion to the fraction ejected */
 const MAPSE = 0.0144, TAPSE = 0.0207;
 // (Drawn: the right ventricle is given the left's ejection fraction: the two eject the same stroke volume; the right's larger volume is not modelled.)
-/** How much smaller each atrium is drawn at the height of atrial systole, in each direction (8 %, about a fifth of its volume). Drawn: no measurement of the atria's own emptying is used */
-const ATRIAL_SHRINK_DRAWN = 0.08;
+/** The twist of the left ventricle in systole: seen from the apex the apex turns counterclockwise and the base clockwise, most in the inner layer. measured by tagged MRI in young adults (21 to 35 years): peak apical rotation 8.3 ± 1.4° in the endocardium and 5.5 ± 1.3° in the epicardium, peak basal rotation −5.2 ± 1.3° and −4.2 ± 1.8°, peak twist 12.1 ± 2.6° and 10.4 ± 2.6° (Tavakoli and Sahba 2014, Cardiovasc Diagn Ther 4(2):56, table; https://pmc.ncbi.nlm.nih.gov/articles/PMC3996236/). By 3D speckle tracking: basal −3.24 ± 2.02°, apical 9.08 ± 3.04°, twist 11.70° (Nemes et al. 2021, Quant Imaging Med Surg 11(4):1613; https://pmc.ncbi.nlm.nih.gov/articles/PMC7930670/). Used here: the MRI layers, in degrees, at the end of a resting systole; between apex and base the turn is drawn in proportion to height, and between the inner and the outer layer in proportion to the distance across the wall */
+const TWIST = { apexEndo: 8.3, apexEpi: 5.5, baseEndo: -5.2, baseEpi: -4.2 };
+/** How far out from the cavity's edge the outer layer's numbers are reached, as a share of the cavity's radius. Drawn (about the thickness of the left ventricular wall at the end of filling) */
+const EPI_AT_DRAWN = 0.8;
+/** The left atrium over the beat, by cardiac MRI of healthy men (n = 60 of 120, 20 to 80 years): total emptying fraction 58 % (reservoir: from its largest, at the end of ventricular systole, to its smallest, after atrial systole), passive emptying fraction 33 % (conduit: in early diastole, before atrial systole), active emptying fraction 37 % of the volume left before atrial systole (booster pump). The right atrium: 54 %, 34 % and 30 % (Maceira, Cosín-Sales, Prasad and Pennell 2016, J Cardiovasc Magn Reson 18:64, tables 1 and 6; https://pmc.ncbi.nlm.nih.gov/articles/PMC5056480/). Both atria are drawn with the left atrium's: they share one field */
+const LA_TEF = 0.58, LA_PEF = 0.33, LA_AEF = 0.37;
+/** How much darker red the ventricles are drawn in diastole, when the left coronary arteries fill: coronary flow to the left ventricle peaks in diastole, because the contracting muscle compresses its intramural vessels in systole, most in the inner layer (Physiology, Coronary Circulation, StatPearls; https://www.ncbi.nlm.nih.gov/books/NBK482413/: seen in a search result only, the page could not be opened). Only the direction is sourced: the tint and how much of it are drawn */
+const BLUSH_DRAWN: [number, number, number, number] = [0.55, 0.03, 0.06, 0.16];
 /** How far above the base the atria and great vessels are still pulled down with it; how far from the heart's surface tissue is still carried whole, and where it is left alone: metres. Drawn */
 const BASE_REACH_DRAWN = 0.03, CARRY_DRAWN = 0.004, LET_GO_DRAWN = 0.016;
 /** The spacing of the lattice the two fields are worked out on, and of the slices the cavities are measured in: metres. Drawn */
@@ -225,6 +231,26 @@ function systole(V: Ventricle, p: Vec3, k: number, out: Vec3) {
   for (let a = 0; a < 3; a++) out[a] += k * (F.e1[a] * ux * dr + F.e2[a] * uy * dr + F.a[a] * dz);
 }
 
+/**
+ * Where the twist of the left ventricle carries a point at the end of a resting systole (added to `out` times k): a turn
+ * about the middle of its slice of the left ventricle's cavity, counterclockwise seen from the apex near the apex and
+ * clockwise near the base (in proportion to height between them), the measured endocardial numbers at the cavity's edge
+ * and the epicardial ones a wall's thickness out; above the base the turn fades as the base's pull does. Everything in
+ * the ventricles' field turns about the left ventricle's axis: the right ventricle is wrapped round the left and goes with it.
+ */
+function twist(V: Ventricle, p: Vec3, k: number, out: Vec3) {
+  const { F, C } = V, [x, y, z] = local(F, p[0], p[1], p[2]), L = F.L;
+  const reach = z > L ? 1 - smooth(0, BASE_REACH_DRAWN, z - L) : z < 0 ? 1 - smooth(0, 0.01, -z) : 1;
+  if (reach <= 0) return;
+  const zc = clamp(z, 0, L), h = zc / L, ri = Math.sqrt(profile(C, C.A, zc) / Math.PI), mx = profile(C, C.cx, zc), my = profile(C, C.cy, zc);
+  const rx = x - mx, ry = y - my, layer = clamp((Math.hypot(rx, ry) - ri) / Math.max(1e-4, EPI_AT_DRAWN * ri), 0, 1);
+  const apex = TWIST.apexEndo + (TWIST.apexEpi - TWIST.apexEndo) * layer, base = TWIST.baseEndo + (TWIST.baseEpi - TWIST.baseEndo) * layer;
+  // counterclockwise seen from the apex (looking along the axis towards the base) is a turn about the axis the other way
+  const phi = -((apex * (1 - h) + base * h) * Math.PI / 180) * reach, co = Math.cos(phi) - 1, si = Math.sin(phi);
+  const dx = rx * co - ry * si, dy = rx * si + ry * co;
+  for (let a = 0; a < 3; a++) out[a] += k * (F.e1[a] * dx + F.e2[a] * dy);
+}
+
 /** A distance field over the lattice: for each point, the distance to the nearest of `P`, found by passing the nearest seed from neighbour to neighbour (one sweep each way: close enough for weights) */
 function distances(P: Float32Array, lo: Vec3, step: Vec3, dims: [number, number, number]): Float32Array {
   const [nx, ny, nz] = dims, n = nx * ny * nz, seed = new Int32Array(n).fill(-1), D = new Float32Array(n).fill(Infinity);
@@ -269,7 +295,10 @@ interface Heart {
   vent: Float32Array; atria: Float32Array;
   /** landmarks for the colour of the impulse: the SA node, the AV node, the bundle of His, and the axis of the atria's spread */
   sa: Vec3; av: Vec3; his: Vec3; atrAxis: Vec3; atrLen: number; avAt: number;
+  /** the left atrium's cavity as measured (mL), and how much larger the ventricles' field alone makes it at the end of a resting systole (its base pulled down): a ratio, or null where it cannot be measured */
+  laVol: number | null; atrGain: number | null;
 }
+const LA_REFS = ['Left atrium', 'Mitral valve', 'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein'];
 const LV_REFS = ['Left ventricle', 'Interventricular septum', 'Mitral valve', 'Aortic valve'], RV_REFS = ['Right ventricle', 'Interventricular septum', 'Tricuspid valve', 'Pulmonary valve'];
 function measure(ctx: BodyCtx): Heart | null {
   const pts = (r: string) => ctx.points(r);
@@ -283,6 +312,7 @@ function measure(ctx: BodyCtx): Heart | null {
   const surf = (refs: string[]) => (ctx.surfaces ? refs.flatMap((r) => ctx.surfaces!(r)) : []);
   const lvC = (ctx.surfaces && cavity(lvF, surf(LV_REFS))) || guessCavity(lvF, cat(LV, SEP)), rvC = (ctx.surfaces && cavity(rvF, surf(RV_REFS))) || guessCavity(rvF, RV);
   if (!lvC || !rvC) return null;
+  let laVol: number | null = null, atrGain: number | null = null;
   const lv: Ventricle = { F: lvF, C: lvC, exc: MAPSE, gain: 1, lost: null }, rv: Ventricle = { F: rvF, C: rvC, exc: Math.min(TAPSE, 0.4 * rvF.L), gain: 1, lost: null };
   // the lattice over the whole heart, with room for the fields to fall to nothing
   const heartAll = pts('Heart.g'), all = heartAll.length >= 9 ? heartAll : cat(LV, RV, LA, RA);
@@ -304,12 +334,12 @@ function measure(ctx: BodyCtx): Heart | null {
       q[0] = lo[0] + ix * step[0]; q[1] = lo[1] + iy * step[1]; q[2] = lo[2] + iz * step[2];
       // the ventricles: each one's move, blended by nearness
       const wl = w4(dLV[c]), wr = w4(dRV[c]), W = wl + wr;
-      m[0] = m[1] = m[2] = 0; systole(lv, q, wl / W, m); systole(rv, q, wr / W, m);
+      m[0] = m[1] = m[2] = 0; systole(lv, q, wl / W, m); systole(rv, q, wr / W, m); twist(lv, q, 1, m);
       for (let a = 0; a < 3; a++) vent[o + a] = m[a] * carry;
       // the atria: smaller about their middles, as much as the point belongs to an atrium rather than a ventricle
       const dA = Math.min(dLA[c], dRA[c]), dV = Math.min(dLV[c], dRV[c]), mine = dA ** 4, others = dV ** 4, share = others / (others + mine + 1e-18);
       const wa = w4(dLA[c]), wb = w4(dRA[c]), WA = wa + wb;
-      for (let a = 0; a < 3; a++) atria[o + a] = ((wa * (la[a] - q[a]) + wb * (ra[a] - q[a])) / WA) * ATRIAL_SHRINK_DRAWN * share * carry;
+      for (let a = 0; a < 3; a++) atria[o + a] = ((wa * (la[a] - q[a]) + wb * (ra[a] - q[a])) / WA) * share * carry;
     }
   };
   fill();
@@ -327,13 +357,20 @@ function measure(ctx: BodyCtx): Heart | null {
       if (r && r > 0.05) rv.gain = clamp(EF_REST / r, 0.7, 1.6);
       fill();
     }
+    // the left atrium, measured the same way (its wall, the mitral valve and the four pulmonary veins close each slice),
+    // as built and as the ventricles' field leaves it at the end of systole: the base's descent alone fills it this much
+    // (the moved atrium in a frame moved with it: its valve's middle and its roof as the field carries them)
+    const roof = farthest(LA, mv), shift = (p: Vec3): Vec3 => { const d = readLattice(vent, lo, hi, dims, p[0], p[1], p[2]); return [p[0] + d[0], p[1] + d[1], p[2] + d[2]]; };
+    const laF = frameOf(mv, roof), c0 = cavity(laF, surf(LA_REFS)), c1 = c0 ? cavity(frameOf(shift(mv), shift(roof)), moved(LA_REFS)) : null;
+    if (c0 && c1 && c0.volume > 5) { laVol = c0.volume; atrGain = c1.volume / c0.volume; }
+    console.info(`heartbeat: left atrium ${c0 ? Math.round(c0.volume) : '?'} mL as built, ×${atrGain?.toFixed(3) ?? '?'} by the base's descent; left ventricle lost ${lv.lost !== null ? Math.round(lv.lost * 100) : '?'} %`);
   }
   // the impulse's landmarks: the SA node; the AV node; the bundle of His; the atria spread from the SA node, across both,
   // along the line to their farthest point, at the speed that brings the impulse to the AV node in the published time
   const SA = pts('Sinoatrial (SA) node'), AVN = pts('Atrioventricular (AV) node'), HIS = pts('Bundle of His (atrioventricular bundle)');
   const sa = SA.length >= 9 ? mean(SA) : mean(RA), avn = AVN.length >= 9 ? mean(AVN) : tv, his = HIS.length >= 9 ? mean(HIS) : avn;
   const far = farthest(cat(LA, RA), sa), atrAxis = unit(sub(far, sa)), atrLen = Math.max(0.01, dot(sub(far, sa), atrAxis)), avAt = clamp(dot(sub(avn, sa), atrAxis) / atrLen, 0.05, 1);
-  return { lv, rv, box: [lo, hi], dims, vent, atria, sa, av: avn, his, atrAxis, atrLen, avAt };
+  return { lv, rv, box: [lo, hi], dims, vent, atria, sa, av: avn, his, atrAxis, atrLen, avAt, laVol, atrGain };
 }
 
 // ---------------------------------------------------------------- one beat, as functions of time in it (seconds)
@@ -348,6 +385,7 @@ interface Beat {
   T: number; s1: number; ao: number; s2: number; mo: number; qrsOn: number; atrOn: number; atrOff: number;
   V(t: number): number; LV(t: number): number; Ao(t: number): number; LA(t: number): number; ECG(t: number): number;
   /** how far the atria are contracted, 0 to 1 */ atrial(t: number): number;
+  /** the left atrium's volume over its smallest (after atrial systole): 1 at its smallest, 1 / (1 − total emptying fraction) at its largest */ la(t: number): number;
   mitralOpen(t: number): number; aorticOpen(t: number): number;
 }
 const wrap = (t: number, T: number) => ((t % T) + T) % T;
@@ -409,9 +447,21 @@ function beat(p: Params): Beat {
   const tEnd = qrsOn + p.qt, tPeak = tEnd - 0.07;
   const ECG = (t: number) => { t = wrap(t, T); const pd = Math.min(P_DURATION_DRAWN, p.pr - 0.04); return 0.15 * bump(0, pd, t) - 0.1 * bump(qrsOn, qrsOn + p.qrs * 0.3, t) + 1.1 * bump(qrsOn + p.qrs * 0.15, qrsOn + p.qrs * 0.65, t) - 0.25 * bump(qrsOn + p.qrs * 0.55, qrsOn + p.qrs, t) + 0.3 * (t > tPeak - 0.12 && t < tEnd ? (t < tPeak ? smooth(tPeak - 0.12, tPeak, t) : 1 - smooth(tPeak, tEnd, t)) : 0); };
   const atrial = (t: number) => { const u = wrap(t - atrOn, T); return u < ATRIAL_SYSTOLE * 0.6 ? smooth(0, ATRIAL_SYSTOLE * 0.6, u) : 1 - smooth(ATRIAL_SYSTOLE * 0.6, ATRIAL_SYSTOLE * 1.6, u); };
+  // ---- the left atrium's volume, as shares of its largest: it fills while the ventricles contract (reservoir), empties
+  // passively as the mitral valve opens, with the ventricle's own passive filling (conduit), then actively (booster)
+  const vMax = 1, vPre = 1 - LA_PEF, vMin = vPre * (1 - LA_AEF), passiveAt = (t: number) => vMax - (vMax - vPre) * passive(t);
+  const atrEnd = atrOn + ATRIAL_SYSTOLE;
+  const la = (t: number) => {
+    t = wrap(t, T);
+    let v: number;
+    if (t >= atrOn && t < atrEnd) v = passiveAt(atrOn) + (vMin - passiveAt(atrOn)) * smooth(atrOn, atrEnd, t);
+    else if (t >= atrEnd && t < mo) v = vMin + (vMax - vMin) * smooth(atrEnd, mo, t);
+    else v = passiveAt(t);
+    return v / vMin;
+  };
   const mitralOpen = (t: number) => { t = wrap(t, T); return t >= mo || t < s1 ? 1 : 0; };
   const aorticOpen = (t: number) => { t = wrap(t, T); return t >= ao && t < s2 ? 1 : 0; };
-  return { T, s1, ao, s2, mo, qrsOn, atrOn, atrOff, V, LV: LVp, Ao, LA, ECG, atrial, mitralOpen, aorticOpen };
+  return { T, s1, ao, s2, mo, qrsOn, atrOn, atrOff, V, LV: LVp, Ao, LA, ECG, atrial, la, mitralOpen, aorticOpen };
 }
 function paramsRest(): Params {
   const T = 60 / HR_REST;
@@ -433,6 +483,8 @@ const muscle = (d: number, hold: number): Rgba => (d < 0 ? NONE : d < 0.008 ? mi
 const carrier = (t: number, on: number, off: number): Rgba => (t < on || t > off + 0.03 ? NONE : t < on + 0.006 ? mix(NONE, FRONT, (t - on) / 0.006) : t < off ? FRONT : mix(FRONT, NONE, (t - off) / 0.03));
 
 // ---------------------------------------------------------------- building the states
+/** the heart drawn with a wet surface while it beats (wetlook.ts) */
+const WET = ['heart'];
 const N = 128, NG = 360;
 const fmt = (v: number, d = 0) => v.toFixed(d);
 const AORTA = '#e0626b', LVCOL = '#e0a458', LACOL = '#7fc4ff', VOL = '#9ad17f', ECGCOL = '#c9ced6', FAINT = '#8a9099';
@@ -442,7 +494,12 @@ function build(ctx: BodyCtx): BodyState[] | null {
   if (!H) return null;
   const lvVol = H.lv.C.volume, measured = H.lv.C.measured, lost = H.lv.lost;
   const meshNote = measured ? ` The scanned left ventricle holds about ${Math.round(lvVol)} mL as measured here (slice by slice, from the apex to the mitral ring, papillary muscles counted as space), against the textbook's ${EDV_REST} mL at the end of filling: the picture ejects the textbook's fraction of its own volume${lost !== null ? ` (measured on the moved meshes at the end of a resting systole: ${Math.round(lost * 100)} %, about ${Math.round(lvVol * lost)} mL)` : ''}; the curves and numbers are the textbook's.` : '';
-  const note = (extra = '', lead = 'Computed, not recorded.') => `${lead} The shapes are the scanned heart's (Visible Human Male, fitted to this body), taken to be at the end of filling: the moment it was fixed in is not known. The left ventricle's volume over the beat is drawn between textbook landmarks (OpenStax, Klabunde); each ventricle's base comes down towards its apex by the measured excursion (MRI, Andre 2012) and every slice of its cavity loses the ejected fraction while its wall keeps its volume, so the wall thickens.${meshNote} The atria are drawn smaller in atrial systole by a chosen 8 %. The impulse is a colour at the published times (OpenStax), not a simulation; the fading at the T wave follows the order of activation, which is not the order of repolarisation. Each valve is one scanned piece (ring and cusps), so it is drawn green while open, not opened. The twist of the ventricles, the right ventricle's own volumes and the pericardium are not modelled.${extra}`;
+  const atrNote = H.atrGain !== null && H.laVol !== null ? `; the scanned left atrium holds about ${Math.round(H.laVol)} mL as measured here, and the base's descent alone enlarges it ${Math.round((H.atrGain - 1) * 100)} %: its own field adds the rest` : '; the base\'s descent could not be measured on the atrium here, so its own field carries the whole change';
+  const bloodNote = ' Blood: dots in the heart and the roots of its vessels, bright red oxygen-rich and dark red oxygen-poor, at speeds computed as in "Around the body" (flow over each vessel\'s measured section; in the aorta and the pulmonary trunk only while the valves are open; the venae cavae and pulmonary veins steady, drawn); each dot stands for a stream and is drawn far larger than a red cell, shaded like one.';
+  const note = (extra = '', lead = 'Computed, not recorded.') => `${lead} The shapes are the scanned heart's (Visible Human Male, fitted to this body), taken to be at the end of filling: the moment it was fixed in is not known. The left ventricle's volume over the beat is drawn between textbook landmarks (OpenStax, Klabunde); each ventricle's base comes down towards its apex by the measured excursion (MRI, Andre 2012) and every slice of its cavity loses the ejected fraction while its wall keeps its volume, so the wall thickens; the ventricles also twist, the apex counterclockwise and the base clockwise seen from the apex (tagged MRI, Tavakoli 2014: about ${TWIST.apexEndo}° and ${-TWIST.baseEndo}° at the inner layer, less at the outer), following the same curve as the volume (in life the untwisting runs a little ahead of the filling, from isovolumetric relaxation).${meshNote} The atria fill while the ventricles contract and empty in two steps, passively and then by atrial systole, so that the left atrium's volume follows the measured fractions (MRI, Maceira 2016: ${Math.round(LA_TEF * 100)} % in all, ${Math.round(LA_PEF * 100)} % passively, ${Math.round(LA_AEF * 100)} % of what is left by its contraction${atrNote}); the right atrium is given the same. In diastole the ventricles are tinted a little darker red, as their coronary vessels fill (the direction is sourced, the tint drawn). The impulse is a colour at the published times (OpenStax), not a simulation; the fading at the T wave follows the order of activation, which is not the order of repolarisation. Each valve is one scanned piece (ring and cusps), so it is drawn green while open, not opened. The right ventricle's own volumes and the pericardium are not modelled.${extra}`;
+  // blood round the body (states 06, 07) and in the heart (01, 02, 04), from the vessels' centre lines (circulation.ts)
+  const C = measureCirculation(ctx), female = ctx.sex === 'f';
+  const heartAll = ctx.points('Heart.g', 20000), heartMid = heartAll.length >= 9 ? mean(heartAll) : H.lv.F.o;
   const parts = { sa: 'Sinoatrial (SA) node', av: 'Atrioventricular (AV) node', his: 'Bundle of His (atrioventricular bundle)', lbb: 'Left bundle branch', rbb: 'Right bundle branch', purk: 'Purkinje fibres' };
 
   /**
@@ -451,15 +508,24 @@ function build(ctx: BodyCtx): BodyState[] | null {
    */
   const state = (key: string, name: string, p: Params, o: { kind: Motion['kind']; phases: (b: Beat) => MotionPhase[]; span: string; scale: string; note: string; warp?: (t: number) => number; shown?: number; uneven?: boolean; marks?: (b: Beat) => { x: number; label: string }[]; compare?: boolean; yMax?: number; vMax?: number;
     /** several beats to the cycle, and in place of the graphs and numbers of one beat, blood round the body (circulation.ts) */
-    beats?: number; circuit?: (b: Beat) => CircState | null }): BodyState | null => {
+    beats?: number; circuit?: (b: Beat) => CircState | null;
+    /** blood in and around the heart (circulation.ts), moving with this beat */
+    blood?: boolean }): BodyState | null => {
     const beats = o.beats ?? 1, b = beat(p), T = b.T, warp = o.warp ?? ((t: number) => t * T * beats), at = (f: (s: number) => number, n = N): Curve => sample((t) => f(warp(t)), n);
     const sv = p.edv - p.esv, ef = sv / p.edv, co = (sv * p.hr) / 1000;
     // the field curves: the ventricles' share of a resting systole (each ejects its fraction of its own end-diastolic volume), and the atria's contraction
-    const ventCurve = at((s) => (p.edv - b.V(s)) / (p.edv * EF_REST)), atriaCurve = at((s) => b.atrial(s));
+    const ventShare = (s: number) => (p.edv - b.V(s)) / (p.edv * EF_REST), ventCurve = at(ventShare);
+    // the atria: their own field makes up what the base's descent does not, so that the left atrium's volume follows the
+    // measured phases (the field draws a point towards the atrium's middle by the curve's share: 1 − the linear scale)
+    const gMax = 1 / (1 - LA_TEF), G = clamp(H.atrGain ?? 1, 1, gMax);
+    const atriaCurve = at((s) => 1 - Math.cbrt(b.la(s) / (1 + (G - 1) * Math.max(0, ventShare(s)))));
     // how much of t a stretch of the beat takes at a moment (for a delay, which the engine takes in t)
     const tOf = (s: number) => { let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (warp(m) < s) lo = m; else hi = m; } return (lo + hi) / 2; };
     const span = (s0: number, s1: number) => Math.max(1e-4, tOf(Math.min(T - 1e-6, s1)) - tOf(s0));
     const hold = p.qt - 0.06;
+    // the muscle a little darker red while the coronary arteries fill (from the aortic valve's closing to the next contraction), where the impulse's colour is not shown
+    const blushOf = (s: number) => { s = wrap(s, T); return s >= b.s2 ? smooth(b.s2, b.mo + 0.05, s) : 1 - smooth(b.s1 - 0.02, b.ao + 0.02, s); };
+    const blushed = (c: Rgba, s: number): Rgba => (c[3] > 0.01 ? c : [BLUSH_DRAWN[0], BLUSH_DRAWN[1], BLUSH_DRAWN[2], BLUSH_DRAWN[3] * blushOf(s)]);
     const colour = (f: (s: number) => Rgba) => Array.from({ length: N }, (_, k) => f(beats > 1 ? wrap(warp(k / (N - 1)), T) : warp(k / (N - 1))));
     const sa = H.sa, his = H.his, lvF = H.lv.F, apex = lvF.o;
     const atrDelay = span(0, SA_TO_AV / H.avAt);         // (the far end of the atria is reached later than the AV node, in proportion to distance)
@@ -474,7 +540,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { kind: 'deform', part: parts.his, mode: 'colour', origin: his, colors: colour((s) => carrier(s, SA_TO_AV + p.avDelay, SA_TO_AV + p.avDelay + 0.012)), glow: 0.8 },
       ...[parts.lbb, parts.rbb].map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: his, axis: unit(sub(apex, his)), length: len(sub(apex, his)), colors: colour((s) => carrier(s, SA_TO_AV + p.avDelay + 0.005, SA_TO_AV + p.avDelay + 0.03)), glow: 0.8, delay: span(SA_TO_AV + p.avDelay, p.pr - 0.005) })),
       { kind: 'deform', part: parts.purk, mode: 'colour', origin: apex, axis: lvF.a, length: lvF.L, colors: colour((s) => carrier(s, p.pr - 0.008, p.pr + 0.02)), glow: 0.8, delay: span(p.pr - 0.008, p.pr + 0.012) },
-      ...(['Left ventricle', 'Right ventricle'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: apex, axis: lvF.a, length: lvF.L, colors: colour((s) => muscle(s - ventOn, hold)), glow: 0.3, delay: ventDelay })),
+      ...(['Left ventricle', 'Right ventricle'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: apex, axis: lvF.a, length: lvF.L, colors: colour((s) => blushed(muscle(s - ventOn, hold), s)), glow: 0.3, delay: ventDelay })),
       // the valves: green while open (the right side's taken to move with the left's)
       ...(['Mitral valve', 'Tricuspid valve'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: [0, 0, 0], colors: colour((s) => (b.mitralOpen(s) ? OPEN : NONE)), glow: 0.25 })),
       ...(['Aortic valve', 'Pulmonary valve'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: [0, 0, 0], colors: colour((s) => (b.aorticOpen(s) ? OPEN : NONE)), glow: 0.25 })),
@@ -505,10 +571,12 @@ function build(ctx: BodyCtx): BodyState[] | null {
       const c = o.circuit(b);
       if (!c) return null;
       tracks.push(...c.tracks);
-      return { key, name, motion: { kind: o.kind, seconds: c.seconds, shown: c.seconds, loop: true, span: o.span, note: `${c.note} The heart: ${o.note}`, scale: c.scale, phases: c.phases, tracks } };
+      return { key, name, motion: { wet: WET, kind: o.kind, seconds: c.seconds, shown: c.seconds, loop: true, span: o.span, note: `${c.note} The heart: ${o.note}`, scale: c.scale, phases: c.phases, tracks } };
     }
+    let withBlood = false;
+    if (o.blood && C) { const bt = heartBloodTrack(C, b, { hr: p.hr, sv: p.edv - p.esv, edv: p.edv, beats: 1, exercise: p.hr > HR_REST, female: ctx.sex === 'f' }, heartMid); if (bt) { tracks.push(bt); withBlood = true; } }
     tracks.push(...traces, { kind: 'readout', items, note: 'Volume and pressures follow the curves. Heart rate, volumes and blood pressure are the sources\' values (drawn in part in exercise: EDV and blood pressure; a drawn example in the two conditions); stroke volume, ejection fraction and cardiac output are worked out from them. Systole is S1 to S2.' });
-    const motion: Motion = { kind: o.kind, seconds: T, shown: o.shown ?? +(T * 10).toFixed(2), loop: true, span: o.span, note: o.note, scale: o.scale, uneven: o.uneven, phases: o.phases(b), tracks };
+    const motion: Motion = { wet: WET, kind: o.kind, seconds: T, shown: o.shown ?? +(T * 10).toFixed(2), loop: true, span: o.span, note: o.note + (withBlood ? bloodNote : ''), scale: o.scale, uneven: o.uneven, phases: o.phases(b), tracks };
     return { key, name, motion };
   };
 
@@ -530,11 +598,11 @@ function build(ctx: BodyCtx): BodyState[] | null {
 
   // ---- 01 at rest
   const pr = paramsRest();
-  const rest = state('rest', 'At rest', pr, { kind: 'computed', span: `One heartbeat at ${HR_REST} a minute`, scale: restScale, note: note(), phases: (b) => beatPhases(b, pr) });
+  const rest = state('rest', 'At rest', pr, { blood: true, kind: 'computed', span: `One heartbeat at ${HR_REST} a minute`, scale: restScale, note: note(), phases: (b) => beatPhases(b, pr) });
 
   // ---- 02 exercise
   const pe = paramsExercise();
-  const exercise = state('exercise', 'Exercise', pe, { kind: 'computed', span: `One heartbeat at ${HR_EX} a minute`, compare: true, yMax: 200, vMax: 180,
+  const exercise = state('exercise', 'Exercise', pe, { blood: true, kind: 'computed', span: `One heartbeat at ${HR_EX} a minute`, compare: true, yMax: 200, vMax: 180,
     scale: `Rate and stroke volume are OpenStax's; how systole and diastole share the beat was measured at 128 a minute (Bombardini 2008) and is taken at 150. End-diastolic volume ${EDV_EX_DRAWN} mL, blood pressure ${SBP_EX_DRAWN}/${DBP_EX_DRAWN}, a PR of ${Math.round(PR_EX_DRAWN * 1000)} ms and the shorter isovolumetric phases are drawn.`,
     note: note(' In exercise the field is moved further than at rest, in proportion to the larger fraction ejected.'),
     phases: (b) => beatPhases(b, pe, {
@@ -560,7 +628,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
   // ---- 04 heart failure with reduced ejection fraction
   const phf: Params = { ...pr, key: 'failure', edv: HF_DRAWN.edv, esv: HF_DRAWN.esv, sbp: HF_DRAWN.sbp, dbp: HF_DRAWN.dbp, edp: HF_DRAWN.edp, la: HF_DRAWN.la };
   const efHF = (HF_DRAWN.edv - HF_DRAWN.esv) / HF_DRAWN.edv;
-  const failure = state('failure', 'Heart failure (low EF)', phf, { kind: 'schematic', span: `One heartbeat at ${HR_REST} a minute, heart failure with reduced ejection fraction`, compare: true, yMax: 160, vMax: 240,
+  const failure = state('failure', 'Heart failure (low EF)', phf, { blood: true, kind: 'schematic', span: `One heartbeat at ${HR_REST} a minute, heart failure with reduced ejection fraction`, compare: true, yMax: 160, vMax: 240,
     marks: (b) => [{ x: b.mo + 0.06, label: 'S3' }],
     scale: `An example, not a patient: the definition (ejection fraction 40 % or less) is StatPearls'; the volumes, pressures and the timing (kept as at rest) are drawn.`,
     note: note(` Here the picture moves ${Math.round((efHF / EF_REST) * 100)} % as far as at rest, for an ejection fraction of ${Math.round(efHF * 100)} %; the dilation of a failing ventricle is in the numbers and the loop, not in the scanned heart.`, 'Schematic: an example of heart failure with reduced ejection fraction, its curves drawn to StatPearls\' definition, not recorded from a patient.'),
@@ -587,7 +655,6 @@ function build(ctx: BodyCtx): BodyState[] | null {
     ] });
 
   // ---- 06, 07 around the body: blood leaving the heart, round the body and the lungs, and back (circulation.ts)
-  const C = measureCirculation(ctx), female = ctx.sex === 'f';
   const around = C ? state('circuit', 'Around the body', pr, { kind: 'schematic', span: `Two heartbeats at ${HR_REST} a minute, blood round the body`, scale: '', note: note(), phases: () => [], beats: 2,
     circuit: (b) => circulationState(C, b, { hr: pr.hr, sv: pr.edv - pr.esv, edv: pr.edv, beats: 2, exercise: false, female }) }) : null;
   const aroundEx = C ? state('circuitex', 'Around the body, exercise', pe, { kind: 'schematic', span: `Four heartbeats at ${HR_EX} a minute, blood round the body in hard exercise`, scale: '', note: note(), phases: () => [], beats: 4,

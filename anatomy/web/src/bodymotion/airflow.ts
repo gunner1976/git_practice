@@ -32,6 +32,12 @@ const OUT_VOL_DRAWN = 0.3, ALV_VOL_DRAWN = 0.3;
 /** Dots: about this many across the dead space of each line, and at most this many in all. Drawn */
 const PER_DEAD_SPACE_DRAWN = 9, MAX_DOTS_DRAWN = 2400;
 const FRESH: Vec3 = [0.5, 0.92, 1], USED: Vec3 = [1, 0.62, 0.16];
+/** How many airways of each kind the breath divides among, so that the total cross-section at a place is this body's measured
+ *  section of the branch the line follows times their number: 1 trachea, 2 main bronchi (the right's intermediate bronchus
+ *  taken with them), 5 lobar bronchi (3 right, 2 left), 18 segmental bronchi (10 right, 8 left: "Anatomy, Thorax, Lungs",
+ *  StatPearls, https://www.ncbi.nlm.nih.gov/books/NBK470197/, seen in a search result only; some count 9 or 10 on the left).
+ *  The speed of the air along a line is then the flow over that total section: v = Q / A, as for the blood */
+const AIRWAYS = (tube: string) => /segmental/i.test(tube) ? 18 : /lobar/i.test(tube) ? 5 : /main bronchus|Intermediate/i.test(tube) ? 2 : 1;
 
 /** the bronchi followed, trachea outwards: one line for each, to the tip of a segmental bronchus */
 const BRANCHES: string[][] = [
@@ -51,7 +57,7 @@ export interface Airway {
   /** from each opening (outside the face first) to the top of the trachea */
   upper: { opening: Opening; side: string; pts: Vec3[]; outside: number }[];
   /** from the top of the trachea to the tip of each segmental bronchus and on into the lung (the last `alv` points beyond the bronchus) */
-  lower: { pts: Vec3[]; alv: number }[];
+  lower: { pts: Vec3[]; alv: number; area: number[] }[];
   /** the pharynx is drawn through landmarks (always, now: kept for the note) */
   drawnPharynx: boolean;
 }
@@ -118,11 +124,16 @@ export function measureAirway(ctx: BodyCtx): Airway | null {
   // ---- the trachea and the bronchi, each line on into the lung
   const lower: Airway['lower'] = [];
   for (const b of BRANCHES) {
+    const steps = ['Trachea', 'Trachea', ...b];
     const r = route(pts, [{ at: top }, { tube: 'Trachea' }, ...b.map((tube) => ({ tube }))]);
     if (!r || r.pts.length < 3) continue;
     const p = r.pts, end = p[p.length - 1], dir = unit(sub(end, p[Math.max(0, p.length - 6)]));
     const beyond = resample([end, add(end, mul(dir, ALV_DRAWN))], 0.004).slice(1);
-    lower.push({ pts: [...p, ...beyond], alv: beyond.length });
+    // the total cross-section the breath passes at each point (m²): the branch's measured radius, times how many such branches
+    const area = r.pts.map((_, i) => (r.r[i] > 0 ? Math.PI * r.r[i] ** 2 * AIRWAYS(steps[r.step[i]] ?? 'Trachea') : 0));
+    for (let i = 0; i < area.length; i++) if (!(area[i] > 0)) { let j = i; while (j < area.length && !(area[j] > 0)) j++; area[i] = j < area.length ? area[j] : i ? area[i - 1] : 0; }
+    const sm = area.map((_, i) => { let a = 0, n = 0; for (let k = Math.max(0, i - 3); k <= Math.min(area.length - 1, i + 3); k++) { a += area[k]; n++; } return a / n; });
+    lower.push({ pts: [...p, ...beyond], alv: beyond.length, area: [...sm, ...beyond.map(() => sm[sm.length - 1] || 0)] });
   }
   if (!lower.length || !upper.length) return null;
   return { upper, lower, drawnPharynx };
@@ -143,7 +154,10 @@ export function airflowTrack(A: Airway, V: Curve, open: Opening[]): StreamTrack 
   for (const u of ups) for (const l of A.lower) {
     const pts = [...u.pts, ...l.pts.slice(1)], k0 = u.outside, k1 = pts.length - 1 - l.alv;
     // the share of the line at each point: outside, airway and alveoli each by length within its own volume
-    const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(...sub(pts[i], pts[i - 1])));
+    // (within the airway, by volume: each stretch's length times the total cross-section there, so that the air goes as
+    // fast as flow over that section; the upper airway, from the opening to the trachea, is given the trachea's section)
+    const trA = l.area[0] || 1, A = [...u.pts.map(() => trA), ...l.area.slice(1)];
+    const cum = [0]; for (let i = 1; i < pts.length; i++) { const ds = Math.hypot(...sub(pts[i], pts[i - 1])); cum.push(cum[i - 1] + (i > k0 && i <= k1 ? ds * ((A[i] + A[i - 1]) / 2) / trA : ds)); }
     const f0 = out / total, f1 = (out + DEAD_SPACE) / total;
     const marks = cum.map((c, i) => (i <= k0 ? (f0 * c) / (cum[k0] || 1) : i <= k1 ? f0 + ((f1 - f0) * (c - cum[k0])) / (cum[k1] - cum[k0] || 1) : f1 + ((1 - f1) * (c - cum[k1])) / (cum[pts.length - 1] - cum[k1] || 1)));
     marks[marks.length - 1] = 1;
@@ -154,6 +168,12 @@ export function airflowTrack(A: Airway, V: Curve, open: Opening[]): StreamTrack 
 }
 /** a sentence for the note: what is measured and what is drawn in the air's path and motion */
 export function airflowNote(A: Airway) {
-  return ` Air (schematic in its mapping, timed by the volume curve): dots of air move as plug flow along lines through the nostrils or lips, ${A.drawnPharynx ? 'a pharynx drawn through landmarks of this body' : 'the pharynx'}, the larynx, the trachea and nine segmental bronchi (centre lines of this body's meshes); the drawn airway holds the ${DEAD_SPACE * 1000} mL dead space, a 5 cm stretch outside the face and a 3.5 cm stretch beyond each bronchus stand for ${OUT_VOL_DRAWN * 1000} mL of air each (outside, and in the alveoli), and every line carries the whole breath. Real air divides among many more branches and mixes in the alveoli.`;
+  return ` Air (schematic in its mapping, timed by the volume curve): dots of air move as plug flow along lines through the nostrils or lips, ${A.drawnPharynx ? 'a pharynx drawn through landmarks of this body' : 'the pharynx'}, the larynx, the trachea and nine segmental bronchi (centre lines of this body's meshes); the drawn airway holds the ${DEAD_SPACE * 1000} mL dead space, a 5 cm stretch outside the face and a 3.5 cm stretch beyond each bronchus stand for ${OUT_VOL_DRAWN * 1000} mL of air each (outside, and in the alveoli), and every line carries the whole breath. Real air divides among many more branches and mixes in the alveoli.${speedNote(A)}`;
+}
+/** how much slower the air goes at the end of the segmental bronchi than in the trachea, on this body */
+function speedNote(A: Airway) {
+  const r = A.lower.map((l) => { const a0 = l.area[0], a1 = l.area[l.area.length - 1 - l.alv]; return a0 > 0 && a1 > 0 ? a1 / a0 : NaN; }).filter(Number.isFinite);
+  const m = r.length ? r.reduce((a, v) => a + v, 0) / r.length : NaN;
+  return ` Along the airway the air goes as fast as the flow over the total cross-section there: this body's measured branch times their number (1 trachea, 2 main, 5 lobar, 18 segmental bronchi)${Number.isFinite(m) ? `, so at the segmental bronchi it moves about ${m.toFixed(1)} times slower than in the trachea` : ''}; the nose, pharynx and larynx are given the trachea's section (drawn), though the nose is narrower and its air faster.`;
 }
 void len;

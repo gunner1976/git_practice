@@ -501,7 +501,7 @@ are the atlas's (and the female body's, carried from it); nothing here was recor
 - **What does not match, said in the player's note.** The atlas's lungs enclose 3.5 L. Moved by the cited excursions
   they gain about 0.5 L in the quiet breath, as the textbook says, but only about 2.1 L from FRC to total lung capacity
   where the textbook's average man gains 3.6 L. The spirogram and the numbers are the textbook's; the picture is this
-  one body's. The belly wall is not moved. The lower edge of the lung does not slide as far into the gap between
+  one body's. The belly wall moves out by a computed amount (see "Living motion" below). The lower edge of the lung does not slide as far into the gap between
   diaphragm and chest wall as it does in life.
 - **Quiz.** Two topics in the respiratory view: "Breathing: the chest wall and a quiet breath" (which phase is this, what
   happens next, on the breathing model with its graphs) and "Breathing: volumes and patterns" (which of the six patterns
@@ -534,7 +534,7 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   lattice's points the move is a little blurred, so the build moves the meshes as the shader will, measures the cavities
   again, scales the loss across the axis once to make up, and keeps the measured result for the note (on the male body
   the left ventricle then loses 58 % at the end of a resting systole, against the 58 % asked; the ventricular walls'
-  volumes change by 1 to 6 %, and the atria are stretched as the base pulls them down, as they are in life). A second `field` draws each atrium 8 % smaller in atrial systole (a drawn amount). The curve of the
+  volumes change by 1 to 6 %, and the atria are stretched as the base pulls them down, as they are in life). The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
   ventricles' field is the share of the end-diastolic volume ejected, over the resting fraction, so the picture moves
   further in exercise and less in heart failure.
 - **The impulse and the valves.** `deform` tracks in colour mode: the SA node flashes; a front crosses both atria from
@@ -553,12 +553,64 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
 - **What does not match, said in the player's note.** The scanned left ventricle holds about 79 mL by these slices,
   against the textbook's 120 mL: the picture ejects the textbook's fraction of its own volume, and the curves and numbers
   are the textbook's. The moment the heart was fixed in is unknown; it is taken as the end of filling. The right
-  ventricle is given the left's ejection fraction. The twist of the ventricles, the pericardium, the thickening of
+  ventricle is given the left's ejection fraction. The pericardium, the leaflets of the valves, the thickening of
   hypertrophy and the dilation of failure are not drawn (the last two are in the numbers and the loop only). The colour
   fades at the T wave in the order of activation, which is not the order of repolarisation.
 - **Quiz.** "Heartbeat: the cardiac cycle" in the circulatory view asks which of the five phases is on screen and what
   happens next, on the phase-by-phase state.
 - **Blood round the body.** Two more states, 06 and 07: see "blood round the body" below.
+
+### Motion of the body: living motion (heartbeat, breathing, blood)
+
+A pilot to make the three motions seen most often move and look like living tissue, each number still sourced
+(`heartbeat.ts`, `breathing.ts`, `circulation.ts`, `airflow.ts`, `stream.ts`, `wetlook.ts`).
+
+- **The ventricles twist.** The ventricles' field now also turns each slice of the left ventricle about the middle of
+  its cavity: seen from the apex, the apex counterclockwise and the base clockwise, in proportion to height between them,
+  by the peak rotations measured with tagged MRI in young adults (apex 8.3° at the endocardium and 5.5° at the
+  epicardium, base −5.2° and −4.2°: twist about 12° and 10°; Tavakoli and Sahba 2014, Cardiovasc Diagn Ther; a 3D
+  speckle-tracking study gives a twist of 11.7°: Nemes et al. 2021). Between the two layers the turn is drawn in
+  proportion to the distance across the wall (the wall taken as 0.8 of the cavity's radius, drawn). It costs no slot: it
+  is in the same lattice, so it follows the same curve as the volume; in life the untwisting runs a little ahead of the
+  filling, beginning in isovolumetric relaxation.
+- **The atria fill and empty out of phase.** The atria's field follows the left atrium's measured phases (cardiac MRI of
+  healthy men, Maceira et al. 2016: total emptying fraction 58 %, passive 33 %, active 37 % of what is left; the right
+  atrium's 54 %, 34 % and 30 %, drawn with the left's): largest at the end of ventricular systole (reservoir), emptying
+  with the ventricle's rapid filling (conduit), steady in diastasis, and smallest after atrial systole (booster). The
+  shape is taken as the end of filling, so its smallest. The left atrium's cavity is measured slice by slice (its wall,
+  the mitral valve and the four pulmonary veins close the slices), as built and as the ventricles' field leaves it: the
+  descent of the base alone fills it by a measured share, and the atria's own field adds what is missing. The old
+  drawn 8 % is gone.
+- **Diastolic blush.** Where the impulse's colour is not shown the ventricles are tinted a little darker red from the
+  closing of the aortic valve to the next contraction, when the left coronary arteries fill (the muscle compresses its
+  intramural vessels in systole: StatPearls, seen in a search result). Only the direction is sourced.
+- **Blood in the heart.** States 01, 02 and 04 now carry the blood of "Around the body", kept within 8.5 cm (drawn) of the
+  heart's middle and drawn denser and smaller: from the venae cavae and the pulmonary veins through the atria, the AV
+  valves with the ventricle's filling (rapid filling, diastasis, atrial kick), the ventricles, and out of the aorta and
+  the pulmonary trunk only while the semilunar valves are open (standing still in the isovolumetric phases). Speeds are
+  circulation.ts's: flow over each vessel's measured section. Not in aortic stenosis (its jet through a narrowed valve
+  would need the valve's area, not drawn) or the phase-by-phase state.
+- **Red cells, not dots.** A `stream` track may set `cells: true`: each dot is a little larger or smaller (0.72 to 1.28)
+  and lighter or darker (0.8 to 1.2) than the next, a fixed scatter, and shaded as a disc that is darker at its plump
+  rim and paler in the middle (the central pallor of a biconcave red cell: OpenStax A&P 2e, 18.3). Blood is bright red
+  when oxygen-rich and dark red when oxygen-poor (given a little blue, drawn, to show against the heart).
+- **The belly wall.** The dome's field now also pushes the front of the belly forwards: what lies under the dome is taken
+  as incompressible, so the volume the dome sweeps down (the lungs' gain from the dome, measured on this body) comes out
+  at the belly wall, spread over its front between the xiphoid and the pubic symphysis by a drawn profile. The player's
+  note gives the result for this body (millimetres at the most, in the quiet and the deep breath), and the share of the
+  lungs' gain that comes from the dome, at their bases.
+- **Air slows as the airways divide.** Along the airway each dot's place is laid out by volume, not length: each stretch's
+  length times the total cross-section there (this body's measured branch, times 1 trachea, 2 main, 5 lobar or 18
+  segmental bronchi: StatPearls, seen in a search result), so the air goes as fast as the flow over that section. The
+  nose, pharynx and larynx are given the trachea's section (drawn).
+- **A wet surface.** While the heart beats (or the lungs breathe) its tissue class is drawn wet (`Motion.wet`,
+  `wetlook.ts`): a full, smooth clear coat (dim head-on, bright at grazing angles), a slightly smoother base and a
+  little more light under the surface, standing for the serous film over the epicardium and the visceral pleura. Only
+  numbers on the existing materials change (no shader is compiled again, no slot is used); they are put back when the
+  motion is let go. The skin and glass skin are never touched. All drawn.
+- **Still schematic.** The valves' leaflets (one scanned mesh each, ring and cusps) do not move: drawn green while open.
+  The twist follows the volume's timing. The right ventricle and right atrium take the left's fractions. The blood dots
+  are streams, far larger than cells. The tissue does not move with the blood dots (they ride fixed centre lines).
 
 ### Motion of the body: walking
 
@@ -613,8 +665,8 @@ as graphs with the gait events marked, the eight gait phases as captions, and li
 ### Motion of the body: blood round the body
 
 Two more states of the heartbeat (**06 Around the body**, **07 Around the body, exercise**, in the circulatory view):
-the heart beats as before, and dots of blood ride the atlas's own vessels round the whole body, red while oxygen-rich and
-blue while oxygen-poor. `web/src/bodymotion/circulation.ts`, on the path engine below. It is a state of the heartbeat,
+the heart beats as before, and dots of blood ride the atlas's own vessels round the whole body, bright red while oxygen-rich and
+dark red while oxygen-poor (deoxyhaemoglobin is a darker red: OpenStax A&P 2e, 18.3; they were blue until the living-motion pilot). `web/src/bodymotion/circulation.ts`, on the path engine below. It is a state of the heartbeat,
 not a motion of its own, because the flow is driven by the beat (the arterial dots surge while the aortic valve is open,
 timed by the same left ventricular volume curve that moves the heart) and because a view carries one motion of the body.
 
@@ -653,7 +705,7 @@ OpenStax A&P 2e tables 22.2 and 22.3). `web/src/bodymotion/airflow.ts`.
   with the nose clipped); exercise: nose and mouth (people switch at about 35 L/min, a figure seen in a search result
   only: Niinimaa et al.).
 - **Schematic mapping.** Each dot is a parcel in a column of air moving as plug flow: its place is its place at the start
-  plus the volume breathed in since. The drawn airway, from the opening to the end of a segmental bronchus, holds the
+  plus the volume breathed in since (along the airway the volume is laid out by the total cross-section, so the air slows as the bronchi divide: see "Living motion" below). The drawn airway, from the opening to the end of a segmental bronchus, holds the
   150 mL dead space; a drawn 3.5 cm beyond each bronchus stands for 300 mL of alveolar air, and 5 cm outside the face
   for 300 mL of air about to come in; the column runs on past both ends, so a dot leaving one end is the next parcel at
   the other, and a big breath needs no more dots than a small one. So the stale air left in the airway at the end of a breath out is the first to go back in, and the last

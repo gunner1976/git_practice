@@ -99,6 +99,8 @@ function domeDescent(above: number) {
 }
 /** How far from a moving surface (a rib, the sternum, the dome) soft tissue is still carried whole, and where it is left alone: metres. Drawn: wide enough for the skin and muscle over the ribs, narrow enough that the arm stays where it is */
 const CARRY_DRAWN = 0.04, LET_GO_DRAWN = 0.09;
+/** The belly wall that the dome's descent pushes out: as wide as this share of the widest span of the ribs, and moved whole from this far in front of the lumbar spine (less behind it): metres. Drawn */
+const BELLY_WIDTH_DRAWN = 0.95, BELLY_DEPTH_DRAWN = 0.09;
 /** The spacing of the lattice the two fields are worked out on: metres. Drawn: about half the distance between two ribs */
 const LATTICE_DRAWN = 0.0135;
 /** How much of the diaphragm's height above its rim is muscle that gives as the dome descends (the dome above it moves as one): metres. Drawn */
@@ -136,6 +138,8 @@ interface Chest {
   wall: Float32Array; dome: Float32Array;
   /** the chest, measured on this body at total lung capacity: how much wider (between the two outermost points of the ribs) and deeper (at the middle of the sternum) than at FRC, in metres */
   wider: number; deeper: number;
+  /** the front of the belly pushed out by the dome's descent: how far (metres) at its most for a metre of descent, and the area it is spread over (m²); null where it cannot be worked out */
+  belly: { perMetre: number; area: number } | null;
   /** the lungs as drawn: the volume their surfaces enclose (litres), and how much each field adds to it (litres at total lung capacity; litres for a metre of descent). null where no surface is to hand */
   lungs: { rest: number; wall: number; domePerMetre: number } | null;
 }
@@ -208,6 +212,21 @@ function measure(ctx: BodyCtx): Chest | null {
   // the box: everything within reach of a moving surface
   const lo: Vec3 = [Infinity, Infinity, Infinity], hi: Vec3 = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < anchor.length / 3; i++) { if (kind[i] === STILL) continue; for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], anchor[i * 3 + a] - LET_GO_DRAWN - 0.005); hi[a] = Math.max(hi[a], anchor[i * 3 + a] + LET_GO_DRAWN + 0.005); } }
+  // the belly: from the bottom of the sternum (the xiphoid) down to the top of the pubic symphysis, in front of the lumbar
+  // spine, out to the lower ribs at the sides. The box is taken down and forward to hold it.
+  const sternumP = ctx.points('Sternum.g'), lumbar = ctx.points('Lumbar vertebrae.g'), hip = ctx.points('Hip bone');
+  let belly: { top: number; bottom: number; half: number; spine: number } | null = null;
+  if (sternumP.length >= 9 && lumbar.length >= 9 && hip.length >= 9) {
+    const top = extreme(sternumP, (_x, y) => y, 0.02)[1];
+    const front = Array.from({ length: hip.length / 3 }, (_, i) => i).filter((i) => Math.abs(hip[i * 3]) < 0.03);   // (the pubic bones, at the midline)
+    const pub = front.length ? front.reduce((a, i) => Math.max(a, hip[i * 3 + 1]), -Infinity) : NaN;
+    const spine = extreme(lumbar, (_x, _y, z) => -z, 0.02)[2];
+    if (Number.isFinite(pub) && top - pub > 0.12) {
+      belly = { top, bottom: pub, half: Math.abs(widest.p[0]) * BELLY_WIDTH_DRAWN, spine };
+      lo[1] = Math.min(lo[1], pub - 0.03); hi[2] = Math.max(hi[2], extreme(sternumP, (_x, _y, z) => -z, 0.02)[2] + 0.12);
+      lo[0] = Math.min(lo[0], -belly.half - 0.03); hi[0] = Math.max(hi[0], belly.half + 0.03);
+    }
+  }
   const dims = [0, 1, 2].map((a) => Math.min(72, Math.max(2, Math.ceil((hi[a] - lo[a]) / LATTICE_DRAWN) + 1))) as [number, number, number];
   // The fields. At each point of the lattice:
   //  - the chest wall's motion is that of the ribs and sternum near it, each saying where its own motion would carry THAT
@@ -277,7 +296,35 @@ function measure(ctx: BodyCtx): Chest | null {
     const rest = volume(null, 0);
     lungs = { rest, wall: volume(wall, 1) - rest, domePerMetre: (volume(dome, 0.02) - rest) / 0.02 };
   }
-  return { ribs, sternum, box: [lo, hi], dims, wall, dome, wider, deeper, lungs };
+  // The belly wall. What lies under the dome cannot be squeezed (it is mostly water): the volume the dome sweeps down, which
+  // is the volume it adds to the lungs above it (measured just above, on this body), must come out at the belly. It is
+  // spread over the front of the belly by a drawn profile (most at the middle of its height, none at the xiphoid or the
+  // pubis, fading towards the flanks), and carried from the skin back into what lies in front of the spine.
+  let bellyOut: Chest['belly'] = null;
+  if (belly && lungs && lungs.domePerMetre > 0) {
+    const B = belly, wy = (y: number) => { const u = (y - B.bottom) / (B.top - B.bottom); return u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * u) ** 0.8; };
+    const wx = (x: number) => 1 - smooth(0.55 * B.half, B.half, Math.abs(x));
+    // the costal margin: for each 1 cm across, the lowest point of the front of the lower cartilages and ribs
+    const marg = new Map<number, number>();
+    for (let k = 7; k <= 10; k++) for (const [side] of SIDES) for (const P of [ctx.points(`Costal cartilage of ${ORDINAL[k - 1].toLowerCase()} rib@${side}`), ctx.points(ribRef(k, side))]) {
+      for (let i = 0; i < P.length; i += 3) { if (P[i + 2] < B.spine + 0.05) continue; const bx = Math.round(P[i] * 100); marg.set(bx, Math.min(marg.get(bx) ?? Infinity, P[i + 1])); }
+    }
+    const marginAt = (x: number) => { const bx = Math.round(x * 100); for (let d = 0; d < 6; d++) { const m = marg.get(bx + d) ?? marg.get(bx - d); if (m !== undefined) return Math.min(m, B.top); } return B.top; };
+    let area = 0; const h = 0.005;
+    for (let y = B.bottom; y < B.top; y += h) for (let x = -B.half; x < B.half; x += h) area += wx(x) * wy(y) * (1 - smooth(marginAt(x) - 0.04, marginAt(x), y)) * h * h;
+    if (area > 0.005) {
+      const perMetre = (lungs.domePerMetre / 1000) / area;
+      for (let iz = 1; iz < nz - 1; iz++) for (let iy = 1; iy < ny - 1; iy++) for (let ix = 1; ix < nx - 1; ix++) {
+        const x = lo[0] + (ix / (nx - 1)) * (hi[0] - lo[0]), y = lo[1] + (iy / (ny - 1)) * (hi[1] - lo[1]), z = lo[2] + (iz / (nz - 1)) * (hi[2] - lo[2]);
+        // (only below the costal margin and below the dome: the diaphragm itself, and the chest above it, are left to the other moves)
+        const under = (domeAt(x, z, at) ? 1 - smooth(at.h - 0.05, at.h - 0.01, y) : 1) * (1 - smooth(marginAt(x) - 0.04, marginAt(x), y));
+        const w = wx(x) * wy(y) * smooth(B.spine + 0.01, B.spine + BELLY_DEPTH_DRAWN, z) * under;
+        if (w > 0) dome[((iz * ny + iy) * nx + ix) * 3 + 2] += perMetre * w;
+      }
+      bellyOut = { perMetre, area };
+    }
+  }
+  return { ribs, sternum, box: [lo, hi], dims, wall, dome, wider, deeper, lungs, belly: bellyOut };
 }
 
 // ---------------------------------------------------------------- the six states
@@ -299,6 +346,8 @@ function spans(v: { rv: number; frc: number; tlc: number; tv: number }): NonNull
   ];
 }
 const NORMAL = { rv: RV, frc: FRC, tlc: TLC, tv: TV };
+/** the lungs drawn with a wet surface while they breathe (wetlook.ts) */
+const WET = ['lung'];
 
 function build(ctx: BodyCtx): BodyState[] | null {
   const chest = measure(ctx);
@@ -307,11 +356,15 @@ function build(ctx: BodyCtx): BodyState[] | null {
   // what the atlas's own lungs do under these movements, said plainly
   const L = chest.lungs, drawnQuiet = L ? L.wall * ribShare_DRAWN(TV) + L.domePerMetre * DOME_QUIET : 0, drawnDeep = L ? L.wall + L.domePerMetre * DOME_DEEP : 0;
   const lungNote = L ? ` On this body the lungs as drawn enclose ${fmt(L.rest)} L (tissue and air together) and, moved this way, gain ${Math.round(drawnQuiet * 100) * 10} mL in the quiet breath and ${fmt(drawnDeep)} L from FRC to total lung capacity: the numbers and the spirogram are the textbook's ${TV * 1000} mL and ${fmt(IC)} L, which this one body does not match exactly.` : '';
+  // where the lungs gain: the dome's share of the quiet breath, which is gained at the bases
+  const baseNote = L && drawnQuiet > 0 ? ` In the quiet breath ${Math.round(((L.domePerMetre * DOME_QUIET) / drawnQuiet) * 100)} % of what these lungs gain comes from the dome's descent, so they grow most at their bases.` : '';
+  const B = chest.belly;
+  const bellyNote = B ? ` The belly wall is pushed forwards by the volume the dome sweeps down (what lies under it is taken as incompressible): spread over ${Math.round(B.area * 1e4)} cm² of the front of the belly, about ${fmt(B.perMetre * DOME_QUIET * 1000, 0)} mm at its most in the quiet breath and ${fmt(B.perMetre * DOME_DEEP * 1000, 0)} mm in the deep one (computed; the profile is drawn, and in life the flanks and the lower ribs take some of it).` : ' The belly wall is not moved.';
   // the air itself, in and out of the airway (airflow.ts), moved by the same volume curve
   const airway = measureAirway(ctx);
   const air = (V: Curve, open: Opening[]): Track[] => { const t = airway ? airflowTrack(airway, V, open) : null; return t ? [t] : []; };
   const airNote = airway ? airflowNote(airway) : '';
-  const note = `Computed, not recorded. The shapes are the atlas's; the air in the lungs over time is drawn from textbook volumes (OpenStax), and from it each rib is turned about an axis through its head (angles measured between FRC and total lung capacity, Wilson 1987) and the dome of the diaphragm is lowered (ultrasound, Boussuges 2021); lungs, pleura, cartilages, muscle and skin follow those two.${lungNote}${airNote}${female ? ` The volumes are the average man's; a woman's are smaller (total lung capacity about ${fmt(TLC_FEMALE)} L).` : ''} The belly wall is not moved.`;
+  const note = `Computed, not recorded. The shapes are the atlas's; the air in the lungs over time is drawn from textbook volumes (OpenStax), and from it each rib is turned about an axis through its head (angles measured between FRC and total lung capacity, Wilson 1987) and the dome of the diaphragm is lowered (ultrasound, Boussuges 2021); lungs, pleura, cartilages, muscle and skin follow those two.${lungNote}${airNote}${female ? ` The volumes are the average man's; a woman's are smaller (total lung capacity about ${fmt(TLC_FEMALE)} L).` : ''}${baseNote}${bellyNote}`;
   const scaleNote = 'Between the measured volumes the turn of the ribs is drawn in proportion to the air above FRC.';
 
   /** everything that moves the body, for a volume of air over the cycle (litres, absolute) */
@@ -369,7 +422,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { label: 'Breaths', unit: '/min', text: String(RATE) },
         { label: 'Alveolar pressure', unit: 'mmHg', values: mm(alv), digits: 1, sign: true }, { label: 'Intrapleural pressure', unit: 'mmHg', values: mm(pleural), digits: 1, sign: true },
         { label: 'Minute ventilation', unit: 'L/min', text: fmt(minute) }, { label: 'Alveolar ventilation', unit: 'L/min', text: fmt(alveolar, 2) }, ...gases] }];
-    const motion: Motion = { kind: 'computed', seconds: T, shown: T, loop: true, span: 'One quiet breath', note, scale: `${scaleNote} Inspiration takes a third of the breath (1 to 2); the shape of the passive expiration between its measured ends is drawn.`, phases, tracks };
+    const motion: Motion = { wet: WET, kind: 'computed', seconds: T, shown: T, loop: true, span: 'One quiet breath', note, scale: `${scaleNote} Inspiration takes a third of the breath (1 to 2); the shape of the passive expiration between its measured ends is drawn.`, phases, tracks };
     return { V, T, flow, motion };
   })();
 
@@ -398,7 +451,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     ];
     const tracks: Track[] = [...moves(V), ...air(V, ['nose']), spirogram('Spirogram', T, [{ name: 'Lung volume', color: SPIRO, values: V }], NORMAL, { marks: [{ y: TLC, label: 'TLC' }, { y: FRC, label: 'FRC' }, { y: RV, label: 'RV' }] }),
       { kind: 'readout', note: readNote, items: [...live(V, FRC, flow), { label: 'Lung volume', unit: 'L', values: V, digits: 2 }, { label: 'Vital capacity', unit: 'L', text: fmt(VC) }, { label: 'Total lung capacity', unit: 'L', text: fmt(TLC) }, { label: 'Residual volume', unit: 'L', text: fmt(RV) }] }];
-    const motion: Motion = { kind: 'computed', seconds: T, shown: T, loop: true, span: 'One deep breath in and out', note, scale: `${scaleNote} How long a person takes over a deliberate breath is their own choice: these twelve seconds are drawn.`, phases, tracks };
+    const motion: Motion = { wet: WET, kind: 'computed', seconds: T, shown: T, loop: true, span: 'One deep breath in and out', note, scale: `${scaleNote} How long a person takes over a deliberate breath is their own choice: these twelve seconds are drawn.`, phases, tracks };
     return { motion };
   })();
 
@@ -427,7 +480,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { kind: 'readout', note: readNote, items: [...live(b.V, v.frc, b.flow),
         { label: 'FEV1', unit: 'L', text: fmt(b.fev1, 2) }, { label: 'FVC', unit: 'L', text: fmt(b.fvc, 2) }, { label: 'FEV1 / FVC', unit: '', text: fmt(ratio, 2) },
         { label: 'Total lung capacity', unit: 'L', text: fmt(v.tlc) }, { label: 'FRC', unit: 'L', text: fmt(v.frc) }, { label: 'Residual volume', unit: 'L', text: fmt(v.rv) }] }];
-    return { key, name, motion: { kind: 'computed', seconds: b.T, shown: b.T, loop: true, span: words.span, note, scale: `${scaleNote} The blow is drawn as one exponential fall, fixed by FEV1 and FVC: a real one starts with a sharper peak, and the falling limb of the flow-volume loop comes out as a straight line. In real obstruction that limb is scooped out (concave), which this drawing cannot show. The loops all start at 0 because volume is counted from full; on a scale of absolute lung volume the obstructive loop would sit at larger volumes and the restrictive one at smaller.`, phases, tracks } };
+    return { key, name, motion: { wet: WET, kind: 'computed', seconds: b.T, shown: b.T, loop: true, span: words.span, note, scale: `${scaleNote} The blow is drawn as one exponential fall, fixed by FEV1 and FVC: a real one starts with a sharper peak, and the falling limb of the flow-volume loop comes out as a straight line. In real obstruction that limb is scooped out (concave), which this drawing cannot show. The loops all start at 0 because volume is counted from full; on a scale of absolute lung volume the obstructive loop would sit at larger volumes and the restrictive one at smaller.`, phases, tracks } };
   };
   const normalBlast = forced('forced', 'Forced expiration', NORMAL, FEV1_RATIO, {
     span: 'One forced expiration',
@@ -464,7 +517,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     ];
     const tracks: Track[] = [...moves(V), ...air(V, ['nose', 'mouth']), spirogram('Spirogram', T, [{ name: 'Rest', color: FAINT, values: sample((t) => quiet.V[Math.round(((t * T) / quiet.T % 1) * (N - 1))], N) }, { name: 'Exercise', color: SPIRO, values: V }]),
       { kind: 'readout', note: readNote, items: [...live(V, FRC, flow), { label: 'Breaths', unit: '/min', text: String(EXERCISE_RATE_DRAWN) }, { label: 'Tidal volume', unit: 'L', text: fmt(EXERCISE_TV_DRAWN) }, { label: 'Minute ventilation', unit: 'L/min', text: String(Math.round(minute)) }, { label: 'Alveolar ventilation', unit: 'L/min', text: String(Math.round(alveolar)) }] }];
-    const motion: Motion = { kind: 'computed', seconds: T, shown: T, loop: true, span: 'One breath in hard exercise', note, scale: `${scaleNote} The total, 100 L/min, is from a source; its division into ${EXERCISE_RATE_DRAWN} breaths of ${fmt(EXERCISE_TV_DRAWN)} L is drawn.`, phases, tracks };
+    const motion: Motion = { wet: WET, kind: 'computed', seconds: T, shown: T, loop: true, span: 'One breath in hard exercise', note, scale: `${scaleNote} The total, 100 L/min, is from a source; its division into ${EXERCISE_RATE_DRAWN} breaths of ${fmt(EXERCISE_TV_DRAWN)} L is drawn.`, phases, tracks };
     return { motion };
   })();
 
@@ -480,7 +533,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { name: 'Restrictive pattern', text: `Small volumes that empty quickly: total lung capacity is low and FEV1/FVC is normal or high, as in pulmonary fibrosis.`, V: (t) => bR[Math.round(t * (N - 1))] },
     ];
     const T = each * parts.length, V: Curve = sample((t) => { const i = Math.min(parts.length - 1, Math.floor(t * parts.length)); return parts[i].V(Math.min(0.9999, t * parts.length - i)); }, N);
-    const motion: Motion = { kind: 'computed', seconds: T, shown: T, loop: false, span: 'Six patterns of breathing, one after another', note, uneven: true, scale: 'Each pattern is squeezed into six seconds: only its shape and its levels are to be read, not its speed.', phases: parts.map((p, i) => ({ at: i / parts.length, name: p.name, text: p.text })),
+    const motion: Motion = { wet: WET, kind: 'computed', seconds: T, shown: T, loop: false, span: 'Six patterns of breathing, one after another', note, uneven: true, scale: 'Each pattern is squeezed into six seconds: only its shape and its levels are to be read, not its speed.', phases: parts.map((p, i) => ({ at: i / parts.length, name: p.name, text: p.text })),
       tracks: [...moves(V), spirogram('Spirogram', T, [{ name: 'Lung volume', color: SPIRO, values: V }], NORMAL, { drawn: false, spans: [], marks: [{ y: TLC, label: 'normal TLC' }, { y: FRC, label: 'normal FRC' }, { y: RV, label: 'normal RV' }], height: 120 }),
         { kind: 'readout', items: [{ label: 'Lung volume', unit: 'L', values: V, digits: 1 }, { label: 'Diaphragm down', unit: 'cm', values: V.map((v) => domeDescent(v - FRC) * 100), digits: 1, sign: true }] }] };
     return { motion };

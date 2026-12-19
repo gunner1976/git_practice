@@ -18,6 +18,7 @@ import type { OrganMesh } from './loader';
 import { CENTRE_LO, CENTRE_SPAN, N_CLASS, classId, organHash, sectionDepthMaterial, sssMaskMaterial } from './materials';
 import { KIND_LABEL, KIND_MEANS, MAX_FIELDS, MAX_HINGES, MAX_LIMBS, MAX_SLOTS, at as read, centreLine, checkMotion, phaseAt, timeScale, tracksOf, type Curve, type DeformTrack, type Ease, type FieldTrack, type FlowTrack, type KeysTrack, type LimbsTrack, type Motion, type Moving, type Readout, type ReadoutTrack, type RigidTrack, type TraceTrack, type Vec3 } from './motionspec';
 import { StreamRun } from './stream';
+import { setWet } from './wetlook';
 
 // ---------------------------------------------------------------- the shader side
 /** samples in a row of the curve texture; each slot has two rows: its curve (or colours), and its delay along the axis
@@ -378,6 +379,7 @@ export class MotionEngine {
     const wrong = checkMotion(m, body ? [] : meshes.map((x) => ({ id: x.userData.organ.id, name: x.userData.organ.name, geometry: x.geometry })), body ? () => true : undefined);
     if (wrong.length) { console.warn(`motion of ${scene.key}:`, wrong.join('; ')); this.meshes.clear(); this.find = () => []; return; }
     this.scene = scene; this.motion = m; this.world = !!opts.world; this.states = opts.states ?? null;
+    setWet(m.wet);
     const per = m.units?.per ?? 1, org = m.units?.origin ?? [0, 0, 0];
     const P = (p: Vec3, out = new THREE.Vector3()) => out.set(p[0] * per + org[0], p[1] * per + org[1], p[2] * per + org[2]);
     const keep = (mesh: OrganMesh): Kept => { let k = this.kept.find((x) => x.mesh === mesh); if (!k) this.kept.push(k = { mesh, position: mesh.position.clone(), quaternion: mesh.quaternion.clone(), scale: mesh.scale.clone(), color: mesh.material.color.clone(), emissive: mesh.material.emissive.clone(), culled: mesh.frustumCulled }); return k; };
@@ -658,6 +660,7 @@ export class MotionEngine {
     for (const f of this.fieldRuns) f.tex.dispose();
     for (const r of this.streams) r.dispose();
     this.streams = [];
+    setWet(null);
     U.uMoF0.value = fieldNone; U.uMoF1.value = fieldNone;
     if (this.lift) this.host.lift?.(0);
     U.uMoLift.value = 0;
