@@ -7,8 +7,8 @@
  *    the uterus, implantation, hCG rescuing the corpus luteum);
  *  - the male body: the hypothalamic–pituitary–testis axis over one LH pulse (GnRH, LH to the Leydig cells and
  *    testosterone, FSH to the Sertoli cells and inhibin, negative feedback), and the making and path of sperm (about 64
- *    days from spermatogonium to the ejaculate, measured, of which about 12 in the epididymis, so about 52 in the
- *    seminiferous tubules, worked out; then the ductus deferens, ejaculatory duct and urethra, with what the glands add).
+ *    days in the seminiferous tubules from spermatogonium to sperm, then about 12 in the epididymis, so about 76 to the
+ *    ejaculate, worked out; then the ductus deferens, ejaculatory duct and urethra, with what the glands add).
  *
  * What is the atlas's and what is drawn:
  *  - the uterine tube, the ductus deferens, the ejaculatory ducts and the urethra are followed along the centre lines of
@@ -66,11 +66,11 @@ const LH_INTERVAL_MIN = 119, LH_INTERVAL_SD = 32, LH_INTERVAL_RANGE = [30, 480] 
 const T_MG_DAY = [6, 7] as const, T_TESTIS_FOLD = 100;
 /** spermatogenesis, days. quoted: "One production cycle, from spermatogonia through formed sperm, takes approximately 64 days. A new cycle starts approximately every 16 days"; "Approximately 100 to 300 million sperm are produced each day" (OpenStax A&P 2e, 27.1). measured: labelled sperm first in the ejaculate after "a mean +/- SD of 64 +/- 8 days (range 42 to 76)" (11 men drinking heavy water; Misell et al. 2006, J Urol 175:242, abstract; https://pubmed.ncbi.nlm.nih.gov/16406920/) */
 const SPERMATOGENESIS_D = 64, SPERMATOGENESIS_SD = 8, SPERMATOGENESIS_RANGE = [42, 76] as const, NEW_CYCLE_D = 16, SPERM_PER_DAY_M = [100, 300] as const;
-/** the measured whole, spermatogonium to ejaculate (Misell 2006, above: "making and epididymis together"), and so the time in the testis, worked out: that whole less the epididymis's 12 days (OpenStax, below). OpenStax's 64 days for the testis alone and Misell's 64 for the whole cannot both hold; the measured whole is kept */
-const TO_EJACULATE_D = SPERMATOGENESIS_D;
+/** Misell's heavy water labels DNA as it is made, so the first labelled sperm are those whose last DNA synthesis (in the preleptotene spermatocyte, just before meiosis) took up the label: the measured 64 +/- 8 days run from that point to the ejaculate, not from the spermatogonium, and do not contradict OpenStax's 64 days for the whole making in the testis. The time in the testis is OpenStax's; spermatogonium to ejaculate is worked out below */
+const LABEL_TO_EJACULATE_D = SPERMATOGENESIS_D;
 /** the epididymis. quoted: "it would be approximately 6 m (20 feet) long if straightened. It takes an average of 12 days for sperm to move through the coils of the epididymis, with the shortest recorded transit time in humans being one day" (OpenStax A&P 2e, 27.1) */
 const EPIDIDYMIS_M = 6, EPIDIDYMIS_D = 12, EPIDIDYMIS_MIN_D = 1;
-const TESTIS_D_COMPUTED = TO_EJACULATE_D - EPIDIDYMIS_D;
+const TESTIS_D = SPERMATOGENESIS_D, TO_EJACULATE_D = TESTIS_D + EPIDIDYMIS_D;
 /** semen. quoted: the seminal vesicles "contribute approximately 60 percent of the semen volume"; "Sperm make up only 5 percent of the final volume of semen" (OpenStax A&P 2e, 27.1). The rest (35 %), mostly the prostate's, is worked out by subtraction: OpenStax gives no share for the prostate or the bulbourethral glands */
 const SEMINAL_SHARE = 60, SPERM_SHARE = 5;
 /** semen, lower reference limits (5th centiles of men whose partners conceived within 12 months). measured: volume 1.4 mL, 39 million sperm an ejaculate, 16 million a mL (WHO laboratory manual for the examination and processing of human semen, 6th ed., 2021, table 8.1, lower 5th centiles; Cooper et al. 2010 gave 1.5 mL and 15 million/mL) */
@@ -517,7 +517,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       const pro = line([{ middle: 'Prostate' }, { tube: 'Urethra' }, { at: tip }]);
       // the timetable: life (days) to shown (s), piece by piece
       // (testis, then epididymis: together the measured whole, so no stretch is counted twice)
-      const life = [0, TESTIS_D_COMPUTED, TO_EJACULATE_D, TO_EJACULATE_D + EMISSION_S_DRAWN / 86400, TO_EJACULATE_D + (EMISSION_S_DRAWN + EJACULATION_S_DRAWN) / 86400];
+      const life = [0, TESTIS_D, TO_EJACULATE_D, TO_EJACULATE_D + EMISSION_S_DRAWN / 86400, TO_EJACULATE_D + (EMISSION_S_DRAWN + EJACULATION_S_DRAWN) / 86400];
       const shownAt = [0, SHOWN_SPERMATOGENESIS_DRAWN, SHOWN_SPERMATOGENESIS_DRAWN + SHOWN_EPIDIDYMIS_DRAWN, SHOWN_SPERMATOGENESIS_DRAWN + SHOWN_EPIDIDYMIS_DRAWN + SHOWN_EMISSION_DRAWN, SHOWN_SPERMATOGENESIS_DRAWN + SHOWN_EPIDIDYMIS_DRAWN + SHOWN_EMISSION_DRAWN + SHOWN_EJACULATION_DRAWN];
       const shown = shownAt[4] + SHOWN_REST_DRAWN, at = (k: number) => shownAt[k] / shown;
       // the shared emission line, and where along it the ejaculatory duct begins (the seminal fluid joins) and the urethra (the prostate's)
@@ -553,8 +553,9 @@ function build(ctx: BodyCtx): BodyState[] | null {
         glow('Urethra', colourOver((t) => [1, 0.8, 0.5, 0.6 * pulse(at(3) - 0.01, at(4), 1)(t)]), 0.5),
         { kind: 'readout', items: [
           { label: 'Days', unit: '', values: Array.from({ length: 161 }, (_, k) => { const s = (k / 160) * shown; let i = 0; while (i < 3 && s > shownAt[i + 1]) i++; const u = Math.min(1, (s - shownAt[i]) / (shownAt[i + 1] - shownAt[i])); return Math.round(life[i] + (life[i + 1] - life[i]) * u); }) },
-          { label: 'To the ejaculate (measured)', unit: 'days', text: `${TO_EJACULATE_D} ± ${SPERMATOGENESIS_SD}` },
-          { label: 'In the testis (worked out)', unit: 'days', text: `${TESTIS_D_COMPUTED}` },
+          { label: 'In the testis', unit: 'days', text: `${TESTIS_D}` },
+          { label: 'To the ejaculate (worked out)', unit: 'days', text: `${TO_EJACULATE_D}` },
+          { label: 'Labelled DNA to ejaculate (measured)', unit: 'days', text: `${LABEL_TO_EJACULATE_D} ± ${SPERMATOGENESIS_SD}` },
           { label: 'New round every', unit: 'days', text: `${NEW_CYCLE_D}` },
           { label: 'In epididymis', unit: 'days', text: `${EPIDIDYMIS_D}` },
           { label: 'Epididymal duct', unit: 'm', text: `${EPIDIDYMIS_M}` },
@@ -563,12 +564,12 @@ function build(ctx: BodyCtx): BodyState[] | null {
           { label: 'Prostate, others', unit: '% of semen', text: `${100 - SEMINAL_SHARE - SPERM_SHARE}` },
           { label: 'Semen, at least', unit: 'mL', text: `${SEMEN_ML}` },
           { label: 'Sperm, at least', unit: 'million', text: `${SPERM_EJ_M}` },
-        ], note: `Days follow the stages. Measured: labelled sperm first in the ejaculate after ${TO_EJACULATE_D} ± ${SPERMATOGENESIS_SD} days (${SPERMATOGENESIS_RANGE[0]} to ${SPERMATOGENESIS_RANGE[1]}), making and epididymis together, by heavy-water labelling (Misell 2006); about ${EPIDIDYMIS_D} days in the epididymis, as little as ${EPIDIDYMIS_MIN_D} (OpenStax 27.1). Worked out: ${TO_EJACULATE_D} − ${EPIDIDYMIS_D} = ${TESTIS_D_COMPUTED} days in the testis (OpenStax gives ${SPERMATOGENESIS_D} for the testis alone, which with the epididymis would overshoot the measured whole). Shares of semen: OpenStax (seminal vesicles, sperm); the rest by difference, mostly the prostate's. The bulbourethral glands are modelled (pea-sized, to published sizes) but take no part in this motion. Lower limits of semen (an ejaculate of at least ${SEMEN_ML} mL with at least ${SPERM_EJ_M} million sperm, ${SPERM_ML_M} million a mL): WHO laboratory manual, 6th edition 2021 (Campbell et al. 2021), Table 8.3.` },
+        ], note: `Days follow the stages. About ${TESTIS_D} days from spermatogonium to sperm in the testis and about ${EPIDIDYMIS_D} in the epididymis, as little as ${EPIDIDYMIS_MIN_D} (OpenStax 27.1); so about ${TO_EJACULATE_D} days to the ejaculate, worked out. Measured: with heavy water, labelled sperm first reach the ejaculate after ${LABEL_TO_EJACULATE_D} ± ${SPERMATOGENESIS_SD} days (${SPERMATOGENESIS_RANGE[0]} to ${SPERMATOGENESIS_RANGE[1]}; Misell 2006). The label goes into DNA as it is made, so the first labelled sperm come from cells whose last DNA synthesis, just before meiosis, took it up: that measure starts after the spermatogonial divisions and is shorter than the whole. Shares of semen: OpenStax (seminal vesicles, sperm); the rest by difference, mostly the prostate's. The bulbourethral glands are modelled (pea-sized, to published sizes) but take no part in this motion. Lower limits of semen (an ejaculate of at least ${SEMEN_ML} mL with at least ${SPERM_EJ_M} million sperm, ${SPERM_ML_M} million a mL): WHO laboratory manual, 6th edition 2021 (Campbell et al. 2021), Table 8.3.` },
       ];
       const shownSec = (k: number) => shownAt[k + 1] - shownAt[k];
       const phases: MotionPhase[] = [
         { at: 0, name: 'Spermatogenesis in the seminiferous tubules', frame: scrotum, from: front, deeper: 'Testis@r',
-          text: `From puberty on, spermatogonia at the edge of each tubule divide by mitosis; some become primary spermatocytes, which go through meiosis (secondary spermatocytes, then haploid spermatids) and are remodelled into sperm (spermiogenesis), moving towards the lumen, held all the way by Sertoli cells. From spermatogonium to the ejaculate takes about ${TO_EJACULATE_D} days (measured, ${TO_EJACULATE_D} ± ${SPERMATOGENESIS_SD}), so, less the epididymis, about ${TESTIS_D_COMPUTED} in the testis; a new round starts about every ${NEW_CYCLE_D} days: ${SPERM_PER_DAY_M[0]} to ${SPERM_PER_DAY_M[1]} million sperm a day.` },
+          text: `From puberty on, spermatogonia at the edge of each tubule divide by mitosis; some become primary spermatocytes, which go through meiosis (secondary spermatocytes, then haploid spermatids) and are remodelled into sperm (spermiogenesis), moving towards the lumen, held all the way by Sertoli cells. From spermatogonium to the ejaculate takes about ${TO_EJACULATE_D} days (measured, ${TO_EJACULATE_D} ± ${SPERMATOGENESIS_SD}), so, less the epididymis, about ${TESTIS_D} in the testis; a new round starts about every ${NEW_CYCLE_D} days: ${SPERM_PER_DAY_M[0]} to ${SPERM_PER_DAY_M[1]} million sperm a day.` },
         { at: at(1), name: 'Into the epididymis: maturing', frame: scrotum, from: front, deeper: 'Epididymis@r',
           text: `Sperm leave the tubules unable to swim. In the epididymis, a single coiled duct about ${EPIDIDYMIS_M} m long, they are moved along by its smooth muscle over about ${EPIDIDYMIS_D} days and gain the ability to swim; they are stored in its tail until ejaculation.` },
         { at: at(2), name: 'Emission: the ductus deferens', frame: boxOf([...R.out.slice(0, Math.max(2, Math.floor(R.out.length * 0.7)))], 0.04), from: [0.7, 0.1, 0.7],
@@ -580,7 +581,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       ];
       states.push({ key: 'sperm', name: 'Sperm: made and carried', motion: {
         kind: 'schematic', seconds: life[4] * 86400, shown, loop: true, uneven: true, span: 'From spermatogonium to ejaculation',
-        scale: `Each stage has its own pace: spermatogenesis, about ${TESTIS_D_COMPUTED} days in the testis, is shown in ${shownSec(0)} s; the epididymis, ${EPIDIDYMIS_D} days, in ${shownSec(1)} s; emission and ejaculation, seconds in life (about ${EMISSION_S_DRAWN} s and ${EJACULATION_S_DRAWN} s are drawn: no source opened gives them), in ${shownSec(2)} s and ${shownSec(3)} s.`,
+        scale: `Each stage has its own pace: spermatogenesis, about ${TESTIS_D} days in the testis, is shown in ${shownSec(0)} s; the epididymis, ${EPIDIDYMIS_D} days, in ${shownSec(1)} s; emission and ejaculation, seconds in life (about ${EMISSION_S_DRAWN} s and ${EJACULATION_S_DRAWN} s are drawn: no source opened gives them), in ${shownSec(2)} s and ${shownSec(3)} s.`,
         note: `Schematic. The path is the atlas's: the centre lines of this body's ductus deferens, ejaculatory ducts and urethra; through the testis and epididymis it is drawn (the epididymis is a coiled duct about ${EPIDIDYMIS_M} m long, drawn here as a line down the organ). The days are cited; the glands' shares are OpenStax's (the prostate's by difference). Each dot stands for many millions of sperm or a share of a gland's fluid; the order in which the glands empty is not drawn. The bulbourethral glands are not in this atlas.`,
         phases: ordered(phases), tracks,
       } });

@@ -1089,8 +1089,9 @@ pituitary, faint (below half opacity, so the view still frames the pelvis), whic
 - **Male: 01 Hormones: one LH pulse** (119 min, the mean interval in men sampled every 10 minutes: Spratt 1988; shown in
   24 s). GnRH, then LH to the Leydig cells (testosterone, peaking about 40 min after LH: Spratt) and FSH to the Sertoli cells
   (inhibin); testosterone and inhibin feed back on the hypothalamus and pituitary.
-- **Male: 02 Sperm: made and carried** (uneven): spermatogonium to ejaculate 64 ± 8 days (labelled sperm in the ejaculate, epididymis included, by heavy-water labelling, Misell
-  2006), so the testis about 52 days (64 less the epididymis's 12: worked out) in 12 s, the epididymis 12 days in 8 s, emission and ejaculation (seconds, drawn) in 15 s. The line is the centre
+- **Male: 02 Sperm: made and carried** (uneven): the testis about 64 days (OpenStax) in 12 s, so about 76 days
+  to the ejaculate (worked out; heavy-water labelling, Misell 2006, measures 64 ± 8 days from the last DNA synthesis before
+  meiosis to the ejaculate, a shorter span), the epididymis 12 days in 8 s, emission and ejaculation (seconds, drawn) in 15 s. The line is the centre
   lines of this body's ductus deferens, ejaculatory ducts and urethra; seminal vesicle fluid (about 60 %) and prostatic
   fluid join it; the readout gives the shares (sperm 5 %, the rest by difference) and the WHO lower reference limits.
 - **Under the microscope.** Some phases carry a button under their caption ("Under the microscope: Ovary – follicle and
