@@ -90,7 +90,7 @@ function follicle() {
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. The large follicle is ${G.FOLLICLE} µm across its granulosa, with an oocyte of ${G.OOCYTE} µm; the primordial follicles are ${G.PRIMORDIAL[1]} µm.`,
-    'The space inside the large follicle is the antrum, full of fluid. This follicle is an early antral one. Not drawn, because they would not fit at this scale: the follicle about to ovulate (20 mm: fifty times as wide) and the corpus luteum that it becomes, which makes progesterone (and estrogen) until it fades after about two weeks, or is kept going by hCG from an embryo.',
+    'The space inside the large follicle is the antrum, full of fluid. This follicle is an early antral one. Not drawn, because they would not fit at this scale: the follicle about to ovulate (20 to 25 mm: fifty to sixty times as wide) and the corpus luteum that it becomes, which makes progesterone (and estrogen) until it fades after about two weeks, or is kept going by hCG from an embryo.',
     'Simplified: the follicle and the oocyte are opened to show the inside; the stroma of the ovary that fills the space between the follicles is not drawn.',
   ];
   return { parts, facts };

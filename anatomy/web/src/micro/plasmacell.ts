@@ -167,7 +167,7 @@ function becomePlasma(): Motion {
     kind: 'schematic', seconds: SWITCH.PRIMARY_DAYS[1] * 86400, shown: SWITCH.SHOWN_DRAWN, loop: false, span: 'From meeting the antigen to the peak of the antibody response', uneven: true,
     units: { per: U, origin: [0, 1.2, 0] },
     note: 'A diagram of what a B cell becomes and what changes inside it, drawn on the two cells of this scene. The two cells are drawn side by side, which they are not in life: the one on the right is what the one on the left becomes. The beads leaving the right-hand cell are markers for antibody molecules, far larger than the real ones, and are not counted. Both cells are drawn throughout; what the motion changes is which part is lit as it is spoken about.',
-    scale: `A first antibody response takes days: antibody appears about ${SWITCH.PRIMARY_DAYS[0]} days after the antigen and peaks at about ${SWITCH.PRIMARY_DAYS[1]}. A second response to the same antigen is faster (a lag of only a few days), larger and mostly IgG, because memory cells are waiting. The steps here are not at their true shares of that time.`,
+    scale: `A first antibody response takes days: antibody appears about ${SWITCH.PRIMARY_DAYS[0]} days after the antigen; IgM peaks at about ${SWITCH.PRIMARY_DAYS[1]} days and IgG, after the class switch, at about three weeks. A second response to the same antigen is faster (a lag of only a few days), larger and mostly IgG, because memory cells are waiting. The steps here are not at their true shares of that time.`,
     phases: [
       { at: 0, name: 'A resting B cell meets its antigen', look: ['B lymphocyte', 'B cell receptors'],
         text: 'The cell is small and quiet, nearly filled by its nucleus, carrying tens of thousands of copies of one antibody in its membrane as its receptor. Among the body\u2019s millions of different B cells, the antigen binds the few that already fit it: it selects, it does not instruct.' },
@@ -198,7 +198,7 @@ function becomePlasma(): Motion {
           { label: 'Plasma cell', unit: 'µm', text: `${B.PLASMA[0]} × ${B.PLASMA[1]}` },
           { label: 'Antibody secreted', unit: 'a second', text: `about ${B.PER_SECOND.toLocaleString('en-GB')}` },
           { label: 'Antibody appears', unit: 'days', text: `about ${SWITCH.PRIMARY_DAYS[0]}` },
-          { label: 'Response peaks', unit: 'days', text: `about ${SWITCH.PRIMARY_DAYS[1]}` },
+          { label: 'IgM · IgG peak', unit: 'day', text: `${SWITCH.PRIMARY_DAYS[1]} · 21` },
           { label: 'Most plasma cells live', unit: 'days', text: `${B.LIFE_DAYS[0]}\u2013${B.LIFE_DAYS[1]}` },
         ],
       },
