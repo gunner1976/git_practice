@@ -63,14 +63,14 @@ function alveolus() {
   const um = (v: number) => `${v} µm`;
   const parts: MicroPart[] = [
     { id: 'micro-al-bronchiole', name: 'Respiratory bronchiole', kind: `airway · ${A.BRONCHIOLE / 1000} mm across`, cls: 'mucosa', color: [0.72, 0.42, 0.4], geometry: fin(bronch), open: true, label: at(V(-760, BR * 0.7, BR * 0.7)),
-      clue: 'The narrowest of the air tubes, and the first with air sacs opening off its wall: the airways that only carry air end just upstream of it. It has no cartilage to hold it open, only a wall of smooth muscle.',
+      clue: 'The last of the airways with a wall of its own, and the first with air sacs opening off its wall: the airways that only carry air end just upstream of it. It has no cartilage to hold it open, only a wall of smooth muscle.',
       description: 'The first airway of the respiratory zone, some seventeen to nineteen branchings down from the trachea: a few alveoli already open off its wall. The conducting airways end just upstream, at the terminal bronchiole. A bronchiole has no cartilage and no glands; its wall is smooth muscle, so its width is set by that muscle. The air in the airways above it, down to the terminal bronchiole, takes no part in gas exchange: the anatomical dead space, about 150 mL.' },
     { id: 'micro-al-muscle', name: 'Smooth muscle', kind: 'spiral bands', cls: 'muscle', color: [0.55, 0.2, 0.22], geometry: fin(merge(muscle)), label: at(V(-780, 0, BR + 9)),
-      clue: 'Bands round the airway that narrow it when they contract. Sympathetic nerves and epinephrine relax them; in asthma they tighten.',
+      clue: 'Bands round the airway that narrow it when they contract. Epinephrine in the blood relaxes them (through beta-2 receptors); in asthma they tighten.',
       description: 'Bands of smooth muscle spiralling round the bronchiole. Contracting, they narrow it and raise the resistance to airflow (resistance varies inversely with the fourth power of the radius: halve the radius and it rises sixteen times). Parasympathetic nerves (acetylcholine) constrict; epinephrine acting on beta-2 receptors dilates, which is how an asthma inhaler works.' },
     { id: 'micro-al-alveoli', name: 'Alveoli', kind: `each ${um(A.ALVEOLUS)} across`, cls: 'lung', color: [0.78, 0.5, 0.5], geometry: fin(merge(walls)), open: true, label: at(centres[8].clone().add(V(0, 0, R))),
-      clue: 'The air sacs where gas exchange happens: hundreds of millions of them, with a wall one flat cell thick and a total surface about the size of half a tennis court.',
-      description: 'The air sacs, where gas is exchanged: about 480 million in the two lungs, with a surface of some 70 square metres. Oxygen diffuses from the air into the blood and carbon dioxide the other way, each down its own gradient of partial pressure. The wall is a single layer of very flat type I cells; between the air and the blood there is only that cell, a fused basement membrane and the capillary wall, half a micrometre in all (too thin to draw here). One alveolus is drawn cut open.' },
+      clue: 'The air sacs where gas exchange happens: hundreds of millions of them, with a wall one flat cell thick and a total surface of some 70 to 130 square metres (half a tennis court at the larger figure).',
+      description: 'The air sacs, where gas is exchanged: about 480 million in the two lungs, with a surface usually given as some 70 square metres (modern measurements by electron-microscope stereology give about 130). Oxygen diffuses from the air into the blood and carbon dioxide the other way, each down its own gradient of partial pressure. The wall is a single layer of very flat type I cells; between the air and the blood there is only that cell, a fused basement membrane and the capillary wall, half a micrometre in all (too thin to draw here). One alveolus is drawn cut open.' },
     { id: 'micro-al-capillary', name: 'Pulmonary capillaries', kind: `${um(A.CAP)} across`, cls: 'artery', color: [0.7, 0.12, 0.1], geometry: fin(merge(caps)), label: at(centres[2].clone().add(V(0, 0, R + 5))),
       clue: 'A net of the narrowest vessels wrapped over each air sac, so dense that the blood flows round the sac almost as a sheet. A red cell spends under a second here and is fully loaded in a third of that.',
       description: 'A dense net of capillaries over every alveolus: the blood flows round the air sac almost as a sheet. A red blood cell spends about three quarters of a second here at rest and is loaded with oxygen in a third of that, which leaves a reserve for exercise. Carbon dioxide leaves the blood at the same time: bicarbonate is turned back into CO2 by carbonic anhydrase in the red cells.' },
@@ -106,8 +106,8 @@ let sac: { c: THREE.Vector3; toAxis: THREE.Vector3; arcs: THREE.Vector3[][] } | 
  * capillary are published; the stretch and the paths of the dots are drawn.
  */
 const B = {
-  /** breaths a minute at rest. measured: adults 12 to 18 (OpenStax Anatomy and Physiology 2e, section 22.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing). The lower end is used: one breath in 5 s */
-  RATE: 12,
+  /** breaths a minute at rest. measured: adults 12 to 18 (OpenStax Anatomy and Physiology 2e, section 22.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing). 15 is used, as in the whole body's quiet breath (breathing.ts): one breath in 4 s */
+  RATE: 15,
   /** air moved by one quiet breath, millilitres. measured: tidal volume about 500 (same section) */
   TIDAL: 500,
   /** partial pressure of oxygen, mm Hg: in alveolar air, and in the blood arriving at the capillary. measured: about 104 and about 40, a difference of 64 (OpenStax Anatomy and Physiology 2e, section 22.4; https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange) */

@@ -710,7 +710,7 @@ OpenStax A&P 2e tables 22.2 and 22.3). `web/src/bodymotion/airflow.ts`.
   only: Niinimaa et al.).
 - **Schematic mapping.** Each dot is a parcel in a column of air moving as plug flow: its place is its place at the start
   plus the volume breathed in since (along the airway the volume is laid out by the total cross-section, so the air's speed follows the total cross-section, which in life widens only beyond the segmental bronchi: see "Living motion" below). The drawn airway, from the opening to the end of a segmental bronchus, holds the
-  150 mL dead space; a drawn 3.5 cm beyond each bronchus stands for 300 mL of alveolar air, and 5 cm outside the face
+  150 mL dead space (in life the conducting airways run on to the terminal bronchioles, some twelve generations more, which are not drawn: the drawn airway stands for all of them); a drawn 3.5 cm beyond each bronchus stands for 300 mL of alveolar air, and 5 cm outside the face
   for 300 mL of air about to come in; the column runs on past both ends, so a dot leaving one end is the next parcel at
   the other, and a big breath needs no more dots than a small one. So the stale air left in the airway at the end of a breath out is the first to go back in, and the last
   150 mL breathed in never reaches the alveoli and comes out fresh: the dead space, as the MCAT asks it. Every line
