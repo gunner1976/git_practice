@@ -907,7 +907,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       atria: `Here the aortic valve is narrowed (severe: a valve area of 1 cm² or less).`,
       avnode: `The thickened, stiff ventricle fills poorly, so the atrium must push harder: a large a wave, and sometimes a fourth heart sound (S4) as blood strikes the stiff wall.`,
       eject: `To push blood through the narrow valve the ventricle must make far more pressure than the aorta receives: the gap between the two traces is the gradient (severe: a mean of 40 mmHg or more). Turbulent flow makes a crescendo-decrescendo systolic ejection murmur. The aortic pulse rises slowly and is small (pulsus parvus et tardus). Over years the wall thickens (concentric hypertrophy), which raises its need for oxygen.`,
-      ivr: `S2 is soft, because the stiff aortic cusps barely move as they close.`,
+      ivr: `S2 is soft, because the stiff aortic cusps barely move as they close. τ is kept at the resting value here: in life the thickened ventricle relaxes more slowly (τ often above 48 ms), which lengthens this phase, while the raised atrial pressure shortens it.`,
     }) });
 
   // ---- 04 heart failure with reduced ejection fraction
@@ -921,6 +921,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       atria: `Here the left ventricle is weak and dilated, as after a myocardial infarction or in a dilated cardiomyopathy (heart failure with reduced ejection fraction).`,
       avnode: `The ventricle is already overfull: end-diastolic volume ${HF_DRAWN.edv} mL and end-diastolic pressure ${HF_DRAWN.edp} mmHg. That pressure backs up into the left atrium and the lungs (pulmonary congestion, shortness of breath).`,
       eject: `Contractility is low, so the ventricle ejects only ${HF_DRAWN.edv - HF_DRAWN.esv} mL of ${HF_DRAWN.edv}: an ejection fraction of ${Math.round(efHF * 100)} % (40 % or less defines HFrEF). The pressure-volume loop sits far to the right and is narrow. Stroke volume is kept up in part by the larger filling (Frank-Starling, on a flatter curve than normal) and by sympathetic drive.`,
+      ivr: `τ is kept at the resting value here: in life a failing ventricle relaxes slowly (τ well above 48 ms), but the high left atrial pressure meets it early, so this phase is short (a restrictive filling pattern).`,
       rapid: `Blood rushing into a dilated ventricle can be heard as a third heart sound (S3), often abnormal in an adult.`,
     }) });
 
