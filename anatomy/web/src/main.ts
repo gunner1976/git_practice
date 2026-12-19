@@ -464,7 +464,7 @@ function applyVisibility() {
       if (mat.userData.soft) { mat.transparent = true; mat.depthWrite = false; }
       const glass = mat.userData.uniforms?.uGlass;             // a see-through skin is drawn as glass (Help: glass skin)
       if (glass) glass.value = glassOn && name === 'integumentary' && op < 0.5 ? 1 : 0;
-      m.castShadow = op > 0.5 && !m.userData.cards;           // a see-through layer casts no shadow on what it surrounds
+      m.castShadow = op * clear > 0.5 && !m.userData.cards;   // a see-through layer (or a clear part: cornea, pericardium) casts no shadow on what it surrounds
       // the eyes that come with the skin give way to the anatomical eyeballs when the nerves are shown
       if (m.userData.zid.startsWith('eye-surface') && eyeballsShown) m.visible = false;
       m.userData.vis0 = m.visible;
@@ -1042,6 +1042,8 @@ function sceneBounds() {
 }
 
 // ---------------------------------------------------------------- taps: name, take away, or answer
+/** a membrane drawn see-through round its organ (manifest `opacity`: the pericardium) */
+const veiled = (m: OrganMesh) => (m.userData.organ.opacity ?? 1) < 1;
 const raycaster = new THREE.Raycaster();
 (raycaster as any).firstHitOnly = true;
 const pointer = new THREE.Vector2();
@@ -1068,7 +1070,13 @@ canvas.addEventListener('pointerup', (e) => {
   (raycaster as any).firstHitOnly = !section.on;           // with a section, the first hit may be in the removed half
   const all = raycaster.intersectObjects(meshes, false);
   const hits = section.on ? all.filter((h) => !sectionRemoves((h.object as OrganMesh).material.userData.tissue, h.point, (h.object as OrganMesh).userData.centre, (h.object as OrganMesh).userData.half)) : all;
-  const hit = hits[0]?.object as OrganMesh | undefined;
+  let hit = hits[0]?.object as OrganMesh | undefined;
+  // a see-through membrane (the pericardium) is tapped through to what lies behind it, except in Dissect, where it is
+  // what comes away first; tapped where nothing is behind it, it is named itself
+  if (hit && veiled(hit) && !(e.shiftKey || tab === 'dissect')) {
+    const behind = raycaster.intersectObjects(meshes.filter((m) => !veiled(m)), false).filter((h) => !section.on || !sectionRemoves((h.object as OrganMesh).material.userData.tissue, h.point, (h.object as OrganMesh).userData.centre, (h.object as OrganMesh).userData.half));
+    if (behind[0]) { hit = behind[0].object as OrganMesh; hits.unshift(behind[0]); }
+  }
   if (tapAnswer) { tapAnswer(hit ?? null); return; }
   if (focus?.quiz) return;                                // a quiz question that is not answered by a tap: a tap must not name the structure
   if (hit && (e.shiftKey || tab === 'dissect')) { takeAway(hit); return; }

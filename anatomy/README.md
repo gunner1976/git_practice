@@ -607,8 +607,8 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
 - **What does not match, said in the player's note.** The scanned left ventricle holds about 79 mL by these slices,
   against the textbook's 120 mL: the picture ejects the textbook's fraction of its own volume, and the curves and numbers
   are the textbook's. The moment the heart was fixed in is unknown; it is taken as the end of filling. The right
-  ventricle is given the left's ejection fraction. The pericardium, the leaflets of the valves, the thickening of
-  hypertrophy and the dilation of failure are not drawn (the last two are in the numbers and the loop only). The colour
+  ventricle is given the left's ejection fraction. The leaflets of the valves, the thickening of
+  hypertrophy and the dilation of failure are not drawn (the last two are in the numbers and the loop only). The pericardium (see "The pericardium" under "The heart") stays still while the heart beats inside it. The colour
   fades at the T wave in the order of activation, which is not the order of repolarisation.
 - **Quiz.** "Heartbeat: the cardiac cycle" in the circulatory view asks which of the five phases is on screen and what
   happens next, on the phase-by-phase state.
@@ -2123,6 +2123,45 @@ with their auricles and the stubs of the veins, the four valves, and five papill
   (`NODAL_ARTERY_R_DRAWN`); their courses are approximate and their cards say so. Quiz items ask all three.
 - **`install.py`** writes `heart.glb` and the manifest, and names what `scripts/remove-organs.mjs` then takes out of
   the atlas's vessel file. The atlas meshes the fit needs are kept in `pipeline/data/atlas_heart.json`.
+
+### The pericardium
+
+Neither the Z-Anatomy atlas nor BodyParts3D 4.0 has a pericardium, so it is modelled in-house:
+`pipeline/heart/pericardium.py` writes `pericardium.glb` (three structures, 39,000 triangles) and the manifest.
+
+- **What it is.** One closed sac, `Pericardium`: the fibrous pericardium and, lining it, the parietal layer of the
+  serous pericardium, drawn as one surface (its card says so). The visceral layer is the epicardium, the scanned heart's
+  own surface (its sheen is the wet look of the heart's material). Two marker parts: the transverse sinus as a tube along
+  the passage behind the ascending aorta and pulmonary trunk and in front of the atria and superior vena cava (found as
+  the widest way through the free space between this body's vessels and the scanned atria; 37 mm long, against a
+  measured median of 52.8 mm), and the oblique sinus as the space behind the left atrium between the pulmonary veins and
+  above the inferior vena cava (6.6 mL, measured median 8.4 mL; CT, Burysz et al. 2023, PMC10342817).
+- **How it is made.** The scanned heart and the atlas's vessel stubs on a 1 mm grid, the chambers filled and grooves
+  narrower than 12 mm bridged (in life they hold fat; the fibrous sac does not dip into them). The heartbeat moves the
+  heart inside a still sac, so the sac is drawn round everything the beat sweeps through in every state of the heartbeat
+  (read from the app's own fields once and kept as `pipeline/data/heart_sweep.npz`; exercise moves furthest, 33 mm at the
+  base), smoothed by a 10 mm ball, then out by a layer of fluid: 50 mL (the upper normal, StatPearls) over the heart's
+  417 cm2 is 1.2 mm, plus 1.5 mm drawn for the smoothing. It stands 3 mm off the heart and vessels at the median and
+  11 mm at the 90th percentile: further than in life where the base moves most.
+- **Where it is fused.** On the ascending aorta and the pulmonary trunk at the plane of the sternal angle (the floor of
+  the superior mediastinum, StatPearls), below the arch, the brachiocephalic trunk and the bifurcation; on the superior
+  vena cava where the azygos vein joins it (StatPearls: the vena cava enters the fibrous pericardium there); 10 mm out
+  along each pulmonary vein (drawn); and on the diaphragm (the central tendon) all along its base, where the inferior
+  vena cava comes through. At each vessel the sac closes onto the wall and its edge lies just inside it. Where the heart
+  at rest already dips 3 mm into the diaphragm (the atlas and the fitted scan overlap) the floor goes under it.
+- **The beat, checked.** Every vertex of the heart and of the vessel stubs inside the sac, moved as the app moves it at
+  each of 726 moments of the seven states: at rest all lie inside (0.5 mm at the closest). Over the beat the heart's
+  underside goes through the floor, by up to 14 mm in exercise, where the base descent, drawn as a straight line towards
+  the apex, also carries it into the diaphragm itself; elsewhere only near the fused ends (left atrium beside the left
+  pulmonary artery 5 mm, left superior pulmonary vein 3.5 mm, pulmonary trunk at its top 3 mm), where the motion drags
+  the roots of the great vessels and the sac is fixed. The ventricles' sides and front never reach it.
+- **How it is drawn.** In the class of enclosing membranes (`MEMBRANE` in `loader.ts`: clipped, never capped), at 12 %
+  opacity (manifest `opacity`), casting no shadow. A tap in Explore goes through it to what is behind (tapped where
+  nothing is behind, it is named); in Dissect it is the first thing a tap takes away. It does not move with the
+  heartbeat and moves with breathing. Not drawn: the sternopericardial ligaments; the atlas has no phrenic nerves or
+  pericardiacophrenic vessels to run on it.
+- **Quiz.** Three items in "Heart: chambers and valves" (pericardium, transverse sinus, oblique sinus), asked by their
+  clues only (the sac is tapped through).
 
 Structures in a file of their own carry `file` in the manifest; the loader fetches such a file with the system.
 

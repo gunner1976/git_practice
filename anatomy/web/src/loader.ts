@@ -597,7 +597,8 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
     // the eyes that come with the skin: moist, but not the mirror that the eye class (made for the cornea) is
     const eyeShell = zid!.startsWith('eye-surface') ? { ...params, roughness: 0.3, clearcoat: 0.35, coat_rough: 0.15, specular: 0.5 } : null;
     const windowed = zid! in ATLAS_WINDOWS;
-    const mat = tissueMaterial(organ.color || windowed ? `${name}.${zid}` : name, cls, organ.color ? { ...params, color: organ.color } : eyeShell ? eyeShell : hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : plain, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
+    const veil = organ.opacity !== undefined && organ.opacity < 1;   // a membrane drawn see-through round its organ (the pericardium)
+    const mat = tissueMaterial(organ.color || windowed || veil ? `${name}.${zid}` : name, cls, veil ? { ...params, ...(organ.color ? { color: organ.color } : {}), opacity: organ.opacity } : organ.color ? { ...params, color: organ.color } : eyeShell ? eyeShell : hair && cards ? { ...params, color: [1, 1, 1] as [number, number, number], sheen: 0.08, specular: 0.12, roughness: 0.8 } : plain, (hair && !cards) || organ.inhouse || eyePart ? undefined : srcMat);
     if (windowed) { mat.side = THREE.DoubleSide; mat.defines = { ...mat.defines, ATLAS_WINDOW: '' }; }   // (its own material: see ATLAS_WINDOWS)
     const mesh = new THREE.Mesh(geom, mat) as unknown as OrganMesh;
     // keep the node transform on the object: quantized (normalized int16) positions cannot hold metres if baked into the attribute

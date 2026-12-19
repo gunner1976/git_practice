@@ -36,6 +36,8 @@ export interface OrganEntry {
   axis?: [number, number, number];
   /** its own colour, where its tissue class's would mislead (the conducting system of the heart: muscle, drawn yellow by convention) */
   color?: [number, number, number];
+  /** drawn see-through at this opacity, and a tap in Explore goes through it to what lies behind (the pericardium) */
+  opacity?: number;
   /** the model file it is in, where that is not its system's own (the scanned heart) */
   file?: string;
   /** what a structure is, where its tissue class does not say (the parts of a microscopic scene) */

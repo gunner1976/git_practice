@@ -16465,8 +16465,8 @@
    "order": 3,
    "budget": 360000,
    "source": "CardioVascular41.fbx",
-   "meshes": 692,
-   "tris": 583783,
+   "meshes": 695,
+   "tris": 622726,
    "bytes": 50285396,
    "excluded": [
     {
@@ -162637,6 +162637,121 @@
      0.8012
     ]
    }
+  },
+  "oblique-pericardial-sinus": {
+   "id": "oblique-pericardial-sinus",
+   "name": "Oblique pericardial sinus",
+   "source_name": "Oblique pericardial sinus",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Pericardial sinuses.g",
+    "Pericardium.g",
+    "Heart.g"
+   ],
+   "tissue": "fascia",
+   "tissues": [
+    "fascia"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 13768,
+   "tris": 13768,
+   "description": "A blind recess of the pericardial cavity behind the left atrium, open only downwards: the serous pericardium reflects round the four pulmonary veins and the inferior vena cava in one continuous line, and the pocket inside that line, between the right and left pulmonary veins and above the inferior vena cava, is the oblique sinus. Its front wall is the back of the left atrium; behind it lie the fibrous pericardium and then the oesophagus. It gives the left atrium room to swell. On CT it holds about 8 mL and is about 38 mm deep (medians, adults with atrial fibrillation). Drawn here as the space between the scanned left atrium and the sac, between the pulmonary veins and above the inferior vena cava: 7 mL in this model. Modelled in-house round the scanned heart and the atlas's vessels and diaphragm (pipeline/heart/pericardium.py); no open scan has a pericardium.",
+   "file": "pericardium.glb",
+   "color": [
+    0.45,
+    0.68,
+    0.86
+   ],
+   "bbox": {
+    "min": [
+     -0.0015,
+     -0.0099,
+     1.2595
+    ],
+    "max": [
+     0.0365,
+     0.0251,
+     1.3245
+    ]
+   }
+  },
+  "pericardium": {
+   "id": "pericardium",
+   "name": "Pericardium",
+   "source_name": "Pericardium",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Pericardium.g",
+    "Heart.g"
+   ],
+   "tissue": "fascia",
+   "tissues": [
+    "fascia"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 23999,
+   "tris": 23999,
+   "description": "The sac round the heart and the roots of the great vessels. Two layers make up its wall: the tough outer fibrous pericardium and, lining it, the parietal layer of the serous pericardium, a smooth sheet of mesothelium; both are this one part. Round the roots of the great vessels the serous layer turns back on itself and covers the heart as the visceral layer, which is the epicardium: the heart's own glistening surface, not a separate part here. Between the two serous layers lies the pericardial cavity, a slit that normally holds 15 to 50 mL of serous fluid, so the heart can slide as it beats. The fibrous layer is 1 to 2 mm thick on CT.\n\nAttachments. Above, it is fused with the outer coat (adventitia) of the great vessels: here it ends on the ascending aorta and the pulmonary trunk at the level of the sternal angle, before the trunk divides and below the arch with its brachiocephalic trunk; on the superior vena cava where the azygos vein joins it; and on the four pulmonary veins and the inferior vena cava close to the heart. Its broad base is fused with the central tendon of the diaphragm. Weak sternopericardial ligaments tie its front to the back of the sternum (not drawn). It keeps the heart in place and stops it from overfilling.\n\nNerves. The fibrous and parietal layers are supplied by the phrenic nerves (C3 to C5), which run down its sides to the diaphragm; so pain from them can be felt at the top of the shoulder (the trapezius ridge), the skin of the same spinal segments. The visceral layer, the epicardium, is insensitive to pain.\n\nClinical. Pericarditis: sharp chest pain that is worse on breathing in and lying flat and eased by sitting up and leaning forward; a scratchy friction rub, often in three parts, at the left sternal edge; on the ECG, diffuse concave ST elevation with PR depression. Effusion and tamponade: fluid that gathers faster than the fibrous sac can stretch squeezes the heart so that it cannot fill. Beck's triad (low blood pressure, distended neck veins, muffled heart sounds), pulsus paradoxus (systolic pressure falling by more than 10 mmHg on breathing in) and electrical alternans (QRS complexes alternating in size); it is drained by pericardiocentesis, most often by a needle under the xiphoid process aimed at the left shoulder. Constrictive pericarditis: a thick, scarred, often calcified sac stops the ventricles filling late in diastole; Kussmaul's sign (the neck veins rise instead of fall on breathing in) and a pericardial knock, an early diastolic sound, earlier than a third heart sound would be.\n\nIn this model the sac is one see-through surface drawn round everything the beating heart passes through, a layer of fluid out from it: 3 mm from the heart and vessels at rest at the median, 11 mm at the 90th percentile. So it stands further from the heart than in life where the base of the heart moves most. It does not move with the heartbeat (the real fibrous pericardium is anchored) and moves with breathing. The atlas has no phrenic nerves or pericardiacophrenic vessels, so they are not shown on it. Modelled in-house round the scanned heart and the atlas's vessels and diaphragm (pipeline/heart/pericardium.py); no open scan has a pericardium.",
+   "file": "pericardium.glb",
+   "opacity": 0.12,
+   "bbox": {
+    "min": [
+     -0.0418,
+     -0.0914,
+     1.2344
+    ],
+    "max": [
+     0.0884,
+     0.0264,
+     1.3617
+    ]
+   }
+  },
+  "transverse-pericardial-sinus": {
+   "id": "transverse-pericardial-sinus",
+   "name": "Transverse pericardial sinus",
+   "source_name": "Transverse pericardial sinus",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Pericardial sinuses.g",
+    "Pericardium.g",
+    "Heart.g"
+   ],
+   "tissue": "fascia",
+   "tissues": [
+    "fascia"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 1176,
+   "tris": 1176,
+   "description": "A passage through the pericardial cavity, open at both ends, behind the ascending aorta and the pulmonary trunk and in front of the superior vena cava and the atria. The serous pericardium wraps the two great arteries in one sleeve and the great veins in another; the transverse sinus is the gap between the two sleeves. A finger passed into it from the right, behind the aorta, comes out on the left of the pulmonary trunk beside the left auricle. Surgeons use it to get round the great arteries: a clamp or a tape passed through it can encircle the aorta and the pulmonary trunk together, and in heart surgery the aortic cross-clamp is placed across the ascending aorta with its jaw in the sinus. On CT it holds about 15 mL and is about 53 mm long (medians, adults with atrial fibrillation). Drawn here as a marker: a tube along the widest way through the passage between this body's vessels and the scanned atria, 37 mm long; the space itself is the thin film of fluid round it. Modelled in-house round the scanned heart and the atlas's vessels and diaphragm (pipeline/heart/pericardium.py); no open scan has a pericardium.",
+   "file": "pericardium.glb",
+   "color": [
+    0.45,
+    0.68,
+    0.86
+   ],
+   "bbox": {
+    "min": [
+     -0.0051,
+     -0.0101,
+     1.3262
+    ],
+    "max": [
+     0.0297,
+     -0.0028,
+     1.3378
+    ]
+   }
   }
  },
  "generated": "2026-11-30T23:51:25Z",
@@ -163224,7 +163339,8 @@
   "kidney.glb",
   "male.glb",
   "perineal_f.glb",
-  "perineum.glb"
+  "perineum.glb",
+  "pericardium.glb"
  ],
  "scans": {
   "protein": "micro-protein.glb",
