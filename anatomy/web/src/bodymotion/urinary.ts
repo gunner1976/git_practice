@@ -90,8 +90,11 @@ const RIGHT_LAG_DRAWN = 0.4;
 const CALYX_M_S_DRAWN = 0.006;
 /** Blood speed is kept between these, m/s, where a mesh is drawn too thin or thick (as circulation.ts does). Drawn */
 const BLOOD_V_DRAWN: [number, number] = [0.02, 0.6];
-/** Where the sphincters sit on the urethra, metres from the bladder neck: the internal at the neck; the external (male) about where the membranous urethra lies below the prostate. The female's: at this share of her urethra. Drawn */
-const EXT_SPHINCTER_M_DRAWN = 0.035, EXT_SPHINCTER_F_SHARE_DRAWN = 0.5;
+/** Where the sphincters sit on the urethra: the internal at the bladder neck; the external at the middle of its modelled
+ *  mesh. Male: metres down the atlas's urethra from its top, measured on it by pipeline/male/build.py (the sphincter's
+ *  centre, at the apex of the prostate). Female: the share of her urethra halfway through the sphincter urethrae as
+ *  pipeline/skin/perineal_muscles.py draws it (25 to 60 % of its length, SU_SPAN_DRAWN) */
+const EXT_SPHINCTER_M = 0.0272, EXT_SPHINCTER_F_SHARE = 0.425;
 /** How big a sphincter's coloured patch is, metres across. Drawn */
 const SPHINCTER_BOX_DRAWN = 0.018;
 
@@ -205,7 +208,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
   const uLine = line([{ at: nearest(P(urethraRef), bMid) }, { tube: urethraRef }]);
   const uLen = lengthOf(uLine), uCum = cumOf(uLine);
   const atAlong = (d: number): Vec3 => { const i = uCum.findIndex((c) => c >= d); return uLine[i < 0 ? uLine.length - 1 : i]; };
-  const intSph = uLine[0], extSph = atAlong(female ? uLen * EXT_SPHINCTER_F_SHARE_DRAWN : Math.min(uLen * 0.6, EXT_SPHINCTER_M_DRAWN));
+  const intSph = uLine[0], extSph = atAlong(female ? uLen * EXT_SPHINCTER_F_SHARE : Math.min(uLen * 0.6, EXT_SPHINCTER_M));
   const sphBox = (p: Vec3): [Vec3, Vec3] => box([p], Math.min(SPHINCTER_BOX_DRAWN, uLen * 0.35) / 2);     // (no more than a third of a short urethra, so the two stay apart)
 
   // ---- nerves (left side drawn; in life both): optional, the motion stands without them
@@ -413,7 +416,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     states.push({ key: 'bladder', name: 'Filling and emptying', motion: {
       kind: 'schematic', seconds: lifeAll, shown: total, loop: true, uneven: true, span: 'One filling and emptying of the bladder',
       scale: `Each stage is shown for its own time: filling to the urge ${life(L1)} in life (shown in ${shownOf[0]} s), to ${V_VOID_DRAWN} mL ${life(L2)} (${shownOf[1]} s), deciding ${life(L3)} drawn (${shownOf[2]} s), the reflex firing ${life(L4)} drawn (${shownOf[3]} s), voiding ${life(L5)} (${shownOf[4]} s), refilling ${life(L6)} drawn (${shownOf[5]} s). Every nerve signal is drawn as one dot taking ${SIGNAL_SHOWN_DRAWN} s on screen to cross the body, which in life takes a fraction of a second.`,
-      note: `Schematic. The order of events and the pathways are those of Fowler, Griffiths and de Groat 2008 and OpenStax 25.2; the volumes are OpenStax's. The bladder's swelling is drawn as a uniform growth of this mesh, so its shape does not change as a real bladder's does, and it may touch its neighbours when full. The internal sphincter (and, on the female body, the external) has no mesh: they are coloured patches drawn on the urethra where they lie. The nerve signals run on one side only (in life both); ${nerveNote}; inside the cord and brainstem a drawn line up the central canal to the middle of the pons (the atlas has no pontine micturition centre). ${shared}`,
+      note: `Schematic. The order of events and the pathways are those of Fowler, Griffiths and de Groat 2008 and OpenStax 25.2; the volumes are OpenStax's. The bladder's swelling is drawn as a uniform growth of this mesh, so its shape does not change as a real bladder's does, and it may touch its neighbours when full. The sphincters are shown as coloured patches on the urethra: the internal (smooth muscle, at the bladder neck) has no mesh; the external, modelled on both bodies in the muscular system (round the membranous urethra in the male, the middle of the urethra in the female), has its patch on the middle of that mesh. The nerve signals run on one side only (in life both); ${nerveNote}; inside the cord and brainstem a drawn line up the central canal to the middle of the pons (the atlas has no pontine micturition centre). ${shared}`,
       phases, tracks,
     } });
   }

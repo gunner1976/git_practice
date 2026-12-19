@@ -84,6 +84,10 @@ const AXIS_SHOWN_DRAWN = 24, LH_PEAK_MIN_DRAWN = 12, LH_FALL_MIN_DRAWN = 45;
 const SHOWN_SPERMATOGENESIS_DRAWN = 12, SHOWN_EPIDIDYMIS_DRAWN = 8, SHOWN_EMISSION_DRAWN = 9, SHOWN_EJACULATION_DRAWN = 6, SHOWN_REST_DRAWN = 3;
 /** emission and ejaculation, seconds of life, for the time scale. Drawn: no source opened gives their duration */
 const EMISSION_S_DRAWN = 5, EJACULATION_S_DRAWN = 5;
+/** The first expulsive contractions of ejaculation come about 0.8 s apart (Masters and Johnson 1966, the figure textbooks
+ *  repeat; not opened): the bulbospongiosus (and the ischiocavernosus, more faintly) is lit in a pulse at that interval of
+ *  life, on the stage's time scale. Each pulse's share of the interval is drawn */
+const EJ_CONTRACTION_S = 0.8, EJ_PULSE_SHARE_DRAWN = 0.45;
 
 // ---------------------------------------------------------------- colours (linear RGB for the dots and glows; CSS for the graphs)
 const COL = {
@@ -489,6 +493,13 @@ function build(ctx: BodyCtx): BodyState[] | null {
         glow('Prostate', colourOver((t) => [...COL.prostate, 0.6 * pulse(at(2) + (at(3) - at(2)) * 0.7, at(4), 1)(t)]), 0.5),
         ...(has('Ejaculatory duct') ? [glow('Ejaculatory duct', colourOver((t) => [1, 0.8, 0.5, 0.7 * pulse(at(2) + (at(3) - at(2)) * 0.5, at(4), 1)(t)]), 0.6)] : []),
         glow('Urethra', colourOver((t) => [1, 0.8, 0.5, 0.6 * pulse(at(3) - 0.01, at(4), 1)(t)]), 0.5),
+        // the perineal muscles' rhythmic contractions (in the muscular system: lit when it is shown)
+        // (not looked for with has(): they are in the muscular system, often not loaded when this is built; the player finds them once it is)
+        ...(['Bulbospongiosus muscle', 'Ischiocavernosus muscle'] as const).map((m, k) => glow(m, colourOver((t) => {
+          if (t < at(3) || t > at(4)) return [1, 0.35, 0.25, 0];
+          const lifeS = (t - at(3)) / (at(4) - at(3)) * EJACULATION_S_DRAWN, ph = (lifeS / EJ_CONTRACTION_S) % 1;
+          return [1, 0.35, 0.25, (k ? 0.45 : 0.85) * (ph < EJ_PULSE_SHARE_DRAWN ? Math.sin(Math.PI * ph / EJ_PULSE_SHARE_DRAWN) : 0)];
+        }), 0.7)),
         { kind: 'readout', items: [
           { label: 'Days', unit: '', values: Array.from({ length: 161 }, (_, k) => { const s = (k / 160) * shown; let i = 0; while (i < 3 && s > shownAt[i + 1]) i++; const u = Math.min(1, (s - shownAt[i]) / (shownAt[i + 1] - shownAt[i])); return Math.round(life[i] + (life[i + 1] - life[i]) * u); }) },
           { label: 'Spermatogenesis', unit: 'days', text: `${SPERMATOGENESIS_D}` },
@@ -513,12 +524,12 @@ function build(ctx: BodyCtx): BodyState[] | null {
         { at: at(2) + (at(3) - at(2)) * 0.45, name: 'The glands add their fluids', frame: boxOf([mid('Prostate'), ...(has('Seminal gland') ? [mid('Seminal gland')] : [])], 0.04), from: [0.7, 0.1, -0.7],
           text: `Each ductus joins the duct of its seminal vesicle to form the ejaculatory duct, which runs through the prostate. The seminal vesicles add a fluid rich in fructose that feeds the sperm, about ${SEMINAL_SHARE} % of the semen; the seminal vesicles' fluid is also alkaline and carries the proteins (semenogelins) that make the semen clot; the prostate adds a thin, milky, slightly acidic fluid rich in citrate, zinc and the protease PSA, which liquefies the clot within 15 to 30 minutes; the bulbourethral glands (modelled, not lit in this motion) add a clear lubricating mucus before ejaculation. Sperm are only about ${SPERM_SHARE} % of the volume.` },
         { at: at(3), name: 'Ejaculation through the urethra', frame: boxOf([mid('Prostate'), tip], 0.04), from: [0.9, 0.1, 0.4],
-          text: `Rhythmic contractions of the muscles around the base of the penis (bulbospongiosus) drive the semen down the urethra and out, while the internal urethral sphincter stays shut so that none goes back into the bladder. An ejaculate is usually at least ${SEMEN_ML} mL with at least ${SPERM_EJ_M} million sperm (lower reference limits).` },
+          text: `Rhythmic contractions of the muscles around the base of the penis (bulbospongiosus, with the ischiocavernosus; skeletal muscle, pudendal nerve, S2 to S4), the first about ${EJ_CONTRACTION_S} s apart, drive the semen down the urethra and out (they pulse red when the muscular system is shown), while the internal urethral sphincter stays shut so that none goes back into the bladder. An ejaculate is usually at least ${SEMEN_ML} mL with at least ${SPERM_EJ_M} million sperm (lower reference limits).` },
       ];
       states.push({ key: 'sperm', name: 'Sperm: made and carried', motion: {
         kind: 'schematic', seconds: life[4] * 86400, shown, loop: true, uneven: true, span: 'From spermatogonium to ejaculation',
         scale: `Each stage has its own pace: spermatogenesis, ${SPERMATOGENESIS_D} days in life, is shown in ${shownSec(0)} s; the epididymis, ${EPIDIDYMIS_D} days, in ${shownSec(1)} s; emission and ejaculation, seconds in life (about ${EMISSION_S_DRAWN} s and ${EJACULATION_S_DRAWN} s are drawn: no source opened gives them), in ${shownSec(2)} s and ${shownSec(3)} s.`,
-        note: `Schematic. The path is the atlas's: the centre lines of this body's ductus deferens, ejaculatory ducts and urethra; through the testis and epididymis it is drawn (the epididymis is a coiled duct about ${EPIDIDYMIS_M} m long, drawn here as a line down the organ). The days are cited; the glands' shares are OpenStax's (the prostate's by difference). Each dot stands for many millions of sperm or a share of a gland's fluid; the order in which the glands empty is not drawn. The bulbourethral glands are not in this atlas.`,
+        note: `Schematic. The path is the atlas's: the centre lines of this body's ductus deferens, ejaculatory ducts and urethra; through the testis and epididymis it is drawn (the epididymis is a coiled duct about ${EPIDIDYMIS_M} m long, drawn here as a line down the organ). The days are cited; the glands' shares are OpenStax's (the prostate's by difference). Each dot stands for many millions of sperm or a share of a gland's fluid; the order in which the glands empty is not drawn. The bulbourethral glands are modelled (in-house, to published sizes) but not lit.`,
         phases: ordered(phases), tracks,
       } });
     }

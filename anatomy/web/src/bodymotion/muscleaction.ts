@@ -57,6 +57,16 @@ const PRIME_REST_DRAWN = 0.3, PRIME_MAX_DRAWN = 0.85, SYN_MAX_DRAWN = 0.55, ANT_
 const ECCENTRIC_SHARE_DRAWN = 0.6;
 /** after the limb is back, the eccentric glow fades to rest over this share of the cycle. Drawn */
 const ECC_FADE_DRAWN = 0.05;
+/**
+ * The heel raise (plantarflexion standing on both feet): the toes' hinge, through the metatarsal heads, carries what lies
+ * from 4 mm behind to 12 mm in front of it (as walking: ./gait.ts, TOE_EASE_DRAWN). The statics are the movement rig's
+ * (../motion.ts, setHeelRaise): 70 kg on both feet, held still; the calcaneal tendon's insertion 30 mm above the lowest point
+ * of the calcaneus at its back, and its line to a point 220 mm up the tibia and 20 mm behind it (where it leaves the calf
+ * muscles). Those places are drawn there, the forces computed: tension = ground force x its lever arm / the tendon's lever arm.
+ */
+const HEEL_RIG_DRAWN = { talus: 0.6, ballY: 0.02, ballBack: 0.008 };
+const HEEL_TOE_EASE_DRAWN = { from: -0.004, to: 0.012 }, HEEL_BODY_KG = 70, HEEL_TENDON_DRAWN = { up: 0.03, back: 0.003, calfUp: 0.22, calfBack: 0.02 };
+const TOE_BONES = ['first', 'second', 'third', 'fourth', 'fifth'].flatMap((n) => [`Proximal phalanx of ${n} finger of foot`, ...(n === 'first' ? [] : [`Middle phalanx of ${n} finger of foot`]), `Distal phalanx of ${n} finger of foot`]);
 /** the quadriceps, which pull on the kneecap */
 const QUADRICEPS = /^(Rectus femoris|Vastus (lateralis|medialis|intermedius)) muscle$/;
 /** the muscles that turn the shoulder blade upwards (lit with its turn when the arm is raised overhead) */
@@ -434,11 +444,59 @@ function colourTrack(ref: string, colour: [number, number, number], amount: numb
 }
 const rangeText = (m: Move) => (m.range ? `0–${m.range}°` : 'back to 0°');
 
+/**
+ * A heel raise on both feet: each leg's ankle turned by `ankle` (radians over the cycle, plantarflexion negative) about its
+ * talocrural axis, the toes turned back as much about the line of the metatarsal heads (so they stay flat), and the lift
+ * of the whole body that keeps the balls of the feet on the floor; with the movement rig's statics at each moment.
+ */
+function heelRaiseOf(ctx: BodyCtx, geo: Record<'l' | 'r', Geo>, ankle: Curve, sd: 'l' | 'r') {
+  const limbs: Limb[] = [], lifts: number[][] = [];
+  let tendon: number[] = [], arm0 = 0;
+  for (const side of [sd, other(sd)] as ('l' | 'r')[]) {
+    const g = geo[side], s = g.s, P = (ref: string) => ctx.points(`${ref}@${side}`);
+    const end = (B: Float32Array): Vec3 | null => { if (B.length < 9) return null; const e = least(B, (_x, _y, z) => -z); return centroid(only(B, (_x, _y, z) => z > e[2] - 0.015)); };
+    const m1 = end(P('First metatarsal bone')), m5 = end(P('Fifth metatarsal bone'));
+    const fwd = unit([g.toe[0] - g.heel[0], 0, g.toe[2] - g.heel[2]]);
+    const mtp = m1 && m5 ? { c: mid(m1, m5), axis: unit(mul(sub(m5, m1), -s)) } : { c: add(g.S.ankle, mul(fwd, 0.13)), axis: [-1, 0, 0] as Vec3 };
+    const leg = limbFor('leg', g, { 'an.df': ankle }, s);
+    const ah = leg.hinges.find((h) => h.name === 'an.df')!;
+    leg.hinges.push({ name: 'toes', centre: mtp.c, axis: mtp.axis, curve: ankle.map((a) => -a), along: fwd, ...HEEL_TOE_EASE_DRAWN });
+    const foot = leg.bones.findIndex((b) => b.parts.some((p) => p.startsWith('Bones of foot.g')));
+    leg.bones.splice(foot, 0, { parts: TOE_BONES.map((b) => `${b}@${side}`), depth: leg.hinges.length });
+    limbs.push(leg);
+    // the ball of the foot as the ankle carries it: the body is raised by as much as it would sink
+    const ball = mtp.c;
+    lifts.push(ankle.map((a) => ball[1] - turn(ball, ah.centre, ah.axis, a)[1]));
+    if (side === sd) {
+      const calc = P('Calcaneus'), tib = P('Tibia'), tal = P('Talus'), mt1 = P('First metatarsal bone'), mt5 = P('Fifth metatarsal bone');
+      if (calc.length >= 9 && tib.length >= 9 && tal.length >= 9 && mt1.length >= 9 && mt5.length >= 9) {
+        // the movement rig's own points (../motion.ts), so that the numbers are the Move tab's: the ankle 0.6 of the way up
+        // the talus, the ball of the foot at the metatarsal heads
+        const cb = bounds(calc), tb = bounds(tib), ab = bounds(tal), b1 = bounds(mt1), b5 = bounds(mt5), T = HEEL_TENDON_DRAWN;
+        const A: Vec3 = [(ab.lo[0] + ab.hi[0]) / 2, ab.lo[1] + HEEL_RIG_DRAWN.talus * (ab.hi[1] - ab.lo[1]), (ab.lo[2] + ab.hi[2]) / 2];
+        const ballR: Vec3 = [((b1.lo[0] + b1.hi[0]) / 2 + (b5.lo[0] + b5.hi[0]) / 2) / 2, HEEL_RIG_DRAWN.ballY, (b1.hi[2] + b5.hi[2]) / 2 - HEEL_RIG_DRAWN.ballBack];
+        const I0: Vec3 = [(cb.lo[0] + cb.hi[0]) / 2, cb.lo[1] + T.up, cb.lo[2] + T.back], C: Vec3 = [(tb.lo[0] + tb.hi[0]) / 2, tb.lo[1] + T.calfUp, tb.lo[2] - T.calfBack];
+        const W = HEEL_BODY_KG * 9.81 / 2;
+        { const d = unit(sub(C, I0)), r = sub(A, I0); arm0 = len([r[1] * d[2] - r[2] * d[1], r[2] * d[0] - r[0] * d[2], r[0] * d[1] - r[1] * d[0]]); }
+        tendon = ankle.map((a) => {
+          if (Math.abs(a) < 1 * DEG) return 0;                                   // flat-footed, the heel carries the weight
+          const I = turn(I0, A, X, -a), M = turn(ballR, A, X, -a), d = unit(sub(C, I));   // (about the side-to-side line, as the rig turns it)
+          const r = sub(A, I), arm = len([r[1] * d[2] - r[2] * d[1], r[2] * d[0] - r[0] * d[2], r[0] * d[1] - r[1] * d[0]]);
+          return (W * Math.abs(M[2] - A[2]) / Math.max(arm, 1e-4)) / (2 * W);   // in body weights
+        });
+      }
+    }
+  }
+  const lift = lifts[0].map((v, i) => (v + lifts[1][i]) / 2);
+  return { limbs, lift, tendon: tendon.length ? tendon : lift.map(() => 0), arm: arm0 };
+}
+
 /** the action of one muscle in one of its movements */
 function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', geo: Record<'l' | 'r', Geo>): BodyState | null {
   const g = geo[sd], s = g.s, ts = Array.from({ length: N }, (_, i) => i / (N - 1));
   if (LIMB_OF[mv.dof] === 'neck' && !g.neck) return null;
-  const { from, to } = endsOf(mv), sgn = mv.joint === 'neck' && mv.toward === 'other' ? -1 : 1;
+  const heelRaise = mv.stance?.kind === 'heel-raise';
+  const { from, to } = heelRaise ? { from: 0, to: mv.stance!.to } : endsOf(mv), sgn = mv.joint === 'neck' && mv.toward === 'other' ? -1 : 1;
   const angle = (u: number) => rep(u, from, to) * sgn;                            // degrees of the dof, positive towards `sd` for the neck
   const curves: Partial<Record<DofKey, Curve>> = { [mv.dof]: ts.map((u) => angle(u) * DEG) };
   const limbs: Limb[] = [];
@@ -454,6 +512,9 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
   const bladeDeg = (u: number) => (raise ? bladeShare(Math.max(0, angle(u))) : 0);
   const blade = raise ? ts.map((u) => bladeDeg(u) * DEG) : undefined;
   limbs.push(limbFor(kind, g, curves, s, { blade }));
+  // a heel raise: both feet, the toes kept flat, the body lifted so that the balls of the feet stay on the floor
+  const heel = heelRaise ? heelRaiseOf(ctx, geo, ts.map((u) => angle(u) * DEG), sd) : null;
+  if (heel) { limbs.length = 0; limbs.push(...heel.limbs); }
   if (mv.helper?.other) {
     const hp = mv.helper, og = geo[other(sd)];
     limbs.push(limbFor(LIMB_OF[hp.dof], og, { [hp.dof]: ts.map((u) => helperOn(u) * hp.deg * DEG) }, og.s));
@@ -463,6 +524,9 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
   const hinge = limbs[0].hinges.find((h) => h.name === mv.dof)!;
   const distalDir: Vec3 = hinge.along ?? (kind === 'arm' ? unit(sub(g.S.elbow, g.S.shoulder)) : kind === 'leg' ? unit(sub(g.S.knee, g.S.hip)) : [0, 1, 0]);
   const lengthAt = (a: Vec3, b: Vec3, u: number, w?: Who): [Vec3, Vec3] => {
+    // (a heel raise: the calf's muscle bellies end above the ankle, on the calcaneal tendon; the muscle-tendon unit
+    //  shortens by the tendon's lever arm times the angle, given here to the lower end of the belly)
+    if (heel && heel.arm > 0 && w && (w.m.prime.includes(mv.key) || (w.m.assist ?? []).includes(mv.key))) { const lowA = a[1] < b[1], d = unit(lowA ? sub(b, a) : sub(a, b)), t = heel.arm * Math.abs(angle(u)) * DEG; return lowA ? [add(a, mul(d, t)), b] : [a, add(b, mul(d, t))]; }
     const th = (angle(u) - bladeDeg(u)) * DEG, c = hinge.centre, ax = unit(hinge.axis);   // (raising the arm: the muscles on the blade shorten by the shoulder joint's share only)
     // (the quadriceps pull on the kneecap: as the knee bends they lengthen by the way the kneecap glides down the femur, not by the turn of the shank)
     if (hinge.name === 'kn.flex' && g.patella && w && w.m.parts.some((p) => QUADRICEPS.test(p))) {
@@ -474,7 +538,7 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
     return [ta, tb];
   };
   // who is lit: the muscle chosen, the others that make the movement, the antagonists
-  const self: Who = { m: entry, sd }, both: Who[] = entry.both?.includes(mv.key) ? [{ m: entry, sd: other(sd) }] : [];
+  const self: Who = { m: entry, sd }, both: Who[] = entry.both?.includes(mv.key) || heelRaise ? [{ m: entry, sd: other(sd) }] : [];
   const same = [...movers(mv, sd, true), ...movers(mv, sd, false)].filter((w) => !(w.m === entry && (w.sd === sd || both.length)));
   const opp = opposite(mv, sd), ant = movers(opp.mv, opp.sd, true);
   const antagonists = (ant.length ? ant : movers(opp.mv, opp.sd, false)).filter((w) => w.m !== entry || w.sd !== sd);
@@ -484,7 +548,7 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
   // the muscle chosen: concentric while it lifts, held, then (against gravity) still working as it lengthens to lower the limb
   const ecc = mv.gravity === 'against', [, , kc, kd] = KEYS_DRAWN;
   const act = (u: number) => (!ecc || u < kc ? progress(u) : u < kd ? ECCENTRIC_SHARE_DRAWN + (1 - ECCENTRIC_SHARE_DRAWN) * (1 - mj((u - kc) / (ECC_FADE_DRAWN))) : ECCENTRIC_SHARE_DRAWN * (1 - mj((u - kd) / ECC_FADE_DRAWN)));
-  const tracks: Track[] = [{ kind: 'limbs', limbs } as LimbsTrack];
+  const tracks: Track[] = [{ kind: 'limbs', limbs, ...(heel ? { lift: heel.lift } : {}) } as LimbsTrack];
   if (blade) { const c = clavicleTrack(g, blade); if (c) tracks.push(c); }
   const boneLines: [Vec3, Vec3][] = kind === 'arm' ? [[g.S.shoulder, g.S.elbow], [g.S.elbow, g.S.wrist]] : kind === 'leg' ? [[g.S.hip, g.S.knee], [g.S.knee, g.S.ankle]] : [];
   // (a muscle that turns the blade does not cross the shoulder joint: its change of length is not the joint's, and is not drawn)
@@ -508,40 +572,42 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
     ...(knee && g.patella ? [{ label: 'Kneecap, glide down the femur', unit: 'mm', values: knee.map((v) => patellaTravel(g.patella!, v) * 1000) }] as Readout[] : []),
     ...(knee ? [{ label: 'Tibia, internal rotation', unit: '°', values: knee.map((v) => tibialRotation(v / DEG, g.sex)), digits: 1 }] as Readout[] : []),
     ...(mv.joint === 'elbow' ? [{ label: 'Carrying angle at rest (this body)', unit: '°', text: g.elbow.carrying.toFixed(0) }] as Readout[] : []),
+    ...(heel ? [{ label: 'Body raised', unit: 'mm', values: heel.lift.map((v) => v * 1000) }, { label: 'Calcaneal tendon, each (70 kg, held still)', unit: '× body weight', values: heel.tendon, digits: 1 }] as Readout[] : []),
     ...(dL.length ? [{ label: `${entry.name.replace(/ \(.*\)$/, '').replace(/,.*$/, '')}, end to end`, unit: 'mm', values: dL.map((v) => v * 1000), sign: true } as Readout] : []),
     { label: `Normal range (${lower(mv.name.replace(/^(Shoulder|Elbow|Forearm|Wrist|Hip|Knee|Ankle|Foot|Neck) /, ''))})`, unit: '', text: rangeText(mv) },
     { label: 'Shown', unit: '°', text: `${Math.abs(from)} → ${Math.abs(to)}` },
   ];
   tracks.length = 0; tracks.push(...kept);
-  tracks.push({ kind: 'readout', items, note: `The angle is the joint's, as shown (${Math.abs(from)}° to ${Math.abs(to)}°); the normal range is the AAOS value.${raise ? ' The shoulder blade\'s share follows the 2:1 rhythm.' : ''}${knee ? ' The kneecap\'s glide is computed on this body (its tilt from Hamai 2013; it stays on this femur\'s surface); the tibia\'s rotation is from in-vivo measurements (Leszko 2011).' : ''} The change in length is computed on this body between the two ends of the muscle's mesh as the joint turns (a straight line, not the path round the bone): it drives how much the muscle thickens.` } as Track);
+  tracks.push({ kind: 'readout', items, note: `The angle is the joint's, as shown (${Math.abs(from)}° to ${Math.abs(to)}°); the normal range is the AAOS value.${raise ? ' The shoulder blade\'s share follows the 2:1 rhythm.' : ''}${knee ? ' The kneecap\'s glide is computed on this body (its tilt from Hamai 2013; it stays on this femur\'s surface); the tibia\'s rotation is from in-vivo measurements (Leszko 2011).' : ''} The change in length is computed on this body between the two ends of the muscle's mesh as the joint turns (a straight line, not the path round the bone): it drives how much the muscle thickens.${heel ? ' The body\'s rise is computed on this body (the balls of the feet kept on the floor as the ankles turn); the tendon\'s tension is the movement rig\'s statics for 70 kg on both feet, held still at each angle (moving adds a little, not drawn).' : ''}` } as Track);
   tracks.push({ kind: 'trace', title: JOINT_LABEL[mv.joint], x: { label: 'Repetition', unit: '%', min: 0, max: 100 }, y: { label: 'angle', unit: '°', min: Math.min(0, from * sgn, to * sgn) - 10, max: Math.max(0, from * sgn, to * sgn) + 10 }, height: 84,
     marks: [{ y: 0, label: '' }, ...(mv.range ? [{ y: mv.sign * mv.range * sgn, label: `normal ${mv.sign * mv.range > 0 ? '' : '−'}${mv.range}°` }] : [])],
     series: [{ name: mv.name, color: COLS[0], values: ts.map(angle) }, ...(raise ? [{ name: 'shoulder blade', color: COLS[1], values: ts.map(bladeDeg) }] : [])] } as TraceTrack);
-  const primeN = named(movers(mv, sd, true)), synN = named([...syn, ...rotators]).filter((n) => n !== entry.name.replace(/ \(.*\)$/, '')), antN = named(antL);
+  const primeN = named(movers(mv, sd, true)), synN = named([...syn, ...rotators]).filter((n) => n !== entry.name.replace(/ \(.*\)$/, '') && !primeN.includes(n)), antN = named(antL);
   const isPrime = entry.prime.includes(mv.key);
   const toWord = mv.joint === 'neck' && mv.toward ? ` to the ${sideName}` : '';
-  const shown = mv.why ? ` (${mv.why})` : '';
+  const shown = heel ? '' : mv.why ? ` (${mv.why})` : '';
   // seen from behind if the muscle lies behind the joint's centre (the glutei, the hamstrings, the rotator cuff at the back)
   const own = centroid(new Float32Array(entry.parts.flatMap((p) => Array.from(ctx.points(`${p}@${sd}`, 400)))));
   const jc = kind === 'neck' ? g.neck!.low : { shoulder: g.S.shoulder, elbow: g.S.elbow, forearm: g.S.elbow, wrist: g.S.wrist, hip: g.S.hip, knee: g.S.knee, ankle: g.S.ankle, neck: g.S.shoulder }[mv.joint];
   const view = viewOf(mv, s, own[2] < jc[2] - 0.005);
   const short = entry.name.replace(/ \(.*\)$/, '');
   const antWords = antN.length ? `the antagonist${antN.length > 1 ? 's' : ''} (${list(antN)})` : 'the opposing muscles';
-  const gravityNote = mv.gravity === 'with' ? ` As shown, standing, gravity makes this movement: ${antWords} lengthen${antN.length > 1 ? '' : 's'} under control (eccentric) and ${short} is quiet. ${short} makes it concentrically, as lit here, only against resistance: for example rising onto the toes (the calf), pushing up from a chair (the quadriceps), a press (the triceps), a pull-down (latissimus and pectoralis), or lifting the head from a pillow (the neck), so that the movement lifts the part or the body against gravity.` : '';
+  const gravityNote = mv.gravity === 'with' ? ` As shown, standing, gravity makes this movement: ${antWords} lengthen${antN.length > 1 ? '' : 's'} under control (eccentric) and ${short} is quiet. ${short} makes it concentrically, as lit here, only against a load${mv.resist ? `: ${mv.resist}` : ''}.` : mv.gravityWhy ? ` ${mv.gravityWhy}.` : '';
+  const heelNote = heel ? ` Standing, this lifts the whole body: both calves (gastrocnemius and soleus, the triceps surae) work, the heels rise and the body goes up onto the balls of the feet, ${(Math.max(...heel.lift) * 1000).toFixed(0)} mm by ${Math.abs(to)}° on this body, each calcaneal tendon pulling with up to ${Math.max(...heel.tendon).toFixed(1)} times body weight as the heel leaves the floor (its lever arm about the ankle is shorter than the ground's on the ball of the foot; higher up, the ball comes back under the ankle and the pull falls, to ${heel.tendon[Math.round((N - 1) * KEYS_DRAWN[1])].toFixed(1)} at ${Math.abs(to)}°: the Move tab's heel raise gives the same). The toes bend back at their bases and stay on the floor. As walking's push-off, and the reason the calf is so strong.` : '';
   const kneeNote = knee ? ` The tibia also turns inwards on the femur as the knee bends (most in the first 30°; ${tibialRotation(Math.abs(to), g.sex).toFixed(0)}° by ${Math.abs(to)}°): read the other way, as the knee straightens, it turns outwards and locks (the screw-home mechanism; popliteus unlocks it). The kneecap glides down the femoral groove on its ligament${g.patella ? ` (${(patellaTravel(g.patella, Math.abs(to) * DEG) * 1000).toFixed(0)} mm by ${Math.abs(to)}°)` : ''}, tilting two thirds as far as the knee bends (Hamai 2013).` : '';
   const elbowNote = mv.joint === 'elbow' && g.elbow.measured ? ` The elbow bends about the line through the trochlea and the capitulum, which is not square to the humerus: straight, the forearm angles out (${g.elbow.carrying.toFixed(0)}° on this body, the carrying angle); bent, it comes up onto the arm.` : '';
   const bladeNote = raise ? ` Past 30°, the shoulder blade turns upwards on the chest (serratus anterior and trapezius), 2° for every 3° at the shoulder joint (a simplification of Inman's variable setting phase, then roughly 2:1 of joint to blade): ${bladeShare(Math.abs(to)).toFixed(0)}° of the ${Math.abs(to)}°.` : '';
   const phases: MotionPhase[] = [
     { at: 0, name: from || mv.helper ? 'Getting into position' : 'Ready', look: [...LOOK[mv.joint](sd), ...entry.parts.map((p) => `${p}@${sd}`)], from: view,
-      text: `${entry.name} (${sideWord(sd)}), ${isPrime ? 'a prime mover' : 'a helper (synergist)'} of ${lower(mv.name)}${toWord}. ${from ? `The joint is first placed at ${Math.abs(from)}°, passively, so that the movement has room.` : 'The joint starts at rest, in the anatomical position.'}${helperText} Gold: this muscle; green: the others that make the same movement; blue: the antagonists.` },
+      text: `${entry.name} (${sideWord(sd)}), ${isPrime ? 'a prime mover' : 'a helper (synergist)'} of ${lower(mv.name)}${toWord}. ${from ? `The joint is first placed at ${Math.abs(from)}°, passively, so that the movement has room.` : 'The joint starts at rest, in the anatomical position.'}${heel ? ` It is ${mv.stance!.why}.` : ''}${helperText} Gold: this muscle; green: the others that make the same movement; blue: the antagonists.` },
     { at: KEYS_DRAWN[0], name: mv.gravity === 'with' ? 'Contraction against resistance (concentric)' : 'Contraction (concentric)',
-      text: `${short} contracts and shortens, pulling its insertion (${lower(entry.insertion)}) towards its origin (${lower(entry.origin)}): ${lower(mv.name)}${toWord} from ${Math.abs(from)}° to ${Math.abs(to)}°${shown}. ${primeN.length ? `Prime mover${primeN.length > 1 ? 's' : ''}: ${list(primeN)}.` : ''}${synN.length ? ` Helping: ${list(synN)}.` : ''} ${antN.length ? `The antagonist${antN.length > 1 ? 's' : ''}, ${list(antN)}, relax${antN.length > 1 ? '' : 'es'} and ${antN.length > 1 ? 'are' : 'is'} stretched (reciprocal inhibition: the spinal cord damps them as the prime mover fires).` : ''}${bladeNote}${kneeNote}${elbowNote}${gravityNote}` },
+      text: `${short} contracts and shortens, pulling its insertion (${lower(entry.insertion)}) towards its origin (${lower(entry.origin)}): ${lower(mv.name)}${toWord} from ${Math.abs(from)}° to ${Math.abs(to)}°${shown}. ${primeN.length ? `Prime mover${primeN.length > 1 ? 's' : ''}: ${list(primeN)}.` : ''}${synN.length ? ` Helping: ${list(synN)}.` : ''} ${antN.length ? `The antagonist${antN.length > 1 ? 's' : ''}, ${list(antN)}, relax${antN.length > 1 ? '' : 'es'} and ${antN.length > 1 ? 'are' : 'is'} stretched (reciprocal inhibition: the spinal cord damps them as the prime mover fires).` : ''}${bladeNote}${kneeNote}${elbowNote}${heelNote}${gravityNote}` },
     { at: KEYS_DRAWN[1], name: ecc ? 'Holding (isometric)' : 'End of the range',
-      text: `The joint is at ${Math.abs(to)}°. The normal range of ${lower(mv.name)} is ${rangeText(mv)} (AAOS); a real person's varies with age, sex and training. ${onBlade ? '' : 'The muscle is at its shortest and thickest: its volume is kept, so its girth grows as it shortens.'}${ecc ? ' Holding the limb up against gravity, it still works, without changing length (isometric).' : ''}` },
+      text: `The joint is at ${Math.abs(to)}°. The normal range of ${lower(mv.name)} is ${rangeText(mv)} (AAOS); a real person's varies with age, sex and training. ${onBlade ? '' : 'The muscle is at its shortest and thickest: its volume is kept, so its girth grows as it shortens.'}${ecc ? ` Holding the ${heel ? 'body' : 'limb'} up against gravity, it still works, without changing length (isometric).` : ''}` },
     ecc ? { at: KEYS_DRAWN[2], name: 'Lowering (eccentric)',
-      text: `Gravity now brings the limb back, and ${short} keeps working while it lengthens, so that the joint returns slowly: an eccentric contraction (gold, dimmer, and thinning as it lengthens). For the same load a lengthening muscle needs less activation, with lower firing rates (Duchateau and Enoka 2016); how much dimmer is drawn. ${antN.length ? `${list(antN)} stay${antN.length > 1 ? '' : 's'} quiet.` : ''} Only when the limb is back at rest does it relax.` }
+      text: `Gravity now brings the ${heel ? 'body down (the heels are lowered)' : 'limb back'}, and ${short} keeps working while it lengthens, so that the joint returns slowly: an eccentric contraction (gold, dimmer, and thinning as it lengthens). For the same load a lengthening muscle needs less activation, with lower firing rates (Duchateau and Enoka 2016); how much dimmer is drawn. ${antN.length ? `${list(antN)} stay${antN.length > 1 ? '' : 's'} quiet.` : ''} Only when the ${heel ? 'heels are down' : 'limb is back at rest'} does it relax.` }
       : { at: KEYS_DRAWN[2], name: 'Relaxation',
-      text: mv.gravity === 'with' ? `${short} relaxes. Standing, the way back is against gravity, so ${antWords} shorten${antN.length > 1 ? '' : 's'} to bring the joint back (concentric).` : `${short} relaxes, and ${antWords} bring${antN.length > 1 ? '' : 's'} the joint back; in the standing position gravity neither makes nor resists this movement much.` },
+      text: mv.gravity === 'with' ? `${short} relaxes. Standing, the way back is against gravity, so ${antWords} shorten${antN.length > 1 ? '' : 's'} to bring the joint back (concentric).` : `${short} relaxes, and ${antWords} bring${antN.length > 1 ? '' : 's'} the joint back${mv.gravityWhy ? '' : '; in the standing position gravity neither makes nor resists this movement much'}.` },
   ];
   const note = `Schematic: the joint's end angles are the normal ranges of motion (AAOS), applied at joint centres measured on this body; the way between them follows the minimum-jerk profile of voluntary movement (Flash and Hogan 1985); the tempo, the glow and the shape of the bulge are drawn, the size of the bulge computed from the change in the muscle's length. Simplified: one joint at a time${mv.helper ? ' (with the helper position named in the first step)' : ''}; bones turn whole about fixed centres${raise ? '; the shoulder blade turns about one fixed axis, not along the curve of the ribs, and the collar bone follows it' : ''}${knee ? '; the knee bends about one fixed axis, with the tibia\'s turn and the kneecap\'s glide added, not the condyles\' rolling and sliding' : ''}${mv.joint === 'ankle' && mv.dof === 'an.inv' ? '; inversion and eversion are one turn about the subtalar axis (van den Bogert 1994), the talus staying in the ankle; the midfoot joints\' share is not separated' : ''}${mv.joint === 'neck' ? '; the neck turns at two levels, each by half' : ''}; tendons do not slide and muscles do not slide over one another, so near the end of a range soft tissue may pass into its neighbour; the muscle's change of length is a straight line between its ends. ${ctx.sex === 'f' ? 'The female body is given the same angles (the tibia\'s rotation is the women\'s mean).' : ''}`;
   const motion: Motion = { kind: 'schematic', seconds: REP_SECONDS_DRAWN, shown: REP_SHOWN_DRAWN, loop: true, span: `One slow repetition of ${lower(mv.name)}`, scale: 'The tempo is drawn: a muscle can move the joint much faster (a throw) or more slowly.', note, phases, tracks };

@@ -16406,8 +16406,8 @@
    "order": 3,
    "budget": 520000,
    "source": "MuscularSystem100.fbx",
-   "meshes": 613,
-   "tris": 531138,
+   "meshes": 627,
+   "tris": 541554,
    "bytes": 51643080,
    "excluded": [
     {
@@ -21816,8 +21816,8 @@
    "order": 9,
    "budget": 40000,
    "source": "VisceralSystem100.fbx",
-   "meshes": 55,
-   "tris": 306066,
+   "meshes": 56,
+   "tris": 306386,
    "bytes": 7161476,
    "excluded": [],
    "landmarks": [
@@ -74010,7 +74010,7 @@
    "source_material": "Tendon, Orbicularis/Constrictor",
    "optional": false,
    "tris_source": 202,
-   "description": "The external anal sphincter (or sphincter ani externus ) is a flat plane of skeletal muscle fibers, elliptical in shape and intimately adherent to the skin surrounding the margin of the anus. == Anatomy == The external anal sphincter measures about 8 to 10 cm in length, from its anterior to its posterior extremity, and is about 2.5 cm opposite the anus, the sphincter muscle retracts on defecating. It consists of two layers: superficial and deep. The superficial layer, constitutes the main portion of the muscle, and arises from a narrow tendinous band, the anococcygeal raphe, which stretches from the tip of the coccyx to the posterior margin of the anus; it forms two flattened planes of muscular tissue, which encircle the anus and meet in front to be inserted into the central tendinous point of the perineum, joining with the superficial transverse perineal muscle, the levator ani, and the bulbospongiosus muscle also known as the bulbocavernosus. The deeper layer forms a complete sphincter to the anal canal. Its fibers surround the canal, closely applied to the internal anal sphincter, and in front blend with the other muscles at the central point of the perineum. In a considerable proportion of cases the fibers decussate in front of the anus, and are continuous with the superficial transverse perineal muscle. Posteriorly, they are not attached to the coccyx, but are continuous with those of the opposite side behind the anal canal. The upper edge of the muscle is ill-defined, since fibers are given off from it to join the levator ani. == Actions == (1) Like other muscles, it is always in a state of tonic contraction, and having no antagonistic muscle it keeps the anal canal and orifice shut. (2) It can be put into a condition of greater contraction under the influence of the will, so as more firmly to occlude the anal aperture, in expiratory efforts unconnected with defecation. (3) Taking its fixed point at the coccyx, it helps to fix the central point of the perineum, so that the bulbospongiosus muscle may act from this fixed point. https://en.wikipedia.org/wiki/External_anal_sphincter",
+   "description": "Skeletal muscle in subcutaneous, superficial and deep parts round the lower anal canal, outside the internal sphincter, from the anococcygeal body behind to the perineal body in front, where it meets the bulbospongiosus and the superficial transverse perineal muscles. It is voluntary: it keeps the anal canal closed, contracts in the anal (wink) reflex and when abdominal pressure rises, and relaxes at will in defecation. Inferior rectal (anal) nerve, of the pudendal nerve, S2 to S4. In childbirth a tear into it is third degree (an obstetric anal sphincter injury, OASI), and one through the anal lining as well fourth degree; a mediolateral episiotomy is angled away from it. Atlas model (Z-Anatomy, from BodyParts3D); this text is ours, replacing the atlas's, which was garbled.",
    "bbox": {
     "min": [
      -0.0121,
@@ -74045,7 +74045,7 @@
    "source_material": "Tendon, Orbicularis/Constrictor",
    "optional": false,
    "tris_source": 202,
-   "description": "The external anal sphincter (or sphincter ani externus ) is a flat plane of skeletal muscle fibers, elliptical in shape and intimately adherent to the skin surrounding the margin of the anus. == Anatomy == The external anal sphincter measures about 8 to 10 cm in length, from its anterior to its posterior extremity, and is about 2.5 cm opposite the anus, the sphincter muscle retracts on defecating. It consists of two layers: superficial and deep. The superficial layer, constitutes the main portion of the muscle, and arises from a narrow tendinous band, the anococcygeal raphe, which stretches from the tip of the coccyx to the posterior margin of the anus; it forms two flattened planes of muscular tissue, which encircle the anus and meet in front to be inserted into the central tendinous point of the perineum, joining with the superficial transverse perineal muscle, the levator ani, and the bulbospongiosus muscle also known as the bulbocavernosus. The deeper layer forms a complete sphincter to the anal canal. Its fibers surround the canal, closely applied to the internal anal sphincter, and in front blend with the other muscles at the central point of the perineum. In a considerable proportion of cases the fibers decussate in front of the anus, and are continuous with the superficial transverse perineal muscle. Posteriorly, they are not attached to the coccyx, but are continuous with those of the opposite side behind the anal canal. The upper edge of the muscle is ill-defined, since fibers are given off from it to join the levator ani. == Actions == (1) Like other muscles, it is always in a state of tonic contraction, and having no antagonistic muscle it keeps the anal canal and orifice shut. (2) It can be put into a condition of greater contraction under the influence of the will, so as more firmly to occlude the anal aperture, in expiratory efforts unconnected with defecation. (3) Taking its fixed point at the coccyx, it helps to fix the central point of the perineum, so that the bulbospongiosus muscle may act from this fixed point. https://en.wikipedia.org/wiki/External_anal_sphincter",
+   "description": "Skeletal muscle in subcutaneous, superficial and deep parts round the lower anal canal, outside the internal sphincter, from the anococcygeal body behind to the perineal body in front, where it meets the bulbospongiosus and the superficial transverse perineal muscles. It is voluntary: it keeps the anal canal closed, contracts in the anal (wink) reflex and when abdominal pressure rises, and relaxes at will in defecation. Inferior rectal (anal) nerve, of the pudendal nerve, S2 to S4. In childbirth a tear into it is third degree (an obstetric anal sphincter injury, OASI), and one through the anal lining as well fourth degree; a mediolateral episiotomy is angled away from it. Atlas model (Z-Anatomy, from BodyParts3D); this text is ours, replacing the atlas's, which was garbled.",
    "bbox": {
     "min": [
      0.0,
@@ -147702,9 +147702,9 @@
     "Male genital system.g",
     "Genital systems.g"
    ],
-   "tissue": "mucosa",
+   "tissue": "fascia",
    "tissues": [
-    "mucosa"
+    "fascia"
    ],
    "source_material": "Mucosa",
    "optional": false,
@@ -147723,7 +147723,12 @@
     ]
    },
    "tris": 1356,
-   "file": "male.glb"
+   "file": "male.glb",
+   "color": [
+    0.8,
+    0.82,
+    0.86
+   ]
   },
   "testis-l": {
    "id": "testis-l",
@@ -147737,9 +147742,9 @@
     "Male genital system.g",
     "Genital systems.g"
    ],
-   "tissue": "mucosa",
+   "tissue": "fascia",
    "tissues": [
-    "mucosa"
+    "fascia"
    ],
    "source_material": "Mucosa",
    "optional": false,
@@ -147758,7 +147763,12 @@
     ]
    },
    "tris": 1356,
-   "file": "male.glb"
+   "file": "male.glb",
+   "color": [
+    0.8,
+    0.82,
+    0.86
+   ]
   },
   "epididymis-r": {
    "id": "epididymis-r",
@@ -161637,13 +161647,13 @@
    "sex": "m",
    "bbox": {
     "min": [
-     -0.0329,
-     -0.0732,
-     0.7016
+     -0.0373,
+     -0.0746,
+     0.6989
     ],
     "max": [
-     0.0329,
-     -0.0298,
+     0.0371,
+     -0.0303,
      0.7821
     ]
    }
@@ -161736,7 +161746,7 @@
    "optional": false,
    "tris_source": 8160,
    "tris": 8160,
-   "description": "A net of 8 to 10 veins from the testis that wind round the testicular artery in the spermatic cord and join, near the inguinal ring, into the testicular vein. The cooler venous blood takes heat from the arterial blood running down beside it (countercurrent exchange), so the testis is about 2 to 3 \u00b0C below core temperature. Dilated, twisted veins here are a varicocele, far commoner on the left, whose testicular vein enters the left renal vein at a right angle. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Each vein about 1.6 mm across.",
+   "description": "A net of 8 to 12 veins from the testis that wind round the testicular artery in the spermatic cord; in the inguinal canal they merge into three or four veins, which form the testicular vein above the deep inguinal ring. The cooler venous blood takes heat from the arterial blood running down beside it (countercurrent exchange), so the testis is about 2 to 3 \u00b0C below core temperature. Dilated, twisted veins here are a varicocele, far commoner on the left, whose testicular vein enters the left renal vein at a right angle. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Each vein about 1.6 mm across.",
    "file": "male.glb",
    "sex": "m",
    "bbox": {
@@ -161808,7 +161818,7 @@
    "optional": false,
    "tris_source": 8160,
    "tris": 8160,
-   "description": "A net of 8 to 10 veins from the testis that wind round the testicular artery in the spermatic cord and join, near the inguinal ring, into the testicular vein. The cooler venous blood takes heat from the arterial blood running down beside it (countercurrent exchange), so the testis is about 2 to 3 \u00b0C below core temperature. Dilated, twisted veins here are a varicocele, far commoner on the left, whose testicular vein enters the left renal vein at a right angle. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Each vein about 1.6 mm across.",
+   "description": "A net of 8 to 12 veins from the testis that wind round the testicular artery in the spermatic cord; in the inguinal canal they merge into three or four veins, which form the testicular vein above the deep inguinal ring. The cooler venous blood takes heat from the arterial blood running down beside it (countercurrent exchange), so the testis is about 2 to 3 \u00b0C below core temperature. Dilated, twisted veins here are a varicocele, far commoner on the left, whose testicular vein enters the left renal vein at a right angle. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Each vein about 1.6 mm across.",
    "file": "male.glb",
    "sex": "m",
    "bbox": {
@@ -162073,6 +162083,558 @@
      -0.0026,
      0.0037,
      0.8107
+    ]
+   }
+  },
+  "perineal-body-f": {
+   "id": "perineal-body-f",
+   "name": "Perineal body",
+   "source_name": "Perineal body (female)",
+   "side": null,
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "tendon",
+   "tissues": [
+    "tendon"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 320,
+   "tris": 320,
+   "description": "The central tendon of the perineum: a knot of fibrous tissue and muscle between the vaginal opening and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet. It supports the back wall of the vagina and the pelvic floor. It is stretched and often torn in childbirth: a tear into it is second degree, one into the external anal sphincter third degree (obstetric anal sphincter injury, OASI), and an episiotomy is a cut made to widen the outlet, usually mediolateral (at 60 degrees from the midline) so that it runs away from the sphincter. A short or torn perineal body goes with prolapse of the back wall of the vagina. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Its height and front-to-back length are the means measured by ultrasound in nulliparous women (22.5 and 17.4 mm, Asfour et al. 2020); its width is drawn.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0066,
+     0.0167,
+     0.7328
+    ],
+    "max": [
+     0.0066,
+     0.0313,
+     0.7553
+    ]
+   }
+  },
+  "bulbospongiosus-muscle-l-f": {
+   "id": "bulbospongiosus-muscle-l-f",
+   "name": "Bulbospongiosus muscle",
+   "source_name": "Bulbospongiosus muscle (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 2012,
+   "tris": 2012,
+   "description": "In the female the bulbospongiosus is in two halves, one each side of the vaginal opening (the halves meet in the male under the bulb of the penis). Each runs from the perineal body forwards over the bulb of the vestibule and the greater vestibular (Bartholin's) gland to the body of the clitoris. It narrows the vaginal opening (a weak sphincter of the vagina), presses blood from the bulb into the clitoris in arousal, and contracts rhythmically in orgasm. Pudendal nerve (perineal branch), S2 to S4. It is cut by a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 2.5 mm thick over this body's modelled bulb.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0003,
+     -0.0316,
+     0.7285
+    ],
+    "max": [
+     0.0224,
+     0.0085,
+     0.7503
+    ]
+   }
+  },
+  "ischiocavernosus-muscle-l-f": {
+   "id": "ischiocavernosus-muscle-l-f",
+   "name": "Ischiocavernosus muscle",
+   "source_name": "Ischiocavernosus muscle (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1580,
+   "tris": 1580,
+   "description": "Covers the crus of the clitoris, from the ischial tuberosity and the ischiopubic ramus forwards to the body of the clitoris. It holds blood in the erectile tissue in arousal. Smaller in the female than in the male. Pudendal nerve (perineal branch), S2 to S4. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 2.0 mm thick over this body's modelled crus.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0006,
+     -0.0249,
+     0.7356
+    ],
+    "max": [
+     0.0244,
+     -0.0042,
+     0.7484
+    ]
+   }
+  },
+  "superficial-transverse-perineal-muscle-l-f": {
+   "id": "superficial-transverse-perineal-muscle-l-f",
+   "name": "Superficial transverse perineal muscle",
+   "source_name": "Superficial transverse perineal muscle (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 208,
+   "tris": 208,
+   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane. With its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Its fibres are cut in a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 41 mm long on this body.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0044,
+     0.0068,
+     0.7367
+    ],
+    "max": [
+     0.0453,
+     0.0273,
+     0.7418
+    ]
+   }
+  },
+  "deep-transverse-perineal-muscle-l-f": {
+   "id": "deep-transverse-perineal-muscle-l-f",
+   "name": "Deep transverse perineal muscle",
+   "source_name": "Deep transverse perineal muscle (female)",
+   "side": "l",
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 208,
+   "tris": 208,
+   "description": "A thin sheet above the perineal membrane, in the deep perineal pouch, from the ischial ramus to the perineal body and the side of the vagina. In women it is thin and largely smooth muscle; its existence as a separate muscle is debated. Pudendal nerve (perineal branch), S2 to S4. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn as a band 8 mm wide, 8 mm above the superficial one.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     0.0021,
+     -0.0056,
+     0.7454
+    ],
+    "max": [
+     0.0356,
+     0.0269,
+     0.7529
+    ]
+   }
+  },
+  "bulbospongiosus-muscle-r-f": {
+   "id": "bulbospongiosus-muscle-r-f",
+   "name": "Bulbospongiosus muscle",
+   "source_name": "Bulbospongiosus muscle (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 2012,
+   "tris": 2012,
+   "description": "In the female the bulbospongiosus is in two halves, one each side of the vaginal opening (the halves meet in the male under the bulb of the penis). Each runs from the perineal body forwards over the bulb of the vestibule and the greater vestibular (Bartholin's) gland to the body of the clitoris. It narrows the vaginal opening (a weak sphincter of the vagina), presses blood from the bulb into the clitoris in arousal, and contracts rhythmically in orgasm. Pudendal nerve (perineal branch), S2 to S4. It is cut by a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 2.5 mm thick over this body's modelled bulb.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0246,
+     -0.0316,
+     0.7285
+    ],
+    "max": [
+     -0.0003,
+     0.0085,
+     0.7503
+    ]
+   }
+  },
+  "ischiocavernosus-muscle-r-f": {
+   "id": "ischiocavernosus-muscle-r-f",
+   "name": "Ischiocavernosus muscle",
+   "source_name": "Ischiocavernosus muscle (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 1580,
+   "tris": 1580,
+   "description": "Covers the crus of the clitoris, from the ischial tuberosity and the ischiopubic ramus forwards to the body of the clitoris. It holds blood in the erectile tissue in arousal. Smaller in the female than in the male. Pudendal nerve (perineal branch), S2 to S4. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 2.0 mm thick over this body's modelled crus.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0248,
+     -0.0243,
+     0.7363
+    ],
+    "max": [
+     0.0006,
+     -0.0031,
+     0.7484
+    ]
+   }
+  },
+  "superficial-transverse-perineal-muscle-r-f": {
+   "id": "superficial-transverse-perineal-muscle-r-f",
+   "name": "Superficial transverse perineal muscle",
+   "source_name": "Superficial transverse perineal muscle (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 208,
+   "tris": 208,
+   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane. With its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Its fibres are cut in a mediolateral episiotomy and torn in second-degree tears. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 41 mm long on this body.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0449,
+     0.0063,
+     0.737
+    ],
+    "max": [
+     -0.0044,
+     0.0273,
+     0.7425
+    ]
+   }
+  },
+  "deep-transverse-perineal-muscle-r-f": {
+   "id": "deep-transverse-perineal-muscle-r-f",
+   "name": "Deep transverse perineal muscle",
+   "source_name": "Deep transverse perineal muscle (female)",
+   "side": "r",
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 208,
+   "tris": 208,
+   "description": "A thin sheet above the perineal membrane, in the deep perineal pouch, from the ischial ramus to the perineal body and the side of the vagina. In women it is thin and largely smooth muscle; its existence as a separate muscle is debated. Pudendal nerve (perineal branch), S2 to S4. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn as a band 8 mm wide, 8 mm above the superficial one.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0314,
+     -0.009,
+     0.7453
+    ],
+    "max": [
+     -0.0018,
+     0.0265,
+     0.7538
+    ]
+   }
+  },
+  "external-urethral-sphincter-f": {
+   "id": "external-urethral-sphincter-f",
+   "name": "External urethral sphincter",
+   "source_name": "External urethral sphincter (female)",
+   "side": null,
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 640,
+   "tris": 640,
+   "description": "The voluntary (striated) sphincter of the urethra: in the female, the sphincter urethrae, a ring round the middle of the urethra, with the compressor urethrae and the urethrovaginal sphincter below it, nearer the opening. It keeps urine in when the bladder contracts unbidden or abdominal pressure rises, and relaxes to let voiding begin; the internal sphincter at the bladder neck is smooth muscle and involuntary. Pudendal nerve (perineal branch), S2 to S4, from Onuf's nucleus. Weakened by childbirth (stress incontinence). Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. On this body's urethra (31 mm long; about 4 cm in life) it is drawn from 25 to 60 % of its length from the bladder neck, 2 mm thick.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.01,
+     -0.0255,
+     0.7429
+    ],
+    "max": [
+     0.0039,
+     -0.0125,
+     0.7563
+    ]
+   }
+  },
+  "compressor-urethrae-f": {
+   "id": "compressor-urethrae-f",
+   "name": "Compressor urethrae",
+   "source_name": "Compressor urethrae (female)",
+   "side": null,
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 336,
+   "tris": 336,
+   "description": "Part of the female striated urethral sphincter: a flat arch from the ischiopubic ramus of each side across the front of the urethra, near its lower end. Contracting, it presses the urethra back against the vagina. Pudendal nerve, S2 to S4. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 70 % of the way down the urethra, 4 mm wide.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0325,
+     -0.0304,
+     0.739
+    ],
+    "max": [
+     0.029,
+     -0.0094,
+     0.7489
+    ]
+   }
+  },
+  "urethrovaginal-sphincter-f": {
+   "id": "urethrovaginal-sphincter-f",
+   "name": "Urethrovaginal sphincter",
+   "source_name": "Urethrovaginal sphincter (female)",
+   "side": null,
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "female",
+   "optional": false,
+   "tris_source": 688,
+   "tris": 688,
+   "description": "Part of the female striated urethral sphincter: a band that runs from the front of the urethra back round the sides of the vagina, near the opening; it closes the urethra and narrows the vagina a little. Pudendal nerve, S2 to S4. Modelled in-house on this body's structures to published sizes; not from a scan, so its exact shape is approximate. Drawn 80 % of the way down the urethra.",
+   "file": "perineal_f.glb",
+   "sex": "f",
+   "frame": "f",
+   "bbox": {
+    "min": [
+     -0.0208,
+     -0.0284,
+     0.7364
+    ],
+    "max": [
+     0.0188,
+     -0.0086,
+     0.7418
+    ]
+   }
+  },
+  "perineal-body": {
+   "id": "perineal-body",
+   "name": "Perineal body",
+   "source_name": "Perineal body",
+   "side": null,
+   "role": "organ",
+   "system": "reproductive",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "tendon",
+   "tissues": [
+    "tendon"
+   ],
+   "source_material": "male",
+   "optional": false,
+   "tris_source": 320,
+   "tris": 320,
+   "description": "The central tendon of the perineum: a knot of fibrous tissue and muscle in the midline between the bulb of the penis and the anus, where the bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and fibres of the levator ani meet; it anchors the muscles of the perineum. In the female it lies between the vagina and the anus and is larger; it is the part torn or cut (episiotomy) in childbirth. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Its size is drawn (15 mm high, 24 mm front to back, 14 mm wide), to fill the 22 mm this atlas leaves between the back of the bulb and the front of the external anal sphincter; no measurement in men was found.",
+   "file": "male.glb",
+   "sex": "m",
+   "bbox": {
+    "min": [
+     -0.0058,
+     0.0241,
+     0.7957
+    ],
+    "max": [
+     0.0058,
+     0.0442,
+     0.8107
+    ]
+   }
+  },
+  "superficial-transverse-perineal-muscle-l": {
+   "id": "superficial-transverse-perineal-muscle-l",
+   "name": "Superficial transverse perineal muscle",
+   "source_name": "Superficial transverse perineal muscle",
+   "side": "l",
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "male",
+   "optional": false,
+   "tris_source": 208,
+   "tris": 208,
+   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane; with its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 29 mm long on this body.",
+   "file": "male.glb",
+   "sex": "m",
+   "bbox": {
+    "min": [
+     0.0041,
+     0.0238,
+     0.797
+    ],
+    "max": [
+     0.0332,
+     0.0375,
+     0.8012
+    ]
+   }
+  },
+  "superficial-transverse-perineal-muscle-r": {
+   "id": "superficial-transverse-perineal-muscle-r",
+   "name": "Superficial transverse perineal muscle",
+   "source_name": "Superficial transverse perineal muscle",
+   "side": "r",
+   "role": "organ",
+   "system": "muscular",
+   "parents": [
+    "Perineal muscles.g",
+    "Muscles of pelvis.g",
+    "Pelvic part of muscular system.g"
+   ],
+   "tissue": "muscle",
+   "tissues": [
+    "muscle"
+   ],
+   "source_material": "male",
+   "optional": false,
+   "tris_source": 208,
+   "tris": 208,
+   "description": "A narrow, variable strip of muscle from the inner face of the ischial tuberosity to the perineal body, along the back edge of the perineal membrane; with its partner it steadies the perineal body. Pudendal nerve (perineal branch), S2 to S4. Modelled on the atlas's organs to published sizes; not from a scan, so its exact shape is approximate. Drawn 7 mm wide and 1.8 mm thick; 29 mm long on this body.",
+   "file": "male.glb",
+   "sex": "m",
+   "bbox": {
+    "min": [
+     -0.0332,
+     0.0238,
+     0.797
+    ],
+    "max": [
+     -0.0041,
+     0.0375,
+     0.8012
     ]
    }
   }
@@ -162661,6 +163223,7 @@
   "heart.glb",
   "kidney.glb",
   "male.glb",
+  "perineal_f.glb",
   "perineum.glb"
  ],
  "scans": {

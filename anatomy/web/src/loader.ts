@@ -503,6 +503,42 @@ function skinTraits(meshes: OrganMesh[]) {
   }
 }
 
+/**
+ * The skin of the external genitalia is darker than the thigh's, and the scrotum's is wrinkled (rugae, from the dartos
+ * under it) with a median raphe down its middle that runs on under the penis and back over the perineum (Gray's; Moore).
+ * The atlas's skin there takes one tone of the body's photograph, so the shader is told, per vertex (attribute
+ * `skinPig`: pigment, rugae, raphe; materials.ts, SKIN_GENITAL_DRAWN), where: within the boxes of the scrotum and of the
+ * glans and corpus spongiosum (manifest), fading out over SKIN_GENITAL_FADE_DRAWN, on the male body; and, more faintly,
+ * over the labia majora on the female (also pigmented after puberty). Amounts and fades are drawn.
+ */
+const SKIN_GENITAL_FADE_DRAWN = { pigment: 0.014, rugae: 0.006, labia: 0.45 };
+function skinPigment(meshes: OrganMesh[], manifest: Manifest) {
+  const skins = meshes.filter((m) => (m.material as THREE.Material).userData?.tissue === 'skin');
+  if (!skins.length) return;
+  const female = meshes.some((m) => /^labium-majus/.test(m.userData.zid));
+  const box = (ids: string[]) => { const b = new THREE.Box3(); for (const id of ids) { const o = manifest.organs[id]; if (o) { const c = organCentre(o), h = organHalf(o); b.expandByPoint(c.clone().sub(h)); b.expandByPoint(c.clone().add(h)); } } return b.isEmpty() ? null : b; };
+  const scrotum = female ? null : box(['scrotum']), penis = female ? null : box(['glans-penis', 'corpus-spongiosum-of-penis', 'scrotum']);
+  const v = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3();
+  for (const m of skins) {
+    const pos = m.geometry.attributes.position, nor = m.geometry.attributes.normal, out = new Uint8Array(pos.count * 3);
+    const genital = /^urogenital-region/.test(m.userData.zid), labia = female && /^labium-majus/.test(m.userData.zid);
+    nm.getNormalMatrix(m.matrixWorld);
+    if (genital || labia || (!female && scrotum)) for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+      let pig = 0, rug = 0, raphe = 0;
+      if (labia) pig = SKIN_GENITAL_FADE_DRAWN.labia;
+      else if (scrotum && penis) {
+        const dS = scrotum.distanceToPoint(v), dP = penis.distanceToPoint(v);
+        pig = 1 - THREE.MathUtils.smoothstep(dP, 0, SKIN_GENITAL_FADE_DRAWN.pigment);
+        rug = 1 - THREE.MathUtils.smoothstep(dS, 0, SKIN_GENITAL_FADE_DRAWN.rugae);
+        if (genital && nor) { n.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize(); raphe = Math.max(rug, 1 - THREE.MathUtils.smoothstep(n.z, -0.1, 0.35)) * pig; }   // (the scrotum, and the underside of the penis and the perineum, which face back or down; not the top of the penis)
+      }
+      out[i * 3] = Math.round(pig * 255); out[i * 3 + 1] = Math.round(rug * 255); out[i * 3 + 2] = Math.round(raphe * 255);
+    }
+    m.geometry.setAttribute('skinPig', new THREE.BufferAttribute(out, 3, true));
+  }
+}
+
 /** A mesh made in the app itself (a part of a microscopic scene), set up like one read from a model file. */
 export function customMesh(manifest: Manifest, system: string, organ: OrganEntry, geom: THREE.BufferGeometry, color: [number, number, number], variant: string, open = false): OrganMesh {
   if (!fibreModels) { fibreModels = buildFibreModels(manifest); initClassTables(manifest.tissue_classes); }
@@ -598,5 +634,6 @@ export async function loadSystem(base: string, manifest: Manifest, name: string,
   group.updateMatrixWorld(true);
   classifySkinWalls(meshes);
   skinTraits(meshes);
+  skinPigment(meshes, manifest);
   return { name, group, meshes, tris: Math.round(tris) };
 }
