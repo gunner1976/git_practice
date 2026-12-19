@@ -2361,8 +2361,8 @@ perineal body, the bulbospongiosus, the greater vestibular gland and the externa
   0.5 mm into the front of the external anal sphincter (the atlas's, carried to the female body by the same warp as the
   app's; measured: 0.4 mm of overlap at most), whose anterior fibres insert into it; the bulbospongiosus runs on into its
   sides, and the superficial and deep transverse perinei end in it. Front to back it is 21.6 mm at its base, the room
-  this body leaves between the sphincter and the greater vestibular glands, against Asfour's 17.4 ± 2.7 mm: longer than
-  the mean by 1.6 standard deviations, because this body's fourchette lies 42 mm in front of the anus.
+  this body leaves between the sphincter and the greater vestibular glands, against Asfour's mean of 17.4 mm (± 2.7 mm, a 95% confidence interval): 4.2 mm longer than
+  that mean, because this body's fourchette lies 42 mm in front of the anus.
 - The view "Female perineum and its muscles" now shows the levator ani (the atlas's pubococcygeus, pubo-analis and
   iliococcygeus) and the coccygeus with the perineal muscles, so the pelvic floor is seen from below with them.
 - New organ views: "Male pelvis and perineum", "Scrotum and spermatic cord", "Bile ducts and ampulla", "Caecum and
