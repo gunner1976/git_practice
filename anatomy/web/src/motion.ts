@@ -74,7 +74,7 @@ export const JOINTS: JointDef[] = [
     { key: 'flex', label: 'flexion / extension', min: -30, max: 80, rest: 0, neg: 'extension', pos: 'flexion' },
     { key: 'side', label: 'lateral flexion', min: -35, max: 35, rest: 0, neg: 'left', pos: 'right' },
     { key: 'rot', label: 'rotation', min: -45, max: 45, rest: 0, neg: 'right', pos: 'left' } ] },
-  { key: 'shoulder', label: 'Shoulder', sided: true, note: 'the angle of the arm against the trunk. Beyond the first 30 degrees of raising the arm, the shoulder blade and the collar bone supply a third of the movement (up to 60 of 180 degrees) and the shoulder joint itself the rest', dofs: [
+  { key: 'shoulder', label: 'Shoulder', sided: true, note: 'the angle of the arm against the trunk. Beyond the first 30 degrees of raising the arm, the shoulder blade and the collar bone supply two fifths of each further degree (up to 60 of the full 180 degrees, a third overall) and the shoulder joint itself the rest', dofs: [
     { key: 'flex', label: 'flexion / extension', min: -60, max: 180, rest: 0, neg: 'extension', pos: 'flexion' },
     { key: 'abd', label: 'abduction / adduction', min: 0, max: 180, rest: 11, neg: 'adduction', pos: 'abduction' },
     { key: 'rot', label: 'rotation', min: -90, max: 70, rest: 0, neg: 'external', pos: 'internal' } ] },
