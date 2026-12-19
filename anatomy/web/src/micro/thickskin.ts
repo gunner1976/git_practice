@@ -57,7 +57,8 @@ function thickskin() {
     for (const dx of [-24, -8, 8, 24]) merkel.push(blob(K.MERKEL_DRAWN / 2, K.MERKEL_DRAWN / 2.6, K.MERKEL_DRAWN / 3, cx + dx, J(cx + dx) + K.BASALE_DRAWN * 0.5, 1.2, 8));
   }
   // the superficial plexus the loops rise from
-  { const yP = J(crest(0) + P / 2) - 165; caps.push(tube([V(x0, yP - 5, zf + 40), V(x0 + W * 0.35, yP, zf + 40), V(x0 + W * 0.7, yP + 4, zf + 40), V(x0 + W, yP - 8, zf + 40)], K.CAP / 2 + 2, 6, 6)); }
+  { // it ends inside the block: the open front half stands proud of the slabs, so a vessel run edge to edge was seen to poke out of both sides (the left end is drawn further in: the view is from the right, so what stands in front shifts left)
+    const yP = J(crest(0) + P / 2) - 165, e = 0.22 * P; caps.push(tube([V(x0 + 2 * e, yP - 5, zf + 40), V(x0 + W * 0.35, yP, zf + 40), V(x0 + W * 0.7, yP + 4, zf + 40), V(x0 + W - e, yP - 8, zf + 40)], K.CAP / 2 + 2, 6, 6)); }
   // thin skin beside it, to the right, at the same scale: flat layers, and a hair follicle
   const tx0 = x0 + W + 160, tw = 520, [t1, t2, t3, t4] = K.THIN, flat = (top: number, bot: number) => plate([new THREE.Vector2(tx0, top), new THREE.Vector2(tx0 + tw, top), new THREE.Vector2(tx0 + tw, bot), new THREE.Vector2(tx0, bot)], -D, 0);
   const thinC = flat(0, -t1), thinLive = flat(-t1, -t1 - t2 - t3 - t4), thinDerm = flat(-t1 - t2 - t3 - t4, base);

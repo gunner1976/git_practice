@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { blob, rng, merge, V, tube, box, type MicroPart, type MicroScene, type Key, type Motion, type Track, type Vec3 } from './kit.ts';
+import { OSTEOCLAST_UM, OSTEOCLAST_SAYS } from './bone.ts';
 
 /**
  * The growth plate (epiphyseal plate) of a growing long bone, as a slab cut along the bone: the zones of cartilage from
@@ -23,8 +24,10 @@ const G = {
   REST_DRAWN: 12,
   /** columns across the slab, and their spacing. Drawn */
   COLUMNS_DRAWN: 11, PITCH_DRAWN: 36,
-  /** an osteoblast and an osteoclast as drawn (the Bone scene gives the osteoclast's published size, up to 100 um) */
-  OSTEOBLAST_DRAWN: 9, OSTEOCLAST_DRAWN: 60,
+  /** an osteoblast as drawn */
+  OSTEOBLAST_DRAWN: 9,
+  /** an osteoclast, across: the one size shared by the bone scenes, drawn at 80 um (bone.ts). measured: up to 100 um (UNSW Embryology, as in the Bone scene) */
+  OSTEOCLAST: OSTEOCLAST_UM,
 };
 
 /** the heights (y, micrometres) of the zone boundaries: 0 is the top of the plate, under the bone of the epiphysis */
@@ -71,7 +74,7 @@ function growthplate() {
     bone.push(box(x - 3 - 5, bot, -D + 2, x - 3, top, D - 1), box(x + 3, bot, -D + 2, x + 3 + 5, top, D - 1));
     for (let y = top - 6; y > bot + 6; y -= 22) for (const s of [-1, 1]) if (rand() < 0.8) blasts.push(blob(G.OSTEOBLAST_DRAWN / 2, G.OSTEOBLAST_DRAWN * 0.6, G.OSTEOBLAST_DRAWN / 2, x + s * (8 + G.OSTEOBLAST_DRAWN / 2), y, zf, 8));
   }
-  for (const i of [1, 4, 7, 10]) { const x = x0 - P / 2 + i * P; clasts.push(blob(G.OSTEOCLAST_DRAWN / 2, 12, 14, x, L.yBottom + 22, zf - 4, 12)); for (let k = 0; k < 4; k++) clasts.push(blob(4, 3, 3, x - 18 + k * 12, L.yBottom + 28, zf + 9, 6)); }
+  for (const i of [1, 4, 7, 10]) { const x = x0 - P / 2 + i * P; clasts.push(blob(G.OSTEOCLAST / 2, 12, 14, x, L.yBottom + 22, zf - 4, 12)); for (let k = 0; k < 4; k++) clasts.push(blob(4, 3, 3, x - 18 + k * 12, L.yBottom + 28, zf + 9, 6)); }
 
   const lift = 1.25, mid = (140 + L.yBottom) / 2, fin = (g: THREE.BufferGeometry) => g.translate(0, -mid, 0).scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, (v.y - mid) * U + lift, v.z * U);
   const um = (v: number) => `${v} µm`, yc = (a: number, b: number) => (a + b) / 2;
@@ -108,7 +111,7 @@ function growthplate() {
     { id: 'micro-gp-blasts', name: 'Osteoblasts', kind: 'lining the new struts', cls: 'gland', color: [0.3, 0.66, 0.46], geometry: fin(merge(blasts)), label: at(V(x0 - P / 2 + 3 * P + 13, L.yJunction - 80, zf + 5)),
       clue: 'Cells lined up along the hardened cartilage walls, laying new bone matrix on them.',
       description: 'Osteoblasts, brought in with the vessels, line the calcified septa and lay down osteoid (collagen) that then mineralises: endochondral ossification, bone replacing a cartilage model. Thyroid hormone and growth hormone stimulate them.' },
-    { id: 'micro-gp-clasts', name: 'Osteoclasts', kind: 'trimming the new bone', cls: 'vein', color: [0.55, 0.35, 0.7], geometry: fin(merge(clasts)), label: at(V(x0 - P / 2 + 4 * P, L.yBottom + 28, zf + 12)),
+    { id: 'micro-gp-clasts', name: 'Osteoclasts', kind: `trimming the new bone · ${OSTEOCLAST_SAYS}`, cls: 'vein', color: [0.55, 0.35, 0.7], geometry: fin(merge(clasts)), label: at(V(x0 - P / 2 + 4 * P, L.yBottom + 28, zf + 12)),
       clue: 'Large cells with many nuclei at the lower ends of the new struts, removing bone and cartilage so that the shaft keeps its shape as it lengthens.',
       description: 'Osteoclasts (and the cells that remove calcified cartilage) resorb the primary spongiosa from below, remodelling it into the secondary spongiosa and extending the marrow cavity; others, on the outer (periosteal) surface of the metaphysis, cut the flared end back to the width of the shaft as the bone lengthens (funnelisation, part of bone modelling).' },
   ];
@@ -175,5 +178,5 @@ export const scene: MicroScene = {
   key: 'growthplate', title: 'Growth plate (epiphyseal plate)', view: [0.2, 0.15, 1], study: ['skeletal'], build: growthplate, motion: growing(),
   names: ["Bone of the epiphysis", "Marrow spaces of the epiphysis", "Cartilage matrix", "Resting zone chondrocytes", "Proliferative zone chondrocytes", "Dividing chondrocyte", "Hypertrophic chondrocytes", "Calcified cartilage (septa)", "Capillary loops", "Primary spongiosa (new bone)", "Osteoblasts", "Osteoclasts"],
   of: (o) => o.tissue === 'bone' && /femur|tibia|fibula|humerus|radius|ulna/i.test(o.name),
-  blurb: 'How a long bone grows in length: the zones of the growth plate from the resting cells under the epiphysis, through the columns of dividing and swelling cartilage cells, to the calcified cartilage that vessels and osteoblasts turn into bone.',
+  blurb: 'How a long bone grows in length: the zones of the growth plate from the resting cells under the epiphysis, through the columns of dividing and swelling cartilage cells, to the calcified cartilage that vessels and osteoblasts turn into bone. (The flat bones of the skull vault and most of the clavicle form without a cartilage model and have no such plate: see Intramembranous ossification.)',
 };

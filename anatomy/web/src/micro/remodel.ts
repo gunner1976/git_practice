@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { blob, rng, merge, V, tube, stick, box, type MicroPart, type MicroScene, type Key, type Motion, type Vec3 } from './kit.ts';
+import { OSTEOCLAST_UM, OSTEOCLAST_SAYS } from './bone.ts';
 
 /**
  * Bone remodelling: one remodelling site on the surface of a trabecula (front), where the motion plays the cycle, and a
@@ -18,12 +19,12 @@ const R = {
   OSTEON: 220, CANAL: 70,
   /** a trabecula, thick. measured: as in the Bone scene: 144.5 +/- 17.1 um (iliac crest; Hatano et al. 2020) */
   TRABECULA: 150,
-  /** osteoclast, across. measured: as in the Bone scene: up to 100 um, many nuclei (UNSW Embryology); Wikipedia gives 150-200 um for human osteoclasts on bone and typically four nuclei in a section (last resort; https://en.wikipedia.org/wiki/Osteoclast) */
-  OSTEOCLAST: 100,
+  /** osteoclast, across: the one size shared by the bone scenes, drawn at 80 um (bone.ts). measured: up to 100 um, many nuclei (UNSW Embryology, as in the Bone scene); Wikipedia gives 150-200 um for human osteoclasts on bone and typically four nuclei in a section (last resort; https://en.wikipedia.org/wiki/Osteoclast) */
+  OSTEOCLAST: OSTEOCLAST_UM,
   /** capillary. measured: capillary lumen 5-10 um (OpenStax Anatomy and Physiology 2e, 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) */
   CAP: 8,
   /** the resorption pit on the trabecula: its depth and radius. Drawn, narrower than the osteoclast so that its sealing zone rings it: no depth was found in the sources opened */
-  PIT_DRAWN: [35, 44] as [number, number],
+  PIT_DRAWN: [26, 34] as [number, number],
   /** formation as played: a value inside the published range. Chosen */
   FORMATION_DRAWN: 90,
   /** the osteoid seam, thick; an osteoblast. Drawn */
@@ -59,7 +60,7 @@ function remodel() {
   const oc = R.OSTEOCLAST / 2, clast = merge([new THREE.SphereGeometry(1, 28, 14, Math.PI, Math.PI, 0, Math.PI / 2).scale(oc, 34, oc * 0.8).translate(0, 0.5, ZF + 0.3),
     new THREE.CircleGeometry(1, 28, 0, Math.PI).scale(oc, 34, 1).translate(0, 0.5, ZF + 0.3)]);
   const nuclei: THREE.BufferGeometry[] = [];
-  for (const [x, y] of [[-26, 14], [-9, 22], [9, 20], [26, 12], [0, 8]] as [number, number][]) nuclei.push(blob(7, 5, 2, x, y, ZF + 1.2, 10));
+  for (const [x, y] of [[-22, 13], [-8, 21], [8, 20], [22, 12], [0, 8]] as [number, number][]) nuclei.push(blob(6, 4.5, 2, x, y, ZF + 1.2, 10));
   // the sealing zone: a ring where the osteoclast grips the bone round the pit
   const seal = new THREE.TorusGeometry(Rp + 3, 3.2, 6, 24, Math.PI).rotateX(Math.PI / 2).rotateY(Math.PI).translate(0, 1.5, ZF + 0.2);
   // precursors (monocytes) in the marrow above, near a capillary, before they fuse
@@ -96,14 +97,14 @@ function remodel() {
   // cells: osteoclasts at the tip, reversal cells behind them, osteoblasts lining the closing cone; drawn on the cut and round the far wall
   const coneClasts: THREE.BufferGeometry[] = [], bmuRev: THREE.BufferGeometry[] = [], bmuBlasts: THREE.BufferGeometry[] = [];
   const onWall = (x: number, a: number, inset: number) => { const r = Math.max(4, rT(x) - inset); return V(x, yA + Math.cos(a) * r, zA - Math.abs(Math.sin(a)) * r); };
-  for (const a of [0.15, Math.PI - 0.15, Math.PI / 2]) for (let x = tip - 14; x > tip - 110; x -= 30) { const p = onWall(x, a, 14); coneClasts.push(blob(22, 12, 16, p.x, p.y, p.z + (a === Math.PI / 2 ? 0 : 6), 10)); }
+  for (const a of [0.15, Math.PI - 0.15, Math.PI / 2]) for (let x = tip - 42; x > tip - 140; x -= 46) { const p = onWall(x, a, 14); coneClasts.push(blob(R.OSTEOCLAST / 2, 12, 16, p.x, p.y, p.z + (a === Math.PI / 2 ? 0 : 6), 10)); }
   for (const a of [0.15, Math.PI - 0.15, Math.PI / 2]) for (let x = xRevStart - 10; x > xFormStart; x -= 24) { const p = onWall(x, a, 3); bmuRev.push(blob(9, 2.5, 6, p.x, p.y, p.z + (a === Math.PI / 2 ? 0 : 3), 8)); }
   for (const a of [0.12, Math.PI - 0.12, Math.PI / 2]) for (let x = xFormStart - 8; x > xEnd + 20; x -= 16) { const p = onWall(x, a, th(x) + 6); bmuBlasts.push(blob(6, 6, 6, p.x, p.y, p.z + (a === Math.PI / 2 ? 0 : 4), 8)); }
   const capB = tube([V(x0, yA, zA), V(xEnd, yA + 3, zA), V(xFormStart, yA - 4, zA), V(xRevStart, yA + 4, zA), V(tip - 40, yA, zA)], R.CAP / 2, 10, 6);
 
   const lift = 1.3, cy = -200, fin = (g: THREE.BufferGeometry) => g.translate(0, -cy, 0).scale(U, U, U).translate(0, lift, 0), at = (p: THREE.Vector3) => new THREE.Vector3(p.x * U, (p.y - cy) * U + lift, p.z * U);
   const parts: MicroPart[] = [
-    { id: 'micro-rm-trab', name: 'Trabecula (old bone)', kind: `${R.TRABECULA} µm thick`, cls: 'bone', color: [0.46, 0.39, 0.29], geometry: fin(trab), label: at(V(-230, -T / 2, ZF)),
+    { id: 'micro-rm-trab', name: 'Trabecula (old bone)', kind: `${R.TRABECULA} µm thick`, cls: 'bone', color: [0.2, 0.165, 0.12], geometry: fin(trab), label: at(V(-230, -T / 2, ZF)),
       clue: 'A strut of spongy bone. Its surface is where the skeleton is remodelled fastest, which is why it is lost first when resorption outruns formation.',
       description: 'A strut of spongy bone, cut so that its front face shows the remodelling site in section. Spongy bone has a large surface for its volume, so it is remodelled faster than compact bone and is lost first in osteoporosis (spine, wrist, hip).' },
     { id: 'micro-rm-ocy', name: 'Osteocytes (sensors)', kind: 'walled into the old bone', cls: 'vein', color: [0.3, 0.25, 0.55], geometry: fin(merge(ocy)), label: at(V(-180, -70, ZF + 1)),
@@ -115,7 +116,7 @@ function remodel() {
     { id: 'micro-rm-pre', name: 'Osteoclast precursors', kind: 'monocyte-macrophage line', cls: 'gland', color: [0.62, 0.45, 0.75], geometry: fin(merge(pre)), label: at(V(-150, 70, ZF - 1)),
       clue: 'Blood cells of the white-cell family that gather where bone is to be removed and fuse into one giant cell. They need two signals from bone-forming cells to do it.',
       description: 'Cells of the monocyte and macrophage line. With M-CSF (on its receptor c-Fms) and RANKL (on its receptor RANK), both from osteoblast-lineage cells and osteocytes, they fuse into a multinucleated osteoclast. Osteoprotegerin (OPG), also made by osteoblasts, is a decoy that binds RANKL and stops it: the ratio of RANKL to OPG sets how much bone is resorbed.' },
-    { id: 'micro-rm-clast', name: 'Osteoclast', kind: `up to ${R.OSTEOCLAST} µm across · many nuclei`, cls: 'vein', color: [0.6, 0.38, 0.72], geometry: fin(clast), label: at(V(oc * 0.55, 30, ZF + 1)),
+    { id: 'micro-rm-clast', name: 'Osteoclast', kind: `${OSTEOCLAST_SAYS} · many nuclei`, cls: 'vein', color: [0.6, 0.38, 0.72], geometry: fin(clast), label: at(V(oc * 0.55, 30, ZF + 1)),
       clue: 'A giant cell with many nuclei that dissolves bone: acid takes away the mineral and an enzyme digests the collagen. Calcitonin quietens it.',
       description: 'A giant cell formed by fusion of precursors, with many nuclei (drawn on the cut face). It resorbs bone, freeing calcium and phosphate into the blood. Parathyroid hormone increases resorption indirectly: its receptors are on osteoblasts, which then make more RANKL. Calcitonin acts on the osteoclast itself and inhibits it. Oestrogen restrains osteoclasts (it keeps RANKL low against OPG); after the menopause resorption outruns formation. Bisphosphonates, taken up from the bone surface, and denosumab, an antibody against RANKL, are treatments that slow it.' },
     { id: 'micro-rm-nuclei', name: 'Osteoclast nuclei', kind: 'several in one cell', cls: 'vein', color: [0.28, 0.18, 0.5], geometry: fin(merge(nuclei)), label: at(V(-9, 22, ZF + 2)),
@@ -232,7 +233,7 @@ function cycle(): Motion {
 }
 
 export const scene: MicroScene = {
-  key: 'remodel', title: 'Bone remodelling unit', view: [0.25, 0.2, 1], study: ['skeletal'], build: remodel, motion: cycle(), first: 'Osteoclast', wide: 3,
+  key: 'remodel', title: 'Bone remodelling unit', view: [0.25, 0.5, 1], study: ['skeletal'], build: remodel, motion: cycle(), first: 'Osteoclast', wide: 3,
   names: ["Trabecula (old bone)", "Osteocytes (sensors)", "Capillaries", "Osteoclast precursors", "Osteoclast", "Osteoclast nuclei", "Ruffled border", "Sealing zone", "Howship's lacuna (resorption pit)", "Reversal cells", "Cement line", "Osteoblasts", "New bone (osteoid, then mineral)", "New osteocytes", "Compact bone round a remodelling unit", "Cutting cone (osteoclasts)", "Reversal zone", "Closing cone (osteoblasts)", "Osteoid seam"],
   of: (o) => o.tissue === 'bone',
   blurb: 'How bone is renewed: an osteoclast with its ruffled border and sealing zone digging a Howship\'s lacuna, osteoblasts refilling it, the RANKL–RANK–OPG signals, and a remodelling unit tunnelling through compact bone with its cutting and closing cones.',
