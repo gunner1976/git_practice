@@ -249,11 +249,10 @@ part, in their notes and in their blurb: **Hormone receptors: five kinds** (`web
 about the size of the real machine but not its shape, and each small messenger is a bead several times too large. They
 were drawn because the content is needed and no structural build was possible in this pass, not because the structures
 do not exist. These entries were checked against RCSB on 2026-12-19 and are CC0 like the rest of the archive, and
-would serve: **7PFO** core human replisome (cryo-EM, 3.2 Å), **5FLM** transcribing mammalian RNA polymerase II (3.4 Å,
-pig), **6FF4** human B-act spliceosome core (3.4 Å) and **5Z56** the same step at 5.1 Å, **4ZXB** human insulin
+would serve: **7PFO** core human replisome (cryo-EM, 3.2 Å), **5FLM** transcribing mammalian RNA polymerase II (3.4 Å), **6FF4** human B-act spliceosome core (3.4 Å) and **5Z56** the same step at 5.1 Å, **4ZXB** human insulin
 receptor ectodomain (X-ray, 3.3 Å), **3SN6** β2 adrenergic receptor with Gs (3.2 Å) and **1A28** the progesterone
 receptor ligand-binding domain with hormone (1.8 Å). For the collecting-duct cell, **4NEF** human aquaporin-2 (2.75 Å),
-**6BQN** ENaC (3.9 Å), **7UZE** human aquaporin-1 and **7WMV** human SGLT1 would do the same there. Rebuilding these
+**6BQN** ENaC (3.9 Å), **7UZE** human aquaporin-1 (from an erythrocyte complex) and **7WMV** human SGLT1 would serve the proximal tubule, not this cell. Rebuilding these
 scenes from such entries, by a script under `pipeline/molecules/` as the others were, is the clearest next improvement
 to the molecular end of the ladder.
 

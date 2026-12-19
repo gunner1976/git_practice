@@ -19,7 +19,7 @@ const D = {
   NUCLEUS: 6,
   /** a vesicle carrying water channels, across. reference: transport vesicles are about 50 to 100 nm; drawn at 0.4 µm so that they can be seen, which is four times too large */
   VESICLE_DRAWN: 0.4,
-  /** a patch of channels or carriers drawn in a membrane, across. A drawing: a real channel is about 10 nm, so these are about fifty times too large */
+  /** a patch of channels or carriers drawn in a membrane, across. A drawing: a real channel is about 10 nm, so these are about ninety times too large */
   PATCH_DRAWN: 0.9,
   /** the concentration of the fluid, mOsmol/kg: plasma, the most dilute urine, the most concentrated. reference: about 300 in plasma; urine from about 50 to about 1200, the deepest medulla about 1200 (the same figures as the nephron scene, OpenStax A&P 2e 25.5) */
   OSM: [300, 50, 1200] as [number, number, number],
@@ -128,7 +128,7 @@ function ductcell() {
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. The cells are ${um(D.CELL[0])} tall and ${um(D.CELL[1])} wide, as in a cortical collecting duct ${40} µm across.`,
     `Off scale: every channel, pump and receptor is drawn as a patch about ${um(D.PATCH_DRAWN)} across, roughly ninety times too large; the vesicles are about four times too large; cAMP and the kinase are drawn as beads, not as molecules (the cell membrane scene has their real shapes). A real cell holds thousands of each, and they are spread over the whole face, not gathered in a few spots.`,
     'Drawn, not scanned: the cells are built as blocks to the sizes above. Which patch sits where on a face is a drawing choice.',
-    `Where the diuretics act, along the nephron: carbonic anhydrase inhibitors (acetazolamide) and SGLT2 inhibitors in the proximal tubule; loop diuretics (furosemide) on the Na-K-2Cl carrier of the thick ascending limb; thiazides on the Na-Cl carrier of the distal tubule; amiloride on the sodium channel here, and spironolactone on the receptor for aldosterone in the same cell; vaptans on the V2 receptor. The first four are shown in their places in the nephron scene.`,
+    `Where the diuretics act, along the nephron: carbonic anhydrase inhibitors (acetazolamide) and SGLT2 inhibitors in the proximal tubule; loop diuretics (furosemide) on the Na-K-2Cl carrier of the thick ascending limb; thiazides on the Na-Cl carrier of the distal tubule; amiloride on the sodium channel here, and spironolactone on the receptor for aldosterone in the same cell; vaptans on the V2 receptor. The loop and thiazide sites are also named in the nephron scene.`,
   ];
   return { parts, facts };
 }
@@ -169,7 +169,7 @@ function waterSaving(): Motion {
       { at: 0.72, name: 'Aldosterone: sodium in, potassium out', look: ['Aldosterone and its receptor', 'Sodium channels (ENaC)', 'Potassium channels (ROMK)'],
         text: 'Aldosterone, from the adrenal cortex, crosses the membrane, binds its receptor and acts on the DNA: more sodium channels, more potassium channels, more pumps. Sodium is taken back through ENaC, and because that leaves the lumen negative, potassium leaves through ROMK. The answer takes an hour or more, not minutes.' },
       { at: 0.88, name: 'Where the diuretics act', look: ['Sodium channels (ENaC)', 'Sodium-potassium pumps'],
-        text: 'Each class of diuretic blocks one step of this handling, in a different part of the nephron: acetazolamide and the SGLT2 inhibitors in the proximal tubule, furosemide on the Na-K-2Cl carrier of the thick ascending limb, thiazides on the Na-Cl carrier of the distal tubule, amiloride on the sodium channel here and spironolactone on the receptor above it, and the vaptans on the V2 receptor. The first two classes lower potassium because they deliver more sodium to this cell; the last two spare it.' },
+        text: 'Each class of diuretic blocks one step of this handling, in a different part of the nephron: acetazolamide and the SGLT2 inhibitors in the proximal tubule, furosemide on the Na-K-2Cl carrier of the thick ascending limb, thiazides on the Na-Cl carrier of the distal tubule, amiloride on the sodium channel here and spironolactone on the receptor above it, and the vaptans on the V2 receptor. Loop and thiazide diuretics lower potassium because they deliver more sodium to this cell; amiloride and spironolactone spare it.' },
     ],
     tracks: [
       lit('V2 receptors', [1, 0.6, 0.9], 0.08, 0.14, 0.32, 0.44),

@@ -12,7 +12,7 @@ const S = {
   U: 0.012,
   /** the cord, side to side and front to back, at L4 (the lumbar enlargement, the level of the knee jerk). measured: L4 transverse 9.3 +/- 1.5 mm and anteroposterior 7.5 +/- 1.6 mm, the widest lumbar level being L3 (9.4 mm); C5 transverse 13.3 +/- 2.2 mm; T8 8.3 by 6.3 mm; all as means +/- 2 SD (Frostell et al. 2016, Front Neurol (PMC5179522), Table 5; https://pmc.ncbi.nlm.nih.gov/articles/PMC5179522/). The lumbar enlargement is narrower than the cervical: this scene is lumbar, because the reflex it runs is the knee jerk */
   CORD: [9.3, 7.5] as [number, number],
-  /** dorsal root ganglion at L4: long and across. measured: the L4 ganglion is 8.6 +/- 1.5 mm long and 5.8 +/- 0.9 mm wide on 3D MRI of healthy volunteers, the ganglia growing in size from L1 to L5 (Shen et al. 2021, Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC7977207/) */
+  /** dorsal root ganglion at L4: long and across. measured: the L4 ganglion is 8.6 +/- 1.5 mm long and 5.8 +/- 0.9 mm wide on 3D MRI of healthy volunteers, the ganglia growing in size from L1 to L5 (Shen et al. 2006, AJNR 27:2098, Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC7977207/) */
   DRG: [8.6, 5.8] as [number, number],
   /** the roots at L4, across: dorsal and ventral. computed: no measurement of the two roots apart at L4 was found. These keep the ratio measured in the neck (dorsal root 4.61 +/- 0.87 mm at C7, ventral root 2.50 +/- 0.55 mm at C5; Liu et al. 2015 J Spinal Cord Med 38:532, https://pmc.ncbi.nlm.nih.gov/articles/PMC4612209/) and are scaled so that the two together have the cross-section measured for the whole L4 root, 9.8 mm2 (see NERVE): 3.1 and 1.7 mm */
   DROOT: 3.1, VROOT: 1.7,
