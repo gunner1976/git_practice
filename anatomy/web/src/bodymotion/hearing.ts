@@ -9,7 +9,9 @@
  *    in its graph; the eyes themselves turn in vision.ts, Eye movements); 04 a loud sound: the acoustic (stapedius) reflex
  *    cuts the ossicles' swing (the stapedius is drawn: the atlas has none).
  *  - `auditorypath`, carried by the opened organ **Auditory pathway** (both inner ears and nerves, the cochlear nuclei,
- *    inferior colliculi, medial geniculate bodies and transverse temporal gyri): 04 from one ear to both auditory cortices.
+ *    inferior colliculi, medial geniculate bodies and transverse temporal gyri): 04 from one ear to both auditory cortices;
+ *    then hearing loss, conductive or sensorineural, told apart by the Rinne and Weber tuning-fork tests (the fork, the
+ *    routes through air and bone and what each ear hears are drawn).
  *
  * What is the atlas's and what is drawn:
  *  - every shape is the atlas's; the malleus and incus are turned whole about the line through the malleus's anterior
@@ -39,8 +41,16 @@ const MOTION_SOURCE = 'Fettiplace 2017; Cheng et al. 2010';
 const CORTEX_MS = 13;
 /** Facts of the ear and the pathway: OpenStax Anatomy and Physiology 2e, 14.1 Sensory Perception and 14.2 Central Processing (CC BY-NC-SA 4.0, cited for facts only: ossicles amplify; oval window, scala vestibuli and tympani, round window; "hair cells at the base of the cochlea are activated only by high frequencies, whereas those at the apex ... only by low frequencies"; the cupula is deflected "in the direction opposite to the head movement"; cochlear nuclei, both ears compared in the brainstem, inferior colliculus, medial geniculate nucleus, auditory cortex in the temporal lobe; https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception); the central stations, superior olivary nuclei and lateral lemniscus included (Peterson et al., Auditory Pathway, StatPearls 2025, abstract, read through Europe PMC; https://www.ncbi.nlm.nih.gov/books/NBK532311/) */
 const SOURCES = 'OpenStax A&P 2e 14.1 and 14.2; Peterson et al. (StatPearls)';
+/** The tuning-fork tests. Rinne: "A vibrating tuning fork is placed on the mastoid process and the patient indicates when the sound produced from this is no longer present. Then the fork is immediately moved to just next to the ear canal ... If the sound is not heard through the ear, meaning the sound is conducted better through the temporal bone than through the ossicles, a conductive hearing deficit is present." Weber: "the tuning fork is placed at the top of the skull ... In a healthy patient, the sound would appear equally loud in both ears. With unilateral conductive hearing loss, however, the tuning fork sounds louder in the ear with hearing loss" (background noise is blocked in that ear); "With unilateral sensorineural hearing loss, however, damage to the cochlea or associated nervous tissue means that the tuning fork sounds quieter in that ear" (OpenStax Anatomy and Physiology 2e, 16.3 The Cranial Nerve Exam, opened; https://openstax.org/books/anatomy-and-physiology-2e/pages/16-3-the-cranial-nerve-exam) */
+const FORK_SOURCE = 'OpenStax A&P 2e 16.3';
+/** How large a loss the tests find. measured: across 17 studies the Rinne test turns from normal to abnormal at 13 to 40 dB of conductive loss, the Weber at 2.5 to 4 dB of asymmetry between the ears (Kelly, Li and Adams 2018, Otolaryngol Head Neck Surg 159:220, systematic review, abstract read through Europe PMC; https://doi.org/10.1177/0194599818770405); with a 512 Hz fork, half of Rinne tests are negative from an air–bone gap of 13.9 dB, and the test found otosclerosis with 97.3 % sensitivity (da Silva et al. 2026, OTO Open 10:e70261, 121 patients, abstract; https://doi.org/10.1002/oto2.70261). Otitis media with effusion as a cause studied with these tests: Behn et al. 2007, J Otolaryngol 36:197, 58 children, abstract (https://doi.org/10.2310/7070.2007.0025): a larger air–bone gap made a negative Rinne more likely, but the Weber did not follow the gap, and "the overall accuracy ... is poor" */
+const RINNE_DB = [13, 40] as const, WEBER_DB = [2.5, 4] as const, FORK_HZ = 512, RINNE_HALF_DB = 13.9, RINNE_SENS_OTOSCLEROSIS = 97.3;
 
 // ---------------------------------------------------------------- drawn choices
+/** The tuning-fork tests: where the fork is drawn (the atlas has no mastoid process in this view and no skull): the mastoid this far behind, below and out from the eardrum, the top of the skull this far above the cochleae, metres; the loudness heard in each ear and case (0 to 1), and the losses of the examples, dB. Drawn: a picture of what the patient reports, not measured */
+const MASTOID_BACK_DRAWN = 0.02, MASTOID_DOWN_DRAWN = 0.014, MASTOID_OUT_DRAWN = 0.012, VERTEX_UP_DRAWN = 0.085;
+const HEARD_DRAWN = { boneN: 0.5, airN: 0.9, weberN: 0.6, boneC: 0.7, airC: 0.15, weberCbad: 0.9, weberCgood: 0.45, boneS: 0.2, airS: 0.4, weberSbad: 0.2, weberSgood: 0.75 };
+const LOSS_DB_DRAWN = { conductive: 30, sensorineural: 45 };
 /** The tone of the first state, Hz, and how many of its cycles are shown. Drawn */
 const TONE_HZ_DRAWN = 1000, CYCLES_DRAWN = 4;
 /** How far the tip of the malleus's handle (the umbo) is drawn to move, metres. Drawn: the real movement is nanometres */
@@ -430,7 +440,7 @@ function buildPath(ctx: BodyCtx): BodyState[] | null {
   const all = box([coch, mid('Transverse temporal gyri@r'), mid('Transverse temporal gyri@l'), mid('Medial geniculate body@r')], 0.012);
   const stem = box([cn, olive('l'), olive('r'), mid('Inferior colliculus@r'), mid('Inferior colliculus@l')], 0.01);
   const back: Vec3 = [0.1, 0.35, -1];
-  return [{ key: 'path', name: 'Ear to auditory cortex', motion: {
+  const states: BodyState[] = [{ key: 'path', name: 'Ear to auditory cortex', motion: {
     kind: 'schematic', seconds: CORTEX_MS / 1000, shown: (NP * STEP_SHOWN_DRAWN) / (1 - rest), loop: true, uneven: true, span: 'A sound in the right ear, to both auditory cortices',
     scale: `Each step is held for ${STEP_SHOWN_DRAWN} s; in life the earliest response of the cortex comes about ${CORTEX_MS} ms after the sound. The split of that time between the steps is drawn.`,
     note: `Schematic: the inner ears, vestibulocochlear nerves, cochlear nuclei, inferior colliculi, medial geniculate bodies and transverse temporal gyri are the atlas's; the superior olives, the trapezoid body, the lateral lemnisci and the acoustic radiation are drawn (the atlas does not model them). Sources: ${SOURCES}.`,
@@ -444,6 +454,89 @@ function buildPath(ctx: BodyCtx): BodyState[] | null {
     ],
     tracks,
   } }];
+  const tests = forkTests(P, cx);
+  if (tests) states.push(tests);
+  return states;
+}
+
+// ---------------------------------------------------------------- hearing loss: the Rinne and Weber tests, on both ears
+function forkTests(P: (ref: string) => Float32Array, cx: number): BodyState | null {
+  const R = measureEar(P, 'r'), L = measureEar(P, 'l');
+  if (!R || !L) return null;
+  const NPH = 7, rest = 0.04, per = (1 - rest) / NPH, ph = (i: number) => i * per, mid = (i: number) => ph(i) + per * 0.5;
+  const base = (E: Ear) => E.coil[0];
+  const canal = (E: Ear) => resample([add(E.tm, mul(E.lateral, CANAL_DRAWN)), add(E.tm, mul(E.lateral, 0.0012))], STEP_DRAWN / 2);
+  const chain = (E: Ear, stop = false) => resample(stop ? [E.umbo, E.lent, E.foot] : [E.umbo, E.lent, E.foot, base(E)], STEP_DRAWN / 6);
+  const mastoid = (E: Ear): Vec3 => add(E.tm, add(mul(E.lateral, MASTOID_OUT_DRAWN), [0, -MASTOID_DOWN_DRAWN, -MASTOID_BACK_DRAWN]));
+  const cochR = middle(P('Cochlea@r')), cochL = middle(P('Cochlea@l'));
+  const vertex: Vec3 = [cx, (cochR[1] + cochL[1]) / 2 + VERTEX_UP_DRAWN, (cochR[2] + cochL[2]) / 2];
+  const bone = (from: Vec3, to: Vec3) => resample([from, to], STEP_DRAWN / 2);
+  const every = per * 0.08, life = per * 0.22;
+  const runs = (t0: number, t1: number): [number, number][] => { const r: [number, number][] = []; for (let x = t0 + 0.002; x + life <= t1 - 0.002; x += every) r.push([x, x + life]); return r; };
+  /** a tuning fork drawn as dots (a stem and two tines), standing at a point, shown between two moments */
+  const fork = (at: Vec3, on: [number, number]): StreamLane[] => {
+    const pts: Vec3[] = [];
+    for (let i = 0; i <= 3; i++) pts.push(add(at, [0, 0.003 + i * 0.0025, 0]));
+    for (const s of [-1, 1]) for (let i = 0; i <= 5; i++) pts.push(add(at, [s * 0.003, 0.011 + i * 0.003, 0]));
+    pts.push(add(at, [-0.0015, 0.0105, 0]), add(at, [0.0015, 0.0105, 0]));
+    return pts.map((p) => ({ points: [p, add(p, [0, 1e-5, 0])], times: [0, 1], pulses: [on], train: 1, trail: 0 }));
+  };
+  // what each ear hears, case by case (drawn levels, shown as the cochlea's glow and on the graph)
+  const H = HEARD_DRAWN;
+  const rightHeard = [[0, 0], [H.boneN, H.airN], [H.weberN, H.weberN], [H.boneC, H.airC], [H.weberCbad, H.weberCbad], [H.boneS, H.airS], [H.weberSbad, H.weberSbad]];
+  const leftHeard = [[0, 0], [0, 0], [H.weberN, H.weberN], [0, 0], [H.weberCgood, H.weberCgood], [0, 0], [H.weberSgood, H.weberSgood]];
+  const at2 = (v: number[][]) => (t: number) => { if (t >= 1 - rest) return 0; const i = Math.min(NPH - 1, Math.floor(t / per)); return v[i][t - ph(i) < per * 0.5 ? 0 : 1]; };
+  const heardR = at2(rightHeard), heardL = at2(leftHeard);
+  const tracks: Track[] = [
+    { kind: 'stream', name: 'Sound in the air', colors: [SOUND], radius: 0.0007, minPx: 6, brightness: 1.4, lanes: lanes([
+      pulseLane(canal(R), [...runs(ph(0), mid(0)), ...runs(mid(1), ph(2)), ...runs(mid(3), ph(4)), ...runs(mid(5), ph(6))], 3, 0.004),
+      pulseLane(canal(L), runs(ph(0), mid(0)), 3, 0.004)]) },
+    { kind: 'stream', name: 'Through the eardrum and ossicles (air conduction)', colors: [WAVE], radius: 0.0005, minPx: 6, brightness: 1.4, lanes: lanes([
+      pulseLane(chain(R), [...runs(ph(0) + per * 0.05, mid(0)), ...runs(mid(1) + per * 0.05, ph(2)), ...runs(mid(5) + per * 0.05, ph(6))], 3, 0.004),
+      pulseLane(chain(R, true), runs(mid(3) + per * 0.05, ph(4)), 2, 0.004),
+      pulseLane(chain(L), runs(ph(0) + per * 0.05, mid(0)), 3, 0.004)]) },
+    { kind: 'stream', name: 'Through the skull (bone conduction)', colors: [[1, 0.7, 0.35]], radius: 0.0007, minPx: 6, brightness: 1.4, lanes: lanes([
+      pulseLane(bone(mastoid(R), base(R)), [...runs(mid(0), ph(1)), ...runs(ph(1), mid(1)), ...runs(ph(3), mid(3)), ...runs(ph(5), mid(5))], 3, 0.004),
+      pulseLane(bone(vertex, base(R)), [...runs(ph(2), ph(3)), ...runs(ph(4), ph(5)), ...runs(ph(6), 1 - rest)], 3, 0.004),
+      pulseLane(bone(vertex, base(L)), [...runs(ph(2), ph(3)), ...runs(ph(4), ph(5)), ...runs(ph(6), 1 - rest)], 3, 0.004)]) },
+    { kind: 'stream', name: `Tuning fork (${FORK_HZ} Hz), drawn`, colors: [[0.85, 0.88, 0.95]], radius: 0.0006, minPx: 4, brightness: 1.1, lanes: [
+      ...fork(mastoid(R), [mid(0), ph(1)]), ...fork(mastoid(R), [ph(1), mid(1)]), ...fork(mastoid(R), [ph(3), mid(3)]), ...fork(mastoid(R), [ph(5), mid(5)]),
+      ...fork(add(R.tm, mul(R.lateral, CANAL_DRAWN + 0.004)), [mid(1), ph(2)]), ...fork(add(R.tm, mul(R.lateral, CANAL_DRAWN + 0.004)), [mid(3), ph(4)]), ...fork(add(R.tm, mul(R.lateral, CANAL_DRAWN + 0.004)), [mid(5), ph(6)]),
+      ...fork(vertex, [ph(2), ph(3)]), ...fork(vertex, [ph(4), ph(5)]), ...fork(vertex, [ph(6), 1 - rest])] },
+    // what each inner ear hears: the cochlea's glow; the right one turns grey where it is damaged (sensorineural)
+    { kind: 'deform', part: 'Cochlea@r', mode: 'colour', origin: cochR, colors: Array.from({ length: N }, (_, k) => { const t = k / (N - 1), c = t >= ph(5) ? [0.5, 0.48, 0.55] : NERVE; return [c[0], c[1], c[2], t < per * 0.1 ? 0 : 0.95 * heardR(t)] as Rgba; }), glow: 0.9 } as DeformTrack,
+    { kind: 'deform', part: 'Cochlea@l', mode: 'colour', origin: cochL, colors: litColours((t) => 0.95 * heardL(t), NERVE, 1), glow: 0.9 } as DeformTrack,
+    // the conductive loss drawn as a stapes fixed in the oval window (otosclerosis): lit red, and the air's dots stop at it
+    { kind: 'deform', part: 'Stapes@r', mode: 'colour', origin: R.foot, colors: litColours(window_(ph(3), ph(5)), [1, 0.3, 0.25], 0.9), glow: 0.6 } as DeformTrack,
+    { kind: 'trace', title: 'What the patient hears (drawn)', x: { label: 'The seven steps', unit: '', min: 0, max: NPH }, y: { label: 'loudness', unit: '', min: 0, max: 1 }, height: 84, drawn: true,
+      series: [{ name: 'Right ear', color: '#6fd0ff', values: sample(heardR, N) }, { name: 'Left ear', color: '#ffc46b', values: sample(heardL, N) }] } as TraceTrack,
+    { kind: 'readout', items: [
+      { label: 'Right ear: air–bone gap (example)', unit: 'dB', values: sample((t) => (t >= ph(3) && t < ph(5) ? LOSS_DB_DRAWN.conductive : 0), N) },
+      { label: 'Right ear: loss (example)', unit: 'dB', values: sample((t) => (t >= ph(3) && t < ph(5) ? LOSS_DB_DRAWN.conductive : t >= ph(5) && t < 1 - rest ? LOSS_DB_DRAWN.sensorineural : 0), N) },
+      { label: 'Fork', unit: 'Hz', text: String(FORK_HZ) },
+      { label: 'Rinne turns negative at a gap of', unit: 'dB', text: `${RINNE_DB[0]}–${RINNE_DB[1]}` },
+      { label: 'Half negative (512 Hz) at', unit: 'dB', text: String(RINNE_HALF_DB) },
+      { label: 'Weber moves at a difference of', unit: 'dB', text: `${WEBER_DB[0]}–${WEBER_DB[1]}` },
+    ], note: `The tests and what they mean: ${FORK_SOURCE}. Thresholds: Kelly et al. 2018 (a review of 17 studies) and da Silva et al. 2026 (otosclerosis, ${FORK_HZ} Hz fork). The losses of the examples and every loudness shown are drawn. The tests are a bedside screen, not a measurement: in children with fluid behind the eardrum the Weber did not follow the size of the loss (Behn et al. 2007); audiometry decides.` },
+  ];
+  const all = box([R.tm, L.tm, add(R.tm, mul(R.lateral, CANAL_DRAWN + 0.006)), add(L.tm, mul(L.lateral, CANAL_DRAWN)), vertex, add(vertex, [0, 0.03, 0]), mastoid(R)], 0.01);
+  const rightEar = box([R.tm, base(R), R.foot, add(R.tm, mul(R.lateral, CANAL_DRAWN + 0.006)), mastoid(R), add(mastoid(R), [0, 0.03, 0])], 0.01);
+  const front: Vec3 = [0, 0.25, 1], fromRight: Vec3 = [-1, 0.2, 0.35];
+  return { key: 'tests', name: 'Hearing loss: Rinne and Weber tests', motion: {
+    kind: 'schematic', seconds: 1, shown: NPH * 6 / (1 - rest), loop: true, uneven: true, span: 'Two tuning-fork tests, on normal hearing and on a right ear with each kind of loss',
+    scale: 'Not a time course: each step is held 6 s. A real test takes seconds to a minute; the sound and the vibration are drawn as dots far slower than sound.',
+    note: `Schematic. The ears, ossicles, cochleae and nerves are the atlas's; the ear canals, the fork, the mastoid process and the top of the skull where it is placed, and the paths of sound through the air and the bone are drawn. How loud each ear hears the fork is a drawn picture of what the patient reports. Sources: ${FORK_SOURCE}; Kelly et al. 2018; da Silva et al. 2026.`,
+    phases: [
+      { at: 0, name: 'Two ways to the cochlea', text: 'Sound normally reaches the cochlea through the air: down the ear canal, through the eardrum and the three ossicles to the oval window (air conduction). A vibrating object pressed on the skull also shakes the bony labyrinth directly and is heard without the middle ear (bone conduction). Hearing loss is conductive when the outer or middle ear fails to pass sound on, sensorineural when the cochlea, its hair cells or the nerve fail.', frame: all, from: front },
+      { at: ph(1), name: 'Rinne, normal: air beats bone', text: `A ${FORK_HZ} Hz fork is struck and held on the mastoid process behind the ear until it is no longer heard, then moved beside the ear canal. A healthy ear hears it again: air conduction is better than bone conduction, because the eardrum and ossicles concentrate the sound (a positive Rinne).`, frame: rightEar, from: fromRight },
+      { at: ph(2), name: 'Weber, normal: heard in the middle', text: 'The fork is set on the top of the skull. The vibration reaches both cochleae through the bone, equally: a healthy person hears it in the middle, or equally in both ears.', frame: all, from: front },
+      { at: ph(3), name: 'Conductive loss: Rinne negative', text: `If the outer or middle ear does not pass sound (for example fluid behind the eardrum, otitis media with effusion, or a stapes fixed in the oval window by otosclerosis, drawn red here), the air's vibration stops before the cochlea, while bone conduction bypasses the block: the fork on the mastoid is heard longer than beside the ear (a negative Rinne). It takes a gap of roughly ${RINNE_DB[0]}–${RINNE_DB[1]} dB between air and bone to turn the test; with a ${FORK_HZ} Hz fork it found ${RINNE_SENS_OTOSCLEROSIS} % of ears with otosclerosis.`, frame: rightEar, from: fromRight, look: ['Stapes@r'] },
+      { at: ph(4), name: 'Conductive loss: Weber goes to the bad ear', text: 'On the top of the skull the fork sounds louder in the ear with the conductive loss: the block keeps out the background noise that competes with the fork in the good ear.', frame: all, from: front },
+      { at: ph(5), name: 'Sensorineural loss: Rinne positive, both quiet', text: 'If the cochlea or the cochlear nerve is damaged (the right cochlea greyed here), both routes end at the same failing receptor: air still beats bone, so the Rinne stays positive, but the fork is heard faintly and briefly both ways.', frame: rightEar, from: fromRight, look: ['Cochlea@r'] },
+      { at: ph(6), name: 'Sensorineural loss: Weber goes to the good ear', text: 'On the top of the skull the fork now sounds louder in the good (left) ear, because the damaged ear cannot turn the vibration into nerve signals. So: Weber to the bad side with a negative Rinne on that side means conductive; Weber to the good side with a positive Rinne means sensorineural.', frame: all, from: front, look: ['Cochlea@l'] },
+    ],
+    tracks,
+  } };
 }
 
 export const hearing: BodyMotion = {

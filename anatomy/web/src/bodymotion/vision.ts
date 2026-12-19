@@ -4,7 +4,10 @@
  *  - `vision`, carried by the opened organ **Eye** (the right eye and its optic nerve): 01 focusing far and near (the lens
  *    rounds and the ciliary ring narrows by measured amounts, the pupil narrows, light is drawn as rays converging on the
  *    fovea); 02 the pupillary light reflex in this eye (the pupil's diameter over time follows measured means); 03 light
- *    to signal in the retina (phototransduction in words, a way down to the retina under the microscope).
+ *    to signal in the retina (phototransduction in words, a way down to the retina under the microscope); then the
+ *    dark (the pupil widens), dark adaptation (the rod-free centre of the fovea lit for the cones, the rest of the retina
+ *    for the rods), and short sight, long sight, presbyopia and astigmatism with their spectacle lenses (where the rays
+ *    meet computed in the textbook's thin-lens eye).
  *  - `visualpath`, carried by the opened organ **Visual pathway** (both eyes, the optic nerves, chiasm and tracts, the
  *    lateral geniculate bodies, the oculomotor nerves and their accessory (Edinger–Westphal) nuclei, the occipital
  *    cortex round the calcarine sulcus): 04 each half of the visual field to the opposite cortex; 05 the light reflex of
@@ -52,6 +55,12 @@ const SOURCES = 'OpenStax A&P 2e 14.2 and 16.3; Motlagh and Geetha (StatPearls);
 const DARK_BREAK_MIN = 7, DARK_FULL_MIN = 40, DARK_TOTAL_MIN = 45;
 /** The threshold curve's shape: its start and the cones' plateau in log units above the final threshold, the time constants of the cone and rod branches (minutes), how long it plays on screen (seconds), and the quiet share at the end of the loop. Drawn: shaped to the measured times, not fitted to data */
 const DARK_START_DRAWN = 4, DARK_CONE_PLATEAU_DRAWN = 2.6, DARK_CONE_TAU_DRAWN = 1.5, DARK_ROD_TAU_DRAWN = 8.5, DARK_SHOWN_DRAWN = 36, DARK_REST_DRAWN = 0.1;
+/** Where the rods and cones are. measured: "No rods in central 200 µm"; the "central rod free area" is 400–600 µm across (Polyak 1941), 750 (Hendrickson and Youdelis 1984), 570 (Yamada 1969), 250 µm (Ahnelt et al. 1987); the fovea is 1.5 mm across from rim to rim; the macula is "3 mm of intense pigmentation, surrounded by 1 mm wide zone of less pigmentation"; "Rod acuity peak is at 5.2° or 1.5 mm from foveal center where there are 100,000 rods/mm²", and rods peak at 160,000/mm² about 5 mm from the centre; cones peak at the centre of the fovea at 96,900–281,000/mm² (mean 161,900; Curcio et al. 1987); 6.4 million cones and 110–125 million rods in all (Kolb, Facts and Figures Concerning the Human Retina, Webvision, University of Utah, opened; https://webvision.med.utah.edu/book/part-xiii-facts-and-figures-concerning-the-human-retina/) */
+const ROD_FREE_UM = [250, 750] as const, FOVEA_MM = 1.5, RODS_AT_1_5MM = 100000, CONES_PEAK = 161900;
+/** The lit cone spot: a disc this wide (metres, across), fading out to the second width: the middle of the measured rod-free widths. Drawn */
+const ROD_FREE_DRAWN = [0.0005, 0.0009] as const;
+/** How much of the cones' yellow stays on the rod-free centre once the rods have taken over (it cannot see the dimmest lights, but it is still there), and how much less blue the macula takes than the rest of the retina (fewer rods near the fovea). Drawn */
+const CONE_LEFT_DRAWN = 0.3, MACULA_RODS_DRAWN = 0.8;
 
 // ---------------------------------------------------------------- drawn choices
 /** How much the pupil narrows at the near point, as a share of its diameter as scanned. Drawn: the near response narrows it (Feil 2017) by an amount not taken from a source */
@@ -84,6 +93,16 @@ const LONG_CILIARY_OUT_DRAWN = 1.04;
 const SLOW_LIGHT_DRAWN = 3, LAT_STEP_SHOWN_DRAWN = 2;
 /** Each step of a schematic state held on screen, seconds. Drawn */
 const STEP_SHOWN_DRAWN = 3.2;
+
+// ---------------------------------------------------------------- refractive errors (state 06)
+/** The textbook's eye, a single thin lens: "a lens-to-retina distance of 2.00 cm (a typical value)", so 50.0 D for distant vision; the normal near point 25 cm; "the near point ... increases with age (becoming meters for some older people)". Myopia: "The eye overconverges the nearly parallel rays from a distant object, and the rays cross in front of the retina"; a myope "whose far point is 30.0 cm" needs "−3.51 D" with "the spectacle (corrective) lens ... held 1.50 cm away from the eye". Hyperopia: a person "whose near point is 1.00 m" needs "3.24 D" to see an object at 25.0 cm. Astigmatism: "rays passing through a vertical region of the eye may focus closer than rays passing through a horizontal region"; "If an eyeglass prescription has a cylindrical correction, it is there to correct astigmatism". (OpenStax College Physics 2e, 26.1 Physics of the Eye and 26.2 Vision Correction, CC BY 4.0, cited for facts; https://openstax.org/books/college-physics-2e/pages/26-2-vision-correction, opened) */
+const EYE_DI_M = 0.02, NEAR_NORMAL_M = 0.25, SPECT_M = 0.015, MYOPE_FAR_M = 0.30, MYOPE_LENS_D = -3.51, HYPER_NEAR_M = 1.0, HYPER_LENS_D = 3.24;
+/** Accommodation measured objectively, binocular: 3.8 ± 0.9 D at 30–39 years, 0.1 ± 0.4 D over 50. measured (Hammer, Heggemann and Auffarth 2023, Ophthalmol Sci 3:100309, dynamic stimulation aberrometry, 91 patients, abstract read through Europe PMC; https://doi.org/10.1016/j.xops.2023.100309). The speed and accuracy of accommodation hold "until the age of about 40, when the amplitude falls below that needed for normal near work" (Charman 2008, Clin Exp Optom 91:207, abstract; https://doi.org/10.1111/j.1444-0938.2008.00256.x) */
+const ACC_30S_D = 3.8, ACC_OVER50_D = 0.1, PRESBYOPIA_AGE = 40;
+/** The astigmatism shown: one meridian this many dioptres too strong. Drawn (a moderate value; no source) */
+const CYL_D_DRAWN = 1.5;
+/** The spectacle lens as drawn: its half-height, its thickness at the thin and the thick part (metres), and how many dots outline it. Drawn */
+const SPECT_HALF_DRAWN = 0.007, SPECT_THIN_DRAWN = 0.0006, SPECT_THICK_DRAWN = 0.0024, SPECT_DOTS_DRAWN = 18;
 
 // ---------------------------------------------------------------- colours
 const LIGHT: Vec3 = [1, 0.93, 0.55], BLUR: Vec3 = [1, 0.45, 0.3], AFF: Vec3 = [0.3, 0.85, 1], PARA: Vec3 = [0.45, 1, 0.55], SYMP: Vec3 = [1, 0.5, 0.18];
@@ -255,11 +274,15 @@ function irisField(E: Eye, near: boolean): FieldTrack {
 
 /** a ray of light: from where it starts, bent at the cornea and at the front and back of the lens, to where it ends */
 function ray(E: Eye, start: Vec3, h: number, k: number, end: Vec3, lensShare = 1): Vec3[] {
+  return resample([start, ...bends(E, h, k, lensShare), end], STEP_DRAWN / 4);
+}
+/** where a ray is bent: at the cornea, and at the front and back of the lens */
+function bends(E: Eye, h: number, k: number, lensShare = 1): [Vec3, Vec3, Vec3] {
   const cu = E.corneaU - (h * h + k * k) / (2 * 0.0078);                                   // (the front of the cornea: a sphere of 7.8 mm radius, drawn)
   const C = E.at(cu, h, k);
   const rL = Math.hypot(h, k) * 0.9 * lensShare;
   const Lf = E.at(E.front(rL), h * 0.9 * lensShare, k * 0.9 * lensShare), Lb = E.at(E.back(rL * 0.85), h * 0.78 * lensShare, k * 0.78 * lensShare);
-  return resample([start, C, Lf, Lb, end], STEP_DRAWN / 4);
+  return [C, Lf, Lb];
 }
 
 // ================================================================ the eye on its own (organ: Eye)
@@ -483,7 +506,7 @@ function buildEye(ctx: BodyCtx): BodyState[] | null {
       scale: `Each step is held for ${STEP_SHOWN_DRAWN} s. In life light crosses the eye in under a billionth of a second, and the whole chain from the retina to the visual cortex takes about ${P100_MS} ms (the P100 of the visual evoked potential); the steps inside the retina are not timed here.`,
       note: 'Schematic: the order of phototransduction (OpenStax A&P 2e, 14.1). A cutaway: the lateral half of the sclera, choroid and retina is taken away, and the vitreous body, so that the inside of the back of the eye can be seen; the fovea and the macula glow where the light lands. The fibres across the retina to the optic disc are drawn; the optic nerve is the atlas\'s. Open the retina under the microscope to see the cells.',
       phases: [
-        { at: 0, name: 'Light reaches the fovea', text: 'Light focused by the cornea and the lens passes through the inner layers of the retina to the rods and cones at the back of it. At the fovea those layers are pushed aside and only cones are packed there, so it sees most sharply.', frame: box, from, deeper: 'µ:retina' },
+        { at: 0, name: 'Light reaches the fovea', text: 'Light focused by the cornea and the lens passes through the inner layers of the retina to the rods and cones at the back of it. At the fovea those layers are pushed aside and cones are packed most densely, with no rods at all at its very centre, so it sees most sharply.', frame: box, from, deeper: 'µ:retina' },
         { at: tAt(1), name: 'A photon isomerises retinal', text: 'In a photoreceptor\'s outer segment a photon changes 11-cis-retinal, bound to its opsin, into all-trans-retinal. Rods use rhodopsin (most sensitive at 498 nm); the three cones peak at 420, 534 and 564 nm.', deeper: 'µ:retina' },
         { at: tAt(2), name: 'A G protein closes cation channels', text: 'The activated opsin turns on the G protein transducin, which activates phosphodiesterase. cGMP falls, the cGMP-gated cation channels (Na⁺ and Ca²⁺) close, and the photoreceptor hyperpolarises: light makes it release less glutamate.', deeper: 'µ:retina' },
         { at: tAt(3), name: 'Bipolar and ganglion cells', text: 'Less glutamate changes the bipolar cells (ON cells depolarise, OFF cells hyperpolarise); they pass the signal to the ganglion cells, the first cells in the chain to fire action potentials. At the fovea each midget ganglion cell is fed by a single cone (and each cone drives one ON and one OFF ganglion cell); in the periphery many rods converge on one.', deeper: 'µ:retinacells' },
@@ -508,9 +531,11 @@ function buildEye(ctx: BodyCtx): BodyState[] | null {
       { kind: 'trace', title: 'Dark adaptation: the faintest light seen', x: { label: 'Time in the dark', unit: 'min', min: 0, max: MIN }, y: { label: 'log threshold above the final (shape drawn)', unit: 'log', min: 0, max: DARK_START_DRAWN + 0.5 },
         series: [{ name: 'Cones', color: '#f2c94c', values: sample((t) => cone(minAt(t)), N) }, { name: 'Rods', color: '#6fa8ff', values: sample((t) => rod(minAt(t)), N) }],
         times: [{ x: DARK_BREAK_MIN, label: 'rod–cone break' }, { x: DARK_FULL_MIN, label: '40 min' }], drawn: true, height: 120 },
-      // the macula (cones) lit while the cones set the threshold, the rest of the retina (rods) once they take over
-      { kind: 'deform', part: 'Macula lutea@r', mode: 'colour', origin: fovea, colors: sample((t) => 0, N).map((_, k) => { const t = k / (N - 1), a = t > 1 - DARK_REST_DRAWN ? 0 : 0.85 * (1 - rodsLead(t)) * smooth(t / 0.02); return [0.95, 0.8, 0.3, a] as Rgba; }), glow: 0.6 } as DeformTrack,
-      { kind: 'deform', part: 'Retina@r', mode: 'colour', origin: fovea, colors: sample((t) => 0, N).map((_, k) => { const t = k / (N - 1), a = t > 1 - DARK_REST_DRAWN ? 0 : 0.75 * rodsLead(t) * (0.4 + 0.6 * minAt(t) / MIN); return [0.35, 0.55, 1, a] as Rgba; }), glow: 0.5 } as DeformTrack,
+      // the rod-free centre of the fovea (cones only) lit yellow while the cones set the threshold, a soft disc about the
+      // middle of the fovea as wide as the measured rod-free zone; the rest of the retina, the macula round the fovea
+      // included (rods outnumber cones there), lit blue once the rods take over
+      { kind: 'deform', part: 'Fovea centralis@r', mode: 'colour', origin: fovea, about: 'point', length: 0.002, fade: [ROD_FREE_DRAWN[0] / 2, ROD_FREE_DRAWN[1] / 2], colors: sample((t) => 0, N).map((_, k) => { const t = k / (N - 1), a = t > 1 - DARK_REST_DRAWN ? 0 : 0.95 * (1 - (1 - CONE_LEFT_DRAWN) * rodsLead(t)) * smooth(t / 0.02); return [1, 0.82, 0.25, a] as Rgba; }), glow: 0.9 } as DeformTrack,
+      ...(['Macula lutea@r', 'Retina@r'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: fovea, colors: sample((t) => 0, N).map((_, k) => { const t = k / (N - 1), a = t > 1 - DARK_REST_DRAWN ? 0 : (part === 'Retina@r' ? 1 : MACULA_RODS_DRAWN) * 0.75 * rodsLead(t) * (0.4 + 0.6 * minAt(t) / MIN); return [0.35, 0.55, 1, a] as Rgba; }), glow: 0.5 })),
       ...[...TEAR, 'Vitreous body@r'].map((part): KeysTrack => ({ kind: 'keys', part, keys: [{ at: 0, show: false }] })),
       ...sclera.map((part): KeysTrack => ({ kind: 'keys', part, within: [[E.c[0] + Math.min(0, (E.side === 'r' ? -1 : 1) * 0.03), E.c[1] - 0.03, E.c[2] - 0.04], [E.c[0] + Math.max(0, (E.side === 'r' ? -1 : 1) * 0.03), E.c[1] + 0.03, E.c[2] + 0.02]], keys: [{ at: 0, show: false }] })),
       { kind: 'readout', items: [
@@ -518,19 +543,132 @@ function buildEye(ctx: BodyCtx): BodyState[] | null {
         { label: 'Rod–cone break', unit: 'min', text: '5–8' }, { label: 'Fully dark-adapted', unit: 'min', text: 'about 40' },
         { label: 'Absolute threshold', unit: 'cd/m²', text: 'about 10⁻⁵' }, { label: 'Cones work above', unit: 'cd/m²', text: 'about 0.03' },
         { label: 'Rhodopsin peak', unit: 'nm', text: '498' }, { label: 'Red–green deficiency', unit: '', text: '1 in 12 men, 1 in 200 women' },
-      ], note: 'Times and levels: Kalloniatis and Luu, Light and Dark Adaptation (Webvision, opened): the break after 5 to 8 minutes, the curve reaching its floor, about 10⁻⁵ cd/m², after about forty minutes; cones mediate vision above about 0.03 cd/m². The curve\'s shape and its height in log units are drawn. Colour vision deficiency: MedlinePlus Genetics (opened), among people of Northern European ancestry. Rhodopsin: OpenStax A&P 2e, 14.1.' },
+        { label: 'Rod-free centre, across', unit: 'µm', text: `${ROD_FREE_UM[0]}–${ROD_FREE_UM[1]}` }, { label: 'Fovea, across', unit: 'mm', text: String(FOVEA_MM) },
+        { label: 'Rods 1.5 mm from the centre', unit: '/mm²', text: RODS_AT_1_5MM.toLocaleString('en-GB') }, { label: 'Cones at the very centre', unit: '/mm²', text: `about ${CONES_PEAK.toLocaleString('en-GB')}` },
+      ], note: 'Times and levels: Kalloniatis and Luu, Light and Dark Adaptation (Webvision, opened): the break after 5 to 8 minutes, the curve reaching its floor, about 10⁻⁵ cd/m², after about forty minutes; cones mediate vision above about 0.03 cd/m². The curve\'s shape and its height in log units are drawn. Where the rods and cones are: Kolb, Facts and Figures Concerning the Human Retina (Webvision, opened). Colour vision deficiency: MedlinePlus Genetics (opened), among people of Northern European ancestry. Rhodopsin: OpenStax A&P 2e, 14.1.' },
     ];
     states.push({ key: 'darkadapt', name: 'Dark adaptation: cones, then rods', motion: {
       kind: 'schematic', seconds: MIN * 60 / (1 - DARK_REST_DRAWN), shown: DARK_SHOWN_DRAWN / (1 - DARK_REST_DRAWN), loop: true, span: 'From bright light into the dark, about forty minutes',
       scale: `About ${MIN} minutes in the dark shown in ${DARK_SHOWN_DRAWN} s (about ${Math.round((MIN * 60) / DARK_SHOWN_DRAWN)} times faster than life).`,
-      note: 'Schematic: the threshold curve is drawn in the measured shape and to the measured times (Webvision), its height in log units drawn. The macula is lit yellow while the cones set the threshold and the rest of the retina blue once the rods take over: a picture of which cells see, not a measurement. The cutaway is the retina state\'s (the lateral half of the coats and the vitreous body taken away). The pupil\'s widening in the dark is the "Dark" state.',
+      note: `Schematic: the threshold curve is drawn in the measured shape and to the measured times (Webvision), its height in log units drawn. The rod-free centre of the fovea is lit yellow while the cones set the threshold (a soft disc about ${ROD_FREE_DRAWN[0] * 1000} mm across, inside the measured ${ROD_FREE_UM[0]}–${ROD_FREE_UM[1]} µm rod-free zone); the rest of the retina, the macula round the fovea included, is lit blue once the rods take over: 1.5 mm from the centre, well inside the macula, there are already about ${RODS_AT_1_5MM.toLocaleString('en-GB')} rods per mm². A picture of which cells see, not a measurement. The cutaway is the retina state's (the lateral half of the coats and the vitreous body taken away). The pupil's widening in the dark is the "Dark" state.`,
       phases: [
         { at: 0, name: 'Out of bright light: the pigments are bleached', text: 'Bright light has bleached much of the photopigment: in rhodopsin, light turned 11-cis-retinal into all-trans-retinal, which leaves the opsin. In the dark the pigment must be rebuilt, the all-trans-retinal carried to the pigment epithelium, turned back into 11-cis and returned. Until then the eye is insensitive: step from sunlight into a cinema and you see almost nothing.', frame: box, from },
-        { at: tOf(0.6), name: 'Cones recover first', text: 'The cones regain their sensitivity quickly: the faintest light that can be seen falls steeply for a few minutes, then levels off. The cones alone cannot do better: in the dark they are far less sensitive than rods (bleaching half the cone pigment raises the cone threshold by about 1.5 log units, half the rhodopsin raises the rod threshold by about 10 log units).' },
+        { at: tOf(0.6), name: 'Cones recover first', text: 'The cones regain their sensitivity quickly: the faintest light that can be seen falls steeply for a few minutes, then levels off. The yellow spot is the centre of the fovea, a few hundred micrometres across, where there are only cones; everywhere else, the macula round the fovea included, rods outnumber them. The cones alone cannot do better: in the dark they are far less sensitive than rods (bleaching half the cone pigment raises the cone threshold by about 1.5 log units, half the rhodopsin raises the rod threshold by about 10 log units).' },
         { at: tOf(DARK_BREAK_MIN), name: 'The rod–cone break', text: 'After 5 to 8 minutes the slowly recovering rods become more sensitive than the cones, and the curve drops again: the rod–cone break. From here the dimmest lights are seen by rods, which have one pigment and so give no colour: a dim coloured spot looks grey. The centre of the fovea has no rods, so a dim star is seen better a little off-centre.' },
         { at: tOf(20), name: 'Rods keep gaining sensitivity', text: 'The rod threshold keeps falling as rhodopsin regenerates; the time course of dark adaptation and of rhodopsin regeneration are the same. Vitamin A (retinol) is the source of retinal: lacking it, rhodopsin cannot be rebuilt and night blindness follows.' },
         { at: tOf(DARK_FULL_MIN - 2), name: 'Fully dark-adapted, about 40 minutes', text: 'After about forty minutes the curve reaches its floor, an absolute threshold near 10⁻⁵ cd/m², vastly more sensitive than at the start. This is scotopic (rod) vision; above about 0.03 cd/m² the cones join in (the mesopic range, where both work), and in bright light the cones alone see (photopic).' },
         { at: tOf(MIN) + 0.01, name: 'Colour needs cones: colour blindness', text: 'Colour comes from comparing three cones: S (short, blue; opsin gene OPN1SW), M (middle, green; OPN1MW) and L (long, red; OPN1LW), peaking near 420, 534 and 564 nm. OPN1LW and OPN1MW lie on the X chromosome, so red–green colour deficiency is X-linked recessive: about 1 in 12 men and 1 in 200 women of Northern European ancestry. A man needs one altered X; a woman, two. Blue–yellow deficiency (OPN1SW) is rarer.' },
+      ],
+      tracks,
+    } });
+  }
+  // ---------------------------------------------------------------- 06 refractive errors and their lenses
+  {
+    // where the eye brings parallel or near light to a focus, in the textbook's thin-lens eye (computed: 1/f = 1/do + 1/di,
+    // OpenStax 26.1), as a distance in front of (+) or behind (−) the retina, then scaled to this scanned eye's lens-to-fovea length
+    const P0 = 1 / EYE_DI_M;
+    const shiftOf = (power: number, objectM: number) => EYE_DI_M - 1 / (power - (Number.isFinite(objectM) ? 1 / objectM : 0));   // (m; + in front of the retina)
+    const MYO = shiftOf(P0 + 1 / MYOPE_FAR_M, Infinity);                                   // (the myope relaxed, looking far)
+    const HYP = shiftOf(1 / HYPER_NEAR_M + P0, NEAR_NORMAL_M);                              // (the hyperope at full effort, an object at 25 cm)
+    const PRES = shiftOf(P0 + ACC_OVER50_D, NEAR_NORMAL_M);                                 // (an emmetropic eye over 50, an object at 25 cm)
+    const AST = shiftOf(P0 + CYL_D_DRAWN, Infinity);                                         // (the stronger meridian, looking far)
+    const READ_D = 1 / (NEAR_NORMAL_M - SPECT_M);    // (reading lens: an object at 25 cm imaged at infinity, the 0.1 D left taken as none; computed as in OpenStax 26.2)
+    const eyeLen = dist(E.c, fovea), k = eyeLen / EYE_DI_M;                                // (this eye's lens-to-fovea length over the textbook's)
+    const NPH = 7, rest = 0.04, per = (1 - rest) / NPH, ph = (i: number) => i * per;
+    const far = (h: number, kk: number) => E.at(E.corneaU + RAY_START_DRAWN, h, kk), nearObj = E.at(E.corneaU + NEAR_OBJECT_DRAWN, 0);
+    const spect = (h: number, kk: number) => E.at(E.corneaU + SPECT_M, h, kk);
+    /** a point on the axis `s` metres (textbook eye) in front of the fovea (+) or behind it (−) */
+    const focusAt = (s: number) => add(fovea, mul(E.a, s * k));
+    /** a ray through the given points, then bent at the cornea and the lens towards a focus, carried on to the plane of the fovea (in front: it crosses and spreads; behind: it is cut where it meets the retina) */
+    const toRetina = (pre: Vec3[], h: number, kk: number, s: number): Vec3[] => {
+      const F = focusAt(s), [C, Lf, Lb] = bends(E, h, kk);
+      const d = sub(F, Lb), along = dot(sub(fovea, Lb), E.a) / (dot(d, E.a) || -1e-9);
+      return resample([...pre, C, Lf, Lb, add(Lb, mul(d, Math.max(0, along)))], STEP_DRAWN / 4);
+    };
+    /** rays in one meridian (`vert`: offsets along e2, seen edge-on from the side), from a far or the near object, through a spectacle lens of power `D` (0: none), to a focus `s` */
+    const bundle = (vert: boolean, near: boolean, D: number, s: number): Vec3[][] => RAY_OFFSETS_DRAWN.map((o) => {
+      const h0 = o * pupilR, hh = vert ? 0 : h0, kk = vert ? h0 : 0;
+      const start = near ? nearObj : far(hh, kk);
+      // through the spectacle: from a far object the height grows by (1 − D·d) over the gap d to the cornea (thin lens); from the near object the ray is aimed at the cornea point
+      const g = near ? 1 : 1 - D * SPECT_M;
+      const pre: Vec3[] = D !== 0 ? [start, near ? spect(hh * (1 - SPECT_M / NEAR_OBJECT_DRAWN), kk * (1 - SPECT_M / NEAR_OBJECT_DRAWN)) : spect(hh, kk)] : [start];
+      return toRetina(pre, hh * g, kk * g, s);
+    });
+    const every = 0.012, life = 0.05;
+    const runs = (t0: number, t1: number): [number, number][] => { const r: [number, number][] = []; for (let x = t0; x + life <= t1 + 1e-9; x += every) r.push([x, x + life]); return r; };
+    const half = (i: number) => ph(i) + per * 0.5;
+    type Bit = { name: string; col: Vec3; rays: Vec3[][]; on: [number, number] };
+    const bits: Bit[] = [
+      { name: 'Light focused on the retina', col: LIGHT, rays: [...bundle(false, false, 0, 0), ...bundle(true, false, 0, 0)], on: [ph(0), ph(1)] },
+      { name: 'Light focused off the retina (a blur)', col: BLUR, rays: [...bundle(false, false, 0, MYO), ...bundle(true, false, 0, MYO)], on: [ph(1), ph(2)] },
+      { name: 'Light focused on the retina', col: LIGHT, rays: [...bundle(false, false, MYOPE_LENS_D, 0), ...bundle(true, false, MYOPE_LENS_D, 0)], on: [ph(2), ph(3)] },
+      { name: 'Light focused off the retina (a blur)', col: BLUR, rays: [...bundle(false, true, 0, HYP), ...bundle(true, true, 0, HYP)], on: [ph(3), ph(4)] },
+      { name: 'Light focused on the retina', col: LIGHT, rays: [...bundle(false, true, HYPER_LENS_D, 0), ...bundle(true, true, HYPER_LENS_D, 0)], on: [ph(4), ph(5)] },
+      { name: 'Light focused off the retina (a blur)', col: BLUR, rays: [...bundle(false, true, 0, PRES), ...bundle(true, true, 0, PRES)], on: [ph(5), half(5)] },
+      { name: 'Light focused on the retina', col: LIGHT, rays: [...bundle(false, true, READ_D, 0), ...bundle(true, true, READ_D, 0)], on: [half(5), ph(6)] },
+      { name: 'Light focused on the retina', col: LIGHT, rays: bundle(false, false, 0, 0), on: [ph(6), half(6) + per * 0.5] },
+      { name: 'Light focused off the retina (a blur)', col: BLUR, rays: bundle(true, false, 0, AST), on: [ph(6), half(6)] },
+      { name: 'Light focused on the retina', col: LIGHT, rays: bundle(true, false, -CYL_D_DRAWN, 0), on: [half(6), 1 - rest] },
+    ];
+    const byName = new Map<string, { col: Vec3; lanes: StreamLane[] }>();
+    for (const b of bits) { const g = byName.get(b.name) ?? { col: b.col, lanes: [] }; byName.set(b.name, g); g.lanes.push(...lanes(b.rays.map((p) => pulseLane(p, runs(b.on[0] + 0.004, b.on[1] - 0.004), 3, 0.003)))); }
+    const streams: StreamTrack[] = [...byName].map(([name, g]) => ({ kind: 'stream', name, colors: [g.col], radius: 0.00018, minPx: 5, brightness: 1.5, lanes: g.lanes }));
+    /** a spectacle lens in section (the plane of the axis and e2, as seen from the side): dots along its two faces; `minus`: thin in the middle; shown between two moments */
+    const lens = (minus: boolean, on: [number, number]): StreamLane[] => {
+      const out: StreamLane[] = [];
+      for (let i = 0; i <= SPECT_DOTS_DRAWN; i++) {
+        const y = -SPECT_HALF_DRAWN + (2 * SPECT_HALF_DRAWN * i) / SPECT_DOTS_DRAWN, e = (y / SPECT_HALF_DRAWN) ** 2;
+        const th = minus ? SPECT_THIN_DRAWN + (SPECT_THICK_DRAWN - SPECT_THIN_DRAWN) * e : SPECT_THICK_DRAWN - (SPECT_THICK_DRAWN - SPECT_THIN_DRAWN) * e;
+        for (const side of [1, -1]) { const p = E.at(E.corneaU + SPECT_M + (side * th) / 2, 0, y); out.push({ points: [p, add(p, mul(E.a, 1e-5))], times: [0, 1], pulses: [on], train: 1, trail: 0 }); }
+      }
+      return out;
+    };
+    const glass: Vec3 = [0.75, 0.95, 1];
+    const lensTracks: StreamTrack[] = [
+      { kind: 'stream', name: 'Diverging (minus) spectacle lens, in section', colors: [glass], radius: 0.00022, minPx: 4, brightness: 1.2, lanes: lens(true, [ph(2), ph(3) - 0.002]) },
+      { kind: 'stream', name: 'Converging (plus) spectacle lens, in section', colors: [[1, 0.85, 0.6]], radius: 0.00022, minPx: 4, brightness: 1.2, lanes: [...lens(false, [ph(4), ph(5) - 0.002]), ...lens(false, [half(5), ph(6) - 0.002])] },
+      { kind: 'stream', name: 'Cylindrical lens (curved in one meridian only), in section', colors: [[0.75, 0.7, 1]], radius: 0.00022, minPx: 4, brightness: 1.2, lanes: lens(true, [half(6), 1 - rest]) },
+    ];
+    const blurOn = (t: number) => (t >= ph(1) && t < ph(2)) || (t >= ph(3) && t < ph(4)) || (t >= ph(5) && t < half(5)) || (t >= ph(6) && t < half(6));
+    const hide: KeysTrack[] = [...sclera, ...TEAR].map((part) => ({ kind: 'keys', part, keys: [{ at: 0, show: false }] }));
+    const lateral = E.side === 'r' ? -1 : 1, halfBox: [Vec3, Vec3] = [[E.c[0] + Math.min(0, lateral * 0.02), E.c[1] - 0.02, E.c[2] - 0.02], [E.c[0] + Math.max(0, lateral * 0.02), E.c[1] + 0.02, E.c[2] + 0.02]];
+    const cut: KeysTrack[] = CUT_HALF.map((part) => ({ kind: 'keys', part, within: halfBox, keys: [{ at: 0, show: false }] }));
+    const sideView: Vec3 = add(mul(E.e1, E.side === 'r' ? -1 : 1), [0, 0.12, 0]);
+    const whole: [Vec3, Vec3] = cylBox(E, -eyeLen - 0.002, E.corneaU + NEAR_OBJECT_DRAWN + 0.002, 0.009);
+    const close: [Vec3, Vec3] = cylBox(E, -eyeLen - 0.002, E.corneaU + SPECT_M + 0.004, 0.008);
+    // where the rays meet in each case (computed), marked
+    const meet = (s: number, on: [number, number]): StreamLane => { const p = focusAt(s); return { points: [p, add(p, mul(E.a, 1e-5))], times: [0, 1], pulses: [on], train: 1, trail: 0 }; };
+    const foci: StreamTrack = { kind: 'stream', name: 'Where the rays meet (computed)', colors: [[1, 1, 1]], radius: 0.00032, minPx: 7, brightness: 1.6,
+      lanes: [meet(0, [ph(0), ph(1)]), meet(MYO, [ph(1), ph(2)]), meet(0, [ph(2), ph(3)]), meet(HYP, [ph(3), ph(4)]), meet(0, [ph(4), ph(5)]), meet(PRES, [ph(5), half(5)]), meet(0, [half(5), ph(6)]), meet(0, [ph(6), 1 - rest]), meet(AST, [ph(6), half(6)])] };
+    const step = (vals: number[]) => sample((t) => { if (t >= 1 - rest) return vals[vals.length - 1]; const i = Math.min(NPH - 1, Math.floor(t / per)); return t - ph(i) < per * 0.5 ? vals[i * 2] : vals[i * 2 + 1]; }, N);
+    const mm = (s: number) => +(s * 1000).toFixed(2);
+    const tracks: Track[] = [
+      ...hide, ...cut,
+      { kind: 'deform', part: 'Fovea centralis@r', mode: 'colour', origin: fovea, colors: sample((t) => 0, N).map((_, i) => { const t = i / (N - 1), c = blurOn(t) ? BLUR : LIGHT; return [c[0], c[1], c[2], t >= 1 - rest ? 0 : 0.85] as Rgba; }), glow: 0.8 } as DeformTrack,
+      ...streams, ...lensTracks, foci,
+      { kind: 'readout', items: [
+        { label: 'Focus from the retina (textbook eye)', unit: 'mm, + in front', values: step([0, 0, mm(MYO), mm(MYO), 0, 0, mm(HYP), mm(HYP), 0, 0, mm(PRES), 0, mm(AST), 0]), digits: 2, sign: true },
+        { label: 'Spectacle lens', unit: 'D', values: step([0, 0, 0, 0, MYOPE_LENS_D, MYOPE_LENS_D, 0, 0, HYPER_LENS_D, HYPER_LENS_D, 0, +READ_D.toFixed(2), 0, -CYL_D_DRAWN]), digits: 2, sign: true },
+        { label: 'Eye, relaxed (textbook)', unit: 'D', text: `${P0.toFixed(1)}` },
+        { label: 'Normal near point', unit: 'cm', text: String(NEAR_NORMAL_M * 100) },
+        { label: 'Myope\'s far point', unit: 'cm', text: String(MYOPE_FAR_M * 100) },
+        { label: 'Hyperope\'s near point', unit: 'm', text: HYPER_NEAR_M.toFixed(2) },
+        { label: 'Accommodation, age 30–39', unit: 'D', text: String(ACC_30S_D) },
+        { label: 'Accommodation, over 50', unit: 'D', text: String(ACC_OVER50_D) },
+      ], note: `The examples and the lens powers −3.51 and +3.24 D are OpenStax College Physics 2e, 26.2; the reading lens (+${READ_D.toFixed(2)} D) and every focus distance are computed here by the same thin-lens rule in the textbook's eye (2.00 cm from lens to retina, ${P0} D), then drawn scaled to this eye's lens-to-fovea length (${fmt(eyeLen * 1000, 1)} mm). Accommodation by age: Hammer et al. 2023. The astigmatism (${CYL_D_DRAWN} D) is drawn.` },
+    ];
+    states.push({ key: 'refraction', name: 'Short sight, long sight and their lenses', motion: {
+      kind: 'schematic', seconds: 1, shown: NPH * 4.5 / (1 - rest), loop: true, uneven: true, span: 'Seven eyes, one after another, each looked at for a moment',
+      scale: 'Not a time course: each case is held 4.5 s. The light crosses the eye in under a billionth of a second; each dot is a ray drawn far slower than light.',
+      note: `Schematic. The eye is the scanned one, unchanged: the errors are shown by where the rays meet, not by reshaping it (a myopic eye is often too long, a hyperopic one too short). The rays are drawn as straight lines bent at the spectacle, the cornea and the lens, aimed at a focus computed in the textbook's single-lens eye. Far rays start ${RAY_START_DRAWN * 1000} mm in front of the eye; the near object is drawn ${NEAR_OBJECT_DRAWN * 100} cm away (the examples are for 25 cm). The spectacle lens is drawn in section ${SPECT_M * 1000} mm in front of the cornea, as in the textbook's examples. A cutaway like the focusing state's.`,
+      phases: [
+        { at: 0, name: 'Normal sight: focused on the retina', text: `In a normal (emmetropic) eye, relaxed, parallel light from a far object is brought to a focus on the retina. In the textbook's simple eye, a single lens 2.00 cm from the retina, that takes ${P0.toFixed(0)} dioptres (D = 1/focal length in metres); for a near object at ${NEAR_NORMAL_M * 100} cm the lens must add ${(1 / NEAR_NORMAL_M).toFixed(0)} D more by accommodating.`, frame: close, from: sideView },
+        { at: ph(1), name: 'Myopia: the focus falls in front of the retina', text: `Short sight: the eye is too strong for its length (usually too long), so light from far away crosses in front of the retina and has spread again by the time it lands: a blur. Near objects, whose light arrives diverging, can still be focused. Here the far point is ${MYOPE_FAR_M * 100} cm: the relaxed eye is ${(1 / MYOPE_FAR_M).toFixed(2)} D too strong, and the focus lies about ${fmt(MYO * 1000, 2)} mm in front of the retina (computed).`, frame: close, from: sideView },
+        { at: ph(2), name: 'Corrected: a diverging (minus) lens', text: `A diverging lens, thin in the middle and thick at the edge, spreads the light before the eye so that a far object seems to lie at the far point. Worn ${SPECT_M * 100} cm in front of the eye, it needs ${MYOPE_LENS_D} D: a negative power. The lens does not change the eye; it changes where the light seems to come from.`, frame: close, from: sideView },
+        { at: ph(3), name: 'Hyperopia: the focus falls behind the retina', text: `Long sight: the eye is too weak for its length (usually too short). A young hyperope can accommodate to see far, but then has too little left for near: light from a book ${NEAR_NORMAL_M * 100} cm away would meet about ${fmt(-HYP * 1000, 2)} mm behind the retina (computed for a near point of ${HYPER_NEAR_M.toFixed(2)} m), so the spot on the retina is a blur.`, frame: whole, from: sideView },
+        { at: ph(4), name: 'Corrected: a converging (plus) lens', text: `A converging lens, thick in the middle, starts bending the light before it reaches the eye, so the near object's image falls on the retina. For a near point of ${HYPER_NEAR_M.toFixed(2)} m and a book at ${NEAR_NORMAL_M * 100} cm it needs +${HYPER_LENS_D} D: a positive power.`, frame: whole, from: sideView },
+        { at: ph(5), name: 'Presbyopia: the lens no longer rounds up', text: `With age the lens stiffens and accommodation fades: about ${ACC_30S_D} D at 30–39 years, about ${ACC_OVER50_D} D over 50 (measured objectively), so from about ${PRESBYOPIA_AGE} it is not enough for reading. The ciliary muscle still contracts; the lens cannot follow. A book at ${NEAR_NORMAL_M * 100} cm then focuses about ${fmt(-PRES * 1000, 2)} mm behind the retina (computed) until reading glasses, a plus lens of about +${READ_D.toFixed(2)} D (computed), do the focusing the lens no longer does.`, frame: whole, from: sideView },
+        { at: ph(6), name: 'Astigmatism: two meridians, two foci', text: `The cornea is curved more in one direction than the other, so light in one meridian focuses at a different depth from the other (here the vertical meridian, shown edge-on, about ${fmt(AST * 1000, 2)} mm in front, while the horizontal one is on the retina): lines in one direction look sharper. A cylindrical lens, curved in one meridian only (a cylinder in the prescription), corrects it.`, frame: close, from: sideView },
       ],
       tracks,
     } });

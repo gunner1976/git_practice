@@ -18,3 +18,14 @@ export const FIBRE = {
 } as const;
 /** the same groups by their muscle-afferent names */
 export const GROUP = { I: FIBRE.Aa, II: FIBRE.Ab, III: FIBRE.Ad, IV: FIBRE.C } as const;
+/**
+ * The same group I fibres in human limbs: the fastest low-threshold muscle afferents (group I, spindle Ia with tendon-organ
+ * Ib) conduct at 74.7 ± 6.5 m/s in the median nerve, 67.5 ± 10.2 in the ulnar and 54.7 ± 3.4 in the tibial, measured over
+ * the proximal segment. measured (Macefield, Gandevia and Burke 1989, Brain 112:1519, "Conduction velocities of muscle and
+ * cutaneous afferents in the upper and lower limbs of human subjects", abstract, read through Europe PMC;
+ * https://doi.org/10.1093/brain/112.6.1519): "In the cat and monkey the fastest axons in the peripheral nerve are group I
+ * afferents from muscle, but there are no definitive data on conduction velocity for these afferents in human subjects".
+ * The range is from the leg's mean to the arm's: only a little faster than human α motor axons (about 50 to 61 m/s,
+ * Alanazy et al. 2020), where the cat's table puts Ia far ahead.
+ */
+export const HUMAN_GROUP_I = { v: [54.7, 74.7] as [number, number], nerves: 'tibial 54.7, ulnar 67.5, median 74.7 m/s' } as const;
