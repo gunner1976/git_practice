@@ -148,6 +148,8 @@ const SPLIT_DRAWN: { name: string; out: [number, number]; in: [number, number] }
 const OS_DRAWN = 70;
 /** The two lesions' pressures on the pressure graph: the left atrial v wave in mitral regurgitation, and the aortic pressure in chronic aortic regurgitation (a widened pulse pressure: Heaton et al., as above), mmHg. Drawn */
 const MR_V_DRAWN = 35, AR_DRAWN = { sbp: 150, dbp: 50 };
+/** Mitral stenosis in the five-beat murmur tour. measured (as directions and bedside thresholds, not this example's values): "Left atrial (LA) size and pressure increase progressively to compensate for mitral stenosis", "pulmonary venous and capillary pressures also increase"; severe is a "valve area ≤ 1.5 cm2"; balloon commissurotomy is considered with an "exercise-induced mean transmitral gradient > 15 mm Hg or pulmonary capillary occlusion pressure > 25 mm Hg" (Merck Manual Professional, Mitral Stenosis; https://www.merckmanuals.com/professional/cardiovascular-disorders/valvular-disorders/mitral-stenosis); the diastolic gradient between a high left atrial and a normal left ventricular pressure (Guyton and Hall, ch. 23). Drawn: the left atrial waves lifted 15 mmHg (a mean of about 25), the ventricle held below the atrium in filling by up to 12 mmHg, the left ventricle's own filling pressure normal */
+const MS_LIFT_DRAWN = 15, MS_GRADIENT_DRAWN = 12;
 /** How bedside manoeuvres change murmurs. measured (as directions, not sizes), from the table "Maneuvers That Aid in Diagnosis of Murmurs" of the Merck Manual Professional, Cardiac Auscultation (https://www.merckmanuals.com/professional/cardiovascular-disorders/approach-to-the-cardiac-patient/cardiac-auscultation): Valsalva "Augments murmur of hypertrophic obstructive cardiomyopathy and mitral valve prolapse" and "Reduces murmurs of aortic stenosis, mitral regurgitation, and tricuspid stenosis"; release of Valsalva "Augments murmurs of aortic stenosis, aortic regurgitation (after 4 or 5 beats)"; squatting "Augments murmurs of aortic regurgitation, aortic stenosis, mitral regurgitation and diastolic murmur of mitral stenosis" and "Reduces murmur of hypertrophic obstructive cardiomyopathy and mitral valve prolapse"; isometric handgrip "Augments murmurs of mitral regurgitation and aortic regurgitation and diastolic murmur of mitral stenosis" and "Reduces murmurs of aortic stenosis, hypertrophic obstructive cardiomyopathy, mitral valve prolapse" */
 const MANOEUVRES_MERCK = [
   { name: 'Valsalva (straining)', effect: 'louder: HOCM, MVP · softer: AS, MR' },
@@ -559,6 +561,8 @@ interface Params {
   pr: number; avDelay: number; qrs: number; qt: number; sys: number; ivc: number; ivr: number;
   /** LV pressure above aortic in ejection: a few mmHg normally; the stenosis' gradient */
   gradient: number; stenosis: boolean;
+  /** a stenosed mitral valve: while it is open the ventricle is held this far below the atrium (mmHg; a normal valve holds AV_GRADIENT_DRAWN), and the atrium does not fall to the ventricle's end-diastolic pressure before S1 */
+  mitral?: number;
 }
 interface Beat {
   T: number; s1: number; ao: number; s2: number; mo: number; qrsOn: number; atrOn: number; atrOff: number;
@@ -609,7 +613,7 @@ function beat(p: Params): Beat {
   const L = p.la;
   // the y descent's trough: 70 ms after the AV valves open (drawn), kept inside the beat so a fast beat's curve ends where the next begins
   const yAt = mo + Math.min(0.07, 0.4 * (T - mo));
-  const LA = (t: number) => { t = wrap(t, T); return landmarks([[0, L.base], [atrOn + ATRIAL_SYSTOLE * 0.55, L.a], [s1 - 0.005, p.edp], [s1 + 0.03, L.c], [ao + 0.09, L.x], [mo, L.v], [yAt, L.y], [T, L.base]], t); };
+  const LA = (t: number) => { t = wrap(t, T); return landmarks([[0, L.base], [atrOn + ATRIAL_SYSTOLE * 0.55, L.a], [s1 - 0.005, p.edp + (p.mitral ?? 0)], [s1 + 0.03, L.c], [ao + 0.09, L.x], [mo, L.v], [yAt, L.y], [T, L.base]], t); };
   // ---- the right side. The pulmonary artery: the aortic curve scaled to its own diastolic and systolic pressures (the
   // same shape, drawn); the right atrium: the same five landmarks as the left, at its own heights; the right ventricle:
   // as the left, a little above the pulmonary artery in ejection and on its own stiffness in filling. The right side's
@@ -642,7 +646,7 @@ function beat(p: Params): Beat {
     if (t >= s2 && t < mo) return landmarks([[s2, atS2 + push(1)], [mo, LA(mo)]], t);
     // filling: the pressure the volume holds at, reaching the end-diastolic pressure at the mitral valve's closing; just after the valve opens the ventricle is still relaxing
     const u = wrap(t - mo, T);
-    const fillL = (x: number) => Math.max(diastolic(V(x)), LA(x) - AV_GRADIENT_DRAWN);
+    const fillL = (x: number) => Math.max(diastolic(V(x)), LA(x) - Math.max(AV_GRADIENT_DRAWN, p.mitral ?? 0));
     // while the valve is open the ventricle never sits above the atrium (blood flows in, not back): capped at the atrial pressure
     if (u < 0.05) return Math.min(LA(t), landmarks([[0, LA(mo)], [0.05, fillL(mo + 0.05)]], u));
     return Math.min(LA(t), fillL(t));
@@ -1040,20 +1044,37 @@ function build(ctx: BodyCtx): BodyState[] | null {
   });
 
   // the murmurs, one a beat, beside a normal beat, with the pressures that go with them
-  const mr = murmurRows(b00), mLA = [b00, b00, laMR, b00, b00], mAo = [b00, b00, b00, aoAR, b00];
+  // each beat with its own pressures, in the order of the rows: normal, aortic stenosis (the "Aortic stenosis" state's beat:
+  // a slow, small aortic upstroke over a much higher ventricle), mitral regurgitation (the v wave), aortic regurgitation
+  // (the wide pulse pressure) and mitral stenosis (a high atrium over a normal ventricle through diastole)
+  const mr = murmurRows(b00), mB = [b00, beat(pas), laMR, aoAR, la({ la: lift(LA_DRAWN, MS_LIFT_DRAWN), mitral: MS_GRADIENT_DRAWN })];
+  /** the gradients behind each murmur, worked out from its beat's curves: the ventricle's peak over the aorta in ejection, and the atrium's mean over the ventricle while the mitral valve is open */
+  const peakOver = (b: Beat) => { let m = 0; for (let k = 0; k <= 200; k++) { const t = b.ao + ((b.s2 - b.ao) * k) / 200; m = Math.max(m, b.LV(t) - b.Ao(t)); } return m; };
+  const meanFill = (b: Beat) => { const span = wrap(b.s1 - b.mo, b.T); let m = 0; for (let k = 0; k < 200; k++) { const t = b.mo + (span * (k + 0.5)) / 200; m += b.LA(t) - b.LV(t); } return m / 200; };
+  const maxOf = (f: (t: number) => number, T: number) => { let m = -Infinity; for (let k = 0; k < 400; k++) m = Math.max(m, f((T * k) / 400)); return m; };
+  const minOf = (f: (t: number) => number, T: number) => { let m = Infinity; for (let k = 0; k < 400; k++) m = Math.min(m, f((T * k) / 400)); return m; };
+  const mG = mB.map((b) => ({ sys: peakOver(b), dia: meanFill(b), laMax: maxOf(b.LA, b.T), pp: maxOf(b.Ao, b.T) - minOf(b.Ao, b.T), aoMax: maxOf(b.Ao, b.T) }));
   const murmurTour = tour('murmurtour', 'Five beats to listen to', mr.map((r, i) => ({ name: r.label === 'Normal' ? 'Normal: S1 and S2 only' : murmurs?.motion.phases.find((p) => p.name.endsWith(r.label.toLowerCase()))?.name ?? r.label, text: r.label === 'Normal' ? 'Two sounds and silence between them: the closing of the AV valves (S1) and of the semilunar valves (S2), with no murmur in systole or diastole.' : murmurs?.motion.phases.find((p) => p.name.endsWith(r.label.toLowerCase()))?.text ?? r.label })), {
     span: `Five heartbeats at ${HR_REST} a minute, one murmur each`,
-    scale: `Played ten times slower than life. Each murmur and the two lesions' pressures are drawn, as in "Murmurs".`,
+    scale: `Played ten times slower than life. Each murmur and each lesion's pressures are drawn: aortic stenosis as in the "Aortic stenosis" state (a mean gradient of ${AS_DRAWN.gradient} mmHg), a v wave of ${MR_V_DRAWN} mmHg, an aortic pressure of ${AR_DRAWN.sbp}/${AR_DRAWN.dbp}, and in mitral stenosis the atrium raised ${MS_LIFT_DRAWN} mmHg and held up to ${MS_GRADIENT_DRAWN} mmHg above the ventricle in filling; the gradients are worked out from those curves.`,
     note: note(` ${soundNote}`, 'Schematic: drawn murmurs and pressures on the computed resting beat, one a beat, for the quiz.'),
     traces: (n, at) => { const b = b00, T = b.T, tIn = at((s) => wrap(s, T), NS * n), tG = at((s) => wrap(s, T)); return [
       { kind: 'trace', title: 'This heart against a normal one', x: { label: 'Time in the beat', unit: 's', min: 0, max: +T.toFixed(2) }, y: { label: 'sound, drawn', unit: '', min: -1, max: ROW * 2 - 1 }, height: 70, times: [{ x: +b.s1.toFixed(3), label: 'S1' }, { x: +b.s2.toFixed(3), label: 'S2' }],
         marks: [{ y: ROW, label: 'normal' }, { y: 0, label: 'this heart' }],
         series: [{ name: 'Normal heart, drawn', color: FAINT, values: at((s) => ROW + mr[0].f(wrap(s, T)), NS * n), xs: tIn },
           ...mr.map((r, i) => ({ name: 'Drawn sound', color: ECGCOL, values: at((s) => r.f(wrap(s, T)), NS * n), xs: tIn, during: during(i, n) }))] },
-      { kind: 'trace', title: 'Left atrium and aorta (drawn)', x: { label: 'Time in the beat', unit: 's', min: 0, max: +T.toFixed(2) }, y: { label: 'pressure', unit: 'mmHg', min: 0, max: 160 }, height: 100, times: [{ x: +b.s1.toFixed(3), label: 'S1' }, { x: +b.s2.toFixed(3), label: 'S2' }],
-        series: [...mAo.map((x, i) => ({ name: 'Aorta', color: AORTA, values: at((s) => x.Ao(wrap(s, T))), xs: tG, during: during(i, n) })),
-          ...mLA.map((x, i) => ({ name: 'Left atrium', color: LACOL, values: at((s) => x.LA(wrap(s, T))), xs: tG, during: during(i, n) }))] },
+      { kind: 'trace', title: 'Left ventricle, aorta and left atrium (drawn)', x: { label: 'Time in the beat', unit: 's', min: 0, max: +T.toFixed(2) }, y: { label: 'pressure', unit: 'mmHg', min: 0, max: 200 }, height: 120, times: [{ x: +b.s1.toFixed(3), label: 'S1' }, { x: +b.s2.toFixed(3), label: 'S2' }],
+        series: [...mB.map((x, i) => ({ name: 'Left ventricle', color: LVCOL, values: at((s) => x.LV(wrap(s, T))), xs: tG, during: during(i, n) })),
+          ...mB.map((x, i) => ({ name: 'Aorta', color: AORTA, values: at((s) => x.Ao(wrap(s, T))), xs: tG, during: during(i, n) })),
+          ...mB.map((x, i) => ({ name: 'Left atrium', color: LACOL, values: at((s) => x.LA(wrap(s, T))), xs: tG, during: during(i, n) }))] },
     ]; },
+    items: (n, at) => [
+      { label: 'LV over aorta, systole (peak)', unit: 'mmHg', values: at((s) => mG[caseAt(s, n)].sys, n * 8) },
+      { label: 'LA over LV, diastole (mean)', unit: 'mmHg', values: at((s) => mG[caseAt(s, n)].dia, n * 8) },
+      { label: 'Left atrium, highest', unit: 'mmHg', values: at((s) => mG[caseAt(s, n)].laMax, n * 8) },
+      { label: 'Aortic pulse pressure', unit: 'mmHg', values: at((s) => mG[caseAt(s, n)].pp, n * 8) },
+    ],
+    itemsNote: 'Worked out from each beat\'s drawn curves: the left ventricle\'s peak excess over the aorta while the aortic valve is open (a few mmHg normally; the gradient of aortic stenosis), the left atrium\'s mean excess over the ventricle while the mitral valve is open (about 1 mmHg normally; the gradient of mitral stenosis), the highest left atrial pressure (the v wave of mitral regurgitation) and the aorta\'s pulse pressure (wide in aortic regurgitation, narrow in aortic stenosis).',
   });
 
   // ---- 05 phase by phase: the resting beat with each of the five phases stretched to a fifth of the time

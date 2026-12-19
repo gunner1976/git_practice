@@ -986,8 +986,10 @@ const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.
 interface Graph { tr: TraceTrack; plot: HTMLElement; canvas: HTMLCanvasElement; over: HTMLCanvasElement | null; dots: HTMLElement[]; cursor: HTMLElement; box: { x: number; y: number; w: number; h: number }; w: number; t?: number; on?: string }
 /** whether a line is drawn at t: always, unless it is shown only `during` a stretch of the cycle */
 const shownAt = (s: TraceTrack['series'][number], t: number) => !s.during || (t >= s.during[0] && t < s.during[1]) || (s.during[1] >= 1 && t >= 1);
+/** whether a time course has no value at t (inside one of its `gaps`) */
+const gapAt = (s: TraceTrack['series'][number], t: number) => !!s.gaps && s.gaps.some((g) => t > g[0] && t < g[1]);
 /** a number as it is printed: a true minus sign, a plus where asked for */
-const figure = (v: number, r: Readout) => { const d = r.digits ?? 0, s = Math.abs(v).toFixed(d), zero = +s === 0; return `${zero ? '' : v < 0 ? '−' : r.sign ? '+' : ''}${s}`; };
+const figure = (v: number, r: Readout) => { if (r.words) return r.words[Math.max(0, Math.min(r.words.length - 1, Math.round(v)))]; const d = r.digits ?? 0, s = Math.abs(v).toFixed(d), zero = +s === 0; return `${zero ? '' : v < 0 ? '−' : r.sign ? '+' : ''}${s}`; };
 
 export class PlayerUi {
   engine!: MotionEngine;
@@ -1088,7 +1090,9 @@ export class PlayerUi {
         const n = s.values.length;
         g.globalAlpha = alpha; g.strokeStyle = s.color; g.lineWidth = s.still ? 1.2 : 1.6; g.lineJoin = 'round'; g.setLineDash(s.still ? [4, 3] : []); g.beginPath();
         // (a line whose x jumps back across more than half the plot starts again there: a time that wraps round to the start of the beat)
-        for (let k = 0; k < n; k++) { const x = X(s.xs ? s.xs[k] : tr.x.min + (k / (n - 1)) * (tr.x.max - tr.x.min)), y = Y(s.values[k]); if (k && !(s.xs && s.xs[k - 1] - s.xs[k] > (tr.x.max - tr.x.min) / 2)) g.lineTo(x, y); else g.moveTo(x, y); }
+        // (a line with gaps lifts the pen inside them)
+        let up = true;
+        for (let k = 0; k < n; k++) { if (s.gaps && gapAt(s, k / (n - 1))) { up = true; continue; } const x = X(s.xs ? s.xs[k] : tr.x.min + (k / (n - 1)) * (tr.x.max - tr.x.min)), y = Y(s.values[k]); if (k && !up && !(s.xs && s.xs[k - 1] - s.xs[k] > (tr.x.max - tr.x.min) / 2)) g.lineTo(x, y); else g.moveTo(x, y); up = false; }
         g.stroke(); g.globalAlpha = 1; g.setLineDash([]);
       }
     };
@@ -1151,6 +1155,7 @@ export class PlayerUi {
         const s = tr.series[i], xv = s.xs ? read(s.xs, t) : tr.x.min + t * (tr.x.max - tr.x.min), yv = read(s.values, t);
         const x = b.x + ((xv - tr.x.min) / (tr.x.max - tr.x.min)) * b.w, y = b.y + (1 - (yv - tr.y.min) / (tr.y.max - tr.y.min)) * b.h;
         gr.dots[i].style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        if (s.gaps && !s.still) { const off = gapAt(s, t) || !shownAt(s, t); if (gr.dots[i].hidden !== off) gr.dots[i].hidden = off; }
         if (!i && !s.xs) { gr.cursor.style.transform = `translateX(${x.toFixed(1)}px)`; if (gr.over) gr.over.style.clipPath = `inset(0 ${Math.max(0, gr.w - x).toFixed(1)}px 0 0)`; }
       }
     }

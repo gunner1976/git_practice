@@ -142,7 +142,8 @@ export interface TraceTrack {
   /** each line: its values over t, evenly spaced; with `xs` it is a loop of points instead (pressure against volume) */
   /** `still`: a fixed line drawn dashed, with no dot moving along it (a relationship drawn beside a loop: the ESPVR) */
   /** `during`: drawn only while t lies in [from, to) (several cases shown one after another on one plot, so that only the one playing is seen) */
-  series: { name: string; color: string; values: Curve; xs?: Curve; still?: boolean; during?: [number, number] }[];
+  /** `gaps`: stretches of t where a time course has no value and its line is broken (bone conduction, not tested above 4 kHz) */
+  series: { name: string; color: string; values: Curve; xs?: Curve; still?: boolean; during?: [number, number]; gaps?: [number, number][] }[];
   /** levels worth a dashed line and a word (threshold, resting potential) */
   marks?: { y: number; label: string }[];
   /** stretches of the y axis worth a bracket and a word (the volumes of a spirogram), drawn to the right of the plot in
@@ -207,6 +208,8 @@ export interface Readout {
   digits?: number; sign?: boolean;
   /** a line of words rather than a number (a bedside manoeuvre and what it does): given the whole row, and wrapped */
   wide?: boolean;
+  /** words in place of the number: the value (rounded) picks one, counting from 0 (what is happening now: "normal", "obstructive") */
+  words?: string[];
 }
 export interface ReadoutTrack {
   kind: 'readout';
@@ -521,7 +524,7 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
       if (!tr.title?.trim() || !tr.x?.label || !tr.y?.label || tr.x.unit === undefined || tr.y.unit === undefined) bad.push(`${w}: a title, and a label and unit for each axis`);
       if (!(tr.x?.max > tr.x?.min) || !(tr.y?.max > tr.y?.min)) bad.push(`${w}: each axis needs a minimum below its maximum`);
       if (!tr.series?.length) bad.push(`${w}: no series`);
-      for (const s of tr.series ?? []) { if (!s.values || s.values.length < 2 || !s.values.every(num)) bad.push(`${w}: series ${s.name} needs two or more numbers`); if (s.xs && s.xs.length !== s.values.length) bad.push(`${w}: series ${s.name} has xs of another length`); }
+      for (const s of tr.series ?? []) { if (!s.values || s.values.length < 2 || !s.values.every(num)) bad.push(`${w}: series ${s.name} needs two or more numbers`); if (s.xs && s.xs.length !== s.values.length) bad.push(`${w}: series ${s.name} has xs of another length`); if (s.gaps && (s.xs || !s.gaps.every((g) => Array.isArray(g) && g.length === 2 && num(g[0]) && num(g[1]) && g[0] < g[1]))) bad.push(`${w}: series ${s.name}: gaps are stretches of t, on a time course only`); }
       for (const sp of tr.spans ?? []) if (!num(sp.from) || !num(sp.to) || !sp.label) bad.push(`${w}: a span is two levels and a word`);
       for (const tm of tr.times ?? []) if (!num(tm.x) || !tm.label) bad.push(`${w}: a time is a moment and a word`);
       if (tr.drawn && tr.series?.some((s) => s.xs)) bad.push(`${w}: only a time course can be drawn as it goes`);
@@ -590,7 +593,7 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
     } else if (tr.kind === 'readout') {
       readouts++;
       if (!tr.items?.length) bad.push(`${w}: no numbers`);
-      for (const it of tr.items ?? []) { if (!it.label?.trim() || it.unit === undefined) bad.push(`${w}: a number needs a label and a unit`); if (it.values ? it.values.length < 2 || !it.values.every(num) : !it.text) bad.push(`${w}: ${it.label} needs values over t, or a text`); }
+      for (const it of tr.items ?? []) { if (!it.label?.trim() || it.unit === undefined) bad.push(`${w}: a number needs a label and a unit`); if (it.values ? it.values.length < 2 || !it.values.every(num) : !it.text) bad.push(`${w}: ${it.label} needs values over t, or a text`); if (it.words && (!it.values || !it.values.every((v) => Number.isInteger(Math.round(v)) && Math.round(v) >= 0 && Math.round(v) < it.words!.length && !!it.words![Math.round(v)]))) bad.push(`${w}: ${it.label}: each value must pick one of its words`); }
     } else bad.push(`track ${i + 1}: unknown kind ${JSON.stringify((tr as { kind: string }).kind)}`);
   });
   if (slots > MAX_SLOTS) bad.push(`${slots} tracks that work in the shader (deform, and keys with within): at most ${MAX_SLOTS}`);

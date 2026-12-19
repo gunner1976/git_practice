@@ -146,6 +146,15 @@ for (const bm of BODY_MOTIONS) {
   }
 }
 for (const t of study.TOPICS) {
+  if (t.motion && !t.motion.key.startsWith('body:')) {
+    // a microscopic scene's motion: the scene must be one of the topic's own, and move with four phases or more
+    const sc = MICRO.find((m) => m.key === t.motion.key);
+    if (!sc?.motion) { bad++; console.log(`  topic ${t.key}: no microscopic scene with motion ${t.motion.key}`); }
+    else if (!t.motion.phases.length && sc.motion.phases.length < 4) { bad++; console.log(`  topic ${t.key}: ${t.motion.key} has fewer than four phases, no multiple choice`); }
+    if (sc && !t.scene.includes(`µ:${sc.key}`)) { bad++; console.log(`  topic ${t.key}: its motion's scene µ:${sc.key} is not in its scene`); }
+  }
+  const within = t.motion?.within ?? 0.5;
+  if (!(within > 0 && within < 1)) { bad++; console.log(`  topic ${t.key}: within must lie between 0 and 1`); }
   if (!t.motion?.key.startsWith('body:')) continue;
   const [, k, st] = t.motion.key.split(':'), state = builtStates.get(k)?.find((x) => x.key === st);
   if (!state) { bad++; console.log(`  topic ${t.key}: no motion of the body ${t.motion.key}`); }
