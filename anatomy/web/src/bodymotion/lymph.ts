@@ -5,8 +5,9 @@
  * junction of the left internal jugular and subclavian veins), or, from the right upper body, by the right lymphatic
  * duct at the right venous angle. Four states:
  *   01 Lymph back to the blood     the whole body, speeded up, at the measured speed of lymph in the limbs.
- *   02 Muscle pump and breathing   real time: lymph in the legs moves when the calf squeezes it, the thoracic duct when
- *                                  the chest draws in a breath; the valves stop it going back between.
+ *   02 Muscle pump and breathing   real time: the body walks (./gait.ts, with the limb bones loaded faintly), and lymph in
+ *                                  the legs moves when the calf squeezes it (timed by the calf's recorded EMG), the
+ *                                  thoracic duct when the chest draws in a breath; the valves stop it going back between.
  *   03 Chyle after a fatty meal    milky lymph from the gut's lacteals by the mesenteric nodes to the cisterna chyli.
  *   04 Lymph, phase by phase       one packet from a foot to the left venous angle, for the quiz.
  *
@@ -28,6 +29,7 @@ import { sample, type Curve, type DeformTrack, type Motion, type MotionPhase, ty
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
 import { dist, junction, middle, nearest, pointsOf, resample, route, STEP_DRAWN } from './paths.ts';
 import { FUKUCHI } from './gaitdata.ts';
+import { calfLevel, strideTracks, walker } from './gait.ts';
 
 // ---------------------------------------------------------------- volumes and speeds
 /** Fluid filtered and returned. measured: "In humans, 20 liters of plasma is released into the interstitial space of the tissues each day due to capillary filtration. Of this, 17 liters is reabsorbed directly by the blood vessels"; the remaining three litres are returned by the lymphatic system; "Humans have about 500–600 lymph nodes"; lymph "is forced through the vessels by the movements of the body", skeletal muscle and breathing; one-way valves; the right lymphatic duct "receives lymph from only the upper right side of the body"; the ducts return lymph "at the junction of the jugular and subclavian veins"; lacteals take up dietary lipids as chyle (OpenStax A&P 2e, 21.1 Anatomy of the Lymphatic and Immune Systems; https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems) */
@@ -42,10 +44,12 @@ const NODE_S_DRAWN = 8;
 const BREATH_RANGE = '12–18';
 /** Inspiration to expiration in time, 1 to 2 (as in breathing.ts: Addison et al. 2024) */
 const I_SHARE = 1 / 3;
-/** A stride at comfortable speed, s (Fukuchi et al. 2018; gaitdata.ts) */
-const STRIDE_S = FUKUCHI.comfortable.stride[0];
-/** When in the stride the calf squeezes hardest: around push-off, the share of the stride from the heel strike; and how long the squeeze lasts. Drawn (push-off precedes the toe off at 0.62 of the stride: gaitdata.ts) */
+/** A stride at comfortable speed, s, of young men or women (Fukuchi et al. 2018; gaitdata.ts) */
+const strideOf = (sex: 'm' | 'f') => FUKUCHI[sex].comfortable.stride[0];
+/** When in the stride the calf squeezes hardest: around push-off, the share of the stride from the heel strike; and how long the squeeze lasts. Drawn (push-off precedes the toe off at 0.62 of the stride: gaitdata.ts); used only where the body cannot walk (its limb bones not loaded): otherwise the squeeze follows the calf's recorded EMG */
 const SQUEEZE_AT_DRAWN = 0.5, SQUEEZE_SHARE_DRAWN = 0.2;
+/** The walking body's curves in the muscle-pump state: samples over its four strides */
+const WALK_N = 256;
 /** Between pushes, lymph still creeps at this share of the push's speed. Drawn: the valves stop it going back */
 const CREEP_DRAWN = 0.08;
 /** How much faster than life states 01 and 03 play. Drawn */
@@ -210,22 +214,26 @@ function build(ctx: BodyCtx): BodyState[] | null {
 
   // ================================================================ 02 muscle pump and breathing (real time)
   {
-    const cycle = 4 * STRIDE_S, tracks: Track[] = [];
+    const STRIDE_S = strideOf(ctx.sex === 'f' ? 'f' : 'm'), cycle = 4 * STRIDE_S, tracks: Track[] = [];
     const bump = (c: number, w: number, u: number) => { let d = Math.abs(u - c); d = Math.min(d, 1 - d); return d < w / 2 ? Math.cos((Math.PI * d) / w) ** 2 : 0; };
-    const calf = (lag: number) => sample((t) => { let v = CREEP_DRAWN; for (let k = 0; k < 4; k++) v += bump((k + SQUEEZE_AT_DRAWN + lag) / 4, SQUEEZE_SHARE_DRAWN / 4, t); return v; }, N);
+    // the body walks, four strides to the cycle (if the limb bones are loaded: the joints are measured on them); then the calf squeezes as its recorded EMG says
+    const W = walker(ctx, 'comfortable'), opp = W ? W.g.oppHeelStrike : 0.5;
+    if (W) tracks.push(strideTracks(W, (f, shift = 0, n = WALK_N) => sample((t) => f(4 * t - shift), n)));
+    const calf = (lag: number) => W ? sample((t) => CREEP_DRAWN + (1 - CREEP_DRAWN) * calfLevel(4 * t - lag), N) : sample((t) => { let v = CREEP_DRAWN; for (let k = 0; k < 4; k++) v += bump((k + SQUEEZE_AT_DRAWN + lag) / 4, SQUEEZE_SHARE_DRAWN / 4, t); return v; }, N);
     const breath = sample((t) => CREEP_DRAWN + (t < I_SHARE ? Math.sin((Math.PI * t) / I_SHARE) : 0), N);
     const split = (p: Path): Path => { const k = p.pts.findIndex((q) => dist(q, cisterna) < 1e-6); return k > 0 ? { pts: p.pts.slice(0, k + 1), times: p.times.slice(0, k + 1), node: [] } : p; };
     const ductPath = timed([{ pts: ductLine, v: V_TRUNK_DRAWN }]);
-    tracks.push({ kind: 'stream', name: 'Lymph in the legs: pushed when the calf squeezes', colors: [LYMPH], radius: DOT_DRAWN, minPx: DOT_PX_DRAWN, brightness: 1.3, lanes: lanes([streamOf(split(paths.legL), LYMPH, 0.4, calf(0)), streamOf(split(paths.legR), LYMPH, 0.4, calf(0.5))]) });
+    tracks.push({ kind: 'stream', name: 'Lymph in the legs: pushed when the calf squeezes', colors: [LYMPH], radius: DOT_DRAWN, minPx: DOT_PX_DRAWN, brightness: 1.3, lanes: lanes([streamOf(split(paths.legL), LYMPH, 0.4, calf(W ? opp : 0)), streamOf(split(paths.legR), LYMPH, 0.4, calf(W ? 0 : 0.5))]) });
     tracks.push({ kind: 'stream', name: 'Lymph in the thoracic duct: drawn up as the chest breathes in', colors: [CHYLE], radius: DOT_DRAWN, minPx: DOT_PX_DRAWN, brightness: 1.3, lanes: lanes([streamOf(ductPath, LYMPH, 0.6, breath)]) });
-    if (has('Superomedial superficial inguinal nodes@l')) tracks.push(colourTrack('Superomedial superficial inguinal nodes@l', rgbaOf((t) => [...GLOW, 0.6 * Math.max(0, ...[0, 1, 2, 3].map((k) => bump((k + SQUEEZE_AT_DRAWN) / 4, SQUEEZE_SHARE_DRAWN / 4, t)))], N), 0.4));
+    const leftCalf = calf(W ? opp : 0);
+    if (has('Superomedial superficial inguinal nodes@l')) tracks.push(colourTrack('Superomedial superficial inguinal nodes@l', rgbaOf((t) => [...GLOW, 0.6 * Math.max(0, (leftCalf[Math.round(t * (leftCalf.length - 1))] - CREEP_DRAWN) / (1 - CREEP_DRAWN))], N), 0.4));
     const legBox = box([...split(paths.legL).pts], 0.06), chestBox = box([...ductLine, angle.l], 0.06);
     tracks.push({ kind: 'trace', title: 'What drives lymph: calf squeezes and a breath in', x: { label: 'Time', unit: 's', min: 0, max: +cycle.toFixed(1) }, y: { label: 'push', unit: 'relative', min: 0, max: 1.2 }, height: 72, drawn: true,
-      series: [{ name: 'Left calf (drawn)', color: '#7ee0a0', values: calf(0) }, { name: 'Breath in (drawn)', color: '#a0c8ff', values: breath }] });
+      series: [{ name: W ? 'Left calf (recorded EMG of gastrocnemius)' : 'Left calf (drawn)', color: '#7ee0a0', values: leftCalf }, { name: 'Breath in (drawn)', color: '#a0c8ff', values: breath }] });
     tracks.push({ kind: 'readout', items: [
       { label: 'Stride', unit: 's', text: fmt(STRIDE_S, 2) }, { label: 'Breaths', unit: '/min', text: fmt(60 / cycle, 1) },
       { label: 'Packet speed, legs', unit: 'cm/s', text: fmt(V_LEG * 100, 1) }, { label: 'Lymph into the veins', unit: 'mL/min', text: fmt(lymphMlMin, 1) },
-    ], note: `The stride is the mean of young adults walking at a comfortable speed (Fukuchi 2018); one breath is four strides, ${fmt(60 / cycle, 1)} a minute, inside OpenStax's ${BREATH_RANGE}, breathing in for a third of it (1 to 2). When the calf squeezes, and how hard, is drawn; the speed is Rasmussen's packet (propagation) speed, measured lying still.` });
+    ], note: `The stride is the mean of young ${ctx.sex === 'f' ? 'women' : 'men'} walking at a comfortable speed (Fukuchi 2018); one breath is four strides, ${fmt(60 / cycle, 1)} a minute, inside OpenStax's ${BREATH_RANGE}, breathing in for a third of it (1 to 2). ${W ? 'When the calf squeezes follows the recorded EMG of the gastrocnemius (Van Criekinge 2023, as in walking); that the push is in proportion to it is drawn' : 'When the calf squeezes, and how hard, is drawn'}; the speed is Rasmussen's packet (propagation) speed, measured lying still.` });
     const phases: MotionPhase[] = [
       { at: 0, name: 'The calf squeezes, the valves open ahead', text: 'Lymph has no heart to pump it. As the leg muscles contract in walking they squeeze the collecting vessels between them; the one-way valves let the lymph go only towards the heart. The vessel walls also contract on their own, segment by segment, between the valves.', frame: legBox, from: [0.3, 0.1, 1] },
       { at: 0.5 / 4 + 0.02, name: 'Between squeezes the valves hold', text: 'When the muscle relaxes the pressure falls, and the valves close behind the lymph so it cannot slip back; fresh lymph fills the stretch below. Each stride moves it up a little.' },
@@ -233,7 +241,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
     ];
     states.push({ key: 'pump', name: 'Muscle pump and breathing', motion: {
       kind: 'schematic', seconds: cycle, shown: cycle, loop: true, span: 'Four strides and one breath',
-      note: `Schematic. The lymph moves at the measured mean speed of the legs (Rasmussen 2010), all of it while the calf squeezes or the chest breathes in and little between, which is the textbook account; the shape and timing of the pushes are drawn, and the legs and chest themselves do not move here (see walking and breathing for those). ${shared}`,
+      note: `Schematic. The lymph moves at the measured mean speed of the legs (Rasmussen 2010), all of it while the calf squeezes or the chest breathes in and little between, which is the textbook account. ${W ? `The body walks as in walking (recorded joint angles of young adults, applied to this body: see the Muscular view's walking for what is recorded and what is drawn; the limb bones are shown faintly because the joints are measured on them; the engine keeps 128 samples of each joint's angle for the four strides, 32 a stride, so the movement is a little coarser than in walking), and the dots in the limbs are carried with them; the push follows the calf's recorded EMG, its size drawn` : 'The shape and timing of the pushes are drawn, and the legs do not move here: the limb bones, on which the joints are measured, are not loaded'}; the chest does not move here (see breathing). ${shared}`,
       phases, tracks,
     } });
   }

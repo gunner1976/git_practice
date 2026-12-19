@@ -202,6 +202,8 @@ const motion: MotionEngine = new MotionEngine({
   look: (meshes, box, from) => { const v = (from ?? motion.scene?.view) as View | undefined; if (box) frame(box.applyMatrix4((bodyNow ? body : systems.get('micro')!.group).matrixWorld), v, 1.15); else if (meshes.length) frameMeshes(meshes, v, 1.25); },
   // (a walking body is raised and lowered so that a foot stays on the floor; 0 puts it back where the movement rig has it)
   lift: (y) => { body.position.set(rig?.rootOffset.x ?? 0, (rig?.rootOffset.y ?? 0) + y, rig?.rootOffset.z ?? 0); },
+  // (and turned and swayed with the pelvis: walking in three dimensions; the identity puts it back)
+  turn: (q, v) => { body.quaternion.copy(q); body.position.set((rig?.rootOffset.x ?? 0) + v.x, (rig?.rootOffset.y ?? 0) + v.y, (rig?.rootOffset.z ?? 0) + v.z); },
 }, [{ material: (gtao as any).normalMaterial, normals: true }, { material: outline.depthMaterial, normals: false }, { material: outline.prepareMaskMaterial, normals: false }]);
 const playerUi = new PlayerUi($('player'));
 motion.bind(playerUi);
@@ -377,6 +379,7 @@ const systems = new Map<string, LoadedSystem>();
 const body = new THREE.Group();
 scene.add(body);
 skinUniforms.uRestOrigin.value = body.position;          // the skin's fine relief is laid in the body's own frame (materials.ts)
+skinUniforms.uRestQ.value = body.quaternion as unknown as THREE.Vector4;   // (and turned with it: walking turns the whole body)
 setOnSkinDetail(() => invalidate(4));
 let rig: Rig | null = null;
 /** every mesh of the body (the microscopic scenes are not part of it: the movement rig must not carry them) */

@@ -50,6 +50,7 @@ void main() {
 }`;
 
 /** the radical inverse in base 2: an order in which any first part is spread evenly */
+const _c = new THREE.Vector3();
 const vdc = (i: number) => { let v = 0, f = 0.5; while (i) { if (i & 1) v += f; i >>= 1; f /= 2; } return v; };
 
 export class StreamRun {
@@ -127,8 +128,8 @@ export class StreamRun {
     };
   }
 
-  /** where every dot is at t; `lite` the governor's step */
-  update(t: number, lite: number) {
+  /** where every dot is at t; `lite` the governor's step; `carry` moves a place of the body as it stands to where the limbs have taken it (a lane in a walking leg) */
+  update(t: number, lite: number, carry?: (p: THREE.Vector3) => void) {
     const N = this.base.length, pulses = this.p0.reduce((a, v) => a + (Number.isNaN(v) ? 0 : 1), 0);
     const show = pulses + Math.ceil((N - pulses) * (LITE_SHARE[Math.min(LITE_SHARE.length - 1, Math.max(0, lite))] ?? 1));
     const P = this.pos.array as Float32Array, C = this.tint.array as Float32Array, S = this.size.array as Float32Array;
@@ -152,6 +153,7 @@ export class StreamRun {
       while (hi - lo > 1) { const m = (lo + hi) >> 1; if (key[m] <= want) lo = m; else hi = m; }
       const span = key[hi] - key[lo], e = span > 0 ? (want - key[lo]) / span : 0, a = lo * 3, b = hi * 3;
       P[i * 3] = L.p[a] + (L.p[b] - L.p[a]) * e + this.off[i * 3]; P[i * 3 + 1] = L.p[a + 1] + (L.p[b + 1] - L.p[a + 1]) * e + this.off[i * 3 + 1]; P[i * 3 + 2] = L.p[a + 2] + (L.p[b + 2] - L.p[a + 2]) * e + this.off[i * 3 + 2];
+      if (carry) { _c.set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]); carry(_c); P[i * 3] = _c.x; P[i * 3 + 1] = _c.y; P[i * 3 + 2] = _c.z; }
       // colour: along the lane (a stream), or before and after the turn (a tide)
       const nc = L.colors.length / 3;
       let c0 = 0, c1 = 0, ce = 0;

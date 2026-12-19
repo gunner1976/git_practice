@@ -562,50 +562,65 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
 
 ### Motion of the body: walking
 
-The third motion of the whole body is a walk: open **Muscular system** (`#muscular`) or **Skeletal system**
-(`#skeletal`), or the organ **Knee joint**, and press play (the **Skin** view now carries temperature regulation) (the first phase turns the view to the side). The skeleton
-turns at the hips, knees, ankles, shoulders and elbows, the muscles, skin and everything soft follow, and the six leg
-muscles whose activity was recorded glow with it; the sheet shows the joint angles, the recorded EMG and the arm swing
-as graphs with the gait events marked, the eight gait phases as captions, and live numbers. `web/src/bodymotion/gait.ts`.
+The third motion of the whole body is a walk, in three dimensions: open **Muscular system** (`#muscular`) or **Skeletal system**
+(`#skeletal`), or the organ **Knee joint**, and press play (the first phase turns the view to the side). The whole body
+turns with the pelvis (rotation, drop and tilt), the hips flex, adduct and rotate, the knees, ankles and toes bend, the
+trunk counter-rotates above the waist, the head is held nearly still, the arms swing with the forearm at mid-position
+(palms towards the thighs) and the fingers relaxed; the muscles, skin and everything soft follow; the seven muscles whose
+activity was recorded glow with it; an orange arrow from where each foot touches the floor shows the ground reaction
+force under it, and a green dot the centre of mass. The sheet shows the joint angles, the force, the recorded EMG and the
+turning of pelvis, thorax and arm as graphs with the gait events marked, the eight gait phases as captions, and live
+numbers. `web/src/bodymotion/gait.ts`.
 
 - **What drives it: recorded data**, the means of young adults walking, in `web/src/bodymotion/gaitdata.ts`, written by
   `pipeline/gait/build.py` from what `pipeline/gait/fetch.py` downloads (only the files needed are read out of the
-  archives). Hip, knee and ankle angles over the stride, and the gait events written into the trial files (heel strike
-  and toe off of each foot): young adults walking overground (angles of 24 at comfortable and 23 at fast speed, events of 20 and 22) at their comfortable and their fast speed (Fukuchi,
-  Fukuchi and Duarte 2018, PeerJ, CC BY 4.0; data on figshare, which lists no licence of its own). Shoulder and elbow angles (the Plug-in Gait full-body
-  model) of 10 young adults, and the EMG envelopes of tibialis anterior, gastrocnemius, vastus lateralis, rectus
-  femoris, biceps femoris and semitendinosus of 13, at their preferred speed (Van Criekinge et al. 2023, Sci Data; data
-  CC0). The phases, their names and what the muscles do in them are textbook gait analysis (the phases as in Pirker and Katzenschlager
-  2017, open access).
-- **The numbers it shows.** Comfortable speed: stride 1.05 s (114 steps a minute), 1.25 m/s, toe off at 62 % of the
-  stride, the other foot off at 12 % and down at 50 %: double support 12 % + 12 %. Fast: 0.95 s (126 a minute),
-  1.59 m/s, toe off at 60 %, double support 10 % + 10 %. Each is a mean over participants, from their own strides.
-- **The phases.** Initial contact (heel strike), loading response (to the other foot's toe off), mid-stance, terminal stance (heel
-  off), pre-swing (toe off), initial swing, mid-swing, terminal swing. The moments between them are found in the curves:
-  foot flat and heel off where the recorded angle of the foot to the floor passes ±2° (a drawn threshold), the other
-  foot's toe off and heel strike and this foot's toe off from the recorded events, the feet side by side from this
-  body's thigh and shank turned by the recorded angles, the tibia vertical where thigh angle less knee angle passes zero.
-  Each caption names the recorded muscles whose mean envelope is above half its range in that phase; the others
-  (gluteus medius and maximus, iliopsoas, soleus) are described by their action, not recorded here.
-- **How the body moves** (the `limbs` track, below). Joint centres are measured on this body's bones: a sphere fitted to
-  the femoral head (49 mm across on the male; the hip centres 169 mm apart), midway between the femoral epicondyles,
-  midway between the tips of the malleoli; a sphere on the humeral head, the humeral epicondyles, the styloid processes.
-  Bones turn whole, by their meshes' places: the femur at the hip; tibia, fibula and kneecap at hip and knee; the foot at
-  all three. Everything soft is turned in the vertex shader by the movement rig's weights (what belongs to a leg or an
-  arm, eased over a few centimetres across each joint). The thigh is turned by the hip angle less the pelvis's recorded
-  forward tilt (about 10°), so that it swings against the vertical as in life while the pelvis is held still. The body is
-  lowered or raised as a whole so that the lowest point of either foot's bones stays on the floor (worked out for this
-  body from the recorded angles): it rises and falls by about 3 cm in a stride.
+  archives). From Fukuchi, Fukuchi and Duarte 2018 (PeerJ, CC BY 4.0; data on figshare, which lists no licence of its
+  own), overground at comfortable and fast speed, **men (14) and women (10) averaged apart**, the male body given the men's
+  means and the female body the women's: the pelvis in all three planes, the hip in all three (flexion, adduction,
+  rotation), knee, ankle and foot angles, the ground reaction force under each foot (N/kg) and the gait events. From Van
+  Criekinge et al. 2023 (Sci Data; data CC0), at preferred speed, one mean for both sexes (10 young adults, 7 women and 3
+  men: too few men for a mean of their own): the thorax and head in the room, shoulder flexion and abduction, elbow
+  flexion, where the centre of mass lies above the hips, and the EMG envelopes of tibialis anterior, gastrocnemius,
+  vastus lateralis, rectus femoris, biceps femoris, semitendinosus and erector spinae (13). The phases are textbook gait
+  analysis (Pirker and Katzenschlager 2017, open access).
+- **The numbers it shows.** Men, comfortable: stride 1.07 s, 1.24 m/s, toe off at 62 %, double support 12 % + 12 %; the
+  pelvis turns ±6°, drops ±4.4°; the vertical force peaks at about 1.1 body weights in loading response and at push-off
+  and dips to about 0.8 in mid-stance. Women swing the pelvis more (obliquity ±7°, rotation ±7°) and adduct the hip more
+  in stance (9° against 5°). Each is a mean over participants, from their own strides.
+- **Worked out here (computed), not recorded on this body.** The centre of mass from the force: the sum of both feet's
+  force less the weight is the mass times its acceleration, integrated twice over the stride (a cycle: each integral's
+  mean taken as zero); it rises and falls about 33 mm in a stride (men, comfortable), lowest at heel strike and highest in
+  mid-stance, and sways about 30 mm. The toes' bend at their joints with the metatarsals, from heel off to toe off, so
+  that the toes stay flat on the floor while the heel rises (the windlass), easing back in early swing. The lift of the
+  whole body so that the lower foot stays on the floor, and its sideways sway so that the foot carrying the weight (each
+  foot by its share of the vertical force) does not slide sideways. Where the force acts: the middle of the points of the
+  foot within 6 mm of the floor.
+- **How the body moves** (the `limbs` track, below, with its `turn`, `sway` and `lift`). The whole body is turned about
+  the middle of the hip centres by the pelvis's recorded tilt (less its mean), obliquity and rotation; each curve of the
+  pelvis, thorax and head is made symmetric from the two sides' records (a rigid pelvis has its left side down when its
+  right is up), which also cancels a fixed difference between the sides. Joint centres are measured on this body's bones
+  (femoral and humeral heads by sphere fit, epicondyles, malleoli; the toes' hinge through the heads of the first and
+  fifth metatarsals; the forearm's twist about the line from the head of the radius to the head of the ulna; the
+  fingers' hinges through the heads of the second and fifth metacarpals and proximal phalanges; the trunk at two levels of
+  the spine, between L2 and L3 and between T10 and T11, sharing its turn against the pelvis 35 to 65 (drawn); the head at
+  the atlas). Bones turn whole, each carried by every hinge above it; the arms begin with the trunk's hinges. Shoulder and
+  elbow angles are applied less this atlas's rest pose, measured on its bones. Everything soft is turned in the vertex
+  shader by the movement rig's weights; the hip's rotation is applied less its mean over the stride.
 - **The three states.** 01 normal walking and 02 fast walking, each one stride played four times slower than life,
   labelled **computed** (recorded means, applied to this body); 03 phase by phase, the comfortable stride with each of
   its eight phases stretched to 2.5 s.
-- **What is simplified, said in the player's note.** The sagittal plane only: no pelvic rotation, tilt or drop, no
-  rotation or abduction at the hip, no turning of knee or foot; the pelvis and trunk are held still and the body does
-  not travel forwards (as on a treadmill); the foot is rigid and the toes do not bend; the forearm keeps the rest
-  pose's palm-forward turn; the left side copies the right half a stride later; the arms and the EMG are another group's,
-  at its own speed, fitted to the stride by its fraction; the female body is given the same angles. Soft tissue is
-  carried by weights, not simulated: it stretches at the groin, creases behind the bent knee and may pass a little into
-  its neighbour there, and a shortening muscle is not thickened.
+- **What is still simplified or drawn, said in the player's note.** The knee is a plain hinge (no screw-home turn, the
+  kneecap moves with the tibia) and the foot turns only at the ankle and the toes (no inversion or eversion); the trunk
+  turns at two levels and its forward lean against the pelvis is not applied; the shoulder blade moves with the thorax;
+  the forearm's mid-position (80° from the rest pose's full supination) and the fingers' curl (20° and 30°) are drawn,
+  Plug-in Gait not measuring them; the shoulder's own rotation and the wrist are not applied; the left side copies the
+  right half a stride later; the upper body and EMG come from another group (mostly women) at its own speed, fitted by the
+  fraction of the stride; the body does not travel forwards (as on a treadmill). Gluteus medius and maximus, iliopsoas
+  and soleus stay unlit: not recorded in these sets (the Moissenet 2019 set has them, but its figshare record states no
+  licence, and the shader's sixteen colour slots are all in use), and only the longissimus of the erector spinae is lit
+  for the same reason. Soft tissue is carried by weights, not simulated, and a shortening muscle is not thickened.
+- **Used elsewhere.** `walker()` and `strideTracks()` (with `side()`, `leg()`, `arm()`, `trunkPart()`) are exported for
+  other motions: the lymph's muscle pump walks with them.
 - **Quiz.** "Walking: the gait cycle" in the muscular view asks which of the eight phases is on screen and what comes
   next, on the phase-by-phase state, and which muscle does what (gluteus medius and the Trendelenburg sign, tibialis
   anterior and foot drop, the quadriceps absorbing the load, the hamstrings braking the swing).
@@ -1010,9 +1025,11 @@ jugular, subclavian and brachiocephalic veins, the superior vena cava and the ao
   is used (drawn), and each node group holds the lymph a drawn 8 s.
 - **01 Lymph back to the blood** (a minute shown in 12 s: five times faster than life), **03 Chyle after a fatty meal**
   (the same, the gut's lymph milky white, the mesenteric nodes lit; the phases send her to "Intestinal villi"), **02
-  Muscle pump and breathing** (real time: four strides of 1.05 s, Fukuchi 2018, and one breath, 14.3 a minute, inside
+  Muscle pump and breathing** (real time: four strides of the young men's or women's comfortable stride, 1.07 or 1.03 s, Fukuchi 2018, and one breath, 14.3 a minute, inside
   OpenStax's 12–18, breathing in for a third: the leg lymph moves while the calf squeezes and the duct's while the chest
-  breathes in; the timing of the pushes is drawn) and **04 Lymph, phase by phase** (eight phases of 3.5 s, one packet
+  breathes in. The body walks, as in walking (the limb bones are loaded faintly in the Lymphatic view, the joints being
+  measured on them), the leg lymph is carried with the legs, and the calf's push follows its recorded EMG (gastrocnemius,
+  Van Criekinge 2023); the size of the push and the breath's are drawn) and **04 Lymph, phase by phase** (eight phases of 3.5 s, one packet
   from the left foot to the left venous angle, the inguinal nodes and the veins lit in turn; the quiz is asked on it).
 - **Quiz.** "Lymph: tissues back to the blood" (lymphatic view).
 
@@ -1263,8 +1280,16 @@ atlas's are stored small, with a scale on the mesh). All nine kinds of track wor
   where its middle lies, so a thigh muscle never follows the hand that hangs beside it. An arm also names its own skin (`skin`: the
   regions of the upper limb), because on the female body the hand and forearm lie against the hip and no distance tells
   the two skins apart: that skin goes with the arm and never the leg, and any other skin, or anything of the trunk,
-  follows an arm only near the shoulder. Hair is left alone. `lift` raises or lowers the whole body.
-  No shader slot: the numbers are rows of the curve texture. At most four limbs of six hinges, one limbs track.
+  follows an arm only near the shoulder. Hair is left alone. `lift` raises or lowers the whole body, `sway` moves it
+  sideways, and `turn` turns it about a centre by turns about fixed axes (walking: the pelvis); the host moves the body
+  group, and the shader and the labels take that off before they weigh the limbs, so the limbs' numbers stay in the body
+  as it stands (the skin's fine relief is laid in that frame too). A `part` may reach higher than its default 0.45 m
+  (`reach`: walking's trunk reaches the top of the head), and what an arm of the same track carries is left to the arm:
+  the arm's chain then begins with the part's hinges (`inherit` says how many), and the part is listed after the arms.
+  A stream's dots are carried with the limbs (a lymph line in a walking leg).
+  No shader slot: the numbers are rows of the curve texture. At most five limbs of ten hinges, one limbs track.
+  A `vector` track draws arrows and dots that ride with the body (a force, a centre of mass): places and vectors over
+  the cycle, a few meshes moved by their own place, drawn through the tissue (`web/src/vector.ts`); no shader slot.
   A hinge's axis may be any line through its centre, and several hinges may share a centre (flexion, abduction and
   rotation of one ball joint: give the later ones `along` the bone with `from: -1, to: -0.99`, so that they carry all
   the first does). A limb may also be a `part` (the neck and head: a muscle's action), told by `region`: what lies past
