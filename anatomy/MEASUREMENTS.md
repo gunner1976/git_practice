@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (750 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
-- **reference**: the usual value of textbooks; no source was found for it in up to three searches (22 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (203)
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (768 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **reference**: the usual value of textbooks; no source was found for it in up to three searches (25 sizes)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (238)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -237,6 +237,18 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | how fast a replication fork moves in human cells, kilobases a minute | `FORK_KB_MIN: [0.5, 2]` | about 1 to 3 kb/min by single-molecule work, depending on cell type and the stage of S phase; DNA combing of HeLa cells gives a mean of about 0.7 kb/min with a maximum of 2.0, and BioNumbers gives 2 to 3 kb/min for human forks in a review (Méchali 2010) (BioNumbers-indexed studies; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111770 (human 2-3 kb/min, Méchali 2010) and id=111200 (mean 1.46 kb/min in keratinocytes by DNA combing)) | measured |
 | how fast RNA polymerase II reads, kilobases a minute | `POLII_KB_MIN: [1.25, 3.13]` | median 1.25 kb/min in three human cell lines and about 1.75 in two others by BruDRB-seq (BioNumbers 111271; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111271); median 3.13 kb/min in HEK293 cells by another assay (BioNumbers 111212) | measured |
 | the ends of an intron, and the share of human genes that are spliced in more than one way | `ALT_SPLICED: 95` | almost every intron begins GU and ends AG, with a branch-point adenine about 20 to 50 bases before the end; about 95 per cent of human genes with more than one exon are alternatively spliced | reference |
+
+## Gene regulation: operons, enhancers and chromatin
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per nanometre: 4 million times life size | `U: 0.004` |  | choice |
+| the double helix, across | `DNA: 2` | diameter 2 nm (OpenStax Biology 2e 14.2, as in the DNA scene; https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing) | measured |
+| how long a gene is drawn, nm. A drawing: a gene of a few thousand base pairs is about a micrometre of DNA (0.34 nm a base pair), so the genes here are drawn roughly thirty times too short | `GENE_DRAWN: 34` |  | choice |
+| a protein drawn across (the repressors, CAP, RNA polymerase, the transcription factors, Mediator). A drawing: each is a ball near the size of a protein of its kind (a few to about 15 nm), not its shape | `PROTEIN_DRAWN: 9` |  | choice |
+| a small molecule (allolactose, cAMP, tryptophan, an acetyl group) drawn across. A drawing: they are under a nanometre, so these are a few times too large | `SMALL_DRAWN: 1.6` |  | choice |
+| a nucleosome: across and thick | `NUCLEOSOME: [11, 5.5]` | disc about 5.5 nm in height and 11 nm in diameter, 147 bp (Cutter and Hayes 2015, FEBS Lett; https://pmc.ncbi.nlm.nih.gov/articles/PMC4598263/), as in the DNA scene | measured |
+| the rows, nm apart. A drawing choice | `ROW_DRAWN: 70` |  | choice |
 
 ## Oxygen dissociation curve (Hill equation)
 
@@ -674,6 +686,8 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | type II cell, and a macrophage | `TYPE2: 10, MACROPHAGE: 20` | alveolar macrophage diameter 21.2 +/- 0.3 um (human); type 2 alveolar cell edge length 9.34 um, macrophage radius 10.6 um (human parameter table) (BioNumbers BNID 103565 (Krombach et al. 1997, Environ Health Perspect); Blickensdorf et al. 2019, Front Immunol (PMC6370618), Table 1; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103565) | measured |
 | arteriole and venule beside the bronchiole | `VESSEL: 90` | venule generally 8-100 um in diameter; arteriole lumen averaging 30 um or less (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 | the barrier between air and blood (not drawn: thinner than a line at this scale) | `BARRIER: 0.5` | air-blood tissue barrier harmonic mean thickness 0.62 +/- 0.04 um (arithmetic mean 2.2 um); respiratory membrane approximately 0.5 um thick (Hsia, Hyde and Weibel 2016, Compr Physiol (PMC5026132), Table 1; OpenStax Anatomy and Physiology 2e, section 22.1; https://pmc.ncbi.nlm.nih.gov/articles/PMC5026132/) | measured |
+| a type I cell. measured: "the type-1 cell has a volume of 1800 μm3 and covers 5000 μm2 of surface"; type I cells "cover 95% of the alveolar surface", and "there are twice as many type-2 cells" (Hsia, Hyde and Weibel 2016, Compr Physiol 6:827 (PMC5026132); https://pmc.ncbi.nlm.nih.gov/articles/PMC5026132/). Its mean thickness is computed from these: 1800 / 5000 = 0.36 µm */
+  /** club cells, across and standing up from the lining: drawn (a dome on a cuboidal cell of the bronchiolar lining, about the size of the type II cell above) | `CLUB_DRAWN: [12, 14], TYPE1_AREA: 5000, TYPE1_VOLUME: 1800, TYPE1_COVER: 0.95` |  | choice |
 
 ## Lung: a real block of alveoli
 
@@ -709,6 +723,9 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | how fast red cells move through a capillary, um/s | `CELL_SPEED: 1000` | in the arteriolar limb of human nailfold capillaries "in most cases the values were of the order 1-2 mm/sec", at most about 2.5 (Butti et al. 1975, Microvasc Res 10:220, as quoted in BioNumbers 115132; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=115132); the low end is taken | measured |
 | the shape a red cell takes in single file | `SHAPE: 'parachute'` | (as a shape, not in numbers): red cells take "bullet/parachute and slipper shapes, and single-file flow in capillary vessels and multi-file flow in larger vessels" (Ebrahimi and Bagchi 2022, Sci Rep 12:4304, CC BY; https://doi.org/10.1038/s41598-022-08357-z). The parachute's proportions here are drawn | measured |
 | how far apart the cells in the capillary are, centre to centre, um. Drawn: in life the spacing is irregular, with plasma gaps of all lengths | `SPACING_DRAWN: 12` |  | choice |
+| the haematocrit of blood as it leaves a vessel (the "discharge" haematocrit, what a blood count reports) | `HCT_MALE: 0.47, HCT_FEMALE: 0.41, RBC_PER_UL_MALE: 5.4e6` | "Normal hematocrit values for females range from 37 to 47, with a mean value of 41", "for males, hematocrit ranges from 42 to 52, with a mean of 47"; males about 5.4 million red cells per µL, females 4.8 million (OpenStax Anatomy and Physiology 2e, 18.1 and 18.3; https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood). The mean of the two means, 44 %, is used | measured |
+| the Fåhræus effect: inside a narrow tube the red cells run faster than the plasma (they keep to the middle, leaving a cell-poor layer at the wall), so at any moment a small vessel holds fewer of them than the blood that flows out of it. Tube over discharge haematocrit, D in µm: HT/HD = HD + (1 − HD)(1 + 1.7 e^(−0.415 D) − 0.6 e^(−0.011 D)) (Pries, Secomb, Gaehtgens and Gross 1990, Circ Res 67:826, as given in the Wikipedia article "Fåhræus effect"; the paper itself not opened). Fåhræus saw it in tubes under 0.3 mm (same article). Computed below for this venule | `FAHRAEUS: [1.7, 0.415, 0.6, 0.011]` |  | choice |
+| the red cells are packed into the far half of the venule only (the near half is left as plasma so the white cells can be seen). How hard the placing tries before it stops: drawn | `PACK_TRIES_DRAWN: 100000` |  | choice |
 
 ## White cells: three real cells
 
@@ -785,6 +802,16 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the model shown: long, across, thick, as its makers publish it | `MODEL: [19.6, 11.6, 9.3]` | 19.6 by 11.6 by 9.3 mm (our measurement of the HuBMAP Human Reference Atlas lymph node, v1.4; https://doi.org/10.48539/HBM425.PTPB.732). The node that was imaged was a mouse's, about a tenth of this; the atlas enlarged it to the size of a human node | measured |
 | follicles in it, and the largest as a share of the node's length | `FOLLICLES: [14, 0.17]` | 14 follicles, the largest 17% of the node's length, the median 12% (our measurement of the same model) | measured |
 | share of the node's volume taken by the paracortex, the medulla, the follicles and the blood vessels | `SHARE: [0.31, 0.3, 0.1, 0.06]` | 31%, 30%, 10% and 6% (our measurement of the same model) | measured |
+
+## Tonsil: lymphoid tissue of a lining
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 250 times life size | `U: 2.5e-4` |  | choice |
+| crypts in one palatine tonsil | `CRYPTS: [10, 30]` | "the branching crypts, totaling approximately 10-30 per tonsil" (Arambula et al. 2021, as above). One is drawn | measured |
+| the follicle, across, and its germinal centre. Drawn: 500 um (no human tonsil figure opened; splenic follicles measure about 220 um, see spleen.ts). The germinal centre is drawn at 0.6 of the follicle's width: the mantle "may account for up to 65.5% of the mean total follicle size in reactive lymph nodes and tonsils" (Crocker, Jones and Curran 1983, J Clin Pathol 36:1055, abstract; https://pmc.ncbi.nlm.nih.gov/articles/PMC498469/), so the centre is at least 34.5 % of the area, at least 0.59 of the width | `FOLLICLE_DRAWN: 500, GC_SHARE: 0.6` |  | choice |
+| the surface epithelium (non-keratinised stratified squamous), the reticulated epithelium of the crypt, the crypt's lumen and depth, the capsule. All drawn | `SURFACE_DRAWN: 150, RETIC_DRAWN: 60, LUMEN_DRAWN: 90, DEPTH_DRAWN: 1250, CAPSULE_DRAWN: 50` |  | choice |
+| an M cell, and a high endothelial venule, across. Drawn | `MCELL_DRAWN: 14, HEV_DRAWN: 30` |  | choice |
 
 ## Spleen: white and red pulp
 
@@ -907,6 +934,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | one gland every | `EVERY: 90` | approximately 90 to 100 gastric pits per mm2 with 3-7 glands opening into each; alternatively ~60 pits per mm2, each ~70 um wide (Encyclopaedia Britannica: Gastric mucosa (search snippet only, page returned 403); BioNumbers BNID 111122 (Helander and Fandriks 2014); https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111122) | measured |
 | cells, across: parietal, chief, mucous, enteroendocrine | `PARIETAL: 22, CHIEF: 13, MUCOUS: 12, ENDO: 9` | mammalian parietal cells: large oval or pyramidal cells measuring up to 25 um in diameter (Ogata 1997, Histol Histopathol 12:739-754 (invited review, citing Ito 1987); https://www.um.es/hh/pdf/Vol_12/12_3/Gastric%20oxyntic%20cell%20structure%20as%20related%20to%20secretory%20activity.pdf) | measured |
 | capillary; muscle layer under the glands (muscularis mucosae) | `CAP: 8, MUSCLE: 80` | muscularis mucosae 0.08 mm (0.05-0.12) in the body of the stomach (Lin et al. 2022, Medicine; https://pmc.ncbi.nlm.nih.gov/articles/PMC10082242/); capillary lumen 5-10 um (OpenStax Anatomy and Physiology 2e, 20.1) | measured |
+| the isthmus: the narrow stretch between the bottom of the pit and the neck, where the stem cells of the corpus gland sit | `ISTHMUS_DRAWN: 40, STEM_DRAWN: 8` | a gastric unit "consists of a pit, isthmus, neck and the base"; in the corpus, stem cells in the isthmus give rise to surface mucous cells, mucous neck cells, parietal cells, tuft cells and ECL cells, their clones spreading both up and down (Xiao and Zhou 2020, Front Cell Dev Biol 8:571536, review, mostly of lineage tracing in mice; https://pmc.ncbi.nlm.nih.gov/articles/PMC7527738/). Its length here, 40 um, is drawn (no measurement in man was found); the neck below it keeps the rest of the 90 um drawn before; the stem cells, about 8 um, are drawn | reference |
 
 ## Intestinal villi
 
@@ -914,10 +942,26 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 |---|---|---|---|
 | metres of the scene per micrometre: 250 times life size | `U: 2.5e-4` |  | choice |
 | villus: height and width | `VILLUS: [800, 120]` | villi 0.5-1 mm long; duodenal controls villus height 900 um (IQR 667-1112); jejunal villus 350-600 um high, 110-135 um in diameter (OpenStax Anatomy and Physiology 2e, section 23.5; Rostami et al. 2022, Nutrients (PMC9230100); Encyclopaedia Britannica: Absorption (snippet only); https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines). Width 120 rests on a Britannica search snippet (110-135 um, page returned 403 when opened) | measured |
-| crypt: depth and width | `CRYPT: [320, 50]` | duodenal controls: crypt depth 222 um (IQR 158-294); another series 255 +/- 124 um (range 108-865) (Rostami et al. 2022, Nutrients (PMC9230100); Das et al. 2019, Intest Res (PMC6667359); https://pmc.ncbi.nlm.nih.gov/articles/PMC9230100/) | measured |
+| crypt: depth and width | `CRYPT: [222, 50]` | duodenal controls: crypt depth 222 um (IQR 158-294); another series 255 +/- 124 um (range 108-865) (Rostami et al. 2022, Nutrients (PMC9230100); Das et al. 2019, Intest Res (PMC6667359); https://pmc.ncbi.nlm.nih.gov/articles/PMC9230100/). The median, 222, is drawn: with the villus height above it the villus-to-crypt ratio is about 3.6 to 1 (the same source's controls, 900 and 222 um, give about 4 to 1; a shallow crypt under a tall villus is the normal mucosa, and the ratio falls as the villi blunt and the crypts deepen in coeliac disease). The width, 50, is drawn | measured |
 | the cells of the lining: tall columnar cells, and goblet cells across | `ENTEROCYTE: 33, GOBLET: 10` | surface epithelium 35 +/- 1.9 um high in normal duodenal biopsies (Das et al. 2019, Intest Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC6667359/). The goblet cell, about 10 um, was not found in a source | measured |
 | lacteal, capillaries | `LACTEAL: 30, CAP: 8` | lacteals: lymphatic capillaries may reach 100 um in diameter; blood capillary lumen 5-10 um (Histology Guide (Sorenson and Brelje), EM 357 Lacteals; OpenStax A&P 2e section 20.1; https://histologyguide.com/EM-view/EM-357-lacteals/14-photo-1.html) | measured |
 | microvilli (not drawn: a hundredth of the width of a line at this scale) | `MICROVILLUS: 1` | microvilli are much smaller (1 um) than villi; ~100 nm diameter by ~1-3 um length depending on region; up to 3000 per cell (OpenStax Anatomy and Physiology 2e, section 23.5; BioNumbers BNID 111734 citing Wheater's Functional Histology (snippet only); https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines). The 0.1 um width and 3000-per-cell figures were seen only in search snippets (BioNumbers page timed out) | measured |
+
+## Absorptive cell: the carriers
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 6000 times life size | `U: 0.006` |  | choice |
+| the absorptive cell, tall | `CELL_H: 33` | surface epithelium 35 +/- 1.9 um high in normal duodenal biopsies (Das et al. 2019, Intest Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC6667359/); 33 um, as in the villus scene | measured |
+| the cell, wide and deep. A drawing choice: real enterocytes are narrower columns; they are drawn wider so that the carriers of each can be seen side by side | `CELL_W_DRAWN: 12` |  | choice |
+| microvilli, long | `MICROVILLUS: 1.5` | ~100 nm diameter by ~1-3 um length depending on region (BioNumbers BNID 111734 citing Wheater's Functional Histology, snippet only; OpenStax A&P 2e 23.5, as in the villus scene; https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines) | measured |
+| a microvillus drawn across: three times too thick, so that the brush border shows at all | `MICROVILLUS_DRAWN: 0.3` |  | choice |
+| the nucleus, across | `NUCLEUS: 6` | a cell nucleus is about 6 um across (as in the generic cell and collecting duct scenes) | measured |
+| a patch of carriers in a membrane, across. A drawing: a real carrier is about 10 nm, so these are about 150 times too large | `PATCH_DRAWN: 1.5` |  | choice |
+| a chylomicron, across | `CHYLO: 1.2` | "CM are the largest lipoproteins, ranging from 75-1,200 nm in diameter" (Gugliucci 2024, Front Endocrinol 14:1322869; https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2023.1322869/full). Drawn at the top of that range | measured |
+| a micelle, ferritin shell, intrinsic factor and the other single molecules, drawn across. A drawing: they are a few nanometres to tens of nanometres, so these are tens to hundreds of times too large | `BEAD_DRAWN: 0.6` |  | choice |
+| the capillary under the cells | `CAPILLARY: 8` | capillary lumen 5-10 um (OpenStax A&P 2e 20.1), 8 um as in the villus scene | measured |
+| the lacteal, drawn across | `LACTEAL_DRAWN: 10` | lymphatic capillaries may reach 100 um in diameter (Histology Guide EM 357, as in the villus scene, which draws 30 um); drawn here at 10 um, a third of that, so that it fits under one cell | measured |
 
 ## Large intestine lining
 
@@ -963,6 +1007,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 |---|---|---|---|
 | metres of the scene per micrometre: 250 times life size | `U: 2.5e-4` |  | choice |
 | the lobule: across (flat to flat) | `LOBULE: 1000` | liver lobule approximately 1.1 mm in diameter and 1.7 mm in length; elsewhere 1 to 1.3 mm (Deng et al. 2019, Micromachines (PMC6843249); Otumala et al. 2023, Lab Chip (PMC13062817); https://pmc.ncbi.nlm.nih.gov/articles/PMC6843249/) | measured |
+| classic lobules in the human liver | `LOBULES: [50000, 100000]` | "The human liver contains 50,000 to 100,000 individual lobules" (Guyton and Hall, Textbook of Medical Physiology, 14th ed., ch. 71, standard textbook, not opened here); an estimate, since the borders of a lobule are not visible in human liver (unlike the pig's) | reference |
 | hepatocyte | `CELL: 25` | hepatocytes 20-30 um; also reported 30 um and 30-40 um (Deng et al. 2019, Micromachines (PMC6843249); Hall et al. 2017, Sci Rep (PMC5247698); https://pmc.ncbi.nlm.nih.gov/articles/PMC6843249/) | measured |
 | central vein; sinusoid | `CENTRAL: 80, SINUSOID: 10` | hepatic sinusoids diameter ~5-10 um, length ~250-300 um (Usta et al. 2015, Technology (PMC4494128); https://pmc.ncbi.nlm.nih.gov/articles/PMC4494128/) | measured |
 | at each corner: portal venule, hepatic arteriole, bile ductule | `PORTAL: [35, 12, 12]` | in the smallest portal tracts of biopsies the portal vein averages 35 um and the artery and bile duct about 12 um each (Otumala et al. 2023, Lab Chip, citing biopsy studies; https://pmc.ncbi.nlm.nih.gov/articles/PMC13062817/) | measured |
@@ -987,6 +1032,21 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the small nuclei at the sinusoids: in the block, in the imaged volume; usual volume (cubic um); usual length, width, thickness (um) | `LINING: [21, 92, 118, 9, 7, 4] as number[]` | 21; 92; 118; 9.3 by 7.1 by 3.9 (our measurement of the same data set) | measured |
 | bile canaliculi as marked: pieces shown; width of the open channel, median and 90th percentile, as the widest ball that fits (um); the longest piece (um) | `CANAL: [104, 0.38, 0.68, 21, 1] as number[]` | 104; 0.38 and 0.68; 21 (our measurement of the same data set, at 64 nm). The canaliculus itself is about 1 um across (Godoy et al. 2013, Arch Toxicol; https://pmc.ncbi.nlm.nih.gov/articles/PMC3753504/, as in liver.ts) | measured |
 | added to the radius of every piece of canaliculus so that it can be seen (um). A drawing choice | `CANAL_THICKER: 0.1` |  | choice |
+
+## Bilirubin and bile acids: the enterohepatic circulation
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 5000 times life size (the cells; the distances between the stations are not to scale) | `U: 0.005` |  | choice |
+| a red cell, across and thick | `RBC: [7.8, 2.5]` | 7.5 to 8.7 um across, about 2.5 um at the rim (Evans and Fung 1972, as in the blood scene) | measured |
+| a macrophage of the spleen, drawn across. A drawing choice (macrophages are commonly 15-25 um, but no source was opened in this pass) | `MACROPHAGE_DRAWN: 20` |  | choice |
+| a hepatocyte | `HEPATOCYTE: 25` | hepatocytes 20-30 um (Deng et al. 2019, Micromachines; https://pmc.ncbi.nlm.nih.gov/articles/PMC6843249/), as in the liver lobule scene | measured |
+| a sinusoid, across | `SINUSOID: 10` | hepatic sinusoids diameter ~5-10 um (Usta et al. 2015, Technology; https://pmc.ncbi.nlm.nih.gov/articles/PMC4494128/), as in the liver lobule scene | measured |
+| a bile canaliculus, across | `CANALICULUS_DRAWN: 2` | about 1 um (Godoy et al. 2013, Arch Toxicol; https://pmc.ncbi.nlm.nih.gov/articles/PMC3753504/), as in the liver lobule scene; drawn at 2 um so that it can be seen | measured |
+| the ducts and vessels between the stations, drawn across. A drawing: the common bile duct and the portal vein are millimetres across and centimetres long | `DUCT_DRAWN: 5` |  | choice |
+| a bacterium of the colon, long. A drawing choice: rods of 1-3 um are typical; drawn 3 um | `BACTERIUM_DRAWN: 3` |  | choice |
+| a molecule (haem, bilirubin, albumin, a bile acid) drawn across. A drawing: they are about a nanometre to a few nanometres, so these beads are hundreds of times too large | `BEAD_DRAWN: 1.2` |  | choice |
+| a carrier in a membrane, drawn across. A drawing: about 150 times too large | `PATCH_DRAWN: 1.5` |  | choice |
 
 ## Pancreatic islet
 
@@ -1051,6 +1111,18 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | a sinusoid between cords | `SINUS: 6` | 5.5 um (sd 1.8) in the fasciculata of the rat, from casts of the vessels; no human figure found (Nakamura and Masuda 1981, Tohoku J Exp Med 134:203; https://www.jstage.jst.go.jp/article/tjem1920/134/2/134_2_203/_pdf) | measured |
 | a vein of the medulla, on its way to the central vein | `VEIN: 90` | no measurement found; the central vein itself is 1.7 mm across where it leaves the gland (Matsuura et al., CT; https://www.ctisus.com/learning/journalclub/233137), too wide for this view | reference |
 
+## Adrenal cortex: making steroids, and CAH
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 5000 times life size (the cell; the chart beside it is a diagram) | `U: 0.005` |  | choice |
+| a cell of the zona fasciculata, across | `CELL: 18` | 18 um across in the rat (isolated cells); no human figure found (Roskelley and Auersperg 1990, as in the adrenal scene; https://pubmed.ncbi.nlm.nih.gov/2161828/) | measured |
+| the nucleus, across | `NUCLEUS: 6` | a cell nucleus is about 6 um across (as in the generic cell scene) | measured |
+| a lipid droplet (cholesteryl esters), drawn across. A drawing choice: the cells of the fasciculata are crowded with droplets of about this size ("spongiocytes"), but no measurement was opened in this pass | `DROPLET_DRAWN: 1.6` |  | choice |
+| a mitochondrion, drawn across. A drawing choice: the round mitochondria with tubular cristae of steroid cells are about a micrometre; drawn 1.8 so the step on it can be marked | `MITO_DRAWN: 1.8` |  | choice |
+| a bead of the chart, across: a drawing (a steroid is about 1-2 nm long) | `BEAD_DRAWN: 2.4` |  | choice |
+| the spacing of the chart, across and down. A drawing choice | `CHART_DRAWN: [11, 6.5]` |  | choice |
+
 ## Thyroid follicles
 
 | Size | In the model | Published | Status |
@@ -1061,16 +1133,17 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | a parafollicular (C) cell | `C_CELL: 18` | described as two or three times larger than the follicular cells, and up to 40 um; a statement of relative size, no mean was found (Borda et al., The C-cells: current concepts, Rom J Morphol Embryol 45:53; https://rjme.ro/RJME/resources/files/53_61_BordaAngela%20C%20cells.pdf) | measured |
 | capillary | `CAP: 8` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
-## Hormone receptors: five kinds
+## Hormone receptors: the main kinds
 
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per nanometre: 3 million times life size | `U: 0.003` |  | choice |
 | thickness of the membrane | `THICK: 4` | bilayer thickness 3.56 to 4.25 nm by X-ray scattering of cell membranes (Mitra et al. 2004 PNAS 101:4083, as used by the synapse and immune scenes; https://pmc.ncbi.nlm.nih.gov/articles/PMC384699/) | measured |
-| the width of the patch drawn, and how far the nucleus lies below it. A drawing: the five chains are set side by side to be read | `WIDE_DRAWN: 108, DEEP_DRAWN: 34` |  | choice |
+| the width of the patch drawn, and how far the nucleus lies below it. A drawing: the seven chains are set side by side to be read | `WIDE_DRAWN: 160, DEEP_DRAWN: 34` |  | choice |
 | a receptor drawn: how far it reaches above the membrane and below it, and how wide. A drawing, in the proportions real receptors have: the insulin receptor ectodomain stands about 12 nm above the membrane and a G protein-coupled receptor only 2 to 3 nm (the membrane scene measures 2.9 nm for the beta-3 adrenergic receptor from PDB 9IJE) | `RTK_DRAWN: [12, 7, 5] as number[], GPCR_DRAWN: [3, 8, 4] as number[], CYTOKINE_DRAWN: [9, 10, 4] as number[]` |  | choice |
 | the nucleus drawn: how thick its envelope is, and the pore across | `ENVELOPE: 45, PORE: 120` | the nuclear envelope is two membranes about 40 to 50 nm apart, and a nuclear pore complex is about 120 nm across (standard cell-biology figures, as in the generic cell scene) | measured |
 | a small messenger drawn as a bead, across. A drawing: cAMP is about 1 nm across, Ca2+ 0.2 nm, so the beads are a few times too large and all of one size | `BEAD_DRAWN: 1.6` |  | choice |
+| how long aldosterone lasts in the blood, minutes | `ALDO_HALF_MIN: 20` | "circulating aldosterone has a plasma half-life of less than 20 minutes" (Fountain and Lappin, Physiology, Renin Angiotensin System, StatPearls, NCBI Bookshelf NBK470410; https://www.ncbi.nlm.nih.gov/books/NBK470410/): it binds plasma proteins only weakly. Cortisol about an hour and thyroxine about a week are the usual textbook figures (T4's 8 days is cited in bodymotion/endocrine.ts) | reference |
 
 ## Nephron
 
@@ -1132,6 +1205,20 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the drawn scale bar: its length, and half its thickness (um). A drawing choice | `BAR: 5, BAR_R: 0.07` |  | choice |
 | a renal corpuscle across, in a person | `CORPUSCLE: 200` | average diameter of 200 um (Histology Guide, slide MH-141b kidney; https://www.histologyguide.com/slideview/MH-141b-kidney/16-slide-1.html?page=4), as in the scene "Nephron" | measured |
 | the lumen of a capillary, the usual figure | `CAPILLARY: [5, 10]` | capillary lumen 5-10 um in diameter (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels), as in the scene "Nephron" | measured |
+
+## Nephron cells, segment by segment
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 5000 times life size | `U: 0.005` |  | choice |
+| the cells, tall: proximal tubule, thick ascending limb, early distal tubule, collecting duct. A drawing choice in its proportions (the proximal cell tallest, the limb and distal cells lower, as in histology texts), not | `HEIGHT_DRAWN: [15, 9, 10, 12]` | in this pass; the collecting duct cell is 12 um as in the collecting duct scene | measured |
+| a cell, wide. A drawing choice, wide enough to show its carriers | `CELL_W_DRAWN: 12` |  | choice |
+| the brush border of the proximal tubule, tall. A drawing choice: drawn 2.5 um; no measurement was opened in this pass | `BRUSH_DRAWN: 2.5` |  | choice |
+| a microvillus drawn across. A drawing: real ones are about 0.1 um (as in the enterocyte scene), drawn three times too thick | `MICROVILLUS_DRAWN: 0.3` |  | choice |
+| a patch of carriers, across. A drawing: a real carrier is about 10 nm, so these are about 150 times too large | `PATCH_DRAWN: 1.5` |  | choice |
+| a mitochondrion drawn: long and wide. A drawing choice | `MITO_DRAWN: [3, 0.9]` |  | choice |
+| the peritubular capillary | `CAPILLARY: 8` | capillary lumen 5-10 um (OpenStax A&P 2e 20.1), 8 um as in the nephron and collecting duct scenes | measured |
+| the gap drawn between the segments, which in the kidney are millimetres apart along one tubule | `GAP_DRAWN: 2.5` |  | choice |
 
 ## Collecting duct: principal cell
 

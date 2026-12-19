@@ -137,7 +137,7 @@ function lobuleFlow(): Motion {
         text: 'The mixed blood runs inward between the plates of hepatocytes. The wall of a sinusoid is full of gaps, so plasma bathes the cells directly. They take up glucose and store it as glycogen (or release it), take up amino acids, make urea from ammonia and make the plasma proteins, and detoxify drugs. Kupffer cells in the sinusoid eat bacteria and worn-out red cells. This is why everything absorbed from the gut passes the liver first.' },
       { at: 0.5, name: 'Out by the central vein', frame: [[-170, 40, -170], [170, 200, 170]],
         text: 'The sinusoids empty into the central vein in the middle of the lobule. Central veins join into the hepatic veins, which enter the inferior vena cava just below the heart. So the portal vein runs between two sets of capillaries: those of the gut and the sinusoids of the liver. That arrangement is a portal system.' },
-      { at: 0.75, name: 'Bile runs the other way', frame: [[150, 110, 40], [620, 200, 450]],
+      { at: 0.75, name: 'Bile runs the other way', frame: [[150, 110, 40], [620, 200, 450]], deeper: 'µ:bilirubin',
         text: 'Hepatocytes secrete bile (bile salts, cholesterol, and bilirubin from broken-down haem) into the canaliculi, fine channels between neighbouring cells that never touch the blood. Bile flows outward, against the blood, to the bile ductule of the triad, then by the hepatic ducts to the gallbladder, where it is stored and concentrated, and to the duodenum, where bile salts emulsify fat.' },
     ],
     tracks: [

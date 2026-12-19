@@ -151,7 +151,7 @@ function filtrateCourse(): Motion {
     phases: [
       { at: 0, name: 'Filtration', look: ["Bowman's capsule", 'Glomerulus', 'Afferent arteriole'],
         text: `Blood enters the glomerulus by the afferent arteriole and leaves by the narrower efferent one, which keeps the pressure in these capillaries high. A net pressure of about ${T.NFP} mm Hg pushes water and small solutes (salts, glucose, amino acids, urea) through the filter into Bowman's capsule; cells and proteins stay in the blood. The two kidneys form about ${T.GFR} mL of filtrate a minute, ${T.PER_DAY} L a day.` },
-      { at: 0.17, name: 'Proximal tubule: most of it is taken back', frame: [[150, -520, -320], [930, 230, 320]],
+      { at: 0.17, name: 'Proximal tubule: most of it is taken back', frame: [[150, -520, -320], [930, 230, 320]], deeper: 'µ:tubulecells',
         text: `The proximal convoluted tubule reabsorbs about ${T.WATER[0]}% of the water and ${T.SODIUM[0]}% of the sodium, and normally all of the glucose and amino acids, which ride in with sodium on cotransporters; water follows by osmosis, so the fluid stays at the concentration of plasma (about ${osm(T.OSM[0])}). What is taken back passes to the peritubular capillaries. Hydrogen ions and many drugs are secreted into the tubule here.` },
       { at: 0.34, name: 'Descending limb: water leaves', frame: hairpin,
         text: `The loop of Henle dips into the medulla, whose tissue fluid grows saltier with depth. The thin descending limb lets water through (aquaporins) but not salt, so water leaves by osmosis, up to ${T.WATER[1]}% of what was filtered, and is carried off by the vasa recta. The fluid left inside becomes more and more concentrated: about ${osm(T.OSM[1])} at the tip of the loop.` },

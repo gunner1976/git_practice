@@ -173,7 +173,7 @@ page does both.
   tissue, cells, organelles and molecules: the microscopic scenes, chained coarse to fine by two tables in
   `web/src/zoom.ts`. `ENTRY` says which scene each structure of the body goes to first, by what it is made of (heart
   muscle → a real block of heart muscle cells; a renal pyramid → a real block of kidney cortex; a skeletal muscle → one
-  muscle fibre). `DEEPER` says, for each of the 92 scenes, which finer scenes show a part of it: a double tap on the
+  muscle fibre). `DEEPER` says, for each of the 105 scenes, which finer scenes show a part of it: a double tap on the
   mitochondrion of a heart muscle cell goes to the electron transport chain, on a myofibril to the sarcomere, on the
   nucleus to DNA. Go deeper lists them all, with the views "at about this scale" beside (the drawing beside the real
   data, the next step of development). Every rung has a true scale bar, worked out from the view: on the body and its
@@ -243,16 +243,20 @@ disc is not from data. Filaments, channels and anything else under about 0.02 µ
 ### Molecular scenes that are drawn, not structural
 
 Most molecular scenes in this app are built from deposited coordinates (the DNA, ribosome, cell membrane, muscle
-filament, immune, axoneme, kinome and pathway scenes; see [LICENSES.md](LICENSES.md)). Two are not, and say so on every
-part, in their notes and in their blurb: **Hormone receptors: the main kinds** (`web/src/micro/receptors.ts`) and
-**Replication, transcription and splicing** (`web/src/micro/replication.ts`). In both, each protein is a simple shape
+filament, immune, axoneme, kinome and pathway scenes; see [LICENSES.md](LICENSES.md)). Three are not, and say so on every
+part, in their notes and in their blurb: **Hormone receptors: the main kinds** (`web/src/micro/receptors.ts`),
+**Replication, transcription and splicing** (`web/src/micro/replication.ts`) and **Gene regulation: operons, enhancers and
+chromatin** (`web/src/micro/operon.ts`, whose DNA is drawn at its width but with its length compressed about thirtyfold). In all three, each protein is a simple shape
 about the size of the real machine but not its shape, and each small messenger is a bead several times too large. They
 were drawn because the content is needed and no structural build was possible in this pass, not because the structures
 do not exist. These entries were checked against RCSB on 2026-12-19 and are CC0 like the rest of the archive, and
 would serve: **7PFO** core human replisome (cryo-EM, 3.2 Å), **5FLM** transcribing mammalian RNA polymerase II (3.4 Å), **6FF4** human B-act spliceosome core (3.4 Å) and **5Z56** the same step at 5.1 Å, **4ZXB** human insulin
 receptor ectodomain (X-ray, 3.3 Å), **3SN6** β2 adrenergic receptor with Gs (3.2 Å) and **1A28** the progesterone
 receptor ligand-binding domain with hormone (1.8 Å). For the collecting-duct cell, **4NEF** human aquaporin-2 (2.75 Å),
-**6BQN** ENaC (3.9 Å), **7UZE** human aquaporin-1 (from an erythrocyte complex) and **7WMV** human SGLT1 would serve the proximal tubule, not this cell. Rebuilding these
+**6BQN** ENaC (3.9 Å), **7UZE** human aquaporin-1 (from an erythrocyte complex) and **7WMV** human SGLT1 would serve the proximal tubule, not this cell. For gene regulation, **1LBG** the lac repressor on its operator (alpha
+carbons only), **1CGP** CAP with cAMP on DNA and **1TRO** the trp repressor on its operator (titles checked on RCSB,
+2026-12-19). The other new cell scenes of this round (the absorptive cell, bilirubin, the nephron cells and the steroid
+pathway) are drawn at cell scale: their carriers and molecules are patches and beads, and say so. Rebuilding these
 scenes from such entries, by a script under `pipeline/molecules/` as the others were, is the clearest next improvement
 to the molecular end of the ladder.
 
@@ -1673,17 +1677,17 @@ organs); the rest of the body is the Z-Anatomy atlas. Every microscopic scene ha
 | System | The body | Opened or cut | Under the microscope |
 |---|---|---|---|
 | Nervous | brain, spinal cord, nerves, scanned eyes, ear | brain by lobe, down the middle, deep nuclei; eye (three coats, lens, ciliary body, macula, fovea, optic disc); ear with the inner ear from a micro-CT scan | neuron; real neurons: five traced cells (real); synapse; molecules of the synapse (real); cerebral cortex and glia (real); cerebellar cortex; spinal cord and a reflex; retina; real retinal neurons: seven traced cells (real, macaque and human); organ of Corti; cochlea, whole: real hair cells and ganglion (real, mouse); taste bud; smell (nose lining and olfactory bulb) |
-| Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
+| Endocrine | all the glands | by gland | pituitary and hypothalamus; pineal; adrenal cortex and medulla; adrenal cortex: making steroids, and congenital adrenal hyperplasia (21-, 11β- and 17α-hydroxylase; drawn); thyroid follicles (with C cells and the edge of a parathyroid); pancreatic islet |
 | Respiratory | airway, lungs by lobe, diaphragm | lungs and airway | airway wall (cilia, goblet cells, muscle, cartilage); alveoli; lung, a real block of alveoli (real) |
 | Circulatory | scanned heart; arteries and veins | chambers, valves, chordae, papillary muscles, conducting system | cardiac muscle; heart muscle cells: a real block (real); blood; white cells: three real cells (real, cell lines); artery, capillaries and vein; fetal circulation (the three shunts); fetal heart and great vessels (real, from MRI); red bone marrow; bone marrow: a real block with its vessels (real) |
 | Lymphatic, immune | spleen, thymus, tonsils, node groups, ducts | by organ | lymph node (real, from a mouse node); tonsil (MALT: crypt, M cells, follicles, no afferent lymph; drawn); spleen; spleen, real vessels of the red and white pulp (real); thymus; molecules of immune recognition (real: antibody, MHC, T cell receptor); red bone marrow; bone marrow: a real block with its vessels (real); blood (the white cells) |
-| Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; large intestine lining; liver lobule; liver cells: a real block (real, mouse); pancreatic islet and acini |
-| Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; glomerulus: a real piece (real, mouse); bladder wall, empty and full |
+| Digestive | canal, liver, gallbladder, pancreas, glands | by organ | tooth in its socket; stomach pits and glands; intestinal villi; the absorptive cell, carrier by carrier (SGLT1, GLUT5, GLUT2, PepT1, chylomicrons, iron under hepcidin, B12 and intrinsic factor; drawn); large intestine lining; liver lobule; liver cells: a real block (real, mouse); bilirubin and bile acids: the enterohepatic circulation and the three jaundices (drawn); pancreatic islet and acini |
+| Excretory | scanned kidneys; ureters, bladder | cortex, pyramids, calyces, pelvis | nephron; nephron cells, segment by segment (SGLT2, NHE3, NKCC2, NCC, ENaC, the diuretics; drawn); collecting duct principal cell; glomerulus: a real piece (real, mouse); bladder wall, empty and full |
 | Reproductive | male and female organs | by organ, each body | testis (seminiferous tubule); testis: a real block of seminiferous tubules (real); sperm cell; ovarian follicle and egg; uterus lining through the cycle; the first week (zygote to blastocyst); germ layers and the neural tube; germ layers in real embryos (real, mouse); the embryo from four to eight weeks (real: six embryos); the fetus, 20 to 36 weeks: trunk organs, brain and head (real, averaged MRI); placental villi; placental villi, a real block (real) |
 | Muscular | every muscle, with its attachments; movement | by muscle | skeletal muscle fibre; sarcomere; thick and thin filaments (real); smooth muscle; cardiac muscle (with the heart) |
 | Skeletal | every bone; joints | spine, knee | bone (osteons, spongy bone, cells); osteocyte network: lacunae and canaliculi (real, sheep); red bone marrow; bone marrow: a real block with its vessels (real); synovial joint (cartilage, capsule, ligament, tendon); cartilage and tendon at the scale of their cells |
 | Skin | the surface | | skin (layers, hair, glands, receptors); touch receptors: real nerve endings (real, mouse) |
-| Every cell | | | cell and its organelles; a real cell: a slice of a human cell (real); cell membrane (real proteins); the human kinome (predicted by AlphaFold, not measured); the electron transport chain and ATP synthase (real); ten pathway scenes with real molecule shapes: glycolysis and the citric acid cycle; gluconeogenesis; glycogen; the pentose phosphate pathway; burning fat (beta-oxidation, ketone bodies); making fat; making cholesterol; amino acids and the urea cycle; making amino acids; making nucleotides; nucleotides (bases, base pairs from a DNA crystal, ATP and dATP; real molecule shapes); DNA and nucleosomes (real); protein structure (real: haemoglobin, transthyretin); ribosomes and translation (real: a human ribosome with its tRNAs); mitosis; mitosis in a real cell (real: one living cell at six moments); meiosis |
+| Every cell | | | cell and its organelles; a real cell: a slice of a human cell (real); cell membrane (real proteins); the human kinome (predicted by AlphaFold, not measured); the electron transport chain and ATP synthase (real); ten pathway scenes with real molecule shapes: glycolysis and the citric acid cycle; gluconeogenesis; glycogen; the pentose phosphate pathway; burning fat (beta-oxidation, ketone bodies); making fat; making cholesterol; amino acids and the urea cycle; making amino acids; making nucleotides; nucleotides (bases, base pairs from a DNA crystal, ATP and dATP; real molecule shapes); DNA and nucleosomes (real); gene regulation: the lac and trp operons, enhancers, Mediator and histone acetylation (drawn); protein structure (real: haemoglobin, transthyretin); ribosomes and translation (real: a human ribosome with its tRNAs); mitosis; mitosis in a real cell (real: one living cell at six moments); meiosis |
 
 Chemistry: the fuel pathways (glucose to ATP by glycolysis, the link step, the citric acid cycle and the electron
 transport chain; the burning of fat; the disposal of nitrogen as urea) and the synthesis pathways the MCAT lists

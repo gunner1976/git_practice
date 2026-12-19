@@ -138,8 +138,8 @@ function absorption(): Motion {
     phases: [
       { at: 0, name: 'Digested food reaches the lining', look: ['Villus (absorptive epithelium)'],
         text: `By the time food reaches the villi it has been cut down by pancreatic enzymes; enzymes fixed in the brush border finish the job, giving single sugars and amino acids. The villi and the microvilli multiply the surface about ${ABS.FOLD} times (the circular folds add a little more), to about ${ABS.SURFACE} m² (measured; the textbook 200 m² is an old overestimate), and most absorption happens in the duodenum and jejunum.` },
-      { at: 0.2, name: 'Sugars and amino acids: in with sodium', frame: middle,
-        text: 'Glucose, galactose and most amino acids enter the absorptive cell by cotransport with sodium: the sodium-potassium pump on the other side of the cell keeps sodium low inside, and that gradient drags them in against their own (secondary active transport). Fructose enters by facilitated diffusion. They leave the far side of the cell by carriers and diffuse into the capillaries.' },
+      { at: 0.2, name: 'Sugars and amino acids: in with sodium', frame: middle, deeper: 'µ:enterocyte',
+        text: 'Glucose, galactose and most amino acids enter the absorptive cell by cotransport with sodium: the sodium-potassium pump on the other side of the cell keeps sodium low inside, and that gradient drags them in against their own (secondary active transport). Fructose enters by facilitated diffusion (on GLUT5). They leave the far side of the cell by carriers and diffuse into the capillaries.' },
       { at: 0.4, name: 'By the blood to the liver', frame: base,
         text: 'The capillaries of the villus drain to venules, the venules to the hepatic portal vein, and the portal vein runs to the liver. So everything water-soluble that is absorbed passes the liver before it reaches the rest of the body: the liver stores glucose as glycogen and deals with amino acids and drugs (first-pass metabolism).' },
       { at: 0.6, name: 'Fats: rebuilt, and packed as chylomicrons', frame: middle,
