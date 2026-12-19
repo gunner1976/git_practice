@@ -276,6 +276,12 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
           }
         }
         if (q != moW + moField) { moPos += inverse(mat3(modelMatrix)) * moRot(uMoRootQ, q - moW - moField); ${normals ? 'moNrm = normalize(inverse(mat3(modelMatrix)) * moRot(uMoRootQ, qn));' : ''} }
+        // The occlusion baked into the vertex colours is that of the rest pose: tissue deep in the armpit or behind a knee is
+        // dark there, and stays dark when a limb uncovers it (the dark-red shards under a raised arm). Where a limb has moved
+        // the tissue, it is let go as the movement rig lets it go while posed (materials.ts, uPosed: 0.7 of the way to none).
+        #ifdef USE_COLOR_ALPHA
+        vColor.a = mix(vColor.a, 1.0, 0.7 * smoothstep(0.005, 0.03, length(q - moW - moField)));
+        #endif
       }
     }
   }

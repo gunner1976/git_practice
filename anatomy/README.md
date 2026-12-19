@@ -959,6 +959,11 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
     with the shoulder blade; serratus anterior stays on the ribs; subscapularis, coracobrachialis and the short head of
     biceps turn with the blade and with the arm by where they lie; pectoralis minor with the blade alone; the axillary
     artery and vein, the posterior cord and the axillary nerve with the arm by how far down the humerus they lie.
+    The dark-red shards that were left under a raised arm were not the inside faces of the sheets (muscle is drawn from
+    its front side only): they were the occlusion baked into the vertex colours for the rest pose, dark deep in the
+    armpit, carried into view. Where a limbs track has moved tissue, that occlusion is now let go as the movement rig
+    lets it go while posed (0.7 of the way to none), in the vertex shader, so the uncovered muscle is lit as muscle; it
+    returns exactly when the motion ends.
   - *The knee.* The kneecap is no longer welded to the shank: it tilts two thirds as far as the knee bends (Hamai et
     al. 2013, Int Orthop 37:1477, nine knees), and it stays on the femur, its back square to the femur's surface (read
     round the centre of a circle fitted to the groove, in the kneecap's strip, on this body's mesh), so it glides down
