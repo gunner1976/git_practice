@@ -16,6 +16,8 @@ const G = {
   STEREO: [40, 70] as [number, number], OTOCONIA_UM: [1, 50] as [number, number],
   /** the width of the patch of each organ drawn, the hair cells' height, the bundle's tallest stereocilium and the kinocilium, the gel and crystal layers of the otolithic membrane, the height of the cupula drawn (cut short: it spans the whole ampulla), µm. Drawn */
   PATCH_DRAWN: 110, CELL_H_DRAWN: 30, STEREO_MAX_DRAWN: 8, KINO_DRAWN: 12, GEL_DRAWN: [10, 20] as [number, number], CRYSTAL_DRAWN: [20, 30] as [number, number], CUPULA_DRAWN: 85,
+  /** the crista is a saddle-shaped ridge across the ampulla (Gray's Anatomy 42e, the internal ear, not opened here; the panel's report): the crest of the patch drawn stands this far above its slopes at the patch's edge, and the ridge rises this much towards the ampulla's wall along its length (the saddle), µm. Drawn */
+  RIDGE_DRAWN: 28, SADDLE_DRAWN: 12,
 };
 const MACULA_ACROSS_MM = 2 * Math.sqrt(G.MACULA_MM2 / Math.PI);   // (computed: the diameter of a circle of that area)
 const CRISTA_X = -80, MACULA_X = 80;
@@ -24,34 +26,42 @@ function vestibular() {
   const { U } = G, rand = rng(29), H = G.CELL_H_DRAWN, half = G.PATCH_DRAWN / 2;
   const t1: THREE.BufferGeometry[] = [], t2: THREE.BufferGeometry[] = [], sup: THREE.BufferGeometry[] = [];
   const bundC: THREE.BufferGeometry[] = [], bundM: THREE.BufferGeometry[] = [], nervC: THREE.BufferGeometry[] = [], nervM: THREE.BufferGeometry[] = [];
-  /** one hair cell at x (its top at y 0), its type, its bundle with the kinocilium on the side `dir` (+1: +x), into `bund`, and its nerve ending into `nerv` */
-  const cell = (x: number, z: number, type: 1 | 2, dir: 1 | -1, bund: THREE.BufferGeometry[], nerv: THREE.BufferGeometry[]) => {
+  /** one hair cell at x (its top at y 0), its type, its bundle with the kinocilium on the side `dir` (+1: +x), into `bund`, and its nerve ending into `nerv`; `M` stands it where it belongs (on the crista's ridge), its fibre still running down to the same place */
+  const cell = (x: number, z: number, type: 1 | 2, dir: 1 | -1, bund: THREE.BufferGeometry[], nerv: THREE.BufferGeometry[], M?: THREE.Matrix4) => {
+    const m = (g: THREE.BufferGeometry) => (M ? g.applyMatrix4(M) : g), pt = (v: THREE.Vector3) => (M ? v.applyMatrix4(M) : v);
     if (type === 1) {
-      t1.push(merge([blob(4.5, H * 0.32, 4.5, x, -H * 0.62, z, 10), stick(V(x, -H * 0.3, z), V(x, -1, z), 2.2, 8, true, 2.8)]));   // a flask: round body, narrow neck
-      nerv.push(merge([new THREE.SphereGeometry(6, 12, 8, 0, Math.PI * 2, Math.PI * 0.35, Math.PI * 0.65).translate(x, -H * 0.6, z), tube([V(x, -H * 0.98, z), V(x + dir * 2, -H - 14, z), V(x * 0.98 + dir * 4, -H - 38, z * 0.5)], 1.1, 6, 4)]));   // a calyx round its body
+      t1.push(m(merge([blob(4.5, H * 0.32, 4.5, x, -H * 0.62, z, 10), stick(V(x, -H * 0.3, z), V(x, -1, z), 2.2, 8, true, 2.8)])));   // a flask: round body, narrow neck
+      nerv.push(merge([m(new THREE.SphereGeometry(6, 12, 8, 0, Math.PI * 2, Math.PI * 0.35, Math.PI * 0.65).translate(x, -H * 0.6, z)), tube([pt(V(x, -H * 0.98, z)), pt(V(x + dir * 2, -H - 14, z)), V(x * 0.98 + dir * 4, -H - 38, z * 0.5)], 1.1, 6, 4)]));   // a calyx round its body
     } else {
-      t2.push(merge([blob(3.6, H * 0.45, 3.6, x, -H * 0.5, z, 10)]));   // a cylinder
-      nerv.push(merge([blob(1.5, 1.2, 1.5, x + 3.2, -H * 0.82, z, 6), tube([V(x + 3.2, -H * 0.85, z), V(x + 3, -H - 12, z), V(x * 0.98 + 2, -H - 38, z * 0.5)], 0.8, 6, 4)]));   // a bouton
+      t2.push(m(merge([blob(3.6, H * 0.45, 3.6, x, -H * 0.5, z, 10)])));   // a cylinder
+      nerv.push(merge([m(blob(1.5, 1.2, 1.5, x + 3.2, -H * 0.82, z, 6)), tube([pt(V(x + 3.2, -H * 0.85, z)), pt(V(x + 3, -H - 12, z)), V(x * 0.98 + 2, -H - 38, z * 0.5)], 0.8, 6, 4)]));   // a bouton
     }
     for (let k = 0; k < 7; k++) {
       const off = (k - 3) * 0.9 * dir, h = 2.5 + ((k + 0.5) / 7) * (G.STEREO_MAX_DRAWN - 2.5);
-      bund.push(stick(V(x + off, 0, z + (k % 2) * 0.5), V(x + off, h, z + (k % 2) * 0.5), 0.22, 4));
+      bund.push(m(stick(V(x + off, 0, z + (k % 2) * 0.5), V(x + off, h, z + (k % 2) * 0.5), 0.22, 4)));
     }
-    bund.push(stick(V(x + dir * 3.8, 0, z), V(x + dir * 3.8, G.KINO_DRAWN, z), 0.3, 5));
+    bund.push(m(stick(V(x + dir * 3.8, 0, z), V(x + dir * 3.8, G.KINO_DRAWN, z), 0.3, 5)));
   };
-  const cellsOf = (x0: number, bund: THREE.BufferGeometry[], nerv: THREE.BufferGeometry[], dirAt: (x: number) => 1 | -1) => {
+  /** the crista's ridge across the patch: how high its surface stands above the patch's edge at dx from the crest, and the turn that stands a cell square to it there */
+  const ridge = (dx: number) => G.RIDGE_DRAWN * (1 - (dx / (half + 6)) ** 2);
+  const onRidge = (x: number, dx: number) => new THREE.Matrix4().makeTranslation(x, ridge(dx), 0).multiply(new THREE.Matrix4().makeRotationZ(Math.atan((-2 * G.RIDGE_DRAWN * dx) / (half + 6) ** 2))).multiply(new THREE.Matrix4().makeTranslation(-x, 0, 0));
+  /** nine hair cells across a patch, with supporting cells between; `typeOf` the type of the k-th; on the crista each stands on the ridge */
+  const cellsOf = (x0: number, bund: THREE.BufferGeometry[], nerv: THREE.BufferGeometry[], dirAt: (x: number) => 1 | -1, typeOf: (k: number) => 1 | 2, crest: boolean) => {
     for (let k = 0; k < 9; k++) {
-      const x = x0 - half + 8 + k * ((G.PATCH_DRAWN - 16) / 8), z = (rand() - 0.5) * 6;
-      cell(x, z, k % 2 ? 2 : 1, dirAt(x - x0), bund, nerv);
-      if (k < 8) sup.push(blob(2.6, H * 0.45, 2.6, x + (G.PATCH_DRAWN - 16) / 16, -H * 0.55, z + 4, 8));
+      const x = x0 - half + 8 + k * ((G.PATCH_DRAWN - 16) / 8), z = (rand() - 0.5) * 6, xs = x + (G.PATCH_DRAWN - 16) / 16;
+      cell(x, z, typeOf(k), dirAt(x - x0), bund, nerv, crest ? onRidge(x, x - x0) : undefined);
+      if (k < 8) { const s = blob(2.6, H * 0.45, 2.6, xs, -H * 0.55, z + 4, 8); sup.push(crest ? s.applyMatrix4(onRidge(xs, xs - x0)) : s); }
     }
   };
-  cellsOf(CRISTA_X, bundC, nervC, () => 1);                          // a canal's crista: every kinocilium on the same side
-  cellsOf(MACULA_X, bundM, nervM, (dx) => (dx < 0 ? 1 : -1));        // a utricular macula: kinocilia face the striola in the middle
+  // a canal's crista: every kinocilium on the same side; type I cells at the crest, type II on the slopes
+  cellsOf(CRISTA_X, bundC, nervC, () => 1, (k) => (Math.abs(k - 4) <= 1 ? 1 : 2), true);
+  // a utricular macula, flat: kinocilia face the striola in the middle; the two types mixed
+  cellsOf(MACULA_X, bundM, nervM, (dx) => (dx < 0 ? 1 : -1), (k) => (k % 2 ? 2 : 1), false);
   const nerveTrunk = (x: number) => tube([V(x, -H - 38, 0), V(x + 6, -H - 60, 0), V(x + 20, -H - 75, 0)], 3, 8, 4);
   nervC.push(nerveTrunk(CRISTA_X)); nervM.push(nerveTrunk(MACULA_X));
-  // the cupula: a gel dome over the crista, cut short above
+  // the cupula: a gel dome sitting on the crest of the crista (its base follows the ridge), cut short above
   const cupula = new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2).scale(half - 2, G.CUPULA_DRAWN, 22).translate(CRISTA_X, -0.5, 0);
+  { const q = cupula.attributes.position; for (let i = 0; i < q.count; i++) q.setY(i, q.getY(i) + ridge(q.getX(i) - CRISTA_X) * (1 - Math.max(0, q.getY(i)) / G.CUPULA_DRAWN)); cupula.computeVertexNormals(); }
   // the otolithic membrane: a gel layer, and crystals on it
   const gel = box(MACULA_X - half, G.GEL_DRAWN[0], -16, MACULA_X + half, G.GEL_DRAWN[1], 16);
   const crys: THREE.BufferGeometry[] = [];
@@ -60,13 +70,17 @@ function vestibular() {
     crys.push(new THREE.OctahedronGeometry(1, 0).scale(s, s * 1.6, s).rotateZ(rand() * 3).rotateY(rand() * 3).translate(x, y, z));
   }
   const striola = box(MACULA_X - 0.6, -1, -18, MACULA_X + 0.6, G.GEL_DRAWN[0] - 0.5, 18);
-  const base = merge([box(CRISTA_X - half - 6, -H - 40, -20, CRISTA_X + half + 6, -H - 1, -12), box(MACULA_X - half - 6, -H - 40, -20, MACULA_X + half + 6, -H - 1, -12)]);
+  // under the crista, the connective tissue of the ridge, drawn behind the cells: arched across, and rising along its length towards the ampulla's wall (behind): a saddle
+  const ridgeG = new THREE.BoxGeometry(G.PATCH_DRAWN + 12, 1, 30, 28, 1, 8), rq = ridgeG.attributes.position;
+  for (let i = 0; i < rq.count; i++) { const x = rq.getX(i), z = rq.getZ(i) - 23, top = rq.getY(i) > 0; rq.setXYZ(i, x + CRISTA_X, top ? -H - 1 + ridge(x) + G.SADDLE_DRAWN * ((z + 8) / 30) ** 2 : -H - 40, z); }
+  ridgeG.computeVertexNormals();
+  const base = merge([ridgeG, box(MACULA_X - half - 6, -H - 40, -20, MACULA_X + half + 6, -H - 1, -12)]);
 
   const lift = 1.0, fin = (g: THREE.BufferGeometry) => g.scale(U, U, U).translate(0, lift, 0), at = (v: THREE.Vector3) => new THREE.Vector3(v.x * U, v.y * U + lift, v.z * U);
   const parts: MicroPart[] = [
     { id: 'micro-vs-cupula', name: 'Cupula', kind: 'gel over the crista · cut short', cls: 'organ', color: [0.7, 0.8, 0.9], geometry: fin(cupula), open: true, label: at(V(CRISTA_X - 20, 60, 10)),
       clue: 'A gel flap that fills the swelling at one end of a semicircular canal, the hair bundles embedded in its base. When the head turns, the fluid of the canal lags and bends it like a sail.',
-      description: 'A gelatinous dome over the crista ampullaris that spans the ampulla from wall to wall (drawn cut short). It has the same density as the endolymph, so gravity does not move it: only the endolymph pushing on it when the head turns (angular acceleration). Each canal senses turning in its own plane; the three lie at right angles.' },
+      description: 'A gelatinous dome sitting on the crest of the crista ampullaris, the hair bundles embedded in its base, that spans the ampulla from wall to wall (drawn cut short). It has the same density as the endolymph, so gravity does not move it: only the endolymph pushing on it when the head turns (angular acceleration). Each canal senses turning in its own plane; the three lie at right angles.' },
     { id: 'micro-vs-crista-bundles', name: 'Crista: hair bundles', kind: `${G.STEREO[0]}–${G.STEREO[1]} stereocilia + 1 kinocilium each (7 drawn)`, cls: 'organ', color: [0.95, 0.85, 0.5], geometry: fin(merge(bundC)), label: at(V(CRISTA_X + 30, 10, 0)),
       clue: 'In this sensor of turning, every tuft has its tallest projection on the same side, so a bend one way excites every cell and a bend the other way silences them all.',
       description: 'Each hair cell carries a staircase of stereocilia with one true cilium, the kinocilium, beside the tallest. Bending the bundle towards the kinocilium opens mechanotransduction channels (tip links pull them open; K⁺ rushes in from the endolymph) and depolarises the cell; bending it away closes them. In a crista all kinocilia point one way (in the lateral canal, towards the utricle), so the whole crista is excited by turning one way and inhibited by turning the other: each canal works in a push-pull pair with its partner on the other side.' },
@@ -75,7 +89,7 @@ function vestibular() {
       description: 'The bundles of the macula are polarised towards (in the utricle) or away from (in the saccule) a curved line near its middle, the striola, so they point in every direction across the macula and any direction of tilt or straight-line acceleration excites one set of cells and inhibits the opposite set. The utricle lies roughly horizontal (head tilts, forwards and sideways movement); the saccule vertical (up and down, as in a lift).' },
     { id: 'micro-vs-type1', name: 'Type I hair cells', kind: 'flask-shaped · calyx ending', cls: 'organ', color: [0.55, 0.45, 0.75], geometry: fin(merge(t1)), label: at(V(MACULA_X + 43, -H * 0.62, 6)),
       clue: 'Flask-shaped sensory cells, each held in a cup-shaped nerve ending that wraps almost its whole body; found only in the balance organs, and most of them near the centre of a sensor.',
-      description: 'Flask-shaped hair cells enclosed by a calyx, a cup-shaped afferent ending, which carries their signal fast and with little delay. They are found in the vestibular organs of mammals, birds and reptiles, not in the cochlea, and are most numerous in the striola and at the top of the crista.' },
+      description: 'Flask-shaped hair cells enclosed by a calyx, a cup-shaped afferent ending, which carries their signal fast and with little delay. They are found in the vestibular organs of mammals, birds and reptiles, not in the cochlea, and are most numerous in the striola and at the top of the crista (here the three at the crest; the slopes have type II).' },
     { id: 'micro-vs-type2', name: 'Type II hair cells', kind: 'cylindrical · bouton endings', cls: 'organ', color: [0.4, 0.55, 0.75], geometry: fin(merge(t2)), label: at(V(CRISTA_X + 37, -H * 0.5, 4)),
       clue: 'Column-shaped sensory cells contacted by small button-like nerve endings, as in the cochlea.',
       description: 'Cylindrical hair cells contacted by small bouton endings, both afferent and efferent, like the hair cells of the cochlea. Both types release glutamate onto the vestibular nerve fibres.' },
@@ -96,11 +110,11 @@ function vestibular() {
       clue: 'The fibres under the sensor of tilt: those on one side of its central line speed up while those on the other side slow down.',
       description: 'The utricular and saccular afferents of nerve VIII, a calyx round each type I cell and boutons on the type II cells. Fibres from the two sides of the striola answer a tilt in opposite ways.' },
     { id: 'micro-vs-base', name: 'Connective tissue', kind: 'under the epithelium', cls: 'organ', color: [0.5, 0.42, 0.4], geometry: fin(base), label: at(V(CRISTA_X - half, -H - 20, -12)),
-      description: 'The connective tissue under each sensory epithelium, carrying the nerve fibres and the vessels; below the crista it forms the ridge across the ampulla.' },
+      description: 'The connective tissue under each sensory epithelium, carrying the nerve fibres and the vessels. Below the crista it forms the ridge across the ampulla, saddle-shaped: arched across (the hair cells on its crest and slopes) and rising at both ends to meet the ampulla\'s wall (drawn behind the cells, its rise towards one end shown). At the ends of the crista lies a crescent of non-sensory epithelium (the planum semilunatum), and dark cells on the ampulla\'s wall help keep the endolymph\'s potassium high; neither is drawn.' },
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6).toLocaleString()} times life size in every direction. Two patches about ${G.PATCH_DRAWN} µm wide: a crista ampullaris (left) and a macula (right). A whole human utricular macula is about ${G.MACULA_MM2} mm² (about ${MACULA_ACROSS_MM.toFixed(1)} mm across if it were round, computed), with tens of thousands of hair cells.`,
-    'Schematic: the cells are drawn to a plan, not from a scan. Nine hair cells are drawn in each patch, alternately type I and type II; each bundle has 7 stereocilia where a real one has 40 to 70. The cupula is cut short: it spans the whole ampulla. The heights of cells and bundles and the thickness of the membrane are drawn.',
+    `Schematic: the cells are drawn to a plan, not from a scan. Nine hair cells are drawn in each patch, on the crista three type I cells at the crest and type II on the slopes, on the macula the two types alternately; each bundle has 7 stereocilia where a real one has 40 to 70. The crista is drawn as the top of its saddle-shaped ridge, the crest ${G.RIDGE_DRAWN} µm above the patch's edges (drawn); the real ridge stands far higher across the ampulla. The cupula is cut short: it spans the whole ampulla. The heights of cells and bundles and the thickness of the membrane are drawn.`,
     'Both organs share the hair cell of the cochlea, the same tip-link channels and the same K⁺-rich endolymph. What differs is what bends the bundles: fluid lagging in a canal (turning), or heavy crystals sliding on the macula (tilt and straight-line acceleration).',
   ];
   return { parts, facts };
@@ -128,7 +142,8 @@ function balance(): Motion {
   const left: [Vec3, Vec3] = [[MACULA_X - half - 10, -H - 80, -30], [MACULA_X, 2, 30]], right: [Vec3, Vec3] = [[MACULA_X, -H - 80, -30], [MACULA_X + half + 10, 2, 30]];
   const tracks: Track[] = [
     { kind: 'deform', part: 'Cupula', mode: 'shift', origin: [CRISTA_X, 0, 0], axis: [0, 1, 0], length: G.CUPULA_DRAWN, grow: true, dir: [1, 0, 0], curve: turnC, amount: MOVE.CUPULA_LEAN_DRAWN },
-    { kind: 'deform', part: 'Crista: hair bundles', mode: 'shift', origin: [CRISTA_X, 0, 0], axis: [0, 1, 0], length: G.KINO_DRAWN, grow: true, dir: [1, 0, 0], curve: turnC, amount: MOVE.LEAN_DRAWN },
+    // (the bundles stand on the ridge, their bases from 0 to RIDGE_DRAWN high: the lean grows over that height and the kinocilium's, so the crest's bundles slide a little at their bases: drawn)
+    { kind: 'deform', part: 'Crista: hair bundles', mode: 'shift', origin: [CRISTA_X, 0, 0], axis: [0, 1, 0], length: G.RIDGE_DRAWN + G.KINO_DRAWN, grow: true, dir: [1, 0, 0], curve: turnC, amount: MOVE.LEAN_DRAWN },
     { kind: 'deform', part: 'Macula: hair bundles', mode: 'shift', origin: [MACULA_X, 0, 0], axis: [0, 1, 0], length: G.KINO_DRAWN, grow: true, dir: [1, 0, 0], curve: tilt, amount: MOVE.LEAN_DRAWN },
     { kind: 'keys', part: 'Otolithic membrane', keys: [{ at: 0.6, pos: [0, 0, 0] }, { at: 0.68, pos: [MOVE.SLIDE_DRAWN, 0, 0] }, { at: 0.86, pos: [MOVE.SLIDE_DRAWN, 0, 0] }, { at: 0.94, pos: [0, 0, 0] }] },
     { kind: 'keys', part: 'Otoconia', keys: [{ at: 0.6, pos: [0, 0, 0] }, { at: 0.68, pos: [MOVE.SLIDE_DRAWN, 0, 0] }, { at: 0.86, pos: [MOVE.SLIDE_DRAWN, 0, 0] }, { at: 0.94, pos: [0, 0, 0] }] },

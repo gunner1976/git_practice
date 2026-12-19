@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (768 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (774 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (25 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (238)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (241)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -422,6 +422,18 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | cell bodies with their centre in the block: all, neurons, glia; glial cells for each neuron in layers I to VI | `IN_BLOCK: [14177, 5857, 8140, 1.4] as number[]` | 14,177; 5,857; 8,140; 1.4 (our count of the data set's table of cell bodies inside the block; 180 more are blood-vessel cells or unclassed) | measured |
 | neurons in each cubic millimetre of layers I to VI, to the nearest thousand | `DENSITY: [6, 47, 20, 43, 19, 15] as number[]` | 6,300; 46,900; 20,200; 42,600; 19,200; 15,100 (our count of cell bodies by layer in the block, over the volume of each layer between the authors' borders; on the data set's 8 nm grid, which the paper says is compressed 28% in the cutting direction (corrected pixel 5.55 by 4 nm), so densities with the authors' correction are 1.3875 times lower; our own checks of the squeeze at larger scales are in pipeline/scans/h01/compression_check.json; shrinkage from fixing unknown) | measured |
 
+## Blood–brain barrier
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 8,000 times life size | `U: 8e-3` |  | choice |
+| a brain capillary, across | `CAP: 5.0` | median 5.0 µm (3.7 to 7.2 for the middle 80%) for the vessels of a block of human temporal cortex (our measurement of the H01 data set's vessel mask: the cortex scene, `VESSEL`) | measured |
+| the endothelial cell's thickness between blood and brain | `ENDO: 0.5` | "Brain capillary endothelial cells are very thin, with the luminal and abluminal membranes being only separated by ~ 500 nm (5000 Å) or less" (Kadry, Noorani and Cucullo 2020, Fluids Barriers CNS 17:69, "A blood–brain barrier overview on structure, function, impairment, and biomarkers of integrity", opened at Europe PMC; https://europepmc.org/article/PMC/PMC7672931) | measured |
+| the share of the capillary's outer surface covered by astrocyte end-feet | `ENDFEET_SHARE: 0.99` | "the astrocytic foot processes (which invest close to 99% of the abluminal surface area of the brain capillary)" (Kadry et al. 2020, as above) | measured |
+| what crosses by diffusion | `LIPO_DA: 400, HBONDS: 8, SMALL_BLOCKED: 0.98` | "small lipophilic molecules, with a molecular weight (MW) < 400 Da forming < 8 hydrogen bonds, can cross the BBB"; "> 98% of all small molecules do not cross the BBB" (Kadry et al. 2020) | measured |
+| potassium, mM: brain interstitial fluid and CSF, and plasma | `K_BRAIN: [2.5, 2.9], K_PLASMA: 4.5` | "~ 2.5–2.9 mM. In comparison, plasma concentration is approximately 4.5 mM" (Kadry et al. 2020) | measured |
+| the length of vessel drawn, the basement membrane's thickness, the end-feet's thickness and the gaps between them, the pericyte's body, the fenestrae (drawn far larger than life, tens of nanometres), µm. Drawn | `LEN_DRAWN: 30, BM_DRAWN: 0.15, FOOT_DRAWN: 0.5, FOOT_GAP_DRAWN: 0.12, PERICYTE_DRAWN: [6, 2.2], FENESTRA_DRAWN: 0.35` |  | choice |
+
 ## Cerebellar cortex
 
 | Size | In the model | Published | Status |
@@ -432,6 +444,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | granule cell | `GRANULE: 6` | cerebellar granule cell soma diameter 7 um (cat) (Fiala and Harris 1999 table, SynapseWeb, Univ. of Texas; https://synapseweb.clm.utexas.edu/tutorials/morphology-dendrites/some-typical-dimensions-dendrites-few-types-neurons) | measured |
 | basket or stellate cell | `BASKET: 10` | human basket cells soma radius Q1/median/Q3 4.6/5.2/5.4 um (diameter about 10.4 um, n=11); rodent 5.9 um (diameter 11.8) (Aird-Rossiter et al. 2025, Decoding Gray Matter, arXiv 2501.02100 (Table 2, NeuroMorpho reconstructions); https://arxiv.org/html/2501.02100v4) | measured |
 | how many times too thick the fibres are drawn | `FIBRE_DRAWN: 3` |  | choice |
+| Golgi cell: its cell body, and how many granule cells there are to each Golgi cell in humans | `GOLGI: 20, GRANULE_PER_GOLGI: 1200` | "an irregular soma (10–30 μm major diameter ...)", basal dendrites in the granular layer, "two or three apical dendrites" into the molecular layer, and "one Golgi cell to every several hundred or thousand granule cells (~6000 in cats ...; ~1200 in humans ...)" (D'Angelo et al. 2013, Front Neural Circuits 7:93, "The cerebellar Golgi cell and spatiotemporal organization of granular layer activity", opened at Europe PMC; https://europepmc.org/article/PMC/PMC3656346). Drawn: 20 µm, three cells | measured |
 
 ## Spinal cord (L4) and the knee jerk
 
@@ -520,6 +533,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the human utricular macula, its area in mm2 (only a patch of it is drawn; its width across, if it were round, is computed below) | `MACULA_MM2: 4.3` | "The mean area of 39 maculae from adults and children was 4.30 ± 0.30 (SD) mm2" (Tribukait and Rosenhall 2001, Audiol Neurootol 6:98, abstract; https://karger.com/aud/article/6/2/98/44594/) | measured |
 | a hair cell's bundle (stereocilia, with one kinocilium), and the otoconia across, um | `STEREO: [40, 70], OTOCONIA_UM: [1, 50]` | "40 to 70 stereocilia and one kinocilium"; otoconia "between 1 and 50" µm across, of calcium carbonate in a gelatinous matrix (Wikipedia, Otolith, CC BY-SA 4.0; https://en.wikipedia.org/wiki/Otolith). Drawn: 7 stereocilia a bundle, otoconia 4–12 µm | measured |
 | the width of the patch of each organ drawn, the hair cells' height, the bundle's tallest stereocilium and the kinocilium, the gel and crystal layers of the otolithic membrane, the height of the cupula drawn (cut short: it spans the whole ampulla), µm. Drawn | `PATCH_DRAWN: 110, CELL_H_DRAWN: 30, STEREO_MAX_DRAWN: 8, KINO_DRAWN: 12, GEL_DRAWN: [10, 20], CRYSTAL_DRAWN: [20, 30], CUPULA_DRAWN: 85` |  | choice |
+| the crista is a saddle-shaped ridge across the ampulla (Gray's Anatomy 42e, the internal ear, not opened here; the panel's report): the crest of the patch drawn stands this far above its slopes at the patch's edge, and the ridge rises this much towards the ampulla's wall along its length (the saddle), µm. Drawn | `RIDGE_DRAWN: 28, SADDLE_DRAWN: 12` |  | choice |
 
 ## Taste bud
 
@@ -594,7 +608,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | a working (extrafusal) muscle fibre, across | `EXTRA: 55` | human muscle fibres are commonly 40 to 80 µm across (as in the skeletal muscle fibre scene) | measured |
 | the Golgi tendon organ: long, and across | `GTO: [1000, 120]` | about 1 mm long and about 100 to 120 µm across (Kandel ch. 31) | reference |
 | how many working fibres end in one tendon organ | `GTO_FIBRES: [5, 25]` | the collagen bundle of a tendon organ is joined to a fascicle of about 5 to 25 muscle fibres, from several motor units, and one organ can signal the twitch of one of the 10 to 15 motor units that feed it (Jami 1988, Arch Int Physiol Biochim; https://pubmed.ncbi.nlm.nih.gov/2463816/; read as its abstract) | measured |
-| the nerve fibres, across (µm), and how fast they conduct (m/s): Ia, II, Ib, gamma, alpha | `IA: [15, 72, 120] as number[], II: [9, 36, 72] as number[], IB: [16, 80, 120] as number[], GAMMA: [5, 12, 48] as number[], ALPHA: [14, 50, 61] as number[]` | group Ia 12-20 µm at 72-120 m/s; group II 6-12 µm at 36-72 m/s; group Ib 13-20 µm at 80-120 m/s; gamma motor 2-8 µm at 12-48 m/s; alpha motor 12-20 µm at 72-120 m/s (the classical table of fibre groups, Kandel ch. 31 and Erlanger and Gasser's classes, measured in the cat). The alpha speed shown is the human one: healthy motor conduction velocities 50.1 (tibial) to 60.6 (ulnar) m/s (Alanazy et al. 2020, Table 2, the figures the Nerve signals motion uses; https://pmc.ncbi.nlm.nih.gov/articles/PMC8015621/) | reference |
+| the nerve fibres, across (µm), and how fast they conduct (m/s): Ia, II, Ib, gamma, alpha. The afferent speeds are the shared table (../bodymotion/fibres.ts: Henley, Foundations of Neuroscience, Table 21.1, opened: group I 80-120 m/s at 13-20 µm, group II 35-75 m/s at 6-12 µm; the classical cat values), the same the Nerve signals motion shows; the diameters drawn (15 and 9 µm, 16 for Ib) lie inside those ranges | `IA: [15, ...GROUP.I.v] as number[], II: [9, ...GROUP.II.v] as number[], IB: [16, ...GROUP.I.v] as number[], GAMMA: [5, 12, 48] as number[], ALPHA: [14, 50, 61] as number[]` | gamma motor 2-8 µm at 12-48 m/s (the classical table of fibre groups, Kandel ch. 31, not opened here; measured in the cat). The alpha speed shown is the human one: healthy motor conduction velocities 50.1 (tibial) to 60.6 (ulnar) m/s (Alanazy et al. 2020, Table 2, the figures the Nerve signals motion uses; https://pmc.ncbi.nlm.nih.gov/articles/PMC8015621/) | reference |
 
 ## Membrane currents of the endocardial cell
 

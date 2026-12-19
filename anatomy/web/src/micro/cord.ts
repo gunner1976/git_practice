@@ -67,6 +67,13 @@ function cord() {
     const m = (v: THREE.Vector3) => new THREE.Vector3(v.x * s, v.y, v.z);
     for (const off of [-0.3, 0.3]) brk.push(disc(m(V(5.2, 4.3, zr)), m(V(7.8, 3.9, zr)), S.DROOT / 2 + 0.45, off), disc(m(V(6.5, -3.6, zr)), m(V(12.5, -2.1, zr)), S.VROOT / 2 + 0.45, off));
   }
+  // three long tracts in the white matter, each side: where they lie in a lumbar cross-section (Neuroscience Online, UTHealth Houston, Section 2 ch. 3, opened:
+  // the gracile and cuneate fasciculi fill the dorsal column, sacral fibres nearest the midline; the lateral corticospinal tract lies in the lateral
+  // column; the lateral spinothalamic tract "more anteriorly and laterally"). Outlines drawn on the first layout's frame, inside the white matter
+  const tract = (p: [number, number][]) => merge([plate(loop(mp(p), 30), z0 + 0.05, z1 - 0.22, []), plate(loop(mirror(mp(p)), 30), z0 + 0.05, z1 - 0.22, [])]);
+  const gracile = tract([[0.15, 1.0], [0.9, 0.9], [1.9, 2.8], [2.1, 3.6], [1.0, 3.85], [0.15, 3.6]]);
+  const lcs = tract([[3.0, 1.2], [3.4, 2.6], [4.6, 2.2], [5.3, 1.4], [5.0, 0.3], [3.7, 0.0]]);
+  const lst = tract([[4.4, -0.6], [5.6, 0.0], [6.1, -1.0], [5.2, -2.1], [4.6, -1.8]]);
   const dura = new THREE.CylinderGeometry(1, 1, 3, 48, 1, true).scale(a + 2.2, 1, b + 2).rotateX(Math.PI / 2).translate(0, 0, z0 + 1.5);
   // one reflex arc, on the right, drawn on the cut face: far thicker than life
   const zf = z1 + 0.12, zd = zr + S.DROOT / 2 + 0.1, zv = zr + S.VROOT / 2 + 0.1, zn = zr + S.NERVE / 2 + 0.1, zg = zr + S.DRG[1] / 2 + 0.1, r = 0.09;
@@ -89,6 +96,15 @@ function cord() {
     { id: 'micro-sc-white', name: 'White matter', kind: `cord ${mm(S.CORD[0])} × ${mm(S.CORD[1])}`, cls: 'organ', color: [0.45, 0.42, 0.33], geometry: fin(whiteG), label: at(V(-5.2, -1.5, z1 - 0.3)),
       clue: 'The outer part of the cord: bundles of myelinated axons running up to the brain and down from it. The myelin gives it its colour.',
       description: 'Myelinated axons in tracts running the length of the cord: ascending (sensory) tracts to the brain, such as the dorsal columns (fine touch, vibration, position) and the spinothalamic tract (pain, temperature), and descending (motor) tracts from it, such as the corticospinal tract. In the cord the myelin is made by oligodendrocytes; in the roots and nerves, by Schwann cells.' },
+    { id: 'micro-sc-gracile', name: 'Gracile fasciculus (dorsal column)', kind: 'ascending · same side · vibration, position', cls: 'organ', color: [0.3, 0.5, 0.95], geometry: fin(gracile), label: at(V(-1.1, 3.2, z1 - 0.22)),
+      clue: 'The bundle between the two back horns that carries vibration, position sense and fine touch from the leg up to the medulla, on the side it came in, without crossing in the cord.',
+      description: 'The dorsal column at this level: the central processes of the dorsal root ganglion cells, rising on their own side, uncrossed, to the nucleus gracilis in the medulla, where the second neuron crosses into the medial lemniscus. It carries vibration, position (conscious proprioception) and fine, discriminative touch. Fibres that enter low lie nearest the midline; above about T6 the arm\'s fibres add the cuneate fasciculus outside it, so at L4 the dorsal column is all gracile. Cut on one side (a hemisection), vibration and position are lost on the same side below the cut. Its outline is drawn, not measured.' },
+    { id: 'micro-sc-lcs', name: 'Lateral corticospinal tract', kind: 'descending · already crossed · voluntary movement', cls: 'organ', color: [0.95, 0.55, 0.15], geometry: fin(lcs), label: at(V(-4.6, 2.0, z1 - 0.22)),
+      clue: 'The descending bundle in the side of the cord that carries the commands for voluntary movement from the opposite motor cortex; its fibres crossed in the medulla.',
+      description: 'Axons of upper motor neurons from the motor cortex of the other side, which crossed at the pyramidal decussation and descend in the lateral column to the ventral horn of every segment, chiefly through interneurons. Cut in the cord, the same side is weak below the cut, with (after spinal shock) spasticity, brisk reflexes and an up-going toe. Its outline is drawn, not measured: it lies in the back half of the lateral column, beside the dorsal horn.' },
+    { id: 'micro-sc-lst', name: 'Lateral spinothalamic tract', kind: 'ascending · crossed in the cord · pain, temperature', cls: 'organ', color: [0.9, 0.25, 0.4], geometry: fin(lst), label: at(V(-5.6, -1.4, z1 - 0.22)),
+      clue: 'The ascending bundle in the front of the side of the cord that carries pain and temperature from the opposite side of the body; its fibres crossed within a segment or two of entering.',
+      description: 'Axons of second-order neurons of the dorsal horn, which cross in the anterior white commissure within a segment or two of entering (rising a little as they cross) and climb in the front of the lateral column to the thalamus. Pain, temperature and crude touch from the other side of the body. Cut on one side, pain and temperature are lost on the other side, starting a segment or two below the cut. Its outline is drawn, not measured; the spinocerebellar tracts that lie outside it higher up have not yet formed at L4 (Clarke\'s nucleus is C8 to L2).' },
     { id: 'micro-sc-canal', name: 'Central canal', kind: 'cerebrospinal fluid', cls: 'vein', color: [0.2, 0.3, 0.5], geometry: fin(canal), label: at(V(0, 0, z1 + 0.11)),
       clue: 'A fine channel down the very middle of the cord, continuous with the ventricles of the brain and lined by ependymal cells.',
       description: 'The remnant of the hollow of the embryo\'s neural tube: a fine channel of cerebrospinal fluid, lined by ependymal cells and continuous with the fourth ventricle.' },
@@ -123,6 +139,7 @@ function cord() {
     `Scale: ${Math.round(U * 1000)} times life size in every direction. ${S.LEN} mm of cord at L4, ${S.CORD[0]} mm wide and ${S.CORD[1]} mm front to back: the lumbar enlargement, the level of the knee jerk this scene runs. Back (dorsal) is up. The cervical enlargement is wider (about 13 mm at C5) and the thoracic cord narrower (8.3 by 6.3 mm at T8).`,
     'The three neurons of the reflex are not to scale: their fibres are drawn about a hundred times too thick, and one of each stands for thousands. Everything else is to scale.',
     `Simplified: the grey matter is divided into horns by smooth outlines; the many rootlets by which each root joins the cord, the arachnoid and pia, and the vessels are not drawn. The roots are drawn short: the cord ends at about the L1-L2 vertebrae, so the L4 segment lies at about T11-T12 and its roots run down more than ten centimetres in the cauda equina to their ganglion and spinal nerve at the L4-L5 intervertebral foramen. The outlines were first drawn for a cord 13 by 8 mm and are scaled with this one; the ventral horns are then drawn ${Math.round((VENTRAL_WIDE_DRAWN - 1) * 100)} per cent wider still, because the lumbar enlargement holds the large motor pools of the leg (a drawing choice, not a measurement). There is proportionally more grey matter and less white matter here than in the neck, since fewer long tracts are passing.`,
+    'Three tracts are marked on each side, where a hemisection (Brown-Séquard) would cut them: the gracile fasciculus (vibration, position: same side), the lateral corticospinal tract (movement: same side, crossed in the medulla) and the lateral spinothalamic tract (pain, temperature: from the other side, crossed in the cord). Cut one half of the cord and the same side loses strength, vibration and position below the cut; the other side loses pain and temperature from a segment or two below it. Their outlines are drawn from a textbook diagram (Neuroscience Online, UTHealth Houston), not measured; the other tracts are not marked.',
     'A real one: the motor neuron here is drawn. The traced shape of a real motor neuron (of a rat\'s cord) is in the scene "Real neurons: five traced cells".',
   ];
   return { parts, facts };
@@ -183,7 +200,7 @@ function reflexArc(): Motion {
 
 export const scene: MicroScene = {
   key: 'cord', title: 'Spinal cord (L4) and the knee jerk', view: [0.2, 0.3, 1], study: ['nervous'], organ: ['Spine'], build: cord, motion: reflexArc(),
-  names: ["Dorsal horn", "Ventral horn", "Intermediate grey matter", "White matter", "Central canal", "Dorsal root", "Dorsal root ganglion", "Ventral root", "Spinal nerve", "Break: roots cut short", "Dura mater", "Sensory neuron", "Motor neuron", "Interneuron"],
+  names: ["Dorsal horn", "Ventral horn", "Intermediate grey matter", "White matter", "Gracile fasciculus (dorsal column)", "Lateral corticospinal tract", "Lateral spinothalamic tract", "Central canal", "Dorsal root", "Dorsal root ganglion", "Ventral root", "Spinal nerve", "Break: roots cut short", "Dura mater", "Sensory neuron", "Motor neuron", "Interneuron"],
   of: (o) => /^spinal cord/i.test(o.name),
-  blurb: 'A lumbar segment of the spinal cord (L4, the level of the knee jerk) cut across: grey and white matter, the two roots and the ganglion of its spinal nerve, and the three neurons of the reflex.',
+  blurb: 'A lumbar segment of the spinal cord (L4, the level of the knee jerk) cut across: grey and white matter with three long tracts marked, the two roots and the ganglion of its spinal nerve, and the three neurons of the reflex.',
 };

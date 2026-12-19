@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { blob, merge, V, tube, rng, type MicroPart, type MicroScene, type Motion, type Track, type Vec3 } from './kit.ts';
+import { GROUP } from '../bodymotion/fibres.ts';
 
 /**
  * The two sense organs of muscle, side by side: a muscle spindle lying among the working fibres (in parallel with
@@ -25,8 +26,8 @@ const S = {
   GTO: [1000, 120] as [number, number],
   /** how many working fibres end in one tendon organ. measured: the collagen bundle of a tendon organ is joined to a fascicle of about 5 to 25 muscle fibres, from several motor units, and one organ can signal the twitch of one of the 10 to 15 motor units that feed it (Jami 1988, Arch Int Physiol Biochim; https://pubmed.ncbi.nlm.nih.gov/2463816/; read as its abstract) */
   GTO_FIBRES: [5, 25] as [number, number],
-  /** the nerve fibres, across (µm), and how fast they conduct (m/s): Ia, II, Ib, gamma, alpha. reference: group Ia 12-20 µm at 72-120 m/s; group II 6-12 µm at 36-72 m/s; group Ib 13-20 µm at 80-120 m/s; gamma motor 2-8 µm at 12-48 m/s; alpha motor 12-20 µm at 72-120 m/s (the classical table of fibre groups, Kandel ch. 31 and Erlanger and Gasser's classes, measured in the cat). The alpha speed shown is the human one: healthy motor conduction velocities 50.1 (tibial) to 60.6 (ulnar) m/s (Alanazy et al. 2020, Table 2, the figures the Nerve signals motion uses; https://pmc.ncbi.nlm.nih.gov/articles/PMC8015621/) */
-  IA: [15, 72, 120] as number[], II: [9, 36, 72] as number[], IB: [16, 80, 120] as number[], GAMMA: [5, 12, 48] as number[], ALPHA: [14, 50, 61] as number[],
+  /** the nerve fibres, across (µm), and how fast they conduct (m/s): Ia, II, Ib, gamma, alpha. The afferent speeds are the shared table (../bodymotion/fibres.ts: Henley, Foundations of Neuroscience, Table 21.1, opened: group I 80-120 m/s at 13-20 µm, group II 35-75 m/s at 6-12 µm; the classical cat values), the same the Nerve signals motion shows; the diameters drawn (15 and 9 µm, 16 for Ib) lie inside those ranges. reference: gamma motor 2-8 µm at 12-48 m/s (the classical table of fibre groups, Kandel ch. 31, not opened here; measured in the cat). The alpha speed shown is the human one: healthy motor conduction velocities 50.1 (tibial) to 60.6 (ulnar) m/s (Alanazy et al. 2020, Table 2, the figures the Nerve signals motion uses; https://pmc.ncbi.nlm.nih.gov/articles/PMC8015621/) */
+  IA: [15, ...GROUP.I.v] as number[], II: [9, ...GROUP.II.v] as number[], IB: [16, ...GROUP.I.v] as number[], GAMMA: [5, 12, 48] as number[], ALPHA: [14, 50, 61] as number[],
 };
 
 function spindle() {

@@ -84,7 +84,7 @@ export const STUDY: StudySystem[] = [
     key: 'nervous', label: 'Nervous system', aamc: '3A',
     blurb: 'Central nervous system (brain, spinal cord) and peripheral nerves. Know what each brain region does, the sympathetic and parasympathetic divisions, and how the eye and ear turn a stimulus into a signal.',
     // the muscles that the nerve signals (bodymotion/nerves.ts) end in are shown faintly, so they can be seen to contract
-    layers: { nervous: 1, integumentary: GHOST, muscular: NERVE_TARGETS_OPACITY }, only: { muscular: NERVE_TARGETS }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear', 'cranialnerves', 'nervesignals', 'motorlesions', 'autonomic', 'vision', 'visualpath', 'eyemoves', 'hearing', 'auditorypath'],
+    layers: { nervous: 1, integumentary: GHOST, muscular: NERVE_TARGETS_OPACITY }, only: { muscular: NERVE_TARGETS }, topics: ['lobes', 'midline', 'deep', 'eye', 'ear', 'cranialnerves', 'nervesignals', 'motorlesions', 'hemisection', 'autonomic', 'hypothalamus', 'vision', 'darkadapt', 'visualpath', 'eyemoves', 'hearing', 'auditorypath'],
   },
   {
     key: 'endocrine', label: 'Endocrine system', aamc: '3A',
@@ -495,6 +495,47 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Pyramid of the medulla', refs: ['Pyramid of medulla oblongata'], fact: 'Where most corticospinal fibres cross: an upper motor neuron lesion above it weakens the opposite side of the body, one below it the same side.', inside: true, view: [0.3, -0.6, 1] },
     ],
     motion: { key: 'body:nerves:lesions', loop: true, phases: [] },
+  },
+  {
+    // a hemisection of the cord, Brown-Séquard (bodymotion/nerves.ts, state 07), asked on its phases
+    key: 'hemisection', label: 'Cord hemisection (Brown-Séquard) and the long tracts', view: FRONT, ghost: ['integumentary'],
+    scene: ['Brain.g', 'Spinal cord.g', 'Femoral nerve', 'Sciatic nerve'],
+    items: [
+      { label: 'Gracile fasciculus', refs: ['Gracile fasciculus'], fact: 'Vibration, position and fine touch from the leg, rising uncrossed to the medulla: cut on one side, they are lost on the same side below the cut.', inside: true },
+      { label: 'Cuneate fasciculus', refs: ['Cuneate fasciculus'], fact: 'The dorsal column of the arm and upper trunk, added lateral to the gracile fasciculus as fibres enter higher up; also uncrossed until the medulla.', inside: true },
+      { label: 'Lateral corticospinal tract', refs: ['Lateral corticospinal tract'], fact: 'Already crossed at the pyramids: a hemisection weakens the same side below the cut, flaccid at first (spinal shock), then spastic with brisk reflexes and an up-going big toe.', inside: true },
+      { label: 'Lateral spinothalamic tract', refs: ['Lateral spinothalamic tract'], fact: 'Pain and temperature from the other side, its fibres crossed within a segment or two of entering: a hemisection takes them from the opposite side, beginning a segment or two below the cut.', inside: true },
+      { label: 'Anterior horn', refs: ['Anterior horn of spinal cord'], fact: 'Destroyed at the level of a hemisection: the muscles of that segment on the same side show lower motor neuron signs, while those below show upper motor neuron signs.', inside: true },
+      { label: 'Posterior horn', refs: ['Posterior horn of spinal cord'], fact: 'Where pain fibres synapse before their second neuron crosses; destroyed at the level of a hemisection, it leaves a narrow band of skin on the same side with no sensation at all.', inside: true },
+    ],
+    motion: { key: 'body:nerves:hemisection', loop: true, phases: [] },
+  },
+  {
+    // dark adaptation and colour vision (bodymotion/vision.ts, state darkadapt), asked on its phases
+    key: 'darkadapt', label: 'Vision: dark adaptation and colour blindness', view: [-1, 0.15, 0.25],
+    scene: ['Eyeball.g@r', 'Optic nerve (II)@r'],
+    items: [
+      { label: 'Retina', refs: ['Retina@r'], fact: 'Its rods recover slowly in the dark as rhodopsin is rebuilt from vitamin A: their threshold drops below the cones\' after 5 to 8 minutes (the rod–cone break) and reaches its floor after about forty.', inside: true },
+      { label: 'Fovea', refs: ['Fovea centralis@r'], fact: 'Only cones: it sees colour and fine detail in daylight but is blind to the dimmest lights, so a faint star is seen better a little off-centre.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r', 'Macula lutea@r'], view: [-0.5, 0.2, -1], inside: true },
+      { label: 'Macula lutea', refs: ['Macula lutea@r'], fact: 'Packed with cones, whose three opsins (S, M, L) make colour vision; the genes for the M and L opsins are on the X chromosome, so red–green colour deficiency affects about 1 in 12 men and 1 in 200 women of Northern European ancestry.', hide: ['Sclera@r', 'Choroid@r', 'Retina@r'], view: [-0.5, 0.2, -1], inside: true },
+      { label: 'Iris', refs: ['Iris@r'], fact: 'Widens the pupil in the dark, from about 4.4 to 5.6 mm in young adults: about 1.7 times the light. The rest of the eye\'s great gain in sensitivity in the dark is in the retina.', hide: ['Cornea@r', 'Aqueous humour@r'], inside: true },
+    ],
+    motion: { key: 'body:vision:darkadapt', loop: true, phases: [] },
+  },
+  {
+    // what the hypothalamus does (no motion): a card for each structure it drives. Nuclei and their roles: Neuroscience Online (UTHealth Houston),
+    // Section 4 ch. 1, opened (paraventricular, arcuate and supraoptic: neuroendocrine; suprachiasmatic: circadian timing, set by the retinohypothalamic
+    // tract; ventromedial: appetite, body weight and insulin secretion; preoptic and anterior: autonomic). The lateral area as a feeding centre, leptin on
+    // the arcuate nucleus, osmoreceptors and thirst, and the pineal's sympathetic drive are the usual textbook account (Kandel, not opened here)
+    key: 'hypothalamus', label: 'Hypothalamus: what it controls', view: [0.6, -0.4, 0.7],
+    scene: ['Hypothalamus', 'Hypophysis.g', 'Optic chiasm', 'Pineal gland', 'Thalamus', 'Brainstem.g'],
+    items: [
+      { label: 'Hypothalamus', refs: ['Hypothalamus'], fact: 'Below the thalamus, round the third ventricle: it keeps the internal state steady. Temperature (preoptic area), water (osmoreceptors driving thirst and ADH), hunger and satiety (lateral area and ventromedial nucleus, leptin acting on the arcuate nucleus), the daily clock (suprachiasmatic nucleus), the autonomic outflow, and the pituitary.', view: [0.6, -0.4, 0.7] },
+      { label: 'Posterior pituitary', refs: ['Neurohypophysis'], fact: 'Not a gland of its own: the ends of axons from the supraoptic and paraventricular nuclei of the hypothalamus, which release ADH and oxytocin into the blood.', inside: true },
+      { label: 'Anterior pituitary', refs: ['Adenohypophysis'], fact: 'Run by the hypothalamus\'s releasing hormones (TRH, CRH, GnRH, GHRH), carried to it in the hypophyseal portal veins; dopamine from the hypothalamus holds its prolactin down.', inside: true },
+      { label: 'Optic chiasm', refs: ['Optic chiasm'], fact: 'The suprachiasmatic nucleus sits just above it: the master clock, set each day by light through a direct path from the retina (the retinohypothalamic tract).', view: [0, -1, 0.3] },
+      { label: 'Pineal gland', refs: ['Pineal gland'], fact: 'Makes melatonin in the dark, driven by the suprachiasmatic nucleus through a sympathetic pathway (the superior cervical ganglion): light at night suppresses it.', inside: true },
+    ],
   },
   {
     // the autonomic nervous system (bodymotion/autonomic.ts), asked on the sympathetic state's steps
