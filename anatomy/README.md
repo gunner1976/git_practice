@@ -229,7 +229,7 @@ page does both.
   **serous pericardium** and the **peritoneum** of the omenta, mesenteries and broad ligament (mesothelium, one layer of
   flat cells on thin connective tissue) go to the alveoli under the pleura, to dense connective tissue for the
   fibrous pericardium, and to fat or vessels for the peritoneal folds; a **heart valve cusp** (endothelium over a
-  collagen fibrosa, a spongiosa and an elastic ventricularis, with valvular interstitial cells and no vessels) goes to
+  collagen fibrosa, a spongiosa and an elastic ventricularis (atrialis in the AV valves), with valvular interstitial cells and no vessels) goes to
   the endothelium of the vessels scene, with dense connective tissue beside it; the **ependyma** of the ventricles and
   the **choroid plexus** go to the blood–brain barrier scene, which tells the blood–CSF barrier beside it; the
   **hippocampus** (three-layered archicortex) and the brainstem and deep nuclei go to real traced neurons, with the

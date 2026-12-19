@@ -28,14 +28,14 @@ interface Row {
 export const ENTRY: Row[] = [
   // the attachment footprints of the muscles (origins and insertions, filed under the skeleton): each is an enthesis, where
   // the tendon's collagen passes through a zone of fibrocartilage into the bone (MX7-F; Gray's, the musculoskeletal system)
-  { system: ['skeletal'], tissue: /^muscle$/, to: [{ to: 'cartilage', why: 'where tendon meets bone: the enthesis (its collagen fibres and tenocytes)' }, { to: 'fibrocartilage', why: 'the fibrocartilage of the enthesis, between tendon and bone' }], beside: [{ to: 'fascicle', why: 'the muscle that pulls on it' }] },
+  { system: ['skeletal'], tissue: /^muscle$/, to: [{ to: 'cartilage', why: 'where tendon meets bone: the enthesis (its collagen fibres and tenocytes)' }, { to: 'fibrocartilage', why: 'the fibrocartilage of a fibrocartilaginous enthesis, between tendon and bone (attachments to a shaft are fibrous, through the periosteum)' }], beside: [{ to: 'fascicle', why: 'the muscle that pulls on it' }] },
   // circulatory
   { name: /sinoatrial|sinuatrial/i, tissue: /^heart$/, to: [{ to: 'sanode', why: 'one pacemaker cell, and the pacemaker potential' }], beside: [{ to: 'cardiac', why: 'a working heart muscle cell, opened' }] },
   { organ: ['Heart'], system: ['cardiovascular'], tissue: /^heart$/, to: [{ to: 'myocytes', why: 'heart muscle: a real block of its cells' }, { to: 'cardiac', why: 'one heart muscle cell, opened' }, { to: 'sanode', why: 'the pacemaker cell that sets the rate' }], beside: [{ to: 'fetal', why: 'the heart before birth: fetal circulation' }] },
   // a valve cusp is a fold of connective tissue in three layers (the collagen fibrosa, the proteoglycan spongiosa, the elastic
   // ventricularis or atrialis) with valvular interstitial cells, covered on both faces by endothelium, and normally without vessels
   // (M7-4; Junqueira's Basic Histology, ch. 11). There is no scene of the cusp itself: the closest drawn is its endothelium
-  { name: /^(aortic|mitral|pulmonary|tricuspid) valve$/i, system: ['cardiovascular'], to: [{ to: 'vessels', why: 'endothelium, which covers both faces of each cusp (the cusp itself, a collagen fibrosa, a spongy spongiosa and an elastic ventricularis with their own cells and no vessels, has no scene of its own)' }], beside: [{ to: 'cartilage', why: 'dense collagen, like the fibrosa at the core of a cusp (a cusp is not tendon)' }] },
+  { name: /^(aortic|mitral|pulmonary|tricuspid) valve$/i, system: ['cardiovascular'], to: [{ to: 'vessels', why: 'endothelium, which covers both faces of each cusp (the cusp itself, a collagen fibrosa, a spongy spongiosa and an elastic ventricularis (atrialis in the mitral and tricuspid) with their own cells and no vessels, has no scene of its own)' }], beside: [{ to: 'cartilage', why: 'dense collagen, like the fibrosa at the core of a cusp (a cusp is not tendon)' }] },
   { name: /chordae tendineae/i, system: ['cardiovascular'], to: [{ to: 'cartilage', why: 'dense collagen cords, as in tendon, covered by endothelium' }], beside: [{ to: 'myocytes', why: 'the papillary muscle that pulls on them' }] },
   // the fibrous pericardium is dense connective tissue; the serous pericardium inside it (and the sinuses between its layers) is
   // mesothelium, one layer of flat cells on thin connective tissue, which has no scene of its own (M7-3; Junqueira ch. 11)
@@ -57,7 +57,7 @@ export const ENTRY: Row[] = [
   // white matter: bundles of myelinated axons; in the brain their myelin is made by oligodendrocytes
   { name: /^(corpus callosum|white matter of telencephalon|pyramid of medulla oblongata|base of peduncle|septum pellucidum|anterior commissure|hippocampal commissure|fornix)$/i, system: ['nervous'], to: [{ to: 'neuron', why: 'white matter: axons in their myelin (in the brain the myelin is made by oligodendrocytes, not the Schwann cells drawn here)' }, { to: 'neurons', why: 'real neurons, traced, with their axons' }], beside: [{ to: 'cortex', why: 'the oligodendrocytes of the cortex, at its edge with the white matter' }] },
   // the ventricles and the aqueduct: spaces of CSF, lined by ependyma, which has no scene of its own
-  { name: /^(lateral|third|fourth) ventricle$|^aqueduct of midbrain$/i, system: ['nervous'], to: [{ to: 'bbb', why: 'no scene of the ventricle\'s lining (ependyma); the barriers between blood and brain, and the blood–CSF barrier of the choroid plexus that makes the CSF here' }] },
+  { name: /^(lateral|third|fourth) ventricle$|^aqueduct of midbrain$/i, system: ['nervous'], to: [{ to: 'bbb', why: 'no scene of the ventricle\'s lining (ependyma); the barriers between blood and brain, and the blood–CSF barrier of the choroid plexus that makes the CSF in the ventricles' }] },
   // the brainstem and the deep grey nuclei: clusters of neurons among tracts, with no laminated cortex (M7-2)
   { name: /^(midbrain|pons|medulla oblongata|interpeduncular fossa|thalamus|caudate nucleus|putamen|globus pallidus|lentiform nucleus)$/i, system: ['nervous'], tissue: /^(brain|white_matter)$/, to: [{ to: 'neurons', why: 'real neurons, traced (this is nuclei and tracts, not layered cortex)' }, { to: 'neuron', why: 'one neuron and its parts' }], beside: [{ to: 'synapse', why: 'where its neurons meet: one synapse' }] },
   { organ: ['Brain'], system: ['nervous'], tissue: /^(brain|white_matter)$/, to: [{ to: 'cortex', why: 'a real column of cerebral cortex with its glia' }, { to: 'neurons', why: 'five real neurons, traced' }, { to: 'neuron', why: 'one neuron and its parts' }] },
@@ -74,14 +74,14 @@ export const ENTRY: Row[] = [
   { name: /retina(?!cul)|macula|fovea|optic disc/i, to: [{ to: 'retina', why: 'the layers of the retina' }, { to: 'retinacells', why: 'real retinal neurons, traced' }] },
   { organ: ['Eye'], name: /\beye\b|eyeball|cornea|lens|sclera|iris|choroid(?! plexus)|ciliary|vitreous/i, system: ['nervous', 'integumentary'], to: [{ to: 'retina', why: 'the retina, where light is caught' }] },
   // the brainstem nuclei of the eighth nerve are neurons, not hair cells (M7-1)
-  { name: /cochlear nucle/i, system: ['nervous'], to: [{ to: 'neurons', why: 'real neurons, traced' }, { to: 'neuron', why: 'one neuron and its parts' }], beside: [{ to: 'cochlea', why: 'the hair cells that feed them' }] },
-  { name: /vestibular nucle/i, system: ['nervous'], to: [{ to: 'neurons', why: 'real neurons, traced' }, { to: 'neuron', why: 'one neuron and its parts' }], beside: [{ to: 'vestibular', why: 'the hair cells that feed them' }] },
+  { name: /cochlear nucle/i, system: ['nervous'], to: [{ to: 'neurons', why: 'real neurons, traced' }, { to: 'neuron', why: 'one neuron and its parts' }], beside: [{ to: 'cochlea', why: 'the ganglion neurons that carry the hair-cell signal to them' }] },
+  { name: /vestibular nucle/i, system: ['nervous'], to: [{ to: 'neurons', why: 'real neurons, traced' }, { to: 'neuron', why: 'one neuron and its parts' }], beside: [{ to: 'vestibular', why: 'the ganglion neurons that carry the hair-cell signal to them' }] },
   { name: /cochlea|organ of corti|spiral (ganglion|lamina|organ)/i, to: [{ to: 'cochlea', why: 'a whole cochlea: its real hair cells and ganglion' }, { to: 'corti', why: 'the organ of Corti' }] },
   { name: /semicircular|ampull|^vestibule$|utric|saccul/i, system: ['nervous'], to: [{ to: 'vestibular', why: 'the sensors of balance: crista and macula' }], beside: [{ to: 'corti', why: 'the same hair cells, in the cochlea' }] },
   // the middle and outer ear (M7-1). The ossicles fall through to bone, below. The auditory tube: elastic cartilage, lined by
   // ciliated respiratory epithelium (Ross and Pawlina ch. 7). The tympanic membrane: thin skin outside, a fibrous middle layer, a
   // mucosa inside (Gray's, the tympanic membrane)
-  { name: /^auditory tube$/i, to: [{ to: 'elastic', why: 'its cartilage is elastic cartilage' }], beside: [{ to: 'airway', why: 'its lining: ciliated epithelium, as in the airway' }] },
+  { name: /^auditory tube$/i, to: [{ to: 'elastic', why: 'its cartilaginous part, toward the pharynx, has elastic cartilage (mixed with hyaline; the part near the ear is bone)' }], beside: [{ to: 'airway', why: 'its lining: ciliated epithelium, as in the airway' }] },
   { name: /^tympanic membrane$/i, to: [{ to: 'skin', why: 'its outer layer is thin skin (a fibrous layer and a mucosa lie inside it)' }], beside: [{ to: 'cochlea', why: 'where the sound goes next' }] },
   { organ: ['Ear'], to: [{ to: 'cochlea', why: 'the cochlea: hair cells along the spiral' }, { to: 'corti', why: 'the organ of Corti' }] },
   { name: /olfactory|nasal (cavity|mucosa)|nose/i, to: [{ to: 'airway', why: 'most of the nasal lining: respiratory epithelium, cilia and mucus' }, { to: 'olfactory', why: 'the smell lining in the roof of the nose, and the olfactory bulb' }] },
@@ -102,7 +102,7 @@ export const ENTRY: Row[] = [
   // elastic cartilage: the epiglottis and the small corniculate and cuneiform cartilages of the larynx (Gray's, the larynx)
   { name: /epiglottis|corniculate|cuneiform cartilage/i, system: ['respiratory', 'skeletal', 'joints'], to: [{ to: 'elastic', why: 'elastic cartilage: chondrocytes in a mesh of elastic fibres' }], beside: [{ to: 'cartilage', why: 'hyaline cartilage, to compare' }, { to: 'airway', why: 'the airway lining over it' }] },
   // the thyroid, cricoid and arytenoid cartilages: hyaline cartilage (MX7-D; Gray's, the larynx)
-  { name: /^(thyroid|cricoid|arytenoid) cartilage$/i, tissue: /^cartilage$/, to: [{ to: 'cartilage', why: 'hyaline cartilage, the tissue of the laryngeal skeleton' }], beside: [{ to: 'airway', why: 'the airway lining over it' }] },
+  { name: /^(thyroid|cricoid|arytenoid) cartilage$/i, tissue: /^cartilage$/, to: [{ to: 'cartilage', why: 'hyaline cartilage, as in most of the laryngeal skeleton (the epiglottis and the tips of the arytenoids are elastic)' }], beside: [{ to: 'airway', why: 'the airway lining over it' }] },
   { name: /trachea|bronch|larynx|laryngeal/i, system: ['respiratory', 'skeletal', 'joints'], to: [{ to: 'airway', why: 'the airway wall: cilia and mucus' }], beside: [{ to: 'lungblock', why: 'where the airways end: a real block of lung' }] },
   // the pleura is a serous membrane: one layer of mesothelium on thin connective tissue, which has no scene of its own (M7-3;
   // Junqueira ch. 17; OpenStax A&P 2e 4.4). The closest drawn: the alveoli under the visceral pleura, walled by flat type I cells
