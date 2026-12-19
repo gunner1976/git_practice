@@ -686,7 +686,7 @@ timed by the same left ventricular volume curve that moves the heart) and becaus
   2e table 20.3, at rest and in maximal exercise; the split of muscle and skin flow between limbs and trunk is drawn),
   and its mean speed is that flow over the vessel's own cross-section measured on the mesh (v = Q / πr², kept between 2 and
   60 cm/s where a mesh is drawn too thin or thick). In the aortic root the speed follows the ejection, beat by beat
-  (peak about 0.7 m/s and mean about 0.1 m/s through this body's 3 cm aorta: lower than the about 1 m/s peak measured at the aortic valve and the textbook mean of about 33 cm/s, which are taken at the narrower root); beyond the arch it keeps a drawn 45 % of
+  (peak about 0.7 m/s and mean about 0.1 m/s through this body's 3 cm aorta: lower than the about 1 m/s peak measured at the aortic valve and the textbook mean of about 27 cm/s (OpenStax College Physics 2e, example 12.3, as in the vessels scene), which are taken at the narrower root); beyond the arch it keeps a drawn 45 % of
   that surge; veins are steady (drawn). Through the heart a dot stays EDV/SV beats (computed); a capillary hop takes 1 s
   (drawn) and the lungs' 0.75 s (Nunn 1993, via BioNumbers; 0.5 s in exercise, from a search result only). Real speed:
   two beats at rest (four in exercise) play in 1.6 s; 0.5× and 0.25× slow it.
@@ -1748,7 +1748,7 @@ Structures in a file of their own carry `file` in the manifest; the loader fetch
 | Chordae, thickness | 0.5 mm, 0.36 mm after splitting | about 0.45 mm | measured, from a secondary citation ([PMC7077931](https://pmc.ncbi.nlm.nih.gov/articles/PMC7077931)) |
 | Chordae, number | 11 from each large papillary muscle, each splitting in three | 9 on average from one papillary muscle head (3-18) | measured ([PMC4379635](https://pmc.ncbi.nlm.nih.gov/articles/PMC4379635)) |
 | SA node | 15 x 3 x 1 mm, where the superior vena cava meets the right atrium | about 15 x 3 x 1 mm (10-30 mm long) | reference ([Wikipedia: Sinoatrial node](https://en.wikipedia.org/wiki/Sinoatrial_node)) |
-| AV node | 6 x 3 mm, in the floor of the right atrium by the tricuspid ring | about 5 x 3 x 1 mm | reference; the sources found disagree |
+| AV node | 6 x 3 mm, in the lower atrial septum (triangle of Koch), by the coronary sinus opening and the tricuspid ring | about 5 x 3 x 1 mm | reference; the sources found disagree |
 | Bundle of His | 4 mm long, 2 mm thick | 1-2 mm for the part that pierces the fibrous ring; texts that count more of it give up to 20 mm | reference; the sources found disagree |
 | Bundle branches, Purkinje fibres | 1 mm and 0.5 mm cords along the lining of the ventricles, routed by shortest path over the scanned wall | no sizes found | not measured: the routes follow the textbook description, and the real Purkinje net is far denser |
 

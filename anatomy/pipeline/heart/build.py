@@ -281,7 +281,7 @@ def main(work):
         ('sinoatrial-node', 'Sinoatrial (SA) node', CS, 'nerve', cond['sa'],
          'The pacemaker of the heart: a spindle of modified cardiac muscle cells, about 15 by 3 by 1 mm, under the outer lining of the right atrium where the superior vena cava enters. Its cells depolarize on their own, 60 to 100 times a minute at rest, faster than any other part of the heart, so they set the rate; sympathetic nerves speed it up and the vagus nerve slows it. It is muscle, not nerve: the heart beats without any nerve supply.' + DRAWN),
         ('atrioventricular-node', 'Atrioventricular (AV) node', CS, 'nerve', cond['av'],
-         'A small knot of conducting cells, about 6 by 3 mm, in the floor of the right atrium beside the septal cusp of the tricuspid valve. The impulse from the atria reaches the ventricles only through it, and it conducts slowly: a delay of about a tenth of a second, which lets the ventricles finish filling before they contract. If the SA node fails it can take over as pacemaker, at 40 to 60 a minute.' + DRAWN),
+         'A small knot of conducting cells, about 6 by 3 mm, in the lower part of the wall between the atria (the triangle of Koch), between the opening of the coronary sinus and the septal cusp of the tricuspid valve. The impulse from the atria reaches the ventricles only through it, and it conducts slowly: a delay of about a tenth of a second, which lets the ventricles finish filling before they contract. If the SA node fails it can take over as pacemaker, at 40 to 60 a minute.' + DRAWN),
         ('bundle-of-his', 'Bundle of His (atrioventricular bundle)', CS, 'nerve', cond['his'],
          'The continuation of the AV node through the fibrous skeleton of the heart, which otherwise insulates the atria from the ventricles, to the top of the muscular septum, where it divides into the right and left bundle branches.' + DRAWN),
         ('left-bundle-branch', 'Left bundle branch', CS, 'nerve', cond['left'],
@@ -289,7 +289,7 @@ def main(work):
         ('right-bundle-branch', 'Right bundle branch', CS, 'nerve', cond['right'],
          'A single cord down the right face of the septum to the anterior papillary muscle of the right ventricle.' + DRAWN),
         ('purkinje-fibres', 'Purkinje fibres', CS, 'nerve', cond['purkinje'],
-         'The last part of the conducting system: large, fast-conducting cardiac muscle cells in a net under the inner lining of both ventricles. They carry the impulse from the bundle branches to the working muscle, apex first, so the ventricles contract from the bottom upward and push the blood towards the valves at the top. The real net is far denser than the one drawn.' + DRAWN),
+         'The last part of the conducting system: large, fast-conducting cardiac muscle cells in a net under the inner lining of both ventricles. They carry the impulse from the bundle branches to the working muscle (after the septum, the apex and the free walls first, the base last), so the ventricles contract from the bottom upward and push the blood towards the valves at the top. The real net is far denser than the one drawn.' + DRAWN),
     ]
     w = Writer(); organs = {}
     for zid, name, parents, tissue, (v, f), desc in E_:
