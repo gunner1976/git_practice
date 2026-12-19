@@ -80,7 +80,7 @@ export const ENTRY: Row[] = [
   { organ: ['Knee joint'], name: /meniscus|articular|synovial|joint capsule/i, to: [{ to: 'joint', why: 'a synovial joint' }, { to: 'cartilage', why: 'cartilage and tendon' }] },
   { system: ['muscular'], tissue: /^muscle$/, to: [{ to: 'fascicle', why: 'its fibres in bundles, in their three sheaths' }, { to: 'muscle', why: 'one skeletal muscle fibre' }, { to: 'sarcomere', why: 'one sarcomere' }], beside: [{ to: 'spindle', why: 'the stretch and force receptors in it: spindle and tendon organ' }, { to: 'muscletypes', why: 'skeletal, cardiac and smooth muscle compared' }] },
   // the tarsal plates of the eyelids: dense fibrous tissue, not cartilage (MX6-D; Gray's, the eyelids)
-  { name: /^(superior|inferior) tarsus$/i, to: [{ to: 'cartilage', why: 'dense connective tissue, as in tendon (the tarsal plate is not cartilage, though its name sounds like it)' }] },
+  { name: /^(superior|inferior) tarsus$/i, to: [{ to: 'cartilage', why: 'dense connective tissue, as in tendon (the tarsal plate is not cartilage, though it was long called the tarsal cartilage and feels as firm)' }] },
   { tissue: /^(tendon|ligament)$/, to: [{ to: 'cartilage', why: 'tendon: collagen fibres and tenocytes' }], beside: [{ to: 'spindle', why: 'the force sensor where muscle meets tendon: the Golgi tendon organ' }] },
   { tissue: /^cartilage$/, to: [{ to: 'cartilage', why: 'cartilage: chondrocytes in their matrix' }] },
   // bone. Only bones that grow from a cartilage model offer the growth plate (M5-B). The bones of the skull vault and face
