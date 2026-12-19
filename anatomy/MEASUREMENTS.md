@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (789 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (794 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (25 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (248)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (254)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -331,6 +331,18 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the cell at the start (a primary spermatocyte) | `CELL: 16` | freshly isolated human pachytene (primary) spermatocytes: diameter 14 to 16 um (Liu Y et al., Sci Rep 2015;5:8084 (PMC5155379); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5155379&rettype=xml) | measured |
 | chromosomes drawn: a long pair and a short pair | `CHROMOSOME: [5, 3, 0.7]` | single chromatid width 0.68 +/- 0.04 um, paired chromosome 1.23 um, 66 Mb per um of length (so about 0.7-4 um long) by volume EM; largest human chromatid about 0.6 um by about 7 um (Daban) (Cisneros-Soberanis F et al., J Cell Biol 2024 (PMC11346515); Daban JR, Sci Rep 2015 (PMC4597206); https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11346515&rettype=xml ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4597206&rettype=xml). Lengths of 5 and 3 um fall inside the published span (about 0.7 to 7 um for mitotic metaphase chromosomes); the upper end of the assumed 2-10 um was not confirmed (10 um is seen only in spread preparations, not checked) | measured |
 | how many times too thick the spindle fibres are drawn (a microtubule is 25 nm) | `FIBRE_DRAWN: 5` |  | choice |
+
+## Apoptosis
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 6000 times life size | `U: 6e-3` |  | choice |
+| the cell, across | `CELL: 20` | HeLa about 20 um diameter when confluent (Milo and Phillips, Cell Biology by the Numbers: How big is a human cell; https://book.bionumbers.org/how-big-is-a-human-cell/), as in the cell scene | measured |
+| the nucleus, across | `NUCLEUS: 6` | nucleus 7.5 um, range 5-10 um (BioNumbers 100440), drawn 6 um as in the cell scene | measured |
+| a mitochondrion: width and length | `MITO: [0.6, 2.0]` | 0.5-1 um wide, 1-5 um long (Milo and Phillips, Cell Biology by the Numbers: How big are mitochondria; https://book.bionumbers.org/how-big-are-mitochondria/), as in the cell scene | measured |
+| an apoptotic body, across. A drawing choice: no measurement was opened in this pass | `BODY_DRAWN: [1.6, 2.6]` |  | choice |
+| a molecule (a receptor, a caspase, cytochrome c, p53), drawn across. A drawing: real ones are a few nanometres to tens of nanometres, so these beads are tens to hundreds of times too large | `BEAD_DRAWN: 0.35` |  | choice |
+| the apoptosome wheel, drawn across. A drawing: far larger than life | `WHEEL_DRAWN: 1.8` |  | choice |
 
 ## Membrane potential at the trigger zone (Hodgkin-Huxley, computed)
 
@@ -990,8 +1002,9 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | villus: height and width | `VILLUS: [800, 120]` | villi 0.5-1 mm long; duodenal controls villus height 900 um (IQR 667-1112); jejunal villus 350-600 um high, 110-135 um in diameter (OpenStax Anatomy and Physiology 2e, section 23.5; Rostami et al. 2022, Nutrients (PMC9230100); Encyclopaedia Britannica: Absorption (snippet only); https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines). Width 120 rests on a Britannica search snippet (110-135 um, page returned 403 when opened) | measured |
 | crypt: depth and width | `CRYPT: [222, 50]` | duodenal controls: crypt depth 222 um (IQR 158-294); another series 255 +/- 124 um (range 108-865) (Rostami et al. 2022, Nutrients (PMC9230100); Das et al. 2019, Intest Res (PMC6667359); https://pmc.ncbi.nlm.nih.gov/articles/PMC9230100/). The median, 222, is drawn: with the villus height above it the villus-to-crypt ratio is about 3.6 to 1 (the same source's controls, 900 and 222 um, give about 4 to 1; a shallow crypt under a tall villus is the normal mucosa, and the ratio falls as the villi blunt and the crypts deepen in coeliac disease). The width, 50, is drawn | measured |
 | the cells of the lining: tall columnar cells, and goblet cells across | `ENTEROCYTE: 33, GOBLET: 10` | surface epithelium 35 +/- 1.9 um high in normal duodenal biopsies (Das et al. 2019, Intest Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC6667359/). The goblet cell, about 10 um, was not found in a source | measured |
+| an enteroendocrine cell drawn, across. A drawing choice, from no source: drawn smaller than a goblet cell so that the few of them show apart | `ENDOCRINE_DRAWN: 7` |  | choice |
 | lacteal, capillaries | `LACTEAL: 30, CAP: 8` | lacteals: lymphatic capillaries may reach 100 um in diameter; blood capillary lumen 5-10 um (Histology Guide (Sorenson and Brelje), EM 357 Lacteals; OpenStax A&P 2e section 20.1; https://histologyguide.com/EM-view/EM-357-lacteals/14-photo-1.html) | measured |
-| microvilli (not drawn: a hundredth of the width of a line at this scale) | `MICROVILLUS: 1` | microvilli are much smaller (1 um) than villi; ~100 nm diameter by ~1-3 um length depending on region; up to 3000 per cell (OpenStax Anatomy and Physiology 2e, section 23.5; BioNumbers BNID 111734 citing Wheater's Functional Histology (snippet only); https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines). The 0.1 um width and 3000-per-cell figures were seen only in search snippets (BioNumbers page timed out) | measured |
+| microvilli (not drawn: a hundredth of the width of a line at this scale) | `MICROVILLUS: MICROVILLUS_UM` | microvilli are much smaller (1 um) than villi; ~100 nm diameter by ~1-3 um length depending on region; up to 3000 per cell (OpenStax Anatomy and Physiology 2e, section 23.5; BioNumbers BNID 111734 citing Wheater's Functional Histology (snippet only); https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines). The 0.1 um width and 3000-per-cell figures were seen only in search snippets (BioNumbers page timed out). OpenStax's 1 um, taken from the enterocyte scene so that the two agree | measured |
 
 ## Absorptive cell: the carriers
 
@@ -1000,7 +1013,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | metres of the scene per micrometre: 6000 times life size | `U: 0.006` |  | choice |
 | the absorptive cell, tall | `CELL_H: 33` | surface epithelium 35 +/- 1.9 um high in normal duodenal biopsies (Das et al. 2019, Intest Res; https://pmc.ncbi.nlm.nih.gov/articles/PMC6667359/); 33 um, as in the villus scene | measured |
 | the cell, wide and deep. A drawing choice: real enterocytes are narrower columns; they are drawn wider so that the carriers of each can be seen side by side | `CELL_W_DRAWN: 12` |  | choice |
-| microvilli, long | `MICROVILLUS: 1.5` | ~100 nm diameter by ~1-3 um length depending on region (BioNumbers BNID 111734 citing Wheater's Functional Histology, snippet only; OpenStax A&P 2e 23.5, as in the villus scene; https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines) | measured |
+| microvilli, long | `MICROVILLUS: 1` | "microvilli (singular = microvillus) are much smaller (1 µm) than villi" (OpenStax A&P 2e 23.5, opened; https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines); ~100 nm diameter by ~1-3 um length depending on region (BioNumbers BNID 111734 citing Wheater's Functional Histology, snippet only). OpenStax's 1 um is drawn, the same value the villus scene uses (it imports this one) | measured |
 | a microvillus drawn across: three times too thick, so that the brush border shows at all | `MICROVILLUS_DRAWN: 0.3` |  | choice |
 | the nucleus, across | `NUCLEUS: 6` | a cell nucleus is about 6 um across (as in the generic cell and collecting duct scenes) | measured |
 | a patch of carriers in a membrane, across. A drawing: a real carrier is about 10 nm, so these are about 150 times too large | `PATCH_DRAWN: 1.5` |  | choice |
@@ -1058,6 +1071,9 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | central vein; sinusoid | `CENTRAL: 80, SINUSOID: 10` | hepatic sinusoids diameter ~5-10 um, length ~250-300 um (Usta et al. 2015, Technology (PMC4494128); https://pmc.ncbi.nlm.nih.gov/articles/PMC4494128/) | measured |
 | at each corner: portal venule, hepatic arteriole, bile ductule | `PORTAL: [35, 12, 12]` | in the smallest portal tracts of biopsies the portal vein averages 35 um and the artery and bile duct about 12 um each (Otumala et al. 2023, Lab Chip, citing biopsy studies; https://pmc.ncbi.nlm.nih.gov/articles/PMC13062817/) | measured |
 | bile canaliculus | `CANALICULUS: 1` | bile canaliculi with a diameter of about 1 um (average approximately 1-2 um); canaliculi about 1.4 um wide (Godoy et al. 2013, Arch Toxicol (PMC3753504); Donoghue et al. 2021, Micromachines (PMC7911320); https://pmc.ncbi.nlm.nih.gov/articles/PMC3753504/) | measured |
+| the borders of the three zones, as shares of the way out from the central vein to the edge of the lobule (zone 3 inside the first, zone 1 outside the second). A drawing choice: the zones are gradients, and no source gives their borders (in mice a sharp midzonal border separates cells with periportal and pericentral markers: Savoca et al. 2024) | `ZONES_DRAWN: [0.36, 0.68]` |  | choice |
+| a stellate (Ito) cell drawn: long, thick, wide | `STELLATE: [9, 4, 7]` | the small flat nuclei at the sinusoids of real mouse liver are about 9 by 7 by 4 um (the real liver scene's own measurement, LINING; endothelial, Kupffer and stellate together) | measured |
+| the space of Disse, with the sinusoid's lining, from blood to hepatocyte, um (not drawn: a quarter of a millimetre here) | `DISSE: 0.86` | median 0.86 um, 10th to 90th percentile 0.33 to 1.95 (the real liver scene's own measurement of mouse liver, WALL) | measured |
 
 ## Liver cells: a real block
 
@@ -1257,7 +1273,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | Size | In the model | Published | Status |
 |---|---|---|---|
 | metres of the scene per micrometre: 5000 times life size | `U: 0.005` |  | choice |
-| the cells, tall: proximal tubule, thick ascending limb, early distal tubule, collecting duct. A drawing choice in its proportions (the proximal cell tallest, the limb and distal cells lower, as in histology texts), not | `HEIGHT_DRAWN: [15, 9, 10, 12]` | in this pass; the collecting duct cell is 12 um as in the collecting duct scene | measured |
+| the cells, tall: proximal tubule, thick ascending limb, early distal tubule, late distal and connecting tubule, collecting duct. A drawing choice in its proportions (the proximal cell tallest, the limb and distal cells lower, as in histology texts), not | `HEIGHT_DRAWN: [15, 9, 10, 10, 12]` | in this pass; the collecting duct cell is 12 um as in the collecting duct scene | measured |
 | a cell, wide. A drawing choice, wide enough to show its carriers | `CELL_W_DRAWN: 12` |  | choice |
 | the brush border of the proximal tubule, tall. A drawing choice: drawn 2.5 um; no measurement was opened in this pass | `BRUSH_DRAWN: 2.5` |  | choice |
 | a microvillus drawn across. A drawing: real ones are about 0.1 um (as in the enterocyte scene), drawn three times too thick | `MICROVILLUS_DRAWN: 0.3` |  | choice |
