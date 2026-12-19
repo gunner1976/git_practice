@@ -79,6 +79,6 @@ function thymus() {
 export const scene: MicroScene = {
   key: 'thymus', title: 'Thymus', view: [0.15, 0.2, 1], study: ['lymphatic', 'immune', 'endocrine'], build: thymus,
   names: ["Cortex", "Medulla", "Thymocytes (developing T cells)", "Epithelial reticular cells", "Macrophages", "Thymic (Hassall's) corpuscles", "Blood vessels", "Capsule and septum"],
-  of: (o) => /^thymus/i.test(o.name),
+  of: (o) => /^thymus|lobe of thymus/i.test(o.name),
   blurb: 'A lobule of the thymus: the cortex and medulla where T cells are tested, the epithelial cells that test them, and the corpuscles found nowhere else.',
 };

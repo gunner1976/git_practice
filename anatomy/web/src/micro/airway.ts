@@ -167,6 +167,6 @@ function clearance(): Motion {
 export const scene: MicroScene = {
   key: 'airway', title: 'Airway wall: cilia and mucus', view: [0.3, 0.3, 1], study: ['respiratory'], organ: ['Lungs and airway'], build: airway, motion: clearance(),
   names: ["Cilia", "Ciliated cells", "Goblet cells", "Basal cells", "Pulmonary neuroendocrine cells", "Dense-core vesicles (serotonin, CGRP)", "Sensory nerve fibre (vagal)", "Mucus", "Capillaries", "Smooth muscle", "Mucous gland", "Cartilage", "Chondrocytes"],
-  of: (o) => o.system === 'respiratory' && /^trachea|bronch/i.test(o.name),
+  of: (o) => o.system === 'respiratory' && /^trachea|bronch|^mucosa of nasal cavity$/i.test(o.name),
   blurb: 'A block of the wall of a bronchus: the ciliated lining with its goblet cells and mucus, its rare oxygen-sensing neuroendocrine cells, and the muscle, gland and cartilage beneath.',
 };
