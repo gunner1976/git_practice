@@ -2760,9 +2760,12 @@ entries. Every size is a constant in the script with its source, or ends in `_DR
   its right face), by nearest points 0.4 mm apart on the moved faces. Vertices drawn past a wall at rest are moved back
   behind it (at most 0.5 mm for the ridges; 3 mm where the septum slab's smoothed edge and the band's root met curved
   faces), and so are those the beat carried past it (the left auricle's ridges, by up to 1 mm). The result is in the build log:
-  every part stays behind its walls at every moment except 5 of the 868 vertices of the septomarginal trabecula, at its root on
-  the thin front edge of the septum, which reach up to 2.7 mm past the septum's left face in exercise, where the
-  ventricles' field itself nearly folds (least Jacobian there about 0). This round also softened the heartbeat's blends
+  11 of the 14 parts stay behind their walls at every moment. Three still cross a little: 5 of the 868 vertices of the
+  septomarginal trabecula, at its root on the thin front edge of the septum, reach up to 2.7 mm past the septum's left face in
+  exercise, where the ventricles' field itself nearly folds (least Jacobian there about 0); 18 of the 644 vertices of the left
+  auricle's pectinate muscles go up to 0.48 mm past the left atrium's epicardium at the worst moment (measured before their last
+  1 mm move-back, not re-measured after it); and 3 of the 2,974 vertices of the interatrial septum go up to 0.24 mm into the
+  left atrial lining. This round also softened the heartbeat's blends
   (see "How the heart moves"): before it the septal walls of the atria passed through each other by about 9 mm at the
   atria's fullest. The pericardium check (`pericardium.py`, run against the installed sac with the changed beat) still finds
   no structure crossing the sac in any state.
