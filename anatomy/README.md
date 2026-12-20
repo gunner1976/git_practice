@@ -876,9 +876,9 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   again, scales the loss across the axis to make up (twice since round 14, because the fold check below takes a little
   more off the first time), and keeps the measured result for the note (on the male body the left ventricle then loses
   58 % at the end of a resting systole, as asked; the right ventricle loses 49 % (44 % before
-  round 14; normal by cardiac MRI is about 45 to 60 %), and the ventricular walls' volumes change by 3 % or less (left
+  round 14; normal by cardiac MRI 57 ± 8 % in men, 42 to 72 %, papillary muscles counted as cavity: Kawel-Boehm et al. 2020, table 10), and the ventricular walls' volumes change by 3 % or less (left
   +3.0, right −2.4, septum +3.0 %, measured on the exported meshes); the atria are stretched as the base pulls them
-  down, as they are in life). The right ventricle needs a large scale-up: asked the resting fraction, its crescent loses
+  down, as they are in life, but their walls are not drawn keeping their volume: at the end of a resting systole the left atrium's wall holds 127 % of its volume, the interatrial septum 162 % and the right atrium's pectinate muscles 236 %, where in life a filling atrium's wall thins). The right ventricle needs a large scale-up: asked the resting fraction, its crescent loses
   only about 22 % on the moved meshes (the septum moves with the left ventricle; the outflow tract and the part of the
   tricuspid ring near the sac's rims are held). A slice may lose at most `SLICE_LOSS_MAX_DRAWN` (92 %) of its area;
   where the scale-up asks more (it is bounded by `GAIN_DRAWN`, 0.7 to 3.5; 3.34 for the right ventricle here, 1.42 for
@@ -899,8 +899,8 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   1.39 in exercise, alone and with the atria's field at its largest either way; half of it with the atria at their
   fullest; the atria's field alone either way) has its corners replaced by the mean of their six neighbours
   (`FOLD_STEP_DRAWN` 1), both fields alike, and the cells round them are checked again, until none is left (at most
-  `FOLD_ROUNDS_DRAWN` 300 rounds, or `FOLD_STALL_DRAWN` 5 rounds without progress). On the male heart about 7,700 of
-  148,000 cells are smoothed, in about 80 rounds, and none is left; points held still at the sac's rims stay still, the
+  `FOLD_ROUNDS_DRAWN` 300 rounds, or `FOLD_STALL_DRAWN` 5 rounds without progress). On the male heart about 10,100 of
+  145,600 cells are found folding or near it and smoothed, in about 80 rounds, and none is left; points held still at the sac's rims stay still, the
   floor's hold is not put back (the pericardium check, under "The pericardium", still finds nothing crossing the sac). It adds about 1 s to the
   heartbeat's build (2.6 s against 1.5 s in a headless browser with software WebGL; once, when the circulatory view
   opens). Measured by `landmarks.py jacobian()`, now also over every scanned mesh of the heart and the stubs of its
@@ -928,9 +928,12 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   The least values left, about 0.05, are inside the ventricles in exercise: the slices' middles are drawn in towards the
   axis so far (each ventricle's loss is scaled up, the left's 1.42 times and the right's 3.34, and the exercise beat
   applies the field 1.39 times) that
-  what lies in the cavity (papillary muscles, chordae, the inner trabeculae) is squeezed to about a twentieth of its
-  volume at the end of an exercise systole; nothing is turned inside out, but those parts are not drawn keeping their
-  volume. The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
+  what lies in the cavity is squeezed with it: inside a slice the move shrinks everything about the slice's middle by the
+  slice's loss, so the left ventricle's papillary muscles keep about a fifth of their volume at the end of a resting systole
+  (anterolateral 20 %, posteromedial 19 %; the mitral chordae 24 %) and about a twentieth in exercise (6 %; chordae 10 %),
+  as they did before round 14; the right ventricle's parts less (its anterior papillary muscle 79 % at rest and 62 % in
+  exercise, its trabeculae 74 % and 63 %). Nothing is turned inside out, but those parts are not drawn keeping their
+  volume: in life the papillary muscles shorten and thicken in systole, and the player's note says so. The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
   ventricles' field is the share of the end-diastolic volume ejected, over the resting fraction, so the picture moves
   further in exercise and less in heart failure.
 - **Held by the pericardium.** The fibrous pericardium is fused to the central tendon of the diaphragm and to the great
@@ -1001,7 +1004,7 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
 - **What does not match, said in the player's note.** The scanned left ventricle holds about 79 mL by these slices,
   against the textbook's 120 mL: the picture ejects the textbook's fraction of its own volume, and the curves and numbers
   are the textbook's. The moment the heart was fixed in is unknown; it is taken as the end of filling. The right
-  ventricle is given the left's ejection fraction. The leaflets of the valves, the thickening of
+  ventricle is asked the left's ejection fraction but, on the moved meshes, loses 49 % of its scanned cavity at the end of a resting systole (the left 58 %); its own volumes and curves are not modelled. The leaflets of the valves, the thickening of
   hypertrophy and the dilation of failure are not drawn (the last two are in the numbers and the loop only). The pericardium (see "The pericardium" under "The heart") stays still while the heart beats inside it. The colour
   fades at the T wave in the order of activation, which is not the order of repolarisation.
 - **Quiz.** "Heartbeat: the cardiac cycle" in the circulatory view asks which of the five phases is on screen and what
