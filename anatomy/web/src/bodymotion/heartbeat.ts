@@ -66,6 +66,8 @@ const S1_AFTER_QRS_DRAWN = 0.03, IVC_DRAWN = 0.05, IVR_DRAWN = 0.08;
  * 1976, J Clin Invest 58:751, abstract)
  */
 const TAU_DRAWN = 0.037;
+/** The right ventricle relaxes on the same τ, from its own pressure at S2, and the tricuspid valve opens where that curve meets the right atrium (the same rule, Guyton and Hall ch. 9). From its far lower pressure it gets there sooner than the left (about 47 against 79 ms at rest, worked out). No open source found here gives the normal order or gap in milliseconds (Wikipedia's Cardiac cycle and OpenStax A&P 2e 19.3, opened, describe the AV valves opening together), so the text calls gaps under this size "about the same time" and says the order is the model's. Drawn: 5 ms */
+const TRI_SAME_MS_DRAWN = 5;
 /** How long rapid filling lasts before diastasis, and the share of passive filling it brings. Drawn: Klabunde (https://cvphysiology.com/heart-disease/hd002f, hd002g) describes the two phases without durations */
 const RAPID_FILL_TAU_DRAWN = 0.06;
 /** T wave: Klabunde puts repolarisation "Approximately 200 msec after the QRS" (https://cvphysiology.com/heart-disease/hd002d); the T is drawn peaking 70 ms before the end of the QT */
@@ -588,7 +590,8 @@ interface Beat {
   RV(t: number): number; PA(t: number): number; RA(t: number): number; raAt: { a: number; c: number; x: number; v: number; y: number };
   /** how far the atria are contracted, 0 to 1 */ atrial(t: number): number;
   /** the left atrium's volume over its smallest (after atrial systole): 1 at its smallest, 1 / (1 − total emptying fraction) at its largest */ la(t: number): number;
-  mitralOpen(t: number): number; aorticOpen(t: number): number;
+  /** the tricuspid valve's opening (s): where the right ventricle's relaxation meets the right atrium */ to: number;
+  mitralOpen(t: number): number; tricuspidOpen(t: number): number; aorticOpen(t: number): number;
 }
 const wrap = (t: number, T: number) => ((t % T) + T) % T;
 /** a smooth rise from 0 to 1 between a and b */
@@ -645,21 +648,33 @@ function beat(p: Params): Beat {
   };
   // ---- the right side. The pulmonary artery: the aortic curve scaled to its own diastolic and systolic pressures (the
   // same shape, drawn); the right atrium: the same five landmarks as the left, at its own heights; the right ventricle:
-  // as the left, a little above the pulmonary artery in ejection and on its own stiffness in filling. The right side's
-  // valves are drawn opening and closing with the left's: in life the pulmonary valve opens a little earlier and shuts
-  // a little later (the split of S2), which is not drawn
+  // as the left, a little above the pulmonary artery in ejection, relaxing as the left does (below) and on its own
+  // stiffness in filling. The pulmonary valve is drawn opening and shutting with the aortic (in life it opens a little
+  // earlier and shuts a little later, the split of S2, which is not drawn here); the tricuspid valve opens on its own
+  // timing, where the right ventricle's relaxation meets the right atrium
   const PA = (t: number) => p.pad + (Ao(t) - p.dbp) * ((p.pas - p.pad) / (p.sbp - p.dbp));
-  const R = p.ra, raAt = { a: atrOn + ATRIAL_SYSTOLE * 0.55, c: s1 + 0.03, x: ao + 0.09, v: mo, y: yAt };
-  const RA = (t: number) => { t = wrap(t, T); return landmarks([[0, R.base], [raAt.a, R.a], [s1 - 0.005, p.rvedp], [raAt.c, R.c], [raAt.x, R.x], [raAt.v, R.v], [raAt.y, R.y], [T, R.base]], t); };
+  // ---- the right ventricle's isovolumetric relaxation: the same exponential as the left (the same τ), from the right
+  // ventricle's own pressure at S2 (the pulmonary valve's closing, P2, drawn at the same moment as A2), to where it meets
+  // the right atrium: there the tricuspid valve opens, and the right atrium's v wave peaks and its y descent begins. Found
+  // as the mitral opening is, a few times over from the atrium with its v wave at the opening found
+  const rvGrad = EJECT_GRADIENT_DRAWN * ((p.pas - p.pad) / (p.sbp - p.dbp));
+  const rS2 = PA(s2) - rvGrad, rvRelax = (t: number) => rS2 * Math.exp(-(t - s2) / p.tau);
+  const R = p.ra, yOf = (m: number) => m + Math.min(0.07, 0.4 * (T - m));
+  const raCurve = (m: number) => (t: number) => { t = wrap(t, T); return landmarks([[0, R.base], [atrOn + ATRIAL_SYSTOLE * 0.55, R.a], [s1 - 0.005, p.rvedp], [s1 + 0.03, R.c], [ao + 0.09, R.x], [m, R.v], [yOf(m), R.y], [T, R.base]], t); };
+  const meetsR = (m: number) => { const ra0 = raCurve(m); let t = s2; while (t < s2 + 0.3 && rvRelax(t) > ra0(t)) t += 0.0001; return t; };
+  let to = s2 + p.ivr;
+  for (let k = 0; k < 8; k++) { const m = meetsR(to); if (Math.abs(m - to) < 0.0001) { to = m; break; } to = m; }
+  const raAt = { a: atrOn + ATRIAL_SYSTOLE * 0.55, c: s1 + 0.03, x: ao + 0.09, v: to, y: yOf(to) };
+  const RA = raCurve(to);
   const rvDiastolic = (v: number) => RV_MIN_DRAWN + (p.rvedp - RV_MIN_DRAWN) * Math.max(0, (v - p.esv) / sv) ** 4;
   const RVp = (t: number) => {
     t = wrap(t, T);
     if (t >= s1 && t < ao) return landmarks([[s1, p.rvedp], [ao, p.pad + 1]], t);
-    if (t >= ao && t < s2) { const u = (t - ao) / (s2 - ao); return PA(t) + EJECT_GRADIENT_DRAWN * ((p.pas - p.pad) / (p.sbp - p.dbp)) * Math.cos(Math.PI * u); }
-    if (t >= s2 && t < mo) return landmarks([[s2, PA(s2)], [mo, RA(mo)]], t);
-    const u = wrap(t - mo, T);
+    if (t >= ao && t < s2) { const u = (t - ao) / (s2 - ao); return PA(t) + rvGrad * Math.cos(Math.PI * u); }
+    if (t >= s2 && t < to) return Math.max(RA(t), rvRelax(t));
+    const u = wrap(t - to, T);
     const fillR = (x: number) => Math.max(rvDiastolic(V(x)), RA(x) - AV_GRADIENT_DRAWN);
-    if (u < 0.05) return Math.min(RA(t), landmarks([[0, RA(mo)], [0.05, fillR(mo + 0.05)]], u));
+    if (u < 0.05) return Math.min(RA(t), landmarks([[0, RA(to)], [0.05, fillR(to + 0.05)]], u));
     return Math.min(RA(t), fillR(t));
   };
   // ---- left ventricular pressure
@@ -695,8 +710,9 @@ function beat(p: Params): Beat {
     return v / vMin;
   };
   const mitralOpen = (t: number) => { t = wrap(t, T); return t >= mo || t < s1 ? 1 : 0; };
+  const tricuspidOpen = (t: number) => { t = wrap(t, T); return t >= to || t < s1 ? 1 : 0; };
   const aorticOpen = (t: number) => { t = wrap(t, T); return t >= ao && t < s2 ? 1 : 0; };
-  return { T, s1, ao, s2, mo, qrsOn, atrOn, atrOff, V, LV: LVp, Ao, LA, ECG, RV: RVp, PA, RA, raAt, atrial, la, mitralOpen, aorticOpen };
+  return { T, s1, ao, s2, mo, qrsOn, atrOn, atrOff, V, LV: LVp, Ao, LA, ECG, RV: RVp, PA, RA, raAt, to, atrial, la, mitralOpen, tricuspidOpen, aorticOpen };
 }
 function paramsRest(): Params {
   const T = 60 / HR_REST;
@@ -793,8 +809,8 @@ function build(ctx: BodyCtx): BodyState[] | null {
       ...[parts.lbb, parts.rbb].map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: his, axis: unit(sub(apex, his)), length: len(sub(apex, his)), colors: colour((s) => carrier(s, SA_TO_AV + p.avDelay + 0.005, SA_TO_AV + p.avDelay + 0.03)), glow: 0.8, delay: span(SA_TO_AV + p.avDelay, p.pr - 0.005) })),
       { kind: 'deform', part: parts.purk, mode: 'colour', origin: apex, axis: lvF.a, length: lvF.L, colors: colour((s) => carrier(s, p.pr - 0.008, p.pr + 0.02)), glow: 0.8, delay: span(p.pr - 0.008, p.pr + 0.012) },
       ...(['Left ventricle', 'Right ventricle'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', about: 'point', origin: H.sep, axis: lvF.a, length: H.actLen, colors: colour((s) => blushed(muscle(s - ventOn, hold), s)), glow: 0.3, delay: ventDelay })),
-      // the valves: green while open (the right side's taken to move with the left's)
-      ...(['Mitral valve', 'Tricuspid valve'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: [0, 0, 0], colors: colour((s) => (b.mitralOpen(s) ? OPEN : NONE)), glow: 0.25 })),
+      // the valves: green while open (the pulmonary valve taken to move with the aortic; the tricuspid opens on its own timing)
+      ...(['Mitral valve', 'Tricuspid valve'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: [0, 0, 0], colors: colour((s) => ((part === 'Mitral valve' ? b.mitralOpen(s) : b.tricuspidOpen(s)) ? OPEN : NONE)), glow: 0.25 })),
       ...(['Aortic valve', 'Pulmonary valve'] as const).map((part): DeformTrack => ({ kind: 'deform', part, mode: 'colour', origin: [0, 0, 0], colors: colour((s) => (b.aorticOpen(s) ? OPEN : NONE)), glow: 0.25 })),
     ];
     // the Wiggers diagram and the loop
@@ -866,6 +882,8 @@ function build(ctx: BodyCtx): BodyState[] | null {
   };
 
   // the phases of a real beat, where each begins in it
+  /** where the tricuspid valve opens against the mitral on this beat, in words: the right ventricle relaxes on the same τ from a far lower pressure, so it usually meets its atrium sooner. The order is the model's: the sources opened describe the two AV valves opening together */
+  const triVsMitral = (b: Beat) => { const d = Math.round((b.mo - b.to) * 1000); return `On the right the tricuspid valve opens where the right ventricle, relaxing on the same τ from its far lower pressure, meets the right atrium: ${Math.abs(d) < TRI_SAME_MS_DRAWN ? 'at about the same time as the mitral here' : d > 0 ? `${d} ms before the mitral on this model's beat` : `${-d} ms after the mitral on this model's beat`} (the order is worked out, not measured: the textbooks opened treat the two valves as opening at about the same time).`; };
   const beatPhases = (b: Beat, p: Params, extra: Partial<Record<'atria' | 'avnode' | 'qrs' | 'ivc' | 'eject' | 'ivr' | 'rapid' | 'slow', string>> = {}): MotionPhase[] => {
     const u = (s: number) => s / b.T, add = (k: keyof typeof extra) => (extra[k] ? ` ${extra[k]}` : '');
     return [
@@ -875,7 +893,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: u(b.s1), name: 'Isovolumetric contraction', text: `Ventricular pressure rises above atrial pressure and the AV valves close: the first heart sound, S1 ("lub"). The aortic valve is still shut because ventricular pressure is below aortic, so all four valves are closed and the volume cannot change while pressure climbs fast. The papillary muscles pull the chordae tight so the cusps do not turn back into the atria; they bulge back only a little (the c wave).${add('ivc')}` },
       { at: u(b.ao), name: 'Ejection', text: `Left ventricular pressure passes aortic diastolic pressure (${p.dbp} mmHg), and right ventricular pressure passes pulmonary arterial diastolic pressure (about ${PA_DIA} mmHg; systolic about ${PA_SYS}: see "Right heart and JVP"): the semilunar valves open. Blood is ejected fast at first, then more slowly as the T wave (repolarisation) begins; aortic pressure peaks at the systolic ${p.sbp} mmHg. The base of the heart comes down towards the apex and the walls thicken. Meanwhile the atria fill (x descent, then rising to the v wave).${add('eject')}` },
       { at: u(b.s2), name: 'Isovolumetric relaxation', text: `The ventricles relax, their pressure falls below aortic and the aortic and pulmonary valves snap shut: the second heart sound, S2 ("dub"), and the notch in the aortic trace (incisura). All valves are closed again; ${p.esv} mL stays in the left ventricle (end-systolic volume). Its pressure falls away as an exponential (time constant τ ${Math.round(p.tau * 1000)} ms here; above about 48 ms relaxation is called impaired) until it drops below the atrium's: here after ${Math.round((b.mo - b.s2) * 1000)} ms. The higher the atrial pressure, the sooner it is met.${add('ivr')}` },
-      { at: u(b.mo), name: 'Rapid filling', text: `Ventricular pressure falls below atrial pressure, the AV valves open and blood that collected in the atria during systole rushes in (y descent). Most filling is passive.${add('rapid')}` },
+      { at: u(b.mo), name: 'Rapid filling', text: `Ventricular pressure falls below atrial pressure, the AV valves open and blood that collected in the atria during systole rushes in (y descent). Most filling is passive. ${triVsMitral(b)}${add('rapid')}` },
       { at: u(b.mo + Math.min(0.12, (b.T - b.mo) * 0.55)), name: 'Slow filling (diastasis)', text: `As the ventricle fills it becomes stiffer and inflow slows. Aortic pressure runs down towards its diastolic value as blood leaves the arteries for the tissues; the coronary arteries fill mostly now, in diastole.${add('slow')}` },
     ];
   };
@@ -1127,7 +1145,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
 
   // ---- 06 the right heart and the neck veins: the resting beat, its right-sided pressures and the jugular venous pulse
   const right = state('right', 'Right heart and JVP', pr, { right: true, kind: 'computed', span: `One heartbeat at ${HR_REST} a minute: the right side`,
-    scale: `Played ten times slower than life. The right heart's systolic and diastolic pressures and the right atrium's mean are Merck's normal values; the shapes between them and the heights of the a, c and v waves are drawn. The right side's valves are drawn opening and closing with the left's.`,
+    scale: `Played ten times slower than life. The right heart's systolic and diastolic pressures and the right atrium's mean are Merck's normal values; the shapes between them and the heights of the a, c and v waves are drawn. The pulmonary valve is drawn opening and shutting with the aortic; the tricuspid valve opens where the right ventricle's pressure, falling from its value at S2 as the same exponential as the left's (τ ${Math.round(TAU_DRAWN * 1000)} ms), meets the right atrium's: ${Math.round((b00.to - b00.s2) * 1000)} ms after S2 here, against ${Math.round((b00.mo - b00.s2) * 1000)} ms for the mitral (worked out, not measured: the textbooks opened treat the two AV valves as opening at about the same time).`,
     note: note(' This state shows the right side of the same beat: the heart moves as at rest.'),
     phases: (b) => {
       const u = (x: number) => wrap(x, b.T) / b.T, avg = (f: (s: number) => number) => { let a = 0; for (let k = 0; k < 400; k++) a += f(((k + 0.5) / 400) * b.T); return a / 400; };
@@ -1137,7 +1155,7 @@ function build(ctx: BodyCtx): BodyState[] | null {
       { at: u(b.s1), name: 'c wave: the tricuspid valve closes', text: `The ventricle contracts and the tricuspid valve shuts (S1) and bulges back into the atrium: the small c wave. Right ventricular pressure climbs from its end-diastolic ${RV_EDP} mmHg with every valve shut, until it passes the pulmonary artery's diastolic ${PA_DIA} mmHg and the pulmonary valve opens.` },
       { at: u(b.ao + 0.02), name: 'x descent: the base moves down', text: `The right ventricle ejects the same stroke volume as the left (${EDV_REST - ESV_REST} mL) at a fifth of the pressure: ${RV_SYS} mmHg at its peak against 120, because the lungs' vessels offer far less resistance. As it contracts the tricuspid ring is pulled down towards the apex and the relaxed atrium is stretched: atrial pressure falls, the x descent, the main fall of the neck veins, in systole.` },
       { at: u(b.s2 - 0.06), name: 'v wave: the atrium fills', text: `With the tricuspid valve shut, blood from the venae cavae fills the right atrium and its pressure rises to the v wave, which peaks at the end of systole, just after the carotid pulse. The pulmonary valve shuts (S2). A large v wave (with a pulsatile liver) means blood is leaking back through the tricuspid valve in systole: tricuspid regurgitation.` },
-      { at: u(b.mo), name: 'y descent: the tricuspid valve opens', text: `Right ventricular pressure falls below atrial, the tricuspid valve opens and the atrium empties into the ventricle: the y descent. Normally the neck veins also sink on breathing in, as the falling pressure in the chest draws blood in; a rise instead (Kussmaul's sign) means the right heart cannot take more filling.` },
+      { at: u(b.to), name: 'y descent: the tricuspid valve opens', text: `After the pulmonary valve shuts the right ventricle's pressure falls away as an exponential (τ ${Math.round(pr.tau * 1000)} ms, as the left's) from its ${fmt(b.RV(b.s2), 0)} mmHg at S2; ${Math.round((b.to - b.s2) * 1000)} ms later it falls below the right atrium's (the top of the v wave), the tricuspid valve opens and the atrium empties into the ventricle: the y descent. Normally the neck veins also sink on breathing in, as the falling pressure in the chest draws blood in; a rise instead (Kussmaul's sign) means the right heart cannot take more filling.` },
       { at: u(b.mo + 0.1), name: 'Reading the numbers', text: `The pressure that drives blood through the lungs is the pulmonary artery's mean less the left atrium's, ${fmt(pam, 0)} − ${fmt(lam, 0)} mmHg here (computed from the curves), for a cardiac output of ${fmt(co, 2)} L/min: the pulmonary vascular resistance is ${fmt(pvr, 1)} mmHg per L/min (Wood units), about a ${Math.round(svr / pvr)}th of the systemic resistance, (MAP − right atrial pressure) ÷ CO = ${fmt(svr, 1)}. Pulmonary hypertension is a mean pulmonary artery pressure above 20 mmHg at rest, measured by right heart catheterisation (2022 ESC/ERS guidelines).` },
     ]; } });
 

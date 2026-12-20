@@ -32,6 +32,16 @@ const C = {
   CAP: 6,
   /** gap junction plaque and desmosome, across. measured: gap junction length by TEM 0.51 +/- 0.034 um (IQR 0.26-0.63) in interplicate region, 0.21 +/- 0.022 um in plicate region; desmosomes typically 0.2-0.5 um in diameter (Moise et al. 2021, J Gen Physiol (PMC8287520), Table 1; Yeruva and Waschke 2023, J Anat (PMC9773171); https://pmc.ncbi.nlm.nih.gov/articles/PMC8287520/) */
   GAP: 0.6, DESMO: 0.36,
+  /** a Purkinje fibre cell (the conducting cells under the endocardium): length and diameter. measured: human Purkinje cells
+   * "length 120–200 μm, diameter 30–50 µm", with myofibrils at the periphery and T tubules "sparse/discontinuous" (Stuyvers
+   * 2025, Front Physiol 16:1676701, Table 1; https://www.frontiersin.org/articles/10.3389/fphys.2025.1676701/full). Larger and
+   * paler than the working cells, with fewer myofibrils and glycogen round the nucleus (Wikipedia, Purkinje fibers;
+   * https://en.wikipedia.org/wiki/Purkinje_fibers). Drawn: 40 µm across (round in section) and 140 µm long, inside both */
+  PURK_D: 40, PURK_LEN: 140,
+  /** how many myofibrils the Purkinje cell is drawn with, at its edge (a few, against a working cell's packed ones), the glycogen dots and the gap-junction plaques on its end. Drawn */
+  PURK_FIBRILS_DRAWN: 14, PURK_GLYCOGEN_DRAWN: 260, PURK_GAPS_DRAWN: 44,
+  /** conduction speed, m/s. measured: Purkinje fibres about 4, the bundle of His about 2, working ventricular muscle about 0.5 (Klabunde, CV Physiology, Normal and Abnormal Electrical Conduction; https://cvphysiology.com/arrhythmias/a003); a recent review gives about 1–2.5 m/s for human Purkinje fibres (Stuyvers 2025, Table 2) */
+  PURK_SPEED: 4, PURK_SPEED_REVIEW: [1, 2.5] as [number, number],
 };
 
 function cardiac() {
@@ -163,6 +173,37 @@ function cardiac() {
     for (let x = X0; x <= X1 + 1e-6; x += 22) pts.push(new THREE.Vector3(x, j * PY + Math.sin(x / 31 + ph) * 0.7, k * PZ + Math.cos(x / 27 + ph) * 0.5));
     caps.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, C.CAP / 2, 10));
   });
+  // ---- a Purkinje fibre cell, opened as the working cell is, under the bundle (where, in the heart, the conducting network
+  // runs just under the endocardium), and the next Purkinje cell joined to its end: large and pale, a few myofibrils at
+  // its edge, glycogen round its nucleus, many gap junctions on its end
+  const RP = C.PURK_D / 2, PYc = -PY - A - 2 - RP, PX0 = -78, PX1 = PX0 + C.PURK_LEN;
+  const purkLathe = (len: number, phi0: number, phiLen: number) => {
+    const pts: THREE.Vector2[] = [], cap = 6;
+    for (let i = 0; i <= 24; i++) { const t = -len / 2 + (len * i) / 24, e = Math.max(0, Math.min(t + len / 2, len / 2 - t)); pts.push(new THREE.Vector2(Math.max(1e-4, RP * (e < cap ? Math.sqrt(1 - (1 - e / cap) ** 2) : 1)), t)); }
+    return new THREE.LatheGeometry(pts, 28, phi0, phiLen).rotateZ(-Math.PI / 2);
+  };
+  const purk = merge([purkLathe(C.PURK_LEN, Math.PI * 0.36, Math.PI * 1.14).translate((PX0 + PX1) / 2, PYc, 0), purkLathe(X1 - PX1 - 0.8, 0, Math.PI * 2).translate((PX1 + 0.8 + X1) / 2, PYc, 0)]);
+  const purkFace = new THREE.CylinderGeometry(RP * 0.99, RP * 0.99, 0.4, 32, 1).rotateZ(Math.PI / 2).translate(PX1 + 0.4, PYc, 0);
+  const pNX = (PX0 + PX1) / 2 - 10;
+  for (let i = 0; i < C.PURK_FIBRILS_DRAWN; i++) {
+    const t = Math.PI * (0.62 + (0.86 * i) / (C.PURK_FIBRILS_DRAWN - 1)), r = RP - 1.6 - (i % 3) * 0.9;   // (the back half: the front is opened)
+    fibrils.push(rod(RF, C.PURK_LEN - 16, (PX0 + PX1) / 2, PYc + Math.sin(t) * r, Math.cos(t) * r, 8));
+  }
+  const purkNucleus = blob(C.NUCLEUS[0] / 2 * 0.9, C.NUCLEUS[1] / 2 * 1.3, C.NUCLEUS[1] / 2 * 1.3, pNX, PYc, -2);
+  const glyco: THREE.BufferGeometry[] = [], gl0 = new THREE.SphereGeometry(0.8, 5, 3);
+  for (let i = 0; i < C.PURK_GLYCOGEN_DRAWN; i++) {
+    // gathered round the nucleus, thinning outwards; only in the back half, behind the opening
+    const u = rand(), x = pNX + (rand() - 0.5) * 2 * (14 + 40 * u), t = Math.PI * (0.55 + rand() * 0.95), r = (0.25 + 0.6 * Math.sqrt(rand())) * RP;
+    const y = PYc + Math.sin(t) * r, z = Math.cos(t) * r;
+    if (Math.hypot((x - pNX) / (C.NUCLEUS[0] / 2 + 1), (y - PYc) / (C.NUCLEUS[1] + 1), (z + 2) / (C.NUCLEUS[1] + 1)) < 1 || x < PX0 + 4 || x > PX1 - 2) continue;
+    glyco.push(gl0.clone().translate(x, y, z));
+  }
+  const glycoAt = new THREE.Vector3(pNX + 18, PYc + RP * 0.35, RP * 0.25);
+  for (let k = 0; k < C.PURK_GAPS_DRAWN; k++) {
+    const t = rand() * Math.PI * 2, r = 0.12 + 0.8 * Math.sqrt(rand());
+    gaps.push(rod(C.GAP / 2, 0.08, PX1 - 0.1, PYc + Math.cos(t) * r * RP, Math.sin(t) * r * RP, 10));
+  }
+
   // the membrane's label goes to the rim of the opening, where it is seen edge on
   const rim = new THREE.Vector3(), q = new THREE.Vector3(), sp = shell.attributes.position;
   for (let i = 0, best = -Infinity; i < sp.count; i++) { q.fromBufferAttribute(sp, i); const v = q.y + q.z * 0.6 - Math.abs(q.x - (XA + 22)) * 0.05; if (v > best) { best = v; rim.copy(q); } }
@@ -198,11 +239,18 @@ function cardiac() {
       description: 'Cardiac muscle is packed with mitochondria, in rows between the myofibrils, under the membrane and around the nucleus (a quarter to a third of the volume of the cell) because it works without rest and makes its ATP almost entirely by aerobic respiration. It tolerates a loss of blood supply poorly: behind a blocked coronary artery, heart muscle begins to die in well under an hour (a heart attack, or myocardial infarction).' },
     { id: 'micro-nucleus', name: 'Nucleus', kind: `organelle · about ${C.NUCLEUS[0]} by ${um(C.NUCLEUS[1])}`, cls: 'vein', color: [0.34, 0.26, 0.6], geometry: fin(nucleus), label: at(new THREE.Vector3(NX, OY + NR * 0.3, OZ + NR)),
       description: 'One, in the middle of the cell (skeletal muscle fibres have many, pushed to the edge; smooth muscle cells have one and no striations). Cardiac muscle cells barely divide after birth, so heart muscle that dies is replaced by scar.' },
+    { id: 'micro-purkinje', name: 'Purkinje fibre cell', kind: `conducting cell · drawn ${C.PURK_D} µm across, ${C.PURK_LEN} µm long`, cls: 'heart', color: [0.8, 0.62, 0.58], geometry: fin(merge([purk, purkFace, purkNucleus])), open: true, label: at(new THREE.Vector3(PX0 + 22, PYc - RP * 0.75, RP * 0.4)),
+      clue: 'The big pale cell under the bundle: a cardiac muscle cell built to conduct, not to pull.',
+      description: `A Purkinje fibre cell: a cardiac muscle cell specialised to carry the impulse, in the network that runs just under the endocardium of the ventricles (Wikipedia, Purkinje fibers). It is larger than a working cell (human Purkinje cells 30–50 µm across and 120–200 µm long, against about 20 µm across for a working cell; Stuyvers 2025) and pale, because it has fewer myofibrils, kept at its edge, and much glycogen round its nucleus (dissolved out when a section is stained, so it looks empty). Its T tubules are sparse. Its ends are joined by many gap junctions, which with its width let the impulse travel fastest of all the heart's cells: about ${C.PURK_SPEED} m/s (Klabunde), against about 0.5 m/s in working muscle and 0.05 m/s in the AV node; a recent review gives ${C.PURK_SPEED_REVIEW[0]}–${C.PURK_SPEED_REVIEW[1]} m/s for human Purkinje fibres (Stuyvers 2025). So the whole of both ventricles is reached within about 75 ms and they contract together, from the apex up. Left alone (if nothing above reaches them) Purkinje fibres fire at about 20–40 a minute: the slow escape rhythm of complete heart block (Wikipedia).` },
+    { id: 'micro-purkinje-glycogen', name: 'Glycogen (Purkinje cell)', kind: 'stored glucose · dots drawn far larger than life', cls: 'liver', color: [0.72, 0.55, 0.12], geometry: fin(merge(glyco)), label: at(glycoAt),
+      clue: 'The store of fuel round the Purkinje cell\'s nucleus that makes the cell look pale in a stained section.',
+      description: 'Glycogen, the branched polymer of glucose, packed round the nucleus of the Purkinje cell (Wikipedia, Purkinje fibers). It is a store of fuel the cell can break down without oxygen (glycolysis); it is lost from the cell when tissue is processed for staining, which is why Purkinje cells look pale and empty. The real particles are far too small to see at this scale; they are drawn as dots, many times larger than life, only to show where the store lies.' },
     { id: 'micro-capillary', name: 'Capillary', kind: `vessel · ${um(C.CAP)} across`, cls: 'artery', color: [0.75, 0.1, 0.08], geometry: fin(merge(caps)), label: at(new THREE.Vector3(-66, -0.5 * PY + Math.sin(-66 / 31 + 3.7) * 0.7, 1.5 * PZ + Math.cos(-66 / 27 + 3.7) * 0.5 + C.CAP / 2)),
       description: 'Every cardiac muscle cell lies beside a capillary: the supply of oxygen has to match the demand of all those mitochondria. The blood comes from the coronary arteries, which fill mostly while the heart relaxes (diastole). A red blood cell, 7 to 8 micrometres across, only just fits.' },
   ];
   const facts = [
     `Scale: ${Math.round(U * 1e6).toLocaleString()} times life size, the same for every part, so the parts are in true proportion to each other. One sarcomere (Z line to Z line) is ${SL} µm.`,
+    `Below the bundle: a Purkinje fibre cell, opened, and the next one joined to its end (drawn ${C.PURK_D} µm across, ${C.PURK_LEN} µm long; human Purkinje cells are 30–50 µm across, 120–200 µm long). Few myofibrils, at its edge (${C.PURK_FIBRILS_DRAWN} drawn); glycogen round its nucleus; ${C.PURK_GAPS_DRAWN} gap-junction plaques on its end, against 15 on the working cell's. The fastest conduction in the heart, about ${C.PURK_SPEED} m/s (Klabunde; ${C.PURK_SPEED_REVIEW[0]}–${C.PURK_SPEED_REVIEW[1]} m/s in a recent review of human fibres). In the heart these cells lie under the endocardium, not against the working muscle's bundle as drawn here.`,
     `As built, myofibrils fill ${fibPct}% of the cell and mitochondria ${mitoPct}% (measured in heart muscle: about 48–60% and 22–37%).`,
     'Simplified: the T tubules are drawn straight and the membrane without thickness; the sarcoplasmic reticulum is drawn on one row of myofibrils; real myofibrils and mitochondria are less regular than these rods and rows. Sizes and their sources are listed in the README.',
   ];
@@ -338,7 +386,7 @@ function beat(): Motion {
 
 export const scene: MicroScene = {
   key: 'cardiac', title: 'Cardiac muscle', view: [0.7, 0.55, 1], organ: 'Heart', study: ['circulatory', 'muscular'], first: 'Sarcolemma', build: cardiac, motion: beat(),
-  names: ["Cardiac muscle cell (myocyte)", "Intercalated disc", "Intercalated disc (face)", "Desmosome", "Gap junction", "Sarcolemma", "T tubule", "Sarcoplasmic reticulum", "Myofibril", "Z line", "Mitochondrion", "Nucleus", "Capillary"],
+  names: ["Cardiac muscle cell (myocyte)", "Intercalated disc", "Intercalated disc (face)", "Desmosome", "Gap junction", "Sarcolemma", "T tubule", "Sarcoplasmic reticulum", "Myofibril", "Z line", "Mitochondrion", "Nucleus", "Purkinje fibre cell", "Glycogen (Purkinje cell)", "Capillary"],
   of: (o) => o.system === 'cardiovascular' && o.tissue === 'heart' && !/sinoatrial|sinuatrial/i.test(o.name),
   blurb: 'The muscle of the heart wall, built to measured sizes. One cell is opened, and around its nucleus the near half of its contents is taken out as well.',
 };

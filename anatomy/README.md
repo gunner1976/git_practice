@@ -286,6 +286,8 @@ status, to [MEASUREMENTS.md](MEASUREMENTS.md). The cardiac scene is shown here a
 | Nucleus | 14 x 5 µm | about 10-15 x 5 µm | reference |
 | Capillary | 6 µm, eight for nine fibres | 5-8 µm, about one per muscle cell | reference |
 | Gap junction plaque, desmosome | 0.6 µm, 0.36 µm | up to about 1 µm; 0.2-0.5 µm | reference |
+| Purkinje fibre cell (below the bundle) | 40 µm across, 140 µm long; 14 myofibrils at its edge, glycogen round the nucleus, 44 gap-junction plaques on its end | human Purkinje cells 30-50 µm across, 120-200 µm long, myofibrils peripheral, T tubules sparse; larger, paler, fewer myofibrils, glycogen | measured ([Stuyvers 2025, Front Physiol](https://www.frontiersin.org/articles/10.3389/fphys.2025.1676701/full), Table 1; [Wikipedia, Purkinje fibers](https://en.wikipedia.org/wiki/Purkinje_fibers)); the counts are drawn |
+| Purkinje conduction | about 4 m/s (stated, not drawn) | about 4 m/s; about 1-2.5 m/s in human fibres in a 2025 review | measured ([Klabunde, a003](https://cvphysiology.com/arrhythmias/a003); Stuyvers 2025, Table 2) |
 
 Simplified, and said so in the app: the T tubules run straight; the membrane has no thickness; the sarcoplasmic
 reticulum is drawn on one row of myofibrils (every myofibril has it); myofibrils are round rods and mitochondria
@@ -398,7 +400,7 @@ Round 9 added one drawn scene, three quizzes, a fluid table and some routes:
 
 | Scene (file) | What it shows | Motion | From sources | Drawn |
 |---|---|---|---|---|
-| Anal canal: the pectinate line (`analcanal.ts`) | a slice along one side of the canal's wall: columnar lining with crypts above the pectinate line, the anal columns and valves, non-keratinised stratified squamous lining below it, then keratinised skin with hair; the internal (smooth) and external (skeletal) sphincters; the internal and external venous plexuses (internal and external haemorrhoids) and the superior and inferior rectal veins; the two lymph drainages; visceral and somatic nerves | none | the canal 3.8–5 cm, anal columns and sinuses, the two sphincters, squamous mucosa meeting the skin, the colon's simple columnar lining (OpenStax 23.5); the comparison across the line: lining, arteries, veins to the portal system above, lymph to internal iliac and superficial inguinal nodes, hypogastric plexus and pudendal nerve, painless internal and painful external haemorrhoids, endoderm and ectoderm (Wikipedia, Pectinate line, last resort) | every size but the canal's 40 mm; the line drawn halfway down; the systemic route of the inferior rectal vein, visceral against somatic sensation and the keratinised verge are usual textbook statements, not checked against a further source |
+| Anal canal: the pectinate line (`analcanal.ts`) | a slice along one side of the canal's wall: columnar lining with crypts above the pectinate line, the anal columns and valves, non-keratinised stratified squamous lining below it, then keratinised skin with hair; the internal (smooth) and external (skeletal) sphincters and, since round 10, the puborectalis sling cut across at the top of the canal (the anorectal angle and continence in its text and the facts); the internal and external venous plexuses (internal and external haemorrhoids) and the superior and inferior rectal veins; the two lymph drainages; visceral and somatic nerves; the arteries (superior rectal above, middle and inferior rectal below) stated in the facts, not drawn | none | the canal 3.8–5 cm, anal columns and sinuses, the two sphincters, squamous mucosa meeting the skin, the colon's simple columnar lining (OpenStax 23.5); the comparison across the line: lining, arteries, veins to the portal system above, lymph to internal iliac and superficial inguinal nodes, hypogastric plexus and pudendal nerve, painless internal and painful external haemorrhoids, endoderm and ectoderm (Wikipedia, Pectinate line, last resort); the puborectalis sling from the pubis round the anorectal junction, opening the angle in defecation (Wikipedia, Puborectalis muscle); the anorectal angle, an average 92–114° at rest (range 70–140°), sharper on squeezing, wider in evacuation (videodefecography, Eur J Radiol Open 2014, PMC4750561) | every size but the canal's 40 mm; the line drawn halfway down; the systemic route of the inferior rectal vein, visceral against somatic sensation and the keratinised verge are usual textbook statements, not checked against a further source |
 
 - **Quizzes:** "Adrenal disorders: which one is this?" on the adrenal scene (Cushing's syndrome, Addison's disease, secondary adrenal
   insufficiency and primary aldosteronism, told apart by ACTH, renin, potassium and pigmentation, with three questions on the scene's
@@ -424,6 +426,20 @@ Round 9 added one drawn scene, three quizzes, a fluid table and some routes:
 - **Heartbeat:** isovolumetric relaxation is now one exponential on every beat and the mitral valve opens where it meets the
   atrium (see the heartbeat section): the opening snap of mitral stenosis falls about 50 ms after A2, earlier than the normal
   opening (about 80 ms), as a raised left atrium should make it.
+
+Round 10:
+
+- **Heartbeat:** the right ventricle relaxes as the left does, and the tricuspid valve, the right atrium's v wave and its
+  y descent follow it (see the heartbeat section; cardiopulm M9-1).
+- **Female pelvis:** the lower end of the scanned vagina brought to the midline, the bulbs seated clear of it (see "The lower
+  vagina brought to the midline"; mskext MX9-A).
+- **Anal canal:** the puborectalis sling and the anorectal angle, the third part of continence, with a quiz item; the canal's
+  arteries stated; the anus (the skin of the verge) goes to skin with the anal canal beside, and the atlas's pubo-analis
+  (puborectalis) to skeletal muscle with the anal canal beside (viscell VC9-3, VC9-4).
+- **Cardiac muscle:** a Purkinje fibre cell, opened, below the bundle of working cells: large and pale, a few myofibrils at its
+  edge, glycogen round its nucleus, many gap junctions on its end, the fastest conduction in the heart; the Purkinje fibres'
+  route says so, and its glycogen leads down to the glycogen scene.
+- **Routes pinned** in `check-zoom.mjs`: the anus, the pubo-analis, the Purkinje fibres, the liver, the gallbladder and the renal pelvis.
 
 ### Immunity in the gut, and hypersensitivity
 
@@ -749,7 +765,15 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   2012, PMC3332169), and the mitral valve opens where that curve meets the left atrium's (Guyton and Hall, ch. 9). At rest
   that takes about 80 ms, the textbook figure; a higher atrial pressure is met sooner (mitral stenosis about 50 ms, the
   v wave of mitral regurgitation about 40 ms, heart failure about 45 ms, raised preload about 63 ms), a higher aortic
-  pressure later (raised afterload about 88 ms). In exercise τ is drawn shorter in proportion to diastole. Every value is a constant with its source in the file; drawing choices end in `_DRAWN`.
+  pressure later (raised afterload about 88 ms). In exercise τ is drawn shorter in proportion to diastole. The right
+  ventricle relaxes the same way (since round 10): from its own pressure at S2 (P2, drawn at the moment of A2) as the same
+  exponential, the tricuspid valve opening where that curve meets the right atrium, and the right atrium's v wave peaking
+  and its y descent starting there, not at the mitral opening. At rest that is about 47 ms after S2, about 32 ms before the
+  mitral valve opens, because the right ventricle starts from a far lower pressure (worked out by the model: the sources
+  opened, OpenStax 19.3 and Wikipedia's Cardiac cycle, describe the two AV valves opening together, and the app says so;
+  a gap under 5 ms is called "about the same time"). On every state the right ventricle stays below the pulmonary artery
+  after the pulmonary valve shuts and never rises above the right atrium while the tricuspid valve is open; the tricuspid
+  valve is coloured open on its own timing. Every value is a constant with its source in the file; drawing choices end in `_DRAWN`.
 - **How the heart moves.** One `field` for the ventricles: each has a frame from its apex to the middle of its inflow
   valve, and its cavity is measured slice by slice across that axis from the meshes themselves (the cubes inside the
   wall, septum and valves are found by counting crossings; each slice's enclosed free space gives an area and a middle).
@@ -796,7 +820,8 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   (atrial systole, isovolumetric contraction, ejection, isovolumetric relaxation, filling) stretched to 4 s each;
   08 right heart and JVP, the resting beat's right side: right ventricle 25/4, pulmonary artery 25/9 (mean 15) and the
   right atrium's mean of 3 mmHg (Merck's table of normal pressures, after Fowler 1980), the central venous pressure
-  with its a, c, x, v and y named where they fall (LITFL; Stanford Medicine 25 for their timing and the bedside signs),
+  with its a, c, x, v and y named where they fall (LITFL; Stanford Medicine 25 for their timing and the bedside signs; the
+  v wave and the y descent at the tricuspid valve's own opening, worked out as above),
   and the pulmonary vascular resistance computed from the curves; the wave heights are drawn. The right atrial mean is
   `RAP_REST_MMHG` in circulation.ts, which pressure.ts also uses for TPR = (MAP − RAP) / CO; 09 S2 splitting and
   10 murmurs (below); 11 and 12 blood round the body.
@@ -2866,11 +2891,30 @@ perineal body, the bulbospongiosus, the greater vestibular gland and the externa
   vestibular gland touches it. Before, each was laid straight from 8 mm behind the glans, 37 mm front to back
   (41.7 mm along its middle line) and 12.4 mm across: on this body the glans lies only 43 mm in front of the back of the
   vaginal opening, so a bulb of the published length has to climb at its front, as in life. The glands moved back 5 mm
-  with them. Measured on the export: each bulb lies at least 2.7 mm under the skin and mucosa of the vulva and, on the left, 4.0 mm
-  from the vagina (on the right it is not clear of it: the lower end of the scanned vagina lies about 6 mm right of the midline and runs through the right bulb, a known fault); its front end meets the body of the clitoris (1 point of 302 inside it) and passes 1.8 mm from the crus.
+  with them. Measured on the export: each bulb lies at least 2.7 mm under the skin and mucosa of the vulva and, since round 10, clear
+  of the vagina by 2.1 mm on the left and 1.0 mm on the right (see "The lower vagina brought to the midline" below); its front end meets the body of the clitoris (1 point of 302 inside it) and passes 1.8 mm from the crus.
   The bulbospongiosus, rebuilt over them, is 66 mm long (54 before). The shipped bulbs and glands were replaced in
   `female.opt.glb` with `set-positions.mjs` (same triangles), from the same function the pipeline uses, the landmarks
   (glans, the urethral and vaginal openings) recovered from the shipped meshes to 0.003 mm.
+- **The lower vagina brought to the midline** (round 10, `pipeline/skin/vagina_midline.py`, mskext MX9-A). The scanned
+  vagina, registered with the Visible Human Female's pelvis, ended about 6.4 mm right of the midline (the centre of its
+  lowest 4 mm), while the vestibule, its opening, the labia minora and the bulbs are built symmetric about it: so its lower
+  end ran through the right bulb (113 of its points inside, 3.1 mm deep) and the base of the right labium minus (3 points),
+  and the opening cut in the midline led sideways into it. In life it opens in the midline, behind the urethral opening,
+  with a bulb on either side outside its wall. Now its lowest 10 mm are carried 6.4 mm to the left, whole, and the move
+  falls smoothly to nothing over the next 15 mm (25 mm bent; x only, nothing scaled: each cross-section keeps its scanned
+  shape and size); the funnel from the opening in the floor (perineum.py `orifice()`) moves with it, its rim held on the cut
+  in the skin, so it now runs straight up. Centred, the canal (about 22 mm wide 9 mm above its end) is still wider than the
+  17 mm the bulbs were drawn to leave between them; the bulbs are drawn and the scan is not, so each bulb and its
+  bulbospongiosus are moved outwards by 3 mm beside the canal, fading out above, below, behind (6 mm) and in front (12 mm)
+  and towards the midline (all `_DRAWN`). Measured after (points of the vagina inside each closed mesh; nearest distance):
+  left bulb 0, 2.1 mm clear (before 0, 4.0 mm); right bulb 0, 1.0 mm clear (before 113, 3.1 mm into it); left labium minus 0,
+  2.4 mm (before 7.3); right labium minus 0, 2.7 mm (before 3 points, 1.0 mm into it); urethra 3.9 mm (4.2); the urethrovaginal
+  sphincter 3.4 mm (1.8); left bulbospongiosus 0.3 mm (2.9); right bulbospongiosus 2 points 0.2 mm into it (before 71 points,
+  1.2 mm). The bulbs stay 2.7 mm and the bulbospongiosus 0.6 mm under the skin and mucosa; the bulbs' joined front ends at
+  the clitoris and their back ends at the greater vestibular glands do not move. Done on the shipped files with
+  `set-positions.mjs` (same triangles; normals turned with the move); the script's log lists every clearance before and
+  after, and it sets the moved structures' boxes in the manifest.
 - The view "Female perineum and its muscles" now shows the levator ani (the atlas's pubococcygeus, pubo-analis and
   iliococcygeus) and the coccygeus with the perineal muscles, so the pelvic floor is seen from below with them.
 - New organ views: "Male pelvis and perineum", "Scrotum and spermatic cord", "Bile ducts and ampulla", "Caecum and

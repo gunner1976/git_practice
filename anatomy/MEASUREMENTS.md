@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (863 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (868 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (26 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (333)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (339)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -675,6 +675,9 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | nucleus, length and width | `NUCLEUS: [14, 5]` | nuclei of human cardiac myocytes: average length 15-16 um, width approximately 4-5 um (Zach et al. 2016, PLoS One (PMC4978441); https://pmc.ncbi.nlm.nih.gov/articles/PMC4978441/) | measured |
 | capillary, outer diameter | `CAP: 6` | blood capillary diameter 6.2 +/- 1.9 (newborn), 6.2 +/- 1.6 (children), 6.5 +/- 1.5 um (adults), human atrial myocardium (Popescu et al. 2015, J Cell Mol Med (PMC4288347), Table 2; https://pmc.ncbi.nlm.nih.gov/articles/PMC4288347/). The usual-value remark about one capillary per myocyte was not checked | measured |
 | gap junction plaque and desmosome, across | `GAP: 0.6, DESMO: 0.36` | gap junction length by TEM 0.51 +/- 0.034 um (IQR 0.26-0.63) in interplicate region, 0.21 +/- 0.022 um in plicate region; desmosomes typically 0.2-0.5 um in diameter (Moise et al. 2021, J Gen Physiol (PMC8287520), Table 1; Yeruva and Waschke 2023, J Anat (PMC9773171); https://pmc.ncbi.nlm.nih.gov/articles/PMC8287520/) | measured |
+| a Purkinje fibre cell (the conducting cells under the endocardium): length and diameter | `PURK_D: 40, PURK_LEN: 140` | human Purkinje cells "length 120–200 μm, diameter 30–50 µm", with myofibrils at the periphery and T tubules "sparse/discontinuous" (Stuyvers 2025, Front Physiol 16:1676701, Table 1; https://www.frontiersin.org/articles/10.3389/fphys.2025.1676701/full). Larger and paler than the working cells, with fewer myofibrils and glycogen round the nucleus (Wikipedia, Purkinje fibers; https://en.wikipedia.org/wiki/Purkinje_fibers). Drawn: 40 µm across (round in section) and 140 µm long, inside both | measured |
+| how many myofibrils the Purkinje cell is drawn with, at its edge (a few, against a working cell's packed ones), the glycogen dots and the gap-junction plaques on its end. Drawn | `PURK_FIBRILS_DRAWN: 14, PURK_GLYCOGEN_DRAWN: 260, PURK_GAPS_DRAWN: 44` |  | choice |
+| conduction speed, m/s | `PURK_SPEED: 4, PURK_SPEED_REVIEW: [1, 2.5]` | Purkinje fibres about 4, the bundle of His about 2, working ventricular muscle about 0.5 (Klabunde, CV Physiology, Normal and Abnormal Electrical Conduction; https://cvphysiology.com/arrhythmias/a003); a recent review gives about 1–2.5 m/s for human Purkinje fibres (Stuyvers 2025, Table 2) | measured |
 
 ## Membrane voltage: on its own, with acetylcholine, with noradrenaline (isoprenaline)
 
@@ -1143,6 +1146,19 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the detail really resolved by scans of this kind with voxels of 2.5 um (um) | `RESOLVED: 10` | 10.4 by Fourier shell correlation, in a lung (Walsh et al. 2021, Nature Methods 18:1532; https://pmc.ncbi.nlm.nih.gov/articles/PMC8648561/); no figure is published for this scan | measured |
 | sizes that the drawn scene "Large intestine lining" states with its sources (um): a goblet cell across, how far a lining cell reaches from the outside of the crypt towards its lumen, a capillary across; a lymphoid nodule across (mm, from and to). Not | `CELLS: [13, 15, 8, 0.5, 2] as number[]` | here | measured |
 
+## Anal canal: the pectinate line
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per millimetre: 20 times life size | `U: 0.02` |  | choice |
+| the canal's length, mm | `CANAL: 40` | 3.8–5 cm (OpenStax 23.5); drawn at 40, within it and as the atlas's own description gives (4.4 cm in men, 4.0 in women) | measured |
+| how far above the anal verge the pectinate line is drawn, mm. Drawn: about the middle of the canal, as usually taught; it was not found | `PECTINATE_DRAWN: 20` | in the sources opened | measured |
+| how much of the rectum above the canal is drawn, mm. Drawn | `RECTUM_DRAWN: 10` |  | choice |
+| thicknesses drawn (mm): the lining, the submucosa with its venous cushions, the internal sphincter, the external sphincter. Drawn, the lining several times too thick so that it shows | `LINING_DRAWN: 0.8, SUBMUCOSA_DRAWN: 2.4, INTERNAL_DRAWN: 3, EXTERNAL_DRAWN: 5` |  | choice |
+| the slice's depth, mm. Drawn | `SLICE_DRAWN: 8` |  | choice |
+| the puborectalis: how thick it is drawn, and how far above the external sphincter's top it reaches (mm). Drawn: the sling sits at the anorectal junction, at the top of the canal, outside the deep part of the external sphincter, with which it blends | `PUBORECTALIS_DRAWN: 6, PR_ABOVE_DRAWN: 4` |  | choice |
+| the anorectal angle, degrees | `ARA_REST: [92, 114], ARA_RANGE: [70, 140]` | an average of 92–114° at rest (physiological range 70–140°) on videodefecography (Eur J Radiol Open 2014, PMC4750561). Stated, not drawn: the slice is straight | measured |
+
 ## Liver lobule
 
 | Size | In the model | Published | Status |
@@ -1520,7 +1536,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the squamous epithelium's thickness (um). Drawn: no measurement was found in the sources opened; it thickens and fills with glycogen under oestrogen and thins after the menopause | `SQUAMOUS_DRAWN: 180` |  | choice |
 | a basal cell, and a superficial cell, across (um). Drawn | `BASAL_DRAWN: 10, SUPERFICIAL_DRAWN: 40` |  | choice |
 | a columnar cell of the endocervix, tall and wide (um). Drawn | `COLUMNAR_DRAWN: [32, 8]` |  | choice |
-| a lactobacillus, long and wide (um). Drawn, about twice life size so that it shows: no size was taken from a source | `LACTO_DRAWN: [5, 1.4]` |  | choice |
+| a lactobacillus, long and wide (um). Drawn: an ordinary length for the genus (about 0.5–1 µm wide, 1–10 µm long), drawn a little wide so that it shows | `LACTO_DRAWN: [5, 1.4]` |  | choice |
 | vaginal pH in the reproductive years | `PH: [3.8, 4.5]` | below 4.5 (OpenStax 27.2); "normally ranging between 3.8 and 4.5" (Wikipedia, Vagina) | measured |
 | cervical cancers caused by HPV types 16 and 18, % | `HPV1618_PCT: 70` | 70 (Wikipedia, Vagina, last resort) | measured |
 | the block: width, depth of lamina propria shown, slice (um). Drawn | `WIDTH_DRAWN: 520, LP_DRAWN: 90, SLICE_DRAWN: 40` |  | choice |

@@ -87,6 +87,9 @@ const EXPECT = [
   // round 9: the anal canal and its pectinate line, the knee's fat pad, the digastric's tendon, the palate, the eyelid's plate
   ['Anal canal', 'analcanal', { beside: 'vagina' }],
   ['Infrapatellar fat pad', 'fat', { beside: 'joint', not: 'cartilage' }], ['Intermediate tendon of digastric muscle', 'cartilage', { beside: 'spindle' }],
+  // round 10: the anus and the puborectalis beside the anal canal; the Purkinje fibres to the cardiac scene (its Purkinje cell); the liver, gallbladder and renal pelvis routes of round 8 pinned
+  ['Anus', 'skin', { beside: 'analcanal' }], ['Pubo-analis muscle', 'fascicle', { beside: 'analcanal' }],
+  ['Purkinje fibres', 'cardiac'], ['Liver', 'liver'], ['Gallbladder', 'bilirubin', { beside: 'liver' }], ['Renal pelvis', 'bladder', { beside: 'nephron' }],
   ['Soft palate', 'fascicle', { beside: 'vagina' }], ['Uvula of palate', 'fascicle', { beside: 'airway' }], ['Superior tarsus', 'cartilage', { beside: 'skin' }],
 ];
 const byName = new Map();

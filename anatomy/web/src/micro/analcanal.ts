@@ -19,6 +19,16 @@ import { blob, merge, V, tube, box, type MicroPart, type MicroScene } from './ki
  *   nerves the "inferior hypogastric plexus" above, the "pudendal nerves" below; "internal hemorrhoids (not painful)"
  *   above, "external hemorrhoids (painful)" below; endoderm above, ectoderm below
  *   (https://en.wikipedia.org/wiki/Pectinate_line).
+ *   Wikipedia, Puborectalis muscle (https://en.wikipedia.org/wiki/Puborectalis_muscle): "The fibers that form a sling
+ *   looping around the rectum are named puborectalis (puboanalis)"; the levator ani arises "from the posterior surface of the
+ *   superior pubic ramus lateral to the symphysis" and these fibres "meet with the corresponding fibers of the opposite side
+ *   around the lower part of the rectum"; "Relaxation increases the angle between rectum and anus, allowing defecation in
+ *   conjunction with relaxation of the internal and external anal sphincters"; supplied from S3, S4 (the nerve to levator ani)
+ *   and the pudendal nerve.
+ *   The anorectal angle on videodefecography: "In resting conditions, its average value is 92°–114° (physiological range,
+ *   70°–140°)"; "during muscle contraction, the angle becomes more acute"; it "increases during evacuation"; it "is an
+ *   indirect indicator of the puborectal muscle activity" (Conventional videodefecography: pathologic findings according to
+ *   gender and age, Eur J Radiol Open 2014; https://pmc.ncbi.nlm.nih.gov/articles/PMC4750561).
  * That the middle and inferior rectal veins drain to the internal iliac and so to the inferior vena cava (systemic), that
  * the hypogastric plexus is autonomic (visceral: stretch, poorly placed) and the pudendal nerve somatic (sharp, well placed
  * pain), and that the anal verge carries keratinised, hair-bearing skin, are the usual textbook statements, not checked
@@ -37,6 +47,10 @@ const A = {
   LINING_DRAWN: 0.8, SUBMUCOSA_DRAWN: 2.4, INTERNAL_DRAWN: 3, EXTERNAL_DRAWN: 5,
   /** the slice's depth, mm. Drawn */
   SLICE_DRAWN: 8,
+  /** the puborectalis: how thick it is drawn, and how far above the external sphincter's top it reaches (mm). Drawn: the sling sits at the anorectal junction, at the top of the canal, outside the deep part of the external sphincter, with which it blends */
+  PUBORECTALIS_DRAWN: 6, PR_ABOVE_DRAWN: 4,
+  /** the anorectal angle, degrees. measured: an average of 92–114° at rest (physiological range 70–140°) on videodefecography (Eur J Radiol Open 2014, PMC4750561). Stated, not drawn: the slice is straight */
+  ARA_REST: [92, 114] as [number, number], ARA_RANGE: [70, 140] as [number, number],
 };
 
 function analcanal() {
@@ -61,6 +75,10 @@ function analcanal() {
   // sphincter, skeletal, outside it and wrapping below its end
   const internal = box(L + S, 4, -Z, L + S + I, HI, Z);
   const external = merge([box(L + S + I + 0.6, -3, -Z, L + S + I + 0.6 + E, PL + 8, Z), box(L * 2, -3, -Z, L + S + I + 0.6, 0, Z)]);
+  // the puborectalis: the sling of the levator ani, cut across, behind the top of the canal (the anorectal junction), outside
+  // the internal sphincter and on top of the external one, with which its lower fibres blend
+  const PR = A.PUBORECTALIS_DRAWN, prX = L + S + I + 0.6 + PR / 2, prLo = PL + 7, prHi = TOP + A.PR_ABOVE_DRAWN;
+  const puborectalis = blob(PR / 2, (prHi - prLo) / 2, Z * 0.98, prX, (prLo + prHi) / 2, 0, 16);
   // the veins: the internal plexus (cushions) in the submucosa above the line, draining up to the superior rectal vein;
   // the external plexus under the squamous lining and the skin below it, draining out to the inferior rectal vein
   const xs = L + S / 2;
@@ -96,6 +114,9 @@ function analcanal() {
     { id: 'micro-an-ext', name: 'External anal sphincter', kind: `skeletal muscle · drawn ${E} mm thick`, cls: 'muscle', color: [0.6, 0.18, 0.16], geometry: fin(external), label: at(L + S + I + 0.6 + E / 2, PL + 4),
       clue: 'The outer ring of voluntary muscle round the lower canal: it holds on until a convenient moment.',
       description: 'Skeletal muscle under voluntary control (OpenStax 23.5), supplied by the inferior rectal branch of the pudendal nerve (S2 to S4). It is tightened to defer defecation and relaxed to allow it; it is the sphincter torn in a third-degree perineal tear.' },
+    { id: 'micro-an-pr', name: 'Puborectalis (sling, drawn)', kind: `skeletal muscle of the levator ani · cut across, drawn ${PR} mm thick`, cls: 'muscle', color: [0.68, 0.24, 0.2], geometry: fin(puborectalis), label: at(prX + PR / 2 + 0.5, (prLo + prHi) / 2),
+      clue: 'A loop of voluntary muscle from the back of the pubic bones round behind the top of the canal: it pulls the junction of rectum and canal forwards into a bend.',
+      description: `The puborectalis is the part of the levator ani whose fibres arise from the back of the pubic bone on each side and meet their fellows behind the lower rectum, a U-shaped sling round the anorectal junction (Wikipedia, Puborectalis muscle); cut across here, it lies outside the top of the canal, where the deep part of the external sphincter blends with it. Its resting pull holds the rectum at an angle to the canal, the anorectal angle: on average ${A.ARA_REST[0]}–${A.ARA_REST[1]}° at rest on videodefecography (physiological range ${A.ARA_RANGE[0]}–${A.ARA_RANGE[1]}°; Eur J Radiol Open 2014), sharper when it contracts, and opened up when it relaxes to let stool pass (Wikipedia). With the two sphincters it is the third part of continence: the internal sphincter closes the canal at rest, the external sphincter and the puborectalis are squeezed to hold on. Like the external sphincter it is skeletal and voluntary (S3 and S4, with the pudendal nerve). It contracts instead of relaxing in dyssynergic defecation, a cause of constipation.` },
     { id: 'micro-an-intplex', name: 'Internal venous plexus (internal haemorrhoids)', kind: 'cushions above the line', cls: 'vein', color: [0.35, 0.3, 0.7], geometry: fin(intPlex), label: at(xs + 1.5, PL + 7.5),
       clue: 'Cushions of veins under the upper lining. When they swell and slip they bleed bright red but do not hurt, because the lining over them has only visceral nerves.',
       description: 'Cushions of veins in the submucosa above the pectinate line that help seal the canal. Enlarged and sliding down they are internal haemorrhoids: they bleed bright red blood and are painless, being covered by columnar lining with visceral (autonomic) nerves only (Wikipedia, Pectinate line: "not painful"). They drain upwards into the superior rectal vein.' },
@@ -118,14 +139,16 @@ function analcanal() {
   const facts = [
     `Scale: ${Math.round(U * 1000)} times life size along the canal, which is drawn ${A.CANAL} mm long (OpenStax: 3.8–5 cm). The linings are drawn several times too thick and the veins, lymph vessels and nerves far simpler than they are; every size but the canal's length is drawn.`,
     `Schematic: one side of the wall, cut along the canal, the lumen on the left and the skin running off to the right below the sphincters. The pectinate line is drawn ${A.PECTINATE_DRAWN} mm above the anal verge, about the middle of the canal, as usually taught.`,
-    'Above the line (endoderm): columnar lining; superior rectal vein to the portal system; lymph to the internal iliac nodes; visceral nerves; internal haemorrhoids, painless. Below it (ectoderm): stratified squamous lining, then skin; inferior rectal vein to the systemic veins; lymph to the superficial inguinal nodes; somatic nerves; external haemorrhoids, painful.',
+    `Continence has three parts: the internal sphincter (smooth, involuntary) closes the canal at rest; the external sphincter and the puborectalis (skeletal, voluntary) are squeezed to hold on. The puborectalis's sling holds the rectum at an angle to the canal, the anorectal angle (an average of ${A.ARA_REST[0]}–${A.ARA_REST[1]}° at rest; sharper on squeezing, opened in defecation). The slice is drawn straight: the angle is stated, not drawn.`,
+    'Arteries: above the line the superior rectal artery (the last branch of the inferior mesenteric artery); below it the inferior rectal artery (from the internal pudendal), with the middle rectal (from the internal iliac) to the lower rectum and upper canal (Wikipedia, Pectinate line). Not drawn.',
+    'Above the line (endoderm): columnar lining; superior rectal artery, and superior rectal vein to the portal system; lymph to the internal iliac nodes; visceral nerves; internal haemorrhoids, painless. Below it (ectoderm): stratified squamous lining, then skin; middle and inferior rectal arteries, inferior rectal vein to the systemic veins; lymph to the superficial inguinal nodes; somatic nerves; external haemorrhoids, painful.',
   ];
   return { parts, facts };
 }
 
 export const scene: MicroScene = {
   key: 'analcanal', title: 'Anal canal: the pectinate line', view: [0.2, 0.05, 1], study: ['digestive'], build: analcanal,
-  names: ["Columnar lining (above the pectinate line)", "Anal columns and valves (pectinate line)", "Non-keratinised squamous lining (below the line)", "Perianal skin (keratinised, with hair)", "Internal anal sphincter", "External anal sphincter", "Internal venous plexus (internal haemorrhoids)", "Superior rectal vein (to the portal system)", "External venous plexus (external haemorrhoids)", "Inferior rectal vein (to the systemic veins)", "Lymph vessels (internal iliac above, superficial inguinal below)", "Nerves: visceral above, somatic below"],
+  names: ["Columnar lining (above the pectinate line)", "Anal columns and valves (pectinate line)", "Non-keratinised squamous lining (below the line)", "Perianal skin (keratinised, with hair)", "Internal anal sphincter", "External anal sphincter", "Puborectalis (sling, drawn)", "Internal venous plexus (internal haemorrhoids)", "Superior rectal vein (to the portal system)", "External venous plexus (external haemorrhoids)", "Inferior rectal vein (to the systemic veins)", "Lymph vessels (internal iliac above, superficial inguinal below)", "Nerves: visceral above, somatic below"],
   of: (o) => o.system === 'digestive' && /^anal canal$/i.test(o.name),
-  blurb: 'A schematic slice through the wall of the anal canal: columnar lining above the pectinate line and stratified squamous lining, then skin, below it; the internal (smooth) and external (skeletal) sphincters; the two venous plexuses of internal and external haemorrhoids, draining to the portal and the systemic veins; lymph to the internal iliac and superficial inguinal nodes; visceral and somatic nerves.',
+  blurb: 'A schematic slice through the wall of the anal canal: columnar lining above the pectinate line and stratified squamous lining, then skin, below it; the internal (smooth) and external (skeletal) sphincters and the puborectalis sling (with the anorectal angle, the third part of continence); the two venous plexuses of internal and external haemorrhoids, draining to the portal and the systemic veins; lymph to the internal iliac and superficial inguinal nodes; visceral and somatic nerves.',
 };
