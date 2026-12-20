@@ -1,6 +1,7 @@
 // What the heartbeat does, for pericardium.py, without a browser: builds the app's own heartbeat (web/src/bodymotion/
 // heartbeat.ts) in node from the exported meshes, as the app builds it, and writes the lattice of each of its two fields
-// and the factor each is applied with at 201 moments of every state, in the format of sweep_probe.js.
+// (with a field's finer lattice inside part of its box, where it has one) and the factor each is applied with at 201
+// moments of every state, in the format of sweep_probe.js.
 //   node --experimental-strip-types fields.ts <work>/heart.json <work>/names.json <work>/sac.json <work>/fields.json
 // heart.json: `node scripts/export-meshes.mjs heart` (every structure in heart.glb); names.json: {zid: {name, parents}} for
 // those structures (from the manifest); sac.json: {pericardium: {v, t}}, the sac the heart is held in (the installed one:
@@ -25,7 +26,8 @@ const res: Record<string, unknown> = {};
 states.forEach((s: any, st: number) => {
   const fr = s.motion.tracks.filter((t: any) => t.kind === 'field');
   if (!fr.length) return;
-  res[st] = { key: s.key, f: fr.map((t: any) => { const lo = t.box[0].map((v: number, a: number) => Math.min(v, t.box[1][a])), hi = t.box[0].map((v: number, a: number) => Math.max(v, t.box[1][a])); return { lo, size: hi.map((v: number, a: number) => v - lo[a]), dims: t.dims, values: b64(Float32Array.from(t.values)) }; }),
+  const lat = (box: number[][], dims: number[], values: ArrayLike<number>) => { const lo = box[0].map((v: number, a: number) => Math.min(v, box[1][a])), hi = box[0].map((v: number, a: number) => Math.max(v, box[1][a])); return { lo, size: hi.map((v: number, a: number) => v - lo[a]), dims, values: b64(Float32Array.from(values)) }; };
+  res[st] = { key: s.key, f: fr.map((t: any) => ({ ...lat(t.box, t.dims, t.values), ...(t.fine ? { fine: lat(t.fine.box, t.fine.dims, t.fine.values) } : {}) })),
     fac: fr.map((t: any) => Array.from({ length: 201 }, (_, i) => at(t.curve, i / 200))) };
 });
 writeFileSync(out, JSON.stringify(res));

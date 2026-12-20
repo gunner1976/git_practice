@@ -54,7 +54,9 @@ const fieldNone = lattice(new Uint16Array(4), 1, 1, 1);
  *  C: a keyed piece's turn (quaternion), or dir and whether it grows along the axis. D: a keyed piece's move, or curve row, delay row, delay.
  *  E: a keyed piece's scale and glow, or whether a radial one is about a point. F: a keyed piece's colour and how much.
  *  A field (Id.w below zero: it belongs to no one organ): Lo, Hi its box; A: 1 / the box's size, amount; B, C: where in its texture a place
- *  in the box is read (scale, offset); D: curve row, class row, nothing, which of the field textures. */
+ *  in the box is read (scale, offset); D: curve row, class row, nothing, which of the field textures. Where it has a finer lattice in part
+ *  of its box (packed in the same texture, after the other along x): E: that box's corner and where along x its block begins; F: 1 / its
+ *  size and its points along x; B.w, C.w: its points along y and z (F.w 0: none). */
 const U = {
   uMoN: { value: 0 }, uMoLimbs: { value: 0 }, uMoArmSkin: { value: 0 }, uMoFold: { value: 0 }, uMoRootQ: { value: new THREE.Vector4(0, 0, 0, 1) }, uMoRootT: { value: new THREE.Vector3() }, uMoT: { value: 0 }, uMoTex: { value: curveTex }, uMoF0: { value: fieldNone }, uMoF1: { value: fieldNone }, uMoSpare: { value: 0 },
   uMoId: { value: arr() }, uMoLo: { value: arr() }, uMoHi: { value: arr() }, uMoA: { value: arr() }, uMoB: { value: arr() }, uMoC: { value: arr() }, uMoD: { value: arr() }, uMoE: { value: arr() }, uMoF: { value: arr() },
@@ -156,6 +158,10 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
           if (moSpared > 0.5) continue;
         }
         vec3 fq = ff * uMoB[i].xyz + uMoC[i].xyz;
+        if (uMoF[i].w > 0.5) {                                          // (inside its finer lattice's box: read from that block instead)
+          vec3 f2 = (moW - uMoE[i].xyz) * uMoF[i].xyz;
+          if (all(greaterThanEqual(f2, vec3(0.0))) && all(lessThanEqual(f2, vec3(1.0)))) fq = (vec3(uMoE[i].w + 0.5, 0.5, 0.5) + f2 * (vec3(uMoF[i].w, uMoB[i].w, uMoC[i].w) - 1.0)) / vec3(uMoD[i].w < 0.5 ? textureSize(uMoF0, 0) : textureSize(uMoF1, 0));
+        }
         moField += (uMoD[i].w < 0.5 ? textureLod(uMoF0, fq, 0.0).xyz : textureLod(uMoF1, fq, 0.0).xyz) * (uMoA[i].w * moCurve(uMoD[i].x, uMoT, uMoHi[i].w).r);
         continue;
       }
@@ -370,7 +376,7 @@ interface SwapRun { meshes: OrganMesh[]; at: number[]; now: number }
 interface RigidRun { base: Kept[]; pivot: THREE.Vector3; axis: THREE.Vector3; angle: number; shift: THREE.Vector3 | null; curve: Curve }
 /** a limbs track as taken up: each limb's hinges (centre, axis, curve, and what each carries), its bones by depth, and how it tells what belongs to it */
 interface LimbRun { kind: 'leg' | 'arm' | 'part'; s: number; inherit: number; hinges: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; along: THREE.Vector3; from: number; to: number }[]; bones: { base: Kept; depth: number; turn?: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; shift?: [Curve, Curve, Curve]; per: number } }[]; p: Float32Array; girdle: boolean }
-interface FieldRun { lo: THREE.Vector3; size: THREE.Vector3; dims: [number, number, number]; values: Float32Array; curve: Curve; amount: number; mask: Uint8Array; tex: THREE.Data3DTexture }
+interface FieldRun { lo: THREE.Vector3; size: THREE.Vector3; dims: [number, number, number]; values: Float32Array; curve: Curve; amount: number; mask: Uint8Array; tex: THREE.Data3DTexture; fine: { lo: THREE.Vector3; size: THREE.Vector3; dims: [number, number, number]; values: Float32Array } | null }
 interface Kept { mesh: OrganMesh; position: THREE.Vector3; quaternion: THREE.Quaternion; scale: THREE.Vector3; color: THREE.Color; emissive: THREE.Color; culled: boolean }
 
 const ease = (e: Ease, u: number) => (e === 'linear' ? u : e === 'in' ? u * u : e === 'out' ? u * (2 - u) : e === 'step' ? 0 : u * u * (3 - 2 * u));
@@ -391,7 +397,8 @@ const _shc = new THREE.Vector3(), _hd = new THREE.Vector3(), _A = new THREE.Vect
 const _w2 = new THREE.Vector3(), _q2 = new THREE.Quaternion(), _Q = new THREE.Quaternion(), _V = new THREE.Vector3();
 const ball = new THREE.IcosahedronGeometry(1, 1);
 /** a lattice of moves read at a place (in the lattice's own frame), between its points: added to `out` times k */
-function readField(f: FieldRun, p: THREE.Vector3, k: number, out: THREE.Vector3) {
+function readField(f: FieldRun | NonNullable<FieldRun['fine']>, p: THREE.Vector3, k: number, out: THREE.Vector3): void {
+  if ('fine' in f && f.fine) { const g = f.fine; if (p.x >= g.lo.x && p.y >= g.lo.y && p.z >= g.lo.z && p.x <= g.lo.x + g.size.x && p.y <= g.lo.y + g.size.y && p.z <= g.lo.z + g.size.z) return readField(g, p, k, out); }
   const [nx, ny, nz] = f.dims, v = f.values;
   const gx = ((p.x - f.lo.x) / f.size.x) * (nx - 1), gy = ((p.y - f.lo.y) / f.size.y) * (ny - 1), gz = ((p.z - f.lo.z) / f.size.z) * (nz - 1);
   if (gx < 0 || gy < 0 || gz < 0 || gx > nx - 1 || gy > ny - 1 || gz > nz - 1) return;
@@ -576,9 +583,17 @@ export class MotionEngine {
   /** A field: its lattice into a texture, one slot for everything in its box, and every material that may be drawn there taught to move. */
   private compileField(tr: FieldTrack, P: (p: Vec3, out?: THREE.Vector3) => THREE.Vector3, per: number, meshes: OrganMesh[], keep: (m: OrganMesh) => Kept, row: (r: number, values: (k: number) => [number, number, number, number]) => void, loop: number) {
     const s = this.slots++, k = s * 4, a = P(tr.box[0]), b = P(tr.box[1]), lo = a.clone().min(b), size = a.clone().max(b).sub(lo), [nx, ny, nz] = tr.dims, n = nx * ny * nz, which = this.fieldRuns.length;
-    const values = new Float32Array(n * 3), half = new Uint16Array(n * 4);
-    for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { const v = tr.values[i * 3 + c] * per; values[i * 3 + c] = v; half[i * 4 + c] = THREE.DataUtils.toHalfFloat(v); }
-    const tex = lattice(half, nx, ny, nz);
+    // (a finer lattice over part of the box is packed into the same texture, after the other along x)
+    const fd = tr.fine?.dims ?? [0, 0, 0], TW = nx + fd[0], TH = Math.max(ny, fd[1]), TD = Math.max(nz, fd[2]);
+    const values = new Float32Array(n * 3), half = new Uint16Array(TW * TH * TD * 4);
+    for (let z = 0; z < nz; z++) for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { const i = (z * ny + y) * nx + x, t = (z * TH + y) * TW + x; for (let c = 0; c < 3; c++) { const v = tr.values[i * 3 + c] * per; values[i * 3 + c] = v; half[t * 4 + c] = THREE.DataUtils.toHalfFloat(v); } }
+    let fine: FieldRun['fine'] = null;
+    if (tr.fine) {
+      const fa = P(tr.fine.box[0]), fb = P(tr.fine.box[1]), flo = fa.clone().min(fb), fsize = fa.clone().max(fb).sub(flo), fv = new Float32Array(fd[0] * fd[1] * fd[2] * 3);
+      for (let z = 0; z < fd[2]; z++) for (let y = 0; y < fd[1]; y++) for (let x = 0; x < fd[0]; x++) { const i = (z * fd[1] + y) * fd[0] + x, t = (z * TH + y) * TW + nx + x; for (let c = 0; c < 3; c++) { const v = tr.fine.values[i * 3 + c] * per; fv[i * 3 + c] = v; half[t * 4 + c] = THREE.DataUtils.toHalfFloat(v); } }
+      fine = { lo: flo, size: fsize, dims: tr.fine.dims, values: fv };
+    }
+    const tex = lattice(half, TW, TH, TD);
     (which ? U.uMoF1 : U.uMoF0).value = tex;
     const mask = new Uint8Array(N_CLASS).fill(tr.only ? 0 : 1);
     for (const c of tr.only ?? []) mask[classId(c)] = 1;
@@ -588,10 +603,11 @@ export class MotionEngine {
     U.uMoId.value.set([0, 0, 0, -1], k);
     U.uMoLo.value.set([lo.x, lo.y, lo.z, 5], k); U.uMoHi.value.set([lo.x + size.x, lo.y + size.y, lo.z + size.z, loop], k);
     U.uMoA.value.set([1 / size.x, 1 / size.y, 1 / size.z, tr.amount ?? 1], k);
-    U.uMoB.value.set([(nx - 1) / nx, (ny - 1) / ny, (nz - 1) / nz, 0], k); U.uMoC.value.set([0.5 / nx, 0.5 / ny, 0.5 / nz, 0], k);
+    U.uMoB.value.set([(nx - 1) / TW, (ny - 1) / TH, (nz - 1) / TD, fine ? fd[1] : 0], k); U.uMoC.value.set([0.5 / TW, 0.5 / TH, 0.5 / TD, fine ? fd[2] : 0], k);
     U.uMoD.value.set([s * 2, s * 2 + 1, 0, which], k);
     for (const u of [U.uMoE, U.uMoF]) u.value.fill(0, k, k + 4);
-    this.fieldRuns.push({ lo, size, dims: tr.dims, values, curve: tr.curve, amount: tr.amount ?? 1, mask, tex });
+    if (fine) { U.uMoE.value.set([fine.lo.x, fine.lo.y, fine.lo.z, nx], k); U.uMoF.value.set([1 / fine.size.x, 1 / fine.size.y, 1 / fine.size.z, fd[0]], k); }
+    this.fieldRuns.push({ lo, size, dims: tr.dims, values, curve: tr.curve, amount: tr.amount ?? 1, mask, tex, fine });
     // what may be drawn in the box learns to move; what lies in it may leave the box it was built in
     const box = new THREE.Box3(lo, lo.clone().add(size)), one = new THREE.Box3();
     for (const x of meshes) {

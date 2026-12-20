@@ -247,7 +247,8 @@ def dome(G, dia):
 
 
 class Beat:
-    """The heartbeat as the app moves the heart: its two fields (a lattice of moves each, read between its points) and
+    """The heartbeat as the app moves the heart: its two fields (a lattice of moves each, read between its points, and
+    where a field has one, a finer lattice over part of its box, read in place of the other there) and
     the factor each is applied with at every moment of every state. `fields`: what the app's motion engine holds, saved
     once from the app on #circulatory with pipeline/heart/sweep_probe.js."""
     def __init__(self, fields):
@@ -255,18 +256,24 @@ class Beat:
         self.runs, self.pairs = [], set()
         for st in fields.values():
             if not self.runs:
+                lat = lambda f: (np.array(f['lo']), np.array(f['size']), np.array(f['dims']), np.frombuffer(base64.b64decode(f['values']), np.float32).reshape(f['dims'][2], f['dims'][1], f['dims'][0], 3))
                 for f in st['f']:
-                    vals = np.frombuffer(base64.b64decode(f['values']), np.float32).reshape(f['dims'][2], f['dims'][1], f['dims'][0], 3)
-                    self.runs.append((np.array(f['lo']), np.array(f['size']), np.array(f['dims']), vals))
+                    self.runs.append(lat(f) + ((lat(f['fine']),) if 'fine' in f else (None,)))
             for k in range(len(st['fac'][0])): self.pairs.add(tuple(round(x[k], 3) for x in st['fac']))
         self.pairs = sorted(self.pairs)
 
     def read(self, P):
-        """each field's move at points (outside a lattice: none)"""
-        out = []
-        for lo, size, dims, vals in self.runs:
+        """each field's move at points (outside a lattice: none; inside a field's finer lattice, read from that)"""
+        def one(lo, size, dims, vals, P):
             at = np.stack([(P[:, a] - lo[a]) / size[a] * (dims[a] - 1) for a in range(3)], 1)
-            out.append(np.stack([ndimage.map_coordinates(vals[..., c], at[:, ::-1].T, order=1, mode='constant', cval=0) for c in range(3)], 1))
+            return np.stack([ndimage.map_coordinates(vals[..., c], at[:, ::-1].T, order=1, mode='constant', cval=0) for c in range(3)], 1)
+        out = []
+        for lo, size, dims, vals, fine in self.runs:
+            d = one(lo, size, dims, vals, P)
+            if fine is not None:
+                inside = np.all((P >= fine[0]) & (P <= fine[0] + fine[1]), 1)
+                if inside.any(): d[inside] = one(*fine, P[inside])
+            out.append(d)
         return out
 
 
