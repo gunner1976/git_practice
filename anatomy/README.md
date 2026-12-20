@@ -874,14 +874,14 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   base the atria and the roots of the great vessels are pulled down with it, fading over 3 cm. Read between the
   lattice's points the move is a little blurred, so the build moves the meshes as the shader will, measures the cavities
   again, scales the loss across the axis to make up (twice since round 14, because the fold check below takes a little
-  more off the first time), and keeps the measured result for the note (on the male body the left ventricle then loses
-  58 % at the end of a resting systole, as asked; the right ventricle loses 49 % (44 % before
-  round 14; normal by cardiac MRI 57 ± 8 % in men, 42 to 72 %, papillary muscles counted as cavity: Kawel-Boehm et al. 2020, table 10), and the ventricular walls' volumes change by 3 % or less (left
-  +3.0, right −2.4, septum +3.0 %, measured on the exported meshes); the atria are stretched as the base pulls them
-  down, as they are in life, but their walls are not drawn keeping their volume: at the end of a resting systole the left atrium's wall holds 127 % of its volume, the interatrial septum 162 % and the right atrium's pectinate muscles 236 %, where in life a filling atrium's wall thins). The right ventricle needs a large scale-up: asked the resting fraction, its crescent loses
+  more off the first time; three times since round 15), and keeps the measured result for the note (on the male body the left ventricle then loses
+  57 % at the end of a resting systole (58 % before round 15); the right ventricle loses 46 % (49 % in round 14, 44 % before
+  it; normal by cardiac MRI 57 ± 8 % in men, 42 to 72 %, papillary muscles counted as cavity: Kawel-Boehm et al. 2020, table 10), and the ventricular walls' volumes change by 3.5 % or less (left
+  −0.2, right −3.4, septum +2.0 %, measured on the exported meshes, the ventricles' field alone); the atria are stretched as the base pulls them
+  down, as they are in life, and since round 15 their walls are drawn keeping their volume, nearly (see "The atria keep their walls' volume" below)). The right ventricle needs a large scale-up: asked the resting fraction, its crescent loses
   only about 22 % on the moved meshes (the septum moves with the left ventricle; the outflow tract and the part of the
   tricuspid ring near the sac's rims are held). A slice may lose at most `SLICE_LOSS_MAX_DRAWN` (92 %) of its area;
-  where the scale-up asks more (it is bounded by `GAIN_DRAWN`, 0.7 to 3.5; 3.34 for the right ventricle here, 1.42 for
+  where the scale-up asks more (it is bounded by `GAIN_DRAWN`, 0.7 to 3.5; about 3.1 for the right ventricle here since round 15 (3.34 in round 14), about 1.5 for
   the left), the rest is taken as a larger inward move of the wall, never past the slice's middle; the base's descent is
   not enlarged (the tricuspid ring comes down 11.7 mm on average, at most 20.0 mm, against the 20.7 mm TAPSE), and
   nothing is moved further outwards (doing so carried the front of the heart up to 2 mm through the sac). Each field
@@ -899,11 +899,11 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   1.39 in exercise, alone and with the atria's field at its largest either way; half of it with the atria at their
   fullest; the atria's field alone either way) has its corners replaced by the mean of their six neighbours
   (`FOLD_STEP_DRAWN` 1), both fields alike, and the cells round them are checked again, until none is left (at most
-  `FOLD_ROUNDS_DRAWN` 300 rounds, or `FOLD_STALL_DRAWN` 5 rounds without progress). On the male heart about 10,100 of
-  145,600 cells are found folding or near it and smoothed, in about 80 rounds, and none is left; points held still at the sac's rims stay still, the
+  `FOLD_ROUNDS_DRAWN` 300 rounds, or `FOLD_STALL_DRAWN` 5 rounds without progress). On the male heart about 6,900 of
+  145,600 cells are found folding or near it and smoothed, in about 26 rounds, and none is left (round 14: 10,100 in 80 rounds); points held still at the sac's rims stay still, the
   floor's hold is not put back (the pericardium check, under "The pericardium", still finds nothing crossing the sac). It adds about 1 s to the
   heartbeat's build (2.6 s against 1.5 s in a headless browser with software WebGL; once, when the circulatory view
-  opens). Measured by `landmarks.py jacobian()`, now also over every scanned mesh of the heart and the stubs of its
+  opens; with round 15's papillary muscles and atria 3.5 s against 2.8 s measured the same way on today's machine). Measured by `landmarks.py jacobian()`, now also over every scanned mesh of the heart and the stubs of its
   vessels, at all 1,306 moments of every state (finite differences of 0.5 mm at every vertex):
 
   | Least Jacobian determinant over all moments | before round 14 | round 14 |
@@ -925,15 +925,70 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   | 8 more scanned meshes that folded (aortic valve, anterior papillary muscle of the right ventricle, left bundle branch, SA and AV nodal arteries, septal branches of the posterior interventricular artery, anterior interventricular artery, ascending aorta) | −0.76 to −0.04 | 0.05 to 0.53 |
   | All 43 scanned meshes and vessel stubs | −10.15 (20 fold) | 0.05 (none folds) |
 
-  The least values left, about 0.05, are inside the ventricles in exercise: the slices' middles are drawn in towards the
-  axis so far (each ventricle's loss is scaled up, the left's 1.42 times and the right's 3.34, and the exercise beat
-  applies the field 1.39 times) that
-  what lies in the cavity is squeezed with it: inside a slice the move shrinks everything about the slice's middle by the
-  slice's loss, so the left ventricle's papillary muscles keep about a fifth of their volume at the end of a resting systole
-  (anterolateral 20 %, posteromedial 19 %; the mitral chordae 24 %) and about a twentieth in exercise (6 %; chordae 10 %),
-  as they did before round 14; the right ventricle's parts less (its anterior papillary muscle 79 % at rest and 62 % in
-  exercise, its trabeculae 74 % and 63 %). Nothing is turned inside out, but those parts are not drawn keeping their
-  volume: in life the papillary muscles shorten and thicken in systole, and the player's note says so. The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
+  Round 15 (below) leaves the least value over all 43 meshes at 0.07 (the chordae of the tricuspid valve and the right
+  ventricle's wall, in exercise) and over the 14 landmarks at 0.08 (the right ventricle's trabeculae).
+
+  **The papillary muscles and chordae (round 15).** Before round 15 everything inside a slice's cavity was shrunk about
+  the slice's middle by the slice's loss, the papillary muscles and chordae with the blood (they stand in the cavity,
+  which counts them as space), so the left ventricle's papillary muscles kept about a fifth of their volume at the end
+  of a resting systole and a twentieth in exercise. In life they are muscle and tendon, keep their volume (the papillary
+  muscles shorten and thicken), and only the blood round them is ejected. Since round 15 each slab of the cavity is read
+  along 64 rays from its middle (`rays` in `heartbeat.ts`): how much of each ray is blood (the measured free space less
+  the papillary muscles and chordae, found on a 0.75 mm grid in the ventricle's frame), and `systole` shrinks only the
+  blood along a ray, moving everything else on it keeping its area (r'² = (r² − blood lost so far)/s); a ray asked to
+  lose more than its blood allows takes it from its own blood harder (up to `lossNear` 0.8 within 2 to 6 mm of them, so
+  the cells beside them do not fold in exercise, and `lossFar` 0.97 farther off). Without them this is the old rule. It
+  helps only partly. Measured on the exported meshes (enclosed volume over volume at rest, least over every moment of
+  each state; `r15vol/py/vol.py`; † a mesh that is not closed, given as the mean Jacobian determinant over its vertices):
+
+  | Part | rest: round 14 → round 15 | exercise | heart failure example | every state, least |
+  |---|---|---|---|---|
+  | Anterolateral papillary muscle (LV) | 20 % → 63 % | 6 % → 49 % | 50 % → 80 % | 6 % → 49 % |
+  | Posteromedial papillary muscle (LV) | 19 % → 64 % | 6 % → 51 % | 49 % → 80 % | 6 % → 51 % |
+  | Chordae of the mitral valve | 24 % → 56 % | 10 % → 42 % | 53 % → 75 % | 10 % → 42 % |
+  | Anterior papillary muscle (RV) † | 20 % → 42 % | 7 % → 26 % | 49 % → 67 % | 7 % → 26 % |
+  | Septal papillary muscle (RV) | 87 % → 81 % | 84 % → 72 % | 92 % → 91 % | 84 % → 72 % |
+  | Chordae of the tricuspid valve | 69 % → 66 % | 58 % → 49 % | 83 % → 85 % | 58 % → 49 % |
+  | Trabeculae carneae, LV (landmark) | 75 % → 68 % | 63 % → 57 % | 88 % → 83 % | 63 % → 57 % |
+  | Trabeculae carneae, RV (landmark) | 74 % → 78 % | 63 % → 68 % | 87 % → 89 % | 63 % → 68 % |
+  | Septomarginal trabecula (landmark) | 85 % → 83 % | 77 % → 75 % | 93 % → 92 % | 77 % → 75 % |
+  | Mitral valve; tricuspid valve | 87 % → 93 %; 99 % → 92 % | 84 % → 89 %; 99 % → 89 % | 89 % → 95 %; 99 % → 95 % | 84 % → 89 %; 99 % → 89 % |
+  | Walls: left ventricle; right; septum (largest) | 103 → 101; 100 → 100; 103 → 103 % | 103 → 101; 100 → 100; 103 → 103 % | | least 97; 92; 98 % |
+
+  So the left ventricle's papillary muscles are drawn keeping about two thirds of their volume at rest and half in
+  exercise, not the 90 % or more that was asked. Three things stand in the way, all found on this model. (1) The move is
+  read along rays from each slab's middle, so blood can leave a ray only along it: behind a papillary muscle (they stand
+  against the lateral and posterior walls) there is little blood, and a ray that keeps its papillary muscle whole keeps
+  its wall where it was. Tried so (the blood within a few millimetres of them not shrunk, or the lattice fitted to them),
+  they kept 85 to 99 %, but the lateral wall, sliding towards the apex along the tilted axis without coming in, passed
+  through the pericardium by up to 1.5 mm, and the left ventricle lost only about 50 % at rest (about 60 % even in
+  exercise); worked out at the exercise share instead, the exercise beat moved hardly further than the resting one. So
+  the blood beside them is shrunk hard (`lossNear` 0.8, from 2 mm off them). (2) The field is a lattice of 3 mm, read
+  between its points, so beside blood shrunk that hard their outer layers take in the blood's move. (3) The fold check
+  smooths the lattice where the blood is shrunk hardest, next to them. Keeping them whole would need a move that carries
+  the blood round them (across the slice, not along rays) or a finer lattice there. The right ventricle's septal
+  papillary muscle and tricuspid chordae, and the left ventricle's trabeculae (which the rays count as blood: the 14
+  landmarks are not among the meshes the heartbeat reads), are drawn a little smaller than in round 14.
+
+  **The atria keep their walls' volume (round 15).** The atria's field drew each atrium larger and smaller about its
+  middle, wall and all, and the ventricles' field, pulling the atria down above the base, stretched them along the axis
+  without thinning them: at the end of a resting systole the left atrium's wall held 127 % of its volume and the right
+  atrium's pectinate muscles 242 %. Now (`atriumShape`, `atriumMove`) only each atrium's cavity is drawn larger and
+  smaller about its middle; what lies beyond it moves keeping its volume, direction by direction (r'³ = r³ + R³((1 − a)³ − 1),
+  R the distance from the middle to the nearest point of the atrium's wall that way, read in 24 × 48 directions), exact
+  at `ATRIUM_DRAWN.at` (0.6) of the largest share the atria are drawn larger by and nearly so at the others; and above
+  the base the ventricles' field makes up its lengthening across the axis, as it makes up the shortening below it.
+  Where the two atria lie back to back (within 8 to 20 mm of both, `SEPTUM_DRAWN`) the old move is kept: drawn keeping
+  volume there, the two moves met head-on and pushed the interatrial septum's landmark up to 2.8 mm through the right
+  atrium's lining. Measured as above (largest over every state, round 14 → round 15): left atrial wall 133 → 113 %;
+  right atrium's pectinate muscles 262 → 104 %; crista terminalis 209 → 131 %; left auricle's pectinate muscles (least)
+  64 → 100 % (largest 128 %); SA node 197 → 108 %; but the septum's landmarks still swell (interatrial septum
+  174 → 144 %, limbus 200 → 156 %, fossa ovalis 143 → 137 %), against the ±10 % asked. The landmark check (below)
+  finds 6 of the interatrial septum's 2,974 vertices up to 0.86 mm past the left atrium's lining at some moment (none
+  before round 15); the crista supraventricularis now goes 0.04 mm past its wall (0.93 before) and the left auricle's
+  pectinate muscles 0.00 mm (0.09).
+
+The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
   ventricles' field is the share of the end-diastolic volume ejected, over the resting fraction, so the picture moves
   further in exercise and less in heart failure.
 - **Held by the pericardium.** The fibrous pericardium is fused to the central tendon of the diaphragm and to the great
@@ -1004,7 +1059,7 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
 - **What does not match, said in the player's note.** The scanned left ventricle holds about 79 mL by these slices,
   against the textbook's 120 mL: the picture ejects the textbook's fraction of its own volume, and the curves and numbers
   are the textbook's. The moment the heart was fixed in is unknown; it is taken as the end of filling. The right
-  ventricle is asked the left's ejection fraction but, on the moved meshes, loses 49 % of its scanned cavity at the end of a resting systole (the left 58 %); its own volumes and curves are not modelled. The leaflets of the valves, the thickening of
+  ventricle is asked the left's ejection fraction but, on the moved meshes, loses 46 % of its scanned cavity at the end of a resting systole (the left 57 %); its own volumes and curves are not modelled. The leaflets of the valves, the thickening of
   hypertrophy and the dilation of failure are not drawn (the last two are in the numbers and the loop only). The pericardium (see "The pericardium" under "The heart") stays still while the heart beats inside it. The colour
   fades at the T wave in the order of activation, which is not the order of repolarisation.
 - **Quiz.** "Heartbeat: the cardiac cycle" in the circulatory view asks which of the five phases is on screen and what
@@ -2826,7 +2881,9 @@ entries. Every size is a constant in the script with its source, or ends in `_DR
   **Round 14** took the folds out of the beat (see "How the heart moves": the least Jacobian over every part is now
   0.05 or more, over the right ventricle's trabeculae 0.06 against −4.9, the crista supraventricularis 0.12 against −0.56
   and the opening of the coronary sinus 0.59 against −0.51; the parts were not rebuilt). The same check on the shipped
-  parts with that beat: 11 of the 14 stay behind their walls at every moment; it reports the moderator band's root 2.6 mm
+  parts with that beat: 11 of the 14 stay behind their walls at every moment (round 15's beat: 10 of 14; the interatrial
+  septum's landmark, behind its walls before, now has 6 of 2,974 vertices up to 0.86 mm past the left atrium's lining, where
+  the atria meet: see "The atria keep their walls' volume" under "How the heart moves"); it reports the moderator band's root 2.6 mm
   past the septum's left face (5 vertices), 2 vertices of the crista supraventricularis 0.9 mm past the right ventricle's
   epicardium and 5 of the left auricle's ridges 0.09 mm past the left atrium's. The check measures along the normal of the
   nearest of a chosen set of faces, which near the edge of that set (the septum's thin front edge, the ridge's sunken
