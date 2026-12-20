@@ -53,8 +53,8 @@ const C = {
   VIC_DRAWN: [26, 3.5, 6] as [number, number, number],
   /** the block: from the base towards the free edge (radial), and the depth of the slice (circumferential), µm. Drawn */
   BLOCK_DRAWN: [700, 220] as [number, number],
-  /** a beat, its ventricular systole, its diastole (ms). measured: OpenStax A&P 2e 19.3 (systole "a total of 270 ms", diastole "approximately 430 ms"); with an atrial systole of "approximately 100 ms" they make the 800 ms beat of 75 a minute */
-  BEAT_MS: 800, SYSTOLE_MS: 270, DIASTOLE_MS: 430,
+  /** a beat, its ventricular systole, its diastole (ms). systole from S1 to S2 as in the body's heartbeat (heartbeat.ts V_SYSTOLE): measured 315 ± 45 ms at 71 a minute by phonocardiography (Bombardini et al. 2008, Cardiovasc Ultrasound 6:15, table 3; https://pmc.ncbi.nlm.nih.gov/articles/PMC2365937/); diastole, S2 to the next S1, the rest of the 800 ms beat of 75 a minute. OpenStax 19.3's 270 ms is not used, as in the heartbeat, because it would put S2 before the T wave's peak */
+  BEAT_MS: 800, SYSTOLE_MS: 315, DIASTOLE_MS: 485,
   /** prevalences. measured: aortic sclerosis "25 to 45% of adults over age 65"; bicuspid aortic valve "0.5 to 2% of people"; MVP "2.4%" (Merck, Aortic Stenosis; Mitral Valve Prolapse) */
   SCLEROSIS_PCT: [25, 45] as [number, number], BICUSPID_PCT: [0.5, 2] as [number, number], MVP_PCT: 2.4,
   /** severe aortic stenosis: valve area below 1.0 cm², peak jet above 4 m/s, mean gradient above 40 mm Hg. measured: Merck, Aortic Stenosis */

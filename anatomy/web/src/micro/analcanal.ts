@@ -118,7 +118,10 @@ function analcanal() {
     blob(A.SIDE_RECTUM_R_DRAWN, A.SIDE_RECTUM_R_DRAWN, A.SIDE_RECTUM_R_DRAWN, ray(rectDir, A.SIDE_RECTUM_DRAWN).x, ray(rectDir, A.SIDE_RECTUM_DRAWN).y, 0, 14)]);
   const pubis = blob(3, 9, 4, jx + 24, jy + 8, 0, 12);
   // (the sling: a band from the back of the pubis along the side of the junction, and round behind it, cut across in the crook of the angle)
-  const crook = (canalDir + rectDir) / 2, behind = ray(crook, A.SIDE_RECTUM_R_DRAWN + 2.2);
+  // the cut section of the sling sits in the crook, at the bisector of the tightest (squeeze) angle and just clear of both tubes
+  // there, so it stays outside the rectum at every angle the motion turns it to (it lies a little off the wall at rest and
+  // further in defecation, when the sling relaxes): distance (tube radius + section radius) / sin(half the squeeze angle)
+  const crook = canalDir - (A.ARA_MRI.squeeze / 2) * deg, behind = ray(crook, (A.SIDE_RECTUM_R_DRAWN + 2.4) / Math.sin((A.ARA_MRI.squeeze / 2) * deg));
   const sideSling = merge([tube([V(jx + 22, jy + 4, 3), V(jx + 12, jy - 1, A.SIDE_RECTUM_R_DRAWN + 1), V(jx, jy - 3, A.SIDE_RECTUM_R_DRAWN + 1), V(behind.x, behind.y, 2.5)], 1.6, 8, 4),
     blob(2.4, 2.4, A.SIDE_RECTUM_R_DRAWN, behind.x, behind.y, 0, 12)]);
   // (built in millimetres about the junction, then drawn at the side view's scale about it)

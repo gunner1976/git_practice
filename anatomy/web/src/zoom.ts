@@ -73,7 +73,7 @@ export const ENTRY: Row[] = [
   { name: /^olfactory nerve/i, system: ['nervous'], tissue: /^nerve$/, to: [{ to: 'olfactory', why: 'the smell neurons in the roof of the nose, whose axons make this nerve' }, { to: 'neuron', why: 'a nerve: axons and their sheath' }] },
   // the lacrimal apparatus (M7-3; Ross and Pawlina ch. 24): the gland is serous tubuloacinar, as the parotid (round 12: micro/salivary.ts);
   // the sac and the nasolacrimal duct have a pseudostratified columnar lining; the canaliculi a stratified squamous one
-  { name: /^lacrimal gland$/i, system: ['nervous'], to: [{ to: 'salivary', why: 'serous acini with myoepithelial cells, as in the parotid: the lacrimal gland is built the same way' }], beside: [{ to: 'cell', why: 'a secretory cell, its organelles' }] },
+  { name: /^lacrimal gland$/i, system: ['nervous'], to: [{ to: 'salivary', why: 'serous acini with myoepithelial cells, as in the parotid (but the lacrimal gland has no striated ducts)' }], beside: [{ to: 'cell', why: 'a secretory cell, its organelles' }] },
   { name: /^lacrimal sac$|^nasolacrimal duct$/i, system: ['nervous'], to: [{ to: 'airway', why: 'a lining like the airway\'s: pseudostratified columnar epithelium' }] },
   { name: /^lacrimal canaliculus$/i, system: ['nervous'], to: [{ to: 'skin', why: 'stratified squamous epithelium, as in the epidermis (but not keratinised)' }] },
   { name: /^ciliary muscle$/i, to: [{ to: 'smooth', why: 'smooth muscle: it contracts to round the lens for near vision' }], beside: [{ to: 'retina', why: 'the retina, where light is caught' }] },
