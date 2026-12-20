@@ -757,12 +757,12 @@ FOSSA_TEXT = (
     'the limbus, is the edge of the septum secundum. In about {pfo} % of adults the two never fuse: a patent foramen ovale, '
     'a slit under the upper rim of the fossa that opens when pressure in the right atrium rises (coughing, straining, '
     'releasing a Valsalva). Usually harmless, it can let a clot from a leg vein pass to the brain (a paradoxical embolism) and '
-    'is looked for after a stroke with no other cause. Measured in cadaveric hearts: about {t:.0f} by {v:.0f} mm (range {r0} '
+    'is looked for after a stroke with no other cause. Measured in one study of 50 cadaveric hearts: about {t:.0f} by {v:.0f} mm (range {r0} '
     'to {r1} mm across). Here it is drawn at {here0:.0f} by {here1:.0f} mm, the largest of that shape whose rim fits on this '
     'scanned septum, with a floor {floor:.0f} mm thick (drawn: "thin" in the source).')
 LIMBUS_TEXT = (
     'The raised oval margin of the fossa ovalis on the right atrial side of the septum, the free edge of the septum '
-    'secundum. It is most distinct above and at the sides and missing below, where the Eustachian valve\'s left horn runs '
+    'secundum. It is most distinct above and at the sides and missing below; the Eustachian valve\'s left horn runs '
     'on to it. A patent foramen ovale is a slit under its upper edge into the left atrium. It is drawn here as a ridge '
     '{w:.0f} mm wide and {h:.1f} mm high (drawn), open over the lowest part of its circle; raised in about 84 % of hearts.')
 IAS_TEXT = (
@@ -790,7 +790,7 @@ PECT_RA_TEXT = (
     '{w:.0f} mm wide (drawn).')
 PECT_LA_TEXT = (
     'The left atrium has pectinate muscles only in its auricle (the left atrial appendage), where they are fewer and '
-    'smaller than on the right; the rest of its wall is smooth, because it grows from the pulmonary veins. Its narrow, '
+    'smaller than on the right; the rest of its wall is smooth, much of it grown from the incorporated pulmonary veins. Its narrow, '
     'ridged appendage is where most clots form in atrial fibrillation (and is what an appendage-closure device seals). '
     'Drawn here as {n} small ridges in the last part of the scanned auricle (their size drawn).')
 CSO_TEXT = (
@@ -809,7 +809,7 @@ EUSTACHIAN_TEXT = (
     'right venous valve. In the fetus it is large and steers the well-oxygenated blood from the placenta (arriving by the '
     'inferior vena cava) across the right atrium to the foramen ovale and so into the left heart; after birth it is '
     'usually small, sometimes net-like (a Chiari network) or absent. Found in about {p:.0f} % of adults, about {h} mm high, '
-    'covering about a fifth of the opening; its left end runs on to the lower edge of the limbus. A large one can deflect '
+    'covering about a fifth of the opening; its left end runs on to the front edge of the limbus. A large one can deflect '
     'a catheter coming up from the groin. Drawn {h} mm high on the front half of the opening (where the atlas\'s inferior '
     'vena cava meets the scanned atrium).')
 MS_TEXT = (
