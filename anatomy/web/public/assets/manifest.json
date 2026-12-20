@@ -16465,8 +16465,8 @@
    "order": 3,
    "budget": 360000,
    "source": "CardioVascular41.fbx",
-   "meshes": 695,
-   "tris": 624107,
+   "meshes": 709,
+   "tris": 658435,
    "bytes": 50285396,
    "excluded": [
     {
@@ -162760,6 +162760,501 @@
      1.3378
     ]
    }
+  },
+  "interatrial-septum": {
+   "id": "interatrial-septum",
+   "name": "Interatrial septum",
+   "source_name": "Interatrial septum",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 5948,
+   "tris": 5948,
+   "description": "The wall between the right and left atria. Most of it is muscle with a fold of the atrial walls (the septum secundum); its thin middle is the floor of the fossa ovalis, the fetal septum primum. An atrial septal defect is a hole in it, most often at the fossa (secundum type): blood passes from the left atrium to the right, the right heart is overloaded, and the second heart sound is widely split and fixed. On echocardiography it measures about 6 to 7 mm thick away from the fossa. In this model it is the tissue between the two scanned atrial cavities where their walls lie back to back: 8.0 mm thick at the median, over 6.5 cm2. Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "bbox": {
+    "min": [
+     -0.0168,
+     -0.013,
+     1.2933
+    ],
+    "max": [
+     0.01,
+     0.0097,
+     1.3278
+    ]
+   }
+  },
+  "fossa-ovalis": {
+   "id": "fossa-ovalis",
+   "name": "Fossa ovalis",
+   "source_name": "Fossa ovalis",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Interatrial septum",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 1720,
+   "tris": 1720,
+   "description": "An oval hollow low on the septal wall of the right atrium, above and to the left of the opening of the inferior vena cava: the place of the foramen ovale of the fetus. Before birth, blood from the inferior vena cava is steered by the Eustachian valve across the right atrium and through the foramen ovale into the left atrium, by-passing the lungs. At birth the lungs open, pressure in the left atrium rises above the right, and the septum primum, a thin flap on the left side, is pressed against the septum secundum and later fuses with it: its floor is that flap, and its raised rim, the limbus, is the edge of the septum secundum. In about 25 % of adults the two never fuse: a patent foramen ovale, a slit under the upper rim of the fossa that opens when pressure in the right atrium rises (coughing, straining, releasing a Valsalva). Usually harmless, it can let a clot from a leg vein pass to the brain (a paradoxical embolism) and is looked for after a stroke with no other cause. Measured in cadaveric hearts: about 24 by 27 mm (range 12 to 26 mm across). Here it is drawn at 13 by 14 mm, the largest of that shape whose rim fits on this scanned septum, with a floor 1 mm thick (drawn: \"thin\" in the source). Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "color": [
+    0.86,
+    0.72,
+    0.66
+   ],
+   "bbox": {
+    "min": [
+     -0.0077,
+     -0.0005,
+     1.3053
+    ],
+    "max": [
+     0.0033,
+     0.0079,
+     1.3158
+    ]
+   }
+  },
+  "limbus-fossae-ovalis": {
+   "id": "limbus-fossae-ovalis",
+   "name": "Limbus of fossa ovalis",
+   "source_name": "Limbus of fossa ovalis",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Interatrial septum",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 2420,
+   "tris": 2420,
+   "description": "The raised oval margin of the fossa ovalis on the right atrial side of the septum, the free edge of the septum secundum. It is most distinct above and at the sides and missing below, where the Eustachian valve's left horn runs on to it. A patent foramen ovale is a slit under its upper edge into the left atrium. It is drawn here as a ridge 3 mm wide and 1.5 mm high (drawn), open over the lowest part of its circle; raised in about 84 % of hearts. Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "bbox": {
+    "min": [
+     -0.0154,
+     -0.0092,
+     1.3001
+    ],
+    "max": [
+     0.0012,
+     0.0054,
+     1.3175
+    ]
+   }
+  },
+  "crista-terminalis": {
+   "id": "crista-terminalis",
+   "name": "Crista terminalis",
+   "source_name": "Crista terminalis",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Right atrium",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 1060,
+   "tris": 1060,
+   "description": "A smooth muscular ridge on the inside of the right atrium, from the front of the opening of the superior vena cava down the lateral wall to the front of the opening of the inferior vena cava. It marks where the smooth-walled sinus venarum behind it (from the embryonic sinus venosus, which received the veins) meets the rough, trabeculated part in front of it (the original atrium, with its pectinate muscles); outside, the terminal sulcus runs along the same line. The SA node lies at its upper end, under the outer surface. It conducts fast along its length and is where many focal atrial tachycardias start. A normal adult crista is about 51 \u00b1 9 mm long and 5.5 mm thick. Here it is 83 mm long, longer than measured, because this scanned atrium is tall (it includes the first part of both venae cavae) and the crista is drawn the whole way from the SA node to the front of the inferior vena cava; drawn as a ridge 5.5 mm wide rising 2.5 mm into the cavity. Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "bbox": {
+    "min": [
+     -0.0377,
+     -0.0339,
+     1.2613
+    ],
+    "max": [
+     -0.0158,
+     -0.0263,
+     1.3324
+    ]
+   }
+  },
+  "pectinate-muscles-right-atrium": {
+   "id": "pectinate-muscles-right-atrium",
+   "name": "Pectinate muscles of right atrium",
+   "source_name": "Pectinate muscles of right atrium",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Right atrium",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 5584,
+   "tris": 5584,
+   "description": "Parallel ridges of muscle on the inside of the right atrium's free wall and its auricle, running forwards from the crista terminalis like the teeth of a comb (hence the name); between them the wall is very thin. The smooth part behind the crista (the sinus venarum) and the smooth vestibule round the tricuspid valve have none. Blood can stagnate among them in atrial fibrillation. Their number, size and pattern vary from heart to heart; here 12 are drawn, 2 mm wide (drawn). Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "bbox": {
+    "min": [
+     -0.0373,
+     -0.0562,
+     1.2671
+    ],
+    "max": [
+     0.001,
+     -0.0311,
+     1.3305
+    ]
+   }
+  },
+  "pectinate-muscles-left-auricle": {
+   "id": "pectinate-muscles-left-auricle",
+   "name": "Pectinate muscles of left auricle",
+   "source_name": "Pectinate muscles of left auricle",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Left atrium",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 1264,
+   "tris": 1264,
+   "description": "The left atrium has pectinate muscles only in its auricle (the left atrial appendage), where they are fewer and smaller than on the right; the rest of its wall is smooth, because it grows from the pulmonary veins. Its narrow, ridged appendage is where most clots form in atrial fibrillation (and is what an appendage-closure device seals). Drawn here as 6 small ridges in the last part of the scanned auricle (their size drawn). Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "bbox": {
+    "min": [
+     0.0334,
+     -0.0299,
+     1.3276
+    ],
+    "max": [
+     0.0418,
+     -0.0167,
+     1.3367
+    ]
+   }
+  },
+  "opening-of-coronary-sinus": {
+   "id": "opening-of-coronary-sinus",
+   "name": "Opening of coronary sinus",
+   "source_name": "Opening of coronary sinus",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Right atrium",
+    "Heart.g"
+   ],
+   "tissue": "vein",
+   "tissues": [
+    "vein"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 784,
+   "tris": 784,
+   "description": "The opening of the coronary sinus, which returns most of the heart's own venous blood, into the right atrium, between the opening of the inferior vena cava and the tricuspid valve. With the tendon of Todaro and the septal cusp of the tricuspid valve it bounds the triangle of Koch, where the AV node lies. It is about 9.6 mm across (autopsy average), and cardiologists pass catheters through it for pacing leads to the left ventricle (resynchronisation therapy). Drawn as a ring where the atlas's coronary sinus reaches the scanned atrium; the scanned wall itself has no opening there. Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "bbox": {
+    "min": [
+     0.0028,
+     -0.0141,
+     1.2735
+    ],
+    "max": [
+     0.0067,
+     -0.0033,
+     1.2844
+    ]
+   }
+  },
+  "valve-of-coronary-sinus": {
+   "id": "valve-of-coronary-sinus",
+   "name": "Valve of coronary sinus (Thebesian valve)",
+   "source_name": "Valve of coronary sinus (Thebesian valve)",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Right atrium",
+    "Heart.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 920,
+   "tris": 920,
+   "description": "A thin semicircular fold of the lining on the rim of the coronary sinus opening, a remnant of the right valve of the embryonic sinus venosus. It is found in about 88 % of hearts, about 4.8 mm high, covering about half the opening on average; rarely it covers it all and blocks a catheter. Drawn here on the half of the rim towards the inferior vena cava (which half, drawn), 4.8 mm high. Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "color": [
+    0.86,
+    0.72,
+    0.66
+   ],
+   "bbox": {
+    "min": [
+     0.0028,
+     -0.0136,
+     1.2742
+    ],
+    "max": [
+     0.0058,
+     -0.0044,
+     1.2811
+    ]
+   }
+  },
+  "valve-of-inferior-vena-cava": {
+   "id": "valve-of-inferior-vena-cava",
+   "name": "Valve of inferior vena cava (Eustachian valve)",
+   "source_name": "Valve of inferior vena cava (Eustachian valve)",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Right atrium",
+    "Heart.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 920,
+   "tris": 920,
+   "description": "A crescentic fold of the lining on the front rim of the opening of the inferior vena cava, another remnant of the right venous valve. In the fetus it is large and steers the well-oxygenated blood from the placenta (arriving by the inferior vena cava) across the right atrium to the foramen ovale and so into the left heart; after birth it is usually small, sometimes net-like (a Chiari network) or absent. Found in about 72 % of adults, about 4.9 mm high, covering about a fifth of the opening; its left end runs on to the lower edge of the limbus. A large one can deflect a catheter coming up from the groin. Drawn 4.9 mm high on the front half of the opening (where the atlas's inferior vena cava meets the scanned atrium). Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "color": [
+    0.86,
+    0.72,
+    0.66
+   ],
+   "bbox": {
+    "min": [
+     -0.0263,
+     -0.0332,
+     1.2557
+    ],
+    "max": [
+     -0.0032,
+     -0.0203,
+     1.2685
+    ]
+   }
+  },
+  "membranous-septum": {
+   "id": "membranous-septum",
+   "name": "Membranous part of interventricular septum",
+   "source_name": "Membranous part of interventricular septum",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Interventricular septum",
+    "Heart.g"
+   ],
+   "tissue": "ligament",
+   "tissues": [
+    "ligament"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 560,
+   "tris": 560,
+   "description": "The small thin fibrous part at the top of the interventricular septum, just under the aortic valve between its right and non-coronary cusps; the septal cusp of the tricuspid valve is attached across its right side, dividing it into a part between the left ventricle and the right atrium and a part between the two ventricles. The bundle of His runs along its lower edge, on the crest of the muscular septum. It is the commonest site of a ventricular septal defect (perimembranous), and why a valve implanted low in the aortic root can cause heart block. Its length below the aortic ring is about 6.3 mm on CT; drawn here as a plate 6.3 by 9 mm, 1 mm thick (width and thickness drawn), from the crest of the scanned muscular septum up to the aortic valve. Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "color": [
+    0.86,
+    0.72,
+    0.66
+   ],
+   "bbox": {
+    "min": [
+     0.0078,
+     -0.019,
+     1.2884
+    ],
+    "max": [
+     0.0138,
+     -0.0164,
+     1.2937
+    ]
+   }
+  },
+  "septomarginal-trabecula": {
+   "id": "septomarginal-trabecula",
+   "name": "Septomarginal trabecula (moderator band)",
+   "source_name": "Septomarginal trabecula (moderator band)",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Right ventricle",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 1728,
+   "tris": 1728,
+   "description": "A thick muscular band of the right ventricle. Its body (the septal band) runs down the septum from below the pulmonary valve, and from its lower end the moderator band crosses the cavity to the base of the anterior papillary muscle. The right bundle branch runs inside the moderator band, so the impulse reaches that papillary muscle early and it tenses the tricuspid valve's chordae before the ventricle contracts. It may also help to limit overstretching (hence \"moderator\"). The band is about 4.5 mm thick and 16 \u00b1 2 mm long (11 to 25 mm); here 17 mm free across the cavity, laid along the course of this model's right bundle branch, which runs inside it. Ventricular arrhythmias can start in it, and pacing leads catch on it. Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "bbox": {
+    "min": [
+     0.0282,
+     -0.0712,
+     1.256
+    ],
+    "max": [
+     0.0526,
+     -0.0616,
+     1.2884
+    ]
+   }
+  },
+  "crista-supraventricularis": {
+   "id": "crista-supraventricularis",
+   "name": "Crista supraventricularis",
+   "source_name": "Crista supraventricularis",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Right ventricle",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 700,
+   "tris": 700,
+   "description": "A thick muscular ridge on the inside of the right ventricle, arching over its roof between the tricuspid and pulmonary valves. It separates the inflow part (rough, with the tricuspid valve and its papillary muscles) from the outflow part, the smooth conus arteriosus (infundibulum) that leads up to the pulmonary valve; the septal band of the septomarginal trabecula meets it on the septum. In tetralogy of Fallot the outflow part is narrowed here. Drawn as a ridge 6 mm wide and 3 mm high (drawn) along the line halfway between the two valves on the scanned wall. Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "bbox": {
+    "min": [
+     0.0009,
+     -0.0553,
+     1.2835
+    ],
+    "max": [
+     0.0376,
+     -0.0328,
+     1.3118
+    ]
+   }
+  },
+  "trabeculae-carneae-right-ventricle": {
+   "id": "trabeculae-carneae-right-ventricle",
+   "name": "Trabeculae carneae of right ventricle",
+   "source_name": "Trabeculae carneae of right ventricle",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Right ventricle",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 4384,
+   "tris": 4384,
+   "description": "Rounded and irregular ridges and columns of muscle covered by endocardium over the inner wall of the right ventricle, coarsest towards the apex. Some are ridges along their whole length, some are free in the middle, and the papillary muscles are the third kind. In the right ventricle they are coarse, and the smooth outflow part (the conus arteriosus) has none. They may help to stop the lining sticking together as the ventricle empties. Drawn here as 28 ridges over the lower part of the cavity (their number and sizes drawn): the scan shows only the larger ones as its own surface. Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "bbox": {
+    "min": [
+     0.0086,
+     -0.0792,
+     1.2686
+    ],
+    "max": [
+     0.0515,
+     -0.0446,
+     1.304
+    ]
+   }
+  },
+  "trabeculae-carneae-left-ventricle": {
+   "id": "trabeculae-carneae-left-ventricle",
+   "name": "Trabeculae carneae of left ventricle",
+   "source_name": "Trabeculae carneae of left ventricle",
+   "side": null,
+   "role": "organ",
+   "system": "cardiovascular",
+   "parents": [
+    "Left ventricle",
+    "Heart.g"
+   ],
+   "tissue": "heart",
+   "tissues": [
+    "heart"
+   ],
+   "source_material": "inhouse",
+   "optional": false,
+   "tris_source": 6336,
+   "tris": 6336,
+   "description": "Rounded and irregular ridges and columns of muscle covered by endocardium over the inner wall of the left ventricle, coarsest towards the apex. Some are ridges along their whole length, some are free in the middle, and the papillary muscles are the third kind. In the left ventricle they are finer, and the outflow below the aortic valve is smooth. They may help to stop the lining sticking together as the ventricle empties. Drawn here as 34 ridges over the lower part of the cavity (their number and sizes drawn): the scan shows only the larger ones as its own surface. Modelled in-house inside the scanned heart (pipeline/heart/landmarks.py): the scan has no mesh for it.",
+   "file": "heart_landmarks.glb",
+   "bbox": {
+    "min": [
+     0.0278,
+     -0.0676,
+     1.244
+    ],
+    "max": [
+     0.0714,
+     -0.0087,
+     1.3036
+    ]
+   }
   }
  },
  "generated": "2026-11-30T23:51:25Z",
@@ -163344,6 +163839,7 @@
   "eye.glb",
   "gut.glb",
   "heart.glb",
+  "heart_landmarks.glb",
   "kidney.glb",
   "male.glb",
   "pericardium.glb",

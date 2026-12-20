@@ -194,6 +194,9 @@ const BLUSH_DRAWN: [number, number, number, number] = [0.55, 0.03, 0.06, 0.16];
 const BASE_REACH_DRAWN = 0.03, CARRY_DRAWN = 0.004, LET_GO_DRAWN = 0.016;
 /** The spacing of the lattice the two fields are worked out on, and of the slices the cavities are measured in: metres. Drawn */
 const LATTICE_DRAWN = 0.003, SLICE_DRAWN = 0.0015;
+/** The two atria's moves are blended by nearness, each drawing a point towards its own atrium's middle. Where the atria lie back to back (the interatrial septum, their walls about 8 mm from cavity to cavity here) the two moves point opposite ways, and a blend by nearness alone switched from one to the other within a lattice step: the reservoir phase then drew the two septal walls through each other by up to about 9 mm (measured by pipeline/heart/landmarks.py, which places the septum and fossa ovalis there). Within this distance of both atria the weights level off, so the septum is moved as one wall, by the mean of the two moves (it is shared by both atria and bulges little either way). Drawn: metres */
+const ATRIA_BLEND_DRAWN = 0.01;
+const VENT_BLEND_DRAWN = 0.006;
 /**
  * The pericardium holds the beating heart. Its fibrous layer is fused to the central tendon of the diaphragm below and
  * to the great vessels where they leave it, and it does not move with the beat (Omole, Nassereddin and Launico, Anatomy,
@@ -480,7 +483,7 @@ function measure(ctx: BodyCtx): Heart | null {
   const dPV = PV.length >= 9 ? distances(thin(PV, 8000), lo, step, dims) : null;
   const la = mean(LA), ra = mean(RA);
   const [nx, ny, nz] = dims, vent = new Float32Array(nx * ny * nz * 3), atria = new Float32Array(nx * ny * nz * 3), m: Vec3 = [0, 0, 0], q: Vec3 = [0, 0, 0];
-  const w4 = (d: number) => 1 / (d * d * d * d + 1e-14);
+  const w4 = (d: number) => 1 / (d * d * d * d + 1e-14), w4s = (d: number) => 1 / (d * d * d * d + ATRIA_BLEND_DRAWN ** 4), w4v = (d: number) => 1 / (d * d * d * d + VENT_BLEND_DRAWN ** 4);
   // the pericardium, where it is loaded with its surfaces: its rims (fused to the vessels) and its floor (on the diaphragm)
   const sac = ctx.surfaces ? ctx.surfaces('Pericardium') : [], rimP = sac.length ? rims(sac) : new Float32Array(0);
   const dRim = rimP.length >= 9 ? distances(rimP, lo, step, dims) : null, floor = sac.length ? floorOf(sac, lo, step, nx, nz) : null;
@@ -502,7 +505,7 @@ function measure(ctx: BodyCtx): Heart | null {
       const pin = dRim ? smooth(PIN_NEAR_DRAWN, PIN_FAR_DRAWN, dRim[c]) : 1;
       if (pin < 1) pinned++;
       // the ventricles: each one's move, blended by nearness
-      const wl = w4(dLV[c]), wr = w4(dRV[c]), W = wl + wr;
+      const wl = w4v(dLV[c]), wr = w4v(dRV[c]), W = wl + wr;
       const outflow = dPV ? 1 - (1 - OUTFLOW_DRAWN.share) * (1 - smooth(OUTFLOW_DRAWN.near, OUTFLOW_DRAWN.far, dPV[c])) : 1;
       m[0] = m[1] = m[2] = 0; systole(lv, q, wl / W, m); systole(rv, q, (wr / W) * outflow, m); twist(lv, q, 1, m);
       for (let a = 0; a < 3; a++) vent[o + a] = m[a] * carry * pin;
@@ -510,7 +513,7 @@ function measure(ctx: BodyCtx): Heart | null {
       // margin), or not at all if it already lies that low; the two fields are at their largest together (the end of
       // ventricular systole: the base down, the atria at their fullest), so each may use half of that height
       const dA = Math.min(dLA[c], dRA[c]), dV = Math.min(dLV[c], dRV[c]), mine = dA ** 4, others = dV ** 4, share = others / (others + mine + 1e-18);
-      const wa = w4(dLA[c]), wb = w4(dRA[c]), WA = wa + wb;
+      const wa = w4s(dLA[c]), wb = w4s(dRA[c]), WA = wa + wb;
       for (let a = 0; a < 3; a++) atria[o + a] = ((wa * (la[a] - q[a]) + wb * (ra[a] - q[a])) / WA) * share * carry * pin;
       if (floor) {
         // (close to the floor the point follows it where the move takes it along it, up or down its slope, no steeper than
