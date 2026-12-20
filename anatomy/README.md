@@ -468,7 +468,7 @@ Round 11:
 - **Fibrocartilage, the disc under load:** a schematic motion through lying, standing, sitting, bending forward, lifting and
   the night, with the intradiscal pressures measured in one healthy L4–L5 disc (Wilke et al. 1999, abstract read through
   PubMed) as a graph and readout, and the day's loss of stature (up to almost 2 cm, about 1 %; Jentzsch et al. 2020). The
-  squeeze of the block (in proportion to the pressure, at most 12 %, far more than life) and the timing are drawn.
+  squeeze of the block (in proportion to the pressure, at most 12 %, larger than life) and the timing are drawn.
 
 ### Immunity in the gut, and hypersensitivity
 

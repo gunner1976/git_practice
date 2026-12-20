@@ -162,7 +162,7 @@ function loading(): Motion {
   return {
     kind: 'schematic', seconds: 86400, shown: 30, loop: true, uneven: true, span: 'A day of postures, and a night',
     units: { per: F.U, origin: [0, lift, -cz * F.U] },
-    note: `The pressure in the nucleus is measured, posture by posture, in one healthy man's L4–L5 disc (Wilke et al. 1999). The block is squeezed in proportion to it (at most ${Math.round(LOAD.SQUEEZE_AT_MAX_DRAWN * 100)}% of its height, far more than life: a whole day's loss of stature is about ${LOAD.DAY_LOSS_PCT}%), and the nucleus is tinted by it: both are drawn, as is the timing.`,
+    note: `The pressure in the nucleus is measured, posture by posture, in one healthy man's L4–L5 disc (Wilke et al. 1999). The block is squeezed in proportion to it (at most ${Math.round(LOAD.SQUEEZE_AT_MAX_DRAWN * 100)}% of its height, more than a disc gives at once; a whole day's loss of stature, about ${LOAD.DAY_LOSS_PCT}% of body height, is spread over some two dozen discs and is a far larger share of each disc's own height), and the nucleus is tinted by it: both are drawn, as is the timing.`,
     scale: `Not to scale: each posture is held for a few seconds here; the night's ${LOAD.NIGHT_H} hours of sleep are shown in about 8 seconds.`,
     phases: [
       { at: 0, name: 'Lying down',
