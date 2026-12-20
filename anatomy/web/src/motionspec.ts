@@ -190,6 +190,9 @@ export interface FieldTrack {
   /** the move of each lattice point when the curve reads 1: three numbers a point, x running fastest, then y, then z.
    *  It should fall to nothing at the faces of the box */
   values: Float32Array | number[];
+  /** a finer lattice over part of the box, read there in place of the other (for parts that the coarse one would blur):
+   *  its box, inside the other's, its points and moves as above. It should agree with the other on its faces */
+  fine?: { box: [Vec3, Vec3]; dims: [number, number, number]; values: Float32Array | number[] };
   curve: Curve;
   amount?: number;
   /** tissue classes it leaves alone (bone that a rigid track moves), or the only ones it moves */
@@ -540,6 +543,13 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
       if (!Array.isArray(d) || d.length !== 3 || !d.every((n) => Number.isInteger(n) && n >= 2 && n <= 96)) bad.push(`${w}: dims are three whole numbers from 2 to 96`);
       else if (!tr.values || tr.values.length !== d[0] * d[1] * d[2] * 3) bad.push(`${w}: ${d[0] * d[1] * d[2] * 3} values are needed (three for each lattice point), not ${tr.values?.length}`);
       else { let ok = true; for (let k = 0; k < tr.values.length; k++) if (!Number.isFinite(tr.values[k])) { ok = false; break; } if (!ok) bad.push(`${w}: a value that is not a number`); }
+      if (tr.fine) {
+        const f = tr.fine, fd = f.dims, inBox = (p: Vec3) => [0, 1, 2].every((a) => p[a] >= Math.min(tr.box[0][a], tr.box[1][a]) - 1e-9 && p[a] <= Math.max(tr.box[0][a], tr.box[1][a]) + 1e-9);
+        if (!f.box || !(vec(f.box[0]) && vec(f.box[1])) || !inBox(f.box[0]) || !inBox(f.box[1])) bad.push(`${w}: the fine lattice's box is two corners inside the field's box`);
+        if (!Array.isArray(fd) || fd.length !== 3 || !fd.every((n) => Number.isInteger(n) && n >= 2 && n <= 96)) bad.push(`${w}: the fine lattice's dims are three whole numbers from 2 to 96`);
+        else if (!f.values || f.values.length !== fd[0] * fd[1] * fd[2] * 3) bad.push(`${w}: the fine lattice needs ${fd[0] * fd[1] * fd[2] * 3} values, not ${f.values?.length}`);
+        else { let ok = true; for (let k = 0; k < f.values.length; k++) if (!Number.isFinite(f.values[k])) { ok = false; break; } if (!ok) bad.push(`${w}: a value of the fine lattice that is not a number`); }
+      }
       if (!tr.curve || tr.curve.length < 2 || !tr.curve.every(num)) bad.push(`${w}: a curve of two or more numbers is needed`);
       if (tr.except && tr.only) bad.push(`${w}: except or only, not both`);
     } else if (tr.kind === 'limbs') {

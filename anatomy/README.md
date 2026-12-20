@@ -926,7 +926,8 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   | All 43 scanned meshes and vessel stubs | −10.15 (20 fold) | 0.05 (none folds) |
 
   Round 15 (below) leaves the least value over all 43 meshes at 0.07 (the chordae of the tricuspid valve and the right
-  ventricle's wall, in exercise) and over the 14 landmarks at 0.08 (the right ventricle's trabeculae).
+  ventricle's wall, in exercise) and over the 14 landmarks at 0.08 (the right ventricle's trabeculae); round 16 at 0.06
+  (the right ventricle's wall) and 0.07 (the right ventricle's trabeculae).
 
   **The papillary muscles and chordae (round 15).** Before round 15 everything inside a slice's cavity was shrunk about
   the slice's middle by the slice's loss, the papillary muscles and chordae with the blood (they stand in the cavity,
@@ -970,6 +971,56 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   papillary muscle and tricuspid chordae, and the left ventricle's trabeculae (which the rays count as blood: the 14
   landmarks are not among the meshes the heartbeat reads), are drawn a little smaller than in round 14.
 
+  **The papillary muscles and chordae kept whole (round 16).** Read without a lattice, the move along the rays keeps
+  the left ventricle's papillary muscles at 90 to 98 % (measured on the meshes moved by `systole` itself); read between
+  the points of the 3 mm lattice it kept 63 %, and the fold check's smoothing took the rest. So the ventricles' field now
+  has a second, finer lattice over a box round all the papillary muscles and chordae (`FINE_DRAWN`: its points half a
+  coarse step apart, 1.5 mm, 59 × 47 × 59 of them on this heart), packed into the same 3D texture as the coarse one and
+  read in its place inside that box: the shader tests the box and reads one texel either way, in the same slot, with
+  the field slot's spare uniforms (no new slot, no new uniform, one texture fetch a vertex as before; the texture grows
+  from 1.2 to 2.9 MB). Within 2 mm of the papillary muscles and chordae its points carry the move along the rays worked
+  out at each of them, going over to the coarse lattice's by 5 mm and at the box's faces (where the two meet exactly);
+  the fold check runs over it too. Then (`PAPILLARY_DRAWN`) each papillary muscle is given back the volume the field
+  still takes from it, measured at the largest share any state uses (the volume its surface encloses, holes closed): a
+  spread across its long axis about its middle as moved (it thickens as it shortens), whole within 1.5 mm of it and gone
+  by 8 mm; each strand of chordae likewise about its own axis, gone by 4 mm; the fold check again round what moved; three
+  times, aimed at 105 % (110 % for the strands) to make up for what the fold check takes back. Where the fine lattice's
+  fold check still leaves a cell folding, the coarse lattice's move is put back round it (none on the exported meshes;
+  1,695 of its 163,419 points in the app, whose meshes differ slightly). The blood beside them is shrunk a little less
+  (`lossNear` 0.75, from 0.8: at 0.8 the blood beside them folded at the exercise share before the fold check), and the
+  ventricles' scale-up is worked out four times (three before). Measured as above (`r16pap/py/vol.py`; ‡ holes closed,
+  each loop of open edges fanned from its middle, `r16pap/py/cvol.py`, for the right ventricle's papillary muscles, whose
+  meshes are open: round 15's † mean Jacobian put the anterior one at 42 % and 26 %):
+
+  | Part | rest: round 15 → round 16 | exercise | heart failure example | every state, least |
+  |---|---|---|---|---|
+  | Anterolateral papillary muscle (LV) | 63 % → 100 % | 49 % → 100 % | 80 % → 100 % | 49 % → 99 % (largest 105 %) |
+  | Posteromedial papillary muscle (LV) | 64 % → 99 % | 51 % → 96 % | 80 % → 100 % | 51 % → 96 % |
+  | Chordae of the mitral valve | 56 % → 100 % | 42 % → 100 % | 75 % → 100 % | 42 % → 100 % (largest 106 %) |
+  | Anterior papillary muscle (RV) ‡ | 49 % → 100 % | 34 % → 94 % | 71 % → 100 % | 34 % → 94 % |
+  | Posterior papillary muscle (RV) ‡ | 100 % → 100 % (largest 121 %) | 100 % → 100 % | 100 % → 100 % | 100 % → 100 % (largest 121 → 121 %) |
+  | Septal papillary muscle (RV) ‡ | 70 % → 100 % | 57 % → 100 % | 86 % → 100 % | 57 % → 100 % (largest 111 %) |
+  | Chordae of the tricuspid valve | 66 % → 96 % | 49 % → 82 % | 85 % → 100 % | 49 % → 82 % |
+  | Trabeculae carneae, LV (landmark) | 68 % → 64 % | 57 % → 52 % | 83 % → 80 % | 57 % → 52 % |
+  | Trabeculae carneae, RV (landmark) | 78 % → 79 % | 68 % → 69 % | 89 % → 90 % | 68 % → 69 % |
+  | Septomarginal trabecula (landmark) | 83 % → 89 % | 75 % → 81 % | 92 % → 96 % | 75 % → 81 % |
+  | Mitral valve; tricuspid valve | 93 % → 93 %; 92 % → 94 % | 89 % → 90 %; 89 % → 92 % | 95 % → 96 %; 95 % → 95 % | 89 % → 90 %; 89 % → 92 % |
+  | Walls: left ventricle; right; septum (least) | 99 → 99; 96 → 96; 100 → 100 % | 97 → 96; 92 → 92; 98 → 97 % | | 97 → 96; 92 → 92; 98 → 97 % |
+
+  Read in the app itself (the engine's own reading of both fields at the vertices of the app's meshes, every tenth of the
+  beat and its largest share), the papillary muscles keep 92 to 100 % in exercise and the tricuspid chordae 84 %. So every
+  papillary muscle and the mitral chordae keep 90 % or more in every state; the tricuspid valve's chordae do at rest
+  (96 %) and in heart failure but keep 82 % at the end of an exercise systole: they hang across the right ventricle's
+  crescent, whose blood is shrunk hardest, and growing their strands more (a wider spread) swelled them to 150 % and
+  folded the lattice. The left ventricle loses 57 % at the end of a resting systole (56.6 % on the exported meshes, as before; 56 % in the
+  app, 57 before) and the right 45 % (44.8 %; 46 % before): the blood kept beside the papillary muscles and chordae is not ejected, and the right
+  ventricle's scale-up is at its bound (`GAIN_DRAWN`). The pericardium check still finds none of the 43 structures
+  crossing the sac (closest 0.06 mm inside, the left ventricle; 0.2 before), and the landmark check (below) is as before
+  (the interatrial septum 0.89 mm past the left atrium's lining, 0.86 before). The left ventricle's trabeculae (a
+  landmark, which the heartbeat does not read) lose a little more (52 % at worst, 57 before). Working the heartbeat out
+  takes longer: about 8 s in node for `pipeline/heart/fields.ts` (4 s before), and 7.0 s against 5.0 s in a headless
+  browser drawing in software.
+
   **The atria keep their walls' volume (round 15).** The atria's field drew each atrium larger and smaller about its
   middle, wall and all, and the ventricles' field, pulling the atria down above the base, stretched them along the axis
   without thinning them: at the end of a resting systole the left atrium's wall held 127 % of its volume and the right
@@ -986,7 +1037,12 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   174 → 144 %, limbus 200 → 156 %, fossa ovalis 143 → 137 %), against the ±10 % asked. The landmark check (below)
   finds 6 of the interatrial septum's 2,974 vertices up to 0.86 mm past the left atrium's lining at some moment (none
   before round 15); the crista supraventricularis now goes 0.04 mm past its wall (0.93 before) and the left auricle's
-  pectinate muscles 0.00 mm (0.09).
+  pectinate muscles 0.00 mm (0.09). Round 16 tried drawing the septum thinner across as it is stretched (each point
+  moved towards the middle of the wall, along the line between the atria's middles, by a share of its distance from
+  it): at 1.2 times that distance per unit share the landmarks kept 104 to 108 % at the atria's fullest, but the
+  interatrial septum's landmark then went 2.9 mm through the right atrium's lining and the limbus 3.0 mm through the
+  left's; with the middle of the wall found from the distances to the two atria instead, 114 to 131 % and 2.8 mm. Neither
+  was kept: the septum's landmarks still swell as above.
 
 The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
   ventricles' field is the share of the end-diastolic volume ejected, over the resting fraction, so the picture moves

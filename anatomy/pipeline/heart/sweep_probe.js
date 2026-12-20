@@ -1,6 +1,6 @@
 // What the heartbeat does, for pericardium.py, from the running app: for every state of the heartbeat, the lattice of each
-// of its two fields and the factor each is applied with at 201 moments of the beat. Open the app at #circulatory, wait until
-// it has loaded, paste this into the browser's console, and save what it downloads as <work>/fields.json. (fields.ts does the
+// of its two fields (and a field's finer lattice over part of its box, where it has one) and the factor each is applied
+// with at 201 moments of the beat. Open the app at #circulatory, wait until it has loaded, paste this into the browser's console, and save what it downloads as <work>/fields.json. (fields.ts does the
 // same in node, without a browser.) Run pericardium.py with it once: it then keeps what the beat sweeps through as
 // pipeline/data/heart_sweep.npz (delete that file to work it out again, e.g. after the heartbeat or the heart changes).
 (async () => {
@@ -10,7 +10,7 @@
   for (let st = 0; st < states.length; st++) {
     m.setState(st); m.pause();
     const runs = e.fieldRuns;
-    const f = runs.map((run) => ({ lo: run.lo.toArray(), size: run.size.toArray(), dims: run.dims, values: b64(run.values), mask: Array.from(run.mask) }));
+    const f = runs.map((run) => ({ lo: run.lo.toArray(), size: run.size.toArray(), dims: run.dims, values: b64(run.values), mask: Array.from(run.mask), ...(run.fine ? { fine: { lo: run.fine.lo.toArray(), size: run.fine.size.toArray(), dims: run.fine.dims, values: b64(run.fine.values) } } : {}) }));
     // each field's factor over the beat: read through the engine at the lattice point where that field moves most
     const fac = runs.map((run) => {
       let best = 0, bi = 0;
