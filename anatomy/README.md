@@ -258,8 +258,8 @@ page does both.
   is under The whole body, system by system; every size, with its status, is in [MEASUREMENTS.md](MEASUREMENTS.md).
 - **Dissect.** In the Dissect mode (Tools, Dissect) a tap takes a structure away. What was removed is listed in order; each can be
   put back, the last one undone, or all restored. The peel slider (whole layers, skin to bone) is on the same tab.
-- **Quiz.** Sixty-one topics on the body (520 items: structures, each with the function the exam asks about, and
-  stages of the body's motions) and one for each microscopic scene (1,474 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
+- **Quiz.** Seventy-two topics on the body (590 items: structures, each with the function the exam asks about, and
+  stages of the body's motions) and one for each microscopic scene (1,581 parts). Ten questions a round, of three kinds: name the highlighted structure, pick
   the structure a function belongs to, or find a structure on the model and tap it. A structure inside another (a
   heart valve, the lens) is shown with what covers it taken away and is never asked as a tap. A study view lists
   the quizzes of its system, scenes included. The best score per topic is kept in the browser. A scene that moves
