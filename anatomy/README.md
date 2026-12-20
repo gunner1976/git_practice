@@ -927,7 +927,8 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
 
   Round 15 (below) leaves the least value over all 43 meshes at 0.07 (the chordae of the tricuspid valve and the right
   ventricle's wall, in exercise) and over the 14 landmarks at 0.08 (the right ventricle's trabeculae); round 16 at 0.06
-  (the right ventricle's wall) and 0.07 (the right ventricle's trabeculae).
+  (the right ventricle's wall) and 0.07 (the right ventricle's trabeculae); round 17 the same (the interatrial septum's
+  own landmark at 0.17, 0.71 before: it is now drawn thinner as it is stretched).
 
   **The papillary muscles and chordae (round 15).** Before round 15 everything inside a slice's cavity was shrunk about
   the slice's middle by the slice's loss, the papillary muscles and chordae with the blood (they stand in the cavity,
@@ -1016,7 +1017,8 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   app, 57 before) and the right 45 % (44.8 %; 46 % before): the blood kept beside the papillary muscles and chordae is not ejected, and the right
   ventricle's scale-up is at its bound (`GAIN_DRAWN`). The pericardium check still finds none of the 43 structures
   crossing the sac (closest 0.06 mm inside, the left ventricle; 0.2 before), and the landmark check (below) is as before
-  (the interatrial septum 0.89 mm past the left atrium's lining, 0.86 before). The left ventricle's trabeculae (a
+  (the interatrial septum 0.89 mm past the left atrium's lining, 0.86 before: a misreading of the check, found in round 17;
+  see "The interatrial septum keeps its volume" below). The left ventricle's trabeculae (a
   landmark, which the heartbeat does not read) lose a little more (52 % at worst, 57 before). Working the heartbeat out
   takes longer: about 8 s in node for `pipeline/heart/fields.ts` (4 s before), and 7.0 s against 5.0 s in a headless
   browser drawing in software.
@@ -1043,6 +1045,71 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   interatrial septum's landmark then went 2.9 mm through the right atrium's lining and the limbus 3.0 mm through the
   left's; with the middle of the wall found from the distances to the two atria instead, 114 to 131 % and 2.8 mm. Neither
   was kept: the septum's landmarks still swell as above.
+
+  **The interatrial septum keeps its volume (round 17).** The move drawn there (both atria about their middles together)
+  is far from even: at the atria's fullest a small piece of the septum's landmark changes its volume by −24 % to +134 %
+  (the local Jacobian determinant, 5th to 95th percentile over its vertices). So a single
+  rule for thinning it (round 16's) could not fit it, and a plane through the septum's middle put points that lie far
+  from that plane far out of place. Now (`SEPTUM_FINE_DRAWN`, `septum()` in `heartbeat.ts`) the atria's field has a
+  finer lattice over the septum too (1.5 mm, 49 × 71 × 51 points here, packed into its texture as the ventricles' is:
+  the same slot, its spare uniforms, no new uniform; that texture grows from 1.2 to 3.1 MB), whose points are drawn
+  across the septum towards its own middle surface: where a point is as far from the left atrium's lining as from the
+  right's, each lining found on the meshes (the vertices of each atrium's wall whose normals, as the meshes are wound,
+  point into its own cavity), the distances along the nearest lining vertex's normal. The middle surface moves as before;
+  each point's distance from it is made smaller, everywhere by as much as brings the volume of the space round it back
+  to 97.5 % of what it was at three quarters of the atria's largest share (the change across worked out by turns from
+  the lattice's own Jacobian determinant, d + t·n·adj(J)·n = aim, and smoothed). So both linings and what lies between
+  them move together. It is whole between the linings and 2 mm beyond them (the limbus stands proud of the right
+  atrium's lining), fades out 2 to 8 mm into each cavity, where the septum is thicker than 12 to 20 mm (its rim) and as
+  the two linings stop facing each other; within 1 mm of a lining the distance from the middle changes more slowly, so
+  the tissue against a lining moves nearly with it. The fold check runs over the finer lattice (7 cells; where it leaves
+  one folding, the coarse lattice's move is put back round it: 216 of its points on the exported meshes, none in the
+  app). Measured on the exported meshes as above (`r16pap/py/vol.py`, largest over every moment of each state; ‡ the walls'
+  septal parts: the mean Jacobian determinant over each atrium's vertices within 6 mm of the other atrium):
+
+  | Part | rest: round 16 → round 17 | exercise | heart failure example | read in the app, rest; exercise |
+  |---|---|---|---|---|
+  | Interatrial septum (landmark) | 144 % → 104 % | 142 % → 98 to 105 % | 143 % → 104 % | 143 → 104 %; 142 → 104 % |
+  | Limbus of the fossa ovalis (landmark) | 156 % → 115 % | 155 % → 115 % | 154 % → 115 % | 155 → 113 %; 152 → 112 % |
+  | Fossa ovalis (landmark) | 134 % → 109 % | 132 % → 107 % | 137 % → 111 % | 134 → 109 %; 131 → 107 % |
+  | Left atrium's wall; right atrium's (open mesh) | 110 → 107 %; 107 → 104 % | 113 → 110 %; 109 → 107 % | 106 → 102 %; 103 → 101 % | 110 → 107 %; 113 → 109 % (left) |
+  | The walls' septal parts ‡, left; right (every state) | 122 → 110 %; 144 → 116 % | | | |
+  | Opening; valve of the coronary sinus (landmarks) | 145 → 130 %; 85 → 98 % (least) | 156 → 140 %; 92 → 99 % | 129 → 115 %; 78 → 90 % | |
+  | Least Jacobian over the septum's landmark; fossa; limbus | 0.71; 0.83; 0.74 → 0.17; 0.67; 0.51 | | | |
+
+  The coronary sinus itself (an open mesh, read by its signed volume) goes 126 → 130 % at rest; the AV node's largest
+  153 → 143 %. The landmark check (below, "The chambers' inner landmarks") found that the septal landmarks it reported past
+  an atrial lining were past faces that are not lining at all: the outer face of each atrium's septal wall sees the other
+  atrium's wall 4 to 15 mm away across the gap between them, more than `INNER_MIN_DRAWN` (4 mm), so it was counted as
+  lining, and the interatrial septum's landmark, which spans that gap, lay "past" it from the start, unseen only while it
+  was more than the check's 3 mm from it (the ray from such a face along its normal meets the other atrium's wall first;
+  the face's normal points away from its own atrium). Round 15's 0.89 mm was such a reading, and drawing the septum
+  thinner brings the landmarks within 3 mm of those faces: round 16's 2.9 mm and 3.0 mm were too, and the same check
+  reads 2.9 mm (the septum's landmark, 316 vertices) and 3.0 mm (the limbus, 163) here. `landmarks.py` now leaves those
+  faces out of an atrium's lining (`lining_faces`, `SEPT_GAP_DRAWN`: faces that meet the other atrium's wall first within
+  15 mm, or face away from their own atrium's middle). So corrected, the check finds none of the three past either lining
+  at any moment, before (−0.08, −0.03, −5.33 mm) or after round 17 (−0.03, −0.00, −1.89 mm: the fossa ovalis, which lies
+  0.2 to 1.3 mm behind the left atrium's lining, comes to within 0.01 mm of it in exercise). Tested also without choosing faces at all, against the left atrium's wall
+  as a closed mesh (in or out of it as moved, at every 16th moment of every state and those that reach furthest): of the
+  2,019 vertices of the septum's landmark within 3 mm of that wall 11 change side at some moment (5 before), all across
+  faces that are not its lining (the outer face of its septal wall, which the landmark straddles), by 0.13 mm at most
+  (0.12 before); none of the fossa's 862 or the limbus's 30 changes side. The other eleven
+  landmarks read as before (the membranous septum, against the corrected right atrial lining, 0.65 mm behind it at worst, 0.24 by
+  the old reading). The least Jacobian over all 43 meshes and the 14 landmarks is 0.06 and 0.07 as in round 16;
+  the pericardium check still finds none of the 43 crossing the sac (closest 0.06 mm inside, the left ventricle); the left
+  ventricle loses 56.6 % as before (the right 44.7 %: see the chordae below). Working the heartbeat out takes 8.7 s against 7.5 s in node (`fields.ts`, three runs each, the two
+  fields together); in a headless browser drawing in software 8.8 s against 7.1 s, one run each.
+
+  **The tricuspid chordae (round 17).** Of the tricuspid valve's 172 strands of chordae some lost four fifths of their
+  volume at the end of an exercise systole even after the spread of round 16, which is bounded (a strand found keeping
+  less than 30 % is given back only that much in a round) and aimed at 110 %; across the right ventricle's crescent the
+  fold check took most of it back. Their spread (`STRAND_RV_DRAWN`, `STRAND_RV_AIM_DRAWN`) now reaches 4.2 mm (4 mm), aims
+  at 120 % and is bounded at 20 %; the mitral chordae's is unchanged. On the exported meshes they keep 100 to 108 % at
+  rest (96 to 104 % before), 92 to 108 % in exercise (82 %) and 100 to 108 % in the heart failure example (100 to 104 %);
+  read in the app (whose meshes differ a little, and whose fine lattice puts the coarse move back at 1,695 points), 100
+  to 106 % at rest and 88 to 106 % in exercise (84 %). Wider or aimed higher, the spread swelled the mitral chordae to 112 to
+  119 % through the fold check or cost the right ventricle more of its ejection: this setting costs 0.16 points of it
+  (44.68 % against 44.84 %); the papillary muscles keep what they kept in round 16 (94 % or more).
 
 The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
   ventricles' field is the share of the end-diastolic volume ejected, over the resting fraction, so the picture moves
@@ -2939,7 +3006,9 @@ entries. Every size is a constant in the script with its source, or ends in `_DR
   and the opening of the coronary sinus 0.59 against −0.51; the parts were not rebuilt). The same check on the shipped
   parts with that beat: 11 of the 14 stay behind their walls at every moment (round 15's beat: 10 of 14; the interatrial
   septum's landmark, behind its walls before, now has 6 of 2,974 vertices up to 0.86 mm past the left atrium's lining, where
-  the atria meet: see "The atria keep their walls' volume" under "How the heart moves"); it reports the moderator band's root 2.6 mm
+  the atria meet: see "The atria keep their walls' volume" under "How the heart moves"; round 17 found these to be past
+  faces wrongly taken for lining, the outer faces of the atria's septal walls, which `lining_faces` now leaves out: see "The
+  interatrial septum keeps its volume" there); it reports the moderator band's root 2.6 mm
   past the septum's left face (5 vertices), 2 vertices of the crista supraventricularis 0.9 mm past the right ventricle's
   epicardium and 5 of the left auricle's ridges 0.09 mm past the left atrium's. The check measures along the normal of the
   nearest of a chosen set of faces, which near the edge of that set (the septum's thin front edge, the ridge's sunken

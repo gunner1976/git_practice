@@ -129,6 +129,23 @@ TRAB_FREE_DRAWN, TRAB_TOP_DRAWN = 0.022, 0.38
 SINK_DRAWN = 0.0004
 #: A face counts as facing a cavity when the ray along its normal crosses at least this much free space. Drawn
 INNER_MIN_DRAWN = 0.004
+# An atrium's lining, for the crossing check (round 17): its inner faces, less those that look across the gap between
+# the two atria at the other atrium's wall within this distance, or face away from the atrium's own middle. On the septum
+# the outer face of each atrium's wall sees the other's wall 4 to 15 mm off (past INNER_MIN_DRAWN), so it was counted as
+# lining, and the interatrial septum's landmark, which spans that gap, lay "past" it from the start (unseen only while it
+# was more than the check's 3 mm from it): drawing the septum thinner brought it within 3 mm, and the check reported it
+# 2.9 mm through the right atrium's lining, as it reported round 15's 0.89 mm through the left's. Metres; drawn
+SEPT_GAP_DRAWN = 0.015
+
+
+def lining_faces(W, other):
+    """the faces of an atrium's wall `W` that line its cavity, for check(): W.inner less those that see the other
+    atrium's wall `other` first within SEPT_GAP_DRAWN, and less those facing away from W's middle"""
+    c, n = W.tm.triangles_center, W.tm.face_normals
+    tO, _ = first_hit(other.tm, c + n * 0.0003, n)
+    gap = np.isfinite(tO) & (tO <= W.run + 1e-4) & (tO < SEPT_GAP_DRAWN)
+    away = np.einsum('ij,ij->i', n, W.tm.vertices.mean(0) - c) <= 0
+    return W.inner & ~gap & ~away
 #: A ridge drawn over the walls is dropped if any of it lies further outside the filled heart than this (the 1 mm grid's own blur). Drawn
 OUTSIDE_TOL_DRAWN = -0.0002
 #: How far short of a wall it must not cross a vertex is moved back, where a part was drawn past it (a thin or curved wall under a ridge). Drawn
@@ -893,7 +910,7 @@ def main(work, install=False):
     sep = walls['interventricular-septum']; c, n = sep.tm.triangles_center, sep.tm.face_normals
     tR, _ = first_hit(walls['right-ventricle'].tm, c + n * 0.0003, n); tL, _ = first_hit(walls['left-ventricle'].tm, c + n * 0.0003, n)
     epi = [Faces('epicardium of ' + k, W, W.outer) for k, W in walls.items() if W.outer.any()]
-    RAi, LAi = Faces('right atrial lining', walls['right-atrium'], walls['right-atrium'].inner), Faces('left atrial lining', walls['left-atrium'], walls['left-atrium'].inner)
+    RAi, LAi = Faces('right atrial lining', walls['right-atrium'], lining_faces(walls['right-atrium'], walls['left-atrium'])), Faces('left atrial lining', walls['left-atrium'], lining_faces(walls['left-atrium'], walls['right-atrium']))
     toL, toR = Faces('septum, left face', sep, np.isfinite(tL) & (tL < tR)), Faces('septum, right face', sep, np.isfinite(tR) & (tR < tL))
     for x in epi: print(f'{x.name}: {x.mask.sum()} faces')
     A = atria(H, V, walls, sinfo)
