@@ -522,7 +522,7 @@ export const TOPICS: QuizTopic[] = [
     items: [
       { label: 'Ependymal cells', refs: ['µ:ependyma:Ependymal cells'], fact: 'A single layer of ciliated glial cells lining the ventricles and the central canal; not sealed by tight junctions, so CSF and the brain\'s interstitial fluid mix across them.' },
       { label: 'Motile cilia', refs: ['µ:ependyma:Cilia'], fact: 'Beating hairs on the ependymal cells that help move the CSF along the ventricles.' },
-      { label: 'Choroid plexus epithelium', refs: ['µ:ependyma:Choroid plexus epithelium'], fact: 'Cuboidal cells over the villi that secrete CSF: Na+ (by the Na+/K+-ATPase), Cl−, HCO3− and K+ into the ventricle, water following; about 500 mL a day.' },
+      { label: 'Choroid plexus epithelium', refs: ['µ:ependyma:Choroid plexus epithelium'], fact: 'Cuboidal cells over the villi that secrete CSF: Na+ (by the Na+/K+-ATPase), Cl− and HCO3− into the ventricle, water following: most of the about 500 mL of CSF made a day.' },
       { label: 'Blood–CSF barrier (tight junctions)', refs: ['µ:ependyma:Tight junctions (blood–CSF barrier)'], fact: 'Seals between the choroid epithelial cells on the ventricle side: here the seal is in the epithelium, not in the wall of the vessel as it is in the brain itself.' },
       { label: 'Fenestrated capillaries', refs: ['µ:ependyma:Fenestrated capillaries'], fact: 'The small vessels of the choroid plexus have pores, so plasma leaks freely into the stroma before the epithelium makes CSF from it.' },
       { label: 'Carbonic anhydrase (acetazolamide)', refs: ['µ:ependyma:Choroid plexus epithelium'], fact: 'The enzyme in the choroid epithelium that makes bicarbonate for CSF; blocking it with acetazolamide cuts CSF production.' },
