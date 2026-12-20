@@ -870,8 +870,15 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   base the atria and the roots of the great vessels are pulled down with it, fading over 3 cm. Read between the
   lattice's points the move is a little blurred, so the build moves the meshes as the shader will, measures the cavities
   again, scales the loss across the axis once to make up, and keeps the measured result for the note (on the male body
-  the left ventricle then loses 58 % at the end of a resting systole, against the 58 % asked; the ventricular walls'
-  volumes change by 1 to 6 %, and the atria are stretched as the base pulls them down, as they are in life). The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
+  the left ventricle then loses 57 % at the end of a resting systole, against the 58 % asked; the ventricular walls'
+  volumes change by 1 to 6 %, and the atria are stretched as the base pulls them down, as they are in life). Each field
+  blends two chambers' moves by nearness; since round 13 the weights level off within `ATRIA_BLEND_DRAWN` (10 mm) of both
+  atria and `VENT_BLEND_DRAWN` (6 mm) of both ventricles, because a blend by nearness alone switched from one chamber's move
+  to the other's within one 3 mm lattice step and so folded space where the chambers lie back to back: at the atria's
+  fullest the two septal walls passed through each other by about 9 mm (found by `pipeline/heart/landmarks.py`, which
+  measures the map's Jacobian). Folds remain in the ventricles' field (the least Jacobian over the scanned walls is about
+  -7.7 near the front of the tricuspid ring in exercise, -1 or better elsewhere): the right ventricle's slice-by-slice model
+  fits its crescent poorly there; they are inside the heart and not visible from outside. The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
   ventricles' field is the share of the end-diastolic volume ejected, over the resting fraction, so the picture moves
   further in exercise and less in heart failure.
 - **Held by the pericardium.** The fibrous pericardium is fused to the central tendon of the diaphragm and to the great
@@ -984,9 +991,8 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   haemostasis scene, the cascade's phase now shows thrombin's positive feedback: pink dots (drawn) go from the
   tissue-factor side of the tear back onto the plug and the platelets coming in, and the plug's platelets glow pink as
   they arrive (Palta et al. 2014: thrombin activates V, VIII and platelets in the amplification phase; thrombin's activation of
-  XI, which the caption also names, is from Gailani and Broze 1991, Science 253:909). Chamber landmarks (fossa ovalis, crista terminalis, pectinate muscles,
-  moderator band) are still text only: the scanned heart has no mesh for the interatrial septum or the septomarginal
-  trabecula, and nothing in it would place them honestly.
+  XI, which the caption also names, is from Gailani and Broze 1991, Science 253:909). The chamber landmarks (fossa ovalis, crista terminalis, pectinate
+  muscles, moderator band and the rest) are modelled since round 13: see "The chambers' inner landmarks" under "The heart".
 
 ### Motion of the body: living motion (heartbeat, breathing, blood)
 
@@ -2710,6 +2716,60 @@ Neither the Z-Anatomy atlas nor BodyParts3D 4.0 has a pericardium, so it is mode
 - **Quiz.** Three items in "Heart: chambers and valves" (pericardium, transverse sinus, oblique sinus), asked by their
   clues only (the sac is tapped through).
 
+### The chambers' inner landmarks
+
+The scanned heart has walls, valves and papillary muscles but no mesh for the landmarks inside its chambers, so they
+are modelled in-house inside it: `pipeline/heart/landmarks.py` writes `heart_landmarks.glb` (14 structures, about
+34,000 triangles; `node scripts/optimize.mjs heart_landmarks` makes the `.opt.glb` the app loads) and their manifest
+entries. Every size is a constant in the script with its source, or ends in `_DRAWN`; each card says what is drawn.
+
+- **How they are fitted.** Each scanned chamber is a closed wall with an inner surface (the endocardium) and an outer
+  one, told apart by rays from each face (an inner face sees across a cavity) and by the heart filled in on a 1 mm grid
+  (an outer face looks out of it). Ridges (crista, pectinate muscles, trabeculae, crista supraventricularis, the body of
+  the septomarginal trabecula, the limbus) run along shortest ways or straight walks over the inner surface, rise into the
+  cavity and are sunk 0.4 mm into the wall (never more than a third of the wall behind them).
+- **Interatrial septum, fossa ovalis, limbus.** Where the right and left atrial walls lie back to back (outer surfaces
+  within 4 mm: 6.5 cm2 here), the tissue from one cavity to the other, its faces kept 0.3 mm inside the scanned walls: 8.0 mm
+  thick at the median (each wall 2.8 and 3.2 mm, a 1.9 mm gap), against 6.0 to 7.4 mm by echocardiography. The fossa is a
+  hole through it on the right down to a 1 mm floor on the left (drawn: "thin"), low on the septum (Gray's), with the
+  measured shape (24.21 x 26.84 mm, range 12 to 26 x 14 to 28: Kishve and Motwani 2021, CC BY-NC) at the largest size whose
+  rim fits on this septum: 12.9 x 14.3 mm, at the small end of the range, and said so on its card. The limbus is a ridge round
+  it, missing below (Gray's). The card of the fossa explains the foramen ovale, its closure at birth and a patent foramen
+  ovale (about 25 %: OpenStax 19.1; Sgarra et al. 2026, CC BY), and its way down the zoom ladder goes to the fetal circulation
+  scene (and the real fetal heart beside it).
+- **Right atrium.** Crista terminalis: 5.5 mm wide (the measured thickness; Racz et al. 2026, CC BY), from the SA node to the
+  front of the inferior vena cava's opening along the lateral wall: 83 mm here, against 51 ± 9 mm measured, because this
+  scanned atrium includes the first part of both venae cavae (its card says so). Twelve pectinate muscles run forwards from it,
+  stopping 8 mm short of the tricuspid ring (the smooth vestibule); six small ones lie in the left auricle only. The opening of
+  the coronary sinus is a 9.6 mm ring (Klimek-Piotrowska et al. 2016, PeerJ, CC BY: 110 hearts) where the atlas's coronary sinus
+  meets the atrium, moved 6 mm along the wall to keep its rim off the tricuspid ring; the Thebesian valve (4.8 mm high, on the
+  half of its rim towards the vena cava) and the Eustachian valve (4.9 mm high, on the front half of the inferior vena cava's
+  opening) are crescentic folds at the same paper's sizes. The scanned wall itself has no opening at the coronary sinus.
+- **Ventricles.** The membranous septum: a 1 mm plate (drawn) from the crest of the muscular septum above the bundle of His
+  up to the aortic valve, 6.3 mm long (CT, Lemarchand et al. 2026, CC BY), 9 mm wide (drawn), moved out of the right atrium's
+  cavity where it reached in. The septomarginal trabecula: the moderator band, 4.5 mm thick (González-Casal et al. 2024), laid
+  along this model's right bundle branch where build.py takes it across the cavity to the anterior papillary muscle (17.5 mm
+  free, against 16 ± 2, 11 to 25 measured; the branch runs inside it), and its body 30 mm up the septum. The crista
+  supraventricularis: a ridge over the roof of the right ventricle along the line halfway between the tricuspid and pulmonary
+  rings (at most 1.9 mm off halfway). Trabeculae carneae: 28 to 34 ridges per ventricle over the lower 62 % of each cavity,
+  none within 22 mm of the semilunar valves (the conus and the smooth left ventricular outflow: Gray's).
+- **With the beat.** They are heart, ligament or vein tissue, which the heartbeat's two fields move like the walls (no change
+  to the shader). The script moves them and the walls with the app's own fields (`fields.ts`) at every one of the 1,306
+  moments of every state and measures how far any vertex goes past the faces it must stay behind (the epicardium; for the
+  septum and fossa, both atrial linings; for the right ventricle's parts, the septum's left face; for the left ventricle's,
+  its right face), by nearest points 0.4 mm apart on the moved faces. Vertices drawn past a wall at rest are moved back
+  behind it (at most 0.5 mm for the ridges; 3 mm where the septum slab's smoothed edge and the band's root met curved
+  faces), and so are those the beat carried past it (the left auricle's ridges, by up to 1 mm). The result is in the build log:
+  every part stays behind its walls at every moment except 5 of the 868 vertices of the septomarginal trabecula, at its root on
+  the thin front edge of the septum, which reach up to 2.7 mm past the septum's left face in exercise, where the
+  ventricles' field itself nearly folds (least Jacobian there about 0). This round also softened the heartbeat's blends
+  (see "How the heart moves"): before it the septal walls of the atria passed through each other by about 9 mm at the
+  atria's fullest. The pericardium check (`pericardium.py`, run against the installed sac with the changed beat) still finds
+  no structure crossing the sac in any state.
+- **Study.** Twelve items in "Heart: chambers and valves", each shown with the right atrium or the right ventricle taken away;
+  zoom routes: the fossa and limbus to the fetal circulation, the moderator band to heart muscle with the conducting cell
+  beside it, the two valves to the valve cusp scene (as folds of endocardium), the membranous septum to dense collagen.
+
 Structures in a file of their own carry `file` in the manifest; the loader fetches such a file with the system.
 
 | Modelled on the heart | In the model | Published | Status |
@@ -2725,7 +2785,7 @@ Structures in a file of their own carry `file` in the manifest; the loader fetch
 Where exactly the nodes and bundles lie is computed from landmarks of the scanned heart (the end of the superior
 vena cava, the tricuspid ring, the mouth of the coronary sinus, the crest of the septum, the papillary muscles),
 not taken from an image of this heart: their course is approximate, and each description in the app says so.
-Individual valve leaflets are no longer separate structures: each scanned valve is one mesh. Trabeculae are only
+Individual valve leaflets are no longer separate structures: each scanned valve is one mesh. Trabeculae (before round 13) were only
 what the scan's surface shows. The fit moved the scanned heart into another body: it is a real heart, not this
 body's.
 

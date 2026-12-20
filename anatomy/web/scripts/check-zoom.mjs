@@ -96,6 +96,10 @@ const EXPECT = [
   ['Lesser omentum', 'serosa'], ['Mesocolon', 'serosa', { not: 'cell' }], ['Meso-appendix', 'serosa'], ['Broad ligament of uterus', 'serosa', { beside: 'follicle' }], ['Mesovarium', 'serosa'],
   ['Suspensory ligament of ovary', 'vessels', { beside: 'serosa' }], ['Tunica vaginalis', 'serosa', { beside: 'testis', not: 'cartilage' }], ['Oblique pericardial sinus', 'serosa'], ['Transverse pericardial sinus', 'serosa'],
   ['Parotid gland', 'salivary', { not: 'cell' }], ['Accessory parotid gland', 'salivary'], ['Submandibular gland', 'salivary'], ['Sublingual gland', 'salivary'], ['Parotid duct', 'salivary'], ['Submandibular duct', 'salivary'],
+  // round 13: the chambers' inner landmarks (pipeline/heart/landmarks.py)
+  ['Fossa ovalis', 'fetal', { beside: 'fetalheart' }], ['Limbus of fossa ovalis', 'fetal'], ['Interatrial septum', 'myocytes', { beside: 'fetal' }], ['Crista terminalis', 'myocytes'], ['Pectinate muscles of right atrium', 'myocytes'],
+  ['Septomarginal trabecula (moderator band)', 'myocytes', { beside: 'cardiac' }], ['Crista supraventricularis', 'myocytes'], ['Trabeculae carneae of left ventricle', 'myocytes'],
+  ['Valve of inferior vena cava (Eustachian valve)', 'valve', { beside: 'fetal', not: 'spindle' }], ['Valve of coronary sinus (Thebesian valve)', 'valve'], ['Membranous part of interventricular septum', 'cartilage', { not: 'spindle' }], ['Opening of coronary sinus', 'vessels'],
   ['Bulbourethral gland', 'salivary', { beside: 'bladder' }], ['Third ventricle', 'ependyma'], ['Fourth ventricle', 'ependyma'], ['Aqueduct of midbrain', 'ependyma'], ['Gingiva', 'tooth', { not: 'cell' }],
 ];
 const byName = new Map();
