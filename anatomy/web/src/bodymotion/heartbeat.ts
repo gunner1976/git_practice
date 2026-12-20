@@ -197,6 +197,40 @@ const LATTICE_DRAWN = 0.003, SLICE_DRAWN = 0.0015;
 /** The two atria's moves are blended by nearness, each drawing a point towards its own atrium's middle. Where the atria lie back to back (the interatrial septum, their walls about 8 mm from cavity to cavity here) the two moves point opposite ways, and a blend by nearness alone switched from one to the other within a lattice step: the reservoir phase then drew the two septal walls through each other by up to about 9 mm (measured by pipeline/heart/landmarks.py, which places the septum and fossa ovalis there). Within this distance of both atria the weights level off, so the septum is moved as one wall, by the mean of the two moves (it is shared by both atria and bulges little either way). Drawn: metres */
 const ATRIA_BLEND_DRAWN = 0.01;
 const VENT_BLEND_DRAWN = 0.006;
+/** The most of its area a slice may lose (more and its middle closes to a point), and the bounds of the scale-up of each
+ * ventricle's loss (see `measure`). The right ventricle's crescent loses far less on the moved meshes than its slices are
+ * asked to (the septum moves with the left ventricle, the outflow tract and the ring held near the sac's rims, the fold
+ * check's smoothing): asked the resting fraction it loses about 22 %. Where the scale-up asks a slice for more than it
+ * can lose, the rest is taken as a larger inward move of the wall (`inward` in `systole`), not a larger descent of the
+ * base (which stays the measured TAPSE) nor an outward one. Before round 14 the scale-up stopped at 1.6, where the slices
+ * reached their limit, and the right ventricle lost 44 %. Drawn */
+const SLICE_LOSS_MAX_DRAWN = 0.92, GAIN_DRAWN: [number, number] = [0.7, 3.5];
+/** The ventricles' moves are read from each cavity's slices, about the slice's middle. Slice by slice (SLICE_DRAWN apart)
+ * the middle of the right ventricle's crescent jumps where the slices reach the tricuspid valve (by about 20 mm within
+ * 4 mm of the axis on the male heart: the valve's leaflets close one slice off and the next is cut through the ring), and a
+ * move turned about a middle that jumps folds space there (found by pipeline/heart/landmarks.py's Jacobian check: least
+ * about −10 over the tricuspid valve in exercise before round 14). So the move is read from the cavity in slabs this
+ * thick instead: each slab's area is the mean of its slices' and its middle their area-weighted mean (the middle of the
+ * slab's free space), with Gaussian weights of this standard deviation along the axis. The volumes measured are not
+ * changed by it. Drawn: metres */
+const SLAB_SIGMA_DRAWN = 0.004;
+/**
+ * Nothing in the heart passes through anything: the map p → p + k·(ventricles' field) + a·(atria's field) must not fold
+ * space (its Jacobian determinant above zero) at any share either field is applied with. The ventricles' move, blended
+ * from two chambers' slice models, the atria's, blended from two centres, both let go outside the heart and held at the
+ * pericardium's floor and rims, change quickly in places (where two chambers' moves meet, at the valve rings, just
+ * outside the walls); there the space folded (least determinant over the scanned heart's vertices −10.2, over the
+ * landmarks −4.9, before round 14). So once both fields are worked out, the lattice is smoothed where it folds: every
+ * lattice cell whose determinant, read at its eight corners as the shader's reading between the points gives it there,
+ * falls below FOLD_MIN_DRAWN at any of the shares tried (the largest share of the ventricles' field any state uses, alone
+ * and with the atria's field at its largest either way; half of it with the atria at their largest; the atria's field
+ * alone either way) has its corners moved FOLD_STEP_DRAWN of the way to the mean of their six neighbours, both fields
+ * alike, and the cells round them are checked again; at most FOLD_ROUNDS_DRAWN rounds, or until FOLD_STALL_DRAWN rounds
+ * bring no fewer cells. Points held still at the sac's rims stay still; the floor's hold is not put back (the pericardium
+ * check, pipeline/heart/pericardium.py, still finds nothing crossing the sac). Drawn (a margin above 0, the share of a
+ * step, two limits)
+ */
+const FOLD_MIN_DRAWN = 0.05, FOLD_STEP_DRAWN = 1, FOLD_ROUNDS_DRAWN = 300, FOLD_STALL_DRAWN = 5;
 /**
  * The pericardium holds the beating heart. Its fibrous layer is fused to the central tendon of the diaphragm below and
  * to the great vessels where they leave it, and it does not move with the beat (Omole, Nassereddin and Launico, Anatomy,
@@ -314,10 +348,22 @@ function guessCavity(F: Frame, P: Float32Array): Cavity | null {
   for (let k = 0; k < n; k++) { const z = (k + 0.5) / n; A[k] = Math.PI * (R * Math.sin(Math.PI * 0.5 * Math.min(1, z / 0.7))) ** 2; }
   return finish(A, cx, cy, F.L / n, false);
 }
+/** the cavity read in slabs of SLAB_SIGMA_DRAWN: each slice's area the Gaussian-weighted mean of the slices', its middle their area-weighted mean (its volume kept as measured) */
+function slabs(C: Cavity): Cavity {
+  const n = C.A.length, A = new Float32Array(n), cx = new Float32Array(n), cy = new Float32Array(n), reach = Math.ceil((3 * SLAB_SIGMA_DRAWN) / C.dz);
+  for (let k = 0; k < n; k++) {
+    let w = 0, a = 0, sx = 0, sy = 0;
+    for (let j = Math.max(0, k - reach); j <= Math.min(n - 1, k + reach); j++) { const g = Math.exp(-0.5 * (((j - k) * C.dz) / SLAB_SIGMA_DRAWN) ** 2); w += g; a += g * C.A[j]; sx += g * C.A[j] * C.cx[j]; sy += g * C.A[j] * C.cy[j]; }
+    A[k] = a / w; cx[k] = a > 0 ? sx / a : C.cx[k]; cy[k] = a > 0 ? sy / a : C.cy[k];
+  }
+  return { ...C, A, cx, cy };
+}
 const profile = (C: Cavity, X: Float32Array, z: number) => { const f = clamp(z / C.dz - 0.5, 0, X.length - 1), i = Math.min(X.length - 2, Math.floor(f)); return X[i] + (X[i + 1] - X[i]) * (f - i); };
 
 interface Ventricle {
   F: Frame; C: Cavity; exc: number;
+  /** the cavity read in slabs (SLAB_SIGMA_DRAWN): what the move is worked out from */
+  M: Cavity;
   /** a correction to the cavity's loss, so that the moved meshes lose the fraction asked for (the lattice blurs the move a little: see `measure`); and the fraction they then lose, measured, or null where it cannot be */
   gain: number; lost: number | null;
 }
@@ -329,15 +375,18 @@ interface Ventricle {
  * where k is the area lost over π and s the shortening (so the wall, and the volume about the axis, are kept).
  */
 function systole(V: Ventricle, p: Vec3, k: number, out: Vec3) {
-  const { F, C } = V, [x, y, z] = local(F, p[0], p[1], p[2]), L = F.L;
+  const { F, M: C } = V, [x, y, z] = local(F, p[0], p[1], p[2]), L = F.L;
   const reach = z > L ? 1 - smooth(0, BASE_REACH_DRAWN, z - L) : z < 0 ? 1 - smooth(0, 0.01, -z) : 1;
   if (reach <= 0) return;
   const zc = clamp(z, 0, L), s = 1 - ((V.exc / L) * reach);
   const dz = z > L ? -V.exc * reach : z < 0 ? 0 : -(V.exc / L) * z;
   const A = profile(C, C.A, zc), mx = profile(C, C.cx, zc), my = profile(C, C.cy, zc);
-  const kk = Math.min(0.92, EF_REST * V.gain) * (A / Math.PI) * reach, ri2 = A / Math.PI, rx = x - mx, ry = y - my, r2 = rx * rx + ry * ry, r = Math.sqrt(r2);
+  // the loss asked of each slice; what is past the most a slice can lose is taken as the inward move made larger (never
+  // past the slice's middle), the descent and any outward move left as they are
+  const ask = EF_REST * V.gain, inward = ask > SLICE_LOSS_MAX_DRAWN ? ask / SLICE_LOSS_MAX_DRAWN : 1;
+  const kk = Math.min(SLICE_LOSS_MAX_DRAWN, ask) * (A / Math.PI) * reach, ri2 = A / Math.PI, rx = x - mx, ry = y - my, r2 = rx * rx + ry * ry, r = Math.sqrt(r2);
   let dr = 0;
-  if (r > 1e-6) { const n2 = r2 >= ri2 ? (r2 - kk) / s : ri2 > 0 ? r2 * ((ri2 - kk) / s) / ri2 : r2; dr = Math.sqrt(Math.max(0, n2)) - r; }
+  if (r > 1e-6) { const n2 = r2 >= ri2 ? (r2 - kk) / s : ri2 > 0 ? r2 * ((ri2 - kk) / s) / ri2 : r2; dr = Math.sqrt(Math.max(0, n2)) - r; if (dr < 0) dr = Math.max(-r, dr * inward); }
   const ux = r > 1e-6 ? rx / r : 0, uy = r > 1e-6 ? ry / r : 0;
   for (let a = 0; a < 3; a++) out[a] += k * (F.e1[a] * ux * dr + F.e2[a] * uy * dr + F.a[a] * dz);
 }
@@ -350,7 +399,7 @@ function systole(V: Ventricle, p: Vec3, k: number, out: Vec3) {
  * the ventricles' field turns about the left ventricle's axis: the right ventricle is wrapped round the left and goes with it.
  */
 function twist(V: Ventricle, p: Vec3, k: number, out: Vec3) {
-  const { F, C } = V, [x, y, z] = local(F, p[0], p[1], p[2]), L = F.L;
+  const { F, M: C } = V, [x, y, z] = local(F, p[0], p[1], p[2]), L = F.L;
   const reach = z > L ? 1 - smooth(0, BASE_REACH_DRAWN, z - L) : z < 0 ? 1 - smooth(0, 0.01, -z) : 1;
   if (reach <= 0) return;
   const zc = clamp(z, 0, L), h = zc / L, ri = Math.sqrt(profile(C, C.A, zc) / Math.PI), mx = profile(C, C.cx, zc), my = profile(C, C.cy, zc);
@@ -397,6 +446,85 @@ function readLattice(F: Float32Array, lo: Vec3, hi: Vec3, dims: [number, number,
 }
 /** at most about n of the points, evenly taken */
 const thin = (P: Float32Array, n: number) => { const c = P.length / 3; if (c <= n) return P; const step = c / n, out = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const k = Math.floor(i * step) * 3; out[i * 3] = P[k]; out[i * 3 + 1] = P[k + 1]; out[i * 3 + 2] = P[k + 2]; } return out; };
+
+/**
+ * Where a lattice of moves (several fields, each applied with its own share) would fold space, smooth it until it does
+ * not (FOLD_MIN_DRAWN, FOLD_STEP_DRAWN, FOLD_ROUNDS_DRAWN above). A cell's determinant is read at its eight corners from
+ * its edges, as the shader's reading between the points gives it there; `shares` are the combinations of shares tried;
+ * `keep(o)` holds a point still where it must be. Returns the cells found folding, the rounds
+ * taken, the cells still below the margin and the least determinant left.
+ */
+function unfold(F: Float32Array[], shares: number[][], dims: [number, number, number], step: Vec3, keep: (o: number) => void) {
+  const [nx, ny, nz] = dims, cut = 1 - Math.cbrt(FOLD_MIN_DRAWN), nf = F.length, g = new Float64Array(nf * 36), m = new Float64Array(9);
+  const most = F.map((_, f) => Math.max(...shares.map((s) => Math.abs(s[f]))));
+  // the least determinant of a cell over its corners and the shares (Infinity: certainly above the margin)
+  const cell = (i: number, j: number, k: number, enough = -Infinity) => {
+    let bound = 0;
+    for (let f = 0; f < nf; f++) {
+      const V = F[f]; let big = 0;
+      for (let e = 0; e < 4; e++) {
+        const b = e & 1, c = e >> 1;
+        // x edges at (j+b, k+c), y edges at (i+b, k+c), z edges at (i+b, j+c)
+        const x0 = (((k + c) * ny + j + b) * nx + i) * 3, y0 = (((k + c) * ny + j) * nx + i + b) * 3, z0 = ((k * ny + j + c) * nx + i + b) * 3;
+        for (let a = 0; a < 3; a++) {
+          const gx = (V[x0 + 3 + a] - V[x0 + a]) / step[0], gy = (V[y0 + nx * 3 + a] - V[y0 + a]) / step[1], gz = (V[z0 + nx * ny * 3 + a] - V[z0 + a]) / step[2];
+          g[f * 36 + e * 3 + a] = gx; g[f * 36 + 12 + e * 3 + a] = gy; g[f * 36 + 24 + e * 3 + a] = gz;
+          big = Math.max(big, Math.abs(gx), Math.abs(gy), Math.abs(gz));
+        }
+      }
+      bound += 3 * big * most[f];
+    }
+    if (bound < cut) return Infinity;                                     // det(I + E) ≥ (1 − ‖E‖)³
+    let least = Infinity;
+    for (let corner = 0; corner < 8; corner++) {
+      const a = corner & 1, b = (corner >> 1) & 1, c = corner >> 2, ex = (b + 2 * c) * 3, ey = 12 + (a + 2 * c) * 3, ez = 24 + (a + 2 * b) * 3;
+      for (const s of shares) {
+        m.fill(0); m[0] = m[4] = m[8] = 1;                                // m[row * 3 + col]: row the component, col the direction
+        for (let f = 0; f < nf; f++) { const w = s[f], o = f * 36; if (!w) continue; for (let r = 0; r < 3; r++) { m[r * 3] += w * g[o + ex + r]; m[r * 3 + 1] += w * g[o + ey + r]; m[r * 3 + 2] += w * g[o + ez + r]; } }
+        const d = m[0] * (m[4] * m[8] - m[5] * m[7]) - m[1] * (m[3] * m[8] - m[5] * m[6]) + m[2] * (m[3] * m[7] - m[4] * m[6]);
+        if (d < least) { least = d; if (d < enough) return d; }
+      }
+    }
+    return least;
+  };
+  let bad: number[] = [];
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) if (cell(i, j, k, FOLD_MIN_DRAWN) < FOLD_MIN_DRAWN) bad.push((k * ny + j) * nx + i);
+  const found = bad.length, mark = new Int32Array(nx * ny * nz), tmp: number[] = [];
+  let round = 0, fewest = Infinity, since = 0;
+  for (; round < FOLD_ROUNDS_DRAWN && bad.length && since < FOLD_STALL_DRAWN; round++) {
+    // the corners of the folding cells, each moved part of the way to the mean of its six neighbours
+    const pts: number[] = [], stamp = round + 1;
+    for (const ci of bad) {
+      const i = ci % nx, j = Math.floor(ci / nx) % ny, k = Math.floor(ci / (nx * ny));
+      for (let c = k; c <= k + 1; c++) for (let b = j; b <= j + 1; b++) for (let a = i; a <= i + 1; a++) {
+        if (a < 1 || b < 1 || c < 1 || a > nx - 2 || b > ny - 2 || c > nz - 2) continue;
+        const o = (c * ny + b) * nx + a; if (mark[o] !== stamp) { mark[o] = stamp; pts.push(o); }
+      }
+    }
+    tmp.length = 0;
+    for (const V of F) for (const o of pts) for (let a = 0; a < 3; a++) {
+      const n6 = (V[(o - 1) * 3 + a] + V[(o + 1) * 3 + a] + V[(o - nx) * 3 + a] + V[(o + nx) * 3 + a] + V[(o - nx * ny) * 3 + a] + V[(o + nx * ny) * 3 + a]) / 6;
+      tmp.push(V[o * 3 + a] + FOLD_STEP_DRAWN * (n6 - V[o * 3 + a]));
+    }
+    let t = 0;
+    for (const V of F) for (const o of pts) for (let a = 0; a < 3; a++) V[o * 3 + a] = tmp[t++];
+    for (const o of pts) keep(o);
+    // the cells round the points moved, checked again
+    const next: number[] = [], seen = -stamp;
+    for (const o of pts) {
+      const i = o % nx, j = Math.floor(o / nx) % ny, k = Math.floor(o / (nx * ny));
+      for (let c = k - 1; c <= k; c++) for (let b = j - 1; b <= j; b++) for (let a = i - 1; a <= i; a++) {
+        if (a < 0 || b < 0 || c < 0 || a > nx - 2 || b > ny - 2 || c > nz - 2) continue;
+        const ci = (c * ny + b) * nx + a; if (mark[ci] === seen) continue; mark[ci] = seen;
+        if (cell(a, b, c, FOLD_MIN_DRAWN) < FOLD_MIN_DRAWN) next.push(ci);
+      }
+    }
+    bad = next;
+    if (bad.length < fewest) { fewest = bad.length; since = 0; } else since++;
+  }
+  let least = Infinity; for (const ci of bad) least = Math.min(least, cell(ci % nx, Math.floor(ci / nx) % ny, Math.floor(ci / (nx * ny))));
+  return { found, rounds: round, left: bad.length, least };
+}
 
 type Surf = { positions: Float32Array; index: ArrayLike<number> };
 /** the rims of a surface: the vertices on edges that only one triangle uses (where the sac is open round a vessel) */
@@ -469,7 +597,7 @@ function measure(ctx: BodyCtx): Heart | null {
   const lvC = (ctx.surfaces && cavity(lvF, surf(LV_REFS))) || guessCavity(lvF, cat(LV, SEP)), rvC = (ctx.surfaces && cavity(rvF, surf(RV_REFS))) || guessCavity(rvF, RV);
   if (!lvC || !rvC) return null;
   let laVol: number | null = null, atrGain: number | null = null;
-  const lv: Ventricle = { F: lvF, C: lvC, exc: MAPSE, gain: 1, lost: null }, rv: Ventricle = { F: rvF, C: rvC, exc: Math.min(TAPSE, 0.4 * rvF.L), gain: 1, lost: null };
+  const lv: Ventricle = { F: lvF, C: lvC, M: slabs(lvC), exc: MAPSE, gain: 1, lost: null }, rv: Ventricle = { F: rvF, C: rvC, M: slabs(rvC), exc: Math.min(TAPSE, 0.4 * rvF.L), gain: 1, lost: null };
   // the lattice over the whole heart, with room for the fields to fall to nothing
   const heartAll = pts('Heart.g'), all = heartAll.length >= 9 ? heartAll : cat(LV, RV, LA, RA);
   const lo: Vec3 = [Infinity, Infinity, Infinity], hi: Vec3 = [-Infinity, -Infinity, -Infinity];
@@ -494,9 +622,13 @@ function measure(ctx: BodyCtx): Heart | null {
   const kAtrUp = 1 - Math.cbrt(1 - LA_AEF), kAtrDown = 1 - Math.cbrt(1 / (1 - LA_TEF));
   /** a soft maximum and minimum (never past the bound: the move is taken away smoothly as it nears it) */
   const smax = (a: number, b: number, e: number) => (a + b + Math.sqrt((a - b) ** 2 + e * e)) / 2, smin = (a: number, b: number, e: number) => -smax(-a, -b, e);
-  let floorHeld = 0, pinned = 0;
+  let floorHeld = 0, pinned = 0, folds = { found: 0, rounds: 0, left: 0, least: Infinity };
+  // the lattice points held still where the sac is fused to the vessels: kept still where the fold check smooths round them
+  const held = new Uint8Array(nx * ny * nz);
+  const shares = [[kVent, kAtrDown], [kVent, 0], [kVent, kAtrUp], [kVent / 2, kAtrDown], [0, kAtrDown], [0, kAtrUp]];
+  const keep = (c: number) => { if (held[c]) for (let a = 0; a < 3; a++) vent[c * 3 + a] = atria[c * 3 + a] = 0; };
   const fill = () => {
-    floorHeld = 0; pinned = 0;
+    floorHeld = 0; pinned = 0; held.fill(0); vent.fill(0); atria.fill(0);
     for (let iz = 1; iz < nz - 1; iz++) for (let iy = 1; iy < ny - 1; iy++) for (let ix = 1; ix < nx - 1; ix++) {
       const c = (iz * ny + iy) * nx + ix, o = c * 3, carry = 1 - smooth(CARRY_DRAWN, LET_GO_DRAWN, Math.min(dLV[c], dRV[c], dLA[c], dRA[c]));
       if (carry <= 0) continue;
@@ -504,6 +636,7 @@ function measure(ctx: BodyCtx): Heart | null {
       // held where the sac is fused to the vessels
       const pin = dRim ? smooth(PIN_NEAR_DRAWN, PIN_FAR_DRAWN, dRim[c]) : 1;
       if (pin < 1) pinned++;
+      if (pin <= 0) held[c] = 1;
       // the ventricles: each one's move, blended by nearness
       const wl = w4v(dLV[c]), wr = w4v(dRV[c]), W = wl + wr;
       const outflow = dPV ? 1 - (1 - OUTFLOW_DRAWN.share) * (1 - smooth(OUTFLOW_DRAWN.near, OUTFLOW_DRAWN.far, dPV[c])) : 1;
@@ -529,20 +662,22 @@ function measure(ctx: BodyCtx): Heart | null {
         if (rd > -Infinity) atria[o + 1] = smin(atria[o + 1], rd / kAtrDown, 0.0005 / -kAtrDown);
       }
     }
+    folds = unfold([vent, atria], shares, dims, step, keep);
   };
   fill();
   // The check: the meshes that bound each cavity, moved by the field as the shader moves them (read between the lattice's
   // points), measured again. Read between its points the field is a little blurred, so the cavity loses less than asked:
-  // the loss across the axis is scaled up to make up for it, once, and the result measured and kept for the note.
+  // the loss across the axis is scaled up to make up for it, twice (the fold check's smoothing takes a little more off
+  // the first time), and the result measured and kept for the note.
   if (ctx.surfaces) {
     const moved = (refs: string[]) => surf(refs).map((x) => { const P = Float32Array.from(x.positions); for (let i = 0; i < P.length; i += 3) { const d = readLattice(vent, lo, hi, dims, P[i], P[i + 1], P[i + 2]); P[i] += d[0]; P[i + 1] += d[1]; P[i + 2] += d[2]; } return { positions: P, index: x.index }; });
     const loss = (V: Ventricle, refs: string[]) => { const C = cavity(V.F, moved(refs)); return C ? 1 - C.volume / V.C.volume : null; };
-    for (let pass = 0; pass < 2; pass++) {
+    for (let pass = 0; pass < 3; pass++) {
       const l = loss(lv, LV_REFS), r = loss(rv, RV_REFS);
       lv.lost = l; rv.lost = r;
-      if (pass) break;
-      if (l && l > 0.05) lv.gain = clamp(EF_REST / l, 0.7, 1.6);
-      if (r && r > 0.05) rv.gain = clamp(EF_REST / r, 0.7, 1.6);
+      if (pass === 2) break;
+      if (l && l > 0.05) lv.gain = clamp((lv.gain * EF_REST) / l, GAIN_DRAWN[0], GAIN_DRAWN[1]);
+      if (r && r > 0.05) rv.gain = clamp((rv.gain * EF_REST) / r, GAIN_DRAWN[0], GAIN_DRAWN[1]);
       fill();
     }
     // the left atrium, measured the same way (its wall, the mitral valve and the four pulmonary veins close each slice),
@@ -552,7 +687,8 @@ function measure(ctx: BodyCtx): Heart | null {
     const laF = frameOf(mv, roof), c0 = cavity(laF, surf(LA_REFS)), c1 = c0 ? cavity(frameOf(shift(mv), shift(roof)), moved(LA_REFS)) : null;
     if (c0 && c1 && c0.volume > 5) { laVol = c0.volume; atrGain = c1.volume / c0.volume; }
     console.info(`heartbeat: pericardium ${sac.length ? `${rimP.length / 3} rim points, ${pinned} lattice points held near them, ${floorHeld} held off its floor` : 'not loaded: the heart is not held by it'}`);
-    console.info(`heartbeat: left atrium ${c0 ? Math.round(c0.volume) : '?'} mL as built, ×${atrGain?.toFixed(3) ?? '?'} by the base's descent; left ventricle lost ${lv.lost !== null ? Math.round(lv.lost * 100) : '?'} %`);
+    console.info(`heartbeat: fold check: ${folds.found} lattice cells folding or near it, smoothed in ${folds.rounds} rounds; ${folds.left} left (least determinant ${folds.least === Infinity ? 'none' : folds.least.toFixed(2)})`);
+    console.info(`heartbeat: left atrium ${c0 ? Math.round(c0.volume) : '?'} mL as built, ×${atrGain?.toFixed(3) ?? '?'} by the base's descent; left ventricle lost ${lv.lost !== null ? Math.round(lv.lost * 100) : "?"} %, right ${rv.lost !== null ? Math.round(rv.lost * 100) : "?"} % (gains ${lv.gain.toFixed(2)}, ${rv.gain.toFixed(2)})`);
   }
   // the impulse's landmarks: the SA node; the AV node; the bundle of His; the atria spread from the SA node, across both,
   // along the line to their farthest point, at the speed that brings the impulse to the AV node in the published time

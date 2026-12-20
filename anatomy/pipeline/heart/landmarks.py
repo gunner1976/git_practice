@@ -39,7 +39,8 @@ How each is placed (all in the app's frame, metres; every size is a constant bel
   * The beat: the heartbeat moves every vertex of the heart by its two fields (heartbeat.ts), these parts included (they
     are heart, ligament or vein tissue, which its fields move). `check()` moves them and the scanned walls with the
     app's own fields (fields.ts) at every moment of every state, and measures how close each part comes to crossing the
-    wall it must stay behind.
+    wall it must stay behind. `jacobian()` measures whether the beat's map folds space (its least Jacobian determinant)
+    over each part, over the scanned heart's own meshes and over the stubs of its vessels.
 """
 import json, os, sys, time
 import numpy as np, trimesh
@@ -736,11 +737,11 @@ def check(parts, beat, G, sdf, report=print, reach=0.02, spacing=0.0004, near=0.
 def jacobian(beat, pts, report=print, label=''):
     """the least determinant of the map p -> p + move(p) over the points given, at every moment: above zero, the map does not fold space (nothing passes through anything)"""
     h = 0.0005; worst = np.inf
-    E = np.eye(3) * h
+    E = np.eye(3) * h; pts = np.asarray(pts, float)
     M0 = beat.read(pts); Mx = [beat.read(pts + E[a]) for a in range(3)]
+    G = [np.stack([(Mx[a][f] - M0[f]) / h for a in range(3)], 2) for f in range(len(M0))]   # each field's gradient, once
     for pr in beat.pairs:
-        D0 = pr[0] * M0[0] + pr[1] * M0[1]
-        J = np.stack([(pr[0] * Mx[a][0] + pr[1] * Mx[a][1] - D0) / h for a in range(3)], 2) + np.eye(3)
+        J = sum(p * g for p, g in zip(pr, G)) + np.eye(3)
         dj = np.linalg.det(J)
         if dj.min() < worst: worst = float(dj.min()); where = pts[np.argmin(dj)]; at = pr
     report(f'the beat\'s map over {label}: least Jacobian determinant {worst:.3f} over all moments (above 0: no folding), at {np.round(mm(where)).tolist()} mm, factors {np.round(at, 3).tolist()}')
@@ -926,7 +927,11 @@ def main(work, install=False):
         P = P2
         res = check(P, beat, G, sdf)
     jac = {k: jacobian(beat, np.asarray(vf[0]), label=k) for k, vf, _ in P}
-    json.dump({'parts': res, 'least_jacobian': jac, 'moments': len(beat.pairs)}, open(os.path.join(work, 'landmarks_check.json'), 'w'), indent=1)
+    # and over the scanned heart itself and the stubs of its vessels (both fields move heart, artery and vein tissue)
+    scanned = {k: jacobian(beat, v, label='the scanned ' + k) for k, (v, f) in list(H.items()) + list(V.items())}
+    k = min(scanned, key=scanned.get)
+    print(f'over the scanned heart and its vessels ({len(scanned)} meshes): least Jacobian determinant {scanned[k]:.3f} ({k}); {sum(x <= 0 for x in scanned.values())} meshes fold')
+    json.dump({'parts': res, 'least_jacobian': jac, 'least_jacobian_scanned': scanned, 'moments': len(beat.pairs)}, open(os.path.join(work, 'landmarks_check.json'), 'w'), indent=1)
     np.savez_compressed(os.path.join(work, 'landmarks.npz'), **{k + '|v': v for k, (v, f), _ in P}, **{k + '|f': f for k, (v, f), _ in P})
     write(work, H, P, sinfo, A, Vn, res, install)
 

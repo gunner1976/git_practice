@@ -866,19 +866,71 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   At the end of systole the base has come down towards the apex by the measured annular excursion (MAPSE 14.4 mm,
   TAPSE 20.7 mm, MRI: Andre et al. 2012; "the apex is relatively stationary": Wang et al. 2023), and each slice has
   lost the ejected fraction of its cavity while the wall keeps its volume (r'² = (r² − k)/s), so the wall thickens and
-  the endocardium moves in further than the epicardium. The two ventricles' moves are blended by nearness; above the
+  the endocardium moves in further than the epicardium. Since round 14 the move is read from the cavity in slabs rather
+  than single 1.5 mm slices (Gaussian weights along the axis, σ = `SLAB_SIGMA_DRAWN`, 4 mm: each slab's area the mean of
+  its slices', its middle their area-weighted mean; the volumes measured are not changed): where the slices reach the
+  tricuspid valve the middle of the right ventricle's crescent jumped about 20 mm within 4 mm of the axis, and a move
+  turned about a middle that jumps folds space. The two ventricles' moves are blended by nearness; above the
   base the atria and the roots of the great vessels are pulled down with it, fading over 3 cm. Read between the
   lattice's points the move is a little blurred, so the build moves the meshes as the shader will, measures the cavities
-  again, scales the loss across the axis once to make up, and keeps the measured result for the note (on the male body
-  the left ventricle then loses 57 % at the end of a resting systole, against the 58 % asked; the ventricular walls'
-  volumes change by 1 to 6 %, and the atria are stretched as the base pulls them down, as they are in life). Each field
+  again, scales the loss across the axis to make up (twice since round 14, because the fold check below takes a little
+  more off the first time), and keeps the measured result for the note (on the male body the left ventricle then loses
+  58 % at the end of a resting systole, as asked; the right ventricle loses 49 % (44 % before
+  round 14; normal by cardiac MRI is about 45 to 60 %), and the ventricular walls' volumes change by 3 % or less (left
+  +3.0, right −2.4, septum +3.0 %, measured on the exported meshes); the atria are stretched as the base pulls them
+  down, as they are in life). The right ventricle needs a large scale-up: asked the resting fraction, its crescent loses
+  only about 22 % on the moved meshes (the septum moves with the left ventricle; the outflow tract and the part of the
+  tricuspid ring near the sac's rims are held). A slice may lose at most `SLICE_LOSS_MAX_DRAWN` (92 %) of its area;
+  where the scale-up asks more (it is bounded by `GAIN_DRAWN`, 0.7 to 3.5; 3.34 for the right ventricle here, 1.42 for
+  the left), the rest is taken as a larger inward move of the wall, never past the slice's middle; the base's descent is
+  not enlarged (the tricuspid ring comes down 11.7 mm on average, at most 20.0 mm, against the 20.7 mm TAPSE), and
+  nothing is moved further outwards (doing so carried the front of the heart up to 2 mm through the sac). Each field
   blends two chambers' moves by nearness; since round 13 the weights level off within `ATRIA_BLEND_DRAWN` (10 mm) of both
   atria and `VENT_BLEND_DRAWN` (6 mm) of both ventricles, because a blend by nearness alone switched from one chamber's move
   to the other's within one 3 mm lattice step and so folded space where the chambers lie back to back: at the atria's
   fullest the two septal walls passed through each other by about 9 mm (found by `pipeline/heart/landmarks.py`, which
-  measures the map's Jacobian). Folds remain in the ventricles' field (the least Jacobian over the scanned walls is about
-  -7.7 near the front of the tricuspid ring in exercise, -1 or better elsewhere): the right ventricle's slice-by-slice model
-  fits its crescent poorly there; they are inside the heart and not visible from outside. The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
+  measures the map's Jacobian). **No folds (round 14).** Folds remained after that in both fields: least Jacobian −10.2
+  over the tricuspid valve and −7.7 over the right ventricle's wall in exercise (the slice middle's jump above), −2.8 over
+  the right atrium and −2.3 over the mitral valve where the atria's field, let go outside the heart or blended between the
+  chambers, changes within a few millimetres, and −4.9, −0.56 and −0.51 over the landmarks inside the right heart. Besides
+  the slabs, both fields now pass a fold check when they are built (`unfold()` in `heartbeat.ts`): every cell of the 3 mm
+  lattice whose Jacobian determinant, read at its eight corners as the shader reads between the points, falls below
+  `FOLD_MIN_DRAWN` (0.05) at any of six combinations of shares (the ventricles' field at the largest share any state uses,
+  1.39 in exercise, alone and with the atria's field at its largest either way; half of it with the atria at their
+  fullest; the atria's field alone either way) has its corners replaced by the mean of their six neighbours
+  (`FOLD_STEP_DRAWN` 1), both fields alike, and the cells round them are checked again, until none is left (at most
+  `FOLD_ROUNDS_DRAWN` 300 rounds, or `FOLD_STALL_DRAWN` 5 rounds without progress). On the male heart about 7,700 of
+  148,000 cells are smoothed, in about 80 rounds, and none is left; points held still at the sac's rims stay still, the
+  floor's hold is not put back (the pericardium check, under "The pericardium", still finds nothing crossing the sac). It adds about 1 s to the
+  heartbeat's build (2.6 s against 1.5 s in a headless browser with software WebGL; once, when the circulatory view
+  opens). Measured by `landmarks.py jacobian()`, now also over every scanned mesh of the heart and the stubs of its
+  vessels, at all 1,306 moments of every state (finite differences of 0.5 mm at every vertex):
+
+  | Least Jacobian determinant over all moments | before round 14 | round 14 |
+  |---|---|---|
+  | Trabeculae carneae of the right ventricle | −4.94 | 0.06 |
+  | Crista supraventricularis | −0.56 | 0.12 |
+  | Opening of the coronary sinus | −0.51 | 0.59 |
+  | Septomarginal trabecula | 0.14 | 0.11 |
+  | Trabeculae carneae of the left ventricle | 0.05 | 0.06 |
+  | The other 9 landmarks | 0.28 to 0.87 | 0.38 to 0.91 |
+  | Tricuspid valve | −10.15 | 0.06 |
+  | Right ventricle | −7.67 | 0.05 |
+  | Chordae of the tricuspid valve | −5.32 | 0.05 |
+  | Coronary sinus; middle cardiac vein | −3.04; −2.29 | 0.28; 0.22 |
+  | Right atrium; left atrium | −2.81; −2.18 | 0.29; 0.38 |
+  | Mitral valve | −2.26 | 0.06 |
+  | Pulmonary valve; right coronary artery | −1.33; −1.22 | 0.60; 0.07 |
+  | Left ventricle; septum | −1.02; −0.79 | 0.08; 0.06 |
+  | 8 more scanned meshes that folded (aortic valve, anterior papillary muscle of the right ventricle, left bundle branch, SA and AV nodal arteries, septal branches of the posterior interventricular artery, anterior interventricular artery, ascending aorta) | −0.76 to −0.04 | 0.05 to 0.53 |
+  | All 43 scanned meshes and vessel stubs | −10.15 (20 fold) | 0.05 (none folds) |
+
+  The least values left, about 0.05, are inside the ventricles in exercise: the slices' middles are drawn in towards the
+  axis so far (each ventricle's loss is scaled up, the left's 1.42 times and the right's 3.34, and the exercise beat
+  applies the field 1.39 times) that
+  what lies in the cavity (papillary muscles, chordae, the inner trabeculae) is squeezed to about a twentieth of its
+  volume at the end of an exercise systole; nothing is turned inside out, but those parts are not drawn keeping their
+  volume. The same field twists the ventricles (see "Living motion" below). A second `field` moves the atria through the measured phases of the left atrium (see below). The curve of the
   ventricles' field is the share of the end-diastolic volume ejected, over the resting fraction, so the picture moves
   further in exercise and less in heart failure.
 - **Held by the pericardium.** The fibrous pericardium is fused to the central tendon of the diaphragm and to the great
@@ -2700,7 +2752,10 @@ Neither the Z-Anatomy atlas nor BodyParts3D 4.0 has a pericardium, so it is mode
   two states of blood round the body repeat the resting and the exercise beat): none crosses the sac, in any state; the
   closest any comes is 0.5 mm inside it. The fields are made by `pipeline/heart/fields.ts`, which builds the app's own
   `heartbeat.ts` in node from the exported meshes (the same code the app runs; its lattices matched those
-  `sweep_probe.js` took from the running app), and the check is `checks()` in `pericardium.py`. Before this round the same check, on the beat
+  `sweep_probe.js` took from the running app), and the check is `checks()` in `pericardium.py`. Round 14 (the fold
+  check and the slabs, under the heartbeat) changed the beat but not the sac: `checks()` run on the round-14 fields
+  against the installed sac's own field (all 1,306 moments) still finds 0 of 43 structures crossing it (the
+  closest now the right atrium, 0.21 mm inside, against 0.5 mm before), so the sac and its sweep cache were not rebuilt. Before this round the same check, on the beat
   as it then was against the sac as it then was, found 23 of 43 structures crossing: the pulmonary trunk by 37 mm, the
   left atrium 25 mm, the right atrium and right superior pulmonary vein 15 mm, the inferior vena cava 13 mm, the right
   ventricle's underside 13 mm (through the floor and into the diaphragm, where the base's descent along the long axis
@@ -2764,7 +2819,21 @@ entries. Every size is a constant in the script with its source, or ends in `_DR
   18 of the 644 vertices of the left auricle's pectinate muscles went up to 0.48 mm past the left atrium's epicardium and 3 of
   the 2,974 of the interatrial septum up to 0.24 mm into the left atrial lining). One still crosses a little: 5 of the 868
   vertices of the septomarginal trabecula, at its root on the thin front edge of the septum, reach up to 2.7 mm past the
-  septum's left face in exercise, where the ventricles' field itself nearly folds (least Jacobian over the band 0.14). This round also softened the heartbeat's blends
+  septum's left face in exercise, where the ventricles' field itself nearly folds (least Jacobian over the band 0.14).
+  **Round 14** took the folds out of the beat (see "How the heart moves": the least Jacobian over every part is now
+  0.05 or more, over the right ventricle's trabeculae 0.06 against −4.9, the crista supraventricularis 0.12 against −0.56
+  and the opening of the coronary sinus 0.59 against −0.51; the parts were not rebuilt). The same check on the shipped
+  parts with that beat: 11 of the 14 stay behind their walls at every moment; it reports the moderator band's root 2.6 mm
+  past the septum's left face (5 vertices), 2 vertices of the crista supraventricularis 0.9 mm past the right ventricle's
+  epicardium and 5 of the left auricle's ridges 0.09 mm past the left atrium's. The check measures along the normal of the
+  nearest of a chosen set of faces, which near the edge of that set (the septum's thin front edge, the ridge's sunken
+  base) can read a vertex beside a wall as past it. Tested against each wall as a closed mesh instead (in or out of the
+  moved wall at all 1,306 moments): none of the band's 868 vertices ever changes side of the septum or of the left
+  ventricle's wall (the reported root comes no nearer than 1.95 mm to the septum, and did not enter it with the old beat
+  either), and the vertices of the crista supraventricularis and of the left auricle's ridges nearest the reported points
+  never change side of the right ventricle's or the left atrium's wall (they come within 0.03 mm of its surface, on the
+  side they were sunk to). A map that does not fold
+  cannot carry one surface through another. Round 13 also softened the heartbeat's blends
   (see "How the heart moves"): before it the septal walls of the atria passed through each other by about 9 mm at the
   atria's fullest. The pericardium check (`pericardium.py`, run against the installed sac with the changed beat) still finds
   no structure crossing the sac in any state.
