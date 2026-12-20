@@ -2866,8 +2866,8 @@ perineal body, the bulbospongiosus, the greater vestibular gland and the externa
   vestibular gland touches it. Before, each was laid straight from 8 mm behind the glans, 37 mm front to back
   (41.7 mm along its middle line) and 12.4 mm across: on this body the glans lies only 43 mm in front of the back of the
   vaginal opening, so a bulb of the published length has to climb at its front, as in life. The glands moved back 5 mm
-  with them. Measured on the export: each bulb lies at least 2.7 mm under the skin and mucosa of the vulva and 4.0 mm
-  from the vagina; its front end meets the body of the clitoris (1 point of 302 inside it) and passes 1.8 mm from the crus.
+  with them. Measured on the export: each bulb lies at least 2.7 mm under the skin and mucosa of the vulva and, on the left, 4.0 mm
+  from the vagina (on the right it is not clear of it: the lower end of the scanned vagina lies about 6 mm right of the midline and runs through the right bulb, a known fault); its front end meets the body of the clitoris (1 point of 302 inside it) and passes 1.8 mm from the crus.
   The bulbospongiosus, rebuilt over them, is 66 mm long (54 before). The shipped bulbs and glands were replaced in
   `female.opt.glb` with `set-positions.mjs` (same triangles), from the same function the pipeline uses, the landmarks
   (glans, the urethral and vaginal openings) recovered from the shipped meshes to 0.003 mm.
