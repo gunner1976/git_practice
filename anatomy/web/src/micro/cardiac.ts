@@ -314,7 +314,7 @@ function beat(): Motion {
   const tFace = reach(XB), tWin = reach(NX);
   // every part is shortened together about the middle of the bundle, and thickened so that its volume stays the same
   const s = BEAT.SHORTENING_DRAWN, squeeze = (extra: Key[] = []): Key[] => ([...extra, { at: 0, scale: 1 }, { at: up(15), scale: 1 }, { at: up(BEAT.PEAK_SHORT_DRAWN), scale: [1 - s, 1 / Math.sqrt(1 - s), 1 / Math.sqrt(1 - s)] }, { at: up(BEAT.RELAXED_DRAWN), scale: 1 }] as Key[]).sort((a, b) => a.at - b.at);
-  const still = ['Cardiac muscle cell (myocyte)', 'Intercalated disc', 'Desmosome', 'Sarcolemma', 'T tubule', 'Myofibril', 'Z line', 'Mitochondrion', 'Nucleus', 'Capillary'];
+  const still = ['Cardiac muscle cell (myocyte)', 'Intercalated disc', 'Desmosome', 'Sarcolemma', 'T tubule', 'Myofibril', 'Z line', 'Mitochondrion', 'Nucleus', 'Purkinje fibre cell', 'Glycogen (Purkinje cell)', 'Capillary'];
   const flash = (from: number, to: number, c: Vec3): Key[] => [{ at: 0, color: c, tint: 0 }, { at: up(from), color: c, tint: 0 }, { at: up(from + 2), color: c, tint: 1 }, { at: up(to), color: c, tint: 1 }, { at: up(to + 20), color: c, tint: 0 }];
   // paths of the ions, in micrometres
   const OY = PY, OZ = PZ, face: Vec3[][] = Array.from({ length: 8 }, (_, k) => { const a = (k / 8) * Math.PI * 2 + 0.3, y = OY + Math.cos(a) * A * 0.55, z = OZ + Math.sin(a) * B * 0.55; return [[XB + 7, y, z], [XB - 6, y, z]] as Vec3[]; });
