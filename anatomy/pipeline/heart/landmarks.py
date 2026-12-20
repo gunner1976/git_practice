@@ -757,8 +757,8 @@ FOSSA_TEXT = (
     'the limbus, is the edge of the septum secundum. In about {pfo} % of adults the two never fuse: a patent foramen ovale, '
     'a slit under the upper rim of the fossa that opens when pressure in the right atrium rises (coughing, straining, '
     'releasing a Valsalva). Usually harmless, it can let a clot from a leg vein pass to the brain (a paradoxical embolism) and '
-    'is looked for after a stroke with no other cause. Measured in one study of 50 cadaveric hearts: about {t:.0f} by {v:.0f} mm (range {r0} '
-    'to {r1} mm across). Here it is drawn at {here0:.0f} by {here1:.0f} mm, the largest of that shape whose rim fits on this '
+    'is looked for after a stroke with no other cause. Measured sizes differ between series: about 15 by 13 mm (Joshi), 17 by 19 mm '
+    '(Kydd) and {t:.0f} by {v:.0f} mm (Kishve, 50 cadaveric hearts). Here it is drawn at {here0:.0f} by {here1:.0f} mm, within those, the largest of that shape whose rim fits on this '
     'scanned septum, with a floor {floor:.0f} mm thick (drawn: "thin" in the source).')
 LIMBUS_TEXT = (
     'The raised oval margin of the fossa ovalis on the right atrial side of the septum, the free edge of the septum '

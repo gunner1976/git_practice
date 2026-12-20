@@ -2733,7 +2733,7 @@ entries. Every size is a constant in the script with its source, or ends in `_DR
   thick at the median (each wall 2.8 and 3.2 mm, a 1.9 mm gap), against 6.0 to 7.4 mm by echocardiography. The fossa is a
   hole through it on the right down to a 1 mm floor on the left (drawn: "thin"), low on the septum (Gray's), with the
   measured shape (24.21 x 26.84 mm, range 12 to 26 x 14 to 28: Kishve and Motwani 2021, CC BY-NC) at the largest size whose
-  rim fits on this septum: 12.9 x 14.3 mm, at the small end of the range, and said so on its card. The limbus is a ridge round
+  rim fits on this septum: 12.9 x 14.3 mm, small against that series but within others it quotes (Kydd et al. 17 x 19.4 mm; Joshi et al. 14.5 x 12.6 mm), as its card says. The limbus is a ridge round
   it, missing below (Gray's). The card of the fossa explains the foramen ovale, its closure at birth and a patent foramen
   ovale (about 25 %: OpenStax 19.1; Sgarra et al. 2026, CC BY), and its way down the zoom ladder goes to the fetal circulation
   scene (and the real fetal heart beside it).
@@ -2760,12 +2760,11 @@ entries. Every size is a constant in the script with its source, or ends in `_DR
   its right face), by nearest points 0.4 mm apart on the moved faces. Vertices drawn past a wall at rest are moved back
   behind it (at most 0.5 mm for the ridges; 3 mm where the septum slab's smoothed edge and the band's root met curved
   faces), and so are those the beat carried past it (the left auricle's ridges, by up to 1 mm). The result is in the build log:
-  11 of the 14 parts stay behind their walls at every moment. Three still cross a little: 5 of the 868 vertices of the
-  septomarginal trabecula, at its root on the thin front edge of the septum, reach up to 2.7 mm past the septum's left face in
-  exercise, where the ventricles' field itself nearly folds (least Jacobian there about 0); 18 of the 644 vertices of the left
-  auricle's pectinate muscles go up to 0.48 mm past the left atrium's epicardium at the worst moment (measured before their last
-  1 mm move-back, not re-measured after it); and 3 of the 2,974 vertices of the interatrial septum go up to 0.24 mm into the
-  left atrial lining. This round also softened the heartbeat's blends
+  13 of the 14 parts stay behind their walls at every moment (the build log's second table, after the move-back; before it,
+  18 of the 644 vertices of the left auricle's pectinate muscles went up to 0.48 mm past the left atrium's epicardium and 3 of
+  the 2,974 of the interatrial septum up to 0.24 mm into the left atrial lining). One still crosses a little: 5 of the 868
+  vertices of the septomarginal trabecula, at its root on the thin front edge of the septum, reach up to 2.7 mm past the
+  septum's left face in exercise, where the ventricles' field itself nearly folds (least Jacobian over the band 0.14). This round also softened the heartbeat's blends
   (see "How the heart moves"): before it the septal walls of the atria passed through each other by about 9 mm at the
   atria's fullest. The pericardium check (`pericardium.py`, run against the installed sac with the changed beat) still finds
   no structure crossing the sac in any state.
