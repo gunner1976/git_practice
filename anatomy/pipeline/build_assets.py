@@ -26,6 +26,10 @@ For every organ system listed in config.json this script
 
 Everything is deterministic and repeatable; re-running only rebuilds what is
 requested. Run `npm run optimize` in web/ afterwards for Meshopt compression.
+Then `node scripts/bake-tissue.mjs` in web/ checks that every material slot's
+`tissue_<class>` is one its organ's manifest `tissues` lists (0 stale slots); when a
+class was corrected in config.json and the manifest without a re-export, `--write`
+bakes it into the shipped files without Blender (README, round 7 and round 13).
 """
 import argparse, json, math, os, re, sys, time, hashlib
 import numpy as np

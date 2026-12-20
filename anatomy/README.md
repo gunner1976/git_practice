@@ -54,6 +54,7 @@ python3 build_assets.py                      # all systems -> ../web/public/asse
 python3 build_assets.py --systems skeletal   # one system
 python3 build_assets.py --tiles-only         # just bake the tissue texture tiles
 cd ../web && npm install && npm run optimize # Meshopt-compressed *.opt.glb
+node scripts/bake-tissue.mjs                 # 0 stale tissue slots? (--write fixes them: see round 13 below)
 ```
 
 What the script does, per system (see the docstring for the full list):
@@ -82,10 +83,42 @@ corrected without a re-export (Blender is not in this environment): the same rul
 were replayed over the manifest's own record of each mesh, and only the entries
 whose class changes were rewritten (257 meshes, plus the six parts of the heart's
 conducting system, now heart muscle not nerve, and the ten in-house parts of the
-bony labyrinth, now bone not cartilage). The models still carry the old material
-on those slots; the loader treats a slot class that the manifest no longer lists
-for the organ as stale and gives it the organ's class and that class's own texture
-from the same file (`loader.ts`). A later re-export makes that path unused.
+bony labyrinth, now bone not cartilage). Until round 13 the models still carried the
+old material on those slots and the loader swapped it at run time. Round 13 baked
+the corrections into the shipped files without Blender (`web/scripts/bake-tissue.mjs`):
+267 primitives in six files now point at the right `tissue_<class>` material
+(skeletal 222: 220 muscle footprints "organ" to muscle, 2 fascia to muscle; muscular
+22; heart 6, nerve to heart; nervous 5; endocrine 2, organ to gland; inhouse 10,
+cartilage to bone). Only the JSON chunk changed (a primitive's material index, and
+one new plain `tissue_bone` material in `inhouse.glb`); the binary chunk, with the
+Meshopt geometry and the textures, is byte-for-byte the same, and the file sizes
+are unchanged (`inhouse.glb` +64 bytes). Each slot took the class and the very
+material the old override gave it, so nothing on screen changed (the material of
+every one of the 5,100 male and 5,173 female meshes was compared before and after).
+The loader now only warns in development (`npm run dev`) if a file and the manifest
+disagree.
+
+To redo it, after the manifest's classes change again without a re-export, or after
+`npm run optimize` rebuilt `*.opt.glb` from older source exports:
+
+```
+cd web
+node scripts/bake-tissue.mjs           # lists the stale slots per file; exits 1 if there are any
+node scripts/bake-tissue.mjs --list    # ... and each slot (organ, old class -> new class)
+node scripts/bake-tissue.mjs --write   # fixes them in web/public/assets in place, then checks 0 are left
+```
+
+It reads the files the loader reads for the body (`systems`, `files`, the female
+parts and skin, `inhouse.glb`; not the micro-scene files, which are read as plain
+geometry). A slot is stale when the organ has a `tissues` list, the slot's class
+(its material name without `tissue_` and a `.001` suffix) is a manifest class, and
+the list lacks it. It takes the organ's `tissue` class and the file's first material
+of that class in scene order. If the file has none, the class's material is copied,
+with its three tiles, from another shipped file (a file without tiles, as
+`inhouse.glb`, gets the plain material `build_inhouse.py` writes). A mesh shared by
+nodes that disagree is split, keeping the same accessors. A fresh Blender export
+(`build_assets.py`, which applies `tissue_overrides` in `classify()`) or a fresh
+`build_inhouse.py` writes the right classes itself; run the scan afterwards anyway.
 
 Round 8: a fourth slip. Eighteen skeletal muscles (36 meshes: the semitendinosus, plantaris, palmaris longus,
 tibialis posterior, the long and short digital flexors and extensor digitorum, fibularis tertius, abductor hallucis,
@@ -3018,6 +3051,7 @@ that way: `…/artifact/<id>#circulatory` opens the circulatory view.
 | After | Run |
 |---|---|
 | the Blender pipeline or `optimize.mjs` rewrote the system files | `node web/scripts/brain-envelope.mjs`, `python3 pipeline/build_inhouse.py`, then `node web/scripts/annotate-open.mjs` |
+| the Blender pipeline, `optimize.mjs` or `build_inhouse.py` rewrote a model, or a manifest `tissue`/`tissues` class changed | `node scripts/bake-tissue.mjs` in `web/` (0 stale slots expected; `--write` bakes the manifest's classes into the files) |
 | any change under `web/src` | `npm run build:site` in `web/` and commit `anatomy/site` |
 | a size or its comment changed in `web/src/micro/` | `npm run sizes` in `web/` (rewrites `MEASUREMENTS.md`) |
 | a scene's parts were added or renamed | `node scripts/check-study.mjs --fix` in `web/` (rewrites the scene's `names`) |

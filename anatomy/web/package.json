@@ -10,6 +10,7 @@
     "build:site": "npm run build && node scripts/sync-site.mjs",
     "preview": "vite preview",
     "optimize": "node scripts/optimize.mjs",
+    "bake:tissue": "node scripts/bake-tissue.mjs",
     "check:study": "node scripts/check-study.mjs",
     "sizes": "node scripts/sizes.mjs"
   },
