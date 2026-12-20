@@ -4,9 +4,9 @@ Written by `web/scripts/sizes.mjs` from the comments on the constants at the top
 
 The scenes are built from published numbers, not from models or images. Every size is a named constant. Its status is one of:
 
-- **measured**: a source was found that gives this value, or a range it lies in; the row names it (868 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
+- **measured**: a source was found that gives this value, or a range it lies in; the row names it (887 sizes). Where the source is an animal, was seen only in a search-result snippet, or covers only some of the numbers on the row, the row says so. The look-ups were done by automated searches, each size once and those hard to find up to three times; two of them (the retinal layers and the spinal roots) were re-read independently. They have not been reviewed by an anatomist
 - **reference**: the usual value of textbooks; no source was found for it in up to three searches (26 sizes)
-- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (339)
+- **choice**: not a fact about the body: the scale, how much is drawn, or by how much a part is drawn too large, which the app also says (363)
 
 Units are micrometres unless the scene says otherwise (the synapse, sarcomere, cell membrane, DNA, protein, electron transport chain and chemistry scenes are in nanometres; the lymph node, spinal cord, uterus lining, the embryo at four to eight weeks and the fetus in millimetres).
 
@@ -446,6 +446,17 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | potassium, mM: brain interstitial fluid and CSF, and plasma | `K_BRAIN: [2.5, 2.9], K_PLASMA: 4.5` | "~ 2.5–2.9 mM. In comparison, plasma concentration is approximately 4.5 mM" (Kadry et al. 2020) | measured |
 | the length of vessel drawn, the basement membrane's thickness, the end-feet's thickness and the gaps between them, the pericyte's body, the fenestrae (drawn far larger than life, tens of nanometres), µm. Drawn | `LEN_DRAWN: 30, BM_DRAWN: 0.15, FOOT_DRAWN: 0.5, FOOT_GAP_DRAWN: 0.12, PERICYTE_DRAWN: [6, 2.2], FENESTRA_DRAWN: 0.35` |  | choice |
 
+## Ependyma and choroid plexus
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 1500 times life size | `U: 1.5e-3` |  | choice |
+| an ependymal cell, and a choroid epithelial cell (width, height), µm. Drawn: no measurement was taken from a source | `EPENDYMAL_DRAWN: [10, 14], CHOROID_DRAWN: [11, 11]` |  | choice |
+| a cilium of the ependyma, long; a microvillus. Drawn: cilia drawn 8 µm long and 0.5 µm thick, microvilli 1.5 µm long | `CILIUM_DRAWN: [8, 0.5], MICROVILLUS_DRAWN: 1.5` |  | choice |
+| a fenestrated capillary, µm | `CAP: 9` | capillary lumen 5-10 µm (OpenStax A&P 2e 20.1, as in vessels.ts); 9 is drawn, the wide end of the range | measured |
+| CSF: how much there is, how much is made a day and an hour, and how often it turns over | `CSF_ML: [125, 150], DAILY_ML: 500, HOURLY_ML: 20, TURNOVER: [3, 4]` | 125-150 mL; about 500 mL a day, about 20 mL an hour; three to four times a day (Wikipedia, Cerebrospinal fluid; last resort) | measured |
+| the slice, µm: its width and thickness. Drawn | `BLOCK_DRAWN: [280, 50]` |  | choice |
+
 ## Cerebellar cortex
 
 | Size | In the model | Published | Status |
@@ -789,6 +800,24 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | share of the cut plane that passes through tissue | `CUT: 0.11` | 11% (our measurement of the same data set) | measured |
 | figures the scan cannot give, as the drawn scene "Alveoli" states them, with its sources: alveoli in the two lungs (millions); their surface (square metres); an alveolus across (um); the barrier between air and blood (um); a capillary across (um); the anatomical dead space (mL). Not | `TEXT: [480, 70, 200, 0.5, 8, 150] as number[]` | here | measured |
 
+## Serous membrane (pleura, pericardium, peritoneum)
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 2000 times life size | `U: 2e-3` |  | choice |
+| the space between the two layers, µm | `GAP: 15` | "a space of about 15 μm" (Wikipedia, Pulmonary pleurae, citing a review; last resort) | measured |
+| a mesothelial cell across, µm | `CELL: 25` | reactive mesothelial cells "range from 15 to 30 µm (but may be up to 50 µm)" in diameter, in cytology (Shidham and Bedrossian 2021, CytoJournal 18:31 (PMC8813612)); flattened in the lining they are wider than they are tall. 25 is drawn, inside the range | measured |
+| how long the microvilli are, µm | `MICROVILLI_MAX: 6, MICROVILLI_DRAWN: 3` | "up to 6 μm" (Wikipedia, Pulmonary pleurae). Drawn shorter, 3 µm, so that those of the two layers do not meet across the 15 µm space | measured |
+| a microvillus across, µm. Drawn: about 0.1 µm in life (as on other cells), drawn four times thicker so that they show | `MICROVILLUS_DRAWN: 0.4` |  | choice |
+| how thick a flat mesothelial cell is, and its nucleus, µm. Drawn: no measurement was found in the sources opened | `CELL_THICK_DRAWN: 1.6, NUCLEUS_DRAWN: [10, 3, 7]` |  | choice |
+| the basement membrane, µm. Drawn: thin (well under 1 µm), drawn 0.6 | `BASEMENT_DRAWN: 0.6` |  | choice |
+| the submesothelial connective tissue drawn under each layer, µm. Drawn: no thickness was taken from a source | `CT_DRAWN: 45` |  | choice |
+| a capillary and a lymphatic in it, µm across | `CAP: 8, LYMPH_DRAWN: 22` | capillary lumen 5-10 µm (OpenStax A&P 2e 20.1, as in vessels.ts). The lymphatic is drawn | measured |
+| normal pleural fluid, mL in each pleural space, and its protein (g/dL) | `FLUID_ML: [10, 20], FLUID_PROTEIN_BELOW: 1.5` | "Normally, 10 to 20 mL of pleural fluid, similar in composition to plasma but lower in protein (< 1.5 g/dL" (Merck, Pleural Effusion) | measured |
+| Light's criteria, exudate if any one: fluid:serum protein ≥ 0.5, fluid:serum LDH ≥ 0.6, fluid LDH ≥ two thirds of the upper limit of normal for serum; together 98 % sensitive and 77 % specific for an exudate | `LIGHT_PROTEIN: 0.5, LIGHT_LDH: 0.6, LIGHT_LDH_ULN: '2/3', LIGHT_SENS: 98, LIGHT_SPEC: 77` | Merck, Pleural Effusion, table "Criteria for Identifying Exudative Pleural Effusions" (data from Light 2002, N Engl J Med 346:1971) | measured |
+| mesothelioma: latency after asbestos, years, and the share arising in the pleura | `LATENCY: [30, 50], PLEURAL_PCT: 90` | "a long latency of 30 to 50 years"; "Up to 90% of malignant mesotheliomas arise in the pleura" (Merck, Mesothelioma) | measured |
+| the block: width, and thickness of the slice (µm). Drawn | `BLOCK_DRAWN: [240, 60]` |  | choice |
+
 ## Blood
 
 | Size | In the model | Published | Status |
@@ -876,6 +905,22 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | the vein that runs with it: its lumen | `VEIN: 700` | small veins are 0.1-1 mm across; seen in a search result only (StatPearls, Histology, Blood Vascular System) | measured |
 | the wall of that vein | `VEIN_WALL: 70` | a tenth of the lumen in the standard table of vessels (a vein of 5 mm has a wall of 0.5 mm; a venule of 20 um, 2 um); no measurement of a vein of this size itself was found (table derived from Ganong's Review of Medical Physiology, in Bevelacqua 2015, PeerJ 3:e1143, Table 3; https://pmc.ncbi.nlm.nih.gov/articles/PMC4540027/) | measured |
 | arteriole, capillary, venule | `ARTERIOLE: 30, CAP: 8, VENULE: 40` | arteriole lumen averaging 30 um or less; capillary lumen 5-10 um; venule 8-100 um (OpenStax Anatomy and Physiology 2e, section 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
+
+## Heart valve cusp
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 500 times life size | `U: 5e-4` |  | choice |
+| the cusp's thickness here, µm | `THICK: 400, BELLY_MM: [0.18, 0.58]` | a native human aortic leaflet is 0.18 to 0.58 mm thick in its belly (the thickness table used by PMC12660303); 400 µm is drawn, inside the range | measured |
+| the share of the thickness each layer takes, fibrosa, spongiosa, ventricularis. Drawn: the sources opened name the layers but give no shares | `SHARES_DRAWN: [0.45, 0.3, 0.25]` |  | choice |
+| an endothelial cell's thickness, µm. Drawn 3 µm (in life about 1 µm or less over most of the cell, more at its nucleus) so that it shows | `ENDO_DRAWN: 3` |  | choice |
+| a collagen bundle of the fibrosa, and an elastic fibre of the ventricularis, across (µm). Drawn | `BUNDLE_DRAWN: 20, ELASTIN_DRAWN: 2.4` |  | choice |
+| a valvular interstitial cell, long and thin, µm. Drawn: fibroblast-like, no size was taken from a source | `VIC_DRAWN: [26, 3.5, 6]` |  | choice |
+| the block: from the base towards the free edge (radial), and the depth of the slice (circumferential), µm. Drawn | `BLOCK_DRAWN: [700, 220]` |  | choice |
+| a beat, its ventricular systole, its diastole (ms) | `BEAT_MS: 800, SYSTOLE_MS: 270, DIASTOLE_MS: 430` | OpenStax A&P 2e 19.3 (systole "a total of 270 ms", diastole "approximately 430 ms"); with an atrial systole of "approximately 100 ms" they make the 800 ms beat of 75 a minute | measured |
+| prevalences | `SCLEROSIS_PCT: [25, 45], BICUSPID_PCT: [0.5, 2], MVP_PCT: 2.4` | aortic sclerosis "25 to 45% of adults over age 65"; bicuspid aortic valve "0.5 to 2% of people"; MVP "2.4%" (Merck, Aortic Stenosis; Mitral Valve Prolapse) | measured |
+| severe aortic stenosis: valve area below 1.0 cm², peak jet above 4 m/s, mean gradient above 40 mm Hg | `SEVERE_AREA: 1.0, SEVERE_JET: 4, SEVERE_GRADIENT: 40` | Merck, Aortic Stenosis | measured |
+| how many cycles a valve makes in a life | `CYCLES: 3e9` | "approximately 3 billion cardiac cycles" (PMC13730599) | measured |
 
 ## Fetal circulation
 
@@ -1069,6 +1114,19 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | cementum near the tip of the root; periodontal ligament | `CEMENTUM: 0.15, PDL: 0.2` | cementum thickness 50-150 um, thicker in the apical third; normal periodontal ligament width 0.15-0.21 mm (Raju et al. 2016, J Forensic Dent Sci (PMC5210111); Mortazavi and Baharvand 2016, Imaging Sci Dent (PMC5192020); https://pmc.ncbi.nlm.nih.gov/articles/PMC5192020/). CEMENTUM 0.15 mm fits (https://pmc.ncbi.nlm.nih.gov/articles/PMC5210111/, range cited in the paper; snippets of other reviews give 50-200 um apically). PDL 0.25 mm is slightly above the peer-reviewed 0.15-0.21 mm; the wider 0.15-0.38 mm range was found only on Wikipedia (Periodontal fiber, snippet) | measured |
 | bone crest below the neck of the tooth | `CREST: 1.6` | radiographic CEJ-to-crest distance 0.4-1.9 mm (95% limits) at sites with no attachment loss (Hausmann et al. 1991, J Periodontol 62:570 (PMID 1941497); https://pubmed.ncbi.nlm.nih.gov/1941497/) | measured |
 
+## Salivary gland: acini and ducts
+
+| Size | In the model | Published | Status |
+|---|---|---|---|
+| metres of the scene per micrometre: 1500 times life size | `U: 1.5e-3` |  | choice |
+| an acinus across, and its cells, µm. Drawn: no human measurement was found in the sources opened | `SEROUS_ACINUS_DRAWN: 44, MUCOUS_ACINUS_DRAWN: 54, CELL_DRAWN: 13` |  | choice |
+| a zymogen granule, µm. Drawn about 1 µm | `GRANULE_DRAWN: 1.1` |  | choice |
+| the ducts, across (outer), µm. Drawn, in the order of size the sources give: intercalated smallest, then striated, then excretory | `INTERCALATED_DRAWN: 9, STRIATED_DRAWN: 36, EXCRETORY_DRAWN: 60` |  | choice |
+| a capillary, µm | `CAP: 7` | capillary lumen 5-10 µm (OpenStax A&P 2e 20.1, as in vessels.ts) | measured |
+| saliva a day, litres; its water, %; its pH | `DAILY_L: [1, 1.5], WATER_PCT: 99.4, PH: [6.35, 6.85]` | OpenStax A&P 2e 23.3 | measured |
+| the share of saliva in the mouth from each gland, % | `SHARE: { submandibular: 70, parotid: 25, sublingual: 5 }` | submandibular "Around 70%", parotid "25%", sublingual "About 5%" (Wikipedia, Salivary gland; last resort) | measured |
+| the slice: its thickness, µm. Drawn | `SLICE_DRAWN: 50` |  | choice |
+
 ## Stomach lining: pits and glands
 
 | Size | In the model | Published | Status |
@@ -1157,7 +1215,11 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | thicknesses drawn (mm): the lining, the submucosa with its venous cushions, the internal sphincter, the external sphincter. Drawn, the lining several times too thick so that it shows | `LINING_DRAWN: 0.8, SUBMUCOSA_DRAWN: 2.4, INTERNAL_DRAWN: 3, EXTERNAL_DRAWN: 5` |  | choice |
 | the slice's depth, mm. Drawn | `SLICE_DRAWN: 8` |  | choice |
 | the puborectalis: how thick it is drawn, and how far above the external sphincter's top it reaches (mm). Drawn: the sling sits at the anorectal junction, at the top of the canal, outside the deep part of the external sphincter, with which it blends | `PUBORECTALIS_DRAWN: 6, PR_ABOVE_DRAWN: 4` |  | choice |
-| the anorectal angle, degrees | `ARA_REST: [92, 114], ARA_RANGE: [70, 140]` | an average of 92–114° at rest (physiological range 70–140°) on videodefecography (Eur J Radiol Open 2014, PMC4750561). Stated, not drawn: the slice is straight | measured |
+| the anorectal angle, degrees | `ARA_REST: [92, 114], ARA_RANGE: [70, 140]` | an average of 92–114° at rest (physiological range 70–140°) on videodefecography (Eur J Radiol Open 2014, PMC4750561). The slice is straight: the angle is drawn in the side view below it | measured |
+| the angle at rest, on squeezing and during defecation in healthy women, degrees (mean; SEM 1, 2 and 2) | `ARA_MRI: { rest: 100, squeeze: 70, defecation: 120 }` | dynamic MRI of 113 women (Tirumanisetty et al. 2018, PMC6003834). The side view is built at the first and turned to the others | measured |
+| in dyssynergic defecation the angle stays as at rest or narrows (PMC4750561): how much narrower it is drawn, degrees. Drawn | `ARA_DYSSYNERGIA_DRAWN: 92` |  | choice |
+| the side view (a sagittal profile beside the slice, drawn at half the slice's scale): where the anorectal junction is drawn (mm, in the slice's frame: to the right of the slice), the side view's scale against the slice's, how far down from the vertical the canal's axis is drawn running backwards, how much of the rectum is drawn above the junction, and the radii of the two tubes, mm. Drawn | `SIDE_AT_DRAWN: [40, 8], SIDE_SCALE_DRAWN: 0.5, CANAL_TILT_DRAWN: 20, SIDE_RECTUM_DRAWN: 30, SIDE_RECTUM_R_DRAWN: 6, SIDE_CANAL_R_DRAWN: 3.5` |  | choice |
+| the life length of the cycle the motion plays, s: nominal, the steps are not timed. Drawn | `CYCLE_DRAWN: 60` |  | choice |
 
 ## Liver lobule
 
@@ -1818,6 +1880,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | fibrous capsule; ligament; tendon | `CAPSULE: 2, LIGAMENT: 2.4, TENDON: 3.6` | Patellar tendon (ultrasound, no tendinopathy): midpoint 3.6 +/- 0.7 mm, proximal 5.1 +/- 1.0 mm. Normal MCL attachment thickness: tibial 2.3 mm (1.3-3.2), femoral 4.3 mm (3.3-5.6). Hip capsule 4.4 +/- 0.4 mm (Nishida et al. 2021, J Clin Med (PMC8471213); Meyer et al. 2021, Arch Orthop Trauma Surg (PMC9596543) citing Lee 1996; Tsutsumi et al. 2020, J Anat 236:946 (PMC7163583); https://pmc.ncbi.nlm.nih.gov/articles/PMC8471213/) | measured |
 | how thick the synovial membrane is drawn: about ten times thicker than life (it is under 0.1 mm) | `MEMBRANE_DRAWN: 0.8` |  | choice |
 | thickness of the slice drawn | `SLICE: 6` |  | choice |
+| normal synovial fluid: its look, white cells per µL and share of neutrophils | `FLUID_NORMAL: { look: 'clear', viscosity: 'high', wbcBelow: 200, pmnBelow: 25 }` | the Merck Manual Professional table  "Classification of Synovial Effusions", Normal column: "Clear", "<200/mcL", "< 25" % (opened;  https://www.merckmanuals.com/professional/multimedia/table/classification-of-synovial-effusions); viscosity high  (Wikipedia, Template:Synovial fluid analysis, as in crystals.ts). The same values as the fluid table of the crystals scene | measured |
 
 ## Gout and pseudogout: crystals in joint fluid
 
@@ -1841,7 +1904,7 @@ Units are micrometres unless the scene says otherwise (the synapse, sarcomere, c
 | a tendon cell: length and width | `TENOCYTE: [60, 6]` | length: 20-70 um (tenoblasts), 80-300 um (mature tenocytes); mouse cell body 60 um (embryo) falling to 27 um (6 weeks); rat 15-25 um. Width: 4-7 um (rat), 8-20 um (tenoblasts) (Franchi et al. 2007, ScientificWorldJournal 7:404-20; Kalson et al. 2015, eLife 4:e05958 (mouse tail tendon, serial block-face EM); J Vet Med Sci 2017;79(12), PMC5745172 (quoting rat tail tendon data); https://cris.unibo.it/retrieve/handle/11585/47275/e1dcb334-d8c5-7715-e053-1705fe0a6cc9/132725.pdf ; https://pmc.ncbi.nlm.nih.gov/articles/PMC4438642/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC5745172/) | measured |
 | capillary | `CAP: 8` | diameter of a capillary lumen ranges from 5-10 micrometers (OpenStax Anatomy and Physiology 2e sec. 20.1; https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels) | measured |
 
-## Fibrocartilage: the intervertebral disc
+## Pressure in the nucleus pulposus, by posture (measured, one L4–L5 disc)
 
 | Size | In the model | Published | Status |
 |---|---|---|---|

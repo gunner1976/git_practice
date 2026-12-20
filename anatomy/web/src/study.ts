@@ -465,6 +465,71 @@ export const TOPICS: QuizTopic[] = [
     ],
   },
   {
+    // the serous membranes, asked on their scene (micro/serosa.ts, whose facts these quote: OpenStax A&P 2e 4.1, 19.1, 22.2, 23.1;
+    // Merck, Pleural Effusion (Light's criteria) and Mesothelioma; Wang et al. 2022, PMC9599397)
+    key: 'serosa', label: 'Serous membranes: pleura, pericardium, peritoneum', view: [0.15, 0.1, 1],
+    scene: ['µ:serosa'],
+    items: [
+      { label: 'Parietal layer', refs: ['µ:serosa:Parietal mesothelium'], fact: 'A single sheet of flat mesothelial cells on the body wall (ribs and diaphragm, the fibrous sac round the heart, the abdominal wall), facing a closed cavity.' },
+      { label: 'Visceral layer', refs: ['µ:serosa:Visceral mesothelium'], fact: 'The same flat cells on the organ itself; round the heart it is the epicardium, on the gut the serosa. It is continuous with the lining of the wall, folded back at the root.' },
+      { label: 'Serous fluid', refs: ['µ:serosa:Serous fluid'], fact: 'A film about 15 µm thick (10 to 20 mL in each pleural space), low in protein: the layers glide on it, and in the chest its surface tension holds the lung to the wall.' },
+      { label: 'Stomata and lymphatics', refs: ['µ:serosa:Lymphatics and stoma'], fact: 'Gaps between the lining cells of the wall layer open into lymph channels, which drain the fluid, protein and cells; when they are blocked fluid builds up.' },
+      { label: 'Transudate', refs: ['µ:serosa:Pleural effusion'], fact: 'Clear fluid, low in protein and LDH, pushed through healthy membranes by a high capillary pressure or a low plasma protein: heart failure most often, then cirrhosis and the nephrotic syndrome.' },
+      { label: "Exudate (Light's criteria)", refs: ['µ:serosa:White cells and fibrin (exudate)'], fact: 'Cloudy fluid from leaky, inflamed capillaries (pneumonia, tuberculosis, cancer): fluid:serum protein at least 0.5, or fluid:serum LDH at least 0.6, or fluid LDH at least two thirds of the upper limit of normal.' },
+      { label: 'Adhesions', refs: ['µ:serosa:Fibrous adhesions'], fact: 'Where the lining is injured, fibrin glues the two layers and is turned into collagen bands; the layers no longer slide. Made on purpose with talc to stop an effusion coming back.' },
+      { label: 'Mesothelioma', refs: ['µ:serosa:Malignant mesothelioma'], fact: 'A cancer of the lining cells, almost always 30 to 50 years after asbestos exposure, up to 90 % in the pleura; it does not depend on smoking.' },
+    ],
+    motion: { key: 'serosa', loop: true, phases: [], ask: 3, what: 'step' },
+  },
+  {
+    // a heart valve cusp and its diseases, asked on its scene (micro/valve.ts, whose facts these quote: Waqanivavalagi 2026,
+    // PMC13730599; Opris et al. 2024, PMC11355775; Merck, Aortic Stenosis, Mitral Valve Prolapse, Rheumatic Fever, Mitral Stenosis)
+    key: 'valvecusp', label: 'Heart valve cusp: its layers and their diseases', view: [0.3, 0.25, 1],
+    scene: ['µ:valve'],
+    items: [
+      { label: 'Fibrosa', refs: ['µ:valve:Fibrosa'], fact: 'The strong layer: collagen bundles running round the valve, on the side that takes the back-pressure when it is shut (the arterial side of a semilunar valve, the ventricular side of the mitral and tricuspid).' },
+      { label: 'Spongiosa', refs: ['µ:valve:Spongiosa'], fact: 'The soft middle layer of proteoglycans, which cushions and lets the outer layers slide; it swells with mucoid material in a floppy, prolapsing valve.' },
+      { label: 'Ventricularis (atrialis in the AV valves)', refs: ['µ:valve:Ventricularis'], fact: 'The elastic layer on the inflow side: its radial elastic fibres stretch when the shut valve is loaded and recoil when it opens.' },
+      { label: 'Valvular interstitial cells', refs: ['µ:valve:Valvular interstitial cells'], fact: 'Fibroblast-like cells that keep up the matrix over about 3 billion beats; activated they remodel it, and turned osteoblast-like they lay down calcium.' },
+      { label: 'No blood vessels', refs: ['µ:valve:Endothelium (ventricular face)', 'µ:valve:Endothelium (aortic face)'], fact: 'A normal cusp is thin and fed by diffusion from what flows past both faces, under a lining of endothelium continuous with the endocardium.' },
+      { label: 'Calcific aortic stenosis', refs: ['µ:valve:Calcific nodules (aortic stenosis)'], fact: 'Calcium nodules in the fibrosa from the arterial side, with age (sclerosis in 25 to 45 % over 65) or on a bicuspid valve (the commonest cause under 70): angina, syncope and breathlessness, a crescendo-decrescendo murmur.' },
+      { label: 'Rheumatic heart disease', refs: ['µ:valve:Rheumatic thickening'], fact: 'After untreated group A streptococcal pharyngitis: thickened, scarred cusps fused at the commissures, above all the mitral (mitral stenosis, an opening snap).' },
+      { label: 'Myxomatous degeneration (prolapse)', refs: ['µ:valve:Spongiosa'], fact: 'Mucoid material floods the middle layer and the collagen layer thins: a floppy mitral leaflet that balloons into the atrium in systole, with a mid-systolic click (about 2.4 % of people).' },
+    ],
+    motion: { key: 'valve', loop: true, phases: [], ask: 3, what: 'step' },
+  },
+  {
+    // the salivary glands, asked on their scene (micro/salivary.ts, whose facts these quote: OpenStax A&P 2e 4.2, 23.3; Porcheri
+    // and Mitsiadis 2019, PMC6769486; Abd El-Aziz et al. 2026, PMC12939591)
+    key: 'salivary', label: 'Salivary glands: acini, ducts and saliva', view: [0.1, 0.1, 1],
+    scene: ['µ:salivary'],
+    items: [
+      { label: 'Serous acini (the parotid)', refs: ['µ:salivary:Serous acinar cells'], fact: 'Wedge-shaped cells round a tiny lumen, with apical zymogen granules: a watery, enzyme-rich secretion (salivary amylase). The parotid and the lacrimal gland are built of them.' },
+      { label: 'Mucous acini (the sublingual)', refs: ['µ:salivary:Mucous acinar cells'], fact: 'Pale, foamy cells with flattened basal nuclei that make mucin: the thick, slippery part of saliva. The sublingual gland is mostly made of them, the submandibular mixed.' },
+      { label: 'Serous demilunes', refs: ['µ:salivary:Serous demilunes'], fact: 'A crescent of enzyme-making cells capping a mucin-making cluster in the mixed glands; they make much of the lysozyme.' },
+      { label: 'Myoepithelial cells', refs: ['µ:salivary:Myoepithelial cells'], fact: 'Contractile epithelial cells inside the basement membrane, wrapping the acini and intercalated ducts: they squeeze the secretion out.' },
+      { label: 'Striated duct: saliva made hypotonic', refs: ['µ:salivary:Striated duct'], fact: 'Columnar cells with basal folds full of mitochondria take back Na+ and Cl− and secrete K+ and HCO3−, but let little water through: the fluid leaves more dilute than plasma.' },
+      { label: 'Zymogen granules (amylase)', refs: ['µ:salivary:Zymogen granules'], fact: 'Stored enzyme at the apex of serous cells, released by exocytosis, most strongly through beta-adrenergic cyclic AMP; amylase begins starch digestion in the mouth.' },
+      { label: 'Parasympathetic and sympathetic control', refs: ['µ:salivary:Autonomic nerve fibres'], fact: 'One division (VII and IX; acetylcholine on M3) gives a copious watery flow; the other (noradrenaline) a scant, protein- and mucin-rich one: the dry mouth of fear.' },
+    ],
+    motion: { key: 'salivary', loop: true, phases: [], ask: 3, what: 'step' },
+  },
+  {
+    // the ependyma and choroid plexus, asked on their scene (micro/ependyma.ts, whose facts these quote: OpenStax A&P 2e 12.2,
+    // 13.3; Wikipedia, Choroid plexus, Cerebrospinal fluid, Ependyma, last resort)
+    key: 'ependyma', label: 'Ependyma, choroid plexus and CSF', view: [0.15, 0.05, 1],
+    scene: ['µ:ependyma'],
+    items: [
+      { label: 'Ependymal cells', refs: ['µ:ependyma:Ependymal cells'], fact: 'A single layer of ciliated glial cells lining the ventricles and the central canal; not sealed by tight junctions, so CSF and the brain\'s interstitial fluid mix across them.' },
+      { label: 'Motile cilia', refs: ['µ:ependyma:Cilia'], fact: 'Beating hairs on the ependymal cells that help move the CSF along the ventricles.' },
+      { label: 'Choroid plexus epithelium', refs: ['µ:ependyma:Choroid plexus epithelium'], fact: 'Cuboidal cells over the villi that secrete CSF: Na+ (by the Na+/K+-ATPase), Cl−, HCO3− and K+ into the ventricle, water following; about 500 mL a day.' },
+      { label: 'Blood–CSF barrier (tight junctions)', refs: ['µ:ependyma:Tight junctions (blood–CSF barrier)'], fact: 'Seals between the choroid epithelial cells on the ventricle side: here the seal is in the epithelium, not in the wall of the vessel as it is in the brain itself.' },
+      { label: 'Fenestrated capillaries', refs: ['µ:ependyma:Fenestrated capillaries'], fact: 'The small vessels of the choroid plexus have pores, so plasma leaks freely into the stroma before the epithelium makes CSF from it.' },
+      { label: 'Carbonic anhydrase (acetazolamide)', refs: ['µ:ependyma:Choroid plexus epithelium'], fact: 'The enzyme in the choroid epithelium that makes bicarbonate for CSF; blocking it with acetazolamide cuts CSF production.' },
+    ],
+    motion: { key: 'ependyma', loop: true, phases: [], ask: 3, what: 'step' },
+  },
+  {
     // Peyer's patch and secretory IgA, asked on its scene (micro/peyer.ts, whose facts these quote: OpenStax A&P 2e 21.5;
     // Wikipedia, Peyer's patch, Gut-associated lymphoid tissue, Immunoglobulin A, Polymeric immunoglobulin receptor) and its steps
     key: 'peyer', label: 'Mucosal immunity: Peyer\'s patch and IgA', view: [0.15, 0.45, 1],

@@ -204,7 +204,7 @@ page does both.
   tissue, cells, organelles and molecules: the microscopic scenes, chained coarse to fine by two tables in
   `web/src/zoom.ts`. `ENTRY` says which scene each structure of the body goes to first, by what it is made of (heart
   muscle → a real block of heart muscle cells; a renal pyramid → a real block of kidney cortex; a skeletal muscle → its
-  fascicles, then one muscle fibre). `DEEPER` says, for each of the 125 scenes, which finer scenes show a part of it: a double tap on the
+  fascicles, then one muscle fibre). `DEEPER` says, for each of the 129 scenes, which finer scenes show a part of it: a double tap on the
   mitochondrion of a heart muscle cell goes to the electron transport chain, on a myofibril to the sarcomere, on the
   nucleus to DNA. Go deeper lists them all, with the views "at about this scale" beside (the drawing beside the real
   data, the next step of development). Every rung has a true scale bar, worked out from the view: on the body and its
@@ -225,20 +225,22 @@ page does both.
   Shared tests for "made of" (the cerebral cortex, the cerebellum, the spinal cord, the CSF spaces, thick skin) are in
   `web/src/micro/parts.ts`, so the scenes do not claim each other's structures.
 
-  **What has no scene of its own**, and where it goes instead, with the reason said on the route: the **pleura**, the
-  **serous pericardium** and the **peritoneum** of the omenta, mesenteries and broad ligament (mesothelium, one layer of
-  flat cells on thin connective tissue) go to the alveoli under the pleura, to dense connective tissue for the
-  fibrous pericardium, and to fat or vessels for the peritoneal folds; a **heart valve cusp** (endothelium over a
-  collagen fibrosa, a spongiosa and an elastic ventricularis (atrialis in the AV valves), with valvular interstitial cells and no vessels) goes to
-  the endothelium of the vessels scene, with dense connective tissue beside it; the **ependyma** of the ventricles and
-  the **choroid plexus** go to the blood–brain barrier scene, which tells the blood–CSF barrier beside it; the
-  **hippocampus** (three-layered archicortex) and the brainstem and deep nuclei go to real traced neurons, with the
+  **What has no scene of its own**, and where it goes instead, with the reason said on the route. Since round 12 the
+  serous membranes, the valve cusps, the salivary glands and the ependyma have scenes of their own: the **pleura**, the
+  **serous pericardium** (with its sinuses), the **peritoneum** of the omenta, mesocolon, meso-appendix, broad ligament and
+  mesovarium, and the **tunica vaginalis** go first to the serous membrane scene (with the alveoli, the fibrous pericardium,
+  the fat and vessels of the folds, the ovary or the testis kept beside or after it); the four **heart valves** to the valve
+  cusp (the vessel wall beside); the **salivary glands** and their ducts, the **lacrimal gland** (serous, like the parotid)
+  and the **bulbourethral** and **greater vestibular glands** (mucous) to the salivary gland scene; the **ventricles**, the
+  aqueduct and the **choroid plexus** to the ependyma and choroid plexus scene (the blood–brain barrier beside); the
+  **gingiva** to the tooth, whose gum it is. No structure of the atlas now falls through to the generic cell (the last,
+  catch-all row of `ENTRY` matches none; it stays for safety). What is still routed to the nearest scene rather than its own:
+  the **hippocampus** (three-layered archicortex) and the brainstem and deep nuclei go to real traced neurons, with the
   six-layered neocortex only beside, to compare; brain white matter goes to the neuron (whose myelin is drawn from
-  Schwann cells; in the brain it is made by oligodendrocytes, as the route says); the **lacrimal gland** and the
-  **salivary and bulbourethral glands** go to the generic cell; the **tympanic membrane** to skin (its outer layer);
+  Schwann cells; in the brain it is made by oligodendrocytes, as the route says); the **tympanic membrane** to skin (its outer layer);
   the **cornea and lens** to their own scene (round 8), the sclera to dense connective tissue, the iris and ciliary body to smooth muscle, the choroid to vessels; the **vagina** and cervix to their own lining scene, and
-  the **labia minora** to skin (thin, keratinised and hairless), with the vaginal lining beside for the vestibule inside Hart's line; the **infrapatellar fat pad** to fat (the fat-burning scene, with the fat cells of the skin's hypodermis beside), as adipose tissue has no scene of its own; the **soft palate and uvula** to skeletal muscle, with their two linings beside; the **anal canal** to its own scene (round 9); the **uterine tube** to the ciliated lining of the airway, its own ciliated and peg cells having no scene; the **seminal glands** and **prostate** to smooth muscle and a secretory cell, their glandular lining having none; the **gallbladder** and bile ducts to the bile they carry (bilirubin), their tall columnar lining having none; the renal **calyces and pelvis** to the urothelium of the bladder scene.
-- **Under the microscope.** A hundred and twenty-five scenes, from tissue at the scale of cells down to single molecules
+  the **labia minora** to skin (thin, keratinised and hairless), with the vaginal lining beside for the vestibule inside Hart's line; the **infrapatellar fat pad** to fat (the fat-burning scene, with the fat cells of the skin's hypodermis beside), as adipose tissue has no scene of its own; the **soft palate and uvula** to skeletal muscle, with their two linings beside; the **anal canal** to its own scene (round 9); the **uterine tube** to the ciliated lining of the airway, its own ciliated and peg cells having no scene; the **seminal glands** and **prostate** to smooth muscle and a secretory cell, their glandular lining having none; the **gallbladder** and bile ducts to the bile they carry (bilirubin), their tall columnar lining having none; the renal **calyces and pelvis** to the urothelium of the bladder scene; the **lactiferous ducts** to a cell of the duct lining (the generic cell, by their own row), the breast's glands having no scene.
+- **Under the microscope.** A hundred and twenty-nine scenes, from tissue at the scale of cells down to single molecules
   (`web/src/micro/`, one file each), each enlarged by one factor so every part is in true proportion to the others.
   They are of three kinds, and each says which it is in its notes. Most are **drawings**: built in the app from simple
   shapes to published sizes. Forty-five are made from **real data**: atomic structures from the Protein Data Bank,
@@ -469,6 +471,28 @@ Round 11:
   the night, with the intradiscal pressures measured in one healthy L4–L5 disc (Wilke et al. 1999, abstract read through
   PubMed) as a graph and readout, and the day's loss of stature (up to almost 2 cm, about 1 %; Jentzsch et al. 2020). The
   squeeze of the block (in proportion to the pressure, at most 12 %, larger than life) and the timing are drawn.
+
+Round 12 added four drawn scenes, each with its quiz and motion, so that every structure of the atlas opens a scene of its
+own tissue (before it, 15 structures fell through to the generic cell and 6 more were sent there by their own rows; after
+it, none falls through, and only the lactiferous ducts, 2 entries, still go to the cell by their own row):
+
+| Scene (file) | What it shows | Motion | From sources | Drawn |
+|---|---|---|---|---|
+| Serous membrane (`serosa.ts`), drawn as the pleura | both layers: flat mesothelial cells with microvilli on a basement membrane and loose connective tissue (collagen, two elastic laminae, fibroblasts, capillaries, a lymphatic opening by a stoma, extrapleural fat), and the film of fluid between; built in place and shown by the motion: an effusion, white cells and fibrin, adhesions, asbestos fibres and mesothelioma | schematic, not to one time scale (said so): the lung glides on the wall in one breath (the film shears), fluid is filtered from a capillary and drained through a stoma; then a transudate, an exudate with Light's criteria, adhesions, asbestos and mesothelioma | the 15 µm space and microvilli up to 6 µm (Wikipedia, Pulmonary pleurae, last resort); cells 15–30 µm (Shidham and Bedrossian 2021, PMC8813612); 10–20 mL of fluid under 1.5 g/dL protein, Light's criteria with 98 % / 77 %, transudate and exudate causes (Merck, Pleural Effusion); latency 30–50 years, up to 90 % pleural (Merck, Mesothelioma); stomata and adhesions (Wang et al. 2022, PMC9599397); OpenStax 4.1, 19.1, 22.2, 23.1 | the thickness of the cells, basement membrane and connective tissue; the microvilli shorter and thicker; the slide (70 µm), the effusion's width and every disease shape |
+| Heart valve cusp (`valve.ts`), an aortic cusp | endothelium on both faces; the fibrosa (circumferential collagen bundles) on the aortic side, the spongiosa, the ventricularis (radial elastic fibres) on the ventricular side; interstitial cells; no vessels; built in place: calcific nodules and bone-forming interstitial cells, rheumatic thickening | schematic: one beat (shut and loaded, open with the elastic layer recoiling and blood rushing past, shut at S2), about 14 times slower than life; then calcific aortic stenosis, rheumatic heart disease and myxomatous degeneration (the spongiosa swelling) as still states | the layers, their fibres and sides, the interstitial cells and their phenotypes (Waqanivavalagi 2026, PMC13730599); the mitral order atrialis, spongiosa, fibrosa, ventricularis and no vessels (Opris et al. 2024, PMC11355775); belly 0.18–0.58 mm (Shar et al. 2025, PMC12660303); systole 270 ms, diastole 430 ms (OpenStax 19.3); prevalences, causes and signs (Merck: Aortic Stenosis, Mitral Valve Prolapse, Rheumatic Fever, Mitral Stenosis; Abd Rani et al. 2026, PMC13513480) | the layer shares (45/30/25 %), the endothelium three times too thick, the stretch (14 %) and thinning (12 %) of the loaded cusp, every disease shape |
+| Salivary gland: acini and ducts (`salivary.ts`), a mixed gland | serous acini with basal nuclei and apical zymogen granules, pale mucous acini capped by serous demilunes, myoepithelial cells, intercalated, striated (basal striations) and excretory ducts, a septum, capillaries and a beaded autonomic fibre | schematic, the steps not timed (said so): a parasympathetic signal, isotonic primary saliva, granules released, myoepithelial cells squeeze (by colour), the striated duct takes back Na+ and Cl− and adds K+ and HCO3− without water (hypotonic saliva), the sympathetic scant, thick saliva | OpenStax 4.2 and 23.3 (1–1.5 L a day, 99.4 % water, pH 6.35–6.85; the three glands; VII and IX; the dry mouth of stress); the duct cells, the myoepithelial cells, hypotonic saliva (Porcheri and Mitsiadis 2019, PMC6769486; Abd El-Aziz et al. 2026, PMC12939591); xerostomia's causes (Kim 2023, PMC10049126); the glands' shares (70/25/5 %) and the lacrimal gland's serous acini (Wikipedia, last resort) | every size in the scene (no human measurement was found), the ducts far shorter than life |
+| Ependyma and choroid plexus (`ependyma.ts`) | the floor of a ventricle: columnar ependymal cells with cilia and microvilli over the brain and its astrocytes; two villi of the choroid plexus hanging from the tela choroidea: a looping fenestrated capillary in loose stroma under a cuboidal epithelium with a brush border and tight junctions | schematic, not timed (said so): plasma leaks from the fenestrated capillaries, the epithelium secretes CSF (ions, then water), its tight junctions glow as the blood–CSF barrier, the cilia sweep the fluid along (in unison, said so), then the circulation and hydrocephalus | OpenStax 12.2 and 13.3; the epithelium, its tight junctions, the fenestrated capillaries, the secretion of ions and water, 125–150 mL present, 500 mL a day (20 mL an hour), turnover 3–4 times a day, hydrocephalus and acetazolamide (Wikipedia: Choroid plexus, Cerebrospinal fluid, Ependyma; last resort) | the sizes of the cells, villi, cilia and microvilli; the fenestrations far too large |
+
+- **Quizzes:** "Serous membranes: pleura, pericardium, peritoneum", "Heart valve cusp: its layers and their diseases",
+  "Salivary glands: acini, ducts and saliva" and "Ependyma, choroid plexus and CSF", each on its scene with three questions
+  on the steps of its motion.
+- **Routes** (each pinned in `check-zoom.mjs`): the pleura, the pericardium and its sinuses, the omenta, mesocolon,
+  meso-appendix, broad ligament, mesovarium and tunica vaginalis to the serous membrane (their old steps beside or after
+  it; the suspensory ligament of the ovary still goes to its vessels, with the serosa beside); the four valves to the cusp
+  (vessels and dense collagen beside); the parotid, accessory parotid, submandibular and sublingual glands, the parotid and
+  submandibular ducts, the lacrimal gland, the bulbourethral and greater vestibular glands to the salivary scene; the
+  ventricles, the aqueduct and the choroid plexus to the ependyma (the blood–brain barrier beside, and the barrier scene
+  offers the ependyma beside in turn); the gingiva to the tooth. `check-zoom.mjs` now lets the catch-all row match nothing.
 
 ### Immunity in the gut, and hypersensitivity
 

@@ -39,7 +39,8 @@ const used = new Map(zoom.ENTRY.map((r) => [r, 0]));
 const usedAny = new Set();                          // the footprints (origins and insertions) count for a row being used
 for (const o of Object.values(manifest.organs)) { const r = zoom.entryFor(o); usedAny.add(r); if ((o.role ?? 'organ') === 'organ') used.set(r, used.get(r) + 1); }
 const fallback = zoom.ENTRY[zoom.ENTRY.length - 1];
-for (const [r] of used) if (!usedAny.has(r) && !r.organ) say(`an ENTRY row matches no structure: ${r.to.map((s) => s.to).join(', ')}`);
+// (the last row, the generic cell, is the catch-all: it may match nothing once every structure has a scene of its own)
+for (const [r] of used) if (!usedAny.has(r) && !r.organ && r !== zoom.ENTRY[zoom.ENTRY.length - 1]) say(`an ENTRY row matches no structure: ${r.to.map((s) => s.to).join(', ')}`);
 const total = [...used.values()].reduce((a, b) => a + b, 0);
 
 // Where a structure goes first, for names that a loose pattern, a parent group or a tissue class once sent astray (a vulval
@@ -47,7 +48,7 @@ const total = [...used.values()].reduce((a, b) => a + b, 0);
 // offered beside; `not`: a scene that must not be offered at all. Every entry of the atlas with that name must agree.
 const EXPECT = [
   // ear and the vulval vestibule (M7-1)
-  ['Vestibule of vagina', 'vagina', { not: 'cochlea' }], ['Labium minus', 'skin'], ['Bulb of vestibule', 'cavernosum'], ['Greater vestibular gland', 'cell', { not: 'cochlea' }],
+  ['Vestibule of vagina', 'vagina', { not: 'cochlea' }], ['Labium minus', 'skin'], ['Bulb of vestibule', 'cavernosum'], ['Greater vestibular gland', 'salivary', { not: 'cochlea' }],
   ['Vestibule', 'vestibular'], ['Anterior semicircular canal', 'vestibular'], ['Cochlea', 'cochlea'],
   ['Malleus', 'bone', { not: 'growthplate' }], ['Incus', 'bone'], ['Stapes', 'bone'], ['Auditory tube', 'elastic', { beside: 'airway' }],
   ['Tympanic membrane', 'skin'], ['Anterior cochlear nucleus', 'neurons', { not: 'corti' }], ['Vestibular nuclei', 'neurons'],
@@ -56,26 +57,26 @@ const EXPECT = [
   ['Hippocampus', 'neurons', { beside: 'cortex' }], ['Pons', 'neurons'], ['Medulla oblongata', 'neurons'], ['Midbrain', 'neurons'],
   ['Thalamus', 'neurons'], ['Putamen', 'neurons'], ['Caudate nucleus', 'neurons'], ['Hypothalamus', 'pituitary'],
   ['Corpus callosum', 'neuron'], ['Pyramid of medulla oblongata', 'neuron'], ['Precentral gyrus', 'cortex'], ['Culmen', 'cerebellum'],
-  ['Lateral ventricle', 'bbb'], ['Choroid plexus', 'bbb'], ['Tentorium cerebelli', 'cartilage', { not: 'cerebellum' }],
+  ['Lateral ventricle', 'ependyma', { beside: 'bbb' }], ['Choroid plexus', 'ependyma', { beside: 'bbb' }], ['Tentorium cerebelli', 'cartilage', { not: 'cerebellum' }],
   ['Falx cerebri', 'cartilage'], ['Posterior horn of spinal cord', 'cord'], ['Anterior spinocerebellar tract', 'cord'],
   ['Cauda equina', 'neuron'], ['Hypoglossal nerve (XII)', 'neuron'], ['Optic nerve (II)', 'neuron', { beside: 'retina' }],
   ['Olfactory nerve (I)', 'olfactory'],
   // eye and tongue (M7-3)
   ['Retina', 'retina'], ['Choroid', 'vessels'], ['Iris', 'smooth'], ['Sclera', 'cartilage'], ['Optic chiasm', 'neuron'], ['Flexor retinaculum of wrist', 'cartilage', { not: 'retina' }],
-  ['Lacrimal gland', 'cell', { not: 'retina' }], ['Nasolacrimal duct', 'airway'], ['Lacrimal sac', 'airway'], ['Ciliary muscle', 'smooth'],
+  ['Lacrimal gland', 'salivary', { not: 'retina' }], ['Nasolacrimal duct', 'airway'], ['Lacrimal sac', 'airway'], ['Ciliary muscle', 'smooth'],
   ['Genioglossus muscle', 'fascicle', { not: 'tastebud' }], ['Hyoglossus muscle', 'fascicle', { not: 'tastebud' }], ['Tongue', 'tastebud'],
   // airway, heart and pleura (cardiopulm M7-1, M7-3, M7-4)
   ['Trachea', 'airway', { beside: 'smooth' }], ['Right main bronchus', 'airway'], ['Left main bronchus', 'airway'], ['Superior lobe of left lung', 'lungblock'],
   ['Epiglottis', 'elastic'], ['Corniculate cartilage', 'elastic'], ['Thyroid cartilage', 'cartilage', { beside: 'airway' }],
   ['Cricoid cartilage', 'cartilage'], ['Arytenoid cartilage', 'cartilage'],
-  ['Pleura', 'alveolus', { not: 'spindle' }], ['Pericardium', 'cartilage'], ['Mitral valve', 'vessels', { not: 'spindle' }],
-  ['Aortic valve', 'vessels'], ['Tricuspid valve', 'vessels'], ['Pulmonary valve', 'vessels'], ['Chordae tendineae of mitral valve', 'cartilage', { not: 'spindle' }],
+  ['Pleura', 'serosa', { not: 'spindle', beside: 'alveolus' }], ['Pericardium', 'serosa', { not: 'spindle' }], ['Mitral valve', 'valve', { not: 'spindle', beside: 'vessels' }],
+  ['Aortic valve', 'valve', { beside: 'vessels' }], ['Tricuspid valve', 'valve', { beside: 'vessels' }], ['Pulmonary valve', 'valve', { beside: 'vessels' }], ['Chordae tendineae of mitral valve', 'cartilage', { not: 'spindle' }],
   ['Sinoatrial (SA) node', 'sanode'], ['Sinoatrial nodal artery', 'vessels'], ['Left ventricle', 'myocytes'],
   // pelvis, urinary, skin
   ['External urethral sphincter', 'fascicle', { beside: 'bladder' }], ['Urinary bladder', 'bladder'], ['Corpus cavernosum of penis', 'cavernosum'],
   ['Glans of clitoris', 'cavernosum'], ['Scrotum', 'smooth'], ['Internal anal sphincter', 'smooth', { beside: 'analcanal' }], ['Perineal body', 'cartilage', { not: 'spindle' }],
   ['Round ligament of uterus', 'smooth', { not: 'follicle' }], ['Ovary', 'follicle'], ['Palm', 'thickskin'], ['Sole', 'thickskin'],
-  ['Distal transverse arch of foot', 'thickskin'], ['Free taenia', 'smooth'], ['Greater omentum', 'fat'], ['Stomach', 'gastric'],
+  ['Distal transverse arch of foot', 'thickskin'], ['Free taenia', 'smooth'], ['Greater omentum', 'serosa', { beside: 'vessels' }], ['Stomach', 'gastric'],
   // joints, muscle, bone (MX7-A to F)
   ['Medial meniscus', 'fibrocartilage'], ['Pubic symphysis', 'fibrocartilage'], ['Intervertebral disc L4-L5', 'fibrocartilage'],
   ['Semitendinosus muscle', 'fascicle', { not: 'cartilage' }], ['Tibialis posterior muscle', 'fascicle'], ['Flexor digitorum profundus', 'fascicle'],
@@ -91,6 +92,11 @@ const EXPECT = [
   ['Anus', 'skin', { beside: 'analcanal' }], ['Pubo-analis muscle', 'fascicle', { beside: 'analcanal' }],
   ['Purkinje fibres', 'cardiac'], ['Liver', 'liver'], ['Gallbladder', 'bilirubin', { beside: 'liver' }], ['Renal pelvis', 'bladder', { beside: 'nephron' }],
   ['Soft palate', 'fascicle', { beside: 'vagina' }], ['Uvula of palate', 'fascicle', { beside: 'airway' }], ['Superior tarsus', 'cartilage', { beside: 'skin' }],
+  // round 12: the serous membranes, the valve cusp, the salivary glands and the ependyma have scenes of their own; the gingiva goes to the tooth
+  ['Lesser omentum', 'serosa'], ['Mesocolon', 'serosa', { not: 'cell' }], ['Meso-appendix', 'serosa'], ['Broad ligament of uterus', 'serosa', { beside: 'follicle' }], ['Mesovarium', 'serosa'],
+  ['Suspensory ligament of ovary', 'vessels', { beside: 'serosa' }], ['Tunica vaginalis', 'serosa', { beside: 'testis', not: 'cartilage' }], ['Oblique pericardial sinus', 'serosa'], ['Transverse pericardial sinus', 'serosa'],
+  ['Parotid gland', 'salivary', { not: 'cell' }], ['Accessory parotid gland', 'salivary'], ['Submandibular gland', 'salivary'], ['Sublingual gland', 'salivary'], ['Parotid duct', 'salivary'], ['Submandibular duct', 'salivary'],
+  ['Bulbourethral gland', 'salivary', { beside: 'bladder' }], ['Third ventricle', 'ependyma'], ['Fourth ventricle', 'ependyma'], ['Aqueduct of midbrain', 'ependyma'], ['Gingiva', 'tooth', { not: 'cell' }],
 ];
 const byName = new Map();
 for (const o of Object.values(manifest.organs)) { const l = byName.get(o.name); if (l) l.push(o); else byName.set(o.name, [o]); }
