@@ -874,14 +874,14 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   base the atria and the roots of the great vessels are pulled down with it, fading over 3 cm. Read between the
   lattice's points the move is a little blurred, so the build moves the meshes as the shader will, measures the cavities
   again, scales the loss across the axis to make up (twice since round 14, because the fold check below takes a little
-  more off the first time; three times since round 15), and keeps the measured result for the note (on the male body the left ventricle then loses
-  57 % at the end of a resting systole (58 % before round 15); the right ventricle loses 46 % (49 % in round 14, 44 % before
+  more off the first time; three times in round 15, four since round 16), and keeps the measured result for the note (on the male body the left ventricle then loses
+  57 % at the end of a resting systole (58 % before round 15); the right ventricle loses 45 % (44.7 %; 46 % in round 15, 49 % in round 14, 44 % before
   it; normal by cardiac MRI 57 ± 8 % in men, 42 to 72 %, papillary muscles counted as cavity: Kawel-Boehm et al. 2020, table 10), and the ventricular walls' volumes change by 3.5 % or less (left
   −0.2, right −3.4, septum +2.0 %, measured on the exported meshes, the ventricles' field alone); the atria are stretched as the base pulls them
   down, as they are in life, and since round 15 their walls are drawn keeping their volume, nearly (see "The atria keep their walls' volume" below)). The right ventricle needs a large scale-up: asked the resting fraction, its crescent loses
   only about 22 % on the moved meshes (the septum moves with the left ventricle; the outflow tract and the part of the
   tricuspid ring near the sac's rims are held). A slice may lose at most `SLICE_LOSS_MAX_DRAWN` (92 %) of its area;
-  where the scale-up asks more (it is bounded by `GAIN_DRAWN`, 0.7 to 3.5; about 3.1 for the right ventricle here since round 15 (3.34 in round 14), about 1.5 for
+  where the scale-up asks more (it is bounded by `GAIN_DRAWN`, 0.7 to 3.5; 3.5, its bound, for the right ventricle here since round 16 (about 3.1 in round 15, 3.34 in round 14), about 1.6 for
   the left), the rest is taken as a larger inward move of the wall, never past the slice's middle; the base's descent is
   not enlarged (the tricuspid ring comes down 11.7 mm on average, at most 20.0 mm, against the 20.7 mm TAPSE), and
   nothing is moved further outwards (doing so carried the front of the heart up to 2 mm through the sac). Each field
@@ -1078,7 +1078,7 @@ valves close), a pressure-volume loop, and live numbers. `web/src/bodymotion/hea
   | Least Jacobian over the septum's landmark; fossa; limbus | 0.71; 0.83; 0.74 → 0.17; 0.67; 0.51 | | | |
 
   The coronary sinus itself (an open mesh, read by its signed volume) goes 126 → 130 % at rest; the AV node's largest
-  153 → 143 %. The landmark check (below, "The chambers' inner landmarks") found that the septal landmarks it reported past
+  153 → 143 % at rest (166 → 156 % in exercise). The landmark check (below, "The chambers' inner landmarks") found that the septal landmarks it reported past
   an atrial lining were past faces that are not lining at all: the outer face of each atrium's septal wall sees the other
   atrium's wall 4 to 15 mm away across the gap between them, more than `INNER_MIN_DRAWN` (4 mm), so it was counted as
   lining, and the interatrial septum's landmark, which spans that gap, lay "past" it from the start, unseen only while it
@@ -1182,7 +1182,7 @@ The same field twists the ventricles (see "Living motion" below). A second `fiel
 - **What does not match, said in the player's note.** The scanned left ventricle holds about 79 mL by these slices,
   against the textbook's 120 mL: the picture ejects the textbook's fraction of its own volume, and the curves and numbers
   are the textbook's. The moment the heart was fixed in is unknown; it is taken as the end of filling. The right
-  ventricle is asked the left's ejection fraction but, on the moved meshes, loses 46 % of its scanned cavity at the end of a resting systole (the left 57 %); its own volumes and curves are not modelled. The leaflets of the valves, the thickening of
+  ventricle is asked the left's ejection fraction but, on the moved meshes, loses 45 % of its scanned cavity at the end of a resting systole (the left 57 %); its own volumes and curves are not modelled. The leaflets of the valves, the thickening of
   hypertrophy and the dilation of failure are not drawn (the last two are in the numbers and the loop only). The pericardium (see "The pericardium" under "The heart") stays still while the heart beats inside it. The colour
   fades at the T wave in the order of activation, which is not the order of repolarisation.
 - **Quiz.** "Heartbeat: the cardiac cycle" in the circulatory view asks which of the five phases is on screen and what
