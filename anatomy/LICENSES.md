@@ -142,6 +142,10 @@ papers is reproduced. Licences were read on each paper's page on 2026-12-18.
 | Laryngeal closure 0.31–1.07 s; UES opening 0.21–0.67 s (ranges of study means) | Molfenter and Steele 2012, Dysphagia 27:162, https://pmc.ncbi.nlm.nih.gov/articles/PMC3775714/ | Fact only; licence not stated on the page read | `digestion.ts`: readout and text |
 | Greenwood's human place–frequency constants A 165.4, a 2.1, k 0.88 (Greenwood 1990, as quoted) | Sridhar, Stakhovskaya and Leake 2006, Audiol Neurootol 11 Suppl 1:16 (author manuscript), https://pmc.ncbi.nlm.nih.gov/articles/PMC2432090/ | Fact only; licence not stated | `hearing.ts`: where each pitch peaks |
 | Total colonic transit 35.0 h (mean) | Metcalf et al. 1987, Gastroenterology 92:40 (abstract, PMID 3023168) | Fact only; abstract read through Europe PMC | `digestion.ts`: time in the large intestine |
+| Human Purkinje cell action potential at 1 Hz: APD10–90 33, 117, 210, 261, 294 ms (APD90 SD 76), amplitude 106 mV, take-off −85 mV, end of repolarisation −86 mV; automatic cells' cycle 1.3–3.0 s and take-off about −70 mV | Trovato, Passini, Nagy et al. 2020, J Mol Cell Cardiol 142:24, https://pmc.ncbi.nlm.nih.gov/articles/PMC7294239/ (Table 2 and text) | CC BY 4.0 | `micro/cardiac.ts`: the schematic Purkinje trace, colour and escape graph |
+| Anorectal angle 100 ± 1° at rest, 70 ± 2° squeezing, 120 ± 2° in defecation (113 healthy women, MRI) | Tirumanisetty et al. 2018, Neurogastroenterol Motil 30:e13314, https://pmc.ncbi.nlm.nih.gov/articles/PMC6003834/ (author manuscript) | Fact only; NIH author manuscript, licence not stated | `micro/analcanal.ts`: the side view and its motion |
+| Intradiscal pressure by posture (0.1 to 2.3 MPa; 0.1 to 0.24 MPa overnight) | Wilke et al. 1999, Spine 24:755, abstract (PubMed 10222525) | Fact only; abstract read | `micro/fibrocartilage.ts`: the loading motion |
+| Diurnal loss of stature up to almost 2 cm, about 1 % | Jentzsch et al. 2020, Sci Rep 10:14395, https://pmc.ncbi.nlm.nih.gov/articles/PMC7462995/ | CC BY 4.0 | `micro/fibrocartilage.ts`: the night phase |
 
 ## Published models run to compute a motion
 

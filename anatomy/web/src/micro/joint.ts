@@ -18,6 +18,11 @@ const J = {
   MEMBRANE_DRAWN: 0.8,
   /** thickness of the slice drawn */
   SLICE: 6,
+  /** normal synovial fluid: its look, white cells per µL and share of neutrophils. measured: the Merck Manual Professional table
+   *  "Classification of Synovial Effusions", Normal column: "Clear", "<200/mcL", "< 25" % (opened;
+   *  https://www.merckmanuals.com/professional/multimedia/table/classification-of-synovial-effusions); viscosity high
+   *  (Wikipedia, Template:Synovial fluid analysis, as in crystals.ts). The same values as the fluid table of the crystals scene */
+  FLUID_NORMAL: { look: 'clear', viscosity: 'high', wbcBelow: 200, pmnBelow: 25 },
 };
 
 /**
@@ -75,9 +80,9 @@ function joint() {
     { id: 'micro-jt-cart', name: 'Articular cartilage', kind: `${mm(c)} thick`, cls: 'organ', color: [0.4, 0.52, 0.62], geometry: fin(merge([poly(cartU), poly(cartL)])), label: at(12, -4.2 - c * 0.5),
       clue: 'A smooth, glassy layer capping each bone end where it meets the other. It has no blood vessels or nerves, so it is fed by the joint fluid and heals poorly when worn.',
       description: 'Hyaline cartilage covering each bone end: a smooth, slippery, shock-absorbing surface. Its matrix is type II collagen and proteoglycans that hold water; its cells (chondrocytes) are few. It has no blood vessels, nerves or lymphatics, is fed by diffusion from the synovial fluid, and repairs poorly. Wearing it away is osteoarthritis.' },
-    { id: 'micro-jt-fluid', name: 'Synovial fluid', kind: 'fills the joint cavity', cls: 'organ', color: [0.75, 0.65, 0.25], geometry: fin(poly(fluid, -h * 0.7, h * 0.7)), label: at(-27.6, 0, h * 0.7),
+    { id: 'micro-jt-fluid', name: 'Synovial fluid', kind: `fills the joint cavity · normal: ${J.FLUID_NORMAL.look}, ${J.FLUID_NORMAL.viscosity} viscosity, < ${J.FLUID_NORMAL.wbcBelow} white cells/µL`, cls: 'organ', color: [0.75, 0.65, 0.25], geometry: fin(poly(fluid, -h * 0.7, h * 0.7)), label: at(-27.6, 0, h * 0.7),
       clue: 'A slippery film, like raw egg white, in the cavity of the joint: it lubricates the moving surfaces and feeds the cartilage.',
-      description: 'A small amount of viscous fluid (a filtrate of plasma with hyaluronic acid added) filling the joint cavity. It lubricates the cartilage and carries its nutrients and wastes. A cavity with this fluid is what defines a synovial joint, the freely movable kind (as against fibrous joints, such as the sutures of the skull, and cartilaginous ones, such as the discs of the spine).' },
+      description: `A small amount of viscous fluid (a filtrate of plasma with hyaluronic acid added) filling the joint cavity. It lubricates the cartilage and carries its nutrients and wastes. A cavity with this fluid is what defines a synovial joint, the freely movable kind (as against fibrous joints, such as the sutures of the skull, and cartilaginous ones, such as the discs of the spine). Normal fluid drawn with a needle is ${J.FLUID_NORMAL.look} and of ${J.FLUID_NORMAL.viscosity} viscosity (stringy, from its hyaluronan), with fewer than ${J.FLUID_NORMAL.wbcBelow} white cells per µL, under ${J.FLUID_NORMAL.pmnBelow} % of them neutrophils (Merck); inflamed, infected or bloody fluid differs, as the table of the crystals scene shows.` },
     { id: 'micro-jt-membrane', name: 'Synovial membrane', kind: 'drawn ten times too thick', cls: 'organ', color: [0.75, 0.35, 0.35], geometry: fin(merge([poly(memL), poly(mir(memL))])), label: at(28.9, 3),
       clue: 'The thin lining of the inside of the capsule, everywhere except over the cartilage. It makes the joint fluid.',
       description: 'The inner lining of the capsule: it covers every surface inside the joint except the cartilage, and secretes the synovial fluid. It is thin (under a tenth of a millimetre) and rich in blood vessels. Its inflammation is the heart of rheumatoid arthritis, an autoimmune disease.' },

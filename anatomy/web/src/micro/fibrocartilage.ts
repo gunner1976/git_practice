@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { blob, rng, merge, V, stick, box, type MicroPart, type MicroScene } from './kit.ts';
+import { blob, rng, merge, V, stick, box, through, type MicroPart, type MicroScene, type Motion, type Track, type Key, type Vec3 } from './kit.ts';
 
 /**
  * Fibrocartilage, in the intervertebral disc: a block cut from the annulus fibrosus where it meets the nucleus pulposus,
@@ -123,8 +123,74 @@ function fibrocartilage() {
   return { parts, facts };
 }
 
+/**
+ * The disc under load, posture by posture, as motion. The pressures are measured: a transducer in the nucleus pulposus of a
+ * healthy L4–L5 disc of one man, 45 years old and 70 kg, recorded for about 24 hours: "lying prone, 0.1 MPa; lying laterally,
+ * 0.12 MPa; relaxed standing, 0.5 MPa; standing flexed forward, 1.1 MPa; sitting unsupported, 0.46 MPa; sitting with maximum
+ * flexion, 0.83 MPa; nonchalant sitting, 0.3 MPa; and lifting a 20-kg weight with round flexed back, 2.3 MPa; with flexed
+ * knees, 1.7 MPa; and close to the body, 1.1 MPa. During the night, pressure increased from 0.1 to 0.24 MPa" (Wilke, Neef,
+ * Caimi, Hoogland and Claes 1999, New in vivo measurements of pressures in the intervertebral disc in daily life, Spine
+ * 24:755; abstract read through PubMed's E-utilities, https://pubmed.ncbi.nlm.nih.gov/10222525/; one subject; it agreed with
+ * Nachemson's 1960s measurements except for sitting against standing and the lying positions). Over a day the discs "may
+ * decrease spinal height up to almost 2 cm or about 1% of total body height", "recovering during the night", put down to the
+ * hydrostatic pressure of upright posture against the disc's osmotic pressure (Jentzsch et al. 2020, Sci Rep 10:14395, CC BY;
+ * https://pmc.ncbi.nlm.nih.gov/articles/PMC7462995/). Drawn: how much the block is squeezed (in proportion to the pressure,
+ * far more than life), the timing, and the tint of the nucleus.
+ */
+const LOAD = {
+  /** intradiscal pressure, MPa, in each posture. measured (Wilke et al. 1999, above) */
+  PRONE: 0.1, LATERAL: 0.12, STANDING: 0.5, SITTING: 0.46, SITTING_SLOUCHED: 0.3, SITTING_FLEXED: 0.83, STANDING_FLEXED: 1.1, LIFT_ROUND_BACK: 2.3, LIFT_KNEES_BENT: 1.7, LIFT_CLOSE: 1.1, NIGHT_END: 0.24,
+  /** the hours of sleep over which the night's rise was recorded. measured ("over 7 hours of sleeping", same abstract) */
+  NIGHT_H: 7,
+  /** loss of stature over a day, cm, and as a share of body height. measured: up to almost 2 cm, about 1 % (Jentzsch et al. 2020) */
+  DAY_LOSS_CM: 2, DAY_LOSS_PCT: 1,
+  /** how much the block is drawn squeezed at the highest pressure, a share of its height: far more than life, so that it shows. Drawn */
+  SQUEEZE_AT_MAX_DRAWN: 0.12,
+};
+function loading(): Motion {
+  const max = LOAD.LIFT_ROUND_BACK, T = { stand: 0.14, sit: 0.28, flex: 0.42, lift: 0.56, night: 0.72 };
+  const p = through([[0, LOAD.PRONE], [T.stand, LOAD.PRONE], [T.stand + 0.03, LOAD.STANDING], [T.sit, LOAD.STANDING], [T.sit + 0.03, LOAD.SITTING], [T.flex, LOAD.SITTING], [T.flex + 0.03, LOAD.STANDING_FLEXED], [T.lift, LOAD.STANDING_FLEXED], [T.lift + 0.04, max], [T.night - 0.02, max], [T.night + 0.03, LOAD.PRONE], [0.97, LOAD.NIGHT_END], [1, LOAD.PRONE]], 400);
+  const words = ['lying prone', 'standing', 'sitting', 'bent forward', 'lifting 20 kg', 'asleep'];
+  const which = p.map((_, i) => { const t = i / (p.length - 1); return t < T.stand ? 0 : t < T.sit ? 1 : t < T.flex ? 2 : t < T.lift ? 3 : t < T.night ? 4 : 5; });
+  const [W, H] = F.BLOCK_DRAWN, E = F.ENDPLATE_SHOWN_DRAWN, n = 4, Tl = F.LAMELLA, zN = n * Tl - (n - 1) * Tl - Tl, cz = (n * Tl + zN - F.BLOCK_DRAWN[2]) / 2, lift = 1.25;
+  void W;
+  // every part squeezed together about the bottom of the endplate, a key for each sample of the pressure (drawn in proportion to it), widened so that the volume stays the same
+  const squeezeKeys: Key[] = p.filter((_, i) => i % 8 === 0 || i === p.length - 1).map((v, j, arr) => { const sq = 1 - LOAD.SQUEEZE_AT_MAX_DRAWN * (v / max), at = j / (arr.length - 1); return { at, scale: [1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq)] as Vec3, ease: 'linear' }; });
+  const tintKeys: Key[] = p.filter((_, i) => i % 8 === 0 || i === p.length - 1).map((v, j, arr) => ({ at: j / (arr.length - 1), color: [1, 0.55, 0.2] as Vec3, tint: 0.8 * (v / max), ease: 'linear' }));
+  const parts = ['Outer annulus lamellae', 'Inner annulus lamellae', 'Collagen bundles (tilted one way)', 'Collagen bundles (tilted the other way)', 'Fibroblast-like cells', 'Chondrocyte-like cells', 'Lacunae', 'Nucleus pulposus cells', 'Cartilage endplate'];
+  const pivot: Vec3 = [0, -H / 2 - E, cz];
+  return {
+    kind: 'schematic', seconds: 86400, shown: 30, loop: true, uneven: true, span: 'A day of postures, and a night',
+    units: { per: F.U, origin: [0, lift, -cz * F.U] },
+    note: `The pressure in the nucleus is measured, posture by posture, in one healthy man's L4–L5 disc (Wilke et al. 1999). The block is squeezed in proportion to it (at most ${Math.round(LOAD.SQUEEZE_AT_MAX_DRAWN * 100)}% of its height, far more than life: a whole day's loss of stature is about ${LOAD.DAY_LOSS_PCT}%), and the nucleus is tinted by it: both are drawn, as is the timing.`,
+    scale: `Not to scale: each posture is held for a few seconds here; the night's ${LOAD.NIGHT_H} hours of sleep are shown in about 8 seconds.`,
+    phases: [
+      { at: 0, name: 'Lying down',
+        text: `Lying on the front, the pressure in the nucleus pulposus is about ${LOAD.PRONE} MPa (measured in one man's L4–L5 disc; on the side ${LOAD.LATERAL} MPa): the disc carries little more than the tension of the muscles and ligaments round it.` },
+      { at: T.stand, name: 'Standing',
+        text: `Standing relaxed, the weight of the body above presses the disc: about ${LOAD.STANDING} MPa, five times lying. The gel of the nucleus, which cannot be squeezed smaller, presses outward evenly; the crossed collagen lamellae of the annulus are pulled taut round it like the hoops of a barrel (hoop stress), and the endplates carry the load to the bone.` },
+      { at: T.sit, name: 'Sitting',
+        text: `Sitting upright without a backrest, about ${LOAD.SITTING} MPa in this study, a little less than standing (slumped, ${LOAD.SITTING_SLOUCHED} MPa; bent fully forward, ${LOAD.SITTING_FLEXED} MPa). Nachemson's older measurements had found sitting higher than standing; the authors put the difference down to the transducers, and the question is still argued.` },
+      { at: T.flex, name: 'Bending forward',
+        text: `Standing bent forward, about ${LOAD.STANDING_FLEXED} MPa: the trunk's weight now acts on a long lever, and the back muscles that hold it pull hard on the spine. The nucleus is pushed backwards, towards the back of the annulus, where most herniations happen (posterolateral, onto a nerve root).` },
+      { at: T.lift, name: 'Lifting with a rounded back',
+        text: `Lifting 20 kg with the back rounded: about ${LOAD.LIFT_ROUND_BACK} MPa, the highest measured. The same weight lifted with the knees bent gave ${LOAD.LIFT_KNEES_BENT} MPa, and held close to the body ${LOAD.LIFT_CLOSE} MPa: keep the load near and bend the knees.` },
+      { at: T.night, name: 'Night: the disc takes up water',
+        text: `Lying down for the night, the pressure falls at once and then climbs slowly, from ${LOAD.PRONE} to ${LOAD.NIGHT_END} MPa over ${LOAD.NIGHT_H} hours, as the proteoglycans of the nucleus draw water back in (osmosis) once the load is off. Over the day the discs had lost water and height: we are up to about ${LOAD.DAY_LOSS_CM} cm (${LOAD.DAY_LOSS_PCT}% of body height) shorter in the evening than on waking, and regain it overnight. The disc has almost no blood vessels: this pumping of fluid in and out through the endplates also feeds its cells.` },
+    ],
+    tracks: [
+      ...parts.map((part): Track => ({ kind: 'keys', part, pivot, keys: squeezeKeys })),
+      { kind: 'keys', part: 'Nucleus pulposus', pivot, glow: 0.3, keys: squeezeKeys.map((k, i) => ({ ...k, color: tintKeys[i].color, tint: tintKeys[i].tint })) },
+      { kind: 'trace', title: 'Pressure in the nucleus pulposus, by posture (measured, one L4–L5 disc)', x: { label: 'time, not to scale', unit: '', min: 0, max: 1 }, y: { label: 'pressure', unit: 'MPa', min: 0, max: 2.5 },
+        series: [{ name: 'Intradiscal pressure', color: '#f0a040', values: p }], marks: [{ y: LOAD.STANDING, label: `standing ${LOAD.STANDING}` }], drawn: true },
+      { kind: 'readout', items: [{ label: 'Posture', unit: '', values: which, words }, { label: 'Pressure', unit: 'MPa', values: p, digits: 2 }],
+        note: 'Wilke et al. 1999: one 45-year-old man, 70 kg, a transducer in a healthy L4–L5 disc. Between postures the pressure is drawn changing smoothly; the rise at night is drawn as one smooth climb.' },
+    ],
+  };
+}
+
 export const scene: MicroScene = {
-  key: 'fibrocartilage', title: 'Fibrocartilage: the intervertebral disc', view: [0.35, 0.5, 1], study: ['skeletal'], build: fibrocartilage,
+  key: 'fibrocartilage', title: 'Fibrocartilage: the intervertebral disc', view: [0.35, 0.5, 1], study: ['skeletal'], build: fibrocartilage, motion: loading(),
   names: ["Outer annulus lamellae", "Inner annulus lamellae", "Collagen bundles (tilted one way)", "Collagen bundles (tilted the other way)", "Fibroblast-like cells", "Chondrocyte-like cells", "Lacunae", "Nucleus pulposus", "Nucleus pulposus cells", "Cartilage endplate"],
   of: (o) => /intervertebral disc|nucleus pulposus|interpubic disc|symphysis|^(medial|lateral) meniscus$|labrum|articular disc/i.test(o.name),
   blurb: 'Fibrocartilage, the tissue of the intervertebral disc, the menisci and the pubic symphysis: crossed lamellae of collagen in the annulus fibrosus, slanting one way then the other, with cells in rows between the bundles; the gel of the nucleus pulposus; and the cartilage endplate. Type I collagen as in tendon, with type II as in hyaline cartilage.',

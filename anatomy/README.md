@@ -356,7 +356,7 @@ Three more followed in the next round, with two corrections to the scenes above:
 | Scene (file) | What it shows | Motion | From sources | Drawn |
 |---|---|---|---|---|
 | Intramembranous ossification (`intramembranous.ts`) | a slab of the skull vault forming: mesenchyme and its star-shaped cells, the centre of ossification, capillaries, osteoid, struts of woven bone radiating from the centre, osteoblasts lining them, osteocytes trapped in lacunae, the periosteum (fibrous and osteogenic layers), and the compact outer and inner tables | schematic, not to one time scale (said so): the four steps of OpenStax Figure 6.16 in order, from mesenchyme gathering to compact plates and red marrow, with the contrast to endochondral ossification | OpenStax 6.4 (the steps; ossification from week 6–7; osteoid calcifies within a few days; the skull and clavicles unfinished at birth); lacunae 20 × 9 µm and capillaries 8 µm as in the Bone and other scenes | the struts, osteoid seam, periosteum and plates; the cells' shapes |
-| Fibrocartilage: the intervertebral disc (`fibrocartilage.ts`) | four lamellae of the annulus fibrosus, cut back in steps, their collagen bundles slanting one way then the other; fibroblast-like cells in the outer annulus and chondrocyte-like cells in lacunae in the inner, in rows between the bundles; the nucleus pulposus with its sparse cells; the top of the cartilage endplate | none | 15–25 lamellae, 0.05–0.5 mm each, nucleus 40–50 % of the disc, endplate 0.62 mm (Hershkovitz et al. 2026, *Life*, CC BY); fibre angles 21–31° outer and 15–19° inner (Dittmar et al. 2016, abstract); 5,000 cells per mm³ in the nucleus, which sets how many are drawn (Conza et al. 2026, *Medicina*, CC BY); OpenStax 4.3, 7.3, 9.3; type I with type II collagen (Wikipedia, Fibrocartilage, last resort) | the outer cells' shape, the spacing of the bundles; only the top 90 µm of the endplate is drawn (said on the part); the menisci, labra and entheses are named in the notes, not drawn |
+| Fibrocartilage: the intervertebral disc (`fibrocartilage.ts`) | four lamellae of the annulus fibrosus, cut back in steps, their collagen bundles slanting one way then the other; fibroblast-like cells in the outer annulus and chondrocyte-like cells in lacunae in the inner, in rows between the bundles; the nucleus pulposus with its sparse cells; the top of the cartilage endplate | schematic (round 11): the disc under load, posture by posture: the pressure in the nucleus measured in one man's L4–L5 disc (lying 0.1, standing 0.5, sitting 0.46, bent forward 1.1, lifting 20 kg with a rounded back 2.3 MPa, and 0.1 rising to 0.24 MPa overnight; Wilke et al. 1999, abstract), the day's loss of stature up to almost 2 cm (Jentzsch et al. 2020); the block's squeeze (in proportion to the pressure, far more than life), the nucleus's tint and the timing drawn | 15–25 lamellae, 0.05–0.5 mm each, nucleus 40–50 % of the disc, endplate 0.62 mm (Hershkovitz et al. 2026, *Life*, CC BY); fibre angles 21–31° outer and 15–19° inner (Dittmar et al. 2016, abstract); 5,000 cells per mm³ in the nucleus, which sets how many are drawn (Conza et al. 2026, *Medicina*, CC BY); OpenStax 4.3, 7.3, 9.3; type I with type II collagen (Wikipedia, Fibrocartilage, last resort) | the outer cells' shape, the spacing of the bundles; only the top 90 µm of the endplate is drawn (said on the part); the menisci, labra and entheses are named in the notes, not drawn |
 | Fracture healing (`fracture.ts`) | the shaft of a long bone broken across and cut along its length: cortex, marrow cavity, periosteum, dead bone at the ends, the fracture haematoma, granulation tissue, the internal (fibrocartilage) and external (cartilage and bone) calli, the hard callus of woven bone, and the remodelled bone | schematic, steps not to one time scale (said so): haematoma, inflammation and granulation tissue, soft callus, hard callus, remodelling, with the times in the captions and a readout | OpenStax 6.5 (haematoma by 6–8 h, calli from about 48 h, cartilage replaced over several weeks); Wikipedia, Bone healing, a last resort (inflammation peaks by 24 h and ends by 7 days, granulation tissue 7–14 days, remodelling from 3–4 weeks for up to 3–5 years) | the size of the shaft (22 mm, cortex 4 mm), the shapes of the clot and the calli |
 
 One more followed in round 7, with a disease state on the joint and a text on rickets:
@@ -400,7 +400,7 @@ Round 9 added one drawn scene, three quizzes, a fluid table and some routes:
 
 | Scene (file) | What it shows | Motion | From sources | Drawn |
 |---|---|---|---|---|
-| Anal canal: the pectinate line (`analcanal.ts`) | a slice along one side of the canal's wall: columnar lining with crypts above the pectinate line, the anal columns and valves, non-keratinised stratified squamous lining below it, then keratinised skin with hair; the internal (smooth) and external (skeletal) sphincters and, since round 10, the puborectalis sling cut across at the top of the canal (the anorectal angle and continence in its text and the facts); the internal and external venous plexuses (internal and external haemorrhoids) and the superior and inferior rectal veins; the two lymph drainages; visceral and somatic nerves; the arteries (superior rectal above, inferior rectal below, middle rectal to the lower rectum and upper canal) stated in the facts, not drawn | none | the canal 3.8–5 cm, anal columns and sinuses, the two sphincters, squamous mucosa meeting the skin, the colon's simple columnar lining (OpenStax 23.5); the comparison across the line: lining, arteries, veins to the portal system above, lymph to internal iliac and superficial inguinal nodes, hypogastric plexus and pudendal nerve, painless internal and painful external haemorrhoids, endoderm and ectoderm (Wikipedia, Pectinate line, last resort); the puborectalis sling from the pubis round the anorectal junction, opening the angle in defecation (Wikipedia, Puborectalis muscle); the anorectal angle, an average 92–114° at rest (range 70–140°), sharper on squeezing, wider in evacuation (videodefecography, Eur J Radiol Open 2014, PMC4750561) | every size but the canal's 40 mm; the line drawn halfway down; the systemic route of the inferior rectal vein, visceral against somatic sensation and the keratinised verge are usual textbook statements, not checked against a further source |
+| Anal canal: the pectinate line (`analcanal.ts`) | a slice along one side of the canal's wall: columnar lining with crypts above the pectinate line, the anal columns and valves, non-keratinised stratified squamous lining below it, then keratinised skin with hair; the internal (smooth) and external (skeletal) sphincters and, since round 10, the puborectalis sling cut across at the top of the canal (the anorectal angle and continence in its text and the facts); the internal and external venous plexuses (internal and external haemorrhoids) and the superior and inferior rectal veins; the two lymph drainages; visceral and somatic nerves; the arteries (superior rectal above, inferior rectal below, middle rectal to the lower rectum and upper canal) stated in the facts, not drawn; since round 11 a side view beside the slice, at half its scale (canal, rectum, the sling and a pubis marker), draws the anorectal angle | schematic (round 11): the side view's rectum turns to the measured angles at rest, squeezing and in defecation (100°, 70°, 120°; MRI of healthy women), and to a drawn 92° in dyssynergia, the sling and sphincters tinted | the canal 3.8–5 cm, anal columns and sinuses, the two sphincters, squamous mucosa meeting the skin, the colon's simple columnar lining (OpenStax 23.5); the comparison across the line: lining, arteries, veins to the portal system above, lymph to internal iliac and superficial inguinal nodes, hypogastric plexus and pudendal nerve, painless internal and painful external haemorrhoids, endoderm and ectoderm (Wikipedia, Pectinate line, last resort); the puborectalis sling from the pubis round the anorectal junction, opening the angle in defecation (Wikipedia, Puborectalis muscle); the anorectal angle, an average 92–114° at rest (range 70–140°), sharper on squeezing, wider in evacuation (videodefecography, Eur J Radiol Open 2014, PMC4750561) | every size but the canal's 40 mm; the line drawn halfway down; the systemic route of the inferior rectal vein, visceral against somatic sensation and the keratinised verge are usual textbook statements, not checked against a further source |
 
 - **Quizzes:** "Adrenal disorders: which one is this?" on the adrenal scene (Cushing's syndrome, Addison's disease, secondary adrenal
   insufficiency and primary aldosteronism, told apart by ACTH, renin, potassium and pigmentation, with three questions on the scene's
@@ -440,6 +440,35 @@ Round 10:
   edge, glycogen round its nucleus, many gap junctions on its end, the fastest conduction in the heart; the Purkinje fibres'
   route says so, and its glycogen leads down to the glycogen scene.
 - **Routes pinned** in `check-zoom.mjs`: the anus, the pubo-analis, the Purkinje fibres, the liver, the gallbladder and the renal pelvis.
+
+Round 11:
+
+- **Cardiac muscle, the Purkinje action potential:** a third line on the potential graph and its own colour on the Purkinje
+  cell. Schematic, said so in the player: the O'Hara-Rudy model is of a working ventricular cell (no funny current, no
+  Purkinje variant), so the line is drawn through the averages measured in human Purkinje cells at 60 a minute (Trovato et
+  al. 2020, J Mol Cell Cardiol 142:24, Table 2: take-off −85 mV, amplitude 106 mV, APD10–90 33, 117, 210, 261, 294 ms, end
+  of repolarization −86 mV; PMC7294239, CC BY 4.0), with the measured ~1 mV diastolic drift. Against the computed
+  endocardial cell (APD90 258.5 ms) it has the lower plateau and the longer action potential the paper describes. A fourth
+  graph, a Purkinje cell left alone, shows the slow phase-4 rise to the take-off of cells that fire on their own (about
+  −70 mV, measured) and an escape beat every 2 s (drawn; measured cycles 1.3–3.0 s, the escape rhythm of 20–40 a minute).
+  A new phase, "The Purkinje cell repolarizes last".
+- **Anal canal, the anorectal angle drawn:** a side view beside the slice (canal, rectum, the puborectalis sling and a marker
+  for the pubis, at half the slice's scale), built at 100°, and a schematic motion that turns the rectum to the angles measured on
+  MRI in 113 healthy women (100 ± 1° at rest, 70 ± 2° squeezing, 120 ± 2° in defecation; Tirumanisetty et al. 2018,
+  PMC6003834), with dyssynergic defecation drawn at 92° ("not changed or smaller", PMC4750561). The sling and sphincters
+  are tinted as they contract or relax; the timing is not to scale.
+- **Pelvic floor:** prolapse (cystocele, rectocele, uterine prolapse) and stress urinary incontinence (urethral support and
+  hypermobility, the levator ani, the pudendal nerve stretched in childbirth, Kegel exercises): a new item in the female
+  reproductive topic, a fact in the bladder scene and the levator ani's muscle card (Merck Manual Professional; OpenStax 11.4;
+  Wikipedia, Pudendal nerve).
+- **Joint:** the synovial fluid card gives normal fluid (clear, high viscosity, under 200 white cells/µL, under 25 %
+  neutrophils), the same Merck values as the crystals scene's table.
+- **Perineum:** the perineal length is compared with Lloyd et al. on their own landmarks (fourchette to anterior anal margin,
+  31 mm against 31); the build log's 37 mm is on other landmarks (mskext MX9-B).
+- **Fibrocartilage, the disc under load:** a schematic motion through lying, standing, sitting, bending forward, lifting and
+  the night, with the intradiscal pressures measured in one healthy L4–L5 disc (Wilke et al. 1999, abstract read through
+  PubMed) as a graph and readout, and the day's loss of stature (up to almost 2 cm, about 1 %; Jentzsch et al. 2020). The
+  squeeze of the block (in proportion to the pressure, at most 12 %, far more than life) and the timing are drawn.
 
 ### Immunity in the gut, and hypersensitivity
 
@@ -2320,8 +2349,13 @@ the outer surface of the vulva and the anus is modelled, not scanned; what is sc
   the urethral mound, the openings' sizes (the orifices and the anus are drawn a little open; in life they are
   closed), the folds round the anus.
 - Measured against real bodies: anal canal 41 mm on the female (40 mm published), cleft 81 mm (labia majora 93 mm,
-  range 70 to 120, Lloyd et al. 2005), clitoris to urethral opening 24 mm (28.5 mm, range 16 to 45), posterior
-  commissure to anus 37 mm (31 mm, range 15 to 55). The last is set by the scanned vagina and rectum.
+  range 70 to 120, Lloyd et al. 2005), clitoris to urethral opening 24 mm (28.5 mm, range 16 to 45), and the perineum
+  on Lloyd's own landmarks, the posterior fourchette (taken as the back of the vestibule's floor) to the front of the anal
+  margin (where the drawn margin, 6 mm from the anus's centre, turns in), 31 mm (31 mm, range 15 to 55; Lloyd et al. 2005,
+  whose abstract defines it as "distance from the posterior fourchette to the anterior anal margin"). Measured in round 11 on
+  the shipped `integumentary.f.opt.glb`, straight-line. The build log's figure, posterior commissure of the labia majora to
+  the centre of the anus, 37 mm, is on other landmarks and is not comparable with Lloyd's. Both are set by the scanned vagina
+  and rectum; the margin's 6 mm is drawn.
 - The arch between the thighs is narrow (the Visible Human Female's thighs lie together; her skin there is followed),
   so the labia majora cannot be drawn wider than about 8 mm each from lip to the fold beside the thigh without
   reshaping the thighs (a wider cut no longer leaves one clean rim on that grid).
@@ -2851,7 +2885,8 @@ The male pelvis (`pipeline/male/build.py`):
   agree (0 degrees at most; before, 177 degrees at most, where the ends of the profiles had collapsed onto one point).
   Kept: the cleft 81 mm long, the lips 13 mm apart, each labium majus 8 mm from lip to fold and 4 mm proud of its chord,
   the floor 24 mm wide, the vestibule 17 mm wide and 2.5 mm deep, 15 mm deep at the vaginal opening, the openings' sizes,
-  perineum 37 mm (posterior commissure to anus), lift up to 31 mm. The female's anal canal (`female.glb`) was moved with
+  perineum 37 mm (posterior commissure to the anus's centre: not Lloyd's landmarks; fourchette to the front of the anal
+  margin, which are, measures 31 mm), lift up to 31 mm. The female's anal canal (`female.glb`) was moved with
   the opening, 0.6 mm at most, with `set-positions.mjs` (same triangles), so the two still meet. The male's skin is
   unchanged (its build is the same to the bit). What remains: a soft crease where the posterior commissure meets the
   perineum, and a shallow pocket at each interlabial sulcus (the medial face of the labium turns back into the floor

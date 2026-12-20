@@ -1175,7 +1175,7 @@ export const TOPICS: QuizTopic[] = [
   },
   {
     key: 'reproductivef', label: 'Reproductive system (female)', sex: 'f', view: [0.35, 0.15, 1], ghost: ['integumentary'],
-    scene: ['Female internal genitalia.g', 'Female external genitalia.g', 'Mammary gland', 'Urinary bladder', 'Female urethra', 'Uterine artery', 'Hip bone', 'Sacrum'],
+    scene: ['Female internal genitalia.g', 'Female external genitalia.g', 'Mammary gland', 'Urinary bladder', 'Female urethra', 'Uterine artery', 'Hip bone', 'Sacrum', 'Levator ani.g'],
     items: [
       { label: 'Ovary', refs: ['Ovary'], sex: 'f', fact: 'The female gonad. Follicles mature here under FSH and one releases its egg after the LH surge; it makes oestrogen, and after ovulation the corpus luteum makes progesterone.' },
       { label: 'Uterine (fallopian) tube', refs: ['Uterine tube'], sex: 'f', fact: 'Carries the egg towards the womb by cilia and smooth muscle. Fertilization normally happens here, in its wide outer part.' },
@@ -1191,6 +1191,19 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Round ligament', refs: ['Round ligament of uterus'], sex: 'f', fact: 'A cord from the womb through the inguinal canal to the labium majus: it holds the womb tipped forward. It is the remnant of the gubernaculum, which in the male drew the testis down.', inside: true },
       { label: 'Suspensory ligament of the ovary', refs: ['Suspensory ligament of ovary'], sex: 'f', fact: 'The fold of peritoneum that brings the gonadal artery and vein down from the abdomen to the female gonad.', inside: true },
       { label: 'Uterine artery', refs: ['Uterine artery'], sex: 'f', fact: 'A branch of the internal iliac artery that crosses over the ureter beside the cervix ("water under the bridge") and climbs the side of the womb.', inside: true },
+      // the pelvic floor, prolapse and stress incontinence. Sources opened: OpenStax A&P 2e 11.4 (the levator ani "supports the
+      // pelvic viscera" and "resists the pressure produced by contraction of the abdominal muscles";
+      // https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax); Merck
+      // Manual Professional, Overview of Pelvic Organ Prolapse (prolapse "results from laxities (similar to hernias) in the
+      // ligaments, fascia, and muscles supporting the pelvic organs"; cystocele anterior, rectocele posterior vaginal wall;
+      // risk: vaginal parity, obesity, age, chronic raised abdominal pressure) and Uterine and Apical Prolapse (pessary first);
+      // Merck Manual Professional, Urinary Incontinence in Adults (stress incontinence with "abrupt increases in
+      // intra-abdominal pressure"; pelvic floor weakness after "multiple vaginal deliveries", "the vesicourethral junction
+      // descends, the bladder neck and urethra become hypermobile, and pressure in the urethra falls below that of the bladder";
+      // Kegel exercises "contracted for 10 seconds, then relaxed for 10 seconds 10 to 15 times 3 times a day"); Wikipedia,
+      // Pudendal nerve (damaged "most commonly by childbirth"; over-stretching of the pelvic floor in a "prolonged or difficult
+      // childbirth" makes it "vulnerable to stretch-induced neuropathy")
+      { label: 'Pelvic floor (levator ani)', refs: ['Levator ani.g'], sex: 'f', fact: 'The sheet of skeletal muscle slung from the pubis to the coccyx (with the coccygeus, the diaphragm of the pelvis): it holds up the bladder, uterus and rectum and resists the push of abdominal pressure. With the fascia under it, it supports the urethra. Weakened, most often by vaginal childbirth (which stretches the muscle and the pudendal nerve that supplies it), age, obesity or chronic straining, organs bulge into the vagina (prolapse: the bladder through its front wall, a cystocele; the rectum through its back wall, a rectocele; the uterus down the canal, uterine prolapse), and a cough or sneeze pushes the bladder neck down so that urine leaks (stress urinary incontinence). Kegel exercises, squeezing this muscle, help; a pessary holds up a prolapse.', view: [0.3, -0.5, 1] },
       { label: 'Clitoris', refs: ['Clitoris.g'], sex: 'f', fact: 'Erectile tissue homologous to the penis: a small visible glans, a body, and two long roots fixed along the pubic arch. It is supplied by the end branch of the pudendal nerve.', hide: ['Hip bone'], view: [0.3, -0.5, 1], inside: true },
     ],
   },

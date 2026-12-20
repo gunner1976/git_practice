@@ -286,6 +286,71 @@ const BEAT = {
   /** how much the cells are drawn shortening, as a fraction of their length, and when the shortening is drawn greatest and over, ms after the upstroke. Drawn, not measured: placed after the computed calcium peak and before the end of repolarization */
   SHORTENING_DRAWN: 0.1, PEAK_SHORT_DRAWN: 150, RELAXED_DRAWN: 400,
 };
+/**
+ * The Purkinje fibre cell's action potential, schematic. The O'Hara-Rudy model of ord.ts is a working ventricular cell (it has
+ * no funny current, If, and none of the Purkinje cell's own currents), so it cannot honestly give a Purkinje cell. The line
+ * drawn instead passes through the measured averages of human Purkinje cells below, joined by a smooth curve that keeps
+ * to them (the shape between them is drawn). Measured: Trovato, Passini, Nagy et al. 2020, Human Purkinje in silico model
+ * enables mechanistic investigations into automaticity and pro-arrhythmic abnormalities, J Mol Cell Cardiol 142:24–38
+ * (CC BY 4.0; https://pmc.ncbi.nlm.nih.gov/articles/PMC7294239/), opened through NCBI's E-utilities: Table 2, "Experiments",
+ * human Purkinje cells paced at 1 Hz (mean ± SD): APD90 294 ± 76 ms, APD75 261 ± 67, APD50 210 ± 52, APD25 117 ± 46, APD10
+ * 33 ± 35; amplitude (APA) 106 ± 7 mV; take-off potential (TOP) −85 ± 2.4 mV; potential at the end of repolarisation (EOP)
+ * −86 ± 2 mV; dV/dt max 387 ± 143 V/s. Its text: the Purkinje action potential has "a faster depolarisation phase, a more
+ * negative plateau and a longer AP duration (APD) compared to ventricular APs"; a "small diastolic depolarisation (~1 mV),
+ * due to the action of I f", the difference between EOP and TOP; well-polarised Purkinje cells are quiescent, while those
+ * with a less negative diastolic potential fire on their own, "in line with the BCL range of 1.3–3.0 s experimentally
+ * observed", with "pacemaker activity in human PCs with elevated diastolic transmembrane potential (TOP ~ −70)".
+ * The measurements are at 1 Hz (a cycle of 1000 ms); the scene's beat is 800 ms, at which they would be a little shorter.
+ */
+const PURK = {
+  /** take-off and end-of-repolarisation potentials, mV, and the amplitude. measured (Trovato 2020, Table 2) */
+  TOP: -85, EOP: -86, APA: 106,
+  /** time to 10, 25, 50, 75 and 90 % repolarisation, ms after the upstroke. measured (Trovato 2020, Table 2, means) */
+  APD: [[10, 33], [25, 117], [50, 210], [75, 261], [90, 294]] as [number, number][],
+  /** the same, one standard deviation, ms (APD90). measured (same table) */
+  APD90_SD: 76,
+  /** the upstroke, ms: at 387 V/s an amplitude of 106 mV takes about 0.3 ms; drawn over 1 ms so that the curve, sampled every 1.6 ms, keeps it */
+  UPSTROKE_DRAWN: 1,
+  /** when the potential is drawn back at EOP, ms after the upstroke. Drawn (after APD90, before the diastolic drift) */
+  BACK_DRAWN: 380,
+  /** the cycle of a Purkinje cell that fires on its own, s. measured: 1.3–3.0 s (Trovato 2020, citing experiments on human Purkinje cells); that is 20–46 a minute */
+  AUTO_BCL: [1.3, 3.0] as [number, number],
+  /** the potential at which such a cell takes off, mV. measured: "TOP ~ −70" (Trovato 2020, citing experiments on human Purkinje cells) */
+  AUTO_TOP: -70,
+  /** the escape rhythm, beats a minute: what the ventricles beat at when nothing from above reaches them (complete heart block). measured: about 20–40 (Wikipedia, Purkinje fibers, as in the cell's card; Guyton and Hall give 15–40) */
+  ESCAPE: [20, 40] as [number, number],
+  /** the escape cycle drawn, ms (30 a minute, in both ranges above), and the lowest potential an automatic cell is drawn falling to between beats, mV (less negative than −86, as the source says; the value is drawn) */
+  ESCAPE_CYCLE_DRAWN: 2000, AUTO_MDP_DRAWN: -78,
+};
+/** a smooth line through points that never overshoots them (monotone cubic, Fritsch and Carlson) */
+function monotone(pts: [number, number][]): (x: number) => number {
+  const n = pts.length, xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), d = xs.slice(1).map((x, i) => (ys[i + 1] - ys[i]) / (x - xs[i]));
+  const m = xs.map((_, i) => (i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i])));
+  return (x: number) => {
+    if (x <= xs[0]) return ys[0]; if (x >= xs[n - 1]) return ys[n - 1];
+    let i = 0; while (x > xs[i + 1]) i++;
+    const h = xs[i + 1] - xs[i], s = (x - xs[i]) / h, s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * ys[i] + (s3 - 2 * s2 + s) * h * m[i] + (-2 * s3 + 3 * s2) * ys[i + 1] + (s3 - s2) * h * m[i + 1];
+  };
+}
+/** the Purkinje action potential from a take-off potential, back to `rest` (mV), ms after the upstroke: the measured APDs, the amplitude from take-off */
+function purkinjeAP(top: number, rest: number) {
+  const peak = top + PURK.APA, at = (pct: number) => peak - (pct / 100) * (peak - rest);
+  return monotone([[0, top], [PURK.UPSTROKE_DRAWN, peak], ...PURK.APD.map(([p, t]): [number, number] => [t, at(p)]), [PURK.BACK_DRAWN, rest]]);
+}
+/** in sinus rhythm (the scene's beat): the measured potentials, with the measured ~1 mV diastolic drift from EOP up to TOP before the next upstroke */
+function purkinjeBeat(cycle: number) {
+  const ap = purkinjeAP(PURK.TOP, PURK.EOP);
+  return (t: number) => (t <= PURK.BACK_DRAWN ? ap(t) : PURK.EOP + ((t - PURK.BACK_DRAWN) / (cycle - PURK.BACK_DRAWN)) * (PURK.TOP - PURK.EOP));
+}
+/** left alone: a cell that fires on its own, with a slow phase-4 rise from its drawn lowest potential to the measured take-off of such cells */
+function purkinjeEscape() {
+  const ap = purkinjeAP(PURK.AUTO_TOP, PURK.AUTO_MDP_DRAWN), C = PURK.ESCAPE_CYCLE_DRAWN;
+  // (the slow rise: steepest just after repolarisation and flattening as it nears take-off, as If does; drawn)
+  const rise = (u: number) => PURK.AUTO_MDP_DRAWN + (PURK.AUTO_TOP - PURK.AUTO_MDP_DRAWN) * (1 - (1 - u) ** 1.6);
+  return (t: number) => { const s = t % C; return s <= PURK.BACK_DRAWN ? ap(s) : rise((s - PURK.BACK_DRAWN) / (C - PURK.BACK_DRAWN)); };
+}
+
 /** the model's beat, run once when it is first needed: endocardial and epicardial, sampled every half millisecond */
 let ordRun: { endo: OrdSample[] & { peak?: OrdCurrents }; epi: OrdSample[] } | null = null;
 function ordCycle() {
@@ -306,6 +371,10 @@ function beat(): Motion {
   /** a quantity of the model at a moment of the cycle (ms): the beat began at the upstroke, so the cycle's first U ms are its last */
   const read = (o: OrdSample[], key: 'v' | 'cai' | keyof OrdCurrents, tc: number) => { const t = (((tc - U) % W) + W) % W, f = t / 0.5, i = Math.min(o.length - 1, Math.floor(f)), j = (i + 1) % o.length; return o[i][key] + (o[j][key] - o[i][key]) * (f - i); };
   const curve = (o: OrdSample[], key: 'v' | 'cai' | keyof OrdCurrents, scale = 1, n = 500) => sample((x) => read(o, key, x * W) * scale, n);
+  /** the Purkinje cell's potential (schematic, from measured averages) at a moment of the cycle, the upstroke at the same moment as the working cells' */
+  const pBeat = purkinjeBeat(W), purk = (tc: number) => pBeat((((tc - U) % W) + W) % W);
+  /** the Purkinje landmarks: where its colour turns from plateau to repolarizing (drawn at APD50: its plateau lies a little below 0 mV, so the working cells' 0 mV rule would call it repolarizing too soon), and APD90 */
+  const pPhase3 = PURK.APD[2][1], pApd90 = PURK.APD[PURK.APD.length - 1][1];
   const { A, B, SL } = C, PY = 2 * A + 1.2, PZ = 2 * B + 1.0, XA = -58, XB = 56, NX = -8;
   // the impulse comes in from the right, through the junction whose face is shown, and runs to the left, at its real speed
   const crossing = 220 / (BEAT.SPEED * 1000);                                                        // ms for the 220 µm in view
@@ -324,7 +393,7 @@ function beat(): Motion {
   return {
     kind: 'computed', seconds: W / 1000, shown: BEAT.SHOWN, loop: true, span: 'One beat of a ventricular cell, at 75 a minute',
     units: { per: C.U, origin: [0, 1, 0] },
-    note: `The trace is computed: the O'Hara-Rudy model of an undiseased human ventricular cell (2011), its currents and calcium integrated step by step for one beat at 75 a minute, after a thousand beats to reach its steady state. The endocardial cell drives the colours of the membrane: red at the upstroke, orange through the plateau, fading as it repolarizes; the epicardial cell, with its notch, is the thinner line. Each place is coloured a little later than the one before, at the real speed of conduction (${BEAT.SPEED} m/s). The dots are ions, drawn thousands of times too large on drawn paths, released while the model's current or release flux is above a fifth of its peak. How much the cells shorten (${Math.round(s * 100)}%) and when is drawn.`,
+    note: `The trace is computed: the O'Hara-Rudy model of an undiseased human ventricular cell (2011), its currents and calcium integrated step by step for one beat at 75 a minute, after a thousand beats to reach its steady state. The endocardial cell drives the colours of the membrane: red at the upstroke, orange through the plateau, fading as it repolarizes; the epicardial cell, with its notch, is the thinner line. Each place is coloured a little later than the one before, at the real speed of conduction (${BEAT.SPEED} m/s). The dots are ions, drawn thousands of times too large on drawn paths, released while the model's current or release flux is above a fifth of its peak. How much the cells shorten (${Math.round(s * 100)}%) and when is drawn. The Purkinje cell (green) is not computed: the O'Hara-Rudy model is of a working ventricular cell and has no Purkinje variant, so its line is schematic, drawn through the averages measured in human Purkinje cells (Trovato et al. 2020: take-off, amplitude and the times to 10–90% repolarization, at 60 a minute), and colours the Purkinje cell; its upstroke is drawn at the same moment as the working cells' (in the heart it fires a little before the muscle it supplies). The fourth graph, a Purkinje cell left alone, is schematic too: the take-off of cells that fire on their own and their cycle of ${PURK.AUTO_BCL[0]}–${PURK.AUTO_BCL[1]} s are measured; the rest is drawn.`,
     scale: `In life the impulse crosses the 220 µm in view in ${crossing.toFixed(2)} ms, so every cell in view fires almost at once. The upstroke at the start of the cycle (placed ${U} ms in) is ${BEAT.PEAK} ms long in the model.`,
     phases: [
       { at: 0, name: 'Phase 4: resting potential',
@@ -343,14 +412,17 @@ function beat(): Motion {
         text: `The L-type channels inactivate while the delayed-rectifier K⁺ currents (IKr, IKs) and then the inward rectifier (IK1) grow, and the potential falls back to rest: ${BEAT.APD90} ms after the upstroke it is 90% of the way (APD90, computed; ${BEAT.EPI_APD90} ms in the epicardial cell, whose shorter action potential is why the T wave of the ECG is upright). The ECG's QT interval is longer than any one cell's action potential (about 355 ms at this rate in the body's heartbeat): it runs from the upstroke of the first ventricular cell to excite to the repolarization of the last. Until about ${BEAT.REFRACTORY[0]} ms from the upstroke no stimulus can fire the cell again (absolute refractory period), and for about ${BEAT.REFRACTORY[1]} ms after that only a stronger one can (relative): heart muscle cannot be held in tetanus.` },
       { at: up(BEAT.APD90), name: 'Phase 4: relaxation and diastole',
         text: 'Ca²⁺ is pumped back into the sarcoplasmic reticulum (SERCA, using ATP) and out of the cell (the Na⁺/Ca²⁺ exchanger); it leaves troponin, tropomyosin covers the binding sites again, and the cell lengthens as the chamber fills: diastole, the longer part of a beat at 75 a minute.' },
+      { at: up(pApd90), name: 'The Purkinje cell repolarizes last', look: ['Purkinje fibre cell'],
+        text: `The Purkinje fibre cell below the bundle (the green line, schematic: drawn through averages measured in human Purkinje cells) fired with the working cells but has a lower plateau and a longer action potential: 90% repolarized at about ${pApd90} ms (measured ${pApd90} ± ${PURK.APD90_SD} ms at 60 a minute; Trovato et al. 2020), against ${BEAT.APD90} ms in the computed working cell. Then, in phase 4, it does not stay flat: a small inward current through HCN channels (the funny current, If) makes it drift up, here by about 1 mV (measured) before the next impulse from the SA node arrives and fires it first. That slow drift is automaticity: left alone (the fourth graph) a Purkinje cell that reaches threshold fires every ${PURK.AUTO_BCL[0]}–${PURK.AUTO_BCL[1]} s, the ventricular escape rhythm of ${PURK.ESCAPE[0]}–${PURK.ESCAPE[1]} a minute in complete heart block. The SA node's phase 4 is far steeper, so it reaches threshold first and sets the rate (overdrive suppression).` },
     ],
     tracks: () => {
       const { endo, epi } = ordCycle(), pk = endo.peak!;
-      const vm = curve(endo, 'v'), ca = curve(endo, 'cai', 1000);
+      const vm = curve(endo, 'v'), ca = curve(endo, 'cai', 1000), vp = sample((x) => purk(x * W), 500);
+      const esc = purkinjeEscape(), escapeX = sample((x) => x * 2 * PURK.ESCAPE_CYCLE_DRAWN, 600), escape = escapeX.map(esc);
       /** the colour laid over a membrane, by the endocardial potential and where it is in the beat: red at the upstroke, orange on the plateau, violet as it repolarizes */
-      const colours = (strength: number) => Array.from({ length: 400 }, (_, k): [number, number, number, number] => {
-        const tc = (k / 399) * W, t = (((tc - U) % W) + W) % W, v = read(endo, 'v', tc), dep = Math.min(1, Math.max(0, (v + 88) / 120));
-        const c: [number, number, number] = t < 3 ? [1, 0.22, 0.03] : t < BEAT.ZERO_DOWN ? [1, 0.22 + 0.33 * Math.min(1, t / 30), 0.05] : [0.6, 0.25, 0.75];
+      const colours = (strength: number, pot = (tc: number) => read(endo, 'v', tc), zeroDown = BEAT.ZERO_DOWN) => Array.from({ length: 400 }, (_, k): [number, number, number, number] => {
+        const tc = (k / 399) * W, t = (((tc - U) % W) + W) % W, v = pot(tc), dep = Math.min(1, Math.max(0, (v + 88) / 120));
+        const c: [number, number, number] = t < 3 ? [1, 0.22, 0.03] : t < zeroDown ? [1, 0.22 + 0.33 * Math.min(1, t / 30), 0.05] : [0.6, 0.25, 0.75];
         return [c[0], c[1], c[2], dep * strength];
       });
       // the ions, released while their computed flux is above a fifth of its peak
@@ -359,19 +431,25 @@ function beat(): Motion {
       const caHalf = endo.find((r) => r.t > BEAT.CA_PEAK && r.cai < (endo[0].cai + Math.max(...endo.map((q) => q.cai))) / 2)?.t ?? 250;
       const current = (key: keyof OrdCurrents, name: string, color: string) => ({ name, color, values: curve(endo, key) });
       return [
-        { kind: 'trace', title: "Membrane potential (O'Hara-Rudy human ventricular model, computed)", x: { label: 'Time', unit: 'ms', min: 0, max: W }, y: { label: 'potential', unit: 'mV', min: -100, max: 50 },
-          series: [{ name: 'Endocardial cell', color: '#e0a458', values: vm }, { name: 'Epicardial cell', color: '#c98ad8', values: curve(epi, 'v') }],
+        { kind: 'trace', title: "Membrane potential: working cells computed (O'Hara-Rudy), Purkinje cell schematic", x: { label: 'Time', unit: 'ms', min: 0, max: W }, y: { label: 'potential', unit: 'mV', min: -100, max: 50 },
+          series: [{ name: 'Endocardial cell', color: '#e0a458', values: vm }, { name: 'Epicardial cell', color: '#c98ad8', values: curve(epi, 'v') }, { name: 'Purkinje cell (schematic, measured averages)', color: '#7fe0a0', values: vp }],
           marks: [{ y: 0, label: '0 mV' }], times: [{ x: U, label: '0' }, { x: U + BEAT.PHASE1_END, label: '1 2' }, { x: U + BEAT.ZERO_DOWN, label: '3' }, { x: U + BEAT.APD90, label: '4' }] },
         { kind: 'trace', title: 'Membrane currents of the endocardial cell', x: { label: 'Time', unit: 'ms', min: 0, max: W }, y: { label: 'current (outward +)', unit: 'µA/µF', min: -2, max: 1 },
           series: [current('ICaL', 'ICaL (L-type Ca²⁺, in)', '#7fd0f0'), current('Ito', 'Ito (transient K⁺, out)', '#e06a5a'), current('IKr', 'IKr (K⁺, out)', '#6f9cf0'), current('IKs', 'IKs (K⁺, out)', '#a0e070'), current('IK1', 'IK1 (K⁺, out)', '#e8cf6a')] },
         { kind: 'trace', title: 'Calcium in the cytoplasm', x: { label: 'Time', unit: 'ms', min: 0, max: W }, y: { label: '[Ca²⁺]', unit: 'µM', min: 0, max: 0.9 },
           series: [{ name: 'Endocardial cell', color: '#e0a458', values: ca }, { name: 'Epicardial cell', color: '#c98ad8', values: curve(epi, 'cai', 1000) }] },
-        { kind: 'readout', items: [{ label: 'Potential', unit: 'mV', values: vm, digits: 0, sign: true }, { label: 'Cytosolic Ca²⁺', unit: 'µM', values: ca, digits: 2 },
+        { kind: 'readout', items: [{ label: 'Potential', unit: 'mV', values: vm, digits: 0, sign: true }, { label: 'Purkinje', unit: 'mV', values: vp, digits: 0, sign: true }, { label: 'Cytosolic Ca²⁺', unit: 'µM', values: ca, digits: 2 },
           { label: 'Peak INa (off the graph)', unit: 'µA/µF', text: String(Math.round(pk.INa)) }],
-          note: `Computed by the O'Hara-Rudy model (endocardial cell, 75 beats a minute). The sodium current of the upstroke peaks at ${Math.round(pk.INa)} µA/µF for about a millisecond, over a hundred times the plateau currents.` },
+          note: `Computed by the O'Hara-Rudy model (endocardial cell, 75 beats a minute). The sodium current of the upstroke peaks at ${Math.round(pk.INa)} µA/µF for about a millisecond, over a hundred times the plateau currents. The Purkinje cell's potential is not computed: it is a line through averages measured in human Purkinje cells at 60 a minute (Trovato et al. 2020).` },
+        { kind: 'trace', title: `A Purkinje cell left alone: phase-4 rise and escape beats (schematic; not in step with the beat above)`, x: { label: 'Time', unit: 'ms', min: 0, max: 2 * PURK.ESCAPE_CYCLE_DRAWN }, y: { label: 'potential', unit: 'mV', min: -90, max: 30 },
+          series: [{ name: `Escape rhythm, one beat every ${PURK.ESCAPE_CYCLE_DRAWN / 1000} s (${60000 / PURK.ESCAPE_CYCLE_DRAWN} a minute)`, color: '#7fe0a0', values: escape, xs: escapeX, still: true },
+            { name: `A well-polarized Purkinje cell: flat at ${PURK.EOP} mV, it fires only when an impulse reaches it`, color: '#9aa0a8', values: [PURK.EOP, PURK.EOP], xs: [PURK.BACK_DRAWN, 2 * PURK.ESCAPE_CYCLE_DRAWN], still: true }],
+          marks: [{ y: PURK.AUTO_TOP, label: `take-off ${PURK.AUTO_TOP} mV` }], height: 120 },
         { kind: 'deform', part: 'Cardiac muscle cell (myocyte)', mode: 'colour', ...along, colors: colours(0.75), glow: 0.35 },
         { kind: 'deform', part: 'Sarcolemma', mode: 'colour', ...along, colors: colours(0.8), glow: 0.35 },
         { kind: 'deform', part: 'T tubule', mode: 'colour', ...along, colors: colours(1), glow: 0.9 },
+        // the Purkinje cell, by its own (schematic) potential: it fires with the working cells and stays coloured longer; the impulse runs along it at its own speed
+        { kind: 'deform', part: 'Purkinje fibre cell', mode: 'colour', ...along, delay: ms(220 / (C.PURK_SPEED * 1000)), colors: colours(0.7, purk, pPhase3), glow: 0.3 },
         ...still.map((part): Track => ({ kind: 'keys', part, pivot: [0, 0, 0], keys: squeeze() })),
         { kind: 'keys', part: 'Intercalated disc (face)', pivot: [0, 0, 0], keys: squeeze(flash(tFace - 1, tFace + 6, [1, 0.5, 0.15])) },
         { kind: 'keys', part: 'Gap junction', glow: 1.2, pivot: [0, 0, 0], keys: squeeze(flash(tFace - 1, tFace + 4, [0.5, 1, 0.8])) },

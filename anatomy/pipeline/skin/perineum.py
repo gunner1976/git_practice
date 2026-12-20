@@ -1040,7 +1040,9 @@ def female(polys, V, VT, region0, thick, vh, LM, urethra, report=print):
             ids = [c_[0] for c_ in p]; t.extra.setdefault(r, []).append(np.array([ids[:3]] + ([[ids[0], ids[2], ids[3]]] if len(ids) == 4 else [])))
         else: keep.append((p, r, f))
     pc = np.array([0.0, float(info['lip_y'](info['z_pc'])), info['z_pc']])
-    report('  perineum (posterior commissure to anus): %.0f mm; published 31 mm mean, 15-55 mm (Lloyd et al. 2005)' % (np.linalg.norm(pc - A) * 1000))
+    # (Lloyd et al. 2005 measured from the posterior fourchette to the anterior anal margin: other landmarks than these, so the
+    # two are not compared here; on Lloyd's landmarks the built skin measures 31 mm against their 31, range 15-55: README)
+    report('  perineum (posterior commissure to the centre of the anus): %.0f mm; not Lloyd\'s landmarks (fourchette to anterior anal margin)' % (np.linalg.norm(pc - A) * 1000))
     check(t, report, 'female skin')
     t.polys, t.region, t.fine = [k_[0] for k_ in keep], [k_[1] for k_ in keep], np.array([k_[2] for k_ in keep])
     return t, (cv, cf), dict(A=A, rb=rb, **info)

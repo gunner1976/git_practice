@@ -66,6 +66,10 @@ function bladder() {
   const facts = [
     `Scale: ${Math.round(U * 1e6)} times life size in every direction. Left, the wall of an empty bladder: lining ${B.LINING_EMPTY} µm thick. Right, the same piece when the bladder is full: stretched ${(420 / 160).toFixed(1)} times as wide, lining ${B.LINING_FULL} µm.`,
     'The same cells are drawn in both: on the right the middle layers have slid into fewer layers and every cell is flattened. The bladder holds 400 to 600 mL. The thinning of the lining is the textbook account; the one measurement found in living people, with the bladder filled for an examination, did not show it.',
+    // stress incontinence. measured (as statements): Merck Manual Professional, Urinary Incontinence in Adults (opened;
+    // https://www.merckmanuals.com/professional/genitourinary-disorders/voiding-disorders/urinary-incontinence-in-adults);
+    // Wikipedia, Pudendal nerve (https://en.wikipedia.org/wiki/Pudendal_nerve)
+    'Stress urinary incontinence is a failure of the outlet, not of this wall: urine leaks when abdominal pressure rises suddenly (a cough, sneeze, laugh, bend or lift). In women it usually comes from weakness of the pelvic floor (the levator ani) or of the fascia under the urethra, after vaginal deliveries, pelvic surgery or with age: the junction of bladder and urethra descends, the bladder neck and urethra become hypermobile, and the pressure in the urethra falls below the bladder\'s (Merck). A long or difficult birth can also stretch and injure the pudendal nerve, which supplies the external urethral sphincter and the pelvic floor. In men it follows prostate surgery. Kegel exercises (the pelvic muscles squeezed for 10 s and relaxed for 10 s, 10 to 15 times, three times a day) are often effective (Merck). Urge incontinence, by contrast, is the detrusor contracting unbidden.',
     'Simplified: cells are rounded blobs; the muscle coat is drawn as two layers of bundles and is in life several millimetres thick. Not to scale: its bundles are drawn far too thin (real ones are 0.3 mm across and more).',
   ];
   return { parts, facts };
