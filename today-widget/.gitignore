@@ -1,0 +1,7 @@
+# Output of the widget checker
+*
+!.gitignore
+!widget.js
+!widget.json
+!look.json
+/kept/
