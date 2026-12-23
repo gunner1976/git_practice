@@ -1328,7 +1328,11 @@ numbers. `web/src/bodymotion/gait.ts`.
   the spine, between L2 and L3 and between T10 and T11, sharing its turn against the pelvis 35 to 65 (drawn); the head at
   the atlas). Bones turn whole, each carried by every hinge above it; the arms begin with the trunk's hinges. Shoulder and
   elbow angles are applied less this atlas's rest pose, measured on its bones. Everything soft is turned in the vertex
-  shader by the movement rig's weights; the hip's rotation is applied less its mean over the stride.
+  shader by the movement rig's weights; the hip's rotation is applied less its mean over the stride. The toes' hinge
+  carries what lies in front of the metatarsal heads and no higher than 20 mm above the ankle's centre (`Hinge.below`,
+  the movement rig's own cap): without the cap the plane in front of the toes runs up the whole leg, and the skin of the
+  front of the thigh, the groin and the genitals, which lie in front of it too, turned with the toes. In the push-up and
+  the plank (toes bent back 93°) that swept a sheet of skin up behind the body.
 - **The three states.** 01 normal walking and 02 fast walking, each one stride played four times slower than life,
   labelled **computed** (recorded means, applied to this body); 03 phase by phase, the comfortable stride with each of
   its eight phases stretched to 2.5 s.

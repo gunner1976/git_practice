@@ -29,7 +29,7 @@
  */
 import { sample, type Curve, type DeformTrack, type FieldTrack, type Hinge, type Limb, type LimbsTrack, type Motion, type MotionPhase, type Readout, type Track, type TraceTrack, type Vec3 } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
-import { ARMPIT, ARM_REACH, GROIN_DRAWN, HAND_BONES, bounds, least, only, side as measureSide, type Side } from './gait.ts';
+import { ARMPIT, ARM_REACH, GROIN_DRAWN, HAND_BONES, TOE_CAP_DRAWN, bounds, least, only, side as measureSide, type Side } from './gait.ts';
 import { GLENOHUMERAL_SHARE, JOINT_ROM, MOVES, MUSCLES, moveOf, movesOf, type DofKey, type JointKey, type Move, type MuscleEntry } from './muscledata.ts';
 import { exerciseStates, EXERCISES } from './exercise.ts';
 import { carryingAngle, measureElbowAxis, measurePatella, patellaCurves, patellaTravel, tibialRotation, type PatellaPath } from './patella.ts';
@@ -608,7 +608,7 @@ export function heelRaiseOf(ctx: BodyCtx, geo: Record<'l' | 'r', Geo>, ankle: Cu
     const mtp = m1 && m5 ? { c: mid(m1, m5), axis: unit(mul(sub(m5, m1), -s)) } : { c: add(g.S.ankle, mul(fwd, 0.13)), axis: [-1, 0, 0] as Vec3 };
     const leg = limbFor('leg', g, { 'an.df': ankle }, s);
     const ah = leg.hinges.find((h) => h.name === 'an.df')!;
-    leg.hinges.push({ name: 'toes', centre: mtp.c, axis: mtp.axis, curve: ankle.map((a) => -a), along: fwd, ...HEEL_TOE_EASE_DRAWN });
+    leg.hinges.push({ name: 'toes', centre: mtp.c, axis: mtp.axis, curve: ankle.map((a) => -a), along: fwd, ...HEEL_TOE_EASE_DRAWN, below: g.S.ankle[1] + TOE_CAP_DRAWN });   // (capped as walking's: ./gait.ts)
     const foot = leg.bones.findIndex((b) => b.parts.some((p) => p.startsWith('Bones of foot.g')));
     leg.bones.splice(foot, 0, { parts: TOE_BONES.map((b) => `${b}@${side}`), depth: leg.hinges.length });
     limbs.push(leg);

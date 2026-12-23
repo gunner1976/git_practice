@@ -259,7 +259,8 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
             vec4 c = moLm(L, 8 + 3 * k), x = moLm(L, 9 + 3 * k);
             bool sk = armL && k >= inh && distance(c.xyz, shc) < 0.0005;
             if (trunkZ && !sk && k > inh) continue;                     // (trunk tissue follows the shoulder only, and only near it)
-            float w = k > 0 ? m * smoothstep(c.w, x.w, dot(moW - c.xyz, moLm(L, 10 + 3 * k).xyz)) : max(m, g);
+            vec4 al = moLm(L, 10 + 3 * k);
+            float w = moW.y > al.w ? 0.0 : k > 0 ? m * smoothstep(c.w, x.w, dot(moW - c.xyz, al.xyz)) : max(m, g);   // (and nothing above the hinge's cap, if it has one: Hinge.below)
             if (sk) {
               float af = 0.5 * moCurve(float(${HINGE_ROW} + L * ${MAX_HINGES} + k), uMoT, h.z).r;
               Qs = moQmul(vec4(x.xyz * sin(af), cos(af)), Qs); ws = max(ws, w);
@@ -375,7 +376,7 @@ interface FlowRun { mesh: THREE.InstancedMesh; n: number; paths: { p: Float32Arr
 interface SwapRun { meshes: OrganMesh[]; at: number[]; now: number }
 interface RigidRun { base: Kept[]; pivot: THREE.Vector3; axis: THREE.Vector3; angle: number; shift: THREE.Vector3 | null; curve: Curve }
 /** a limbs track as taken up: each limb's hinges (centre, axis, curve, and what each carries), its bones by depth, and how it tells what belongs to it */
-interface LimbRun { kind: 'leg' | 'arm' | 'part'; s: number; inherit: number; hinges: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; along: THREE.Vector3; from: number; to: number }[]; bones: { base: Kept; depth: number; turn?: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; shift?: [Curve, Curve, Curve]; per: number } }[]; p: Float32Array; girdle: boolean }
+interface LimbRun { kind: 'leg' | 'arm' | 'part'; s: number; inherit: number; hinges: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; along: THREE.Vector3; from: number; to: number; below: number }[]; bones: { base: Kept; depth: number; turn?: { c: THREE.Vector3; axis: THREE.Vector3; curve: Curve; shift?: [Curve, Curve, Curve]; per: number } }[]; p: Float32Array; girdle: boolean }
 interface FieldRun { lo: THREE.Vector3; size: THREE.Vector3; dims: [number, number, number]; values: Float32Array; curve: Curve; amount: number; mask: Uint8Array; tex: THREE.Data3DTexture; fine: { lo: THREE.Vector3; size: THREE.Vector3; dims: [number, number, number]; values: Float32Array } | null }
 interface Kept { mesh: OrganMesh; position: THREE.Vector3; quaternion: THREE.Quaternion; scale: THREE.Vector3; color: THREE.Color; emissive: THREE.Color; culled: boolean }
 
@@ -393,6 +394,8 @@ const _v = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quatern
 const _w = new THREE.Vector3(), _d = new THREE.Vector3(), _m4 = new THREE.Matrix4(), _m3 = new THREE.Matrix3();
 /** Trunk tissue at the armpit is drawn after the humerus only within this distance of its line (eased from the first to the second, metres): the tendons of pectoralis major, latissimus dorsi and teres major, not the serratus on the ribs. Drawn */
 const FOLD_NEAR_DRAWN = [0.03, 0.10];
+/** a hinge with no cap on the height of what it carries (Hinge.below): a height no body reaches, metres */
+const NO_CAP = 1e4;
 const _shc = new THREE.Vector3(), _hd = new THREE.Vector3(), _A = new THREE.Vector3(), _A1 = new THREE.Vector3(), _Qs = new THREE.Quaternion();
 const _w2 = new THREE.Vector3(), _q2 = new THREE.Quaternion(), _Q = new THREE.Quaternion(), _V = new THREE.Vector3();
 const ball = new THREE.IcosahedronGeometry(1, 1);
@@ -658,11 +661,11 @@ export class MotionEngine {
       }
       const run: LimbRun = { kind: l.kind, s, inherit: l.inherit ?? 0, hinges: [], bones: [], p, girdle: !!(l.girdle && l.kind === 'arm') };
       hinges.forEach((h, k) => {
-        const c = P(h.centre), axis = new THREE.Vector3(...h.axis).normalize(), along = new THREE.Vector3(...(h.along ?? [0, -1, 0])).normalize();
-        set(r, 8 + 3 * k, [c.x, c.y, c.z, (h.from ?? 0) * per]); set(r, 9 + 3 * k, [axis.x, axis.y, axis.z, (h.to ?? 0) * per]); set(r, 10 + 3 * k, [along.x, along.y, along.z, 0]);
+        const c = P(h.centre), axis = new THREE.Vector3(...h.axis).normalize(), along = new THREE.Vector3(...(h.along ?? [0, -1, 0])).normalize(), below = h.below === undefined ? NO_CAP : P([h.centre[0], h.below, h.centre[2]]).y;
+        set(r, 8 + 3 * k, [c.x, c.y, c.z, (h.from ?? 0) * per]); set(r, 9 + 3 * k, [axis.x, axis.y, axis.z, (h.to ?? 0) * per]); set(r, 10 + 3 * k, [along.x, along.y, along.z, below]);
         const hr = HINGE_ROW + L * MAX_HINGES + k;
         for (let i = 0; i < W; i++) curveData.set([read(h.curve, i / (W - 1)), 0, 0, 0], (hr * W + i) * 4);
-        run.hinges.push({ c, axis, curve: h.curve, along, from: (h.from ?? 0) * per, to: (h.to ?? 0) * per });
+        run.hinges.push({ c, axis, curve: h.curve, along, from: (h.from ?? 0) * per, to: (h.to ?? 0) * per, below });
       });
       for (const ref of l.skin ?? []) for (const mesh of this.find(ref)) this.armSkin.set(mesh.userData.zid, mesh);
       if (l.kind === 'arm' && l.line) for (const f of l.folds ?? []) for (const ref of f.parts) for (const mesh of this.find(ref)) {
@@ -741,7 +744,7 @@ export class MotionEngine {
       for (let k = n - 1; k >= 0; k--) {
         const h = r.hinges[k], sk = isSh(k);
         if (trunkZ && !sk && k > inh) continue;
-        const w = k ? m * sm(h.from, h.to, _v.copy(p).sub(h.c).dot(h.along)) : Math.max(m, g);
+        const w = p.y > h.below ? 0 : k ? m * sm(h.from, h.to, _v.copy(p).sub(h.c).dot(h.along)) : Math.max(m, g);
         if (sk) {
           _Qs.premultiply(_q2.setFromAxisAngle(h.axis, read(h.curve, t, this.motion?.loop))); ws = Math.max(ws, w);
           if (k === 0 || !isSh(k - 1)) {

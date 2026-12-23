@@ -77,6 +77,10 @@ export const ARM_REACH = { inner: [0.062, 0.051, 0.062] as [number, number, numb
 const WHOLE = { from: -1, to: -0.99 };
 /** The toes' hinge carries what lies from 4 mm behind the line of the metatarsal heads to 12 mm in front of it (eased), along the foot. Drawn */
 const TOE_EASE_DRAWN = { from: -0.004, to: 0.012 };
+/** ...and nothing more than 20 mm above the ankle's centre: the plane at the metatarsal heads runs up the whole leg, and the
+ *  front of the thigh, the groin and the genitals lie in front of it too (turned with the toes they swept up behind the
+ *  body in the push-up and the plank). The movement rig's cap, the same number (../motion.ts, toesW). Drawn */
+export const TOE_CAP_DRAWN = 0.02;
 /** The fingers' hinges: what lies from 8 mm before to 8 mm past the line of the heads, along the hand. Drawn */
 const FINGER_EASE_DRAWN = 0.008;
 /** The trunk turns at two levels of the spine; what lies within 50 mm either side of each level is eased across it. Drawn */
@@ -352,7 +356,7 @@ export function legHinges(G0: LimbGeo) {
     { name: 'knee', centre: S.knee, axis: X, along: DOWN, from: -KNEE_EASE_DRAWN, to: KNEE_EASE_DRAWN },
     { name: 'tibial rotation', centre: [S.knee[0] - s * MEDIAL_PIVOT_DRAWN, S.knee[1], S.knee[2]] as Vec3, axis: [0, -s, 0] as Vec3, along: DOWN, from: -KNEE_EASE_DRAWN, to: KNEE_EASE_DRAWN },
     { name: 'ankle', centre: S.ankle, axis: NX, along: DOWN, from: -ANKLE_EASE_DRAWN, to: ANKLE_EASE_DRAWN },
-    { name: 'toes', centre: G0.mtp.c, axis: G0.mtp.axis, along: G0.fwd, ...TOE_EASE_DRAWN },
+    { name: 'toes', centre: G0.mtp.c, axis: G0.mtp.axis, along: G0.fwd, ...TOE_EASE_DRAWN, below: S.ankle[1] + TOE_CAP_DRAWN },
   ];
 }
 /** the leg's angles (degrees) over the stride: the recorded ones, and the tibia's rotation worked out from the recorded knee flexion (LESZKO, ./patella.ts) */

@@ -241,6 +241,11 @@ export interface Hinge {
   /** what it carries, beyond the first hinge of a limb (which carries all that belongs to the limb): the points past the
    *  plane through `centre` across `along`, eased in from `from` to `to` metres along it */
   along?: Vec3; from?: number; to?: number;
+  /** and nothing above this height (the body's frame as it stands): for a hinge whose plane stands upright, so that the
+   *  half of the limb past it is not only the part it turns. The toes': the plane across the foot at the metatarsal heads
+   *  runs up the whole leg, and the front of the thigh and the groin lie past it too (the movement rig caps its toes the
+   *  same way: ../motion.ts, toesW) */
+  below?: number;
 }
 export interface Limb {
   /** how what belongs to it is told: a leg is what lies below the line of the groin on its own side of the midline; an
