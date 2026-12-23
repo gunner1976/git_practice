@@ -13,11 +13,13 @@
  *    `limbs` track, soft tissue by the movement rig's weights.
  *  - Activation: each muscle's brightness is its level (% MVIC) from EMG where a study measured it, else from its
  *    role (./exercisedata.ts says which, muscle by muscle), times a share for what it is doing at that moment:
- *    shortening (concentric) 1, lengthening while working (eccentric) ECC_SHARE_DRAWN, holding between the two ends
- *    a share that grows with the load; stabilisers steady; antagonists dark and blue as they are stretched. The time
+ *    shortening (concentric) 1, lengthening while working (eccentric) ECC_SHARE_DRAWN, holding a share that follows the
+ *    external moment the load makes about the joints it crosses at that moment (`demandOf`: standard statics, Winter,
+ *    Biomechanics and Motor Control of Human Movement, ch. 5; not opened), so a press held locked out overhead is light
+ *    and a curl held at 90° heavy; stabilisers steady; antagonists dark and blue as they are stretched. The time
  *    course is drawn from the phase, not recorded. The glow itself is schematic.
  *  - Contraction type is computed: from each muscle's length change, worked out from the joint angles through its
- *    moment arms (./exercisedata.ts), and whether it is working.
+ *    moment arms (./exercisedata.ts), and whether it is working; for the stabilisers too.
  *  - Muscle physics: a Hill-type model (./hill.ts): the featured muscle's normalised fibre length and speed give its
  *    operating point on the force–length and force–velocity curves; its bulge is computed at constant volume from its
  *    change in length (./muscleaction.ts `thicken`), the shape of the bulge drawn.
@@ -37,7 +39,7 @@ import { curvePoints, fL, fP, fV, VMAX_DRAWN } from './hill.ts';
 const N = 128;
 /** a lengthening (eccentric) contraction is drawn at this share of the concentric brightness, as in a muscle's action (Duchateau and Enoka 2016: lower activation for the same load). The share is drawn */
 const ECC_SHARE_DRAWN = 0.6;
-/** a prime mover held at the light end of the movement (standing tall, arms down) glows at this share of its level, and at the full level held at the hard end. Drawn */
+/** a muscle holding its length where the load makes no moment about its joints (standing tall, arms locked out) glows at this share of its level, and at the full level where that moment is largest over the repetition. Drawn */
 const ISO_REST_DRAWN = 0.2;
 /** shown this many times slower than life. Drawn */
 const SLOW_DRAWN = 4;
@@ -45,6 +47,8 @@ const SLOW_DRAWN = 4;
 const ISO_SPEED_DRAWN = 0.004;
 /** colours: prime movers gold, synergists green, stabilisers violet, antagonists blue (stretched, quiet). Drawn */
 const COL: Record<ExMuscle['role'], [number, number, number]> = { prime: [1, 0.8, 0.12], syn: [0.45, 0.95, 0.4], stab: [0.72, 0.5, 1], ant: [0.2, 0.5, 1] };
+/** within this much of the optimal length a fibre is said to be on the plateau of its force–length curve. Drawn */
+const FL_PLATEAU_DRAWN = 0.03;
 const GLOW_DRAWN = 0.35, GLOW_MIN_DRAWN = 0.12, GLOW_SPAN_DRAWN = 0.8, ANT_MAX_DRAWN = 0.55;
 /** the wrist's centre lies this far above the floor with the palm flat; the elbow's centre with the forearm on the floor. Drawn */
 const WRIST_UP_DRAWN = 0.035, ELBOW_UP_DRAWN = 0.035;
@@ -56,6 +60,8 @@ const OVERHEAD_DRAWN = 0.72;
 const BODY_KG = 70, G = 9.81;
 /** Body-segment proportions (Winter, Biomechanics and Motor Control of Human Movement, table 4.1, from Dempster 1955; not opened for this build): head, arms and trunk 0.678 of the mass, its centre 0.626 of the way from the hip to the shoulder; each thigh 0.100, its centre 0.433 of the way from the hip to the knee */
 const HAT_MASS = 0.678, HAT_COM = 0.626, THIGH_MASS = 0.100, THIGH_COM = 0.433;
+/** each leg (shank) 0.0465 of the mass, its centre 0.433 of the way from the knee to the ankle (the same table; not opened): only for the ankle's share of the load, which is not shown as a number */
+const SHANK_MASS = 0.0465, SHANK_COM = 0.433;
 const COLS = ['#e0a458', '#7fc4ff', '#9ad17f', '#e58ca0'];
 
 // ---------------------------------------------------------------- small helpers
@@ -243,41 +249,92 @@ function poseOf(sp: ExSpec, R: Rig, rep: Rep): Pose | null {
 }
 
 // ---------------------------------------------------------------- the muscles: length, contraction, activation
-interface Lit { x: ExMuscle; m: MuscleEntry; dL: number[]; act: number[]; how: number[]; L0: number }
+interface Lit { x: ExMuscle; m: MuscleEntry; dL: number[]; act: number[]; how: number[]; L0: number; opt: number }
 /** the words for what a muscle is doing, by index */
 const HOW = ['quiet', 'concentric (shortening)', 'eccentric (lengthening)', 'isometric (holding its length)', 'stretched, quiet'];
-function musclesOf(sp: ExSpec, R: Rig, P: Pose, rep: Rep): Lit[] {
+function musclesOf(sp: ExSpec, R: Rig, P: Pose, rep: Rep, D: Partial<Record<J, number[]>>): Lit[] {
   const pat = R.leg.r.G0.patella, calfArm = P.heel?.arm ?? heelRaiseOf(R.ctx, R.geo, [0, 0], 'r').arm, dt = rep.T / (N - 1);
   const out: Lit[] = [];
   for (const x of sp.muscles) {
     const m = MUSCLES.find((e) => e.key === x.key); if (!m) continue;
     const pts = new Float32Array(m.parts.flatMap((p) => Array.from(R.ctx.points(`${p}@r`, 1200))));
     const ax = axisOf(pts), L0 = ax ? len(sub(ax.b, ax.a)) : 0.2;
-    const dL = Array.from({ length: N }, (_, k) => {
+    // its change in length from the start pose, with the joints at these angles
+    const change = (at: (j: J) => number) => {
       let d = 0;
-      for (const [j, r] of Object.entries(x.arms ?? {}) as [J, number][]) d -= r * (P.J[j][k] - P.J[j][0]) * DEG;
-      if (x.quad && pat) d += patellaTravel(pat, Math.max(0, P.J.knee[k]) * DEG) - patellaTravel(pat, Math.max(0, P.J.knee[0]) * DEG);
-      if (x.calf) d += calfArm * (P.J.ankle[k] - P.J.ankle[0]) * DEG;
+      for (const [j, r] of Object.entries(x.arms ?? {}) as [J, number][]) d -= r * (at(j) - P.J[j][0]) * DEG;
+      if (x.quad && pat) d += patellaTravel(pat, Math.max(0, at('knee')) * DEG) - patellaTravel(pat, Math.max(0, P.J.knee[0]) * DEG);
+      if (x.calf) d += calfArm * (at('ankle') - P.J.ankle[0]) * DEG;
       return d;
-    });
+    };
+    const dL = Array.from({ length: N }, (_, k) => change((j) => P.J[j][k]));
+    // where its fibres are optimal: at the angles a study gives, else at the start pose (drawn)
+    const opt = x.optAt ? change((j) => x.optAt![j] ?? P.J[j][0]) : 0;
+    // how hard holding is at each moment: the load's moment about the joints it crosses (the largest of them), over its largest in the repetition
+    const joints = [...Object.keys(x.arms ?? {}), ...(x.quad ? ['knee'] : []), ...(x.calf ? ['ankle'] : [])].filter((j) => D[j as J]) as J[];
+    const curves = joints.length ? joints.map((j) => D[j]!) : (Object.values(D) as number[][]);
+    const demand = (k: number) => (curves.length ? Math.max(...curves.map((c) => c[k])) : 1);
     const speed = dL.map((_, k) => (dL[Math.min(N - 1, k + 1)] - dL[Math.max(0, k - 1)]) / ((Math.min(N - 1, k + 1) - Math.max(0, k - 1)) * dt));
     const maxStretch = Math.max(1e-6, ...dL);
     const act: number[] = [], how: number[] = [];
     for (let k = 0; k < N; k++) {
-      const v = speed[k], p = rep.p[k];
+      const v = speed[k];
       if (x.role === 'ant') { act.push(0); how.push(dL[k] > 0.002 ? 4 : 0); continue; }
-      if (x.role === 'stab' || sp.kind === 'plank') { act.push(x.level); how.push(3); continue; }
-      const load = ISO_REST_DRAWN + (1 - ISO_REST_DRAWN) * p;
-      if (v < -ISO_SPEED_DRAWN) { act.push(x.level); how.push(1); }
-      else if (v > ISO_SPEED_DRAWN) { act.push(x.level * ECC_SHARE_DRAWN); how.push(2); }
-      else { act.push(x.level * load); how.push(3); }
+      // (contraction type from the length change for everyone; a stabiliser's activation is kept steady)
+      const h = sp.kind === 'plank' ? 3 : v < -ISO_SPEED_DRAWN ? 1 : v > ISO_SPEED_DRAWN ? 2 : 3;
+      how.push(h);
+      if (x.role === 'stab' || sp.kind === 'plank') { act.push(x.level); continue; }
+      act.push(h === 1 ? x.level : h === 2 ? x.level * ECC_SHARE_DRAWN : x.level * (ISO_REST_DRAWN + (1 - ISO_REST_DRAWN) * demand(k)));
     }
     // smoothed a little over time, so that the glow does not jump at the turns
     const sm = act.map((_, k) => { let s = 0, n = 0; for (let j = -3; j <= 3; j++) { const i = Math.min(N - 1, Math.max(0, k + j)); s += act[i]; n++; } return s / n; });
     if (x.role === 'ant') for (let k = 0; k < N; k++) sm[k] = Math.max(0, dL[k]) / maxStretch;   // (an antagonist: how far it is stretched, drawn blue, not its activity)
-    out.push({ x, m, dL, act: sm, how, L0 });
+    out.push({ x, m, dL, act: sm, how, L0, opt });
   }
   return out;
+}
+
+// ---------------------------------------------------------------- the load: joint moments
+/** statics, the squat and the hinge: the extensor moments at each knee and hip (and the ankle's, for the holding share only), quasi-static, 70 kg */
+function momentsOf(sp: ExSpec, R: Rig, P: Pose): { knee: number[]; hip: number[]; ankle: number[] } | null {
+  if (sp.kind !== 'squat' && sp.kind !== 'hinge') return null;
+  const sex = R.ctx.sex, Sr = R.leg.r.G0.S, W = BODY_KG * G, shMid = mid(R.arm.r.g.S.shoulder, R.arm.l.g.S.shoulder);
+  const mo = { knee: [] as number[], hip: [] as number[], ankle: [] as number[] };
+  for (let k = 0; k < N; k++) {
+    const c = P.centre, th = P.pitch[k] * DEG, sh: Vec3 = [0, P.lift[k], P.surge[k]];
+    const hat = rootP(lerp(R.hips, shMid, HAT_COM), c, th, sh), hip = rootP(Sr.hip, c, th, sh);
+    const kneeW = rootP(legFk(R.leg.r, P.leg[k], Sr.knee, sex, 3), c, th, sh), thigh = rootP(legFk(R.leg.r, P.leg[k], lerp(Sr.hip, Sr.knee, THIGH_COM), sex, 3), c, th, sh);   // (carried by the hip's hinges only)
+    const shank = rootP(legFk(R.leg.r, P.leg[k], lerp(Sr.knee, Sr.ankle, SHANK_COM), sex, 5), c, th, sh), ank = rootP(legFk(R.leg.r, P.leg[k], Sr.ankle, sex), c, th, sh);
+    const above = (HAT_MASS * hat[2] + 2 * THIGH_MASS * thigh[2]) / (HAT_MASS + 2 * THIGH_MASS);
+    const aboveAnk = (HAT_MASS * hat[2] + 2 * THIGH_MASS * thigh[2] + 2 * SHANK_MASS * shank[2]) / (HAT_MASS + 2 * THIGH_MASS + 2 * SHANK_MASS);
+    mo.knee.push(((HAT_MASS + 2 * THIGH_MASS) * W / 2) * (kneeW[2] - above));
+    mo.hip.push((HAT_MASS * W / 2) * (hat[2] - hip[2]));
+    mo.ankle.push(((HAT_MASS + 2 * THIGH_MASS + 2 * SHANK_MASS) * W / 2) * (ank[2] - aboveAnk));
+  }
+  return mo;
+}
+/** how hard each joint is loaded at each moment (0 to 1): the moment the load makes about it. The squat and hinge: the
+ *  body's weight above it (momentsOf), over its largest in the repetition. The heel raise: the calcaneal tendon's tension,
+ *  over its largest. A load
+ *  in the hands (the curl, the triceps extension, the press) or the body hanging from them (the chin-up) or resting on them
+ *  (the push-up): a vertical force through the wrist, so the moment about the elbow and the shoulder goes with the wrist's
+ *  horizontal distance from each, over the largest it could be (the arm, or the forearm, horizontal); the arm's own weight
+ *  left out. In the push-up and the chin-up the elbow's share stands for the shoulder's too (below). */
+function demandOf(sp: ExSpec, R: Rig, P: Pose, mo: ReturnType<typeof momentsOf>): Partial<Record<J, number[]>> {
+  const norm = (v: number[]) => { const m = Math.max(1e-9, ...v.map(Math.abs)); return v.map((x) => Math.abs(x) / m); };
+  if (sp.kind === 'plank') return {};
+  if (mo) return { knee: norm(mo.knee), hip: norm(mo.hip), ankle: norm(mo.ankle) };
+  if (P.heel) return { ankle: norm(P.heel.tendon) };
+  const ra = R.arm.r, SA = ra.g.S;
+  const at = (a: ArmA, p: Vec3, k: number) => (sp.kind === 'pushup' ? rootP(armFk(ra, a, p), P.centre, P.pitch[k] * DEG) : armFk(ra, a, p));
+  // (each joint's centre carried only by the hinges above it: the shoulder and the elbow by the blade's and the shoulder's, not the elbow's or the wrist's)
+  const sh = P.arm.map((a, k) => at(a, SA.wrist, k)[2] - at({ f: a.f, e: 0, w: 0 }, SA.shoulder, k)[2]), el = P.arm.map((a, k) => at(a, SA.wrist, k)[2] - at({ f: a.f, e: 0, w: 0 }, SA.elbow, k)[2]);
+  // (over the largest moment the load could make there: with the arm, or the forearm, horizontal; so this is |sin| of its angle from the vertical)
+  const reach = len(sub(SA.wrist, SA.shoulder)), fore = len(sub(SA.wrist, SA.elbow)), share = (v: number[], L: number) => v.map((x) => Math.min(1, Math.abs(x) / L));
+  const E = share(el, fore);
+  // (the push-up and the chin-up: the whole body's weight passes through the hands, and the shoulder's moment in life turns on the body's lean and the arm's plane, which this sagittal model has not got (it would put the shoulder almost over the hands and call the hold light); so there the shoulder's muscles are given the elbow's share. A choice, drawn)
+  if (sp.kind === 'pushup' || sp.kind === 'chinup') return { sh: E, blade: E, el: E };
+  return { sh: share(sh, reach), blade: share(sh, reach), el: E };
 }
 
 // ---------------------------------------------------------------- the state
@@ -289,7 +346,7 @@ function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
   const R = rigOf(ctx, blade); if (!R) return null;
   const rep = repOf(sp), P = poseOf(sp, R, rep); if (!P) return null;
   const ts = Array.from({ length: N }, (_, i) => i / (N - 1)), sex = ctx.sex;
-  const lits = musclesOf(sp, R, P, rep);
+  const moments = momentsOf(sp, R, P), lits = musclesOf(sp, R, P, rep, demandOf(sp, R, P, moments));
   // the limbs
   const limbs: Limb[] = [];
   const tracks: Track[] = [];
@@ -325,7 +382,7 @@ function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
     items: Array.from({ length: BAR_DOTS_DRAWN }, (_, i) => { const f = -0.2 + (1.4 * i) / (BAR_DOTS_DRAWN - 1), at = P.bar!.at.map((a, k) => add(a, mul(P.bar!.vec[k], f))); return { at: [at.map((v) => v[0]), at.map((v) => v[1]), at.map((v) => v[2])] as [Curve, Curve, Curve] }; }) } as VectorTrack);
   // the featured muscle on its Hill curves
   const fe = lits.find((l) => l.m.key === sp.featured) ?? lits[0];
-  const lt = fe.dL.map((d) => 1 + d / fe.L0), dtL = rep.T / (N - 1);
+  const lt = fe.dL.map((d) => 1 + (d - fe.opt) / fe.L0), dtL = rep.T / (N - 1);
   const vt = lt.map((_, k) => -((lt[Math.min(N - 1, k + 1)] - lt[Math.max(0, k - 1)]) / ((Math.min(N - 1, k + 1) - Math.max(0, k - 1)) * dtL)) / VMAX_DRAWN);
   const feName = short(fe.m);
   // statics: the knee and hip extensor moments (the squat and the hinge)
@@ -336,18 +393,7 @@ function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
   if (P.arms && sp.kind !== 'squat' && sp.kind !== 'hinge') { angleItem('Shoulder (flexion +, from the rest pose)', P.J.sh); angleItem('Elbow (flexion +)', P.J.el); }
   if (sp.kind === 'pushup' || sp.kind === 'plank') items.push({ label: 'Body, angle from the floor (computed)', unit: '°', values: P.pitch.map((v) => 90 - v) });
   if (sp.kind === 'chinup') items.push({ label: 'Body raised (computed: hands on the bar)', unit: 'mm', values: P.lift.map((v) => v * 1000) });
-  let moments: { knee: number[]; hip: number[] } | null = null;
-  if (sp.kind === 'squat' || sp.kind === 'hinge') {
-    const W = BODY_KG * G, shMid = mid(Ar.shoulder, Al.shoulder);
-    moments = { knee: [], hip: [] };
-    for (let k = 0; k < N; k++) {
-      const c = P.centre, th = P.pitch[k] * DEG, sh: Vec3 = [0, P.lift[k], P.surge[k]];
-      const hat = rootP(lerp(R.hips, shMid, HAT_COM), c, th, sh), hip = rootP(Sr.hip, c, th, sh);
-      const kneeW = rootP(legFk(R.leg.r, P.leg[k], Sr.knee, sex, 3), c, th, sh), thigh = rootP(legFk(R.leg.r, P.leg[k], lerp(Sr.hip, Sr.knee, THIGH_COM), sex, 3), c, th, sh);   // (carried by the hip's hinges only)
-      const above = (HAT_MASS * hat[2] + 2 * THIGH_MASS * thigh[2]) / (HAT_MASS + 2 * THIGH_MASS);
-      moments.knee.push(((HAT_MASS + 2 * THIGH_MASS) * W / 2) * (kneeW[2] - above));
-      moments.hip.push((HAT_MASS * W / 2) * (hat[2] - hip[2]));
-    }
+  if (moments) {
     items.push({ label: 'Knee extensor moment, each knee (70 kg, held still)', unit: 'N·m', values: moments.knee }, { label: 'Hip extensor moment, each hip', unit: 'N·m', values: moments.hip });
   }
   items.push(
@@ -357,7 +403,7 @@ function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
     { label: `${feName}: force–length × force–velocity`, unit: '× F₀', values: lt.map((l, k) => fL(l) * fV(vt[k]) + fP(l)), digits: 2 },
     { label: `${feName}: doing`, unit: '', values: fe.how, words: HOW, wide: true },
   );
-  tracks.push({ kind: 'readout', items, note: `Angles: ${sp.kinSrc.split(';')[0]}. Lengths: from the joint angles through each muscle's moment arm (typical sizes, drawn; the kneecap's glide and the calcaneal tendon's lever computed on this body). Hill curves: generic shapes (./hill.ts), the fibres taken as long as the belly and optimal at rest (drawn).${moments ? ' Moments: quasi-static, from Winter\'s segment proportions on this body\'s joint centres; the arms\' own weight not moved forwards.' : ''}` });
+  tracks.push({ kind: 'readout', items, note: `Angles: ${sp.kinSrc.split(';')[0]}. Lengths: from the joint angles through each muscle's moment arm (typical sizes, drawn; the kneecap's glide and the calcaneal tendon's lever computed on this body). Hill curves: generic shapes (./hill.ts), the fibres taken as long as the belly; ${fe.x.optSrc ? `${feName} ${fe.x.optSrc}` : `${feName} taken as optimal at the start pose (drawn)`}.${moments ? ' Moments: quasi-static, from Winter\'s segment proportions on this body\'s joint centres; the arms\' own weight not moved forwards.' : ''}` });
   // the graphs
   const angSeries = (sp.kind === 'squat' || sp.kind === 'hinge') ? [['hip', P.J.hip], ['knee', P.J.knee], ['ankle', P.J.ankle], ['trunk lean', P.pitch]] as const
     : sp.kind === 'heel' ? [['ankle', P.J.ankle]] as const : [['shoulder', P.J.sh], ['elbow', P.J.el]] as const;
@@ -390,18 +436,24 @@ function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
   // (in the body as it stands: the engine carries it with the body's turn, so a push-up's frame lies down with it; the arms reach forwards in the push-up and plank)
   const frame: [Vec3, Vec3] = [[-0.4, R.floor - 0.02, -0.3], [0.4, Math.max(top, P.bar ? P.bar.at[0][1] + 0.08 : top, ['press', 'triext', 'chinup'].includes(sp.kind) ? Ar.shoulder[1] + OVERHEAD_DRAWN : top), sp.kind === 'pushup' || sp.kind === 'plank' ? 0.75 : 0.35]];
   const lAt = (u: number) => lt[at(u)];
-  const flWord = (l: number) => (l > 1.05 ? 'on the long side of the curve, past the plateau: active force falls, passive tension begins' : l < 0.95 ? 'on the short side: filaments overlap too much and active force falls' : 'near the plateau, where actin and myosin overlap best');
+  // (the words from the curves themselves: how much active force is left there, and how much passive tension)
+  const flWord = (l: number) => {
+    const a = fL(l).toFixed(2), p = fP(l);
+    if (Math.abs(l - 1) <= FL_PLATEAU_DRAWN) return 'on the plateau, where actin and myosin overlap best';
+    if (l > 1) return fL(l) < 0.9 ? `on the long side of the curve, past the plateau: active force falls (to ${a} of its maximum) and passive tension takes load (${p.toFixed(2)} F₀)` : `just past the top of the plateau: active force hardly lower (${a} of its maximum), passive tension ${p < 0.05 ? 'barely begun' : `${p.toFixed(2)} F₀`}`;
+    return fL(l) < 0.9 ? `on the short side: filaments overlap too much and active force falls (to ${a} of its maximum)` : `just short of the plateau (active force ${a} of its maximum)`;
+  };
   const phases: MotionPhase[] = sp.kind === 'plank'
     ? sp.teach.slice(0, 4).map((t, i) => ({ at: i / 4, name: ['Holding (isometric)', 'Why nothing bulges', 'Held long: recruitment', 'How hard: below 45 % MVIC'][i], text: `${i === 0 ? `${sp.chainWhy} ${lit}` : ''}${t}${i === 0 ? ` ${doing(0.1)}` : ''}`, ...(i === 0 ? { frame, from: view } : {}), ...(i === 2 ? { deeper: 'µ:fascicle' } : {}) }))
     : [
       { at: 0, name: 'Ready', text: `${sp.chainWhy} ${lit}${sp.teach[0]}`, frame, from: view },
       { at: k0, name: sp.aName, text: `${doing((k0 + k1) / 2)} ${sp.teach[1]}`, ...(sp.kind === 'curl' || sp.kind === 'heel' ? { deeper: 'µ:cord' } : {}) },
-      { at: k1, name: sp.endName, text: `${sp.teach[2]} ${feName} is at ${lAt((k1 + k2) / 2).toFixed(2)} of its optimal length here (taken as its rest length), ${flWord(lAt((k1 + k2) / 2))}.${moments ? ` Each knee needs ${Math.max(...moments.knee).toFixed(0)} N·m of extensor moment at most, each hip ${Math.max(...moments.hip).toFixed(0)} N·m (70 kg, held still).` : ''}`, deeper: 'µ:sarcomere' },
+      { at: k1, name: sp.endName, text: `${sp.teach[2]} ${feName} is at ${lAt((k1 + k2) / 2).toFixed(2)} of its optimal length here (${fe.x.optSrc ?? 'its length at the start taken as optimal, drawn'}), ${flWord(lAt((k1 + k2) / 2))}.${moments ? ` ${Math.max(...moments.knee) > 1 ? `Each knee needs ${Math.max(...moments.knee).toFixed(0)} N·m of extensor moment at most` : 'The knees need no extensor moment here (the weight above them acts in front of them)'}, each hip ${Math.max(...moments.hip).toFixed(0)} N·m (70 kg, held still).` : ''}`, deeper: 'µ:sarcomere' },
       { at: k2, name: sp.bName, text: `${doing((k2 + k3) / 2)} ${sp.teach[3]}`, deeper: 'µ:fascicle' },
       ...(sp.teach[4] ? [{ at: Math.min(0.97, k2 + 0.75 * (k3 - k2)), name: 'Finishing the repetition', text: sp.teach[4] }] : []),
     ];
   const measured = lits.filter((l) => l.x.measured).map((l) => `${short(l.m)} ${l.x.src.replace(/^measured: /, '')}`);
-  const note = `${sp.kinSrc} ${sp.tempoSrc} Activation: ${measured.length ? `measured surface EMG for ${list(measured)}; ` : 'no measured level used; '}the others from their role, not measured (for the squat, push-up, chin-up and plank adapted from human-muscle-rig usage.yaml, CC BY 4.0; for the other exercises this app's own reading). The time course of the glow is drawn from the phase (eccentric at ${ECC_SHARE_DRAWN} of the concentric level), the glow itself schematic. Contraction types are computed from each muscle's length change (moment arms of typical size, drawn). The bulge is computed at constant volume from that change, its shape drawn. Simplified: the spine is held rigid; bones turn whole about fixed centres; soft tissue follows by weights, so where limbs fold far (the armpit overhead, behind the bent knee) it may pass into its neighbour; tendons do not stretch; one tempo; both sides alike.${ctx.sex === 'f' ? ' The female body is given the same angles (the studies measured mostly men).' : ''}`;
+  const note = `${sp.kinSrc} ${sp.tempoSrc} Activation: ${measured.length ? `measured surface EMG for ${list(measured)}; ` : 'no measured level used; '}the others from their role, not measured (for the squat, push-up, chin-up and plank adapted from human-muscle-rig usage.yaml, CC BY 4.0; for the other exercises this app's own reading). The time course of the glow is drawn from the phase (eccentric at ${ECC_SHARE_DRAWN} of the concentric level; a hold from ${ISO_REST_DRAWN} of it up to all of it as the load's moment about its joints grows), the glow itself schematic. Contraction types are computed from each muscle's length change (moment arms of typical size, drawn). The bulge is computed at constant volume from that change, its shape drawn. Simplified: the spine is held rigid; bones turn whole about fixed centres; soft tissue follows by weights, so where limbs fold far (the armpit overhead, behind the bent knee) it may pass into its neighbour; tendons do not stretch; one tempo; both sides alike.${ctx.sex === 'f' ? ' The female body is given the same angles (the studies measured mostly men).' : ''}`;
   const motion: Motion = { kind: ['squat', 'pushup', 'chinup'].includes(sp.kind) ? 'computed' : 'schematic', seconds: rep.T, shown: sp.kind === 'plank' ? rep.T : rep.T * SLOW_DRAWN, loop: true,
     span: sp.kind === 'plank' ? 'Eight seconds of a hold' : 'One repetition', scale: sp.kind === 'plank' ? 'Shown in real time.' : `Shown ${SLOW_DRAWN} times slower than life.`, note, phases, tracks };
   return { key: `ex-${sp.key}`, name: sp.name, motion };

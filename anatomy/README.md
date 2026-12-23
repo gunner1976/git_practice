@@ -1658,21 +1658,36 @@ side: 'r' })` (keys: `squat`, `hinge`, `heel`, `pushup`, `plank`, `chinup`, `cur
   infraspinatus 71–79, lower trapezius 45–56, pectoralis 44–57, erector spinae 39–41, external oblique 31–35, Youdas
   2010), else from its role in the human-muscle-rig table (`rig/usage.yaml`, CC BY 4.0: drives 0.8, assists 0.5, holds 0.3,
   its own convention from the EMG literature; the plank scaled to the 45 % bound Ekstrom 2007 measured). The player's
-  note names which are measured. The time course is drawn: concentric at the level, eccentric at 0.6 of it, a hold at a
-  share that grows with the load. Gold prime movers, green synergists, violet stabilisers, blue antagonists (drawn as
+  note names which are measured. The time course is drawn: concentric at the level, eccentric at 0.6 of it, a hold at 0.2
+  of it up to all of it as the external moment the load makes about the muscle's joints grows (`demandOf`: the body's
+  weight above the knee, hip and ankle in the squat and hinge; the calcaneal tendon's tension in the heel raise; a vertical
+  force through the wrist in the curl, triceps extension, press, chin-up and push-up, so the moment goes with the wrist's
+  horizontal distance from the elbow and the shoulder, over the largest it could be: |sin| of the forearm's or the arm's
+  angle from the vertical; in the push-up and the chin-up the shoulder's muscles are given the elbow's share, a drawn
+  choice, since this side-on model cannot place the shoulder against the hands as the body's lean and the arm's plane do
+  in life). So the press locked out overhead, bar stacked over straight
+  elbows, glows faintly, and the curl and the chin-up held with the elbow bent glow fully; stabilisers stay steady. Gold prime movers, green synergists, violet stabilisers, blue antagonists (drawn as
   they are stretched, not as activity). At most 14 structures are lit (two shader slots go to the bulges); the rest are
   named as unlit.
 - **Contraction type, computed.** Each muscle's length change comes from the joint angles through its moment arm at each
   joint it crosses (typical sizes, drawn), the quadriceps' from the kneecap's glide and the calf's from the calcaneal
-  tendon's lever (both computed on this body); shortening while working is concentric, lengthening eccentric, neither
-  isometric (stabilisers are always drawn as holding their length, whatever small change their moment arms give); an antagonist lengthening is "stretched, quiet". The phase captions list who does what.
+  tendon's lever (both computed on this body), fibularis longus's and tibialis posterior's plantarflexion arms measured
+  (12.8 and 8.0 mm, Klein, Mattys and Rooze 1996, in vitro, through a review of it; the paper not opened), so they shorten
+  with the calves in the heel raise; shortening while working is concentric, lengthening eccentric, neither isometric, for
+  the stabilisers too (the squat's tibialis anterior shortens, the hinge's latissimus lengthens as the shoulder flexes
+  under the hanging bar); an antagonist lengthening is "stretched, quiet". The trapezius is an upward rotator of the
+  shoulder blade in every exercise: in the chin-up, as the blade turns down, it lengthens while it works (eccentric),
+  the rhomboids shorten. The phase captions list who does what.
 - **Muscle physics** (`hill.ts`, written here). A Hill-type muscle: active force–length exp(−(l − 1)²/0.45), passive
   force–length rising from the optimal length, force–velocity Hill's hyperbola shortening (a = 0.25) and a plateau of
   1.5 F₀ lengthening, maximum speed 10 lengths a second: generic constants (Thelen 2003, Zajac 1989; not opened, named
   `_DRAWN`). The featured muscle's operating point moves along both curves as it plays; its fibres are taken as long as its
-  belly and optimal at rest (drawn), so the strain shown is smaller than a pennate muscle's real fibre strain. Muscle keeps
+  belly, so the strain shown is smaller than a pennate muscle's real fibre strain. Muscle keeps
   its volume (Wakeling et al. 2020, Front Physiol, open access: nearly incompressible), so the bulge of each muscle that
-  changes length is computed from that change (√(L₀/L), the field of a muscle's action); its shape is drawn. The muscle
+  changes length is computed from that change (√(L₀/L), the field of a muscle's action); its shape is drawn. The optimal
+  length: the vastus lateralis's at 50° of knee flexion (Chen, Sanchez, Schnitzer and Delp 2016, J Biomech, open access:
+  resting sarcomeres near optimal at 50°, longer at 110°), so standing it is on the short side and at the squat's bottom
+  (85°) just past the plateau; the other featured muscles are taken as optimal at the start pose (drawn). The muscle
   physics follows the Flexodeal papers; Flexodeal itself (LGPL-2.1) is not shipped, linked or run.
 - **Joint moments** (squat, hinge): quasi-static, 70 kg, from Winter's segment proportions (after Dempster; not opened)
   on this body's joint centres: the knee and hip extensor moments each side as the body goes down.
@@ -1682,8 +1697,11 @@ side: 'r' })` (keys: `squat`, `hinge`, `heel`, `pushup`, `plank`, `chinup`, `cur
   after eccentric work. Where a claim's source was not opened the file says so.
 - **Exercises that work it** (`movekit.ts`): each muscle's card lists a few exercises from the MoveKit exercise database
   (711, CC BY 4.0: "Exercise data by MoveKit, CC BY 4.0"), as main group or helper, with equipment, trimmed to names,
-  groups and equipment by `pipeline/movekit/trim.py` (`web/src/bodymotion/movekit.json`, 32 kB, loaded only when a card
-  asks). Its 16 groups are mapped onto this app's muscles (`GROUPS`); a broad group (Back, Core, Shoulders, Forearms) is
+  groups, equipment, mechanic and movement pattern by `pipeline/movekit/trim.py` (`web/src/bodymotion/movekit.json`, 37 kB,
+  loaded only when a card asks). Only exercises that load the muscle are listed: MoveKit's `mechanic` is null for pure
+  stretches, mobility drills and cyclical cardio, and those are left out, with rows it tags Stretch or Mobility, tests and
+  range-of-motion checks (by name: the Thomas test is a length test of the hip flexors) and one row we read as mis-tagged
+  (Ankle Eversion under Calves: eversion is the fibularis muscles'); the card counts what it left out. Its 16 groups are mapped onto this app's muscles (`GROUPS`); a broad group (Back, Core, Shoulders, Forearms) is
   said to be a group. MoveKit's media, pages and coaching text are not used (they are outside its open licence). Where
   its tags differ from EMG the curated exercises follow EMG: MoveKit tags the push-up's triceps as a helper, while Su 2026
   measured it the most active of the three prime movers.

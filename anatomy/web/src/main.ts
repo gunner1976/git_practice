@@ -381,6 +381,7 @@ function fillExercises(el: HTMLElement, key: string) {
       <p class="hint">Tagged with ${esc(r.groups.join(', '))}${r.broad ? ' (a group of many muscles: the list is for the group, not this muscle alone)' : ''}. Groups are coarse, and the tags are MoveKit's, not EMG.</p>
       <ul class="ex-list">${r.main.map(row).join('')}</ul>${r.mainCount > r.main.length ? `<p class="hint">and ${r.mainCount - r.main.length} more as the main group</p>` : ''}
       ${r.help.length ? `<label>Where it helps</label><ul class="ex-list">${r.help.map(row).join('')}</ul>${r.helpCount > r.help.length ? `<p class="hint">and ${r.helpCount - r.help.length} more</p>` : ''}` : ''}
+      ${r.leftOut ? `<p class="hint">Left out: ${r.leftOut} stretches, mobility drills, cardio, tests or mis-tagged rows MoveKit tags with the same group${r.groups.length > 1 ? 's' : ''} (not strengthening exercises).</p>` : ''}
       <p class="hint">${esc(MOVEKIT_CREDIT)}.</p>`);
   }, () => {});
 }

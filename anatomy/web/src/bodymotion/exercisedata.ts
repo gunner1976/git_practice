@@ -10,12 +10,13 @@
  *    level by the convention of the EMG literature (very high above 61 % MVIC, high 41–60, moderate 21–40; Youdas
  *    2016, Ekstrom 2007, as it cites them): 0.8, 0.5 and 0.3. Those are not measurements and are labelled so.
  *  - Roles: `prime` (prime mover, agonist: "drives"), `syn` (synergist: "assists"), `stab` (stabiliser or fixator:
- *    "holds", without changing length), `ant` (antagonist: lengthened while the prime movers shorten, and quiet).
+ *    "holds": a steady activation, its contraction type computed from its length change like everyone else's), `ant` (antagonist: lengthened while the prime movers shorten, and quiet).
  *  - A muscle's length change comes from the joint angles through its moment arm at each joint it crosses (`arms`:
  *    metres, + where it moves that joint in the + direction: flexion, dorsiflexion). Those sizes are typical adult
  *    values chosen for this model (`_DRAWN` in sum: not measured on this body, not from one study), except the
  *    quadriceps (the kneecap's glide, computed on this body: ./patella.ts) and the calf (the calcaneal tendon's lever,
- *    computed on this body as the heel raise computes it: ./muscleaction.ts). The whole change goes to the belly (the
+ *    computed on this body as the heel raise computes it: ./muscleaction.ts) and the plantarflexion arms of fibularis
+ *    longus and tibialis posterior (measured in vitro, Klein 1996: ARMS_KLEIN). The whole change goes to the belly (the
  *    tendon taken as stiff) and the fibres are taken as long as the belly (parallel-fibred): both simplifications.
  *
  * Sources opened for this build (each where it is used below):
@@ -53,6 +54,8 @@ export interface ExMuscle {
   src: string; measured?: boolean;
   /** moment arms, metres, + where it moves the joint the + way. 'quad' and 'calf': computed on this body */
   arms?: Partial<Record<J, number>>; quad?: boolean; calf?: boolean;
+  /** the joint angles (degrees) at which its fibres are at their optimal length, and the source; left out, the start pose is taken as optimal (drawn) */
+  optAt?: Partial<Record<J, number>>; optSrc?: string;
 }
 /** typical moment arms (metres), drawn: each a round adult size, not measured on this body */
 export const ARMS_DRAWN = {
@@ -60,13 +63,21 @@ export const ARMS_DRAWN = {
   bicEl: 0.035, bicSh: 0.015, brachEl: 0.02, brEl: 0.05, triEl: -0.02, triSh: -0.02, deltSh: 0.025, pecSh: 0.02, latSh: -0.03, teresSh: -0.03, bladeRot: 0.06,
 };
 const A = ARMS_DRAWN;
+/** plantarflexion moment arms at the ankle (talocrural joint), metres, measured: fibularis longus 12.8 mm, tibialis posterior
+ *  8.0 mm, mean over the movement (Klein, Mattys and Rooze 1996, J Biomech 29:21, in vitro, 10 legs; the triceps surae
+ *  52.8 mm there). Taken from the Brookbush Institute's review of that paper (opened); the paper itself not opened. Negative:
+ *  they move the ankle the − way (plantarflexion) */
+export const ARMS_KLEIN = { flAnkle: -0.0128, tpAnkle: -0.008 };
+/** vastus lateralis: its resting sarcomeres "near optimal length" at 50° of knee flexion, longer than optimal at 110°
+ *  (Chen, Sanchez, Schnitzer and Delp 2016, J Biomech 49:2989, PMC5507365, opened; microendoscopy, in vivo) */
+export const VL_OPT_KNEE = 50;
 /** the role's level by the convention of human-muscle-rig's usage.yaml (derived, not measured) */
 export const ROLE_LEVEL = { prime: 0.8, syn: 0.5, stab: 0.3, ant: 0 } as const;
 const role = (key: string, r: Role, extra: Partial<ExMuscle> = {}, from = 'role'): ExMuscle => ({ key, role: r, level: ROLE_LEVEL[r], src: from, ...extra });
 const meas = (key: string, r: Role, level: number, src: string, extra: Partial<ExMuscle> = {}): ExMuscle => ({ key, role: r, level, src, measured: true, ...extra });
 
 const QUADS = (r: Role, from: string): ExMuscle[] => [
-  role('vastus-lateralis', r, { quad: true }, from), role('vastus-medialis', r, { quad: true }, from), role('vastus-intermedius', r, { quad: true }, from),
+  role('vastus-lateralis', r, { quad: true, optAt: { knee: VL_OPT_KNEE }, optSrc: 'optimal at 50° of knee flexion, Chen 2016' }, from), role('vastus-medialis', r, { quad: true }, from), role('vastus-intermedius', r, { quad: true }, from),
   role('rectus-femoris', r, { quad: true, arms: { hip: A.rfHip } }, from),
 ];
 const HAMS = (r: Role, from: string): ExMuscle[] => ['biceps-femoris-long', 'semitendinosus', 'semimembranosus'].map((k) => role(k, r, { arms: { hip: A.hamHip, knee: A.hamKnee } }, from));
@@ -145,7 +156,7 @@ export const EXERCISES: ExSpec[] = [
       role('gluteus-maximus', 'prime', { arms: { hip: A.gmaxHip } }),
       role('adductor-magnus', 'syn', { arms: { hip: A.addMagHip } }),
       role('erector-spinae', 'stab', { level: 0.5 }, 'role (holds the spine straight against the trunk\'s weight; drawn 0.5)'),
-      role('latissimus', 'stab', {}, 'role (keeps the bar close)'),
+      role('latissimus', 'stab', { arms: { sh: A.latSh } }, 'role (keeps the bar close)'),
       role('trapezius', 'stab', {}, 'role (holds the shoulder blades)'),
       role('rectus-abdominis', 'stab'),
       role('external-oblique', 'stab'),
@@ -169,7 +180,7 @@ export const EXERCISES: ExSpec[] = [
     featured: 'soleus',
     muscles: [
       role('soleus', 'prime', { calf: true }), role('gastrocnemius', 'prime', { calf: true, arms: { knee: A.gastKnee } }),
-      role('fibularis-longus', 'syn'), role('tibialis-posterior', 'syn'),
+      role('fibularis-longus', 'syn', { arms: { ankle: ARMS_KLEIN.flAnkle } }), role('tibialis-posterior', 'syn', { arms: { ankle: ARMS_KLEIN.tpAnkle } }),
       role('tibialis-anterior', 'ant', { arms: { ankle: A.taAnkle } }),
       role('rectus-abdominis', 'stab'), role('erector-spinae', 'stab'),
     ],
@@ -255,7 +266,7 @@ export const EXERCISES: ExSpec[] = [
       role('teres-major', 'syn', { arms: { sh: A.teresSh } }, 'role (usage.yaml chin-up: assists)'),
       meas('pec-major-stern', 'syn', 0.5, 'measured: 44–57 % MVIC (Youdas 2010, pectoralis major)', { arms: { sh: -0.02 } }),
       meas('infraspinatus', 'syn', 0.75, 'measured: 71–79 % MVIC (Youdas 2010)'),
-      meas('trapezius', 'syn', 0.5, 'measured: lower trapezius 45–56 % MVIC (Youdas 2010)', { arms: { blade: -A.bladeRot } }),
+      meas('trapezius', 'syn', 0.5, 'measured: lower trapezius 45–56 % MVIC (Youdas 2010)', { arms: { blade: A.bladeRot } }),   // (an upward rotator, as in the press: as the blade turns down it lengthens while it works)
       role('rhomboids', 'syn', { arms: { blade: -A.bladeRot } }, 'role (usage.yaml chin-up: assists)'),
       meas('erector-spinae', 'stab', 0.4, 'measured: 39–41 % MVIC (Youdas 2010)'),
       meas('external-oblique', 'stab', 0.33, 'measured: 31–35 % MVIC (Youdas 2010)'),
