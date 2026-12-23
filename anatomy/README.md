@@ -1554,13 +1554,33 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
   so: the elbow bent 90° to show the arm's rotation; the knee bending with the hip in hip flexion (as it is measured);
   the other leg moved aside for hip adduction; an extensor starting from the bent joint (the triceps from 150°, the
   quadriceps from 90°, as from sitting).
-- **The thickening, computed roughly.** A muscle's ends are the two ends of its mesh along its long axis; the end beyond
-  the joint is turned with the joint; its girth goes with √(length at rest ÷ length now), kept between 0.88 and 1.3, as
-  the movement rig does. The change in cross-section is not spread evenly round the muscle: its deep side stays on the
-  bone, and three quarters of the change (on a log scale, `THICK_SHARE_DRAWN`) goes into its thickness away from the
-  bone, a quarter into its width (the direction, thicker more than wider, as ultrasound of a contracting biceps shows;
-  the share is drawn). That girth is a `field` (one for the muscle chosen, one for the first two antagonists), a smooth
-  bulge at the middle of the belly that carries the skin with it. Shader slots: two fields and at most fourteen coloured
+- **The thickening, computed roughly** (`thicken` in `muscleaction.ts`; the builds in `architecture.ts`). A muscle's ends
+  are the two ends of its mesh along its long axis; the end beyond the joint is turned with the joint. Its fleshy belly is
+  found on the mesh: the slices along that axis whose girth is above 45 % of the largest (the tendon, thin, is left out and
+  does not bulge). The belly shortens for two reasons, added. (1) The muscle-tendon unit shortens as the joint turns; the
+  tendon is taken as not stretching, so all of that is the belly's. (2) Working, its fibres shorten against the tendon and
+  the aponeuroses that they stretch, even at a fixed joint angle: fascicles shortened by 20.1 % at 30 % and 28.1 % at 60 %
+  of maximum EMG in the triceps surae, ankle fixed (Kelp, Tucker, Hug and Dick 2024, J Exp Biol, PMC11658685, full text
+  opened), joined by a saturating curve (most of the change by 30 % of maximum, as Hodges et al. 2003 found for ultrasound
+  measures; the curve's form drawn, its two constants fitted to Kelp's points). The belly shortens by the fibres'
+  shortening times the cosine of their pennation times the share of the belly one fibre spans (Lf·cos θ / Lm, from Ward et
+  al. 2009's lower-limb table, PMC2650051, opened; for the upper limb, the trunk and every fusiform muscle, the mean of
+  Ward's pennate muscles, 0.27, since the shortening used was measured in pennate calf muscles and no opened source gives
+  a fusiform muscle's at a fixed angle: a choice). Its volume kept, its cross-section grows by the inverse of its length (girth kept between 0.88 and 1.3).
+  How the growth is split goes with its build: a pennate muscle with aponeuroses (gastrocnemius, soleus, the vasti, rectus
+  femoris, the deltoid and the like: a fibre spanning less than half its belly in Ward's numbers, otherwise by their
+  textbook build) puts 90 % of it, on a log scale, into its thickness away from the bone (drawn: "nearly all"; the
+  aponeuroses are stiff across); a fusiform one (biceps, brachialis, brachioradialis, sartorius, gracilis) half
+  (computed: a round belly swells evenly). Each slice of the belly swells by its own girth, so the bulge follows its shape,
+  eased in over 6 % of the axis at each end of the fleshy part. Checked, not fitted: Ward's medial gastrocnemius thickens
+  by about 1.5 % at 10 % activation and 6 % at full activation; measured were under 2 % at 10 % (MRI, Wakeling et al. 2020),
+  9.5 % in a maximal twitch (Ryan et al. 2021), and at maximal voluntary contraction none in the medial head but 36–47 % in
+  the lateral head and the soleus (Maganaris et al. 1998, abstract): the model is at the small end of what is measured,
+  and real muscles differ more than it does. The level of work is the exercise's glow (% MVIC, measured or derived, as
+  that section says); for a single muscle's action it is drawn (30 % of a maximal contraction lifting the limb, 60 % lifting
+  the body in the heel raise). So a held muscle (the plank, the hold at the top of a curl or a heel raise) firms a little
+  too. That girth is a `field` (one for the muscle chosen, one for the first two antagonists; in the exercises, one for the
+  prime movers, one for the rest), which carries the skin with it. Shader slots: two fields and at most fourteen coloured
   structures (the chosen muscle first, then the antagonists, then the synergists).
 - **Joints as they move, measured on this body** (`web/src/bodymotion/patella.ts`, shared with the movement rig, and
   exported for walking to adopt):
@@ -1703,7 +1723,7 @@ side: 'r' })` (keys: `squat`, `hinge`, `heel`, `pushup`, `plank`, `chinup`, `cur
   `_DRAWN`). The featured muscle's operating point moves along both curves as it plays; its fibres are taken as long as its
   belly, so the strain shown is smaller than a pennate muscle's real fibre strain. Muscle keeps
   its volume (Wakeling et al. 2020, Front Physiol, open access: nearly incompressible), so the bulge of each muscle that
-  changes length is computed from that change (√(L₀/L), the field of a muscle's action); its shape is drawn. The optimal
+  changes length or works is computed from that change and from its activation (the field of a muscle's action, above). The optimal
   length: the vastus lateralis's at 50° of knee flexion (Chen, Sanchez, Schnitzer and Delp 2016, J Biomech, open access:
   resting sarcomeres near optimal at 50°, longer at 110°), so standing it is on the short side and at the squat's bottom
   (85°) just past the plateau; the other featured muscles are taken as optimal at the start pose (drawn). The muscle

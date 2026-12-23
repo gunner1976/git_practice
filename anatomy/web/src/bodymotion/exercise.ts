@@ -22,7 +22,8 @@
  *    moment arms (./exercisedata.ts), and whether it is working; for the stabilisers too.
  *  - Muscle physics: a Hill-type model (./hill.ts): the featured muscle's normalised fibre length and speed give its
  *    operating point on the force–length and force–velocity curves; its bulge is computed at constant volume from its
- *    change in length (./muscleaction.ts `thicken`), the shape of the bulge drawn.
+ *    change in length and its activation (./muscleaction.ts `thicken`): the belly also shortens, and thickens, as its
+ *    working fibres stretch the tendon, so a muscle held at one length (the plank) firms a little too.
  *  - Joint moments (the squat, the hinge): quasi-static, from body-segment proportions (Winter, after Dempster).
  */
 import type { Curve, FieldTrack, Hinge, Limb, LimbsTrack, Motion, MotionPhase, Readout, Track, TraceTrack, Vec3, VectorTrack } from '../motionspec.ts';
@@ -46,6 +47,8 @@ const ISO_REST_DRAWN = 0.2;
 const SLOW_DRAWN = 4;
 /** a muscle's length changing slower than this (metres a second, in life) is taken as holding its length. Drawn */
 const ISO_SPEED_DRAWN = 0.004;
+/** a muscle that keeps its length is swollen by its work (./muscleaction.ts `thicken`) where its activation reaches this share of MVIC at some moment. Drawn */
+const WORKS_DRAWN = 0.1;
 /** colours: prime movers gold, synergists green, stabilisers violet, antagonists blue (stretched, quiet). Drawn */
 const COL: Record<ExMuscle['role'], [number, number, number]> = { prime: [1, 0.8, 0.12], syn: [0.45, 0.95, 0.4], stab: [0.72, 0.5, 1], ant: [0.2, 0.5, 1] };
 /** within this much of the optimal length a fibre is said to be on the plateau of its force–length curve. Drawn */
@@ -373,15 +376,19 @@ function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
   const moved = P.pitch.some((v) => Math.abs(v) > 1e-3);
   tracks.unshift({ kind: 'limbs', limbs, ...(P.lift.some((v) => Math.abs(v) > 1e-5) ? { lift: P.lift } : {}), ...(P.surge.some((v) => Math.abs(v) > 1e-5) ? { surge: P.surge } : {}),
     ...(moved ? { turn: { centre: P.centre, axes: [{ axis: X, curve: P.pitch.map((v) => v * DEG) }] } } : {}) } as LimbsTrack);
-  // the bulge of the muscles that change length, at constant volume (two fields: the prime movers, then the rest)
+  // the bulge of the muscles that change length or work, at constant volume (two fields: the prime movers, then the rest):
+  // ./muscleaction.ts `thicken`, from each one's change in length and its activation (its glow's level, a share of MVIC)
   const Sr = R.leg.r.G0.S, Sl = R.leg.l.G0.S, Ar = R.arm.r.g.S, Al = R.arm.l.g.S;
   const boneLines: [Vec3, Vec3][] = [[Sr.hip, Sr.knee], [Sr.knee, Sr.ankle], [Sl.hip, Sl.knee], [Sl.knee, Sl.ankle], [Ar.shoulder, Ar.elbow], [Ar.elbow, Ar.wrist], [Al.shoulder, Al.elbow], [Al.elbow, Al.wrist]];
-  const changing = lits.filter((l) => Math.max(...l.dL.map(Math.abs)) > 0.004);
+  const changes = (l: Lit) => Math.max(...l.dL.map(Math.abs)) > 0.004, works = (l: Lit) => l.x.role !== 'ant' && Math.max(...l.act) > WORKS_DRAWN;
+  const swelling = [...lits.filter(changes), ...lits.filter((l) => !changes(l) && works(l))];
   const byKey = new Map(lits.map((l) => [l.m.key, l]));
   const lengthAt = (a: Vec3, b: Vec3, u: number, w?: Who): [Vec3, Vec3] => { const l = w && byKey.get(w.m.key); if (!l) return [a, b]; const k = Math.round(u * (N - 1)), d = unit(sub(b, a)); return [a, add(b, mul(d, l.dL[k]))]; };
+  // (an antagonist's glow is how far it is stretched, not its activity: it is given none)
+  const actOf = (w: Who) => { const l = byKey.get(w.m.key); return l && l.x.role !== 'ant' ? l.act : null; };
   const both = (ls: Lit[]): Who[] => ls.flatMap((l) => [{ m: l.m, sd: 'r' as const }, { m: l.m, sd: 'l' as const }]);
-  const f1 = thicken(ctx, both(changing.filter((l) => l.x.role === 'prime').slice(0, 4)), lengthAt, ts, boneLines).field;
-  const f2 = thicken(ctx, both(changing.filter((l) => l.x.role !== 'prime').slice(0, 3)), lengthAt, ts, boneLines).field;
+  const f1 = thicken(ctx, both(swelling.filter((l) => l.x.role === 'prime').slice(0, 4)), lengthAt, ts, boneLines, actOf).field;
+  const f2 = thicken(ctx, both(swelling.filter((l) => l.x.role !== 'prime').slice(0, 3)), lengthAt, ts, boneLines, actOf).field;
   const fields = [f1, f2].filter((f): f is FieldTrack => !!f);
   tracks.push(...fields);
   // the glow: as many structures as the shader's slots allow, by the highest role a muscle takes in the repetition (prime movers first), and within a role the measured ones first
@@ -460,7 +467,7 @@ function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
     return fL(l) < 0.9 ? `on the short side: filaments overlap too much and active force falls (to ${a} of its maximum)` : `just short of the plateau (active force ${a} of its maximum)`;
   };
   const phases: MotionPhase[] = sp.kind === 'plank'
-    ? sp.teach.slice(0, 4).map((t, i) => ({ at: i / 4, name: ['Holding (isometric)', 'Why nothing bulges', 'Held long: recruitment', 'How hard: below 45 % MVIC'][i], text: `${i === 0 ? `${sp.chainWhy} ${lit}` : ''}${t}${i === 0 ? ` ${doing(0.1)} ${GLOW_MEANS}` : ''}`, ...(i === 0 ? { frame, from: view } : {}), ...(i === 2 ? { deeper: 'µ:fascicle' } : {}) }))
+    ? sp.teach.slice(0, 4).map((t, i) => ({ at: i / 4, name: ['Holding (isometric)', 'Why it still firms', 'Held long: recruitment', 'How hard: below 45 % MVIC'][i], text: `${i === 0 ? `${sp.chainWhy} ${lit}` : ''}${t}${i === 0 ? ` ${doing(0.1)} ${GLOW_MEANS}` : ''}`, ...(i === 0 ? { frame, from: view } : {}), ...(i === 2 ? { deeper: 'µ:fascicle' } : {}) }))
     : [
       { at: 0, name: sp.holds?.start ? 'Ready: the dead hang' : 'Ready', text: `${sp.chainWhy} ${lit}${sp.teach[0]}${sp.holds?.start ? ` ${sp.holds.start.text}` : ''} ${GLOW_MEANS}`, frame, from: view },
       { at: k0, name: sp.aName, text: `${doing((k0 + k1) / 2)} ${sp.teach[1]}`, ...(sp.kind === 'curl' || sp.kind === 'heel' ? { deeper: 'µ:cord' } : {}) },
@@ -471,7 +478,7 @@ function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
   const measured = lits.filter((l) => l.x.measured).map((l) => `${short(l.m)} ${l.x.src.replace(/^measured: /, '')}`);
   const nDer = lits.filter((l) => l.x.basis === 'derived').length, nDrawn = lits.filter((l) => l.x.basis === 'drawn' && l.x.role !== 'ant').length;
   const held = [sp.holds?.start, sp.holds?.end].filter((h) => !!h).map((h) => h!.src);
-  const note = `${sp.kinSrc} ${sp.tempoSrc} ${GLOW_MEANS} Activation: ${measured.length ? `measured surface EMG, the peak of the glow, for ${list(measured)}; ` : 'no measured level used; '}${nDer ? `${nDer} derived from their role in human-muscle-rig's table (usage.yaml, CC BY 4.0: drives 0.8, assists 0.5, holds 0.3, the middle of the EMG literature's bands; not measured)` : ''}${nDer && nDrawn ? '; ' : ''}${nDrawn ? `${nDrawn} drawn from this app's own reading of their role, at the same bands (no entry for this exercise in that table)` : ''}.${held.length ? ` The ${sp.holds?.start ? 'hold at the start' : 'hold at the end'} takes the roles of a held pose: ${list(held)}.` : ''} The time course of the glow is drawn from the phase (eccentric at ${ECC_SHARE_DRAWN} of the concentric level; a hold from ${ISO_REST_DRAWN} of it up to all of it as the load's moment about its joints grows), the glow itself schematic. Contraction types are computed from each muscle's length change (moment arms of typical size, drawn). The bulge is computed at constant volume from that change, its shape drawn. Simplified: the spine is held rigid; bones turn whole about fixed centres; soft tissue follows by weights, so where limbs fold far (the armpit overhead, behind the bent knee) it may pass into its neighbour; tendons do not stretch; one tempo; both sides alike.${ctx.sex === 'f' ? ' The female body is given the same angles (the studies measured mostly men).' : ''}`;
+  const note = `${sp.kinSrc} ${sp.tempoSrc} ${GLOW_MEANS} Activation: ${measured.length ? `measured surface EMG, the peak of the glow, for ${list(measured)}; ` : 'no measured level used; '}${nDer ? `${nDer} derived from their role in human-muscle-rig's table (usage.yaml, CC BY 4.0: drives 0.8, assists 0.5, holds 0.3, the middle of the EMG literature's bands; not measured)` : ''}${nDer && nDrawn ? '; ' : ''}${nDrawn ? `${nDrawn} drawn from this app's own reading of their role, at the same bands (no entry for this exercise in that table)` : ''}.${held.length ? ` The ${sp.holds?.start ? 'hold at the start' : 'hold at the end'} takes the roles of a held pose: ${list(held)}.` : ''} The time course of the glow is drawn from the phase (eccentric at ${ECC_SHARE_DRAWN} of the concentric level; a hold from ${ISO_REST_DRAWN} of it up to all of it as the load's moment about its joints grows), the glow itself schematic. Contraction types are computed from each muscle's length change (moment arms of typical size, drawn). The bulge is computed at constant volume from that change and from each muscle's activation (its fibres shortening against the tendon, from ultrasound at a fixed joint angle, Kelp 2024; their pennation and span of the belly from Ward 2009 where measured), on the fleshy belly only, split between thickness and width by its build (pennate or fusiform); the activation is the glow's, so it is as schematic as the glow. Simplified: the spine is held rigid; bones turn whole about fixed centres; soft tissue follows by weights, so where limbs fold far (the armpit overhead, behind the bent knee) it may pass into its neighbour; tendons do not stretch; one tempo; both sides alike.${ctx.sex === 'f' ? ' The female body is given the same angles (the studies measured mostly men).' : ''}`;
   const motion: Motion = { kind: ['squat', 'pushup', 'chinup'].includes(sp.kind) ? 'computed' : 'schematic', seconds: rep.T, shown: sp.kind === 'plank' ? rep.T : rep.T * SLOW_DRAWN, loop: true,
     span: sp.kind === 'plank' ? 'Eight seconds of a hold' : 'One repetition', scale: sp.kind === 'plank' ? 'Shown in real time.' : `Shown ${SLOW_DRAWN} times slower than life.`, note, phases, tracks };
   return { key: `ex-${sp.key}`, name: sp.name, motion };

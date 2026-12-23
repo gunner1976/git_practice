@@ -283,7 +283,7 @@ export const EXERCISES: ExSpec[] = [
     ],
     teach: [
       'An isometric contraction: force without movement. Gravity tries to sag the middle of the body; the abdominal wall (rectus abdominis and the obliques) resists, helped by the glutes, the quadriceps (keeping the knees straight) and the hip flexors; the back muscles and the shoulder girdle hold (stabilisers).',
-      'Nothing changes length, so nothing bulges here: a muscle that holds its length keeps its overall length (inside it the fibres shorten a little as the tendons stretch, and the belly firms and thickens slightly; not drawn).',
+      'Nothing changes length, yet the working muscles firm and thicken a little: inside each, the fibres shorten as they stretch the tendon and the sheets of tendon (aponeuroses) they pull on, and the belly, keeping its volume, grows in cross-section. Drawn here from ultrasound of muscles held at a fixed joint angle (their fibres shorten by about a fifth at 30 % of maximum); the change is small, a few per cent of the belly\'s thickness.',
       'Held long, small slow motor units tire and larger ones are recruited to keep the force (the size principle); the shaking near the end is that recruitment and fatigue.',
       'In Ekstrom 2007 the prone bridge kept every muscle measured below 45 % MVIC: an endurance exercise rather than a strength one.',
       'Breathing goes on: the diaphragm works while the abdominal wall is braced.',
