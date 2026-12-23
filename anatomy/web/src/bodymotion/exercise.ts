@@ -31,7 +31,8 @@ import { bounds, least, legHinges, limbGeo, side, TOES, type LimbGeo } from './g
 import { axisOf, bladeShare, clavicleTrack, geometry, heelRaiseOf, limbFor, mj, thicken, type Geo, type Who } from './muscleaction.ts';
 import { MUSCLES, type MuscleEntry } from './muscledata.ts';
 import { patellaCurves, patellaTravel, tibialRotation } from './patella.ts';
-import { EXERCISES, type ExMuscle, type ExSpec, type J } from './exercisedata.ts';
+import { EXERCISES, ROLE_LEVEL, type ExMuscle, type ExSpec, type J } from './exercisedata.ts';
+import { MAX_SLOTS } from '../motionspec.ts';
 import { curvePoints, fL, fP, fV, VMAX_DRAWN } from './hill.ts';
 
 // ---------------------------------------------------------------- choices
@@ -249,7 +250,12 @@ function poseOf(sp: ExSpec, R: Rig, rep: Rep): Pose | null {
 }
 
 // ---------------------------------------------------------------- the muscles: length, contraction, activation
-interface Lit { x: ExMuscle; m: MuscleEntry; dL: number[]; act: number[]; how: number[]; L0: number; opt: number }
+/** `role`: its role at each moment (a held pose of usage.yaml can change it for that hold); `top`: its highest role over the repetition, which orders the lighting */
+interface Lit { x: ExMuscle; m: MuscleEntry; dL: number[]; act: number[]; how: number[]; L0: number; opt: number; role: ExMuscle['role'][]; top: ExMuscle['role'] }
+/** the order of the roles, the first highest */
+const ROLES = ['prime', 'syn', 'stab', 'ant'] as const;
+/** what the glow means, one line for the card and the note */
+export const GLOW_MEANS = 'The glow is the surface EMG amplitude as a share of a maximal voluntary isometric contraction (% MVIC): how strongly the nerve drives the muscle, not how much force it makes.';
 /** the words for what a muscle is doing, by index */
 const HOW = ['quiet', 'concentric (shortening)', 'eccentric (lengthening)', 'isometric (holding its length)', 'stretched, quiet'];
 function musclesOf(sp: ExSpec, R: Rig, P: Pose, rep: Rep, D: Partial<Record<J, number[]>>): Lit[] {
@@ -276,9 +282,15 @@ function musclesOf(sp: ExSpec, R: Rig, P: Pose, rep: Rep, D: Partial<Record<J, n
     const demand = (k: number) => (curves.length ? Math.max(...curves.map((c) => c[k])) : 1);
     const speed = dL.map((_, k) => (dL[Math.min(N - 1, k + 1)] - dL[Math.max(0, k - 1)]) / ((Math.min(N - 1, k + 1) - Math.max(0, k - 1)) * dt));
     const maxStretch = Math.max(1e-6, ...dL);
-    const act: number[] = [], how: number[] = [];
+    const act: number[] = [], how: number[] = [], roleAt: ExMuscle['role'][] = [];
+    // a held pose of usage.yaml for the hold at the start or at the end: its listed muscles take its role and that role's level for that hold (the exercise's own level where the role is the same: the demand scaling's proxy, the moment about the elbow or the shoulder, misses the grip carrying the whole body in a hang); the others, and every muscle of a held pose that lists no change (the squat's bottom), keep the demand scaling below
+    const [k0, k1, k2] = rep.keys;
+    const heldBy = (k: number) => { const u = k / (N - 1), h = sp.holds; return h?.start && u < k0 ? h.start : h?.end && u > k1 && u < k2 ? h.end : undefined; };
     for (let k = 0; k < N; k++) {
       const v = speed[k];
+      const sr = heldBy(k)?.roles[x.key];
+      roleAt.push(sr ?? x.role);
+      if (sr && x.role !== 'ant') { how.push(3); act.push(sr === x.role ? x.level : ROLE_LEVEL[sr]); continue; }
       if (x.role === 'ant') { act.push(0); how.push(dL[k] > 0.002 ? 4 : 0); continue; }
       // (contraction type from the length change for everyone; a stabiliser's activation is kept steady)
       const h = sp.kind === 'plank' ? 3 : v < -ISO_SPEED_DRAWN ? 1 : v > ISO_SPEED_DRAWN ? 2 : 3;
@@ -289,7 +301,10 @@ function musclesOf(sp: ExSpec, R: Rig, P: Pose, rep: Rep, D: Partial<Record<J, n
     // smoothed a little over time, so that the glow does not jump at the turns
     const sm = act.map((_, k) => { let s = 0, n = 0; for (let j = -3; j <= 3; j++) { const i = Math.min(N - 1, Math.max(0, k + j)); s += act[i]; n++; } return s / n; });
     if (x.role === 'ant') for (let k = 0; k < N; k++) sm[k] = Math.max(0, dL[k]) / maxStretch;   // (an antagonist: how far it is stretched, drawn blue, not its activity)
-    out.push({ x, m, dL, act: sm, how, L0, opt });
+    // (a measured level sets the peak: the smoothing must not shave it)
+    else if (x.measured) { const top = Math.max(...sm); if (top > 1e-6) for (let k = 0; k < N; k++) sm[k] = Math.min(1, (sm[k] * x.level) / top); }
+    const top = ROLES.find((r) => roleAt.includes(r)) ?? x.role;
+    out.push({ x, m, dL, act: sm, how, L0, opt, role: roleAt, top });
   }
   return out;
 }
@@ -338,8 +353,9 @@ function demandOf(sp: ExSpec, R: Rig, P: Pose, mo: ReturnType<typeof momentsOf>)
 }
 
 // ---------------------------------------------------------------- the state
-function colourTrack(ref: string, colour: [number, number, number], amount: number[]): Track {
-  return { kind: 'deform', part: ref, mode: 'colour', origin: [0, 0, 0], colors: amount.map((a) => [...colour, Math.max(0, Math.min(1, a))] as [number, number, number, number]), glow: GLOW_DRAWN };
+/** a muscle's glow: its role's colour at each moment, and how bright */
+function colourTrack(ref: string, roles: ExMuscle['role'][], amount: number[]): Track {
+  return { kind: 'deform', part: ref, mode: 'colour', origin: [0, 0, 0], colors: amount.map((a, k) => [...COL[roles[k]], Math.max(0, Math.min(1, a))] as [number, number, number, number]), glow: GLOW_DRAWN };
 }
 function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
   const blade = ['pushup', 'plank', 'chinup', 'triext', 'press', 'squat'].includes(sp.kind);
@@ -368,12 +384,12 @@ function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
   const f2 = thicken(ctx, both(changing.filter((l) => l.x.role !== 'prime').slice(0, 3)), lengthAt, ts, boneLines).field;
   const fields = [f1, f2].filter((f): f is FieldTrack => !!f);
   tracks.push(...fields);
-  // the glow: as many structures as the shader's slots allow, prime movers first
+  // the glow: as many structures as the shader's slots allow, by the highest role a muscle takes in the repetition (prime movers first), and within a role the measured ones first
   let slots = fields.length; const unlit: string[] = [];
-  for (const r of ['prime', 'syn', 'stab', 'ant'] as const) for (const l of lits.filter((x) => x.x.role === r)) {
-    const refs = l.m.parts;
-    if (slots + refs.length > 16) { unlit.push(short(l.m)); continue; }
-    for (const ref of refs) tracks.push(colourTrack(ref, COL[r], l.act.map((a) => (r === 'ant' ? ANT_MAX_DRAWN * a : a > 0.01 ? GLOW_MIN_DRAWN + GLOW_SPAN_DRAWN * a : 0))));
+  for (const r of ROLES) for (const l of [...lits.filter((x) => x.top === r && x.x.measured), ...lits.filter((x) => x.top === r && !x.x.measured)]) {
+    const refs = l.x.lightParts ?? l.m.parts, ant = l.x.role === 'ant';
+    if (slots + refs.length > MAX_SLOTS) { unlit.push(short(l.m)); continue; }
+    for (const ref of refs) tracks.push(colourTrack(ref, l.role, l.act.map((a) => (ant ? ANT_MAX_DRAWN * a : a > 0.01 ? GLOW_MIN_DRAWN + GLOW_SPAN_DRAWN * a : 0))));
     slots += refs.length;
   }
   // a bar between the hands
@@ -412,7 +428,7 @@ function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
     series: angSeries.map(([n, v], i) => ({ name: n, color: COLS[i], values: [...v] })) } as TraceTrack);
   const shownL = [fe, ...lits.filter((l) => l !== fe && l.x.role !== 'ant')].slice(0, 4);
   tracks.push({ kind: 'trace', title: 'Activation (drawn time course; level from EMG or role)', x: { label: 'Repetition', unit: '%', min: 0, max: 100 }, y: { label: 'level', unit: '% MVIC', min: 0, max: 100 }, height: 84,
-    series: shownL.map((l, i) => ({ name: `${short(l.m)}${l.x.measured ? ' (EMG)' : ' (role)'}`, color: COLS[i], values: l.act.map((a) => a * 100) })) } as TraceTrack);
+    series: shownL.map((l, i) => ({ name: `${short(l.m)}${l.x.basis === 'measured' ? ' (EMG)' : l.x.basis === 'derived' ? ' (derived)' : ' (drawn)'}`, color: COLS[i], values: l.act.map((a) => a * 100) })) } as TraceTrack);
   const FLc = curvePoints(fL, 0.4, 1.6), FPc = curvePoints(fP, 1, 1.6);
   tracks.push({ kind: 'trace', title: `Force–length: ${feName}`, x: { label: 'fibre length ÷ optimal', unit: '', min: 0.4, max: 1.6 }, y: { label: 'force', unit: '× F₀', min: 0, max: 1.3 }, height: 84,
     series: [{ name: 'now (active + passive)', color: COLS[0], values: lt.map((l) => Math.min(1.3, fL(l) + fP(l))), xs: lt },
@@ -444,16 +460,18 @@ function exerciseState(ctx: BodyCtx, sp: ExSpec): BodyState | null {
     return fL(l) < 0.9 ? `on the short side: filaments overlap too much and active force falls (to ${a} of its maximum)` : `just short of the plateau (active force ${a} of its maximum)`;
   };
   const phases: MotionPhase[] = sp.kind === 'plank'
-    ? sp.teach.slice(0, 4).map((t, i) => ({ at: i / 4, name: ['Holding (isometric)', 'Why nothing bulges', 'Held long: recruitment', 'How hard: below 45 % MVIC'][i], text: `${i === 0 ? `${sp.chainWhy} ${lit}` : ''}${t}${i === 0 ? ` ${doing(0.1)}` : ''}`, ...(i === 0 ? { frame, from: view } : {}), ...(i === 2 ? { deeper: 'µ:fascicle' } : {}) }))
+    ? sp.teach.slice(0, 4).map((t, i) => ({ at: i / 4, name: ['Holding (isometric)', 'Why nothing bulges', 'Held long: recruitment', 'How hard: below 45 % MVIC'][i], text: `${i === 0 ? `${sp.chainWhy} ${lit}` : ''}${t}${i === 0 ? ` ${doing(0.1)} ${GLOW_MEANS}` : ''}`, ...(i === 0 ? { frame, from: view } : {}), ...(i === 2 ? { deeper: 'µ:fascicle' } : {}) }))
     : [
-      { at: 0, name: 'Ready', text: `${sp.chainWhy} ${lit}${sp.teach[0]}`, frame, from: view },
+      { at: 0, name: sp.holds?.start ? 'Ready: the dead hang' : 'Ready', text: `${sp.chainWhy} ${lit}${sp.teach[0]}${sp.holds?.start ? ` ${sp.holds.start.text}` : ''} ${GLOW_MEANS}`, frame, from: view },
       { at: k0, name: sp.aName, text: `${doing((k0 + k1) / 2)} ${sp.teach[1]}`, ...(sp.kind === 'curl' || sp.kind === 'heel' ? { deeper: 'µ:cord' } : {}) },
-      { at: k1, name: sp.endName, text: `${sp.teach[2]} ${feName} is at ${lAt((k1 + k2) / 2).toFixed(2)} of its optimal length here (${fe.x.optSrc ?? 'its length at the start taken as optimal, drawn'}), ${flWord(lAt((k1 + k2) / 2))}.${moments ? ` ${Math.max(...moments.knee) > 1 ? `Each knee needs ${Math.max(...moments.knee).toFixed(0)} N·m of extensor moment at most` : 'The knees need no extensor moment here (the weight above them acts in front of them)'}, each hip ${Math.max(...moments.hip).toFixed(0)} N·m (70 kg, held still).` : ''}`, deeper: 'µ:sarcomere' },
+      { at: k1, name: sp.endName, text: `${sp.holds?.end ? `${sp.holds.end.text} ` : ''}${sp.teach[2]} ${feName} is at ${lAt((k1 + k2) / 2).toFixed(2)} of its optimal length here (${fe.x.optSrc ?? 'its length at the start taken as optimal, drawn'}), ${flWord(lAt((k1 + k2) / 2))}.${moments ? ` ${Math.max(...moments.knee) > 1 ? `Each knee needs ${Math.max(...moments.knee).toFixed(0)} N·m of extensor moment at most` : 'The knees need no extensor moment here (the weight above them acts in front of them)'}, each hip ${Math.max(...moments.hip).toFixed(0)} N·m (70 kg, held still).` : ''}`, deeper: 'µ:sarcomere' },
       { at: k2, name: sp.bName, text: `${doing((k2 + k3) / 2)} ${sp.teach[3]}`, deeper: 'µ:fascicle' },
       ...(sp.teach[4] ? [{ at: Math.min(0.97, k2 + 0.75 * (k3 - k2)), name: 'Finishing the repetition', text: sp.teach[4] }] : []),
     ];
   const measured = lits.filter((l) => l.x.measured).map((l) => `${short(l.m)} ${l.x.src.replace(/^measured: /, '')}`);
-  const note = `${sp.kinSrc} ${sp.tempoSrc} Activation: ${measured.length ? `measured surface EMG for ${list(measured)}; ` : 'no measured level used; '}the others from their role, not measured (for the squat, push-up, chin-up and plank adapted from human-muscle-rig usage.yaml, CC BY 4.0; for the other exercises this app's own reading). The time course of the glow is drawn from the phase (eccentric at ${ECC_SHARE_DRAWN} of the concentric level; a hold from ${ISO_REST_DRAWN} of it up to all of it as the load's moment about its joints grows), the glow itself schematic. Contraction types are computed from each muscle's length change (moment arms of typical size, drawn). The bulge is computed at constant volume from that change, its shape drawn. Simplified: the spine is held rigid; bones turn whole about fixed centres; soft tissue follows by weights, so where limbs fold far (the armpit overhead, behind the bent knee) it may pass into its neighbour; tendons do not stretch; one tempo; both sides alike.${ctx.sex === 'f' ? ' The female body is given the same angles (the studies measured mostly men).' : ''}`;
+  const nDer = lits.filter((l) => l.x.basis === 'derived').length, nDrawn = lits.filter((l) => l.x.basis === 'drawn' && l.x.role !== 'ant').length;
+  const held = [sp.holds?.start, sp.holds?.end].filter((h) => !!h).map((h) => h!.src);
+  const note = `${sp.kinSrc} ${sp.tempoSrc} ${GLOW_MEANS} Activation: ${measured.length ? `measured surface EMG, the peak of the glow, for ${list(measured)}; ` : 'no measured level used; '}${nDer ? `${nDer} derived from their role in human-muscle-rig's table (usage.yaml, CC BY 4.0: drives 0.8, assists 0.5, holds 0.3, the middle of the EMG literature's bands; not measured)` : ''}${nDer && nDrawn ? '; ' : ''}${nDrawn ? `${nDrawn} drawn from this app's own reading of their role, at the same bands (no entry for this exercise in that table)` : ''}.${held.length ? ` The ${sp.holds?.start ? 'hold at the start' : 'hold at the end'} takes the roles of a held pose: ${list(held)}.` : ''} The time course of the glow is drawn from the phase (eccentric at ${ECC_SHARE_DRAWN} of the concentric level; a hold from ${ISO_REST_DRAWN} of it up to all of it as the load's moment about its joints grows), the glow itself schematic. Contraction types are computed from each muscle's length change (moment arms of typical size, drawn). The bulge is computed at constant volume from that change, its shape drawn. Simplified: the spine is held rigid; bones turn whole about fixed centres; soft tissue follows by weights, so where limbs fold far (the armpit overhead, behind the bent knee) it may pass into its neighbour; tendons do not stretch; one tempo; both sides alike.${ctx.sex === 'f' ? ' The female body is given the same angles (the studies measured mostly men).' : ''}`;
   const motion: Motion = { kind: ['squat', 'pushup', 'chinup'].includes(sp.kind) ? 'computed' : 'schematic', seconds: rep.T, shown: sp.kind === 'plank' ? rep.T : rep.T * SLOW_DRAWN, loop: true,
     span: sp.kind === 'plank' ? 'Eight seconds of a hold' : 'One repetition', scale: sp.kind === 'plank' ? 'Shown in real time.' : `Shown ${SLOW_DRAWN} times slower than life.`, note, phases, tracks };
   return { key: `ex-${sp.key}`, name: sp.name, motion };

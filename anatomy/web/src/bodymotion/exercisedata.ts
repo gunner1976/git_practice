@@ -3,12 +3,20 @@
  * how hard (surface EMG, % of a maximum voluntary isometric contraction, %MVIC) and from which study.
  *
  * How the numbers are taken.
- *  - `level` is the share of MVIC drawn as the muscle's brightness at the hardest moment of the repetition.
- *    `src` says where it comes from. A number from a study we opened (or whose abstract gives it) is `measured`;
- *    otherwise it is `role`: the muscle's role in the exercise from the human-muscle-rig table (rig/usage.yaml,
- *    © 2026 Robin Neubauer, CC BY 4.0, adapted: "drives", "assists", "holds"), which that table itself turns into a
- *    level by the convention of the EMG literature (very high above 61 % MVIC, high 41–60, moderate 21–40; Youdas
- *    2016, Ekstrom 2007, as it cites them): 0.8, 0.5 and 0.3. Those are not measurements and are labelled so.
+ *  - `level` is the share of MVIC drawn as the muscle's brightness at the hardest moment of the repetition (its peak).
+ *    %MVIC is the amplitude of the surface EMG over that of a maximal voluntary isometric contraction: how strongly the
+ *    muscle is driven, not the force it makes (the human-muscle-rig table says so too). `basis` says how it was got:
+ *     `measured`  a %MVIC a study gives (the middle of its range, at most 1), named in `src` with the study. Where
+ *                 human-muscle-rig's rig/usage.yaml (© 2026 Robin Neubauer, CC BY 4.0) gives the number, `src` says
+ *                 "via human-muscle-rig" and its source key (P8 = Youdas 2010).
+ *     `derived`   the muscle's role in that table ("drives", "assists", "holds") turned into a level by the table's own
+ *                 convention from the EMG literature (very high above 61 % MVIC, high 41–60, moderate 21–40; Youdas
+ *                 2016, Ekstrom 2007, as it cites them): the middle of the band, 0.8, 0.5 and 0.3 (`ROLE_LEVEL`); in
+ *                 an entry with a `bound` scaled so that drives sits at it. Not a measurement.
+ *     `drawn`     no entry in that table (the hinge, heel raise, curl, triceps extension and press): this app's own
+ *                 reading of the role, at the same bands. Not a measurement.
+ *  - Held states: where the table has a held pose of the exercise (the chin-up's dead hang, `chin_up_hang`; the squat's
+ *    bottom, `squat_bottom`), the hold at that end of the repetition takes that pose's roles (`ExSpec.holds`).
  *  - Roles: `prime` (prime mover, agonist: "drives"), `syn` (synergist: "assists"), `stab` (stabiliser or fixator:
  *    "holds": a steady activation, its contraction type computed from its length change like everyone else's), `ant` (antagonist: lengthened while the prime movers shorten, and quiet).
  *  - A muscle's length change comes from the joint angles through its moment arm at each joint it crosses (`arms`:
@@ -50,17 +58,22 @@ export interface ExMuscle {
   key: string; role: Role;
   /** share of MVIC at the hardest moment */
   level: number;
-  /** where the level comes from: a measured number (the source's key and the value it gives) or the role */
+  /** where the level comes from: a measured number (the study and the value it gives) or the role, in words */
   src: string; measured?: boolean;
+  /** how the level was got (see the head of this file) */
+  basis: 'measured' | 'derived' | 'drawn';
   /** moment arms, metres, + where it moves the joint the + way. 'quad' and 'calf': computed on this body */
   arms?: Partial<Record<J, number>>; quad?: boolean; calf?: boolean;
   /** the joint angles (degrees) at which its fibres are at their optimal length, and the source; left out, the start pose is taken as optimal (drawn) */
   optAt?: Partial<Record<J, number>>; optSrc?: string;
+  /** light only these of its parts (to save the shader's slots); left out, all */
+  lightParts?: string[];
 }
 /** typical moment arms (metres), drawn: each a round adult size, not measured on this body */
 export const ARMS_DRAWN = {
   gmaxHip: -0.07, hamHip: -0.06, hamKnee: 0.03, addMagHip: -0.05, rfHip: 0.04, gastKnee: 0.02, taAnkle: 0.04,
   bicEl: 0.035, bicSh: 0.015, brachEl: 0.02, brEl: 0.05, triEl: -0.02, triSh: -0.02, deltSh: 0.025, pecSh: 0.02, latSh: -0.03, teresSh: -0.03, bladeRot: 0.06,
+  deltBackSh: -0.02, coracoSh: 0.015, ancEl: -0.01,
 };
 const A = ARMS_DRAWN;
 /** plantarflexion moment arms at the ankle (talocrural joint), metres, measured: fibularis longus 12.8 mm, tibialis posterior
@@ -71,16 +84,36 @@ export const ARMS_KLEIN = { flAnkle: -0.0128, tpAnkle: -0.008 };
 /** vastus lateralis: its resting sarcomeres "near optimal length" at 50° of knee flexion, longer than optimal at 110°
  *  (Chen, Sanchez, Schnitzer and Delp 2016, J Biomech 49:2989, PMC5507365, opened; microendoscopy, in vivo) */
 export const VL_OPT_KNEE = 50;
-/** the role's level by the convention of human-muscle-rig's usage.yaml (derived, not measured) */
+/** the role's level by the convention of human-muscle-rig's usage.yaml (`derived: {drives: 0.8, assists: 0.5, holds: 0.3}`; derived, not measured) */
 export const ROLE_LEVEL = { prime: 0.8, syn: 0.5, stab: 0.3, ant: 0 } as const;
-const role = (key: string, r: Role, extra: Partial<ExMuscle> = {}, from = 'role'): ExMuscle => ({ key, role: r, level: ROLE_LEVEL[r], src: from, ...extra });
-const meas = (key: string, r: Role, level: number, src: string, extra: Partial<ExMuscle> = {}): ExMuscle => ({ key, role: r, level, src, measured: true, ...extra });
+/** the role words of usage.yaml */
+const YAML_ROLE = { prime: 'drives', syn: 'assists', stab: 'holds', ant: 'not listed' } as const;
+/** this app's own role, no entry in usage.yaml (drawn) */
+const role = (key: string, r: Role, extra: Partial<ExMuscle> = {}, from = 'drawn: this app\'s role (no entry in human-muscle-rig), at its bands'): ExMuscle => ({ key, role: r, level: ROLE_LEVEL[r], src: from, basis: 'drawn', ...extra });
+/** the role from usage.yaml's entry `entry`, its level from the band (derived); `bound` scales the bands so that drives sits at it */
+const der = (key: string, r: Role, entry: string, extra: Partial<ExMuscle> = {}, note = '', bound?: number): ExMuscle => ({ key, role: r,
+  level: bound ? (ROLE_LEVEL[r] * bound) / ROLE_LEVEL.prime : ROLE_LEVEL[r],
+  src: `derived: usage.yaml ${entry}: ${YAML_ROLE[r]}${note ? `, ${note}` : ''}${bound ? `; the band scaled so that drives sits at the ${Math.round(bound * 100)} % MVIC bound` : ''}`, basis: 'derived', ...extra });
+/** a %MVIC a study gives */
+const meas = (key: string, r: Role, level: number, src: string, extra: Partial<ExMuscle> = {}): ExMuscle => ({ key, role: r, level, src, measured: true, basis: 'measured', ...extra });
+/** the plank's bound: P19 (Ekstrom 2007) measured the prone bridge below 45 % MVIC; usage.yaml plank `bound: 0.45` */
+export const PLANK_BOUND = 0.45;
 
-const QUADS = (r: Role, from: string): ExMuscle[] => [
-  role('vastus-lateralis', r, { quad: true, optAt: { knee: VL_OPT_KNEE }, optSrc: 'optimal at 50° of knee flexion, Chen 2016' }, from), role('vastus-medialis', r, { quad: true }, from), role('vastus-intermedius', r, { quad: true }, from),
-  role('rectus-femoris', r, { quad: true, arms: { hip: A.rfHip } }, from),
-];
-const HAMS = (r: Role, from: string): ExMuscle[] => ['biceps-femoris-long', 'semitendinosus', 'semimembranosus'].map((k) => role(k, r, { arms: { hip: A.hamHip, knee: A.hamKnee } }, from));
+/** a held pose from usage.yaml used for one hold of the repetition: each listed muscle's role there (others keep the exercise's own, with its demand scaling) */
+export interface HoldState {
+  /** usage.yaml's key, and what it says of its confidence */
+  pose: string; src: string;
+  roles: Record<string, Role>;
+  /** words for the phase card */
+  text: string;
+}
+
+const VL_EXTRA: Partial<ExMuscle> = { quad: true, optAt: { knee: VL_OPT_KNEE }, optSrc: 'optimal at 50° of knee flexion, Chen 2016' };
+const QUADS = (r: Role, entry?: string): ExMuscle[] => entry
+  ? [der('vastus-lateralis', r, entry, VL_EXTRA, 'quads'), der('vastus-medialis', r, entry, { quad: true }, 'quads'), der('vastus-intermedius', r, entry, { quad: true }, 'quads'), der('rectus-femoris', r, entry, { quad: true, arms: { hip: A.rfHip } }, 'quads')]
+  : [role('vastus-lateralis', r, VL_EXTRA), role('vastus-medialis', r, { quad: true }), role('vastus-intermedius', r, { quad: true }), role('rectus-femoris', r, { quad: true, arms: { hip: A.rfHip } })];
+const HAM_KEYS = ['biceps-femoris-long', 'semitendinosus', 'semimembranosus'], HAM_ARMS = { hip: A.hamHip, knee: A.hamKnee };
+const HAMS = (r: Role, entry?: string): ExMuscle[] => HAM_KEYS.map((k) => (entry ? der(k, r, entry, { arms: HAM_ARMS }, 'hamstrings') : role(k, r, { arms: HAM_ARMS })));
 
 /** how a repetition is laid out: the start pose (p = 0) and the end pose (p = 1), and what the two movements are called */
 export interface ExSpec {
@@ -104,6 +137,8 @@ export interface ExSpec {
   muscles: ExMuscle[];
   /** teaching lines for the phases: start, first movement, the end, second movement, after */
   teach: [string, string, string, string, string];
+  /** held poses from usage.yaml for the hold at the start (p = 0) and at the end (p = 1) */
+  holds?: { start?: HoldState; end?: HoldState };
   /** MoveKit's own tag for the nearest exercise in its database, and what EMG says, where they differ */
   movekit?: { name: string; note: string };
 }
@@ -121,24 +156,28 @@ export const EXERCISES: ExSpec[] = [
     kinSrc: 'Joint angles at the bottom from Erman et al. 2021 (20 men, the first third of a set: hip 97°, knee 85°, ankle 21° of movement from standing); the way between follows the minimum-jerk profile (drawn); the trunk\'s lean is computed so that the feet stay flat, and the body is lowered and moved so that they stay where they stand.',
     featured: 'vastus-lateralis',
     muscles: [
-      ...QUADS('prime', 'role (usage.yaml squat: drives)'),
-      role('gluteus-maximus', 'prime', { arms: { hip: A.gmaxHip } }, 'role (usage.yaml squat: drives)'),
-      role('adductor-magnus', 'prime', { arms: { hip: A.addMagHip } }, 'role (usage.yaml squat: drives)'),
-      ...HAMS('syn', 'role (usage.yaml squat: assists)'),
-      role('soleus', 'syn', { calf: true }, 'role (usage.yaml squat: assists)'),
-      role('gluteus-medius', 'syn', {}, 'role (usage.yaml squat: assists)'),
-      role('erector-spinae', 'stab', {}, 'role (usage.yaml squat: holds)'),
-      role('rectus-abdominis', 'stab', {}, 'role (usage.yaml squat: holds)'),
-      role('deltoid-front', 'stab', { arms: { sh: A.deltSh } }, 'role (usage.yaml squat: holds, arms held level)'),
-      role('tibialis-anterior', 'stab', { arms: { ankle: A.taAnkle } }, 'role (usage.yaml squat: holds)'),
-      role('gastrocnemius', 'syn', { calf: true, arms: { knee: A.gastKnee } }, 'role (usage.yaml squat: assists)'),
+      ...QUADS('prime', 'squat'),
+      der('gluteus-maximus', 'prime', 'squat', { arms: { hip: A.gmaxHip } }),
+      der('adductor-magnus', 'prime', 'squat', { arms: { hip: A.addMagHip } }),
+      ...HAMS('syn', 'squat'),
+      der('soleus', 'syn', 'squat', { calf: true }),
+      der('gastrocnemius', 'syn', 'squat', { calf: true, arms: { knee: A.gastKnee } }, 'both heads'),
+      der('gluteus-medius', 'syn', 'squat'),
+      // (adductor longus and brevis: in usage.yaml's squat, not in ours before. Their hip moment arm turns from flexor to extensor as the hip bends (it crosses over near 60–70°: textbook kinesiology, not opened), so over the squat their length changes little: no arm given, drawn as holding their length)
+      der('adductor-longus', 'syn', 'squat', {}, 'no moment arm given (its sign changes with the hip angle)'),
+      der('adductor-brevis', 'syn', 'squat', {}, 'no moment arm given (as adductor longus)'),
+      der('erector-spinae', 'stab', 'squat'),
+      der('rectus-abdominis', 'stab', 'squat'),
+      der('deltoid-front', 'stab', 'squat', { arms: { sh: A.deltSh } }, 'the arms held level'),
+      der('tibialis-anterior', 'stab', 'squat', { arms: { ankle: A.taAnkle } }),
     ],
+    holds: { end: { pose: 'squat_bottom', src: 'usage.yaml squat_bottom (the bottom held; the same roles as its squat)', roles: {}, text: 'Held at the bottom, the table of human-muscle-rig (squat_bottom) gives the same roles as for the moving squat: the same muscles carry the body.' } },
     teach: [
       'Prime movers (agonists) make the movement; synergists help; stabilisers (fixators) hold a joint still so that the force goes where it should; antagonists oppose (OpenStax A&P 2e, 11.1). Here the knee and hip extensors are the prime movers, and the trunk muscles and the arms\' front deltoids hold.',
       'Going down is not the extensors switching off: they stay active while gravity lengthens them, lowering the body under control. That is an eccentric contraction. For the same load it needs less activation (Duchateau and Enoka 2016) and less energy (Abbott, Bigland and Ritchie 1952, J Physiol 117:380; not opened), and it is where the soreness of the next days (delayed-onset muscle soreness, DOMS) comes from (Cheung, Hume and Maxwell 2003, Sports Med 33:145; not opened).',
       'At the bottom the knee extensor moment the quadriceps must supply is largest (the readout: the weight above the knees acts farther behind them); the two-joint muscles change length less than the one-joint ones, as they shorten at one joint while they lengthen at the other: rectus femoris hardly at all, the hamstrings a few centimetres longer (their lever at the hip is the longer).',
       'Coming up, the same muscles shorten: concentric. At a steady speed the force is about the same as going down, but a shortening muscle gives less force for the same activation than a lengthening one (force–velocity), so more motor units must be recruited, small ones first and large ones after (the size principle, Henneman; OpenStax A&P 2e, 10.4).',
-      'With a heavy bar the vastus lateralis can reach about 110 % MVIC and the lower gluteus maximus about 45 % (Contreras 2015, a loaded back squat); a bodyweight squat asks much less of them. The glow here is the role, not a measurement.',
+      'With a heavy bar the vastus lateralis can reach about 110 % MVIC and the lower gluteus maximus about 45 % (Contreras 2015, a loaded back squat); a bodyweight squat asks much less of them. The glow here is derived from the role (human-muscle-rig), not a measurement.',
     ],
     movekit: { name: 'Bodyweight Squat', note: 'MoveKit tags its Bodyweight Squat with Glutes and Quadriceps both as main groups and no helpers; EMG of the loaded squat (Contreras 2015) shows the vastus lateralis working far harder than the gluteus maximus.' },
   },
@@ -152,12 +191,12 @@ export const EXERCISES: ExSpec[] = [
     kinSrc: 'Joint angles drawn (no open measurement found for this build): hip 85°, knee 20°, ankle 5°; the trunk\'s lean is computed so that the feet stay flat, the spine held rigid (as it should be), the arms hanging straight down holding a bar (not drawn).',
     featured: 'biceps-femoris-long',
     muscles: [
-      ...HAMS('prime', 'role (no open EMG used)'),
+      ...HAMS('prime'),
       role('gluteus-maximus', 'prime', { arms: { hip: A.gmaxHip } }),
       role('adductor-magnus', 'syn', { arms: { hip: A.addMagHip } }),
-      role('erector-spinae', 'stab', { level: 0.5 }, 'role (holds the spine straight against the trunk\'s weight; drawn 0.5)'),
-      role('latissimus', 'stab', { arms: { sh: A.latSh } }, 'role (keeps the bar close)'),
-      role('trapezius', 'stab', {}, 'role (holds the shoulder blades)'),
+      role('erector-spinae', 'stab', { level: 0.5 }, 'drawn: this app\'s role (holds the spine straight against the trunk\'s weight), its level 0.5 drawn'),
+      role('latissimus', 'stab', { arms: { sh: A.latSh } }, 'drawn: this app\'s role (keeps the bar close)'),
+      role('trapezius', 'stab', {}, 'drawn: this app\'s role (holds the shoulder blades)'),
       role('rectus-abdominis', 'stab'),
       role('external-oblique', 'stab'),
       role('gastrocnemius', 'stab', { calf: true, arms: { knee: A.gastKnee } }),
@@ -201,21 +240,25 @@ export const EXERCISES: ExSpec[] = [
     kinSrc: 'The elbow bends to 94.2° at the bottom (Su 2026, non-elite gymnasts); the shoulder, the body\'s angle and the wrist are computed so that the hands stay on the floor below the shoulders at the top and the body stays straight; the toes bend back to lie on the floor.',
     featured: 'triceps',
     muscles: [
-      meas('triceps', 'prime', 0.728, 'measured: 72.8 % MVIC (Su 2026)', { arms: { el: A.triEl, sh: A.triSh } }),
-      meas('pec-major-clav', 'prime', 0.647, 'measured: 64.7 % MVIC (Su 2026)', { arms: { sh: A.pecSh } }),
-      meas('deltoid-front', 'prime', 0.635, 'measured: 63.5 % MVIC (Su 2026)', { arms: { sh: A.deltSh } }),
-      role('pec-major-stern', 'prime', { arms: { sh: A.pecSh } }, 'role (usage.yaml push-up: drives)'),
-      role('serratus-anterior', 'syn', { arms: { blade: A.bladeRot } }, 'role (usage.yaml push-up: assists)'),
-      role('rectus-abdominis', 'stab', {}, 'role (usage.yaml push-up: holds)'),
-      role('external-oblique', 'stab', {}, 'role (usage.yaml push-up: holds)'),
-      role('erector-spinae', 'stab', {}, 'role (usage.yaml push-up: holds)'),
-      role('gluteus-maximus', 'stab', {}, 'role (usage.yaml push-up: holds)'),
-      role('latissimus', 'stab', {}, 'role (usage.yaml push-up: holds)'),
-      role('infraspinatus', 'stab', {}, 'role (usage.yaml push-up: holds, the rotator cuff)'),
-      role('biceps', 'ant', { arms: { el: A.bicEl, sh: A.bicSh } }, 'antagonist'),
+      // (usage.yaml push_up gives roles only (drives for these three); Su 2026's numbers are kept as their peaks)
+      meas('triceps', 'prime', 0.728, 'measured: 72.8 % MVIC, long head (Su 2026); usage.yaml push_up: drives', { arms: { el: A.triEl, sh: A.triSh } }),
+      meas('pec-major-clav', 'prime', 0.647, 'measured: 64.7 % MVIC (Su 2026); usage.yaml push_up: drives', { arms: { sh: A.pecSh } }),
+      meas('deltoid-front', 'prime', 0.635, 'measured: 63.5 % MVIC (Su 2026); usage.yaml push_up: drives', { arms: { sh: A.deltSh } }),
+      der('pec-major-stern', 'prime', 'push_up', { arms: { sh: A.pecSh } }, 'sternocostal head'),
+      der('serratus-anterior', 'syn', 'push_up', { arms: { blade: A.bladeRot } }),
+      der('pec-minor', 'syn', 'push_up'),
+      der('coracobrachialis', 'syn', 'push_up', { arms: { sh: A.coracoSh } }),
+      der('anconeus', 'syn', 'push_up', { arms: { el: A.ancEl } }),
+      der('rectus-abdominis', 'stab', 'push_up'),
+      der('external-oblique', 'stab', 'push_up'),
+      der('erector-spinae', 'stab', 'push_up'),
+      der('gluteus-maximus', 'stab', 'push_up'),
+      der('latissimus', 'stab', 'push_up'),
+      der('infraspinatus', 'stab', 'push_up', {}, 'the rotator cuff'),
+      role('biceps', 'ant', { arms: { el: A.bicEl, sh: A.bicSh } }, 'antagonist (not in usage.yaml push_up: this app\'s role)'),
     ],
     teach: [
-      'Triceps, pectoralis major and the front of the deltoid are the prime movers (all above 60 % MVIC in Su 2026); serratus anterior holds the shoulder blades on the ribs; the abdominal wall, the back and the glutes hold the body straight as a plank (stabilisers, isometric).',
+      'Triceps, pectoralis major and the front of the deltoid are the prime movers (all above 60 % MVIC in Su 2026); serratus anterior holds the shoulder blades on the ribs, with pectoralis minor, coracobrachialis and anconeus assisting; the abdominal wall, the back and the glutes hold the body straight as a plank (stabilisers, isometric).',
       'Lowering, the prime movers lengthen while they work (eccentric). In Marcolin 2015 (J Athl Train 50:1126) the lowering phase showed the least EMG of all.',
       'At the bottom the chest is near the floor; biceps, the antagonist of the elbow, is shortened and quiet.',
       'Pushing up, the prime movers shorten (concentric). The body is a closed chain: the floor pushes back on the hands with most of the body\'s weight.',
@@ -231,19 +274,15 @@ export const EXERCISES: ExSpec[] = [
     kinSrc: 'The pose is computed: elbows under the shoulders, forearms flat, the body straight from the heels to the head and turned about the toes until the elbows reach the floor.',
     featured: 'rectus-abdominis',
     muscles: [
-      { ...role('rectus-abdominis', 'prime'), level: 0.45, src: 'role (usage.yaml plank: drives), scaled to the 45 % bound measured for the prone bridge (Ekstrom 2007)' },
-      { ...role('external-oblique', 'prime'), level: 0.45, src: 'as rectus abdominis' },
-      { ...role('internal-oblique', 'prime'), level: 0.45, src: 'as rectus abdominis' },
-      { ...role('gluteus-maximus', 'syn'), level: 0.28, src: 'role (assists), scaled to the bound' },
-      { ...role('rectus-femoris', 'syn'), level: 0.28, src: 'role (assists), scaled to the bound' },
-      { ...role('erector-spinae', 'stab'), level: 0.17, src: 'role (holds), scaled to the bound' },
-      { ...role('serratus-anterior', 'stab'), level: 0.17, src: 'role (holds), scaled to the bound' },
-      { ...role('deltoid-front', 'stab'), level: 0.17, src: 'role (holds), scaled to the bound' },
-      { ...role('pec-major-stern', 'stab'), level: 0.17, src: 'role (holds), scaled to the bound' },
-      { ...role('triceps', 'stab'), level: 0.17, src: 'role (holds), scaled to the bound' },
+      // (usage.yaml plank, bound 0.45 from P19, Ekstrom 2007: drives at 0.45, assists 0.28, holds 0.17)
+      ...(['rectus-abdominis', 'external-oblique', 'internal-oblique'].map((k) => der(k, 'prime', 'plank', {}, '', PLANK_BOUND))),
+      der('gluteus-maximus', 'syn', 'plank', {}, '', PLANK_BOUND),
+      ...(['rectus-femoris', 'vastus-lateralis', 'vastus-medialis', 'vastus-intermedius'].map((k) => der(k, 'syn', 'plank', {}, 'quads', PLANK_BOUND))),
+      der('iliopsoas', 'syn', 'plank', {}, 'iliacus and psoas major', PLANK_BOUND),
+      ...(['erector-spinae', 'serratus-anterior', 'deltoid-front', 'pec-major-stern', 'pec-major-clav', 'triceps'].map((k) => der(k, 'stab', 'plank', {}, '', PLANK_BOUND))),
     ],
     teach: [
-      'An isometric contraction: force without movement. Gravity tries to sag the middle of the body; the abdominal wall (rectus abdominis and the obliques) resists, helped by the glutes and the hip flexors; the back muscles and the shoulder girdle hold (stabilisers).',
+      'An isometric contraction: force without movement. Gravity tries to sag the middle of the body; the abdominal wall (rectus abdominis and the obliques) resists, helped by the glutes, the quadriceps (keeping the knees straight) and the hip flexors; the back muscles and the shoulder girdle hold (stabilisers).',
       'Nothing changes length, so nothing bulges here: a muscle that holds its length keeps its overall length (inside it the fibres shorten a little as the tendons stretch, and the belly firms and thickens slightly; not drawn).',
       'Held long, small slow motor units tire and larger ones are recruited to keep the force (the size principle); the shaking near the end is that recruitment and fatigue.',
       'In Ekstrom 2007 the prone bridge kept every muscle measured below 45 % MVIC: an endurance exercise rather than a strength one.',
@@ -259,18 +298,23 @@ export const EXERCISES: ExSpec[] = [
     kinSrc: 'From a dead hang (shoulder 175°, elbow 5°, drawn) the elbow bends through 100.6° (Youdas 2010, chin-up); the shoulder angle and the body\'s rise are computed so that the hands stay on the bar (the bar is drawn as a grey rod).',
     featured: 'biceps',
     muscles: [
-      meas('latissimus', 'prime', 1.0, 'measured: 117–130 % MVIC (Youdas 2010; above 1 shown as 1)', { arms: { sh: A.latSh } }),
-      meas('biceps', 'prime', 0.87, 'measured: 78–96 % MVIC (Youdas 2010)', { arms: { el: A.bicEl, sh: A.bicSh } }),
-      role('brachialis', 'prime', { arms: { el: A.brachEl } }, 'role (usage.yaml chin-up: drives)'),
-      role('brachioradialis', 'prime', { arms: { el: A.brEl } }, 'role (usage.yaml chin-up: drives)'),
-      role('teres-major', 'syn', { arms: { sh: A.teresSh } }, 'role (usage.yaml chin-up: assists)'),
-      meas('pec-major-stern', 'syn', 0.5, 'measured: 44–57 % MVIC (Youdas 2010, pectoralis major)', { arms: { sh: -0.02 } }),
-      meas('infraspinatus', 'syn', 0.75, 'measured: 71–79 % MVIC (Youdas 2010)'),
-      meas('trapezius', 'syn', 0.5, 'measured: lower trapezius 45–56 % MVIC (Youdas 2010)', { arms: { blade: A.bladeRot } }),   // (an upward rotator, as in the press: as the blade turns down it lengthens while it works)
-      role('rhomboids', 'syn', { arms: { blade: -A.bladeRot } }, 'role (usage.yaml chin-up: assists)'),
-      meas('erector-spinae', 'stab', 0.4, 'measured: 39–41 % MVIC (Youdas 2010)'),
-      meas('external-oblique', 'stab', 0.33, 'measured: 31–35 % MVIC (Youdas 2010)'),
-      role('triceps', 'stab', { arms: { el: A.triEl, sh: A.triSh } }, 'role (usage.yaml chin-up: holds)'),
+      // (the measured ones: Youdas 2010, which usage.yaml cites as P8 and gives as the same numbers over 100)
+      meas('latissimus', 'prime', 1.0, 'measured: Youdas 2010, 117–130 % MVIC, via human-muscle-rig (P8; above 1 shown as 1)', { arms: { sh: A.latSh } }),
+      meas('biceps', 'prime', 0.87, 'measured: Youdas 2010, 78–96 % MVIC, via human-muscle-rig (P8)', { arms: { el: A.bicEl, sh: A.bicSh } }),
+      der('brachialis', 'prime', 'chin_up', { arms: { el: A.brachEl } }),
+      der('brachioradialis', 'prime', 'chin_up', { arms: { el: A.brEl } }),
+      der('teres-major', 'syn', 'chin_up', { arms: { sh: A.teresSh } }),
+      meas('pec-major-stern', 'syn', 0.5, 'measured: Youdas 2010, 44–57 % MVIC (pectoralis major), via human-muscle-rig (P8)', { arms: { sh: -0.02 } }),
+      meas('infraspinatus', 'syn', 0.75, 'measured: Youdas 2010, 71–79 % MVIC, via human-muscle-rig (P8)'),
+      meas('trapezius', 'syn', 0.5, 'measured: Youdas 2010, lower trapezius 45–56 % MVIC, via human-muscle-rig (P8); the whole trapezius lit (one mesh)', { arms: { blade: A.bladeRot } }),   // (an upward rotator, as in the press: as the blade turns down it lengthens while it works)
+      der('rhomboids', 'syn', 'chin_up', { arms: { blade: -A.bladeRot } }),
+      der('deltoid-back', 'syn', 'chin_up', { arms: { sh: A.deltBackSh } }, 'deltoid_posterior'),
+      meas('erector-spinae', 'stab', 0.4, 'measured: Youdas 2010, 39–41 % MVIC, via human-muscle-rig (P8)'),
+      meas('external-oblique', 'stab', 0.33, 'measured: Youdas 2010, 31–35 % MVIC, via human-muscle-rig (P8)'),
+      der('triceps', 'stab', 'chin_up', { arms: { el: A.triEl, sh: A.triSh } }, 'triceps_long'),
+      // (the grip: usage.yaml chin_up holds forearm_flexors; in its dead hang, chin_up_hang, the finger flexors drive)
+      // (flexor digitorum superficialis rather than profundus, which lies under it and does not show; only its larger head lit, to save a shader slot)
+      der('fds', 'stab', 'chin_up', { lightParts: ['Humero-ulnar head of flexor digitorum superficialis'] }, 'forearm_flexors, the grip; its humero-ulnar head lit'),
     ],
     teach: [
       'Latissimus dorsi (the prime mover of shoulder extension and adduction) and the elbow flexors pull; the lower trapezius pulls the shoulder blades down (depression) and the rhomboids turn them down (downward rotation) and back; the cuff (infraspinatus) holds the head of the humerus in its socket. Youdas 2010 measured latissimus above 100 % MVIC: harder than the test contraction itself.',
@@ -279,6 +323,8 @@ export const EXERCISES: ExSpec[] = [
       'Lowering is the same muscles lengthening (eccentric): slower and less activated for the same load, and the part that makes the arms sore the next day.',
       'The palms face you (supinated): with the forearm supinated the biceps is at its strongest as an elbow flexor; Youdas found the biceps and pectoralis more active in the chin-up than in the pull-up.',
     ],
+    holds: { start: { pose: 'chin_up_hang', src: 'usage.yaml chin_up_hang (a dead hang; confidence low to medium: joint actions, no EMG of a hang)', roles: { fds: 'prime', latissimus: 'stab', 'teres-major': 'stab', infraspinatus: 'stab', trapezius: 'stab' },
+      text: 'In the dead hang the grip carries the body: the finger flexors drive (human-muscle-rig chin_up_hang, inferred from joint actions: no EMG of a hang), latissimus, teres major, the cuff and the upper trapezius hold, and the shoulder girdle is otherwise passive.' } },
     movekit: { name: 'Chin Ups', note: 'MoveKit tags the chin-up with Back as the main group and Biceps as helpers, as EMG (latissimus above biceps) agrees.' },
   },
   {
@@ -289,12 +335,12 @@ export const EXERCISES: ExSpec[] = [
     kinSrc: 'The elbow from straight to 140° (drawn, short of the normal 150°); the shoulder still.',
     featured: 'biceps',
     muscles: [
-      role('biceps', 'prime', { arms: { el: A.bicEl, sh: A.bicSh } }, 'role; ascending above descending measured (Coratella 2023)'),
+      role('biceps', 'prime', { arms: { el: A.bicEl, sh: A.bicSh } }, 'drawn: this app\'s role; ascending above descending measured (Coratella 2023)'),
       role('brachialis', 'prime', { arms: { el: A.brachEl } }),
-      role('brachioradialis', 'prime', { arms: { el: A.brEl } }, 'role; ascending above descending measured (Coratella 2023)'),
-      role('deltoid-front', 'stab', {}, 'role; ascending above descending measured (Coratella 2023)'),
+      role('brachioradialis', 'prime', { arms: { el: A.brEl } }, 'drawn: this app\'s role; ascending above descending measured (Coratella 2023)'),
+      role('deltoid-front', 'stab', {}, 'drawn: this app\'s role; ascending above descending measured (Coratella 2023)'),
       role('trapezius', 'stab'),
-      role('triceps', 'ant', { arms: { el: A.triEl, sh: A.triSh } }, 'antagonist'),
+      role('triceps', 'ant', { arms: { el: A.triEl, sh: A.triSh } }, 'drawn: antagonist'),
     ],
     teach: [
       'Biceps, brachialis and brachioradialis are the elbow flexors (prime movers); the front deltoid and the trapezius hold the shoulder still (stabilisers); triceps is the antagonist.',
@@ -315,7 +361,7 @@ export const EXERCISES: ExSpec[] = [
       role('triceps', 'prime', { arms: { el: A.triEl, sh: A.triSh } }),
       role('anconeus', 'syn', { arms: { el: -0.01 } }),
       role('deltoid-front', 'stab'), role('serratus-anterior', 'stab'), role('trapezius', 'stab'), role('rectus-abdominis', 'stab'),
-      role('biceps', 'ant', { arms: { el: A.bicEl, sh: A.bicSh } }, 'antagonist'), role('brachialis', 'ant', { arms: { el: A.brachEl } }, 'antagonist'),
+      role('biceps', 'ant', { arms: { el: A.bicEl, sh: A.bicSh } }, 'drawn: antagonist'), role('brachialis', 'ant', { arms: { el: A.brachEl } }, 'drawn: antagonist'),
     ],
     teach: [
       'Triceps brachii is the only prime mover of elbow extension; with the arm overhead its long head, which also crosses the shoulder, is stretched over both joints.',
@@ -337,7 +383,7 @@ export const EXERCISES: ExSpec[] = [
       role('deltoid-middle', 'syn', { arms: { sh: 0.01 } }), role('pec-major-clav', 'syn', { arms: { sh: A.pecSh } }),
       role('serratus-anterior', 'syn', { arms: { blade: A.bladeRot } }), role('trapezius', 'syn', { arms: { blade: A.bladeRot } }),
       role('supraspinatus', 'stab'), role('rectus-abdominis', 'stab'), role('erector-spinae', 'stab'),
-      role('latissimus', 'ant', { arms: { sh: A.latSh } }, 'antagonist'),
+      role('latissimus', 'ant', { arms: { sh: A.latSh } }, 'drawn: antagonist'),
     ],
     teach: [
       'The front deltoid flexes the shoulder and triceps straightens the elbow (prime movers); serratus anterior and the trapezius turn the shoulder blade upwards so that the arm can go overhead (synergists: the scapulohumeral rhythm); the trunk muscles hold the body upright.',

@@ -1653,12 +1653,31 @@ side: 'r' })` (keys: `squat`, `hinge`, `heel`, `pushup`, `plank`, `chinup`, `cur
   access); chin-up: the elbow through 100.6° (Youdas et al. 2010, abstract). The others' end angles and tempos are drawn
   and say so. The way between follows the minimum-jerk profile. Lunges and step-ups are left out: the scan stands with its
   feet together, and stepping needs the feet to travel, which the rig does not do honestly.
-- **Activation.** Each muscle's level is % MVIC from surface EMG where a study measured it (push-up: triceps 72.8,
-  pectoralis major (clavicular head) 64.7, anterior deltoid 63.5, Su 2026, the triceps on its long head; chin-up: latissimus 117–130 shown as 100, biceps 78–96,
-  infraspinatus 71–79, lower trapezius 45–56, pectoralis 44–57, erector spinae 39–41, external oblique 31–35, Youdas
-  2010), else from its role in the human-muscle-rig table (`rig/usage.yaml`, CC BY 4.0: drives 0.8, assists 0.5, holds 0.3,
-  its own convention from the EMG literature; the plank scaled to the 45 % bound Ekstrom 2007 measured). The player's
-  note names which are measured. The time course is drawn: concentric at the level, eccentric at 0.6 of it, a hold at 0.2
+- **Activation.** What the glow means, as the card says: the surface EMG amplitude as a share of a maximal voluntary
+  isometric contraction (% MVIC), how strongly the muscle is driven, not the force it makes. Each muscle's peak level has
+  a `basis` in `exercisedata.ts`, and the activation graph's legend shows it:
+  - *measured*: % MVIC from surface EMG (push-up: triceps 72.8, pectoralis major (clavicular head) 64.7, anterior
+    deltoid 63.5, Su 2026, the triceps on its long head; chin-up: latissimus 117–130 shown as 100, biceps 78–96,
+    infraspinatus 71–79, lower trapezius 45–56, pectoralis 44–57, erector spinae 39–41, external oblique 31–35, "Youdas
+    2010 via human-muscle-rig", its P8). A measured level sets the peak of the glow (the smoothing is rescaled to it).
+  - *derived*: the muscle's role in the human-muscle-rig table (`rig/usage.yaml`, © 2026 Robin Neubauer, CC BY 4.0,
+    compiled from cited EMG papers P1–P32), turned into a level by its own convention from the EMG literature (drives
+    0.8, assists 0.5, holds 0.3: the middle of the very high, high and moderate bands, Youdas 2016, Ekstrom 2007); the
+    plank's scaled so that drives sits at the 45 % bound Ekstrom 2007 measured for the prone bridge (0.45, 0.28, 0.17).
+    The squat, push-up, chin-up and plank, every muscle compared with that table; the ones it lists as drives or assists
+    that we had left out added (squat: adductor longus and brevis, given no moment arm as theirs changes sign with the
+    hip angle; push-up: pectoralis minor, coracobrachialis, anconeus; chin-up: posterior deltoid, and the grip,
+    flexor digitorum superficialis (its larger head lit, to spare a shader slot; profundus lies under it and does not show), which it lists as holding; plank: the vasti and iliopsoas). Its trunk "holds" without a
+    structure in our muscle table (transversus abdominis, the deep spinal muscles) are not shown.
+  - *drawn*: the hinge, heel raise, curl, triceps extension and press have no entry in that table; their roles are this
+    app's own reading, at the same bands, and say so.
+  - *Held poses.* The chin-up's dead hang (`chin_up_hang`: the finger flexors drive, latissimus, teres major, the cuff
+    and the upper trapezius hold; the table marks it inferred, no EMG of a hang) sets the roles of the hold at the
+    start: the grip turns gold there. The squat's held bottom (`squat_bottom`) gives the same roles as the squat, so the
+    bottom keeps the demand scaling below.
+  The player's note counts which are measured, derived and drawn. Where we differ from the table: the push-up's three
+  measured numbers (Su 2026, which it does not cite) are kept over its derived 0.8; the biceps stays the push-up's
+  antagonist (the table does not list it); the chin-up's trapezius is lit whole with the lower part's number (one mesh). The time course is drawn: concentric at the level, eccentric at 0.6 of it, a hold at 0.2
   of it up to all of it as the external moment the load makes about the muscle's joints grows (`demandOf`: the body's
   weight above the knee, hip and ankle in the squat and hinge; the calcaneal tendon's tension in the heel raise; a vertical
   force through the wrist in the curl, triceps extension, press, chin-up and push-up, so the moment goes with the wrist's
@@ -1667,8 +1686,8 @@ side: 'r' })` (keys: `squat`, `hinge`, `heel`, `pushup`, `plank`, `chinup`, `cur
   choice, since this side-on model cannot place the shoulder against the hands as the body's lean and the arm's plane do
   in life). So the press locked out overhead, bar stacked over straight
   elbows, glows faintly, and the curl and the chin-up held with the elbow bent glow fully; stabilisers stay steady. Gold prime movers, green synergists, violet stabilisers, blue antagonists (drawn as
-  they are stretched, not as activity). At most 14 structures are lit (two shader slots go to the bulges); the rest are
-  named as unlit.
+  they are stretched, not as activity). At most 14 structures are lit (two shader slots go to the bulges), by the
+  highest role a muscle takes in the repetition and, within a role, the measured ones first; the rest are named as unlit.
 - **Contraction type, computed.** Each muscle's length change comes from the joint angles through its moment arm at each
   joint it crosses (typical sizes, drawn), the quadriceps' from the kneecap's glide and the calf's from the calcaneal
   tendon's lever (both computed on this body), fibularis longus's and tibialis posterior's plantarflexion arms measured
