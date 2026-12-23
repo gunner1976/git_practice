@@ -1735,7 +1735,7 @@ side: 'r' })` (keys: `squat`, `hinge`, `heel`, `pushup`, `plank`, `chinup`, `cur
   angle from the vertical; in the push-up and the chin-up the shoulder's muscles are given the elbow's share, a drawn
   choice, since this side-on model cannot place the shoulder against the hands as the body's lean and the arm's plane do
   in life). So the press locked out overhead, bar stacked over straight
-  elbows, glows faintly, and the curl and the chin-up held with the elbow bent glow fully; stabilisers stay steady. Gold prime movers, green synergists, violet stabilisers, blue antagonists (drawn as
+  elbows, glows faintly, and the chin-up held at the top glows nearly fully (the curl's top, forearm past the vertical, about half); stabilisers stay steady. Gold prime movers, green synergists, violet stabilisers, blue antagonists (drawn as
   they are stretched, not as activity). At most 14 structures are lit (two shader slots go to the bulges), by the
   highest role a muscle takes in the repetition and, within a role, the measured ones first; the rest are named as unlit.
 - **Contraction type, computed.** Each muscle's length change comes from the joint angles through its moment arm at each

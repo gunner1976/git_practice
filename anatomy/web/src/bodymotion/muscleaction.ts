@@ -119,7 +119,7 @@ export const isoFibreShort = (a: number) => ISO_FIT.S * (1 - Math.exp(-Math.max(
  */
 /** a free limb moved at an even pace against its own weight: taken as this share of a maximal contraction for the muscle chosen (the glow's top). Drawn */
 const ACTION_MVC_DRAWN = 0.3;
-/** the heel raise lifts the body: the calf at this share of its maximum. Drawn (the exercise's heel raise has the measured levels) */
+/** the heel raise lifts the body: the calf at this share of its maximum. Drawn (the exercise's heel raise has its own levels, drawn from the role: exercisedata.ts) */
 const HEEL_MVC_DRAWN = 0.6;
 /** where the belly is fleshy along its axis: where the mesh's girth (the 90th centile of its distance from the axis, in this many slices) is above this share of its largest; beyond that the tendon, which does not bulge. Computed on the mesh, the share drawn */
 const SLICES_DRAWN = 20, FLESHY_DRAWN = 0.45;

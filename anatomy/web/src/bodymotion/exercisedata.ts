@@ -204,7 +204,7 @@ export const EXERCISES: ExSpec[] = [
     teach: [
       'The hinge moves the hip, not the back: the spine is held straight by the erector spinae and the abdominal wall (stabilisers, isometric), while the hip extensors control the trunk.',
       'As the trunk tips forwards the hamstrings lengthen across the hip (the slightly bent knee shortens them only a little): they work eccentrically, braking the fall of the trunk.',
-      'At the bottom the hamstrings are near their longest: on the force–length curve (below) the point moves past the top, where the overlap of actin and myosin is best, onto the side where active force falls and passive tension (titin and connective tissue) begins to take load. This is length–tension (OpenStax A&P 2e, 10.4).',
+      'At the bottom the hamstrings are near their longest: on the force–length curve (below) the point moves past the top, where the overlap of actin and myosin is best, towards the side where active force falls and passive tension (titin and connective tissue) begins to take load (how far on this model, the line below says). This is length–tension (OpenStax A&P 2e, 10.4).',
       'Standing up, the gluteus maximus and the hamstrings shorten together (concentric); the hip extensor moment is largest at the bottom, where the trunk\'s weight acts farthest in front of the hips (readout).',
       'Eccentric work with the muscle long is what most often makes the hamstrings sore the next days (DOMS).',
     ],
@@ -319,7 +319,7 @@ export const EXERCISES: ExSpec[] = [
     teach: [
       'Latissimus dorsi (the prime mover of shoulder extension and adduction) and the elbow flexors pull; the lower trapezius pulls the shoulder blades down (depression) and the rhomboids turn them down (downward rotation) and back; the cuff (infraspinatus) holds the head of the humerus in its socket. Youdas 2010 measured latissimus above 100 % MVIC: harder than the test contraction itself.',
       'Pulling up, latissimus and biceps shorten: concentric. In Youdas 2010 the pull-ups and chin-ups began with the lower trapezius and pectoralis major and were completed with the biceps and latissimus dorsi.',
-      'The top here is where the published elbow range (100.6°) ends; many people pull further, chin over the bar. At the top the elbow flexors are short: on the force–length curve their point slides down the short side, where filaments overlap too much and force falls. The top is the hardest place to hold.',
+      'The top here is where the published elbow range (100.6°) ends; many people pull further, chin over the bar. At the top the elbow flexors are short: on the force–length curve their point moves towards the short side, where filaments overlap more and active force begins to fall. The top is the hardest place to hold.',
       'Lowering is the same muscles lengthening (eccentric): slower and less activated for the same load, and the part that makes the arms sore the next day.',
       'The palms face you (supinated): with the forearm supinated the biceps is at its strongest as an elbow flexor; Youdas found the biceps and pectoralis more active in the chin-up than in the pull-up.',
     ],
@@ -366,7 +366,7 @@ export const EXERCISES: ExSpec[] = [
     teach: [
       'Triceps brachii is the only prime mover of elbow extension; with the arm overhead its long head, which also crosses the shoulder, is stretched over both joints.',
       'Lowering the weight the triceps lengthens under load (eccentric); biceps and brachialis, the antagonists, shorten passively and stay quiet.',
-      'At the bottom the triceps\' long head is near its longest: its force–length point moves onto the long side (passive tension rises).',
+      'At the bottom the triceps\' long head is near its longest: its force–length point moves past the plateau towards the long side, where passive tension begins.',
       'Straightening, triceps shortens (concentric).',
       'Serratus anterior and trapezius hold the shoulder blades turned up so that the arm can stay overhead (stabilisers).',
     ],
