@@ -29,7 +29,7 @@
  */
 import { sample, type Curve, type DeformTrack, type FieldTrack, type Hinge, type Limb, type LimbsTrack, type Motion, type MotionPhase, type Readout, type Track, type TraceTrack, type Vec3 } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
-import { ARMPIT, ARM_REACH, GROIN_DRAWN, HAND_BONES, TOE_CAP_DRAWN, bounds, least, only, side as measureSide, type Side } from './gait.ts';
+import { ARMPIT, ARM_REACH, GROIN_DRAWN, LEG_SKIN, HAND_BONES, TOE_CAP_DRAWN, bounds, least, only, side as measureSide, type Side } from './gait.ts';
 import { GLENOHUMERAL_SHARE, JOINT_ROM, MOVES, MUSCLES, moveOf, movesOf, type DofKey, type JointKey, type Move, type MuscleEntry } from './muscledata.ts';
 import { exerciseStates, EXERCISES } from './exercise.ts';
 import { carryingAngle, measureElbowAxis, measurePatella, patellaCurves, patellaTravel, tibialRotation, type PatellaPath } from './patella.ts';
@@ -42,6 +42,10 @@ const KNEE_EASE_DRAWN = 0.045, ANKLE_EASE_DRAWN = 0.02, ELBOW_EASE_DRAWN = 0.035
 const TWIST_DRAWN = 0.8;
 /** the neck: what belongs to it lies above the plane through the lower centre (eased from 10 mm below to 15 mm above), within 60 mm of the midline (eased over 20 mm) below the atlas, and all of the head above. Drawn */
 const NECK_DRAWN = { from: -0.01, to: 0.015, half: 0.06, band: 0.02 };
+/** the top level (at the atlas) eases its turn in from this far below its centre to as far above, metres, along the neck. Drawn: the
+ *  mouth lies at the atlas's height, and an ease of 8 mm either side sheared the lips more than four times their length in a
+ *  turn of the head (40 degrees at this level) */
+const NECK_UP_EASE_DRAWN = 0.02;
 /** share of each neck movement made at the lower level (the rest at the top). Drawn */
 const NECK_LOW_SHARE_DRAWN = 0.5;
 /** one repetition: getting ready, the contraction, the hold at the end of the range, the relaxation, back to rest; as fractions of the cycle. Drawn */
@@ -206,8 +210,13 @@ const ANKLE_AXES_VDB = { talocruralBack: 6.8, talocruralDown: 7.0, subtalarRise:
 const SUBTALAR_HEIGHT_DRAWN = 0.25;
 /** The shoulder blade's upward turn: about a fixed axis set this many degrees forward of the front-to-back line (the chord of its curved path round the ribs), as the movement rig has it (../motion.ts). Drawn there */
 const BLADE_AXIS_DRAWN = 50;
-/** The blade lies on the back of the ribs in a plane about this many degrees forward of the frontal plane; what lies behind a plane so turned, just in front of the blade (by `margin`, to take the subscapularis), rides with it. Drawn */
-const BLADE_PLANE_DRAWN = { deg: 35, margin: 0.022, ease: 0.015, inner: 0.05, band: 0.05, below: 0.06, above: 0.07 };
+/** The blade lies on the back of the ribs in a plane about this many degrees forward of the frontal plane; what lies behind a plane so turned, just in front of the blade (by `margin`, to take the subscapularis), rides with it. Drawn.
+ *  Its edges are eased outwards of the region that rides whole: over 100 mm in front of the plane, and over 160 mm below and
+ *  above it and towards the midline (from 100 mm out to 60 mm past it). Over 15 to 50 mm, as before, the skin of the side of
+ *  the chest and of the back below the blade, and the muscles that cross the plane (latissimus, pectoralis major), were
+ *  sheared up to 14 times their length by the blade's 60 degrees. The thorax and what it holds no longer ride with the
+ *  region at all (../player.ts: only what Limb.folds lists does) */
+const BLADE_PLANE_DRAWN = { deg: 35, margin: 0.022, ease: 0.10, inner: -0.06, band: 0.16, below: 0.06, above: 0.07 };
 /** Share of raising the arm that the shoulder blade makes: none over the first 30 degrees, then two fifths of the rest (2 of blade to every 3 at the shoulder joint), to 60 of 180 degrees: 2:1 of joint to blade over the whole movement, the classic rhythm (Inman 1944), as the movement rig has it (../motion.ts `girdleShare`) */
 export const bladeShare = (raised: number) => Math.min(60, Math.max(0, (raised - 30) * 0.4));
 export function geometry(ctx: BodyCtx, sd: 'l' | 'r'): Geo | null {
@@ -283,7 +292,7 @@ function hingeFor(dof: DofKey, g: Geo, curve: Curve, neckRef: number, level?: 'l
     default: {
       const n = g.neck!, axisUp = unit(sub(n.up, n.low)), c = level === 'up' ? n.up : n.low;
       const axis: Vec3 = dof === 'nk.flex' ? X : dof === 'nk.lat' ? [0, 0, -neckRef] : mul(axisUp, neckRef);
-      return level === 'up' ? h(c, axis, axisUp, -0.008, 0.008) : h(c, axis, axisUp, WHOLE.from, WHOLE.to);
+      return level === 'up' ? h(c, axis, axisUp, -NECK_UP_EASE_DRAWN, NECK_UP_EASE_DRAWN) : h(c, axis, axisUp, WHOLE.from, WHOLE.to);
     }
   }
 }
@@ -350,7 +359,7 @@ export function limbFor(kind: LimbKind, g: Geo, curves: Partial<Record<DofKey, C
   // the kneecap: carried by the thigh, and turned round the femoral groove by the angle that keeps its ligament's length
   const pc = g.patella && curves['kn.flex'] ? patellaCurves(g.patella, curves['kn.flex']) : null;
   const pat = g.patella && pc ? { parts: B.patella, depth: df, turn: { centre: g.patella.middle, axis: X, curve: pc.turn, shift: pc.shift } } : { parts: B.patella, depth: dk };
-  return { kind: 'leg', side: sd, groin: { at: S.hip, dir: unit([g.s * GROIN_DRAWN.out, -1, 0]), from: GROIN_DRAWN.from, to: GROIN_DRAWN.to }, hinges,
+  return { kind: 'leg', side: sd, skin: LEG_SKIN(sd), groin: { at: S.hip, dir: unit([g.s * GROIN_DRAWN.out, -1, 0]), from: GROIN_DRAWN.from, to: GROIN_DRAWN.to }, hinges,
     bones: [{ parts: B.femur, depth: df }, { parts: B.shank, depth: dk }, pat, { parts: B.talus, depth: dt }, { parts: B.foot, depth: da }] };   // (the talus stays above the subtalar joint: listed before the rest of the foot, it keeps its own depth)
 }
 /** The clavicle turning at the sternoclavicular joint so that its outer end stays on the acromion as the blade turns (as the movement rig's `followAngle`): a rigid track. */

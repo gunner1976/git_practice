@@ -25,7 +25,7 @@
  */
 import type { Curve, DeformTrack, Limb, LimbsTrack, Motion, MotionPhase, Readout, StreamLane, Track, Vec3 } from '../motionspec.ts';
 import { sample } from '../motionspec.ts';
-import { ANKLE_EASE_DRAWN, ARM_REACH, ELBOW_EASE_DRAWN, GROIN_DRAWN, HAND_BONES, KNEE_EASE_DRAWN, side as jointsOf, type Side as Joints } from './gait.ts';
+import { ANKLE_EASE_DRAWN, ARM_REACH, ELBOW_EASE_DRAWN, GROIN_DRAWN, HAND_BONES, KNEE_EASE_DRAWN, LEG_SKIN, side as jointsOf, type Side as Joints } from './gait.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
 import { FIBRE } from './fibres.ts';
 import { dist, farthest, lengthOf, middle, nearest, pointsOf, resample, route, STEP_DRAWN, type Step } from './paths.ts';
@@ -163,7 +163,7 @@ const minJerk = (u: number) => { const x = clamp01(u); return x * x * x * (10 - 
 /** a leg turned at hip, knee and ankle (the movement rig's weights, as walking turns it: gait.ts), curves in radians, flexion + */
 function legLimb(S: Joints, hip: Curve, knee: Curve, ankle: Curve): Limb {
   const sd = S.s > 0 ? 'l' : 'r', l = Math.hypot(S.s * GROIN_DRAWN.out, 1);
-  return { kind: 'leg', side: sd, groin: { at: S.hip, dir: [(S.s * GROIN_DRAWN.out) / l, -1 / l, 0], from: GROIN_DRAWN.from, to: GROIN_DRAWN.to },
+  return { kind: 'leg', side: sd, skin: LEG_SKIN(sd), groin: { at: S.hip, dir: [(S.s * GROIN_DRAWN.out) / l, -1 / l, 0], from: GROIN_DRAWN.from, to: GROIN_DRAWN.to },
     hinges: [{ name: 'hip', centre: S.hip, axis: [-1, 0, 0], curve: hip }, { name: 'knee', centre: S.knee, axis: [1, 0, 0], curve: knee, along: [0, -1, 0], from: -KNEE_EASE_DRAWN, to: KNEE_EASE_DRAWN }, { name: 'ankle', centre: S.ankle, axis: [-1, 0, 0], curve: ankle, along: [0, -1, 0], from: -ANKLE_EASE_DRAWN, to: ANKLE_EASE_DRAWN }],
     bones: [{ parts: [`Femur@${sd}`], depth: 1 }, { parts: ['Tibia', 'Fibula', 'Patella'].map((b) => `${b}@${sd}`), depth: 2 }, { parts: [`Bones of foot.g@${sd}`], depth: 3 }] };
 }

@@ -259,7 +259,9 @@ export interface Limb {
    *  the forearm and the hand; how far outwards; and how far forwards or backwards */
   line?: [Vec3, Vec3, Vec3, Vec3]; inner?: [number, number, number]; outer?: number; depth?: number;
   /** an arm: its own skin, by the names of its regions (references). Where the hand lies against the hip no distance tells
-   *  the two apart: this skin goes with the arm and never the leg, and other skin follows the arm only near the shoulder */
+   *  the two apart: this skin goes with the arm and never the leg, and other skin follows the arm only near the shoulder.
+   *  A leg: its own skin (the thigh, knee, leg and foot): it belongs to the leg right up to the midline, where the two thighs
+   *  meet, instead of being shared out across it as everything else there is (the movement rig's `legShare`, ../motion.ts) */
   skin?: string[];
   /** a part: what belongs to it lies past the plane through `at` across `dir` (eased in from `from` to `to` metres along
    *  it), within `half` metres of the plane's point side to side (eased over `band`) up to the height `above`, all of its
@@ -281,8 +283,11 @@ export interface Limb {
    *  latissimus dorsi, teres major; `blade`: and turned with the shoulder blade, teres major); 'ribs': stays on the chest
    *  wall (serratus anterior); 'blade+arm': with the shoulder blade, and with the arm by where it lies (subscapularis,
    *  coracobrachialis, short head of biceps); 'blade': with the shoulder blade alone (pectoralis minor); 'cord': with the
-   *  arm by how far down it lies along the humerus (the axillary vessels, the cords and nerves of the brachial plexus) */
-  folds?: { parts: string[]; mode: 'insertion' | 'ribs' | 'blade+arm' | 'blade' | 'cord'; blade?: boolean }[];
+   *  arm by how far down it lies along the humerus (the axillary vessels, the cords and nerves of the brachial plexus);
+   *  'girdle': with the shoulder blade's region (`girdle`) and never the arm (trapezius, rhomboids, levator scapulae, the
+   *  suprascapular vessels and nerve). Anything else whose middle lies on the trunk does not follow the arm at all (the
+   *  thorax and what it holds, the chest wall's muscles, the vessels and nerves on it) */
+  folds?: { parts: string[]; mode: 'insertion' | 'ribs' | 'blade+arm' | 'blade' | 'cord' | 'girdle'; blade?: boolean }[];
   /** an arm: how many of its first hinges are the trunk's (a `part` of the same track, listed after it), so that what
    *  lies on the trunk near the shoulder is carried by those and the shoulder's first hinge only. (Not with `girdle`,
    *  whose region rides the chain's first hinge) */

@@ -34,8 +34,34 @@ const SPARE2_ROW = HINGE_ROW + MAX_LIMBS * MAX_HINGES;
 /** and the skin that belongs to an arm (its named regions: where the hand lies against the hip, nothing else tells them apart), with its own row of hashes */
 const ARMSKIN_ROW = SPARE2_ROW + 1;
 /** and the structures round the armpit (Limb.folds): a row of organs, a row of their hashes, a row of how each follows the arm */
-const FOLD_ROW = ARMSKIN_ROW + 2, ROWS = FOLD_ROW + 3;
-const FOLD_MODES = { insertion: 1, ribs: 2, 'blade+arm': 3, blade: 4, cord: 5 } as const;
+const FOLD_ROW = ARMSKIN_ROW + 2;
+/** and the skin that belongs to a leg (its named regions: the thigh's goes with its leg right up to the midline, as the movement rig's `legShare`), with its own row of hashes */
+const LEGSKIN_ROW = FOLD_ROW + 3;
+/** and a second row of the structures round the armpit and of how each follows (the first holds W: with the attachment sites near the arms, two arms may list more); and a second row of the legs' skin (both legs' regions, outer and inner surfaces, are some 120) */
+const FOLD2_ROW = LEGSKIN_ROW + 2, LEGSKIN2_ROW = FOLD2_ROW + 2, ROWS = LEGSKIN2_ROW + 1;
+const FOLD_MODES = { insertion: 1, ribs: 2, 'blade+arm': 3, blade: 4, cord: 5, girdle: 6 } as const;
+/** The skin of a thigh belongs to its leg right up to the midline and this far past it (metres), where the two thighs meet: the movement rig's number (motion.ts, hipW with legShare). Drawn */
+const LEG_OWN_PAST_MIDLINE = 0.03;
+/** the bones of the free arm, whose attachment sites follow the arm as what lies on them does */
+const ARM_BONES_OF_SITES = /^(Humerus|Radius|Ulna|.*(carpal|phalanx|Scaphoid|Lunate|Triquetrum|Pisiform|Trapezium|Trapezoid|Capitate|Hamate).*)$/;
+/** What lies between the thighs and belongs to neither (the perineum and its skin, the genitals, the anus) is shared out
+ *  between the two legs across the midline, eased from this far on the other side to this far on the leg's own, metres. Drawn:
+ *  wide enough that one hip flexed 100 degrees shears nothing more than four times its length (the movement rig eases over
+ *  -5 to 25 mm, which the player used until now: the perineum stretched 10 to 16 times in the squat) */
+const LEG_MIDLINE_DRAWN = { from: -0.06, to: 0.09 };
+/** An organ is the arm's (by where its middle lies) only within this distance inwards of the line of the arm's bones, metres: the
+ *  arm's inner surface, which "lies within 45 mm of the axis all the way down", the chest wall "no closer than 65 mm" (the
+ *  movement rig's measurements, motion.ts). Further in, it is the trunk's, which does not follow the arm */
+const ARM_CORE = 0.045;
+/**
+ * The smooth share of the shoulder's turn across the armpit: for what crosses the joint from the shoulder blade (the cuff,
+ * teres minor, the deltoid: Limb.folds 'blade+arm') and for the skin of the trunk round it: all of it within `near` of the
+ * humerus's line (from the joint to the elbow), eased to none at `far`, and from 40 mm above the joint, eased in to 75 mm
+ * below it (as the arm's own skin); the skin is eased out again between `from` and `to` metres down the humerus (the side
+ * of the chest stays where it is). Drawn: wide enough that the most a raised arm turns the shoulder (some 120 degrees past
+ * the blade's share) stretches no edge of a mesh to more than four times its length at rest
+ */
+const AXILLA_DRAWN = { muscle: { near: 0.05, far: 0.15 }, skin: { near: 0.05, far: 0.22, from: 0.06, to: 0.26 } };
 const curveData = new Float32Array(W * ROWS * 4);
 const curveTex = new THREE.DataTexture(curveData, W, ROWS, THREE.RGBAFormat, THREE.FloatType);
 curveTex.minFilter = curveTex.magFilter = THREE.NearestFilter; curveTex.generateMipmaps = false;
@@ -58,7 +84,7 @@ const fieldNone = lattice(new Uint16Array(4), 1, 1, 1);
  *  of its box (packed in the same texture, after the other along x): E: that box's corner and where along x its block begins; F: 1 / its
  *  size and its points along x; B.w, C.w: its points along y and z (F.w 0: none). */
 const U = {
-  uMoN: { value: 0 }, uMoLimbs: { value: 0 }, uMoArmSkin: { value: 0 }, uMoFold: { value: 0 }, uMoRootQ: { value: new THREE.Vector4(0, 0, 0, 1) }, uMoRootT: { value: new THREE.Vector3() }, uMoT: { value: 0 }, uMoTex: { value: curveTex }, uMoF0: { value: fieldNone }, uMoF1: { value: fieldNone }, uMoSpare: { value: 0 },
+  uMoN: { value: 0 }, uMoLimbs: { value: 0 }, uMoArmSkin: { value: 0 }, uMoLegSkin: { value: 0 }, uMoFold: { value: 0 }, uMoRootQ: { value: new THREE.Vector4(0, 0, 0, 1) }, uMoRootT: { value: new THREE.Vector3() }, uMoT: { value: 0 }, uMoTex: { value: curveTex }, uMoF0: { value: fieldNone }, uMoF1: { value: fieldNone }, uMoSpare: { value: 0 },
   uMoId: { value: arr() }, uMoLo: { value: arr() }, uMoHi: { value: arr() }, uMoA: { value: arr() }, uMoB: { value: arr() }, uMoC: { value: arr() }, uMoD: { value: arr() }, uMoE: { value: arr() }, uMoF: { value: arr() },
 };
 const GLSL_READ = /* glsl */`
@@ -86,31 +112,48 @@ const GLSL_LIMBS = /* glsl */`
     for (int j = 0; j < ${W}; j++) { if (j >= uMoArmSkin) break; vec4 sp = texelFetch(uMoTex, ivec2(j, ${ARMSKIN_ROW}), 0); if (abs(organ.y - sp.w) < 0.002 && all(lessThan(abs(ocentre - sp.xyz), vec3(0.000005)))) return true; }
     return false;
   }
+  bool moLegSkin() {
+    if (uMoLegSkin <= 0 || texelFetch(uMoTex, ivec2(int(organ.y * 255.0 + 0.5) / 2, ${LEGSKIN_ROW + 1}), 0).r < 0.5) return false;
+    for (int j = 0; j < ${2 * W}; j++) { if (j >= uMoLegSkin) break; vec4 sp = texelFetch(uMoTex, j < ${W} ? ivec2(j, ${LEGSKIN_ROW}) : ivec2(j - ${W}, ${LEGSKIN2_ROW}), 0); if (abs(organ.y - sp.w) < 0.002 && all(lessThan(abs(ocentre - sp.xyz), vec3(0.000005)))) return true; }
+    return false;
+  }
   // how this vertex's organ follows an arm at the armpit, if it is listed (Limb.folds): mode, side's sign, reach, on the blade
   vec4 moFold() {
     if (uMoFold <= 0 || texelFetch(uMoTex, ivec2(int(organ.y * 255.0 + 0.5) / 2, ${FOLD_ROW + 1}), 0).r < 0.5) return vec4(0.0);
-    for (int j = 0; j < ${W}; j++) { if (j >= uMoFold) break; vec4 sp = texelFetch(uMoTex, ivec2(j, ${FOLD_ROW}), 0); if (abs(organ.y - sp.w) < 0.002 && all(lessThan(abs(ocentre - sp.xyz), vec3(0.000005)))) return texelFetch(uMoTex, ivec2(j, ${FOLD_ROW + 2}), 0); }
+    for (int j = 0; j < ${2 * W}; j++) { if (j >= uMoFold) break; ivec2 at = j < ${W} ? ivec2(j, ${FOLD_ROW}) : ivec2(j - ${W}, ${FOLD2_ROW}); vec4 sp = texelFetch(uMoTex, at, 0); if (abs(organ.y - sp.w) < 0.002 && all(lessThan(abs(ocentre - sp.xyz), vec3(0.000005)))) return texelFetch(uMoTex, at + ivec2(0, j < ${W} ? 2 : 1), 0); }
     return vec4(0.0);
   }
   vec4 moLm(int L, int i) { return texelFetch(uMoTex, ivec2(i, ${LIMB_ROW} + L), 0); }
-  float moLegW(int L, vec3 p, float s) {
+  // how: 0, where an organ's middle lies (which part of the body it is in); 1, the leg's own (its skin, and the organs of the
+  // leg on its side: right up to the midline, where the two thighs meet, and 30 mm past it); 2, anything else, shared out
+  // between the legs across the midline (LEG_MIDLINE_DRAWN)
+  float moLegW(int L, vec3 p, float s, int how) {
     vec4 a = moLm(L, 1), b = moLm(L, 2);
-    if (p.x * s < -0.005 || p.y > a.y + 0.12) return 0.0;
-    return smoothstep(a.w, b.w, dot(p - a.xyz, b.xyz)) * smoothstep(-0.005, 0.025, p.x * s);
+    float lo = how == 1 ? -${LEG_OWN_PAST_MIDLINE} : how == 2 ? ${LEG_MIDLINE_DRAWN.from} : -0.005;
+    if (p.x * s < lo || p.y > a.y + 0.12) return 0.0;
+    return smoothstep(a.w, b.w, dot(p - a.xyz, b.xyz)) * (how == 1 ? 1.0 : how == 2 ? smoothstep(${LEG_MIDLINE_DRAWN.from}, ${LEG_MIDLINE_DRAWN.to}, p.x * s) : smoothstep(-0.005, 0.025, p.x * s));
   }
   // own: the arm's own skin (all of it is the arm's, down its length); otherwise what lies within its reach, and below the
   // armpit only what is part of the arm (\`below\`: 0 lets whatever is in reach follow only near the shoulder)
-  float moArmW(int L, vec3 p, float s, bool own, bool below) {
+  float moArmW(int L, vec3 p, float s, bool own, bool below, float core) {
     vec4 sh = moLm(L, 1), el = moLm(L, 2), wr = moLm(L, 3), tp = moLm(L, 4), e = moLm(L, 5);
     if (own) return p.x * s < 0.02 || p.y > sh.y + 0.09 ? 0.0 : smoothstep(-0.04, 0.075, dot(p - sh.xyz, normalize(el.xyz - sh.xyz)));
     if (p.x * s < 0.06 || p.y > sh.y + 0.09 || p.y < tp.y - 0.05 || (!below && sh.y - p.y > 0.16)) return 0.0;
     vec3 a = wr.xyz, b = tp.xyz; float inner = wr.w, band = 0.018;
     if (p.y > el.y) { a = sh.xyz; b = el.xyz; } else if (p.y > wr.y) { a = el.xyz; b = wr.xyz; }
     if (p.y > el.y + 0.05) { inner = sh.w; band = 0.012; } else if (p.y > wr.y) { inner = el.w; band = 0.009; }
+    if (core > 0.0) inner = min(inner, core);
     float t = clamp((a.y - p.y) / (a.y - b.y), -0.4, 1.2);
     float dx = (p.x - mix(a.x, b.x, t)) * s, dz = p.z - mix(a.z, b.z, t);
     float within = dx >= 0.0 ? 1.0 - smoothstep(e.x, e.x + 0.025, dx) : 1.0 - smoothstep(inner, inner + band, -dx);
     return within * (1.0 - smoothstep(e.y, e.y + 0.02, abs(dz))) * smoothstep(-0.04, 0.075, dot(p - sh.xyz, normalize(el.xyz - sh.xyz))) * (below ? 1.0 : 1.0 - smoothstep(0.10, 0.16, sh.y - p.y));
+  }
+  // the share of the shoulder's turn across the armpit (AXILLA_DRAWN): by the distance from the arm's line (no cut at the midline: the skin of the back reaches it), and for the skin by how far down it
+  float moAxW(int L, vec3 p, float s, float near, float far, bool skin) {
+    vec3 sh = moLm(L, 1).xyz, el = moLm(L, 2).xyz, wr = moLm(L, 3).xyz, hd = normalize(el - sh), fd = normalize(wr - el);
+    float u = dot(p - sh, hd), d = min(distance(p, sh + hd * clamp(u, 0.0, distance(el, sh))), distance(p, el + fd * clamp(dot(p - el, fd), 0.0, distance(wr, el))));
+    float w = 1.0 - smoothstep(near, far, d);
+    return w * smoothstep(-0.04, 0.075, u) * (skin ? 1.0 - smoothstep(${AXILLA_DRAWN.skin.from}, ${AXILLA_DRAWN.skin.to}, u) : 1.0);
   }
   // an arm's shoulder blade region (if it has one): behind its plane, outwards of the midline, between two heights
   float moGirdleW(int L, vec3 p, float s) {
@@ -126,7 +169,7 @@ const GLSL_LIMBS = /* glsl */`
   }`;
 const pars = (vs: string, colour: boolean) => /* glsl */`
   ${vs.includes('attribute vec2 organ') ? '' : 'attribute vec2 organ;'} ${vs.includes('attribute vec3 ocentre') ? '' : 'attribute vec3 ocentre;'}
-  uniform int uMoN; uniform int uMoLimbs; uniform int uMoArmSkin; uniform int uMoFold; uniform vec4 uMoRootQ; uniform vec3 uMoRootT; uniform int uMoSpare; uniform float uMoT; uniform highp sampler2D uMoTex; uniform highp sampler3D uMoF0; uniform highp sampler3D uMoF1;
+  uniform int uMoN; uniform int uMoLimbs; uniform int uMoArmSkin; uniform int uMoLegSkin; uniform int uMoFold; uniform vec4 uMoRootQ; uniform vec3 uMoRootT; uniform int uMoSpare; uniform float uMoT; uniform highp sampler2D uMoTex; uniform highp sampler3D uMoF0; uniform highp sampler3D uMoF1;
   uniform vec4 uMoId[${MAX_SLOTS}]; uniform vec4 uMoLo[${MAX_SLOTS}]; uniform vec4 uMoHi[${MAX_SLOTS}]; uniform vec4 uMoA[${MAX_SLOTS}]; uniform vec4 uMoB[${MAX_SLOTS}];
   uniform vec4 uMoC[${MAX_SLOTS}]; uniform vec4 uMoD[${MAX_SLOTS}]; uniform vec4 uMoE[${MAX_SLOTS}]; uniform vec4 uMoF[${MAX_SLOTS}];
   ${colour ? 'flat varying vec4 vMoK; flat varying vec2 vMoFd; varying vec2 vMoU; varying vec4 vMoCol;' : ''}
@@ -210,15 +253,15 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
         bool cont = cls == ${classId('skin')} || cls == ${classId('skin_in')};
         vec3 oc = ocentre * ${CENTRE_SPAN.toFixed(1)} + vec3(${CENTRE_LO.x.toFixed(1)}, ${CENTRE_LO.y.toFixed(1)}, ${CENTRE_LO.z.toFixed(1)});
         // (the skin: an arm's own regions go with the arm and not the leg; the rest of the skin follows an arm only near the shoulder)
-        bool own = cont && moArmSkin();
+        bool own = cont && moArmSkin(), legOwn = cont && !own && moLegSkin();
         int zone = 0; float armHere = 0.0;
         for (int L = 0; L < ${MAX_LIMBS}; L++) {
           if (L >= uMoLimbs) break;
           vec4 h = moLm(L, 0);
           if (h.x < 0.5 || h.x > 1.5) continue;
-          if (own) armHere = max(armHere, moArmW(L, moW, h.w, true, true)); else if (!cont && moArmW(L, oc, h.w, false, true) > 0.5) zone = 1;
+          if (own) armHere = max(armHere, moArmW(L, moW, h.w, true, true, 0.0)); else if (!cont && moArmW(L, oc, h.w, false, true, ${ARM_CORE}) > 0.5) zone = 1;
         }
-        if (!cont && zone == 0) for (int L = 0; L < ${MAX_LIMBS}; L++) { if (L >= uMoLimbs) break; vec4 h = moLm(L, 0); if (h.x < 0.5 && moLegW(L, oc, h.w) > 0.5) zone = 2; }
+        if (!cont && zone == 0) for (int L = 0; L < ${MAX_LIMBS}; L++) { if (L >= uMoLimbs) break; vec4 h = moLm(L, 0); if (h.x < 0.5 && (moLegW(L, oc, h.w, 0) > 0.5 || moLegW(L, oc * vec3(-1.0, 1.0, 1.0), h.w, 0) > 0.5)) zone = 2; }   // (in either leg, the one that moves or its fellow: the body taken as symmetric)
         vec3 q = moW + moField;                                         // (a field's move, made at rest, is carried round with the limb)
         ${normals ? 'vec3 qn = normalize(moRot(vec4(-uMoRootQ.xyz, uMoRootQ.w), mat3(modelMatrix) * moNrm));' : ''}
         float armAcc = 0.0;                                             // (what an arm carries, a part of the same track leaves to it: the arm's chain begins with the part's hinges)
@@ -228,12 +271,23 @@ const body = (normals: boolean, colour: boolean) => /* glsl */`
           vec4 h = moLm(L, 0);
           int n = int(h.y + 0.5);
           float m = 0.0, g = 0.0;
-          if (h.x > 1.5) m = moPartW(L, moW) * (1.0 - armAcc);
-          else if (hair) m = 0.0;
-          else if (h.x > 0.5) { if (cont || zone != 2) { m = moArmW(L, moW, h.w, own, zone == 1); g = moGirdleW(L, moW, h.w); } armAcc = max(armAcc, m); }   // (what lies on the trunk follows the shoulder only, and only near it; and the shoulder blade, if it turns: used only by arms with no inherited trunk hinges)
-          else if (cont || zone != 1) m = moLegW(L, moW, h.w) * (1.0 - armHere);
           // the structures round the armpit, each by its own rule (only for the arm on its own side)
           int fm = h.x > 0.5 && h.x < 1.5 && fo.x > 0.5 && abs(fo.y - h.w) < 0.5 ? int(fo.x + 0.5) : 0;
+          if (h.x > 1.5) m = moPartW(L, moW) * (1.0 - armAcc);
+          else if (hair) m = 0.0;
+          // (an arm: the skin shares its turn smoothly across the armpit, and what crosses the joint (the folds) goes by its own rule; the rest of the
+          // trunk, the thorax and what it holds, never follows the arm, only the shoulder blade's region if that turns: Limb.folds 'girdle')
+          else if (h.x > 0.5) {
+            if (cont && !own) m = moAxW(L, moW, h.w, ${AXILLA_DRAWN.skin.near}, ${AXILLA_DRAWN.skin.far}, true);
+            else if (fm == 3) m = moAxW(L, moW, h.w, ${AXILLA_DRAWN.muscle.near}, ${AXILLA_DRAWN.muscle.far}, false);
+            else if (cont || zone == 1) m = moArmW(L, moW, h.w, own, zone == 1, 0.0);
+            else if (zone == 0 && fm != 0 && fm != 6) m = moArmW(L, moW, h.w, false, false, 0.0);
+            if (cont || zone == 1 || fm != 0) g = moGirdleW(L, moW, h.w);
+            if (fm == 2) m = 0.0;                                         // (what stays on the ribs leaves all of the trunk's turn to the trunk)
+            armAcc = max(armAcc, m);
+          }
+          // (a leg: its own skin and organs go with it, never with the other leg; what is no one leg's is shared between them)
+          else if (cont || zone != 1) { bool mine = legOwn || zone == 2; m = mine && oc.x * h.w <= 0.0 ? 0.0 : moLegW(L, moW, h.w, mine ? 1 : 2) * (1.0 - armHere); }
           float blade = moLm(L, 43).x;                                   // (1 if this arm turns its shoulder blade)
           if (fm == 2) continue;                                          // the serratus stays on the ribs
           if (fm == 4) { m = 0.0; g = blade; }                            // pectoralis minor: with the blade alone
@@ -397,7 +451,7 @@ const FOLD_NEAR_DRAWN = [0.03, 0.10];
 /** a hinge with no cap on the height of what it carries (Hinge.below): a height no body reaches, metres */
 const NO_CAP = 1e4;
 const _shc = new THREE.Vector3(), _hd = new THREE.Vector3(), _A = new THREE.Vector3(), _A1 = new THREE.Vector3(), _Qs = new THREE.Quaternion();
-const _w2 = new THREE.Vector3(), _q2 = new THREE.Quaternion(), _Q = new THREE.Quaternion(), _V = new THREE.Vector3();
+const _w2 = new THREE.Vector3(), _q2 = new THREE.Quaternion(), _Q = new THREE.Quaternion(), _V = new THREE.Vector3(), _ax = new THREE.Vector3(), _mir = new THREE.Vector3();
 const ball = new THREE.IcosahedronGeometry(1, 1);
 /** a lattice of moves read at a place (in the lattice's own frame), between its points: added to `out` times k */
 function readField(f: FieldRun | NonNullable<FieldRun['fine']>, p: THREE.Vector3, k: number, out: THREE.Vector3): void {
@@ -428,7 +482,7 @@ export class MotionEngine {
   private keys: KeyRun[] = []; private flowRuns: FlowRun[] = []; private swaps: SwapRun[] = []; private kept: Kept[] = []; private rigids: RigidRun[] = []; private fieldRuns: FieldRun[] = [];
   private limbRuns: LimbRun[] = []; private lift: Curve | null = null; private sway: Curve | null = null; private surge: Curve | null = null; private turnRun: { c: THREE.Vector3; axes: { axis: THREE.Vector3; curve: Curve }[] } | null = null;
   /** arrows and dots (`vector` tracks, vector.ts) */
-  private vectors: VectorRun[] = []; private limbBones = new Set<string>(); private armSkin = new Map<string, OrganMesh>(); private folds = new Map<OrganMesh, [number, number, number, number]>(); private foldOf = new Map<string, [number, number, number, number]>();
+  private vectors: VectorRun[] = []; private limbBones = new Set<string>(); private armSkin = new Map<string, OrganMesh>(); private legSkin = new Map<string, OrganMesh>(); private folds = new Map<OrganMesh, [number, number, number, number]>(); private foldOf = new Map<string, [number, number, number, number]>();
   private slots = 0; private last = 0; private spared = new Set<string>();
   /** dots along lines through the body (`stream` tracks, stream.ts) */
   private streams: StreamRun[] = [];
@@ -535,13 +589,23 @@ export class MotionEngine {
       curveData[((ARMSKIN_ROW + 1) * W + (organHash(x.userData.organ.id) >> 1)) * 4] = 1;
     }
     U.uMoArmSkin.value = na;
-    curveData.fill(0, FOLD_ROW * W * 4, (FOLD_ROW + 3) * W * 4);
+    curveData.fill(0, LEGSKIN_ROW * W * 4, (LEGSKIN_ROW + 2) * W * 4); curveData.fill(0, LEGSKIN2_ROW * W * 4, (LEGSKIN2_ROW + 1) * W * 4);
+    let nl = 0;
+    for (const x of this.legSkin.values()) {
+      if (nl >= 2 * W) { console.warn('motion: more regions of the legs\' skin than the list holds'); break; }
+      const c = x.userData.centre, q = (a: number) => Math.round(THREE.MathUtils.clamp((c.getComponent(a) - CENTRE_LO.getComponent(a)) / CENTRE_SPAN, 0, 1) * 65535) / 65535;
+      curveData.set([q(0), q(1), q(2), organHash(x.userData.organ.id) / 255], ((nl < W ? LEGSKIN_ROW * W + nl : LEGSKIN2_ROW * W + nl - W)) * 4); nl++;
+      curveData[((LEGSKIN_ROW + 1) * W + (organHash(x.userData.organ.id) >> 1)) * 4] = 1;
+    }
+    U.uMoLegSkin.value = nl;
+    curveData.fill(0, FOLD_ROW * W * 4, (FOLD_ROW + 3) * W * 4); curveData.fill(0, FOLD2_ROW * W * 4, (FOLD2_ROW + 2) * W * 4);
     let nf = 0;
     for (const [x, prm] of this.folds) {
-      if (nf >= W) { console.warn('motion: more structures of the armpit than the list holds'); break; }
+      if (nf >= 2 * W) { console.warn('motion: more structures of the armpit than the list holds'); break; }
       const c = x.userData.centre, q = (a: number) => Math.round(THREE.MathUtils.clamp((c.getComponent(a) - CENTRE_LO.getComponent(a)) / CENTRE_SPAN, 0, 1) * 65535) / 65535;
-      curveData.set([q(0), q(1), q(2), organHash(x.userData.organ.id) / 255], (FOLD_ROW * W + nf) * 4);
-      curveData.set(prm, ((FOLD_ROW + 2) * W + nf) * 4);
+      const at = nf < W ? FOLD_ROW * W + nf : FOLD2_ROW * W + nf - W;
+      curveData.set([q(0), q(1), q(2), organHash(x.userData.organ.id) / 255], at * 4);
+      curveData.set(prm, (at + (nf < W ? 2 : 1) * W) * 4);
       curveData[((FOLD_ROW + 1) * W + (organHash(x.userData.organ.id) >> 1)) * 4] = 1;
       nf++;
     }
@@ -667,7 +731,8 @@ export class MotionEngine {
         for (let i = 0; i < W; i++) curveData.set([read(h.curve, i / (W - 1)), 0, 0, 0], (hr * W + i) * 4);
         run.hinges.push({ c, axis, curve: h.curve, along, from: (h.from ?? 0) * per, to: (h.to ?? 0) * per, below });
       });
-      for (const ref of l.skin ?? []) for (const mesh of this.find(ref)) this.armSkin.set(mesh.userData.zid, mesh);
+      // (a leg's skin is listed for both legs, so that the other's is never shared out as the perineum's is, when only one moves)
+      for (const ref of l.kind === 'leg' ? (l.skin ?? []).flatMap((x) => [x, x.replace(/@([lr])$/, (_, d) => (d === 'l' ? '@r' : '@l'))]) : l.skin ?? []) for (const mesh of this.find(ref)) (l.kind === 'leg' ? this.legSkin : this.armSkin).set(mesh.userData.zid, mesh);
       if (l.kind === 'arm' && l.line) for (const f of l.folds ?? []) for (const ref of f.parts) for (const mesh of this.find(ref)) {
         // an insertion's reach: as far as the muscle's farthest point from the humerus's line near the shoulder, between 60 and 190 mm (as the movement rig's folds)
         let far = 0;
@@ -677,8 +742,23 @@ export class MotionEngine {
           for (let i = 0; i < pos.count; i += 3) { _v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld); const u = Math.min(1, Math.max(0, _w2.copy(_v).sub(sa).dot(ab) / ab.lengthSq())); far = Math.max(far, _v.distanceTo(_w2.copy(sa).addScaledVector(ab, u))); }
           far = Math.min(0.19, Math.max(0.06, far)) * per;
         }
-        const prm: [number, number, number, number] = [FOLD_MODES[f.mode], s, far, f.blade ? 1 : 0];
-        this.folds.set(mesh, prm); this.foldOf.set(mesh.userData.zid, prm);
+        // (one reach for the whole muscle, its tendon's mesh with its belly's: a short mesh of its own would be drawn after the humerus over a few centimetres and torn)
+        const was = this.foldOf.get(mesh.userData.zid), prm: [number, number, number, number] = [FOLD_MODES[f.mode], s, Math.max(far, was ? was[2] : 0), f.blade ? 1 : 0];
+        if (was) was[2] = prm[2];
+        this.folds.set(mesh, was ?? prm); this.foldOf.set(mesh.userData.zid, was ?? prm);
+      }
+      // The muscles' attachment sites go with their bone: those drawn on a shoulder blade that turns, with it (as 'blade' folds);
+      // those on a bone of the trunk (the ribs, the clavicle, the hip and the femur by the hand) whose middles lie within the
+      // arm's reach all the same (the female chest wall does) stay, as the serratus does (as 'ribs')
+      if (l.kind === 'arm' && l.line) {
+        const pts = l.line.map((q) => P(q)), seg = new THREE.Line3(), on = new THREE.Vector3();
+        const inReach = (c: THREE.Vector3) => pts.slice(0, -1).some((a, i) => seg.set(a, pts[i + 1]).closestPointToPoint(c, true, on).distanceTo(c) < ARM_CORE + 0.025);
+        for (const x of meshes) {
+          const o = x.userData.organ;
+          if ((o.role !== 'origin' && o.role !== 'insertion') || x.userData.centre.x * s <= 0 || ARM_BONES_OF_SITES.test(o.parents[0])) continue;   // (by where it lies: a few are named for the other side)
+          const mode = o.parents[0] === 'Scapula' ? (l.girdle ? FOLD_MODES.blade : 0) : inReach(x.userData.centre) ? FOLD_MODES.ribs : 0;
+          if (mode) { const prm: [number, number, number, number] = [mode, s, 0, 0]; this.folds.set(x, prm); this.foldOf.set(x.userData.zid, prm); }
+        }
       }
       for (const b of l.bones) for (const ref of b.parts) for (const mesh of this.find(ref)) {
         if (run.bones.some((x) => x.base.mesh === mesh)) continue;
@@ -701,8 +781,12 @@ export class MotionEngine {
     const hair = cls === classId('hair');
     if (!this.limbRuns.length || cls === classId('bone') || (hair && !this.limbRuns.some((r) => r.kind === 'part'))) return out;
     const sm = (a: number, b: number, x: number) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
-    const leg = (r: LimbRun, q: THREE.Vector3) => { const a = r.p; if (q.x * r.s < -0.005 || q.y > a[1] + 0.12) return 0; return sm(a[3], a[7], (q.x - a[0]) * a[4] + (q.y - a[1]) * a[5] + (q.z - a[2]) * a[6]) * sm(-0.005, 0.025, q.x * r.s); };
-    const arm = (r: LimbRun, q: THREE.Vector3, own: boolean, below: boolean) => {
+    const leg = (r: LimbRun, q: THREE.Vector3, how: 0 | 1 | 2) => {
+      const a = r.p, x = q.x * r.s, M = LEG_MIDLINE_DRAWN;
+      if (x < (how === 1 ? -LEG_OWN_PAST_MIDLINE : how === 2 ? M.from : -0.005) || q.y > a[1] + 0.12) return 0;
+      return sm(a[3], a[7], (q.x - a[0]) * a[4] + (q.y - a[1]) * a[5] + (q.z - a[2]) * a[6]) * (how === 1 ? 1 : how === 2 ? sm(M.from, M.to, x) : sm(-0.005, 0.025, x));
+    };
+    const arm = (r: LimbRun, q: THREE.Vector3, own: boolean, below: boolean, core = 0) => {
       const a = r.p, sh = [a[0], a[1], a[2]], el = [a[4], a[5], a[6]], wr = [a[8], a[9], a[10]], tp = [a[12], a[13], a[14]], s = r.s;
       const hd = _d.set(el[0] - sh[0], el[1] - sh[1], el[2] - sh[2]).normalize(), down = sm(-0.04, 0.075, (q.x - sh[0]) * hd.x + (q.y - sh[1]) * hd.y + (q.z - sh[2]) * hd.z);
       if (own) return q.x * s < 0.02 || q.y > sh[1] + 0.09 ? 0 : down;
@@ -710,26 +794,41 @@ export class MotionEngine {
       let A = wr, B = tp, inner = a[11], band = 0.018;
       if (q.y > el[1]) { A = sh; B = el; } else if (q.y > wr[1]) { A = el; B = wr; }
       if (q.y > el[1] + 0.05) { inner = a[3]; band = 0.012; } else if (q.y > wr[1]) { inner = a[7]; band = 0.009; }
+      if (core > 0) inner = Math.min(inner, core);
       const u = Math.min(1.2, Math.max(-0.4, (A[1] - q.y) / (A[1] - B[1]))), dx = (q.x - (A[0] + (B[0] - A[0]) * u)) * s, dz = q.z - (A[2] + (B[2] - A[2]) * u);
       const e = curveData.subarray(((LIMB_ROW + this.limbRuns.indexOf(r)) * W + 5) * 4), within = dx >= 0 ? 1 - sm(e[0], e[0] + 0.025, dx) : 1 - sm(inner, inner + band, -dx);
       return within * (1 - sm(e[1], e[1] + 0.02, Math.abs(dz))) * down * (below ? 1 : 1 - sm(0.10, 0.16, sh[1] - q.y));
+    };
+    const ax = (r: LimbRun, q: THREE.Vector3, near: number, far: number, skin: boolean) => {
+      const a = r.p, seg = (o: number) => { const hd = _ax.set(a[o + 4] - a[o], a[o + 5] - a[o + 1], a[o + 6] - a[o + 2]), len = hd.length(); hd.divideScalar(len); const u = (q.x - a[o]) * hd.x + (q.y - a[o + 1]) * hd.y + (q.z - a[o + 2]) * hd.z, c = Math.min(len, Math.max(0, u)); return [u, Math.hypot(q.x - a[o] - hd.x * c, q.y - a[o + 1] - hd.y * c, q.z - a[o + 2] - hd.z * c)]; };
+      const [u, d1] = seg(0), d2 = seg(4)[1], w = 1 - sm(near, far, Math.min(d1, d2));
+      return w * sm(-0.04, 0.075, u) * (skin ? 1 - sm(AXILLA_DRAWN.skin.from, AXILLA_DRAWN.skin.to, u) : 1);
     };
     const part = (r: LimbRun, q: THREE.Vector3) => { const a = r.p, lat = Math.max(1 - sm(a[8], a[8] + a[9], Math.abs(q.x - a[0])), sm(a[10] - a[9], a[10], q.y)); return sm(a[3], a[7], (q.x - a[0]) * a[4] + (q.y - a[1]) * a[5] + (q.z - a[2]) * a[6]) * lat * sm(a[11] - a[9], a[11], q.y); };
     const girdle = (r: LimbRun, q: THREE.Vector3) => { if (!r.girdle) return 0; const a = r.p; return sm(a[19], a[23], (q.x - a[16]) * a[20] + (q.y - a[17]) * a[21] + (q.z - a[18]) * a[22]) * sm(a[24], a[24] + a[25], q.x * r.s) * sm(a[26] - a[25], a[26], q.y) * (1 - sm(a[27], a[27] + a[25], q.y)); };
     const cont = cls === classId('skin') || cls === classId('skin_in');
     let zone = 0, armHere = 0, armAcc = 0;
-    const own = cont && !!zid && this.armSkin.has(zid);
-    for (const r of this.limbRuns) if (r.kind === 'arm') { if (own) armHere = Math.max(armHere, arm(r, p, true, true)); else if (!cont && arm(r, centre, false, true) > 0.5) zone = 1; }
-    if (!cont && !zone) for (const r of this.limbRuns) if (r.kind === 'leg' && leg(r, centre) > 0.5) zone = 2;
+    const own = cont && !!zid && this.armSkin.has(zid), legOwn = cont && !own && !!zid && this.legSkin.has(zid);
+    for (const r of this.limbRuns) if (r.kind === 'arm') { if (own) armHere = Math.max(armHere, arm(r, p, true, true)); else if (!cont && arm(r, centre, false, true, ARM_CORE) > 0.5) zone = 1; }
+    if (!cont && !zone) for (const r of this.limbRuns) if (r.kind === 'leg' && (leg(r, centre, 0) > 0.5 || leg(r, _mir.set(-centre.x, centre.y, centre.z), 0) > 0.5)) zone = 2;
     const q = _w2.copy(p);
     for (const r of this.limbRuns) {
       let n = r.hinges.length, m = 0, g = 0;
-      if (r.kind === 'part') m = part(r, p) * (1 - armAcc);
-      else if (hair) m = 0;
-      else if (r.kind === 'arm') { if (cont || zone !== 2) { m = arm(r, p, own, zone === 1); g = girdle(r, p); } armAcc = Math.max(armAcc, m); } else if (cont || zone !== 1) m = leg(r, p) * (1 - armHere);
       // (the structures round the armpit, each by its own rule: as the shader does)
       const shc = _shc.set(r.p[0], r.p[1], r.p[2]), hd = _hd.set(r.p[4], r.p[5], r.p[6]).sub(shc).normalize();
       const fo = !hair && !cont && zid ? this.foldOf.get(zid) : undefined, fm = r.kind === 'arm' && fo && Math.abs(fo[1] - r.s) < 0.5 ? fo[0] : 0, blade = r.girdle ? 1 : 0;
+      if (r.kind === 'part') m = part(r, p) * (1 - armAcc);
+      else if (hair) m = 0;
+      else if (r.kind === 'arm') {
+        if (cont && !own) m = ax(r, p, AXILLA_DRAWN.skin.near, AXILLA_DRAWN.skin.far, true);
+        else if (fm === FOLD_MODES['blade+arm']) m = ax(r, p, AXILLA_DRAWN.muscle.near, AXILLA_DRAWN.muscle.far, false);
+        else if (cont || zone === 1) m = arm(r, p, own, zone === 1);
+        else if (!zone && fm && fm !== FOLD_MODES.girdle) m = arm(r, p, false, false);
+        if (cont || zone === 1 || fm) g = girdle(r, p);
+        if (fm === FOLD_MODES.ribs) m = 0;
+        armAcc = Math.max(armAcc, m);
+      }
+      else if (cont || zone !== 1) { const mine = legOwn || zone === 2; m = mine && centre.x * r.s <= 0 ? 0 : leg(r, p, mine ? 1 : 2) * (1 - armHere); }
       if (fm === 2) continue;
       if (fm === 4) { m = 0; g = blade; }
       if (fm === 3) g = blade;
@@ -821,7 +920,7 @@ export class MotionEngine {
     U.uMoRootQ.value.set(0, 0, 0, 1); U.uMoRootT.value.set(0, 0, 0);
     for (const r of this.vectors) r.dispose();
     this.vectors = [];
-    this.limbRuns = []; this.lift = null; this.sway = null; this.surge = null; this.turnRun = null; this.limbBones.clear(); this.armSkin.clear(); this.folds.clear(); this.foldOf.clear(); U.uMoLimbs.value = 0; U.uMoArmSkin.value = 0; U.uMoFold.value = 0;
+    this.limbRuns = []; this.lift = null; this.sway = null; this.surge = null; this.turnRun = null; this.limbBones.clear(); this.armSkin.clear(); this.legSkin.clear(); this.folds.clear(); this.foldOf.clear(); U.uMoLimbs.value = 0; U.uMoArmSkin.value = 0; U.uMoLegSkin.value = 0; U.uMoFold.value = 0;
     this.kept = []; this.keys = []; this.flowRuns = []; this.swaps = []; this.rigids = []; this.fieldRuns = []; this.flows.length = 0; this.meshes.clear(); this.find = () => [];
     this.slots = 0; U.uMoN.value = 0; U.uMoT.value = 0; U.uMoSpare.value = 0; this.spared.clear();
     this.scene = null; this.motion = null; this.trace = null; this.traces = []; this.readout = null; this.states = null; this.world = false; this.playing = false; this.t = 0; this.phase = 0;
