@@ -28,7 +28,7 @@
  */
 import type { Curve, FieldTrack, Hinge, Limb, LimbsTrack, Motion, MotionPhase, Readout, Track, TraceTrack, Vec3, VectorTrack } from '../motionspec.ts';
 import type { BodyCtx, BodyState } from './index.ts';
-import { bounds, least, legHinges, limbGeo, side, TOES, type LimbGeo } from './gait.ts';
+import { bounds, least, LEG_SKIN, legHinges, limbGeo, side, TOES, type LimbGeo } from './gait.ts';
 import { axisOf, bladeShare, clavicleTrack, geometry, heelRaiseOf, limbFor, mj, thicken, type Geo, type Who } from './muscleaction.ts';
 import { MUSCLES, type MuscleEntry } from './muscledata.ts';
 import { patellaCurves, patellaTravel, tibialRotation } from './patella.ts';
@@ -152,7 +152,7 @@ function legLimb(R: LegRig, A: LegA[], sex: 'm' | 'f'): Limb {
   const hinges = R.hinges.map((h, i) => ({ ...h, curve: A.map((a) => legAngle(i, a, sex)) }));
   const pc = G0.patella ? patellaCurves(G0.patella, hinges[3].curve.map((v) => Math.max(0, v))) : null;
   const kneecap = G0.patella && pc ? { parts: [`Patella@${sd}`], depth: 3, turn: { centre: G0.patella.middle, axis: X, curve: pc.turn, shift: pc.shift } } : { parts: [`Patella@${sd}`], depth: 5 };
-  return { kind: 'leg', side: sd, groin: { at: G0.S.hip, dir: unit([G0.S.s * 0.45, -1, 0]), from: -0.035, to: 0.045 }, hinges,
+  return { kind: 'leg', side: sd, skin: LEG_SKIN(sd), groin: { at: G0.S.hip, dir: unit([G0.S.s * 0.45, -1, 0]), from: -0.035, to: 0.045 }, hinges,
     bones: [{ parts: [`Femur@${sd}`], depth: 3 }, { parts: ['Tibia', 'Fibula'].map((b) => `${b}@${sd}`), depth: 5 }, kneecap, { parts: TOES.map((b) => `${b}@${sd}`), depth: 7 }, { parts: [`Bones of foot.g@${sd}`], depth: 6 }] };
 }
 

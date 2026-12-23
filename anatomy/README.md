@@ -1615,6 +1615,32 @@ its card, or, in the **Muscular** or **Skeletal** view, choose a joint under **R
     armpit, carried into view. Where a limbs track has moved tissue, that occlusion is now let go as the movement rig
     lets it go while posed (0.7 of the way to none), in the vertex shader, so the uncovered muscle is lit as muscle; it
     returns exactly when the motion ends.
+    *What follows the arm, and how far.* A probe that runs the engine's own CPU copy of the shader's weights
+    (`MotionEngine.limbMove`) over every mesh, and counts edges made longer than four times their rest length, found the
+    trunk carried with a raised arm: the lateral thoracic artery, the thoracodorsal nerve, the apex and basal bronchi of the
+    lungs, the serratus and oblique slips, the intercostals, the axillary nodes (up to 58 times their length in the press;
+    500 times in the female chin-up). Three causes: an organ counted as the arm's if its middle lay within 62 mm of the
+    arm's line, and the chest wall lies 65 mm from it; trunk tissue within reach of the shoulder was drawn after the
+    humerus however it was attached; and the blade's region had 15 mm edges. Now an organ is the arm's only if its middle
+    lies within the arm's inner surface (45 mm, the movement rig's measure); the trunk, the thorax and what it holds, never
+    follows the arm; only what `Limb.folds` lists does, each by its rule, with a new rule, 'girdle', for the muscles,
+    vessels and nerve that ride on the blade's region without following the arm (trapezius, rhomboids, levator scapulae,
+    omohyoid, the suprascapular and circumflex scapular vessels, the dorsal scapular nerve); the muscles' attachment sites
+    drawn on the blade turn with it. The skin round the armpit, and what runs from the blade into the arm (the cuff, teres
+    minor), share the shoulder's turn smoothly: all of it within 50 mm of the line of the upper arm and forearm, none from
+    220 mm (muscles 150 mm), the skin also eased out between 60 and 260 mm down the
+    humerus (`AXILLA_DRAWN` in `player.ts`). The blade's region is eased over 100 mm in front of its plane and 160 mm
+    below, above and towards the midline, outwards of the part that rides whole (`BLADE_PLANE_DRAWN`). The attachment
+    sites drawn on a bone of the trunk whose middles lie within the arm's reach (the lower ribs beside the female arm)
+    stay, as the serratus does. The pectoral and back muscles drawn after the humerus take one reach for the whole
+    muscle, its tendon's mesh with its belly's.
+    *What follows a leg.* The skin of the thigh, knee, leg and foot (`LEG_SKIN`, `Limb.skin` of a leg) and the organs of
+    the leg on its side belong to it right up to the midline and 30 mm past it, as the movement rig's `legShare` has it:
+    the inner thigh had been given part of the turn at the midline and stretched up to 24 times. What is no one leg's (the
+    perineum and its skin, the genitals, the anus) is shared out between the legs across the midline, eased from 60 mm on
+    the other side to 90 mm on the leg's own (`LEG_MIDLINE_DRAWN`; the rig's -5 to 25 mm stretched it 10 to 16 times in the
+    squat). The top level of the neck eases its turn over 20 mm either side of the atlas (`NECK_UP_EASE_DRAWN`; 8 mm
+    sheared the lips in a turn of the head).
   - *The knee.* The kneecap is no longer welded to the shank: it tilts two thirds as far as the knee bends (Hamai et
     al. 2013, Int Orthop 37:1477, nine knees), and it stays on the femur, its back square to the femur's surface (read
     round the centre of a circle fitted to the groove, in the kneecap's strip, on this body's mesh), so it glides down

@@ -59,7 +59,7 @@ const G = 9.80665;
 // ---------------------------------------------------------------- how the body is moved (the movement rig's numbers, ../motion.ts)
 /** The leg begins below an oblique plane through the hip joint (the line of the groin), tilted 0.45 outwards per unit down, and is eased in from 35 mm above it to 45 mm below; the knee carries what lies from 45 mm above its centre (eased) to 45 mm below; the ankle from 20 mm above to 20 mm below; the elbow from 35 mm before to 35 mm past its centre, along the forearm. Drawn, as in the movement rig */
 export const GROIN_DRAWN = { out: 0.45, from: -0.035, to: 0.045 }, KNEE_EASE_DRAWN = 0.045, ANKLE_EASE_DRAWN = 0.02, ELBOW_EASE_DRAWN = 0.035;
-/** How the structures round the armpit follow the arm (Limb.folds, ../motionspec.ts), as the movement rig treats them (../motion.ts): the muscles that insert on the upper humerus drawn after it near their insertion (teres major also turned with the shoulder blade); the serratus on the ribs; what lies on the blade and runs into the arm (the cuff, the deltoid, coracobrachialis, the heads of biceps and triceps that arise from the blade) with the blade whole, and with the arm by where it lies; pectoralis minor with the blade alone; the vessels and the nerves of the armpit with the arm by how far down the humerus they lie */
+/** How the structures round the armpit follow the arm (Limb.folds, ../motionspec.ts), as the movement rig treats them (../motion.ts): the muscles that insert on the upper humerus drawn after it near their insertion (teres major also turned with the shoulder blade); the serratus on the ribs; what lies on the blade and runs into the arm (the cuff, the deltoid, coracobrachialis, the heads of biceps and triceps that arise from the blade) with the blade whole, and with the arm by where it lies; pectoralis minor with the blade alone; the vessels and the nerves of the armpit with the arm by how far down the humerus they lie; the muscles that tie the blade to the trunk, and the vessels and nerve over it, with the blade's region and never the arm; the transverse scapular ligaments with the blade. Nothing else on the trunk follows the arm (the thorax and what it holds). Drawn */
 export const ARMPIT = (sd: 'l' | 'r') => {
   const r = (names: string[]) => names.map((n) => `${n}@${sd}`);
   return [
@@ -67,10 +67,13 @@ export const ARMPIT = (sd: 'l' | 'r') => {
     { parts: r(['Teres major muscle']), mode: 'insertion' as const, blade: true },
     { parts: r(['Serratus anterior muscle']), mode: 'ribs' as const },
     { parts: r(['Subscapularis muscle', 'Coracobrachialis muscle', 'Short head of biceps brachii', 'Clavicular part of deltoid muscle', 'Acromial part of deltoid muscle', 'Scapular spinal part of deltoid muscle', 'Supraspinatus muscle', 'Infraspinatus muscle', 'Teres minor muscle', 'Long head of triceps brachii', 'Long head of biceps brachii']), mode: 'blade+arm' as const },
-    { parts: r(['Pectoralis minor muscle']), mode: 'blade' as const },
+    { parts: r(['Pectoralis minor muscle', 'Superior transverse scapular ligament', 'Inferior transverse scapular ligament']), mode: 'blade' as const },
+    { parts: r(['Descending part of trapezius muscle', 'Transverse part of trapezius muscle', 'Ascending part of trapezius muscle', 'Rhomboid major muscle', 'Rhomboid minor muscle', 'Levator scapulae', 'Omohyoid muscle', 'Suprascapular artery', 'Suprascapular vein', 'Suprascapular nerve', 'Circumflex scapular artery', 'Circumflex scapular vein', 'Dorsal scapular nerve']), mode: 'girdle' as const },
     { parts: r(['Axillary artery', 'Axillary vein', 'Posterior cord of brachial plexus', 'Axillary nerve']), mode: 'cord' as const },
   ];
 };
+/** A leg's own skin, by its regions (Limb.skin): the thigh's, the knee's, the leg's, the ankle's and the foot's, as the movement rig names them (../motion.ts, LEG_SKIN; not the hip or the buttock) */
+export const LEG_SKIN = (sd: 'l' | 'r') => ['Femoral region.g', 'Knee region.g', 'Leg region.g', 'Talocrural region.g', 'Regions of foot.g'].map((n) => `${n}@${sd}`);
 /** What belongs to an arm: within 62, 51 and 62 mm inwards of the line of its bones at the upper arm, forearm and hand, 100 mm outwards and 75 mm forwards or backwards. Measured on the male atlas's skin for the movement rig ("the arm's inner surface lies within 45 mm of the axis all the way down, the chest wall and the hip no closer than 65 mm; the hand's inner edge reaches 60 mm, the thigh beside it is 90 mm away": ../motion.ts); used here for both bodies */
 export const ARM_REACH = { inner: [0.062, 0.051, 0.062] as [number, number, number], outer: 0.10, depth: 0.075 };
 /** A hinge that carries all of its limb that the hinges before it carry: the plane it would ease across lies a metre behind its centre. (As in ./muscleaction.ts) */
@@ -368,7 +371,7 @@ export function leg(G0: LimbGeo, g: Stride, toe: (u: number) => number, at: Samp
   const pc = G0.patella ? patellaCurves(G0.patella, hinges[3].curve.map((v) => Math.max(0, v))) : null;
   const kneecap = G0.patella && pc ? { parts: [`Patella@${sd}`], depth: 3, turn: { centre: G0.patella.middle, axis: X, curve: pc.turn, shift: pc.shift } } : { parts: [`Patella@${sd}`], depth: 5 };
   return {
-    kind: 'leg', side: sd,
+    kind: 'leg', side: sd, skin: LEG_SKIN(sd),
     groin: { at: G0.S.hip, dir: unit([G0.S.s * GROIN_DRAWN.out, -1, 0]), from: GROIN_DRAWN.from, to: GROIN_DRAWN.to },
     hinges,
     bones: [{ parts: [`Femur@${sd}`], depth: 3 }, { parts: ['Tibia', 'Fibula'].map((b) => `${b}@${sd}`), depth: 5 }, kneecap, { parts: TOES.map((b) => `${b}@${sd}`), depth: 7 }, { parts: [`Bones of foot.g@${sd}`], depth: 6 }],
