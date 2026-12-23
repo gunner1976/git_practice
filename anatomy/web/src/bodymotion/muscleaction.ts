@@ -18,11 +18,14 @@
  * and all of the head; its movement is shared out equally between two levels (the lower neck, C6 to C7, and the top,
  * at the atlas), a drawn split.
  *
- * How the muscle thickens: computed, roughly. Its two ends are taken as the ends of its mesh along its long axis; the
- * distance between them is followed as the joint turns (the end beyond the joint is turned with it), and since a muscle
- * keeps its volume its girth is taken to go with the square root of its shortening (as the movement rig does, ../motion.ts):
- * √(length at rest ÷ length now), between 0.88 and 1.3. That girth is drawn as a smooth bulge of the middle of the belly
- * (a `field`, which carries the skin over it out with it): the shape of the bulge is drawn, its size computed.
+ * How the muscle thickens: computed, roughly (`thicken`). Its two ends are taken as the ends of its mesh along its long
+ * axis; the distance between them is followed as the joint turns (the end beyond the joint is turned with it). Its fleshy
+ * belly is where the mesh is thick along that axis (the tendon, thin, is left out). The belly shortens by all of that change
+ * (the tendon taken as not stretching) and, as the muscle works, by its fibres shortening against the tendon they stretch,
+ * as ultrasound measures at a fixed joint angle (Kelp 2024), times the cosine of their pennation and how much of the belly
+ * one fibre spans (Ward 2009, ./architecture.ts). Its volume kept, its cross-section grows as the belly shortens, the girth
+ * kept between 0.88 and 1.3; a pennate muscle puts nearly all of that into its thickness, a fusiform one half. That is drawn
+ * as a smooth swelling of each slice of the belly by its own girth (a `field`, which carries the skin over it out with it).
  */
 import { sample, type Curve, type DeformTrack, type FieldTrack, type Hinge, type Limb, type LimbsTrack, type Motion, type MotionPhase, type Readout, type Track, type TraceTrack, type Vec3 } from '../motionspec.ts';
 import type { BodyCtx, BodyMotion, BodyState } from './index.ts';
@@ -30,6 +33,7 @@ import { ARMPIT, ARM_REACH, GROIN_DRAWN, HAND_BONES, bounds, least, only, side a
 import { GLENOHUMERAL_SHARE, JOINT_ROM, MOVES, MUSCLES, moveOf, movesOf, type DofKey, type JointKey, type Move, type MuscleEntry } from './muscledata.ts';
 import { exerciseStates, EXERCISES } from './exercise.ts';
 import { carryingAngle, measureElbowAxis, measurePatella, patellaCurves, patellaTravel, tibialRotation, type PatellaPath } from './patella.ts';
+import { archOf, type Build } from './architecture.ts';
 
 // ---------------------------------------------------------------- drawing choices
 /** where the joint eases from the part before it to the part after, metres either side of its centre (as walking: ./gait.ts) */
@@ -75,11 +79,50 @@ const BLADE_ROTATORS = ['serratus-anterior', 'trapezius'];
 /** girth: kept between these (as the movement rig keeps it) */
 const GIRTH_MIN = 0.88, GIRTH_MAX = 1.3;
 /**
- * The bulge is not the same all round: the muscle's deep side lies on the bone and stays there, and of the change in its
- * cross-section (kept as its length changes) this share goes into its thickness away from the bone, the rest into its
- * width. The direction (thicker more than wider) is what ultrasound of a contracting biceps shows; the share is drawn
+ * The bulge is not the same all round: the muscle's deep side lies on the bone and stays there, and the change in its
+ * cross-section (its volume kept) is split between its thickness away from the bone and its width, by how it is built
+ * (./architecture.ts). A fusiform muscle (long fibres, a round belly) swells evenly round its axis: half of the change (on a
+ * log scale) each way, computed. A pennate muscle's fibres run between two aponeuroses, sheets of tendon that are stiff
+ * along and across (so the belly hardly widens): nearly all of it goes into the distance between them, its thickness.
+ * "Nearly all" is this share, drawn
  */
-const THICK_SHARE_DRAWN = 0.75;
+const FUSIFORM_THICK_SHARE = 0.5, PENNATE_THICK_SHARE_DRAWN = 0.9;
+const THICK_SHARE: Record<Build, number> = { fusiform: FUSIFORM_THICK_SHARE, pennate: PENNATE_THICK_SHARE_DRAWN };
+/**
+ * Held at a fixed joint angle (isometric), the belly still shortens and thickens: its fibres shorten as they stretch the
+ * tendon and the aponeuroses in series with them. Fascicle shortening measured by ultrasound in the triceps surae, ankle
+ * fixed, knee extended, normalised to the resting fascicle length: −20.1 % at 30 % and −28.1 % at 60 % of the soleus's
+ * maximum EMG (Kelp, Tucker, Hug and Dick 2024, J Exp Biol 227:jeb248118, PMC11658685, full text opened; the mean of the
+ * three muscles). Activation is taken as that share of a maximal contraction (the app's glow is % MVIC)
+ */
+const ISO_SHORT_KELP = { at: [0.3, 0.6], short: [0.201, 0.281] };
+/**
+ * The way between: shortening that grows quickly at low activation and little more at high, as ultrasound measures of
+ * contraction "changed markedly with contractions up to 30% MVC but changed little at higher levels" (Hodges, Pengel,
+ * Herbert and Gandevia 2003, Muscle Nerve 27:682, https://doi.org/10.1002/mus.10375, abstract opened): s(a) = S·(1 − e^(−a/a0)),
+ * S and a0 fitted here through Kelp's two points (S 0.33, a0 0.33; at full activation 0.32). The form is drawn, its constants computed
+ */
+const ISO_FIT = (() => { const [a1, a2] = ISO_SHORT_KELP.at, [s1, s2] = ISO_SHORT_KELP.short, x = s2 / s1 - 1; if (a2 !== 2 * a1) throw new Error('fit needs a2 = 2 a1'); const a0 = -a1 / Math.log(x); return { S: s1 / (1 - x), a0 }; })();
+export const isoFibreShort = (a: number) => ISO_FIT.S * (1 - Math.exp(-Math.max(0, a) / ISO_FIT.a0));
+/*
+ * What that gives, checked against thickness measured at a fixed joint angle (not used in the sums): Ward's medial
+ * gastrocnemius (./architecture.ts) thickens by about 1.5 % at 10 % activation and 5–6 % at full activation. Measured: under 2 % change in its
+ * depth at 10 % activation (MRI; Wakeling et al. 2020, Front Physiol 11:813, PMC7487973, full text opened); 1.8 mm on 18.9 mm
+ * (9.5 %) in a maximal double twitch, knee and ankle at 90° (Ryan, Stutzig, Helmer, Siebert and Wakeling 2021, Front Physiol
+ * 11:601799, full text opened); no change in its thickness at maximal voluntary contraction, while the lateral gastrocnemius
+ * and the soleus thickened by 36–47 % (Maganaris, Baltzopoulos and Sargeant 1998, J Physiol 512:603, abstract opened). So the
+ * size is within what is measured, at its small end, and muscles differ more than this model does.
+ */
+/** a free limb moved at an even pace against its own weight: taken as this share of a maximal contraction for the muscle chosen (the glow's top). Drawn */
+const ACTION_MVC_DRAWN = 0.3;
+/** the heel raise lifts the body: the calf at this share of its maximum. Drawn (the exercise's heel raise has the measured levels) */
+const HEEL_MVC_DRAWN = 0.6;
+/** where the belly is fleshy along its axis: where the mesh's girth (the 90th centile of its distance from the axis, in this many slices) is above this share of its largest; beyond that the tendon, which does not bulge. Computed on the mesh, the share drawn */
+const SLICES_DRAWN = 20, FLESHY_DRAWN = 0.45;
+/** the bulge fades to nothing over this share of the axis either side of each end of the fleshy belly. Drawn */
+const FLESHY_EASE_DRAWN = 0.06;
+/** a muscle more than this far from every bone line of the limbs (the trunk's) swells evenly round its axis, with no deep side kept on a bone. Drawn */
+const OUT_REACH_DRAWN = 0.15;
 /** the lattice of the thickening field: about this spacing, metres, and at most this many points a side. Drawn */
 const FIELD_STEP_DRAWN = 0.012, FIELD_MAX_DIM = 36;
 /** at most this many helpers (besides the other prime movers) and antagonists named and coloured (shader slots: 16 in all,
@@ -384,36 +427,134 @@ function opposite(mv: Move, sd: 'l' | 'r'): { mv: Move; sd: 'l' | 'r' } {
 }
 const named = (w: Who[]) => [...new Set(w.map((x) => x.m.name.replace(/ \(.*\)$/, '')))];
 
-// ---------------------------------------------------------------- the thickening of the muscles that change length
-interface Belly { a: Vec3; ax: Vec3; L: number; r: number }
-/** a field that swells (or thins) each muscle by its girth at each moment; one curve, that of the first muscle (the others scaled to it) */
-export function thicken(ctx: BodyCtx, who: Who[], lengthAt: (a: Vec3, b: Vec3, u: number, w?: Who) => [Vec3, Vec3], ts: number[], bones: [Vec3, Vec3][] = []): { field: FieldTrack | null; lens: number[][] } {
+// ---------------------------------------------------------------- the thickening of the muscles that change length, and of those that work
+interface Belly { a: Vec3; ax: Vec3; L: number; r: number; /** girth in each slice along the axis, and half its thickness away from the bone, metres */ rs: number[]; faces: Faces | null; /** the fleshy belly, as shares of the axis */ t0: number; t1: number; share: number }
+/** the girth of a muscle's mesh in slices along its axis (the 90th centile of the distance from the axis in each), lightly smoothed; and the fleshy span, where it is above FLESHY_DRAWN of its largest */
+export function slicesOf(P: Float32Array, a: Vec3, ax: Vec3, L: number, out: Vec3 | null = null) {
+  const bins: number[][] = Array.from({ length: SLICES_DRAWN }, () => []);
+  for (let i = 0; i < P.length; i += 3) {
+    const d = sub([P[i], P[i + 1], P[i + 2]], a), t = dot(d, ax) / L; if (t <= 0 || t >= 1) continue;
+    bins[Math.min(SLICES_DRAWN - 1, Math.floor(t * SLICES_DRAWN))].push(len(sub(d, mul(ax, t * L))));
+  }
+  const c90 = (b: number[]) => { if (b.length < 3) return 0; b.sort((x, y) => x - y); return b[Math.floor(b.length * 0.9)]; };
+  const ease = (raw: number[]) => raw.map((_, i) => (raw[Math.max(0, i - 1)] + 2 * raw[i] + raw[Math.min(SLICES_DRAWN - 1, i + 1)]) / 4);
+  const rs = ease(bins.map(c90));
+  const faces = out ? facesOf(P, a, ax, L, out, Math.max(...rs, 0.01)) : ringOf(P, a, ax, L);
+  const top = Math.max(...rs, 1e-6);
+  let i0 = rs.findIndex((r) => r >= FLESHY_DRAWN * top), i1 = SLICES_DRAWN - 1 - [...rs].reverse().findIndex((r) => r >= FLESHY_DRAWN * top);
+  if (i0 < 0) { i0 = 0; i1 = SLICES_DRAWN - 1; }
+  return { rs, faces, t0: i0 / SLICES_DRAWN, t1: (i1 + 1) / SLICES_DRAWN };
+}
+/** columns across the muscle (this many, over twice its largest girth). Drawn */
+const COLUMNS_DRAWN = 12;
+interface Faces { lo: Float32Array; hi: Float32Array; side: Vec3; half: number; up?: Vec3 }
+/**
+ * Where the muscle's deep and superficial faces lie, measured on its mesh: in each slice along its axis and each column
+ * across it (square to the axis and to `out`), the lowest and highest of its points along `out`. A muscle that curves round
+ * its neighbour (the gastrocnemius round the soleus) then has the thickness of its own sheet, not of the curve. Empty cells
+ * take their neighbours' values; lightly smoothed
+ */
+function facesOf(P: Float32Array, a: Vec3, ax: Vec3, L: number, out: Vec3, half: number): Faces {
+  const side = unit([ax[1] * out[2] - ax[2] * out[1], ax[2] * out[0] - ax[0] * out[2], ax[0] * out[1] - ax[1] * out[0]]), S = SLICES_DRAWN, C = COLUMNS_DRAWN;
+  const lo = new Float32Array(S * C).fill(Infinity), hi = new Float32Array(S * C).fill(-Infinity);
+  for (let i = 0; i < P.length; i += 3) {
+    const d = sub([P[i], P[i + 1], P[i + 2]], a), t = dot(d, ax) / L; if (t <= 0 || t >= 1) continue;
+    const w = dot(d, side), c = Math.floor(((w / half + 1) / 2) * C); if (c < 0 || c >= C) continue;
+    const j = Math.min(S - 1, Math.floor(t * S)) * C + c, u = dot(d, out);
+    lo[j] = Math.min(lo[j], u); hi[j] = Math.max(hi[j], u);
+  }
+  // (empty cells: the nearest filled cell of the same slice, else of the slice before)
+  for (let j = 0; j < S; j++) for (let c = 0; c < C; c++) {
+    const k = j * C + c; if (Number.isFinite(lo[k])) continue;
+    let best = -1; for (let e = 1; e < C && best < 0; e++) for (const cc of [c - e, c + e]) if (cc >= 0 && cc < C && Number.isFinite(lo[j * C + cc])) { best = j * C + cc; break; }
+    if (best < 0 && j > 0) best = k - C;
+    if (best >= 0) { lo[k] = lo[best]; hi[k] = hi[best]; } else { lo[k] = 0; hi[k] = 0; }
+  }
+  const blur = (A: Float32Array) => { const B = new Float32Array(A.length); for (let j = 0; j < S; j++) for (let c = 0; c < C; c++) { let s = 0, n = 0; for (let dj = -1; dj <= 1; dj++) for (let dc = -1; dc <= 1; dc++) { const jj = j + dj, cc = c + dc; if (jj < 0 || jj >= S || cc < 0 || cc >= C) continue; const wgt = dj === 0 && dc === 0 ? 2 : 1; s += A[jj * C + cc] * wgt; n += wgt; } B[j * C + c] = s / n; } return B; };
+  return { lo: blur(lo), hi: blur(hi), side, half };
+}
+/** sectors round the axis, for a muscle with no bone beside it. Drawn */
+const SECTORS_DRAWN = 16;
+/**
+ * The same for a muscle with no bone beside it (the trunk's), round its axis: in each slice and each sector of angle, the
+ * nearest and farthest of its points from the axis. A round belly then swells from its axis; a sheet (an oblique, wrapped
+ * round the trunk) by its own thickness, not by its distance from the axis. `side` is the sector's zero direction; `half` < 0 marks it
+ */
+function ringOf(P: Float32Array, a: Vec3, ax: Vec3, L: number): Faces {
+  const e1 = unit(Math.abs(ax[0]) < 0.9 ? sub([1, 0, 0], mul(ax, ax[0])) : sub([0, 1, 0], mul(ax, ax[1]))), e2: Vec3 = [ax[1] * e1[2] - ax[2] * e1[1], ax[2] * e1[0] - ax[0] * e1[2], ax[0] * e1[1] - ax[1] * e1[0]], S = SLICES_DRAWN, C = SECTORS_DRAWN;
+  const lo = new Float32Array(S * C).fill(Infinity), hi = new Float32Array(S * C).fill(-Infinity);
+  for (let i = 0; i < P.length; i += 3) {
+    const d = sub([P[i], P[i + 1], P[i + 2]], a), t = dot(d, ax) / L; if (t <= 0 || t >= 1) continue;
+    const rv = sub(d, mul(ax, t * L)), r = len(rv), c = Math.min(C - 1, Math.floor(((Math.atan2(dot(rv, e2), dot(rv, e1)) / Math.PI + 1) / 2) * C)), j = Math.min(S - 1, Math.floor(t * S)) * C + c;
+    lo[j] = Math.min(lo[j], r); hi[j] = Math.max(hi[j], r);
+  }
+  // (an empty sector: none of the muscle there; it swells nothing: both faces at the nearest filled sector's inner face)
+  for (let j = 0; j < S; j++) for (let c = 0; c < C; c++) {
+    const k = j * C + c; if (Number.isFinite(lo[k])) continue;
+    let best = -1; for (let e = 1; e <= C / 2 && best < 0; e++) for (const cc of [(c - e + C) % C, (c + e) % C]) if (Number.isFinite(lo[j * C + cc])) { best = j * C + cc; break; }
+    lo[k] = best >= 0 ? lo[best] : 0; hi[k] = lo[k];
+  }
+  const blur = (A: Float32Array) => { const B = new Float32Array(A.length); for (let j = 0; j < S; j++) for (let c = 0; c < C; c++) { let s = 0, n = 0; for (let dj = -1; dj <= 1; dj++) for (let dc = -1; dc <= 1; dc++) { const jj = j + dj; if (jj < 0 || jj >= S) continue; const wgt = dj === 0 && dc === 0 ? 2 : 1; s += A[jj * C + (c + dc + C) % C] * wgt; n += wgt; } B[j * C + c] = s / n; } return B; };
+  return { lo: blur(lo), hi: blur(hi), side: e1, half: -1, up: e2 } as Faces;
+}
+/** the nearest and farthest faces from the axis at a share t of the axis, in the direction rv from it (a ring: `ringOf`) */
+function ringAt(F: Faces, t: number, rv: Vec3): [number, number] {
+  const S = SLICES_DRAWN, C = SECTORS_DRAWN, x = Math.min(S - 1, Math.max(0, t * S - 0.5)), ang = Math.atan2(dot(rv, F.up!), dot(rv, F.side));
+  const y = ((ang / Math.PI + 1) / 2) * C - 0.5, i = Math.floor(x), fx = x - i, i1 = Math.min(S - 1, i + 1), j = Math.floor(y), fy = y - j, j0 = (j + C) % C, j1 = (j + 1 + C) % C;
+  const g = (A: Float32Array) => (A[i * C + j0] * (1 - fx) + A[i1 * C + j0] * fx) * (1 - fy) + (A[i * C + j1] * (1 - fx) + A[i1 * C + j1] * fx) * fy;
+  return [g(F.lo), g(F.hi)];
+}
+/** the deep and superficial faces (along `out`, from the axis) at a share t of the axis and a distance w across it */
+function faceAt(F: Faces, t: number, w: number): [number, number] {
+  const S = SLICES_DRAWN, C = COLUMNS_DRAWN, x = Math.min(S - 1, Math.max(0, t * S - 0.5)), y = Math.min(C - 1, Math.max(0, ((w / F.half + 1) / 2) * C - 0.5));
+  const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, i1 = Math.min(S - 1, i + 1), j1 = Math.min(C - 1, j + 1);
+  const g = (A: Float32Array) => (A[i * C + j] * (1 - fx) + A[i1 * C + j] * fx) * (1 - fy) + (A[i * C + j1] * (1 - fx) + A[i1 * C + j1] * fx) * fy;
+  return [g(F.lo), g(F.hi)];
+}
+/** the girth at a share t of the axis (between the slices' middles) */
+function girthAt(rs: number[], t: number) { const x = Math.min(SLICES_DRAWN - 1, Math.max(0, t * SLICES_DRAWN - 0.5)), i = Math.floor(x), f = x - i; return rs[i] * (1 - f) + rs[Math.min(SLICES_DRAWN - 1, i + 1)] * f; }
+/**
+ * A field that swells (or thins) each muscle's belly at each moment; one curve, that of the muscle that changes most (the
+ * others scaled to it). Its belly shortens for two reasons, added: the muscle-tendon unit shortens as the joint turns (its
+ * tendon taken as not stretching: all of that change is the belly's), and, working, its fibres shorten against the tendon
+ * that they stretch (`isoFibreShort` of its activation, `act`, a share of a maximal contraction): the belly then shortens
+ * by the fibres' shortening × cos(pennation), as a share of the fibre's length, times how much of the belly one fibre spans
+ * (./architecture.ts). Its volume kept, the cross-section of the fleshy belly grows by the inverse of its length; how that
+ * is split between thickness and width goes with its build (THICK_SHARE). Each slice grows in proportion to its own girth,
+ * so the bulge follows the belly's shape and is nothing on the tendon.
+ */
+export function thicken(ctx: BodyCtx, who: Who[], lengthAt: (a: Vec3, b: Vec3, u: number, w?: Who) => [Vec3, Vec3], ts: number[], bones: [Vec3, Vec3][] = [], act?: (w: Who) => number[] | null): { field: FieldTrack | null; lens: number[][] } {
   const bellies: { b: Belly; k: number[]; out: Vec3 | null }[] = [], lens: number[][] = [];
-  /** which way is away from the bone, square to the muscle's axis, at its middle: from the nearest of the limb's bone lines */
+  /** which way is away from the bone, square to the muscle's axis, at its middle: from the nearest of the limb's bone lines (none nearer than OUT_REACH: the trunk's muscles swell evenly) */
   const outward = (m: Vec3, ax: Vec3): Vec3 | null => {
     let best: Vec3 | null = null, bd = Infinity;
     for (const [a, b] of bones) { const ab = sub(b, a), t = Math.min(1, Math.max(0, dot(sub(m, a), ab) / dot(ab, ab))), q = add(a, mul(ab, t)), d = len(sub(m, q)); if (d < bd) { bd = d; best = sub(m, q); } }
-    if (!best) return null;
+    if (!best || bd > OUT_REACH_DRAWN) return null;
     const o = sub(best, mul(ax, dot(best, ax)));
     return len(o) > 0.004 ? unit(o) : null;
   };
+  const aMin = GIRTH_MIN ** 2, aMax = GIRTH_MAX ** 2;
   for (const w of who) {
-    const P = new Float32Array(w.m.parts.flatMap((p) => Array.from(ctx.points(`${p}@${w.sd}`, 1500))));
+    const P = new Float32Array(w.m.parts.flatMap((p) => Array.from(ctx.points(`${p}@${w.sd}`, 2500))));
     const A = axisOf(P);
     if (!A) { lens.push([]); continue; }
-    const L0 = len(sub(A.b, A.a)), ls = ts.map((u) => { const [p, q] = lengthAt(A.a, A.b, u, w); return len(sub(q, p)); });
+    const L0 = len(sub(A.b, A.a)), ax = unit(sub(A.b, A.a)), ls = ts.map((u) => { const [p, q] = lengthAt(A.a, A.b, u, w); return len(sub(q, p)); });
     lens.push(ls.map((l) => l - L0));
-    const k = ls.map((l) => Math.min(GIRTH_MAX, Math.max(GIRTH_MIN, Math.sqrt(L0 / l))) - 1);
-    if (k.every((x) => Math.abs(x) < 0.01)) continue;
-    const ax = unit(sub(A.b, A.a));
-    bellies.push({ b: { a: A.a, ax, L: L0, r: A.r }, k, out: outward(add(A.a, mul(ax, L0 / 2)), ax) });
+    const out = outward(add(A.a, mul(ax, L0 / 2)), ax), sl = slicesOf(P, A.a, ax, L0, out), Lb = Math.max(0.3 * L0, (sl.t1 - sl.t0) * L0), arch = archOf(w.m.key), a = act?.(w) ?? null;
+    // the belly's length now over its length at rest: shortened by the unit's change (all of it the belly's), and by its fibres working against the tendon
+    const k = ls.map((l, i) => {
+      const lam = 1 + (l - L0) / Lb - (a ? isoFibreShort(a[i]) * arch.span : 0);
+      return Math.sqrt(Math.min(aMax, Math.max(aMin, 1 / Math.max(0.2, lam)))) - 1;   // (as a girth: the square root of the cross-section's change)
+    });
+    if (k.every((x) => Math.abs(x) < 0.005)) continue;
+    bellies.push({ b: { a: A.a, ax, L: L0, r: A.r, rs: sl.rs, faces: sl.faces, t0: sl.t0, t1: sl.t1, share: THICK_SHARE[arch.build] }, k, out });
   }
   if (!bellies.length) return { field: null, lens };
   // one curve for the whole field: the largest change; each muscle's own size goes into the lattice at that muscle's share of it
   const lead = bellies.reduce((best, x) => (Math.max(...x.k.map(Math.abs)) > Math.max(...best.k.map(Math.abs)) ? x : best));
   const peak = lead.k.reduce((p, x) => (Math.abs(x) > Math.abs(p) ? x : p), 0) || 1;
   const lo: Vec3 = [Infinity, Infinity, Infinity], hi: Vec3 = [-Infinity, -Infinity, -Infinity];
-  for (const { b } of bellies) for (const p of [b.a, add(b.a, mul(b.ax, b.L))]) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p[i] - b.r - 0.035); hi[i] = Math.max(hi[i], p[i] + b.r + 0.035); }
+  for (const { b } of bellies) for (const p of [add(b.a, mul(b.ax, b.L * b.t0)), add(b.a, mul(b.ax, b.L * b.t1))]) { const r = Math.max(b.r, ...b.rs); for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p[i] - r - 0.035); hi[i] = Math.max(hi[i], p[i] + r + 0.035); } }
   const dims = [0, 1, 2].map((i) => Math.max(4, Math.min(FIELD_MAX_DIM, Math.ceil((hi[i] - lo[i]) / FIELD_STEP_DRAWN) + 1))) as [number, number, number];
   const values = new Float32Array(dims[0] * dims[1] * dims[2] * 3);
   const sm = (a: number, b: number, x: number) => smooth((x - a) / (b - a));
@@ -422,16 +563,21 @@ export function thicken(ctx: BodyCtx, who: Who[], lengthAt: (a: Vec3, b: Vec3, u
     const d: Vec3 = [0, 0, 0];
     for (const { b, k, out } of bellies) {
       const share = k.reduce((p2, x2) => (Math.abs(x2) > Math.abs(p2) ? x2 : p2), 0) / peak;   // this muscle's largest change, against the lead's
-      const v = sub(p, b.a), t = dot(v, b.ax) / b.L;
-      if (t <= 0 || t >= 1) continue;
-      const rv = sub(v, mul(b.ax, t * b.L)), dist = len(rv);
-      if (dist < 1e-5 || dist >= b.r + 0.03) continue;
-      // as the movement rig swells a muscle: most at the middle of the belly, carried out to the surface, fading just beyond it
-      const along = 4 * t * (1 - t) * (1 - sm(b.r + 0.012, b.r + 0.03, dist)), rc = mul(rv, Math.min(dist, b.r) / dist);
-      if (!out) { const gain = peak * share * along; d[0] += rc[0] * gain; d[1] += rc[1] * gain; d[2] += rc[2] * gain; continue; }
-      // away from the bone: the cross-section's area changes by (1 + k)^2, its thickness by that to THICK_SHARE_DRAWN, its width by the rest; the deep side stays on the bone
-      const area = (1 + peak * share) ** 2, ft = area ** THICK_SHARE_DRAWN - 1, fw = area ** (1 - THICK_SHARE_DRAWN) - 1;
-      const u = dot(rc, out), w = sub(rc, mul(out, u)), mv = add(mul(out, (u + b.r) * ft), mul(w, fw));
+      const v = sub(p, b.a), t = dot(v, b.ax) / b.L, e = FLESHY_EASE_DRAWN;
+      if (t <= b.t0 - e || t >= b.t1 + e) continue;
+      // the fleshy belly only: eased in and out at its ends
+      const gate = sm(b.t0 - e, b.t0 + e, t) * (1 - sm(b.t1 - e, b.t1 + e, t));
+      const rv = sub(v, mul(b.ax, t * b.L)), dist = len(rv), rl = Math.max(0.004, girthAt(b.rs, t));
+      if (gate <= 0 || dist < 1e-5 || dist >= rl + 0.03) continue;
+      // each slice by its own girth, carried out to the surface, fading just beyond it
+      const along = gate * (1 - sm(rl + 0.012, rl + 0.03, dist)), rc = mul(rv, Math.min(dist, rl) / dist);
+      // no bone beside it: out from its axis, by the thickness of what lies between its inner and outer faces there
+      if (!out) { const [r0, r1] = b.faces ? ringAt(b.faces, t, rv) : [0, rl], gain = (peak * share * along * (Math.min(r1, Math.max(r0, dist)) - r0)) / dist; d[0] += rv[0] * gain; d[1] += rv[1] * gain; d[2] += rv[2] * gain; continue; }
+      // away from the bone: the cross-section's area changes by (1 + k)^2, its thickness by that to the build's share, its width by the rest; the deep side stays on the bone
+      const area = (1 + peak * share) ** 2, ft = area ** b.share - 1, fw = area ** (1 - b.share) - 1;
+      // (its own thickness: a point at its deep face stays, one at its surface or beyond moves out by the thickness's growth; across, by the width's)
+      const u = dot(rv, out), wv = sub(rc, mul(out, dot(rc, out))), [u0, u1] = b.faces ? faceAt(b.faces, t, dot(rv, b.faces.side)) : [-rl, rl];
+      const mv = add(mul(out, (Math.min(u1, Math.max(u0, u)) - u0) * ft), mul(wv, fw));
       d[0] += mv[0] * along; d[1] += mv[1] * along; d[2] += mv[2] * along;
     }
     values.set(d, i * 3);
@@ -558,7 +704,7 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
   const boneLines: [Vec3, Vec3][] = kind === 'arm' ? [[g.S.shoulder, g.S.elbow], [g.S.elbow, g.S.wrist]] : kind === 'leg' ? [[g.S.hip, g.S.knee], [g.S.knee, g.S.ankle]] : [];
   // (a muscle that turns the blade does not cross the shoulder joint: its change of length is not the joint's, and is not drawn)
   const onBlade = BLADE_ROTATORS.includes(entry.key);
-  const thickPrime = onBlade ? { field: null, lens: [] as number[][] } : thicken(ctx, [self, ...both], lengthAt, ts, boneLines), thickAnt = thicken(ctx, antL.slice(0, 2), lengthAt, ts, boneLines);
+  const thickPrime = onBlade ? { field: null, lens: [] as number[][] } : thicken(ctx, [self, ...both], lengthAt, ts, boneLines, () => ts.map((u) => act(u) * (heel ? HEEL_MVC_DRAWN : ACTION_MVC_DRAWN))), thickAnt = thicken(ctx, antL.slice(0, 2), lengthAt, ts, boneLines);
   if (thickPrime.field) tracks.push(thickPrime.field);
   if (thickAnt.field) tracks.push(thickAnt.field);
   for (const w of [self, ...both]) for (const p of w.m.parts) tracks.push(colourTrack(`${p}@${w.sd}`, PRIME_DRAWN, ts.map((u) => PRIME_REST_DRAWN + (PRIME_MAX_DRAWN - PRIME_REST_DRAWN) * act(u))));
@@ -583,7 +729,7 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
     { label: 'Shown', unit: '°', text: `${Math.abs(from)} → ${Math.abs(to)}` },
   ];
   tracks.length = 0; tracks.push(...kept);
-  tracks.push({ kind: 'readout', items, note: `The angle is the joint's, as shown (${Math.abs(from)}° to ${Math.abs(to)}°); the normal range is the AAOS value.${raise ? ' The shoulder blade\'s share follows the 2:1 rhythm.' : ''}${knee ? ' The kneecap\'s glide is computed on this body (its tilt from Hamai 2013; it stays on this femur\'s surface); the tibia\'s rotation is from in-vivo measurements (Leszko 2011).' : ''} The change in length is computed on this body between the two ends of the muscle's mesh as the joint turns (a straight line, not the path round the bone): it drives how much the muscle thickens.${heel ? ' The body\'s rise is computed on this body (the balls of the feet kept on the floor as the ankles turn); the tendon\'s tension is the movement rig\'s statics for 70 kg on both feet, held still at each angle (moving adds a little, not drawn).' : ''}` } as Track);
+  tracks.push({ kind: 'readout', items, note: `The angle is the joint's, as shown (${Math.abs(from)}° to ${Math.abs(to)}°); the normal range is the AAOS value.${raise ? ' The shoulder blade\'s share follows the 2:1 rhythm.' : ''}${knee ? ' The kneecap\'s glide is computed on this body (its tilt from Hamai 2013; it stays on this femur\'s surface); the tibia\'s rotation is from in-vivo measurements (Leszko 2011).' : ''} The change in length is computed on this body between the two ends of the muscle's mesh as the joint turns (a straight line, not the path round the bone): with the muscle's work, it drives how much the muscle thickens.${heel ? ' The body\'s rise is computed on this body (the balls of the feet kept on the floor as the ankles turn); the tendon\'s tension is the movement rig\'s statics for 70 kg on both feet, held still at each angle (moving adds a little, not drawn).' : ''}` } as Track);
   tracks.push({ kind: 'trace', title: JOINT_LABEL[mv.joint], x: { label: 'Repetition', unit: '%', min: 0, max: 100 }, y: { label: 'angle', unit: '°', min: Math.min(0, from * sgn, to * sgn) - 10, max: Math.max(0, from * sgn, to * sgn) + 10 }, height: 84,
     marks: [{ y: 0, label: '' }, ...(mv.range ? [{ y: mv.sign * mv.range * sgn, label: `normal ${mv.sign * mv.range > 0 ? '' : '−'}${mv.range}°` }] : [])],
     series: [{ name: mv.name, color: COLS[0], values: ts.map(angle) }, ...(raise ? [{ name: 'shoulder blade', color: COLS[1], values: ts.map(bladeDeg) }] : [])] } as TraceTrack);
@@ -614,7 +760,7 @@ function actionState(ctx: BodyCtx, entry: MuscleEntry, mv: Move, sd: 'l' | 'r', 
       : { at: KEYS_DRAWN[2], name: 'Relaxation',
       text: mv.gravity === 'with' ? `${short} relaxes. Standing, the way back is against gravity, so ${antWords} shorten${antN.length > 1 ? '' : 's'} to bring the joint back (concentric).` : `${short} relaxes, and ${antWords} bring${antN.length > 1 ? '' : 's'} the joint back${mv.gravityWhy ? '' : '; in the standing position gravity neither makes nor resists this movement much'}.` },
   ];
-  const note = `Schematic: the joint's end angles are the normal ranges of motion (AAOS), applied at joint centres measured on this body; the way between them follows the minimum-jerk profile of voluntary movement (Flash and Hogan 1985); the tempo, the glow and the shape of the bulge are drawn, the size of the bulge computed from the change in the muscle's length. Simplified: one joint at a time${mv.helper ? ' (with the helper position named in the first step)' : ''}; bones turn whole about fixed centres${raise ? '; the shoulder blade turns about one fixed axis, not along the curve of the ribs, and the collar bone follows it' : ''}${knee ? '; the knee bends about one fixed axis, with the tibia\'s turn and the kneecap\'s glide added, not the condyles\' rolling and sliding' : ''}${mv.joint === 'ankle' && mv.dof === 'an.inv' ? '; inversion and eversion are one turn about the subtalar axis (van den Bogert 1994), the talus staying in the ankle; the midfoot joints\' share is not separated' : ''}${mv.joint === 'neck' ? '; the neck turns at two levels, each by half' : ''}; tendons do not slide and muscles do not slide over one another, so near the end of a range soft tissue may pass into its neighbour; the muscle's change of length is a straight line between its ends. ${ctx.sex === 'f' ? 'The female body is given the same angles (the tibia\'s rotation is the women\'s mean).' : ''}`;
+  const note = `Schematic: the joint's end angles are the normal ranges of motion (AAOS), applied at joint centres measured on this body; the way between them follows the minimum-jerk profile of voluntary movement (Flash and Hogan 1985); the tempo and the glow are drawn; the bulge is computed from the change in the muscle's length and, while it works, its fibres shortening against its tendon (Kelp 2024 at a fixed joint angle; pennation from Ward 2009), on its fleshy belly, thicker than wider by its build; its level of work is drawn (${heel ? `${HEEL_MVC_DRAWN * 100} % of a maximal contraction lifting the body` : `${ACTION_MVC_DRAWN * 100} % of a maximal contraction lifting the limb`}). Simplified: one joint at a time${mv.helper ? ' (with the helper position named in the first step)' : ''}; bones turn whole about fixed centres${raise ? '; the shoulder blade turns about one fixed axis, not along the curve of the ribs, and the collar bone follows it' : ''}${knee ? '; the knee bends about one fixed axis, with the tibia\'s turn and the kneecap\'s glide added, not the condyles\' rolling and sliding' : ''}${mv.joint === 'ankle' && mv.dof === 'an.inv' ? '; inversion and eversion are one turn about the subtalar axis (van den Bogert 1994), the talus staying in the ankle; the midfoot joints\' share is not separated' : ''}${mv.joint === 'neck' ? '; the neck turns at two levels, each by half' : ''}; tendons do not slide and muscles do not slide over one another, so near the end of a range soft tissue may pass into its neighbour; the muscle's change of length is a straight line between its ends. ${ctx.sex === 'f' ? 'The female body is given the same angles (the tibia\'s rotation is the women\'s mean).' : ''}`;
   const motion: Motion = { kind: 'schematic', seconds: REP_SECONDS_DRAWN, shown: REP_SHOWN_DRAWN, loop: true, span: `One slow repetition of ${lower(mv.name)}`, scale: 'The tempo is drawn: a muscle can move the joint much faster (a throw) or more slowly.', note, phases, tracks };
   return { key: `act-${mv.key}`, name: mv.joint === 'neck' && mv.toward ? `${mv.name.replace(/ to the (same|opposite) side$/, '')}${toWord}` : mv.name, motion };
 }

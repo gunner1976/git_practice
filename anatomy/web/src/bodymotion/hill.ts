@@ -20,7 +20,8 @@
  *
  * Near-constant volume. Muscle is mostly water and keeps its volume as it changes length (Wakeling 2020, above: small
  * changes of volume do occur). So a fibre bundle that shortens to a share s of its length widens by 1/√s across: the
- * bulge, computed, in ./muscleaction.ts `thicken` from the change in length of each belly.
+ * bulge, computed, in ./muscleaction.ts `thicken` from the change in length of each belly and from its fibres
+ * shortening against the tendon as it works.
  */
 
 /** active force–length: a bell about the optimal length, exp(−(l − 1)² / γ). γ = 0.45 as in Thelen 2003 (not opened). Drawn */
