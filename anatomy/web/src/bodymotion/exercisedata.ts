@@ -26,7 +26,7 @@
  *  SU       Su et al. 2026, Front Physiol, "Neuromuscular coordination and biomechanical characteristics of push-up
  *           performance in elite and non-elite gymnasts", CC BY, PMC13881591 (full text opened): 40 male gymnasts,
  *           1.5 s down and 1.5 s up to a metronome; non-elite: elbow 94.2 ± 7.1° at the bottom, pectoralis major
- *           (clavicular) 64.7 ± 9.4 % MVIC, anterior deltoid 63.5 ± 8.6, triceps brachii 72.8 ± 10.2 (RMS over the push-up).
+ *           (clavicular) 64.7 ± 9.4 % MVIC, anterior deltoid 63.5 ± 8.6, triceps brachii (long head only) 72.8 ± 10.2 (50 ms RMS window; the paper does not say over which part of the push-up it is averaged).
  *  YOUDAS   Youdas et al. 2010, J Strength Cond Res 24:3404, pull-up, chin-up and rotational pull-up (abstract opened,
  *           PMID 21068680): 21 men and 4 women; mean %MVIC over the three exercises: latissimus dorsi 117–130,
  *           biceps brachii 78–96, infraspinatus 71–79, lower trapezius 45–56, pectoralis major 44–57, erector spinae
@@ -35,7 +35,7 @@
  *           10 bodybuilders, 8-RM; biceps, brachioradialis and anterior deltoid "regardless of the handgrip, the
  *           ascending excited all three muscles more than the descending phase" (their numbers are in figures only).
  *  EKSTROM  Ekstrom et al. 2007, J Orthop Sports Phys Ther 37:754 (abstract opened, PMID 18560185): the prone bridge
- *           on elbows and toes, like every exercise there but the step-up, lunge and side bridge, kept the muscles
+ *           on elbows and toes, like every exercise there but the lateral step-up, lunge, side bridge and quadruped arm/leg lift, kept the muscles
  *           measured below 45 % MVIC (19 men, 11 women).
  *  CONTRERAS Contreras et al. 2015, J Appl Biomech (abstract opened, PMID 26214739): a loaded back squat
  *           (10-RM, 13 trained women): mean vastus lateralis 110 % MVIC, upper gluteus maximus 29.4, lower 45.4,
@@ -125,11 +125,11 @@ export const EXERCISES: ExSpec[] = [
     teach: [
       'Prime movers (agonists) make the movement; synergists help; stabilisers (fixators) hold a joint still so that the force goes where it should; antagonists oppose (OpenStax A&P 2e, 11.1). Here the knee and hip extensors are the prime movers, and the trunk muscles and the arms\' front deltoids hold.',
       'Going down is not the extensors switching off: they stay active while gravity lengthens them, lowering the body under control. That is an eccentric contraction. For the same load it needs less activation (Duchateau and Enoka 2016) and less energy (Abbott, Bigland and Ritchie 1952, J Physiol 117:380; not opened), and it is where the soreness of the next days (delayed-onset muscle soreness, DOMS) comes from (Cheung, Hume and Maxwell 2003, Sports Med 33:145; not opened).',
-      'At the bottom the knee extensor moment the quadriceps must supply is largest (the readout: the weight above the knees acts farther behind them); the hamstrings and rectus femoris, crossing both hip and knee, change length little: they shorten at one joint as they lengthen at the other.',
-      'Coming up, the same muscles shorten: concentric. More force is needed than in the slow descent, so more motor units are recruited, small ones first and large ones after (the size principle, Henneman; OpenStax A&P 2e, 10.4).',
+      'At the bottom the knee extensor moment the quadriceps must supply is largest (the readout: the weight above the knees acts farther behind them); the two-joint muscles change length less than the one-joint ones, as they shorten at one joint while they lengthen at the other: rectus femoris hardly at all, the hamstrings a few centimetres longer (their lever at the hip is the longer).',
+      'Coming up, the same muscles shorten: concentric. At a steady speed the force is about the same as going down, but a shortening muscle gives less force for the same activation than a lengthening one (force–velocity), so more motor units must be recruited, small ones first and large ones after (the size principle, Henneman; OpenStax A&P 2e, 10.4).',
       'With a heavy bar the vastus lateralis can reach about 110 % MVIC and the lower gluteus maximus about 45 % (Contreras 2015, a loaded back squat); a bodyweight squat asks much less of them. The glow here is the role, not a measurement.',
     ],
-    movekit: { name: 'Bodyweight Squat', note: 'MoveKit tags the squat with Quadriceps as the main group and Glutes as helpers; EMG agrees that the vasti work hardest.' },
+    movekit: { name: 'Bodyweight Squat', note: 'MoveKit tags its Bodyweight Squat with Glutes and Quadriceps both as main groups and no helpers; EMG of the loaded squat (Contreras 2015) shows the vastus lateralis working far harder than the gluteus maximus.' },
   },
   {
     key: 'hinge', name: 'Hip hinge (Romanian deadlift, bar held)', chain: 'closed', kind: 'hinge',
@@ -153,12 +153,12 @@ export const EXERCISES: ExSpec[] = [
     ],
     teach: [
       'The hinge moves the hip, not the back: the spine is held straight by the erector spinae and the abdominal wall (stabilisers, isometric), while the hip extensors control the trunk.',
-      'As the trunk tips forwards the hamstrings lengthen across the hip (and only a little shortens them at the slightly bent knee): they work eccentrically, braking the fall of the trunk.',
+      'As the trunk tips forwards the hamstrings lengthen across the hip (the slightly bent knee shortens them only a little): they work eccentrically, braking the fall of the trunk.',
       'At the bottom the hamstrings are near their longest: on the force–length curve (below) the point moves past the top, where the overlap of actin and myosin is best, onto the side where active force falls and passive tension (titin and connective tissue) begins to take load. This is length–tension (OpenStax A&P 2e, 10.4).',
       'Standing up, the gluteus maximus and the hamstrings shorten together (concentric); the hip extensor moment is largest at the bottom, where the trunk\'s weight acts farthest in front of the hips (readout).',
       'Eccentric work with the muscle long is what most often makes the hamstrings sore the next days (DOMS).',
     ],
-    movekit: { name: 'Romanian Deadlift', note: 'MoveKit tags the Romanian deadlift with the hamstrings or glutes as the main group; in this build no open EMG study was used to rank them, so both are shown as prime movers.' },
+    movekit: { name: 'Barbell Romanian Deadlift', note: 'MoveKit tags the Barbell Romanian Deadlift with the hamstrings and glutes both as main groups; in this build no open EMG study was used to rank them, so both are shown as prime movers.' },
   },
   {
     key: 'heel', name: 'Standing heel raise', chain: 'closed', kind: 'heel',
@@ -210,7 +210,7 @@ export const EXERCISES: ExSpec[] = [
       'Pushing up, the prime movers shorten (concentric). The body is a closed chain: the floor pushes back on the hands with most of the body\'s weight.',
       'Non-elite gymnasts in Su 2026 used more co-activation of the antagonists (26 % against 19 %) than elite ones: skill is partly learning to switch the antagonist off (reciprocal inhibition).',
     ],
-    movekit: { name: 'Push-Up', note: 'MoveKit tags the push-up with Chest as the main group, Triceps and Shoulders as helpers; in Su 2026 the triceps showed the highest %MVIC of the three.' },
+    movekit: { name: 'Push Up', note: 'MoveKit tags the push-up with Chest as the main group, Triceps and Shoulders as helpers; in Su 2026 the triceps showed the highest %MVIC of the three.' },
   },
   {
     key: 'plank', name: 'Forearm plank (a hold)', chain: 'closed', kind: 'plank',
@@ -233,7 +233,7 @@ export const EXERCISES: ExSpec[] = [
     ],
     teach: [
       'An isometric contraction: force without movement. Gravity tries to sag the middle of the body; the abdominal wall (rectus abdominis and the obliques) resists, helped by the glutes and the hip flexors; the back muscles and the shoulder girdle hold (stabilisers).',
-      'Nothing changes length, so nothing bulges here: a muscle that holds still keeps its shape (inside it the fibres shorten a little as the tendons stretch; not drawn).',
+      'Nothing changes length, so nothing bulges here: a muscle that holds its length keeps its overall length (inside it the fibres shorten a little as the tendons stretch, and the belly firms and thickens slightly; not drawn).',
       'Held long, small slow motor units tire and larger ones are recruited to keep the force (the size principle); the shaking near the end is that recruitment and fatigue.',
       'In Ekstrom 2007 the prone bridge kept every muscle measured below 45 % MVIC: an endurance exercise rather than a strength one.',
       'Breathing goes on: the diaphragm works while the abdominal wall is braced.',
@@ -262,13 +262,13 @@ export const EXERCISES: ExSpec[] = [
       role('triceps', 'stab', { arms: { el: A.triEl, sh: A.triSh } }, 'role (usage.yaml chin-up: holds)'),
     ],
     teach: [
-      'Latissimus dorsi (the prime mover of shoulder extension and adduction) and the elbow flexors pull; the lower trapezius and rhomboids turn the shoulder blades down; the cuff (infraspinatus) holds the head of the humerus in its socket. Youdas 2010 measured latissimus above 100 % MVIC: harder than the test contraction itself.',
-      'Pulling up, latissimus and biceps shorten: concentric. In Youdas 2010 the chin-up began with the lower trapezius and pectoralis and ended with the biceps.',
+      'Latissimus dorsi (the prime mover of shoulder extension and adduction) and the elbow flexors pull; the lower trapezius pulls the shoulder blades down (depression) and the rhomboids turn them down (downward rotation) and back; the cuff (infraspinatus) holds the head of the humerus in its socket. Youdas 2010 measured latissimus above 100 % MVIC: harder than the test contraction itself.',
+      'Pulling up, latissimus and biceps shorten: concentric. In Youdas 2010 the pull-ups and chin-ups began with the lower trapezius and pectoralis major and were completed with the biceps and latissimus dorsi.',
       'The top here is where the published elbow range (100.6°) ends; many people pull further, chin over the bar. At the top the elbow flexors are short: on the force–length curve their point slides down the short side, where filaments overlap too much and force falls. The top is the hardest place to hold.',
       'Lowering is the same muscles lengthening (eccentric): slower and less activated for the same load, and the part that makes the arms sore the next day.',
-      'The palms face you (supinated): biceps is a stronger elbow flexor and supinator so; Youdas found the biceps and pectoralis more active in the chin-up than in the pull-up.',
+      'The palms face you (supinated): with the forearm supinated the biceps is at its strongest as an elbow flexor; Youdas found the biceps and pectoralis more active in the chin-up than in the pull-up.',
     ],
-    movekit: { name: 'Chin-Up', note: 'MoveKit tags the chin-up with Back as the main group and Biceps as helpers, as EMG (latissimus above biceps) agrees.' },
+    movekit: { name: 'Chin Ups', note: 'MoveKit tags the chin-up with Back as the main group and Biceps as helpers, as EMG (latissimus above biceps) agrees.' },
   },
   {
     key: 'curl', name: 'Biceps curl (dumbbells)', chain: 'open', kind: 'curl',

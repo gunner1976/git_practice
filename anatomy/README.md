@@ -1654,7 +1654,7 @@ side: 'r' })` (keys: `squat`, `hinge`, `heel`, `pushup`, `plank`, `chinup`, `cur
   and say so. The way between follows the minimum-jerk profile. Lunges and step-ups are left out: the scan stands with its
   feet together, and stepping needs the feet to travel, which the rig does not do honestly.
 - **Activation.** Each muscle's level is % MVIC from surface EMG where a study measured it (push-up: triceps 72.8,
-  pectoralis major 64.7, anterior deltoid 63.5, Su 2026; chin-up: latissimus 117–130 shown as 100, biceps 78–96,
+  pectoralis major (clavicular head) 64.7, anterior deltoid 63.5, Su 2026, the triceps on its long head; chin-up: latissimus 117–130 shown as 100, biceps 78–96,
   infraspinatus 71–79, lower trapezius 45–56, pectoralis 44–57, erector spinae 39–41, external oblique 31–35, Youdas
   2010), else from its role in the human-muscle-rig table (`rig/usage.yaml`, CC BY 4.0: drives 0.8, assists 0.5, holds 0.3,
   its own convention from the EMG literature; the plank scaled to the 45 % bound Ekstrom 2007 measured). The player's
@@ -1665,7 +1665,7 @@ side: 'r' })` (keys: `squat`, `hinge`, `heel`, `pushup`, `plank`, `chinup`, `cur
 - **Contraction type, computed.** Each muscle's length change comes from the joint angles through its moment arm at each
   joint it crosses (typical sizes, drawn), the quadriceps' from the kneecap's glide and the calf's from the calcaneal
   tendon's lever (both computed on this body); shortening while working is concentric, lengthening eccentric, neither
-  isometric; an antagonist lengthening is "stretched, quiet". The phase captions list who does what.
+  isometric (stabilisers are always drawn as holding their length, whatever small change their moment arms give); an antagonist lengthening is "stretched, quiet". The phase captions list who does what.
 - **Muscle physics** (`hill.ts`, written here). A Hill-type muscle: active force–length exp(−(l − 1)²/0.45), passive
   force–length rising from the optimal length, force–velocity Hill's hyperbola shortening (a = 0.25) and a plateau of
   1.5 F₀ lengthening, maximum speed 10 lengths a second: generic constants (Thelen 2003, Zajac 1989; not opened, named
