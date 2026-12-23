@@ -157,7 +157,7 @@ const HAND_PROXIMAL = FINGERS.map((f) => `Proximal phalanx of ${f} finger of han
 const HAND_DISTAL = FINGERS.flatMap((f) => [`Middle phalanx of ${f} finger of hand`, `Distal phalanx of ${f} finger of hand`]);
 /** the foot's bones: behind the toes' hinge, and the toes */
 const FOOT_REAR = ['Tarsal bones.g', ...['First', 'Second', 'Third', 'Fourth', 'Fifth'].map((n) => `${n} metatarsal bone`), 'Sesamoid bones of foot'];
-const TOES = ['first', 'second', 'third', 'fourth', 'fifth'].flatMap((n) => [`Proximal phalanx of ${n} finger of foot`, ...(n === 'first' ? [] : [`Middle phalanx of ${n} finger of foot`]), `Distal phalanx of ${n} finger of foot`]);
+export const TOES = ['first', 'second', 'third', 'fourth', 'fifth'].flatMap((n) => [`Proximal phalanx of ${n} finger of foot`, ...(n === 'first' ? [] : [`Middle phalanx of ${n} finger of foot`]), `Distal phalanx of ${n} finger of foot`]);
 /** the trunk's bones: those carried by the lower level only (below T11 and the floating ribs), by both, and the head */
 const TRUNK_LOW = ['Vertebra L2', 'Vertebra L1', 'Vertebra T12', 'Vertebra T11', 'Eleventh rib', 'Twelfth rib'];
 const TRUNK_UP = [...Array.from({ length: 10 }, (_, i) => `Vertebra T${i + 1}`), 'Vertebra C7', 'Vertebra C6', 'Vertebra C5', 'Vertebra C4', 'Vertebra C3', 'Axis (C2)',
@@ -209,7 +209,7 @@ export interface LimbGeo {
 }
 /** the tibia turns about a vertical line through its medial condyle (the medial pivot): this far medial of the knee's centre, metres. Drawn (as in the muscle-action motion) */
 const MEDIAL_PIVOT_DRAWN = 0.019;
-function limbGeo(ctx: BodyCtx, S: Side): LimbGeo {
+export function limbGeo(ctx: BodyCtx, S: Side): LimbGeo {
   const sd = S.s > 0 ? 'l' : 'r', s = S.s, P = (ref: string) => ctx.points(`${ref}@${sd}`);
   const cat = (refs: string[], max?: number) => { const parts = refs.map((r) => ctx.points(`${r}@${sd}`)); const n = parts.reduce((a, p) => a + p.length, 0), out = new Float32Array(n); let k = 0; for (const p of parts) { out.set(p, k); k += p.length; } if (!max || out.length / 3 <= max) return out; const step = Math.ceil(out.length / 3 / max); return only(out, (() => { let i = 0; return () => i++ % step === 0; })()); };
   // the head of a long bone at the end that `score` finds least: the middle of what lies within `cap` metres of that end
@@ -343,7 +343,7 @@ function toeCurve(g: Stride, pitch: (u: number) => number) {
   return (u: number) => { u = wrap(u); if (u >= g.heelOff && u <= g.toeOff) return Math.max(0, -pitch(u)); if (u > g.toeOff) return atOff * (1 - smooth((u - g.toeOff) / TOE_BACK_DRAWN)); return 0; };
 }
 /** The leg's hinges at the fraction u (degrees), outermost first: hip flexion, adduction, rotation, knee, the tibia's turn that goes with the knee's flexion (screw-home, ./patella.ts), ankle, toes */
-function legHinges(G0: LimbGeo) {
+export function legHinges(G0: LimbGeo) {
   const S = G0.S, s = S.s, thigh = unit(sub(S.knee, S.hip));
   return [
     { name: 'hip flexion', centre: S.hip, axis: NX },

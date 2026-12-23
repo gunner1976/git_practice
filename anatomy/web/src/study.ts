@@ -154,7 +154,7 @@ export const STUDY: StudySystem[] = [
   {
     key: 'muscular', label: 'Muscular system', aamc: '3B',
     blurb: 'Skeletal muscle on the skeleton. Know the three muscle types, the sarcomere and sliding filaments, and that muscles work in antagonistic pairs because they can only pull.',
-    layers: { muscular: 1, skeletal: 1 }, topics: ['muscles', 'gait', 'muscleactions'],
+    layers: { muscular: 1, skeletal: 1 }, topics: ['muscles', 'gait', 'muscleactions', 'exercises'],
     gap: 'Press play to see it walk in three dimensions: the joint angles (pelvis, hips, knees, ankles, trunk, head, arms), the gait events, the ground reaction force and the muscle activity are the means of young adults recorded in gait laboratories, applied to this body\'s skeleton at joint centres measured on its bones; the toes\' bend, the centre of mass and the body\'s lift and sway are worked out from them; the body does not travel (as on a treadmill). Three states: a stride at comfortable speed, a fast stride, and one stride phase by phase. Tap a muscle and choose Show action to see it move its joint through its range, or choose a joint under Range of motion.',
   },
   {
@@ -1401,6 +1401,25 @@ export const TOPICS: QuizTopic[] = [
       { label: 'Gastrocnemius and soleus', refs: ['Medial head of gastrocnemius', 'Lateral head of gastrocnemius', 'Soleus muscle'], fact: 'Plantarflex the ankle (normal range 0 to 50 degrees) through the calcaneal tendon. Nerve: tibial (S1–S2); their tendon reflex is the ankle jerk.', view: BACK },
       { label: 'Sternocleidomastoid', refs: ['Sternocleidomastoid muscle'], fact: 'One side turns the face to the opposite side (normal neck rotation 0 to 60 degrees each way); both together flex the neck. Nerve: accessory (cranial nerve XI).', view: [-0.7, 0.1, 0.8] },
       { label: 'Serratus anterior', refs: ['Serratus anterior muscle'], fact: 'Holds the shoulder blade on the chest and turns it upwards so that the arm can be raised overhead. Nerve: long thoracic (C5–C7); when it is cut the blade "wings".', view: [0.9, 0.05, 0.3] },
+    ],
+  },
+  {
+    // muscles working together in whole-body exercises (bodymotion/exercise.ts and exercisedata.ts, where each EMG number and role is sourced)
+    key: 'exercises', label: 'Muscles in exercises: who does what', view: FRONT,
+    scene: ['sys:muscular', 'sys:skeletal'],
+    items: [
+      { label: 'Quadriceps femoris', refs: ['Vastus lateralis muscle', 'Vastus medialis muscle', 'Vastus intermedius muscle', 'Rectus femoris muscle'], fact: 'In a squat these knee extensors are the prime movers: going down they keep working while gravity lengthens them (an eccentric contraction), and coming up they shorten (concentric). The kneecap glides down the femur as they lengthen.' },
+      { label: 'Gluteus maximus', refs: ['Gluteus maximus muscle'], fact: 'A prime mover of the squat and of the hip hinge (Romanian deadlift): it extends the hip, lengthening under control as the trunk tips forwards and shortening to stand up. Nerve: inferior gluteal.', view: BACK },
+      { label: 'Hamstrings', refs: ['Long head of biceps femoris', 'Semitendinosus muscle', 'Semimembranosus muscle'], fact: 'In a hip hinge (Romanian deadlift) they are stretched across the hip while they work (eccentric), near the long end of their force-length curve, where passive tension rises; eccentric work at long length is what most often makes them sore the next days (DOMS).', view: BACK },
+      { label: 'Latissimus dorsi', refs: ['Latissimus dorsi muscle'], fact: 'The prime mover of a chin-up: it pulls the arm down to the trunk (shoulder extension and adduction) so that the body rises to the hands, a closed chain. Surface EMG measured it above 100 % of a maximal test contraction (Youdas 2010).', view: BACK },
+      { label: 'Biceps brachii', refs: ['Biceps brachii muscle.g'], fact: 'In a dumbbell curl it shortens to lift (concentric) and keeps working as it lengthens to lower (eccentric): lowering the weight is not done by its antagonist. As it shortens it bulges, because a muscle keeps its volume.' },
+      { label: 'Triceps brachii', refs: ['Triceps brachii muscle.g'], fact: 'In a biceps curl it is the antagonist: lengthened but quiet, held down by reciprocal inhibition in the spinal cord. In a push-up it is a prime mover, the most active of the three measured (about 73 % of a maximal contraction, Su 2026).', view: BACK },
+      { label: 'Pectoralis major', refs: ['Pectoralis major muscle.g'], fact: 'A prime mover of the push-up with the triceps and the front of the deltoid; its activity is lowest while the body is lowered (the eccentric phase).' },
+      { label: 'Serratus anterior', refs: ['Serratus anterior muscle'], fact: 'In a push-up and an overhead press it holds the shoulder blade on the ribs and turns it upwards: a synergist of the arm movement (the scapulohumeral rhythm). Nerve: long thoracic.', view: [0.9, 0.05, 0.3] },
+      { label: 'Rectus abdominis', refs: ['Rectus abdominis muscle'], fact: 'In a plank it works without changing length (an isometric contraction), holding the body straight against gravity; measured below 45 % of a maximal contraction in the prone bridge (Ekstrom 2007).' },
+      { label: 'Erector spinae', refs: ['Erector spinae.g'], fact: 'A stabiliser (fixator) in the squat and the hip hinge: it holds the spine straight, without moving it, while the hip and knee muscles make the movement.', view: BACK, inside: true },
+      { label: 'Soleus', refs: ['Soleus muscle'], fact: 'With the gastrocnemius it lifts the whole body in a heel raise (closed chain: the balls of the feet stay on the floor), shortening up and lengthening down; its antagonist, tibialis anterior, is stretched and quiet.', view: BACK },
+      { label: 'Tibialis anterior', refs: ['Tibialis anterior muscle'], fact: 'The antagonist of the heel raise: as the calves lift the body it is lengthened and quiet (reciprocal inhibition).' },
     ],
   },
   {

@@ -423,7 +423,7 @@ export class MotionEngine {
   private find: (ref: string) => OrganMesh[] = () => [];
   private world = false;
   private keys: KeyRun[] = []; private flowRuns: FlowRun[] = []; private swaps: SwapRun[] = []; private kept: Kept[] = []; private rigids: RigidRun[] = []; private fieldRuns: FieldRun[] = [];
-  private limbRuns: LimbRun[] = []; private lift: Curve | null = null; private sway: Curve | null = null; private turnRun: { c: THREE.Vector3; axes: { axis: THREE.Vector3; curve: Curve }[] } | null = null;
+  private limbRuns: LimbRun[] = []; private lift: Curve | null = null; private sway: Curve | null = null; private surge: Curve | null = null; private turnRun: { c: THREE.Vector3; axes: { axis: THREE.Vector3; curve: Curve }[] } | null = null;
   /** arrows and dots (`vector` tracks, vector.ts) */
   private vectors: VectorRun[] = []; private limbBones = new Set<string>(); private armSkin = new Map<string, OrganMesh>(); private folds = new Map<OrganMesh, [number, number, number, number]>(); private foldOf = new Map<string, [number, number, number, number]>();
   private slots = 0; private last = 0; private spared = new Set<string>();
@@ -683,7 +683,7 @@ export class MotionEngine {
       }
       this.limbRuns.push(run);
     });
-    this.lift = tr.lift ?? null; this.sway = tr.sway ?? null;
+    this.lift = tr.lift ?? null; this.sway = tr.sway ?? null; this.surge = tr.surge ?? null;
     this.turnRun = tr.turn ? { c: P(tr.turn.centre), axes: tr.turn.axes.map((a) => ({ axis: new THREE.Vector3(...a.axis).normalize(), curve: a.curve })) } : null;
     // what may be drawn in a limb learns to move; what lies in one may leave the box it was built in
     const one = new THREE.Box3();
@@ -814,11 +814,11 @@ export class MotionEngine {
     this.streams = [];
     setWet(null);
     U.uMoF0.value = fieldNone; U.uMoF1.value = fieldNone;
-    if (this.lift || this.turnRun || this.sway) { if (this.host.turn) this.host.turn(_q.identity(), _v.set(0, 0, 0)); else this.host.lift?.(0); }
+    if (this.lift || this.turnRun || this.sway || this.surge) { if (this.host.turn) this.host.turn(_q.identity(), _v.set(0, 0, 0)); else this.host.lift?.(0); }
     U.uMoRootQ.value.set(0, 0, 0, 1); U.uMoRootT.value.set(0, 0, 0);
     for (const r of this.vectors) r.dispose();
     this.vectors = [];
-    this.limbRuns = []; this.lift = null; this.sway = null; this.turnRun = null; this.limbBones.clear(); this.armSkin.clear(); this.folds.clear(); this.foldOf.clear(); U.uMoLimbs.value = 0; U.uMoArmSkin.value = 0; U.uMoFold.value = 0;
+    this.limbRuns = []; this.lift = null; this.sway = null; this.surge = null; this.turnRun = null; this.limbBones.clear(); this.armSkin.clear(); this.folds.clear(); this.foldOf.clear(); U.uMoLimbs.value = 0; U.uMoArmSkin.value = 0; U.uMoFold.value = 0;
     this.kept = []; this.keys = []; this.flowRuns = []; this.swaps = []; this.rigids = []; this.fieldRuns = []; this.flows.length = 0; this.meshes.clear(); this.find = () => [];
     this.slots = 0; U.uMoN.value = 0; U.uMoT.value = 0; U.uMoSpare.value = 0; this.spared.clear();
     this.scene = null; this.motion = null; this.trace = null; this.traces = []; this.readout = null; this.states = null; this.world = false; this.playing = false; this.t = 0; this.phase = 0;
@@ -943,13 +943,13 @@ export class MotionEngine {
       b.base.mesh.quaternion.copy(_Q).multiply(b.base.quaternion);
       b.base.mesh.position.copy(b.base.position).applyQuaternion(_Q).add(_V);
     }
-    if (this.lift || this.turnRun || this.sway) {
+    if (this.lift || this.turnRun || this.sway || this.surge) {
       // the whole body: turned about the centre, then swayed and lifted (p' = q (p − c) + c + shift)
       const y = this.lift ? read(this.lift, t, m.loop) : 0, x = this.sway ? read(this.sway, t, m.loop) : 0;
       _q.identity();
       if (this.turnRun) for (const a of this.turnRun.axes) _q.multiply(_q2.setFromAxisAngle(a.axis, read(a.curve, t, m.loop)));
       _v.copy(this.turnRun?.c ?? _c.set(0, 0, 0)); if (this.turnRun) _v.sub(_c.copy(this.turnRun.c).applyQuaternion(_q)); else _v.set(0, 0, 0);
-      _v.x += x; _v.y += y;
+      _v.x += x; _v.y += y; if (this.surge) _v.z += read(this.surge, t, m.loop);
       U.uMoRootQ.value.set(_q.x, _q.y, _q.z, _q.w); U.uMoRootT.value.copy(_v);
       if (this.host.turn) this.host.turn(_q, _v); else this.host.lift?.(y);
     }

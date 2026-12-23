@@ -1628,6 +1628,71 @@ head, each `trail` later; `times` then only place it along the way (a pulse stan
 a synapse), so a lane may be timed in any units, the warped time of a phase-by-phase state included. A pulse is drawn
 only between leaving and arriving, and always (the lite governor thins only steady streams).
 
+### Motion of the body: muscles working together in exercises
+
+Under the muscle-action player, in the **Muscular** view (**Exercises: muscles working together**), on a muscle's action
+card, or on a muscle's card (**Shown on the body**): nine whole-body exercises, each one repetition on this body with
+every muscle that takes part lit by its role and how hard it works. Console: `anatomy.motion.action({ exercise: 'squat',
+side: 'r' })` (keys: `squat`, `hinge`, `heel`, `pushup`, `plank`, `chinup`, `curl`, `triext`, `press`).
+`web/src/bodymotion/exercise.ts` builds it (as a state of the muscle-action motion); `exercisedata.ts` is the table;
+`hill.ts` the muscle physics; `movekit.ts` the exercise lists on muscle cards.
+
+- **The exercises, and what holds them.** Bodyweight squat, hip hinge (Romanian deadlift), heel raise, push-up and
+  forearm plank (feet, hands or forearms on the floor) and chin-up (hands on a bar, drawn as a grey rod) are closed chains:
+  what must stay put is solved for on this body's joint centres each moment. The squat and hinge: the trunk's pitch
+  about the hips is what keeps the feet flat (lean = hip − knee + ankle), and the whole body is lowered and moved forwards
+  (`lift`, and a new `surge` on the limbs track: engine change in `motionspec.ts` and `player.ts`) so that the ankles stay
+  where they stand. The push-up: the body, straight, turns about the toes' joints; the shoulder angle and the body's
+  angle are solved (two unknowns, Newton) so that the hands stay on the floor below the shoulders; the wrist bends back
+  so the palm is flat and the toes bend back to lie on the floor. The plank: elbows under the shoulders on the floor,
+  forearms flat. The chin-up: the shoulder angle keeps the hands over the bar and the body rises by what is left. The
+  curl, overhead triceps extension and overhead press are open chains (only the arm moves; the press's bar between the
+  hands). Arms raised past 30° turn the shoulder blade (the 2:1 rhythm, as a muscle's action).
+- **Kinematics: published where a study gave them.** Squat: hip 97°, knee 85°, ankle 21°, 1.93 s a repetition (Erman et
+  al. 2021, 20 men, open access); push-up: elbow 94.2° at the bottom, 1.5 s down and 1.5 s up (Su et al. 2026, open
+  access); chin-up: the elbow through 100.6° (Youdas et al. 2010, abstract). The others' end angles and tempos are drawn
+  and say so. The way between follows the minimum-jerk profile. Lunges and step-ups are left out: the scan stands with its
+  feet together, and stepping needs the feet to travel, which the rig does not do honestly.
+- **Activation.** Each muscle's level is % MVIC from surface EMG where a study measured it (push-up: triceps 72.8,
+  pectoralis major 64.7, anterior deltoid 63.5, Su 2026; chin-up: latissimus 117–130 shown as 100, biceps 78–96,
+  infraspinatus 71–79, lower trapezius 45–56, pectoralis 44–57, erector spinae 39–41, external oblique 31–35, Youdas
+  2010), else from its role in the human-muscle-rig table (`rig/usage.yaml`, CC BY 4.0: drives 0.8, assists 0.5, holds 0.3,
+  its own convention from the EMG literature; the plank scaled to the 45 % bound Ekstrom 2007 measured). The player's
+  note names which are measured. The time course is drawn: concentric at the level, eccentric at 0.6 of it, a hold at a
+  share that grows with the load. Gold prime movers, green synergists, violet stabilisers, blue antagonists (drawn as
+  they are stretched, not as activity). At most 14 structures are lit (two shader slots go to the bulges); the rest are
+  named as unlit.
+- **Contraction type, computed.** Each muscle's length change comes from the joint angles through its moment arm at each
+  joint it crosses (typical sizes, drawn), the quadriceps' from the kneecap's glide and the calf's from the calcaneal
+  tendon's lever (both computed on this body); shortening while working is concentric, lengthening eccentric, neither
+  isometric; an antagonist lengthening is "stretched, quiet". The phase captions list who does what.
+- **Muscle physics** (`hill.ts`, written here). A Hill-type muscle: active force–length exp(−(l − 1)²/0.45), passive
+  force–length rising from the optimal length, force–velocity Hill's hyperbola shortening (a = 0.25) and a plateau of
+  1.5 F₀ lengthening, maximum speed 10 lengths a second: generic constants (Thelen 2003, Zajac 1989; not opened, named
+  `_DRAWN`). The featured muscle's operating point moves along both curves as it plays; its fibres are taken as long as its
+  belly and optimal at rest (drawn), so the strain shown is smaller than a pennate muscle's real fibre strain. Muscle keeps
+  its volume (Wakeling et al. 2020, Front Physiol, open access: nearly incompressible), so the bulge of each muscle that
+  changes length is computed from that change (√(L₀/L), the field of a muscle's action); its shape is drawn. The muscle
+  physics follows the Flexodeal papers; Flexodeal itself (LGPL-2.1) is not shipped, linked or run.
+- **Joint moments** (squat, hinge): quasi-static, 70 kg, from Winter's segment proportions (after Dempster; not opened)
+  on this body's joint centres: the knee and hip extensor moments each side as the body goes down.
+- **Teaching.** Agonist, antagonist, synergist, fixator (OpenStax A&P 2e 11.1); reciprocal inhibition (with a way down to
+  the spinal cord scene); open and closed chains; length–tension and force–velocity (eccentric stronger and cheaper:
+  Duchateau and Enoka 2016; Abbott et al. 1952); Henneman's size principle (OpenStax 10.4, and the fascicle scene); DOMS
+  after eccentric work. Where a claim's source was not opened the file says so.
+- **Exercises that work it** (`movekit.ts`): each muscle's card lists a few exercises from the MoveKit exercise database
+  (711, CC BY 4.0: "Exercise data by MoveKit, CC BY 4.0"), as main group or helper, with equipment, trimmed to names,
+  groups and equipment by `pipeline/movekit/trim.py` (`web/src/bodymotion/movekit.json`, 32 kB, loaded only when a card
+  asks). Its 16 groups are mapped onto this app's muscles (`GROUPS`); a broad group (Back, Core, Shoulders, Forearms) is
+  said to be a group. MoveKit's media, pages and coaching text are not used (they are outside its open licence). Where
+  its tags differ from EMG the curated exercises follow EMG: MoveKit tags the push-up's triceps as a helper, while Su 2026
+  measured it the most active of the three prime movers.
+- **Quiz.** "Muscles in exercises: who does what" in the muscular view: prime movers, antagonists, stabilisers and
+  contraction types in the nine exercises.
+- **Not done, said plainly.** No lunge or step-up (above). The spine is rigid (no lumbar flexion in the hinge, no
+  thoracic movement in the press). Moment arms are typical sizes, not this body's. The EMG time course is drawn, not
+  recorded; most levels are roles, not measurements. The female body is given the same angles.
+
 ### Motion of the body: nerve signals
 
 The limbs now move after the signals (a `limbs` track, joint centres from gait.ts's `side`; the limb bones are fetched,

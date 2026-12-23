@@ -290,6 +290,8 @@ export interface LimbsTrack {
   lift?: Curve;
   /** the whole body moved to its left (+x) or right over the cycle, metres (the sway of walking) */
   sway?: Curve;
+  /** the whole body moved forwards (+z) or backwards over the cycle, metres (a squat: the feet kept where they stand) */
+  surge?: Curve;
   /** the whole body turned about `centre` (walking: the pelvis, about the middle of the hip centres), by turns about
    *  axes fixed in the body as it stands, the first outermost (p' = R1 R2 … p); each angle over the cycle in radians.
    *  The limbs' numbers stay in the body as it stands: the turn is laid over everything, as the lift is */
@@ -557,6 +559,7 @@ export function checkMotion(m: Motion, parts: { id: string; name: string; geomet
       if (!tr.limbs?.length || tr.limbs.length > MAX_LIMBS) bad.push(`${w}: from 1 to ${MAX_LIMBS} limbs`);
       if (tr.lift && (tr.lift.length < 2 || !tr.lift.every(num))) bad.push(`${w}: lift is a curve of numbers`);
       if (tr.sway && (tr.sway.length < 2 || !tr.sway.every(num))) bad.push(`${w}: sway is a curve of numbers`);
+      if (tr.surge && (tr.surge.length < 2 || !tr.surge.every(num))) bad.push(`${w}: surge is a curve of numbers`);
       if (tr.turn && !(vec(tr.turn.centre) && tr.turn.axes?.length && tr.turn.axes.every((a) => vec(a.axis) && a.curve?.length >= 2 && a.curve.every(num)))) bad.push(`${w}: a turn is a centre and axes, each with a curve`);
       tr.limbs?.forEach((l, j) => {
         const lw = `${w}, limb ${j + 1}`;

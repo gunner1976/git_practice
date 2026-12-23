@@ -307,7 +307,11 @@ body[data-card=peek] #hint, body[data-card=open] #hint { opacity:0; }
 .action-card .act-facts dt { color:var(--accent); font-size:11px; letter-spacing:.05em; text-transform:uppercase; padding-top:1px; }
 .action-card .act-facts dd { margin:0; color:#cfd2d6; }
 .action-card .act-src { font-size:11.5px; margin:4px 0 0; }
-#panel.peek .action-card .act-facts, #panel.peek .action-card .act-src { display:none; }
+.action-card .act-ex { margin:8px 0 2px; }
+.action-card .act-ex button.on { border-color:var(--accent); color:#f3d2ad; }
+.ex-list { margin:4px 0 2px; padding-left:18px; font-size:13px; line-height:1.45; color:#cfd2d6; }
+.exs label { display:block; }
+#panel.peek .action-card .act-facts, #panel.peek .action-card .act-src, #panel.peek .action-card .act-ex { display:none; }
 .action-card .act-key { display:block; margin-bottom:3px; color:var(--text); }
 .action-card .act-key i { display:inline-block; width:9px; height:9px; border-radius:50%; margin:0 4px 0 8px; vertical-align:-1px; }
 .action-card .act-key i:first-child { margin-left:0; }
