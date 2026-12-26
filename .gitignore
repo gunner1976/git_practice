@@ -19,3 +19,4 @@ hl_cache/
 leverage_cost_futures.json
 leverage_cost_margin.json
 btc_token_vol_ratio.json
+leverage_regime.json

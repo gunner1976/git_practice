@@ -374,3 +374,15 @@ needed. A daily scheduled task runs this and `hl_tech_leverage.py`.
 ```bash
 python ai_token_prices.py
 ```
+
+## leverage_regime_model.py — stretched, unwinding or washed out
+
+Classifies each day since 1999 as calm, stretched, unwinding or washout from
+FINRA margin debt (used one month late) and forced-selling breadth across 17
+large tech stocks, using only information available on that date. Prints
+Nasdaq returns after each regime for 1999-2012 and 2013 on, and writes
+`leverage_regime.json`.
+
+```bash
+python leverage_regime_model.py
+```
