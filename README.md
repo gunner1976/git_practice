@@ -364,3 +364,13 @@ Finance (from late 2017). Writes `btc_token_vol_ratio.json`.
 ```bash
 python btc_token_vol_ratio.py
 ```
+
+## ai_token_prices.py — daily AI model price record
+
+Appends each day's price per million tokens for every model on OpenRouter's
+public list to `ai_token_prices.csv`, with an open-weights flag. No account
+needed. A daily scheduled task runs this and `hl_tech_leverage.py`.
+
+```bash
+python ai_token_prices.py
+```
