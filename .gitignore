@@ -18,3 +18,4 @@ hl_tech_markets.json
 hl_cache/
 leverage_cost_futures.json
 leverage_cost_margin.json
+btc_token_vol_ratio.json

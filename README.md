@@ -353,3 +353,14 @@ python leverage_cost_research.py
 
 Prints the result tables and writes `leverage_cost_futures.json` and
 `leverage_cost_margin.json`; the dashboard charts the margin-debt file.
+
+## btc_token_vol_ratio.py — token volatility relative to Bitcoin
+
+Tracks the 30-day volatility of ETH (and the median of an 11-token basket)
+divided by Bitcoin's, from daily closes, and tests what the ratio predicted.
+ETH and BTC come from Coinbase (history from mid-2016), the basket from Yahoo
+Finance (from late 2017). Writes `btc_token_vol_ratio.json`.
+
+```bash
+python btc_token_vol_ratio.py
+```
